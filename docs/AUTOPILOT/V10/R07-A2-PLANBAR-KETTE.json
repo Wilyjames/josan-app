@@ -1,0 +1,99 @@
+{
+ "am": "2026-08-28T12:06:07.750Z",
+ "etapes": [
+  {
+   "pas": "etat_avant",
+   "ok": true
+  },
+  {
+   "pas": "edition_ablaufAm_bloque",
+   "ok": true,
+   "pruef_intacte": true
+  },
+  {
+   "pas": "panel_gesperrt_motif",
+   "ok": true
+  },
+  {
+   "pas": "refus_ecriture",
+   "ok": true
+  },
+  {
+   "pas": "restauration_ablaufAm",
+   "ok": true,
+   "pruef_intacte": true
+  },
+  {
+   "pas": "panel_gesperrt_redescend",
+   "ok": true
+  },
+  {
+   "pas": "acceptation_ecriture",
+   "ok": true
+  }
+ ],
+ "session_ok": true,
+ "avant_storage": {
+  "maId": "855x5ng",
+  "dokId": "f3437186-2d4c-4707-b39c-b7deb911a417",
+  "ablaufAm": "2031-12-31",
+  "pruefStatus": "geprueft"
+ },
+ "gesperrt_panel_avant": {
+  "section_trouvee": true,
+  "titre": "WER IST NICHT PLANBAR (70)",
+  "candidat_liste": false,
+  "candidat_motif": null
+ },
+ "apres_blocage_storage": {
+  "maId": "855x5ng",
+  "dokId": "f3437186-2d4c-4707-b39c-b7deb911a417",
+  "ablaufAm": "2026-06-01",
+  "pruefStatus": "geprueft"
+ },
+ "gesperrt_panel_apres_blocage": {
+  "section_trouvee": true,
+  "titre": "WER IST NICHT PLANBAR (71)",
+  "candidat_liste": true,
+  "candidat_motif": "👤 P-R01-TZ80-OHNE-Z · GESPERRT · 🔒 Arbeitserlaubnis (abgelaufen)"
+ },
+ "sol_baustelle_avant_ecriture": "P-R08-BAUSTELLE\n×\nLN\nRE\nLO\n0/0",
+ "refus_ecriture": {
+  "ligne_ajoutee": true,
+  "valeur_apres_saisie": null,
+  "accepte": false,
+  "toast_refus_vu": true,
+  "toast_extrait": "⛔ P-R01-TZ80-OHNE-Z kann nicht eingeplant werden — Arbeitserlaubnis (abgelaufen)"
+ },
+ "nettoyage_apres_refus": {
+  "ligne_supprimee": true
+ },
+ "sol_baustelle_apres_nettoyage1": "P-R08-BAUSTELLE\n×\nLN\nRE\nLO\n0/0",
+ "sol_identique_apres_refus": true,
+ "apres_deblocage_storage": {
+  "maId": "855x5ng",
+  "dokId": "f3437186-2d4c-4707-b39c-b7deb911a417",
+  "ablaufAm": "2031-12-31",
+  "pruefStatus": "geprueft"
+ },
+ "gesperrt_panel_apres_deblocage": {
+  "section_trouvee": true,
+  "titre": "WER IST NICHT PLANBAR (70)",
+  "candidat_liste": false,
+  "candidat_motif": null
+ },
+ "acceptation_ecriture": {
+  "ligne_ajoutee": true,
+  "valeur_apres_saisie": "P-R01-TZ80-OHNE-Z",
+  "accepte": true,
+  "toast_refus_vu": false,
+  "toast_extrait": null
+ },
+ "nettoyage_final": {
+  "ligne_supprimee": true
+ },
+ "sol_baustelle_final": "P-R08-BAUSTELLE\n×\nLN\nRE\nLO\n0/0",
+ "sol_identique_final": true,
+ "verdict": "VERT",
+ "erreurs_console": []
+}
