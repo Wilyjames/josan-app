@@ -664,3 +664,32 @@ describe("v10 · moteur KETTE — le pool est reellement cable (Wortlaut 187)", 
     expect(c, "aucun lancement du coffre").not.toMatch(/spawn|exec[A-Za-z]*\(/);
   });
 });
+
+describe("v10 · moteur KETTE — le pool se couche et se borne (28.08)", () => {
+  const LIS = (p) => readFileSync(join(RACINE, p), "utf8");
+
+  it("㉜ le STOP couche TOUT, mesureurs compris — a chacune des sorties", () => {
+    const s = LIS("scripts/v10/moteur/serie.ps1");
+    // Mesure du 28.08 : la serie sortait (break, exit 0) en laissant
+    // jusqu'a cinq mesureurs brûler des tokens et toucher la production
+    // derriere elle. Un STOP qui ne couche pas tout n'est pas un STOP.
+    expect(s).toContain("function PoolAbraeumen");
+    // Les TROIS sorties : le STOP en tete de boucle, le STOP pendant le
+    // tick, et l'extinction ordinaire. Aucune ne doit fuir.
+    expect(s).toContain('PoolAbraeumen "STOP"');
+    expect(s).toContain('PoolAbraeumen "STOP pendant le tick"');
+    expect(s).toContain("PoolAbraeumen \"la serie s'eteint\"");
+    // et l'abattage tue vraiment, il ne se contente pas d'oublier le suivi
+    expect(s).toMatch(/PoolAbraeumen[\s\S]{0,600}taskkill/);
+  });
+
+  it("㉝ un mesureur porte la MEME borne que le correcteur : 75 min", () => {
+    const s = LIS("scripts/v10/moteur/serie.ps1");
+    // Le champ `seit` etait ecrit au suivi et JAMAIS lu : un mesureur
+    // coince aurait tenu sa place au pool indefiniment, sans que rien
+    // ne le dise. La borne du correcteur vaut pour lui aussi.
+    expect(s, "l'age du mesureur est lu, pas seulement ecrit").toMatch(/\$w\.seit[\s\S]{0,400}TotalMinutes/);
+    expect(s).toMatch(/alter -gt 75/);
+    expect(s, "et sa place se repourvoit").toMatch(/TIMEOUT 75 min[\s\S]{0,200}repourvoit/);
+  });
+});

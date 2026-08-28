@@ -163,11 +163,38 @@ $fehlerFolge = 0
 $PoolDir = Join-Path $Maison "pool"
 New-Item -ItemType Directory -Force $PoolDir | Out-Null
 
+# Le STOP couche TOUT, mesureurs compris (mesure du 28.08 : la serie
+# sortait en laissant jusqu'a cinq workers brûler des tokens et toucher
+# la production derriere elle). Un STOP qui ne couche pas tout n'est pas
+# un STOP.
+function PoolAbraeumen($motif) {
+  foreach ($f in Get-ChildItem $PoolDir -Filter *.json -ErrorAction SilentlyContinue) {
+    try { $w = Get-Content $f.FullName -Raw | ConvertFrom-Json } catch { Remove-Item $f.FullName -Force -EA 0; continue }
+    if (Get-Process -Id $w.pid -ErrorAction SilentlyContinue) {
+      & taskkill /PID $w.pid /T /F 2>$null | Out-Null
+      Log ("POOL: mesureur {0} abattu - {1}." -f $w.revier, $motif)
+    }
+    Remove-Item $f.FullName -Force -EA 0
+  }
+}
+
 function PoolLebende {
   $v = @()
   foreach ($f in Get-ChildItem $PoolDir -Filter *.json -ErrorAction SilentlyContinue) {
     try { $w = Get-Content $f.FullName -Raw | ConvertFrom-Json } catch { Remove-Item $f.FullName -Force -EA 0; continue }
     $p = Get-Process -Id $w.pid -ErrorAction SilentlyContinue
+    # La MEME borne que le correcteur : 75 min, et pas une de plus. Le
+    # champ `seit` etait ecrit et jamais lu — un mesureur coince aurait
+    # tourne sans fin, en gardant sa place au pool pour rien.
+    if ($p -and $w.seit) {
+      $alter = ((Get-Date) - [datetime]$w.seit).TotalMinutes
+      if ($alter -gt 75) {
+        & taskkill /PID $w.pid /T /F 2>$null | Out-Null
+        Log ("POOL: mesureur {0} abattu - TIMEOUT 75 min (age {1} min). Sa place se repourvoit." -f $w.revier, [int]$alter)
+        Remove-Item $f.FullName -Force -EA 0
+        continue
+      }
+    }
     if ($p) { $v += $w; continue }
     # Mort : on classe sa sortie et on l'ecrit, jamais un silence.
     $tail = ""
@@ -231,7 +258,7 @@ while ($true) {
   Set-Content -Path $Herz -Value (Get-Date -Format o) -Encoding ascii
 
   # lecon 2 : STOP couche tout, proprement.
-  if (Test-Path $Stop) { Log "STOP present - la serie se couche. (La ronde se couche seule.)"; break }
+  if (Test-Path $Stop) { PoolAbraeumen "STOP"; Log "STOP present - la serie se couche. (La ronde se couche seule.)"; break }
 
   RondeSichern
 
@@ -314,7 +341,7 @@ while ($true) {
       Log "$motif - worker abattu."
       & taskkill /PID $proc.Id /T /F 2>$null | Out-Null
     }
-    if ($stopVu) { MoteurCli "schleuse-gib" @("D", "serie") $null | Out-Null; Log "STOP - la serie se couche."; $mutex.ReleaseMutex(); exit 0 }
+    if ($stopVu) { PoolAbraeumen "STOP pendant le tick"; MoteurCli "schleuse-gib" @("D", "serie") $null | Out-Null; Log "STOP - la serie se couche."; $mutex.ReleaseMutex(); exit 0 }
 
     $ausgabe = ""
     if (Test-Path $ausLog) { $ausgabe = (Get-Content $ausLog -Raw -ErrorAction SilentlyContinue | Select-Object -Last 1) }
@@ -391,5 +418,6 @@ while ($true) {
     MoteurCli "schleuse-gib" @("D", "serie") $null | Out-Null
   }
 }
+PoolAbraeumen "la serie s'eteint"
 if ($mutex) { try { $mutex.ReleaseMutex() } catch {} }
 Log "SERIE: extinction propre."
