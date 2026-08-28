@@ -1,0 +1,77 @@
+{
+ "am": "2026-08-28T09:10:39.085Z",
+ "etapes": [
+  {
+   "nom": "profil-choisi",
+   "profil": "Administrator"
+  },
+  {
+   "nom": "releve-cartes",
+   "range": "Montag 24.08 – Sonntag 30.08.2026",
+   "trouve": [
+    {
+     "idx": 0,
+     "jourLbl": "Mo",
+     "jourNum": "24",
+     "avecHeure": false,
+     "extrait": "P-R08-BAUSTELLE\n×\nLN\nRE\nLO\n0/0"
+    },
+    {
+     "idx": 5,
+     "jourLbl": "Sa",
+     "jourNum": "29",
+     "avecHeure": true,
+     "extrait": "P-R08-BAUSTELLE\n×\n07:00-15:00\nLN\nRE\nLO\n0/0"
+    }
+   ]
+  },
+  {
+   "nom": "date-calculee",
+   "isoJour": "2026-08-29",
+   "colonne": 5,
+   "jourLbl": "Sa",
+   "jourNum": "29"
+  },
+  {
+   "nom": "formulaire-schulung-rempli",
+   "maChoisi": "P-R01-VOLLZEIT",
+   "thema": true,
+   "von": true,
+   "bis": true
+  },
+  {
+   "nom": "schulung-creee",
+   "schulungCreee": true,
+   "maChoisi": "P-R01-VOLLZEIT"
+  },
+  {
+   "nom": "tentative-zuweisung",
+   "nomMa": "P-R01-VOLLZEIT",
+   "ecriture": true,
+   "avantCadre": 4467,
+   "toastTexte": "⛔ P-R01-VOLLZEIT kann nicht eingeplant werden — in Schulung (R07 — TEST verrou planning Schulung) · 29.08.26",
+   "valeurRestee": "",
+   "ecritureAppliquee": false,
+   "refusVu": true,
+   "motifSchulung": true
+  },
+  {
+   "nom": "schulung-presente-avant-suppression",
+   "ligneAvantSuppr": true
+  },
+  {
+   "nom": "schulung-supprimee",
+   "schulungEncorePresente": false
+  },
+  {
+   "nom": "baustelle-r08-apres",
+   "cartes": [
+    "P-R08-BAUSTELLE\n×\nLN\nRE\nLO\n0/0",
+    "P-R08-BAUSTELLE\n×\n07:00-15:00\n–\n(offen)\n100 SI\nLN\nRE\nLO\n0/0"
+   ],
+   "nombreDeCartesInchangé": true
+  }
+ ],
+ "konsoleFehler": [],
+ "verdict": "VERT — Zuweisung refusee pendant la Schulung, motif in Schulung visible, ecriture non appliquee"
+}

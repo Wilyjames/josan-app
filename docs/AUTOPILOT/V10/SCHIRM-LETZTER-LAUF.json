@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-08-28T08:39:17.914Z",
+  "joue_le": "2026-08-28T09:11:05.694Z",
   "base": "https://josan-cockpit.de",
   "mode": "PRODUKTION",
   "sondes": [
@@ -156,6 +156,15 @@
     {
       "nom": "lohn-a10-zuschlagregel-loeschen",
       "origine": "R01 · A10 (Orphelins et cascades — la réserve d'écran du n°292, une règle P-* créée pour ça)",
+      "verdict": "UEBERSPRUNGEN",
+      "assertions": [],
+      "mesures": {},
+      "console_erreurs": [],
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+    },
+    {
+      "nom": "lohn-a11-auszahlung-egale-brutto-moins-abzuege",
+      "origine": "R01 · BATTERIE A11 (L'ARGENT)",
       "verdict": "UEBERSPRUNGEN",
       "assertions": [],
       "mesures": {},

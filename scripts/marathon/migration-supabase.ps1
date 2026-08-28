@@ -1,4 +1,4 @@
-# ======================================================================
+﻿# ======================================================================
 #  JOSAN MARATHON v6 - MIGRATIONS SUPABASE ENTIEREMENT AUTOMATIQUES
 #
 #  Decision de Wilfrid (18.08.2026) : aucune intervention humaine, jamais.
@@ -194,10 +194,28 @@ if ($enAttente.Count -eq 0) {
 Note "  EN ATTENTE : $($enAttente.Count) -> $(($enAttente | ForEach-Object { $_.Name }) -join ', ')"
 
 # ---- PORTE 4 : la garde destructive ----------------------------------
+# Les motifs se cherchent dans le SQL QUI S'EXECUTE, jamais dans les
+# commentaires. Mesure du 28.08 (n370, geste 4) : la migration
+# 20260828120000 s'est fait refuser sur la phrase de son propre en-tete
+# « Elle ne DROP rien, ne TRUNCATE rien, n'efface aucune ligne » - la
+# phrase qui PROUVE qu'elle est inoffensive etait celle qui la condamnait.
+# Une porte qui lit les commentaires ne mesure pas ce qu'elle croit
+# mesurer : elle refuse ce qui se decrit et laisse passer ce qui se tait.
+# On retire donc les commentaires (-- jusqu'en fin de ligne, et /* */)
+# AVANT de chercher - ce qui est commente n'est jamais execute, et la
+# doctrine de la porte (DROP/TRUNCATE/DELETE exigent le marqueur) est
+# appliquee plus strictement, pas moins : plus aucun faux positif ne
+# vient banaliser un refus qu'il faut lire.
 $motifs = 'DROP\s+TABLE|DROP\s+COLUMN|DROP\s+SCHEMA|TRUNCATE|DELETE\s+FROM|DROP\s+CONSTRAINT'
+function SqlOhneKommentare([string]$t) {
+    if (-not $t) { return "" }
+    $t = [regex]::Replace($t, '/\*[\s\S]*?\*/', ' ')
+    $t = [regex]::Replace($t, '(?m)--.*$', ' ')
+    return $t
+}
 $dangereuses = @()
 foreach ($f in $enAttente) {
-    $sql = Get-Content $f.FullName -Raw -ErrorAction SilentlyContinue
+    $sql = SqlOhneKommentare (Get-Content $f.FullName -Raw -ErrorAction SilentlyContinue)
     if ($sql -match $motifs) {
         if ($sql -match 'MARATHON-OK-DESTRUCTIF') { Note "  $($f.Name) : destructive, mais marquee - acceptee." }
         else { $dangereuses += $f.Name }

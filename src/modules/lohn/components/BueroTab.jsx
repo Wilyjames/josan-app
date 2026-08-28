@@ -15,6 +15,8 @@ import { euro } from "../../../lib/format.js";
 import { monthKey, monthLabel, berlinZeit } from "../../../lib/dates.js";
 import { lohnDateiname } from "../../../lib/export/brand.js";
 import { berechneLohnMonat } from "../logic.js";
+// n°392 : qui peut LIRE les taux se lit à la source, jamais recopié ici.
+import { darfLohnsaetze } from "../../../lib/lohnsaetze.js";
 import { bueroRepository, bueroMonat, bueroLohnMonat, bueroSoll, ventilation, bueroCsvDatev, BUERO_QK } from "../buero.js";
 // n°238 : l'état du mois vient de son autorité, jamais d'un second calcul.
 import { abschlussRepository, abschlussVermerk } from "../../abschluss/index.js";
@@ -30,6 +32,32 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   // Bloc 15 : l'Einsatzleitung SUIT (lecture) — saisir/valider/clôturer
   // reste au Lohnmanager (GF/Admin compris).
   const darfBuchen = !drole || ["master", "chefin", "lohn"].includes(drole);
+  // ============================================================
+  //  n°392 (28.08) — UN ZÉRO QUI ÉTAIT UN REFUS DE DROIT.
+  //
+  //  Depuis le n°370 les taux vivent dans `state:lohnsaetze`, derrière la
+  //  serrure de la paie. L'Einsatzleitung a le SUIVI (Bloc 15, mission 48)
+  //  mais pas `lohn.select` : la RLS lui rend zéro ligne, `rateFor` ne
+  //  trouve aucun Grundlohn et rend 0 — et la ventilation imprimait
+  //  « 4 h → 0,00 € ». Mesuré à l'écran le 28.08 : les six lignes du mois
+  //  sont passées de 150,00/135,00/225,00/88,00 € à 0,00 €, heures
+  //  inchangées, console muette.
+  //
+  //  Un droit retiré doit SE VOIR. Un montant qu'on n'a pas le droit de
+  //  lire s'écrit « — », jamais « 0,00 € » : sinon il ne se distingue plus
+  //  du zéro légitime (n°138), et deux lignes de ce même tableau valent
+  //  vraiment zéro faute de Grundlohn réglé.
+  //
+  //  LE DRAPEAU SE LIT AU RÔLE, pas à la donnée : `sd.loehne` vide ne dit
+  //  pas SI c'est un refus ou une entreprise qui n'a rien réglé — seul le
+  //  rôle le sait de façon certaine. `darfLohnsaetze` est la liste de
+  //  l'écran Stundenlöhne, la même que celle des écritures (lohnsaetze.js),
+  //  et elle coïncide aujourd'hui avec `lohn.select`. Si un jour les deux
+  //  divergent, ce garde se ferme de trop et non de trop peu : il montre
+  //  « inconnu » là où la donnée serait lisible — jamais un faux montant.
+  // ============================================================
+  const saetzeLesbar = !drole || darfLohnsaetze(drole);
+  const N392_HINWEIS = tt("Beträge nicht sichtbar — die Stundensätze stehen hinter der Lohn-Sperre. Die Stunden stimmen; für die Euro-Spalten fehlt diesem Profil das Recht (lohn.select).");
   const wer = drole === "master" ? tt("Admin") : drole === "chefin" ? tt("Geschäftsführung") : tt("Lohnbüro");
 
   const q = useQuery({ queryKey: BUERO_QK, queryFn: async () => ({
@@ -275,6 +303,10 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                 exports ; les additionner suggérait un total qui n'existe dans
                 aucun document officiel. */}
             <div className="ln-panel-t">{tt("Ventilation — Baustelle und Büro getrennt (Büro: nur validierte Stunden)")}</div>
+            {/* n°392 : le motif s'écrit EN CLAIR dans le panneau. Une infobulle
+                ne se survole pas au doigt, et un lecteur qui ne survole rien
+                verrait six tirets sans jamais apprendre pourquoi. */}
+            {!saetzeLesbar && <div className="hint">🔒 {N392_HINWEIS}</div>}
             <div className="table-scroll">
               <table className="tbl"><thead><tr>
                 <th>{tt("Mitarbeiter")}</th>
@@ -290,11 +322,14 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                       ? <span className="wchip warn" title={tt("Nicht mehr in den Stammdaten — die erfassten Stunden bleiben, der Name fehlt.")}>
                           ⚠ {tt("Unbekannt")} · {z.maId}</span>
                       : z.name}{z.fix && <span className="wchip blue" style={{ marginLeft: 4 }} title={tt("Fixgehalt / Monat")}>{tt("fix")}</span>}</td>
-                    <td className="r">{fh(z.v.baustelle.stunden)}</td><td className="r">{euro(z.v.baustelle.betrag)}</td>
+                    <td className="r">{fh(z.v.baustelle.stunden)}</td>
+                    <td className="r">{saetzeLesbar ? euro(z.v.baustelle.betrag)
+                      : <span className="fns" title={N392_HINWEIS}>—</span>}</td>
                     <td className="r">{z.v.buero.stunden ? fh(z.v.buero.stunden) : "—"}
                       {z.erfasst > (z.v.buero.stunden || 0) &&
                         <span className="wchip red" style={{ marginLeft: 4 }} title={tt("erfasst, aber noch nicht validiert")}>+{fh(z.erfasst - (z.v.buero.stunden || 0))}</span>}</td>
-                    <td className="r">{z.v.buero.betrag ? euro(z.v.buero.betrag) : "—"}</td>
+                    <td className="r">{saetzeLesbar ? (z.v.buero.betrag ? euro(z.v.buero.betrag) : "—")
+                      : <span className="fns" title={N392_HINWEIS}>—</span>}</td>
                     <td className="r fns">{soll.monat ? fh(soll.monat) : "—"}</td>
                   </tr>);
                 })}
