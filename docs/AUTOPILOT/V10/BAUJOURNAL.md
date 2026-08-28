@@ -4332,3 +4332,73 @@ ou en contention), pas cinq pannes indépendantes à réparer cinq fois.
 
 Registre : `K-0146` (R11, konstat, rubrique A6 jouée verte, résidu et
 leçon détaillés).
+
+## 28.08.2026, ~19:03 : R01, A7 FERMÉE — LA SESSION DU MAÎTRE N'ÉTAIT PAS LA SEULE PORTE
+
+Tick de MESURE (sonnet), R01. ADOPTION d'abord : arbre partagé avec
+plusieurs ticks concurrents (R07, R08, R11, R12) au même moment — rien
+n'appartenant à R01 n'a été touché, et les écritures dans les registres
+partagés (KONSTATE.jsonl, KAMPAGNE-STAND.json) ont été isolées à l'index
+(git update-index sur un blob ne contenant que les entrées de ce tick,
+jamais celles déposées entre-temps par un autre worker sur le même
+fichier) plutôt que par un `git add` global qui aurait committé le
+travail en cours d'un tiers.
+
+`sitzung-diagnose.mjs` rejoué en tête de tick : le profil MAÎTRE porte
+toujours **SESSION MORTE**, inchangé depuis K-0133/K-0136 — aucune
+reconnexion de Wilfrid n'a eu lieu. Le dossier R01 attendait ce
+sous-bord d'A7 (écriture pendant un VRAI 401) depuis trois ticks
+successifs, chacun bloqué par la même cause.
+
+**CE TICK N'A PAS RÉPARÉ LA CAUSE — IL L'A CONTOURNÉE**, en adoptant
+exactement le mécanisme que R07/A9 avait déjà validé le même soir
+(K-0142/K-0143) et que R08/R11 venaient d'appliquer indépendamment
+(K-0144, K-0146) : `scripts/v10/oeil/r01-a7-echt-401-probe.mjs` a été
+réécrite pour se connecter DIRECTEMENT par un compte de rôle dédié
+(`p-rolle-lohn@josan-test.invalid`, coffre DPAPI de
+`rollen-konten.mjs`) dans un `browserContext` éphémère — elle ne lit
+plus jamais le profil maître ni le couloir `profil-R01`, et ne dépend
+donc plus de leur état. Une sonde qui se connecte elle-même n'a pas
+besoin d'une session qui vit ailleurs.
+
+Le test lui-même a tenu sa promesse : la seule requête d'écriture
+`app_state` (Grundlohn de `P-R01-TZ80-OHNE-Z`, 17 → 18 écrit côté
+client) voit son en-tête `Authorization` réécrit vers un jeton invalide
+juste avant de partir — le VRAI serveur Supabase répond, deux PATCH
+réelles rendent un 401 authentique. La console porte
+« Sitzung abgelaufen — nicht gesendet » pour les deux écritures (ni
+perte silencieuse, ni mise en file d'attente hors-ligne : un refus
+explicite et non envoyé) ; le formulaire de connexion réapparaît juste
+après. Le sol a été vérifié propre par une lecture fraîche, dans une
+connexion neuve et indépendante : Grundlohn relu à 17, rien à
+restaurer, la valeur écrite pendant le 401 n'avait jamais atteint le
+serveur.
+
+**LA LEÇON, POUR LA CAMPAGNE ENTIÈRE, PAS SEULEMENT POUR R01.** Quatre
+Reviere différents (R01, R07, R08, R11) ont buté la même soirée sur la
+même « session du maître morte », et quatre ticks différents ont
+indépendamment redécouvert le même contournement plutôt que d'attendre
+une reconnexion de Wilfrid ou une correction de `sitzung-coffre.mjs`.
+La leçon déjà écrite par R11 (BAUJOURNAL, même soir) tient : « un
+dossier bloqué sur la première voie devrait essayer la seconde avant
+de se mettre de côté ». Ce qui manquait encore avant ce tick : la
+confirmer côté R01 précisément là où K-0134 avait affirmé le contraire
+(« aucune action de sonde ne peut relever une session absente ») — une
+phrase vraie sur la RELÈVE, fausse sur le CONTOURNEMENT, et la nuance
+a coûté trois ticks de blocage avant d'être vue.
+
+Registre : `K-0147`/`K-0148` (wiederaufnahme des deux schlüssel mis de
+côté par K-0134/K-0136), `K-0149` (konstat, le détail complet de la
+mesure), `K-0150` (clot). A7 est désormais entièrement fermée, ses
+trois bords sans défaut.
+
+RESTE À JOUER POUR R01 : A1 (branche authentifiée — à retenter par
+connexion directe multi-rôle, pas tenté ce tick faute de temps), A3-A4
+(déjà lus, rien à faire), l'autre moitié d'A8 (bascule de langue —
+bloquée par POLITIQUE : `app:ui` est une clé globale à toute la
+production, hors mandat d'un tick de mesure, indépendamment de la
+session), A9-A12 et A14-A15 (non rejouées par connexion directe, à
+tenter au prochain tick), la Schicht à cheval sur minuit et la clôture
+rétroactive réelle (hors mandat d'une mesure), le transversal du lieu,
+puis deux passages sans défaut neuf avant que R01 puisse prétendre à
+SEC.

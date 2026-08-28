@@ -18,24 +18,68 @@
 //  sur le disque et le rafraîchissement en tâche de fond ne sont jamais
 //  touchés : seule CETTE requête précise voyage cassée.
 //
-//  SÉCURITÉ (Wortlaut 174) : joue sur une COPIE JETABLE du couloir
-//  profil-R01 (jamais le profil partagé), sur UN SEUL Mitarbeiter-test
-//  P-R01-*, jamais un salarié réel. Le Grundlohn est restauré et
-//  reprouvé par une lecture fraîche avant la fin.
+//  SÉCURITÉ (Wortlaut 174) : joue dans un CONTEXTE ÉPHÉMÈRE (jamais le
+//  couloir profil-R01, jamais le profil MAÎTRE), sur UN SEUL
+//  Mitarbeiter-test P-R01-*, jamais un salarié réel. Le Grundlohn est
+//  restauré et reprouvé par une lecture fraîche avant la fin.
+//
+//  REVU LE 28.08 (K-0133/K-0134/K-0136) : le profil MAÎTRE ne porte
+//  plus aucune session vivante (sb-<ref>-auth-token absente) depuis le
+//  27.08 soir — la copie jetable du couloir profil-R01 en héritait donc
+//  l'absence et bloquait net (K-0126, K-0134). CE TICK adopte le
+//  CONTOURNEMENT déjà prouvé par R07/A9 (K-0143, r07-a9-ecran-matrice-
+//  probe.mjs) : une connexion DIRECTE par compte de rôle (coffre DPAPI,
+//  scripts/v10/oeil/rollen-konten.mjs), dans un browserContext neuf, ne
+//  dépend d'AUCUNE session persistée sur disque — elle se connecte
+//  elle-même à chaque lauf. Rôle choisi : "lohn" (Lohnbuchhaltung — le
+//  métier de la paie, Stundenlöhne inclus), pas "master".
 //
 //  Usage : node scripts/v10/oeil/r01-a7-echt-401-probe.mjs [capture.jpeg]
 // ============================================================
 import puppeteer from "puppeteer-core";
+import { execFileSync } from "node:child_process";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { mkdtempSync, rmSync, cpSync, readdirSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { chromePfad, profilPfad, klickText, warten } from "../gemeinsam.mjs";
+import { homedir } from "node:os";
+import { chromePfad, klickText, warten } from "../gemeinsam.mjs";
+import { ROLLEN } from "./rollen-konten.mjs";
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
 const MA = "P-R01-TZ80-OHNE-Z";
+const COFFRE = join(homedir(), "JosanV10", "rollen-konten.credential.xml");
 const dit = (k, v) => console.log(k + " :: " + JSON.stringify(v));
+
+function geheimnis() {
+  const pw = execFileSync("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command",
+    "$c = Import-Clixml '" + COFFRE + "'; " +
+    "$b = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($c.Password); " +
+    "try { [Console]::Out.Write([Runtime.InteropServices.Marshal]::PtrToStringBSTR($b)) } " +
+    "finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($b) }"], { encoding: "utf8" }).trim();
+  if (!pw) throw new Error("coffre des comptes de role vide - rejouer rollen-konten.mjs");
+  return pw;
+}
+
+async function anmelden(page, mail, pw) {
+  await page.goto("https://josan-cockpit.de/", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await new Promise((s) => setTimeout(s, 2500));
+  await page.focus("input[type=email]");
+  await page.keyboard.sendCharacter(mail);
+  await page.focus("input[type=password]");
+  await page.keyboard.sendCharacter(pw);
+  await page.evaluate(() => document.querySelector("form button[type=submit]").click());
+  let dedans = false;
+  for (let i = 0; i < 25 && !dedans; i++) {
+    await new Promise((s) => setTimeout(s, 900));
+    dedans = await page.evaluate(() => !document.querySelector("input[type=password]"));
+  }
+  if (!dedans) throw new Error("la connexion n'aboutit pas");
+  for (let i = 0; i < 60; i++) {
+    const a = await page.evaluate(() => document.body.innerText.includes("Mein Konto"));
+    if (a) break;
+    await new Promise((s) => setTimeout(s, 1000));
+  }
+}
 
 const TITRE_STUNDEN = /STUNDENLÖHNE.*JE MITARBEITER/;
 async function naviStundenloehne(page) {
@@ -80,27 +124,21 @@ const liesOfflineLeiste = (page) => page.evaluate(() => {
 const surFormulaireConnexion = (page) => page.evaluate(() => !!document.querySelector("input[type=password]"));
 
 async function main() {
-  const source = profilPfad();
-  const copie = mkdtempSync(join(tmpdir(), "v10-r01-a7-401-"));
-  dit("profil_source", source);
-  dit("profil_jetable", copie);
-  cpSync(source, copie, { recursive: true, errorOnExist: false, force: true });
-  // Les fichiers Singleton* sont des sockets/verrous du PROCESSUS Chrome
-  // source recopiés tels quels : la copie jetable en hérite et Chrome la
-  // croit déjà ouverte. Ils n'ont aucun rôle de session — on les efface.
-  for (const f of readdirSync(copie)) {
-    if (f.startsWith("Singleton")) rmSync(join(copie, f), { force: true });
-  }
+  const pw = geheimnis();
+  const role = ROLLEN.find((r) => r.drole === "lohn");
+  if (!role) throw new Error("compte de role 'lohn' introuvable — rejouer rollen-konten.mjs");
+  dit("compte_role", role.mail);
 
   const nav = await puppeteer.launch({
-    executablePath: chromePfad(), headless: false, userDataDir: copie,
-    defaultViewport: null, args: ["--no-first-run", "--window-size=1280,900"],
+    executablePath: chromePfad(), headless: "new",
+    args: ["--no-first-run", "--no-sandbox"], defaultViewport: { width: 1280, height: 900 },
   });
   const consoleLignes = [];
   const reponses401 = [];
   let sortie = { verdict: "INCONCLUANT" };
   try {
-    const [page] = await nav.pages();
+    const ctx = await nav.createBrowserContext();
+    const page = await ctx.newPage();
     page.on("console", (m) => consoleLignes.push(m.text()));
     page.on("response", (r) => {
       if (/\/rest\/v1\/app_state/.test(r.url()) && r.request().method() !== "GET") {
@@ -108,11 +146,10 @@ async function main() {
       }
     });
 
-    await page.goto("https://josan-cockpit.de/", { waitUntil: "networkidle2" });
-    await warten(2500);
+    await anmelden(page, role.mail, pw);
     const vivanteAvant = !(await surFormulaireConnexion(page));
     dit("session_vivante_avant", vivanteAvant);
-    if (!vivanteAvant) { sortie = { verdict: "BLOQUE", motif: "copie jetable sans session vivante" }; return; }
+    if (!vivanteAvant) { sortie = { verdict: "BLOQUE", motif: "connexion directe sans aboutir" }; return; }
 
     const pret = await naviStundenloehne(page);
     dit("stundenloehne_rendu", pret);
@@ -198,8 +235,6 @@ async function main() {
   } finally {
     await nav.close();
     await warten(500);
-    rmSync(copie, { recursive: true, force: true });
-    dit("profil_jetable_efface", copie);
   }
   dit("VERDICT", sortie);
   process.exit(sortie.verdict === "SESSION_RECONNUE_MORTE" || sortie.verdict === "CONFOND_401_AVEC_HORS_LIGNE" ? 0 : 1);
