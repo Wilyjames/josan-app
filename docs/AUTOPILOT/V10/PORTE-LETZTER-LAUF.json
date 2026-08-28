@@ -1,13 +1,13 @@
 {
-  "joue_le": "2026-08-28T19:53:48.095Z",
+  "joue_le": "2026-08-28T20:27:34.985Z",
   "mode": "DEPLOY",
   "etapes": [
     {
       "nom": "P1 eslint (code livré, INTEGRAL)",
       "ok": false,
       "exit": 2,
-      "duree_s": 352,
-      "queue": "[BABEL] Note: The code generator has deoptimised the styling of C:\\Users\\wilfr\\josan-app\\src\\legacy\\App.jsx as it exceeds the max of 500KB.\nOops! Something went wrong! :(\nESLint: 10.7.0\nError: ENOENT: no such file or directory, open 'C:\\Users\\wilfr\\josan-app\\scripts\\v10\\oeil\\_tmp-check-protokoll.mjs'\n    at async open (node:internal/fs/promises:640:25)\n    at async Object.readFile (node:internal/fs/promises:1290:14)\n    at async readAndVerifyFile (C:\\Users\\wilfr\\josan-app\\node_modules\\eslint\\lib\\eslint\\eslint-helpers.js:1281:16)"
+      "duree_s": 141,
+      "queue": "[BABEL] Note: The code generator has deoptimised the styling of C:\\Users\\wilfr\\josan-app\\src\\legacy\\App.jsx as it exceeds the max of 500KB.\nOops! Something went wrong! :(\nESLint: 10.7.0\nError: ENOENT: no such file or directory, open 'C:\\Users\\wilfr\\josan-app\\scripts\\v10\\oeil\\r07-tick-sondage.mjs'\n    at async open (node:internal/fs/promises:640:25)\n    at async Object.readFile (node:internal/fs/promises:1290:14)\n    at async readAndVerifyFile (C:\\Users\\wilfr\\josan-app\\node_modules\\eslint\\lib\\eslint\\eslint-helpers.js:1281:16)"
     }
   ],
   "verdict": "ROUGE",
