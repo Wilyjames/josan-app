@@ -34,7 +34,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
 import process from "node:process";
-import { chromePfad, klickText, wartenAufMenue, warten } from "../gemeinsam.mjs";
+import { chromePfad, klickText, wartenAufMenue, warten, wartenAuf } from "../gemeinsam.mjs";
 import { ROLLEN } from "./rollen-konten.mjs";
 
 const ici = dirname(fileURLToPath(import.meta.url));
@@ -118,7 +118,8 @@ try {
   // ---------- 1) FAHRZEUGLISTE : le véhicule et son chip TÜV, AVANT ----------
   const surListe = await klickText(page, "Fahrzeugliste");
   if (!surListe) throw new Error("menu 'Fahrzeugliste' introuvable");
-  await warten(800);
+  // poll jusqu'a stabilite (>=1 carte rendue, jamais un delai fixe -- BAUJOURNAL R07/K-0118) :
+  await wartenAuf(page, () => document.querySelectorAll(".kf-item-t").length > 0, 15, 400);
   const dejaLa = await page.evaluate((kz) =>
     [...document.querySelectorAll(".kf-item-t")].some((e) => e.innerText.includes(kz)), KENNZEICHEN);
   rapport.vehiculeExistant = dejaLa;
@@ -303,7 +304,7 @@ try {
   // ---------- 5) LE CHIP TÜV, RELU — DOIT ÊTRE IDENTIQUE AU §1 ----------
   const surListe2 = await klickText(page, "Fahrzeugliste");
   if (!surListe2) throw new Error("menu 'Fahrzeugliste' introuvable (relecture)");
-  await warten(800);
+  await wartenAuf(page, () => document.querySelectorAll(".kf-item-t").length > 0, 15, 400);
   rapport.tuevChipApres = await lireChipCarteFahrzeugliste(KENNZEICHEN);
 
   // ---------- 6) RÜCKGABE — sol rendu (véhicule libre) ----------

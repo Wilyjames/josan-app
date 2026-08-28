@@ -226,10 +226,14 @@ async function editerExemplaire(page, ablaufActuelIso, nouvelAblaufAm) {
 }
 
 async function supprimerExemplaire(page, ablaufActuelIso) {
+  // Deux .kf-item portent ce texte : l'item du radar LAEUFT DEMNAECHST AB
+  // (lecture seule, aucun bouton) ET la ligne reelle de l'Unterlagenkasten
+  // (avec ses boutons) — filtrer par la PRESENCE d'un bouton avant le
+  // texte, meme garde que editerExemplaire/A3 supprimerHistorique.
   const clicOk = await page.evaluate((typCible, ablaufAAffiner) => {
     const items = [...document.querySelectorAll(".kf-item")]
       .filter((it) => (it.querySelector(".kf-item-t") || {}).innerText === "📄 " + typCible)
-      .filter((it) => (it.innerText || "").includes(ablaufAAffiner));
+      .filter((it) => it.querySelector("button") && (it.innerText || "").includes(ablaufAAffiner));
     const item = items[0];
     if (!item) return false;
     const btn = [...item.querySelectorAll("button")].find((b) => (b.innerText || "").trim() === "🗑");
