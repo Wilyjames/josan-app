@@ -3562,3 +3562,51 @@ structure (ici, trois lectures de `arbzg[...]` dans le seul `App.jsx`,
 une seule corrigée) avant de considérer la classe de défaut close. Un
 commentaire qui explique la règle à un seul endroit ne protège que cet
 endroit — il ne protège pas ses frères qui lisent la même carte.
+
+
+## 28.08.2026 : R01, A1 — LA MOITIÉ ÉCRITURE/CLÔTURE DE LA MATRICE DES RÔLES, SANS TOUCHER À UN EURO
+
+`rollen-probe.mjs` avait déjà prouvé la moitié LECTURE d'A1 (les cinq
+rôles se connectent, le menu n'offre la paie qu'à qui `DISPO_ALLOW` la
+promet). Ce tick a joué la moitié restante — qui ÉCRIT, qui CLÔTURE —
+avec une contrainte volontaire : ne muter AUCUNE donnée de paie, parce
+que le Grundlohn des semis P-R01-* était, au moment du tick, sous
+investigation active par un tick de jugement séparé sur n°370 (dossier
+`N370-SERRURE-DER-LOEHNE.md`, prêt à jouer), avec plusieurs `chrome.exe`
+et `node.exe` déjà vus tourner sur la même machine (Wortlaut 187).
+Éditer un taux au même moment aurait risqué de percuter cette mesure en
+cours — même famille de risque que K-0010/K-0012 (arbre partagé).
+
+La nouvelle sonde (`lohn-a1-schreibrecht-cloture-rollen.schirm.mjs`)
+lit donc uniquement la STRUCTURE du DOM — `readOnly`, `disabled`, la
+présence des commandes — jamais une valeur. Rejouée deux fois de suite
+en production : VERT, VERT.
+
+CE QUE LE CODE DIT, ET QUE L'ÉCRAN CONFIRME : `LohnSaetze` (App.jsx
+l.5581, la table Stundenlöhne) ne reçoit AUCUNE prop `drole` ; le
+`toggleAb` de `LohnMonatView` (l.7213, la case « abgerechnet ») n'a
+aucune garde de rôle non plus. Rien, dans ces deux écrans, ne empêche
+un rôle d'écrire ou de clôturer une fois qu'il les atteint — SEUL le
+menu (`DISPO_ALLOW`, filtré à l'entrée de `Dispo`, App.jsx l.1343)
+décide qui ATTEINT ces écrans. C'est une architecture de sécurité à un
+seul étage, où l'étage tient : le rôle `lohn` (1071/1071 inputs
+Stundenlöhne éditables, 9/9 cases abgerechnet cliquables, DATEV+CSV
+présents) écrit et clôture ; le rôle `einsatzleiter`, qui ne reçoit que
+`lohnauto` en lecture, n'a NI un seul input texte/nombre NI une seule
+case à cocher dans cette vue, et les trois autres vues de paie sont
+absentes de son menu.
+
+LA LEÇON, POUR TOUT TICK QUI PROUVERA LE VOLET RÉSEAU RESTANT : la
+question qui reste ouverte n'est PAS « le menu ment-il ? » (il ne
+ment pas, mesuré ici) mais « la base accepterait-elle une écriture
+envoyée en contournant ce seul étage ? ». C'est exactement la question
+que n°370 pose déjà côté LECTURE pour `app:stammdaten` (aucune serrure
+`lohn.select` sur ce blob). Le même test côté ÉCRITURE — un rôle sans
+`lohn.select` qui parviendrait à modifier un Grundlohn via un appel
+réseau direct — n'a jamais été tenté, et ne doit JAMAIS l'être par un
+PATCH brut sur le blob des 69 salariés réels : il exige la même
+prudence que TEST 43 (un geste qui passe par le setter React, sur un
+semis, jamais un remplacement de blob à l'aveugle). Ce test attend son
+propre tick, avec son infrastructure dédiée.
+
+AUCUN DÉFAUT NEUF CONSTATÉ ce tick. Registre : K-0099.
