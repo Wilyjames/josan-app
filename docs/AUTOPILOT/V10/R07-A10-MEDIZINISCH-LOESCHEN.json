@@ -1,0 +1,94 @@
+{
+ "am": "2026-08-28T10:19:28.916Z",
+ "etapes": [
+  {
+   "pas": "navigation",
+   "ok": true
+  },
+  {
+   "pas": "depot_2e_exemplaire",
+   "ok": true,
+   "type": "Deutsch"
+  },
+  {
+   "pas": "oeffnen_protokolliert",
+   "ok": true
+  },
+  {
+   "pas": "loeschen_confirme",
+   "ok": true
+  }
+ ],
+ "session_ok": true,
+ "avant": {
+  "maId": "35th0hq",
+  "medDocsAnzahl": 2,
+  "medizinischZugriffeAnzahl": 1,
+  "eventlogAnzahl": 500
+ },
+ "type_choisi": "Deutsch",
+ "item_cible_identifie": "3 candidats",
+ "toast_protokolliert_vu": true,
+ "zugriffsprotokoll_premiere_ligne": "28.8.2026, 12:19:59\tP-R01-WERKSTUDENT\tAdministrator",
+ "boite_confirmation": {
+  "titre": "Medizinisches Dokument löschen?",
+  "texte": "Bahnarzt-Untersuchung · P-R01-WERKSTUDENT",
+  "exige_un_mot": true,
+  "bouton_ok_desactive_avant_saisie": true
+ },
+ "bouton_apres_saisie_mot": {
+  "disabled": false,
+  "texte": "OK, löschen"
+ },
+ "toast_geloescht_vu": false,
+ "apres": {
+  "medDocsAnzahl": 2,
+  "medizinischZugriffeAnzahl": 2,
+  "eventlogAnzahl": 500,
+  "dernieres_lignes_eventlog": [
+   {
+    "aktion": "steuerklasse geaendert",
+    "akteur": "wilfried_r@yahoo.fr",
+    "rolle": "lohn",
+    "ref": {
+     "mitarbeiter": "P-R01-VOLLZEIT"
+    }
+   },
+   {
+    "aktion": "zuschlag-regel hinzugefuegt",
+    "akteur": "wilfried_r@yahoo.fr",
+    "rolle": "master",
+    "ref": {
+     "regel": "Neuer Zuschlag"
+    }
+   },
+   {
+    "aktion": "zuschlag-regel hinzugefuegt",
+    "akteur": "wilfried_r@yahoo.fr",
+    "rolle": "master",
+    "ref": {
+     "regel": "Neuer Zuschlag"
+    }
+   },
+   {
+    "aktion": "dokument_erfasst",
+    "akteur": "wilfried_r@yahoo.fr",
+    "rolle": "master",
+    "ref": "cc080b00-c691-4980-8956-d468e704d563"
+   },
+   {
+    "aktion": "dokument_geloescht",
+    "akteur": "wilfried_r@yahoo.fr",
+    "rolle": "master",
+    "ref": "21fb79ba-d22c-4e35-b38f-e7a9164ed9d3"
+   }
+  ]
+ },
+ "contre_epreuve": {
+  "medDocsAnzahl_identique": true,
+  "zugriffe_a_augmente_de_1": true,
+  "eventlog_a_augmente_dau_moins_2": false
+ },
+ "verdict": "A_EXAMINER",
+ "erreurs_console": []
+}

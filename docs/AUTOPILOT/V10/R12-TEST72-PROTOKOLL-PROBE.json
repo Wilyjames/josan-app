@@ -1,0 +1,21 @@
+{
+ "am": "2026-08-28T10:20:29.269Z",
+ "fehler": "aucune écriture après l'Übernahme (permis valable)",
+ "vehiculeDejaExistant": true,
+ "fuehrerscheinAvant": {
+  "trouve": true,
+  "nr": "P-R12-FS-0001",
+  "statut": "GÜLTIG"
+ },
+ "artInitiale": "➡ Übernahme",
+ "okrowGueltig": {
+  "texte": "🪪\nFührerschein: gültig",
+  "warte": false
+ },
+ "signatureGueltigTexte": "✍ Hier mit dem Finger unterschreiben",
+ "boutonUebernahmeGueltig": {
+  "trouve": true,
+  "disabled": false,
+  "texte": "✓ Übernahme verbindlich unterschreiben"
+ }
+}

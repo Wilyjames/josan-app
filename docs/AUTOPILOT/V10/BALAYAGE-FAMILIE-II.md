@@ -2,7 +2,7 @@
 
 Généré le 2026-08-28 par scripts/v10/balayage/familie-ii.mjs (V10, l'organe des
 balayages). 1986 exports examinés dans 294
-fichiers de production ; 394 candidats sans aucun lecteur de
+fichiers de production ; 393 candidats sans aucun lecteur de
 production hors de leur propre fichier.
 
 AVERTISSEMENT, à relire avant toute action : ceci est une liste de
@@ -92,7 +92,6 @@ suppression sans motif écrit.
 | normPausen | src/lib/lohn.js | 1 |
 | PAUSE_DEF | src/lib/lohn.js | 2 |
 | pauseMinFor | src/lib/lohn.js | 1 |
-| darfLohnsaetze | src/lib/lohnsaetze.js | 1 |
 | LOHN_FELDER | src/lib/lohnsaetze.js | 1 |
 | lohnsaetzeLesen | src/lib/lohnsaetze.js | 0 |
 | lohnsaetzeVergessen | src/lib/lohnsaetze.js | 1 |

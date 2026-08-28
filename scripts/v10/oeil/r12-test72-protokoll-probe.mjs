@@ -1,0 +1,413 @@
+// ============================================================
+//  V10 · R12 — TEST 72 (Übergabe-Protokolle), À L'ÉCRAN.
+//
+//  Dossier R12, "CE QUI RESTE" : TEST 72 jamais rejoué. Porte 3 du
+//  Wortlaut 170 (protokollAnlegen, art:uebernahme) était "VÉRIFIÉE AU
+//  CODE SEULEMENT" (repository.js l.441-445) — jamais vue refuser NI
+//  accepter à l'écran, contrairement aux portes 1 (Zuordnung SOFORT) et
+//  2 (Neue Periode) déjà closes.
+//
+//  GESTE, CÔTÉ FUHRPARK-MANAGER (ZuordnungTab, "Auto ↔ Mitarbeiter") :
+//  ① Führerschein-Datenbank : poser une fiche VALABLE sur un Mitarbeiter
+//     P-* déjà existant (P-R01-VOLLZEIT, sol commun à la campagne,
+//     Wortlaut 174/175 — jamais eu de fiche jusqu'ici, mesuré ce tick).
+//  ② Un véhicule PERSISTANT P-R12-PROTOKOLL, dédié à ce protocole — PAS
+//     P-R12-FLOTTE, dont le TÜV a été délibérément laissé "abgelaufen"
+//     (K-0082, sol pour l.237/l.238) : le toucher aurait cassé ce sol.
+//  ③ Cycle complet Übernahme → Rückgabe pour P-R01-VOLLZEIT (permis
+//     valable) : toast, écriture réseau, signature sur le pad.
+//  ④ Le MÊME geste pour P-R01-TEILZEIT80 (aucune fiche Führerschein) :
+//     le bouton "Übernahme verbindlich unterschreiben" doit être
+//     DISABLED — la porte se lit AVANT le clic, pas après un refus.
+//  ⑤ Entrée 6 (upload à la Zuordnung) : "Übergabeprotokoll hochladen"
+//     dans le Fahrzeugpostfach, catégorie préselectionnée.
+//
+//  CE QUE CETTE SONDE NE PROUVE PAS : le chemin RÉEL du QR self-service
+//  (selbst=true, scan → connexion PROPRE du Mitarbeiter). L'app route
+//  CHAQUE compte par son rôle Supabase (`profiles.role`) — un Mitarbeiter
+//  a besoin de SON PROPRE compte email/mot de passe lié à mitarbeiter_id,
+//  qui n'existe pour AUCUN P-* aujourd'hui (seuls les 5 comptes de rôle
+//  administratifs de rollen-konten.mjs existent). Fabriquer ce compte est
+//  un prealable neuf, hors du périmètre de ce tick — noté comme fin
+//  ouverte plutôt que présenté comme prouvé.
+//
+//  Usage : node scripts/v10/oeil/r12-test72-protokoll-probe.mjs
+// ============================================================
+import puppeteer from "puppeteer-core";
+import { execFileSync } from "node:child_process";
+import { writeFileSync, mkdtempSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { homedir, tmpdir } from "node:os";
+import process from "node:process";
+import { chromePfad, klickText, wartenAufMenue } from "../gemeinsam.mjs";
+import { ROLLEN } from "./rollen-konten.mjs";
+
+const ici = dirname(fileURLToPath(import.meta.url));
+const repo = join(ici, "..", "..", "..");
+const COFFRE = join(homedir(), "JosanV10", "rollen-konten.credential.xml");
+const KENNZEICHEN = "P-R12-PROTOKOLL";
+const MA_GUELTIG = "P-R01-VOLLZEIT";
+const MA_OHNE_FS = "P-R01-TEILZEIT80";
+const FS_NR = "P-R12-FS-0001";
+const FS_BIS = "2029-12-31";
+
+function geheimnis() {
+  const pw = execFileSync("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command",
+    "$c = Import-Clixml '" + COFFRE + "'; " +
+    "$b = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($c.Password); " +
+    "try { [Console]::Out.Write([Runtime.InteropServices.Marshal]::PtrToStringBSTR($b)) } " +
+    "finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($b) }"], { encoding: "utf8" }).trim();
+  if (!pw) throw new Error("coffre des comptes de role vide - rejouer rollen-konten.mjs");
+  return pw;
+}
+
+const pw = geheimnis();
+const master = ROLLEN.find((r) => r.drole === "master");
+if (!master) throw new Error("compte de role 'master' introuvable");
+
+const tmp = mkdtempSync(join(tmpdir(), "r12-test72-"));
+const fichierProt = join(tmp, "r12-uebergabeprotokoll.pdf");
+writeFileSync(fichierProt, "%PDF-1.4\n%R12 TEST72 protokoll sonde\n", "utf8");
+
+const nav = await puppeteer.launch({
+  executablePath: chromePfad(), headless: "new",
+  args: ["--no-first-run", "--no-sandbox"], defaultViewport: { width: 1440, height: 1000 },
+});
+
+const rapport = { am: new Date().toISOString(), fehler: null };
+const ecritures = [];
+try {
+  const ctx = await nav.createBrowserContext();
+  const page = await ctx.newPage();
+  page.setDefaultNavigationTimeout(60000);
+  page.on("request", (r) => {
+    const m = r.method();
+    const url = r.url();
+    if ((m === "PATCH" || m === "POST") && /rest\/v1\/app_state/.test(url)
+        && /key=eq\.state(%3A|:)fuhrpark|"key":"state:fuhrpark"/.test(decodeURIComponent(url) + (r.postData() || ""))) {
+      try {
+        const body = JSON.parse(r.postData() || "{}");
+        const brut = Array.isArray(body) ? body[0] : body;
+        if (brut && typeof brut.value === "string") ecritures.push({ methode: m, valeur: JSON.parse(brut.value) });
+      } catch { /* corps illisible - ignoré */ }
+    }
+  });
+  const console_ = [];
+  page.on("console", (m) => { if (m.type() === "error") console_.push(m.text().slice(0, 300)); });
+
+  await page.goto("https://josan-cockpit.de/", { waitUntil: "domcontentloaded" });
+  await new Promise((s) => setTimeout(s, 2500));
+  await page.focus("input[type=email]");
+  await page.keyboard.sendCharacter(master.mail);
+  await page.focus("input[type=password]");
+  await page.keyboard.sendCharacter(pw);
+  await page.evaluate(() => document.querySelector("form button[type=submit]").click());
+  let dedans = false;
+  for (let i = 0; i < 25 && !dedans; i++) {
+    await new Promise((s) => setTimeout(s, 900));
+    dedans = await page.evaluate(() => !document.querySelector("input[type=password]"));
+  }
+  if (!dedans) throw new Error("la connexion master n'aboutit pas");
+  await wartenAufMenue(page, 60);
+
+  // ---------- 1) LE VÉHICULE P-R12-PROTOKOLL (créé si absent) ----------
+  const surListe = await klickText(page, "Fahrzeugliste");
+  if (!surListe) throw new Error("menu 'Fahrzeugliste' introuvable");
+  await new Promise((s) => setTimeout(s, 800));
+  const dejaLa = await page.evaluate((kz) =>
+    [...document.querySelectorAll(".kf-item-t")].some((e) => e.innerText.includes(kz)), KENNZEICHEN);
+  rapport.vehiculeDejaExistant = dejaLa;
+  if (!dejaLa) {
+    const ouvertForm = await klickText(page, "Fahrzeug hinzufügen");
+    if (!ouvertForm) throw new Error("bouton 'Fahrzeug hinzufügen' introuvable");
+    await new Promise((s) => setTimeout(s, 400));
+    const rempli = await page.evaluate((kz) => {
+      const inp = document.querySelector("input[placeholder='GG-JS 123']");
+      if (!inp) return false;
+      const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+      setter.call(inp, kz);
+      inp.dispatchEvent(new Event("input", { bubbles: true }));
+      return true;
+    }, KENNZEICHEN);
+    if (!rempli) throw new Error("champ 'Kennzeichen' introuvable");
+    const avantCreation = ecritures.length;
+    const sauve1 = await page.evaluate(() => {
+      const inp = document.querySelector("input[placeholder='GG-JS 123']");
+      const form = inp && inp.closest(".kf-item.blau");
+      const btn = form && [...form.querySelectorAll("button")].find((b) => b.innerText.includes("Speichern"));
+      if (!btn) return false;
+      btn.click();
+      return true;
+    });
+    if (!sauve1) throw new Error("bouton 'Speichern' du formulaire véhicule introuvable");
+    await new Promise((s) => setTimeout(s, 1500));
+    if (ecritures.length === avantCreation) throw new Error("aucune écriture 'state:fuhrpark' après la création du véhicule");
+  }
+
+  // ---------- 2) FÜHRERSCHEIN-DATENBANK : fiche valable pour P-R01-VOLLZEIT ----------
+  const surZuordnung = await klickText(page, "Auto ↔ Mitarbeiter");
+  if (!surZuordnung) throw new Error("menu 'Auto ↔ Mitarbeiter' introuvable");
+  let vues = 0;
+  for (let i = 0; i < 20 && vues === 0; i++) {
+    await new Promise((s) => setTimeout(s, 700));
+    vues = await page.evaluate(() => document.querySelectorAll(".kf-item").length);
+  }
+  if (vues === 0) throw new Error("aucune carte rendue sous 'Auto ↔ Mitarbeiter'");
+
+  const dejaFs = await page.evaluate((nom) => {
+    const lignes = [...document.querySelectorAll("table.tbl tbody tr")];
+    const ligne = lignes.find((l) => (l.querySelector("td.b")?.innerText || "") === nom);
+    if (!ligne) return { trouve: false };
+    const cells = [...ligne.querySelectorAll("td")].map((c) => c.innerText.trim());
+    return { trouve: true, nr: cells[1], statut: cells[4] };
+  }, MA_GUELTIG);
+  rapport.fuehrerscheinAvant = dejaFs;
+
+  if (!dejaFs.trouve) throw new Error(`ligne Führerschein-Datenbank introuvable pour ${MA_GUELTIG} (recherche vide ?)`);
+
+  if (dejaFs.nr === "—") {
+    const ouvertEdit = await page.evaluate((nom) => {
+      const lignes = [...document.querySelectorAll("table.tbl tbody tr")];
+      const ligne = lignes.find((l) => (l.querySelector("td.b")?.innerText || "") === nom);
+      const btn = ligne && ligne.querySelector("button.linkbtn");
+      if (!btn) return false;
+      btn.click();
+      return true;
+    }, MA_GUELTIG);
+    if (!ouvertEdit) throw new Error("bouton d'édition Führerschein introuvable pour " + MA_GUELTIG);
+    await new Promise((s) => setTimeout(s, 300));
+
+    const rempliFs = await page.evaluate((nr, bis) => {
+      const form = document.querySelector(".kf-item.blau .fp-form");
+      if (!form) return { ok: false, motif: "formulaire Führerschein introuvable" };
+      const inputs = [...form.querySelectorAll("input.inp")];
+      const nrInp = inputs.find((i) => i.type === "text" || i.type === "" || i.type === undefined);
+      const bisInp = inputs.find((i) => i.type === "date");
+      if (!nrInp || !bisInp) return { ok: false, motif: "champs Nr./Gültig bis introuvables" };
+      const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+      setter.call(nrInp, nr); nrInp.dispatchEvent(new Event("input", { bubbles: true }));
+      setter.call(bisInp, bis); bisInp.dispatchEvent(new Event("input", { bubbles: true }));
+      return { ok: true };
+    }, FS_NR, FS_BIS);
+    if (!rempliFs.ok) throw new Error(rempliFs.motif);
+
+    const avantFsSave = ecritures.length;
+    const fsSauve = await page.evaluate(() => {
+      const form = document.querySelector(".kf-item.blau .fp-form");
+      const conteneur = form && form.closest(".kf-item.blau");
+      const btn = conteneur && [...conteneur.querySelectorAll("button")].find((b) => b.innerText.trim() === "Speichern");
+      if (!btn) return false;
+      btn.click();
+      return true;
+    });
+    if (!fsSauve) throw new Error("bouton 'Speichern' du Führerschein introuvable");
+    let f = 0; while (ecritures.length === avantFsSave && f < 20) { await new Promise((s) => setTimeout(s, 300)); f++; }
+    if (ecritures.length === avantFsSave) throw new Error("aucune écriture après 'Speichern' Führerschein");
+    await new Promise((s) => setTimeout(s, 400));
+  }
+  await page.screenshot({ path: join(repo, "r12-test72-A-fuehrerschein.jpeg"), type: "jpeg", quality: 85 });
+
+  // ---------- Fonctions utilitaires pour le protocole ----------
+  const ouvrirProtokoll = async () => {
+    const ok = await page.evaluate((kz) => {
+      const cartes = [...document.querySelectorAll(".kf-item")];
+      const carte = cartes.find((c) => (c.querySelector(".kf-item-t")?.innerText || "").includes(kz));
+      if (!carte) return { ok: false, motif: "carte véhicule introuvable", cartesVues: cartes.map((c) => c.querySelector(".kf-item-t")?.innerText || "?") };
+      // Les boutons Protokoll/Postfach/QR sont des FRÈRES de la .kf-item (sibling
+      // .kf-lt-akt sous le même <div key={f.id}>), pas des descendants de la carte.
+      const conteneur = carte.parentElement || carte;
+      const btn = [...conteneur.querySelectorAll("button")].find((b) => b.innerText.includes("Protokoll (unterschreiben)"));
+      if (!btn) return { ok: false, motif: "bouton 'Protokoll (unterschreiben)' introuvable", boutons: [...conteneur.querySelectorAll("button")].map((b) => b.innerText) };
+      btn.click();
+      return { ok: true };
+    }, KENNZEICHEN);
+    if (!ok.ok) throw new Error(ok.motif + " · " + JSON.stringify(ok.boutons || ok.cartesVues || []));
+    await new Promise((s) => setTimeout(s, 400));
+  };
+
+  const setMitarbeiter = async (nom) => page.evaluate((nom) => {
+    const inp = document.querySelector(".modal input[list='fz-prot-ma']");
+    if (!inp) return { ok: false, motif: "champ Mitarbeiter introuvable" };
+    const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+    setter.call(inp, nom); inp.dispatchEvent(new Event("input", { bubbles: true }));
+    return { ok: true };
+  }, nom);
+
+  const lireOkrow = () => page.evaluate(() => {
+    const el = document.querySelector(".modal .okrow");
+    return el ? { texte: el.innerText.trim(), warte: el.className.includes("warte") } : null;
+  });
+
+  const remplirChamps = async ({ km, zustand, bedingungen = false, schaeden = false }) => page.evaluate((km, zustand, bedingungen, schaeden) => {
+    const form = document.querySelector(".modal .fp-form");
+    if (!form) return { ok: false, motif: "formulaire protocole introuvable" };
+    const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+    const kmInp = form.querySelector("input[type=number]");
+    if (kmInp) { setter.call(kmInp, km); kmInp.dispatchEvent(new Event("input", { bubbles: true })); }
+    const zustandInp = [...form.querySelectorAll("input.inp")].find((i) => (i.placeholder || "").includes("sauber"));
+    if (zustandInp) { setter.call(zustandInp, zustand); zustandInp.dispatchEvent(new Event("input", { bubbles: true })); }
+    const checks = [...form.querySelectorAll(".fz-prot-check input[type=checkbox]")];
+    if (bedingungen && checks[0] && !checks[0].checked) checks[0].click();
+    if (schaeden && checks[1] && !checks[1].checked) checks[1].click();
+    return { ok: true };
+  }, km, zustand, bedingungen, schaeden);
+
+  const dessinerSignature = async () => {
+    const canvas = await page.$(".modal .signatur-pad");
+    if (!canvas) throw new Error("canvas de signature introuvable");
+    const box = await canvas.boundingBox();
+    if (!box) throw new Error("canvas de signature sans dimensions");
+    const x0 = box.x + 10, y0 = box.y + box.height / 2;
+    await page.mouse.move(x0, y0);
+    await page.mouse.down();
+    for (let i = 1; i <= 6; i++) {
+      await page.mouse.move(box.x + 10 + i * (box.width - 20) / 6, y0 + (i % 2 ? -18 : 18), { steps: 3 });
+    }
+    await page.mouse.up();
+    await new Promise((s) => setTimeout(s, 200));
+    return page.evaluate(() => document.querySelector(".modal .signatur-fuss .fns")?.innerText || null);
+  };
+
+  const boutonEtat = (libelleContient) => page.evaluate((libelle) => {
+    const btn = [...document.querySelectorAll(".modal button.btn-prim")].find((b) => b.innerText.includes(libelle));
+    return btn ? { trouve: true, disabled: btn.disabled, texte: btn.innerText.trim() } : { trouve: false };
+  }, libelleContient);
+
+  const fermerModal = () => page.evaluate(() => {
+    const btn = document.querySelector(".modal .m-x");
+    if (btn) btn.click();
+  });
+
+  // ---------- 3) CYCLE POSITIF : P-R01-VOLLZEIT (permis valable) ----------
+  await ouvrirProtokoll();
+  const artInitiale = await page.evaluate(() => document.querySelector(".modal .seg2 button.on")?.innerText || null);
+  rapport.artInitiale = artInitiale;
+  const sel1 = await setMitarbeiter(MA_GUELTIG);
+  if (!sel1.ok) throw new Error(sel1.motif);
+  await new Promise((s) => setTimeout(s, 400));
+  rapport.okrowGueltig = await lireOkrow();
+
+  const champs1 = await remplirChamps({ km: "12345", zustand: "sauber, Testfahrt R12/TEST72", bedingungen: true, schaeden: true });
+  if (!champs1.ok) throw new Error(champs1.motif);
+  rapport.signatureGueltigTexte = await dessinerSignature();
+  const etatBtnUebernahme = await boutonEtat("Übernahme verbindlich unterschreiben");
+  rapport.boutonUebernahmeGueltig = etatBtnUebernahme;
+  if (!etatBtnUebernahme.trouve) throw new Error("bouton Übernahme introuvable pour le permis valable");
+  if (etatBtnUebernahme.disabled) throw new Error("bouton Übernahme DISABLED alors que le permis est valable — inattendu");
+
+  rapport.signaturePadEtatAvantClic = await page.evaluate(() => document.querySelector(".modal .signatur-fuss .fns")?.innerText || null);
+  const avantUebernahme = ecritures.length;
+  await page.evaluate(() => [...document.querySelectorAll(".modal button.btn-prim")]
+    .find((b) => b.innerText.includes("Übernahme verbindlich unterschreiben")).click());
+  let u1 = 0; while (ecritures.length === avantUebernahme && u1 < 25) { await new Promise((s) => setTimeout(s, 300)); u1++; }
+  if (ecritures.length === avantUebernahme) {
+    rapport.diagnosticApresEchecUebernahme = await page.evaluate(() => ({
+      modalPresent: !!document.querySelector(".modal"),
+      toast: document.querySelector(".toast, [class*=toast]")?.innerText.trim() || null,
+      signaturFuss: document.querySelector(".modal .signatur-fuss .fns")?.innerText || null,
+    }));
+    throw new Error("aucune écriture après l'Übernahme (permis valable)");
+  }
+  await new Promise((s) => setTimeout(s, 400));
+  rapport.toastUebernahme = await page.evaluate(() => document.querySelector(".toast, [class*=toast]")?.innerText.trim() || null);
+  await page.screenshot({ path: join(repo, "r12-test72-B-uebernahme.jpeg"), type: "jpeg", quality: 85 });
+
+  // Rückgabe pour rendre le véhicule libre (hygiène du sol partagé).
+  await ouvrirProtokoll();
+  rapport.artApresUebernahme = await page.evaluate(() => document.querySelector(".modal .seg2 button.on")?.innerText || null);
+  const champs2 = await remplirChamps({ km: "12400", zustand: "sauber, retour R12/TEST72" });
+  if (!champs2.ok) throw new Error(champs2.motif);
+  rapport.signatureRueckgabeTexte = await dessinerSignature();
+  const avantRueckgabe = ecritures.length;
+  const btnRueckgabe = await boutonEtat("Rückgabe verbindlich unterschreiben");
+  rapport.boutonRueckgabe = btnRueckgabe;
+  if (!btnRueckgabe.trouve) throw new Error("bouton Rückgabe introuvable");
+  await page.evaluate(() => [...document.querySelectorAll(".modal button.btn-prim")]
+    .find((b) => b.innerText.includes("Rückgabe verbindlich unterschreiben")).click());
+  let u2 = 0; while (ecritures.length === avantRueckgabe && u2 < 25) { await new Promise((s) => setTimeout(s, 300)); u2++; }
+  if (ecritures.length === avantRueckgabe) throw new Error("aucune écriture après la Rückgabe");
+  await new Promise((s) => setTimeout(s, 400));
+  rapport.toastRueckgabe = await page.evaluate(() => document.querySelector(".toast, [class*=toast]")?.innerText.trim() || null);
+  await page.screenshot({ path: join(repo, "r12-test72-C-rueckgabe.jpeg"), type: "jpeg", quality: 85 });
+
+  // ---------- 4) CYCLE NÉGATIF : P-R01-TEILZEIT80 (aucun Führerschein) ----------
+  await ouvrirProtokoll();
+  rapport.artAvantRefus = await page.evaluate(() => document.querySelector(".modal .seg2 button.on")?.innerText || null);
+  const sel2 = await setMitarbeiter(MA_OHNE_FS);
+  if (!sel2.ok) throw new Error(sel2.motif);
+  await new Promise((s) => setTimeout(s, 400));
+  rapport.okrowSansPermis = await lireOkrow();
+  const champs3 = await remplirChamps({ km: "1", zustand: "sonde n332/n333 — refus attendu", bedingungen: true, schaeden: true });
+  if (!champs3.ok) throw new Error(champs3.motif);
+  await dessinerSignature();
+  const avantTentativeRefus = ecritures.length;
+  const etatBtnRefus = await boutonEtat("Übernahme verbindlich unterschreiben");
+  rapport.boutonUebernahmeSansPermis = etatBtnRefus;
+  // Tentative de clic MALGRÉ le disabled : la porte doit tenir même forcée.
+  await page.evaluate(() => {
+    const btn = [...document.querySelectorAll(".modal button.btn-prim")].find((b) => b.innerText.includes("Übernahme verbindlich unterschreiben"));
+    if (btn) btn.click();
+  });
+  await new Promise((s) => setTimeout(s, 500));
+  rapport.ecrituresApresTentativeRefus = ecritures.length - avantTentativeRefus;
+  await page.screenshot({ path: join(repo, "r12-test72-D-refus-sans-permis.jpeg"), type: "jpeg", quality: 85 });
+  await fermerModal();
+  await new Promise((s) => setTimeout(s, 300));
+
+  // ---------- 5) ENTRÉE 6 : upload du protocole PAPIER à la Zuordnung ----------
+  const ouvertPapier = await page.evaluate((kz) => {
+    const cartes = [...document.querySelectorAll(".kf-item")];
+    const carte = cartes.find((c) => (c.querySelector(".kf-item-t")?.innerText || "").includes(kz));
+    if (!carte) return { ok: false, motif: "carte véhicule introuvable (papier)" };
+    const conteneur = carte.parentElement || carte;
+    const btn = [...conteneur.querySelectorAll("button")].find((b) => b.innerText.includes("Übergabeprotokoll hochladen"));
+    if (!btn) return { ok: false, motif: "bouton 'Übergabeprotokoll hochladen' introuvable", boutons: [...conteneur.querySelectorAll("button")].map((b) => b.innerText) };
+    btn.click();
+    return { ok: true };
+  }, KENNZEICHEN);
+  if (!ouvertPapier.ok) throw new Error(ouvertPapier.motif);
+  await new Promise((s) => setTimeout(s, 500));
+  rapport.categoriePreselectionnee = await page.evaluate(() => document.querySelector(".modal select.inp")?.value || null);
+  const inputFichier = await page.$(".modal input[type=file]");
+  if (!inputFichier) throw new Error("input[type=file] introuvable (papier)");
+  const avantUpload = ecritures.length;
+  await inputFichier.uploadFile(fichierProt);
+  let up = 0; while (ecritures.length === avantUpload && up < 20) { await new Promise((s) => setTimeout(s, 300)); up++; }
+  if (ecritures.length === avantUpload) throw new Error("aucune écriture après l'upload du protocole papier");
+  await new Promise((s) => setTimeout(s, 400));
+  rapport.documentsApresUploadPapier = await page.evaluate(() =>
+    [...document.querySelectorAll(".modal .kf-item")].map((e) => e.innerText.replace(/\s+/g, " ").trim()).filter(Boolean).slice(0, 6));
+  await page.screenshot({ path: join(repo, "r12-test72-E-papier-protokoll.jpeg"), type: "jpeg", quality: 85 });
+
+  // ---------- 6) LE VERDICT ----------
+  const derniereEcriture = ecritures[ecritures.length - 1]?.valeur || {};
+  const vehicule = (derniereEcriture.fahrzeuge || []).find((f) => f.kennzeichen === KENNZEICHEN);
+  rapport.etatFinalVehicule = vehicule ? { id: vehicule.id, mitarbeiterId: vehicule.mitarbeiterId } : null;
+  rapport.protokolleDuVehicule = (derniereEcriture.protokolle || []).filter((p) => p.kennzeichen === KENNZEICHEN)
+    .map((p) => ({ art: p.art, maName: p.maName, selbstAbholung: p.selbstAbholung }));
+  rapport.erreursConsole = console_.slice(0, 20);
+
+  const positifOk = rapport.okrowGueltig && rapport.okrowGueltig.warte === false
+    && !rapport.boutonUebernahmeGueltig.disabled
+    && rapport.toastUebernahme && /übernommen/i.test(rapport.toastUebernahme)
+    && rapport.toastRueckgabe && /zurückgegeben/i.test(rapport.toastRueckgabe);
+  const negatifOk = rapport.okrowSansPermis && rapport.okrowSansPermis.warte === true
+    && rapport.boutonUebernahmeSansPermis.disabled === true
+    && rapport.ecrituresApresTentativeRefus === 0;
+  const papierOk = rapport.categoriePreselectionnee === "uebergabeprotokoll"
+    && rapport.documentsApresUploadPapier && rapport.documentsApresUploadPapier.length > 0;
+  const vehiculeLibreALaFin = rapport.etatFinalVehicule && rapport.etatFinalVehicule.mitarbeiterId === null;
+
+  rapport.verdict = (positifOk && negatifOk && papierOk && vehiculeLibreALaFin)
+    ? "VERT — TEST 72 : cycle Übernahme→Rückgabe signé (P-R01-VOLLZEIT, permis valable), refus tenu au bouton DISABLED (P-R01-TEILZEIT80, sans permis, zéro écriture même en forçant le clic), upload Übergabeprotokoll papier à la Zuordnung (entrée 6) — tous confirmés à l'écran sur P-R12-PROTOKOLL, véhicule rendu libre."
+    : "ROUGE — voir positifOk/negatifOk/papierOk/vehiculeLibreALaFin dans le detail du rapport";
+} catch (e) {
+  rapport.fehler = String(e && e.message || e);
+} finally {
+  await nav.close();
+}
+
+const cible = join(repo, "docs", "AUTOPILOT", "V10", "R12-TEST72-PROTOKOLL-PROBE.json");
+writeFileSync(cible, JSON.stringify(rapport, null, 1), "utf8");
+console.log(JSON.stringify(rapport, null, 1));

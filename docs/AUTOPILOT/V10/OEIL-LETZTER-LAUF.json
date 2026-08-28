@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-08-28T08:39:20.718Z",
+  "joue_le": "2026-08-28T09:53:18.362Z",
   "base": "http://localhost:4173",
   "cellules": [
     {
@@ -103,8 +103,8 @@
         "L6": true,
         "L6_herites": 0
       },
-      "pixels": "IDENTIQUES",
-      "empreinte": "9746d45cbc4c53c2",
+      "pixels": "ECART",
+      "empreinte": "e74e6d2765ff69c4",
       "details": {
         "L2_fautifs": [],
         "L2_nombre": 0,
@@ -132,8 +132,8 @@
         "L6": true,
         "L6_herites": 0
       },
-      "pixels": "IDENTIQUES",
-      "empreinte": "3687937198fa4522",
+      "pixels": "ECART",
+      "empreinte": "3b7c3d9d7f4ce136",
       "details": {
         "L2_fautifs": [],
         "L2_nombre": 0,
@@ -161,8 +161,8 @@
         "L6": true,
         "L6_herites": 0
       },
-      "pixels": "IDENTIQUES",
-      "empreinte": "3687937198fa4522",
+      "pixels": "ECART",
+      "empreinte": "3b7c3d9d7f4ce136",
       "details": {
         "L2_fautifs": [],
         "L2_nombre": 0,
@@ -177,5 +177,5 @@
       }
     }
   ],
-  "verdict": "VERT"
+  "verdict": "ROUGE"
 }

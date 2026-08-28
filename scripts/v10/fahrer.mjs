@@ -21,13 +21,22 @@
 //  chaque mesureur a son couloir et ne vole la session de personne.
 // ============================================================
 import puppeteer from "puppeteer-core";
-import { chromePfad, profilPfad } from "./gemeinsam.mjs";
+import { chromePfad, profilPfad, menueBereit } from "./gemeinsam.mjs";
 
 const BASE = "https://josan-cockpit.de";
 let nav = null, page = null;
 
-/** Le navigateur du tick : ouvert une fois, rendu ensuite. */
-export async function ecran({ neu = false, viewport = { width: 1600, height: 1100 } } = {}) {
+/** Le navigateur du tick : ouvert une fois, rendu ensuite.
+ *
+ *  28.08, geste 2 : le premier chargement passe par « WIRD GELADEN » (texte
+ *  fixe pendant plusieurs secondes — `stabil()` seul le prend a tort pour
+ *  calme) PUIS, sur un compte a plusieurs roles, par la porte « Profil
+ *  wahlen » (des <button class="pw-tile">, jamais un div[onclick] — hors
+ *  du vocabulaire de `klick()`). Sans ce geste, `ecran()` rendait cette
+ *  porte fermee a TOUT tick lance sur le profil administrator/master de
+ *  la campagne. `menueBereit` (gemeinsam.mjs, deja eprouve par les sondes
+ *  SCHIRM) attend le menu et traverse la porte elle-meme si necessaire. */
+export async function ecran({ neu = false, viewport = { width: 1600, height: 1100 }, profil = "Administrator" } = {}) {
   if (page && !neu) return page;
   if (!nav) {
     nav = await puppeteer.launch({
@@ -40,6 +49,25 @@ export async function ecran({ neu = false, viewport = { width: 1600, height: 110
     page.on("pageerror", (e) => fehler.push("PAGEERROR " + String(e).slice(0, 300)));
   }
   await page.goto(BASE + "/", { waitUntil: "domcontentloaded" });
+  // `menueBereit` decide sur « pas de side-nav = ecran de choix » — vrai
+  // pendant DEUX ecrans distincts et successifs : le splash « WIRD
+  // GELADEN » (texte fixe, hors de la portee de `stabil()`), PUIS une
+  // interruption « Profil wird geladen » ou les tuiles <button.pw-tile>
+  // n'existent pas ENCORE. Un clic tente pendant ce deuxieme creux ne
+  // trouve rien, `klickText` rend false sans bruit, et `menueBereit`
+  // attend ensuite 45 s un menu qui ne viendra jamais. On attend donc le
+  // FAIT (le menu est deja la, OU au moins une tuile de profil existe)
+  // avant de lui confier le clic.
+  for (let i = 0; i < 60; i++) {
+    const pret = await page.evaluate(() => {
+      const t = document.body.innerText || "";
+      if (t.includes("WIRD GELADEN")) return false;
+      return !!document.querySelector(".side-nav") || !!document.querySelector("button.pw-tile");
+    }).catch(() => false);
+    if (pret) break;
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  await menueBereit(page, 45, profil);
   await stabil(page);
   return page;
 }

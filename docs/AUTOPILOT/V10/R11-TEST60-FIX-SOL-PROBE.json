@@ -1,0 +1,10 @@
+{
+ "am": "2026-08-28T10:15:53.521Z",
+ "fehler": null,
+ "avant": "📦\nP-TEST40-Kegel\nM-DAFD86 · Sonstiges\nGruppe: Sonstiges\n5 im Lager · 5 draußen\nAusgeben / Zurücknehmen🖨 Einzeletikett",
+ "aktionSheetAvant": "📦 P-TEST40-Kegel\n×\n📦M-DAFD86\nSonstiges · Einheit: Stück\n5 im Lager\n5 draußen (auf Baustellen)\nBestand gesamt: 10\n🖨 Etikett drucken\nAktuell auf Baustellen:\n🚧 T12-A\n1\n🚧 T12-C\n2\n🚧 P-R11-BAU\n2\nAusgeben = aus dem Lager RAUS auf eine Baustelle. Zurücknehmen = zurück INS Lager.\n➡ Materialausgabe starten\n↩ Zurücknehmen (zurück ins Lager)",
+ "baustelleReglee": true,
+ "formulaireAvantEnvoi": "📦 P-TEST40-Kegel\n×\n📦M-DAFD86\nSonstiges · Einheit: Stück\n5 im Lager\n5 draußen (auf Baustellen)\nBestand gesamt: 10\n🖨 Etikett drucken\nAktuell auf Baustellen:\n🚧 T12-A\n1\n🚧 T12-C\n2\n🚧 P-R11-BAU\n2\nVON WELCHER BAUSTELLE ZURÜCK? *\nT12-A (1)\nT12-C (2)\nP-R11-BAU (2)\nMENGE *\nZUSTAND BEI RÜCKGABE *\nEinsatzbereit\nGebraucht\nBeschädigt\nUnvollständig\nDefekt\nDOKUMENTATION / NOTIZ\n✓ Zurücknehmen\nAbbrechen",
+ "toast": "✓ Zurück ins Lager · 1",
+ "apres": "📦\nP-TEST40-Kegel\nM-DAFD86 · Sonstiges\nGruppe: Sonstiges\n6 im Lager · 4 draußen\nAusgeben / Zurücknehmen🖨 Einzeletikett"
+}

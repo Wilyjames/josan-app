@@ -1,0 +1,265 @@
+// ============================================================
+//  V10 · R07 — A10/A13 : LE MEDICAL LOESCHBAR (ENTREE 74), ENFIN CLIQUE.
+//
+//  K-0079 laissait ce point nomme : « le medical loeschbar (entree 74)
+//  reste VU au code/ecran (tick anterieur) mais jamais CLIQUE (aucune
+//  suppression jouee) — a faire sous A10/A13 ». Ce tick le joue
+//  entierement, avec le pilote officiel (fahrer.mjs) :
+//    1) depose un document medical SUPPLEMENTAIRE (2e exemplaire du meme
+//       type) sur P-R01-WERKSTUDENT (fixture permanente R01, jamais
+//       touchee par ce dossier) — le document Pflicht d'origine reste
+//       intact, la planbarkeit du fixture n'est jamais en jeu ;
+//    2) clique "Oeffnen (protokolliert)" — verifie le protocole DSGVO ;
+//    3) clique "loeschen" — verifie la boite de confirmation AVEC mot a
+//       saisir (LOESCHEN), le contrat de lib/frage.js ;
+//    4) confirme, verifie la disparition ET la trace (state:eventlog,
+//       aktion=dokument_geloescht) ;
+//    5) contre-epreuve : l'etat revient identique a l'avant (meme nombre
+//       de documents medicaux pour ce Mitarbeiter).
+//
+//  Usage : node scripts/v10/oeil/r07-a10-medizinisch-loeschen-probe.mjs
+// ============================================================
+import { writeFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { ecran, klick, stabil, text, bild, schliessen, fehler } from "../fahrer.mjs";
+
+const ici = dirname(fileURLToPath(import.meta.url));
+const repo = join(ici, "..", "..", "..");
+const CIBLE_MA = "P-R01-WERKSTUDENT";
+const MARQUEUR_AUSGESTELLT = "2020-01-01";
+const MARQUEUR_ABLAUF = "2099-01-01";
+
+const rapport = { am: new Date().toISOString(), etapes: [] };
+
+function setzeInput(page, selector, wert) {
+  return page.evaluate((sel, w) => {
+    const el = document.querySelector(sel);
+    if (!el) return false;
+    const proto = el.tagName === "SELECT" ? window.HTMLSelectElement.prototype : window.HTMLInputElement.prototype;
+    const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
+    setter.call(el, w);
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+    return true;
+  }, selector, wert);
+}
+
+try {
+  const page = await ecran();
+  const t0 = await text(page);
+  rapport.session_ok = t0.includes("Mein Konto") && t0.includes("Showroom");
+  if (!rapport.session_ok) throw new Error("le menu lateral (Mein Konto/Showroom) n'est pas rendu — session absente");
+
+  // -------- Etat AVANT, lu au pont window.storage --------
+  const avant = await page.evaluate(async (nomCible) => {
+    const rep = await window.storage.get("state:verwaltung", true);
+    const v = rep && rep.value ? JSON.parse(rep.value) : {};
+    const rl = await window.storage.get("app:stammdaten", true);
+    const s = rl && rl.value ? JSON.parse(rl.value) : {};
+    const ma = (s.mitarbeiter || []).find((m) => m.name === nomCible);
+    const typById = new Map((v.dokumentTypen || []).map((t) => [t.id, t]));
+    const meds = (v.maDokumente || []).filter((d) => !d.deletedAt && ma && d.mitarbeiterId === ma.id
+      && (typById.get(d.typId) || {}).kategorie === "medizinisch");
+    const log = await window.storage.get("state:eventlog", true);
+    const lg = log && log.value ? JSON.parse(log.value) : [];
+    return {
+      maId: ma ? ma.id : null,
+      medDocsAnzahl: meds.length,
+      medizinischZugriffeAnzahl: (v.medizinischZugriffe || []).length,
+      eventlogAnzahl: lg.length,
+    };
+  }, CIBLE_MA);
+  rapport.avant = avant;
+  if (!avant.maId) throw new Error(CIBLE_MA + " introuvable dans app:stammdaten");
+
+  // -------- Navigation : PERSONAL & KOSTEN > Medizin. Unterlagen --------
+  const okNav = await klick("Medizin. Unterlagen");
+  if (!okNav) throw new Error("clic 'Medizin. Unterlagen' a echoue");
+  const t1 = await text(page);
+  if (!t1.includes("MEDIZINISCHE UNTERLAGEN") || !t1.includes("ZUGRIFFSPROTOKOLL"))
+    throw new Error("l'ecran Medizinisch ne s'est pas rendu");
+  await bild("r07-a10-01-ecran-medizinisch.jpeg", page);
+  rapport.etapes.push({ pas: "navigation", ok: true });
+
+  // -------- Ajouter un 2e exemplaire (marqueur de test) --------
+  const okOuvrir = await klick("Hochladen");
+  if (!okOuvrir) throw new Error("clic '+ Hochladen' a echoue");
+  await stabil(page, { minMs: 300 });
+
+  const okMa = await page.evaluate((nom) => {
+    const sel = [...document.querySelectorAll("select")].find((s) =>
+      [...s.options].some((o) => o.textContent.trim() === nom));
+    if (!sel) return false;
+    const opt = [...sel.options].find((o) => o.textContent.trim() === nom);
+    const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
+    setter.call(sel, opt.value);
+    sel.dispatchEvent(new Event("change", { bubbles: true }));
+    return true;
+  }, CIBLE_MA);
+  if (!okMa) throw new Error("selection du Mitarbeiter dans le formulaire a echoue");
+
+  const dateInputsOk = await page.evaluate((ausgestellt, ablauf) => {
+    const dates = [...document.querySelectorAll('input[type="date"]')];
+    if (dates.length < 2) return false;
+    const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+    setter.call(dates[0], ausgestellt); dates[0].dispatchEvent(new Event("input", { bubbles: true }));
+    setter.call(dates[1], ablauf); dates[1].dispatchEvent(new Event("input", { bubbles: true }));
+    return true;
+  }, MARQUEUR_AUSGESTELLT, MARQUEUR_ABLAUF);
+  if (!dateInputsOk) throw new Error("saisie des dates a echoue");
+
+  const typChoisi = await page.evaluate(() => {
+    const sel = [...document.querySelectorAll("select")][1];
+    return sel ? sel.options[sel.selectedIndex].textContent.trim() : null;
+  });
+  rapport.type_choisi = typChoisi;
+
+  const okSpeichern = await klick("Speichern");
+  if (!okSpeichern) throw new Error("clic 'Speichern' a echoue");
+  const tApresSave = await text(page);
+  if (!tApresSave.includes("gespeichert")) rapport.toast_speichern_absent = true;
+  await bild("r07-a10-02-apres-depot.jpeg", page);
+  rapport.etapes.push({ pas: "depot_2e_exemplaire", ok: true, type: typChoisi });
+
+  // -------- Localiser le nouvel item (celui qui NE porte PAS "2031") --------
+  const cible = await page.evaluate((nom) => {
+    const items = [...document.querySelectorAll(".kf-item")].filter((it) =>
+      (it.innerText || "").includes(nom) && !(it.innerText || "").includes("2031"));
+    return items.length === 1 ? items[0].innerText.slice(0, 200) : (items.length + " candidats");
+  }, CIBLE_MA);
+  rapport.item_cible_identifie = cible;
+
+  // -------- Oeffnen (protokolliert) --------
+  const okOeffnen = await page.evaluate((nom) => {
+    const items = [...document.querySelectorAll(".kf-item")].filter((it) =>
+      (it.innerText || "").includes(nom) && !(it.innerText || "").includes("2031"));
+    const item = items[0];
+    if (!item) return false;
+    const btn = [...item.querySelectorAll("button")].find((b) => (b.innerText || "").includes("Öffnen"));
+    if (!btn) return false;
+    btn.click();
+    return true;
+  }, CIBLE_MA);
+  if (!okOeffnen) throw new Error("clic 'Oeffnen (protokolliert)' introuvable sur le nouvel item");
+  await stabil(page, { minMs: 500 });
+  const tApresOeffnen = await text(page);
+  rapport.toast_protokolliert_vu = /protokolliert|Zugriff protokolliert/.test(tApresOeffnen);
+  await bild("r07-a10-03-apres-oeffnen.jpeg", page);
+
+  // Lire QUI est nomme dans le Zugriffsprotokoll pour cette ligne fraiche.
+  const zugriffLigne = await page.evaluate(() => {
+    const rows = [...document.querySelectorAll(".tbl tbody tr")];
+    if (!rows.length) return null;
+    return rows[0].innerText.replace(/\n/g, " · ");
+  });
+  rapport.zugriffsprotokoll_premiere_ligne = zugriffLigne;
+  rapport.etapes.push({ pas: "oeffnen_protokolliert", ok: true });
+
+  // -------- Loeschen : la boite de confirmation avec mot a saisir --------
+  const okClicLoesch = await page.evaluate((nom) => {
+    const items = [...document.querySelectorAll(".kf-item")].filter((it) =>
+      (it.innerText || "").includes(nom) && !(it.innerText || "").includes("2031"));
+    const item = items[0];
+    if (!item) return false;
+    const btn = item.querySelector("button.del");
+    if (!btn) return false;
+    btn.click();
+    return true;
+  }, CIBLE_MA);
+  if (!okClicLoesch) throw new Error("clic sur le bouton loeschen (🗑) introuvable");
+  await stabil(page, { minMs: 400 });
+
+  const boite = await page.evaluate(() => {
+    const modal = document.querySelector(".modal-bg .modal");
+    if (!modal) return null;
+    const btnOk = [...modal.querySelectorAll("button")].find((b) => (b.innerText || "").includes("löschen") || (b.innerText || "").includes("OK"));
+    return {
+      titre: (modal.querySelector(".modal-h b") || {}).innerText || null,
+      texte: (modal.querySelector("p") || {}).innerText || null,
+      exige_un_mot: !!modal.querySelector('input[placeholder]'),
+      bouton_ok_desactive_avant_saisie: btnOk ? btnOk.disabled : null,
+    };
+  });
+  rapport.boite_confirmation = boite;
+  if (!boite || !boite.exige_un_mot) throw new Error("la boite de confirmation n'exige aucun mot a saisir — ecart avec le contrat de lib/frage.js");
+  if (boite.bouton_ok_desactive_avant_saisie !== true)
+    rapport.DEFAUT_bouton_actif_avant_saisie = true;
+  await bild("r07-a10-04-boite-confirmation.jpeg", page);
+
+  const okSaisieMot = await page.evaluate(() => {
+    const modal = document.querySelector(".modal-bg .modal");
+    const inp = modal && modal.querySelector('input[placeholder]');
+    if (!inp) return false;
+    const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+    setter.call(inp, "LÖSCHEN");
+    inp.dispatchEvent(new Event("input", { bubbles: true }));
+    return true;
+  });
+  if (!okSaisieMot) throw new Error("saisie du mot LÖSCHEN a echoue");
+  await stabil(page, { minMs: 300 });
+
+  const boutonApresMot = await page.evaluate(() => {
+    const modal = document.querySelector(".modal-bg .modal");
+    const btn = modal && [...modal.querySelectorAll("button")].find((b) => (b.innerText || "").includes("löschen") || (b.innerText || "").includes("OK"));
+    return btn ? { disabled: btn.disabled, texte: btn.innerText } : null;
+  });
+  rapport.bouton_apres_saisie_mot = boutonApresMot;
+
+  const okConfirme = await page.evaluate(() => {
+    const modal = document.querySelector(".modal-bg .modal");
+    const btn = modal && [...modal.querySelectorAll("button")].find((b) => (b.innerText || "").includes("löschen") || (b.innerText || "").includes("OK"));
+    if (!btn || btn.disabled) return false;
+    btn.click();
+    return true;
+  });
+  if (!okConfirme) throw new Error("clic sur 'OK, löschen' impossible (bouton absent ou desactive)");
+  await stabil(page, { minMs: 500 });
+  const tApresLoeschen = await text(page);
+  rapport.toast_geloescht_vu = /gelöscht/.test(tApresLoeschen);
+  await bild("r07-a10-05-apres-loeschen.jpeg", page);
+  rapport.etapes.push({ pas: "loeschen_confirme", ok: true });
+
+  // -------- Contre-epreuve : etat revenu identique --------
+  const apres = await page.evaluate(async (nomCible, maId) => {
+    const rep = await window.storage.get("state:verwaltung", true);
+    const v = rep && rep.value ? JSON.parse(rep.value) : {};
+    const typById = new Map((v.dokumentTypen || []).map((t) => [t.id, t]));
+    const meds = (v.maDokumente || []).filter((d) => !d.deletedAt && d.mitarbeiterId === maId
+      && (typById.get(d.typId) || {}).kategorie === "medizinisch");
+    const log = await window.storage.get("state:eventlog", true);
+    const lg = log && log.value ? JSON.parse(log.value) : [];
+    const dernieres = lg.slice(-5).map((e) => ({ aktion: e.aktion, akteur: e.akteur, rolle: e.rolle, ref: e.ref }));
+    return {
+      medDocsAnzahl: meds.length,
+      medizinischZugriffeAnzahl: (v.medizinischZugriffe || []).length,
+      eventlogAnzahl: lg.length,
+      dernieres_lignes_eventlog: dernieres,
+    };
+  }, CIBLE_MA, avant.maId);
+  rapport.apres = apres;
+
+  rapport.contre_epreuve = {
+    medDocsAnzahl_identique: apres.medDocsAnzahl === avant.medDocsAnzahl,
+    zugriffe_a_augmente_de_1: apres.medizinischZugriffeAnzahl === avant.medizinischZugriffeAnzahl + 1,
+    eventlog_a_augmente_dau_moins_2: apres.eventlogAnzahl >= avant.eventlogAnzahl + 2, // dokument_erfasst + dokument_geloescht
+  };
+
+  rapport.verdict = rapport.contre_epreuve.medDocsAnzahl_identique
+    && rapport.contre_epreuve.zugriffe_a_augmente_de_1
+    && rapport.contre_epreuve.eventlog_a_augmente_dau_moins_2
+    && boite.exige_un_mot
+    ? "VERT" : "A_EXAMINER";
+
+  rapport.erreurs_console = fehler.slice();
+  console.log(JSON.stringify(rapport, null, 2));
+} catch (e) {
+  rapport.erreur = String((e && e.message) || e);
+  rapport.erreurs_console = fehler.slice();
+  console.log(JSON.stringify(rapport, null, 2));
+  process.exitCode = 1;
+} finally {
+  const cible = join(repo, "docs", "AUTOPILOT", "V10", "R07-A10-MEDIZINISCH-LOESCHEN.json");
+  writeFileSync(cible, JSON.stringify(rapport, null, 1), "utf8");
+  await schliessen();
+}
