@@ -129,8 +129,47 @@ export const probe = {
   //  provoque, elle-même, aucune ligne rouge.
   // ----------------------------------------------------------
   joue: async (page, o) => {
-    await page.goto(o.base, { waitUntil: "networkidle2" });
-    await o.attendre(3000);
+    // ----------------------------------------------------------
+    //  n°396 (28.08) — LA NAVIGATION ATTENDAIT UN SILENCE QUE CETTE APP
+    //  NE FAIT PAS. `networkidle2` exige 500 ms à deux connexions ou
+    //  moins ; or le démarrage tire une RAFALE de ~30 lectures
+    //  `/rest/v1/app_state` (une requête par clé : chaque `plan:week:*`,
+    //  `state:ist`, `state:lohnsaetze`, `state:antraege`, `app:stammdaten`…)
+    //  et le filet des 15 s posé par n°342 la REJOUE sans fin. Il faut
+    //  donc viser un creux ENTRE deux rafales, et personne ne le garantit.
+    //
+    //  MESURÉ avant d'être corrigé (scripts/v10/tmp/k71-netzruhe-diagnose.mjs,
+    //  même couloir, trois passages en production, 28.08) : le même écran
+    //  coûte 0,9 / 0,9 / 3,8 s en `domcontentloaded` et 11,4 / 18,2 /
+    //  21,2 s en `networkidle2`. Sous un plafond DUR de 30 s, sans
+    //  reprise, et sous une campagne à six mesureurs en parallèle
+    //  (Wortlaut 187), 21 s franchit 30 s : cette sonde rendait ROUGE
+    //  DEUX LAUFS SUR QUATRE, 0/1 assertion, sur un « Navigation timeout
+    //  of 30000 ms exceeded » étranger au Wortlaut 35 qu'elle juge.
+    //
+    //  On fait donc ce que le pilote officiel de la maison fait déjà
+    //  (fahrer.mjs) : charger, puis attendre LE FAIT. Et le `attendre(3000)`
+    //  qui suivait est parti avec — c'était lui, le délai fixe que n°387
+    //  avait banni de tout le reste de ce fichier sans monter jusqu'ici.
+    //
+    //  L'ATTENTE NE PEUT PAS ÊTRE « le menu est là » : l'assertion
+    //  suivante affirme l'ABSENCE d'un formulaire de connexion, et une
+    //  absence lue trop tôt est un FAUX VERT. On attend donc que l'app
+    //  ait TRANCHÉ entre ses trois issues — menu, choix de profil, ou
+    //  connexion — avant de la prendre au mot.
+    // ----------------------------------------------------------
+    await page.goto(o.base, { waitUntil: "domcontentloaded", timeout: 60000 });
+    const entschieden = await wartenAuf(page, () => {
+      if ((document.body.innerText || "").includes("WIRD GELADEN")) return false;
+      return !!document.querySelector(".side-nav")
+        || !!document.querySelector("button.pw-tile")
+        || !!document.querySelector("input[type=password]");
+    }, 60);
+    o.ok(entschieden,
+      "l'app a TRANCHÉ entre ses trois issues (menu latéral, choix de profil, ou formulaire de connexion) "
+      + "— sans ce fait, « aucun formulaire de connexion » ne prouverait qu'une lecture trop tôt");
+    if (!entschieden) return;
+
     const surLaMaison = await page.evaluate(() => !document.querySelector("input[type=password]"));
     o.ok(surLaMaison, "le profil V10 arrive connecté (aucun formulaire de connexion)");
     if (!surLaMaison) return;

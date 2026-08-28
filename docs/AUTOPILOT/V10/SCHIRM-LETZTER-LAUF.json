@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-08-28T16:37:28.615Z",
+  "joue_le": "2026-08-28T16:52:32.062Z",
   "base": "https://josan-cockpit.de",
   "mode": "PRODUKTION",
   "sondes": [
@@ -8,6 +8,10 @@
       "origine": "R01 · A15 (Wortlaut 35 — aucune fonction sans code, nulle part)",
       "verdict": "VERT",
       "assertions": [
+        {
+          "ok": true,
+          "phrase": "l'app a TRANCHÉ entre ses trois issues (menu latéral, choix de profil, ou formulaire de connexion) — sans ce fait, « aucun formulaire de connexion » ne prouverait qu'une lecture trop tôt"
+        },
         {
           "ok": true,
           "phrase": "le profil V10 arrive connecté (aucun formulaire de connexion)"
@@ -64,7 +68,7 @@
     "lebt": true,
     "grund": "l'ecran « Profil wählen » est rendu : la session vit, le profil reste a choisir",
     "zustand": "profilwahl",
-    "sekunden": 12.6,
+    "sekunden": 5.5,
     "gesehen": {
       "seitenleiste": false,
       "profilwahl": true,
