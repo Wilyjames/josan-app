@@ -4434,3 +4434,34 @@ rendu n'est complète que si elle croise DEUX instruments indépendants
 même rechargé plusieurs fois, peut cacher un défaut au lieu de le
 révéler. K-0158 avait conclu « aucun défaut » sur la foi du seul écran ;
 K-0168 le corrige avec son histoire plutôt que de l'effacer.
+
+## 28.08 (soir, Berlin, sonnet) — un dossier INSTRUIT recompile peut etre plus perime que celui qu'il remplace
+
+Ce tick a recu un dossier instruit R01 fraichement recompile (21:00) dont
+la section V. VERDICT s'arretait a TEST 46 et concluait « TOUT LE RESTE
+DE LA BATTERIE ET DU SCENARIO : NON JOUE ». Avant de croire ce texte et
+de rejouer TEST 44 a 53 depuis zero (perdant une journee entiere de
+travail deja fait), une lecture de KAMPAGNE-STAND.json ->
+revier_stand.R01 a montre l'inverse : les neuf TESTs sont tous joues et
+verts, la batterie A1-A15 est quasiment close, seul le dernier bord
+d'A12 (Schicht a cheval sur minuit) reste ouvert, mis de cote deux fois
+pour saturation machine (K-0174/K-0175).
+
+CAUSE : la source qui alimente la recompilation du Greffier
+(docs/AUTOPILOT/V10/DOSSIERS/R01.md) s'etait deja figee une fois le
+27.08 soir — un tick l'avait explicitement note en ecrivant un
+paragraphe CORRECTIF juste apres la V. VERDICT perimee, disant que
+l'autorite courante etait KAMPAGNE-STAND.json et le BAUJOURNAL, pas ce
+fichier. La recompilation du 28.08 a 21:00 a repris LE MEME texte fige,
+sans que ce correctif change quoi que ce soit au probleme de fond : la
+source (DOSSIERS/R01.md) n'a jamais ete remise a jour, seulement
+commentee a cote.
+
+REGLE A GARDER : quand un dossier INSTRUIT affirme qu'un Revier est
+tres en retard sur ce qu'on croit savoir par ailleurs, verifier
+D'ABORD KAMPAGNE-STAND.json -> revier_stand.<R> avant de rejouer quoi
+que ce soit depuis zero — un texte compile a une heure recente n'est
+pas forcement une source plus fraiche que le registre qu'il est cense
+resumer. Correction de fond (mettre a jour DOSSIERS/R01.md lui-meme)
+laissee au tick qui a la main sur le Greffier — hors mandat d'un tick
+de MESURE sur R01.
