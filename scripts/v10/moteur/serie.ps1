@@ -193,7 +193,14 @@ function PoolPflegen {
   foreach ($s in @($p.starten)) {
     if ($s.typ -ne "revier") { continue }   # le jugement est la boucle, pas le pool
     if (Test-Path $Stop) { return }
-    $r = $s.revier
+    # LES DEUX ORTHOGRAPHES, ENCORE (28.08, mesure au premier lancement) :
+    # les familles et le plan disent « R1 », mais les dossiers instruits
+    # s'ecrivent sur DEUX CHIFFRES — R01, R07, R08. Sans cette conversion,
+    # les neuf premiers Reviere etaient sautes « faute de dossier » et
+    # seuls R11+ tournaient, par pure coincidence d'ecriture. Le motif
+    # etait juste, la cause etait moi.
+    $n = [int]($s.revier -replace '^R', '')
+    $r = "R{0:D2}" -f $n
     # 1. le dossier instruit du Revier
     & node "scripts/v10/greffier/greffier.mjs" "--dossier" $r 2>$null | Out-Null
     $doss = Join-Path $Repo ("docs\AUTOPILOT\V10\INSTRUIT\{0}.md" -f $r)
