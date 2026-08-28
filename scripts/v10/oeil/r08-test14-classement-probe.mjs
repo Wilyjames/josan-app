@@ -30,7 +30,7 @@ const COFFRE = join(homedir(), "JosanV10", "rollen-konten.credential.xml");
 const MAIL = "p-rolle-master@josan-test.invalid";
 const NOM_TEST = "P-R08-BAUSTELLE";
 const QUALI_NOM = "Sakra-Schein (R08 probe)";
-const CANDIDAT_NOM = "P-R01-VOLLZEIT";
+const CANDIDAT_NOM = "P-R01-TEILZEIT80"; // P-R01-VOLLZEIT est deja EINGEPLANT en fixture permanente sur ce Kasten (K-0089) — jamais "libre", donc jamais classable
 
 function geheimnis() {
   const pw = execFileSync("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", `
@@ -96,8 +96,8 @@ try {
   const dejaPosee = await page.evaluate((nom) => document.body.innerText.includes(nom), QUALI_NOM);
   if (!dejaPosee) {
     const zertOk = await page.evaluate((candidat, qualiNom) => {
-      const secs = [...document.querySelectorAll("section, div")].filter((s) => (s.innerText || "").includes("NACHWEISE & ZERTIFIKATE"));
-      const sec = secs.sort((a, b) => a.innerText.length - b.innerText.length)[0];
+      const hdr = [...document.querySelectorAll("*")].find((e) => (e.textContent || "").trim() === "NACHWEISE & ZERTIFIKATE JE MITARBEITER");
+      const sec = hdr ? hdr.closest("section.sec") : null;
       if (!sec) return "section introuvable";
       const sel = sec.querySelector("select.inp");
       if (!sel) return "select maId introuvable";
