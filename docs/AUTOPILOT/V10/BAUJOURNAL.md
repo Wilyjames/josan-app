@@ -4402,3 +4402,35 @@ tenter au prochain tick), la Schicht à cheval sur minuit et la clôture
 rétroactive réelle (hors mandat d'une mesure), le transversal du lieu,
 puis deux passages sans défaut neuf avant que R01 puisse prétendre à
 SEC.
+
+## 28.08 (soir, Berlin) — R01, sous-bord 401 : ne pas s'arrêter au miroir du navigateur
+
+Le rejeu formel du sous-bord 401 d'A7 (K-0158 le laissait ouvert, machine
+trop chargée jusqu'ici) a d'abord buté sur un bug de la sonde elle-même :
+la construction finale de `sortie` référençait `grundlohn_avant`, une
+variable qui n'existe pas — la vraie variable s'appelle `avant`. Le script
+plantait donc APRÈS avoir imprimé toutes ses mesures utiles (`dit(...)`)
+mais AVANT sa ligne VERDICT et sa capture d'écran. Corrigé en une ligne
+(`grundlohn_avant: avant`).
+
+La leçon la plus importante n'est pas ce bug, mais ce que le rejeu a
+révélé une fois corrigé : la sonde vérifie le « sol rendu » en relisant
+le champ à l'écran après un rechargement — mais l'écran peut mentir sans
+le savoir, en affichant un miroir local (offline-first) au lieu de l'état
+serveur réel. Une lecture REST INDÉPENDANTE, faite hors du navigateur
+avec le même compte de rôle, a montré que le serveur portait réellement
+`std=18` (version 66) là où l'écran, à un instant donné, affichait tantôt
+18 tantôt 17 selon l'ordre des reloads — et que ce n'était pas un artefact
+d'affichage : le défaut n404 (déposé au registre, K-0169) est réel, causé
+par `ausstandMerken()` qui met en file une écriture refusée pour cause de
+session morte exactement comme une écriture hors ligne, et cette file est
+rejouée automatiquement à la reconnexion — contredisant le message
+« Sitzung abgelaufen — nicht gesendet » et le commentaire du code
+lui-même (écrit pour n339) qui dit cette promesse « fausse sur un 401 ».
+
+RÈGLE À GARDER : pour un bord qui touche à l'argent, la preuve du sol
+rendu n'est complète que si elle croise DEUX instruments indépendants
+(ici : l'écran ET une lecture REST directe du serveur) — un seul miroir,
+même rechargé plusieurs fois, peut cacher un défaut au lieu de le
+révéler. K-0158 avait conclu « aucun défaut » sur la foi du seul écran ;
+K-0168 le corrige avec son histoire plutôt que de l'effacer.
