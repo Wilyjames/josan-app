@@ -17,7 +17,7 @@ déclencheur manquant.
 | fichier | ligne | promesse | texte |
 |---|---|---|---|
 | src/modules/dateien/components/BaustellenPostfach.jsx | 807 | 7 Tage | Aus dem Lager auf DIESE Baustelle ausgegeben und noch nicht zurück — per QR verfolgt. „⏰“ = Einsatz laut Plan  |
-| src/modules/fuhrpark/repository.js | 718 | 3 Wochen | HU/AU-Termin vereinbart — TÜV läuft in 3 Wochen ab |
+| src/modules/fuhrpark/repository.js | 728 | 3 Wochen | HU/AU-Termin vereinbart — TÜV läuft in 3 Wochen ab |
 | src/modules/material/components/MaterialVerfolgung.jsx | 555 | 7 Tage | Aus dem Lager auf eine Baustelle ausgegeben und noch nicht zurück. „Überfällig“ = Einsatz laut Plan vorbei ODE |
 
 ## Annexe, sans verdict : les textes qui promettent « automatisch »

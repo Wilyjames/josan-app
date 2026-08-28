@@ -1,0 +1,174 @@
+// ============================================================
+//  V10 · R12 · A1 — LA MATRICE DES RÔLES DU FUHRPARK, À L'ÉCRAN.
+//
+//  Dossier R12, rubrique A1 : "Qui assigne, qui reprend, qui lit (le
+//  Kraftstoff-Manager en lecture seule, 23), qui fait le protocole
+//  self-service ; ecran ET reseau." Cette sonde prend la moitié
+//  structurelle (qui ÉCRIT, qui LIT SEULEMENT), sur le modèle déjà
+//  éprouvé par lohn-a1-schreibrecht-cloture-rollen.schirm.mjs (K-0099,
+//  K-0107) : lire l'état RENDU du DOM (fieldset[disabled], le bandeau
+//  "Nur-Lese-Zugriff"), jamais muter une donnée réelle. Le réseau
+//  (une écriture refusée par l'écran mais acceptée par la base) reste
+//  hors de cette sonde, comme pour le précédent de Lohn — à mesurer
+//  par un futur tick, jamais par un PATCH brut.
+//
+//  MÉCANISME LU (FuhrparkBereich.jsx l.1440-1469) : nurLesen =
+//  !darfFuhrparkSchreiben(drole). Si nurLesen, TOUT le contenu du
+//  Fuhrpark est enveloppé dans <fieldset disabled> et un bandeau
+//  "Nur-Lese-Zugriff: Du siehst den kompletten Fuhrpark, kannst aber
+//  nichts ändern." apparaît. Sinon, rien de tout cela n'est rendu.
+//
+//  TROIS RÔLES (rollen-konten.mjs, étendu ce tick) :
+//    · fuhrpark      — FUHRPARK_SCHREIBT le nomme → ÉCRIT (pas de
+//                      fieldset disabled, pas de bandeau)
+//    · kraftstoff    — Wortlaut 23 → LECTURE SEULE (fieldset disabled
+//                      + bandeau, sur TOUTES les vues fz*)
+//    · einsatzleiter — Wortlaut 11 → ACCÈS mais PAS dans
+//                      FUHRPARK_SCHREIBT → LECTURE SEULE aussi (menu
+//                      présent, contenu grisé)
+//
+//  Usage : node scripts/v10/oeil/r12-a1-fuhrpark-rollen-probe.mjs
+// ============================================================
+import puppeteer from "puppeteer-core";
+import { execFileSync } from "node:child_process";
+import { writeFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { homedir, tmpdir } from "node:os";
+import process from "node:process";
+import { chromePfad } from "../gemeinsam.mjs";
+import { ROLLEN } from "./rollen-konten.mjs";
+
+const ici = dirname(fileURLToPath(import.meta.url));
+const repo = join(ici, "..", "..", "..");
+const COFFRE = join(homedir(), "JosanV10", "rollen-konten.credential.xml");
+
+function geheimnis() {
+  const pw = execFileSync("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", `
+    $c = Import-Clixml '${COFFRE}'
+    $b = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($c.Password)
+    try { [Console]::Out.Write([Runtime.InteropServices.Marshal]::PtrToStringBSTR($b)) }
+    finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($b) }`], { encoding: "utf8" }).trim();
+  if (!pw) throw new Error("coffre des comptes de role vide — rejouer rollen-konten.mjs");
+  return pw;
+}
+
+async function naviLancen(marke) {
+  for (let essai = 1; essai <= 5; essai++) {
+    try {
+      return await puppeteer.launch({
+        executablePath: chromePfad(), headless: "new", timeout: 120000, protocolTimeout: 180000,
+        userDataDir: join(tmpdir(), "v10-r12-a1-" + marke + "-" + process.pid + "-" + essai),
+        args: ["--no-first-run", "--no-sandbox"],
+        defaultViewport: { width: 1440, height: 1000 },
+      });
+    } catch (e) {
+      console.log("  lancement Chrome, essai " + essai + "/5 : " + String(e).slice(0, 110));
+      await new Promise((s) => setTimeout(s, 6000));
+    }
+  }
+  throw new Error("Chrome ne se lance pas apres 5 essais");
+}
+
+const pw = geheimnis();
+const CIBLES = [
+  { drole: "fuhrpark", attendu: "ECRIT" },
+  { drole: "kraftstoff", attendu: "LECTURE-SEULE" },
+  { drole: "einsatzleiter", attendu: "LECTURE-SEULE" },
+];
+// Une vue de chaque famille du Wortlaut A15 (170:permis, 5/6:protocole,
+// flotte/TÜV, coûts) — pas les onze, la structure de garde est UNIQUE
+// (un seul nurLesen enveloppe tout FuhrparkBereich), donc un échantillon
+// suffit à la prouver sans rejouer onze fois le même mécanisme.
+const VUES = [
+  { label: "Fahrzeugliste", bouton: "Fahrzeug hinzufügen" },
+  { label: "Führerscheine", bouton: null },
+  { label: "TÜV & Wartung", bouton: null },
+];
+const rapport = { am: new Date().toISOString(), rollen: {} };
+let rouges = 0;
+
+for (const cible of CIBLES) {
+  const r = ROLLEN.find((x) => x.drole === cible.drole);
+  if (!r) { rapport.rollen[cible.drole] = { fehler: "role absent de ROLLEN — rejouer rollen-konten.mjs" }; rouges += 1; continue; }
+  const nav = await naviLancen(cible.drole);
+  let verdict = "?", detail = {};
+  try {
+    const page = await nav.newPage();
+    await page.goto("https://josan-cockpit.de/", { waitUntil: "domcontentloaded", timeout: 60000 });
+    await new Promise((s) => setTimeout(s, 2500));
+    await page.focus("input[type=email]");
+    await page.keyboard.sendCharacter(r.mail);
+    await page.focus("input[type=password]");
+    await page.keyboard.sendCharacter(pw);
+    await page.evaluate(() => document.querySelector("form button[type=submit]").click());
+    let dedans = false;
+    for (let i = 0; i < 20 && !dedans; i++) {
+      await new Promise((s) => setTimeout(s, 900));
+      dedans = await page.evaluate(() => !document.querySelector("input[type=password]"));
+    }
+    if (!dedans) throw new Error("connexion n'aboutit pas");
+    let ancre = false;
+    for (let i = 0; i < 60 && !ancre; i++) {
+      ancre = await page.evaluate(() => {
+        const t = document.body.innerText;
+        return t.includes("Mein Konto") && t.includes("Showroom");
+      });
+      if (!ancre) await new Promise((s) => setTimeout(s, 1000));
+    }
+    if (!ancre) throw new Error("menu jamais rendu (ancre Mein Konto/Showroom absente)");
+
+    detail.vues = {};
+    let toutesVuesLues = true;
+    for (const vue of VUES) {
+      const clicOuvert = await page.evaluate((label) => {
+        const c = [...document.querySelectorAll("[data-view],[data-v],button,a,li")]
+          .find((e) => (e.getAttribute("data-view") || e.getAttribute("data-v")) === label
+            || (e.innerText || "").trim() === label);
+        if (!c) return false; c.click(); return true;
+      }, vue.label);
+      if (!clicOuvert) { detail.vues[vue.label] = { fehler: "menu introuvable" }; toutesVuesLues = false; continue; }
+      await new Promise((s) => setTimeout(s, 2500));
+      const etat = await page.evaluate((boutonTexte) => {
+        const main = document.querySelector("main") || document.body;
+        const bandeau = /Nur-Lese-Zugriff/.test(main.innerText || "");
+        const fieldsetDisabled = !!main.querySelector("fieldset[disabled]");
+        const boutonPresent = boutonTexte
+          ? [...main.querySelectorAll("button")].some((b) => (b.innerText || "").includes(boutonTexte))
+          : null;
+        return { bandeau, fieldsetDisabled, boutonPresent };
+      }, vue.bouton);
+      detail.vues[vue.label] = etat;
+    }
+
+    const nurLesenPartout = Object.values(detail.vues).every((v) => v.bandeau && v.fieldsetDisabled);
+    const ecritPartout = Object.values(detail.vues).every((v) => !v.bandeau && !v.fieldsetDisabled);
+
+    if (cible.attendu === "ECRIT") {
+      const ok = toutesVuesLues && ecritPartout && detail.vues["Fahrzeugliste"].boutonPresent === true;
+      verdict = ok ? "vert " : "ROUGE";
+      detail.motif = ok
+        ? "aucune vue ne porte fieldset[disabled] ni le bandeau Nur-Lese-Zugriff ; 'Fahrzeug hinzufügen' present"
+        : "ecart structurel — voir detail.vues";
+    } else {
+      const ok = toutesVuesLues && nurLesenPartout;
+      verdict = ok ? "vert " : "ROUGE";
+      detail.motif = ok
+        ? "les trois vues portent fieldset[disabled] + le bandeau Nur-Lese-Zugriff"
+        : "ecart structurel — voir detail.vues";
+    }
+  } catch (e) {
+    verdict = "ROUGE"; detail = { fehler: String(e).slice(0, 200) };
+  } finally { await nav.close(); }
+  if (verdict.trim() === "ROUGE") rouges += 1;
+  rapport.rollen[cible.drole] = { attendu: cible.attendu, verdict: verdict.trim(), ...detail };
+  console.log(`  ${verdict} ${cible.drole.padEnd(14)} ${detail.motif || detail.fehler || ""}`);
+}
+
+const cible = join(repo, "docs", "AUTOPILOT", "V10", "R12-A1-FUHRPARK-ROLLEN-PROBE.json");
+writeFileSync(cible, JSON.stringify(rapport, null, 1), "utf8");
+console.log(JSON.stringify(rapport, null, 1));
+console.log(rouges === 0
+  ? "VERT · fuhrpark ecrit structurellement, kraftstoff et einsatzleiter sont en lecture pure sur le Fuhrpark (fieldset disabled + bandeau)."
+  : `ROUGE · ${rouges}/${CIBLES.length} role(s) en ecart.`);
+process.exit(rouges === 0 ? 0 : 1);

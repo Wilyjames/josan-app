@@ -8,13 +8,17 @@
 //  CHAQUE rôle à l'écran, et la production ne portait qu'un seul rôle
 //  de test (droleListe replie sur ["master"]).
 //
-//  LES CINQ RÔLES, choisis pour couvrir les quatre réponses possibles
-//  à la question d'A1 sur le Lohn (DISPO_ALLOW, src/lib/roles.js) :
+//  LES SEPT RÔLES, choisis pour couvrir A1 sur plusieurs Reviere — les
+//  cinq d'origine (Lohn, R01) plus deux ajoutés le 28.08 pour R12
+//  (Fuhrpark, Wortlaut 23) :
 //    · master        Administrator      — voit TOUT, diagnose comprise
 //    · chefin        Geschäftsführung   — voit tout SAUF diagnose
 //    · lohn          Lohnbuchhaltung    — le métier : lohnauto+lohn+lohnmonat+loehne
-//    · einsatzleiter Einsatzleitung     — lohnauto SEUL (le cas le plus fin)
+//    · einsatzleiter Einsatzleitung     — lohnauto SEUL côté Lohn ; côté Fuhrpark,
+//                                          accès (Wortlaut 11) mais LECTURE SEULE
 //    · verwaltung    Verwaltung         — témoin négatif : aucune vue de paie
+//    · kraftstoff    Kraftstoff         — Fuhrpark ENTIER en LECTURE SEULE (Wortlaut 23)
+//    · fuhrpark      Fuhrpark           — le métier : Fuhrpark ENTIER, ÉCRIT
 //
 //  LE SECRET : un seul mot de passe, tiré au hasard à la création,
 //  posé au coffre DPAPI de Windows (%USERPROFILE%\JosanV10\
@@ -24,7 +28,7 @@
 //  présent n'est PAS re-créé ni son mot de passe changé.
 //
 //  CE QUE CE SCRIPT NE FAIT PAS : toucher un compte réel. Il ne crée et
-//  ne modifie que les cinq adresses @josan-test.invalid ci-dessous.
+//  ne modifie que les sept adresses @josan-test.invalid ci-dessous.
 //  Ces comptes partent au reset final, comme les P-R01-*.
 //
 //  Usage : node scripts/v10/oeil/rollen-konten.mjs [--pruefen]
@@ -48,6 +52,8 @@ export const ROLLEN = [
   { drole: "lohn", mail: "p-rolle-lohn@josan-test.invalid", was: "Lohnbuchhaltung — le metier de la paie" },
   { drole: "einsatzleiter", mail: "p-rolle-einsatzleiter@josan-test.invalid", was: "Einsatzleitung — lohnauto SEUL" },
   { drole: "verwaltung", mail: "p-rolle-verwaltung@josan-test.invalid", was: "Verwaltung — temoin negatif, aucune vue de paie" },
+  { drole: "kraftstoff", mail: "p-rolle-kraftstoff@josan-test.invalid", was: "Kraftstoff — Fuhrpark entier en lecture seule (Wortlaut 23)" },
+  { drole: "fuhrpark", mail: "p-rolle-fuhrpark@josan-test.invalid", was: "Fuhrpark — le metier, Fuhrpark entier en ecriture" },
 ];
 
 const COFFRE = join(homedir(), "JosanV10", "rollen-konten.credential.xml");

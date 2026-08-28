@@ -1,15 +1,35 @@
-# DOSSIER INSTRUIT · KONSTAT K-0069 — compile le 2026-08-28 13:03
+# DOSSIER INSTRUIT · KONSTAT K-0071 — compile le 2026-08-28 13:26
 
 L'entree du registre, verbatim :
 
-    {"id":"K-0069","am":"2026-08-28T08:46:21.420Z","art":"konstat","defekt":"n390","schluessel":"R12|la-cascade-de-suppression-dun-vehicule-laisse-dokumente-orphelins","revier":"R12","was":"docs/TEST-ULTIME/RETEST-QUEUE.md l.236 (RESERVE, constat de CODE jamais rejoue a l'ecran, TEST 70) CONFIRME A L'ECRAN CE TICK (MESURE, sonnet). Geste : vehicule P-R12-ORPHAN cree (Fahrzeugliste), document uebergabeprotokoll pose dans son Fahrzeugpostfach (fahrzeugDokumentAnlegen, sans signature - contrairement a protokolleAnlegen qui l'exige), vehicule supprime (boite a mot LOESCHEN). Preuve : le CORPS MEME de l'ecriture reseau (PATCH app_state, key=state:fuhrpark) que ce clic 'Loeschen' a produite en production porte encore l'entree dokumente (id 409d8024-4f3f-44ad-8804-89d0636eb884, fahrzeugId 9b25cc23-8a58-470d-96d6-f7a756435819) alors que ce meme fahrzeugId a disparu du tableau fahrzeuge dans la MEME ecriture. repository.js l.359 (loeschen) filtre fahrzeuge/zuordnungen/ereignisse/kfzKosten/versicherungen mais jamais dokumente ni protokolle : le code cite par la ligne RESERVE dit vrai, et le geste a l'ecran le confirme, capture par capture (l236-A vehicule cree, l236-B document visible au Postfach, l236-C toast Fahrzeug geloescht + ecriture reseau).","reverification":"loi anti-simplification (re-verifie chaque heritage) : la ligne l.236 citait AUSSI fahrzeugAnfragen comme orphelin possible - FAUX. fahrzeugAnfrageStellen (repository.js l.407) ne porte PAS de fahrzeugId ({id, maId, maName, grund, status}) : c'est une demande D'UN Mitarbeiter, jamais liee a un vehicule precis, donc rien n'y devient orphelin par une suppression de vehicule. Seuls dokumente et protokolle portent un fahrzeugId reel.","nicht_gespielt":"protokolle (Uebergabe/Ruecknahme signes) n'a pas ete rejoue - protokollAnlegen exige une signature au doigt (unterschriftId Pflicht, logic.js protokollFehler l.597), hors portee d'un geste simple ; le meme defaut de cascade s'y applique au code (repository.js l.359 ne filtre pas non plus protokolle) mais reste NON prouve a l'ecran pour cette collection precise. Aucune correction de code : un tick de MESURE ne corrige jamais (contrat, geste 4) - le fix revient a un tick de JUGEMENT.","residu":"DEUX vehicules-orphelins-de-test restent en production, poses par ce tick et un essai anterieur avorte a la meme heure (creation reussie, ecriture de suppression non capturee par la sonde faute d'un bouton Speichern ambigu, corrige depuis) : au moins un document dokumente orphelin (fahrzeugId 9b25cc23-...) confirme rester dans state:fuhrpark.dokumente. Un tick de JUGEMENT qui corrige la cascade DEVRA aussi purger ce residu nommement, pas seulement corriger le code pour l'avenir.","dossier_instruit":"docs/AUTOPILOT/V10/INSTRUIT/R12.md","preuve":"docs/AUTOPILOT/V10/R12-CASCADE-ORPHELINS-PROBE.json ; l236-A-vehicule-cree.jpeg ; l236-B-document-pose.jpeg ; l236-C-apres-suppression.jpeg ; scripts/v10/oeil/r12-cascade-orphelins-probe.mjs"}
+    {"id":"K-0071","am":"2026-08-28T07:55:02.563Z","couloir":"A","schluessel":"schirm|lohn-wortlaut35-psa-code","was":"la sonde lohn-wortlaut35-psa-code est ROUGE en production","origine":"R01 · A15 (Wortlaut 35 — aucune fonction sans code, nulle part)","fehl":["erreur console jamais declaree : [realtime] app_state_rt : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz socket closed: 1000 @ https://josan-cockpit.de/assets/kanalstatus-DnI9P-sA.js"]}
 
-(aucune clause citee par l'entree)
+Les clauses citees, verbatim :
+
+[→ (35) AUCUNE FONCTION SANS CODE, NULLE PART.
+   Le catalogue codé (100 SI … 425 WS HFE) n'est pas seulement la liste des
+   menus : c'est la SEULE écriture admise dans les données. Les anciennes
+   graphies (« 100 SiPO », « ATWS-BED », « HFE », « SA-UV », « Helfer FA »,
+   « Koordinator ») sont EFFACÉES : toute semaine lue est réécrite en écriture
+   officielle (unpackWeek / weekEinsaetze), les barèmes Lohn et les fiches PSA
+   sont re-clés par code, et une chaîne qui ne désigne aucune fonction codée
+   est effacée — rien sans code ne remonte au Lohn. La reconnaissance des
+   vieilles graphies ne survit qu'en interne, comme moteur de migration.]
+
+« meme le baustelle postfach doit etre optimser par raport a sa structure est etre mieuxen osmose avec l reste de l app..ajoute tout dans le cahier de charge »
 
 CE QUE LES CAMPAGNES ANTERIEURES DISENT DEJA DE CE FAIT (n372) :
 
-    docs/TEST-ULTIME/RETEST-QUEUE.md:236 — | **P2** | **NEUVE — la cascade de suppression d'un véhicule laisse `protokolle` et `dokumente` orphelins** | **CONFIRMÉ À L'ÉCRAN LE 28.08** (dossier R12, tick MESURE, `n°390`). Geste : véhicule `P-R12-ORPHAN` créé (Fahrzeugliste), document `uebergabeprotokoll` posé dans son Fahrzeugpostfach (`fahr…
-    docs/TEST-ULTIME/SZENARIEN.md:94 — …ler) ; Kraftstoff-Anfrage (autre profil) ; NO-REENTRY de la suppression ; `protokolle`/`dokumente` hors cascade **constatés au code, non rejoués** ; surfaces comptables laissées **avec motif** |
+    docs/AUTOPILOT/V10/BAUJOURNAL.md:2934 — worker précédent avait corrigé `lohn-wortlaut35-psa-code.schirm.mjs`
+    docs/AUTOPILOT/V10/REGISTER/KONSTATE.jsonl:64 — …e rendu, 2,2 s a 8,1 s, l ecart meme qui faisait le hasard. lohn-verlauf-temoin : VERT 18/18. lohn-wortlaut35-psa-code : 1/2 ROUGE (navigation), puis 4/5 ROUGE (le SOLL recopie tombe enfin a decouvert), puis VERT 5/5 une fois le SOLL lu a la source. La Porte, huit marches, en DEPLOY : VERTE le 28.08…
+    docs/AUTOPILOT/V10/BAUJOURNAL.md:2397 — UNE FRONTIÈRE SE TRAVERSE (Wortlaut 176). Ce correctif ne touche pas le Lohn : il touche le chrome de TOUTE l'app. Prouvé sur deux écrans du Lohn, il ne serait pas prouvé. D'où une sonde neuve et permanente, chrome-handy-daumen.schirm.mjs, qui rejoue 375 px sur QUATRE modules étrangers : Wochenplan,…
+    docs/AUTOPILOT/V10/BAUJOURNAL.md:2728 — `lohn-wortlaut35-psa-code` (une sonde jamais committée, orpheline d'un
+    docs/AUTOPILOT/V10/BAUJOURNAL.md:2750 — rouge) ; `lohn-verlauf-temoin` VERT 18/18 ; `lohn-wortlaut35-psa-code`
+    docs/AUTOPILOT/V10/BAUJOURNAL.md:2943 — · `lohn-wortlaut35-psa-code` — VERT, VERT (5/5 les deux fois). Le
+    docs/AUTOPILOT/V10/REGISTER/KONSTATE.jsonl:35 — …":"konstat","revier":"R01","was":"BRANCHER --profil SUR P7 (Wortlaut 180, Q20b) A FAIT MENTIR UNE SONDE ANONYME EN PRODUCTION. Mesure au premier lauf reel de la Porte apres le cablage du 27.08 soir : node scripts/v10/porte/porte.mjs --deploy rend P7 ROUGE sur lohn-ohne-sitzung (14/15 assertions), mo…
+    docs/AUTOPILOT/V10/REGISTER/KONSTATE.jsonl:50 — …ministrator). ROUGE-AVANT rejoue DEUX fois : 44 fautifs sur lohn-monat-module_handy, 34 sur lohn-nachweis_handy (SCHIRM-N382-ROUGE.json). VERT-APRES dans la Porte elle-meme : P7, sonde lohn-ecran-oeil 36/36 assertions, ZERO fautif aux deux ecrans, 15 hors_cible comptes (SCHIRM-N382-VERT.json). TRAVE…
+    docs/AUTOPILOT/V10/REGISTER/KONSTATE.jsonl:53 — …uessel":"n384|la-marche-P7-rougit-pour-le-cache-pas-pour-le-code","was":"La marche P7 de la Porte (SCHIRM --produktion, le verdict de production) rougit sur la sonde lohn-panne pour une cause etrangere au code qu'elle juge. lohn-panne coupe elle-meme le reseau et DECLARE jusqu'a 20 lignes de refus (…
+    docs/AUTOPILOT/V10/REGISTER/KONSTATE.jsonl:56 — …de 20, auraient ete deux ROUGES de plus cette nuit, sur un code que personne n'avait touche. (5) VERT-APRES : PORTE VERTE huit marches, P7 24 sondes de production jouees, AUCUNE sautee, zero erreur console non declaree, lohn-panne 15/15 dont la garde neuve (PORTE-N384-VERTE.json, SCHIRM-N384-P7-VER…
 
 Un fait deja constate ne se re-declare pas : il se CITE, et le tick
 juge ce qui a CHANGE depuis. Ces lignes sont servies, jamais jugees ;
@@ -17,4 +37,4 @@ va les lire a la source avant d'ecrire qu'un fait est neuf.
 
 Le contrat du worker : docs/AUTOPILOT/V10/PROMPT-MOTEUR.md.
 A la cloture : une entree de cloture (art clot) au registre qui a
-porte ce fait, citant le schluessel "R12|la-cascade-de-suppression-dun-vehicule-laisse-dokumente-orphelins".
+porte ce fait, citant le schluessel "schirm|lohn-wortlaut35-psa-code".
