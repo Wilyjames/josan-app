@@ -1,18 +1,34 @@
-# V10 · DIGEST (généré le 2026-08-27 22:56)
+# V10 · DIGEST (généré le 2026-08-28 12:03)
 
 L'état du chantier en une page, calculé, jamais tenu à la main.
 
-ÉTAT DES ORGANES : complétude VERTE (gardes G1/G4/G6/G7) · Porte
-VERTE (CONTROLE, 2026-08-27 22:22) · Œil VERT · SCHIRM VERT (PRODUKTION).
+ÉTAT DES ORGANES : complétude ROUGE (gardes G1/G4/G6/G7) · Porte
+ROUGE (DEPLOY, 2026-08-28 09:34) · Œil ROUGE · SCHIRM VERT (PRODUKTION).
 
 DOSSIERS : 26/26 rédigés.
 
 PRÉ-PHASE CORRECTIONS : 21 lignes ouvertes héritées de la v6
-(détail : VORPHASE.md), plus l'ADOPTION du worker 88 : 3 fichiers
+(détail : VORPHASE.md), plus l'ADOPTION du worker 88 : 19 fichiers
 modifiés non commités dans l'arbre :
+  docs/AUTOPILOT/V10/INSTRUIT/R01.md
+  docs/AUTOPILOT/V10/INSTRUIT/R07.md
+  docs/AUTOPILOT/V10/INSTRUIT/R08.md
+  docs/AUTOPILOT/V10/INSTRUIT/R11.md
+  docs/AUTOPILOT/V10/INSTRUIT/R12.md
   docs/AUTOPILOT/V10/MIGRATIONS-WACHE-LETZTER-LAUF.json
+  docs/AUTOPILOT/V10/R12-TEST72-PROTOKOLL-PROBE.json
   docs/AUTOPILOT/V10/REGISTER/KONSTATE.jsonl
+  docs/AUTOPILOT/V10/SCHIRM-LETZTER-LAUF.json
   docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md
+  docs/TEST-ULTIME/RETEST-QUEUE.md
+  scripts/v10/oeil/n370-lohnsaetze-probe.mjs
+  scripts/v10/oeil/n370-lohnsatz-schreiben.mjs
+  scripts/v10/oeil/r12-test72-protokoll-probe.mjs
+  scripts/v10/oeil/r07-a2-planbar-kette-probe.mjs
+  scripts/v10/oeil/r08-test13-24-zukunft-probe.mjs
+  scripts/v10/oeil/r11-test24-material-bilanz-probe.mjs
+  scripts/v10/oeil/r11-test24-material-controle.mjs
+  scripts/v10/oeil/r11-test24-scout.mjs
 
 FICHIERS DE WILFRID, jamais touchés par le chantier : .claude/launch.json,
 package.json, package-lock.json, capacitor.config.json, la Stellungnahme.
