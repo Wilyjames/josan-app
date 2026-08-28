@@ -24,7 +24,7 @@
 //  moteur, c'est un fantome.
 // ============================================================
 
-import { spawnSync } from "node:child_process";
+import { spawn } from "node:child_process";
 import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -50,12 +50,28 @@ const log = (was) => {
 
 const stopGesetzt = () => existsSync(STOP);
 
+// LE PARALLELISME ETAIT EN TROMPE-L'OEIL (mesure du 28.08). Promise.all
+// lance bien les quatre couloirs ensemble, mais `spawnSync` BLOQUE la
+// boucle d'evenements de Node, qui est mono-thread : des qu'un couloir
+// lancait un outil — SCHIRM ~60 s, l'Oeil ~30 s — les trois autres
+// etaient FIGES. Le journal le montrait : les couloirs ne se
+// chevauchaient jamais. Ils etaient serialises depuis le premier jour,
+// sous un mot qui promettait le contraire — la famille du n368.
+// `spawn` asynchrone rend au concept ce que le code lui devait.
 function werkzeug(nom, args, timeoutMin = 20) {
-  const r = spawnSync("node", args, {
-    cwd: repo, shell: false, encoding: "utf8",
-    timeout: timeoutMin * 60000, maxBuffer: 64 * 1024 * 1024,
+  return new Promise((fertig) => {
+    const p = spawn("node", args, { cwd: repo, shell: false });
+    let aus = "", tot = false;
+    const uhr = setTimeout(() => { tot = true; try { p.kill(); } catch { /* deja mort */ } }, timeoutMin * 60000);
+    const sammle = (d) => { aus += d; if (aus.length > 65536) aus = aus.slice(-65536); };
+    p.stdout.on("data", sammle);
+    p.stderr.on("data", sammle);
+    p.on("error", (e) => { clearTimeout(uhr); fertig({ ok: false, code: -1, ausgabe: String(e).slice(-4000) }); });
+    p.on("close", (code) => {
+      clearTimeout(uhr);
+      fertig({ ok: code === 0 && !tot, code, ausgabe: aus.slice(-4000) + (tot ? `\n[abattu : ${timeoutMin} min]` : "") });
+    });
   });
-  return { ok: r.status === 0, code: r.status, ausgabe: ((r.stdout || "") + (r.stderr || "")).slice(-4000) };
 }
 
 const liesJson = (p) => { try { return JSON.parse(readFileSync(join(repo, p), "utf8")); } catch { return null; } };
@@ -74,7 +90,7 @@ async function messfensterFrei() {
 async function couloirA() {
   while (!stopGesetzt()) {
     if (await messfensterFrei()) {
-      const r = werkzeug("schirm", ["scripts/v10/schirm/schirm.mjs", "--produktion"]);
+      const r = await werkzeug("schirm", ["scripts/v10/schirm/schirm.mjs", "--produktion"]);
       const rapport = liesJson("docs/AUTOPILOT/V10/SCHIRM-LETZTER-LAUF.json");
       let rouges = 0;
       for (const s of (rapport && rapport.sondes) || []) {
@@ -120,8 +136,8 @@ async function couloirB() {
     const kennung = existsSync(index) ? buildKennungAusIndex(readFileSync(index, "utf8")) : null;
     if (kennung && kennung !== dernierBuild && await messfensterFrei()) {
       log(`B: build neuf (${kennung}) — l'Oeil regarde`);
-      const oeil = werkzeug("oeil", ["scripts/v10/oeil/oeil.mjs", "--serveur"], 10);
-      const mobil = werkzeug("mobil", ["scripts/v10/oeil/mobil.mjs"], 10);
+      const oeil = await werkzeug("oeil", ["scripts/v10/oeil/oeil.mjs", "--serveur"], 10);
+      const mobil = await werkzeug("mobil", ["scripts/v10/oeil/mobil.mjs"], 10);
       dernierBuild = kennung;
       const rapport = liesJson("docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json");
       for (const c of (rapport && rapport.cellules) || []) {
@@ -165,7 +181,7 @@ async function couloirC() {
     }
     for (const [nom, args] of outils) {
       if (stopGesetzt()) break;
-      const r = werkzeug(nom, args, 15);
+      const r = await werkzeug(nom, args, 15);
       if (!r.ok) {
         log(`C: ${nom} ROUGE (exit ${r.code})`);
         try { lege("C", { schluessel: `outil|${nom}`, was: `l'outil ${nom} sort rouge (exit ${r.code})`, queue: r.ausgabe.slice(-600) }); }
@@ -173,7 +189,7 @@ async function couloirC() {
       }
     }
     // Le docket du Juge : chaque prediction echue devient un constat.
-    const richter = werkzeug("docket", ["scripts/v10/richter/richter.mjs"]);
+    const richter = await werkzeug("docket", ["scripts/v10/richter/richter.mjs"]);
     for (const ligne of richter.ausgabe.split("\n").filter((l) => l.includes("a juger :"))) {
       const m = ligne.match(/\((\d+)\).*echue le (\d{4}-\d{2}-\d{2})/);
       if (m) try { lege("C", { schluessel: `urteil|${m[1]}|${m[2]}`, was: ligne.trim() }); } catch { /* deja depose */ }
@@ -191,7 +207,7 @@ async function couloirD() {
       try {
         const r = einlesen();
         if (r.gelesen) {
-          werkzeug("greffier", ["scripts/v10/greffier/greffier.mjs"], 5);
+          await werkzeug("greffier", ["scripts/v10/greffier/greffier.mjs"], 5);
           log(`D: ingere ${r.versetzt} constat(s) neuf(s), ${r.doppelt} deja connus`);
         }
       } finally { gib("D", "ronde-einlesen"); }
@@ -208,7 +224,7 @@ async function porteTakt() {
     await schlafen(PORTE_TAKT_MIN * 60000);
     if (stopGesetzt()) break;
     log("PORTE: rejeu du patrimoine (cadence 2 h)");
-    const r = werkzeug("porte", ["scripts/v10/porte/porte.mjs"], 30);
+    const r = await werkzeug("porte", ["scripts/v10/porte/porte.mjs"], 30);
     if (!r.ok) {
       log(`PORTE: ROUGE (exit ${r.code}) — constat depose`);
       try { lege("C", { schluessel: `porte|${new Date().toISOString().slice(0, 10)}`, was: "la Porte est ROUGE au rejeu de cadence", queue: r.ausgabe.slice(-600) }); }

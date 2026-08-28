@@ -720,3 +720,32 @@ describe("v10 · le pilote d'ecran (28.08) — un navigateur, une attente qui ec
     expect(c.replace(/\s+/g, " ")).toContain("n'en reecris pas un");
   });
 });
+
+describe("v10 · la ronde est VRAIMENT parallele (28.08)", () => {
+  it("㊱ aucun spawnSync : il figeait les quatre couloirs a la fois", () => {
+    const r = readFileSync(join(RACINE, "scripts/v10/moteur/ronde.mjs"), "utf8");
+    // Promise.all promettait le parallelisme, spawnSync le tuait : Node
+    // est mono-thread, et un outil de 60 s figeait les trois autres
+    // couloirs. Le mot etait plus grand que la mesure — famille du n368.
+    // On vise l'APPEL et l'IMPORT, jamais le mot : le fichier explique
+    // dans son en-tete pourquoi spawnSync a ete retire, et cette memoire
+    // doit rester lisible.
+    expect(r, "aucun APPEL synchrone").not.toMatch(/spawnSync\s*\(/);
+    expect(r, "et il n'est meme plus importe").not.toMatch(/import[^;]*spawnSync/);
+    expect(r).toContain('import { spawn } from "node:child_process"');
+    // Et chaque appel est ATTENDU : sans await, `ok` serait undefined et
+    // un outil rouge passerait pour vert, en silence.
+    // Tout `werkzeug(` du fichier est soit sa DEFINITION, soit un appel
+    // attendu. Rien d'autre : un appel nu rendrait une promesse, `ok`
+    // serait undefined, et un outil rouge passerait pour vert en silence.
+    const nus = (r.match(/\bwerkzeug\(/g) || []).length
+      - (r.match(/await werkzeug\(/g) || []).length
+      - (r.match(/function werkzeug\(/g) || []).length;
+    expect(nus, "aucun appel a werkzeug sans await").toBe(0);
+    expect((r.match(/await werkzeug\(/g) || []).length).toBeGreaterThanOrEqual(7);
+    // Le timeout survit au passage a l'asynchrone : un outil coince est
+    // toujours abattu, et il le DIT.
+    expect(r).toMatch(/setTimeout\([\s\S]{0,120}p\.kill\(\)/);
+    expect(r).toContain("abattu");
+  });
+});
