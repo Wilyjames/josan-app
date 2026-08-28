@@ -269,11 +269,50 @@ export function aktiveBaustellenNamen(weeks){
 //  ne vident qu'un jour. On ne change pas l'etendue de l'acte le plus
 //  destructeur de l'application pour corriger une etiquette.
 // ============================================================
+// ============================================================
+//  28.08 · DÉFAUT n°400 — LE PLAN COMPTAIT UN JOUR QUE LE CHANTIER
+//  NE CONNAISSAIT PAS.
+//
+//  « Ce jour porte-t-il une Schicht ? » se calculait à QUATRE endroits :
+//  le détail du Kasten (App.jsx l.3163, l.3226), `toggleDay`,
+//  `istLetzteSchicht` ci-dessous — tous les trois d'accord —, et le
+//  mosaïque (l.1966), qui comptait EN PLUS `titles[d]`. Or `setTitle`
+//  (l.2797) pose légitimement le nom dans `titles[0]` quand aucun jour
+//  n'est encore choisi : c'est le seul repli, et la seule prise qui
+//  reste pour rouvrir un Kasten qu'on vient de nommer. Ce repli n'étant
+//  jamais relâché, un Kasten d'UN jour rendait DEUX cartes.
+//
+//  La question est donc posée UNE SEULE FOIS, ici — la leçon du n°326.
+//  Le prédicat reste celui du geste (`uhrzeit || kunde || anr`, SANS
+//  `clean()`, cf. le motif ci-dessus) ; c'est le mosaïque qui vient s'y
+//  aligner, et non l'inverse.
+// ============================================================
+/** Ce jour porte-t-il des DONNÉES de Schicht ? La seule définition. */
+export function tagHatDaten(block,tag){
+  const days=(block&&block.days)||[];
+  const d=Number(tag);
+  if(!Number.isInteger(d)||d<0||d>=days.length)return false;
+  const D=days[d];
+  return !!(D&&(D.uhrzeit||D.kunde||D.anr));
+}
+/** Ce que le mosaïque a le droit de montrer pour ce jour : une Schicht,
+ *  toujours ; le repli de nom SEULEMENT tant que le Kasten n'a aucun
+ *  jour — sinon il n'aurait plus aucune prise (`renderKasten` n'est
+ *  rendu que pour le Kasten ouvert, App.jsx l.4645). */
+export function tagAmBoard(block,tag){
+  if(tagHatDaten(block,tag))return true;
+  const d=Number(tag);
+  const titles=(block&&block.titles)||[];
+  if(!Number.isInteger(d)||!clean(titles[d]))return false;
+  const days=(block&&block.days)||[];
+  for(let i=0;i<days.length;i++)if(tagHatDaten(block,i))return false;
+  return true;
+}
 export function istLetzteSchicht(block,tag){
   const days=(block&&block.days)||[];
   const d=Number(tag);
   if(!days.length||!Number.isInteger(d))return false;
-  return !days.some((x,i)=>i!==d&&!!(x&&(x.uhrzeit||x.kunde||x.anr)));
+  return !days.some((x,i)=>i!==d&&tagHatDaten(block,i));
 }
 // ---------- Flatten & Compute (Name = ABGERECHNET ALS ueberall - Ausnahme: Doppelschicht = GEMELDET ALS) ----------
 // CORRECTION 08.08 (500 scenarios, famille 20) : la garde s'arretait a

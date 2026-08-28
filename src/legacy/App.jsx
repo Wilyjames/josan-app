@@ -49,7 +49,7 @@ import { mitarbeiterEntfernen } from "../lib/stammdaten.js";
 // n°173 — « durchgehend » ne se dit que si les jours se suivent vraiment.
 import { tagesSpanne } from "../lib/spanne.js";
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFor, safeFor } from "../lib/psa.js";
-import { FUNKTIONEN, STATUS, statusLabel, einsaetzeImZeitraum, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, teamHatSakra, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, geplanteSchicht, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, istLetzteSchicht, setDurchfuehrung, setBestaetigungsTor } from "../lib/woche.js";
+import { FUNKTIONEN, STATUS, statusLabel, einsaetzeImZeitraum, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, teamHatSakra, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, geplanteSchicht, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, istLetzteSchicht, tagHatDaten, tagAmBoard, setDurchfuehrung, setBestaetigungsTor } from "../lib/woche.js";
 // n°64 : le Treffpunkt est un champ libre — parfois une adresse, parfois un
 // lien de carte très long. Une seule règle décide ce qui s'affiche et où mène
 // le bouton Route, pour les six écrans qui le montrent.
@@ -1963,7 +1963,11 @@ function wmAva(n){let h=0;const s=String(n||"");for(let i=0;i<s.length;i++)h=(h*
 // pas un statut, il ne s'affiche donc pas comme tel.
 function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onOpen,onAddDay,onDelSchicht}){
   if(!week)return null;
-  const dayActive=(b,d)=>{const D=b.days[d];return !!(clean(D.uhrzeit)||clean(D.kunde)||clean(D.anr)||clean(b.titles[d]));};
+  // n°400 : le mosaique ne decide plus tout seul ce qu'est un jour actif —
+  // il lit la MEME autorite que le detail du Kasten, `toggleDay` et
+  // `istLetzteSchicht` (lib/woche.js#tagAmBoard). Avant, il comptait
+  // `titles[d]` en plus, et un Kasten d'un jour rendait DEUX cartes.
+  const dayActive=(b,d)=>tagAmBoard(b,d);
   const span=(b)=>{const a=[];for(let d=0;d<7;d++)if(dayActive(b,d))a.push(d);return a;};
   const todayISO=isoDay(new Date());
   const days=Array.from({length:7},(_,d)=>({d,dt:dayDate(week.monday,d)}));
@@ -2831,7 +2835,13 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         if(seen.size)aendNotifiziert.current.add(key);}}
     mut(w=>{const b=w.blocks[bi];const D=b.days[d];
     if(D.uhrzeit||D.kunde||D.anr){Object.assign(D,{uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:""});b.titles[d]="";}
-    else{D.uhrzeit="07:00-15:00";b.titles[d]=b.titles.find(Boolean)||"";}});};
+    else{D.uhrzeit="07:00-15:00";b.titles[d]=b.titles.find(Boolean)||"";
+      // n°400 : le repli de nom pose par `setTitle` (l.2797) quand le Kasten
+      // n'avait AUCUN jour a fait son temps — le nom vit desormais sur un
+      // vrai jour. Laisse en place, il restait plante sur un jour vide et le
+      // mosaique y voyait une seconde Schicht. On guerit la DONNEE, pas
+      // seulement l'affichage.
+      for(let i=0;i<7;i++)if(i!==d&&!tagHatDaten(b,i))b.titles[i]="";}});};
   // Émission cloche best-effort (miroir des benachrichtige_* serveur).
   const melde=(n)=>{notificationsRepository.sende(n).catch(e=>console.warn("[plan] notification",e));};
   // A1 : bascule storniert/Ausfall → « Baustelle storniert » au SEUL Mitarbeiter
