@@ -2527,3 +2527,66 @@ bloquée), le sous-bord 401 de A7, l'autre moitié d'A8 (bascule de langue),
 A10 à A12, A14, le reste d'A15 (35, 63, 65, 66 notamment — jamais rejoués
 par une sonde dédiée), le transversal du lieu. Ce tick n'a trouvé AUCUN
 défaut neuf.
+
+## 28.08.2026 · journée (tick de MESURE) — adoption d'un worker mort, puis A14 (LE POIDS) jouée et verte
+
+ADOPTION D'ABORD (contrat, geste 1). L'arbre était sale d'un seul fichier
+moteur, non commité, non tracké : `scripts/v10/schirm/proben/lohn-poids-
+population.schirm.mjs`, 13 assertions, une sonde entièrement écrite (avec
+ses commentaires d'origine, sa doctrine de lecture seule, ses limites
+déclarées) mais jamais lancée, jamais jugée, jamais citée au registre. Un
+worker précédent s'était arrêté net après l'écriture, sans laisser de
+trace de blocage. Lue en entier avant tout geste — rien n'a été réécrit —
+puis adoptée : c'est le travail de CE tick de la faire courir et de la
+juger, exactement comme si elle venait d'être écrite ici.
+
+LE CHOIX ÉTAIT DÉJÀ FAIT PAR LE WORKER MORT. Le `RESTE À JOUER` de R01
+citait A14 (LE POIDS) parmi les rubriques encore vierges ; la sonde
+trouvée correspond exactement à son texte (docs/AUTOPILOT/V10/DOSSIERS/
+R01.md, § A14 : « 69 Mitarbeiter, douze mois, recalcul à l'ouverture ; la
+taille des exports ; l'écran reste servable »). Aucune raison de la
+jeter et d'en écrire une autre : elle est jouable en lecture seule
+(aucun P-R01-*, aucune écriture) et sa doctrine tient.
+
+REJOUÉE DEUX FOIS DE SUITE EN PRODUCTION : `node scripts/v10/schirm/
+schirm.mjs --produktion --profil <profil V10> --filtre lohn-poids-
+population` → VERT, VERT (13/13 les deux fois, résultats identiques).
+
+PROUVÉ, SUR LA POPULATION RÉELLE (aucun semis : le poids se mesure sur ce
+que l'écran porte vraiment) : le module « LOHN-MONAT — AUTOMATISCH »
+recalcule au changement de mois — bouton ‹/›, aucun rechargement de page,
+calcul en mémoire — en 334 ms au plus lent (budget déclaré : 5 s, une
+garde généreuse, pas un chronomètre de performance) ; aucune cellule
+NaN/undefined sur aucun des mois traversés ; la ligne « Summe » égale à
+chaque fois le nombre de lignes réellement rendues, sur TOUT le parcours
+que le sélecteur offre (août 2026 → décembre 2026 → janvier 2027 →
+février 2027, 4 mois — la butée arrière tombe sur le mois courant
+lui-même, `monatVerfuegbar` ne portant que les mois où au moins un
+Einsatz « zählt », cohérent avec l'état d'exploitation déjà noté par les
+ticks précédents) ; le retour au mois de départ, bouton par bouton,
+ramène EXACTEMENT le mois initial (« August 2026 » → … → « August 2026 »)
+; les exports CSV et DATEV du mois courant se déclenchent sans erreur, en
+616 ms et 711 ms (« Lohn-CSV exportiert », « DATEV-Export erstellt »).
+
+ÉCART NOTÉ AVEC LA CLAUSE, ET CE N'EST PAS UN DÉFAUT : le Wortlaut nomme
+« 69 Mitarbeiter, douze mois » comme échelle-cible, mais la production
+mesurée aujourd'hui ne porte qu'une population maximale de 8 lignes (le
+mois le plus chargé, août 2026) et 1 seule ligne sur chacun des trois
+mois suivants. Le bord se lit pour ce qu'il est, comme A14 le dit
+lui-même (« mesure, pas impression ») : la profondeur RÉELLEMENT
+disponible aujourd'hui, pas une supposition de douze mois ni de 69
+Mitarbeiter qui n'existent pas encore dans le calendrier réel.
+
+LIMITE DÉJÀ ÉCRITE DANS LA SONDE ELLE-MÊME, PAS DÉCOUVERTE ICI : elle
+n'intercepte AUCUN téléchargement (même doctrine que TEST 50/51/53,
+n°275/276) — elle mesure le temps entre le clic et le toast de succès (le
+poids du CALCUL), pas la taille des fichiers exportés. Une mesure séparée
+de la taille des fichiers reste à faire si un tick futur le juge utile.
+
+AUCUN DÉFAUT NEUF.
+
+RESTE À JOUER POUR R01 : A1 (branche authentifiée, structurellement
+bloquée), le sous-bord 401 de A7, l'autre moitié d'A8 (bascule de
+langue), A10 à A12, le reste d'A15 (35, 63, 65, 66 — jamais rejoués par
+une sonde dédiée), le transversal du lieu, puis deux passages sans
+défaut neuf avant que R01 puisse prétendre à SEC.

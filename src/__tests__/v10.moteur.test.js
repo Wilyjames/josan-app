@@ -300,6 +300,27 @@ describe("v10 · moteur KETTE — les pieces sont reellement cablees", () => {
     expect(REGISTER.konstate).toEqual({ datei: "KONSTATE.jsonl", praefix: "K" });
   });
 
+  it("⑯ter les comptes de role : leur outil n'agit jamais a l'import (28.08)", async () => {
+    const src = SRC("scripts/v10/oeil/rollen-konten.mjs");
+    // Mesure du 28.08 : rollen-probe.mjs importe ROLLEN pour ne pas
+    // recopier la liste — et l'import rejouait TOUTE la creation de
+    // comptes en production. Un module qui AGIT a l'import n'est pas un
+    // module ; la garde le dit, et ce banc l'empeche de disparaitre.
+    expect(src, "le main est garde par le chemin d'appel").toContain("import.meta.url === pathToFileURL(process.argv[1]).href");
+    // Le secret ne sort jamais : rien n'imprime le mot de passe.
+    expect(src, "le mot de passe ne s'imprime jamais").not.toMatch(/console\.log\([^)]*\bpw\b/);
+    // Les cinq roles couvrent les quatre reponses de DISPO_ALLOW sur la
+    // paie — dont le TEMOIN NEGATIF, sans lequel « tout le monde voit »
+    // passerait pour un succes.
+    const { ROLLEN } = await import("../../scripts/v10/oeil/rollen-konten.mjs");
+    const droles = ROLLEN.map((r) => r.drole);
+    expect(droles).toContain("verwaltung");   // le temoin negatif
+    expect(droles).toContain("einsatzleiter"); // le cas partiel (lohnauto seul)
+    expect(droles).toContain("lohn");
+    expect(ROLLEN.every((r) => r.mail.endsWith("@josan-test.invalid")),
+      "aucun compte de role ne peut porter une adresse reelle").toBe(true);
+  });
+
   it("⑯bis le coffre (Wortlaut 181, Q19b) porte ses gardes par leur nom", () => {
     const coffre = SRC("scripts/v10/oeil/sitzung-coffre.mjs");
     // n°379 : le GESTE (coller, soumettre, redemander a l'ecran) a quitte

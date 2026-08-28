@@ -1,0 +1,108 @@
+// ============================================================
+//  V10 · LA PREUVE À L'ÉCRAN DES COMPTES DE RÔLE (A1).
+//
+//  Les comptes créés par rollen-konten.mjs existent en base — un banc
+//  n'est pas un navigateur : cette sonde les fait SE CONNECTER pour de
+//  vrai, en production, chacun dans son contexte isolé (aucun cookie
+//  partagé, la leçon n°376), et lit CE QUE CHAQUE RÔLE VOIT.
+//
+//  Ce qu'elle prouve : le déblocage d'A1 est réel — les cinq rôles
+//  ouvrent des menus DIFFÉRENTS, et la paie n'est offerte qu'à ceux à
+//  qui DISPO_ALLOW la promet. Ce qu'elle NE fait pas : la matrice
+//  complète d'A1 (qui écrit, qui clôture, la Lohn-Freigabe) — c'est le
+//  travail du tick qui jouera A1, pas de ce déblocage.
+//
+//  Le mot de passe vient du coffre DPAPI, en mémoire, jamais imprimé.
+//  Usage : node scripts/v10/oeil/rollen-probe.mjs
+// ============================================================
+import puppeteer from "puppeteer-core";
+import { execFileSync } from "node:child_process";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { homedir } from "node:os";
+import process from "node:process";
+import { chromePfad } from "../gemeinsam.mjs";
+import { ROLLEN } from "./rollen-konten.mjs";
+
+const COFFRE = join(homedir(), "JosanV10", "rollen-konten.credential.xml");
+
+// Le SOLL, lu à la source de vérité (src/lib/roles.js, DISPO_ALLOW) :
+// qui doit voir les quatre vues de la paie. On ne recopie pas une
+// liste à la main — on la LIT, sinon la sonde vieillit en silence.
+const { DISPO_ALLOW } = await import("../../../src/lib/roles.js");
+const VUES_PAIE = ["lohnauto", "lohn", "lohnmonat", "loehne"];
+
+function geheimnis() {
+  const pw = execFileSync("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", `
+    $c = Import-Clixml '${COFFRE}'
+    $b = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($c.Password)
+    try { [Console]::Out.Write([Runtime.InteropServices.Marshal]::PtrToStringBSTR($b)) }
+    finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($b) }`], { encoding: "utf8" }).trim();
+  if (!pw) throw new Error("coffre des comptes de role vide — rejouer rollen-konten.mjs");
+  return pw;
+}
+
+const pw = geheimnis();
+const nav = await puppeteer.launch({
+  executablePath: chromePfad(), headless: "new",
+  args: ["--no-first-run", "--no-sandbox"], defaultViewport: { width: 1440, height: 1000 },
+});
+
+let rouges = 0;
+try {
+  for (const r of ROLLEN) {
+    // Contexte isolé par rôle : aucune session ne fuit d'un rôle à l'autre.
+    const ctx = await nav.createBrowserContext();
+    const page = await ctx.newPage();
+    let verdict = "?", detail = "";
+    try {
+      await page.goto("https://josan-cockpit.de/", { waitUntil: "domcontentloaded" });
+      await new Promise((s) => setTimeout(s, 2500));
+      await page.focus("input[type=email]");
+      await page.keyboard.sendCharacter(r.mail);
+      await page.focus("input[type=password]");
+      await page.keyboard.sendCharacter(pw);
+      await page.evaluate(() => document.querySelector("form button[type=submit]").click());
+
+      // La session naît-elle ? (le formulaire disparaît)
+      let dedans = false;
+      for (let i = 0; i < 20 && !dedans; i++) {
+        await new Promise((s) => setTimeout(s, 900));
+        dedans = await page.evaluate(() => !document.querySelector("input[type=password]"));
+      }
+      if (!dedans) {
+        const msg = await page.evaluate(() => (document.body.innerText.match(/E-Mail oder Passwort falsch|[A-ZÄÖÜ][^\n]{5,80}/) || [""])[0]);
+        verdict = "ROUGE"; detail = `la connexion n'aboutit pas — ecran : « ${msg.slice(0, 60)} »`;
+      } else {
+        // Ce que le menu OFFRE réellement (les clefs de vue rendues).
+        await new Promise((s) => setTimeout(s, 2500));
+        const offert = await page.evaluate(() => {
+          const clefs = new Set();
+          for (const el of document.querySelectorAll("[data-view], [data-v], button, a, li")) {
+            const v = el.getAttribute("data-view") || el.getAttribute("data-v");
+            if (v) clefs.add(v);
+          }
+          return { clefs: [...clefs], texte: document.body.innerText.slice(0, 4000) };
+        });
+        const soll = DISPO_ALLOW[r.drole] || [];
+        const paieSoll = VUES_PAIE.filter((v) => soll.includes(v));
+        // Deux lectures indépendantes : les clefs de vue si l'app les
+        // expose, sinon les libellés du menu (l'écran, toujours l'écran).
+        const paieVu = VUES_PAIE.filter((v) => offert.clefs.includes(v));
+        const libelles = /Lohn|Stundenl|Nachweis/i.test(offert.texte);
+        const attenduVisible = paieSoll.length > 0;
+        const ok = offert.clefs.length ? (paieVu.length > 0) === attenduVisible : libelles === attenduVisible;
+        verdict = ok ? "vert " : "ROUGE";
+        detail = `SOLL ${paieSoll.length ? paieSoll.join("+") : "aucune vue de paie"} · LU ${offert.clefs.length ? (paieVu.join("+") || "aucune") : (libelles ? "libelles de paie presents" : "aucun libelle de paie")}`;
+      }
+    } catch (e) { verdict = "ROUGE"; detail = `exception : ${String(e).slice(0, 120)}`; }
+    if (verdict.trim() === "ROUGE") rouges += 1;
+    console.log(`  ${verdict} ${r.drole.padEnd(14)} ${detail}`);
+    await ctx.close();
+  }
+} finally { await nav.close(); }
+
+console.log(rouges === 0
+  ? `VERT · les ${ROLLEN.length} roles se connectent et voient ce que DISPO_ALLOW leur promet.`
+  : `ROUGE · ${rouges}/${ROLLEN.length} role(s) en ecart.`);
+process.exit(rouges === 0 ? 0 : 1);
