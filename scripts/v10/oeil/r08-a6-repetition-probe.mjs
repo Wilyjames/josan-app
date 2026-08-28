@@ -154,19 +154,40 @@ async function doubleClicSynchrone(page, selecteur) {
 }
 
 async function taperNomLigne(page, index, valeur) {
+  // K-0159 : le filtre par placeholder ("Name") depend de la langue active de
+  // la session (tt("Name …") devient "Nom..." en francais, "İsim..." en turc,
+  // etc.) -- zero correspondance, taperNomLigne rendait false SANS ETRE
+  // VERIFIE par l'appelant, silence total. Corrige comme les sondes qui
+  // marchent deja (r08-test23-team-vortag-probe.mjs, r07-a2-planbar-kette-
+  // probe.mjs) : cibler la ligne <tr> par sa POSITION, puis son PREMIER
+  // input[list=k2-manames] (colonne "gemeldet", toujours avant "abgerechnet"
+  // dans le DOM, App.jsx l.3728-3729) -- independant de toute langue.
+  //
+  // CAUSE REELLE (trouvee par CE tick, en lisant darfEingeplantWerden/n343,
+  // src/modules/einsatzsteuerung/logic.js l.319+) : la porte (entree 171)
+  // juge CHAQUE frappe par EGALITE EXACTE (maSuchen fait `norm(m.name)===n`,
+  // AUCUN prefixe) -- taper caractere par caractere, TOUTE sous-chaine
+  // intermediaire ("P", "P-", "P-R"...) est `unbekannt`, refusee, ET la porte
+  // appelle `toast()` sur refus -- un changement d'etat React qui RE-RENDER
+  // le champ CONTROLE et efface la valeur forcee par DOM avant la frappe
+  // suivante. Ecrire caractere par caractere ne peut donc JAMAIS aboutir a
+  // un nom valide reconnu. Le geste correct (celui qu'un vrai utilisateur
+  // fait en choisissant l'option de la datalist) est un SEUL depot de la
+  // valeur COMPLETE, en une fois -- exactement le pattern deja eprouve par
+  // r08-test23-team-vortag-probe.mjs (l.173-178).
   return page.evaluate((index, valeur) => {
     const k = document.querySelector("[id^='kasten-']");
     if (!k) return false;
-    const inputs = [...k.querySelectorAll("input[list=k2-manames]")].filter((i) => i.placeholder && i.placeholder.includes("Name"));
-    const inp = inputs[index];
+    const table = k.querySelector(".k2-team");
+    if (!table) return false;
+    const tr = [...table.querySelectorAll("tbody tr")][index];
+    const inp = tr && tr.querySelector("input[list=k2-manames]");
     if (!inp) return false;
     const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
     inp.focus();
-    for (const ch of valeur) {
-      const cur = inp.value;
-      setter.call(inp, cur + ch);
-      inp.dispatchEvent(new Event("input", { bubbles: true }));
-    }
+    setter.call(inp, valeur);
+    inp.dispatchEvent(new Event("input", { bubbles: true }));
+    inp.dispatchEvent(new Event("blur", { bubbles: true }));
     return true;
   }, index, valeur);
 }
@@ -189,9 +210,10 @@ async function lireLignes(page) {
   });
 }
 
+let ctx, page;
 try {
-  const ctx = await nav.createBrowserContext();
-  const page = await ctx.newPage();
+  ctx = await nav.createBrowserContext();
+  page = await ctx.newPage();
   page.on("console", (m) => { if (m.type() === "error") rapport.erreurs_console.push(m.text().slice(0, 300)); });
   page.on("pageerror", (e) => rapport.erreurs_console.push("PAGEERROR " + String(e).slice(0, 300)));
 
@@ -314,7 +336,12 @@ try {
   rapport.ERREUR = String((e && e.stack) || e);
 } finally {
   try {
-    const page = (await nav.pages())[0] || (await (await nav.createBrowserContext()).newPage());
+    // K-0159 : nav.pages() ne liste jamais une page vivant dans un
+    // browserContext ISOLE (ctx.newPage() ci-dessus) -- reprendre la MEME
+    // page/session deja connectee plutot que d'en re-derider une, sinon le
+    // nettoyage tombe sur un onglet neuf, deconnecte, et echoue en silence
+    // (sol sale herite, exactement le defaut que ce tick corrige).
+    if (!page) page = await (ctx || (ctx = await nav.createBrowserContext())).newPage();
     await chercher(page, NOM).catch(() => {});
     await stabil(page).catch(() => {});
     const okCroix = await page.evaluate((nom) => {
