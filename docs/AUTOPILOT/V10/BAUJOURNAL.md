@@ -3277,3 +3277,24 @@ vertes à l'écran sur données réelles. Konstat `K-0070`, RETEST-QUEUE.md
 l.21/l.180/l.221 mis à jour, `KAMPAGNE-STAND.json` R11 réécrit (la
 première main du matin même contenait déjà un faux négatif sur le
 préalable — `K-0068` — corrigé dans la même mise à jour).
+
+R08 (Wochenplan), tick MESURE du 28.08 suivant le premier (commit
+`2835cf5b`) : LE COMPTEUR NATIF EST UNE PREUVE, PAS UN AFFICHAGE.
+L'anomalie « la Baustelle P-R08-BAUSTELLE ressort sous Montag ET
+Samstag » (RETEST-QUEUE.md l.266, RESERVE) restait une SUPPOSITION
+d'affichage double — le tick précédent ne pouvait qu'écrire ce qu'il
+voyait, pas ce que c'était. Ce tick a retrouvé la même carte fantôme
+(Montag, aucun jour actif dans son propre détail) et cliqué sa croix :
+la boîte native `Baustelle wirklich vollständig löschen ?` COMPTE
+ELLE-MÊME « 2 Baustellenkasten ». C'est le MÊME compteur qui a servi à
+établir et clore le `n°326` le 22.08 (l.226) — un instrument déjà
+éprouvé, pas une lecture nouvelle à valider. La leçon : quand l'écran
+porte déjà un compteur qui répond exactement à la question posée,
+l'utiliser vaut mieux que d'inspecter le DOM soi-même — il a l'autorité
+du code, la sonde n'a que ses yeux. Boîte refermée sans confirmer :
+aucune suppression jouée, rien perdu. Même tick, ENTREE 171 confirmée
+à l'écran avec le rôle `einsatzleiter` (un nom inconnu tapé dans la
+cellule Mitarbeiter ne s'installe jamais dans l'état — le champ
+contrôlé revient à vide). Konstat `K-0073`, RETEST-QUEUE.md l.266
+précisée (reste `RESERVE` — la CAUSE de la duplication n'est toujours
+pas établie), `KAMPAGNE-STAND.json` R08 complété.
