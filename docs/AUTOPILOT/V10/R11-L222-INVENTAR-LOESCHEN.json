@@ -1,0 +1,33 @@
+{
+ "am": "2026-08-28T09:08:51.370Z",
+ "fehler": null,
+ "inventaireTitre": {
+  "trouve": true,
+  "titre": "INVENTAR — LAGERBESTAND (25)"
+ },
+ "nbLignesCorbeille": 25,
+ "premieresLignes": [
+  "🏢 Aktenschrank\tBüromöbel & Ausstattung\tMöbel\t0 Stück\t–\t–\t0\t0\t–\tBüro\t✎ 🗑",
+  "ATWS SE\tATWS / Warnsysteme\tATWS\t0 Stück\t–\t–\t0\t0\t–\tLager\t✎ 🗑",
+  "ATWS SE TD\tATWS / Warnsysteme\tATWS\t0 Stück\t–\t–\t0\t0\t–\tLager\t✎ 🗑",
+  "ATWS Zollner\tATWS / Warnsysteme\tATWS\t0 Stück\t–\t–\t0\t0\t–\tLager\t✎ 🗑",
+  "ATWS Zollner TD\tATWS / Warnsysteme\tATWS\t0 Stück\t–\t–\t0\t0\t–\tLager\t✎ 🗑"
+ ],
+ "cibleAvant": "P-TEST40-Kegel\tSonstiges\tSonstiges\t10 Stück\t4\t–\t6\t3\t–\t–\t✎ 🗑",
+ "clicCorbeille": true,
+ "modale": {
+  "texteComplet": "🗑\nArtikel wirklich aus dem Inventar entfernen?\n×\nAbbrechen\nOK, löschen",
+  "inputs": [],
+  "boutons": [
+   "×",
+   "Abbrechen",
+   "OK, löschen"
+  ],
+  "contientNomArticle": false,
+  "contientStock": false
+ },
+ "clicAbbrechen": true,
+ "cibleApres": "P-TEST40-Kegel\tSonstiges\tSonstiges\t10 Stück\t4\t–\t6\t3\t–\t–\t✎ 🗑",
+ "solRenduIntact": true,
+ "erreursConsole": []
+}
