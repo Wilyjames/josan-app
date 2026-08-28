@@ -3065,3 +3065,172 @@ DÉFAUT NEUF. RESTE POUR R01 : A1 (branche authentifiée, structurellement
 bloquée), le sous-bord 401 de A7, l'autre moitié d'A8 (bloquée), A12
 (LE TEMPS, jamais joué), le transversal du lieu, puis deux passages
 sans défaut neuf avant SEC.
+
+Tick R12 (MESURE, 28.08, suite). Reprise du dossier R12 (Fuhrpark) là où
+le tick précédent (b0db838f, même journée) l'avait laissé : « TEST 74
+(Ereignisse/Kfz-Kosten/Fahrten, fin ouverte l.236 cascade de suppression
+qui laisse protokolle/dokumente/fahrzeugAnfragen orphelins) pas rejoué ».
+ADOPTION D'ABORD : l'arbre partagé portait une longue liste de fichiers
+non commités (captures et docs d'autres Reviere/ticks, `.claude/launch.json`,
+`package.json`, `capacitor.config.json` — fichiers de Wilfrid, jamais
+touchés) et deux diffs triviaux (`R01.md`/`R12.md`, une date de
+compilation du Greffier) : rien d'attribuable à un worker mort pour ce
+dossier, tick joué sur l'arbre tel quel.
+
+RE-VÉRIFICATION D'ABORD (loi anti-simplification) : la ligne l.236
+citait trois collections orphelines — `protokolle`, `dokumente`,
+`fahrzeugAnfragen`. Lecture du code (`repository.js` l. 407,
+`fahrzeugAnfrageStellen`) : `fahrzeugAnfragen` ne porte PAS de
+`fahrzeugId` (`{id, maId, maName, grund, status}`) — c'est une demande
+D'UN Mitarbeiter, jamais liée à un véhicule précis. Le tiers cité était
+donc inexact ; innocenté. Seuls `dokumente` et `protokolle` portent un
+`fahrzeugId` réel et peuvent survivre, orphelins, à la suppression du
+véhicule qui les portait.
+
+GESTE, À L'ÉCRAN, EN PRODUCTION (`scripts/v10/oeil/r12-cascade-orphelins-
+probe.mjs`, session master vivante, puppeteer-core headless) : véhicule
+`P-R12-ORPHAN` créé (Fahrzeugliste), document `uebergabeprotokoll` posé
+dans son Fahrzeugpostfach (`fahrzeugDokumentAnlegen` — un simple upload,
+sans signature, contrairement à `protokollAnlegen` qui l'exige et reste
+hors portée d'un clic), véhicule supprimé (boîte à mot `LÖSCHEN`,
+`FahrzeugFormular#loeschen`). PREUVE : pas un banc à côté, mais le CORPS
+MÊME de l'écriture réseau (`PATCH .../rest/v1/app_state`,
+`key=eq.state%3Afuhrpark`) que ce clic « Löschen » a produite EN
+PRODUCTION — capturée par interception réseau sur la MÊME page, dans le
+MÊME geste. Cette écriture porte encore l'entrée `dokumente` (id
+`409d8024-4f3f-44ad-8804-89d0636eb884`, `fahrzeugId
+9b25cc23-8a58-470d-96d6-f7a756435819`) alors que ce `fahrzeugId` a déjà
+disparu du tableau `fahrzeuge` DANS LA MÊME ÉCRITURE. `repository.js`
+l. 359 (`loeschen`) filtre `fahrzeuge`, `zuordnungen`, `ereignisse`,
+`kfzKosten`, `versicherungen` — jamais `dokumente` ni `protokolle`. Le
+constat de code que l.236 portait depuis le 22.08 est CONFIRMÉ À
+L'ÉCRAN. Captures : `l236-A-vehicule-cree.jpeg` (véhicule créé),
+`l236-B-document-pose.jpeg` (document visible au Postfach avant
+suppression), `l236-C-apres-suppression.jpeg` (toast « Fahrzeug
+gelöscht »). Rapport complet :
+`docs/AUTOPILOT/V10/R12-CASCADE-ORPHELINS-PROBE.json`.
+
+`protokolle` reste NON rejoué à l'écran pour cette ligne précise :
+`protokollAnlegen` exige une signature au doigt (`unterschriftId`
+Pflicht, `logic.js#protokollFehler` l. 597), hors périmètre d'un clic
+de sélection. Le même défaut de code s'y applique très probablement
+(`repository.js` l. 359 ne le filtre pas non plus), mais ce n'est pas
+PROUVÉ pour cette collection-là — nommé ici pour ne pas être confondu
+avec ce qui l'est.
+
+CONSTATÉ : `n390`, écrit au registre `K-0069`. AUCUNE correction de
+code (tick de MESURE, contrat geste 4) : le fix de la cascade
+(`fuhrparkRepository.loeschen`) revient à un tick de JUGEMENT.
+
+RÉSIDU, NOMMÉMENT — deux prix payés pour cette preuve, l'un voulu, l'un
+non :
+1. VOULU : un document orphelin réel reste dans `state:fuhrpark.dokumente`
+   en production (`fahrzeugId 9b25cc23-…`, ci-dessus) — c'est la preuve
+   elle-même, invisible désormais (aucun écran ne le liste plus, comme
+   l.236 le disait). Le tick de JUGEMENT qui corrige la cascade DEVRA
+   aussi purger ce résidu nommément, pas seulement corriger le code
+   pour l'avenir.
+2. NON VOULU, RÉPARÉ : un premier essai de la sonde a raté sa propre
+   capture de l'écriture de création (bouton « Speichern » ambigu —
+   l'écran porte PLUSIEURS boutons « Speichern », dont celui des
+   réglages de consommation, cliqué par erreur par un `klickText` non
+   scopé au formulaire ; corrigé en ciblant le bouton À L'INTÉRIEUR du
+   conteneur du champ rempli). Un second essai, relancé pour re-vérifier
+   l'écran après correction, a bien créé le véhicule mais la sonde a de
+   nouveau manqué la capture de l'écriture (délai fixe de 1500 ms trop
+   court cette fois) : le véhicule est resté vivant, jamais supprimé
+   par le script qui le voulait éphémère. Détecté par une lecture RPC
+   directe de `state:fuhrpark` (même méthode que `n370-serrure-
+   kontrolle.mjs`, hors navigateur, utilisée ICI seulement pour
+   contrôler un résidu de test, jamais comme verdict de campagne) :
+   un second `P-R12-ORPHAN` traînait bien, sans document ni protocole.
+   Nettoyé par un geste dédié, minimal (`scripts/v10/oeil/
+   r12-nettoyage-orphan-vehicule.mjs`, une seule suppression, rien créé),
+   revérifié absent en base après coup. LA LEÇON : une sonde qui crée
+   PUIS supprime doit vérifier la suppression AUSSI directement (pas
+   seulement supposer qu'un `throw` plus haut a empêché la création),
+   et un délai fixe pour attendre une écriture réseau reste un délai
+   fixe — la même leçon que le pilote `fahrer.mjs` a déjà tirée pour
+   les clics, pas encore pour les écritures.
+
+RETEST-QUEUE.md l.236 mis à jour (`RESERVE` → `CONFIRME-ECRAN`, la
+correction sur `fahrzeugAnfragen` y est écrite). CE QUI RESTE POUR R12,
+INCHANGÉ POUR LE RESTE : TEST 72 (protocoles signés, self-service QR),
+TEST 73 (Fahrzeugpostfach/ADAC/Versicherung), TEST 74 (Ereignisse/Kfz-
+Kosten/Fahrten pour le reste), fins ouvertes l.219 (hors périmètre
+Fuhrpark — Materialwirtschaft, à re-router), l.232/l.233 (Unterkunft,
+pas Fuhrpark — à re-router), l.237/l.238 (TÜV expiré sur les surfaces
+comptables, Fahrgemeinschaft/Kraftstoff), rubriques A1/A2/A5-A15 non
+jouées, et le préalable Wortlaut 174/175 (Mitarbeiter P-* avec/sans
+permis valable + véhicule P-* libre) toujours à fabriquer pour A2/A5.
+
+---
+
+## R07 (28.08, tick de MESURE, sonnet) — la Schulung verrouille, prouvée
+jusqu'où la production le permet
+
+Dossier R07 (Documents Pflicht et Planbarkeit), reprise après le tick du
+matin qui avait laissé nommément TEST 39 A3/A4/A6 (le cycle de vie d'une
+Schulung, entrée 72) comme le plus gros manque : « pas encore vu bloquer
+une Zuweisung ».
+
+JOUÉ À L'ÉCRAN, EN PRODUCTION (rôle Administrator, onglet Verwaltung ›
+Dokumente & Scheine › Schulungen, script `scripts/v10/tmp/
+r07-schulung-cycle.mjs`, pilote officiel `fahrer.mjs`) sur
+`P-R01-VOLLZEIT` : création d'une Schulung (Thema, Von = aujourd'hui,
+Bis = +3 jours, Kosten 180 €, Bezahlt = offen) — la ligne apparaît avec
+la phase **LÄUFT — MA NICHT PLANBAR** dès l'enregistrement (capture
+`r07-G-schulungen-apres-creation.jpeg`), preuve que la période von-bis
+est jugée EN DIRECT contre la date du jour, pas seulement stockée.
+Marquage payé : le chip passe à `✓ BEZAHLT` (capture `r07-H`).
+Suppression : le bouton 🗑 ouvre une confirmation nommant le thème ET le
+Mitarbeiter (« Schulung wirklich entfernen ? » — capture
+`r07-I-schulungen-confirm-suppr.jpeg`, exactement l'entrée 74/n°360 déjà
+tenue ailleurs) ; validée, la ligne disparaît (capture `r07-J`). VERT sur
+tout le cycle. AUCUN DÉFAUT NEUF.
+
+CODE LU (pas seulement l'écran) pour la moitié la plus dure de l'entrée
+72 — « die Planung verweigert die Zuweisung » : `darfEingeplantWerden`
+(`src/modules/einsatzsteuerung/logic.js` l.319-400) porte bien
+`SPERRE.SCHULUNG` via `schulungAm` (l.304-313, période von-bis, pas
+seulement le jour), motif `"in Schulung"`, distinct de `SPERRE.DOKUMENT`
+(la porte documents lue par R07 le matin même). Le registre `nichtPlanbar`
+affiché sur l'onglet Dokumente (« WER IST NICHT PLANBAR ») ne prend
+QUE les documents en paramètre (`vw.maDokumente, vw.dokumentTypen,
+vw.maFunktionen` — `VerwaltungBereich.jsx` l.86) : le blocage Schulung
+n'y apparaît PAS et ne doit pas y être cherché, c'est la porte
+Einsatzsteuerung (Wochenplan/Kasten) qui le porte, pas cet écran-là.
+
+LA LEÇON DE SONDE, PAS UN DÉFAUT D'APP : un premier essai de clic ciblait
+le texte `"OK"` pour valider la confirmation de suppression — il a fauché
+`PROTOKOLL` dans le menu latéral (`"PROTOKOLL".includes("OK")` est vrai),
+laissant la ligne de test intacte et supprimant ensuite, au second essai,
+un enregistrement laissé par le PREMIER essai raté au lieu de celui
+créé par le second (clic non scopé à la ligne du tableau — même famille
+de leçon que R12/n390 la veille : un `klickText` non scopé attrape le
+mauvais élément). Corrigé en ciblant le libellé exact du bouton
+(`"OK, löschen"`, `genau: true`) puis, pour le résidu, la ligne du
+tableau par son THÈME avant son bouton 🗑. Nettoyage vérifié à l'écran :
+retour à 2 Schulungen (`FINALTEST`, `R01 TEST45 semis UP`), Kosten
+gesamt 450 € — capture `r07-K-nettoyage.jpeg`. Aucune donnée P-R01 ni
+Schulung préexistante touchée.
+
+FRONTIÈRE NOMMÉE, NON FRANCHIE CE TICK : refaire la même preuve côté
+Wochenplan/Kasten (tenter une vraie Zuweisung sur `P-R01-VOLLZEIT` un
+jour dans le von-bis de sa Schulung, lire le refus et son motif à
+l'écran) exigerait une Baustelle — et il n'en existe AUCUNE en
+production : `state:wa` vaut `{}` (2 caractères), `state:baustellen` est
+ABSENT. Même constat que le préalable R11 du matin même (0 Baustelle
+P-*). Ce n'est pas un défaut de R07 : c'est un manque de semis PARTAGÉ
+entre Reviere (Baustelle appartient à R08/R11), et créer une Baustelle
+n'est pas le geste de ce dossier. À reprendre dès qu'une Baustelle P-*
+existe.
+
+CE QUI RESTE, NOMMÉMENT, POUR LE PROCHAIN TICK R07 : TEST 38 A1 (droits),
+A2 (chiffre suivi), A3 documents (déposer/contrôler/expirer/remplacer/
+supprimer, l'étalon n180), A4 (déclencheurs 60/30/7 jours), A5 (bords,
+rejouer n324 comme étalon), A6 (répétition documents), A7 (panne 401),
+A8 (six langues), A9 (Œil, téléphone), A11 (KostenTab Zuordnung/
+Verteilung à l'écran), A13 (trace), A14 (poids 69×5) ; TEST 39 : A5
+(bords Schulung — Mitarbeiter vide = groupe, Bis avant Von) et A11/A13
+(Kosten Schulung visibles au KostenTab, trace de création/suppression).
