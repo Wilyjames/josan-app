@@ -262,12 +262,19 @@ while ($true) {
             continue
           }
         }
-        Set-Content $Drapeau "Le moteur est BLOQUE et a besoin de toi.`r`n`r`nMotif : $motif`r`n`r`nJournal du worker : $ausLog" -Encoding utf8
-        $fehlerFolge += 1
-        $w = MoteurCli "fehler-warte-ms" @([string]$fehlerFolge) $null
-        $ms = if ($w.out -match "^\d+$") { [int64]$w.out } else { 300000 }
-        Log ("BLOQUE : {0} - drapeau pose, attente {1} min." -f $motif, [math]::Round($ms / 60000))
-        Start-Sleep -Milliseconds $ms
+        # Wortlaut 186 (28.08) : LE MOTEUR NE BLOQUE PLUS. Le dossier qui
+        # n'a pas abouti sort de la file AVEC SON MOTIF, et la serie prend
+        # le suivant dans la seconde - plus d'attente 5/15/45 sur un
+        # dossier qui reviendrait de toute facon en tete au tick suivant.
+        # Le drapeau reste pose : Wilfrid voit, mais les tests continuent.
+        Set-Content $Drapeau "Le moteur a MIS UN DOSSIER DE COTE et a continue.`r`n`r`nMotif : $motif`r`n`r`nRien n'est perdu : le fait reste au registre, visible, et revient dans la file des que sa cause disparait ou que tu reponds.`r`n`r`nJournal du worker : $ausLog" -Encoding utf8
+        if ($arbeit.id) {
+          $bs = MoteurCli "beiseite" @([string]$arbeit.id, $motif) $null
+          Log ("BLOQUE : {0} - dossier {1} MIS DE COTE, la serie continue (Wortlaut 186)." -f $motif, $arbeit.id)
+        } else {
+          Log ("BLOQUE : {0} - pas d'id a mettre de cote (Revier), la serie continue." -f $motif)
+        }
+        $fehlerFolge = 0   # ce n'est pas un echec du moteur : il a tranche et il avance.
       }
       "JETON" {
         Set-Content $Drapeau "Le jeton Claude est mort. Refais claude auth login, le moteur reprend seul." -Encoding utf8

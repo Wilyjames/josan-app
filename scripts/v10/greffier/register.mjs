@@ -76,18 +76,40 @@ export function schreibeEintrag(nom, eintrag = {}) {
   if (eintrag.id) throw new Error("L'id est attribue par le registre, jamais par l'appelant.");
   const alle = liesRegister(nom);
   if (eintrag.schluessel) {
+    // La meme regle que `offeneEintraege` — une clef mise de cote n'est
+    // PAS dans la file. Sans cette ligne, la garde disait « deja ouvert »
+    // d'un fait mis de cote : le refus etait juste, le motif mentait.
     const offen = new Map();
     for (const e of alle) {
       if (e.schluessel) {
-        if (e.art === "clot") offen.delete(e.schluessel);
+        if (AUS_DER_REIHE.has(e.art)) offen.delete(e.schluessel);
         else offen.set(e.schluessel, e.id);
       }
     }
-    if (eintrag.art !== "clot" && offen.has(eintrag.schluessel))
+    // Wortlaut 186 : l'etat d'une clef est OUVERT, MIS DE COTE, ou CLOS.
+    // Chaque art n'a de sens que depuis certains etats — sans quoi un
+    // fait mis de cote se ferait re-constater en boucle, ce que la mise
+    // de cote existe precisement pour empecher.
+    const beiseite = new Set(zurueckgestellteEintraege(nom).map((e) => e.schluessel));
+    const neuerFakt = !["clot", "zurueckgestellt", "wiederaufnahme"].includes(eintrag.art);
+    if (neuerFakt && offen.has(eintrag.schluessel))
       throw new Error(`Deja au registre, ouvert : ${eintrag.schluessel} (${offen.get(eintrag.schluessel)}). `
         + "Une entree de cloture (art:'clot') le citera ; jamais un doublon.");
-    if (eintrag.art === "clot" && !offen.has(eintrag.schluessel))
-      throw new Error(`Rien a clore : ${eintrag.schluessel} n'est pas ouvert.`);
+    if (neuerFakt && beiseite.has(eintrag.schluessel))
+      throw new Error(`Deja au registre, MIS DE COTE : ${eintrag.schluessel}. `
+        + "Il ne se re-constate pas — une entree art:'wiederaufnahme' le remet dans la file quand sa cause a disparu.");
+    if (eintrag.art === "clot" && !offen.has(eintrag.schluessel) && !beiseite.has(eintrag.schluessel))
+      throw new Error(`Rien a clore : ${eintrag.schluessel} n'est ni ouvert ni mis de cote.`);
+    if (eintrag.art === "zurueckgestellt") {
+      if (!offen.has(eintrag.schluessel))
+        throw new Error(`Rien a mettre de cote : ${eintrag.schluessel} n'est pas dans la file.`);
+      if (!String(eintrag.grund || "").trim())
+        throw new Error("Une mise de cote EXIGE son motif (champ `grund`) — un refus sans motif n'existe pas.");
+      if (!String(eintrag.was_weiter || "").trim())
+        throw new Error("Une mise de cote EXIGE de dire CE QUI LA LEVERAIT (champ `was_weiter`) — sinon elle est un oubli.");
+    }
+    if (eintrag.art === "wiederaufnahme" && !beiseite.has(eintrag.schluessel))
+      throw new Error(`Rien a reprendre : ${eintrag.schluessel} n'est pas mis de cote.`);
   }
   mkdirSync(DOSSIER, { recursive: true });
   const komplett = { id: naechsteId(nom), am: new Date().toISOString(), ...eintrag };
@@ -96,14 +118,44 @@ export function schreibeEintrag(nom, eintrag = {}) {
 }
 
 /** Les faits encore OUVERTS d'un registre (clefs jamais closes). */
+// ============================================================
+//  LA MISE DE COTE (Wortlaut 186, 28.08) — LE MOTEUR NE BLOQUE PLUS.
+//
+//  Decision de Wilfrid, verbatim : « le moteur ne doit plus bloquer. s
+//  il ya un probleme il doit trancher de telle en sorte qe les test
+//  puisses continuer de se faire ». Un fait qu'un tick n'a PAS pu
+//  mener au bout ne reste plus en tete de file a se faire rejouer sans
+//  fin : il est MIS DE COTE (art `zurueckgestellt`), AVEC SON MOTIF, et
+//  la serie prend le travail suivant dans la seconde.
+//
+//  Mis de cote n'est pas clos : le fait reste vrai, il reste visible
+//  (`zurueckgestellteEintraege`), il remonte a Wilfrid, et il REVIENT
+//  dans la file des qu'une entree `wiederaufnahme` le reprend — quand
+//  sa cause a disparu, ou quand Wilfrid a repondu. Le registre reste
+//  append only : on n'efface pas, on ecrit la suite.
+// ============================================================
+const AUS_DER_REIHE = new Set(["clot", "zurueckgestellt"]);
+
 export function offeneEintraege(nom) {
   const offen = new Map();
   for (const e of liesRegister(nom)) {
     if (!e.schluessel) continue;
-    if (e.art === "clot") offen.delete(e.schluessel);
+    if (AUS_DER_REIHE.has(e.art)) offen.delete(e.schluessel);
     else offen.set(e.schluessel, e);
   }
   return [...offen.values()];
+}
+
+/** Les faits MIS DE COTE et pas encore repris : ni clos, ni dans la
+ *  file. Le digest les montre, Wilfrid les voit, et rien ne les oublie. */
+export function zurueckgestellteEintraege(nom) {
+  const beiseite = new Map();
+  for (const e of liesRegister(nom)) {
+    if (!e.schluessel) continue;
+    if (e.art === "zurueckgestellt") beiseite.set(e.schluessel, e);
+    else if (e.art === "clot" || e.art === "wiederaufnahme") beiseite.delete(e.schluessel);
+  }
+  return [...beiseite.values()];
 }
 
 /** Le banc d'unicite, rejouable a froid : ids uniques et monotones,

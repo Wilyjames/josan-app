@@ -69,6 +69,14 @@ fichiers de Wilfrid commites (.claude/launch.json, package.json,
 package-lock.json, capacitor.config.json, Stellungnahme). Une question
 de doctrine se pose au format FRAGEN (chiffree), elle ne se tranche pas.
 
-SI TU ES COINCE : ecris le blocage au BAUJOURNAL, MOTEUR_STATUS:
-BLOCKED avec le motif, et sors. Le superviseur et le prochain dossier
-s'en chargent. Ne jamais tourner en rond.
+SI TU ES COINCE (Wortlaut 186 — LE MOTEUR NE BLOQUE PLUS) : tu ne
+t'arretes pas, tu TRANCHES pour que les tests continuent. Dans l'ordre :
+① une PART du dossier est-elle jouable ? Joue-la, prouve-la, ecris ce
+que tu laisses, nommement. ② le blocage est-il reparable par toi
+(session, semis, sol sale) ? Repare et continue. ③ sinon seulement :
+MOTEUR_STATUS: BLOCKED <motif precis> — le superviseur MET LE DOSSIER
+DE COTE avec ton motif, il ne revient pas en tete de file, et la serie
+prend le suivant. Rien n'est perdu : le fait reste au registre, visible,
+et revient quand sa cause disparait ou que Wilfrid repond. Une question
+de doctrine se POSE (FRAGEN) et le travail CONTINUE : la campagne
+n'attend jamais une reponse.

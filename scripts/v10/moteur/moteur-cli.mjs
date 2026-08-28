@@ -49,6 +49,29 @@ if (geste === "schleuse-nimm") {
   let dossierText = "";
   try { dossierText = readFileSync(rest[1] || "", "utf8"); } catch { }
   console.log(JSON.stringify(workerWahl(rest[0] || "revier", { dossierText, fehlerVorher: +(rest[2] || 0) })));
+} else if (geste === "beiseite") {
+  // Wortlaut 186 : un dossier qu'un tick n'a pas pu mener au bout sort
+  // de la file AVEC SON MOTIF, et la serie prend le suivant dans la
+  // seconde. Sans ce geste, le meme dossier bloque revenait en tete a
+  // chaque tick et la campagne tournait en rond sur lui.
+  const { liesRegister, schreibeEintrag } = await import("../greffier/register.mjs");
+  const id = rest[0];
+  const motif = (rest.slice(1).join(" ") || "").trim() || "sans motif rendu par le worker";
+  const e = liesRegister("konstate").find((x) => x.id === id);
+  if (!e || !e.schluessel) { console.log(JSON.stringify({ beiseite: false, grund: `id ${id} introuvable ou sans clef` })); process.exit(0); }
+  const d = nimm("D", "serie-beiseite");
+  try {
+    schreibeEintrag("konstate", {
+      art: "zurueckgestellt", schluessel: e.schluessel, defekt: e.defekt || "",
+      grund: motif,
+      was_weiter: "une entree art:'wiederaufnahme' le remet dans la file — quand la cause nommee ci-dessus a disparu, "
+        + "ou quand Wilfrid a repondu. Le fait reste VRAI et reste visible (zurueckgestellteEintraege) ; il n'est pas clos.",
+      was: `MIS DE COTE par la serie apres un tick qui n'a pas abouti (Wortlaut 186 : le moteur ne bloque plus). Motif : ${motif}`,
+    });
+    console.log(JSON.stringify({ beiseite: true, schluessel: e.schluessel }));
+  } catch (err) {
+    console.log(JSON.stringify({ beiseite: false, grund: err.message }));
+  } finally { if (d.genommen) gib("D", "serie-beiseite"); }
 } else if (geste === "einlesen") {
   // LA FAMINE DE L'ECLUSE (audit du 27.08 soir) : la serie enchaine les
   // ticks et tient D en continu ; le couloir D de la ronde, qui poll

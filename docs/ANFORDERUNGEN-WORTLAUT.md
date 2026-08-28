@@ -4072,3 +4072,39 @@ ouvertes, après ré-explication.)
    Q22 (la case de 13 × 13 px enveloppée dans son label) reste ouverte :
    elle pose une autre question — ce que le doigt VISE plutôt que ce que
    la sonde MESURE — et se tranchera pour toutes les cases à la fois.]
+
+« le moteur ne doit plus bloquer.s il ya un probleme il doit trancher de telle en sorte qe les test puisses continuer de se faire » (28.08.2026)
+
+[→ (186) LE MOTEUR NE BLOQUE PLUS : IL TRANCHE, ET LES TESTS CONTINUENT.
+   Fait évoluer le n°182 (Q18, « la série insiste ») en lui donnant sa
+   limite : insister est juste tant que l'insistance AVANCE ; répéter un
+   dossier que rien ne débloque est un moteur qui tourne en rond, et une
+   campagne qui n'avance plus.
+
+   LA RÈGLE, dans l'ordre où le worker doit l'appliquer :
+   ① Une PART du dossier est-elle jouable ? Il la joue, la prouve, et
+      ÉCRIT NOMMÉMENT ce qu'il laisse. Un dossier à moitié prouvé vaut
+      mieux qu'un dossier rejoué en boucle.
+   ② Le blocage est-il réparable par lui (session morte, semis manquant,
+      sol sale) ? Il répare et il continue — c'est déjà le n°182.
+   ③ Sinon seulement, il se déclare BLOQUÉ avec son motif précis. Et
+      alors le superviseur MET LE DOSSIER DE CÔTÉ (registre, art
+      « zurueckgestellt ») : il sort de la file, il ne revient plus en
+      tête au tick suivant, et la série prend le travail suivant DANS LA
+      SECONDE — plus d'attente 5/15/45 sur un dossier qui reviendrait de
+      toute façon.
+
+   MIS DE CÔTÉ N'EST PAS CLOS, et c'est ce qui rend la règle honnête :
+   le fait reste VRAI, il reste VISIBLE (le digest et Wilfrid le voient),
+   et il REVIENT dans la file dès qu'une reprise le rappelle — quand la
+   cause nommée a disparu, ou quand Wilfrid a répondu. Une mise de côté
+   EXIGE deux choses, sans quoi le registre la refuse : son MOTIF, et ce
+   QUI LA LÈVERAIT. Sans la seconde, une mise de côté serait un oubli
+   avec du vocabulaire.
+
+   UNE QUESTION DE DOCTRINE SE POSE ET LE TRAVAIL CONTINUE : la campagne
+   n'attend jamais une réponse de Wilfrid pour avancer ailleurs. Ce que
+   le moteur tranche, c'est SA CONDUITE — que faire maintenant — jamais
+   la question de fond : les interdits du contrat (l'argent, les droits,
+   la notation, le Wortlaut en lecture seule) restent entiers. Trancher
+   pour continuer n'a jamais voulu dire décider à la place de Wilfrid.]

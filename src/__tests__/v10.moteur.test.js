@@ -296,6 +296,41 @@ describe("v10 · moteur KETTE — les pieces sont reellement cablees", () => {
       .toContain("Un tick de MESURE ne corrige JAMAIS le code");
   });
 
+  it("⑯quater le moteur ne bloque plus : la mise de cote (Wortlaut 186)", async () => {
+    const { zurueckgestellteEintraege, offeneEintraege } = await import("../../scripts/v10/greffier/register.mjs");
+    const clef = "n999|le-fait-que-rien-ne-debloque";
+    schreibeEintrag("konstate", { art: "konstat", schluessel: clef, was: "un fait" });
+    schreibeEintrag("konstate", { art: "konstat", schluessel: "n998|un-autre", was: "un autre" });
+    // Une mise de cote SANS motif, ou SANS ce qui la leverait, est refusee :
+    // sans les deux, elle serait un oubli avec du vocabulaire.
+    expect(() => schreibeEintrag("konstate", { art: "zurueckgestellt", schluessel: clef })).toThrow(/motif/);
+    expect(() => schreibeEintrag("konstate", { art: "zurueckgestellt", schluessel: clef, grund: "x" })).toThrow(/LEVERAIT/);
+    schreibeEintrag("konstate", { art: "zurueckgestellt", schluessel: clef, grund: "session morte", was_weiter: "reprise quand la session revient" });
+    // LE COEUR DE LA 186 : il sort de la file, l'autre travail reste — la
+    // serie prend le suivant au lieu de rejouer le meme dossier sans fin.
+    expect(offeneEintraege("konstate").map((e) => e.schluessel)).toEqual(["n998|un-autre"]);
+    expect(zurueckgestellteEintraege("konstate").map((e) => e.schluessel)).toEqual([clef]);
+    // Mis de cote n'est pas clos : il ne se re-constate pas (sinon la
+    // boucle revient par la porte de derriere), et le motif le DIT.
+    expect(() => schreibeEintrag("konstate", { art: "konstat", schluessel: clef, was: "re-depot" })).toThrow(/MIS DE COTE/);
+    // Et il REVIENT quand sa cause disparait.
+    schreibeEintrag("konstate", { art: "wiederaufnahme", schluessel: clef, was: "la session est revenue" });
+    expect(offeneEintraege("konstate").map((e) => e.schluessel)).toContain(clef);
+    expect(zurueckgestellteEintraege("konstate")).toHaveLength(0);
+  });
+
+  it("⑯quinquies la serie et le contrat portent la 186 par leur nom", () => {
+    const serie = SRC("scripts/v10/moteur/serie.ps1");
+    const cli = SRC("scripts/v10/moteur/moteur-cli.mjs");
+    const contrat = SRC("docs/AUTOPILOT/V10/PROMPT-MOTEUR.md");
+    // Sans ce declencheur, la regle serait juste et personne ne l'appellerait
+    // (la 3e forme de defaut : le declencheur manquant).
+    expect(serie, "un BLOCKED met le dossier de cote").toContain('MoteurCli "beiseite"');
+    expect(serie, "et n'attend plus 5/15/45 dessus").toContain("$fehlerFolge = 0");
+    expect(cli, "le geste existe au CLI").toContain('geste === "beiseite"');
+    expect(contrat.replace(/\s+/g, " "), "le worker sait qu'il tranche").toContain("LE MOTEUR NE BLOQUE PLUS");
+  });
+
   it("⑯ le registre des constats existe, quatrieme registre du Greffier", () => {
     expect(REGISTER.konstate).toEqual({ datei: "KONSTATE.jsonl", praefix: "K" });
   });

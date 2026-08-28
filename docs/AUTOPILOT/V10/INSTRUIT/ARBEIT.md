@@ -1,16 +1,52 @@
-# DOSSIER INSTRUIT · KONSTAT K-0058 — compile le 2026-08-28 02:53
+# DOSSIER INSTRUIT · KONSTAT K-0061 — compile le 2026-08-28 05:30
 
 L'entree du registre, verbatim :
 
-    {"id":"K-0058","am":"2026-08-28T02:39:48.043Z","art":"konstat","defekt":"n386","revier":"R01","schluessel":"n386|mille-sept-cent-cinquante-et-une-cibles-sous-44px-dans-les-stammdaten","was":"Les Stammdaten, rendues telles quelles a 375 px, portent 1751 cibles interactives sous 44 px (1755 avant le correctif du n385, qui en a fait tomber quatre au passage). Ce n'est plus une famille de boutons a grossir : c'est un TABLEAU DE SAISIE de soixante-neuf lignes affiche sur un telephone. L'echantillon consigne (les 60 premiers) se repartit ainsi : 24 cellules de texte .inp.cell a 211x33, 10 croix de suppression .edp-del a 25x21, 8 champs de date a 144x35, 8 champs d'adresse electronique a 211x33, 8 champs numeriques a 62x33, 2 boutons radio a 13x13. Les boutons radio de 13 px sont les plus petites cibles mesurees de toute l'app a ce jour, et .edp-del retire une ligne de Mitarbeiter.","beweis":"Sonde chrome-handy-daumen, ecran « Stammdaten » ajoute par le tick de jugement du n385, joue en PRODUCTION le 28.08 (profil V10, role Administrator, 375 px) : mesure stammdaten_handy.balayage_nb = 1755 au rouge-avant (SCHIRM-N385-ROUGE.json) puis 1751 au vert-apres (SCHIRM-N385-VERT.json, P7 de la Porte). Captures l209-avant-stammdaten-handy.jpeg et l209-vert-stammdaten-handy.jpeg. L1 est VRAI sur cet ecran : le tableau defile dans son propre cadre, ce n'est donc pas la page qui deborde, ce sont les cibles qui sont trop petites.","portee":"AFFICHAGE ET ERGONOMIE, mais sur l'ecran qui porte l'identite des soixante-neuf : noms, dates, adresses, et la croix qui retire une ligne. Aucun euro ni droit n'est en cause dans le fait lui-meme. Le nombre ne se lit pas comme 1751 defauts distincts : c'est un gabarit unique, repete par ligne et par colonne. Les six autres ecrans balayes par la meme sonde le meme jour sont a ZERO.","behoben":"AUCUN, et deliberement. Grossir 1751 cellules ne rendrait pas cet ecran utilisable au pouce, seulement plus long a faire defiler : la question posee n'est pas « quelle hauteur » mais « que montre-t-on d'un tableau de saisie de soixante-neuf lignes sur un telephone », et elle touche a la FORME d'un ecran metier, pas a une regle de style. Un worker ne tranche pas cela. L'ecran reste en MESURE SEULE dans la sonde (verdikt absent) : la Porte ne rougira pas pour un fait que personne n'a instruit, et le chiffre reste au rapport, entier, a chaque lauf."}
+    {"id":"K-0061","am":"2026-08-28T05:15:56.752Z","art":"vollzug","defekt":"n369","schluessel":"n369|vollzug-la-porte-d-inscription-est-fermee-en-production","revier":"R01","was":"EXECUTE PAR CLAUDE SUR ORDRE DE WILFRID (28.08, verbatim : n369 fai le toi mm). Le fait n369 etait clos au registre depuis le 27.08 et transmis a Wilfrid (offene_korrekturen) parce qu il touche aux DROITS et ne vit pas dans le depot. Wilfrid a rendu la main : disable_signup = true est desormais pose sur le projet de production, par l API de gestion.","beweis":"PROUVE DES DEUX COTES (Wortlaut 177), avec la SEULE cle publiable que le bundle SERVI porte (sb_publishable_..., extraite de index-BY3LVR9k.js : celle qu un inconnu trouve, jamais celle du .env). (a) CELUI QUI DEVAIT PERDRE A PERDU, meme geste avant et apres : AVANT, POST /auth/v1/signup rendait HTTP 500 Error sending confirmation email, donc la demande etait ACCEPTEE a la porte et n echouait qu au SMTP, sur un domaine .invalid qui n existe pas ; avec une adresse reelle le compte serait NE. APRES : HTTP 422 Signups not allowed for this instance, refuse a la porte, le SMTP jamais atteint. (b) CELUI QUI DEVAIT GARDER A GARDE, deux volets, aucun suppose : (b1) les cinq comptes de role se connectent encore en production et voient exactement ce que DISPO_ALLOW leur promet, sonde rollen-probe VERT 5/5 APRES la fermeture ; (b2) la porte ADMIN cree toujours un compte, POST /auth/v1/admin/users HTTP 200, compte ne puis supprime, sol rendu.","nicht_gespielt":"la preuve avec une adresse REELLE (le compte serait vraiment ne avant la fermeture), non jouee par decision : elle aurait envoye un vrai courriel de confirmation a une vraie boite. Le differentiel 500 vers 422 porte la meme demonstration sans ce prix. AUCUN mail reel n a ete envoye de tout le geste.","lecon":"PATCH HTTP 200 ne veut pas dire applique : la relecture immediate de config/auth rendait encore disable_signup=false (propagation), et une seconde lecture a dit true. Un code de retour n est pas une mesure ; on relit toujours l etat, et on le relit assez tard."}
 
-(aucune clause citee par l'entree)
+Les clauses citees, verbatim :
+
+[→ (177) LE MOTEUR APPLIQUE LES MIGRATIONS, ET LES ÉPROUVE À L'ÉCRAN.
+   Décision de Wilfrid, 27.08.2026, verbatim : « il doit appliquer les
+   migration mais les tester sur la console du browser et dans l
+   application », précisée dans la même heure : « avant de faire la
+   migration il doit tester et verifier tout sur le browser et la
+   console , le terminal du browser ».
+   LA RÈGLE, qui remplace « le moteur écrit les migrations, il ne les
+   applique pas » : le worker APPLIQUE lui-même la migration qu'il a
+   écrite, par le mécanisme éprouvé de la maison (sept portes : jeton,
+   bonne base lue dans .env, banc à blanc, marqueur exigé pour tout
+   geste destructif, photo des lignes AVANT, un seul appel enveloppé
+   dans BEGIN/COMMIT, photo APRÈS).
+   MAIS D'ABORD, AVANT DE FAIRE LA MIGRATION : il TESTE ET VÉRIFIE
+   TOUT au navigateur — l'écran, la console, et le terminal du
+   navigateur — et il ÉCRIT cet état AVANT. Sans lui, « ça marche »
+   ne veut rien dire : on ne saurait pas si la migration a réparé,
+   cassé, ou rien changé. C'est le différentiel de la maison appliqué
+   à la base : état AVANT, migration, état APRÈS, comparaison.
+   Puis il la PROUVE, et la preuve
+   n'est pas le SQL : ① la CONSOLE DU NAVIGATEUR sur la production,
+   qui doit rester muette (aucune erreur neuve PAR RAPPORT À L'ÉTAT
+   AVANT) ; ② l'APPLICATION
+   elle-même, jouée à l'écran sur les surfaces que la migration touche
+   — ce qui marchait avant marche encore, et ce que la migration
+   promettait est vrai. Un privilège retiré se vérifie des DEUX côtés :
+   celui qui devait perdre a perdu, celui qui devait garder a gardé.
+   Sans ces deux preuves, la migration n'est pas appliquée : elle est
+   seulement partie. Une migration DESTRUCTIVE garde sa règle propre :
+   le marqueur explicite ne se pose jamais par le worker.]
 
 CE QUE LES CAMPAGNES ANTERIEURES DISENT DEJA DE CE FAIT (n372) :
 
-    (rien retrouve par la clef metier — ce qui n'est pas une preuve
-     d'absence : la clef peut nommer le fait autrement qu'eux.)
+    docs/AUTOPILOT/V10/REGISTER/KONSTATE.jsonl:19 — …","am":"2026-08-27T12:00:46.638Z","art":"konstat","defekt":"n369","schluessel":"n369|la-porte-d-inscription-de-la-production-est-ouverte","revier":"R01","was":"L'INSCRIPTION EST LIBRE SUR LE PROJET DE PRODUCTION. Les n366 et n367 ont ferme ce que `anon` PEUT faire ; celui-ci porte sur la question d'…
+    docs/AUTOPILOT/V10/REGISTER/KONSTATE.jsonl:21 — …"id":"K-0021","am":"2026-08-27T12:23:06.305Z","schluessel":"n369|la-porte-d-inscription-de-la-production-est-ouverte","art":"clot","was":"transmis a Wilfrid, clos au registre des constats pour que la serie ne le remache pas : le defaut n369 reste OUVERT cote Wilfrid, documente au KAMPAGNE-STAND (off…
+    docs/AUTOPILOT/V10/REGISTER/KONSTATE.jsonl:44 — …P6a deploy-guard vert, P6b wrangler deploy vert, P7 SCHIRM production vert 391s — 21 sondes jouees, AUCUNE sautee, aucune non-verte (archives PORTE-N380-VERTE.json et SCHIRM-N380-P7-VERT.json, bundle index-Dg2RPJzZ.js). netzwerk-ohne-sitzung au P7 : 19 assertions, 167 absorbes, 0 erreur console, 0…
+    docs/TEST-ULTIME/SZENARIEN.md:69 — …ro `P-N272-BUERO-DEZ` saisi puis validé → **Nachweis Büro** porte `Fr 25.12. Feiertag 8` et **`120,00 €` au Grundlohn NU** (UEZ/NZ/SZ/FZ tous `—`), pendant que **Nachweis Baustelle** et **Lohn-Monat** restent à **`165,00 €`** ; différentiel A→B0→B→A **fermé**, aucun `P-*` ne subsiste | n223 ⟲ *rétra…
+
+Un fait deja constate ne se re-declare pas : il se CITE, et le tick
+juge ce qui a CHANGE depuis. Ces lignes sont servies, jamais jugees ;
+va les lire a la source avant d'ecrire qu'un fait est neuf.
 
 Le contrat du worker : docs/AUTOPILOT/V10/PROMPT-MOTEUR.md.
 A la cloture : une entree de cloture (art clot) au registre qui a
-porte ce fait, citant le schluessel "n386|mille-sept-cent-cinquante-et-une-cibles-sous-44px-dans-les-stammdaten".
+porte ce fait, citant le schluessel "n369|vollzug-la-porte-d-inscription-est-fermee-en-production".
