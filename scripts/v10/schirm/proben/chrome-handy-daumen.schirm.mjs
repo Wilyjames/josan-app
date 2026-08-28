@@ -72,6 +72,17 @@ const FAMILLES_CORRIGEES = [
   ".side-foot .side-out", ".mvs-grp button.side-grp-h",
   ".burger", ".mbt", ".mbt-lang", ".nbell",
   ".seg2 button", ".mp button", ".wp button", ".linkbtn",
+  // n386 (28.08) : les trois croix « Stufe entfernen » de la
+  // Pausenregel, relevees de 25x21 a 44x44 dans les Stammdaten. Elles
+  // entrent ICI et pas ailleurs, parce que l'ecran des Stammdaten ne
+  // peut pas etre juge par son balayage : il porte 1746 cibles de
+  // tableau qui attendent une decision de forme (Q21). Une famille
+  // corrigee sur un ecran en mesure seule serait sinon gardee par
+  // rien, et une croix qui DISPARAIT sort du balayage exactement
+  // comme une croix qui grandit — la lecon du n385, ou dix boutons
+  // etaient invisibles et pourtant cliquables. Compter les « vus »
+  // est la seule facon de distinguer les deux.
+  ".pause-row .edp-del",
 ];
 
 // Copie tel quel de lohn-ecran-oeil.schirm.mjs : le role actif est un
@@ -112,7 +123,7 @@ const MESURE = (familles) => `(() => {
     const out = [];
     let p = e.parentElement;
     for (let i = 0; i < 3 && p; i++, p = p.parentElement) {
-      out.push(p.tagName.toLowerCase() + (p.className ? "." + String(p.className).trim().split(/\s+/).slice(0, 2).join(".") : ""));
+      out.push(p.tagName.toLowerCase() + (p.className ? "." + String(p.className).trim().split(/\\s+/).slice(0, 2).join(".") : ""));
     }
     return out.join(" < ").slice(0, 110);
   };
@@ -126,6 +137,16 @@ const MESURE = (familles) => `(() => {
       px: Math.round(Math.min(r.width, r.height)),
       wh: Math.round(r.width) + "x" + Math.round(r.height),
       classe: String(e.className || "").slice(0, 60),
+      tab: !!e.closest("table"),
+      // n386 : une case a cocher ou un bouton radio natif fait 13x13 dans
+      // TOUS les navigateurs, et ce n'est pas lui qu'on vise — c'est son
+      // <label>, qui l'active en entier. Le balayage continue de le
+      // COMPTER (un chiffre qui baisse parce que l'instrument a change
+      // d'avis ne prouve rien), mais il dit desormais la taille du label
+      // qui le porte : le lecteur voit d'un coup si le doigt avait, oui
+      // ou non, une cible.
+      label_wh: (() => { const l = e.closest("label"); if (!l) return ""; const q = l.getBoundingClientRect();
+        return Math.round(q.width) + "x" + Math.round(q.height); })(),
       lignee: lignee(e),
     };
   };
@@ -151,7 +172,36 @@ const MESURE = (familles) => `(() => {
     if (getComputedStyle(e).pointerEvents === "none") { hors_cible.push(decrire(e)); continue; }
     balayage.push(decrire(e));
   }
+  // n386 (28.08) - LE NOMBRE SEUL NE SE JUGE PAS. Le constat du n386
+  // portait << 1751 cibles >> et, pour toute composition, l'echantillon
+  // des 60 premiers : trois pour cent d'une liste rendue dans l'ordre du
+  // DOM, c'est-a-dire les trois premieres lignes d'un tableau qui en
+  // compte soixante-neuf, jamais l'ensemble. On RECENSE donc tout, par
+  // gabarit (balise, type, classe, dimensions) et selon que la cible vit
+  // DANS un tableau ou HORS de lui. Cette coupure-la n'est pas cosmetique :
+  // ce qui est dans le tableau appartient a la question de FORME que le
+  // n386 pose et qu'un worker ne tranche pas ; ce qui est hors de lui
+  // releve de la loi du pouce ordinaire, celle que les n382 et n385 ont
+  // deja tranchee, et se corrige.
+  // Et le gabarit porte la taille du LABEL quand il y en a un. Sans
+  // elle, la ligne du rapport dit << input radio 13x13 >> et laisse
+  // croire que rien ne se vise la : une case native fait 13 px dans
+  // tous les navigateurs, et ce que le doigt touche est le <label>
+  // qui l'active en entier. Le compte, lui, ne bouge pas : un chiffre
+  // qui baisse parce que l'instrument a change d'avis ne prouve rien.
+  const cle = (d) => [d.balise, d.type || "-", d.classe || "(sans classe)",
+    d.wh + (d.label_wh ? " (label " + d.label_wh + ")" : "")].join(" | ");
+  const recense = (arr) => {
+    const n = {};
+    for (const d of arr) n[cle(d)] = (n[cle(d)] || 0) + 1;
+    return Object.entries(n).sort((a, b) => b[1] - a[1]).map(([gabarit, nb]) => ({ gabarit, nb }));
+  };
+  const dansTab = balayage.filter((d) => d.tab);
+  const horsTab = balayage.filter((d) => !d.tab);
   return { L1, familles, familles_sous44: sous44, balayage_nb: balayage.length, balayage: balayage.slice(0, 60),
+           tabelle_nb: dansTab.length, ausser_tabelle_nb: horsTab.length,
+           gabarite_tabelle: recense(dansTab).slice(0, 25),
+           gabarite_ausser_tabelle: recense(horsTab).slice(0, 40),
            hors_cible_nb: hors_cible.length, hors_cible: hors_cible.slice(0, 20) };
 })()`;
 
@@ -203,6 +253,7 @@ export const probe = {
       // liste). Juge la ou le fait a ete instruit, mesure ailleurs.
       const ech = m.balayage.slice(0, 6).map((b) => `${b.texte || b.balise} [${b.classe || b.lignee}] ${b.wh}`);
       const phrase = `${e.nom} @ handy — L2 : ${m.balayage_nb} cible(s) interactive(s) sous 44 px`
+        + (m.balayage_nb ? ` — dont ${m.tabelle_nb} DANS un tableau et ${m.ausser_tabelle_nb} hors tableau ; gabarits hors tableau : ${JSON.stringify(m.gabarite_ausser_tabelle)}` : "")
         + (m.balayage_nb ? ` — echantillon des ${Math.min(6, m.balayage_nb)} premiers sur ${m.balayage_nb} : ${JSON.stringify(ech)}` : "")
         + ` — et ${m.hors_cible_nb} hors cible (le doigt les traverse)`;
       if (e.verdikt) o.ok(m.balayage_nb === 0, phrase);

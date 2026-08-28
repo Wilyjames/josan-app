@@ -3712,8 +3712,9 @@ td.red,td.red b{color:${C.red}}
      cibles sous 44 px : ce n'est plus une famille de boutons, c'est
      un tableau de saisie de soixante-neuf lignes rendu tel quel sur
      un téléphone. Grossir ses cellules ne le rendrait pas utilisable,
-     seulement plus long. Ce fait est numéroté à part (n°386) et
-     attend son propre dossier ; il ne se règle pas d'un min-height.
+     seulement plus long. Ce fait est numéroté à part (n°386) ; son
+     dossier a été jugé la nuit même, et le bloc qui suit dit ce que
+     le recensement complet en a séparé.
      ------------------------------------------------------------ */
 
   /* LE WOCHENPLAN — la croix qui vide un jour (15x17). Elle avait
@@ -3777,5 +3778,70 @@ td.red,td.red b{color:${C.red}}
      trop étroits de trois pixels. Une règle à moitié appliquée se lit
      comme une règle appliquée. */
   .linkbtn{min-width:44px;justify-content:center}
+
+  /* ------------------------------------------------------------
+     n°386 (28.08) — CE QUE LE RECENSEMENT A SÉPARÉ. Le même balayage,
+     poussé jusqu'aux STAMMDATEN, y comptait 1751 cibles sous 44 px. Le
+     constat les décrivait sur un échantillon des soixante premières,
+     c'est-à-dire les trois premières lignes d'un tableau qui en compte
+     soixante-quinze. Recensées TOUTES, par gabarit, elles se coupent en
+     deux tas très inégaux :
+
+       · 1746 vivent DANS le tableau des Mitarbeiter — un seul gabarit
+         répété par ligne et par colonne, dont 1071 champs de salaire
+         (input[number].inp.cell.lohn, 56x31), 225 champs de texte
+         (211x33), 75 dates, 75 e-mails, 75 nombres, 150 listes
+         déroulantes et 75 croix de suppression. C'est la question de
+         FORME que le n°386 pose — que montre-t-on d'un tableau de
+         saisie de soixante-quinze lignes sur un téléphone — et qu'un
+         worker ne tranche pas. Elle est partie en FRAGEN (Q21) et RIEN
+         ici ne la préempte : pas une seule règle de ce bloc n'entre
+         dans le tableau.
+
+       · CINQ vivent hors de lui. Celles-là ne posent aucune question :
+         elles relèvent de la loi du pouce ordinaire, celle que les
+         n°382 et n°385 ont déjà tranchée.
+     ------------------------------------------------------------ */
+
+  /* LES TROIS CROIX « Stufe entfernen » DE LA PAUSENREGEL (25x21).
+     Elles ne sont pas décoratives : la règle de pause se retranche des
+     heures brutes dans TOUS les bilans et dans le calcul de la paie —
+     rater cette croix, ou la toucher sans le vouloir, déplace des
+     heures nettes. Le geste n'a pas de question de confirmation ; il
+     est en revanche journalisé (pauseJournal) et le bouton
+     « Standard » remet les trois échelons d'origine.
+     La règle est SCOPÉE à .pause-row, et c'est délibéré : le même
+     .edp-del vit dans dix-neuf autres endroits de l'app, dont le
+     tableau des Mitarbeiter, où il fait ces 75 croix — le grossir sans
+     scope répondrait à la question de forme que ce tick a justement
+     refusé de trancher. */
+  /* ET CE QUE LA MESURE NE POUVAIT PAS DIRE. Posee seule, la regle
+     ci-dessous passait le balayage (44x44, vue trois fois, aucune sous
+     le seuil) et CASSAIT la lecture : .pause-row est en flex-wrap, une
+     croix de 44 px n'y tient plus, elle passait donc a la ligne
+     suivante, a GAUCHE, a mi-chemin entre l'echelon qu'elle retire et
+     le suivant. Trois croix flottant entre trois lignes : on ne peut
+     plus dire laquelle retire quoi, et le geste retranche des minutes
+     de pause de toutes les paies. Elle sort donc du flux et se pose au
+     bout de SA ligne, centree sur elle ; la ligne lui reserve sa place
+     par un rembourrage a droite, de sorte que rien ne passe dessous.
+     C'est la lecon du n385 rejouee dans l'autre sens : la-bas un
+     bouton grandi menacait de pousser le statut hors de sa carte, ici
+     il a change de ligne — dans les deux cas, seul l'ecran le dit. */
+  .pause-row{position:relative;padding-right:52px}
+  .pause-row .edp-del{min-width:44px;min-height:44px;
+                      display:inline-flex;align-items:center;justify-content:center;
+                      position:absolute;right:0;top:50%;transform:translateY(-50%)}
+
+  /* ET DEUX BOUTONS RADIO NATIFS (13x13) QUI RESTENT — le choix de la
+     règle de blocage des Nachweise. Ils ne sont pas corrigés, et c'est
+     dit plutôt que caché : une case native mesure 13 px dans tous les
+     navigateurs, et ce que le doigt vise est son <label>, qui l'active
+     en entier. La sonde mesure désormais CE label et l'écrit dans le
+     gabarit même du rapport, à côté de la case, pour qu'on voie d'un
+     coup si le doigt avait, oui ou non, une cible. Savoir si la loi du
+     pouce se lit sur la case ou sur le label qui la porte est une
+     question de doctrine, posée en Q22 (Q21 porte le tableau, celle-ci
+     porte la case), et non un min-height à poser au jugé. */
 }
 `;
