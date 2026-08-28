@@ -4262,3 +4262,36 @@ sans jamais `isMobile`/`hasTouch`, appelé par toutes les sondes
 Registre : `K-0142` (A9 rejouée verte) et `K-0143` (l'autre blocage du
 dossier — session morte au maître, campagne entière — mis de côté en
 citant `K-0130`, `K-0133`, `K-0135`, `K-0136`, `K-0137`, `K-0138`).
+
+## 28.08.2026, ~18:58 : UNE BLOCKADE DE SESSION MESURÉE POUR UN OUTIL NE VAUT PAS POUR TOUS LES OUTILS DU MÊME TERRITOIRE
+
+Tick de MESURE (sonnet), R08. K-0139/K-0140 avaient mis TOUT le
+dossier R08 de côté en mesurant `sitzung-diagnose.mjs` sur le profil
+MAÎTRE persisté (mort depuis K-0133, R01) et en concluant qu'aucun
+écran authentifié n'était jouable pour ce territoire — par analogie
+avec R01, R07 et R12, tous réellement bloqués par cette même cause.
+C'était une généralisation non vérifiée : les sondes R08 (comme celles
+de R07-A9, K-0142, le même jour) ne dépendent PAS du profil maître —
+chacune ouvre son propre navigateur jetable et se connecte par
+identifiants directs (coffre DPAPI, compte de rôle). La bonne question
+n'était pas « la session du maître vit-elle ? » mais « l'outil que ce
+dossier utilise réellement en dépend-il ? ». Ce tick a rejoué la sonde
+R08 directement (`r08-test15-adressen-matrix-probe.mjs`) plutôt que de
+supposer, et la connexion a abouti sans aucun rapport avec la
+blockade du maître.
+
+**LA LEÇON.** Un diagnostic vrai pour un mécanisme (le profil maître
+persisté) ne se généralise pas automatiquement à un autre mécanisme du
+même territoire (le coffre DPAPI par identifiants directs) sans le
+vérifier en exécution. La loi anti-simplification vaut aussi entre
+deux ticks du même Revier, pas seulement entre Reviere différents.
+
+Au passage, la condition de sortie posée par K-0121 sur TEST 15 a été
+remplie : rejouée hors contention machine (0,58 Go libres contre
+0,27 Go/13 processus au moment de K-0139), la discordance
+Unterkunft/Kraftstoff sur `stammdaten.baustellenAdr` s'est reproduite
+une troisième fois, identique — ce n'est plus un artefact de mesure,
+c'est le défaut `n°399`.
+
+Registre : `K-0144` (`wiederaufnahme`, la mise de côté R08 levée) et
+`K-0145` (`konstat`, `n°399` nommé et prouvé).
