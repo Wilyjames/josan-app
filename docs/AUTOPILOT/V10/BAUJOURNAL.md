@@ -4493,3 +4493,52 @@ au KAMPAGNE-STAND.json (revier_stand.R01) et ICI, pour que le prochain
 tick sache que la fenetre n'est toujours pas ouverte sans avoir a
 refaire la mesure depuis zero. Le registre garde les faits ; le journal
 garde l'histoire de leur attente.
+
+## 29.08 (Berlin, sonnet) — ADOPTION : R07-A14-POIDS deja mesure, R12-A5 sonde ecrite mais jamais jouee, heritees de workers morts
+
+Avant de reprendre le dossier R01 (son propre reste : le dernier bord
+d'A12, deja mis de cote deux fois pour saturation machine, K-0174/
+K-0175 — rien de neuf a y ecrire sans changement de cause), ce tick a
+d'abord adopte l'arbre sale trouve a l'ouverture, deux territoires
+etrangers a R01 :
+
+R07 — A14 (LE POIDS) : docs/AUTOPILOT/V10/R07-A14-POIDS.json,
+scripts/v10/oeil/r07-a14-poids-probe.mjs et ses deux captures
+existaient deja MESURES (rapport complet, verdict ecrit "A_EXAMINER")
+mais jamais committes. Relu piece par piece avant adoption :
+- Le seul point qui bloquait le VERT etait lignesTable(75) !==
+  badgeN(69). Ce n'est PAS un ecart de l'app : la table ÜBERSICHT rend
+  une ligne par Mitarbeiter (69 nicht-planbar + 6 comptes-test
+  P-R01-* planbar, documentes le 27.08 par le Prealable Wortlaut
+  174/175), le badge "WER IST NICHT PLANBAR" ne compte que les
+  non-planbar — lignesTable >= badgeN est la seule relation garantie.
+  WER IST NICHT PLANBAR (69) est lui-meme un fait STABLE depuis le
+  22.08 (n°334, l.2870 de ce journal), pas une mesure neuve.
+- Les deux captures (grille + apres-clic) sont BYTE IDENTIQUES (meme
+  sha256). Verifie contre le code avant de s'en inquieter :
+  VerwaltungBereich.jsx l.85, `maId` par defaut = mitarbeiter[0].id —
+  la ligne cliquee par la sonde est la PREMIERE de la table, donc DEJA
+  le Mitarbeiter selectionne par defaut. Le clic est un no-op legitime
+  ; l'absence de changement est attendue, pas un defaut d'interaction.
+  La sonde ne prouve donc pas reellement qu'un clic CHANGE la
+  selection — a rejouer sur une ligne non-par-defaut si un tick futur
+  veut fermer cette preuve.
+- Sonde corrigee (lignesTable >= badgeN au lieu de ===), rapport JSON
+  annote (note_adoption), verdict porte a VERT. AUCUN DEFAUT NEUF.
+
+R12 — A5 (LES BORDS), le bord « permis qui expire PENDANT la periode,
+juge a AUJOURD'HUI et non a la date `von` » : scripts/v10/oeil/
+r12-a5-permis-expire-pendant-periode-probe.mjs existait, ECRIT et
+complet (hypothese, geste, restauration), mais JAMAIS EXECUTE — aucun
+JSON de rapport, aucune capture. Committe TEL QUEL comme outillage
+attribuable (le fichier ne modifie rien par sa seule presence) ; son
+execution — elle touche la production sur le territoire de R12, hors
+mandat de ce tick sur R01 — reste au prochain tick qui aura R12 en
+dossier.
+
+LA LECON : « fini et committe » ne veut pas dire « rejoue tout depuis
+zero ». Une mesure deja faite se RELIT et s'ADOPTE (avec sa propre
+verification, jamais un verdict recopie sans le rouvrir) ; un
+instrument ecrit mais dormant se committe comme outillage, il ne
+s'execute pas au nom de l'adoption seule — l'executer serait un geste
+de MESURE sur le dossier D'UN AUTRE, pas un geste d'ADOPTION.
