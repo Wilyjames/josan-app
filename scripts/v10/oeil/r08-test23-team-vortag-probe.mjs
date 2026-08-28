@@ -271,6 +271,20 @@ try {
   constats.sonntag_active_par_ce_tick = sonntagActiveParCeTick;
   if (iSo < 0) throw new Error("bloc Sonntag introuvable apres activation");
 
+  // DIAGNOSTIC (avant le clic) : le Sonntag porte-t-il deja un residu —
+  // nom ou fonction non vides — qui expliquerait "Zeilen schon besetzt"
+  // par une non-ecrasement CORRECT plutot que par un refus muet de la porte ?
+  const sonntagAvantClic = await page.evaluate((i) => {
+    const bloc = document.querySelectorAll("#k2-detail .k2-day")[i];
+    const lignes = [...(bloc?.querySelectorAll("tr") || [])];
+    return lignes.map((tr) => {
+      const nomInp = tr.querySelector('input[list="k2-manames"]');
+      const fnInp = tr.querySelector("select, input.k2-fn");
+      return { nom: nomInp ? nomInp.value : null, fonction: fnInp ? fnInp.value : null, html: tr.innerText.replace(/\s+/g, " ").trim().slice(0, 120) };
+    });
+  }, iSo);
+  constats.sonntag_lignes_avant_clic = sonntagAvantClic;
+
   // Team vom Vortag est un bouton PAR JOUR : on cible celui du bloc Sonntag.
   await page.evaluate((i) => {
     const bloc = document.querySelectorAll("#k2-detail .k2-day")[i];
