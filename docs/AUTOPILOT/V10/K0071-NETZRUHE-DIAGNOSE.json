@@ -1,0 +1,846 @@
+{
+ "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-R01",
+ "base": "https://josan-cockpit.de",
+ "laeufe": [
+  {
+   "lauf": 1,
+   "ms_domcontentloaded": 1830,
+   "ms_networkidle2_marge60s": 11436,
+   "echec": null,
+   "journal_connexions": [
+    {
+     "s": 1,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A10.08-1"
+     ]
+    },
+    {
+     "s": 2,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Alohn"
+     ]
+    },
+    {
+     "s": 3,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Abrettack"
+     ]
+    },
+    {
+     "s": 4,
+     "enVol": 7,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A14.08-2",
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A11.08-1",
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A10.08-1",
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A26.07-0"
+     ]
+    },
+    {
+     "s": 5,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 6,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 7,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 8,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 9,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 10,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 11,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 12,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 13,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 14,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 15,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 16,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex"
+     ]
+    },
+    {
+     "s": 17,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A28.12-0"
+     ]
+    },
+    {
+     "s": 18,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A11.08-1"
+     ]
+    },
+    {
+     "s": 19,
+     "enVol": 29,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.app%3Astammdaten",
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Alohnsaetze",
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aantraege",
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Ahinweise"
+     ]
+    },
+    {
+     "s": 20,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 21,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 22,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 23,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 24,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 25,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 26,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 27,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 28,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 29,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 30,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 31,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A28.12-0"
+     ]
+    },
+    {
+     "s": 32,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 33,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 34,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 35,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 36,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 37,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 38,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 39,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 40,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 41,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 42,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 43,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 44,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 45,
+     "enVol": 0,
+     "urls": []
+    }
+   ]
+  },
+  {
+   "lauf": 2,
+   "ms_domcontentloaded": 890,
+   "ms_networkidle2_marge60s": 18160,
+   "echec": null,
+   "journal_connexions": [
+    {
+     "s": 1,
+     "enVol": 2,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist",
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.app%3Ademoglobal"
+     ]
+    },
+    {
+     "s": 2,
+     "enVol": 2,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist",
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Awa"
+     ]
+    },
+    {
+     "s": 3,
+     "enVol": 2,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist",
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Adispomsgs"
+     ]
+    },
+    {
+     "s": 4,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 5,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 6,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 7,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 8,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 9,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 10,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 11,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 12,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 13,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 14,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 15,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 16,
+     "enVol": 2,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist",
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A11.08-1"
+     ]
+    },
+    {
+     "s": 17,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 18,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 19,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 20,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 21,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 22,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 23,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 24,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 25,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 26,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 27,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 28,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 29,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 30,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 31,
+     "enVol": 2,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist",
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex"
+     ]
+    },
+    {
+     "s": 32,
+     "enVol": 2,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist",
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A24.08-3"
+     ]
+    },
+    {
+     "s": 33,
+     "enVol": 30,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist",
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.app%3Astammdaten",
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Alohnsaetze",
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aantraege"
+     ]
+    },
+    {
+     "s": 34,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 35,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 36,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 37,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 38,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 39,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 40,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 41,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 42,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 43,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 44,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    },
+    {
+     "s": 45,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist"
+     ]
+    }
+   ]
+  },
+  {
+   "lauf": 3,
+   "ms_domcontentloaded": 3771,
+   "ms_networkidle2_marge60s": 21236,
+   "echec": null,
+   "journal_connexions": [
+    {
+     "s": 1,
+     "enVol": 2,
+     "urls": [
+      "/rest/v1/profiles?select=role%2Cdrole%2Cmitarbeiter_id%2Cemail%2Caktiv",
+      "/icon-192.png"
+     ]
+    },
+    {
+     "s": 2,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 3,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex"
+     ]
+    },
+    {
+     "s": 4,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Amsgs"
+     ]
+    },
+    {
+     "s": 5,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.app%3Aui"
+     ]
+    },
+    {
+     "s": 6,
+     "enVol": 8,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A14.08-2",
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A11.08-1",
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A10.08-1",
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A26.07-0"
+     ]
+    },
+    {
+     "s": 7,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 8,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 9,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 10,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 11,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 12,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 13,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 14,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 15,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 16,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 17,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 18,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A15.02-2"
+     ]
+    },
+    {
+     "s": 19,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 20,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 21,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 22,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 23,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 24,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 25,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 26,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 27,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 28,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 29,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 30,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 31,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 32,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 33,
+     "enVol": 1,
+     "urls": [
+      "/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A08.03-1"
+     ]
+    },
+    {
+     "s": 34,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 35,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 36,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 37,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 38,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 39,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 40,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 41,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 42,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 43,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 44,
+     "enVol": 0,
+     "urls": []
+    },
+    {
+     "s": 45,
+     "enVol": 0,
+     "urls": []
+    }
+   ]
+  }
+ ]
+}
