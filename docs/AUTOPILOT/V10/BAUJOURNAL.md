@@ -2810,3 +2810,31 @@ aujourd'hui, elle est verte — non parce que ce tick a rien corrigé, mais
 parce qu'un autre correctif, écrit pour un autre motif, a absorbé son
 terrain. Une ligne RESERVE ne se rejoue pas seulement pour elle-même :
 elle se rejoue aussi contre ce que d'autres tickets ont fermé depuis.
+
+
+LA DEUXIÈME PORTE DU WORTLAUT 170, REJOUÉE À L'ÉCRAN, PAS SEULEMENT LUE
+AU CODE. Suite directe du tick précédent (ci-dessus) : la porte
+« Neue Periode (von–bis) » (`periodeSpeichern`, `FuhrparkBereich.jsx`
+l.438) a été jouée en production, séparément de la porte SOFORT.
+Geste : sur `DA-AB 1350`, ouvrir « Neue Periode », choisir « Daniel
+Hebinger » dans « Fahrer für Periode » (rendu par l'option
+`⛔ Daniel Hebinger — Kein Führerschein erfasst`), cliquer « ✓ Periode
+speichern ». Résultat lu à l'écran : toast `Daniel Hebinger · Kein
+Führerschein erfasst — Lücke in der Akte — im Fuhrpark unter
+„Führerscheine“ eintragen, dann erneut zuordnen.` — le même gabarit de
+refus que la porte SOFORT (l'homme, le manque, l'endroit où compléter),
+et zéro appel réseau non-GET vers Supabase déclenché par le clic (la
+sonde a compté les écritures avant et après le geste : aucune n'est
+apparue) — cohérent avec la lecture de code : `fsRefus(pMa)` rend
+AVANT `zuordnungPeriodeFehler` et avant tout appel à `zuordnenPeriode`.
+Preuve écrite (script `scripts/v10/oeil/r12-periode-fuehrerschein-probe.mjs`,
+sortie `docs/AUTOPILOT/V10/R12-PERIODE-FUEHRERSCHEIN-PROBE.json`,
+capture `l216-A-periode-refus-daniel-hebinger.jpeg` à la racine — non
+committée, comme toutes les captures de la racine).
+
+CE QUI RESTE, NOMMÉMENT : la TROISIÈME porte, le protocole de prise en
+main (`protokollAnlegen`, art `uebernahme`, y compris le QR
+self-service), n'a toujours pas été rejouée à l'écran — elle exige une
+Zuordnung vivante et un protocole (signature/photo), hors du geste
+simple qu'un clic de sélection permet. Deux portes sur trois sont
+maintenant prouvées à l'écran, séparément ; il en reste une.
