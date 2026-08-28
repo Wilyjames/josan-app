@@ -4542,3 +4542,14 @@ verification, jamais un verdict recopie sans le rouvrir) ; un
 instrument ecrit mais dormant se committe comme outillage, il ne
 s'execute pas au nom de l'adoption seule — l'executer serait un geste
 de MESURE sur le dossier D'UN AUTRE, pas un geste d'ADOPTION.
+
+ADDENDUM (meme tick) — R01, machine re-verifiee avant de re-tenter le
+bord d'A12 : Get-CimInstance Win32_OperatingSystem rend 156 Mo libres
+(159672 Ko sur 7 560 704 Ko), toujours sous le seuil K-0174 (~137 Mo)
+et dans la fourchette deja bloquante (115-221 Mo) du tick immediatement
+precedent (8993e132) — aucun changement de cause, donc aucune nouvelle
+tentative Puppeteer lancee (ce serait de la contention pure sur un
+resultat deja etabli), et aucune nouvelle entree au registre par la
+meme discipline que ce tick precedent a deja ecrite. Le reste du tick a
+donc porte sur l'ADOPTION ci-dessus (R07-A14), seule part reellement
+jouable trouvee dans l'arbre.
