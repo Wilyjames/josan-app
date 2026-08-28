@@ -2455,3 +2455,75 @@ UN ORPHELIN CLOS, D'UNE LIGNE, AVEC SA PROPRE MESURE. K-0055 (« la sonde lohn-e
 CE QUI EST PROUVÉ, À L'ÉCRAN, EN PRODUCTION. Rouge-avant (23/27, les quatre comptes L2 exacts et la famille .linkbtn fautive) ; correctif dans le seul bloc « loi du pouce » de src/styles.js, chaque ligne portant sa mesure d'avant en largeur x hauteur ; vert-après dans la Porte elle-même (P7, chrome-handy-daumen 27/27, zéro cible sous 44 px sur les quatre écrans jugés, familles à zéro sur les SEPT, L1 vrai partout, 15 hors cible comptés) ; PORTE VERTE huit marches, 24 sondes de production, aucune sautée. Et la carte du Wochenplan relue à l'écran plutôt qu'en chiffres, parce qu'un bouton de 44 px dans une carte de 168 px pouvait très bien passer la mesure en cassant la mise en page : la croix fait 44x44, elle est visible, elle tient dans la carte, le titre garde 88 px et la ligne ne déborde pas. Archives : SCHIRM-N385-ROUGE.json, SCHIRM-N385-VERT.json, PORTE-N385-VERTE.json, captures l209-avant-*.jpeg, l209-vert-*.jpeg.
 
 RESTE À JOUER POUR R01 : A1 (branche authentifiée, structurellement bloquée), le sous-bord 401 de A7, l'autre moitié d'A8 (bascule de langue), A10 à A12, A14-A15, le transversal du lieu. Ce tick a trouvé UN défaut neuf (n°386) : le compteur des deux passages sans défaut neuf, qui comptait UN, retombe à ZÉRO.
+
+
+## 28.08 matin (tick de MESURE) — A15 (SES CLAUSES DU WORTLAUT) : les Vorschüsse, un seul chiffre sur deux écrans
+
+TICK DE MESURE, R01 (Lohn-Monat et DATEV). Arbre adopté propre (les deux
+seuls fichiers suivis modifiés, INSTRUIT/R01.md et SCHIRM-LETZTER-LAUF.json,
+ne portaient qu'un horodatage de recompilation/rejeu — rien à finir ni à
+annuler). Session V10 vivante retrouvée par le coffre
+(scripts/v10/oeil/sitzung-coffre.mjs, écran « profilwahl », VERT).
+
+CHOIX DU TICK. Le RESTE À JOUER de R01 citait A1 (structurellement bloqué),
+le sous-bord 401 de A7 (lourd), l'autre moitié d'A8 (même risque app:ui),
+A10 à A12, A14-A15. Aucune sonde SCHIRM du dossier ne couvrait encore les
+entrées 96 et 114 du Wortlaut (les Vorschüsse) — visibles dans la liste des
+clauses du dossier R01 mais jamais jouées à l'écran. Choisi parce que
+jouable EN LECTURE SEULE (aucun P-R01-* à modifier, aucun app:ui à écrire) :
+la section VORSCHÜSSE de l'écran Anträge (n°96) et l'Übersicht du Lohn
+(n°114, LohnabzuegeTab.jsx) existent déjà en production sur des données
+réelles.
+
+SONDE NEUVE, COMMITTÉE : scripts/v10/schirm/proben/lohn-vorschuss-uebersicht.schirm.mjs
+(braucht: sitzung). Prouve : la section VORSCHÜSSE se rend sur l'écran
+Anträge avec un compte « (N offen) » lisible ; l'Übersicht du Lohn se rend
+avec ses 8 colonnes EXACTES (Mitarbeiter/Betrag/Beantragt am/Genehmigt
+am/Abzug fällig/Grund/Entschieden von/Status) ; et surtout UN SEUL CHIFFRE
+SUIVI DE BOUT EN BOUT (doctrine A2, comme TEST 43/46) : le compte « offen »
+de l'écran Anträge doit égaler le nombre de lignes NON closes (ni
+« abgezogen » ni « abgelehnt ») de l'Übersicht du Lohn — même source
+(sonstige_antraege), deux écrans.
+
+DEUX PIÈGES DE NAVIGATION, TROUVÉS EN ÉCRIVANT LA SONDE (aucun défaut de
+l'app) : (1) l'écran « Profil wählen » précède TOUJOURS l'accès (comme
+TEST 46 l'avait déjà noté) — il fallait cliquer le tile « Administrator »
+(DROLE_LABEL["master"], src/lib/roles.js) avant tout, sans quoi aucune
+section de l'app ne se rend ; (2) le libellé de menu « Anträge » porte un
+badge de compte DANS LE MÊME ÉLÉMENT (innerText = « Anträge » suivi du
+chiffre sur sa propre ligne) — un clic par correspondance EXACTE le
+manque toujours, il faut cliquer par correspondance PARTIELLE comme pour
+tout libellé qui porte un chiffre.
+
+LA VRAIE LEÇON, PAYÉE AU PREMIER LAUF (6/7, rougi à FAUX) : les <th> de
+l'Übersicht et les chips de statut ("Abgezogen", "Abgelehnt") portent un
+text-transform:uppercase en CSS. innerText rend le texte VISUEL — donc en
+CAPITALES — jamais le texte tel qu'écrit dans le JSX. Une comparaison
+sensible à la casse contre "ABGEZOGEN"/"ABGELEHNT" ne matchait JAMAIS, et
+faisait lire les 4 lignes réelles de production (2 T14-MA-B abgelehnt, 2
+FINALTEST-MA-01 abgezogen — toutes CLOSES) comme si elles étaient toutes
+OUVERTES, pendant que l'écran Anträge, lui, comptait honnêtement 0. Le
+chiffre suivi de bout en bout avait raison ; c'est l'instrument qui
+mentait sur ce qu'il lisait. Corrigé par une comparaison insensible à la
+casse — sur les colonnes ET sur le statut, les DEUX points où le CSS
+transforme le texte rendu. Rejoué deux fois de suite en PRODUCTION après
+correction : VERT, VERT (7/7 les deux fois).
+
+CE QUI RESTE ÉCRIT EN CLAIR, PAS CACHÉ : aucun Vorschuss au statut
+"genehmigt" n'existe en ce moment en production — la sonde n'a donc PAS pu
+prouver le rendu du chip "abzuziehen"/"überfällig" ni l'agrégat
+"abzuziehen: €X" (elle prouve seulement leur absence cohérente). Et le
+CYCLE D'ÉCRITURE complet d'un Vorschuss (MA dépose → GF/TL genehmigt →
+Lohn coupe au 15) exige une identité MA connectée par PIN
+(MaSonstigeAntraege.jsx lit « me », jamais le compte Administrator/master
+de la V10) — aucun P-R01-* de ce dossier n'en porte un aujourd'hui. Piste
+écrite pour le tick qui voudra fermer ce cycle : poser un PIN MA sur un
+P-R01-* par les écrans de la Verwaltung, puis se reconnecter sous cette
+identité pour le dépôt, avant de revenir sous Administrator/master pour la
+décision.
+
+RESTE À JOUER POUR R01 : A1 (branche authentifiée, structurellement
+bloquée), le sous-bord 401 de A7, l'autre moitié d'A8 (bascule de langue),
+A10 à A12, A14, le reste d'A15 (35, 63, 65, 66 notamment — jamais rejoués
+par une sonde dédiée), le transversal du lieu. Ce tick n'a trouvé AUCUN
+défaut neuf.
