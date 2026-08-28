@@ -3735,3 +3735,41 @@ base — attend son propre tick, même prudence que TEST 43/n370, jamais
 un PATCH brut sur le blob des 69 salariés réels). A3 à A15 et le reste
 du transversal du lieu (hors concurrence Konditionen, déjà K-0091)
 restent non joués pour R01.
+
+
+NOMMER UN MAL-CLASSEMENT TROIS FOIS N'EST PAS LE CORRIGER UNE SEULE —
+LE DIAGNOSTIC ÉCRIT EN PROSE ET LA SOURCE DE VÉRITÉ SONT DEUX CHOSES.
+Tick R12 (MESURE, 28.08, suite). En relisant KAMPAGNE-STAND.json pour
+choisir le travail de ce tick, trois entrées R12 successives (22.08 et
+28.08) répétaient, mot pour mot presque, que `l.219` (RETEST-QUEUE.md,
+territoire Matériel) et `l.232`/`l.233` (territoire Unterkunft)
+étaient « hors périmètre Fuhrpark — à re-router ». Aucune des trois
+n'avait touché `ZUTEILUNG.json` : le diagnostic vivait dans la prose,
+jamais dans la table que le Greffier lit pour instruire les dossiers.
+Résultat concret avant correction : le dossier R12 continuait de
+revendiquer ces trois lignes à chaque instruction, prêt à faire jouer
+un tick Fuhrpark sur des écrans Unterkunft/Matériel qu'il n'a jamais
+vus. LA LEÇON : une observation notée dans un journal narratif ne vaut
+correction que si elle atteint le fichier que la machine relit — sinon
+elle se répète, identique, à chaque passage, sans jamais s'éteindre.
+Corrigé ce tick (`reserven` l.219→R11, l.232→R13, l.233→R13, dossiers
+R12/R11/R13 re-instruits) : Konstat K-0109.
+
+MÊME TICK : le volet Kraftstoff de `l.238` (RETEST-QUEUE.md — ouvrir
+le profil Kraftstoff avec un véhicule au TÜV expiré) a été TENTÉ à
+l'écran (`P-R12-FLOTTE`, TÜV -10j, sol du tick TEST70) et s'est révélé
+STRUCTURELLEMENT INJOUABLE avec l'infrastructure de test actuelle : le
+Stepper self-service `KraftstoffAnfrage.jsx` ne se monte que sous une
+identité Mitarbeiter propre (login direct) ou sous « Mitarbeiter-
+Ansicht » (`viewAs`) — et cette seconde porte est nur-lesen PAR
+CONSTRUCTION (`roles.js#maAnsichtSchreibrecht`, "des yeux étrangers →
+aucune écriture"), qui désactive le bouton « + Neue Anfrage ». Aucun
+compte de rôle de test (`master`/`chefin`/`lohn`/`einsatzleiter`/
+`verwaltung`) ni aucun Mitarbeiter `P-*` ne porte d'identifiants de
+connexion. Ni une correction de code ni un contournement (emprunter un
+VRAI compte des 69) n'étaient de mise pour un tick MESURE — le constat
+est écrit, motivé, avec une question FRAGEN pour Wilfrid : la campagne
+a-t-elle besoin d'un Mitarbeiter `P-*` connectable pour rejouer tout
+écran self-service (Kraftstoff, LN, Tausch, Vorschuss…), pas seulement
+celui-ci ? Konstat K-0110, preuve `docs/AUTOPILOT/V10/
+R12-L238-KRAFTSTOFF-PROBE.json`. AUCUN DÉFAUT NEUF CONSTATÉ.
