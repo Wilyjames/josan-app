@@ -1,0 +1,235 @@
+{
+ "marke": "K0072-CLOTURE",
+ "am": "2026-08-28T18:30:20.918Z",
+ "bundle": "/assets/index-cMMAAAa4.js",
+ "rollen": {
+  "master": {
+   "konsole": [
+    "[realtime] app_state_rt : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz socket closed: 1000"
+   ],
+   "porte_app": {
+    "app:stammdaten": {
+     "da": true,
+     "zeichen": 12907,
+     "felder": {
+      "loehne": null,
+      "zuschlaege": null,
+      "funktionsZusaetze": null,
+      "dispoPin": "vorhanden",
+      "chefTel": "vorhanden"
+     },
+     "mitarbeiter": 75,
+     "alleSchluessel": 19
+    },
+    "state:lohnsaetze": {
+     "da": true,
+     "zeichen": 1221,
+     "felder": {
+      "loehne": 12,
+      "zuschlaege": 2,
+      "funktionsZusaetze": 0,
+      "dispoPin": null,
+      "chefTel": null
+     },
+     "mitarbeiter": null,
+     "alleSchluessel": 3
+    }
+   },
+   "porte_rest": {
+    "_jeton": true,
+    "app:stammdaten": {
+     "status": 200,
+     "zeilen": 1,
+     "zeichen": 12907,
+     "felder": {
+      "loehne": null,
+      "zuschlaege": null,
+      "funktionsZusaetze": null,
+      "dispoPin": "vorhanden",
+      "chefTel": "vorhanden"
+     }
+    },
+    "state:lohnsaetze": {
+     "status": 200,
+     "zeilen": 1,
+     "zeichen": 1221,
+     "felder": {
+      "loehne": 12,
+      "zuschlaege": 2,
+      "funktionsZusaetze": 0,
+      "dispoPin": null,
+      "chefTel": null
+     }
+    }
+   },
+   "ecran": {
+    "gefunden": true,
+    "titel": true,
+    "gefuellteFelder": 12,
+    "empreinte": "59c79a0c4e44"
+   },
+   "bild": "v10-n370-k0072-cloture-master.jpeg"
+  },
+  "lohn": {
+   "konsole": [
+    "[realtime] app_state_rt : Kanal abgewiesen (TIMED_OUT) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz "
+   ],
+   "porte_app": {
+    "app:stammdaten": {
+     "da": true,
+     "zeichen": 12907,
+     "felder": {
+      "loehne": null,
+      "zuschlaege": null,
+      "funktionsZusaetze": null,
+      "dispoPin": "vorhanden",
+      "chefTel": "vorhanden"
+     },
+     "mitarbeiter": 75,
+     "alleSchluessel": 19
+    },
+    "state:lohnsaetze": {
+     "da": true,
+     "zeichen": 1221,
+     "felder": {
+      "loehne": 12,
+      "zuschlaege": 2,
+      "funktionsZusaetze": 0,
+      "dispoPin": null,
+      "chefTel": null
+     },
+     "mitarbeiter": null,
+     "alleSchluessel": 3
+    }
+   },
+   "porte_rest": {
+    "_jeton": true,
+    "app:stammdaten": {
+     "status": 200,
+     "zeilen": 1,
+     "zeichen": 12907,
+     "felder": {
+      "loehne": null,
+      "zuschlaege": null,
+      "funktionsZusaetze": null,
+      "dispoPin": "vorhanden",
+      "chefTel": "vorhanden"
+     }
+    },
+    "state:lohnsaetze": {
+     "status": 200,
+     "zeilen": 1,
+     "zeichen": 1221,
+     "felder": {
+      "loehne": 12,
+      "zuschlaege": 2,
+      "funktionsZusaetze": 0,
+      "dispoPin": null,
+      "chefTel": null
+     }
+    }
+   },
+   "ecran": {
+    "gefunden": true,
+    "titel": true,
+    "gefuellteFelder": 12,
+    "empreinte": "59c79a0c4e44"
+   },
+   "bild": "v10-n370-k0072-cloture-lohn.jpeg"
+  },
+  "einsatzleiter": {
+   "konsole": [],
+   "porte_app": {
+    "app:stammdaten": {
+     "da": true,
+     "zeichen": 12907,
+     "felder": {
+      "loehne": null,
+      "zuschlaege": null,
+      "funktionsZusaetze": null,
+      "dispoPin": "vorhanden",
+      "chefTel": "vorhanden"
+     },
+     "mitarbeiter": 75,
+     "alleSchluessel": 19
+    },
+    "state:lohnsaetze": {
+     "da": false
+    }
+   },
+   "porte_rest": {
+    "_jeton": true,
+    "app:stammdaten": {
+     "status": 200,
+     "zeilen": 1,
+     "zeichen": 12907,
+     "felder": {
+      "loehne": null,
+      "zuschlaege": null,
+      "funktionsZusaetze": null,
+      "dispoPin": "vorhanden",
+      "chefTel": "vorhanden"
+     }
+    },
+    "state:lohnsaetze": {
+     "status": 200,
+     "zeilen": 0
+    }
+   },
+   "ecran": null,
+   "suivi": {
+    "gefunden": true,
+    "buero": false,
+    "spalten": false,
+    "zeilenText": 696,
+    "betraege": 0,
+    "nullBetraege": 0,
+    "empreinte": "e3b0c44298fc"
+   },
+   "suivi_text": "JOSAN\nCOCKPIT\nSTEUERUNG\nCockpit\nMonat & Statistik\nPLANUNG\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach\nDatencenter\nMaterial-QR\nNotation & Stellungnahme\nKOMMUNIKATION\n3\nWhatsApp\nBestätigungen\n1\nDurchführung\nMitteilungen\n1\nAnträge\n1\nAbwesenheiten\nMEINE AUFGABEN\nMeine Aufgaben\nUNTERKUNFT & FAHRTEN\nUnterkunft\nFahrgemeinschaft\nFUHRPARK\nFahrzeugliste\nAuto ↔ Mitarbeiter\nÜbergabe-Protokolle\nFahrzeugpostfach\nFührerscheine\nADAC\nTÜV & Wartung\nEreignisse\nFahrten je Fahrzeug\nVERWALTUNG\nLohn (automatisch)\nTEAM\nMein Konto\nShowroom\n☀️\n🔠\n🔑\nDeutsch\nFrançais\nEnglish\nTürkçe\nPolski\nRomână\nTEAM-MODUS\nAbmelden\nLohn (automatisch)\n27\n🔎\n☀️\nDeutsch\nFrançais\nEnglish\nTürkçe\nPolski\nRomână\n🔑\nLädt …",
+   "bild": "v10-n370-k0072-cloture-einsatzleiter.jpeg"
+  },
+  "verwaltung": {
+   "konsole": [],
+   "porte_app": {
+    "app:stammdaten": {
+     "da": true,
+     "zeichen": 12907,
+     "felder": {
+      "loehne": null,
+      "zuschlaege": null,
+      "funktionsZusaetze": null,
+      "dispoPin": "vorhanden",
+      "chefTel": "vorhanden"
+     },
+     "mitarbeiter": 75,
+     "alleSchluessel": 19
+    },
+    "state:lohnsaetze": {
+     "da": false
+    }
+   },
+   "porte_rest": {
+    "_jeton": true,
+    "app:stammdaten": {
+     "status": 200,
+     "zeilen": 1,
+     "zeichen": 12907,
+     "felder": {
+      "loehne": null,
+      "zuschlaege": null,
+      "funktionsZusaetze": null,
+      "dispoPin": "vorhanden",
+      "chefTel": "vorhanden"
+     }
+    },
+    "state:lohnsaetze": {
+     "status": 200,
+     "zeilen": 0
+    }
+   },
+   "ecran": null,
+   "bild": "v10-n370-k0072-cloture-verwaltung.jpeg"
+  }
+ }
+}

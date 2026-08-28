@@ -4173,3 +4173,60 @@ cas qui doivent rester verts le restent — il mesure bien la faute, pas
 le hasard.
 
 Registre : `K-0072` clos. Défaut neuf : n°398.
+
+
+## 28.08.2026, 20:44 : K-0072 RÉELLEMENT CLOS — LA PHRASE « CLOS » ÉTAIT ÉCRITE AU JOURNAL, PAS AU REGISTRE
+
+Tick de JUGEMENT (Opus), servi le même dossier `K-0072` que l'entrée
+ci-dessus. Il l'a été parce que le fait était **encore ouvert dans la
+file** : le tick précédent avait tout prouvé, tout écrit ici, et il est
+mort avant son septième geste. Le BAUJOURNAL disait « Registre :
+`K-0072` clos » ; `offeneEintraege('konstate')` disait le contraire, et
+c'est lui qui fait foi. Un dossier réglé revenait donc en tête de file,
+et un correctif juste dormait dans un arbre sale.
+
+**RIEN N'A ÉTÉ CRU SUR PAROLE, TOUT A ÉTÉ REMESURÉ.** Un tick ne clôt
+pas sur le rapport d'un autre, même quand ce rapport est bon.
+
+1. **La garde**, rejouée : `migrations-wache.mjs` sort VERT, code de
+   sortie 0, 50 migrations appliquées, empreinte des droits stable
+   `2f3da2157c06…`. Le fait déclaré à 08:39 UTC a disparu.
+2. **L'écran**, refait en production : `n370-lohnsaetze-probe.mjs
+   --marke K0072-CLOTURE`, bundle servi `index-cMMAAAa4.js`, quatre
+   comptes de rôle réellement connectés, par les deux portes.
+   `app:stammdaten` 12 907 signes et `loehne=null` pour les quatre ;
+   `verwaltung` et `einsatzleiter` obtiennent ZÉRO ligne de
+   `state:lohnsaetze` par la REST brute et l'`einsatzleiter` n'a aucune
+   colonne euro à l'écran, empreinte `e3b0c44298fc` ; `master` et
+   `lohn` gardent leurs 12 taux, empreinte `59c79a0c4e44`. Deux mesures
+   indépendantes à 35 minutes d'écart, identiques au centime.
+3. **Le correctif n°398**, adopté d'un mort, éprouvé par la main qui le
+   garde : les lignes RÉELLES de la porte 4 découpées dans le `.ps1` et
+   jouées dans `powershell.exe`, sur les DEUX états du fichier. ROUGE
+   AVANT (version d'avant `3084fdd4`, sortie par `git show`) : la
+   migration destructive PORTANT le marqueur de Wilfrid était refusée
+   comme une migration nue. VERT APRÈS : la marquée passe, la nue
+   tombe, la bavarde passe. Banc `n398-marqueur-destructif` 5/5, et
+   55/55 avec `v10.moteur`.
+
+**CE QUE CE TICK A VU DE DIFFÉRENT, ET N'A PAS CONDAMNÉ.** `master` et
+`lohn` ont rendu chacun une ligne de console (`app_state_rt : Kanal
+abgewiesen`, repli annoncé sur le filet des 15 s) là où le contrôle de
+18:10 UTC en avait zéro. C'est la ligne déjà déclarée au cadre par le
+n°395 et jugée par `K-0127`, plafond de 3 intact. `K-0127` notait ne
+l'avoir vue reparaître sur aucun de ses neuf passages ; elle reparaît
+ici deux fois. Écrit pour être citable si elle grossit, sans numéro :
+nommer n'est pas condamner.
+
+**LA LEÇON, QUI N'EST PAS CELLE DU TICK PRÉCÉDENT.** Lui a payé
+l'adoption d'un correctif non éprouvé. Celui-ci paie autre chose, plus
+bête et plus coûteux : **le journal n'est pas le registre**. Une
+campagne se pilote sur la file des faits ouverts, pas sur la prose ; un
+travail entièrement fait, entièrement prouvé et entièrement raconté
+compte pour zéro tant que l'entrée de clôture n'existe pas. C'est la
+quatrième fois en deux jours que le septième geste manquant coûte
+(`K-0067`, `K-0103`, le n°398, celle-ci), et la première où il coûte un
+dossier complet rejoué de bout en bout par un second juge.
+
+Registre : `K-0141` (art `clot`) cite `outil|garde-migrations`. Le
+schlüssel n'est plus dans la file. Aucun défaut neuf.
