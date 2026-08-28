@@ -6,7 +6,23 @@
 // ============================================================
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import { homedir } from "node:os";
 import { spawn } from "node:child_process";
+
+// ============================================================
+//  LE PROFIL DU MESUREUR (Wortlaut 187 — le parallelisme).
+//
+//  Un profil Chrome ne s'ouvre QUE par un navigateur a la fois : c'est
+//  la seule ressource physiquement exclusive du parallelisme de mesure.
+//  Le superviseur donne a chaque mesureur SON couloir par la variable
+//  JOSAN_V10_PROFIL ; sans elle (un seul worker, ou un appel a la main),
+//  c'est le profil maitre. Tout outil navigateur passe par ICI — jamais
+//  un chemin en dur — pour qu'un mesureur ne marche jamais sur le
+//  navigateur d'un autre.
+// ============================================================
+export function profilPfad() {
+  return process.env.JOSAN_V10_PROFIL || join(homedir(), "JosanV10", "profil");
+}
 
 export function chromePfad() {
   const p = [

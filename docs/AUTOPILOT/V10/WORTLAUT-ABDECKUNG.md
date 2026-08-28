@@ -2,13 +2,13 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-08-28 06:16.
+Compile le 2026-08-28 07:13.
 
 ## Le compte
 
-176 entrees marquees dans le Wortlaut, dont 5 aux numeros
+177 entrees marquees dans le Wortlaut, dont 5 aux numeros
 ambigus d'avant la numerotation continue (section dediee). Sur les
-autres, 168 portent au moins une preuve (citation au code
+autres, 169 portent au moins une preuve (citation au code
 livre, Revier a la table, dossier) ; 3 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
@@ -208,3 +208,4 @@ abschluss
 | 184 | LA VÉRIFICATION DES MIGRATIONS VIT À TROIS ÉTAGES. Précise | METHODE-v10 | 1 | — |
 | 185 | LA LOI DU POUCE ET LES TABLEAUX DE SAISIE : LA CELLULE N'EST PAS | R01 | 0 | — |
 | 186 | LE MOTEUR NE BLOQUE PLUS : IL TRANCHE, ET LES TESTS CONTINUENT. | METHODE-v10 | 1 | — |
+| 187 | LE PARALLÉLISME DE LA MESURE : SIX WORKERS, TOUJOURS. | METHODE-v10 | 1 | — |

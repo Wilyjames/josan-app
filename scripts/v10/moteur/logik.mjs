@@ -168,3 +168,127 @@ export function wartezeitNachFehler(anzahlFehlerInFolge) {
   const i = Math.min(Math.max(anzahlFehlerInFolge, 1) - 1, FEHLER_STUFEN_MIN.length - 1);
   return FEHLER_STUFEN_MIN[i] * 60000;
 }
+
+// ============================================================
+//  LE PARALLELISME DE LA MESURE (Wortlaut 187, 28.08).
+//
+//  Decision de Wilfrid : « fait donc le parallelisme le maxi de revier
+//  possible », « va a 5 woker..je vais travailler sur une autre
+//  machine », « voire 6 worker ». La machine devient dediee au moteur.
+//
+//  CE QUI SE PARALLELISE ET CE QUI NE SE PARALLELISE PAS. La mesure se
+//  parallelise : un mesureur LIT l'ecran, constate, depose — il n'ecrit
+//  pas de code, ne deploie pas, ne fusionne rien. Le JUGEMENT reste
+//  SERIEL : un seul correcteur a la fois, avec l'ecluse D, exactement
+//  comme avant. C'est la meme ligne de partage que le calibrage du
+//  Wortlaut 178 (Sonnet mesure, Opus juge) — et ce n'est pas un hasard :
+//  ce qui rend un travail parallelisable, c'est qu'il ne change rien.
+//
+//  Jamais de sous-agent : chaque worker reste SOLO. Plusieurs processus
+//  independants ne sont pas du multiagent — la ronde tourne deja trois
+//  couloirs en parallele depuis le premier jour.
+// ============================================================
+
+export const WORKER_MAX = 6;              // le plafond dit par Wilfrid
+
+//  LES FAMILLES : deux Reviere de la MEME famille ne se jouent jamais
+//  ensemble, parce qu'ils traversent la meme matiere et se fausseraient
+//  mutuellement leurs mesures. Tire des territoires de REVIERE.md ch.2.
+export const FAMILIEN = {
+  R1: "argent", R2: "argent", R3: "argent", R4: "argent", R5: "argent",
+  R8: "plan", R9: "plan", R10: "plan",
+  R12: "fahrzeug", R15: "fahrzeug",
+  R13: "unterbringung", R14: "unterbringung",
+  R16: "kommunikation", R17: "kommunikation", R18: "kommunikation",
+  R7: "frei", R11: "frei", R19: "frei", R20: "frei", R21: "frei", R24: "frei",
+  // Le SOCLE : tout le monde en depend. Un role, une donnee de base ou
+  // une session qui bouge fausse TOUTES les mesures en cours ailleurs.
+  R6: "sockel", R22: "sockel", R23: "sockel", R25: "sockel",
+};
+
+//  EXCLUSIFS ABSOLUS : rien d'autre ne tourne pendant qu'ils jouent.
+//  R26 efface le monde (Werksreset) ; le socle le refait sous les pieds
+//  des autres. Les jouer en parallele, ce n'est pas un risque, c'est une
+//  mesure fausse garantie.
+export const ALLEIN = new Set(["R26", "R6", "R22", "R23", "R25"]);
+
+/** Combien de workers : TOUJOURS le plafond de Wilfrid. Decision du
+ *  28.08, verbatim : « je ne veux pas que la limite de la ram soit
+ *  berucksictigt fai tjrs 6 revier e meme temps » — la machine est
+ *  dediee au moteur, elle porte ce qu'on lui donne. Le premier jet
+ *  bornait par la memoire libre ; la decision l'a retire. */
+export function wieVieleWorker(_freiMB, { max = WORKER_MAX } = {}) {
+  return max;
+}
+
+/** Les Reviere qu'on peut AJOUTER a ceux qui tournent deja, dans la
+ *  limite de `platz` places. Rend la liste, jamais une supposition :
+ *  chaque refus a son motif, lisible au journal. */
+export function waehleReviere(kandidaten = [], laufende = [], platz = 1) {
+  if (platz < 1) return { gewaehlt: [], abgelehnt: [] };
+  const gewaehlt = [], abgelehnt = [];
+  const belegteFamilien = new Set(laufende.map((r) => FAMILIEN[r] || "frei").filter((f) => f !== "frei"));
+  const jemandLaeuft = laufende.length > 0;
+  const alleinLaeuft = laufende.some((r) => ALLEIN.has(r));
+
+  for (const r of kandidaten) {
+    if (gewaehlt.length >= platz) { abgelehnt.push({ revier: r, grund: "plus de place" }); continue; }
+    if (alleinLaeuft) { abgelehnt.push({ revier: r, grund: "un Revier EXCLUSIF tourne" }); continue; }
+    if (ALLEIN.has(r)) {
+      // Un exclusif ne demarre que si RIEN ne tourne et qu'il part seul.
+      if (jemandLaeuft || gewaehlt.length) { abgelehnt.push({ revier: r, grund: `${r} est EXCLUSIF : il attend que la voie soit vide` }); continue; }
+      gewaehlt.push(r);
+      return { gewaehlt, abgelehnt: [...abgelehnt, ...kandidaten.filter((x) => x !== r && !abgelehnt.some((a) => a.revier === x)).map((x) => ({ revier: x, grund: `${r} est EXCLUSIF` }))] };
+    }
+    const fam = FAMILIEN[r] || "frei";
+    if (fam !== "frei" && belegteFamilien.has(fam)) { abgelehnt.push({ revier: r, grund: `famille « ${fam} » deja prise` }); continue; }
+    if (fam !== "frei") belegteFamilien.add(fam);
+    gewaehlt.push(r);
+  }
+  return { gewaehlt, abgelehnt };
+}
+
+// ---- LE PLAN DU POOL (Wortlaut 187) : le cerveau, pur et testable ----
+//  L'exécuteur PowerShell mesure le monde (qui vit, quels Reviere
+//  attendent) et demande ICI ce qu'il doit lancer. Toute la décision
+//  vit là, à froid ; le PowerShell n'a qu'à obéir et surveiller.
+//
+//  DEUX NATURES DE PLACE :
+//   · le JUGEMENT (Opus, seriel) : UN correcteur au plus, prioritaire
+//     dès qu'un constat ou une derive attend — il vide la dette pendant
+//     que les mesureurs avancent les Reviere ;
+//   · la MESURE (Sonnet, parallele) : le reste des places va aux Reviere
+//     independants, choisis par waehleReviere.
+//  Un correcteur qui tourne OCCUPE une place ET compte comme « quelqu'un
+//  tourne » pour les exclusifs (un socle ne se mesure pas pendant qu'un
+//  correcteur peut deployer un changement de socle) — sans bloquer les
+//  familles de mesure, qui respectent la fenetre MESS au build.
+export function poolPlan({
+  laufende = [],           // [{ typ:'urteil'|'revier', revier?, pid }]
+  konstateOffen = false,
+  derivenOffen = false,
+  kandidatenReviere = [],  // Reviere non-SEC, dans l'ordre du danger
+  max = WORKER_MAX,
+} = {}) {
+  const nWorker = wieVieleWorker(0, { max });   // la RAM n'entre plus en compte (28.08)
+  let platz = nWorker - laufende.length;
+  const starten = [];
+  if (platz < 1) return { nWorker, platz: 0, starten };
+
+  const urteilLaeuft = laufende.some((w) => w.typ === "urteil");
+  // ① Le jugement d'abord : un seul correcteur, s'il y a une dette.
+  if ((konstateOffen || derivenOffen) && !urteilLaeuft) {
+    starten.push({ typ: "urteil" });
+    platz -= 1;
+  }
+  // ② Les Reviere : ce qui tourne + le correcteur (present ou qu'on vient
+  //    de decider) comptent pour les exclusifs.
+  const urteilPräsent = urteilLaeuft || starten.some((s) => s.typ === "urteil");
+  const laufendeReviere = laufende.filter((w) => w.typ === "revier" && w.revier).map((w) => w.revier);
+  const fürWahl = urteilPräsent ? [...laufendeReviere, "__urteil__"] : laufendeReviere;
+  const schonBelegt = new Set(laufendeReviere);
+  const frei = kandidatenReviere.filter((r) => !schonBelegt.has(r));
+  const wahl = waehleReviere(frei, fürWahl, platz);
+  for (const r of wahl.gewaehlt) starten.push({ typ: "revier", revier: r });
+  return { nWorker, platz: nWorker - laufende.length, starten, abgelehnt: wahl.abgelehnt };
+}

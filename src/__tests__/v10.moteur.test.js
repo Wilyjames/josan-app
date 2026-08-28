@@ -520,3 +520,147 @@ describe("v10 · moteur KETTE — la Porte nomme ce qu'elle ne mesure pas (n373)
     expect(q20, "elle nomme l'ecart reserve").toContain("n371");
   });
 });
+
+// ============================================================
+//  28.08 · Wortlaut 187 — LE PARALLELISME DE LA MESURE.
+//  Ce qui rend un travail parallelisable, c'est qu'il ne CHANGE rien :
+//  la mesure se parallelise, le jugement reste seriel.
+// ============================================================
+describe("v10 · moteur UNIT — le parallelisme (Wortlaut 187)", () => {
+  it("㉑ le nombre de workers est TOUJOURS le plafond de Wilfrid — la RAM n'entre plus en compte", async () => {
+    const { wieVieleWorker, WORKER_MAX } = await import("../../scripts/v10/moteur/logik.mjs");
+    expect(WORKER_MAX).toBe(6);
+    // Decision du 28.08, verbatim : « je ne veux pas que la limite de la
+    // ram soit berucksictigt fai tjrs 6 revier e meme temps ». Le premier
+    // jet bornait par la memoire libre ; la decision l'a retire — la
+    // machine est dediee, TOUJOURS 6, quelle que soit la memoire lue.
+    for (const frei of [0, 1300, 5200, 7200, 64000]) expect(wieVieleWorker(frei)).toBe(6);
+  });
+
+  it("㉒ deux Reviere de la MEME famille ne se jouent jamais ensemble", async () => {
+    const { waehleReviere } = await import("../../scripts/v10/moteur/logik.mjs");
+    // R1 et R2 traversent tous deux le calcul de paie : jamais ensemble.
+    const a = waehleReviere(["R1", "R2", "R11"], [], 3);
+    expect(a.gewaehlt).toEqual(["R1", "R11"]);
+    expect(a.abgelehnt[0]).toMatchObject({ revier: "R2" });
+    expect(a.abgelehnt[0].grund).toContain("argent");
+    // La famille « frei » ne bloque personne : R7, R11, R19 ensemble.
+    expect(waehleReviere(["R7", "R11", "R19"], [], 3).gewaehlt).toEqual(["R7", "R11", "R19"]);
+    // Ce qui TOURNE deja compte autant que ce qu'on ajoute.
+    expect(waehleReviere(["R2"], ["R1"], 2).gewaehlt).toEqual([]);
+    expect(waehleReviere(["R12"], ["R15"], 2).gewaehlt).toEqual([]);   // Fuhrpark et Kraftstoff
+  });
+
+  it("㉓ un Revier EXCLUSIF part seul, et rien ne part pendant qu'il joue", async () => {
+    const { waehleReviere, ALLEIN } = await import("../../scripts/v10/moteur/logik.mjs");
+    // R26 efface le monde ; le socle (roles, Stammdaten, sessions) le refait
+    // sous les pieds des autres. Les jouer a plusieurs, ce n'est pas un
+    // risque : c'est une mesure fausse garantie.
+    expect([...ALLEIN].sort()).toEqual(["R22", "R23", "R25", "R26", "R6"].sort());
+    const seul = waehleReviere(["R26", "R11", "R7"], [], 5);
+    expect(seul.gewaehlt).toEqual(["R26"]);
+    expect(seul.abgelehnt.every((a) => /EXCLUSIF/.test(a.grund))).toBe(true);
+    // Il attend son tour si quelque chose tourne...
+    expect(waehleReviere(["R26"], ["R11"], 5).gewaehlt).toEqual([]);
+    // ...et rien ne demarre pendant qu'il joue.
+    const pendant = waehleReviere(["R11", "R7"], ["R26"], 5);
+    expect(pendant.gewaehlt).toEqual([]);
+    expect(pendant.abgelehnt[0].grund).toContain("EXCLUSIF");
+  });
+
+  it("㉔ la place disponible borne la selection, et chaque refus a son motif", async () => {
+    const { waehleReviere } = await import("../../scripts/v10/moteur/logik.mjs");
+    const r = waehleReviere(["R7", "R11", "R19", "R21"], [], 2);
+    expect(r.gewaehlt).toHaveLength(2);
+    expect(r.abgelehnt).toHaveLength(2);
+    // Un refus sans motif n'existe pas — la regle du 09.08, ici aussi.
+    expect(r.abgelehnt.every((a) => a.grund && a.grund.length > 3)).toBe(true);
+    expect(waehleReviere(["R7"], [], 0).gewaehlt).toEqual([]);
+  });
+});
+
+// ============================================================
+//  28.08 · Wortlaut 187 — LE PLAN DU POOL. Le PowerShell mesure le
+//  monde et OBEIT ; toute la decision vit ici, testee a froid.
+// ============================================================
+describe("v10 · moteur UNIT — le plan du pool (Wortlaut 187)", () => {
+  let poolPlan;
+  beforeEach(async () => { ({ poolPlan } = await import("../../scripts/v10/moteur/logik.mjs")); });
+
+  it("㉕ pool vide : un correcteur d'abord, puis les Reviere jusqu'a six", () => {
+    const p = poolPlan({ konstateOffen: true, kandidatenReviere: ["R1", "R7", "R11", "R19", "R21", "R24", "R2"] });
+    expect(p.nWorker).toBe(6);
+    // Le jugement passe devant : il vide la dette pendant que la mesure avance.
+    expect(p.starten[0]).toEqual({ typ: "urteil" });
+    // Cinq places restent pour la mesure — et R2 est refuse (famille argent
+    // deja prise par R1), pas parce qu'il manquait de la place.
+    expect(p.starten).toHaveLength(6);
+    expect(p.starten.slice(1).map((s) => s.revier)).toEqual(["R1", "R7", "R11", "R19", "R21"]);
+  });
+
+  it("㉖ sans dette, les six places vont a la mesure", () => {
+    const p = poolPlan({ kandidatenReviere: ["R1", "R7", "R11", "R19", "R21", "R24", "R20"] });
+    expect(p.starten.every((s) => s.typ === "revier")).toBe(true);
+    expect(p.starten).toHaveLength(6);
+  });
+
+  it("㉗ un correcteur DEJA en route n'est jamais double", () => {
+    const p = poolPlan({
+      laufende: [{ typ: "urteil", pid: 1 }, { typ: "revier", revier: "R1", pid: 2 }],
+      konstateOffen: true, derivenOffen: true,
+      kandidatenReviere: ["R2", "R7", "R11"],
+    });
+    expect(p.starten.some((s) => s.typ === "urteil")).toBe(false);
+    // R2 reste refuse : R1 tourne, la famille argent est prise.
+    expect(p.starten.map((s) => s.revier)).toEqual(["R7", "R11"]);
+  });
+
+  it("㉘ un Revier deja en cours ne se relance pas, et le pool plein ne lance rien", () => {
+    const laufende = [{ typ: "revier", revier: "R7", pid: 1 }];
+    expect(poolPlan({ laufende, kandidatenReviere: ["R7", "R11"] }).starten.map((s) => s.revier)).toEqual(["R11"]);
+    const plein = Array.from({ length: 6 }, (_, i) => ({ typ: "revier", revier: ["R7", "R11", "R19", "R21", "R24", "R20"][i], pid: i }));
+    expect(poolPlan({ laufende: plein, konstateOffen: true, kandidatenReviere: ["R1"] }).starten).toEqual([]);
+  });
+
+  it("㉙ un EXCLUSIF n'entre pas tant qu'un correcteur peut deployer sous lui", () => {
+    // Le socle (R22 Stammdaten) mesure ce qu'un deploiement peut changer :
+    // il ne part pas pendant qu'un correcteur tourne — meme si le pool est vide.
+    const avecUrteil = poolPlan({ konstateOffen: true, kandidatenReviere: ["R22", "R11"] });
+    expect(avecUrteil.starten.map((s) => s.revier || s.typ)).toEqual(["urteil", "R11"]);
+    // Sans dette ni correcteur, il part — et SEUL.
+    const seul = poolPlan({ kandidatenReviere: ["R22", "R11", "R7"] });
+    expect(seul.starten).toEqual([{ typ: "revier", revier: "R22" }]);
+  });
+});
+
+describe("v10 · moteur KETTE — le pool est reellement cable (Wortlaut 187)", () => {
+  const LIS = (p) => readFileSync(join(RACINE, p), "utf8");
+
+  it("㉚ la serie tient un pool de mesureurs, chacun dans SON couloir", () => {
+    const serie = LIS("scripts/v10/moteur/serie.ps1");
+    // Sans ces declencheurs, la regle serait juste et personne ne
+    // l'appellerait — la 3e forme de defaut, celle qui coute le plus cher.
+    expect(serie, "le plan est demande a logik, jamais devine ici").toContain('MoteurCli "pool-plan"');
+    expect(serie, "le pool se remplit avant le tick").toContain("PoolPflegen");
+    expect(serie, "et VIT PENDANT le tick du correcteur").toContain("$script:ImTick = $true");
+    expect(serie, "chaque mesureur a son couloir de profil").toContain("profil-couloir.mjs");
+    expect(serie, "le couloir est passe au worker par l'environnement").toContain("JOSAN_V10_PROFIL");
+    // Le jugement n'entre JAMAIS dans le pool : il reste la boucle serielle.
+    expect(serie).toContain('if ($s.typ -ne "revier") { continue }');
+  });
+
+  it("㉛ le profil est parametrable partout, jamais en dur", () => {
+    const gem = LIS("scripts/v10/gemeinsam.mjs");
+    expect(gem, "un seul endroit decide du profil").toContain("export function profilPfad()");
+    expect(gem).toContain("JOSAN_V10_PROFIL");
+    // Le couloir ne copie QUE ce qui porte la session — 2 Mo, pas 115.
+    const c = LIS("scripts/v10/oeil/profil-couloir.mjs");
+    expect(c).toContain("Local Storage");
+    expect(c).toContain("Cookies");
+    // Le couloir DERIVE du maitre : il ne se connecte jamais lui-meme.
+    // On vise l'APPEL, pas le mot — le fichier nomme le coffre dans son
+    // en-tete pour expliquer qui repare quoi, et c'est tres bien ainsi.
+    expect(c, "aucun import du coffre").not.toMatch(/import[^;]*sitzung-coffre/);
+    expect(c, "aucun lancement du coffre").not.toMatch(/spawn|exec[A-Za-z]*\(/);
+  });
+});

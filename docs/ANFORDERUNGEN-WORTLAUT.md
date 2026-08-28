@@ -4108,3 +4108,50 @@ ouvertes, après ré-explication.)
    la question de fond : les interdits du contrat (l'argent, les droits,
    la notation, le Wortlaut en lecture seule) restent entiers. Trancher
    pour continuer n'a jamais voulu dire décider à la place de Wilfrid.]
+« fait donc le parallelisme le maxi de revier possible » · « va a 5 woker..je vais travailler sur une autre machine » · « voire 6 worker » · « je ne veux pas que la limite de la ram soit berucksictigt fai tjrs 6 revier e meme temps » (28.08.2026)
+
+[→ (187) LE PARALLÉLISME DE LA MESURE : SIX WORKERS, TOUJOURS.
+   La campagne cesse d'avancer d'un seul pas à la fois. Ce qui rend un
+   travail parallélisable, c'est qu'il ne CHANGE rien — et c'est
+   exactement la ligne de partage que le n°178 avait déjà tracée.
+
+   ① CE QUI SE PARALLÉLISE : la MESURE. Un mesureur (Sonnet) joue un
+      Revier à l'écran, lit, constate, dépose. Il ne commite pas, ne
+      déploie pas, ne fusionne rien — aucun des conflits qu'on redoute
+      ne peut naître de lui.
+   ② CE QUI RESTE SÉRIEL : le JUGEMENT. UN correcteur (Opus) à la fois,
+      avec l'écluse D, exactement comme avant. C'est lui qui écrit du
+      code, tient la Porte et déploie ; le paralléliser, ce serait
+      fusionner du code métier à l'aveugle.
+   SIX WORKERS : un correcteur plus cinq mesureurs. La mémoire n'entre
+   PAS en compte (décision explicite) : la machine est dédiée au moteur.
+
+   LES FAMILLES. Deux Reviere qui traversent la même matière se
+   fausseraient leurs mesures : ils ne se jouent jamais ensemble.
+   ARGENT (R1, R2, R3, R4, R5), PLAN (R8, R9, R10), VÉHICULE (R12, R15),
+   HÉBERGEMENT (R13, R14), COMMUNICATION (R16, R17, R18) — un seul par
+   famille à la fois. Les LIBRES (R7, R11, R19, R20, R21, R24) ne
+   bloquent personne.
+   LES EXCLUSIFS. R26 (Werksreset) efface le monde ; R6 (rôles), R22
+   (Stammdaten), R23 (sessions) et R25 (Demo) le refont sous les pieds
+   des autres. Ils partent SEULS, et rien ne démarre pendant qu'ils
+   jouent — les mesurer à côté n'est pas un risque, c'est une mesure
+   fausse garantie.
+
+   LE COULOIR DE PROFIL. Un profil Chrome ne s'ouvre que par un
+   navigateur à la fois : c'est la seule ressource physiquement
+   exclusive. Chaque mesureur reçoit donc SON couloir, dérivé du profil
+   maître — on n'y copie que ce qui PORTE la session (Local Storage,
+   cookies), soit 2 Mo au lieu de 115. Le maître reste le maître : c'est
+   lui que Wilfrid connecte et que le coffre répare ; un couloir ne se
+   connecte jamais lui-même, il se refait.
+
+   TOUTE LA DÉCISION EST PURE. Le superviseur PowerShell mesure le monde
+   et OBÉIT ; `poolPlan` décide, à froid, sous banc. Un refus porte
+   toujours son motif — « famille argent déjà prise » n'est pas la même
+   chose que « plus de place », et le journal doit pouvoir le dire.
+
+   ET CE N'EST PAS DU MULTIAGENT : chaque worker reste SOLO, aucun ne
+   lance de sous-agent. Plusieurs processus indépendants orchestrés par
+   un superviseur, c'est ce que la ronde fait depuis le premier jour
+   avec ses trois couloirs. L'interdiction du n°178 tient, entière.]

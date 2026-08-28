@@ -145,6 +145,80 @@ if (Test-Path $Stop) { Log "STOP present au demarrage - la serie se couche sans 
 MoteurCli "schleuse-gib" @("D", "serie") $null | Out-Null
 $fehlerFolge = 0
 
+# ============================================================
+#  LE POOL DE MESUREURS (Wortlaut 187, 28.08). Decision de Wilfrid :
+#  « fait donc le parallelisme », « va a 5 woker », « voire 6 worker »,
+#  « je ne veux pas que la limite de la ram soit berucksictigt ».
+#
+#  CE QUI SE PARALLELISE : la MESURE. Un mesureur lit l'ecran, constate,
+#  depose — il ne commite pas, ne deploie pas, ne fusionne rien. Le
+#  JUGEMENT reste la boucle serielle ci-dessous, inchangee : LA SERIE
+#  ELLE-MEME est le correcteur, un seul, avec l'ecluse D.
+#  6 workers = 1 correcteur (cette boucle) + 5 mesureurs en fond.
+#
+#  Chaque mesureur a SON couloir de profil (profil-couloir.mjs) : un
+#  profil Chrome ne s'ouvre que par un navigateur a la fois, et deux
+#  mesureurs sur le meme profil se voleraient leur session.
+# ============================================================
+$PoolDir = Join-Path $Maison "pool"
+New-Item -ItemType Directory -Force $PoolDir | Out-Null
+
+function PoolLebende {
+  $v = @()
+  foreach ($f in Get-ChildItem $PoolDir -Filter *.json -ErrorAction SilentlyContinue) {
+    try { $w = Get-Content $f.FullName -Raw | ConvertFrom-Json } catch { Remove-Item $f.FullName -Force -EA 0; continue }
+    $p = Get-Process -Id $w.pid -ErrorAction SilentlyContinue
+    if ($p) { $v += $w; continue }
+    # Mort : on classe sa sortie et on l'ecrit, jamais un silence.
+    $tail = ""
+    if (Test-Path $w.log) { $tail = ((Get-Content $w.log -Tail 40 -EA 0) -join "`n") }
+    $kl = MoteurCli "klassifiziere" @("0") $tail
+    $nom = "FEHLER"; try { $nom = ($kl.out | ConvertFrom-Json).klasse } catch { }
+    Log ("MESUREUR {0} fini : classe {1}. Journal : {2}" -f $w.revier, $nom, $w.log)
+    Remove-Item $f.FullName -Force -EA 0
+  }
+  return @($v)
+}
+
+function PoolPflegen {
+  if (Test-Path $Stop) { return }
+  $vivants = PoolLebende
+  # La serie EST le correcteur : elle s'annonce au plan comme tel quand
+  # elle tient un tick, sinon le plan lui rendrait un second correcteur.
+  $liste = @()
+  foreach ($v in $vivants) { $liste += @{ typ = "revier"; revier = $v.revier; pid = $v.pid } }
+  if ($script:ImTick) { $liste += @{ typ = "urteil"; pid = $PID } }
+  $plan = MoteurCli "pool-plan" @() ((ConvertTo-Json $liste -Compress -Depth 4))
+  $p = $null; try { $p = $plan.out | ConvertFrom-Json } catch { return }
+  foreach ($s in @($p.starten)) {
+    if ($s.typ -ne "revier") { continue }   # le jugement est la boucle, pas le pool
+    if (Test-Path $Stop) { return }
+    $r = $s.revier
+    # 1. le dossier instruit du Revier
+    & node "scripts/v10/greffier/greffier.mjs" "--dossier" $r 2>$null | Out-Null
+    $doss = Join-Path $Repo ("docs\AUTOPILOT\V10\INSTRUIT\{0}.md" -f $r)
+    if (-not (Test-Path $doss)) { Log "POOL: pas de dossier instruit pour $r - saute (motif ecrit, jamais un silence)."; continue }
+    # 2. son couloir de profil, refait a neuf (session fraiche du maitre)
+    $couloir = (& node "scripts/v10/oeil/profil-couloir.mjs" $r 2>$null | Select-Object -Last 1)
+    if (-not $couloir) { Log "POOL: couloir de profil impossible pour $r - saute."; continue }
+    # 3. le calibrage decide du modele et de la charge (Wortlaut 178)
+    $wahl = MoteurCli "worker-wahl" @("revier", $doss, "0") $null
+    $modell = "claude-sonnet-5"; $budget = 10000
+    try { $w2 = $wahl.out | ConvertFrom-Json; $modell = $w2.modell; $budget = $w2.budget } catch { }
+    $contrat = Get-Content (Join-Path $Repo "docs\AUTOPILOT\V10\PROMPT-MOTEUR.md") -Raw
+    $prompt = $contrat + "`n`n==== TON DOSSIER ====`n`n" + (Get-Content $doss -Raw)
+    $pTmp = Join-Path $PoolDir ("prompt-{0}.tmp" -f $r)
+    Set-Content -Path $pTmp -Value $prompt -Encoding utf8
+    $ausLog = Join-Path $Maison ("mesureur-{0}-{1}.log" -f $r, (Get-Date -Format "yyyyMMdd-HHmmss"))
+    $psi = "`$env:MAX_THINKING_TOKENS='$budget'; `$env:JOSAN_V10_PROFIL='$couloir'; Get-Content '$pTmp' -Raw | & '$cli' -p --model $modell --dangerously-skip-permissions *>> '$ausLog'"
+    $proc = Start-Process -FilePath "powershell" -ArgumentList "-NoProfile", "-Command", $psi `
+      -WorkingDirectory $Repo -WindowStyle Hidden -PassThru
+    @{ revier = $r; pid = $proc.Id; log = $ausLog; seit = (Get-Date -Format o) } |
+      ConvertTo-Json -Compress | Set-Content (Join-Path $PoolDir ("$r.json")) -Encoding utf8
+    Log ("POOL: mesureur {0} lance ({1}, budget {2}, couloir {3})." -f $r, $modell, $budget, (Split-Path $couloir -Leaf))
+  }
+}
+
 while ($true) {
   Wachhalten
   Set-Content -Path $Herz -Value (Get-Date -Format o) -Encoding ascii
@@ -168,6 +242,12 @@ while ($true) {
     Log "JETON/CLI introuvable - drapeau pose, nouvel essai dans 5 min."
     Start-Sleep -Seconds 300; continue
   }
+
+  # Wortlaut 187 : la flotte de mesureurs se remplit AVANT le tick du
+  # correcteur — sinon les cinq places attendraient la fin d'un tick de
+  # 40 min pour se pourvoir, et le parallelisme ne servirait a rien.
+  $script:ImTick = $false
+  PoolPflegen
 
   # Le prochain travail, choisi et instruit par le Greffier.
   $wahl = (& node "scripts/v10/greffier/greffier.mjs" "--naechste" 2>$null | Select-Object -Last 1)
@@ -206,10 +286,20 @@ while ($true) {
     # prochaine iteration). Le timeout dur de 75 min reste la borne.
     $limite = (Get-Date).AddMinutes(75)
     $stopVu = $false
+    $poolUhr = Get-Date
     while (-not $proc.HasExited) {
       if (Test-Path $Stop) { $stopVu = $true; break }
       if ((Get-Date) -gt $limite) { break }
       Set-Content -Path $Herz -Value (Get-Date -Format o) -Encoding ascii
+      # Wortlaut 187 : le pool VIT PENDANT le tick du correcteur — un
+      # mesureur qui finit est moissonne et sa place repourvue dans la
+      # minute, au lieu d'attendre les 40 min du correcteur. C'est ici
+      # que le parallelisme gagne vraiment son temps.
+      if (((Get-Date) - $poolUhr).TotalSeconds -ge 60) {
+        $poolUhr = Get-Date
+        $script:ImTick = $true
+        try { PoolPflegen } catch { Log "POOL: entretien impossible pendant le tick - $($_.Exception.Message)" }
+      }
       Start-Sleep -Seconds 5
     }
     if (-not $proc.HasExited) {

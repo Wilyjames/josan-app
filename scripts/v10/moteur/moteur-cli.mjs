@@ -18,6 +18,8 @@
 
 import process from "node:process";
 import { readFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 import { nimm, gib } from "./schleuse.mjs";
 import { einlesen } from "./ausgang.mjs";
 import { klassifiziereSortie, warteBisMs, wartezeitNachFehler, workerWahl } from "./logik.mjs";
@@ -49,6 +51,39 @@ if (geste === "schleuse-nimm") {
   let dossierText = "";
   try { dossierText = readFileSync(rest[1] || "", "utf8"); } catch { }
   console.log(JSON.stringify(workerWahl(rest[0] || "revier", { dossierText, fehlerVorher: +(rest[2] || 0) })));
+} else if (geste === "pool-plan") {
+  // Wortlaut 187 : le PowerShell mesure le monde (qui vit) et demande ICI
+  // ce qu'il lance. Toute la decision vit dans logik.mjs, testee a froid.
+  // Entree sur stdin : [{ typ, revier?, pid }] — les workers vivants.
+  const { poolPlan } = await import("./logik.mjs");
+  const { offeneEintraege } = await import("../greffier/register.mjs");
+  let laufende = [];
+  try { laufende = JSON.parse(await stdinLesen() || "[]"); } catch { }
+  const repo = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
+  let stand = {};
+  try { stand = JSON.parse(readFileSync(join(repo, "docs", "AUTOPILOT", "V10", "KAMPAGNE-STAND.json"), "utf8")); } catch { }
+  // LE PIEGE DES DEUX ORTHOGRAPHES : le STAND ecrit « R01 », les familles
+  // et le concept ecrivent « R1 ». Un Revier mal orthographie tomberait
+  // en famille « frei » et se jouerait a cote de son propre jumeau.
+  const kurz = (r) => "R" + parseInt(String(r).replace(/^R0*/, ""), 10);
+  const secs = new Set(Object.entries(stand.revier_stand || {})
+    .filter(([, v]) => /^\s*SEC\b/i.test(String(v)))
+    .map(([k]) => kurz(k)));
+  // L'ordre du danger : R1 d'abord, puis le registre. Le Revier courant
+  // du STAND garde sa priorite s'il n'est pas SEC.
+  const alle = Array.from({ length: 26 }, (_, i) => `R${i + 1}`);
+  const courant = stand.revier ? kurz(stand.revier) : null;
+  const kandidaten = [
+    ...(courant && !secs.has(courant) ? [courant] : []),
+    ...alle.filter((r) => r !== courant && !secs.has(r)),
+  ];
+  const plan = poolPlan({
+    laufende: laufende.map((w) => ({ ...w, revier: w.revier ? kurz(w.revier) : undefined })),
+    konstateOffen: offeneEintraege("konstate").length > 0,
+    derivenOffen: offeneEintraege("deriven").length > 0,
+    kandidatenReviere: kandidaten,
+  });
+  console.log(JSON.stringify(plan));
 } else if (geste === "beiseite") {
   // Wortlaut 186 : un dossier qu'un tick n'a pas pu mener au bout sort
   // de la file AVEC SON MOTIF, et la serie prend le suivant dans la
