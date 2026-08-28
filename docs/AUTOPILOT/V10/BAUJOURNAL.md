@@ -3494,3 +3494,36 @@ D'AUTRES COULOIRS RESTAIENT ACTIFS SUR CET ARBRE PENDANT CE MÊME TICK
 (R07, R08, R11, R12, `KONSTATE.jsonl`, les fichiers `INSTRUIT/*.md`
 bougeaient en direct) : ce tick n'a touché que ce qui est attribuable à
 R01 — ni les fichiers de Wilfrid, ni les artefacts d'autres dossiers.
+
+R12, TEST 70 — UNE LECTURE NULLE JUSTE APRÈS LE PREMIER « SPEICHERN »
+DE LA SESSION N'EST PAS UN DÉFAUT, C'EST UNE ATTENTE FIXE TROP COURTE.
+
+`r12-test70-tuev-wartung-probe.mjs` (committée 23b802a7) posait trois
+états successifs de `tuevBis` sur `P-R12-FLOTTE`, chacun suivi d'une
+attente FIXE de 500 ms avant de relire le chip TÜV de la Fahrzeugliste.
+Les deux derniers états (bald, abgelaufen) ont lu juste du premier
+coup ; le tout premier (dringend) a rendu `null` — et cette seule
+lecture a fait retomber le verdict global à ROUGE, sans qu'aucune autre
+preuve ne clochait (l'onglet TÜV & Wartung, lu au même instant par le
+même code, affichait déjà la bonne couleur pour ce même état).
+
+RECONTRÔLÉ avec une sonde qui POLL au lieu d'attendre un temps fixe
+(`r12-test70-dringend-recheck-probe.mjs`, jusqu'à 8 s, pas de 400 ms) :
+le chip se lit correct dès le PREMIER essai du poll (58 ms). Le null
+n'était donc pas un défaut d'affichage — c'était la première écriture
+de la session de la sonde qui a mis un peu plus longtemps à
+re-rendre que les suivantes (peut-être un premier rafraîchissement de
+jeton, peut-être le premier repaint après la toute première fermeture
+du formulaire d'édition — la cause exacte n'a pas été cherchée, elle
+n'a pas besoin de l'être : le poll absorbe la variance quelle qu'en
+soit la source).
+
+LA RÈGLE, DÉJÀ ÉCRITE AILLEURS (n°387, `wartenAuf`/`gemeinsam.mjs`)
+MAIS PAS SUIVIE ICI : une sonde qui édite puis lit ne doit JAMAIS
+dormir un temps fixe avant de lire — elle doit `wartenAuf` (ou un poll
+équivalent) jusqu'à ce que le fait attendu soit là, avec un plafond.
+Un `await new Promise(r=>setTimeout(r,500))` entre un clic et une
+lecture est un rouge-à-faux en puissance, pas seulement pour la toute
+première écriture d'une session — cette règle vaut pour toute sonde du
+dépôt qui suit ce patron ; aucun balayage systématique n'a été fait
+pour les recenser, ce tick n'a corrigé que celle-ci.
