@@ -232,7 +232,12 @@ try {
   let attentesSuppr = 0;
   while (ecritures.length === avantSuppr && attentesSuppr < 20) { await new Promise((s) => setTimeout(s, 300)); attentesSuppr++; }
   if (ecritures.length === avantSuppr) throw new Error("aucune écriture 'state:fuhrpark' après la suppression");
-  await new Promise((s) => setTimeout(s, 500));
+  await new Promise((s) => setTimeout(s, 2500));
+  rapport.ecranApresSuppression = await page.evaluate((kz) => {
+    const titre = [...document.querySelectorAll(".sec-t")].find((e) => e.innerText.includes("FUHRPARK — FAHRZEUGE"));
+    const carteEncore = [...document.querySelectorAll(".kf-item-t")].some((e) => e.innerText.includes(kz));
+    return { titreCompteur: titre ? titre.innerText : null, carteEncoreAffichee: carteEncore };
+  }, KENNZEICHEN);
   await page.screenshot({ path: join(repo, "l236-C-apres-suppression.jpeg"), type: "jpeg", quality: 85 });
 
   // ---------- 4) LE VERDICT : que dit l'écriture MÊME du clic « Löschen » ? ----------
