@@ -1,6 +1,6 @@
 {
- "am": "2026-08-28T18:14:49.409Z",
- "fehler": "Navigation timeout of 30000 ms exceeded",
+ "am": "2026-08-28T18:46:34.909Z",
+ "fehler": null,
  "desktop": {
   "aWerIstNichtPlanbar": true,
   "aLaeuftDemnaechstAb": true,
@@ -20,6 +20,19 @@
   "viewportWidth": 1440,
   "capture": "r07-a9-desktop-matrice.jpeg"
  },
- "telephone": null,
+ "telephone": {
+  "wrapClientWidth": 336,
+  "wrapScrollWidth": 1409,
+  "wrapScrollLeftAvant": 0,
+  "pageScrollWidth": 390,
+  "viewportWidth": 390,
+  "scrollTente": true,
+  "wrapScrollLeftApres": 704,
+  "grilleDeborde": true,
+  "pageResteDansSonCadre": true,
+  "scrollAEffectivementBouge": true,
+  "captureAvant": "r07-a9-telephone-avant-scroll.jpeg",
+  "captureApres": "r07-a9-telephone-apres-scroll.jpeg"
+ },
  "console": []
 }

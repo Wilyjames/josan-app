@@ -134,7 +134,7 @@ try {
   //     premiere tentative de ce tick a montre l'ecran atterrir sur
   //     "Datencenter" au lieu de "Dokumente & Scheine" apres un simple
   //     resize sans re-navigation). ---
-  await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+  await page.setViewport({ width: 390, height: 844 });
   await stabil(page, { maxS: 15 });
   const brgOk = await page.evaluate(() => {
     const b = document.querySelector("button.burger");
