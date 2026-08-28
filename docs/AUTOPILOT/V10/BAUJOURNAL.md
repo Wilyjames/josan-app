@@ -4553,3 +4553,50 @@ resultat deja etabli), et aucune nouvelle entree au registre par la
 meme discipline que ce tick precedent a deja ecrite. Le reste du tick a
 donc porte sur l'ADOPTION ci-dessus (R07-A14), seule part reellement
 jouable trouvee dans l'arbre.
+
+R01 — TROISIEME RE-VERIFICATION CONSECUTIVE DU BORD D'A12, MEME
+CONCLUSION (29.08, tick sonnet, MESURE). Arbre verifie propre a
+l'ADOPTION : les seuls fichiers non commites appartenaient a Wilfrid
+(.claude/launch.json, package.json/lock, Stellungnahme, capacitor.config.json),
+jamais touches ni commites — rien a adopter, ni pour R01 ni ailleurs
+dans l'arbre.
+
+Avant toute tentative Puppeteer sur le dernier bord ouvert (Schicht a
+cheval sur minuit), la machine a ete re-mesuree par le meme instrument
+que le tick precedent : Get-CimInstance Win32_OperatingSystem rend
+162 508 Ko libres (~158,7 Mo sur 7 560 704 Ko), avec 11 chrome.exe et
+10 node.exe deja concurrents — troisieme mesure d'affilee dans la
+meme fourchette bloquante (156, puis 221→115, puis 158,7 Mo), toujours
+loin des « nettement plus que 290 Mo » explicitement demandes par le
+protocole laisse par les ticks precedents avant tout nouvel essai.
+AUCUN CHANGEMENT DE CAUSE : aucune tentative Puppeteer lancee (relancer
+un navigateur dans ces conditions n'aurait fait que contribuer a la
+contention sur un arbre partage par d'autres workers legitimes, sans
+rien prouver de nouveau), aucune nouvelle entree au registre (la clef
+R01|a12-schicht-a-cheval-minuit-mois-tentative-bloquee-saturation-machine
+reste mise de cote sous K-0174/K-0175, aucune wiederaufnahme n'est
+justifiee par une mesure identique).
+
+LES AUTRES PARTS RESTANTES DE R01 ONT ETE RE-EXAMINEES, AUCUNE N'EST
+JOUABLE CE TICK NON PLUS : n404 releve d'un tick de JUGEMENT (hors
+mandat sonnet) ; la cloture retroactive reelle appartient a R5 ; le
+transversal du lieu exige deux sessions simultanees, plus couteux
+encore que le bord d'A12 qui echoue deja seul ; l'autre moitie d'A8
+(bascule de langue) a ete re-verifiee dans le code (src/legacy/App.jsx)
+et confirme etre un cas DIFFERENT de la langue personnelle du
+Mitarbeiter (sd.mitarbeiter[].sprache, un champ scopable a un seul
+compte P-R01-*) : le selecteur qui gouverne l'AFFICHAGE des ecrans du
+Lohn lit et ecrit `ui.lang` dans le blob `app:ui`, une cle UNIQUE sans
+suffixe de session ni d'utilisateur, donc reellement partagee par
+TOUTE session connectee en production — le risque nomme par les ticks
+precedents est confirme par la lecture du code, pas seulement suppose,
+et ce tick ne le prend pas non plus.
+
+AUCUNE PART DE R01 N'ETAIT DONC JOUABLE CE TICK. Motif ecrit ici plutot
+qu'un MOTEUR_STATUS: BLOCKED : la cause (charge memoire d'une machine
+partagee par d'autres workers legitimes de la serie) n'appartient pas
+a ce dossier et reste, comme les ticks precedents l'ont deja etabli,
+une cause qui se resout d'elle-meme quand la charge retombe — pas un
+blocage qui reclame une autre main. R01 REND LA MAIN INCHANGE : n404
+(jugement), le bord d'A12, la cloture retroactive et le transversal du
+lieu restent a jouer avant SEC.
