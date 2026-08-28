@@ -1,0 +1,30 @@
+{
+ "am": "2026-08-28T12:40:33.755Z",
+ "fehler": null,
+ "vehiculeExistant": true,
+ "summeEreignisAvant": "Kosten gesamt: 0,00 € · Reparaturen fließen zusätzlich als Kfz-Kosten in die Statistik",
+ "ereignisFahrzeugChoisi": "P-R12-FLOTTE",
+ "ligneEreignisApresSave": {
+  "classe": "kf-item rot",
+  "titre": "💥 Unfall · P-R12-FLOTTE",
+  "chips": [
+   "📅 28.08.26",
+   "250,00 €"
+  ]
+ },
+ "summeEreignisApres": "Kosten gesamt: 250,00 € · Reparaturen fließen zusätzlich als Kfz-Kosten in die Statistik",
+ "summeKostenAvant": "0,00 €",
+ "kostenFahrzeugChoisi": "P-R12-FLOTTE",
+ "ligneKostenApresSave": "Reparatur 🚗 P-R12-FLOTTE R12 TEST74 sonde — Werkstattrechnung 28.08.26 99,90 € ✎ 🗑",
+ "summeKostenApres": "99,90 €",
+ "nachArtReparatur": null,
+ "fahrtenEcran": {
+  "quelleColonnePresente": false,
+  "sectionVehiculePresente": true,
+  "texteSectionVehicule": "🚗 P-R12-FLOTTE (0) Keine Fahrten in diesem Zeitraum.",
+  "hintGeneral": "Rekonstruiert aus dem Einsatzplan (Einsätze „mit Auto“ → zugeordnetes Fahrzeug) und den genehmigten Kraftstoff-Anfragen (frei gewähltes Fahrzeug, km & Betrag)."
+ },
+ "ecrituresCapturees": 2,
+ "erreursConsole": [],
+ "verdict": "ROUGE — voir ligneEreignisApresSave / ligneKostenApresSave / fahrtenEcran"
+}
