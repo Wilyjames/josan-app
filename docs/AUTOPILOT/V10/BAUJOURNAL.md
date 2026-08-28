@@ -2590,3 +2590,85 @@ bloquée), le sous-bord 401 de A7, l'autre moitié d'A8 (bascule de
 langue), A10 à A12, le reste d'A15 (35, 63, 65, 66 — jamais rejoués par
 une sonde dédiée), le transversal du lieu, puis deux passages sans
 défaut neuf avant que R01 puisse prétendre à SEC.
+
+## 28.08.2026 · matin (tick de MESURE) — A15 avancée : Wortlaut 65/66, le template PDF du Nachweis, joués et verts
+
+ADOPTION D'ABORD (contrat, geste 1) : l'arbre ne portait qu'un fichier
+compilé attendu (`docs/AUTOPILOT/V10/INSTRUIT/R01.md`, recompilé par le
+Greffier à 04:58) et les fichiers de Wilfrid, jamais touchés. Aucun
+travail moteur non commité à adopter ni à annuler.
+
+LE CHOIX. Le `RESTE À JOUER` de R01 citait « le reste d'A15 (35, 63,
+65, 66 — jamais rejoués par une sonde dédiée) ». Lecture faite avant
+d'écrire quoi que ce soit : le Wortlaut 63 (les statuts remontent
+aussi dans les Lohns) porte DÉJÀ une assertion dédiée dans
+`lohn-absenzen-kategorien.schirm.mjs` (TEST 45, closé plus tôt dans la
+campagne) — la note « reste à jouer » était restée imprécise sur ce
+point, corrigée ici par la lecture, pas réécrite (append only). Les
+Wortlaut 65 et 66 (le template PDF du Nachweis, « le PDF téléchargé —
+Mitarbeiterverlauf/Lohn — sort sur CE template ») n'avaient, eux,
+AUCUNE sonde SCHIRM : `grep -rl PDF scripts/v10/schirm/proben/` ne
+rendait rien pour ce sujet. Choisi comme le geste le plus tractable de
+la liste restante — le code (`nachweisPdf.js`, `nachweisVorlage.js`)
+existe et porte sa propre doctrine, la question était : est-ce vrai à
+l'écran, sur un téléchargement réel ?
+
+SONDE NEUVE ET COMMITTÉE : `scripts/v10/schirm/proben/
+lohn-nachweis-pdf-vorlage.schirm.mjs`, 23 assertions, `braucht:
+"sitzung"`, lecture seule. Extraction du texte des PDF téléchargés par
+`pdfjs-dist/legacy/build/pdf.mjs` en Node (déjà une dépendance du
+projet, utilisée côté navigateur par l'OCR carburant — testé d'abord
+en ligne de commande sur `docs/vorlagen/Vorlage_Nachweis_leer.pdf`
+avant d'écrire la sonde, pour vérifier que l'extraction fonctionne
+hors navigateur).
+
+PROUVÉ À L'ÉCRAN, PAR INTERCEPTION CDP DU TÉLÉCHARGEMENT RÉEL (même
+méthode que n°377/A8), sur P-R01-VOLLZEIT :
+1. Le bouton « PDF (Vorlage) » de l'onglet Nachweis télécharge
+   `Nachweis_P-R01-VOLLZEIT_2026-08.pdf`, dont le texte porte « Josan
+   GmbH », « Stundenzettel – Zusammenstellung », « Mitarbeiter:
+   P-R01-VOLLZEIT », « Monat: August 2026 » et le damier avec
+   « Krank » (le statut semé par TEST 45).
+2. Le bouton « PDF (Vorlage) » de Mitarbeiter-Verlauf télécharge, pour
+   le MÊME Mitarbeiter, une série dont la page d'août porte le MÊME
+   gabarit — les DEUX portes nommées par le Wortlaut 65 sont prouvées,
+   pas une seule.
+3. UN SEUL CHIFFRE, TROIS LECTURES (doctrine A2) : le
+   « Lohnkosten-Gesamt » lu à l'écran (465,00 €), dans le PDF du
+   Nachweis (465,00) et dans la page d'août du PDF du
+   Mitarbeiter-Verlauf (465,00) — identiques au centime, même source
+   (`nachweisVorlageDaten`).
+
+REJOUÉE DEUX FOIS DE SUITE EN PRODUCTION : VERT, VERT (23/23 les deux
+fois, résultats identiques).
+
+LEÇON PAYÉE EN ÉCRIVANT LA SONDE, PAS UN DÉFAUT DE L'APP : le premier
+lauf est tombé ROUGE (15/16) sur « le PDF du Mitarbeiter-Verlauf est
+téléchargé — lu undefined ». Cause : P-R01-VOLLZEIT ne porte des
+données que sur UN seul mois (le Krank d'août) — la série du
+Mitarbeiter-Verlauf produit alors un nom de fichier IDENTIQUE à celui
+du Nachweis d'un seul mois (`spanne == erster.monat`), et les deux
+téléchargements de la sonde partageaient le même dossier temporaire :
+Chrome écrasait le second fichier sans jamais créer de nom « neuf »
+que la détection cherchait. Corrigé par DEUX dossiers de téléchargement
+distincts, un par geste, jamais un dossier partagé entre deux clics
+d'une même sonde qui télécharge plusieurs fois.
+
+LIMITE ÉCRITE DANS LA SONDE, PAS DÉCOUVERTE APRÈS COUP : elle ne
+compare pas cellule par cellule contre l'exemplaire rempli d'Abdullahi
+(`docs/vorlagen/`) — seulement la présence du gabarit et l'accord du
+chiffre. Une comparaison cellule-à-cellule complète reste au BLOC dédié
+que le Wortlaut 66 annonce lui-même pour « quand le module Lohn est
+presque fini », hors du périmètre d'un tick de mesure.
+
+AUCUN DÉFAUT NEUF.
+
+RESTE À JOUER POUR R01 : A1 (branche authentifiée, structurellement
+bloquée), le sous-bord 401 de A7, l'autre moitié d'A8 (bascule de
+langue — bloquée par le même risque déjà écrit : aucun geste ne peut
+changer la langue affichée sans écrire `app:ui`, global à toute la
+production, sans exposer un point d'entrée dédié — hors mandat d'un
+tick de mesure), A10 à A12, Wortlaut 35 (A15, seul restant de la
+liste : aucune fonction sans code, nulle part — jamais rejoué par une
+sonde dédiée), le transversal du lieu, puis deux passages sans défaut
+neuf avant que R01 puisse prétendre à SEC.
