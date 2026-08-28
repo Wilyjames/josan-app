@@ -75,16 +75,25 @@ const rapport = { am: new Date().toISOString(), MA_GUELTIG, KENNZEICHEN, FS_BIS_
 const ecritures = [];
 
 async function ouvrirFuehrerscheinEdit(page, nom) {
-  return page.evaluate((nom) => {
-    const lignes = [...document.querySelectorAll("table.tbl tbody tr")];
-    const ligne = lignes.find((l) => (l.querySelector("td.b")?.innerText || "") === nom);
-    if (!ligne) return { ok: false, motif: "ligne introuvable dans FÜHRERSCHEIN-DATENBANK" };
-    const cells = [...ligne.querySelectorAll("td")].map((c) => c.innerText.trim());
-    const btn = ligne.querySelector("button.linkbtn");
-    if (!btn) return { ok: false, motif: "bouton d'édition introuvable" };
-    btn.click();
-    return { ok: true, avant: { nr: cells[1], klasse: cells[2], bis: cells[3], statut: cells[4] } };
-  }, nom);
+  // Le rendu de la liste (fetch mitarbeiter/fuehrerscheine) peut retarder
+  // l'apparition de la ligne sous charge machine — on l'attend, comme
+  // lireLigneFuehrerscheinStable attend déjà la valeur après Speichern.
+  let dernier = { ok: false, motif: "ligne introuvable dans FÜHRERSCHEIN-DATENBANK" };
+  for (let i = 0; i < 25; i++) {
+    dernier = await page.evaluate((nom) => {
+      const lignes = [...document.querySelectorAll("table.tbl tbody tr")];
+      const ligne = lignes.find((l) => (l.querySelector("td.b")?.innerText || "") === nom);
+      if (!ligne) return { ok: false, motif: "ligne introuvable dans FÜHRERSCHEIN-DATENBANK" };
+      const cells = [...ligne.querySelectorAll("td")].map((c) => c.innerText.trim());
+      const btn = ligne.querySelector("button.linkbtn");
+      if (!btn) return { ok: false, motif: "bouton d'édition introuvable" };
+      btn.click();
+      return { ok: true, avant: { nr: cells[1], klasse: cells[2], bis: cells[3], statut: cells[4] } };
+    }, nom);
+    if (dernier.ok) return dernier;
+    await warten(300);
+  }
+  return dernier;
 }
 
 async function ecrireGueltigBisEtSauver(page, bis) {

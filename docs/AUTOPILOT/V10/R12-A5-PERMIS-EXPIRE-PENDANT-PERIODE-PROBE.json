@@ -1,10 +1,42 @@
 {
- "am": "2026-08-28T22:47:42.369Z",
+ "am": "2026-08-28T23:14:48.828Z",
  "MA_GUELTIG": "P-R01-VOLLZEIT",
  "KENNZEICHEN": "DA-AB 1350",
  "FS_BIS_VALIDE": "2029-12-31",
  "FS_BIS_DEMAIN": "2026-08-29",
  "PERIODE_VON": "2026-09-02",
  "PERIODE_BIS": "2026-09-07",
- "fehler": "Navigation timeout of 60000 ms exceeded"
+ "fehler": null,
+ "fuehrerscheinAvant": {
+  "nr": "P-R12-FS-0001",
+  "klasse": "B",
+  "bis": "2029-12-31",
+  "statut": "GÜLTIG"
+ },
+ "fuehrerscheinApresDemain": {
+  "nr": "P-R12-FS-0001",
+  "klasse": "B",
+  "bis": "2026-08-29",
+  "statut": "LÄUFT IN 0 TAGEN AB"
+ },
+ "cartesVuesApresAttente": 47,
+ "optionSelectionnee": "⏳ P-R01-VOLLZEIT — läuft in 0 Tagen ab",
+ "toastApresTentative": [
+  "✓ Periode gespeichert"
+ ],
+ "ecrituresApresTentative": 1,
+ "periodeAcceptee": true,
+ "suppressionPeriode": {
+  "ok": true
+ },
+ "suppressionEcrite": true,
+ "fuehrerscheinApresRestauration": {
+  "nr": "P-R12-FS-0001",
+  "klasse": "B",
+  "bis": "2029-12-31",
+  "statut": "GÜLTIG"
+ },
+ "solRestaure": true,
+ "ecrituresTotales": 4,
+ "verdict": "ROUGE — la porte « Neue Periode » a ACCEPTÉ une période (2026-09-02 → 2026-09-07) entièrement postérieure à l'expiration du permis (2026-08-29) : le contrôle juge la validité à AUJOURD'HUI, jamais à la date « von » de la période demandée — écart avec le Wortlaut 170 / A12 (« le permis jugé à la date de la SCHICHT »)."
 }
