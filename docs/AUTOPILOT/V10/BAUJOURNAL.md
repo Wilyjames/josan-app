@@ -3298,3 +3298,24 @@ cellule Mitarbeiter ne s'installe jamais dans l'état — le champ
 contrôlé revient à vide). Konstat `K-0073`, RETEST-QUEUE.md l.266
 précisée (reste `RESERVE` — la CAUSE de la duplication n'est toujours
 pas établie), `KAMPAGNE-STAND.json` R08 complété.
+
+R12 (Fuhrpark), tick MESURE du 28.08 (troisième main du dossier) :
+UNE DICTÉE NON REJOUÉE N'EST PAS UNE DICTÉE NON TENUE. Le dossier R12
+citait verbatim la dictée du 23.07 de Wilfrid sur l'ADAC (« voici les
+voitures qui ont déjà ADAC », PDF 155 pages) comme une clause du
+Wortlaut à couvrir — rien dans le texte du dossier ne disait si le code
+la tenait déjà. Avant de la traiter comme un manque, ce tick a
+d'abord LU le code (`FuhrparkBereich.jsx`, `AdacTab`, `DOK_ARTEN`) :
+le paquet ADAC (case, numéro, validité, upload dédié dans le
+Fahrzeugpostfach) existait déjà, commenté « Wortlaut 23.07 » — construit,
+jamais mesuré à l'écran. TEST 73 (Fahrzeugpostfach/ADAC/Versicherung)
+était listé « pas rejoué » depuis l'origine du dossier : ce tick l'a
+joué en entier, et il est VERT du premier coup — trois portes (ADAC,
+Versicherung, Fahrzeugpostfach par ses deux chemins d'entrée) sur un
+véhicule PERSISTANT créé pour l'occasion, `P-R12-FLOTTE`, qui comble
+au passage le prealable Wortlaut 174/175 (« un véhicule P-* libre »)
+qui manquait pour les rubriques A2/A5. La leçon, à répéter : une
+clause citée dans un dossier peut déjà être câblée — grep le code
+AVANT de supposer le travail à faire, sinon un tick refait ce qui est
+fait, ou pire, écrit un défaut qui n'en est pas un. Konstat `K-0074`,
+`KAMPAGNE-STAND.json` R12 complété.
