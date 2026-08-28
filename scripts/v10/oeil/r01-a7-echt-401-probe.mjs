@@ -34,6 +34,13 @@
 //  elle-même à chaque lauf. Rôle choisi : "lohn" (Lohnbuchhaltung — le
 //  métier de la paie, Stundenlöhne inclus), pas "master".
 //
+//  CORRIGE LE 28.08 (mesuré, pas supposé) : la restauration post-401
+//  cliquait "Lohn" sur l'écran de connexion pour "revenir" -- un vrai
+//  401 tue la session, le rechargement retombe TOUJOURS sur le
+//  formulaire, et cliquer un texte absent de cet écran plantait le
+//  script AVANT que le verdict ne soit écrit. Corrigé : re-connexion
+//  explicite (anmelden) quand le formulaire réapparaît.
+//
 //  Usage : node scripts/v10/oeil/r01-a7-echt-401-probe.mjs [capture.jpeg]
 // ============================================================
 import puppeteer from "puppeteer-core";
@@ -197,19 +204,25 @@ async function main() {
     const statutsVus = [...new Set(reponses401.map((r) => r.status))];
 
     // ---------- RESTAURATION (avant tout verdict, jamais laisser le sol sale) ----------
+    // UN VRAI 401 TUE LA SESSION : le rechargement retombe sur le formulaire
+    // de connexion (c'est le VERDICT, pas un accroc) -- il faut se
+    // RECONNECTER avant de pouvoir lire ou écrire quoi que ce soit, cliquer
+    // "Lohn" sur un écran de connexion ne fait rien (leçon payée le 28.08).
     await page.reload({ waitUntil: "networkidle2" });
     await warten(3000);
-    if (await surFormulaireConnexion(page)) { await klickText(page, "Lohn"); await warten(1500); }
+    if (await surFormulaireConnexion(page)) { await anmelden(page, role.mail, pw); await warten(1500); }
     await naviStundenloehne(page);
     const apresReload = await page.evaluate(lireGrundlohn, MA);
     dit("grundlohn_apres_reload_franc", apresReload);
-    await ecrireGrundlohn(page, MA, avant);
-    await warten(2200);
+    if (apresReload != null && apresReload !== String(avant)) {
+      await ecrireGrundlohn(page, MA, avant);
+      await warten(2200);
+    }
     const restaure = await page.evaluate(lireGrundlohn, MA);
     dit("grundlohn_restaure", restaure);
     await page.reload({ waitUntil: "networkidle2" });
     await warten(3000);
-    if (await surFormulaireConnexion(page)) { await klickText(page, "Lohn"); await warten(1500); }
+    if (await surFormulaireConnexion(page)) { await anmelden(page, role.mail, pw); await warten(1500); }
     await naviStundenloehne(page);
     const solVerifie = await page.evaluate(lireGrundlohn, MA);
     dit("grundlohn_sol_reverifie_apres_reload", solVerifie);
