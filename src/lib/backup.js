@@ -64,6 +64,15 @@ export const ZUSATZ_BACKUP_KEYS = [
   // Konzept Statistik 07.08 : décisions suivies (§K) et seuils réglables (§H).
   "state:statistik_entscheidungen", "state:statistik_wirtschaftregeln",
   "state:projekte", "state:nachtraege", "state:kundenkataloge",
+  // n°370 (28.08) — LES TAUX HORAIRES ONT DÉMÉNAGÉ, LA SAUVEGARDE SUIT.
+  //  `loehne`, `zuschlaege` et `funktionsZusaetze` ont quitté `app:stammdaten`
+  //  pour `state:lohnsaetze`, du bon côté de la serrure de la paie. Sans cette
+  //  ligne, une restauration rendrait une entreprise SANS AUCUN TAUX HORAIRE —
+  //  précisément la panne que le 13.08 refusait de troquer contre la faille.
+  //  Elle entre dans la SAUVEGARDE et pas dans `STATE_KEYS` : les taux se
+  //  PARAMÈTRENT, un reset ne les efface pas — exactement comme quand ils
+  //  vivaient dans `app:stammdaten`, que le reset ne touche pas non plus.
+  "state:lohnsaetze",
   // V10 · le journal de la Sentinelle (concept 6.3) : des CONSTATS, pas
   // des réglages — la sauvegarde l'emporte (l'histoire fait partie de la
   // photo), le reset le garde hors de STATE_KEYS comme les autres

@@ -125,6 +125,9 @@ import { baustellenLoeschplan, baustelleSidecarsLoeschen } from "../lib/baustell
 import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel } from "../lib/vertrag.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
 import { setGlobalDemo, kuerzlichGeschrieben, antwortAnwenden } from "../lib/storage.js";
+// n°370 — les trois champs de PAIE ne vivent plus dans `app:stammdaten` :
+// les cinq lectures les re-fusionnent, les trois écritures les en séparent.
+import { LOHNSAETZE_KEY, stammdatenLesen, stammdatenSchreiben, lohnsaetzeMerken, gemerkteLohnsaetze, verschmelzen } from "../lib/lohnsaetze.js";
 import { globalDemoStatus } from "../modules/demo/global.js";
 
 
@@ -547,7 +550,7 @@ export default function App({account,onSignOut}={}){
     const fenster=wochenFenster(idx||[]);
     const weeks=[];
     for(const tag of fenster.sofort){const w=await planungRepository.readWeek(tag);if(w)weeks.push(w);}
-    const sd=await sGet("app:stammdaten",null);
+    const sd=await stammdatenLesen();          // n°370 : blob + `state:lohnsaetze`
     setData({weeks,stammdaten:normSd(sd)});
     const t=weekIndexForDate({weeks},today0());if(t>=0)setWi(t);
     setAntraegeS(await sGet("state:antraege",[]));
@@ -676,7 +679,13 @@ export default function App({account,onSignOut}={}){
         if(!antwortAnwenden(k,losAm))return;
         setter(transform(wert));};
       await Promise.all([
-        lade("app:stammdaten",sd=>setData(d=>d?{...d,stammdaten:normSd(sd)}:d),null,normSd),
+        // n°370 — DEUX clés, et chacune doit rafraîchir la MÊME vue. Le blob
+        // qui revient du temps réel n'a plus de taux : le re-fusionner avec
+        // les derniers connus, sinon les Stundenlöhne se videraient à l'écran
+        // au premier écho d'une modification de Mitarbeiter.
+        lade("app:stammdaten",sd=>setData(d=>d?{...d,stammdaten:normSd(verschmelzen(sd,gemerkteLohnsaetze()))}:d),null),
+        lade(LOHNSAETZE_KEY,ls=>{lohnsaetzeMerken(ls);
+          setData(d=>d?{...d,stammdaten:normSd(verschmelzen(d.stammdaten,ls))}:d);},null),
         lade("state:antraege",setAntraegeS,[]),lade("state:hinweise",setHinweiseS,{}),
         (async()=>{if(tout||key==="app:demoglobal"){
           try{const gf=await globalDemoStatus();
@@ -804,7 +813,8 @@ export default function App({account,onSignOut}={}){
   // ("plan:week:"+tag, packWeek) : comportement strictement identique.
   const persistAll=async(d)=>{await planungRepository.writeIndex(d.weeks.map(w=>w.tag));
     for(const w of d.weeks)await planungRepository.writeWeek(w.tag,w);
-    await sSet("app:stammdaten",d.stammdaten);};
+    // n°370 : la paie part dans `state:lohnsaetze`, le blob part sans elle.
+    await stammdatenSchreiben(d.stammdaten,{schreiben:sSet,drole:session?.drole});};
   // La saisie est protegee de deux facons (correctif 24.07) : l'entree est
   // RETIREE de la file une fois ecrite, ce qui permet a `refresh` de savoir
   // s'il reste des frappes non sauvegardees.
@@ -821,7 +831,13 @@ export default function App({account,onSignOut}={}){
   const updateWeek=useCallback((i,mut)=>{setData(d=>{const weeks=d.weeks.slice();
     const w=JSON.parse(JSON.stringify(weeks[i]));mut(w);weeks[i]=w;saveWeekDebounced(w);
     return{...d,weeks};});},[]);
-  const setStammdaten=(sd)=>{setData(d=>({...d,stammdaten:sd}));spiegelSchreiben("app:stammdaten",sd);};
+  // n°370 — l'écran garde l'objet COMPLET (les 109 lecteurs de `sd.loehne`
+  // ne changent pas) ; c'est la porte du magasin qui sépare les deux clés.
+  // Un échec de la clé de paie remonte ici : le blob n'est alors pas écrit
+  // du tout, et la personne l'apprend au lieu de perdre un taux en silence.
+  const setStammdaten=(sd)=>{setData(d=>({...d,stammdaten:sd}));
+    stammdatenSchreiben(sd,{schreiben:spiegelSchreiben,drole:session?.drole})
+      .catch(e=>{console.warn("[stammdaten]",e);toast(tt(schreibFehlerText(e)),"err");});};
   // ============================================================
   //  13.08 · DÉFAUT n°131 — « ELLE EXISTE DÉJÀ », ET C'ÉTAIT FAUX.
   //
@@ -866,7 +882,7 @@ export default function App({account,onSignOut}={}){
   const leerStarten=async()=>{
     const m=new Date();m.setDate(m.getDate()-((m.getDay()+6)%7));m.setHours(0,0,0,0);
     const w={tag:weekTagFor(m),monday:m.toISOString(),blocks:[]};
-    const sdRoh=await sGet("app:stammdaten",null);
+    const sdRoh=await stammdatenLesen();        // n°370 : blob + `state:lohnsaetze`
     const nd={weeks:[w],stammdaten:normSd(sdRoh||{mitarbeiter:[]})};
     await persistAll(nd);setData(nd);setWi(0);
     toast(tt("Woche angelegt — die Planung kann direkt in der App beginnen."));

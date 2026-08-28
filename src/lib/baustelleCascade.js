@@ -10,6 +10,8 @@ import { queryClient } from "../data/queryClient.js";
 import { blockHatEinsatz, aktiveBaustellenNamen } from "./woche.js";
 import { BACKUP_KEYS, sammleBackup, AUTO_RESET_BACKUP_KEY } from "./backup.js";
 import { planungRepository } from "../data/repositories/planung.js";
+// n°370 : la porte du blob ne laisse plus passer les champs de paie.
+import { ohneLohnTeil } from "./lohnsaetze.js";
 
 export const BAUSTELLE_DELETE_AUDIT_KEY = "state:baustelle_delete_audit";
 const norm = (v) => clean(v).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -486,7 +488,19 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
   const stammdaten = lese("app:stammdaten", {});
   const baustellenAdr = Object.fromEntries(Object.entries(stammdaten?.baustellenAdr || {})
     .filter(([name]) => !istBaustelle(name, plan)));
-  await schreibe("app:stammdaten", { ...(stammdaten || {}), baustellenAdr });
+  // ============================================================
+  //  n°370 · LE PIÈGE LE PLUS VICIEUX DES QUATRE.
+  //
+  //  Cette ligne réécrit le blob ENTIER à partir d'une lecture, pour ne
+  //  changer qu'UN champ (les adresses de chantier). Le jour où elle
+  //  lirait un objet FUSIONNÉ — celui de l'écran, taux compris — elle
+  //  les REMETTRAIT dans `app:stammdaten` et rouvrirait la faille du
+  //  n°370 en silence, sans qu'aucun écran ne bouge : une suppression de
+  //  chantier suffirait à ramener douze salaires du mauvais côté de la
+  //  serrure. `ohneLohnTeil` ferme cette porte pour de bon, quel que
+  //  soit ce que l'appelant a lu.
+  // ============================================================
+  await schreibe("app:stammdaten", ohneLohnTeil({ ...(stammdaten || {}), baustellenAdr }));
 
   // Stellungnahmen sont des dossiers de chantier. Leurs evenements de note
   // associes sont retires avec le dossier afin d'eviter une reference fantome.
