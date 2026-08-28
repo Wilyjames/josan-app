@@ -3795,3 +3795,28 @@ schirm.mjs et une sonde R12), cette latence varie assez pour transformer
 un succes en "defaut" illusoire. Le poll stable (deux lectures egales
 de suite) est la seule methode qui ne ment pas selon la charge de la
 machine au moment ou la sonde tourne. Konstat K-0118.
+
+
+UN « BLUR » DISPATCHE NE REMONTE JAMAIS A REACT — UN « FOCUSOUT » SI.
+Tick R08 (MESURE, 28.08, suite). Premiere tentative de poser l'adresse
+manquante de P-R08-BAUSTELLE (voir K-0121) : `setter.call(inp, val)` +
+`dispatchEvent(new Event("input"))` + `dispatchEvent(new Event("blur",
+{bubbles:true}))`, methode deja utilisee ailleurs dans les sondes v10
+pour les CHAMPS CONTROLES (onChange, ecoute native "input", qui bubble
+et marche). Ici le champ ecrit sur "onBlur", pas "onChange" (App.jsx
+l.6297 : `onBlur={e=>{if(...)setAdr(...)}}`) — et le premier essai n'a
+RIEN persiste : relu dans la MEME session apres `page.reload()`, le
+champ etait revenu vide. Cause : l'evenement natif "blur" NE BUBBLE
+JAMAIS, meme construit avec `{bubbles:true}` — React 17+ delegue sa
+gestion de `onBlur` au niveau racine via l'evenement natif "focusout",
+qui lui bubble. Un "blur" dispatche a la main sur l'input n'atteint
+donc jamais le listener delegue : la valeur change dans le DOM, mais
+le handler ne se declenche pas, silencieusement, sans erreur console.
+Corrige : `inp.focus()` (pose un etat de focus reel) puis
+`dispatchEvent(new Event("focusout", {bubbles:true}))` — persistance
+confirmee par une session entierement fraiche et independante. LA
+LECON, pour toute sonde v10 future qui touche un champ ecrivant sur
+onBlur plutot que onChange : ne jamais se fier a un "blur" dispatche
+seul — c'est "focusout" qui porte React, et sans focus() prealable le
+"focusout" seul est lui aussi arbitraire (pas d'element source
+coherent). Konstat K-0121.
