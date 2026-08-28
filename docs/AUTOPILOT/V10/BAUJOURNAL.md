@@ -2969,3 +2969,47 @@ deux passages sans défaut neuf avant que R01 puisse prétendre à SEC.
 Session expirée juste après (jeton jusqu'au 2026-08-28T08:45:40Z) avant
 qu'A11 ait pu commencer — noté ici plutôt que de forcer un geste sans
 session vivante pour le vérifier.
+
+
+LE PREALABLE MATERIEL DISAIT « 0 BAUSTELLE P-* » : LA SONDE LISAIT LA
+MAUVAISE PORTE, PAS LE MONDE.
+Tick R11 (MESURE, 28.08). Le dossier R11 (matériel/Lager, TEST 60-66,
+Wortlaut 124/160/163/164/166) restait bloqué depuis le 27.08 sur un
+préalable Wortlaut 174/175 non satisfait (commit 33eeab2a : « 0
+Baustelle P-* »). Vérifié : `scripts/v10/oeil/r11-material-prealable.mjs`
+lisait `app:stammdaten.baustellenAdr` — une ADRESSE optionnelle, tapée
+à la main dans Stammdaten pour une Baustelle déjà active — et non le
+signal réel qu'utilise l'écran de Materialausgabe
+(`MaterialAktionSheet`, prop `baustellen={aktiveBaustellenNamen(data.weeks)}`,
+`src/lib/woche.js`). Rejouée avec le bon signal (`plan:index` +
+`plan:week:<tag>`, même règle que `blockHatEinsatz`), NEUF Baustellen
+P-* étaient déjà actives : `P-TEST13-BAU`, `P-TEST17-STORNO`,
+`P-TEST22-JAHRESWECHSEL`, `P-TEST48-ZUSCHLAG`, `P-R01-AUSFALLTEST`,
+`P-R01-AUSFALLTEST-UB`, `P-R08-BAUSTELLE`, `P-RETEST192-SAKRA`. Le
+préalable n'avait jamais été vrai — la sonde regardait la mauvaise clef
+depuis sa création. Sonde corrigée (elle rend désormais aussi
+`baustellenAktifs`/`baustellenAktifsP`, la lecture réelle) ; `P-R11-BAU`
+semée en plus, dédiée au dossier (Wochenplan → « + Baustelle » → nom →
+CLIC SUR LE DAYCHIP DU JOUR — `titleSeul` sans jour actif ne persiste
+PAS au rechargement, contrairement à ce qu'un premier essai laissait
+croire ; `toggleDay` est le seul chemin qui pose `07:00-15:00` ET
+reporte le titre en même temps).
+
+LA LEÇON DU R08 (ci-dessus, même journée) S'EST VÉRIFIÉE SUR CE TICK
+AUSSI : le plan de production est un état PARTAGÉ entre six mesureurs
+en parallèle (Wortlaut 187), pas seulement le dépôt git. Une première
+tentative de semis (nom posé, aucun jour activé — avant la découverte
+du daychip) avait semblé ne pas persister ; en réalité un Kasten
+fantôme `P-R11-BAU` SANS aucun jour actif (donc invisible pour
+`aktiveBaustellenNamen`, donc inoffensif pour le préalable) est resté
+sur la semaine `24.08-30.08.26` (bi=10), à côté du vrai (bi=15, lundi,
+07:00-15:00) — une tentative de nettoyage à l'écran ne l'a pas retrouvé
+(la vue par défaut du Wochenplan ne rendait aucune carte au moment du
+geste, sous la même charge concurrente). Laissé tel quel : il ne porte
+aucune donnée, aucun jour, aucune personne — un doublon cosmétique, pas
+un défaut, nommé ici pour qu'un tick au calme le supprime plutôt que de
+le redécouvrir sans contexte.
+
+CONSTAT écrit au registre : `K-0068`. CE QUI RESTE : jouer TEST 60 à 66
+sur `P-TEST40-Kegel` (déjà 10 en stock, 21 mouvements P-) et
+`P-R11-BAU` — le sol est prêt, aucun tick n'a encore joué la batterie.
