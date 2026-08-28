@@ -4230,3 +4230,35 @@ dossier complet rejoué de bout en bout par un second juge.
 
 Registre : `K-0141` (art `clot`) cite `outil|garde-migrations`. Le
 schlüssel n'est plus dans la file. Aucun défaut neuf.
+
+## 28.08.2026, ~18:46 : LE MÊME ARTEFACT D'INSTRUMENT ÉCRIT DEUX FOIS LE MÊME JOUR — R01 ET R07
+
+Tick de MESURE (sonnet), R07, A9 (l'Écran, adoption d'un rapport de tick
+mort). Le volet téléphone échouait sur « JOSAN COCKPIT WIRD GELADEN »
+au rechargement — en apparence un bord d'app. C'était le MÊME artefact
+que celui déjà trouvé et corrigé la nuit précédente par le tick A9 de
+R01 (BAUJOURNAL ~2377) : `page.setViewport({isMobile:true,
+hasTouch:true})` déclenche un rechargement complet au changement du
+drapeau d'émulation tactile de Chrome, effaçant toute navigation en
+cours — aucun utilisateur réel ne bascule son téléphone en mode tactile
+en cours de session. Le correctif (retirer `isMobile`/`hasTouch`,
+largeur/hauteur seules suffisent) était déjà écrit, déjà prouvé, déjà
+committé — dans UN SEUL fichier. Le script de R07
+(`r07-a9-ecran-matrice-probe.mjs`), écrit le même jour par une autre
+main, portait le même bord parce que rien ne le lui interdisait :
+chaque sonde `scripts/v10/oeil/*` pose son propre `setViewport` à la
+main, il n'existe pas de helper partagé pour la largeur téléphone.
+
+**LA LEÇON.** Un correctif prouvé dans une sonde ne protège aucune
+autre sonde qui répète le même geste par sa propre main. Tant que
+`scripts/v10/oeil/` n'a pas un point unique pour « poser la largeur
+téléphone sans casser la session », ce bord repaiera une troisième
+fois, dans une troisième sonde. Écrit pour un tick de JUGEMENT, non
+tranché ici (un tick de MESURE ne touche que le fichier qu'il joue) :
+un helper commun (candidat : `gemeinsam.mjs`) qui pose `{width, height}`
+sans jamais `isMobile`/`hasTouch`, appelé par toutes les sondes
+`scripts/v10/oeil/*-probe.mjs` qui mesurent un écran au téléphone.
+
+Registre : `K-0142` (A9 rejouée verte) et `K-0143` (l'autre blocage du
+dossier — session morte au maître, campagne entière — mis de côté en
+citant `K-0130`, `K-0133`, `K-0135`, `K-0136`, `K-0137`, `K-0138`).
