@@ -1,0 +1,102 @@
+{
+ "am": "2026-08-28T20:12:03.577Z",
+ "fahrzeug": "P-R12-FLOTTE",
+ "rollen": {
+  "fuhrpark": {
+   "attendu": "ECRIT",
+   "konsole": [],
+   "postfach": {
+    "bandeau_nur_lesen": false,
+    "fieldset_disabled": false,
+    "vehicule_visible": true,
+    "chip_compte_documents": null,
+    "bouton_ouvrir_present": true,
+    "bouton_ouvrir_disabled": false,
+    "apres_clic": {
+     "boite_ouverte": true,
+     "documents_lisibles": [
+      "📄 r12-adac-ausweis-2.pdf",
+      "📄 r12-adac-ausweis.pdf"
+     ],
+     "bouton_oeffnen_visible": true
+    }
+   },
+   "adac": {
+    "bandeau_nur_lesen": false,
+    "fieldset_disabled": false,
+    "vehicule_visible": true,
+    "numero_adac_lisible": true,
+    "validite_lisible": true,
+    "bouton_bearbeiten_disabled": false,
+    "bouton_ausweis_hochladen_disabled": false
+   },
+   "versicherung": {
+    "bandeau_nur_lesen": false,
+    "fieldset_disabled": false,
+    "ligne_visible": true,
+    "numero_contrat_lisible": true,
+    "periode_lisible": false,
+    "bouton_ajouter_disabled": false
+   }
+  },
+  "kraftstoff": {
+   "attendu": "LECTURE-SEULE",
+   "konsole": [],
+   "postfach": {
+    "bandeau_nur_lesen": true,
+    "fieldset_disabled": true,
+    "vehicule_visible": true,
+    "chip_compte_documents": null,
+    "bouton_ouvrir_present": true,
+    "bouton_ouvrir_disabled": false,
+    "apres_clic": {
+     "boite_ouverte": false,
+     "documents_lisibles": [],
+     "bouton_oeffnen_visible": false
+    }
+   },
+   "adac": {
+    "bandeau_nur_lesen": true,
+    "fieldset_disabled": true,
+    "vehicule_visible": true,
+    "numero_adac_lisible": true,
+    "validite_lisible": true,
+    "bouton_bearbeiten_disabled": false,
+    "bouton_ausweis_hochladen_disabled": false
+   },
+   "versicherung": {
+    "bandeau_nur_lesen": true,
+    "fieldset_disabled": true,
+    "ligne_visible": true,
+    "numero_contrat_lisible": true,
+    "periode_lisible": false,
+    "bouton_ajouter_disabled": false
+   }
+  }
+ },
+ "urteil": {
+  "differentiel_postfach": {
+   "fuhrpark_ouvre_la_boite": true,
+   "fuhrpark_documents": [
+    "📄 r12-adac-ausweis-2.pdf",
+    "📄 r12-adac-ausweis.pdf"
+   ],
+   "kraftstoff_ouvre_la_boite": false,
+   "kraftstoff_documents": []
+  },
+  "moitie_ne_modifie_rien": true,
+  "moitie_voit_tout": {
+   "adac": true,
+   "versicherung": false,
+   "postfach_documents": false
+  }
+ },
+ "bilder": [
+  "r12-lesen-fuhrpark-A-postfach.jpeg",
+  "r12-lesen-fuhrpark-B-adac.jpeg",
+  "r12-lesen-fuhrpark-C-versicherung.jpeg",
+  "r12-lesen-kraftstoff-A-postfach.jpeg",
+  "r12-lesen-kraftstoff-B-adac.jpeg",
+  "r12-lesen-kraftstoff-C-versicherung.jpeg"
+ ]
+}
