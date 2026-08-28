@@ -11,6 +11,13 @@
 //  rôle ; LohnMonatView#toggleAb non plus — seul le menu, filtré par
 //  DISPO_ALLOW, décide qui ATTEINT l'écran).
 //
+//  MATRICE COMPLÈTE (28.08, suite de K-0099) : K-0099 n'avait joué que
+//  lohn et einsatzleiter. Ce tick ajoute master et chefin (DISPO_ALLOW
+//  les nomme aux côtés de lohn : "loehne","lohnmonat","lohn","lohnauto"
+//  — même attendu ECRIT+CLOTURE) et verwaltung (DISPO_ALLOW ne lui donne
+//  AUCUNE de ces quatre vues — attendu AUCUNE-VUE, distinct du cas
+//  LECTURE-SEULE d'einsatzleiter qui reçoit au moins lohnauto).
+//
 //  POURQUOI AUCUNE MUTATION ICI : le Grundlohn des semis P-R01-* est,
 //  au moment où ce tick joue, sous investigation active (n°370, tick de
 //  jugement séparé — dossier N370-SERRURE-DER-LOEHNE.md) sur CETTE MÊME
@@ -72,7 +79,10 @@ async function naviLancen(marke) {
 const pw = geheimnis();
 const CIBLES = [
   { drole: "lohn", attendu: "ECRIT+CLOTURE" },
+  { drole: "master", attendu: "ECRIT+CLOTURE" },
+  { drole: "chefin", attendu: "ECRIT+CLOTURE" },
   { drole: "einsatzleiter", attendu: "LECTURE-SEULE" },
+  { drole: "verwaltung", attendu: "AUCUNE-VUE" },
 ];
 const rapport = { am: new Date().toISOString(), rollen: {} };
 let rouges = 0;
@@ -107,7 +117,7 @@ for (const cible of CIBLES) {
     }
     if (!ancre) throw new Error("menu jamais rendu (ancre Mein Konto/Showroom absente)");
 
-    if (cible.drole === "lohn") {
+    if (cible.attendu === "ECRIT+CLOTURE") {
       // --- STUNDENLÖHNE : un input de taux existe-t-il, EDITABLE (pas
       //     readOnly/disabled) ? On ne le touche pas — on lit son etat.
       const clicOuvert = await page.evaluate(() => {
@@ -116,7 +126,7 @@ for (const cible of CIBLES) {
             || /^\s*Stundenl(ö|oe)hne\s*$/i.test(e.innerText || ""));
         if (!c) return false; c.click(); return true;
       });
-      if (!clicOuvert) throw new Error("menu Stundenloehne introuvable pour le role lohn");
+      if (!clicOuvert) throw new Error(`menu Stundenloehne introuvable pour le role ${cible.drole}`);
       await new Promise((s) => setTimeout(s, 3500));
       const loehne = await page.evaluate(() => {
         const inputs = [...document.querySelectorAll("table.tbl.loehne tbody input")];
@@ -137,7 +147,7 @@ for (const cible of CIBLES) {
             || /^\s*Lohn-Monat\s*$/i.test(e.innerText || ""));
         if (!c) return false; c.click(); return true;
       });
-      if (!clicMonat) throw new Error("menu Lohn-Monat introuvable pour le role lohn");
+      if (!clicMonat) throw new Error(`menu Lohn-Monat introuvable pour le role ${cible.drole}`);
       await new Promise((s) => setTimeout(s, 3500));
       const monat = await page.evaluate(() => {
         const boxes = [...document.querySelectorAll("label.chk input[type=checkbox]")];
@@ -159,7 +169,7 @@ for (const cible of CIBLES) {
       detail.motif = ok
         ? `Stundenloehne: ${loehne.inputs_editables}/${loehne.inputs_total} inputs editables sur ${loehne.lignes} lignes · Lohn-Monat: ${monat.cases_cliquables}/${monat.cases_abgerechnet} cases abgerechnet cliquables, DATEV+CSV presents`
         : `ecart structurel — voir detail`;
-    } else {
+    } else if (cible.attendu === "LECTURE-SEULE") {
       // einsatzleiter : lohnauto EN LECTURE — aucune saisie, aucune validation.
       const clicOuvert = await page.evaluate(() => {
         const c = [...document.querySelectorAll("[data-view],[data-v],button,a,li")]
@@ -167,7 +177,7 @@ for (const cible of CIBLES) {
             || /^\s*Lohn\s*\(automatisch\)\s*$/i.test(e.innerText || ""));
         if (!c) return false; c.click(); return true;
       });
-      if (!clicOuvert) throw new Error("menu Lohn (automatisch) introuvable pour le role einsatzleiter");
+      if (!clicOuvert) throw new Error(`menu Lohn (automatisch) introuvable pour le role ${cible.drole}`);
       await new Promise((s) => setTimeout(s, 3500));
       const surface = await page.evaluate(() => {
         const zone = document.querySelector("main") || document.body;
@@ -189,6 +199,29 @@ for (const cible of CIBLES) {
       detail.motif = ok
         ? "lohnauto sans aucune saisie/validation, et Stundenloehne/Lohn-Monat/Lohnabrechnungen absents du menu"
         : "ecart structurel — voir detail";
+    } else {
+      // verwaltung : AUCUNE vue de paie — ni saisie, ni meme le suivi lecture
+      // seule que recoit einsatzleiter. Le menu ne doit porter NI lohnauto,
+      // NI loehne, NI lohnmonat, NI lohn — l'absence EST le resultat attendu,
+      // jamais une erreur de sonde (distinct du cas LECTURE-SEULE ci-dessus).
+      const menu = await page.evaluate(() => {
+        const vues = [...document.querySelectorAll("[data-view],[data-v]")]
+          .map((e) => e.getAttribute("data-view") || e.getAttribute("data-v"));
+        return {
+          menu_porte_lohnauto: vues.includes("lohnauto"),
+          menu_porte_loehne: vues.includes("loehne"),
+          menu_porte_lohnmonat: vues.includes("lohnmonat"),
+          menu_porte_lohn: vues.includes("lohn"),
+          texte_mentionne_lohn: /\bLohn\b/i.test(document.body.innerText || ""),
+        };
+      });
+      detail.menu = menu;
+      const ok = !menu.menu_porte_lohnauto && !menu.menu_porte_loehne
+        && !menu.menu_porte_lohnmonat && !menu.menu_porte_lohn;
+      verdict = ok ? "vert " : "ROUGE";
+      detail.motif = ok
+        ? "aucune vue de paie dans le menu (lohnauto/loehne/lohnmonat/lohn tous absents)"
+        : "ecart structurel — une vue de paie est atteignable — voir detail";
     }
   } catch (e) {
     verdict = "ROUGE"; detail = { fehler: String(e).slice(0, 200) };
@@ -200,6 +233,6 @@ for (const cible of CIBLES) {
 
 console.log(JSON.stringify(rapport, null, 1));
 console.log(rouges === 0
-  ? "VERT · lohn ecrit+cloture structurellement, einsatzleiter est en lecture pure."
+  ? "VERT · lohn/master/chefin ecrivent+cloturent structurellement, einsatzleiter est en lecture pure, verwaltung n'a aucune vue de paie."
   : `ROUGE · ${rouges}/${CIBLES.length} role(s) en ecart.`);
 process.exit(rouges === 0 ? 0 : 1);

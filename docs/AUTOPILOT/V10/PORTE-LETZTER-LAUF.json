@@ -1,35 +1,163 @@
 {
-  "joue_le": "2026-08-28T12:33:08.365Z",
+  "joue_le": "2026-08-28T12:50:18.783Z",
   "mode": "CONTROLE",
   "etapes": [
     {
       "nom": "P1 eslint (code livré)",
       "ok": true,
       "exit": 0,
-      "duree_s": 77,
+      "duree_s": 198,
       "queue": "[BABEL] Note: The code generator has deoptimised the styling of C:\\Users\\wilfr\\josan-app\\src\\legacy\\App.jsx as it exceeds the max of 500KB."
     },
     {
       "nom": "P2 vitest (suite complète)",
       "ok": true,
       "exit": 0,
-      "duree_s": 425,
-      "queue": "\u001b[22m\u001b[39m[storage] hors ligne — mis en attente: state:plan\n\u001b[90mstderr\u001b[2m | src/lib/__tests__/ausstand.test.js\u001b[2m > \u001b[22m\u001b[2mLe retour du réseau\u001b[2m > \u001b[22m\u001b[2mune clé renvoyée AVEC succès sort de la file\n\u001b[22m\u001b[39m[storage] hors ligne — mis en attente: state:plan\n\u001b[90mstderr\u001b[2m | src/modules/durchfuehrung/__tests__/korrektur.test.js\u001b[2m > \u001b[22m\u001b[2m§5.2 · mois OUVERT — rien ne change\u001b[2m > \u001b[22m\u001b[2mle constat passe sans profil ni motif, comme avant\n\u001b[22m\u001b[39mPromise returned by `expect(actual).resolves.toBe(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in the next Vitest major. Please remember to await the assertion.\n    at C:/Users/wilfr/josan-app/src/modules/durchfuehrung/__tests__/korrektur.test.js:40:61\n\u001b[90mstderr\u001b[2m | src/data/__tests__/backendFlag.test.js\u001b[2m > \u001b[22m\u001b[2mbackendFuer — priorité des sources\u001b[2m > \u001b[22m\u001b[2mdrapeau de recette 'tables' → purgé au démarrage, retour au kv\n\u001b[22m\u001b[39m[v2] Recette-Flag »v2:read_from« entfernt — die App liest wieder das KV."
+      "duree_s": 155,
+      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  626 passed (626)\n      Tests  9421 passed (9421)\n   Start at  14:53:48\n   Duration  142.06s (transform 58.09s, setup 0ms, import 276.28s, tests 102.32s, environment 107ms)"
     },
     {
       "nom": "P3 build",
       "ok": true,
       "exit": 0,
-      "duree_s": 21,
+      "duree_s": 4,
       "queue": "\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/anschlaege/components/SchwarzesBrett.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/anschlaege/index.js, dynamic import will not move module into another chunk.\n\u001b[39m\n\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/anschlaege/components/MaAnschlaege.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/anschlaege/index.js, dynamic import will not move module into another chunk.\n\u001b[39m\n\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/material/components/MaterialVerfolgung.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/material/index.js, dynamic import will not move module into another chunk.\n\u001b[39m\n\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/material/components/MaterialMaBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/material/index.js, dynamic import will not move module into another chunk.\n\u001b[39m"
     },
     {
       "nom": "P4 l'Œil (matrice vs référentiel)",
-      "ok": false,
-      "exit": 1,
-      "duree_s": 22,
-      "queue": "  ROUGE anmeldung.handy.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:ECART\n  vert  anmeldung.handy.dunkel  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.tablette.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.tablette.dunkel  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.dunkel  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\nOEIL: ROUGE. Rapport: docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json"
+      "ok": true,
+      "exit": 0,
+      "duree_s": 17,
+      "queue": "  vert  anmeldung.handy.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.handy.dunkel  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.tablette.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.tablette.dunkel  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.dunkel  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\nOEIL: VERT. Rapport: docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json"
+    },
+    {
+      "nom": "P5 SCHIRM (ticket local)",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 46,
+      "queue": "    \"menu_porte_lohnmonat\": false,\n    \"menu_porte_lohn\": false\n   },\n   \"motif\": \"lohnauto sans aucune saisie/validation, et Stundenloehne/Lohn-Monat/Lohnabrechnungen absents du menu\"\n  }\n }\n}\nVERT · lohn ecrit+cloture structurellement, einsatzleiter est en lecture pure."
     }
   ],
-  "verdict": "ROUGE"
+  "verdict": "VERTE",
+  "schirm_befund": [
+    {
+      "marche": "P5",
+      "mode": "PRODUKTION",
+      "gespielt": 4,
+      "uebersprungen": [
+        {
+          "sonde": "chrome-handy-daumen",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-a10-zuschlagregel-loeschen",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-a11-auszahlung-egale-brutto-moins-abzuege",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-a12-bord-annee-cloture-retroactive",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-absenzen-kategorien",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-ausfallschicht",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-bord-mois-un-jour",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-bord-mois-vide-taux-null",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-bord-taux-virgule",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-buerolohn-doppelzugehoerigkeit",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-ecran-oeil",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-etalon-sechs-flaechen",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-export-bleibt-deutsch",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-funktionen-katalog",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-funktionszusatz-je-mann",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-grundlohn-berechnung",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-klaerung",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-monatsabschluss-datev",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-nachweis-pdf-vorlage",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-panne",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-poids-population",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-repetition",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-transversal-konkurrenz",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-verlauf-temoin",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-vertragsart-steuerklasse",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-vorschuss-uebersicht",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-wortlaut35-psa-code",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-zuschlaege-kumul",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        }
+      ]
+    }
+  ]
 }

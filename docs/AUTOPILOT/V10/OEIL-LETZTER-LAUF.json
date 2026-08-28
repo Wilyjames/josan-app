@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-08-28T12:41:54.279Z",
+  "joue_le": "2026-08-28T12:56:17.720Z",
   "base": "http://localhost:4173",
   "cellules": [
     {
@@ -16,8 +16,8 @@
         "L6": true,
         "L6_herites": 0
       },
-      "pixels": "ECART",
-      "empreinte": "8d6bc87cda92fd5e",
+      "pixels": "IDENTIQUES",
+      "empreinte": "77b74f1a2c4e1057",
       "details": {
         "L2_fautifs": [],
         "L2_nombre": 0,
@@ -177,5 +177,5 @@
       }
     }
   ],
-  "verdict": "ROUGE"
+  "verdict": "VERT"
 }
