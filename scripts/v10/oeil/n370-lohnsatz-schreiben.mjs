@@ -191,44 +191,69 @@ const satzSetzen = (nom, wert) => page.evaluate((name, w, src) => {
 //  six-là sont des SEMIS (P-*, T-*), jamais un des 69 réels : c'est pour
 //  cela qu'ils peuvent s'écrire ici en clair.
 const ETALON_AUGUST = {
-  "P-R01-BUERO": { h: "7,5", eur: "150,00 €" },
-  "P-R01-GERING36": { h: "7,5", eur: "135,00 €" },
-  "P-R01-VOLLZEIT": { h: "15", eur: "225,00 €" },
-  "P-R01-WERKSTUDENT": { h: "7,5", eur: "0,00 €" },
-  "T14-MA-B": { h: "15", eur: "0,00 €" },
-  "T4-MA-STORNO": { h: "4", eur: "88,00 €" },
+  "P-R01-BUERO": { h: "7:30", eur: "150,00 €" },
+  "P-R01-GERING36": { h: "7:30", eur: "135,00 €" },
+  "P-R01-VOLLZEIT": { h: "15:00", eur: "225,00 €" },
+  "P-R01-WERKSTUDENT": { h: "7:30", eur: "0,00 €" },
+  "T14-MA-B": { h: "15:00", eur: "0,00 €" },
+  "T4-MA-STORNO": { h: "4:00", eur: "88,00 €" },
 };
 
-/** Lohn (automatisch) → onglet Büro → la ventilation, ligne par ligne. */
-const lohnMonatLesen = () => page.evaluate(async (noms) => {
-  const cible = [...document.querySelectorAll("[data-view],[data-v],button,a,li")]
-    .find((e) => (e.getAttribute("data-view") || e.getAttribute("data-v")) === "lohnauto"
-      || /^\s*Lohn\s*\(automatisch\)\s*$/i.test(e.innerText || ""));
-  if (!cible) return { gefunden: false };
-  cible.click();
-  await new Promise((s) => setTimeout(s, 4500));
-  // L'onglet Büro porte la ventilation Baustelle/Büro (l'écran du rôle
-  // `lohn` en montre plus que celui de l'Einsatzleitung — il faut donc le
-  // choisir, il n'est pas forcément celui qui s'ouvre).
-  const ong = [...document.querySelectorAll("button,a,li,[role=tab]")]
-    .find((e) => /^\s*B(ü|ue)ro\s*(🏢)?\s*$/i.test((e.innerText || "").trim()));
-  if (ong) { ong.click(); await new Promise((s) => setTimeout(s, 4000)); }
-  const t = document.body.innerText || "";
-  const zeilen = {};
-  for (const n of noms) {
-    // La ligne du tableau : le nom, puis les colonnes separees par des
-    // tabulations. On prend les DEUX premieres (Baustelle h, Baustelle €).
-    const m = t.split("\n").find((l) => l.split("\t")[0].trim() === n);
-    zeilen[n] = m ? { h: (m.split("\t")[1] || "").trim(), eur: (m.split("\t")[2] || "").trim() } : null;
+/** Lohn (automatisch) → le tableau du MOIS, ligne par ligne.
+ *
+ *  28.08, TROISIÈME MAIN — CETTE LECTURE CRIAIT FAUX, AVANT LE GESTE COMME
+ *  APRÈS, et le rouge était le sien, pas celui de l'app :
+ *
+ *  ① ELLE CHERCHAIT UN ONGLET QUE CE RÔLE N'OUVRE PAS. Le rôle `lohn`
+ *     atterrit sur la vue MENSUELLE COMPLÈTE (MITARBEITER · EINSÄTZE ·
+ *     NETTO H · GRUNDLOHN · ZUSCHLÄGE · BRUTTO € …), pas sur la
+ *     ventilation Baustelle/Büro que voit l'`einsatzleiter`. L'onglet
+ *     « Büro » restait introuvable, les colonnes `(€)` avec lui, et les
+ *     six lignes revenaient vides — un écran non rendu pris pour une paie
+ *     à zéro. Le montant se lit donc en colonne GRUNDLOHN, et les heures
+ *     en NETTO H (`7:30`, que l'étalon écrit `7,5`).
+ *  ② ELLE ATTENDAIT UN DÉLAI FIXE (4,5 s puis 4 s). Faux deux fois, la
+ *     leçon du pilote officiel : trop court ici. On attend que l'écran
+ *     se TAISE — deux mesures consécutives de même longueur.
+ *
+ *  La lecture de référence, en lecture pure et par rôle, vit désormais
+ *  dans scripts/v10/oeil/n370-lohn-monat-lesen.mjs. */
+const lohnMonatLesen = async () => {
+  const ouvert = await page.evaluate(() => {
+    const c = [...document.querySelectorAll("[data-view],[data-v],button,a,li")]
+      .find((e) => (e.getAttribute("data-view") || e.getAttribute("data-v")) === "lohnauto"
+        || /^\s*Lohn\s*\(automatisch\)\s*$/i.test(e.innerText || ""));
+    if (!c) return false;
+    c.click(); return true;
+  });
+  if (!ouvert) return { gefunden: false };
+  // L'attente qui écoute, jamais un délai fixe.
+  let vor = -1, gleich = 0;
+  for (let i = 0; i < 55; i++) {
+    await new Promise((s) => setTimeout(s, 700));
+    const n = await page.evaluate(() => (document.body.innerText || "").length);
+    if (n === vor && n > 0) { if (++gleich >= 2) break; } else { gleich = 0; vor = n; }
   }
-  return {
-    gefunden: true,
-    spalten: /Baustelle \(€\)/.test(t) && /B(ü|ue)ro \(€\)/.test(t),
-    gesperrt: /Betr(ä|ae)ge nicht sichtbar/.test(t),
-    monat: (t.match(/B(?:Ü|ü|UE)RO-STUNDEN\s*·\s*([^\n]+)/) || [])[1] || null,
-    zeilen,
-  };
-}, Object.keys(ETALON_AUGUST));
+  return page.evaluate((noms) => {
+    const t = document.body.innerText || "";
+    const zeilen = {};
+    for (const n of noms) {
+      // Le nom porte ses pastilles collées (« 🏖 1 URLAUB… ») : la ligne
+      // COMMENCE par le nom, elle ne lui est pas égale.
+      const l = t.split("\n").find((x) => x.split("\t")[0].trim().startsWith(n));
+      const c = l ? l.split("\t") : null;
+      // MITARBEITER · EINSÄTZE · NETTO H · GRUNDLOHN · …
+      zeilen[n] = c ? { h: (c[2] || "").trim(), eur: (c[3] || "").trim() } : null;
+    }
+    return {
+      gefunden: true,
+      spalten: /GRUNDLOHN/.test(t) && /BRUTTO/.test(t),
+      gesperrt: /Betr(ä|ae)ge nicht sichtbar/.test(t),
+      monat: (t.match(/MONATSABSCHLUSS\s*—\s*([^\n]+)/) || [])[1] || null,
+      zeilen,
+    };
+  }, Object.keys(ETALON_AUGUST));
+};
 
 /** Le verdict au centime : chaque ligne trouvée doit être identique. */
 function centimeVergleich(gelesen) {
