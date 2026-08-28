@@ -1,4 +1,4 @@
-# V10 · DIGEST (généré le 2026-08-28 13:08)
+# V10 · DIGEST (généré le 2026-08-28 16:47)
 
 L'état du chantier en une page, calculé, jamais tenu à la main.
 
@@ -10,19 +10,19 @@ DOSSIERS : 26/26 rédigés.
 PRÉ-PHASE CORRECTIONS : 21 lignes ouvertes héritées de la v6
 (détail : VORPHASE.md), plus l'ADOPTION du worker 88 : 13 fichiers
 modifiés non commités dans l'arbre :
-  docs/AUTOPILOT/V10/BAUJOURNAL.md
   docs/AUTOPILOT/V10/DIGEST.md
   docs/AUTOPILOT/V10/INSTRUIT/R01.md
+  docs/AUTOPILOT/V10/INSTRUIT/R07.md
   docs/AUTOPILOT/V10/INSTRUIT/R11.md
   docs/AUTOPILOT/V10/INSTRUIT/R12.md
   docs/AUTOPILOT/V10/KAMPAGNE-STAND.json
+  docs/AUTOPILOT/V10/MIGRATIONS-WACHE-LETZTER-LAUF.json
+  docs/AUTOPILOT/V10/R07-A4-ECHEANCE-DECLENCHEUR.json
   docs/AUTOPILOT/V10/REGISTER/KONSTATE.jsonl
-  docs/AUTOPILOT/V10/VOLLSTAENDIGKEIT.md
+  docs/AUTOPILOT/V10/SCHIRM-LETZTER-LAUF.json
   docs/AUTOPILOT/V10/VORPHASE.md
-  docs/AUTOPILOT/V10/ZUTEILUNG.json
-  src/modules/fuhrpark/repository.js
-  scripts/v10/oeil/r07-a1-droits-dokumente-probe.mjs
-  src/modules/fuhrpark/__tests__/n390-das-auto-ging-die-papiere-blieben.test.js
+  docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md
+  scripts/v10/oeil/r01-a1-schreiben-netzwerk-probe.mjs
 
 FICHIERS DE WILFRID, jamais touchés par le chantier : .claude/launch.json,
 package.json, package-lock.json, capacitor.config.json, la Stellungnahme.

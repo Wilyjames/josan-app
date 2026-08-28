@@ -1,10 +1,10 @@
 {
- "am": "2026-08-28T08:26:41.966Z",
+ "am": "2026-08-28T16:47:07.175Z",
  "fehler": null,
  "lecture": {
   "material": {
    "da": true,
-   "zeichen": 220768,
+   "zeichen": 230260,
    "allekeys": [
     "inventar",
     "bewegungen",
@@ -14,20 +14,27 @@
     "audit",
     "geloeschteStammdaten"
    ],
-   "inventarGesamt": 25,
+   "inventarGesamt": 26,
    "inventarP": [
     {
      "id": "8437e1c3-1789-4b3f-974c-2f37c4dafd86",
      "name": "P-TEST40-Kegel",
      "bestand": 10
+    },
+    {
+     "id": "600906a7-f99e-42ba-8e92-810c6a0bd8fc",
+     "name": "P-A3-ZYKLUS-KABEL",
+     "bestand": 8
     }
    ],
-   "bewegungenGesamt": 123,
-   "bewegungenP": 21,
+   "bewegungenGesamt": 130,
+   "bewegungenP": 26,
    "rueckgabenGesamt": 0
   },
-  "baustellenP": [],
-  "baustellenGesamt": 1,
+  "baustellenP": [
+   "P-R08-BAUSTELLE"
+  ],
+  "baustellenGesamt": 2,
   "baustellenAktifs": [
    "P-R01-AUSFALLTEST",
    "P-R01-AUSFALLTEST-UB",
