@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-08-28T13:24:27.526Z",
+  "joue_le": "2026-08-28T14:40:19.828Z",
   "base": "https://josan-cockpit.de",
   "mode": "PRODUKTION",
   "sondes": [
@@ -53,8 +53,8 @@
           "phrase": "la pruefung (geprüft) reste INTACTE — seul l'Ablaufdatum a changé (lu: geprueft)"
         },
         {
-          "ok": false,
-          "phrase": "P-R01-WERKSTUDENT apparaît maintenant dans WER IST NICHT PLANBAR, motif « abgelaufen » (lu: 👤 P-R01-WERKSTUDENT · GESPERRT · 🔒 Bahnarzt-Untersuchung (noch nicht kontrolliert))"
+          "ok": true,
+          "phrase": "P-R01-WERKSTUDENT apparaît maintenant dans WER IST NICHT PLANBAR, motif « abgelaufen » (lu: 👤 P-R01-WERKSTUDENT · GESPERRT · 🔒 Arbeitserlaubnis (abgelaufen) · Bahnarzt-Untersuchung (noch nicht kontrolliert))"
         },
         {
           "ok": true,
@@ -93,12 +93,12 @@
           "phrase": "le formulaire a restauré l'Ablaufdatum d'origine"
         },
         {
-          "ok": false,
-          "phrase": "L'ÉTAT D'ORIGINE EST RESTAURÉ AU CENTIME PRÈS — SOL RENDU (lu: {\"maId\":\"35th0hq\",\"dokId\":\"7fba5322-be35-4c20-ab68-559f8268f141\",\"ablaufAm\":\"2026-06-01\",\"ausgestelltAm\":\"2026-01-02\",\"pruefStatus\":\"geprueft\"}, attendu ablaufAm: 2031-12-31)"
+          "ok": true,
+          "phrase": "L'ÉTAT D'ORIGINE EST RESTAURÉ AU CENTIME PRÈS — SOL RENDU (lu: {\"maId\":\"35th0hq\",\"dokId\":\"7fba5322-be35-4c20-ab68-559f8268f141\",\"ablaufAm\":\"2031-12-31\",\"ausgestelltAm\":\"2026-01-02\",\"pruefStatus\":\"geprueft\"}, attendu ablaufAm: 2031-12-31)"
         },
         {
           "ok": false,
-          "phrase": "P-R01-WERKSTUDENT a QUITTÉ WER IST NICHT PLANBAR (lu: {\"section_trouvee\":true,\"candidat_liste\":true,\"candidat_motif\":\"👤 P-R01-WERKSTUDENT · GESPERRT · 🔒 Arbeitserlaubnis (abgelaufen) · Bahnarzt-Untersuchung (noch nicht kontrolliert)\"})"
+          "phrase": "P-R01-WERKSTUDENT a QUITTÉ WER IST NICHT PLANBAR (lu: {\"section_trouvee\":true,\"candidat_liste\":true,\"candidat_motif\":\"👤 P-R01-WERKSTUDENT · GESPERRT · 🔒 Bahnarzt-Untersuchung (noch nicht kontrolliert)\"})"
         },
         {
           "ok": false,
@@ -140,7 +140,7 @@
         "gesperrt_panel_apres_blocage": {
           "section_trouvee": true,
           "candidat_liste": true,
-          "candidat_motif": "👤 P-R01-WERKSTUDENT · GESPERRT · 🔒 Bahnarzt-Untersuchung (noch nicht kontrolliert)"
+          "candidat_motif": "👤 P-R01-WERKSTUDENT · GESPERRT · 🔒 Arbeitserlaubnis (abgelaufen) · Bahnarzt-Untersuchung (noch nicht kontrolliert)"
         },
         "bandeau_apres_blocage": {
           "vorhanden": true,
@@ -161,14 +161,14 @@
         "dok_apres_restauration": {
           "maId": "35th0hq",
           "dokId": "7fba5322-be35-4c20-ab68-559f8268f141",
-          "ablaufAm": "2026-06-01",
+          "ablaufAm": "2031-12-31",
           "ausgestelltAm": "2026-01-02",
           "pruefStatus": "geprueft"
         },
         "gesperrt_panel_apres_deblocage": {
           "section_trouvee": true,
           "candidat_liste": true,
-          "candidat_motif": "👤 P-R01-WERKSTUDENT · GESPERRT · 🔒 Arbeitserlaubnis (abgelaufen) · Bahnarzt-Untersuchung (noch nicht kontrolliert)"
+          "candidat_motif": "👤 P-R01-WERKSTUDENT · GESPERRT · 🔒 Bahnarzt-Untersuchung (noch nicht kontrolliert)"
         },
         "bandeau_final": {
           "vorhanden": true,
@@ -194,7 +194,7 @@
     "lebt": true,
     "grund": "l'ecran « Profil wählen » est rendu : la session vit, le profil reste a choisir",
     "zustand": "profilwahl",
-    "sekunden": 8.5,
+    "sekunden": 3,
     "gesehen": {
       "seitenleiste": false,
       "profilwahl": true,
@@ -209,7 +209,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
-    "echeance": "2026-08-28T13:57:08.000Z",
+    "echeance": "2026-08-28T14:55:31.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
