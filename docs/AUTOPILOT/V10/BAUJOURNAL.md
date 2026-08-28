@@ -4653,3 +4653,111 @@ une machine reposee, la meme Porte est VERTE en huit marches (eslint
 passe seul en 1,91 s. UNE PORTE ROUGE MESUREE SOUS SATURATION SE REJOUE
 AVANT D'ETRE CRUE, au meme titre qu'un navigateur qui refuse de
 demarrer.
+
+## 29.08 (R01, A12) : UN BADGE COLLE AU LABEL, ET TROIS DOUBLONS AVANT DE LE VOIR
+
+Le dernier bord ouvert d'A12 (Schicht a cheval sur minuit ET sur le
+bord du mois) etait mis de cote depuis K-0174/K-0175 pour saturation
+machine — quatre ticks suivants avaient reverifie la charge et renonce
+a chaque fois. Ce tick a mesure une machine differente : 235 Mo libres
+ET SURTOUT 0 processus chrome.exe concurrent (contre 7 a 20 a chaque
+echec precedent) — une classe de charge differente, confirmee par un
+canary de connexion reussi en 8,4 s la ou d'autres avaient attendu 60 s
+pour rien. La reprise (wiederaufnahme, K-0196) etait justifiee, pas une
+prise de risque a l'aveugle.
+
+LA PREMIERE LECON, coûteuse : le geste — creer une Baustelle dediee,
+poser une Schicht 23:00-07:00 sur le lundi 31.08.2026, la confirmer via
+Bestaetigungen — s'est heurte a un menu qui refusait de s'ouvrir sur
+« Bestätigungen », alors que la capture d'ecran le montrait bien present
+dans la barre laterale. La cause, lue dans le DOM rendu : chaque entree
+de menu est `<button><svg/><span>Label</span>{badge>0&&<i class=badge>N</i>}</button>` —
+un badge de notification (le compteur non lu) est COLLE au label sans
+separateur dans `innerText` des que l'entree porte une notification.
+`klickText(page,"Bestätigungen",{genau:true})` compare une egalite
+stricte : « Bestätigungen1 » n'est jamais egal a « Bestätigungen », et
+la comparaison echoue en silence. Sans `genau`, le tri par longueur
+croissante de `klickText` peut mordre sur un AUTRE bouton court par
+accident (un clic sur le nom du groupe accordeon a ainsi navigue vers
+« Datencenter », sans lien apparent). Corrige en ciblant le `<span>`
+EXACT a l'interieur du bouton, jamais le bouton entier ni son badge —
+la meme discipline que le badge `wchip` du TEST46 et l'en-tete `TAG` en
+majuscules du bord « mois vide » d'A5 : LIRE LE DOM RENDU, jamais
+supposer le texte source.
+
+LA DEUXIEME LECON, plus grave parce qu'elle a touche la production
+trois fois de suite AVANT d'etre vue : chaque relance de la sonde (pour
+iterer sur le probleme ci-dessus) rappelait `addB()` sans jamais
+verifier si la Baustelle existait deja — TROIS Kasten identiques
+(P-R01-A12-MITTERNACHT, meme Schicht, meme Mitarbeiter) se sont
+retrouves cote a cote dans le Wochenplan de production avant qu'un
+inventaire dedie (lecture seule, aucun geste) ne les revele. Le
+nettoyage a lui-meme livre un fait a retenir : supprimer UN SEUL des
+trois (bouton `wm-del` de la grille, mot `LÖSCHEN` tape dans la boite
+`frage()`) a fait tomber LES TROIS A LA FOIS — `delSchicht` sur la
+DERNIERE (et seule) Schicht d'un Kasten appelle `delB`, qui efface la
+Baustelle PAR SON NOM dans TOUTE L'APPLICATION (Wortlaut 40 : une
+suppression manuelle est une cascade complete, jamais un `splice`
+local), pas seulement le bloc cliqué. Sur un titre PARTAGE entre
+plusieurs Kasten distincts, un seul geste de suppression en efface
+autant qu'il y en a. La sonde committee est desormais IDEMPOTENTE :
+elle lit `.wm-card` avant tout `addB()` et ne cree qu'en l'absence
+totale de la Baustelle visee — REJOUER un tick sur un bord deja pose ne
+doit jamais dupliquer le sol.
+
+LA MESURE ELLE-MEME, une fois ces deux pieges leves, a confirme la
+lecture de code deja ecrite par un tick anterieur sans jamais avoir ete
+prouvee a l'ecran : une Schicht 23:00-07:00 posee sur le DERNIER jour
+d'un mois (31.08.2026, verifie lundi par calcul) compte SA DUREE
+ENTIERE (7,5 h) dans le mois du jour DECLARE — le mois suivant n'est
+pas seulement vide au Nachweis, il n'apparait meme pas comme option du
+selecteur pour ce Mitarbeiter. Aucun defaut. A5 et A12 sont desormais
+tous deux entierement fermes.
+
+## R12, 28.08 — LE `parentElement` QUI RATISSAIT TOUTE LA LISTE
+
+Une sonde neuve (r12-l236-protokolle-orphelins-probe.mjs, mesure de
+l.236/protokolle) a copie un fragment d'une sonde soeur
+(r12-cascade-orphelins-probe.mjs) sans revalider son hypothese de DOM :
+« les boutons d'action sont des FRERES de `.kf-item`, pas des
+descendants — remonter par `carte.parentElement` avant de chercher le
+bouton ». Vrai pour la section ou ce fragment a ete ecrit ; FAUX pour
+`ProtokollTab` (FuhrparkBereich.jsx l.809-823), ou `.kf-lt-akt` est un
+DESCENDANT direct de `.kf-item`. `carte.parentElement` y remonte donc
+jusqu'au conteneur `.kf-liste` ENTIER, et `[...conteneur.querySelectorAll
+("button")].find(...)` rend le PREMIER bouton « Protokoll unterschreiben »
+de TOUTE la liste — pas celui du vehicule test qu'on vient de creer.
+
+CONSEQUENCE MESUREE : deux clics ont ainsi signe un protocole
+Uebernahme bidon (km, zustand, signature au doigt) sur DA-AB 1070, un
+vehicule REEL importe (id `imp-da-ab-1070`, hors perimetre P-*), et non
+sur le vehicule de test P-R12-PROTORPHAN vise. Le toast de succes de
+l'app ne dit jamais SUR QUOI il vient d'ecrire : rien dans la sonde n'a
+signale l'erreur avant une inspection du CORPS de l'ecriture reseau
+(`fahrzeugId` du protokolle cree ne correspondait pas a celui du
+vehicule tout juste cree).
+
+REPARATION : `protokollAnlegen` ne touche jamais `zuordnungen` (la
+source de verite des affectations, ecrite par un chemin different) —
+seulement `protokolle` et le miroir `fahrzeuge[].mitarbeiterId`. La
+reparation a donc pu : (1) retirer les deux entrees `protokolle`
+parasites par leur id exact ; (2) recalculer le miroir `mitarbeiterId`
+correct depuis la periode OUVERTE de `zuordnungen` (jamais depuis une
+supposition) et ne le reecrire que si sa valeur actuelle etait bien
+celle laissee par le geste fautif (garde anti-ecrasement d'une
+modification concurrente legitime). Execute directement via
+`window.storage.get/set` DANS la page authentifiee (le meme chemin de
+CAS-par-version que l'app elle-meme emprunte pour chaque ecriture,
+`src/supabase.js`), jamais par une requete REST reconstituee a la main
+— la seule facon d'heriter gratuitement de la protection anti-collision
+que l'app porte deja.
+
+LA REGLE A EN GARDER : un fragment de sonde copie d'une sonde soeur
+n'herite JAMAIS son hypothese de structure DOM sans la revalider sur
+l'ECRAN CIBLE — deux composants qui SE RESSEMBLENT (memes classes
+`.kf-item`, memes boutons) peuvent nicher leurs actions differemment.
+La sonde corrigee (et toutes celles qui rejoueront ce geste) porte
+desormais un GARDE-FOU explicite : apres ouverture du modal, le
+`kennzeichen` affiche dans son en-tete est compare au vehicule vise
+AVANT tout remplissage de champ — sur desaccord, ABANDON immediat,
+avant la moindre ecriture.
