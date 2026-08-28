@@ -253,18 +253,26 @@ try {
     return { ok: true };
   }, km, zustand, bedingungen, schaeden);
 
+  // page.mouse (CDP Input.dispatchMouseEvent) n'a produit AUCUN pointerdown/move
+  // exploitable sur ce canvas (diagnostic du 28.08 : signaturFuss reste au texte
+  // par défaut après le tracé) — on dispatche donc les PointerEvent EN PAGE,
+  // directement sur l'élément, pour que React les reçoive à coup sûr.
   const dessinerSignature = async () => {
-    const canvas = await page.$(".modal .signatur-pad");
-    if (!canvas) throw new Error("canvas de signature introuvable");
-    const box = await canvas.boundingBox();
-    if (!box) throw new Error("canvas de signature sans dimensions");
-    const x0 = box.x + 10, y0 = box.y + box.height / 2;
-    await page.mouse.move(x0, y0);
-    await page.mouse.down();
-    for (let i = 1; i <= 6; i++) {
-      await page.mouse.move(box.x + 10 + i * (box.width - 20) / 6, y0 + (i % 2 ? -18 : 18), { steps: 3 });
-    }
-    await page.mouse.up();
+    const dessine = await page.evaluate(() => {
+      const canvas = document.querySelector(".modal .signatur-pad");
+      if (!canvas) return { ok: false, motif: "canvas de signature introuvable" };
+      const r = canvas.getBoundingClientRect();
+      if (!r.width || !r.height) return { ok: false, motif: "canvas de signature sans dimensions", r: { w: r.width, h: r.height } };
+      const dispatch = (type, x, y, buttons) => canvas.dispatchEvent(new PointerEvent(type, {
+        bubbles: true, cancelable: true, pointerId: 1, pointerType: "mouse", isPrimary: true,
+        button: 0, buttons, clientX: r.left + x, clientY: r.top + y,
+      }));
+      dispatch("pointerdown", 10, r.height / 2, 1);
+      for (let i = 1; i <= 6; i++) dispatch("pointermove", 10 + i * (r.width - 20) / 6, r.height / 2 + (i % 2 ? -18 : 18), 1);
+      dispatch("pointerup", r.width - 10, r.height / 2, 0);
+      return { ok: true };
+    });
+    if (!dessine.ok) throw new Error(dessine.motif + " " + JSON.stringify(dessine.r || {}));
     await new Promise((s) => setTimeout(s, 200));
     return page.evaluate(() => document.querySelector(".modal .signatur-fuss .fns")?.innerText || null);
   };
@@ -279,10 +287,66 @@ try {
     if (btn) btn.click();
   });
 
-  // ---------- 3) CYCLE POSITIF : P-R01-VOLLZEIT (permis valable) ----------
+  // `aktion()` (hooks.js l.23-31) déclenche invalidateQueries mais ne
+  // l'ATTEND pas : rouvrir tout de suite après une écriture relit parfois le
+  // fp resté en cache le temps du refetch. On ferme et réessaie jusqu'à ce
+  // que la carte reflète VRAIMENT le nouvel art — modal laissé OUVERT sur le
+  // dernier essai (réussi ou non), pour que l'appelant lise le diagnostic.
+  const reouvrirJusqua = async (artAttendu, essais = 12) => {
+    let vu = null;
+    for (let r = 0; r < essais; r++) {
+      if (r > 0) await new Promise((s) => setTimeout(s, 500));
+      await ouvrirProtokoll();
+      vu = await page.evaluate(() => document.querySelector(".modal .seg2 button.on")?.innerText || null);
+      if (vu === artAttendu) return { ok: true, vu };
+      await fermerModal();
+    }
+    return { ok: false, vu };
+  };
+
+  // ---------- 2bis) HYGIÈNE DU SOL : un run précédent peut avoir laissé le
+  // véhicule ASSIGNÉ (Rückgabe jamais confirmée écrite — latence Supabase
+  // mesurée le 28.08, cf. les fenêtres élargies plus bas). Le sceau du
+  // Wortlaut 174/175 dit que le sol RESTE : on le REND propre ici plutôt que
+  // de constater un faux défaut sur un formulaire ouvert en Rückgabe.
   await ouvrirProtokoll();
+  const artAvantHygiene = await page.evaluate(() => document.querySelector(".modal .seg2 button.on")?.innerText || null);
+  rapport.artAvantHygiene = artAvantHygiene;
+  if (artAvantHygiene && artAvantHygiene.includes("Rückgabe")) {
+    // « Mitarbeiter ist Pflicht » vaut aussi pour la Rückgabe (logic.js l.591) ;
+    // ce probe n'assigne jamais que MA_GUELTIG (MA_OHNE_FS est toujours refusé
+    // avant écriture), donc le reposer ici est sûr.
+    const selHygiene = await setMitarbeiter(MA_GUELTIG);
+    if (!selHygiene.ok) throw new Error(selHygiene.motif);
+    await new Promise((s) => setTimeout(s, 300));
+    const champsHygiene = await remplirChamps({ km: "12399", zustand: "hygiène du sol — remise à zéro avant TEST72" });
+    if (!champsHygiene.ok) throw new Error(champsHygiene.motif);
+    rapport.signatureHygieneTexte = await dessinerSignature();
+    const avantHygiene = ecritures.length;
+    await page.evaluate(() => [...document.querySelectorAll(".modal button.btn-prim")]
+      .find((b) => b.innerText.includes("Rückgabe verbindlich unterschreiben")).click());
+    let h = 0; let toastHygienePendant = null;
+    while (ecritures.length === avantHygiene && h < 50) {
+      await new Promise((s) => setTimeout(s, 300));
+      if (!toastHygienePendant) toastHygienePendant = await page.evaluate(() => document.querySelector(".toast, [class*=toast]")?.innerText.trim() || null);
+      h++;
+    }
+    if (ecritures.length === avantHygiene) {
+      rapport.diagnosticApresEchecHygiene = { toastVuPendantAttente: toastHygienePendant };
+      throw new Error("hygiène du sol : aucune écriture après la Rückgabe de nettoyage");
+    }
+    await fermerModal();
+    const reconv = await reouvrirJusqua("➡ Übernahme");
+    rapport.hygieneReconvergeApres = reconv.ok ? "confirmé libre" : `TOUJOURS "${reconv.vu}" après relecture`;
+    if (!reconv.ok) throw new Error("hygiène du sol : le véhicule reste assigné après la Rückgabe de nettoyage (refetch pas encore reconvergé)");
+  }
+  // Sinon (artAvantHygiene déjà "➡ Übernahme") : le modal ouvert au §2bis est
+  // déjà dans le bon état, rien à refaire.
+
+  // ---------- 3) CYCLE POSITIF : P-R01-VOLLZEIT (permis valable) ----------
   const artInitiale = await page.evaluate(() => document.querySelector(".modal .seg2 button.on")?.innerText || null);
   rapport.artInitiale = artInitiale;
+  if (artInitiale !== "➡ Übernahme") throw new Error("le véhicule n'est pas libre après l'hygiène du sol (art=" + artInitiale + ")");
   const sel1 = await setMitarbeiter(MA_GUELTIG);
   if (!sel1.ok) throw new Error(sel1.motif);
   await new Promise((s) => setTimeout(s, 400));
@@ -300,13 +364,23 @@ try {
   const avantUebernahme = ecritures.length;
   await page.evaluate(() => [...document.querySelectorAll(".modal button.btn-prim")]
     .find((b) => b.innerText.includes("Übernahme verbindlich unterschreiben")).click());
-  let u1 = 0; while (ecritures.length === avantUebernahme && u1 < 25) { await new Promise((s) => setTimeout(s, 300)); u1++; }
+  // Le toast d'erreur s'auto-efface au bout de 2600ms (App.jsx l.421-422) : le
+  // lire seulement APRÈS la boucle l'aurait toujours manqué. On le guette
+  // PENDANT l'attente, à chaque pas. Fenêtre à 15s (mesuré le 28.08 : le
+  // round-trip Supabase a occasionnellement dépassé 7.5s sous charge locale).
+  let u1 = 0; let toastVuPendantAttente = null;
+  while (ecritures.length === avantUebernahme && u1 < 50) {
+    await new Promise((s) => setTimeout(s, 300));
+    if (!toastVuPendantAttente) toastVuPendantAttente = await page.evaluate(() => document.querySelector(".toast, [class*=toast]")?.innerText.trim() || null);
+    u1++;
+  }
   if (ecritures.length === avantUebernahme) {
     rapport.diagnosticApresEchecUebernahme = await page.evaluate(() => ({
       modalPresent: !!document.querySelector(".modal"),
       toast: document.querySelector(".toast, [class*=toast]")?.innerText.trim() || null,
       signaturFuss: document.querySelector(".modal .signatur-fuss .fns")?.innerText || null,
     }));
+    rapport.diagnosticApresEchecUebernahme.toastVuPendantAttente = toastVuPendantAttente;
     throw new Error("aucune écriture après l'Übernahme (permis valable)");
   }
   await new Promise((s) => setTimeout(s, 400));
@@ -314,8 +388,18 @@ try {
   await page.screenshot({ path: join(repo, "r12-test72-B-uebernahme.jpeg"), type: "jpeg", quality: 85 });
 
   // Rückgabe pour rendre le véhicule libre (hygiène du sol partagé).
-  await ouvrirProtokoll();
-  rapport.artApresUebernahme = await page.evaluate(() => document.querySelector(".modal .seg2 button.on")?.innerText || null);
+  // Chaque ouvrirProtokoll() remonte un modal FRAIS (nouveau montage React) :
+  // le champ Mitarbeiter y repart VIDE, il ne se souvient pas de qui a fait
+  // l'Übernahme juste avant. « Mitarbeiter ist Pflicht » (logic.js l.591)
+  // s'applique aussi à la Rückgabe — le reposer est le geste du Manager, pas
+  // un oubli de l'app. Le refetch (invalidateQueries, non attendu par
+  // hooks.js) peut aussi ne pas avoir reconvergé : on réessaie.
+  const reconvApresUebernahme = await reouvrirJusqua("↩ Rückgabe");
+  rapport.artApresUebernahme = reconvApresUebernahme.vu;
+  if (!reconvApresUebernahme.ok) throw new Error(`le formulaire reste en "${reconvApresUebernahme.vu}" après l'Übernahme (refetch pas encore reconvergé)`);
+  const selRueckgabe = await setMitarbeiter(MA_GUELTIG);
+  if (!selRueckgabe.ok) throw new Error(selRueckgabe.motif);
+  await new Promise((s) => setTimeout(s, 300));
   const champs2 = await remplirChamps({ km: "12400", zustand: "sauber, retour R12/TEST72" });
   if (!champs2.ok) throw new Error(champs2.motif);
   rapport.signatureRueckgabeTexte = await dessinerSignature();
@@ -325,8 +409,23 @@ try {
   if (!btnRueckgabe.trouve) throw new Error("bouton Rückgabe introuvable");
   await page.evaluate(() => [...document.querySelectorAll(".modal button.btn-prim")]
     .find((b) => b.innerText.includes("Rückgabe verbindlich unterschreiben")).click());
-  let u2 = 0; while (ecritures.length === avantRueckgabe && u2 < 25) { await new Promise((s) => setTimeout(s, 300)); u2++; }
-  if (ecritures.length === avantRueckgabe) throw new Error("aucune écriture après la Rückgabe");
+  // Meme latence variable qu'a l'Uebernahme (round-trip Supabase) : fenetre
+  // alignee a 15s, toast guette PENDANT l'attente (auto-efface a 2600ms).
+  let u2 = 0; let toastVuRueckgabePendant = null;
+  while (ecritures.length === avantRueckgabe && u2 < 50) {
+    await new Promise((s) => setTimeout(s, 300));
+    if (!toastVuRueckgabePendant) toastVuRueckgabePendant = await page.evaluate(() => document.querySelector(".toast, [class*=toast]")?.innerText.trim() || null);
+    u2++;
+  }
+  if (ecritures.length === avantRueckgabe) {
+    rapport.diagnosticApresEchecRueckgabe = await page.evaluate(() => ({
+      modalPresent: !!document.querySelector(".modal"),
+      toast: document.querySelector(".toast, [class*=toast]")?.innerText.trim() || null,
+      signaturFuss: document.querySelector(".modal .signatur-fuss .fns")?.innerText || null,
+    }));
+    rapport.diagnosticApresEchecRueckgabe.toastVuPendantAttente = toastVuRueckgabePendant;
+    throw new Error("aucune écriture après la Rückgabe");
+  }
   await new Promise((s) => setTimeout(s, 400));
   rapport.toastRueckgabe = await page.evaluate(() => document.querySelector(".toast, [class*=toast]")?.innerText.trim() || null);
   await page.screenshot({ path: join(repo, "r12-test72-C-rueckgabe.jpeg"), type: "jpeg", quality: 85 });
