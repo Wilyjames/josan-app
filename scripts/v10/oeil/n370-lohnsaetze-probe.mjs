@@ -24,7 +24,7 @@ import { execFileSync } from "node:child_process";
 import { writeFileSync, readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { homedir } from "node:os";
+import { homedir, tmpdir } from "node:os";
 import { createHash } from "node:crypto";
 import process from "node:process";
 import { chromePfad } from "../gemeinsam.mjs";
@@ -90,10 +90,40 @@ console.log("bundle servi : " + bundle);
 // donne en plus l'isolation la plus franche qui soit (leçon n°376) : la
 // mort de l'un ne prend pas les autres avec lui, et ce qui est déjà
 // mesuré est ÉCRIT.
-const naviLancen = () => puppeteer.launch({
-  executablePath: chromePfad(), headless: "new",
-  args: ["--no-first-run", "--no-sandbox"], defaultViewport: { width: 1440, height: 1000 },
+//
+// 28.08, DEUXIÈME MAIN — ET UN COULOIR NOMMÉ POUR CHACUN. Un navigateur
+// par rôle ne suffit pas si les quatre (et les sondes des autres ticks)
+// se disputent le MÊME dossier de profil : laissé à lui-même, puppeteer
+// tire un nom temporaire qui se répète, et la sonde meurt sur « The
+// browser is already running for …puppeteer_dev_chrome_profile-… ».
+// Mesuré ce jour-là, poste chargé de plusieurs workers (Wortlaut 187).
+// Le couloir porte donc le tick, le rôle et l'essai ; et un lancement
+// qui échoue se REPREND, parce qu'un poste occupé n'est pas un verdict.
+// Le couloir se donne par `userDataDir` — l'OPTION, pas un `--user-data-dir`
+// glissé dans `args`. Et l'attente du point d'entrée passe de 30 s à 120 s :
+// sous un poste chargé, Chrome met plus de 30 s à annoncer son WebSocket, et
+// la TimeoutError part en rejet NON RATTRAPÉ, par dessus la boucle de
+// reprise — qui ne servait alors à rien.
+process.on("unhandledRejection", (e) => {
+  console.log("  rejet non rattrape, ignore pendant la reprise : " + String(e).slice(0, 110));
 });
+let couloirNr = 0;
+const naviLancen = async () => {
+  for (let essai = 1; essai <= 6; essai++) {
+    try {
+      return await puppeteer.launch({
+        executablePath: chromePfad(), headless: "new", timeout: 120000, protocolTimeout: 600000,
+        userDataDir: join(tmpdir(), "v10-n370-" + MARKE + "-" + process.pid + "-" + (++couloirNr)),
+        args: ["--no-first-run", "--no-sandbox"],
+        defaultViewport: { width: 1440, height: 1000 },
+      });
+    } catch (e) {
+      console.log("  lancement de Chrome, essai " + essai + "/6 : " + String(e).slice(0, 110));
+      await new Promise((s) => setTimeout(s, 8000));
+    }
+  }
+  throw new Error("Chrome ne se lance pas apres 6 essais");
+};
 
 const rapport = { marke: MARKE, am: new Date().toISOString(), bundle, rollen: {} };
 

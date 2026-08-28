@@ -17,6 +17,27 @@
 //  Elle n'écrit que sur un semis, elle rend ce qu'elle a pris, et elle
 //  n'imprime aucun salaire en clair — des empreintes et des booléens.
 //
+//  ── 28.08, DEUXIÈME MAIN (tick de jugement, reprise du n°370) ──
+//
+//  ① LA SONDE LISAIT UN NOM QUI N'EN ÉTAIT PAS UN. La cellule `td.b` de
+//     Stundenlöhne ne porte pas que le nom : elle porte aussi le bouton
+//     « ± Zusätze » et, s'il y a des Zusätze propres, la pastille « ±N »
+//     (App.jsx l.5697-5701). `innerText` rendait donc
+//     « P-R01-VOLLZEIT± Zusätze±1 ». Ce faux nom, cherché dans la liste
+//     des Mitarbeiter, ne trouvait personne : `maId` restait nul, `satz`
+//     restait nul aux TROIS lectures, et le verdict tombait FAUX alors
+//     que le fait mesuré, lui, était VRAI. Le nom se lit maintenant sur
+//     le PREMIER NŒUD de la cellule, celui que React remplit de `m.name`.
+//
+//  ② LE COMPTE D'OCTETS DIT OÙ, PAS COMBIEN. Il prouve que la clé de paie
+//     a bougé et que le blob n'a pas bougé — il ne prouve pas que la paie
+//     tombe juste. Le dossier exige un troisième fait : « la paie d'août
+//     d'un P-R01-* est au centime identique avant et après ». La sonde
+//     ouvre donc Lohn (automatisch), onglet Büro, AVANT le geste et APRÈS
+//     le sol rendu, et compare au centime avec l'état relevé le 28.08 à
+//     08:16 (N370-VOR-SUIVI-EL.json), quand les taux vivaient encore dans
+//     `app:stammdaten`.
+//
 //  Usage : node scripts/v10/oeil/n370-lohnsatz-schreiben.mjs [--marke <nom>]
 // ============================================================
 import puppeteer from "puppeteer-core";
@@ -24,7 +45,7 @@ import { execFileSync } from "node:child_process";
 import { writeFileSync, readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { homedir } from "node:os";
+import { homedir, tmpdir } from "node:os";
 import process from "node:process";
 import { chromePfad } from "../gemeinsam.mjs";
 import { ROLLEN } from "./rollen-konten.mjs";
@@ -62,10 +83,42 @@ const { bundle, clef } = await clefDesBundles();
 console.log("bundle servi : " + bundle);
 const konto = ROLLEN.find((r) => r.drole === "lohn");
 
-const nav = await puppeteer.launch({
-  executablePath: chromePfad(), headless: "new",
-  args: ["--no-first-run", "--no-sandbox"], defaultViewport: { width: 1440, height: 1000 },
+// 28.08 — LE COULOIR DE PROFIL EST À NOUS, PAS À PUPPETEER. Laissé à
+// lui-même, puppeteer tire un dossier de profil temporaire dont le nom
+// se répète d'un lancement à l'autre ; le poste porte plusieurs workers
+// ce jour-là (Wortlaut 187) et la deuxième sonde est morte sur « The
+// browser is already running for …puppeteer_dev_chrome_profile-77kAGf ».
+// Ce n'est pas un verdict sur l'app — c'est deux mesureurs qui se
+// marchent dessus. Un couloir nommé par le tick, plus une reprise, et
+// le symptôme ne peut plus revenir (même leçon que K-0081).
+// Le couloir se donne par `userDataDir` — l'OPTION, pas un `--user-data-dir`
+// glissé dans `args` : puppeteer doit savoir quel dossier il surveille,
+// sinon son diagnostic parle d'un couloir et sa surveillance d'un autre.
+const COULOIR = join(tmpdir(), "v10-n370-" + MARKE + "-" + process.pid);
+// Et l'attente du point d'entrée passe de 30 s à 120 s : sous un poste
+// chargé, Chrome met plus de 30 s à annoncer son WebSocket, et la
+// TimeoutError part en rejet NON RATTRAPÉ — elle tuait le processus par
+// dessus la boucle de reprise, qui ne servait donc à rien.
+process.on("unhandledRejection", (e) => {
+  console.log("rejet non rattrape, ignore pendant la reprise : " + String(e).slice(0, 110));
 });
+async function navLancen() {
+  for (let essai = 1; essai <= 6; essai++) {
+    try {
+      return await puppeteer.launch({
+        executablePath: chromePfad(), headless: "new", timeout: 120000, protocolTimeout: 600000,
+        userDataDir: COULOIR + "-" + essai,
+        args: ["--no-first-run", "--no-sandbox"],
+        defaultViewport: { width: 1440, height: 1000 },
+      });
+    } catch (e) {
+      console.log("lancement de Chrome, essai " + essai + "/6 : " + String(e).slice(0, 110));
+      await new Promise((s) => setTimeout(s, 8000));
+    }
+  }
+  throw new Error("Chrome ne se lance pas apres 6 essais");
+}
+const nav = await navLancen();
 const rapport = { marke: MARKE, am: new Date().toISOString(), bundle, schritte: [] };
 const page = await nav.newPage();
 const konsole = [];
@@ -108,10 +161,20 @@ const lesen = (nom) => page.evaluate(async (sbUrl, apikey, name) => {
   return out;
 }, SB_URL, clef, nom);
 
+// LE NOM SEUL, sans le bouton « ± Zusätze » ni la pastille « ±N » que la
+// même cellule porte (App.jsx l.5697-5701) : React pose `m.name` dans le
+// PREMIER nœud de `td.b`, les deux ornements viennent après.
+const NOM_DE_LA_LIGNE = `(tr) => {
+  const td = tr.querySelector("td.b");
+  if (!td) return "";
+  return ((td.firstChild && td.firstChild.textContent) || td.innerText || "").trim();
+}`;
+
 /** Le geste d'écriture : setter natif + événement React, jamais `inp.value=`. */
-const satzSetzen = (nom, wert) => page.evaluate((name, w) => {
+const satzSetzen = (nom, wert) => page.evaluate((name, w, src) => {
+  const nomDe = eval(src);
   const tr = [...document.querySelectorAll("table.tbl.loehne tbody tr")]
-    .find((r) => ((r.querySelector("td.b") || {}).innerText || "").trim() === name);
+    .find((r) => nomDe(r) === name);
   if (!tr) return false;
   const inp = tr.querySelector("input");
   const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
@@ -120,10 +183,82 @@ const satzSetzen = (nom, wert) => page.evaluate((name, w) => {
   inp.dispatchEvent(new Event("change", { bubbles: true }));
   inp.blur();
   return true;
-}, nom, wert);
+}, nom, wert, NOM_DE_LA_LIGNE);
+
+// ── LA PAIE D'AOÛT, AU CENTIME ────────────────────────────────────────
+//  L'ÉTALON, relevé le 28.08 à 08:16 (N370-VOR-SUIVI-EL.json, bundle
+//  index-BY3LVR9k) — AVANT que les taux quittent `app:stammdaten`. Ces
+//  six-là sont des SEMIS (P-*, T-*), jamais un des 69 réels : c'est pour
+//  cela qu'ils peuvent s'écrire ici en clair.
+const ETALON_AUGUST = {
+  "P-R01-BUERO": { h: "7,5", eur: "150,00 €" },
+  "P-R01-GERING36": { h: "7,5", eur: "135,00 €" },
+  "P-R01-VOLLZEIT": { h: "15", eur: "225,00 €" },
+  "P-R01-WERKSTUDENT": { h: "7,5", eur: "0,00 €" },
+  "T14-MA-B": { h: "15", eur: "0,00 €" },
+  "T4-MA-STORNO": { h: "4", eur: "88,00 €" },
+};
+
+/** Lohn (automatisch) → onglet Büro → la ventilation, ligne par ligne. */
+const lohnMonatLesen = () => page.evaluate(async (noms) => {
+  const cible = [...document.querySelectorAll("[data-view],[data-v],button,a,li")]
+    .find((e) => (e.getAttribute("data-view") || e.getAttribute("data-v")) === "lohnauto"
+      || /^\s*Lohn\s*\(automatisch\)\s*$/i.test(e.innerText || ""));
+  if (!cible) return { gefunden: false };
+  cible.click();
+  await new Promise((s) => setTimeout(s, 4500));
+  // L'onglet Büro porte la ventilation Baustelle/Büro (l'écran du rôle
+  // `lohn` en montre plus que celui de l'Einsatzleitung — il faut donc le
+  // choisir, il n'est pas forcément celui qui s'ouvre).
+  const ong = [...document.querySelectorAll("button,a,li,[role=tab]")]
+    .find((e) => /^\s*B(ü|ue)ro\s*(🏢)?\s*$/i.test((e.innerText || "").trim()));
+  if (ong) { ong.click(); await new Promise((s) => setTimeout(s, 4000)); }
+  const t = document.body.innerText || "";
+  const zeilen = {};
+  for (const n of noms) {
+    // La ligne du tableau : le nom, puis les colonnes separees par des
+    // tabulations. On prend les DEUX premieres (Baustelle h, Baustelle €).
+    const m = t.split("\n").find((l) => l.split("\t")[0].trim() === n);
+    zeilen[n] = m ? { h: (m.split("\t")[1] || "").trim(), eur: (m.split("\t")[2] || "").trim() } : null;
+  }
+  return {
+    gefunden: true,
+    spalten: /Baustelle \(€\)/.test(t) && /B(ü|ue)ro \(€\)/.test(t),
+    gesperrt: /Betr(ä|ae)ge nicht sichtbar/.test(t),
+    monat: (t.match(/B(?:Ü|ü|UE)RO-STUNDEN\s*·\s*([^\n]+)/) || [])[1] || null,
+    zeilen,
+  };
+}, Object.keys(ETALON_AUGUST));
+
+/** Le verdict au centime : chaque ligne trouvée doit être identique. */
+function centimeVergleich(gelesen) {
+  const out = { gleich: true, zeilen: {} };
+  if (!gelesen || !gelesen.gefunden) return { gleich: false, grund: "ecran Lohn (automatisch) introuvable" };
+  for (const [n, soll] of Object.entries(ETALON_AUGUST)) {
+    const ist = gelesen.zeilen[n];
+    const ok = !!ist && ist.h === soll.h && ist.eur === soll.eur;
+    out.zeilen[n] = { soll, ist, gleich: ok };
+    if (!ok) out.gleich = false;
+  }
+  return out;
+}
 
 try {
-  await page.goto("https://josan-cockpit.de/", { waitUntil: "domcontentloaded", timeout: 60000 });
+  // 28.08 : un premier passage est mort sur « Navigation timeout of 60000 ms »
+  // alors que le poste portait plusieurs workers. Un réseau qui hoquette
+  // n'est pas un verdict — on redemande, on ne conclut pas (leçon déjà
+  // payée par la sonde de rôles, et par la boucle de reprise du R11).
+  let ouvert = false;
+  for (let essai = 1; essai <= 4 && !ouvert; essai++) {
+    try {
+      await page.goto("https://josan-cockpit.de/", { waitUntil: "domcontentloaded", timeout: 60000 });
+      ouvert = true;
+    } catch (e) {
+      console.log("ouverture, essai " + essai + "/4 : " + String(e).slice(0, 90));
+      await new Promise((s) => setTimeout(s, 5000));
+    }
+  }
+  if (!ouvert) throw new Error("le site ne s'ouvre pas apres 4 essais");
   await new Promise((s) => setTimeout(s, 2500));
   await page.focus("input[type=email]");
   await page.keyboard.sendCharacter(konto.mail);
@@ -141,8 +276,17 @@ try {
     await new Promise((s) => setTimeout(s, 1000));
   }
 
+  // --- LA PAIE D'AOÛT AVANT TOUT GESTE (le rôle `lohn` atterrit ici)
+  const geldVorher = await lohnMonatLesen();
+  rapport.geld_vorher = geldVorher;
+  rapport.geld_vorher_urteil = centimeVergleich(geldVorher);
+  console.log("PAIE AVANT le geste  : au centime = " + rapport.geld_vorher_urteil.gleich
+    + " (mois lu : " + geldVorher.monat + ")");
+  await page.screenshot({ path: join(repo, "v10-n370-" + MARKE + "-D-paie-avant.jpeg"), type: "jpeg", quality: 72 });
+
   // --- ouvrir Stundenlöhne et trouver la ligne d'un SEMIS
-  const ziel = await page.evaluate(async () => {
+  const ziel = await page.evaluate(async (src) => {
+    const nomDe = eval(src);
     const c = [...document.querySelectorAll("[data-view],[data-v],button,a,li")]
       .find((e) => (e.getAttribute("data-view") || e.getAttribute("data-v")) === "loehne"
         || /^\s*Stundenl(ö|oe)hne\s*$/i.test(e.innerText || ""));
@@ -150,11 +294,11 @@ try {
     c.click();
     await new Promise((s) => setTimeout(s, 4000));
     const tr = [...document.querySelectorAll("table.tbl.loehne tbody tr")]
-      .find((r) => /^P-R01-/i.test(((r.querySelector("td.b") || {}).innerText || "").trim()));
+      .find((r) => /^P-R01-/i.test(nomDe(r)));
     if (!tr) return { gefunden: true, zeile: false };
-    return { gefunden: true, zeile: true, name: tr.querySelector("td.b").innerText.trim(),
+    return { gefunden: true, zeile: true, name: nomDe(tr),
       alt: tr.querySelector("input").value };
-  });
+  }, NOM_DE_LA_LIGNE);
   rapport.ziel = ziel;
   if (!ziel.zeile) throw new Error("aucune ligne P-R01-* dans Stundenlohne (ecran " + JSON.stringify(ziel) + ")");
   console.log("semis choisi : " + ziel.name + " (un taux y est deja pose : " + (ziel.alt !== "") + ")");
@@ -196,6 +340,19 @@ try {
   console.log("RENDU  satz(lohnsaetze)=" + gerendert["state:lohnsaetze"].satz
     + " · sol rendu : " + rapport.sol_rendu);
   await page.screenshot({ path: join(repo, "v10-n370-" + MARKE + "-C-sol-rendu.jpeg"), type: "jpeg", quality: 72 });
+
+  // --- ET LA PAIE, UNE FOIS LE SOL RENDU : c'est CE chiffre-là qui doit
+  //     être identique au centime à celui du 28.08 08:16, quand les taux
+  //     vivaient encore dans `app:stammdaten`.
+  const geldNachher = await lohnMonatLesen();
+  rapport.geld_nachher = geldNachher;
+  rapport.geld_nachher_urteil = centimeVergleich(geldNachher);
+  console.log("PAIE APRES sol rendu : au centime = " + rapport.geld_nachher_urteil.gleich);
+  for (const [n, v] of Object.entries(rapport.geld_nachher_urteil.zeilen || {})) {
+    console.log("   " + (v.gleich ? "=" : "≠") + " " + n + "  soll " + v.soll.h + " / " + v.soll.eur
+      + "   ist " + (v.ist ? v.ist.h + " / " + v.ist.eur : "LIGNE ABSENTE"));
+  }
+  await page.screenshot({ path: join(repo, "v10-n370-" + MARKE + "-E-paie-apres.jpeg"), type: "jpeg", quality: 72 });
 } catch (e) {
   rapport.fehler = String(e).slice(0, 400);
   console.log("ERREUR : " + rapport.fehler);

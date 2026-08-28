@@ -1,0 +1,8 @@
+{
+ "marke": "geste3b",
+ "am": "2026-08-28T11:39:23.992Z",
+ "bundle": "/assets/index-cMMAAAa4.js",
+ "schritte": [],
+ "fehler": "ProtocolError: Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed.",
+ "konsole": []
+}
