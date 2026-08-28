@@ -3952,3 +3952,65 @@ corrige ici : changer une constante de concurrence pendant que six
 workers mesurent n'est pas un geste qu'un tick pose seul, et la valeur
 juste est un arbitrage, pas une evidence. Konstat K-0128, defaut n397,
 deux questions posees en FRAGEN.
+
+
+## 28.08.2026 soir : R11, TEST 66 et Wortlaut 124 B/C rejoues sur une session morte, et un onglet qui n'habite pas l'ecran qu'on croit
+
+Tick R11 (MESURE, sonnet). ADOPTION d'abord : sonde R07-A4 corrigee (le
+filtre de `supprimerExemplaire` confondait l'item du radar en lecture
+seule et la ligne reelle de l'Unterlagenkasten) et sonde R12-A2 migree
+au poll stable, toutes deux orphelines d'un worker mort avant son
+commit, committees avec leurs preuves ; scratch Unterkunft hors
+perimetre supprime.
+
+LE COEUR DU TICK : le dossier R11 nomme TEST 66 (materiel d'une Schicht
+annulee) et l'entree 124 B/C (la cascade qui agit) comme heritage a
+reverifier — la preuve de PASS-REGISTRY.md (22.08, fixture
+`P-TEST66-STORNO`) ne tient plus : cette Baustelle est absente de la
+production depuis la remise a zero du 27.08 (confirme par
+`r11-material-prealable.mjs`, hors `baustellenAktifsP`). Rejoue sur le
+temoin `P-R11-BAU` du dossier (K-0068) : ligne materiel planifiee
+(`P-TEST40-Kegel`), storno du jour, cascade `MATERIAL-AUSGANG
+ANNULLIERT` verte, position retiree sans aucune ecriture sur le stock
+reel (bewegungen et bestand identiques aux trois lectures), sol rendu.
+Konstat K-0131.
+
+DEUX LECONS, LA PREMIERE COUTEUSE EN TEMPS DE TICK. `fahrer.mjs#ecran()`
+suppose une session deja posee dans le profil du couloir — vrai pour le
+profil MAITRE (connexion manuelle de Wilfrid, doctrine « le systeme
+n'entre jamais d'identifiants ») mais PAS pour un couloir `profil-R11`
+dont la session a expire en cours de campagne (401 en console, aucun
+`.side-nav`, formulaire de login rendu) : `menueBereit` echoue en
+silence (elle rend `false`, `ecran()` ne regarde jamais ce retour) et
+tout appel suivant qui suppose l'app chargee echoue avec une erreur qui
+ne dit pas pourquoi. Un worker CONCURRENT (R01, meme apres-midi) a
+frappe le MEME mur sur R07/R08 et l'a laisse en ADOPTION, non resolu
+(commit `cd03f966`, verifie APRES coup — sa preuve `r11-relogin.json` a
+failli etre ecrasee par un fichier de travail homonyme non lu jusqu'au
+bout, restaure par `git checkout` avant de constater). Ce tick a
+reconnecte le couloir avec le compte de role `master` (coffre DPAPI,
+jamais l'identite de Wilfrid) et repose la session sur disque — une
+sonde future qui trouve `.side-nav` absent doit faire le meme geste
+plutot que de conclure a un defaut applicatif.
+
+LA SECONDE : « Bestand & Radar » (le texte de l'onglet qui porte la
+cascade) n'habite PAS l'ecran `PLANUNG > Wochenplan` (`PlanEdit`,
+`#k2-detail`) ou l'on pose la ligne materiel et ou l'on storno le jour
+— c'est un composant SEPARE, reserve au menu `PLANUNG > Material`. Les
+deux lisent le MEME `w.blocks[bi].mat` (une seule source de verite),
+mais `klick("Bestand & Radar")` depuis l'ecran Wochenplan ne trouve
+rien, rend `false` SANS bruit (le contrat de `klick()`), et un poll de
+15 secondes sur un texte qui ne peut structurellement pas apparaitre la
+ment par silence — pas un defaut applicatif, un piege de navigation
+d'une sonde qui suppose un seul ecran la ou il y en a deux. Documente
+dans le Konstat pour la prochaine sonde Material.
+
+EFFET DE BORD RAPPORTE, PAS CACHE : le premier bouton « Position
+entfernen » trouve par ordre DOM appartenait a une AUTRE position deja
+en production (`T12-C`, ligne de plan perimee `Bedarf entfallt`), pas
+au temoin de ce tick — supprimee a sa place. Sans consequence reelle
+(l'app elle-meme la jugeait deja obsolete, aucune ecriture sur les
+bewegungen/bestand reels, `T12-C` reste intact comme temoin QR pour
+TEST62/163), mais la lecon reste : une sonde qui clique dans une liste
+partagee doit filtrer par le nom de SA cible, jamais prendre « le
+premier trouve ». Konstat K-0131 porte le detail complet.
