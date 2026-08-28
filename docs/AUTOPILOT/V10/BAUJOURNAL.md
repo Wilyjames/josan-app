@@ -3610,3 +3610,72 @@ semis, jamais un remplacement de blob à l'aveugle). Ce test attend son
 propre tick, avec son infrastructure dédiée.
 
 AUCUN DÉFAUT NEUF CONSTATÉ ce tick. Registre : K-0099.
+
+## 28.08 midi (tick de JUGEMENT, opus) — n°370 clos : le rouge appartenait à la sonde, et le registre ignorait que la correction était en production depuis le matin
+
+DEUX LEÇONS, ET LA PREMIÈRE AURAIT PU COÛTER UNE PAIE JUSTE.
+
+**① UNE SONDE QUI LIT LE BON ÉCRAN POUR LE MAUVAIS RÔLE REND UN ROUGE
+INDISCERNABLE D'UN VRAI DÉFAUT.** Le dossier du n°370 exigeait un
+troisième fait, après « la faille est fermée » et « le taux s'écrit du
+bon côté » : « la paie d'août d'un P-R01-* est au centime identique
+avant et après ». La sonde d'écriture le mesurait au passage, et
+rendait ses six lignes VIDES, donc « différentes », donc rouge. Elle
+criait que le rangement des taux avait cassé la paie. Il n'en était
+rien, et les deux causes étaient les siennes.
+
+La première est la plus instructive : elle cherchait un onglet
+« Büro » que le rôle `lohn` **n'ouvre pas**. Ce rôle atterrit sur la
+vue mensuelle complète (MITARBEITER, EINSÄTZE, NETTO H, GRUNDLOHN,
+ZUSCHLÄGE, BRUTTO) ; la ventilation Baustelle/Büro que la sonde
+attendait est l'écran de l'`einsatzleiter`. L'étalon avait d'ailleurs
+été relevé sur CE rôle-là, le matin, quand il voyait encore les euros.
+La sonde comparait donc un écran à celui d'un autre rôle, sans le
+savoir. La seconde cause est déjà nommée par le pilote officiel : deux
+délais fixes (4,5 s puis 4 s) là où l'écran n'était pas rendu.
+
+Ce qui a sauvé la mesure n'est pas la prudence, c'est le
+DIFFÉRENTIEL : le rouge tombait AVANT le geste d'écriture comme
+après. Un défaut causé par le geste ne peut pas précéder le geste. La
+règle à retenir : quand une sonde crie, mesurer d'abord si elle criait
+déjà avant qu'il ne se passe quoi que ce soit. Corrigée, elle rend
+vrai sur les six lignes, au centime.
+
+Et une sonde de LECTURE PURE par rôle est laissée derrière
+(`scripts/v10/oeil/n370-lohn-monat-lesen.mjs`), pour que le fait se
+reprenne sans repasser par une sonde qui écrit.
+
+**② UN DÉFAUT PEUT ÊTRE CORRIGÉ, DÉPLOYÉ, ET RESTER OUVERT AU
+REGISTRE.** Les quatre gestes du n°370 étaient joués, commités et EN
+PRODUCTION depuis le matin (migration du geste 1 à 07:00, code des
+gestes 2 et 3 au commit `8e6cb25a`, migration du geste 4 à 12:00,
+MIGRATIONS-WACHE 50/50 GRUEN). Aucun des ticks qui les avaient posés
+n'avait clos le fait : deux sont morts en chemin, un troisième
+(mesure) a correctement refusé de juger. Le registre portait donc un
+défaut OUVERT dont la correction tournait déjà sous les yeux de tout
+le monde, et le dossier instruit disait encore « PRÊT À JOUER » alors
+que tout était joué.
+
+C'est la même famille que la leçon de K-0067 (« la mise de côté n'est
+pas *pas moi* »), mais par l'autre bout : là, un fait sortait de la
+file où les juges puisent ; ici, un fait y restait alors qu'il était
+réglé. Dans les deux cas la cause est identique, et c'est le SEPTIÈME
+GESTE qui manque. Un tick qui meurt avant d'écrire laisse le dépôt
+juste et le registre faux. La parade tenue ce tick : ne jamais croire
+l'état que le dossier annonce, aller LIRE le dépôt et la production
+avant de décider ce qu'il reste à faire. Le dossier disait quatre
+gestes à jouer ; il n'en restait aucun, seulement une preuve à
+apporter.
+
+CE QUI EST PROUVÉ, ET QUI RÉPOND À LA QUESTION LAISSÉE OUVERTE PAR
+K-0099 : ce tick-là demandait si la base accepterait ce que le menu
+refuse, et nommait `app:stammdaten` comme le cas côté LECTURE. La
+réponse est mesurée, par la REST brute et non par l'écran :
+`p-rolle-verwaltung` obtient bien le blob (12 842 signes, 75
+Mitarbeiter, son écran Dokumente entier) et plus un seul taux, tandis
+que `state:lohnsaetze` lui rend zéro ligne. La moitié LECTURE de la
+question est close. La moitié ÉCRITURE reste entière, et elle attend
+toujours son propre tick.
+
+Registre : K-0103. Aucun défaut neuf. Aucune ligne d'application
+touchée par ce tick.

@@ -1,5 +1,23 @@
 # n370 — LES TAUX HORAIRES HORS DE LA SERRURE DE LA PAIE
 
+> **CLOS LE 28.08.2026, registre K-0103.** Les quatre gestes ci-dessous
+> ont ete joues, deployes et PROUVES A L ECRAN en production, quatre
+> comptes de role connectes, par les deux portes. Le temoin qui portait
+> la faille (`p-rolle-verwaltung`) lit toujours le blob et plus un seul
+> taux ; `p-rolle-lohn` lit et REGLE les taux comme avant ; la paie
+> d aout est au centime identique sur six lignes. Preuves :
+> `N370-URTEIL-A.json`, `N370-SCHREIBEN-urteil2.json`, `N370-MONAT-LOHN.json`,
+> captures `v10-n370-urteil-*.jpeg`.
+>
+> RESTE HORS DE CETTE CLOTURE, et le dossier le disait deja : `dispoPin`
+> et `chefTel` vivent dans le meme blob et restent lisibles par toute
+> session connectee. Ce ne sont pas des salaires. A instruire a part.
+>
+> **Ce qui suit est le dossier tel qu il a ete instruit, non retouche.**
+> Il parle au futur (« pret a jouer », « ce qui reste a faire ») parce
+> que c est ce qu il disait quand il a ete ecrit, et une piece
+> d instruction qu on reecrit apres coup ne prouve plus rien.
+
 ETAT : INSTRUIT, PRÊT À JOUER. Ordre de Wilfrid du 28.08, verbatim :
 « 2) fai le toi mm ». Claude a mesuré le fait, tranché la VOIE, et
 instruit ce dossier ; il n'a pas joué le chantier lui-même, et le
