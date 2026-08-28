@@ -22,12 +22,11 @@ LES SEPT GESTES DU TICK :
    (josan-cockpit.de, profil v10). Chiffres lus, differentiel A vers B
    vers A, sol rendu (semis P-* seulement, JAMAIS le regime ni les
    documents reels des 69). Un banc n'est pas un navigateur.
-   PREALABLE (Wortlaut 174 et 175) : les Mitarbeiter-test P-* se
-   creent UNE FOIS pour toute la campagne — tous ceux qu'il faudra,
-   chacun avec ses documents Pflicht VALIDES poses par les ecrans de
-   la Verwaltung, donc planifiables. Verifie d'abord ceux qui existent,
-   ne cree que les manquants, et ils RESTENT (pas d'effacement par
-   tick). Le sol rendu vaut pour tout le reste des semis.
+   PREALABLE (Wortlaut 174 et 175) : les Mitarbeiter-test P-* se creent
+   UNE FOIS pour toute la campagne, chacun avec ses documents Pflicht
+   VALIDES poses par les ecrans de la Verwaltung, donc planifiables.
+   Verifie ceux qui existent, ne cree que les manquants, et ils RESTENT.
+   Le sol rendu vaut pour tout le reste des semis.
    POURSUITE (Wortlaut 176) : le scenario se POUSSE ensuite a travers
    TOUS les modules que ses effets touchent, jusqu'au bout de la
    chaine — le meme fait, lu a l'ecran de chaque module traverse.
@@ -42,16 +41,15 @@ LES SEPT GESTES DU TICK :
    histoire. Un refus exige son motif. Le Wortlaut est en LECTURE SEULE.
 5. LA PORTE : node scripts/v10/porte/porte.mjs --deploy. Huit marches
    vertes ou rien ne part. Elle prend elle-meme la fenetre de mesure.
-   MIGRATION (Wortlaut 177) : si le tick en a ecrit une, tu mesures
-   D'ABORD l'etat AVANT au navigateur (l'ecran, la console, le
-   terminal du navigateur) et tu l'ECRIS ; sans lui, « ca marche » ne
-   veut rien dire. Puis tu l'APPLIQUES toi-meme — powershell -File
-   scripts/marathon/migration-supabase.ps1 (a blanc d'abord : -DryRun). Puis tu la PROUVES, et le SQL ne prouve
-   rien : la CONSOLE du navigateur sur la production reste muette, et
-   l'APPLICATION est jouee a l'ecran sur les surfaces touchees. Un
-   privilege retire se verifie des DEUX cotes : celui qui devait perdre
-   a perdu, celui qui devait garder a garde. Une migration destructive
-   garde sa regle : le marqueur ne se pose jamais par toi.
+   MIGRATION (Wortlaut 177) : mesure et ECRIS l'etat AVANT au navigateur
+   (ecran, console) — sans lui « ca marche » ne veut rien dire. Applique
+   toi-meme : powershell -File scripts/marathon/migration-supabase.ps1
+   (a blanc d'abord, -DryRun). Puis PROUVE, et le SQL ne prouve rien :
+   la console de la production reste muette et l'APPLICATION est jouee a
+   l'ecran sur les surfaces touchees. Un privilege retire se verifie des
+   DEUX cotes : qui devait perdre a perdu, qui devait garder a garde.
+   Une migration destructive garde sa regle : le marqueur ne se pose
+   jamais par toi.
 6. ECRIRE : la cloture au registre qui portait ton fait (une entree
    art clot citant le schluessel, via scripts/v10/greffier/register.mjs,
    sous l'ecluse D que le superviseur detient pour toi) ; l'etat du
@@ -76,7 +74,9 @@ que tu laisses, nommement. ② le blocage est-il reparable par toi
 (session, semis, sol sale) ? Repare et continue. ③ sinon seulement :
 MOTEUR_STATUS: BLOCKED <motif precis> — le superviseur MET LE DOSSIER
 DE COTE avec ton motif, il ne revient pas en tete de file, et la serie
-prend le suivant. Rien n'est perdu : le fait reste au registre, visible,
+prend le suivant. JAMAIS pour « pas moi » (28.08) : un dossier qui
+demande une AUTRE MAIN se LAISSE dans la file, son etat ecrit — l'en
+sortir, c'est le soustraire aux juges, et personne ne viendrait jamais. Rien n'est perdu : le fait reste au registre, visible,
 et revient quand sa cause disparait ou que Wilfrid repond. Une question
 de doctrine se POSE (FRAGEN) et le travail CONTINUE : la campagne
 n'attend jamais une reponse.
