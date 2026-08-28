@@ -2838,3 +2838,70 @@ self-service), n'a toujours pas été rejouée à l'écran — elle exige une
 Zuordnung vivante et un protocole (signature/photo), hors du geste
 simple qu'un clic de sélection permet. Deux portes sur trois sont
 maintenant prouvées à l'écran, séparément ; il en reste une.
+
+
+CAMPAGNE ZERO DE R07 : L'ANCIEN « JE FUNKTION » N'EXISTE PLUS NULLE
+PART, MÊME PAS DANS LA DONNÉE — ET UNE RÉSERVE HÉRITÉE PORTAIT SUR UN
+AUTRE TERRITOIRE QUE CELUI OÙ ELLE ÉTAIT RANGÉE.
+Tick R07 (MESURE, 28.08), premier passage. ADOPTION D'ABORD : un tick
+R12 complet (BAUJOURNAL + KAMPAGNE-STAND + watchers migrations)
+dormait dans l'arbre, jamais committé — committé tel quel avant de
+toucher à quoi que ce soit. Deux Chrome headless orphelins
+(`puppeteer_dev_chrome_profile-*`, mutex sur le lanceur) traînaient
+depuis un tick antérieur mort en cours de route — tués par PROCESSUS
+(la leçon du 20.08 : `OpenExisting` ne les aurait pas vus), aucun ne
+portait de session à eux appartenant.
+
+PREALABLE (sonde `scripts/v10/oeil/r07-prealable.mjs`, porte de l'app,
+master) : le catalogue `dokumentTypen` — 6 types, `funktionen: null`
+sur les six — ne porte plus AUCUNE trace du mécanisme « je Funktion »
+que l'entrée 75 abolissait ; 5 Pflicht, 1 non-Pflicht (`Prüfungsschein`,
+l'ancien « SiPo-Schein » renommé le 04.08). Première lecture des 6
+Mitarbeiter-test `P-R01-*` avait dit 0 document sur 6 — FAUX : la sonde
+lisait `app:stammdaten` au lieu de `state:verwaltung.maDokumente`
+filtré par `mitarbeiterId`. Corrigée, la lecture confirme les 5
+documents Pflicht valides (2031) et geprüft sur chacun des 6 — la
+leçon du n°387 à l'envers : ne jamais conclure d'un champ absent avant
+d'avoir vérifié qu'on lisait la bonne porte.
+
+JOUÉ À L'ÉCRAN EN PRODUCTION (rôle `verwaltung`, sonde
+`scripts/v10/oeil/r07-ecran.mjs`, captures `r07-A` à `r07-D` à la
+racine, non committées) : le registre Dokumente & Scheine rend
+`WER IST NICHT PLANBAR (69)` avec les cinq motifs par homme (stable
+depuis le 22.08, n°334), et la matrice ÜBERSICHT porte un cadenas 🔒
+SUR LES 5 COLONNES PFLICHT SEULEMENT — `Prüfungsschein` sans cadenas :
+l'entrée 75 est VUE, pas seulement lue dans le JSON. Schulungen : la
+colonne Zeitraum (von–bis), les Kosten, le statut « offen — bezahlt? »
+et le bandeau d'aide reprennent l'entrée 72 mot pour mot. Medizin.
+Unterlagen (14 pièces) : bouton 🗑 avec confirmation à taper
+(« LÖSCHEN ») sur CHAQUE pièce, Zugriffsprotokoll DSGVO rendu — entrée
+74 vue, rien cliqué (aucune écriture ce tick, ni sur les P-* ni sur les
+69 réels).
+
+UNE LIGNE-RÉSERVE MAL RANGÉE : `RETEST-QUEUE.md` l.34 (TEST 16, « cas
+document invalide ») était citée par la table de répartition du
+dossier R07 — mais son code (`qualifikationFuer`, `state:qualis`,
+`src/lib/planungsAssistent.js`) ne touche ni `dokumentTypen` ni
+`maDokumente` : c'est un registre de certificats-par-fonction
+(Sakra-Schein, Sehtest G25…) qui nourrit le SCORE de l'assistant de
+planification, pas la porte de blocage `darfEingeplantWerden`. Hors
+territoire de R07 — à re-router vers le Revier qui porte
+Planung/Einsatzsteuerung, pas à instruire ici.
+
+UNE OBSERVATION SANS SUITE CE TICK : une Schulung « FINALTEST —
+Sicherheitsunterweisung » (450,00 €, statut `offen`) porte un
+`mitarbeiterId` dont le Mitarbeiter n'existe plus (« nicht mehr
+vorhanden ») et continue de compter dans le total remonté au
+Statistiker. La ligne EST nommée à l'écran et EST löschbar (icône 🗑
+présente) — pas un blocage, donc pas un constat au sens du contrat ;
+laissée intacte, comme toute donnée qu'un tick de mesure ne touche pas
+sans en connaître la provenance.
+
+AUCUN DÉFAUT NEUF CONSTATÉ ce tick. CE QUI RESTE, NOMMÉMENT : tout le
+reste de la batterie (A1, A2 à rejouer depuis CE dossier, A3 cycle de
+vie y compris le remplacement d'un document Pflicht — l'étalon n°180 —,
+A4 déclencheurs J-60/J-30/J-7, A5 bords au-delà de n°324, A6 à A9, A11
+KostenTab Zuordnung/Verteilung à l'écran pour l'entrée 27, A12 preuve
+qu'une Schulung von–bis bloque réellement une Zuweisung, A13, A14) et
+TEST 39 A3/A4/A6 (le cycle de vie complet d'une Schulung, y compris la
+preuve écran qu'elle verrouille le planning d'un `P-R01-*`).
