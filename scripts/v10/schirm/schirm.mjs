@@ -33,7 +33,7 @@ import { readdirSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import puppeteer from "puppeteer-core";
-import { chromePfad, serveurLocal, sitzungAmSchirm, sitzungBefund, speicherSchluessel, konsoleSortieren } from "../gemeinsam.mjs";
+import { chromePfad, serveurLocal, sitzungAmSchirm, sitzungBefund, speicherSchluessel, konsoleSortieren, RAHMEN_KONSOLE_ERWARTET } from "../gemeinsam.mjs";
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
@@ -173,7 +173,12 @@ try {
     // rouges (« 401 »). Elle peut les declarer — avec leur motif et leur
     // plafond — et elles restent alors AU RAPPORT, absorbees, jamais jetees.
     // Tout ce qui n'est pas declare rougit exactement comme avant.
-    const tri = konsoleSortieren(ligne.console_erreurs, probe.konsoleErwartet);
+    // n°395 : et ce qu'aucune sonde ne provoque parce que TOUTE l'app le
+    // traverse (le refus du canal temps reel) se declare au CADRE, une
+    // fois, au lieu d'attendre que chacune des 29 sondes authentifiees le
+    // devine. La sienne PASSE EN PREMIER : une sonde garde son motif et
+    // son plafond a elle, le cadre ne les recouvre pas.
+    const tri = konsoleSortieren(ligne.console_erreurs, [probe.konsoleErwartet, ...RAHMEN_KONSOLE_ERWARTET]);
     ligne.console_erreurs = tri.erreurs;
     if (tri.absorbiert.length) ligne.console_absorbiert = tri.absorbiert;
     // n°380 : le DEPASSEMENT du plafond rougit — mais sous son propre nom,

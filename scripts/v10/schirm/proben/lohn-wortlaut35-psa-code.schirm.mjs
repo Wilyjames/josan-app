@@ -108,17 +108,26 @@ export const probe = {
   nom: "lohn-wortlaut35-psa-code",
   braucht: "sitzung",
   origine: "R01 · A15 (Wortlaut 35 — aucune fonction sans code, nulle part)",
-  // (28.08, ce tick) : la sonde rougissait sur une ligne console qui n'a
-  // rien à voir avec le Wortlaut 35 — le canal temps réel refusé et
-  // journalisé au niveau error PAR DÉCISION (n°342, CLOSED, RETEST P2 :
-  // "CHANNEL_ERROR/TIMED_OUT au niveau error"), avec son filet de 15 s
-  // déjà prouvé à l'écran. Absorbée ici comme ailleurs (lohn-panne,
-  // lohn-ohne-sitzung), jamais inventée : la ligne exacte du registre.
-  konsoleErwartet: {
-    muster: [/Kanal abgewiesen \(CHANNEL_ERROR\)/i],
-    warum: "n°342 (CLOSED) : ce canal temps réel refuse par intermittence et le journalise en error PAR DÉCISION de campagne — le filet des 15 s est déjà prouvé à l'écran (RETEST P2). Sans lien avec le Wortlaut 35 que cette sonde mesure.",
-    hoechstens: 2,
-  },
+  // ----------------------------------------------------------
+  //  n°395 (28.08) — CETTE SONDE PORTAIT, SEULE, UNE DÉCLARATION QUI
+  //  APPARTIENT À TOUTE L'APP.
+  //
+  //  Elle rougissait (K-0071) sur une ligne console étrangère au
+  //  Wortlaut 35 : le refus du canal temps réel, journalisé au niveau
+  //  error PAR DÉCISION (n°342, CLOSED, RETEST P2 — filet des 15 s
+  //  prouvé à l'écran). Une main précédente a déclaré la ligne ICI, et
+  //  la sonde est redevenue verte. Mais `app_state_rt` est souscrit une
+  //  seule fois, globalement (src/supabase.js) : le refus tombe dans la
+  //  sonde qui passait par là, et les VINGT-HUIT autres sondes
+  //  authentifiées ne le déclaraient pas. La déclaration a donc été
+  //  déplacée au cadre — `RAHMEN_KONSOLE_ERWARTET`, gemeinsam.mjs —
+  //  d'où elle couvre les vingt-neuf. Rien n'est desserré : le plafond
+  //  compte toujours, le dépassement rougit toujours (n°380), et le
+  //  compte des lignes prises reste au rapport.
+  //
+  //  Aucune déclaration propre ne subsiste ici : cette sonde ne
+  //  provoque, elle-même, aucune ligne rouge.
+  // ----------------------------------------------------------
   joue: async (page, o) => {
     await page.goto(o.base, { waitUntil: "networkidle2" });
     await o.attendre(3000);

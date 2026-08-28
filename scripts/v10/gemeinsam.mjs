@@ -412,27 +412,84 @@ export async function speicherSchluessel(page) {
 //  Le plafond n'est donc pas desserré d'un pouce : il compte toujours,
 //  il rougit toujours. Il dit seulement DE QUOI il parle.
 //
+//
+//  n°395 (28.08) — UN FAIT DE TOUTE L'APP NE SE DÉCLARE PAS CHEZ UN
+//  LOCATAIRE. La déclaration était le bien PROPRE d'une sonde, et cela
+//  convient tant que la ligne vient de son geste à elle (le 401 que
+//  `lohn-ohne-sitzung` provoque en frappant la table de l'argent sans
+//  session). Le refus du canal temps réel n'est pas de cette espèce :
+//  `app_state_rt` est souscrit UNE FOIS, globalement, par
+//  `src/supabase.js`, donc par tout écran authentifié de tout module.
+//  Il tombe dans la sonde qui passait par là — une sur trente-quatre
+//  l'avait déclaré, les vingt-huit autres sondes `braucht: "sitzung"`
+//  l'attendaient sans le savoir (K-0071). D'où `RAHMEN_KONSOLE_ERWARTET`
+//  ci-dessous, et une fonction qui accepte PLUSIEURS déclarations.
+//  Elles ne se fondent pas en une : chaque ligne absorbée garde LE motif
+//  de la déclaration qui l'a prise, et chaque plafond reste le sien —
+//  sans quoi le plafond large du cadre relèverait en douce celui,
+//  étroit, d'une sonde qui mesure un refus.
+//
 //  @param {string[]} zeilen   les erreurs de console relevées, en ordre
-//  @param {{muster?:Array<string|RegExp>, warum?:string, hoechstens?:number}|null} erwartung
+//  @param {Erwartung|Erwartung[]|null} erwartung  une déclaration, ou plusieurs,
+//         essayées DANS L'ORDRE : la première qui vise la ligne la prend, avec
+//         son propre plafond. Passer celle de la sonde avant celle du cadre.
+//  @typedef {{muster?:Array<string|RegExp>, warum?:string, hoechstens?:number}} Erwartung
 //  @returns {{erreurs:string[], absorbiert:Array<{zeile:string, warum:string}>, ueberzaehlig:Array<{zeile:string, plafond:number, warum:string}>}}
 // ============================================================
 export function konsoleSortieren(zeilen, erwartung) {
   const lignes = Array.isArray(zeilen) ? zeilen : [];
-  const motifs = (erwartung && Array.isArray(erwartung.muster) ? erwartung.muster : [])
-    .filter((m) => m instanceof RegExp || (typeof m === "string" && m.length > 0));
-  const warum = erwartung && typeof erwartung.warum === "string" ? erwartung.warum.trim() : "";
-  const plafond = erwartung && typeof erwartung.hoechstens === "number" ? erwartung.hoechstens : 0;
+  const brut = Array.isArray(erwartung) ? erwartung : [erwartung];
   // Une déclaration incomplète n'est pas une déclaration : elle absorbe zéro.
-  if (!motifs.length || !warum || !(plafond > 0)) return { erreurs: lignes.slice(), absorbiert: [], ueberzaehlig: [] };
+  // On l'écarte ici plutôt que de sortir, pour qu'une déclaration muette dans
+  // la liste n'emporte pas les autres avec elle.
+  const regeln = [];
+  for (const e of brut) {
+    const motifs = (e && Array.isArray(e.muster) ? e.muster : [])
+      .filter((m) => m instanceof RegExp || (typeof m === "string" && m.length > 0));
+    const warum = e && typeof e.warum === "string" ? e.warum.trim() : "";
+    const plafond = e && typeof e.hoechstens === "number" ? e.hoechstens : 0;
+    if (!motifs.length || !warum || !(plafond > 0)) continue;
+    regeln.push({ motifs, warum, plafond, genommen: 0 });
+  }
+  if (!regeln.length) return { erreurs: lignes.slice(), absorbiert: [], ueberzaehlig: [] };
 
   const erreurs = [];
   const absorbiert = [];
   const ueberzaehlig = [];
   for (const zeile of lignes) {
-    const vise = motifs.some((m) => (m instanceof RegExp ? m.test(zeile) : String(zeile).includes(m)));
-    if (!vise) { erreurs.push(zeile); continue; }          // jamais déclarée : la production parle
-    if (absorbiert.length < plafond) absorbiert.push({ zeile, warum });
-    else ueberzaehlig.push({ zeile, plafond, warum });      // déclarée mais en trop : l'instrument parle
+    const regel = regeln.find((r) => r.motifs.some((m) => (m instanceof RegExp ? m.test(zeile) : String(zeile).includes(m))));
+    if (!regel) { erreurs.push(zeile); continue; }         // jamais déclarée : la production parle
+    // Le plafond appartient à la déclaration qui vise la ligne, et à elle
+    // seule : une autre, plus large, ne vient pas la rattraper.
+    if (regel.genommen < regel.plafond) { regel.genommen += 1; absorbiert.push({ zeile, warum: regel.warum }); }
+    else ueberzaehlig.push({ zeile, plafond: regel.plafond, warum: regel.warum }); // l'instrument parle
   }
   return { erreurs, absorbiert, ueberzaehlig };
 }
+
+// ============================================================
+//  n°395 · CE QUE TOUTE SONDE TRAVERSE, ET QUE PERSONNE NE PROVOQUE.
+//
+//  Une déclaration n'a sa place ici QUE si elle réunit les trois
+//  conditions suivantes, faute de quoi elle appartient à la sonde :
+//    · la ligne naît d'un organe COMMUN à tous les écrans, pas du geste
+//      d'une sonde (ici : l'unique abonnement `app_state_rt` de
+//      `src/supabase.js`) ;
+//    · le fait qu'elle rapporte a DÉJÀ été jugé, à l'écran, ailleurs
+//      qu'ici (ici : n°342, CLOSED, RETEST P2 du 26.08 — le filet des
+//      15 s a été mesuré en production, rien ne se perd) ;
+//    · son plafond reste ÉTROIT, pour qu'un organe qui casse pour de
+//      bon franchisse le plafond et rougisse (n°380) au lieu de
+//      disparaître. Le compte des lignes prises reste au rapport
+//      (`console_absorbiert`) : le fait est absorbé, jamais effacé.
+//
+//  Ce n'est pas une liste où l'on range ce qui gêne. Y ajouter une ligne
+//  se paie du même prix qu'un correctif : un fait mesuré à l'écran.
+// ============================================================
+export const RAHMEN_KONSOLE_ERWARTET = [
+  {
+    muster: [/\[realtime\].*Kanal abgewiesen \((CHANNEL_ERROR|TIMED_OUT)\)/i],
+    warum: "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit.",
+    hoechstens: 3,
+  },
+];

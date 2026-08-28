@@ -1,87 +1,29 @@
 {
-  "joue_le": "2026-08-28T14:56:31.978Z",
+  "joue_le": "2026-08-28T15:27:44.713Z",
   "base": "https://josan-cockpit.de",
   "mode": "PRODUKTION",
   "sondes": [
     {
-      "nom": "lohn-wortlaut35-psa-code",
-      "origine": "R01 · A15 (Wortlaut 35 — aucune fonction sans code, nulle part)",
-      "verdict": "VERT",
-      "assertions": [
-        {
-          "ok": true,
-          "phrase": "le profil V10 arrive connecté (aucun formulaire de connexion)"
-        },
-        {
-          "ok": true,
-          "phrase": "la section « PSA & SICHERHEIT JE FUNKTION » (Stammdaten) se rend"
-        },
-        {
-          "ok": true,
-          "phrase": "LE PANNEAU PSA PORTE EXACTEMENT 13 LIGNES — une par code du catalogue, aucune de plus (lu: 13)"
-        },
-        {
-          "ok": true,
-          "phrase": "LES FICHES PSA SONT RE-CLÉES PAR CODE, DANS L'ORDRE DU CATALOGUE — aucune ancienne graphie ne peut y apparaître, le panneau est engendré depuis FUNKTIONEN (lu: [\"100 SI\",\"150 SA ⭐\",\"175 SA W ⭐\",\"200 ARB\",\"225 ARB W\",\"250 BE\",\"275 MO LF\",\"300 SAS\",\"325 BÜP\",\"350 HBÜP\",\"375 HIB\",\"400 ATWS B\",\"425 WS HFE\"], attendu: [\"100 SI\",\"150 SA ⭐\",\"175 SA W ⭐\",\"200 ARB\",\"225 ARB W\",\"250 BE\",\"275 MO LF\",\"300 SAS\",\"325 BÜP\",\"350 HBÜP\",\"375 HIB\",\"400 ATWS B\",\"425 WS HFE\"])"
-        },
-        {
-          "ok": true,
-          "phrase": "AUCUNE ANCIENNE GRAPHIE nommée par le Wortlaut 35 n'apparaît dans le panneau PSA (cherché: [\"100 SiPO\",\"ATWS-BED\",\"SA-UV\",\"Helfer FA\",\"375 HIBa\"], trouvé: [])"
-        }
-      ],
-      "mesures": {
-        "psa_lignes_lues": [
-          "100 SI",
-          "150 SA ⭐",
-          "175 SA W ⭐",
-          "200 ARB",
-          "225 ARB W",
-          "250 BE",
-          "275 MO LF",
-          "300 SAS",
-          "325 BÜP",
-          "350 HBÜP",
-          "375 HIB",
-          "400 ATWS B",
-          "425 WS HFE"
-        ],
-        "graphies_interdites_cherchees": [
-          "100 SiPO",
-          "ATWS-BED",
-          "SA-UV",
-          "Helfer FA",
-          "375 HIBa"
-        ]
-      },
-      "console_erreurs": []
+      "nom": "lohn-a1-freigabe-gesperrt",
+      "origine": "R01 · A1 (Les droits du lieu) — la Lohn-Freigabe verrouillée par les documents (bandeau ET refus d'écriture), jamais mesurée",
+      "verdict": "UEBERSPRUNGEN",
+      "assertions": [],
+      "mesures": {},
+      "console_erreurs": [],
+      "motif": "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire"
     }
   ],
   "verdict": "VERT",
-  "sitzung": "VIVANTE",
-  "profil": "C:\\Users\\wilfr/JosanV10/profil",
+  "sitzung": "ABSENTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-R01",
   "sitzung_schirm": {
-    "gesetzt": true,
-    "lebt": true,
-    "grund": "l'ecran « Profil wählen » est rendu : la session vit, le profil reste a choisir",
-    "zustand": "profilwahl",
-    "sekunden": 6.2,
-    "gesehen": {
-      "seitenleiste": false,
-      "profilwahl": true,
-      "anmeldeformular": false,
-      "neuesPasswort": false,
-      "keinZugang": false,
-      "keinNetz": false,
-      "titel": "Profil wählen · Wähle dein Profil, um fortzufahren. · 👑"
-    },
-    "profilwahlDurchschritten": false
+    "lebt": false,
+    "zustand": "unlesbar",
+    "grund": "profil illisible : TimeoutError: Navigation timeout of 30000 ms exceeded",
+    "sekunden": 0
   },
   "sitzung_befund": {
-    "lebt": true,
-    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
-    "echeance": "2026-08-28T15:54:28.000Z",
-    "perime": false,
-    "relevable": true,
-    "motif": "jeton encore valide"
+    "lebt": false,
+    "motif": "jeton non relu (la page n'a pas repondu)"
   }
 }
