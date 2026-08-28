@@ -4600,3 +4600,56 @@ une cause qui se resout d'elle-meme quand la charge retombe — pas un
 blocage qui reclame une autre main. R01 REND LA MAIN INCHANGE : n404
 (jugement), le bord d'A12, la cloture retroactive et le transversal du
 lieu restent a jouer avant SEC.
+
+## 29.08 (R12, cloture de K-0074) : DEUX INSTRUMENTS QUI MENTAIENT, ET LA LECON EST LA MEME
+
+Ce tick devait clore TEST 73. Il a passe l'essentiel de son temps a
+reparer non pas le produit, mais ses DEUX INSTRUMENTS DE MESURE. Les
+deux mentaient de la meme facon : ils lisaient un endroit ou la reponse
+n'etait plus, et rendaient une reponse quand meme.
+
+LE PREMIER. `produktion-build-probe.mjs` cherchait `role:"button"` dans
+les 360 octets precedant l'ancre « Postfach oeffnen », pour dire si le
+correctif n406 etait servi. Apres deploiement, il rendait encore « build
+d'AVANT » sur un build qui portait le correctif. La cause est mecanique
+et elle se generalise : `LeseKnopf` est un COMPOSANT ; la minification le
+reduit a un identifiant (`hk`) et emporte son `role="button"` dans SA
+propre definition, ailleurs dans le module, jamais dans la fenetre
+regardee. UN TEMOIN DE BUILD DOIT LIRE AU SITE D'APPEL, jamais une
+propriete qui peut demenager. Cout evite de justesse : un deploiement
+refait pour rien, ou pire, une mesure d'ecran lue comme une regression
+sur un produit repare (exactement le piege que K-0179 avait pourtant
+nomme, et dans lequel son propre temoin tombait).
+
+LE SECOND, et c'est le plus dangereux parce qu'il est UNIVERSEL. La
+sonde d'ecran lisait `element.disabled` pour dire si un controle etait
+neutralise sous la lecture seule. Or `.disabled` ne reflete QUE
+l'attribut propre du controle : il rend `false` alors meme qu'un
+`<fieldset disabled>` ANCETRE rend l'element totalement inerte. La
+premiere passe de ce tick a donc rendu « rien ne s'ecrit dans la boite
+= false » sur trois controles en realite tous inertes. A un cheveu pres,
+un DEFAUT INVENTE partait au registre, avec son numero, sa preuve JSON
+et ses captures. C'est `:disabled`, la pseudo-classe, qui porte l'etat
+HERITE, donc le fait. La sonde lit desormais les deux cote a cote, et
+double la lecture par un VRAI clic : la corbeille d'un document,
+cliquee en `kraftstoff`, ne pose aucune question et ne retire rien ; le
+meme clic en `fuhrpark` fait apparaitre la question (refusee par Echap).
+Le differentiel prouve que le geste exerce vraiment le chemin, au lieu
+de supposer qu'un attribut le decrit.
+
+LA LECON COMMUNE, celle qui se paie ici pour la troisieme fois sous une
+forme nouvelle (apres « un banc n'est pas un navigateur » et « un port
+ouvert ne prouve pas un navigateur vivant ») : UN INSTRUMENT QUI REND
+UNE VALEUR N'EST PAS UN INSTRUMENT QUI MESURE. Avant de croire un champ
+rouge, il faut lui demander ce qu'il lit VRAIMENT, et le confronter au
+role temoin. Ici les deux moities du differentiel etaient disponibles a
+chaque instant, et c'est le differentiel, pas la valeur seule, qui a
+rendu les deux mensonges visibles.
+
+UNE TROISIEME CHOSE, mineure mais utile a la serie : la Porte ROUGE du
+28.08 a 22:27 (P2 vitest, 2 132 s, exit 1) n'accusait pas le depot. Sur
+une machine reposee, la meme Porte est VERTE en huit marches (eslint
+958 s puis 129 s, vitest 2 132 s puis 101 s) et le fichier incrimine
+passe seul en 1,91 s. UNE PORTE ROUGE MESUREE SOUS SATURATION SE REJOUE
+AVANT D'ETRE CRUE, au meme titre qu'un navigateur qui refuse de
+demarrer.

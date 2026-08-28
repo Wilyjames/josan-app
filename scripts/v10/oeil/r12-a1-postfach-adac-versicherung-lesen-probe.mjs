@@ -193,11 +193,53 @@ for (const cible of CIBLES) {
     detail.postfach.apres_clic = await page.evaluate(() => {
       const boite = document.querySelector(".modal-bg");
       const t = boite ? (boite.innerText || "") : "";
+      // Le correctif n°406 OUVRE une boite qui, pour le role kraftstoff,
+      // ne s'ouvrait jamais. Ce qu'il ouvre n'avait donc encore JAMAIS ete
+      // regarde : la boite porte, elle aussi, des gestes d'ECRITURE
+      // (televerser, supprimer). Rendre la lecture sans re-verifier ce
+      // qu'on rend accessible avec elle, ce serait reparer une moitie du
+      // Wortlaut 23 en cassant l'autre. On lit donc, DEDANS, l'etat reel
+      // des commandes d'ecriture — `disabled` porte ici une vraie
+      // reponse, car ce sont de VRAIS <button> sous le fieldset ancetre.
+      const bt = (n) => boite ? [...boite.querySelectorAll("button")].find((b) => (b.innerText || "").includes(n)) : null;
+      const upl = bt("Dokument hochladen"), sup = bt("🗑");
+      // LIRE L'ETAT REEL, PAS L'ATTRIBUT. La propriete `.disabled` d'un
+      // <button> ne reflete que SON PROPRE attribut : elle rend `false`
+      // meme quand un <fieldset disabled> ANCETRE rend le bouton
+      // totalement inerte. C'est `:disabled` — la pseudo-classe CSS —
+      // qui porte l'etat herite, et donc le FAIT. Les deux sont rendus
+      // ici cote a cote pour que le rapport ne puisse plus tromper.
+      const etat = (e) => e ? { attribut: !!e.disabled, reellement_inerte: e.matches(":disabled") } : null;
       return {
         boite_ouverte: !!boite,
         documents_lisibles: boite ? [...boite.querySelectorAll(".kf-item .kf-item-t")].map((e) => (e.innerText || "").trim()) : [],
         bouton_oeffnen_visible: /Öffnen/.test(t),
+        dedans_hochladen: etat(upl),
+        dedans_loeschen: etat(sup),
+        dedans_select_art: etat(boite ? boite.querySelector("select.inp") : null),
       };
+    });
+    // LE GESTE QUI TRANCHE, jamais l'attribut seul : cliquer VRAIMENT la
+    // corbeille d'un document, dans la boite que le correctif n°406 vient
+    // d'ouvrir. Si le garde tient, rien ne se passe ; s'il ne tient pas,
+    // la question « Dokument wirklich entfernen ? » s'affiche — et on la
+    // REFUSE par Echap. Aucune suppression n'est jamais confirmee : le
+    // document reste, le sol n'est pas touche.
+    detail.postfach.corbeille_cliquee = await page.evaluate(() => {
+      const boite = document.querySelector(".modal-bg");
+      const b = boite && [...boite.querySelectorAll("button")].find((x) => (x.innerText || "").includes("🗑"));
+      if (!b) return { bouton_absent: true };
+      b.click();
+      return { bouton_absent: false };
+    });
+    await new Promise((s) => setTimeout(s, 1800));
+    detail.postfach.corbeille_cliquee.frage_apparue = await page.evaluate(() =>
+      /wirklich/i.test(document.body.innerText || ""));
+    await page.keyboard.press("Escape");
+    await new Promise((s) => setTimeout(s, 800));
+    detail.postfach.corbeille_cliquee.documents_apres = await page.evaluate(() => {
+      const boite = document.querySelector(".modal-bg");
+      return boite ? [...boite.querySelectorAll(".kf-item .kf-item-t")].map((e) => (e.innerText || "").trim()) : [];
     });
     bilder.push("r12-lesen-" + cible.drole + "-A-postfach.jpeg");
     await page.screenshot({ path: join(repo, bilder[bilder.length - 1]), type: "jpeg", quality: 70 });
@@ -218,8 +260,11 @@ for (const cible of CIBLES) {
         vehicule_visible: !!carte,
         numero_adac_lisible: /P-R12-ADAC-001/.test(txt),
         validite_lisible: /2027/.test(txt),
-        bouton_bearbeiten_disabled: bearb ? bearb.disabled : null,
-        bouton_ausweis_hochladen_disabled: upl ? upl.disabled : null,
+        // `.disabled` ne dit que l'attribut propre ; `:disabled` porte
+        // l'etat HERITE du <fieldset disabled> ancetre — le seul qui
+        // dise si le controle est reellement inerte.
+        bouton_bearbeiten: bearb ? { attribut: !!bearb.disabled, reellement_inerte: bearb.matches(":disabled") } : null,
+        bouton_ausweis_hochladen: upl ? { attribut: !!upl.disabled, reellement_inerte: upl.matches(":disabled") } : null,
       };
     }, FLOTTE);
     bilder.push("r12-lesen-" + cible.drole + "-B-adac.jpeg");
@@ -242,7 +287,7 @@ for (const cible of CIBLES) {
         // jamais un ecart de droit. On lit la forme reellement rendue.
         periode_lisible: ligne ? /\d{2}\.\d{2}\.\d{2}.*→.*\d{2}\.\d{2}\.\d{2}/.test(ligne.innerText || "") : false,
         ligne_texte_rendu: ligne ? ligne.innerText.replace(/\s+/g, " ").trim().slice(0, 160) : null,
-        bouton_ajouter_disabled: ajout ? ajout.disabled : null,
+        bouton_ajouter: ajout ? { attribut: !!ajout.disabled, reellement_inerte: ajout.matches(":disabled") } : null,
       };
     }, FLOTTE);
     bilder.push("r12-lesen-" + cible.drole + "-C-versicherung.jpeg");
@@ -272,6 +317,32 @@ rapport.urteil = {
       adac: !!(k.adac.numero_adac_lisible && k.adac.validite_lisible),
       versicherung: !!(k.versicherung.numero_contrat_lisible && k.versicherung.periode_lisible),
       postfach_documents: !!(k.postfach.apres_clic && k.postfach.apres_clic.documents_lisibles.length > 0),
+    }
+    : null,
+  // La contrepartie du correctif n°406 : la boite qu'il vient d'ouvrir
+  // ne doit RIEN laisser ecrire au role en lecture seule.
+  dedans_la_boite_rien_ne_secrit: k.postfach && k.postfach.apres_clic && k.postfach.apres_clic.boite_ouverte
+    ? {
+      hochladen_inerte: !!(k.postfach.apres_clic.dedans_hochladen || {}).reellement_inerte,
+      loeschen_inerte: !!(k.postfach.apres_clic.dedans_loeschen || {}).reellement_inerte,
+      select_art_inerte: !!(k.postfach.apres_clic.dedans_select_art || {}).reellement_inerte,
+      // Le fait, pas l'attribut : la corbeille cliquee n'a pose aucune
+      // question, donc n'a rien enclenche, et les documents sont tous la.
+      corbeille_sans_effet: !!(k.postfach.corbeille_cliquee
+        && k.postfach.corbeille_cliquee.frage_apparue === false
+        && (k.postfach.corbeille_cliquee.documents_apres || []).length
+           === (k.postfach.apres_clic.documents_lisibles || []).length),
+    }
+    : null,
+  // Le TEMOIN de non-regression du K-0074 : ce que le role qui ECRIT
+  // lit encore des trois portes mesurees le matin du 28.08.
+  k0074_non_regression: f.postfach && f.adac && f.versicherung
+    ? {
+      chip_adac: !!(f.adac.numero_adac_lisible && f.adac.validite_lisible),
+      ligne_versicherung: !!(f.versicherung.numero_contrat_lisible && f.versicherung.periode_lisible),
+      // Les DEUX chemins d'entree de K-0074 ont depose un document chacun :
+      // deux documents encore listes = les deux portes tiennent toujours.
+      postfach_deux_documents: !!(f.postfach.apres_clic && f.postfach.apres_clic.documents_lisibles.length >= 2),
     }
     : null,
 };

@@ -41,9 +41,24 @@ const ZEUGEN = [
     nom: "n406-postfach-lesbar",
     ancre: "Postfach öffnen",
     fenetre: 360,
-    marque: /role:\s*"button"/,
-    avant: "le bouton est un <button> — build d'AVANT le correctif n°406",
-    apres: "la porte de lecture est un role=button — build D'APRES le correctif n°406",
+    // 28.08, deuxieme lecture : le premier temoin cherchait `role:"button"`
+    // AUTOUR de l'ancre, et rendait donc « build d'avant » sur un build
+    // qui portait bel et bien le correctif. La raison est mecanique :
+    // `LeseKnopf` est un COMPOSANT, la minification le reduit a un
+    // identifiant (`hk`) et emporte son `role:"button"` dans SA propre
+    // definition, ailleurs dans le module — jamais a moins de 360 octets
+    // de l'ancre. Un temoin qui ment est pire que pas de temoin : il
+    // aurait fait rejouer un deploiement deja fait, ou pire, fait lire
+    // « toujours casse » sur un ecran repare.
+    //
+    // Ce qui distingue VRAIMENT les deux builds se lit AU SITE D'APPEL,
+    // et rien qu'a lui : avant, le type de l'element etait la chaine
+    // litterale `button` ; apres, c'est un identifiant de composant.
+    //   avant : jsxs)(`button`,{className:`btn-prim fp-einst-btn …
+    //   apres : jsxs)(hk,{className:`btn-prim fp-einst-btn …
+    marque: /jsxs?\)\(\s*[A-Za-z_$][\w$]*\s*,\s*\{className:\s*`btn-prim fp-einst-btn/,
+    avant: "le bouton est un <button> litteral — build d'AVANT le correctif n°406",
+    apres: "la porte de lecture est un composant (LeseKnopf, role=button) — build D'APRES le correctif n°406",
   },
 ];
 

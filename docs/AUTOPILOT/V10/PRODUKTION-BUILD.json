@@ -1,19 +1,19 @@
 {
- "am": "2026-08-28T22:02:56.053Z",
+ "am": "2026-08-28T23:37:23.194Z",
  "base": "https://josan-cockpit.de/",
  "dateien": [
   {
-   "url": "https://josan-cockpit.de/assets/index-cMMAAAa4.js",
-   "groesse": 2025339
+   "url": "https://josan-cockpit.de/assets/index-DWYJ7Vm9.js",
+   "groesse": 2025667
   }
  ],
  "zeugen": {
   "n406-postfach-lesbar": {
-   "datei": "https://josan-cockpit.de/assets/index-cMMAAAa4.js",
+   "datei": "https://josan-cockpit.de/assets/index-DWYJ7Vm9.js",
    "gefunden": true,
-   "marke_da": false,
-   "lesart": "le bouton est un <button> — build d'AVANT le correctif n°406",
-   "kontext": "an`,{className:`kf-chip `+(n?`blau`:`grau`),children:[n,` `,v(`Dokument(e)`)]}),(0,Y.jsxs)(`button`,{className:`btn-prim fp-einst-btn no-print`,onClick:()=>r(t),children:[`📮 `,v(`Postfach öffnen`)]})]})},t.id)})})]})]}),n&&(0,Y.jsx)(pk,{f:n,fp:e,wer:`Fuhrpark"
+   "marke_da": true,
+   "lesart": "la porte de lecture est un composant (LeseKnopf, role=button) — build D'APRES le correctif n°406",
+   "kontext": "s)(`span`,{className:`kf-chip `+(n?`blau`:`grau`),children:[n,` `,v(`Dokument(e)`)]}),(0,Y.jsxs)(hk,{className:`btn-prim fp-einst-btn no-print`,onClick:()=>r(t),children:[`📮 `,v(`Postfach öffnen`)]})]})},t.id)})})]})]}),n&&(0,Y.jsx)(gk,{f:n,fp:e,wer:`Fuhrpark"
   }
  }
 }
