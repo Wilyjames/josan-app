@@ -104,3 +104,9 @@ Sql "select coalesce(p.rolle::text,'(nul)') as rolle, coalesce(p.drole,'(nul)') 
 
 Write-Output "=== LES VALEURS QUE rolle ACCEPTE (enum) ==="
 Sql "select e.enumlabel from pg_type t join pg_enum e on e.enumtypid=t.oid where t.typname=(select udt_name from information_schema.columns where table_schema='public' and table_name='profiles' and column_name='rolle') order by e.enumsortorder" | ConvertTo-Json -Depth 5 -Compress
+
+Write-Output "=== QUELS DECLENCHEURS VEILLENT SUR profiles ? ==="
+Sql "select t.tgname, p.proname, pg_get_triggerdef(t.oid) as def from pg_trigger t join pg_proc p on p.oid=t.tgfoid join pg_class c on c.oid=t.tgrelid where c.relname='profiles' and not t.tgisinternal" | ConvertTo-Json -Depth 5 -Compress
+
+Write-Output "=== LES COLONNES DE profiles ==="
+Sql "select column_name, data_type, udt_name, is_nullable from information_schema.columns where table_schema='public' and table_name='profiles' order by ordinal_position" | ConvertTo-Json -Depth 5 -Compress
