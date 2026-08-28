@@ -110,3 +110,9 @@ Sql "select t.tgname, p.proname, pg_get_triggerdef(t.oid) as def from pg_trigger
 
 Write-Output "=== LES COLONNES DE profiles ==="
 Sql "select column_name, data_type, udt_name, is_nullable from information_schema.columns where table_schema='public' and table_name='profiles' order by ordinal_position" | ConvertTo-Json -Depth 5 -Compress
+
+Write-Output "=== LES CLES QUE LA SERRURE COUVRE (les 9 attendues) ==="
+Sql "select key from public.app_state where public.app_state_ist_lohn(key) order by key" | ConvertTo-Json -Depth 5 -Compress
+
+Write-Output "=== n389 A-T-IL POSE LES ROLES ? ==="
+Sql "select coalesce(p.rolle::text,'(nul)') as rolle, coalesce(p.drole,'(nul)') as drole, count(*) as personnes, (u.email like 'p-rolle-%') as test from auth.users u left join public.profiles p on p.id=u.id group by 1,2,4 order by 4,1" | ConvertTo-Json -Depth 5 -Compress

@@ -1,9 +1,9 @@
 {
- "am": "2026-08-28T07:17:38.519Z",
+ "am": "2026-08-28T07:37:37.612Z",
  "rollen": {
   "lohn": {
    "claims": {
-    "user_role": null,
+    "user_role": "lohn",
     "user_roles": null,
     "role": "authenticated"
    },
@@ -44,36 +44,36 @@
     },
     "authorize_lohn_select": {
      "status": 200,
-     "wert": "false"
+     "wert": "true"
     }
    }
   },
   "einsatzleiter": {
    "claims": {
-    "user_role": null,
+    "user_role": "einsatzleiter",
     "user_roles": null,
     "role": "authenticated"
    },
    "lesen": {
     "state:lohn": {
      "status": 200,
-     "zeilen": 1
+     "zeilen": 0
     },
     "state:lohnabschluss": {
      "status": 200,
-     "zeilen": 1
+     "zeilen": 0
     },
     "state:nachweis": {
      "status": 200,
-     "zeilen": 1
+     "zeilen": 0
     },
     "state:buero": {
      "status": 200,
-     "zeilen": 1
+     "zeilen": 0
     },
     "state:lohnsaetze": {
      "status": 200,
-     "zeilen": 1
+     "zeilen": 0
     },
     "state:material": {
      "status": 200,
@@ -97,30 +97,30 @@
   },
   "verwaltung": {
    "claims": {
-    "user_role": null,
+    "user_role": "verwaltung",
     "user_roles": null,
     "role": "authenticated"
    },
    "lesen": {
     "state:lohn": {
      "status": 200,
-     "zeilen": 1
+     "zeilen": 0
     },
     "state:lohnabschluss": {
      "status": 200,
-     "zeilen": 1
+     "zeilen": 0
     },
     "state:nachweis": {
      "status": 200,
-     "zeilen": 1
+     "zeilen": 0
     },
     "state:buero": {
      "status": 200,
-     "zeilen": 1
+     "zeilen": 0
     },
     "state:lohnsaetze": {
      "status": 200,
-     "zeilen": 1
+     "zeilen": 0
     },
     "state:material": {
      "status": 200,

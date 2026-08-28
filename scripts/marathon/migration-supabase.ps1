@@ -303,9 +303,46 @@ foreach ($f in $enAttente) {
             #  Plutot que raffiner la regex, on demande a Postgres lui-meme :
             #  to_regclass rend NULL pour tout ce qui n'est pas une relation,
             #  et la garde ne sonde que ce qui se lit vraiment.
+            #  UNE BAISSE ANNONCEE N'EST PLUS UN REFUS, C'EST UNE PROMESSE
+            #  VERIFIEE (28.08, defaut n388). La garde refusait TOUTE baisse du
+            #  nombre de lignes vues par `authenticated` - ce qui est juste tant
+            #  qu'une baisse est un accident, et faux le jour ou une migration
+            #  a pour OBJET de fermer une serrure : n388 retire une policy
+            #  fantome et fait donc disparaitre, expres, les 9 cles de paie de
+            #  la vue d'un role qui n'y a pas droit. Refuser cela, c'est
+            #  interdire toute serrure.
+            #  Une migration peut donc ANNONCER sa baisse, en clair, dans son
+            #  propre fichier :
+            #        -- GARDE-DROITS-ERWARTET: app_state -9
+            #  La garde devient alors PLUS stricte, pas moins : elle n'accepte
+            #  plus « au moins autant », elle exige le compte EXACT. Une cle de
+            #  trop qui disparait, ou une de moins, et tout le fichier est
+            #  annule comme avant. On ne desarme pas la garde, on lui dit quoi
+            #  attendre - et elle verifie.
+            $annonces = @{}
+            foreach ($m in [regex]::Matches($sql, '(?im)^\s*--\s*GARDE-DROITS-ERWARTET\s*:\s*([a-z_][a-z0-9_]*)\s*([+-]\d+)\s*$')) {
+                $annonces[$m.Groups[1].Value.ToLower()] = [int]$m.Groups[2].Value
+            }
+            if ($annonces.Count -gt 0) {
+                Note "    baisse ANNONCEE et donc exigee au compte exact : $(($annonces.GetEnumerator() | ForEach-Object { "$($_.Key) $($_.Value)" }) -join ', ')"
+            }
             $lignes = foreach ($t in $touchees) {
                 $tq = $t -replace '"', '""'
-                @"
+                if ($annonces.ContainsKey($t)) {
+                    $d = $annonces[$t]
+                    @"
+  if to_regclass('public."$tq"') is not null then
+    select count(*) into n_prop from public."$tq";
+    set local role authenticated;
+    select count(*) into n_app from public."$tq";
+    reset role;
+    if n_app <> n_prop + ($d) then
+      raise exception 'GARDE DROITS : $t annoncait un ecart de $d, authenticated voit % lignes sur % (ecart reel %)', n_app, n_prop, n_app - n_prop;
+    end if;
+  end if;
+"@
+                } else {
+                    @"
   if to_regclass('public."$tq"') is not null then
     select count(*) into n_prop from public."$tq";
     set local role authenticated;
@@ -316,6 +353,7 @@ foreach ($f in $enAttente) {
     end if;
   end if;
 "@
+                }
             }
             $garde = @"
 
