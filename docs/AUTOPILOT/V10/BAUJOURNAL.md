@@ -4014,3 +4014,162 @@ bewegungen/bestand reels, `T12-C` reste intact comme temoin QR pour
 TEST62/163), mais la lecon reste : une sonde qui clique dans une liste
 partagee doit filtrer par le nom de SA cible, jamais prendre « le
 premier trouve ». Konstat K-0131 porte le detail complet.
+
+
+## 28.08.2026 (nuit) : R01, A7 SOUS-BORD 401 — QUATRE TICKS ONT ACCUSE LA
+## MACHINE, LE CINQUIEME A OUVERT LE PROFIL
+
+Quatre ticks de suite (K-0121, K-0123 à K-0126, puis une quatrième
+vérification non enregistrée au KONSTATE, commit `b6d3a1bc`) avaient
+conclu « bloqué par la RAM / les chrome.exe concurrents » sans jamais
+lancer réellement le navigateur jetable — le lancement échouait
+(`already running`), la RAM libre était basse, la conclusion semblait
+aller de soi. Ce tick a rejoué `r01-a7-echt-401-probe.mjs` sans rien
+changer : cette fois le navigateur a LANCÉ, et la sonde a buté ailleurs
+— `session_vivante_avant :: false`. La RAM basse était un fait réel,
+mais accessoire ; la vraie cause dormait derrière, jamais vérifiée
+directement parce que le lancement n'avait jamais réussi jusqu'ici pour
+la révéler.
+
+LA LEÇON : une hypothèse qui explique un échec ne se confirme pas en la
+répétant — elle se confirme en LISANT LA CHOSE MÊME qu'elle accuse.
+Quatre ticks ont mesuré la RAM (un fait facile à mesurer, toujours
+disponible) sans jamais lire le contenu du profil (la chose réellement
+en cause, qui demandait d'ouvrir un navigateur — précisément ce qui
+échouait). Nouvel outil, lecture seule, committé pour que ça ne se
+reproduise pas ailleurs : `scripts/v10/oeil/sitzung-diagnose.mjs` — il
+ouvre le profil MAÎTRE puis, s'il diffère, le COULOIR courant, lit le
+localStorage (`speicherSchluessel` + `sitzungBefund`, déjà dans
+`gemeinsam.mjs`), et rend un verdict net : session morte au maître (rien
+à faire avant reconnexion), couloir seul mort (re-dériver), ou les deux
+vivants (c'est bien la machine). Un geste, une minute, avant de rejouer
+toute sonde authentifiée qui a échoué.
+
+CE QUE LA MESURE A TROUVÉ, ET QUI DÉPASSE R01 : le profil MAÎTRE
+lui-même ne portait plus AUCUNE clé `sb-<ref>-auth-token` — ni périmée,
+ni relevable, absente. Le couloir `profil-R01` porte EXACTEMENT les
+mêmes fichiers leveldb que le maître (vérifié par listing) : ce n'est
+donc pas un défaut de dérivation, le maître était déjà nu. Ceci tranche,
+pour toute la campagne et pas seulement R01, la question que R07 avait
+laissée ouverte (K-0130 : « maître réellement périmé vs machine
+saturée ») — c'est le maître qui est réellement périmé.
+
+LA PORTE SANCTIONNÉE N'A PAS SUFFI, ET C'EST LA DEUXIÈME LEÇON. Wilfrid
+a décidé (Wortlaut 181) que le moteur se connecte seul ; le coffre
+(`sitzung-coffre.mjs`) existe pour ça. Exécuté sur le profil maître :
+sortie « VERT » (exit 0). Vérification indépendante immédiatement après,
+dans un processus Chrome neuf : session toujours absente. Le code
+explique déjà pourquoi, sans qu'aucun tick ne l'ait recollé au bon
+endroit : `anmeldung-im-fenster.mjs` (l.7-16) documente que le coffre en
+ligne de commande ouvre SA fenêtre, vérifie par l'écran, PUIS LA FERME —
+et que rien ne garantit qu'une session écrite survit à cette fermeture
+pour un AUTRE processus qui rouvrirait le même profil. C'est exactement
+le symptôme inverse de n°379 (« le jeton survit à la session ») : ici,
+c'est l'ÉCRAN qui a raison au moment où on le lit, et le DISQUE qui ne
+suit pas. Réparer ça est un geste de code — un tick de JUGEMENT, pas une
+mesure — et reste ouvert (K-0135/K-0136, zurueckgestellt).
+
+CE QUE CE TICK A ÉCRIT PLUTÔT QUE DE BLOQUER (Wortlaut 186) : K-0133 à
+K-0136 dans KONSTATE.jsonl, le sous-bord 401 mis DE CÔTÉ deux fois (son
+motif, sa condition de reprise), `KAMPAGNE-STAND.json` (`blockade` et
+`revier_stand.R01`) mis à jour pour que le PROCHAIN tick sur N'IMPORTE
+QUEL Revier authentifié comprenne en un geste pourquoi ses sondes
+échouent, sans re-parcourir ces cinq ticks.
+
+
+## 28.08.2026 : K-0072 — LA GARDE DISAIT VRAI, ET SA GUÉRISON AVAIT SOUDÉ LA SEULE PORTE DE SECOURS (n°398)
+
+Tick de JUGEMENT (Opus), saisi par le constat `K-0072` du couloir C :
+« l'outil garde-migrations sort rouge (exit 1) — 1 migration du dépôt
+JAMAIS appliquée en base : 20260828120000 ».
+
+**LE PREMIER FAIT : LA GARDE N'ÉTAIT PAS EN PANNE, ELLE AVAIT RAISON,
+ET SA CAUSE A DISPARU 28 MINUTES PLUS TARD.** Rejouée au début de ce
+tick, `migrations-wache.mjs` sort VERTE, code de sortie 0, 50 dépôt /
+50 base, empreinte des droits stable `2f3da2157c06…`. Le journal des
+migrations (`%LOCALAPPDATA%\JosanMarathon\runtime\MIGRATIONS.log`) date
+l'application au 28.08 à 11:08:13 heure locale, soit 09:08 UTC, quand
+le constat avait été déposé à 08:39 UTC. Vérifié à la source et non sur
+la foi du compteur : `20260828120000` est bien la dernière ligne de
+`supabase_migrations.schema_migrations`, et `app:stammdaten` ne porte
+plus aucun des trois champs de paie. Le rouge de la garde n'était donc
+pas un défaut d'outil : c'est lui qui a fait appliquer la migration.
+Le fait sous-jacent (n°370) a été prouvé à l'écran et clos par `K-0103`
+à 12:58 UTC.
+
+**LA PREUVE D'ÉCRAN, REFAITE FRAÎCHE ET NON HÉRITÉE.** Un tick ne clôt
+pas sur la parole d'un autre. `n370-lohnsaetze-probe.mjs` (lecture
+pure) rejouée en production sur le bundle SERVI `index-cMMAAAa4.js`,
+quatre comptes de rôle réellement connectés, par les DEUX portes
+(`window.storage` de l'app et la REST brute que la RLS arbitre), zéro
+erreur console sur les quatre. `app:stammdaten` : 12 907 signes,
+`loehne=null`, `zuschlaege=null` pour les QUATRE rôles — le
+différentiel est net face à l'état AVANT que la migration écrit dans
+son propre en-tête (13 921 signes, `loehne` 12, pour les quatre). Le
+privilège retiré se vérifie des DEUX côtés : `verwaltung` et
+`einsatzleiter` obtiennent ZÉRO ligne de `state:lohnsaetze` par la REST
+brute, et à l'écran l'`einsatzleiter` n'a aucune colonne euro, zéro
+montant, empreinte `e3b0c44298fc` (le vide). Le métier n'a rien perdu :
+`master` et `lohn` lisent leurs 12 taux, écran Stundenlöhne 12 champs
+remplis, empreinte `59c79a0c4e44` — EXACTEMENT celle relevée avant le
+chantier et redonnée par `K-0103`. Preuve : `N370-K0072-KONTROLLE.json`.
+
+**LE SECOND FAIT, ET LE VRAI DÉFAUT DE CE TICK (n°398) : LE MARQUEUR
+D'AUTORISATION ÉTAIT MORT DEPUIS SA PROPRE GUÉRISON.** En remontant
+pourquoi la migration avait mis quatre heures à passer, le journal
+montre un premier refus à 11:06 : `DESTRUCTIF_REFUSE`. La migration
+était inoffensive et se faisait condamner par la phrase de son propre
+en-tête, « Elle ne DROP rien, ne TRUNCATE rien ». Le correctif posé
+dans la foulée est juste et bien vu (retirer les commentaires AVANT de
+chercher les motifs : ce qui est commenté ne s'exécute jamais, donc
+plus aucun faux positif ne vient banaliser un refus qu'il faut lire).
+Mais il a été **adopté d'un worker mort** (`b6945de5`) sans jamais être
+éprouvé, et il fabriquait un refus bien pire que celui qu'il guérissait.
+
+Le MARQUEUR d'autorisation, `-- MARATHON-OK-DESTRUCTIF`, **est
+lui-même un commentaire** — il ne peut pas être autre chose, il n'est
+pas du SQL. Le dépouillage l'effaçait donc avec le reste, et la
+recherche du marqueur se faisait ensuite dans le texte dépouillé. ROUGE
+AVANT, mesuré sur les lignes RÉELLES de la porte 4 extraites du `.ps1`
+et rejouées dans `powershell.exe` : une migration destructive PORTANT
+le marqueur de Wilfrid était refusée exactement comme une migration
+nue. Conséquence, si personne ne l'avait vu : la seule porte par
+laquelle un ménage autorisé pouvait passer était soudée, le contrat
+interdit nommément au worker de poser le marqueur lui-même, et le
+superviseur ne passe pas `-AutoriserDestructif`. La migration serait
+restée éternellement en attente, et la garde des migrations
+éternellement rouge — le rouge même qui a ouvert ce dossier, mais cette
+fois sans issue.
+
+CORRECTIF : les deux lectures sont désormais distinctes et le restent.
+Les MOTIFS destructifs se cherchent dans le SQL dépouillé, le MARQUEUR
+dans le texte BRUT. VERT APRÈS sur les mêmes lignes : la marquée passe,
+la nue tombe, la bavarde passe.
+
+**LA LEÇON, ET POURQUOI ELLE SE PAIE DEUX FOIS.** Une garde n'a que
+deux façons de mentir, et corriger la première fabrique volontiers la
+seconde : elle refuse ce qui se décrit (le faux positif du 11:06), ou
+elle laisse passer ce qui se tait (le marqueur devenu invisible). Le
+correctif du matin a échangé l'une contre l'autre sans que personne ne
+mesure, parce qu'il est parti en ADOPTION brute d'un tick mort. C'est
+la troisième fois en deux jours que le SEPTIÈME GESTE manquant coûte :
+`K-0067` (un fait sorti de la file où les juges puisent), `K-0103` (un
+fait resté ouvert alors qu'il était réglé), et ici un correctif juste
+qui emporte un défaut neuf. Un tick qui meurt avant d'écrire ne laisse
+pas seulement le registre faux : il laisse du code non jugé que le
+suivant adoptera pour acquis.
+
+LA PARADE, POSÉE ET NON SEULEMENT ÉCRITE : la porte 4 avait zéro banc.
+Elle en a un, `src/__tests__/n398-marqueur-destructif.test.js`, joué par
+P2 à chaque passage de la Porte. Il **n'écrit pas un SOLL recopié** — la
+faute est déjà au registre, un SOLL recopié serait resté vert pendant
+que la porte mentait. Il DÉCOUPE le bloc réel dans le `.ps1` (du
+`$motifs = ` jusqu'au `if ($dangereuses.Count`) et l'exécute dans
+`powershell.exe` sur trois fixtures : destructive marquée (doit
+passer), destructive nue (doit tomber), inoffensive qui PARLE de
+DROP/TRUNCATE (doit passer). Contre-épreuve faite : le `.ps1` remis à
+son état d'avant correctif, le banc rend 3 rouges sur 5, et les deux
+cas qui doivent rester verts le restent — il mesure bien la faute, pas
+le hasard.
+
+Registre : `K-0072` clos. Défaut neuf : n°398.

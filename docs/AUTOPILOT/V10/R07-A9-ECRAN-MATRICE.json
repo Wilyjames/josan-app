@@ -1,0 +1,25 @@
+{
+ "am": "2026-08-28T18:14:49.409Z",
+ "fehler": "Navigation timeout of 30000 ms exceeded",
+ "desktop": {
+  "aWerIstNichtPlanbar": true,
+  "aLaeuftDemnaechstAb": true,
+  "aUebersicht": true,
+  "secTitres": [
+   "WER IST NICHT PLANBAR (69)",
+   "LÄUFT DEMNÄCHST AB (0)",
+   "ÜBERSICHT — ALLE MITARBEITER × DOKUMENTTYPEN",
+   "DOKUMENTTYPEN — REGISTER (6)",
+   "UNTERLAGENKASTEN — JE MITARBEITER"
+  ],
+  "lignesMatrice": 75,
+  "colonnesTypen": 6,
+  "wrapClientWidth": 1110,
+  "wrapScrollWidth": 1124,
+  "pageScrollWidth": 1440,
+  "viewportWidth": 1440,
+  "capture": "r07-a9-desktop-matrice.jpeg"
+ },
+ "telephone": null,
+ "console": []
+}

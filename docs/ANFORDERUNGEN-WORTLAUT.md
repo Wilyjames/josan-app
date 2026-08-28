@@ -4155,3 +4155,32 @@ ouvertes, après ré-explication.)
    lance de sous-agent. Plusieurs processus indépendants orchestrés par
    un superviseur, c'est ce que la ronde fait depuis le premier jour
    avec ses trois couloirs. L'interdiction du n°178 tient, entière.]
+
+« a » (28.08.2026 — Wilfrid choisit, entre deux voies proposees, que le worker decoupe lui-meme son dossier trop gros plutot qu un decoupeur automatique aveugle)
+
+[→ (188) UN DOSSIER TROP GROS SE DECOUPE, PAR LA MAIN QUI LE TIENT.
+   Complete le n°186. Mettre de cote un dossier trop gros empechait le
+   martelement, mais ne le faisait pas AVANCER : « a decouper » etait une
+   consigne sans mecanisme, un cul-de-sac poli. Deux voies etaient
+   possibles : un decoupeur automatique qui fend un dossier apres coup
+   (lourd, et risque — couper un chantier de code sans le comprendre
+   fabrique des morceaux incoherents), ou le WORKER qui decoupe lui-meme
+   au moment ou il bute. Wilfrid a choisi la seconde, verbatim : « a ».
+
+   LA REGLE. Un worker qui sent son dossier trop gros pour un tick ne
+   meurt plus au timeout : il joue et PROUVE une part entiere, puis
+   DEPOSE LE RESTE comme un constat plus petit et autonome (un konstat au
+   registre, dont le schluessel nomme la part restante et le was porte
+   l etat deja atteint), et il sort OK. Le pool reprend ce reste comme un
+   dossier neuf. Decouper, c est finir une part — jamais tout laisser.
+
+   POURQUOI CETTE MAIN-LA. Le worker qui bute sait, mieux que tout
+   decoupeur venu apres, OU couper : il tient le dossier, il vient d en
+   jouer une part, il connait la frontiere naturelle. Le decoupage est
+   automatique — il se fait sans Wilfrid, a chaque fois — mais il est
+   fait par l intelligence, au bon moment, pas par une machine aveugle.
+
+   LE FILET DERRIERE (deja pose le 28.08 soir) : si un worker meurt quand
+   meme au timeout deux fois sur le MEME dossier sans avoir su le
+   decouper, la serie le met de cote avec ce motif et prend le suivant.
+   La 188 est la regle, ce filet est le dernier recours.]

@@ -792,3 +792,17 @@ describe("v10 · les attentes vivent, et un dossier trop gros se met de cote (28
     expect(s).toMatch(/MIS DE COTE \(186 etendue\)[\s\S]{0,200}continue/);
   });
 });
+
+describe("v10 · le decoupage automatique par la main qui tient (Wortlaut 188)", () => {
+  it("㊵ le contrat oblige a decouper : jouer une part, deposer le reste, sortir OK", () => {
+    const c = readFileSync(join(RACINE, "docs/AUTOPILOT/V10/PROMPT-MOTEUR.md"), "utf8").replace(/\s+/g, " ");
+    // Wilfrid a choisi que le WORKER decoupe (voie « a »), pas un decoupeur
+    // aveugle. Sans cette regle au contrat, un dossier trop gros mourait
+    // au timeout et se faisait marteler — la file passait de 20 a 51.
+    expect(c).toContain("TROP GROS POUR UN TICK");
+    expect(c, "il PROUVE une part").toMatch(/PROUVES? une part/);
+    expect(c, "et DEPOSE le reste comme un constat autonome").toContain("DEPOSES LE RESTE");
+    expect(c, "via le registre, pas un canal invente").toContain("register.mjs");
+    expect(c, "et sort OK, pas BLOCKED — le pool reprendra le reste").toMatch(/tu sors OK/);
+  });
+});

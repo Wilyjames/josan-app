@@ -213,11 +213,29 @@ function SqlOhneKommentare([string]$t) {
     $t = [regex]::Replace($t, '(?m)--.*$', ' ')
     return $t
 }
+#
+# LE MARQUEUR SE CHERCHE DANS LE TEXTE BRUT, JAMAIS DANS LE SQL DEPOUILLE
+# (defaut n398, 28.08). Le retrait des commentaires ci-dessus a gueri un
+# faux refus et en a fabrique un pire : le marqueur d'autorisation EST un
+# commentaire (« -- MARATHON-OK-DESTRUCTIF », porte 4 de l'en-tete), donc
+# SqlOhneKommentare l'effacait avec le reste. Mesure du 28.08 sur ces
+# memes lignes : une migration destructive PORTANT le marqueur de Wilfrid
+# sortait « DESTRUCTIF_REFUSE » exactement comme une migration nue. La
+# seule porte par laquelle un menage autorise pouvait passer etait soudee,
+# et le worker n'a pas le droit de poser le marqueur : plus personne ne
+# pouvait appliquer cette migration, et la garde des migrations serait
+# restee rouge pour toujours.
+# Les deux lectures sont donc distinctes et le restent :
+#   - les MOTIFS destructifs se cherchent dans le SQL QUI S'EXECUTE
+#     (commentaires retires) : rien de commente ne condamne ;
+#   - le MARQUEUR se cherche dans le texte BRUT : il n'a de sens que
+#     commente, puisqu'il n'est pas du SQL.
 $dangereuses = @()
 foreach ($f in $enAttente) {
-    $sql = SqlOhneKommentare (Get-Content $f.FullName -Raw -ErrorAction SilentlyContinue)
+    $roh = Get-Content $f.FullName -Raw -ErrorAction SilentlyContinue
+    $sql = SqlOhneKommentare $roh
     if ($sql -match $motifs) {
-        if ($sql -match 'MARATHON-OK-DESTRUCTIF') { Note "  $($f.Name) : destructive, mais marquee - acceptee." }
+        if ($roh -match 'MARATHON-OK-DESTRUCTIF') { Note "  $($f.Name) : destructive, mais marquee - acceptee." }
         else { $dangereuses += $f.Name }
     }
 }
