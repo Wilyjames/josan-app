@@ -1,18 +1,68 @@
 {
-  "joue_le": "2026-08-28T20:27:34.985Z",
+  "joue_le": "2026-08-28T22:05:34.709Z",
   "mode": "DEPLOY",
   "etapes": [
     {
       "nom": "P1 eslint (code livré, INTEGRAL)",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 67,
+      "queue": "[BABEL] Note: The code generator has deoptimised the styling of C:\\Users\\wilfr\\josan-app\\src\\legacy\\App.jsx as it exceeds the max of 500KB."
+    },
+    {
+      "nom": "P2 vitest (suite complète)",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 122,
+      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  631 passed (631)\n      Tests  9470 passed (9470)\n   Start at  00:14:45\n   Duration  118.15s (transform 32.91s, setup 0ms, import 241.05s, tests 56.02s, environment 103ms)"
+    },
+    {
+      "nom": "P3 build",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 8,
+      "queue": "\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/anschlaege/components/SchwarzesBrett.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/anschlaege/index.js, dynamic import will not move module into another chunk.\n\u001b[39m\n\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/anschlaege/components/MaAnschlaege.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/anschlaege/index.js, dynamic import will not move module into another chunk.\n\u001b[39m\n\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/material/components/MaterialVerfolgung.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/material/index.js, dynamic import will not move module into another chunk.\n\u001b[39m\n\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/material/components/MaterialMaBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/material/index.js, dynamic import will not move module into another chunk.\n\u001b[39m"
+    },
+    {
+      "nom": "P4 l'Œil (matrice vs référentiel)",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 21,
+      "queue": "  vert  anmeldung.handy.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.handy.dunkel  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.tablette.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.tablette.dunkel  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.dunkel  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\nOEIL: VERT. Rapport: docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json"
+    },
+    {
+      "nom": "P5 SCHIRM (ticket local)",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 92,
+      "queue": "    \"menu_porte_lohn\": false,\n    \"texte_mentionne_lohn\": false\n   },\n   \"motif\": \"aucune vue de paie dans le menu (lohnauto/loehne/lohnmonat/lohn tous absents)\"\n  }\n }\n}\nVERT · lohn/master/chefin ecrivent+cloturent structurellement, einsatzleiter est en lecture pure, verwaltung n'a aucune vue de paie."
+    },
+    {
+      "nom": "P6a deploy-guard",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 1,
+      "queue": "✓ Build vérifié : il parle à uvtruhrykxkvjutbzkup.supabase.co — cohérent avec « produktion » (josan-app)."
+    },
+    {
+      "nom": "P6b wrangler deploy",
       "ok": false,
-      "exit": 2,
-      "duree_s": 141,
-      "queue": "[BABEL] Note: The code generator has deoptimised the styling of C:\\Users\\wilfr\\josan-app\\src\\legacy\\App.jsx as it exceeds the max of 500KB.\nOops! Something went wrong! :(\nESLint: 10.7.0\nError: ENOENT: no such file or directory, open 'C:\\Users\\wilfr\\josan-app\\scripts\\v10\\oeil\\r07-tick-sondage.mjs'\n    at async open (node:internal/fs/promises:640:25)\n    at async Object.readFile (node:internal/fs/promises:1290:14)\n    at async readAndVerifyFile (C:\\Users\\wilfr\\josan-app\\node_modules\\eslint\\lib\\eslint\\eslint-helpers.js:1281:16)"
+      "exit": 1,
+      "duree_s": 7,
+      "queue": "    at Module.load (node:internal/modules/cjs/loader:1594:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1396:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\r\n    at Module.require (node:internal/modules/cjs/loader:1617:12)\r\n    at require (node:internal/modules/helpers:153:16)\r\n    at Object.<anonymous> (C:\\Users\\wilfr\\AppData\\Local\\npm-cache\\_npx\\32026684e21afda6\\node_modules\\miniflare\\dist\\src\\index.js:95515:31)\r\n\r\nNode.js v24.18.0\r"
     }
   ],
   "verdict": "ROUGE",
   "perimeter": {
     "integral": true,
     "grund": "aucune ancre verte connue — on relit tout"
-  }
+  },
+  "schirm_befund": [
+    {
+      "marche": "P5",
+      "mode": "PRODUKTION",
+      "gespielt": 1,
+      "uebersprungen": []
+    }
+  ]
 }
