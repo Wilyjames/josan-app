@@ -125,15 +125,29 @@ try {
   }, KENNZEICHEN);
   if (!rempli) throw new Error("champ 'Kennzeichen' introuvable");
 
+  // Plusieurs boutons "Speichern" vivent sur cet écran (p. ex. les réglages de
+  // consommation) : on clique CELUI du formulaire qui porte notre champ, pas
+  // le premier trouvé par le texte seul.
   const avantCreation = ecritures.length;
-  const sauve1 = await klickText(page, "Speichern");
-  if (!sauve1) throw new Error("bouton 'Speichern' introuvable");
+  const sauve1 = await page.evaluate(() => {
+    const inp = document.querySelector("input[placeholder='GG-JS 123']");
+    const form = inp && inp.closest(".kf-item.blau");
+    const btn = form && [...form.querySelectorAll("button")].find((b) => b.innerText.includes("Speichern"));
+    if (!btn) return false;
+    btn.click();
+    return true;
+  });
+  if (!sauve1) throw new Error("bouton 'Speichern' du formulaire véhicule introuvable");
   await new Promise((s) => setTimeout(s, 1500));
   if (ecritures.length === avantCreation) throw new Error("aucune écriture 'state:fuhrpark' après la création");
 
   const apresCreation = ecritures[ecritures.length - 1].valeur;
   const vehicule = (apresCreation.fahrzeuge || []).find((f) => f.kennzeichen === KENNZEICHEN);
-  if (!vehicule) throw new Error("véhicule '" + KENNZEICHEN + "' absent de l'écriture après création");
+  if (!vehicule) {
+    rapport.debugEcritures = ecritures.map((e) => ({ methode: e.methode,
+      kennzeichenVus: (e.valeur.fahrzeuge || []).map((f) => f.kennzeichen) }));
+    throw new Error("véhicule '" + KENNZEICHEN + "' absent de l'écriture après création");
+  }
   rapport.fahrzeugId = vehicule.id;
   await page.screenshot({ path: join(repo, "l236-A-vehicule-cree.jpeg"), type: "jpeg", quality: 85 });
 
