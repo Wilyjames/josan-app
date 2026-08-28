@@ -17,17 +17,67 @@
 //  a la creation : aucun Mitarbeiter ne doit tomber gesperrt, meme garde
 //  qu'A4/A5). Candidat porteur : P-R01-BUERO (fixture permanente R01).
 //
+//  CONTOURNEMENT ASSUME (K-0130, re-confirme par sitzung-diagnose.mjs a
+//  l'ouverture de ce tick) : le couloir profil-R07 ET le profil MAITRE
+//  sont SANS SESSION depuis le 27.08. Ce script ne touche NI l'un NI
+//  l'autre : il fait sa PROPRE connexion directe (compte de role "master",
+//  coffre DPAPI) dans un contexte EPHEMERE — le meme geste deja prouve par
+//  r07-ecran.mjs et r07-a9-ecran-matrice-probe.mjs (K-0142, 28.08). Les
+//  fonctions klick()/stabil()/text()/bild() du pilote officiel (fahrer.mjs)
+//  restent reutilisees telles quelles (elles operent sur une `page`
+//  fournie, independantes du mecanisme de connexion) — seule la connexion
+//  elle-meme est locale a ce script, jamais reportee au fichier partage.
+//
 //  Usage : node scripts/v10/oeil/r07-a6-repetition-probe.mjs
 // ============================================================
+import puppeteer from "puppeteer-core";
+import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { ecran, klick, stabil, text, bild, schliessen, fehler } from "../fahrer.mjs";
+import { homedir } from "node:os";
+import { chromePfad } from "../gemeinsam.mjs";
+import { klick, stabil, text, bild, fehler } from "../fahrer.mjs";
+import { ROLLEN } from "./rollen-konten.mjs";
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
 const TYP_NOM = "P-R07-A6-KETTE-PRUEFTYP";
 const CANDIDAT = "P-R01-BUERO";
+const COFFRE = join(homedir(), "JosanV10", "rollen-konten.credential.xml");
+
+function geheimnis() {
+  const pw = execFileSync("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command",
+    "$c = Import-Clixml '" + COFFRE + "'; " +
+    "$b = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($c.Password); " +
+    "try { [Console]::Out.Write([Runtime.InteropServices.Marshal]::PtrToStringBSTR($b)) } " +
+    "finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($b) }"], { encoding: "utf8" }).trim();
+  if (!pw) throw new Error("coffre des comptes de role vide - rejouer rollen-konten.mjs");
+  return pw;
+}
+
+async function anmelden(page, mail, pw) {
+  await page.goto("https://josan-cockpit.de/", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await new Promise((s) => setTimeout(s, 2500));
+  await page.focus("input[type=email]");
+  await page.keyboard.sendCharacter(mail);
+  await page.focus("input[type=password]");
+  await page.keyboard.sendCharacter(pw);
+  await page.evaluate(() => document.querySelector("form button[type=submit]").click());
+  let dedans = false;
+  for (let i = 0; i < 25 && !dedans; i++) {
+    await new Promise((s) => setTimeout(s, 900));
+    dedans = await page.evaluate(() => !document.querySelector("input[type=password]"));
+  }
+  if (!dedans) throw new Error("la connexion n'aboutit pas");
+  for (let i = 0; i < 60; i++) {
+    const a = await page.evaluate(() => document.body.innerText.includes("Mein Konto"));
+    if (a) break;
+    await new Promise((s) => setTimeout(s, 1000));
+  }
+}
+
+let nav = null;
 
 const rapport = { am: new Date().toISOString(), etapes: [] };
 
@@ -70,7 +120,7 @@ async function lireEcranKasten(page) {
 }
 
 async function creerTyp(page) {
-  const okOuvrir = await klick("＋ Typ", { genau: true });
+  const okOuvrir = await klick("＋ Typ", { genau: true, p: page });
   if (!okOuvrir) throw new Error("clic '＋ Typ' a echoue");
   await stabil(page, { minMs: 300 });
   const nomOk = await page.evaluate((nom) => {
@@ -91,7 +141,7 @@ async function creerTyp(page) {
     return true;
   });
   if (!katOk) throw new Error("selection Kategorie 'sonstiges' a echoue");
-  const saveOk = await klick("Speichern", { genau: true });
+  const saveOk = await klick("Speichern", { genau: true, p: page });
   if (!saveOk) throw new Error("clic 'Speichern' (creation type) a echoue");
   await stabil(page, { minMs: 400 });
 }
@@ -187,13 +237,26 @@ async function doubleClicSpeichern(page) {
   });
 }
 
+let page;
 try {
-  const page = await ecran();
+  const pw = geheimnis();
+  const master = ROLLEN.find((r) => r.drole === "master");
+  if (!master) throw new Error("compte de role 'master' introuvable");
+  nav = await puppeteer.launch({
+    executablePath: chromePfad(), headless: "new",
+    args: ["--no-first-run", "--no-sandbox"], defaultViewport: { width: 1600, height: 1100 },
+  });
+  const ctx = await nav.createBrowserContext();
+  page = await ctx.newPage();
+  page.on("console", (m) => { if (m.type() === "error") fehler.push(m.text().slice(0, 300)); });
+  page.on("pageerror", (e) => fehler.push("PAGEERROR " + String(e).slice(0, 300)));
+  await anmelden(page, master.mail, pw);
+
   const t0 = await text(page);
   rapport.session_ok = t0.includes("Mein Konto") && t0.includes("Showroom");
   if (!rapport.session_ok) throw new Error("le menu lateral (Mein Konto/Showroom) n'est pas rendu — session absente");
 
-  const okNav1 = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Scheine");
+  const okNav1 = await klick("PERSONAL & KOSTEN", { p: page }) && await klick("Dokumente & Scheine", { p: page });
   if (!okNav1) throw new Error("navigation 'Dokumente & Scheine' a echoue");
   await stabil(page, { minMs: 400 });
 
@@ -265,7 +328,7 @@ try {
   }
   if (!repriseOk) throw new Error("la reprise apres F5 n'a pas rendu le side-nav (session perdue ou ecran fige)");
   await stabil(page, { minMs: 400 });
-  const okRenav = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Scheine");
+  const okRenav = await klick("PERSONAL & KOSTEN", { p: page }) && await klick("Dokumente & Scheine", { p: page });
   if (!okRenav) throw new Error("re-navigation 'Dokumente & Scheine' apres F5 a echoue");
   await stabil(page, { minMs: 400 });
   await ouvrirUnterlagenkasten(page);
@@ -289,7 +352,7 @@ try {
   //  sans stabil entre les deux). Attendu : deux bascules reelles ->
   //  retour a l'etat initial (pflicht=false), storage et ecran d'accord.
   // ============================================================
-  const okRetourTypen = await klick("Dokumente & Scheine");
+  const okRetourTypen = await klick("Dokumente & Scheine", { p: page });
   await stabil(page, { minMs: 300 });
   const avantBasculeStorage = await lireStorage(page);
   await basculerPflichtUneFois(page);
@@ -349,5 +412,5 @@ try {
 } finally {
   const cible = join(repo, "docs", "AUTOPILOT", "V10", "R07-A6-REPETITION.json");
   writeFileSync(cible, JSON.stringify(rapport, null, 1), "utf8");
-  await schliessen();
+  if (nav) { try { await nav.close(); } catch { /* deja fermee */ } }
 }
