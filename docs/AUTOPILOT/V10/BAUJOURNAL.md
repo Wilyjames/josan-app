@@ -3013,3 +3013,55 @@ le redécouvrir sans contexte.
 CONSTAT écrit au registre : `K-0068`. CE QUI RESTE : jouer TEST 60 à 66
 sur `P-TEST40-Kegel` (déjà 10 en stock, 21 mouvements P-) et
 `P-R11-BAU` — le sol est prêt, aucun tick n'a encore joué la batterie.
+
+LE PROFIL PAR DÉFAUT N'EST PAS LE COULOIR : UN AUTRE COULOIR VIVANT LE
+TENAIT, CE N'ÉTAIT PAS UN MORT.
+Tick R01 (MESURE, 28.08 matin). ADOPTION D'ABORD : quatre organes
+(MIGRATIONS-WACHE, MOBIL, l'Oeil, R12-cascade-orphelins, R07-SCHULUNG-
+CYCLE) avaient tourné depuis le dernier commit sans committer leur
+laisse — adopté et committé, rien réécrit (la Migrations-Wache est
+passée au ROUGE entretemps : une migration du dépôt, 20260828120000,
+jamais montée en base — fait transmis tel quel, hors mandat de ce tick,
+pas une décision). Puis, en tentant de lancer une sonde `sitzung` avec
+`--profil "C:\Users\wilfr\JosanV10\profil"` (le chemin par défaut de
+`profilPfad()`, faute d'avoir l'environnement `JOSAN_V10_PROFIL` du
+superviseur dans un appel manuel) : Puppeteer a refusé, « the browser
+is already running for … profil ». Avant de rien supposer, mesuré par
+PROCESSUS (doctrine déjà écrite pour ce mutex, 20.08) : `chrome.exe`
+vivant depuis 16 minutes sur ce chemin, CPU non nul — pas assez pour
+trancher seul. Connecté au port DevTools exposé (`DevToolsActivePort`)
+par un `puppeteer.connect` séparé, `page.evaluate(() => document.title)`
+a répondu en 2 ms : le navigateur n'était PAS coincé (aucun « BROWSER-
+WEDGED » ici, contrairement au 17.08/21.08). CE TICK N'A PAS PU
+TRANCHER PLUS LOIN — répondre au CDP prouve que Chrome vit, pas qu'un
+script le pilote encore ; ce pourrait être un autre couloir vraiment
+au travail, ou un navigateur laissé ouvert par un tick mort sans
+`browser.close()`. Dans le doute, tuer un processus qu'on ne sait pas
+identifier avec certitude est le geste qu'il ne fallait pas faire : la
+bonne porte n'était pas de trancher, mais de ne plus en avoir besoin —
+le superviseur
+donne à CHAQUE Revier son propre dossier de profil,
+`C:\Users\wilfr\JosanV10\couloirs\profil-R01` pour R01 (visible dans
+`couloirs/`, à côté de `profil-R07`, `profil-R08`, `profil-R11`,
+`profil-R12`) — relancé avec CE chemin, la session vivait
+immédiatement (jeton valide jusqu'au 2026-08-28T09:47:34Z). LEÇON : un
+appel manuel de `schirm.mjs --profil` hors du superviseur doit nommer
+le couloir du Revier en cours, jamais le chemin par défaut de
+`profilPfad()` — celui-ci n'est un couloir dédié que par accident, il
+est en réalité le repli d'un seul worker isolé, et en campagne à
+plusieurs couloirs il appartient à qui l'a pris en premier.
+
+A11 (L'ARGENT) JOUÉE ET VERTE avec le bon couloir : une sonde SCHIRM
+neuve et committée (`lohn-a11-auszahlung-egale-brutto-moins-abzuege.
+schirm.mjs`, 9 assertions, lecture seule), rejouée deux fois de suite
+en PRODUCTION : VERT, VERT (9/9 les deux fois). Elle étend l'étalon
+d'A2 (un seul témoin, T4-MA-STORNO) à TOUTE la population rendue du
+mois courant (Mitarbeiter réels et comptes P-R01-* confondus) :
+Auszahlung = Brutto + Abzüge au centime sur CHAQUE ligne, aucune ligne
+vide ou non numérique, et la ligne « Summe » égale la somme des lignes
+individuelles sur les trois colonnes — « jamais un euro sans ligne,
+jamais une ligne sans euro » tient sur la population entière. AUCUN
+DÉFAUT NEUF. RESTE POUR R01 : A1 (branche authentifiée, structurellement
+bloquée), le sous-bord 401 de A7, l'autre moitié d'A8 (bloquée), A12
+(LE TEMPS, jamais joué), le transversal du lieu, puis deux passages
+sans défaut neuf avant SEC.
