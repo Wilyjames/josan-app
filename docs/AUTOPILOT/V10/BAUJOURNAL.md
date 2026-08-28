@@ -3416,3 +3416,36 @@ puppeteer après un lancement raté rejette une promesse HORS du
 script). `fahrer.mjs` (le pilote officiel, un seul navigateur gardé
 pour tout le tick) n'est pas touché par cette leçon une fois lancé —
 seul le lancement initial, sous cette charge précise, est fragile.
+
+## 28.08 matin (tick de MESURE) — R08 : TEST 16 avance, et trois ouvriers morts avant leur septième geste
+
+R08 (Wochenplan et porte d'écriture), tick MESURE du 28.08 (quatrième
+main du dossier, suite à `bb7be153`) : TEST 16 (Auslastung, Fuhrpark)
+joué à l'écran sur le Kasten Samstag de `P-R08-BAUSTELLE`, Planungs-
+Assistent réouvert sans rien planifier — chaque candidat libre porte
+son chip Auslastung et son badge Fuhrpark dans le panneau même, avant
+tout clic « einplanen ». Konstat `K-0080`. Le volet ArbZG (n172/n179)
+reste en réserve : aucun conflit d'heures à observer sur ce terrain
+tel qu'il est aujourd'hui, et en fabriquer un sur un Kasten partagé
+avec R07 (`K-0079`) aurait dépassé la mesure du jour.
+
+LA LEÇON, PAYÉE EN ADOPTION PLUTÔT QU'EN PERTE : l'arbre était sale au
+début de ce tick — trois ouvriers étaient morts avant leur septième
+geste (un tick de JUGEMENT ayant fermé la branche 3 de `Q23.md`,
+défaut n392 de R01 avec son banc et son correctif ; deux ticks de
+MESURE ayant constaté sans committer, R11 et R07). Adopté et vérifié
+avant de committer (vitest + eslint verts sur le correctif n392),
+`b6945de5` puis `23b802a7` — en laissant explicitement de côté les
+fichiers de Wilfrid (`package.json`, `package-lock.json`,
+`capacitor.config.json`, `.claude/launch.json`) et tout artefact sans
+trace au registre. PENDANT ce tick, un `.git/index.lock` a bloqué un
+`git add` en plein milieu — un AUTRE worker (R11, quatrième main,
+`78d1dba5`) committait au MÊME instant sur le MÊME dépôt. La collision
+a été sans dégât : son commit a inclus les entrées déjà stagées de ce
+tick (`K-0080`, `KAMPAGNE-STAND.json` R08) en plus des siennes,
+vérifié par diff après coup — mais LA RÈGLE POUR LA SUITE : après tout
+échec de `git add`/`git commit` sur `index.lock`, ne JAMAIS supposer
+l'état du prochain `git status` — le relire entièrement, et comparer
+par `diff` contre `HEAD` ce qui a été committé par l'autre avant de
+committer soi-même, plutôt que de recommencer un `git add` large qui
+pourrait cette fois avaler le travail d'un tiers.
