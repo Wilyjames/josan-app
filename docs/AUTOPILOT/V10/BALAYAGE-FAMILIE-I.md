@@ -14,4 +14,4 @@ s'est monté » est-il ce fait ? Les précédents payés : n°302 (naviguer
 
 | fichier | ligne | déclencheur | écritures vues | taille du bloc |
 |---|---|---|---|---|
-| src/legacy/App.jsx | 531 | useEffect | sSet | 5071 |
+| src/legacy/App.jsx | 531 | useEffect | sSet | 4990 |

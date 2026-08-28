@@ -1,7 +1,7 @@
 # BALAYAGE FAMILLE (ii) : LES EXPORTS SANS LECTEUR DE PRODUCTION
 
 Généré le 2026-08-28 par scripts/v10/balayage/familie-ii.mjs (V10, l'organe des
-balayages). 1986 exports examinés dans 294
+balayages). 1988 exports examinés dans 294
 fichiers de production ; 393 candidats sans aucun lecteur de
 production hors de leur propre fichier.
 

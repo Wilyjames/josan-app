@@ -236,7 +236,7 @@ async function main() {
       console_sitzung_abgelaufen: meldetSitzungAbgelaufen,
       console_hors_ligne: meldetHorsLigne,
       bandeau_apres_401: bandeau,
-      grundlohn_avant, grundlohn_ecrit_pendant_401: ecrit, cible,
+      grundlohn_avant: avant, grundlohn_ecrit_pendant_401: ecrit, cible,
       grundlohn_apres_reload_franc: apresReload,
       grundlohn_restaure: restaure,
       grundlohn_sol_reverifie: solVerifie,

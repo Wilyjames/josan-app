@@ -1,0 +1,35 @@
+{
+ "am": "2026-08-28T20:00:58.006Z",
+ "cle_de_sonde": "state:r07-a1-medizin-rechte-probe",
+ "ecran": {
+  "kraftstoff_voit_dokumente": false,
+  "kraftstoff_voit_medizinisch": false,
+  "kraftstoff_console_erreurs": 0,
+  "verwaltung_voit_dokumente": true,
+  "verwaltung_voit_medizinisch": true,
+  "verwaltung_console_erreurs": 0
+ },
+ "reseau": {
+  "kraftstoff_lit_state_verwaltung_reel": {
+   "status": 200,
+   "lignes": 1
+  },
+  "kraftstoff_ecrit_cle_de_sonde_non_lohn": {
+   "status": 201,
+   "corps": "[{\"key\":\"state:r07-a1-medizin-rechte-probe\",\"value\":\"{\\\"marqueur\\\":\\\"r07-a1-medizin-rechte-probe-1787947257976\\\",\\\"ecrit_par\\\":\\\"kraftstoff\\\"}\",\"updated_at\":\"2026-08-28T20:02:31.572156+00:00\",\"version"
+  },
+  "ecriture_kraftstoff_relue_par_verwaltung": {
+   "marqueur": "r07-a1-medizin-rechte-probe-1787947257976",
+   "ecrit_par": "kraftstoff"
+  },
+  "nettoyage_cle_de_sonde_effacee": {
+   "status": 200,
+   "corps": "[{\"key\":\"state:r07-a1-medizin-rechte-probe\",\"value\":\"{\\\"marqueur\\\":\\\"r07-a1-medizin-rechte-probe-1787947257976\\\",\\\"ecrit_par\\\":\\\"kraftstoff\\\"}\",\"updated_at\":\"20"
+  },
+  "sol_rendu_aucune_ligne_residuelle": {
+   "lignes": 0
+  }
+ },
+ "constat_reseau": "CONFIRME EMPIRIQUEMENT : le role kraftstoff (aucun menu Personal & Kosten a l'ecran) lit ET ecrit toute cle app_state non classee PAIE par REST direct, y compris state:verwaltung (maDokumente, medizinischZugriffe -- Art. 9 DSGVO). Ecart ECRAN/RESEAU confirme, pas seulement lu dans le commentaire de la migration.",
+ "verdikt": "VERT"
+}
