@@ -1,41 +1,23 @@
-# DOSSIER INSTRUIT · KONSTAT K-0074 — compile le 2026-08-28 22:04
+# DOSSIER INSTRUIT · KONSTAT K-0075 — compile le 2026-08-28 23:47
 
 L'entree du registre, verbatim :
 
-    {"id":"K-0074","am":"2026-08-28T09:07:30.569Z","art":"konstat","schluessel":"R12|test-73-fahrzeugpostfach-adac-versicherung-joue-et-vert-a-lecran","revier":"R12","was":"TEST 73 (Fahrzeugpostfach, ADAC, Versicherung), REJOUÉ À L'ÉCRAN, VERT. Wortlaut 23.07 (dictée verbatim de Wilfrid, PDF 'ADAC Ausweis.pdf' 155 pages scannées) demandait d'ajouter l'ADAC au Fuhrpark ; le code le portait déjà (AdacTab, ADAC-Nr., ADAC gültig bis, upload direct dans le Fahrzeugpostfach) mais aucun tick ne l'avait mesuré. Véhicule PERSISTANT créé par les écrans réels (Fahrzeugliste > Fahrzeug hinzufügen) : P-R12-FLOTTE (id b03c14c3-0f4b-4173-8b91-e217a8a22e2e) — il RESTE pour la suite de la campagne R12 (TEST 70/72/74, fins ouvertes l.237/l.238), c'est le prealable Wortlaut 174/175 'un vehicule P-* libre' qui manquait pour A2/A5. Trois portes mesurées à l'écran, profil master, en production : ① ADAC-Tab — case 'Hat ADAC-Schutz' cochée, ADAC-Nr.='P-R12-ADAC-001', ADAC gültig bis='2027-12-31', Speichern → chip rendu '🛟 ADAC · P-R12-ADAC-001 · BIS 2027-12-31'. ② Versicherung-Tab — contrat ajouté (Versicherungsnummer='P-R12-VERS-001', 01.01.26→31.12.27) → ligne du tableau rendue exacte, kennzeichen et numéro corrects. ③ Fahrzeugpostfach — DEUX chemins d'entrée testés séparément : le bouton générique 'Postfach öffnen' (préselectionne 'Übergabeprotokoll (unterschrieben)', le premier de DOK_ARTEN) ET le bouton dédié 'ADAC-Ausweis hochladen' de l'ADAC-Tab (préselectionne EXACTEMENT 'ADAC-Ausweis', artStart='adac') — les deux uploads aboutissent, les deux documents sont listés avec leur label correct ('ÜBERGABEPROTOKOLL (UNTERSCHRIEBEN)' et 'ADAC-AUSWEIS'). AUCUN DEFAUT NEUF CONSTATE : le mécanisme demandé par Wilfrid le 23.07 fonctionne de bout en bout. Le PDF réel des 69 véhicules ADAC reste hors périmètre (sol P-* seulement) — son IMPORT reste un geste manuel de Wilfrid ou une tâche à part, pas mesuré ici. Console : 0 erreur. 4 écritures réseau non-GET capturées (state:fuhrpark), toutes attendues (création véhicule, ADAC, Versicherung, upload document) — voir docs/AUTOPILOT/V10/R12-TEST73-PROBE.json.","preuve":"docs/AUTOPILOT/V10/R12-TEST73-PROBE.json (rapport complet, sonde scripts/v10/oeil/r12-test73-postfach-adac-versicherung-probe.mjs) + captures r12-test73-A-vehicule.jpeg, r12-test73-B-adac.jpeg, r12-test73-C-versicherung.jpeg, r12-test73-D-postfach.jpeg, r12-test73-E-adac-upload.jpeg (racine du dépôt, non committées — fichiers de travail locaux).","voie":"TEST 73 est désormais JOUÉ ET VERT — à retirer de 'CE QUI RESTE' du dossier R12. P-R12-FLOTTE reste au Fuhrpark, sans le supprimer (matériel de campagne persistant, comme P-R11-BAU pour R11) : il sert de véhicule P-* libre pour TEST 70 (TÜV & Wartung — son TÜV n'est pas encore renseigné, à faire au prochain tick qui joue TEST 70), TEST 72 (Übergabe-Protokolle self-service QR), TEST 74 (Ereignisse/Kfz-Kosten/Fahrten), et les fins ouvertes l.237/l.238 (TÜV expiré). Ne pas le confondre avec P-R12-ORPHAN (déjà nettoyé, servait le test destructif de la cascade n390/l.236) : P-R12-FLOTTE est fait pour DURER."}
+    {"id":"K-0075","am":"2026-08-28T09:12:41.186Z","art":"konstat","defekt":"n391","schluessel":"R11|la-boite-de-suppression-dun-article-dinventaire-ne-nomme-pas-sa-cible","revier":"R11","was":"RETEST-QUEUE.md l.222 (mesuree le 22.08 en fermant le TEST 66, jamais nommee n<NNN> a ce moment-la — motif ecrit : « la racine de ce tick etait ailleurs ») REJOUEE CE TICK (MESURE, sonnet), profil Administrator, LECTURE SEULE (Abbrechen, jamais OK). Geste : Material -> Bestand & Radar -> section INVENTAR - LAGERBESTAND (25) -> corbeille de la ligne P-TEST40-Kegel. Mesure au DOM (docs/AUTOPILOT/V10/R11-L222-INVENTAR-LOESCHEN.json) : la modale rend EXACTEMENT « Artikel wirklich aus dem Inventar entfernen? » avec 0 input et deux boutons (Abbrechen, OK, loschen) -- contientNomArticle:false, contientStock:false. Rien ne dit QUEL article va disparaitre, ni son stock, ni ce qu il emporte, dans un tableau de 25 lignes ou 25 corbeilles se ressemblent. Cause au code : src/legacy/App.jsx l.6430, invLoeschen = async(id) => { if(!await frage({titel:tt(\"Artikel wirklich aus dem Inventar entfernen?\")}))return; ... } -- un seul champ titel, ni text ni details : la boite NE PEUT PAS nommer sa cible quel que soit l ecran. C est la forme exacte du n261 (la portee d un geste destructeur se calcule et s annonce AVANT la confirmation) sur une porte qu il n avait pas visitee -- le CONTRASTE est mesure dans la MEME session : la suppression d une position de plan nomme l article et la Baustelle, la suppression d une Baustelle nomme sa cible ET enumere ce qu elle emporte ET exige le mot LOESCHEN, le Storno d une Ausgabe nomme deja sa cible et sa portee (TEST 64). Seule la corbeille d un article d inventaire reste muette. Geste joue en toute securite : cible verifiee au tr avant le clic (cibleAvant), Abbrechen clique (jamais OK), sol rendu identique avant/apres (cibleApres === cibleAvant, solRenduIntact:true), 0 erreur console.","preuve":"docs/AUTOPILOT/V10/R11-L222-INVENTAR-LOESCHEN.json (rapport complet) + capture r11-l222-modale-suppression.jpeg (racine du depot, non committee -- fichier de travail local). Sonde : scripts/v10/tmp/r11-l222-inventar-loeschen-probe.mjs.","voie":"Defaut nomme n391 (aucun code touche -- tick de MESURE). RETEST-QUEUE.md l.222 reste RESERVE mais porte desormais le numero : un tick de JUGEMENT doit faire rendre a la boite le nom, le stock et le nombre de mouvements que l article emporte, a la maniere de la boite de suppression de Baustelle (meme composant Bestaetigen, memes props text/details deja disponibles -- il suffit de les remplir dans invLoeschen, App.jsx l.6430). Aucune regle metier en jeu : garde d implementation pure."}
 
-Les clauses citees, verbatim :
-
-[→ (23) Le KRAFTSTOFF-MANAGER a accès COMPLET au FUHRPARK, mais en LECTURE
-   SEULE (nur lesen) : il voit tout (véhicules, Zuordnungen, TÜV/Wartung,
-   Ereignisse, Fahrten, Versicherungen, Kfz-Kosten, Postfach, Führerscheine,
-   ADAC, protocoles) et ne peut RIEN modifier.]
-
----
-
-## Dictée du 25.07.2026 — Kraftstoff-Differenz, Lohn et conversation du Beleg
-
-« le montant de differenz peu etre zurucksezbar lorsquon coupe ca sur le salaire ou lorsqua la prochaine demande la difference est couper..le montant abweichung doit pouvoir remonter dans  le lohn de la personne..si c est confirmer comme Coupure par le lohn manager le montant e zurucksztezen »
-
-[→ (174) LA CAMPAGNE COMMENCE PAR UN MITARBEITER-TEST PLANIFIABLE.
-   Décision de Wilfrid, 27.08.2026, verbatim : « pour faire les test il
-   ya falloir dabord commencer par donner des document valide au
-   mitarbeiter test..pour qu il soit planifiable.. ».
-   LA RÈGLE : avant de jouer un scénario de Revier qui exige de
-   planifier quelqu'un, le worker SÈME un Mitarbeiter de test (`P-*`,
-   discipline du semis : fabriqué pour jouer une unité, effacé après,
-   sol rendu) et lui donne des documents Pflicht VALIDES par les
-   écrans de la Verwaltung — pour qu'il soit PLANIFIABLE et que la
-   porte du planning (Wortlaut 165) l'accepte. Les 69 salariés réels
-   et leurs documents ne sont JAMAIS touchés (état d'exploitation,
-   à la direction). Le même Mitarbeiter-test sert de véhicule aux
-   verdicts d'écran de toute la chaîne : planification, Bestätigung,
-   heures, Lohn, Nachweis.]
+(aucune clause citee par l'entree)
 
 CE QUE LES CAMPAGNES ANTERIEURES DISENT DEJA DE CE FAIT (n372) :
 
-    docs/AUTOPILOT/V10/REGISTER/KONSTATE.jsonl:82 — …2026-08-28T09:55:19.709Z","art":"konstat","schluessel":"R12|test-70-tuev-wartung-echelons-confirme-vert-a-lecran","revier":"R12","was":"TEST 70 (Flotte, TUEV, Wartung), REJOUE A L'ECRAN, VERT. Sonde committee 23b802a7 (scripts/v10/oeil/r12-test70-tuev-wartung-probe.mjs) avait pose trois etats succes…
-    docs/TEST-ULTIME/RETEST-QUEUE.md:240 — …RZEUGE (44)`, confirmé sur **six** surfaces indépendantes (`Fahrzeugliste` 44, `ZUORDNUNG — AUTO ↔ MITARBEITER (44)`, `ÜBERGABE / RÜCKGABE JE FAHRZEUG (44)`, `FAHRZEUGPOSTFACH — JE FAHRZEUG (44)`, `ADAC-SCHUTZ 0/44`, `Fahrten je Fahrzeug` 44 blocs) et `P-TEST71` = **0 occurrence** partout, y compris…
+    docs/TEST-ULTIME/SZENARIEN.md:90 — …*. **Deux constats adjacents non tranchés** : (a) `P2` — la boîte de suppression d'un **article d'inventaire** ne nomme **pas sa cible** (« Artikel wirklich aus dem Inventar entfernen? »), là où les trois autres boîtes destructrices du même tick nomment la leur — forme du `n°261` sur une porte qu'il…
+    docs/AUTOPILOT/V10/REGISTER/KONSTATE.jsonl:73 — …ent ne pouvait que soupconner). Capture r08-e5-confirmation-suppression.jpeg. Meme scenario deja rencontre et CLOS le 22.08 (RETEST-QUEUE.md l.226, TEST 68, n326) : le bouton nomme desormais sa vraie portee (title dynamique 'Letzte Schicht dieses Kastens -- loescht die Baustelle in der ganzen Anwend…
+    docs/AUTOPILOT/V10/REGISTER/KONSTATE.jsonl:131 — …js#stornoKaskade. Un clic sur 'Position entfernen' ouvre la boite 'Position entfernen?' qui NOMME sa cible exacte (article · baustelle), cliquee et confirmee : la position disparait de la cascade (4->3), AUCUNE ecriture sur le stock reel (state:material.bewegungen=130 et P-TEST40-Kegel.bestand=10, I…
+    docs/TEST-ULTIME/PASS-REGISTRY.md:1726 — | TEST 67 · la boîte de suppression nomme sa cible et exige un motif `trim` | **PASS-JOUE** *(corroboration, non re-jouée pour elle-même)* | modale `🗑 Unterkunft wirklich löschen?` | cible nommée (`P-TEST67-UNTERKUNFT`) + portée annoncée ; `""` → `OK, löschen` **`disabled:true`** ; **`"   "` (`leng…
+    docs/TEST-ULTIME/RETEST-QUEUE.md:226 — …elle-même. Le **Wortlaut 40** (réaffirmé 04.08) veut qu'une suppression manuelle exclue TOUT dans toute l'application, et la boîte **nomme sa cible, compte ses Kästen, avertit de l'irréversibilité et exige le mot** (`n°261` tenu). Le défaut n'était pas dans la boîte : il était dans le **libellé du b…
+    docs/TEST-ULTIME/RETEST-QUEUE.md:246 — | **P3** | **NEUVE — la boite de suppression d un document ne nomme pas sa cible** | Mesure le 22.08 au retour a l etat A du differentiel `n°335` : le geste `🗑` sur une piece du `Unterlagenkasten` ouvre `🗑 Dokument wirklich entfernen?` — **ni le type, ni le porteur, ni la date d expiration**. L ut…
+    docs/TEST-ULTIME/SZENARIEN.md:88 — …du 21.08 05:23), et une **seconde** sortie ouverte du même article vivait à côté (`3 · T12-C · Alex Nguefack`, du 20.08) — c'est elle qui rend la clause ⑤ jouable. **① MOTIF OBLIGATOIRE, EN TROIS TEMPS À L'ATTRIBUT** : champ vide → `Stornieren` **`disabled: true`** ; **trois espaces** (`"   "`, rel…
+    docs/TEST-ULTIME/SZENARIEN.md:91 — …**aucune écriture orpheline, aucun acte sans trace**. **LA BOÎTE DE SUPPRESSION EST UNE PORTE MODÈLE** : elle **nomme sa cible** et annonce sa portée avant le geste (**`n°261` repayé** sur une porte non visitée), elle **exige un motif dont la garde est un `trim`** (vide → `disabled:true` ; **trois…
+    docs/TEST-ULTIME/SZENARIEN.md:92 — …, réel**. **`Abbrechen`**, renommage en `P-TEST68-TEMP` (la boîte annonce alors **`1`**), puis suppression de celui-là. **Aucun `n<NNN>` : la suppression n'a PAS été jouée, délibérément.** File `P1`. Au crédit de la porte : elle nomme sa cible, énumère sa portée, avertit et exige `LÖSCHEN` — c'est c…
+    docs/TEST-ULTIME/SZENARIEN.md:33979 — La boîte de suppression d'un **article d'inventaire** ne nomme **pas sa
 
 Un fait deja constate ne se re-declare pas : il se CITE, et le tick
 juge ce qui a CHANGE depuis. Ces lignes sont servies, jamais jugees ;
@@ -43,4 +25,4 @@ va les lire a la source avant d'ecrire qu'un fait est neuf.
 
 Le contrat du worker : docs/AUTOPILOT/V10/PROMPT-MOTEUR.md.
 A la cloture : une entree de cloture (art clot) au registre qui a
-porte ce fait, citant le schluessel "R12|test-73-fahrzeugpostfach-adac-versicherung-joue-et-vert-a-lecran".
+porte ce fait, citant le schluessel "R11|la-boite-de-suppression-dun-article-dinventaire-ne-nomme-pas-sa-cible".
