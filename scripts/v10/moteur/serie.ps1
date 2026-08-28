@@ -353,6 +353,15 @@ while ($true) {
     $nom = if ($klasse) { $klasse.klasse } else { "FEHLER" }
     Log "TICK fini: classe $nom (exit $($proc.ExitCode)). Journal du worker: $ausLog"
 
+    # L'ECLUSE SE REND ICI, avant les attentes (mesure du 28.08 : les
+    # Start-Sleep du switch — 5/15/45 min, une limite d'usage — vivent
+    # DANS le try, et le finally ne rendait D qu'apres. La serie tenait
+    # donc la voie du changement pendant qu'elle DORMAIT : l'ingestion
+    # attendait un verrou que personne n'utilisait, et un constat de la
+    # ronde — la garde des migrations, ce matin — restait dans sa boite.
+    # Le finally reste comme filet : gib est idempotent.
+    MoteurCli "schleuse-gib" @("D", "serie") $null | Out-Null
+
     # lecon 10 : chaque classe a sa suite, jamais une retentative aveugle.
     switch ($nom) {
       "OK"    { $fehlerFolge = 0 }

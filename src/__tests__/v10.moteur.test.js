@@ -749,3 +749,17 @@ describe("v10 · la ronde est VRAIMENT parallele (28.08)", () => {
     expect(r).toContain("abattu");
   });
 });
+
+describe("v10 · l'ecluse ne dort jamais tenue (28.08)", () => {
+  it("㊲ la serie rend D AVANT ses attentes, le finally n'est qu'un filet", () => {
+    const s = readFileSync(join(RACINE, "scripts/v10/moteur/serie.ps1"), "utf8");
+    // Les Start-Sleep du switch (5/15/45 min, une limite d'usage) vivent
+    // dans le try : le finally ne rendait D qu'APRES. La serie tenait la
+    // voie du changement en DORMANT, et un constat de la ronde restait
+    // dans sa boite — la garde des migrations l'a paye ce matin.
+    const idx = s.indexOf("TICK fini: classe");
+    const bloc = s.slice(idx, idx + 900);
+    expect(bloc, "le gib suit immediatement le classement").toContain('MoteurCli "schleuse-gib" @("D", "serie")');
+    expect(bloc.indexOf("schleuse-gib"), "avant le switch des attentes").toBeLessThan(bloc.indexOf("switch ($nom)"));
+  });
+});
