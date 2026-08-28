@@ -91,7 +91,11 @@ export function schreibeEintrag(nom, eintrag = {}) {
     // fait mis de cote se ferait re-constater en boucle, ce que la mise
     // de cote existe precisement pour empecher.
     const beiseite = new Set(zurueckgestellteEintraege(nom).map((e) => e.schluessel));
-    const neuerFakt = !["clot", "zurueckgestellt", "wiederaufnahme"].includes(eintrag.art);
+    // `eingeordnet` ne DECLARE pas un fait : il reconnait qu'une entree
+    // deja au registre etait un rapport, pas un defaut. Sans cette
+    // ligne, la garde du doublon le refusait — et le tri restait
+    // impossible sur tout ce qui etait deja depose.
+    const neuerFakt = !["clot", "zurueckgestellt", "wiederaufnahme", "eingeordnet"].includes(eintrag.art);
     if (neuerFakt && offen.has(eintrag.schluessel))
       throw new Error(`Deja au registre, ouvert : ${eintrag.schluessel} (${offen.get(eintrag.schluessel)}). `
         + "Une entree de cloture (art:'clot') le citera ; jamais un doublon.");
@@ -134,7 +138,26 @@ export function schreibeEintrag(nom, eintrag = {}) {
 //  sa cause a disparu, ou quand Wilfrid a repondu. Le registre reste
 //  append only : on n'efface pas, on ecrit la suite.
 // ============================================================
-const AUS_DER_REIHE = new Set(["clot", "zurueckgestellt"]);
+// ============================================================
+//  UN RAPPORT N'EST PAS UN CONSTAT (29.08) — LE TRI QUI SOULAGE.
+//
+//  Mesure qui l'a motive : 73 entrees dans la file du correcteur, dont
+//  la plupart n'etaient PAS des defauts — « test-73-joue-et-vert »,
+//  « a1-matrice-complete-vertes-a-lecran ». Des PREUVES deposees par
+//  les mesureurs, precieuses, mais qui se faisaient passer pour du
+//  travail : le correcteur ouvrait chaque entree pour decouvrir quatre
+//  fois sur cinq qu'il n'y avait rien a corriger. Du temps de juge
+//  depense a trier.
+//
+//  `bericht` : une preuve. Elle entre au registre, se relit, se cite —
+//  et n'entre JAMAIS dans la file de travail.
+//  `eingeordnet` : le classement APRES COUP d'un konstat qui etait en
+//  realite un rapport. Le registre est append only : on ne reecrit pas
+//  l'entree, on ecrit qu'elle a ete reconnue pour ce qu'elle est.
+//  Ni l'un ni l'autre ne CLOT quoi que ce soit : rien n'est juge ici,
+//  rien n'est efface, et un vrai defaut mal classe se re-constate.
+// ============================================================
+const AUS_DER_REIHE = new Set(["clot", "zurueckgestellt", "bericht", "eingeordnet"]);
 
 export function offeneEintraege(nom) {
   const offen = new Map();
@@ -148,6 +171,13 @@ export function offeneEintraege(nom) {
 
 /** Les faits MIS DE COTE et pas encore repris : ni clos, ni dans la
  *  file. Le digest les montre, Wilfrid les voit, et rien ne les oublie. */
+/** Les PREUVES du registre : ce que les mesureurs ont depose de VERT.
+ *  Elles ne sont pas du travail, elles sont de la memoire — le digest
+ *  les montre, le deja-vu les retrouve, le correcteur ne les ouvre pas. */
+export function berichte(nom) {
+  return liesRegister(nom).filter((e) => e.art === "bericht" || e.art === "eingeordnet");
+}
+
 export function zurueckgestellteEintraege(nom) {
   const beiseite = new Map();
   for (const e of liesRegister(nom)) {

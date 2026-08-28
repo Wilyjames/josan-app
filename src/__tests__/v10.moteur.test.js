@@ -942,3 +942,25 @@ describe("v10 · aucune mesure ne s'ignore (29.08)", () => {
     expect(cli).toMatch(/n'est pas lue par la machine mais REDONNEE au worker/);
   });
 });
+
+describe("v10 · un rapport n'est pas un constat (29.08)", () => {
+  it("㊿ une preuve reste au registre mais n'entre jamais dans la file", async () => {
+    const { berichte, offeneEintraege } = await import("../../scripts/v10/greffier/register.mjs");
+    // Mesure qui l'a motive : 73 entrees dans la file du correcteur, dont
+    // la plupart etaient des PREUVES (« test-73-joue-et-vert »). Il les
+    // ouvrait une par une pour decouvrir qu'il n'y avait rien a corriger.
+    schreibeEintrag("konstate", { art: "konstat", schluessel: "nA|vrai-defaut", was: "un defaut" });
+    schreibeEintrag("konstate", { art: "bericht", schluessel: "rB|test-vert", was: "une preuve" });
+    expect(offeneEintraege("konstate").map((e) => e.schluessel)).toEqual(["nA|vrai-defaut"]);
+    expect(berichte("konstate")).toHaveLength(1);
+
+    // Le classement APRES COUP : le registre est append only, on ne
+    // reecrit pas l'entree — on ecrit qu'elle a ete reconnue pour ce
+    // qu'elle est. Et cela ne CLOT rien : rien n'est juge, rien n'efface.
+    schreibeEintrag("konstate", { art: "konstat", schluessel: "rC|autre-vert", was: "rapport depose en konstat" });
+    expect(offeneEintraege("konstate")).toHaveLength(2);
+    schreibeEintrag("konstate", { art: "eingeordnet", schluessel: "rC|autre-vert", was: "etait un rapport" });
+    expect(offeneEintraege("konstate").map((e) => e.schluessel)).toEqual(["nA|vrai-defaut"]);
+    expect(berichte("konstate")).toHaveLength(2);
+  });
+});
