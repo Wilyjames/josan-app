@@ -351,3 +351,4 @@ try {
   const cible = join(repo, "docs", "AUTOPILOT", "V10", "R07-A4-ECHEANCE-DECLENCHEUR.json");
   writeFileSync(cible, JSON.stringify(rapport, null, 1), "utf8");
   await schliessen();
+}
