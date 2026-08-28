@@ -29,7 +29,7 @@
 //     rester dix jours sans auteur ni date : le mal n'est pas guéri, la
 //     même grille resterait aussi muette pour le PROCHAIN clic.
 // ============================================================
-import { klickText } from "../../gemeinsam.mjs";
+import { klickText, wartenAuf, wartenAufMenue } from "../../gemeinsam.mjs";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -176,11 +176,20 @@ async function assurerAdministrator(page, o) {
   if (!surChoix) {
     const bascule = await klickText(page, "Profil wechseln");
     if (!bascule) { o.mesure("a13_diag_profil_bascule_absente", true); return false; }
-    await o.attendre(1200);
+    // n°387 (28.08) : on attend l'ECRAN DE CHOIX, pas 1200 ms. Cette
+    // fonction dormait un temps fixe puis lisait : dans la course
+    // chargee de la Porte du 28.08 (P7, 543 s), elle a repondu « pas
+    // d'Administrator » sur une production ou il y en avait un, et la
+    // meme sonde rejouee seule a rendu 18/18. Le menu met de 2,2 s a
+    // 8,1 s a se rendre — mesure le meme matin.
+    await wartenAuf(page, () => !document.querySelector(".side-nav"), 20);
   }
   await klickText(page, "Administrator");
-  await o.attendre(1500);
-  return aProtokoll();
+  // Le menu doit etre FINI (dernier groupe TEAM) avant qu'on conclue
+  // quoi que ce soit de l'absence d'un groupe.
+  await wartenAufMenue(page, 45);
+  return wartenAuf(page, () => [...document.querySelectorAll(".side-grp-h")]
+    .some((b) => /PROTOKOLL/.test((b.innerText || "").trim())), 20);
 }
 
 export const probe = {

@@ -74,18 +74,43 @@ try {
         const msg = await page.evaluate(() => (document.body.innerText.match(/E-Mail oder Passwort falsch|[A-ZÄÖÜ][^\n]{5,80}/) || [""])[0]);
         verdict = "ROUGE"; detail = `la connexion n'aboutit pas — ecran : « ${msg.slice(0, 60)} »`;
       } else {
-        // ATTENDRE QUE L'ÉCRAN SE TAISE, jamais un délai fixe (28.08) :
-        // le premier jet lisait à 2,5 s et criait une régression sur
-        // `chefin` — dont le menu (400 lignes) met ~10 s à se rendre. Un
-        // délai fixe mesure un écran à moitié né. On lit donc jusqu'à ce
-        // que deux lectures consécutives donnent la même longueur.
-        let stable = 0, avant = -1;
-        for (let i = 0; i < 30 && stable < 2; i++) {
-          await new Promise((s) => setTimeout(s, 1000));
-          const n = await page.evaluate(() => document.body.innerText.length);
-          stable = n === avant ? stable + 1 : 0;
-          avant = n;
+        // ============================================================
+        //  n°387 (28.08) — ON ATTEND LE FAIT QU'ON VA LIRE, JAMAIS UN
+        //  ÉCRAN QUI SE TAIT.
+        //
+        //  Le jet précédent attendait que `innerText` cesse de grandir :
+        //  deux longueurs égales à une seconde d'intervalle valaient
+        //  « rendu fini ». Or ce rendu avance par PALIERS. À 05:45, la
+        //  sonde a lu `master` et `einsatzleiter` dans un palier et a
+        //  crié la régression — ROUGE 2/5. Rejouée à 05:49 sur la MÊME
+        //  production, avec les cinq comptes vérifiés INTACTS en base
+        //  (auth présent, confirmé, non banni ; profil role=disposition,
+        //  drole et droles alignés, aktiv=true), elle a rendu VERT 5/5.
+        //  Un instrument qui rougit au hasard rend aussi VERT au hasard :
+        //  son vert ne prouvait rien — et c'est ce vert-là que le
+        //  vollzug du n°369 citait comme preuve du côté « celui qui
+        //  devait garder a gardé ».
+        //
+        //  L'ANCRE : le menu se termine par le groupe TEAM
+        //  (src/legacy/App.jsx l.1231 — « Mein Konto » puis
+        //  « Showroom »), et les CINQ rôles le portent : DISPO_ALLOW
+        //  donne `konto` et `showroom` à tous. Tant qu'elle manque, le
+        //  menu n'est pas fini ; quand elle est là, tout ce qui la
+        //  PRÉCÈDE — le groupe VERWALTUNG et ses libellés de paie
+        //  compris — est déjà rendu. On attend donc un FAIT, pas un
+        //  silence, et son absence devient un ROUGE QUI SE NOMME au lieu
+        //  d'un « aucun libellé » qui se lit comme un droit perdu.
+        // ============================================================
+        const t0 = Date.now();
+        let ancre = false;
+        for (let i = 0; i < 60 && !ancre; i++) {
+          ancre = await page.evaluate(() => {
+            const t = document.body.innerText;
+            return t.includes("Mein Konto") && t.includes("Showroom");
+          });
+          if (!ancre) await new Promise((s) => setTimeout(s, 1000));
         }
+        const msAncre = Date.now() - t0;
         const offert = await page.evaluate(() => {
           const clefs = new Set();
           for (const el of document.querySelectorAll("[data-view], [data-v], button, a, li")) {
@@ -110,8 +135,15 @@ try {
         const libelles = /Lohn \(automatisch\)|Lohnabrechnungen|Lohn-Monat|Stundenl(ö|oe)hne/i.test(offert.texte);
         const attenduVisible = paieSoll.length > 0;
         const ok = offert.clefs.length ? (paieVu.length > 0) === attenduVisible : libelles === attenduVisible;
-        verdict = ok ? "vert " : "ROUGE";
-        detail = `SOLL ${paieSoll.length ? paieSoll.join("+") : "aucune vue de paie"} · LU ${offert.clefs.length ? (paieVu.join("+") || "aucune") : (libelles ? "libelles de paie presents" : "aucun libelle de paie")}`;
+        // L'ANCRE MANQUANTE N'EST PAS UN DROIT PERDU : elle est un ecran
+        // jamais rendu, et elle se dit avec ce mot-la. Sans cette
+        // distinction, la sonde du n°387 rendait le meme « aucun
+        // libelle de paie » pour une regression de droits et pour une
+        // lecture trop tot — deux faits opposes sous une seule phrase.
+        verdict = !ancre ? "ROUGE" : (ok ? "vert " : "ROUGE");
+        detail = !ancre
+          ? `le MENU ne s'est jamais rendu — l'ancre « Mein Konto » + « Showroom » manque encore apres ${Math.round(msAncre / 1000)} s ; aucun droit n'est conclu`
+          : `SOLL ${paieSoll.length ? paieSoll.join("+") : "aucune vue de paie"} · LU ${offert.clefs.length ? (paieVu.join("+") || "aucune") : (libelles ? "libelles de paie presents" : "aucun libelle de paie")} · menu rendu en ${(msAncre / 1000).toFixed(1)} s`;
       }
     } catch (e) { verdict = "ROUGE"; detail = `exception : ${String(e).slice(0, 120)}`; }
     if (verdict.trim() === "ROUGE") rouges += 1;

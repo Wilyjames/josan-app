@@ -2672,3 +2672,91 @@ tick de mesure), A10 à A12, Wortlaut 35 (A15, seul restant de la
 liste : aucune fonction sans code, nulle part — jamais rejoué par une
 sonde dédiée), le transversal du lieu, puis deux passages sans défaut
 neuf avant que R01 puisse prétendre à SEC.
+
+## 28.08 matin (tick de JUGEMENT) — n°369 clos par la porte que l'app utilise vraiment, et n°387 : trois instruments qui dormaient au lieu de regarder
+
+DOSSIER : le vollzug K-0061, c'est-à-dire la fermeture de l'inscription
+sur le projet de production, exécutée la nuit même sur ordre de Wilfrid.
+Un tick de jugement ne re-déclare pas un fait déjà constaté : il juge ce
+qui a changé, et il POUSSE le fait à travers les modules que ses effets
+touchent (Wortlaut 176).
+
+CE QUE LE VOLLZUG AVAIT PROUVÉ, ET LA PORTE QU'IL AVAIT MANQUÉE. Il
+montrait que `POST /auth/v1/admin/users` crée encore un compte, et il en
+concluait « le seul chemin de compte reste l'invitation ». La phrase est
+juste. Elle n'avait jamais été éprouvée : l'app n'appelle pas cette
+porte-là. `admin-accounts` (l.101 et l.177) appelle `inviteUserByEmail`
+et `resetPasswordForEmail`, donc `/auth/v1/invite` et `/auth/v1/recover`.
+Ce sont ces deux-là que la fermeture pouvait casser. Elles rendent toutes
+deux HTTP 500 « Error sending invite email » / « Error sending recovery
+email » sur une adresse en `.invalid` : la porte a ACCEPTÉ, seul l'envoi
+a échoué. Un 422 « Signups not allowed » aurait dit l'inverse, et c'est
+exactement ce que rend le `signup` anonyme joué depuis la page avec la
+clé que le bundle publie. Le différentiel tient donc des deux côtés,
+sans qu'un seul courriel réel soit parti.
+
+PUIS LE BOUTON, PARCE QU'UN BANC N'EST PAS UN NAVIGATEUR. Master connecté
+en production, écran « Mein Konto » puis « TEAM & ROLLEN », l'adresse
+frappée au clavier, clic sur « Einladen ». Le toast, lu dans son élément
+et non dans le texte de la page (qui porte déjà la phrase de la promesse
+et l'attrapait à sa place) : « Error sending invite email ». Le même
+écran affiche mot pour mot « Zugang nur auf Einladung — niemand kann
+sich selbst registrieren. » Cette phrase était FAUSSE jusqu'à 05:15 ce
+matin. Elle est vraie depuis. Sol rendu : 19 comptes et 19 profils avant
+comme après.
+
+n°387 — L'INSTRUMENT QUI RÉPOND AU HASARD. Le vollzug citait « sonde
+rollen-probe VERT 5/5 » comme preuve du côté « celui qui devait garder a
+gardé ». Rejouée trente minutes plus tard sur la même production, la même
+sonde a rendu ROUGE 2/5. Mesuré entre les deux, le sol était intact : 19
+comptes auth, les cinq `p-rolle-*` présents, confirmés, non bannis,
+profil `role=disposition`, `drole` et `droles` alignés, `aktiv=true`. Et
+le bundle servi est `index-BY3LVR9k.js` avant comme après, le seul commit
+touchant `src/` depuis la dernière Porte VERTE étant un fichier de test.
+Ce n'était donc pas une régression : c'était l'instrument. La cause,
+chiffrée sur quinze lectures : le menu latéral met de 2,2 s à 8,1 s à se
+rendre selon le passage. L'ancienne attente était « deux longueurs de
+`innerText` égales à une seconde d'intervalle », et le rendu avance par
+paliers.
+
+LA PORTÉE EST PLUS LARGE QU'UNE SONDE, et c'est le vrai coût de ce
+défaut : un instrument qui rougit au hasard rend aussi VERT au hasard.
+Son vert ne prouvait rien. La Porte du même matin l'a montré la même
+heure : P7 ROUGE sur `lohn-verlauf-temoin`, verte 18/18 rejouée seule.
+
+UN ROUGE PEUT EN CACHER DEUX. En réparant la navigation de
+`lohn-wortlaut35-psa-code` (une sonde jamais committée, orpheline d'un
+worker mort), deux fautes de plus sont tombées à découvert. D'abord un
+couplage que personne n'avait écrit : elle ne passait que lorsqu'une
+sonde ANTÉRIEURE avait choisi le profil pour elle, l'ordre alphabétique
+mettant `lohn-verlauf-temoin` devant. Ensuite un SOLL recopié à la main :
+son catalogue marquait « 300 SAS » comme Sakra, alors que `isSakraFn`
+(src/lib/lohn.js l.302) ne rend vrai que pour 150 et 175. L'écran avait
+raison, l'instrument avait tort. Le catalogue est désormais IMPORTÉ de la
+source, comme `rollen-probe` importe déjà `DISPO_ALLOW`.
+
+L'OUTIL COMMUN, dans `scripts/v10/gemeinsam.mjs` : `wartenAuf` (attendre
+que la page réponde vrai, avec un plafond, et dire `false` si le fait
+n'est jamais venu), `wartenAufMenue` (le menu est fini quand son DERNIER
+groupe est là, TEAM et ses deux entrées que les cinq rôles portent) et
+`menueBereit` (deux états possibles, jamais supposés : le menu est là, ou
+l'app affiche « Profil wählen » et il n'y a AUCUN menu tant qu'un profil
+n'est pas choisi). Et une distinction que l'ancien code ne faisait pas :
+l'absence d'ancre se dit maintenant « le menu ne s'est jamais rendu »,
+jamais « aucun libellé de paie », qui se lisait comme un droit perdu.
+
+VERT APRÈS ROUGE, chacun sur la production : `rollen-probe` rejouée trois
+fois de suite, VERT 5/5 les trois fois (quinze lectures de rôle, aucune
+rouge) ; `lohn-verlauf-temoin` VERT 18/18 ; `lohn-wortlaut35-psa-code`
+VERT 5/5. Et la Porte, huit marches en DEPLOY, VERTE : P7 SCHIRM
+production vert en 536 s, 28 sondes jouées, AUCUNE sautée, dans la même
+course chargée qui rougissait.
+
+CE QUI N'A PAS ÉTÉ JOUÉ, ET SON MOTIF : l'invitation avec une adresse
+RÉELLE, la seule qui ferait naître un compte pour de bon, aurait envoyé
+un vrai courriel à une vraie boîte. Et les vingt-cinq autres sondes
+SCHIRM n'ont pas été relues une à une à la recherche du même motif :
+seules celles qui ont rougi ce matin ont été instruites. Le motif est
+nommé au registre pour qu'il se cherche, et l'outil de la réparation est
+commun, donc disponible à toutes.
+

@@ -275,6 +275,63 @@ export async function sitzungAmSchirm(page, opts = {}) {
 // ============================================================
 export const warten = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// ============================================================
+//  n°387 (28.08) — ON ATTEND UN FAIT, JAMAIS UNE DURÉE.
+//
+//  Mesuré ce jour-là, en production, sur le même écran et sans qu'une
+//  ligne d'app ait changé : le menu latéral met entre 2,2 s et 8,1 s à
+//  se rendre selon le passage (quinze lectures, cinq rôles, trois
+//  rejeux). Tout instrument qui dort un temps FIXE puis lit tombe donc
+//  juste ou faux au hasard — et un instrument qui rougit au hasard rend
+//  aussi VERT au hasard : son vert ne prouve rien. Trois l'ont montré
+//  le même matin (`rollen-probe`, `lohn-verlauf-temoin`,
+//  `lohn-wortlaut35-psa-code`), chacun rouge dans une course chargée et
+//  vert rejoué seul.
+//
+//  `wartenAuf` attend que la page RÉPONDE VRAI, jusqu'à un plafond, et
+//  dit `false` si le fait n'est jamais venu : une absence NOMMÉE, qui
+//  ne se confond plus avec une lecture trop tôt.
+// ============================================================
+export async function wartenAuf(page, pruefung, sekunden = 45, pas = 500) {
+  const fin = Date.now() + sekunden * 1000;
+  for (;;) {
+    let ok = false;
+    try { ok = await page.evaluate(pruefung); } catch { ok = false; }
+    if (ok) return true;
+    if (Date.now() > fin) return false;
+    await warten(pas);
+  }
+}
+
+/** Le menu latéral est FINI de se rendre : son DERNIER groupe est là.
+ *  C'est le groupe TEAM — « Mein Konto » puis « Showroom »
+ *  (src/legacy/App.jsx l.1231) — et les profils de la Disposition le
+ *  portent tous (DISPO_ALLOW donne `konto` et `showroom` à chacun).
+ *  Quand il est là, tout ce qui le précède est déjà rendu : on peut
+ *  cliquer dans le menu sans viser un élément qui n'existe pas encore. */
+export async function wartenAufMenue(page, sekunden = 45) {
+  return wartenAuf(page, () => {
+    const t = document.body.innerText;
+    return t.includes("Mein Konto") && t.includes("Showroom");
+  }, sekunden);
+}
+
+/** n°387, second visage — L'ECRAN EST-IL SEULEMENT CLIQUABLE ?
+ *  Deux etats possibles, et une sonde ne doit en supposer aucun : ou le
+ *  menu lateral est la, ou l'app affiche « Profil wählen » et il n'y a
+ *  AUCUN menu tant qu'un profil n'est pas choisi. `lohn-wortlaut35-psa-code`
+ *  cliquait sans le savoir : elle ne passait que lorsqu'une sonde
+ *  ANTERIEURE avait choisi le profil pour elle (l'ordre alphabetique
+ *  mettait `lohn-verlauf-temoin` devant). Le jour ou celle-la a echoue,
+ *  celle-ci a echoue aussi — deux rouges, une seule cause, et un couplage
+ *  que personne n'avait ecrit. Chaque sonde se rend donc son propre sol. */
+export async function menueBereit(page, sekunden = 45, profil = "Administrator") {
+  if (await wartenAufMenue(page, 3)) return true;
+  const surChoix = await wartenAuf(page, () => !document.querySelector(".side-nav"), 10);
+  if (surChoix) await klickText(page, profil);
+  return wartenAufMenue(page, sekunden);
+}
+
 export async function klickText(page, txt, { genau = false, tag = null, nth = 0 } = {}) {
   const ok = await page.evaluate((txt, genau, tag, nth) => {
     const sel = tag || "button, a, [role=button], [role=tab], li, div[onclick], summary, label";
