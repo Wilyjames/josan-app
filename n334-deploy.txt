@@ -1,0 +1,227 @@
+
+> josan-app@0.0.0 deploy
+> npm run build && node scripts/deploy-guard.mjs produktion && npx wrangler deploy
+
+
+> josan-app@0.0.0 build
+> vite build && node scripts/sw-version.mjs
+
+[36mvite v8.1.4 [32mbuilding client environment for production...[36m[39m
+[2Ktransforming...✓ 793 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                     7.44 kB │ gzip:   2.35 kB
+dist/assets/pdf.worker.min-CHFwMXne.mjs         1,262.39 kB
+dist/assets/pdf.worker.min-C8Ts8bNu.js              0.06 kB │ gzip:   0.08 kB
+dist/assets/typeof-B5XbjTb1.js                      0.27 kB │ gzip:   0.16 kB
+dist/assets/kontakt-ChmGijJX.js                     0.29 kB │ gzip:   0.19 kB
+dist/assets/frage-CugNs1r0.js                       0.37 kB │ gzip:   0.28 kB
+dist/assets/realtimeTabellen-C8CclQf_.js            0.80 kB │ gzip:   0.45 kB
+dist/assets/dienste-CLYE4AsR.js                     0.96 kB │ gzip:   0.52 kB
+dist/assets/herkunft-D8nWARsi.js                    0.99 kB │ gzip:   0.53 kB
+dist/assets/preload-helper-Czpn1I53.js              1.19 kB │ gzip:   0.67 kB
+dist/assets/rolldown-runtime-DAXXjFlN.js            1.26 kB │ gzip:   0.70 kB
+dist/assets/befehle-CemVwCAK.js                     1.96 kB │ gzip:   0.96 kB
+dist/assets/hooks-zFp9bqv2.js                       2.17 kB │ gzip:   0.75 kB
+dist/assets/export-BMao4LsW.js                      2.21 kB │ gzip:   1.01 kB
+dist/assets/format-CBScPOir.js                      2.22 kB │ gzip:   1.14 kB
+dist/assets/logic-Dvij0Xzg.js                       2.49 kB │ gzip:   1.27 kB
+dist/assets/funktionen-i2OvKYsD.js                  2.51 kB │ gzip:   1.10 kB
+dist/assets/DateiVorschau-DiS6e3oe.js               2.53 kB │ gzip:   1.17 kB
+dist/assets/verlauf-P74wYy2X.js                     2.74 kB │ gzip:   1.30 kB
+dist/assets/files-eVkPRE5K.js                       2.93 kB │ gzip:   1.47 kB
+dist/assets/broadcast-8y20oSes.js                   2.96 kB │ gzip:   1.33 kB
+dist/assets/dates-JemHdhfl.js                       3.03 kB │ gzip:   1.14 kB
+dist/assets/konsequenzen-D_pbEiJU.js                3.16 kB │ gzip:   1.49 kB
+dist/assets/geo-Daf2G-G3.js                         3.21 kB │ gzip:   1.51 kB
+dist/assets/storage-BlhqIJTo.js                     4.04 kB │ gzip:   1.81 kB
+dist/assets/logic-Kssk-azZ.js                       4.37 kB │ gzip:   1.99 kB
+dist/assets/hooks-DYxr09ft.js                       4.53 kB │ gzip:   1.65 kB
+dist/assets/backendFlag-Du5hdqRH.js                 4.57 kB │ gzip:   2.05 kB
+dist/assets/repository-DFC0lEMV2.js                 4.97 kB │ gzip:   2.25 kB
+dist/assets/repository-CC_gLnWj.js                  5.81 kB │ gzip:   2.53 kB
+dist/assets/MaterialLage-BHYuxGJf.js                6.38 kB │ gzip:   1.86 kB
+dist/assets/logic-CEwvxycs.js                       6.54 kB │ gzip:   2.62 kB
+dist/assets/repository-C8NAJ9am.js                  7.29 kB │ gzip:   3.24 kB
+dist/assets/geld-BMSgiQtf.js                        7.59 kB │ gzip:   3.35 kB
+dist/assets/repository-Cvp64hGd.js                  7.82 kB │ gzip:   3.40 kB
+dist/assets/react-6VEytVQP.js                       7.89 kB │ gzip:   2.99 kB
+dist/assets/lohn-B3s948fp.js                        8.49 kB │ gzip:   3.71 kB
+dist/assets/useQuery-B7CD6MCu.js                    9.12 kB │ gzip:   3.35 kB
+dist/assets/repository-Dk9y-1f7.js                  9.17 kB │ gzip:   3.15 kB
+dist/assets/nachweisPdf-BW9JQmPZ.js                 9.23 kB │ gzip:   3.54 kB
+dist/assets/AbwesenheitenView-m-ttoEnC.js           9.38 kB │ gzip:   3.47 kB
+dist/assets/VerlaufView-BbHFrfBK.js                 9.66 kB │ gzip:   3.48 kB
+dist/assets/roles-BjIoJGhX.js                       9.71 kB │ gzip:   3.21 kB
+dist/assets/woche-C1B0HBdQ.js                      14.95 kB │ gzip:   6.45 kB
+dist/assets/management-DNcqfeGi.js                 15.83 kB │ gzip:   5.66 kB
+dist/assets/managementRepository-DQc5Ru4u.js       16.67 kB │ gzip:   5.53 kB
+dist/assets/src-BHyPwket.js                        17.24 kB │ gzip:   7.31 kB
+dist/assets/TodoEcke-B7bz0e_U.js                   19.04 kB │ gzip:   5.81 kB
+dist/assets/logic-C2MLkGJ6.js                      20.21 kB │ gzip:   7.18 kB
+dist/assets/repository-DfBZR-YD.js                 20.59 kB │ gzip:   6.96 kB
+dist/assets/repository-Cozv8mP3.js                 21.35 kB │ gzip:   8.07 kB
+dist/assets/hooks-MA2WWgdP.js                      21.38 kB │ gzip:   6.79 kB
+dist/assets/DatencenterView-BcSOb6L8.js            21.91 kB │ gzip:   6.33 kB
+dist/assets/logic-0sLFAbyX.js                      22.95 kB │ gzip:   8.34 kB
+dist/assets/queryClient-DARnRlpT.js                24.51 kB │ gzip:   7.25 kB
+dist/assets/logic-Codu9sXW.js                      25.60 kB │ gzip:   9.59 kB
+dist/assets/repository-k_yMjyFz.js                 26.81 kB │ gzip:   7.92 kB
+dist/assets/purify.es-DuRL7t6i.js                  26.87 kB │ gzip:  10.45 kB
+dist/assets/repository-DukoEseN.js                 28.06 kB │ gzip:   7.46 kB
+dist/assets/jspdf.plugin.autotable-GudEMuKW.js     29.92 kB │ gzip:   9.54 kB
+dist/assets/logic-D-LEzpeO.js                      30.47 kB │ gzip:   9.83 kB
+dist/assets/repository-oVo4Moot.js                 32.20 kB │ gzip:  10.24 kB
+dist/assets/repository-DZzoAGvJ.js                 33.16 kB │ gzip:   9.97 kB
+dist/assets/ProjekteBereich-BF3frtnu.js            34.08 kB │ gzip:   9.12 kB
+dist/assets/repository-CLV0M1Zz.js                 40.24 kB │ gzip:  11.48 kB
+dist/assets/logo-CiEQ7G_f.js                       58.27 kB │ gzip:  43.87 kB
+dist/assets/schichtTor-ByIRBR_a.js                 76.60 kB │ gzip:  27.55 kB
+dist/assets/befehle.metier-r8ZjgqzB.js             97.13 kB │ gzip:  30.39 kB
+dist/assets/index.es-DtTUUMVc.js                  151.36 kB │ gzip:  48.90 kB
+dist/assets/html2canvas-CNGsUNfu.js               199.56 kB │ gzip:  46.78 kB
+dist/assets/sharepoint-DWQ5-vvx.js                233.55 kB │ gzip:  59.10 kB
+dist/assets/styles-XZQwy9v2.js                    284.68 kB │ gzip:  68.62 kB
+dist/assets/jspdf.es.min-B5jCz7QJ.js              398.43 kB │ gzip: 129.19 kB
+dist/assets/pdf-EQHMWEbX.js                       427.54 kB │ gzip: 127.43 kB
+dist/assets/excel-WvgSoxJ-.js                     431.59 kB │ gzip: 144.62 kB
+dist/assets/exceljs.min-BSnPgFSx.js               929.90 kB │ gzip: 256.47 kB
+dist/assets/i18n-JLyx2VHO.js                    1,908.28 kB │ gzip: 713.41 kB
+dist/assets/index-f4r_ElUu.js                   2,033.12 kB │ gzip: 560.72 kB
+
+[33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/supabase.js is dynamically imported by src/data/backendFlag.js, src/data/broadcast.js, src/data/repositories/planung.js, src/modules/bestaetigung/repository.js, src/modules/chat/repository.js, ... but also statically imported by src/AuthGate.jsx, src/legacy/App.jsx, src/main.jsx, dynamic import will not move module into another chunk.
+[39m
+[33m[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/kraftstoff/components/KraftstoffBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/kraftstoff/index.js, dynamic import will not move module into another chunk.
+[39m
+[33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/kraftstoff/components/KraftstoffLeitstand.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/kraftstoff/index.js, dynamic import will not move module into another chunk.
+[39m
+[33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/ln/components/SakraLnBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/ln/index.js, dynamic import will not move module into another chunk.
+[39m
+[33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/ln/components/LnManagementView.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/ln/index.js, dynamic import will not move module into another chunk.
+[39m
+[33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/chat/components/MaChatSchichten.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/chat/index.js, dynamic import will not move module into another chunk.
+[39m
+[33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/unterkunft/components/UnterkunftBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/unterkunft/index.js, dynamic import will not move module into another chunk.
+[39m
+[33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/fuhrpark/components/FuhrparkBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/fuhrpark/index.js, dynamic import will not move module into another chunk.
+[39m
+[33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/fahrgemeinschaft/index.js, dynamic import will not move module into another chunk.
+[39m
+[33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/dateien/components/BaustellenPostfach.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/dateien/index.js, dynamic import will not move module into another chunk.
+[39m
+[33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/verwaltung/components/VerwaltungBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/verwaltung/index.js, dynamic import will not move module into another chunk.
+[39m
+[33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/statistik/components/StatistikBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/statistik/index.js, dynamic import will not move module into another chunk.
+[39m
+[33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/lohn/components/LohnBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/lohn/index.js, dynamic import will not move module into another chunk.
+[39m
+[33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/koordination/components/TeamleiterBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/koordination/index.js, dynamic import will not move module into another chunk.
+[39m
+[33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/koordination/components/GfCockpit.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/koordination/index.js, dynamic import will not move module into another chunk.
+[39m
+[33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/notation/components/StellungnahmeBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/notation/index.js, dynamic import will not move module into another chunk.
+[39m
+[33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/diagnose/components/DiagnoseView.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/diagnose/index.js, dynamic import will not move module into another chunk.
+[39m
+[33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/antraege/components/SonstigeAntraegeBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/antraege/index.js, dynamic import will not move module into another chunk.
+[39m
+[33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/antraege/components/MaSonstigeAntraege.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/antraege/index.js, dynamic import will not move module into another chunk.
+[39m
+[33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/anschlaege/components/SchwarzesBrett.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/anschlaege/index.js, dynamic import will not move module into another chunk.
+[39m
+[33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/anschlaege/components/MaAnschlaege.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/anschlaege/index.js, dynamic import will not move module into another chunk.
+[39m
+[33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/material/components/MaterialVerfolgung.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/material/index.js, dynamic import will not move module into another chunk.
+[39m
+[33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/modules/material/components/MaterialMaBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/material/index.js, dynamic import will not move module into another chunk.
+[39m
+[33m[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugins. Here is a breakdown:
+  - vite:worker (30%)
+  - vite:asset (20%)
+  - vite:build-import-analysis (15%)
+  - vite:css-post (15%)
+  - vite:terser (14%)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+[39m
+[32m✓ built in 3.93s[39m
+✓ Service Worker étampé : build f4r_ElUu
+✓ Build vérifié : il parle à uvtruhrykxkvjutbzkup.supabase.co — cohérent avec « produktion » (josan-app).
+
+ ⛅️ wrangler 4.125.0
+────────────────────
+🌀 Building list of assets...
+✨ Read 93 files from the assets directory C:\Users\wilfr\josan-app\dist
+🌀 Starting asset upload...
+🌀 Found 56 new or modified static assets to upload. Proceeding with upload...
++ /assets/kontakt-ChmGijJX.js
++ /assets/befehle-CemVwCAK.js
++ /assets/format-CBScPOir.js
++ /assets/DateiVorschau-DiS6e3oe.js
++ /assets/dates-JemHdhfl.js
++ /assets/logic-Kssk-azZ.js
++ /assets/repository-DFC0lEMV2.js
++ /assets/logic-CEwvxycs.js
++ /sw.js
++ /assets/lohn-B3s948fp.js
++ /assets/AbwesenheitenView-m-ttoEnC.js
++ /assets/woche-C1B0HBdQ.js
++ /assets/TodoEcke-B7bz0e_U.js
++ /assets/repository-Cozv8mP3.js
++ /assets/logic-0sLFAbyX.js
++ /assets/repository-DukoEseN.js
++ /assets/repository-DZzoAGvJ.js
++ /assets/schichtTor-ByIRBR_a.js
++ /assets/i18n-JLyx2VHO.js
++ /assets/dienste-CLYE4AsR.js
++ /assets/hooks-zFp9bqv2.js
++ /assets/logic-Dvij0Xzg.js
++ /assets/verlauf-P74wYy2X.js
++ /assets/konsequenzen-D_pbEiJU.js
++ /assets/hooks-DYxr09ft.js
++ /assets/repository-CC_gLnWj.js
++ /assets/repository-C8NAJ9am.js
++ /assets/geld-BMSgiQtf.js
++ /assets/repository-Dk9y-1f7.js
++ /assets/VerlaufView-BbHFrfBK.js
++ /assets/management-DNcqfeGi.js
++ /assets/logic-C2MLkGJ6.js
++ /assets/hooks-MA2WWgdP.js
++ /assets/logic-Codu9sXW.js
++ /assets/logic-D-LEzpeO.js
++ /assets/ProjekteBereich-BF3frtnu.js
++ /assets/befehle.metier-r8ZjgqzB.js
++ /assets/index-f4r_ElUu.js
++ /assets/herkunft-D8nWARsi.js
++ /assets/export-BMao4LsW.js
++ /assets/funktionen-i2OvKYsD.js
++ /assets/broadcast-8y20oSes.js
++ /assets/geo-Daf2G-G3.js
++ /assets/backendFlag-Du5hdqRH.js
++ /assets/MaterialLage-BHYuxGJf.js
++ /index.html
++ /assets/repository-Cvp64hGd.js
++ /assets/nachweisPdf-BW9JQmPZ.js
++ /assets/roles-BjIoJGhX.js
++ /assets/managementRepository-DQc5Ru4u.js
++ /assets/repository-DfBZR-YD.js
++ /assets/DatencenterView-BcSOb6L8.js
++ /assets/repository-k_yMjyFz.js
++ /assets/repository-oVo4Moot.js
++ /assets/repository-CLV0M1Zz.js
++ /assets/excel-WvgSoxJ-.js
+Uploaded 18 of 56 assets
+Uploaded 37 of 56 assets
+Uploaded 56 of 56 assets
+✨ Success! Uploaded 56 files (35 already uploaded) (7.13 sec)
+
+Total Upload: 0.35 KiB / gzip: 0.26 KiB
+Uploaded josan-app (18.27 sec)
+Deployed josan-app triggers (7.36 sec)
+  josan-cockpit.de (custom domain)
+  www.josan-cockpit.de (custom domain)
+Current Version ID: b8acd893-b972-421d-b99e-da3cd7e188eb

@@ -1,0 +1,8 @@
+  profil : C:\Users\wilfr/JosanV10/profil
+  profil : session VIVANTE a l'ECRAN (etat « profilwahl » apres 3.1 s) — l'ecran « Profil wählen » est rendu : la session vit, le profil reste a choisir
+  profil : le jeton du disque dit « vivant » (jusqu'au 2026-08-28T06:53:45.000Z) — jeton encore valide [n°379 : il ne decide rien]
+  ROUGE lohn-wortlaut35-psa-code  4/5 assertions
+        NON: LES FICHES PSA SONT RE-CLÉES PAR CODE, DANS L'ORDRE DU CATALOGUE — aucune ancienne graphie ne peut y apparaître, le panneau est engendré depuis FUNKTIONEN (lu: ["100 SI","150 SA ⭐","175 SA W ⭐","200 ARB","225 ARB W","250 BE","275 MO LF","300 SAS","325 BÜP","350 HBÜP","375 HIB","400 ATWS B","425 WS HFE"], attendu: ["100 SI","150 SA ⭐","175 SA W ⭐","200 ARB","225 ARB W","250 BE","275 MO LF","300 SAS ⭐","325 BÜP","350 HBÜP","375 HIB","400 ATWS B","425 WS HFE"])
+
+SCHIRM: ROUGE (PRODUKTION). Rapport: docs/AUTOPILOT/V10/SCHIRM-LETZTER-LAUF.json
+EXIT=1

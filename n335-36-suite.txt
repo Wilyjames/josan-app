@@ -1,0 +1,26 @@
+
+ RUN  v4.1.10 C:/Users/wilfr/josan-app
+
+ ❯ src/__tests__/szenario.27b-P11-gf.test.js (50 tests | 1 failed) 73ms
+     × E4 · Verwaltung : coûts + nicht planbar + docs qui expirent 23ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/szenario.27b-P11-gf.test.js > E · les Kacheln en détail — toutes les données remontent > E4 · Verwaltung : coûts + nicht planbar + docs qui expirent
+TypeError: Cannot read properties of undefined (reading 'wert')
+ ❯ src/__tests__/szenario.27b-P11-gf.test.js:255:63
+    253|     const k = abteilungsKacheln({ verwaltung: { kosten: 300, nichtPlan…
+    254|       .find((x) => x.rolle === "verwaltung");
+    255|     expect(k.metriken.find((m) => m.label === "Doku läuft ab").wert).t…
+       |                                                               ^
+    256|     expect(k.farbe).toBe("rot");
+    257|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 591 passed (592)
+      Tests  1 failed | 9077 passed (9078)
+   Start at  10:24:35
+   Duration  88.98s (transform 31.77s, setup 0ms, import 168.73s, tests 52.90s, environment 82ms)
+

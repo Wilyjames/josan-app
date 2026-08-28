@@ -37,8 +37,16 @@ const iMarke = process.argv.indexOf("--marke");
 const MARKE = iMarke > 0 ? process.argv[iMarke + 1] : "mesure";
 const CLES = ["app:stammdaten", "state:lohnsaetze"];
 const FELDER = ["loehne", "zuschlaege", "funktionsZusaetze", "dispoPin", "chefTel"];
-// Le témoin négatif d'abord, puis le métier, puis le maître.
-const NUR = ["verwaltung", "lohn", "master"];
+// Le témoin négatif d'abord, puis celui qui SUIT la paie sans la régler,
+// puis le métier, puis le maître. `einsatzleiter` est entré ici le 28.08
+// (geste 2/3 du n°370) : il porte `lohnauto` — le SUIVI de la paie — sans
+// porter `loehne`. C'est exactement le rôle sur lequel une serrure trop
+// large troquerait la faille contre une panne, et on ne le saura qu'en
+// le MESURANT des deux côtés, avant comme après.
+const NUR_STD = ["verwaltung", "einsatzleiter", "lohn", "master"];
+// `--nur lohn,master` : re-mesurer un rôle sans repayer les quatre.
+const iNur = process.argv.indexOf("--nur");
+const NUR = iNur > 0 ? process.argv[iNur + 1].split(",").map((x) => x.trim()) : NUR_STD;
 
 function geheimnis() {
   const pw = execFileSync("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command",
@@ -74,7 +82,15 @@ const pw = geheimnis();
 const { bundle, clef } = await clefDesBundles();
 console.log("bundle servi : " + bundle);
 
-const nav = await puppeteer.launch({
+// 28.08 — UN NAVIGATEUR PAR RÔLE, ET NON UN NAVIGATEUR POUR TOUS.
+// Mesuré ce matin : le processus est mort après le premier rôle
+// (`TargetCloseError` sur `createBrowserContext`) et la sonde est repartie
+// sans rien écrire — la mesure du n°370 aurait été perdue pour un
+// navigateur fatigué. Un navigateur par rôle coûte quelques secondes et
+// donne en plus l'isolation la plus franche qui soit (leçon n°376) : la
+// mort de l'un ne prend pas les autres avec lui, et ce qui est déjà
+// mesuré est ÉCRIT.
+const naviLancen = () => puppeteer.launch({
   executablePath: chromePfad(), headless: "new",
   args: ["--no-first-run", "--no-sandbox"], defaultViewport: { width: 1440, height: 1000 },
 });
@@ -83,14 +99,24 @@ const rapport = { marke: MARKE, am: new Date().toISOString(), bundle, rollen: {}
 
 try {
   for (const r of ROLLEN.filter((x) => NUR.includes(x.drole))) {
-    const ctx = await nav.createBrowserContext();
-    const page = await ctx.newPage();
+    const nav = await naviLancen();
+    const page = await nav.newPage();
     const konsole = [];
     page.on("console", (m) => { if (m.type() === "error") konsole.push(m.text().slice(0, 220)); });
     page.on("pageerror", (e) => konsole.push("pageerror: " + String(e).slice(0, 220)));
     const bericht = { konsole: [], porte_app: {}, porte_rest: {}, ecran: null };
     try {
-      await page.goto("https://josan-cockpit.de/", { waitUntil: "domcontentloaded" });
+      // 28.08 : deux rôles sur quatre ont perdu leur mesure sur un seul
+      // `Navigation timeout` — un réseau qui hoquette n'est pas un verdict
+      // sur la paie. Trois essais, et l'échec n'est retenu qu'au dernier.
+      let geladen = false, letzterFehler = null;
+      for (let essai = 1; essai <= 3 && !geladen; essai++) {
+        try {
+          await page.goto("https://josan-cockpit.de/", { waitUntil: "domcontentloaded", timeout: 60000 });
+          geladen = true;
+        } catch (e) { letzterFehler = e; console.log("    (" + r.drole + " essai " + essai + " : " + String(e).slice(0, 60) + ")"); }
+      }
+      if (!geladen) throw letzterFehler;
       await new Promise((s) => setTimeout(s, 2500));
       await page.focus("input[type=email]");
       await page.keyboard.sendCharacter(r.mail);
@@ -179,6 +205,45 @@ try {
             delete bericht.ecran.roh;   // aucun salaire en clair dans le dépôt
           }
         }
+        // ---- L'ÉCRAN DU SUIVI : pour qui porte « lohnauto » SANS « loehne ».
+        //
+        //  28.08, geste 2/3 du n°370. Le Wortlaut (Bloc 15, mission 48) donne
+        //  le SUIVI de la paie à l'Einsatzleitung ; l'onglet Büro y affiche
+        //  deux colonnes en EUROS, calculées par `berechneLohnMonat` à partir
+        //  de `sd.loehne`. Ce rôle n'a pas `lohn.select` : le jour où les taux
+        //  passent derrière la serrure, il ne les lit plus. On ne le DÉDUIT
+        //  pas — on le MESURE, avant et après, sinon la faille se troque
+        //  contre une panne sans que personne ne la voie.
+        if ((DISPO_ALLOW[r.drole] || []).includes("lohnauto")
+            && !(DISPO_ALLOW[r.drole] || []).includes("loehne")) {
+          bericht.suivi = await page.evaluate(async () => {
+            const cible = [...document.querySelectorAll("[data-view],[data-v],button,a,li")]
+              .find((e) => (e.getAttribute("data-view") || e.getAttribute("data-v")) === "lohnauto"
+                || /^\s*Lohn\s*\(automatisch\)\s*$/i.test(e.innerText || ""));
+            if (!cible) return { gefunden: false };
+            cible.click();
+            await new Promise((s) => setTimeout(s, 4500));
+            const t = document.body.innerText;
+            // Les montants tels qu'ils s'affichent, dans l'ordre du tableau.
+            const euros = (t.match(/-?[0-9][0-9.]*,[0-9]{2}\s*€/g) || []).map((x) => x.trim());
+            const nullen = euros.filter((x) => /^0,00\s*€$/.test(x)).length;
+            return { gefunden: true, buero: /B(ü|ue)ro/.test(t),
+              spalten: /Baustelle \(€\)/.test(t) && /B(ü|ue)ro \(€\)/.test(t),
+              zeilenText: t.length, betraege: euros.length, nullBetraege: nullen,
+              roh: euros.join("|") };
+          });
+          if (bericht.suivi && bericht.suivi.roh != null) {
+            bericht.suivi.empreinte = empreinte(bericht.suivi.roh);
+            delete bericht.suivi.roh;   // aucun euro en clair dans le dépôt
+          }
+          bericht.suivi_text = await page.evaluate(() => document.body.innerText.slice(0, 1400));
+        }
+        // La capture : un chiffre dans un JSON n'est pas un écran (contrat,
+        // geste 3). Le fichier vit à la racine du dépôt comme les autres.
+        try {
+          bericht.bild = "v10-n370-" + MARKE.toLowerCase() + "-" + r.drole + ".jpeg";
+          await page.screenshot({ path: join(repo, bericht.bild), type: "jpeg", quality: 72 });
+        } catch (e) { bericht.bild = null; }
       }
     } catch (e) { bericht.fehler = String(e).slice(0, 200); }
     bericht.konsole = konsole;
@@ -197,9 +262,20 @@ try {
         ? bericht.ecran.gefuellteFelder + " champs remplis, empreinte " + bericht.ecran.empreinte
         : "vue non trouvee"));
     }
-    await ctx.close();
+    if (bericht.suivi) {
+      console.log("               ecran Lohn (suivi)  : " + (bericht.suivi.gefunden
+        ? "colonnes euro " + bericht.suivi.spalten + " · " + bericht.suivi.betraege + " montant(s), dont "
+          + bericht.suivi.nullBetraege + " a 0,00 EUR, empreinte " + bericht.suivi.empreinte
+        : "vue non trouvee"));
+    }
+    await nav.close().catch(() => {});
   }
-} finally { await nav.close(); }
+} catch (e) {
+  // Un rôle qui casse ne doit pas emporter la mesure des autres : ce qui a
+  // déjà été lu est ÉCRIT, et la panne est nommée DANS le rapport.
+  rapport.abbruch = String(e).slice(0, 300);
+  console.log("INTERROMPU : " + rapport.abbruch);
+}
 
 const ziel = join(repo, "docs", "AUTOPILOT", "V10", "N370-" + MARKE + ".json");
 writeFileSync(ziel, JSON.stringify(rapport, null, 1));

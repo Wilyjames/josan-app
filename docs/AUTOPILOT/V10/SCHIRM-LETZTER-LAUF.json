@@ -1,276 +1,180 @@
 {
-  "joue_le": "2026-08-28T07:44:37.638Z",
-  "base": "http://localhost:4173",
-  "mode": "LOKAL",
+  "joue_le": "2026-08-28T08:26:26.321Z",
+  "base": "https://josan-cockpit.de",
+  "mode": "PRODUKTION",
   "sondes": [
     {
-      "nom": "anmeldung-formular",
-      "origine": "P0 du lot L209 (22.08) re-mesuré le 27.08 · n°364",
-      "verdict": "ROUGE",
+      "nom": "lohn-a10-zuschlagregel-loeschen",
+      "origine": "R01 · A10 (Orphelins et cascades — la réserve d'écran du n°292, une règle P-* créée pour ça)",
+      "verdict": "VERT",
       "assertions": [
         {
-          "ok": false,
-          "phrase": "exception: Error: net::ERR_CONNECTION_REFUSED at http://localhost:4173/"
-        }
-      ],
-      "mesures": {},
-      "console_erreurs": []
-    },
-    {
-      "nom": "anmeldung-sprachen",
-      "origine": "loi des langues (KONZEPT-V10 ch. 5.4) · précédents n335/n336, diacritiques tr/ro",
-      "verdict": "ROUGE",
-      "assertions": [
+          "ok": true,
+          "phrase": "le profil V10 arrive connecté (aucun formulaire de connexion)"
+        },
         {
-          "ok": false,
-          "phrase": "exception: Error: net::ERR_CONNECTION_REFUSED at http://localhost:4173/"
-        }
-      ],
-      "mesures": {},
-      "console_erreurs": []
-    },
-    {
-      "nom": "chrome-handy-daumen",
-      "origine": "n°382 (poursuite) — le chrome du telephone hors du Lohn",
-      "verdict": "UEBERSPRUNGEN",
-      "assertions": [],
-      "mesures": {},
-      "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-    },
-    {
-      "nom": "lohn-absenzen-kategorien",
-      "origine": "R01 · TEST 45 (UP, KRANK, URLAUB, FEIERTAG)",
-      "verdict": "UEBERSPRUNGEN",
-      "assertions": [],
-      "mesures": {},
-      "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-    },
-    {
-      "nom": "lohn-ausfallschicht",
-      "origine": "R01 · TEST 49 (AUSFALLSCHICHT DANS LE LOHN)",
-      "verdict": "UEBERSPRUNGEN",
-      "assertions": [],
-      "mesures": {},
-      "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-    },
-    {
-      "nom": "lohn-bord-mois-un-jour",
-      "origine": "R01 · A5 (LES BORDS)",
-      "verdict": "UEBERSPRUNGEN",
-      "assertions": [],
-      "mesures": {},
-      "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-    },
-    {
-      "nom": "lohn-bord-mois-vide-taux-null",
-      "origine": "R01 · A5 (LES BORDS)",
-      "verdict": "UEBERSPRUNGEN",
-      "assertions": [],
-      "mesures": {},
-      "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-    },
-    {
-      "nom": "lohn-bord-taux-virgule",
-      "origine": "R01 · A5 (LES BORDS)",
-      "verdict": "UEBERSPRUNGEN",
-      "assertions": [],
-      "mesures": {},
-      "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-    },
-    {
-      "nom": "lohn-buerolohn-doppelzugehoerigkeit",
-      "origine": "R01 · TEST 50 (BÜROLOHN ET DOUBLE APPARTENANCE)",
-      "verdict": "UEBERSPRUNGEN",
-      "assertions": [],
-      "mesures": {},
-      "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-    },
-    {
-      "nom": "lohn-ecran-oeil",
-      "origine": "R01 · A9 (L'ÉCRAN) — matrice de l'Œil sur les écrans du Lohn",
-      "verdict": "UEBERSPRUNGEN",
-      "assertions": [],
-      "mesures": {},
-      "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-    },
-    {
-      "nom": "lohn-etalon-sechs-flaechen",
-      "origine": "R01 · BATTERIE A2 (UN CHIFFRE SUIVI DE BOUT EN BOUT)",
-      "verdict": "UEBERSPRUNGEN",
-      "assertions": [],
-      "mesures": {},
-      "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-    },
-    {
-      "nom": "lohn-export-bleibt-deutsch",
-      "origine": "R01 · A8 (LES SIX LANGUES) — la moitié « fichiers »",
-      "verdict": "UEBERSPRUNGEN",
-      "assertions": [],
-      "mesures": {},
-      "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-    },
-    {
-      "nom": "lohn-funktionen-katalog",
-      "origine": "R01 · TEST 44 (CODES DES FONCTIONS)",
-      "verdict": "UEBERSPRUNGEN",
-      "assertions": [],
-      "mesures": {},
-      "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-    },
-    {
-      "nom": "lohn-funktionszusatz-je-mann",
-      "origine": "R01 · TEST 43 (GRUNDLOHN ET FUNKTIONSZUSATZ) · Wortlaut 122",
-      "verdict": "UEBERSPRUNGEN",
-      "assertions": [],
-      "mesures": {},
-      "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-    },
-    {
-      "nom": "lohn-grundlohn-berechnung",
-      "origine": "R01 · TEST 43 (GRUNDLOHN ET FUNKTIONSZUSATZ), socle du scénario",
-      "verdict": "UEBERSPRUNGEN",
-      "assertions": [],
-      "mesures": {},
-      "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-    },
-    {
-      "nom": "lohn-klaerung",
-      "origine": "R01 · TEST 51 (KLÄRUNG)",
-      "verdict": "UEBERSPRUNGEN",
-      "assertions": [],
-      "mesures": {},
-      "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-    },
-    {
-      "nom": "lohn-monatsabschluss-datev",
-      "origine": "R01 · TEST 53 (LOHN-MONAT, MONATSABSCHLUSS ET DATEV)",
-      "verdict": "UEBERSPRUNGEN",
-      "assertions": [],
-      "mesures": {},
-      "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-    },
-    {
-      "nom": "lohn-nachweis-pdf-vorlage",
-      "origine": "R01 · A15 · Wortlaut 65/66 (LE TEMPLATE PDF DU NACHWEIS)",
-      "verdict": "UEBERSPRUNGEN",
-      "assertions": [],
-      "mesures": {},
-      "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-    },
-    {
-      "nom": "lohn-ohne-sitzung",
-      "origine": "R01 · A1 (les droits du lieu), branche anonyme · n°365",
-      "verdict": "ROUGE",
-      "assertions": [
+          "ok": true,
+          "phrase": "l'écran LOHN-GRUNDLAGE (legacy) se rend"
+        },
         {
-          "ok": false,
-          "phrase": "exception: Error: net::ERR_CONNECTION_REFUSED at http://localhost:4173/lohn"
-        }
-      ],
-      "mesures": {},
-      "console_erreurs": []
-    },
-    {
-      "nom": "lohn-panne",
-      "origine": "R01 · A7 (LA PANNE)",
-      "verdict": "UEBERSPRUNGEN",
-      "assertions": [],
-      "mesures": {},
-      "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-    },
-    {
-      "nom": "lohn-poids-population",
-      "origine": "R01 · A14 (LE POIDS)",
-      "verdict": "UEBERSPRUNGEN",
-      "assertions": [],
-      "mesures": {},
-      "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-    },
-    {
-      "nom": "lohn-repetition",
-      "origine": "R01 · A6 (LA REPETITION)",
-      "verdict": "UEBERSPRUNGEN",
-      "assertions": [],
-      "mesures": {},
-      "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-    },
-    {
-      "nom": "lohn-verlauf-temoin",
-      "origine": "R01 · A13 (LA TRACE) · n°226/n°371",
-      "verdict": "UEBERSPRUNGEN",
-      "assertions": [],
-      "mesures": {},
-      "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-    },
-    {
-      "nom": "lohn-vertragsart-steuerklasse",
-      "origine": "R01 · TEST 46 (VERTRAGSART ET LOHNSTEUER)",
-      "verdict": "UEBERSPRUNGEN",
-      "assertions": [],
-      "mesures": {},
-      "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-    },
-    {
-      "nom": "lohn-vorschuss-uebersicht",
-      "origine": "R01 · A15 (Wortlaut 96, 114)",
-      "verdict": "UEBERSPRUNGEN",
-      "assertions": [],
-      "mesures": {},
-      "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-    },
-    {
-      "nom": "lohn-wortlaut35-psa-code",
-      "origine": "R01 · A15 (Wortlaut 35 — aucune fonction sans code, nulle part)",
-      "verdict": "UEBERSPRUNGEN",
-      "assertions": [],
-      "mesures": {},
-      "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-    },
-    {
-      "nom": "lohn-zuschlaege-kumul",
-      "origine": "R01 · TEST 48 (ZUSCHLÄGE)",
-      "verdict": "UEBERSPRUNGEN",
-      "assertions": [],
-      "mesures": {},
-      "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-    },
-    {
-      "nom": "netzwerk-ohne-sitzung",
-      "origine": "R01 · A1 (les droits du lieu), branche anonyme élargie · n°366 (clos), n°367 (clos), n°369 (ouvert)",
-      "verdict": "ROUGE",
-      "assertions": [
+          "ok": true,
+          "phrase": "l'onglet « Zuschläge & Feiertage » (ZUSCHLAG-REGELN) se rend"
+        },
         {
-          "ok": false,
-          "phrase": "exception: Error: net::ERR_CONNECTION_REFUSED at http://localhost:4173/"
+          "ok": true,
+          "phrase": "AUCUNE trace résiduelle d'un run précédent avant le geste (lu: [\"Nachtzuschlag\",\"Sonntagszuschlag\",\"Feiertagszuschlag\",\"Samstagszuschlag\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "UNE règle de plus après le clic (lu: 5, attendu: 5)"
+        },
+        {
+          "ok": true,
+          "phrase": "LA RÈGLE NEUVE EST INACTIVE PAR DÉFAUT — jamais calculée pour personne tant qu'elle vit (lu aktiv: false)"
+        },
+        {
+          "ok": true,
+          "phrase": "IDENTITÉ (n°292) TIENT APRÈS AJOUT — chaque règle existante garde EXACTEMENT son numéro de Lohnart (avant: [[\"Nachtzuschlag\",\"8100\"],[\"Sonntagszuschlag\",\"8101\"],[\"Feiertagszuschlag\",\"8102\"],[\"Samstagszuschlag\",\"8103\"]], après: [[\"Nachtzuschlag\",\"8100\"],[\"Sonntagszuschlag\",\"8101\"],[\"Feiertagszuschlag\",\"8102\"],[\"Samstagszuschlag\",\"8103\"]])"
+        },
+        {
+          "ok": true,
+          "phrase": "LA RÈGLE NEUVE PORTE SON NOM DE TÉMOIN (lu: P-R01-A10-ZUSCHLAG-TEST)"
+        },
+        {
+          "ok": true,
+          "phrase": "le bouton × de la règle témoin est cliqué"
+        },
+        {
+          "ok": true,
+          "phrase": "LA BOÎTE DE CONFIRMATION RÉELLE S'AFFICHE, TITRE EXACT (lu: \"Zuschlag-Regel löschen?\")"
+        },
+        {
+          "ok": true,
+          "phrase": "LA BOÎTE NOMME LA RÈGLE CONCERNÉE, PAS UNE AUTRE (lu: \"P-R01-A10-ZUSCHLAG-TEST\", attendu: P-R01-A10-ZUSCHLAG-TEST)"
+        },
+        {
+          "ok": true,
+          "phrase": "le bouton « OK, löschen » de la boîte est cliqué"
+        },
+        {
+          "ok": true,
+          "phrase": "LE COMPTE DE RÈGLES REVIENT EXACTEMENT À AVANT (lu: 4, attendu: 4)"
+        },
+        {
+          "ok": true,
+          "phrase": "LA RÈGLE TÉMOIN A DISPARU DE L'ÉCRAN"
+        },
+        {
+          "ok": true,
+          "phrase": "LA RÉSERVE DU N°292 EST TENUE À L'ÉCRAN — supprimer une règle ne déplace AUCUN numéro de Lohnart survivant (avant: [[\"Nachtzuschlag\",\"8100\"],[\"Sonntagszuschlag\",\"8101\"],[\"Feiertagszuschlag\",\"8102\"],[\"Samstagszuschlag\",\"8103\"]], après suppression: [[\"Nachtzuschlag\",\"8100\"],[\"Sonntagszuschlag\",\"8101\"],[\"Feiertagszuschlag\",\"8102\"],[\"Samstagszuschlag\",\"8103\"]])"
         }
       ],
-      "mesures": {},
+      "mesures": {
+        "regeln_avant": [
+          {
+            "aktiv": true,
+            "name": "Nachtzuschlag",
+            "lohnart": "8100"
+          },
+          {
+            "aktiv": true,
+            "name": "Sonntagszuschlag",
+            "lohnart": "8101"
+          },
+          {
+            "aktiv": true,
+            "name": "Feiertagszuschlag",
+            "lohnart": "8102"
+          },
+          {
+            "aktiv": false,
+            "name": "Samstagszuschlag",
+            "lohnart": "8103"
+          }
+        ],
+        "regeln_apres_ajout": [
+          {
+            "aktiv": true,
+            "name": "Nachtzuschlag",
+            "lohnart": "8100"
+          },
+          {
+            "aktiv": true,
+            "name": "Sonntagszuschlag",
+            "lohnart": "8101"
+          },
+          {
+            "aktiv": true,
+            "name": "Feiertagszuschlag",
+            "lohnart": "8102"
+          },
+          {
+            "aktiv": false,
+            "name": "Samstagszuschlag",
+            "lohnart": "8103"
+          },
+          {
+            "aktiv": false,
+            "name": "P-R01-A10-ZUSCHLAG-TEST",
+            "lohnart": "8104"
+          }
+        ],
+        "modal_confirmation": {
+          "titel": "Zuschlag-Regel löschen?",
+          "text": "P-R01-A10-ZUSCHLAG-TEST"
+        },
+        "regeln_apres_suppression": [
+          {
+            "aktiv": true,
+            "name": "Nachtzuschlag",
+            "lohnart": "8100"
+          },
+          {
+            "aktiv": true,
+            "name": "Sonntagszuschlag",
+            "lohnart": "8101"
+          },
+          {
+            "aktiv": true,
+            "name": "Feiertagszuschlag",
+            "lohnart": "8102"
+          },
+          {
+            "aktiv": false,
+            "name": "Samstagszuschlag",
+            "lohnart": "8103"
+          }
+        ]
+      },
       "console_erreurs": []
     }
   ],
-  "verdict": "ROUGE"
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "l'ecran « Profil wählen » est rendu : la session vit, le profil reste a choisir",
+    "zustand": "profilwahl",
+    "sekunden": 10.4,
+    "gesehen": {
+      "seitenleiste": false,
+      "profilwahl": true,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "Profil wählen · Wähle dein Profil, um fortzufahren. · 👑"
+    },
+    "profilwahlDurchschritten": false
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-08-28T08:45:40.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  }
 }

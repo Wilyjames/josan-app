@@ -1,0 +1,113 @@
+
+ RUN  v4.1.10 C:/Users/wilfr/josan-app
+
+ ❯ src/modules/unterkunft/__tests__/n327-die-miete-war-ganz-leer-und-das-bett-belegt.test.js (11 tests | 5 failed) 21ms
+     × ③ LE CORRECTIF : la maison habitée n'est plus vide qu'aux trois quarts 6ms
+     × ④ SINGLE_SOURCE : le KPI et le panneau disent le MÊME euro 1ms
+     × ⑥ UNE SEULE NUIT n'achète qu'une seule nuit — le temps compte 1ms
+     × ⑦ sans capacité connue, on n'invente aucune vacance 0ms
+     × ⑨ AMONT · le VRAI dépôt écrit l'occupant, et le modèle euros le voit 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/unterkunft/__tests__/n327-die-miete-war-ganz-leer-und-das-bett-belegt.test.js > n°327 · UNIT — la vacance en euros suit enfin l'autorité des têtes > ③ LE CORRECTIF : la maison habitée n'est plus vide qu'aux trois quarts
+AssertionError: une tête × 31 nuits d'août: expected +0 to be 31 // Object.is equality
+
+- Expected
++ Received
+
+- 31
++ 0
+
+ ❯ src/modules/unterkunft/__tests__/n327-die-miete-war-ganz-leer-und-das-bett-belegt.test.js:131:60
+    129|     const r = aufteilungJeBaustelle({ unterkunft: TEILBELEGT, zuordnun…
+    130|       kosten: 1000 });
+    131|     expect(r.naechtePlaetze, "une tête × 31 nuits d'août").toBe(31);
+       |                                                            ^
+    132|     expect(r.leerstand.betrag, "1000 × (1 − 31/124) = 750,00 €")
+    133|       .toBe(sollLeerstand(1000, 31, 4));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/modules/unterkunft/__tests__/n327-die-miete-war-ganz-leer-und-das-bett-belegt.test.js > n°327 · UNIT — la vacance en euros suit enfin l'autorité des têtes > ④ SINGLE_SOURCE : le KPI et le panneau disent le MÊME euro
+AssertionError: 750,00 € des deux côtés de l'écran: expected 1000 to be 750 // Object.is equality
+
+- Expected
++ Received
+
+- 750
++ 1000
+
+ ❯ src/modules/unterkunft/__tests__/n327-die-miete-war-ganz-leer-und-das-bett-belegt.test.js:146:8
+    144|       monat: MONAT, kosten: 1000 });
+    145|     expect(kpi.leerstand.betrag, "750,00 € des deux côtés de l'écran")
+    146|       .toBe(panneau.leerKostenMonat);
+       |        ^
+    147|   });
+    148|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/modules/unterkunft/__tests__/n327-die-miete-war-ganz-leer-und-das-bett-belegt.test.js > n°327 · UNIT — la vacance en euros suit enfin l'autorité des têtes > ⑥ UNE SEULE NUIT n'achète qu'une seule nuit — le temps compte
+AssertionError: une tête, une nuit: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/modules/unterkunft/__tests__/n327-die-miete-war-ganz-leer-und-das-bett-belegt.test.js:160:52
+    158|     const r = aufteilungJeBaustelle({ unterkunft: UNE_NUIT, zuordnunge…
+    159|       kosten: 800 });
+    160|     expect(r.naechtePlaetze, "une tête, une nuit").toBe(1);
+       |                                                    ^
+    161|     expect(r.leerstand.betrag, "800 × (1 − 1/124) = 793,55 €")
+    162|       .toBe(sollLeerstand(800, 1, 4));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/modules/unterkunft/__tests__/n327-die-miete-war-ganz-leer-und-das-bett-belegt.test.js > n°327 · UNIT — la vacance en euros suit enfin l'autorité des têtes > ⑦ sans capacité connue, on n'invente aucune vacance
+AssertionError: quote = 1 comme dans la branche Zuordnung: expected 1000 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1000
+
+ ❯ src/modules/unterkunft/__tests__/n327-die-miete-war-ganz-leer-und-das-bett-belegt.test.js:173:77
+    171|     const r = aufteilungJeBaustelle({ unterkunft: sansPlaetze, zuordnu…
+    172|       kosten: 1000 });
+    173|     expect(r.leerstand.betrag, "quote = 1 comme dans la branche Zuordn…
+       |                                                                             ^
+    174|     // et la maison SANS occupant ni capacité garde la réponse d'avant
+    175|     const vide = { ...sansPlaetze, belegungen: [] };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/modules/unterkunft/__tests__/n327-die-miete-war-ganz-leer-und-das-bett-belegt.test.js > n°327 · KETTE — du geste qui loge un homme jusqu'à l'argent de la Statistik > ⑨ AMONT · le VRAI dépôt écrit l'occupant, et le modèle euros le voit
+AssertionError: 750,00 €, pas 1000,00 €: expected 1000 to be 750 // Object.is equality
+
+- Expected
++ Received
+
+- 750
++ 1000
+
+ ❯ src/modules/unterkunft/__tests__/n327-die-miete-war-ganz-leer-und-das-bett-belegt.test.js:212:59
+    210|     const r = aufteilungJeBaustelle({ unterkunft: relu, zuordnungen: […
+    211|       kosten: 1000 });
+    212|     expect(r.leerstand.betrag, "750,00 €, pas 1000,00 €").toBe(750);
+       |                                                           ^
+    213|   });
+    214|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 6 passed (11)
+   Start at  06:28:07
+   Duration  1.48s (transform 1.05s, setup 0ms, import 1.29s, tests 21ms, environment 0ms)
+

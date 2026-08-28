@@ -2926,3 +2926,46 @@ concurrence (fenêtre calme, ou lecture immédiate de `bi`/`days` avant
 tout reload) — sinon la campagne poursuivrait le code pour un fait que
 six mains simultanées ont produit. Ligne posée en `RESERVE` dans
 `RETEST-QUEUE.md`, pas en défaut.
+
+
+UN WORKER MORT AVAIT DÉJÀ FINI SON GESTE, IL N'AVAIT QUE LA MAIN QUI LUI
+MANQUAIT POUR L'ÉCRIRE.
+Tick R01 (MESURE, 28.08, matin). L'arbre était sale à l'ouverture : un
+worker précédent avait corrigé `lohn-wortlaut35-psa-code.schirm.mjs`
+(absorption du bruit console attendu du n°342, sans lien avec le
+Wortlaut 35 mesuré) et écrit une sonde neuve complète,
+`lohn-a10-zuschlagregel-loeschen.schirm.mjs` (A10, la réserve d'écran
+du n°292) — ni l'une ni l'autre committée, ni jouée avec session, ni
+reportées au registre. Rien n'indiquait une écriture EN COURS (aucun
+fichier modifié dans les minutes qui ont suivi l'ouverture du tick) :
+adopté comme un worker mort, pas contourné. Les DEUX ont été rejouées
+en PRODUCTION, chacune DEUX fois de suite, avec le même verdict :
+  · `lohn-wortlaut35-psa-code` — VERT, VERT (5/5 les deux fois). Le
+    panneau PSA & SICHERHEIT JE FUNKTION porte exactement les 13
+    lignes du catalogue, dans l'ordre, aucune ancienne graphie nulle
+    part dans la section. A15 (SES CLAUSES DU WORTLAUT) EST DÉSORMAIS
+    ENTIÈREMENT FERMÉE — Wortlaut 35 en était le dernier chantier
+    nommé.
+  · `lohn-a10-zuschlagregel-loeschen` — VERT, VERT (15/15 les deux
+    fois). Une règle de Zuschlag témoin (`P-R01-A10-ZUSCHLAG-TEST`,
+    posée INACTIVE, jamais calculée pour personne) créée par le vrai
+    bouton « + Zuschlag-Regel », puis supprimée par le vrai bouton × et
+    la vraie boîte de confirmation (titre exact « Zuschlag-Regel
+    löschen? », nommant la bonne règle). AVANT, APRÈS AJOUT et APRÈS
+    SUPPRESSION, les quatre règles réelles (Nacht 8100, Sonntag 8101,
+    Feiertag 8102, Samstag 8103) gardent EXACTEMENT leur numéro de
+    Lohnart — l'identité du n°292 (Wortlaut 159 ④) tient à l'écran, pas
+    seulement au code. La réserve d'écran ouverte par n°292 (CLOSED,
+    RETEST P1) est désormais PROUVÉE, pas seulement bancée.
+Aucun euro, aucun droit, aucune règle de fond touchés par ce tick — les
+deux sondes lisent et restaurent, jamais elles ne décident. RESTE À
+JOUER POUR R01 : A1 (branche authentifiée, structurellement bloquée),
+le sous-bord 401 de A7 (piste écrite : corrompre le refresh_token
+stocké dans une copie jetable du profil avant le premier rendu),
+l'autre moitié d'A8 (bascule de langue, bloquée par la même raison :
+écrire `app:ui`, global à toute la production, hors mandat d'un tick
+de mesure), A11 et A12 (jamais joués), le transversal du lieu, puis
+deux passages sans défaut neuf avant que R01 puisse prétendre à SEC.
+Session expirée juste après (jeton jusqu'au 2026-08-28T08:45:40Z) avant
+qu'A11 ait pu commencer — noté ici plutôt que de forcer un geste sans
+session vivante pour le vérifier.

@@ -1,0 +1,4 @@
+npm warn exec The following package was not found and will be installed: supabase@2.116.0
+WARNING: Docker is not running
+Uploading asset (notify): supabase/functions/notify/index.ts
+{"project_ref":"uvtruhrykxkvjutbzkup","functions":["notify"],"dashboard_url":"https://supabase.com/dashboard/project/uvtruhrykxkvjutbzkup/functions","message":"Deployed Functions."}

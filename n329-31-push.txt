@@ -1,0 +1,2 @@
+To https://github.com/Wilyjames/josan-app.git
+   7e310a19..0e3d6007  v2-socle -> v2-socle

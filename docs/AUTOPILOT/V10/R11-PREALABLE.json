@@ -1,5 +1,5 @@
 {
- "am": "2026-08-28T07:40:01.615Z",
+ "am": "2026-08-28T08:26:41.966Z",
  "fehler": null,
  "lecture": {
   "material": {
@@ -27,6 +27,41 @@
    "rueckgabenGesamt": 0
   },
   "baustellenP": [],
-  "baustellenGesamt": 1
+  "baustellenGesamt": 1,
+  "baustellenAktifs": [
+   "P-R01-AUSFALLTEST",
+   "P-R01-AUSFALLTEST-UB",
+   "P-R08-BAUSTELLE",
+   "P-R11-BAU",
+   "P-RETEST192-SAKRA",
+   "P-TEST13-BAU",
+   "P-TEST17-STORNO",
+   "P-TEST22-JAHRESWECHSEL",
+   "P-TEST48-ZUSCHLAG",
+   "T10-BAU-CONFIRM",
+   "T11-BAU-NACHTRAG",
+   "T12-A",
+   "T12-B",
+   "T12-C",
+   "T12-D-APRES",
+   "T14-BAU-PRAESENZ",
+   "T18-BAU-KRANK",
+   "T18-BAU-NACH-KRANK",
+   "T19-BAU-URLAUB",
+   "T4-BAU-STORNO",
+   "T6-BAU-AUSFALL",
+   "T8-BAU-KASKADE"
+  ],
+  "baustellenAktifsP": [
+   "P-R01-AUSFALLTEST",
+   "P-R01-AUSFALLTEST-UB",
+   "P-R08-BAUSTELLE",
+   "P-R11-BAU",
+   "P-RETEST192-SAKRA",
+   "P-TEST13-BAU",
+   "P-TEST17-STORNO",
+   "P-TEST22-JAHRESWECHSEL",
+   "P-TEST48-ZUSCHLAG"
+  ]
  }
 }

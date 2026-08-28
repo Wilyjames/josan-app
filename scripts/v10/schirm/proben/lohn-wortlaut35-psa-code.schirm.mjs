@@ -108,6 +108,17 @@ export const probe = {
   nom: "lohn-wortlaut35-psa-code",
   braucht: "sitzung",
   origine: "R01 · A15 (Wortlaut 35 — aucune fonction sans code, nulle part)",
+  // (28.08, ce tick) : la sonde rougissait sur une ligne console qui n'a
+  // rien à voir avec le Wortlaut 35 — le canal temps réel refusé et
+  // journalisé au niveau error PAR DÉCISION (n°342, CLOSED, RETEST P2 :
+  // "CHANNEL_ERROR/TIMED_OUT au niveau error"), avec son filet de 15 s
+  // déjà prouvé à l'écran. Absorbée ici comme ailleurs (lohn-panne,
+  // lohn-ohne-sitzung), jamais inventée : la ligne exacte du registre.
+  konsoleErwartet: {
+    muster: [/Kanal abgewiesen \(CHANNEL_ERROR\)/i],
+    warum: "n°342 (CLOSED) : ce canal temps réel refuse par intermittence et le journalise en error PAR DÉCISION de campagne — le filet des 15 s est déjà prouvé à l'écran (RETEST P2). Sans lien avec le Wortlaut 35 que cette sonde mesure.",
+    hoechstens: 2,
+  },
   joue: async (page, o) => {
     await page.goto(o.base, { waitUntil: "networkidle2" });
     await o.attendre(3000);

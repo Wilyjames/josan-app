@@ -1,0 +1,9 @@
+
+ RUN  v4.1.10 C:/Users/wilfr/josan-app
+
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  06:35:13
+   Duration  1.35s (transform 972ms, setup 0ms, import 1.17s, tests 17ms, environment 0ms)
+

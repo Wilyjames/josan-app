@@ -1,0 +1,15 @@
+PORTE V10 — DEPLOY — 2026-08-27T11:29:31.153Z
+  P1 eslint (code livré) ... vert (63s)
+  P2 vitest (suite complète) ... vert (112s)
+  P3 build ... vert (5s)
+  P4 l'Œil (matrice vs référentiel) ... vert (17s)
+  P5 SCHIRM (ticket local) ... vert (28s)
+  P6a deploy-guard ... vert (0s)
+  P6b wrangler deploy ... vert (35s)
+  P7 SCHIRM (verdict production) ... vert (30s)
+
+PORTE: VERTE
+Rapport: docs/AUTOPILOT/V10/PORTE-LETZTER-LAUF.json
+(node:10076) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+EXIT=0

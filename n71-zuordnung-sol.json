@@ -1,0 +1,315 @@
+{
+  "n": 44,
+  "libres": 0,
+  "bloques": 4,
+  "out": [
+    {
+      "i": 0,
+      "titre": "🚗 DA-AB 1070 · DA-AB 1070",
+      "chip": "👤 DANIEL HEBINGER",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 1,
+      "titre": "🚗 DA-AB 1100 · Opel Astra",
+      "chip": "👤 T4-MA-STORNO",
+      "abl": null,
+      "hist": "🕓 Historie (1)"
+    },
+    {
+      "i": 2,
+      "titre": "🚗 DA-AB 1130 · Ford Focus",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 3,
+      "titre": "🚗 DA-AB 1160 · Fiat/Suzuki",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 4,
+      "titre": "🚗 DA-AB 1170 · Citroen",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 5,
+      "titre": "🚗 DA-AB 1220 · Mercedes-Benz",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 6,
+      "titre": "🚗 DA-AB 1221 · Peugeot Cabrio",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 7,
+      "titre": "🚗 DA-AB 1230 · Fiat Grande Punto",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 8,
+      "titre": "🚗 DA-AB 1280 · Ford Mondeo",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 9,
+      "titre": "🚗 DA-AB 1350 · SEAT",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 10,
+      "titre": "🚗 DA-AB 1500 · Mercedes-Benz",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 11,
+      "titre": "🚗 DA-AB 1750 · SEAT",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 12,
+      "titre": "🚗 DA-AB 2070 · WV",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": "⛔ TÜV abgelaufen — Fahrzeug darf nicht genutzt/zugeordnet werden (erst neuen TÜV eintragen)",
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 13,
+      "titre": "🚗 DA-AB 3150 · SEAT",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 14,
+      "titre": "🚗 DA-AB 3200 · SEAT",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 15,
+      "titre": "🚗 DA-AB 3250 · DA-AB 3250",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 16,
+      "titre": "🚗 DA-AB 3350 · SEAT",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 17,
+      "titre": "🚗 DA-AB 3450 · SEAT",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 18,
+      "titre": "🚗 DA-AB 3500 · Toyota Corolla",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 19,
+      "titre": "🚗 DA-AB 3550 · SEAT",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 20,
+      "titre": "🚗 DA-AB 3600 · Toyota Corolla",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 21,
+      "titre": "🚗 DA-AB 3750 · DA-AB 3750",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 22,
+      "titre": "🚐 DA-AB 3900 · Mercedes-Benz",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 23,
+      "titre": "🚗 DA-AB 4001 · Mercedes-Benz",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 24,
+      "titre": "🚗 DA-AB 4002 · Mercedes-Benz",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 25,
+      "titre": "🚐 DA-AB 4005 · Mercedes-Benz",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 26,
+      "titre": "🚐 DA-AB 4100 · Mercedes-Benz",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": "⛔ TÜV abgelaufen — Fahrzeug darf nicht genutzt/zugeordnet werden (erst neuen TÜV eintragen)",
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 27,
+      "titre": "🚗 DA-AB 4150 · Cupra",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 28,
+      "titre": "🚐 DA-AB 4200 · Mercedes-Benz",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 29,
+      "titre": "🚗 DA-AB 5050 · Cupra Formentor 2",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 30,
+      "titre": "🚗 DA-AB 5500 · Citroen",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 31,
+      "titre": "🚗 DA-AB 5600 · Citroen",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 32,
+      "titre": "🚗 DA-AB 7182 · Mercedes-Benz",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 33,
+      "titre": "🚗 DA-AB3100 · DA-AB3100",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 34,
+      "titre": "🚗 DA-ERB 440 · Mercedes-Benz",
+      "chip": "👤 FINALTEST-MA-01",
+      "abl": null,
+      "hist": "🕓 Historie (1)"
+    },
+    {
+      "i": 35,
+      "titre": "🚗 DA-ERB 550 · Honda",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": "⛔ TÜV abgelaufen — Fahrzeug darf nicht genutzt/zugeordnet werden (erst neuen TÜV eintragen)",
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 36,
+      "titre": "🚗 FINALTEST-FZ-01 · FINALTEST Kombi 01",
+      "chip": "👤 FINALTEST-MA-01",
+      "abl": null,
+      "hist": "🕓 Historie (1)"
+    },
+    {
+      "i": 37,
+      "titre": "🚗 FINALTEST-FZ-02 · FINALTEST TÜV heute",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": "⛔ TÜV abgelaufen — Fahrzeug darf nicht genutzt/zugeordnet werden (erst neuen TÜV eintragen)",
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 38,
+      "titre": "🚗 GG-SW 195 · GG-SW 195",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 39,
+      "titre": "🚗 DA-AB 4003 · Mercedes-Benz",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 40,
+      "titre": "🚗 DA-AB 4300 · Ford Mustang",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 41,
+      "titre": "🚗 DA-AB 5400 · Mercedes-Benz",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 42,
+      "titre": "🚗 DA-AB 5550 · Citroen",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    },
+    {
+      "i": 43,
+      "titre": "🚐 DA-AB 9977 · Mercedes-Benz",
+      "chip": "👤 NIEMAND ZUGEORDNET",
+      "abl": null,
+      "hist": "➕ Neue Periode (von–bis)"
+    }
+  ]
+}

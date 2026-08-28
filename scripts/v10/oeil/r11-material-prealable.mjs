@@ -97,6 +97,32 @@ try {
       out.baustellenP = adr.filter((n) => /^P-/i.test(n));
       out.baustellenGesamt = adr.length;
     } catch (e) { out.baustellenP = []; out.fehlerBaustellen = String(e).slice(0, 200); }
+    // 28.08 — CE QUE `baustellenAdr` MESURE N'EST PAS LE PREALABLE.
+    // `baustellenAdr` ne porte qu'une ADRESSE optionnelle, tapee a la main
+    // dans Stammdaten pour une Baustelle deja active — vide, elle dit
+    // « personne n'a rempli l'adresse », pas « aucune Baustelle P-*
+    // n'existe ». Le vrai signal qu'utilise l'ecran (`aktiveBaustellenNamen`,
+    // src/lib/woche.js, lu par MaterialAktionSheet pour peupler son menu
+    // deroulant) vient de `plan:index` + `plan:week:<tag>` : un titre de
+    // Kasten dont AU MOINS un jour porte un horaire, un client ou un A-Nr.
+    // Reimplemente ici (format PACKE : d[i] = [uhrzeit,kunde,anr,...]),
+    // faute d'un pont expose vers le module reel.
+    try {
+      const tags = await window.storage.get("plan:index", true).then((r) => (r && r.value ? JSON.parse(r.value) : []));
+      const noms = new Set();
+      for (const tag of Array.isArray(tags) ? tags : []) {
+        const rep = await window.storage.get("plan:week:" + tag, true);
+        const w = rep && rep.value ? JSON.parse(rep.value) : null;
+        for (const b of (w && w.blocks) || []) {
+          const actif = (b.d || []).some((d) => (d[0] || d[1] || d[2]));
+          if (!actif) continue;
+          const titre = (b.t || []).find(Boolean);
+          if (titre) noms.add(titre);
+        }
+      }
+      out.baustellenAktifs = [...noms].sort();
+      out.baustellenAktifsP = [...noms].filter((n) => /^P-/i.test(n)).sort();
+    } catch (e) { out.baustellenAktifsP = []; out.fehlerBaustellenAktifs = String(e).slice(0, 200); }
     return out;
   });
   rapport.lecture = lecture;

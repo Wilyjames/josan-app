@@ -1,0 +1,6 @@
+AVANT · 19 comptes auth ; la cible p-einladung-probe@josan-test.invalid est absente.
+REGLAGE · disable_signup=true · email=true · autoconfirm=false
+INVITE · HTTP 500 · {"code":500,"error_code":"unexpected_failure","msg":"Error sending invite email","error_id":"01a046e4-f5a2-76c9-80cf-be2506304cac"}
+APRES INVITE · 19 comptes ; la cible est toujours absente.
+SOL · 19 comptes auth (avant : 19) · cible partie.
+RECOVER · HTTP 500 · {"code":500,"error_code":"unexpected_failure","msg":"Error sending recovery email","error_id":"01a046e4-f847-77a7-9134-8a69db8b4b3e"}

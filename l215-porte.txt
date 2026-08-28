@@ -1,0 +1,51 @@
+PORTE V10 — DEPLOY — 2026-08-28T05:49:07.222Z
+  (verrou orphelin repris : verrou de porte age de 58 min (max 15))
+  P1 eslint (code livré) ... vert (76s)
+  P2 vitest (suite complète) ... vert (100s)
+  P3 build ... vert (7s)
+  P4 l'Œil (matrice vs référentiel) ... vert (18s)
+  P5 SCHIRM (ticket local) ... vert (30s)
+     ↳ 4 sonde(s) jouee(s), 24 SAUTEE(S) — cette marche ne mesure PAS :
+        · chrome-handy-daumen — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-absenzen-kategorien — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-ausfallschicht — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-bord-mois-un-jour — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-bord-mois-vide-taux-null — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-bord-taux-virgule — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-buerolohn-doppelzugehoerigkeit — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-ecran-oeil — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-etalon-sechs-flaechen — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-export-bleibt-deutsch — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-funktionen-katalog — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-funktionszusatz-je-mann — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-grundlohn-berechnung — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-klaerung — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-monatsabschluss-datev — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-nachweis-pdf-vorlage — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-panne — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-poids-population — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-repetition — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-verlauf-temoin — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-vertragsart-steuerklasse — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-vorschuss-uebersicht — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-wortlaut35-psa-code — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-zuschlaege-kumul — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+  P6a deploy-guard ... vert (1s)
+  P6b wrangler deploy ... vert (40s)
+  P7 SCHIRM (production, ecrans authentifies compris — voir le detail) ... ROUGE (exit 1, 543s)
+  --- dernières lignes ---
+  |   vert  netzwerk-ohne-sitzung  19/19 assertions · 167 refus attendus absorbes
+  | SCHIRM: ROUGE (PRODUKTION). Rapport: docs/AUTOPILOT/V10/SCHIRM-LETZTER-LAUF.json
+  | Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+  | Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+  | Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+  | Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+  | Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+  | Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+     ↳ 28 sonde(s) jouee(s), aucune sautee.
+
+PORTE: ROUGE
+Rapport: docs/AUTOPILOT/V10/PORTE-LETZTER-LAUF.json
+(node:14700) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+EXIT=1

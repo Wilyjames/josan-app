@@ -1,0 +1,129 @@
+{
+  "tag": "DIV",
+  "cls": "wm-col today",
+  "kids": [
+    {
+      "tag": "DIV",
+      "cls": "wm-dh",
+      "kids": [
+        {
+          "tag": "SPAN",
+          "cls": "wm-n",
+          "kids": []
+        },
+        {
+          "tag": "SPAN",
+          "cls": "wm-d",
+          "kids": []
+        },
+        {
+          "tag": "SPAN",
+          "cls": "wm-today",
+          "kids": []
+        }
+      ]
+    },
+    {
+      "tag": "DIV",
+      "cls": "wm-card st-b",
+      "kids": [
+        {
+          "tag": "SPAN",
+          "cls": "wm-spine",
+          "kids": []
+        },
+        {
+          "tag": "DIV",
+          "cls": "wm-top",
+          "kids": [
+            {
+              "tag": "SPAN",
+              "cls": "wm-name",
+              "kids": []
+            },
+            {
+              "tag": "BUTTON",
+              "cls": "wm-del",
+              "kids": []
+            }
+          ]
+        },
+        {
+          "tag": "DIV",
+          "cls": "wm-meta",
+          "kids": [
+            {
+              "tag": "B",
+              "cls": "",
+              "kids": []
+            }
+          ]
+        },
+        {
+          "tag": "DIV",
+          "cls": "wm-foot",
+          "kids": [
+            {
+              "tag": "SPAN",
+              "cls": "wm-ticks",
+              "kids": [
+                {
+                  "tag": "SPAN",
+                  "cls": "wm-tick",
+                  "kids": []
+                },
+                {
+                  "tag": "SPAN",
+                  "cls": "wm-tick",
+                  "kids": []
+                },
+                {
+                  "tag": "SPAN",
+                  "cls": "wm-tick",
+                  "kids": []
+                }
+              ]
+            },
+            {
+              "tag": "SPAN",
+              "cls": "wm-conf",
+              "kids": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "DIV",
+      "cls": "wm-slot",
+      "kids": [
+        {
+          "tag": "SPAN",
+          "cls": "wm-slot-ic",
+          "kids": []
+        },
+        {
+          "tag": "SPAN",
+          "cls": "wm-slot-t",
+          "kids": []
+        }
+      ]
+    },
+    {
+      "tag": "DIV",
+      "cls": "wm-slot",
+      "kids": [
+        {
+          "tag": "SPAN",
+          "cls": "wm-slot-ic",
+          "kids": []
+        },
+        {
+          "tag": "SPAN",
+          "cls": "wm-slot-t",
+          "kids": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+AVANT · 19 comptes auth, 19 profils ; cible presente : false
+ECRAN · TEAM & ROLLEN rendu : true
+SAISIE · le champ porte « p-einladung-schirm2@josan-test.invalid »
+CLIC « Einladen » · fait
+TOAST LU · « Error sending invite email »
+CONSOLE · 1 erreur(s) : Failed to load resource: the server responded with a status of 400 ()
+APRES · 19 comptes auth, 19 profils ; cible presente : false

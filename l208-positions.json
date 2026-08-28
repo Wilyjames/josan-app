@@ -1,0 +1,94 @@
+{
+  "23": [
+    {
+      "label": "◔ 3 unvollständig",
+      "pos": 34
+    },
+    {
+      "label": "⚠ 1 Qualität",
+      "pos": 35
+    }
+  ],
+  "24": [
+    {
+      "label": "⛽ Anfragen",
+      "pos": 10
+    }
+  ],
+  "25": [
+    {
+      "label": "Bestand & Radar",
+      "pos": 10
+    }
+  ],
+  "27": [
+    {
+      "label": "Nach Tag",
+      "pos": 10
+    },
+    {
+      "label": "Präsenz",
+      "pos": 11
+    },
+    {
+      "label": "Rechnungen",
+      "pos": 12
+    },
+    {
+      "label": "Tankbelege",
+      "pos": 13
+    },
+    {
+      "label": "Sakra-Kanal",
+      "pos": 14
+    },
+    {
+      "label": "Sakra-Qualität",
+      "pos": 15
+    },
+    {
+      "label": "Dateien",
+      "pos": 16
+    },
+    {
+      "label": "Verlauf",
+      "pos": 17
+    },
+    {
+      "label": "Klassisch",
+      "pos": 18
+    }
+  ],
+  "28": [
+    {
+      "label": "⚙ Bewertungsregeln",
+      "pos": 7
+    }
+  ],
+  "61": [
+    {
+      "label": "Mitarbeiter-Verlauf",
+      "pos": 7
+    },
+    {
+      "label": "Nachweis",
+      "pos": 8
+    },
+    {
+      "label": "Büro",
+      "pos": 9
+    },
+    {
+      "label": "Abzüge",
+      "pos": 10
+    },
+    {
+      "label": "Klärung",
+      "pos": 11
+    },
+    {
+      "label": "Konditionen",
+      "pos": 12
+    }
+  ]
+}
