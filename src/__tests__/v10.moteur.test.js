@@ -765,7 +765,7 @@ describe("v10 · l'ecluse ne dort jamais tenue (28.08)", () => {
 });
 
 describe("v10 · les attentes vivent, et un dossier trop gros se met de cote (28.08 soir)", () => {
-  const LIS = (p) => readFileSync(join(RACINE, "scripts/v10/moteur/serie.ps1"), "utf8");
+  const LIS = () => readFileSync(join(RACINE, "scripts/v10/moteur/serie.ps1"), "utf8");
 
   it("㊳ plus une seule attente nue : chaque sommeil nourrit le pool et voit le STOP", () => {
     const s = LIS();
@@ -804,5 +804,55 @@ describe("v10 · le decoupage automatique par la main qui tient (Wortlaut 188)",
     expect(c, "et DEPOSE le reste comme un constat autonome").toContain("DEPOSES LE RESTE");
     expect(c, "via le registre, pas un canal invente").toContain("register.mjs");
     expect(c, "et sort OK, pas BLOCKED — le pool reprendra le reste").toMatch(/tu sors OK/);
+  });
+});
+
+describe("v10 · la Porte mesure ce qui a CHANGE (28.08)", () => {
+  const P = () => readFileSync(join(RACINE, "scripts/v10/porte/porte.mjs"), "utf8");
+
+  it("㊶ le perimetre est ancre sur le dernier lauf VERT, jamais devine", () => {
+    const p = P();
+    // Ancre = le commit qu'un lauf VERT a valide. Un lauf ROUGE n'ancre
+    // rien et RECOPIE l'ancienne : sinon le prochain tick batirait son
+    // perimetre sur un etat jamais prouve.
+    expect(p).toContain("function seitLetztemGruen");
+    expect(p, "l'ancre ne vient que d'un VERTE").toMatch(/alt\.verdict === "VERTE"[\s\S]{0,80}commit_gruen/);
+    expect(p, "un rouge recopie l'ancre precedente").toMatch(/rapport\.verdict === "VERTE"[\s\S]{0,900}alt\.commit_gruen/);
+    // Le non-committe ET le non-suivi comptent : un fichier neuf jamais
+    // ajoute a git est du code qui part quand meme en production.
+    expect(p).toContain('"diff", "--name-only", "HEAD"');
+    expect(p).toContain('"ls-files", "--others", "--exclude-standard"');
+  });
+
+  it("㊷ le REPLI est l'integrale — une optimisation ne coute jamais de la couverture", () => {
+    const p = P();
+    // Pas d'ancre, ou git qui bronche : on relit TOUT. C'est la regle qui
+    // rend l'optimisation sure — elle peut echouer, jamais mentir.
+    expect(p).toMatch(/alles: true, grund: "aucune ancre verte connue/);
+    expect(p).toMatch(/alles: true, grund: "git n'a pas repondu|alles: true, grund: "git n'a pas répondu/);
+    expect(p, "le repli lint est le perimetre complet").toMatch(/\["eslint", "src", "scripts"\]/);
+  });
+
+  it("㊸ une marche sautee porte son MOTIF, au rapport et a l'ecran", () => {
+    const p = P();
+    // Sauter en silence retirerait une garde en laissant le mot « VERTE »
+    // promettre ce qu'il ne mesure plus — la famille du n368 et du n373.
+    expect(p).toContain("function sautMitGrund");
+    expect(p, "le motif entre au rapport").toMatch(/uebersprungen: true, motif/);
+    expect(p, "P1 dit pourquoi il saute").toMatch(/sautMitGrund\("P1 eslint"/);
+    expect(p, "P4 aussi").toMatch(/sautMitGrund\("P4 l'Œil"/);
+    // La suite complete (P2) et le build (P3) ne se sautent JAMAIS : ils
+    // sont le dernier rempart avant la vraie production des 69.
+    expect(p).toMatch(/etape\("P2 vitest \(suite complète\)"/);
+    expect(p, "vitest n'a aucune condition de saut").not.toMatch(/sautMitGrund\("P2/);
+    expect(p, "le build non plus").not.toMatch(/sautMitGrund\("P3/);
+  });
+
+  it("㊹ l'Œil ne se saute QUE si rien de src/ n'a bouge", () => {
+    const p = P();
+    // Test volontairement grossier : TOUT src/, pas seulement les .jsx —
+    // styles.js est un .js, et un fichier « logique » peut nourrir un
+    // rendu. On saute peu, mais jamais a tort.
+    expect(p).toMatch(/uiBeruehrt = geaendert\.alles \|\| geaendert\.dateien\.some\(\(f\) => f\.startsWith\("src\/"\)\)/);
   });
 });

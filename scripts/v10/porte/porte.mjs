@@ -24,7 +24,7 @@
 //    node scripts/v10/porte/porte.mjs --deploy    (contrôle puis envoi)
 // ============================================================
 import { spawnSync } from "node:child_process";
-import { writeFileSync, readFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, readFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
@@ -34,6 +34,15 @@ const repo = join(ici, "..", "..", "..");
 const DEPLOY = process.argv.includes("--deploy");
 
 const rapport = { joue_le: new Date().toISOString(), mode: DEPLOY ? "DEPLOY" : "CONTROLE", etapes: [], verdict: "VERTE" };
+
+/** Une marche SAUTEE porte son motif au rapport et a l'ecran, comme un
+ *  refus (regle du 09.08). Sauter en silence, ce serait retirer une
+ *  garde et laisser le mot « VERTE » promettre ce qu'il ne mesure plus. */
+function sautMitGrund(nom, motif) {
+  console.log(`  ${nom} ... SAUTEE — ${motif}`);
+  rapport.etapes.push({ nom, ok: true, uebersprungen: true, motif, duree_s: 0 });
+  return true;
+}
 
 function etape(nom, commande, args, options = {}) {
   const debut = Date.now();
@@ -111,15 +120,74 @@ function schirmBefund(marche) {
   }
 }
 
+// ============================================================
+//  CE QUI A CHANGÉ DEPUIS LE DERNIER LAUF VERT (28.08) — la Porte
+//  cessait de refaire, au tarif du correcteur, ce que la ronde fait
+//  déjà gratuitement en continu. Mesure : 8,8 min de Porte par tick,
+//  dont 94 s d'eslint sur TOUT le dépôt et 141 s d'Œil, même quand le
+//  tick n'avait touché qu'une migration SQL.
+//
+//  LE PÉRIMÈTRE EST ANCRÉ, jamais deviné : le SHA du dernier lauf VERT
+//  est écrit au rapport, et l'on compare à lui — plus le non-committé.
+//  Tout ce qui a bougé depuis la dernière fois que la Porte a dit vert
+//  est donc couvert, y compris à travers plusieurs commits d'un tick.
+//
+//  ET LE REPLI EST TOUJOURS L'INTÉGRALE : pas d'ancre connue, un git
+//  qui bronche, un doute quelconque → on relit TOUT. Une optimisation
+//  qui échoue doit coûter du temps, jamais de la couverture.
+// ============================================================
+function seitLetztemGruen() {
+  const anker = (() => {
+    try {
+      const alt = JSON.parse(readFileSync(join(repo, "docs", "AUTOPILOT", "V10", "PORTE-LETZTER-LAUF.json"), "utf8"));
+      return alt.verdict === "VERTE" && /^[0-9a-f]{7,40}$/.test(alt.commit_gruen || "") ? alt.commit_gruen : null;
+    } catch { return null; }
+  })();
+  if (!anker) return { alles: true, grund: "aucune ancre verte connue — on relit tout" };
+  const lauf = (args) => {
+    const r = spawnSync("git", args, { cwd: repo, encoding: "utf8", shell: false });
+    if (r.status !== 0) return null;
+    return (r.stdout || "").split("\n").map((s) => s.trim()).filter(Boolean);
+  };
+  const commite = lauf(["diff", "--name-only", `${anker}..HEAD`]);
+  const arbeit = lauf(["diff", "--name-only", "HEAD"]);
+  const ungefolgt = lauf(["ls-files", "--others", "--exclude-standard"]);
+  if (commite === null || arbeit === null || ungefolgt === null)
+    return { alles: true, grund: "git n'a pas répondu — on relit tout" };
+  return { alles: false, dateien: [...new Set([...commite, ...arbeit, ...ungefolgt])], anker };
+}
+
+const geaendert = seitLetztemGruen();
+if (geaendert.alles) console.log(`  (périmètre : INTÉGRAL — ${geaendert.grund})`);
+else console.log(`  (périmètre : ${geaendert.dateien.length} fichier(s) depuis ${geaendert.anker.slice(0, 8)})`);
+rapport.perimeter = geaendert.alles ? { integral: true, grund: geaendert.grund } : { anker: geaendert.anker, dateien: geaendert.dateien.length };
+
+// Le lint ne vaut que pour le code LIVRÉ (src, scripts) : les brouillons
+// d'archive v6 sous docs/AUTOPILOT/local ne partent pas en production.
+const lintbar = geaendert.alles ? null
+  : geaendert.dateien.filter((f) => /^(src|scripts)\/.*\.(js|jsx|mjs|cjs)$/.test(f) && existsSync(join(repo, f)));
+
+// L'Œil est une matrice VISUELLE. Si RIEN de src/ n'a bougé, le build
+// est identique au pixel près et le rejouer ne peut rien apprendre.
+// Le test est volontairement grossier — TOUT src/, pas seulement les
+// .jsx : styles.js est un .js, et un fichier « logique » peut nourrir
+// un rendu. On saute peu, mais on ne saute jamais à tort.
+const uiBeruehrt = geaendert.alles || geaendert.dateien.some((f) => f.startsWith("src/"));
+
 const suite = [
-  // Le périmètre du lint est le code LIVRÉ (src, scripts, fonctions
-  // serveur) : les brouillons d'archive de la campagne v6 sous
-  // docs/AUTOPILOT/local ne partent pas en production et ne gardent pas
-  // la Porte (mesuré au premier lauf : deux brouillons y étaient rouges).
-  () => etape("P1 eslint (code livré)", "npx", ["eslint", "src", "scripts"]),
+  () => {
+    if (lintbar && lintbar.length === 0)
+      return sautMitGrund("P1 eslint", "aucun fichier .js/.jsx de src ou scripts n'a change depuis le dernier lauf vert (la ronde garde la couverture complete)");
+    const args = lintbar ? ["eslint", ...lintbar] : ["eslint", "src", "scripts"];
+    return etape(lintbar ? `P1 eslint (${lintbar.length} fichier(s) touche(s))` : "P1 eslint (code livré, INTEGRAL)", "npx", args);
+  },
   () => etape("P2 vitest (suite complète)", "npx", ["vitest", "run"]),
   () => etape("P3 build", "npm", ["run", "build"]),
-  () => etape("P4 l'Œil (matrice vs référentiel)", "node", ["scripts/v10/oeil/oeil.mjs", "--serveur"]),
+  () => {
+    if (!uiBeruehrt)
+      return sautMitGrund("P4 l'Œil", "aucun fichier de src/ n'a change depuis le dernier lauf vert : le build est identique, la matrice visuelle ne peut rien apprendre");
+    return etape("P4 l'Œil (matrice vs référentiel)", "node", ["scripts/v10/oeil/oeil.mjs", "--serveur"]);
+  },
   () => { const ok = etape("P5 SCHIRM (ticket local)", "node", ["scripts/v10/schirm/schirm.mjs", "--serveur"]); schirmBefund("P5"); return ok; },
 ];
 let vert = true;
@@ -130,6 +198,22 @@ if (vert && DEPLOY) {
       && etape("P6b wrangler deploy", "npx", ["wrangler", "deploy"])
       && (() => { const ok = etape("P7 SCHIRM (production, ecrans authentifies compris — voir le detail)", "node", ["scripts/v10/schirm/schirm.mjs", "--produktion", "--profil", PROFIL_V10]); schirmBefund("P7"); return ok; })();
   if (!vert) rapport.verdict = "ROUGE";
+}
+
+// L'ANCRE : un lauf VERT pose le commit qu'il a valide, et c'est LUI
+// que la Porte suivante prendra pour mesurer ce qui a change. Un lauf
+// ROUGE n'ancre RIEN — sinon on batirait le perimetre du prochain tick
+// sur un etat qui n'a jamais ete prouve.
+if (rapport.verdict === "VERTE") {
+  const r = spawnSync("git", ["rev-parse", "HEAD"], { cwd: repo, encoding: "utf8", shell: false });
+  if (r.status === 0) rapport.commit_gruen = (r.stdout || "").trim();
+} else {
+  // On RECOPIE l'ancre precedente : elle reste le dernier etat prouve,
+  // et le prochain lauf mesurera donc depuis lui, pas depuis ce rouge.
+  try {
+    const alt = JSON.parse(readFileSync(join(repo, "docs", "AUTOPILOT", "V10", "PORTE-LETZTER-LAUF.json"), "utf8"));
+    if (alt.commit_gruen) rapport.commit_gruen = alt.commit_gruen;
+  } catch { /* pas d'ancre a reporter */ }
 }
 
 const sortie = join(repo, "docs", "AUTOPILOT", "V10");
