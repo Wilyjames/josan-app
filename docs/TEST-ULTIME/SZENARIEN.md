@@ -38127,3 +38127,106 @@ d'affaires n'entre dans un registre. La question de savoir si un nom **libre**
 devrait pouvoir exister ailleurs (import, restauration) n'est **pas tranchée
 par moi** : elle est **inscrite en file**, avec le fait mesuré et les branches,
 sans recommandation.
+
+---
+
+## RETEST `P2` — LE PLAN COMPTAIT UN JOUR QUE LE CHANTIER NE CONNAISSAIT PAS
+
+**28.08 · défaut `n°400` nommé, corrigé, banc rouge-avant puis vert · la RESERVE
+`l.266` du 28.08 (« deux Baustellenkasten sous le même nom ») est LEVÉE, sa
+cause établie**
+Profil **`p-rolle-einsatzleiter`** (coffre DPAPI, contexte isolé) · production
+`josan-cockpit.de` · sondes `scripts/v10/oeil/r08-phantomkarte-probe.mjs` et
+`…-2-probe.mjs` · rapports `docs/AUTOPILOT/V10/R08-PHANTOMKARTE.json` et
+`R08-PHANTOMKARTE-2.json`.
+
+### ⓪ CE QUE DEUX TICKS AVAIENT VU SANS POUVOIR CONCLURE
+
+Depuis le 28.08 au matin, la Baustelle de campagne `P-R08-BAUSTELLE` ressortait
+**deux fois** du Wochenplan — `Montag` sans heure, `Samstag` `07:00-15:00` — et
+la boîte de suppression comptait elle-même `2 Baustellenkasten`. Deux ticks de
+MESURE (`K-0073`, puis le préalable) avaient soupçonné une **écriture
+concurrente** d'un des six workers parallèles du 28.08 (Wortlaut 187) sans
+pouvoir la confirmer ni l'écarter : la production est partagée. La condition de
+sortie écrite était double — **« rejouer hors concurrence, OU lire `bi`/`days`
+juste après une écriture fraîche »**. Ce tick a fait **les deux**, et la cause
+n'est pas la concurrence : **c'est le code**.
+
+### ① CE QUI A ÉTÉ JOUÉ, ET CE QUE L'ÉCRAN A RENDU
+
+**Premier geste — la carte fantôme, seule.** Clic sur **`+ Baustelle`**
+(`App.jsx` l.3926 → `addB`) : un Kasten **sans aucun jour** (`kasten-3-16`,
+`chips_actifs: []`, `0` panneau de jour). On le nomme `P-R08-PHANTOM`, on
+referme. Le mosaïque montre alors **une carte sous `Montag`** —
+`« P-R08-PHANTOM × LN RE LO 0/0 »`, aucune heure — pour un Kasten dont le
+propre détail ne connaît aucun jour. Aucun autre worker n'a écrit entre le clic
+et la lecture.
+
+**Second geste — le doublon, prouvé sur UN SEUL Kasten.** Mêmes deux clics, puis
+**le troisième que fait n'importe qui** : choisir le jour par le chip,
+`Donnerstag`. Le détail dit la vérité — `chips_actifs: ["Do"]`, **un** panneau
+de jour. Le mosaïque, lui, rend **DEUX cartes** :
+
+| jour | ce que la carte disait |
+|---|---|
+| `Mo` | `⇥ MO–DO · 2 TAGE  P-R08-DOPPEL × LN RE LO 0/0` |
+| `Do` | `⇥ MO–DO · 2 TAGE  P-R08-DOPPEL × 07:00-15:00 LN RE LO 0/0` |
+
+**Les deux cartes ouvrent le MÊME Kasten** : l'`id` du détail lu à l'ouverture de
+chacune vaut `kasten-3-16` **des deux côtés**. Ce n'est donc pas deux Kästen mal
+nommés, c'est **un Kasten rendu deux fois** — et les deux cartes portent, en
+prime, le bandeau **`⇥ MO–DO · 2 TAGE`** d'une plage de deux jours que personne
+n'a jamais planifiée. Le `×` de la carte fantôme ouvrait
+`« Diese Schicht wirklich löschen? · Montag »` pour un jour qui ne portait rien.
+Zéro erreur de console. Semis supprimés, sol relu vide, `P-R08-BAUSTELLE`
+recontrôlée **intacte** (`Mo` + `Sa`, inchangée).
+
+### ② CE QUE CELA DIT DES DEUX KÄSTEN HÉRITÉS, SANS RIEN SUPPOSER
+
+Les deux cartes de `P-R08-BAUSTELLE`, elles, ouvrent **deux `bi` différents**
+(`kasten-3-14` sans aucun chip actif, `kasten-3-13` avec `Sa`) : ce sont bien
+**deux blocs**, et le compte `2 Baustellenkasten` de la boîte était exact. Mais
+le mécanisme qui les a fabriqués est désormais **nommé et rejouable** : un
+Kasten nommé avant d'avoir un jour dépose son nom dans `titles[0]` et
+**apparaît sous `Montag`**, exactement comme `kasten-3-14`. La concurrence
+n'était **pas** nécessaire pour produire ce que deux ticks lui avaient attribué.
+
+### ③ LE DÉFAUT `n°400`, ET CE QU'IL N'EST PAS
+
+**Ce qui n'est pas en cause, et qui est dit plutôt que corrigé :** le repli
+lui-même. `setTitle` (`App.jsx` l.2797) **doit** loger le nom quelque part
+quand aucun jour n'est actif — `titles[0]` est le seul emplacement disponible,
+et sans lui un Kasten qu'on vient de nommer n'aurait **plus aucune prise** à
+l'écran : `renderKasten` n'est rendu que pour le Kasten ouvert (l.4645), donc la
+carte du mosaïque est le seul chemin pour le rouvrir. Ce repli reste.
+
+**Le défaut**, famille (iii) — *deux calculs séparés du même fait*, exactement
+celle du `n°326` : la question « ce jour porte-t-il une Schicht ? » se calculait
+à **quatre** endroits. Le détail du Kasten (l.3163, l.3226), `toggleDay`
+(l.2833) et `istLetzteSchicht` (`lib/woche.js`) répondaient tous les trois
+`uhrzeit || kunde || anr`. Le mosaïque (l.1966) comptait **en plus** `titles[d]`.
+Et `toggleDay`, quand un vrai jour arrivait enfin, **ne relâchait jamais** le
+repli : le nom restait planté sur un lundi vide, que le seul mosaïque prenait
+pour une Schicht.
+
+**Le correctif**, en trois pièces qui ne décident rien de neuf :
+
+1. la question est posée **une seule fois** — `lib/woche.js#tagHatDaten` — et
+   `istLetzteSchicht` la lit désormais elle aussi (invariant `SINGLE_SOURCE`).
+   Le prédicat ne bouge pas d'un signe : il reste celui du geste, **sans**
+   `clean()`, pour le motif déjà écrit au-dessus de `istLetzteSchicht` (passer
+   par `clean()` élargirait la portée de l'acte le plus destructeur de l'app) ;
+2. `lib/woche.js#tagAmBoard` dit ce que le mosaïque a le droit de montrer : un
+   jour qui porte des données, **toujours** ; le repli de nom **seulement tant
+   que le Kasten n'a aucun jour**, puisqu'il est alors sa seule prise. C'est le
+   mosaïque qui vient s'aligner sur le détail, jamais l'inverse ;
+3. `toggleDay` **relâche** le repli dès qu'un vrai jour existe — la **donnée**
+   guérit, pas seulement l'affichage.
+
+**Banc à deux étages** (`n400-der-plan-zaehlte-einen-tag-den-die-baustelle-nicht-kannte.test.js`) :
+`UNIT` sur les deux prédicats, dans la forme exacte mesurée à l'écran ; `KETTE`
+amont par `planungRepository` (aller-retour `packWeek`/`unpackWeek` du plan
+réel) et aval par `istLetzteSchicht` + `baustelleCascade#baustellenLoeschplan` —
+le board, le libellé du `×` et la cascade doivent dire **le même nombre**.
+**Rouge avant : 13 échecs sur 14. Vert après : 14/14.** Suite complète :
+**630 fichiers, 9456 tests, verts.**
