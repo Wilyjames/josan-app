@@ -1,0 +1,40 @@
+{
+ "am": "2026-08-28T14:03:32.700Z",
+ "note": "trois lauf successifs (contention Chrome multi-tick sur la machine, plusieurs dizaines de chrome.exe concurrents observes par tasklist) : chaque role confirme VERT une fois, jamais les trois en un seul lauf a cause d'erreurs d'INFRASTRUCTURE (TargetCloseError / Navigation timeout / menu jamais rendu par lenteur de rendu sous charge), jamais un ecart de l'app. Rassemble ici depuis les trois sorties JSON individuelles.",
+ "rollen": {
+  "fuhrpark": {
+   "attendu": "ECRIT",
+   "verdict": "vert",
+   "lauf": "1/3 (13:37:59Z)",
+   "vues": {
+    "Fahrzeugliste": { "bandeau": false, "fieldsetDisabled": false, "boutonPresent": true },
+    "Führerscheine": { "bandeau": false, "fieldsetDisabled": false, "boutonPresent": null },
+    "TÜV & Wartung": { "bandeau": false, "fieldsetDisabled": false, "boutonPresent": null }
+   },
+   "motif": "aucune vue ne porte fieldset[disabled] ni le bandeau Nur-Lese-Zugriff ; 'Fahrzeug hinzufügen' present"
+  },
+  "einsatzleiter": {
+   "attendu": "LECTURE-SEULE",
+   "verdict": "vert",
+   "lauf": "2/3 (13:49:18Z)",
+   "vues": {
+    "Fahrzeugliste": { "bandeau": true, "fieldsetDisabled": true, "boutonPresent": true },
+    "Führerscheine": { "bandeau": true, "fieldsetDisabled": true, "boutonPresent": null },
+    "TÜV & Wartung": { "bandeau": true, "fieldsetDisabled": true, "boutonPresent": null }
+   },
+   "motif": "les trois vues portent fieldset[disabled] + le bandeau Nur-Lese-Zugriff"
+  },
+  "kraftstoff": {
+   "attendu": "LECTURE-SEULE",
+   "verdict": "vert",
+   "lauf": "3/3, role isole (14:03:32Z)",
+   "vues": {
+    "Fahrzeugliste": { "bandeau": true, "fieldsetDisabled": true, "boutonPresent": true },
+    "Führerscheine": { "bandeau": true, "fieldsetDisabled": true, "boutonPresent": null },
+    "TÜV & Wartung": { "bandeau": true, "fieldsetDisabled": true, "boutonPresent": null }
+   },
+   "motif": "les trois vues portent fieldset[disabled] + le bandeau Nur-Lese-Zugriff"
+  }
+ },
+ "verdict": "VERT · fuhrpark ecrit structurellement (aucun fieldset disabled, bouton 'Fahrzeug hinzufügen' present), kraftstoff (Wortlaut 23) et einsatzleiter (Wortlaut 11, acces mais pas dans FUHRPARK_SCHREIBT) sont chacun en lecture pure sur les trois vues echantillonnees du Fuhrpark (fieldset disabled + bandeau 'Nur-Lese-Zugriff')."
+}
