@@ -1,0 +1,20 @@
+{
+ "am": "2026-08-28T23:46:39.010Z",
+ "fehler": null,
+ "fahrzeugId": "328efc4b-0420-4184-8acd-05777d2c12b5",
+ "debugDoublonsKennzeichen": [
+  "328efc4b-0420-4184-8acd-05777d2c12b5"
+ ],
+ "debugProtokolleOrphelinsPreexistants": [],
+ "artAOuverture": "➡ Übernahme",
+ "artApresToggle": "➡ Übernahme",
+ "signatureTexte": "✓ unterschrieben",
+ "toastUebernahme": "✓ Fahrzeug übernommen — Protokoll unterschrieben",
+ "protokollId": "f16bb5e1-ee43-4e72-9b00-66de67d0dea6",
+ "ecrituresCapturees": 3,
+ "vehiculeSupprime": true,
+ "protokollOrphelinPersiste": false,
+ "protokollOrphelin": null,
+ "erreursConsole": [],
+ "verdict": "VERT — l.236 (protokolle) CONFIRMÉ CLOS À L'ÉCRAN : le protokolle disparaît avec le véhicule, dans la même écriture réseau que 'Löschen' — le correctif dbca8d26 tient en production."
+}
