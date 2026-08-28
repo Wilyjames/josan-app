@@ -4761,3 +4761,42 @@ desormais un GARDE-FOU explicite : apres ouverture du modal, le
 `kennzeichen` affiche dans son en-tete est compare au vehicule vise
 AVANT tout remplissage de champ — sur desaccord, ABANDON immediat,
 avant la moindre ecriture.
+
+## 29.08.2026 (nuit, sonnet) — R07, A7 : un « rien ne se valide tout seul » que le code lui-meme dit vouloir, et que l'ecran dement
+
+ADOPTION d'un tick mort qui avait fini son travail sans le committer :
+`docs/AUTOPILOT/V10/R07-A7-PANNE-401.json`, la sonde qui l'a produit et
+quatre captures dormaient dans l'arbre depuis 23:38 la veille, verdict
+`A_EXAMINER`, jamais portees au registre. Le nettoyage final du tick
+mort (contre-epreuve : type et documents jetables absents) a ete
+reverifie en production avant tout geste — rien de sale herite, la
+seule chose manquante etait le CONSTAT.
+
+CE QUE LA SONDE MONTRE, DEUX FOIS : un clic (deposer un document, puis
+le controler) part pendant que l'Authorization du PATCH `app_state` est
+cassee — un VRAI 401 du VRAI serveur, jamais une reponse fabriquee.
+Les TROIS tentatives observees a chaque fois echouent bien 401. L'ecran
+bascule sur la page de connexion, exactement le signal qu'on attend
+d'un echec. Et pourtant, apres reconnexion et RELECTURE SERVEUR (pas le
+miroir de l'onglet — un reload complet, une nouvelle session), le geste
+a abouti : le document existe, et au second sous-test le meme document
+est marque controle.
+
+LA LECON : le code dit deja, en toutes lettres, l'inverse de ce qui est
+mesure. `src/lib/storage.js`, commentaire n°339 : sur une session
+morte (401), l'ecriture n'est PAS mise dans la file hors-ligne — parce
+qu'une file promet « rien n'est perdu, envoye automatiquement », et
+que cette promesse est fausse pour un 401 (il n'y a plus personne pour
+signer). Le code REFUSE deja explicitement de faire ce que l'ecran a
+pourtant fait. La casse d'Authorization de la sonde ne touche QUE les
+requetes interceptees pendant sa fenetre active (3 secondes) ; le vrai
+jeton du navigateur n'est jamais lui-meme invalide. Quelque chose, hors
+de cette fenetre — un retry que la sonde n'a pas vu partir — profite du
+vrai jeton resté valide pour faire aboutir un geste que l'utilisateur a
+vu echouer, sans jamais le lui redemander.
+
+LA REGLE A EN GARDER : un commentaire qui explique pourquoi le code
+REFUSE un comportement est une PREUVE de l'intention, pas une preuve du
+resultat — la seule preuve du resultat est l'ecran, mesure apres coup,
+jamais le code relu seul. Constate n410 (K-0199) ; le chemin exact qui
+contredit n°339 reste a trouver par un tick de JUGEMENT.
