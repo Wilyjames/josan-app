@@ -1,0 +1,977 @@
+{
+  "joue_le": "2026-08-28T00:33:11.321Z",
+  "base": "https://josan-cockpit.de",
+  "mode": "PRODUKTION",
+  "sondes": [
+    {
+      "nom": "lohn-ecran-oeil",
+      "origine": "R01 · A9 (L'ÉCRAN) — matrice de l'Œil sur les écrans du Lohn",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecté (aucun formulaire de connexion)"
+        },
+        {
+          "ok": true,
+          "phrase": "le rôle Administrator est actif (vollzugriff, groupe PROTOKOLL visible)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'écran « LOHN-MONAT — AUTOMATISCH » (module) se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "lohn-monat-module @ handy (375px) — L1 : pas de défilement horizontal du corps de page (scrollWidth/clientWidth lus)"
+        },
+        {
+          "ok": false,
+          "phrase": "lohn-monat-module @ handy — L2 : toute cible interactive fait ≥44px (loi du pouce) — 44 fautif(s), echantillon des 5 premiers : [{\"t\":\"✕\",\"px\":38,\"c\":\"side-close no-print\"},{\"t\":\"GESCHÄFTSFÜHRUNG\",\"px\":35,\"c\":\"side-grp-h\"},{\"t\":\"KOORDINATION\",\"px\":35,\"c\":\"side-grp-h\"},{\"t\":\"STEUERUNG\",\"px\":35,\"c\":\"side-grp-h\"},{\"t\":\"STATISTIK\",\"px\":35,\"c\":\"side-grp-h\"}]"
+        },
+        {
+          "ok": true,
+          "phrase": "lohn-monat-module @ handy — au moins un tableau de paie rendu (lu : 1)"
+        },
+        {
+          "ok": true,
+          "phrase": "lohn-monat-module @ handy — L3 : les tableaux plus larges que leur cadre défilent dans un ancêtre à overflow-x (jamais le corps de page) — fautifs : []"
+        },
+        {
+          "ok": true,
+          "phrase": "lohn-monat-module @ handy — au moins une cellule « € » lue (lu : 34)"
+        },
+        {
+          "ok": true,
+          "phrase": "lohn-monat-module @ handy — aucun montant tronqué (0 cellule(s) « € » débordant de sa propre boîte) — []"
+        },
+        {
+          "ok": true,
+          "phrase": "lohn-monat-module @ tablette (768px) — L1 : pas de défilement horizontal du corps de page (scrollWidth/clientWidth lus)"
+        },
+        {
+          "ok": true,
+          "phrase": "lohn-monat-module @ tablette — au moins un tableau de paie rendu (lu : 1)"
+        },
+        {
+          "ok": true,
+          "phrase": "lohn-monat-module @ tablette — L3 : les tableaux plus larges que leur cadre défilent dans un ancêtre à overflow-x (jamais le corps de page) — fautifs : []"
+        },
+        {
+          "ok": true,
+          "phrase": "lohn-monat-module @ tablette — au moins une cellule « € » lue (lu : 34)"
+        },
+        {
+          "ok": true,
+          "phrase": "lohn-monat-module @ tablette — aucun montant tronqué (0 cellule(s) « € » débordant de sa propre boîte) — []"
+        },
+        {
+          "ok": true,
+          "phrase": "lohn-monat-module @ arbeitsplatz (1440px) — L1 : pas de défilement horizontal du corps de page (scrollWidth/clientWidth lus)"
+        },
+        {
+          "ok": true,
+          "phrase": "lohn-monat-module @ arbeitsplatz — au moins un tableau de paie rendu (lu : 1)"
+        },
+        {
+          "ok": true,
+          "phrase": "lohn-monat-module @ arbeitsplatz — L3 : les tableaux plus larges que leur cadre défilent dans un ancêtre à overflow-x (jamais le corps de page) — fautifs : []"
+        },
+        {
+          "ok": true,
+          "phrase": "lohn-monat-module @ arbeitsplatz — au moins une cellule « € » lue (lu : 34)"
+        },
+        {
+          "ok": true,
+          "phrase": "lohn-monat-module @ arbeitsplatz — aucun montant tronqué (0 cellule(s) « € » débordant de sa propre boîte) — []"
+        },
+        {
+          "ok": true,
+          "phrase": "l'onglet « Nachweis » se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "lohn-nachweis-p-r01-vollzeit @ handy (375px) — L1 : pas de défilement horizontal du corps de page (scrollWidth/clientWidth lus)"
+        },
+        {
+          "ok": false,
+          "phrase": "lohn-nachweis-p-r01-vollzeit @ handy — L2 : toute cible interactive fait ≥44px (loi du pouce) — 34 fautif(s), echantillon des 5 premiers : [{\"t\":\"✕\",\"px\":38,\"c\":\"side-close no-print\"},{\"t\":\"GESCHÄFTSFÜHRUNG\",\"px\":35,\"c\":\"side-grp-h\"},{\"t\":\"KOORDINATION\",\"px\":35,\"c\":\"side-grp-h\"},{\"t\":\"STEUERUNG\",\"px\":35,\"c\":\"side-grp-h\"},{\"t\":\"STATISTIK\",\"px\":35,\"c\":\"side-grp-h\"}]"
+        },
+        {
+          "ok": true,
+          "phrase": "lohn-nachweis-p-r01-vollzeit @ handy — au moins un tableau de paie rendu (lu : 5)"
+        },
+        {
+          "ok": true,
+          "phrase": "lohn-nachweis-p-r01-vollzeit @ handy — L3 : les tableaux plus larges que leur cadre défilent dans un ancêtre à overflow-x (jamais le corps de page) — fautifs : []"
+        },
+        {
+          "ok": true,
+          "phrase": "lohn-nachweis-p-r01-vollzeit @ handy — au moins une cellule « € » lue (lu : 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "lohn-nachweis-p-r01-vollzeit @ handy — aucun montant tronqué (0 cellule(s) « € » débordant de sa propre boîte) — []"
+        },
+        {
+          "ok": true,
+          "phrase": "lohn-nachweis-p-r01-vollzeit @ tablette (768px) — L1 : pas de défilement horizontal du corps de page (scrollWidth/clientWidth lus)"
+        },
+        {
+          "ok": true,
+          "phrase": "lohn-nachweis-p-r01-vollzeit @ tablette — au moins un tableau de paie rendu (lu : 5)"
+        },
+        {
+          "ok": true,
+          "phrase": "lohn-nachweis-p-r01-vollzeit @ tablette — L3 : les tableaux plus larges que leur cadre défilent dans un ancêtre à overflow-x (jamais le corps de page) — fautifs : []"
+        },
+        {
+          "ok": true,
+          "phrase": "lohn-nachweis-p-r01-vollzeit @ tablette — au moins une cellule « € » lue (lu : 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "lohn-nachweis-p-r01-vollzeit @ tablette — aucun montant tronqué (0 cellule(s) « € » débordant de sa propre boîte) — []"
+        },
+        {
+          "ok": true,
+          "phrase": "lohn-nachweis-p-r01-vollzeit @ arbeitsplatz (1440px) — L1 : pas de défilement horizontal du corps de page (scrollWidth/clientWidth lus)"
+        },
+        {
+          "ok": true,
+          "phrase": "lohn-nachweis-p-r01-vollzeit @ arbeitsplatz — au moins un tableau de paie rendu (lu : 5)"
+        },
+        {
+          "ok": true,
+          "phrase": "lohn-nachweis-p-r01-vollzeit @ arbeitsplatz — L3 : les tableaux plus larges que leur cadre défilent dans un ancêtre à overflow-x (jamais le corps de page) — fautifs : []"
+        },
+        {
+          "ok": true,
+          "phrase": "lohn-nachweis-p-r01-vollzeit @ arbeitsplatz — au moins une cellule « € » lue (lu : 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "lohn-nachweis-p-r01-vollzeit @ arbeitsplatz — aucun montant tronqué (0 cellule(s) « € » débordant de sa propre boîte) — []"
+        }
+      ],
+      "mesures": {
+        "lohn-monat-module_handy": {
+          "L1": true,
+          "L2": {
+            "verdict": false,
+            "fautifs": [
+              {
+                "balise": "button",
+                "texte": "✕",
+                "px": 38,
+                "w": 38,
+                "h": 38,
+                "classe": "side-close no-print",
+                "parent": "side-brand"
+              },
+              {
+                "balise": "button",
+                "texte": "GESCHÄFTSFÜHRUNG",
+                "px": 35,
+                "w": 303,
+                "h": 35,
+                "classe": "side-grp-h",
+                "parent": "side-grp"
+              },
+              {
+                "balise": "button",
+                "texte": "KOORDINATION",
+                "px": 35,
+                "w": 303,
+                "h": 35,
+                "classe": "side-grp-h",
+                "parent": "side-grp"
+              },
+              {
+                "balise": "button",
+                "texte": "STEUERUNG",
+                "px": 35,
+                "w": 303,
+                "h": 35,
+                "classe": "side-grp-h",
+                "parent": "side-grp"
+              },
+              {
+                "balise": "button",
+                "texte": "STATISTIK",
+                "px": 35,
+                "w": 303,
+                "h": 35,
+                "classe": "side-grp-h",
+                "parent": "side-grp"
+              },
+              {
+                "balise": "button",
+                "texte": "PLANUNG\n10",
+                "px": 37,
+                "w": 303,
+                "h": 37,
+                "classe": "side-grp-h",
+                "parent": "side-grp gopen"
+              },
+              {
+                "balise": "button",
+                "texte": "KOMMUNIKATION\n3",
+                "px": 37,
+                "w": 303,
+                "h": 37,
+                "classe": "side-grp-h",
+                "parent": "side-grp"
+              },
+              {
+                "balise": "button",
+                "texte": "MEINE AUFGABEN",
+                "px": 35,
+                "w": 303,
+                "h": 35,
+                "classe": "side-grp-h",
+                "parent": "side-grp"
+              },
+              {
+                "balise": "button",
+                "texte": "UNTERKUNFT & FAHRTEN",
+                "px": 35,
+                "w": 303,
+                "h": 35,
+                "classe": "side-grp-h",
+                "parent": "side-grp"
+              },
+              {
+                "balise": "button",
+                "texte": "FUHRPARK",
+                "px": 35,
+                "w": 303,
+                "h": 35,
+                "classe": "side-grp-h",
+                "parent": "side-grp"
+              },
+              {
+                "balise": "button",
+                "texte": "PERSONAL & KOSTEN",
+                "px": 35,
+                "w": 303,
+                "h": 35,
+                "classe": "side-grp-h",
+                "parent": "side-grp"
+              },
+              {
+                "balise": "button",
+                "texte": "VERWALTUNG",
+                "px": 35,
+                "w": 303,
+                "h": 35,
+                "classe": "side-grp-h",
+                "parent": "side-grp"
+              },
+              {
+                "balise": "button",
+                "texte": "PROJEKTMANAGEMENT",
+                "px": 35,
+                "w": 303,
+                "h": 35,
+                "classe": "side-grp-h",
+                "parent": "side-grp"
+              },
+              {
+                "balise": "button",
+                "texte": "PROTOKOLL",
+                "px": 35,
+                "w": 303,
+                "h": 35,
+                "classe": "side-grp-h",
+                "parent": "side-grp"
+              },
+              {
+                "balise": "button",
+                "texte": "SYSTEM",
+                "px": 35,
+                "w": 303,
+                "h": 35,
+                "classe": "side-grp-h",
+                "parent": "side-grp"
+              },
+              {
+                "balise": "button",
+                "texte": "TEAM",
+                "px": 35,
+                "w": 303,
+                "h": 35,
+                "classe": "side-grp-h",
+                "parent": "side-grp"
+              },
+              {
+                "balise": "button",
+                "texte": "MITARBEITER-ANSICHT\n›",
+                "px": 43,
+                "w": 303,
+                "h": 43,
+                "classe": "side-grp-h",
+                "parent": "side-grp mvs-grp"
+              },
+              {
+                "balise": "button",
+                "texte": "☀️",
+                "px": 38,
+                "w": 47,
+                "h": 38,
+                "classe": "",
+                "parent": "ui-tgl no-print"
+              },
+              {
+                "balise": "button",
+                "texte": "🔠",
+                "px": 38,
+                "w": 47,
+                "h": 38,
+                "classe": "",
+                "parent": "ui-tgl no-print"
+              },
+              {
+                "balise": "button",
+                "texte": "🔑",
+                "px": 38,
+                "w": 47,
+                "h": 38,
+                "classe": "",
+                "parent": "ui-tgl no-print"
+              },
+              {
+                "balise": "select",
+                "texte": "Deutsch\nFrançais\nEnglish\nTürkçe\nPolski\nR",
+                "px": 38,
+                "w": 137,
+                "h": 38,
+                "classe": "lang-sel no-print",
+                "parent": "side-foot"
+              },
+              {
+                "balise": "button",
+                "texte": "🔀\nProfil wechseln",
+                "px": 42,
+                "w": 154,
+                "h": 42,
+                "classe": "side-out side-wechsel",
+                "parent": "side-foot"
+              },
+              {
+                "balise": "button",
+                "texte": "Abmelden",
+                "px": 42,
+                "w": 137,
+                "h": 42,
+                "classe": "side-out",
+                "parent": "side-foot"
+              },
+              {
+                "balise": "button",
+                "texte": "☰",
+                "px": 42,
+                "w": 42,
+                "h": 42,
+                "classe": "burger no-print",
+                "parent": "mainbar no-print"
+              },
+              {
+                "balise": "button",
+                "texte": "99+",
+                "px": 40,
+                "w": 40,
+                "h": 40,
+                "classe": "nbell has",
+                "parent": "nbell-wrap"
+              },
+              {
+                "balise": "button",
+                "texte": "🔎",
+                "px": 40,
+                "w": 40,
+                "h": 40,
+                "classe": "mbt",
+                "parent": "mainbar-tools no-print"
+              },
+              {
+                "balise": "button",
+                "texte": "",
+                "px": 40,
+                "w": 40,
+                "h": 40,
+                "classe": "mbt",
+                "parent": "mainbar-tools no-print"
+              },
+              {
+                "balise": "button",
+                "texte": "Lohn-Monat",
+                "px": 40,
+                "w": 146,
+                "h": 40,
+                "classe": "on",
+                "parent": "seg2"
+              },
+              {
+                "balise": "button",
+                "texte": "Mitarbeiter-Verlauf",
+                "px": 40,
+                "w": 192,
+                "h": 40,
+                "classe": "",
+                "parent": "seg2"
+              },
+              {
+                "balise": "button",
+                "texte": "Nachweis",
+                "px": 40,
+                "w": 98,
+                "h": 40,
+                "classe": "",
+                "parent": "seg2"
+              },
+              {
+                "balise": "button",
+                "texte": "Büro",
+                "px": 40,
+                "w": 64,
+                "h": 40,
+                "classe": "",
+                "parent": "seg2"
+              },
+              {
+                "balise": "button",
+                "texte": "Abzüge",
+                "px": 40,
+                "w": 84,
+                "h": 40,
+                "classe": "",
+                "parent": "seg2"
+              },
+              {
+                "balise": "button",
+                "texte": "Klärung",
+                "px": 40,
+                "w": 86,
+                "h": 40,
+                "classe": "",
+                "parent": "seg2"
+              },
+              {
+                "balise": "button",
+                "texte": "Konditionen",
+                "px": 40,
+                "w": 341,
+                "h": 40,
+                "classe": "",
+                "parent": "seg2"
+              },
+              {
+                "balise": "button",
+                "texte": "Wie kommt der Betrag zustande?",
+                "px": 32,
+                "w": 217,
+                "h": 32,
+                "classe": "linkbtn no-print",
+                "parent": "kf-item-h"
+              },
+              {
+                "balise": "button",
+                "texte": "Wie kommt der Betrag zustande?",
+                "px": 32,
+                "w": 217,
+                "h": 32,
+                "classe": "linkbtn no-print",
+                "parent": "kf-item-h"
+              },
+              {
+                "balise": "button",
+                "texte": "Wie kommt der Betrag zustande?",
+                "px": 32,
+                "w": 217,
+                "h": 32,
+                "classe": "linkbtn no-print",
+                "parent": "kf-item-h"
+              },
+              {
+                "balise": "button",
+                "texte": "Wie kommt der Betrag zustande?",
+                "px": 32,
+                "w": 217,
+                "h": 32,
+                "classe": "linkbtn no-print",
+                "parent": "kf-item-h"
+              },
+              {
+                "balise": "button",
+                "texte": "Wie kommt der Betrag zustande?",
+                "px": 32,
+                "w": 217,
+                "h": 32,
+                "classe": "linkbtn no-print",
+                "parent": "kf-item-h"
+              },
+              {
+                "balise": "button",
+                "texte": "Wie kommt der Betrag zustande?",
+                "px": 32,
+                "w": 217,
+                "h": 32,
+                "classe": "linkbtn no-print",
+                "parent": "kf-item-h"
+              },
+              {
+                "balise": "button",
+                "texte": "‹",
+                "px": 40,
+                "w": 40,
+                "h": 40,
+                "classe": "",
+                "parent": "mp"
+              },
+              {
+                "balise": "button",
+                "texte": "›",
+                "px": 40,
+                "w": 40,
+                "h": 40,
+                "classe": "",
+                "parent": "mp"
+              },
+              {
+                "balise": "button",
+                "texte": "10 offen →",
+                "px": 32,
+                "w": 70,
+                "h": 32,
+                "classe": "linkbtn",
+                "parent": "drow"
+              },
+              {
+                "balise": "button",
+                "texte": "14 offen →",
+                "px": 32,
+                "w": 70,
+                "h": 32,
+                "classe": "linkbtn",
+                "parent": "drow"
+              }
+            ]
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 34,
+          "tables": 1
+        },
+        "lohn-monat-module_tablette": {
+          "L1": true,
+          "L2": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 34,
+          "tables": 1
+        },
+        "lohn-monat-module_arbeitsplatz": {
+          "L1": true,
+          "L2": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 34,
+          "tables": 1
+        },
+        "lohn-nachweis-p-r01-vollzeit_handy": {
+          "L1": true,
+          "L2": {
+            "verdict": false,
+            "fautifs": [
+              {
+                "balise": "button",
+                "texte": "✕",
+                "px": 38,
+                "w": 38,
+                "h": 38,
+                "classe": "side-close no-print",
+                "parent": "side-brand"
+              },
+              {
+                "balise": "button",
+                "texte": "GESCHÄFTSFÜHRUNG",
+                "px": 35,
+                "w": 303,
+                "h": 35,
+                "classe": "side-grp-h",
+                "parent": "side-grp"
+              },
+              {
+                "balise": "button",
+                "texte": "KOORDINATION",
+                "px": 35,
+                "w": 303,
+                "h": 35,
+                "classe": "side-grp-h",
+                "parent": "side-grp"
+              },
+              {
+                "balise": "button",
+                "texte": "STEUERUNG",
+                "px": 35,
+                "w": 303,
+                "h": 35,
+                "classe": "side-grp-h",
+                "parent": "side-grp"
+              },
+              {
+                "balise": "button",
+                "texte": "STATISTIK",
+                "px": 35,
+                "w": 303,
+                "h": 35,
+                "classe": "side-grp-h",
+                "parent": "side-grp"
+              },
+              {
+                "balise": "button",
+                "texte": "PLANUNG\n10",
+                "px": 37,
+                "w": 303,
+                "h": 37,
+                "classe": "side-grp-h",
+                "parent": "side-grp gopen"
+              },
+              {
+                "balise": "button",
+                "texte": "KOMMUNIKATION\n3",
+                "px": 37,
+                "w": 303,
+                "h": 37,
+                "classe": "side-grp-h",
+                "parent": "side-grp"
+              },
+              {
+                "balise": "button",
+                "texte": "MEINE AUFGABEN",
+                "px": 35,
+                "w": 303,
+                "h": 35,
+                "classe": "side-grp-h",
+                "parent": "side-grp"
+              },
+              {
+                "balise": "button",
+                "texte": "UNTERKUNFT & FAHRTEN",
+                "px": 35,
+                "w": 303,
+                "h": 35,
+                "classe": "side-grp-h",
+                "parent": "side-grp"
+              },
+              {
+                "balise": "button",
+                "texte": "FUHRPARK",
+                "px": 35,
+                "w": 303,
+                "h": 35,
+                "classe": "side-grp-h",
+                "parent": "side-grp"
+              },
+              {
+                "balise": "button",
+                "texte": "PERSONAL & KOSTEN",
+                "px": 35,
+                "w": 303,
+                "h": 35,
+                "classe": "side-grp-h",
+                "parent": "side-grp"
+              },
+              {
+                "balise": "button",
+                "texte": "VERWALTUNG",
+                "px": 35,
+                "w": 303,
+                "h": 35,
+                "classe": "side-grp-h",
+                "parent": "side-grp"
+              },
+              {
+                "balise": "button",
+                "texte": "PROJEKTMANAGEMENT",
+                "px": 35,
+                "w": 303,
+                "h": 35,
+                "classe": "side-grp-h",
+                "parent": "side-grp"
+              },
+              {
+                "balise": "button",
+                "texte": "PROTOKOLL",
+                "px": 35,
+                "w": 303,
+                "h": 35,
+                "classe": "side-grp-h",
+                "parent": "side-grp"
+              },
+              {
+                "balise": "button",
+                "texte": "SYSTEM",
+                "px": 35,
+                "w": 303,
+                "h": 35,
+                "classe": "side-grp-h",
+                "parent": "side-grp"
+              },
+              {
+                "balise": "button",
+                "texte": "TEAM",
+                "px": 35,
+                "w": 303,
+                "h": 35,
+                "classe": "side-grp-h",
+                "parent": "side-grp"
+              },
+              {
+                "balise": "button",
+                "texte": "MITARBEITER-ANSICHT\n›",
+                "px": 43,
+                "w": 303,
+                "h": 43,
+                "classe": "side-grp-h",
+                "parent": "side-grp mvs-grp"
+              },
+              {
+                "balise": "button",
+                "texte": "☀️",
+                "px": 38,
+                "w": 47,
+                "h": 38,
+                "classe": "",
+                "parent": "ui-tgl no-print"
+              },
+              {
+                "balise": "button",
+                "texte": "🔠",
+                "px": 38,
+                "w": 47,
+                "h": 38,
+                "classe": "",
+                "parent": "ui-tgl no-print"
+              },
+              {
+                "balise": "button",
+                "texte": "🔑",
+                "px": 38,
+                "w": 47,
+                "h": 38,
+                "classe": "",
+                "parent": "ui-tgl no-print"
+              },
+              {
+                "balise": "select",
+                "texte": "Deutsch\nFrançais\nEnglish\nTürkçe\nPolski\nR",
+                "px": 38,
+                "w": 137,
+                "h": 38,
+                "classe": "lang-sel no-print",
+                "parent": "side-foot"
+              },
+              {
+                "balise": "button",
+                "texte": "🔀\nProfil wechseln",
+                "px": 42,
+                "w": 154,
+                "h": 42,
+                "classe": "side-out side-wechsel",
+                "parent": "side-foot"
+              },
+              {
+                "balise": "button",
+                "texte": "Abmelden",
+                "px": 42,
+                "w": 137,
+                "h": 42,
+                "classe": "side-out",
+                "parent": "side-foot"
+              },
+              {
+                "balise": "button",
+                "texte": "☰",
+                "px": 42,
+                "w": 42,
+                "h": 42,
+                "classe": "burger no-print",
+                "parent": "mainbar no-print"
+              },
+              {
+                "balise": "button",
+                "texte": "99+",
+                "px": 40,
+                "w": 40,
+                "h": 40,
+                "classe": "nbell has",
+                "parent": "nbell-wrap"
+              },
+              {
+                "balise": "button",
+                "texte": "🔎",
+                "px": 40,
+                "w": 40,
+                "h": 40,
+                "classe": "mbt",
+                "parent": "mainbar-tools no-print"
+              },
+              {
+                "balise": "button",
+                "texte": "",
+                "px": 40,
+                "w": 40,
+                "h": 40,
+                "classe": "mbt",
+                "parent": "mainbar-tools no-print"
+              },
+              {
+                "balise": "button",
+                "texte": "Lohn-Monat",
+                "px": 40,
+                "w": 146,
+                "h": 40,
+                "classe": "",
+                "parent": "seg2"
+              },
+              {
+                "balise": "button",
+                "texte": "Mitarbeiter-Verlauf",
+                "px": 40,
+                "w": 192,
+                "h": 40,
+                "classe": "",
+                "parent": "seg2"
+              },
+              {
+                "balise": "button",
+                "texte": "Nachweis",
+                "px": 40,
+                "w": 98,
+                "h": 40,
+                "classe": "on",
+                "parent": "seg2"
+              },
+              {
+                "balise": "button",
+                "texte": "Büro",
+                "px": 40,
+                "w": 64,
+                "h": 40,
+                "classe": "",
+                "parent": "seg2"
+              },
+              {
+                "balise": "button",
+                "texte": "Abzüge",
+                "px": 40,
+                "w": 84,
+                "h": 40,
+                "classe": "",
+                "parent": "seg2"
+              },
+              {
+                "balise": "button",
+                "texte": "Klärung",
+                "px": 40,
+                "w": 86,
+                "h": 40,
+                "classe": "",
+                "parent": "seg2"
+              },
+              {
+                "balise": "button",
+                "texte": "Konditionen",
+                "px": 40,
+                "w": 341,
+                "h": 40,
+                "classe": "",
+                "parent": "seg2"
+              }
+            ]
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 9,
+          "tables": 5
+        },
+        "lohn-nachweis-p-r01-vollzeit_tablette": {
+          "L1": true,
+          "L2": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 9,
+          "tables": 5
+        },
+        "lohn-nachweis-p-r01-vollzeit_arbeitsplatz": {
+          "L1": true,
+          "L2": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 9,
+          "tables": 5
+        }
+      },
+      "console_erreurs": []
+    }
+  ],
+  "verdict": "ROUGE",
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "l'ecran « Profil wählen » est rendu : la session vit, le profil reste a choisir",
+    "zustand": "profilwahl",
+    "sekunden": 3,
+    "gesehen": {
+      "seitenleiste": false,
+      "profilwahl": true,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "Profil wählen · Wähle dein Profil, um fortzufahren. · 👑"
+    },
+    "profilwahlDurchschritten": false
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-08-28T00:47:59.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  }
+}

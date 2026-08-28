@@ -156,15 +156,35 @@ const MESURE_ECRAN = (estMobile) => `(() => {
     const s = getComputedStyle(e);
     return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none";
   });
-  let L2 = { verdict: true, fautifs: [] };
+  let L2 = { verdict: true, fautifs: [], hors_cible: [] };
   if (${estMobile}) {
     for (const e of visibles("button, a[href], input, select, textarea, [role=button]")) {
       const r = e.getBoundingClientRect();
       const min = Math.min(r.width, r.height);
-      if (min < 44) L2.fautifs.push({
+      if (min >= 44) continue;
+      // n°382 : la loi du pouce parle des cibles INTERACTIVES. Un element
+      // que le doigt TRAVERSE (pointer-events:none) n'est pas une cible :
+      // le grossir n'aiderait personne et repousserait les vraies cibles.
+      // Il n'est pas SILENCIEUSEMENT ecarte pour autant — il est compte a
+      // part, dans << hors_cible >>, pour que le jour ou quelqu'un rend inerte
+      // un bouton qui devait agir, la mesure le dise encore.
+      if (getComputedStyle(e).pointerEvents === "none") {
+        L2.hors_cible.push({
+          balise: e.tagName.toLowerCase(),
+          texte: (e.innerText || e.value || e.getAttribute("aria-label") || "").trim().slice(0, 40),
+          px: Math.round(min),
+          classe: String(e.className || "").slice(0, 60),
+        });
+        continue;
+      }
+      L2.fautifs.push({
         balise: e.tagName.toLowerCase(),
         texte: (e.innerText || e.value || e.getAttribute("aria-label") || "").trim().slice(0, 40),
         px: Math.round(min),
+        w: Math.round(r.width),
+        h: Math.round(r.height),
+        classe: String(e.className || "").slice(0, 60),
+        parent: String((e.parentElement || {}).className || "").slice(0, 40),
       });
     }
     L2.verdict = L2.fautifs.length === 0;
@@ -212,7 +232,12 @@ async function mesureTroisLargeurs(page, o, ecranNom) {
 
     o.ok(m.L1, `${ecranNom} @ ${l.nom} (${l.largeur}px) — L1 : pas de défilement horizontal du corps de page (scrollWidth/clientWidth lus)`);
     if (l.mobile) {
-      o.ok(m.L2.verdict, `${ecranNom} @ ${l.nom} — L2 : toute cible interactive fait ≥44px (loi du pouce) — fautifs : ${JSON.stringify(m.L2.fautifs.slice(0, 5))}`);
+      // n°382 (28.08) : cette phrase n'affichait QUE `slice(0, 5)` sans dire
+      // combien il y en avait — le constat n°382 a donc nomme CINQ boutons
+      // quand la mesure en portait QUARANTE-QUATRE. Un plafond d'affichage
+      // muet se lit comme une liste complete. Le NOMBRE passe desormais
+      // devant l'echantillon ; la liste entiere reste dans `o.mesure`.
+      o.ok(m.L2.verdict, `${ecranNom} @ ${l.nom} — L2 : toute cible interactive fait ≥44px (loi du pouce) — ${m.L2.fautifs.length} fautif(s), ${(m.L2.hors_cible || []).length} hors cible (doigt traversant), echantillon des 5 premiers fautifs : ${JSON.stringify(m.L2.fautifs.slice(0, 5).map((f) => ({ t: f.texte, px: f.px, c: f.classe })))}`);
     }
     o.ok(m.tables > 0, `${ecranNom} @ ${l.nom} — au moins un tableau de paie rendu (lu : ${m.tables})`);
     o.ok(m.L3.verdict, `${ecranNom} @ ${l.nom} — L3 : les tableaux plus larges que leur cadre défilent dans un ancêtre à overflow-x (jamais le corps de page) — fautifs : ${JSON.stringify(m.L3.fautifs.slice(0, 5))}`);

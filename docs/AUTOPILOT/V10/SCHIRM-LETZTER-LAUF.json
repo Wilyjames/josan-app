@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-08-28T00:25:25.454Z",
+  "joue_le": "2026-08-28T01:30:33.505Z",
   "base": "https://josan-cockpit.de",
   "mode": "PRODUKTION",
   "sondes": [
@@ -143,6 +143,15 @@
         }
       },
       "console_erreurs": []
+    },
+    {
+      "nom": "chrome-handy-daumen",
+      "origine": "n°382 (poursuite) — le chrome du telephone hors du Lohn",
+      "verdict": "UEBERSPRUNGEN",
+      "assertions": [],
+      "mesures": {},
+      "console_erreurs": [],
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
     },
     {
       "nom": "lohn-absenzen-kategorien",
@@ -339,7 +348,7 @@
       "mesures": {
         "chemin_servi": "/lohn",
         "montants_a_l_ecran": 0,
-        "bundle": "index-Dg2RPJzZ.js",
+        "bundle": "index-DI3SMp29.js",
         "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
         "lecture_state_lohn": 401,
         "lecture_state_lohnabschluss": 401,
@@ -524,10 +533,10 @@
         }
       ],
       "mesures": {
-        "bundle": "index-Dg2RPJzZ.js",
+        "bundle": "index-DI3SMp29.js",
         "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
         "statik_chunks": 56,
-        "statik_octets": 4935439,
+        "statik_octets": 4939479,
         "statik_carte_des_sources": "200 pas une carte",
         "statik_secrets_dans_le_bundle": "aucun",
         "tables_interrogees": 62,

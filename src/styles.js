@@ -3614,5 +3614,84 @@ td.red,td.red b{color:${C.red}}
   }
   /* « Später einrichten » faisait 15 px de haut : un lien qu'on rate. */
   .fl-skip{min-height:44px;padding:12px 10px}
+
+  /* ------------------------------------------------------------
+     n°382 (28.08) — LE RESTE DE L'ÉCRAN DE TÉLÉPHONE. Le bloc
+     ci-dessus nommait huit cibles, une par une, au fil des écrans
+     où on les avait ratées. La matrice de l'Œil, jouée POUR LA
+     PREMIÈRE FOIS sur un écran AUTHENTIFIÉ (sonde SCHIRM
+     lohn-ecran-oeil, production, 375 px), en a mesuré QUARANTE-
+     QUATRE d'un coup sur le seul écran LOHN-MONAT : le menu
+     latéral entier, la barre du haut, les onglets, les flèches de
+     mois, et les liens d'action dans les tableaux. Ce ne sont pas
+     quarante-quatre défauts : c'est UNE famille — le chrome du
+     téléphone n'avait jamais été mesuré, seulement les écrans
+     métier au coup par coup.
+
+     Chaque ligne ci-dessous porte la mesure d'AVANT, lue à
+     l'écran en production, jamais une estimation.
+
+     Toutes ces cibles fautaient par la HAUTEUR (leur largeur
+     dépassait déjà 44 px), sauf les carrées, dont on fixe les
+     deux dimensions. ------------------------------------------ */
+
+  /* Le tiroir : fermer (38x38), thème/taille/mot de passe (47x38),
+     la langue (137x38), « Profil wechseln » et « Abmelden » (42 de
+     haut — la règle des 44 px existait bien à la ligne 1434, mais
+     un bloc ≤1020px écrit PLUS BAS dans ce fichier la ramenait à
+     42 : la cascade avait le dernier mot, pas l'intention). */
+  .side-close{width:44px;height:44px}
+  .side-foot .ui-tgl button{min-height:44px}
+  .side-foot .lang-sel{min-height:44px}
+  .side-foot .side-out{min-height:44px}
+
+  /* « Mitarbeiter-Ansicht » est le SEUL en-tête de groupe qui reste
+     un vrai accordéon sur téléphone : 43 px, un de moins. */
+  .mvs-grp button.side-grp-h{min-height:44px}
+
+  /* Les autres en-têtes de groupe (GESCHÄFTSFÜHRUNG, KOORDINATION,
+     STEUERUNG, …) mesuraient 35 à 37 px — et le remède évident, les
+     grossir à 44, aurait été le mauvais : ce sont SEIZE d'entre eux,
+     soit ~150 px de vide ajoutés dans un tiroir qui défile déjà, POUR
+     REPOUSSER LA VRAIE NAVIGATION SOUS LE POUCE. Or ils ne sont pas
+     des cibles : sur téléphone comme sur bureau, leurs items sont
+     TOUJOURS dépliés (max-height:none plus haut), le 'gopen' que leur
+     clic pose ne change rien à l'écran, et le curseur dit déjà
+     << default >>. Ce sont des ÉTIQUETTES écrites en <button> par
+     héritage. On le rend vrai : rien à toucher, donc rien à rater.
+     Le texte reste lu par les lecteurs d'écran ; seul le doigt passe
+     au travers. */
+  .side-grp:not(.mvs-grp) .side-grp-h{pointer-events:none}
+
+  /* La barre du haut : le menu (42x42), la cloche (40x40), la loupe
+     et le thème (40x40). Ouvrir le menu est le geste le plus joué de
+     toute l'app sur téléphone. */
+  .burger{width:44px;height:44px}
+  .mbt{width:44px;height:44px}
+  .mbt-lang{min-height:44px}
+  /* La cloche se nomme DEUX fois avec un parent (.mainbar-tools .nbell
+     et .mahead .nbell, plus bas dans ce fichier) : un simple '.nbell'
+     ici perdait la specificite et la laissait a 40 px — mesure a
+     l'appui, elle etait le SEUL fautif restant au premier rejeu apres
+     correctif. Meme lecon que le '.side-out' ramene a 42 : dans ce
+     fichier, une regle de fond se pose avec le parent qui l'a
+     emportee, jamais avec le nom seul. */
+  .nbell{width:44px;height:44px}
+  .mainbar-tools .nbell{width:44px;height:44px}
+  .mahead .nbell{width:44px;height:44px}
+
+  /* Les onglets d'un module (Lohn-Monat, Nachweis, Büro, Abzüge,
+     Klärung, Konditionen) : 40 px de haut. */
+  .seg2 button{min-height:44px}
+
+  /* Les flèches de mois et de semaine : 40x40. Se tromper de flèche,
+     c'est lire le mauvais mois de paie. */
+  .mp button,.wp button{width:44px;height:44px}
+
+  /* Les liens d'action DANS les tableaux : « Wie kommt der Betrag
+     zustande? » et « 10 offen → » faisaient 32 px. Ils ouvrent
+     l'explication d'un montant : c'est une action, pas une note de
+     bas de page. 'inline-flex' garde leur place dans la phrase. */
+  .linkbtn{min-height:44px;display:inline-flex;align-items:center}
 }
 `;
