@@ -170,7 +170,8 @@ try {
       const carte = [...document.querySelectorAll(".kf-item")]
         .find((c) => (c.querySelector(".kf-item-t")?.innerText || "").includes(kz));
       if (!carte) return "carte introuvable dans Fahrzeugpostfach";
-      const btn = [...carte.querySelectorAll("button")].find((b) => b.innerText.includes("Postfach öffnen"));
+      // n°406 : ouvrir le Postfach est un role=button, plus un <button>.
+      const btn = [...carte.querySelectorAll("button,[role=button]")].find((b) => b.innerText.includes("Postfach öffnen"));
       if (!btn) return "bouton 'Postfach öffnen' introuvable";
       btn.click(); return null;
     }, KZ);
@@ -186,7 +187,7 @@ try {
     if (!dok) throw new Error("document introuvable dans l'ecriture apres upload");
     rapport.documentId = dok.id;
     await bild(join(repo, "n390-B-document-pose.jpeg"), page);
-    await page.evaluate(() => { const b = document.querySelector(".modal-h button.m-x"); if (b) b.click(); });
+    await page.evaluate(() => { const b = document.querySelector(".modal-h .m-x"); if (b) b.click(); });
     await stabil(page);
 
     if (!await klick("Fahrzeugliste")) throw new Error("retour 'Fahrzeugliste' impossible");

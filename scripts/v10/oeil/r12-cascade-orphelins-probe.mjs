@@ -160,7 +160,9 @@ try {
     const cartes = [...document.querySelectorAll(".kf-item")];
     const carte = cartes.find((c) => (c.querySelector(".kf-item-t")?.innerText || "").includes(kz));
     if (!carte) return { ok: false, motif: "carte introuvable dans Fahrzeugpostfach" };
-    const btn = [...carte.querySelectorAll("button")].find((b) => b.innerText.includes("Postfach öffnen"));
+    // n°406 : « Postfach öffnen » n'ecrit rien, c'est donc un role=button
+    // et non plus un <button> — sinon le garde de lecture seule l'avale.
+    const btn = [...carte.querySelectorAll("button,[role=button]")].find((b) => b.innerText.includes("Postfach öffnen"));
     if (!btn) return { ok: false, motif: "bouton 'Postfach öffnen' introuvable" };
     btn.click();
     return { ok: true };
@@ -184,7 +186,7 @@ try {
   await page.screenshot({ path: join(repo, "l236-B-document-pose.jpeg"), type: "jpeg", quality: 85 });
 
   const fermerModal = await page.evaluate(() => {
-    const btn = document.querySelector(".modal-h button.m-x");
+    const btn = document.querySelector(".modal-h .m-x");
     if (!btn) return false;
     btn.click();
     return true;

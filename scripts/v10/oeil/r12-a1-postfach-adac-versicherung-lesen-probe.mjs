@@ -157,7 +157,11 @@ for (const cible of CIBLES) {
       const main = document.querySelector("main") || document.body;
       const t = main.innerText || "";
       const carte = [...main.querySelectorAll(".kf-item")].find((e) => (e.innerText || "").includes(kz)) || null;
-      const bouton = carte ? [...carte.querySelectorAll("button")].find((b) => (b.innerText || "").includes("Postfach")) : null;
+      // n°406, apres correctif : la porte de LECTURE du Postfach n'est plus
+      // un <button> (le garde d'ecriture l'avalait) mais un role=button.
+      // Le selecteur accepte les DEUX formes, pour que cette sonde puisse
+      // etre rejouee sur un build d'avant comme d'apres.
+      const bouton = carte ? [...carte.querySelectorAll("button,[role=button]")].find((b) => (b.innerText || "").includes("Postfach")) : null;
       return {
         bandeau_nur_lesen: /Nur-Lese-Zugriff/.test(t),
         fieldset_disabled: !!main.querySelector("fieldset[disabled]"),
@@ -170,14 +174,19 @@ for (const cible of CIBLES) {
         chip_compte_documents: carte ? ((carte.innerText.match(/(\d+)\s+dokument/i) || [])[1] || null) : null,
         carte_texte_rendu: carte ? carte.innerText.replace(/\s+/g, " ").trim().slice(0, 160) : null,
         bouton_ouvrir_present: !!bouton,
-        bouton_ouvrir_disabled: bouton ? bouton.disabled : null,
+        // Ce que la porte de lecture EST, pas seulement si elle est la :
+        // `disabled` ne veut rien dire sur un role=button, et il valait
+        // deja `false` sur le <button> d'avant alors que le clic ne
+        // faisait rien (le garde etait sur le fieldset ANCETRE).
+        bouton_ouvrir_balise: bouton ? bouton.tagName.toLowerCase() : null,
+        bouton_ouvrir_disabled: bouton ? !!bouton.disabled : null,
       };
     }, FLOTTE);
     // Le geste : cliquer « Postfach oeffnen » et regarder si la boite s'ouvre.
     await page.evaluate((kz) => {
       const main = document.querySelector("main") || document.body;
       const carte = [...main.querySelectorAll(".kf-item")].find((e) => (e.innerText || "").includes(kz));
-      const b = carte && [...carte.querySelectorAll("button")].find((x) => (x.innerText || "").includes("Postfach"));
+      const b = carte && [...carte.querySelectorAll("button,[role=button]")].find((x) => (x.innerText || "").includes("Postfach"));
       if (b) { b.scrollIntoView({ block: "center" }); b.click(); }
     }, FLOTTE);
     await stabil(page);

@@ -618,6 +618,41 @@ const DOK_ARTEN = [["uebergabeprotokoll", "Übergabeprotokoll (unterschrieben)"]
   ["rechnung", "Rechnung / Werkstatt"], ["sonstiges", "Sonstiges"]];
 const dokArtLabel = (a) => (DOK_ARTEN.find(([k]) => k === a) || [null, "Sonstiges"])[1];
 
+/** DÉFAUT n°406 — UN GESTE QUI N'OUVRE QU'UNE LECTURE N'EST PAS UN
+ *  FORMULAIRE.
+ *
+ *  Le garde de lecture seule du Fuhrpark (plus bas, l.~1467) enveloppe
+ *  tout le module dans un `<fieldset disabled>`. C'est un bon garde :
+ *  HTML neutralise ainsi TOUS les contrôles de formulaire descendants,
+ *  donc aucun bouton d'écriture ne peut être oublié — même ajouté plus
+ *  tard. Mais il neutralisait de la même façon les gestes qui n'ÉCRIVENT
+ *  RIEN et ne font qu'ouvrir une lecture, et les documents du
+ *  Fahrzeugpostfach ne vivent QUE derrière un tel geste. Mesuré à
+ *  l'écran le 28.08 en production, avec son différentiel : le rôle
+ *  `fuhrpark` ouvrait la boîte et lisait les deux documents de
+ *  P-R12-FLOTTE ; le rôle `kraftstoff`, sur le MÊME écran, voyait la
+ *  pastille « 2 DOKUMENT(E) » et n'ouvrait RIEN — pas de boîte, pas de
+ *  document, pas de motif. Le Wortlaut (23) dit pourtant les DEUX
+ *  moitiés : « il VOIT TOUT (… Postfach …) et ne peut RIEN modifier ».
+ *
+ *  La correction la plus étroite qui existe : cesser d'être un contrôle
+ *  de formulaire. `<fieldset disabled>` ne désactive QUE les contrôles
+ *  de formulaire, jamais un `role="button"` — le garde traverse donc
+ *  intact, et il continue d'attraper chaque VRAI bouton d'écriture.
+ *  À n'employer que pour ouvrir une lecture : jamais pour enregistrer,
+ *  téléverser ou supprimer quoi que ce soit. */
+function LeseKnopf({ className = "", onClick, title, children, style, ...rest }) {
+  const los = () => onClick && onClick();
+  return (
+    <span className={className} role="button" tabIndex={0} title={title} {...rest}
+      style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", cursor: "pointer", ...style }}
+      onClick={los}
+      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); los(); } }}>
+      {children}
+    </span>
+  );
+}
+
 function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose }) {
   const [art, setArt] = useState(artStart || "uebergabeprotokoll");
   const [busy, setBusy] = useState(false);
@@ -653,7 +688,9 @@ function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose }) {
     <div className="modal-bg" onClick={onClose}>
       <div className="modal ma-mat-sheet" onClick={(e) => e.stopPropagation()}>
         <div className="modal-h"><b>📮 {tt("Fahrzeugpostfach")} · {f.kennzeichen}{f.name ? ` · ${f.name}` : ""}</b>
-          <button className="m-x" aria-label="Schließen" onClick={onClose}>{tt("×")}</button></div>
+          {/* n°406 : refermer n'écrit rien — un rôle en lecture seule doit
+              pouvoir sortir de la boîte qu'il vient enfin d'ouvrir. */}
+          <LeseKnopf className="m-x" aria-label="Schließen" onClick={onClose}>{tt("×")}</LeseKnopf></div>
         <div className="modal-b">
           <div className="kf-lt-akt" style={{ flexWrap: "wrap", gap: 6 }}>
             <select className="inp" style={{ maxWidth: 260 }} value={art} onChange={(e) => setArt(e.target.value)}>
@@ -671,7 +708,9 @@ function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose }) {
                   <span className="grow" />
                   <span className="kf-chip blau">{tt(dokArtLabel(d.art))}</span>
                   <span className="kf-chip grau">{dateLabel(new Date(d.ts))}</span>
-                  <button className="linkbtn no-print" onClick={() => oeffnen(d)}>👁 {tt("Öffnen")}</button>
+                  {/* n°406 : montrer le document est une LECTURE ; le
+                      supprimer, juste à côté, reste une écriture gardée. */}
+                  <LeseKnopf className="linkbtn no-print" onClick={() => oeffnen(d)}>👁 {tt("Öffnen")}</LeseKnopf>
                   <button className="linkbtn no-print" onClick={() => loeschen(d)}>🗑</button>
                 </div>
                 {d.wer && <div className="fns">👤 {d.wer}</div>}
@@ -812,7 +851,10 @@ function PostfachTab({ fp, toast }) {
                 <div className="kf-item-h"><b className="kf-item-t">🚗 {f.kennzeichen}{f.name ? ` · ${f.name}` : ""}</b>
                   <span className="grow" />
                   <span className={"kf-chip " + (n ? "blau" : "grau")}>{n} {tt("Dokument(e)")}</span>
-                  <button className="btn-prim fp-einst-btn no-print" onClick={() => setPostfach(f)}>📮 {tt("Postfach öffnen")}</button></div>
+                  {/* n°406 : la SEULE porte vers les documents du véhicule —
+                      elle n'écrit rien, elle ne doit donc pas être gardée
+                      comme une écriture (Wortlaut 23 : « il VOIT TOUT »). */}
+                  <LeseKnopf className="btn-prim fp-einst-btn no-print" onClick={() => setPostfach(f)}>📮 {tt("Postfach öffnen")}</LeseKnopf></div>
               </div>
             );
           })}
