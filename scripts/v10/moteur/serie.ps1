@@ -178,6 +178,33 @@ function PoolAbraeumen($motif) {
   }
 }
 
+# TROU 4 (mesure du 28.08 soir, apres n370 clos) : SIX attentes bloquantes
+# du switch et de la boucle (CLI introuvable, rien a juger, ecluse
+# occupee, JETON mort, ECHEC 5/15/45 min, LIMITE d'usage — celle-la peut
+# durer des heures) utilisaient Start-Sleep NU. Deux consequences,
+# mesurees : (1) le pool n'etait JAMAIS nourri pendant ces attentes — la
+# file d'attente est passee de 20 a 51 pendant qu'un ECHEC #3 dormait 45
+# min, les mesureurs finis n'etaient ni moissonnes ni remplaces ; (2) le
+# STOP lui-meme n'etait vu qu'AU REVEIL — un STOP pose pendant une LIMITE
+# de plusieurs heures serait reste sans effet tout ce temps, alors que le
+# Wortlaut 186 promet que le moteur reagit. Ce geste remplace CHAQUE
+# Start-Sleep du switch : il dort par petits pas, nourrit le pool toutes
+# les 60 s, et rend le controle des que STOP apparait.
+function DormirEtNourrir([int64]$ms, [string]$motif) {
+  $fin = (Get-Date).AddMilliseconds($ms)
+  $poolUhr = Get-Date
+  while ((Get-Date) -lt $fin) {
+    if (Test-Path $Stop) { Log "STOP vu pendant l'attente ($motif) - reaction immediate."; return $true }
+    if (((Get-Date) - $poolUhr).TotalSeconds -ge 60) {
+      $poolUhr = Get-Date
+      $script:ImTick = $false
+      try { PoolPflegen } catch { Log "POOL: entretien impossible pendant l'attente ($motif) - $($_.Exception.Message)" }
+    }
+    Start-Sleep -Seconds 15
+  }
+  return $false
+}
+
 function PoolLebende {
   $v = @()
   foreach ($f in Get-ChildItem $PoolDir -Filter *.json -ErrorAction SilentlyContinue) {
@@ -274,7 +301,8 @@ while ($true) {
   if (-not $cli) {
     Set-Content $Drapeau "Le CLI Claude est introuvable. Ouvre l'app Claude ou reinstalle, le moteur reprend seul." -Encoding utf8
     Log "JETON/CLI introuvable - drapeau pose, nouvel essai dans 5 min."
-    Start-Sleep -Seconds 300; continue
+    if (DormirEtNourrir 300000 "CLI introuvable") { continue }
+    continue
   }
 
   # Wortlaut 187 : la flotte de mesureurs se remplit AVANT le tick du
@@ -289,12 +317,17 @@ while ($true) {
   try { $arbeit = $wahl | ConvertFrom-Json } catch { }
   if (-not $arbeit -or $arbeit.typ -eq "nichts") {
     Log "Rien a juger - la ronde continue seule. Sommeil 5 min."
-    Start-Sleep -Seconds 300; continue
+    if (DormirEtNourrir 300000 "rien a juger") { continue }
+    continue
   }
 
   # Couloir D : le tick entier du worker passe l'ecluse.
   $d = MoteurCli "schleuse-nimm" @("D", "serie") $null
-  if ($d.code -ne 0) { Log "Ecluse D occupee ($($d.out)) - attente 60 s."; Start-Sleep -Seconds 60; continue }
+  if ($d.code -ne 0) {
+    Log "Ecluse D occupee ($($d.out)) - attente 60 s."
+    if (DormirEtNourrir 60000 "ecluse D occupee") { continue }
+    continue
+  }
 
   try {
     # Le calibrage (Wortlaut 178) : le modele suit la nature du travail,
@@ -373,7 +406,9 @@ while ($true) {
           if ($w.out -match "^\d+$") { $ms = [int64]$w.out }
         }
         Log ("LIMITE d'usage - la serie attend {0} min, la ronde continue." -f [math]::Round($ms / 60000))
-        Start-Sleep -Milliseconds $ms
+        # L'attente peut durer des HEURES : elle dort par petits pas,
+        # nourrit le pool, et un STOP la reveille (vu au tour suivant).
+        DormirEtNourrir $ms "limite d'usage" | Out-Null
       }
       "BLOCKED" {
         # n363 : le worker s'est declare BLOQUE. Ce n'est pas un echec du
@@ -412,14 +447,33 @@ while ($true) {
       "JETON" {
         Set-Content $Drapeau "Le jeton Claude est mort. Refais claude auth login, le moteur reprend seul." -Encoding utf8
         Log "JETON mort - drapeau pose (lecon 6). Essai dans 5 min."
-        Start-Sleep -Seconds 300
+        DormirEtNourrir 300000 "jeton mort" | Out-Null
       }
       default {
         $fehlerFolge += 1
+        # Wortlaut 186, etendu aux TIMEOUTS (28.08 soir) : la mise de cote
+        # ne couvrait que les BLOCKED que le worker DECLARE. Un dossier
+        # trop gros pour 75 min ne declare rien — il meurt au timeout, et
+        # la serie le resservait au meme worker : 75 min brulees + 45 min
+        # d'attente, en boucle (mesure : ECHEC #3 sur le meme dossier
+        # pendant que la file passait de 20 a 51). DEUX echecs sur le MEME
+        # dossier = il est trop gros pour un tick : mis de cote avec ce
+        # motif, et la serie prend le suivant dans la seconde.
+        if ($arbeit.id -and $arbeit.id -eq $script:LetzterFehlerId) { $script:FehlerJeDossier += 1 } else { $script:LetzterFehlerId = $arbeit.id; $script:FehlerJeDossier = 1 }
+        if ($arbeit.id -and $script:FehlerJeDossier -ge 2) {
+          $bs = MoteurCli "beiseite" @([string]$arbeit.id, "deux echecs consecutifs (timeout/erreur) sur ce meme dossier : trop gros pour un tick de 75 min, a decouper ou a reprendre autrement") $null
+          Log ("ECHEC #{0} sur {1} pour la 2e fois - MIS DE COTE (186 etendue), la serie continue." -f $fehlerFolge, $arbeit.id)
+          $fehlerFolge = 0
+          $script:LetzterFehlerId = $null
+          continue
+        }
         $w = MoteurCli "fehler-warte-ms" @([string]$fehlerFolge) $null
         $ms = if ($w.out -match "^\d+$") { [int64]$w.out } else { 300000 }
         Log ("ECHEC #{0} - attente {1} min (paliers 5/15/45)." -f $fehlerFolge, [math]::Round($ms / 60000))
-        Start-Sleep -Milliseconds $ms
+        # C'est CETTE attente nue qui a laisse la file passer de 20 a 51 :
+        # 45 min sans moisson ni relance pendant que 5 mesureurs finis
+        # attendaient leur remplacement.
+        DormirEtNourrir $ms "echec #$fehlerFolge" | Out-Null
       }
     }
   }

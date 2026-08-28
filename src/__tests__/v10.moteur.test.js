@@ -763,3 +763,32 @@ describe("v10 · l'ecluse ne dort jamais tenue (28.08)", () => {
     expect(bloc.indexOf("schleuse-gib"), "avant le switch des attentes").toBeLessThan(bloc.indexOf("switch ($nom)"));
   });
 });
+
+describe("v10 · les attentes vivent, et un dossier trop gros se met de cote (28.08 soir)", () => {
+  const LIS = (p) => readFileSync(join(RACINE, "scripts/v10/moteur/serie.ps1"), "utf8");
+
+  it("㊳ plus une seule attente nue : chaque sommeil nourrit le pool et voit le STOP", () => {
+    const s = LIS();
+    // Mesure : pendant un ECHEC #3 (45 min d'attente nue), la file est
+    // passee de 20 a 51 — cinq mesureurs finis, ni moissonnes ni
+    // remplaces. Et un STOP pose pendant une LIMITE de plusieurs heures
+    // n'aurait ete vu qu'au reveil.
+    expect(s).toContain("function DormirEtNourrir");
+    const nus = (s.match(/Start-Sleep -(Seconds|Milliseconds) (?!15\b|5\b)/g) || []);
+    expect(nus, "seuls les petits pas internes (15 s / 5 s) restent").toEqual([]);
+    for (const motif of ["limite d'usage", "jeton mort", "rien a juger", "CLI introuvable", "ecluse D occupee"])
+      expect(s, `l'attente « ${motif} » est vivante`).toContain(`"${motif}"`);
+  });
+
+  it("㊴ deux echecs sur le MEME dossier = mis de cote, jamais martele (186 etendue)", () => {
+    const s = LIS();
+    // La 186 ne couvrait que les BLOCKED declares. Un dossier trop gros
+    // pour 75 min meurt au timeout SANS rien declarer — et la serie le
+    // resservait en boucle : 75 min brulees + 45 d'attente, sans fin.
+    expect(s).toContain("$script:FehlerJeDossier");
+    expect(s).toMatch(/FehlerJeDossier -ge 2/);
+    expect(s).toContain("trop gros pour un tick de 75 min");
+    // et la serie continue dans la seconde, sans palier d'attente
+    expect(s).toMatch(/MIS DE COTE \(186 etendue\)[\s\S]{0,200}continue/);
+  });
+});
