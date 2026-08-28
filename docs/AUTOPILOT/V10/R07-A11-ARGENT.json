@@ -1,0 +1,88 @@
+{
+ "am": "2026-08-28T20:32:54.100Z",
+ "etapes": [
+  {
+   "pas": "schulung_creee_kosten_offen",
+   "ok": true
+  },
+  {
+   "pas": "schulung_bascule_offen_vers_bezahlt",
+   "ok": false
+  },
+  {
+   "pas": "schulung_contre_epreuve",
+   "ok": true
+  },
+  {
+   "pas": "psa_artikel_cree",
+   "ok": true
+  },
+  {
+   "pas": "psa_bestellung_creee_offen",
+   "ok": true
+  },
+  {
+   "pas": "psa_livraison_stock_et_cout",
+   "ok": false
+  },
+  {
+   "pas": "kosten_onglet_montre_la_ligne_psa",
+   "ok": true
+  }
+ ],
+ "session_ok": true,
+ "schulung_avant": {
+  "gesamt_ecran": "Kosten gesamt: 450,00 € · fließt in die Statistik (Statistiker, Gewinn je Baustelle)",
+  "nb_schulungen": 2
+ },
+ "schulung_creation": {
+  "bezahlt_defaut_formulaire": "offen",
+  "storage": {
+   "kosten": 123.45,
+   "bezahlt": "offen",
+   "von": "2027-02-24",
+   "bis": "2027-02-24",
+   "maId": "w3a8s42"
+  },
+  "ligne_ecran": "🎓 P-R07-A11-KETTE-SCHULUNG\tP-R01-VOLLZEIT\t24.02.27 – 24.02.27\tGEPLANT\t123,45 €\t⏳ offen — bezahlt?\t✎ 🗑",
+  "gesamt_ecran": "Kosten gesamt: 573,45 € · fließt in die Statistik (Statistiker, Gewinn je Baustelle)"
+ },
+ "schulung_bascule_payee": {
+  "storage_bezahlt": "bezahlt",
+  "ligne_ecran": "🎓 P-R07-A11-KETTE-SCHULUNG\tP-R01-VOLLZEIT\t24.02.27 – 24.02.27\tGEPLANT\t123,45 €\t✓ BEZAHLT\t✎ 🗑"
+ },
+ "schulung_nettoyage": {
+  "encore_presente": false,
+  "gesamt_ecran_avant": "Kosten gesamt: 450,00 € · fließt in die Statistik (Statistiker, Gewinn je Baustelle)",
+  "gesamt_ecran_apres": "Kosten gesamt: 450,00 € · fließt in die Statistik (Statistiker, Gewinn je Baustelle)"
+ },
+ "psa_avant": {
+  "nb_artikel": 0,
+  "nb_kosten": 7
+ },
+ "psa_artikel_cree": {
+  "storage": {
+   "bestand": 5,
+   "mindest": 2
+  },
+  "ligne_ecran": "🦺 P-R07-A11-KETTE-ARTIKEL\t—\t5 Stück\t2\t✎ 🗑"
+ },
+ "psa_bestellung_creee": {
+  "menge": 10,
+  "betrag": 88.2,
+  "status": "offen"
+ },
+ "psa_livraison": {
+  "bestand_avant": 5,
+  "bestand_apres_storage": 5,
+  "bestellung_status": "offen",
+  "kosten_liee": null,
+  "ligne_ecran_artikel": "🦺 P-R07-A11-KETTE-ARTIKEL\t—\t5 Stück\t2\t✎ 🗑"
+ },
+ "kosten_onglet_ligne": "PSA & Kleidung\tPSA-Bestellung: P-R07-A11-KETTE-ARTIKEL ×10\tglobal\tPauschal (pro Kopf & Tag)\t28.08.26\t88,20 €\t✎ 🗑",
+ "erreur": "bouton loeschen (Bestellung) introuvable",
+ "erreurs_console": [
+  "[realtime] app_state_rt : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz heartbeat timeout",
+  "[realtime] app_state_rt : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz socket closed: 1000"
+ ]
+}
