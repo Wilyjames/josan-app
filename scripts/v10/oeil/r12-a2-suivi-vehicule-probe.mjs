@@ -6,24 +6,44 @@
 //  qui doit la lire" (étalons n329-n331). Jusqu'ici, ce fil était
 //  ÉCLATÉ sur DEUX véhicules distincts : P-R12-FLOTTE (TÜV, Ereignisse,
 //  Kfz-Kosten — TEST 70/73/74) et P-R12-PROTOKOLL (Zuordnung + protocole
-//  signé — TEST 72). A2 exige qu'un SEUL véhicule porte les DEUX à la
-//  fois : cette sonde ferme la boucle SUR P-R12-FLOTTE, sans toucher son
-//  TÜV "abgelaufen" (sol délibéré pour l.237/l.238, K-0082).
+//  signé — TEST 72).
 //
-//  GESTE, sur P-R12-FLOTTE, profil master (Auto ↔ Mitarbeiter) :
-//  1) Lire le chip TÜV de la carte Fahrzeugliste AVANT tout geste.
+//  CORRECTION DE PLAN (28.08, tick de MESURE qui a adopté cette sonde) :
+//  la PREMIÈRE version de cette sonde visait P-R12-FLOTTE et échouait
+//  systématiquement à la Zuordnung SOFORT ("aucune écriture 'state:
+//  fuhrpark'"). Lu à la source (FuhrparkBereich.jsx#tuZuordnen,
+//  logic.js#fahrzeugNutzungssperre, n°289) : CE N'EST PAS UN DÉFAUT.
+//  P-R12-FLOTTE porte un TÜV délibérément "abgelaufen" (sol pour
+//  l.237/l.238, K-0082) — et n°289 REFUSE toute Zuordnung sur un
+//  véhicule au TÜV expiré (seul le retrait, mitarbeiterId="", reste
+//  permis). Vouloir "un seul véhicule" en réutilisant P-R12-FLOTTE sans
+//  toucher son TÜV est donc IMPOSSIBLE par construction : la sonde
+//  demandait à l'écran de désobéir à une règle que le dossier lui-même
+//  cite (170/289 sont la même famille, refus documenté par sperre).
+//
+//  Cette sonde ferme donc la boucle sur P-R12-PROTOKOLL (déjà libre de
+//  toute sperre TÜV — créé sans TÜV renseigné, TEST 72), en lui donnant
+//  UNE échéance TÜV valable (posée une seule fois, hors fenêtre
+//  d'isolation) puis en y rejouant Zuordnung + Protokoll + Kfz-Kosten +
+//  Ereignisse SUR LE MÊME véhicule. P-R12-FLOTTE garde son rôle propre
+//  (TÜV abgelaufen, l.237/l.238) sans être touché ici.
+//
+//  GESTE, sur P-R12-PROTOKOLL, profil master :
+//  0) Poser une échéance TÜV valable (+90 jours) si absente — UNE FOIS,
+//     hors mesure d'isolation (Fahrzeugliste → Bearbeiten, comme TEST70).
+//  1) Lire le chip TÜV APRÈS ce préalable (référence de l'isolation).
 //  2) Zuordnung SOFORT (porte 1 du Wortlaut 170, déjà close ailleurs) :
-//     assigner P-R01-VOLLZEIT (permis valable, sol commun à la
-//     campagne) comme "Aktueller Fahrer (sofort)".
+//     assigner P-R01-VOLLZEIT (permis valable) comme "Aktueller Fahrer
+//     (sofort)".
 //  3) Protokoll (unterschreiben) → Übernahme : Kilometerstand + zustand +
 //     signature, cycle complet jusqu'au toast "übernommen".
-//  4) Relire, SUR LE MÊME véhicule : Kfz-Kosten (Reparatur 99,90€,
-//     posée au TEST 74) et Ereignisse (Unfall 250€, TEST 74) — toujours
-//     là, à côté de la Zuordnung et du protocole tout neufs.
-//  5) Relire le chip TÜV — DOIT être identique au §1 : la Zuordnung et
-//     le protocole ne touchent jamais ce champ (isolation des dates).
+//  4) Ajouter, SUR CE MÊME véhicule : un Ereignis (Unfall) et un Kfz-
+//     Kosten (Reparatur) frais — jamais posés sur P-R12-PROTOKOLL avant.
+//  5) Relire le chip TÜV — DOIT être identique au §1 : la Zuordnung, le
+//     protocole, le coût et l'événement ne touchent jamais ce champ
+//     (isolation des dates, n329-n331 sous une charge de champs neuve).
 //  6) Rückgabe (km suivant), pour rendre le véhicule libre — sol rendu,
-//     comme les autres sondes R12.
+//     comme à la clôture de TEST 72.
 //
 //  Usage : node scripts/v10/oeil/r12-a2-suivi-vehicule-probe.mjs
 // ============================================================
@@ -40,8 +60,20 @@ import { ROLLEN } from "./rollen-konten.mjs";
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
 const COFFRE = join(homedir(), "JosanV10", "rollen-konten.credential.xml");
-const KENNZEICHEN = "P-R12-FLOTTE";
+const KENNZEICHEN = "P-R12-PROTOKOLL";
 const MA_GUELTIG = "P-R01-VOLLZEIT";
+const EREIGNIS_BESCHREIBUNG = "R12 A2 sonde — Parkschaden Beifahrertür";
+const EREIGNIS_KOSTEN = "180";
+const KOSTEN_BEZEICHNUNG = "R12 A2 sonde — Ölwechsel";
+const KOSTEN_BETRAG = "64.50";
+
+function isoDansNJours(n) {
+  const d = new Date();
+  d.setHours(0, 0, 0, 0);
+  d.setDate(d.getDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+const DATE_TUEV_VALABLE = isoDansNJours(90);
 
 function geheimnis() {
   const pw = execFileSync("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command",
@@ -115,16 +147,67 @@ try {
     return { chips };
   }, kz);
 
-  // ---------- 1) FAHRZEUGLISTE : le véhicule et son chip TÜV, AVANT ----------
+  // ---------- 0) FAHRZEUGLISTE : le véhicule, et une échéance TÜV valable si absente ----------
   const surListe = await klickText(page, "Fahrzeugliste");
   if (!surListe) throw new Error("menu 'Fahrzeugliste' introuvable");
-  // poll jusqu'a stabilite (>=1 carte rendue, jamais un delai fixe -- BAUJOURNAL R07/K-0118) :
+  // Attendre la carte PRECISE, pas juste "au moins une carte rendue" : sous
+  // charge (plusieurs sondes en parallele), la liste se peuple par vagues et
+  // un "length > 0" trop tot rendait un faux "introuvable" (28.08, mesure).
   await wartenAuf(page, () => document.querySelectorAll(".kf-item-t").length > 0, 15, 400);
-  const dejaLa = await page.evaluate((kz) =>
-    [...document.querySelectorAll(".kf-item-t")].some((e) => e.innerText.includes(kz)), KENNZEICHEN);
+  let dejaLa = false;
+  for (let i = 0; i < 30 && !dejaLa; i++) {
+    dejaLa = await page.evaluate((kz) =>
+      [...document.querySelectorAll(".kf-item-t")].some((e) => e.innerText.includes(kz)), KENNZEICHEN);
+    if (!dejaLa) await warten(400);
+  }
   rapport.vehiculeExistant = dejaLa;
-  if (!dejaLa) throw new Error("P-R12-FLOTTE introuvable — préalable TEST70/73/74 non tenu");
+  if (!dejaLa) throw new Error("P-R12-PROTOKOLL introuvable — préalable TEST72 non tenu");
+
+  rapport.tuevChipAvantPose = await lireChipCarteFahrzeugliste(KENNZEICHEN);
+  if (!rapport.tuevChipAvantPose) {
+    const ouvert = await page.evaluate((kz) => {
+      const cartes = [...document.querySelectorAll(".kf-item")];
+      const carte = cartes.find((c) => (c.querySelector(".kf-item-t")?.innerText || "").includes(kz));
+      if (!carte) return { ok: false, motif: "carte introuvable" };
+      const btn = [...carte.querySelectorAll("button")].find((b) => b.innerText.includes("Bearbeiten"));
+      if (!btn) return { ok: false, motif: "bouton 'Bearbeiten' introuvable" };
+      btn.click();
+      return { ok: true };
+    }, KENNZEICHEN);
+    if (!ouvert.ok) throw new Error("pose TÜV : " + ouvert.motif);
+    await warten(400);
+    const rempli = await page.evaluate((val) => {
+      const forms = [...document.querySelectorAll(".kf-item.blau")];
+      const form = forms.find((f) => f.querySelector("input[type=date]"));
+      if (!form) return { ok: false, motif: "formulaire d'édition introuvable" };
+      const inp = form.querySelector("input[type=date]");
+      if (!inp) return { ok: false, motif: "champ 'TÜV bis' introuvable" };
+      const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+      setter.call(inp, val);
+      inp.dispatchEvent(new Event("input", { bubbles: true }));
+      return { ok: true };
+    }, DATE_TUEV_VALABLE);
+    if (!rempli.ok) throw new Error(rempli.motif);
+    await warten(300);
+    const avantPose = ecritures.length;
+    const sauve = await page.evaluate(() => {
+      const forms = [...document.querySelectorAll(".kf-item.blau")];
+      const form = forms.find((f) => f.querySelector("input[type=date]"));
+      const btn = form && [...form.querySelectorAll("button")].find((b) => b.innerText.trim() === "Speichern");
+      if (!btn) return false;
+      btn.click();
+      return true;
+    });
+    if (!sauve) throw new Error("bouton 'Speichern' (pose TÜV) introuvable");
+    let p = 0; while (ecritures.length === avantPose && p < 25) { await warten(300); p++; }
+    if (ecritures.length === avantPose) throw new Error("aucune écriture 'state:fuhrpark' après la pose du TÜV");
+    await warten(500);
+  }
+  rapport.tuevDatePosee = DATE_TUEV_VALABLE;
+
+  // ---------- 1) LE CHIP TÜV, RÉFÉRENCE DE L'ISOLATION (après le préalable) ----------
   rapport.tuevChipAvant = await lireChipCarteFahrzeugliste(KENNZEICHEN);
+  if (!rapport.tuevChipAvant) throw new Error("chip TÜV introuvable après le préalable — sol inattendu");
 
   // ---------- 2) AUTO ↔ MITARBEITER : Zuordnung SOFORT (P-R01-VOLLZEIT) ----------
   const surZuordnung = await klickText(page, "Auto ↔ Mitarbeiter");
@@ -134,10 +217,15 @@ try {
   if (vues === 0) throw new Error("aucune carte rendue sous 'Auto ↔ Mitarbeiter'");
 
   rapport.zuordnungAvant = await lireCarteZuordnung(KENNZEICHEN);
-  if (!rapport.zuordnungAvant) throw new Error("carte P-R12-FLOTTE introuvable sous 'Auto ↔ Mitarbeiter'");
-  if (!rapport.zuordnungAvant.chips.some((c) => c.includes("niemand zugeordnet"))) {
-    throw new Error("P-R12-FLOTTE n'est pas libre au départ (chip: " + JSON.stringify(rapport.zuordnungAvant.chips) + ") — sol sale, à nettoyer avant de rejouer");
+  if (!rapport.zuordnungAvant) throw new Error("carte P-R12-PROTOKOLL introuvable sous 'Auto ↔ Mitarbeiter'");
+  if (!rapport.zuordnungAvant.chips.some((c) => /niemand zugeordnet/i.test(c))) {
+    throw new Error("P-R12-PROTOKOLL n'est pas libre au départ (chip: " + JSON.stringify(rapport.zuordnungAvant.chips) + ") — sol sale, à nettoyer avant de rejouer");
   }
+  rapport._sperreAvantGeste = await page.evaluate((kz) => {
+    const carte = [...document.querySelectorAll(".kf-item")].find((c) => (c.querySelector(".kf-item-t")?.innerText || "").includes(kz));
+    return carte ? (carte.querySelector(".kf-abl")?.innerText || null) : null;
+  }, KENNZEICHEN);
+  if (rapport._sperreAvantGeste) throw new Error("P-R12-PROTOKOLL porte une sperre inattendue avant le geste : " + rapport._sperreAvantGeste);
 
   const avantZuordnung = ecritures.length;
   const selectionSofort = await page.evaluate((kz, nom) => {
@@ -155,9 +243,31 @@ try {
   if (!selectionSofort.ok) throw new Error(selectionSofort.motif + (selectionSofort.options ? " · options: " + selectionSofort.options.join(" | ") : ""));
   rapport.optionSofortChoisie = selectionSofort.optionTexte;
 
-  let z = 0; while (ecritures.length === avantZuordnung && z < 30) { await warten(300); z++; }
-  if (ecritures.length === avantZuordnung) throw new Error("aucune écriture 'state:fuhrpark' après la Zuordnung SOFORT");
-  await warten(500);
+  let z = 0; while (ecritures.length === avantZuordnung && z < 50) { await warten(300); z++; }
+  if (ecritures.length === avantZuordnung) {
+    rapport.diagnosticEchecZuordnung = {
+      toastPendant: await page.evaluate(() => document.querySelector(".toast, [class*=toast]")?.innerText.trim() || null),
+      selectValeurActuelle: await page.evaluate((kz) => {
+        const carte = [...document.querySelectorAll(".kf-item")].find((c) => (c.querySelector(".kf-item-t")?.innerText || "").includes(kz));
+        const sel = carte && [...carte.querySelectorAll(".kf-lt-form select.inp")].find((s) => !s.closest(".fp-periode-form"));
+        return sel ? { value: sel.value, disabled: sel.disabled, texteSelectionne: sel.options[sel.selectedIndex]?.text } : null;
+      }, KENNZEICHEN),
+    };
+    await page.screenshot({ path: join(repo, "r12-a2-diag-echec-zuordnung.jpeg"), type: "jpeg", quality: 85 });
+    throw new Error("aucune écriture 'state:fuhrpark' après la Zuordnung SOFORT");
+  }
+  // le compteur d'écritures REST bouge avant que React n'ait re-rendu la
+  // carte (le fetch précède le refetch) — on attend que la CARTE elle-même
+  // porte le nom choisi, jamais un délai fixe (BAUJOURNAL R07/K-0118).
+  let reconv0 = false;
+  for (let i = 0; i < 15 && !reconv0; i++) {
+    reconv0 = await page.evaluate((kz, nom) => {
+      const carte = [...document.querySelectorAll(".kf-item")].find((c) => (c.querySelector(".kf-item-t")?.innerText || "").includes(kz));
+      return !!carte && [...carte.querySelectorAll(".kf-chip")].some((c) => c.innerText.includes(nom));
+    }, KENNZEICHEN, MA_GUELTIG);
+    if (!reconv0) await warten(300);
+  }
+  rapport.zuordnungApresReconvergee = reconv0;
   rapport.toastZuordnung = await page.evaluate(() => document.querySelector(".toast, [class*=toast]")?.innerText.trim() || null);
   rapport.zuordnungApres = await lireCarteZuordnung(KENNZEICHEN);
   await page.screenshot({ path: join(repo, "r12-a2-A-zuordnung.jpeg"), type: "jpeg", quality: 85 });
@@ -279,27 +389,98 @@ try {
   rapport.protokolleApresUebernahme = (derniereApresUebernahme.protokolle || [])
     .filter((p) => p.kennzeichen === KENNZEICHEN).map((p) => ({ art: p.art, km: p.km, maName: p.maName }));
 
-  // ---------- 4) KFZ-KOSTEN et EREIGNISSE, RELUS SUR LE MÊME VÉHICULE ----------
+  // ---------- 4) EREIGNIS (Unfall) et KFZ-KOSTEN (Reparatur), FRAIS, SUR LE MÊME VÉHICULE ----------
   await fermerModal();
   await warten(300);
-  const surKosten = await klickText(page, "Kfz-Kosten");
-  if (!surKosten) throw new Error("menu 'Kfz-Kosten' introuvable");
-  await warten(800);
-  rapport.kostenTest74TouchoursLa = await page.evaluate((kz) => {
-    const lignes = [...document.querySelectorAll("table.tbl tbody tr")];
-    const l = lignes.find((r) => r.innerText.includes("R12 TEST74 sonde") && r.innerText.includes(kz));
-    return l ? l.innerText.replace(/\s+/g, " ").trim() : null;
-  }, KENNZEICHEN);
-
   const surEreignisse = await klickText(page, "Ereignisse");
   if (!surEreignisse) throw new Error("menu 'Ereignisse' introuvable");
   await warten(800);
-  rapport.ereignisTest74ToujoursLa = await page.evaluate((besch) => {
+  const ouvertEreignisForm = await klickText(page, "＋ Ereignis", { genau: false }) || await klickText(page, "Ereignis");
+  if (!ouvertEreignisForm) throw new Error("bouton '+ Ereignis' introuvable");
+  await warten(400);
+  const rempliEreignis = await page.evaluate((kz, besch, kosten) => {
+    const form = document.querySelector(".kf-item.blau .fp-form");
+    if (!form) return { ok: false, motif: "formulaire Ereignis introuvable" };
+    const selects = [...form.querySelectorAll("select.inp")];
+    const fzSel = selects[0], typSel = selects[1];
+    if (!fzSel || !typSel) return { ok: false, motif: "selects Fahrzeug/Typ introuvables" };
+    const optFz = [...fzSel.options].find((o) => o.text.includes(kz));
+    if (!optFz) return { ok: false, motif: "option vehicule introuvable", options: [...fzSel.options].map((o) => o.text) };
+    fzSel.value = optFz.value; fzSel.dispatchEvent(new Event("change", { bubbles: true }));
+    const optTyp = [...typSel.options].find((o) => o.value === "unfall");
+    if (!optTyp) return { ok: false, motif: "option 'unfall' introuvable" };
+    typSel.value = "unfall"; typSel.dispatchEvent(new Event("change", { bubbles: true }));
+    const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+    const kostenInp = form.querySelector("input[type=number]");
+    if (!kostenInp) return { ok: false, motif: "champ Kosten introuvable" };
+    setter.call(kostenInp, kosten); kostenInp.dispatchEvent(new Event("input", { bubbles: true }));
+    const taSetter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value").set;
+    const ta = form.querySelector("textarea.ta");
+    if (!ta) return { ok: false, motif: "champ Beschreibung introuvable" };
+    taSetter.call(ta, besch); ta.dispatchEvent(new Event("input", { bubbles: true }));
+    return { ok: true, fahrzeugOption: optFz.text };
+  }, KENNZEICHEN, EREIGNIS_BESCHREIBUNG, EREIGNIS_KOSTEN);
+  if (!rempliEreignis.ok) throw new Error(rempliEreignis.motif + (rempliEreignis.options ? " · options: " + rempliEreignis.options.join(" | ") : ""));
+  rapport.ereignisFahrzeugChoisi = rempliEreignis.fahrzeugOption;
+  await warten(300);
+
+  const avantEreignisSave = ecritures.length;
+  const ereignisSauve = await klickText(page, "Speichern");
+  if (!ereignisSauve) throw new Error("bouton 'Speichern' de l'Ereignis introuvable");
+  let e1 = 0; while (ecritures.length === avantEreignisSave && e1 < 20) { await warten(300); e1++; }
+  if (ecritures.length === avantEreignisSave) throw new Error("aucune écriture 'state:fuhrpark' après 'Speichern' Ereignis");
+  await warten(500);
+
+  rapport.ligneEreignisApresSave = await page.evaluate((besch) => {
     const items = [...document.querySelectorAll(".kf-liste .kf-item")];
     const it = items.find((c) => (c.querySelector(".kf-item-g")?.innerText || "").includes(besch));
-    return it ? { titre: (it.querySelector(".kf-item-t")?.innerText || "").trim(), chips: [...it.querySelectorAll(".kf-chip")].map((c) => c.innerText.trim()) } : null;
-  }, "R12 TEST74 sonde");
-  await page.screenshot({ path: join(repo, "r12-a2-C-kosten-ereignisse.jpeg"), type: "jpeg", quality: 85 });
+    if (!it) return null;
+    return { titre: (it.querySelector(".kf-item-t")?.innerText || "").trim(), chips: [...it.querySelectorAll(".kf-chip")].map((c) => c.innerText.trim()) };
+  }, EREIGNIS_BESCHREIBUNG);
+  await page.screenshot({ path: join(repo, "r12-a2-C1-ereignis.jpeg"), type: "jpeg", quality: 85 });
+
+  const surKosten = await klickText(page, "Kfz-Kosten");
+  if (!surKosten) throw new Error("menu 'Kfz-Kosten' introuvable");
+  await warten(800);
+  const ouvertKostenForm = await klickText(page, "＋ Kfz-Kosten", { genau: false }) || await klickText(page, "Kfz-Kosten");
+  if (!ouvertKostenForm) throw new Error("bouton '+ Kfz-Kosten' introuvable");
+  await warten(400);
+  const rempliKosten = await page.evaluate((kz, bezeichnung, betrag) => {
+    const form = document.querySelector(".kf-item.blau .fp-form");
+    if (!form) return { ok: false, motif: "formulaire Kfz-Kosten introuvable" };
+    const selects = [...form.querySelectorAll("select.inp")];
+    const artSel = selects[0], fzSel = selects[1];
+    if (!artSel || !fzSel) return { ok: false, motif: "selects Kostenart/Fahrzeug introuvables" };
+    artSel.value = "reparatur"; artSel.dispatchEvent(new Event("change", { bubbles: true }));
+    const optFz = [...fzSel.options].find((o) => o.text.includes(kz));
+    if (!optFz) return { ok: false, motif: "option vehicule introuvable", options: [...fzSel.options].map((o) => o.text) };
+    fzSel.value = optFz.value; fzSel.dispatchEvent(new Event("change", { bubbles: true }));
+    const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+    const inputs = [...form.querySelectorAll("input.inp")];
+    const bezInp = inputs.find((i) => i.type === "text" || i.type === undefined || i.type === "");
+    const betragInp = inputs.find((i) => i.type === "number");
+    if (!bezInp || !betragInp) return { ok: false, motif: "champs Bezeichnung/Betrag introuvables" };
+    setter.call(bezInp, bezeichnung); bezInp.dispatchEvent(new Event("input", { bubbles: true }));
+    setter.call(betragInp, betrag); betragInp.dispatchEvent(new Event("input", { bubbles: true }));
+    return { ok: true, fahrzeugOption: optFz.text };
+  }, KENNZEICHEN, KOSTEN_BEZEICHNUNG, KOSTEN_BETRAG);
+  if (!rempliKosten.ok) throw new Error(rempliKosten.motif + (rempliKosten.options ? " · options: " + rempliKosten.options.join(" | ") : ""));
+  rapport.kostenFahrzeugChoisi = rempliKosten.fahrzeugOption;
+  await warten(300);
+
+  const avantKostenSave = ecritures.length;
+  const kostenSauve = await klickText(page, "Speichern");
+  if (!kostenSauve) throw new Error("bouton 'Speichern' des Kfz-Kosten introuvable");
+  let k1 = 0; while (ecritures.length === avantKostenSave && k1 < 20) { await warten(300); k1++; }
+  if (ecritures.length === avantKostenSave) throw new Error("aucune écriture 'state:fuhrpark' après 'Speichern' Kfz-Kosten");
+  await warten(500);
+
+  rapport.ligneKostenApresSave = await page.evaluate((bezeichnung) => {
+    const lignes = [...document.querySelectorAll("table.tbl tbody tr")];
+    const l = lignes.find((r) => r.innerText.includes(bezeichnung));
+    return l ? l.innerText.replace(/\s+/g, " ").trim() : null;
+  }, KOSTEN_BEZEICHNUNG);
+  await page.screenshot({ path: join(repo, "r12-a2-C2-kosten.jpeg"), type: "jpeg", quality: 85 });
 
   // ---------- 5) LE CHIP TÜV, RELU — DOIT ÊTRE IDENTIQUE AU §1 ----------
   const surListe2 = await klickText(page, "Fahrzeugliste");
@@ -348,14 +529,15 @@ try {
     && rapport.zuordnungApres && rapport.zuordnungApres.chips.some((c) => c.includes(MA_GUELTIG));
   const uebernahmeOk = rapport.toastUebernahme && /übernommen/i.test(rapport.toastUebernahme)
     && rapport.protokolleApresUebernahme.some((p) => p.art === "uebernahme" && String(p.km) === KM_UEBERNAHME);
-  const kostenEreignisOk = !!rapport.kostenTest74TouchoursLa && !!rapport.ereignisTest74ToujoursLa;
+  const ereignisOk = !!rapport.ligneEreignisApresSave && rapport.ligneEreignisApresSave.titre.includes("Unfall");
+  const kostenOk = !!rapport.ligneKostenApresSave && rapport.ligneKostenApresSave.includes(KOSTEN_BEZEICHNUNG);
   const tuevIsoleOk = rapport.tuevChipAvant && rapport.tuevChipApres && rapport.tuevChipAvant === rapport.tuevChipApres;
   const rueckgabeOk = rapport.toastRueckgabe && /zurückgegeben/i.test(rapport.toastRueckgabe)
-    && rapport.zuordnungFinale && rapport.zuordnungFinale.chips.some((c) => c.includes("niemand zugeordnet"));
+    && rapport.zuordnungFinale && rapport.zuordnungFinale.chips.some((c) => /niemand zugeordnet/i.test(c));
 
-  rapport.verdict = (zuordnungOk && uebernahmeOk && kostenEreignisOk && tuevIsoleOk && rueckgabeOk)
-    ? "VERT — A2 : P-R12-FLOTTE suivi de bout en bout SUR LE MÊME véhicule — Zuordnung SOFORT (P-R01-VOLLZEIT), Übernahme signée (km " + KM_UEBERNAHME + "), Kfz-Kosten et Ereignisse du TEST74 relus intacts à côté, chip TÜV IDENTIQUE avant/après (isolation des dates confirmée, n329-n331 tiennent aussi sous charge de champs), Rückgabe rendant le véhicule libre (sol rendu)."
-    : "ROUGE — voir zuordnungOk/uebernahmeOk/kostenEreignisOk/tuevIsoleOk/rueckgabeOk dans le detail du rapport";
+  rapport.verdict = (zuordnungOk && uebernahmeOk && ereignisOk && kostenOk && tuevIsoleOk && rueckgabeOk)
+    ? "VERT — A2 : P-R12-PROTOKOLL suivi de bout en bout SUR LE MÊME véhicule — Zuordnung SOFORT (P-R01-VOLLZEIT), Übernahme signée (km " + KM_UEBERNAHME + "), Ereignis (Unfall) et Kfz-Kosten (Reparatur) posés frais et relus, chip TÜV IDENTIQUE avant/après (isolation des dates confirmée, n329-n331 tiennent aussi sous charge de champs neuve), Rückgabe rendant le véhicule libre (sol rendu). P-R12-FLOTTE (TÜV abgelaufen, l.237/l.238) n'a pas été touché : n°289 refuse toute Zuordnung sur un véhicule au TÜV expiré, et réutiliser P-R12-FLOTTE aurait exigé de violer cette règle — constat, pas défaut."
+    : "ROUGE — voir zuordnungOk/uebernahmeOk/ereignisOk/kostenOk/tuevIsoleOk/rueckgabeOk dans le detail du rapport";
 } catch (e) {
   rapport.fehler = String(e && e.message || e);
 } finally {
