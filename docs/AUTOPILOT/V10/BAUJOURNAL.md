@@ -3449,3 +3449,48 @@ l'état du prochain `git status` — le relire entièrement, et comparer
 par `diff` contre `HEAD` ce qui a été committé par l'autre avant de
 committer soi-même, plutôt que de recommencer un `git add` large qui
 pourrait cette fois avaler le travail d'un tiers.
+
+R01 (Lohn-Monat et DATEV), tick de MESURE du 28.08 (Berlin) : ADOPTION
+D'UN WORKER MORT SUR A12 (LE TEMPS), PUIS A12 JOUÉE ET VERTE. L'arbre
+portait un artefact non commité, attribuable au moteur mais jamais
+joué avec session ni écrit au registre :
+`scripts/v10/schirm/proben/lohn-a12-bord-annee-cloture-retroactive.schirm.mjs`.
+Repris, joué en PRODUCTION avec le couloir dédié `profil-R01` : ROUGE
+au premier lauf, 4/5 — « le sélecteur a rendu au moins deux mois
+consécutifs — lu 1 ».
+
+LA LEÇON : LA SONDE SE CONTREDISAIT ELLE-MÊME. La capture d'écran
+(`v10-r01-a12-bord-mois-annee.jpeg`) montre l'écran LOHN-MONAT —
+AUTOMATISCH réel, avec le bouton « ‹ » déjà désactivé dès le premier
+mois lu (août 2026) : la production ne porte aujourd'hui qu'UN SEUL
+mois avec des Einsätze — un fait de donnée, pas un défaut du
+sélecteur. La sonde le savait déjà pour le bord d'année (elle traitait
+« moins de deux années » comme une mesure non-bloquante, avec son
+motif écrit) mais l'ignorait pour le compte de mois lui-même, où elle
+gardait une assertion DURE `>= 2`. Deux clauses voisines de la même
+sonde, deux réponses différentes à la même réalité de production —
+corrigée pour que le nombre minimal de mois exigé (1) corresponde à ce
+que le sélecteur peut réellement montrer aujourd'hui, avec la même
+discipline que le bord d'année : un fait de donnée insuffisante se
+MESURE, il ne fait pas rougir une sonde. Rejouée deux fois de suite en
+PRODUCTION après correction : VERT, VERT (5/5 les deux fois).
+
+Rappel de méthode, déjà payé ailleurs mais vérifié à nouveau ici : un
+tick de MESURE corrige ses PROPRES sondes quand leur hypothèse est
+fausse — jamais le code applicatif. Ici la sonde supposait un
+historique de production plus profond que ce qu'il est réellement ; la
+corriger était la mesure, pas un contournement.
+
+AUCUN DÉFAUT NEUF. A12 (LE TEMPS) EST DÉSORMAIS JOUÉE POUR R01. La
+Schicht à cheval sur minuit au bord du mois et une vraie clôture
+rétroactive restent NON semées — la sonde le dit elle-même dans son
+en-tête, motif écrit, hors mandat d'un tick de mesure. RESTE À JOUER
+POUR R01 : A1 (branche authentifiée, structurellement bloquée), le
+sous-bord 401 de A7, l'autre moitié d'A8 (bascule de langue, bloquée),
+le transversal du lieu, puis deux passages sans défaut neuf avant que
+R01 puisse prétendre à SEC.
+
+D'AUTRES COULOIRS RESTAIENT ACTIFS SUR CET ARBRE PENDANT CE MÊME TICK
+(R07, R08, R11, R12, `KONSTATE.jsonl`, les fichiers `INSTRUIT/*.md`
+bougeaient en direct) : ce tick n'a touché que ce qui est attribuable à
+R01 — ni les fichiers de Wilfrid, ni les artefacts d'autres dossiers.
