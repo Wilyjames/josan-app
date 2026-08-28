@@ -873,3 +873,34 @@ describe("v10 · la fenetre de mesure vaut AUSSI pour le pool (28.08, voie a)", 
     expect(s, "la limite est nommee dans le code").toMatch(/DEJA en route continuent d'ecrire/);
   });
 });
+
+describe("v10 · une collision n'est pas un defaut (28.08)", () => {
+  it("㊻ la Porte rejoue UNE fois sur signature de collision, et l'ECRIT", () => {
+    const p = readFileSync(join(RACINE, "scripts/v10/porte/porte.mjs"), "utf8");
+    // Deux rouges FANTOMES le meme soir : vitest sur un test qu'un worker
+    // ecrivait, eslint en ENOENT sur un script jetable supprime pendant le
+    // lint. Aucun n'etait un defaut, chacun a bloque tout deploiement.
+    expect(p).toContain("const KOLLISION =");
+    expect(p, "on rejoue une fois").toMatch(/KOLLISION\.test[\s\S]{0,400}spawnSync/);
+    // La reprise ne se cache PAS : sinon elle deviendrait le moyen de
+    // faire passer un rouge intermittent pour un vert.
+    expect(p, "la reprise entre au rapport").toMatch(/reprise \? \{ reprise \} : \{\}/);
+    expect(p, "et se dit a l'ecran").toMatch(/rejouee apres collision/);
+    // Un VRAI defaut echoue deux fois : la signature ne doit attraper
+    // que des accidents de lecture, jamais une assertion ratee.
+    const K = /ENOENT|no such file or directory|EBUSY|EPERM.*open|file changed as we read|cannot find module.*tmp/i;
+    expect(K.test("Error: ENOENT: no such file or directory, open 'x.mjs'")).toBe(true);
+    expect(K.test("AssertionError: expected 5 to be 4")).toBe(false);
+    expect(K.test("error  Unexpected console statement  no-console")).toBe(false);
+  });
+
+  it("㊼ l'atelier jetable des ticks sort du perimetre du lint", () => {
+    const c = readFileSync(join(RACINE, "eslint.config.js"), "utf8");
+    // Du code qui ne part jamais en production ne garde pas la Porte —
+    // et un fichier d'un instant supprime pendant le lint la rendait
+    // ROUGE sur un fichier qui n'existe plus.
+    expect(c).toMatch(/globalIgnores\(\['dist', 'scripts\/v10\/tmp'\]\)/);
+    const contrat = readFileSync(join(RACINE, "docs/AUTOPILOT/V10/PROMPT-MOTEUR.md"), "utf8").replace(/\s+/g, " ");
+    expect(contrat, "et le contrat dit au worker ou les ecrire").toContain("scripts/v10/tmp/");
+  });
+});

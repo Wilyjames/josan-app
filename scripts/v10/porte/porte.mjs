@@ -44,17 +44,46 @@ function sautMitGrund(nom, motif) {
   return true;
 }
 
+// ============================================================
+//  LA COLLISION N'EST PAS UN DEFAUT (28.08, deux mesures).
+//
+//  Six workers modifient l'arbre pendant que la Porte le lit. Deux
+//  rouges FANTOMES l'ont prouve le meme soir : vitest rouge sur un test
+//  qu'un worker ECRIVAIT (vert deux minutes plus tard, sans qu'une
+//  ligne bouge), puis eslint rouge en ENOENT sur un script JETABLE cree
+//  puis supprime pendant le lint. Aucun des deux n'etait un defaut, et
+//  chacun a bloque tout deploiement.
+//
+//  LA REGLE : une marche qui echoue sur une SIGNATURE DE COLLISION se
+//  rejoue UNE fois. Un vrai defaut echoue deux fois — il ne guerit pas
+//  parce qu'on regarde a nouveau. La reprise est ECRITE au rapport :
+//  elle ne se cache pas, sinon elle deviendrait le moyen de faire
+//  passer un rouge intermittent pour un vert.
+// ============================================================
+const KOLLISION = /ENOENT|no such file or directory|EBUSY|EPERM.*open|file changed as we read|cannot find module.*tmp/i;
+
 function etape(nom, commande, args, options = {}) {
   const debut = Date.now();
   process.stdout.write(`  ${nom} ... `);
-  const r = spawnSync(commande, args, {
+  let r = spawnSync(commande, args, {
     cwd: repo, shell: true, encoding: "utf8",
     maxBuffer: 64 * 1024 * 1024, ...options,
   });
+  let reprise = null;
+  if (r.status !== 0 && KOLLISION.test((r.stdout || "") + (r.stderr || ""))) {
+    const signe = (((r.stdout || "") + (r.stderr || "")).match(KOLLISION) || [""])[0];
+    process.stdout.write(`(collision « ${signe} » — on rejoue une fois) `);
+    r = spawnSync(commande, args, {
+      cwd: repo, shell: true, encoding: "utf8",
+      maxBuffer: 64 * 1024 * 1024, ...options,
+    });
+    reprise = { motif: signe, verdict_apres: r.status === 0 ? "vert" : "ROUGE" };
+  }
   const duree = Math.round((Date.now() - debut) / 1000);
   const ok = r.status === 0;
   const queue = ((r.stdout || "") + (r.stderr || "")).split("\n").filter(Boolean).slice(-8).join("\n");
-  rapport.etapes.push({ nom, ok, exit: r.status, duree_s: duree, queue: queue.slice(0, 2000) });
+  rapport.etapes.push({ nom, ok, exit: r.status, duree_s: duree, queue: queue.slice(0, 2000), ...(reprise ? { reprise } : {}) });
+  if (reprise) console.log(`     ↳ rejouee apres collision (« ${reprise.motif} ») — ${reprise.verdict_apres}`);
   console.log(ok ? `vert (${duree}s)` : `ROUGE (exit ${r.status}, ${duree}s)`);
   if (!ok) {
     rapport.verdict = "ROUGE";

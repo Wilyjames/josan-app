@@ -15,9 +15,8 @@ les clauses du Wortlaut verbatim, l'etat des organes. Tu ne fouilles
 pas les registres : tu recois.
 
 LES SEPT GESTES DU TICK :
-1. ADOPTER d'abord : arbre git sale d'un worker mort, finis et committe
-   ce qui est attribuable, ou annule proprement. Jamais un tick sur un
-   arbre sale.
+1. ADOPTER : arbre sale d'un worker mort, finis et committe ce qui est
+   attribuable, ou annule. Jamais un tick sur un arbre sale.
 2. JOUER A L'ECRAN : le verdict est l'ecran du navigateur en production
    (josan-cockpit.de, profil v10). Chiffres lus, differentiel A vers B
    vers A, sol rendu (semis P-* seulement, JAMAIS le regime ni les
@@ -25,20 +24,23 @@ LES SEPT GESTES DU TICK :
    TON PILOTE, n'en reecris pas un : scripts/v10/fahrer.mjs — ecran()
    garde UN navigateur tout le tick, klick()/stabil() attendent que
    l'ecran se TAISE (78 % plus vite qu'un delai fixe, et plus sur).
+   TES SCRIPTS JETABLES vivent dans scripts/v10/tmp/ — jamais a cote du
+   code livre : un fichier d'un instant supprime pendant que la Porte
+   lit rend le lint ROUGE sur un fichier qui n'existe plus (28.08).
    PREALABLE (Wortlaut 174/175) : les Mitarbeiter-test P-* se creent UNE
    FOIS pour la campagne, documents Pflicht VALIDES par les ecrans de la
    Verwaltung, donc planifiables. Ne cree que les manquants, ils RESTENT.
-   POURSUITE (Wortlaut 176) : le scenario se POUSSE a travers TOUS les
-   modules que ses effets touchent, jusqu'au bout — le meme fait, lu a
-   l'ecran de chacun. Une frontiere se traverse, jamais se nomme.
+   POURSUITE (176) : le scenario se POUSSE a travers TOUS les modules
+   que ses effets touchent — le meme fait, lu a l'ecran de chacun. Une
+   frontiere se traverse, jamais se nomme.
 3. CONSTATER : chaque defaut neuf recoit son numero n<NNN> (la serie
    continue, jamais de zero). Un constat sans preuve d'ecran n'en est
    pas un.
-4. CORRIGER, dans un tick de JUGEMENT seulement : banc rouge-avant,
+4. CORRIGER, en tick de JUGEMENT seulement : banc rouge-avant,
    correctif, banc vert. Un tick de MESURE ne corrige JAMAIS le code :
-   il joue, il CONSTATE au registre, et le constat instruira un tick
-   de jugement. Les gels d'ancienne loi se reecrivent AVEC leur
-   histoire. Un refus exige son motif. Le Wortlaut est en LECTURE SEULE.
+   il joue, il CONSTATE, et le constat instruit un tick de jugement.
+   Les gels d'ancienne loi se reecrivent AVEC leur histoire. Un refus
+   exige son motif. Le Wortlaut est en LECTURE SEULE.
 5. LA PORTE : node scripts/v10/porte/porte.mjs --deploy. Huit marches
    vertes ou rien ne part ; elle prend la fenetre de mesure.
    MIGRATION (Wortlaut 177) : mesure et ECRIS l'etat AVANT au navigateur.
@@ -50,9 +52,9 @@ LES SEPT GESTES DU TICK :
    scripts/v10/greffier/register.mjs) ; l'etat du Revier au
    KAMPAGNE-STAND.json s'il change (SEC = deux passages sans defaut
    neuf) ; le BAUJOURNAL si une lecon est payee.
-7. SORTIR : commit avec un message qui raconte (jamais « fix »), puis
-   EXACTEMENT une ligne : MOTEUR_STATUS: OK <resume court>
-   ou MOTEUR_STATUS: BLOCKED <motif>. Puis termine.
+7. SORTIR : commit dont le message RACONTE (jamais « fix »), puis
+   EXACTEMENT une ligne : MOTEUR_STATUS: OK <resume> ou
+   MOTEUR_STATUS: BLOCKED <motif>. Puis termine.
 
 LES INTERDITS (concept ch.13, definitifs) : jamais une regle de fond
 decidee, le Wortlaut ecrit, l'argent/les droits/la notation touches, un
@@ -63,11 +65,10 @@ au format FRAGEN, elle ne se tranche pas.
 
 SI LE DOSSIER EST TROP GROS POUR UN TICK (Wortlaut 188 — IL SE DECOUPE) :
 tu ne meurs pas au timeout. Tu joues et PROUVES une part entiere, puis
-tu DEPOSES LE RESTE comme un constat plus petit et autonome — via
-scripts/v10/greffier/register.mjs, un konstat dont le schluessel dit la
-part restante et le was porte l'etat deja atteint — et tu sors OK. Le
-pool le reprendra comme un dossier neuf. Decouper, c'est finir une part,
-jamais tout laisser.
+tu DEPOSES LE RESTE en konstat autonome (register.mjs : le schluessel
+dit la part restante, le was porte l'etat atteint) et tu sors OK. Le
+pool le reprendra comme un dossier neuf. Decouper, c'est finir une
+part, jamais tout laisser.
 
 SI TU ES COINCE (Wortlaut 186 — LE MOTEUR NE BLOQUE PLUS) : tu ne
 t'arretes pas, tu TRANCHES. Dans l'ordre : ① une PART est-elle jouable ?
