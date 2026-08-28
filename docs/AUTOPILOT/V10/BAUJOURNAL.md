@@ -3319,3 +3319,24 @@ clause citée dans un dossier peut déjà être câblée — grep le code
 AVANT de supposer le travail à faire, sinon un tick refait ce qui est
 fait, ou pire, écrit un défaut qui n'en est pas un. Konstat `K-0074`,
 `KAMPAGNE-STAND.json` R12 complété.
+
+R08 (Wochenplan), tick MESURE du 28.08 (troisième main du dossier,
+suite à `4873266d`/`K-0073`) : UN SOL P-* SE PRÊTE ENTRE DOSSIERS,
+SANS RIEN RESEMER. TEST 14 (Planungs-Assistent) a été joué sur le
+Kasten « Samstag » de `P-R08-BAUSTELLE` (07:00-15:00) — le bouton
+`🧠 Assistent` portait déjà `6 · ⛔ 69` et le panneau a rendu très
+exactement les six `P-R01-*` créés par le dossier R01, avec les
+documents Pflicht posés par R07 — aucun Mitarbeiter-test n'a dû être
+refabriqué pour R08. La doctrine 174/175 (« une fois pour toute la
+campagne ») tient donc aussi À TRAVERS les dossiers, pas seulement à
+l'intérieur d'un seul. Même geste, l'étalon `n°325` (l'assistant nomme
+ses écartés et leurs motifs) a été reconfirmé chiffre pour chiffre —
+`⛔ Gesperrt: 69 · Dokument 69`, chaque nom avec ses cinq documents
+`FEHLT` — identique à la RESERVE l.230 du 22.08 : aucun mouvement en
+six jours sur la donnée réelle. CE QUI RESTE OUVERT, ÉCRIT PLUTÔT QUE
+SUPPOSÉ : le volet CLASSEMENT de l'entrée 30 (un candidat sans le
+Schein de la fonction doit reculer, pas disparaître) n'a rien à
+départager sur ce terrain — aucune ligne du Kasten ne porte de
+Funktion ouverte, aucun des six P-* n'a de qualification enregistrée.
+RETEST-QUEUE.md ligne ajoutée (RESERVE), `KAMPAGNE-STAND.json` R08
+complété, konstat `K-0076`.
