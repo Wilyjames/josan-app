@@ -2905,3 +2905,24 @@ KostenTab Zuordnung/Verteilung à l'écran pour l'entrée 27, A12 preuve
 qu'une Schulung von–bis bloque réellement une Zuweisung, A13, A14) et
 TEST 39 A3/A4/A6 (le cycle de vie complet d'une Schulung, y compris la
 preuve écran qu'elle verrouille le planning d'un `P-R01-*`).
+
+
+UN ARBRE PARTAGÉ L'EST AUSSI AU-DELÀ DU DÉPÔT GIT — LE PLAN DE
+PRODUCTION EN VIT LA MÊME LEÇON.
+Tick R08 (MESURE, 28.08). Préalable Wortlaut 174/175 : une Baustelle
+`P-R08-BAUSTELLE` créée à l'écran (compte de rôle `einsatzleiter`,
+contexte isolé) avec SEUL le chip `So` (Dimanche) actif dans le
+sélecteur de jour du formulaire. Après rechargement complet et
+re-navigation, le nom persiste bien — mais sous `Montag` ET `Samstag`,
+jamais sous `Dimanche`. Six workers écrivaient en parallèle sur le
+MÊME `state:wa` de production au même instant (Wortlaut 187) : la
+leçon du `n370` (« l'arbre se partage entre workers aussi ») ne vaut
+donc pas seulement pour les fichiers du dépôt qu'un tick lit et
+committe — elle vaut pour l'état de production lui-même, dès qu'un
+geste écrit dans une structure que d'autres ticks modifient au même
+instant. Conséquence pratique : ne PAS nommer un `n<NNN>` sur une
+observation faite sur le plan RÉEL et partagé sans d'abord écarter la
+concurrence (fenêtre calme, ou lecture immédiate de `bi`/`days` avant
+tout reload) — sinon la campagne poursuivrait le code pour un fait que
+six mains simultanées ont produit. Ligne posée en `RESERVE` dans
+`RETEST-QUEUE.md`, pas en défaut.
