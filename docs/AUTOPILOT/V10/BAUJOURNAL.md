@@ -4295,3 +4295,40 @@ c'est le défaut `n°399`.
 
 Registre : `K-0144` (`wiederaufnahme`, la mise de côté R08 levée) et
 `K-0145` (`konstat`, `n°399` nommé et prouvé).
+
+
+## 28.08.2026, ~21:03 : LA SESSION D'UN COULOIR NE SE RE-DÉRIVE PAS TOUJOURS — ELLE SE RÉPARE PAR UN COMPTE INDÉPENDANT
+
+R11, rubrique A6, a trouvé le même mur que R01/R07/R08/R12 ce soir :
+`fahrer.mjs#ecran()` suppose une session déjà posée dans le profil du
+couloir (`profil-R11`), et celle-ci avait expiré (401 en console, aucun
+`.side-nav`, formulaire de login rendu, `menueBereit` échoue en
+silence — signature déjà documentée par K-0131 la nuit dernière et
+revécue ce soir sur quatre autres Reviere).
+
+CE QUI A MARCHÉ ICI ET N'A PAS ÉTÉ ESSAYÉ LÀ-BAS : au lieu de tenter
+une RE-DÉRIVATION depuis le profil MAÎTRE (la voie qui échoue chez
+R01/R07/R08/R12 ce soir — session maître elle-même absente ou non
+persistante), le tick a REMPLI LE FORMULAIRE DE LOGIN directement avec
+un compte de RÔLE du coffre DPAPI (`scripts/v10/oeil/rollen-konten.mjs`,
+`p-rolle-master@josan-test.invalid`, sept rôles disponibles depuis
+K-0108, mot de passe jamais imprimé, jamais l'identité de Wilfrid) :
+onglet « Disposition », champ e-mail, champ mot de passe, bouton
+« Anmelden ». Réussi du premier coup, session reposée sur le disque du
+couloir (`userDataDir` persistant), aucune dépendance à la session
+maître partagée puisque ce compte n'en a jamais eu.
+
+**LA LEÇON, dans la même famille que celle d'il y a quelques minutes
+(une blocage mesuré pour un mécanisme ne vaut pas pour un autre du même
+territoire) :** une session de couloir morte a DEUX répa­rations
+possibles, pas une seule — re-dériver le profil MAÎTRE (dépend d'une
+session partagée qui peut elle-même être malade) OU reconnecter avec un
+compte de RÔLE indépendant (ne dépend que du coffre DPAPI, déjà écrit
+au disque, jamais partagé). Un couloir qui bute sur la première voie
+devrait essayer la seconde avant de mettre son dossier de côté —
+surtout un soir où la première échoue simultanément sur plusieurs
+Reviere, ce qui sent une cause commune (session maître elle-même morte
+ou en contention), pas cinq pannes indépendantes à réparer cinq fois.
+
+Registre : `K-0146` (R11, konstat, rubrique A6 jouée verte, résidu et
+leçon détaillés).
