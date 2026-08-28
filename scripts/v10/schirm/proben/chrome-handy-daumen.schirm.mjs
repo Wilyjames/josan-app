@@ -22,26 +22,47 @@
 //      quatre ecrans-la aussi. Ce qui a ete repare dans le Lohn doit
 //      etre repare partout, ou le correctif ment.
 //
-//  CE QU'ELLE MESURE SANS LE JUGER (o.mesure, aucune assertion), ET
-//  POURQUOI. Le balayage L2 COMPLET de ces quatre ecrans : toute cible
-//  interactive sous 44 px, quelle que soit sa famille. Ces ecrans
-//  n'ont JAMAIS ete balayes par la loi du pouce ; ce que le balayage
-//  y trouvera sera du FAIT NEUF, pas une regression de ce tick. Le
-//  moteur numerote un fait avant de le policer : rougir ici ferait
-//  porter a la Porte — donc a tout deploiement a venir — le poids
-//  d'un constat que personne n'a encore instruit. Les chiffres sont
-//  au rapport, nommes et comptes ; le tick qui les jugera les y
-//  trouvera entiers.
+//    · L2, LA LOI DU POUCE ELLE-MEME, sur les quatre ecrans du n°385
+//      (Wochenplan, Material, Fahrzeugliste, Unterkunft) : plus une
+//      seule cible interactive sous 44 px, quelle que soit sa famille.
+//
+//  L'HISTOIRE DE CETTE ASSERTION, PARCE QU'ELLE EXPLIQUE SA FORME.
+//  Au premier lauf (27.08), ce balayage etait une MESURE SANS VERDICT :
+//  ces ecrans n'avaient jamais ete balayes, et ce qu'il y trouverait
+//  serait du fait NEUF, pas une regression du tick qui posait la sonde.
+//  Rougir la aurait fait porter a la Porte — donc a tout deploiement a
+//  venir — le poids d'un constat que personne n'avait encore instruit.
+//  Le moteur numerote un fait avant de le policer. Il en est sorti
+//  TRENTE cibles (n°385, K-0054), corrigees le 28.08 ; l'assertion
+//  bascule alors, ECRAN PAR ECRAN, a mesure que chaque famille tombe.
+//  Un ecran ajoute ici plus tard entre donc en MESURE (verdikt absent)
+//  et n'en sort que le jour ou son fait a ete instruit et clos.
 // ============================================================
 import { klickText } from "../../gemeinsam.mjs";
 
-// Les quatre ecrans, par le libelle exact de leur entree de menu
+// Les ecrans, par le libelle exact de leur entree de menu
 // (src/legacy/App.jsx, NAVG l.1201-1213).
+//
+//   verdikt: true  — le balayage L2 de cet ecran est JUGE (assertion).
+//   verdikt absent — il est MESURE et nomme, jamais juge : l'ecran
+//                    n'a pas encore ete instruit, et une Porte ne
+//                    doit pas rougir pour un fait que personne n'a lu.
+//
+// Les trois derniers sont la TRAVERSEE du correctif n°385 (Wortlaut
+// 176) : les familles qu'il releve (.sendbtn, .btn-prim.fp-einst-btn,
+// .btn-addp, .k2-in) ne sont pas des boutons du Wochenplan ni du
+// Material — elles vivent dans la moitie de l'app. On va donc les
+// relire la ou elles habitent AUSSI : les Mitteilungen (le bouton
+// d'envoi), les Antraege (le Speichern de .fp-einst-btn), les
+// Stammdaten (le « + Mitarbeiter » de .btn-addp).
 const ECRANS = [
-  { nom: "wochenplan", klick: "Wochenplan" },
-  { nom: "material", klick: "Material", genau: true },
-  { nom: "fahrzeugliste", klick: "Fahrzeugliste" },
-  { nom: "unterkunft", klick: "Unterkunft", genau: true },
+  { nom: "wochenplan", klick: "Wochenplan", verdikt: true },
+  { nom: "material", klick: "Material", genau: true, verdikt: true },
+  { nom: "fahrzeugliste", klick: "Fahrzeugliste", verdikt: true },
+  { nom: "unterkunft", klick: "Unterkunft", genau: true, verdikt: true },
+  { nom: "mitteilungen", klick: "Mitteilungen", genau: true },
+  { nom: "antraege", klick: "Anträge", genau: true },
+  { nom: "stammdaten", klick: "Stammdaten", genau: true },
 ];
 
 // Les selecteurs que le correctif du n°382 a releves a 44 px dans
@@ -82,13 +103,30 @@ const MESURE = (familles) => `(() => {
     const s = getComputedStyle(e);
     return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none";
   });
+  // n°385 : un balayage qui rend « input, 21 px, classe vide » ne nomme
+  // rien. On ne peut corriger que ce qu'on sait retrouver dans le code :
+  // le type, l'id, et la LIGNEE des trois parents portent l'element
+  // jusqu'a son gabarit. Le tick qui a juge le n°385 a perdu une mesure
+  // entiere a chercher a quel ecran appartenait un input sans classe.
+  const lignee = (e) => {
+    const out = [];
+    let p = e.parentElement;
+    for (let i = 0; i < 3 && p; i++, p = p.parentElement) {
+      out.push(p.tagName.toLowerCase() + (p.className ? "." + String(p.className).trim().split(/\s+/).slice(0, 2).join(".") : ""));
+    }
+    return out.join(" < ").slice(0, 110);
+  };
   const decrire = (e) => {
     const r = e.getBoundingClientRect();
     return {
       balise: e.tagName.toLowerCase(),
-      texte: (e.innerText || e.value || e.getAttribute("aria-label") || "").trim().slice(0, 40),
+      type: e.getAttribute("type") || "",
+      id: (e.id || "").slice(0, 40),
+      texte: (e.innerText || e.value || e.getAttribute("aria-label") || e.title || "").trim().slice(0, 40),
       px: Math.round(Math.min(r.width, r.height)),
+      wh: Math.round(r.width) + "x" + Math.round(r.height),
       classe: String(e.className || "").slice(0, 60),
+      lignee: lignee(e),
     };
   };
   // (a) LES FAMILLES CORRIGEES — jugees.
@@ -101,15 +139,20 @@ const MESURE = (familles) => `(() => {
     }).map(decrire) };
   }
   const sous44 = Object.values(familles).reduce((n, f) => n + f.sous44.length, 0);
-  // (b) LE BALAYAGE COMPLET — mesure seule, jamais jugee ici.
-  const balayage = [];
+  // (b) LE BALAYAGE COMPLET de la loi du pouce sur cet ecran.
+  //     Le doigt qui traverse (pointer-events:none) n'est pas une cible —
+  //     mais il est COMPTE et NOMME (lecon du n°382), pour que le jour ou
+  //     quelqu'un rendra inerte un bouton qui devait agir, la mesure le
+  //     dise encore.
+  const balayage = [], hors_cible = [];
   for (const e of visibles("button, a[href], input, select, textarea, [role=button]")) {
     const r = e.getBoundingClientRect();
     if (Math.min(r.width, r.height) >= 44) continue;
-    if (getComputedStyle(e).pointerEvents === "none") continue;
+    if (getComputedStyle(e).pointerEvents === "none") { hors_cible.push(decrire(e)); continue; }
     balayage.push(decrire(e));
   }
-  return { L1, familles, familles_sous44: sous44, balayage_nb: balayage.length, balayage: balayage.slice(0, 40) };
+  return { L1, familles, familles_sous44: sous44, balayage_nb: balayage.length, balayage: balayage.slice(0, 60),
+           hors_cible_nb: hors_cible.length, hors_cible: hors_cible.slice(0, 20) };
 })()`;
 
 export const probe = {
@@ -154,6 +197,16 @@ export const probe = {
         `${e.nom} @ handy — les familles relevees par le correctif du n°382 font >=44px ICI AUSSI`
         + ` — ${m.familles_sous44} sous le seuil : ${JSON.stringify(Object.entries(m.familles)
           .filter(([, f]) => f.sous44.length).map(([sel, f]) => ({ sel, ex: f.sous44.slice(0, 3) })))}`);
+      // L2, LA LOI DU POUCE, SUR TOUT L'ECRAN. Le nombre AVANT
+      // l'echantillon, et l'echantillon nomme pour ce qu'il est
+      // (lecon du n°383 : un plafond muet se lit comme une fin de
+      // liste). Juge la ou le fait a ete instruit, mesure ailleurs.
+      const ech = m.balayage.slice(0, 6).map((b) => `${b.texte || b.balise} [${b.classe || b.lignee}] ${b.wh}`);
+      const phrase = `${e.nom} @ handy — L2 : ${m.balayage_nb} cible(s) interactive(s) sous 44 px`
+        + (m.balayage_nb ? ` — echantillon des ${Math.min(6, m.balayage_nb)} premiers sur ${m.balayage_nb} : ${JSON.stringify(ech)}` : "")
+        + ` — et ${m.hors_cible_nb} hors cible (le doigt les traverse)`;
+      if (e.verdikt) o.ok(m.balayage_nb === 0, phrase);
+      else o.mesure(`${e.nom}_handy_L2_mesure_seule`, phrase);
       await page.screenshot({ path: `v10-n382-chrome-${e.nom}-handy.jpeg`, type: "jpeg", quality: 70 });
     }
     await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });

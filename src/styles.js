@@ -3693,5 +3693,89 @@ td.red,td.red b{color:${C.red}}
      l'explication d'un montant : c'est une action, pas une note de
      bas de page. 'inline-flex' garde leur place dans la phrase. */
   .linkbtn{min-height:44px;display:inline-flex;align-items:center}
+
+  /* ------------------------------------------------------------
+     n°385 (28.08) — LA LOI DU POUCE HORS DU CHROME. Les deux blocs
+     ci-dessus corrigeaient ce qui entoure les écrans : le tiroir, la
+     barre du haut, les onglets, les flèches. Le premier balayage
+     COMPLET mené ailleurs que dans le Lohn (sonde chrome-handy-daumen,
+     production, 375 px, quatre modules) a trouvé TRENTE cibles sous
+     44 px qui appartiennent aux écrans EUX-MÊMES : Wochenplan 15,
+     Material 14, Fahrzeugliste 1, Unterkunft 0.
+
+     Chaque ligne porte la mesure d'AVANT, lue à l'écran en production
+     (largeur × hauteur), jamais une estimation. Presque toutes
+     fautaient par la HAUTEUR ; deux font exception et sont dites.
+
+     CE QUI N'EST PAS ICI, ET POURQUOI. Le même balayage, poussé
+     jusqu'aux Stammdaten, y compte MILLE SEPT CENT CINQUANTE-CINQ
+     cibles sous 44 px : ce n'est plus une famille de boutons, c'est
+     un tableau de saisie de soixante-neuf lignes rendu tel quel sur
+     un téléphone. Grossir ses cellules ne le rendrait pas utilisable,
+     seulement plus long. Ce fait est numéroté à part (n°386) et
+     attend son propre dossier ; il ne se règle pas d'un min-height.
+     ------------------------------------------------------------ */
+
+  /* LE WOCHENPLAN — la croix qui vide un jour (15x17). Elle avait
+     DEUX défauts, et le second est le pire : opacity:0 jusqu'au
+     survol, or un doigt ne survole rien. Sur téléphone elle était
+     donc INVISIBLE et pourtant cliquable — une cible de 15 px qu'on
+     ne peut ni viser ni éviter. On la rend visible ET atteignable.
+     Le geste reste protégé par sa question (setLoeschFrage) : un
+     doigt qui glisse ouvre une demande de confirmation, il ne
+     supprime pas. La ligne de titre passe en flex-wrap : dans une
+     carte large de ~150 px, un bouton de 44 px pousserait sinon le
+     statut hors du cadre (la carte est overflow:hidden, il serait
+     coupé sans un mot). */
+  .wm-top{flex-wrap:wrap;row-gap:4px}
+  .wm-del{opacity:1;width:44px;height:44px;padding:0;margin-left:auto;
+          display:flex;align-items:center;justify-content:center}
+  /* « + Schicht », en bas d'une colonne pleine (94x35). */
+  .wm-add{min-height:44px}
+
+  /* LA BARRE DE RECHERCHE du Wochenplan — le champ lui-même faisait
+     190x21 : le plus petit champ de saisie mesuré de toute l'app, et
+     c'est celui qu'on ouvre en premier. Le cadre rend 6 px de son
+     rembourrage pour que la barre n'enfle pas de la même hauteur. */
+  .fsearch-bar{padding:5px 10px}
+  .fsearch-bar input{min-height:44px}
+  .fsearch-fbtn{min-height:44px}                     /* ⚙ Filter, 73x33 */
+  /* Le ✕ qui vide la recherche (28x28) n'apparaît qu'une fois quelque
+     chose de saisi : il n'était donc PAS dans le balayage, et cette
+     ligne est posée sans preuve d'écran. Elle est dite pour ce
+     qu'elle est — le jour où une sonde saisira un mot, la mesure le
+     confirmera ou le démentira. */
+  .fsearch-x{width:44px;height:44px}
+
+  /* LE CHOIX D'OPTIMISATION du plan (select, 187x35) et, avec lui,
+     tous les champs .k2-in du Kasten. La règle se pose DEUX fois :
+     un bloc @media(max-width:430px) écrit plus haut donne 40 px à
+     « .k2-dayh .k2-in », deux classes, et deux classes battent une
+     — la même leçon de cascade que la cloche du n°382. */
+  .k2-in{min-height:44px}
+  .k2-dayh .k2-in{min-height:44px}
+
+  /* LE MATÉRIEL — « + Material » (94x34), et le bouton d'envoi du fil
+     de discussion (50x18, le plus petit bouton d'action mesuré). Ce
+     dernier est vide de texte : c'est une icône seule, donc rien ne
+     le fait grandir par son contenu. Ces deux familles ne sont pas
+     des boutons du Material : .btn-addp ouvre aussi une ligne dans
+     l'Inventar, les Zuschlag-Regeln et les Stammdaten ; .sendbtn est
+     le bouton d'envoi de TOUS les fils de l'app. */
+  .btn-addp{min-height:44px}
+  .btn-prim.sendbtn,.sendbtn{min-height:44px}
+
+  /* LA FAHRZEUGLISTE — « Speichern » (111x37). Même remarque : ce
+     bouton est celui de la Fuhrpark ENTIÈRE, des Anträge et des
+     rôles. */
+  .btn-prim.fp-einst-btn{min-height:44px}
+
+  /* ET UNE DETTE DU n°382, QUE LA TRAVERSÉE A RÉVÉLÉE. Le correctif
+     ci-dessus donnait 44 px de HAUTEUR à .linkbtn — la loi, elle,
+     parle de la plus petite des deux dimensions. Sur les Stammdaten,
+     trois boutons « Reset » mesurent 41x44 : hauts comme il faut,
+     trop étroits de trois pixels. Une règle à moitié appliquée se lit
+     comme une règle appliquée. */
+  .linkbtn{min-width:44px;justify-content:center}
 }
 `;
