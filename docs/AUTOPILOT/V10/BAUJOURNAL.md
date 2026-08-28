@@ -3527,3 +3527,38 @@ lecture est un rouge-à-faux en puissance, pas seulement pour la toute
 première écriture d'une session — cette règle vaut pour toute sonde du
 dépôt qui suit ce patron ; aucun balayage systématique n'a été fait
 pour les recenser, ce tick n'a corrigé que celle-ci.
+
+R08, TEST 16 — LE CORRECTIF EXISTAIT DÉJÀ DANS LE MÊME FICHIER, À CÔTÉ,
+ET N'AVAIT PAS VOYAGÉ JUSQU'À SES DEUX FRÈRES (n393).
+
+`arbzgMap` (`lib/planungsAssistent.js`) écrit ses avertissements sous
+une clé `namensSchluessel(nom)+"|"+jour` — normalisée, minuscule. Trois
+endroits d'`App.jsx` la relisent avec un nom de cellule. Un seul des
+trois normalise avant de composer la clé : la ligne 3418, avec son
+propre commentaire signé n°321 qui explique pourquoi (« sans clé
+normalisée, le candidat dont le nom diverge paraît libre de toute
+charge »). Les deux autres — la ligne 3710 (le badge ArbZG sur une
+ligne DÉJÀ planifiée) et la ligne 1990 (la pastille d'alerte de la
+carte du mosaïque, avant même d'ouvrir le détail) — composent la même
+clé avec le nom BRUT, jamais passé par `namensSchluessel`. Pour
+n'importe quel Mitarbeiter réel, dont le nom n'est pas déjà tout en
+minuscules dans les Stammdaten, ces deux clés ne matchent jamais : le
+signal de sécurité ArbZG, à ces deux endroits, ne s'allume JAMAIS —
+en silence, depuis que le n°321 a été posé (il n'a corrigé qu'un
+site sur trois), et personne ne l'avait mis à l'épreuve d'un vrai
+conflit d'heures avant ce tick.
+
+MESURÉ EN PRODUCTION (tick MESURE, sonnet) : Kasten Samstag de
+`P-R08-BAUSTELLE` étendu à 12 h (`07:00-19:00`, net > 600 min — au-delà
+du seuil codé), `P-R01-VOLLZEIT` posé dessus (porte acceptée). Le
+badge ArbZG de sa ligne ne montre RIEN — seul le chip de charge
+hebdomadaire apparaît. Semis nettoyé, sol reverifié identique. Le
+défaut est CONSTATÉ (n393, registre K-0083) ; il n'est pas corrigé —
+ce n'est pas le geste d'un tick de mesure.
+
+LA LEÇON : quand un correctif de clé/normalisation est posé à UN site
+de lecture, chercher SYSTÉMATIQUEMENT les autres lecteurs de la MÊME
+structure (ici, trois lectures de `arbzg[...]` dans le seul `App.jsx`,
+une seule corrigée) avant de considérer la classe de défaut close. Un
+commentaire qui explique la règle à un seul endroit ne protège que cet
+endroit — il ne protège pas ses frères qui lisent la même carte.
