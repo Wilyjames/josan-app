@@ -3380,3 +3380,39 @@ sa mesure du 22.08 comme point de départ, pas comme verdict ; ce tick
 note l'écart pour le prochain jugement du Wortlaut, sans y toucher
 (lecture seule). Aucun défaut nouveau. Konstat `K-0079`,
 `KAMPAGNE-STAND.json` R07 complété.
+
+## 28.08 matin (tick de MESURE) — R11 : TEST 61 vert, et six chromes en concurrence font trébucher le septième
+
+R11 (Matériel et Lager), tick MESURE du 28.08 (quatrième main du
+dossier, suite à `5175f360`) : TEST 61 (Umbuchung A → B, entrée 124)
+joué à l'écran sur témoin natif — `P-TEST40-Kegel`, `T12-C` (3 chez
+Alex Nguefack) transféré vers `P-R11-BAU`. Les deux clauses de
+l'entrée 124 sont vertes : sans destinataire ni chantier cible, la
+porte refuse (« Beide Baustellen angeben », formulaire resté ouvert,
+rien écrit) ; remplie et envoyée, la position source reste suivie
+(3→2 draußen) et une position NEUVE apparaît sous le chantier
+d'arrivée (1 draußen, seit ce jour) — exactement l'exemple du Wortlaut
+124 : « il reste suivi, il n'a pas disparu ». Le Journal porte les deux
+mouvements (Rückgabe puis Ausgabe) sous le même motif de transfert.
+Aucun défaut. Konstat `K-0081`.
+
+LA LEÇON, PAYÉE EN TEMPS PERDU PLUTÔT QU'EN DÉFAUT : le lancement de
+Chrome headless a échoué trois fois de suite (`SingletonLock` `EBUSY`,
+« browser already running ») sur des répertoires temporaires FRAIS et
+aléatoires, avant d'aboutir au quatrième essai. Aucun processus chrome
+mort ne tenait ces verrous — `Get-CimInstance Win32_Process` les rendait
+tous absents entre deux essais. Cause la plus probable : le poste fait
+tourner en même temps le moteur (`ronde.mjs`), la porte (`--deploy`) et
+plusieurs autres workers, chacun avec son propre Chrome headless —
+sous cette charge, l'écriture du répertoire de profil ou de son verrou
+échoue par une course de très courte fenêtre (antivirus ou E/S), et
+puppeteer la lit comme « déjà pris ». LA RÈGLE POUR LA SUITE : toute
+sonde qui lance Chrome sous ce moteur DOIT entourer `puppeteer.launch`
+d'une boucle de réessai (```scripts/v10/tmp/r11-test61-umbuchung-probe.mjs```
+en porte l'exemple : 8 essais, 4 s de recul, et un
+`process.on("unhandledRejection", () => {})` — le nettoyage interne de
+puppeteer après un lancement raté rejette une promesse HORS du
+`try/catch` de l'appelant, qui sans cette garde fait tomber tout le
+script). `fahrer.mjs` (le pilote officiel, un seul navigateur gardé
+pour tout le tick) n'est pas touché par cette leçon une fois lancé —
+seul le lancement initial, sous cette charge précise, est fragile.
