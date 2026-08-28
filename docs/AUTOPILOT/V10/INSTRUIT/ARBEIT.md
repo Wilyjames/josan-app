@@ -1,4 +1,4 @@
-# DOSSIER INSTRUIT · KONSTAT K-0071 — compile le 2026-08-28 13:26
+# DOSSIER INSTRUIT · KONSTAT K-0071 — compile le 2026-08-28 14:47
 
 L'entree du registre, verbatim :
 
