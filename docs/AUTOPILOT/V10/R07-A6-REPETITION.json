@@ -1,6 +1,9 @@
 {
- "am": "2026-08-28T17:37:59.874Z",
+ "am": "2026-08-28T17:42:43.457Z",
  "etapes": [],
- "erreur": "Navigation timeout of 30000 ms exceeded",
- "erreurs_console": []
+ "session_ok": false,
+ "erreur": "le menu lateral (Mein Konto/Showroom) n'est pas rendu — session absente",
+ "erreurs_console": [
+  "Failed to load resource: the server responded with a status of 400 ()"
+ ]
 }

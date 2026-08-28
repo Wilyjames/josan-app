@@ -1,4 +1,4 @@
-# V10 · DIGEST (généré le 2026-08-28 17:45)
+# V10 · DIGEST (généré le 2026-08-28 17:55)
 
 L'état du chantier en une page, calculé, jamais tenu à la main.
 
@@ -8,10 +8,15 @@ VERTE (CONTROLE, 2026-08-28 12:50) · Œil VERT · SCHIRM VERT (PRODUKTION).
 DOSSIERS : 26/26 rédigés.
 
 PRÉ-PHASE CORRECTIONS : 21 lignes ouvertes héritées de la v6
-(détail : VORPHASE.md), plus l'ADOPTION du worker 88 : 2 fichiers
+(détail : VORPHASE.md), plus l'ADOPTION du worker 88 : 7 fichiers
 modifiés non commités dans l'arbre :
-  docs/AUTOPILOT/V10/KAMPAGNE-STAND.json
+  docs/AUTOPILOT/V10/DIGEST.md
+  docs/AUTOPILOT/V10/MIGRATIONS-WACHE-LETZTER-LAUF.json
   docs/AUTOPILOT/V10/R07-A6-REPETITION.json
+  docs/AUTOPILOT/V10/REGISTER/KONSTATE.jsonl
+  docs/AUTOPILOT/V10/VORPHASE.md
+  docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md
+  r11-test66-DIAG-ecran.jpeg
 
 FICHIERS DE WILFRID, jamais touchés par le chantier : .claude/launch.json,
 package.json, package-lock.json, capacitor.config.json, la Stellungnahme.
