@@ -1,0 +1,62 @@
+{
+  "am": "2026-08-28T19:24:31.987Z",
+  "rolle": "p-rolle-einsatzleiter@josan-test.invalid",
+  "erreurs_console": [
+    "PAGEERROR TypeError: Cannot read properties of undefined (reading 'perDay')"
+  ],
+  "avant": {
+    "version": 29,
+    "treffer": []
+  },
+  "jour_actif_apres_toggle": [
+    "Mo"
+  ],
+  "acte1_lignes": [
+    {
+      "nom": "",
+      "doppel_chip": null,
+      "doppel_titre": null
+    },
+    {
+      "nom": "",
+      "doppel_chip": null,
+      "doppel_titre": null
+    }
+  ],
+  "acte1_state_wa": {
+    "version": 29,
+    "treffer": []
+  },
+  "acte2_pers_avant": null,
+  "acte2_double_clic": {
+    "ok": true,
+    "trouves": 2
+  },
+  "acte2_pers_apres": null,
+  "acte2_delta_attendu_2": 0,
+  "acte3_avant_reload": {
+    "version": 29,
+    "treffer": []
+  },
+  "acte3_reconnecte_sans_reformulaire": true,
+  "acte3_apres_reload_mosaik": [
+    {
+      "jour": "Mo",
+      "texte": "P-R08-A6 × 07:00-15:00 – (offen) 100 SI – (offen) 100 SI – (offen) 100 SI – (offen) 100 SI"
+    }
+  ],
+  "acte3_apres_reload_state_wa": {
+    "version": 29,
+    "treffer": []
+  },
+  "acte4_lignes_avant": 5,
+  "acte4_double_clic_suppression": {
+    "ok": true
+  },
+  "acte4_lignes_apres": 0,
+  "nettoyage_croix_cliquee": false,
+  "nettoyage_boite": null,
+  "nettoyage_sol_rendu": {
+    "fehler": "window.storage absent"
+  }
+}
