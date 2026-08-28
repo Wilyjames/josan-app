@@ -3773,3 +3773,25 @@ a-t-elle besoin d'un Mitarbeiter `P-*` connectable pour rejouer tout
 écran self-service (Kraftstoff, LN, Tausch, Vorschuss…), pas seulement
 celui-ci ? Konstat K-0110, preuve `docs/AUTOPILOT/V10/
 R12-L238-KRAFTSTOFF-PROBE.json`. AUCUN DÉFAUT NEUF CONSTATÉ.
+
+
+UN DELAI FIXE APRES UNE ECRITURE MENT PLUS SOUVENT QU'UN POLL STABLE.
+Tick R07 (MESURE, 28.08). K-0112/K-0113 avaient laisse une sonde A1
+(droits du lieu) en A_EXAMINER : "bouton bascule Pflicht introuvable"
+pour verwaltung, apres un `stabil(page, 500)` fixe entre le clic
+Speichern et la recherche de la ligne du tableau. Ce tick a rejoue la
+meme chaine avec UNE seule difference de methode : un poll reseau
+STABLE (deux lectures identiques de suite, jusqu'a 8s) au lieu du
+delai fixe — et la chaine entiere (creation, Pflicht, retour,
+suppression) est devenue verte sous verwaltung, exactement comme sous
+master (K-0104). Verite serveur (lecture directe hors app, service_
+role) a confirme que l'ECRITURE avait toujours ete correcte : le
+retard etait cote LECTURE (le re-GET de la meme session, plusieurs
+secondes apres son propre Speichern), jamais cote ecriture. LA LECON :
+un delai fixe apres une action d'ecriture, dans une sonde v10, mesure
+le HASARD de la latence du moment — sur une machine partagee avec
+d'autres organes actifs (ce tick tournait aux cotes de ronde.mjs,
+schirm.mjs et une sonde R12), cette latence varie assez pour transformer
+un succes en "defaut" illusoire. Le poll stable (deux lectures egales
+de suite) est la seule methode qui ne ment pas selon la charge de la
+machine au moment ou la sonde tourne. Konstat K-0118.
