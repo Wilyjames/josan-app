@@ -1,0 +1,60 @@
+{
+  "titre": "K-0102 relu au fond : ce que ses propres captures prouvent de n412, et d'ou viennent les semaines lointaines de plan:index",
+  "tick": "R08, tick de JUGEMENT du 2026-08-29, dossier instruit K-0102",
+  "nature": "Relecture de preuves d'ecran DEJA DEPOSEES en production (28.08, 14:47-14:48). Aucun navigateur ouvert par ce tick : memoire libre mesuree a 4,91% (371484 Ko sur 7560704 Ko), sept chrome.exe et cinq node.exe vivants, tres au-dessous du seuil de prudence de K-0183 (~1 Go). La preuve n'avait pas besoin d'etre rejouee : elle est au depot.",
+
+  "ce_que_k0102_a_ferme_pour_de_bon": {
+    "test13_entete_cas_limite_nouvel_an": {
+      "capture": "r08-t1324-c-semaine-creee-ouverte.jpeg",
+      "lu_a_lecran_par_ce_tick": "selecteur 'KW 51 . 26.12-01.01.78' ; titre de tableau 'KW 51  Montag 26.12 - Sonntag 01.01.2078' ; sept colonnes 26 MO a 01 SO, zero carte Baustelle ; bandeau '0:00 h geplant . Lohn ~ 0,00 EUR'",
+      "verdict": "VERT. L'etalon n164 (l'annee collee au jour) tient sur le cas limite d'une semaine a cheval sur deux annees."
+    },
+    "test13_copie_dune_semaine_vide": {
+      "capture": "r08-t1324-d-apres-copie.jpeg",
+      "lu_a_lecran_par_ce_tick": "apres 'Woche kopieren -> +7 Tage' : selecteur 'KW 52 . 02.01-08.01.78', titre 'KW 52  Montag 02.01 - Sonntag 08.01.2078', zero carte Baustelle, '0/0 bestaetigt . 0:00 h'",
+      "verdict": "VERT. La copie d'une semaine vide donne une semaine vide, sur la semaine suivante, sans rien emporter."
+    }
+  },
+
+  "ce_que_k0102_a_vu_sans_le_nommer": {
+    "capture": "r08-t1324-b-ubersicht-etendue.jpeg (28.08.2026, 14:48)",
+    "pastille": "Uebersicht . 9 MA . 13 Wochen",
+    "colonnes_des_semaines_EXISTANTES_lues_une_a_une": [
+      "KW32 03.08-09.08.26", "KW33 10.08-16.08.26", "KW34 17.08-23.08.26", "KW35 24.08-30.08.26",
+      "KW53 28.12-03.01.27", "KW7 15.02-21.02.27", "KW9 01.03-07.03.27", "KW10 08.03-14.03.27",
+      "KW33 14.08-20.08.28", "KW33 11.08-17.08.36", "KW33 10.08-16.08.76",
+      "KW30 26.07-01.08.77", "KW31 02.08-08.08.77"
+    ],
+    "colonnes_PROPOSEES_a_creer_grisees": ["+ KW32 09.08-15.08.77", "+ KW33 16.08-22.08.77", "+ (23.0...)"],
+    "consequence": "Le derapage n412 (les semaines futures proposees sont ancrees en 2077 alors que le jour reel est le 28.08.2026) est VISIBLE A L'ECRAN sur cette capture, deposee onze heures AVANT que K-0201 ne le nomme (23:59:37Z). K-0102 l'a lu comme la confirmation de l'entree 62 ('futur sans fin') sans voir que l'ancre etait fausse.",
+    "ce_que_cela_apporte_a_n412": "K-0201 a etabli la liste des semaines fautives par une LECTURE EN BASE de plan:index. Le SQL ne prouve rien : cette capture est la meme liste, a l'ECRAN, en production, dans l'ordre et avec les memes tags. La mesure de K-0201 est corroboree par un ecran anterieur et independant."
+  },
+
+  "origine_des_semaines_lointaines_etablie_ce_tick": {
+    "question_de_k0201": "'origine_non_etablie : aucune entree K- du registre ne documente la creation de 14.08-20.08.28 / 11.08-17.08.36 / 10.08-16.08.76'. Le registre K- ne pouvait pas la documenter : elle est anterieure au registre.",
+    "source_retrouvee": "docs/FINAL-ACCEPTANCE-REPORT.md l.559-566, table 'Horizons crees en production' du test d'acceptation de la v6 (exigence du Cahier 2 / Bloc 5.1 : la planification doit tenir 'theoriquement jusqu'a 100 ans')",
+    "table_verbatim": {"+6 mois": "15.02-21.02.27", "+2 ans": "14.08-20.08.28", "+10 ans": "11.08-17.08.36", "+50 ans": "10.08-16.08.76", "+100 ans": "refuse (defaut n131, le tag porte l'annee sur deux chiffres)"},
+    "corroboration": "docs/TEST-ULTIME/PASS-REGISTRY.md l.264 et docs/AUTOPILOT/local/AJOUT-TEST-DATA.md l.12/l.21 : la semaine 10.08-16.08.76 y est nommee 'artefact de campagne vide', reutilisee le 20.08 pour le RETEST P1 precisement 'parce qu'aucune donnee de Wilfrid n'y vit'.",
+    "verdict": "Ces semaines ne sont PAS le produit d'un emballement de l'application. Ce sont des artefacts DELIBERES d'un test d'acceptation qui prouvait une exigence de Wilfrid. Ce que n412 ajoute, et c'est tout le defaut : une fois cree, l'artefact devient l'ANCRE PERMANENTE de toutes les propositions futures, pour tout le monde.",
+    "la_chaine_ensuite": [
+      "10.08-16.08.76 (v6, +50 ans, deliberee) devient l'ancre.",
+      "26.07-01.08.77 et 02.08-08.08.77 : origine non documentee, mais mecaniquement coherentes avec l'ancre de 2076 poussee d'une cinquantaine de semaines par la liste 'weitere Wochen' (10.08.2076 + 350 jours = 26.07.2077).",
+      "26.12-01.01.78 (creee par K-0102, clic sur '+ KW51') et 02.01-08.01.78 (creee par K-0102, 'Woche kopieren').",
+      "30.01-05.02.78 et 27.02-05.03.78 (creees par K-0201, de son propre aveu).",
+      "Donc quatre des neuf semaines fautives ont ete creees par des ticks de campagne v10, deux par K-0102, deux par K-0201, toutes VIDES. Chaque tick qui cree une semaine depuis la liste proposee POUSSE l'ancre plus loin : le defaut s'auto-aggrave a chaque mesure."
+    ]
+  },
+
+  "ce_que_cela_change_pour_le_juge_de_n412": [
+    "Le sort des neuf semaines fautives : toutes sont des artefacts de campagne, vides, sans Mitarbeiter ni Baustelle reelle, quatre d'entre elles nees de ticks v10 dates et nommes. Les effacer ne touche aucune donnee de Wilfrid.",
+    "La correction ne peut pas consister a INTERDIRE les semaines lointaines : le Cahier 2 (Bloc 5.1) exige explicitement l'horizon de cent ans, et le test d'acceptation de la v6 l'a prouve en creant ces semaines-la. Restreindre addWeek autour d'aujourd'hui reprendrait a Wilfrid une exigence qu'il a posee.",
+    "Le point unique a corriger est donc l'ANCRE : App.jsx l.4969-4970, basis = letzter || (lundi courant). Ce qu'il faut est un MAX, pas un OU : basis = le plus RECENT entre le lundi courant et... rien. Reformule : les semaines proposees doivent partir d'aujourd'hui, meme quand une semaine plus lointaine existe deja.",
+    "MAIS cette reformulation contredit la LETTRE de l'entree 62 du Wortlaut ('apres la derniere semaine existante'). La question est posee a Wilfrid : docs/AUTOPILOT/V10/FRAGEN/Q31.md."
+  ],
+
+  "code_relu_a_la_source_ce_tick": {
+    "src/legacy/App.jsx l.4966-4977": "const letzter=data.weeks.length?revDate(data.weeks[data.weeks.length-1].monday):null; const basis=letzter||(lundi courant) ; boucle k=1..zukunftN a partir de basis. Inchange : n412 n'est pas corrige.",
+    "src/legacy/App.jsx l.863-868": "addWeek : JAHR_MIN=2000, JAHR_MAX=2099. Le seul filet, et il est trop large de plusieurs decennies pour intercepter le saut. Inchange.",
+    "src/legacy/App.jsx l.3964-3973": "la porte de creation manuelle : un <input type=date> et le bouton '+ Woche' du Wochenplan, qui appelle le meme addWeek. C'est par la que le test d'acceptation a cree les horizons."
+  }
+}

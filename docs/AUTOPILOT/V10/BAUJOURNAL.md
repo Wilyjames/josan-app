@@ -5865,3 +5865,44 @@ worker, vide les caches, recharge, et note le `script[src]` servi dans son
 rapport. Sans cette ligne, une mesure verte peut n'etre que l'ancien code
 qui se comporte comme avant.
 
+
+## 29.08.2026 (K-0499/K-0500, JUGEMENT) : « AUCUNE ENTRÉE DU REGISTRE NE LE DOCUMENTE » N'EST PAS « ORIGINE INCONNUE », ET UNE CONFIRMATION VERTE PORTAIT LA PREUVE DU DÉFAUT VOISIN
+
+CE QUI A ÉTÉ TROUVÉ. Le dossier du tick était K-0102, une confirmation
+(TEST 13 et entrée 62, joués à l'écran le 28.08, quatre captures). Rien à
+corriger, en apparence rien à juger. En relisant ses captures image par
+image plutôt qu'en recopiant son texte, deux choses sont apparues que son
+auteur n'avait pas vues. Sa capture de la Wochen-Übersicht MONTRE le
+défaut n412 (les semaines futures proposées sont ancrées en 2077 alors
+qu'on est en août 2026), onze heures avant que K-0201 ne le nomme. Et sa
+conclusion « étalon 62 confirmé » était trop large : le mécanisme du futur
+sans fin marche, mais il ne commence pas où il devrait.
+
+LA DEUXIÈME TROUVAILLE, PLUS INSTRUCTIVE. K-0201 avait clos sa recherche
+d'origine sur cette phrase : « aucune entrée K- antérieure ne documente
+ces trois bonds ». Elle est vraie et elle induit en erreur. L'origine
+était écrite, en toutes lettres, hors du registre : dans
+`docs/FINAL-ACCEPTANCE-REPORT.md`, table « Horizons créés en production »,
+où le test d'acceptation de la v6 a créé volontairement les semaines +2
+ans, +10 ans et +50 ans pour prouver l'exigence des cent ans du Cahier.
+Les semaines lointaines ne sont pas une dérive de l'application : ce sont
+les traces d'une exigence de Wilfrid, tenue et prouvée. Ce que le défaut
+n412 y ajoute, et c'est tout le défaut, c'est qu'un artefact d'essai
+devient l'ancre permanente de l'écran de tout le monde.
+
+CE QUE ÇA CHANGE POUR LA CORRECTION. Sans cette origine, la réparation
+naturelle aurait été de borner `addWeek` autour d'aujourd'hui, c'est à
+dire de reprendre à Wilfrid l'horizon centenaire qu'il a exigé et que la
+v6 a démontré. Avec elle, le point à corriger se réduit à une ligne, un
+OU là où il faudrait un MAX, et la question qui reste (l'entrée 62 du
+Wortlaut prescrit littéralement l'ancre fautive) se pose au format FRAGEN
+au lieu de se trancher dans un tick.
+
+LA RÈGLE QUI EN SORT, EN DEUX TEMPS. Un registre jeune ne contient pas le
+passé de la maison : quand un tick écrit « origine non établie », la
+recherche n'est finie qu'après les archives des campagnes précédentes
+(`FINAL-ACCEPTANCE-REPORT.md`, `TEST-ULTIME/`, `AUTOPILOT/local/`), pas
+après le seul `KONSTATE.jsonl`. Et les captures d'un test VERT sont des
+preuves à part entière du reste de l'écran : quand un défaut voisin est
+nommé plus tard, elles se relisent, et elles datent souvent le fait plus
+tôt que celui qui l'a découvert.
