@@ -5075,3 +5075,59 @@ ce qu'on esperait, pas rien) vaut mieux qu'un silence repete.
 R01 reste BLOCKED, memes trois restes structurels (n404, Q24, cloture
 retroactive) -- mais n404 arrive desormais au juge avec une piste de
 test verifiee au lieu d'une question ouverte.
+
+
+## 29.08.2026 (K-0079, JUGEMENT) : UNE QUESTION QU'ON MESURE AVANT DE LA POSER ARRIVE AU DECIDEUR AVEC SES CHIFFRES
+
+K-0079 est arrive au juge en ayant deja tue un tick au timeout, et sans
+porter le moindre defaut : son fait principal (TEST 39 A12, la Schulung
+verrouille reellement une Zuweisung) etait VERT a l'ecran, toast
+verbatim et contre-epreuve comprises. Sous la regle du 29.08 il aurait
+du entrer au registre comme `bericht` ; depose comme `konstat`, il a
+occupe la file du correcteur et coute 75 minutes d'opus a un dossier
+qui n'avait rien a corriger. C'est exactement le tri que la regle
+existe pour eviter, et il faudra du temps pour que les mesureurs
+l'appliquent.
+
+Ce que K-0079 laissait vraiment ouvert, c'etait une QUESTION, et elle
+etait explicitement routee ailleurs : la ligne creee par
+« + Mitarbeiter » parait aussitot au mosaique comme un poste ouvert
+« (offen) · 100 SI », avant tout nom -- voulu, ou derive du commentaire
+du 06.08 qui la promet « inerte tant qu'aucun nom n'est saisi » ?
+
+LA TENTATION ETAIT DE LA TRANSMETTRE TELLE QUELLE, comme K-0079
+l'avait fait. Rejouer le geste pour la voir de ses yeux aurait demande
+d'ECRIRE dans le plan de production, a une heure ou cinq mesureurs y
+travaillaient (log de la serie, 06:28) : le risque n'etait pas
+theorique, deux des objets concernes sont des terrains de campagne
+encore vivants.
+
+LE GESTE QUI A MARCHE : LIRE, pas rejouer. Le plan reel a ete parcouru
+semaine par semaine en lecture seule, dans un couloir de navigateur
+dedie. La question factuelle a repondu d'elle-meme : 16 lignes
+« (offen) » sur 51 lignes de personnel, sur 5 des 17 semaines, deux
+fonctions seulement (`100 SI` 14 fois -- la premiere de la liste --,
+`150 SA` 2 fois), et AUCUNE sur une Baustelle d'exploitation : que des
+objets de campagne, plus cinq cartes sans titre en KW 35. Puis un
+Kasten ouvert, toujours sans rien ecrire, a montre jusqu'ou va cette
+ligne : trois noms vides, trois fonctions `100 SI`, et l'assistant qui
+exige, verbatim, « Schein fur 100 SI » -- une fonction que personne
+n'a choisie commande deja le classement des candidats. Et le code dit
+ou ca s'arrete : `weekEinsaetze` ecarte toute ligne sans nom, donc pas
+d'Einsatz, pas de Bestaetigung, pas de Lohn, pas de Nachweis.
+
+LA LECON, POUR LA SERIE : une question laissee ouverte par un tick de
+mesure ne se transmet pas telle quelle quand elle peut se MESURER
+autrement. La lecture a repondu a la moitie factuelle -- ou le poste
+ouvert vit, combien, sur quoi, ce qu'il commande, ou il s'arrete -- et
+n'a laisse a Wilfrid que la moitie qui lui revient vraiment : faut-il
+pre-choisir la premiere fonction de la liste ? C'est Q25, trois
+branches, avec ces chiffres dedans plutot qu'une supposition.
+
+CE QUI N'A PAS ETE FAIT, ET POURQUOI. Le commentaire du 06.08 (App.jsx
+l.3021-3024) est imprecis : la ligne n'est pas « inerte », elle est
+sans effet sur une PERSONNE. Il n'a pas ete corrige. La branche 2 de
+Q25 (la ligne doit naitre sans fonction) le renverserait entierement,
+et on n'ecrit pas noir sur blanc une intention qu'une reponse attendue
+peut dementir -- pas plus qu'on ne fait passer la Porte et un deploiement
+a cinq mesureurs pour une phrase qui va peut-etre changer demain.

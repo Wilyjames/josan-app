@@ -1,5 +1,5 @@
 {
- "am": "2026-08-28T09:52:00.216Z",
+ "am": "2026-08-29T04:36:17.939Z",
  "fehler": null,
  "lecture": {
   "dokumentTypenAnzahl": 6,
@@ -178,13 +178,8 @@
    {
     "id": "35th0hq",
     "name": "P-R01-WERKSTUDENT",
-    "dokumenteAnzahl": 5,
+    "dokumenteAnzahl": 4,
     "dokumente": [
-     {
-      "typ": "Bahnarzt-Untersuchung",
-      "ablaufAm": "2031-12-31",
-      "pruefungStatus": "geprueft"
-     },
      {
       "typ": "Ausbildungs- & FIT-Zertifikate",
       "ablaufAm": "2031-12-31",
@@ -243,7 +238,7 @@
    }
   ],
   "dokumentRegel": "auch_fehlend",
-  "maDokumenteGesamt": 58,
+  "maDokumenteGesamt": 71,
   "schulungenGesamt": 2,
   "kostenPositionenGesamt": 7
  }
