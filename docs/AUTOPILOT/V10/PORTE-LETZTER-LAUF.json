@@ -1,68 +1,47 @@
 {
-  "joue_le": "2026-08-29T05:40:27.018Z",
-  "mode": "DEPLOY",
+  "joue_le": "2026-08-29T06:11:31.574Z",
+  "mode": "CONTROLE",
   "etapes": [
     {
-      "nom": "P1 eslint (code livré, INTEGRAL)",
+      "nom": "P1 eslint (3 fichier(s) touche(s))",
       "ok": true,
       "exit": 0,
-      "duree_s": 89,
-      "queue": "[BABEL] Note: The code generator has deoptimised the styling of C:\\Users\\wilfr\\josan-app\\src\\legacy\\App.jsx as it exceeds the max of 500KB."
+      "duree_s": 13,
+      "queue": ""
     },
     {
       "nom": "P2 vitest (suite complète)",
       "ok": true,
       "exit": 0,
-      "duree_s": 103,
-      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  634 passed (634)\n      Tests  9516 passed (9516)\n   Start at  07:41:58\n   Duration  100.01s (transform 23.92s, setup 0ms, import 185.31s, tests 52.92s, environment 103ms)"
+      "duree_s": 142,
+      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  635 passed (635)\n      Tests  9520 passed (9520)\n   Start at  08:11:46\n   Duration  140.00s (transform 34.96s, setup 0ms, import 231.69s, tests 165.36s, environment 99ms)"
     },
     {
       "nom": "P3 build",
       "ok": true,
       "exit": 0,
-      "duree_s": 7,
-      "queue": "\u001b[33m\u001b[33m[PLUGIN_TIMINGS] \u001b[0mYour build spent significant time in plugins. Here is a breakdown:\n  - rolldown:vite-resolve (20%)\n  - vite:css-post (18%)\n  - vite:asset (16%)\n  - vite:build-import-analysis (15%)\n  - vite:terser (14%)\nSee https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.\n\u001b[39m"
+      "duree_s": 4,
+      "queue": "\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/anschlaege/components/SchwarzesBrett.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/anschlaege/index.js, dynamic import will not move module into another chunk.\n\u001b[39m\n\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/anschlaege/components/MaAnschlaege.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/anschlaege/index.js, dynamic import will not move module into another chunk.\n\u001b[39m\n\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/material/components/MaterialVerfolgung.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/material/index.js, dynamic import will not move module into another chunk.\n\u001b[39m\n\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/material/components/MaterialMaBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/material/index.js, dynamic import will not move module into another chunk.\n\u001b[39m"
     },
     {
       "nom": "P4 l'Œil (matrice vs référentiel)",
       "ok": true,
       "exit": 0,
-      "duree_s": 15,
-      "queue": "  vert  anmeldung.handy.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.handy.dunkel  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.tablette.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.tablette.dunkel  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.dunkel  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\nOEIL: VERT. Rapport: docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json"
+      "duree_s": 16,
+      "queue": "  vert  anmeldung.tablette.dunkel  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.dunkel  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  ATTENTION — 6 cellules declarees, 3 images distinctes :\n    anmeldung.handy.dunkel est le DOUBLE de anmeldung.handy.hell (empreinte 77b74f1a2c4e1057)\n    anmeldung.tablette.dunkel est le DOUBLE de anmeldung.tablette.hell (empreinte 9746d45cbc4c53c2)\n    anmeldung.arbeitsplatz.dunkel est le DOUBLE de anmeldung.arbeitsplatz.hell (empreinte 3687937198fa4522)\nOEIL: VERT. Rapport: docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json"
     },
     {
       "nom": "P5 SCHIRM (ticket local)",
       "ok": true,
       "exit": 0,
-      "duree_s": 78,
-      "queue": "    \"menu_porte_lohn\": false,\n    \"texte_mentionne_lohn\": false\n   },\n   \"motif\": \"aucune vue de paie dans le menu (lohnauto/loehne/lohnmonat/lohn tous absents)\"\n  }\n }\n}\nVERT · lohn/master/chefin ecrivent+cloturent structurellement, einsatzleiter est en lecture pure, verwaltung n'a aucune vue de paie."
-    },
-    {
-      "nom": "P6a deploy-guard",
-      "ok": true,
-      "exit": 0,
-      "duree_s": 0,
-      "queue": "✓ Build vérifié : il parle à uvtruhrykxkvjutbzkup.supabase.co — cohérent avec « produktion » (josan-app)."
-    },
-    {
-      "nom": "P6b wrangler deploy",
-      "ok": true,
-      "exit": 0,
-      "duree_s": 46,
-      "queue": "Uploaded 53 of 53 assets\n✨ Success! Uploaded 53 files (40 already uploaded) (4.76 sec)\nTotal Upload: 0.35 KiB / gzip: 0.26 KiB\nUploaded josan-app (14.56 sec)\nDeployed josan-app triggers (6.58 sec)\n  josan-cockpit.de (custom domain)\n  www.josan-cockpit.de (custom domain)\nCurrent Version ID: ab71b44f-a13e-4e34-b080-6d054a5cf8ab"
-    },
-    {
-      "nom": "P7 SCHIRM (production, ecrans authentifies compris — voir le detail)",
-      "ok": true,
-      "exit": 0,
-      "duree_s": 139,
+      "duree_s": 93,
       "queue": "    \"menu_porte_lohn\": false,\n    \"texte_mentionne_lohn\": false\n   },\n   \"motif\": \"aucune vue de paie dans le menu (lohnauto/loehne/lohnmonat/lohn tous absents)\"\n  }\n }\n}\nVERT · lohn/master/chefin ecrivent+cloturent structurellement, einsatzleiter est en lecture pure, verwaltung n'a aucune vue de paie."
     }
   ],
   "verdict": "VERTE",
   "perimeter": {
-    "integral": true,
-    "grund": "aucune ancre verte connue — on relit tout"
+    "anker": "b6321568c606e97c022f0b517c5d1f08408a013e",
+    "dateien": 72
   },
   "schirm_befund": [
     {
@@ -70,13 +49,7 @@
       "mode": "PRODUKTION",
       "gespielt": 1,
       "uebersprungen": []
-    },
-    {
-      "marche": "P7",
-      "mode": "PRODUKTION",
-      "gespielt": 1,
-      "uebersprungen": []
     }
   ],
-  "commit_gruen": "b6321568c606e97c022f0b517c5d1f08408a013e"
+  "commit_gruen": "fa79db2cb64b36094bc3ff4add1042b47c4c2ed0"
 }
