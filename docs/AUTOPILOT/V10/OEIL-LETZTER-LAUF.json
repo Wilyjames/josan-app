@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-08-29T06:50:23.365Z",
+  "joue_le": "2026-08-29T06:51:57.277Z",
   "base": "http://localhost:4173",
   "cellules": [
     {
@@ -16,15 +16,15 @@
         "L6": true,
         "L6_herites": 0
       },
-      "pixels": "REFERENCE_POSEE",
-      "empreinte": "cf2e67b9a50d3456",
+      "pixels": "IDENTIQUES",
+      "empreinte": "77b74f1a2c4e1057",
       "gel": [
         {
-          "readyState": 0,
+          "readyState": 4,
           "currentTime": 0,
           "paused": true,
-          "peint": "poster",
-          "gele": false
+          "peint": "frame",
+          "gele": true
         }
       ],
       "details": {
@@ -54,15 +54,15 @@
         "L6": true,
         "L6_herites": 0
       },
-      "pixels": "REFERENCE_POSEE",
-      "empreinte": "cf2e67b9a50d3456",
+      "pixels": "IDENTIQUES",
+      "empreinte": "77b74f1a2c4e1057",
       "gel": [
         {
-          "readyState": 0,
+          "readyState": 4,
           "currentTime": 0,
           "paused": true,
-          "peint": "poster",
-          "gele": false
+          "peint": "frame",
+          "gele": true
         }
       ],
       "details": {
@@ -93,15 +93,15 @@
         "L6": true,
         "L6_herites": 0
       },
-      "pixels": "REFERENCE_POSEE",
-      "empreinte": "e74e6d2765ff69c4",
+      "pixels": "IDENTIQUES",
+      "empreinte": "9746d45cbc4c53c2",
       "gel": [
         {
-          "readyState": 0,
+          "readyState": 4,
           "currentTime": 0,
           "paused": true,
-          "peint": "poster",
-          "gele": false
+          "peint": "frame",
+          "gele": true
         }
       ],
       "details": {
@@ -131,15 +131,15 @@
         "L6": true,
         "L6_herites": 0
       },
-      "pixels": "REFERENCE_POSEE",
-      "empreinte": "e74e6d2765ff69c4",
+      "pixels": "IDENTIQUES",
+      "empreinte": "9746d45cbc4c53c2",
       "gel": [
         {
-          "readyState": 0,
+          "readyState": 4,
           "currentTime": 0,
           "paused": true,
-          "peint": "poster",
-          "gele": false
+          "peint": "frame",
+          "gele": true
         }
       ],
       "details": {
@@ -170,15 +170,15 @@
         "L6": true,
         "L6_herites": 0
       },
-      "pixels": "REFERENCE_POSEE",
-      "empreinte": "3b7c3d9d7f4ce136",
+      "pixels": "IDENTIQUES",
+      "empreinte": "3687937198fa4522",
       "gel": [
         {
-          "readyState": 0,
+          "readyState": 4,
           "currentTime": 0,
           "paused": true,
-          "peint": "poster",
-          "gele": false
+          "peint": "frame",
+          "gele": true
         }
       ],
       "details": {
@@ -208,15 +208,15 @@
         "L6": true,
         "L6_herites": 0
       },
-      "pixels": "REFERENCE_POSEE",
-      "empreinte": "3b7c3d9d7f4ce136",
+      "pixels": "IDENTIQUES",
+      "empreinte": "3687937198fa4522",
       "gel": [
         {
-          "readyState": 0,
+          "readyState": 4,
           "currentTime": 0,
           "paused": true,
-          "peint": "poster",
-          "gele": false
+          "peint": "frame",
+          "gele": true
         }
       ],
       "details": {
@@ -234,7 +234,7 @@
       "double_de": "anmeldung.arbeitsplatz.hell"
     }
   ],
-  "verdict": "ROUGE",
+  "verdict": "VERT",
   "cellules_distinctes": 3,
   "cellules_non_gelees": 0
 }

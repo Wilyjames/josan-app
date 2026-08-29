@@ -51,7 +51,16 @@ const lireArg = (nom, defaut) => {
 };
 const drapeau = (nom) => args.includes(nom);
 
-const BASE = lireArg("--url", "http://localhost:4173");
+// K-0086, 29.08 — L'ŒIL A UN SOL A LUI, et `--url` le fait viser ailleurs
+// (la production, une preview, un autre port). C'est legitime : une mesure
+// croisee prod/local est exactement ce qui a clos K-0086. Mais viser
+// ailleurs ne doit pas ECRASER l'etat de l'organe : le rapport du sol
+// propre est ce que la ronde lit pour deposer ses konstats, et un lauf
+// etranger l'a remplace en silence pendant ce tick — sauve et remis en
+// place a la main, ce qui ne se demande a personne.
+const SOL_PROPRE = "http://localhost:4173";
+const BASE = lireArg("--url", SOL_PROPRE);
+const SOL_ETRANGER = BASE !== SOL_PROPRE;
 const AVEC_SERVEUR = drapeau("--serveur");
 const APPROUVER = drapeau("--referenz");
 
@@ -66,7 +75,20 @@ const MAISON = join(homedir(), "JosanV10");
 const REFERENZ = join(MAISON, "referenz");
 const AKTUELL = join(MAISON, "aktuell");
 const MANIFEST = join(repo, "docs", "AUTOPILOT", "V10", "OEIL-MANIFEST.json");
-const RAPPORT = join(repo, "docs", "AUTOPILOT", "V10", "OEIL-LETZTER-LAUF.json");
+// Le sol propre garde le nom que la ronde connait ; tout autre sol ecrit a
+// COTE, sous son hote, et ne peut donc jamais se faire passer pour l'etat
+// de l'organe.
+const HOTE = SOL_ETRANGER ? BASE.replace(/^https?:\/\//, "").replace(/[^a-zA-Z0-9.-]/g, "-") : null;
+const NOM_RAPPORT = SOL_ETRANGER ? `OEIL-LETZTER-LAUF.${HOTE}.json` : "OEIL-LETZTER-LAUF.json";
+const RAPPORT = join(repo, "docs", "AUTOPILOT", "V10", NOM_RAPPORT);
+// Et le referentiel, lui, ne s'approuve QUE depuis le sol propre. Meme
+// doctrine que n426 : une approbation qui grave dans le manifeste des
+// pixels venus d'ailleurs empoisonne toutes les mesures suivantes, et le
+// refus se dit au lieu de se subir.
+if (SOL_ETRANGER && APPROUVER) {
+  console.error(`OEIL: --referenz REFUSE depuis un sol etranger (${BASE}). Le referentiel s'approuve depuis ${SOL_PROPRE}, jamais d'ailleurs.`);
+  process.exit(2);
+}
 for (const d of [REFERENZ, AKTUELL, dirname(MANIFEST)]) mkdirSync(d, { recursive: true });
 
 const ECRANS = JSON.parse(readFileSync(join(ici, "ecrans.json"), "utf8"));
@@ -502,7 +524,7 @@ async function jouer() {
   if (APPROUVER && !approuvees) console.log("  AUCUNE cellule approuvee : le referentiel n'est pas date de ce jour.");
   writeFileSync(MANIFEST, JSON.stringify(manifesteNeuf, null, 2));
   writeFileSync(RAPPORT, JSON.stringify(rapport, null, 2));
-  console.log(`\nOEIL: ${rapport.verdict}. Rapport: docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json` + (APPROUVER ? (approuvees ? ` (${approuvees} reference(s) posee(s))` : " (AUCUNE reference posee)") : ""));
+  console.log(`\nOEIL: ${rapport.verdict}. Rapport: docs/AUTOPILOT/V10/${NOM_RAPPORT}` + (APPROUVER ? (approuvees ? ` (${approuvees} reference(s) posee(s))` : " (AUCUNE reference posee)") : ""));
   return rapport.verdict === "VERT" ? 0 : 1;
 }
 
