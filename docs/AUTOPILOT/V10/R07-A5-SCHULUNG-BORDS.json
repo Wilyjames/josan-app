@@ -1,0 +1,17 @@
+{
+ "am": "2026-08-29T06:15:56.739Z",
+ "etapes": [
+  {
+   "pas": "bord_bis_avant_von_rejete",
+   "ok": true
+  }
+ ],
+ "session_ok": true,
+ "bord_bisvon": {
+  "rejete_toast": false,
+  "cree_en_storage": false,
+  "formulaire_reste_ouvert": true
+ },
+ "erreur": "date du Kasten Baustelle illisible",
+ "erreurs_console": []
+}
