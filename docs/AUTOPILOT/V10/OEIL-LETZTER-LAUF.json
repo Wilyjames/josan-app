@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-08-29T05:48:35.291Z",
+  "joue_le": "2026-08-29T06:14:13.145Z",
   "base": "http://localhost:4173",
   "cellules": [
     {
@@ -58,7 +58,8 @@
         "L6_nombre": 0,
         "L6_sans_fond": 2,
         "http": []
-      }
+      },
+      "double_de": "anmeldung.handy.hell"
     },
     {
       "cle": "anmeldung.tablette.hell",
@@ -116,7 +117,8 @@
         "L6_nombre": 0,
         "L6_sans_fond": 2,
         "http": []
-      }
+      },
+      "double_de": "anmeldung.tablette.hell"
     },
     {
       "cle": "anmeldung.arbeitsplatz.hell",
@@ -174,8 +176,10 @@
         "L6_nombre": 0,
         "L6_sans_fond": 2,
         "http": []
-      }
+      },
+      "double_de": "anmeldung.arbeitsplatz.hell"
     }
   ],
-  "verdict": "VERT"
+  "verdict": "VERT",
+  "cellules_distinctes": 3
 }

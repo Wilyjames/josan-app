@@ -292,7 +292,22 @@ async function jouer() {
           } catch { /* réponse déjà détruite */ }
         });
         page.on("pageerror", (e) => erreursConsole.push(String(e).slice(0, 200)));
+        // K-0084 (29.08) — L'AXE DES THEMES DOIT PARLER LA LANGUE DE L'APP.
+        // La preference du systeme ne suffit pas : l'app ne la lit nulle
+        // part. Elle pose le theme par l'ATTRIBUT `data-theme` sur la
+        // racine (App.jsx, applyUi : "dunkel" -> dark). Tant que l'Œil
+        // n'armait que `prefers-color-scheme`, ses trois cellules
+        // « dunkel » rendaient l'image de leurs jumelles « hell », octet
+        // pour octet — six cellules declarees, quatre images mesurees.
+        // On arme donc LES DEUX, et l'attribut AVANT le premier rendu :
+        // pose apres le goto, la capture photographierait le theme d'avant.
         await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: theme === "dunkel" ? "dark" : "light" }]);
+        const themeAttribut = theme === "dunkel" ? "dark" : "light";
+        await page.evaluateOnNewDocument((t) => {
+          const poser = () => { if (document.documentElement) document.documentElement.dataset.theme = t; };
+          poser();
+          document.addEventListener("DOMContentLoaded", poser, { once: true });
+        }, themeAttribut);
         await page.setViewport({ width: l.largeur, height: l.hauteur, isMobile: l.mobile, hasTouch: l.mobile, deviceScaleFactor: 1 });
         await page.goto(BASE + ecran.pfad, { waitUntil: "networkidle2", timeout: 30000 });
         // L'instrument doit mesurer l'app, pas le bruit : deux laufs sur le
@@ -391,6 +406,27 @@ async function jouer() {
     }
   }
   await navigateur.close();
+
+  // K-0084 — LE DOUBLON SE NOMME. Deux cellules qui rendent la MEME
+  // empreinte ne sont pas deux mesures : c'est une seule capture comptee
+  // deux fois. Le registre a porte des konstats jumeaux sans le savoir
+  // (anmeldung.tablette.dunkel et sa jumelle hell, 28.08). Le rapport le
+  // DIT desormais. INFORMATIF : un trou de couverture se juge, il ne se
+  // confond pas avec une regression — le verdict ne bouge pas d'ici.
+  const parEmpreinte = new Map();
+  for (const c of rapport.cellules) {
+    const jumelle = parEmpreinte.get(c.empreinte);
+    if (jumelle) c.double_de = jumelle;
+    else parEmpreinte.set(c.empreinte, c.cle);
+  }
+  const doublons = rapport.cellules.filter((c) => c.double_de);
+  rapport.cellules_distinctes = parEmpreinte.size;
+  if (doublons.length) {
+    console.log(`
+  ATTENTION — ${rapport.cellules.length} cellules declarees, ${parEmpreinte.size} images distinctes :`);
+    for (const c of doublons) console.log(`    ${c.cle} est le DOUBLE de ${c.double_de} (empreinte ${c.empreinte})`);
+  }
+
   if (APPROUVER) manifesteNeuf.approuve_le = new Date().toISOString();
   writeFileSync(MANIFEST, JSON.stringify(manifesteNeuf, null, 2));
   writeFileSync(RAPPORT, JSON.stringify(rapport, null, 2));

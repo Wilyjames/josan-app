@@ -5355,3 +5355,57 @@ Deuxieme lecon, plus etroite : l'ecran PROTOKOLL/Verlauf (n°99) n'est
 visible que par Administrator/GF/Teamleiter (App.jsx l.1239-1245) --
 absent du menu d'un compte einsatzleiter (mesure au diagnostic de ce
 tick). Tout banc R08/Verlauf doit se connecter en role master.
+
+## 29.08.2026 (K-0084, JUGEMENT) : UN INSTRUMENT QUI MULTIPLIE UN ECRAN PAR UN AXE QUE L'ECRAN N'A PAS FABRIQUE DES FAITS FANTOMES
+
+Le dossier arrivait avec une phrase simple : « l'Oeil voit pixels rouge
+sur anmeldung.tablette.dunkel ». Le tick a trouve deux choses, et il a
+fallu les separer pour que ni l'une ni l'autre ne soit perdue.
+
+La premiere est banale et bonne : l'ecart n'existe plus. Sur le build du
+jour, la cellule rend exactement l'empreinte approuvee au manifeste le
+27.08, la matrice entiere est verte, et la meme empreinte sort de
+josan-cockpit.de. Le manifeste n'a pas bouge d'un octet, donc ce vert
+n'a pas ete achete par une re-approbation silencieuse.
+
+La seconde explique tout le reste. Les six cellules de la matrice ne
+rendaient que trois images. L'Oeil armait le theme par la preference du
+systeme ; l'app ne lit cette preference nulle part, elle pose le theme
+par un attribut sur la racine, et seulement une fois l'utilisateur
+charge. Les deux mecaniques ne se sont jamais rencontrees. Chaque
+cellule « dunkel » photographiait donc le rendu de sa jumelle « hell »,
+octet pour octet, sur le sol local comme en production.
+
+Ce qui s'est paye, c'est le registre. Deux konstats deposes a deux
+secondes d'intervalle, l'un pour tablette.dunkel et l'autre pour
+arbeitsplatz.dunkel, n'etaient pas deux faits : c'etaient deux copies.
+Et le constat du 28.08 qui s'inquietait de « l'ecart qui se deplace
+d'un lauf a l'autre » regardait, sans le savoir, des cellules qui ne
+bougent jamais seules mais toujours par paires. La bonne intuition
+(quelque chose ne colle pas) avait derriere elle une mauvaise cause
+(l'instrument serait du bruit). La cause vraie etait plus simple et plus
+grave : l'instrument annoncait une couverture qu'il n'avait pas.
+
+La reparation tient en deux moities, et la seconde compte autant que la
+premiere. L'Oeil arme desormais aussi l'attribut que l'app lit, avant le
+premier rendu, de sorte que l'axe sera une vraie mesure des qu'un ecran
+a theme entrera dans la matrice. Et surtout, le rapport NOMME le
+doublon : « 6 cellules declarees, 3 images distinctes ». Informatif,
+jamais rouge : un trou de couverture se juge, il ne se confond pas avec
+une regression, et une Porte qui rougirait la-dessus bloquerait le
+deploiement qui le comble.
+
+LA LEÇON, pour la serie : avant de declarer rouge une cellule de l'Oeil,
+regarder sa jumelle. Et plus generalement, quand un instrument fabrique
+ses cellules en multipliant des axes (largeur x theme x ecran), il
+promet un produit ; il ne mesure ce produit que si CHAQUE axe agit
+vraiment sur CHAQUE ecran. Un axe inerte ne rend pas la mesure fausse :
+il la rend double, ce qui est pire, parce que le double a l'air d'une
+confirmation.
+
+CE QUI N'A PAS ETE TRANCHE, ET POURQUOI. L'Anmeldung est aujourd'hui une
+affiche : photo de rail, marque doree, carte de verre, fond ecrit en
+dur. Faut-il qu'elle suive la preference du systeme, ou reste-t-elle un
+ecran d'image unique dont on retire l'axe ? C'est une regle de fond, et
+elle appartient a Wilfrid. Elle part en Q28, avec ses chiffres et sans
+preference.
