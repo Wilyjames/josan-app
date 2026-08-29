@@ -33,6 +33,8 @@ import path from "node:path";
 import process from "node:process";
 import { befundAnsicht, befund, planungsKontext, EBENE, HINWEIS, SPERRE } from "../logic.js";
 
+// n°393 — la clé se fabrique comme le plan la fabrique, jamais à la main.
+import { arbzgSchluessel } from "../../../lib/format.js";
 const ANNA = { id: "ma-anna", name: "Anna Weber", start: "Beispielweg 7, Rodgau" };
 const BERND = { id: "ma-bernd", name: "Bernd Klein", start: "" };
 const SD = { mitarbeiter: [ANNA, BERND] };
@@ -43,7 +45,7 @@ const kontext = planungsKontext({
   stammdaten: SD,
   antraege: [{ typ: "urlaub", status: "genehmigt", mitarbeiterId: ANNA.id,
     name: ANNA.name, von: ISO, bis: ISO, art: "Urlaub" }],
-  arbzg: { [`${ANNA.name}|2`]: [">10h"] },
+  arbzg: { [arbzgSchluessel(ANNA.name, 2)]: [">10h"] },
 });
 
 const entwurf = {

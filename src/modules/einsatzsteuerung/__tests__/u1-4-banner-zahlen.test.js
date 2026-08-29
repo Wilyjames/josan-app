@@ -28,6 +28,8 @@
 //       ce qu'on ignore.
 // ============================================================
 import { describe, it, expect } from "vitest";
+// n°393 — la clé se fabrique comme le plan la fabrique, jamais à la main.
+import { arbzgSchluessel } from "../../../lib/format.js";
 import {
   qualitaetsZeilen, wochenBefund, planungsKontext, EBENE, HINWEIS, SPERRE,
 } from "../logic.js";
@@ -41,7 +43,7 @@ const kontext = planungsKontext({
   stammdaten: SD,
   antraege: [{ typ: "urlaub", status: "genehmigt", mitarbeiterId: ANNA.id,
     name: ANNA.name, von: "2026-08-17", bis: "2026-08-17", art: "Urlaub" }],
-  arbzg: { [`${ANNA.name}|1`]: [">10h"] },
+  arbzg: { [arbzgSchluessel(ANNA.name, 1)]: [">10h"] },
 });
 
 /** Lundi : Anna (en congé) + Bernd et Carla (tous deux sans adresse).

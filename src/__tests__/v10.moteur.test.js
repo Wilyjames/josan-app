@@ -1041,7 +1041,7 @@ describe("v10 · le BOM qui rendait l'avertissement muet (29.08)", () => {
     expect(s, "et plus par Set-Content pour ce fichier").not.toMatch(/ConvertTo-Json -Compress \| Set-Content \$tf/);
     // Deux gardes valent mieux qu'une sur un signal dont l'absence ne se
     // voit pas : le lecteur retire aussi le BOM des fichiers deja ecrits.
-    expect(g, "le Greffier tolere un BOM herite").toMatch(/replace\(\/\^﻿\/, ""\)/);
+    expect(g, "le Greffier tolere un BOM herite").toMatch(/replace\(\/\^\uFEFF\/, ""\)/);
   });
 
   it("56 un BOM ne fait plus perdre le compte (la mecanique, a froid)", () => {
@@ -1050,8 +1050,8 @@ describe("v10 · le BOM qui rendait l'avertissement muet (29.08)", () => {
     const avecBom = "﻿" + JSON.stringify({ "K-0079": 2 });
     const sansBom = JSON.stringify({ "K-0079": 2 });
     expect(() => JSON.parse(avecBom)).toThrow();
-    expect(JSON.parse(avecBom.replace(/^﻿/, ""))["K-0079"]).toBe(2);
-    expect(JSON.parse(sansBom.replace(/^﻿/, ""))["K-0079"]).toBe(2);
+    expect(JSON.parse(avecBom.replace(/^\uFEFF/, ""))["K-0079"]).toBe(2);
+    expect(JSON.parse(sansBom.replace(/^\uFEFF/, ""))["K-0079"]).toBe(2);
   });
 });
 
@@ -1068,7 +1068,7 @@ describe("v10 · le pont PowerShell -> node ne perd plus rien (29.08)", () => {
     // Et le nettoyage est AUSSI a l'arrivee, pour tous les gestes d'un
     // coup : un appelant Windows peut toujours en poser un, et qu'il
     // casse un JSON.parse en silence serait un defaut sans trace.
-    expect(cli, "stdinLesen retire le BOM une fois pour toutes").toMatch(/toString\("utf8"\)\.replace\(\/\^﻿\/, ""\)/);
+    expect(cli, "stdinLesen retire le BOM une fois pour toutes").toMatch(/toString\("utf8"\)\.replace\(\/\^\uFEFF\/, ""\)/);
   });
 });
 

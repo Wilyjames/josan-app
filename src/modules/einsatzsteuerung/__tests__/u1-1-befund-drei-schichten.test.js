@@ -37,6 +37,8 @@
 import { describe, it, expect } from "vitest";
 import { befund, EBENE, HINWEIS, SPERRE } from "../logic.js";
 
+// n°393 — la clé se fabrique comme le plan la fabrique, jamais à la main.
+import { arbzgSchluessel } from "../../../lib/format.js";
 const ANNA = { id: "ma-anna", name: "Anna Weber", start: "Beispielweg 7, Rodgau" };
 const BERND = { id: "ma-bernd", name: "Bernd Klein", start: "" };   // adresse manquante
 const CARLA = { id: "ma-carla", name: "Carla Roth", start: "Musterweg 3, Mainz" };
@@ -64,7 +66,7 @@ describe("U1.1 — le Befund à trois couches", () => {
     const r = befund(ktx({
       antraege: [{ typ: "urlaub", status: "genehmigt", mitarbeiterId: ANNA.id,
         name: ANNA.name, von: ISO, bis: ISO, art: "Urlaub" }],
-      arbzg: { [`${CARLA.name}|2`]: [">10h"] },
+      arbzg: { [arbzgSchluessel(CARLA.name, 2)]: [">10h"] },
     }), entwurf([ANNA, BERND, CARLA]));
 
     expect(Array.isArray(r.a) && Array.isArray(r.b) && Array.isArray(r.d)).toBe(true);
@@ -93,7 +95,7 @@ describe("U1.1 — le Befund à trois couches", () => {
 
   it("F3 · un avertissement ne bloque JAMAIS", () => {
     const r = befund(ktx({
-      arbzg: { [`${ANNA.name}|2`]: [">10h", "<11h Ruhe"] },
+      arbzg: { [arbzgSchluessel(ANNA.name, 2)]: [">10h", "<11h Ruhe"] },
       qualis: [{ maId: "anna-weber", name: "Sakra-Schein", ablauf: "2020-01-01" }],
     }), entwurf([ANNA]));
     expect(r.b.length, "des avertissements sont bien la").toBeGreaterThan(0);
@@ -106,7 +108,7 @@ describe("U1.1 — le Befund à trois couches", () => {
     const r = befund(ktx({
       antraege: [{ typ: "krank", status: "genehmigt", mitarbeiterId: ANNA.id,
         name: ANNA.name, von: ISO, bis: ISO }],
-      arbzg: { [`${CARLA.name}|2`]: [">10h"] },
+      arbzg: { [arbzgSchluessel(CARLA.name, 2)]: [">10h"] },
     }), entwurf([ANNA, BERND, CARLA]));
     const alle = [...r.a, ...r.b, ...r.d];
     expect(alle.length).toBeGreaterThan(2);
@@ -140,7 +142,7 @@ describe("U1.1 — le Befund à trois couches", () => {
     const T1 = { id: "t1", name: "Tom Fischer", start: "Weg 1, Kassel" };
     const T2 = { id: "t2", name: "Tom Fischer", start: "Weg 2, Hamburg" };
     const k = ktx({ stammdaten: { mitarbeiter: [T1, T2] },
-      arbzg: { "Tom Fischer|2": [">10h"] } });
+      arbzg: { [arbzgSchluessel("Tom Fischer", 2)]: [">10h"] } });
     const r = befund(k, entwurf([T1]));
     expect(r.b, "aucun avertissement prete").toEqual([]);
     expect(r.d.map((x) => x.code)).toContain(HINWEIS.PERSON_UNKLAR);
@@ -159,7 +161,7 @@ describe("U1.1 — le Befund à trois couches", () => {
     const r = befund(ktx({
       antraege: [{ typ: "urlaub", status: "genehmigt", mitarbeiterId: ANNA.id,
         name: ANNA.name, von: ISO, bis: ISO, art: "Urlaub" }],
-      arbzg: { [`${CARLA.name}|2`]: [">10h"] },
+      arbzg: { [arbzgSchluessel(CARLA.name, 2)]: [">10h"] },
     }), entwurf([ANNA, BERND, CARLA]));
     expect(r.zahlen).toEqual({ a: r.a.length, b: r.b.length, d: r.d.length });
     expect(Number.isInteger(r.zahlen.a)).toBe(true);

@@ -1,0 +1,22 @@
+{
+ "am": "2026-08-29T05:34:45.152Z",
+ "lu": {
+  "panelTrouve": true,
+  "enTete": "FÜHRERSCHEIN-DATENBANK (2/76)",
+  "chips": [
+   "2 fahrbereit",
+   "74 ohne Führerschein",
+   "4 Einträge ohne Mitarbeiter"
+  ],
+  "nbLignes": 76,
+  "nbFehlt": 74,
+  "nbCouvert": 2
+ },
+ "xEnTete": 2,
+ "yEnTete": 76,
+ "yCoherent": true,
+ "xCoherent": true,
+ "fehltCoherent": true,
+ "verdict": "PAS DE DEFAUT — l'en-tete (X/Y) et le tableau parlent du meme ensemble, deuxieme passage confirme.",
+ "fehlerConsole": []
+}
