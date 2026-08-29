@@ -28,7 +28,49 @@ export const probe = {
     let appelsAuth = 0;
     page.on("request", (r) => { if (/auth\/v1/.test(r.url())) appelsAuth++; });
     await page.goto(o.base + "/", { waitUntil: "domcontentloaded" });
-    await o.attendre(1500);
+
+    // ============================================================
+    //  K-0093 (29.08) — CETTE SONDE A CRIE UN DEFAUT QUI N'EXISTAIT PAS,
+    //  et elle l'a fait avec ses cinq premieres assertions d'un coup.
+    //
+    //  Elle attendait ici 1500 ms FIXES apres `domcontentloaded`, puis
+    //  lisait le DOM. Or `domcontentloaded` ne dit rien du rendu d'une
+    //  SPA : il dit que le HTML est la, pas que React a monte quoi que
+    //  ce soit. Quand le chargement traine, la lecture tombe sur le
+    //  splash « Ladt ... » — 0 formulaire, 0 champ, bouton null, 0 onglet :
+    //  EXACTEMENT les cinq fehl de K-0093, mot pour mot.
+    //
+    //  MESURE EN PRODUCTION (docs/AUTOPILOT/V10/K0093-QUAND-LE-FORMULAIRE-ARRIVE.json,
+    //  11 manches sur josan-cockpit.de) : le formulaire finit TOUJOURS
+    //  par se rendre, 11 fois sur 11 — mais 3 fois sur 11 il n'etait pas
+    //  encore la a l'instant ou cette sonde lisait, jusqu'a 5,4 s plus
+    //  tard. Et la manche fautive n'avait AUCUN bridage : `domcontentloaded`
+    //  seul a mis de 0,8 s a 13,1 s selon les manches. Un delai fixe ne
+    //  pouvait pas couvrir cet ecart, aucune valeur ne l'aurait pu.
+    //
+    //  ON N'ALLONGE DONC PAS LE DELAI, ON ECOUTE (doctrine du pilote,
+    //  fahrer.mjs (2)). Et la sonde ne devient pas aveugle pour autant :
+    //  si le formulaire n'arrive JAMAIS, c'est un fait sur le produit,
+    //  et il rougit ici sous son propre nom, avec l'ecran reellement lu.
+    // ============================================================
+    const PLAFOND_RENDU_MS = 30000;
+    const t0 = Date.now();
+    let renduMs = null;
+    try {
+      await page.waitForFunction(() => document.querySelectorAll("form").length === 1
+        && document.querySelectorAll("input[type=email]").length === 1
+        && document.querySelectorAll("input[type=password]").length === 1
+        && !!document.querySelector("form button[type=submit]")
+        && document.querySelectorAll(".jg-tab").length >= 2,
+        { timeout: PLAFOND_RENDU_MS, polling: 100 });
+      renduMs = Date.now() - t0;
+    } catch {
+      const dernier = await page.evaluate(() => (document.body ? document.body.innerText : "")
+        .replace(/\s+/g, " ").slice(0, 120));
+      o.ok(false, `le formulaire de connexion ne s'est JAMAIS rendu en ${PLAFOND_RENDU_MS / 1000} s`
+        + ` — dernier ecran lu : « ${dernier} ». Ce n'est pas une lenteur, c'est un ecran qui ne vient pas.`);
+    }
+    o.mesure("rendu_du_formulaire_ms", renduMs);
 
     const forme = await page.evaluate(() => ({
       formulaires: document.querySelectorAll("form").length,
@@ -63,11 +105,19 @@ export const probe = {
 
     // Le re-rendu : l'autre onglet appelle setMode, React re-rend le
     // formulaire. C'est ici que le défaut redouté se verrait.
+    const ongletAvant = await page.evaluate(() =>
+      (document.querySelector(".jg-tab.on") || {}).textContent || null);
     await page.evaluate(() => {
       const t = [...document.querySelectorAll(".jg-tab")].find((x) => !x.className.includes("on"));
       if (t) t.click();
     });
-    await o.attendre(600);
+    // K-0093 : meme raison qu'en haut, un cran plus bas. On attend que
+    // l'onglet ACTIF ait change — le fait meme qu'on va mesurer — au lieu
+    // de parier 600 ms dessus. Le plafond atteint ne fait rien taire :
+    // l'assertion qui suit lit le DOM et dira ce qu'elle voit.
+    await page.waitForFunction((avant) =>
+      ((document.querySelector(".jg-tab.on") || {}).textContent || null) !== avant,
+      { timeout: 5000, polling: 50 }, ongletAvant).catch(() => { });
     const apres = await page.evaluate(() => ({
       mail: document.querySelector("input[type=email]").value.length,
       pw: document.querySelector("input[type=password]").value.length,
