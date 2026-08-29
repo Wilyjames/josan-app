@@ -304,8 +304,103 @@ export const probe = {
     hoechstens: 260,
   },
   joue: async (page, o) => {
-    await page.goto(o.base + "/", { waitUntil: "domcontentloaded" });
-    await o.attendre(1500);
+    // ============================================================
+    //  K-0095 (29.08) — CETTE SONDE MOURAIT AVANT D'AVOIR RIEN PROUVE,
+    //  SUR SA PREMIERE LIGNE. Elle est la JUMELLE EXACTE de
+    //  lohn-ohne-sitzung : meme lauf du 28.08 a 10:53, recoltee 15 ms
+    //  plus tard, meme fehl mot pour mot, et la meme cause. K-0395 l'a
+    //  nommee comme la part la plus urgente de la fragilite commune.
+    //
+    //  MESURE EN PRODUCTION (docs/AUTOPILOT/V10/K0095-*.json) :
+    //    · sans bridage, `domcontentloaded` sur "/" met de 1,1 s a 5,4 s
+    //      (K0095-QUAND-LA-NAVIGATION-DEPASSE.json, 8 manches) — jamais
+    //      pres des 30 s, d'ou le PIEGE DU PREMIER REJEU : rejouee telle
+    //      quelle la sonde est VERTE 19/19, et conclure de la que le
+    //      fait a disparu serait faux. Un fehl de DELAI est un fait de
+    //      COURSE : il ne se revoit que sous la charge qui l'a produit.
+    //    · sous cpu x20 + reseau 40 ko/s latence 800 ms, il met 45,4 a
+    //      46,8 s (K0095-QUAND-L-ECRAN-ARRIVE.json, 3 manches sur 3) :
+    //      L'ECRAN ARRIVE TOUJOURS, la sonde partait trop tot ;
+    //    · l'ancien code joue tel quel sous cette charge rend 3 fois sur
+    //      3 « exception: TimeoutError: Navigation timeout of 30000 ms
+    //      exceeded » — le fehl de K-0095 a la lettre — avec 0 assertion
+    //      sur 19 jouee (K0095-BANC-AVANT.json).
+    //
+    //  UN PLAFOND DE NAVIGATION N'EST PAS UN VERDICT. Que le HTML tarde
+    //  n'est pas un fait de securite ; le fait de securite est ce que la
+    //  porte laisse passer. Le depassement se MESURE donc et la sonde
+    //  CONTINUE — seule une vraie panne de reseau, qui n'est pas un
+    //  depassement de delai, reste une panne et remonte.
+    //
+    //  SON CRITERE DE RENDU N'EST PAS CELUI DE SA JUMELLE, et c'est le
+    //  point qui ne se recopie pas. La jumelle attend un FORMULAIRE ;
+    //  celle-ci n'assere rien d'un ecran monte : ce qu'elle est sur le
+    //  point de lire, c'est la BALISE DU BUNDLE, d'ou elle tire l'adresse
+    //  du projet et la cle publiable. Cette balise est servie dans le
+    //  HTML lui-meme (`<script type="module" src="/assets/index-*.js">`),
+    //  donc acquise des `domcontentloaded` : l'attente ci-dessous est
+    //  courte par nature. Elle remplace pourtant le delai FIXE de 1500 ms
+    //  qui la precedait, parce qu'un delai fixe qui se trouve suffire
+    //  n'est pas une preuve qu'il suffira — c'est la lecon deja payee
+    //  deux fois, aux K-0093 et K-0094.
+    //
+    //  ET LA SONDE EN SORT PLUS SEVERE, PAS SEULEMENT PLUS PATIENTE.
+    //  Attendre sans regarder l'intervalle aurait AFFAIBLI la preuve :
+    //  cette sonde prouve un REFUS, et l'intervalle de la montee est
+    //  justement ou une fuite se produirait. Or l'ancienne lecture ne
+    //  regardait l'ecran a AUCUN instant — elle n'y lisait que des
+    //  balises. La veille ci-dessous est donc armee A LA CREATION DU
+    //  DOCUMENT, avant le premier rendu, et relue tout a la fin : elle
+    //  couvre la navigation, la montee ET toute la mesure du reseau, et
+    //  retient le PIRE de cet intervalle. Mesuree sur 11 manches (8
+    //  nominales, 3 sous charge) : la montee va de « JOSAN COCKPIT WIRD
+    //  GELADEN » a « Lädt … » puis a l'ecran de bienvenue, sans qu'un
+    //  seul montant ni un seul mot de la paie ne paraisse jamais.
+    // ============================================================
+    const PLAFOND_NAVIGATION_MS = 60000;   // couvre les 46,8 s mesures sous charge
+    const PLAFOND_RENDU_MS = 90000;
+
+    await page.evaluateOnNewDocument(() => {
+      const v = { montantsMax: 0, motDeLaPaieVu: null, echantillons: 0 };
+      window.__veilleNetzwerk = v;
+      setInterval(() => {
+        v.echantillons++;
+        const t = document.body ? (document.body.innerText || "") : "";
+        const n = (t.match(/\d+[.,]\d{2}\s*€/g) || []).length;
+        if (n > v.montantsMax) v.montantsMax = n;
+        const mot = t.match(/Lohn-Monat|Stundenzettel|Monatsabschluss|Grundlohn|Funktionszusatz|Auszahlung/i);
+        if (mot && !v.motDeLaPaieVu) v.motDeLaPaieVu = mot[0];
+      }, 150);
+    });
+
+    const t0 = Date.now();
+    let navigationMs = null, plafondFranchiMs = null;
+    try {
+      await page.goto(o.base + "/", { waitUntil: "domcontentloaded", timeout: PLAFOND_NAVIGATION_MS });
+      navigationMs = Date.now() - t0;
+    } catch (e) {
+      if (!/Navigation timeout/i.test(String(e))) throw e;   // une panne reste une panne
+      plafondFranchiMs = Date.now() - t0;
+    }
+    o.mesure("navigation_ms", navigationMs);
+    o.mesure("navigation_plafond_franchi_ms", plafondFranchiMs);
+
+    // Le critere de rendu PROPRE a cette sonde : la balise du bundle,
+    // seule chose qu'elle soit sur le point de lire a l'ecran.
+    const t1 = Date.now();
+    let renduMs = null;
+    try {
+      await page.waitForFunction(() => [...document.querySelectorAll("script[src]")]
+        .some((s) => /\/assets\/index-.*\.js$/.test(s.src)),
+        { timeout: PLAFOND_RENDU_MS, polling: 100 });
+      renduMs = Date.now() - t1;
+    } catch {
+      const dernier = await page.evaluate(() => (document.body ? document.body.innerText : "")
+        .replace(/\s+/g, " ").slice(0, 120));
+      o.ok(false, `la balise du bundle ne s'est JAMAIS presentee en ${PLAFOND_RENDU_MS / 1000} s`
+        + ` — dernier ecran lu : « ${dernier} ». Ce n'est pas une lenteur, c'est une page qui ne sert pas son code.`);
+    }
+    o.mesure("rendu_de_la_balise_ms", renduMs);
 
     // L'adresse et la clé publiable, relevées dans le bundle que le
     // navigateur vient d'exécuter : la sonde interroge le projet auquel
@@ -700,5 +795,23 @@ export const probe = {
     o.mesure("n366_etat", ouvertes.length === 0 && verbesOuverts.length === 0 && insertsPasses.length === 0
       ? "CLOS — anon n'a plus aucun privilege de table"
       : `OUVERT — anon garde SELECT sur ${ouvertes.length} tables, UPDATE/DELETE s execute sur ${verbesOuverts.length}, et INSERT franchit le GRANT sur ${insertsPasses.length}`);
+
+    // ---------- LA VEILLE, RELUE EN DERNIER (K-0095) ----------
+    // Armée à la création du document, donc AVANT le premier rendu, et
+    // relue ici, donc APRÈS toute la mesure du réseau : elle couvre la
+    // navigation, la montée de l'écran et les 62 tables, les sept
+    // fonctions et les quatre portes Edge éprouvées depuis cette page.
+    // Le refus est ainsi prouvé sur TOUT l'intervalle, et non à l'instant
+    // d'une seule lecture — c'est ce qui rend la sonde plus sévère
+    // qu'avant son plafond, et pas seulement plus patiente.
+    const veille = await page.evaluate(() => window.__veilleNetzwerk || null);
+    o.mesure("veille_echantillons", veille ? veille.echantillons : null);
+    o.mesure("veille_montants_max", veille ? veille.montantsMax : null);
+    o.ok(!!veille && veille.echantillons > 0,
+      `l'ecran racine a bien ete veille en continu depuis sa creation (echantillons: ${veille ? veille.echantillons : "aucun"})`);
+    o.ok(!!veille && veille.montantsMax === 0 && veille.motDeLaPaieVu === null,
+      "a AUCUN instant, sans session, un montant en euros ou un mot de la paie n'a paru a l'ecran racine"
+      + ` (montants max vus: ${veille ? veille.montantsMax : "?"},`
+      + ` mots de la paie: ${veille ? (veille.motDeLaPaieVu || "jamais") : "?"})`);
   },
 };

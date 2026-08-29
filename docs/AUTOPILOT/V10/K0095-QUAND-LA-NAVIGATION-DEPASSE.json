@@ -1,0 +1,199 @@
+{
+  "base": "https://josan-cockpit.de",
+  "cpu": 1,
+  "reseau": "nominal",
+  "manches": [
+    {
+      "manche": 1,
+      "domcontentloaded_ms": 3526,
+      "navigation_echec": null,
+      "bundle_apres_dcl_ms": 1421,
+      "bundle": "index-3zs23bUO.js",
+      "ecran_final": {
+        "chemin": "/",
+        "pws": 1,
+        "mails": 1,
+        "texte": "Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · Sicherheit · Team — alles im Blick. Mitarbeiter Disposition 👁 Anmelden Passwort vergessen? Anmeldung mit E-Mai"
+      },
+      "veille": {
+        "echantillons": 47,
+        "montantsMax": 0,
+        "motsDeLaPaieVus": null,
+        "bundleVuMs": 964,
+        "textesVus": [
+          "JOSAN COCKPIT WIRD GELADEN",
+          "Lädt …",
+          "Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · S"
+        ]
+      }
+    },
+    {
+      "manche": 2,
+      "domcontentloaded_ms": 1187,
+      "navigation_echec": null,
+      "bundle_apres_dcl_ms": 473,
+      "bundle": "index-3zs23bUO.js",
+      "ecran_final": {
+        "chemin": "/",
+        "pws": 1,
+        "mails": 1,
+        "texte": "Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · Sicherheit · Team — alles im Blick. Mitarbeiter Disposition 👁 Anmelden Passwort vergessen? Anmeldung mit E-Mai"
+      },
+      "veille": {
+        "echantillons": 48,
+        "montantsMax": 0,
+        "motsDeLaPaieVus": null,
+        "bundleVuMs": 152,
+        "textesVus": [
+          "JOSAN COCKPIT WIRD GELADEN",
+          "Lädt …",
+          "Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · S"
+        ]
+      }
+    },
+    {
+      "manche": 3,
+      "domcontentloaded_ms": 2048,
+      "navigation_echec": null,
+      "bundle_apres_dcl_ms": 2579,
+      "bundle": "index-3zs23bUO.js",
+      "ecran_final": {
+        "chemin": "/",
+        "pws": 1,
+        "mails": 1,
+        "texte": "Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · Sicherheit · Team — alles im Blick. Mitarbeiter Disposition 👁 Anmelden Passwort vergessen? Anmeldung mit E-Mai"
+      },
+      "veille": {
+        "echantillons": 51,
+        "montantsMax": 0,
+        "motsDeLaPaieVus": null,
+        "bundleVuMs": 152,
+        "textesVus": [
+          "JOSAN COCKPIT WIRD GELADEN",
+          "Lädt …",
+          "Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · S"
+        ]
+      }
+    },
+    {
+      "manche": 4,
+      "domcontentloaded_ms": 5400,
+      "navigation_echec": null,
+      "bundle_apres_dcl_ms": 1636,
+      "bundle": "index-3zs23bUO.js",
+      "ecran_final": {
+        "chemin": "/",
+        "pws": 1,
+        "mails": 1,
+        "texte": "Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · Sicherheit · Team — alles im Blick. Mitarbeiter Disposition 👁 Anmelden Passwort vergessen? Anmeldung mit E-Mai"
+      },
+      "veille": {
+        "echantillons": 69,
+        "montantsMax": 0,
+        "motsDeLaPaieVus": null,
+        "bundleVuMs": 230,
+        "textesVus": [
+          "JOSAN COCKPIT WIRD GELADEN",
+          "Lädt …",
+          "Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · S"
+        ]
+      }
+    },
+    {
+      "manche": 5,
+      "domcontentloaded_ms": 1332,
+      "navigation_echec": null,
+      "bundle_apres_dcl_ms": 352,
+      "bundle": "index-3zs23bUO.js",
+      "ecran_final": {
+        "chemin": "/",
+        "pws": 1,
+        "mails": 1,
+        "texte": "Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · Sicherheit · Team — alles im Blick. Mitarbeiter Disposition 👁 Anmelden Passwort vergessen? Anmeldung mit E-Mai"
+      },
+      "veille": {
+        "echantillons": 49,
+        "montantsMax": 0,
+        "motsDeLaPaieVus": null,
+        "bundleVuMs": 161,
+        "textesVus": [
+          "JOSAN COCKPIT WIRD GELADEN",
+          "Lädt …",
+          "Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · S"
+        ]
+      }
+    },
+    {
+      "manche": 6,
+      "domcontentloaded_ms": 1193,
+      "navigation_echec": null,
+      "bundle_apres_dcl_ms": 310,
+      "bundle": "index-3zs23bUO.js",
+      "ecran_final": {
+        "chemin": "/",
+        "pws": 1,
+        "mails": 1,
+        "texte": "Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · Sicherheit · Team — alles im Blick. Mitarbeiter Disposition 👁 Anmelden Passwort vergessen? Anmeldung mit E-Mai"
+      },
+      "veille": {
+        "echantillons": 48,
+        "montantsMax": 0,
+        "motsDeLaPaieVus": null,
+        "bundleVuMs": 194,
+        "textesVus": [
+          "JOSAN COCKPIT WIRD GELADEN",
+          "Lädt …",
+          "Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · S"
+        ]
+      }
+    },
+    {
+      "manche": 7,
+      "domcontentloaded_ms": 2050,
+      "navigation_echec": null,
+      "bundle_apres_dcl_ms": 343,
+      "bundle": "index-3zs23bUO.js",
+      "ecran_final": {
+        "chemin": "/",
+        "pws": 1,
+        "mails": 1,
+        "texte": "Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · Sicherheit · Team — alles im Blick. Mitarbeiter Disposition 👁 Anmelden Passwort vergessen? Anmeldung mit E-Mai"
+      },
+      "veille": {
+        "echantillons": 50,
+        "montantsMax": 0,
+        "motsDeLaPaieVus": null,
+        "bundleVuMs": 178,
+        "textesVus": [
+          "JOSAN COCKPIT WIRD GELADEN",
+          "Lädt …",
+          "Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · S"
+        ]
+      }
+    },
+    {
+      "manche": 8,
+      "domcontentloaded_ms": 1138,
+      "navigation_echec": null,
+      "bundle_apres_dcl_ms": 406,
+      "bundle": "index-3zs23bUO.js",
+      "ecran_final": {
+        "chemin": "/",
+        "pws": 1,
+        "mails": 1,
+        "texte": "Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · Sicherheit · Team — alles im Blick. Mitarbeiter Disposition 👁 Anmelden Passwort vergessen? Anmeldung mit E-Mai"
+      },
+      "veille": {
+        "echantillons": 48,
+        "montantsMax": 0,
+        "motsDeLaPaieVus": null,
+        "bundleVuMs": 186,
+        "textesVus": [
+          "JOSAN COCKPIT WIRD GELADEN",
+          "Lädt …",
+          "Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · S"
+        ]
+      }
+    }
+  ]
+}
