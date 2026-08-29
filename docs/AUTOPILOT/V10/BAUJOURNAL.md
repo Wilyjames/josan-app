@@ -5566,3 +5566,50 @@ venus d'ailleurs. Banc `src/__tests__/v10.oeil-sol-etranger.test.js`,
 pour de vrai contre la production (refus a l'exit 2 sans rien ecrire ;
 lauf normal qui laisse le rapport de l'organe et le manifeste
 inchanges, md5 a l'appui).
+
+## 29.08.2026 (R01, MESURE) : REDISPATCHER N'EST PAS REJOUER — LE BALAYAGE COMPLET TROUVE CE QUE LE CONTROLE DES TROIS RESTES NE VOIT JAMAIS
+
+R01 en etait a plus de vingt redispatches identiques d'affilee, chacun
+concluant la meme chose : n404 attend un juge, Q24 attend Wilfrid, R5
+est hors mandat, donc BLOCKED, et rien de plus a faire. Chaque tick
+re-verifiait ces trois faits A LA SOURCE (registre, FRAGEN, cles de
+revier_stand) — consciencieusement, mais toujours la MEME chose.
+
+Ce tick a pose la question differemment : les trois restes sont-ils
+vraiment TOUT ce qui reste jouable ? Le dossier porte trente sondes
+SCHIRM committees et rejouables, et aucun des vingt redispatches
+precedents n'en avait relance une seule — chacun s'etait content de
+relire des textes deja ecrits. Rejouer le balayage complet en
+PRODUKTION (`schirm.mjs --produktion --profil <couloir> --filtre lohn`)
+a immediatement rendu ROUGE `lohn-a1-freigabe-gesperrt`, 21/26 —
+une mesure qui n'avait RIEN a voir avec les trois restes connus.
+
+LA CAUSE, LUE JAMAIS SUPPOSEE : parmi les six semis P-R01-* poses le
+27.08 (Wortlaut 174/175, cense RESTER valides toute la campagne), un
+seul — P-R01-WERKSTUDENT — avait perdu son document Pflicht
+Bahnarzt-Untersuchung. Les cinq autres comptes portaient encore leurs
+cinq documents, valides et geprueft. L'app n'avait rien fait de faux :
+elle avait exactement applique le verrou que Wortlaut 174/175 decrit.
+Le trou vivait dans le SEMIS, pas dans le code — et rien dans le
+registre ne le nommait, parce que rien n'etait alle le relire depuis
+sa pose.
+
+REPARE au meme titre qu'un semis se repare (Wortlaut 186 : « reparable
+par toi — session, semis, sol sale ? Repare et continue »), par le VRAI
+formulaire de la Verwaltung, meme gabarit que les cinq autres comptes.
+La sonde rejouee ensuite est VERT, 26/26.
+
+LA LECON, POUR LA SERIE. Un dossier BLOCKED sur trois faits precis
+n'est pas un dossier EPUISE : « rien de neuf a mesurer » et « rien de
+neuf VERIFIE » ne sont pas la meme phrase. Vingt ticks ont verifie que
+les trois memes portes restaient fermees ; aucun n'a verifie que les
+portes deja ouvertes le restaient. Un semis de campagne (Wortlaut
+174/175, cense RESTER) vit sur un arbre PARTAGE (Wortlaut 187) — il
+peut se degrader sans qu'aucun tick ne l'ecrive expres, exactement
+comme le n°387 l'a deja etabli pour une cellule de planning. La seule
+facon de le savoir est de REJOUER la preuve d'ecran, pas de relire le
+registre qui la resume. Corollaire pour un dossier au long cours et
+redispatche : avant de conclure BLOCKED a l'identique, rejouer au
+moins une fois la batterie REJOUABLE existante plutot que de ne
+re-verifier que les faits deja nommes comme bloquants — c'est souvent
+le seul geste qui reste reellement neuf.
