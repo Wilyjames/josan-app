@@ -4909,3 +4909,34 @@ signalee ici pour que Wilfrid la voie, pas tranchee.
 
 R01 reste BLOCKED, meme motif que d67d89b4 : les trois restes sont tous
 une AUTRE MAIN, aucun n'est mur.
+
+## 29.08.2026 (R01, tick sonnet, MESURE) : TROISIEME REDISPATCH IDENTIQUE -- LE MEME BLOCAGE, LE SIGNAL DEVIENT LE FAIT
+
+Dossier instruit recu compile a 00:34, texte identique (memes trois
+restes) a celui deja mesure et clos BLOCKED par DEUX ticks precedents
+consecutifs, le meme jour (d67d89b4 a 02:30, puis 69a62a6d a ~02:35).
+Arbre verifie avant tout geste : rien d'attribuable a R01 ; un correctif
+complet et teste (n409, planungsAssistent) laisse par un worker mort sur
+R08 a ete ADOPTE et committe a part (commit 0a09b4ba) selon le contrat,
+avant toute mesure R01.
+
+RE-VERIFICATION, ZERO CHANGEMENT DEPUIS LE DERNIER TICK : n404 (K-0169)
+toujours OUVERT au registre, aucune entree de cloture. A8 (bascule de
+langue, app:ui) toujours un blob SERVEUR global a toute session
+connectee. La cloture retroactive reelle toujours propriete de R5.
+Aucun des trois n'a mûri en quinze minutes.
+
+CE QUI CHANGE ICI : le tick precedent avait deja signale, sans trancher,
+que la cause du redispatch immediat n'etait pas etablie. C'est
+maintenant le TROISIEME redispatch consecutif du meme dossier inchange
+en une seule nuit -- le signal lui-meme devient un fait a rapporter
+plutot qu'a re-verifier en boucle : soit le superviseur redistribue R01
+avant d'avoir lu la cloture BLOCKED precedente, soit rien ne distingue
+encore, cote file, un dossier « mis de cote » d'un dossier « a reprendre ».
+Aucune correction n'est du ressort de ce tick (le mecanisme de dispatch
+n'est pas dans le mandat d'un Revier) -- deposee ici pour Wilfrid.
+
+R01 reste BLOCKED, meme motif que d67d89b4 et 69a62a6d : les trois
+restes sont tous une AUTRE MAIN, aucun n'est mur. Ce tick n'ajoute rien
+au fond ; il ajoute le signal que la repetition elle-meme merite un
+regard.
