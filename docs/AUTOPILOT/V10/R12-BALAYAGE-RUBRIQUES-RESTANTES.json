@@ -1,0 +1,33 @@
+{
+  "am": "2026-08-29T00:29:52.712Z",
+  "a_du_se_connecter": false,
+  "a14_ms_ouverture_fuhrpark": 5676,
+  "a9_titre_apres_clic": "Fahrzeugliste\n99+\n🔎\n☀️\nDeutsch\nFrançais\nEnglish\nTürkçe\nPolski\nRomână\n🔑",
+  "longueur_texte_flotte": 13303,
+  "a9_sections_flotte": {
+    "flotte_liste": true,
+    "tuev": true,
+    "wartung": true
+  },
+  "a14_fahrzeuge_rendus": 47,
+  "a14_ms_ouverture_auto_ma": 5809,
+  "a9_sections_auto_ma": {
+    "fuehrerschein_datenbank": true,
+    "fahrbereit": true
+  },
+  "a14_fuehrerscheine_rendus": {
+    "fahrbereit": 2,
+    "total": 75
+  },
+  "a14_ms_ouverture_protokolle": 5727,
+  "a9_sections_protokolle": {
+    "titre_present": true
+  },
+  "a14_protokolle_rendus": 8,
+  "a8_selecteur_langue_trouve": true,
+  "a8_texte_change_en_francais": true,
+  "a8_fuehrerschein_traduit_fr": true,
+  "a14_ms_total_balayage": 35409,
+  "erreurs_console": [],
+  "verdikt": "LECTURE FAITE — voir constat"
+}
