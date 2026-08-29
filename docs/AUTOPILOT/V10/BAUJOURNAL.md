@@ -5781,3 +5781,44 @@ LA FAUTE, EN VOULANT ALLER PLUS LOIN. Pour tester aussi le chemin OK (la suppres
 CE QUI RESTE INCERTAIN, ET QUI MERITE UNE MESURE PROPRE : le mecanisme exact de la casse n'est pas elucide. Un Kasten a deux jours actifs a fini par afficher DEUX cartes independantes, chacune marquee « derniere Schicht du Kasten » -- ce que le code (istLetzteSchicht, lib/woche.js l.311) ne devrait pas produire si les deux jours appartiennent vraiment au meme bloc. Piste non tranchee : artefact de la methode d'essai (plusieurs rechargements de page via l'ecluse, un par acte) contre ecriture concurrente d'une autre main vivante sur la meme semaine partagee (huit chrome.exe et dix-sept claude.exe vivants au moment de la mesure). Aucune preuve suffisante pour un n<NNN> ; deposee comme piste ouverte a K-0448.
 
 LA REGLE, POUR TOUT TICK QUI VEUT JOUER UN GESTE DESTRUCTEUR SUR UN NOM DE TEST : grep le nom AVANT d'agir, dans scripts/v10/ ET docs/AUTOPILOT/V10/, pour savoir s'il est cite par une sonde committee -- donc partage -- avant de le modifier au-dela de ce que son propre dossier demande. Un Kasten jetable se cree en trente secondes ; un fixture partage detruit coute une reparation, une entree de registre, et le doute sur ce qu'une autre main en attendait. La reparation a ete faite ce tick (nom, jour, heure et adresse restaures a l'identique, verifies a l'ecran), mais le geste qui l'a rendue necessaire etait evitable.
+
+## 29.08 · `git commit --amend` MANGE L'INDEX D'UNE AUTRE MAIN (K-0454, R01)
+
+Le tick de jugement qui a clos K-0099 n'a rien touche au code, et sa
+seule ecriture etait une ligne au registre. Il a pourtant frole la
+casse au dernier geste, et la lecon vaut pour tout le monde parce que
+tout le monde commite sur le meme arbre.
+
+L'ARBRE ETAIT SALE, ET LA MAIN N'ETAIT PAS MORTE. Le geste 1 du
+contrat dit d'adopter l'arbre sale d'un worker mort. Au demarrage de ce
+tick, l'arbre portait des fichiers R08 STAGES depuis moins d'une
+minute, avec dix-huit processus `claude` vivants. Le test qui tranche
+n'est pas « l'arbre est-il sale » mais « la main est-elle morte » :
+comparer l'horodatage des fichiers stages a l'heure courante suffit, et
+il coute une commande. R08 a d'ailleurs commite son propre travail
+(4b90f65f) pendant que ce tick mesurait. Une adoption aurait vole son
+geste en cours.
+
+LA VRAIE DENT, ET ELLE N'ETAIT ECRITE NULLE PART. `git commit -- <chemin>`
+ne prend que ce chemin, on le sait. Mais `git commit --amend` PREND
+L'INDEX ENTIER, et l'index n'appartient pas au tick : il appartient a
+la machine. Corriger le message d'un commit qu'on vient d'ecrire, geste
+anodin et frequent, aurait donc aspire dans le commit de R01 les seize
+jpegs et les quatre documents que R08 tenait stages. Le nom de R08
+aurait disparu de son propre travail, et personne ne l'aurait vu passer :
+un `--amend` ne dit pas ce qu'il ajoute.
+
+LA FORME SURE, DANS LES DEUX CAS, C'EST `--only`. `git commit --only <chemin>`
+pour ecrire, `git commit --amend --only -F <fichier>` pour corriger un
+message sans rien ramasser. Verifier apres coup avec
+`git show --numstat HEAD` : le nombre de fichiers doit etre celui qu'on
+a nomme, jamais un de plus. Ici : un fichier, une insertion.
+
+INCIDENT MINEUR DU MEME TICK, note pour ce qu'il coute a repeter. Le
+message de commit a d'abord ete passe en syntaxe PowerShell
+(`-m @'...'@`) a l'outil Bash, qui l'a pris au mot : le `@` est devenu
+la premiere ligne, donc le SUJET du commit, et la seconde a casse le
+trailer `Co-Authored-By`. Les deux shells sont disponibles et ne
+partagent pas leurs citations ; un message multiligne se passe en
+heredoc dans Bash, ou par `-F <fichier>`, jamais par la syntaxe de
+l'autre.
