@@ -1,16 +1,16 @@
 {
- "am": "2026-08-28T23:46:39.010Z",
+ "am": "2026-08-29T12:59:37.213Z",
  "fehler": null,
- "fahrzeugId": "328efc4b-0420-4184-8acd-05777d2c12b5",
+ "fahrzeugId": "c1e9ea1e-0711-417c-88fd-7a45eea6b769",
  "debugDoublonsKennzeichen": [
-  "328efc4b-0420-4184-8acd-05777d2c12b5"
+  "c1e9ea1e-0711-417c-88fd-7a45eea6b769"
  ],
  "debugProtokolleOrphelinsPreexistants": [],
  "artAOuverture": "➡ Übernahme",
  "artApresToggle": "➡ Übernahme",
  "signatureTexte": "✓ unterschrieben",
  "toastUebernahme": "✓ Fahrzeug übernommen — Protokoll unterschrieben",
- "protokollId": "f16bb5e1-ee43-4e72-9b00-66de67d0dea6",
+ "protokollId": "f4268a3b-3cbf-4ee3-8975-c863640ed444",
  "ecrituresCapturees": 3,
  "vehiculeSupprime": true,
  "protokollOrphelinPersiste": false,
