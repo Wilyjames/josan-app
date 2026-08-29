@@ -5201,3 +5201,29 @@ lue en arrivant » aurait alors grave le semis au lieu de l'effacer. Une
 sonde qui ecrit dans la production doit connaitre l'etat d'ORIGINE, pas
 seulement celui qu'elle a trouve.
 
+
+## 29.08.2026 : LA COLLISION DE NUMERO, SOUS FORTE CONCURRENCE DE TICK
+
+Deux ticks MESURE, l'un sur R12, l'autre sur R11, ont chacun nomme leur
+defaut neuf `n419` a quelques secondes d'ecart, chacun ayant relu le
+registre pour verifier "le dernier numero pris" AVANT de voir l'ecriture
+de l'autre. Le greffier (`register.mjs#naechsteId`) protege deja les
+identifiants `K-xxxx` en relisant le fichier a CHAQUE appel -- exactement
+la lecon des collisions d'id, apprise deux fois et corrigee une bonne
+fois. Mais le champ `defekt` (le numero `nXXX` qu'un tick choisit pour
+NOMMER son constat) est un texte libre, sans le meme filet : deux ticks
+qui grep le registre au meme instant peuvent tomber sur le meme nombre.
+
+CE QUI A ETE FAIT : le tick arrive second (par la date du commit qui a
+fixe le numero dans RETEST-QUEUE.md/le message de commit) a renomme son
+propre defaut (K-0256 -> `n420`, K-0262 fait foi) plutot que de laisser
+deux `n419` distincts vivre dans le meme registre. Le registre restant
+append-only, l'entree d'origine (K-0256) n'a pas ete reecrite -- une
+entree de correspondance a ete ajoutee a cote.
+
+LA REGLE QUI EN SORT, POUR LA SUITE : sous forte concurrence (plusieurs
+Reviere actifs sur le meme arbre), re-grep le plus haut `nXXX` connu
+juste AVANT d'ecrire le konstat final -- pas seulement au debut du tick,
+ou l'ecart entre la lecture et l'ecriture est celui qui casse. A defaut,
+la correction apres-coup (comme ici) reste possible et honnete, au prix
+d'une ligne de plus.
