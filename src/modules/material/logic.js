@@ -733,6 +733,55 @@ export function artikelStand(artikel, bewegungen = []) {
 }
 
 // ============================================================
+//  n°391 (29.08) — LA PORTÉE D'UNE SUPPRESSION D'ARTICLE D'INVENTAIRE.
+//
+//  La corbeille de « INVENTAR – LAGERBESTAND » ouvrait une boîte qui ne
+//  disait QUE « Artikel wirklich aus dem Inventar entfernen? » : vingt-cinq
+//  lignes, vingt-cinq corbeilles identiques, et rien pour dire LAQUELLE.
+//
+//  Or le geste n'emporte pas que l'article : `inventarLoeschen` efface AUSSI
+//  toutes ses `bewegungen` et toutes ses `rueckgaben` — et, pour un article
+//  de Stammdaten, pose une pierre tombale qui l'empêche d'être re-semé. Rien
+//  de tout cela n'était annoncé, et une partie du stock peut être DEHORS,
+//  entre les mains d'une équipe, au moment du clic.
+//
+//  La règle du n°261 vaut ici mot pour mot : ce qui décide se calcule AVANT
+//  la confirmation, et se montre à qui décide. Fonction PURE — la boîte n'a
+//  plus qu'à la lire.
+// ============================================================
+export function artikelLoeschreichweite(artikel, { bewegungen = [], rueckgaben = [] } = {}) {
+  const a = artikel || {};
+  const id = a.id;
+  const stand = artikelStand(a, bewegungen);
+  const meine = (bewegungen || []).filter((b) => b && id != null && b.artikelId === id);
+  const meineR = (rueckgaben || []).filter((r) => r && id != null && r.artikelId === id);
+  return {
+    id: id == null ? null : id,
+    name: clean(a.name),
+    einheit: clean(a.einheit),
+    kategorie: clean(a.kategorie),
+    standort: clean(a.standort),
+    bestand: stand.bestand,
+    draussen: stand.draussen,
+    defekt: stand.defekt,
+    // Ce qui est dehors, chantier par chantier — le plus gros d'abord : c'est
+    // le vrai coût du geste, jamais un total anonyme.
+    baustellen: Object.entries(stand.jeBaustelle || {})
+      .map(([baustelle, menge]) => ({ baustelle, menge }))
+      .sort((x, y) => y.menge - x.menge
+        || String(x.baustelle).localeCompare(String(y.baustelle), "de")),
+    bewegungen: meine.length,
+    rueckgaben: meineR.length,
+    // Les retours que la porte de contrôle n'a pas encore tranchés partent
+    // avec le reste : personne ne pourra plus les décider.
+    offeneRueckgaben: meineR.filter((r) => r.status === "pruefung").length,
+    // Miroir EXACT de la pierre tombale du magasin (`inventarLoeschen`) :
+    // un article de Stammdaten ne sera plus jamais re-semé.
+    stammdatum: !!(a.stammdatum || String(id == null ? "" : id).startsWith("std-")),
+  };
+}
+
+// ============================================================
 //  UNE UNITÉ QR — le sort d'UN objet physique numéroté.
 //
 //  DÉCISION DU 08.08 : un QR scanné deux fois est REFUSÉ. La règle existait

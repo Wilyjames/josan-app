@@ -1,6 +1,14 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // n°391 (29.08) — la boîte de suppression d'un article d'inventaire nomme sa cible.
+    "noch draußen": "encore dehors",
+    "Bewegung(en)": "mouvement(s)",
+    "Rückgabe(n)": "retour(s)",
+    "verschwinden mit dem Artikel": "disparaissent avec l'article",
+    "danach nicht mehr entscheidbar": "plus décidable ensuite",
+    "Stammdaten-Artikel — er wird auch beim nächsten Start nicht wieder angelegt.": "Article de données de base — il ne sera pas recréé au prochain démarrage.",
+    "Nur über ein Backup wiederherstellbar.": "Récupérable uniquement via une sauvegarde.",
     // n°356 (27.08) — gardes-fous, statuts et motifs (tranches 3+4 de l.245).
     "abgelehnt — Ersatz nötig": "refusé — remplaçant nécessaire",
     "noch nicht bestätigt": "pas encore confirmé",
@@ -4567,6 +4575,14 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    // n°391 (29.08) — la boîte de suppression d'un article d'inventaire nomme sa cible.
+    "noch draußen": "still out",
+    "Bewegung(en)": "movement(s)",
+    "Rückgabe(n)": "return(s)",
+    "verschwinden mit dem Artikel": "disappear with the item",
+    "danach nicht mehr entscheidbar": "no longer decidable afterwards",
+    "Stammdaten-Artikel — er wird auch beim nächsten Start nicht wieder angelegt.": "Master-data item — it will not be recreated on the next start either.",
+    "Nur über ein Backup wiederherstellbar.": "Recoverable only from a backup.",
     // n°356 (27.08) — gardes-fous, statuts et motifs (tranches 3+4 de l.245).
     "abgelehnt — Ersatz nötig": "declined — replacement needed",
     "noch nicht bestätigt": "not yet confirmed",
@@ -9133,6 +9149,14 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    // n°391 (29.08) — la boîte de suppression d'un article d'inventaire nomme sa cible.
+    "noch draußen": "hâlâ dışarıda",
+    "Bewegung(en)": "hareket",
+    "Rückgabe(n)": "iade",
+    "verschwinden mit dem Artikel": "ürünle birlikte kaybolur",
+    "danach nicht mehr entscheidbar": "sonrasında karara bağlanamaz",
+    "Stammdaten-Artikel — er wird auch beim nächsten Start nicht wieder angelegt.": "Ana veri kalemi — sonraki başlatmada da yeniden oluşturulmaz.",
+    "Nur über ein Backup wiederherstellbar.": "Yalnızca yedekten geri alınabilir.",
     // n°356 (27.08) — gardes-fous, statuts et motifs (tranches 3+4 de l.245).
     "abgelehnt — Ersatz nötig": "reddedildi — yedek gerekli",
     "noch nicht bestätigt": "henüz onaylanmadı",
@@ -13699,6 +13723,14 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    // n°391 (29.08) — la boîte de suppression d'un article d'inventaire nomme sa cible.
+    "noch draußen": "wciąż na zewnątrz",
+    "Bewegung(en)": "ruch(y)",
+    "Rückgabe(n)": "zwrot(y)",
+    "verschwinden mit dem Artikel": "znikają razem z artykułem",
+    "danach nicht mehr entscheidbar": "potem nie do rozstrzygnięcia",
+    "Stammdaten-Artikel — er wird auch beim nächsten Start nicht wieder angelegt.": "Artykuł danych podstawowych — nie zostanie utworzony ponownie przy następnym starcie.",
+    "Nur über ein Backup wiederherstellbar.": "Do odzyskania wyłącznie z kopii zapasowej.",
     // n°356 (27.08) — gardes-fous, statuts et motifs (tranches 3+4 de l.245).
     "abgelehnt — Ersatz nötig": "odrzucono — potrzebne zastępstwo",
     "noch nicht bestätigt": "jeszcze niepotwierdzone",
@@ -18265,6 +18297,14 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    // n°391 (29.08) — la boîte de suppression d'un article d'inventaire nomme sa cible.
+    "noch draußen": "încă afară",
+    "Bewegung(en)": "mișcare/mișcări",
+    "Rückgabe(n)": "retur(uri)",
+    "verschwinden mit dem Artikel": "dispar odată cu articolul",
+    "danach nicht mehr entscheidbar": "ulterior nu mai poate fi decis",
+    "Stammdaten-Artikel — er wird auch beim nächsten Start nicht wieder angelegt.": "Articol din datele de bază — nu va fi recreat nici la următoarea pornire.",
+    "Nur über ein Backup wiederherstellbar.": "Recuperabil doar dintr-o copie de siguranță.",
     // n°356 (27.08) — gardes-fous, statuts et motifs (tranches 3+4 de l.245).
     "abgelehnt — Ersatz nötig": "respins — este nevoie de înlocuitor",
     "noch nicht bestätigt": "încă neconfirmat",

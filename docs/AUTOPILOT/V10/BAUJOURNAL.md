@@ -4800,3 +4800,38 @@ REFUSE un comportement est une PREUVE de l'intention, pas une preuve du
 resultat — la seule preuve du resultat est l'ecran, mesure apres coup,
 jamais le code relu seul. Constate n410 (K-0199) ; le chemin exact qui
 contredit n°339 reste a trouver par un tick de JUGEMENT.
+
+## 29.08 (R11, n391) : UNE BOITE MUETTE NE CACHE PAS UN MOT, ELLE CACHE UN NOMBRE
+
+La corbeille d'un article d'inventaire ouvrait une boite qui ne portait que
+son titre : « Artikel wirklich aus dem Inventar entfernen? ». Vingt-cinq
+lignes, vingt-cinq corbeilles identiques, et rien pour dire laquelle. Le
+constat, lu comme un defaut d'ergonomie, se laissait facilement remettre a
+plus tard : il manque un nom, on l'ajoutera.
+
+C'est en calculant la portee pour la lui donner que le vrai chiffre est
+apparu, puis a l'ecran de production : cliquer OK sur cette ligne aurait
+efface l'article ET SOIXANTE-SEIZE ECRITURES de suivi, plus une piece encore
+dehors sur un chantier. La boite ne taisait pas le nom d'un objet, elle
+taisait l'ampleur d'un geste. Un constat range en « confort » etait un
+constat de perte de donnees qui s'ignorait.
+
+DEUXIEME LECON, plus genante : la boite de la maison portait `text` et
+`details` DEPUIS LE PREMIER JOUR, et son en-tete promettait noir sur blanc de
+« nommer l'objet » et de « lister ce qui disparait ». Trois portes voisines du
+meme ecran les remplissaient deja. Ce n'est donc ni une regle manquante ni une
+regle fausse : c'est une regle ECRITE, DISPONIBLE, et jamais appelee sur cette
+porte-la. La meme forme que le declencheur manquant, un cran plus bas : le
+composant savait, l'appelant n'a jamais demande.
+
+CE QUI EN EST TIRE POUR LA SUITE. Quand une porte destructrice ne dit rien,
+la question n'est pas « quel libelle ecrire » mais « QU'EST-CE QUE CE GESTE
+EMPORTE, exactement » ; on lit le repository avant de rediger la phrase. Ici
+la lecture a rendu quatre choses que personne n'annoncait : les bewegungen,
+les rueckgaben, celles encore en Pruefung, et la pierre tombale qui empeche un
+article de Stammdaten de revenir. La phrase s'ecrit apres, toute seule.
+
+REFUS MOTIVE, garde inchangee : la boite ne reclame pas le mot LOESCHEN comme
+celle d'une Baustelle. Ce qui a ete mesure est une boite muette, pas une garde
+trop faible ; durcir un geste d'entrepot courant sans mesure qui le demande
+serait decider une regle de fond au passage.

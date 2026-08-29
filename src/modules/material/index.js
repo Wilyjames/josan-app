@@ -14,7 +14,7 @@ export {
   mengeZahl, normName, matKategorieIcon, materialVerlauf, materialDokumentVerlauf, verlaufFiltern, materialBestand,
   planDraussenVorwochen, nachbestellRadar, stornoMaterial, keinMaterialAusgang, materialKachel,
   bestandJeBaustelle, mengeDraussen, lagerInventar, inventarRadar,
-  inventarKennzahlen, inventarArtikelFehler,
+  inventarKennzahlen, inventarArtikelFehler, artikelLoeschreichweite,
   periodenKey, periodenLabel,
   // Suivi QR (Lager ↔ Baustelle)
   MAT_BEWEGUNG_TYP, matArtikelCode, matEinheitCode, scanArtikelId, scanTreffer, artikelStand,

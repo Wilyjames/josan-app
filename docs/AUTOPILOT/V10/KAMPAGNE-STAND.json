@@ -55,10 +55,9 @@
   },
   "porte_stand": "VERTE le 28.08 apres le tick de jugement du n369 : huit marches, P7 SCHIRM PRODUCTION vert en 536 s avec 28 sondes jouees et AUCUNE sautee (archives PORTE-N387-VERTE.json et SCHIRM-N387-P7-VERT.json). Le lauf PRECEDENT du meme matin etait ROUGE au P7 sur deux sondes, sans qu une ligne d app ait change (bundle index-BY3LVR9k.js identique avant et apres) : c etait le n387.",
   "dernier_tick": {
-    "quand": "2026-08-29 nuit (tick de MESURE, sonnet, R08)",
-    "dossier": "R08 -- Wochenplan et porte d ecriture (docs/AUTOPILOT/V10/INSTRUIT/R08.md)",
-    "verdict": "Quatorzieme main : TEST 22 (volet mois-a-cheval) rejoue avec un probe repare (connexion directe role master au lieu de la session partagee morte). DEFAUT NEUF MAJEUR n412 (K-0201) : l ancre du futur de Wochen-Uebersicht a derape jusqu en 2078 par accumulation de bonds non documentes (75, puis ~417, puis ~2087 semaines) sur plan:index -- cause structurelle prouvee au code (App.jsx l.4944-4954 : le futur se calcule depuis la derniere semaine EXISTANTE, jamais depuis aujourd hui, aucun garde-fou de fenetre raisonnable dans addWeek). Impact reel et actuel : la planification a court terme est cassee pour tout utilisateur de Wochen-Uebersicht aujourd hui. Deux semaines vides creees par la mesure (memes garanties que K-0102), laissees en l etat. Correction laissee a un tick de JUGEMENT.",
-    "defaut_neuf": "n412 (K-0201) -- l ancre du futur de Wochen-Uebersicht (plan:index) derape jusqu en 2078, planification courante cassee pour tout le monde, aucun garde-fou de fenetre raisonnable dans addWeek/grid.zukunft (App.jsx)."
+    "quand": "2026-08-29 nuit (tick de JUGEMENT, opus, R11)",
+    "dossier": "K-0075 / n391 -- la boite de suppression d un article d inventaire ne nomme pas sa cible (docs/AUTOPILOT/V10/INSTRUIT/R11.md)",
+    "verdict": "CLOS PAR CORRECTION (K-0205), prouve a l ecran en production. Regle pure neuve material/logic.js#artikelLoeschreichweite : la portee se calcule AVANT la question (n261). Differentiel A vers B sur la MEME ligne, profil Administrator, LECTURE SEULE (Abbrechen, jamais OK) : A = titre seul, contientNomArticle:false ; B = « P-TEST40-Kegel · Bestand 10 Stueck / 1 noch draussen: T12-A (1) / 76 Bewegung(en) · 0 Rueckgabe(n) verschwinden mit dem Artikel / Nur ueber ein Backup wiederherstellbar. » -- 76 ecritures que la boite muette laissait partir sans un mot. Contre-epreuve sur la corbeille VOISINE (ATWS Zollner TD) : annonce differente + ligne de pierre tombale Stammdaten. Banc 12/12 (rouge-avant puis vert), PORTE VERTE huit marches, octet servi verifie (index-BcdRhV1B.js), sol rendu intact, 0 erreur console."
   },
   "rollen_konten": {
     "quand": "2026-08-28",

@@ -119,7 +119,7 @@ import { StellungnahmeBanner, seedeDemoNotation, useNotation, hinweiseFuerPerson
 import { installFehlerCapture, seedeDemoDiagnose, ladeDiagnose } from "../modules/diagnose/index.js";
 import { seedeDemoSonstigeAntraege, tauschImPlan, TAUSCH_REFUS, TAUSCH_REFUS_TEXT } from "../modules/antraege/index.js";
 import { seedeDemoAnschlaege, anschlaegeRepository } from "../modules/anschlaege/index.js";
-import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, keinMaterialAusgang, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, MaterialWaechter, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben, ueberfaelligGrundLabel, DRAUSSEN_STATUS, normName, mengeZahl } from "../modules/material/index.js";
+import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, keinMaterialAusgang, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, artikelLoeschreichweite, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, MaterialWaechter, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben, ueberfaelligGrundLabel, DRAUSSEN_STATUS, normName, mengeZahl } from "../modules/material/index.js";
 import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen, doppeltMitFuer, kaestenFuerZeitraum } from "../lib/geld.js";
 import { baustellenLoeschplan, baustelleSidecarsLoeschen } from "../lib/baustelleCascade.js";
 import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel } from "../lib/vertrag.js";
@@ -6437,7 +6437,28 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
   const[invForm,setInvForm]=useState(null); // null | {id?,name,kategorie,gruppe,einheit,bestand,mindest,preis,standort,notiz,lager,qrAnzahl}
   const[invLager,setInvLager]=useState("alle"); // filtre 2-Lager : alle | baustelle | buero
   const invSpeichern=async()=>{try{await mat.inventarSpeichern(invForm);toast("✓ "+tt("Artikel gespeichert"));setInvForm(null);}catch(e){toast(tt(e.message),"err");}};
-  const invLoeschen=async(id)=>{if(!await frage({titel:tt("Artikel wirklich aus dem Inventar entfernen?")}))return;await mat.inventarLoeschen(id);toast(tt("Artikel entfernt"));};
+  // n°391 (29.08) — LA BOÎTE NOMME SA CIBLE ET CE QU'ELLE EMPORTE.
+  // Elle ne disait que « Artikel wirklich aus dem Inventar entfernen? » dans
+  // un tableau de 25 corbeilles identiques. La portée se calcule AVANT la
+  // question (n°261) : le nom, le stock, ce qui est encore dehors chantier
+  // par chantier, et les écritures que la suppression efface avec l'article.
+  const invLoeschen=async(a)=>{
+    const artikel=(a&&typeof a==="object")?a:(mat.inventar||[]).find(x=>x.id===a);
+    const r=artikelLoeschreichweite(artikel,{bewegungen:mat.bewegungen,rueckgaben:mat.rueckgaben});
+    const zeilen=[];
+    if(r.draussen>0)zeilen.push(`⚠ ${r.draussen} ${tt("noch draußen")}: `
+      +r.baustellen.map(b=>`${b.baustelle} (${b.menge})`).join(" · "));
+    if(r.defekt>0)zeilen.push(`${r.defekt} ${tt("defekt")}`);
+    zeilen.push(`${r.bewegungen} ${tt("Bewegung(en)")} · ${r.rueckgaben} ${tt("Rückgabe(n)")} `
+      +tt("verschwinden mit dem Artikel"));
+    if(r.offeneRueckgaben>0)zeilen.push(`${r.offeneRueckgaben} ${tt("Rückgabe(n)")} ${tt("in Prüfung")}`
+      +` — ${tt("danach nicht mehr entscheidbar")}`);
+    if(r.stammdatum)zeilen.push(tt("Stammdaten-Artikel — er wird auch beim nächsten Start nicht wieder angelegt."));
+    zeilen.push(tt("Nur über ein Backup wiederherstellbar."));
+    if(!await frage({titel:tt("Artikel wirklich aus dem Inventar entfernen?"),
+      text:`${r.name} · ${tt("Bestand")} ${r.bestand}${r.einheit?" "+r.einheit:""}`,
+      details:zeilen.join("\n"),okLabel:tt("OK, löschen")}))return;
+    await mat.inventarLoeschen(r.id);toast(tt("Artikel entfernt"));};
   // Aperçu intégré (DateiVorschau) — les navigateurs bloquent la navigation
   // vers une data:-URL (onglet blanc) → jamais de window.open ici.
   const[matVorschau,setMatVorschau]=useState(null);
@@ -6643,7 +6664,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
           <td className="r mono">{a.mindest??"–"}</td>
           <td className="r mono">{a.preis?euro(a.preis):"–"}</td>
           <td className="fns">{a.standort||"–"}</td>
-          <td className="no-print"><button className="linkbtn" onClick={()=>setInvForm({...a,bestand:a.bestand,mindest:a.mindest??"",preis:a.preis})}>✎</button> <button className="linkbtn" onClick={()=>invLoeschen(a.id)}>🗑</button></td>
+          <td className="no-print"><button className="linkbtn" onClick={()=>setInvForm({...a,bestand:a.bestand,mindest:a.mindest??"",preis:a.preis})}>✎</button> <button className="linkbtn" onClick={()=>invLoeschen(a)}>🗑</button></td>
         </tr>))}
         </tbody></table></div>:<Empty>{tt("Noch kein Artikel im Lager-Inventar — „+ Artikel“ oder Demo laden.")}</Empty>}
     </Sec>
