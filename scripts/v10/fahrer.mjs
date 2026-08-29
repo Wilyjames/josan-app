@@ -42,7 +42,10 @@ export async function ecran({ neu = false, viewport = { width: 1600, height: 110
     nav = await puppeteer.launch({
       executablePath: chromePfad(), headless: "new",
       userDataDir: profilPfad(),
-      args: ["--no-first-run", "--no-sandbox"], defaultViewport: viewport,
+      args: ["--no-first-run", "--no-sandbox",
+      // 29.08 — un couloir est JETABLE : il ne doit rien telecharger ni
+      // rien garder. Sans ces drapeaux il gonflait a 100 Mo par mesure.
+      "--disable-gpu", "--disable-component-update", "--disk-cache-size=1", "--media-cache-size=1", "--disable-features=OptimizationHints,MediaRouter"], defaultViewport: viewport,
     });
     [page] = await nav.pages();
     page.on("console", (m) => { if (m.type() === "error") fehler.push(m.text().slice(0, 300)); });

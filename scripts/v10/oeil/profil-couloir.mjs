@@ -22,7 +22,7 @@
 //  Sortie : le CHEMIN du couloir sur stdout, rien d'autre — la serie le
 //           passe au worker par JOSAN_V10_PROFIL.
 // ============================================================
-import { cpSync, mkdirSync, existsSync, rmSync } from "node:fs";
+import { cpSync, mkdirSync, existsSync, rmSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { homedir } from "node:os";
 import process from "node:process";
@@ -47,6 +47,33 @@ if (!existsSync(MAITRE)) {
   console.error(`profil-couloir : le profil maitre n'existe pas (${MAITRE}) — joue d'abord fenetre-anmeldung.mjs`);
   process.exit(3);
 }
+
+
+// LE COULOIR ORPHELIN (29.08). Un couloir se refait a chaque LANCEMENT —
+// mais celui dont le mesureur est mort n'est jamais relance, et il reste
+// plein sur le disque pour toujours. Mesure : 185 Mo dormaient dans six
+// couloirs, dont un couloir de correcteur ponctuel a 54 Mo. On balaye donc
+// ici, au moment ou l'on en cree un : tout couloir que PLUS RIEN n'a touche
+// depuis le plafond du mesureur (75 min) + une marge appartient a un worker
+// mort. Un Chrome encore vivant tient ses fichiers : la suppression echoue
+// alors partiellement, et c'est tres bien — on le DIT, on ne l'avale pas.
+const ORPHELIN_MIN = 90;
+function balayeOrphelins(sauf) {
+  const base = join(homedir(), "JosanV10", "couloirs");
+  if (!existsSync(base)) return;
+  for (const d of readdirSync(base)) {
+    const p = join(base, d);
+    if (p === sauf) continue;
+    let age;
+    try { age = (Date.now() - statSync(p).mtimeMs) / 60000; }
+    catch (e) { console.error(`profil-couloir : ${d} illisible (${e.code}) — laisse en place.`); continue; }
+    if (age < ORPHELIN_MIN) continue;
+    try { rmSync(p, { recursive: true, force: true }); console.error(`profil-couloir : couloir orphelin efface (${d}, ${Math.round(age)} min sans vie).`); }
+    catch (e) { console.error(`profil-couloir : ${d} refuse de partir (${e.code}) — un Chrome y vit peut-etre encore.`); }
+  }
+}
+
+balayeOrphelins(COULOIR);
 
 // Le couloir se REFAIT a chaque appel : une session fraiche du maitre,
 // jamais un etat qui a derive tout seul depuis hier.

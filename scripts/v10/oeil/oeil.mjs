@@ -241,7 +241,10 @@ async function jouer() {
     executablePath: CHROME, headless: "new",
     args: ["--no-first-run", "--disable-extensions", "--hide-scrollbars",
       "--disable-gpu", "--force-color-profile=srgb", "--force-device-scale-factor=1",
-      "--disable-lcd-text", "--font-render-hinting=none"],
+      "--disable-lcd-text", "--font-render-hinting=none",
+      // 29.08 — un couloir est JETABLE : il ne doit rien telecharger ni
+      // rien garder. Sans ces drapeaux il gonflait a 100 Mo par mesure.
+      "--disable-component-update", "--disk-cache-size=1", "--media-cache-size=1", "--disable-features=OptimizationHints,MediaRouter"],
   });
   const manifesteAncien = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, "utf8")) : { cellules: {} };
   const manifesteNeuf = { approuve_le: manifesteAncien.approuve_le || null, cellules: {} };
