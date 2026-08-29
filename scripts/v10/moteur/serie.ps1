@@ -293,7 +293,7 @@ function PoolPflegen {
     $pTmp = Join-Path $PoolDir ("prompt-{0}.tmp" -f $r)
     Set-Content -Path $pTmp -Value $prompt -Encoding utf8
     $ausLog = Join-Path $Maison ("mesureur-{0}-{1}.log" -f $r, (Get-Date -Format "yyyyMMdd-HHmmss"))
-    $psi = "`$env:MAX_THINKING_TOKENS='$budget'; `$env:JOSAN_V10_PROFIL='$couloir'; Get-Content '$pTmp' -Raw | & '$cli' -p --model $modell --dangerously-skip-permissions *>> '$ausLog'"
+    $psi = "`$env:JOSAN_V10_TICK='1'; `$env:MAX_THINKING_TOKENS='$budget'; `$env:JOSAN_V10_PROFIL='$couloir'; Get-Content '$pTmp' -Raw | & '$cli' -p --model $modell --dangerously-skip-permissions *>> '$ausLog'"
     $proc = Start-Process -FilePath "powershell" -ArgumentList "-NoProfile", "-Command", $psi `
       -WorkingDirectory $Repo -WindowStyle Hidden -PassThru
     @{ revier = $r; pid = $proc.Id; log = $ausLog; seit = (Get-Date -Format o) } |
@@ -390,7 +390,7 @@ while ($true) {
     # lecon 3 : processus separe, timeout dur, sortie journalisee.
     $pTmp = Join-Path $Maison "prompt.tmp"
     Set-Content -Path $pTmp -Value $prompt -Encoding utf8
-    $psi = "`$env:MAX_THINKING_TOKENS='$budget'; Get-Content '$pTmp' -Raw | & '$cli' -p --model $modell --dangerously-skip-permissions *>> '$ausLog'"
+    $psi = "`$env:JOSAN_V10_TICK='1'; `$env:MAX_THINKING_TOKENS='$budget'; Get-Content '$pTmp' -Raw | & '$cli' -p --model $modell --dangerously-skip-permissions *>> '$ausLog'"
     $proc = Start-Process -FilePath "powershell" -ArgumentList "-NoProfile", "-Command", $psi `
       -WorkingDirectory $Repo -WindowStyle Hidden -PassThru
     # TROU 2 : on n attend PAS 75 min en aveugle. On surveille le STOP
