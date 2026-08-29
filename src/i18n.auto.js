@@ -1034,7 +1034,11 @@ export default {
     "Beste Vorschläge — Nähe · verfügbar · frisch · Note · günstig": "Meilleures suggestions — Proximité · Disponible · Frais · Qualité · Pas cher",
     "Baustellen-Adresse setzen für Nähe": "Définir l'adresse du chantier de construction pour la proximité",
     "Schein für": "Apparition pour",
-    "ohne Schein ausgeblendet": "caché sans lueur",
+    // n°409 (29.08) — le titre fait reculer, il n'efface plus : la cle
+    // « ohne Schein ausgeblendet » nommait un masquage supprime.
+    "ohne Schein — nachgereiht": "sans certificat — reclassé en fin de liste",
+    "ohne Schein": "sans certificat",
+    "Kein gültiger Schein für diese Funktion — nachgereiht, nicht ausgeschlossen": "Aucun certificat valable pour cette fonction — reclassé en fin de liste, mais pas exclu",
     "Schein abgelaufen": "Certificat expiré",
     "kein Schein hinterlegt — alle werden gezeigt": "aucun billet déposé - tous sont affichés",
     "niemand frei": "personne n'est libre",
@@ -5621,7 +5625,11 @@ export default {
     "Beste Vorschläge — Nähe · verfügbar · frisch · Note · günstig": "Best suggestions — Proximity · Available · Fresh · Grade · Cheap",
     "Baustellen-Adresse setzen für Nähe": "Set construction site address for proximity",
     "Schein für": "Appearance for",
-    "ohne Schein ausgeblendet": "hidden without glow",
+    // n°409 (29.08) — le titre fait reculer, il n'efface plus : la cle
+    // « ohne Schein ausgeblendet » nommait un masquage supprime.
+    "ohne Schein — nachgereiht": "no certificate — moved down the list",
+    "ohne Schein": "no certificate",
+    "Kein gültiger Schein für diese Funktion — nachgereiht, nicht ausgeschlossen": "No valid certificate for this function — moved down the list, not excluded",
     "Schein abgelaufen": "Certificate expired",
     "kein Schein hinterlegt — alle werden gezeigt": "no note deposited - all are shown",
     "niemand frei": "no one free",
@@ -10182,7 +10190,11 @@ export default {
     "Beste Vorschläge — Nähe · verfügbar · frisch · Note · günstig": "En iyi öneriler — Yakınlık · Mevcut · Taze · Kaliteli · Ucuz",
     "Baustellen-Adresse setzen für Nähe": "Yakınlık için inşaat sahası adresini ayarlayın",
     "Schein für": "Görünüm",
-    "ohne Schein ausgeblendet": "parlamadan gizlenmiş",
+    // n°409 (29.08) — le titre fait reculer, il n'efface plus : la cle
+    // « ohne Schein ausgeblendet » nommait un masquage supprime.
+    "ohne Schein — nachgereiht": "belge yok — listede geriye alındı",
+    "ohne Schein": "belge yok",
+    "Kein gültiger Schein für diese Funktion — nachgereiht, nicht ausgeschlossen": "Bu fonksiyon için geçerli belge yok — listede geriye alındı, dışlanmadı",
     "Schein abgelaufen": "Sertifikanın süresi doldu",
     "kein Schein hinterlegt — alle werden gezeigt": "yatırılan not yok - hepsi gösteriliyor",
     "niemand frei": "kimse özgür değil",
@@ -14771,7 +14783,11 @@ export default {
     "Beste Vorschläge — Nähe · verfügbar · frisch · Note · günstig": "Najlepsze sugestie — Bliskość · Dostępne · Świeże · Klasa · Tanie",
     "Baustellen-Adresse setzen für Nähe": "Ustaw adres placu budowy dla bliskości",
     "Schein für": "Wygląd dla",
-    "ohne Schein ausgeblendet": "ukryty bez blasku",
+    // n°409 (29.08) — le titre fait reculer, il n'efface plus : la cle
+    // « ohne Schein ausgeblendet » nommait un masquage supprime.
+    "ohne Schein — nachgereiht": "bez certyfikatu — przesunięty na koniec listy",
+    "ohne Schein": "bez certyfikatu",
+    "Kein gültiger Schein für diese Funktion — nachgereiht, nicht ausgeschlossen": "Brak ważnego certyfikatu do tej funkcji — przesunięty na koniec listy, nie wykluczony",
     "Schein abgelaufen": "Certyfikat wygasł",
     "kein Schein hinterlegt — alle werden gezeigt": "nie złożono żadnej notatki – wszystkie są pokazane",
     "niemand frei": "nikt wolny",
@@ -19326,7 +19342,11 @@ export default {
     "Beste Vorschläge — Nähe · verfügbar · frisch · Note · günstig": "Cele mai bune sugestii — Proximitate · Disponibil · Proaspăt · Clasă · Ieftin",
     "Baustellen-Adresse setzen für Nähe": "Setați adresa șantierului pentru proximitate",
     "Schein für": "Aspectul pentru",
-    "ohne Schein ausgeblendet": "ascuns fără strălucire",
+    // n°409 (29.08) — le titre fait reculer, il n'efface plus : la cle
+    // « ohne Schein ausgeblendet » nommait un masquage supprime.
+    "ohne Schein — nachgereiht": "fără certificat — retrogradat în listă",
+    "ohne Schein": "fără certificat",
+    "Kein gültiger Schein für diese Funktion — nachgereiht, nicht ausgeschlossen": "Niciun certificat valabil pentru această funcție — retrogradat în listă, nu exclus",
     "Schein abgelaufen": "Certificatul a expirat",
     "kein Schein hinterlegt — alle werden gezeigt": "nicio notă depusă - toate sunt afișate",
     "niemand frei": "nimeni liber",
