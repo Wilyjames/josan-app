@@ -14,7 +14,7 @@
 //  capturées par la fermeture du composant.
 // ============================================================
 import { meldePlanbarkeit } from "./sentinelle.js";
-import { slug, clean, namensSchluessel } from "./format.js";
+import { slug, clean, namensSchluessel, arbzgSchluessel, arbzgHinweise } from "./format.js";
 import { isoDay, dayDate } from "./dates.js";
 import { maByName, rateFor } from "./lohn.js";
 import { weekEinsaetze, geplanteSchicht } from "./woche.js";
@@ -42,17 +42,20 @@ export function arbzgMap(week) {
   // tout Einsatz nommé et horodaté. Mesuré : une nuit STORNIERT du samedi
   // faisait afficher « ⚠ <11H RUHE » sur le dimanche suivant.
   const E = weekEinsaetze(week).filter((e) => e.name && e.von && e.bis && geplanteSchicht(e));
-  // n°321 — LA CLÉ `nom|jour` SE NORMALISE DES DEUX CÔTÉS. Elle est posée ici
-  // avec le nom de la CELLULE (déjà `clean`é) et demandée par les deux
-  // assistants (`kandidatScore`, `kandidatBegruendung`) avec le nom des
-  // STAMMDATEN, qui ne l'est pas. Un avertissement ArbZG qui manque est un
+  // n°321 puis n°393 — LA CLÉ `nom|jour` SE NORMALISE DES DEUX CÔTÉS, ET
+  // PLUS PERSONNE NE LA RECOPIE. Elle est posée ici avec le nom de la
+  // CELLULE et demandée ailleurs avec celui des STAMMDATEN, qui n'a pas la
+  // même casse. Le n°321 avait réparé le seul lecteur des candidats libres ;
+  // les trois autres écrans se sont tus jusqu'au 28.08. La clé se fabrique
+  // désormais par `arbzgSchluessel` et se lit par `arbzgHinweise` — ici comme
+  // chez tous les lecteurs. Un avertissement ArbZG qui manque est un
   // avertissement de SÉCURITÉ qui manque.
   const byName = {}; E.forEach((e) => { const k = namensSchluessel(e.name); (byName[k] = byName[k] || []).push(e); });
   Object.values(byName).forEach((list) => {
     const nm = namensSchluessel(list[0].name); const perDay = {};
     list.forEach((e) => { perDay[e.tag] = (perDay[e.tag] || 0) + (e.net || 0); });
     Object.entries(perDay).forEach(([d, mins]) => {
-      if (mins > 600) { const k = nm + "|" + d; out[k] = out[k] || []; if (!out[k].includes(">10h")) out[k].push(">10h"); }
+      if (mins > 600) { const k = arbzgSchluessel(nm, d); out[k] = out[k] || []; if (!out[k].includes(">10h")) out[k].push(">10h"); }
     });
     const seg = list.map((e) => {
       const [vh, vm] = (e.von || "0:0").split(":").map(Number);
@@ -63,7 +66,7 @@ export function arbzgMap(week) {
     for (let i = 1; i < seg.length; i++) {
       const gap = seg[i].s - seg[i - 1].en;
       if (gap >= 0 && gap < 660) {
-        const k = nm + "|" + seg[i].tag; out[k] = out[k] || [];
+        const k = arbzgSchluessel(nm, seg[i].tag); out[k] = out[k] || [];
         if (!out[k].includes("<11h Ruhe")) out[k].push("<11h Ruhe");
       }
     }
@@ -231,7 +234,7 @@ export function kandidatScore(name, ctx = {}, { datum = null, tag = null, funkti
   const wl = monatsMinuten[nk] || 0;
   const nh = adresse ? (NAEHE_BONUS[naehe(startVon(sd, name), adresse).stufe] || 0) : 0;
   const exp = datum ? expiredCerts(qualis, name, datum, m && m.id).length : 0;
-  const az = tag != null ? ((arbzg[nk + "|" + tag] || []).length) : 0;
+  const az = tag != null ? arbzgHinweise(arbzg, name, tag).length : 0;
   const wh = wochenMinuten[nk] || 0;
   // Wortlaut (30) : le TITRE d'abord. Son poids écrase tout le reste — aucune
   // addition de bonne note, de bas tarif et de proximité ne doit faire passer

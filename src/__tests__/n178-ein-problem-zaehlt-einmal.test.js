@@ -36,12 +36,20 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { befund, EBENE, HINWEIS } from "../modules/einsatzsteuerung/logic.js";
+import { arbzgSchluessel } from "../lib/format.js";   // n°393
 
 const ANNA = { id: "ma-anna", name: "Anna Weber", start: "Beispielweg 7, Rodgau" };
 const BERND = { id: "ma-bernd", name: "Bernd Klein", start: "" };  // adresse manquante
 const SD = { mitarbeiter: [ANNA, BERND] };
 const DATUM = new Date(2026, 7, 19);
 
+//  n°393 (29.08) — CE BANC FABRIQUAIT SES CLÉS À LA MAIN, EN CASSE
+//  D'ORIGINE : `{ "Anna Weber|2": [">10h"] }`. Aucun écrivain réel n'a
+//  jamais posé une telle clé — `arbzgMap` écrit en minuscules depuis le
+//  n°321. Le lecteur était faux, la carte de banc l'était autant, et les
+//  deux s'accordaient : le vert ne prouvait rien, et le défaut a vécu
+//  jusqu'à ce qu'un écran de production le montre muet. Les clés passent
+//  désormais par `arbzgSchluessel`, comme le plan.
 const ktx = (over = {}) => ({
   stammdaten: SD, maDokumente: [], dokumentTypen: [], maFunktionen: [],
   antraege: [], schulungen: [], verfuegbarkeit: {},
@@ -57,7 +65,7 @@ const texte = (liste) => liste.map((x) => `${x.wer}|${x.text}`);
 //  ÉTAGE 1 — UNIT : un fait vaut par personne, pas par poste.
 // ------------------------------------------------------------
 describe("n°178 · UNIT — un problème compte une fois", () => {
-  const K = ktx({ arbzg: { [`${ANNA.name}|2`]: [">10h"] } });
+  const K = ktx({ arbzg: { [arbzgSchluessel(ANNA.name, 2)]: [">10h"] } });
 
   it("① ⭐ la MÊME personne deux fois → UN seul avertissement", () => {
     const r = befund(K, entwurf([ANNA, ANNA]));
@@ -69,12 +77,12 @@ describe("n°178 · UNIT — un problème compte une fois", () => {
   it("② le défaut d'origine, REJOUÉ : sans dédoublonnage, il y en aurait deux", () => {
     // On reconstitue ce que faisait la boucle : un item par POSTE.
     const posten = entwurf([ANNA, ANNA]).posten;
-    const roh = posten.flatMap((p) => (K.arbzg[`${p.ma.name}|2`] || []).map((w) => w));
+    const roh = posten.flatMap((p) => (K.arbzg[arbzgSchluessel(p.ma.name, 2)] || []).map((w) => w));
     expect(roh, "sans cette reproduction, le banc ne mesurerait rien").toHaveLength(2);
   });
 
   it("③ DEUX personnes avec le même problème restent DEUX constats", () => {
-    const r = befund(ktx({ arbzg: { [`${ANNA.name}|2`]: [">10h"], [`${BERND.name}|2`]: [">10h"] } }),
+    const r = befund(ktx({ arbzg: { [arbzgSchluessel(ANNA.name, 2)]: [">10h"], [arbzgSchluessel(BERND.name, 2)]: [">10h"] } }),
       entwurf([ANNA, BERND]));
     const arbzg = r.b.filter((x) => x.code === HINWEIS.ARBZG);
     expect(arbzg).toHaveLength(2);
@@ -82,7 +90,7 @@ describe("n°178 · UNIT — un problème compte une fois", () => {
   });
 
   it("④ ⭐ une personne avec DEUX problèmes distincts garde ses deux constats", () => {
-    const r = befund(ktx({ arbzg: { [`${ANNA.name}|2`]: [">10h", "<11h Ruhe"] } }),
+    const r = befund(ktx({ arbzg: { [arbzgSchluessel(ANNA.name, 2)]: [">10h", "<11h Ruhe"] } }),
       entwurf([ANNA, ANNA]));
     const miens = r.b.filter((x) => x.wer === ANNA.name);
     expect(miens, "fusionner par personne aurait effacé un vrai avertissement").toHaveLength(2);
@@ -113,7 +121,7 @@ describe("n°178 · UNIT — un problème compte une fois", () => {
 // ------------------------------------------------------------
 describe("n°178 · KETTE — le compteur redevient un total de problèmes", () => {
   it("⑦ ⭐ le cas d'écran, rejoué : Doppelschicht, un seul HINWEIS", () => {
-    const r = befund(ktx({ arbzg: { [`${BERND.name}|2`]: [">10h"] } }), entwurf([BERND, BERND]));
+    const r = befund(ktx({ arbzg: { [arbzgSchluessel(BERND.name, 2)]: [">10h"] } }), entwurf([BERND, BERND]));
     expect(texte(r.b), "l'écran affichait deux fois la même phrase")
       .toEqual([`${BERND.name}|>10h`]);
     expect(r.zahlen.b).toBe(1);
@@ -133,7 +141,7 @@ describe("n°178 · KETTE — le compteur redevient un total de problèmes", () 
   });
 
   it("⑨ les trois couches ne se mélangent toujours pas", () => {
-    const r = befund(ktx({ arbzg: { [`${ANNA.name}|2`]: [">10h"] } }), entwurf([ANNA, ANNA, BERND]));
+    const r = befund(ktx({ arbzg: { [arbzgSchluessel(ANNA.name, 2)]: [">10h"] } }), entwurf([ANNA, ANNA, BERND]));
     for (const [ebene, liste] of [[EBENE.A, r.a], [EBENE.B, r.b], [EBENE.D, r.d]])
       for (const it of liste) expect(it.ebene).toBe(ebene);
     expect(r.zahlen).toEqual({ a: r.a.length, b: r.b.length, d: r.d.length });

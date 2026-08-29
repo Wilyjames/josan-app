@@ -35,7 +35,7 @@ import { zuverlaessigkeitWert } from "../notation/logic.js";
 import { GEWICHT, SCHEIN_GEWICHT, qualifikationFuer } from "../../lib/planungsAssistent.js";
 import { maByName, rateFor } from "../../lib/lohn.js";
 import { naehe, NAEHE_BONUS } from "../../lib/geo.js";
-import { slug, namensSchluessel, gleicherName } from "../../lib/format.js";
+import { slug, namensSchluessel, gleicherName, arbzgHinweise } from "../../lib/format.js";
 
 // Deux champs portent un nom, donc deux portent un identifiant. La
 // convention de `weekEinsaetze` est reprise telle quelle : `abgerechnet`
@@ -667,8 +667,12 @@ export function befund(kontext, entwurf) {
     // REVUE E1 : `arbzg` et `qualis` sont clees par NOM (arbzgMap construit
     // depuis weekEinsaetze, expiredCerts par slug(nom)). Deux homonymes y
     // partagent donc TOUT. La porte a ete corrigee en U0.2 ; ces deux
-    // magasins ne l'ont pas ete — les re-cler touche planungsAssistent,
-    // App.jsx et quatre bancs, c'est un chantier a part.
+    // magasins ne l'ont pas ete — les re-cler par IDENTIFIANT reste un
+    // chantier a part. Le n°393 n'a corrige que la CASSE de cette clé-ci
+    // (`arbzgHinweise`, l'autorite du nom) : la lecture ci-dessous trouvait
+    // « Alain Pierre Nguemnang|5 » la ou le plan avait ecrit « alain pierre
+    // nguemnang|5 », et ne trouvait donc jamais rien. L'homonymie, elle, est
+    // toujours tenue par le garde-fou ci-dessous.
     //
     // En attendant, on ne PRETE a personne ce qu'on ne sait pas lui
     // attribuer : quand le nom est porte par plusieurs personnes, ces deux
@@ -680,7 +684,7 @@ export function befund(kontext, entwurf) {
       d.push(item(EBENE.D, HINWEIS.PERSON_UNKLAR, wer,
         "Mehrere Mitarbeiter mit diesem Namen"));
     } else {
-      for (const w of ((k.arbzg || {})[`${wer}|${e.tag}`] || [])) {
+      for (const w of arbzgHinweise(k.arbzg, wer, e.tag)) {
         const ruhe = String(w).toLowerCase().includes("ruhe");
         b.push(item(EBENE.B, ruhe ? HINWEIS.RUHEZEIT : HINWEIS.ARBZG, wer, w));
       }
@@ -1133,7 +1137,7 @@ export function scoreBeitraege(name, ctx = {}, opt = {}) {
   const wh = wochenMinuten[nk] || 0;
   const nh = adresse ? (NAEHE_BONUS[naehe((m && m.start) || "", adresse).stufe] || 0) : 0;
   const exp = datum ? expiredCerts(qualis, name, datum, m && m.id).length : 0;
-  const az = tag != null ? ((arbzg[`${nk}|${tag}`] || []).length) : 0;
+  const az = tag != null ? arbzgHinweise(arbzg, name, tag).length : 0;
   const scheinStand = qualifikationFuer(qualis, name, funktion, datum, m && m.id);
 
   // L'ORDRE EST FIXE : on compare deux candidats ligne a ligne.

@@ -13,7 +13,7 @@ import { setVerlaufAkteur, logEreignis, verlaufAkteur } from "../lib/verlauf.js"
 import { schichtStatusSpur } from "../lib/planspur.js";
 import { wochenFenster, inBloecken, ordneNachIndex } from "../lib/ladeplan.js";
 import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";
-import { emLow, tsLabel, clean, gleicherName, namensSchluessel, schluesselKarteNormalisieren, isX, euro, parseHM, fmtH, initials, normTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
+import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, parseHM, fmtH, initials, normTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
 import { planNachricht, planNachrichtenAlle, findetStatt } from "../lib/planNachricht.js";
 import { urlaubsAnspruchStandard } from "../lib/vertrag.js";
 import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubAnspruchAnzeige, urlaubRestAnzeige, uebertragGueltig, belegteTageAusFakten, urlaubGenommenEffektiv } from "../modules/verwaltung/logic.js";
@@ -1991,7 +1991,7 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
         maId:clean(pd.maId)||clean(pd.abMaId),   // n155 : l identifiant voyage avec le nom
         farbe:bestVon?bestVon(bi,d,pi):null}));
     const names=team.map(t=>t.nm).filter(Boolean);const dd=dayDate(week.monday,d);
-    const warn=team.some(t=>t.nm&&((qualis?expiredCerts(qualis,t.nm,dd,t.maId).length:0)||((arbzg&&arbzg[t.nm+"|"+d])||[]).length));
+    const warn=team.some(t=>t.nm&&((qualis?expiredCerts(qualis,t.nm,dd,t.maId).length:0)||arbzgHinweise(arbzg,t.nm,d).length));
     return{bi,cls:wbStatus(D),status:clean(D.status),title:clean(b.titles[d])||b.titles.find(Boolean)||"—",kunde:clean(D.kunde),anr:clean(D.anr),uhrzeit:clean(D.uhrzeit),warn,
       // n°326 : la carte lit ce que le geste va lire — le libellé du « × »
       // ne peut plus promettre une Schicht quand la cascade attend derrière.
@@ -3430,8 +3430,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               // `monthH` sont posées depuis le plan. Sans clé normalisée, le
               // candidat dont le nom diverge paraît libre de toute charge et
               // sans avertissement ArbZG — donc recommandé en premier.
+              // n°393 : c'était ICI le seul lecteur juste des quatre. Il ne
+              // fabrique plus sa clé lui-même non plus — `arbzgHinweise` la
+              // tient pour tout le monde, et un seul site ne peut plus être
+              // le seul à avoir raison.
               const nK=namensSchluessel(n);
-              const exp=m?expiredCerts(qualis,n,dd,m.id):[];const az=(arbzg[nK+"|"+d])||[];const wl=monthH[nK]||0;
+              const exp=m?expiredCerts(qualis,n,dd,m.id):[];const az=arbzgHinweise(arbzg,n,d);const wl=monthH[nK]||0;
               const warumK=`${bi}_${d}_${n}`;
               return(<div key={n} className="team-pill" style={{alignItems:"center",flexWrap:"wrap"}}>
                 {vOf(n)==="plus"&&<b style={{color:C.green,marginRight:3}} title={tt("möchte arbeiten")}>✋</b>}
@@ -3735,7 +3739,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               return offen?<span className="wchip amber" title={tt("noch nicht organisiert — keine Fahrgemeinschaft, kein Vorschlag")} style={{marginLeft:3}}>{offen}</span>:null;})()}</th><th className="c"/></tr></thead>
             <tbody>{b.pers.map((p,pi)=>{const pd=p.perDay[d];const has=clean(pd.gemeldet)||clean(pd.abgerechnet)||clean(pd.funktion);if(!has)return null;
               const nmw=pd.gemeldet||pd.abgerechnet;const a=isAbsent(abs,nmw,dd);const dbl=pd.gemeldet&&dayCount[pd.gemeldet+"|"+d]>1;const dblWo=dbl?[...(dayWo[pd.gemeldet+"|"+d]||[])].join(", "):"";
-              const exp=expiredCerts(qualis,nmw,dd,clean(pd.maId)||clean(pd.abMaId));const az=(arbzg[nmw+"|"+d])||[];
+              const exp=expiredCerts(qualis,nmw,dd,clean(pd.maId)||clean(pd.abMaId));const az=arbzgHinweise(arbzg,nmw,d);
               const nmC=clean(pd.abgerechnet)||clean(pd.gemeldet); // Auslastung/Note: gleiche Konvention wie weekEinsaetze
               // Système de couleur Bestätigung AUSSI pendant la planification (Wortlaut 18.07 :
               // « ça doit aussi se montrer sur la grosse carte pendant qu'il planifie ») — live via statusMap.

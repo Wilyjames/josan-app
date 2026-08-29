@@ -69,6 +69,28 @@ export const clean=(x)=>String(x??"").replace(/\s+/g," ").trim();
 // ------------------------------------------------------------
 export const namensSchluessel=(x)=>clean(x).toLowerCase();
 export const gleicherName=(a,b)=>namensSchluessel(a)===namensSchluessel(b);
+// ------------------------------------------------------------
+//  n°393 — LA CLÉ ARBZG N'ÉTAIT NORMALISÉE QUE DU CÔTÉ DE L'ÉCRIVAIN.
+//
+//  `arbzgMap` posait ses avertissements sous `namensSchluessel(nom)|jour`
+//  — la loi du n°321 — et quatre lecteurs la redemandaient chacun avec sa
+//  propre concaténation : le nom de la cellule ici, celui des Stammdaten
+//  là, le nom brut ailleurs. Un seul, celui des candidats libres de
+//  l'assistant, appelait l'autorité. « Alain Pierre Nguemnang|5 » ne
+//  trouvait jamais « alain pierre nguemnang|5 » : mesuré à l'écran en
+//  production (K-0083, K-0089), le chip « ⚠ ArbZG » de la ligne et la
+//  pastille « ⚠ » de la carte du mosaïque se taisaient pendant une
+//  violation RÉELLE — douze heures de travail, puis dix heures de repos.
+//
+//  Une clé recopiée est une clé qui divergera. Elle se fabrique donc ici,
+//  une fois, et personne ne la construit plus à la main : celui qui écrit
+//  et ceux qui lisent appellent la même fonction. Le nom AFFICHÉ, lui, ne
+//  change pas — on normalise ce qui sert à retrouver, jamais ce qui se
+//  montre.
+// ------------------------------------------------------------
+export const arbzgSchluessel=(nom,tag)=>namensSchluessel(nom)+"|"+tag;
+export const arbzgHinweise=(karte,nom,tag)=>
+  (karte&&clean(nom)&&tag!=null&&karte[arbzgSchluessel(nom,tag)])||[];
 /** Rattrape une carte persistée à clés `${tag}_${nom}` écrites avant le
  *  n°345 : la part nom passe par l'autorité. Rend la même carte si rien
  *  ne change (les lecteurs peuvent tester l'identité). En cas de
