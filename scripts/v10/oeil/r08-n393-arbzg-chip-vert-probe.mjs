@@ -35,6 +35,15 @@ const MAIL = "p-rolle-einsatzleiter@josan-test.invalid";
 const NOM_TEST = "P-R08-BAUSTELLE";
 const CANDIDAT = "P-R01-VOLLZEIT";
 const HEURES_TEST = "07:00-19:00";
+// Les heures d'origine du Kasten, etablies et restaurees par K-0079, K-0083 et
+// K-0089. Elles servent de FILET : si un essai precedent est mort avant son
+// nettoyage, le champ porte encore HEURES_TEST, et restaurer « ce qu'on a lu »
+// graverait le semis dans le plan au lieu de l'effacer.
+const HEURES_ORIGINE = "07:00-15:00";
+// Une ligne de personne = DEUX champs sur la meme datalist (gemeldet, puis
+// abgerechnet). Compter les champs pour compter les lignes, c'est compter
+// double : la mesure du 29.08 a bute exactement la-dessus (0 -> 2).
+const FELDER_PRO_ZEILE = 2;
 
 function geheimnis() {
   const pw = execFileSync("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", `
@@ -154,8 +163,9 @@ try {
   // Les heures d'ORIGINE se relisent : on ne restaure jamais une valeur devinee.
   const heuresAvant = await page.evaluate(() => document.querySelector("#k2-detail input.k2-in.t")?.value || null);
   constats.heures_avant = heuresAvant;
-  const lignesAvant = await page.evaluate(() => document.querySelectorAll('#k2-detail input[list="k2-manames"]').length);
-  constats.lignes_avant = lignesAvant;
+  const felderAvant = await page.evaluate(() => document.querySelectorAll('#k2-detail input[list="k2-manames"]').length);
+  constats.felder_avant = felderAvant;
+  constats.lignes_avant = felderAvant / FELDER_PRO_ZEILE;
 
   // ---- SEMIS : douze heures, puis le candidat sur une ligne NEUVE ----
   if (!await setzeFeld(page, "#k2-detail input.k2-in.t", HEURES_TEST))
@@ -167,12 +177,13 @@ try {
   // dans le poste d'un autre tick vivant (lecon de K-0235).
   constats.ligne_ajoutee = await klickTexte(page, "+ Mitarbeiter", { genau: false });
   await warten(900);
-  const lignesPendant = await page.evaluate(() => document.querySelectorAll('#k2-detail input[list="k2-manames"]').length);
-  if (lignesPendant !== lignesAvant + 1) throw new Error(`la ligne neuve n'est pas apparue (${lignesAvant} -> ${lignesPendant})`);
+  const felderPendant = await page.evaluate(() => document.querySelectorAll('#k2-detail input[list="k2-manames"]').length);
+  if (felderPendant !== felderAvant + FELDER_PRO_ZEILE)
+    throw new Error(`la ligne neuve n'est pas apparue (${felderAvant} -> ${felderPendant} champs)`);
 
   const nomOk = await page.evaluate((val) => {
     const inps = [...document.querySelectorAll('#k2-detail input[list="k2-manames"]')];
-    const inp = inps[inps.length - 1];               // LA MIENNE, la derniere
+    const inp = inps[inps.length - 2];               // « gemeldet » de MA ligne
     if (!inp) return false;
     const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
     setter.call(inp, val);
@@ -187,10 +198,10 @@ try {
   // ---- SURFACE (1) : LE CHIP DE LA LIGNE, AU MOMENT DE LA SAISIE ----
   const releve = await page.evaluate(() => {
     const inps = [...document.querySelectorAll('#k2-detail input[list="k2-manames"]')];
-    const row = inps[inps.length - 1]?.closest("tr");
+    const row = inps[inps.length - 2]?.closest("tr");
     if (!row) return null;
     return {
-      nom_lu: inps[inps.length - 1].value,
+      nom_lu: inps[inps.length - 2].value,
       chips: [...row.querySelectorAll(".wchip")].map((c) => ({ texte: c.innerText.trim(), titre: c.getAttribute("title") })),
       html_row_snippet: row.innerHTML.slice(0, 1400),
     };
@@ -208,15 +219,18 @@ try {
   await detailOeffnen(page);
   constats.ligne_supprimee = await page.evaluate(() => {
     const inps = [...document.querySelectorAll('#k2-detail input[list="k2-manames"]')];
-    const row = inps[inps.length - 1]?.closest("tr");
+    const row = inps[inps.length - 2]?.closest("tr");
     const bouton = row ? row.querySelector(".edp-del") : null;
     if (!bouton) return false;
     bouton.click(); return true;
   });
   await warten(900);
-  constats.heures_restaurees_ecriture_ok = await setzeFeld(page, "#k2-detail input.k2-in.t", heuresAvant);
+  const heuresZiel = heuresAvant === HEURES_TEST ? HEURES_ORIGINE : heuresAvant;
+  constats.heures_rendues = heuresZiel;
+  constats.heures_restaurees_ecriture_ok = await setzeFeld(page, "#k2-detail input.k2-in.t", heuresZiel);
   await warten(1000);
-  constats.lignes_apres = await page.evaluate(() => document.querySelectorAll('#k2-detail input[list="k2-manames"]').length);
+  constats.felder_apres = await page.evaluate(() => document.querySelectorAll('#k2-detail input[list="k2-manames"]').length);
+  constats.lignes_apres = constats.felder_apres / FELDER_PRO_ZEILE;
   await bild(page, "r08-n393-e-apres-nettoyage.jpeg");
 
   // ---- RE-VERIFICATION : le sol rendu tel qu'il etait ----
@@ -228,7 +242,7 @@ try {
   constats.verdikt = {
     ligne_parle: constats.badge_arbzg_present,
     mosaique_parle: constats.mosaique_pendant.warn_present === true,
-    sol_rendu: constats.sol_identique && constats.lignes_apres === lignesAvant,
+    sol_rendu: constats.sol_identique && constats.felder_apres === felderAvant,
   };
 
   console.log(JSON.stringify(constats, null, 2));

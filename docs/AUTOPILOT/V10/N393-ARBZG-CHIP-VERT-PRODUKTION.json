@@ -1,0 +1,57 @@
+{
+  "erreurs_console": [],
+  "mosaique_avant": {
+    "gefunden": true,
+    "karten_gesamt": 2,
+    "karte_texte": "P-R08-BAUSTELLE\n×\n07:00-19:00\n–\n(offen)\n100 SI\nLN\nRE\nLO\n0/0",
+    "warn_present": false,
+    "warn_titel": null
+  },
+  "heures_avant": "07:00-19:00",
+  "felder_avant": 2,
+  "lignes_avant": 1,
+  "heures_apres_extension": "07:00-19:00",
+  "ligne_ajoutee": true,
+  "releve_ligne": {
+    "nom_lu": "P-R01-VOLLZEIT",
+    "chips": [
+      {
+        "texte": "Σ 56:00 H/W",
+        "titre": "Auslastung diese Woche — Referenz ArbZG 48 h/W"
+      },
+      {
+        "texte": "⚠ >10H",
+        "titre": "Arbeitszeitgesetz"
+      }
+    ],
+    "html_row_snippet": "<td><select class=\"k2-in cell\"><option value=\"\">— Funktion —</option><option>100 SI</option><option>150 SA</option><option>175 SA W</option><option>200 ARB</option><option>225 ARB W</option><option>250 BE</option><option>275 MO LF</option><option>300 SAS</option><option>325 BÜP</option><option>350 HBÜP</option><option>375 HIB</option><option>400 ATWS B</option><option>425 WS HFE</option></select></td><td><input list=\"k2-manames\" class=\"k2-in cell bst-nm-rot\" title=\"nicht bestätigt\" placeholder=\"Name …\" value=\"P-R01-VOLLZEIT\"><span class=\"wchip\" title=\"Auslastung diese Woche — Referenz ArbZG 48 h/W\" style=\"background: rgb(241, 236, 226); color: rgb(162, 51, 47);\">Σ 56:00 h/W</span><span class=\"wchip amber\" title=\"Arbeitszeitgesetz\">⚠ &gt;10h</span></td><td><input list=\"k2-manames\" class=\"k2-in cell\" placeholder=\"wie gemeldet\" value=\"\"></td><td class=\"c\"><select class=\"k2-in cell\" title=\"Adresse prüfen — Bedarf unklar\" style=\"min-width: 78px; border-color: rgb(176, 137, 60);\"><option value=\"\">—</option><option value=\"916216b3-c3d9-4e63-8b0c-ee39063792ff\">🏠 P-TEST49-Unterkunft</option><option value=\"d7428ccb-57d6-4d96-a97b-310619e3256f\">🏠 P-TEST51-LEER-OHNE-BAUSTELLE</option><option value=\"ad10c484-fb14-4983-9276-b07420bedf2d\">🏠 P-TEST51-FRIST-NAH</option><option value=\"23cf259e-8004-428e-89d6-3335d96be502\">🏠 P-TEST51-TEILBELEGT</option><option value=\"cd0b5bf4-2897-4926-802c-3"
+  },
+  "porte_a_accepte_le_nom": true,
+  "badge_arbzg_present": true,
+  "mosaique_pendant": {
+    "gefunden": true,
+    "karten_gesamt": 2,
+    "karte_texte": "P-R08-BAUSTELLE\n⚠\n×\n07:00-19:00\n–\n(offen)\n100 SI\nP-\nP-R01-VOLLZEIT\n100 SI\nLN\nRE\nLO\n0/1",
+    "warn_present": true,
+    "warn_titel": "Hinweis: Zertifikat / Arbeitszeit prüfen"
+  },
+  "ligne_supprimee": true,
+  "heures_rendues": "07:00-15:00",
+  "heures_restaurees_ecriture_ok": true,
+  "felder_apres": 2,
+  "lignes_apres": 1,
+  "mosaique_apres": {
+    "gefunden": true,
+    "karten_gesamt": 2,
+    "karte_texte": "P-R08-BAUSTELLE\n×\n07:00-15:00\n–\n(offen)\n100 SI\nLN\nRE\nLO\n0/0",
+    "warn_present": false,
+    "warn_titel": null
+  },
+  "sol_identique": false,
+  "warn_eteint_apres": true,
+  "verdikt": {
+    "ligne_parle": true,
+    "mosaique_parle": true,
+    "sol_rendu": false
+  }
+}

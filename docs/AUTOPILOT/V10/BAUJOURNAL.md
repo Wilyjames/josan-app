@@ -5163,3 +5163,41 @@ sonde sera defait dans l'heure. La ligne neuve n'a pas ete effacee ici :
 elle appartient a un tick VIVANT, et la retirer aurait ete commettre
 exactement la faute que ce jugement reproche. Elle est NOMMEE au
 registre pour que le tick qui l'a posee la reconnaisse.
+
+## 29.08 · Quatre bancs verts sur une convention que personne n'ecrivait
+
+Le defaut n°393 est mort a l'ecran de production ce matin : le chip
+« ⚠ >10h » parait desormais sur la ligne au moment meme de la saisie, et
+la pastille « ⚠ » sur la carte du mosaique pendant la violation. Les deux
+se taisaient la veille. La cause tenait en une clef : le plan ecrivait
+`alain pierre nguemnang|5`, trois lecteurs sur quatre demandaient
+`Alain Pierre Nguemnang|5`.
+
+CE QUI VAUT D'ETRE RETENU N'EST PAS LA CORRECTION, C'EST POURQUOI ELLE A
+MIS SI LONGTEMPS A VENIR. Quatre bancs couvraient ces lecteurs, et les
+quatre etaient VERTS. Ils l'etaient parce qu'ils fabriquaient eux-memes
+la carte qu'ils donnaient a lire, et qu'ils la fabriquaient dans la casse
+d'origine : `{ "Anna Weber|2": [">10h"] }`. Aucun ecrivain reel n'a jamais
+pose une telle clef. Le lecteur etait faux, la donnee de banc l'etait
+autant, et les deux erreurs s'accordaient si bien qu'elles se prouvaient
+mutuellement justes.
+
+LA REGLE QUI EN SORT : un banc qui fabrique a la main la donnee qu'un
+autre module ECRIT ne mesure pas ce module, il mesure l'idee que le
+redacteur du banc s'en faisait. Quand deux organes se parlent par une
+clef, une carte ou un identifiant, le banc doit faire ECRIRE le vrai
+ecrivain -- ici `arbzgMap(semaine)` -- et faire LIRE le vrai lecteur.
+C'est la seule forme qui casse quand la convention diverge. Et la
+convention, elle, cesse d'etre une concatenation recopiee : elle devient
+une fonction, `arbzgSchluessel`, appelee des deux cotes.
+
+Cette famille de defaut a un nom de plus, a cote du declencheur manquant
+et du garde-fou qui cache le manque : LE BANC QUI SE PARLE A LUI-MEME.
+
+Une seconde lecon, plus petite, payee dans le meme tick : le premier
+essai de la sonde de production est mort avant son nettoyage, en laissant
+le Kasten a douze heures dans le vrai plan. Restaurer « la valeur qu'on a
+lue en arrivant » aurait alors grave le semis au lieu de l'effacer. Une
+sonde qui ecrit dans la production doit connaitre l'etat d'ORIGINE, pas
+seulement celui qu'elle a trouve.
+
