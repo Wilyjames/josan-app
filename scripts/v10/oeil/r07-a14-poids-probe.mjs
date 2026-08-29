@@ -136,23 +136,37 @@ try {
   rapport.lecture = lecture;
   await page.screenshot({ path: join(repo, "r07-a14-01-grille.jpeg"), type: "jpeg", quality: 70 });
 
-  // --- Interaction sous charge : cliquer une ligne de la matrice, mesurer
-  //     le temps de reponse (ouverture de l'Unterlagenkasten, lecture seule). ---
+  // --- Interaction sous charge : cliquer une ligne NON-PAR-DEFAUT de la
+  //     matrice (K-0079/note_adoption du 28.08 : la ligne 0 est deja le
+  //     Mitarbeiter selectionne par defaut -- un clic dessus est un no-op
+  //     legitime, pas une preuve d'interaction. La ligne 2 force un VRAI
+  //     changement de selection, mesure ici pour la premiere fois). ---
+  const avantSel = await page.evaluate(() => {
+    const sel = document.querySelector(".sec select.inp");
+    return sel ? sel.value : null;
+  });
   const t1 = Date.now();
   const clicLigneOk = await page.evaluate(() => {
     const secs = [...document.querySelectorAll(".sec")];
     const secUebersicht = secs.find((s) => (s.querySelector(".sec-t") || {}).innerText.includes("ÜBERSICHT"));
-    const tr = secUebersicht ? secUebersicht.querySelector("table.tbl tbody tr") : null;
+    const tr = secUebersicht ? secUebersicht.querySelector("table.tbl tbody tr:nth-child(2)") : null;
     if (!tr) return false;
     tr.click();
     return true;
   });
   const stab2 = clicLigneOk ? await stabil(page, { maxS: 15 }) : null;
+  const apresSel = clicLigneOk ? await page.evaluate(() => {
+    const sel = document.querySelector(".sec select.inp");
+    return sel ? sel.value : null;
+  }) : null;
   rapport.interaction = {
-    clic_premiere_ligne_ok: clicLigneOk,
+    clic_deuxieme_ligne_ok: clicLigneOk,
     reponse_ms: clicLigneOk ? Date.now() - t1 : null,
     stabil_apres_clic: stab2,
     kasten_ouvert: clicLigneOk ? await page.evaluate(() => document.body.innerText.includes("UNTERLAGENKASTEN")) : null,
+    selection_avant: avantSel,
+    selection_apres: apresSel,
+    selection_a_change: !!(avantSel && apresSel && avantSel !== apresSel),
   };
   await page.screenshot({ path: join(repo, "r07-a14-02-unterlagenkasten.jpeg"), type: "jpeg", quality: 70 });
 
@@ -170,8 +184,9 @@ try {
     && lecture.lignesTable >= lecture.badgeN
     && lecture.chipsGesperrtDansTable === lecture.badgeN
     && lecture.items_avec_motifs_vides === 0
-    && rapport.interaction.clic_premiere_ligne_ok
+    && rapport.interaction.clic_deuxieme_ligne_ok
     && rapport.interaction.kasten_ouvert
+    && rapport.interaction.selection_a_change
     && rapport.console.length === 0
   ) ? "VERT" : "A_EXAMINER";
   console.log(JSON.stringify(rapport, null, 2));

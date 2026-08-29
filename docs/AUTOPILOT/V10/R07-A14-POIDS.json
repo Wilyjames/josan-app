@@ -1,36 +1,39 @@
 {
- "am": "2026-08-28T22:41:01.834Z",
+ "am": "2026-08-29T00:45:44.466Z",
  "console": [],
- "premier_rendu_ms": 9380,
+ "premier_rendu_ms": 3869,
  "stabil_1": {
-  "ms": 8640,
-  "laenge": 21381,
+  "ms": 3855,
+  "laenge": 21443,
   "ruhig": true
  },
  "lecture": {
-  "badgeTxt": "WER IST NICHT PLANBAR (69)",
-  "badgeN": 69,
-  "items_ecran": 69,
+  "badgeTxt": "WER IST NICHT PLANBAR (70)",
+  "badgeN": 70,
+  "items_ecran": 70,
   "items_avec_motifs_vides": 0,
   "motifs_par_personne": [
+   1,
    4,
    5
   ],
   "lignesTable": 75,
   "colonnesTypen": 6,
-  "chipsGesperrtDansTable": 69
+  "chipsGesperrtDansTable": 70
  },
  "interaction": {
-  "clic_premiere_ligne_ok": true,
-  "reponse_ms": 2919,
+  "clic_deuxieme_ligne_ok": true,
+  "reponse_ms": 2845,
   "stabil_apres_clic": {
-   "ms": 2848,
-   "laenge": 21381,
+   "ms": 2832,
+   "laenge": 21431,
    "ruhig": true
   },
-  "kasten_ouvert": true
+  "kasten_ouvert": true,
+  "selection_avant": "alain-pierre-nguemnang",
+  "selection_apres": "alex-nguefack",
+  "selection_a_change": true
  },
  "erreurs_console": [],
- "verdict": "VERT",
- "note_adoption": "A_EXAMINER a l'origine (lignesTable=75 != badgeN=69) : relu, ce n'est pas un ecart de l'app. La table UEBERSICHT rend une ligne par Mitarbeiter (75 = 69 nicht-planbar + 6 comptes-test P-R01-* planbar, documentes le 27.08 par le Prealable Wortlaut 174/175), le badge ne compte que les non-planbar. lignesTable >= badgeN est la relation correcte, deja verifiee. WER IST NICHT PLANBAR (69) est un fait stable depuis le 22.08 (n334, BAUJOURNAL.md l.2870), pas une mesure neuve. Sonde corrigee en consequence. Les deux captures r07-a14-01/02 sont BYTE IDENTIQUES (meme sha256) : verifie contre le code (VerwaltungBereich.jsx l.85, maId = useState(mitarbeiter[0].id)) — la ligne cliquee (premiere de la table, donc mitarbeiter[0]) EST DEJA le Mitarbeiter selectionne par defaut, le clic est un no-op legitime, aucun changement attendu. Pas une preuve d'interaction reelle (a rejouer sur une ligne non-par-defaut si une sonde future veut prouver le clic), mais pas un defaut. AUCUN DEFAUT NEUF."
+ "verdict": "VERT"
 }
