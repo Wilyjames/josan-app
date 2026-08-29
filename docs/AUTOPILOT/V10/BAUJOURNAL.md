@@ -5297,3 +5297,35 @@ plus vrai a force d'etre reecrit en entier.
 
 R01 reste BLOCKED, memes trois restes structurels, sans quinzieme
 reformulation integrale d'un fait deja mur (Wortlaut 178/186).
+
+
+## 29.08.2026 (R07, tick sonnet, MESURE) : UN CHIP MAJUSCULE PAR CSS TROMPE innerText -- LA SONDE CHERCHAIT "geliefert", L'ECRAN RENDAIT "GELIEFERT"
+
+TEST 39 A13 (trace Schulung/PSA, K-0263/n421) : le banc cherchait la
+Bestellung a supprimer par `tr.innerText.includes(artNom) &&
+tr.innerText.includes("geliefert")` -- exactement le motif deja utilise
+avec succes par K-0176/K-0252 (A11). Cette fois le clic de nettoyage
+n'a rien trouve, silencieusement (`if (clicSuppBestOk) {...}` sans
+`throw`), et la Bestellung + sa Kostenposition sont restees en
+production le temps du tick. Cause : le chip `.kf-chip` porte un
+`text-transform` CSS (voir styles.js) qui rend "GELIEFERT" a l'ecran ;
+`element.innerText` reflete le texte APRES transformation visuelle
+(contrairement a `textContent`, qui aurait garde "geliefert"). Un
+selecteur de nettoyage qui filtre sur un MOT D'ETAT affiche doit donc
+comparer en case-insensible (`.toUpperCase()` des deux cotes), jamais
+supposer que la casse du code source survit au rendu. Nettoye par un
+second banc (scripts/v10/tmp/r07-a13-nettoyage.mjs), contre-epreuve
+verte. A11 avait eu de la chance : son texte de recherche ("geliefert")
+etait a la fois le statut ET un mot du bouton "📦 geliefert" (qui,
+lui, ne subit AUCUN text-transform) -- deux occurrences dans la meme
+ligne, une seule doit correspondre. Ici le bouton avait deja disparu
+(post-livraison), ne laissant que le chip transforme : le piege n'est
+visible qu'apres le premier succes qui l'a masque.
+
+Meme tick, deuxieme lecon (deja versee une fois par K-0262, reconfirmee
+ici) : sous forte concurrence de workers sur le meme arbre, le champ
+libre `defekt` (n-numeros) n'a AUCUNE protection de collision -- trois
+ticks (R07/R11/R12) ont chacun lu "n418" comme dernier numero dans la
+meme fenetre de quelques secondes et pris tous les trois "n419".
+K-0265 resout la troisieme collision (K-0263 -> n421). Un re-grep juste
+avant l'ecriture finale du konstat reduit le risque sans l'annuler.
