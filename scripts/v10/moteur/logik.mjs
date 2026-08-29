@@ -349,3 +349,15 @@ export const REVIER_SCHLUESSEL = /^R\d{1,2}$/;
 export function istRevierSchluessel(k) {
   return REVIER_SCHLUESSEL.test(String(k ?? "").trim());
 }
+
+// L'ECLUSE DU NAVIGATEUR (29.08, decision de Wilfrid). Un Chrome de mesure
+// pese plusieurs centaines de mega-octets ; six mesureurs en parallele n'y
+// tiennent pas sur une machine de 7,2 Go, et le worker qui manque de memoire
+// renonce a l'ecran pour lire du code. Mesure du 29.08 : NEUF rubriques ont
+// ainsi ete rendues « vertes » sans avoir jamais ete jouees.
+//
+// La regle de Wilfrid ne bouge pas : SIX Reviere tournent toujours. Ce qui
+// se serialise, c'est le seul objet qui ne supporte pas d'etre six fois la.
+// Le plafond est court a dessein : un tick qui garde le navigateur plus de
+// 25 minutes affame les cinq autres, et c'est alors lui l'anomalie.
+export const SCHLEUSE_CHROME_MAX_MIN = 25;

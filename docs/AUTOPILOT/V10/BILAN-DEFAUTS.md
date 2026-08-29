@@ -2,17 +2,23 @@
 
 Etat mesure le 29.08.2026 au registre `docs/AUTOPILOT/V10/REGISTER/KONSTATE.jsonl`.
 
-Un defaut est une clef du registre qui a porte un constat. Un rapport, lui, est un test
-qui passe et ne demande aucune correction : il n'entre pas dans ces comptes.
+Un defaut est une clef qui a porte un constat et que personne n'a requalifiee ensuite.
+Un rapport est un test qui passe et ne demande aucune correction : il n'entre pas dans
+ces comptes. Un constat requalifie en rapport (art `eingeordnet`) n'a jamais ete un defaut,
+et il est compte comme le moteur lui-meme le compte.
 
 | | |
 |---|---|
-| Defauts distincts | **156** |
-| Clos | **82** |
-| Encore en file | 74 |
-| Rapports (tests verts) | 81 |
+| Defauts reels | **142** |
+| Clos | **69** |
+| Encore en file | **73** |
+| Rapports | 115 |
 
-## Les defauts clos (82)
+## Les defauts clos (69)
+
+### HORS REVIER (1)
+
+1. `outil|garde-migrations`  l'outil garde-migrations sort rouge (exit 1)
 
 ### OEIL (3)
 
@@ -20,11 +26,15 @@ qui passe et ne demande aucune correction : il n'entre pas dans ces comptes.
 2. `oeil|anmeldung.arbeitsplatz.hell|pixels`  l'Oeil voit pixels rouge sur anmeldung
 3. `oeil|anmeldung.arbeitsplatz.dunkel|pixels`  l'Oeil voit pixels rouge sur anmeldung
 
+### OUTILLAGE DU MOTEUR (1)
+
+1. `schirm|anmeldung-formular`  la sonde anmeldung-formular est ROUGE en production
+
 ### PORTE (1)
 
 1. `porte|schirm-rapport-partage-ecrase-la-trace`  SCHIRM-LETZTER-LAUF.json est UN SEUL fichier pour tous les appelants (ronde couloir A, Porte P5, Porte P7). Mesure du 28.08 : le P7 ROUGE de 10:17 (warnings pdf.js standardFontDataUrl sur un
 
-### R01 (36)
+### R01 (37)
 
 1. `L209|P0|anmeldung-formular-part-pas`  HERITE du lot L209 (22.08), classe P0 et BLOCAGE DE CAMPAGNE : trois soumissions du formulaire de connexion, aucune requete d authentification ne part, aucun message d erreur. Tant qu il tie
 2. `n364|profil-nest-pas-session`  Un profil de navigateur PRESENT tenait lieu de session VIVANTE
@@ -44,39 +54,34 @@ qui passe et ne demande aucune correction : il n'entre pas dans ces comptes.
 16. `n377|lohn-grundlage-legacy-affiche-la-clef-minuscule-au-lieu-du-nom`  L'ÉCRAN LEGACY « LOHN-GRUNDLAGE » (Lohn-Monat, vue historique) AFFICHE LE NOM DE CHAQUE MITARBEITER EN MINUSCULES, PAS SON NOM RÉEL
 17. `n378|un-export-du-lohn-ne-laisse-aucune-trace-au-verlauf`  UN EXPORT DU LOHN-MONAT NE LAISSE AUCUNE TRACE AU VERLAUF (WER HAT WAS GETAN), CONTRAIREMENT A LA PROMESSE DE A13 ("chaque export laisse qui et quand")
 18. `n379|le-jeton-en-storage-est-un-corps-et-le-coffre-le-prend-pour-une-session`  LE GARDE-SESSION DU MOTEUR DECLARE << VIVANTE >> DEVANT UN ECRAN QUI MONTRE LE FORMULAIRE DE CONNEXION, ET LE COFFRE REFUSE ALORS DE SE CONNECTER
-19. `n380|un-refus-de-trop-tombait-dans-le-sac-du-bruit-jamais-declare`  konsoleSortieren (scripts/v10/gemeinsam
-20. `n381|le-couloir-A-deposait-un-constat-muet-sur-sa-propre-cause`  Le couloir A de la ronde (scripts/v10/moteur/ronde
-21. `n382|les-entetes-de-groupe-du-menu-lateral-sous-44px-au-pouce`  SUR HANDY (375px), LES BOUTONS D'EN-TÊTE DE GROUPE DU MENU LATÉRAL (
-22. `n383|un-plafond-d-affichage-muet-se-lit-comme-une-liste-complete`  La phrase de l'assertion L2 (lohn-ecran-oeil
-23. `n384|la-marche-P7-rougit-pour-le-cache-pas-pour-le-code`  La marche P7 de la Porte (SCHIRM --produktion, le verdict de production) rougit sur la sonde lohn-panne pour une cause etrangere au code qu'elle juge
-24. `n385|trente-cibles-sous-44px-hors-du-lohn-jamais-balayees`  Hors du Lohn, la loi du pouce (L2) n'a jamais ete balayee, et le premier balayage en trouve TRENTE cibles interactives sous 44 px sur quatre ecrans seulement 
-25. `schirm|lohn-ecran-oeil`  la sonde lohn-ecran-oeil est ROUGE en production
-26. `n386|mille-sept-cent-cinquante-et-une-cibles-sous-44px-dans-les-stammdaten`  Les Stammdaten, rendues telles quelles a 375 px, portent 1751 cibles interactives sous 44 px (1755 avant le correctif du n385, qui en a fait tomber quatre au passage)
-27. `n370|les-taux-horaires-vivent-hors-de-la-serrure-de-la-paie`  A JOUER PAR LE MOTEUR — Wilfrid a rendu la main le 28
-28. `n387|les-instruments-attendaient-une-duree-au-lieu-du-fait-qu-ils-allaient-lire`  TROIS INSTRUMENTS DE LA MAISON DORMENT UN TEMPS FIXE PUIS LISENT L ECRAN, ET RENDENT DONC LEUR VERDICT AU HASARD
-29. `schirm|lohn-wortlaut35-psa-code`  la sonde lohn-wortlaut35-psa-code est ROUGE en production
-30. `R01|a7-vrai-401-technique-neuve-tentee-bloquee-par-saturation-memoire-machine`  A7 (LA PANNE), LE SOUS-BORD 401 -- TROISIEME TENTATIVE, TECHNIQUE NEUVE ECRITE ET COMMITTEE, MESURE BLOQUEE PAR L'ETAT DE LA MACHINE (28
-31. `R01|a7-sous-bord-401-cinquieme-verification-session-maitre-totalement-absente`  A7 (LA PANNE), LE SOUS-BORD 401 -- CINQUIEME TENTATIVE, ET LA CAUSE CHANGE DE NATURE 
-32. `R01|a7-sous-bord-401-coffre-auto-reconnexion-tentee-session-non-persistante`  A7 SOUS-BORD 401 -- LA PORTE SANCTIONNEE DE RECONNEXION AUTOMATIQUE (Wortlaut 181, scripts/v10/oeil/sitzung-coffre
-33. `R01|a7-sous-bord-401-joue-par-connexion-directe-vrai-401-vraie-deconnexion-sol-propre`  A7 (LA PANNE), TROISIEME BORD (ECRITURE PENDANT UN VRAI 401), JOUE ET FERME, SANS DEFAUT
-34. `R01|a7-sous-bord-401-un-vrai-401-reproduit-et-mesure-aucun-defaut`  A7 (LA PANNE), LE TROISIEME BORD -- UN VRAI 401 SERVEUR REPRODUIT ET MESURE EN PRODUCTION (28
-35. `R01|a12-schicht-a-cheval-minuit-mois-tentative-bloquee-saturation-machine`  TENTATIVE DE FABRIQUER LE DERNIER BORD OUVERT D'A12 (LE TEMPS) 
-36. `R01|n428-refus-collision-jamais-relu-ecrase-stundenloehne-de-lautre-onglet`  TICK DE JUGEMENT (opus, 29
+19. `schirm|netzwerk-ohne-sitzung`  la sonde netzwerk-ohne-sitzung est ROUGE en production
+20. `n380|un-refus-de-trop-tombait-dans-le-sac-du-bruit-jamais-declare`  konsoleSortieren (scripts/v10/gemeinsam
+21. `n381|le-couloir-A-deposait-un-constat-muet-sur-sa-propre-cause`  Le couloir A de la ronde (scripts/v10/moteur/ronde
+22. `n382|les-entetes-de-groupe-du-menu-lateral-sous-44px-au-pouce`  SUR HANDY (375px), LES BOUTONS D'EN-TÊTE DE GROUPE DU MENU LATÉRAL (
+23. `n383|un-plafond-d-affichage-muet-se-lit-comme-une-liste-complete`  La phrase de l'assertion L2 (lohn-ecran-oeil
+24. `n384|la-marche-P7-rougit-pour-le-cache-pas-pour-le-code`  La marche P7 de la Porte (SCHIRM --produktion, le verdict de production) rougit sur la sonde lohn-panne pour une cause etrangere au code qu'elle juge
+25. `n385|trente-cibles-sous-44px-hors-du-lohn-jamais-balayees`  Hors du Lohn, la loi du pouce (L2) n'a jamais ete balayee, et le premier balayage en trouve TRENTE cibles interactives sous 44 px sur quatre ecrans seulement 
+26. `schirm|lohn-ecran-oeil`  la sonde lohn-ecran-oeil est ROUGE en production
+27. `n386|mille-sept-cent-cinquante-et-une-cibles-sous-44px-dans-les-stammdaten`  Les Stammdaten, rendues telles quelles a 375 px, portent 1751 cibles interactives sous 44 px (1755 avant le correctif du n385, qui en a fait tomber quatre au passage)
+28. `n370|les-taux-horaires-vivent-hors-de-la-serrure-de-la-paie`  A JOUER PAR LE MOTEUR — Wilfrid a rendu la main le 28
+29. `n387|les-instruments-attendaient-une-duree-au-lieu-du-fait-qu-ils-allaient-lire`  TROIS INSTRUMENTS DE LA MAISON DORMENT UN TEMPS FIXE PUIS LISENT L ECRAN, ET RENDENT DONC LEUR VERDICT AU HASARD
+30. `schirm|lohn-wortlaut35-psa-code`  la sonde lohn-wortlaut35-psa-code est ROUGE en production
+31. `R01|a7-vrai-401-technique-neuve-tentee-bloquee-par-saturation-memoire-machine`  A7 (LA PANNE), LE SOUS-BORD 401 -- TROISIEME TENTATIVE, TECHNIQUE NEUVE ECRITE ET COMMITTEE, MESURE BLOQUEE PAR L'ETAT DE LA MACHINE (28
+32. `R01|a7-sous-bord-401-cinquieme-verification-session-maitre-totalement-absente`  A7 (LA PANNE), LE SOUS-BORD 401 -- CINQUIEME TENTATIVE, ET LA CAUSE CHANGE DE NATURE 
+33. `R01|a7-sous-bord-401-coffre-auto-reconnexion-tentee-session-non-persistante`  A7 SOUS-BORD 401 -- LA PORTE SANCTIONNEE DE RECONNEXION AUTOMATIQUE (Wortlaut 181, scripts/v10/oeil/sitzung-coffre
+34. `R01|a7-sous-bord-401-joue-par-connexion-directe-vrai-401-vraie-deconnexion-sol-propre`  A7 (LA PANNE), TROISIEME BORD (ECRITURE PENDANT UN VRAI 401), JOUE ET FERME, SANS DEFAUT
+35. `R01|a7-sous-bord-401-un-vrai-401-reproduit-et-mesure-aucun-defaut`  A7 (LA PANNE), LE TROISIEME BORD -- UN VRAI 401 SERVEUR REPRODUIT ET MESURE EN PRODUCTION (28
+36. `R01|a12-schicht-a-cheval-minuit-mois-tentative-bloquee-saturation-machine`  TENTATIVE DE FABRIQUER LE DERNIER BORD OUVERT D'A12 (LE TEMPS) 
+37. `R01|n428-refus-collision-jamais-relu-ecrase-stundenloehne-de-lautre-onglet`  TICK DE JUGEMENT (opus, 29
 
-### R07 (12)
+### R07 (6)
 
 1. `R07|la-schulung-verrouille-reellement-le-planning-refus-de-zuweisung-confirme-a-lecran`  FRONTIERE NOMMEE PAR LE TICK PRECEDENT (KAMPAGNE-STAND R07, commit c988f2c0) FRANCHIE CE TICK (MESURE, sonnet), Wortlaut 72 point 2 + entree 165, TEST 39 A12
-2. `R07|le-medical-loeschbar-entree-74-clique-et-confirme-vert-a-lecran`  Continuation du dossier R07 (K-0079) 
-3. `R07|wer-ist-nicht-planbar-suivi-de-bout-en-bout-blocage-refus-deblocage-acceptation`  Continuation du dossier R07 (K-0079, K-0090) 
-4. `R07|cycle-de-vie-dun-document-etalon-n180-lhistorique-perime-ne-punit-pas-le-double-perime-alarme-avec-le-plus-recent`  Continuation du dossier R07 (K-0079, K-0090, K-0097) 
-5. `R07|categorie-hors-catalogue-etalon-n324-rejoue-en-campagne-zero-chaine-pflicht-bloque-debloque-supprime`  Continuation du dossier R07 (K-0079, K-0090, K-0097, K-0101) 
-6. `R07-A1|verwaltung-bouton-bascule-pflicht-introuvable-sonde-non-tranchee`  ADOPTION d'une sonde de MESURE laissee par un tick mort (r07-a1-droits-dokumente-probe
-7. `R07-A4|declencheurs-60-30-7-jours-veille-abgelaufen-et-contre-epreuve-vertes-a-lecran`  ADOPTION d'une sonde de MESURE laissee par un tick mort (r07-a4-echeance-declencheur, script deja committe, rapport et captures jamais committes) 
-8. `R07|couloir-r07-session-perdue-refus-de-la-derivation-du-maitre-bloque-tout-lecran`  R07, TENTATIVE A6 (LA REPETITION) — LE COULOIR N'A PLUS DE SESSION, ET LA DERIVATION DEPUIS LE MAITRE NE L'A PAS RENDUE
-9. `R07-A9|grille-des-69-defile-dans-son-cadre-au-telephone-instrument-corrige`  TEST 38 A9 (L'ECRAN — matrice de l'Oeil, ecrans authentifies, telephone) JOUE ENTIEREMENT en production sur le compte de role 'master' (connexion directe ephemere par coffre DPAPI, contourne
-10. `R07|a11-psa-bestellung-lieferung-buchen-ne-met-rien-a-jour`  RUBRIQUE A11 (L ARGENT), VOLET PSA & KLEIDUNG, JOUEE EN PRODUCTION PAR UN WORKER MORT (arbre non commite trouve en tete de ce tick, adopte apres lecture complete du rapport et du script) -- 
-11. `R07|a11-semis-psa-artikel-bestellung-reste-en-production-nettoyage-bloque`  Semis jetable P-R07-A11-KETTE-ARTIKEL (bestand 5, mindest 2) et sa Bestellung liee (menge 10, 88,20 EUR, statut offen) restes en PRODUCTION apres l echec de la sonde r07-a11-argent-probe
-12. `R07-A10|la-sonde-du-medical-supprimait-un-document-reel-du-fixture-au-lieu-de-son-marqueur`  TICK DE JUGEMENT (opus, 29
+2. `R07-A1|verwaltung-bouton-bascule-pflicht-introuvable-sonde-non-tranchee`  ADOPTION d'une sonde de MESURE laissee par un tick mort (r07-a1-droits-dokumente-probe
+3. `R07|couloir-r07-session-perdue-refus-de-la-derivation-du-maitre-bloque-tout-lecran`  R07, TENTATIVE A6 (LA REPETITION) — LE COULOIR N'A PLUS DE SESSION, ET LA DERIVATION DEPUIS LE MAITRE NE L'A PAS RENDUE
+4. `R07|a11-psa-bestellung-lieferung-buchen-ne-met-rien-a-jour`  RUBRIQUE A11 (L ARGENT), VOLET PSA & KLEIDUNG, JOUEE EN PRODUCTION PAR UN WORKER MORT (arbre non commite trouve en tete de ce tick, adopte apres lecture complete du rapport et du script) -- 
+5. `R07|a11-semis-psa-artikel-bestellung-reste-en-production-nettoyage-bloque`  Semis jetable P-R07-A11-KETTE-ARTIKEL (bestand 5, mindest 2) et sa Bestellung liee (menge 10, 88,20 EUR, statut offen) restes en PRODUCTION apres l echec de la sonde r07-a11-argent-probe
+6. `R07-A10|la-sonde-du-medical-supprimait-un-document-reel-du-fixture-au-lieu-de-son-marqueur`  TICK DE JUGEMENT (opus, 29
 
 ### R08 (8)
 
@@ -89,21 +94,11 @@ qui passe et ne demande aucune correction : il n'entre pas dans ces comptes.
 7. `R08|test14-classement-probe-echoue-inconclusif-diagnostic-bloque-par-saturation-memoire-severe`  DIXIEME MAIN R08 (MESURE, sonnet, 28/29
 8. `R08|n409-classement-par-qualification-exclut-au-lieu-de-reculer-sans-disparaitre`  RESERVE FERMEE (Wortlaut 30, ouverte K-0076, precisee K-0083) 
 
-### R11 (13)
+### R11 (3)
 
 1. `R11|le-prealable-materiel-etait-faux-negatif-la-sonde-lisait-baustellenadr`  LE PREALABLE MATERIEL (R11-PREALABLE
 2. `R11|la-bascule-positive-de-lancienete-branche-alter-du-radar-confirmee-a-lecran`  LES RESERVES l.180 ET l.221 (docs/TEST-ULTIME/RETEST-QUEUE.md) ET LA BRANCHE « alter » DE l.21 SONT TRANCHEES, PAR LE TEMPS SEUL — AUCUN GESTE METIER, AUCUNE FABRICATION. Le temoin natif P-T
 3. `R11|la-boite-de-suppression-dun-article-dinventaire-ne-nomme-pas-sa-cible`  RETEST-QUEUE.md l.222 (mesuree le 22.08 en fermant le TEST 66, jamais nommee n<NNN> a ce moment-la — motif ecrit : « la racine de ce tick etait ailleurs ») REJOUEE CE TICK (MESURE, sonnet), 
-4. `R11|test-61-umbuchung-a-vers-b-wortlaut-124-jouee-a-lecran-verte`  TEST 61 (UMBUCHUNG A -> B) joue a l ecran en PRODUCTION, profil Administrator, sur temoin natif 
-5. `R11|test-60-qr-et-etiquettes-jouee-a-lecran-verte-clause-einzel-qr-en-reserve`  TEST 60 (QR ET ETIQUETTES) joue a l ecran en PRODUCTION, profil Administrator, sur temoin natif P-TEST40-Kegel (article Sonstiges, non serialise, 10 pieces / M-DAFD86)
-6. `R11|test24-kein-material-erfasst-ne-separe-pas-ses-deux-causes-close-par-semis-et-lecture`  RETEST-QUEUE.md l.35 (TEST 24, P3, n°190) FERMEE : "Kein Material erfasst" ne separe pas ses deux causes, PROUVE a l'ecran et non plus suppose. LECTURE PURE D'ABORD : les 11 semaines reelles
-7. `R11|test-24-a5-bord-quantite-zero-ausgabe-rueckgabe-jouee-a-lecran-verte`  RUBRIQUE A5 (LES BORDS), point quantite zero, joue a l ecran en PRODUCTION, profil Administrator, sur temoin natif P-TEST40-Kegel / P-R11-BAU (1 draussen, persistant depuis TEST 61 / K-0100)
-8. `R11|rubrique-a1-droits-du-lieu-sur-material-qr-cinq-roles-jouee-a-lecran-verte`  RUBRIQUE A1 (LES DROITS DU LIEU) jouee a l ecran en PRODUCTION sur Material/Material-QR, avec les CINQ comptes de role reels crees le 28
-9. `R11|rubrique-a2-chiffre-suivi-de-bout-en-bout-rendue-jouee-a-lecran-verte`  RUBRIQUE A2 (UN CHIFFRE SUIVI DE BOUT EN BOUT) jouee a l'ecran en PRODUCTION, profil master/Administrator, sur le temoin natif P-TEST40-Kegel / T12-C (le meme article deja etiquete au TEST 6
-10. `R11|test-66-materiel-dune-schicht-annulee-et-cascade-wortlaut-124-jouee-a-lecran-verte`  TEST 66 (MATERIEL D'UNE SCHICHT ANNULEE ET RADARS) + Wortlaut 124 clauses B/C (la cascade qui agit) rejoues a l'ecran en PRODUCTION, profil Administrator, sur temoin natif P-R11-BAU (KW35, d
-11. `R11|rubrique-a6-repetition-double-storno-et-f5-en-pleine-remise-jouees-a-lecran-vertes`  RUBRIQUE A6 (LA REPETITION) jouee a l ecran en PRODUCTION, profil master (compte de role DPAPI, jamais l identite de Wilfrid), sur le temoin P-A3-ZYKLUS-KABEL (cree K-0119) / P-R11-BAU (K-00
-12. `R11|rubrique-a13-la-trace-journal-complet-qui-porte-motif-acteur-jouee-a-lecran-verte`  RUBRIQUE A13 (LA TRACE) jouee en LECTURE SEULE sur les deux temoins natifs les plus charges du dossier -- P-TEST40-Kegel (76 mouvements reels, TEST60/61/A2/A6 et leurs re-mesures) et P-A3-ZY
-13. `R11|rubrique-a11-largent-lagerwert-fidele-a-bestand-x-preis-jouee-a-lecran-verte`  RUBRIQUE A11 (L'ARGENT), quatorzieme main R11 (MESURE, sonnet, 29
 
 ### R12 (8)
 
@@ -120,44 +115,39 @@ qui passe et ne demande aucune correction : il n'entre pas dans ces comptes.
 
 1. `schirm|cadre-proben-process-exit-tue-le-lauf`  SCHIRM MOURAIT AVANT D AVOIR MESURE, DEPUIS UNE JOURNEE
 
-## Les defauts encore en file (74)
-
-### HORS REVIER (1)
-
-1. `outil|garde-migrations`  l'outil garde-migrations sort rouge (exit 1)
+## Les defauts encore en file (73)
 
 ### OEIL (1)
 
 1. `oeil|axe-des-themes-inerte-trois-cellules-doubles`  n°424 — L AXE DES THEMES DE L OEIL ETAIT INERTE 
 
-### Outillage du moteur (14)
+### OUTILLAGE DU MOTEUR (13)
 
-1. `schirm|anmeldung-formular`  la sonde anmeldung-formular est ROUGE en production
-2. `schirm|lohn-ohne-sitzung`  la sonde lohn-ohne-sitzung est ROUGE en production
-3. `porte|2026-08-28`  la Porte est ROUGE au rejeu de cadence
-4. `schirm|lohn-a1-freigabe-gesperrt`  la sonde lohn-a1-freigabe-gesperrt est ROUGE en production
-5. `moteur|schleuse-mess-verrou-juge-par-son-age-jamais-par-son-pid`  DEFAUT NEUF n397 — LA FENETRE DE MESURE A LAISSE DEUX PORTES TOURNER EN MEME TEMPS, CHACUNE CROYANT LA TENIR SEULE
-6. `oeil|ecart-de-pixels-flottant-jamais-la-meme-cellule`  L ECART DE PIXELS DE L OEIL SE DEPLACE D UN LAUF A L AUTRE — donc il ne mesure pas une regression, il mesure du bruit
-7. `oeil|rectification-le-flottement-n-est-pas-du-bruit-d-instrument`  RECTIFICATION DE MON PROPRE CONSTAT (Claude, 28
-8. `porte|rouge-fantome-quand-un-autre-worker-ecrit-pendant-le-lauf`  LA PORTE REND DES ROUGES FANTOMES QUAND ELLE TOURNE PENDANT QU UN AUTRE WORKER ECRIT DANS LE MEME ARBRE
-9. `porte|les-scripts-jetables-des-workers-cassent-le-lint`  DEUXIEME ROUGE FANTOME, MEME FAMILLE QUE LE PREMIER
-10. `moteur|le-decoupage-188-ne-produit-pas-son-effet-sur-K-0074`  LE WORTLAUT 188 EST ECRIT, RECU, ET SANS EFFET (mesure du 29
-11. `porte|deux-portes-concurrentes-sur-le-meme-arbre`  DEUX PROCESSUS porte.mjs VIVANTS EN MEME TEMPS, mesure le 29.08 a 02h08 : pid 24532 (ne 01:56) et pid 7964 (ne 02:01). L ecluse MESS empeche le POOL d ecrire pendant qu une Porte mesure, mai
-12. `moteur|la-boucle-de-surveillance-se-fige-le-timeout-mord-3h-trop-tard`  LE TIMEOUT DE 75 MIN A MIS 3 H 26 A MORDRE (mesure du 29
-13. `moteur|retrait-du-constat-boucle-figee-la-machine-etait-eteinte`  RETRAIT PAR SON AUTEUR DU CONSTAT « la boucle de surveillance se fige » (depose quelques minutes plus tot le 29
-14. `porte|2026-08-29`  la Porte est ROUGE au rejeu de cadence
+1. `schirm|lohn-ohne-sitzung`  la sonde lohn-ohne-sitzung est ROUGE en production
+2. `porte|2026-08-28`  la Porte est ROUGE au rejeu de cadence
+3. `schirm|lohn-a1-freigabe-gesperrt`  la sonde lohn-a1-freigabe-gesperrt est ROUGE en production
+4. `moteur|schleuse-mess-verrou-juge-par-son-age-jamais-par-son-pid`  DEFAUT NEUF n397 — LA FENETRE DE MESURE A LAISSE DEUX PORTES TOURNER EN MEME TEMPS, CHACUNE CROYANT LA TENIR SEULE
+5. `oeil|ecart-de-pixels-flottant-jamais-la-meme-cellule`  L ECART DE PIXELS DE L OEIL SE DEPLACE D UN LAUF A L AUTRE — donc il ne mesure pas une regression, il mesure du bruit
+6. `oeil|rectification-le-flottement-n-est-pas-du-bruit-d-instrument`  RECTIFICATION DE MON PROPRE CONSTAT (Claude, 28
+7. `porte|rouge-fantome-quand-un-autre-worker-ecrit-pendant-le-lauf`  LA PORTE REND DES ROUGES FANTOMES QUAND ELLE TOURNE PENDANT QU UN AUTRE WORKER ECRIT DANS LE MEME ARBRE
+8. `porte|les-scripts-jetables-des-workers-cassent-le-lint`  DEUXIEME ROUGE FANTOME, MEME FAMILLE QUE LE PREMIER
+9. `moteur|le-decoupage-188-ne-produit-pas-son-effet-sur-K-0074`  LE WORTLAUT 188 EST ECRIT, RECU, ET SANS EFFET (mesure du 29
+10. `porte|deux-portes-concurrentes-sur-le-meme-arbre`  DEUX PROCESSUS porte.mjs VIVANTS EN MEME TEMPS, mesure le 29.08 a 02h08 : pid 24532 (ne 01:56) et pid 7964 (ne 02:01). L ecluse MESS empeche le POOL d ecrire pendant qu une Porte mesure, mai
+11. `moteur|la-boucle-de-surveillance-se-fige-le-timeout-mord-3h-trop-tard`  LE TIMEOUT DE 75 MIN A MIS 3 H 26 A MORDRE (mesure du 29
+12. `moteur|retrait-du-constat-boucle-figee-la-machine-etait-eteinte`  RETRAIT PAR SON AUTEUR DU CONSTAT « la boucle de surveillance se fige » (depose quelques minutes plus tot le 29
+13. `porte|2026-08-29`  la Porte est ROUGE au rejeu de cadence
 
 ### R01 (9)
 
-1. `schirm|netzwerk-ohne-sitzung`  la sonde netzwerk-ohne-sitzung est ROUGE en production
-2. `R01|transversal-du-lieu-concurrence-konditionen-jouee-verte-optimistic-concurrency-tient`  ADOPTION D UN TICK R01 MORT, PUIS IV
-3. `R01|a1-matrice-roles-ecrit-cloture-lohn-lecture-seule-einsatzleiter-vertes-a-lecran`  A1 (LES DROITS DU LIEU) — la moitie ECRITURE/CLOTURE de la matrice des roles, jouee a l ecran en PRODUCTION, en complement de rollen-probe
-4. `R01|a1-matrice-complete-master-chefin-verwaltung-vertes-a-lecran`  A1 (LES DROITS DU LIEU) — LA MATRICE ACHEVEE 
-5. `R01|a1-lohn-freigabe-verrouillee-documents-bandeau-et-refus-decriture-verte-a-lecran`  A1 (LES DROITS DU LIEU) — LA LOHN-FREIGABE VERROUILLEE PAR LES DOCUMENTS, MESUREE ET VERTE (26/26)
-6. `R01|a1-volet-reseau-ecriture-refusee-par-ecran-et-par-base-verte`  A1 (LES DROITS DU LIEU) — LE VOLET RÉSEAU, JOUÉ ET VERT (8/8, deux fois de suite en PRODUCTION)
-7. `R01|n404-ausstand-ne-distingue-pas-session-morte-de-hors-ligne-renvoi-silencieux`  DEFAUT n404, OUVERT -- LA FILE HORS LIGNE RENVOIE AUSSI CE QU'ELLE AURAIT DU LAISSER MORT
-8. `R01|transversal-du-lieu-integrite-suppression-regle-pendant-export-jouee-verte-a-lecran`  IV. LE TRANSVERSAL DU LIEU (INTEGRITE), premier item -- "supprimer une regle pendant qu'un export tourne" -- JOUE ET VERT en production, sonde neuve et committee scripts/v10/schirm/proben/lo
-9. `R01|n404-test339-kette14-le-renvoi-sans-reconfirmation-est-code-en-dur-comme-attendu`  n404 (K-0169), COMPLEMENT DE MESURE -- LE BANC n339 N'EST PAS SILENCIEUX SUR CE CHEMIN, IL AFFIRME LE CONTRAIRE DE CE QUE n404 DEMANDE
+1. `R01|transversal-du-lieu-concurrence-konditionen-jouee-verte-optimistic-concurrency-tient`  ADOPTION D UN TICK R01 MORT, PUIS IV
+2. `R01|a1-matrice-roles-ecrit-cloture-lohn-lecture-seule-einsatzleiter-vertes-a-lecran`  A1 (LES DROITS DU LIEU) — la moitie ECRITURE/CLOTURE de la matrice des roles, jouee a l ecran en PRODUCTION, en complement de rollen-probe
+3. `R01|a1-matrice-complete-master-chefin-verwaltung-vertes-a-lecran`  A1 (LES DROITS DU LIEU) — LA MATRICE ACHEVEE 
+4. `R01|a1-lohn-freigabe-verrouillee-documents-bandeau-et-refus-decriture-verte-a-lecran`  A1 (LES DROITS DU LIEU) — LA LOHN-FREIGABE VERROUILLEE PAR LES DOCUMENTS, MESUREE ET VERTE (26/26)
+5. `R01|a1-volet-reseau-ecriture-refusee-par-ecran-et-par-base-verte`  A1 (LES DROITS DU LIEU) — LE VOLET RÉSEAU, JOUÉ ET VERT (8/8, deux fois de suite en PRODUCTION)
+6. `R01|n404-ausstand-ne-distingue-pas-session-morte-de-hors-ligne-renvoi-silencieux`  DEFAUT n404, OUVERT -- LA FILE HORS LIGNE RENVOIE AUSSI CE QU'ELLE AURAIT DU LAISSER MORT
+7. `R01|transversal-du-lieu-integrite-suppression-regle-pendant-export-jouee-verte-a-lecran`  IV. LE TRANSVERSAL DU LIEU (INTEGRITE), premier item -- "supprimer une regle pendant qu'un export tourne" -- JOUE ET VERT en production, sonde neuve et committee scripts/v10/schirm/proben/lo
+8. `R01|n404-test339-kette14-le-renvoi-sans-reconfirmation-est-code-en-dur-comme-attendu`  n404 (K-0169), COMPLEMENT DE MESURE -- LE BANC n339 N'EST PAS SILENCIEUX SUR CE CHEMIN, IL AFFIRME LE CONTRAIRE DE CE QUE n404 DEMANDE
+9. `R01|n429-stammdatenschreiben-ecrit-toujours-deux-cles-le-bandeau-en-compte-deux`  n°429 — UN SEUL TAUX ÉDITÉ, DEUX CLÉS ÉCRITES, LE BANDEAU EN COMPTE DEUX (R01 · A7, LA PANNE)
 
 ### R07 (8)
 
@@ -170,7 +160,7 @@ qui passe et ne demande aucune correction : il n'entre pas dans ces comptes.
 7. `R07-A5|gruppenschulung-alle-ne-verrouille-personne-a-la-planification`  TREIZIEME MAIN R07, TEST 39 A5 (LES BORDS, jamais joue jusqu'ici, K-0263/K-0265) JOUEE EN PRODUCTION (role master, pilote officiel fahrer
 8. `R07-A10|fahrer-ecran-rechargement-force-sur-splash-mort-et-rejeu-k-0090-reconfirme-vert`  ADOPTION d'un tick de jugement mort (arbre non committe, trouve a l'ouverture du tick R11 suivant) 
 
-### R08 (10)
+### R08 (11)
 
 1. `R08|test13x24-semaine-a-cheval-nouvel-an-creee-depuis-ubersicht-et-copiee-vide-confirmee`  Continuation du dossier R08 (dernier K-0089) 
 2. `R08|test-23-team-vom-vortag-etalon-n189-confirme-sur-sol-p-frais`  TEST 23 (TEAM VOM VORTAG) joue a l'ecran en PRODUCTION, profil master, sur sol 100% P-* (PREREQUIS du dossier R08 respecte 
@@ -182,6 +172,7 @@ qui passe et ne demande aucune correction : il n'entre pas dans ces comptes.
 8. `R08|n412-ancre-du-futur-wochen-uebersicht-plan-index-derape-jusqu-en-2078`  TEST 22 (planification longue duree), volet reste "semaines a cheval sur deux mois" 
 9. `R08|n422-la-pose-dun-nom-nest-jamais-journalisee-au-verlauf-confirme-a-lecran`  CONFIRMATION A L'ECRAN de K-0259 (mesure de code seule, tick precedent) -- rubrique A13 (LA TRACE)
 10. `R08|n423-la-frappe-caractere-par-caractere-dun-nom-valide-est-refusee-et-le-champ-se-reinitialise`  DEFAUT NOUVEAU, decouvert en marge de la mesure A13 ci-dessus (n422), sur le MEME champ GEMELDET ALS (entree 171, la porte du planning)
+11. `moteur|neuf-rubriques-rendues-vertes-sans-ecran-faute-de-memoire`  NEUF RUBRIQUES SONT COMPTEES COMME DES TESTS VERTS ALORS QUE LEUR PROPRE TEXTE DIT QU'ELLES N'ONT PAS ETE JOUEES A L'ECRAN
 
 ### R11 (4)
 

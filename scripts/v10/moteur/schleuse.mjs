@@ -15,7 +15,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync } from "node
 import { join } from "node:path";
 import { homedir } from "node:os";
 import process from "node:process";
-import { schleuseVerdikt, SCHLEUSE_D_MAX_MIN, SCHLEUSE_MESS_MAX_MIN } from "./logik.mjs";
+import { schleuseVerdikt, SCHLEUSE_D_MAX_MIN, SCHLEUSE_MESS_MAX_MIN, SCHLEUSE_CHROME_MAX_MIN } from "./logik.mjs";
 
 // USERPROFILE, jamais AppData : la virtualisation MSIX (27.08) — un
 // verrou ecrit depuis l'app Claude n'atterrissait pas dans le monde
@@ -26,6 +26,7 @@ const MAISON = process.env.JOSAN_V10_SCHLEUSE_DIR
 const REGELN = {
   D: { datei: "D.lock", maxMin: SCHLEUSE_D_MAX_MIN },
   MESS: { datei: "MESS.lock", maxMin: SCHLEUSE_MESS_MAX_MIN },
+  CHROME: { datei: "CHROME.lock", maxMin: SCHLEUSE_CHROME_MAX_MIN },
 };
 
 const chemin = (art) => {

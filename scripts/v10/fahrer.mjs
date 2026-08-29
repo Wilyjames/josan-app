@@ -22,9 +22,17 @@
 // ============================================================
 import puppeteer from "puppeteer-core";
 import { chromePfad, profilPfad, menueBereit } from "./gemeinsam.mjs";
+import { nimmWennFrei, gib } from "./moteur/schleuse.mjs";
 
 const BASE = "https://josan-cockpit.de";
 let nav = null, page = null;
+
+// LE NOM QUI TIENT L'ECLUSE. Unique par processus : deux mesureurs qui
+// s'appelleraient tous deux « fahrer » se rendraient le verrou l'un de
+// l'autre — c'est le vol de verrou deja paye une fois par la Porte, ou
+// la sortie du second liberait la fenetre du premier.
+const MOI = `fahrer-${process.pid}`;
+let jetonChrome = false;
 
 /** Le navigateur du tick : ouvert une fois, rendu ensuite.
  *
@@ -39,6 +47,26 @@ let nav = null, page = null;
 export async function ecran({ neu = false, viewport = { width: 1600, height: 1100 }, profil = "Administrator" } = {}) {
   if (page && !neu) return page;
   if (!nav) {
+    // L'ECLUSE DU NAVIGATEUR (29.08, decision de Wilfrid). Six mesureurs
+    // tournent toujours -- sa regle ne bouge pas -- mais un seul Chrome vit
+    // a la fois. La machine a 7,2 Go ; six navigateurs n'y tiennent pas, et
+    // le worker qui manque de memoire renonce a l'ecran pour lire du code :
+    // NEUF rubriques ont ete rendues « vertes » ainsi, sans jamais avoir ete
+    // jouees. On serialise donc le seul objet qui ne supporte pas d'etre six
+    // fois la, et rien d'autre.
+    //
+    // SI L'ATTENTE EST TROP LONGUE, ON NE BLOQUE PAS (Wortlaut 186) : on
+    // leve, avec un message que le worker doit deposer en konstat. Une
+    // rubrique non jouee est un fait ouvert qui revient dans la file, jamais
+    // un test vert -- c'est exactement ce que le registre exige desormais.
+    const j = await nimmWennFrei("CHROME", MOI, { pollMs: 10000, maxWartenMs: 20 * 60000 });
+    if (!j.genommen) {
+      throw new Error("PAS PU MESURER A L'ECRAN : l'ecluse du navigateur est tenue depuis "
+        + `${j.alterMin ?? "?"} min par ${j.wer ?? "un autre mesureur"}, et 20 min d'attente n'ont pas suffi. `
+        + "Depose cette rubrique en art:'konstat' (elle reviendra dans la file), jamais en art:'bericht' : "
+        + "elle n'a pas ete jouee.");
+    }
+    jetonChrome = true;
     nav = await puppeteer.launch({
       executablePath: chromePfad(), headless: "new",
       userDataDir: profilPfad(),
@@ -135,8 +163,24 @@ export const text = (p = page) => p.evaluate(() => document.body.innerText);
 
 export const bild = (datei, p = page) => p.screenshot({ path: datei, type: "jpeg", quality: 70 });
 
-/** Le sol rendu du navigateur : a appeler a la fin du tick. */
+/** Le sol rendu du navigateur : a appeler a la fin du tick.
+ *
+ *  ET L'ECLUSE AVEC LUI (29.08). Un jeton garde apres la fermeture affame
+ *  les cinq autres mesureurs pendant tout le plafond de 25 minutes. Il se
+ *  rend donc ICI, et aussi a la mort du processus (voir plus bas) : un
+ *  worker qui meurt au timeout ne doit pas emporter le navigateur de tout
+ *  le monde. Le verrou orphelin finirait par se reprendre seul, mais 25
+ *  minutes perdues sont 25 minutes perdues. */
 export async function schliessen() {
   if (nav) { try { await nav.close(); } catch { /* deja fermee */ } }
   nav = null; page = null;
+  if (jetonChrome) { gib("CHROME", MOI); jetonChrome = false; }
+}
+
+// LE JETON RENDU MEME QUAND LE TICK MEURT MAL. `exit` couvre la fin
+// normale et la plupart des sorties ; les deux signaux couvrent le
+// taskkill du superviseur. On ne ferme pas le navigateur ici (rien
+// d'asynchrone ne survit a `exit`) : on rend le seul bien partage.
+for (const ev of ["exit", "SIGINT", "SIGTERM"]) {
+  process.on(ev, () => { if (jetonChrome) { try { gib("CHROME", MOI); } catch { /* la maison a disparu */ } jetonChrome = false; } });
 }

@@ -41,6 +41,16 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
 import puppeteer from "puppeteer-core";
+import { nimmWennFrei, gib } from "../moteur/schleuse.mjs";
+
+// Le nom qui tient l'ecluse, unique par processus : deux Oeils qui
+// s'appelleraient pareil se rendraient le verrou l'un de l'autre.
+const MOI_OEIL = `oeil-${process.pid}`;
+// LE JETON RENDU MEME QUAND L'OEIL MEURT MAL — un Oeil tue au timeout ne
+// doit pas confisquer le navigateur des cinq autres pendant 25 minutes.
+for (const ev of ["exit", "SIGINT", "SIGTERM"]) {
+  process.on(ev, () => { try { gib("CHROME", MOI_OEIL); } catch { /* la maison a disparu */ } });
+}
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
@@ -259,6 +269,18 @@ const MESURE_LOIS = (estMobile) => `(() => {
 
 // ---------- la matrice ----------
 async function jouer() {
+  // L'ECLUSE DU NAVIGATEUR (29.08, decision de Wilfrid). Meme regle que
+  // pour le pilote : six mesureurs tournent, un seul Chrome vit. L'Oeil
+  // n'y echappe pas -- deux navigateurs pesent plus d'un giga-octet, et
+  // la machine en a 0,17 de libre quand le pool est plein. Un Oeil qui
+  // s'ouvrirait par-dessus un mesureur ferait exactement le mal qu'on
+  // corrige, avec en plus des captures rendues sur une machine a genoux.
+  const jeton = await nimmWennFrei("CHROME", MOI_OEIL, { pollMs: 10000, maxWartenMs: 20 * 60000 });
+  if (!jeton.genommen) {
+    throw new Error("PAS PU MESURER A L'ECRAN : l'ecluse du navigateur est tenue depuis "
+      + `${jeton.alterMin ?? "?"} min par ${jeton.wer ?? "un autre mesureur"}, 20 min d'attente n'ont pas suffi. `
+      + "Aucune capture n'est rendue plutot qu'une capture fausse.");
+  }
   const navigateur = await puppeteer.launch({
     executablePath: CHROME, headless: "new",
     args: ["--no-first-run", "--disable-extensions", "--hide-scrollbars",
@@ -483,6 +505,7 @@ async function jouer() {
     }
   }
   await navigateur.close();
+  gib("CHROME", MOI_OEIL);   // le jeton part AVEC le navigateur, jamais apres
 
   // K-0084 — LE DOUBLON SE NOMME. Deux cellules qui rendent la MEME
   // empreinte ne sont pas deux mesures : c'est une seule capture comptee
