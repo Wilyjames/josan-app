@@ -70,6 +70,13 @@ try {
   await klick("Material");
   console.error("etape: apres clic Material");
   await stabil(page);
+  // BUG CORRIGE CE TICK (29.08) : le script lisait l'onglet par DEFAUT
+  // ("Woche (bearbeiten)") au lieu de "Bestand & Radar" -- ses "false"
+  // ne prouvaient rien (deja signale par scripts/v10/tmp/
+  // r11-a4a9-radar-vorschlaege-probe.mjs, jamais corrige a la source).
+  await klick("Bestand & Radar");
+  console.error("etape: apres clic Bestand & Radar");
+  await stabil(page);
   await bild(join(process.cwd(), "r11-a9-material-bestand-radar.jpeg"), page);
 
   const texteEcran = await text(page);
@@ -99,21 +106,19 @@ try {
   const dates = [...texteEcran.matchAll(/seit (\d{2})\.(\d{2})\.(\d{4})/g)].map((m) => m[0]);
   rapport.a12_dates_relevees = dates.slice(0, 10);
 
-  // ---- A8 : le selecteur de six langues existe et change le texte ----
-  const langueAvant = await page.evaluate(() => {
-    const btns = [...document.querySelectorAll("button, [role=button]")];
-    const b = btns.find((x) => /^(DE|EN|FR|PL|RO|TR)$/i.test((x.innerText || "").trim()));
-    return b ? b.innerText.trim() : null;
-  });
-  rapport.a8_langue_bouton_trouve = langueAvant;
-  if (langueAvant) {
-    const okEn = await klick("EN", { p: page });
+  // ---- A8 : le selecteur de six langues (select.mbt-lang, App.jsx l.1617,
+  // meme piege identifie par le balayage R12 K-0216) -- un <select>, jamais
+  // un bouton : page.select(), pas klick(). ----
+  const selecteurPresent = await page.evaluate(() => !!document.querySelector("select.mbt-lang"));
+  rapport.a8_selecteur_langue_trouve = selecteurPresent;
+  if (selecteurPresent) {
+    await page.select("select.mbt-lang", "fr");
     await stabil(page);
-    const texteEn = await text(page);
-    rapport.a8_texte_change_en_anglais = okEn && texteEn.slice(0, 400) !== texteEcran.slice(0, 400);
-    await bild(join(process.cwd(), "r11-a8-material-en.jpeg"), page);
+    const texteFr = await text(page);
+    rapport.a8_texte_change_en_francais = texteFr.slice(0, 400) !== texteEcran.slice(0, 400);
+    await bild(join(process.cwd(), "r11-a8-material-fr.jpeg"), page);
     // remise en allemand
-    await klick("DE", { p: page }).catch(() => {});
+    await page.select("select.mbt-lang", "de").catch(() => {});
     await stabil(page);
   }
 
