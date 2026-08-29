@@ -51,6 +51,17 @@ const liesMonatTab = (page) => page.evaluate(() => {
   const monat = (s.querySelector(".mp-l") || {}).innerText || null;
   const prevDisabled = (() => { const b = s.querySelector(".mp button"); return b ? b.disabled : null; })();
   const lignes = [...s.querySelectorAll("table.tbl tbody tr")].filter((tr) => !tr.classList.contains("st-sum"));
+  // n°429 — la colonne « Summe » n'est PAS un effectif : `logic.js#berechneLohnMonat`
+  // (l.311-318) additionne `A.count`, le compte d'ENTRÉES payables par homme
+  // (souvent > 1 : plusieurs Einsätze/Abwesenheiten payées dans le mois), et
+  // c'est CE total que `LohnBereich.jsx` rend à l'écran (l.462, `res.summe.count`) —
+  // l'effectif distinct existe (`res.summe.mitarbeiter`) mais n'est rendu NULLE
+  // PART dans ce tableau. `lignesRendues` (un Mitarbeiter par ligne) et la
+  // « Summe » de la colonne count ne sont donc PAS censés être égaux dès qu'un
+  // seul homme porte plus d'une entrée — mesuré en production le 29.08 sur
+  // août 2026 (8 lignes, Summe=9, T14-MA-B seul porte 2). Le vrai invariant est
+  // interne à la colonne : la Summe doit égaler la SOMME des counts par ligne.
+  const compteParLigne = lignes.map((tr) => Number(((tr.querySelectorAll("td")[1] || {}).innerText || "").replace(/\D/g, "")) || 0);
   const sumTr = s.querySelector("table.tbl tbody tr.st-sum");
   const sumTds = sumTr ? [...sumTr.querySelectorAll("td")].map((td) => td.innerText.trim()) : null;
   const texteEntier = s.innerText || "";
@@ -59,6 +70,7 @@ const liesMonatTab = (page) => page.evaluate(() => {
   return {
     monat, prevDisabled, lignesRendues: lignes.length,
     sommeCount: sumTds ? Number((sumTds[1] || "").replace(/\D/g, "")) : null,
+    sommeParLigne: compteParLigne.reduce((a, b) => a + b, 0),
     sumTds, casse, keinEintrag,
   };
 });
@@ -106,8 +118,8 @@ export const probe = {
     o.mesure("mois_courant", etat);
     o.ok(!!etat, "le module lit un état pour le mois courant");
     o.ok(!!etat && !etat.casse, `aucune cellule NaN/undefined sur le mois courant — lu ${JSON.stringify(etat && etat.sumTds)}`);
-    o.ok(!!etat && (etat.keinEintrag || etat.lignesRendues === etat.sommeCount),
-      `le nombre de lignes rendues égale le compte « Summe » (ou le mois est explicitement vide) — lignes=${etat && etat.lignesRendues} summe=${etat && etat.sommeCount}`);
+    o.ok(!!etat && (etat.keinEintrag || etat.sommeParLigne === etat.sommeCount),
+      `la « Summe » (total des entrées payables, PAS un effectif — n°429) égale la somme des counts par ligne (ou le mois est explicitement vide) — sommeParLigne=${etat && etat.sommeParLigne} summe=${etat && etat.sommeCount}`);
 
     // ---------- 2. Le parcours du sélecteur, dans la direction qu'il offre ----------
     // La butée arrière (bouton ‹ désactivé dès le mois courant) est elle-même
@@ -159,10 +171,10 @@ export const probe = {
     o.ok(casseTrouvee.length === 0,
       `aucun mois du parcours ne porte de cellule NaN/undefined — fautifs: ${JSON.stringify(casseTrouvee.map((p) => p.monat))}`);
 
-    const incoherents = parcours.filter((p) => p && !p.keinEintrag && p.lignesRendues !== p.sommeCount);
-    o.mesure("mois_incoherents", incoherents.map((p) => ({ monat: p.monat, lignes: p.lignesRendues, summe: p.sommeCount })));
+    const incoherents = parcours.filter((p) => p && !p.keinEintrag && p.sommeParLigne !== p.sommeCount);
+    o.mesure("mois_incoherents", incoherents.map((p) => ({ monat: p.monat, sommeParLigne: p.sommeParLigne, summe: p.sommeCount })));
     o.ok(incoherents.length === 0,
-      `sur tout le parcours, lignes rendues = compte « Summe » (ou mois vide déclaré) — fautifs: ${JSON.stringify(incoherents.map((p) => p.monat))}`);
+      `sur tout le parcours, la « Summe » égale la somme des counts par ligne (ou mois vide déclaré) — fautifs: ${JSON.stringify(incoherents.map((p) => p.monat))}`);
 
     const populationMax = Math.max(...parcours.map((p) => (p && p.sommeCount) || 0));
     o.mesure("population_max_mesuree", populationMax);
