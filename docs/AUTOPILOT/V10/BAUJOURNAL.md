@@ -4940,3 +4940,48 @@ R01 reste BLOCKED, meme motif que d67d89b4 et 69a62a6d : les trois
 restes sont tous une AUTRE MAIN, aucun n'est mur. Ce tick n'ajoute rien
 au fond ; il ajoute le signal que la repetition elle-meme merite un
 regard.
+
+## 29.08.2026 (R01, tick sonnet, MESURE) : QUATRIEME REDISPATCH -- LA QUESTION D'A8 EST ENFIN POSEE PLUTOT QUE DECLINEE UNE NEUVIEME FOIS
+
+Dossier instruit recu compile a 00:46, texte identique aux trois
+redispatchs precedents de la meme nuit (d67d89b4, 69a62a6d, 19d995c2).
+Arbre verifie avant tout geste : `git status` montre le meme churn que
+les ticks precedents (fichiers de Wilfrid -- `.claude/launch.json`,
+`package.json`, `package-lock.json`, jamais touches -- et des artefacts
+non commites d'autres Reviers actifs sur le meme arbre partage --
+R07/R08/R11/R12). Rien d'attribuable a R01, rien a adopter.
+
+RE-VERIFICATION DES TROIS RESTES, ZERO CHANGEMENT DEPUIS 02:39 :
+n404 (K-0169) toujours OUVERT, aucune entree de cloture -- releve d'un
+tick de JUGEMENT. La cloture retroactive reelle toujours propriete de
+R5. A8 (bascule de langue, `app:ui`) toujours decline pour le meme
+motif -- et c'est precisement le troisieme reste qui a change de
+traitement ce tick.
+
+CE QUI EST NEUF : le grep du mot `app:ui` dans ce meme journal remonte
+TREIZE occurrences avant ce tick, reparties sur au moins sept ticks
+distincts depuis le 27.08 -- toutes disent la meme chose (blob serveur
+global, postgres_changes, risque de meme famille que toucher l'argent)
+et aucune ne pose la question qui permettrait de sortir de la boucle.
+Ce tick lit le code une fois de plus pour verifier que rien n'a change
+(`src/legacy/App.jsx` l.592/713/810, `src/lib/kanalstatus.js` --
+confirme identique), puis DEPOSE LA QUESTION EN FRAGEN plutot que de la
+decliner une neuvieme fois : `docs/AUTOPILOT/V10/FRAGEN/Q24.md`, trois
+branches (une fenetre de test existe-t-elle et comment un tick la
+verifie-t-il par lui-meme ; faut-il un point d'entree dedie, hors
+mandat d'un tick de mesure ; ou A8 doit-il se deposer comme hors
+perimetre PERMANENT du moteur, au meme titre que R5, pour que R01
+puisse pretendre a SEC sans l'attendre). Poser une question de doctrine
+est un geste explicitement permis par le contrat (« une question de
+doctrine se pose au format FRAGEN, elle ne se tranche pas ») -- ce
+tick ne tranche rien, il route enfin la question vers Wilfrid au lieu
+de la re-mesurer sans fin.
+
+AUCUNE ECRITURE SUR `app:ui` NI AILLEURS EN PRODUCTION CE TICK -- la
+question porte sur si et comment ce geste peut se faire sans risque,
+elle ne se contourne pas en l'essayant.
+
+R01 reste BLOCKED, memes deux restes structurels (n404, cloture
+retroactive) ; le troisieme (A8) n'est plus un reste identique repete
+mais une question deposee, dans l'attente de la decision de Wilfrid
+(Q24).
