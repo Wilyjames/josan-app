@@ -18,6 +18,23 @@
 //       de documents medicaux pour ce Mitarbeiter).
 //
 //  Usage : node scripts/v10/oeil/r07-a10-medizinisch-loeschen-probe.mjs
+//
+//  29.08, TICK DE JUGEMENT (K-0090) — L'INSTRUMENT CORRIGE DE SES DEUX
+//  FAUSSES ALARMES. Le premier passage (28.08) a rendu « A_EXAMINER »
+//  sur deux mesures qui ne mesuraient pas ce qu'elles croyaient :
+//    ① `eventlog_a_augmente_dau_moins_2` comptait la LONGUEUR de la
+//       fenetre vive. Or `EVENTLOG_MAX = 500` (src/lib/verlauf.js) est
+//       une fenetre VOULUE : journal sature, chaque ligne neuve pousse
+//       une ancienne vers `state:eventlog_archiv`, et la longueur ne
+//       bouge plus. La sonde criait une perte de trace la ou la trace
+//       etait entiere. Ce qui se mesure desormais est le FAIT : les
+//       deux actions attendues sont-elles en QUEUE de la fenetre vive,
+//       et l'archive a-t-elle recu le debordement.
+//    ② `toast_geloescht_vu` lisait la page APRES `stabil({minMs:500})`,
+//       qui attend que l'ecran se TAISE — donc, par construction,
+//       souvent APRES que le toast ephemere se soit efface. Un toast se
+//       guette, il ne s'attend pas : `warteAufText` sonde toutes les
+//       100 ms et s'arrete des qu'il l'a vu.
 // ============================================================
 import { writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -29,6 +46,9 @@ const repo = join(ici, "..", "..", "..");
 const CIBLE_MA = "P-R01-WERKSTUDENT";
 const MARQUEUR_AUSGESTELLT = "2020-01-01";
 const MARQUEUR_ABLAUF = "2099-01-01";
+
+// Un rejeu ne recouvre pas non plus les CAPTURES du passage precedent.
+const BILD = process.env.JOSAN_V10_BILD_PREFIX || "r07-a10";
 
 const rapport = { am: new Date().toISOString(), etapes: [] };
 
@@ -43,6 +63,20 @@ function setzeInput(page, selector, wert) {
     el.dispatchEvent(new Event("change", { bubbles: true }));
     return true;
   }, selector, wert);
+}
+
+/** Guette un texte ephemere (un toast) : sonde rapide, s'arrete des
+ *  qu'il apparait. `stabil()` attend le SILENCE de l'ecran et manque
+ *  par construction ce qui ne fait que passer. */
+async function warteAufText(page, muster, msMax = 6000) {
+  const t0 = Date.now();
+  while (Date.now() - t0 < msMax) {
+    const vu = await page.evaluate((m) => new RegExp(m).test(document.body.innerText || ""), muster.source)
+      .catch(() => false);
+    if (vu) return { vu: true, nach_ms: Date.now() - t0 };
+    await new Promise((r) => setTimeout(r, 100));
+  }
+  return { vu: false, nach_ms: Date.now() - t0 };
 }
 
 try {
@@ -63,11 +97,17 @@ try {
       && (typById.get(d.typId) || {}).kategorie === "medizinisch");
     const log = await window.storage.get("state:eventlog", true);
     const lg = log && log.value ? JSON.parse(log.value) : [];
+    const arch = await window.storage.get("state:eventlog_archiv", true);
+    const ar = arch && arch.value ? JSON.parse(arch.value) : [];
     return {
       maId: ma ? ma.id : null,
       medDocsAnzahl: meds.length,
       medizinischZugriffeAnzahl: (v.medizinischZugriffe || []).length,
       eventlogAnzahl: lg.length,
+      // La fenetre vive est plafonnee a 500 : saturee, elle ne grandit
+      // plus et le debordement part a l'archive. Les deux se lisent.
+      eventlogArchivAnzahl: ar.length,
+      fensterGesaettigt: lg.length >= 500,
     };
   }, CIBLE_MA);
   rapport.avant = avant;
@@ -79,7 +119,7 @@ try {
   const t1 = await text(page);
   if (!t1.includes("MEDIZINISCHE UNTERLAGEN") || !t1.includes("ZUGRIFFSPROTOKOLL"))
     throw new Error("l'ecran Medizinisch ne s'est pas rendu");
-  await bild("r07-a10-01-ecran-medizinisch.jpeg", page);
+  await bild(`${BILD}-01-ecran-medizinisch.jpeg`, page);
   rapport.etapes.push({ pas: "navigation", ok: true });
 
   // -------- Ajouter un 2e exemplaire (marqueur de test) --------
@@ -115,11 +155,21 @@ try {
   });
   rapport.type_choisi = typChoisi;
 
-  const okSpeichern = await klick("Speichern");
+  // Meme lecon que pour le toast de suppression : on GUETTE, on n'attend
+  // pas le silence de l'ecran — sinon on lit apres l'effacement.
+  const okSpeichern = await page.evaluate(() => {
+    const b = [...document.querySelectorAll("button")]
+      .filter((e) => (e.innerText || "").includes("Speichern"))
+      .sort((a, c) => a.innerText.length - c.innerText.length)[0];
+    if (!b) return false;
+    b.click();
+    return true;
+  });
   if (!okSpeichern) throw new Error("clic 'Speichern' a echoue");
-  const tApresSave = await text(page);
-  if (!tApresSave.includes("gespeichert")) rapport.toast_speichern_absent = true;
-  await bild("r07-a10-02-apres-depot.jpeg", page);
+  rapport.toast_speichern = await warteAufText(page, /gespeichert/);
+  if (!rapport.toast_speichern.vu) rapport.toast_speichern_absent = true;
+  await stabil(page, { minMs: 400 });
+  await bild(`${BILD}-02-apres-depot.jpeg`, page);
   rapport.etapes.push({ pas: "depot_2e_exemplaire", ok: true, type: typChoisi });
 
   // -------- Localiser le nouvel item (celui qui NE porte PAS "2031") --------
@@ -145,7 +195,7 @@ try {
   await stabil(page, { minMs: 500 });
   const tApresOeffnen = await text(page);
   rapport.toast_protokolliert_vu = /protokolliert|Zugriff protokolliert/.test(tApresOeffnen);
-  await bild("r07-a10-03-apres-oeffnen.jpeg", page);
+  await bild(`${BILD}-03-apres-oeffnen.jpeg`, page);
 
   // Lire QUI est nomme dans le Zugriffsprotokoll pour cette ligne fraiche.
   const zugriffLigne = await page.evaluate(() => {
@@ -185,7 +235,7 @@ try {
   if (!boite || !boite.exige_un_mot) throw new Error("la boite de confirmation n'exige aucun mot a saisir — ecart avec le contrat de lib/frage.js");
   if (boite.bouton_ok_desactive_avant_saisie !== true)
     rapport.DEFAUT_bouton_actif_avant_saisie = true;
-  await bild("r07-a10-04-boite-confirmation.jpeg", page);
+  await bild(`${BILD}-04-boite-confirmation.jpeg`, page);
 
   const okSaisieMot = await page.evaluate(() => {
     const modal = document.querySelector(".modal-bg .modal");
@@ -214,10 +264,12 @@ try {
     return true;
   });
   if (!okConfirme) throw new Error("clic sur 'OK, löschen' impossible (bouton absent ou desactive)");
+  // Le toast se GUETTE tout de suite (il ne dure que quelques secondes),
+  // le reste de l'ecran s'attend ensuite.
+  rapport.toast_geloescht = await warteAufText(page, /gelöscht/);
+  rapport.toast_geloescht_vu = rapport.toast_geloescht.vu;
   await stabil(page, { minMs: 500 });
-  const tApresLoeschen = await text(page);
-  rapport.toast_geloescht_vu = /gelöscht/.test(tApresLoeschen);
-  await bild("r07-a10-05-apres-loeschen.jpeg", page);
+  await bild(`${BILD}-05-apres-loeschen.jpeg`, page);
   rapport.etapes.push({ pas: "loeschen_confirme", ok: true });
 
   // -------- Contre-epreuve : etat revenu identique --------
@@ -229,25 +281,42 @@ try {
       && (typById.get(d.typId) || {}).kategorie === "medizinisch");
     const log = await window.storage.get("state:eventlog", true);
     const lg = log && log.value ? JSON.parse(log.value) : [];
+    const arch = await window.storage.get("state:eventlog_archiv", true);
+    const ar = arch && arch.value ? JSON.parse(arch.value) : [];
     const dernieres = lg.slice(-5).map((e) => ({ aktion: e.aktion, akteur: e.akteur, rolle: e.rolle, ref: e.ref }));
     return {
       medDocsAnzahl: meds.length,
       medizinischZugriffeAnzahl: (v.medizinischZugriffe || []).length,
       eventlogAnzahl: lg.length,
+      eventlogArchivAnzahl: ar.length,
       dernieres_lignes_eventlog: dernieres,
+      queue_aktionen: lg.slice(-5).map((e) => e.aktion),
     };
   }, CIBLE_MA, avant.maId);
   rapport.apres = apres;
 
+  // LA TRACE, mesuree sur le FAIT et non sur une longueur : les deux
+  // actions attendues sont-elles au journal, et le debordement d'une
+  // fenetre saturee est-il bien parti a l'archive (jamais jete).
+  const queue = apres.queue_aktionen || [];
+  const nouvellesLignes = (apres.eventlogAnzahl - avant.eventlogAnzahl)
+    + (apres.eventlogArchivAnzahl - avant.eventlogArchivAnzahl);
+
   rapport.contre_epreuve = {
     medDocsAnzahl_identique: apres.medDocsAnzahl === avant.medDocsAnzahl,
     zugriffe_a_augmente_de_1: apres.medizinischZugriffeAnzahl === avant.medizinischZugriffeAnzahl + 1,
-    eventlog_a_augmente_dau_moins_2: apres.eventlogAnzahl >= avant.eventlogAnzahl + 2, // dokument_erfasst + dokument_geloescht
+    depot_au_journal: queue.includes("dokument_erfasst"),
+    suppression_au_journal: queue.includes("dokument_geloescht"),
+    lignes_neuves_fenetre_plus_archive: nouvellesLignes,
+    rien_jete_en_douce: nouvellesLignes >= 2,
   };
 
   rapport.verdict = rapport.contre_epreuve.medDocsAnzahl_identique
     && rapport.contre_epreuve.zugriffe_a_augmente_de_1
-    && rapport.contre_epreuve.eventlog_a_augmente_dau_moins_2
+    && rapport.contre_epreuve.depot_au_journal
+    && rapport.contre_epreuve.suppression_au_journal
+    && rapport.contre_epreuve.rien_jete_en_douce
+    && rapport.toast_geloescht_vu
     && boite.exige_un_mot
     ? "VERT" : "A_EXAMINER";
 
@@ -259,7 +328,10 @@ try {
   console.log(JSON.stringify(rapport, null, 2));
   process.exitCode = 1;
 } finally {
-  const cible = join(repo, "docs", "AUTOPILOT", "V10", "R07-A10-MEDIZINISCH-LOESCHEN.json");
+  // Un rejeu n'ECRASE PAS la preuve du passage precedent : le nom du
+  // rapport se donne par l'environnement quand on rejoue (29.08).
+  const cible = join(repo, "docs", "AUTOPILOT", "V10",
+    process.env.JOSAN_V10_BERICHT || "R07-A10-MEDIZINISCH-LOESCHEN.json");
   writeFileSync(cible, JSON.stringify(rapport, null, 1), "utf8");
   await schliessen();
 }

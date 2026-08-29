@@ -51,7 +51,6 @@ export async function ecran({ neu = false, viewport = { width: 1600, height: 110
     page.on("console", (m) => { if (m.type() === "error") fehler.push(m.text().slice(0, 300)); });
     page.on("pageerror", (e) => fehler.push("PAGEERROR " + String(e).slice(0, 300)));
   }
-  await page.goto(BASE + "/", { waitUntil: "domcontentloaded" });
   // `menueBereit` decide sur « pas de side-nav = ecran de choix » — vrai
   // pendant DEUX ecrans distincts et successifs : le splash « WIRD
   // GELADEN » (texte fixe, hors de la portee de `stabil()`), PUIS une
@@ -61,14 +60,28 @@ export async function ecran({ neu = false, viewport = { width: 1600, height: 110
   // attend ensuite 45 s un menu qui ne viendra jamais. On attend donc le
   // FAIT (le menu est deja la, OU au moins une tuile de profil existe)
   // avant de lui confier le clic.
-  for (let i = 0; i < 60; i++) {
-    const pret = await page.evaluate(() => {
-      const t = document.body.innerText || "";
-      if (t.includes("WIRD GELADEN")) return false;
-      return !!document.querySelector(".side-nav") || !!document.querySelector("button.pw-tile");
-    }).catch(() => false);
-    if (pret) break;
-    await new Promise((r) => setTimeout(r, 500));
+  //
+  // 29.08 (tick de jugement R07/K-0090) — LE SPLASH QUI NE FINIT JAMAIS.
+  // Mesure : la sonde A10 est morte sur « session absente » alors que le
+  // jeton du profil etait VIVANT (sitzung-diagnose : « lebt:true, jeton
+  // encore valide ») ; trois lectures successives a quatre secondes
+  // d'intervalle rendaient toutes « JOSAN | COCKPIT | WIRD GELADEN », et
+  // un SECOND `goto` rendait le menu entier dans la seconde. Attendre
+  // plus longtemps n'y change rien : ce n'est pas de la lenteur, c'est un
+  // chargement MORT — le meme piege que le port ouvert qui ne prouve pas
+  // un navigateur vivant. On RECHARGE, jusqu'a trois fois.
+  let bereit = false;
+  for (let versuch = 0; versuch < 3 && !bereit; versuch++) {
+    await page.goto(BASE + "/", { waitUntil: "domcontentloaded" });
+    for (let i = 0; i < 40; i++) {
+      const pret = await page.evaluate(() => {
+        const t = document.body.innerText || "";
+        if (t.includes("WIRD GELADEN")) return false;
+        return !!document.querySelector(".side-nav") || !!document.querySelector("button.pw-tile");
+      }).catch(() => false);
+      if (pret) { bereit = true; break; }
+      await new Promise((r) => setTimeout(r, 500));
+    }
   }
   await menueBereit(page, 45, profil);
   await stabil(page);
