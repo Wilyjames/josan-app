@@ -1,5 +1,5 @@
 {
- "am": "2026-08-28T12:05:35.422Z",
+ "am": "2026-08-29T12:25:50.351Z",
  "fehler": null,
  "vehiculeDejaExistant": true,
  "fuehrerscheinAvant": {
@@ -28,7 +28,7 @@
   "disabled": false,
   "texte": "✓ Rückgabe verbindlich unterschreiben"
  },
- "toastRueckgabe": "✓ Fahrzeug übernommen — Protokoll unterschrieben\n✓ Fahrzeug zurückgegeben — Protokoll unterschrieben",
+ "toastRueckgabe": "✓ Fahrzeug zurückgegeben — Protokoll unterschrieben",
  "artAvantRefus": "➡ Übernahme",
  "okrowSansPermis": {
   "texte": "🪪\nFührerschein: Kein Führerschein erfasst — Übernahme nicht möglich · Lücke in der Akte — im Fuhrpark unter „Führerscheine“ eintragen, dann erneut zuordnen.",
@@ -42,6 +42,7 @@
  "ecrituresApresTentativeRefus": 0,
  "categoriePreselectionnee": "uebergabeprotokoll",
  "documentsApresUploadPapier": [
+  "📄 r12-uebergabeprotokoll.pdf ÜBERGABEPROTOKOLL (UNTERSCHRIEBEN) 29.08.26 👁 Öffnen 🗑 👤 Fuhrpark-Manager",
   "📄 r12-uebergabeprotokoll.pdf ÜBERGABEPROTOKOLL (UNTERSCHRIEBEN) 28.08.26 👁 Öffnen 🗑 👤 Fuhrpark-Manager"
  ],
  "etatFinalVehicule": {
@@ -49,6 +50,36 @@
   "mitarbeiterId": null
  },
  "protokolleDuVehicule": [
+  {
+   "art": "uebernahme",
+   "maName": "P-R01-VOLLZEIT",
+   "selbstAbholung": false
+  },
+  {
+   "art": "rueckgabe",
+   "maName": "P-R01-VOLLZEIT",
+   "selbstAbholung": false
+  },
+  {
+   "art": "uebernahme",
+   "maName": "P-R01-VOLLZEIT",
+   "selbstAbholung": false
+  },
+  {
+   "art": "rueckgabe",
+   "maName": "P-R01-VOLLZEIT",
+   "selbstAbholung": false
+  },
+  {
+   "art": "uebernahme",
+   "maName": "P-R01-VOLLZEIT",
+   "selbstAbholung": false
+  },
+  {
+   "art": "rueckgabe",
+   "maName": "P-R01-VOLLZEIT",
+   "selbstAbholung": false
+  },
   {
    "art": "uebernahme",
    "maName": "P-R01-VOLLZEIT",
