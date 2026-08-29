@@ -1,4 +1,13 @@
-# DOSSIER INSTRUIT · KONSTAT K-0091 — compile le 2026-08-29 08:55
+# DOSSIER INSTRUIT · KONSTAT K-0091 — compile le 2026-08-29 10:15
+
+## ⚠ CE DOSSIER A DEJA TUE 1 TICK(S) AU TIMEOUT DE 75 MIN.
+
+Ne le rejoue pas en entier : il est TROP GROS pour un tick, c'est
+MESURE, pas suppose. Applique le Wortlaut 188 des maintenant —
+joue et PROUVE une part entiere, DEPOSE LE RESTE en konstat
+autonome (register.mjs), et sors OK. Le pool reprendra le reste
+comme un dossier neuf. Un troisieme tick mort sur ce dossier ne
+prouverait rien de plus que les deux premiers.
 
 L'entree du registre, verbatim :
 
