@@ -396,6 +396,20 @@ while ($true) {
       $motif = if ($stopVu) { "STOP pose pendant le tick" } else { "TIMEOUT 75 min" }
       Log "$motif - worker abattu."
       & taskkill /PID $proc.Id /T /F 2>$null | Out-Null
+      # UN DOSSIER QUI TUE SE SOUVIENT (29.08). K-0074 a tue DEUX ticks a
+      # pleine charge — 150 min d'opus — alors que la regle du decoupage
+      # (188) etait dans le contrat des deux workers. Un worker absorbe a
+      # la 70e minute ne se rappelle pas une ligne lue a la premiere. On
+      # compte donc les morts PAR DOSSIER, et le Greffier ecrit
+      # l'avertissement EN TETE du dossier suivant : la ou il regarde.
+      if (-not $stopVu -and $arbeit.id) {
+        $tf = Join-Path $Repo "docs\AUTOPILOT\V10\TICK-TIMEOUTS.json"
+        $compte = @{}
+        if (Test-Path $tf) { try { (Get-Content $tf -Raw | ConvertFrom-Json).PSObject.Properties | ForEach-Object { $compte[$_.Name] = $_.Value } } catch { } }
+        $cle = [string]$arbeit.id
+        $compte[$cle] = [int]$compte[$cle] + 1
+        try { $compte | ConvertTo-Json -Compress | Set-Content $tf -Encoding utf8; Log "TIMEOUT compte pour $cle : $($compte[$cle]) mort(s) - le prochain dossier le dira en tete." } catch { }
+      }
     }
     if ($stopVu) { PoolAbraeumen "STOP pendant le tick"; MoteurCli "schleuse-gib" @("D", "serie") $null | Out-Null; Log "STOP - la serie se couche."; $mutex.ReleaseMutex(); exit 0 }
 

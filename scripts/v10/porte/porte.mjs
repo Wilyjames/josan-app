@@ -102,13 +102,22 @@ console.log(`PORTE V10 — ${rapport.mode} — ${rapport.joue_le}`);
 // verrou est libre et ne coute rien. Un verrou orphelin se reprend en
 // le disant (la regle du 24h/24 : un moteur mort ne condamne rien).
 const { nimmWennFrei, gib } = await import("../moteur/schleuse.mjs");
-const mess = await nimmWennFrei("MESS", "porte");
+// LE NOM DU DETENTEUR EST UNIQUE PAR PROCESSUS (29.08). Deux Portes
+// peuvent vivre en meme temps — la seconde attend son tour, c'est
+// correct. Mais toutes deux s'appelaient « porte » : `gib` verifie le
+// NOM, pas le pid, si bien que la seconde, en sortant (abandon, erreur,
+// fin d'attente), LIBERAIT LE VERROU DE LA PREMIERE. Le pool se
+// remettait alors a ecrire pendant qu'une Porte mesurait encore — et
+// les rouges fantomes revenaient par cette porte-la. Mesure : deux
+// processus porte.mjs vivants a 02h08 (pid 24532 et 7964).
+const MOI = `porte-${process.pid}`;
+const mess = await nimmWennFrei("MESS", MOI);
 if (!mess.genommen) {
   console.error("PORTE: la fenetre de mesure ne s'est pas liberee — abandon propre.");
   process.exit(3);
 }
 if (mess.verwaist) console.log(`  (verrou orphelin repris : ${mess.grund})`);
-process.on("exit", () => { try { gib("MESS", "porte"); } catch { /* rien */ } });
+process.on("exit", () => { try { gib("MESS", MOI); } catch { /* rien */ } });
 
 // ============================================================
 //  n373 (27.08) — « VERDICT PRODUCTION » ETAIT UN MOT PLUS GRAND QUE

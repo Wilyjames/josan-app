@@ -181,8 +181,11 @@ describe("v10 · moteur KETTE — les pieces sont reellement cablees", () => {
 
   it("⑪ la Porte prend la fenetre de mesure pour toute sa course", () => {
     const porte = SRC("scripts/v10/porte/porte.mjs");
-    expect(porte).toContain('nimmWennFrei("MESS", "porte")');
-    expect(porte).toContain('gib("MESS", "porte")');
+    // 29.08 : le detenteur porte desormais son pid (`porte-1234`), parce
+    // que deux Portes du meme nom se volaient le verrou — la seconde, en
+    // sortant, liberait celui de la premiere. Le banc suit la correction.
+    expect(porte).toContain('nimmWennFrei("MESS", MOI)');
+    expect(porte).toContain('gib("MESS", MOI)');
     // Wortlaut 180 (Q20b, 27.08 soir) : P7 joue desormais les ecrans
     // authentifies — sans ce banc, un P7 qui perdrait --profil
     // redeviendrait muet sur toute la paie sans que rien ne rougisse.
@@ -975,5 +978,36 @@ describe("v10 · le tri est REELLEMENT branche (29.08)", () => {
     expect(c, "l'art bericht est nomme au worker").toContain("art bericht");
     expect(c, "et la distinction est dite").toContain("CONSTATER ou RAPPORTER");
     expect(c, "avec son motif : le correcteur ne lit que les konstat").toMatch(/correcteur ne lit que les konstat/);
+  });
+});
+
+describe("v10 · les deux defauts du 29.08, corriges", () => {
+  it("52 un dossier qui a tue se souvient, en TETE de son dossier", () => {
+    const g = readFileSync(join(RACINE, "scripts/v10/greffier/greffier.mjs"), "utf8");
+    const s = readFileSync(join(RACINE, "scripts/v10/moteur/serie.ps1"), "utf8");
+    // K-0074 a tue DEUX ticks a pleine charge (150 min d'opus) alors que
+    // le Wortlaut 188 etait au contrat des deux workers. Un worker
+    // absorbe a la 70e minute ne se rappelle pas une ligne lue a la
+    // premiere : on ne le lui redit pas dans le contrat, on l'ecrit ou
+    // il regarde — et SEULEMENT quand ce dossier a deja tue quelqu'un.
+    expect(s, "la serie compte les morts par dossier").toContain("TICK-TIMEOUTS.json");
+    expect(s, "et seulement les vrais timeouts, pas les STOP").toMatch(/-not \$stopVu -and \$arbeit\.id/);
+    expect(g, "le Greffier lit ce compte").toContain("TICK-TIMEOUTS.json");
+    expect(g, "et l'ecrit en tete du dossier").toMatch(/A DEJA TUE \$\{tote\} TICK/);
+    expect(g, "avec la consigne du 188").toMatch(/Applique le Wortlaut 188/);
+    // Zero mort : aucun avertissement. On n'alourdit pas un dossier sain.
+    expect(g).toMatch(/tote > 0[\s\S]{0,40}\?/);
+  });
+
+  it("53 deux Portes ne se volent plus la fenetre de mesure", () => {
+    const p = readFileSync(join(RACINE, "scripts/v10/porte/porte.mjs"), "utf8");
+    // Les deux s'appelaient « porte » : gib verifie le NOM, donc la
+    // seconde, en sortant, LIBERAIT le verrou de la premiere — et le
+    // pool se remettait a ecrire pendant une mesure. Mesure : deux
+    // processus porte.mjs vivants a 02h08.
+    expect(p).toMatch(/const MOI = `porte-\$\{process\.pid\}`/);
+    expect(p, "elle prend sous son nom unique").toContain('nimmWennFrei("MESS", MOI)');
+    expect(p, "et ne rend que le sien").toContain('gib("MESS", MOI)');
+    expect(p, "plus aucun nom partage").not.toMatch(/gib\("MESS", "porte"\)/);
   });
 });

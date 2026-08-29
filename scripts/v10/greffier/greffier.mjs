@@ -92,9 +92,41 @@ import { fileURLToPath } from "node:url";
     // « aucun registre anterieur ne mentionne » sur un fait que le
     // 17.08 avait deja constate six fois.
     const deja = vorbefund(e.schluessel || "", { ausser: e.id });
+    // ============================================================
+    //  L'AVERTISSEMENT QUI ARRIVE OU LE WORKER LIT (29.08).
+    //
+    //  Mesure : K-0074 a tue DEUX ticks de correcteur a pleine charge —
+    //  150 min d'opus-5 pour zero avancee — alors que le Wortlaut 188
+    //  (le decoupage) etait ecrit au contrat depuis 20h30 et que les
+    //  deux workers l'avaient recu. La regle etait juste, elle etait
+    //  lue, et elle n'a pas produit son effet : un worker absorbe par
+    //  un gros dossier ne se souvient pas, a la 70e minute, d'une ligne
+    //  vue a la premiere. On ne le lui redit donc pas dans le contrat
+    //  (il y est deja) : on l'ecrit EN TETE DE SON DOSSIER, la ou il
+    //  regarde, et SEULEMENT quand ce dossier a deja tue quelqu'un.
+    // ============================================================
+    const tote = (() => {
+      try {
+        const compte = JSON.parse(rf(j(repo2, "docs", "AUTOPILOT", "V10", "TICK-TIMEOUTS.json"), "utf8"));
+        return +(compte[e.id] || 0);
+      } catch { return 0; }
+    })();
+    const warnung = tote > 0
+      ? [`## ⚠ CE DOSSIER A DEJA TUE ${tote} TICK(S) AU TIMEOUT DE 75 MIN.`,
+        "",
+        "Ne le rejoue pas en entier : il est TROP GROS pour un tick, c'est",
+        "MESURE, pas suppose. Applique le Wortlaut 188 des maintenant —",
+        "joue et PROUVE une part entiere, DEPOSE LE RESTE en konstat",
+        "autonome (register.mjs), et sors OK. Le pool reprendra le reste",
+        "comme un dossier neuf. Un troisieme tick mort sur ce dossier ne",
+        "prouverait rien de plus que les deux premiers.",
+        ""].join("\n")
+      : null;
+
     const teile = [
       `# DOSSIER INSTRUIT · ${wahl.typ.toUpperCase()} ${e.id} — compile le ${new Date().toISOString().slice(0, 16).replace("T", " ")}`,
       "",
+      ...(warnung ? [warnung] : []),
       "L'entree du registre, verbatim :",
       "",
       "    " + JSON.stringify(e),
