@@ -1,0 +1,16 @@
+{
+  "joue_le": "2026-08-29",
+  "base": "https://josan-cockpit.de",
+  "mode": "PRODUKTION",
+  "cpu_bride": 20,
+  "objet": "obtenir une capture d'ecran du splash « Ladt ... » a l'instant meme ou la sonde le lisait, et ne la garder que si elle temoigne fidelement",
+  "protocole": "a chaque essai : lire le DOM ; s'il porte 0 formulaire et le texte « Ladt ... », declencher l'obturateur, puis RELIRE le DOM juste apres la prise et n'accepter la capture que si l'ecran n'avait pas change.",
+  "resultat_brut": "les 8 essais ont ete rejetes par cette garde : la relecture d'apres-prise trouvait le formulaire rendu.",
+  "mais_la_capture_obtenue_est_fidele": true,
+  "capture": "docs/AUTOPILOT/V10/v10-k0093-splash-lu-par-la-sonde.jpeg",
+  "ce_que_la_capture_montre": "l'ecran « Ladt ... » sur fond sombre, sans formulaire, sans champ, sans onglet — exactement l'ecran que la sonde lisait quand elle deposait les cinq fehl de K-0093. L'image PESE d'ailleurs son temoignage : 7,9 ko, contre ~78 ko pour toute capture du formulaire rendu (fond photographique). Elle a ete relue a l'oeil pour en etre sur.",
+  "ce_qui_a_ete_mal_conclu_d_abord": "un premier jet de ce fichier concluait que « l'obturateur lui-meme acheve le rendu » et qu'aucune preuve d'ecran n'etait donc possible. C'est faux, et la capture le demontre : ce n'est pas la prise qui a fait apparaitre le formulaire, c'est le temps qui passe ENTRE la prise et la relecture de controle.",
+  "ce_que_la_garde_mesurait_reellement": "sur un ecran legitimement en cours de montage, la condition « rien n'a change apres la prise » ne peut etre satisfaite que si le rendu reste bloque plus longtemps que la duree de l'obturateur. La garde etait donc trop stricte : elle rejette des captures VRAIES. Elle n'a rien casse ici, mais elle aurait fait conclure a l'impossibilite d'une preuve qui existait.",
+  "ce_qui_reste_vrai_et_qui_compte": "une capture n'est pas un temoin FIABLE d'un ecran transitoire. Page.captureScreenshot attend une frame rendue : sur une page en cours de montage, la frame rendue peut etre celle d'APRES le montage. C'est ce qui s'est produit pour les captures par manche de K0093-QUAND-LE-FORMULAIRE-ARRIVE.json — v10-k0093-cpu8.jpeg et v10-k0093-cpu10.jpeg montrent le formulaire alors que leur manche avait LU le splash. Ces images-la ne temoignent pas de l'instant lu ; elles temoignent seulement que le produit rend bien son formulaire.",
+  "lecon": "Sur un ecran transitoire, l'image est un temoin CHANCEUX et le DOM lu est le temoin sur. On garde les deux : le DOM etablit le fait, l'image l'illustre quand elle a eu de la chance — et on verifie laquelle des deux on tient avant de la citer en preuve. Une garde d'auto-verification doit par ailleurs pouvoir distinguer « la camera a menti » de « le monde a bouge apres la photo » : ici elle confondait les deux."
+}
