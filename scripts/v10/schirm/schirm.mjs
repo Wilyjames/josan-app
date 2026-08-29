@@ -35,7 +35,18 @@ import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import puppeteer from "puppeteer-core";
+import { nimmWennFrei, gib } from "../moteur/schleuse.mjs";
 import { chromePfad, serveurLocal, sitzungAmSchirm, sitzungBefund, speicherSchluessel, konsoleSortieren, RAHMEN_KONSOLE_ERWARTET } from "../gemeinsam.mjs";
+
+// Le nom qui tient l'ecluse du navigateur, unique par processus : deux SCHIRM
+// du meme nom se rendraient le verrou l'un de l'autre (le vol deja paye par
+// la Porte, ou la sortie du second liberait la fenetre du premier).
+const MOI_SCHIRM = `schirm-${process.pid}`;
+// Le jeton rendu meme quand le lauf meurt mal : un SCHIRM tue au timeout ne
+// confisque pas le navigateur des mesureurs pendant les 25 min du plafond.
+for (const ev of ["exit", "SIGINT", "SIGTERM"]) {
+  process.on(ev, () => { try { gib("CHROME", MOI_SCHIRM); } catch { /* la maison a disparu */ } });
+}
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
@@ -89,10 +100,24 @@ const rapport = { joue_le: new Date().toISOString(), rapport: NOM_RAPPORT, aufru
 try {
   if (drapeau("--serveur") && !PROD) serveur = await serveurLocal(repo, BASE);
 
+  // L'ECLUSE DU NAVIGATEUR (29.08, decision de Wilfrid) — LE SCHIRM AUSSI.
+  // C'est le lanceur le plus appele de la maison (dix references : la Porte
+  // en P7, la ronde, les laufs). Le cabler ailleurs et pas ici laisserait
+  // l'ecluse percee par sa plus grande porte : six mesureurs se relaieraient
+  // proprement pendant qu'un SCHIRM ouvrirait un onzieme Chrome par-dessus.
+  const jetonSchirm = await nimmWennFrei("CHROME", MOI_SCHIRM, { pollMs: 10000, maxWartenMs: 20 * 60000 });
+  if (!jetonSchirm.genommen) {
+    throw new Error("PAS PU MESURER A L'ECRAN : l'ecluse du navigateur est tenue depuis "
+      + `${jetonSchirm.alterMin ?? "?"} min par ${jetonSchirm.wer ?? "un autre mesureur"}, `
+      + "et 20 min d'attente n'ont pas suffi. Aucun verdict n'est rendu plutot qu'un verdict faux.");
+  }
   const navigateur = await puppeteer.launch({
     executablePath: chromePfad(), headless: "new",
     userDataDir: PROFIL || undefined,
-    args: ["--no-first-run", "--disable-extensions", "--hide-scrollbars"],
+    // Un profil de mesure est JETABLE : il ne doit rien telecharger ni rien
+    // garder (29.08 — 66 Mo de composants Chrome par couloir neuf).
+    args: ["--no-first-run", "--disable-extensions", "--hide-scrollbars", "--disable-gpu",
+      "--disable-component-update", "--disk-cache-size=1", "--media-cache-size=1"],
   });
 
   // ============================================================
@@ -276,6 +301,7 @@ try {
     rapport.sondes.push(ligne);
   }
   await navigateur.close();
+  gib("CHROME", MOI_SCHIRM);   // le jeton part AVEC le navigateur
 } finally {
   if (serveur) serveur.kill();
 }

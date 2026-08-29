@@ -25,6 +25,14 @@ import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from "
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
+import { nimmWennFrei, gib } from "../moteur/schleuse.mjs";
+
+// Nom unique par processus : deux porteurs du meme nom se rendraient le
+// verrou l'un de l'autre. Le jeton part aussi si le script meurt mal.
+const MOI_CHROME = `mobil-${process.pid}`;
+for (const ev of ["exit", "SIGINT", "SIGTERM"]) {
+  process.on(ev, () => { try { gib("CHROME", MOI_CHROME); } catch { /* la maison a disparu */ } });
+}
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
@@ -68,6 +76,17 @@ function tailleDist() {
 
 async function jouer() {
   const rapport = { joue_le: new Date().toISOString(), lois: {}, verdict: "VERT" };
+  // L'ECLUSE DU NAVIGATEUR (29.08, decision de Wilfrid) : un seul Chrome vit
+  // a la fois. La machine a 7,2 Go et six mesureurs n'y tiennent pas ; le
+  // worker qui manque de memoire renonce a l'ecran et lit du code a la place.
+  {
+    const j = await nimmWennFrei("CHROME", MOI_CHROME, { pollMs: 10000, maxWartenMs: 20 * 60000 });
+    if (!j.genommen) {
+      throw new Error("PAS PU OUVRIR LE NAVIGATEUR : l'ecluse est tenue depuis "
+        + `${j.alterMin ?? "?"} min par ${j.wer ?? "un autre mesureur"}`
+        + ", et 20 min d'attente n'ont pas suffi. Rien n'est mesure plutot qu'une mesure fausse.");
+    }
+  }
   const navigateur = await puppeteer.launch({
     executablePath: CHROME, headless: "new",
     args: ["--no-first-run", "--disable-extensions", "--disable-gpu"],
