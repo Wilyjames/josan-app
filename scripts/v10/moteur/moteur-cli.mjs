@@ -29,7 +29,11 @@ const [geste, ...rest] = process.argv.slice(2);
 async function stdinLesen() {
   const morceaux = [];
   for await (const c of process.stdin) morceaux.push(c);
-  return Buffer.concat(morceaux).toString("utf8");
+  // Le BOM se retire ICI, une fois pour tous les gestes (29.08). Un
+  // appelant Windows peut toujours en poser un ; qu'il casse un
+  // JSON.parse silencieux serait un defaut sans trace — pool-plan y a
+  // perdu sa liste de workers vivants et croyait le pool vide.
+  return Buffer.concat(morceaux).toString("utf8").replace(/^﻿/, "");
 }
 
 if (geste === "schleuse-pruefe") {

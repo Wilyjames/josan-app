@@ -1027,3 +1027,47 @@ describe("v10 · le journal sait dire qu'une machine a dormi (29.08)", () => {
     expect(s, "et il dit que ce n'est PAS une panne").toMatch(/n est pas une panne/);
   });
 });
+
+describe("v10 · le BOM qui rendait l'avertissement muet (29.08)", () => {
+  it("55 PowerShell ecrit SANS BOM, et le Greffier en retire un quand meme", () => {
+    const s = readFileSync(join(RACINE, "scripts/v10/moteur/serie.ps1"), "utf8");
+    const g = readFileSync(join(RACINE, "scripts/v10/greffier/greffier.mjs"), "utf8");
+    // Set-Content -Encoding utf8 (PS 5.1) pose un BOM (ef bb bf) que
+    // JSON.parse REFUSE. Le catch du Greffier avalait l'erreur et rendait
+    // 0 : l'avertissement ne pouvait JAMAIS paraitre. Mon essai avait
+    // ecrit le fichier avec node — donc sans BOM — et le chemin REEL
+    // (PowerShell ecrit, node lit) n'avait jamais ete joue.
+    expect(s, "l'ecriture passe par UTF8Encoding($false)").toMatch(/UTF8Encoding \$false/);
+    expect(s, "et plus par Set-Content pour ce fichier").not.toMatch(/ConvertTo-Json -Compress \| Set-Content \$tf/);
+    // Deux gardes valent mieux qu'une sur un signal dont l'absence ne se
+    // voit pas : le lecteur retire aussi le BOM des fichiers deja ecrits.
+    expect(g, "le Greffier tolere un BOM herite").toMatch(/replace\(\/\^﻿\/, ""\)/);
+  });
+
+  it("56 un BOM ne fait plus perdre le compte (la mecanique, a froid)", () => {
+    // La regle en elle-meme, hors fichiers : un JSON precede d'un BOM se
+    // lit apres nettoyage, et un JSON propre n'est pas abime par lui.
+    const avecBom = "﻿" + JSON.stringify({ "K-0079": 2 });
+    const sansBom = JSON.stringify({ "K-0079": 2 });
+    expect(() => JSON.parse(avecBom)).toThrow();
+    expect(JSON.parse(avecBom.replace(/^﻿/, ""))["K-0079"]).toBe(2);
+    expect(JSON.parse(sansBom.replace(/^﻿/, ""))["K-0079"]).toBe(2);
+  });
+});
+
+describe("v10 · le pont PowerShell -> node ne perd plus rien (29.08)", () => {
+  it("57 le BOM ne fait plus croire au pool qu'il est vide", () => {
+    const s = readFileSync(join(RACINE, "scripts/v10/moteur/serie.ps1"), "utf8");
+    const cli = readFileSync(join(RACINE, "scripts/v10/moteur/moteur-cli.mjs"), "utf8");
+    // Le geste pool-plan recoit la liste des workers VIVANTS en JSON par
+    // ce pont. Un BOM la rendait illisible, le catch renvoyait une liste
+    // VIDE, et le plan croyait que RIEN ne tournait : il relancait des
+    // Reviere deja en cours, sur des couloirs de profil deja ouverts.
+    expect(s, "le pont ecrit sans BOM").toMatch(/WriteAllText\(\$tmp, \$stdinText, \(New-Object System\.Text\.UTF8Encoding \$false\)\)/);
+    expect(s, "et n'utilise plus Set-Content pour ce fichier").not.toMatch(/Set-Content -Path \$tmp -Value \$stdinText/);
+    // Et le nettoyage est AUSSI a l'arrivee, pour tous les gestes d'un
+    // coup : un appelant Windows peut toujours en poser un, et qu'il
+    // casse un JSON.parse en silence serait un defaut sans trace.
+    expect(cli, "stdinLesen retire le BOM une fois pour toutes").toMatch(/toString\("utf8"\)\.replace\(\/\^﻿\/, ""\)/);
+  });
+});

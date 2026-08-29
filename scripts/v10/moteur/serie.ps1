@@ -112,7 +112,13 @@ function MoteurCli([string]$geste, [string[]]$args2, [string]$stdinText) {
   $tous = @("scripts/v10/moteur/moteur-cli.mjs", $geste) + $args2
   if ($null -ne $stdinText) {
     $tmp = Join-Path $Maison "cli-stdin.tmp"
-    Set-Content -Path $tmp -Value $stdinText -Encoding utf8
+    # SANS BOM (29.08) : Set-Content -Encoding utf8 en PS 5.1 pose un BOM
+    # (ef bb bf) devant TOUT ce qui passe par ce pont. Le geste pool-plan
+    # recoit ici la liste des workers VIVANTS en JSON — un BOM la rendait
+    # illisible, le catch renvoyait une liste VIDE, et le plan croyait que
+    # RIEN ne tournait : il proposait alors de relancer des Reviere deja
+    # en cours, sur des couloirs de profil deja ouverts. Mesure du 29.08.
+    [System.IO.File]::WriteAllText($tmp, $stdinText, (New-Object System.Text.UTF8Encoding $false))
     $out = Get-Content $tmp -Raw | & node @tous
   } else {
     $out = & node @tous
@@ -425,7 +431,14 @@ while ($true) {
         if (Test-Path $tf) { try { (Get-Content $tf -Raw | ConvertFrom-Json).PSObject.Properties | ForEach-Object { $compte[$_.Name] = $_.Value } } catch { } }
         $cle = [string]$arbeit.id
         $compte[$cle] = [int]$compte[$cle] + 1
-        try { $compte | ConvertTo-Json -Compress | Set-Content $tf -Encoding utf8; Log "TIMEOUT compte pour $cle : $($compte[$cle]) mort(s) - le prochain dossier le dira en tete." } catch { }
+        # SANS BOM : Set-Content -Encoding utf8 en PS 5.1 pose un BOM que
+        # JSON.parse de node REFUSE — le Greffier tombait dans son catch
+        # et lisait zero mort, donc l'avertissement ne paraissait jamais
+        # (mesure du 29.08 : le fichier reel commencait par ef bb bf).
+        try {
+          [System.IO.File]::WriteAllText($tf, ($compte | ConvertTo-Json -Compress), (New-Object System.Text.UTF8Encoding $false))
+          Log "TIMEOUT compte pour $cle : $($compte[$cle]) mort(s) - le prochain dossier le dira en tete."
+        } catch { }
       }
     }
     if ($stopVu) { PoolAbraeumen "STOP pendant le tick"; MoteurCli "schleuse-gib" @("D", "serie") $null | Out-Null; Log "STOP - la serie se couche."; $mutex.ReleaseMutex(); exit 0 }

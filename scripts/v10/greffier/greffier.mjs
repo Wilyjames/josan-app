@@ -107,7 +107,15 @@ import { fileURLToPath } from "node:url";
     // ============================================================
     const tote = (() => {
       try {
-        const compte = JSON.parse(rf(j(repo2, "docs", "AUTOPILOT", "V10", "TICK-TIMEOUTS.json"), "utf8"));
+        // LE BOM QUI RENDAIT L'AVERTISSEMENT MUET (29.08). PowerShell
+        // ecrit ses fichiers avec un BOM UTF-8 (ef bb bf) et JSON.parse
+        // le REFUSE : le catch avalait l'erreur, la fonction rendait 0,
+        // et l'avertissement ne pouvait jamais paraitre. Le chemin reel
+        // — PowerShell ecrit, node lit — n'avait jamais ete joue : mon
+        // essai avait ecrit le fichier avec node, donc sans BOM. On le
+        // retire ici en plus de ne plus l'ecrire la-bas : deux gardes
+        // valent mieux qu'une sur un signal qu'on ne voit pas manquer.
+        const compte = JSON.parse(rf(j(repo2, "docs", "AUTOPILOT", "V10", "TICK-TIMEOUTS.json"), "utf8").replace(/^﻿/, ""));
         return +(compte[e.id] || 0);
       } catch { return 0; }
     })();
