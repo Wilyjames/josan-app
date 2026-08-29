@@ -5510,3 +5510,59 @@ ouverte, a rejouer sur un semis qui n'appartient qu'au tick qui la
 mesure. ADOPTION : `r11tick/` (profil Chrome complet, ~5,7 Mo, jamais
 suivi par git) trouve a la racine du depot au demarrage de ce tick --
 navigateur d'un tick mort qui n'avait pas ferme sa session -- supprime.
+
+## 29.08.2026 (K-0086, JUGEMENT) : UNE SONDE QUI REFAIT LE REGLAGE DE L'INSTRUMENT MESURE SES PROPRES DRAPEAUX
+
+Le fait a juger etait le dernier rouge du paquet du 28.08 :
+« l'Oeil voit pixels rouge sur anmeldung.arbeitsplatz.dunkel ». Ses deux
+voisins etaient deja clos (K-0084 le doublon de cellules, K-0085 le
+poster de la video), et le contrat veut que le verdict soit l'ecran de
+la production. J'ai donc ecrit une sonde jetable : puppeteer, 1440x900,
+josan-cockpit.de, le meme gel de video que l'Oeil, les memes styles
+figes, la meme attente des polices, le meme delai de 700 ms. Elle a
+rendu l'empreinte fd2759ea95c6f47a la ou le manifeste porte
+3687937198fa4522, et le meme ecart sur les six cellules.
+
+J'ai failli l'ecrire. Production et sol local servaient pourtant le
+MEME build (m8ShU8Ld, verifie au nom des assets des deux cotes), le
+meme scrollY, la meme carte au pixel pres (x 530, y 437,1, 380x372 des
+deux cotes), les memes polices Inter chargees depuis le meme CDN.
+4,6 % des pixels differaient quand meme, uniquement dans la colonne
+centrale, sans le moindre decalage geometrique (la correlation donne
+dx 0, dy 0). Autrement dit : la meme geometrie, d'autres couleurs. Ce
+sont les bords des glyphes.
+
+LA CAUSE. L'Oeil ne lance pas un navigateur, il lance un navigateur
+REGLE : `--disable-lcd-text`, `--font-render-hinting=none`,
+`--disable-gpu`, `--force-color-profile=srgb`,
+`--force-device-scale-factor=1`. Ma sonde n'en avait aucun. Elle ne
+comparait donc pas la production a la reference : elle comparait son
+propre rendu de texte a celui de l'Oeil. Vise avec l'instrument
+lui-meme (`--url https://josan-cockpit.de`), la production rend les six
+empreintes du manifeste, octet pour octet, deux laufs de suite.
+
+LA LEÇON. Une reference n'est pas une image, c'est une image PLUS le
+reglage qui l'a produite. Refaire le geste d'un instrument sans refaire
+son reglage ne mesure pas la chose : cela mesure l'ecart entre deux
+instruments, et cet ecart a toutes les apparences d'une regression --
+un ecart net, reproductible, localise. La regle pour la serie : pour
+verifier ce qu'un organe mesure, on LANCE L'ORGANE en le faisant viser
+ailleurs ; on ne reecrit pas sa main. C'est la meme famille que « un
+banc n'est pas un navigateur », d'un cran plus fin : ici les deux
+etaient des navigateurs, et c'est le reglage qui mentait.
+
+CE QUE LE TICK A CORRIGE AU PASSAGE. Faire viser l'Oeil ailleurs
+ecrasait son propre etat : il ecrivait dans
+`OEIL-LETZTER-LAUF.json`, le fichier meme que la ronde lit pour deposer
+ses konstats. Un lauf sur la production remplacait donc en silence le
+rapport du sol propre -- pendant ce tick, sauve et remis a la main, ce
+qui ne se demande a personne et que personne ne devine. Desormais un
+sol etranger ecrit A COTE, sous son hote
+(`OEIL-LETZTER-LAUF.josan-cockpit.de.json`), la ligne finale annonce le
+fichier reellement ecrit, et `--referenz` depuis un sol etranger est
+REFUSE avec son motif : le referentiel ne se grave pas avec des pixels
+venus d'ailleurs. Banc `src/__tests__/v10.oeil-sol-etranger.test.js`,
+3 assertions, rouges avant, vertes apres, puis les deux moities jouees
+pour de vrai contre la production (refus a l'exit 2 sans rien ecrire ;
+lauf normal qui laisse le rapport de l'organe et le manifeste
+inchanges, md5 a l'appui).

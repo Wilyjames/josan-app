@@ -90,4 +90,42 @@ pruefe_registre "docs/TEST-ULTIME/FRAGEN-WILFRID.md" "fragen-register.mjs" \
   "le registre des questions" \
   "la plus RECENTE bouge, jamais la plus ancienne, et ses citations la suivent." || exit 1
 
+
+# ============================================================
+#  LES FICHIERS DE WILFRID (29.08) — LA REGLE EXISTAIT, RIEN NE L'APPLIQUAIT.
+#
+#  L'interdit est ecrit depuis le premier jour au contrat des workers
+#  (PROMPT-MOTEUR.md, chapitre « LES INTERDITS »). Mesure du 29.08 :
+#  c'etait sa SEULE existence. Une phrase dans un texte lu par un modele
+#  n'est pas un garde, c'est un souhait. Or Wilfrid travaille dans le MEME
+#  arbre que le moteur et ces cinq fichiers y sont modifies en permanence :
+#  un worker qui en indexe un enverrait son travail en cours vers la
+#  PRODUCTION, par la porte de deploiement, sans que personne l'ait voulu.
+#
+#  QUI EST BLOQUE, ET QUI NE L'EST PAS : la serie marque ses workers d'un
+#  JOSAN_V10_TICK que ni Wilfrid ni un humain a son terminal ne portent. Le
+#  worker est arrete net ; l'humain est seulement AVERTI, et il passe. C'est
+#  la doctrine deja ecrite plus haut : un garde qui bloque celui qui a le
+#  droit d'agir apprend a se faire contourner.
+# ============================================================
+SEINE=$(git diff --cached --name-only --diff-filter=ACMR \
+  | grep -E '^(\.claude/launch\.json|package\.json|package-lock\.json|capacitor\.config\.json|Stellungnahme.*)$')
+
+if [ -n "$SEINE" ]; then
+  if [ -n "$JOSAN_V10_TICK" ]; then
+    echo "------------------------------------------------------------" >&2
+    echo " COMMIT REFUSE : un worker du moteur touche aux fichiers de Wilfrid." >&2
+    echo "$SEINE" | sed 's/^/   /' >&2
+    echo " Ces fichiers sont a lui. Il travaille dans le meme arbre que toi," >&2
+    echo " et son travail en cours partirait en production par la porte." >&2
+    echo " Desindexe-les puis refais ton commit avec les SEULS fichiers que" >&2
+    echo " ta mesure a changes :  git restore --staged <fichier>" >&2
+    echo "------------------------------------------------------------" >&2
+    exit 1
+  fi
+  echo "note : ce commit contient des fichiers de Wilfrid. Un worker en serait" >&2
+  echo "       empeche, toi non. Les voici :" >&2
+  echo "$SEINE" | sed 's/^/         /' >&2
+fi
+
 exit 0
