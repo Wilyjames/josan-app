@@ -5466,3 +5466,47 @@ tomber ; ce qu'il fait alors doit etre ECRIT, jamais suppose. Ici il
 suffisait que la cellule dise « je n'ai pas pu geler » au lieu de dire
 « les pixels ont change ». La premiere phrase se juge en dix secondes,
 la seconde a mobilise trois ticks.
+
+## 29.08.2026 (R08, MESURE) : UN COULOIR ISOLE LE NAVIGATEUR, JAMAIS LA CELLULE QU'IL ECRIT
+
+Dossier R08, rubrique A4 (LES DECLENCHEURS) : la notification a la pose
+tient-elle « qui, quand, une fois » ? Le code (App.jsx#setP l.3150-3153)
+appelle `melde(schichtZuweisungNotif(...))` sous garde d'une cle en
+memoire (`zuweisNotifiziert.current`, par semaine+bloc+jour+nom) jamais
+nettoyee par un retrait -- l'hypothese, lisible au code seul, etait
+qu'une SECONDE pose de la MEME cellule dans la MEME session ne renotifie
+plus. Hypothese non tranchee ce tick : la mesure a l'ecran n'a pas pu
+aboutir, pour une raison qui vaut d'etre ecrite.
+
+La cellule ciblee (P-R08-BAUSTELLE, Samstag KW 35, ligne FUNKTION
+« 100 SI ») est le meme semis que K-0268/K-0269 ont pose puis retire
+il y a moins d'une heure. Ce tick l'a lue quatre fois, a des minutes
+d'ecart, sans jamais y ecrire (chaque tentative de pose s'est arretee
+plus tot, « ligne introuvable ») : « (offen) » -> « P-R01-VOLLZEIT
+affecte » -> « aucune ligne d'equipe rendue du tout » sur la MEME
+carte, au MEME chargement de page, sans qu'aucun geste de ce tick n'en
+soit la cause. Au meme moment, dix processus `node` tournaient
+(`tasklist` releve a 07:00 environ) : plusieurs ouvriers du pool
+travaillaient en parallele, et neuf commits sont arrives pendant ce
+seul tick (K-0084, K-0085, R11 vingtieme main, R01, R12 -- `git log`
+fait foi).
+
+LA LEÇON. Le couloir (`JOSAN_V10_PROFIL`, Wortlaut 187) isole le
+NAVIGATEUR -- deux mesureurs ne se disputent jamais le meme profil
+Chrome. Il n'isole PAS la CELLULE : `P-R08-BAUSTELLE` est un semis de
+campagne partage (174/175, « RESTENT »), et le meme geste (`setP` sur
+la meme ligne) reste ecrivable par n'importe quel couloir en meme
+temps. Une note de tick precedent (« retire, verifie vide ») ne prouve
+donc PAS l'etat au moment ou un tick SUIVANT s'en sert -- elle prouve
+seulement l'etat au moment ou ELLE a ete ecrite. Corollaire pour la
+serie : un semis partage se relit toujours IMMEDIATEMENT avant d'ecrire
+dedans, jamais sur la foi d'un rapport meme recent ; et une mesure qui
+exige un avant/apres stable sur un semis partage doit soit verrouiller
+sa fenetre (semis dedie au tick, jamais partage), soit accepter de ne
+pas conclure plutot que de signer un ecart qu'elle n'a pas cause.
+
+CE TICK N'A DONC RIEN ECRIT NI CONSTATE SUR A4 -- l'hypothese reste
+ouverte, a rejouer sur un semis qui n'appartient qu'au tick qui la
+mesure. ADOPTION : `r11tick/` (profil Chrome complet, ~5,7 Mo, jamais
+suivi par git) trouve a la racine du depot au demarrage de ce tick --
+navigateur d'un tick mort qui n'avait pas ferme sa session -- supprime.
