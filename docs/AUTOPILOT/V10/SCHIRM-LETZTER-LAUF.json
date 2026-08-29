@@ -1,60 +1,161 @@
 {
-  "joue_le": "2026-08-28T16:52:32.062Z",
+  "joue_le": "2026-08-29T00:00:11.077Z",
   "base": "https://josan-cockpit.de",
   "mode": "PRODUKTION",
   "sondes": [
     {
-      "nom": "lohn-wortlaut35-psa-code",
-      "origine": "R01 · A15 (Wortlaut 35 — aucune fonction sans code, nulle part)",
+      "nom": "lohn-integritaet-suppression-pendant-export",
+      "origine": "R01 · IV. LE TRANSVERSAL DU LIEU (intégrité : supprimer une règle pendant qu'un export tourne)",
       "verdict": "VERT",
       "assertions": [
         {
           "ok": true,
-          "phrase": "l'app a TRANCHÉ entre ses trois issues (menu latéral, choix de profil, ou formulaire de connexion) — sans ce fait, « aucun formulaire de connexion » ne prouverait qu'une lecture trop tôt"
+          "phrase": "PAGE A (Zuschläge & Feiertage) arrive connectée (aucun formulaire de connexion)"
         },
         {
           "ok": true,
-          "phrase": "le profil V10 arrive connecté (aucun formulaire de connexion)"
+          "phrase": "PAGE B (Lohn automatisch, second onglet, MÊME session) arrive connectée aussi"
         },
         {
           "ok": true,
-          "phrase": "la section « PSA & SICHERHEIT JE FUNKTION » (Stammdaten) se rend"
+          "phrase": "PAGE A atteint l'onglet ZUSCHLAG-REGELN"
         },
         {
           "ok": true,
-          "phrase": "LE PANNEAU PSA PORTE EXACTEMENT 13 LIGNES — une par code du catalogue, aucune de plus (lu: 13)"
+          "phrase": "PAGE B atteint l'écran « Lohn (automatisch) »"
         },
         {
           "ok": true,
-          "phrase": "LES FICHES PSA SONT RE-CLÉES PAR CODE, DANS L'ORDRE DU CATALOGUE — aucune ancienne graphie ne peut y apparaître, le panneau est engendré depuis FUNKTIONEN (lu: [\"100 SI\",\"150 SA ⭐\",\"175 SA W ⭐\",\"200 ARB\",\"225 ARB W\",\"250 BE\",\"275 MO LF\",\"300 SAS\",\"325 BÜP\",\"350 HBÜP\",\"375 HIB\",\"400 ATWS B\",\"425 WS HFE\"], attendu: [\"100 SI\",\"150 SA ⭐\",\"175 SA W ⭐\",\"200 ARB\",\"225 ARB W\",\"250 BE\",\"275 MO LF\",\"300 SAS\",\"325 BÜP\",\"350 HBÜP\",\"375 HIB\",\"400 ATWS B\",\"425 WS HFE\"])"
+          "phrase": "AUCUNE trace résiduelle d'un run précédent avant le geste (lu: [\"Nachtzuschlag\",\"Sonntagszuschlag\",\"Feiertagszuschlag\",\"Samstagszuschlag\",\"P-R01-A10-ZUSCHLAG-TEST\"])"
         },
         {
           "ok": true,
-          "phrase": "AUCUNE ANCIENNE GRAPHIE nommée par le Wortlaut 35 n'apparaît dans le panneau PSA (cherché: [\"100 SiPO\",\"ATWS-BED\",\"SA-UV\",\"Helfer FA\",\"375 HIBa\"], trouvé: [])"
+          "phrase": "PAGE B : le récapitulatif du mois se lit avant le geste"
+        },
+        {
+          "ok": true,
+          "phrase": "UNE règle de plus après le clic (lu: 6, attendu: 6)"
+        },
+        {
+          "ok": true,
+          "phrase": "LA RÈGLE TÉMOIN EST INACTIVE PAR DÉFAUT — jamais calculée pour personne (lu aktiv: false)"
+        },
+        {
+          "ok": true,
+          "phrase": "PAGE A : le bouton × et la confirmation « OK, löschen » sont cliqués"
+        },
+        {
+          "ok": true,
+          "phrase": "PAGE B : le bouton CSV de l'export est cliqué, PENDANT que la suppression est en vol côté réseau"
+        },
+        {
+          "ok": true,
+          "phrase": "l'export ne rend AUCUNE erreur pendant qu'une écriture de réglage de paie est en vol ailleurs — lu []"
+        },
+        {
+          "ok": true,
+          "phrase": "l'export reste une LECTURE : le récapitulatif du mois est IDENTIQUE avant/après, concurrence ou non — avant=[\"Summe\",\"9\",\"64:00\",\"710,50 €\",\"24,61 €\",\"1279,11 €\",\"−6,98 €\",\"1272,13 €\",\"\"] après=[\"Summe\",\"9\",\"64:00\",\"710,50 €\",\"24,61 €\",\"1279,11 €\",\"−6,98 €\",\"1272,13 €\",\"\"]"
+        },
+        {
+          "ok": true,
+          "phrase": "après rechargement franc, ZUSCHLAG-REGELN se retrouve pour lire la vérité serveur"
+        },
+        {
+          "ok": true,
+          "phrase": "LA SUPPRESSION A TENU MALGRÉ LA CONCURRENCE : le compte de règles revient exactement à avant (lu: 5, attendu: 5)"
+        },
+        {
+          "ok": true,
+          "phrase": "la règle témoin a disparu de l'écran, y compris après rechargement"
+        },
+        {
+          "ok": true,
+          "phrase": "L'IDENTITÉ DU N°292 TIENT MÊME SOUS CETTE CONCURRENCE — aucun survivant ne change de numéro de Lohnart (avant: [[\"Nachtzuschlag\",\"8100\"],[\"Sonntagszuschlag\",\"8101\"],[\"Feiertagszuschlag\",\"8102\"],[\"Samstagszuschlag\",\"8103\"],[\"P-R01-A10-ZUSCHLAG-TEST\",\"8104\"]], après: [[\"Nachtzuschlag\",\"8100\"],[\"Sonntagszuschlag\",\"8101\"],[\"Feiertagszuschlag\",\"8102\"],[\"Samstagszuschlag\",\"8103\"],[\"P-R01-A10-ZUSCHLAG-TEST\",\"8104\"]])"
         }
       ],
       "mesures": {
-        "psa_lignes_lues": [
-          "100 SI",
-          "150 SA ⭐",
-          "175 SA W ⭐",
-          "200 ARB",
-          "225 ARB W",
-          "250 BE",
-          "275 MO LF",
-          "300 SAS",
-          "325 BÜP",
-          "350 HBÜP",
-          "375 HIB",
-          "400 ATWS B",
-          "425 WS HFE"
+        "integrite_regeln_avant": [
+          {
+            "aktiv": true,
+            "name": "Nachtzuschlag",
+            "lohnart": "8100"
+          },
+          {
+            "aktiv": true,
+            "name": "Sonntagszuschlag",
+            "lohnart": "8101"
+          },
+          {
+            "aktiv": true,
+            "name": "Feiertagszuschlag",
+            "lohnart": "8102"
+          },
+          {
+            "aktiv": false,
+            "name": "Samstagszuschlag",
+            "lohnart": "8103"
+          },
+          {
+            "aktiv": false,
+            "name": "P-R01-A10-ZUSCHLAG-TEST",
+            "lohnart": "8104"
+          }
         ],
-        "graphies_interdites_cherchees": [
-          "100 SiPO",
-          "ATWS-BED",
-          "SA-UV",
-          "Helfer FA",
-          "375 HIBa"
+        "integrite_recap_avant": {
+          "monat": "August 2026",
+          "tds": [
+            "Summe",
+            "9",
+            "64:00",
+            "710,50 €",
+            "24,61 €",
+            "1279,11 €",
+            "−6,98 €",
+            "1272,13 €",
+            ""
+          ]
+        },
+        "integrite_toasts_export": [],
+        "integrite_recap_apres": {
+          "monat": "August 2026",
+          "tds": [
+            "Summe",
+            "9",
+            "64:00",
+            "710,50 €",
+            "24,61 €",
+            "1279,11 €",
+            "−6,98 €",
+            "1272,13 €",
+            ""
+          ]
+        },
+        "integrite_regeln_apres_suppression": [
+          {
+            "aktiv": true,
+            "name": "Nachtzuschlag",
+            "lohnart": "8100"
+          },
+          {
+            "aktiv": true,
+            "name": "Sonntagszuschlag",
+            "lohnart": "8101"
+          },
+          {
+            "aktiv": true,
+            "name": "Feiertagszuschlag",
+            "lohnart": "8102"
+          },
+          {
+            "aktiv": false,
+            "name": "Samstagszuschlag",
+            "lohnart": "8103"
+          },
+          {
+            "aktiv": false,
+            "name": "P-R01-A10-ZUSCHLAG-TEST",
+            "lohnart": "8104"
+          }
         ]
       },
       "console_erreurs": []
@@ -68,7 +169,7 @@
     "lebt": true,
     "grund": "l'ecran « Profil wählen » est rendu : la session vit, le profil reste a choisir",
     "zustand": "profilwahl",
-    "sekunden": 5.5,
+    "sekunden": 4.2,
     "gesehen": {
       "seitenleiste": false,
       "profilwahl": true,
@@ -83,7 +184,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
-    "echeance": "2026-08-28T17:22:30.000Z",
+    "echeance": "2026-08-29T00:58:53.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
