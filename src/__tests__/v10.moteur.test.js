@@ -1011,3 +1011,19 @@ describe("v10 · les deux defauts du 29.08, corriges", () => {
     expect(p, "plus aucun nom partage").not.toMatch(/gib\("MESS", "porte"\)/);
   });
 });
+
+describe("v10 · le journal sait dire qu'une machine a dormi (29.08)", () => {
+  it("54 un ecart de battement anormal est NOMME au reveil", () => {
+    const s = readFileSync(join(RACINE, "scripts/v10/moteur/serie.ps1"), "utf8");
+    // Ne d'un FAUX CONSTAT : un tick avait tourne 3 h 26 au lieu de 75 min
+    // et le journal etait muet entre les deux. J'en ai conclu que la
+    // boucle etait figee et j'ai accuse un pipe qui va tres bien — la
+    // machine etait en veille. Un moteur qui vit sur un poste de travail
+    // connait des interruptions qui NE SONT PAS des pannes ; le journal
+    // doit savoir les nommer, sinon quelqu'un partira reparer ce qui marche.
+    expect(s).toContain("REVEIL :");
+    expect(s, "il lit le battement PRECEDENT avant d'ecrire le sien").toMatch(/Test-Path \$Herz[\s\S]{0,700}Set-Content -Path \$Herz/);
+    expect(s, "le seuil est au-dela du pas de la boucle, pas a quelques secondes").toMatch(/\$ecart -gt 3/);
+    expect(s, "et il dit que ce n'est PAS une panne").toMatch(/n est pas une panne/);
+  });
+});

@@ -298,6 +298,23 @@ function PoolPflegen {
 
 while ($true) {
   Wachhalten
+  # LE BATTEMENT DIT SI LA MACHINE A DORMI (29.08). Ne un faux constat :
+  # un tick avait tourne 3 h 26 au lieu de 75 min et le journal etait
+  # MUET entre les deux — j'en ai conclu que la boucle etait figee, et
+  # j'ai accuse un pipe qui va tres bien. La machine etait simplement en
+  # VEILLE : rien ne tournait, donc rien n'ecrivait, et le timeout a
+  # mordu des le reveil, correctement. Un moteur qui vit sur un poste de
+  # travail connait des interruptions qui ne sont PAS des pannes — le
+  # journal doit savoir les nommer, sinon quelqu'un partira reparer ce
+  # qui marche.
+  if (Test-Path $Herz) {
+    try {
+      $ecart = ((Get-Date) - [datetime](Get-Content $Herz -Raw).Trim()).TotalMinutes
+      # Le pas de la boucle est de quelques secondes ; au-dela de trois
+      # minutes sans battement, ce n'est plus de la lenteur.
+      if ($ecart -gt 3) { Log ("REVEIL : {0} min sans battement - la machine a dormi, ce n est pas une panne." -f [int]$ecart) }
+    } catch { }
+  }
   Set-Content -Path $Herz -Value (Get-Date -Format o) -Encoding ascii
 
   # lecon 2 : STOP couche tout, proprement.
