@@ -5409,3 +5409,60 @@ dur. Faut-il qu'elle suive la preference du systeme, ou reste-t-elle un
 ecran d'image unique dont on retire l'axe ? C'est une regle de fond, et
 elle appartient a Wilfrid. Elle part en Q28, avec ses chiffres et sans
 preference.
+
+## 29.08.2026 (K-0085, JUGEMENT) : UN VERT NE PROUVE RIEN CONTRE UN ROUGE INTERMITTENT, IL FAUT FAIRE REVENIR L'EMPREINTE
+
+Le dossier ressemblait au precedent : « l'Oeil voit pixels rouge sur
+anmeldung.arbeitsplatz.hell ». La tentation etait donc de le refermer de
+la meme facon, en montrant que la cellule etait un double. Elle ne
+l'etait pas. arbeitsplatz.hell est l'originale de sa paire : c'est
+sa jumelle « dunkel » qui la copie, jamais l'inverse. Le fait etait
+autonome, et il exigeait sa propre reponse.
+
+Le rejeu donnait le vert tout de suite, comme les vingt-cinq laufs
+enregistres avant lui. C'est exactement la ou un tick presse aurait
+signe : l'ecart a disparu, le manifeste est intact, la production rend
+la meme image, dossier clos. Ce vert-la n'apprend pourtant rien. Un
+rouge qui n'apparait qu'une fois sur vingt-sept ne se refute pas par un
+vingt-huitieme vert : on ne fait que retirer le meme ticket gagnant.
+
+La question utile n'etait pas « est-ce encore rouge ? » mais « d'ou
+venait ce rouge ? ». Le rapport de l'Oeil garde l'empreinte de chaque
+capture, et git garde tous les rapports. Relus un par un, les vingt-sept
+laufs disent une chose que la file de konstats ne disait pas : deux
+rouges seulement, et celui du 28.08 au matin laisse vertes les trois
+premieres cellules puis noircit les trois suivantes, les deux d'une meme
+largeur portant la MEME empreinte neuve. Ce n'est pas du bruit tire au
+sort a chaque capture : c'est un etat de la page, stable, qui s'installe.
+
+Le fond de l'Anmeldung est une video posee derriere un poster. Chrome ne
+peint le film qu'une fois les donnees arrivees ; avant, il peint le
+poster. L'Oeil figeait bien la video, mais il la figeait AVANT de
+verifier qu'il y avait de quoi figer, et quand rien ne venait il
+renoncait au bout d'une seconde et demie, en silence, puis
+photographiait. Ecarter le fichier video du sol servi suffit a faire
+revenir les empreintes exactes des rouges du 28.08, sur le build
+d'aujourd'hui, un jour et deux builds plus tard. Le defaut n'etait plus
+une hypothese : il revenait sur commande.
+
+Ce silence a coute cher. La ronde depose un konstat par cellule des
+qu'une empreinte s'ecarte : un seul lauf a donc fabrique trois faits qui
+n'en etaient pas. Puis un constat a nomme cela « bruit d'instrument » en
+accusant la police et l'antialiasing, et un second l'a rectifie en
+« l'instrument est deterministe, ce sont les builds qui varient »,
+mesure a l'appui : deux laufs consecutifs identiques au pixel. Les deux
+raisonnaient juste sur ce qu'ils voyaient. Mais une panne rare et
+dependante de la charge est invisible a deux laufs consecutifs sur une
+machine calme, et l'hypothese des builds tombe des que le build du jour
+reproduit les empreintes de la veille.
+
+LA LEÇON, pour la serie : devant une mesure intermittente, le vert n'est
+pas une preuve, c'est un tirage. Tant qu'on ne sait pas FAIRE REVENIR
+l'empreinte du rouge, on ne sait pas ce qu'on a mesure, et tout ce qu'on
+ecrit dessus est une conjecture bien redigee. La reproduction d'abord,
+le correctif ensuite. Corollaire pour les instruments : quand un outil
+attend quelque chose avec un delai de secours, ce delai finira par
+tomber ; ce qu'il fait alors doit etre ECRIT, jamais suppose. Ici il
+suffisait que la cellule dise « je n'ai pas pu geler » au lieu de dire
+« les pixels ont change ». La premiere phrase se juge en dix secondes,
+la seconde a mobilise trois ticks.

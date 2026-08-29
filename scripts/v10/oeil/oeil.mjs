@@ -245,6 +245,9 @@ async function jouer() {
   });
   const manifesteAncien = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, "utf8")) : { cellules: {} };
   const manifesteNeuf = { approuve_le: manifesteAncien.approuve_le || null, cellules: {} };
+  // n426 : combien de cellules ont VRAIMENT ete approuvees. Une approbation
+  // qui n'approuve rien ne doit pas dater le referentiel du jour.
+  let approuvees = 0;
   const rapport = { joue_le: new Date().toISOString(), base: BASE, cellules: [], verdict: "VERT" };
 
   for (const ecran of ECRANS) {
@@ -318,18 +321,45 @@ async function jouer() {
         // chaque capture attrapait une image differente du film (mesure au
         // diagnostic du 28.08, ~49 % de pixels d'ecart plein cadre).
         // L'instrument fige toute video a son image zero.
-        await page.evaluate(async () => {
-          const vids = [...document.querySelectorAll("video")];
-          await Promise.all(vids.map((v) => new Promise((res) => {
+        //
+        // n426 (K-0085, 29.08) — MAIS FIGER NE SUFFIT PAS : IL FAUT AVOIR
+        // DE QUOI FIGER. La video est posee derriere un POSTER
+        // (AuthGate.jsx : preload="metadata" poster="/rail-bg.jpg"), et
+        // Chrome ne peint la frame qu'a partir de readyState >= 2. Tant
+        // que les donnees ne sont pas la, `currentTime = 0` ne declenche
+        // aucun "seeked" : l'ancien gel abandonnait au bout de 1500 ms,
+        // EN SILENCE, et photographiait le poster. Preuve directe :
+        // rail-bg.mp4 ecarte du sol, l'Œil rend exactement les empreintes
+        // qui ont fait naitre K-0085 (arbeitsplatz 3b7c3d9d7f4ce136) et
+        // K-0084 (tablette e74e6d2765ff69c4). Trois konstats du 28.08
+        // etaient le poster, jamais l'app.
+        // On ATTEND donc les donnees, PUIS on gele, et le gel rend compte
+        // de lui-meme au lieu de renoncer sans le dire.
+        const gel = await page.evaluate(async (budget) => {
+          const attendre = (v, ev, ms) => new Promise((res) => {
+            let clos = false;
+            const fini = (ok) => { if (!clos) { clos = true; res(ok); } };
+            v.addEventListener(ev, () => fini(true), { once: true });
+            setTimeout(() => fini(false), ms);
+          });
+          const etats = [];
+          for (const v of [...document.querySelectorAll("video")]) {
             try {
+              // ① les donnees d'abord — sans elles, c'est le poster qui est peint.
+              if (v.readyState < 2) { try { v.load(); } catch { /* pas de source */ } await attendre(v, "loadeddata", budget); }
+              // ② le gel ensuite, et seulement ensuite.
               v.pause();
-              const fini = () => res();
-              v.addEventListener("seeked", fini, { once: true });
-              v.currentTime = 0;
-              setTimeout(fini, 1500);
-            } catch { res(); }
-          })));
-        });
+              if (v.currentTime !== 0) { const seek = attendre(v, "seeked", budget); v.currentTime = 0; await seek; }
+              etats.push({
+                readyState: v.readyState, currentTime: v.currentTime, paused: v.paused,
+                peint: v.readyState >= 2 ? "frame" : "poster",
+                gele: v.readyState >= 2 && v.paused && v.currentTime === 0,
+              });
+            } catch (e) { etats.push({ gele: false, erreur: String(e).slice(0, 120) }); }
+          }
+          return etats;
+        }, 8000);
+        const gelOk = gel.every((g) => g.gele);
         await page.evaluate(() => (document.fonts ? document.fonts.ready : Promise.resolve()));
         await new Promise((r) => setTimeout(r, 700));
         const lois = await page.evaluate(MESURE_LOIS(l.mobile));
@@ -366,11 +396,25 @@ async function jouer() {
         const l5Neufs = horsPalette.filter((f) => !basisAncien.L5.includes(sigL5(f)));
         const l6Neufs = lois.L6.fautifs.filter((f) => !basisAncien.L6.includes(sigL6(f)));
 
-        manifesteNeuf.cellules[cle] = APPROUVER
+        // n426 : une approbation sur capture NON GELEE n'ecrit rien du tout.
+        // Ni la nouvelle empreinte (ce serait le poster grave dans le
+        // referentiel), ni une reference inventee pour une cellule qui n'en
+        // avait pas encore : sur une cellule neuve, "garder l'ancienne" ne
+        // veut rien dire, et ecrire quand meme serait exactement le poison
+        // que ce garde-fou existe pour empecher.
+        if (APPROUVER && !gelOk) { if (reference) manifesteNeuf.cellules[cle] = reference; }
+        else manifesteNeuf.cellules[cle] = APPROUVER
           ? { empreinte, basis: { L2: lois.L2.fautifs.map(signature), L3: lois.L3.fautifs.map(signature),
               L5: horsPalette.map(sigL5), L6: lois.L6.fautifs.map(sigL6) } }
           : (reference || { empreinte, basis: { L2: [], L3: [], L5: [], L6: [] } });
-        if (APPROUVER) copyFileSync(png, join(REFERENZ, `${cle}.png`));
+        // n426 : APPROUVER est le seul geste ou une capture non gelee
+        // empoisonnerait le manifeste pour de bon. Elle ne passe pas en
+        // silence : la reference reste celle d'avant, et l'Œil rougit.
+        if (APPROUVER && !gelOk) {
+          rapport.verdict = "ROUGE";
+          console.log(`  REFUS D'APPROBATION ${cle} : gel de la video impossible (${JSON.stringify(gel)})`);
+        }
+        if (APPROUVER && gelOk) { approuvees += 1; copyFileSync(png, join(REFERENZ, `${cle}.png`)); }
 
         const verdicts = {
           L1: lois.L1,
@@ -380,13 +424,21 @@ async function jouer() {
           L5: l5Neufs.length === 0, L5_herites: horsPalette.length - l5Neufs.length,
           L6: l6Neufs.length === 0, L6_herites: lois.L6.fautifs.length - l6Neufs.length,
         };
+        // n426 : le verdict ne se prononce sur les pixels que si le gel a
+        // tenu. Un trou de mesure se juge, il ne se confond pas avec une
+        // regression (meme doctrine que le doublon de cellules, K-0084).
         const rouge = !verdicts.L1 || !verdicts.L2 || !verdicts.L3 || !verdicts.L4
-          || !verdicts.L5 || !verdicts.L6 || pixelsIdentiques === false;
+          || !verdicts.L5 || !verdicts.L6 || (gelOk && pixelsIdentiques === false);
         if (rouge) rapport.verdict = "ROUGE";
         rapport.cellules.push({
           cle, verdicts,
-          pixels: APPROUVER ? "REFERENCE_POSEE" : (pixelsIdentiques === null ? "SANS_REFERENCE" : (pixelsIdentiques ? "IDENTIQUES" : "ECART")),
-          empreinte,
+          // n426 : une capture non gelee ne se compare a rien. Elle ne dit
+          // pas "ECART" (ce mot appelle un konstat de regression, et la
+          // ronde en depose un), elle dit ce qu'elle est : un TROU.
+          pixels: APPROUVER ? "REFERENCE_POSEE"
+            : (!gelOk ? "GEL_IMPOSSIBLE"
+              : (pixelsIdentiques === null ? "SANS_REFERENCE" : (pixelsIdentiques ? "IDENTIQUES" : "ECART"))),
+          empreinte, gel,
           details: {
             L2_fautifs: lois.L2.fautifs.slice(0, 15), L2_nombre: lois.L2.fautifs.length,
             L3_fautifs: lois.L3.fautifs.slice(0, 10), L4_erreurs: L4.erreurs,
@@ -427,7 +479,24 @@ async function jouer() {
     for (const c of doublons) console.log(`    ${c.cle} est le DOUBLE de ${c.double_de} (empreinte ${c.empreinte})`);
   }
 
-  if (APPROUVER) manifesteNeuf.approuve_le = new Date().toISOString();
+  // n426 — LE GEL MANQUE SE NOMME AUSSI. Une cellule dont la video n'a
+  // pas pu etre figee n'a pas mesure l'ecran : elle a photographie le
+  // poster. Le rapport le dit tout haut, et le compte au clair, pour que
+  // personne n'ait a le deviner d'une empreinte inconnue.
+  const nonGelees = rapport.cellules.filter((c) => c.pixels === "GEL_IMPOSSIBLE");
+  rapport.cellules_non_gelees = nonGelees.length;
+  if (nonGelees.length) {
+    console.log(`
+  ATTENTION — ${nonGelees.length} cellule(s) NON GELEE(S) : la video n'avait pas de donnees, c'est le poster qui a ete photographie.
+  Ces cellules ne sont comparables a rien : ni vertes, ni rouges — non mesurees.`);
+    for (const c of nonGelees) console.log(`    ${c.cle} : ${JSON.stringify(c.gel)}`);
+  }
+
+  // n426 : la date d'approbation ne se pose que si quelque chose a ete
+  // approuve. Sinon le referentiel porterait la date du jour en affirmant
+  // un geste qui n'a pas eu lieu.
+  if (APPROUVER && approuvees) manifesteNeuf.approuve_le = new Date().toISOString();
+  if (APPROUVER && !approuvees) console.log("  AUCUNE cellule approuvee : le referentiel n'est pas date de ce jour.");
   writeFileSync(MANIFEST, JSON.stringify(manifesteNeuf, null, 2));
   writeFileSync(RAPPORT, JSON.stringify(rapport, null, 2));
   console.log(`\nOEIL: ${rapport.verdict}. Rapport: docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json` + (APPROUVER ? " (reference posee)" : ""));

@@ -144,6 +144,11 @@ async function couloirB() {
         const v = c.verdicts || {};
         const rouges = Object.entries(v).filter(([k, ok]) => /^L\d$/.test(k) && ok === false).map(([k]) => k);
         if (c.pixels === "ECART") rouges.push("pixels");
+        // n426 (K-0085) — une cellule NON GELEE n'a pas mesure l'ecran :
+        // elle a photographie le poster de la video de fond. Trois
+        // konstats du 28.08 sont nes de ce silence. Elle se NOMME au
+        // journal, elle ne se depose plus au registre.
+        if (c.pixels === "GEL_IMPOSSIBLE") log(`B: ${c.cle} NON GELEE (poster photographie) — non mesuree, aucun konstat depose`);
         for (const loi of rouges) {
           try {
             lege("B", { schluessel: `oeil|${c.cle}|${loi}`, was: `l'Oeil voit ${loi} rouge sur ${c.cle} (build ${kennung})` });

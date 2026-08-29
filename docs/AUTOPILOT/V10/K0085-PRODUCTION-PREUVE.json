@@ -1,0 +1,29 @@
+{
+ "am": "2026-08-29T06:35:15.070Z",
+ "sol": "https://josan-cockpit.de",
+ "largeur": "1440x900 (arbeitsplatz), theme hell",
+ "lectures": [
+  {
+   "etat": "frame",
+   "empreinte": "25d08d2b2dc5cfdb",
+   "readyState": 4,
+   "currentTime": 0,
+   "peint": "frame",
+   "build": "index-m8ShU8Ld.js",
+   "titre": "JOSAN Cockpit — Einsatzplanung",
+   "champs": 2,
+   "erreurs_console": []
+  },
+  {
+   "etat": "poster",
+   "empreinte": "8727ddb95451b6f0",
+   "readyState": 0,
+   "currentTime": 0,
+   "peint": "poster",
+   "build": "index-m8ShU8Ld.js",
+   "titre": "JOSAN Cockpit — Einsatzplanung",
+   "champs": 2,
+   "erreurs_console": []
+  }
+ ]
+}

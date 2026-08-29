@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-08-29T06:14:13.145Z",
+  "joue_le": "2026-08-29T06:50:23.365Z",
   "base": "http://localhost:4173",
   "cellules": [
     {
@@ -16,8 +16,17 @@
         "L6": true,
         "L6_herites": 0
       },
-      "pixels": "IDENTIQUES",
-      "empreinte": "77b74f1a2c4e1057",
+      "pixels": "REFERENCE_POSEE",
+      "empreinte": "cf2e67b9a50d3456",
+      "gel": [
+        {
+          "readyState": 0,
+          "currentTime": 0,
+          "paused": true,
+          "peint": "poster",
+          "gele": false
+        }
+      ],
       "details": {
         "L2_fautifs": [],
         "L2_nombre": 0,
@@ -45,8 +54,17 @@
         "L6": true,
         "L6_herites": 0
       },
-      "pixels": "IDENTIQUES",
-      "empreinte": "77b74f1a2c4e1057",
+      "pixels": "REFERENCE_POSEE",
+      "empreinte": "cf2e67b9a50d3456",
+      "gel": [
+        {
+          "readyState": 0,
+          "currentTime": 0,
+          "paused": true,
+          "peint": "poster",
+          "gele": false
+        }
+      ],
       "details": {
         "L2_fautifs": [],
         "L2_nombre": 0,
@@ -75,8 +93,17 @@
         "L6": true,
         "L6_herites": 0
       },
-      "pixels": "IDENTIQUES",
-      "empreinte": "9746d45cbc4c53c2",
+      "pixels": "REFERENCE_POSEE",
+      "empreinte": "e74e6d2765ff69c4",
+      "gel": [
+        {
+          "readyState": 0,
+          "currentTime": 0,
+          "paused": true,
+          "peint": "poster",
+          "gele": false
+        }
+      ],
       "details": {
         "L2_fautifs": [],
         "L2_nombre": 0,
@@ -104,8 +131,17 @@
         "L6": true,
         "L6_herites": 0
       },
-      "pixels": "IDENTIQUES",
-      "empreinte": "9746d45cbc4c53c2",
+      "pixels": "REFERENCE_POSEE",
+      "empreinte": "e74e6d2765ff69c4",
+      "gel": [
+        {
+          "readyState": 0,
+          "currentTime": 0,
+          "paused": true,
+          "peint": "poster",
+          "gele": false
+        }
+      ],
       "details": {
         "L2_fautifs": [],
         "L2_nombre": 0,
@@ -134,8 +170,17 @@
         "L6": true,
         "L6_herites": 0
       },
-      "pixels": "IDENTIQUES",
-      "empreinte": "3687937198fa4522",
+      "pixels": "REFERENCE_POSEE",
+      "empreinte": "3b7c3d9d7f4ce136",
+      "gel": [
+        {
+          "readyState": 0,
+          "currentTime": 0,
+          "paused": true,
+          "peint": "poster",
+          "gele": false
+        }
+      ],
       "details": {
         "L2_fautifs": [],
         "L2_nombre": 0,
@@ -163,8 +208,17 @@
         "L6": true,
         "L6_herites": 0
       },
-      "pixels": "IDENTIQUES",
-      "empreinte": "3687937198fa4522",
+      "pixels": "REFERENCE_POSEE",
+      "empreinte": "3b7c3d9d7f4ce136",
+      "gel": [
+        {
+          "readyState": 0,
+          "currentTime": 0,
+          "paused": true,
+          "peint": "poster",
+          "gele": false
+        }
+      ],
       "details": {
         "L2_fautifs": [],
         "L2_nombre": 0,
@@ -180,6 +234,7 @@
       "double_de": "anmeldung.arbeitsplatz.hell"
     }
   ],
-  "verdict": "VERT",
-  "cellules_distinctes": 3
+  "verdict": "ROUGE",
+  "cellules_distinctes": 3,
+  "cellules_non_gelees": 0
 }
