@@ -1,15 +1,9 @@
 {
- "am": "2026-08-29T05:30:09.817Z",
+ "am": "2026-08-29T11:41:15.451Z",
  "etapes": [],
  "poll": [
   {
-   "t_ms": 828,
-   "bestand": 5,
-   "statut": "offen",
-   "kosten_liee": false
-  },
-  {
-   "t_ms": 1405,
+   "t_ms": 585,
    "bestand": 15,
    "statut": "geliefert",
    "kosten_liee": true
@@ -31,7 +25,7 @@
  },
  "verdict_delai": {
   "bascule": true,
-  "apres_ms": 1405,
+  "apres_ms": 585,
   "lecture": "(b) delai de propagation — pas un defaut d'ecriture"
  },
  "contre_epreuve_finale": {

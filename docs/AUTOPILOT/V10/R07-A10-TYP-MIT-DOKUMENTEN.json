@@ -1,5 +1,5 @@
 {
- "am": "2026-08-29T04:51:50.664Z",
+ "am": "2026-08-29T11:43:49.980Z",
  "etapes": [
   {
    "pas": "etat_avant",
@@ -37,14 +37,14 @@
  "apres_creation": {
   "dokumentTypenAnzahl": 7,
   "typPresent": true,
-  "typId": "0e1dc301-e7a3-4989-8d80-e62d6d516c85",
+  "typId": "909aecbc-e9ff-4f0f-9aed-0443cc4f0a07",
   "docsDuTypeAnzahl": 0,
   "maId": "35th0hq"
  },
  "apres_depot": {
   "dokumentTypenAnzahl": 7,
   "typPresent": true,
-  "typId": "0e1dc301-e7a3-4989-8d80-e62d6d516c85",
+  "typId": "909aecbc-e9ff-4f0f-9aed-0443cc4f0a07",
   "docsDuTypeAnzahl": 1,
   "maId": "35th0hq"
  },
@@ -53,14 +53,14 @@
  "apres_tentative1": {
   "dokumentTypenAnzahl": 7,
   "typPresent": true,
-  "typId": "0e1dc301-e7a3-4989-8d80-e62d6d516c85",
+  "typId": "909aecbc-e9ff-4f0f-9aed-0443cc4f0a07",
   "docsDuTypeAnzahl": 1,
   "maId": "35th0hq"
  },
  "apres_retrait_dok": {
   "dokumentTypenAnzahl": 7,
   "typPresent": true,
-  "typId": "0e1dc301-e7a3-4989-8d80-e62d6d516c85",
+  "typId": "909aecbc-e9ff-4f0f-9aed-0443cc4f0a07",
   "docsDuTypeAnzahl": 0,
   "maId": "35th0hq"
  },
