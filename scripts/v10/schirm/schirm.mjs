@@ -27,7 +27,9 @@
 //    node scripts/v10/schirm/schirm.mjs --serveur              (build local)
 //    node scripts/v10/schirm/schirm.mjs --produktion           (lecture prod)
 //    node scripts/v10/schirm/schirm.mjs --serveur --filtre anmeldung
-//  Sortie : docs/AUTOPILOT/V10/SCHIRM-LETZTER-LAUF.json + code de sortie.
+//  Sortie : docs/AUTOPILOT/V10/<rapport> + code de sortie. Le NOM du
+//  rapport appartient a l'APPELANT (JOSAN_V10_SCHIRM_RAPPORT), jamais a
+//  SCHIRM : voir la garde plus bas (K-0087).
 // ============================================================
 import { readdirSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -46,11 +48,43 @@ const BASE = PROD ? "https://josan-cockpit.de" : lireArg("--url", "http://localh
 const FILTRE = lireArg("--filtre", "");
 const PROFIL = lireArg("--profil", null);
 
+// ============================================================
+//  K-0087 (29.08) — UN RAPPORT NOMME « LETZTER-LAUF » N'APPARTIENT A
+//  PERSONNE. Trois appelants ecrivaient dans le MEME fichier : la ronde
+//  (couloir A, production, toutes les 10 min), la Porte en P5 (ticket
+//  local) et la Porte en P7 (production). Le dernier ecrivain effacait
+//  la preuve du precedent — et un verdict qu'on ne peut plus relire
+//  n'est pas une preuve.
+//
+//  LE FAIT MESURE VA PLUS LOIN QUE L'EFFACEMENT. Le rapport de la Porte
+//  du 29.08 07:09 attestait, pour SES DEUX marches, « mode PRODUKTION,
+//  1 sonde jouee » — alors que P5 lance `--serveur` (donc LOKAL) et
+//  qu'un lauf complet joue 35 sondes. Les deux lignes etaient la copie
+//  d'un rapport ETRANGER, celui d'un tick de 02:05. La Porte ne perdait
+//  pas seulement sa mesure : elle ATTESTAIT celle d'un autre sous son
+//  propre nom, et aucun lecteur ne pouvait s'en apercevoir.
+//
+//  L'appelant nomme donc son fichier, comme l'Oeil le fait deja pour un
+//  sol etranger (K-0086). Le nom est un nom de FICHIER, pas un chemin :
+//  une variable d'environnement ne doit pas pouvoir faire ecrire SCHIRM
+//  hors du dossier des rapports, et le refus porte son motif.
+// ============================================================
+const RAPPORT_DEMANDE = (process.env.JOSAN_V10_SCHIRM_RAPPORT || "").trim();
+if (RAPPORT_DEMANDE && !/^[A-Za-z0-9][A-Za-z0-9._-]*[.]json$/.test(RAPPORT_DEMANDE)) {
+  console.error(`SCHIRM: JOSAN_V10_SCHIRM_RAPPORT REFUSE (« ${RAPPORT_DEMANDE} ») — un nom de fichier .json simple est`
+    + " attendu, jamais un chemin : le rapport s'ecrit dans docs/AUTOPILOT/V10/ et nulle part ailleurs.");
+  process.exit(2);
+}
+const NOM_RAPPORT = RAPPORT_DEMANDE || "SCHIRM-LETZTER-LAUF.json";
+
 const dossierProben = join(ici, "proben");
 const fichiers = readdirSync(dossierProben).filter((f) => f.endsWith(".schirm.mjs")).sort();
 
 let serveur = null;
-const rapport = { joue_le: new Date().toISOString(), base: BASE, mode: PROD ? "PRODUKTION" : "LOKAL", sondes: [], verdict: "VERT" };
+// Le rapport porte SON nom et l'appel qui l'a produit : celui qui le
+// retrouve plus tard sait de qui il est, sans avoir a le deduire du
+// fichier qui le contient (K-0087).
+const rapport = { joue_le: new Date().toISOString(), rapport: NOM_RAPPORT, aufruf: args.join(" "), base: BASE, mode: PROD ? "PRODUKTION" : "LOKAL", sondes: [], verdict: "VERT" };
 
 try {
   if (drapeau("--serveur") && !PROD) serveur = await serveurLocal(repo, BASE);
@@ -210,6 +244,6 @@ try {
 
 const sortie = join(repo, "docs", "AUTOPILOT", "V10");
 mkdirSync(sortie, { recursive: true });
-writeFileSync(join(sortie, "SCHIRM-LETZTER-LAUF.json"), JSON.stringify(rapport, null, 2));
-console.log(`\nSCHIRM: ${rapport.verdict} (${rapport.mode}). Rapport: docs/AUTOPILOT/V10/SCHIRM-LETZTER-LAUF.json`);
+writeFileSync(join(sortie, NOM_RAPPORT), JSON.stringify(rapport, null, 2));
+console.log(`\nSCHIRM: ${rapport.verdict} (${rapport.mode}). Rapport: docs/AUTOPILOT/V10/${NOM_RAPPORT}`);
 process.exitCode = rapport.verdict === "VERT" ? 0 : 1;

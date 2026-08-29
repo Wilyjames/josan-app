@@ -1,0 +1,94 @@
+{
+  "joue_le": "2026-08-29T07:32:27.472Z",
+  "rapport": "SCHIRM-PREUVE-K0087-A.json",
+  "aufruf": "--produktion --filtre anmeldung-sprachen",
+  "base": "https://josan-cockpit.de",
+  "mode": "PRODUKTION",
+  "sondes": [
+    {
+      "nom": "anmeldung-sprachen",
+      "origine": "loi des langues (KONZEPT-V10 ch. 5.4) · précédents n335/n336, diacritiques tr/ro",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le choix de langue offre 6 entrees (lu: 6)"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Deutsch » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Français » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « English » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Türkçe » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Polski » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Română » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune cle brute du dictionnaire en allemand"
+        },
+        {
+          "ok": true,
+          "phrase": "passer au francais change le texte de l'ecran"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune cle brute en francais"
+        },
+        {
+          "ok": true,
+          "phrase": "passer au turc change le texte de l'ecran"
+        },
+        {
+          "ok": true,
+          "phrase": "le turc porte ses signes (hors le nom de la langue)"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune cle brute en turc"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune cle brute en roumain"
+        },
+        {
+          "ok": true,
+          "phrase": "le retour a l'allemand rend l'ecran de depart, caractere pour caractere"
+        }
+      ],
+      "mesures": {
+        "options_langue": [
+          "Deutsch",
+          "Français",
+          "English",
+          "Türkçe",
+          "Polski",
+          "Română"
+        ],
+        "longueurs": {
+          "de": 262,
+          "fr": 279,
+          "tr": 259,
+          "ro": 259
+        }
+      },
+      "console_erreurs": []
+    }
+  ],
+  "verdict": "VERT"
+}

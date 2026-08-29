@@ -58,9 +58,12 @@ const stopGesetzt = () => existsSync(STOP);
 // chevauchaient jamais. Ils etaient serialises depuis le premier jour,
 // sous un mot qui promettait le contraire — la famille du n368.
 // `spawn` asynchrone rend au concept ce que le code lui devait.
-function werkzeug(nom, args, timeoutMin = 20) {
+// `umgebung` : ce que le couloir veut dire a l'outil sans passer par la
+// ligne de commande — aujourd'hui le NOM DU RAPPORT que l'outil doit
+// ecrire, pour qu'aucun couloir n'ecrase la preuve d'un autre (K-0087).
+function werkzeug(nom, args, timeoutMin = 20, umgebung = null) {
   return new Promise((fertig) => {
-    const p = spawn("node", args, { cwd: repo, shell: false });
+    const p = spawn("node", args, { cwd: repo, shell: false, env: umgebung ? { ...process.env, ...umgebung } : process.env });
     let aus = "", tot = false;
     const uhr = setTimeout(() => { tot = true; try { p.kill(); } catch { /* deja mort */ } }, timeoutMin * 60000);
     const sammle = (d) => { aus += d; if (aus.length > 65536) aus = aus.slice(-65536); };
@@ -87,11 +90,18 @@ async function messfensterFrei() {
 }
 
 // ---------- Couloir A : les sondes de production ----------
+// K-0087 (29.08) — LE COULOIR A SON RAPPORT A LUI. Il tourne toutes les
+// 10 minutes ; tant qu'il ecrivait dans SCHIRM-LETZTER-LAUF.json, sa
+// course suivante effacait le P7 de la Porte, et la Porte relisait la
+// sienne. Le 28.08, un P7 ROUGE de 10:17 a disparu sous la ronde de
+// 11:00 : le detail de la sonde qui avait rougi est perdu pour de bon.
+// Un verdict qu'on ne peut plus relire n'est pas une preuve.
+const SCHIRM_RONDE_A = "SCHIRM-RONDE-A.json";
 async function couloirA() {
   while (!stopGesetzt()) {
     if (await messfensterFrei()) {
-      const r = await werkzeug("schirm", ["scripts/v10/schirm/schirm.mjs", "--produktion"]);
-      const rapport = liesJson("docs/AUTOPILOT/V10/SCHIRM-LETZTER-LAUF.json");
+      const r = await werkzeug("schirm", ["scripts/v10/schirm/schirm.mjs", "--produktion"], 20, { JOSAN_V10_SCHIRM_RAPPORT: SCHIRM_RONDE_A });
+      const rapport = liesJson(`docs/AUTOPILOT/V10/${SCHIRM_RONDE_A}`);
       let rouges = 0;
       for (const s of (rapport && rapport.sondes) || []) {
         if (s.verdict === "VERT" || s.verdict === "UEBERSPRUNGEN") continue;

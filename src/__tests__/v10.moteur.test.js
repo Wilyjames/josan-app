@@ -493,6 +493,19 @@ describe("v10 · moteur KETTE — l'instruction sert le deja-vu (n372)", () => {
 //  marche s'appelait « verdict production ». Le correctif ne branche
 //  pas le profil (ce serait trancher n371, reserve a Wilfrid : Q20) —
 //  il NOMME ce que la marche ne mesure pas.
+//
+//  AMENDE LE 29.08 (K-0087), SANS RIEN RETIRER. Le releve de n373
+//  existait et comptait juste, mais il lisait UN FICHIER PARTAGE :
+//  P5, P7 et la ronde du couloir A ecrivaient tous les trois dans
+//  SCHIRM-LETZTER-LAUF.json. Mesure du 29.08 07:09 — la Porte
+//  attestait, pour SES DEUX marches, « mode PRODUKTION, 1 sonde
+//  jouee », alors que P5 lance --serveur (LOKAL) et qu'un lauf complet
+//  joue 35 sondes : c'etait le rapport d'un tick etranger de 02:05.
+//  Le releve disait donc vrai sur le SAUT et faux sur l'AUTEUR.
+//  Chaque marche nomme desormais son fichier et VERIFIE, par le mode
+//  qu'elle a demande, que le rapport qu'elle ouvre est bien le sien.
+//  Ce que n373 exigeait reste exige, mot pour mot ; s'y ajoute qu'un
+//  releve doit savoir DE QUI il parle.
 // ============================================================
 describe("v10 · moteur KETTE — la Porte nomme ce qu'elle ne mesure pas (n373)", () => {
   const SRC = (p) => readFileSync(join(RACINE, p), "utf8");
@@ -500,11 +513,13 @@ describe("v10 · moteur KETTE — la Porte nomme ce qu'elle ne mesure pas (n373)
   it("⑳ la Porte compte les sondes SAUTEES et les porte a son rapport", () => {
     const porte = SRC("scripts/v10/porte/porte.mjs");
     expect(porte, "le releve existe").toContain("function schirmBefund");
-    expect(porte, "il lit le rapport de SCHIRM").toContain("SCHIRM-LETZTER-LAUF.json");
+    // K-0087 : il lit le rapport de SA marche, plus celui de tout le monde.
+    expect(porte, "il lit le rapport de SA marche").toContain("SCHIRM-PORTE-P5.json");
+    expect(porte, "il lit le rapport de SA marche").toContain("SCHIRM-PORTE-P7.json");
     expect(porte, "il reconnait le saut").toContain("UEBERSPRUNGEN");
     expect(porte, "le rapport de la Porte le porte").toContain("schirm_befund");
-    expect(porte, "les deux marches SCHIRM le declenchent").toContain('schirmBefund("P5")');
-    expect(porte, "les deux marches SCHIRM le declenchent").toContain('schirmBefund("P7")');
+    expect(porte, "les deux marches SCHIRM le declenchent").toContain('schirmBefund("P5", SCHIRM_P5, "LOKAL")');
+    expect(porte, "les deux marches SCHIRM le declenchent").toContain('schirmBefund("P7", SCHIRM_P7, "PRODUKTION")');
     // Le premier jet imprimait « undefined » : la sonde porte son nom sous
     // `nom`. Un releve qui ne nomme personne ne corrige pas un mot sans sujet.
     expect(porte, "la sonde sautee est NOMMEE").toContain("${s.nom}");

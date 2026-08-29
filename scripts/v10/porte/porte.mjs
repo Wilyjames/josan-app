@@ -145,13 +145,55 @@ process.on("exit", () => { try { gib("MESS", MOI); } catch { /* rien */ } });
 //  d'elle-meme. Brancher --profil ne ferme donc plus la Porte sur rien.
 // ============================================================
 const PROFIL_V10 = join(homedir(), "JosanV10", "profil");
-function schirmBefund(marche) {
+
+// ============================================================
+//  K-0087 (29.08) — LA PORTE ATTESTAIT LE RAPPORT D'UN AUTRE.
+//
+//  `SCHIRM-LETZTER-LAUF.json` etait le fichier de TOUT LE MONDE : la
+//  ronde du couloir A y ecrit toutes les 10 minutes, P5 et P7 y
+//  ecrivaient aussi. Mesure du 29.08 07:09, dans PORTE-LETZTER-LAUF.json :
+//    { marche: "P5", mode: "PRODUKTION", gespielt: 1 }
+//    { marche: "P7", mode: "PRODUKTION", gespielt: 1 }
+//  P5 lance `--serveur` : son mode ne PEUT PAS etre PRODUKTION, et un
+//  lauf complet joue 35 sondes, pas une. Les deux lignes etaient la
+//  copie d'un rapport etranger, celui d'un tick de mesure de 02:05.
+//  La marche disait vrai sur son propre code de sortie, et faux sur ce
+//  qu'elle avait mesure — le pire des deux mondes.
+//
+//  DEUX MOITIES DE GARDE. Chaque marche NOMME son fichier (P5 et P7
+//  n'ecrivent plus au meme endroit, et plus au meme endroit que la
+//  ronde) ; et chaque marche VERIFIE qu'elle relit bien le sien, par le
+//  mode qu'elle a demande. Un rapport qu'on ne peut pas attribuer ne
+//  s'atteste pas : il se DIT, avec son motif.
+//
+//  Le verdict de la marche, lui, reste le code de sortie de SCHIRM : ce
+//  releve DECRIT ce qui a ete joue, il ne juge pas. Un releve qui ne
+//  sait pas de qui il parle doit se taire en le disant, pas eteindre un
+//  deploiement sain.
+// ============================================================
+const SCHIRM_P5 = "SCHIRM-PORTE-P5.json";
+const SCHIRM_P7 = "SCHIRM-PORTE-P7.json";
+const mitSchirmRapport = (nom) => ({ env: { ...process.env, JOSAN_V10_SCHIRM_RAPPORT: nom } });
+
+function schirmBefund(marche, fichier, modeErwartet) {
   let r;
-  try { r = JSON.parse(readFileSync(join(repo, "docs", "AUTOPILOT", "V10", "SCHIRM-LETZTER-LAUF.json"), "utf8")); }
-  catch { return; }
+  try { r = JSON.parse(readFileSync(join(repo, "docs", "AUTOPILOT", "V10", fichier), "utf8")); }
+  catch (e) {
+    const motif = `rapport ${fichier} introuvable ou ILLISIBLE (${String(e.message).slice(0, 90)})`;
+    console.log(`     ↳ ${marche} : cette marche a joue, mais je ne peux RIEN dire de ce qu'elle a mesure — ${motif}`);
+    rapport.schirm_befund = [...(rapport.schirm_befund || []), { marche, attribution: "IMPOSSIBLE", motif }];
+    return;
+  }
+  if (r.mode !== modeErwartet) {
+    const motif = `le rapport ${fichier} porte le mode « ${r.mode} » alors que ${marche} a demande « ${modeErwartet} »`
+      + ` — appel releve : « ${r.aufruf || "inconnu"} », joue le ${r.joue_le || "?"}. Ce rapport n'est PAS celui de cette marche.`;
+    console.log(`     ↳ ${marche} : attribution REFUSEE — ${motif}`);
+    rapport.schirm_befund = [...(rapport.schirm_befund || []), { marche, attribution: "REFUSEE", motif }];
+    return;
+  }
   const saut = (r.sondes || []).filter((s) => s.verdict === "UEBERSPRUNGEN");
   const joue = (r.sondes || []).length - saut.length;
-  const compte = { marche, mode: r.mode, gespielt: joue, uebersprungen: saut.map((s) => ({ sonde: s.nom, motif: s.motif })) };
+  const compte = { marche, attribution: "SUR", rapport: fichier, mode: r.mode, joue_le: r.joue_le, gespielt: joue, uebersprungen: saut.map((s) => ({ sonde: s.nom, motif: s.motif })) };
   rapport.schirm_befund = [...(rapport.schirm_befund || []), compte];
   if (saut.length) {
     console.log(`     ↳ ${joue} sonde(s) jouee(s), ${saut.length} SAUTEE(S) — cette marche ne mesure PAS :`);
@@ -233,7 +275,7 @@ const suite = [
       return sautMitGrund("P4 l'Œil", "aucun fichier de src/ n'a change depuis le dernier lauf vert : le build est identique, la matrice visuelle ne peut rien apprendre");
     return etape("P4 l'Œil (matrice vs référentiel)", "node", ["scripts/v10/oeil/oeil.mjs", "--serveur"]);
   },
-  () => { const ok = etape("P5 SCHIRM (ticket local)", "node", ["scripts/v10/schirm/schirm.mjs", "--serveur"]); schirmBefund("P5"); return ok; },
+  () => { const ok = etape("P5 SCHIRM (ticket local)", "node", ["scripts/v10/schirm/schirm.mjs", "--serveur"], mitSchirmRapport(SCHIRM_P5)); schirmBefund("P5", SCHIRM_P5, "LOKAL"); return ok; },
 ];
 let vert = true;
 for (const s of suite) { if (!s()) { vert = false; break; } }
@@ -241,7 +283,7 @@ for (const s of suite) { if (!s()) { vert = false; break; } }
 if (vert && DEPLOY) {
   vert = etape("P6a deploy-guard", "node", ["scripts/deploy-guard.mjs", "produktion"])
       && etape("P6b wrangler deploy", "npx", ["wrangler", "deploy"])
-      && (() => { const ok = etape("P7 SCHIRM (production, ecrans authentifies compris — voir le detail)", "node", ["scripts/v10/schirm/schirm.mjs", "--produktion", "--profil", PROFIL_V10]); schirmBefund("P7"); return ok; })();
+      && (() => { const ok = etape("P7 SCHIRM (production, ecrans authentifies compris — voir le detail)", "node", ["scripts/v10/schirm/schirm.mjs", "--produktion", "--profil", PROFIL_V10], mitSchirmRapport(SCHIRM_P7)); schirmBefund("P7", SCHIRM_P7, "PRODUKTION"); return ok; })();
   if (!vert) rapport.verdict = "ROUGE";
 }
 
