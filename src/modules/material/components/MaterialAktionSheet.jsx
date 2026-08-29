@@ -12,7 +12,7 @@ import { clean } from "../../../lib/format.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
 import { QrCode, druckeQrEtiketten } from "../../../components/QrCode.jsx";
 import { matDeepLink } from "../../../lib/qr.js";
-import { artikelStand, matEinheitCode, matKategorieLabel, matKategorieIcon, einheitFehler } from "../logic.js";
+import { artikelStand, matEinheitCode, matKategorieLabel, matKategorieIcon, einheitFehler, rueckgabeFehler, rueckgabeStand } from "../logic.js";
 
 export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = [], mitarbeiter = [], wer, mat, onClose, toast,
   vorgabe = null, einheitNr = null, startModus = null, onPlanMengeAendern, onGebucht, geplanteAuf = null }) {
@@ -63,7 +63,35 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
       : (mengeNum > stand.imLager
         ? `${tt("Nicht genügend Bestand")}: ${tt("benötigt")} ${mengeNum}, ${tt("im Lager")} ${stand.imLager}, ${tt("fehlt")} ${mengeNum-stand.imLager}.`
         : (clean(baustelle) && !baustelleGueltig ? tt("Diese Baustelle existiert nicht mehr in der Einsatzplanung.") : null)));
-  const rueckgabeWarnung = einheitRueckgabeFehler ? tt(einheitRueckgabeFehler) : null;
+  // ------------------------------------------------------------------
+  //  DÉFAUT n°394 — LE PLAFOND DU RETOUR NE PARLAIT QU'APRÈS LE CLIC.
+  //
+  //  Mesuré en production le 28.08, dans la MÊME session, les deux sens :
+  //  une Ausgabe de 1005 pour 6 im Lager montrait son bandeau et grisait
+  //  son bouton AVANT tout clic ; une Rückgabe de 999 pour 1 pièce dehors
+  //  ne montrait rien, le bouton restait actif, et le refus tombait en
+  //  toast éphémère APRÈS le geste. `rueckgabeWarnung` ne dérivait que du
+  //  cas de l'unité numérotée — jamais de la Menge contre ce qui est
+  //  réellement dehors sur cette Baustelle.
+  //
+  //  Le miroir est rétabli à l'identique de `ausgabeWarnung` ci-dessus,
+  //  avec le juge de l'écriture (`rueckgabeFehler`, logic.js) : le plafond
+  //  n'est pas redéfini ici, il est CONSULTÉ. Les Rückgaben en Prüfung
+  //  viennent de `mat` — la même liste que le magasin lira au moment du
+  //  clic, donc l'écran ne peut pas promettre ce que l'écriture refusera.
+  // ------------------------------------------------------------------
+  const rueckgabenOffen = useMemo(() => (mat && mat.rueckgaben) || [], [mat]);
+  const rueckgabeFrei = useMemo(() => rueckgabeStand(artikel, baustelle, bewegungen, rueckgabenOffen),
+    [artikel, baustelle, bewegungen, rueckgabenOffen]);
+  const rueckgabeMoeglich = rueckgabeFrei.freiAnzeige;
+  const rueckgabeSperre = useMemo(() => rueckgabeFehler({ artikel, baustelle, menge }, bewegungen, rueckgabenOffen),
+    [artikel, baustelle, menge, bewegungen, rueckgabenOffen]);
+  // Le refus d'UNITÉ passe devant celui de MENGE — même ordre qu'à la sortie.
+  const rueckgabeWarnung = einheitRueckgabeFehler
+    ? tt(einheitRueckgabeFehler)
+    : (rueckgabeSperre
+      ? `${tt(rueckgabeSperre)}: ${tt("gewählt")} ${mengeNum}, ${tt("möglich")} ${rueckgabeMoeglich}, ${tt("zu viel")} ${Math.round((mengeNum - rueckgabeFrei.frei) * 100) / 100}.`
+      : null);
   // Cahier §8 : le destinataire normal est quelqu'un d'EMPLOYÉ sur cette
   // Baustelle. Le parent sait qui y est planifié ; sans lui, on ne prétend pas
   // savoir (`null`) et la règle du Grund ne se déclenche pas à tort.
@@ -234,7 +262,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
                 </select></label>
               <label className="lbl">{tt("Menge")} *
                 <input className="inp" type="number" step="0.01" min="0" inputMode="decimal" value={menge} readOnly={!!einheitNr}
-                  placeholder={"max " + (stand.jeBaustelle[baustelle] || 0)} onChange={(e) => setMenge(e.target.value)} /></label>
+                  placeholder={"max " + rueckgabeMoeglich} onChange={(e) => setMenge(e.target.value)} /></label>
               <label className="lbl">{tt("Zustand bei Rückgabe")} *
                 <select className="inp" value={zustand} onChange={(e)=>setZustand(e.target.value)}>
                   <option value="einsatzbereit">{tt("Einsatzbereit")}</option><option value="gebraucht">{tt("Gebraucht")}</option>

@@ -31,7 +31,19 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
 import { chromePfad, klickText, wartenAufMenue } from "../gemeinsam.mjs";
+import { nimmWennFrei, gib } from "../moteur/schleuse.mjs";
 import { ROLLEN } from "./rollen-konten.mjs";
+
+// L'ECLUSE DU NAVIGATEUR (29.08, decision de Wilfrid) manquait a CETTE sonde :
+// elle est nee 19 minutes APRES la regle (banc src/__tests__/v10.ecluse-navigateur.test.js,
+// commit ebaf1bdd 14:20 ; cette sonde ed3682d4 14:39), donc hors du gel des 70
+// lanceurs anciens — le banc l'a nommee, et la suite entiere rougissait avec elle,
+// ce qui bloquait la Porte de TOUS les Reviers. Le remede est celui que le banc
+// enonce lui-meme : un lanceur neuf prend l'ecluse, ou il ne passe pas.
+const MOI_CHROME = `r12-test74-${process.pid}`;
+for (const ev of ["exit", "SIGINT", "SIGTERM"]) {
+  process.on(ev, () => { try { gib("CHROME", MOI_CHROME); } catch { /* la maison a disparu */ } });
+}
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
@@ -54,6 +66,14 @@ const pw = geheimnis();
 const master = ROLLEN.find((r) => r.drole === "master");
 if (!master) throw new Error("compte de role 'master' introuvable");
 
+{
+  const j = await nimmWennFrei("CHROME", MOI_CHROME, { pollMs: 10000, maxWartenMs: 20 * 60000 });
+  if (!j.genommen) {
+    throw new Error("PAS PU OUVRIR LE NAVIGATEUR : l'ecluse est tenue depuis "
+      + `${j.alterMin ?? "?"} min par ${j.wer ?? "un autre mesureur"}`
+      + ", et 20 min d'attente n'ont pas suffi. Rien n'est mesure plutot qu'une mesure fausse.");
+  }
+}
 const nav = await puppeteer.launch({
   executablePath: chromePfad(), headless: "new",
   args: ["--no-first-run", "--no-sandbox"], defaultViewport: { width: 1440, height: 1000 },
@@ -209,6 +229,7 @@ try {
   rapport.fehler = String(err && err.message || err);
 } finally {
   await nav.close();
+  gib("CHROME", MOI_CHROME);
 }
 
 const cible = join(repo, "docs", "AUTOPILOT", "V10", "R12-TEST74-REJEU-LECTURE-PROBE.json");

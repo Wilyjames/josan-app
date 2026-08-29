@@ -5822,3 +5822,46 @@ trailer `Co-Authored-By`. Les deux shells sont disponibles et ne
 partagent pas leurs citations ; un message multiligne se passe en
 heredoc dans Bash, ou par `-F <fichier>`, jamais par la syntaxe de
 l'autre.
+
+## 29.08.2026 (K-0481, JUGEMENT) : UN BANC D'ORGANE PARTAGE QUI ROUGIT POUR LE FICHIER D'UN AUTRE REVIER BLOQUE LA PORTE DE TOUT LE MONDE
+
+Ce tick venait corriger `n394` (le plafond d'une Rueckgabe directe qui ne
+se voyait qu'apres le clic). La suite complete, jouee avant la Porte, est
+sortie rouge sur un banc qui n'avait rien a voir avec le sujet :
+`v10.ecluse-navigateur`, qui interdit qu'un lanceur NEUF ouvre Chrome hors
+de l'ecluse. Le fautif etait une sonde de R12,
+`scripts/v10/oeil/r12-test74-rejeu-lecture-probe.mjs`, nee dix neuf minutes
+APRES le banc qui pose la regle (banc `ebaf1bdd` a 14:20, sonde `ed3682d4`
+a 14:39) : trop tard pour figurer dans le gel des soixante dix lanceurs
+anciens, assez tot pour rougir la suite entiere.
+
+CE QUE CA COUTE SI ON LE LAISSE. La marche P2 de la Porte est la suite
+complete. Un seul banc rouge, quel que soit son Revier d'origine, ferme
+donc la Porte de TOUS les Reviers : plus un correctif ne part en
+production tant que personne ne ramasse le fichier. Deposer un konstat et
+passer au suivant aurait ete formellement correct et pratiquement
+paralysant.
+
+CE QUI A ETE FAIT, ET POURQUOI C'EST LE MINIMUM. Le banc enonce lui meme
+son remede : un lanceur neuf prend l'ecluse, ou il ne passe pas. La sonde
+a donc recu les trois gestes de ses voisines (`nimmWennFrei` avant le
+`launch`, `gib` dans le `finally`, `gib` sur `exit`/`SIGINT`/`SIGTERM`),
+et rien d'autre. On n'a pas inscrit le fichier au gel : le banc dit que
+cette liste ne peut que retrecir. On ne l'a pas deplace dans `tmp/` non
+plus : le registre le cite comme PREUVE de `K-0447`, et une preuve ne
+change pas d'adresse pour arranger un banc.
+
+LA REGLE QUI EN SORT. Un banc d'organe partage (la Porte, l'ecluse, le
+Greffier) qui rougit pour le geste d'un autre Revier se REPARE par le tick
+qui le trouve, quand le remede est celui que le banc nomme lui meme et
+qu'il ne touche ni une regle de fond ni un verdict deja rendu. Le konstat
+autonome reste pour ce qui demande un jugement, pas pour ce qui demande
+trois lignes deja ecrites vingt fois a cote.
+
+DEUXIEME LECON DU MEME TICK, PLUS COURTE. Une mesure « d'apres correctif »
+en production doit PROUVER quel bundle elle a lu. Le Service Worker sert le
+precedent tant qu'il n'est pas remplace : la sonde desinscrit donc le
+worker, vide les caches, recharge, et note le `script[src]` servi dans son
+rapport. Sans cette ligne, une mesure verte peut n'etre que l'ancien code
+qui se comporte comme avant.
+

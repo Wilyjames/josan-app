@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-08-29T09:20:28.916Z",
+  "joue_le": "2026-08-29T13:21:48.036Z",
   "rapport": "SCHIRM-PORTE-P5.json",
   "aufruf": "--serveur",
   "base": "http://localhost:4173",
@@ -52,6 +52,7 @@
         }
       ],
       "mesures": {
+        "rendu_du_formulaire_ms": 174,
         "formulaires": 1,
         "colle_mail_signes": 24,
         "colle_pw_signes": 14,
@@ -358,6 +359,14 @@
         },
         {
           "ok": true,
+          "phrase": "l'ecran a bien ete veille en continu depuis sa creation (echantillons: 2)"
+        },
+        {
+          "ok": true,
+          "phrase": "a AUCUN instant de la montee de l'ecran un montant ou un mot de la paie n'a paru (montants max vus: 0, mots de la paie: jamais)"
+        },
+        {
+          "ok": true,
           "phrase": "l'adresse du projet et la clé publiable sont lues dans le bundle servi"
         },
         {
@@ -402,9 +411,14 @@
         }
       ],
       "mesures": {
+        "navigation_ms": 259,
+        "navigation_plafond_franchi_ms": null,
+        "rendu_du_formulaire_ms": 107,
         "chemin_servi": "/lohn",
         "montants_a_l_ecran": 0,
-        "bundle": "index-3zs23bUO.js",
+        "veille_echantillons": 2,
+        "veille_montants_max": 0,
+        "bundle": "index-Dtf96YWh.js",
         "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
         "lecture_state_lohn": 401,
         "lecture_state_lohnabschluss": 401,
@@ -622,13 +636,24 @@
         {
           "ok": true,
           "phrase": "app_state refuse aussi l'INSERT anonyme au GRANT (lu: GRANT)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'ecran racine a bien ete veille en continu depuis sa creation (echantillons: 118)"
+        },
+        {
+          "ok": true,
+          "phrase": "a AUCUN instant, sans session, un montant en euros ou un mot de la paie n'a paru a l'ecran racine (montants max vus: 0, mots de la paie: jamais)"
         }
       ],
       "mesures": {
-        "bundle": "index-3zs23bUO.js",
+        "navigation_ms": 315,
+        "navigation_plafond_franchi_ms": null,
+        "rendu_de_la_balise_ms": 121,
+        "bundle": "index-Dtf96YWh.js",
         "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
         "statik_chunks": 57,
-        "statik_octets": 4957643,
+        "statik_octets": 4959618,
         "statik_carte_des_sources": "200 pas une carte",
         "statik_secrets_dans_le_bundle": "aucun",
         "tables_interrogees": 62,
@@ -669,7 +694,9 @@
         "n366_tables_lisibles_au_GRANT": 0,
         "n366_ecriture_executee_au_GRANT": "aucune",
         "n366_insert_passe_le_GRANT": "aucune",
-        "n366_etat": "CLOS — anon n'a plus aucun privilege de table"
+        "n366_etat": "CLOS — anon n'a plus aucun privilege de table",
+        "veille_echantillons": 118,
+        "veille_montants_max": 0
       },
       "console_erreurs": [],
       "console_absorbiert": [

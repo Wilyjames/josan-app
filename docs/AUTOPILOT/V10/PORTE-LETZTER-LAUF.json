@@ -1,68 +1,47 @@
 {
-  "joue_le": "2026-08-29T11:59:48.663Z",
-  "mode": "DEPLOY",
+  "joue_le": "2026-08-29T13:18:57.085Z",
+  "mode": "CONTROLE",
   "etapes": [
     {
-      "nom": "P1 eslint (code livré, INTEGRAL)",
+      "nom": "P1 eslint (6 fichier(s) touche(s))",
       "ok": true,
       "exit": 0,
-      "duree_s": 218,
-      "queue": "[BABEL] Note: The code generator has deoptimised the styling of C:\\Users\\wilfr\\josan-app\\src\\legacy\\App.jsx as it exceeds the max of 500KB."
+      "duree_s": 6,
+      "queue": ""
     },
     {
       "nom": "P2 vitest (suite complète)",
       "ok": true,
       "exit": 0,
-      "duree_s": 127,
-      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  639 passed (639)\n      Tests  9541 passed (9541)\n   Start at  14:03:33\n   Duration  120.79s (transform 24.68s, setup 0ms, import 205.93s, tests 92.05s, environment 115ms)"
+      "duree_s": 143,
+      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  641 passed (641)\n      Tests  9562 passed (9562)\n   Start at  15:19:05\n   Duration  139.49s (transform 35.61s, setup 0ms, import 260.29s, tests 82.66s, environment 133ms)"
     },
     {
       "nom": "P3 build",
       "ok": true,
       "exit": 0,
-      "duree_s": 6,
-      "queue": "\u001b[33m\u001b[33m[PLUGIN_TIMINGS] \u001b[0mYour build spent significant time in plugins. Here is a breakdown:\n  - vite:build-import-analysis (19%)\n  - vite:css-post (18%)\n  - vite:asset (16%)\n  - vite:worker (16%)\n  - vite:terser (15%)\nSee https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.\n\u001b[39m"
+      "duree_s": 4,
+      "queue": "\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/anschlaege/components/SchwarzesBrett.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/anschlaege/index.js, dynamic import will not move module into another chunk.\n\u001b[39m\n\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/anschlaege/components/MaAnschlaege.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/anschlaege/index.js, dynamic import will not move module into another chunk.\n\u001b[39m\n\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/material/components/MaterialVerfolgung.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/material/index.js, dynamic import will not move module into another chunk.\n\u001b[39m\n\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/material/components/MaterialMaBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/material/index.js, dynamic import will not move module into another chunk.\n\u001b[39m"
     },
     {
       "nom": "P4 l'Œil (matrice vs référentiel)",
       "ok": true,
       "exit": 0,
-      "duree_s": 19,
+      "duree_s": 18,
       "queue": "  vert  anmeldung.tablette.dunkel  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.dunkel  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  ATTENTION — 6 cellules declarees, 3 images distinctes :\n    anmeldung.handy.dunkel est le DOUBLE de anmeldung.handy.hell (empreinte 77b74f1a2c4e1057)\n    anmeldung.tablette.dunkel est le DOUBLE de anmeldung.tablette.hell (empreinte 9746d45cbc4c53c2)\n    anmeldung.arbeitsplatz.dunkel est le DOUBLE de anmeldung.arbeitsplatz.hell (empreinte 3687937198fa4522)\nOEIL: VERT. Rapport: docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json"
     },
     {
       "nom": "P5 SCHIRM (ticket local)",
       "ok": true,
       "exit": 0,
-      "duree_s": 24,
+      "duree_s": 26,
       "queue": "  saut  lohn-transversal-konkurrenz  (sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne))\n  saut  lohn-verlauf-temoin  (sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne))\n  saut  lohn-vertragsart-steuerklasse  (sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne))\n  saut  lohn-vorschuss-uebersicht  (sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne))\n  saut  lohn-wortlaut35-psa-code  (sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne))\n  saut  lohn-zuschlaege-kumul  (sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne))\n  vert  netzwerk-ohne-sitzung  21/21 assertions · 167 refus attendus absorbes\nSCHIRM: VERT (LOKAL). Rapport: docs/AUTOPILOT/V10/SCHIRM-PORTE-P5.json"
-    },
-    {
-      "nom": "P6a deploy-guard",
-      "ok": true,
-      "exit": 0,
-      "duree_s": 0,
-      "queue": "✓ Build vérifié : il parle à uvtruhrykxkvjutbzkup.supabase.co — cohérent avec « produktion » (josan-app)."
-    },
-    {
-      "nom": "P6b wrangler deploy",
-      "ok": true,
-      "exit": 0,
-      "duree_s": 47,
-      "queue": "🌀 Starting asset upload...\nNo updated asset files to upload. Proceeding with deployment...\nTotal Upload: 0.35 KiB / gzip: 0.26 KiB\nUploaded josan-app (9.70 sec)\nDeployed josan-app triggers (6.92 sec)\n  josan-cockpit.de (custom domain)\n  www.josan-cockpit.de (custom domain)\nCurrent Version ID: 4a31db77-cb2f-438c-9d05-894a8c30c955"
-    },
-    {
-      "nom": "P7 SCHIRM (production, ecrans authentifies compris — voir le detail)",
-      "ok": false,
-      "exit": 1,
-      "duree_s": 716,
-      "queue": "  vert  netzwerk-ohne-sitzung  21/21 assertions · 167 refus attendus absorbes\nSCHIRM: ROUGE (PRODUKTION). Rapport: docs/AUTOPILOT/V10/SCHIRM-PORTE-P7.json\nWarning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.\nWarning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.\nWarning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.\nWarning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.\nWarning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.\nWarning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
     }
   ],
-  "verdict": "ROUGE",
+  "verdict": "VERTE",
   "perimeter": {
-    "integral": true,
-    "grund": "aucune ancre verte connue — on relit tout"
+    "anker": "c2d0de013630d30185a623efb370db9f8245129e",
+    "dateien": 54
   },
   "schirm_befund": [
     {
@@ -70,7 +49,7 @@
       "attribution": "SUR",
       "rapport": "SCHIRM-PORTE-P5.json",
       "mode": "LOKAL",
-      "joue_le": "2026-08-29T12:05:59.967Z",
+      "joue_le": "2026-08-29T13:21:48.036Z",
       "gespielt": 4,
       "uebersprungen": [
         {
@@ -194,16 +173,7 @@
           "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
         }
       ]
-    },
-    {
-      "marche": "P7",
-      "attribution": "SUR",
-      "rapport": "SCHIRM-PORTE-P7.json",
-      "mode": "PRODUKTION",
-      "joue_le": "2026-08-29T12:07:11.673Z",
-      "gespielt": 34,
-      "uebersprungen": []
     }
   ],
-  "commit_gruen": "ed111512a6746d0c2a0c4f37ed5e910dbd54dbbc"
+  "commit_gruen": "2ee0d09426d5993f42dd0d925d0882fdf632cdde"
 }

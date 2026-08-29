@@ -870,6 +870,49 @@ export function einheitFehler({ artikelId, einheitNr, typ }, bewegungen = []) {
 }
 
 // ------------------------------------------------------------------
+//  n°394 (29.08) — LE PLAFOND DU RETOUR NE SE VOYAIT QU'APRÈS LE CLIC.
+//
+//  Le plafond d'une Rückgabe directe existait depuis toujours, mais il
+//  ne vivait qu'à l'écriture, écrit en clair au milieu de
+//  `bewegungBuchen`. L'écran du comptoir refusait donc une Ausgabe
+//  impossible AVANT le geste (bandeau + bouton gris) et laissait passer
+//  une Rückgabe impossible jusqu'au clic, où le refus tombait en toast
+//  éphémère. Mesuré en production le 28.08 : Menge 999 pour 1 pièce
+//  dehors — aucun bandeau, bouton actif, rien d'écrit au magasin.
+//
+//  La règle devient donc pure, et un SEUL juge sert les deux bouts,
+//  exactement comme `einheitFehler` depuis n°288. Le plafond LUI-MÊME
+//  ne bouge pas : ce qui est dehors sur CETTE Baustelle, moins ce qu'une
+//  Rückgabe déjà soumise à la Prüfung (photo du MA) réserve — sinon la
+//  même pièce rentrerait deux fois.
+// ------------------------------------------------------------------
+/** Ce qu'une Rückgabe DIRECTE peut encore rendre depuis cette Baustelle.
+ *  Le nom de la Baustelle se rapproche par `normName`, comme au magasin :
+ *  un accès direct à `jeBaustelle[baustelle]` raterait « t12-c ». */
+export function rueckgabeStand(artikel, baustelle, bewegungen = [], rueckgaben = []) {
+  const stand = artikelStand(artikel, bewegungen);
+  const key = Object.keys(stand.jeBaustelle).find((k) => normName(k) === normName(baustelle));
+  const draussen = key ? stand.jeBaustelle[key] : 0;
+  const inPruefung = offeneRueckgabeMenge(rueckgaben, { artikelId: artikel && artikel.id, baustelle });
+  const frei = Math.max(0, draussen - inPruefung);
+  return { draussen, inPruefung, frei, freiAnzeige: Math.round(frei * 100) / 100 };
+}
+
+/** Le refus nommé du plafond de retour, ou `null` si le geste est possible.
+ *  Le repository refuse l'écriture avec, l'écran grise le bouton avec :
+ *  UNE SEULE FOIS LA RÈGLE. Une Menge vide ou nulle ne dit rien encore —
+ *  l'avertissement naît de la saisie, pas de l'ouverture du formulaire. */
+export function rueckgabeFehler({ artikel, baustelle, menge }, bewegungen = [], rueckgaben = []) {
+  const m = mengeZahl(menge) || 0;
+  if (!(m > 0)) return null;
+  const { inPruefung, frei } = rueckgabeStand(artikel, baustelle, bewegungen, rueckgaben);
+  if (m <= frei) return null;
+  return inPruefung > 0
+    ? "Für diese Menge läuft bereits eine Rückgabe-Prüfung"
+    : "Rückgabemenge ist höher als die ausgegebene Menge";
+}
+
+// ------------------------------------------------------------------
 //  n°311 (21.08) — « EN ROUTE » NE DEMANDAIT PAS SI LA MARCHANDISE
 //  ÉTAIT DÉJÀ RENTRÉE.
 //

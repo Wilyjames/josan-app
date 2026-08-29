@@ -22,7 +22,7 @@ import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
-import { inventarArtikelFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, uebergabeUnterwegsMenge } from "./logic.js";
+import { inventarArtikelFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import {
   materialAusgegebenNotif, materialBestandNiedrigNotif,
@@ -197,15 +197,12 @@ const kv = {
     const stand = artikelStand(artikel, S.bewegungen);
     if (typ === "ausgabe" && m > stand.imLager) throw new Error("Diese Menge ist nicht im Lager verfügbar");
     if (typ === "rueckgabe") {
-      const key = Object.keys(stand.jeBaustelle).find((k)=>normName(k)===normName(baustelle));
-      const draussen = key ? stand.jeBaustelle[key] : 0;
-      // Une Rückgabe déjà soumise à la Prüfung (photo du MA) réserve sa menge :
-      // un retour direct du Lager ne doit pas la doubler.
-      const inPruefung = offeneRueckgabeMenge(S.rueckgaben, { artikelId, baustelle });
-      if (m > Math.max(0, draussen - inPruefung))
-        throw new Error(inPruefung > 0
-          ? "Für diese Menge läuft bereits eine Rückgabe-Prüfung"
-          : "Rückgabemenge ist höher als die ausgegebene Menge");
+      // n°394 : le plafond (ce qui est dehors ici, moins ce qu'une Rückgabe déjà
+      // soumise à la Prüfung réserve — un retour direct ne doit pas la doubler)
+      // vivait ICI SEULEMENT. Il est désormais pur, et l'écran du comptoir juge
+      // avec le MÊME mot avant le clic (logic.js, comme `einheitFehler`).
+      const plafond = rueckgabeFehler({ artikel, baustelle, menge: m }, S.bewegungen, S.rueckgaben);
+      if (plafond) throw new Error(plafond);
     }
     if (unit && unit > Math.floor(Number(artikel.bestand) || 0)) throw new Error("QR-Einheit liegt außerhalb des Bestands");
     // Le même juge que l'écran (einheitFehler) — sinon les deux divergent le
