@@ -67,6 +67,43 @@ const echteKey=(key)=>inDemoWelt(key)?GLOBAL_DEMO_PREFIX+key:key;
 const versionen=new Map();
 export function versionVergessen(key){versionen.delete(key);}
 export const istKollision=(e)=>!!(e&&e.kollision);
+// ============================================================
+//  29.08 · DEFAUT n°428 — APRES UN REFUS, LA PAGE PERIMEE REECRIVAIT SANS
+//  CONDITION, ET EFFACAIT EN SILENCE CE QUE L'AUTRE AVAIT ENREGISTRE.
+//
+//  MESURE EN PRODUCTION, deux fois, roles inverses (29.08, Stundenlöhne,
+//  deux onglets d'une meme session) : l'onglet perdant recoit son refus et
+//  ses deux toasts — c'est juste. Mais son ecran reste PERIME (il affiche
+//  encore la valeur d'AVANT pour le Mitarbeiter que l'autre vient de
+//  regler), et le toast invite precisement a REFAIRE le geste. Ce second
+//  geste, lui, passait : la collision avait fait `versionen.delete(key)`,
+//  donc `kannCas` etait faux (supabase.js) et l'ecriture retombait sur
+//  l'`upsert` INCONDITIONNEL. Relevé : le taux 19 que le serveur avait
+//  accepte de l'autre onglet est revenu a 18, sans un toast d'aucun cote.
+//
+//  LA REGLE N'EST PAS NEUVE — elle est ecrite plus bas, au-dessus de
+//  `mitWiederholung` : « il faut refaire la LECTURE aussi : rejouer la
+//  seule ecriture reappliquerait l'etat perime, c'est-a-dire le bug qu'on
+//  pretend corriger. » Les repositories la respectent (leur mutation relit
+//  dans la file) ; le chemin des Stammdaten, lui, ne rejoue rien du tout
+//  (App.jsx : « Ces setters-ci ne se rejouent PAS ») — personne ne refaisait
+//  donc la lecture, et la seconde ecriture partait perimee ET sans garde.
+//
+//  ON NE DEVINE PAS A LA PLACE DES GENS : tant que cette page n'a pas RELU
+//  la cle, sa reecriture est refusee comme la premiere, avec le meme fait
+//  (`kollision`) — l'appelant a deja son message, et l'ecran ne ment pas
+//  davantage qu'avant. La garde se leve d'elle-meme a la premiere lecture
+//  fraiche (temps reel, filet des 15 s, ou reprise de la file) : ce n'est
+//  pas un cul-de-sac, c'est une attente d'une seconde.
+//
+//  CE QUE CETTE GARDE NE COUVRE PAS, et il faut le savoir en la lisant :
+//  une LECTURE tombee (hors ligne, session morte) oublie aussi la version
+//  — `sGet` l'ecrit trois lignes plus bas. La suite y est deja tranchee
+//  autrement : la saisie part dans la file d'attente et repart au retour du
+//  reseau. Ce banc-la n'a pas ete joue ; ce commentaire ne promet donc rien
+//  sur lui.
+// ============================================================
+const nachKollision=new Set();
 // §14.3 (Konzept Optimierung 08.08) : « conflit → Daten wurden
 // zwischenzeitlich geändert. Bitte prüfen Sie die neue Version. »
 // Ce message n'arrive QU'APRÈS les dix reprises : dans la vie normale, la
@@ -86,6 +123,7 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);
     try{const r=await window.storage.get(key,true);
       sitzungWiederDa();       // la lecture est passée : la session est vivante
       versionen.set(key,{da:!!r,v:r&&r.version!=null?r.version:null});
+      nachKollision.delete(key);   // n°428 : l'état est frais, l'écriture rouvre
       if(r&&r.value!=null){spiegel(key,r.value);return withFallback(JSON.parse(r.value),fb);}
       return fb;
     }catch(e){ // hors ligne / réseau : dernier état connu
@@ -179,7 +217,15 @@ export function antwortAnwenden(rohKey,gestartetAm){
 let schreibBeobachter = null;
 export function setzeSchreibBeobachter(fn){ schreibBeobachter = typeof fn === "function" ? fn : null; }
 
-export async function sSet(rohKey,val){const key=echteKey(rohKey);MEM[key]=val;
+export async function sSet(rohKey,val){const key=echteKey(rohKey);
+  // n°428 : refusée par le serveur, et rien relu depuis — écrire maintenant,
+  // c'est écrire l'état périmé SANS condition. On refuse, avec le même fait
+  // qu'une vraie collision. (Avant `MEM` et avant l'horodatage : ce refus ne
+  // doit ni figer le miroir sur une valeur qui n'existe nulle part, ni
+  // retarder la relecture qui lèvera la garde.)
+  if(!DEMO&&istTeamModus()&&nachKollision.has(key)&&!versionen.has(key)){
+    const k=new Error("Kollision (veraltet): "+key);k.kollision=true;throw k;}
+  MEM[key]=val;
   try{ if(schreibBeobachter) schreibBeobachter(rohKey); }catch{ /* témoin */ }
   LETZTE_LOKALE_SCHREIBUNG[key]=Date.now();
   if(DEMO){meldeSchreiben(key);return;}
@@ -196,7 +242,7 @@ export async function sSet(rohKey,val){const key=echteKey(rohKey);MEM[key]=val;
       // écriture : surtout ne pas mettre en file (on réécrirait l'état périmé).
       // On oublie la version et on remonte — sSeriell rejoue la mutation
       // entière sur l'état frais.
-      if(istKollision(e)){versionen.delete(key);throw e;}
+      if(istKollision(e)){versionen.delete(key);nachKollision.add(key);throw e;}
       // n°339 — SESSION MORTE ≠ TUNNEL. La file d'attente ci-dessous promet
       // « rien n'est perdu, ils sont envoyés automatiquement » : c'est vrai
       // sous un tunnel, et faux sur un 401 — le réseau est là, il n'y a plus

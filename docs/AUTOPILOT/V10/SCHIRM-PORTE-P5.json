@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-08-29T08:10:28.451Z",
+  "joue_le": "2026-08-29T09:20:28.916Z",
   "rapport": "SCHIRM-PORTE-P5.json",
   "aufruf": "--serveur",
   "base": "http://localhost:4173",
@@ -404,7 +404,7 @@
       "mesures": {
         "chemin_servi": "/lohn",
         "montants_a_l_ecran": 0,
-        "bundle": "index-m8ShU8Ld.js",
+        "bundle": "index-3zs23bUO.js",
         "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
         "lecture_state_lohn": 401,
         "lecture_state_lohnabschluss": 401,
@@ -625,10 +625,10 @@
         }
       ],
       "mesures": {
-        "bundle": "index-m8ShU8Ld.js",
+        "bundle": "index-3zs23bUO.js",
         "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
         "statik_chunks": 57,
-        "statik_octets": 4957516,
+        "statik_octets": 4957643,
         "statik_carte_des_sources": "200 pas une carte",
         "statik_secrets_dans_le_bundle": "aucun",
         "tables_interrogees": 62,

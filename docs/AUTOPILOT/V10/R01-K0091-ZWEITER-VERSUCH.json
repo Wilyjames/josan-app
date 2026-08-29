@@ -1,0 +1,77 @@
+{
+ "joue_le": "2026-08-29T09:04:05.701Z",
+ "base": "https://josan-cockpit.de",
+ "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-R01",
+ "journal": [
+  {
+   "k": "avant",
+   "v": {
+    "A": "18",
+    "B": "17",
+    "vue_de_A_sur_B": "17"
+   }
+  },
+  {
+   "k": "toasts_manche1",
+   "v": {
+    "A": [
+     "Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert.",
+     "Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen."
+    ],
+    "B": []
+   }
+  },
+  {
+   "k": "perdant",
+   "v": {
+    "A": true,
+    "B": false
+   }
+  },
+  {
+   "k": "page_perdante_avant_2e_geste",
+   "v": {
+    "onglet": "A",
+    "son_champ": "18",
+    "champ_de_l_autre": "17",
+    "encore_perime": true
+   }
+  },
+  {
+   "k": "toasts_manche2",
+   "v": {
+    "onglet": "A",
+    "cible2": "20",
+    "toasts": [
+     "Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert.",
+     "Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen."
+    ],
+    "collision_annoncee": true
+   }
+  },
+  {
+   "k": "verite_serveur_apres_2e_geste",
+   "v": {
+    "P-R01-GERING36": "20",
+    "P-R01-TZ80-OHNE-Z": "17",
+    "attendu_si_sain": {
+     "P-R01-GERING36": "20",
+     "P-R01-TZ80-OHNE-Z": "18"
+    },
+    "ecriture_de_l_autre_ecrasee": true
+   }
+  },
+  {
+   "k": "sol_rendu",
+   "v": {
+    "P-R01-GERING36": "18",
+    "P-R01-TZ80-OHNE-Z": "17",
+    "attendu": {
+     "P-R01-GERING36": "18",
+     "P-R01-TZ80-OHNE-Z": "17"
+    },
+    "rendu": true
+   }
+  }
+ ]
+}

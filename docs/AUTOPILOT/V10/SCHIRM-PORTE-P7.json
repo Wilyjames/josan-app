@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-08-29T08:11:18.984Z",
+  "joue_le": "2026-08-29T09:21:40.023Z",
   "rapport": "SCHIRM-PORTE-P7.json",
   "aufruf": "--produktion --profil C:\\Users\\wilfr\\JosanV10\\profil",
   "base": "https://josan-cockpit.de",
@@ -3977,18 +3977,69 @@
     {
       "nom": "lohn-funktionszusatz-je-mann",
       "origine": "R01 · TEST 43 (GRUNDLOHN ET FUNKTIONSZUSATZ) · Wortlaut 122",
-      "verdict": "ROUGE",
+      "verdict": "VERT",
       "assertions": [
         {
           "ok": true,
           "phrase": "le profil V10 arrive connecté (aucun formulaire de connexion)"
         },
         {
-          "ok": false,
+          "ok": true,
           "phrase": "la section STUNDENLÖHNE JE MITARBEITER & FUNKTION est rendue"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-TEILZEIT80 et P-R01-GERING36 existent tous les deux dans STUNDENLÖHNE"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-GERING36 hérite déjà (Grundlohn seul, aucun Zusatz nulle part) : lu 18"
+        },
+        {
+          "ok": true,
+          "phrase": "le taux explicite (99 €) s'écrit dans le champ (lu: 99)"
+        },
+        {
+          "ok": true,
+          "phrase": "LE TAUX SAISI s'affiche comme VALEUR (lu: 99), pas comme placeholder"
+        },
+        {
+          "ok": true,
+          "phrase": "SA PROVENANCE : le title ne porte plus de décomposition, un taux saisi n'hérite de rien (lu: \"375 HIB\")"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-GERING36 : INCHANGÉ — la saisie de P-R01-TEILZEIT80 ne fuit pas vers un autre Mitarbeiter (lu: 18)"
         }
       ],
-      "mesures": {},
+      "mesures": {
+        "avant_saisi": {
+          "std": "16",
+          "valeur": "99",
+          "placeholder": "·",
+          "title": "375 HIB"
+        },
+        "avant_temoin": {
+          "std": "18",
+          "valeur": "",
+          "placeholder": "18",
+          "title": "18 € + 0 € = 18 €/h"
+        },
+        "deja_pose_par_un_run_precedent": true,
+        "valeur_ecrite": "99",
+        "apres_saisi": {
+          "std": "16",
+          "valeur": "99",
+          "placeholder": "·",
+          "title": "375 HIB"
+        },
+        "apres_temoin": {
+          "std": "18",
+          "valeur": "",
+          "placeholder": "18",
+          "title": "18 € + 0 € = 18 €/h"
+        }
+      },
       "console_erreurs": []
     },
     {
@@ -4629,7 +4680,7 @@
       "mesures": {
         "chemin_servi": "/lohn",
         "montants_a_l_ecran": 0,
-        "bundle": "index-m8ShU8Ld.js",
+        "bundle": "index-3zs23bUO.js",
         "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
         "lecture_state_lohn": 401,
         "lecture_state_lohnabschluss": 401,
@@ -4749,7 +4800,7 @@
         },
         {
           "ok": true,
-          "phrase": "la coupure reste ENFERMÉE dans les fenêtres que la sonde a ouvertes : aucune requête refusée pour absence de réseau hors de celles-ci — 0 fuite(s) [refus provoqués : 6 en 3.9000000000000004 s de coupure — {\"coupure-export\":1.8,\"coupure-ecriture\":2.1} ; par fenêtre {\"coupure-export\":2,\"coupure-ecriture\":4} ; par nature {\"donnee\":6}. Le compte suit la DURÉE, jamais le code : n°384]"
+          "phrase": "la coupure reste ENFERMÉE dans les fenêtres que la sonde a ouvertes : aucune requête refusée pour absence de réseau hors de celles-ci — 0 fuite(s) [refus provoqués : 6 en 4 s de coupure — {\"coupure-export\":1.8,\"coupure-ecriture\":2.2} ; par fenêtre {\"coupure-export\":2,\"coupure-ecriture\":4} ; par nature {\"donnee\":6}. Le compte suit la DURÉE, jamais le code : n°384]"
         }
       ],
       "mesures": {
@@ -4789,10 +4840,10 @@
         "a7_grundlohn_restaure": "17",
         "a7_refus_provoques": {
           "total": 6,
-          "secondes_hors_ligne": 3.9000000000000004,
+          "secondes_hors_ligne": 4,
           "duree_par_fenetre_s": {
             "coupure-export": 1.8,
-            "coupure-ecriture": 2.1
+            "coupure-ecriture": 2.2
           },
           "par_fenetre": {
             "coupure-export": 2,
@@ -4823,28 +4874,28 @@
               "fenetre": "coupure-ecriture",
               "quoi": "donnee",
               "typ": "fetch",
-              "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A31.08-06.09.26",
+              "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A11.08-17.08.36",
               "grund": "net::ERR_INTERNET_DISCONNECTED"
             },
             {
               "fenetre": "coupure-ecriture",
               "quoi": "donnee",
               "typ": "fetch",
-              "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?key=eq.state%3Alohnsaetze&version=eq.87&select=version",
+              "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?key=eq.state%3Alohnsaetze&version=eq.117&select=version",
               "grund": "net::ERR_INTERNET_DISCONNECTED"
             },
             {
               "fenetre": "coupure-ecriture",
               "quoi": "donnee",
               "typ": "fetch",
-              "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?key=eq.app%3Astammdaten&version=eq.745&select=version",
+              "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?key=eq.app%3Astammdaten&version=eq.777&select=version",
               "grund": "net::ERR_INTERNET_DISCONNECTED"
             },
             {
               "fenetre": "coupure-ecriture",
               "quoi": "donnee",
               "typ": "fetch",
-              "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A31.08-06.09.26",
+              "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A11.08-17.08.36",
               "grund": "net::ERR_INTERNET_DISCONNECTED"
             }
           ]
@@ -4861,19 +4912,19 @@
           "warum": "A7 coupe elle-même le réseau : ces lignes SONT la preuve du bord. Leur NOMBRE ne dit rien du code — il dit si le filet de sécurité de 15 s (App.jsx, refresh de tout l'état partagé) est tombé dans une fenêtre hors ligne. Le garde-fou est l'assertion « aucune requête ne tombe hors des fenêtres ouvertes », pas ce compte"
         },
         {
-          "zeile": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A31.08-06.09.26",
+          "zeile": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A11.08-17.08.36",
           "warum": "A7 coupe elle-même le réseau : ces lignes SONT la preuve du bord. Leur NOMBRE ne dit rien du code — il dit si le filet de sécurité de 15 s (App.jsx, refresh de tout l'état partagé) est tombé dans une fenêtre hors ligne. Le garde-fou est l'assertion « aucune requête ne tombe hors des fenêtres ouvertes », pas ce compte"
         },
         {
-          "zeile": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?key=eq.state%3Alohnsaetze&version=eq.87&select=version",
+          "zeile": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?key=eq.state%3Alohnsaetze&version=eq.117&select=version",
           "warum": "A7 coupe elle-même le réseau : ces lignes SONT la preuve du bord. Leur NOMBRE ne dit rien du code — il dit si le filet de sécurité de 15 s (App.jsx, refresh de tout l'état partagé) est tombé dans une fenêtre hors ligne. Le garde-fou est l'assertion « aucune requête ne tombe hors des fenêtres ouvertes », pas ce compte"
         },
         {
-          "zeile": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?key=eq.app%3Astammdaten&version=eq.745&select=version",
+          "zeile": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?key=eq.app%3Astammdaten&version=eq.777&select=version",
           "warum": "A7 coupe elle-même le réseau : ces lignes SONT la preuve du bord. Leur NOMBRE ne dit rien du code — il dit si le filet de sécurité de 15 s (App.jsx, refresh de tout l'état partagé) est tombé dans une fenêtre hors ligne. Le garde-fou est l'assertion « aucune requête ne tombe hors des fenêtres ouvertes », pas ce compte"
         },
         {
-          "zeile": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A31.08-06.09.26",
+          "zeile": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A11.08-17.08.36",
           "warum": "A7 coupe elle-même le réseau : ces lignes SONT la preuve du bord. Leur NOMBRE ne dit rien du code — il dit si le filet de sécurité de 15 s (App.jsx, refresh de tout l'état partagé) est tombé dans une fenêtre hors ligne. Le garde-fou est l'assertion « aucune requête ne tombe hors des fenêtres ouvertes », pas ce compte"
         }
       ]
@@ -4909,7 +4960,7 @@
         },
         {
           "ok": true,
-          "phrase": "chaque recalcul de mois reste sous 5 s — le plus lent: 332 ms"
+          "phrase": "chaque recalcul de mois reste sous 5 s — le plus lent: 330 ms"
         },
         {
           "ok": true,
@@ -4929,11 +4980,11 @@
         },
         {
           "ok": true,
-          "phrase": "l'export CSV du mois courant (population réelle) se déclenche sans erreur, en 623 ms — lu {\"texte\":\"Lohn-CSV exportiert\",\"type\":\"toast ok\"}"
+          "phrase": "l'export CSV du mois courant (population réelle) se déclenche sans erreur, en 664 ms — lu {\"texte\":\"Lohn-CSV exportiert\",\"type\":\"toast ok\"}"
         },
         {
           "ok": true,
-          "phrase": "l'export DATEV du mois courant se déclenche sans erreur, en 618 ms — lu {\"texte\":\"DATEV-Export erstellt\",\"type\":\"toast ok\"}"
+          "phrase": "l'export DATEV du mois courant se déclenche sans erreur, en 616 ms — lu {\"texte\":\"DATEV-Export erstellt\",\"type\":\"toast ok\"}"
         }
       ],
       "mesures": {
@@ -4975,7 +5026,7 @@
             ],
             "casse": false,
             "keinEintrag": false,
-            "temps_ms": 1,
+            "temps_ms": 3,
             "sens": "depart"
           },
           {
@@ -4996,7 +5047,7 @@
             ],
             "casse": false,
             "keinEintrag": false,
-            "temps_ms": 331,
+            "temps_ms": 330,
             "sens": "next"
           },
           {
@@ -5017,7 +5068,7 @@
             ],
             "casse": false,
             "keinEintrag": false,
-            "temps_ms": 321,
+            "temps_ms": 319,
             "sens": "next"
           },
           {
@@ -5038,7 +5089,7 @@
             ],
             "casse": false,
             "keinEintrag": false,
-            "temps_ms": 332,
+            "temps_ms": 317,
             "sens": "next"
           }
         ],
@@ -5046,7 +5097,7 @@
           "mois": 4,
           "direction": "avant"
         },
-        "recalcul_max_ms": 332,
+        "recalcul_max_ms": 330,
         "mois_casses": [],
         "mois_incoherents": [
           {
@@ -5077,7 +5128,7 @@
         },
         "export_csv": {
           "declenche": true,
-          "ms": 623,
+          "ms": 664,
           "toast": {
             "texte": "Lohn-CSV exportiert",
             "type": "toast ok"
@@ -5085,7 +5136,7 @@
         },
         "export_datev": {
           "declenche": true,
-          "ms": 618,
+          "ms": 616,
           "toast": {
             "texte": "DATEV-Export erstellt",
             "type": "toast ok"
@@ -5230,27 +5281,27 @@
         },
         {
           "ok": true,
-          "phrase": "P-R01-GERING36 vaut sa cible ou sa valeur d'avant, jamais autre chose (lu: 19, cible: 19, avant: 18)"
+          "phrase": "P-R01-GERING36 vaut sa cible ou sa valeur d'avant, jamais autre chose (lu: 18, cible: 19, avant: 18)"
         },
         {
           "ok": true,
-          "phrase": "P-R01-TZ80-OHNE-Z vaut sa cible ou sa valeur d'avant, jamais autre chose (lu: 17, cible: 18, avant: 17)"
+          "phrase": "P-R01-TZ80-OHNE-Z vaut sa cible ou sa valeur d'avant, jamais autre chose (lu: 18, cible: 18, avant: 17)"
         },
         {
           "ok": true,
-          "phrase": "PAGE A n'annonce PAS une collision quand SON écriture a en réalité tenu (aTenu=true, collisionA=false)"
+          "phrase": "PAGE A n'annonce PAS une collision quand SON écriture a en réalité tenu (aTenu=false, collisionA=true)"
         },
         {
           "ok": true,
-          "phrase": "si l'écriture de A a été refusée (valeur restée à 18), la collision est ANNONCÉE à l'écran, jamais silencieuse — collisionA=false"
+          "phrase": "si l'écriture de A a été refusée (valeur restée à 18), la collision est ANNONCÉE à l'écran, jamais silencieuse — collisionA=true"
         },
         {
           "ok": true,
-          "phrase": "PAGE B n'annonce PAS une collision quand SON écriture a en réalité tenu (aTenu=false, collisionB=true)"
+          "phrase": "PAGE B n'annonce PAS une collision quand SON écriture a en réalité tenu (aTenu=true, collisionB=false)"
         },
         {
           "ok": true,
-          "phrase": "si l'écriture de B a été refusée (valeur restée à 17), la collision est ANNONCÉE à l'écran, jamais silencieuse — collisionB=true"
+          "phrase": "si l'écriture de B a été refusée (valeur restée à 17), la collision est ANNONCÉE à l'écran, jamais silencieuse — collisionB=false"
         },
         {
           "ok": true,
@@ -5270,8 +5321,7 @@
           "ma": "P-R01-TZ80-OHNE-Z",
           "valeur": "17"
         },
-        "transversal_toasts_A": [],
-        "transversal_toasts_B": [
+        "transversal_toasts_A": [
           {
             "texte": "Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert.",
             "type": "toast err"
@@ -5281,12 +5331,13 @@
             "type": "toast err"
           }
         ],
+        "transversal_toasts_B": [],
         "transversal_collision": {
-          "A": false,
-          "B": true
+          "A": true,
+          "B": false
         },
-        "transversal_apres_A": "19",
-        "transversal_apres_B": "17",
+        "transversal_apres_A": "18",
+        "transversal_apres_B": "18",
         "transversal_sol_rendu": {
           "A": "18",
           "B": "17"
@@ -5325,7 +5376,7 @@
         },
         {
           "ok": true,
-          "phrase": "une entrée « grundlohn geaendert » existe pour P-R01-TZ80-OHNE-Z — lu: [{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"29.08.2026, 10:20\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 12:07\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 12:07\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\\n18 → 17\",\"zeit\":\"28.08.2026, 10:45\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\\n17 → 18\",\"zeit\":\"28.08.2026, 10:45\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 08:26\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 08:26\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 08:06\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 08:06\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 08:04\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 08:03\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 05:58\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 05:57\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 05:39\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 05:38\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 05:16\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 05:16\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 04:32\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 04:32\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 04:07\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 04:07\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 03:47\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 03:46\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 03:28\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 03:28\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 03:13\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 03:13\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 02:59\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 02:59\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 02:46\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 02:46\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 01:52\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 01:52\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 01:26\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 01:26\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 00:50\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 00:49\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"}]"
+          "phrase": "une entrée « grundlohn geaendert » existe pour P-R01-TZ80-OHNE-Z — lu: [{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"29.08.2026, 11:30\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"29.08.2026, 10:20\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"29.08.2026, 10:20\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 12:07\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 12:07\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\\n18 → 17\",\"zeit\":\"28.08.2026, 10:45\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\\n17 → 18\",\"zeit\":\"28.08.2026, 10:45\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 08:26\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 08:26\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 08:06\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 08:06\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 08:04\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 08:03\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 05:58\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 05:57\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 05:39\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 05:38\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 05:16\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 05:16\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 04:32\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 04:32\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 04:07\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 04:07\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 03:47\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 03:46\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 03:28\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 03:28\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 03:13\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 03:13\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 02:59\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 02:59\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 02:46\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 02:46\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"28.08.2026, 01:52\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"28.08.2026, 01:52\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"}]"
         },
         {
           "ok": true,
@@ -5341,7 +5392,7 @@
         },
         {
           "ok": true,
-          "phrase": "le SOL RENDU laisse SA PROPRE trace (2e entrée « grundlohn geaendert ») — lu: 38 entrée(s)"
+          "phrase": "le SOL RENDU laisse SA PROPRE trace (2e entrée « grundlohn geaendert ») — lu: 36 entrée(s)"
         },
         {
           "ok": true,
@@ -5353,15 +5404,15 @@
         },
         {
           "ok": true,
-          "phrase": "n°378 : le clic sur CSV laisse une entrée Verlauf « export csv » dans le domaine « lohn » (150 entrées lues) — échantillon: [{\"aktion\":\"export csv\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\",\"zeit\":\"29.08.2026, 10:20\",\"bezug\":\"modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"29.08.2026, 10:20\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"29.08.2026, 10:20\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"}]"
+          "phrase": "n°378 : le clic sur CSV laisse une entrée Verlauf « export csv » dans le domaine « lohn » (150 entrées lues) — échantillon: [{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"29.08.2026, 11:30\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"grundlohn geaendert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"29.08.2026, 11:30\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"export csv\",\"meta\":\"👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\",\"zeit\":\"29.08.2026, 11:29\",\"bezug\":\"modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8\"}]"
         },
         {
           "ok": true,
-          "phrase": "l'entrée d'export nomme QUI — lu: \"👤 wilfried_r@yahoo.fr · Administrator\""
+          "phrase": "l'entrée d'export nomme QUI — lu: \"👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\""
         },
         {
           "ok": true,
-          "phrase": "l'entrée d'export porte QUAND — lu: \"29.08.2026, 10:20\""
+          "phrase": "l'entrée d'export porte QUAND — lu: \"29.08.2026, 11:29\""
         },
         {
           "ok": true,
@@ -5378,6 +5429,18 @@
           {
             "aktion": "grundlohn geaendert",
             "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "zeit": "29.08.2026, 11:30",
+            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
+          },
+          {
+            "aktion": "grundlohn geaendert",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "zeit": "29.08.2026, 10:20",
+            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
+          },
+          {
+            "aktion": "grundlohn geaendert",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
             "zeit": "29.08.2026, 10:20",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
@@ -5571,30 +5634,6 @@
             "aktion": "grundlohn geaendert",
             "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
             "zeit": "28.08.2026, 01:52",
-            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
-          },
-          {
-            "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
-            "zeit": "28.08.2026, 01:26",
-            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
-          },
-          {
-            "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
-            "zeit": "28.08.2026, 01:26",
-            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
-          },
-          {
-            "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
-            "zeit": "28.08.2026, 00:50",
-            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
-          },
-          {
-            "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
-            "zeit": "28.08.2026, 00:49",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           }
         ],
@@ -5603,6 +5642,18 @@
           {
             "aktion": "grundlohn geaendert",
             "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "zeit": "29.08.2026, 11:30",
+            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
+          },
+          {
+            "aktion": "grundlohn geaendert",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "zeit": "29.08.2026, 11:30",
+            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
+          },
+          {
+            "aktion": "grundlohn geaendert",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
             "zeit": "29.08.2026, 10:20",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
@@ -5803,33 +5854,129 @@
             "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
             "zeit": "28.08.2026, 01:52",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
-          },
-          {
-            "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
-            "zeit": "28.08.2026, 01:26",
-            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
-          },
-          {
-            "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
-            "zeit": "28.08.2026, 01:26",
-            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
-          },
-          {
-            "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
-            "zeit": "28.08.2026, 00:50",
-            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
-          },
-          {
-            "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
-            "zeit": "28.08.2026, 00:49",
-            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           }
         ],
         "a13_verlauf_domaine_lohn_apres_export": [
+          {
+            "aktion": "grundlohn geaendert",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "zeit": "29.08.2026, 11:30",
+            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
+          },
+          {
+            "aktion": "grundlohn geaendert",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "zeit": "29.08.2026, 11:30",
+            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
+          },
+          {
+            "aktion": "export csv",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "zeit": "29.08.2026, 11:29",
+            "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
+          },
+          {
+            "aktion": "export csv",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "zeit": "29.08.2026, 11:29",
+            "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
+          },
+          {
+            "aktion": "export csv",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "zeit": "29.08.2026, 11:29",
+            "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
+          },
+          {
+            "aktion": "export csv",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "zeit": "29.08.2026, 11:28",
+            "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
+          },
+          {
+            "aktion": "export datev",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "zeit": "29.08.2026, 11:27",
+            "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 8"
+          },
+          {
+            "aktion": "export csv",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "zeit": "29.08.2026, 11:27",
+            "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
+          },
+          {
+            "aktion": "zuschlag-regel geloescht",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n10% nacht · Lohnart 8105 → —",
+            "zeit": "29.08.2026, 11:27",
+            "bezug": "regel: P-R01-INTEGRITE-EXPORT-TEST"
+          },
+          {
+            "aktion": "export csv",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "zeit": "29.08.2026, 11:27",
+            "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
+          },
+          {
+            "aktion": "zuschlag-regel hinzugefuegt",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8105",
+            "zeit": "29.08.2026, 11:27",
+            "bezug": "regel: Neuer Zuschlag"
+          },
+          {
+            "aktion": "export datev",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "zeit": "29.08.2026, 11:26",
+            "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 8"
+          },
+          {
+            "aktion": "export csv",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "zeit": "29.08.2026, 11:26",
+            "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
+          },
+          {
+            "aktion": "export datev",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "zeit": "29.08.2026, 11:26",
+            "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 8"
+          },
+          {
+            "aktion": "export csv",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "zeit": "29.08.2026, 11:26",
+            "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
+          },
+          {
+            "aktion": "fester stundensatz geaendert",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n— → 12.5",
+            "zeit": "29.08.2026, 11:24",
+            "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
+          },
+          {
+            "aktion": "zuschlag-regel geloescht",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n10% nacht · Lohnart 8105 → —",
+            "zeit": "29.08.2026, 11:22",
+            "bezug": "regel: P-R01-A10-ZUSCHLAG-TEST"
+          },
+          {
+            "aktion": "zuschlag-regel hinzugefuegt",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8105",
+            "zeit": "29.08.2026, 11:22",
+            "bezug": "regel: Neuer Zuschlag"
+          },
+          {
+            "aktion": "steuerklasse geaendert",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n5 → 1",
+            "zeit": "29.08.2026, 10:21",
+            "bezug": "mitarbeiter: P-R01-VOLLZEIT"
+          },
+          {
+            "aktion": "steuerklasse geaendert",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n1 → 5",
+            "zeit": "29.08.2026, 10:21",
+            "bezug": "mitarbeiter: P-R01-VOLLZEIT"
+          },
           {
             "aktion": "export csv",
             "meta": "👤 wilfried_r@yahoo.fr · Administrator",
@@ -6609,137 +6756,41 @@
             "meta": "👤 wilfried_r@yahoo.fr · Administrator",
             "zeit": "28.08.2026, 06:48",
             "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 8"
-          },
-          {
-            "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
-            "zeit": "28.08.2026, 06:48",
-            "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
-          },
-          {
-            "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
-            "zeit": "28.08.2026, 06:25",
-            "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
-          },
-          {
-            "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
-            "zeit": "28.08.2026, 06:25",
-            "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
-          },
-          {
-            "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
-            "zeit": "28.08.2026, 06:25",
-            "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
-          },
-          {
-            "aktion": "export datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
-            "zeit": "28.08.2026, 06:24",
-            "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 8"
-          },
-          {
-            "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
-            "zeit": "28.08.2026, 06:24",
-            "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
-          },
-          {
-            "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
-            "zeit": "28.08.2026, 06:23",
-            "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
-          },
-          {
-            "aktion": "export datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
-            "zeit": "28.08.2026, 06:23",
-            "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 8"
-          },
-          {
-            "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
-            "zeit": "28.08.2026, 06:23",
-            "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
-          },
-          {
-            "aktion": "fester stundensatz geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n12.5 → —",
-            "zeit": "28.08.2026, 06:22",
-            "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
-          },
-          {
-            "aktion": "fester stundensatz geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n— → 12.5",
-            "zeit": "28.08.2026, 06:22",
-            "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
-          },
-          {
-            "aktion": "steuerklasse geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n5 → 1",
-            "zeit": "28.08.2026, 05:58",
-            "bezug": "mitarbeiter: P-R01-VOLLZEIT"
-          },
-          {
-            "aktion": "steuerklasse geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n1 → 5",
-            "zeit": "28.08.2026, 05:58",
-            "bezug": "mitarbeiter: P-R01-VOLLZEIT"
-          },
-          {
-            "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
-            "zeit": "28.08.2026, 05:58",
-            "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
-          },
-          {
-            "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
-            "zeit": "28.08.2026, 05:58",
-            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
-          },
-          {
-            "aktion": "grundlohn geaendert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
-            "zeit": "28.08.2026, 05:57",
-            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
-          },
-          {
-            "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
-            "zeit": "28.08.2026, 05:57",
-            "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
-          },
-          {
-            "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
-            "zeit": "28.08.2026, 05:57",
-            "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
-          },
-          {
-            "aktion": "export csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
-            "zeit": "28.08.2026, 05:57",
-            "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
-          },
-          {
-            "aktion": "export datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
-            "zeit": "28.08.2026, 05:56",
-            "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 8"
           }
         ],
         "a13_export_trace": {
           "aktion": "export csv",
-          "meta": "👤 wilfried_r@yahoo.fr · Administrator",
-          "zeit": "29.08.2026, 10:20",
+          "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+          "zeit": "29.08.2026, 11:29",
           "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 8"
         },
         "a13_verlauf_recherche_urlaub": [],
         "a13_verlauf_recherche_absenz-regel": [],
         "a13_verlauf_recherche_regel": [
+          {
+            "aktion": "zuschlag-regel geloescht",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n10% nacht · Lohnart 8105 → —",
+            "zeit": "29.08.2026, 11:27",
+            "bezug": "regel: P-R01-INTEGRITE-EXPORT-TEST"
+          },
+          {
+            "aktion": "zuschlag-regel hinzugefuegt",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8105",
+            "zeit": "29.08.2026, 11:27",
+            "bezug": "regel: Neuer Zuschlag"
+          },
+          {
+            "aktion": "zuschlag-regel geloescht",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n10% nacht · Lohnart 8105 → —",
+            "zeit": "29.08.2026, 11:22",
+            "bezug": "regel: P-R01-A10-ZUSCHLAG-TEST"
+          },
+          {
+            "aktion": "zuschlag-regel hinzugefuegt",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8105",
+            "zeit": "29.08.2026, 11:22",
+            "bezug": "regel: Neuer Zuschlag"
+          },
           {
             "aktion": "zuschlag-regel hinzugefuegt",
             "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8105",
@@ -7504,10 +7555,10 @@
         }
       ],
       "mesures": {
-        "bundle": "index-m8ShU8Ld.js",
+        "bundle": "index-3zs23bUO.js",
         "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
         "statik_chunks": 57,
-        "statik_octets": 4957516,
+        "statik_octets": 4957643,
         "statik_carte_des_sources": "200 pas une carte",
         "statik_secrets_dans_le_bundle": "aucun",
         "tables_interrogees": 62,
@@ -8231,7 +8282,7 @@
     "lebt": true,
     "grund": "l'ecran « Profil wählen » est rendu : la session vit, le profil reste a choisir",
     "zustand": "profilwahl",
-    "sekunden": 7.1,
+    "sekunden": 3,
     "gesehen": {
       "seitenleiste": false,
       "profilwahl": true,
@@ -8246,7 +8297,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
-    "echeance": "2026-08-29T08:14:56.000Z",
+    "echeance": "2026-08-29T10:21:42.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
