@@ -114,6 +114,27 @@ export function schreibeEintrag(nom, eintrag = {}) {
     }
     if (eintrag.art === "wiederaufnahme" && !beiseite.has(eintrag.schluessel))
       throw new Error(`Rien a reprendre : ${eintrag.schluessel} n'est pas mis de cote.`);
+    // UNE MESURE QUI N'A PAS EU LIEU N'EST PAS UN TEST VERT (29.08).
+    //
+    // Mesure du jour : ONZE rapports du registre avouent, dans leur propre
+    // texte, avoir remplace l'ecran par une lecture de code faute de
+    // memoire — « MESURE DE CODE A LA PLACE », « AUCUN Chrome lance ». Ils
+    // etaient comptes parmi les tests qui passent. C'est exactement ce que
+    // la doctrine interdit : un banc n'est pas un navigateur, et les pires
+    // defauts vivent entre le calcul et l'ecran.
+    //
+    // Le fait reste VRAI et il doit vivre : la rubrique n'a pas ete jouee.
+    // C'est donc un konstat, qui entre dans la file et sera rejoue quand la
+    // machine ira mieux — pas un rapport, qui la ferait disparaitre.
+    if (eintrag.art === "bericht" && MESSUNG_ERSETZT.test(String(eintrag.was || ""))) {
+      const aveu = (String(eintrag.was).match(MESSUNG_ERSETZT) || [""])[0];
+      throw new Error(
+        `Ce rapport avoue lui-meme n'avoir PAS mesure a l'ecran (« ${aveu} »), et un rapport `
+        + "affirme qu'un test PASSE. Une mesure remplacee par une lecture de code n'est pas un "
+        + "test vert : c'est une rubrique qui reste a jouer. Depose-la en art:'konstat' avec ce "
+        + "que tu as pu lire et ce qui manque — elle entrera dans la file et sera rejouee quand "
+        + "la machine ira mieux. Rien de ton travail n'est perdu, il change seulement de nature.");
+    }
   }
   mkdirSync(DOSSIER, { recursive: true });
   const komplett = { id: naechsteId(nom), am: new Date().toISOString(), ...eintrag };
@@ -158,6 +179,12 @@ export function schreibeEintrag(nom, eintrag = {}) {
 //  rien n'est efface, et un vrai defaut mal classe se re-constate.
 // ============================================================
 const AUS_DER_REIHE = new Set(["clot", "zurueckgestellt", "bericht", "eingeordnet"]);
+
+/** L'AVEU D'UNE MESURE QUI N'A PAS EU LIEU. Volontairement etroit : il vise
+ *  la SUBSTITUTION declaree (le code joue a la place de l'ecran, aucun
+ *  navigateur ouvert), jamais le simple mot « saturation » — un rapport a le
+ *  droit de raconter qu'un tick PRECEDENT a manque de memoire. */
+const MESSUNG_ERSETZT = /mesure de code a la place|messung.*statt.*bildschirm|aucun chrome (n'a ete )?lanc|kein chrome gestartet|pas pu mesurer a l'?ecran/i;
 
 export function offeneEintraege(nom) {
   const offen = new Map();
