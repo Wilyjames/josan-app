@@ -1,0 +1,62 @@
+{
+ "am": "2026-08-29T05:08:46.772Z",
+ "etapes": [
+  {
+   "pas": "etat_avant",
+   "ok": true
+  },
+  {
+   "pas": "zertifikat_ajoute",
+   "ok": true
+  },
+  {
+   "pas": "ecriture_acceptee",
+   "ok": true
+  },
+  {
+   "pas": "badge_bereitschaft_cite_le_zertifikat",
+   "ok": true
+  }
+ ],
+ "session_ok": true,
+ "qualis_avant_total": 1,
+ "qualis_avant_temoin_deja_present": false,
+ "ajout_zertifikat": {
+  "ok": true
+ },
+ "qualis_apres_ajout": {
+  "total": 2,
+  "entree": {
+   "id": "99be12x",
+   "maId": "w3a8s42",
+   "name": "R07-RESERVE-L34-TEST",
+   "ablauf": "2020-01-01",
+   "von": "Disposition"
+  }
+ },
+ "sol_baustelle_avant_ecriture": "P-R08-BAUSTELLE\n×\nLN\nRE\nLO\n0/0",
+ "ecriture": {
+  "ligne_ajoutee": false,
+  "valeur_apres_saisie": "P-R01-VOLLZEIT",
+  "accepte": true,
+  "toast_refus_vu": false
+ },
+ "bereitschaft_chips": [
+  {
+   "texte": "⚙ 69% · KRITISCH",
+   "titre": "• 1 nicht bestätigt: P-R01-VOLLZEIT\n• P-R01-VOLLZEIT: Zert. abgelaufen\n• kein Fahrer mit einsetzbarem Fahrzeug\n• 0 ohne Unterkunft, 1 Adresse prüfen → 14 freie Plätze in aktiven Unterkünften"
+  }
+ ],
+ "nettoyage_ligne": {
+  "supprimee": true
+ },
+ "sol_baustelle_apres_nettoyage": "P-R08-BAUSTELLE\n×\nLN\nRE\nLO\n0/0",
+ "sol_identique": true,
+ "nettoyage_zertifikat": {
+  "supprime": false
+ },
+ "qualis_final_total": 2,
+ "qualis_revenu_baseline": false,
+ "verdict": "A_EXAMINER",
+ "erreurs_console": []
+}
