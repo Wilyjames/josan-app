@@ -5613,3 +5613,44 @@ redispatche : avant de conclure BLOCKED a l'identique, rejouer au
 moins une fois la batterie REJOUABLE existante plutot que de ne
 re-verifier que les faits deja nommes comme bloquants — c'est souvent
 le seul geste qui reste reellement neuf.
+
+
+## 29.08.2026 (R11, tick sonnet, MESURE) : L'INDEX GIT EST PARTAGE, PAS SEULEMENT LE FICHIER
+
+Vingt-troisieme main R11 (K-0305) : « git add » cible deux fichiers
+nommement (KAMPAGNE-STAND.json, KONSTATE.jsonl), « git commit » suit
+dans la meme respiration -- et le commit qui en sort porte NEUF
+fichiers, dont six appartenant a un correctif d'un autre couloir
+(K-0087, ronde.mjs/porte.mjs/schirm.mjs/deux bancs de test), jamais
+ajoutes par ce tick.
+
+LA CAUSE : l'arbre est partage (Wortlaut, note deja connue), mais
+l'INDEX git (.git/index) l'est aussi -- un seul fichier, un seul
+process a la fois y ecrit. Entre le « git add » de ce tick et son
+« git commit », un autre worker (couloir C, K-0087) a execute son
+propre « git add » sur SES fichiers, dans le MEME index partage. Le
+« git commit » qui a suivi n'a pas commite ce que CE tick avait
+ajoute : il a commite l'etat de l'index au moment ou il s'est execute,
+peu importe qui l'a rempli.
+
+CE QUI A LIMITE LES DEGATS : le correctif etranger etait fini,
+coherent et sain (verifie apres coup : vitest 71/71 vert sur les deux
+fichiers de test touches, eslint propre sur les cinq fichiers de
+code) -- un commit qui melange deux dossiers reste FAUX dans son
+message (« R11 » alors qu'il porte aussi K-0087) mais ne casse rien
+sur le depot. Le risque non realise ce jour-la : si le correctif
+etranger avait ete a MOITIE ecrit au moment du « git add » concurrent,
+ce tick l'aurait commite CASSE sous son propre nom, sans l'avoir
+jamais lu.
+
+LA LECON : entre « git add <chemins> » et « git commit », ne JAMAIS
+supposer que l'index ne contient que ce qu'on y a mis -- un
+« git diff --cached --stat » juste AVANT le commit, sur un arbre
+partage a forte concurrence de tick, n'est pas une precaution
+superflue mais la seule maniere de savoir ce que le commit va
+reellement porter. Le geste sur, s'il existe : ne pas laisser passer
+de temps ni de gestes couteux (verification, ecriture de registre)
+entre le « git add » cible et le « git commit » qui le suit -- reduire
+la fenetre de course, comme un clic double se ferme par une ref
+synchrone plutot qu'un etat React differe (meme famille que
+K-0170/n405).
