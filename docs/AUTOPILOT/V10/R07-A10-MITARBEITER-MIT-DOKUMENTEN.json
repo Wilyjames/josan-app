@@ -1,0 +1,143 @@
+{
+ "am": "2026-08-29T11:56:31.524Z",
+ "etapes": [
+  {
+   "pas": "etat_avant",
+   "ok": true
+  },
+  {
+   "pas": "mitarbeiter_cree",
+   "ok": true
+  },
+  {
+   "pas": "typ_cree",
+   "ok": true
+  },
+  {
+   "pas": "document_depose",
+   "ok": true
+  },
+  {
+   "pas": "echeance_vivante_avant_suppression",
+   "ok": false
+  },
+  {
+   "pas": "mitarbeiter_supprime",
+   "ok": true
+  },
+  {
+   "pas": "document_orphelin_visible_dans_echeance",
+   "ok": false
+  },
+  {
+   "pas": "type_definitivement_bloque",
+   "ok": false
+  }
+ ],
+ "session_ok": true,
+ "avant": {
+  "mitarbeiterAnzahl": 76,
+  "maPresent": false,
+  "maId": null,
+  "dokumentTypenAnzahl": 6,
+  "typPresent": false,
+  "typId": null,
+  "docsDuTypeAnzahl": 0,
+  "docsDuType": []
+ },
+ "apres_creation_mitarbeiter": {
+  "mitarbeiterAnzahl": 77,
+  "maPresent": true,
+  "maId": "g4qjkp9",
+  "dokumentTypenAnzahl": 6,
+  "typPresent": false,
+  "typId": null,
+  "docsDuTypeAnzahl": 0,
+  "docsDuType": []
+ },
+ "baldAb_avant": 0,
+ "apres_creation_typ": {
+  "mitarbeiterAnzahl": 77,
+  "maPresent": true,
+  "maId": "g4qjkp9",
+  "dokumentTypenAnzahl": 7,
+  "typPresent": true,
+  "typId": "0ba06ce4-0099-4dbc-9256-b82af655cd48",
+  "docsDuTypeAnzahl": 0,
+  "docsDuType": []
+ },
+ "apres_depot": {
+  "mitarbeiterAnzahl": 77,
+  "maPresent": true,
+  "maId": "g4qjkp9",
+  "dokumentTypenAnzahl": 7,
+  "typPresent": true,
+  "typId": "0ba06ce4-0099-4dbc-9256-b82af655cd48",
+  "docsDuTypeAnzahl": 1,
+  "docsDuType": [
+   {
+    "id": "918a41d0-4979-4e47-a617-f07f598a698a",
+    "mitarbeiterId": "g4qjkp9",
+    "deletedAt": null
+   }
+  ]
+ },
+ "baldAb_apres_depot": 1,
+ "baldAb_ligne_vivante": [
+  "📄 P-R07-A10-CASCADE-TYP",
+  "MITARBEITER\t🔒 BAHNARZT-UNTERSUCHUNG\tAUSBILDUNGS- & FIT-ZERTIFIKATE\tAUFENTHALTSTITEL\tARBEITSERLAUBNIS\tPRÜFUNGSSCHEIN\t🔒 PSYCHOLOGISCHE UNTERSUCHUNG\tP-R07-A10-CASCADE-TYP",
+  "📄 P-R07-A10-CASCADE-TYP\tSCHEIN\t·\t✎🗑",
+  "📄 P-R07-A10-CASCADE-TYP"
+ ],
+ "boite_confirmation_mitarbeiter": {
+  "titre": "Mitarbeiter entfernen?",
+  "exige_un_mot": true,
+  "bouton_desactive_avant_saisie": true
+ },
+ "apres_suppression_mitarbeiter": {
+  "mitarbeiterAnzahl": 76,
+  "maPresent": false,
+  "maId": null,
+  "dokumentTypenAnzahl": 7,
+  "typPresent": true,
+  "typId": "0ba06ce4-0099-4dbc-9256-b82af655cd48",
+  "docsDuTypeAnzahl": 1,
+  "docsDuType": [
+   {
+    "id": "918a41d0-4979-4e47-a617-f07f598a698a",
+    "mitarbeiterId": "g4qjkp9",
+    "deletedAt": null
+   }
+  ]
+ },
+ "baldAb_apres_suppression": 1,
+ "baldAb_ligne_orpheline": [
+  "📄 P-R07-A10-CASCADE-TYP",
+  "MITARBEITER\t🔒 BAHNARZT-UNTERSUCHUNG\tAUSBILDUNGS- & FIT-ZERTIFIKATE\tAUFENTHALTSTITEL\tARBEITSERLAUBNIS\tPRÜFUNGSSCHEIN\t🔒 PSYCHOLOGISCHE UNTERSUCHUNG\tP-R07-A10-CASCADE-TYP",
+  "📄 P-R07-A10-CASCADE-TYP\tSCHEIN\t·\t✎🗑"
+ ],
+ "orphelin_confirme": {
+  "select_contient_encore_le_ma": false,
+  "options_restantes": 76
+ },
+ "toast_refus_type_texte": null,
+ "final": {
+  "mitarbeiterAnzahl": 76,
+  "maPresent": false,
+  "maId": null,
+  "dokumentTypenAnzahl": 7,
+  "typPresent": true,
+  "typId": "0ba06ce4-0099-4dbc-9256-b82af655cd48",
+  "docsDuTypeAnzahl": 1,
+  "docsDuType": [
+   {
+    "id": "918a41d0-4979-4e47-a617-f07f598a698a",
+    "mitarbeiterId": "g4qjkp9",
+    "deletedAt": null
+   }
+  ]
+ },
+ "hypothese_confirmee": false,
+ "verdict": "A_EXAMINER",
+ "erreurs_console": []
+}
