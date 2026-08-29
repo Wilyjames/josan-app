@@ -22,7 +22,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { nimm, gib } from "./schleuse.mjs";
 import { einlesen } from "./ausgang.mjs";
-import { klassifiziereSortie, warteBisMs, wartezeitNachFehler, workerWahl } from "./logik.mjs";
+import { klassifiziereSortie, warteBisMs, wartezeitNachFehler, workerWahl, istRevierSchluessel } from "./logik.mjs";
 
 const [geste, ...rest] = process.argv.slice(2);
 
@@ -92,7 +92,15 @@ if (geste === "schleuse-pruefe") {
   // et le concept ecrivent « R1 ». Un Revier mal orthographie tomberait
   // en famille « frei » et se jouerait a cote de son propre jumeau.
   const kurz = (r) => "R" + parseInt(String(r).replace(/^R0*/, ""), 10);
+  // LES CLEFS PARASITES D'ABORD (29.08). `revier_stand` n'heberge pas que
+  // des Reviere : les workers y logent aussi des compteurs, et
+  // `R01_passages_propres` en est un. Le raccourcisseur ci-dessus en tirerait
+  // le nombre 1 et rendrait « R1 » — la clef parasite se ferait passer pour
+  // le VRAI R01, qui sortirait alors de la campagne sans avoir fini, en
+  // disparaissant simplement de la liste des candidats, sans un mot.
+  // Le cas est juge dans logik.mjs (istRevierSchluessel), au banc.
   const secs = new Set(Object.entries(stand.revier_stand || {})
+    .filter(([k]) => istRevierSchluessel(k))
     .filter(([, v]) => /^\s*SEC\b/i.test(String(v)))
     .map(([k]) => kurz(k)));
   // L'ordre du danger : R1 d'abord, puis le registre. Le Revier courant

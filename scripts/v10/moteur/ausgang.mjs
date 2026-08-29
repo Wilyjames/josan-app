@@ -34,7 +34,18 @@ const boite = (couloir) => {
 export function lege(couloir, konstat = {}) {
   if (!konstat || !konstat.schluessel) throw new Error("Un constat porte un schluessel — sans clef, pas de dedoublonnage possible.");
   mkdirSync(MAISON, { recursive: true });
-  appendFileSync(boite(couloir), JSON.stringify({ couloir, am: new Date().toISOString(), ...konstat }) + "\n", "utf8");
+  // UN FAIT SANS `art` EST UN FAIT QU'AUCUN COMPTE NE VOIT (29.08). Les
+  // couloirs deposaient sans nommer la nature de ce qu'ils deposaient :
+  // 23 faits sont ainsi entres au registre sans art. Le moteur les traitait
+  // bien comme des faits neufs (tout ce qui n'est pas clot/zurueckgestellt/
+  // wiederaufnahme/eingeordnet en est un), donc rien n'etait perdu -- mais
+  // tout compte qui trie par art les rangeait a cote : une sonde ROUGE de
+  // la ronde se comptait parmi les rapports, c'est-a-dire parmi les tests
+  // qui passent. Le defaut n'etait pas dans le moteur, il etait dans ce
+  // qu'on pouvait LIRE du moteur. Un couloir qui veut deposer autre chose
+  // qu'un constat le dit ; sinon c'est un constat, et il le porte ecrit.
+  const avecArt = { couloir, am: new Date().toISOString(), art: "konstat", ...konstat };
+  appendFileSync(boite(couloir), JSON.stringify(avecArt) + "\n", "utf8");
 }
 
 /** L'ingestion, couloir D, Greffier seul : chaque boite est d'abord

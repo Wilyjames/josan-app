@@ -330,3 +330,22 @@ export function reifeZurWiederaufnahme({ am, schonWiederaufgenommen = 0 }, jetzt
   if (alterMin < seuil) return { reif: false, alterMin, seuil };
   return { reif: true, alterMin, seuil, grund: `mise de cote depuis ${alterMin} min (palier ${seuil} min, ${schonWiederaufgenommen} reprise(s) avant)` };
 }
+
+/** UNE CLEF QUI RESSEMBLE A UN REVIER N'EN EST PAS UN (29.08).
+ *
+ *  `revier_stand` du STAND ne contient pas que des Reviere : les workers y
+ *  logent aussi des compteurs, et `R01_passages_propres` en est un. Le
+ *  raccourcisseur du pool lit « R01_passages_propres », en extrait le
+ *  nombre 1 et rend « R1 » : la clef parasite se fait passer pour le
+ *  Revier R01. Aujourd'hui elle porte un compte et rien ne casse, parce
+ *  que seules les valeurs commencant par SEC sont retenues. Le jour ou
+ *  l'une de ces clefs porte un texte qui commence par SEC — ou le jour ou
+ *  quelqu'un elargit ce filtre — le VRAI R01 sortirait de la campagne
+ *  sans avoir fini, et personne ne le verrait : il disparaitrait
+ *  simplement de la liste des candidats.
+ *
+ *  Un Revier s'ecrit R suivi d'un ou deux chiffres, et rien d'autre. */
+export const REVIER_SCHLUESSEL = /^R\d{1,2}$/;
+export function istRevierSchluessel(k) {
+  return REVIER_SCHLUESSEL.test(String(k ?? "").trim());
+}
