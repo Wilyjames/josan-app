@@ -35,7 +35,19 @@
 //  Lohn-Freigabe verrouillée (bandeau documents/Klärung) reste aussi
 //  hors de cette sonde — elle ne dépend pas du rôle mais des documents.
 //
-//  Usage : node scripts/v10/schirm/proben/lohn-a1-schreibrecht-cloture-rollen.schirm.mjs
+//  CE FICHIER N'EST PAS UNE SONDE, ET IL A COUTE UNE JOURNEE DE MESURE
+//  (29.08, en jugeant K-0087). Il vivait dans schirm/proben/ sous le
+//  suffixe .schirm.mjs, donc SCHIRM l'importait a chaque lauf — et sa
+//  derniere ligne, `process.exit(...)`, TUAIT SCHIRM au milieu de sa
+//  course, avec le code 0. Depuis le 28.08 14:50, aucun lauf non filtre
+//  n'est donc alle au bout : cinq sondes jouees sur trente-cinq, aucun
+//  rapport ecrit, et un « vert » impeccable rendu a la Porte. Il n'offre
+//  d'ailleurs aucun `export const probe` : ce n'en a jamais ete une.
+//  Il vit desormais dans schirm/laeufe/ — les LAUFS autonomes, qu'on
+//  lance a la main et qui ont le droit de decider de leur code de
+//  sortie ; SCHIRM ne les importe pas.
+//
+//  Usage : node scripts/v10/schirm/laeufe/lohn-a1-schreibrecht-cloture-rollen.mjs
 // ============================================================
 import puppeteer from "puppeteer-core";
 import { execFileSync } from "node:child_process";

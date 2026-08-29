@@ -31,7 +31,7 @@
 //  un fichier de rapport nomme LETZTER-LAUF n'appartient a personne.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -80,6 +80,40 @@ describe("v10 · SCHIRM, un rapport par appelant (K-0087)", () => {
     // et werkzeug sait porter un environnement jusqu'a l'outil, sinon
     // le nom demande n'atteindrait jamais SCHIRM.
     expect(RONDE).toMatch(/function werkzeug\(nom,\s*args,\s*timeoutMin\s*=\s*20,\s*umgebung/);
+  });
+
+  // ============================================================
+  //  ET LE DEFAUT QUE CE DOSSIER A FAIT SORTIR DE L'OMBRE (29.08).
+  //  `lohn-a1-schreibrecht-cloture-rollen.schirm.mjs` vivait dans
+  //  proben/ sans etre une sonde : aucun `export const probe`, et un
+  //  `process.exit(...)` au corps du module. SCHIRM l'importait, donc
+  //  SCHIRM MOURAIT — apres cinq sondes sur trente-cinq, avec le code
+  //  0, sans ecrire son rapport. La Porte lisait alors le fichier
+  //  partage d'un tiers et l'attestait : les deux defauts se cachaient
+  //  l'un l'autre, et c'est le second qui rendait le premier muet.
+  //  Cette assertion-ci n'est pas une lecture de source : elle balaie
+  //  le VRAI dossier, a chaque suite.
+  // ============================================================
+  it("④ aucun fichier de proben/ ne peut tuer SCHIRM, et le cadre le refuse avant de l'importer", () => {
+    const RACINE_PROBEN = join(RACINE, "scripts", "v10", "schirm", "proben");
+    const code = (src) => src.replace(/^[ \t]*[/][/].*$/gm, "");
+    const coupables = [];
+    for (const f of readdirSync(RACINE_PROBEN).filter((n) => n.endsWith(".schirm.mjs"))) {
+      const c = code(readFileSync(join(RACINE_PROBEN, f), "utf8"));
+      if (/(^|[^/*A-Za-z0-9_.])process[.]exit[ \t]*[(]/m.test(c)) coupables.push(`${f} : process.exit() au corps du module`);
+      if (!/export[ \t]+const[ \t]+probe[ \t]*=/.test(c)) coupables.push(`${f} : aucun export const probe`);
+    }
+    expect(coupables, "un lauf autonome vit dans schirm/laeufe/, jamais dans schirm/proben/").toEqual([]);
+
+    // et le cadre ne fait pas confiance a ce banc : il regarde lui-meme,
+    // AVANT l'import — apres, il serait trop tard.
+    expect(SCHIRM).toMatch(/const code = source[.]replace/);
+    expect(SCHIRM).toMatch(/const tueur =/);
+    expect(SCHIRM).toMatch(/refus_cadre/);
+    expect(SCHIRM, "un cadre qui n'a pas pu tout jouer ne rend pas un vert").toMatch(/rapport[.]verdict = "ROUGE";/);
+    // le lauf autonome a bien quitte proben/ et vit encore.
+    expect(existsSync(join(RACINE, "scripts", "v10", "schirm", "laeufe", "lohn-a1-schreibrecht-cloture-rollen.mjs")),
+      "le lauf n'est pas supprime, il est deplace").toBe(true);
   });
 
   it("③ une marche qui ne peut pas attribuer son rapport le dit, au lieu de l'attester", () => {

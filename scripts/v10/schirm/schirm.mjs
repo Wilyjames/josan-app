@@ -31,7 +31,7 @@
 //  rapport appartient a l'APPELANT (JOSAN_V10_SCHIRM_RAPPORT), jamais a
 //  SCHIRM : voir la garde plus bas (K-0087).
 // ============================================================
-import { readdirSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import puppeteer from "puppeteer-core";
@@ -144,8 +144,46 @@ try {
       + ` — ${befund.motif} [n°379 : il ne decide rien]`);
   }
 
+  // ============================================================
+  //  29.08 (en jugeant K-0087) — UN FICHIER DE `proben/` POUVAIT TUER
+  //  SCHIRM, ET LE FAISAIT DEPUIS UNE JOURNEE.
+  //
+  //  `lohn-a1-schreibrecht-cloture-rollen.schirm.mjs` n'etait pas une
+  //  sonde : c'etait un lauf autonome, sans `export const probe`, dont
+  //  la derniere ligne appelait `process.exit(...)`. Comme il portait le
+  //  suffixe des sondes, SCHIRM l'importait — et un `process.exit` au
+  //  corps d'un module s'execute A L'IMPORT. Depuis le 28.08 14:50,
+  //  chaque lauf non filtre mourait la, apres CINQ sondes sur
+  //  trente-cinq, AVEC LE CODE 0 et SANS ECRIRE SON RAPPORT.
+  //
+  //  La Porte voyait donc « P5 vert », « P7 vert », et allait lire le
+  //  rapport partage — celui d'un tiers, vieux de cinq heures. C'est
+  //  ainsi que K-0087 a pu rester invisible : le fichier commun tenait
+  //  toujours un substitut plausible sous la main. Deux defauts qui se
+  //  cachaient l'un l'autre.
+  //
+  //  LE CADRE SE GARDE DONC LUI-MEME, ET IL LE FAIT AVANT D'IMPORTER :
+  //  une fois le module charge, il est trop tard, on ne survit pas a un
+  //  `process.exit` d'autrui. Un fichier refuse rend le lauf ROUGE : un
+  //  organe de mesure qui n'a pas pu tout jouer ne rend pas un vert.
+  // ============================================================
   for (const f of fichiers) {
     if (FILTRE && !f.includes(FILTRE)) continue;
+    const source = readFileSync(join(dossierProben, f), "utf8");
+    // On lit le CODE, pas les commentaires : ce fichier-ci parle de
+    // `process.exit` et d'`export const probe` dans sa propre garde, et
+    // une sonde a le droit d'en parler aussi.
+    const code = source.replace(/^[ \t]*[/][/].*$/gm, "");
+    const tueur = /(^|[^/*A-Za-z0-9_.])process[.]exit[ \t]*[(]/m.test(code);
+    if (tueur || !/export[ \t]+const[ \t]+probe[ \t]*=/.test(code)) {
+      const motif = tueur
+        ? "ce fichier appelle process.exit() au corps du module : l'importer TUERAIT SCHIRM en pleine course. Un lauf autonome vit dans schirm/laeufe/, pas dans schirm/proben/."
+        : "ce fichier n'offre aucun `export const probe` : ce n'est pas une sonde. Un lauf autonome vit dans schirm/laeufe/.";
+      console.log(`  ROUGE ${f}  REFUSE — ${motif}`);
+      rapport.sondes.push({ nom: f, verdict: "ROUGE", refus_cadre: motif, assertions: [], mesures: {}, console_erreurs: [] });
+      rapport.verdict = "ROUGE";
+      continue;
+    }
     const { probe } = await import(pathToFileURL(join(dossierProben, f)).href);
     const ligne = { nom: probe.nom, origine: probe.origine || "", verdict: "VERT", assertions: [], mesures: {}, console_erreurs: [] };
 
