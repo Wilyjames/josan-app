@@ -964,3 +964,16 @@ describe("v10 · un rapport n'est pas un constat (29.08)", () => {
     expect(berichte("konstate")).toHaveLength(2);
   });
 });
+
+describe("v10 · le tri est REELLEMENT branche (29.08)", () => {
+  it("51 le contrat dit au worker de deposer ses verts en bericht", () => {
+    const c = readFileSync(join(RACINE, "docs/AUTOPILOT/V10/PROMPT-MOTEUR.md"), "utf8").replace(/\s+/g, " ");
+    // LE DECLENCHEUR MANQUANT, atrappe le 29.08 : l'outil (bericht /
+    // eingeordnet) avait ete construit et prouve en bac a sable, mais
+    // AUCUN worker ne savait s'en servir — le contrat ne le nommait pas.
+    // Un mecanisme que personne n'appelle ne trie rien.
+    expect(c, "l'art bericht est nomme au worker").toContain("art bericht");
+    expect(c, "et la distinction est dite").toContain("CONSTATER ou RAPPORTER");
+    expect(c, "avec son motif : le correcteur ne lit que les konstat").toMatch(/correcteur ne lit que les konstat/);
+  });
+});

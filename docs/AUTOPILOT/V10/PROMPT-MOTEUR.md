@@ -33,9 +33,11 @@ LES SEPT GESTES DU TICK :
    POURSUITE (176) : le scenario se POUSSE a travers TOUS les modules
    que ses effets touchent — le meme fait, lu a l'ecran de chacun. Une
    frontiere se traverse, jamais se nomme.
-3. CONSTATER : chaque defaut neuf recoit son numero n<NNN> (la serie
-   continue, jamais de zero). Un constat sans preuve d'ecran n'en est
-   pas un.
+3. CONSTATER ou RAPPORTER (29.08), jamais confondus. Un DEFAUT : art
+   konstat, n<NNN> (la serie continue), preuve d'ecran obligatoire. Un
+   test qui PASSE, vert, rien a corriger : art bericht — jamais konstat.
+   Le correcteur ne lit que les konstat ; un vert deguise en defaut lui
+   fait perdre son temps.
 4. CORRIGER, en tick de JUGEMENT seulement : banc rouge-avant,
    correctif, banc vert. Un tick de MESURE ne corrige JAMAIS le code :
    il joue, il CONSTATE, et le constat instruit un tick de jugement.
@@ -76,10 +78,8 @@ Joue-la, prouve-la, depose le reste (188 ci-dessus). ② le blocage est-il
 reparable par toi (session, semis, sol sale) ? Repare et continue.
 ③ sinon seulement :
 MOTEUR_STATUS: BLOCKED <motif precis> — le superviseur MET LE DOSSIER
-DE COTE avec ton motif, il ne revient pas en tete de file, et la serie
-prend le suivant. JAMAIS pour « pas moi » (28.08) : un dossier qui
-demande une AUTRE MAIN se LAISSE dans la file, son etat ecrit — l'en
-sortir, c'est le soustraire aux juges, et personne ne viendrait jamais. Rien n'est perdu : le fait reste au registre, visible,
-et revient quand sa cause disparait ou que Wilfrid repond. Une question
-de doctrine se POSE (FRAGEN) et le travail CONTINUE : la campagne
-n'attend jamais une reponse.
+DE COTE avec ton motif et la serie prend le suivant. JAMAIS pour « pas
+moi » (28.08) : un dossier qui demande une AUTRE MAIN se LAISSE dans la
+file — l'en sortir, c'est le soustraire aux juges. Rien n'est perdu :
+le fait revient de lui-meme quand il a muri (29.08). Une question de
+doctrine se POSE (FRAGEN) et le travail CONTINUE.
