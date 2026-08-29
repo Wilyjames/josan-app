@@ -1,0 +1,555 @@
+{
+  "base": "https://josan-cockpit.de",
+  "bridage": "cpu x20 + reseau 40 ko/s latence 800 ms",
+  "manches": [
+    {
+      "manche": 1,
+      "domcontentloaded": 48655,
+      "formulaire_rendu_ms": 56952,
+      "montants_max_vus": 0,
+      "paie_jamais_vue": true,
+      "veille": [
+        {
+          "ms": 3764,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 8410,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 10776,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 12915,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 15011,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 17223,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 19333,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 21451,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 23558,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 25682,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 27769,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 29858,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 31959,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 34071,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 36169,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 38231,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 40298,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 49864,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "Lädt …"
+        },
+        {
+          "ms": 56952,
+          "chemin": "/lohn",
+          "pws": 1,
+          "mails": 1,
+          "paie": false,
+          "montants": 0,
+          "texte": "Deutsch Français English Türkçe Polski R"
+        }
+      ]
+    },
+    {
+      "manche": 2,
+      "domcontentloaded": 49814,
+      "formulaire_rendu_ms": 58918,
+      "montants_max_vus": 0,
+      "paie_jamais_vue": true,
+      "veille": [
+        {
+          "ms": 5227,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 8039,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 10270,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 12505,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 14635,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 16740,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 19289,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 21377,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 23486,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 25561,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 27663,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 29776,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 31880,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 34002,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 36159,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 38255,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 40407,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 52445,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "Lädt …"
+        },
+        {
+          "ms": 58918,
+          "chemin": "/lohn",
+          "pws": 1,
+          "mails": 1,
+          "paie": false,
+          "montants": 0,
+          "texte": "Deutsch Français English Türkçe Polski R"
+        }
+      ]
+    },
+    {
+      "manche": 3,
+      "domcontentloaded": 46364,
+      "formulaire_rendu_ms": 57459,
+      "montants_max_vus": 0,
+      "paie_jamais_vue": true,
+      "veille": [
+        {
+          "ms": 3809,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 5967,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 8054,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 10197,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 12299,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 14430,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 16591,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 18797,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 20900,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 23016,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 25139,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 27263,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 29478,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 31574,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 33673,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 35755,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 37828,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 39960,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "JOSAN COCKPIT WIRD GELADEN"
+        },
+        {
+          "ms": 48709,
+          "chemin": "/lohn",
+          "pws": 0,
+          "mails": 0,
+          "paie": false,
+          "montants": 0,
+          "texte": "Lädt …"
+        },
+        {
+          "ms": 57459,
+          "chemin": "/lohn",
+          "pws": 1,
+          "mails": 1,
+          "paie": false,
+          "montants": 0,
+          "texte": "Deutsch Français English Türkçe Polski R"
+        }
+      ]
+    }
+  ]
+}

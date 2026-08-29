@@ -1,0 +1,30 @@
+{
+  "base": "https://josan-cockpit.de",
+  "etiquette": "tres-lent",
+  "manches": [
+    {
+      "manche": "tres-lent-1",
+      "cpu": 20,
+      "domcontentloaded_ms": 30011,
+      "formulaire_apres_dcl_ms": null,
+      "exception": "TimeoutError: Navigation timeout of 30000 ms exceeded",
+      "lu": null
+    },
+    {
+      "manche": "tres-lent-2",
+      "cpu": 20,
+      "domcontentloaded_ms": 29999,
+      "formulaire_apres_dcl_ms": null,
+      "exception": "TimeoutError: Navigation timeout of 30000 ms exceeded",
+      "lu": null
+    },
+    {
+      "manche": "tres-lent-3",
+      "cpu": 20,
+      "domcontentloaded_ms": 30001,
+      "formulaire_apres_dcl_ms": null,
+      "exception": "TimeoutError: Navigation timeout of 30000 ms exceeded",
+      "lu": null
+    }
+  ]
+}

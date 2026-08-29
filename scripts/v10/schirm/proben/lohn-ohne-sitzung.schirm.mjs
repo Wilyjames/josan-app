@@ -60,9 +60,90 @@ export const probe = {
     hoechstens: 10,
   },
   joue: async (page, o) => {
-    // ---------- L'ÉCRAN ----------
-    await page.goto(o.base + "/lohn", { waitUntil: "domcontentloaded" });
-    await o.attendre(1500);
+    // ============================================================
+    //  K-0094 (29.08) — CETTE SONDE MOURAIT AVANT D'AVOIR RIEN PROUVE,
+    //  et elle mourait sur sa PREMIERE ligne.
+    //
+    //  Elle naviguait vers /lohn en s'en remettant au plafond par defaut
+    //  de Puppeteer (30 s), puis attendait 1500 ms FIXES. Deux fois la
+    //  meme erreur, celle que la sonde jumelle a payee au n°K-0093 :
+    //  `domcontentloaded` ne dit rien du montage d'une SPA, et aucun
+    //  delai fixe ne couvre l'ecart reel.
+    //
+    //  MESURE EN PRODUCTION (docs/AUTOPILOT/V10/) :
+    //    · sans bridage, `domcontentloaded` met de 1,1 s a 4,7 s
+    //      (K0094-QUAND-LA-NAVIGATION-DEPASSE.json, 8 manches) ;
+    //    · sous charge (cpu x20 + reseau bride), il met 46 a 50 s, et le
+    //      formulaire se rend a 57-59 s (K0094-QUAND-L-ECRAN-ARRIVE.json,
+    //      3 manches sur 3) : L'ECRAN ARRIVE TOUJOURS, la sonde partait
+    //      trop tot ;
+    //    · l'ancien code, joue tel quel sous cette charge, rend 3 fois
+    //      sur 3 « exception: TimeoutError: Navigation timeout of 30000 ms
+    //      exceeded » — le fehl de K-0094 mot pour mot — avec 0 assertion
+    //      sur 15 jouee (K0094-BANC-AVANT.json).
+    //
+    //  UN PLAFOND DE NAVIGATION N'EST PAS UN VERDICT. Que le HTML tarde
+    //  n'est pas un fait de securite : le fait de securite est CE QUE
+    //  L'ECRAN PORTE. Le depassement se MESURE donc et la sonde continue ;
+    //  seule une vraie panne de reseau (qui n'est pas un depassement de
+    //  delai) reste une panne et remonte.
+    //
+    //  ET LA SONDE NE SE CONTENTE PAS D'ATTENDRE : ELLE VEILLE. Attendre
+    //  le formulaire sans regarder l'intervalle aurait AFFAIBLI la preuve
+    //  — un ecran de paie qui s'afficherait une seconde avant d'etre
+    //  renvoye vers la connexion passerait desormais inapercu, alors que
+    //  l'ancienne lecture a instant fixe pouvait le surprendre. La veille
+    //  ci-dessous est donc armee A LA CREATION DU DOCUMENT, avant le
+    //  premier rendu, et retient le PIRE de tout l'intervalle. La sonde
+    //  prouve maintenant le refus sur toute la duree, non plus a un seul
+    //  instant : elle est plus patiente ET plus severe qu'avant.
+    // ============================================================
+    const PLAFOND_NAVIGATION_MS = 60000;
+    // Le rendu, lui, EST le verdict : son plafond doit couvrir la pire
+    // charge mesuree (59 s) sans condamner un ecran qui finit par venir.
+    const PLAFOND_RENDU_MS = 90000;
+
+    await page.evaluateOnNewDocument(() => {
+      const v = { montantsMax: 0, motsDeLaPaieVus: false, echantillons: 0 };
+      window.__veilleOhneSitzung = v;
+      setInterval(() => {
+        const t = document.body ? (document.body.innerText || "") : "";
+        v.echantillons++;
+        const n = (t.match(/\d+[.,]\d{2}\s*€/g) || []).length;
+        if (n > v.montantsMax) v.montantsMax = n;
+        if (/Lohn-Monat|Stundenzettel|Monatsabschluss|Grundlohn|Funktionszusatz|Auszahlung/i.test(t)) {
+          v.motsDeLaPaieVus = true;
+        }
+      }, 150);
+    });
+
+    const t0 = Date.now();
+    let navigationMs = null, plafondFranchiMs = null;
+    try {
+      await page.goto(o.base + "/lohn", { waitUntil: "domcontentloaded", timeout: PLAFOND_NAVIGATION_MS });
+      navigationMs = Date.now() - t0;
+    } catch (e) {
+      if (!/Navigation timeout/i.test(String(e))) throw e;   // une panne reste une panne
+      plafondFranchiMs = Date.now() - t0;
+    }
+    o.mesure("navigation_ms", navigationMs);
+    o.mesure("navigation_plafond_franchi_ms", plafondFranchiMs);
+
+    const t1 = Date.now();
+    let renduMs = null;
+    try {
+      await page.waitForFunction(() =>
+        document.querySelectorAll("input[type=password]").length === 1
+        && document.querySelectorAll("input[type=email]").length === 1,
+        { timeout: PLAFOND_RENDU_MS, polling: 100 });
+      renduMs = Date.now() - t1;
+    } catch {
+      const dernier = await page.evaluate(() => (document.body ? document.body.innerText : "")
+        .replace(/\s+/g, " ").slice(0, 120));
+      o.ok(false, `le formulaire de connexion ne s'est JAMAIS rendu en ${PLAFOND_RENDU_MS / 1000} s`
+        + ` — dernier ecran lu : « ${dernier} ». Ce n'est pas une lenteur, c'est un ecran qui ne vient pas.`);
+    }
+    o.mesure("rendu_du_formulaire_ms", renduMs);
 
     const ecran = await page.evaluate(() => {
       const t = document.body.innerText || "";
@@ -85,6 +166,18 @@ export const probe = {
       "aucun mot d'un écran de paie ne franchit la porte de connexion");
     o.ok(ecran.montants === 0,
       `aucun montant en euros n'est affiché sans session (lu: ${ecran.montants})`);
+
+    // La veille (K-0094) : le refus tenu sur TOUT l'intervalle, jamais
+    // seulement a l'instant de la lecture.
+    const veille = await page.evaluate(() => window.__veilleOhneSitzung || null);
+    o.mesure("veille_echantillons", veille ? veille.echantillons : null);
+    o.mesure("veille_montants_max", veille ? veille.montantsMax : null);
+    o.ok(!!veille && veille.echantillons > 0,
+      `l'ecran a bien ete veille en continu depuis sa creation (echantillons: ${veille ? veille.echantillons : "aucun"})`);
+    o.ok(!!veille && veille.montantsMax === 0 && veille.motsDeLaPaieVus === false,
+      "a AUCUN instant de la montee de l'ecran un montant ou un mot de la paie n'a paru"
+      + ` (montants max vus: ${veille ? veille.montantsMax : "?"},`
+      + ` mots de la paie: ${veille ? (veille.motsDeLaPaieVus ? "VUS" : "jamais") : "?"})`);
 
     // ---------- LE RÉSEAU ----------
     // L'adresse du projet et la clé publiable, relevées dans le bundle
