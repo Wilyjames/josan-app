@@ -24,6 +24,21 @@
 //  cible (l'écriture a tenu, aucun toast de collision sur SA page), SOIT
 //  sa valeur d'avant (l'écriture a été REFUSÉE, et alors un toast de
 //  collision est apparu sur SA page — jamais une perte silencieuse).
+//
+//  29.08 · LA MANCHE QUE CETTE SONDE NE JOUAIT PAS — DÉFAUT n°428. Elle
+//  rendait VERT (K-0091, 15/15) et elle avait raison sur ce qu'elle
+//  regardait ; seulement elle rechargeait franchement la page perdante
+//  juste après le refus, et sautait ainsi le geste que le toast lui-même
+//  INVITE à faire : « deine Änderung wurde NICHT gespeichert » — alors on
+//  la refait. Mesuré en production, deux fois, rôles inversés : ce second
+//  geste PASSAIT, sans un toast, et effaçait le taux que l'autre session
+//  avait enregistré (n°428, corrigé et clos le 29.08 — K-0342/K-0343). La
+//  manche 2 se joue donc ICI désormais : sur la page PERDANTE, écran
+//  redevenu net, encore périmée — l'écriture doit être REFUSÉE et DITE, et
+//  le réglage de l'autre doit tenir. Quand la course n'est pas tranchée
+//  (les deux ou aucun n'ont collisionné), la manche 2 n'a pas de perdant :
+//  elle n'est pas jouée, et la sonde le DIT au lieu de rendre un vert qui
+//  n'a rien vu.
 // ============================================================
 import { klickText, menueBereit } from "../../gemeinsam.mjs";
 
@@ -72,18 +87,44 @@ async function ecrireGrundlohn(page, ma, valeur) {
     return input.value;
   }, ma, valeur);
 }
-// Poll plutôt qu'une seule lecture : les toasts s'empilent puis disparaissent
-// (doctrine TEST53/A2 — un seul querySelector(".toast") peut manquer celui
-// qui compte). On accumule tout ce qui a été VU pendant la fenêtre.
+// ============================================================
+//  n°429 (29.08) — L'INSTRUMENT N'ÉCHANTILLONNE PLUS : IL ENREGISTRE.
+//
+//  La version d'avant relisait `.toast` toutes les 250 ms pendant la
+//  fenêtre. Un toast vit 2600 ms (App.jsx l.422) — large, tant que la
+//  machine est calme. Mesuré le 29.08 avec deux autres couloirs en train
+//  de mesurer sur le même poste : cette sonde a rendu ROUGE deux fois en
+//  accusant l'application de deux choses FAUSSES — une « perte
+//  silencieuse » côté B, puis un refus non annoncé en manche 2. Un banc
+//  instrumenté au MutationObserver a montré les DEUX toasts du même geste,
+//  à 296 ms et 360 ms, et `window.storage.set` jamais appelé : ce n'était
+//  pas l'écran qui se taisait, c'était l'échantillonnage qui ne regardait
+//  pas — chaque `page.evaluate` est un aller-retour, et sous charge ces
+//  allers-retours s'espacent au point d'enjamber la fenêtre entière.
+//
+//  Un instrument qui ÉCHANTILLONNE ment DEUX FOIS : il rate un vrai toast
+//  et crie au défaut ; et le jour où le défaut existe pour de bon, il ne
+//  peut plus distinguer le silence de l'écran du sien propre. On enregistre
+//  donc l'APPARITION à la source, et on la relit.
+// ============================================================
+const AUFZEICHNER = () => {
+  if (window.__v10ToastRec) return;
+  window.__v10Toasts = [];
+  window.__v10ToastRec = new MutationObserver((muts) => {
+    for (const m of muts) for (const n of m.addedNodes) {
+      if (n.nodeType === 1 && n.classList && n.classList.contains("toast"))
+        window.__v10Toasts.push({ texte: n.innerText, type: n.className });
+    }
+  });
+  window.__v10ToastRec.observe(document.body, { childList: true, subtree: true });
+};
+const poserAufzeichner = (page) => page.evaluate(AUFZEICHNER);
+const videToasts = (page) => page.evaluate(() => { window.__v10Toasts = []; });
+/** Laisse la fenêtre s'écouler, puis rend TOUT ce qui est apparu pendant
+ *  (et vide le journal pour la manche suivante). */
 async function capteToasts(page, o, dureeMs) {
-  const vus = new Map();
-  const fin = Date.now() + dureeMs;
-  while (Date.now() < fin) {
-    const ts = await page.evaluate(() => [...document.querySelectorAll(".toast")].map((t) => ({ texte: t.innerText, type: t.className })));
-    for (const t of ts) vus.set(t.texte, t);
-    await o.attendre(250);
-  }
-  return [...vus.values()];
+  await o.attendre(dureeMs);
+  return page.evaluate(() => { const t = window.__v10Toasts || []; window.__v10Toasts = []; return t; });
 }
 
 export const probe = {
@@ -118,6 +159,11 @@ export const probe = {
     o.ok(pretA && pretB, "les DEUX onglets atteignent STUNDENLÖHNE JE MITARBEITER, chacun sa propre lecture de l'état");
     if (!pretA || !pretB) { await pageB.close(); return; }
 
+    // L'enregistreur AVANT le moindre geste : ce qui n'est pas observé au
+    // moment où il apparaît ne se rattrape pas après coup.
+    await poserAufzeichner(pageA);
+    await poserAufzeichner(pageB);
+
     const avantA = await pageA.evaluate(lireGrundlohn, MA_A);
     const avantB = await pageB.evaluate(lireGrundlohn, MA_B);
     o.mesure("transversal_avant_A", { ma: MA_A, valeur: avantA });
@@ -150,6 +196,42 @@ export const probe = {
     const collisionA = toastsA.some((t) => KOLLISION_MUSTER.test(t.texte));
     const collisionB = toastsB.some((t) => KOLLISION_MUSTER.test(t.texte));
     o.mesure("transversal_collision", { A: collisionA, B: collisionB });
+
+    // ---------- MANCHE 2 (n°428) : LE GESTE QUE LE TOAST INVITE À REFAIRE ----------
+    // Un seul perdant, sinon la manche n'a pas de sens : on le dit et on passe.
+    const perdant = (collisionA !== collisionB)
+      ? (collisionA
+        ? { page: pageA, ma: MA_A, avant: avantA, autreAvant: avantB, autre: MA_B, autreCible: cibleB, nom: "A" }
+        : { page: pageB, ma: MA_B, avant: avantB, autreAvant: avantA, autre: MA_A, autreCible: cibleA, nom: "B" })
+      : null;
+    let cible2 = null;
+    if (!perdant) {
+      o.mesure("transversal_manche2", { jouee: false,
+        motif: `course non tranchee (collisionA=${collisionA}, collisionB=${collisionB}) — aucun perdant a qui refaire le geste` });
+    } else {
+      // Écran NET d'abord : un toast de la manche 1 ne doit pas se faire
+      // passer pour la réponse au second geste.
+      let net = false;
+      for (let i = 0; i < 30 && !net; i++) {
+        net = await perdant.page.evaluate(() => document.querySelectorAll(".toast").length === 0);
+        if (!net) await o.attendre(300);
+      }
+      // Et la page doit être ENCORE périmée : si le filet des 15 s l'a déjà
+      // rafraîchie, le geste refait est légitime et ne prouverait rien.
+      const perimeAvant2 = await perdant.page.evaluate(lireGrundlohn, perdant.autre);
+      const encorePerime = perimeAvant2 === String(perdant.autreAvant);
+      cible2 = String(Number(String(perdant.avant).replace(",", ".")) + 2);
+      o.mesure("transversal_manche2", { jouee: true, onglet: perdant.nom, ecran_net: net,
+        champ_de_l_autre_avant: perimeAvant2, encore_perime: encorePerime, cible2 });
+      if (encorePerime) {
+        await videToasts(perdant.page);   // ce qui suit répond au SECOND geste, et à lui seul
+        await ecrireGrundlohn(perdant.page, perdant.ma, cible2);
+        const toasts2 = await capteToasts(perdant.page, o, 3000);
+        o.mesure("transversal_toasts_manche2", toasts2);
+        o.ok(toasts2.some((t) => KOLLISION_MUSTER.test(t.texte)),
+          `n°428 — le geste REFAIT depuis la page encore périmée est REFUSÉ et DIT (onglet ${perdant.nom}, toasts vus: ${toasts2.length})`);
+      } else { cible2 = null; }
+    }
 
     // RECHARGEMENT FRANC (doctrine TEST53/A2) : seule la vérité SERVEUR
     // compte, jamais le miroir local d'un onglet qui vient d'écrire.
@@ -185,6 +267,18 @@ export const probe = {
         `PAGE B n'annonce PAS une collision quand SON écriture a en réalité tenu (aTenu=${aTenuB}, collisionB=${collisionB})`);
       o.ok(aTenuB || collisionB,
         `si l'écriture de B a été refusée (valeur restée à ${avantB}), la collision est ANNONCÉE à l'écran, jamais silencieuse — collisionB=${collisionB}`);
+
+      // n°428 — CE QUE LA MANCHE 2 NE DOIT PAS AVOIR FAIT : ni passer, ni
+      // emporter le réglage de l'autre. C'est la clause elle-même (« aucune
+      // ré-écriture croisée des réglages de paie »), une manche plus loin.
+      if (cible2 != null) {
+        const sien = perdant.ma === MA_A ? apresA : apresB;
+        const autre = perdant.autre === MA_A ? apresA : apresB;
+        o.ok(sien !== cible2,
+          `n°428 — le geste refait depuis l'écran périmé n'est PAS passé (${perdant.ma} lu: ${sien}, refusé: ${cible2})`);
+        o.ok(autre === String(perdant.autreCible),
+          `n°428 — le réglage que l'AUTRE session avait enregistré tient (${perdant.autre} lu: ${autre}, enregistré: ${perdant.autreCible})`);
+      }
 
       // ---------- SOL RENDU (Wortlaut 174+175) ----------
       if (apresA !== String(avantA)) {

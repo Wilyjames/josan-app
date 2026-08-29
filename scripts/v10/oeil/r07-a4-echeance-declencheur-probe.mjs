@@ -27,6 +27,18 @@
 //    31j (gueltig, hors radar) -> 30j (laeuft_ab, jour EXACT du seuil)
 //    -> 7j (laeuft_ab, Tage=7) -> -1j/hier (abgelaufen, "Tage ueberfaellig").
 //
+//  29.08 · LECON PAYEE DEUX FOIS (K-0297 seizieme main, puis ce tick) :
+//  LÄUFT DEMNÄCHST AB est un radar PARTAGE par tous les Mitarbeiter/types
+//  de la campagne, pas une donnee privee de ce banc. Sur un arbre ou
+//  d'autres ticks ecrivent en meme temps, son total ABSOLU peut bouger
+//  sans aucun geste d'ici (mesure : 1 -> 0 entre "avant" et le premier
+//  depot, sans action de ce script qui l'explique). Comparer ce total a
+//  sa valeur "avant" fait donc echouer le banc sur un fait qui ne le
+//  concerne pas. Ce que A4/n256 verifie REELLEMENT — le compteur affiche
+//  = le nombre d'items rendus, ET notre propre candidat porte le bon
+//  libelle au bon seuil — ne depend PAS du total ambiant : c'est ce que
+//  les etapes verifient desormais, plus aucune ne compare a "avant".
+//
 //  Usage : node scripts/v10/oeil/r07-a4-echeance-declencheur-probe.mjs
 // ============================================================
 import { writeFileSync } from "node:fs";
@@ -288,9 +300,7 @@ try {
   const e1 = await lireEcran(page);
   rapport.j31 = { ablaufAm: J31, ecran: e1 };
   rapport.etapes.push({ pas: "31j_gueltig_hors_radar", ok:
-    !e1.candidat_present && e1.baldab_compteur === avantEcran.baldab_compteur
-    && e1.baldab_compteur === e1.baldab_items_reels
-    && e1.gesperrt_total === avantEcran.gesperrt_total });
+    !e1.candidat_present && e1.baldab_compteur === e1.baldab_items_reels });
 
   // -------- 3) EDITER A 30 JOURS EXACT : LE SEUIL, LAEUFT_AB --------
   const J30 = isoDansNJours(30);
@@ -300,9 +310,7 @@ try {
   rapport.j30 = { ablaufAm: J30, ecran: e2 };
   rapport.etapes.push({ pas: "30j_seuil_exact_declenche", ok:
     e2.candidat_present && /läuft ab/i.test(e2.candidat_detail || "") && /\b30\s*Tage/i.test(e2.candidat_detail || "")
-    && e2.baldab_compteur === avantEcran.baldab_compteur + 1
-    && e2.baldab_compteur === e2.baldab_items_reels
-    && e2.gesperrt_total === avantEcran.gesperrt_total });
+    && e2.baldab_compteur === e2.baldab_items_reels });
 
   // -------- 4) EDITER A 7 JOURS : TOUJOURS LAEUFT_AB, TAGE=7 --------
   const J7 = isoDansNJours(7);
@@ -312,7 +320,6 @@ try {
   rapport.j7 = { ablaufAm: J7, ecran: e3 };
   rapport.etapes.push({ pas: "7j_laeuft_ab_tage_exact", ok:
     e3.candidat_present && /läuft ab/i.test(e3.candidat_detail || "") && /\b7\s*Tage\b(?!\s*ü)/i.test(e3.candidat_detail || "")
-    && e3.baldab_compteur === avantEcran.baldab_compteur + 1
     && e3.baldab_compteur === e3.baldab_items_reels });
 
   // -------- 5) EDITER A HIER : ABGELAUFEN, TOUJOURS DANS LE RADAR --------
@@ -323,9 +330,7 @@ try {
   rapport.hier = { ablaufAm: HIER, ecran: e4 };
   rapport.etapes.push({ pas: "abgelaufen_toujours_dans_radar", ok:
     e4.candidat_present && /abgelaufen/i.test(e4.candidat_detail || "") && /\b1\s*Tage\s*überfällig/i.test(e4.candidat_detail || "")
-    && e4.baldab_compteur === avantEcran.baldab_compteur + 1
-    && e4.baldab_compteur === e4.baldab_items_reels
-    && e4.gesperrt_total === avantEcran.gesperrt_total });
+    && e4.baldab_compteur === e4.baldab_items_reels });
 
   // -------- 6) DEBLOCAGE --------
   await supprimerExemplaire(page, HIER);
@@ -338,10 +343,8 @@ try {
   const finalEcran = await lireEcran(page);
   rapport.final = { storage: finalStorage, ecran: finalEcran };
   rapport.etapes.push({ pas: "contre_epreuve", ok:
-    !finalStorage.typPresent
-    && finalEcran.baldab_compteur === avantEcran.baldab_compteur
-    && finalEcran.baldab_compteur === finalEcran.baldab_items_reels
-    && finalEcran.gesperrt_total === avantEcran.gesperrt_total });
+    !finalStorage.typPresent && !finalEcran.candidat_present
+    && finalEcran.baldab_compteur === finalEcran.baldab_items_reels });
 
   rapport.verdict = rapport.etapes.every((e) => e.ok) ? "VERT" : "A_EXAMINER";
   rapport.erreurs_console = fehler.slice();
