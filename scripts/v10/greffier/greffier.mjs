@@ -73,7 +73,15 @@ import { fileURLToPath } from "node:url";
         }));
         process.exit(0);
       }
-      console.log(JSON.stringify({ typ: "nichts" }));
+      // LA FIN DE LA CAMPAGNE EXISTE MAINTENANT (29.08). Ce point n'est
+      // atteint que si PLUS AUCUN Revier ne reste ET que l'epreuve finale
+      // des migrations est SEC. Il rendait un « nichts » nu — que la serie
+      // journalisait « rien a juger, sommeil 5 min », exactement comme une
+      // file momentanement vide. La campagne pouvait donc s'achever sans
+      // que personne, jamais, ne l'apprenne — alors que c'est l'instant
+      // que Wilfrid attend pour decider du reset final.
+      console.log(JSON.stringify({ typ: "nichts", beendet: true,
+        grund: "plus aucun Revier a mesurer, et l'epreuve finale des migrations est SEC" }));
       process.exit(0);
     }
     if (wahl.typ === "revier") {

@@ -60,7 +60,14 @@ function sautMitGrund(nom, motif) {
 //  elle ne se cache pas, sinon elle deviendrait le moyen de faire
 //  passer un rouge intermittent pour un vert.
 // ============================================================
-const KOLLISION = /ENOENT|no such file or directory|EBUSY|EPERM.*open|file changed as we read|cannot find module.*tmp/i;
+// 29.08 — « UNKNOWN: unknown error, open » est le VERROU DE FICHIER de
+// Windows : un test ecrit docs/AUTOPILOT/V10/INSTRUIT/R01.md a l'instant ou
+// un mesureur du pool ecrit le meme fichier. Mesure du jour : rouge en
+// suite complete, VERT quand le test est rejoue seul. Le signe manquait a
+// cette liste, donc la Porte n'aurait pas rejoue : elle aurait bloque un
+// deploiement sain. Le motif reste etroit a dessein — un verrou nomme, pas
+// un « UNKNOWN » general, qui ferait rejouer de vrais rouges.
+const KOLLISION = /ENOENT|no such file or directory|EBUSY|EPERM.*open|UNKNOWN.*open|file changed as we read|cannot find module.*tmp/i;
 
 function etape(nom, commande, args, options = {}) {
   const debut = Date.now();

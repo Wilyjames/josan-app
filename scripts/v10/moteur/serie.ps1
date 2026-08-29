@@ -362,6 +362,22 @@ while ($true) {
   $arbeit = $null
   try { $arbeit = $wahl | ConvertFrom-Json } catch { }
   if (-not $arbeit -or $arbeit.typ -eq "nichts") {
+    # LA FIN SE DIT (29.08). Le Greffier distingue desormais deux « rien »
+    # tres differents : la file momentanement vide, et la CAMPAGNE FINIE.
+    # Le second se signale au Bureau, une seule fois -- le drapeau n'est
+    # pas repose a chaque tour, sinon il devient du bruit et on cesse de
+    # le lire. Le moteur ne s'arrete PAS : le reset final est la decision
+    # de Wilfrid, pas la sienne.
+    if ($arbeit -and $arbeit.beendet) {
+      if (-not $script:FinAnnoncee) {
+        Set-Content $Drapeau "CAMPAGNE TERMINEE.`r`n`r`nMotif : $($arbeit.grund)`r`n`r`nPlus aucun Revier ne reste a mesurer et l'epreuve finale des migrations est passee au second tour (SEC).`r`n`r`nLe moteur NE S'ARRETE PAS et ne remet rien a zero : le reset final est ta decision. Il continue a veiller -- si un fait nouveau entre au registre, il le reprendra.`r`n`r`nJournal : $Journal" -Encoding utf8
+        Log "CAMPAGNE TERMINEE - $($arbeit.grund). Drapeau pose sur le Bureau. Le moteur veille, il ne reset rien."
+        $script:FinAnnoncee = $true
+      }
+      if (DormirEtNourrir 300000 "campagne terminee, veille") { continue }
+      continue
+    }
+    $script:FinAnnoncee = $false
     Log "Rien a juger - la ronde continue seule. Sommeil 5 min."
     if (DormirEtNourrir 300000 "rien a juger") { continue }
     continue
