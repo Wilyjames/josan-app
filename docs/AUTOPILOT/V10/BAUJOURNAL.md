@@ -5131,3 +5131,35 @@ Q25 (la ligne doit naitre sans fonction) le renverserait entierement,
 et on n'ecrit pas noir sur blanc une intention qu'une reponse attendue
 peut dementir -- pas plus qu'on ne fait passer la Porte et un deploiement
 a cinq mesureurs pour une phrase qui va peut-etre changer demain.
+
+DEUX LECONS DE TICK PAYEES EN CHEMIN, ET ELLES SE TIENNENT.
+
+La premiere : DANS UN ARBRE PARTAGE, UNE PREUVE NON COMMITTEE N'EXISTE
+PAS. Les deux rapports JSON et les captures de ce tick, ecrits a 06h40,
+avaient disparu quand est venu le moment de les mettre au depot -- comme
+avaient disparu, sous mes yeux entre deux `git status`, les captures
+`r12-a13-*.jpeg` d'un tick voisin. Cinq mesureurs vivent dans le meme
+worktree et le premier geste du contrat est d'ADOPTER un arbre sale « ou
+d'annuler » : ce qui n'est attribuable a personne se fait effacer, et
+c'est le comportement voulu. La regle qui en sort est simple et vaut
+pour tout tick : produire une preuve et la COMMITTER dans la foulee,
+jamais a la fin du tick.
+
+La seconde est venue de la premiere, et elle vaut plus qu'elle. En
+rejouant le scan pour reconstituer la preuve perdue, le compte des
+postes ouverts n'etait plus 16 mais 17 -- quinze minutes d'ecart, meme
+plan, memes 51 lignes de personnel. La dix-septieme etait sur
+P-R08-BAUSTELLE : l'objet meme sur lequel K-0079 avait produit puis
+nettoye son residu la veille, et sur lequel un mesureur R08 travaillait
+a cette heure. La lecon que K-0079 avait ecrite noir sur blanc pour les
+ticks suivants (« + Mitarbeiter n'est pas une navigation neutre :
+supprime la ligne et re-verifie la carte ») n'a donc pas ete appliquee
+par le tick suivant qui a touche le meme objet.
+
+CE QUE CA CHANGE POUR LA CAMPAGNE : le compte des postes ouverts n'est
+pas un etat a nettoyer une fois, c'est un ROBINET que la campagne
+alimente elle-meme, tick apres tick. Un nettoyage sans la discipline de
+sonde sera defait dans l'heure. La ligne neuve n'a pas ete effacee ici :
+elle appartient a un tick VIVANT, et la retirer aurait ete commettre
+exactement la faute que ce jugement reproche. Elle est NOMMEE au
+registre pour que le tick qui l'a posee la reconnaisse.
