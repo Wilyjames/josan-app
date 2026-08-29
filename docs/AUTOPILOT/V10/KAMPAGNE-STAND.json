@@ -55,9 +55,9 @@
   },
   "porte_stand": "VERTE le 28.08 apres le tick de jugement du n369 : huit marches, P7 SCHIRM PRODUCTION vert en 536 s avec 28 sondes jouees et AUCUNE sautee (archives PORTE-N387-VERTE.json et SCHIRM-N387-P7-VERT.json). Le lauf PRECEDENT du meme matin etait ROUGE au P7 sur deux sondes, sans qu une ligne d app ait change (bundle index-BY3LVR9k.js identique avant et apres) : c etait le n387.",
   "dernier_tick": {
-    "quand": "2026-08-29 matin (tick de MESURE, sonnet, R08)",
-    "dossier": "K-0354 -- A1 (les droits du lieu), volet Mitarbeiter, Wochenplan lecture seule structurelle (docs/AUTOPILOT/V10/INSTRUIT/R08.md)",
-    "verdict": "BERICHT (vert, pas un defaut) -- MaPlan (composant qui rend le Wochenplan cote Mitarbeiter) ne recoit aucun setter d'ecriture sur le plan ; l'absence est structurelle, pas seulement gardee par un drapeau runtime. Reserve : verifie au code seul, pas a l'ecran, faute de compte Mitarbeiter P-* reel."
+    "quand": "2026-08-29 matin (tick de MESURE, sonnet, R08) -- K-0397",
+    "dossier": "A15 (les charnieres du Wortlaut) -- entree 33, jamais confirmee au registre de R08 jusqu ici",
+    "verdict": "BERICHT (vert, pas un defaut) -- le mecanisme pendeln (App.jsx l.2378-2397 + src/modules/bestaetigung/absenz.js) confirme au code et aux tests (P2 vitest 9541/9541 vert, dont interaktion.urlaub-freigabe.test.js, absenz.test.js, szenario.02/27b-einsatzleiter) que le conge ne retire jamais le nom du plan : seule la confirmation bascule en pendeln, l Einsatzleiter seul est notifie, et RH (urlaubKonto) reste separe de la liberation (urlaubFreigaben). Reserve : verifie au code et aux tests, pas encore confirme a l ecran en production, faute de compte Mitarbeiter P-* authentifiable (meme blocage que l.230/TEST 68)."
   },
   "rollen_konten": {
     "quand": "2026-08-28",
