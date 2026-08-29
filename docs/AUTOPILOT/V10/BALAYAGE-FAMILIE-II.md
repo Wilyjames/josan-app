@@ -1,7 +1,7 @@
 # BALAYAGE FAMILLE (ii) : LES EXPORTS SANS LECTEUR DE PRODUCTION
 
 Généré le 2026-08-29 par scripts/v10/balayage/familie-ii.mjs (V10, l'organe des
-balayages). 1989 exports examinés dans 294
+balayages). 1991 exports examinés dans 294
 fichiers de production ; 393 candidats sans aucun lecteur de
 production hors de leur propre fichier.
 
@@ -202,7 +202,7 @@ suppression sans motif écrit.
 | distanzEintrag | src/modules/einsatzsteuerung/logic.js | 2 |
 | distanzLage | src/modules/einsatzsteuerung/logic.js | 1 |
 | distanzSchluesselTeile | src/modules/einsatzsteuerung/logic.js | 1 |
-| EBENE | src/modules/einsatzsteuerung/logic.js | 5 |
+| EBENE | src/modules/einsatzsteuerung/logic.js | 6 |
 | EBENE_TITEL | src/modules/einsatzsteuerung/logic.js | 1 |
 | eintragFuerWert | src/modules/einsatzsteuerung/logic.js | 0 |
 | ESKALATION_TAGE | src/modules/einsatzsteuerung/logic.js | 1 |

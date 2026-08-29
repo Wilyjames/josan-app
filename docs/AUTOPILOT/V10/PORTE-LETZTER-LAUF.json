@@ -1,26 +1,82 @@
 {
-  "joue_le": "2026-08-29T04:22:14.712Z",
-  "mode": "CONTROLE",
+  "joue_le": "2026-08-29T05:40:27.018Z",
+  "mode": "DEPLOY",
   "etapes": [
     {
-      "nom": "P1 eslint (7 fichier(s) touche(s))",
+      "nom": "P1 eslint (code livré, INTEGRAL)",
       "ok": true,
       "exit": 0,
-      "duree_s": 55,
-      "queue": ""
+      "duree_s": 89,
+      "queue": "[BABEL] Note: The code generator has deoptimised the styling of C:\\Users\\wilfr\\josan-app\\src\\legacy\\App.jsx as it exceeds the max of 500KB."
     },
     {
       "nom": "P2 vitest (suite complète)",
-      "ok": false,
-      "exit": 1,
-      "duree_s": 297,
-      "queue": "\u001b[36m \u001b[2m❯\u001b[22m src/__tests__/v10.moteur.test.js:\u001b[2m448:3\u001b[22m\u001b[39m\n    \u001b[90m446|\u001b[39m   // d'abord qu'aucune memoire ne la porte deja. Si un jour une entree…\n    \u001b[90m447|\u001b[39m   // citait, le banc prend la candidate suivante au lieu de rougir a t…\n    \u001b[90m448|\u001b[39m   it(\"⑱bis un fait plausible mais jamais constate ne ramene RIEN (le s…\n    \u001b[90m   |\u001b[39m   \u001b[31m^\u001b[39m\n    \u001b[90m449|\u001b[39m     const { vorbefund } = await import(\"../../scripts/v10/greffier/ins…\n    \u001b[90m450|\u001b[39m     \u001b[35mconst\u001b[39m \u001b[33mCANDIDATES\u001b[39m \u001b[33m=\u001b[39m [\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯\u001b[22m\u001b[39m"
+      "ok": true,
+      "exit": 0,
+      "duree_s": 103,
+      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  634 passed (634)\n      Tests  9516 passed (9516)\n   Start at  07:41:58\n   Duration  100.01s (transform 23.92s, setup 0ms, import 185.31s, tests 52.92s, environment 103ms)"
+    },
+    {
+      "nom": "P3 build",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 7,
+      "queue": "\u001b[33m\u001b[33m[PLUGIN_TIMINGS] \u001b[0mYour build spent significant time in plugins. Here is a breakdown:\n  - rolldown:vite-resolve (20%)\n  - vite:css-post (18%)\n  - vite:asset (16%)\n  - vite:build-import-analysis (15%)\n  - vite:terser (14%)\nSee https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.\n\u001b[39m"
+    },
+    {
+      "nom": "P4 l'Œil (matrice vs référentiel)",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 15,
+      "queue": "  vert  anmeldung.handy.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.handy.dunkel  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.tablette.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.tablette.dunkel  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.dunkel  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\nOEIL: VERT. Rapport: docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json"
+    },
+    {
+      "nom": "P5 SCHIRM (ticket local)",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 78,
+      "queue": "    \"menu_porte_lohn\": false,\n    \"texte_mentionne_lohn\": false\n   },\n   \"motif\": \"aucune vue de paie dans le menu (lohnauto/loehne/lohnmonat/lohn tous absents)\"\n  }\n }\n}\nVERT · lohn/master/chefin ecrivent+cloturent structurellement, einsatzleiter est en lecture pure, verwaltung n'a aucune vue de paie."
+    },
+    {
+      "nom": "P6a deploy-guard",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 0,
+      "queue": "✓ Build vérifié : il parle à uvtruhrykxkvjutbzkup.supabase.co — cohérent avec « produktion » (josan-app)."
+    },
+    {
+      "nom": "P6b wrangler deploy",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 46,
+      "queue": "Uploaded 53 of 53 assets\n✨ Success! Uploaded 53 files (40 already uploaded) (4.76 sec)\nTotal Upload: 0.35 KiB / gzip: 0.26 KiB\nUploaded josan-app (14.56 sec)\nDeployed josan-app triggers (6.58 sec)\n  josan-cockpit.de (custom domain)\n  www.josan-cockpit.de (custom domain)\nCurrent Version ID: ab71b44f-a13e-4e34-b080-6d054a5cf8ab"
+    },
+    {
+      "nom": "P7 SCHIRM (production, ecrans authentifies compris — voir le detail)",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 139,
+      "queue": "    \"menu_porte_lohn\": false,\n    \"texte_mentionne_lohn\": false\n   },\n   \"motif\": \"aucune vue de paie dans le menu (lohnauto/loehne/lohnmonat/lohn tous absents)\"\n  }\n }\n}\nVERT · lohn/master/chefin ecrivent+cloturent structurellement, einsatzleiter est en lecture pure, verwaltung n'a aucune vue de paie."
     }
   ],
-  "verdict": "ROUGE",
+  "verdict": "VERTE",
   "perimeter": {
-    "anker": "96529d84b88e918373b200f9bde6817a458030dc",
-    "dateien": 68
+    "integral": true,
+    "grund": "aucune ancre verte connue — on relit tout"
   },
-  "commit_gruen": "96529d84b88e918373b200f9bde6817a458030dc"
+  "schirm_befund": [
+    {
+      "marche": "P5",
+      "mode": "PRODUKTION",
+      "gespielt": 1,
+      "uebersprungen": []
+    },
+    {
+      "marche": "P7",
+      "mode": "PRODUKTION",
+      "gespielt": 1,
+      "uebersprungen": []
+    }
+  ],
+  "commit_gruen": "b6321568c606e97c022f0b517c5d1f08408a013e"
 }
