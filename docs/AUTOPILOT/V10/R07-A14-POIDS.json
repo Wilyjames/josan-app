@@ -1,10 +1,10 @@
 {
- "am": "2026-08-29T00:45:44.466Z",
+ "am": "2026-08-29T10:51:53.554Z",
  "console": [],
- "premier_rendu_ms": 3869,
+ "premier_rendu_ms": 4918,
  "stabil_1": {
-  "ms": 3855,
-  "laenge": 21443,
+  "ms": 4884,
+  "laenge": 21657,
   "ruhig": true
  },
  "lecture": {
@@ -13,20 +13,19 @@
   "items_ecran": 70,
   "items_avec_motifs_vides": 0,
   "motifs_par_personne": [
-   1,
    4,
    5
   ],
-  "lignesTable": 75,
+  "lignesTable": 76,
   "colonnesTypen": 6,
   "chipsGesperrtDansTable": 70
  },
  "interaction": {
   "clic_deuxieme_ligne_ok": true,
-  "reponse_ms": 2845,
+  "reponse_ms": 2904,
   "stabil_apres_clic": {
-   "ms": 2832,
-   "laenge": 21431,
+   "ms": 2840,
+   "laenge": 21645,
    "ruhig": true
   },
   "kasten_ouvert": true,
