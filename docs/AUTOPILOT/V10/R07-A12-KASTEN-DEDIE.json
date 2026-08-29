@@ -1,0 +1,84 @@
+{
+ "am": "2026-08-29T11:28:15.806Z",
+ "etapes": [
+  {
+   "pas": "etat_avant",
+   "ok": true
+  },
+  {
+   "pas": "edition_ablaufAm_entre_deux",
+   "ok": true
+  },
+  {
+   "pas": "zuweisung_kasten_aujourdhui_acceptee",
+   "ok": true
+  },
+  {
+   "pas": "zuweisung_kasten_futur_refusee",
+   "ok": true
+  },
+  {
+   "pas": "restauration_ablaufAm",
+   "ok": true
+  }
+ ],
+ "session_ok": true,
+ "date_kasten_aujourdhui": "2026-08-29",
+ "week_picker_avant": {
+  "options_total": 17,
+  "index_actuel": 3,
+  "option_actuelle_texte": "KW 35 · 24.08-30.08.26",
+  "bouton_suivant_present": true,
+  "bouton_suivant_disabled": false,
+  "bouton_precedent_disabled": false
+ },
+ "week_picker_semaine_future": {
+  "options_total": 17,
+  "index_actuel": 4,
+  "option_actuelle_texte": "KW 36 · 31.08-06.09.26",
+  "bouton_suivant_present": true,
+  "bouton_suivant_disabled": false,
+  "bouton_precedent_disabled": false
+ },
+ "kasten_dedie": {
+  "cree": false,
+  "deja_present": true
+ },
+ "date_kasten_futur": "2026-08-31",
+ "avant_storage": {
+  "maId": "855x5ng",
+  "dokId": "f3437186-2d4c-4707-b39c-b7deb911a417",
+  "ablaufAm": "2031-12-31",
+  "pruefStatus": "geprueft"
+ },
+ "ablauf_entre_deux": "2026-08-30",
+ "apres_edition_storage": {
+  "maId": "855x5ng",
+  "dokId": "f3437186-2d4c-4707-b39c-b7deb911a417",
+  "ablaufAm": "2026-08-30",
+  "pruefStatus": "geprueft"
+ },
+ "tentative_kasten_aujourdhui": {
+  "ligne_ajoutee": true,
+  "valeur_apres_saisie": "P-R01-TZ80-OHNE-Z",
+  "accepte": true,
+  "toast_refus_vu": false,
+  "toast_extrait": null
+ },
+ "date_future_reconfirmee": "2026-08-31",
+ "tentative_kasten_futur": {
+  "ligne_ajoutee": true,
+  "valeur_apres_saisie": null,
+  "accepte": false,
+  "toast_refus_vu": true,
+  "toast_extrait": "⛔ P-R01-TZ80-OHNE-Z kann nicht eingeplant werden — Arbeitserlaubnis (abgelaufen)"
+ },
+ "final_storage": {
+  "maId": "855x5ng",
+  "dokId": "f3437186-2d4c-4707-b39c-b7deb911a417",
+  "ablaufAm": "2031-12-31",
+  "pruefStatus": "geprueft"
+ },
+ "verdict": "VERT",
+ "erreurs_console": []
+}
