@@ -5227,3 +5227,73 @@ juste AVANT d'ecrire le konstat final -- pas seulement au debut du tick,
 ou l'ecart entre la lecture et l'ecriture est celui qui casse. A defaut,
 la correction apres-coup (comme ici) reste possible et honnete, au prix
 d'une ligne de plus.
+
+
+## 29.08.2026 : UNE ATTENTE FIXE APRES UNE ECRITURE NE MESURE PAS L'APP, ELLE MESURE LA CHANCE
+
+La sonde TEST 70 (R12, TÜV et Wartung) posait trois etats successifs de
+`tuevBis` sur un vehicule et relisait, apres chaque Speichern, la couleur
+rendue sur deux surfaces : la carte de la Fahrzeugliste et l'onglet
+TÜV & Wartung. Six lectures. Cinq justes. La sixieme, la premiere de la
+serie, est revenue `null`, et la sonde a rendu un verdict ROUGE sur une
+application parfaitement saine. Il a fallu un tick entier pour defaire ce
+verdict, puis un second pour le juger et le clore.
+
+Ce qui l'a produit : `await new Promise(s => setTimeout(s, 500))` apres
+le clic « Speichern », puis lecture. Cinq cent millisecondes ont suffi
+cinq fois sur six. La fois ou elles n'ont pas suffi etait le PREMIER
+Speichern de la session, celui qui paie le reveil du chemin d'ecriture.
+La sonde de recontrole a reproduit exactement cette condition et a lu la
+bonne valeur des le premier essai de poll, en 58 millisecondes : le
+retard n'etait meme pas systematique, juste une course qui s'est jouee
+une fois du mauvais cote.
+
+LE SIGNE QUI AURAIT DU ALERTER TOUT DE SUITE, et qui etait deja dans le
+rapport de la sonde d'origine : au moment meme du `null`, la surface
+soeur lisait correctement la MEME donnee, sur la MEME date, et la rendait
+en rouge avec le bon libelle. Deux lectures du meme fait divergeaient. Or
+un fait n'a qu'un etat : quand deux lectures divergent, c'est la LECTURE
+qu'on soupconne, jamais l'application d'abord. Le rapport contenait sa
+propre refutation et personne ne l'a lue comme telle.
+
+LA REGLE QUI EN SORT : apres une ecriture, on POLLE jusqu'a la valeur
+attendue avec un plafond, on ne dort jamais un nombre rond. Le pilote
+officiel (`scripts/v10/fahrer.mjs`) fait deja precisement cela avec
+`stabil()`, qui attend que l'ecran se TAISE au lieu de compter les
+millisecondes ; ces deux sondes ne s'en servaient pas et se sont ecrit
+leur propre attente. Ecrire son pilote a cote du pilote, c'est se priver
+des lecons deja payees. Et le corollaire de tri, sous la regle du 29.08 :
+un `null` isole, contredit par une surface soeur verte, se RAPPORTE le
+temps d'etre recontrole -- il ne se declare pas defaut avant.
+
+
+## 29.08.2026 (R01, tick sonnet, MESURE) : QUINZIEME REDISPATCH -- LA MEME NUIT, LES MEMES TROIS RESTES, AUCUNE MAIN NEUVE
+
+Dossier instruit recu, texte inchange depuis les quatorze redispatchs
+precedents. Arbre partage verifie avant tout geste : rien a adopter
+pour R01 -- les fichiers dirty rencontres restent soit les fichiers de
+Wilfrid (hors contrat), soit des ecritures de workers R07/R08/R11
+VIVANTS a la seconde meme (K-0263 appose a 05:58:55Z, une minute avant
+cette verification).
+
+LES TROIS RESTES RE-VERIFIES A LA SOURCE, ZERO CHANGEMENT : n404
+(K-0169/K-0227) toujours OUVERT au registre, aucune entree `art:clot`
+ne le cite ; Q24 (docs/AUTOPILOT/V10/FRAGEN/Q24.md) toujours ETAT
+OUVERTE, aucune reponse de Wilfrid deposee ; R5 n'apparait toujours pas
+comme cle active dans `revier_stand` -- la cloture retroactive reste
+hors de portee de ce Revier. Toute la batterie (A1-A15) et les neuf
+TESTs du scenario restent clos et verts, verifie par lecture directe
+plutot que suppose depuis les redispatchs precedents.
+
+CE QUI CHANGE DANS CE TICK, ET C'EST LE SEUL GESTE NEUF : la longueur
+de l'entree. Le onzieme redispatch avait deja nomme le cout d'une
+reformulation integrale a chaque passage ; ce tick applique la lecon
+plutot que de la repeter -- verification fraiche et complete faite
+(pas supposee depuis KAMPAGNE-STAND.json), mais l'ecriture reste courte
+et renvoie aux quatorze entrees precedentes pour le detail. Rien n'est
+perdu a raccourcir : le fait qui manque encore (un juge pour n404, une
+reponse de Wilfrid pour Q24, un tick R5 pour la cloture) ne devient pas
+plus vrai a force d'etre reecrit en entier.
+
+R01 reste BLOCKED, memes trois restes structurels, sans quinzieme
+reformulation integrale d'un fait deja mur (Wortlaut 178/186).
