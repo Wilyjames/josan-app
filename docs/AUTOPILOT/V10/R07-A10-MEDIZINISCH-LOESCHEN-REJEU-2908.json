@@ -1,5 +1,5 @@
 {
- "am": "2026-08-29T08:37:51.429Z",
+ "am": "2026-08-29T08:48:18.819Z",
  "etapes": [
   {
    "pas": "navigation",
@@ -8,7 +8,8 @@
   {
    "pas": "depot_2e_exemplaire",
    "ok": true,
-   "type": "Deutsch"
+   "type": "Bahnarzt-Untersuchung",
+   "id": "a5ca7358-9db9-4ac3-ba09-7a3ba3bd365b"
   },
   {
    "pas": "oeffnen_protokolliert",
@@ -23,22 +24,35 @@
  "avant": {
   "maId": "35th0hq",
   "medDocsAnzahl": 2,
-  "medizinischZugriffeAnzahl": 5,
+  "medizinischZugriffeAnzahl": 6,
   "eventlogAnzahl": 500,
-  "eventlogArchivAnzahl": 1047,
-  "fensterGesaettigt": true
+  "eventlogArchivAnzahl": 1052,
+  "fensterGesaettigt": true,
+  "medDocIds": [
+   "197c7827-a300-4e55-8093-bd43f7591c25",
+   "fb4e45d4-6000-4d31-85c4-3f7be3a14b1e"
+  ]
  },
- "type_choisi": "Deutsch",
  "toast_speichern": {
   "vu": true,
-  "nach_ms": 1410
+  "nach_ms": 1102
  },
- "item_cible_identifie": "3 candidats",
+ "depot": {
+  "id": "a5ca7358-9db9-4ac3-ba09-7a3ba3bd365b",
+  "typ": "Bahnarzt-Untersuchung",
+  "ablaufAm": "2099-01-01"
+ },
+ "type_choisi": "Bahnarzt-Untersuchung",
+ "marqueur_a_lecran": "01.01.99",
+ "item_cible_identifie": {
+  "anzahl": 1,
+  "text": "🔒 Bahnarzt-Untersuchung\n👤 P-R01-WERKSTUDENT\n⏳ 01.01.99\n🔓 Öffnen (protokolliert)\n🗑"
+ },
  "toast_protokolliert_vu": true,
- "zugriffsprotokoll_premiere_ligne": "29.8.2026, 10:38:19\tP-R01-WERKSTUDENT\tAdministrator",
+ "zugriffsprotokoll_premiere_ligne": "29.8.2026, 10:48:42\tP-R01-WERKSTUDENT\tAdministrator",
  "boite_confirmation": {
   "titre": "Medizinisches Dokument löschen?",
-  "texte": "Psychologische Untersuchung · P-R01-WERKSTUDENT",
+  "texte": "Bahnarzt-Untersuchung · P-R01-WERKSTUDENT",
   "exige_un_mot": true,
   "bouton_ok_desactive_avant_saisie": true
  },
@@ -48,64 +62,72 @@
  },
  "toast_geloescht": {
   "vu": true,
-  "nach_ms": 1329
+  "nach_ms": 770
  },
  "toast_geloescht_vu": true,
  "apres": {
+  "medDocIds": [
+   "197c7827-a300-4e55-8093-bd43f7591c25",
+   "fb4e45d4-6000-4d31-85c4-3f7be3a14b1e"
+  ],
   "medDocsAnzahl": 2,
-  "medizinischZugriffeAnzahl": 6,
+  "medizinischZugriffeAnzahl": 7,
   "eventlogAnzahl": 500,
-  "eventlogArchivAnzahl": 1049,
+  "eventlogArchivAnzahl": 1054,
   "dernieres_lignes_eventlog": [
    {
-    "aktion": "export csv",
+    "aktion": "dokument_geloescht",
+    "akteur": "wilfried_r@yahoo.fr",
+    "rolle": "master",
+    "ref": "92929589-7baf-4f1d-ba17-2054d2386774"
+   },
+   {
+    "aktion": "dokument_erfasst",
+    "akteur": "wilfried_r@yahoo.fr",
+    "rolle": "master",
+    "ref": "197c7827-a300-4e55-8093-bd43f7591c25"
+   },
+   {
+    "aktion": "dokument_geprueft",
     "akteur": "wilfried_r@yahoo.fr",
     "rolle": "master",
     "ref": {
-     "modul": "Lohn-Monat",
-     "monat": "2026-08",
-     "datei": "Josan_Lohn_2026-08.csv",
-     "mitarbeiter": 8
-    }
-   },
-   {
-    "aktion": "steuerklasse geaendert",
-    "akteur": "wilfried_r@yahoo.fr",
-    "rolle": "lohn",
-    "ref": {
-     "mitarbeiter": "P-R01-VOLLZEIT"
-    }
-   },
-   {
-    "aktion": "steuerklasse geaendert",
-    "akteur": "wilfried_r@yahoo.fr",
-    "rolle": "lohn",
-    "ref": {
-     "mitarbeiter": "P-R01-VOLLZEIT"
+     "dokumentId": "197c7827-a300-4e55-8093-bd43f7591c25",
+     "typId": "342cfcfd-fd6a-45c4-90bc-9fd55b3daae1",
+     "mitarbeiterId": "35th0hq"
     }
    },
    {
     "aktion": "dokument_erfasst",
     "akteur": "wilfried_r@yahoo.fr",
     "rolle": "master",
-    "ref": "92929589-7baf-4f1d-ba17-2054d2386774"
+    "ref": "a5ca7358-9db9-4ac3-ba09-7a3ba3bd365b"
    },
    {
     "aktion": "dokument_geloescht",
     "akteur": "wilfried_r@yahoo.fr",
     "rolle": "master",
-    "ref": "1343d06a-fec8-46b2-af10-597801068a94"
+    "ref": "a5ca7358-9db9-4ac3-ba09-7a3ba3bd365b"
    }
   ],
   "queue_aktionen": [
-   "export csv",
-   "steuerklasse geaendert",
-   "steuerklasse geaendert",
+   "dokument_geloescht",
+   "dokument_erfasst",
+   "dokument_geprueft",
    "dokument_erfasst",
    "dokument_geloescht"
   ]
  },
  "contre_epreuve": {
+  "sol_rendu_a_lidentique": true,
+  "survivants_avant": [
+   "197c7827-a300-4e55-8093-bd43f7591c25",
+   "fb4e45d4-6000-4d31-85c4-3f7be3a14b1e"
+  ],
+  "survivants_apres": [
+   "197c7827-a300-4e55-8093-bd43f7591c25",
+   "fb4e45d4-6000-4d31-85c4-3f7be3a14b1e"
+  ],
   "medDocsAnzahl_identique": true,
   "zugriffe_a_augmente_de_1": true,
   "depot_au_journal": true,

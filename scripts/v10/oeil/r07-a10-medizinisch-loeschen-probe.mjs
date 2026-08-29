@@ -7,15 +7,17 @@
 //  entierement, avec le pilote officiel (fahrer.mjs) :
 //    1) depose un document medical SUPPLEMENTAIRE (2e exemplaire du meme
 //       type) sur P-R01-WERKSTUDENT (fixture permanente R01, jamais
-//       touchee par ce dossier) — le document Pflicht d'origine reste
-//       intact, la planbarkeit du fixture n'est jamais en jeu ;
+//       touchee par ce dossier) — les documents Pflicht d'origine
+//       restent intacts, la planbarkeit du fixture n'est jamais en jeu.
+//       CETTE PROMESSE A ETE TENUE POUR FAUSSE (n427, plus bas) : elle
+//       n'est vraie que depuis que la cible se designe par identite ;
 //    2) clique "Oeffnen (protokolliert)" — verifie le protocole DSGVO ;
 //    3) clique "loeschen" — verifie la boite de confirmation AVEC mot a
 //       saisir (LOESCHEN), le contrat de lib/frage.js ;
 //    4) confirme, verifie la disparition ET la trace (state:eventlog,
 //       aktion=dokument_geloescht) ;
-//    5) contre-epreuve : l'etat revient identique a l'avant (meme nombre
-//       de documents medicaux pour ce Mitarbeiter).
+//    5) contre-epreuve : l'etat revient identique a l'avant — les MEMES
+//       documents, par leurs identifiants, jamais « le meme nombre ».
 //
 //  Usage : node scripts/v10/oeil/r07-a10-medizinisch-loeschen-probe.mjs
 //
@@ -108,6 +110,9 @@ try {
       // plus et le debordement part a l'archive. Les deux se lisent.
       eventlogArchivAnzahl: ar.length,
       fensterGesaettigt: lg.length >= 500,
+      // n427 : ce qui se compare a la fin, ce sont des IDENTITES, jamais
+      // un nombre — un depot et une suppression se compensent toujours.
+      medDocIds: meds.map((d) => d.id).sort(),
     };
   }, CIBLE_MA);
   rapport.avant = avant;
@@ -149,11 +154,9 @@ try {
   }, MARQUEUR_AUSGESTELLT, MARQUEUR_ABLAUF);
   if (!dateInputsOk) throw new Error("saisie des dates a echoue");
 
-  const typChoisi = await page.evaluate(() => {
-    const sel = [...document.querySelectorAll("select")][1];
-    return sel ? sel.options[sel.selectedIndex].textContent.trim() : null;
-  });
-  rapport.type_choisi = typChoisi;
+  // 29.08 — `[...selects][1]` n'etait PAS le select des types : il rendait
+  // « Deutsch » (la langue). Le type reellement depose se lit apres coup,
+  // au KV, sur le document qui vient de naitre.
 
   // Meme lecon que pour le toast de suppression : on GUETTE, on n'attend
   // pas le silence de l'ecran — sinon on lit apres l'effacement.
@@ -170,27 +173,71 @@ try {
   if (!rapport.toast_speichern.vu) rapport.toast_speichern_absent = true;
   await stabil(page, { minMs: 400 });
   await bild(`${BILD}-02-apres-depot.jpeg`, page);
-  rapport.etapes.push({ pas: "depot_2e_exemplaire", ok: true, type: typChoisi });
 
-  // -------- Localiser le nouvel item (celui qui NE porte PAS "2031") --------
-  const cible = await page.evaluate((nom) => {
-    const items = [...document.querySelectorAll(".kf-item")].filter((it) =>
-      (it.innerText || "").includes(nom) && !(it.innerText || "").includes("2031"));
-    return items.length === 1 ? items[0].innerText.slice(0, 200) : (items.length + " candidats");
-  }, CIBLE_MA);
+  // Le document qui vient de naitre, lu au KV : son id et son VRAI type.
+  const neuDok = await page.evaluate(async (maId, dejaVus) => {
+    const rep = await window.storage.get("state:verwaltung", true);
+    const v = rep && rep.value ? JSON.parse(rep.value) : {};
+    const typById = new Map((v.dokumentTypen || []).map((t) => [t.id, t]));
+    const neufs = (v.maDokumente || []).filter((d) => !d.deletedAt && d.mitarbeiterId === maId
+      && (typById.get(d.typId) || {}).kategorie === "medizinisch" && !dejaVus.includes(d.id));
+    return neufs.map((d) => ({ id: d.id, typ: (typById.get(d.typId) || {}).name, ablaufAm: d.ablaufAm }));
+  }, avant.maId, avant.medDocIds);
+  if (neuDok.length !== 1)
+    throw new Error(`le depot n'a pas produit UN document neuf mais ${neuDok.length} — rien ne sera supprime`);
+  rapport.depot = neuDok[0];
+  rapport.type_choisi = neuDok[0].typ;
+  rapport.etapes.push({ pas: "depot_2e_exemplaire", ok: true, type: neuDok[0].typ, id: neuDok[0].id });
+
+  // ------------------------------------------------------------
+  //  n427 (29.08) — LA SONDE DESIGNAIT SA VICTIME PAR UNE DATE QUE
+  //  L'ECRAN N'ECRIT PAS.
+  //
+  //  L'ancien filtre etait « porte le nom ET ne contient PAS 2031 » : or
+  //  la puce d'echeance rend `tag(d.ablaufAm)` en ANNEE A DEUX CHIFFRES
+  //  — « ⏳ 31.12.31 », jamais « 2031 ». Le filtre n'a donc JAMAIS rien
+  //  exclu : il rendait « 3 candidats », et `items[0]` prenait le PREMIER
+  //  document de la liste, c'est-a-dire un document REEL du fixture. Deux
+  //  documents Pflicht de P-R01-WERKSTUDENT ont ete detruits ainsi, en
+  //  production, sans que rien ne le dise — la contre-epreuve comparait
+  //  des NOMBRES, et un depot plus une suppression se compensent toujours.
+  //
+  //  Desormais : la cible se designe par ce que l'ecran ECRIT VRAIMENT
+  //  (meme format que l'app), et l'ambiguite ARRETE la sonde. Une sonde
+  //  qui supprime nomme sa victime ou ne supprime pas.
+  // ------------------------------------------------------------
+  const wieAmSchirm = (iso) => {
+    const d = new Date(iso);
+    const p = (n) => String(n).padStart(2, "0");
+    return `${p(d.getDate())}.${p(d.getMonth() + 1)}.${p(d.getFullYear() % 100)}`;
+  };
+  const MARKE = wieAmSchirm(MARQUEUR_ABLAUF);
+  rapport.marqueur_a_lecran = MARKE;
+
+  const cible = await page.evaluate((nom, marke, typ) => {
+    const items = [...document.querySelectorAll(".kf-item")].filter((it) => {
+      const t = it.innerText || "";
+      return t.includes(nom) && t.includes(marke) && t.includes(typ);
+    });
+    return { anzahl: items.length, text: items.length ? items[0].innerText.slice(0, 200) : null };
+  }, CIBLE_MA, MARKE, neuDok[0].typ);
   rapport.item_cible_identifie = cible;
+  if (cible.anzahl !== 1)
+    throw new Error(`la cible n'est pas UNIQUE a l'ecran (${cible.anzahl} candidats pour ${MARKE}) `
+      + "— la sonde s'arrete plutot que de supprimer au hasard");
 
   // -------- Oeffnen (protokolliert) --------
-  const okOeffnen = await page.evaluate((nom) => {
-    const items = [...document.querySelectorAll(".kf-item")].filter((it) =>
-      (it.innerText || "").includes(nom) && !(it.innerText || "").includes("2031"));
-    const item = items[0];
-    if (!item) return false;
-    const btn = [...item.querySelectorAll("button")].find((b) => (b.innerText || "").includes("Öffnen"));
+  const okOeffnen = await page.evaluate((nom, marke, typ) => {
+    const items = [...document.querySelectorAll(".kf-item")].filter((it) => {
+      const t = it.innerText || "";
+      return t.includes(nom) && t.includes(marke) && t.includes(typ);
+    });
+    if (items.length !== 1) return false;
+    const btn = [...items[0].querySelectorAll("button")].find((b) => (b.innerText || "").includes("Öffnen"));
     if (!btn) return false;
     btn.click();
     return true;
-  }, CIBLE_MA);
+  }, CIBLE_MA, MARKE, rapport.depot.typ);
   if (!okOeffnen) throw new Error("clic 'Oeffnen (protokolliert)' introuvable sur le nouvel item");
   await stabil(page, { minMs: 500 });
   const tApresOeffnen = await text(page);
@@ -207,16 +254,17 @@ try {
   rapport.etapes.push({ pas: "oeffnen_protokolliert", ok: true });
 
   // -------- Loeschen : la boite de confirmation avec mot a saisir --------
-  const okClicLoesch = await page.evaluate((nom) => {
-    const items = [...document.querySelectorAll(".kf-item")].filter((it) =>
-      (it.innerText || "").includes(nom) && !(it.innerText || "").includes("2031"));
-    const item = items[0];
-    if (!item) return false;
-    const btn = item.querySelector("button.del");
+  const okClicLoesch = await page.evaluate((nom, marke, typ) => {
+    const items = [...document.querySelectorAll(".kf-item")].filter((it) => {
+      const t = it.innerText || "";
+      return t.includes(nom) && t.includes(marke) && t.includes(typ);
+    });
+    if (items.length !== 1) return false;
+    const btn = items[0].querySelector("button.del");
     if (!btn) return false;
     btn.click();
     return true;
-  }, CIBLE_MA);
+  }, CIBLE_MA, MARKE, rapport.depot.typ);
   if (!okClicLoesch) throw new Error("clic sur le bouton loeschen (🗑) introuvable");
   await stabil(page, { minMs: 400 });
 
@@ -285,6 +333,7 @@ try {
     const ar = arch && arch.value ? JSON.parse(arch.value) : [];
     const dernieres = lg.slice(-5).map((e) => ({ aktion: e.aktion, akteur: e.akteur, rolle: e.rolle, ref: e.ref }));
     return {
+      medDocIds: meds.map((d) => d.id).sort(),
       medDocsAnzahl: meds.length,
       medizinischZugriffeAnzahl: (v.medizinischZugriffe || []).length,
       eventlogAnzahl: lg.length,
@@ -302,7 +351,16 @@ try {
   const nouvellesLignes = (apres.eventlogAnzahl - avant.eventlogAnzahl)
     + (apres.eventlogArchivAnzahl - avant.eventlogArchivAnzahl);
 
+  // n427 : LA contre-epreuve. Un nombre revenu a sa valeur ne prouve
+  // rien — c'est la LISTE des documents survivants qui doit etre la
+  // meme, un par un. C'est cette ligne, et elle seule, qui aurait vu la
+  // sonde detruire un document reel du fixture au lieu de son marqueur.
+  const memeSol = JSON.stringify(apres.medDocIds) === JSON.stringify(avant.medDocIds);
+
   rapport.contre_epreuve = {
+    sol_rendu_a_lidentique: memeSol,
+    survivants_avant: avant.medDocIds,
+    survivants_apres: apres.medDocIds,
     medDocsAnzahl_identique: apres.medDocsAnzahl === avant.medDocsAnzahl,
     zugriffe_a_augmente_de_1: apres.medizinischZugriffeAnzahl === avant.medizinischZugriffeAnzahl + 1,
     depot_au_journal: queue.includes("dokument_erfasst"),
@@ -311,7 +369,8 @@ try {
     rien_jete_en_douce: nouvellesLignes >= 2,
   };
 
-  rapport.verdict = rapport.contre_epreuve.medDocsAnzahl_identique
+  rapport.verdict = memeSol
+    && rapport.contre_epreuve.medDocsAnzahl_identique
     && rapport.contre_epreuve.zugriffe_a_augmente_de_1
     && rapport.contre_epreuve.depot_au_journal
     && rapport.contre_epreuve.suppression_au_journal
