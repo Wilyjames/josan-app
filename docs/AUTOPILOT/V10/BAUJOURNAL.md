@@ -5329,3 +5329,29 @@ ticks (R07/R11/R12) ont chacun lu "n418" comme dernier numero dans la
 meme fenetre de quelques secondes et pris tous les trois "n419".
 K-0265 resout la troisieme collision (K-0263 -> n421). Un re-grep juste
 avant l'ecriture finale du konstat reduit le risque sans l'annuler.
+
+## 29.08.2026 (R08, tick sonnet, MESURE) : UN CHAMP CONTROLE QUI REFUSE A CHAQUE FRAPPE NE PEUT PAS SE REMPLIR CARACTERE PAR CARACTERE -- IL FAUT L'ECRIRE ATOMIQUEMENT
+
+Rubrique A13 (K-0259, confirmation a l'ecran -> n422/K-0268) : poser un
+Mitarbeiter enregistre (P-R01-VOLLZEIT) sur le champ GEMELDET ALS en
+tapant CARACTERE PAR CARACTERE (setter + evenement 'input' par
+caractere, comme un clavier physique) a echoue -- pas a cause d'un bug
+du banc, mais parce que le champ REFUSE REELLEMENT chaque prefixe
+partiel (maSuchen exige une correspondance EXACTE, jamais un prefixe :
+logic.js l.50-54) et, etant controle par React (value={pd.gemeldet||
+""}), se REINITIALISE a vide des que le toast de refus (un etat
+distinct) provoque un re-rendu. Le meme nom, ecrit en UN SEUL
+evenement 'input' portant la chaine complete (l'equivalent d'une
+selection reelle dans la datalist), a reussi immediatement. Constate
+comme defaut a part entiere (n423/K-0269, l'utilisateur humain qui
+tape au clavier rencontre exactement cette meme boucle de refus), mais
+c'est aussi une LECON DE METHODE pour tout banc futur qui pose un nom
+dans un champ `<input list=...>` valide par une porte cote ecriture :
+JAMAIS accumuler caractere par caractere quand la porte exige un
+match exact -- ecrire la valeur complete en un seul setter+evenement,
+comme le ferait une vraie selection de suggestion.
+
+Deuxieme lecon, plus etroite : l'ecran PROTOKOLL/Verlauf (n°99) n'est
+visible que par Administrator/GF/Teamleiter (App.jsx l.1239-1245) --
+absent du menu d'un compte einsatzleiter (mesure au diagnostic de ce
+tick). Tout banc R08/Verlauf doit se connecter en role master.
