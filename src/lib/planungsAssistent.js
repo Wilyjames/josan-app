@@ -355,24 +355,56 @@ export function tuerLage(week, tag, ctx = {}, { funktion = null } = {}) {
  *  classements de `kandidatenBefund`, et `sort` trie en place. */
 function rangliste(frei, ctx, { datum, tag, funktion, adresse, alleZeigen, gewichte }) {
   const { sd = {}, qualis = [] } = ctx;
-  // Wortlaut (30) : « les noms proposés doivent être CEUX QUI MATCHENT avec la
-  // fonction voulue ». On filtre — mais seulement si le fichier sait de quoi il
-  // parle : si PERSONNE n'a le titre enregistré, la liste vide serait un
-  // mensonge (les Scheine ne sont pas tous saisis), alors on garde tout le
-  // monde et c'est le score qui trie.
-  const mitSchein = funktion
-    ? frei.filter((n) => qualifikationFuer(qualis, n, funktion, datum,
-      (maByName(sd, n) || {}).id) === "ja")
-    : [];
-  const basis = (!alleZeigen && mitSchein.length) ? mitSchein : frei;
+  // ----------------------------------------------------------
+  //  n°409 — LE TITRE RECULE, IL N'EFFACE PLUS.
+  //
+  //  Ce qui était écrit ici jusqu'au 29.08 : `basis = mitSchein`, c'est-à-dire
+  //  que dès qu'UNE personne portait le Schein de la fonction, toutes les
+  //  autres SORTAIENT de la liste. L'écran le disait lui-même, et c'est ce
+  //  mot qui a trahi la règle : « 4 ohne Schein ausgeblendet » — masqués.
+  //  Mesuré en production le 29.08 (K-0190) sur P-R08-BAUSTELLE : Funktion
+  //  « 150 SA » posée, un seul des six candidats porteur du Sakra, et les
+  //  CINQ autres, nommés dans le témoin d'avant, absents de la liste d'après.
+  //
+  //  Or le Wortlaut (30) dit « celui qui n'a pas la qualification de cette
+  //  fonction n'a rien à faire EN TÊTE DE LISTE » — un rang, pas une porte.
+  //  Et `SCHEIN_GEWICHT.fehlt = -400` est un POIDS : le commentaire qui le
+  //  porte dit qu'il écrase, jamais qu'il retire. Le filtre le court-circuitait
+  //  en un seuil : le poids ne servait plus à rien puisque l'écarté n'était
+  //  déjà plus là pour être classé.
+  //
+  //  Ce qu'il coûtait : le seul homme libre un samedi, sans Sakra saisi mais
+  //  parfaitement employable sur une autre ligne du même jour, disparaît de
+  //  l'assistant sans qu'aucun écran ne le nomme — `inReserve` était calculé
+  //  et n'était affiché NULLE PART (vérifié le 29.08 : aucun lecteur hors
+  //  bancs). Un filtre silencieux, exactement ce que le n°325 avait chassé de
+  //  la porte et qui restait ici.
+  //
+  //  Le classement se fait donc en DEUX ÉTAGES, et personne ne quitte la
+  //  liste : les titulaires d'abord (par score), les autres ensuite (par
+  //  score). L'étage garantit ce que l'arithmétique ne garantissait pas —
+  //  -400 est un grand nombre, mais une charge mensuelle assez lourde
+  //  finissait par le rattraper, et le titulaire repassait deuxième.
+  //  `alleZeigen` ne décide plus QUI est vu (tout le monde l'est) mais dans
+  //  quel ORDRE : le score brut, ou le titre d'abord.
+  // ----------------------------------------------------------
+  const hatSchein = (n) => qualifikationFuer(qualis, n, funktion, datum,
+    (maByName(sd, n) || {}).id) === "ja";
 
   // E7 branchee : `gewichte` traverse jusqu'ici. Absent -> `kandidatScore`
   // retombe sur `GEWICHT`, donc AUCUN classement existant ne bouge tant que
   // personne ne choisit de strategie. C'est la meme precaution qu'a
   // l'introduction du parametre : une option qui change le tri par defaut
   // change des decisions deja prises, sans que personne l'ait demande.
-  return basis.slice().sort((a, b) => kandidatScore(b, ctx, { datum, tag, funktion, adresse, gewichte })
+  const sortiert = frei.slice().sort((a, b) => kandidatScore(b, ctx, { datum, tag, funktion, adresse, gewichte })
     - kandidatScore(a, ctx, { datum, tag, funktion, adresse, gewichte }));
+  if (alleZeigen || !funktion) return sortiert;
+  // Deux étages, un seul parcours, ordre stable à l'intérieur de chacun. Si
+  // PERSONNE n'a le titre enregistré, `mit` est vide et le résultat est
+  // exactement `sortiert` : un fichier muet ne déclasse personne.
+  const mit = [], ohne = [];
+  for (const n of sortiert) (hatSchein(n) ? mit : ohne).push(n);
+  return mit.concat(ohne);
 }
 
 export function freieKandidaten(week, tag, ctx = {}, { funktion = null, adresse = null, alleZeigen = false, gewichte = null } = {}) {
@@ -381,19 +413,30 @@ export function freieKandidaten(week, tag, ctx = {}, { funktion = null, adresse 
 }
 
 /** Ce que l'assistant doit DIRE au planificateur, en plus de la liste : combien
- *  de personnes il a écartées faute de titre, et combien restent en réserve.
- *  Un filtre silencieux est un filtre dangereux. */
+ *  de personnes le titre a fait RECULER, et lesquelles. Un filtre silencieux
+ *  est un filtre dangereux — et depuis le n°409, un RECUL silencieux l'est
+ *  tout autant : personne ne sort de la liste, donc l'écran doit dire pourquoi
+ *  un nom se trouve derrière les autres. */
 export function kandidatenBefund(week, tag, ctx = {}, { funktion = null, adresse = null, gewichte = null } = {}) {
   // UNE seule interrogation de la porte pour les deux classements. Avant, les
   // deux appels à `freieKandidaten` la refaisaient chacun pour les mêmes 69
   // personnes — et surtout, aucun des deux ne rapportait ce qu'elle avait dit.
   const lage = tuerLage(week, tag, ctx, { funktion });
   const datum = lage.datum;
-  const mitFilter = rangliste(lage.frei, ctx, { datum, tag, funktion, adresse, alleZeigen: false, gewichte });
-  const ohneFilter = rangliste(lage.frei, ctx, { datum, tag, funktion, adresse, alleZeigen: true, gewichte });
+  // n°409 : UN SEUL classement, parce qu'il n'y a plus deux populations. Les
+  // deux appels d'avant (`mitFilter` tronqué, `ohneFilter` complet) existaient
+  // uniquement pour mesurer ce que le filtre avait retiré ; il ne retire plus
+  // rien, il reclasse. Le second appel était donc devenu un calcul complet
+  // pour une différence toujours nulle.
+  const kandidaten = rangliste(lage.frei, ctx, { datum, tag, funktion, adresse, alleZeigen: false, gewichte });
   const { qualis = [], sd = {} } = ctx;
   const stand = (n) => qualifikationFuer(qualis, n, funktion, datum,
     (maByName(sd, n) || {}).id);
+  // Ceux que le titre a fait passer DERRIÈRE — ils sont dans `kandidaten`, à
+  // leur rang, et l'écran les marque. S'il n'y a aucun titulaire, personne
+  // n'est reculé : la liste est simplement celle du score.
+  const nachgereihtNamen = kandidaten.some((n) => stand(n) === "ja")
+    ? kandidaten.filter((n) => stand(n) !== "ja") : [];
   // n°325 — LE COMPTE PAR MOTIF, ET LA RÈGLE D'ADDITION DITE.
   // Une personne peut porter DEUX motifs (documents ET congé) : elle compte
   // dans les deux colonnes, une seule fois dans chacune. La somme des motifs
@@ -435,14 +478,17 @@ export function kandidatenBefund(week, tag, ctx = {}, { funktion = null, adresse
   meldePlanbarkeit({ gesperrt: lage.abgewiesen.length,
     gesamt: lage.frei.length + lage.abgewiesen.length, quelle: "kandidatenBefund" });
   return {
-    kandidaten: mitFilter,
-    gefiltert: ohneFilter.length - mitFilter.length,
-    inReserve: ohneFilter.filter((n) => !mitFilter.includes(n)),
+    kandidaten,
+    // n°409 — `gefiltert` (un compte de disparus) et `inReserve` (leurs noms,
+    // calculés et affichés NULLE PART) sont remplacés par ce qui est vrai
+    // maintenant : ils sont TOUS proposés, et voici ceux qui sont derrière
+    // faute de titre. L'écran nomme le rang, plus jamais une disparition.
+    nachgereiht: { anzahl: nachgereihtNamen.length, namen: nachgereihtNamen },
     // Aucun titre enregistré nulle part : on le dit, au lieu de laisser croire
     // que tout le monde est habilité.
-    keinScheinHinterlegt: !!funktion && ohneFilter.length > 0
-      && ohneFilter.every((n) => stand(n) === "fehlt" || stand(n) === "unbekannt"),
-    abgelaufen: ohneFilter.filter((n) => stand(n) === "abgelaufen"),
+    keinScheinHinterlegt: !!funktion && kandidaten.length > 0
+      && kandidaten.every((n) => stand(n) === "fehlt" || stand(n) === "unbekannt"),
+    abgelaufen: kandidaten.filter((n) => stand(n) === "abgelaufen"),
     // Ce que la porte a écarté — le nombre, les personnes, leurs motifs. Sans
     // ce champ, « niemand frei » est indiscernable de « il n'y a personne dans
     // l'entreprise ». `ohneGrund` compte les refus d'un prédicat d'appelant,

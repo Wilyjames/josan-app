@@ -175,9 +175,11 @@ describe("UNIT · la porte repond, et sa reponse ne se jette plus sur le pas", (
     const quali = [{ maId: "ma-dan", name: "SIPO-Schein", ablauf: "2030-01-01" }];
     const ctx = { ...CTX, qualis: quali };
     const b = kandidatenBefund(semaine(), 0, ctx, { funktion: "100 SI" });
-    expect(b.kandidaten, "seul le titulaire du Schein est propose").toEqual(["Daniel Hebinger"]);
-    expect(b.gefiltert, "deux ecartes faute de titre").toBe(2);
-    expect(b.inReserve.sort()).toEqual(["Mesut Akbas", "Teddy Noumsi"]);
+    // n°409 : le titulaire sort en tete, les autres RECULENT, ils ne disparaissent plus.
+    expect(b.kandidaten, "le titulaire du Schein sort en tete, les deux autres suivent")
+      .toEqual(["Daniel Hebinger", "Mesut Akbas", "Teddy Noumsi"]);
+    expect(b.nachgereiht.anzahl, "deux reculent faute de titre").toBe(2);
+    expect(b.nachgereiht.namen.sort()).toEqual(["Mesut Akbas", "Teddy Noumsi"]);
     expect(b.keinScheinHinterlegt).toBe(false);
     expect(b.abgelaufen).toEqual([]);
     expect(b.gesperrt.anzahl, "et personne n'est bloque : la porte n'a pas ete saisie").toBe(0);

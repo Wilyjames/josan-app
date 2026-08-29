@@ -105,11 +105,13 @@ describe("Le classement : le titre passe avant tout le reste", () => {
 });
 
 describe("La liste proposée — Wortlaut (30)", () => {
-  it("seuls les titulaires sont proposés quand quelqu'un a le titre", () => {
+  it("le titulaire sort en tête, les autres RECULENT — ils ne disparaissent pas (n°409)", () => {
+    // Le Wortlaut (30) dit « rien à faire EN TÊTE DE LISTE », pas « disparaît ».
     const liste = freieKandidaten(leereWoche(), 0, ctx, { funktion: "150 SA" });
-    expect(liste, "① Anna seule est proposée").toEqual([ANNA.name]);
-    expect(liste, "② Bernd n'a pas le Schein").not.toContain(BERND.name);
-    expect(liste, "③ celui de Carla est périmé").not.toContain(CARLA.name);
+    expect(liste[0], "① Anna sort en tête, seule titulaire").toBe(ANNA.name);
+    expect(liste, "② Bernd recule, mais reste proposable").toContain(BERND.name);
+    expect(liste, "③ Carla (périmé) recule aussi, mais reste proposable").toContain(CARLA.name);
+    expect(liste.length, "personne ne quitte la liste").toBe(3);
   });
 
   it("SI PERSONNE n'a le titre enregistré, tout le monde reste — un fichier muet n'est pas une preuve", () => {
@@ -147,11 +149,12 @@ describe("La liste proposée — Wortlaut (30)", () => {
 });
 
 describe("Ce que l'assistant DOIT dire — un filtre silencieux est dangereux", () => {
-  it("il annonce combien de personnes il a écartées, et lesquelles restent en réserve", () => {
+  it("il annonce combien de personnes le titre a fait reculer, et lesquelles (n°409)", () => {
     const b = kandidatenBefund(leereWoche(), 0, ctx, { funktion: "150 SA" });
-    expect(b.kandidaten, "① un candidat retenu").toEqual([ANNA.name]);
-    expect(b.gefiltert, "② deux écartés — et on le DIT").toBe(2);
-    expect(b.inReserve.sort(), "③ nommément").toEqual([BERND.name, CARLA.name].sort());
+    expect(b.kandidaten, "① tout le monde reste proposé, le titulaire en tête")
+      .toEqual([ANNA.name, BERND.name, CARLA.name]);
+    expect(b.nachgereiht.anzahl, "② deux reculent — et on le DIT").toBe(2);
+    expect(b.nachgereiht.namen.sort(), "③ nommément").toEqual([BERND.name, CARLA.name].sort());
     expect(b.abgelaufen, "④ dont un au titre périmé, à faire renouveler").toEqual([CARLA.name]);
   });
 
@@ -159,7 +162,7 @@ describe("Ce que l'assistant DOIT dire — un filtre silencieux est dangereux", 
     const b = kandidatenBefund(leereWoche(), 0, { ...ctx, qualis: [] }, { funktion: "150 SA" });
     expect(b.keinScheinHinterlegt,
       "dire « aucun Schein enregistré » vaut mieux que laisser croire à une habilitation").toBe(true);
-    expect(b.gefiltert, "…et personne n'est écarté sur une base vide").toBe(0);
+    expect(b.nachgereiht.anzahl, "…et personne ne recule sur une base vide").toBe(0);
   });
 });
 

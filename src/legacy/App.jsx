@@ -3417,6 +3417,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             // `🔒 Nicht verfügbar` garde donc ce que la porte NE dit pas :
             // « schon eingeplant », et ce que seul l'écran sait voir.
             const gesperrtNamen=new Set(((befund.gesperrt&&befund.gesperrt.personen)||[]).map(p=>p.name));
+            // n°409 : ceux que le titre a fait RECULER. Ils sont proposables —
+            // ils sont simplement derriere les titulaires. La liste vient du
+            // Befund, jamais recalculee ici : un second calcul du meme fait est
+            // un second endroit ou il peut diverger.
+            const nachgereihtNamen=new Set(((befund.nachgereiht&&befund.nachgereiht.namen)||[]));
             const nichtFrei=maNames.filter(n=>!frei.includes(n)&&!gesperrtNamen.has(n)&&(busy.has(n)||isAbsent(abs,n,dd)||vOf(n)==="nein"))
               .map(n=>({n,grund:isAbsent(abs,n,dd)||(busy.has(n)?tt("schon eingeplant"):tt("nicht verfügbar"))})).slice(0,6);
             const row=(n)=>{const m=maByName(data.stammdaten,n);const nh=naeheVon(n,bAddr);
@@ -3431,6 +3436,14 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               return(<div key={n} className="team-pill" style={{alignItems:"center",flexWrap:"wrap"}}>
                 {vOf(n)==="plus"&&<b style={{color:C.green,marginRight:3}} title={tt("möchte arbeiten")}>✋</b>}
                 <b style={{marginRight:2}}>{n}</b>
+                {/* n°409 — LE RANG SE DIT, SINON LE RECUL EST AUSSI MUET QUE
+                    L'ETAIT LE MASQUAGE. Sans cette puce, le planificateur voit
+                    six noms et ne sait plus lesquels portent le Schein de la
+                    fonction demandee : on aurait remplace un filtre silencieux
+                    par un ordre silencieux. */}
+                {nachgereihtNamen.has(n)&&<span className="wchip red"
+                  title={tt("Kein gültiger Schein für diese Funktion — nachgereiht, nicht ausgeschlossen")}>
+                  🎓 {tt("ohne Schein")}</span>}
                 {/* E2 · U2.1 BRANCHEE — « pourquoi celui-la ? »
                     Le score existait depuis toujours, enferme dans un
                     scalaire. D4-3 du concept : « une recommandation qu on ne
@@ -3656,7 +3669,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 </div>;})()}
               {zielFn&&<div className="fns" style={{color:C.prim,fontWeight:700}}>
                 🎓 {tt("Schein für")} {zielFn}
-                {befund.gefiltert>0?` · ${befund.gefiltert} ${tt("ohne Schein ausgeblendet")}`:""}
+                {/* n°409 : le mot d'avant etait « ausgeblendet » — MASQUES — et il
+                    disait vrai du code : les non-titulaires quittaient la liste.
+                    Le Wortlaut (30) ne demande pas qu'ils disparaissent, il
+                    demande qu'ils ne soient pas en TETE. Ils sont donc tous la,
+                    derriere, et chacun porte son 🎓 dans sa ligne. */}
+                {befund.nachgereiht.anzahl>0?` · ${befund.nachgereiht.anzahl} ${tt("ohne Schein — nachgereiht")}`:""}
                 {befund.abgelaufen.length?` · ${befund.abgelaufen.length} ${tt("Schein abgelaufen")}: ${befund.abgelaufen.join(", ")}`:""}
                 {befund.keinScheinHinterlegt?` · ${tt("kein Schein hinterlegt — alle werden gezeigt")}`:""}
               </div>}

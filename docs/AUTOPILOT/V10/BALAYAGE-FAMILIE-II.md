@@ -1,7 +1,7 @@
 # BALAYAGE FAMILLE (ii) : LES EXPORTS SANS LECTEUR DE PRODUCTION
 
-Généré le 2026-08-28 par scripts/v10/balayage/familie-ii.mjs (V10, l'organe des
-balayages). 1988 exports examinés dans 294
+Généré le 2026-08-29 par scripts/v10/balayage/familie-ii.mjs (V10, l'organe des
+balayages). 1989 exports examinés dans 294
 fichiers de production ; 393 candidats sans aucun lecteur de
 production hors de leur propre fichier.
 
@@ -363,7 +363,7 @@ suppression sans motif écrit.
 | pushUrgency | src/modules/notifications/push.js | 3 |
 | urlBase64ToUint8Array | src/modules/notifications/push.js | 2 |
 | _kvBackend | src/modules/notifications/repository.js | 1 |
-| _resetDemo | src/modules/notifications/repository.js | 109 |
+| _resetDemo | src/modules/notifications/repository.js | 110 |
 | demoSeed | src/modules/notifications/repository.js | 2 |
 | KV_NOTIF_V2_KEY | src/modules/notifications/repository.js | 6 |
 | KV_STATUS_KEY | src/modules/notifications/repository.js | 5 |

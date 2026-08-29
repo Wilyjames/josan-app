@@ -1,12 +1,12 @@
 {
-  "joue_le": "2026-08-28T10:35:12.626Z",
+  "joue_le": "2026-08-29T00:17:11.288Z",
   "lois": {
     "M1": {
       "verdict": true,
       "supporte": true,
       "actif": true,
       "build": {
-        "sw": "cMMAAAa4",
+        "sw": "BcdRhV1B",
         "cache": "josan-cockpit-v2"
       }
     },
