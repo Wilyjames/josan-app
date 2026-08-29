@@ -1,47 +1,68 @@
 {
-  "joue_le": "2026-08-29T06:35:43.357Z",
-  "mode": "CONTROLE",
+  "joue_le": "2026-08-29T07:09:34.217Z",
+  "mode": "DEPLOY",
   "etapes": [
     {
-      "nom": "P1 eslint (6 fichier(s) touche(s))",
+      "nom": "P1 eslint (7 fichier(s) touche(s))",
       "ok": true,
       "exit": 0,
-      "duree_s": 2,
+      "duree_s": 7,
       "queue": ""
     },
     {
       "nom": "P2 vitest (suite complète)",
       "ok": true,
       "exit": 0,
-      "duree_s": 233,
-      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  636 passed (636)\n      Tests  9526 passed (9526)\n   Start at  08:35:49\n   Duration  227.97s (transform 74.10s, setup 0ms, import 545.40s, tests 148.62s, environment 99ms)"
+      "duree_s": 148,
+      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  637 passed (637)\n      Tests  9529 passed (9529)\n   Start at  09:09:46\n   Duration  141.69s (transform 47.29s, setup 0ms, import 314.59s, tests 63.41s, environment 107ms)"
     },
     {
       "nom": "P3 build",
       "ok": true,
       "exit": 0,
-      "duree_s": 6,
-      "queue": "\u001b[33m\u001b[33m[PLUGIN_TIMINGS] \u001b[0mYour build spent significant time in plugins. Here is a breakdown:\n  - rolldown:vite-resolve (22%)\n  - vite:css-post (17%)\n  - vite:asset (16%)\n  - vite:build-import-analysis (15%)\n  - vite:terser (13%)\nSee https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.\n\u001b[39m"
+      "duree_s": 13,
+      "queue": "\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/anschlaege/components/SchwarzesBrett.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/anschlaege/index.js, dynamic import will not move module into another chunk.\n\u001b[39m\n\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/anschlaege/components/MaAnschlaege.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/anschlaege/index.js, dynamic import will not move module into another chunk.\n\u001b[39m\n\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/material/components/MaterialVerfolgung.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/material/index.js, dynamic import will not move module into another chunk.\n\u001b[39m\n\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/material/components/MaterialMaBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/material/index.js, dynamic import will not move module into another chunk.\n\u001b[39m"
     },
     {
       "nom": "P4 l'Œil (matrice vs référentiel)",
       "ok": true,
       "exit": 0,
-      "duree_s": 15,
+      "duree_s": 20,
       "queue": "  vert  anmeldung.tablette.dunkel  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.dunkel  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  ATTENTION — 6 cellules declarees, 3 images distinctes :\n    anmeldung.handy.dunkel est le DOUBLE de anmeldung.handy.hell (empreinte 77b74f1a2c4e1057)\n    anmeldung.tablette.dunkel est le DOUBLE de anmeldung.tablette.hell (empreinte 9746d45cbc4c53c2)\n    anmeldung.arbeitsplatz.dunkel est le DOUBLE de anmeldung.arbeitsplatz.hell (empreinte 3687937198fa4522)\nOEIL: VERT. Rapport: docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json"
     },
     {
       "nom": "P5 SCHIRM (ticket local)",
       "ok": true,
       "exit": 0,
-      "duree_s": 99,
+      "duree_s": 89,
+      "queue": "    \"menu_porte_lohn\": false,\n    \"texte_mentionne_lohn\": false\n   },\n   \"motif\": \"aucune vue de paie dans le menu (lohnauto/loehne/lohnmonat/lohn tous absents)\"\n  }\n }\n}\nVERT · lohn/master/chefin ecrivent+cloturent structurellement, einsatzleiter est en lecture pure, verwaltung n'a aucune vue de paie."
+    },
+    {
+      "nom": "P6a deploy-guard",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 1,
+      "queue": "✓ Build vérifié : il parle à uvtruhrykxkvjutbzkup.supabase.co — cohérent avec « produktion » (josan-app)."
+    },
+    {
+      "nom": "P6b wrangler deploy",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 43,
+      "queue": "🌀 Starting asset upload...\nNo updated asset files to upload. Proceeding with deployment...\nTotal Upload: 0.35 KiB / gzip: 0.26 KiB\nUploaded josan-app (10.62 sec)\nDeployed josan-app triggers (7.27 sec)\n  josan-cockpit.de (custom domain)\n  www.josan-cockpit.de (custom domain)\nCurrent Version ID: 8d5b27ab-5b74-4810-b76f-5dad0f2381ea"
+    },
+    {
+      "nom": "P7 SCHIRM (production, ecrans authentifies compris — voir le detail)",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 144,
       "queue": "    \"menu_porte_lohn\": false,\n    \"texte_mentionne_lohn\": false\n   },\n   \"motif\": \"aucune vue de paie dans le menu (lohnauto/loehne/lohnmonat/lohn tous absents)\"\n  }\n }\n}\nVERT · lohn/master/chefin ecrivent+cloturent structurellement, einsatzleiter est en lecture pure, verwaltung n'a aucune vue de paie."
     }
   ],
   "verdict": "VERTE",
   "perimeter": {
-    "anker": "fa79db2cb64b36094bc3ff4add1042b47c4c2ed0",
-    "dateien": 404
+    "anker": "ed33f2410320790c6b882dec1f91dce9468c230c",
+    "dateien": 35
   },
   "schirm_befund": [
     {
@@ -49,7 +70,13 @@
       "mode": "PRODUKTION",
       "gespielt": 1,
       "uebersprungen": []
+    },
+    {
+      "marche": "P7",
+      "mode": "PRODUKTION",
+      "gespielt": 1,
+      "uebersprungen": []
     }
   ],
-  "commit_gruen": "ed33f2410320790c6b882dec1f91dce9468c230c"
+  "commit_gruen": "90f7119791b56ab0caf709941b5f0a116afd2676"
 }

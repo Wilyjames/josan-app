@@ -1,5 +1,5 @@
 {
- "am": "2026-08-28T19:00:13.015Z",
+ "am": "2026-08-29T07:13:08.019Z",
  "etapes": [
   {
    "pas": "etat_avant",
@@ -54,13 +54,13 @@
    "exemplairesAnzahl": 2,
    "exemplaires": [
     {
-     "id": "072df583-ee27-453e-b822-614db1bfadbe",
-     "ablaufAm": "2026-09-28",
+     "id": "a5aa725e-9d81-425e-b047-8cdf3d31b7bd",
+     "ablaufAm": "2026-09-29",
      "pruefStatus": null
     },
     {
-     "id": "9e0bd1ad-4dda-4d7e-85ca-d8965d997a2a",
-     "ablaufAm": "2026-09-28",
+     "id": "fcc8b0fe-7881-4c48-a150-36b67becfabf",
+     "ablaufAm": "2026-09-29",
      "pruefStatus": null
     }
    ]
@@ -68,8 +68,8 @@
   "ecran": {
    "items_ecran": 2,
    "details": [
-    "📄 P-R07-A6-KETTE-PRUEFTYP · GÜLTIG · ✎ · 🗑 · 📅 ausgestellt: 24.07.25 · ⏳ bis: 28.09.26 · ⚠ NOCH NICHT KONTROLLIERT · ✓ geprüft? unklar✕ ungültig",
-    "📄 P-R07-A6-KETTE-PRUEFTYP · GÜLTIG · ✎ · 🗑 · 📅 ausgestellt: 24.07.25 · ⏳ bis: 28.09.26 · ⚠ NOCH NICHT KONTROLLIERT · ✓ geprüft? unklar✕ ungültig"
+    "📄 P-R07-A6-KETTE-PRUEFTYP · GÜLTIG · ✎ · 🗑 · 📅 ausgestellt: 25.07.25 · ⏳ bis: 29.09.26 · ⚠ NOCH NICHT KONTROLLIERT · ✓ geprüft? unklar✕ ungültig",
+    "📄 P-R07-A6-KETTE-PRUEFTYP · GÜLTIG · ✎ · 🗑 · 📅 ausgestellt: 25.07.25 · ⏳ bis: 29.09.26 · ⚠ NOCH NICHT KONTROLLIERT · ✓ geprüft? unklar✕ ungültig"
    ]
   }
  },
@@ -81,13 +81,13 @@
    "exemplairesAnzahl": 2,
    "exemplaires": [
     {
-     "id": "072df583-ee27-453e-b822-614db1bfadbe",
-     "ablaufAm": "2026-09-28",
+     "id": "a5aa725e-9d81-425e-b047-8cdf3d31b7bd",
+     "ablaufAm": "2026-09-29",
      "pruefStatus": null
     },
     {
-     "id": "9e0bd1ad-4dda-4d7e-85ca-d8965d997a2a",
-     "ablaufAm": "2026-09-28",
+     "id": "fcc8b0fe-7881-4c48-a150-36b67becfabf",
+     "ablaufAm": "2026-09-29",
      "pruefStatus": null
     }
    ]
@@ -99,13 +99,13 @@
    "exemplairesAnzahl": 2,
    "exemplaires": [
     {
-     "id": "072df583-ee27-453e-b822-614db1bfadbe",
-     "ablaufAm": "2026-09-28",
+     "id": "a5aa725e-9d81-425e-b047-8cdf3d31b7bd",
+     "ablaufAm": "2026-09-29",
      "pruefStatus": "geprueft"
     },
     {
-     "id": "9e0bd1ad-4dda-4d7e-85ca-d8965d997a2a",
-     "ablaufAm": "2026-09-28",
+     "id": "fcc8b0fe-7881-4c48-a150-36b67becfabf",
+     "ablaufAm": "2026-09-29",
      "pruefStatus": null
     }
    ]
@@ -113,8 +113,8 @@
   "apres_ecran": {
    "items_ecran": 2,
    "details": [
-    "📄 P-R07-A6-KETTE-PRUEFTYP · GÜLTIG · ✎ · 🗑 · 📅 ausgestellt: 24.07.25 · ⏳ bis: 28.09.26 · ✓ GEPRÜFT · P-ROLLE-MASTER@JOSAN-TEST.INVALID · 28.08.2026, 21:01 · ? unklar✕ ungültig",
-    "📄 P-R07-A6-KETTE-PRUEFTYP · GÜLTIG · ✎ · 🗑 · 📅 ausgestellt: 24.07.25 · ⏳ bis: 28.09.26 · ⚠ NOCH NICHT KONTROLLIERT · ✓ geprüft? unklar✕ ungültig"
+    "📄 P-R07-A6-KETTE-PRUEFTYP · GÜLTIG · ✎ · 🗑 · 📅 ausgestellt: 25.07.25 · ⏳ bis: 29.09.26 · ✓ GEPRÜFT · P-ROLLE-MASTER@JOSAN-TEST.INVALID · 29.08.2026, 09:13 · ? unklar✕ ungültig",
+    "📄 P-R07-A6-KETTE-PRUEFTYP · GÜLTIG · ✎ · 🗑 · 📅 ausgestellt: 25.07.25 · ⏳ bis: 29.09.26 · ⚠ NOCH NICHT KONTROLLIERT · ✓ geprüft? unklar✕ ungültig"
    ]
   },
   "statut_storage": "geprueft",

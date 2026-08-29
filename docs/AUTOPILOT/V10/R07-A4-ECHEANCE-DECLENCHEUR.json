@@ -1,5 +1,5 @@
 {
- "am": "2026-08-28T16:37:45.869Z",
+ "am": "2026-08-29T07:15:35.108Z",
  "etapes": [
   {
    "pas": "etat_avant",
@@ -11,23 +11,23 @@
   },
   {
    "pas": "31j_gueltig_hors_radar",
-   "ok": true
+   "ok": false
   },
   {
    "pas": "30j_seuil_exact_declenche",
-   "ok": true
+   "ok": false
   },
   {
    "pas": "7j_laeuft_ab_tage_exact",
-   "ok": true
+   "ok": false
   },
   {
    "pas": "abgelaufen_toujours_dans_radar",
-   "ok": true
+   "ok": false
   },
   {
    "pas": "contre_epreuve",
-   "ok": true
+   "ok": false
   }
  ],
  "session_ok": true,
@@ -41,11 +41,11 @@
    "exemplaire": null
   },
   "ecran": {
-   "gesperrt_titre": "WER IST NICHT PLANBAR (69)",
-   "gesperrt_total": 69,
-   "baldab_titre": "LÄUFT DEMNÄCHST AB (0)",
-   "baldab_compteur": 0,
-   "baldab_items_reels": 0,
+   "gesperrt_titre": "WER IST NICHT PLANBAR (71)",
+   "gesperrt_total": 71,
+   "baldab_titre": "LÄUFT DEMNÄCHST AB (1)",
+   "baldab_compteur": 1,
+   "baldab_items_reels": 1,
    "candidat_present": false,
    "candidat_detail": null
   }
@@ -62,10 +62,10 @@
   "exemplaire": null
  },
  "j31": {
-  "ablaufAm": "2026-09-28",
+  "ablaufAm": "2026-09-29",
   "ecran": {
-   "gesperrt_titre": "WER IST NICHT PLANBAR (69)",
-   "gesperrt_total": 69,
+   "gesperrt_titre": "WER IST NICHT PLANBAR (71)",
+   "gesperrt_total": 71,
    "baldab_titre": "LÄUFT DEMNÄCHST AB (0)",
    "baldab_compteur": 0,
    "baldab_items_reels": 0,
@@ -74,39 +74,39 @@
   }
  },
  "j30": {
-  "ablaufAm": "2026-09-27",
+  "ablaufAm": "2026-09-28",
   "ecran": {
-   "gesperrt_titre": "WER IST NICHT PLANBAR (69)",
-   "gesperrt_total": 69,
+   "gesperrt_titre": "WER IST NICHT PLANBAR (71)",
+   "gesperrt_total": 71,
    "baldab_titre": "LÄUFT DEMNÄCHST AB (1)",
    "baldab_compteur": 1,
    "baldab_items_reels": 1,
    "candidat_present": true,
-   "candidat_detail": "📄 P-R07-A4-KETTE-PRUEFTYP · LÄUFT AB · 30 TAGE · 👤 P-R01-BUERO · 📅 bis 27.09.26"
+   "candidat_detail": "📄 P-R07-A4-KETTE-PRUEFTYP · LÄUFT AB · 30 TAGE · 👤 P-R01-BUERO · 📅 bis 28.09.26"
   }
  },
  "j7": {
-  "ablaufAm": "2026-09-04",
+  "ablaufAm": "2026-09-05",
   "ecran": {
-   "gesperrt_titre": "WER IST NICHT PLANBAR (69)",
-   "gesperrt_total": 69,
+   "gesperrt_titre": "WER IST NICHT PLANBAR (71)",
+   "gesperrt_total": 71,
    "baldab_titre": "LÄUFT DEMNÄCHST AB (1)",
    "baldab_compteur": 1,
    "baldab_items_reels": 1,
    "candidat_present": true,
-   "candidat_detail": "📄 P-R07-A4-KETTE-PRUEFTYP · LÄUFT AB · 7 TAGE · 👤 P-R01-BUERO · 📅 bis 04.09.26"
+   "candidat_detail": "📄 P-R07-A4-KETTE-PRUEFTYP · LÄUFT AB · 7 TAGE · 👤 P-R01-BUERO · 📅 bis 05.09.26"
   }
  },
  "hier": {
-  "ablaufAm": "2026-08-27",
+  "ablaufAm": "2026-08-28",
   "ecran": {
-   "gesperrt_titre": "WER IST NICHT PLANBAR (69)",
-   "gesperrt_total": 69,
+   "gesperrt_titre": "WER IST NICHT PLANBAR (71)",
+   "gesperrt_total": 71,
    "baldab_titre": "LÄUFT DEMNÄCHST AB (1)",
    "baldab_compteur": 1,
    "baldab_items_reels": 1,
    "candidat_present": true,
-   "candidat_detail": "📄 P-R07-A4-KETTE-PRUEFTYP · ABGELAUFEN · 1 TAGE ÜBERFÄLLIG · 👤 P-R01-BUERO · 📅 bis 27.08.26"
+   "candidat_detail": "📄 P-R07-A4-KETTE-PRUEFTYP · ABGELAUFEN · 1 TAGE ÜBERFÄLLIG · 👤 P-R01-BUERO · 📅 bis 28.08.26"
   }
  },
  "final": {
@@ -119,8 +119,8 @@
    "exemplaire": null
   },
   "ecran": {
-   "gesperrt_titre": "WER IST NICHT PLANBAR (69)",
-   "gesperrt_total": 69,
+   "gesperrt_titre": "WER IST NICHT PLANBAR (71)",
+   "gesperrt_total": 71,
    "baldab_titre": "LÄUFT DEMNÄCHST AB (0)",
    "baldab_compteur": 0,
    "baldab_items_reels": 0,
@@ -128,6 +128,6 @@
    "candidat_detail": null
   }
  },
- "verdict": "VERT",
+ "verdict": "A_EXAMINER",
  "erreurs_console": []
 }
