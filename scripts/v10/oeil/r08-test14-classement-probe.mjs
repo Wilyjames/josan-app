@@ -229,7 +229,10 @@ try {
   const contientAutres = LES_SIX.filter((n) => n !== CANDIDAT_NOM)
     .filter((n) => releveApres.texte_complet.includes(n));
   const avantNoms = LES_SIX.filter((n) => (constats.avant && constats.avant.texte || "").includes(n));
-  const pillsSansSchein = (releveApres.pills || []).filter((t) => /ohne Schein/.test(t));
+  // 29.08 : la puce est rendue en MAJUSCULES par la CSS (« 🎓 OHNE SCHEIN »).
+  // Une recherche sensible a la casse comptait zero marque sur un ecran qui en
+  // portait trois — l'instrument aurait fait passer un ecran CORRECT pour muet.
+  const pillsSansSchein = (releveApres.pills || []).filter((t) => /ohne Schein/i.test(t));
   constats.analyse = {
     qualifie_present: contientQualifie,
     qualifie_en_tete: releveApres.pills[0] ? releveApres.pills[0].includes(CANDIDAT_NOM) : null,
@@ -258,15 +261,34 @@ try {
   await warten(500);
   await klickTexte(page, "Stammdaten", { genau: false });
   await warten(1200);
-  const supprQuali = await page.evaluate((qualiNom) => {
-    const row = [...document.querySelectorAll("div.drow")].find((r) => (r.innerText || "").includes(qualiNom));
-    if (!row) return "ligne quali introuvable (deja absente ?)";
-    const btn = row.querySelector("button.edp-del");
-    if (!btn) return "bouton suppression introuvable";
-    btn.click(); return "ok";
-  }, QUALI_NOM);
-  await warten(700);
-  const qualiPartie = !(await page.evaluate((nom) => document.body.innerText.includes(nom), QUALI_NOM));
+  // ON RESELECTIONNE LE CANDIDAT AVANT DE CONCLURE. Sans ce geste, l'ecran ne
+  // rend AUCUNE ligne de ce dossier et « introuvable » veut dire « pas
+  // affiche », jamais « efface ». Puis on boucle : la campagne peut en avoir
+  // pose plusieurs (une par tick qui a rate son nettoyage).
+  await page.evaluate((candidat) => {
+    const hdr = [...document.querySelectorAll("*")].find((e) => (e.textContent || "").trim() === "NACHWEISE & ZERTIFIKATE JE MITARBEITER");
+    const sec = hdr ? hdr.closest("section.sec") : null;
+    const sel = sec && sec.querySelector("select.inp");
+    const opt = sel && [...sel.options].find((o) => o.textContent.includes(candidat));
+    if (opt) { sel.value = opt.value; sel.dispatchEvent(new Event("change", { bubbles: true })); }
+  }, CANDIDAT_NOM);
+  await warten(1200);
+  const tours = [];
+  for (let tour = 1; tour <= 6; tour++) {
+    const restantes = await page.evaluate((nom) =>
+      [...document.querySelectorAll("div.drow")].filter((r) => (r.innerText || "").includes(nom)).length, QUALI_NOM);
+    tours.push(restantes);
+    if (!restantes) break;
+    await page.evaluate((nom) => {
+      const row = [...document.querySelectorAll("div.drow")].find((r) => (r.innerText || "").includes(nom));
+      const btn = row && row.querySelector("button.edp-del");
+      if (btn) btn.click();
+    }, QUALI_NOM);
+    await warten(1500);
+  }
+  const supprQuali = "lignes vues a chaque tour: " + tours.join(" -> ");
+  const qualiPartie = (await page.evaluate((nom) =>
+    [...document.querySelectorAll("div.drow")].filter((r) => (r.innerText || "").includes(nom)).length, QUALI_NOM)) === 0;
   constats.nettoye = { ligne_funktion: suppr, quali: supprQuali, quali_disparue: qualiPartie };
   await bild(page, "r08-t14c-g-quali-nettoyee.jpeg");
 

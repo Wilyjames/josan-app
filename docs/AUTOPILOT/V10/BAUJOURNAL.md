@@ -4985,3 +4985,45 @@ R01 reste BLOCKED, memes deux restes structurels (n404, cloture
 retroactive) ; le troisieme (A8) n'est plus un reste identique repete
 mais une question deposee, dans l'attente de la decision de Wilfrid
 (Q24).
+
+
+## 29.08.2026 (R08, K-0076, JUGEMENT) : UN NETTOYAGE QUI NE REGARDE PAS N'EST PAS UN NETTOYAGE
+
+Le sol de semis se rend, c'est la discipline. Ce tick a decouvert que
+depuis K-0190, il ne se rendait pas -- et que l'instrument disait le
+contraire, en toute bonne foi.
+
+La sequence du probe de classement pose une qualification de semis sur
+un Mitarbeiter de test, puis, a la fin, revient dans Stammdaten pour
+l'effacer. Il cherchait la ligne par son nom parmi les `div.drow`, ne la
+trouvait pas, et ecrivait `ligne quali introuvable (deja absente ?)`. Le
+texte de la page ne contenait pas le nom non plus. Deux signaux
+concordants, une conclusion : sol rendu.
+
+La liste des Nachweise ne montre QUE le Mitarbeiter selectionne dans son
+select. Apres re-navigation, le select est revenu a son defaut. La ligne
+existait, elle n'etait simplement pas a l'ecran. « Introuvable » voulait
+dire « pas affiche », jamais « efface ».
+
+Mesure de ce tick, avec re-selection du candidat AVANT de conclure :
+DEUX lignes `Sakra-Schein (R08 probe)` vivaient encore dans le dossier de
+P-R01-TEILZEIT80 en production. Celle de K-0190, posee trois heures plus
+tot et declaree nettoyee, et celle de ce tick -- car le probe, ne voyant
+pas la premiere au chargement, en avait pose une seconde. Effacees en
+comptant a chaque tour (2, puis 1, puis 0), absence re-verifiee apres
+rechargement complet de la page.
+
+CE QUI EST DE LA MEME FAMILLE QUE `garde-fou-cache-manque` ET QUE LE
+`port-ouvert-navigateur-mort` : un signal negatif -- rien trouve, rien
+affiche, rien dans le texte -- n'est une preuve d'absence que si l'on a
+d'abord prouve qu'on REGARDAIT AU BON ENDROIT. Sans ce prealable, un
+ecran vide et un ecran propre rendent le meme JSON.
+
+Le second correctif d'instrument du meme tick dit la meme chose a
+l'envers : la puce du candidat recule est rendue en MAJUSCULES par la
+CSS (`🎓 OHNE SCHEIN`), et la sonde la cherchait en minuscules. Elle
+comptait zero marque sur un ecran qui en portait trois -- cette fois
+l'instrument aurait fait passer un ecran CORRECT pour muet, et un tick
+suivant aurait rouvert un defaut inexistant. Les deux sens de l'erreur
+coutent, et les deux viennent de la meme cause : on croit lire l'ecran,
+on lit sa propre hypothese sur l'ecran.
