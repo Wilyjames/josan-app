@@ -5027,3 +5027,51 @@ l'instrument aurait fait passer un ecran CORRECT pour muet, et un tick
 suivant aurait rouvert un defaut inexistant. Les deux sens de l'erreur
 coutent, et les deux viennent de la meme cause : on croit lire l'ecran,
 on lit sa propre hypothese sur l'ecran.
+
+## 29.08.2026 (R01, tick sonnet, MESURE) : CINQUIEME REDISPATCH -- LA QUESTION QUE K-0169 LAISSAIT OUVERTE POUR LE JUGE EST REPONDUE PAR LA LECTURE, PAS PAR LE CODE
+
+Dossier instruit recu compile a 00:52, texte identique aux quatre
+redispatchs precedents de la meme nuit (d67d89b4, 69a62a6d, 19d995c2,
+c48ab3db). Arbre verifie avant tout geste : un seul fichier hors de
+l'etat commite, `scripts/v10/oeil/r08-test13-export-probe.mjs`, modifie
+a la minute meme de la verification -- signe d'un autre worker VIVANT
+sur R08 au meme instant, pas d'un mort a adopter. Rien attribuable a
+R01.
+
+RE-VERIFICATION DES TROIS RESTES, ZERO CHANGEMENT : n404 (K-0169)
+toujours OUVERT au registre (aucune entree `clot` ne le cite) ; Q24
+toujours OUVERTE en FRAGEN, en attente de la decision de Wilfrid ; la
+cloture retroactive reelle toujours propriete de R5.
+
+CE QUI EST NEUF, ET CE N'EST PAS LE SIGNAL DE LA REPETITION REDIT UNE
+TROISIEME FOIS : K-0169 (n404) laissait explicitement une question au
+tick de JUGEMENT a venir -- le banc `n339-die-tote-sitzung-log-weiter`
+couvre-t-il deja ce chemin (edition pendant un 401 puis reconnexion),
+"ce qu'il ne semble pas faire aujourd'hui (a verifier)". Un tick de
+MESURE peut LIRE un banc existant sans l'executer ni le corriger --
+c'est exactement le geste tente ici, et il rapporte plus que ce que la
+question attendait : le banc ne SILENCE pas ce chemin, il l'AFFIRME a
+l'envers. Le test KETTE 14 (l.256-272) construit precisement le
+scenario de n404 -- `sSet` pendant `ERR_ABGELAUFEN`, puis `heile()`,
+puis `ausstandSenden()` -- et EXIGE que l'ecriture reparte seule
+(`r.gesendet===1`, `r.offen===0`), sans aucune reconfirmation. C'est le
+contraire de ce que le commentaire du code qu'il garde (storage.js
+l.200-207) annonce lui-meme ("vrai sous un tunnel, FAUX sur un 401").
+
+CONSEQUENCE ECRITE AU REGISTRE (K-0227), POUR LE PROCHAIN TICK DE
+JUGEMENT : corriger n404 cote implementation SANS toucher ce test le
+fera tomber en ROUGE par construction -- attendu, pas une regression.
+Le test 14 doit changer d'intention en meme temps que le code (verifier
+l'ABSENCE de renvoi sans confirmation pour une cause session-morte,
+symetrique du test 12 qui verifie deja la PRESENCE du renvoi pour un
+vrai tunnel).
+
+LA LECON, POUR LA SERIE : une question laissee "a verifier par le
+prochain tick" n'a pas besoin d'attendre le tick qui a le mandat de
+CORRIGER pour recevoir sa reponse -- LIRE le banc etait deja dans le
+mandat d'une mesure, et la reponse trouvee (le test dit le contraire de
+ce qu'on esperait, pas rien) vaut mieux qu'un silence repete.
+
+R01 reste BLOCKED, memes trois restes structurels (n404, Q24, cloture
+retroactive) -- mais n404 arrive desormais au juge avec une piste de
+test verifiee au lieu d'une question ouverte.
