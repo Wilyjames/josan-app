@@ -1,0 +1,65 @@
+{
+ "am": "2026-08-29T04:59:38.298Z",
+ "artikel": "P-R11-A10-LOESCHEN-mtdwvk56",
+ "baustelle": "P-R11-BAU",
+ "fehler": null,
+ "aDuSeConnecter": false,
+ "klickMaterial": true,
+ "klickBestand": true,
+ "klickPlusArtikel": true,
+ "champsForm": [
+  "text:",
+  "text:z. B. ATWS, FA, Signalisierung",
+  "text:Stück",
+  "number:",
+  "number:",
+  "number:",
+  "text:",
+  "number:z. B. 10"
+ ],
+ "artikelNameEcrit": "P-R11-A10-LOESCHEN-mtdwvk56",
+ "klickSpeichern": true,
+ "toastApresCreation": null,
+ "klickMaterialQR": true,
+ "rechercheArticle": false,
+ "klickAusgebenZuruecknehmen": false,
+ "klickMaterialausgabeStarten": false,
+ "formulaireAusgabe": {
+  "baustelleTrouvee": false
+ },
+ "empfaenger": {
+  "trouve": false
+ },
+ "boutonBookenEtat": {
+  "existe": false
+ },
+ "klickBooken": false,
+ "toastApresAusgabe": null,
+ "klickMaterial2": true,
+ "klickBestand2": true,
+ "ligneAvantSuppression": "P-R11-A10-LOESCHEN-mtdwvk56\tSonstiges\tSonstiges\t0 Stück\t–\t–\t0\t–\t–\t–\t✎ 🗑",
+ "clicCorbeille": true,
+ "modale": {
+  "texteComplet": "🗑\nArtikel wirklich aus dem Inventar entfernen?\n×\n\nP-R11-A10-LOESCHEN-mtdwvk56 · Bestand 0 Stück\n\n0 Bewegung(en) · 0 Rückgabe(n) verschwinden mit dem Artikel\nNur über ein Backup wiederherstellbar.\nAbbrechen\nOK, löschen",
+  "boutons": [
+   "×",
+   "Abbrechen",
+   "OK, löschen"
+  ]
+ },
+ "modaleNommeDraussen": false,
+ "clicOkLoeschen": true,
+ "toastApresSuppression": null,
+ "ligneApresSuppression": null,
+ "storageApres": {
+  "storageAccessible": true
+ },
+ "erreursConsole": [],
+ "verdict": {
+  "articleDisparuDeLaListe": true,
+  "modaleAvaitNommeLaCible": false,
+  "toastSuppressionRecu": false,
+  "zeroErreurConsole": true
+ },
+ "gruen": false
+}
