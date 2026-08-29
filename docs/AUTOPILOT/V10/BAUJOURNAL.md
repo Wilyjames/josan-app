@@ -4835,3 +4835,49 @@ REFUS MOTIVE, garde inchangee : la boite ne reclame pas le mot LOESCHEN comme
 celle d'une Baustelle. Ce qui a ete mesure est une boite muette, pas une garde
 trop faible ; durcir un geste d'entrepot courant sans mesure qui le demande
 serait decider une regle de fond au passage.
+
+## 29.08 (R01, tick sonnet, MESURE) : LES TROIS RESTES SONT TOUS DES « AUTRE MAIN », R01 SE MET DE COTE
+
+Dossier instruit compile le 29.08 a 00:26, immediatement apres la
+fermeture du transversal du lieu (K-0202, commit 9cdcca82). Arbre
+verifie propre avant tout geste : les seuls fichiers non commites
+appartiennent a Wilfrid (.claude/launch.json, package.json/lock,
+Stellungnahme, capacitor.config.json, nul) et aux organes automatiques
+(INSTRUIT/*.md, *-LETZTER-LAUF.json — churn routinier du Greffier/de la
+Porte/de l'Oeil qui a produit ce dossier, rien a adopter comme travail
+d'un worker mort).
+
+RE-VERIFICATION DES TROIS RESTES DE R01, AUCUN NOUVEAU JOUABLE :
+
+n404 (ausstand ne distingue pas session morte de hors ligne, K-0169) —
+releve structurellement d'un tick de JUGEMENT (correction de code,
+geste 4 interdit a un tick de MESURE). Confirme au registre : encore
+ouvert, aucune entree de cloture depuis K-0169.
+
+L'autre moitie d'A8 (bascule de langue) — re-lu dans le code
+(src/legacy/App.jsx) : le selecteur qui gouverne l'affichage des ecrans
+lit et ecrit `ui.lang` dans `app:ui`, un blob SERVEUR a cle UNIQUE, sans
+suffixe de session ni d'utilisateur — reellement partage par TOUTE
+session connectee en production. L'ecrire depuis un compte de test
+changerait la langue de tout le monde en meme temps : hors mandat d'un
+tick de mesure, deja etabli par un tick precedent (29.08 nuit) et
+reconfirme ici sans rien ecrire.
+
+La cloture retroactive reelle — appartient a R5 (la cloture comme
+droit), ce dossier ne fait que LIRE cette frontiere (deja fait, TEST 53
+et A6).
+
+LA DIFFERENCE AVEC LE TICK PRECEDENT QUI AVAIT AUSSI TOUT TROUVE
+INJOUABLE (29.08 nuit, meme BAUJOURNAL plus haut) : ce tick-la avait UN
+bord encore self-resolving (A12, bloque par la charge memoire de la
+machine partagee, pas par une autre main) et avait donc choisi de NE
+PAS sortir BLOCKED — la cause se resolvait d'elle-meme. Ce bord est
+depuis ferme (K-0202 et les entrees qui le precedent, meme journee) : il
+ne reste plus aucune cause auto-resolvante. Les trois restes actuels
+sont TOUS structurels — un tick de JUGEMENT, une decision de politique
+hors du moteur, un mandat d'un autre Revier. Aucun ne se resout en
+attendant. C'est exactement la clause « un dossier qui demande une
+AUTRE MAIN se laisse dans la file » (Wortlaut 186) : ce tick sort donc
+BLOCKED, pour la premiere fois sur ce dossier, et c'est un signal
+correct, pas un echec — R01 est mesure jusqu'a l'os, ce qui reste
+n'est plus du ressort de la mesure.
