@@ -4881,3 +4881,31 @@ AUTRE MAIN se laisse dans la file » (Wortlaut 186) : ce tick sort donc
 BLOCKED, pour la premiere fois sur ce dossier, et c'est un signal
 correct, pas un echec — R01 est mesure jusqu'a l'os, ce qui reste
 n'est plus du ressort de la mesure.
+
+## 29.08 (R01, tick sonnet, MESURE) : DOSSIER REDISPATCHE SANS RIEN DE NEUF -- MEME BLOCAGE, RE-VERIFIE, PAS REJOUE EN ENTIER
+
+Dossier instruit recu compile a 00:31, texte identique (memes trois
+restes) a celui qui avait deja ete mesure et clos BLOCKED par le tick
+precedent (commit d67d89b4, 02:30:36, meme journee). Arbre verifie
+avant tout geste : rien d'attribuable a R01 dans les fichiers non
+commites (fichiers de Wilfrid + churn routinier des organes + travail
+en cours d'autres Reviers -- R07/R08/R11/R12 -- sur ce meme arbre
+partage, comme deja note par le tick precedent).
+
+RE-VERIFICATION DES TROIS RESTES, ZERO CHANGEMENT DEPUIS 02:30 :
+n404 (K-0169) toujours OUVERT au registre, aucune entree de cloture --
+releve d'un tick de JUGEMENT, hors mandat d'un tick de MESURE. La
+bascule de langue (A8, app:ui) toujours un blob SERVEUR global a toute
+session connectee -- toujours une decision de politique, pas une
+mesure. La cloture retroactive reelle toujours propriete de R5.
+
+Refaire la mesure complete du dossier aurait duplique un travail deja
+fait a l'identique quinze minutes plus tot, sans rien apprendre de
+nouveau : ce tick se limite donc a la re-verification et laisse le
+verdict du tick precedent intact plutot que de le reecrire en double.
+La cause du redispatch immediat n'est pas etablie par ce tick (peut-etre
+une file du superviseur qui n'a pas encore vu la cloture precedente) --
+signalee ici pour que Wilfrid la voie, pas tranchee.
+
+R01 reste BLOCKED, meme motif que d67d89b4 : les trois restes sont tous
+une AUTRE MAIN, aucun n'est mur.
