@@ -499,7 +499,7 @@ async function jouer() {
   if (APPROUVER && !approuvees) console.log("  AUCUNE cellule approuvee : le referentiel n'est pas date de ce jour.");
   writeFileSync(MANIFEST, JSON.stringify(manifesteNeuf, null, 2));
   writeFileSync(RAPPORT, JSON.stringify(rapport, null, 2));
-  console.log(`\nOEIL: ${rapport.verdict}. Rapport: docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json` + (APPROUVER ? " (reference posee)" : ""));
+  console.log(`\nOEIL: ${rapport.verdict}. Rapport: docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json` + (APPROUVER ? (approuvees ? ` (${approuvees} reference(s) posee(s))` : " (AUCUNE reference posee)") : ""));
   return rapport.verdict === "VERT" ? 0 : 1;
 }
 
