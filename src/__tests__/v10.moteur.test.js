@@ -1071,3 +1071,21 @@ describe("v10 · le pont PowerShell -> node ne perd plus rien (29.08)", () => {
     expect(cli, "stdinLesen retire le BOM une fois pour toutes").toMatch(/toString\("utf8"\)\.replace\(\/\^﻿\/, ""\)/);
   });
 });
+
+describe("v10 · un catch muet est ce qui rend un defaut invisible (29.08)", () => {
+  it("58 le catch le plus dangereux du moteur parle, et refuse de doubler", () => {
+    const cli = readFileSync(join(RACINE, "scripts/v10/moteur/moteur-cli.mjs"), "utf8");
+    // C'est un catch muet qui a laisse le BOM casser le pool en silence
+    // pendant des heures. Le BOM est corrige — mais un JSON malforme pour
+    // une AUTRE raison ferait le meme degat : le plan croirait le pool
+    // vide et relancerait des Reviere deja en cours.
+    expect(cli, "il dit ce qu'il n'a pas su lire").toMatch(/liste des workers vivants ILLISIBLE/);
+    expect(cli, "et montre le debut recu, pour qu'on voie la cause").toMatch(/debut recu/);
+    // LE CHOIX DE CONDUITE : ne rien lancer vaut mieux que lancer en
+    // double sur des couloirs de profil deja ouverts.
+    expect(cli).toMatch(/mieux vaut ne rien lancer que doubler/);
+    // Et le calibrage avoue quand il n'a pas pu lire le dossier : sans
+    // le texte, « max » ne peut plus se declencher (lohn, migration).
+    expect(cli).toMatch(/dossier illisible/);
+  });
+});

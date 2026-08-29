@@ -58,7 +58,11 @@ if (geste === "schleuse-pruefe") {
   console.log(String(wartezeitNachFehler(+rest[0] || 1)));
 } else if (geste === "worker-wahl") {
   let dossierText = "";
-  try { dossierText = readFileSync(rest[1] || "", "utf8"); } catch { }
+  // Un dossier illisible fait retomber le calibrage sur « hoch » alors
+  // que son texte aurait pu declencher « max » (lohn, migration, droits).
+  // Silencieux, cela reviendrait a juger la paie au rabais sans le dire.
+  try { dossierText = readFileSync(rest[1] || "", "utf8"); }
+  catch (e) { console.error(`worker-wahl: dossier illisible (${rest[1]}) — calibrage sur le seul typ, la charge max ne peut plus se declencher par le texte.`); }
   console.log(JSON.stringify(workerWahl(rest[0] || "revier", { dossierText, fehlerVorher: +(rest[2] || 0) })));
 } else if (geste === "pool-plan") {
   // Wortlaut 187 : le PowerShell mesure le monde (qui vit) et demande ICI
@@ -67,7 +71,20 @@ if (geste === "schleuse-pruefe") {
   const { poolPlan } = await import("./logik.mjs");
   const { offeneEintraege } = await import("../greffier/register.mjs");
   let laufende = [];
-  try { laufende = JSON.parse(await stdinLesen() || "[]"); } catch { }
+  // UN CATCH MUET EST CE QUI A RENDU LE BOM INVISIBLE (29.08). Ce
+  // catch-ci est le plus dangereux du moteur : s'il avale, `laufende`
+  // reste VIDE, le plan croit que rien ne tourne, et il relance des
+  // Reviere deja en cours. Le BOM est corrige — mais un JSON malforme
+  // pour une AUTRE raison ferait exactement le meme degat, en silence.
+  // Il parle donc desormais, et il dit ce qu'il n'a pas su lire.
+  const brut = (await stdinLesen()) || "[]";
+  try { laufende = JSON.parse(brut); }
+  catch (e) {
+    console.error(`pool-plan: liste des workers vivants ILLISIBLE (${e.message.slice(0, 60)}) — `
+      + `debut recu : ${JSON.stringify(brut.slice(0, 40))}. Le pool va se croire VIDE : `
+      + `aucun mesureur ne sera lance ce tour, plutot que d'en lancer en double.`);
+    process.exit(0);   // mieux vaut ne rien lancer que doubler ce qui tourne
+  }
   const repo = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
   let stand = {};
   try { stand = JSON.parse(readFileSync(join(repo, "docs", "AUTOPILOT", "V10", "KAMPAGNE-STAND.json"), "utf8")); } catch { }
