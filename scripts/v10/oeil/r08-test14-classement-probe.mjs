@@ -157,7 +157,15 @@ try {
   const releveAvant = await page.evaluate(() => {
     const panneau = document.querySelector(".frei-list");
     if (!panneau) return null;
-    return { texte: panneau.innerText.slice(0, 1500) };
+    // n409 (29.08) : le temoin AVANT compte ses pastilles lui aussi. K-0190
+    // avait mesure 16 pastilles avant la Funktion et 12 apres — c'est CE
+    // differentiel qui prouvait le masquage, et c'est lui qu'il faut pouvoir
+    // remesurer apres correctif. Un temoin qui ne rend qu'un texte tronque a
+    // 1500 caracteres ne peut pas etre compare a un releve qui compte.
+    const pills = [...panneau.querySelectorAll(".team-pill")];
+    return { texte: panneau.innerText.slice(0, 1500),
+      total_pills: pills.length,
+      pills: pills.map((e) => (e.innerText || "").replace(/\n/g, " | ").trim()) };
   });
   constats.avant = releveAvant;
   await bild(page, "r08-t14c-c-assistent-avant-funktion.jpeg");
@@ -209,14 +217,29 @@ try {
   constats.apres = releveApres;
 
   const contientQualifie = releveApres.texte_complet.includes(CANDIDAT_NOM);
-  const mentionOhneSchein = /ohne Schein ausgeblendet/.test(releveApres.texte_complet);
-  const contientAutres = ["P-R01-TEILZEIT80", "P-R01-TZ80-OHNE-Z", "P-R01-GERING36", "P-R01-WERKSTUDENT", "P-R01-BUERO"]
+  // n409 : DEUX vocabulaires, et on mesure les deux. Celui d'AVANT
+  // (« ausgeblendet » = masques) doit avoir disparu de l'ecran ; celui
+  // d'APRES (« nachgereiht » = reclasses) doit etre la, avec sa puce sur
+  // chaque ligne reculee. Chercher seulement le nouveau laisserait un ecran
+  // muet passer pour un ecran corrige.
+  const mentionAusgeblendet = /ausgeblendet/.test(releveApres.texte_complet);
+  const mentionNachgereiht = /nachgereiht/.test(releveApres.texte_complet);
+  const LES_SIX = ["P-R01-VOLLZEIT", "P-R01-TEILZEIT80", "P-R01-TZ80-OHNE-Z",
+    "P-R01-GERING36", "P-R01-WERKSTUDENT", "P-R01-BUERO"];
+  const contientAutres = LES_SIX.filter((n) => n !== CANDIDAT_NOM)
     .filter((n) => releveApres.texte_complet.includes(n));
+  const avantNoms = LES_SIX.filter((n) => (constats.avant && constats.avant.texte || "").includes(n));
+  const pillsSansSchein = (releveApres.pills || []).filter((t) => /ohne Schein/.test(t));
   constats.analyse = {
     qualifie_present: contientQualifie,
     qualifie_en_tete: releveApres.pills[0] ? releveApres.pills[0].includes(CANDIDAT_NOM) : null,
-    mention_ohne_schein_ausgeblendet: mentionOhneSchein,
+    mention_ohne_schein_ausgeblendet: mentionAusgeblendet,
+    mention_nachgereiht: mentionNachgereiht,
+    pills_avant: constats.avant && constats.avant.total_pills,
+    pills_apres: releveApres.total_pills,
+    fixtures_nommees_avant: avantNoms,
     autres_candidats_encore_visibles: contientAutres,
+    pills_marquees_ohne_schein: pillsSansSchein.length,
   };
 
   // ---------- 4) Nettoyage ----------

@@ -1,47 +1,68 @@
 {
-  "joue_le": "2026-08-29T00:01:06.244Z",
-  "mode": "CONTROLE",
+  "joue_le": "2026-08-29T00:38:21.464Z",
+  "mode": "DEPLOY",
   "etapes": [
     {
-      "nom": "P1 eslint (6 fichier(s) touche(s))",
+      "nom": "P1 eslint (14 fichier(s) touche(s))",
       "ok": true,
       "exit": 0,
-      "duree_s": 45,
+      "duree_s": 28,
       "queue": "[BABEL] Note: The code generator has deoptimised the styling of C:\\Users\\wilfr\\josan-app\\src\\legacy\\App.jsx as it exceeds the max of 500KB."
     },
     {
       "nom": "P2 vitest (suite complète)",
       "ok": true,
       "exit": 0,
-      "duree_s": 244,
-      "queue": "\u001b[22m\u001b[39m[v2] Recette-Flag »v2:read_from« entfernt — die App liest wieder das KV.\n\u001b[90mstderr\u001b[2m | src/modules/unterkunft/__tests__/n102-das-erklaerte-versprechen.test.js\u001b[2m > \u001b[22m\u001b[2mn°102 · prévenir la personne qu'on loge\u001b[2m > \u001b[22m\u001b[2m⑨ une cloche qui tombe ne fait pas échouer le logement\n\u001b[22m\u001b[39m[unterkunft] notification Error: Netz weg\n    at Object.notificationsRepository.sende (C:/Users/wilfr/josan-app/src/modules/unterkunft/__tests__/n102-das-erklaerte-versprechen.test.js:110:57)\n    at melde (C:/Users/wilfr/josan-app/src/modules/unterkunft/repository.js:406:39)\n    at Object.belegen (C:/Users/wilfr/josan-app/src/modules/unterkunft/repository.js:210:13)\n\u001b[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)\u001b[39m\n    at mitWiederholung (C:/Users/wilfr/josan-app/src/lib/storage.js:378:16)"
+      "duree_s": 165,
+      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  633 passed (633)\n      Tests  9498 passed (9498)\n   Start at  02:38:51\n   Duration  162.03s (transform 50.19s, setup 0ms, import 331.21s, tests 77.54s, environment 142ms)"
     },
     {
       "nom": "P3 build",
       "ok": true,
       "exit": 0,
-      "duree_s": 28,
-      "queue": "\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/anschlaege/components/SchwarzesBrett.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/anschlaege/index.js, dynamic import will not move module into another chunk.\n\u001b[39m\n\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/anschlaege/components/MaAnschlaege.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/anschlaege/index.js, dynamic import will not move module into another chunk.\n\u001b[39m\n\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/material/components/MaterialVerfolgung.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/material/index.js, dynamic import will not move module into another chunk.\n\u001b[39m\n\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/material/components/MaterialMaBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/material/index.js, dynamic import will not move module into another chunk.\n\u001b[39m"
+      "duree_s": 7,
+      "queue": "\u001b[33m\u001b[33m[PLUGIN_TIMINGS] \u001b[0mYour build spent significant time in plugins. Here is a breakdown:\n  - vite:terser (31%)\n  - rolldown:vite-resolve (15%)\n  - vite:asset (14%)\n  - vite:css-post (14%)\n  - vite:build-import-analysis (12%)\nSee https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.\n\u001b[39m"
     },
     {
       "nom": "P4 l'Œil (matrice vs référentiel)",
       "ok": true,
       "exit": 0,
-      "duree_s": 29,
+      "duree_s": 17,
       "queue": "  vert  anmeldung.handy.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.handy.dunkel  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.tablette.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.tablette.dunkel  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.dunkel  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\nOEIL: VERT. Rapport: docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json"
     },
     {
       "nom": "P5 SCHIRM (ticket local)",
       "ok": true,
       "exit": 0,
-      "duree_s": 130,
+      "duree_s": 81,
+      "queue": "    \"menu_porte_lohn\": false,\n    \"texte_mentionne_lohn\": false\n   },\n   \"motif\": \"aucune vue de paie dans le menu (lohnauto/loehne/lohnmonat/lohn tous absents)\"\n  }\n }\n}\nVERT · lohn/master/chefin ecrivent+cloturent structurellement, einsatzleiter est en lecture pure, verwaltung n'a aucune vue de paie."
+    },
+    {
+      "nom": "P6a deploy-guard",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 1,
+      "queue": "✓ Build vérifié : il parle à uvtruhrykxkvjutbzkup.supabase.co — cohérent avec « produktion » (josan-app)."
+    },
+    {
+      "nom": "P6b wrangler deploy",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 47,
+      "queue": "Uploaded 57 of 57 assets\n✨ Success! Uploaded 57 files (36 already uploaded) (6.10 sec)\nTotal Upload: 0.35 KiB / gzip: 0.26 KiB\nUploaded josan-app (16.36 sec)\nDeployed josan-app triggers (7.22 sec)\n  josan-cockpit.de (custom domain)\n  www.josan-cockpit.de (custom domain)\nCurrent Version ID: ded26c19-ebe4-4c2a-96a1-2f9c7c815192"
+    },
+    {
+      "nom": "P7 SCHIRM (production, ecrans authentifies compris — voir le detail)",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 132,
       "queue": "    \"menu_porte_lohn\": false,\n    \"texte_mentionne_lohn\": false\n   },\n   \"motif\": \"aucune vue de paie dans le menu (lohnauto/loehne/lohnmonat/lohn tous absents)\"\n  }\n }\n}\nVERT · lohn/master/chefin ecrivent+cloturent structurellement, einsatzleiter est en lecture pure, verwaltung n'a aucune vue de paie."
     }
   ],
   "verdict": "VERTE",
   "perimeter": {
-    "anker": "b779c7c6a4b443d75a280e16e41f33c02a01061d",
-    "dateien": 12
+    "anker": "ef5efc3f0ca2e410680b1d16b0d125e013f498f2",
+    "dateien": 68
   },
   "schirm_befund": [
     {
@@ -49,7 +70,13 @@
       "mode": "PRODUKTION",
       "gespielt": 1,
       "uebersprungen": []
+    },
+    {
+      "marche": "P7",
+      "mode": "PRODUKTION",
+      "gespielt": 1,
+      "uebersprungen": []
     }
   ],
-  "commit_gruen": "ef5efc3f0ca2e410680b1d16b0d125e013f498f2"
+  "commit_gruen": "96529d84b88e918373b200f9bde6817a458030dc"
 }

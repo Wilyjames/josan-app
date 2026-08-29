@@ -1,12 +1,12 @@
 {
-  "joue_le": "2026-08-29T00:17:11.288Z",
+  "joue_le": "2026-08-29T00:46:56.774Z",
   "lois": {
     "M1": {
       "verdict": true,
       "supporte": true,
       "actif": true,
       "build": {
-        "sw": "BcdRhV1B",
+        "sw": "B8b4nZkv",
         "cache": "josan-cockpit-v2"
       }
     },
@@ -20,7 +20,7 @@
     "M4": {
       "verdict": true,
       "total_mo": 10.9,
-      "code_mo": 8.8,
+      "code_mo": 8.9,
       "medien_mo": 2.1
     }
   },

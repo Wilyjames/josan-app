@@ -34,6 +34,7 @@ import { faelleRepository } from "../repository.js";
 import { isoDay, dayDate } from "../../../lib/dates.js";
 import { clean } from "../../../lib/format.js";
 
+import { tt } from "../../../i18n.js";
 export default function SaatPanel({ data, setStammdaten, week, wi, updateWeek,
   ist, setIst, qualis, setQualis, toast }) {
   const [laeuft, setLaeuft] = useState("");
@@ -229,11 +230,11 @@ export default function SaatPanel({ data, setStammdaten, week, wi, updateWeek,
   return (
     <div className="geld-banner no-print reihe" id="saat-panel"
       style={{ border: "2px dashed #A2332F" }}>
-      <b style={{ color: "#A2332F" }}>🌱 SAAT</b>
+      <b style={{ color: "#A2332F" }}>{tt("🌱 SAAT")}</b>
       <span className="fns" style={{ color: "#A2332F" }}>
-        Prüfdaten, alle mit Präfix {P} — nur zum Testen, danach löschen.
+        {tt("Prüfdaten, alle mit Präfix")} {P} {tt("— nur zum Testen, danach löschen.")}
       </span>
-      <span className="wchip">{gesaet ? "gesät" : "nicht gesät"}</span>
+      <span className="wchip">{gesaet ? tt("gesät") : tt("nicht gesät")}</span>
       <span className="wchip" title={reg.mitarbeiter.map((m) => m.name).join(", ")}>
         {`${reg.mitarbeiter.length}× Mitarbeiter`}
       </span>
@@ -241,14 +242,14 @@ export default function SaatPanel({ data, setStammdaten, week, wi, updateWeek,
       <span className="wchip">{reg.baustelle}</span>
       <span className="grow" />
       <button className="linkbtn" disabled={!!laeuft} onClick={saen}>
-        {laeuft === "saat" ? "…" : "Säen"}
+        {laeuft === "saat" ? "…" : tt("Säen")}
       </button>
       <button className="linkbtn" disabled={!!laeuft} onClick={saenGross}
         title={`${SAAT_BAUSTELLEN.length} Baustellen × ${SAAT_LEUTE_GROSS.length} Mitarbeiter — ohne Strecken`}>
-        {laeuft === "gross" ? "…" : "Skala säen"}
+        {laeuft === "gross" ? "…" : tt("Skala säen")}
       </button>
       <button className="linkbtn" disabled={!!laeuft} onClick={purgieren}>
-        {laeuft === "purge" ? "…" : "Purgieren"}
+        {laeuft === "purge" ? "…" : tt("Purgieren")}
       </button>
       {bericht.length > 0 && (
         <div style={{ flexBasis: "100%", fontSize: "var(--fs-xxs)", color: "#555" }}>
