@@ -6036,3 +6036,31 @@ unique qui le levera. Un tick de jugement qui rend un banc rouge-avant,
 un correctif et un banc vert a fini une part entiere, meme si l'ecran de
 production n'a pas pu etre joue : ce qui reste est un dossier, pas un
 echec.
+
+
+## 01.09 : cinq allers-retours dans la file, et K-0116 etait deja vert
+
+K-0116 (TEST 23, Team vom Vortag, etalon n189) a ete ecrit par un tick de
+MESURE le 28.08 : l'etalon etait CONFIRME, aucun defaut nomme, le champ
+reste_ouvert absent. Un vert complet. Il a pourtant fait cinq
+allers-retours zurueckgestellt/wiederaufnahme (K-0509 a K-1001, quatre
+jours) avec a chaque fois le meme motif generique de timeout, avant que
+ce tick ne lise enfin son texte jusqu'au bout et le reclasse
+art:'eingeordnet'.
+
+CE QUI SE PASSAIT VRAIMENT. La mise de cote automatique du superviseur
+(Wortlaut 186) et le reclassement konstat/bericht (29.08) sont deux
+disciplines distinctes qui ne se parlent pas : la premiere regarde
+seulement si un tick a fini a temps, jamais ce que dit le texte de la
+rubrique. Un konstat mal classe (un vert deguise en fait ouvert) tombe
+donc dans la meme file qu'un vrai defaut trop gros, et le motif de
+timeout se recopie tick apres tick sans que personne ne rouvre le texte
+d'origine -- chaque reprise ne verifiait QUE si la cause du dernier echec
+tenait encore, jamais si la rubrique elle-meme etait deja resolue.
+
+LA REGLE QUI EN SORT. Avant de re-parker une entree art:'wiederaufnahme',
+lire le texte COMPLET du dernier konstat qu'elle cite -- pas seulement le
+motif de la derniere mise de cote. S'il conclut deja un vert sans
+reste_ouvert, ce n'est pas une rubrique a rejouer : c'est un rapport a
+reclasser (art:'eingeordnet'), et la file en est soulagee pour de bon
+plutot que d'y revenir tous les quelques jours.
