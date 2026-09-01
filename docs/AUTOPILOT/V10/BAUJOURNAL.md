@@ -5087,6 +5087,32 @@ du entrer au registre comme `bericht` ; depose comme `konstat`, il a
 occupe la file du correcteur et coute 75 minutes d'opus a un dossier
 qui n'avait rien a corriger. C'est exactement le tri que la regle
 existe pour eviter, et il faudra du temps pour que les mesureurs
+
+
+## 01.09.2026 (K-1099, R11, MESURE) : LE BAC A SABLE N'EST PAS UNE OPTION QUAND ON ESSAIE L'ECRITURE
+
+register.mjs le dit lui-meme en commentaire (l.27-28) : « le banc ecrit
+dans un bac a sable (JOSAN_V10_REGISTER_DIR) : les registres reels ne
+recoivent JAMAIS une entree d'essai. » Un tick R11 a voulu verifier
+la signature de `schreibeEintrag` avant d'ecrire son bericht reel, et
+a lance l'appel directement contre le registre de PRODUCTION sans
+poser cette variable d'environnement -- par oubli, pas par doute sur
+la regle. Resultat : K-1099, schluessel
+`R11|tick-2026-09-01-1816-redispatch-verification-drift-l21-l180-l221`,
+`was:"TEST"`, ecrit pour de vrai dans KONSTATE.jsonl.
+
+Le registre est append only : K-1099 ne s'efface pas. Comme il porte
+`art:'bericht'` (donc `AUS_DER_REIHE`, jamais dans la file d'un
+correcteur), il ne bloque et ne fait rien juger a tort -- mais il
+reste un bruit permanent au registre, cout d'un geste qui n'avait
+besoin d'aucune ecriture reelle pour se verifier : lire le fichier
+`register.mjs` suffisait.
+
+LA LECON, POUR LA SERIE : tester l'ECRITURE d'un outil du Greffier
+exige TOUJOURS `JOSAN_V10_REGISTER_DIR` pointe vers un dossier
+jetable, y compris pour un essai « juste pour voir la forme du retour ».
+Si le doute porte sur la signature d'une fonction, LIRE la fonction
+repond deja, sans toucher au registre du tout.
 l'appliquent.
 
 Ce que K-0079 laissait vraiment ouvert, c'etait une QUESTION, et elle
