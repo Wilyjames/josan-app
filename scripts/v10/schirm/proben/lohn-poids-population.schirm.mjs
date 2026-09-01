@@ -99,14 +99,65 @@ export const probe = {
   braucht: "sitzung",
   origine: "R01 · A14 (LE POIDS)",
   joue: async (page, o) => {
-    await page.goto(o.base, { waitUntil: "networkidle2" });
-    await o.attendre(3000);
-    const surLaMaison = await page.evaluate(() => !document.querySelector("input[type=password]"));
-    o.ok(surLaMaison, "le profil V10 arrive connecté (aucun formulaire de connexion)");
-    if (!surLaMaison) return;
+    // ============================================================
+    //  n°431 (01.09) — CETTE SONDE DECIDAIT AVANT QUE L'ECRAN SOIT LA.
+    //  Elle lisait son etat 3000 ms fixes apres le `goto`, puis, si elle
+    //  croyait voir l'ecran de choix, attendait 2000 ms fixes de plus.
+    //  Mesures prises en production ce jour, sur ce meme profil :
+    //  le `goto` en `networkidle2` seul a rendu la main après 3984 ms ;
+    //  l'ecran « Profil wählen » est arrivé à 4,1 s (garde de SCHIRM,
+    //  18:00) puis à 5,1 s (coffre de session, 18:10). Les deux délais
+    //  fixes de la sonde tombaient donc SOUS chacune de ces mesures :
+    //  `.pw-h1` etait encore absent quand elle le cherchait, le clic sur
+    //  « Administrator » n'avait jamais lieu, et `naviLohnAutomatisch`
+    //  cliquait ensuite dans un menu qui n'existait pas — d'ou un ROUGE
+    //  sur « l'ecran LOHN-MONAT — AUTOMATISCH se rend », avec `mesures`
+    //  VIDE : aucune des assertions du POIDS n'etait jamais evaluee.
+    //
+    //  Le pilote officiel (scripts/v10/fahrer.mjs) ne paie pas ce prix :
+    //  il attend le FAIT (le menu est la, OU une tuile de profil existe)
+    //  et recharge si le chargement est mort (n°K-0090, le splash qui ne
+    //  finit jamais). Jouée avec cette discipline, la navigation exacte
+    //  de cette sonde a rendu « LOHN-MONAT — AUTOMATISCH » du premier
+    //  coup le meme jour : le chemin applicatif etait sain, la mesure ne
+    //  l'etait pas. On reprend donc ici le FAIT, jamais le chronòmetre.
+    // ============================================================
+    const etatEcran = () => page.evaluate(() => ({
+      menue: !!document.querySelector(".side-nav"),
+      profilwahl: !!document.querySelector(".pw-h1") || !!document.querySelector("button.pw-tile"),
+      formular: !!document.querySelector("input[type=password]"),
+    })).catch(() => ({ menue: false, profilwahl: false, formular: false }));
 
-    const surProfilwahl = await page.evaluate(() => !!document.querySelector(".pw-h1"));
-    if (surProfilwahl) { await klickText(page, "Administrator"); await o.attendre(2000); }
+    // L'ecran s'est POSE quand il porte l'un des trois etats connus. Trois
+    // tentatives de chargement, 15 s chacune : un chargement mort ne se
+    // repare qu'en rechargeant, jamais en attendant plus longtemps.
+    let pose = { menue: false, profilwahl: false, formular: false };
+    for (let essai = 0; essai < 3; essai++) {
+      if (essai > 0) await page.goto(o.base + "/", { waitUntil: "domcontentloaded" });
+      else await page.goto(o.base, { waitUntil: "networkidle2" });
+      for (let i = 0; i < 30; i++) {
+        pose = await etatEcran();
+        if (pose.menue || pose.profilwahl || pose.formular) break;
+        await o.attendre(500);
+      }
+      if (pose.menue || pose.profilwahl || pose.formular) break;
+    }
+    o.mesure("etat_a_l_arrivee", pose);
+
+    o.ok(!pose.formular, "le profil V10 arrive connecté (aucun formulaire de connexion)");
+    if (pose.formular) return;
+    // Un ecran qui n'a pris AUCUN des trois etats en trois chargements
+    // n'est pas une maison connectee : il ne se declare pas vert par defaut.
+    o.ok(pose.menue || pose.profilwahl,
+      `l'ecran se pose sur un etat connu (menu ou choix de profil) — lu ${JSON.stringify(pose)}`);
+    if (!pose.menue && !pose.profilwahl) return;
+
+    if (pose.profilwahl) {
+      await klickText(page, "Administrator");
+      // Le menu du role Administrator est long a se rendre : on attend
+      // qu'il SOIT la, jusqu'a 30 s, au lieu de parier 2000 ms.
+      for (let i = 0; i < 60 && !(await etatEcran()).menue; i++) await o.attendre(500);
+    }
 
     const pret = await naviLohnAutomatisch(page, o);
     o.ok(pret, "l'écran « LOHN-MONAT — AUTOMATISCH » se rend");
