@@ -5969,3 +5969,41 @@ couper court, la seule mesure sure est de RELIRE les PID vivants par
 leur `CommandLine` (jamais par leur seul numero, qui peut avoir change
 de porteur) avant d'arreter quoi que ce soit sur une ecluse partagee par
 plusieurs mesureurs concurrents.
+
+
+## 01.09.2026 (K-1118, MESURE) : `klick()` NE CONNAIT PAS `<th>` -- UNE COLONNE DE TABLEAU CLIQUABLE N'EST PAS DANS SON VOCABULAIRE
+
+CE QUI A ETE TROUVE. Depuis K-1105 (revenue de session), un dossier R08
+restait bloque sur un geste precis : atteindre KW35 depuis la Wochen-
+Übersicht pour relire le compte du Planungs-Assistent sur une carte de
+test. K-1105 notait deja l'echec (« le clic generique sur la ligne KW35
+n'a pas trouve de cible cliquable ») sans en etablir la cause. Lecture au
+code (`legacy/App.jsx` l.4986-4987) : la colonne de semaine de la
+Wochen-Übersicht est un `<th className="kwcol" onClick={...}>` -- un
+en-tete de tableau, cliquable par React, mais `klick()`
+(`scripts/v10/fahrer.mjs` l.142-157) ne cherche jamais que
+`button, a, [role=button], [role=tab], li, div[onclick], summary, label`.
+Aucun texte essaye, aussi exact soit-il, ne pouvait donc jamais trouver
+cette cible : ce n'etait pas un probleme de selecteur de texte, c'etait
+une categorie d'element entierement absente du vocabulaire du pilote.
+
+LA VOIE DE CONTOURNEMENT, PROUVEE. Le meme ecran porte une seconde
+navigation, redondante et documentee par son propre commentaire
+(`App.jsx` l.1192-1195, « UNE seule navigation : les fleches + le
+selecteur KW »): le `WeekPicker` (l.1184-1190), un vrai `<select>`
+control e par React (`onChange`). `page.select(".wp select", valeur)` de
+Puppeteer declenche les evenements `input`/`change` reels, compatibles
+avec la delegation d'evenements de React : la selection directe de
+l'option dont le texte commence par `KW 35` a atteint la semaine voulue,
+verifie par les jours rendus (24-30.08).
+
+LA REGLE QUI EN SORT. `klick()` est volontairement etroit (bouton, lien,
+role ARIA, liste, div/summary/label cliquables) -- c'est un choix de
+pilote, pas un defaut a corriger dans un tick de MESURE. Quand une cible
+visee est un `<th>`, un `<td>` ou tout autre element hors de cette liste,
+la reponse n'est PAS de deviner un autre texte a essayer : c'est de
+relire le code du composant pour trouver une navigation SOEUR (bouton,
+select, lien) qui mene au meme etat, ou, a defaut, d'ecrire un
+`page.evaluate` cible sur le selecteur CSS exact plutot que sur du texte.
+Un dossier peut ainsi rester bloque plusieurs ticks sur un geste qui
+existe deja, sous une autre porte, dans le meme ecran.
