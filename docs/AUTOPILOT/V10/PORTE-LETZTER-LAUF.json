@@ -1,179 +1,26 @@
 {
-  "joue_le": "2026-08-29T13:18:57.085Z",
+  "joue_le": "2026-09-01T17:20:45.975Z",
   "mode": "CONTROLE",
   "etapes": [
     {
-      "nom": "P1 eslint (6 fichier(s) touche(s))",
+      "nom": "P1 eslint (code livré, INTEGRAL)",
       "ok": true,
       "exit": 0,
-      "duree_s": 6,
-      "queue": ""
+      "duree_s": 219,
+      "queue": "[BABEL] Note: The code generator has deoptimised the styling of C:\\Users\\wilfr\\josan-app\\src\\legacy\\App.jsx as it exceeds the max of 500KB."
     },
     {
       "nom": "P2 vitest (suite complète)",
-      "ok": true,
-      "exit": 0,
-      "duree_s": 143,
-      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  641 passed (641)\n      Tests  9562 passed (9562)\n   Start at  15:19:05\n   Duration  139.49s (transform 35.61s, setup 0ms, import 260.29s, tests 82.66s, environment 133ms)"
-    },
-    {
-      "nom": "P3 build",
-      "ok": true,
-      "exit": 0,
-      "duree_s": 4,
-      "queue": "\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/anschlaege/components/SchwarzesBrett.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/anschlaege/index.js, dynamic import will not move module into another chunk.\n\u001b[39m\n\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/anschlaege/components/MaAnschlaege.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/anschlaege/index.js, dynamic import will not move module into another chunk.\n\u001b[39m\n\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/material/components/MaterialVerfolgung.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/material/index.js, dynamic import will not move module into another chunk.\n\u001b[39m\n\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/material/components/MaterialMaBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/material/index.js, dynamic import will not move module into another chunk.\n\u001b[39m"
-    },
-    {
-      "nom": "P4 l'Œil (matrice vs référentiel)",
-      "ok": true,
-      "exit": 0,
-      "duree_s": 18,
-      "queue": "  vert  anmeldung.tablette.dunkel  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.dunkel  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  ATTENTION — 6 cellules declarees, 3 images distinctes :\n    anmeldung.handy.dunkel est le DOUBLE de anmeldung.handy.hell (empreinte 77b74f1a2c4e1057)\n    anmeldung.tablette.dunkel est le DOUBLE de anmeldung.tablette.hell (empreinte 9746d45cbc4c53c2)\n    anmeldung.arbeitsplatz.dunkel est le DOUBLE de anmeldung.arbeitsplatz.hell (empreinte 3687937198fa4522)\nOEIL: VERT. Rapport: docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json"
-    },
-    {
-      "nom": "P5 SCHIRM (ticket local)",
-      "ok": true,
-      "exit": 0,
-      "duree_s": 26,
-      "queue": "  saut  lohn-transversal-konkurrenz  (sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne))\n  saut  lohn-verlauf-temoin  (sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne))\n  saut  lohn-vertragsart-steuerklasse  (sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne))\n  saut  lohn-vorschuss-uebersicht  (sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne))\n  saut  lohn-wortlaut35-psa-code  (sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne))\n  saut  lohn-zuschlaege-kumul  (sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne))\n  vert  netzwerk-ohne-sitzung  21/21 assertions · 167 refus attendus absorbes\nSCHIRM: VERT (LOKAL). Rapport: docs/AUTOPILOT/V10/SCHIRM-PORTE-P5.json"
+      "ok": false,
+      "exit": 1,
+      "duree_s": 123,
+      "queue": "\u001b[36m \u001b[2m❯\u001b[22m src/modules/unterkunft/__tests__/n316-die-glocke-blieb-nach-der-miete-und-nach-dem-vertrag.test.js:\u001b[2m284:37\u001b[22m\u001b[39m\n    \u001b[90m282|\u001b[39m   it(\"⑫ AMONT — encaisser le solde fait sortir l'échéance du soll (règ…\n    \u001b[90m283|\u001b[39m     \u001b[35mconst\u001b[39m { v\u001b[33m,\u001b[39m z } \u001b[33m=\u001b[39m \u001b[35mawait\u001b[39m \u001b[34mdecor\u001b[39m()\u001b[33m;\u001b[39m\n    \u001b[90m284|\u001b[39m     \u001b[34mexpect\u001b[39m(\u001b[34mzahlungStatus\u001b[39m(z\u001b[33m,\u001b[39m \u001b[33mHEUTE\u001b[39m))\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[32m\"Überfällig\"\u001b[39m)\u001b[33m;\u001b[39m\n    \u001b[90m   |\u001b[39m                                     \u001b[31m^\u001b[39m\n    \u001b[90m285|\u001b[39m     const paye = await unterkunftZahlungRepository.erfassen(z.id, { be…\n    \u001b[90m286|\u001b[39m     \u001b[34mexpect\u001b[39m(\u001b[34mzahlungStatus\u001b[39m(paye\u001b[33m,\u001b[39m \u001b[33mHEUTE\u001b[39m))\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[32m\"Bezahlt\"\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯\u001b[22m\u001b[39m"
     }
   ],
-  "verdict": "VERTE",
+  "verdict": "ROUGE",
   "perimeter": {
-    "anker": "c2d0de013630d30185a623efb370db9f8245129e",
-    "dateien": 54
+    "integral": true,
+    "grund": "aucune ancre verte connue — on relit tout"
   },
-  "schirm_befund": [
-    {
-      "marche": "P5",
-      "attribution": "SUR",
-      "rapport": "SCHIRM-PORTE-P5.json",
-      "mode": "LOKAL",
-      "joue_le": "2026-08-29T13:21:48.036Z",
-      "gespielt": 4,
-      "uebersprungen": [
-        {
-          "sonde": "chrome-handy-daumen",
-          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-        },
-        {
-          "sonde": "lohn-a1-freigabe-gesperrt",
-          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-        },
-        {
-          "sonde": "lohn-a10-zuschlagregel-loeschen",
-          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-        },
-        {
-          "sonde": "lohn-a11-auszahlung-egale-brutto-moins-abzuege",
-          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-        },
-        {
-          "sonde": "lohn-a12-bord-annee-cloture-retroactive",
-          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-        },
-        {
-          "sonde": "lohn-absenzen-kategorien",
-          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-        },
-        {
-          "sonde": "lohn-ausfallschicht",
-          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-        },
-        {
-          "sonde": "lohn-bord-mois-un-jour",
-          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-        },
-        {
-          "sonde": "lohn-bord-mois-vide-taux-null",
-          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-        },
-        {
-          "sonde": "lohn-bord-taux-virgule",
-          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-        },
-        {
-          "sonde": "lohn-buerolohn-doppelzugehoerigkeit",
-          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-        },
-        {
-          "sonde": "lohn-ecran-oeil",
-          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-        },
-        {
-          "sonde": "lohn-etalon-sechs-flaechen",
-          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-        },
-        {
-          "sonde": "lohn-export-bleibt-deutsch",
-          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-        },
-        {
-          "sonde": "lohn-funktionen-katalog",
-          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-        },
-        {
-          "sonde": "lohn-funktionszusatz-je-mann",
-          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-        },
-        {
-          "sonde": "lohn-grundlohn-berechnung",
-          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-        },
-        {
-          "sonde": "lohn-integritaet-suppression-pendant-export",
-          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-        },
-        {
-          "sonde": "lohn-klaerung",
-          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-        },
-        {
-          "sonde": "lohn-monatsabschluss-datev",
-          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-        },
-        {
-          "sonde": "lohn-nachweis-pdf-vorlage",
-          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-        },
-        {
-          "sonde": "lohn-panne",
-          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-        },
-        {
-          "sonde": "lohn-poids-population",
-          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-        },
-        {
-          "sonde": "lohn-repetition",
-          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-        },
-        {
-          "sonde": "lohn-transversal-konkurrenz",
-          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-        },
-        {
-          "sonde": "lohn-verlauf-temoin",
-          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-        },
-        {
-          "sonde": "lohn-vertragsart-steuerklasse",
-          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-        },
-        {
-          "sonde": "lohn-vorschuss-uebersicht",
-          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-        },
-        {
-          "sonde": "lohn-wortlaut35-psa-code",
-          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-        },
-        {
-          "sonde": "lohn-zuschlaege-kumul",
-          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
-        }
-      ]
-    }
-  ],
   "commit_gruen": "2ee0d09426d5993f42dd0d925d0882fdf632cdde"
 }

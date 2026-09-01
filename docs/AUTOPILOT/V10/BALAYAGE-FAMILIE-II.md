@@ -1,8 +1,8 @@
 # BALAYAGE FAMILLE (ii) : LES EXPORTS SANS LECTEUR DE PRODUCTION
 
-Généré le 2026-08-29 par scripts/v10/balayage/familie-ii.mjs (V10, l'organe des
-balayages). 1991 exports examinés dans 294
-fichiers de production ; 393 candidats sans aucun lecteur de
+Généré le 2026-09-01 par scripts/v10/balayage/familie-ii.mjs (V10, l'organe des
+balayages). 1994 exports examinés dans 294
+fichiers de production ; 394 candidats sans aucun lecteur de
 production hors de leur propre fichier.
 
 AVERTISSEMENT, à relire avant toute action : ceci est une liste de
@@ -92,11 +92,12 @@ suppression sans motif écrit.
 | normPausen | src/lib/lohn.js | 1 |
 | PAUSE_DEF | src/lib/lohn.js | 2 |
 | pauseMinFor | src/lib/lohn.js | 1 |
+| gemerkterBlob | src/lib/lohnsaetze.js | 0 |
 | LOHN_FELDER | src/lib/lohnsaetze.js | 1 |
 | lohnsaetzeLesen | src/lib/lohnsaetze.js | 0 |
 | lohnsaetzeVergessen | src/lib/lohnsaetze.js | 1 |
 | lohnTeil | src/lib/lohnsaetze.js | 1 |
-| STAMMDATEN_KEY | src/lib/lohnsaetze.js | 1 |
+| STAMMDATEN_KEY | src/lib/lohnsaetze.js | 2 |
 | NEULADUNG_SPERRE_MS | src/lib/neuladung.js | 1 |
 | sollNeuLaden | src/lib/neuladung.js | 1 |
 | PLAN_TRENNER | src/lib/planNachricht.js | 3 |

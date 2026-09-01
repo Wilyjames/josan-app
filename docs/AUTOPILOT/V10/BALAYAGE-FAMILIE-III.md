@@ -1,6 +1,6 @@
 # BALAYAGE FAMILLE (iii) : LES PROMESSES CHIFFRÉES SANS MÉCANISME
 
-Généré le 2026-08-29 par scripts/v10/balayage/familie-iii.mjs. 293
+Généré le 2026-09-01 par scripts/v10/balayage/familie-iii.mjs. 293
 fichiers de production ; 3 promesses dont le nombre ne vit
 ni dans le code du fichier ni dans celui de son dossier (chaînes et
 commentaires retirés) ; 145 textes « automatisch » en annexe.
@@ -154,8 +154,8 @@ déclencheur manquant.
 | src/modules/material/bestandslage.js | 294 | Wert des betroffenen Materials — falls dafür schon eine Kostenposition erfasst wurde, muss sie geprüft werden. |
 | src/modules/material/components/MaterialVerfolgung.jsx | 94 | System (automatisch) |
 | src/modules/material/components/MaterialVerfolgung.jsx | 95 | Übergabe seit 14 Tagen nicht bestätigt — automatisch zurück ins Lager |
-| src/modules/material/repository.js | 435 | appelle SEULE, signée « System (automatisch) » : personne n |
-| src/modules/material/repository.js | 764 | ATWS-Anlage (automatisches Warnsystem) |
+| src/modules/material/repository.js | 432 | appelle SEULE, signée « System (automatisch) » : personne n |
+| src/modules/material/repository.js | 761 | ATWS-Anlage (automatisches Warnsystem) |
 | src/modules/projekte/components/ProjekteBereich.jsx | 342 | Nummern im Plan OHNE Projekt — übernehmen legt das Projekt an (nichts geschieht automatisch): |
 | src/modules/projekte/components/ProjekteBereich.jsx | 513 | Passende Baustellen dieses Kunden — übernehmen ordnet ihre Nummern und Namen dem Projekt zu (nichts geschieht  |
 | src/modules/projekte/components/ProjekteBereich.jsx | 587 | Editierbar — das Plan-Ist steht als Vorschlag im Feld; leer = automatisch |

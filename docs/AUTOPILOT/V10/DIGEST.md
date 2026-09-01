@@ -1,28 +1,34 @@
-# V10 · DIGEST (généré le 2026-08-29 12:38)
+# V10 · DIGEST (généré le 2026-09-01 15:50)
 
 L'état du chantier en une page, calculé, jamais tenu à la main.
 
 ÉTAT DES ORGANES : complétude ROUGE (gardes G1/G4/G6/G7) · Porte
-ROUGE (DEPLOY, 2026-08-29 11:59) · Œil VERT · SCHIRM VERT (PRODUKTION).
+ROUGE (CONTROLE, 2026-09-01 14:23) · Œil VERT · SCHIRM VERT (PRODUKTION).
 
 DOSSIERS : 26/26 rédigés.
 
 PRÉ-PHASE CORRECTIONS : 21 lignes ouvertes héritées de la v6
-(détail : VORPHASE.md), plus l'ADOPTION du worker 88 : 45 fichiers
+(détail : VORPHASE.md), plus l'ADOPTION du worker 88 : 49 fichiers
 modifiés non commités dans l'arbre :
+  docs/AUTOPILOT/V10/BALAYAGE-FAMILIE-I.md
+  docs/AUTOPILOT/V10/BALAYAGE-FAMILIE-II.md
+  docs/AUTOPILOT/V10/BALAYAGE-FAMILIE-III.md
+  docs/AUTOPILOT/V10/DIGEST.md
   docs/AUTOPILOT/V10/INSTRUIT/ARBEIT.md
   docs/AUTOPILOT/V10/INSTRUIT/R01.md
   docs/AUTOPILOT/V10/INSTRUIT/R07.md
   docs/AUTOPILOT/V10/INSTRUIT/R08.md
   docs/AUTOPILOT/V10/INSTRUIT/R11.md
   docs/AUTOPILOT/V10/INSTRUIT/R12.md
+  docs/AUTOPILOT/V10/MIGRATIONS-WACHE-LETZTER-LAUF.json
+  docs/AUTOPILOT/V10/MOBIL-LETZTER-LAUF.json
   docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json
+  docs/AUTOPILOT/V10/PORTE-LETZTER-LAUF.json
   docs/AUTOPILOT/V10/REGISTER/KONSTATE.jsonl
   docs/AUTOPILOT/V10/SCHIRM-LETZTER-LAUF.json
+  docs/AUTOPILOT/V10/VOLLSTAENDIGKEIT.md
+  docs/AUTOPILOT/V10/VORPHASE.md
   docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md
-  r12-test74-A-ereignis.jpeg
-  r12-test74-B-kfzkosten.jpeg
-  r12-test74-D-fahrten-scan-alle.jpeg
   v10-n382-chrome-antraege-handy.jpeg
   v10-n382-chrome-fahrzeugliste-handy.jpeg
   v10-n382-chrome-material-handy.jpeg
@@ -47,14 +53,12 @@ modifiés non commités dans l'arbre :
   v10-r01-a9-lohn-monat-module-tablette.jpeg
   v10-r01-a9-lohn-nachweis-p-r01-vollzeit-tablette.jpeg
   v10-r01-test45-absenzen-kategorien.jpeg
-  v10-r01-test46-vertragsart-steuerklasse.jpeg
   v10-r01-test48-zuschlaege-kumul.jpeg
   v10-r01-test49-ausfallschicht.jpeg
   v10-r01-test51-klaerung.jpeg
   v10-r01-test53-legacy-lohn-grundlage.jpeg
   v10-r01-test53-lohn-monat-datev.jpeg
   v10-r01-transversal-integrite-suppression-export.jpeg
-  scripts/v10/oeil/r12-test74-rejeu-lecture-probe.mjs
 
 FICHIERS DE WILFRID, jamais touchés par le chantier : .claude/launch.json,
 package.json, package-lock.json, capacitor.config.json, la Stellungnahme.
