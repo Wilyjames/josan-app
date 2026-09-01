@@ -6007,3 +6007,32 @@ select, lien) qui mene au meme etat, ou, a defaut, d'ecrire un
 `page.evaluate` cible sur le selecteur CSS exact plutot que sur du texte.
 Un dossier peut ainsi rester bloque plusieurs ticks sur un geste qui
 existe deja, sous une autre porte, dans le meme ecran.
+
+## 01.09 : quatre morts au timeout, et le dossier n'etait pas gros
+
+n429 est mort quatre fois, et les quatre mises de cote portent le meme
+motif : « trop gros pour un tick de 75 min, a decouper ou a reprendre
+autrement ». Le motif etait faux. Le defaut tenait dans une seule ligne
+de `lohnsaetze.js`, et son correctif dans trois. Ce qui etait trop gros,
+ce n'etait pas le defaut : c'etait la BOUCLE COMPLETE qu'un tick croyait
+devoir fermer, jusqu'a la preuve d'ecran en production.
+
+CE QUI BLOQUAIT VRAIMENT. La preuve d'ecran exige un deploiement ; le
+deploiement exige huit marches vertes ; et la Porte etait ROUGE sur un
+territoire ETRANGER (P2 vitest, n316 Unterkunft) que ce dossier n'avait
+ni le droit ni le mandat de reparer. Un tick qui vise la boucle entiere
+se retrouve donc a attendre une porte qui ne lui appartient pas, il
+cherche, il tourne, il meurt au plafond, et la serie conclut « dossier
+trop gros ». La mise de cote se reconduit, le palier s'espace, et un
+correctif de trois lignes attend trois jours.
+
+LA REGLE QUI EN SORT. Quand un dossier meurt deux fois de suite, ne pas
+relire le fait en se demandant s'il est gros : relire la CHAINE DE
+PREUVE et chercher le maillon qui n'appartient pas au territoire. S'il
+y en a un, la decoupe est deja ecrite par la chaine elle-meme. On finit
+tout ce qui est en amont du maillon etranger, on le prouve, et on depose
+le reste en konstat autonome dont le motif nomme le maillon et le geste
+unique qui le levera. Un tick de jugement qui rend un banc rouge-avant,
+un correctif et un banc vert a fini une part entiere, meme si l'ecran de
+production n'a pas pu etre joue : ce qui reste est un dossier, pas un
+echec.

@@ -112,8 +112,20 @@ export function darfLohnsaetze(drole) {
 let letzteLohnsaetze = null;
 export const gemerkteLohnsaetze = () => letzteLohnsaetze;
 export function lohnsaetzeMerken(ls) { letzteLohnsaetze = ls; return ls; }
-/** Uniquement pour les bancs : repartir d'une page neuve. */
-export function lohnsaetzeVergessen() { letzteLohnsaetze = null; }
+
+// Ce que CETTE page croit être DANS le magasin pour le blob — le blob BRUT,
+// tel qu'il a été lu ou tel qu'elle vient de l'écrire, jamais une version
+// retouchée. Sert à ne pas redéposer un blob que personne n'a changé (n°429).
+// Pourquoi le blob BRUT et pas `ohneLohnTeil` de lui : tant que la migration
+// de données n'a pas couru, le blob porte ENCORE des taux (garde-fou ③) ; en
+// comparant au brut, la première sauvegarde le trouve différent, l'écrit
+// nettoyé, et ce n'est qu'ENSUITE que les écritures s'élident. La serrure du
+// n°370 se referme donc toujours d'elle-même, avant toute économie.
+let letzterBlob = null;
+export const gemerkterBlob = () => letzterBlob;
+/** Uniquement pour les bancs : repartir d'une page neuve — donc sans AUCUNE
+ *  des deux mémoires, sinon la page « neuve » se souviendrait du blob. */
+export function lohnsaetzeVergessen() { letzteLohnsaetze = null; letzterBlob = null; }
 
 /** Lecture de la clé de paie seule (et mémorisation). */
 export async function lohnsaetzeLesen() {
@@ -125,6 +137,7 @@ export async function lohnsaetzeLesen() {
  *  dessus (`normSd(null)`, `sdRoh || {mitarbeiter:[]}`). */
 export async function stammdatenLesen() {
   const [sd, ls] = await Promise.all([sGet(STAMMDATEN_KEY, null), lohnsaetzeLesen()]);
+  letzterBlob = sd;                    // n°429 : ce que le magasin porte, brut
   return verschmelzen(sd, ls);
 }
 
@@ -137,6 +150,19 @@ export async function stammdatenLesen() {
  *  de l'écriture »). Les deux formes sont donc lues ici ; ne lire que le
  *  jet laisserait le blob partir alors que les taux n'ont pas tenu, ce
  *  qui est exactement la disparition silencieuse qu'on veut empêcher. */
+/*  ⑤ ON NE REDÉPOSE PAS UN BLOB QUE PERSONNE N'A CHANGÉ — défaut n°429,
+ *  mesuré en production le 29.08 (K-0361, trois mesures indépendantes).
+ *  Le blob partait INCONDITIONNELLEMENT, hors du `if` ci-dessous : régler
+ *  UN taux depuis l'écran Stundenlöhne réécrivait aussi, à chaque fois,
+ *  les 69 salariés à l'octet près. Deux dégâts, l'un visible et l'autre
+ *  pas : le bandeau hors ligne compte des CLÉS en attente et annonçait
+ *  « 2 Änderungen warten » à qui n'avait touché qu'une case ; et chaque
+ *  geste du rôle `lohn` doublait le trafic d'écriture sur la clé même que
+ *  le rôle `verwaltung` édite en parallèle — donc la fenêtre de collision
+ *  du n°428. L'ORDRE du garde-fou ② n'a pas bougé : la question n'a jamais
+ *  été l'ordre des deux écritures, mais leur NOMBRE. Et l'élision ne
+ *  s'appuie JAMAIS sur une mémoire absente — sans lecture préalable, on
+ *  écrit comme avant.  Banc : `__tests__/n429-ein-feld-geaendert-…`. */
 export async function stammdatenSchreiben(sd, { schreiben, drole }) {
   if (darfLohnsaetze(drole)) {
     const neu = lohnTeil(sd);
@@ -144,5 +170,12 @@ export async function stammdatenSchreiben(sd, { schreiben, drole }) {
     if (ok === false) throw new Error("Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.");
     lohnsaetzeMerken(neu);
   }
-  return schreiben(STAMMDATEN_KEY, ohneLohnTeil(sd));
+  const blob = ohneLohnTeil(sd);
+  // Rien a deposer : le magasin porte DEJA exactement cela (n°429).
+  if (letzterBlob !== null && JSON.stringify(blob) === JSON.stringify(letzterBlob)) return true;
+  const ok = await schreiben(STAMMDATEN_KEY, blob);
+  // Un refus (`false`, n°119) ne devient jamais une memoire d'ecriture : le
+  // geste refait doit repartir. Un jet, lui, n'arrive pas jusqu'ici.
+  if (ok !== false) letzterBlob = blob;
+  return ok;
 }
