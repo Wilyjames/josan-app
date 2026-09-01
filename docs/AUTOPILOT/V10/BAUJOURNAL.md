@@ -5906,3 +5906,40 @@ après le seul `KONSTATE.jsonl`. Et les captures d'un test VERT sont des
 preuves à part entière du reste de l'écran : quand un défaut voisin est
 nommé plus tard, elles se relisent, et elles datent souvent le fait plus
 tôt que celui qui l'a découvert.
+
+
+## 01.09.2026 (K-1084, MESURE) : `timeout` (GIT-BASH/WINDOWS) NE TUE PAS L'ARBRE NODE/PUPPETEER/CHROME -- UN PROBE JETABLE PEUT SURVIVRE A L'OUTIL QUI CROIT L'AVOIR ARRETE
+
+CE QUI A ETE TROUVE. Un tick R08, cherchant a mesurer si la blockade
+K-1061 (« aucun ecran authentifie jouable ») tenait encore, a lance une
+sonde jetable (`scripts/v10/tmp/`) contre le pilote partage `fahrer.mjs`
+via `timeout 90 node ...` en git-bash. L'outil de commande a rendu la
+main apres 90 s en signalant l'echec (code 124), comme si le processus
+etait mort. Il ne l'etait pas : le SIGTERM de `timeout` n'a pas atteint
+l'arbre `node` -> `puppeteer` -> `chrome.exe`, qui a continue, sous des
+PID neufs, a interroger et reprendre l'ecluse partagee `CHROME.lock`
+pendant plusieurs minutes -- deux orphelins successifs du verrou en ont
+resulte (`fahrer-13476` puis `fahrer-6764`/`fahrer-6816`).
+
+CE QUE CA A COUTE. Pour nettoyer ce qu'il croyait etre son propre
+orphelin, le tick a du distinguer, PID par PID via
+`Get-CimInstance Win32_Process` (colonne `CommandLine`), les processus
+legitimes (le superviseur `ronde.mjs`, son enfant `schirm.mjs`, un tick
+concurrent distinct `k0986-regarde.mjs`) des siens. Pendant une fenetre
+d'environ deux minutes, sept `chrome.exe` ont ete arretes en bloc sans
+certitude absolue qu'aucun n'appartenait a une mesure concurrente en
+cours -- une vraie deviation de la regle de non-interference (Wortlaut
+187 : l'arbre, et ici l'ecluse, se partagent entre workers), nommee ici
+plutot que passee sous silence.
+
+LA REGLE QUI EN SORT. `timeout` de git-bash sur Windows n'est PAS une
+garantie de fin de processus pour un arbre qui lance ses propres enfants
+(node relance par puppeteer, qui relance chrome.exe) : il termine au
+mieux le processus de tete, jamais ses descendants. Un probe jetable
+contre `fahrer.mjs` doit fermer son navigateur lui-meme, dans un
+`finally` (`schliessen()`), et ne JAMAIS compter sur l'outil appelant
+pour couper l'arbre a sa place. Si l'outil appelant doit malgre tout
+couper court, la seule mesure sure est de RELIRE les PID vivants par
+leur `CommandLine` (jamais par leur seul numero, qui peut avoir change
+de porteur) avant d'arreter quoi que ce soit sur une ecluse partagee par
+plusieurs mesureurs concurrents.
