@@ -1,10 +1,12 @@
 {
-  "joue_le": "2026-09-02T15:32:58.420Z",
-  "verdikt": "GRUEN",
-  "gruende": [],
-  "migrationen_depot": 51,
-  "migrationen_basis": 51,
-  "abdruck": "f30391f077f55b6ed696c1e50d744e816964c1f32b278033115d1f070249a75b",
+  "joue_le": "2026-09-02T17:12:55.787Z",
+  "verdikt": "REFERENZ_EVOLUTION",
+  "gruende": [
+    "empreinte changee, expliquee par 2 migration(s) nouvelle(s) du depot : 20260902180000, 20260902190000"
+  ],
+  "migrationen_depot": 53,
+  "migrationen_basis": 53,
+  "abdruck": "6e27776a48da270dcdb5829d24adde5862cc4fc6fae780dfda283190dc65321a",
   "grants": 552,
   "rls": 74,
   "policies": 128

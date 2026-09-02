@@ -1,8 +1,8 @@
 # BALAYAGE FAMILLE (ii) : LES EXPORTS SANS LECTEUR DE PRODUCTION
 
 Généré le 2026-09-02 par scripts/v10/balayage/familie-ii.mjs (V10, l'organe des
-balayages). 2003 exports examinés dans 294
-fichiers de production ; 395 candidats sans aucun lecteur de
+balayages). 2007 exports examinés dans 294
+fichiers de production ; 397 candidats sans aucun lecteur de
 production hors de leur propre fichier.
 
 AVERTISSEMENT, à relire avant toute action : ceci est une liste de
@@ -291,6 +291,7 @@ suppression sans motif écrit.
 | EFFIZIENZ_WORT | src/modules/fuhrpark/effizienz.js | 1 |
 | effizienzRegelnMitStandard | src/modules/fuhrpark/effizienz.js | 1 |
 | PROTOKOLL_ART | src/modules/fuhrpark/logic.js | 0 |
+| TUEV_ABGELAUFEN_MARKE | src/modules/fuhrpark/logic.js | 1 |
 | TUEV_STUFEN | src/modules/fuhrpark/logic.js | 1 |
 | zielAdresseVon | src/modules/kraftstoff/hooks.js | 0 |
 | adresseGenau | src/modules/kraftstoff/logic.js | 3 |
@@ -351,6 +352,7 @@ suppression sans motif écrit.
 | rueckgabeFaelligBasis | src/modules/notifications/ereignisse.js | 3 |
 | STORNO_STATUS | src/modules/notifications/ereignisse.js | 2 |
 | stornoLabel | src/modules/notifications/ereignisse.js | 1 |
+| UEBERGABE_FEHL_PRAEFIX | src/modules/notifications/ereignisse.js | 1 |
 | UEBERNOMMEN_PRAEFIX | src/modules/notifications/ereignisse.js | 1 |
 | uebernommenBasis | src/modules/notifications/ereignisse.js | 0 |
 | AKTION_KINDS | src/modules/notifications/logic.js | 3 |
