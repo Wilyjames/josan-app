@@ -69,22 +69,56 @@ function sautMitGrund(nom, motif) {
 // un « UNKNOWN » general, qui ferait rejouer de vrais rouges.
 const KOLLISION = /ENOENT|no such file or directory|EBUSY|EPERM.*open|UNKNOWN.*open|file changed as we read|cannot find module.*tmp/i;
 
+// ============================================================
+//  02.09 — LA REGLE CI-DESSUS NOMMAIT DEUX CAS ET N'EN TENAIT QU'UN.
+//
+//  `KOLLISION` est un motif de TEXTE : il attrape le second fantome du
+//  28.08 (ENOENT sur un jetable efface pendant le lint), jamais le
+//  premier — « vitest rouge sur un test qu'un worker ECRIVAIT ». Celui-la
+//  ne rend pas d'erreur d'entree-sortie : il rend une assertion ratee,
+//  un texte ordinaire. Et il ne FAUT PAS l'attraper par le texte, sous
+//  peine de laisser passer de vrais defauts (le banc ㊻ le garde).
+//
+//  MESURE QUI L'A PAYE : Porte de 13:30:33Z ce jour, P2 vitest ROUGE,
+//  aucune reprise, sur une assertion du banc n429 qui lit une chaine
+//  presente et dans HEAD et dans l'arbre — donc non falsifiable par le
+//  code, seulement par la lecture du fichier pendant qu'un worker
+//  vivant le reecrivait (mtime 13:37:56Z, en pleine marche). Rejoue
+//  seul a 13:41:34Z, sans qu'une ligne bouge : 11/11 VERT. Un
+//  deploiement sain est reste bloque. C'est le fait K-0105, « la Porte
+//  est ROUGE au rejeu de cadence », mis de cote cinq fois.
+//
+//  LA SECONDE SIGNATURE EST UN FAIT, PAS UNE RESSEMBLANCE : l'arbre
+//  a-t-il bouge PENDANT la marche ? On l'empreinte avant, on le relit
+//  apres (scripts/v10/porte/baumbewegung.mjs). Rien n'est desserre :
+//  la reprise reste UNE, un vrai defaut echoue toujours deux fois, et
+//  elle s'ECRIT au rapport en nommant les fichiers qui ont bouge.
+// ============================================================
+const { abdruck, gewandert } = await import("./baumbewegung.mjs");
+const OHNE_GIT = "git n'a pas repondu : impossible de dire si l'arbre a bouge — on rejoue plutot que de bloquer";
+
 function etape(nom, commande, args, options = {}) {
   const debut = Date.now();
   process.stdout.write(`  ${nom} ... `);
+  const vorher = abdruck(repo);
   let r = spawnSync(commande, args, {
     cwd: repo, shell: true, encoding: "utf8",
     maxBuffer: 64 * 1024 * 1024, ...options,
   });
   let reprise = null;
-  if (r.status !== 0 && KOLLISION.test((r.stdout || "") + (r.stderr || ""))) {
-    const signe = (((r.stdout || "") + (r.stderr || "")).match(KOLLISION) || [""])[0];
+  const texte = (r.stdout || "") + (r.stderr || "");
+  const bewegt = r.status === 0 ? [] : gewandert(repo, vorher);
+  if (r.status !== 0 && (KOLLISION.test(texte) || bewegt === null || bewegt.length)) {
+    const signe = (texte.match(KOLLISION) || [""])[0]
+      || (bewegt === null ? OHNE_GIT : `l'arbre a bouge pendant la mesure (${bewegt.length} fichier(s))`);
     process.stdout.write(`(collision « ${signe} » — on rejoue une fois) `);
     r = spawnSync(commande, args, {
       cwd: repo, shell: true, encoding: "utf8",
       maxBuffer: 64 * 1024 * 1024, ...options,
     });
-    reprise = { motif: signe, verdict_apres: r.status === 0 ? "vert" : "ROUGE" };
+    reprise = { motif: signe, verdict_apres: r.status === 0 ? "vert" : "ROUGE",
+      ...(bewegt === null ? { attribution: "INCONNUE" }
+        : bewegt.length ? { attribution: "SUR", gewandert: bewegt.slice(0, 12) } : {}) };
   }
   const duree = Math.round((Date.now() - debut) / 1000);
   const ok = r.status === 0;

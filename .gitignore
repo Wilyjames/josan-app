@@ -40,3 +40,10 @@ docs/AUTOPILOT/local/
 # 02.09 : les dossiers instruits sont REGENERES a chaque mesureur (greffier --dossier) ;
 # suivis par git, ils salissaient l arbre en permanence (225 commits « redispatch »).
 docs/AUTOPILOT/V10/INSTRUIT/
+
+# 02.09 : un couloir de profil Chrome n'a RIEN a faire dans le depot. Le
+# pool le pose hors de l'arbre (profil-couloir.mjs : ~/JosanV10/couloirs/),
+# mais une sonde qui passe un chemin RELATIF a Chrome en fabrique un ici :
+# 209 fichiers sous scripts/, salissant l'ADOPTER de tout worker suivant et
+# offerts au lint integral de P1. Ignore, il ne peut plus ni l'un ni l'autre.
+scripts/v10/couloirs/
