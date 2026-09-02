@@ -413,6 +413,21 @@ describe("v10 · moteur KETTE — les pieces sont reellement cablees", () => {
 //  reserve. La faute n'est pas au worker : il a obei. Elle est a
 //  l'instruction, qui ne servait pas le deja-vu.
 // ============================================================
+// LE BUDGET DE CES TROIS BANCS EST CELUI D'UNE LECTURE, PAS D'UN CALCUL
+// (02.09, K-1027). Ils appellent `vorbefund`, qui lit les quatorze memoires
+// de la campagne : 7,62 Mo et 58 797 lignes ce jour, et une ligne de plus a
+// chaque tick — le corpus ne redescend jamais, un registre est append only.
+// Les 20 s par defaut de vitest sont le budget d'un test unitaire ; elles
+// ont ete depassees dans la suite COMPLETE (P2 ROUGE, lauf de 18:06, ⑱ et
+// ⑱bis), alors que le meme fichier joue seul tient en 2,3 s. Rien n'avait
+// change dans le code mesure : huit workers se partageaient une machine a
+// 0,38 Go libre sur 7,21. Le repli de la memoire est desormais mis en cache
+// (instruktion.mjs), ce qui divise le cout par appel ; on nomme ici en plus
+// le budget que ces trois-la meritent, pour que la Porte cesse de rougir
+// sur la taille du registre au lieu de rougir sur l'application.
+const BUDGET_MEMOIRE = 120_000;
+
+
 describe("v10 · moteur KETTE — l'instruction sert le deja-vu (n372)", () => {
   const SRC = (p) => readFileSync(join(RACINE, p), "utf8");
 
@@ -421,7 +436,7 @@ describe("v10 · moteur KETTE — l'instruction sert le deja-vu (n372)", () => {
     const trouve = vorbefund("n371|la-grille-urlaub-est-decochee-sur-tous-les-contrats-non-vollzeit");
     expect(trouve.length, "le 17.08 l'avait ecrit noir sur blanc").toBeGreaterThan(0);
     expect(trouve.map((h) => h.datei).join(" ")).toContain("docs/TEST-ULTIME/");
-  });
+  }, BUDGET_MEMOIRE);
 
   // 27.08 · n374 — LE TEMOIN NEGATIF S'EST AUTO-DETRUIT. La marche
   // exigeait `[]` sur une clef inventee, ecrite ici en toutes lettres. Puis
@@ -442,7 +457,7 @@ describe("v10 · moteur KETTE — l'instruction sert le deja-vu (n372)", () => {
       expect(`${h.datei}:${h.zeile} — ${h.text}`, "une coincidence n'est pas un souvenir")
         .toContain(nu);
     }
-  });
+  }, BUDGET_MEMOIRE);
 
   // n375 — LA MESURE QUI SURVIT A SON PROPRE RECIT : la clef temoin est
   // ASSEMBLEE ici, jamais ecrite d'un seul tenant, et le banc verifie
@@ -467,7 +482,7 @@ describe("v10 · moteur KETTE — l'instruction sert le deja-vu (n372)", () => {
     const propre = CANDIDATES.map((mots) => mots.join("-")).find((c) => !memoires.includes(c));
     expect(propre, "toutes les clefs temoins ont fini citees : en ajouter une neuve a CANDIDATES").toBeTruthy();
     expect(vorbefund(`n999|la-${propre}`), `la clef temoin etait « ${propre} »`).toEqual([]);
-  });
+  }, BUDGET_MEMOIRE);
 
   it("⑲ le Greffier le SERT au worker — sans quoi la regle serait juste et personne ne l'appellerait", () => {
     const greffier = SRC("scripts/v10/greffier/greffier.mjs");

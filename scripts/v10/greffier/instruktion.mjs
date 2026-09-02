@@ -16,7 +16,7 @@
 //  dont le concept s'elabore avec Wilfrid.
 // ============================================================
 
-import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, statSync } from "node:fs";
 import { execSync } from "node:child_process";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -56,6 +56,44 @@ export function clauseVerbatim(nummer) {
 //  decide ce qui a CHANGE depuis.
 // ============================================================
 const PLIE = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+// ---- LA MEMOIRE NE SE PLIE QU'UNE FOIS (02.09, K-1027) ----
+//  Le deja-vu relisait et REPLIAIT les quatorze memoires a CHAQUE appel :
+//  7,62 Mo et 58 797 lignes normalisees en NFD, autant de chaines neuves,
+//  a chaque clef interrogee. Tant que le corpus etait petit, nul ne l'a vu.
+//  Il grossit maintenant a chaque tick — KONSTATE.jsonl seul pese 2,65 Mo —
+//  et la facture est devenue visible la ou elle fait le plus mal : dans la
+//  suite complete, ou huit workers vitest se partagent une machine mesuree
+//  ce jour a 0,38 Go libre sur 7,21 (5,3 %). Les bancs ⑱ et ⑱bis, qui
+//  tiennent en 2,3 s quand leur fichier tourne seul, ont depasse les 20 s
+//  du budget par defaut et rendu la Porte ROUGE (P2, lauf de 18:06). Le
+//  code mesure n'avait pas bouge : c'est le REGISTRE qui avait grandi.
+//
+//  On plie donc une fois par processus, et le pli tient tant que le fichier
+//  n'a pas change — mtime ET taille, car un registre append only grossit a
+//  chaque ligne. Un tick qui ECRIT au registre puis relit voit bien son
+//  ecriture : la clef du cache change avec elle.
+const PLIS = new Map();
+function memoirePliee(datei) {
+  const chem = join(repo, datei);
+  // `existsSync` d'abord, et le `stat` HORS de tout catch : une memoire
+  // absente est un fait normal (les registres naissent vides), mais une
+  // faute de programmation ici doit CRIER. Ecrit apres l'avoir paye : le
+  // premier jet enveloppait `statSync` d'un `catch { return null; }`, et
+  // l'import manquant est remonte en ReferenceError que ce catch avalait —
+  // le deja-vu rendait zero souvenir sur TOUTES les clefs, sans un mot.
+  if (!existsSync(chem)) return null;
+  const st = statSync(chem);
+  const cle = st.mtimeMs + ":" + st.size;
+  const vu = PLIS.get(datei);
+  if (vu && vu.cle === cle) return vu;
+  let brut;
+  try { brut = readFileSync(chem, "utf8").split(/\r?\n/); } catch { return null; }
+  const frais = { cle, brut, plie: brut.map(PLIE) };
+  PLIS.set(datei, frais);
+  return frais;
+}
+
 const STOPP = new Set(["la", "le", "les", "des", "de", "du", "un", "une", "et", "est", "sur",
   "tous", "toutes", "dans", "pour", "par", "aux", "avec", "qui", "que", "quoi", "son", "sa",
   "ses", "pas", "plus", "cette", "ce", "sans", "non", "sont", "leur", "elle", "mais", "encore",
@@ -114,18 +152,18 @@ export function vorbefund(schluessel, { max = 10, ausser = null } = {}) {
   const seuil = Math.max(3, Math.ceil(mots.length * 0.6));
   const trouve = [];
   for (const datei of MEMOIRES) {
-    let brut;
-    try { brut = lire(datei); } catch { continue; }
-    brut.split(/\r?\n/).forEach((ligne, i) => {
-      if (ausser && ligne.includes(ausser)) return;   // jamais l'entree elle-meme
-      const plie = PLIE(ligne);
-      const { score, ou } = densite(plie, mots);
-      if (score < seuil) return;
+    const memoire = memoirePliee(datei);
+    if (!memoire) continue;
+    for (let i = 0; i < memoire.brut.length; i++) {
+      const ligne = memoire.brut[i];
+      if (ausser && ligne.includes(ausser)) continue;   // jamais l'entree elle-meme
+      const { score, ou } = densite(memoire.plie[i], mots);
+      if (score < seuil) continue;
       // Le passage QUI a repondu, pas la tete de la ligne (n375).
       const debut = Math.max(0, ou - 60);
       const text = (debut ? "…" : "") + ligne.slice(debut, debut + 300).trim() + (ligne.length > debut + 300 ? "…" : "");
       trouve.push({ datei, zeile: i + 1, score, text });
-    });
+    }
   }
   return trouve.sort((a, b) => b.score - a.score || a.datei.localeCompare(b.datei)).slice(0, max);
 }
