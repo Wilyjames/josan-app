@@ -124,7 +124,7 @@ describe("R25 · le drapeau LOCAL et le drapeau SERVEUR peuvent diverger", () =>
 //  A6 / A10 — CE QUE LE MONDE PARALLELE GARDE ENTRE DEUX BRANCHEMENTS
 // ============================================================
 describe("R25 · la photographie ne remplace que ce qui existe dans le reel", () => {
-  it.fails("un magasin absent du reel garde les donnees de la demo PRECEDENTE — le nouveau monde parallele s'ouvre avec les tests d'hier", async () => {
+  it("un magasin absent du reel garde les donnees de la demo PRECEDENTE — le nouveau monde parallele s'ouvre avec les tests d'hier", async () => {
     // NAISSANCE DU FAIT. global.js:89-90 promet : « L'espace demo: reste en
     // place (le prochain branchement le re-photographie) ». La copie, elle,
     // est conditionnelle : `if (v != null) { await sSet("demo:" + k, v); }`

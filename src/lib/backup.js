@@ -6,8 +6,28 @@
 //
 //  Le backup est une PHOTO du KV : aucune donnée n'est envoyée ailleurs — le
 //  fichier reste chez l'utilisateur (téléchargement local du navigateur).
+//
+//  02.09.2026 — LES 32 AGENTS ONT MESURÉ DIX DÉFAUTS DANS CE FICHIER, et
+//  Wilfrid a tranché les règles le même soir. Ce qui change, en une ligne
+//  chacun, avec la clef du registre :
+//   · la photo dit de quel MONDE elle vient, et une photo de la démo ne rentre
+//     jamais dans le réel (Q43, K-1525) ;
+//   · la porte relit la VERSION du fichier et refuse un `keys` qui n'est pas
+//     un objet (Q04, R26 ⒭⒮) ;
+//   · une photo du VIDE n'écrase jamais une photo pleine — ni au reset des
+//     tableaux, ni au Werksreset (R26 ⒜⒝⒞) ;
+//   · la remise à zéro des tableaux garde le DROIT à congé et les PAPIERS
+//     (Q46, Q47), et ne jette plus les champs qu'elle ne connaît pas (⒩) ;
+//   · la sauvegarde du Werksreset a un chemin de retour, et le refus ne
+//     ment plus (R26 ⒟⒠⒡) ;
+//   · l'effacement des protocoles prend sa sauvegarde et laisse sa trace
+//     (R26 ⒫⒬) ;
+//   · la restauration REND l'état de la photo : ce qui est né après part,
+//     les blobs s'écrivent avant leurs index, et une restauration coupée dit
+//     où elle s'est arrêtée (SPEICHER ⑭⑯, R26 ⒢⒣⒤⒥).
 // ============================================================
-import { sGet, sSet } from "./storage.js";
+import { sGet, sSet, DEMO, istGlobalDemo } from "./storage.js";
+import { logEreignis } from "./verlauf.js";
 
 // Sidecars state:* connus (miroir des *_KEY des modules). Un state:* inconnu
 // (nouveau module) n'est pas perdu : sammleBackup complète avec plan:* + app:*.
@@ -86,6 +106,13 @@ export const BACKUP_KEYS = [...STATE_KEYS, ...ZUSATZ_BACKUP_KEYS];
 export const BACKUP_VERSION = 2;
 export const ADMIN_RESET_AUDIT_KEY = "state:admin_reset_audit";
 export const AUTO_RESET_BACKUP_KEY = "backup:admin_reset:latest";
+// R26 ⒟⒡ (02.09) : la photo du Werksreset vivait sous une clé que ce fichier
+// ne connaissait pas — aucun chemin de retour ne la citait. Elle est nommée
+// ici, où vivent les chemins de retour ; demo/global.js l'importe.
+export const WERKSRESET_BACKUP_KEY = "backup:werksreset:latest";
+
+/** Le monde d'où vient une photo : la démo globale OU la démo locale. */
+const aktuelleWelt = () => ((istGlobalDemo() || DEMO) ? "demo" : "real");
 
 // Formes vides attendues par les lecteurs legacy et les repositories v2.
 // Ne jamais enregistrer `null` lors d'un reset : plusieurs vues utilisent
@@ -153,6 +180,10 @@ export async function sammleBackup() {
     app: "josan-cockpit",
     typ: "backup",
     version: BACKUP_VERSION,
+    // Q43 (02.09) : la photo DIT de quel monde elle vient. Sans ce mot, une
+    // sauvegarde prise pendant la démo était restaurable dans la production —
+    // et le reset de septembre aurait pu être défait par un fichier de test.
+    welt: aktuelleWelt(),
     erstelltAm: new Date().toISOString(),
     wochen: (index || []).length,
     schluessel: nichtLeer.length,
@@ -181,6 +212,24 @@ export async function backupHerunterladen() {
   return bk;
 }
 
+// ============================================================
+//  R26 ⒜⒝⒞ (02.09) — UNE PHOTO DU VIDE N'ÉCRASE JAMAIS UNE PHOTO PLEINE.
+//  Le geste rejoué (le navigateur rame, l'admin reclique) photographiait
+//  l'app DÉJÀ VIDÉE par-dessus la seule photo récupérable, et la
+//  restauration rendait ensuite une app vide en affichant un succès. On
+//  compare ce que la photo neuve PORTE (`schluessel`, les clés non vides) à
+//  ce que la photo en place porte : la plus pleine reste. Rend la photo qui
+//  fait foi, et dit si elle est neuve.
+// ============================================================
+export async function sicherungAblegen(key, neu) {
+  const alt = await sGet(key, null);
+  const altN = alt && typeof alt === "object" ? (+alt.schluessel || 0) : -1;
+  const neuN = +neu.schluessel || 0;
+  if (alt && altN > neuN) return { backup: alt, neu: false, behalten: true };
+  await sSet(key, neu);
+  return { backup: neu, neu: true, behalten: false };
+}
+
 /** Remise à zéro de tous les tableaux opérationnels. Le planning, les semaines,
  * les Stammdaten, les profils Disposition et les réglages UI restent intacts.
  * Le matériel conserve son inventaire et ses réglages QR, mais son activité est
@@ -190,40 +239,56 @@ export async function dashboardsZuruecksetzen({ wer, grund } = {}) {
   const g = String(grund || "").trim();
   if (!g) throw new Error("Grund ist Pflicht");
   // La photo automatique permet à l'admin de revenir exactement à l'état
-  // précédent, même si aucun fichier n'a été téléchargé manuellement.
-  const backup = await sammleBackup();
-  await sSet(AUTO_RESET_BACKUP_KEY, backup);
+  // précédent, même si aucun fichier n'a été téléchargé manuellement — et
+  // depuis le 02.09, un second clic ne l'écrase plus avec une photo du vide.
+  const { backup, behalten } = await sicherungAblegen(AUTO_RESET_BACKUP_KEY, await sammleBackup());
   // Bloc 27b (audit P12) : l'HISTORIQUE des resets précédents doit survivre —
   // on le lit AVANT le vidage, sinon chaque reset effaçait la trace du
   // précédent et l'audit ne montrait jamais que le dernier acte.
   const auditVorher = await dashboardResetAudit();
-  const behalten = new Set(["state:dispoprofiles", "state:lohnkonfig"]);
+  // Q47 (02.09) : la Personalakte porte les FICHIERS des papiers et le journal
+  // des accès médicaux — les papiers survivent, elle survit avec eux.
+  const behaltenKeys = new Set(["state:dispoprofiles", "state:lohnkonfig", "state:personalakte"]);
   let anzahl = 0;
   for (const k of STATE_KEYS) {
-    if (behalten.has(k)) continue;
+    if (behaltenKeys.has(k)) {
+      // gardé tel quel — mais jamais laissé à null : les vues font .filter/.map
+      if ((await sGet(k, null)) == null) await sSet(k, resetDefault(k));
+      continue;
+    }
     if (k === "state:material") {
       const m = await sGet(k, {});
-      await sSet(k, { inventar: (m && m.inventar) || [], qrEinzelKategorien: (m && m.qrEinzelKategorien) || {},
+      await sSet(k, { ...(m || {}), inventar: (m && m.inventar) || [], qrEinzelKategorien: (m && m.qrEinzelKategorien) || {},
         bewegungen: [], rueckgaben: [], vorschlagEntscheidungen: {}, audit: [] });
     } else if (k === "state:fuhrpark") {
       const s = await sGet(k, {});
-      await sSet(k, { fahrzeuge: s?.fahrzeuge || [], einstellungen: s?.einstellungen || {},
+      await sSet(k, { ...(s || {}), fahrzeuge: s?.fahrzeuge || [], einstellungen: s?.einstellungen || {},
         versicherungen: s?.versicherungen || [], zuordnungen: [], ereignisse: [], kfzKosten: [] });
     } else if (k === "state:verwaltung") {
+      // Q46 + Q47 (02.09), la même règle que le Werksreset : ce qui se
+      // PARAMÈTRE reste, ce qui se SAISIT part. Le droit à congé (anspruch,
+      // uebertrag) et les papiers (maDokumente) restent ; les jours pris, les
+      // formations, les coûts et les commandes PSA de test partent. Et les
+      // champs que ce bloc ne connaît pas ne sont plus jetés (⒩) : `...s`.
       const s = await sGet(k, {});
-      await sSet(k, { dokumentTypen: s?.dokumentTypen || [], maFunktionen: s?.maFunktionen || {},
-        psaArtikel: s?.psaArtikel || [], maDokumente: [], schulungen: [], kostenPositionen: [],
-        urlaubKonto: {}, medizinischZugriffe: [], psaBestellungen: [] });
+      const urlaubKonto = {};
+      for (const [maId, kt] of Object.entries((s && s.urlaubKonto) || {}))
+        urlaubKonto[maId] = (kt && typeof kt === "object" && !Array.isArray(kt))
+          ? { ...kt, genommen: 0, gebuchteAntraege: {} } : kt;
+      await sSet(k, { ...(s || {}), dokumentTypen: s?.dokumentTypen || [], maFunktionen: s?.maFunktionen || {},
+        psaArtikel: s?.psaArtikel || [], maDokumente: s?.maDokumente || [], schulungen: [], kostenPositionen: [],
+        urlaubKonto, urlaubFreigaben: {}, medizinischZugriffe: [], psaBestellungen: [] });
     } else if (k === "state:finanzen") {
       const s = await sGet(k, {});
-      await sSet(k, { margeZiel: s?.margeZiel, matpreise: s?.matpreise || {},
+      await sSet(k, { ...(s || {}), margeZiel: s?.margeZiel, matpreise: s?.matpreise || {},
         kostenmodell: s?.kostenmodell || {}, reglinks: s?.reglinks || {},
         rechnungen: [], ausgaben: [], regZeit: {} });
     } else await sSet(k, resetDefault(k));
     anzahl++;
   }
   const eintrag = { id: "admin-reset-" + Date.now(), aktion: "dashboards_zurueckgesetzt", wer: String(wer || "Administrator"),
-    grund: g, ts: new Date().toISOString(), bereiche: anzahl, backupAm: backup.erstelltAm };
+    grund: g, ts: new Date().toISOString(), bereiche: anzahl, backupAm: backup.erstelltAm,
+    ...(behalten ? { backupBehalten: true } : {}) };
   // Les protocoles font partie des contenus opérationnels demandés à vider —
   // MAIS la trace de CETTE remise à zéro doit survivre : sinon l'écran d'audit
   // reste vide et plus personne ne peut dire qui a effacé quoi, ni pourquoi.
@@ -238,49 +303,123 @@ export async function dashboardResetAudit() {
   return Array.isArray(a) ? a : [];
 }
 
+/** La dernière photo automatique, d'où qu'elle vienne : remise à zéro des
+ *  tableaux OU Werksreset — la plus récente des deux fait foi, et dit sa
+ *  source (R26 ⒟ : la photo du Werksreset n'avait aucun chemin de retour). */
 export async function letztesResetBackup() {
-  return await sGet(AUTO_RESET_BACKUP_KEY, null);
+  const [a, w] = await Promise.all([sGet(AUTO_RESET_BACKUP_KEY, null), sGet(WERKSRESET_BACKUP_KEY, null)]);
+  const kandidaten = [[a, AUTO_RESET_BACKUP_KEY], [w, WERKSRESET_BACKUP_KEY]]
+    .filter(([b]) => b && typeof b === "object")
+    .sort((x, y) => String(y[0].erstelltAm || "").localeCompare(String(x[0].erstelltAm || "")));
+  if (!kandidaten.length) return null;
+  const [backup, quelle] = kandidaten[0];
+  return { ...backup, quelle };
 }
 
 export async function letztesResetBackupWiederherstellen() {
   const backup = await letztesResetBackup();
-  if (!backup) throw new Error("Kein automatisches Reset-Backup vorhanden");
+  if (!backup) throw new Error("Keine automatische Sicherung vorhanden — weder von einer Zurücksetzung noch vom Werksreset.");
   return backupWiederherstellen(backup);
 }
 
 /** Pouvoir admin explicite : efface les journaux/protocoles sans toucher aux
- * Stammdaten, réglages ou Einsatzplanung. Les Verlauf opérationnels sont vidés
- * par dashboardsZuruecksetzen, qui crée toujours un backup préalable. */
-export async function adminProtokolleLoeschen() {
+ * Stammdaten, réglages ou Einsatzplanung.
+ * R26 ⒫⒬ (02.09) : cette fonction ne prenait AUCUNE sauvegarde — son
+ * commentaire décrivait celle d'une autre fonction — et n'écrivait rien
+ * nulle part. Elle photographie d'abord (même filet que la remise à zéro,
+ * même règle : une photo du vide n'écrase pas une photo pleine), et laisse
+ * une entrée d'audit, la seule qui reste après le vidage. */
+export async function adminProtokolleLoeschen({ wer, grund } = {}) {
+  const { backup, behalten } = await sicherungAblegen(AUTO_RESET_BACKUP_KEY, await sammleBackup());
   await sSet("state:eventlog", []);
-  await sSet("state:eventlog_archiv", []); // le backup préalable les garde (Bloc 2)
+  await sSet("state:eventlog_archiv", []);
   await sSet(ADMIN_RESET_AUDIT_KEY, []);
   const m = await sGet("state:material", {});
   await sSet("state:material", { ...(m || {}), audit: [] });
-  return { geloescht: true };
+  const eintrag = { id: "admin-protokolle-" + Date.now(), aktion: "protokolle_geloescht", wer: String(wer || "Administrator"),
+    grund: String(grund || "").trim() || null, ts: new Date().toISOString(), backupAm: backup.erstelltAm,
+    ...(behalten ? { backupBehalten: true } : {}) };
+  await sSet(ADMIN_RESET_AUDIT_KEY, [eintrag]);
+  return { geloescht: true, eintrag };
 }
 
 /** Valide qu'un objet est bien un backup Josan exploitable. */
 export function backupPruefen(obj) {
   if (!obj || typeof obj !== "object") return "Ungültige Datei (kein JSON-Objekt).";
   if (obj.app !== "josan-cockpit" || obj.typ !== "backup") return "Keine Josan-Backup-Datei.";
-  if (!obj.keys || typeof obj.keys !== "object") return "Backup ohne Daten (keys fehlt).";
+  if (!obj.keys || typeof obj.keys !== "object" || Array.isArray(obj.keys)) return "Backup ohne Daten (keys fehlt oder hat die falsche Form).";
+  // Q04 / R26 ⒭ (02.09) : la version était écrite dans chaque fichier et jamais
+  // relue. Une photo d'un autre format (les taux horaires avant le n°370, les
+  // clés sœurs d'Unterkunft) ou d'un format FUTUR entrait sans un mot.
+  if (obj.version == null) return "Backup ohne Versionsnummer — keine Josan-Backup-Datei dieses Formats.";
+  if (+obj.version !== BACKUP_VERSION) return `Backup-Version ${obj.version}, erwartet ${BACKUP_VERSION} — diese Datei stammt aus einem anderen Stand der App.`;
+  // Q43 (02.09) : une photo de la DÉMO ne rentre pas dans le réel.
+  if (obj.welt === "demo" && aktuelleWelt() !== "demo")
+    return "Diese Sicherung stammt aus der DEMO — sie darf nicht in die echte Welt zurück.";
   return null;
 }
 
-/** Réinjecte un backup dans le KV. Écrit chaque clé (y compris plan:index +
- *  plan:week:*), reconstruit l'index si besoin. Retourne un récap. */
+/** Les blobs d'abord, leurs index ensuite, l'index du plan en dernier : un
+ *  lecteur qui arrive au milieu ne trouve jamais une référence morte. */
+const schreibOrdnung = (k) => {
+  if (k.startsWith("file:") || k.startsWith("chat:konv:") || k.startsWith("foto:")) return 0;
+  if (k === "state:fileindex" || k === "state:chatindex") return 2;
+  if (k.startsWith("plan:week:")) return 3;
+  if (k === "plan:index") return 4;
+  return 1;
+};
+
+/** Réinjecte un backup dans le KV et REND L'ÉTAT DE LA PHOTO.
+ *
+ *  SPEICHER ⑭ / R26 ⒤⒥ (02.09) : « ne pas écraser avec du vide » sautait tout
+ *  magasin vide au moment de la photo — ce qui était né APRÈS survivait, et le
+ *  résultat n'était l'état d'aucun instant. Désormais un magasin du périmètre
+ *  qui est vide dans la photo est REMIS à vide, et une semaine absente de
+ *  l'index restauré est retirée.
+ *  SPEICHER ⑯ / R26 ⒣ : les blobs s'écrivent avant leurs index, et une
+ *  restauration coupée jette une erreur qui dit combien a été écrit, sur quelle
+ *  clé elle a cassé et ce qui reste — l'appelant peut reprendre ou revenir. */
 export async function backupWiederherstellen(obj) {
   const fehler = backupPruefen(obj);
   if (fehler) throw new Error(fehler);
   const keys = obj.keys || {};
-  let n = 0;
-  // Index d'abord (sinon les semaines seraient orphelines à la relecture).
-  if ("plan:index" in keys) { await sSet("plan:index", keys["plan:index"] || []); n++; }
+  const neuerIndex = Array.isArray(keys["plan:index"]) ? keys["plan:index"] : [];
+  // Les semaines d'AUJOURD'HUI qui ne sont pas dans la photo : elles partent.
+  const alterIndex = await sGet("plan:index", []);
+  const wegfallende = (Array.isArray(alterIndex) ? alterIndex : []).filter((t) => !neuerIndex.includes(t));
+
+  const plan = [];
   for (const [k, v] of Object.entries(keys)) {
     if (k === "plan:index") continue;
-    if (v == null) continue; // ne pas écraser avec du vide
-    await sSet(k, v); n++;
+    if (v == null) {
+      // vide dans la photo : les magasins du périmètre repartent à vide, le
+      // reste (blobs, semaines non listées) n'existe simplement pas
+      if (BACKUP_KEYS.includes(k)) plan.push([k, STATE_KEYS.includes(k) ? resetDefault(k) : null]);
+      continue;
+    }
+    plan.push([k, v]);
   }
-  return { geschrieben: n, wochen: (keys["plan:index"] || []).length };
+  for (const t of wegfallende) plan.push(["plan:week:" + t, null]);
+  if ("plan:index" in keys) plan.push(["plan:index", neuerIndex]);
+  plan.sort((a, b) => schreibOrdnung(a[0]) - schreibOrdnung(b[0]));
+
+  let n = 0;
+  const geschriebeneKeys = [];
+  for (const [k, v] of plan) {
+    try { await sSet(k, v); }
+    catch (e) {
+      const err = new Error(`Wiederherstellung bei „${k}“ abgebrochen — ${geschriebeneKeys.length} von ${plan.length} Schlüssel geschrieben. ${(e && e.message) || ""}`.trim());
+      err.geschrieben = geschriebeneKeys.length; err.fehlgeschlagen = k;
+      err.verbleibend = plan.length - geschriebeneKeys.length; err.keys = geschriebeneKeys.slice();
+      err.ursache = e;
+      try { await logEreignis({ domaene: "system", aktion: "backup_wiederherstellung_abgebrochen", ref: k,
+        details: { geschrieben: err.geschrieben, verbleibend: err.verbleibend, erstelltAm: obj.erstelltAm || null } }); } catch { /* best effort */ }
+      throw err;
+    }
+    geschriebeneKeys.push(k); n++;
+  }
+  try { await logEreignis({ domaene: "system", aktion: "backup_wiederhergestellt",
+    details: { geschrieben: n, wochen: neuerIndex.length, entfernteWochen: wegfallende.length, erstelltAm: obj.erstelltAm || null, welt: obj.welt || null } }); }
+  catch { /* best effort */ }
+  return { geschrieben: n, wochen: neuerIndex.length, entfernteWochen: wegfallende.length };
 }

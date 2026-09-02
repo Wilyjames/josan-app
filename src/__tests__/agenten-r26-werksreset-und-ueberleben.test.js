@@ -139,7 +139,7 @@ describe("R26 · le geste rejoué détruit son propre filet", () => {
 //  de la maison ne lit que l'AUTRE clé.
 // ============================================================
 describe("R26 · la sauvegarde du Werksreset n'a pas de chemin de retour", () => {
-  it.fails("⒟ après un Werksreset, `letztesResetBackup()` ne trouve rien — la photo existe pourtant", async () => {
+  it("⒟ après un Werksreset, `letztesResetBackup()` ne trouve rien — la photo existe pourtant", async () => {
     await werksReset("Administrator", "master");
     expect(await sGet(WERKSRESET_BACKUP_KEY, null), "la photo a bien été écrite").toBeTruthy();
     expect(await letztesResetBackup(),
@@ -148,7 +148,7 @@ describe("R26 · la sauvegarde du Werksreset n'a pas de chemin de retour", () =>
       .toBeTruthy();
   });
 
-  it.fails("⒠ le message de refus MENT : « aucune sauvegarde » alors qu'elle est en base", async () => {
+  it("⒠ le message de refus MENT : « aucune sauvegarde » alors qu'elle est en base", async () => {
     await werksReset("Administrator", "master");
     let motif = "";
     try { await letztesResetBackupWiederherstellen(); } catch (e) { motif = e.message; }
@@ -157,7 +157,7 @@ describe("R26 · la sauvegarde du Werksreset n'a pas de chemin de retour", () =>
       .not.toMatch(/Kein automatisches Reset-Backup vorhanden/);
   });
 
-  it.fails("⒡ KETTE · aucune fonction de restauration ne cite `backup:werksreset:latest`", () => {
+  it("⒡ KETTE · aucune fonction de restauration ne cite `backup:werksreset:latest`", () => {
     const src = lire("lib/backup.js") + lire("modules/diagnose/components/DiagnoseView.jsx");
     expect(src.includes("backup:werksreset:latest") || src.includes("WERKSRESET_BACKUP_KEY)"),
       "la clé du Werksreset n'apparaît dans aucun chemin de LECTURE : "
@@ -182,7 +182,7 @@ describe("R26 · l'ordre des écritures : les blobs et leurs index", () => {
     expect(ordre.indexOf("chat:konv:k1")).toBeLessThan(ordre.indexOf("state:chatindex"));
   });
 
-  it.fails("⒢ à la RESTAURATION, l'index est écrit AVANT son blob — l'inverse de la règle", async () => {
+  it("⒢ à la RESTAURATION, l'index est écrit AVANT son blob — l'inverse de la règle", async () => {
     const photo = await sammleBackup();
     for (const k of Object.keys(MEM)) delete MEM[k];
     const ordre = temoinDesEcritures();
@@ -224,7 +224,7 @@ describe("R26 · l'ordre des écritures : les blobs et leurs index", () => {
 //  pire qu'une perte franche : indétectable ».
 // ============================================================
 describe("R26 · la restauration superpose au lieu de remettre", () => {
-  it.fails("⒤ une semaine née APRÈS la photo survit à la restauration, hors de l'index", async () => {
+  it("⒤ une semaine née APRÈS la photo survit à la restauration, hors de l'index", async () => {
     const photo = await sammleBackup();               // l'index ne connaît que KW33
     await sSet("plan:index", ["KW33", "KW40"]);        // la vie continue
     await sSet("plan:week:KW40", { tag: "KW40", monday: "2026-09-28", blocks: [{ titles: ["Trier"] }] });
@@ -237,7 +237,7 @@ describe("R26 · la restauration superpose au lieu de remettre", () => {
       .toBeNull();
   });
 
-  it.fails("⒥ un magasin absent de la photo garde les données d'AUJOURD'HUI — l'état mixte", async () => {
+  it("⒥ un magasin absent de la photo garde les données d'AUJOURD'HUI — l'état mixte", async () => {
     await sSet("state:nachtraege", null);              // ce module n'existait pas
     const photo = await sammleBackup();
     await sSet("state:nachtraege", [{ id: "n1", betrag: 1200 }]);
@@ -280,7 +280,7 @@ describe("R26 · deux resets, deux verdicts sur le même paramètre", () => {
       .toHaveLength(1);
   });
 
-  it.fails("⒧ `dashboardsZuruecksetzen` efface le DROIT à congé — un paramètre, pas une saisie", async () => {
+  it("⒧ `dashboardsZuruecksetzen` efface le DROIT à congé — un paramètre, pas une saisie", async () => {
     await dashboardsZuruecksetzen({ wer: "Admin", grund: "fin de recette" });
     const k = (await sGet("state:verwaltung", {})).urlaubKonto?.m1;
     expect(k?.anspruch,
@@ -291,7 +291,7 @@ describe("R26 · deux resets, deux verdicts sur le même paramètre", () => {
       .toBe(30);
   });
 
-  it.fails("⒨ `dashboardsZuruecksetzen` efface les PAPIERS des Mitarbeiter", async () => {
+  it("⒨ `dashboardsZuruecksetzen` efface les PAPIERS des Mitarbeiter", async () => {
     await dashboardsZuruecksetzen({ wer: "Admin", grund: "fin de recette" });
     expect((await sGet("state:verwaltung", {})).maDokumente,
       "`backup.js:214` remet `maDokumente: []`. Ce sont les Bahnarzt, "
@@ -301,7 +301,7 @@ describe("R26 · deux resets, deux verdicts sur le même paramètre", () => {
       .toHaveLength(1);
   });
 
-  it.fails("⒩ `dashboardsZuruecksetzen` jette les champs INCONNUS des magasins mixtes", async () => {
+  it("⒩ `dashboardsZuruecksetzen` jette les champs INCONNUS des magasins mixtes", async () => {
     await sSet("state:material", { inventar: [{ id: "mat1" }], qrEinzelKategorien: { atws: true },
       lagerorte: [{ id: "L1", name: "Halle Nord" }], bewegungen: [{ id: "b1" }] });
     await dashboardsZuruecksetzen({ wer: "Admin", grund: "fin de recette" });
@@ -322,7 +322,7 @@ describe("R26 · deux resets, deux verdicts sur le même paramètre", () => {
 //  trace — et emporte l'audit des remises à zéro.
 // ============================================================
 describe("R26 · l'effacement des protocoles ne laisse rien derrière lui", () => {
-  it.fails("⒪ `adminProtokolleLoeschen` emporte l'audit des remises à zéro", async () => {
+  it("⒪ `adminProtokolleLoeschen` emporte l'audit des remises à zéro", async () => {
     await dashboardsZuruecksetzen({ wer: "Admin", grund: "fin de recette" });
     expect(await dashboardResetAudit(), "l'audit existe avant").toHaveLength(1);
     await adminProtokolleLoeschen();
@@ -334,7 +334,7 @@ describe("R26 · l'effacement des protocoles ne laisse rien derrière lui", () =
       .toHaveLength(1);
   });
 
-  it.fails("⒫ …sans aucune sauvegarde préalable, contre son propre commentaire", async () => {
+  it("⒫ …sans aucune sauvegarde préalable, contre son propre commentaire", async () => {
     await adminProtokolleLoeschen();
     expect(await sGet(AUTO_RESET_BACKUP_KEY, null),
       "`backup.js:256` dit « le backup préalable les garde (Bloc 2) » en "
@@ -375,10 +375,10 @@ describe("R26 · la porte de la restauration", () => {
     expect(backupPruefen("texte")).toMatch(/Ungültige Datei/);
     expect(backupPruefen({ app: "autre", typ: "backup", keys: {} })).toMatch(/Keine Josan/);
     expect(backupPruefen({ app: "josan-cockpit", typ: "backup" })).toMatch(/keys fehlt/);
-    expect(backupPruefen({ app: "josan-cockpit", typ: "backup", keys: {} })).toBeNull();
+    expect(backupPruefen({ app: "josan-cockpit", typ: "backup", version: 2, keys: {} })).toBeNull();
   });
 
-  it.fails("⒭ la porte ne regarde JAMAIS la version du fichier", () => {
+  it("⒭ la porte ne regarde JAMAIS la version du fichier", () => {
     expect(BACKUP_VERSION, "la maison versionne pourtant ses photos").toBe(2);
     const vieux = { app: "josan-cockpit", typ: "backup", version: 1, keys: { "app:stammdaten": { mitarbeiter: [] } } };
     expect(backupPruefen(vieux),

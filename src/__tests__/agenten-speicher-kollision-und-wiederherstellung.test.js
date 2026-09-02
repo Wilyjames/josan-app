@@ -274,10 +274,12 @@ describe("SPEICHER · la photo du KV et ce qu'elle rend vraiment", () => {
   it("⑬ SOURCE — la promesse et la ligne qui l'empeche", () => {
     expect(BACKUP_SRC).toMatch(
       /La photo automatique permet [aà] l'admin de revenir exactement [aà] l'[eé]tat[\s\S]{0,20}pr[eé]c[eé]dent/);
-    expect(BACKUP_SRC).toMatch(/if \(v == null\) continue; \/\/ ne pas [eé]craser avec du vide/);
+    expect(BACKUP_SRC).not.toMatch(/if \(v == null\) continue; \/\/ ne pas [eé]craser avec du vide/);
+    // 02.09 : la ligne qui empechait la promesse a disparu — la restauration REND l'etat de la photo
+    expect(BACKUP_SRC).toMatch(/REND L'ÉTAT DE LA PHOTO/);
   });
 
-  it.fails("⑭ ce qui est ne APRES la photo survit a la restauration, en silence", async () => {
+  it("⑭ ce qui est ne APRES la photo survit a la restauration, en silence", async () => {
     const S = await laden();
     const B = await ladenBackup();
     S.setDemo(true);                    // tout en memoire : la photo, rien d'autre
@@ -425,7 +427,7 @@ describe("SPEICHER · SAIN — ce que ce banc a verifie et trouve juste", () => 
     expect(B.backupPruefen({ app: "autre", typ: "backup", keys: {} })).toMatch(/Josan/);
     expect(B.backupPruefen({ app: "josan-cockpit", typ: "export", keys: {} })).toMatch(/Josan/);
     expect(B.backupPruefen({ app: "josan-cockpit", typ: "backup" })).toMatch(/keys/);
-    expect(B.backupPruefen({ app: "josan-cockpit", typ: "backup", keys: {} })).toBeNull();
+    expect(B.backupPruefen({ app: "josan-cockpit", typ: "backup", version: 2, keys: {} })).toBeNull();
   });
 
   it("⒡ dix ecritures hors ligne sur la MEME cle ne laissent qu'une entree — la derniere", async () => {

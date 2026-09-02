@@ -24,7 +24,9 @@ describe("backup KV", () => {
   it("backupPruefen rejette les fichiers étrangers", () => {
     expect(backupPruefen(null)).toBeTruthy();
     expect(backupPruefen({ app: "autre" })).toBeTruthy();
-    expect(backupPruefen({ app: "josan-cockpit", typ: "backup", keys: {} })).toBeNull();
+    // Q04 (02.09) : la porte relit la VERSION — une photo sans version n'est plus valide
+    expect(backupPruefen({ app: "josan-cockpit", typ: "backup", keys: {} })).toMatch(/Version/);
+    expect(backupPruefen({ app: "josan-cockpit", typ: "backup", version: 2, keys: {} })).toBeNull();
   });
 
   it("round-trip : wiederherstellen réinjecte tout", async () => {

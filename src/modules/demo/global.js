@@ -15,12 +15,14 @@
 //     la CONFIGURATION reste, les SAISIES d'exploitation partent.
 // ============================================================
 import { sGet, sSet, setGlobalDemo } from "../../lib/storage.js";
-import { BACKUP_KEYS, sammleBackup } from "../../lib/backup.js";
+import { BACKUP_KEYS, sammleBackup, sicherungAblegen, WERKSRESET_BACKUP_KEY } from "../../lib/backup.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
 
 export const GLOBAL_DEMO_KEY = "app:demoglobal"; // hors préfixe — le drapeau vit dans le réel
-export const WERKSRESET_BACKUP_KEY = "backup:werksreset:latest";
+// R26 ⒟⒡ (02.09) : la clef vit désormais dans lib/backup.js, où vivent les
+// chemins de retour — ici on la ré-exporte pour les lecteurs existants.
+export { WERKSRESET_BACKUP_KEY };
 
 const nurMaster = (rolle) => {
   if (rolle !== "master") throw new Error("Nur der Administrator (Master) darf das.");
@@ -47,19 +49,22 @@ export async function globalDemoAktivieren(akteur, rolle) {
   // NORMALES, tous les modules, tous les circuits ».
   // Même défaut que JOSAN-P1-009, de l'autre côté : deux listes qui devaient
   // s'accorder. `BACKUP_KEYS` est celle qui dit « tout ».
+  // R25 (02.09, agents) : un magasin ABSENT du réel gardait les données de la
+  // démo précédente, et une semaine créée en démo survivait en orpheline. Le
+  // monde parallèle repart de zéro AVANT d'être re-photographié.
+  await demoRaumLeeren();
   const kopien = [];
   for (const k of BACKUP_KEYS) {
     const v = await sGet(k, null);
-    if (v != null) { await sSet("demo:" + k, v); kopien.push(k); }
+    await sSet("demo:" + k, v);
+    if (v != null) kopien.push(k);
   }
   const sd = await sGet("app:stammdaten", null);
-  if (sd != null) await sSet("demo:app:stammdaten", sd);
+  await sSet("demo:app:stammdaten", sd);
   const idx = await sGet("plan:index", null);
-  if (idx != null) {
-    await sSet("demo:plan:index", idx);
-    for (const tag of Array.isArray(idx) ? idx : [])
-      await sSet("demo:plan:week:" + tag, await sGet("plan:week:" + tag, null));
-  }
+  await sSet("demo:plan:index", idx);
+  for (const tag of Array.isArray(idx) ? idx : [])
+    await sSet("demo:plan:week:" + tag, await sGet("plan:week:" + tag, null));
   // Bloc 27c (audit 06.08) : « le site doit fonctionner comme si c'était
   // normal ». Sans ces trois familles, la démo globale s'ouvrait AMPUTÉE —
   // conversations vides, pièces jointes (LN, Tankbelege, photos de chantier)
@@ -175,6 +180,22 @@ const LEER_FORM = {
 const LEER_WERT = (k) => (LEER_FORM[k] ? JSON.parse(JSON.stringify(LEER_FORM[k]))
   : LEER_LISTE.has(k) ? [] : {});
 
+/** Vide tout l'espace demo: atteignable — les mêmes chemins que la
+ *  photographie (il n'existe pas d'API de listage de clés). Rend le compte. */
+export async function demoRaumLeeren() {
+  let n = 0;
+  const leer = async (k) => { await sSet("demo:" + k, null); n++; };
+  for (const konvId of (await sGet("demo:state:chatindex", [])) || []) await leer("chat:konv:" + konvId);
+  for (const fileId of (await sGet("demo:state:fileindex", [])) || []) await leer("file:" + fileId);
+  const sd = await sGet("demo:app:stammdaten", null);
+  for (const m of ((sd && sd.mitarbeiter) || [])) await leer("foto:" + m.id);
+  const idx = await sGet("demo:plan:index", []);
+  for (const tag of Array.isArray(idx) ? idx : []) await leer("plan:week:" + tag);
+  for (const k of BACKUP_KEYS) await leer(k);
+  await leer("app:stammdaten"); await leer("plan:index");
+  return n;
+}
+
 /** LA SORTIE D'USINE. Sauvegarde complète d'abord (réversible), puis le
  *  grand ménage — la configuration reste. Master seul, en monde RÉEL
  *  seulement (jamais pendant la démo globale). */
@@ -184,8 +205,9 @@ export async function werksReset(akteur, rolle) {
   if (flag.aktiv) throw new Error("Erst die globale Demo ausschalten — der Reset gilt der echten Welt.");
 
   // 1) La sauvegarde COMPLÈTE — l'acte est réversible.
-  const backup = await sammleBackup();
-  await sSet(WERKSRESET_BACKUP_KEY, backup);
+  // R26 ⒜ (02.09) : un second clic photographiait l'app DÉJÀ VIDÉE par-dessus
+  // la seule photo récupérable. La plus pleine reste (lib/backup.js).
+  const { backup, behalten: backupBehalten } = await sicherungAblegen(WERKSRESET_BACKUP_KEY, await sammleBackup());
 
   // 2bis) LES PIÈCES JOINTES ET LES CONVERSATIONS — avant de vider les index.
   //  Il n'existe pas d'API de listage de clés : `state:chatindex` et
@@ -254,10 +276,14 @@ export async function werksReset(akteur, rolle) {
   for (const tag of Array.isArray(idx) ? idx : []) await sSet("plan:week:" + tag, null);
   await sSet("plan:index", []);
 
+  // 4bis) Q44 (Wilfrid, 02.09) : « tout ce que j'ai mis fictivement pour tester
+  //  doit être effacé » (Wortlaut 41) — le monde démo part avec.
+  const demoGeleert = await demoRaumLeeren();
+
   // 5) L'acte fondateur du nouveau journal — la seule entrée qui reste.
   await logEreignis({ domaene: "system", aktion: "werksreset", akteur,
-    details: { backup: WERKSRESET_BACKUP_KEY, bereiche: KOMPLETT_LEEREN.length + 8,
-      blobs: geloeschteBlobs } });
+    details: { backup: WERKSRESET_BACKUP_KEY, backupAm: backup.erstelltAm, backupBehalten, bereiche: KOMPLETT_LEEREN.length + 8,
+      blobs: geloeschteBlobs, demo: demoGeleert } });
   try { queryClient.invalidateQueries(); } catch { /* hors app */ }
   return { backup: WERKSRESET_BACKUP_KEY };
 }
