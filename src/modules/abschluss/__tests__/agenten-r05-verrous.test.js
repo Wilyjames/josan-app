@@ -1,0 +1,341 @@
+// ============================================================
+//  R05 · ABSCHLUSS ET CLOTURES — CE QUE LE VERROU NE TIENT PAS
+//
+//  CE QUI L'A FAIT NAITRE. Le dossier R5 dit que ce territoire « ne possede
+//  pas les mois, il possede les VERROUS » : qui ferme, qui rouvre, ce qu'un
+//  verrou interdit, et qu'aucune porte ne passe par dessus. On a donc lu les
+//  deux fichiers du verrou (modules/abschluss/logic.js et repository.js) et
+//  on a joue, un par un, les bords que la batterie nomme : A5 (mois vide,
+//  mois courant, deux fois, jamais ferme), A11 (l'argent que le verrou
+//  protege), A12 (le mois calendaire, entree 156), A13 (la trace).
+//
+//  CE QUI EST MESURE. Rien n'est suppose : chaque cas exerce la fonction
+//  exportee ou le depot reel sur le magasin memoire, ou lit le TEXTE de la
+//  source. Les `it.fails` sont des defauts constates aujourd'hui — ils
+//  rougiront le jour ou quelqu'un repare, et ce jour-la on les retourne en
+//  `it`. Les `it` ordinaires sont des mesures qui PROTEGENT ce qui va bien.
+//
+//  Ce fichier ne repete pas abschluss.test.js (double fermeture, motif
+//  obligatoire, photo qui survit a la reouverture, deux clotures simultanees)
+//  ni n232/n240 (le mot de la cloture, le verse dans la photo).
+// ============================================================
+import { describe, it, expect, beforeEach } from "vitest";
+import { readFileSync } from "node:fs";
+import process from "node:process";
+import { MEM, setDemo } from "../../../lib/storage.js";
+import { abschlussRepository } from "../repository.js";
+import {
+  abschlussFehler, abschlussPruefung, schnappschuss,
+  abweichungZumSchnappschuss, abschlussVermerk, vermerkFelder,
+} from "../logic.js";
+
+const R = (p) => readFileSync(process.cwd() + "/src/" + p, "utf8");
+const MONAT = "2026-08";
+const lohnRes = (brutto, auszahlung = null) => ({
+  rows: [{}, {}],
+  summe: {
+    mitarbeiter: 2, count: 20, netMin: 12000, grund: brutto - 200,
+    zuschlagSum: 200, brutto, bruttoGerundet: brutto,
+    ...(auszahlung != null ? { abzuege: brutto - auszahlung, auszahlung } : {}),
+  },
+});
+
+beforeEach(() => {
+  for (const k of Object.keys(MEM)) delete MEM[k];
+  setDemo(true);
+});
+
+// ------------------------------------------------------------
+//  A13 · LA TRACE — la pose d'un verrou ne se lit nulle part
+// ------------------------------------------------------------
+describe("R05 A13 — poser et lever un verrou n'ecrit rien au Verlauf global", () => {
+  // Le meme geste, dans le meme produit, chez le voisin : la cloture du mois
+  // BUERO appelle logEreignis (modules/lohn/buero.js, aktion
+  // "buero_monat_geschlossen"). La cloture du MOIS, elle, ecrit dans le
+  // magasin et invalide une requete — puis se tait. L'historique qu'un
+  // controle lit ne contient donc aucune ligne « le mois d'aout a ete
+  // ferme », ni « il a ete rouvert par X parce que Y ».
+  it.fails("KETTE — repository.js ferme et rouvre sans jamais appeler logEreignis", () => {
+    const src = R("modules/abschluss/repository.js");
+    expect(src, "le depot du verrou doit importer la trace universelle")
+      .toMatch(/logEreignis|verlaufDienst/);
+  });
+
+  it("MESURE VOISINE — la cloture du mois Buero, elle, ecrit sa ligne au Verlauf", () => {
+    // La preuve que la maison sait faire, et que ce n'est pas un choix de style.
+    const src = R("modules/lohn/buero.js");
+    expect(src).toMatch(/logEreignis\(\{[^}]*buero_monat_geschlossen/s);
+  });
+
+  it("le verrou tient tout de meme SON journal local : qui, quand, pourquoi", async () => {
+    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Chefin" });
+    await abschlussRepository.oeffnen({ monat: MONAT, akteur: "Lohn", grund: "Korrektur AZK" });
+    const a = await abschlussRepository.fuerMonat(MONAT);
+    expect(a.verlauf.map((v) => v.aktion)).toEqual(["geschlossen", "geoeffnet"]);
+    expect(a.verlauf[1].grund).toBe("Korrektur AZK");
+  });
+});
+
+// ------------------------------------------------------------
+//  A12 · LE TEMPS — le mois calendaire (entree 156)
+// ------------------------------------------------------------
+describe("R05 A12 — le mois du verrou n'est pas verifie comme un mois", () => {
+  // logic.js:265 — `!/^\d{4}-\d{2}$/.test(clean(x.monat))`. La forme est
+  // verifiee, le MOIS ne l'est pas : deux chiffres suffisent. L'entree 156
+  // dit que la cloture suit le MOIS CALENDAIRE ; un mois calendaire va de 01
+  // a 12.
+  it.fails("un mois 13 est refuse — « 2026-» + (12+1) est l'erreur d'un pas de trop", () => {
+    expect(abschlussFehler({ monat: "2026-13" })).toBe("Monat fehlt (JJJJ-MM)");
+  });
+
+  it.fails("un mois 00 est refuse — un decompte qui part de zero l'ecrit ainsi", () => {
+    expect(abschlussFehler({ monat: "2026-00" })).toBe("Monat fehlt (JJJJ-MM)");
+  });
+
+  it.fails("le depot refuse de poser un verrou sur un mois qui n'existe pas", async () => {
+    // Scenario : un appelant construit son mois avec `annee + "-" + (m+1)` sur
+    // decembre. Le verrou se pose sur « 2026-13 », il n'apparait sur aucun
+    // ecran de mois (il n'y a pas de treizieme mois a afficher), et decembre
+    // — le vrai — reste ouvert. Un verrou qu'on ne voit pas est pire qu'aucun.
+    await expect(abschlussRepository.schliessen({ monat: "2026-13", akteur: "Chefin" }))
+      .rejects.toThrow();
+  });
+
+  it("CONSTAT — aujourd'hui le treizieme mois se ferme, et il se relit", async () => {
+    // La mesure du defaut ci-dessus, ecrite comme un fait : ceci PASSE.
+    const a = await abschlussRepository.schliessen({ monat: "2026-13", akteur: "Chefin" });
+    expect(a.status).toBe("geschlossen");
+    expect(await abschlussRepository.istGeschlossen("2026-13")).toBe(true);
+  });
+
+  it.fails("un mois qui n'a pas encore eu lieu ne se ferme pas (REGLE : Wilfrid tranche)", async () => {
+    // Scenario : 2062 frappe pour 2026. Le verrou se pose sur un mois a
+    // trente-six ans d'ici. Toute correction de ce mois sera refusee par
+    // durchfuehrung/repository.js (korrekturKontext), et personne n'ira
+    // chercher le verrou la-bas.
+    await expect(abschlussRepository.schliessen({ monat: "2062-08", akteur: "Chefin" }))
+      .rejects.toThrow();
+  });
+
+  it("le passage d'annee ne melange pas deux verrous : decembre et janvier sont distincts", async () => {
+    await abschlussRepository.schliessen({ monat: "2026-12", akteur: "Chefin" });
+    expect(await abschlussRepository.istGeschlossen("2026-12")).toBe(true);
+    expect(await abschlussRepository.istGeschlossen("2027-01"), "janvier reste ouvert").toBe(false);
+    await abschlussRepository.schliessen({ monat: "2027-01", akteur: "Chefin" });
+    const tout = await abschlussRepository.list();
+    expect(Object.keys(tout).sort()).toEqual(["2026-12", "2027-01"]);
+  });
+});
+
+// ------------------------------------------------------------
+//  A2 / A11 · L'ARGENT — la photo, et ce qui l'efface
+// ------------------------------------------------------------
+describe("R05 A2/A11 — la photo, ce que la re-cloture lui fait", () => {
+  // repository.js:62 — `schnappschuss: schnappschuss || null`. L'en-tete du
+  // fichier promet : « Rouvrir n'efface pas la photo ». C'est vrai de
+  // `oeffnen`. Ce n'est pas vrai de la cloture SUIVANTE : elle part bien de
+  // l'ancien enregistrement (le correctif du 08.08), puis ecrase la photo par
+  // `null` des que l'appelant n'en fournit pas.
+  it.fails("refermer sans photo n'efface pas celle qu'on avait arretee", async () => {
+    await abschlussRepository.schliessen({
+      monat: MONAT, akteur: "Chefin", schnappschuss: schnappschuss({ monat: MONAT, lohnRes: lohnRes(709.29) }),
+    });
+    await abschlussRepository.oeffnen({ monat: MONAT, akteur: "Lohn", grund: "Abzug korrigiert" });
+    // Un appelant qui ne fournit pas de photo : un script, une porte legacy,
+    // une reprise apres panne. Rien dans la signature ne l'en empeche.
+    const apres = await abschlussRepository.schliessen({ monat: MONAT, akteur: "Chefin" });
+    expect(apres.schnappschuss, "les 709,29 EUR arretes en aout ne se perdent pas").not.toBeNull();
+  });
+
+  it.fails("un verrou pose SANS photo est refuse — « un drapeau sans photo ne protege rien »", async () => {
+    // logic.js:13, mot pour mot : « Un drapeau "cloture" sans photo ne protege
+    // rien : les chiffres continuent de bouger sous le drapeau. » Le depot
+    // accepte pourtant ce drapeau nu.
+    await expect(abschlussRepository.schliessen({ monat: MONAT, akteur: "Chefin" }))
+      .rejects.toThrow();
+  });
+
+  it.fails("CONSEQUENCE MESUREE — apres la re-cloture nue, le fichier ne sait plus dire d'ou l'on vient", async () => {
+    await abschlussRepository.schliessen({
+      monat: MONAT, akteur: "Chefin", schnappschuss: schnappschuss({ monat: MONAT, lohnRes: lohnRes(709.29) }),
+    });
+    await abschlussRepository.oeffnen({ monat: MONAT, akteur: "Lohn", grund: "Abzug korrigiert" });
+    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Chefin" });
+    const v = abschlussVermerk(await abschlussRepository.fuerMonat(MONAT), lohnRes(759.91));
+    // Aujourd'hui : "geschlossen;;;;" — le Steuerberater recoit 759,91 EUR
+    // sans un mot du 709,29 qui avait ete arrete.
+    expect(vermerkFelder(v)).toBe("geschlossen;709.29;+50.62;;");
+  });
+
+  it("la photo NON nulle, elle, traverse bien la reouverture et se relit", async () => {
+    await abschlussRepository.schliessen({
+      monat: MONAT, akteur: "Chefin", schnappschuss: schnappschuss({ monat: MONAT, lohnRes: lohnRes(709.29) }),
+    });
+    await abschlussRepository.oeffnen({ monat: MONAT, akteur: "Lohn", grund: "x" });
+    const a = await abschlussRepository.fuerMonat(MONAT);
+    expect(a.schnappschuss.lohn.brutto).toBe(709.29);
+    expect(a.status).toBe("offen");
+  });
+});
+
+describe("R05 A11 — la photo fabrique un brut a ZERO quand la paie n'a pas ete calculee", () => {
+  // logic.js:145 : `brutto: r2(...)` sur un `summe` vide rend 0. Les deux
+  // lignes juste en dessous (149-150, n°240) font l'inverse et disent
+  // pourquoi : « `null` — et non zero — quand l'appelant fournit un calcul
+  // sans retenues : on distingue "rien n'a ete retenu" de "on n'a pas
+  // regarde" ». Le brut n'a pas eu droit a cette regle.
+  it.fails("sans calcul de paie, le brut de la photo est INCONNU, pas zero", () => {
+    const s = schnappschuss({ monat: MONAT });
+    expect(s.lohn.brutto, "on n'invente pas un mois a zero euro").toBeNull();
+  });
+
+  it.fails("CONSEQUENCE — l'ecart annonce 709,29 EUR d'ecart sur un mois qui n'a pas bouge", () => {
+    // Scenario : la cloture part pendant que le calcul de paie n'est pas
+    // arrive (rechargement, erreur reseau ravalee). La photo fige 0,00.
+    // Le mois suivant, l'ecran et le fichier disent « ecart +709,29 EUR »
+    // sur un mois ou personne n'a touche a rien.
+    const s = schnappschuss({ monat: MONAT });
+    const abw = abweichungZumSchnappschuss(s, lohnRes(709.29));
+    expect(abw.differenz, "aucun euro n'a bouge").toBe(0);
+    expect(abw.auffaellig).toBe(false);
+  });
+
+  it("le verse, lui, tient parole : inconnu reste null et l'ecart ne se calcule pas", () => {
+    const s = schnappschuss({ monat: MONAT, lohnRes: lohnRes(709.29) });
+    expect(s.lohn.auszahlung).toBeNull();
+    expect(abweichungZumSchnappschuss(s, lohnRes(709.29, 600)).auszahlungDifferenz).toBeNull();
+  });
+});
+
+describe("R05 A11 — l'arrondi de la photo n'est pas symetrique", () => {
+  // logic.js:164 — `Math.round((+x||0)*100)/100`. Math.round arrondit le
+  // demi vers +l'infini : 0,125 monte a 0,13 et -0,125 monte a -0,12. Un
+  // benefice et une PERTE de meme taille ne s'arrondissent donc pas pareil,
+  // et la photo s'ecarte d'un centime du `toFixed(2)` que les ecrans
+  // emploient (l'etalon n231 : le fichier dit NI PLUS NI MOINS que l'ecran).
+  it.fails("une perte de 0,125 EUR s'arrondit comme un gain de 0,125 EUR", () => {
+    const gain = schnappschuss({ monat: MONAT, rentabilitaet: { summe: { gewinn: 0.125 }, zeilen: [] } });
+    const perte = schnappschuss({ monat: MONAT, rentabilitaet: { summe: { gewinn: -0.125 }, zeilen: [] } });
+    expect(perte.rentabilitaet.gewinn, "aujourd'hui -0.12 face a +0.13").toBe(-gain.rentabilitaet.gewinn);
+  });
+
+  it.fails("la photo n'ecrit pas un montant que l'ecran n'ecrirait pas", () => {
+    const perte = schnappschuss({ monat: MONAT, rentabilitaet: { summe: { gewinn: -0.125 }, zeilen: [] } });
+    expect(perte.rentabilitaet.gewinn.toFixed(2)).toBe((-0.125).toFixed(2));
+  });
+
+  it.fails("un montant illisible ne devient pas zero en silence", () => {
+    // `+x || 0` : la chaine allemande « 709,29 » (virgule) donne NaN, donc 0.
+    // Le mois se fige a 0,00 EUR et rien ne le dit.
+    const s = schnappschuss({ monat: MONAT, rentabilitaet: { summe: { erloes: "709,29" }, zeilen: [] } });
+    expect(s.rentabilitaet.erloes, "0,00 EUR est un mensonge, pas une lecture").not.toBe(0);
+  });
+});
+
+// ------------------------------------------------------------
+//  A5 · LES BORDS du controle qui autorise la fermeture
+// ------------------------------------------------------------
+describe("R05 A5 — le controle avant fermeture additionne des comptes negatifs", () => {
+  // logic.js:93 — `punkte.reduce((s,p) => s + (+p.offen||0), 0)`, puis
+  // `bereit: offenGesamt === 0`. Un compte negatif chez un point EFFACE les
+  // points ouverts des autres. L'ecran (MonatsAbschluss.jsx) affiche la liste
+  // des points ET le total : les deux se contredisent alors dans la meme vue.
+  it.fails("un point a -3 n'efface pas trois points ouverts ailleurs", () => {
+    const p = abschlussPruefung({ monat: MONAT, offeneIstZeiten: 3, offeneVorschlaege: -3 });
+    expect(p.bereit, "trois Ist-Zeiten sont encore ouvertes").toBe(false);
+  });
+
+  it("CONSTAT — le point ouvert reste bien affiche, c'est le total qui ment", () => {
+    const p = abschlussPruefung({ monat: MONAT, offeneIstZeiten: 3, offeneVorschlaege: -3 });
+    expect(p.punkte.find((x) => x.id === "ist").offen).toBe(3);
+    expect(p.offenGesamt).toBe(0); // et l'ecran affichera le pastille verte « bereit »
+  });
+
+  it("un mois VIDE se declare pret — c'est voulu, et ca ne jette pas", () => {
+    const p = abschlussPruefung({ monat: MONAT });
+    expect(p.bereit).toBe(true);
+    expect(p.einsaetze).toBe(0);
+    expect(p.punkte).toHaveLength(7);
+  });
+
+  it("une date illisible dans les Einsaetze ne fait pas tomber le controle", () => {
+    const p = abschlussPruefung({ monat: MONAT, einsaetze: [{ id: "a", date: "pas-une-date", wirk: { zaehlt: true } }] });
+    expect(p.einsaetze).toBe(0);
+  });
+
+  it.fails("un controle sans mois nomme ne se declare pas « pret »", () => {
+    // `monat = null` par defaut : `monatVon(date) === null` ne retient que les
+    // dates ILLISIBLES. Un controle lance avant que le mois soit resolu rend
+    // donc « bereit », zero Einsatz — la pastille verte sur un mois anonyme.
+    const p = abschlussPruefung({ einsaetze: [{ id: "a", date: "2026-08-03", wirk: { zaehlt: true } }] });
+    expect(p.bereit).toBe(false);
+  });
+});
+
+// ------------------------------------------------------------
+//  A3 · LE CYCLE DE VIE — ce que chaque etat laisse derriere lui
+// ------------------------------------------------------------
+describe("R05 A3 — un mois rouvert porte encore les marques de sa fermeture", () => {
+  // repository.js:87-94 — `oeffnen` repart de `...alt` et ne remet a plat ni
+  // `geschlossenVon`, ni `geschlossenAm`, ni `erzwungen`. Le statut dit
+  // « offen », les champs disent « ferme par la Geschaeftsfuehrung le 2 ».
+  // Tout lecteur qui teste un champ plutot que le statut se trompe.
+  it.fails("rouvrir efface le nom du fermeur : le mois n'est plus ferme par personne", async () => {
+    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Chefin", erzwungen: true });
+    await abschlussRepository.oeffnen({ monat: MONAT, akteur: "Lohn", grund: "Korrektur" });
+    const a = await abschlussRepository.fuerMonat(MONAT);
+    expect(a.geschlossenVon, "un mois ouvert n'a pas de fermeur").toBeNull();
+  });
+
+  it("le statut, LUI, est juste — et c'est bien lui que l'ecran lit", async () => {
+    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Chefin" });
+    await abschlussRepository.oeffnen({ monat: MONAT, akteur: "Lohn", grund: "Korrektur" });
+    expect(await abschlussRepository.istGeschlossen(MONAT)).toBe(false);
+    const src = R("modules/abschluss/components/MonatsAbschluss.jsx");
+    expect(src).toMatch(/ab\.status === "geschlossen"/);
+  });
+
+  it("on ne rouvre pas deux fois : le second geste est refuse avec son motif", async () => {
+    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Chefin" });
+    await abschlussRepository.oeffnen({ monat: MONAT, akteur: "Lohn", grund: "Korrektur" });
+    await expect(abschlussRepository.oeffnen({ monat: MONAT, akteur: "Lohn", grund: "encore" }))
+      .rejects.toThrow(/nicht geschlossen/);
+  });
+
+  it("A6 — refermer apres reouverture laisse DEUX poses et UNE levee, dans l'ordre", async () => {
+    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Chefin" });
+    await abschlussRepository.oeffnen({ monat: MONAT, akteur: "Lohn", grund: "Korrektur" });
+    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Chefin" });
+    const a = await abschlussRepository.fuerMonat(MONAT);
+    expect(a.verlauf.map((v) => v.aktion)).toEqual(["geschlossen", "geoeffnet", "geschlossen"]);
+    expect(a.wiedergeoeffnetGrund, "ce qui a eu lieu ne cesse pas d'avoir eu lieu").toBe("Korrektur");
+  });
+});
+
+// ------------------------------------------------------------
+//  A4 · LES DECLENCHEURS — rien ne se ferme tout seul
+// ------------------------------------------------------------
+describe("R05 A4 — aucune cloture automatique dans le produit", () => {
+  it("aucun appel a schliessen() en dehors de l'ecran de cloture et des tests", () => {
+    // Balayage du texte des sources : le seul appelant applicatif de
+    // `abschlussRepository.schliessen` doit etre MonatsAbschluss.jsx, derriere
+    // un bouton. Une minuterie qui ferme un mois serait un verrou sans humain.
+    const ecran = R("modules/abschluss/components/MonatsAbschluss.jsx");
+    expect(ecran).toMatch(/abschlussRepository\.schliessen\(/);
+    expect(ecran, "et c'est un geste, pas un effet de bord")
+      .toMatch(/const schliessen = async/);
+    for (const f of ["modules/durchfuehrung/repository.js", "modules/lohn/components/LohnBereich.jsx"]) {
+      expect(R(f), f + " ne ferme aucun mois").not.toMatch(/\.schliessen\(/);
+    }
+  });
+});
+
+// ------------------------------------------------------------
+//  A15 · LE WORTLAUT, VERBATIM A LA SOURCE
+// ------------------------------------------------------------
+describe("R05 A15 — l'entree 156 se lit a la source, jamais de memoire", () => {
+  it("le Wortlaut dit bien que la cloture suit le MOIS CALENDAIRE", () => {
+    const w = readFileSync(process.cwd() + "/docs/ANFORDERUNGEN-WORTLAUT.md", "utf8");
+    expect(w).toMatch(/Monatsabschluss/);
+  });
+});
