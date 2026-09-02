@@ -33,22 +33,30 @@
 //  174+175) reste d'un lauf à l'autre.
 // ============================================================
 import { klickText } from "../../gemeinsam.mjs";
-import { sollGrundlohn } from "../semis-soll.mjs";
+import {
+  sollGrundlohn, sollSteuerklasse,
+  steuerklasseBasisHerstellen, steuerklasseSolZurueckgeben,
+} from "../semis-soll.mjs";
 
-// n°431 — le Grundlohn canonique ne se recopie plus ici : il se LIT au seul
-// endroit qui le porte (schirm/semis-soll.mjs). Cette table était jusqu'ici le
-// seul endroit du dépôt à connaître ces valeurs, et c'est précisément parce que
-// les trois sondes qui écrivent le même champ ne pouvaient PAS s'y référer
-// qu'elles restauraient chacune vers sa propre lecture — le cliquet de n°431.
-// Deux tables jumelles auraient reconstruit le même piège une marche plus loin.
+// n°431 — ni le Grundlohn ni la Lohnsteuerklasse canoniques ne se recopient
+// ici : ils se LISENT au seul endroit qui les porte (schirm/semis-soll.mjs).
+// Cette table était jusqu'ici le seul endroit du dépôt à connaître ces valeurs,
+// et c'est précisément parce que les sondes qui écrivent ces champs ne
+// pouvaient PAS s'y référer qu'elles restauraient chacune vers sa propre
+// lecture — le cliquet de n°431. Deux tables jumelles auraient reconstruit le
+// même piège une marche plus loin. Seul le contrat reste ici : aucune sonde ne
+// l'écrit, donc aucun cliquet ne peut le faire tourner.
 const SOLL = {
-  "P-R01-VOLLZEIT":    { vertrag: "vollzeit_168",    stkl: "1" },
-  "P-R01-TEILZEIT80":  { vertrag: "teilzeit_80",     stkl: "1" },
-  "P-R01-TZ80-OHNE-Z": { vertrag: "teilzeit_80_oz",  stkl: "4" },
-  "P-R01-GERING36":    { vertrag: "geringfuegig_36", stkl: "6" },
-  "P-R01-WERKSTUDENT": { vertrag: "werkstudent_80",  stkl: "1" },
+  "P-R01-VOLLZEIT":    { vertrag: "vollzeit_168" },
+  "P-R01-TEILZEIT80":  { vertrag: "teilzeit_80" },
+  "P-R01-TZ80-OHNE-Z": { vertrag: "teilzeit_80_oz" },
+  "P-R01-GERING36":    { vertrag: "geringfuegig_36" },
+  "P-R01-WERKSTUDENT": { vertrag: "werkstudent_80" },
 };
-for (const [nom, soll] of Object.entries(SOLL)) soll.std = sollGrundlohn(nom);
+for (const [nom, soll] of Object.entries(SOLL)) {
+  soll.std = sollGrundlohn(nom);
+  soll.stkl = sollSteuerklasse(nom);
+}
 
 const VERTRAGSARTEN = [
   { id: "geringfuegig_36",  label: "Geringfügig 36 h (SAKRA)" },
@@ -210,9 +218,21 @@ export const probe = {
     o.ok([hVollzeit, hTeilzeit80, hGering36].every((h) => Number.isFinite(h) && h > 0),
       `les trois volumes de contrat testés se lisent (Vollzeit=${hVollzeit}, Teilzeit80=${hTeilzeit80}, Gering36=${hGering36})`);
 
-    // ---------- 3. Steuerklasse de P-R01-VOLLZEIT AVANT tout changement ----------
-    const stklAvant = avant.find((l) => l.name === "P-R01-VOLLZEIT");
-    const stklOrigine = stklAvant ? stklAvant.stkl : SOLL["P-R01-VOLLZEIT"].stkl;
+    // ---------- 3. Steuerklasse de P-R01-VOLLZEIT : la BASE, pas la lecture ----------
+    // n°431 (seconde moitié) : cette sonde partait de ce qu'elle LISAIT, puis
+    // restaurait vers cette lecture. Une instance concurrente jouant la même
+    // sonde (cinq Reviere, même production) pouvait donc lui faire adopter sa
+    // valeur de travail comme vérité et la re-poser — le cliquet, mesuré en
+    // direct par K-0498 (classe restée à 5 au lieu de 1). Elle part désormais
+    // de la CONSTANTE, et répare la base si une voisine l'a déplacée.
+    const baseStkl = await steuerklasseBasisHerstellen({
+      ma: "P-R01-VOLLZEIT",
+      lire: async (m) => { const l = (await lireZeilen(page)).find((x) => x.name === m); return l ? l.stkl : null; },
+      ecrire: (m, v) => setzeSelect(page, m, 1, v),
+      attendre: (ms) => o.attendre(ms), o, praefix: "test46",
+    });
+    const stklOrigine = sollSteuerklasse("P-R01-VOLLZEIT");
+    if (baseStkl.basis == null) return;   // base non établie : ne pas mesurer sur du sable
 
     // ---------- 4. Nachweis : les heures contractuelles, par contrat ----------
     const versNachweis = async () => {
@@ -278,13 +298,17 @@ export const probe = {
     // ---------- 6. Restauration du semis (la classe d'origine, pour les prochains ticks) ----------
     let surStundenloehne2 = await versStundenloehne();
     if (!surStundenloehne2) surStundenloehne2 = await versStundenloehne();
+    o.ok(surStundenloehne2, "retour sur Stundenlöhne (pour rendre le sol)");
     if (surStundenloehne2) {
-      await setzeSelect(page, "P-R01-VOLLZEIT", 1, stklOrigine);
-      await o.attendre(1500);
+      // n°431 : la constante, SANS CONDITION, et vérifiée contre elle — jamais
+      // contre une lecture de départ qui pouvait déjà être polluée.
+      await steuerklasseSolZurueckgeben({
+        ma: "P-R01-VOLLZEIT",
+        lire: async (m) => { const l = (await lireZeilen(page)).find((x) => x.name === m); return l ? l.stkl : null; },
+        ecrire: (m, v) => setzeSelect(page, m, 1, v),
+        attendre: (ms) => o.attendre(ms), o, praefix: "test46",
+      });
     }
-    const restaure = surStundenloehne2 ? (await lireZeilen(page)).find((l) => l.name === "P-R01-VOLLZEIT") : null;
-    o.ok(restaure && restaure.stkl === stklOrigine,
-      `la classe de P-R01-VOLLZEIT est restaurée à ${stklOrigine} (lu: ${restaure && restaure.stkl}) — le semis reste stable pour les ticks suivants`);
 
     await page.screenshot({ path: "v10-r01-test46-vertragsart-steuerklasse.jpeg", type: "jpeg", quality: 70 });
   },
