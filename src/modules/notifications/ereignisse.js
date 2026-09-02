@@ -378,6 +378,37 @@ export function materialGeplantId(baustelle) {
   return (b && b !== "—") ? MATERIAL_GEPLANT_PRAEFIX + b : null;
 }
 
+// ============================================================
+//  Q30 — UNE REMISE QUI ÉCHOUE PRÉVIENT L'ÉQUIPE, JAMAIS UN HOMME.
+//  Décision de Wilfrid, 02.09.2026.
+//
+//  Mesuré le 22.08 (RETEST-QUEUE.md l.220) : un Fehlschlag ne prévenait
+//  personne et la cloche du profil ne bougeait pas. Le geste, lui, faisait son
+//  travail — le stock rentrait, l'écriture restait marquée, le journal notait.
+//  Il manquait seulement que quelqu'un l'APPRENNE.
+//
+//  Qui : « dispo:material », l'équipe qui tient le Lager. JAMAIS un Mitarbeiter
+//  nommé — le Wortlaut 163 l'interdit (« un automate n'accuse pas un homme sur
+//  une heuristique »), et la veille des 14 jours qui déclenche le plus souvent
+//  ce geste ne peut attribuer l'échec à personne avec certitude. Le texte dit
+//  donc l'article, la quantité, le chantier et le motif — pas un nom.
+//
+//  L'id est déterministe (une remise = une notification) : la veille
+//  automatique repasse, et rien ne s'empile.
+export const UEBERGABE_FEHL_PRAEFIX = "uebergabe-fehl:";
+
+export function materialUebergabeFehlgeschlagenNotif({ bewegungId, artikel, menge, baustelle, grund }) {
+  return {
+    id: UEBERGABE_FEHL_PRAEFIX + bewegungId,
+    an: "dispo:material",
+    typ: "material_uebergabe_fehlgeschlagen",
+    prioritaet: "wichtig",
+    titel: "Übergabe fehlgeschlagen",
+    text: `${artikel || "Material"} (${menge ?? "—"}) für ${baustelle || "—"}: Übergabe fehlgeschlagen — ${grund || "ohne Grund"}. Bestand ist zurück im Lager.`,
+    ziel: { view: "matverfolgung" },
+  };
+}
+
 /** A3 — payload « Material geplant » pour le SEUL profil Materialwirtschaft.
  *  ziel ouvre la vue matériel (view:'material'), déclencheur de son travail.
  *  n°269 — l'id est déterministe par chantier : replanifier le même chantier

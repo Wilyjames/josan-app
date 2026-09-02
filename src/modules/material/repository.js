@@ -29,6 +29,7 @@ import {
   materialRueckgabePruefungNotif, materialRueckgabeEntschiedenNotif,
   materialUebergabeAnnahmeNotif, materialMitgenommenNotif,
   materialVorschlagEntschiedenNotif,
+  materialUebergabeFehlgeschlagenNotif,
 } from "../notifications/ereignisse.js";
 
 export const MATERIAL_KEY = "state:material";
@@ -456,6 +457,10 @@ const kv = {
       akteur: clean(wer) || "System", grund: clean(grund),
       vorher: "unterwegs", nachher: "Ausgabe fehlgeschlagen", ref: id,
       details: { artikel: artikel && artikel.name, menge: alt.menge, baustelle: alt.baustelle } });
+    // Q30 (Wilfrid, 02.09) : l'equipe qui tient le Lager l'apprend. Best-effort
+    // — une cloche muette ne fait jamais echouer le geste comptable.
+    materialMelden(materialUebergabeFehlgeschlagenNotif({ bewegungId: id,
+      artikel: artikel && artikel.name, menge: draussen, baustelle: alt.baustelle, grund: clean(grund) }));
     return markiert;
   },
 
