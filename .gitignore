@@ -47,3 +47,8 @@ docs/AUTOPILOT/V10/INSTRUIT/
 # 209 fichiers sous scripts/, salissant l'ADOPTER de tout worker suivant et
 # offerts au lint integral de P1. Ignore, il ne peut plus ni l'un ni l'autre.
 scripts/v10/couloirs/
+
+# 02.09 (soir) : deux couloirs Chrome fabriques par des sondes a chemin RELATIF, tombes a la racine
+# (meme accident que scripts/v10/couloirs/, K-0997). Jamais dans le depot.
+/R08/
+/UserswilfrJosanV10profil/

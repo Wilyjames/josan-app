@@ -1,36 +1,26 @@
 {
-  "joue_le": "2026-09-02T16:49:10.616Z",
-  "mode": "CONTROLE",
+  "joue_le": "2026-09-02T17:25:03.931Z",
+  "mode": "DEPLOY",
   "etapes": [
     {
-      "nom": "P1 eslint (64 fichier(s) touche(s))",
+      "nom": "P1 eslint (72 fichier(s) touche(s))",
       "ok": true,
       "exit": 0,
-      "duree_s": 73,
+      "duree_s": 514,
       "queue": "[BABEL] Note: The code generator has deoptimised the styling of C:\\Users\\wilfr\\josan-app\\src\\legacy\\App.jsx as it exceeds the max of 500KB."
     },
     {
       "nom": "P2 vitest (suite complète)",
       "ok": false,
       "exit": 1,
-      "duree_s": 1424,
-      "queue": " ❯ src/modules/material/__tests__/n299-drei-schirme-schrieben-dieselbe-regel.test.js:151:3\n    149|   });\n    150|\n    151|   it(\"⑪ nulle part dans `src/` un code d'unité ne se fabrique à la mai…\n       |   ^\n    152|     const coupables = [];\n    153|     for (const f of quellen()) {\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯",
-      "reprise": {
-        "motif": "l'arbre a bouge pendant la mesure (3 fichier(s))",
-        "verdict_apres": "ROUGE",
-        "attribution": "SUR",
-        "gewandert": [
-          "src/modules/material/__tests__/der-fehlschlag-weckt-das-team-und-nennt-keinen-mann.test.js",
-          "src/modules/material/repository.js",
-          "src/modules/notifications/ereignisse.js"
-        ]
-      }
+      "duree_s": 378,
+      "queue": " ❯ src/__tests__/n398-marqueur-destructif.test.js:82:3\n     80|   });\n     81|\n     82|   siWindows(\"une migration destructive NUE reste refusee\", () => {\n       |   ^\n     83|     expect(refusees({ \"b_nue.sql\": DESTRUCTIVE }),\n     84|       \"sans marqueur, un DROP TABLE ne part jamais en production\")\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯"
     }
   ],
   "verdict": "ROUGE",
   "perimeter": {
     "anker": "2465595f2bf85684b17465c608a7da2d92716398",
-    "dateien": 769
+    "dateien": 777
   },
   "commit_gruen": "2465595f2bf85684b17465c608a7da2d92716398"
 }

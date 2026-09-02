@@ -1,9 +1,7 @@
 {
-  "joue_le": "2026-09-02T17:12:55.787Z",
-  "verdikt": "REFERENZ_EVOLUTION",
-  "gruende": [
-    "empreinte changee, expliquee par 2 migration(s) nouvelle(s) du depot : 20260902180000, 20260902190000"
-  ],
+  "joue_le": "2026-09-02T17:44:14.492Z",
+  "verdikt": "GRUEN",
+  "gruende": [],
   "migrationen_depot": 53,
   "migrationen_basis": 53,
   "abdruck": "6e27776a48da270dcdb5829d24adde5862cc4fc6fae780dfda283190dc65321a",
