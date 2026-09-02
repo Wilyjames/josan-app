@@ -1,6 +1,6 @@
 # BALAYAGE FAMILLE (iii) : LES PROMESSES CHIFFRÉES SANS MÉCANISME
 
-Généré le 2026-09-01 par scripts/v10/balayage/familie-iii.mjs. 293
+Généré le 2026-09-02 par scripts/v10/balayage/familie-iii.mjs. 293
 fichiers de production ; 3 promesses dont le nombre ne vit
 ni dans le code du fichier ni dans celui de son dossier (chaînes et
 commentaires retirés) ; 145 textes « automatisch » en annexe.
