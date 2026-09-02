@@ -1,0 +1,20 @@
+{
+  "appId": "de.josancockpit.app",
+  "appName": "Josan Cockpit",
+  "webDir": "dist",
+  "ios": {
+    "backgroundColor": "#0A1523",
+    "contentInset": "never",
+    "scrollEnabled": true
+  },
+  "plugins": {
+    "PushNotifications": {
+      "presentationOptions": ["badge", "sound", "alert"]
+    },
+    "SplashScreen": {
+      "backgroundColor": "#0A1523",
+      "launchAutoHide": true,
+      "showSpinner": false
+    }
+  }
+}
