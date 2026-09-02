@@ -265,8 +265,11 @@ function DokumentTypen({ vw, toast, einstellungen = null }) {
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
 
+  // n°402 (K-0151) : deux clics coup sur coup lisaient le même `t` capturé
+  // par la closure et écrivaient la même valeur. La cible se calcule désormais
+  // sur l'état écrit, dans le repository (sérialisé par clé).
   const pflichtUmschalten = async (t) => {
-    try { await vw.dokumentTypSpeichern({ ...t, pflicht: !istVoraussetzungTyp(t) }); }
+    try { await vw.dokumentTypPflichtUmschalten(t.id, verlaufAkteur()); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
 
@@ -354,12 +357,20 @@ function MaDokumente({ vw, maId, mitarbeiter, toast }) {
     toast && toast("✓ " + tt("Funktionen gespeichert"));
     setFnEdit(false);
   };
+  // n°401 (K-0151, mesuré en production) : deux clics « Speichern » coup sur
+  // coup créaient DEUX documents — rien n'empêchait le second appel pendant
+  // que le premier était en vol. Une garde `dokBusy` : le bouton se
+  // désactive à l'envoi et ne revient qu'après la réponse.
+  const [dokBusy, setDokBusy] = useState(false);
   const speichernDok = async () => {
+    if (dokBusy) return;
+    setDokBusy(true);
     try {
       await vw.dokumentSpeichern({ ...form, mitarbeiterId: maId });
       toast && toast("✓ " + tt("Dokument gespeichert"));
       setForm(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
+    finally { setDokBusy(false); }
   };
   const loeschen = async (id) => {
     // n°360 (famille n°328/n°326, file v6 l.246) : la question DIT sur quoi
@@ -435,7 +446,7 @@ function MaDokumente({ vw, maId, mitarbeiter, toast }) {
               <input className="inp" value={form.notiz || ""} onChange={(e) => setForm({ ...form, notiz: e.target.value })} /></label>
           </div>
           <div className="kf-lt-akt" style={{ marginTop: 8 }}>
-            <button className="btn-prim fp-einst-btn" onClick={speichernDok}>{tt("Speichern")}</button>
+            <button className="btn-prim fp-einst-btn" onClick={speichernDok} disabled={dokBusy}>{tt("Speichern")}</button>
             <button className="btn-ghost sm" onClick={() => setForm(null)}>{tt("Abbrechen")}</button>
           </div>
         </div>

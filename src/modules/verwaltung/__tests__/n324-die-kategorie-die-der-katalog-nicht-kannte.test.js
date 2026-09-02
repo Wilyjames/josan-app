@@ -177,7 +177,11 @@ describe("KETTE · amont : le geste de l'ecran atteint le repository", () => {
     // c'est lui que l'etage suivant rejoue.
     const jsx = src("src/modules/verwaltung/components/VerwaltungBereich.jsx");
     expect(jsx, "le bouton passe bien par le repository")
-      .toContain("vw.dokumentTypSpeichern({ ...t, pflicht: !istVoraussetzungTyp(t) })");
+      // n°402 (02.09) : le bouton passe TOUJOURS par le repository — mais par
+      // dokumentTypPflichtUmschalten, qui relit la fiche ECRITE et la reenregistre
+      // telle quelle (kategorie comprise, ce que n°324 garde), au lieu du `t`
+      // capture par la closure qui faisait de deux clics une seule bascule.
+      .toContain("vw.dokumentTypPflichtUmschalten(t.id");
     expect(jsx, "et le rendu du bouton lit le meme predicat")
       .toContain("onClick={() => pflichtUmschalten(t)}");
     expect(jsx.slice(jsx.indexOf("const istVoraussetzungTyp")),

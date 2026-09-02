@@ -1,0 +1,39 @@
+{
+  "base": "https://josan-cockpit.de",
+  "A": {
+    "image": "v10-k0990-A-seconde-30-sous-charge.jpeg",
+    "present": true,
+    "condition": "cpu x20, reseau 200 kb/s a 400 ms, machine a 2,7 % de memoire libre",
+    "instant": "t+30 s — le plafond que l'ancienne sonde s'imposait",
+    "lu": {
+      "formulaires": 0,
+      "mails": 0,
+      "pws": 0,
+      "options": 0,
+      "texte": "JOSAN COCKPIT WIRD GELADEN"
+    },
+    "dit": "a la seconde ou l'ancienne sonde mourait, l'ecran n'etait pas encore la : elle ne pouvait donc RIEN dire du produit."
+  },
+  "B": {
+    "image": "v10-k0990-B-l-ecran-finit-par-venir.jpeg",
+    "condition": "charge nominale, machine a environ 5 % de memoire libre",
+    "instant": "t+10521 ms — l'ecran rendu",
+    "lu": {
+      "formulaires": 1,
+      "mails": 1,
+      "pws": 1,
+      "onglets": 2,
+      "options": [
+        "Deutsch",
+        "Français",
+        "English",
+        "Türkçe",
+        "Polski",
+        "Română"
+      ],
+      "texte": "Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · Sicherheit · Team — alles im Blick. Mitarbeiter Disposition 👁 Anmelden Passwort vergessen?",
+      "ms": 10521
+    },
+    "dit": "l'ecran finit par venir, avec son formulaire et ses six langues : le fait etait une impatience d'instrument, jamais une panne du produit."
+  }
+}

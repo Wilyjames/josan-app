@@ -8498,9 +8498,12 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
   // lieu de ne parler que des Stammdaten.
   const del=async(i)=>{const m=sd.mitarbeiter[i];
     if(await frage({titel:tt("Mitarbeiter entfernen?"),text:m&&m.name,
-      details:tt("Der Eintrag und sein Stundenlohn verschwinden. Geleistete Schichten, Nachweise und der Verlauf bleiben."),
-      wort:tt("LÖSCHEN")}))
-      setStammdaten(mitarbeiterEntfernen(sd,i));};
+      details:tt("Der Eintrag, sein Stundenlohn und seine Dokumente verschwinden (Dokumente werden archiviert, im Verlauf nachlesbar). Geleistete Schichten, Nachweise und der Verlauf bleiben."),
+      wort:tt("LÖSCHEN")})){
+      setStammdaten(mitarbeiterEntfernen(sd,i));
+      // n°430 : ses Dokumente partent avec lui — archivés (deletedAt) et tracés,
+      // jamais orphelins (l'alarme redescend, le Dokumenttyp redevient supprimable).
+      if(m&&m.id)verwaltungRepository.mitarbeiterEntfernt(m.id,verlaufAkteur()).catch((e)=>console.warn("[verwaltung] Dokumente des entfernten Mitarbeiters:",e&&e.message));}};
 
   // ---- Gestion des comptes (Master/Chefin) via l'Edge Function "admin-accounts" ----
   const isAdmin=istAdmin(drole);

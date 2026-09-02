@@ -109,7 +109,39 @@ const kv = {
       ...S,
       dokumentTypen: alt ? S.dokumentTypen.map((t) => (t.id === neu.id ? neu : t)) : [...S.dokumentTypen, neu],
     });
+    // n°415 (K-0215, mesuré en production le 28.08) : créer un type ou
+    // basculer son Pflicht n'écrivait AUCUNE ligne au journal — alors que le
+    // supprimer en écrivait une. Un registre « frei programmierbar » (n°70)
+    // sans trace de ses gestes est un registre dont personne ne peut relire
+    // l'histoire. La bascule Pflicht est nommée à part : c'est elle qui bloque
+    // ou libère un Mitarbeiter pour TOUTES les fonctions (n°75).
+    const pflichtGeaendert = alt && !!alt.pflicht !== !!neu.pflicht;
+    await spure({
+      aktion: !alt ? "dokumenttyp_angelegt" : pflichtGeaendert ? "dokumenttyp_pflicht_geaendert" : "dokumenttyp_geaendert",
+      akteur: typ.akteur || null, ref: neu.id,
+      vorher: !alt ? null : pflichtGeaendert ? (alt.pflicht ? "Pflicht" : "optional") : alt.name,
+      nachher: pflichtGeaendert ? (neu.pflicht ? "Pflicht" : "optional") : neu.name,
+      details: { name: neu.name, kategorie: neu.kategorie, pflicht: !!neu.pflicht, funktionen: neu.voraussetzungFuerFunktionen },
+    });
     return neu;
+  },
+
+  /** n°402 (K-0151) — LA BASCULE PFLICHT LIT L'ÉTAT ÉCRIT, JAMAIS L'ÉCRAN.
+   *  L'écran basculait avec `{ ...t, pflicht: !t.pflicht }` où `t` est le
+   *  rendu capturé par la closure : deux clics coup sur coup lisaient le même
+   *  `t` et écrivaient la même valeur — un seul bascule net sur deux gestes.
+   *  Ici, la valeur cible se calcule sur ce que le magasin porte à l'instant
+   *  de l'écriture (le repository est sérialisé par clé) : deux bascules
+   *  font deux bascules. */
+  async dokumentTypPflichtUmschalten(id, akteur) {
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const typ = S.dokumentTypen.find((t) => t.id === id);
+    if (!typ) throw new Error("Dokumenttyp nicht gefunden");
+    // La même lecture que dokumentTypSpeichern (n°75) : sans champ, un type qui
+    // porte des fonctions vaut Pflicht.
+    const istPflicht = typ.pflicht != null ? !!typ.pflicht
+      : (Array.isArray(typ.voraussetzungFuerFunktionen) && typ.voraussetzungFuerFunktionen.length > 0);
+    return kv.dokumentTypSpeichern({ ...typ, pflicht: !istPflicht, akteur });
   },
 
   /** n°70 : le registre est FREI programmierbar — löschen inclus. Un typ
@@ -193,6 +225,32 @@ const kv = {
       vorher: altD ? (altD.ablaufAm || "—") : null, nachher: null,
       details: altD ? { mitarbeiterId: altD.mitarbeiterId, typId: altD.typId } : null });
     return { id };
+  },
+
+  /** n°430 (K-0427, mesuré en production le 29.08) — UN MITARBEITER SUPPRIMÉ
+   *  LAISSAIT SES DOCUMENTS ORPHELINS : l'alarme « läuft ab » ne redescendait
+   *  jamais, aucun écran n'y menait plus, et leur Dokumenttyp ne pouvait plus
+   *  être supprimé (n°70 compte les documents vivants). Décision de Wilfrid
+   *  (02.09) : ARCHIVER — deletedAt, comme dokumentLoeschen, et une ligne au
+   *  Verlauf par document ; rien n'est détruit, tout se relit. Même famille
+   *  que n°168 (le taux horaire part avec lui), sur l'autre magasin. */
+  async mitarbeiterEntfernt(mitarbeiterId, akteur) {
+    if (!mitarbeiterId) return { archiviert: 0 };
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const jetzt = new Date().toISOString();
+    const betroffen = (S.maDokumente || []).filter((d) => d.mitarbeiterId === mitarbeiterId && !d.deletedAt);
+    if (!betroffen.length) return { archiviert: 0 };
+    const ids = new Set(betroffen.map((d) => d.id));
+    await sSet(VERWALTUNG_KEY, {
+      ...S,
+      maDokumente: S.maDokumente.map((d) => (ids.has(d.id) ? { ...d, deletedAt: jetzt, archiviertGrund: "mitarbeiter_entfernt" } : d)),
+    });
+    for (const d of betroffen) {
+      await spure({ aktion: "dokument_archiviert", akteur: akteur || null, ref: d.id,
+        vorher: d.ablaufAm || "—", nachher: null, grund: "Mitarbeiter entfernt",
+        details: { mitarbeiterId, typId: d.typId } });
+    }
+    return { archiviert: betroffen.length };
   },
 
   /** Bloc 9 (mission 48) : le CONTRÔLE d'un document — « personne ayant
@@ -572,12 +630,23 @@ const kv = {
       ...S,
       psaArtikel: alt ? S.psaArtikel.map((x) => (x.id === neu.id ? neu : x)) : [...S.psaArtikel, neu],
     });
+    // n°419 (K-0263, mesuré en production le 29.08) : le volet PSA était MUET
+    // sur ses cinq gestes — créer, livrer, supprimer un article ou une
+    // Bestellung — alors que Schulung et Dokumente tracent les leurs (n°158).
+    // Une Bestellung livrée déplace du stock ET crée un coût : c'est une
+    // décision, elle appartient au Verlauf.
+    await spure({ aktion: alt ? "psa_artikel_geaendert" : "psa_artikel_angelegt", ref: neu.id,
+      vorher: alt ? alt.name : null, nachher: neu.name,
+      details: { name: neu.name, groesse: neu.groesse, bestand: neu.bestand, mindest: neu.mindest } });
     return neu;
   },
 
   async psaArtikelLoeschen(id) {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const alt = S.psaArtikel.find((x) => x.id === id) || null;
     await sSet(VERWALTUNG_KEY, { ...S, psaArtikel: S.psaArtikel.filter((x) => x.id !== id) });
+    await spure({ aktion: "psa_artikel_geloescht", ref: id, vorher: alt ? alt.name : null, nachher: null,
+      details: alt ? { name: alt.name, bestand: alt.bestand } : null });
     return { id };
   },
 
@@ -609,6 +678,9 @@ const kv = {
       ...S,
       psaBestellungen: alt ? S.psaBestellungen.map((x) => (x.id === neu.id ? neu : x)) : [...S.psaBestellungen, neu],
     });
+    await spure({ aktion: alt ? "psa_bestellung_geaendert" : "psa_bestellung_angelegt", ref: neu.id,
+      vorher: alt ? alt.artikelName : null, nachher: neu.artikelName,
+      details: { artikelName: neu.artikelName, menge: neu.menge, betrag: neu.betrag, lieferant: neu.lieferant, status: neu.status } });
     return neu;
   },
 
@@ -636,6 +708,8 @@ const kv = {
     const psaBestellungen = S.psaBestellungen.map((x) =>
       (x.id === id ? { ...x, status: "geliefert", geliefertAm: new Date().toISOString(), kostenId } : x));
     await sSet(VERWALTUNG_KEY, { ...S, psaArtikel, psaBestellungen, kostenPositionen: [...S.kostenPositionen, kosten] });
+    await spure({ aktion: "psa_bestellung_geliefert", ref: id, vorher: "offen", nachher: "geliefert",
+      details: { artikelName, menge: b.menge, betrag: +b.betrag || 0, kostenId, artikelId: b.artikelId || null } });
     return psaBestellungen.find((x) => x.id === id);
   },
 
@@ -650,6 +724,8 @@ const kv = {
       ...S, kostenPositionen,
       psaBestellungen: S.psaBestellungen.filter((x) => x.id !== id),
     });
+    await spure({ aktion: "psa_bestellung_geloescht", ref: id, vorher: b ? b.artikelName : null, nachher: null,
+      details: b ? { artikelName: b.artikelName, menge: b.menge, betrag: b.betrag, status: b.status, kostenId: b.kostenId || null } : null });
     return { id };
   },
 };
@@ -687,6 +763,18 @@ const _verwaltungRepositoryRoh = {
   },
   // n°70 : le registre est frei programmierbar — löschen inclus.
   async dokumentTypLoeschen(id, akteur) { return kv.dokumentTypLoeschen(id, akteur); },
+  // n°402 : la bascule Pflicht se calcule sur l'état écrit, jamais sur l'écran.
+  async dokumentTypPflichtUmschalten(id, akteur) {
+    const neu = await kv.dokumentTypPflichtUmschalten(id, akteur);
+    if (dualSchreiben())
+      await tUpsert("dokument_typen", {
+        source_key: neu.id, name: neu.name, kategorie: neu.kategorie,
+        voraussetzung_fuer_funktionen: neu.voraussetzungFuerFunktionen, warnung_tage: neu.warnungTage,
+      });
+    return neu;
+  },
+  // n°430 : les documents d'un Mitarbeiter supprimé sont archivés et tracés.
+  async mitarbeiterEntfernt(mitarbeiterId, akteur) { return kv.mitarbeiterEntfernt(mitarbeiterId, akteur); },
   async dokumentSpeichern(dok) {
     const neu = await kv.dokumentSpeichern(dok);
     if (verwaltungBackend() === "tables")

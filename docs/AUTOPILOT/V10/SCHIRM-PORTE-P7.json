@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-08-29T13:16:32.438Z",
+  "joue_le": "2026-09-02T11:51:28.975Z",
   "rapport": "SCHIRM-PORTE-P7.json",
   "aufruf": "--produktion --profil C:\\Users\\wilfr\\JosanV10\\profil",
   "base": "https://josan-cockpit.de",
@@ -52,7 +52,9 @@
         }
       ],
       "mesures": {
-        "rendu_du_formulaire_ms": 91,
+        "navigation_ms": 822,
+        "navigation_plafond_franchi_ms": null,
+        "rendu_du_formulaire_ms": 291,
         "formulaires": 1,
         "colle_mail_signes": 24,
         "colle_pw_signes": 14,
@@ -127,9 +129,20 @@
         {
           "ok": true,
           "phrase": "le retour a l'allemand rend l'ecran de depart, caractere pour caractere"
+        },
+        {
+          "ok": true,
+          "phrase": "l'ecran a bien ete veille en continu depuis sa creation (echantillons: 5)"
+        },
+        {
+          "ok": true,
+          "phrase": "a AUCUN instant du voyage une cle brute du dictionnaire n'a paru a l'ecran (vue: jamais)"
         }
       ],
       "mesures": {
+        "navigation_ms": 725,
+        "navigation_plafond_franchi_ms": null,
+        "rendu_du_choix_ms": 27,
         "options_langue": [
           "Deutsch",
           "Français",
@@ -143,7 +156,10 @@
           "fr": 279,
           "tr": 259,
           "ro": 259
-        }
+        },
+        "veille_echantillons": 5,
+        "veille_langues_max": 6,
+        "veille_cle_brute_vue": null
       },
       "console_erreurs": []
     },
@@ -359,7 +375,7 @@
         },
         {
           "ok": true,
-          "phrase": "l'ecran a bien ete veille en continu depuis sa creation (echantillons: 7)"
+          "phrase": "l'ecran a bien ete veille en continu depuis sa creation (echantillons: 5)"
         },
         {
           "ok": true,
@@ -411,14 +427,14 @@
         }
       ],
       "mesures": {
-        "navigation_ms": 1075,
+        "navigation_ms": 764,
         "navigation_plafond_franchi_ms": null,
-        "rendu_du_formulaire_ms": 85,
+        "rendu_du_formulaire_ms": 70,
         "chemin_servi": "/lohn",
         "montants_a_l_ecran": 0,
-        "veille_echantillons": 7,
+        "veille_echantillons": 5,
         "veille_montants_max": 0,
-        "bundle": "index-Dtf96YWh.js",
+        "bundle": "index-B3XrEavc.js",
         "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
         "lecture_state_lohn": 401,
         "lecture_state_lohnabschluss": 401,
@@ -639,7 +655,7 @@
         },
         {
           "ok": true,
-          "phrase": "l'ecran racine a bien ete veille en continu depuis sa creation (echantillons: 139)"
+          "phrase": "l'ecran racine a bien ete veille en continu depuis sa creation (echantillons: 130)"
         },
         {
           "ok": true,
@@ -647,13 +663,13 @@
         }
       ],
       "mesures": {
-        "navigation_ms": 809,
+        "navigation_ms": 748,
         "navigation_plafond_franchi_ms": null,
-        "rendu_de_la_balise_ms": 91,
-        "bundle": "index-Dtf96YWh.js",
+        "rendu_de_la_balise_ms": 113,
+        "bundle": "index-B3XrEavc.js",
         "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
         "statik_chunks": 57,
-        "statik_octets": 4959618,
+        "statik_octets": 4959985,
         "statik_carte_des_sources": "200 pas une carte",
         "statik_secrets_dans_le_bundle": "aucun",
         "tables_interrogees": 62,
@@ -695,7 +711,7 @@
         "n366_ecriture_executee_au_GRANT": "aucune",
         "n366_insert_passe_le_GRANT": "aucune",
         "n366_etat": "CLOS — anon n'a plus aucun privilege de table",
-        "veille_echantillons": 139,
+        "veille_echantillons": 130,
         "veille_montants_max": 0
       },
       "console_erreurs": [],
@@ -1394,9 +1410,9 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
-    "echeance": "2026-08-29T13:07:24.000Z",
-    "perime": true,
+    "echeance": "2026-09-02T12:21:53.000Z",
+    "perime": false,
     "relevable": true,
-    "motif": "jeton perime, mais son refresh_token permet de le relever"
+    "motif": "jeton encore valide"
   }
 }

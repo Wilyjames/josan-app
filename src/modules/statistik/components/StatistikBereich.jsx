@@ -40,6 +40,7 @@ import {
   // n°88 : le CSV se fabrique dans le moteur, testable, et se télécharge par
   // le même chemin que le DATEV (BOM UTF-8).
   rentabilitaetCsv,
+  kostenQuelleLabel,
 } from "../logic.js";
 import { ausgangNummern } from "../../ln/rechnung.js";
 // Le panneau où l'on règle comment chaque coût agit (Wortlaut 25.07, 26-27).
@@ -241,7 +242,9 @@ function ZuordnungItem({ kp, namen, onEntscheide, erledigt }) {
   const [manuell, setManuell] = useState(false);
   const [bs, setBs] = useState(kp.zielBaustelle || (namen[0] || ""));
   const chip = zuordnungStatusInfo(kp.status);
-  const quelleLabel = kp.eigen ? tt("Statistiker (selbst)") : tt("Verwaltung");
+  // n°414 : la source se lit sur le coût (Fuhrpark, Kraftstoff, Material…),
+  // jamais un booléen qui ne connaît que deux Abteilungen.
+  const quelleLabel = tt(kostenQuelleLabel(kp));
   // Wortlaut 24.07 : toute Zuordnung porte le nom de son auteur et sa date.
   const wannWer = herkunftText(kp.decision);
   return (
@@ -889,12 +892,17 @@ function KostenTab({ st, data, toast }) {
 
       <section className="sec">
         <div className="sec-h"><span className="sec-n">↗</span>
-          <span className="sec-t">{tt("REMONTÉES AUS DEN ABTEILUNGEN")} ({st.verwaltungKosten.length})</span></div>
+          <span className="sec-t">{tt("REMONTÉES AUS DEN ABTEILUNGEN")} ({st.verwaltungKosten.length + (st.fuhrparkKosten || []).length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Von der Verwaltung erfasste Kosten (Steuern, PSA, Verpflegung, Ausbildung, Leasing …) — hier nur zur Ansicht; Zuordnung im Reiter Kosten-Zuordnung.")}</div>
-          {!st.verwaltungKosten.length && <div className="hint">{tt("Keine Remontées.")}</div>}
+          {/* n°413 (K-0263) : useStatistik calculait déjà st.fuhrparkKosten et
+              cette section ne lisait que st.verwaltungKosten — une Reparatur
+              de 99,90 € posée côté Fuhrpark n'apparaissait nulle part ici,
+              alors que le dossier R12 promet « chaque coût a sa ligne et
+              remonte aux statistiques » (frontière R19). */}
+          {!st.verwaltungKosten.length && !(st.fuhrparkKosten || []).length && <div className="hint">{tt("Keine Remontées.")}</div>}
           <div className="kf-liste">
-            {st.verwaltungKosten.map((k) => (
+            {[...st.verwaltungKosten, ...(st.fuhrparkKosten || [])].map((k) => (
               <div key={k.id} className="kf-item">
                 <div className="kf-item-h"><b className="kf-item-t">💶 {kostenPositionLabel(k)}</b>
                   <span className="kf-chip grau">{eur(k.betrag)}</span></div>

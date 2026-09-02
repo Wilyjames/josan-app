@@ -48,6 +48,7 @@ import {
   fahrtenJeFahrzeug, periodenLabel, periodenKey, zuordnungPeriodeFehler,
   panneStatusInfo, fuehrerscheinStatus, fuehrerscheinSperre, fuehrerscheinBestand,
   fahrerOptionLabel, FS_KLASSEN,
+  fahrzeugWarnung,
 } from "../logic.js";
 // Konzept Optimierung 08.08 §4.1 — le repérage de ce qui coûte pour rien.
 import { unnoetigeFahrzeuge, fahrzeugEmpfehlung } from "../effizienz.js";
@@ -399,6 +400,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
   // 289 : impossible d'affecter un conducteur à un véhicule au TÜV expiré
   // (interdiction de rouler). L'affectation VIDE (retrait) reste permise.
   const sperre = fahrzeugNutzungssperre(f);
+  const warnung = fahrzeugWarnung(f);   // n°418 : l'atelier se dit, sans refuser
 
   // n°332 : le permis se lit ICI, à l'endroit où l'on remet une voiture —
   // avant le geste, pas après le refus. Celui du conducteur EN PLACE aussi :
@@ -484,6 +486,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
           <button className="linkbtn no-print" onClick={() => setHistorie((x) => !x)}>🕓 {tt("Historie")} ({eintraege.length})</button>}
       </div>
       {sperre && <div className="kf-abl">⛔ {tt(sperre)}</div>}
+      {!sperre && warnung && <div className="kf-abl kf-hinweis">⚠ {tt(warnung)}</div>}
       <div className="kf-lt-form no-print">
         <label className="lbl">{tt("Aktueller Fahrer (sofort)")}</label>
         <select className="inp" disabled={busy} value={f.mitarbeiterId || ""}
@@ -806,6 +809,7 @@ function ProtokollTab({ fp, mitarbeiter, toast }) {
             // les deux cases cochées et la signature au doigt. Le motif se dit
             // à l'entrée, comme il se dit déjà sur la Zuordnung (n°289).
             const sperre = fahrzeugNutzungssperre(f);
+            const warnung = fahrzeugWarnung(f);   // n°418 : l'atelier se dit, sans refuser
             return (
               <div key={f.id} className={"kf-item" + (sperre ? " rot" : "")}>
                 <div className="kf-item-h"><b className="kf-item-t">🚗 {f.kennzeichen}{f.name ? ` · ${f.name}` : ""}</b>
@@ -813,6 +817,7 @@ function ProtokollTab({ fp, mitarbeiter, toast }) {
                   <span className="grow" />
                   {fahrer ? <span className="kf-chip blau">👤 {fahrer.name}</span> : <span className="kf-chip grau">{tt("frei")}</span>}</div>
                 {sperre && <div className="kf-abl">⛔ {tt(sperre)}</div>}
+                {!sperre && warnung && <div className="kf-abl kf-hinweis">⚠ {tt(warnung)}</div>}
                 <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6, marginTop: 6 }}>
                   <button className="btn-prim fp-einst-btn" onClick={() => setProtFz(f)}>📝 {tt("Protokoll unterschreiben")}</button>
                   <button className="btn-ghost sm" onClick={() => setPostfach({ f, artStart: "uebergabeprotokoll" })}>📥 {tt("Papier-Protokoll hochladen")}</button>

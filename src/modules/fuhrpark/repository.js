@@ -30,7 +30,7 @@ import {
   zuordnungenAktualisiert, fahrzeugeSortiert, listeFuerAnfrage,
   ereignisFehler, kfzKostenFehler,
   zuordnungMitPeriode, zuordnungPeriodeFehler, periodeBearbeiten, periodeLoeschen,
-  protokollFehler, fuehrerscheinSperrText, fahrzeugNutzungssperre, PANNE_STATUS,
+  protokollFehler, fuehrerscheinSperrText, fuehrerscheinSperrTextFuerZeitraum, fahrzeugWarnung, fahrzeugNutzungssperre, PANNE_STATUS,
 } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
 
@@ -169,6 +169,8 @@ const kv = {
       const txt = fuehrerscheinSperrText((S.fuehrerscheine || {})[neuId], mitarbeiterName);
       if (txt) throw new Error(txt);
     }
+    // n°418 : un véhicule à l'atelier s'assigne, mais ça se dit et ça se note.
+    const hinweis = neuId ? fahrzeugWarnung(f) : null;
     const jetzt = new Date().toISOString();
     await sSet(FUHRPARK_KEY, {
       ...S,
@@ -180,7 +182,14 @@ const kv = {
     // AUDIT 24.07 : le conducteur désigné n'était prévenu par RIEN. Il est
     // pourtant responsable du véhicule (état, carburant, protocole).
     await meldeZuordnung({ fahrzeug: f, mitarbeiterId: neuId, alterMaId: f.mitarbeiterId || null, akteur });
-    return { fahrzeugId, mitarbeiterId: neuId };
+    if (hinweis) {
+      try {
+        const { logEreignis } = await import("../../lib/verlauf.js");
+        await logEreignis({ domaene: "fuhrpark", aktion: "zuordnung_mit_hinweis", akteur: akteur || null,
+          ref: fahrzeugId, details: { mitarbeiterId: neuId, status: f.status, hinweis } });
+      } catch { /* le journal ne bloque jamais l'assignation */ }
+    }
+    return { fahrzeugId, mitarbeiterId: neuId, hinweis: hinweis || null };
   },
 
   /** Zuordnung véhicule ↔ MA sur une PÉRIODE PRÉCISE (Wortlaut §126) : von→bis
@@ -199,7 +208,8 @@ const kv = {
     // même verrou que la remise des clés (`protokollSpeichern`, uebernahme).
     // Retirer une affectation (mitarbeiterId vide) reste toujours permis.
     if (mitarbeiterId) {
-      const txt = fuehrerscheinSperrText((S.fuehrerscheine || {})[mitarbeiterId], mitarbeiterName);
+      // n°408 : le permis est jugé sur TOUTE la période, pas aujourd'hui.
+      const txt = fuehrerscheinSperrTextFuerZeitraum((S.fuehrerscheine || {})[mitarbeiterId], mitarbeiterName, von, bis);
       if (txt) throw new Error(txt);
     }
     const vonIso = new Date(von).toISOString();
@@ -239,6 +249,11 @@ const kv = {
     const bisIso = bis ? new Date(bis).toISOString() : (bis === "" ? null : alt.bis);
     const fehler = zuordnungPeriodeFehler({ mitarbeiterId: alt.mitarbeiterId, von: vonIso, bis: bisIso });
     if (fehler) throw new Error(fehler);
+    // n°408 : déplacer ou prolonger une période ne contourne pas le permis.
+    if (alt.mitarbeiterId) {
+      const txt = fuehrerscheinSperrTextFuerZeitraum((S.fuehrerscheine || {})[alt.mitarbeiterId], alt.mitarbeiterName, vonIso, bisIso);
+      if (txt) throw new Error(txt);
+    }
     const zuordnungen = periodeBearbeiten(S.zuordnungen, id, { von: vonIso, bis: bisIso });
     // Une période ouverte à laquelle on ajoute un bis libère le conducteur courant.
     let fahrzeuge = S.fahrzeuge;

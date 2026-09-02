@@ -324,15 +324,23 @@ export function schulungFehler(s) {
 /** Les jours où chaque Mitarbeiter est en formation.
  *  Même forme que `buildAbsences` (Map « id|jour » → libellé) pour se brancher
  *  sur le mécanisme d'indisponibilité qui existe déjà. */
+// n°425 (K-0263/K-0265, mesuré en production le 29.08) : le formulaire offre
+// « Mitarbeiter (leer = alle) / Gruppenschulung » et promet « während der
+// Schulung ist der Mitarbeiter NICHT planbar » — mais une Schulung sans
+// Mitarbeiter nommé ne verrouillait PERSONNE. Décision de Wilfrid (02.09) :
+// « alle » veut dire tout le monde. La clef `*|<jour>` porte la Gruppenschulung,
+// et `inSchulung` la lit après la clef nominative.
+export const ALLE = "*";
 export function schulungsSperren(schulungen) {
   const map = new Map();
   for (const s of schulungen || []) {
-    if (!s || !s.mitarbeiterId || !s.datum) continue;
+    if (!s || !s.datum) continue;
+    const wer = s.mitarbeiterId || ALLE;
     const von = new Date(String(s.datum).slice(0, 10) + "T12:00:00");
     const bis = new Date(String(s.bisDatum || s.datum).slice(0, 10) + "T12:00:00");
     if (isNaN(von) || isNaN(bis) || bis < von) continue;
     for (const d = new Date(von); d <= bis; d.setDate(d.getDate() + 1))
-      map.set(`${s.mitarbeiterId}|${isoDay(d)}`, clean(s.thema) || "Schulung");
+      map.set(`${wer}|${isoDay(d)}`, clean(s.thema) || (wer === ALLE ? "Gruppenschulung" : "Schulung"));
   }
   return map;
 }
@@ -341,7 +349,9 @@ export function schulungsSperren(schulungen) {
  *  l'Einsatzleiter voie POURQUOI il est bloqué — pas seulement qu'il l'est. */
 export function inSchulung(sperren, maId, datum) {
   if (!sperren || !maId || !datum) return null;
-  return sperren.get(`${maId}|${isoDay(datum instanceof Date ? datum : new Date(datum))}`) || null;
+  const tag = isoDay(datum instanceof Date ? datum : new Date(datum));
+  // n°425 : la Gruppenschulung (« alle ») vaut pour chacun, après la sienne.
+  return sperren.get(`${maId}|${tag}`) || sperren.get(`${ALLE}|${tag}`) || null;
 }
 
 /** Les formations à venir d'un Mitarbeiter — pour son écran et celui de la

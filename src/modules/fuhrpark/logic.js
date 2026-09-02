@@ -57,6 +57,19 @@ export function fahrzeugNutzungssperre(fahrzeug, now = new Date()) {
   return null;
 }
 
+/** n°418 (K-0263, mesuré en production le 29.08) — un véhicule WERKSTATT se
+ *  laissait assigner sans un mot. Décision de Wilfrid (02.09) : l'assignation
+ *  passe (on prépare un véhicule qui sort de réparation), mais la carte le
+ *  DIT et le journal le note. Ce n'est pas une Sperre : rien n'est refusé. */
+export function fahrzeugWarnung(fahrzeug) {
+  const st = fahrzeug && fahrzeug.status;
+  if (st === "werkstatt") return "Fahrzeug in der Werkstatt — Zuordnung möglich, Zustand vor Fahrtantritt prüfen";
+  if (st === "stillgelegt") return "Fahrzeug stillgelegt — Zuordnung nur zur Vorbereitung der Wiederinbetriebnahme";
+  return null;
+}
+
+
+
 // ---------- Verbrauch (cahier §1 / §2.3 : Auto ET Bus einstellbar) ----------
 //  Priorité IDENTIQUE au serveur (fahrzeuge.verbrauch_l_100km sinon
 //  app_config kraftstoff_verbrauch_<typ>_l100) : fiche véhicule >
@@ -541,6 +554,26 @@ export function fuehrerscheinSperrText(fsAkte, name, now = new Date()) {
   const seit = sp.art === "abgelaufen" && fsAkte && fsAkte.gueltigBis ? ` (${fsAkte.gueltigBis})` : "";
   return (clean(name) ? clean(name) + " · " : "") + sp.grund + seit + " — " + sp.hinweis;
 }
+
+/** n°408 (K-0263, mesuré en production le 29.08) — « Neue Periode » jugeait
+ *  le permis AUJOURD'HUI et acceptait une période entièrement postérieure à
+ *  son expiration. Wortlaut 170 : « pas de Zuordnung sans permis valable —
+ *  l'absent refusé comme le périmé » ; A12 : « le permis jugé à la date de la
+ *  SCHICHT ». Décision de Wilfrid (02.09) : valable sur TOUTE la période —
+ *  au début (von) et à la fin (bis ; pour une période ouverte, von). */
+export function fuehrerscheinSperrTextFuerZeitraum(fsAkte, name, von, bis) {
+  const anfang = von ? new Date(von) : new Date();
+  if (isNaN(anfang)) return fuehrerscheinSperrText(fsAkte, name);
+  const amAnfang = fuehrerscheinSperrText(fsAkte, name, anfang);
+  if (amAnfang) return amAnfang;
+  const ende = bis ? new Date(bis) : null;
+  if (!ende || isNaN(ende) || ende <= anfang) return null;
+  const amEnde = fuehrerscheinSperrText(fsAkte, name, ende);
+  if (!amEnde) return null;
+  return amEnde + ` — innerhalb der Periode (${String(von).slice(0, 10)} – ${String(bis).slice(0, 10)})`;
+}
+
+
 
 // ---- DÉFAUT n°333 — LE COMPTEUR COMPTAIT DES CLÉS, PAS DES HOMMES.
 //  L'en-tête annonçait `(Object.keys(fuehrerscheine).length / mitarbeiter.length)`.

@@ -1126,3 +1126,25 @@ export function eigeneKostenFehler(k) {
   if (+x.betrag < 0) return "Betrag darf nicht negativ sein";
   return null;
 }
+
+// ============================================================
+//  n°414 (K-0263, mesuré en production le 29.08) — LA SOURCE D'UN COÛT
+//  ÉTAIT UN BOOLÉEN À DEUX ISSUES. L'écran étiquetait « Verwaltung » tout ce
+//  qui n'était pas saisi par le Statistiker lui-même — y compris un coût
+//  Fuhrpark (erstelltRolle "fuhrpark", quelle "fuhrpark_kosten") : un
+//  Statistiker qui suivait le libellé s'adressait à la mauvaise Abteilung.
+//  La source se lit sur ce que le coût porte ; sans rien, c'est la Verwaltung,
+//  comme avant.
+// ============================================================
+export function kostenQuelleLabel(kp) {
+  if (!kp) return "Verwaltung";
+  if (kp.eigen) return "Statistiker (selbst)";
+  const rolle = String(kp.erstelltRolle || "").toLowerCase();
+  const quelle = String(kp.quelle || "").toLowerCase();
+  if (rolle === "fuhrpark" || quelle.startsWith("fuhrpark")) return "Fuhrpark";
+  if (quelle.startsWith("kraftstoff")) return "Kraftstoff";
+  if (quelle.startsWith("material")) return "Material";
+  if (quelle.startsWith("unterkunft")) return "Unterkunft";
+  if (rolle === "statistiker") return "Statistiker (selbst)";
+  return "Verwaltung";
+}

@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-02T08:44:57.591Z",
+  "joue_le": "2026-09-02T11:53:20.048Z",
   "rapport": "SCHIRM-RONDE-A.json",
   "aufruf": "--produktion",
   "base": "https://josan-cockpit.de",
@@ -52,7 +52,9 @@
         }
       ],
       "mesures": {
-        "rendu_du_formulaire_ms": 1157,
+        "navigation_ms": 837,
+        "navigation_plafond_franchi_ms": null,
+        "rendu_du_formulaire_ms": 153,
         "formulaires": 1,
         "colle_mail_signes": 24,
         "colle_pw_signes": 14,
@@ -127,9 +129,20 @@
         {
           "ok": true,
           "phrase": "le retour a l'allemand rend l'ecran de depart, caractere pour caractere"
+        },
+        {
+          "ok": true,
+          "phrase": "l'ecran a bien ete veille en continu depuis sa creation (echantillons: 6)"
+        },
+        {
+          "ok": true,
+          "phrase": "a AUCUN instant du voyage une cle brute du dictionnaire n'a paru a l'ecran (vue: jamais)"
         }
       ],
       "mesures": {
+        "navigation_ms": 742,
+        "navigation_plafond_franchi_ms": null,
+        "rendu_du_choix_ms": 90,
         "options_langue": [
           "Deutsch",
           "Français",
@@ -143,7 +156,10 @@
           "fr": 279,
           "tr": 259,
           "ro": 259
-        }
+        },
+        "veille_echantillons": 6,
+        "veille_langues_max": 6,
+        "veille_cle_brute_vue": null
       },
       "console_erreurs": []
     },
@@ -359,7 +375,7 @@
         },
         {
           "ok": true,
-          "phrase": "l'ecran a bien ete veille en continu depuis sa creation (echantillons: 11)"
+          "phrase": "l'ecran a bien ete veille en continu depuis sa creation (echantillons: 5)"
         },
         {
           "ok": true,
@@ -411,14 +427,14 @@
         }
       ],
       "mesures": {
-        "navigation_ms": 2068,
+        "navigation_ms": 770,
         "navigation_plafond_franchi_ms": null,
-        "rendu_du_formulaire_ms": 175,
+        "rendu_du_formulaire_ms": 95,
         "chemin_servi": "/lohn",
         "montants_a_l_ecran": 0,
-        "veille_echantillons": 11,
+        "veille_echantillons": 5,
         "veille_montants_max": 0,
-        "bundle": "index-Dtf96YWh.js",
+        "bundle": "index-B3XrEavc.js",
         "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
         "lecture_state_lohn": 401,
         "lecture_state_lohnabschluss": 401,
@@ -639,7 +655,7 @@
         },
         {
           "ok": true,
-          "phrase": "l'ecran racine a bien ete veille en continu depuis sa creation (echantillons: 134)"
+          "phrase": "l'ecran racine a bien ete veille en continu depuis sa creation (echantillons: 138)"
         },
         {
           "ok": true,
@@ -647,13 +663,13 @@
         }
       ],
       "mesures": {
-        "navigation_ms": 963,
+        "navigation_ms": 817,
         "navigation_plafond_franchi_ms": null,
-        "rendu_de_la_balise_ms": 70,
-        "bundle": "index-Dtf96YWh.js",
+        "rendu_de_la_balise_ms": 99,
+        "bundle": "index-B3XrEavc.js",
         "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
         "statik_chunks": 57,
-        "statik_octets": 4959618,
+        "statik_octets": 4959985,
         "statik_carte_des_sources": "200 pas une carte",
         "statik_secrets_dans_le_bundle": "aucun",
         "tables_interrogees": 62,
@@ -695,7 +711,7 @@
         "n366_ecriture_executee_au_GRANT": "aucune",
         "n366_insert_passe_le_GRANT": "aucune",
         "n366_etat": "CLOS — anon n'a plus aucun privilege de table",
-        "veille_echantillons": 134,
+        "veille_echantillons": 138,
         "veille_montants_max": 0
       },
       "console_erreurs": [],
