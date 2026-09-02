@@ -209,6 +209,30 @@ export function seitherGeschrieben(rohKey,seit){
 export function antwortAnwenden(rohKey,gestartetAm){
   return !seitherGeschrieben(rohKey,gestartetAm);
 }
+// ============================================================
+//  02.09 · DÉFAUT n°431 (le résidu) — LA GARDE COUVRE LA CLÉ, PAS LA SAISIE.
+//
+//  `sSet` horodate AVANT de partir sur le réseau : tant qu'une saisie écrivait
+//  UNE clé, l'horodatage et la saisie étaient au même instant, et la garde du
+//  n°283 tenait. Depuis n°370, une saisie de Stammdaten écrit DEUX clés, la
+//  seconde seulement une fois la première revenue du serveur (garde-fou ② :
+//  jamais le blob avant les taux). L'horodatage de la SECONDE clé arrive donc
+//  un aller-retour APRÈS la saisie qui l'a causée — et pendant cet intervalle
+//  la garde répond « aucune écriture locale », alors qu'il y en a une en cours.
+//
+//  D'où ce crochet : marquer une clé comme LOCALEMENT ÉCRITE à l'instant de la
+//  saisie, sans attendre son tour d'écriture. Ce n'est pas une écriture (rien
+//  n'est déposé, rien n'est diffusé) : c'est la garde, rendue à l'instant
+//  qu'elle prétend protéger.
+//
+//  Le coût, nommé : si l'écriture échoue ensuite, un vrai changement distant
+//  sur cette clé est ignoré pendant la fenêtre de `kuerzlichGeschrieben`, et
+//  rattrapé au filet des 15 s — le même coût que toute écriture locale, déjà
+//  accepté partout ailleurs dans ce fichier.
+// ============================================================
+export function schreibAbsichtMerken(rohKey){
+  LETZTE_LOKALE_SCHREIBUNG[echteKey(rohKey)]=Date.now();
+}
 
 // n°V10-B4 — LE POINT D'ACCROCHE DE LA SENTINELLE (concept 6.3). Le
 // storage n'importe JAMAIS la Sentinelle (cycle) : il expose ce crochet,
@@ -250,13 +274,20 @@ export async function sSet(rohKey,val){const key=echteKey(rohKey);
       // nouveau en ligne » pendant que 232 lectures se faisaient refuser.
       // On garde la saisie (rien ne se perd), mais on cesse de mentir sur la
       // cause, et l'écran de connexion reprend la main.
-      if(istSitzungTot(e)){sitzungTotMelden();console.warn("[storage] Sitzung abgelaufen — nicht gesendet:",key);}
+      const tot=istSitzungTot(e);
+      if(tot){sitzungTotMelden();console.warn("[storage] Sitzung abgelaufen — nicht gesendet:",key);}
       // HORS LIGNE (P8) : la saisie n'est PAS perdue. Elle est mise en attente
       // et repartira dès le retour du réseau. Sans cette file, un Mitarbeiter
       // qui note son Tankbeleg dans un tunnel voyait son écran dire « ok » et
       // retrouvait l'écran vide au rechargement. On lui aurait menti.
       else console.warn("[storage] hors ligne — mis en attente:",key);
-      ausstandMerken(key,json);
+      // n°404 — LA FILE PORTE LA CAUSE. Le message ci-dessus disait « nicht
+      // gesendet » et la file, elle, renvoyait quand même à la reconnexion :
+      // mesuré le 28.08 (r01-a7-echt-401-probe), un Grundlohn saisi pendant un
+      // vrai 401 est reparti seul, sans que personne ne le revoie. Ce qu'une
+      // session morte a refusé attend désormais une reconfirmation explicite
+      // (`ausstandBestaetigen`) ; ce qu'un tunnel a retenu repart seul, comme avant.
+      ausstandMerken(key,json,tot?"sitzung":"netz");
       spiegel(key,json);   // l'écran garde ce que l'utilisateur vient de saisir
     }
     meldeSchreiben(key);return;}
@@ -286,13 +317,23 @@ function ausstandSchreiben(o){
   try{localStorage.setItem(AUSSTAND_KEY,JSON.stringify(o));}
   catch{/* quota : on garde au moins la copie mémoire */}
 }
-function ausstandMerken(key,json){
+function ausstandMerken(key,json,grund="netz"){
   // Les binaires ne passent pas par la file : un PDF de 4 Mo la ferait tomber
   // entière, et avec elle tout ce qui attendait.
   if(SPIEGEL_AUS(key))return;
   const o={...ausstandLesen()};
-  o[key]={json,ts:Date.now()};
+  // n°404 : UNE entrée par clé, et la cause de la DERNIÈRE écriture fait foi.
+  o[key]={json,ts:Date.now(),grund:grund==="sitzung"?"sitzung":"netz"};
   ausstandSchreiben(o);
+}
+/** n°404 — la reconfirmation est un GESTE, jamais un effet de bord : seule
+ *  une entrée retenue pour session morte se libère, et c'est l'appelant
+ *  (l'écran, après que la personne a relu sa saisie) qui le dit. */
+export function ausstandBestaetigen(key){
+  const o=ausstandLesen();
+  if(!o[key]||o[key].grund!=="sitzung")return false;
+  ausstandSchreiben({...o,[key]:{...o[key],grund:"bestaetigt"}});
+  return true;
 }
 function ausstandErledigt(key){
   const o=ausstandLesen();
@@ -304,7 +345,9 @@ function ausstandErledigt(key){
 /** Ce qui attend encore d'être envoyé — pour le dire à l'utilisateur. */
 export function ausstehendeSchreibungen(){
   const o=ausstandLesen();
-  return Object.entries(o).map(([key,v])=>({key,ts:v&&v.ts||null}));
+  // n°404 : une entrée sans `grund` vient d'avant — un tunnel, elle repart seule.
+  return Object.entries(o).map(([key,v])=>({key,ts:v&&v.ts||null,
+    grund:(v&&v.grund)||"netz",wartetAufBestaetigung:!!(v&&v.grund==="sitzung")}));
 }
 
 /** Rejouer la file. Rendu : { gesendet, offen }. Un échec ne vide jamais la
@@ -314,8 +357,12 @@ export async function ausstandSenden(){
   const o=ausstandLesen();
   const keys=Object.keys(o);
   if(!keys.length)return{gesendet:0,offen:0};
-  let gesendet=0;
+  let gesendet=0,zurueckgehalten=0;
   for(const key of keys){
+    // n°404 : ce qu'une session morte a refusé ne repart pas seul. Il reste
+    // dans la file (rien n'est perdu), visible (`wartetAufBestaetigung`), et
+    // part au premier `ausstandSenden` qui suit `ausstandBestaetigen(key)`.
+    if(o[key]&&o[key].grund==="sitzung"){zurueckgehalten++;continue;}
     try{
       await window.storage.set(key,o[key].json,true);
       sitzungWiederDa();       // ce chemin ne passe PAS par sSet : sans ceci, une
@@ -332,7 +379,7 @@ export async function ausstandSenden(){
       /* toujours hors ligne : on garde, on réessaiera */
     }
   }
-  return{gesendet,offen:Object.keys(ausstandLesen()).length};
+  return{gesendet,offen:Object.keys(ausstandLesen()).length,zurueckgehalten};
 }
 
 // Le retour du réseau vide la file tout seul — personne n'a à y penser.

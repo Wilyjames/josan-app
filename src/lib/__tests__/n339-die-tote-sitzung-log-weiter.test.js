@@ -253,19 +253,30 @@ describe("n°339 — KETTE (sens 1) : storage.js LIT le fait, sur ses trois chem
     expect(r.offen, "la file reste ENTIÈRE — la saisie repartira après reconnexion").toBe(2);
   });
 
-  it("⑭ la session revenue, tout repart — y compris la file en attente", async () => {
+  it("⑭ la session revenue, la file repart — SAUF ce qu'une session morte a refusé, qui attend une confirmation (n°404)", async () => {
+    // n°404 (K-0169, K-0227) : ce banc assertait le CONTRAIRE du commentaire qu'il
+    // gardait vert — une saisie faite pendant un vrai 401 repartait seule à la
+    // reconnexion. Mesuré en production le 28.08 : Grundlohn std 17 → 18, appliqué
+    // sans que personne ne le revoie. Le message disait « nicht gesendet » ; la
+    // file ne peut pas dire le contraire.
     const S = await import("../storage.js");
     S.setDemo(false);
     window.storage = welt.teamSpeicher;
     welt.wirf(ERR_ABGELAUFEN);
     await S.sSet("state:c", { x: 3 });
     expect(welt.appels.beendet).toBe(1);
+    expect(S.ausstehendeSchreibungen().find((x) => x.key === "state:c").wartetAufBestaetigung, "la file porte la cause").toBe(true);
 
     welt.heile();
     const r = await S.ausstandSenden();
+    expect(r.gesendet, "rien ne part sans reconfirmation").toBe(0);
+    expect(r.zurueckgehalten).toBe(1);
+    expect(r.offen, "et rien n'est perdu").toBe(1);
 
-    expect(r.gesendet, "ce qui attendait est bien parti").toBe(1);
-    expect(r.offen).toBe(0);
+    expect(S.ausstandBestaetigen("state:c"), "la reconfirmation est un geste explicite").toBe(true);
+    const r2 = await S.ausstandSenden();
+    expect(r2.gesendet, "confirmée, la saisie part").toBe(1);
+    expect(r2.offen).toBe(0);
     // et une nouvelle mort saura se dire, parce qu'une écriture a repassé
     const ST = await import("../sitzung-tot.js");
     expect(ST.sitzungTotSchonGemeldet()).toBe(false);
