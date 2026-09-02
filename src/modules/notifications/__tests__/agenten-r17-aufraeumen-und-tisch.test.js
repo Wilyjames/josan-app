@@ -1,0 +1,154 @@
+// ============================================================
+//  R17 · A7 / A13 — LE BALAYAGE QUI ÉCHOUE ET DIT « RIEN À FAIRE »,
+//  ET LE RETRAIT QUI N'A PAS DE PLACE À LA TABLE.
+//
+//  CE QUI L'A FAIT NAÎTRE. Trois lignes lues l'une après l'autre.
+//
+//  ① `repository.js` l.700, la façade :
+//        async zurueckziehen(id) { return backends[notificationsBackend()].zurueckziehen(id); },
+//     Ses QUATRE sœurs qui écrivent le sidecar KV routent explicitement
+//     le mode équipe vers le backend KV — `backends[be === "tables" ? "kv" : be]`
+//     (`meldungenVomTyp` l.713, `zurueckziehenAlle` l.717, `sende` l.747,
+//     `sendeAlle` l.763). Celle-ci, non. Or l'objet `tables` (l.586-661) ne
+//     déclare AUCUN `zurueckziehen` : list, markGelesen, markAlleGelesen,
+//     bestaetigen, ablehnen, erinnern, les trois push, sende. Rien d'autre.
+//     En mode équipe (`v2:read_from = tables`, le levier de System-Health),
+//     `notificationsRepository.zurueckziehen(id)` appelle donc `undefined`.
+//
+//  ② `aufraeumen.js` l.108-110, le balayage groupé :
+//        try { await notificationsRepository.zurueckziehen(m.id); entfernt.push(…) }
+//        catch (e) { console.warn("[aufraeumen] zurückziehen", m.id, e); }
+//     L'échec est avalé. `entfernt` reste vide, `geprueft` compte quand
+//     même les cloches examinées, et le rapport ne porte AUCUN chiffre
+//     d'échec — alors qu'il se vante, en commentaire l.92-93, de dire
+//     « le chiffre honnête, celui qui empêche de croire que tout a été
+//     passé en revue ».
+//
+//  ③ `NotificationCenter.jsx` l.170-173, ce que le lecteur lit alors :
+//        r.entfernt.length ? "🧹 N erledigte Meldungen entfernt"
+//                          : tt("Nichts zu entfernen — alle geprüften Meldungen
+//                                haben noch einen offenen Vorgang.")
+//     Zéro retiré, donc la phrase du bas. Elle AFFIRME que chaque cloche
+//     examinée porte encore un dossier ouvert. C'est faux : le dossier
+//     était clos, c'est le retrait qui est tombé. Un message qui ment sur
+//     l'état de l'entreprise, en vert, sans le moindre signe.
+//
+//  CE QUI EST MESURÉ : le TEXTE de la façade (KETTE — la règle de routage
+//  s'épingle où elle s'écrit), puis le balayage RÉEL sur le vrai
+//  repository démo, avec un retrait qui échoue comme il échouerait en
+//  mode équipe. Jamais supposé.
+// ============================================================
+import { describe, it, expect, beforeEach, vi, afterEach } from "vitest";
+import process from "node:process";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+import { MEM, setDemo } from "../../../lib/storage.js";
+import { sonstigeAntraegeRepository } from "../../antraege/repository.js";
+import { notificationsRepository, _resetDemo } from "../repository.js";
+import { aufraeumenAusfuehren } from "../aufraeumen.js";
+
+const lies = (p) => readFileSync(join(process.cwd(), p), "utf8");
+const REPO = lies("src/modules/notifications/repository.js");
+const CENTER = lies("src/modules/notifications/components/NotificationCenter.jsx");
+
+const FASSADE = REPO.slice(REPO.indexOf("export const notificationsRepository"));
+const zeile = (nom) => FASSADE.split("\n").find((l) => l.includes(nom)) || "";
+const TABLES = REPO.slice(REPO.indexOf("const tables = {"), REPO.indexOf("\n};", REPO.indexOf("const tables = {")));
+
+const WHO = { art: "dispo", drole: "verwaltung" };
+
+beforeEach(() => {
+  for (const k of Object.keys(MEM)) delete MEM[k];
+  setDemo(true);
+  _resetDemo && _resetDemo();
+});
+afterEach(() => { vi.restoreAllMocks(); });
+
+describe("R17 · KETTE — le retrait d'une cloche et le backend équipe", () => {
+  it("SAIN — le backend `tables` ne déclare bien AUCUN retrait, et ses sœurs le savent", () => {
+    expect(TABLES, "on lit le vrai bloc du backend tables").toContain("async markAlleGelesen");
+    expect(TABLES, "aucun zurueckziehen n'y est déclaré").not.toMatch(/zurueckziehen/);
+    // Les quatre sœurs qui travaillent sur le sidecar KV routent le mode équipe.
+    for (const nom of ["meldungenVomTyp(typen)", "zurueckziehenAlle(ids)", "sende(n)", "sendeAlle(liste)"])
+      expect(FASSADE.slice(FASSADE.indexOf(nom), FASSADE.indexOf(nom) + 1200),
+        `${nom} route bien tables → kv`).toContain('be === "tables" ? "kv" : be');
+  });
+
+  it.fails("DÉFAUT — la façade `zurueckziehen` n'a pas de repli KV : en mode équipe elle appelle undefined",
+    () => {
+      const l = zeile("async zurueckziehen(id)");
+      expect(l, "la ligne de la façade a bien été retrouvée").toContain("backends[");
+      expect(l,
+        "comme ses quatre sœurs, elle doit router le mode équipe vers le sidecar KV")
+        .toContain('be === "tables" ? "kv" : be');
+    });
+});
+
+describe("R17 · A7 — quand le retrait échoue, le balayage dit-il la vérité ?", () => {
+  it("SAIN — sans panne, le balayage retire ce qui est réglé et le nomme", async () => {
+    const a = await sonstigeAntraegeRepository.antragStellen({
+      mitarbeiterId: "m1", name: "Anna", typ: "tausch", grund: "Arzttermin" });
+    await sonstigeAntraegeRepository.antragBearbeiten({
+      id: a.id, status: "genehmigt", bearbeitetVon: "Verwaltung" });
+    const res = await aufraeumenAusfuehren(await notificationsRepository.list(WHO));
+    expect(res.entfernt.map((x) => x.id)).toContain("antrag:" + a.id);
+    expect(res.geprueft).toBeGreaterThan(0);
+  });
+
+  it.fails("DÉFAUT — le retrait échoue, le rapport ne porte aucun chiffre d'échec", async () => {
+    const a = await sonstigeAntraegeRepository.antragStellen({
+      mitarbeiterId: "m1", name: "Anna", typ: "tausch", grund: "Arzttermin" });
+    await sonstigeAntraegeRepository.antragBearbeiten({
+      id: a.id, status: "genehmigt", bearbeitetVon: "Verwaltung" });
+    const meldungen = await notificationsRepository.list(WHO);
+    expect(meldungen.some((n) => n.id === "antrag:" + a.id),
+      "la cloche du fait réglé est bien encore là").toBe(true);
+
+    // La panne exacte du mode équipe (façade l.700, backend tables sans méthode).
+    vi.spyOn(notificationsRepository, "zurueckziehen").mockImplementation(() => {
+      throw new TypeError("backends[...].zurueckziehen is not a function");
+    });
+
+    const res = await aufraeumenAusfuehren(meldungen);
+    expect(res.entfernt, "rien n'a pu être retiré").toHaveLength(0);
+    expect(res.geprueft, "et pourtant le balayage dit avoir jugé").toBeGreaterThan(0);
+    expect(res.gescheitert,
+      "A7 : le rapport doit compter ce qui a ÉCHOUÉ, comme il compte ce qu'il a sauté")
+      .toBe(res.geprueft);
+  });
+
+  it.fails("DÉFAUT — l'écran conclut alors « tous ont encore un dossier ouvert », ce qui est faux",
+    async () => {
+      const a = await sonstigeAntraegeRepository.antragStellen({
+        mitarbeiterId: "m1", name: "Anna", typ: "tausch", grund: "Arzttermin" });
+      await sonstigeAntraegeRepository.antragBearbeiten({
+        id: a.id, status: "genehmigt", bearbeitetVon: "Verwaltung" });
+      const meldungen = await notificationsRepository.list(WHO);
+
+      vi.spyOn(notificationsRepository, "zurueckziehen")
+        .mockRejectedValue(new Error("tables: kein zurueckziehen"));
+      const res = await aufraeumenAusfuehren(meldungen);
+
+      // La branche de l'écran est lue dans la source, pas récitée.
+      expect(CENTER, "l'écran choisit bien sur `r.entfernt.length`")
+        .toMatch(/r\.entfernt\.length/);
+      expect(CENTER).toMatch(/Nichts zu entfernen — alle geprüften Meldungen haben noch einen offenen Vorgang\./);
+
+      const phraseGezeigt = res.entfernt.length === 0;
+      // Le fait, lui, EST réglé : la demande a été tranchée « genehmigt ».
+      expect(phraseGezeigt,
+        "la phrase affirme un dossier ouvert alors que le dossier est clos — le message ment")
+        .toBe(false);
+    });
+
+  it("SAIN — le balayage compte honnêtement ce qu'il n'a pas su juger", async () => {
+    const res = await aufraeumenAusfuehren([
+      { id: "durchfuehrung:03.08-09.08.26:b0", titel: "Unbekannte Familie" },
+      { id: "stellungnahme:s1:m1", titel: "Andere Familie" },
+    ]);
+    expect(res.uebersprungen).toBe(2);
+    expect(res.geprueft).toBe(0);
+    expect(res.entfernt).toHaveLength(0);
+  });
+});

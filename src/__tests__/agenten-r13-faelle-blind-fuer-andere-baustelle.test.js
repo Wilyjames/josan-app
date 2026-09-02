@@ -1,0 +1,125 @@
+// ============================================================
+//  R13 · UNTERKUNFT — LA BANNIÈRE « UNTERKUNFT-FÄLLE » EST AVEUGLE À
+//  `andere_baustelle`.
+//
+//  CE QUI L'A FAIT NAÎTRE. Le dossier R13 porte la fin ouverte
+//  RETEST-QUEUE l.229 (« NEUVE — la bannière `Unterkunft-Fälle` est
+//  aveugle à `andere_baustelle` : elle ne compte que “pas de lit du
+//  tout” ») et la rubrique A4 l'exige : « la bannière voit tous ses
+//  cas ». Le tick relit le code du jour, sans rien écrire.
+//
+//  CE QUI EST MESURÉ, jamais supposé. Le module SAIT dire le fait
+//  (n°149) : `maHausStatus` rend CINQ valeurs, dont `andere_baustelle`
+//  — « il a un lit, mais pas pour CE chantier ». L'Einsatztabelle la
+//  peint en ambre et l'écrit en toutes lettres :
+//
+//    src/legacy/App.jsx l.2308
+//      const HAUS_FARBE={vorhanden:"#3E7A4C",andere_baustelle:"#B0893C",…}
+//    src/legacy/App.jsx l.3785
+//      andere_baustelle:tt("Unterkunft gehört zu einer anderen Baustelle"),
+//    src/legacy/App.jsx l.3816
+//      +(stufe==="andere_baustelle"?` · ⚠ ${stufeText}`:"")
+//
+//  La bannière qui compte les cas de logement, elle, ne connaît que
+//  deux des cinq valeurs :
+//
+//    src/legacy/App.jsx l.4422-4432
+//      const st=hausStufeVon(m.name,maUnterkunftAm(unterkuenfte,m.id,dd2),
+//                            b.addr,clean(b.titles&&b.titles[d]));
+//      if(st==="fehlt")ohne.push(m.id);
+//      …
+//      else if(st==="pruefung")unklar.add(m.id);});
+//      if(!ohne.length)continue;
+//
+//  `andere_baustelle` ne tombe ni dans `ohne`, ni dans `unklar` : il
+//  disparaît. Et deux AUTRES lecteurs du même verdict ne peuvent même
+//  pas le produire, faute de passer le nom du chantier au quatrième
+//  argument — sans lui `unterkunftPasstZuBaustelle` rend `true` par
+//  construction (logic.js l.748 : « sans l'une des deux Baustellen,
+//  rien à comparer ») :
+//
+//    src/legacy/App.jsx l.3303
+//      const st_=hausStufeVon(pp.name,maUnterkunftAm(unterkuenfte,pp.name,dd),b.addr);
+//    src/legacy/App.jsx l.3752
+//      return hausStufeVon(nmw,dd?maUnterkunftAm(unterkuenfte,nmw,dd):null,b.addr)==="fehlt";
+//
+//  SCÉNARIO (entrées → sortie fausse). Un homme P-R13-MANN, logé du
+//  2026-09-01 au 2026-09-30 dans P-R13-HAUS, maison rattachée à
+//  P-R13-BAU-A. Le plan de la semaine le pose le 2026-09-02 sur
+//  P-R13-BAU-B. La cellule de l'Einsatztabelle passe en AMBRE et écrit
+//  « ⚠ Unterkunft gehört zu einer anderen Baustelle ». La bannière du
+//  haut, sur le MÊME écran et le MÊME jour, écrit « Unterkunft-Fälle 0 ».
+//  Deux surfaces, un fait, deux réponses — et c'est la bannière, celle
+//  qu'on lit en premier, qui dit « rien à faire ».
+//
+//  RÈGLE DE FOND (regle_metier) : « avoir un lit ailleurs » doit-il
+//  ouvrir un Fall, ou seulement rester un avertissement de cellule ? Le
+//  n°149 a tranché de NOMMER sans CONDAMNER (« un logement peut
+//  légitimement servir deux chantiers voisins »). Faire du fait un cas
+//  à traiter est une décision de sens — Wilfrid tranche. Ce qui se
+//  mesure ici sans supposer : le compteur qui prétend dire combien de
+//  cas de logement sont ouverts ne regarde qu'UNE des trois formes du
+//  manque.
+// ============================================================
+import { describe, it, expect } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+import { maHausStatus, unterkunftPasstZuBaustelle }
+  from "../modules/unterkunft/logic.js";
+
+const APP = fs.readFileSync(
+  path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
+
+const JOUR = "2026-09-02";
+const MAISONS = [{ id: "p-r13-haus", name: "P-R13-HAUS", plaetze: 4,
+  baustelle: "P-R13-BAU-A", adresse: "P-R13 Musterweg 1",
+  belegungen: [{ id: "p-r13-b1", maId: "p-r13-m1", name: "P-R13-MANN",
+    von: "2026-09-01", bis: "2026-09-30" }] }];
+
+describe("R13 · la bannière Unterkunft-Fälle et le lit d'un autre chantier", () => {
+  it("SAIN — le module SAIT dire le fait : un lit ailleurs n'est pas un lit ici", () => {
+    expect(unterkunftPasstZuBaustelle(MAISONS[0], "P-R13-BAU-B")).toBe(false);
+    const st = maHausStatus({ unterkuenfte: MAISONS, maIdOderName: "p-r13-m1",
+      datum: JOUR, baustelle: "P-R13-BAU-B", maStart: "", baustellenAdr: "" });
+    expect(st.stufe).toBe("andere_baustelle");
+    expect(st.eigeneBaustelle, "et il dit LAQUELLE").toBe("P-R13-BAU-A");
+  });
+
+  it("SAIN — sur SON chantier, le même homme est simplement `vorhanden`", () => {
+    const st = maHausStatus({ unterkuenfte: MAISONS, maIdOderName: "p-r13-m1",
+      datum: JOUR, baustelle: "P-R13-BAU-A", maStart: "", baustellenAdr: "" });
+    expect(st.stufe).toBe("vorhanden");
+  });
+
+  it("SAIN · KETTE — l'Einsatztabelle, elle, peint et nomme le fait", () => {
+    expect(APP).toContain('andere_baustelle:"#B0893C"');
+    expect(APP).toContain('andere_baustelle:tt("Unterkunft gehört zu einer anderen Baustelle")');
+    expect(APP).toContain('stufe==="andere_baustelle"');
+  });
+
+  // ---- LE DÉFAUT ----
+  it.fails("KETTE · le bloc des Fälle ne connaît que `fehlt` et `pruefung`", () => {
+    const debut = APP.indexOf("const st=hausStufeVon(m.name,maUnterkunftAm(unterkuenfte,m.id,dd2)");
+    expect(debut, "le bloc des Unterkunft-Fälle est bien à sa place").toBeGreaterThan(0);
+    const fin = APP.indexOf("if(!ohne.length)continue;", debut);
+    expect(fin, "et il se referme sur ohne.length").toBeGreaterThan(debut);
+    const bloc = APP.slice(debut, fin);
+    expect(bloc, "le verdict `fehlt` est bien lu").toContain('st==="fehlt"');
+    expect(bloc, "le verdict `pruefung` est bien lu").toContain('st==="pruefung"');
+    expect(bloc,
+      "`andere_baustelle` tombe entre les branches et disparaît du compteur")
+      .toContain("andere_baustelle");
+  });
+
+  it.fails("KETTE · deux autres lecteurs ne passent pas le chantier — le fait ne peut PAS naître", () => {
+    // Sans 4e argument, `unterkunftPasstZuBaustelle` rend `true` par
+    // construction : ces deux appels ne peuvent jamais voir un lit mal placé.
+    expect(APP,
+      "l'indicateur de la cellule doit comparer au chantier du jour")
+      .not.toContain("hausStufeVon(pp.name,maUnterkunftAm(unterkuenfte,pp.name,dd),b.addr)");
+    expect(APP,
+      "le compteur `fehlt` de l'en-tête doit comparer au chantier du jour")
+      .not.toContain("hausStufeVon(nmw,dd?maUnterkunftAm(unterkuenfte,nmw,dd):null,b.addr)");
+  });
+});

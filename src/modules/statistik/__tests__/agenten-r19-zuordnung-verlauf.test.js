@@ -1,0 +1,90 @@
+// ============================================================
+//  R19 · RECETTES ET STATISTIQUE — A13 (la trace) / A11 (l'argent)
+//  ÉTALON n°273 : « la porte Statistik déplaçait l'argent sans tenir de
+//  journal ». La garde de régression de cet étalon vit dans ce territoire.
+//
+//  CE QUI L'A FAIT NAÎTRE — la lecture du texte de `repository.js` :
+//
+//   · `zuordnungSetzen` (repository.js:266-284) écrit la décision qui décide
+//     À QUEL CHANTIER un coût appartient. Re-zuordnen une position, c'est
+//     retirer l'argent d'un chantier pour le donner à un autre (A3, étalon
+//     n°274). La fonction fait : garde → `sSet` → retour. Il n'y a ni
+//     `logEreignis`, ni import de `../../lib/verlauf.js` dans tout le fichier.
+//   · Idem pour `eigeneKostenSpeichern`, `eigeneKostenLoeschen`,
+//     `kostenmodellSetzen` et `kostenmodellZuruecksetzen` : cinq écritures,
+//     zéro Verlauf. Seul `herkunftFelder(akteur)` est posé SUR la donnée —
+//     c'est un tampon, pas un journal : il dit qui a écrit la DERNIÈRE fois,
+//     jamais ce qu'il y avait avant.
+//   · Le module SAIT pourtant tenir un journal : `entscheidungen.js`, dans le
+//     même dossier, appelle `logEreignis` à chacune de ses trois écritures et
+//     y met `vorher`/`nachher`. La maison a la règle ; cette porte-là ne la
+//     suit pas.
+//
+//  ET UNE SECONDE FUITE, mesurée dans le même texte : sous `dualSchreiben()`,
+//  la Zuordnung MANUELLE part au serveur avec `p_baustelle: null`
+//  (repository.js:375) — le chantier choisi par l'homme n'atteint jamais la
+//  RPC. Le KV et le serveur divergent en silence.
+//
+//  CE QUI EST MESURÉ ICI : le TEXTE de la source (test de CHAÎNE), parce que
+//  la promesse porte sur ce que le code appelle, pas sur une valeur rendue.
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+
+const REPO = readFileSync(new URL("../repository.js", import.meta.url), "utf8");
+const ENTSCHEIDUNGEN = readFileSync(new URL("../entscheidungen.js", import.meta.url), "utf8");
+
+/** La région d'une fonction du repository — pas le fichier entier. */
+function region(src, anfang, ende) {
+  const i = src.indexOf(anfang);
+  expect(i, `région introuvable : ${anfang}`).toBeGreaterThan(-1);
+  const j = src.indexOf(ende, i + anfang.length);
+  return src.slice(i, j > i ? j : src.length);
+}
+
+describe("R19 · la porte Statistik et son journal (étalon n°273)", () => {
+  // ---------- ce qui est SAIN : le voisin le fait ----------
+  it("le module SAIT tenir un journal — `entscheidungen.js` le fait à chaque écriture", () => {
+    expect(ENTSCHEIDUNGEN).toContain('from "../../lib/verlauf.js"');
+    for (const aktion of ["entscheidung_vorgeschlagen", "entscheidung_status",
+      "entscheidung_wirkung", "wirtschaftregeln_geaendert"])
+      expect(ENTSCHEIDUNGEN, aktion).toContain(aktion);
+  });
+
+  it("…et une Zuordnung porte bien son homme et sa date sur la donnée", () => {
+    // Wortlaut 24.07 : « dans tout les zuordnung il doit avoir le nom et la date ».
+    expect(region(REPO, "async zuordnungSetzen", "// ---------- Kosten propres"))
+      .toContain("herkunftFelder(akteur)");
+  });
+
+  // ---------- le défaut ----------
+  it.fails("① `repository.js` n'écrit AUCUN Verlauf — cinq écritures, zéro journal", () => {
+    expect(REPO).toContain("logEreignis");
+  });
+
+  it.fails("② la Zuordnung, qui déplace l'argent d'un chantier à l'autre, ne se journalise pas", () => {
+    const fn = region(REPO, "async zuordnungSetzen", "// ---------- Kosten propres");
+    expect(fn, "zuordnungSetzen doit tracer qui déplace quel euro, et depuis où")
+      .toContain("logEreignis");
+  });
+
+  it.fails("③ régler le modèle de coûts change TOUTE la répartition — sans une ligne de journal", () => {
+    const fn = region(REPO, "async kostenmodellSetzen", "async kostenmodellZuruecksetzen");
+    expect(fn).toContain("logEreignis");
+  });
+
+  it.fails("④ la Zuordnung manuelle part au serveur SANS sa Baustelle (`p_baustelle: null`)", () => {
+    const rpcRegion = region(REPO, 'rpc("kosten_zuordnung_manuell"', "return r;");
+    // L'homme a choisi « Karlsruhe Gbf » ; la RPC reçoit `null`. Le KV garde
+    // le chantier, le serveur reçoit une Zuordnung manuelle sans cible.
+    expect(rpcRegion).not.toContain("p_baustelle: null");
+  });
+
+  it.fails("⑤ un refus ou une remise à zéro ne remontent jamais au serveur", () => {
+    const fn = region(REPO, "async zuordnungSetzen(args)", "async eigeneKostenSpeichern");
+    // `bestaetigt` et `manuell` ont leur RPC ; `abgelehnt` (→ pauschal) et
+    // `vorschlag` (→ efface la décision) n'en ont aucune. Sous dualSchreiben,
+    // le serveur garde une décision que l'app a défaite.
+    expect(fn, "abgelehnt doit se propager comme les autres").toContain("abgelehnt");
+  });
+});

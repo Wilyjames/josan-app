@@ -1,0 +1,198 @@
+// ============================================================
+//  R21 · DATEIEN ET POSTFACH — MESURE AUTOPILOT V10 (agent, 02.09.26)
+//
+//  CE QUI A FAIT NAITRE CE BANC : le dossier R21 (A3 le cycle de vie,
+//  A6 la repetition, A10 orphelins et cascades, A13 la trace) demande que
+//  le Baustellen-Postfach soit d'accord avec lui-meme. Le n°259 avait deja
+//  paye UNE moitie du dossier — le volet MATERIAL dit desormais l'annulation
+//  du jour. Le banc ci-dessous mesure les autres portes du MEME dossier avec
+//  la MEME regle (Wortlaut n°116, 06.08 : « lorsque un schicht est storniert
+//  ou manuellement gelöscht..tout ce qui concerne le schicht doit etre
+//  storniert ou geloscht dans toute l application ») et les deux portes du
+//  magasin des photos (`state:baustellenfotos`).
+//
+//  CE QUI EST MESURE : la sortie des fonctions pures de `logic.js`, l'etat
+//  reel du KV apres un appel du repository, et le TEXTE des sources pour les
+//  chaines. Rien n'est suppose : chaque `it.fails` porte le scenario complet,
+//  entrees -> sortie fausse d'aujourd'hui.
+//
+//  `it.fails` = la mesure PASSE aujourd'hui parce que l'assertion echoue.
+//  Le jour ou quelqu'un repare, elle rougit : on la retourne en `it(...)`.
+// ============================================================
+import { describe, it, expect, beforeEach } from "vitest";
+import { readFileSync } from "node:fs";
+import { MEM, setDemo } from "../../../lib/storage.js";
+import { emptyBlock } from "../../../lib/woche.js";
+import { postfachBaustellen, baustelleAusKey, postfachLn } from "../logic.js";
+import { dateienRepository } from "../repository.js";
+
+const REPO_SRC = readFileSync(new URL("../repository.js", import.meta.url), "utf8");
+const SAAT_SRC = readFileSync(new URL("../../einsatzsteuerung/components/SaatPanel.jsx", import.meta.url), "utf8");
+const CASCADE_SRC = readFileSync(new URL("../../../lib/baustelleCascade.js", import.meta.url), "utf8");
+
+const TAG = "15.02-21.02.27";
+const MONDAY = new Date(2027, 1, 15).toISOString();
+
+/** Le Kasten mesure : lundi travaille et complet (LN + RE), mardi ANNULE.
+ *  C'est la forme exacte du cas T12-C du n°262, mais avec un jour vivant a
+ *  cote — donc le dossier existe, et il se laisse lire. */
+function mkWeekStorno() {
+  const b = emptyBlock();
+  b.titles[0] = "T12-B";
+  b.days[0] = { ...b.days[0], uhrzeit: "08:00-16:00", kunde: "InfraGo", anr: "A-77", ln: "X", re: "X", status: "Erfolgreich" };
+  b.days[1] = { ...b.days[1], uhrzeit: "08:00-16:00", kunde: "InfraGo", anr: "A-77", ln: "", re: "", status: "Storniert" };
+  return { tag: TAG, monday: MONDAY, blocks: [b] };
+}
+
+/** Trois Kästen voisins — pour montrer que la cle du dossier est POSITIONNELLE. */
+function mkWeek3() {
+  const mk = (titel) => {
+    const b = emptyBlock();
+    b.titles[0] = titel;
+    b.days[0] = { ...b.days[0], uhrzeit: "07:00-15:00", kunde: "InfraGo", anr: "A-1" };
+    return b;
+  };
+  return { tag: TAG, monday: MONDAY, blocks: [mk("Kaiserslautern Hbf"), mk("Mannheim Rbf"), mk("Berlin Ost")] };
+}
+
+beforeEach(() => { setDemo(true); Object.keys(MEM).forEach((k) => delete MEM[k]); });
+
+// ============================================================
+//  I. LE VOLET LN DU DOSSIER RECLAME UN LIEFERSCHEIN POUR UN JOUR ANNULE
+// ============================================================
+describe("R21 · le dossier et le jour annule (logic.js · postfachLn)", () => {
+  // SAIN — la mesure de reference : sur un jour NORMAL sans LN, le compte est
+  // juste. C'est ce qui rend le defaut ci-dessous lisible : la fonction sait
+  // compter, c'est le jour annule qu'elle ne sait pas lire.
+  it("SAIN · un jour normal sans LN est bien compte comme manquant", () => {
+    const w = mkWeekStorno();
+    w.blocks[0].days[1].status = "Problem";        // jour vivant, LN vraiment du
+    const volet = postfachLn(w, 0);
+    expect(volet.tage).toHaveLength(2);
+    expect(volet.ohneLn, "le mardi travaille et n'a pas de LN").toBe(1);
+    expect(volet.komplett).toBe(false);
+  });
+
+  // SAIN — le mot du plan arrive bien jusqu'au volet (n°259 : le dossier ne
+  // tait plus l'annulation). Le mot est la ; c'est le COMPTE qui l'ignore.
+  it("SAIN · le volet LN porte le mot brut du plan sur le jour annule", () => {
+    const volet = postfachLn(mkWeekStorno(), 0);
+    expect(volet.tage[1].status).toBe("Storniert");
+  });
+
+  // SCENARIO MESURE : Kasten T12-B, semaine 15.02-21.02.27.
+  //   lundi 15.02   08:00-16:00  Erfolgreich  ln=X  re=X
+  //   mardi 16.02   08:00-16:00  STORNIERT    ln=""  re=""
+  // Personne n'est alle sur le chantier mardi : aucun Lieferschein n'existe,
+  // aucune Rechnung n'est due. `postfachBaustellen` (meme fichier, l.159-161)
+  // et `zielBefund` (l.90) sautent deja ce jour au nom du n°116.
+  // `postfachLn` (l.193-208), lui, le compte comme un jour ordinaire :
+  //   -> { ohneLn: 1, ohneRe: 1, komplett: false }
+  // L'ecran du Postfach reclame donc pour toujours un papier qui n'existera
+  // jamais, et le dossier ne peut PLUS etre declare complet.
+  it.fails("le jour STORNIERT est compte comme un Lieferschein manquant (n°116 non applique au volet LN)", () => {
+    const volet = postfachLn(mkWeekStorno(), 0);
+    expect(volet.ohneLn, "un jour annule ne doit aucun Lieferschein").toBe(0);
+  });
+
+  it.fails("le dossier dont le seul jour travaille est complet ne se declare jamais komplett", () => {
+    const volet = postfachLn(mkWeekStorno(), 0);
+    expect(volet.komplett, "lundi a LN+RE, mardi est annule : le dossier est complet").toBe(true);
+  });
+});
+
+// ============================================================
+//  II. LES DEUX PORTES DU MAGASIN DES PHOTOS
+// ============================================================
+describe("R21 · state:baustellenfotos — retrait, repetition, trace", () => {
+  const KEY = `${TAG}|0`;
+
+  // SCENARIO MESURE : l'ecran appelle `fotoLoeschen(kasten.key, f.id)`
+  // (BaustellenPostfach.jsx l.584). Si le Kasten n'est pas encore choisi,
+  // `kasten` est nul et la cle vaut `undefined` ; si le dossier n'a jamais eu
+  // de photo, la cle n'existe pas. `fotoLoeschen` (repository.js l.74-81)
+  // n'a AUCUN garde-fou — contrairement a `fotoHinzufuegen` (l.61) qui refuse
+  // en silence. Elle lit `S[cle] || []`, refiltre le vide, et REECRIT le
+  // magasin : `{ "undefined": [] }`. Un dossier fantome est ne, sous le nom
+  // d'un chantier qui n'existe pas, et il part au Backup (state:baustellenfotos
+  // est dans backup.js l.16).
+  it.fails("retirer une photo sans Kasten ECRIT une cle fantome dans le magasin", async () => {
+    await dateienRepository.fotoLoeschen(undefined, "foto-1");
+    expect(await dateienRepository.fotosList(), "un refus n'ecrit rien").toEqual({});
+  });
+
+  it.fails("retirer une photo d'un dossier VIDE y cree un dossier vide (ecriture sans objet)", async () => {
+    await dateienRepository.fotoLoeschen(`${TAG}|9`, "foto-inconnue");
+    expect(await dateienRepository.fotosList(), "rien n'a ete retire, rien ne doit etre ecrit").toEqual({});
+  });
+
+  // SCENARIO MESURE (A6, la repetition) : le chef de chantier clique deux fois
+  // sur « Foto hinzufügen » — reseau lent, le premier clic n'a pas encore rendu
+  // la main. `fotoHinzufuegen` (repository.js l.60-72) ne regarde jamais le
+  // `fileId` deja present : elle forge un `id` ALEATOIRE
+  // (`"foto-" + Math.random()...`, l.64) et ajoute une seconde ligne.
+  //   -> le dossier montre deux fois « Gleisbereich (vorher) », meme binaire,
+  //      meme auteur, meme seconde, et rien ne dit laquelle est la bonne.
+  // La regle du lieu (R21 A6) : « UN exemplaire ou deux versions NOMMEES,
+  // jamais un ecrasement muet » — deux jumeaux muets ne sont ni l'un ni l'autre.
+  it.fails("le double clic depose DEUX fois la meme photo, sans version ni nom qui les distingue", async () => {
+    const foto = { fileId: "foto-1", name: "Gleisbereich (vorher)", von: "Daniel Hebinger", ts: "2027-02-15T07:30:00Z" };
+    await dateienRepository.fotoHinzufuegen(KEY, foto);
+    await dateienRepository.fotoHinzufuegen(KEY, foto);
+    const liste = (await dateienRepository.fotosList())[KEY];
+    expect(liste.length === 1 || liste[0].name !== liste[1].name,
+      "un exemplaire, ou deux versions NOMMEES").toBe(true);
+  });
+
+  // SCENARIO MESURE (A13, la trace) : le depot porte son auteur (`von`) et son
+  // heure (`ts`). Le RETRAIT n'a pas de place pour un nom : la signature est
+  // `fotoLoeschen(baustelleKey, fotoId)`. Le voisin de meme magasin,
+  // `statusSetzen(dateiId, status, bearbeiter)`, en a une. Quand une photo de
+  // chantier disparait, plus rien dans l'application ne dit qui l'a retiree.
+  // REGLE METIER : la maison doit dire si le Verlauf des photos est du.
+  it.fails("A13 · la porte de retrait des photos ne peut meme pas recevoir le nom de qui retire", () => {
+    const sig = (REPO_SRC.match(/async fotoLoeschen\(([^)]*)\)/) || [])[1] || "";
+    expect(sig, "le depot dit `von`, le retrait ne dit personne").toMatch(/wer|bearbeiter|akteur/);
+  });
+});
+
+// ============================================================
+//  III. CASCADE — LA CLE DU DOSSIER EST POSITIONNELLE
+// ============================================================
+describe("R21 · A10 · la cle `tag|bi` et la suppression d'un Kasten", () => {
+  // SAIN (et c'est la mecanique qui rend le defaut suivant grave) : la cle du
+  // dossier n'est pas un identifiant, c'est une PLACE. Retirer le Kasten 0
+  // renomme tous les suivants.
+  it("SAIN · la cle du dossier est une place : un splice renomme les Kästen suivants", () => {
+    const weeks = [mkWeek3()];
+    expect(baustelleAusKey(weeks, `${TAG}|1`).title).toBe("Mannheim Rbf");
+    weeks[0].blocks.splice(0, 1);                  // le geste du SaatPanel
+    expect(postfachBaustellen(weeks)).toHaveLength(2);
+    expect(baustelleAusKey(weeks, `${TAG}|1`).title,
+      "la MEME cle designe maintenant un AUTRE chantier").toBe("Berlin Ost");
+  });
+
+  // SAIN · la porte principale de suppression, elle, sait : `baustelleCascade`
+  // reindexe `state:baustellenfotos` avec les autres sidecars a cle pipe.
+  it("SAIN · la cascade nommee reindexe bien state:baustellenfotos", () => {
+    expect(CASCADE_SRC).toMatch(/"state:baustellenfotos"/);
+    expect(CASCADE_SRC).toMatch(/remapMap\(alt, plan\)/);
+  });
+
+  // SCENARIO MESURE : le SaatPanel supprime des Baustellen par
+  // `w.blocks.splice(i, 1)` (SaatPanel.jsx l.177) SANS passer par
+  // `baustelleSidecarsLoeschen`. Le commentaire de la cascade dit pourquoi
+  // c'est grave, mot pour mot : « sans reindexation, un "nicht durchgefuehrt"
+  // GLISSERAIT sur le chantier qui prend la place du supprime ».
+  //   Semaine 15.02 : [0] Kaiserslautern, [1] Mannheim (3 photos), [2] Berlin.
+  //   On supprime Kaiserslautern par le SaatPanel.
+  //   -> `state:baustellenfotos["15.02-21.02.27|1"]` = les photos de Mannheim,
+  //      et la cle `|1` designe desormais Berlin Ost : les photos de Mannheim
+  //      s'affichent dans le dossier de Berlin, celles de Berlin (cle |2) ne
+  //      s'affichent nulle part.
+  it.fails("A10 · le SaatPanel retire des Kästen sans la cascade : les photos glissent de chantier", () => {
+    expect(SAAT_SRC, "le geste existe bien").toMatch(/w\.blocks\.splice\(i, 1\)/);
+    expect(SAAT_SRC, "qui deplace les Kästen doit reindexer les sidecars a cle `tag|bi`")
+      .toMatch(/baustelleSidecarsLoeschen|remapPipeKey|baustellenfotos/);
+  });
+});
