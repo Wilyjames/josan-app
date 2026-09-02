@@ -6064,3 +6064,73 @@ motif de la derniere mise de cote. S'il conclut deja un vert sans
 reste_ouvert, ce n'est pas une rubrique a rejouer : c'est un rapport a
 reclasser (art:'eingeordnet'), et la file en est soulagee pour de bon
 plutot que d'y revenir tous les quelques jours.
+
+## 02.09 : la meme file portait aussi des defauts DEJA mesures, pas seulement des verts deguises
+
+Application de la lecon du 01.09 (ci-dessus) a R12 : treize clefs
+revenaient par reprise automatique avec le motif generique du
+superviseur. Aucune n'etait un vert deguise, mais le texte complet en
+revelait TROIS familles distinctes que le motif generique effacait :
+
+- HUIT portaient un defekt reel (n405 a n420) DEJA mesure a l'ecran,
+  preuve deposee, piste de correction ecrite -- il ne restait rien a
+  MESURER, seulement a CORRIGER (mandat d'un tick de JUGEMENT, pas de
+  MESURE). Re-parkees avec un motif specifique nommant le defekt.
+- UNE (l219-l232-l233) n'appartenait deja plus a R12 : son propre
+  konstat d'origine le disait, la table de repartition du dossier du
+  jour le confirmait. Reclassee eingeordnet.
+- UNE (n419-collision-de-numero) etait un rapport de correspondance
+  numerique sans reste_ouvert, distincte du defaut technique qu'elle
+  documentait (deja suivi sous une autre clef). Reclassee eingeordnet.
+- TROIS restaient de vraies mesures inachevees (bloquees par la machine
+  ou par une FRAGEN encore ouverte, Q26) : celles-la seules valaient
+  encore d'etre re-parkees a l'identique, avec motif rafraichi.
+
+LA REGLE ETENDUE. Le tri konstat/bericht (29.08) ne suffit pas a lui
+seul : une clef peut etre un konstat LEGITIME (un vrai defaut, bien
+classe) et pourtant n'avoir plus RIEN a mesurer, parce que la mesure est
+finie et que seule la correction manque, ou parce que le territoire a
+change sous elle. Lire le texte complet doit repondre a DEUX questions,
+pas une : est-ce un rapport mal classe ? et, si c'est un vrai defaut,
+un tick de MESURE a-t-il encore quelque chose a y faire ?
+
+## 02.09 : la preuve d'ecran orpheline -- un tick meurt, sa mesure survit dans l'arbre
+
+Le fait "neuf rubriques rendues vertes sans ecran" (K-0379) etait mis de
+cote et repris pour la quatrieme fois, avec toujours le meme motif : la
+memoire est sous le seuil, donc pas de navigateur, donc rien a mesurer.
+Il avait deja tue deux ticks au timeout.
+
+Or la rubrique A8 de cette liste AVAIT ete jouee a l'ecran, en
+production, la veille au soir a 21:19. Le tick qui l'avait jouee est
+mort entre l'ecriture de sa preuve et l'ecriture de son registre : le
+rapport GRUEN et les six captures etaient dans l'arbre, non commites,
+non inscrits nulle part. Quatre reprises successives ont donc redemande
+une mesure qui existait deja, a dix centimetres de la, et chacune a
+conclu qu'elle etait impossible.
+
+POURQUOI PERSONNE NE L'A VUE. Le premier geste du contrat, ADOPTER,
+etait lu comme "finir ce qu'un mort avait COMMENCE d'ecrire dans le
+code". Les ticks concurrents voyaient bien ces fichiers dans git status
+et les nommaient dans leurs commits, mais comme "artefacts d'autres
+Reviere vivants" : une categorie a ranger, pas un travail a reprendre.
+Et le dossier instruit, lui, ne sert que des lignes de REGISTRE -- il ne
+peut pas montrer ce qui n'y a jamais ete ecrit.
+
+LA REGLE QUI EN SORT. Un tick meurt le plus souvent entre la mesure et
+son inscription, parce que c'est la que le temps manque : la preuve est
+donc l'artefact le plus susceptible de se retrouver orphelin. Avant de
+re-parker une reprise dont le motif est "pas pu mesurer", chercher dans
+l'ARBRE une preuve deja produite pour cette rubrique -- un JSON de
+rapport, des captures horodatees, une sonde dans scripts/v10/tmp/ -- et
+comparer sa date a celle du dernier commit du Revier. Si elle existe, on
+ne rejoue pas : on la REGARDE soi-meme, image par image, et on ecrit
+l'entree que le mort n'a pas atteinte. Adopter, ce n'est pas seulement
+finir un fichier a moitie ecrit, c'est ramasser une mesure qui a eu lieu.
+
+ET CE QU'ON GARDE EN LA REGARDANT. Ici, cinq des six captures portaient
+le toast traduit visible ; la sixieme, l'allemande, montrait l'interface
+en allemand mais plus le toast, cueilli dans le DOM puis disparu avant
+la capture (il vit 2600 ms, l'allemand etait la premiere iteration).
+Adopter une preuve n'est pas la recopier : c'est la relire et dire
+exactement ce qu'elle prouve, et par quel moyen.
