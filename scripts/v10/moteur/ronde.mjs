@@ -97,10 +97,24 @@ async function messfensterFrei() {
 // 11:00 : le detail de la sonde qui avait rougi est perdu pour de bon.
 // Un verdict qu'on ne peut plus relire n'est pas une preuve.
 const SCHIRM_RONDE_A = "SCHIRM-RONDE-A.json";
+// DECISION DE WILFRID (02.09) : LA RONDE JOUE AUSSI LES SONDES AUTHENTIFIEES.
+// Le couloir A tournait sans --profil : les sondes « sitzung » (lohn-*,
+// chrome-handy-daumen) ne pouvaient etre mesurees qu'au P7 d'un deploiement,
+// et cinq d'entre elles restaient rouges depuis le 29.08 sans que personne
+// ne les rejoue. Comme la Porte au P7, la ronde prend le profil MAITRE
+// (celui que Wilfrid connecte a la main) — la fenetre MESS garantit qu'elle
+// ne le partage jamais avec une Porte en cours ; les mesureurs, eux, ont
+// leurs couloirs (copies). Sans maitre connecte, on joue le public seulement,
+// et on le dit.
+const PROFIL_MAITRE = join(homedir(), "JosanV10", "profil");
+let ohneProfilGesagt = false;
 async function couloirA() {
   while (!stopGesetzt()) {
     if (await messfensterFrei()) {
-      const r = await werkzeug("schirm", ["scripts/v10/schirm/schirm.mjs", "--produktion"], 20, { JOSAN_V10_SCHIRM_RAPPORT: SCHIRM_RONDE_A });
+      const args = ["scripts/v10/schirm/schirm.mjs", "--produktion"];
+      if (existsSync(PROFIL_MAITRE)) args.push("--profil", PROFIL_MAITRE);
+      else if (!ohneProfilGesagt) { ohneProfilGesagt = true; log("A: pas de profil maitre (" + PROFIL_MAITRE + ") — sondes publiques seulement, jusqu'a fenetre-anmeldung"); }
+      const r = await werkzeug("schirm", args, 20, { JOSAN_V10_SCHIRM_RAPPORT: SCHIRM_RONDE_A });
       const rapport = liesJson(`docs/AUTOPILOT/V10/${SCHIRM_RONDE_A}`);
       let rouges = 0;
       for (const s of (rapport && rapport.sondes) || []) {
