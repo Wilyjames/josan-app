@@ -6214,3 +6214,36 @@ CE QUI A ETE CORRIGE, SANS TOUCHER A L'ARGENT NI AUX REGLES DE FOND.
 - Tests : n248, fuhrpark bis, n316 calcules depuis la date ; Q20 lu tel que tranche ; ㉑ et ㊶ reecrits sur la doctrine du jour.
 
 CE QUI RESTE A WILFRID, NOMMEMENT. Les huit clefs argent / regle de fond : R12|a11-kostenmodell (n413), R12|a11-kosten-zuordnung (n414), R12|a5-neue-periode-permis-expire (n408), R12|a3-vehicule-werkstatt (n418), R07-A5|gruppenschulung (n425), R08|n412-ancre-du-futur (Q31), R12|l238-volet-kraftstoff (Q26), schirm|chrome-handy-daumen (Q21/Q22). Et deux choix de doctrine non pris ici : cloturer automatiquement au vert les clefs schirm|*/outil|*/porte|* que la ronde ouvre au rouge (27 clefs de bruit administratif) ; sortir INSTRUIT/*.md de git (l'arbre est sale en permanence, 225 commits « redispatch » depuis le 28.08).
+
+## 02.09.2026 (tick de jugement, K-0995) : UNE GARDE QUI PROTEGE UNE SAISIE NE PEUT PAS ETRE INDEXEE SUR LE TOUR D'ECRITURE D'UNE CLE
+
+Le cliquet du n431 etait repare et la classe d'imposition retombait
+quand meme a 5. La sonde restaurait pourtant vers la CONSTANTE, sans
+condition : il n'y avait plus de lecture de depart a adopter, donc plus
+de cliquet possible. C'est le lauf SUIVANT qui a tranche, sur un
+navigateur neuf : il lisait 1. Le magasin portait la bonne valeur tout
+du long, seul l'ecran etait retombe. Comparer le magasin a l'ecran, au
+lieu de refaire le nettoyage, a separe deux mecanismes que le meme
+symptome recouvrait.
+
+LA LECON, et elle depasse ce champ. La garde anti echo du n283 repond a
+la question « une ecriture locale est elle partie pendant cette lecture
+ci ». Elle s'indexe sur l'horodatage que la fonction d'ecriture pose,
+et tant qu'une saisie ecrivait UNE cle, cet horodatage tombait au meme
+instant que la saisie : la garde disait vrai. Le jour ou la saisie s'est
+mise a ecrire DEUX cles, et ou une regle legitime a impose d'attendre la
+premiere avant de deposer la seconde pour qu'une ecriture a moitie
+reussie ne retire jamais un salaire du blob sans l'avoir pose ailleurs,
+l'horodatage de la seconde cle s'est eloigne de la saisie d'un aller
+retour reseau. La garde n'a pas change d'une ligne et elle a commence a
+mentir, dans exactement cet intervalle.
+
+Une garde temporelle ne protege pas ce qu'elle nomme, elle protege
+l'instant ou on l'arme. Quand un geste se met a toucher plusieurs cles,
+il faut armer la garde au geste, jamais au tour de chacune. Le remede
+tient en une ligne posee avant tout reseau, et il ne reordonne rien :
+l'ordre des deux ecritures protege un salaire, il n'avait pas a bouger.
+
+Troisieme forme, apres le declencheur manquant et le garde fou qui cache
+le manque : la garde JUSTE, dont la distance a l'evenement qu'elle garde
+a grandi sous elle sans qu'aucune de ses lignes ne change.
