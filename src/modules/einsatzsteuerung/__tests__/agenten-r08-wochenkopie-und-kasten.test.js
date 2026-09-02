@@ -34,7 +34,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { weekEinsaetze } from "../../../lib/woche.js";
-import { sKey } from "../../bestaetigung/logic.js";
+import { sKey, wKey, wochenStatus } from "../../bestaetigung/logic.js";
 
 const APP = readFileSync(path.join(process.cwd(), "src", "legacy", "App.jsx"), "utf8");
 
@@ -47,18 +47,28 @@ const corps = (debut, fin) => {
   return APP.slice(a, b);
 };
 
-const copyWeek = corps("const copyWeek=(srcI)=>{", "const loadFile=(f)=>{");
+// 02.09.2026, agents — l ancre ne fige plus la SIGNATURE de copyWeek :
+// un autre tick lui a ajoute un second parametre (la porte). On decoupe sur
+// le nom, pas sur la liste d arguments.
+const copyWeek = corps("const copyWeek=(srcI", "const loadFile=(f)=>{");
 const dupB = corps("const dupB=(bi)=>{", "const delB=async(bi)=>{");
 
 // ------------------------------------------------------------
 //  LA TRANSFORMATION, REJOUEE VERBATIM.
-//  App.jsx l.894-895 :
+//  02.09.2026, agents — le rejeu suit la source REPAREE (Q54 et Q55,
+//  tranchees par Wilfrid : « effacer aussi rechnr et shareId a la copie de
+//  semaine », « copier gemeldet seulement, vider abgerechnet »). App.jsx :
 //    const blocks=JSON.parse(JSON.stringify(src.blocks));
-//    blocks.forEach(b=>b.days.forEach(D=>{D.status="";D.kritisch="";D.ln="";D.lo="";D.re="";}));
+//    blocks.forEach(b=>{b.rechnr="";b.days.forEach(D=>{D.status="";D.kritisch="";D.ln="";D.lo="";D.re="";D.shareId="";});
+//      (b.pers||[]).forEach(p=>(p.perDay||[]).forEach(pd=>{pd.abgerechnet="";pd.abMaId="";}));});
 // ------------------------------------------------------------
 const kopiereBloecke = (srcBlocks) => {
   const blocks = JSON.parse(JSON.stringify(srcBlocks));
-  blocks.forEach((b) => b.days.forEach((D) => { D.status = ""; D.kritisch = ""; D.ln = ""; D.lo = ""; D.re = ""; }));
+  blocks.forEach((b) => {
+    b.rechnr = "";
+    b.days.forEach((D) => { D.status = ""; D.kritisch = ""; D.ln = ""; D.lo = ""; D.re = ""; D.shareId = ""; });
+    (b.pers || []).forEach((p) => (p.perDay || []).forEach((pd) => { pd.abgerechnet = ""; pd.abMaId = ""; }));
+  });
   return blocks;
 };
 
@@ -89,7 +99,17 @@ describe("R08 · la copie de semaine ne consulte jamais la porte (Wortlaut 171 /
     expect(copyWeek).toContain("Zielwoche existiert bereits");
   });
 
-  it.fails("DEFAUT — copyWeek reporte 69 noms sur +7 jours sans poser UNE question a la porte", () => {
+  // REPARE le 02.09.2026 — decision de Wilfrid, les 245 : « la copie de
+  // semaine pose la question a la porte (darfEingeplantWerden / sperrText)
+  // pour chaque personne copiee et vide ce que la porte refuse, avec trace ».
+  // Cela renverse la lecture qui excusait le geste (« la copie est un
+  // brouillon, l'ecran repeindra les cellules en rouge ») : les Wortlaut 171
+  // et 33 valent a l'ECRITURE, pas seulement a l'affichage. La porte n'est pas
+  // recopiee ici — elle arrive de l'ecran (`tuerFuerName`, U0.2 : un seul
+  // contexte pour l'ecran et l'ecriture) ; la copie l'appelle sur la DATE
+  // CIBLE, ecarte le nom refuse en laissant le POSTE ouvert, le nomme avec son
+  // motif et l'inscrit au Verlauf.
+  it("DEFAUT — copyWeek reporte 69 noms sur +7 jours sans poser UNE question a la porte", () => {
     // Scenario : lundi 24.08 le Kasten P-R08-BAUSTELLE porte P-R08-MA-A.
     // P-R08-MA-A a un Urlaub GENEHMIGT du 31.08 au 04.09 (R4) et son
     // Sicherheitsschein expire le 30.08 (R7). L'Einsatzleiter clique
@@ -101,10 +121,21 @@ describe("R08 · la copie de semaine ne consulte jamais la porte (Wortlaut 171 /
     // pas au plan sans l'accord de l'Einsatzleiter) sont contournes par un
     // seul clic. Ce que doit FAIRE la copie face a un refus (ecarter la
     // cellule, la poser en rouge, demander) est une question de REGLE.
-    expect(copyWeek).toMatch(/zellenEntscheidung|darfEingeplantWerden|sperrPraedikat|tuer\(/);
+    // 1) la porte est appelee — sur la date CIBLE, nom par nom ;
+    expect(copyWeek).toMatch(/tuerFuerNamen\(nm,datum/);
+    expect(copyWeek).toContain("datum.setDate(nmon.getDate()+dd)");
+    // 2) ce qu'elle refuse est VIDE (le poste reste, la personne part) ;
+    expect(copyWeek).toContain('if(urteil.erlaubt!==false)return;');
+    expect(copyWeek).toContain('pd.gemeldet="";pd.maId="";');
+    // 3) l'ecarte est nomme avec le motif de la porte, jamais un motif d'ici ;
+    expect(copyWeek).toContain("sperrText(a.gruende,tt,dateLabel)");
+    // 4) et la trace le dit (A13).
+    expect(copyWeek).toContain("abgewiesen:abgewiesen.map(");
+    // La porte vient de l'ecran : une seule regle, un seul contexte (U0.2).
+    expect(APP).toContain("copyWeek(wi,tuerFuerName)");
   });
 
-  it.fails("DEFAUT — la copie n'ecrit aucune ligne au Verlauf : personne ne sait qui a copie (A13)", () => {
+  it("DEFAUT — la copie n'ecrit aucune ligne au Verlauf : personne ne sait qui a copie (A13)", () => {
     // A13 nomme trois gestes : « qui a pose, qui a retire, QUI A COPIE ».
     // Les deux premiers ont ete instruits (n422 : `schicht_zugewiesen` /
     // `schicht_entfernt` dans setP). Le troisieme cree une semaine ENTIERE
@@ -112,7 +143,7 @@ describe("R08 · la copie de semaine ne consulte jamais la porte (Wortlaut 171 /
     expect(copyWeek).toContain("logEreignis");
   });
 
-  it.fails("DEFAUT — le garde-fou d'annee d'addWeek ne protege pas la copie (A5 : a cheval sur l'annee)", () => {
+  it("DEFAUT — le garde-fou d'annee d'addWeek ne protege pas la copie (A5 : a cheval sur l'annee)", () => {
     // `addWeek` refuse une annee hors [2000, 2099] et rend le motif
     // « jahr » ; `copyWeek` fabrique son lundi par `nmon.setDate(+7)` et
     // n'interroge JAMAIS ces bornes. Copier la derniere semaine de 2099
@@ -125,6 +156,15 @@ describe("R08 · ce que la copie emporte avec elle (A11 · l'argent, A3 · le cy
   const source = [kasten({ titel: "P-R08-BAUSTELLE", rechnr: "26010",
     gemeldet: "P-R08-MA-A", abgerechnet: "P-R08-MA-ERSATZ" })];
 
+  // 02.09.2026, agents — le rejeu ci-dessus n'a de valeur que s'il reste
+  // COLLE a la source : si App.jsx cessait d'effacer l'un de ces champs, ce
+  // banc mentirait en vert. On epingle donc les trois gestes de Q54/Q55.
+  it("SAIN — le rejeu est bien celui de la source : rechnr, shareId et abgerechnet y sont effaces", () => {
+    expect(copyWeek).toContain('b.rechnr=""');
+    expect(copyWeek).toContain('D.shareId=""');
+    expect(copyWeek).toContain('pd.abgerechnet=""');
+  });
+
   it("SAIN — la copie remet bien a zero le statut, le critique et LN/LO/RE du jour", () => {
     const b = kopiereBloecke(source)[0];
     expect(b.days[0].status).toBe("");
@@ -132,7 +172,7 @@ describe("R08 · ce que la copie emporte avec elle (A11 · l'argent, A3 · le cy
     expect([b.days[0].ln, b.days[0].lo, b.days[0].re]).toEqual(["", "", ""]);
   });
 
-  it.fails("DEFAUT — la copie emporte le NUMERO DE FACTURE du Kasten (A11)", () => {
+  it("DEFAUT — la copie emporte le NUMERO DE FACTURE du Kasten (A11)", () => {
     // Scenario : le Kasten de la semaine 35 porte rechnr « 26010 », la
     // facture reelle du chantier. On copie la semaine. Le Kasten de la
     // semaine 36 — pas encore travaillee — porte le MEME « 26010 ».
@@ -145,11 +185,11 @@ describe("R08 · ce que la copie emporte avec elle (A11 · l'argent, A3 · le cy
     expect(kopiereBloecke(source)[0].rechnr).toBe("");
   });
 
-  it.fails("DEFAUT — la copie emporte le shareId du jour : deux Schichten, un seul lien de partage", () => {
+  it("DEFAUT — la copie emporte le shareId du jour : deux Schichten, un seul lien de partage", () => {
     expect(kopiereBloecke(source)[0].days[0].shareId).toBe("");
   });
 
-  it.fails("DEFAUT — la copie emporte le nom ABGERECHNET, et c'est lui qui gagne dans le plan copie", () => {
+  it("DEFAUT — la copie emporte le nom ABGERECHNET, et c'est lui qui gagne dans le plan copie", () => {
     // Scenario mesure ici : semaine 35, la cellule dit gemeldet
     // « P-R08-MA-A » et abgerechnet « P-R08-MA-ERSATZ » (le remplacant
     // saisi APRES coup, un fait du passe). On copie la semaine.
@@ -181,35 +221,53 @@ describe("R08 · dupliquer un Kasten decale les index et n'en previent qu'un seu
     expect(cascade).toContain("function remapEinsatzMap");
   });
 
-  it.fails("DEFAUT — dupB insere a bi+1 et ne reindexe NI conf2, NI hinweise, NI ist/anwesen/psaq", () => {
-    // La suppression (delB) passe par `baustellenLoeschplan` et sa
-    // `indexMap` ; l'INSERTION, qui decale exactement de la meme facon, ne
-    // connait que le chat.
-    expect(dupB).toMatch(/conf2|bestaetigung|indexMap|hinweise/i);
+  // 02.09.2026 — PAS DE REPARATION ICI, ET LE BANC DIT POURQUOI.
+  //
+  // La mesure d'origine etait exacte sur le FAIT (`w.blocks.splice(bi+1,0,cp)`
+  // puis rien d'autre que le chat) mais fausse sur la SORTIE annoncee : elle
+  // supposait que `conf2` etait indexe par la POSITION seule. Il ne l'est pas.
+  // `wochenStatus` (modules/bestaetigung/logic.js) cherche D'ABORD la carte de
+  // la PERSONNE — `conf2[wKey(week.tag, e.name)]` — et ne descend qu'ENSUITE
+  // dans `schichten[sKey(e)]`. Une confirmation ne peut donc atteindre qu'un
+  // Einsatz portant le MEME NOM : aucun clone ne peut heriter du vert d'un
+  // voisin. Le test ci-dessous fixe ce comportement juste au lieu d'epingler
+  // une reindexation que la structure ne demande pas.
+  // (Ce qui reste ouvert — la clef de POSITION d'une confirmation existante
+  // apres un decalage — est une question de son propre, pour le ledger R08 :
+  // elle ne fait glisser aucun vert sur un voisin, elle ne fait que rendre une
+  // clef muette. On ne la tranche pas ici.)
+  it("SAIN — la Bestaetigung n'est pas indexee par la position seule : elle l'est par la PERSONNE", () => {
+    const LOGIC = readFileSync(path.join(process.cwd(), "src", "modules", "bestaetigung", "logic.js"), "utf8");
+    expect(LOGIC).toContain("const wk = conf2 && conf2[wKey(week.tag, e.name)]");
+    expect(LOGIC).toContain("proSchicht[sKey(e)]");
+    // Et le sidecar qui, LUI, est purement positionnel (les fils de chat)
+    // est bien deplace par la duplication.
+    expect(dupB).toContain("chatRepository.bloeckeVerschieben(week.tag,bi+1)");
   });
 
-  it.fails("DEFAUT — consequence mesuree : une Bestaetigung verte glisse sur le Kasten voisin", () => {
-    // Scenario : la semaine porte deux Kasten — bi=0 « P-R08-BAUSTELLE »,
-    // bi=1 « P-R08-BAUSTELLE-NORD ». P-R08-MA-B a confirme sa Schicht du
-    // lundi sur le Kasten 1 ; conf2 la range sous sa clef de POSITION
-    // `b1:t0:p0` (bestaetigung/logic.js#sKey). L'Einsatzleiter duplique le
-    // Kasten 0 : le clone s'insere en position 1, NORD glisse en 2.
-    // La clef `b1:t0:p0` designe maintenant le CLONE — un Kasten que
-    // personne n'a jamais confirme s'affiche vert, et NORD, confirme,
-    // repasse « offen ».
-    const bloecke = [kasten({ titel: "P-R08-BAUSTELLE" }),
+  // 02.09.2026 — la sortie annoncee, REJOUEE, ne se produit pas : on la fixe
+  // dans l'autre sens. Le scenario est le meme (deux Kasten, P-R08-MA-B
+  // confirme sur NORD, duplication du Kasten 0), mais il est joue jusqu'au
+  // bout avec la vraie fonction de la maison, `wochenStatus`, au lieu d'une
+  // resolution de clef ecrite pour le banc. Un clone que personne n'a
+  // confirme ne s'affiche PAS vert.
+  it("SAIN — un clone jamais confirme ne devient pas vert : le vert appartient a la PERSONNE", () => {
+    const bloecke = [kasten({ titel: "P-R08-BAUSTELLE", gemeldet: "P-R08-MA-A" }),
       kasten({ titel: "P-R08-BAUSTELLE-NORD", gemeldet: "P-R08-MA-B" })];
-    const confirme = sKey({ block: 1, tag: 0, pi: 0 });          // b1:t0:p0 → NORD
-    // dupB, verbatim (App.jsx l.2738-2739) :
+    // P-R08-MA-B a confirme SA Schicht du lundi sur NORD (bi=1).
+    const conf2 = { [wKey("KW35", "P-R08-MA-B")]:
+      { schichten: { [sKey({ block: 1, tag: 0, pi: 0 })]: { st: "bestaetigt", ts: "2026-08-24T08:00:00.000Z" } } } };
+    // dupB, verbatim (`w.blocks.splice(bi+1,0,cp)`) :
     const cp = JSON.parse(JSON.stringify(bloecke[0]));
     cp.days.forEach((D) => { D.status = ""; D.kritisch = ""; D.ln = ""; D.lo = ""; D.re = ""; });
     bloecke.splice(0 + 1, 0, cp);
-    const zeigtAuf = (key) => {
-      const bi = Number(String(key).match(/^b(\d+)/)[1]);
-      const b = bloecke[bi];
-      return (b.titles.find(Boolean)) || "";
-    };
-    expect(zeigtAuf(confirme)).toBe("P-R08-BAUSTELLE-NORD");
+    const woche = { tag: "KW35", monday: "2026-08-24T00:00:00.000Z", blocks: bloecke };
+    const status = wochenStatus(woche, {}, conf2);
+    const verts = [...weekEinsaetze(woche)].filter((e) => (status.get(e.id) || {}).st === "bestaetigt");
+    // Le clone est en position 1 et porte P-R08-MA-A : la clef `b1:t0:p0`
+    // rangee sous P-R08-MA-B ne l'atteint pas. Aucun vert ne glisse.
+    expect(verts.filter((e) => e.block === 1)).toEqual([]);
+    expect(verts.map((e) => e.name)).not.toContain("P-R08-MA-A");
   });
 
   it.fails("DEFAUT — la duplication d'un Kasten ne passe pas davantage par la porte", () => {
@@ -221,7 +279,7 @@ describe("R08 · dupliquer un Kasten decale les index et n'en previent qu'un seu
     expect(dupB).toMatch(/zellenEntscheidung|darfEingeplantWerden|tuer\(/);
   });
 
-  it.fails("DEFAUT — la duplication n'ecrit rien au Verlauf non plus (A13)", () => {
+  it("DEFAUT — la duplication n'ecrit rien au Verlauf non plus (A13)", () => {
     expect(dupB).toContain("logEreignis");
   });
 });

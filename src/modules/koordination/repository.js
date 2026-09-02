@@ -19,13 +19,22 @@ import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
-import { todoFehler, zielFehler, berichtFehler, TODO_STATUS } from "./logic.js";
+import { todoFehler, zielFehler, berichtFehler, TODO_STATUS, ZIEL_STATUS } from "./logic.js";
+import { logEreignis } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { aufgabeZugewiesenNotif, organisationVorgeschlagenNotif, organisationAkzeptiertNotif } from "../notifications/ereignisse.js";
 
 // Envoi de notification best-effort : ne casse jamais l'écriture du todo.
 async function melde(payload) {
   try { if (payload) await notificationsRepository.sende(payload); } catch { /* notif indisponible */ }
+}
+
+/** Trace best-effort au Verlauf central (doctrine n°158 : une écriture qui
+ *  ne laisse rien derrière elle n'a pas eu lieu) — sans jamais faire
+ *  échouer l'action métier. */
+async function spure(e) {
+  try { await logEreignis({ domaene: "koordination", ...e }); }
+  catch (err) { console.warn("[koordination] Verlauf", err); }
 }
 
 export const KOORD_KEY = "state:koordination";
@@ -61,6 +70,19 @@ const kv = {
     if (fehler) throw new Error(fehler);
     const S = norm(await sGet(KOORD_KEY, null));
     const bisher = t.id && S.todos.find((x) => x.id === t.id);
+    // « Une correction de titre efface la delegation (quelle, zugewiesenVon,
+    // status, deadline, organisation) » (02.09.2026, agents). La leçon des
+    // quatre champs du Bloc 26 — « une édition du titre n'efface pas la
+    // checklist » — valait pour TOUS les champs qu'un écran ne renvoie pas.
+    // Un formulaire qui renvoie {id, besitzerRolle, titel} corrige une faute
+    // de frappe ; il ne révoque pas une assignation, ne recule pas un statut
+    // de « in Bearbeitung » à « offen » et n'efface pas une échéance.
+    // Régle : ce que l'appelant ne NOMME pas (undefined) est conservé ; ce
+    // qu'il met explicitement à null/"" est bien effacé.
+    const uebernehmen = (feld, standard) =>
+      (t[feld] !== undefined
+        ? (t[feld] || standard)
+        : (bisher && bisher[feld] != null ? bisher[feld] : standard));
     const felder = {
       // Bloc 26 : collaborateurs + sous-tâches — préservés quand l'appelant
       // ne les renvoie pas (une édition du titre n'efface pas la checklist).
@@ -78,14 +100,14 @@ const kv = {
         : ((bisher && bisher.besitzerName) || null),
       titel: clean(t.titel),
       beschreibung: clean(t.beschreibung) || null,
-      prioritaet: t.prioritaet || "wichtig",
-      deadline: t.deadline || null,
-      status: t.status || "offen",
-      quelle: t.quelle || "selbst",
-      vorschlagKey: t.vorschlagKey || null,   // idempotence des Vorschläge auto repris
-      zugewiesenVon: t.zugewiesenVon || null,
-      organisationStatus: t.organisationStatus || null,
-      organisationDeadline: t.organisationDeadline || null,
+      prioritaet: uebernehmen("prioritaet", "wichtig"),
+      deadline: uebernehmen("deadline", null),
+      status: uebernehmen("status", "offen"),
+      quelle: uebernehmen("quelle", "selbst"),
+      vorschlagKey: uebernehmen("vorschlagKey", null),   // idempotence des Vorschläge auto repris
+      zugewiesenVon: uebernehmen("zugewiesenVon", null),
+      organisationStatus: uebernehmen("organisationStatus", null),
+      organisationDeadline: uebernehmen("organisationDeadline", null),
       refTabelle: t.refTabelle || null,
       refId: t.refId || null,
       // Cahier §13 (Bloc 5.2) : une tâche porte ses PIÈCES JOINTES —
@@ -128,13 +150,31 @@ const kv = {
   },
 
   /** Le porteur propose une organisation (deadline) → retour au demandeur. */
-  async todoOrganisation({ id, organisationDeadline }) {
+  async todoOrganisation({ id, organisationDeadline, wer }) {
     const S = norm(await sGet(KOORD_KEY, null));
     const t = S.todos.find((x) => x.id === id);
     if (!t) throw new Error("Aufgabe nicht gefunden");
+    // Q34 · « Une organisation ACCEPTEE se retrograde en silence par une
+    // re-proposition » (02.09.2026, agents). Wilfrid a tranché : on REFUSE
+    // une re-proposition sur une organisation acceptée tant qu'elle n'est
+    // pas retirée explicitement, et le refus dit son motif. L'acceptation
+    // du demandeur n'est pas au porteur de l'effacer.
+    if (t.organisationStatus === "akzeptiert")
+      throw new Error("Organisation bereits akzeptiert — erst zurückziehen");
+    const status = t.status === "offen" ? "in_arbeit" : t.status;
+    // « Proposer une organisation change le statut SANS trace au Verlauf »
+    // (02.09.2026, agents). `todoStatus` inscrit { von, nach, wer, ts } à
+    // CHAQUE changement du même champ ; cette porte-ci changeait le statut
+    // en silence. L'historique d'une Aufgabe est son histoire, pas
+    // l'histoire d'un seul de ses chemins (A13).
+    const eintrag = { von: t.status || "offen", nach: status,
+      wer: wer || t.besitzerRolle || null, ts: jetzt() };
     const neu = { ...t, organisationStatus: "vorgeschlagen",
       organisationDeadline: organisationDeadline || t.deadline || null,
-      status: t.status === "offen" ? "in_arbeit" : t.status, updatedAt: jetzt() };
+      status, updatedAt: jetzt(),
+      ...(status !== t.status
+        ? { statusVerlauf: [...(t.statusVerlauf || []), eintrag] }
+        : {}) };
     await sSet(KOORD_KEY, { ...S, todos: S.todos.map((x) => x.id === id ? neu : x) });
     // Retour à l'Auftraggeber:in (Teamleiter/GF) : organisation à valider.
     if (neu.zugewiesenVon)
@@ -148,7 +188,14 @@ const kv = {
     const S = norm(await sGet(KOORD_KEY, null));
     const t = S.todos.find((x) => x.id === id);
     if (!t) throw new Error("Aufgabe nicht gefunden");
-    const neu = { ...t, organisationStatus: "akzeptiert", updatedAt: jetzt() };
+    // « Accepter deux fois la meme organisation : rejeu non idempotent,
+    // deuxieme notification » (02.09.2026, agents). A6 : le même fait, UNE
+    // entrée. L'acceptation porte désormais SA date, posée une seule fois ;
+    // le double-clic relit cette marque, ne re-date rien et ne ré-annonce
+    // rien au porteur.
+    if (t.organisationStatus === "akzeptiert" && t.organisationAkzeptiertAm) return t;
+    const neu = { ...t, organisationStatus: "akzeptiert",
+      organisationAkzeptiertAm: t.organisationAkzeptiertAm || jetzt(), updatedAt: jetzt() };
     await sSet(KOORD_KEY, { ...S, todos: S.todos.map((x) => x.id === id ? neu : x) });
     // Le porteur est informé que son organisation est acceptée.
     if (neu.besitzerRolle)
@@ -173,7 +220,20 @@ const kv = {
 
   async todoLoeschen(id) {
     const S = norm(await sGet(KOORD_KEY, null));
+    // « Supprimer une Aufgabe qui n'existe pas repond "fait", et sans aucune
+    // trace » (02.09.2026, agents). Les trois portes voisines (todoStatus,
+    // todoOrganisation, todoNachricht) disent « Aufgabe nicht gefunden » ;
+    // celle-ci réécrivait tout le magasin et annonçait un succès pour une
+    // action qui n'avait rien fait (le second clic de la corbeille).
+    const t = S.todos.find((x) => x.id === id);
+    if (!t) throw new Error("Aufgabe nicht gefunden");
     await sSet(KOORD_KEY, { ...S, todos: S.todos.filter((x) => x.id !== id) });
+    // Doctrine n°158 : une écriture sans trace est une faute — et une
+    // délégation détruite est précisément ce qu'on doit pouvoir relire.
+    await spure({ aktion: "aufgabe_geloescht", akteur: t.besitzerName || t.besitzerRolle,
+      rolle: t.besitzerRolle || null, ref: id,
+      details: { titel: t.titel, status: t.status, quelle: t.quelle,
+        zugewiesenVon: t.zugewiesenVon || null, deadline: t.deadline || null } });
     return { id };
   },
 
@@ -197,6 +257,11 @@ const kv = {
   },
 
   async zielStatus({ id, status }) {
+    // « `zielStatus` accepte n'importe quel statut » (02.09.2026, agents).
+    // `todoStatus` refuse un statut hors catalogue depuis toujours ; ici un
+    // état inventé s'écrivait, `zielFortschritt` le comptait « offen » et le
+    // chip l'affichait « offen » : l'écran mentait sans le savoir.
+    if (!ZIEL_STATUS.includes(status)) throw new Error("Unbekannter Status");
     const S = norm(await sGet(KOORD_KEY, null));
     const z = S.ziele.find((x) => x.id === id);
     if (!z) throw new Error("Ziel nicht gefunden");

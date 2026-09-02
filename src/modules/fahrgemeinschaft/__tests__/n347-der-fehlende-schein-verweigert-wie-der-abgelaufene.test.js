@@ -74,9 +74,20 @@ describe("n°347 · KETTE — la porte garde la création, l'autorité est uniqu
 
   it("⑦ le PASSAGER reste libre : aucune porte de permis sur les mitfahrer", () => {
     const repo = quelle("modules/fahrgemeinschaft/repository.js");
-    // le seul appel de la porte concerne le FAHRER de la création ; la
-    // montée d'un mitfahrer n'en a pas — un passager ne conduit pas.
-    const appels = repo.match(/fuehrerscheinPruefen\(/g) || [];
-    expect(appels.length, "une porte, celle du Fahrer").toBe(1);
+    // 02.09.2026, agents : la porte garde désormais les DEUX chemins qui
+    // désignent un conducteur — `anlegen` ET `aendern` (le geste du TEST 78,
+    // changement de conducteur en cours de semaine). Compter les appels ne
+    // mesurait donc plus la règle ; ce qu'elle dit reste le même et c'est ce
+    // qui est épinglé ici : le FAHRER passe la porte, le MITFAHRER n'en a
+    // aucune — un passager ne conduit pas.
+    const bloc = repo.slice(repo.indexOf("  async einsteigen(id,"),
+      repo.indexOf("export const fahrgemeinschaftRepository"));
+    expect(bloc.length, "les blocs einsteigen/aussteigen ont bien été isolés").toBeGreaterThan(200);
+    expect(bloc, "un passager ne conduit pas").not.toContain("fuehrerscheinPruefen");
+    for (const weg of ["  async anlegen(daten, akteur)", "  async aendern(id, patch, akteur)"]) {
+      const b = repo.slice(repo.indexOf(weg));
+      expect(b.slice(0, b.indexOf("await sSet")), `${weg.trim()} passe par la porte`)
+        .toContain("fuehrerscheinPruefen");
+    }
   });
 });

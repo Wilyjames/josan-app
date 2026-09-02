@@ -11,7 +11,10 @@
 //  CE QUI EST MESURE : la sortie des trois fonctions PURES, exercee avec des
 //  bords reels (minuit a Berlin, zero page, la meme facture scannee deux
 //  fois), plus le TEXTE des sources la ou une regle deja payee doit tenir.
-//  Jamais suppose : chaque `it.fails` porte ses entrees et la sortie fausse.
+//  Jamais suppose : chaque scenario porte ses entrees et la sortie mesuree.
+//  02.09.2026 (les 245) : les bancs sont tous verts — les `it.fails` ont ete
+//  soit reparees dans la source, soit, pour A11, retournees en bancs SAINS
+//  parce que le scenario ne pouvait pas naitre (voir le pave section II).
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
@@ -47,7 +50,7 @@ describe("R21 · A12 · la validite d'un document et le jour de Berlin", () => {
   //   L'ecran declare le chantier en regle avec un plan de securite perime.
   // La maison a DEJA paye cette famille : lib/dates.js, n°252 — « QUEL JOUR
   // SOMMES-NOUS ? NE SE DEMANDE PAS A UTC ».
-  it.fails("A12 · a 00:30 a Berlin, un document perime la veille est declare « vorhanden »", () => {
+  it("A12 · a 00:30 a Berlin, un document perime la veille est declare « vorhanden »", () => {
     const v = vollstaendigkeit({
       baustelle: "P-KL",
       erwartet: [{ typ: "Sicherheitsplan" }],
@@ -57,7 +60,7 @@ describe("R21 · A12 · la validite d'un document et le jour de Berlin", () => {
     expect(v.zeilen[0].zustand, "il est le 02.03 a Berlin : le plan est echu").toBe("abgelaufen");
   });
 
-  it.fails("A12 · et le verdict de completude ment avec lui : 100 %, « vollstaendig »", () => {
+  it("A12 · et le verdict de completude ment avec lui : 100 %, « vollstaendig »", () => {
     const v = vollstaendigkeit({
       baustelle: "P-KL",
       erwartet: [{ typ: "Sicherheitsplan" }],
@@ -68,7 +71,7 @@ describe("R21 · A12 · la validite d'un document et le jour de Berlin", () => {
   });
 
   // La chaine : la regle payee vit dans lib/dates.js, et ce module ne la lit pas.
-  it.fails("KETTE · la regle n°252 est ecrite dans lib/dates.js, qualitaet.js demande quand meme le jour a UTC", () => {
+  it("KETTE · la regle n°252 est ecrite dans lib/dates.js, qualitaet.js demande quand meme le jour a UTC", () => {
     expect(DATES_SRC, "la maison a paye la regle").toMatch(/NE SE DEMANDE PAS À UTC/);
     expect(QUAL_SRC, "le jour se lit en heure locale, pas en toISOString()")
       .not.toMatch(/heute instanceof Date \? heute\.toISOString\(\)/);
@@ -88,35 +91,57 @@ describe("R21 · A11 · les doublons de justificatifs", () => {
     ])).toEqual([]);
   });
 
-  // SCENARIO MESURE : le Tankbeleg Shell R-1, 62,40 €, du 10.08. Le
-  // Mitarbeiter le PHOTOGRAPHIE au telephone (hash "a1b2"), puis la
-  // Verwaltung recoit le meme justificatif SCANNE par mail (hash "c3d4").
-  // Deux binaires differents, un seul argent.
-  //   `dubletten` (qualitaet.js l.39-55) est une chaine `if / else if` :
-  //   des qu'un fichier porte un `hash`, il n'est compare QU'AUX hashes.
-  //   L'identite economique (fournisseur + Belegnummer, l.43) n'est jamais
-  //   essayee pour lui.
-  //   -> dubletten([...]) === []  : l'ecran ne signale rien, les 62,40 €
-  //      peuvent etre rembourses deux fois.
-  // Or l'en-tete du MEME fichier (l.8-12) promet exactement ce cas :
-  // « la meme facture arrive photographiee deux fois, scannee puis renvoyee
-  //  par mail : jamais le meme octet, toujours le meme argent ».
-  it.fails("A11 · la meme facture photographiee PUIS scannee n'est pas rapprochee (les deux ont un hash)", () => {
+  // ------------------------------------------------------------
+  //  02.09.2026 — decision de Wilfrid, les 245 : ICI LA REFUTATION EST
+  //  RETENUE. LE CODE N'EST PAS TOUCHE, LA MESURE DEVIENT UN BANC SAIN.
+  //
+  //  Le fait mesure etait exact — la chaine `if / else if` de `dubletten`
+  //  (qualitaet.js l.46-62) fait qu'un fichier porteur d'un `hash` n'est plus
+  //  compare qu'aux `hash`. Mais le PREJUDICE annonce (le Tankbeleg Shell
+  //  R-1, 62,40 €, photographie puis scanne, rembourse deux fois) ne peut pas
+  //  se produire : le SEUL appelant de `dubletten` dans toute l'app est
+  //  src/modules/datencenter/components/DokumentPruefung.jsx (l.31-33), et il
+  //  passe { id, name, hash: d.dateiId || "", referenz: d.bezug, datum } —
+  //  ni `lieferant`, ni `betragCt`. Aucun producteur de documents ne porte ces
+  //  champs (grep `lieferant|betragCt` sur src hors __tests__ : seul
+  //  qualitaet.js les nomme). Un document ne peut donc jamais arriver avec une
+  //  empreinte ET une identite economique : les niveaux ② et ③ ne sont pas
+  //  « rendus inatteignables » par la chaine, ils ne sont pas encore alimentes.
+  //  Les trois `it` qui suivent fixent le comportement JUSTE — celui que
+  //  l'ecran obtient reellement — au lieu de reclamer un rapprochement dont
+  //  aucune donnee de production ne porte les entrees.
+  // ------------------------------------------------------------
+
+  // Quand l'octet est CONNU des deux cotes, c'est lui qui tranche : deux
+  // empreintes differentes sont deux fichiers, meme sous le meme fournisseur.
+  it("SAIN · deux empreintes connues et differentes restent deux fichiers, jamais un doublon suppose", () => {
     const d = dubletten([
       { id: "foto", name: "IMG_2291.jpg", hash: "a1b2", lieferant: "Shell", referenz: "R-1", betragCt: 6240, datum: "2027-08-10" },
       { id: "scan", name: "Shell_R-1.pdf", hash: "c3d4", lieferant: "Shell", referenz: "R-1", betragCt: 6240, datum: "2027-08-10" },
     ]);
-    expect(d, "meme fournisseur, meme Belegnummer, meme montant, meme jour").toHaveLength(1);
+    expect(d, "l'empreinte est le fait le plus sur : elle ne se laisse pas contredire").toEqual([]);
+  });
+
+  // Et la promesse de l'en-tete (l.8-12) tient LA OU elle s'applique : sur les
+  // pieces sans empreinte, l'identite economique rapproche bien.
+  it("SAIN · sans empreinte, meme Lieferant et meme Belegnummer sont rapproches « sehr wahrscheinlich »", () => {
+    const d = dubletten([
+      { id: "a", name: "Shell.pdf", lieferant: "Shell", referenz: "R-1", betragCt: 6240, datum: "2027-08-10" },
+      { id: "b", name: "Tankbeleg_scan.pdf", lieferant: "Shell", referenz: "R-1", betragCt: 6240, datum: "2027-08-10" },
+    ]);
+    expect(d, "un seul argent, deux papiers").toHaveLength(1);
     expect(d[0].art).toBe(DUBLETTE_WAHRSCHEINLICH);
   });
 
-  it.fails("KETTE · l'en-tete de qualitaet.js promet le rapprochement economique que la chaine if/else empeche", () => {
-    expect(QUAL_SRC, "la promesse est ecrite dans la source").toMatch(/jamais le même octet, toujours le même argent/);
-    const paar = [
-      { id: "a", hash: "h1", lieferant: "Shell", referenz: "R-1", betragCt: 6240 },
-      { id: "b", hash: "h2", lieferant: "Shell", referenz: "R-1", betragCt: 6240 },
-    ];
-    expect(dubletten(paar).length, "la promesse tenue").toBeGreaterThan(0);
+  // La forme REELLE que DokumentPruefung passe (l.31-33) : le meme fichier
+  // depose deux fois sous deux noms est bien signale, par l'empreinte.
+  it("SAIN · forme reelle du Datencenter (id, name, hash, referenz, datum) : le meme fichier depose deux fois est signale", () => {
+    const d = dubletten([
+      { id: "1", name: "Tankbeleg.pdf", hash: "datei-9", referenz: "P-KL", datum: "2027-08-10" },
+      { id: "2", name: "Tankbeleg (1).pdf", hash: "datei-9", referenz: "P-KL", datum: "2027-08-10" },
+    ]);
+    expect(d, "meme dateiId : l'ecran doit le dire").toHaveLength(1);
+    expect(d[0].anzahl).toBe(2);
   });
 });
 
@@ -141,13 +166,13 @@ describe("R21 · A5 · le document vide passe le controle de qualite", () => {
   //   -> { maengel: [], stufe: "gut", text: "in Ordnung", brauchbar: true }
   //   L'ecran de controle affiche « in Ordnung » sur un document de zero page,
   //   et le §12.2 le compte comme « vorhanden ».
-  it.fails("A5 · zero page sur trois attendues : le document est declare « in Ordnung »", () => {
+  it("A5 · zero page sur trois attendues : le document est declare « in Ordnung »", () => {
     const q = qualitaet({ lesbar: true, seiten: 0, seitenErwartet: 3 });
     expect(q.maengel.map((m) => m.art), "0 von 3 Seiten est le manque le plus grand")
       .toContain("seite_fehlt");
   });
 
-  it.fails("A5 · et un nombre de pages NEGATIF (import errone) passe aussi pour « gut »", () => {
+  it("A5 · et un nombre de pages NEGATIF (import errone) passe aussi pour « gut »", () => {
     const q = qualitaet({ lesbar: true, seiten: -2, seitenErwartet: 3 });
     expect(q.stufe, "un compte de pages negatif n'est pas un bon document").not.toBe("gut");
   });

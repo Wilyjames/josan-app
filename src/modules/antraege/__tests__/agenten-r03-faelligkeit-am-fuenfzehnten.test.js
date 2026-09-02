@@ -72,21 +72,21 @@ describe("R03 · A4/A12 — la date de la coupe au 15", () => {
   });
 
   // DEFAUT — `slice(0, 10)` lit le jour de Greenwich, pas celui de Berlin.
-  it.fails("un Vorschuss accorde le 16 aout a 00:30 a Berlin est du au 15 SEPTEMBRE", () => {
+  it("un Vorschuss accorde le 16 aout a 00:30 a Berlin est du au 15 SEPTEMBRE", () => {
     // Mesure : la fonction rend « 2026-08-15 » — le 15 d'aout, deja passe.
     expect(abzugFaelligkeit(ACCORD_16_AOUT_BERLIN)).toBe("2026-09-15");
   });
 
   // DEFAUT — meme minuit, l'hiver (UTC+1), et cette fois l'annee y passe :
   // le 16 decembre a Berlin doit renvoyer au 15 JANVIER de l'annee suivante.
-  it.fails("un Vorschuss accorde le 16 decembre a 00:30 a Berlin est du au 15 JANVIER", () => {
+  it("un Vorschuss accorde le 16 decembre a 00:30 a Berlin est du au 15 JANVIER", () => {
     // Mesure : « 2026-12-15T23:30:00.000Z » se relit « le 15 » (pas > 15) et
     // rend « 2026-12-15 » — le 15 de decembre, deja passe, et la mauvaise annee.
     expect(abzugFaelligkeit(ACCORD_16_DEC_BERLIN)).toBe("2027-01-15");
   });
 
   // DEFAUT — consequence immediate : l'avance est « en retard » le jour meme.
-  it.fails("une avance accordee cette nuit n'est pas deja en retard demain matin", () => {
+  it("une avance accordee cette nuit n'est pas deja en retard demain matin", () => {
     const antrag = { typ: "vorschuss", status: "genehmigt", betrag: 500,
       entschiedenAm: ACCORD_16_AOUT_BERLIN,
       abzugFaellig: abzugFaelligkeit(ACCORD_16_AOUT_BERLIN) };
@@ -98,7 +98,7 @@ describe("R03 · A4/A12 — la date de la coupe au 15", () => {
 
   // DEFAUT — et l'argent change de mois de paie : `vorschussAbziehen`
   // (`repository.js:330`) derive `lohnMonat` de cette meme echeance.
-  it.fails("le mois de paie vise est celui de l'echeance vraie, pas celui de la veille", () => {
+  it("le mois de paie vise est celui de l'echeance vraie, pas celui de la veille", () => {
     const faellig = abzugFaelligkeit(ACCORD_16_AOUT_BERLIN);
     // `lohnMonat = String(monat || faellig || jetztIso).slice(0, 7)` :
     // mesure « 2026-08 » la ou l'entree 115 veut « 2026-09 ».

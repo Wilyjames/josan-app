@@ -22,7 +22,7 @@ import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
-import { inventarArtikelFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge } from "./logic.js";
+import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import {
   materialAusgegebenNotif, materialBestandNiedrigNotif,
@@ -55,7 +55,14 @@ const norm = (s) => ({ ...LEER, ...(s || {}),
   vorschlagEntscheidungen: (s && s.vorschlagEntscheidungen) || {},
   qrEinzelKategorien: (s && s.qrEinzelKategorien) || {}, audit: (s && s.audit) || [] });
 
-const zahl = (v) => (v == null || String(v) === "" ? null : +v);
+// « La porte discrète de la table écrit NaN » (02.09.2026, agents) : `+v` rend
+// NaN pour « 12,50 » — la seule virgule qu'un clavier DE produise — et NaN
+// traversait tous les garde-fous (`??` ne voit que null/undefined, `NaN < 0`
+// est faux). Le prix était ÉCRIT, la valeur du stock cessait d'être calculable
+// et le Verlauf notait « preis: NaN ». Le module a DÉJÀ un lecteur de nombres
+// pour les mains humaines : `mengeZahl` (logic.js), celui de toutes les Mengen.
+// Une seule autorité pour lire un nombre — ici comme au formulaire.
+const zahl = (v) => mengeZahl(v);
 const materialMelden = (n) => notificationsRepository.sende(n)
   .catch((e) => console.warn("[material] notification", e));
 const meldeNiedrigenBestand = (artikel) => {
@@ -130,8 +137,15 @@ const kv = {
     const S = norm(await sGet(MATERIAL_KEY, null));
     const alt = S.inventar.find((a) => a.id === id);
     if (!alt) throw new Error("Artikel nicht gefunden");
+    // « La porte discrète de la table écrit NaN » (02.09.2026, agents) : deux
+    // portes écrivent le même nombre, et la discrète ne connaissait pas la règle
+    // du formulaire — elle avait sa propre comparaison (`wertNum < 0`), que NaN
+    // passait toujours. C'est la leçon du n°158 sur CETTE porte, appliquée cette
+    // fois au contenu : le juge du formulaire (`inventarZahlFehler`) tranche ici
+    // aussi, et il nomme le champ — plus de « Wert » anonyme.
+    const fehler = inventarZahlFehler(feld, wert);
+    if (fehler) throw new Error(fehler);
     const wertNum = feld === "mindest" ? zahl(wert) : (zahl(wert) ?? 0);
-    if (wertNum != null && wertNum < 0) throw new Error("Wert darf nicht negativ sein");
     const neu = { ...alt, [feld]: wertNum };
     await sSet(MATERIAL_KEY, { ...S, inventar: S.inventar.map((a) => (a.id === id ? neu : a)) });
     meldeNiedrigenBestand(neu);
@@ -205,10 +219,14 @@ const kv = {
       const plafond = rueckgabeFehler({ artikel, baustelle, menge: m }, S.bewegungen, S.rueckgaben);
       if (plafond) throw new Error(plafond);
     }
-    if (unit && unit > Math.floor(Number(artikel.bestand) || 0)) throw new Error("QR-Einheit liegt außerhalb des Bestands");
     // Le même juge que l'écran (einheitFehler) — sinon les deux divergent le
     // jour où l'un des deux change.
-    const einheitProblem = einheitFehler({ artikelId, einheitNr: unit, typ }, S.bewegungen);
+    // « Le juge de l'écran ignore le plafond du comptoir » (02.09.2026,
+    // agents) : le plafond du numéro d'unité (`unit > bestand`) vivait ICI
+    // SEULEMENT, comme celui de la Rückgabe avant le n°394. Il est passé au
+    // juge pur, à qui l'on donne donc l'ARTICLE : un SEUL juge sert les deux
+    // bouts, et l'écran refuse maintenant AVANT le formulaire.
+    const einheitProblem = einheitFehler({ artikel, artikelId, einheitNr: unit, typ }, S.bewegungen);
     if (einheitProblem) throw new Error(einheitProblem);
     // Bloc 19 : « protégé contre les doubles scans » — la MÊME écriture
     // (artikel, typ, Baustelle, Menge, Empfänger) dans les 10 secondes est

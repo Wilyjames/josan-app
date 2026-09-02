@@ -321,6 +321,26 @@ export function zaehleUngelesen(list) {
   ).length;
 }
 
+/** Q32 — « le badge compte ce que son propre panneau cache » (02.09.2026,
+ *  agents ; Wilfrid tranche : bug franc, on répare). La fenêtre de période
+ *  range l'HISTOIRE ; elle n'a pas le droit de cacher ce que la cloche
+ *  promet ENCORE. On rend donc la liste filtrée AUGMENTÉE des cloches que le
+ *  badge compte et que la fenêtre a laissées dehors — un Baustellen-Hinweis
+ *  daté du lundi de sa semaine (`hinweiseZuNotifications`) sort des sept
+ *  jours dès la deuxième semaine, et le panneau écrivait « Keine
+ *  Benachrichtigungen » pendant que la cloche affichait « 1 ». Le même
+ *  compte au panneau et au badge, quelle que soit la période choisie.
+ *  Ce qu'il faut rattraper n'est PAS recopié ici : on demande son compte au
+ *  badge lui-même (`zaehleUngelesen`, l'unique autorité de cette règle) —
+ *  deux copies de « ce que la cloche promet » finiraient par diverger, et
+ *  c'est exactement la divergence qu'on répare. */
+export function ergaenzeOffene(gefiltert, alle) {
+  const drin = new Set((gefiltert || []).map((n) => n && n.id));
+  const draussen = (alle || []).filter(
+    (n) => n && !drin.has(n.id) && zaehleUngelesen([n]) === 1);
+  return draussen.length ? [...(gefiltert || []), ...draussen] : (gefiltert || []);
+}
+
 /** Temps relatif compact : « Jetzt », « 5 Min. », « 3 Std. », « 2 Tg. », « 12.07. » */
 export function relZeit(ts, now = new Date()) {
   if (!ts) return "";
@@ -332,7 +352,13 @@ export function relZeit(ts, now = new Date()) {
   if (s < 3600) return `${Math.floor(s / 60)} Min.`;
   if (s < 86400) return `${Math.floor(s / 3600)} Std.`;
   if (s < 7 * 86400) return `${Math.floor(s / 86400)} Tg.`;
-  return `${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}.`;
+  // « relZeit perd l'année » — 02.09.2026, agents. Une cloche NON LUE ne
+  // disparaît jamais du sidecar (`kuerzen` ne rogne que le traité) : elle
+  // traverse le changement d'année, et « 13.07. » ne disait pas si c'était
+  // celui de 2025 ou celui de 2026. Dans l'année courante rien ne change ;
+  // au-delà, la date porte son millésime.
+  const tag = `${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}.`;
+  return d.getFullYear() === t.getFullYear() ? tag : tag + d.getFullYear();
 }
 
 /** Échéance relative : { ueber: bool, text } — « 6 Std. » restantes,

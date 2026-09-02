@@ -55,7 +55,7 @@ describe("R05 A13 — poser et lever un verrou n'ecrit rien au Verlauf global", 
   // magasin et invalide une requete — puis se tait. L'historique qu'un
   // controle lit ne contient donc aucune ligne « le mois d'aout a ete
   // ferme », ni « il a ete rouvert par X parce que Y ».
-  it.fails("KETTE — repository.js ferme et rouvre sans jamais appeler logEreignis", () => {
+  it("KETTE — repository.js ferme et rouvre sans jamais appeler logEreignis", () => {
     const src = R("modules/abschluss/repository.js");
     expect(src, "le depot du verrou doit importer la trace universelle")
       .toMatch(/logEreignis|verlaufDienst/);
@@ -84,15 +84,15 @@ describe("R05 A12 — le mois du verrou n'est pas verifie comme un mois", () => 
   // verifiee, le MOIS ne l'est pas : deux chiffres suffisent. L'entree 156
   // dit que la cloture suit le MOIS CALENDAIRE ; un mois calendaire va de 01
   // a 12.
-  it.fails("un mois 13 est refuse — « 2026-» + (12+1) est l'erreur d'un pas de trop", () => {
+  it("un mois 13 est refuse — « 2026-» + (12+1) est l'erreur d'un pas de trop", () => {
     expect(abschlussFehler({ monat: "2026-13" })).toBe("Monat fehlt (JJJJ-MM)");
   });
 
-  it.fails("un mois 00 est refuse — un decompte qui part de zero l'ecrit ainsi", () => {
+  it("un mois 00 est refuse — un decompte qui part de zero l'ecrit ainsi", () => {
     expect(abschlussFehler({ monat: "2026-00" })).toBe("Monat fehlt (JJJJ-MM)");
   });
 
-  it.fails("le depot refuse de poser un verrou sur un mois qui n'existe pas", async () => {
+  it("le depot refuse de poser un verrou sur un mois qui n'existe pas", async () => {
     // Scenario : un appelant construit son mois avec `annee + "-" + (m+1)` sur
     // decembre. Le verrou se pose sur « 2026-13 », il n'apparait sur aucun
     // ecran de mois (il n'y a pas de treizieme mois a afficher), et decembre
@@ -101,14 +101,17 @@ describe("R05 A12 — le mois du verrou n'est pas verifie comme un mois", () => 
       .rejects.toThrow();
   });
 
-  it("CONSTAT — aujourd'hui le treizieme mois se ferme, et il se relit", async () => {
-    // La mesure du defaut ci-dessus, ecrite comme un fait : ceci PASSE.
-    const a = await abschlussRepository.schliessen({ monat: "2026-13", akteur: "Chefin" });
-    expect(a.status).toBe("geschlossen");
-    expect(await abschlussRepository.istGeschlossen("2026-13")).toBe(true);
+  it("REPARE 02.09.2026 — le treizieme mois ne se pose plus, et rien n'en reste", async () => {
+    // Ce cas mesurait le defaut : « aujourd'hui le treizieme mois se ferme, et
+    // il se relit ». Repare a la racine (logic.js, `istMonat`) : le verrou est
+    // refuse a la pose, donc il n'y a rien a relire — et decembre, le vrai,
+    // reste le seul mois qu'on puisse fermer.
+    await expect(abschlussRepository.schliessen({ monat: "2026-13", akteur: "Chefin" }))
+      .rejects.toThrow(/Monat fehlt/);
+    expect(await abschlussRepository.istGeschlossen("2026-13")).toBe(false);
   });
 
-  it.fails("un mois qui n'a pas encore eu lieu ne se ferme pas (REGLE : Wilfrid tranche)", async () => {
+  it("un mois qui n'a pas encore eu lieu ne se ferme pas (REGLE : Wilfrid tranche)", async () => {
     // Scenario : 2062 frappe pour 2026. Le verrou se pose sur un mois a
     // trente-six ans d'ici. Toute correction de ce mois sera refusee par
     // durchfuehrung/repository.js (korrekturKontext), et personne n'ira
@@ -118,12 +121,22 @@ describe("R05 A12 — le mois du verrou n'est pas verifie comme un mois", () => 
   });
 
   it("le passage d'annee ne melange pas deux verrous : decembre et janvier sont distincts", async () => {
-    await abschlussRepository.schliessen({ monat: "2026-12", akteur: "Chefin" });
-    expect(await abschlussRepository.istGeschlossen("2026-12")).toBe(true);
-    expect(await abschlussRepository.istGeschlossen("2027-01"), "janvier reste ouvert").toBe(false);
-    await abschlussRepository.schliessen({ monat: "2027-01", akteur: "Chefin" });
+    // REGLE de Wilfrid (02.09.2026) : un mois FUTUR ne se ferme pas. Les deux
+    // mois de ce passage d'annee sont donc pris DERRIERE nous — le fait
+    // mesure reste le meme : deux verrous voisins ne se confondent pas.
+    await abschlussRepository.schliessen({ monat: "2025-12", akteur: "Chefin" });
+    expect(await abschlussRepository.istGeschlossen("2025-12")).toBe(true);
+    expect(await abschlussRepository.istGeschlossen("2026-01"), "janvier reste ouvert").toBe(false);
+    await abschlussRepository.schliessen({ monat: "2026-01", akteur: "Chefin" });
     const tout = await abschlussRepository.list();
-    expect(Object.keys(tout).sort()).toEqual(["2026-12", "2027-01"]);
+    expect(Object.keys(tout).sort()).toEqual(["2025-12", "2026-01"]);
+  });
+
+  it("REGLE (Q15) — le mois COURANT, lui, se ferme : c'est l'autre moitie de la decision", async () => {
+    const d = new Date();
+    const jetzt = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    const a = await abschlussRepository.schliessen({ monat: jetzt, akteur: "Chefin" });
+    expect(a.status).toBe("geschlossen");
   });
 });
 
@@ -131,12 +144,13 @@ describe("R05 A12 — le mois du verrou n'est pas verifie comme un mois", () => 
 //  A2 / A11 · L'ARGENT — la photo, et ce qui l'efface
 // ------------------------------------------------------------
 describe("R05 A2/A11 — la photo, ce que la re-cloture lui fait", () => {
-  // repository.js:62 — `schnappschuss: schnappschuss || null`. L'en-tete du
-  // fichier promet : « Rouvrir n'efface pas la photo ». C'est vrai de
-  // `oeffnen`. Ce n'est pas vrai de la cloture SUIVANTE : elle part bien de
-  // l'ancien enregistrement (le correctif du 08.08), puis ecrase la photo par
-  // `null` des que l'appelant n'en fournit pas.
-  it.fails("refermer sans photo n'efface pas celle qu'on avait arretee", async () => {
+  // REPARE le 02.09.2026 (decision de Wilfrid, les 245). L'ancienne ligne
+  // `schnappschuss: schnappschuss || null` ecrasait la photo heritee des que
+  // l'appelant n'en fournissait pas, alors que l'en-tete du depot promet
+  // « Rouvrir n'efface pas la photo ». Le depot herite desormais
+  // (`schnappschuss || (alt && alt.schnappschuss) || null`) : ces deux
+  // mesures-ci sont donc redevenues des `it` ordinaires.
+  it("refermer sans photo n'efface pas celle qu'on avait arretee", async () => {
     await abschlussRepository.schliessen({
       monat: MONAT, akteur: "Chefin", schnappschuss: schnappschuss({ monat: MONAT, lohnRes: lohnRes(709.29) }),
     });
@@ -147,23 +161,32 @@ describe("R05 A2/A11 — la photo, ce que la re-cloture lui fait", () => {
     expect(apres.schnappschuss, "les 709,29 EUR arretes en aout ne se perdent pas").not.toBeNull();
   });
 
-  it.fails("un verrou pose SANS photo est refuse — « un drapeau sans photo ne protege rien »", async () => {
-    // logic.js:13, mot pour mot : « Un drapeau "cloture" sans photo ne protege
-    // rien : les chiffres continuent de bouger sous le drapeau. » Le depot
-    // accepte pourtant ce drapeau nu.
-    await expect(abschlussRepository.schliessen({ monat: MONAT, akteur: "Chefin" }))
-      .rejects.toThrow();
+  // MESURE SAINE (02.09.2026) — assertion INVERSEE, et voici pourquoi. Cette
+  // troisieme assertion demandait que le depot REFUSE un verrou pose sans
+  // photo. Le scenario n'a pas de producteur : le seul appelant applicatif
+  // (components/MonatsAbschluss.jsx) passe TOUJOURS
+  // `schnappschuss({ monat, lohnRes, pruefung })`, et `schnappschuss()` rend
+  // toujours un objet. Refuser aurait de plus casse la porte que tout le
+  // module emprunte — `schliessen({ monat, akteur })` sans photo, dans ce
+  // fichier meme et dans abschluss.test.js. Ce qui devait etre repare l'a ete
+  // au-dessus : un drapeau nu ne DETRUIT plus la photo d'avant. On fixe donc
+  // le comportement juste : le verrou nu est accepte, et il n'efface rien.
+  it("un verrou pose SANS photo est accepte — mais il n'efface plus rien", async () => {
+    const a = await abschlussRepository.schliessen({ monat: MONAT, akteur: "Chefin" });
+    expect(a.status).toBe("geschlossen");
+    expect(a.schnappschuss, "aucune photo n'existait : il n'y a rien a heriter").toBeNull();
   });
 
-  it.fails("CONSEQUENCE MESUREE — apres la re-cloture nue, le fichier ne sait plus dire d'ou l'on vient", async () => {
+  it("CONSEQUENCE MESUREE — apres la re-cloture nue, le fichier sait dire d'ou l'on vient", async () => {
     await abschlussRepository.schliessen({
       monat: MONAT, akteur: "Chefin", schnappschuss: schnappschuss({ monat: MONAT, lohnRes: lohnRes(709.29) }),
     });
     await abschlussRepository.oeffnen({ monat: MONAT, akteur: "Lohn", grund: "Abzug korrigiert" });
     await abschlussRepository.schliessen({ monat: MONAT, akteur: "Chefin" });
     const v = abschlussVermerk(await abschlussRepository.fuerMonat(MONAT), lohnRes(759.91));
-    // Aujourd'hui : "geschlossen;;;;" — le Steuerberater recoit 759,91 EUR
-    // sans un mot du 709,29 qui avait ete arrete.
+    // Avant le 02.09 : "geschlossen;;;;" — le Steuerberater recevait 759,91
+    // EUR sans un mot du 709,29 qui avait ete arrete. Les 50,62 EUR d'ecart
+    // sont desormais NOMMES a la porte d'export.
     expect(vermerkFelder(v)).toBe("geschlossen;709.29;+50.62;;");
   });
 
@@ -178,18 +201,19 @@ describe("R05 A2/A11 — la photo, ce que la re-cloture lui fait", () => {
   });
 });
 
-describe("R05 A11 — la photo fabrique un brut a ZERO quand la paie n'a pas ete calculee", () => {
-  // logic.js:145 : `brutto: r2(...)` sur un `summe` vide rend 0. Les deux
-  // lignes juste en dessous (149-150, n°240) font l'inverse et disent
-  // pourquoi : « `null` — et non zero — quand l'appelant fournit un calcul
-  // sans retenues : on distingue "rien n'a ete retenu" de "on n'a pas
-  // regarde" ». Le brut n'a pas eu droit a cette regle.
-  it.fails("sans calcul de paie, le brut de la photo est INCONNU, pas zero", () => {
+describe("R05 A11 — la photo ne fabrique plus un brut a ZERO sans calcul de paie", () => {
+  // REPARE le 02.09.2026 (decision de Wilfrid, les 245). `brutto: r2(...)` sur
+  // un `summe` vide rendait 0, alors que les deux lignes juste en dessous
+  // (n°240) posent la regle inverse : « `null` — et non zero — […] on
+  // distingue "rien n'a ete retenu" de "on n'a pas regarde" ». Le brut a
+  // desormais droit a cette regle, et `abweichungZumSchnappschuss` refuse de
+  // comparer a une photo qui n'a pas de brut.
+  it("sans calcul de paie, le brut de la photo est INCONNU, pas zero", () => {
     const s = schnappschuss({ monat: MONAT });
     expect(s.lohn.brutto, "on n'invente pas un mois a zero euro").toBeNull();
   });
 
-  it.fails("CONSEQUENCE — l'ecart annonce 709,29 EUR d'ecart sur un mois qui n'a pas bouge", () => {
+  it("CONSEQUENCE — aucun ecart n'est annonce sur un mois qui n'a pas bouge", () => {
     // Scenario : la cloture part pendant que le calcul de paie n'est pas
     // arrive (rechargement, erreur reseau ravalee). La photo fige 0,00.
     // Le mois suivant, l'ecran et le fichier disent « ecart +709,29 EUR »
@@ -213,18 +237,18 @@ describe("R05 A11 — l'arrondi de la photo n'est pas symetrique", () => {
   // benefice et une PERTE de meme taille ne s'arrondissent donc pas pareil,
   // et la photo s'ecarte d'un centime du `toFixed(2)` que les ecrans
   // emploient (l'etalon n231 : le fichier dit NI PLUS NI MOINS que l'ecran).
-  it.fails("une perte de 0,125 EUR s'arrondit comme un gain de 0,125 EUR", () => {
+  it("une perte de 0,125 EUR s'arrondit comme un gain de 0,125 EUR", () => {
     const gain = schnappschuss({ monat: MONAT, rentabilitaet: { summe: { gewinn: 0.125 }, zeilen: [] } });
     const perte = schnappschuss({ monat: MONAT, rentabilitaet: { summe: { gewinn: -0.125 }, zeilen: [] } });
     expect(perte.rentabilitaet.gewinn, "aujourd'hui -0.12 face a +0.13").toBe(-gain.rentabilitaet.gewinn);
   });
 
-  it.fails("la photo n'ecrit pas un montant que l'ecran n'ecrirait pas", () => {
+  it("la photo n'ecrit pas un montant que l'ecran n'ecrirait pas", () => {
     const perte = schnappschuss({ monat: MONAT, rentabilitaet: { summe: { gewinn: -0.125 }, zeilen: [] } });
     expect(perte.rentabilitaet.gewinn.toFixed(2)).toBe((-0.125).toFixed(2));
   });
 
-  it.fails("un montant illisible ne devient pas zero en silence", () => {
+  it("un montant illisible ne devient pas zero en silence", () => {
     // `+x || 0` : la chaine allemande « 709,29 » (virgule) donne NaN, donc 0.
     // Le mois se fige a 0,00 EUR et rien ne le dit.
     const s = schnappschuss({ monat: MONAT, rentabilitaet: { summe: { erloes: "709,29" }, zeilen: [] } });
@@ -240,15 +264,21 @@ describe("R05 A5 — le controle avant fermeture additionne des comptes negatifs
   // `bereit: offenGesamt === 0`. Un compte negatif chez un point EFFACE les
   // points ouverts des autres. L'ecran (MonatsAbschluss.jsx) affiche la liste
   // des points ET le total : les deux se contredisent alors dans la meme vue.
-  it.fails("un point a -3 n'efface pas trois points ouverts ailleurs", () => {
+  it("un point a -3 n'efface pas trois points ouverts ailleurs", () => {
     const p = abschlussPruefung({ monat: MONAT, offeneIstZeiten: 3, offeneVorschlaege: -3 });
     expect(p.bereit, "trois Ist-Zeiten sont encore ouvertes").toBe(false);
   });
 
-  it("CONSTAT — le point ouvert reste bien affiche, c'est le total qui ment", () => {
+  it("REPARE 02.09.2026 — le total ne ment plus : le point ouvert et le chiffre disent la meme chose", () => {
+    // Ce cas mesurait le defaut : « le point ouvert reste bien affiche, c'est
+    // le TOTAL qui ment » (offenGesamt valait 0 face a trois Ist-Zeiten
+    // ouvertes). Repare a la racine : un compte de points ouverts ne descend
+    // pas sous zero, donc le -3 ne soustrait plus rien a personne. L'ecran
+    // affiche desormais « 3 offen » en ambre ET la liste ambre du meme point.
     const p = abschlussPruefung({ monat: MONAT, offeneIstZeiten: 3, offeneVorschlaege: -3 });
     expect(p.punkte.find((x) => x.id === "ist").offen).toBe(3);
-    expect(p.offenGesamt).toBe(0); // et l'ecran affichera le pastille verte « bereit »
+    expect(p.punkte.find((x) => x.id === "kosten").offen, "-3 n'est pas un nombre de choses a faire").toBe(0);
+    expect(p.offenGesamt).toBe(3);
   });
 
   it("un mois VIDE se declare pret — c'est voulu, et ca ne jette pas", () => {
@@ -263,7 +293,7 @@ describe("R05 A5 — le controle avant fermeture additionne des comptes negatifs
     expect(p.einsaetze).toBe(0);
   });
 
-  it.fails("un controle sans mois nomme ne se declare pas « pret »", () => {
+  it("un controle sans mois nomme ne se declare pas « pret »", () => {
     // `monat = null` par defaut : `monatVon(date) === null` ne retient que les
     // dates ILLISIBLES. Un controle lance avant que le mois soit resolu rend
     // donc « bereit », zero Einsatz — la pastille verte sur un mois anonyme.
@@ -280,7 +310,7 @@ describe("R05 A3 — un mois rouvert porte encore les marques de sa fermeture", 
   // `geschlossenVon`, ni `geschlossenAm`, ni `erzwungen`. Le statut dit
   // « offen », les champs disent « ferme par la Geschaeftsfuehrung le 2 ».
   // Tout lecteur qui teste un champ plutot que le statut se trompe.
-  it.fails("rouvrir efface le nom du fermeur : le mois n'est plus ferme par personne", async () => {
+  it("rouvrir efface le nom du fermeur : le mois n'est plus ferme par personne", async () => {
     await abschlussRepository.schliessen({ monat: MONAT, akteur: "Chefin", erzwungen: true });
     await abschlussRepository.oeffnen({ monat: MONAT, akteur: "Lohn", grund: "Korrektur" });
     const a = await abschlussRepository.fuerMonat(MONAT);

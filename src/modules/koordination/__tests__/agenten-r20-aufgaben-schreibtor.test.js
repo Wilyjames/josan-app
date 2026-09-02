@@ -27,7 +27,11 @@
 //  entree au statusVerlauf, la tache passe de « in Bearbeitung » a
 //  « offen » en silence (A13, la trace).
 //
-//  Le meme geste sur un Ziel : un objectif ATTEINT redevient « offen ».
+//  Le meme geste sur un Ziel : un objectif ATTEINT redevient « offen » —
+//  mesure exact, mais AUCUN ecran ne peut le declencher (02.09.2026,
+//  decision de Wilfrid : item rendu en « nicht », le code reste tel quel ;
+//  le pourquoi est en tete du test « un objectif ATTEINT le reste par tous
+//  les chemins que le produit offre »).
 //
 //  Et la porte laisse passer ce qu'elle est censee garder : `todoFehler`
 //  verifie le titre, le destinataire, le role et la priorite — jamais le
@@ -49,7 +53,7 @@ beforeEach(() => {
 });
 
 describe("R20 · la porte d'ecriture ne garde que la moitie de ce qu'on lui confie", () => {
-  it.fails("une correction de titre ne doit pas effacer la delegation (quelle, zugewiesenVon, status, deadline)", async () => {
+  it("une correction de titre ne doit pas effacer la delegation (quelle, zugewiesenVon, status, deadline)", async () => {
     const t = await koordinationRepository.todoSpeichern({
       besitzerRolle: "lohn", titel: "DATEV-Export Vormonat",
       quelle: "zugewiesen", zugewiesenVon: "teamleiter",
@@ -68,21 +72,47 @@ describe("R20 · la porte d'ecriture ne garde que la moitie de ce qu'on lui conf
     expect(nach.organisationDeadline).toBe("2026-06-18T00:00:00.000Z");
   });
 
-  it.fails("un objectif ATTEINT ne doit pas redevenir offen quand on corrige son titre", async () => {
+  // 02.09.2026 — decision de Wilfrid, les 245 : cet item-la est rendu en
+  // « nicht », et sa preuve devient ce test SAIN. Le fait mesure est reel
+  // (`zielSpeichern` re-declare rolle et status a chaque enregistrement,
+  // repository.js:245-251, sans le repli `uebernehmen` de `todoSpeichern`)
+  // mais le SCENARIO n'existe pas : l'unique appelant est ZieleTab.save()
+  // (TeamleiterBereich.jsx:495), dont le formulaire ne nait que de
+  // `setForm({ ...LEER_ZIEL })` — et LEER_ZIEL ne porte PAS d'id ; la liste
+  // (ZielBlock) n'offre aucun bouton d'edition, seulement erreicht /
+  // verfehlt / offen (`zielStatus`) et la corbeille. Aucun ecran ne peut
+  // donc re-enregistrer un Ziel existant : le code n'est pas touche.
+  // Ce que ce banc fixe desormais : ce que le produit garantit VRAIMENT —
+  // un objectif ATTEINT le reste par tous les chemins offerts — et, en
+  // assertion inversee et assumee, ce que `zielSpeichern` EST : une porte
+  // de CREATION. Le jour ou un ecran d'edition de Ziel naitra, la seconde
+  // moitie de ce test rougira : il faudra alors reprendre l'existant comme
+  // `todoSpeichern` le fait (`uebernehmen`), et non lever ce garde-fou.
+  it("un objectif ATTEINT le reste par tous les chemins que le produit offre", async () => {
     const z = await koordinationRepository.zielSpeichern({
       periode: "tag", datum: "2026-06-15",
       titel: "Alle Schicht-Bestaetigungen bis 12 Uhr", rolle: "einsatzleiter",
     });
     await koordinationRepository.zielStatus({ id: z.id, status: "erreicht" });
-    const nach = await koordinationRepository.zielSpeichern({
+    // Le seul geste d'ecriture que l'ecran propose ensuite : un AUTRE Ziel.
+    await koordinationRepository.zielSpeichern({
+      periode: "tag", datum: "2026-06-15", titel: "Zweites Ziel", rolle: "fuhrpark",
+    });
+    const { ziele } = await koordinationRepository.uebersicht();
+    const wieder = ziele.find((x) => x.id === z.id);
+    expect(wieder.status).toBe("erreicht");
+    expect(wieder.rolle).toBe("einsatzleiter");
+    // Assertion inversee : appele a la main avec un id — geste d'aucun
+    // ecran — `zielSpeichern` re-declare le Ziel tel qu'on le lui donne.
+    const neuDeklariert = await koordinationRepository.zielSpeichern({
       id: z.id, periode: "tag", datum: "2026-06-15",
       titel: "Alle Schicht-Bestaetigungen bis 12 Uhr (korrigiert)",
     });
-    expect(nach.status).toBe("erreicht");
-    expect(nach.rolle).toBe("einsatzleiter");
+    expect(neuDeklariert.status).toBe("offen");
+    expect(neuDeklariert.rolle).toBe(null);
   });
 
-  it.fails("un statut de Ziel inconnu doit etre refuse comme l'est celui d'une Aufgabe", async () => {
+  it("un statut de Ziel inconnu doit etre refuse comme l'est celui d'une Aufgabe", async () => {
     const z = await koordinationRepository.zielSpeichern({
       periode: "tag", datum: "2026-06-15", titel: "Ziel",
     });
@@ -90,13 +120,13 @@ describe("R20 · la porte d'ecriture ne garde que la moitie de ce qu'on lui conf
       .rejects.toThrow();
   });
 
-  it.fails("une Aufgabe ne doit pas naitre avec un statut inconnu — sinon elle existe et n'est nulle part", async () => {
+  it("une Aufgabe ne doit pas naitre avec un statut inconnu — sinon elle existe et n'est nulle part", async () => {
     await expect(koordinationRepository.todoSpeichern({
       besitzerRolle: "lohn", titel: "Aufgabe", status: "quatsch",
     })).rejects.toThrow();
   });
 
-  it.fails("supprimer une Aufgabe qui n'existe pas doit se dire, pas repondre succes", async () => {
+  it("supprimer une Aufgabe qui n'existe pas doit se dire, pas repondre succes", async () => {
     await expect(koordinationRepository.todoLoeschen("id-qui-n-existe-pas"))
       .rejects.toThrow();
   });

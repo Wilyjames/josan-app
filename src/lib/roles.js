@@ -240,6 +240,21 @@ export const DISPO_ALLOW={
  // « projekte » en TÊTE : c'est sa vue d'atterrissage (allow[0]).
  projektmanager:["projekte",...STATS_BASE,"rentab","msgs","todos","konto","showroom"]};
 
+// ------------------------------------------------------------
+//  R06 · « Le validateur des droits accepte des profils qui n'existent que
+//  dans le prototype d'Object » (02.09.2026, agents). `DISPO_ALLOW[r]` ne
+//  demandait pas « r est-il un profil » mais « l'objet répond-il quelque
+//  chose à r » : `toString`, `constructor`, `valueOf`, `hasOwnProperty` sont
+//  tous vrais et aucun n'est un profil. Vingt lignes plus bas, `droleListe`
+//  posait déjà la question correctement (`Object.keys`) : c'est cette
+//  question-là, et une seule, qui vaut désormais pour toute la maison.
+// ------------------------------------------------------------
+const PROFIL_NAMEN = new Set(Object.keys(DISPO_ALLOW));
+/** `drole` est-il un VRAI profil de la matrice ? (jamais un héritage d'Object) */
+export const istProfil = (drole) => PROFIL_NAMEN.has(drole);
+/** Les vues d'un profil — [] pour tout ce qui n'en est pas un. */
+export const ansichtenVon = (drole) => (istProfil(drole) ? DISPO_ALLOW[drole] : []);
+
 // ============================================================
 //  15.08 · DÉFAUT n°156 — LE PROFIL S'OUVRAIT SUR L'ÉCRAN D'UN AUTRE MÉTIER.
 //
@@ -290,7 +305,15 @@ export const DROLE_START={
   lnb:"ln"};                       // Leistungsnachweise
 /** L'écran sur lequel ce profil ouvre l'app. Toujours un écran qu'il a le droit de voir. */
 export function startAnsicht(drole){
-  const allow=DISPO_ALLOW[drole]||DISPO_ALLOW.master;
+  // R06 (02.09.2026, agents) : `DISPO_ALLOW["constructor"]` rendait une
+  // FONCTION — `allow.includes` levait alors une exception au lieu de replier
+  // sur le menu du master. On demande un vrai profil, pas une réponse d'objet.
+  // Q06/Q41 · 02.09.2026 — décision de Wilfrid, les 245 : le compte SANS
+  // profil connu (KEIN_PROFIL) n'ouvre pas le Datencenter du Master. Il
+  // ouvre son propre compte, le seul écran qui ne montre les affaires de
+  // personne — et l'app y dit KEIN_PROFIL_TEXT.
+  if(drole===KEIN_PROFIL)return "konto";
+  const allow=(istProfil(drole)?DISPO_ALLOW[drole]:null)||DISPO_ALLOW.master;
   const s=DROLE_START[drole];
   return (s&&allow.includes(s))?s:(allow[0]||"cockpit");}
 // ------------------------------------------------------------
@@ -450,8 +473,32 @@ export function istAdmin(drole){
 // ---------- Multi-profils par compte (un e-mail → plusieurs rôles) ----------
 // Wortlaut 18.07 : « le multiple profil pour un email ». Un compte peut porter
 // plusieurs droles (profiles.droles = tableau). On renvoie la liste dédupliquée
-// et filtrée aux rôles connus ; repli sur [drole] puis ["master"]. Le sélecteur
+// et filtrée aux rôles connus ; repli sur [drole] puis KEIN_PROFIL. Le sélecteur
 // de profil (sidebar) n'apparaît que si la liste compte plus d'un rôle.
+// ------------------------------------------------------------
+//  Q06 / Q41 · 02.09.2026 — décision de Wilfrid, les 245 :
+//  UN COMPTE SANS RÔLE CONNU NE RETOMBE JAMAIS SUR MASTER.
+//
+//  CE QUI EST REMPLACÉ : `return out.length ? out : ["master"];` — le
+//  « repli sûr [\"master\"] » épinglé par src/lib/__tests__/roles.test.js
+//  (« compte sans rôle exploitable → repli sûr ») et par
+//  src/__tests__/agenten-r23-sitzung-passwort-und-profil.test.js. Ce repli
+//  n'était pas neutre : c'était le profil LE PLUS PUISSANT de la maison, le
+//  seul qui porte `diagnose`. Un profil vidé, renommé, supprimé, ou une
+//  espace de trop collée depuis un tableau (« unterkunft ») sortait de la
+//  matrice — et le compte à qui l'on venait de TOUT retirer recevait TOUT.
+//
+//  LE NOUVEAU REPLI : `KEIN_PROFIL`, le rôle le MOINS puissant — un profil
+//  vide, sans une seule vue. Il n'entre pas dans DISPO_ALLOW (ce n'est pas
+//  un métier : `istProfil(KEIN_PROFIL)` reste faux, `ansichtenVon` rend [],
+//  `istAdmin` rend faux) ; il porte seulement un nom que l'écran peut dire.
+// ------------------------------------------------------------
+/** Le repli d'un compte dont aucun rôle n'est reconnu : aucune vue, aucun
+ *  droit — et un nom, pour que l'écran puisse le dire au lieu de se taire. */
+export const KEIN_PROFIL = "kein_profil";
+/** Le texte que l'écran montre à ce compte-là (allemand, sans clef i18n
+ *  nouvelle : c'est un état, pas un métier). */
+export const KEIN_PROFIL_TEXT = "Kein Profil hinterlegt — bitte bei der Disposition melden.";
 export function droleListe(account) {
   const known = Object.keys(DISPO_ALLOW);
   const raw = (account && Array.isArray(account.droles) && account.droles.length)
@@ -459,7 +506,7 @@ export function droleListe(account) {
     : (account && account.drole ? [account.drole] : []);
   const seen = new Set(); const out = [];
   for (const d of raw) if (known.includes(d) && !seen.has(d)) { seen.add(d); out.push(d); }
-  return out.length ? out : ["master"];
+  return out.length ? out : [KEIN_PROFIL];
 }
 
 // Écriture du Wochenplan / Einsatztabelle (PlanEdit) : qui peut MUTER la
@@ -563,9 +610,12 @@ export function schreibRollen(bereich, overrides) {
   const def = SCHREIB_BEREICHE[bereich];
   if (!def) return [];
   const roh = overrides && overrides[bereich];
-  if (!Array.isArray(roh) || !roh.length) return def.standard;
-  const gueltig = roh.filter((r) => DISPO_ALLOW[r]);
-  if (!gueltig.length) return def.standard; // surcharge inexploitable
+  // R06 (02.09.2026, agents) : la liste standard partait par RÉFÉRENCE —
+  // l'appelant pouvait muter la matrice du module pour toute la session. Elle
+  // sort désormais en copie ; `toEqual` la reconnaît toujours.
+  if (!Array.isArray(roh) || !roh.length) return [...def.standard];
+  const gueltig = roh.filter(istProfil);
+  if (!gueltig.length) return [...def.standard]; // surcharge inexploitable
   return gueltig.includes("master") ? gueltig : ["master", ...gueltig];
 }
 
@@ -578,7 +628,7 @@ export function darfSchreiben(bereich, drole, overrides) {
 export function schreibRechteFehler(bereich, rollen) {
   if (!SCHREIB_BEREICHE[bereich]) return "Unbekannter Bereich";
   if (!Array.isArray(rollen)) return "Rollenliste fehlt";
-  const unbekannt = rollen.filter((r) => !DISPO_ALLOW[r]);
+  const unbekannt = rollen.filter((r) => !istProfil(r));
   if (unbekannt.length) return "Unbekannte Rolle: " + unbekannt.join(", ");
   return null;
 }

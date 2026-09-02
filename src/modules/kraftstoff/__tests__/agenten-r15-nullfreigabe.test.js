@@ -59,10 +59,18 @@ describe("R15 · le socle de la mesure (le zero accorde est un etat reel)", () =
       .toMatch(/if \(!\(betrag >= 0\)\) throw new Error\("Freigegebener Betrag fehlt oder ist negativ"\)/);
   });
 
-  it("KETTE — trois lectures du montant passent par un OU logique", () => {
+  // 02.09.2026, agents — reparation Q26 : les trois lectures ne se lisent
+  // plus elles-memes, elles passent par l autorite du module. La chaine se
+  // mesure donc a l envers : plus aucun OU logique, trois appels a
+  // `betragDerAnfrage`.
+  it("KETTE — plus aucune lecture du montant ne passe par un OU logique", () => {
     const src = lies("src", "modules", "kraftstoff", "plausibilitaet.js");
     const occurrences = src.match(/\+a\.betragFreigegeben \|\| \+a\.betragVorschlag \|\| 0/g) || [];
-    expect(occurrences.length, "le motif exact, compte tenu tel quel").toBe(3);
+    expect(occurrences.length, "le motif fautif, compte tenu tel quel").toBe(0);
+    expect(src, "l autorite est importee, pas recopiee")
+      .toMatch(/import \{ betragDerAnfrage \} from "\.\/logic\.js";/);
+    expect((src.match(/betragDerAnfrage\(a\)/g) || []).length,
+      "les trois lectures du §4.3").toBe(3);
   });
 
   it("l autorite du module, elle, tient le zero : betragDerAnfrage = 0,00 €", () => {
@@ -72,18 +80,18 @@ describe("R15 · le socle de la mesure (le zero accorde est un etat reel)", () =
 });
 
 describe("R15 · DEFAUT — zero accorde relit le Vorschlag comme s il etait verse", () => {
-  it.fails("la prevision du mois n annonce que l argent reellement accorde", () => {
+  it("la prevision du mois n annonce que l argent reellement accorde", () => {
     const p = kraftstoffPrognose([NULL_FREIGABE], { budget: 0, tagImMonat: 0 });
     // Le manager a accorde 0,00 €. Le mois a donc coute 0,00 €.
     expect(p.bisher, "« bisher diesen Monat » (LeitstandAnfragen.jsx l. 260)").toBe(0);
   });
 
-  it.fails("la prevision et l autorite du module donnent le meme chiffre", () => {
+  it("la prevision et l autorite du module donnent le meme chiffre", () => {
     const p = kraftstoffPrognose([NULL_FREIGABE], { tagImMonat: 0 });
     expect(p.bisher, "prognose.bisher vs betragDerAnfrage").toBe(betragDerAnfrage(NULL_FREIGABE));
   });
 
-  it.fails("le traitement groupe somme l argent accorde, pas le propose", () => {
+  it("le traitement groupe somme l argent accorde, pas le propose", () => {
     const groupe = gruppierbar([
       NULL_FREIGABE,
       { ...NULL_FREIGABE, id: "a-null-2", betragVorschlag: 40, betragFreigegeben: 0 },
@@ -92,7 +100,7 @@ describe("R15 · DEFAUT — zero accorde relit le Vorschlag comme s il etait ver
     expect(groupe[0].summe, "zero + zero accorde = zero").toBe(0);
   });
 
-  it.fails("le score de plausibilite juge le montant ACCORDE, pas le propose", () => {
+  it("le score de plausibilite juge le montant ACCORDE, pas le propose", () => {
     // 0,00 € pour 12 km : rien a redire, rien n a ete verse.
     const s = plausibilitaet(NULL_FREIGABE, {});
     expect(s.punkte.map((p) => p.grund),

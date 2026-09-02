@@ -10,6 +10,8 @@
 //  + Storage) arrivera avec la bascule read_from=tables — même façade.
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { logEreignis } from "../../lib/verlauf.js";
+import { clean } from "../../lib/format.js";
 import { demoPreviewDataUrl } from "../../lib/files.js";
 import { queryClient } from "../../data/queryClient.js";
 
@@ -60,23 +62,65 @@ const _dateienRepositoryRoh = {
   async fotoHinzufuegen(baustelleKey, foto) {
     if (!baustelleKey || !foto || !foto.fileId) return;
     const S = await sGet(BAUSTELLENFOTOS_KEY, {});
-    const liste = [...(S[baustelleKey] || []), {
-      id: foto.id || ("foto-" + Math.random().toString(36).slice(2, 9)),
+    const alte = S[baustelleKey] || [];
+    // « Le double clic dépose DEUX fois la même photo » (A6, 02.09.2026,
+    // agents). L'id était TIRÉ AU SORT (`Math.random()`), donc deux appels
+    // identiques faisaient deux lignes pour UN seul binaire : le dossier
+    // montrait deux fois « Gleisbereich (vorher) », même auteur, même seconde,
+    // et le §12.2 comptait deux « foto vorhanden » pour une seule photo.
+    // Le binaire porte déjà son identité — `fileId` : l'id en dérive, et le
+    // rejeu retrouve donc LE MÊME exemplaire au lieu d'en forger un jumeau.
+    // R21 A6 : « UN exemplaire ou deux versions NOMMÉES, jamais un écrasement
+    // muet » — le dépôt d'origine garde son heure et son auteur, rien n'est
+    // effacé ; seuls le nom et la note (ce que l'écran vient de saisir) sont
+    // remis à jour.
+    const id = foto.id || ("foto-" + String(foto.fileId));
+    const alt = alte.find((f) => f && (f.id === id || f.fileId === foto.fileId));
+    const eintrag = {
+      id: alt ? alt.id : id,
       fileId: foto.fileId, name: foto.name || "Foto", note: foto.note || "",
-      von: foto.von || "", ts: foto.ts || new Date().toISOString(),
-    }];
+      von: alt ? alt.von : (foto.von || ""),
+      ts: alt ? alt.ts : (foto.ts || new Date().toISOString()),
+    };
+    const liste = alt ? alte.map((f) => (f.id === alt.id ? { ...f, ...eintrag } : f))
+      : [...alte, eintrag];
     const neu = { ...S, [baustelleKey]: liste };
     await sSet(BAUSTELLENFOTOS_KEY, neu);
     invalidateFotos();
     return neu;
   },
 
-  async fotoLoeschen(baustelleKey, fotoId) {
+  /** Retire UNE photo du dossier d'un Kasten. `wer` = qui retire (R21 A13 :
+   *  « qui a déposé, qui a classé, QUI A SUPPRIMÉ »). */
+  async fotoLoeschen(baustelleKey, fotoId, wer = "") {
+    // « Retirer une photo ÉCRIT une clé fantôme dans state:baustellenfotos »
+    // (02.09.2026, agents). Sans Kasten choisi, l'écran appelle
+    // `fotoLoeschen(undefined, id)` (BaustellenPostfach.jsx:584) et le magasin
+    // recevait `{ "undefined": [] }` — un dossier de chantier inexistant, qui
+    // partait ensuite au Backup (lib/backup.js:16). La porte voisine refuse
+    // déjà en silence (`fotoHinzufuegen` l.61, banc n250 ⑥ : « les refus sont
+    // SILENCIEUX et n'écrivent rien ») : les deux portes du magasin disent
+    // maintenant la même chose.
+    if (!baustelleKey || !fotoId) return;
     const S = await sGet(BAUSTELLENFOTOS_KEY, {});
-    const liste = (S[baustelleKey] || []).filter((f) => f.id !== fotoId);
+    const alte = S[baustelleKey] || [];
+    const weg = alte.find((f) => f && f.id === fotoId) || null;
+    // Rien n'a été retiré ⇒ rien n'est écrit : une écriture sans objet créait
+    // un dossier vide pour un Kasten qui n'a jamais eu de photo.
+    if (!weg) return S;
+    const liste = alte.filter((f) => f.id !== fotoId);
     const neu = { ...S, [baustelleKey]: liste };
     await sSet(BAUSTELLENFOTOS_KEY, neu);
     invalidateFotos();
+    // n°158 : une écriture sans témoin est une faute. Le dépôt portait son
+    // auteur (`von`) et son heure (`ts`) ; le RETRAIT ne disait personne —
+    // quand une photo de chantier disparaissait, plus rien dans l'application
+    // ne nommait qui l'avait retirée (R21 A13, Q37 ; Wilfrid : « bug franc,
+    // réparer comme la recommandation de la page des 59 »).
+    await logEreignis({ domaene: "dateien", aktion: "foto_geloescht",
+      akteur: clean(wer) || null, ref: fotoId,
+      vorher: `${weg.name || "Foto"} · ${weg.von || "—"}`, nachher: null,
+      details: { baustelleKey, fileId: weg.fileId || null, name: weg.name || "", ts: weg.ts || null } });
     return neu;
   },
 };

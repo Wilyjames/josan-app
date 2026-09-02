@@ -238,12 +238,39 @@ export default function AuthGate() {
     return () => { cancel = true; };
   }, [session, versuch]);
 
+  // ============================================================
+  //  02.09.2026, agents — « La connexion accuse la personne dès qu'elle
+  //  échoue, quelle qu'en soit la cause », et « le message du serveur sort
+  //  BRUT, en anglais, sur un écran à six langues ».
+  //  L'objet `error` n'était jamais interrogé — ni status, ni name, ni code :
+  //  un câble tombé, un compte invité jamais activé et le rate-limit d'auth
+  //  disaient tous « E-Mail oder Passwort falsch. » Le Teamleiter retapait,
+  //  se croyait fautif, appelait la Disposition qui ne trouvait rien. Même
+  //  famille que les n°57 et n°165, qui ont appris cela à cet écran APRÈS la
+  //  connexion — ici c'est AVANT.
+  //  La phrase du câble est celle que i18n.js porte déjà dans les six langues
+  //  (n°165) ; les deux autres sont en allemand SANS tt(), faute de clef
+  //  existante — le banc interdit d'en créer une, la demande part au module
+  //  i18n.
+  // ============================================================
+  const anmeldeFehlerText = (error) => {
+    const st = Number(error && error.status) || 0;
+    const wortlaut = `${(error && error.name) || ""} ${(error && error.code) || ""} ${(error && error.message) || ""}`;
+    if (st === 0 || /Retryable|Failed to fetch|NetworkError|fetch/i.test(wortlaut))
+      return tt("Dein Konto ist in Ordnung — nur die Verbindung fehlt. Bitte Internet prüfen und erneut versuchen.");
+    if (st === 429 || /rate limit|too many|security purposes/i.test(wortlaut))
+      return "Zu viele Versuche — bitte einen Moment warten und erneut versuchen.";
+    if (/not confirmed|nicht bestätigt/i.test(wortlaut))
+      return "Dieses Konto ist noch nicht aktiviert — bitte den Einladungslink öffnen.";
+    return tt("E-Mail oder Passwort falsch.");
+  };
   const login = async (e) => {
     e.preventDefault();
+    if (busy) return;   // no-reentry : un geste qui vole ne repart pas
     setErr(""); setInfo(""); setBusy(true);
     const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password: pw });
     setBusy(false);
-    if (error) setErr(tt("E-Mail oder Passwort falsch."));
+    if (error) setErr(anmeldeFehlerText({ status: error.status, name: error.name, code: error.code, message: error.message }));
   };
   const signOut = async () => {
     abmeldungGewollt.current = true;   // n°338 — départ VOULU : l'écran n'annonce rien
@@ -260,11 +287,20 @@ export default function AuthGate() {
     await supabase.auth.signOut();
   };
   const forgot = async () => {
+    // 02.09.2026, agents — « "Passwort vergessen?" n'est gardé par rien, et
+    // son échec parle anglais ». Le lien n'avait ni garde ni spinner : deux
+    // clics = deux `resetPasswordForEmail`, le second tombant sur le
+    // rate-limit d'auth, dont le message BRUT (« For security purposes, you
+    // can only request this after 51 seconds. ») s'affichait en anglais sur
+    // un écran doté d'un sélecteur de six langues. Rejeu non idempotent (A6)
+    // + message non traduit (A8). La garde vit ici ET sur le bouton : la
+    // fonction ne peut pas repartir, et le doigt ne peut pas la rappeler.
+    if (busy) return;
     if (!email.trim()) { setErr(tt("Bitte zuerst deine E-Mail eingeben.")); return; }
     setErr(""); setBusy(true);
     const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: window.location.origin });
     setBusy(false);
-    if (error) setErr(error.message);
+    if (error) setErr(anmeldeFehlerText(error));
     else setInfo(tt("Falls ein Konto existiert, wurde eine E-Mail zum Zurücksetzen gesendet."));
   };
   const setNewPassword = async (e) => {
@@ -272,7 +308,7 @@ export default function AuthGate() {
     if (np.length < 6) { setErr(tt("Passwort: mindestens 6 Zeichen.")); return; }
     setErr(""); setBusy(true);
     const { error } = await supabase.auth.updateUser({ password: np });
-    if (error) { setBusy(false); setErr(error.message); return; }
+    if (error) { setBusy(false); setErr(anmeldeFehlerText(error)); return; }
     // Sortie propre de la session "recovery" : on nettoie l'URL, on déconnecte,
     // puis l'utilisateur se reconnecte normalement avec son nouveau mot de passe.
     setRecovery(false); setNp("");
@@ -302,14 +338,14 @@ export default function AuthGate() {
       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(8,16,28,.8) 0%, rgba(8,16,28,.72) 50%, rgba(8,16,28,.9) 100%)" }} />
       <div className="jg-wrap" style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "clamp(20px,4vh,40px) 20px", textAlign: "center" }}>
         <form onSubmit={setNewPassword} className="jg-in3" style={formStyle}>
-          <div style={{ color: "#fff", fontWeight: 900, fontSize: "var(--fs-2xl)", marginBottom: 10 }}>Neues Passwort</div>
+          <div style={{ color: "#fff", fontWeight: 900, fontSize: "var(--fs-2xl)", marginBottom: 10 }}>{tt("Neues Passwort")}</div>
           <div style={{ position: "relative" }}>
-            <input className="jg-inp" type={showPw ? "text" : "password"} placeholder="Neues Passwort" value={np} onChange={(e) => setNp(e.target.value)} required autoComplete="new-password" style={{ ...inp, paddingRight: 46 }} />
+            <input className="jg-inp" type={showPw ? "text" : "password"} placeholder={tt("Neues Passwort")} value={np} onChange={(e) => setNp(e.target.value)} required autoComplete="new-password" style={{ ...inp, paddingRight: 46 }} />
             <button type="button" onClick={() => setShowPw((s) => !s)} title={showPw ? tt("Passwort verbergen") : tt("Passwort anzeigen")} style={eyeBtn}>{showPw ? "🙈" : "👁"}</button>
           </div>
           {err && <div style={errStyle}>{err}</div>}
-          <button className="jg-btn" type="submit" disabled={busy} style={btnStyle(busy)}>{busy ? "…" : "Speichern"}</button>
-          <button type="button" className="jg-link" onClick={signOut}>Abbrechen</button>
+          <button className="jg-btn" type="submit" disabled={busy} style={btnStyle(busy)}>{busy ? "…" : tt("Speichern")}</button>
+          <button type="button" className="jg-link" onClick={signOut}>{tt("Abbrechen")}</button>
         </form>
       </div>
     </div>
@@ -401,7 +437,7 @@ export default function AuthGate() {
           <button className="jg-btn" type="submit" disabled={busy} style={btnStyle(busy)}>
             {busy ? "…" : tt("Anmelden")}
           </button>
-          <button type="button" className="jg-link" onClick={forgot}>{tt("Passwort vergessen?")}</button>
+          <button type="button" className="jg-link" disabled={busy} onClick={forgot}>{tt("Passwort vergessen?")}</button>
           <div style={{ color: "#7E8B9C", fontSize: "var(--fs-sm)", marginTop: 12, lineHeight: 1.5 }}>
             {tt("Anmeldung mit E-Mail und Passwort.")}
           </div>

@@ -25,18 +25,47 @@ import { queryClient } from "../../data/queryClient.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { isoDay } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
-import { logEreignis } from "../../lib/verlauf.js";
+import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
 
 /** Trace best-effort (Bloc 2, mission 48) — jamais bloquante. */
 async function spure(e) {
   try { await logEreignis({ domaene: "verwaltung", ...e }); }
   catch (err) { console.warn("[verwaltung] Verlauf", err); }
 }
+
+/** Les Nachweise (« Dokumente & Scheine ») que ZertPflege et le Mitarbeiter
+ *  lui-même écrivent. Ils vivent hors de state:verwaltung, mais ils portent un
+ *  `maId` : le retrait d'un homme doit les atteindre (décision du 02.09, voir
+ *  `mitarbeiterEntfernt`). */
+export const QUALIS_KEY = "state:qualis";
+
+/** Archive les Nachweise d'un Mitarbeiter retiré : `deletedAt` + `archiviertGrund`,
+ *  exactement comme le n°430 le fait des maDokumente, et une ligne au Verlauf par
+ *  pièce (n°158 : pas d'écriture muette). Rend le nombre de pièces archivées.
+ *  Best-effort : `state:qualis` n'appartient pas à ce module — s'il est hors de
+ *  portée, le retrait des Dokumente ne doit pas échouer pour autant. */
+async function nachweiseArchivieren(mitarbeiterId, akteur, jetzt) {
+  let alle;
+  try { alle = await sGet(QUALIS_KEY, []); }
+  catch (err) { console.warn("[verwaltung] Nachweise des entfernten Mitarbeiters", err); return 0; }
+  if (!Array.isArray(alle)) return 0;
+  const betroffen = alle.filter((q) => q && q.maId === mitarbeiterId && !q.deletedAt);
+  if (!betroffen.length) return 0;
+  const ids = new Set(betroffen.map((q) => q.id));
+  await sSet(QUALIS_KEY, alle.map((q) => (q && ids.has(q.id)
+    ? { ...q, deletedAt: jetzt, archiviertGrund: "mitarbeiter_entfernt" } : q)));
+  for (const q of betroffen) {
+    await spure({ aktion: "nachweis_archiviert", akteur: akteur || null, ref: q.id,
+      vorher: q.ablauf || "—", nachher: null, grund: "Mitarbeiter entfernt",
+      details: { mitarbeiterId, bezeichnung: q.name || "", fname: q.fname || "" } });
+  }
+  return betroffen.length;
+}
 import {
   DOKUMENT_KATEGORIEN,
   dokumentFehler, dokumentTypFehler, schulungFehler, urlaubFehler, kostenFehler,
   psaArtikelFehler, psaBestellungFehler, urlaubstage,
-  neueUrlaubstage, wirksameUrlaubstage, urlaubStornoPlan } from "./logic.js";
+  neueUrlaubstage, wirksameUrlaubstage, urlaubStornoPlan, jahreVonTagen } from "./logic.js";
 
 /** Une catégorie que le catalogue ne connaît pas ne condamne pas sa fiche :
  *  elle vaut « sonstiges ». Le catalogue est le miroir exact de l'enum
@@ -319,22 +348,38 @@ const kv = {
    *  Verlauf par document ; rien n'est détruit, tout se relit. Même famille
    *  que n°168 (le taux horaire part avec lui), sur l'autre magasin. */
   async mitarbeiterEntfernt(mitarbeiterId, akteur) {
-    if (!mitarbeiterId) return { archiviert: 0 };
+    if (!mitarbeiterId) return { archiviert: 0, nachweise: 0 };
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const jetzt = new Date().toISOString();
     const betroffen = (S.maDokumente || []).filter((d) => d.mitarbeiterId === mitarbeiterId && !d.deletedAt);
-    if (!betroffen.length) return { archiviert: 0 };
-    const ids = new Set(betroffen.map((d) => d.id));
-    await sSet(VERWALTUNG_KEY, {
-      ...S,
-      maDokumente: S.maDokumente.map((d) => (ids.has(d.id) ? { ...d, deletedAt: jetzt, archiviertGrund: "mitarbeiter_entfernt" } : d)),
-    });
-    for (const d of betroffen) {
-      await spure({ aktion: "dokument_archiviert", akteur: akteur || null, ref: d.id,
-        vorher: d.ablaufAm || "—", nachher: null, grund: "Mitarbeiter entfernt",
-        details: { mitarbeiterId, typId: d.typId } });
+    if (betroffen.length) {
+      const ids = new Set(betroffen.map((d) => d.id));
+      await sSet(VERWALTUNG_KEY, {
+        ...S,
+        maDokumente: S.maDokumente.map((d) => (ids.has(d.id) ? { ...d, deletedAt: jetzt, archiviertGrund: "mitarbeiter_entfernt" } : d)),
+      });
+      for (const d of betroffen) {
+        await spure({ aktion: "dokument_archiviert", akteur: akteur || null, ref: d.id,
+          vorher: d.ablaufAm || "—", nachher: null, grund: "Mitarbeiter entfernt",
+          details: { mitarbeiterId, typId: d.typId } });
+      }
     }
-    return { archiviert: betroffen.length };
+    // 02.09.2026 — décision de Wilfrid, les 245 : LA CASCADE DU RETRAIT VA
+    // AUSSI JUSQU'AUX NACHWEISE (`state:qualis`), archivés comme les
+    // Dokumente et tracés de la même façon.
+    // CE QUE CELA REMPLACE : la doctrine du n°168 telle qu'elle est écrite au
+    // point d'appel (App.jsx, au-dessus du `del` des Stammdaten) — « le
+    // retrait EMPORTE les réglages propres à la personne et LAISSE les faits
+    // — plan, Verlauf, NACHWEISE, paie déjà produite ». Les Nachweise y
+    // étaient nommément du côté de ce qui reste. Mesuré (R22) : ils restaient
+    // dans « Mitarbeiter-Dokumente » du Datencenter avec un `maId` qui ne
+    // désigne plus personne, pendant que le seul écran capable de les effacer
+    // (ZertPflege) ne montre plus jamais un homme retiré — l'angle mort que
+    // le n°168 dénonce lui-même : invisible là où on l'effacerait, visible là
+    // où on ne peut rien en faire. Archiver, comme au n°430 : rien n'est
+    // détruit, tout se relit au Verlauf.
+    const nachweise = await nachweiseArchivieren(mitarbeiterId, akteur, jetzt);
+    return { archiviert: betroffen.length, nachweise };
   },
 
   /** Bloc 9 (mission 48) : le CONTRÔLE d'un document — « personne ayant
@@ -433,7 +478,14 @@ const kv = {
       // à Ablaufdatum). `datum` reste aligné sur `von` — la statistique et
       // les anciens lecteurs continuent de lire sans changement.
       von: s.von || s.datum || null,
-      bis: s.bis || s.von || s.datum || null,
+      // 02.09.2026, agents (R07) — « la Schulung a deux fins : l'écran en
+      // montre une, le verrou du planning obéit à l'autre ». `bis` ne lisait
+      // JAMAIS `bisDatum` : toute Schulung de l'ancienne graphie (datum +
+      // bisDatum) ressortait avec deux fins différentes — l'écran annonçait
+      // « vorbei » pendant que `schulungsSperren` refusait encore l'homme
+      // deux jours de plus, sans motif lisible. Une seule vérité, comme le
+      // promet la ligne d'à côté.
+      bis: s.bis || s.bisDatum || s.von || s.datum || null,
       datum: s.von || s.datum || null,
       // le lecteur historique (schulungsSperren/inSchulung, assistant) lit
       // `bisDatum` — même période, deux graphies, une seule vérité.
@@ -473,7 +525,7 @@ const kv = {
   },
 
   // ---------- Urlaub-Verwaltung (par MA) ----------
-  async urlaubSpeichern(maId, konto) {
+  async urlaubSpeichern(maId, konto, akteur) {
     if (!maId) throw new Error("Mitarbeiter wählen");
     const fehler = urlaubFehler(konto);
     if (fehler) throw new Error(fehler);
@@ -489,14 +541,29 @@ const kv = {
     // On PART donc de l'existant : la saisie corrige les chiffres, elle
     // n'efface pas l'histoire.
     const bisher = (S.urlaubKonto || {})[maId] || {};
+    // 02.09.2026, agents (R04) — « la correction MANUELLE d'un compteur
+    // d'Urlaub n'a ni humain ni trace ». n°227 : le compte ne bouge JAMAIS
+    // sans un humain — `urlaubVerbuchen` et `urlaubStornieren` posaient déjà
+    // `herkunftFelder(akteur)`, la seule porte VRAIMENT manuelle n'en posait
+    // aucun. n°228 : toute correction a son chemin de retour — trois jours de
+    // congé rendus à la main sont de l'argent, et le Verlauf n'en savait rien
+    // alors que le téléversement d'un modèle, six lignes plus bas, s'y écrit.
+    const wer = clean(akteur) || (verlaufAkteur() && verlaufAkteur().name) || "Verwaltung";
     const k = {
       ...bisher,
       anspruch: konto.anspruch == null || konto.anspruch === "" ? 0 : +konto.anspruch,
       genommen: konto.genommen == null || konto.genommen === "" ? 0 : +konto.genommen,
       uebertrag: konto.uebertrag == null || konto.uebertrag === "" ? 0 : +konto.uebertrag,
       jahr: konto.jahr || new Date().getFullYear(),
+      ...herkunftFelder(wer),
     };
     await sSet(VERWALTUNG_KEY, { ...S, urlaubKonto: { ...S.urlaubKonto, [maId]: k } });
+    await spure({ aktion: "urlaubkonto_korrigiert", akteur: wer,
+      ref: { mitarbeiterId: maId, jahr: k.jahr },
+      vorher: `${+bisher.anspruch || 0}/${+bisher.genommen || 0}/${+bisher.uebertrag || 0}`,
+      nachher: `${k.anspruch}/${k.genommen}/${k.uebertrag}`,
+      details: { mitarbeiterId: maId, jahr: k.jahr,
+        anspruch: k.anspruch, genommen: k.genommen, uebertrag: k.uebertrag } });
     return k;
   },
 
@@ -519,13 +586,36 @@ const kv = {
     const tageListe = neueUrlaubstage(gebucht, von, bis);
     const tage = tageListe.length;
     if (antragId) gebucht[antragId] = { tage, tageListe, am: new Date().toISOString(), von, bis };
+    // Q13, 02.09.2026, agents (R04) — « un congé à cheval sur le 31.12 se
+    // décompte entièrement sur l'année en cours ». RÈGLE TRANCHÉE PAR
+    // WILFRID : on COUPE AU 31.12 — les jours de janvier vont sur le droit de
+    // l'année suivante. Le droit de l'année du compte ne porte donc plus que
+    // SES jours ; les autres attendent dans `genommenJahre`, prêts à être
+    // repris quand le compte passera à cette année-là (le report du 30.03 part
+    // sinon d'un solde faux).
+    const jahrKonto = +konto.jahr || +String(von).slice(0, 4) || new Date().getFullYear();
+    const jeJahr = jahreVonTagen(tageListe);
+    const eigene = jeJahr[String(jahrKonto)] || 0;
+    const fremdeJahre = { ...(konto.genommenJahre || {}) };
+    for (const [j, n] of Object.entries(jeJahr))
+      if (+j !== jahrKonto) fremdeJahre[j] = (+fremdeJahre[j] || 0) + n;
     const neu = {
       ...konto,
-      genommen: (+konto.genommen || 0) + tage,
+      jahr: jahrKonto,
+      genommen: (+konto.genommen || 0) + eigene,
+      ...(Object.keys(fremdeJahre).length ? { genommenJahre: fremdeJahre } : {}),
       gebuchteAntraege: gebucht,
       ...herkunftFelder(akteur),
     };
     await sSet(VERWALTUNG_KEY, { ...S, urlaubKonto: { ...(S.urlaubKonto || {}), [maId]: neu } });
+    // 02.09.2026, agents (R04) — « le décompte et le storno déplacent
+    // `genommen` sans une ligne au Verlauf » : n°210 demande la trace VISIBLE,
+    // pas seulement un champ `zugeordnetVon` dans un objet KV.
+    await spure({ aktion: "urlaub_verbucht", akteur: akteur || null,
+      ref: { mitarbeiterId: maId, antragId: antragId || null, von, bis },
+      vorher: String(+konto.genommen || 0), nachher: String(neu.genommen),
+      details: { mitarbeiterId: maId, antragId: antragId || null, von, bis,
+        tage, jahr: jahrKonto, jeJahr } });
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
     return { tage, konto: neu, schonGedeckt: tage === 0 };
   },
@@ -633,13 +723,55 @@ const kv = {
       const liste = [...wirksameUrlaubstage(e), ...tage].sort();
       gebucht[zuId] = { ...e, tage: liste.length, tageListe: liste };
     }
+    // Q13, 02.09.2026, agents (R04) — le compte coupe au 31.12 (règle de
+    // Wilfrid) : ce qui revient revient à l'ANNÉE d'où c'était parti. Les
+    // jours d'une autre année rentrent dans leur propre poche, pas dans le
+    // droit du compte.
+    const jahrKonto = +konto.jahr || +String(eintrag.von || "").slice(0, 4) || new Date().getFullYear();
+    // les jours qui reviennent VRAIMENT au compte : ceux de l'entrée annulée
+    // qu'aucun Antrag restant n'a hérités (`plan.umbuchung`).
+    const umgebucht = new Set(Object.values(plan.umbuchung).flat());
+    const jeJahrZurueck = jahreVonTagen(wirksameUrlaubstage(eintrag).filter((t) => !umgebucht.has(t)));
+    const fremdeJahre = { ...(konto.genommenJahre || {}) };
+    let fremdZurueck = 0;
+    for (const [j, n] of Object.entries(jeJahrZurueck)) {
+      if (+j === jahrKonto) continue;
+      fremdZurueck += n;
+      fremdeJahre[j] = Math.max(0, (+fremdeJahre[j] || 0) - n);
+    }
     const neu = {
       ...konto,
-      genommen: Math.max(0, (+konto.genommen || 0) - plan.zurueck),
+      genommen: Math.max(0, (+konto.genommen || 0) - Math.max(0, plan.zurueck - fremdZurueck)),
+      ...(Object.keys(fremdeJahre).length ? { genommenJahre: fremdeJahre } : {}),
       gebuchteAntraege: gebucht,
       ...herkunftFelder(akteur),
     };
-    await sSet(VERWALTUNG_KEY, { ...S, urlaubKonto: { ...(S.urlaubKonto || {}), [maId]: neu } });
+    // 02.09.2026, agents (R04) — « orphelin : la demande de libération à
+    // l'Einsatzleitung survit au storno de son conge ». Aucune ligne du dépôt
+    // n'effaçait jamais une entrée de `urlaubFreigaben` : on réclamait une
+    // décision sur un congé qui n'existe plus, et la file ne pouvait que
+    // grandir. On ne l'efface pas non plus ici — n°158, rien ne disparaît en
+    // silence : elle passe à « hinfällig », elle sort de la file des « offen »,
+    // et le Verlauf dit pourquoi.
+    const freigaben = { ...(S.urlaubFreigaben || {}) };
+    const f = antragId && freigaben[antragId];
+    if (f && f.status === "offen") {
+      freigaben[antragId] = { ...f, status: "hinfaellig",
+        grund: "Urlaub storniert — keine Freigabe mehr nötig",
+        entschiedenVon: akteur || null, entschiedenAm: new Date().toISOString() };
+    }
+    await sSet(VERWALTUNG_KEY, {
+      ...S,
+      urlaubKonto: { ...(S.urlaubKonto || {}), [maId]: neu },
+      urlaubFreigaben: freigaben,
+    });
+    // n°210 : le compteur bouge — le Verlauf le dit, comme pour la Vorlage.
+    await spure({ aktion: "urlaub_storniert", akteur: akteur || null,
+      ref: { mitarbeiterId: maId, antragId: antragId || null, von: eintrag.von, bis: eintrag.bis },
+      vorher: String(+konto.genommen || 0), nachher: String(neu.genommen),
+      details: { mitarbeiterId: maId, antragId: antragId || null, tage: plan.zurueck,
+        jahr: jahrKonto, jeJahr: jeJahrZurueck,
+        freigabe: f && f.status === "offen" ? "hinfaellig" : null } });
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
     return { tage: plan.zurueck, konto: neu };
   },
@@ -811,12 +943,25 @@ const kv = {
     const kostenPositionen = b && b.kostenId
       ? S.kostenPositionen.filter((k) => k.id !== b.kostenId)
       : S.kostenPositionen;
+    // Q52, 02.09.2026, agents (R07) — « la livraison PSA se défait à moitié :
+    // l'argent s'en va, la marchandise reste ». `psaBestellungLiefern` fait
+    // DEUX gestes (stock + Kostenposition) ; la suppression n'en défaisait
+    // qu'un : dix paires restaient au Bestand sans plus aucune ligne pour les
+    // payer, et `psaUnterMindest` croyait le minimum couvert par une
+    // marchandise fantôme. Décision de Wilfrid : bug franc — la suppression
+    // défait AUSSI le stock, exactement les deux gestes de la livraison.
+    const geliefert = b && b.status === "geliefert" && b.artikelId;
+    const psaArtikel = geliefert
+      ? S.psaArtikel.map((a) => (a.id === b.artikelId
+        ? { ...a, bestand: Math.max(0, (+a.bestand || 0) - (+b.menge || 0)) } : a))
+      : S.psaArtikel;
     await sSet(VERWALTUNG_KEY, {
-      ...S, kostenPositionen,
+      ...S, kostenPositionen, psaArtikel,
       psaBestellungen: S.psaBestellungen.filter((x) => x.id !== id),
     });
     await spure({ aktion: "psa_bestellung_geloescht", ref: id, vorher: b ? b.artikelName : null, nachher: null,
-      details: b ? { artikelName: b.artikelName, menge: b.menge, betrag: b.betrag, status: b.status, kostenId: b.kostenId || null } : null });
+      details: b ? { artikelName: b.artikelName, menge: b.menge, betrag: b.betrag, status: b.status,
+        kostenId: b.kostenId || null, bestandZurueck: geliefert ? (+b.menge || 0) : 0 } : null });
     return { id };
   },
 };
@@ -891,7 +1036,7 @@ const _verwaltungRepositoryRoh = {
   },
   async schulungLoeschen(id) { return kv.schulungLoeschen(id); },
 
-  async urlaubSpeichern(maId, konto) { return kv.urlaubSpeichern(maId, konto); },
+  async urlaubSpeichern(maId, konto, akteur) { return kv.urlaubSpeichern(maId, konto, akteur); },
   // Décompte automatique d'un congé approuvé (correction 25.07).
   async urlaubVerbuchen(args) { return kv.urlaubVerbuchen(args); },
   async urlaubStornieren(args) { return kv.urlaubStornieren(args); },

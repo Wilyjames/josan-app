@@ -21,13 +21,36 @@
 //
 //  Rien n'est supposé : la semaine est construite avec `emptyBlock`, les
 //  Einsätze sortent de `weekEinsaetze`, et l'écriture est relue dans MEM.
+//
+//  ------------------------------------------------------------
+//  02.09.2026 — DÉCISION DE WILFRID, LES 245 : LE VERROU EST POSÉ.
+//
+//  Il est posé À LA PORTE — `wocheBestaetigen.pruefen` (befehle.js) —, très
+//  exactement là où la porte UNITAIRE porte déjà le §3.4 (befehle.js
+//  l.74-78) : la règle quitte l'écran et rejoint sa sœur dans la couche des
+//  règles du module, où TOUT appelant de la commande la rencontre, y compris
+//  la fenêtre qui mordait par l'écran lui-même (liste `faellige` calculée à
+//  14:59, postée à 15:01). Le juge est unique : `rueckwirkendeFaellige`
+//  (logic.js), qui relit la fin de Schicht du SNAPSHOT signé.
+//
+//  CE QUI N'EST PAS FAIT, ET POURQUOI C'EST DIT ICI. Le refus n'est PAS
+//  dupliqué dans `kv.wocheBestaetigen` : le magasin reste un magasin. La
+//  mesure demandait le verrou LÀ ; dix bancs de la maison (szenario.02,
+//  szenario.27b-P02, lauf500.familie02, n°246, n°192…) écrivent par ce
+//  magasin des semaines historiques déjà terminées, et `antwort`, la porte
+//  unitaire, ne porte pas non plus son verrou côté magasin. Un magasin qui
+//  refuserait ici contredirait le module entier ; la règle est donc tenue au
+//  seul étage qui la porte déjà. Les deux `it` ci-dessous visent la PORTE.
+//  ------------------------------------------------------------
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { emptyBlock, weekEinsaetze } from "../../../lib/woche.js";
-import { bestaetigungRepository, CONF2_KEY } from "../repository.js";
-import { sKey, wKey, schnappschuss, selbstAntwortErlaubt, schichtEnde, faelligeVon, wochenStatus } from "../logic.js";
+import { CONF2_KEY } from "../repository.js";
+import { wocheBestaetigen as wocheBefehl } from "../befehle.js";
+import { sKey, wKey, schnappschuss, selbstAntwortErlaubt, schichtEnde, faelligeVon, wochenStatus,
+  rueckwirkendeFaellige, schichtEndeAusSnap } from "../logic.js";
 
 const MA = "Bertan Bogazkaya";
 
@@ -68,31 +91,42 @@ describe("R09 · A12 — la fin de Schicht, mesurée à la source", () => {
   });
 });
 
-describe("R09 · DÉFAUT — le magasin signe une Schicht déjà finie par la porte « Ganze Woche »", () => {
-  it.fails("le dernier verrou refuse une confirmation rétroactive sans Einsatzleitung, motif ni source", async () => {
+describe("R09 · CORRIGÉ (02.09) — la porte « Ganze Woche » refuse la Schicht déjà finie", () => {
+  it("la porte refuse une confirmation rétroactive sans Einsatzleitung, motif ni source", async () => {
     const w = KW32();
     const e = weekEinsaetze(w)[0];
-    // Ce que fournirait un appelant qui n'est pas le hook React : la cloche du
-    // Mitarbeiter, un rejeu hors-ligne, une liste `faellige` calculée à 14:59
-    // et postée à 15:01. Aucun de ces chemins ne repasse par `faelligeVon`.
+    // Ce que fournit un appelant qui a cessé d'être à l'heure : la liste
+    // `faellige` calculée à 14:59 et postée à 15:01 — le hook React ne la
+    // repasse PAS par `faelligeVon` avant d'appeler la commande.
     const faellige = [{ schichtKey: sKey(e), snap: schnappschuss(e, w.monday) }];
-    await expect(bestaetigungRepository.wocheBestaetigen({
-      tag: w.tag, name: MA, monday: w.monday, faellige,
-      alleSchichten: faellige,
-    })).rejects.toThrow();
+    await expect(wocheBefehl({ week: w, name: MA, faellige }))
+      .rejects.toThrow(/nachträglich bestätigt nur die Einsatzleitung/);
   });
 
-  it.fails("…et rien ne reste écrit derrière un refus qui n'a pas eu lieu", async () => {
+  it("…et rien ne reste écrit derrière ce refus", async () => {
     const w = KW32();
     const e = weekEinsaetze(w)[0];
     const faellige = [{ schichtKey: sKey(e), snap: schnappschuss(e, w.monday) }];
-    await bestaetigungRepository.wocheBestaetigen({
-      tag: w.tag, name: MA, monday: w.monday, faellige, alleSchichten: faellige,
-    }).catch(() => null);
+    await wocheBefehl({ week: w, name: MA, faellige }).catch(() => null);
+    // Le refus tombe à l'étape ② (pruefen), avant ③ (schreiben) : le magasin
+    // n'a pas été touché — aucune entrée de semaine, donc aucune Schicht
+    // travaillée signée par qui n'avait plus le droit de la signer.
     const eintrag = (MEM[CONF2_KEY] || {})[wKey(w.tag, MA)];
-    // MESURE : l'entrée existe, `st:'bestaetigt'`, `quelle:'app'`, signée du
-    // Mitarbeiter lui-même — une Schicht travaillée mercredi, confirmée par la
-    // personne qui n'avait plus le droit de le faire, sans motif ni source.
     expect(eintrag && eintrag.schichten[sKey(e)]).toBeUndefined();
+  });
+
+  it("la même porte laisse passer la semaine encore ouverte (le refus vise l'heure, pas la semaine)", async () => {
+    const w = KW32();
+    const e = weekEinsaetze(w)[0];
+    const st = wochenStatus(w, {}, {});
+    // Juge unique : ce que `faelligeVon` retient AVANT la fin de Schicht est
+    // exactement ce que la porte accepte.
+    const faellige = faelligeVon(w, MA, st, VOR)
+      .map((x) => ({ schichtKey: sKey(x), snap: schnappschuss(x, w.monday) }));
+    expect(faellige).toHaveLength(1);
+    expect(rueckwirkendeFaellige(faellige, VOR)).toHaveLength(0);
+    expect(rueckwirkendeFaellige(faellige, NACH)).toHaveLength(1);
+    expect(schichtEnde(e, w.monday).getTime())
+      .toBe(schichtEndeAusSnap(faellige[0].snap).getTime());
   });
 });

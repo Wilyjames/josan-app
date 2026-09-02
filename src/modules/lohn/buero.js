@@ -18,6 +18,12 @@ import { isoDay } from "../../lib/dates.js";
 // n°238 : la porte du Büro écrit le vermerk de l'AUTORITÉ, elle n'en fabrique
 // aucun — mêmes colonnes, même source que les quatre portes du n°231.
 import { VERMERK_SPALTEN, vermerkFelder } from "../abschluss/logic.js";
+// Q14 — « Le verrou du Büro se pose sans aucun contrôle de droit »
+// (02.09.2026, agents). Le verrou du Büro fige la MÊME matière que le verrou
+// du mois : la paie d'un mois. Wilfrid a tranché — mêmes droits que la
+// fermeture du mois de paie : Geschäftsführung, Lohnbuchhaltung, Administrator.
+// C'est exactement le domaine « abschluss » de lib/roles.js.
+import { darfSchreiben } from "../../lib/roles.js";
 
 export const BUERO_KEY = "state:buero"; // [{id, maId, datum, von, bis, stunden, notiz, akteur, ts, geprueft?}]
 export const BUERO_QK = ["lohn", "buero"];
@@ -33,10 +39,31 @@ const rid = () =>
     ? crypto.randomUUID()
     : "rid-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
 
+// « Le mois du verrou Büro n'est pas vérifié : un verrou décoratif »
+// (02.09.2026, agents). `monatSchliessen("august")` posait la clé « august » :
+// elle s'affichait comme un mois clos et ne protégeait aucun mois, puisque
+// wennOffen compare à String(datum).slice(0,7). Un verrou se pose sur un mois
+// qui existe — forme JJJJ-MM ET mois 01..12, comme abschlussFehler + calendrier.
+const monatFehler = (monat) => {
+  const m = String(monat || "").trim();
+  if (!m) return "Monat ist Pflicht";
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(m)) return "Monat fehlt (JJJJ-MM)";
+  return null;
+};
+
+// Q14 (02.09.2026, agents) : règle retenue par Wilfrid — mêmes droits que la
+// clôture du mois de paie. La rolle reste FACULTATIVE (comme au verrou du
+// mois, audit G17) : seul un appelant qui la fournit se fait juger.
+const rolleFehler = (rolle) => (rolle && !darfSchreiben("abschluss", rolle)
+  ? "Nur Geschaeftsfuehrung, Lohnbuchhaltung und Administrator schliessen einen Monat" : null);
+
 // Bloc 15 : un mois clôturé n'accepte plus AUCUNE écriture Büro.
+// Depuis la réouverture (A3), la clé SURVIT à la levée du verrou — elle porte
+// l'histoire des poses et des levées ; seul `status: "geschlossen"` ferme.
 const wennOffen = async (monat) => {
   const ab = await sGet(BUERO_ABSCHLUSS_KEY, {});
-  if (ab && ab[monat]) throw new Error(`Büro-Monat ${monat} ist geschlossen.`);
+  const rec = ab && ab[monat];
+  if (rec && rec.status !== "offen") throw new Error(`Büro-Monat ${monat} ist geschlossen.`);
 };
 
 const _roh = {
@@ -138,13 +165,57 @@ const _roh = {
     return a && typeof a === "object" ? a : {};
   },
 
-  async monatSchliessen(monat, akteur) {
-    if (!monat) throw new Error("Monat ist Pflicht");
+  async monatSchliessen(monat, akteur, rolle = null) {
+    const rf = rolleFehler(rolle);
+    if (rf) throw new Error(rf);
+    const mf = monatFehler(monat);
+    if (mf) throw new Error(mf);
     const alt = await _roh.abschluesse();
-    if (alt[monat]) throw new Error(`Büro-Monat ${monat} ist bereits geschlossen.`);
-    const rec = { von: akteur || "Lohnbüro", ts: new Date().toISOString() };
+    const vorher = alt[monat];
+    if (vorher && vorher.status !== "offen") throw new Error(`Büro-Monat ${monat} ist bereits geschlossen.`);
+    const jetzt = new Date().toISOString();
+    const rec = {
+      // La clé garde son histoire d'une pose à l'autre : rouvrir n'efface pas
+      // ce qui a eu lieu (même doctrine qu'abschluss/repository.js).
+      ...(vorher || {}),
+      monat, status: "geschlossen",
+      von: akteur || "Lohnbüro", ts: jetzt,
+      verlauf: [...((vorher && vorher.verlauf) || []),
+        { aktion: "geschlossen", akteur: akteur || "Lohnbüro", ts: jetzt }],
+    };
     await sSet(BUERO_ABSCHLUSS_KEY, { ...alt, [monat]: rec });
     await logEreignis({ domaene: "lohn", aktion: "buero_monat_geschlossen", akteur: rec.von, ref: monat });
+    try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
+    return rec;
+  },
+
+  // « Le verrou du Büro (state:bueroabschluss) ne se lève jamais »
+  // (02.09.2026, agents). R05/A3 exige de chaque verrou : pose, teste,
+  // ROUVERT, repose. On visait juillet, on a frappé le mois courant — et
+  // aucune fonction du produit ne pouvait défaire la pose : les heures de
+  // bureau du mois étaient perdues pour la paie. Comme au verrou du mois
+  // (abschluss/repository.js#oeffnen), rouvrir n'est JAMAIS silencieux : un
+  // motif est exigé, et la ligne part au Verlauf (doctrine n°158).
+  async monatOeffnen(monat, grund, akteur, rolle = null) {
+    const rf = rolleFehler(rolle);
+    if (rf) throw new Error(rf);
+    const mf = monatFehler(monat);
+    if (mf) throw new Error(mf);
+    const alt = await _roh.abschluesse();
+    const vorher = alt[monat];
+    if (!vorher || vorher.status === "offen") throw new Error(`Büro-Monat ${monat} ist nicht geschlossen.`);
+    if (!grund || !String(grund).trim()) throw new Error("Grund ist Pflicht");
+    const jetzt = new Date().toISOString();
+    const rec = {
+      ...vorher, monat, status: "offen",
+      wiedergeoeffnetVon: akteur || "Lohnbüro", wiedergeoeffnetAm: jetzt,
+      wiedergeoeffnetGrund: String(grund).trim(),
+      verlauf: [...(vorher.verlauf || []),
+        { aktion: "geoeffnet", akteur: akteur || "Lohnbüro", ts: jetzt, grund: String(grund).trim() }],
+    };
+    await sSet(BUERO_ABSCHLUSS_KEY, { ...alt, [monat]: rec });
+    await logEreignis({ domaene: "lohn", aktion: "buero_monat_geoeffnet",
+      akteur: rec.wiedergeoeffnetVon, ref: monat, details: { grund: rec.wiedergeoeffnetGrund } });
     try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
     return rec;
   },

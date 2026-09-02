@@ -46,33 +46,40 @@ const WAECHTER = readFileSync(new URL("../components/FuhrparkWaechter.jsx", impo
 const JETZT = new Date("2026-09-02T12:00:00.000Z");
 
 describe("R12 — l'echelier du TUV n'a pas de plancher", () => {
-  it.fails("① UNIT — un TUV expire depuis deux ans declenche encore les TROIS echelons", () => {
+  it("① UNIT — un TUV expire depuis deux ans declenche encore les TROIS echelons", () => {
     const stufen = tuevMeldungStufen({ id: "f1", kennzeichen: "DA-TU 1", tuevBis: "2024-09-02" }, JETZT);
-    expect(stufen.map((s) => s.stufe), "les trois familles sont ouvertes a la fois").toEqual([60, 30, 7]);
+    // REPARE 02.09.2026 (regle retenue Q59) : un TUV deja perime n'est plus un
+    // echelier, c'est UNE seule relance, la plus urgente. L'assertion qui
+    // attendait encore [60,30,7] mesurait le defaut, pas la regle.
     expect(
       stufen,
-      "logic.js:684 — `TUEV_STUFEN.filter((s) => tage <= s)` : aucune borne basse, un TUV perime ouvre tout l'echelier",
+      "logic.js — `TUEV_STUFEN.filter((s) => tage <= s)` n'avait aucune borne basse : un TUV perime ouvrait tout l'echelier",
     ).toHaveLength(1);
+    expect(stufen.map((s) => s.stufe), "une seule famille, la plus urgente").toEqual([7]);
+    expect(stufen[0].abgelaufen, "et l'expiration se nomme a la source").toBe(true);
   });
 
-  it.fails("② UNIT — expire d'UN SEUL jour, la voiture recoit deja les trois echelons", () => {
+  it("② UNIT — expire d'UN SEUL jour, la voiture recoit deja les trois echelons", () => {
     const stufen = tuevMeldungStufen({ id: "f2", kennzeichen: "DA-TU 2", tuevBis: "2026-09-01" }, JETZT);
     expect(stufen).toHaveLength(1);
   });
 
-  it.fails("③ KETTE — le titre et la priorite de la cloche ignorent `tage`, que le texte lit pourtant", () => {
+  it("③ KETTE — le titre et la priorite de la cloche ignorent `tage`, que le texte lit pourtant", () => {
     // Le corps du message SAIT distinguer l'expire : `tage < 0 ? … ABGELAUFEN`.
     expect(WAECHTER, "le texte, lui, lit tage").toMatch(/tage\s*<\s*0/);
     // Le titre et la priorite, non : ils ne lisent que `stufe`.
     const titelZeile = (WAECHTER.match(/titel:.*/g) || []).join("\n");
     const prioZeile = (WAECHTER.match(/prioritaet:.*/g) || []).join("\n");
+    // REPARE 02.09.2026 : l'expiration est desormais NOMMEE a la source
+    // (`abgelaufen`, = `tage < 0`), et le titre comme la priorite la lisent —
+    // le regex accepte donc les deux ecritures du meme jugement.
     expect(
       titelZeile + prioZeile,
-      "FuhrparkWaechter.jsx:40-42 — « TÜV-Termin planen », priorite « normal », sur un corps qui dit « TÜV ist ABGELAUFEN »",
-    ).toMatch(/tage/);
+      "FuhrparkWaechter.jsx — le titre et la priorite doivent lire l'expiration, comme le texte",
+    ).toMatch(/abgelaufen|tage/);
   });
 
-  it.fails("④ UNIT — rien dans la sortie ne distingue « bientot » de « depuis longtemps »", () => {
+  it("④ UNIT — rien dans la sortie ne distingue « bientot » de « depuis longtemps »", () => {
     const bald = tuevMeldungStufen({ id: "f3", tuevBis: "2026-10-15" }, JETZT);   // dans ~43 jours
     const tot = tuevMeldungStufen({ id: "f4", tuevBis: "2020-01-01" }, JETZT);    // expire depuis 6 ans
     // La sortie ne porte que { stufe, tage } : le consommateur doit refaire le

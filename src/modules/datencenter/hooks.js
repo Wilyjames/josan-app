@@ -16,7 +16,11 @@ const QUELLEN_QK = ["datencenter", "quellen"];
  *  chez un collègue, via le temps réel) doit rafraîchir la liste. */
 const QUELL_KEYS = ["state:ln", "state:fuelreq", "state:fuhrpark", "state:verwaltung",
   "state:antraege", "state:qualis", "state:lohn", "state:baustellenfotos",
-  "state:rechnungzuordnung", "state:dateien_status"];
+  "state:rechnungzuordnung", "state:dateien_status",
+  // 02.09.2026 (agents) : la Zuordnung d'une pièce du personnel porte
+  // désormais le NOM de l'homme, lu dans ce blob — un nom corrigé doit donc
+  // rafraîchir le centre comme n'importe quelle autre source.
+  "app:stammdaten"];
 
 /** Wortlaut 24.07 (20) : « le datencenter devrait être DYNAMIQUE et SYNCHRONE
  *  avec toute l'application ». Deux canaux, car une modification peut venir
@@ -74,12 +78,27 @@ export function useDatencenter(weeks, { drole = "" } = {}) {
     [weeks, quellenQ.data]
   );
   // Couche document : renommage / re-classement / retrait — sans toucher au métier.
+  // « Corbeille ouverte : le badge de navigation et le bandeau KPI comptent la
+  // corbeille » (02.09.2026, agents). `papierkorb` est un état d'ÉCRAN (un
+  // bouton) et il entrait dans la liste qui nourrit LES CHIFFRES : cliquer sur
+  // 🗑 pour regarder faisait passer « Neu » de 0 à 1 et le badge de 0 à 1,
+  // alors que rien n'était arrivé et qu'aucune pièce n'attendait. On sépare
+  // les deux lectures : `aktive` = ce que la maison porte vraiment (elle ne
+  // dépend d'aucun bouton), `alle` = ce que le tableau MONTRE.
+  const aktive = useMemo(
+    () => wendeOverlayAn(roh, einst.dokumente || {}, { papierkorb: false, statusOverlay: statusQ.data || {} }),
+    [roh, einst.dokumente, statusQ.data]
+  );
   const alle = useMemo(
-    () => wendeOverlayAn(roh, einst.dokumente || {}, { papierkorb, statusOverlay: statusQ.data || {} }),
-    [roh, einst.dokumente, papierkorb, statusQ.data]
+    () => (papierkorb
+      ? wendeOverlayAn(roh, einst.dokumente || {}, { papierkorb: true, statusOverlay: statusQ.data || {} })
+      : aktive),
+    [aktive, roh, einst.dokumente, papierkorb, statusQ.data]
   );
   const meine = useMemo(() => (nurMeine ? nurMeineKategorien(alle, drole) : alle), [alle, nurMeine, drole]);
-  const zahlen = useMemo(() => bearbBilanz(meine), [meine]);
+  const meineAktive = useMemo(
+    () => (nurMeine ? nurMeineKategorien(aktive, drole) : aktive), [aktive, nurMeine, drole]);
+  const zahlen = useMemo(() => bearbBilanz(meineAktive), [meineAktive]);
   const imPapierkorb = useMemo(
     () => wendeOverlayAn(roh, einst.dokumente || {}, { papierkorb: true }).length,
     [roh, einst.dokumente]
@@ -97,7 +116,7 @@ export function useDatencenter(weeks, { drole = "" } = {}) {
   return {
     laedt: einstQ.isLoading || quellenQ.isLoading,
     alle, meine, sichtbar, zaehler, papierkorb, setPapierkorb, imPapierkorb,
-    bilanz: zahlen, badge: datencenterBadge(alle, drole),
+    bilanz: zahlen, badge: datencenterBadge(aktive, drole),
     nurMeine, setNurMeine, nurOffen, setNurOffen,
     bearbStatusSetzen: (id, st, akteur) => datencenterRepository.bearbStatusSetzen(id, st, akteur),
     dokumentSetzen: (id, patch, akteur) => datencenterRepository.dokumentSetzen(id, patch, akteur),

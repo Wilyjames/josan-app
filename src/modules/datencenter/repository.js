@@ -11,6 +11,7 @@
 //  des catégories. Clé à part, sans effet sur les données métier.
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { queryClient } from "../../data/queryClient.js";
 import { FUELREQ_KEY } from "../kraftstoff/repository.js";
@@ -68,7 +69,7 @@ const _datencenterRepositoryRoh = {
     // Fusion de l'Eingang (Wortlaut 24.07) : le centre reprend AUSSI les
     // sources que seul l'Eingang lisait — sinon des pièces disparaîtraient
     // de l'app en supprimant cet écran.
-    const [ln, fuelreq, fuhrpark, verwaltung, antraege, qualis, lohn, fotos, rechnungZuordnung] =
+    const [ln, fuelreq, fuhrpark, verwaltung, antraege, qualis, lohn, fotos, rechnungZuordnung, stamm] =
       await Promise.all([
         sGet(LN_KEY, {}).catch(() => ({})),
         sGet(FUELREQ_KEY, null).catch(() => null),
@@ -81,10 +82,19 @@ const _datencenterRepositoryRoh = {
         sGet("state:lohn", []).catch(() => []),
         sGet("state:baustellenfotos", {}).catch(() => ({})),
         sGet("state:rechnungzuordnung", {}).catch(() => ({})),
+        // « La Zuordnung d'une pièce du personnel est une clé brute »
+        // (02.09.2026, agents) : `verwaltung.maDokumente` ne porte que
+        // `mitarbeiterId`, le NOM vit dans app:stammdaten. On lit ce blob pour
+        // en tirer un annuaire {id, name} — et RIEN d'autre : ni salaires, ni
+        // coordonnées n'entrent dans le cache du centre (n°370, la paie reste
+        // derrière sa serrure, et elle n'est de toute façon pas dans ce blob).
+        sGet(STAMMDATEN_KEY, null).catch(() => null),
       ]);
+    const mitarbeiter = ((stamm && Array.isArray(stamm.mitarbeiter) ? stamm.mitarbeiter : []))
+      .filter(Boolean).map((m) => ({ id: m.id, name: m.name || "" }));
     return { lnState: ln || {}, fuelreq, fuhrpark, verwaltung,
       antraege: antraege || [], qualis: qualis || [], lohn: lohn || [],
-      fotos: fotos || {}, rechnungZuordnung: rechnungZuordnung || {} };
+      fotos: fotos || {}, rechnungZuordnung: rechnungZuordnung || {}, mitarbeiter };
   },
 
   /** Cycle de vie d'une pièce (neu → in_bearbeitung → bearbeitet → archiviert).

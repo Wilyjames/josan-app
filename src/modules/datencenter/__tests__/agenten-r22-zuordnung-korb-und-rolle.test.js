@@ -45,6 +45,18 @@ const personalakte = () => ({
   },
 });
 
+/** RÉPARATION 02.09.2026 (agents) : le NOM de la personne n'est pas dans
+ *  `state:verwaltung` — il vit dans `app:stammdaten`. `quellen()` en tire
+ *  désormais un annuaire {id, name} et le passe au centre sous `mitarbeiter` ;
+ *  c'est cette source-là qui manquait au banc, sans quoi aucune réparation ne
+ *  pouvait faire apparaître « Hans Müller » nulle part. Sans annuaire (droits,
+ *  clé absente), la clé nue reste le repli — d'où le premier test ci-dessous,
+ *  qui garde sa valeur. */
+const personalakteMitStamm = () => ({
+  ...personalakte(),
+  mitarbeiter: [{ id: "fv4sfx5", name: "Hans Müller" }],
+});
+
 /** Un Leistungsnachweis, la source la plus banale du centre. */
 const einLn = () => ({
   weeks: [{ tag: "KW30", monday: new Date(2026, 6, 20).toISOString(),
@@ -82,20 +94,23 @@ describe("R22 · garde-fou du banc — on mesure bien la bonne source", () => {
 // ------------------------------------------------------------
 describe("R22 · A9/TEST 42 — la pièce d'une personne se cherche par son nom", () => {
   it("la Zuordnung imprimée est aujourd'hui la clé nue (état constaté)", () => {
+    // Sans annuaire, la clé nue reste le repli : une pièce du personnel sans
+    // Zuordnung du tout serait pire qu'une pièce mal nommée (n°168).
     const d = sammleDokumente(personalakte());
     expect(d[0].bezug).toBe("fv4sfx5");
   });
 
-  it.fails("chercher « Hans Müller » ramène le G25 de Hans Müller", () => {
-    const d = sammleDokumente(personalakte());
+  it("chercher « Hans Müller » ramène le G25 de Hans Müller", () => {
+    const d = sammleDokumente(personalakteMitStamm());
     // La recherche porte sur name/bezug/wer/label — et aucun des quatre ne
-    // porte le nom de l'homme : `wer` est vide pour un maDokument (l. 220).
+    // portait le nom de l'homme : `wer` reste vide pour un maDokument (il n'a
+    // pas d'auteur), c'est donc la ZUORDNUNG qui nomme la personne.
     expect(d[0].wer).toBe("");
     expect(filtereDokumente(d, { suche: "Hans Müller" })).toHaveLength(1);
   });
 
-  it.fails("… et la casse ne change rien (Wortlaut 169) une fois le nom là", () => {
-    const d = sammleDokumente(personalakte());
+  it("… et la casse ne change rien (Wortlaut 169) une fois le nom là", () => {
+    const d = sammleDokumente(personalakteMitStamm());
     expect(filtereDokumente(d, { suche: "hans müller" })).toHaveLength(1);
   });
 });
@@ -134,7 +149,7 @@ describe("R22 · A9 — la corbeille ne fabrique pas du travail à faire", () =>
     expect(bearbBilanz(alle).offen).toBe(0);
   });
 
-  it.fails("corbeille ouverte : le badge et le bilan ne comptent toujours rien", () => {
+  it("corbeille ouverte : le badge et le bilan ne comptent toujours rien", () => {
     const { roh, overlay } = retire();
     // Exactement ce que le hook calcule quand `papierkorb` vaut true.
     const alle = wendeOverlayAn(roh, overlay, { papierkorb: true, statusOverlay: {} });
@@ -174,14 +189,14 @@ describe("R22 · A1 — les droits du lieu ne dépendent pas d'une prop absente"
     for (const heikel of ["au", "ma_dokument", "lohn"]) expect(erlaubt).not.toContain(heikel);
   });
 
-  it.fails("un profil VIDE n'en obtient pas davantage qu'un profil sans domaine", () => {
+  it("un profil VIDE n'en obtient pas davantage qu'un profil sans domaine", () => {
     // "" est la valeur par défaut de hooks.js l. 166 et de la vue l. 30.
     const leer = kategorienFuer("");
     for (const heikel of ["au", "ma_dokument", "lohn"])
       expect(leer, `${heikel} ouvert à un profil vide`).not.toContain(heikel);
   });
 
-  it.fails("… et un profil absent (undefined) non plus", () => {
+  it("… et un profil absent (undefined) non plus", () => {
     const ohne = kategorienFuer(undefined);
     expect(ohne).not.toContain("lohn");
   });

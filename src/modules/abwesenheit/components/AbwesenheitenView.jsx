@@ -7,12 +7,12 @@
 //  paie passe par les mécanismes existants (Vorschlag, Zuweisung, Cockpit,
 //  bascule « pendeln », règles n°64/n°104).
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { abwesenheitsListe, heuteAbwesend, krankOhneAU,
-  auNachreichenFehler, mitAuNachgereicht } from "../logic.js";
+  auNachreichenFehler, mitAuNachgereicht, AU_ABSCHLUSS_GRUND } from "../logic.js";
 import { verwaltungRepository } from "../../verwaltung/repository.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
@@ -177,6 +177,14 @@ function EinsatzFreigaben({ darfEntscheiden, akteur }) {
 function AuFehlt({ antraege, setAntraege, toast, akteur }) {
   const offen = useMemo(() => krankOhneAU(antraege), [antraege]);
   const [busy, setBusy] = useState("");
+  // 02.09.2026, agents — « un second dépôt écrase l'AU déjà déposée » (A6, la
+  // répétition). `mitAuNachgereicht` relit désormais sa porte, mais elle ne
+  // peut relire que la liste qu'on lui donne : ici, DEUX clics rapides
+  // partaient de la MÊME liste `antraege`, celle capturée au rendu, où
+  // `fileId` est encore vide. `busy` est un state — au second clic du même
+  // tick il vaut encore "". Un ref, lui, est à jour tout de suite : c'est lui
+  // qui tient la porte, le `finally` garantit qu'elle se rouvre.
+  const laeuft = useRef(false);
   if (!offen.length) return null;
 
   // n°213 : LA PORTE. L'app relançait à 3, 7 et 14 jours pour une pièce que
@@ -186,7 +194,8 @@ function AuFehlt({ antraege, setAntraege, toast, akteur }) {
   // Convention reprise telle quelle de la déclaration initiale (`App.jsx`
   // `submit`) : prepFile → saveFile(uid()) → {fileId, fname}.
   const nachreichen = async (f, datei) => {
-    if (!datei || !setAntraege) return;
+    if (!datei || !setAntraege || laeuft.current) return;
+    laeuft.current = true;
     setBusy(f.id);
     try {
       const antrag = (antraege || []).find((a) => a && a.id === f.id);
@@ -210,6 +219,8 @@ function AuFehlt({ antraege, setAntraege, toast, akteur }) {
       toast && toast(`📎 ${tt("AU-Bescheinigung nachgereicht")} — ${f.name || ""}`);
     } catch (e) {
       toast && toast((e && e.message) || tt("Datei konnte nicht gespeichert werden"), "err");
+    } finally {
+      laeuft.current = false;
     }
     setBusy("");
   };
@@ -224,8 +235,16 @@ function AuFehlt({ antraege, setAntraege, toast, akteur }) {
           <div key={f.id} className="kf-item" style={{ marginTop: 6 }}>
             <b>🤒 {f.name || "—"}</b> · {tagLabel(f.von)} – {tagLabel(f.bis)}
             {" · "}<b>{f.tage}</b> {tt("Tage ohne AU")}
-            {f.stufe && <span className="wchip" style={{ marginLeft: 6 }}>
+            {f.stufe && !f.abgeschlossen && <span className="wchip" style={{ marginLeft: 6 }}>
               {tt("erinnert")} · {f.stufe.tage} {tt("Tage")}</span>}
+            {/* Q12 (02.09.2026, agents) — RÈGLE DE WILFRID : passé un mois
+                après la fin de l'arrêt, la relance est close et le dossier
+                porte son mot. La ligne RESTE (n°112 : un Vorgang ohne Beleg ne
+                disparaît pas), la porte du n°213 reste ouverte — on cesse
+                seulement de réclamer. 03.09 : le libellé passe par tt() — la garde
+                i18n.coverage ne laisse plus d allemand nu dans le JSX. */}
+            {f.abgeschlossen && <span className="wchip" style={{ marginLeft: 6 }}>
+              🗄 {AU_ABSCHLUSS_GRUND} · {tt("Mahnung beendet")}</span>}
             {setAntraege && <div className="kf-item-z no-print" style={{ marginTop: 6 }}>
               <label className={"btn-ghost sm filebtn" + (busy === f.id ? " disabled" : "")}>
                 📎 <span>{busy === f.id ? tt("Wird hochgeladen …") : tt("AU nachreichen")}</span>

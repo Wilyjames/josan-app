@@ -75,25 +75,25 @@ describe("R06 · garde-fou du banc — la brèche est bien celle-là", () => {
 });
 
 describe("R06 · la surcharge des droits d'écriture, aux bords", () => {
-  it.fails("① le validateur nomme un « profil » qui n'existe que dans le prototype", () => {
+  it("① le validateur nomme un « profil » qui n'existe que dans le prototype", () => {
     expect(schreibRechteFehler("plan", ["einsatzleiter", "toString"])).toMatch(/toString/);
   });
 
-  it.fails("② une surcharge faite de ces seuls noms retombe sur la règle standard", () => {
+  it("② une surcharge faite de ces seuls noms retombe sur la règle standard", () => {
     // Aujourd'hui : ["master","toString"] — trois profils réels perdent le plan.
     expect(schreibRollen("plan", { plan: ["toString", "valueOf"] }))
       .toEqual(SCHREIB_BEREICHE.plan.standard);
   });
 
-  it.fails("③ l'Einsatzleitung ne perd pas l'Einsatztabelle au profit d'un mot vide", () => {
+  it("③ l'Einsatzleitung ne perd pas l'Einsatztabelle au profit d'un mot vide", () => {
     expect(schreibRollen("plan", { plan: ["toString"] })).toContain("einsatzleiter");
   });
 
-  it.fails("④ aucun droit d'écriture ne s'accorde à une méthode d'Object", () => {
+  it("④ aucun droit d'écriture ne s'accorde à une méthode d'Object", () => {
     expect(darfSchreiben("plan", "constructor", { plan: ["constructor"] })).toBe(false);
   });
 
-  it.fails("⑤ la liste standard ne se prête pas : l'appelant reçoit une copie", () => {
+  it("⑤ la liste standard ne se prête pas : l'appelant reçoit une copie", () => {
     expect(schreibRollen("plan", {})).not.toBe(DISPO_PLAN_SCHREIBT);
   });
 });

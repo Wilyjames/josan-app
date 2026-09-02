@@ -30,7 +30,13 @@ import { clean } from "../../lib/format.js";
 
 import { activeLocale } from "../../i18n.js";
 // ---------- Arrondi au centime (agrégats en centimes entiers) ----------
-export const ct = (x) => Math.round((+x || 0) * 100);
+// « Un montant infini passe la porte de saisie et contamine tout le tableau »
+// (02.09.2026, agents) : +"1e400" vaut Infinity, et Infinity − Infinity vaut
+// NaN — une seule position importée suffisait à effacer TOUTES les sommes et
+// TOUTES les marges de l'écran. La porte le refuse désormais
+// (`eigeneKostenFehler`) ; ici on garde le tableau calculable : ce qui n'est
+// pas un nombre fini ne vaut aucun centime.
+export const ct = (x) => (Number.isFinite(+x) ? Math.round(+x * 100) : 0);
 export const eur2 = (cents) => cents / 100;
 export const rund2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -504,14 +510,27 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
     }
     // Répartition d'un coût sur PLUSIEURS Baustellen (Wortlaut 19.07, sehr wichtig) :
     // kp.aufteilung = [{ baustelle, prozent }] → le betrag est ventilé par % (direct).
+    // 02.09.2026 — décision de Wilfrid, les 245 : cette porte reste sur le champ
+    // BRUT. Les pourcentages n'existent JAMAIS sans lui (repository, écran et
+    // `ausVerwaltung` écrivent les deux champs ensemble) ; « aufteilen » réglé au
+    // niveau d'une CATÉGORIE n'a donc aucun pourcentage à appliquer.
     if (kp.verteilungsregel === "aufteilen" && Array.isArray(kp.aufteilung) && kp.aufteilung.some((a) => clean(a && a.baustelle))) {
       const teile = kp.aufteilung.filter((a) => clean(a && a.baustelle));
-      const totalPz = teile.reduce((s, a) => s + (+a.prozent || 0), 0) || 100;
+      // 02.09.2026, agents — « Une ventilation à 0 % verse la totalité au dernier
+      // chantier, en silence » (étalon n°274) : `|| 100` remplaçait un total NUL
+      // par un total plein, chaque part valait 0 et le `rest` tombait entier sur
+      // la dernière. Sans aucun pourcentage, aucune part n'est plus légitime
+      // qu'une autre — on partage également. Le filet du n°84 (60 + 20 → 75/25)
+      // reste intact ; la porte de saisie, elle, refuse toujours.
+      const summePz = teile.reduce((s, a) => s + (+a.prozent || 0), 0);
+      const gleich = !(summePz > 0);
+      const totalPz = gleich ? teile.length : summePz;
       let rest = betragCt;
       teile.forEach((a, i) => {
         const key = clean(a.baustelle) || "—";
-        if (!bs.has(key)) bs.set(key, { baustelle: key, kunde: "", anr: "", lohnCt: 0, kraftstoffCt: 0, materialCt: 0, sonstigeCt: 0, pauschalCt: 0, erloesCt: 0, anzahl: 0, tage: 0, _tage: new Set() });
-        const teilCt = i === teile.length - 1 ? rest : Math.round(betragCt * (+a.prozent || 0) / totalPz);
+        if (!bs.has(key)) bs.set(key, leereZeile(key));
+        const teilCt = i === teile.length - 1 ? rest
+          : Math.round(betragCt * (gleich ? 1 : (+a.prozent || 0)) / totalPz);
         rest -= teilCt;
         bs.get(key)[kostenSpalte(kp.kategorie)] += teilCt;
       });
@@ -560,10 +579,18 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
       else if (w === "pauschal_schichten") pauschalSchichtenCt += betragCt;
       else if (w === "pauschal_gleich") pauschalGleichCt += betragCt;
       else pauschalTageCt += betragCt;
+      // 02.09.2026, agents — « La trace de la clé employée ment : elle annonce
+      // pro_kopf_tag ». Une position réglée « aufteilen » qui arrive ICI n'a pas
+      // de ventilation exploitable (aucune Baustelle nommée) : elle retombe dans
+      // le pool des Einsatztage, mais la LIGNE de trace doit nommer le réglage
+      // que l'humain a choisi — sinon il relit une clé que personne n'a posée et
+      // croit son réglage appliqué. Le pool réellement servi reste lisible dans
+      // `pauschal.proKopfTag`.
       pauschalItems.push({ id: kp.id, betrag: eur2(betragCt), label: kostenPositionLabel(kp),
         schluessel: w === "pauschal_umsatz" ? "umsatzanteil"
           : w === "pauschal_schichten" ? "schichtenanteil"
-            : w === "pauschal_gleich" ? "gleichverteilung" : "pro_kopf_tag" });
+            : w === "pauschal_gleich" ? "gleichverteilung"
+              : w === "aufteilen" ? "aufteilen" : "pro_kopf_tag" });
       continue;
     }
     const key = clean(eff.baustelle) || "—";
@@ -704,9 +731,18 @@ export function rentabilitaetJeBaustelle({
   const bs = baustellenBasis({ einsaetze, lohnBy, fuelBy, erloes, periode, ankerIso, echterKraftstoff });
 
   // Material (optionnel — priced par le module Material s'il existe).
+  // 02.09.2026, agents — « Le matériel d'un chantier sans Einsatz de la période
+  // s'évapore sans trace » : c'était `if (bs.has(key)) …`, un `if` sans `else`.
+  // Le matériel valorisé sur un chantier qui n'a aucun Einsatz comptant dans la
+  // période (chantier arrêté, unique Schicht stornierte) n'atterrissait NULLE
+  // PART — ni en Material, ni en pauschal, ni en « nicht umgelegt ». Dix lignes
+  // plus bas, `verteileKostenPositionen` crée la ligne manquante : deux portes
+  // voisines devaient se comporter pareil, et la loi du fichier (« un montant
+  // écarté doit rester visible, jamais s'évaporer ») vaut ici aussi.
   for (const [name, betrag] of Object.entries(materialJeBaustelle || {})) {
     const key = clean(name) || "—";
-    if (bs.has(key)) bs.get(key).materialCt += ct(betrag);
+    if (!bs.has(key)) bs.set(key, leereZeile(key));
+    bs.get(key).materialCt += ct(betrag);
   }
 
   // Base des taux (€/Einsatztag, €/Einsatz) : totaux zählende de la période.
@@ -944,11 +980,22 @@ const POSTEN = [
 //  pouvait pas vérifier l'export contre ce qu'on venait de lire.
 // ============================================================
 
-/** Un champ CSV allemand : virgule décimale, guillemets si nécessaire. */
+/** Un champ CSV allemand : virgule décimale, guillemets si nécessaire.
+ *
+ *  02.09.2026, agents — « Le CSV du Bericht laisse passer une formule de
+ *  tableur ». Le n°88 a rendu ce fichier LISIBLE par Excel ; il l'a aussi laissé
+ *  EXÉCUTABLE : un chantier ou un client dont le nom commence par `=`, `+`, `-`
+ *  ou `@` sort tel quel et devient une formule à l'ouverture. Le Bericht est
+ *  justement le fichier « dont le seul but est d'être ouvert ailleurs ». Une
+ *  apostrophe de tête neutralise la formule et le tableur ne l'affiche pas — le
+ *  nom reste lisible, il ne calcule plus. Les nombres passent par la branche
+ *  au-dessus : un montant négatif garde son signe. */
+const FORMEL_START = /^[=+\-@\t\r]/;
 export function csvFeld(v) {
   if (v == null || v === "") return "";
   if (typeof v === "number") return v.toFixed(2).replace(".", ",");
-  const s = String(v);
+  const roh = String(v);
+  const s = FORMEL_START.test(roh) ? "'" + roh : roh;
   return /[";\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
@@ -1101,8 +1148,15 @@ export function einheitLabel(e) {
  *  On refuse donc, et on dit le total obtenu : ce n'est pas à l'app de deviner
  *  si le troisième chantier a été oublié ou si un chiffre est faux.
  *  Tolérance de 0,01 — les tiers (33,33 × 3) doivent rester saisissables. */
-export function aufteilungFehler(x) {
-  if (!x || x.verteilungsregel !== "aufteilen") return null;
+//
+//  02.09.2026, agents — « Des pourcentages faux échappent à la garde n°84 quand
+//  la règle vient du modèle » : la garde sortait d'emblée sur le champ BRUT
+//  (`x.verteilungsregel !== "aufteilen"`). Une catégorie réglée « aufteilen »
+//  dans le Kosten-Inventar donnait donc la même saisie 60 + 20 sans un mot. La
+//  garde lit maintenant la règle EFFECTIVE, comme le moteur — même règle, mêmes
+//  deux bouts. Sans modèle passé, c'est le standard : le comportement d'avant.
+export function aufteilungFehler(x, modell = null) {
+  if (!x || wirkungFuer(x, modell) !== "aufteilen") return null;
   const teile = (Array.isArray(x.aufteilung) ? x.aufteilung : []).filter((a) => clean(a && a.baustelle));
   if (!teile.length) return "Aufteilung: mindestens eine Baustelle wählen";
   const summe = Math.round(teile.reduce((s, a) => s + (+a.prozent || 0), 0) * 100) / 100;
@@ -1111,18 +1165,24 @@ export function aufteilungFehler(x) {
   return null;
 }
 
-export function eigeneKostenFehler(k) {
+export function eigeneKostenFehler(k, modell = null) {
   const x = k || {};
   if (!EIGEN_KATEGORIEN.includes(x.kategorie)) return "Kategorie wählen";
   if (x.kategorie === "frei" && !clean(x.kategorieFrei)) return "Freie Kategorie: Bezeichnung ist Pflicht";
-  const auf = aufteilungFehler(x);
+  // Le modèle de la catégorie suit la position jusqu'ici : la règle qui décide
+  // de la ventilation est la même à la porte et dans le moteur (02.09.2026).
+  const auf = aufteilungFehler(x, modell);
   if (auf) return auf;
+  // 02.09.2026, agents — « Un montant infini passe la porte de saisie et
+  // contamine tout le tableau » : `isNaN(+"1e400")` vaut `false` et
+  // `Infinity < 0` vaut `false`, la saisie passait. Un montant, c'est un nombre
+  // FINI — le reste n'est pas un chiffre, c'est un collage de tableur.
   if (x.satzModus === "satz") {
-    if (x.satz == null || String(x.satz) === "" || isNaN(+x.satz)) return "Satz ist Pflicht";
+    if (x.satz == null || String(x.satz) === "" || !Number.isFinite(+x.satz)) return "Satz ist Pflicht";
     if (+x.satz < 0) return "Satz darf nicht negativ sein";
     return null;
   }
-  if (x.betrag == null || String(x.betrag) === "" || isNaN(+x.betrag)) return "Betrag ist Pflicht";
+  if (x.betrag == null || String(x.betrag) === "" || !Number.isFinite(+x.betrag)) return "Betrag ist Pflicht";
   if (+x.betrag < 0) return "Betrag darf nicht negativ sein";
   return null;
 }

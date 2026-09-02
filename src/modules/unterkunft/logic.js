@@ -871,12 +871,18 @@ export function aufteilungJeBaustelle({ unterkunft, zuordnungen = [], monat, kos
       .reduce((s, b) => s + naechteImMonat(b && b.von, b && b.bis, monat), 0);
     // Personne, nulle part dans le mois : la vacance reste TOTALE, mot pour
     // mot la réponse d'avant — y compris quand la capacité est inconnue.
+    // Q24 (02.09.2026, agents) — `nichtZugeordnet` sort de TOUTES les
+    // branches, pour que le lecteur n'ait jamais à tester sa présence. Ici
+    // aucune Zuordnung ne nomme de Baustelle : il n'y a pas de clé de
+    // répartition à trahir, donc rien à déclarer non imputé.
     if (!naechtePlaetze)
       return { betragMonat: R2(betragMonat), teile: [], naechtePlaetze: 0,
+        nichtZugeordnet: { anteil: 0, betrag: 0 },
         leerstand: { anteil: 1, betrag: R2(betragMonat) } };
     const quote = quoteVon(naechtePlaetze);
     const nutzbar = R2(betragMonat * quote);
     return { betragMonat: R2(betragMonat), teile: [], naechtePlaetze,
+      nichtZugeordnet: { anteil: 0, betrag: 0 },
       leerstand: { anteil: R2((1 - quote) * 100) / 100, betrag: R2(betragMonat - nutzbar) } };
   }
   const koepfeVon = (z) => Math.max(+z.tatsaechlich || 0, 0) || Math.max(+z.geplant || 0, 0);
@@ -901,23 +907,56 @@ export function aufteilungJeBaustelle({ unterkunft, zuordnungen = [], monat, kos
   const naechtePlaetze = aktive.reduce((s, z) => s + koepfeVon(z) * naechteImMonat(z.von, z.bis, monat), 0);
   const quote = quoteVon(naechtePlaetze);
   const nutzbar = R2(betragMonat * quote);
+  // ============================================================
+  //  02.09.2026, agents · Q24 — « MANUELL » RENORMALISAIT LES POURCENTAGES
+  //  QUE LA VERWALTUNG AVAIT ÉCRITS.
+  //
+  //  Le poids manuel était bien lu (l. 884), puis repassait par la
+  //  normalisation des têtes et des nuits — `gewichte[i] / summe`. Quand la
+  //  somme des pourcentages SAISIS ne faisait pas 100, chaque part était
+  //  étirée jusqu'à ce qu'elle la fasse : 30 % + 20 % de 1 000,00 € rendaient
+  //  600,00 € et 400,00 €. 300,00 € migraient sur un chantier auquel personne
+  //  ne les avait mis, et les 500,00 € non imputés ne se lisaient nulle part.
+  //  Un pourcentage qu'on renormalise n'est plus un pourcentage.
+  //
+  //  WILFRID A TRANCHÉ (Q24) : `anteilProzent` est un POURCENTAGE ABSOLU du
+  //  loyer — personne ne l'étire — et une répartition manuelle dont la somme
+  //  des parts ne fait pas 100 est REFUSÉE À L'ÉCRITURE (`anteilSummeFehler`,
+  //  appelée par le repository). Ce qui resterait non imputé sur des données
+  //  anciennes sort ici sous son propre nom, `nichtZugeordnet` : il ne se
+  //  confond pas avec le Leerstand — la vacance, c'est de l'argent payé pour
+  //  un lit vide ; ceci, c'est de l'argent qu'aucun chantier n'a reçu — et il
+  //  ne se pose sur AUCUNE Baustelle.
+  // ============================================================
+  const manuell = methode === "manuell";
+  const quotient = (i) => (manuell ? gewichte[i] / 100 : (summe > 0 ? gewichte[i] / summe : 0));
   const teile = aktive.map((z, i) => ({
     baustelle: z.baustelle, zuordnungId: z.id,
-    anteil: summe > 0 ? R2(gewichte[i] / summe * 100) / 100 : 0,
-    betrag: summe > 0 ? R2(nutzbar * gewichte[i] / summe) : 0,
+    anteil: R2(quotient(i) * 100) / 100,
+    betrag: R2(nutzbar * quotient(i)),
   }));
+  const verteilteCent = () => Math.round(teile.reduce((s, t) => s + t.betrag, 0) * 100);
   // Le reste d'arrondi va à la plus grosse part — comparé en CENTIMES
-  // entiers : 1000 − 999.99 vaut 0.00999… en flottant, pas 0.01.
-  const restCent = Math.round(nutzbar * 100) - Math.round(teile.reduce((s, t) => s + t.betrag, 0) * 100);
-  if (teile.length && restCent !== 0) {
+  // entiers : 1000 − 999.99 vaut 0.00999… en flottant, pas 0.01. En
+  // « manuell », ce rattrapage ne vaut que si les parts couvrent bien 100 % :
+  // sinon le reste n'est pas un centime d'arrondi mais du loyer non imputé, et
+  // le poser sur la plus grosse part serait exactement la migration que Q24
+  // ferme.
+  const restCent = Math.round(nutzbar * 100) - verteilteCent();
+  if (teile.length && restCent !== 0 && (!manuell || Math.round(summe * 100) === 10000)) {
     const gross = teile.reduce((a, b) => (b.betrag > a.betrag ? b : a));
     gross.betrag = R2(gross.betrag + restCent / 100);
   }
+  // Ce que personne n'a imputé, rendu LISIBLE (Q24) — 0 par construction pour
+  // « personen » et « naechte », dont la clé couvre toute la part utilisée.
+  const offenCent = Math.max(0, Math.round(nutzbar * 100) - verteilteCent());
+  const nichtZugeordnet = { anteil: nutzbar > 0 ? R2(offenCent / (nutzbar * 100) * 100) / 100 : 0,
+    betrag: offenCent / 100 };
   // `naechtePlaetze` sort d'ici (08.08) : les nuits-places du mois étaient
   // calculées puis jetées, et `kostenProNacht` — « Kosten pro Mitarbeiter und
   // Nacht », §13 — n'avait aucune source pour le dénominateur. La recalculer
   // ailleurs aurait fait un second compte des nuits ; on rend celui-ci.
-  return { betragMonat: R2(betragMonat), teile, naechtePlaetze,
+  return { betragMonat: R2(betragMonat), teile, naechtePlaetze, nichtZugeordnet,
     leerstand: { anteil: R2((1 - quote) * 100) / 100, betrag: R2(betragMonat - nutzbar) } };
 }
 
@@ -939,6 +978,16 @@ export function zahlungStatus(z, datum = new Date()) {
 }
 
 export const zahlungDifferenz = (z) => R2((+(z && z.betragSoll) || 0) - (+(z && z.betragIst) || 0));
+
+/** 02.09.2026, agents (R13) — CE QU'UNE BOÎTE D'ENCAISSEMENT DOIT PROPOSER :
+ *  le RESTE, et 0 quand il n'y a plus rien à payer. L'écran écrivait
+ *  `zahlungDifferenz(z) || z.betragSoll` : un `||` ne distingue pas « rien à
+ *  payer » de « pas de valeur », si bien qu'un mois soldé au centime mais mis
+ *  « In Klärung » (une DÉCISION, qui prime sur les montants) se voyait
+ *  reproposer le loyer ENTIER — que `erfassen` AJOUTE (repository.js : « les
+ *  paiements S'AJOUTENT »). Valider la valeur proposée doublait l'encaissement.
+ *  Une seule autorité pour ce chiffre, et elle est ici. */
+export const zahlungVorgabe = (z) => Math.max(0, zahlungDifferenz(z));
 
 /** La date limite pour résilier : Vertragsende − Kündigungsfrist. */
 export function kuendigungsDeadline(v) {
@@ -1009,6 +1058,27 @@ export function zuordnungFehler(z) {
   if (tag(z && z.bis) && tag(z.bis) < tag(z.von)) return "Ende liegt vor dem Beginn";
   if (!(+z.geplant >= 0)) return "Geplante Mitarbeiter: Zahl ≥ 0";
   return null;
+}
+
+/** 02.09.2026, agents · Q24 — LA RÈGLE DE WILFRID SUR LA RÉPARTITION
+ *  « MANUELL » : les parts saisies sont des POURCENTAGES ABSOLUS du loyer, et
+ *  une maison dont les parts manuelles ne font pas 100 % ne s'enregistre pas.
+ *  Le calcul ne les étire plus (`aufteilungJeBaustelle`) ; c'est donc ICI, à
+ *  l'écriture, que la somme se vérifie — sinon la moitié d'un loyer resterait
+ *  sur la maison sans que personne l'ait décidé.
+ *  Rend le message allemand, ou `null` quand la maison n'a AUCUNE part
+ *  manuelle (le cas courant : le champ est vide, la clé est « personen »). */
+export function anteilSummeFehler(zuordnungen = [], kandidat = null) {
+  const uid = kandidat && kandidat.unterkunftId;
+  if (!uid) return null;
+  const zaehlt = (z) => !!z && z.unterkunftId === uid && !z.beendet;
+  const andere = (zuordnungen || []).filter((z) => zaehlt(z) && z.id !== (kandidat && kandidat.id));
+  const alle = zaehlt(kandidat) ? [...andere, kandidat] : andere;
+  const mitAnteil = alle.filter((z) => +z.anteilProzent > 0);
+  if (!mitAnteil.length) return null;
+  const summe = R2(mitAnteil.reduce((s, z) => s + (+z.anteilProzent || 0), 0));
+  if (summe === 100) return null;
+  return `Manuelle Anteile müssen zusammen 100 % ergeben — aktuell ${summe} %.`;
 }
 
 export function vertragFehler(v) {

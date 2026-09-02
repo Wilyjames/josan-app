@@ -11,7 +11,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
 import { tt } from "../../../i18n.js";
-import { euro } from "../../../lib/format.js";
+import { euro, euroOderStrich } from "../../../lib/format.js";
 import { C } from "../../../styles.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 import { abschlussRepository } from "../repository.js";
@@ -32,14 +32,27 @@ const ZIEL = {
   kosten: { view: "statzuord", wo: "Kosten-Zuordnung" },
 };
 
-export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, drole, toast, goto }) {
+export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, drole, toast, goto,
+  // 02.09.2026 — decision de Wilfrid, les 245 : la surcharge de la matrice
+  // (`stammdaten.schreibrechte`) entre par la porte, comme au Wochenplan
+  // (App.jsx) et au Fuhrpark. Tant que l'écran parent ne la passe pas, `null`
+  // = la règle standard : le comportement d'aujourd'hui, inchangé.
+  schreibRechte = null }) {
   const [busy, setBusy] = useState(false);
   const [grund, setGrund] = useState("");
   const [oeffnenOffen, setOeffnenOffen] = useState(false);
 
   // §14.2 — fermer un mois est un droit comme un autre : il se lit et se
   // regle dans la matrice, il ne se recopie pas dans un composant.
-  const darfSchliessen = rechteDienst.darf("abschluss", drole || "");
+  //
+  // 02.09.2026 — decision de Wilfrid, les 245 : l'écran LIT LE RÉGLAGE.
+  // L'ancienne règle — `rechteDienst.darf("abschluss", drole || "")`, sans le
+  // troisième argument — remplacée ici : elle rendait la matrice réglable
+  // pour rien. La GF ajoutait la Verwaltung au domaine, l'écran gardait le
+  // bouton caché ; elle retirait la Lohnbuchhaltung, le bouton restait
+  // affiché. Le dépôt juge maintenant la même surcharge (repository.js) —
+  // les deux étages disent enfin la même chose.
+  const darfSchliessen = rechteDienst.darf("abschluss", drole || "", schreibRechte);
 
   // TanStack Query plutôt qu'un useEffect + setState : c'est le mécanisme de
   // la maison pour lire, et il ne déclenche pas de rendu en cascade.
@@ -60,6 +73,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
     try {
       await abschlussRepository.schliessen({
         monat, akteur: tt(drole === "lohn" ? "Lohnbuchhaltung" : "Geschäftsführung"), rolle: drole,
+        schreibRechte,
         erzwungen, schnappschuss: schnappschuss({ monat, lohnRes, pruefung }),
       });
       toast && toast(`🔒 ${monatLabel} ${tt("geschlossen")}`);
@@ -71,7 +85,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
   const oeffnen = async () => {
     setBusy(true);
     try {
-      await abschlussRepository.oeffnen({ monat, grund, rolle: drole,
+      await abschlussRepository.oeffnen({ monat, grund, rolle: drole, schreibRechte,
         akteur: tt(drole === "lohn" ? "Lohnbuchhaltung" : "Geschäftsführung") });
       toast && toast(tt("Monat wieder geöffnet"));
       setOeffnenOffen(false); setGrund("");
@@ -150,7 +164,11 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
               <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Netto-Stunden")}</span>
                 <b>{std(ab.schnappschuss.lohn.netMin)}</b></div>
               <div className="kf-lt-b frei"><span className="lbl" style={{ margin: 0 }}>{tt("Brutto")}</span>
-                <b>{euro(ab.schnappschuss.lohn.brutto)}</b></div>
+                {/* 02.09.2026, les 245 : une photo prise sans calcul de paie
+                    n'a PAS de brut — `null`, plus le zéro d'autrefois. Un
+                    « 0,00 € » serait un mensonge ; le tiret dit qu'on n'a pas
+                    regardé. Même règle que le versé juste en dessous. */}
+                <b>{euroOderStrich(ab.schnappschuss.lohn.brutto)}</b></div>
               {/* n°240 : ce que les hommes ont RÉELLEMENT touché ce mois-là.
                   Même libellé que la table du Lohn — un seul mot pour un seul
                   montant. Absent des photos prises avant le n°240 : on ne

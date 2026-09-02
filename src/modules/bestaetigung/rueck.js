@@ -19,7 +19,7 @@
 //      planungs_fall décisionnel.
 // ============================================================
 import { weekEinsaetze } from "../../lib/woche.js";
-import { gleicherName } from "../../lib/format.js";
+import { gleicherName, namensSchluessel } from "../../lib/format.js";
 import { sKey, wKey, fingerprint, schichtEnde } from "./logic.js";
 import { BESTAETIGUNG_QUELLEN } from "./versionierung.js";
 
@@ -46,9 +46,23 @@ export function unbestaetigteZeilen(week, statusMap, { waState = {}, erinnerunge
     // pour laquelle il existe.
     if (!e.wirk.zaehlt && !e.unbestaetigt) continue;
     const st = (statusMap.get(e.id) || { st: "offen" }).st;
-    if (!proName.has(e.name))
-      proName.set(e.name, { name: e.name, offen: [], pendeln: [], geaendert: [], abgelehnt: [], gesamt: 0 });
-    const z = proName.get(e.name);
+    // « Le board des non confirmés indexe par nom BRUT : un homme fait deux
+    // lignes et prend deux crans de relance » (02.09.2026, agents). n°321 :
+    // tout le reste du module COMPARE les noms (`gleicherName`) ou les indexe
+    // par `namensSchluessel` (`wKey`) ; ce Map-ci s'en servait comme CLÉ, et
+    // un Map ne pardonne pas une casse. Depuis le n°345 / Wortlaut 169
+    // (décision du 26.08) « Hans Müller » et « hans müller » sont le MÊME
+    // homme, PARTOUT : deux cellules faisaient deux lignes — deux salariés
+    // silencieux pour la Disposition, comptés deux fois au badge du header —
+    // et la relance groupée retombait deux fois sur la MÊME clé de semaine,
+    // faisant sauter l'escalade de 1 à 3 (Teamleiter) d'un seul clic. On
+    // indexe par la clé du n°345 ; le nom AFFICHÉ reste celui de la première
+    // cellule vue — on normalise ce qui sert à retrouver, jamais ce qui se
+    // montre.
+    const nk = namensSchluessel(e.name);
+    if (!proName.has(nk))
+      proName.set(nk, { name: e.name, offen: [], pendeln: [], geaendert: [], abgelehnt: [], gesamt: 0 });
+    const z = proName.get(nk);
     z.gesamt++;
     if (z[st]) z[st].push(e);
   }

@@ -75,7 +75,7 @@ describe("R17 · KETTE — le retrait d'une cloche et le backend équipe", () =>
         `${nom} route bien tables → kv`).toContain('be === "tables" ? "kv" : be');
   });
 
-  it.fails("DÉFAUT — la façade `zurueckziehen` n'a pas de repli KV : en mode équipe elle appelle undefined",
+  it("DÉFAUT — la façade `zurueckziehen` n'a pas de repli KV : en mode équipe elle appelle undefined",
     () => {
       const l = zeile("async zurueckziehen(id)");
       expect(l, "la ligne de la façade a bien été retrouvée").toContain("backends[");
@@ -96,7 +96,7 @@ describe("R17 · A7 — quand le retrait échoue, le balayage dit-il la vérité
     expect(res.geprueft).toBeGreaterThan(0);
   });
 
-  it.fails("DÉFAUT — le retrait échoue, le rapport ne porte aucun chiffre d'échec", async () => {
+  it("DÉFAUT — le retrait échoue, le rapport ne porte aucun chiffre d'échec", async () => {
     const a = await sonstigeAntraegeRepository.antragStellen({
       mitarbeiterId: "m1", name: "Anna", typ: "tausch", grund: "Arzttermin" });
     await sonstigeAntraegeRepository.antragBearbeiten({
@@ -118,7 +118,7 @@ describe("R17 · A7 — quand le retrait échoue, le balayage dit-il la vérité
       .toBe(res.geprueft);
   });
 
-  it.fails("DÉFAUT — l'écran conclut alors « tous ont encore un dossier ouvert », ce qui est faux",
+  it("DÉFAUT — l'écran conclut alors « tous ont encore un dossier ouvert », ce qui est faux",
     async () => {
       const a = await sonstigeAntraegeRepository.antragStellen({
         mitarbeiterId: "m1", name: "Anna", typ: "tausch", grund: "Arzttermin" });
@@ -134,9 +134,17 @@ describe("R17 · A7 — quand le retrait échoue, le balayage dit-il la vérité
       expect(CENTER, "l'écran choisit bien sur `r.entfernt.length`")
         .toMatch(/r\.entfernt\.length/);
       expect(CENTER).toMatch(/Nichts zu entfernen — alle geprüften Meldungen haben noch einen offenen Vorgang\./);
+      // 02.09.2026 — RÉPARÉ. La phrase existe toujours (rien à retirer, rien
+      // qui tombe : elle est vraie), mais elle n'est plus la SEULE issue du
+      // zéro : l'écran regarde d'abord `r.gescheitert`. L'assertion mesure
+      // donc la condition RÉELLE de son affichage, celle que porte
+      // NotificationCenter, et non le seul `entfernt.length` d'avant.
+      expect(CENTER, "…et l'échec passe AVANT elle")
+        .toMatch(/const gescheitert = r\.gescheitert \|\| 0;/);
 
-      const phraseGezeigt = res.entfernt.length === 0;
+      const phraseGezeigt = res.entfernt.length === 0 && !res.gescheitert;
       // Le fait, lui, EST réglé : la demande a été tranchée « genehmigt ».
+      expect(res.gescheitert, "le retrait tombé est compté, pas avalé").toBeGreaterThan(0);
       expect(phraseGezeigt,
         "la phrase affirme un dossier ouvert alors que le dossier est clos — le message ment")
         .toBe(false);

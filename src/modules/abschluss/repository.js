@@ -10,7 +10,8 @@ import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { queryClient } from "../../data/queryClient.js";
 import { abschlussFehler } from "./logic.js";
-import { darfSchreiben } from "../../lib/roles.js";
+import { darfSchreiben, schreibRollen, DROLE_LABEL } from "../../lib/roles.js";
+import { logEreignis } from "../../lib/verlauf.js";
 
 // AUDIT G17 — L ECRAN CACHE LE BOUTON, LE DEPOT NE VERIFIAIT RIEN.
 // Fermer un mois fige la photo de la paie : trois profils seulement en ont
@@ -20,10 +21,39 @@ import { darfSchreiben } from "../../lib/roles.js";
 // avait deja tranche autrement pour un acte moins lourd (le Belegverlust
 // prend une rolle et refuse). On aligne, sans casser personne : la rolle est
 // FACULTATIVE, et seul un appelant qui la fournit se fait juger.
-const rolleFehler = (rolle) => (rolle && !darfSchreiben("abschluss", rolle)
-  ? "Nur Geschaeftsfuehrung, Lohnbuchhaltung und Administrator schliessen einen Monat" : null);
+//
+// 02.09.2026 — decision de Wilfrid, les 245 : LA PORTE DU MOIS LIT LE REGLAGE
+// DE LA MATRICE. L ancienne regle posait la question SANS troisieme argument
+// (`darfSchreiben("abschluss", rolle)`) et recitait dans son refus trois
+// profils fixes — la Geschaeftsfuehrung, la Lohnbuchhaltung, l Administrator.
+// Or `SCHREIB_BEREICHE` est REGLABLE (Wortlaut §14.2 : la regle « peut etre
+// changee par l administrateur, le geschaeftsfuehrer ou le chef d equipe ») :
+// une surcharge qui RETIRE la Lohnbuchhaltung etait annulee par l argument
+// manquant — le mois se fermait quand meme — et une surcharge qui AJOUTE la
+// Verwaltung n avait aucun effet. Le refus, lui, mentait sur les profils
+// autorises des que la table en nommait d autres. Le depot juge desormais
+// contre `schreibRechte` (stammdaten.schreibrechte) et NOMME la liste
+// effective. La rolle reste FACULTATIVE : rendre la garde obligatoire est une
+// autre decision (question 17), elle n est pas prise ici.
+const rolleFehler = (rolle, schreibRechte) => (rolle && !darfSchreiben("abschluss", rolle, schreibRechte)
+  ? "Nur " + schreibRollen("abschluss", schreibRechte).map((r) => DROLE_LABEL[r] || r).join(", ")
+    + " schliessen einen Monat" : null);
 
 export const ABSCHLUSS_KEY = "state:monatsabschluss";
+
+// Q15 — « Un mois qui n'a pas encore eu lieu se ferme » (02.09.2026, agents).
+// `abschlussFehler` vérifiait la FORME du mois, jamais sa place dans le
+// temps : « 2062-08 » (2062 frappé pour 2026) posait un verrou à trente-six
+// ans d'ici. Toute correction de ce mois serait ensuite refusée par
+// `korrekturKontext` (durchfuehrung/repository.js) et personne n'irait
+// chercher le verrou là-bas. RÈGLE, tranchée par Wilfrid : on refuse TOUT
+// mois futur, on autorise le mois COURANT (on ferme le mois où l'on est).
+const laufenderMonat = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+};
+const zukunftFehler = (monat) => (String(monat || "").trim() > laufenderMonat()
+  ? "Ein Monat in der Zukunft wird nicht geschlossen" : null);
 
 const uid = () =>
   (typeof crypto !== "undefined" && crypto.randomUUID)
@@ -40,10 +70,10 @@ const kv = {
 
   /** FERMER le mois. `erzwungen` : on ferme malgré des points ouverts — c'est
    *  permis (la vie ne s'arrête pas), mais c'est ÉCRIT. */
-  async schliessen({ monat, schnappschuss, akteur, erzwungen = false, notiz, rolle = null }) {
-    const rf = rolleFehler(rolle);
+  async schliessen({ monat, schnappschuss, akteur, erzwungen = false, notiz, rolle = null, schreibRechte = null }) {
+    const rf = rolleFehler(rolle, schreibRechte);
     if (rf) throw new Error(rf);
-    const fehler = abschlussFehler({ monat });
+    const fehler = abschlussFehler({ monat }) || zukunftFehler(monat);
     if (fehler) throw new Error(fehler);
     const S = await sGet(ABSCHLUSS_KEY, {});
     const alt = (S || {})[monat];
@@ -59,7 +89,19 @@ const kv = {
       // clôture redéfinit vraiment.
       ...(alt || {}),
       monat, status: "geschlossen",
-      schnappschuss: schnappschuss || null,
+      // 02.09.2026 — decision de Wilfrid, les 245 : REFERMER SANS PHOTO NE
+      // DETRUIT PLUS CELLE QU ON AVAIT ARRETEE. L ancienne regle — la ligne
+      // `schnappschuss: schnappschuss || null` — remplace ici : elle partait
+      // bien de l ancien enregistrement (correctif du 08.08 ci-dessus), puis
+      // ecrasait la photo heritee par `null` des que l appelant n en
+      // fournissait pas. L en-tete de ce fichier promet pourtant, depuis
+      // toujours : « Rouvrir n efface pas la photo ». `oeffnen` tenait
+      // parole ; la cloture SUIVANTE, non. Aout ferme a 709,29 EUR, rouvert
+      // pour corriger un Abzug, referme par un appelant nu (script, porte
+      // legacy, reprise apres panne) : la porte d export rendait
+      // « geschlossen;;;; » et les 50,62 EUR d ecart partaient chez le
+      // Steuerberater sans un mot. On n ecrase que si l on APPORTE.
+      schnappschuss: schnappschuss || (alt && alt.schnappschuss) || null,
       erzwungen: !!erzwungen,
       notiz: notiz || null,
       geschlossenVon: akteur || null, geschlossenAm: jetzt,
@@ -69,6 +111,20 @@ const kv = {
       ...herkunftFelder(akteur, jetzt),
     };
     await sSet(ABSCHLUSS_KEY, { ...(S || {}), [monat]: neu });
+    // n°158 + « le journal PRIVÉ » (02.09.2026, agents). Le module tenait son
+    // historique DANS l'enregistrement du mois : lisible par le seul écran de
+    // clôture de ce mois-là, absent du Verlauf dont le titre annonce « Jede
+    // Entscheidung der App steht hier », et absent de tout export de trace.
+    // Le voisin le faisait déjà pour un geste identique (lohn/buero.js,
+    // `buero_monat_geschlossen`) : on écrit dans le MÊME domaine, puisque
+    // c'est le mois de PAIE qu'on fige — le journal universel le nomme et
+    // l'icône du domaine existe déjà.
+    await logEreignis({
+      domaene: "lohn", aktion: "lohn_monat_geschlossen", akteur: akteur || null,
+      ref: monat, vorher: alt ? alt.status || "offen" : "offen", nachher: "geschlossen",
+      grund: neu.notiz || null,
+      details: { erzwungen: !!erzwungen, offenBeimSchliessen: (schnappschuss && schnappschuss.offenBeimSchliessen) ?? null },
+    });
     try { queryClient.invalidateQueries({ queryKey: ["abschluss"] }); } catch { /* hors React */ }
     return neu;
   },
@@ -76,8 +132,8 @@ const kv = {
   /** ROUVRIR — jamais en silence : un motif est exigé. Rouvrir un mois
    *  clôturé, c'est toucher à des chiffres sur lesquels quelqu'un s'est déjà
    *  appuyé (une paie versée, une facture partie). */
-  async oeffnen({ monat, grund, akteur, rolle = null }) {
-    const rf = rolleFehler(rolle);
+  async oeffnen({ monat, grund, akteur, rolle = null, schreibRechte = null }) {
+    const rf = rolleFehler(rolle, schreibRechte);
     if (rf) throw new Error(rf);
     const S = await sGet(ABSCHLUSS_KEY, {});
     const alt = (S || {})[monat];
@@ -86,6 +142,14 @@ const kv = {
     const jetzt = new Date().toISOString();
     const neu = {
       ...alt, status: "offen",
+      // « Un mois rouvert porte encore le nom de son fermeur » (02.09.2026,
+      // agents). `...alt` laissait `geschlossenVon`, `geschlossenAm` et
+      // `erzwungen` intacts : le statut disait « offen », les champs disaient
+      // « fermé en force par la Geschäftsführung ». Tout lecteur qui teste un
+      // CHAMP plutôt que le statut concluait « fermé ». Un mois ouvert n'a pas
+      // de fermeur — et rien n'est perdu : `verlauf` ci-dessous garde qui
+      // avait fermé, quand, et si c'était en force.
+      geschlossenVon: null, geschlossenAm: null, erzwungen: false,
       // La photo RESTE : c'est elle qui permet de montrer l'écart ensuite.
       wiedergeoeffnetVon: akteur || null, wiedergeoeffnetAm: jetzt,
       wiedergeoeffnetGrund: String(grund).trim(),
@@ -93,6 +157,12 @@ const kv = {
         { id: uid(), aktion: "geoeffnet", akteur: akteur || null, ts: jetzt, grund: String(grund).trim() }],
     };
     await sSet(ABSCHLUSS_KEY, { ...(S || {}), [monat]: neu });
+    // n°158 — lever un verrou est une décision : elle sort du module.
+    await logEreignis({
+      domaene: "lohn", aktion: "lohn_monat_wieder_geoeffnet", akteur: akteur || null,
+      ref: monat, vorher: "geschlossen", nachher: "offen", grund: String(grund).trim(),
+      details: { geschlossenVon: alt.geschlossenVon || null, geschlossenAm: alt.geschlossenAm || null },
+    });
     try { queryClient.invalidateQueries({ queryKey: ["abschluss"] }); } catch { /* hors React */ }
     return neu;
   },

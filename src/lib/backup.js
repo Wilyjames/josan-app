@@ -248,7 +248,16 @@ export async function dashboardsZuruecksetzen({ wer, grund } = {}) {
   const auditVorher = await dashboardResetAudit();
   // Q47 (02.09) : la Personalakte porte les FICHIERS des papiers et le journal
   // des accès médicaux — les papiers survivent, elle survit avec eux.
-  const behaltenKeys = new Set(["state:dispoprofiles", "state:lohnkonfig", "state:personalakte"]);
+  // Q45 · 02.09.2026 — décision de Wilfrid, les 245 : `state:qualis` (le
+  // CATALOGUE des qualifications) rejoint les clés gardées. Ce qui est
+  // remplacé : la portée « décidée et écrite » de l'AUDIT 06.08
+  // (JOSAN-P1-009), « ce qu'un reset détruit reste décidé par STATE_KEYS » —
+  // qualis y était et repartait à []. La règle du lieu est celle de
+  // modules/demo/global.js:140 : ce qui se PARAMÈTRE reste (kundenkataloge,
+  // dispoprofiles, qualis, lohnkonfig) ; même règle que le droit à congé et
+  // les papiers (Q46, Q47). Le Werksreset gardait déjà qualis ; l'autre
+  // bouton du même écran l'emportait.
+  const behaltenKeys = new Set(["state:dispoprofiles", "state:lohnkonfig", "state:personalakte", "state:qualis"]);
   let anzahl = 0;
   for (const k of STATE_KEYS) {
     if (behaltenKeys.has(k)) {
@@ -331,15 +340,23 @@ export async function letztesResetBackupWiederherstellen() {
  * une entrée d'audit, la seule qui reste après le vidage. */
 export async function adminProtokolleLoeschen({ wer, grund } = {}) {
   const { backup, behalten } = await sicherungAblegen(AUTO_RESET_BACKUP_KEY, await sammleBackup());
+  // Q48 · 02.09.2026 — décision de Wilfrid, les 245 : l'AUDIT DES REMISES À
+  // ZÉRO survit à l'effacement des protocoles. Ce qui est remplacé : le
+  // `await sSet(ADMIN_RESET_AUDIT_KEY, [])` de cette fonction, justifié
+  // jusqu'ici par le Wortlaut n°41 (« même les Protokolle » du jeu de test).
+  // Les journaux d'exploitation partent ; la trace de QUI a remis l'app à
+  // zéro et POURQUOI reste — c'est exactement ce que l'audit du 24.07 avait
+  // fait survivre au vidage dans `dashboardsZuruecksetzen` (l.245-248), et
+  // RESET-SEPTEMBER.md le dit : « un journal qu'on efface ne prouve plus rien ».
+  const auditVorher = await dashboardResetAudit();
   await sSet("state:eventlog", []);
   await sSet("state:eventlog_archiv", []);
-  await sSet(ADMIN_RESET_AUDIT_KEY, []);
   const m = await sGet("state:material", {});
   await sSet("state:material", { ...(m || {}), audit: [] });
   const eintrag = { id: "admin-protokolle-" + Date.now(), aktion: "protokolle_geloescht", wer: String(wer || "Administrator"),
     grund: String(grund || "").trim() || null, ts: new Date().toISOString(), backupAm: backup.erstelltAm,
     ...(behalten ? { backupBehalten: true } : {}) };
-  await sSet(ADMIN_RESET_AUDIT_KEY, [eintrag]);
+  await sSet(ADMIN_RESET_AUDIT_KEY, [...auditVorher, eintrag]);
   return { geloescht: true, eintrag };
 }
 

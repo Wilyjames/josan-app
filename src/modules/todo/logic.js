@@ -104,13 +104,25 @@ export function todosKalender(todos, { jahr, monat, now = new Date() } = {}) {
   const wochen = monatsGitter(j, m).map((woche) =>
     woche.map((zelle) => {
       const liste = todosSortiert(proTag.get(zelle.iso) || []);
-      const offen = liste.filter((t) => t.status === "offen" || t.status === "in_arbeit");
+      // « Le Kalender ne compte comme ouvertes ni les taches assignees ni les
+      // bloquees » (02.09.2026, agents). La case redefinissait ICI sa PROPRE
+      // notion d ouvert (`offen || in_arbeit`) alors que le Bloc 26 n en pose
+      // qu une pour toute la maison — zugewiesen et blockiert sont AUSSI des
+      // taches ouvertes — et que c est celle qu emploient istOffen, le tri,
+      // todoZusammenfassung, meinArbeitstag, offeneFristen et bereichZaehler.
+      // Deux taches du 15.06.2026, l une zugewiesen l autre blockiert : la
+      // case montrait « 2 taches · 0 ouverte », et la BLOQUEE — celle qui a
+      // le plus besoin d etre vue — etait celle qui disparaissait le mieux
+      // du compteur. On ne recompte plus rien ici : on lit le compteur de
+      // koordination, comme ce module lit tout le reste (une seule source
+      // de verite, cf. l en-tete du fichier).
+      const z = todoZusammenfassung(liste, now);
       return {
         ...zelle,
         heute: zelle.iso === heuteIso,
         todos: liste,
-        offen: offen.length,
-        ueberfaellig: liste.filter((t) => istUeberfaellig(t, now)).length,
+        offen: z.offen,
+        ueberfaellig: z.ueberfaellig,
       };
     }));
   return {
@@ -193,6 +205,19 @@ export function fristAusEreignis(datum, versatzTage, now = new Date()) {
   };
 }
 
+// « Une anomalie sans identifiant absorbe toutes ses soeurs » (02.09.2026,
+// agents). Les six familles faisaient `const ref = x.id || x.mitarbeiter || ""`
+// puis `"auto:beleg:" + ref` : quand AUCUNE source de reference n est
+// renseignee, la clef devient « auto:beleg: » — UNE seule clef pour toutes
+// les anomalies sans reference de cette famille. Comme l idempotence de
+// vorschlagUebernehmen s appuie sur cette clef, le premier beleg repris
+// fermait la porte a tous ses successeurs, pour toujours.
+// A defaut de reference on prend donc le RANG dans le lot : ce n est pas une
+// identite, mais c est le seul discriminant disponible pour une anomalie qui
+// n en porte aucune — et une clef par anomalie vaut mieux qu une clef pour
+// toutes. Le « # » la marque comme un repli, jamais confondable avec un id.
+const vorschlagKeyFuer = (praefix, ref, rang) => praefix + (clean(ref) || "#" + rang);
+
 /** Dérive les tâches auto (drafts) depuis les anomalies. Chaque draft a une
  *  `vorschlagKey` STABLE (idempotence de l'übernehmen). */
 export function autoTodos(anomalien = {}, now = new Date()) {
@@ -202,10 +227,10 @@ export function autoTodos(anomalien = {}, now = new Date()) {
     rechnungOffen = [], anfrageOffen = [], kostenAnomalie = [],
   } = anomalien;
 
-  for (const x of lnOffen) {
+  for (const [i, x] of [...lnOffen].entries()) {
     const ref = x.key || x.id || x.baustelle || "";
     V.push({
-      vorschlagKey: "auto:ln:" + ref,
+      vorschlagKey: vorschlagKeyFuer("auto:ln:", ref, i),
       besitzerRolle: VORSCHLAG_ROLLE.ln,
       titel: `LN zuordnen: ${x.baustelle || "Baustelle"}`,
       beschreibung: "System-Radar: Baustelle dieser Woche ohne Leistungsnachweis.",
@@ -216,10 +241,10 @@ export function autoTodos(anomalien = {}, now = new Date()) {
       ...fristAusEreignis(x.datum, 2, now),
     });
   }
-  for (const x of belegeFehlen) {
+  for (const [i, x] of [...belegeFehlen].entries()) {
     const ref = x.id || x.mitarbeiter || "";
     V.push({
-      vorschlagKey: "auto:beleg:" + ref,
+      vorschlagKey: vorschlagKeyFuer("auto:beleg:", ref, i),
       besitzerRolle: VORSCHLAG_ROLLE.beleg,
       titel: `Tankbeleg fehlt${x.mitarbeiter ? ": " + x.mitarbeiter : ""}`,
       beschreibung: "Genehmigte Kraftstoff-Anfrage ohne hochgeladenen Beleg — nachfassen.",
@@ -229,11 +254,11 @@ export function autoTodos(anomalien = {}, now = new Date()) {
       ...fristAusEreignis(x.datum, 1, now),
     });
   }
-  for (const x of dokAblauf) {
+  for (const [i, x] of [...dokAblauf].entries()) {
     const ref = x.refId || x.id || x.maName || "";
     const ex = !!x.abgelaufen;
     V.push({
-      vorschlagKey: "auto:dok:" + ref,
+      vorschlagKey: vorschlagKeyFuer("auto:dok:", ref, i),
       besitzerRolle: VORSCHLAG_ROLLE.dok,
       titel: `${ex ? "Dokument abgelaufen" : "Dokument läuft ab"}${x.maName ? ": " + x.maName : ""}`,
       beschreibung: `${x.typ || "Voraussetzungs-Dokument"} ${ex ? "ist abgelaufen — Mitarbeiter nicht planbar." : `läuft in ${x.tage ?? "?"} Tagen ab.`} Verlängerung anfordern.`,
@@ -246,10 +271,10 @@ export function autoTodos(anomalien = {}, now = new Date()) {
       ...fristAusEreignis(x.ablauf, 0, now),
     });
   }
-  for (const x of rechnungOffen) {
+  for (const [i, x] of [...rechnungOffen].entries()) {
     const ref = x.key || x.baustelle || "";
     V.push({
-      vorschlagKey: "auto:re:" + ref,
+      vorschlagKey: vorschlagKeyFuer("auto:re:", ref, i),
       besitzerRolle: "lnb",
       titel: `Rechnung fehlt: ${x.baustelle || "Baustelle"}`,
       beschreibung: "System-Radar: Baustelle dieser Woche ohne zugeordnete Rechnung.",
@@ -259,10 +284,10 @@ export function autoTodos(anomalien = {}, now = new Date()) {
       ...fristAusEreignis(x.datum, 3, now),
     });
   }
-  for (const x of anfrageOffen) {
+  for (const [i, x] of [...anfrageOffen].entries()) {
     const ref = x.id || x.mitarbeiter || "";
     V.push({
-      vorschlagKey: "auto:anfrage:" + ref,
+      vorschlagKey: vorschlagKeyFuer("auto:anfrage:", ref, i),
       besitzerRolle: "kraftstoff",
       titel: `Kraftstoff-Anfrage unbearbeitet${x.mitarbeiter ? ": " + x.mitarbeiter : ""}`,
       beschreibung: "Eine eingereichte Kraftstoff-Anfrage wartet auf Bearbeitung.",
@@ -272,10 +297,10 @@ export function autoTodos(anomalien = {}, now = new Date()) {
       ...fristAusEreignis(x.datum, 1, now),
     });
   }
-  for (const x of kostenAnomalie) {
+  for (const [i, x] of [...kostenAnomalie].entries()) {
     const ref = x.id || x.ref || "";
     V.push({
-      vorschlagKey: "auto:kosten:" + ref,
+      vorschlagKey: vorschlagKeyFuer("auto:kosten:", ref, i),
       besitzerRolle: "statistiker",
       titel: x.titel || "Kosten-Anomalie prüfen",
       beschreibung: x.beschreibung || "Auffällige Abweichung bei den Kosten — bitte prüfen.",
@@ -325,9 +350,22 @@ export function neueVorschlaege(drafts, todos) {
     if (t.quelle === "auto_vorschlag" && t.refTabelle && t.refId)
       refs.add(t.refTabelle + ":" + t.refId);
   }
-  return (drafts || []).filter((d) =>
-    !keys.has(d.vorschlagKey) &&
-    !(d.refTabelle && d.refId && refs.has(d.refTabelle + ":" + d.refId)));
+  // « Deux fois le meme fait, deux lignes dans le radar » (02.09.2026,
+  // agents) : on ne comparait les drafts qu aux todos DEJA repris, jamais
+  // entre eux. Deux Baustellen « Nord » sans LN dans la semaine (homonymes,
+  // ou le meme chantier remonte deux fois par le radar) sortaient deux fois ;
+  // on en reprenait UNE et la seconde disparaissait au rendu suivant sans
+  // avoir ete traitee, car elle portait la clef qui venait d etre consommee.
+  // A6 : le meme fait constate deux fois, UNE entree. Le lot se dedoublonne
+  // donc aussi contre lui-meme, avec les deux memes monnaies (clef, puis
+  // repli refTabelle+refId) — le premier vu gagne.
+  return (drafts || []).filter((d) => {
+    const ref = d.refTabelle && d.refId ? d.refTabelle + ":" + d.refId : null;
+    if (keys.has(d.vorschlagKey) || (ref && refs.has(ref))) return false;
+    if (d.vorschlagKey) keys.add(d.vorschlagKey);
+    if (ref) refs.add(ref);
+    return true;
+  });
 }
 
 /** Vorschläge d'une Abteilung (le coin d'un profil ne voit que les siens ;
@@ -341,6 +379,18 @@ export function vorschlaegeFuer(drafts, rolle) {
 // ---------- Préparation d'une tâche « selbst » avant persistance ----------
 /** Normalise une tâche perso (quelle selbst) posée par le profil courant. */
 export function selbstTodo(f, { rolle, id } = {}) {
+  // « selbstTodo jette une RangeError nue sur une echeance illisible »
+  // (02.09.2026, agents) : `new Date(f.deadline).toISOString()` jetait
+  // « RangeError: Invalid time value » sur « 31.02.2026 » — la saisie que
+  // rend un navigateur sans <input type=date>, qui retombe en champ TEXTE.
+  // selbstTodo est une porte PUBLIQUE du module (todo/index.js), donc
+  // atteignable hors formulaire. Le calendrier, lui, encaisse deja la meme
+  // saisie proprement (deadlineTag / ZUM_TAG) : on prend ICI la meme
+  // autorite de lecture du temps. Une echeance illisible n est plus une
+  // exception, elle est « pas de terme » — et le formulaire la REFUSE avant
+  // d en arriver la (TodoEcke#save), pour qu elle ne soit jamais perdue en
+  // silence.
+  const frist = ZUM_TAG(f && f.deadline);
   return {
     besitzerRolle: rolle || null,
     besitzerId: id || null,
@@ -348,7 +398,7 @@ export function selbstTodo(f, { rolle, id } = {}) {
     beschreibung: clean(f.beschreibung) || null,
     prioritaet: f.prioritaet || "info",
     dateien: Array.isArray(f.dateien) ? f.dateien : [],
-    deadline: f.deadline ? new Date(f.deadline).toISOString() : null,
+    deadline: frist == null ? null : new Date(frist).toISOString(),
     quelle: "selbst",
   };
 }

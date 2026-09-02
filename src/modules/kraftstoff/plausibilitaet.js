@@ -11,6 +11,10 @@
 //  prévision du mois.
 // ============================================================
 import { clean, euro } from "../../lib/format.js";
+// Q26 (02.09.2026, agents) — l'autorité du montant engagé vit dans `logic.js`
+// et elle tient le ZÉRO accordé ; ce fichier la LIT, il n'en écrit pas une
+// deuxième (doctrine : jamais deux autorités pour un même centime).
+import { betragDerAnfrage } from "./logic.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 const norm = (s) => clean(s).toLowerCase();
@@ -42,7 +46,9 @@ export function plausibilitaet(anfrage, umfeld = {}, regeln = null) {
   const punkte = [];
   const add = (schwere, grund) => punkte.push({ schwere, grund });
 
-  const betrag = +a.betragFreigegeben || +a.betragVorschlag || 0;
+  // Q26 : `||` faisait retomber un ZÉRO accordé sur le Vorschlag — un soupçon
+  // naissait alors d'un argent que personne n'a versé. Wilfrid : bug franc.
+  const betrag = betragDerAnfrage(a);
   const km = +a.kmBerechnet || 0;
 
   // ① le montant contre la distance
@@ -191,7 +197,8 @@ export function gruppierbar(anfragen = [], { nach = "auto" } = {}) {
   const wort = { fahrgemeinschaft: "Fahrgemeinschaft", fahrzeug: "Fahrzeug", baustelle: "Baustelle" };
   return [...je.values()].filter((g) => g.anfragen.length > 1)
     .map((g) => ({ ...g, anzahl: g.anfragen.length,
-      summe: R2(g.anfragen.reduce((s, a) => s + (+a.betragFreigegeben || +a.betragVorschlag || 0), 0)),
+      // Q26 : la somme du groupe est celle de l'argent ACCORDÉ (zéro compris).
+      summe: R2(g.anfragen.reduce((s, a) => s + betragDerAnfrage(a), 0)),
       text: `${wort[g.art]} ${g.schluessel || "—"} · ${g.datum}: ${g.anfragen.length} Anfragen` }))
     .sort((a, b) => b.anzahl - a.anzahl);
 }
@@ -233,7 +240,9 @@ export function belegverlustPruefung({ maId, monat, verlauf = [], istTankManager
  */
 export function kraftstoffPrognose(anfragen = [], { budget = 0, tagImMonat = 0,
   tageImMonat = 30 } = {}) {
-  const wert = (a) => +a.betragFreigegeben || +a.betragVorschlag || 0;
+  // Q26 : « bisher diesen Monat » ne dit que l'argent réellement accordé —
+  // un zéro accordé vaut zéro, exactement comme pour `betragDerAnfrage`.
+  const wert = (a) => betragDerAnfrage(a);
   const liste = (anfragen || []).filter(Boolean);
   const bisher = R2(liste.reduce((s, a) => s + wert(a), 0));
   const anteil = tagImMonat > 0 && tageImMonat > 0 ? Math.min(1, tagImMonat / tageImMonat) : 0;

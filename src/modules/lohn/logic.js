@@ -528,19 +528,39 @@ export function abzuegeJeMitarbeiter({ antraege = [], kraftstoff = [], monat } =
  *  C'est arithmétiquement juste et cela doit se voir — l'écran le montre en
  *  rouge plutôt que de le cacher derrière un zéro rassurant.
  */
+// Q49 — « L'arrondi euro coupe la porte de sortie en deux euros »
+// (02.09.2026, agents). L'Auszahlung descendait de `bruttoGerundet`, pendant
+// que csvMonat et datevZeilen publiaient le Brutto au centime : la ligne du
+// Steuerberater ne s'additionnait plus (0,49 € d'écart) et la somme des
+// Lohnarten n'était pas l'euro versé. De plus la SOMME du mois se ré-arrondissait
+// séparément — deux autorités pour un même centime.
+//
+// RÈGLE RETENUE PAR WILFRID : arrondir l'Auszahlung SEULEMENT ; Brutto et
+// Abzüge restent au centime ; « Brutto − Abzüge = Auszahlung » tient. La
+// différence que l'arrondi crée n'est donc pas cachée : elle porte son propre
+// champ `rundung`, sa colonne au CSV du mois et sa Lohnart au DATEV — un mois
+// arrondi à l'euro peut dire OÙ sont passés les centimes.
 export function mitAbzuegen(res, jeMa) {
   if (!res || !res.rows) return res;
   const map = jeMa instanceof Map ? jeMa : new Map();
-  const brutto = (x) => (x && x.bruttoGerundet != null ? x.bruttoGerundet : (x && x.brutto) || 0);
-  const rows = res.rows.map((A) => {
-    const abz = rund2(map.get(A.name) || 0);
-    return { ...A, abzuege: abz, auszahlung: rund2(brutto(A) - abz) };
-  });
+  // Le Brutto de l'argent est le Brutto EXACT. `bruttoGerundet` reste sur la
+  // ligne pour l'affichage des Konditionen, il ne décide plus d'un euro.
+  const brutto = (x) => rund2((x && x.brutto) || 0);
+  const modus = (res && res.rundung) || "none";
+  const zeile = (x, abz) => {
+    const netto = rund2(brutto(x) - abz);
+    const aus = rundeBetrag(netto, modus);
+    return { abzuege: abz, auszahlung: aus, rundung: rund2(aus - netto) };
+  };
+  const rows = res.rows.map((A) => ({ ...A, ...zeile(A, rund2(map.get(A.name) || 0)) }));
   const summeAbz = rund2(rows.reduce((s, A) => s + A.abzuege, 0));
+  // Une seule autorité par centime : le total à virer est la SOMME des
+  // virements, jamais un second arrondi du total.
+  const summeAus = rund2(rows.reduce((s, A) => s + A.auszahlung, 0));
   return {
     ...res, rows,
-    summe: { ...res.summe, abzuege: summeAbz,
-      auszahlung: rund2(brutto(res.summe) - summeAbz) },
+    summe: { ...res.summe, abzuege: summeAbz, auszahlung: summeAus,
+      rundung: rund2(rows.reduce((s, A) => s + A.rundung, 0)) },
   };
 }
 
@@ -551,13 +571,30 @@ export function mitAbzuegen(res, jeMa) {
 // ============================================================
 const h2 = (min) => (min / 60).toFixed(2); // heures décimales
 
+// « Le retour chariot et la formule passent dans le fichier comptable »
+// (02.09.2026, agents). Deux bords mesurés sur csvDatev et csvMonat :
+//  · le retour CHARIOT (\r) n'était pas dans la classe neutralisée, alors que
+//    les lignes sont jointes par \n : un lecteur CSV qui coupe sur \r compte
+//    une ligne de plus que le fichier n'en a (« Meier\rSchmidt ») ;
+//  · un champ qui COMMENCE par « = » (ou + - @) sort nu au DATEV et entre
+//    guillemets au CSV du mois — dans les deux cas le tableur du
+//    Steuerberater l'évalue à l'ouverture.
+// Un champ TEXTE d'un fichier comptable ne s'ouvre jamais en formule : on le
+// désamorce par une apostrophe, la convention des tableurs.
+const csvFormelSicher = (s) => (/^[=+\-@\t\r]/.test(s) ? "'" + s : s);
+const csvText = (x) => csvFormelSicher(
+  String(x == null ? "" : x).replace(/[;\r\n"]/g, " ").trim());
+
 /** CSV récapitulatif du mois — une ligne par Mitarbeiter.
  *  n°102 : la Lohnsteuerklasse (§38b EStG) voyage avec — le Steuerberater
  *  en a besoin pour la retenue. */
 // n°231 : `abschluss` = l'enregistrement de clôture du mois (state:monatsabschluss).
 // Absent → les trois colonnes sortent vides ; on ne prétend rien.
 export function csvMonat(res, sd, abschluss) {
-  const esc = (x) => '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"';
+  // « Le retour chariot et la formule passent dans le fichier comptable »
+  // (02.09.2026, agents) : mêmes bords que le DATEV — le retour chariot
+  // neutralisé, et un champ qui commence par « = » désamorcé.
+  const esc = (x) => '"' + csvText(x).replace(/"/g, '""') + '"';
   const stkl = (name) => {
     const ma = sd && Array.isArray(sd.mitarbeiter) ? maByName(sd, name) : null;
     return (ma && ma.steuerklasse) || "";
@@ -567,24 +604,28 @@ export function csvMonat(res, sd, abschluss) {
   // au Brutto oblige le Steuerberater à demander le reste par téléphone » —
   // pendant que CE csv, celui de tout le mois, s'y arrêtait.
   const abz = (x) => rund2((x && x.abzuege) || 0).toFixed(2);
+  // Q49 (02.09.2026, agents) : le Brutto de la colonne est le Brutto au
+  // centime ; l'Auszahlung porte seule l'arrondi, et la colonne `Rundung` dit
+  // de combien — sans elle, la ligne du Steuerberater ne s'additionnait pas.
   const aus = (x) => rund2(x && x.auszahlung != null ? x.auszahlung
-    : ((x && x.bruttoGerundet != null ? x.bruttoGerundet : (x && x.brutto) || 0))).toFixed(2);
+    : ((x && x.brutto) || 0)).toFixed(2);
+  const rdg = (x) => rund2((x && x.rundung) || 0).toFixed(2);
   // n°224 : la colonne AbwesenheitBezahlt (heures de catégorie payées × Grundlohn
   // nu) — sans elle, Grundlohn + Zuschlaege n'expliquait plus le Brutto.
   const kat = (x) => rund2((x && x.katBetrag) || 0).toFixed(2);
   // n°231 : chaque ligne porte l'état du mois auquel elle appartient — un
   // fichier se filtre et se recoupe, et un fragment doit rester lisible seul.
   const vm = vermerkFelder(abschlussVermerk(abschluss, res));
-  let out = "Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;Brutto;Abzuege;Auszahlung;"
+  let out = "Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;Brutto;Abzuege;Auszahlung;Rundung;"
     + VERMERK_SPALTEN + "\n";
   for (const A of res.rows) {
     out += [esc(A.name), stkl(A.name), A.count, h2(A.netMin), rund2(A.grund).toFixed(2),
       rund2(A.zuschlagSum).toFixed(2), kat(A), rund2(A.brutto).toFixed(2),
-      abz(A), aus(A), vm].join(";") + "\n";
+      abz(A), aus(A), rdg(A), vm].join(";") + "\n";
   }
   out += [esc("Summe"), "", res.summe.count, h2(res.summe.netMin), rund2(res.summe.grund).toFixed(2),
     rund2(res.summe.zuschlagSum).toFixed(2), kat(res.summe), rund2(res.summe.brutto).toFixed(2),
-    abz(res.summe), aus(res.summe), vm].join(";") + "\n";
+    abz(res.summe), aus(res.summe), rdg(res.summe), vm].join(";") + "\n";
   return out;
 }
 
@@ -633,12 +674,26 @@ export function datevZeilen(res, sd) {
         lohnart: 2000, bezeichnung: "Abzuege (Vorschuss/Kraftstoff)",
         stunden: 0, betrag: rund2(-A.abzuege) });
     }
+    // Q49 (02.09.2026, agents) — « le fichier DATEV ne porte AUCUNE ligne pour
+    // l'arrondi qu'il subit ». La somme des Lohnarten valait Brutto − Abzüge,
+    // jamais l'euro VERSÉ : en régime « euro », le Steuerberater déclarait
+    // 195,53 € pour une paie de 196,00 €. Règle retenue par Wilfrid : l'arrondi
+    // ne touche que l'Auszahlung — alors il lui faut sa propre ligne (2001,
+    // stable), sinon la somme du fichier n'est pas ce que la maison verse.
+    if (A.rundung) {
+      zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat,
+        lohnart: 2001, bezeichnung: "Rundung (Auszahlung)",
+        stunden: 0, betrag: rund2(A.rundung) });
+    }
   }
   return zeilen;
 }
 
 export function csvDatev(res, sd, abschluss) {
-  const esc = (x) => String(x == null ? "" : x).replace(/[;\n"]/g, " ").trim();
+  // « Le retour chariot et la formule passent dans le fichier comptable »
+  // (02.09.2026, agents) : la classe neutralisée oubliait \r, et rien ne
+  // désamorçait un champ commençant par « = ». csvText fait les deux.
+  const esc = csvText;
   // n°231 : le fichier du Steuerberater dit désormais si le mois a été arrêté,
   // à quel Brutto, et de combien ces lignes s'en écartent. Sans cela, il
   // bookait 759,91 € pour un mois clos à 709,29 € — précisément « unbemerkt ».
@@ -654,7 +709,10 @@ export function csvDatev(res, sd, abschluss) {
 
 /** CSV du Verlaufs d'un Mitarbeiter (Tag/Woche/Monat) — base d'export §24. */
 export function csvVerlauf(verlauf) {
-  const esc = (x) => '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"';
+  // « Le retour chariot et la formule passent dans le fichier comptable »
+  // (02.09.2026, agents) : mêmes bords que le DATEV — le retour chariot
+  // neutralisé, et un champ qui commence par « = » désamorcé.
+  const esc = (x) => '"' + csvText(x).replace(/"/g, '""') + '"';
   // 11.08 : le CSV porte les MEMES deux montants que l'ecran — le Brutto et
   // ce qui reste apres retenues. Un export qui s'arrete au Brutto oblige le
   // Steuerberater a demander le reste par telephone.

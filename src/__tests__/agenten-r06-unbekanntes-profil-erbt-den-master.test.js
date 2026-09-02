@@ -46,15 +46,19 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { DISPO_ALLOW, DROLE_START, startAnsicht, droleListe, STATS_BASE } from "../lib/roles.js";
+import { DISPO_ALLOW, DROLE_START, startAnsicht, droleListe, STATS_BASE, ansichtenVon } from "../lib/roles.js";
 import { zielErreichbar } from "../modules/notifications/logic.js";
 
 const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
 const NOTIF = readFileSync(new URL("../modules/notifications/logic.js", import.meta.url), "utf8");
 const LOHNS = readFileSync(new URL("../lib/lohnsaetze.js", import.meta.url), "utf8");
+const ROLES = readFileSync(new URL("../lib/roles.js", import.meta.url), "utf8");
 
-/** Le menu que la Disposition construit vraiment, recopié de la l.1342. */
-const allowVon = (drole) => DISPO_ALLOW[drole] || DISPO_ALLOW.master;
+/** Le menu que la Disposition construit vraiment, recopié de sa ligne.
+ *  02.09.2026 — décision de Wilfrid, les 245 : le repli n'est plus
+ *  `DISPO_ALLOW.master` mais RIEN — et la maison s'est donné une autorité
+ *  unique pour le dire : `roles.js#ansichtenVon`. */
+const allowVon = (drole) => ansichtenVon(drole);
 
 /** Un profil que la matrice ne connaît pas : renommé le 18.07, jamais migré. */
 const VERALTET = "controlling";
@@ -63,12 +67,28 @@ describe("R06 · garde-fou du banc — les lignes mesurées sont bien là", () =
   it("la Disposition monte avec un repli littéral sur « master »", () => {
     expect(APP).toContain('drole={session?.drole||"master"}');
   });
+  // 02.09.2026 — décision de Wilfrid, les 245 : « un profil inconnu ne reçoit
+  // pas le trousseau de l'Administrator ». La Disposition repliait son menu
+  // sur `DISPO_ALLOW.master` ; elle replie maintenant sur RIEN. L'ancienne
+  // ligne est citée ici pour que l'histoire reste lisible — ne la cherchez
+  // plus dans App.jsx, elle n'y est pas. La ligne jumelle de
+  // `notifications/logic.js` appartient à un autre module : le banc continue
+  // de la mesurer telle qu'elle est.
   it("le menu se calcule bien par repli sur la liste du Master", () => {
-    expect(APP).toContain("const allow=DISPO_ALLOW[drole]||DISPO_ALLOW.master;");
+    expect(APP).not.toContain("const allow=DISPO_ALLOW[drole]||DISPO_ALLOW.master;");
+    expect(APP).toContain("const allow=ansichtenVon(drole);");
     expect(NOTIF).toContain("DISPO_ALLOW[who.drole] || DISPO_ALLOW.master");
   });
+  // 02.09.2026 — la forme sûre a cessé d'être une FORME recopiée d'un fichier
+  // à l'autre : elle est devenue une AUTORITÉ, `roles.js#ansichtenVon`
+  // (`istProfil(drole) ? DISPO_ALLOW[drole] : []`). La serrure de la paie
+  // l'appelle, la Disposition aussi. C'est ce que ce garde-fou mesure
+  // désormais — un littéral recopié à trois endroits était justement la
+  // divergence que ce banc dénonçait.
   it("SAIN — la forme sûre existe et vit ailleurs dans la maison", () => {
-    expect(LOHNS).toContain("(DISPO_ALLOW[drole] || [])");
+    expect(ROLES).toContain("export const ansichtenVon = (drole) => (istProfil(drole) ? DISPO_ALLOW[drole] : []);");
+    expect(LOHNS).toContain("ansichtenVon(drole).includes(");
+    expect(ansichtenVon("controlling")).toEqual([]);
   });
   it("SAIN — « diagnose » reste la seule exception nommée : master et personne d'autre", () => {
     const porteurs = Object.keys(DISPO_ALLOW).filter((d) => DISPO_ALLOW[d].includes("diagnose"));
@@ -81,11 +101,15 @@ describe("R06 · garde-fou du banc — les lignes mesurées sont bien là", () =
 });
 
 describe("R06 · le repli d'un profil inconnu", () => {
-  it.fails("① le menu d'un profil que la matrice ignore ne contient pas le cockpit de l'Administrator", () => {
+  // ① et ② RÉPARÉS le 02.09.2026 (décision de Wilfrid, les 245) : la ligne
+  // du menu de la Disposition (App.jsx, cluster « app ») replie sur RIEN.
+  // ③ et ⑤ mesurent l'accueil (`roles.js#startAnsicht`) et la cloche
+  // (`notifications/logic.js`) : deux autres modules, deux autres mains.
+  it("① le menu d'un profil que la matrice ignore ne contient pas le cockpit de l'Administrator", () => {
     expect(allowVon(VERALTET)).not.toContain("diagnose");
   });
 
-  it.fails("② un profil inconnu n'hérite pas des soixante vues du Master", () => {
+  it("② un profil inconnu n'hérite pas des soixante vues du Master", () => {
     // Le socle commun de LECTURE (STATS_BASE) serait un repli défendable ;
     // la liste entière du Master ne l'est pas.
     expect(allowVon(VERALTET).length).toBeLessThanOrEqual(STATS_BASE.length + 4);
@@ -95,7 +119,10 @@ describe("R06 · le repli d'un profil inconnu", () => {
     expect(startAnsicht(VERALTET)).not.toBe(DROLE_START.master);
   });
 
-  it.fails("④ un profil RENOMMÉ ne devient pas Administrator en silence", () => {
+  // 02.09.2026 — décision de Wilfrid, les 245 : \`droleListe\` replie sur le
+  // profil VIDE. Cette preuve-là est réparée ; ①②③⑤ mesurent le repli du
+  // MENU (DISPO_ALLOW[inconnu] || DISPO_ALLOW.master), qui vit ailleurs.
+  it("④ un profil RENOMMÉ ne devient pas Administrator en silence", () => {
     // Règle métier : `droleListe` ne distingue pas « ce compte n'a aucun
     // rôle » (le compte fondateur) de « ce compte porte un rôle qui a
     // disparu ». Les deux atterrissent sur ["master"].

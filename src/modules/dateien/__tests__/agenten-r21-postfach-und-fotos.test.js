@@ -90,12 +90,12 @@ describe("R21 · le dossier et le jour annule (logic.js · postfachLn)", () => {
   //   -> { ohneLn: 1, ohneRe: 1, komplett: false }
   // L'ecran du Postfach reclame donc pour toujours un papier qui n'existera
   // jamais, et le dossier ne peut PLUS etre declare complet.
-  it.fails("le jour STORNIERT est compte comme un Lieferschein manquant (n°116 non applique au volet LN)", () => {
+  it("le jour STORNIERT est compte comme un Lieferschein manquant (n°116 non applique au volet LN)", () => {
     const volet = postfachLn(mkWeekStorno(), 0);
     expect(volet.ohneLn, "un jour annule ne doit aucun Lieferschein").toBe(0);
   });
 
-  it.fails("le dossier dont le seul jour travaille est complet ne se declare jamais komplett", () => {
+  it("le dossier dont le seul jour travaille est complet ne se declare jamais komplett", () => {
     const volet = postfachLn(mkWeekStorno(), 0);
     expect(volet.komplett, "lundi a LN+RE, mardi est annule : le dossier est complet").toBe(true);
   });
@@ -116,12 +116,12 @@ describe("R21 · state:baustellenfotos — retrait, repetition, trace", () => {
   // magasin : `{ "undefined": [] }`. Un dossier fantome est ne, sous le nom
   // d'un chantier qui n'existe pas, et il part au Backup (state:baustellenfotos
   // est dans backup.js l.16).
-  it.fails("retirer une photo sans Kasten ECRIT une cle fantome dans le magasin", async () => {
+  it("retirer une photo sans Kasten ECRIT une cle fantome dans le magasin", async () => {
     await dateienRepository.fotoLoeschen(undefined, "foto-1");
     expect(await dateienRepository.fotosList(), "un refus n'ecrit rien").toEqual({});
   });
 
-  it.fails("retirer une photo d'un dossier VIDE y cree un dossier vide (ecriture sans objet)", async () => {
+  it("retirer une photo d'un dossier VIDE y cree un dossier vide (ecriture sans objet)", async () => {
     await dateienRepository.fotoLoeschen(`${TAG}|9`, "foto-inconnue");
     expect(await dateienRepository.fotosList(), "rien n'a ete retire, rien ne doit etre ecrit").toEqual({});
   });
@@ -135,7 +135,7 @@ describe("R21 · state:baustellenfotos — retrait, repetition, trace", () => {
   //      meme auteur, meme seconde, et rien ne dit laquelle est la bonne.
   // La regle du lieu (R21 A6) : « UN exemplaire ou deux versions NOMMEES,
   // jamais un ecrasement muet » — deux jumeaux muets ne sont ni l'un ni l'autre.
-  it.fails("le double clic depose DEUX fois la meme photo, sans version ni nom qui les distingue", async () => {
+  it("le double clic depose DEUX fois la meme photo, sans version ni nom qui les distingue", async () => {
     const foto = { fileId: "foto-1", name: "Gleisbereich (vorher)", von: "Daniel Hebinger", ts: "2027-02-15T07:30:00Z" };
     await dateienRepository.fotoHinzufuegen(KEY, foto);
     await dateienRepository.fotoHinzufuegen(KEY, foto);
@@ -150,7 +150,7 @@ describe("R21 · state:baustellenfotos — retrait, repetition, trace", () => {
   // `statusSetzen(dateiId, status, bearbeiter)`, en a une. Quand une photo de
   // chantier disparait, plus rien dans l'application ne dit qui l'a retiree.
   // REGLE METIER : la maison doit dire si le Verlauf des photos est du.
-  it.fails("A13 · la porte de retrait des photos ne peut meme pas recevoir le nom de qui retire", () => {
+  it("A13 · la porte de retrait des photos ne peut meme pas recevoir le nom de qui retire", () => {
     const sig = (REPO_SRC.match(/async fotoLoeschen\(([^)]*)\)/) || [])[1] || "";
     expect(sig, "le depot dit `von`, le retrait ne dit personne").toMatch(/wer|bearbeiter|akteur/);
   });
@@ -190,8 +190,16 @@ describe("R21 · A10 · la cle `tag|bi` et la suppression d'un Kasten", () => {
   //      et la cle `|1` designe desormais Berlin Ost : les photos de Mannheim
   //      s'affichent dans le dossier de Berlin, celles de Berlin (cle |2) ne
   //      s'affichent nulle part.
-  it.fails("A10 · le SaatPanel retire des Kästen sans la cascade : les photos glissent de chantier", () => {
-    expect(SAAT_SRC, "le geste existe bien").toMatch(/w\.blocks\.splice\(i, 1\)/);
+  // REPARE le 02.09.2026 (agents, cluster einsatzsteuerung) : la purge du
+  // SaatPanel construit desormais un `baustellenLoeschplan` (par TITRE) et
+  // appelle `baustelleSidecarsLoeschen` avant de retirer les blocs d'apres CE
+  // plan — les photos suivent leur chantier.
+  // La premiere assertion pinglait le GESTE DEFECTUEUX (`w.blocks.splice(i,1)`)
+  // ; repare, ce geste n'existe plus. Elle mesure donc maintenant la REGLE :
+  // le retrait passe par le plan de suppression, jamais par un splice aveugle.
+  it("A10 · le SaatPanel retire des Kästen sans la cascade : les photos glissent de chantier", () => {
+    expect(SAAT_SRC, "le retrait passe par le plan de suppression, pas par un splice aveugle")
+      .toMatch(/baustellenLoeschplan\(/);
     expect(SAAT_SRC, "qui deplace les Kästen doit reindexer les sidecars a cle `tag|bi`")
       .toMatch(/baustelleSidecarsLoeschen|remapPipeKey|baustellenfotos/);
   });

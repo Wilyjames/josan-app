@@ -30,7 +30,7 @@
 //  statut ; motif lorsqu'il est obligatoire ». Jamais l'implémentation.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { MEM, setDemo } from "../lib/storage.js";
 // les VRAIS voisins : le journal universel et son lecteur, non mockés.
 import { setVerlaufAkteur, verlaufListe, EVENTLOG_KEY } from "../lib/verlauf.js";
@@ -121,6 +121,88 @@ function schreibtOhneSpur(src) {
   return [...new Set(out)];
 }
 
+// ------------------------------------------------------------
+//  02.09.2026 — décision de Wilfrid, les 245 : la garde ⑦ balaie DÉSORMAIS
+//  les VINGT-TROIS repositories de src/modules.
+//
+//  Elle remplace la règle posée le 15.08, qui ne nommait la dette que pour
+//  DEUX fichiers — « const MAT = NETT("../modules/material/repository.js") »
+//  et « const VERW = …/verwaltung/… », seules sources lues par la clause ⑦.
+//  Vingt-et-un repositories pouvaient donc devenir muets sans qu'un banc de
+//  la maison ne rougisse (koordination.todoLoeschen, statistik.
+//  kostenmodellSetzen, fuhrpark.loeschen…). MAT et VERW restent lus tels
+//  quels par la clause ⑥ : rien de l'ancienne garde n'est perdu, elle est
+//  élargie.
+// ------------------------------------------------------------
+
+/** { modul: [méthodes muettes] } sur TOUT le dossier modules/, plus la liste
+ *  des repositories effectivement lus — un détecteur qui ne lit rien ne garde
+ *  rien, et doit le dire. */
+function balayeAlleRepositories() {
+  const gelesen = []; const stumm = {};
+  for (const mod of readdirSync(new URL("../modules/", import.meta.url))) {
+    let src;
+    try { src = NETT(`../modules/${mod}/repository.js`); } catch { continue; }
+    gelesen.push(mod);
+    const ohne = schreibtOhneSpur(src);
+    if (ohne.length) stumm[mod] = ohne;
+  }
+  return { gelesen, stumm };
+}
+
+// La DETTE CONNUE, module par module — nommée, pas cachée (I12). Trois
+// familles, les mêmes qu'au 15.08 :
+//  · un semis ou une lecture-écriture technique (uebersicht, standardTypen)
+//  · un journal PROPRE au module (medizinischOeffnen tient son log DSGVO,
+//    les Bewegungen ont le Journal Material)
+//  · et le vrai reste à faire, désormais visible partout : suppressions de
+//    koordination, décisions de kraftstoff, cascades de fuhrpark…
+// Les agents de chaque module vident leur ligne ; la garde, elle, interdit
+// d'en AJOUTER une nouvelle sans la déclarer ici.
+const BEKANNT_MATERIAL = ["uebersicht", "bewegungBuchen", "vorschlagEntscheiden",
+  "bewegungLoeschen", "bewegungenLeeren", "qrEinzelKategorieSetzen",
+  "rueckgabeEinreichen", "rueckgabeEntscheiden"];
+const BEKANNT_VERWALTUNG = ["dokumentTypSpeichern", "standardTypenSicherstellen",
+  "medizinischOeffnen", "urlaubSpeichern", "urlaubVerbuchen", "einsatzFreigabeAnfordern",
+  "urlaubStornieren", "funktionenSetzen", "psaArtikelSpeichern", "psaArtikelLoeschen",
+  "psaBestellungSpeichern", "psaBestellungLiefern", "psaBestellungLoeschen"];
+const BEKANNT = {
+  material: BEKANNT_MATERIAL,
+  verwaltung: BEKANNT_VERWALTUNG,
+  abschluss: ["schliessen", "oeffnen"],
+  anschlaege: ["loeschen", "alsGelesen", "migriereVomLegacy"],
+  antraege: ["checkinBuchen", "tauschUmsetzen"],
+  bestaetigung: ["erfassen"],
+  chat: ["senden", "alsGelesen", "bloeckeVerschieben"],
+  dateien: ["statusSetzen", "fotoHinzufuegen"],
+  datencenter: ["einstellungenSpeichern"],
+  durchfuehrung: ["alleDurchgefuehrt"],
+  fuhrpark: ["speichern", "zuordnungPeriodeSpeichern", "zuordnungPeriodeBearbeiten",
+    "zuordnungPeriodeLoeschen", "einstellungenSpeichern", "ereignisSpeichern",
+    "ereignisLoeschen", "kfzKostenSpeichern", "kfzKostenLoeschen", "versicherungSpeichern",
+    "loeschen", "versicherungLoeschen", "fuehrerscheinSetzen", "fahrzeugDokumentAnlegen",
+    "fahrzeugDokumentLoeschen", "fahrzeugAnfrageStellen", "fahrzeugAnfrageErledigen",
+    "protokollAnlegen", "panneMelden", "panneStatusSetzen"],
+  koordination: ["todoSpeichern", "todoStatus", "todoOrganisation",
+    "todoOrganisationAkzeptieren", "todoNachricht", "todoLoeschen", "zielSpeichern",
+    "zielStatus", "zielLoeschen", "berichtSpeichern", "berichtLoeschen"],
+  kraftstoff: ["einreichen", "belegEinreichen", "tankbelegDirektAnlegen",
+    "tankbelegDirektLoeschen", "belegPruefen", "lohnabzugVorschlagen",
+    "lohnabzugBestaetigen", "lohnabzugAblehnen", "aufrechnungFreischalten", "erinnern",
+    "chatSenden", "rueckzahlungAnfordern", "rueckzahlungErledigen", "lohnabzuege"],
+  ln: ["einreichen", "entfernen"],
+  lohn: ["konfigSetzen"],
+  notation: ["bewertungHinzufuegen", "bewertungZuruecknehmen", "stellungnahmeSpeichern",
+    "stellungnahmeStatus", "stellungnahmeLoeschen"],
+  // `_setStatus` et `_setStatusErstmals` sont les deux helpers PRIVÉS du même
+  // statut-de-lecture par destinataire (souligné en tête = hors surface) ; la
+  // trace, si elle manque, se pose chez leurs appelants (bestaetigen, ablehnen).
+  notifications: ["sendeAlle", "_setStatus", "_setStatusErstmals", "markAlleGelesen",
+    "erinnern", "zurueckziehen", "sende", "zurueckziehenAlle"],
+  statistik: ["kostenmodellSetzen", "kostenmodellZuruecksetzen", "zuordnungSetzen",
+    "eigeneKostenSpeichern", "eigeneKostenLoeschen"],
+};
+
 describe("n°158 · KETTE — la trace voyage jusqu'au lecteur du Verlauf", () => {
   it("④ repository → journal → LECTEUR : l'acte est relu par verlaufListe, avec ses champs", async () => {
     const a = await materialRepository.inventarSpeichern({ name: "P-Bank-Kette", kategorie: "werkzeug", bestand: 2 });
@@ -150,23 +232,16 @@ describe("n°158 · KETTE — la trace voyage jusqu'au lecteur du Verlauf", () =
       expect(schreibtOhneSpur(VERW), `verwaltung.${f} a reperdu sa trace`).not.toContain(f);
   });
 
-  it("⑦ la dette restante est NOMMÉE — aucune nouvelle écriture muette ne s'ajoute", () => {
-    // Ces fonctions écrivent encore sans trace. La liste est le travail qui
-    // reste (I12) : on la lit, on ne l'arrondit pas. Trois familles :
-    //  · un semis ou une lecture-écriture technique (uebersicht, standardTypen)
-    //  · un journal PROPRE au module (medizinischOeffnen tient son log DSGVO,
-    //    les Bewegungen ont le Journal Material)
-    //  · et le vrai reste à faire : Urlaub, PSA, Funktionen, Dokumenttypen.
-    const BEKANNT_MATERIAL = ["uebersicht", "bewegungBuchen", "vorschlagEntscheiden",
-      "bewegungLoeschen", "bewegungenLeeren", "qrEinzelKategorieSetzen",
-      "rueckgabeEinreichen", "rueckgabeEntscheiden"];
-    const BEKANNT_VERWALTUNG = ["dokumentTypSpeichern", "standardTypenSicherstellen",
-      "medizinischOeffnen", "urlaubSpeichern", "urlaubVerbuchen", "einsatzFreigabeAnfordern",
-      "urlaubStornieren", "funktionenSetzen", "psaArtikelSpeichern", "psaArtikelLoeschen",
-      "psaBestellungSpeichern", "psaBestellungLiefern", "psaBestellungLoeschen"];
-    const neuM = schreibtOhneSpur(MAT).filter((f) => !BEKANNT_MATERIAL.includes(f));
-    const neuV = schreibtOhneSpur(VERW).filter((f) => !BEKANNT_VERWALTUNG.includes(f));
-    expect(neuM, `material : écriture muette non déclarée — ${neuM.join(", ")}`).toEqual([]);
-    expect(neuV, `verwaltung : écriture muette non déclarée — ${neuV.join(", ")}`).toEqual([]);
+  it("⑦ la dette restante est NOMMÉE — aucune nouvelle écriture muette ne s'ajoute, dans AUCUN repository", () => {
+    const { gelesen, stumm } = balayeAlleRepositories();
+    // Un détecteur muet garderait tout et ne prouverait rien : on vérifie
+    // d'abord qu'il a bien ouvert les repositories du dossier modules/.
+    expect(gelesen.length, `le détecteur n'a lu que ${gelesen.length} repositories`).toBeGreaterThan(15);
+    expect(gelesen, "material n'est plus lu").toContain("material");
+    expect(gelesen, "verwaltung n'est plus lu").toContain("verwaltung");
+    const neu = [];
+    for (const [mod, fns] of Object.entries(stumm))
+      for (const f of fns) if (!(BEKANNT[mod] || []).includes(f)) neu.push(`${mod}.${f}`);
+    expect(neu, `écriture muette non déclarée — ${neu.join(", ")}`).toEqual([]);
   });
 });

@@ -20,6 +20,7 @@ import {
   notationFuerMa, SCHULD_WORT, NOTE_START,
 } from "../logic.js";
 import { schichtBereitschaft } from "../../../lib/bereitschaft.js";
+import { verlaufListe } from "../../../lib/verlauf.js";
 
 const lade = async () => notationRepository.uebersicht();
 const malus = (S, maId, refId) => S.bewertungEreignisse.filter((e) =>
@@ -187,5 +188,66 @@ describe("Niveau 1 — le signalement suit l'homme", () => {
     const br = schichtBereitschaft({ personen: [{ name: "Anna", bestaetigt: true }], zeitOk: true });
     expect(br.checks.some((c) => c.bereich === "hinweis")).toBe(false);
     expect(br.prozent).toBe(100);
+  });
+});
+
+// ============================================================
+//  LA DÉCISION LAISSE UNE TRACE — 02.09.2026, agents (doctrine n°158).
+//  « schuldEntscheiden declare un homme fautif et note son malus sans une
+//  ligne au Verlauf » : le malus tombait, et six mois plus tard le journal
+//  universel ne savait ni qui avait tranché, ni quand, ni pourquoi.
+//  Ce banc lit le VRAI journal (state:eventlog), pas le texte de la source.
+// ============================================================
+describe("Schuldfrage — la décision passe par le Verlauf universel", () => {
+  beforeEach(() => {
+    for (const k of Object.keys(MEM)) delete MEM[k];
+    if (notificationsRepository._resetDemo) notificationsRepository._resetDemo();
+  });
+
+  const anlegen = () => notationRepository.stellungnahmeSpeichern({
+    baustelle: "Speyer Bf", betreff: "Warnkleidung nicht getragen",
+    verursacher: ["m1"], erstelltVon: "einsatzleiter" });
+
+  const spuren = async () => (await verlaufListe("notation"))
+    .filter((e) => e.aktion === "schuldfrage_entschieden");
+
+  it("« verschuldet » nomme QUI a tranché, POURQUOI, et le point retiré", async () => {
+    const s = await anlegen();
+    await notationRepository.schuldEntscheiden({ id: s.id, mitarbeiterId: "m1",
+      entscheidung: "verschuldet", begruendung: "Weste im Auto gelassen",
+      entschiedenVon: "Wilfrid Nya" });
+    const [ev] = await spuren();
+    expect(ev, "la décision qui fait bouger une note doit s'écrire au Verlauf").toBeTruthy();
+    expect(ev.akteur).toBe("Wilfrid Nya");
+    expect(ev.ts, "le cahier §1 : chaque événement est précisément daté").toBeTruthy();
+    expect(ev.grund).toBe("Weste im Auto gelassen");
+    expect(ev.vorher).toBe("offen");
+    expect(ev.nachher).toBe("verschuldet");
+    expect(ev.ref.stellungnahmeId).toBe(s.id);
+    expect(ev.ref.mitarbeiterId).toBe("m1");
+    // Le chiffre de la trace est CELUI de l'événement de note, jamais un
+    // second calcul : une seule autorité pour un même point.
+    const S = await lade();
+    expect(ev.details.malus).toBe(malus(S, "m1", s.id)[0].delta);
+    expect(ev.details.bewertungId).toBe(malus(S, "m1", s.id)[0].id);
+  });
+
+  it("le RETRAIT se trace aussi : rendre le point n'est pas moins grave que le prendre", async () => {
+    const s = await anlegen();
+    await notationRepository.schuldEntscheiden({ id: s.id, mitarbeiterId: "m1",
+      entscheidung: "verschuldet", begruendung: "Weste im Auto gelassen",
+      entschiedenVon: "Wilfrid Nya" });
+    await notationRepository.schuldEntscheiden({ id: s.id, mitarbeiterId: "m1",
+      entscheidung: "offen", begruendung: "Zeuge widerspricht",
+      entschiedenVon: "Wilfrid Nya" });
+    const alle = await spuren();
+    expect(alle).toHaveLength(2);
+    const rueck = alle[0]; // verlaufListe rend le plus récent d'abord
+    expect(rueck.vorher).toBe("verschuldet");
+    expect(rueck.nachher).toBe("offen");
+    expect(rueck.details.malus, "plus aucun point posé").toBe(0);
+    expect(rueck.details.zurueckgenommen, "le malus a bien été repris").toBe(true);
+    const S = await lade();
+    expect(malus(S, "m1", s.id)).toEqual([]);
   });
 });

@@ -88,9 +88,15 @@ export async function offeneFakten() {
 
 /**
  * Le balayage. Rend ce qu'il a fait, en toutes lettres :
- *   { entfernt: [{id, titel}], geprueft: n, uebersprungen: n, familien: [] }
+ *   { entfernt: [{id, titel}], geprueft: n, uebersprungen: n,
+ *     gescheitert: n, familien: [] }
  * `uebersprungen` compte les cloches qu'on n'a PAS jugées — c'est le
  * chiffre honnête, celui qui empêche de croire que tout a été passé en revue.
+ * `gescheitert` compte celles qu'on a jugées RÉGLÉES et qu'on n'a pas su
+ * retirer (A7 — 02.09.2026, agents) : l'échec était avalé par le catch, le
+ * rapport n'en portait aucune trace, et l'écran en concluait « tous ont
+ * encore un dossier ouvert » — un message qui ment sur l'état de
+ * l'entreprise. Un chiffre honnête compte aussi ce qui est tombé.
  */
 export async function aufraeumenAusfuehren(meldungen = []) {
   const { fakten, gelesen } = await offeneFakten();
@@ -102,13 +108,18 @@ export async function aufraeumenAusfuehren(meldungen = []) {
   }
   const { erledigt } = meldungenAufraeumen(
     beurteilbar.map((n) => ({ ...n, typ: n.__typ, refId: n.__ref })), fakten);
-  const entfernt = [];
+  const entfernt = [], gescheitert = [];
   for (const m of erledigt) {
     try {
       await notificationsRepository.zurueckziehen(m.id);
       entfernt.push({ id: m.id, titel: m.titel || m.typ });
-    } catch (e) { console.warn("[aufraeumen] zurückziehen", m.id, e); }
+    } catch (e) {
+      // A7 : le geste est tombé, le fait reste RÉGLÉ. On le dit.
+      gescheitert.push({ id: m.id, titel: m.titel || m.typ });
+      console.warn("[aufraeumen] zurückziehen", m.id, e);
+    }
   }
   return { entfernt, geprueft: beurteilbar.length, uebersprungen: rest.length,
+    gescheitert: gescheitert.length,
     familien: PRUEFBARE.filter((p) => gelesen.includes(p.praefix)).map((p) => p.wort) };
 }

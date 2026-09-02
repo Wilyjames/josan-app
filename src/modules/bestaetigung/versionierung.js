@@ -115,7 +115,16 @@ export function relanceStufe({ stundenBisStart = null, bestaetigt = false,
   if (abgelehnt) return { stufe: "ersatz", wort: RELANCE_WORT.ersatz,
     text: "abgelehnt — Ersatz nötig",
     aktion: ersatzKandidaten.length ? `verfügbar: ${ersatzKandidaten.slice(0, 3).join(", ")}` : null };
-  if (h == null) return { stufe: "einfach", wort: RELANCE_WORT.einfach,
+  // « Une durée illisible (NaN) fait dire "noch früh genug" à l'escalade, et
+  // la puce de relance disparaît » (02.09.2026, agents). NaN échouait aux
+  // quatre comparaisons `h <=` comme au `h < 0`, et retombait sur le dernier
+  // `return` du barème — le plus rassurant : l'écran masquait alors la puce
+  // (UnbestaetigtBoard.jsx : `if (rel.stufe === "keine" && …) return null;`)
+  // pour un salarié qui n'avait rien confirmé. C'est le n°191 sous une autre
+  // forme : pas un bouton qui ne fait rien, une alerte qui ne s'allume pas.
+  // Une durée qu'on n'a pas su calculer n'est pas une durée longue : c'est une
+  // durée INCONNUE, et le cas « durée inconnue » est déjà écrit juste ici.
+  if (h == null || !Number.isFinite(h)) return { stufe: "einfach", wort: RELANCE_WORT.einfach,
     text: "noch nicht bestätigt", aktion: null };
   if (h < 0) return { stufe: "keine", wort: RELANCE_WORT.keine,
     text: "Schicht liegt in der Vergangenheit — nur der Einsatzleiter kann noch nachtragen",

@@ -603,7 +603,15 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
     }
     for (const l of (kfz.liste || [])) {
       if (!l || l.status !== "bestaetigt") continue;
-      if ((l.maName || "") !== name) continue;
+      // « La coupe carburant du Verlauf demande le nom BRUT, l'avance demande
+      // l'autorité » (02.09.2026, agents). Quinze lignes plus haut, la porte
+      // du Vorschuss applique déjà la loi du n°321/n°345 — `gleicherName` —
+      // pendant que celle-ci comparait deux chaînes brutes. Décision de
+      // Wilfrid du 26.08 (Wortlaut 169) : « Hans Müller » et « hans müller »
+      // sont le MÊME homme, PARTOUT. Les deux moitiés d'un seul montant
+      // posaient deux questions différentes : la coupe n'entrait jamais dans
+      // le Verlauf, et l'écran affichait une Auszahlung trop haute.
+      if (!gleicherName(l.maName, name)) continue;
       zu(l.monat, l.betrag);
     }
     // `key` est la clé de période : "2026-08" au mois, "2026" à l'année,
@@ -649,7 +657,16 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
   );
 
   const csv = () => {
-    const datei = `Josan_Verlauf_${name}_${periode}.csv`;
+    // « Deux mois du même homme sortent sous un seul nom de fichier »
+    // (02.09.2026, agents). Le nom se fabriquait à la main — hors de la porte
+    // des noms du n°241 — et portait `periode`, le MODE d'affichage
+    // (tag|woche|monat|jahr), jamais la période elle-même : août et septembre
+    // sortaient tous deux sous le MÊME nom de fichier, et le second arrivait
+    // chez le Steuerberater en « (1).csv ». La valeur juste était à
+    // deux lignes de là (le témoin voisin écrit déjà periodenKey). Et le nom
+    // n'était pas nettoyé : un « / » ou un « ; » entrait tel quel dans
+    // l'attribut download — lohnDateiname s'en charge aussi.
+    const datei = lohnDateiname(`Verlauf_${name}`, "monat", periodenKey(anker, periode));
     ladeCsv(datei, csvVerlauf(verlauf));
     // n°378 : le meme temoin qu'au Lohn-Monat. Ce fichier-ci nomme UN homme :
     // `ref` le porte, sinon la ligne ne dirait pas de qui la paie est sortie.
@@ -903,10 +920,25 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
     rundung: "Brutto-Rundung",
   };
   const konfigWert = (v) => (v === true ? "an" : v === false ? "aus" : v);
+  // « Le témoin de la règle de paie part avant le fait, et ne dépend pas de
+  // lui » (02.09.2026, agents). La trace s'écrivait AVANT `konfigSetzen`, sans
+  // try/catch et sans rien pour la retirer : hors ligne, quota plein ou 401 au
+  // miroir app_config, le Verlauf affirmait « aus → an » pendant que la règle
+  // de paie n'avait pas bougé — et la case déplace des euros (n°233 : 63,29 €
+  // mesurés sur une Schicht). Un témoin ne précède pas le fait : on écrit
+  // D'ABORD, on témoigne ENSUITE, et si l'écriture échoue, personne ne parle.
   const setKonfig = async (patch) => {
+    try {
+      await kf.konfigSetzen(patch);
+    } catch (e) {
+      // i18n : pas de nouvelle clef inventée ici — texte allemand nu, à
+      // traduire quand la clef sera posée dans src/i18n.js.
+      toast && toast("Konditionen nicht gespeichert — die Regel bleibt, wie sie war.");
+      throw e;
+    }
     for (const [k, v] of Object.entries(patch || {}))
       if (KONFIG_LABEL[k]) journal("lohn-regel geaendert", { regel: KONFIG_LABEL[k] }, konfigWert(konfig[k]), konfigWert(v));
-    await kf.konfigSetzen(patch); toast && toast(tt("Konditionen gespeichert"));
+    toast && toast(tt("Konditionen gespeichert"));
   };
 
   // n°104 : une case réglée = déviation CONSCIENTE du standard (n°64) ;

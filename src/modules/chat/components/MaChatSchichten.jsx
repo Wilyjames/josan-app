@@ -133,7 +133,10 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen 
   const anzahl = konv.list.length;
 
   // Marquer lu à l'ouverture / à l'arrivée de nouveaux messages.
-  useEffect(() => { if (nurLesen) return; chatRepository.alsGelesen(aktiv.konvId, michId); }, [aktiv.konvId, michId, anzahl, nurLesen]);
+  // 02.09.2026 (agents) : `alsGelesen` en mode tables LÈVE désormais quand le
+  // serveur refuse la quittance (hors ligne, 401) — cet effet n'attend rien,
+  // il doit donc absorber le rejet plutôt que de le laisser filer.
+  useEffect(() => { if (nurLesen) return; chatRepository.alsGelesen(aktiv.konvId, michId).catch((e) => console.warn("[chat] alsGelesen", e)); }, [aktiv.konvId, michId, anzahl, nurLesen]);
   useEffect(() => { endRef.current?.scrollIntoView?.({ block: "end" }); }, [anzahl]);
 
   const senden = async () => {
@@ -149,7 +152,9 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen 
         await saveFile(dateiId, pf);
         dateiName = pf.name;
       }
-      await konv.senden({ text: t, dateiId, dateiName });
+      // Q30 (02.09.2026, agents) : la même règle est portée par le repository ;
+      // on la lui redit, pour que la vue empruntée reste refusée des deux côtés.
+      await konv.senden({ text: t, dateiId, dateiName }, { nurLesen });
       setTxt(""); setAnhang(null);
     } catch (e) { console.warn("[chat] senden", e); }
     setBusy(false);
@@ -206,7 +211,10 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen 
 
       <div className="bubbles">
         {konv.list.length ? konv.list.map((m) => {
-          const mine = (michId && m.vonId === michId) || m.vonName === name;
+          // A13 (02.09.2026, agents) : `m.vonName === name` rendait TOUS les
+          // messages « miens » quand les deux côtés étaient nuls/vides — le
+          // repli par le nom n'a de sens que si le nom du lecteur existe.
+          const mine = (michId && m.vonId === michId) || (!!name && m.vonName === name);
           return (
             <div key={m.id} className={"bub" + (mine ? " me" : "")}>
               {!mine && <div className="bub-n"><Initialen name={m.vonName} size={20} />{m.vonName}</div>}

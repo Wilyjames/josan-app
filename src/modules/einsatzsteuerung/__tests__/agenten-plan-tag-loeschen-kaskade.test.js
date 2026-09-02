@@ -83,8 +83,15 @@ describe("PLAN · A10 — ce que la suppression d'un jour emporte, et ce qu'elle
   // vide, les cellules sont vides — et `b.mat` contient toujours trois
   // lignes `tag:2`, reservees a une Schicht qui n'existe plus. L'orphelin
   // survit a son parent (A10), et il survit dans le magasin que R11 lira.
-  it.fails("DEFAUT — le materiel du jour supprime survit au jour : la cascade ne touche jamais `.mat`", () => {
+  // REPARE le 02.09.2026 (agents, cluster app) : `delSchichtAusfuehren` filtre
+  // desormais `z.mat` sur le jour vide (App.jsx:2773). La preuve est retournee
+  // ici parce que le banc vit dans ce dossier — la reparation, elle, est dans
+  // App.jsx et appartient au cluster « app ».
+  it("DEFAUT — le materiel du jour supprime survit au jour : la cascade ne touche jamais `.mat`", () => {
+    // On epingle LE GESTE, pas la simple presence du mot « mat » : le proces
+    // verbal en parle aussi, et une mention ne vide rien.
     expect(DEL_AUSFUEHREN()).toMatch(/\.mat\b/);
+    expect(DEL_AUSFUEHREN()).toContain("z.mat=(z.mat||[]).filter(x=>!(x&&Number(x.tag)===d))");
   });
 
   // ---- LE DEFAUT ------------------------------------------------------
@@ -101,7 +108,7 @@ describe("PLAN · A10 — ce que la suppression d'un jour emporte, et ce qu'elle
   // un jour disparu, et il ne l'apprendra qu'en cherchant pourquoi le
   // magasin les compte encore dehors. C'est l'etalon n°326 dans l'autre
   // sens : la corbeille promet MOINS qu'elle ne fait.
-  it.fails("DEFAUT — la boite de confirmation ne nomme pas le materiel du jour qu'elle vide", () => {
+  it("DEFAUT — la boite de confirmation ne nomme pas le materiel du jour qu'elle vide", () => {
     expect(DEL_FRAGE()).toContain("b.mat");
   });
 
@@ -119,7 +126,7 @@ describe("PLAN · A10 — ce que la suppression d'un jour emporte, et ce qu'elle
   // ligne au Verlauf — ni qui, ni quand, ni quoi. Le meme geste fait
   // cellule par cellule (`setP` avec une valeur vide) laisse, lui, une ligne
   // `schicht_entfernt` par nom (App.jsx:3168).
-  it.fails("DEFAUT — supprimer une Schicht entiere n'ecrit aucun proces verbal au Verlauf", () => {
+  it("DEFAUT — supprimer une Schicht entiere n'ecrit aucun proces verbal au Verlauf", () => {
     expect(DEL_AUSFUEHREN()).toContain("logEreignis");
   });
 
@@ -132,8 +139,21 @@ describe("PLAN · A10 — ce que la suppression d'un jour emporte, et ce qu'elle
   // decoche le jour. La confirmation nomme les personnes, le jour se vide,
   // et les trois lignes `tag:2` de `b.mat` restent. Deux chemins, le meme
   // orphelin : c'est la marque d'une regle qui n'a pas d'autorite unique.
-  it.fails("DEFAUT — desactiver un jour laisse le meme materiel orphelin que le supprimer", () => {
+  // REPARE le 02.09.2026 — decision de Wilfrid, les 245 : « le materiel du
+  // jour desactive part avec lui ». Cela renverse la lecture qui excusait
+  // l'oubli (« le materiel est un enfant du KASTEN, `tag` n'est qu'une
+  // etiquette libre ») : cet etat reste normal quand un humain le pose, il ne
+  // l'est plus quand c'est le geste de desactivation qui le fabrique. Les deux
+  // chemins — supprimer et decocher — obeissent maintenant a la MEME regle,
+  // avec le meme predicat, et la boite de confirmation le dit (compte =
+  // annonce = retire). La reparation est dans App.jsx (cluster « app ») ; la
+  // preuve, elle, vit ici, avec son banc.
+  it("DEFAUT — desactiver un jour laisse le meme materiel orphelin que le supprimer", () => {
     expect(TOGGLE()).toMatch(/\.mat\b/);
+    expect(TOGGLE()).toContain("b.mat=(b.mat||[]).filter(x=>!(x&&Number(x.tag)===d))");
+    // n°158 : l'ecriture laisse sa ligne au Verlauf, et elle nomme le materiel.
+    expect(TOGGLE()).toContain('aktion:"tag_deaktiviert"');
+    expect(TOGGLE()).toContain("material:matDesTages.length");
   });
 });
 

@@ -67,40 +67,45 @@ function monatEuroGerundet() {
 const felder = (csv, i) => csv.split("\n")[i].split(";");
 
 describe("R01 · l'arrondi 'euro' et les portes de sortie", () => {
+  // 02.09.2026, REGLE RETENUE PAR WILFRID : arrondir l'Auszahlung SEULEMENT ;
+  // Brutto et Abzuege restent au centime ; « Brutto - Abzuege = Auszahlung »
+  // tient — la difference que l'arrondi cree porte son propre champ.
   it("l'etalon est bien celui d'un mois arrondi a l'euro", () => {
     const res = monatEuroGerundet();
     expect(res.rows[0].abzuege).toBe(6.98);
-    // mitAbzuegen part du montant ARRONDI — c'est ce que la maison verse.
-    expect(res.rows[0].auszahlung).toBe(196.02);
     expect(res.rows[0].brutto).toBe(202.51);
+    // 202,51 - 6,98 = 195,53 ; l'arrondi 'euro' ne porte QUE la sortie.
+    expect(res.rows[0].auszahlung).toBe(196);
+    expect(res.rows[0].rundung).toBe(0.47);
   });
 
-  it.fails("① la ligne du CSV du mois ne s'additionne pas : Brutto - Abzuege doit valoir Auszahlung", () => {
+  it("① la ligne du CSV du mois s'additionne : Brutto - Abzuege + Rundung = Auszahlung", () => {
     const csv = csvMonat(monatEuroGerundet(), { mitarbeiter: [] }, null);
     // Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;
-    // AbwesenheitBezahlt;Brutto;Abzuege;Auszahlung;<vermerk...>
+    // AbwesenheitBezahlt;Brutto;Abzuege;Auszahlung;Rundung;<vermerk...>
     const l = felder(csv, 1);
-    const brutto = +l[7], abzuege = +l[8], auszahlung = +l[9];
+    const brutto = +l[7], abzuege = +l[8], auszahlung = +l[9], rundung = +l[10];
     expect(brutto).toBe(202.51);
     expect(abzuege).toBe(6.98);
-    expect(auszahlung).toBe(196.02);
-    // Mesure : 202,51 - 6,98 = 195,53 ≠ 196,02 — 0,49 EUR dans la meme ligne.
-    expect(rund2(brutto - abzuege)).toBe(auszahlung);
+    expect(auszahlung).toBe(196);
+    // La colonne Rundung dit OU sont passes les centimes : la ligne se lit.
+    expect(rundung).toBe(0.47);
+    expect(rund2(brutto - abzuege + rundung)).toBe(auszahlung);
   });
 
-  it.fails("② l'euro DECLARE au DATEV n'est pas l'euro VERSE", () => {
+  it("② l'euro DECLARE au DATEV est l'euro VERSE", () => {
     const res = monatEuroGerundet();
     const somme = rund2(datevZeilen(res, { mitarbeiter: [] })
       .reduce((s, z) => s + z.betrag, 0));
-    // Mesure : 135,00 + 16,88 + 50,63 - 6,98 = 195,53.
-    expect(somme).toBe(195.53);
-    expect(somme).toBe(res.rows[0].auszahlung); // 196,02 — l'ecart de l'arrondi
+    // 135,00 + 16,88 + 50,63 - 6,98 + 0,47 (Rundung) = 196,00.
+    expect(somme).toBe(196);
+    expect(somme).toBe(res.rows[0].auszahlung);
   });
 
-  it.fails("③ le fichier DATEV ne porte AUCUNE ligne pour l'arrondi qu'il subit", () => {
+  it("③ le fichier DATEV porte sa ligne pour l'arrondi qu'il subit", () => {
     const csv = csvDatev(monatEuroGerundet(), { mitarbeiter: [] }, null);
     const lohnarten = csv.split("\n").slice(1).filter(Boolean).map((z) => z.split(";")[4]);
-    expect(lohnarten).toEqual(["1000", "8100", "8101", "2000"]);
+    expect(lohnarten).toEqual(["1000", "8100", "8101", "2000", "2001"]);
     // Un mois arrondi a l'euro doit pouvoir dire OU sont passes les 0,49 EUR.
     expect(lohnarten.some((la) => la !== "1000" && la !== "8100"
       && la !== "8101" && la !== "2000")).toBe(true);
@@ -123,6 +128,7 @@ describe("R01 · l'arrondi 'euro' et les portes de sortie", () => {
     }, new Map([["P-R01-RUNDUNG", 6.98]]));
     const l = felder(csvMonat(res, { mitarbeiter: [] }, null), 1);
     expect(rund2(+l[7] - +l[8])).toBe(+l[9]);
+    expect(+l[10], "sans arrondi, aucun centime a expliquer").toBe(0);
     const somme = rund2(datevZeilen(res, { mitarbeiter: [] }).reduce((s, z) => s + z.betrag, 0));
     expect(somme).toBe(res.rows[0].auszahlung);
   });

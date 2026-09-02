@@ -46,12 +46,16 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
   //  le retour l'est. Sans numéro d'unité les deux valent `null`, et
   //  rien ne change pour les articles non numérotés.
   // ------------------------------------------------------------------
+  //  02.09.2026, agents — « le juge de l'écran ignore le plafond du comptoir
+  //  sur le numéro d'unité QR » : l'unité dont le NUMÉRO dépasse le Bestand
+  //  était refusée au dernier clic seulement. On passe donc l'ARTICLE au
+  //  juge : il porte les deux règles, et l'écran les dit toutes les deux.
   const einheitAusgabeFehler = useMemo(
-    () => einheitFehler({ artikelId: artikel.id, einheitNr, typ: "ausgabe" }, bewegungen),
-    [artikel.id, einheitNr, bewegungen]);
+    () => einheitFehler({ artikel, artikelId: artikel.id, einheitNr, typ: "ausgabe" }, bewegungen),
+    [artikel, einheitNr, bewegungen]);
   const einheitRueckgabeFehler = useMemo(
-    () => einheitFehler({ artikelId: artikel.id, einheitNr, typ: "rueckgabe" }, bewegungen),
-    [artikel.id, einheitNr, bewegungen]);
+    () => einheitFehler({ artikel, artikelId: artikel.id, einheitNr, typ: "rueckgabe" }, bewegungen),
+    [artikel, einheitNr, bewegungen]);
   const einheitSperre = einheitAusgabeFehler || einheitRueckgabeFehler;
   // Le refus d'UNITÉ passe devant celui d'ARTICLE : il est plus précis.
   // Tenir le cône n° 7 n'a jamais empêché de prendre le n° 8, et un

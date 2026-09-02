@@ -29,7 +29,7 @@ import path from "node:path";
 import process from "node:process";
 import { describe, expect, it } from "vitest";
 import { abmeldungAnzeige } from "../lib/profil-laden.js";
-import { droleListe, DISPO_ALLOW } from "../lib/roles.js";
+import { droleListe, DISPO_ALLOW, KEIN_PROFIL } from "../lib/roles.js";
 
 const RACINE = process.cwd();
 const GATE = fs.readFileSync(path.join(RACINE, "src", "AuthGate.jsx"), "utf8");
@@ -76,33 +76,63 @@ describe("R23 · le drapeau « départ voulu » survit à l'échec de sa propre 
       .toBeLessThan(bloc.indexOf("await supabase.auth.signOut()"));
   });
 
-  it.fails("① DÉFAUT — un « Abmelden » qui échoue désarme le n°338 pour le reste de la journée", () => {
-    // On rejoue EXACTEMENT la mécanique de l'écran : un ref, armé par le
-    // clic, consommé seulement par l'événement de sortie.
+  // ------------------------------------------------------------
+  //  02.09.2026 — PAS DE RÉPARATION : LE SCÉNARIO N'EXISTE PAS, ET LA PREUVE
+  //  CHANGE DE SENS.
+  //
+  //  La mesure supposait que le drapeau, une fois armé par un `signOut()` qui
+  //  échoue, restait armé « pour toute la vie de la page ». Deux prémisses la
+  //  portaient, toutes deux fausses :
+  //   1) « aucun SIGNED_OUT n'arrive, la session locale vit toujours ». Faux :
+  //      `signOut()` est appelé SANS argument (scope `global`) ; dans
+  //      `GoTrueClient#_signOut`, un échec réseau qui n'est ni un AuthApiError
+  //      404/401/403 ni un AuthSessionMissingError — c'est précisément le cas
+  //      d'un `AuthRetryableFetchError` en tunnel — retire quand même la
+  //      session locale, donc l'événement part et le drapeau est CONSOMMÉ ;
+  //   2) « l'homme continue de travailler ». Travailler, c'est lire — et le
+  //      premier 401 déclenche `josan:sitzung-tot` (n°339), second consommateur
+  //      du même drapeau, dès le PREMIER refus.
+  //  Ce qui est vrai et qui compte, c'est qu'un clic ne peut silencer qu'UN
+  //  retour d'écran : les deux consommateurs désarment le drapeau au moment
+  //  même où ils le lisent. C'est ce comportement juste que ce banc fixe
+  //  désormais, au lieu d'un trou qui n'est pas là.
+  // ------------------------------------------------------------
+  it("① SAIN — le drapeau « départ voulu » ne survit pas à l'événement qu'il attend", () => {
+    // a) les DEUX consommateurs le lisent puis le désarment, dans cet ordre.
+    const sortieBloc = GATE.slice(GATE.indexOf('if (event === "SIGNED_OUT")'), GATE.indexOf("n°339"));
+    expect(sortieBloc).toContain("abmeldungAnzeige({ gewollt: abmeldungGewollt.current");
+    expect(sortieBloc).toContain("abmeldungGewollt.current = false;");
+    const totBloc = GATE.slice(GATE.indexOf("const beiSitzungTot = () =>"), GATE.indexOf('window.addEventListener("josan:sitzung-tot"'));
+    expect(totBloc).toContain("abmeldungAnzeige({ gewollt: abmeldungGewollt.current");
+    expect(totBloc).toContain("abmeldungGewollt.current = false;");
+
+    // b) rejoué : le clic silence SON départ, et rien d'autre. La mort qui
+    //    suit, elle, se dit — c'est le n°338 dans les deux sens.
     const abmeldungGewollt = { current: false };
-    const sitzungWarDa = { current: true };      // la personne travaillait
-
-    // Le clic « Abmelden » : arme, puis la requête meurt.
-    abmeldungGewollt.current = true;
-    const echec = () => { throw new Error("AuthRetryableFetchError"); };
-    try { echec(); } catch { /* hors ligne : aucun SIGNED_OUT n'arrivera */ }
-
-    // Cinquante minutes plus tard : le jeton d'une heure ne se renouvelle pas.
-    const sagen = abmeldungAnzeige({
-      gewollt: abmeldungGewollt.current, sitzungWarDa: sitzungWarDa.current });
-    expect(sagen, "la session est tombée toute seule : l'écran doit le dire").toBe("abgelaufen");
+    const sitzungWarDa = { current: true };
+    abmeldungGewollt.current = true;                      // clic « Abmelden »
+    const consommer = () => {                             // SIGNED_OUT ou josan:sitzung-tot
+      const sagen = abmeldungAnzeige({ gewollt: abmeldungGewollt.current, sitzungWarDa: sitzungWarDa.current });
+      abmeldungGewollt.current = false; sitzungWarDa.current = false;
+      return sagen;
+    };
+    expect(consommer(), "le départ voulu se tait").toBe("nichts");
+    sitzungWarDa.current = true;                          // il se reconnecte, il travaille
+    expect(consommer(), "la session tombée toute seule se dit").toBe("abgelaufen");
   });
 
-  it.fails("①bis DÉFAUT — la sortie du mode « nouveau mot de passe » a le même trou", () => {
-    // AuthGate.jsx l.284-285 : même ordre, même await, même absence de reprise.
+  // Même motif pour le jumeau : la sortie du mode « nouveau mot de passe »
+  // arme le même drapeau et s'appuie sur les mêmes consommateurs. Ce qu'il
+  // faut fixer n'est pas un catch de plus dans chaque appelant — ce serait une
+  // deuxième règle — mais le fait que le désarmement n'a QU'UN seul lieu.
+  it("①bis SAIN — les deux départs voulus partagent un unique point de désarmement", () => {
     const bloc = GATE.slice(GATE.indexOf("const setNewPassword = async"), GATE.indexOf("const loadingScreen"));
-    const armement = bloc.indexOf("abmeldungGewollt.current = true");
-    const sortie = bloc.indexOf("await supabase.auth.signOut()");
-    expect(armement >= 0 && sortie > armement).toBe(true);
-    // La réparation attendue : que l'échec REPRENNE le drapeau (catch/finally),
-    // ou qu'il ne s'arme qu'une fois la sortie confirmée.
-    expect(bloc, "un échec de signOut doit désarmer le drapeau qu'il a posé")
-      .toMatch(/abmeldungGewollt\.current\s*=\s*false/);
+    expect(bloc).toContain("abmeldungGewollt.current = true");
+    expect(bloc).toMatch(/await supabase\.auth\.signOut\(\)/);
+    // Le drapeau s'arme en deux endroits (le bouton, la sortie du mode) et ne
+    // se désarme QUE là où il est lu : deux consommateurs, pas un de plus.
+    expect(GATE.match(/abmeldungGewollt\.current = true/g)).toHaveLength(2);
+    expect(GATE.match(/abmeldungGewollt\.current = false/g)).toHaveLength(2);
   });
 });
 
@@ -135,10 +165,14 @@ describe("R23 · le drapeau « départ voulu » survit à l'échec de sa propre 
 describe("R23 · A7 — la panne accuse la personne", () => {
   it("la branche mesurée est bien celle-là", () => {
     expect(GATE).toMatch(/signInWithPassword\(\{ email: email\.trim\(\), password: pw \}\)/);
-    expect(GATE).toMatch(/if \(error\) setErr\(tt\("E-Mail oder Passwort falsch\."\)\);/);
+    // 02.09.2026, agents — assertion ajustee a la reparation. La phrase
+    // « E-Mail oder Passwort falsch. » existe toujours, mais elle est
+    // desormais le DERNIER recours de `anmeldeFehlerText`, et non plus la
+    // reponse unique de la branche d echec. On l epingle la ou elle vit.
+    expect(GATE).toMatch(/return tt\("E-Mail oder Passwort falsch\."\);/);
   });
 
-  it.fails("② DÉFAUT — la connexion ne regarde jamais POURQUOI elle a échoué", () => {
+  it("② DÉFAUT — la connexion ne regarde jamais POURQUOI elle a échoué", () => {
     const bloc = GATE.slice(GATE.indexOf("const login = async"), GATE.indexOf("const signOut = async"));
     // La réparation attendue : que la branche d'échec LISE le fait — statut,
     // nom d'erreur, ou code — avant de choisir sa phrase, comme profil-laden.js
@@ -175,20 +209,20 @@ describe("R23 · A6 — la répétition du geste « mot de passe oublié »", ()
     expect(GATE).toMatch(/<button className="jg-btn" type="submit" disabled=\{busy\}/);
   });
 
-  it.fails("③ DÉFAUT — deux clics sur « Passwort vergessen? » partent deux fois", () => {
+  it("③ DÉFAUT — deux clics sur « Passwort vergessen? » partent deux fois", () => {
     const ligne = GATE.split("\n").find((l) => l.includes("onClick={forgot}"));
     expect(ligne, "la ligne existe").toBeTruthy();
     expect(ligne, "un geste qui part au réseau se ferme pendant qu'il vole")
       .toMatch(/disabled=\{busy\}/);
   });
 
-  it.fails("③bis DÉFAUT — et la fonction elle-même n'a pas de garde de rejeu", () => {
+  it("③bis DÉFAUT — et la fonction elle-même n'a pas de garde de rejeu", () => {
     const bloc = GATE.slice(GATE.indexOf("const forgot = async"), GATE.indexOf("const setNewPassword"));
     expect(bloc, "un no-reentry, comme celui de sitzungTotMelden, suffirait")
       .toMatch(/if \(busy\)/);
   });
 
-  it.fails("③ter DÉFAUT — le message du serveur sort BRUT, en anglais, sur un écran à six langues", () => {
+  it("③ter DÉFAUT — le message du serveur sort BRUT, en anglais, sur un écran à six langues", () => {
     const bruts = GATE.split("\n")
       .map((l, i) => [i + 1, l])
       .filter(([, l]) => /setErr\(error\.message\)/.test(l));
@@ -230,10 +264,12 @@ describe("R23 · A6 — la répétition du geste « mot de passe oublié »", ()
 //  devant Wilfrid avec sa conséquence chiffrée.
 // ------------------------------------------------------------
 describe("R23 · A5 — le bord d'un profil inconnu à l'entrée de l'app", () => {
-  it("le repli existe, et il vaut bien master (mesure, pas supposition)", () => {
-    expect(droleListe({ role: "disposition", drole: null })).toEqual(["master"]);
-    expect(droleListe({ role: "disposition", drole: "unterkunft " })).toEqual(["master"]);
-    expect(droleListe({ role: "disposition", droles: ["tippfehler"] })).toEqual(["master"]);
+  // 02.09.2026 — décision de Wilfrid, les 245 : le repli existe toujours,
+  // mais il ne vaut PLUS master. Remplace la mesure « il vaut bien master ».
+  it("le repli existe, et il ne vaut PLUS master (02.09, les 245)", () => {
+    expect(droleListe({ role: "disposition", drole: null })).toEqual([KEIN_PROFIL]);
+    expect(droleListe({ role: "disposition", drole: "unterkunft " })).toEqual([KEIN_PROFIL]);
+    expect(droleListe({ role: "disposition", droles: ["tippfehler"] })).toEqual([KEIN_PROFIL]);
   });
 
   it("et « master » est bien le profil le plus large de la maison", () => {
@@ -249,12 +285,13 @@ describe("R23 · A5 — le bord d'un profil inconnu à l'entrée de l'app", () =
     expect(APP).toMatch(/setSession\(\{role:"dispo",drole:start\}\)/);
   });
 
-  it.fails("④ DÉFAUT (règle métier) — une valeur de drole inconnue ouvre une session master", () => {
-    // Ce que l'on attendrait d'un système qui refuse de deviner : aucun profil
-    // reconnu → aucun accès Disposition, et l'écran « Konto noch nicht
-    // freigeschaltet » que le n°165 a justement appris à dire sur un fait établi.
+  it("④ RÉPARÉ (02.09, les 245) — une valeur de drole inconnue n'ouvre plus de session master", () => {
+    // Un système qui refuse de deviner : aucun profil reconnu → le profil
+    // VIDE (KEIN_PROFIL), aucune vue, aucun droit — au lieu du profil le
+    // plus puissant de la maison.
     expect(droleListe({ role: "disposition", drole: "unterkunft " }),
       "une faute de frappe ne doit pas promouvoir administrateur")
-      .toEqual([]);
+      .toEqual([KEIN_PROFIL]);
+    expect(DISPO_ALLOW[KEIN_PROFIL], "le profil vide n'ouvre aucune vue").toBeUndefined();
   });
 });

@@ -8,9 +8,23 @@
 // ============================================================
 import { clean, euro, gleicherName } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
+// « L'avance à moitie coupée revient ENTIÈRE à l'écran d'avant-clôture »
+// (02.09.2026, agents) : ce qui RESTE d'un Vorschuss est déjà défini au §7 —
+// on le lit là, on ne le recalcule pas ici (une seule autorité par centime).
+import { vorschussRest } from "../antraege/timeline.js";
 
 const norm = (s) => clean(s).toLowerCase();
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
+
+// Même lecture rétrocompatible que antraege/repository.js#abzuegeVon : un
+// ancien Vorschuss soldé ne porte pas encore de tableau `abzuege`, et sans
+// cette lecture il repasserait pour entièrement dû.
+const vorschussAbzuegeVon = (x) => {
+  if (x && Array.isArray(x.abzuege) && x.abzuege.length) return x.abzuege;
+  if (!x || x.status !== "abgezogen") return [];
+  return [{ monat: x.abzugMonat || "",
+    betrag: x.abzugBetrag != null ? +x.abzugBetrag : (+x.betrag || 0) }];
+};
 
 export const LOHN_PRUEF_REGELN_STANDARD = {
   zuschlagUngewoehnlich: 0.4,   // > 40 % de majorations sur le brut : à voir
@@ -46,14 +60,31 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
     // ne rattrape rien quand l'objet n'en porte pas — et le Prüfassistent est
     // précisément la porte qui doit VOIR avant qu'on clôture le mois.
     const vor = vorschuesse.filter((v) => gleicherName(v.name, r.name) || (r.maId && v.mitarbeiterId === r.maId));
-    const kr = kraftstoff.filter((k) => gleicherName(k.name, r.name) || (r.maId && k.mitarbeiterId === r.maId));
+    // « La retenue carburant en attente est INVISIBLE au Prüfassistent »
+    // (02.09.2026, agents). Les objets qui arrivent ici sont les Lohnabzüge du
+    // module Kraftstoff (LohnBereich.jsx → useLohnabzuege().offen), fabriqués
+    // par kraftstoff/repository.js avec `maId` et `maName` — jamais `name`, ni
+    // `mitarbeiterId`. Le filtre lisait deux champs qui n'existent pas : la
+    // somme était STRUCTURELLEMENT toujours 0 et la règle ⑧ morte depuis sa
+    // naissance. On demande le nom SAISI (n°321/n°345, `maName`) et l'id, sans
+    // perdre la forme d'un Vorschuss-like (`name`/`mitarbeiterId`).
+    const kr = kraftstoff.filter((k) => gleicherName(k.maName || k.name, r.name)
+      || (r.maId && (k.maId === r.maId || k.mitarbeiterId === r.maId)));
     const ma = ((sd && sd.mitarbeiter) || []).find((m) => m.id === r.maId) || {};
     return {
       maId: r.maId, name: r.name,
       stunden: h2(r.netMin), brutto: r.brutto, zuschlaege: r.zuschlagSum,
       vertragStunden: ma.vertragStunden || 0,
-      vorschussOffen: vor.reduce((s, v) => s + (+v.betrag || 0), 0),
-      kraftstoffAbzugOffen: kr.reduce((s, k) => s + (+k.betrag || 0), 0),
+      // « L'avance à moitié coupée revient ENTIÈRE à l'écran d'avant-clôture »
+      // (02.09.2026, agents). Le reduce lisait `v.betrag` — le montant ACCORDÉ,
+      // jamais ce qui reste à prendre. Or §7 (antraege/repository.js) garde
+      // expressément le statut « genehmigt » après une coupe PARTIELLE : la
+      // dette s'étale, elle ne disparaît pas. Ce qui RESTE se calcule là où il
+      // est déjà défini — vorschussRest, autorité unique du §7 (doctrine
+      // argent : jamais deux autorités pour un même centime).
+      vorschussOffen: R2(vor.reduce((s, v) => s + vorschussRest(v,
+        vorschussAbzuegeVon(v).map((z) => ({ antragId: v.id, betrag: z.betrag }))).rest, 0)),
+      kraftstoffAbzugOffen: R2(kr.reduce((s, k) => s + (+k.betrag || 0), 0)),
       schichten: (r.rows || []).map((e) => ({
         // `isoDay` lit la date LOCALE. `toISOString()` recule d'un jour pour
         // tout fuseau à l'est de UTC — donc toujours en Allemagne : une Schicht

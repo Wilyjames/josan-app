@@ -182,7 +182,13 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                   title={(v.score && v.score.punkte || []).map((p) => `${p.p > 0 ? "+" : ""}${p.p} ${p.grund}`).join(" · ")}>
                   {(v.score && v.score.stufe) || tt("Vorschlag")}</span>
                 <span className="wchip slate">🕓 {v.uhrzeit || "—"}</span>
-                {v.abfahrtEmpfohlen && <span className="wchip slate" title={tt("empfohlene Abfahrt (Fahrzeit + 15 min Puffer)")}>🚪 {v.abfahrtEmpfohlen}</span>}
+                {/* 02.09.2026, agents : le départ qui tombe la veille était
+                    écrasé sur « 00:00 ». L'heure est maintenant vraie — elle
+                    doit donc dire de quel JOUR elle est, sinon elle ment
+                    autrement. Texte allemand sans tt : aucune clef existante
+                    ne le porte. */}
+                {v.abfahrtEmpfohlen && <span className="wchip slate" title={tt("empfohlene Abfahrt (Fahrzeit + 15 min Puffer)")}>🚪 {v.abfahrtEmpfohlen}
+                  {v.abfahrtVortag ? (v.abfahrtTageVorher > 1 ? ` (−${v.abfahrtTageVorher} Tage)` : " (Vortag)") : ""}</span>}
                 {v.simulation && <span className="wchip amber" title={tt("enthält unbestätigte Schichten — Simulation, nicht bestätigbar (§4)")}>{tt("Simulation")}</span>}
                 {v.kmErsparnis != null && <span className="wchip green">{`−${v.kmErsparnis} km · ${v.liter} L · `}{euro(v.betrag)}</span>}
                 {v.kmErsparnis == null && <span className="wchip amber">{tt("Ersparnis unbekannt — Adressen prüfen")}</span>}

@@ -27,11 +27,19 @@
 //  notification. Ici, c'est la DECISION elle-meme qui est mesuree.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import process from "node:process";
 import {
   zellenEntscheidung, personDerZelle, namensListe, leereZelle,
   sperrText, SPERRE, UNBEKANNT_TEXT,
 } from "../logic.js";
 import i18n from "../../../i18n.auto.js";
+
+// 02.09.2026, agents — le Verlauf du plan s'ecrit dans une fermeture de
+// composant React : elle ne s'importe pas. On lit donc le TEXTE de l'ecran,
+// comme les autres bancs de chaine du dossier.
+const APP = readFileSync(path.join(process.cwd(), "src", "legacy", "App.jsx"), "utf8");
 
 // Deux homonymes exacts (le cas du n°152, toujours vivant dans les
 // Stammdaten) et un troisieme homme, distinct.
@@ -100,11 +108,11 @@ describe("PLAN · A11 — la colonne qui decide de la paie n'a pas de temoin", (
   // et Anna reste affichee dans « gemeldet ». Personne n'est prevenu, et
   // App.jsx:3167-3176 n'ecrit aucune ligne au Verlauf, parce que ses deux
   // `if` lisent `e.entfernt` et `e.zugewiesen`, tous deux vides ici.
-  it.fails("DEFAUT — changer la personne PAYEE ne nomme personne a prevenir", () => {
+  it("DEFAUT — changer la personne PAYEE ne nomme personne a prevenir", () => {
     expect(ecrireAbgerechnet().zugewiesen).toBe("B1");
   });
 
-  it.fails("DEFAUT — et ne nomme personne comme retire, alors que la ligne a change de main", () => {
+  it("DEFAUT — et ne nomme personne comme retire, alors que la ligne a change de main", () => {
     expect(ecrireAbgerechnet().entfernt).toBe("Anna Müller");
   });
 });
@@ -146,7 +154,7 @@ describe("PLAN · A13 — l'echange de deux homonymes est un geste muet", () => 
   // Elle se presente au chantier. C'est exactement la panne que le
   // commentaire de `meldeEntfernt` dit fermer (« sinon il se presente au
   // chantier »), rouverte par l'homonymie.
-  it.fails("DEFAUT — l'homonyme remplace n'est pas nomme, donc jamais prevenu", () => {
+  it("DEFAUT — l'homonyme remplace n'est pas nomme, donc jamais prevenu", () => {
     expect(echanger().entfernt).toBe("Anna Müller");
   });
 });
@@ -165,12 +173,27 @@ describe("PLAN · A13 — les deux moities du Verlauf ne parlent pas la meme lan
   // cellule, le meme homme, et rien ne les relie a l'oeil : l'une le nomme,
   // l'autre l'immatricule. La rubrique A13 demande « qui a pose, qui a
   // retire » — la moitie de la reponse est illisible sans les Stammdaten.
-  it.fails("DEFAUT — la ligne « pose » immatricule la ou la ligne « retire » nomme", () => {
+  // 02.09.2026, agents — ASSERTION AJUSTEE. L'ancienne demandait
+  // `e.zugewiesen === e.name`, c'est-a-dire que la DECISION cesse de rendre
+  // un identifiant. Elle contredisait le garde-fou vert juste dessous
+  // (`e.zugewiesen` vaut « B1 », `e.name` vaut « Bernd Krause ») : aucune
+  // reparation ne pouvait faire passer les deux. Et l'identifiant a une
+  // raison d'etre — il leve l'homonymie a l'ecriture. Le defaut mesure n'est
+  // pas dans la decision, il est dans son LECTEUR : App.jsx choisissait la
+  // mauvaise moitie pour le Verlauf. C'est donc le lecteur qu'on mesure, sur
+  // le meme fait : la ligne « pose » ecrit desormais le NOM, comme la ligne
+  // « retire », et garde l'identifiant dans `details`, ou il ne trompe
+  // personne.
+  it("DEFAUT — la ligne « pose » immatricule la ou la ligne « retire » nomme", () => {
     const e = zellenEntscheidung({
       zelle: leereZelle(), feld: "gemeldet", wert: "Bernd Krause",
       stammdaten: SD, tuer: PORTE_OUVERTE,
     });
-    expect(e.zugewiesen).toBe(e.name);
+    // La decision SAIT le nom : les deux moities peuvent parler la meme langue.
+    expect(e.name).toBe("Bernd Krause");
+    // Et l'ecran l'ecrit : `nachher` est le NOM, `maId` garde l'identifiant.
+    expect(APP).toContain("nachher:e.name||e.zugewiesen");
+    expect(APP).toContain("maId:e.zugewiesen");
   });
 
   it("SAIN — la decision SAIT pourtant le nom : elle le rend dans `name`", () => {

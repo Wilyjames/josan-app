@@ -250,8 +250,14 @@ describe("rueckRepository — file de validation Einsatzleiter", () => {
   it("erinnern horodate les relances (stufe) sans toucher state:wa", async () => {
     const w = mkDemoWeek();
     MEM["state:wa"] = { [wKey(w.tag, "Franck Nami")]: "2026-07-15T10:00:00Z" };
-    await rueckRepository.erinnern(w.tag, ["Franck Nami", "Teddy Noumsi"]);
-    await rueckRepository.erinnern(w.tag, ["Franck Nami"]);
+    // 02.09.2026, agents — DEUX relances, donc deux INSTANTS. Les deux appels
+    // partaient sans `jetzt` et retombaient dans la même milliseconde : depuis
+    // que le rejeu du même geste ne pose plus qu'un rappel (règle retenue par
+    // Wilfrid), ce banc mesurait le double-clic, pas la relance du lendemain.
+    // Ce qu'il veut prouver — deux relances RÉELLES escaladent jusqu'à 3 —
+    // s'écrit avec les deux horodatages qu'elles ont dans la vie.
+    await rueckRepository.erinnern(w.tag, ["Franck Nami", "Teddy Noumsi"], new Date(2026, 6, 15, 12, 0));
+    await rueckRepository.erinnern(w.tag, ["Franck Nami"], new Date(2026, 6, 16, 9, 0));
     const { erinnerungen } = await rueckRepository.uebersicht(w.tag);
     expect(erinnerungen[wKey(w.tag, "Franck Nami")]).toHaveLength(2);
     expect(erinnerungen[wKey(w.tag, "Teddy Noumsi")]).toHaveLength(1);

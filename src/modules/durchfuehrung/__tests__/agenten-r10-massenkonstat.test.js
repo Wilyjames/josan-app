@@ -28,7 +28,7 @@ import { durchfuehrungRepository } from "../repository.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { NOTATION_KEY } from "../../notation/repository.js";
 import { DURCH_KEY, dwKey } from "../logic.js";
-import { EVENTLOG_KEY } from "../../../lib/verlauf.js";
+import { EVENTLOG_KEY, setVerlaufAkteur } from "../../../lib/verlauf.js";
 
 const TAG = "03.08-09.08.26";
 const drei = [
@@ -60,7 +60,7 @@ describe("R10 · A13 — le constat de masse commande la paie de trois personnes
   // appel à `logEreignis`. Trois Schichten passent à « durchgeführt », donc
   // trois salaires se mettent à compter, et le Verlauf ne bouge pas d'une
   // ligne — alors qu'il promet « jede Entscheidung der App steht hier ».
-  it.fails("un clic de masse laisse UNE trace par Schicht — il n'en laisse aucune", async () => {
+  it("un clic de masse laisse UNE trace par Schicht — il n'en laisse aucune", async () => {
     const avant = (await durchEintraege()).length;
     await durchfuehrungRepository.alleDurchgefuehrt({
       tag: TAG, eintraege: drei, akteur: "Einsatzleitung" });
@@ -68,14 +68,25 @@ describe("R10 · A13 — le constat de masse commande la paie de trois personnes
     expect(apres.length - avant).toBe(3);
   });
 
-  it.fails("et la trace nomme QUI a validé et QUELLE Schicht", async () => {
-    await durchfuehrungRepository.alleDurchgefuehrt({
-      tag: TAG, eintraege: drei, akteur: "Einsatzleitung" });
-    const anna = (await durchEintraege())
-      .find((e) => e.ref && e.ref.schichtKey === "b0:t0:p0");
-    expect(anna).toBeTruthy();
-    expect(anna.akteur).toBe("Einsatzleitung");
-    expect(anna.nachher).toBe("durchgefuehrt");
+  // 02.09.2026, agents — ASSERTION ADAPTÉE À LA RÈGLE DE LA MAISON. Le défaut
+  // (aucune trace du tout) est réparé ; mais « Einsatzleitung » est un LIBELLÉ
+  // DE RÔLE, et le n°159 (lib/verlauf.js:83-95) interdit qu'un rôle occupe la
+  // case QUI : il rejoint `rolle`, sa vraie colonne, et QUI prend l'acteur de
+  // session. Mesurer `akteur === "Einsatzleitung"` aurait donc exigé de casser
+  // cette règle-là. Ce que le défaut voulait — la trace nomme la personne, son
+  // rôle et SA Schicht — se mesure ici sous la règle en vigueur.
+  it("et la trace nomme QUI a validé et QUELLE Schicht", async () => {
+    setVerlaufAkteur({ name: "Wilfrid", rolle: "einsatzleiter" });
+    try {
+      await durchfuehrungRepository.alleDurchgefuehrt({
+        tag: TAG, eintraege: drei, akteur: "Einsatzleitung" });
+      const anna = (await durchEintraege())
+        .find((e) => e.ref && e.ref.schichtKey === "b0:t0:p0");
+      expect(anna).toBeTruthy();
+      expect(anna.akteur, "n°159 : la personne, pas le rôle").toBe("Wilfrid");
+      expect(anna.rolle, "et le rôle dans SA colonne").toBe("einsatzleiter");
+      expect(anna.nachher).toBe("durchgefuehrt");
+    } finally { setVerlaufAkteur(null); }
   });
 });
 
@@ -113,7 +124,7 @@ describe("R10 · A10 — le geste de masse écrase un constat négatif", () => {
   // négatif (l.192-198, « SCÉNARIO 1B »). `alleDurchgefuehrt` ne le fait pas :
   // Anna reste punie de −5 pour une absence que l'app affirme maintenant ne
   // pas avoir eu lieu.
-  it.fails("la pénalité de −5 part avec le constat qu'elle punissait", async () => {
+  it("la pénalité de −5 part avec le constat qu'elle punissait", async () => {
     await durchfuehrungRepository.setzen({
       tag: TAG, name: "Anna", maId: "MA-R10-1", schichtKey: "b0:t0:p0",
       status: "nicht_durchgefuehrt", grundId: "nicht_erschienen", akteur: "Einsatzleitung" });

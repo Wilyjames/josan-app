@@ -591,8 +591,20 @@ export function ruheVerstoesse(data,fromD,toD){
   allEinsaetze(data).forEach(e=>{if(!geplanteSchicht(e)||!e.monday)return;
     const d=dayDate(e.monday,e.tag);if(!d)return;
     const a=parseHM(e.von||""),b=parseHM(e.bis||"");if(a==null||b==null)return;
-    const s=new Date(d.getTime()+a*60000);let en=new Date(d.getTime()+b*60000);
-    if(en<=s)en=new Date(en.getTime()+86400000);
+    // 02.09.2026 — décision de Wilfrid, les 245 : LE JOUR SUIVANT SE CALCULE
+    // AVEC L'AUTORITÉ DES DATES (dayDate), JAMAIS 86 400 000 ms FIXES. Ce qui
+    // est remplacé : le passage au lendemain écrit en millisecondes, l.595.
+    // Une nuit de changement d'heure dure 23 ou 25 heures : l'ajout fixe
+    // faisait finir un poste 22:00–06:00 à 05:00 le 25.10.2026 — une heure de
+    // repos comptée en trop, le radar ArbZG muet pendant une violation
+    // réelle. dates.js l.109-111 avait déjà écrit la leçon.
+    // Et l'heure du poste est une heure D'HORLOGE : elle se pose sur le jour
+    // (setHours/setMinutes), elle ne s'ajoute pas au jour en millisecondes —
+    // sinon la même heure doublée du 25.10 la déplaçait encore.
+    const uhr=(basis,min)=>{const x=new Date(basis);x.setHours(0,0,0,0);x.setMinutes(min);return x;};
+    const s=uhr(d,a);let en=uhr(d,b);
+    if(en<=s){const dNach=dayDate(e.monday,e.tag+1);
+      en=dNach?uhr(dNach,b):new Date(en.getTime()+86400000);}
     // n°321 : le repos se juge PAR PERSONNE — un homme écrit de deux façons
     // formerait deux groupes, et la nuit qui les sépare cesserait d'être vue.
     const k=namensSchluessel(e.name);(byName[k]=byName[k]||[]).push({s,en,e});});

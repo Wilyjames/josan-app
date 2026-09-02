@@ -58,7 +58,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { kraftstoffRepository } from "../repository.js";
-import { genehmigteDesMonats, GENEHMIGT_STATUS, istGenehmigt } from "../logic.js";
+import { genehmigteDesMonats, GENEHMIGT_STATUS, istGenehmigt, periodenKey } from "../logic.js";
 import { kraftstoffPrognose } from "../plausibilitaet.js";
 
 beforeEach(() => { setDemo(true); Object.keys(MEM).forEach((k) => delete MEM[k]); });
@@ -113,11 +113,17 @@ describe("n°267 UNIT — la population de la prévision du mois", () => {
     }
   });
 
+  // 02.09.2026, agents — la coupe du mois passe désormais par `periodenKey`,
+  // la MÊME clé que `berichtAggregat` et que le `monthKey(heute)` de l'écran :
+  // elle lit la date LOCALE. Les instants de bord (23h59 UTC) tombaient donc
+  // dans le mois suivant à Berlin et faisaient dire au fixture le contraire de
+  // ce qu'il voulait dire. On les prend en milieu de journée : la borne
+  // mesurée reste « les autres mois restent dehors », sans dépendre du fuseau.
   it("le mois découpe sur le createdAt, et les autres mois restent dehors", () => {
     const liste = [
-      nAnfrage({ id: "aout", createdAt: "2026-08-31T23:59:59.999Z" }),
-      nAnfrage({ id: "juillet", createdAt: "2026-07-31T23:59:59.999Z" }),
-      nAnfrage({ id: "septembre", createdAt: "2026-09-01T00:00:00.000Z" }),
+      nAnfrage({ id: "aout", createdAt: "2026-08-31T12:00:00.000Z" }),
+      nAnfrage({ id: "juillet", createdAt: "2026-07-31T12:00:00.000Z" }),
+      nAnfrage({ id: "septembre", createdAt: "2026-09-01T12:00:00.000Z" }),
     ];
     expect(genehmigteDesMonats(liste, MOIS).map((a) => a.id)).toEqual(["aout"]);
   });
@@ -164,7 +170,10 @@ describe("n°267 KETTE — de la chaîne de production jusqu'à la prévision", 
   /** Ce que l'ÉCRAN reçoit, puis ce qu'il totalise. */
   async function monatDerScreen() {
     const lt = await kraftstoffRepository.leitstand();
-    const monat = String(lt.anfragen[0].createdAt || "").slice(0, 7);
+    // 02.09.2026, agents — l'écran envoie un `monthKey(heute)` LOCAL
+    // (lib/dates.js l. 128) ; la clé du mois se demande donc à `periodenKey`,
+    // et non plus au texte de l'horodatage (qui, lui, est en UTC).
+    const monat = periodenKey(lt.anfragen[0].createdAt, "monat");
     return genehmigteDesMonats(lt.anfragen, monat);
   }
 

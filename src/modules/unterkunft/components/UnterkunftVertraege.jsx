@@ -13,8 +13,8 @@ import { euro } from "../../../lib/format.js";
 import { monthKey, heuteIso as heute } from "../../../lib/dates.js";
 import { unterkunftVertragRepository, unterkunftZahlungRepository,
   unterkunftRegelnRepository } from "../repository.js";
-import { zahlungStatus, zahlungDifferenz, kuendigungsDeadline, vertragBezeichnung,
-  VERTRAG_ZYKLEN } from "../logic.js";
+import { zahlungStatus, zahlungDifferenz, zahlungVorgabe, kuendigungsDeadline,
+  vertragBezeichnung, VERTRAG_ZYKLEN } from "../logic.js";
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
@@ -63,9 +63,15 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
     } catch (e) { toast && toast(e.message, "err"); }
   };
   const erfassen = async (z) => {
+    // 02.09.2026, agents (R13) : la boîte proposait `zahlungDifferenz(z) ||
+    // z.betragSoll` — un `||` ne distingue pas « rien à payer » de « pas de
+    // valeur », et un mois soldé mis « In Klärung » se voyait reproposer le
+    // loyer ENTIER, que `erfassen` AJOUTE : mille euros encaissés deux fois,
+    // proposés par l'écran lui-même. `zahlungVorgabe` est la seule autorité
+    // du RESTE — 0 quand il n'y a plus rien à payer.
     const a = await frage({ titel: tt("Gezahlter Betrag €?"), text: z.monat || "",
       eingabe: { label: tt("Betrag €"), pflicht: true,
-        vorgabe: String(zahlungDifferenz(z) || z.betragSoll) }, okLabel: tt("Erfassen") });
+        vorgabe: String(zahlungVorgabe(z)) }, okLabel: tt("Erfassen") });
     if (!a || !a.ok) return;
     const betrag = String(a.text).replace(",", ".");
     if (!(+betrag > 0)) return;
@@ -147,7 +153,11 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                             <td className="r tnum">{zahlungDifferenz(z) !== 0 ? euro(zahlungDifferenz(z)) : "—"}</td>
                             <td><span className={"wchip " + (Z_FARBE[status] || "slate")}>{tt(status)}</span></td>
                             <td className="no-print" style={{ whiteSpace: "nowrap" }}>
-                              {status !== "Bezahlt" && <button className="linkbtn" onClick={() => erfassen(z)}>💶 {tt("erfassen")}</button>}
+                              {/* 02.09.2026, agents (R13) : le bouton n'était caché que sur
+                                  « Bezahlt ». Or « In Klärung » est une DÉCISION qui prime sur
+                                  les montants : un mois soldé au centime gardait sa boîte
+                                  d'encaissement. C'est le RESTE qui décide, pas le seul mot. */}
+                              {status !== "Bezahlt" && zahlungVorgabe(z) > 0 && <button className="linkbtn" onClick={() => erfassen(z)}>💶 {tt("erfassen")}</button>}
                               {status === "In Klärung"
                                 ? <button className="linkbtn" onClick={() => klaerung(z, false)}>✓ {tt("geklärt")}</button>
                                 : <button className="linkbtn" onClick={() => klaerung(z, true)}>❓ {tt("klären")}</button>}

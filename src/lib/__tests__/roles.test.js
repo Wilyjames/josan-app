@@ -2,7 +2,7 @@
 // droleListe() dérive la liste des rôles d'un compte : profiles.droles (tableau)
 // sinon [drole] ; dédupliquée, filtrée aux rôles connus, repli sûr sur ["master"].
 import { describe, it, expect } from "vitest";
-import { droleListe, DISPO_ALLOW, DROLE_IC, DROLE_LABEL } from "../roles.js";
+import { droleListe, DISPO_ALLOW, DROLE_IC, DROLE_LABEL, KEIN_PROFIL } from "../roles.js";
 
 describe("droleListe — multi-profils par e-mail", () => {
   it("un seul rôle (compte classique) → [drole]", () => {
@@ -28,10 +28,17 @@ describe("droleListe — multi-profils par e-mail", () => {
     expect(droleListe({ drole: "statistiker", droles: [] })).toEqual(["statistiker"]);
   });
 
-  it("compte sans rôle exploitable → repli sûr [\"master\"]", () => {
-    expect(droleListe(null)).toEqual(["master"]);
-    expect(droleListe({})).toEqual(["master"]);
-    expect(droleListe({ droles: ["inconnu"] })).toEqual(["master"]);
+  // 02.09.2026 — décision de Wilfrid, les 245 : le repli d'un compte sans
+  // rôle connu n'est plus ["master"]. Ce que cela remplace : l'assertion
+  // « repli sûr ["master"] » qui vivait ici depuis l'origine — le « sûr »
+  // désignait le profil LE PLUS PUISSANT de la maison. Le repli est
+  // désormais KEIN_PROFIL : aucune vue, aucun droit. Ce banc n'est pas
+  // supprimé, il dit la nouvelle règle.
+  it("compte sans rôle exploitable → repli sur le profil VIDE, jamais master", () => {
+    expect(droleListe(null)).toEqual([KEIN_PROFIL]);
+    expect(droleListe({})).toEqual([KEIN_PROFIL]);
+    expect(droleListe({ droles: ["inconnu"] })).toEqual([KEIN_PROFIL]);
+    expect(DISPO_ALLOW[KEIN_PROFIL], "le profil vide n'ouvre aucune vue").toBeUndefined();
   });
 
   it("tous les rôles renvoyés existent dans DISPO_ALLOW (aucune vue morte)", () => {

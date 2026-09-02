@@ -16,7 +16,7 @@
 //  Ces fonctions sont testables sans React ni base.
 // ============================================================
 import { weekEinsaetze } from "../../lib/woche.js";
-import { dayDate, isoDay, DAYS_S } from "../../lib/dates.js";
+import { dayDate, isoDay, DAYS_S, montagVonWeekTag } from "../../lib/dates.js";
 import { slug, clean, gleicherName } from "../../lib/format.js";
 import { maByName } from "../../lib/lohn.js";
 
@@ -176,9 +176,19 @@ export function maBaustellen(data, name, heute = todayMitternacht()) {
 // ------------------------------------------------------------
 /** Fabrique un message de chat normalisé (groupe ou privé). `dateiId` référence
  *  une pièce jointe (photo d'accès, LN, défaut matériel) stockée via saveFile. */
-export function baueChatNachricht({ id, text, vonName, vonId, vonRolle, ts, dateiName, dateiId, gepinnt } = {}) {
+export function baueChatNachricht({ id, text, vonName, vonId, vonRolle, ts, dateiName, dateiId, gepinnt, sendeSchluessel } = {}) {
+  // Q31 (« Un envoi rejoué après coupure fabrique un second message »,
+  // 02.09.2026, agents) : l'id était fabriqué par le message LUI-MÊME
+  // (Date.now + Math.random), donc l'appelant ne pouvait proposer aucune clé
+  // d'envoi stable et un rejeu posait un DEUXIÈME message. Wilfrid a tranché :
+  // bug franc. L'appelant peut désormais nommer son envoi ; l'id en découle,
+  // si bien que le rejeu retombe sur le MÊME id au lieu d'en inventer un autre.
+  const schluessel = clean(sendeSchluessel) || null;
   return {
-    id: id || "c-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+    id: id || (schluessel
+      ? "c-" + slug(schluessel)
+      : "c-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8)),
+    sendeSchluessel: schluessel,
     text: clean(text),
     vonName: vonName || "—",
     vonId: vonId || null,
@@ -209,6 +219,54 @@ export function chatBilanz(store, michId = null) {
     if (!michId || !gel.includes(michId)) ungelesen++;
   }
   return { gesamt: msgs.length, ungelesen };
+}
+
+// ------------------------------------------------------------
+//  Droit d'écrire — Q30 : « la lecture seule n'existe qu'à l'écran »
+// ------------------------------------------------------------
+/** Q30 (« La lecture seule (vue empruntée R6, fil archivé) n'existe qu'à
+ *  l'écran », 02.09.2026, agents) : la garde de `senden` de MaChatSchichten.jsx
+ *  — `if (nurLesen || (!t && !anhang) || archiviert || busy) return;` — était le
+ *  SEUL endroit de la maison où ces deux règles vivaient. Wilfrid a tranché :
+ *  bug franc. La règle descend ici, en PUR, et le repository l'applique : A1
+ *  exige « écran ET réseau ».
+ *  Rend { ok, grund } ; `grund` est le motif ('nurLesen' | 'archiviert'). */
+export function darfSenden(lage, { nurLesen = false } = {}) {
+  if (nurLesen || (lage && lage.nurLesen)) return { ok: false, grund: "nurLesen" };
+  if (lage && lage.archiviert) return { ok: false, grund: "archiviert" };
+  return { ok: true, grund: null };
+}
+
+/** Q30 — l'âge d'un fil se relit dans son propre id, sans base ni `data` :
+ *    `s_<slugTag>_b<bi>_t<d>`  (un jour), `b_<slugTag>_b<bi>` (une Baustelle),
+ *    `d_<basis>_<paire>`       (le privé suit son fil porteur).
+ *  `slug()` a remplacé les points du weekTag par des tirets : on les rend pour
+ *  retrouver le lundi (montagVonWeekTag).
+ *  Rend true/false, ou NULL quand l'id ne porte pas de semaine datable (fil de
+ *  banc, id serveur) — on ne ferme que ce qu'on SAIT fermé. */
+export function konvArchiviert(konvId, heute = todayMitternacht()) {
+  const s = String(konvId || "");
+  const d = s.match(/^d_([bs]_.+?_b\d+(?:_t\d+)?)_.+$/);
+  const basis = d ? d[1] : s;
+  const sm = basis.match(/^s_(.+)_b\d+_t(\d+)$/);
+  const bm = basis.match(/^b_(.+)_b\d+$/);
+  const slugTag = sm ? sm[1] : bm ? bm[1] : null;
+  if (!slugTag) return null;
+  const montag = montagVonWeekTag(
+    slugTag.replace(/^(\d{1,2})-(\d{1,2})-(\d{1,2})-(\d{1,2})-(\d{2})$/, "$1.$2-$3.$4.$5"));
+  if (!montag) return null;
+  // Une Baustelle n'est archivée que quand TOUTES ses journées sont passées
+  // (même règle que maBaustellen l.149) : on prend son dernier jour.
+  const letzter = dayDate(montag, sm ? Number(sm[2]) : 6);
+  return letzter ? letzter.getTime() < heute.getTime() : null;
+}
+
+/** A5 (« En mode tables, le message vide part quand même », 02.09.2026,
+ *  agents) : la garde du vide n'existait que dans `kv.senden`. Une seule
+ *  autorité, pure, pour les DEUX backends. */
+export function nachrichtLeer(msg) {
+  const t = String((msg && msg.text) || "").trim();
+  return !t && !(msg && (msg.dateiName || msg.dateiId));
 }
 
 // ------------------------------------------------------------

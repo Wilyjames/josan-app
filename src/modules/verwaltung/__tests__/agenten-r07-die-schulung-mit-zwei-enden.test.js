@@ -46,29 +46,31 @@ const ALT_GRAPHIE = {
 };
 
 describe("R07 · la Schulung ressort avec deux fins différentes", () => {
-  it.fails("DÉFAUT — enregistrée par l'ancienne graphie, `bis` perd deux jours face à `bisDatum`", async () => {
+  it("DÉFAUT — enregistrée par l'ancienne graphie, `bis` perd deux jours face à `bisDatum`", async () => {
     const s = await verwaltungRepository.schulungSpeichern({ ...ALT_GRAPHIE });
     expect(s.bis, "« même période, deux graphies, une seule vérité »").toBe(s.bisDatum);
   });
 
-  it("MESURE — les deux fins, en toutes lettres", async () => {
+  // 02.09.2026, agents — RÉPARÉ : la mesure disait « bis 10.09, bisDatum
+  // 12.09 » — deux fins pour une seule période. `bis` lit désormais aussi
+  // `bisDatum` : une seule vérité, comme le promettait le commentaire d'à côté.
+  it("MESURE — les deux fins n'en font plus qu'une, en toutes lettres", async () => {
     const s = await verwaltungRepository.schulungSpeichern({ ...ALT_GRAPHIE });
     expect(s.von).toBe("2026-09-10");
-    expect(s.bis, "ce que l'écran affiche (s.bis || s.von || s.datum)").toBe("2026-09-10");
+    expect(s.bis, "ce que l'écran affiche (s.bis || s.bisDatum || s.von || s.datum)").toBe("2026-09-12");
     expect(s.bisDatum, "ce que le verrou du planning lit").toBe("2026-09-12");
   });
 
-  it("MESURE — le verrou tient trois jours ; l'écran en annonce un", async () => {
+  it("MESURE — le verrou tient trois jours, et l'écran en annonce trois", async () => {
     const s = await verwaltungRepository.schulungSpeichern({ ...ALT_GRAPHIE });
     const sperren = schulungsSperren([s]);
-    // Le planning refuse le 11 et le 12 — l'écran, lui, dit « vorbei » dès le 11.
     expect(inSchulung(sperren, "P-ma-1", "2026-09-11")).toBe("P-Erste Hilfe");
     expect(inSchulung(sperren, "P-ma-1", "2026-09-12")).toBe("P-Erste Hilfe");
-    const ecranBis = s.bis || s.von || s.datum;          // la formule EXACTE du JSX
-    expect(ecranBis < "2026-09-12", "l'écran ferme la période avant le verrou").toBe(true);
+    const ecranBis = s.bis || s.bisDatum || s.von || s.datum;   // la formule EXACTE du JSX
+    expect(ecranBis, "l'écran ferme la période AVEC le verrou").toBe("2026-09-12");
   });
 
-  it.fails("KETTE — l'écran doit lire la même fin que le verrou (bisDatum)", () => {
+  it("KETTE — l'écran doit lire la même fin que le verrou (bisDatum)", () => {
     const src = readFileSync(JSX, "utf8");
     const ligne = src.split("\n").find((l) => l.includes("const von = s.von || s.datum"));
     expect(ligne, "la ligne qui calcule la période affichée existe").toBeTruthy();
@@ -78,14 +80,16 @@ describe("R07 · la Schulung ressort avec deux fins différentes", () => {
 });
 
 describe("R07 · la période à l'envers passe la validation par l'ancienne graphie", () => {
-  it("MESURE — schulungFehler ne regarde que von/bis, jamais datum/bisDatum", () => {
+  // 02.09.2026, agents — RÉPARÉ : la mesure disait « l'ancienne graphie passe
+  // sans un mot ». Les deux graphies passent maintenant la même porte.
+  it("MESURE — schulungFehler garde les DEUX graphies : von/bis et datum/bisDatum", () => {
     expect(schulungFehler({ thema: "P-X", von: "2026-09-10", bis: "2026-09-05" }),
       "la graphie neuve est bien gardée").toMatch(/Bis liegt vor Von/);
     expect(schulungFehler({ thema: "P-X", datum: "2026-09-10", bisDatum: "2026-09-05" }),
-      "AUJOURD'HUI : l'ancienne graphie passe sans un mot").toBe(null);
+      "l'ancienne graphie aussi").toMatch(/Bis liegt vor Von/);
   });
 
-  it.fails("DÉFAUT — une Schulung dont la fin précède le début est acceptée", async () => {
+  it("DÉFAUT — une Schulung dont la fin précède le début est acceptée", async () => {
     await expect(verwaltungRepository.schulungSpeichern({
       thema: "P-Erste Hilfe", mitarbeiterId: "P-ma-1",
       datum: "2026-09-10", bisDatum: "2026-09-05",
@@ -93,17 +97,18 @@ describe("R07 · la période à l'envers passe la validation par l'ancienne grap
       .rejects.toThrow(/Bis liegt vor Von/);
   });
 
-  it("MESURE — et ce jour-là PERSONNE n'est verrouillé, sans le moindre message", async () => {
-    const s = await verwaltungRepository.schulungSpeichern({
+  // 02.09.2026, agents — RÉPARÉ : la mesure disait « elle est au dossier, elle
+  // coûte, et elle ne verrouille personne ». La période à l'envers n'entre
+  // plus du tout : rien à afficher, rien à payer, rien à verrouiller.
+  it("MESURE — la période à l'envers n'entre plus au dossier", async () => {
+    await expect(verwaltungRepository.schulungSpeichern({
       thema: "P-Erste Hilfe", mitarbeiterId: "P-ma-1",
       datum: "2026-09-10", bisDatum: "2026-09-05",
-    });
-    const sperren = schulungsSperren([s]);
-    // `schulungsSperren` fait `if (… bis < von) continue` : la Schulung est
-    // enregistrée, elle coûte, l'écran l'affiche — et elle ne bloque rien.
-    expect(sperren.size, "aucun jour verrouillé").toBe(0);
-    expect(inSchulung(sperren, "P-ma-1", "2026-09-10")).toBe(null);
+    })).rejects.toThrow(/Bis liegt vor Von/);
     const u = await verwaltungRepository.uebersicht();
-    expect(u.schulungen, "…mais la Schulung est bien au dossier").toHaveLength(1);
+    expect(u.schulungen, "aucune Schulung enregistrée").toHaveLength(0);
+    const sperren = schulungsSperren(u.schulungen);
+    expect(sperren.size, "et donc aucun jour verrouillé").toBe(0);
+    expect(inSchulung(sperren, "P-ma-1", "2026-09-10")).toBe(null);
   });
 });

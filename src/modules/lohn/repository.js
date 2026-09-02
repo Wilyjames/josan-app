@@ -18,6 +18,11 @@
 // ============================================================
 import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
 import { setAusfallBezahltZuschlaege } from "../../lib/lohn.js";
+// « Le témoin de la règle de paie part avant le fait » — second bord
+// (02.09.2026, agents) : doctrine n°158, une écriture sans logEreignis est une
+// faute. Le témoin du n°226 vivait dans UN écran ; il vit maintenant à la
+// PORTE, celle que tout appelant traverse.
+import { logEreignis } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
 import { monthKey } from "../../lib/dates.js";
 import { LOHN_KONFIG_DEF, normLohnKonfig } from "./logic.js";
@@ -81,9 +86,22 @@ const anwenden = (k) => {
 
 const _lohnRepositoryRoh = {
   async konfig() { return anwenden(await kv.konfig()); },
-  async konfigSetzen(patch) {
+  // La ligne de Verlauf part APRÈS l'écriture, jamais avant : un témoin ne
+  // parle pas d'un fait qui n'a pas eu lieu (hors ligne, quota plein, 401 au
+  // miroir app_config). Et elle ne défait pas une écriture déjà vraie.
+  async konfigSetzen(patch, akteur) {
+    const alt = await kv.konfig();
     const neu = anwenden(await kv.konfigSetzen(patch));
     if (dualSchreiben()) await tUpsertConfig(neu);
+    const geaendert = Object.keys(patch || {}).filter((k) => alt[k] !== neu[k]);
+    if (geaendert.length) {
+      const je = (o) => JSON.stringify(Object.fromEntries(geaendert.map((k) => [k, o[k]])));
+      try {
+        await logEreignis({ domaene: "lohn", aktion: "lohn_konfig_geaendert",
+          akteur: akteur || "Lohnbüro", ref: LOHN_KONFIG_KEY,
+          vorher: je(alt), nachher: je(neu), details: { regeln: geaendert } });
+      } catch { /* la trace ne défait pas une écriture déjà vraie */ }
+    }
     return neu;
   },
 };

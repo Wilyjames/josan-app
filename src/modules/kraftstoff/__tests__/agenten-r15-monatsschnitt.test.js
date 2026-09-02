@@ -71,20 +71,31 @@ describe("R15 · le socle de la mesure (le bord existe vraiment)", () => {
       .toMatch(/la m[eê]me que `?berichtAggregat`?/);
     expect(src, "et le mot qui dit ce qu elle promet")
       .toMatch(/d[ée]coupent le mois au m[eê]me endroit/);
-    // Les deux calculs, cote a cote, tels qu ils sont ecrits aujourd hui.
-    expect(src, "genehmigteDesMonats coupe sur le TEXTE (UTC)")
-      .toMatch(/String\(a\.createdAt \|\| ""\)\.slice\(0, 7\) === m/);
+    // 02.09.2026, agents — la promesse est tenue depuis la reparation : la
+    // coupe sur le TEXTE (`slice(0, 7)`, donc UTC) a disparu, les deux
+    // surfaces demandent leur mois a la MEME fonction.
+    expect(src, "la coupe sur le TEXTE de l horodatage n existe plus")
+      .not.toMatch(/String\(a\.createdAt \|\| ""\)\.slice\(0, 7\) === m/);
+    expect(src, "genehmigteDesMonats passe par la cle de berichtAggregat")
+      .toMatch(/periodenKey\(a\.createdAt, "monat"\) === m/);
     expect(src, "periodenKey coupe sur la date LOCALE")
       .toMatch(/periode === "monat"\) return `\$\{d\.getFullYear\(\)\}-\$\{p2\(d\.getMonth\(\) \+ 1\)\}`/);
   });
 });
 
 describe("R15 · DEFAUT — les deux surfaces du mois ne coupent pas au meme endroit", () => {
-  it.fails("periodenKey('monat') et la coupe texte de genehmigteDesMonats disent le meme mois", () => {
-    expect(MOIS_LOCAL, "un seul horodatage, une seule reponse").toBe(MOIS_TEXTE);
+  it("periodenKey('monat') et la coupe texte de genehmigteDesMonats disent le meme mois", () => {
+    // 02.09.2026, agents — la « coupe texte » n existe plus : genehmigteDesMonats
+    // demande son mois a periodenKey. On mesure donc le MODULE (dans quel mois
+    // il range l Anfrage de bord) et non plus deux calculs faits dans le test.
+    const a = nAnfrage();
+    const rangeDans = (m) => genehmigteDesMonats([a], m).length > 0;
+    expect(rangeDans(MOIS_LOCAL), "un seul horodatage, une seule reponse").toBe(true);
+    expect(rangeDans(MOIS_TEXTE), "et jamais le mois UTC du texte, sauf s ils coincident")
+      .toBe(MOIS_TEXTE === MOIS_LOCAL);
   });
 
-  it.fails("la MEME Anfrage tombe dans le meme mois pour la prevision et pour le Bericht", () => {
+  it("la MEME Anfrage tombe dans le meme mois pour la prevision et pour le Bericht", () => {
     const a = nAnfrage();
     // Surface 1 — la prevision du mois (LeitstandAnfragen.jsx l. 259).
     const trouve = (m) => genehmigteDesMonats([a], m).map((x) => x.id);
@@ -95,7 +106,7 @@ describe("R15 · DEFAUT — les deux surfaces du mois ne coupent pas au meme end
     expect(moisPrevision, "le mois ou chacune range les 61,63 €").toBe(moisBericht);
   });
 
-  it.fails("l argent du mois se lit pareil des deux cotes de la charniere", () => {
+  it("l argent du mois se lit pareil des deux cotes de la charniere", () => {
     const a = nAnfrage();
     const sommePrevision = (m) => genehmigteDesMonats([a], m)
       .reduce((s, x) => s + (x.betragFreigegeben || 0), 0);

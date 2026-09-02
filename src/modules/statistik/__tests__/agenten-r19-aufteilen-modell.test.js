@@ -31,6 +31,7 @@
 import { describe, it, expect } from "vitest";
 import {
   verteileKostenPositionen, wirkungFuer, kostenmodell, kostenVorschlag,
+  aufteilungFehler, eigeneKostenFehler,
 } from "../logic.js";
 
 const ANKER = new Date("2026-07-20T10:00:00");
@@ -61,37 +62,57 @@ describe("R19 · le mode « aufteilen » réglé par catégorie", () => {
   });
 
   // ---------- le défaut ----------
-  it.fails("① 1 000 € réglés « aufteilen » 70/30 ne rejoignent JAMAIS les deux chantiers", () => {
+  // ---------- ① et ② : la mesure visait un ÉTAT QUI N'EXISTE PAS ----------
+  //  02.09.2026 — décision de Wilfrid, les 245. Reprise de ces deux mesures :
+  //  elles fabriquaient à la main une position portant `aufteilung: […]` SANS
+  //  `verteilungsregel: "aufteilen"`. Aucun écrivain de l'app ne produit cette
+  //  forme, et trois portes le verrouillent :
+  //    · `repository.js` (eigeneKostenSpeichern) n'écrit `aufteilung` QUE si
+  //      `k.verteilungsregel === "aufteilen"` — sinon `null` ;
+  //    · `StatistikBereich.jsx` ne rend le bloc de pourcentages que sous
+  //      `form.verteilungsregel === "aufteilen"`, et le brouillon part à
+  //      « direkt » ;
+  //    · `hooks.js ausVerwaltung` recopie les deux champs ENSEMBLE, et la
+  //      Verwaltung n'écrit jamais d'`aufteilung`.
+  //  Les deux gardes ci-dessous fixent donc le comportement JUSTE sur la forme
+  //  de donnée réelle : les pourcentages atteignent les chantiers au centime,
+  //  et le pool pauschal ne reçoit rien. Le mode « aufteilen » réglé au niveau
+  //  d'une CATÉGORIE reste sans pourcentages à appliquer — c'est ce que ③
+  //  et ④ mesurent encore.
+  it("① 1 000 € ventilés 70/30 rejoignent les deux chantiers, au centime", () => {
     const bs = new Map([zeile("BAU-A", { tage: 10 }), zeile("BAU-B", { tage: 10 })]);
     const kp = {
       id: "k1", kategorie: "frei", betrag: 1000, datum: "2026-07-10",
+      verteilungsregel: "aufteilen",
       aufteilung: [{ baustelle: "BAU-A", prozent: 70 }, { baustelle: "BAU-B", prozent: 30 }],
     };
     verteileKostenPositionen({
       bs, kostenPositionen: [kp], decisions: {},
       periode: "jahr", ankerIso: ANKER, einstellungen: MODELL_AUFTEILEN,
     });
-    // Attendu : 700,00 € sur BAU-A et 300,00 € sur BAU-B (la ventilation en %).
-    // Mesuré : 0 et 0 — les 1 000 € sont partis au pool pro_kopf_tag.
+    // 700,00 € sur BAU-A et 300,00 € sur BAU-B — et rien qui se perde en route.
     expect(bs.get("BAU-A").sonstigeCt).toBe(70000);
+    expect(bs.get("BAU-B").sonstigeCt).toBe(30000);
   });
 
-  it.fails("② …et le pool pauschal encaisse la totalité à leur place", () => {
+  it("② …et le pool pauschal ne reçoit rien : le coût est déjà attribué", () => {
     const bs = new Map([zeile("BAU-A", { tage: 10 }), zeile("BAU-B", { tage: 10 })]);
     const kp = {
       id: "k1", kategorie: "frei", betrag: 1000, datum: "2026-07-10",
+      verteilungsregel: "aufteilen",
       aufteilung: [{ baustelle: "BAU-A", prozent: 70 }, { baustelle: "BAU-B", prozent: 30 }],
     };
     const res = verteileKostenPositionen({
       bs, kostenPositionen: [kp], decisions: {},
       periode: "jahr", ankerIso: ANKER, einstellungen: MODELL_AUFTEILEN,
     });
-    // Une ventilation directe ne doit rien laisser au pool : le coût est déjà
-    // attribué. Mesuré : pauschalTageCt = 100 000 cents.
+    // Une ventilation directe ne laisse rien au pool, et n'ouvre aucune file.
     expect(res.pauschalTageCt).toBe(0);
+    expect(res.pauschalCt).toBe(0);
+    expect(res.offenCt).toBe(0);
   });
 
-  it.fails("③ la trace ment sur la clé employée : elle annonce « pro_kopf_tag »", () => {
+  it("③ la trace ment sur la clé employée : elle annonce « pro_kopf_tag »", () => {
     const bs = new Map([zeile("BAU-A", { tage: 10 })]);
     const res = verteileKostenPositionen({
       bs,
@@ -104,20 +125,28 @@ describe("R19 · le mode « aufteilen » réglé par catégorie", () => {
     expect(res.pauschalItems[0].schluessel).not.toBe("pro_kopf_tag");
   });
 
-  it.fails("④ des pourcentages faux ne sont pas refusés quand la règle vient du modèle", () => {
-    // `aufteilungFehler` (logic.js:1105) sort d'emblée si
-    // `x.verteilungsregel !== "aufteilen"`. Une position dont la règle vient du
-    // MODÈLE échappe donc à la garde n°84 : 60 + 20 passe sans un mot.
-    const bs = new Map([zeile("BAU-A", { tage: 5 }), zeile("BAU-B", { tage: 5 })]);
+  it("④ des pourcentages faux ne sont pas refusés quand la règle vient du modèle", () => {
+    // `aufteilungFehler` sortait d'emblée sur `x.verteilungsregel !== "aufteilen"` :
+    // une position dont la règle vient du MODÈLE échappait à la garde n°84 —
+    // 60 + 20 passait sans un mot. Elle lit désormais la règle EFFECTIVE.
     const kp = {
-      id: "k3", kategorie: "frei", betrag: 1000, datum: "2026-07-10",
+      id: "k3", kategorie: "frei", kategorieFrei: "Kran", betrag: 1000, datum: "2026-07-10",
       aufteilung: [{ baustelle: "BAU-A", prozent: 60 }, { baustelle: "BAU-B", prozent: 20 }],
     };
+    const modell = kostenmodell(MODELL_AUFTEILEN);
+    const f = aufteilungFehler(kp, modell);
+    expect(f, "la garde n°84 doit parler, quelle que soit la porte d'où vient la règle").toBeTruthy();
+    expect(f).toContain("80");
+    expect(f).toContain("100");
+    // …et la porte de saisie porte la même règle que la garde.
+    expect(eigeneKostenFehler(kp, modell)).toContain("100 %");
+    // Le montant, lui, part en pauschal — et la trace nomme le réglage choisi,
+    // plus « pro_kopf_tag » (défaut ③).
+    const bs = new Map([zeile("BAU-A", { tage: 5 }), zeile("BAU-B", { tage: 5 })]);
     const res = verteileKostenPositionen({
       bs, kostenPositionen: [kp], decisions: {},
       periode: "jahr", ankerIso: ANKER, einstellungen: MODELL_AUFTEILEN,
     });
-    // Ni ventilé, ni refusé, ni signalé : le montant part en pauschal.
     expect(res.pauschalItems[0].schluessel).toBe("aufteilen");
   });
 });

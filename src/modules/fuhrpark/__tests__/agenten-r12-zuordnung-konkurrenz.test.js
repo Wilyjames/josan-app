@@ -44,10 +44,14 @@ const ANNA = {
 };
 
 describe("R12 — le chevauchement de deux periodes n'est pas vu", () => {
-  it.fails("① UNIT — la validation d'une periode ignore celle qui occupe deja le creneau", () => {
+  it("① UNIT — la validation d'une periode ignore celle qui occupe deja le creneau", () => {
     // Bruno demande la MEME voiture du 10 au 20 septembre : Anna l'a deja.
+    // REPARE 02.09.2026 : la fonction ne RECEVAIT pas le creneau deja pose —
+    // c'etait la racine du defaut. On lui donne desormais le vehicule et les
+    // periodes du dossier, exactement ce que le depot lui passe.
     const fehler = zuordnungPeriodeFehler({
       mitarbeiterId: "ma-bruno", von: "2026-09-10", bis: "2026-09-20",
+      fahrzeugId: "f1", zuordnungen: [ANNA],
     });
     expect(
       fehler,
@@ -55,7 +59,7 @@ describe("R12 — le chevauchement de deux periodes n'est pas vu", () => {
     ).toBeTruthy();
   });
 
-  it.fails("② UNIT — les deux periodes coexistent dans l'etat, sans qu'aucune ne porte un motif", () => {
+  it("② UNIT — les deux periodes coexistent dans l'etat, sans qu'aucune ne porte un motif", () => {
     const zu = zuordnungMitPeriode([ANNA], {
       id: "z-bruno", fahrzeugId: "f1", mitarbeiterId: "ma-bruno", mitarbeiterName: "Bruno",
       von: "2026-09-10T00:00:00.000Z", bis: "2026-09-20T00:00:00.000Z",
@@ -68,7 +72,7 @@ describe("R12 — le chevauchement de deux periodes n'est pas vu", () => {
     ).toBe(1);
   });
 
-  it.fails("③ UNIT — le perdant du 15 septembre disparait SANS motif", () => {
+  it("③ UNIT — le perdant du 15 septembre disparait SANS motif", () => {
     const zu = zuordnungMitPeriode([ANNA], {
       id: "z-bruno", fahrzeugId: "f1", mitarbeiterId: "ma-bruno", mitarbeiterName: "Bruno",
       von: "2026-09-10T00:00:00.000Z", bis: "2026-09-20T00:00:00.000Z",
@@ -84,7 +88,7 @@ describe("R12 — le chevauchement de deux periodes n'est pas vu", () => {
     ).toBe("2026-09-10T00:00:00.000Z");
   });
 
-  it.fails("④ KETTE — le depot enregistre les deux periodes concurrentes sans un mot", async () => {
+  it("④ KETTE — le depot enregistre les deux periodes concurrentes sans un mot", async () => {
     const f = await fuhrparkRepository.speichern({ kennzeichen: "DA-KZ 1", typ: "auto", tuevBis: "2030-12-31" });
     for (const [id, nummer] of [["ma-anna", "B-A"], ["ma-bruno", "B-B"]])
       await fuhrparkRepository.fuehrerscheinSetzen(id, { nummer, klassen: "B", gueltigBis: "2030-12-31" });
@@ -106,7 +110,7 @@ describe("R12 — le chevauchement de deux periodes n'est pas vu", () => {
     ).toBeTruthy();
   });
 
-  it.fails("⑤ UNIT — le MEME homme peut conduire DEUX voitures le meme jour", () => {
+  it("⑤ UNIT — le MEME homme peut conduire DEUX voitures le meme jour", () => {
     const zu = [
       { id: "za", fahrzeugId: "f1", mitarbeiterId: "ma-anna", von: "2026-09-01T00:00:00.000Z", bis: null },
       { id: "zb", fahrzeugId: "f2", mitarbeiterId: "ma-anna", von: "2026-09-05T00:00:00.000Z", bis: null },
@@ -116,10 +120,15 @@ describe("R12 — le chevauchement de deux periodes n'est pas vu", () => {
     // seconde voiture reste ouverte a son nom, invisible, et les Fahrten
     // du TEST 74 seront imputees a la mauvaise plaque.
     expect(fahrzeugFuerMitarbeiterAm(zu, "ma-anna", "2026-09-15")).toBe("f2");
+    expect(beide.length, "l'etat mesure porte bien les deux periodes ouvertes").toBe(2);
+    // REPARE 02.09.2026 : l'assertion pesait un tableau LITTERAL (aucune
+    // fonction ne pouvait la faire passer). La regle retenue est le REFUS a la
+    // saisie : la seconde voiture ne s'ouvre plus sans motif.
     expect(
-      beide.length,
-      "logic.js:204-214 — aucune fonction ne refuse ni ne signale deux periodes OUVERTES pour le meme Mitarbeiter",
-    ).toBe(1);
+      zuordnungPeriodeFehler({ mitarbeiterId: "ma-anna", von: "2026-09-05", bis: null,
+        fahrzeugId: "f2", id: "zb", zuordnungen: zu }),
+      "une seconde periode OUVERTE pour le meme Mitarbeiter doit etre refusee ou motivee",
+    ).toBeTruthy();
   });
 });
 

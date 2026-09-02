@@ -69,13 +69,13 @@ describe("R09 · A14 — le board des non confirmés, sous nom divergent", () =>
     expect(stufeFuer(["a", "b", "c", "d"])).toBe(3);
   });
 
-  it.fails("DÉFAUT · un seul homme ne doit faire qu'UNE ligne au board", () => {
+  it("DÉFAUT · un seul homme ne doit faire qu'UNE ligne au board", () => {
     // MESURE : deux lignes, « Hans Müller » (1 offen) et « hans müller »
     // (1 offen) — la Disposition croit voir deux salariés silencieux.
     expect(zeilen(KW32())).toHaveLength(1);
   });
 
-  it.fails("DÉFAUT · la relance groupée n'escalade pas d'un cran par cellule", async () => {
+  it("DÉFAUT · la relance groupée n'escalade pas d'un cran par cellule", async () => {
     const w = KW32();
     // Le geste EXACT de l'écran (UnbestaetigtBoard.jsx l.113 puis l.131).
     const zuErinnern = zeilen(w).filter((z) => z.wartend > 0);
@@ -89,7 +89,7 @@ describe("R09 · A14 — le board des non confirmés, sous nom divergent", () =>
 });
 
 describe("R09 · A6 — le rejeu de la relance (double-clic, F5, retry hors-ligne)", () => {
-  it.fails("DÉFAUT · deux envois du même geste ne laissent qu'un rappel", async () => {
+  it("DÉFAUT · deux envois du même geste ne laissent qu'un rappel", async () => {
     const jetzt = new Date(2026, 7, 3, 9, 0);
     await rueckRepository.erinnern("03.08-09.08.26", [NOM_A], jetzt);
     await rueckRepository.erinnern("03.08-09.08.26", [NOM_A], jetzt);
@@ -110,7 +110,7 @@ describe("R09 · A13 — les écritures muettes", () => {
     expect((await verlaufListe()).length).toBe(avant + 1);
   });
 
-  it.fails("DÉFAUT · une relance envoyée laisse une ligne au Verlauf", async () => {
+  it("DÉFAUT · une relance envoyée laisse une ligne au Verlauf", async () => {
     const avant = (await verlaufListe()).length;
     await rueckRepository.erinnern("03.08-09.08.26", [NOM_A], new Date(2026, 7, 3, 9, 0));
     // MESURE : `state:erinner` a bougé, le Verlauf n'a pas bougé. Qui a
@@ -119,7 +119,7 @@ describe("R09 · A13 — les écritures muettes", () => {
     expect((await verlaufListe()).length).toBe(avant + 1);
   });
 
-  it.fails("DÉFAUT · clore un planungs_fall laisse une ligne au Verlauf", async () => {
+  it("DÉFAUT · clore un planungs_fall laisse une ligne au Verlauf", async () => {
     MEM[FAELLE_KEY] = [{ id: "f1", tag: "03.08-09.08.26", name: NOM_A, schichtKey: "b0:t1:p0",
       status: "offen", quelle: "abwesenheit", beschreibung: "…", created_at: "2026-08-03T06:00:00.000Z" }];
     const avant = (await verlaufListe()).length;

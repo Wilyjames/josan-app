@@ -167,10 +167,13 @@ describe("② le radar de repos et la nuit de 25 heures", () => {
     expect(berlinUhr(MITTERNACHT_28_03)).toBe("00:00");
   });
 
-  it.fails("un poste de nuit 22:00–06:00 devrait finir à 06:00, la nuit du changement d'heure aussi", () => {
-    // le calcul exact de woche.js l.594-595, reproduit terme à terme
-    const en = new Date(MITTERNACHT_24_10.getTime() + 6 * 3600000 + 86400000);
-    expect(berlinUhr(en)).toBe("06:00");   // ← rend 05:00
+  // 02.09.2026 — décision de Wilfrid, les 245 : le jour suivant se calcule
+  // avec l'autorité des dates (dayDate), jamais 86400000 ms fixes.
+  it("un poste de nuit 22:00–06:00 finit à 06:00, la nuit du changement d'heure aussi", () => {
+    // le calcul de woche.js (ruheVerstoesse) réparé, reproduit terme à terme
+    const uhr = (basis, min) => { const x = new Date(basis); x.setHours(0, 0, 0, 0); x.setMinutes(min); return x; };
+    expect(berlinUhr(uhr(dayDate(MITTERNACHT_24_10, 1), 6 * 60)), "la nuit de 25 heures").toBe("06:00");
+    expect(berlinUhr(uhr(dayDate(MITTERNACHT_28_03, 1), 6 * 60)), "la nuit de 23 heures").toBe("06:00");
   });
 
   it("la mesure : 05:00 en octobre, 07:00 en mars — jamais 06:00", () => {
@@ -182,9 +185,14 @@ describe("② le radar de repos et la nuit de 25 heures", () => {
     expect(berlinUhr(enFruehling), "une heure TROP TARD : le repos paraît plus court").toBe("07:00");
   });
 
-  it("la ligne fautive, et l'autorité qu'elle n'appelle pas", () => {
-    expect(WOCHE_SRC, "woche.js l.595 : le jour suivant écrit en millisecondes")
-      .toContain("if(en<=s)en=new Date(en.getTime()+86400000);");
+  // 02.09.2026 — décision de Wilfrid, les 245 : remplace l'assertion qui
+  // épinglait \`if(en<=s)en=new Date(en.getTime()+86400000);\` comme la ligne
+  // fautive — elle n'existe plus.
+  it("la ligne réparée, et l'autorité qu'elle appelle désormais", () => {
+    expect(WOCHE_SRC, "woche.js : le jour suivant passe par dayDate")
+      .toContain("const dNach=dayDate(e.monday,e.tag+1);");
+    expect(WOCHE_SRC, "…et non plus par une addition de millisecondes fixes")
+      .not.toContain("if(en<=s)en=new Date(en.getTime()+86400000);");
     expect(DATES_SRC, "dayDate, l'autorité, passe par le calendrier")
       .toContain("d.setDate(d.getDate()+tag)");
     expect(DATES_SRC, "…et la maison a déjà écrit pourquoi, l.109-111")

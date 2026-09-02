@@ -69,7 +69,7 @@ import {
 import { istUeberfaellig } from "../../koordination/logic.js";
 
 describe("R20 · le Kalender et les Vorschlaege", () => {
-  it.fails("le Kalender compte comme ouvertes les memes taches que le reste de la maison", () => {
+  it("le Kalender compte comme ouvertes les memes taches que le reste de la maison", () => {
     const tage = [
       { id: "a", status: "zugewiesen", deadline: "2026-06-15T10:00:00.000Z" },
       { id: "b", status: "blockiert", deadline: "2026-06-15T10:00:00.000Z" },
@@ -80,18 +80,18 @@ describe("R20 · le Kalender et les Vorschlaege", () => {
     expect(zelle.offen).toBe(2);
   });
 
-  it.fails("deux fois le meme fait ne font qu'UNE proposition dans le radar", () => {
+  it("deux fois le meme fait ne font qu'UNE proposition dans le radar", () => {
     const drafts = autoTodos({ lnOffen: [{ baustelle: "Nord" }, { baustelle: "Nord" }] });
     expect(neueVorschlaege(drafts, [])).toHaveLength(1);
   });
 
-  it.fails("deux anomalies distinctes sans identifiant ne doivent pas partager une seule clef", () => {
+  it("deux anomalies distinctes sans identifiant ne doivent pas partager une seule clef", () => {
     const drafts = autoTodos({ belegeFehlen: [{}, {}] });
     const keys = new Set(drafts.map((d) => d.vorschlagKey));
     expect(keys.size).toBe(2);
   });
 
-  it.fails("KETTE — le jour d'une echeance se lit avec l'autorite du jour local, jamais en tranchant l'ISO", () => {
+  it("KETTE — le jour d'une echeance se lit avec l'autorite du jour local, jamais en tranchant l'ISO", () => {
     const src = readFileSync(
       path.join(process.cwd(), "src/modules/koordination/logic.js"), "utf8");
     // Le filtre par Frist doit passer par isoDay (ou equivalent local),
@@ -99,7 +99,7 @@ describe("R20 · le Kalender et les Vorschlaege", () => {
     expect(src).not.toMatch(/String\(t\.deadline\)\.slice\(0,\s*10\)/);
   });
 
-  it.fails("une echeance saisie a la main et invalide ne doit pas jeter une RangeError nue", () => {
+  it("une echeance saisie a la main et invalide ne doit pas jeter une RangeError nue", () => {
     // `<input type=date` retombe en champ TEXTE sur les navigateurs qui ne
     // le portent pas, et selbstTodo est une porte publique du module.
     expect(() => selbstTodo({ titel: "Aufgabe", deadline: "31.02.2026" }, { rolle: "lohn" }))

@@ -10,7 +10,7 @@ import {
 } from "./repository.js";
 import {
   anschlaegeFuer, alleAnschlaege, leserTokens, leserId as leserIdOf,
-  hatGelesen, lesungenBilanz, ungeleseneAnzahl, anschlagEmpfaenger,
+  hatGelesen, lesungenBilanz, ungeleseneAnzahl, anschlagEmpfaenger, anschlagZiel,
 } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { anschlagNotif } from "../notifications/ereignisse.js";
@@ -79,7 +79,12 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
         // n°52 : l'annonce PRÉVIENT ceux qu'elle vise. Best-effort — un échec
         // de cloche ne doit jamais annuler une publication déjà écrite.
         try {
-          const cible = { ...(r || {}), ...payload, id: (r && r.id) || payload.id };
+          // R16 A13 (02.09.2026, agents) — « l'Aushang publié arrivait à la
+          // cloche sans son identité ». On lisait `r.id` ; `erstellen` rend
+          // { store, anschlag } : la cible partait sans id, et une cloche sans
+          // id s'EMPILE au lieu de remplacer (banc n°52 ⑬). La cible se bâtit
+          // désormais sur l'annonce telle qu'écrite — voir anschlagZiel().
+          const cible = anschlagZiel(payload, r);
           const adressen = anschlagEmpfaenger(cible, Q || {});
           if (adressen.length) {
             await notificationsRepository.sendeAlle(adressen.map((an) => anschlagNotif(an, cible)));
@@ -88,7 +93,15 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
         refetch();
         return r;
       },
-      loeschen: async (id) => { await anschlaegeRepository.loeschen({ id }); refetch(); },
+      // 02.09.2026 — décision de Wilfrid, les 245 : le retrait d'un Aushang
+      // écrit au Verlauf. Un journal qui dit « System » ne répond pas à la
+      // question pour laquelle il existe ; on lui passe donc la personne qui
+      // a cliqué, comme `erstellen` le fait déjà pour l'auteur.
+      loeschen: async (id) => {
+        const { leser: L } = ref.current;
+        await anschlaegeRepository.loeschen({ id, von: (L && L.name) || null, vonRolle: (L && L.drole) || null });
+        refetch();
+      },
       alsGelesen: async (id) => {
         const { mId: id2 } = ref.current;
         if (!id2) return;

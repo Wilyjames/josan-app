@@ -100,9 +100,13 @@ describe("listes & compteurs", () => {
   it("antraegeVon d'un MA, récent d'abord", () => {
     expect(antraegeVon(A, "m1").map((x) => x.id)).toEqual(["b", "a"]);
   });
+  // 02.09.2026, agents (R18/A9) — ce test ÉPINGLAIT la rechute du n°69 : il
+  // attendait 2 alors que le jeu porte un `genehmigt` (un Vorschuss qui
+  // attend sa coupe au 15), donc TROIS demandes attendent un geste. Le
+  // compteur suit désormais `antragOffen`, seule définition du module.
   it("offeneAnzahl par profil — n°96 : le badge suit la VISIBILITÉ (tout ouvert se voit)", () => {
-    expect(offeneAnzahl(A, "einsatzleiter")).toBe(2); // Tausch + Vorschuss beantragt
-    expect(offeneAnzahl(A, "lohn")).toBe(2);
+    expect(offeneAnzahl(A, "einsatzleiter")).toBe(3); // les deux beantragt + le genehmigt qui attend sa coupe
+    expect(offeneAnzahl(A, "lohn")).toBe(3);
     expect(offeneAnzahl(A, "kraftstoff")).toBe(0);    // hors Abteilungen n°96
   });
 });

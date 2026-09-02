@@ -69,11 +69,20 @@ export function antragUebergangFehler(von, nach, { darfEntscheiden = false } = {
   const bekannt = Object.keys(ANTRAG_UEBERGANG);
   if (!bekannt.includes(von)) return "unbekannter Ausgangsstatus";
   if (!bekannt.includes(nach)) return "unbekannter Zielstatus";
-  if (von === nach) return null;
+  // « Une seconde décision efface la première, et sans droit de décider » —
+  // 02.09.2026, agents (R18/A6). `if (von === nach) return null;` rendait le
+  // pas permis AVANT le contrôle de droit : un statut re-posé sur lui-même
+  // traversait toute la garde. Mesuré : sur un Antrag déjà genehmigt, un
+  // appelant qui se déclare EXPLICITEMENT sans droit (darfEntscheiden:false)
+  // passait, et le magasin réécrivait bearbeitetVon, la notiz, la trace et
+  // renvoyait une seconde notification. Le droit d'accorder ou de refuser se
+  // demande donc EN PREMIER — re-signer une décision est encore décider.
+  const entscheidung = nach === "genehmigt" || nach === "abgelehnt";
+  const ohneRecht = "nur die zuständige Stelle entscheidet über diesen Antrag";
+  if (von === nach) return entscheidung && !darfEntscheiden ? ohneRecht : null;
   if (!(ANTRAG_UEBERGANG[von] || []).includes(nach))
     return `von „${ANTRAG_TIMELINE_WORT[von]}“ direkt nach „${ANTRAG_TIMELINE_WORT[nach]}“ ist nicht vorgesehen`;
-  if ((nach === "genehmigt" || nach === "abgelehnt") && !darfEntscheiden)
-    return "nur die zuständige Stelle entscheidet über diesen Antrag";
+  if (entscheidung && !darfEntscheiden) return ohneRecht;
   return null;
 }
 

@@ -9,7 +9,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
-import { gruppiere, filterePeriode, relZeit, relFrist, istOffen, aktionenFuer,
+import { gruppiere, filterePeriode, ergaenzeOffene, relZeit, relFrist, istOffen, aktionenFuer,
   schichtVergangen } from "../logic.js";
 // Konzept Optimierung 08.08 §11.1 : regrouper, prioriser, dire quoi faire.
 import { meldungenGruppieren, naechsteAktion, prioKlasse } from "../../../lib/aktionen.js";
@@ -124,7 +124,13 @@ export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, o
   const [periode, setPeriode] = useState("woche");
   const [raeumt, setRaeumt] = useState(false);
   const now = new Date();
-  const gefiltert = filterePeriode(list || [], periode, now);
+  // Q32 — « le badge compte ce que son propre panneau cache » (02.09.2026,
+  // agents ; Wilfrid tranche : bug franc, on répare). La fenêtre de période
+  // reste celle qu'on a choisie, mais elle ne masque plus ce que la cloche
+  // promet : `ergaenzeOffene` remet les non-lues (et les kritisch sans
+  // accusé) que les sept jours glissants avaient laissées dehors. Le badge
+  // et le panneau ne peuvent plus se contredire en silence.
+  const gefiltert = ergaenzeOffene(filterePeriode(list || [], periode, now), list);
   const { zuErledigen, infos } = gruppiere(gefiltert);
   const ungelesen = (list || []).some((n) => !n.gelesen_am);
 
@@ -167,10 +173,18 @@ export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, o
               setRaeumt(true);
               try {
                 const r = await aufraeumenAusfuehren(list || []);
-                toast && toast(r.entfernt.length
-                  ? `🧹 ${r.entfernt.length} ${tt("erledigte Meldungen entfernt")}`
-                    + (r.uebersprungen ? ` · ${r.uebersprungen} ${tt("nicht prüfbar — bleiben")}` : "")
-                  : tt("Nichts zu entfernen — alle geprüften Meldungen haben noch einen offenen Vorgang."));
+                // A7 (02.09.2026, agents) — quand le retrait TOMBE, la phrase
+                // rassurante du bas ment : le dossier est clos, c'est le geste
+                // qui a échoué. On ne la dit plus que si rien n'a échoué, et
+                // l'échec se nomme, en rouge, avec son chiffre.
+                const gescheitert = r.gescheitert || 0;
+                toast && (gescheitert
+                  ? toast(`⚠ ${gescheitert} erledigte Meldung(en) konnten nicht entfernt werden`
+                    + (r.entfernt.length ? ` · ${r.entfernt.length} entfernt` : ""), "err")
+                  : toast(r.entfernt.length
+                    ? `🧹 ${r.entfernt.length} ${tt("erledigte Meldungen entfernt")}`
+                      + (r.uebersprungen ? ` · ${r.uebersprungen} ${tt("nicht prüfbar — bleiben")}` : "")
+                    : tt("Nichts zu entfernen — alle geprüften Meldungen haben noch einen offenen Vorgang.")));
                 onAufgeraeumt && onAufgeraeumt();
               } catch (e) { toast && toast(e.message, "err"); }
               setRaeumt(false);

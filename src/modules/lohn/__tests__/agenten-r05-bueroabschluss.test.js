@@ -33,21 +33,40 @@ describe("R05 A3 — le verrou du Buero se pose et ne se leve JAMAIS", () => {
   // fichier ne contient aucun `monatOeffnen`, aucun geste qui retire une cle
   // de state:bueroabschluss. Or `wennOffen` (buero.js:38) jette sur cette cle
   // pour TOUTE ecriture Buero du mois : saisie, suppression, validation.
-  it.fails("un mois Buero ferme peut etre rouvert avec un motif, comme le mois", () => {
+  it("un mois Buero ferme peut etre rouvert avec un motif, comme le mois", () => {
     expect(SRC(), "aucun geste de reouverture dans le depot Buero")
       .toMatch(/monatOeffnen|monatWiederOeffnen/);
   });
 
-  it("CONSTAT — une fois pose, plus une seule heure de Buero n'entre dans ce mois", async () => {
-    // Scenario reel : on visait juillet, on a frappe le mois courant. Toutes
-    // les heures de bureau du mois en cours sont bloquees, et aucune fonction
-    // du produit ne peut defaire la pose.
+  // 02.09.2026, reparation : le CONSTAT disait « aucune fonction du produit ne
+  // peut defaire la pose » ; monatOeffnen existe desormais, alors le constat
+  // devient la MESURE du cycle complet exige par A3 : pose, teste, ROUVERT,
+  // repose — et la clef garde son histoire d'un bout a l'autre.
+  it("pose, teste, rouvert, repose — le cycle complet du verrou Buero", async () => {
+    // Scenario reel : on visait juillet, on a frappe le mois courant.
     await bueroRepository.monatSchliessen(MONAT, "Lohnbüro");
     await expect(bueroRepository.eintragen({
       maId: "daniel-hebinger", datum: MONAT + "-12", stunden: 8, akteur: "Lohnbüro",
     })).rejects.toThrow(/geschlossen/);
     expect(Object.keys(await sGet(BUERO_ABSCHLUSS_KEY, {}))).toEqual([MONAT]);
-    expect(typeof bueroRepository.monatOeffnen, "il n'y a pas de sortie").toBe("undefined");
+
+    // ROUVERT — jamais en silence : un motif est exige.
+    await expect(bueroRepository.monatOeffnen(MONAT, "  ", "Lohnbüro")).rejects.toThrow(/Grund/);
+    const auf = await bueroRepository.monatOeffnen(MONAT, "falscher Monat getroffen", "Lohnbüro");
+    expect(auf.status).toBe("offen");
+    expect(auf.wiedergeoeffnetGrund).toBe("falscher Monat getroffen");
+    const ein = await bueroRepository.eintragen({
+      maId: "daniel-hebinger", datum: MONAT + "-12", stunden: 8, akteur: "Lohnbüro",
+    });
+    expect(ein.stunden, "les heures du mois rentrent de nouveau").toBe(8);
+
+    // REPOSE — et l'histoire des deux gestes tient dans la clef.
+    const zu = await bueroRepository.monatSchliessen(MONAT, "Lohnbüro");
+    expect(zu.status).toBe("geschlossen");
+    expect(zu.verlauf.map((v) => v.aktion)).toEqual(["geschlossen", "geoeffnet", "geschlossen"]);
+    await expect(bueroRepository.eintragen({
+      maId: "daniel-hebinger", datum: MONAT + "-13", stunden: 8, akteur: "Lohnbüro",
+    })).rejects.toThrow(/geschlossen/);
   });
 
   it("la double pose, elle, est bien refusee — et le dit", async () => {
@@ -63,7 +82,7 @@ describe("R05 A1 — le verrou du Buero se pose sans droit et sans trace de role
   // matiere — la paie d'un mois — et n'accepte aucun role, donc n'en refuse
   // aucun. C'est une question de REGLE : qui a le droit de figer la paie du
   // bureau ? (regle_metier — Wilfrid tranche.)
-  it.fails("monatSchliessen juge l'appelant, comme le verrou du mois", () => {
+  it("monatSchliessen juge l'appelant, comme le verrou du mois", () => {
     expect(SRC(), "aucun darfSchreiben / rolle dans le depot Buero")
       .toMatch(/darfSchreiben|rolleFehler/);
   });
@@ -78,23 +97,24 @@ describe("R05 A1 — le verrou du Buero se pose sans droit et sans trace de role
 describe("R05 A12/A5 — le mois du verrou Buero n'est pas verifie", () => {
   // buero.js:142 : `if (!monat) throw ...` — c'est tout. Aucune forme, aucun
   // calendrier. La cle posee est celle qu'on a passee.
-  it.fails("un mois mal forme est refuse", async () => {
+  it("un mois mal forme est refuse", async () => {
     await expect(bueroRepository.monatSchliessen("august", "Lohnbüro")).rejects.toThrow();
   });
 
-  it.fails("un treizieme mois est refuse", async () => {
+  it("un treizieme mois est refuse", async () => {
     await expect(bueroRepository.monatSchliessen("2026-13", "Lohnbüro")).rejects.toThrow();
   });
 
-  it("CONSTAT — la cle « august » s'installe et ne bloque rien, elle encombre", async () => {
-    // Un verrou qui ne correspond a aucun `datum.slice(0,7)` ne protege aucun
-    // mois : il s'affiche comme un mois clos et ne l'est pas.
-    await bueroRepository.monatSchliessen("august", "Lohnbüro");
+  // 02.09.2026, reparation : le CONSTAT mesurait la clef decorative « august »
+  // qui s'installait et ne bloquait rien. Elle ne s'installe plus du tout ;
+  // le constat mesure donc que RIEN ne reste derriere le refus.
+  it("le mois mal forme ne laisse aucune clef derriere lui", async () => {
+    await expect(bueroRepository.monatSchliessen("august", "Lohnbüro")).rejects.toThrow(/JJJJ-MM/);
     const ein = await bueroRepository.eintragen({
       maId: "daniel-hebinger", datum: "2026-08-12", stunden: 8, akteur: "Lohnbüro",
     });
-    expect(ein.stunden, "aout est ecrit malgre le « verrou d'aout »").toBe(8);
-    expect(Object.keys(await sGet(BUERO_ABSCHLUSS_KEY, {}))).toEqual(["august"]);
+    expect(ein.stunden, "aout reste ouvert, et on le SAIT").toBe(8);
+    expect(Object.keys(await sGet(BUERO_ABSCHLUSS_KEY, {}))).toEqual([]);
   });
 
   it("le verrou correctement pose, LUI, tient ses trois portes", async () => {

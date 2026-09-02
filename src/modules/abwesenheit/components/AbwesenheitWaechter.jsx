@@ -42,6 +42,14 @@ export default function AbwesenheitWaechter({ antraege = [], mitarbeiter = [], a
     const soll = []; // ce que la règle émettrait MAINTENANT — cache ignoré
     for (const f of krankOhneAU(antraege)) {
       if (!f.stufe) continue;                      // trop tôt : la liste suffit
+      // Q12 (02.09.2026, agents) — « la relance ne clôt jamais un dossier :
+      // sept mois après, même étage kritisch ». RÈGLE DE WILFRID : passé
+      // AU_ABSCHLUSS_TAGE jours après la FIN de l'arrêt, on clôt la relance et
+      // le dossier porte « AU nie erhalten ». Il reste VISIBLE à l'écran
+      // (n°112) — mais il sort du `soll`, donc `raeumeAuf` (n°266) retire
+      // aussi les avis déjà partis : une liste qu'on ne peut plus vider est ce
+      // qui a fait naître le n°213.
+      if (f.abgeschlossen) continue;
       const cle = `au-fehlt:${f.id}:${f.stufe.tage}`;
       const zeitraum = `${f.von} – ${f.bis}`;
       const maId = idVon.get(String(f.name || "").trim().toLowerCase());

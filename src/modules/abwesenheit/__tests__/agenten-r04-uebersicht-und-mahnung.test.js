@@ -55,7 +55,7 @@ describe("R04 · A11 — un jour porte UNE catégorie, et c'est Krank qui gagne"
     expect(b[0].name).toBe("P-R04 Mann");
   });
 
-  it.fails("le bandeau annonce « Urlaub » pour un homme que la paie compte KRANK ce jour-là", () => {
+  it("le bandeau annonce « Urlaub » pour un homme que la paie compte KRANK ce jour-là", () => {
     // Scénario : Urlaub 01–05.06 approuvé, puis Krankmeldung 02–04.06
     // approuvée par-dessus (le cas exact du n°235 / n°111). Le 03.06, le
     // Nachweis écrit « Krank statt Urlaub » et ne paie pas de congé ; le
@@ -90,7 +90,7 @@ describe("R04 · A3/A4 — le cycle de vie d'une Krankmeldung sans AU", () => {
     expect(krankOhneAU([{ ...alt[0], status: "abgelehnt" }], new Date("2026-06-03T09:00:00"))).toHaveLength(0);
   });
 
-  it.fails("sept mois après la fin de l'arrêt, la relance repart au même étage : rien ne clôt jamais un dossier", () => {
+  it("sept mois après la fin de l'arrêt, la relance repart au même étage : rien ne clôt jamais un dossier", () => {
     // Scénario : arrêt du 03 au 07.11.2025, jamais justifié. Le 03.06.2026 —
     // deux exercices de paie plus loin, le Steuerberater a bouclé — la ligne
     // est toujours « kritisch », et son texte dit encore « bitte umgehend
@@ -121,7 +121,7 @@ describe("R04 · A6 — la répétition sur le dépôt d'une AU", () => {
     expect(auNachreichenFehler(null, { fileId: "f-1" })).toBe("Krankmeldung nicht gefunden");
   });
 
-  it.fails("deux dépôts sur la MÊME liste écrasent la première AU et son horodatage", () => {
+  it("deux dépôts sur la MÊME liste écrasent la première AU et son horodatage", () => {
     // Scénario : le bureau clique « nachreichen », rien ne bouge à l'écran
     // (upload lent), il reclique. Les deux gestes partent de la MÊME liste
     // `antraege` — celle capturée au rendu, où `fileId` est encore vide — donc

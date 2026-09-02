@@ -29,7 +29,7 @@ import { unterkunftZuordnen } from "../../../lib/befehle.metier.js";
 // ============================================================
 import { frage } from "../../../lib/frage.js";
 import { baustellenAdresse } from "../../../lib/baustellen-adresse.js";
-import { belegungAm, auslastungAm, kostenJeKopf, zahlungsStand,
+import { belegungAm, auslastungAm, kostenJeKopf, koepfeAm, zahlungsStand,
   unterkunftStatus, UNTERKUNFT_STATUS, UNTERKUNFT_TYPEN, kapazitaetsBilanz,
   belegungsAnzeige, monatsKostenAm, vertragsZeitraum } from "../logic.js";
 
@@ -267,8 +267,23 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                     plus aucun écran ne peut renseigner après la création. Une
                     maison à 3 000 €/Monat par contrat n'affichait donc AUCUN
                     montant ici, pendant que le KPI en annonçait 3 000. */}
+                {/* 02.09.2026 — décision de Wilfrid, les 245 : sans tête, la
+                    carte n'affiche PAS « je Kopf ». Elle imprimait « 800,00
+                    €/Monat · 800,00 € je Kopf » sur une maison où personne ne
+                    dort — sa SEULE garde était `miete > 0`, rien ne regardait
+                    le dénominateur. Ce qui est remplacé est cette garde-là, pas
+                    la règle de fond : `kostenJeKopf` (logic.js l.215-219, « sans
+                    occupant, le coût par tête vaut le loyer ENTIER : ça coûte,
+                    et personne n'y dort », verrouillée par lauf500.familie05 et
+                    sollist.f01-komplett) reste intacte. C'est l'ÉCRAN qui cesse
+                    de coller le mot « je Kopf » derrière un ratio sur zéro.
+                    Zéro tête ⇒ un tiret — la même honnêteté que
+                    `unterkunftImpakt`, qui rend déjà `jeKopf: null`, et que le
+                    repérage, qui dit « 800,00 €/Monat für niemanden ». */}
                 {miete > 0 && <span className="wchip blue">
-                  {euro(miete)}/{tt("Monat")} · {euro(kostenJeKopf(u, heute(), zuordnungen, vertraege))} {tt("je Kopf")}</span>}
+                  {euro(miete)}/{tt("Monat")} · {koepfeAm(u, heute(), zuordnungen) > 0
+                    ? <>{euro(kostenJeKopf(u, heute(), zuordnungen, vertraege))} {tt("je Kopf")}</>
+                    : "—"}</span>}
                 {stand.summeOffen > 0 && <span className="wchip red">
                   {euro(stand.summeOffen)} {tt("Miete offen")}</span>}
               </div>

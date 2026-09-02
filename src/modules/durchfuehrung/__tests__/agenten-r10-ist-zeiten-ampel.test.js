@@ -13,9 +13,19 @@
 //  chiffre à la question posée. `arbeitsliste` (logic.js l.156) construit chaque
 //  ligne par `{ ...e }` — `e` est l'Einsatz du PLAN, et le dossier de constat
 //  relu ligne 155 n'ajoute que `st`, `grundId`, `notiz`, `akteur`, `ts` : aucune
-//  heure réelle. `abschlussDatenJeSchicht` (abschluss.js l.198) juge ensuite
-//  `mitZeit` sur `z.von` / `z.bis`. Ce sont donc les heures PRÉVUES qui
+//  heure réelle. `abschlussDatenJeSchicht` (abschluss.js l.198) jugeait ensuite
+//  `mitZeit` sur `z.von` / `z.bis`. C'étaient donc les heures PRÉVUES qui
 //  répondent à la question « les heures réelles ont-elles été saisies ? ».
+//
+//  02.09.2026 — DÉCISION DE WILFRID, LES 245. Le REFUTATEUR avait écarté ce
+//  défaut (« règle de fond déguisée en bug ; le point rouge PEUT se lever —
+//  une Schicht sans horaire au plan »). Re-vérifié ligne à ligne : c'est vrai,
+//  mais il se levait sur le PLAN, jamais sur le RÉEL — aucune Ist-Zeit
+//  n'entrait dans ce chemin. `abschlussDatenJeSchicht` prend donc un troisième
+//  argument : le dossier des heures réelles (`ist`, clé `Einsatz.id`, la table
+//  que PraesenzKontrolle remplit et que `lohnVoll` relit). Ce qui compte comme
+//  heure SAISIE est la règle déjà écrite du module voisin (ln/klaerung.js
+//  l.186, colonne « mit Ist-Zeit ») : `von` ET `bis` présents.
 //
 //  R10 · A2 (un chiffre suivi de bout en bout), A11 (l'argent), A15 (entrée 109).
 // ============================================================
@@ -30,8 +40,11 @@ const APRES = new Date("2026-07-20T23:30:00");
 const week = { tag: "T", monday: MONTAG };
 // Une Schicht PRÉVUE 07:00-15:00, constatée « durchgeführt », et pour laquelle
 // personne n'a jamais saisi la moindre heure réelle.
-const E = [{ block: 0, tag: 0, pi: 0, name: "Anna", von: "07:00", bis: "15:00", baustelle: "Hafen" }];
+const E = [{ id: "T_0_0_0", block: 0, tag: 0, pi: 0, name: "Anna",
+  von: "07:00", bis: "15:00", baustelle: "Hafen" }];
 const STATE_OHNE_IST = { "T_anna": { schichten: { "b0:t0:p0": { st: "durchgefuehrt" } } } };
+// Le dossier des heures RÉELLES — la table `ist` de l'écran, clé `Einsatz.id`.
+const IST_ECHT = { "T_0_0_0": { von: "07:12", bis: "16:40", st: "ok" } };
 
 const lies = (rel) =>
   readFileSync(new URL(rel, import.meta.url), "utf8").replace(/\r\n/g, "\n");
@@ -48,9 +61,16 @@ describe("R10 · A2 — KETTE : d'où vient l'heure que l'Ampel regarde", () => 
     expect(src).not.toMatch(/bis:\s*\(rec/);
   });
 
-  it("et l'Ampel pose sa question du réel à ces champs-là", () => {
+  // 02.09.2026 — décision de Wilfrid, les 245. Cette assertion épinglait le
+  // DÉFAUT : l'Ampel lisait `z.von` / `z.bis`, les heures du PLAN. Elle
+  // épingle désormais la règle qui les remplace — l'Ampel va chercher le
+  // relevé RÉEL dans `istZeiten`, à la clé `Einsatz.id`.
+  it("et l'Ampel pose sa question du réel au dossier des Ist-Zeiten", () => {
     const src = lies("../abschluss.js");
-    expect(src).toContain('if (String(z.von || "").trim() && String(z.bis || "").trim()) g.mitZeit += 1;');
+    expect(src).toContain("const rec = (istZeiten || {})[z.id];");
+    expect(src).toContain('if (rec && String(rec.von || "").trim() && String(rec.bis || "").trim()) g.mitZeit += 1;');
+    expect(src, "l'ancienne lecture du plan a bien disparu du calcul")
+      .not.toContain('if (String(z.von || "").trim() && String(z.bis || "").trim()) g.mitZeit += 1;');
     expect(src).toContain("Ist-Zeiten fehlen");
   });
 
@@ -61,21 +81,61 @@ describe("R10 · A2 — KETTE : d'où vient l'heure que l'Ampel regarde", () => 
     expect(z.bis).toBe("15:00");
   });
 
-  // DÉFAUT — le point ROUGE « Ist-Zeiten fehlen » ne peut jamais se lever pour
-  // une Schicht dont le PLAN portait un horaire, c'est-à-dire pour toutes.
-  // La clôture se déclare complète sur des heures que personne n'a constatées,
-  // et c'est ce chiffre-là qui paie (entrée 109, frontière R2/R1).
-  it.fails("aucune heure réelle saisie ⇒ zeitenErfasst est FAUX", () => {
+  // DÉFAUT RÉPARÉ — 02.09.2026, décision de Wilfrid, les 245.
+  // Le point ROUGE « Ist-Zeiten fehlen » ne se levait jamais pour une Schicht
+  // dont le PLAN portait un horaire, c'est-à-dire pour presque toutes : la
+  // clôture se déclarait complète sur des heures que personne n'avait
+  // constatées, et c'est ce chiffre-là qui paie (entrée 109, frontière R2/R1).
+  // Le REFUTATEUR avait écarté le défaut (« règle de fond ; le point rouge PEUT
+  // se lever — une Schicht sans horaire »). Re-vérifié : il se levait sur le
+  // PLAN, jamais sur le réel. Les deux preuves passent d'`it.fails` à `it`.
+  it("aucune heure réelle saisie ⇒ zeitenErfasst est FAUX", () => {
     const liste = arbeitsliste(week, STATE_OHNE_IST, APRES, E);
     const [d] = abschlussDatenJeSchicht(liste, () => "Erfolgreich");
     expect(d.zeitenErfasst).toBe(false);
   });
 
-  it.fails("et l'Ampel refuse de clôturer tant que le réel manque", () => {
+  it("et l'Ampel refuse de clôturer tant que le réel manque", () => {
     const liste = arbeitsliste(week, STATE_OHNE_IST, APRES, E);
     const a = abschlussAmpel(abschlussDatenJeSchicht(liste, () => "Erfolgreich")[0]);
     expect(a.ampel).toBe("rot");
     expect(a.abschliessbar).toBe(false);
+    expect(a.text).toContain("Ist-Zeiten fehlen");
+  });
+
+  // L'AUTRE SENS — sans quoi « rouge » ne serait qu'un mur : le point tombe
+  // dès que le relevé RÉEL existe, et pas avant. C'est la question posée par
+  // le titre du dossier : « le point rouge se lève-t-il avec de vraies
+  // Ist-Zeiten ? » — désormais oui, et seulement avec elles.
+  it("un relevé RÉEL saisi lève le point et rend la Schicht clôturable", () => {
+    const liste = arbeitsliste(week, STATE_OHNE_IST, APRES, E);
+    const [d] = abschlussDatenJeSchicht(liste, () => "Erfolgreich", IST_ECHT);
+    expect(d.zeitenErfasst).toBe(true);
+    const a = abschlussAmpel(d);
+    expect(a.ampel).toBe("gruen");
+    expect(a.abschliessbar).toBe(true);
+  });
+
+  it("un relevé COMMENCÉ mais sans heure de fin ne compte pas pour saisi", () => {
+    const liste = arbeitsliste(week, STATE_OHNE_IST, APRES, E);
+    const halb = { "T_0_0_0": { von: "07:12", bis: "", st: "ok" } };
+    const [d] = abschlussDatenJeSchicht(liste, () => "Erfolgreich", halb);
+    expect(d.zeitenErfasst).toBe(false);
+  });
+
+  it("le relevé d'une AUTRE Schicht ne blanchit pas celle-ci", () => {
+    const liste = arbeitsliste(week, STATE_OHNE_IST, APRES, E);
+    const fremd = { "T_9_9_9": { von: "07:12", bis: "16:40", st: "ok" } };
+    const [d] = abschlussDatenJeSchicht(liste, () => "Erfolgreich", fremd);
+    expect(d.zeitenErfasst).toBe(false);
+  });
+
+  it("les heures du PLAN, seules, ne répondent plus à la question du réel", () => {
+    // La ligne porte 07:00-15:00 au plan — et le dossier réel est vide.
+    const liste = arbeitsliste(week, STATE_OHNE_IST, APRES, E);
+    expect(liste[0].von).toBe("07:00");
+    expect(abschlussDatenJeSchicht(liste, () => "Erfolgreich", {})[0].zeitenErfasst)
+      .toBe(false);
   });
 
   it("la règle §5.2 elle-même est bien câblée quand la donnée dit non (SAIN)", () => {

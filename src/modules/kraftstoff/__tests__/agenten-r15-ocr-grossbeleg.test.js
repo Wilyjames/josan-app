@@ -64,12 +64,12 @@ describe("R15 · le socle de la mesure (la borne est bien celle-la)", () => {
 });
 
 describe("R15 · DEFAUT — le gros ticket rend la TVA sans jamais dire qu il doute", () => {
-  it.fails("un total au-dessus de la borne ne devient pas un autre montant du ticket", () => {
+  it("un total au-dessus de la borne ne devient pas un autre montant du ticket", () => {
     // Attendu : soit 612,45 (le total), soit null (« non lu »). Jamais la TVA.
     expect(ocrBetragAusText(GROSSBELEG), "le montant propose au decideur").not.toBe(97.79);
   });
 
-  it.fails("hors borne, le montant se declare INCERTAIN (n242) au lieu de se deviner", () => {
+  it("hors borne, le montant se declare INCERTAIN (n242) au lieu de se deviner", () => {
     const f = ocrFelderAusText(GROSSBELEG);
     // La quantite a bien ete lue : 92,50 L a 1,899 €/l = 175,68 € minimum.
     expect(f.menge, "les litres du ticket").toBe(92.5);
@@ -77,7 +77,7 @@ describe("R15 · DEFAUT — le gros ticket rend la TVA sans jamais dire qu il do
       `betrag=${f.betrag} : soit non lu, soit compatible avec 92,50 L`).toBe(true);
   });
 
-  it.fails("la somme multi-tickets ne se laisse pas amputer par un gros plein", () => {
+  it("la somme multi-tickets ne se laisse pas amputer par un gros plein", () => {
     // Deux tickets : un petit lisible (61,63 €) et le gros plein (612,45 €).
     const petit = "ARAL\nSuperE10 32,45 l\nSumme 61,63 EUR";
     const somme = ocrSummeAusTexten([petit, GROSSBELEG]);
@@ -85,13 +85,17 @@ describe("R15 · DEFAUT — le gros ticket rend la TVA sans jamais dire qu il do
     expect(somme, "aucune somme ne doit contenir la TVA d un autre ticket").not.toBe(159.42);
   });
 
-  it.fails("l ecart MA/OCR ne se calcule pas contre un montant faux", () => {
+  it("l ecart MA/OCR ne se calcule pas contre un montant faux", () => {
     // Le Mitarbeiter saisit ce que porte son ticket : 612,45 €.
     const beleg = { belegBetrag: 612.45, ocrBetrag: ocrBetragAusText(GROSSBELEG) };
     const abw = ocrAbweichung(beleg);
-    // Aujourd hui : ocrBetrag = 97,79 -> « Abweichung -514,66 € », une alerte
-    // rouge contre une saisie exacte.
-    expect(abw && abw.weicht, "la saisie exacte ne doit pas etre mise en doute").toBe(false);
+    // Avant : ocrBetrag = 97,79 -> « Abweichung -514,66 € », une alerte rouge
+    // contre une saisie exacte. Regle retenue le 02.09.2026 : hors borne, le
+    // champ reste VIDE — il n y a donc plus rien a comparer (`ocrAbweichung`
+    // rend null) et aucune alerte ne peut naitre. L assertion suit cette
+    // regle : elle demande l ABSENCE de doute, pas un objet d ecart.
+    expect(beleg.ocrBetrag, "hors borne : champ vide, jamais de substitution").toBe(null);
+    expect(Boolean(abw && abw.weicht), "la saisie exacte ne doit pas etre mise en doute").toBe(false);
   });
 });
 

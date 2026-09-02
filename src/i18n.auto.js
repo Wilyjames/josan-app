@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 03.09 — le chip « Mahnung beendet » de l Abwesenheiten passe par tt().
+    "Mahnung beendet": "Relance terminée",
     // n°391 (29.08) — la boîte de suppression d'un article d'inventaire nomme sa cible.
     "noch draußen": "encore dehors",
     "Bewegung(en)": "mouvement(s)",
@@ -4593,6 +4595,7 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Mahnung beendet": "Reminder closed",
     // n°391 (29.08) — la boîte de suppression d'un article d'inventaire nomme sa cible.
     "noch draußen": "still out",
     "Bewegung(en)": "movement(s)",
@@ -9185,6 +9188,7 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Mahnung beendet": "Hatırlatma tamamlandı",
     // n°391 (29.08) — la boîte de suppression d'un article d'inventaire nomme sa cible.
     "noch draußen": "hâlâ dışarıda",
     "Bewegung(en)": "hareket",
@@ -13777,6 +13781,7 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Mahnung beendet": "Monit zakończony",
     // n°391 (29.08) — la boîte de suppression d'un article d'inventaire nomme sa cible.
     "noch draußen": "wciąż na zewnątrz",
     "Bewegung(en)": "ruch(y)",
@@ -18369,6 +18374,7 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Mahnung beendet": "Somație încheiată",
     // n°391 (29.08) — la boîte de suppression d'un article d'inventaire nomme sa cible.
     "noch draußen": "încă afară",
     "Bewegung(en)": "mișcare/mișcări",

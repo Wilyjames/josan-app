@@ -48,9 +48,13 @@ beforeEach(() => {
 
 describe("R11 · l'étiquette imprimée et la porte du comptoir", () => {
   // ---- le fait nu, sans jugement : c'est ce que la maison imprime ----
-  it("MESURE — l'imprimeuse rend bien dix étiquettes pour un Bestand de trois", () => {
+  //  RÉPARÉ le 02.09.2026 (Q56, « bug franc » tranché par Wilfrid) : le
+  //  Bestand est le plafond de l'imprimeuse — trois pièces, trois étiquettes.
+  //  L'étiquette n° 10 n'est plus imprimée ; le code et la loupe, eux, savent
+  //  toujours l'écrire et la relire (n°300), et c'est ce qui est mesuré ici.
+  it("MESURE — l'imprimeuse s'arrête au Bestand : trois étiquettes, pas dix", () => {
     const nrs = qrEinheiten(ARTIKEL, {});
-    expect(nrs).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    expect(nrs).toEqual([1, 2, 3]);
     expect(matEinheitCode(ARTIKEL, 10)).toBe("M-LAPTOP-010");
     // et la loupe retrouve ce qu'elle vient d'écrire (n°300) — SAIN.
     const hit = scanArtikel(matEinheitCode(ARTIKEL, 10), [ARTIKEL]);
@@ -63,8 +67,12 @@ describe("R11 · l'étiquette imprimée et la porte du comptoir", () => {
   //  le formulaire : rien. Il remplit Baustelle, Empfänger, Zustand,
   //  photo — et c'est le comptoir qui refuse, au dernier clic.
   //  C'est mot pour mot ce que le n°288 a fermé, sur une autre porte.
-  it.fails("DÉFAUT — einheitFehler laisse passer une unité que bewegungBuchen refusera", async () => {
-    const vorher = einheitFehler({ artikelId: ARTIKEL.id, einheitNr: 10, typ: "ausgabe" }, []);
+  //  RÉPARÉ le 02.09.2026 : `einheitFehler` reçoit l'ARTICLE et porte les
+  //  DEUX règles. L'assertion suit la réparation à la racine — le juge ne
+  //  peut connaître le Bestand que si on le lui donne, et c'est justement ce
+  //  que le comptoir fait maintenant (repository.js, un seul juge).
+  it("DÉFAUT — einheitFehler laisse passer une unité que bewegungBuchen refusera", async () => {
+    const vorher = einheitFehler({ artikel: ARTIKEL, artikelId: ARTIKEL.id, einheitNr: 10, typ: "ausgabe" }, []);
     const nachher = await materialRepository.bewegungBuchen({
       artikelId: ARTIKEL.id, typ: "ausgabe", baustelle: "P-R11-BAU", einheitNr: 10,
       wer: "Lager", empfaenger: "Daniel Hebinger", empfaengerId: "daniel-hebinger",
@@ -85,14 +93,19 @@ describe("R11 · l'étiquette imprimée et la porte du comptoir", () => {
   //  sept ne peut être sorti du Lager.
   //  RÈGLE MÉTIER : qui gagne, `qrAnzahl` (on imprime d'avance) ou
   //  `bestand` (on ne sort que ce qu'on possède) ? Wilfrid tranche.
-  it.fails("DÉFAUT — qrEinheiten imprime des numéros au-dessus du Bestand", () => {
+  //  TRANCHÉ le 02.09.2026 — « bug franc » : le BESTAND est le plafond des
+  //  deux branches. `qrAnzahl` dit toujours COMBIEN on tire (il prime sur le
+  //  switch de catégorie), jamais au-dessus de ce que le magasin possède.
+  //  L'assertion de mesure ([4..10]) est remplacée par la règle retenue.
+  it("DÉFAUT — qrEinheiten imprime des numéros au-dessus du Bestand", () => {
     const stand = artikelStand(ARTIKEL, []);
     expect(stand.bestand).toBe(3);
     const nrs = qrEinheiten(ARTIKEL, {});
     const unbookbar = nrs.filter((n) => n > Math.floor(stand.bestand));
-    // Sept étiquettes que le comptoir refusera systématiquement.
-    expect(unbookbar).toEqual([4, 5, 6, 7, 8, 9, 10]);
+    // Plus une seule étiquette que le comptoir refuserait systématiquement.
     expect(unbookbar).toEqual([]);
+    // …et `qrAnzahl` commande toujours le nombre sous ce plafond (2 sur 3).
+    expect(qrEinheiten({ ...ARTIKEL, qrAnzahl: 2 }, {})).toEqual([1, 2]);
   });
 
   // ---- SAIN — la porte du comptoir, elle, tient ----

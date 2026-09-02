@@ -54,21 +54,27 @@ beforeEach(() => {
 //  le plan un échange où le nom ne change pas de main.
 // ------------------------------------------------------------
 describe("R18 · A5 — l'échange avec soi-même", () => {
-  it.fails("la règle de forme refuse un Tausch dont le collègue est le demandeur", () => {
+  it("la règle de forme refuse un Tausch dont le collègue est le demandeur", () => {
     expect(antragFehler({ typ: "tausch", grund: "Arzttermin",
       mitarbeiterId: "m1", zielMitarbeiterId: "m1" })).toBeTruthy();
   });
 
-  it.fails("le magasin refuse le dépôt — le bouton peut se cacher, le magasin doit refuser", async () => {
+  it("le magasin refuse le dépôt — le bouton peut se cacher, le magasin doit refuser", async () => {
     await expect(repo.antragStellen({ mitarbeiterId: "m1", name: "Anna Muster",
       typ: "tausch", zielMitarbeiterId: "m1", grund: "Arzttermin" }))
       .rejects.toThrow();
   });
 
-  it.fails("et il ne naît pas dans l'état qui attend UNE AUTRE personne", async () => {
+  // 02.09.2026, réparation — l'assertion suit la règle retenue : le dépôt
+  // étant désormais REFUSÉ (test ci-dessus), il ne naît plus rien du tout.
+  // Lire `a.status` supposait une demande née ; on mesure donc qu'aucune
+  // ligne « kollege » n'entre au magasin.
+  it("et il ne naît pas dans l'état qui attend UNE AUTRE personne", async () => {
     const a = await repo.antragStellen({ mitarbeiterId: "m1", name: "Anna Muster",
-      typ: "tausch", zielMitarbeiterId: "m1", grund: "Arzttermin" });
-    expect(a.status).not.toBe("kollege");
+      typ: "tausch", zielMitarbeiterId: "m1", grund: "Arzttermin" }).catch(() => null);
+    expect(a).toBe(null);
+    const { antraege } = await repo.uebersicht();
+    expect(antraege.filter((x) => x.status === "kollege")).toHaveLength(0);
   });
 });
 
@@ -87,14 +93,14 @@ describe("R18 · A6 — le rejeu de la même demande", () => {
   const gleich = { id: "sa-rejeu-1", mitarbeiterId: "m1", name: "Anna Muster",
     typ: "vorschuss", betrag: 200, grund: "Vorschuss nächster Lohn" };
 
-  it.fails("deux dépôts du MÊME id ne laissent qu'UNE demande au magasin", async () => {
+  it("deux dépôts du MÊME id ne laissent qu'UNE demande au magasin", async () => {
     await repo.antragStellen({ ...gleich });
     await repo.antragStellen({ ...gleich });
     const { antraege } = await repo.uebersicht();
     expect(antraege.filter((a) => a.id === "sa-rejeu-1")).toHaveLength(1);
   });
 
-  it.fails("…et le décideur n'est pas sonné deux fois pour le même fait", async () => {
+  it("…et le décideur n'est pas sonné deux fois pour le même fait", async () => {
     await repo.antragStellen({ ...gleich });
     await repo.antragStellen({ ...gleich });
     expect(GESENDET.filter((n) => n.id === "antrag:sa-rejeu-1")).toHaveLength(1);
@@ -115,12 +121,12 @@ describe("R18 · A6 — le rejeu de la même demande", () => {
 //  première.
 // ------------------------------------------------------------
 describe("R18 · A6 — la seconde décision", () => {
-  it.fails("re-signer un accord déjà pris exige toujours le droit de décider", () => {
+  it("re-signer un accord déjà pris exige toujours le droit de décider", () => {
     expect(antragUebergangFehler("genehmigt", "genehmigt", { darfEntscheiden: false }))
       .toBeTruthy();
   });
 
-  it.fails("la première décision fait foi : le second nom ne remplace pas le premier", async () => {
+  it("la première décision fait foi : le second nom ne remplace pas le premier", async () => {
     const a = await repo.antragStellen({ mitarbeiterId: "m1", name: "Anna Muster",
       typ: "vorschuss", betrag: 200 });
     await repo.antragBearbeiten({ id: a.id, status: "genehmigt", notiz: "OK",
@@ -138,7 +144,7 @@ describe("R18 · A6 — la seconde décision", () => {
   // ③ du §7 (« jamais la mauvaise période ») est contourné par un second
   // clic, et le Mitarbeiter est coupé un mois plus tôt ou plus tard que ce
   // qui lui a été dit.
-  it.fails("un second accord ne DÉPLACE pas l'échéance de la coupe déjà fixée", async () => {
+  it("un second accord ne DÉPLACE pas l'échéance de la coupe déjà fixée", async () => {
     await sSet(SONSTIGE_KEY, { checkins: [], antraege: [{
       id: "sa-faellig-1", mitarbeiterId: "m1", name: "Anna Muster", typ: "vorschuss",
       betrag: 300, status: "genehmigt", bearbeitetVon: "Chefin Kara",
@@ -164,20 +170,25 @@ describe("R18 · A6 — la seconde décision", () => {
 //  infini, et `euro(Infinity)` s'affiche au Lohn.
 // ------------------------------------------------------------
 describe("R18 · A5/A11 — le montant qui n'est pas un nombre fini", () => {
-  it.fails("un Betrag infini est refusé par la règle de forme", () => {
+  it("un Betrag infini est refusé par la règle de forme", () => {
     expect(antragFehler({ typ: "vorschuss", betrag: Number.POSITIVE_INFINITY }))
       .toBeTruthy();
   });
 
-  it.fails("« 1e999 » saisi au formulaire n'entre pas au magasin", async () => {
+  it("« 1e999 » saisi au formulaire n'entre pas au magasin", async () => {
     await expect(repo.antragStellen({ mitarbeiterId: "m1", name: "Anna Muster",
       typ: "vorschuss", betrag: "1e999" })).rejects.toThrow();
   });
 
-  it.fails("et si rien ne le refuse, au moins ce qui est écrit reste un nombre fini", async () => {
-    const a = await repo.antragStellen({ mitarbeiterId: "m1", name: "Anna Muster",
-      typ: "vorschuss", betrag: "1e999" });
-    expect(Number.isFinite(a.betrag)).toBe(true);
+  // 02.09.2026, réparation — l'assertion suit la règle retenue : le montant
+  // infini est maintenant refusé À LA PORTE, donc il n'y a plus de ligne
+  // écrite à relire. Ce qui reste vrai et se mesure : aucun Betrag non fini
+  // ne se trouve dans le magasin après la tentative.
+  it("et si rien ne le refuse, au moins ce qui est écrit reste un nombre fini", async () => {
+    await repo.antragStellen({ mitarbeiterId: "m1", name: "Anna Muster",
+      typ: "vorschuss", betrag: "1e999" }).catch(() => null);
+    const { antraege } = await repo.uebersicht();
+    expect(antraege.every((a) => a.betrag == null || Number.isFinite(a.betrag))).toBe(true);
   });
 });
 
@@ -195,7 +206,7 @@ describe("R18 · A5/A11 — le montant qui n'est pas un nombre fini", () => {
 //  n°69 avait mesuré exactement ce que coûte ce zéro-là.
 // ------------------------------------------------------------
 describe("R18 · A9 — le compteur du décideur", () => {
-  it.fails("le badge compte ce qui attend un geste, pas seulement « beantragt »", () => {
+  it("le badge compte ce qui attend un geste, pas seulement « beantragt »", () => {
     const A = [
       { id: "a", typ: "tausch", status: "kollege" },
       { id: "b", typ: "vorschuss", status: "genehmigt" },
@@ -204,7 +215,7 @@ describe("R18 · A9 — le compteur du décideur", () => {
     expect(offeneAnzahl(A, "lohn")).toBe(3);
   });
 
-  it.fails("les deux définitions de « ouvert » du module s'accordent, état par état", () => {
+  it("les deux définitions de « ouvert » du module s'accordent, état par état", () => {
     const desaccord = ANTRAG_STATUS.filter((s) =>
       antragOffen(s) !== (offeneAnzahl([{ id: "x", typ: "vorschuss", status: s }], "lohn") === 1));
     expect(desaccord).toEqual([]);
@@ -227,14 +238,14 @@ describe("R18 · A9 — le compteur du décideur", () => {
 //  l'argent, un mois avant la date annoncée au Mitarbeiter.
 // ------------------------------------------------------------
 describe("R18 · A12 — minuit à Berlin", () => {
-  it.fails("un accord du 16 août 00h30 à Berlin part au 15 du mois SUIVANT", () => {
+  it("un accord du 16 août 00h30 à Berlin part au 15 du mois SUIVANT", () => {
     expect(abzugFaelligkeit("2026-08-15T22:30:00.000Z")).toBe("2026-09-15");
   });
 
   // La conséquence, mesurée sur la fonction qui la lit : le lendemain de
   // la décision — le 16 août à Berlin — la dette est déjà « en retard »
   // alors qu'elle vient d'être accordée.
-  it.fails("…et la dette accordée cette nuit-là ne naît pas déjà en retard", () => {
+  it("…et la dette accordée cette nuit-là ne naît pas déjà en retard", () => {
     const stand = abzugStand({ typ: "vorschuss", status: "genehmigt", betrag: 300,
       entschiedenAm: "2026-08-15T22:30:00.000Z" }, "2026-08-16");
     expect(stand.stufe).toBe("offen");

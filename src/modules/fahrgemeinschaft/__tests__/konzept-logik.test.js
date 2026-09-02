@@ -103,8 +103,13 @@ describe("§7 — les économies : la formule du concept, mot à mot", () => {
   it("km référence − km FG → litres → euros", () => {
     const e = ersparnisRechnen({ kmReferenz: 264, kmFahrgemeinschaft: 92 });
     expect(e.kmErsparnis).toBe(172);
-    expect(e.liter, "172 × 8,5 / 100").toBe(14.6);
-    expect(e.betrag, "14,62 L × 1,80 €").toBe(26.32);
+    expect(e.liter, "172 × 8,5 / 100 = 14,62 → 14,6 affichés").toBe(14.6);
+    // Q25 (02.09.2026, agents ; Wilfrid : bug franc, on répare) — les euros
+    // partaient des 14,62 L que l'écran ne montre PAS, et 26,32 € ne se
+    // recomposait pas depuis le chiffre affiché. Un seul chiffre fait autorité
+    // pour ce centime : les litres rendus. 14,6 × 1,80 = 26,28 €.
+    expect(e.betrag, "14,6 L affichés × 1,80 €").toBe(26.28);
+    expect(Math.round(e.liter * 1.8 * 100) / 100, "l'écran se recompose").toBe(e.betrag);
   });
   it("les règles réglées changent le chiffre — rien n'est codé en dur", () => {
     const e = ersparnisRechnen({ kmReferenz: 100, kmFahrgemeinschaft: 0,

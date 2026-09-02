@@ -30,6 +30,9 @@ import { DISPO_ALLOW, DROLE_LABEL } from "./roles.js";
 export const EVENTLOG_KEY = "state:eventlog";
 export const EVENTLOG_ARCHIV_KEY = "state:eventlog_archiv";
 const EVENTLOG_MAX = 500;   // fenêtre vive (lectures rapides, temps réel)
+// 02.09.2026 — décision de Wilfrid, les 245 : SEUIL D'ALERTE, plus une
+// guillotine. Au-delà, les archives continuent de tout garder et le journal
+// s'écrit à lui-même une entrée « verlauf_archiv_grenze_ueberschritten ».
 const ARCHIV_MAX = 4000;    // ce qui sort de la fenêtre part aux archives — rien n'est jeté en douce
 
 // ------------------------------------------------------------
@@ -91,6 +94,17 @@ export function akteurPerson(a) {
   if (typeof a === "object") return akteurPerson(a.name || a.email || null);
   const s = String(a).trim();
   if (!s) return null;
+  // 02.09.2026, agents — « [object Object] déjà transformé en texte franchit
+  // la garde et s'inscrit comme une personne ». La garde ne regardait que les
+  // objets VIVANTS ; un appelant qui interpole (`${akteur}`) livre un CADAVRE
+  // textuel, mesuré deux fois en production et cité dans l'en-tête du n°159.
+  // Il n'est pas quelqu'un : il s'efface au profit de l'acteur de session.
+  if (/^\[object [A-Za-z]+\]$/.test(s)) return null;
+  // Q10 (02.09.2026, agents ; tranché par Wilfrid : « bug franc ») — un
+  // IDENTIFIANT BRUT (0c5fz6o, p99mdwp) est nommé au n°159 parmi ce qui n'est
+  // PAS une personne. Sa forme est celle de `rid()` / `uid()` : minuscules et
+  // chiffres mêlés, sans espace ni ponctuation. Aucun nom ne s'écrit ainsi.
+  if (/^[a-z0-9]{5,12}$/.test(s) && /\d/.test(s) && /[a-z]/.test(s)) return null;
   return ROLLEN_WORTE.has(s.toLowerCase()) ? null : s;
 }
 
@@ -120,8 +134,29 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
     const ueberlauf = alle.slice(0, alle.length - neu.length);
     if (ueberlauf.length) {
       const archiv = await sGet(EVENTLOG_ARCHIV_KEY, []);
-      await sSet(EVENTLOG_ARCHIV_KEY,
-        [...(Array.isArray(archiv) ? archiv : []), ...ueberlauf].slice(-ARCHIV_MAX));
+      const vorher = Array.isArray(archiv) ? archiv : [];
+      const zusammen = [...vorher, ...ueberlauf];
+      // 02.09.2026 — décision de Wilfrid, les 245 : RIEN N'EST JETÉ EN DOUCE,
+      // au second seuil comme au premier. Ce qui est remplacé :
+      // `[...archiv, ...ueberlauf].slice(-ARCHIV_MAX)` — la borne coupait par
+      // la TÊTE, donc à 4000 archives la doyenne quittait la maison sans
+      // procès-verbal, alors que la l.33 promet le contraire. La borne était
+      // un CHOIX documenté (ARCHIV_MAX, la portée « performances ») ; il est
+      // renversé : `ARCHIV_MAX` cesse d'être une guillotine et devient le
+      // SEUIL D'ALERTE que le journal se dit à lui-même. Le franchissement
+      // laisse sa propre entrée (doctrine n°158 : une écriture qui ne se
+      // journalise pas est une faute — ici l'écriture EST le journal, sa
+      // trace s'ajoute donc dans la même passe, jamais par un appel
+      // récursif à logEreignis, qui se bloquerait sur `sSeriell`).
+      const marke = (vorher.length <= ARCHIV_MAX && zusammen.length > ARCHIV_MAX)
+        ? [{
+            id: rid(), ts: new Date().toISOString(), domaene: "system",
+            aktion: "verlauf_archiv_grenze_ueberschritten",
+            akteur: "System", rolle: null, ref: null,
+            details: { archiv: zusammen.length, grenze: ARCHIV_MAX }, demo: !!demo,
+          }]
+        : [];
+      await sSet(EVENTLOG_ARCHIV_KEY, [...zusammen, ...marke]);
     }
     await sSet(EVENTLOG_KEY, neu);
     try { queryClient.invalidateQueries({ queryKey: ["eventlog"] }); } catch { /* hors React */ }
@@ -150,8 +185,16 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
 // ============================================================
 /** Les rectifications qui visent une entrée dont le `ref` couvre `bezug`.
  *  `bezug` = sous-ensemble de clés à faire correspondre (weekTag, bi, tag…). */
-export function richtigstellungenZu(log, bezug) {
-  const eintraege = Array.isArray(log) ? log : [];
+export function richtigstellungenZu(log, bezug, auchArchiv = null) {
+  // 02.09.2026, agents — « la rectification du n°160 meurt avec l'âge du
+  // journal ». L'origine porte les coordonnées ; dès qu'elle sort des 500 de
+  // la fenêtre vive, la paire était jetée et l'écran réaffichait la valeur
+  // démentie. La jointure lit donc aussi le tableau des ARCHIVES quand on le
+  // lui donne. Elle reste pure : c'est l'appelant qui apporte la mémoire
+  // longue (voir `richtigstellungenMitArchiv` ci-dessous).
+  const eintraege = Array.isArray(auchArchiv) && auchArchiv.length
+    ? [...(Array.isArray(log) ? log : []), ...auchArchiv]
+    : (Array.isArray(log) ? log : []);
   const schluessel = Object.keys(bezug || {});
   if (!schluessel.length) return [];
   const nachId = new Map(eintraege.map((e) => [e && e.id, e]));
@@ -170,6 +213,17 @@ export function richtigstellungenZu(log, bezug) {
       nachher: quelle.nachher == null ? null : quelle.nachher,
     }))
     .sort((a, b) => String(b.ts).localeCompare(String(a.ts)));
+}
+
+/** 02.09.2026, agents — LA MÉMOIRE LONGUE DE LA RECTIFICATION.
+ *  La marque d'écran (`RichtigstellungMarke.jsx`) ne lisait que la fenêtre
+ *  vive : quinze jours d'exploitation suffisaient à faire disparaître une
+ *  rectification, et le Wochenplan réaffichait « AUSFALL · UNBEZAHLT » sans un
+ *  mot — le défaut n°160 revenait tout seul. Ce point d'entrée-ci apporte les
+ *  DEUX sources ; il ne réécrit rien, il retrouve la paire. */
+export async function richtigstellungenMitArchiv(bezug) {
+  const [vive, archiv] = await Promise.all([verlaufListe(), verlaufArchiv()]);
+  return richtigstellungenZu(vive, bezug, archiv);
 }
 
 /** Verlauf le plus récent d'abord ; filtrable par domaine. */

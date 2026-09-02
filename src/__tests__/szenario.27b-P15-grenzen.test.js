@@ -549,8 +549,9 @@ describe("G · Koordination aux limites", () => {
     const neu = await koordinationRepository.todoNachricht({ id: t.id, von: "teamleiter", text: lang });
     expect(neu.nachrichten[0].text).toHaveLength(1000);
   });
-  it("G10 · supprimer une tâche INCONNUE ne casse rien", async () => {
-    await koordinationRepository.todoLoeschen("gibt-es-nicht");
+  it("G10 · supprimer une tâche INCONNUE est refusé et ne touche pas la liste", async () => {
+    // 02.09 : todoLoeschen refuse désormais une cible absente au lieu de se taire.
+    await expect(koordinationRepository.todoLoeschen("gibt-es-nicht")).rejects.toThrow("Aufgabe nicht gefunden");
     expect((await koordinationRepository.uebersicht()).todos).toHaveLength(0);
   });
 });

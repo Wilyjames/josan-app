@@ -55,14 +55,14 @@ describe("R10 · A13 — le motif est validé nettoyé, puis stocké tel quel", 
     expect(grundLabel("  krank  ")).toBe("");
   });
 
-  it.fails("le motif accepté se range sous la forme qui a été jugée", async () => {
+  it("le motif accepté se range sous la forme qui a été jugée", async () => {
     await durchfuehrungRepository.setzen({ ...basis,
       status: "nicht_durchgefuehrt", grundId: "  krank  " });
     const S = await sGet(DURCH_KEY, {});
     expect(S[dwKey(TAG, basis.name)].schichten[SCHICHT].grundId).toBe("krank");
   });
 
-  it.fails("et le Verlauf reçoit le motif, pas un trou", async () => {
+  it("et le Verlauf reçoit le motif, pas un trou", async () => {
     await durchfuehrungRepository.setzen({ ...basis,
       status: "nicht_durchgefuehrt", grundId: "  krank  " });
     const e = (await durchEintraege()).find((x) => x.ref && x.ref.schichtKey === SCHICHT);
@@ -70,7 +70,7 @@ describe("R10 · A13 — le motif est validé nettoyé, puis stocké tel quel", 
     expect(e.grund).toBe("Krank gemeldet");
   });
 
-  it.fails("n°183 — et la cloche du Mitarbeiter dit POURQUOI", async () => {
+  it("n°183 — et la cloche du Mitarbeiter dit POURQUOI", async () => {
     await durchfuehrungRepository.setzen({ ...basis,
       status: "nicht_durchgefuehrt", grundId: "  krank  " });
     const [g] = await meineGlocken();
@@ -93,7 +93,7 @@ describe("R10 · A10 — le constat retiré, et ce qui lui survit", () => {
   // reste : `notificationsRepository.zurueckziehen(id)` existe et n'est jamais
   // appelée d'ici. Le Mitarbeiter garde un avis qui affirme « Sie wird nicht
   // vergütet » sur une Schicht que l'Einsatzplanung a rétablie.
-  it.fails("le constat RETIRÉ emporte la cloche qu'il avait envoyée", async () => {
+  it("le constat RETIRÉ emporte la cloche qu'il avait envoyée", async () => {
     await durchfuehrungRepository.setzen({ ...basis,
       status: "nicht_durchgefuehrt", grundId: "krank" });
     expect(await meineGlocken()).toHaveLength(1);
@@ -101,7 +101,7 @@ describe("R10 · A10 — le constat retiré, et ce qui lui survit", () => {
     expect(await meineGlocken()).toHaveLength(0);
   });
 
-  it.fails("« doch durchgeführt » emporte lui aussi l'avis contraire", async () => {
+  it("« doch durchgeführt » emporte lui aussi l'avis contraire", async () => {
     await durchfuehrungRepository.setzen({ ...basis,
       status: "nicht_durchgefuehrt", grundId: "krank" });
     await durchfuehrungRepository.setzen({ ...basis, status: "durchgefuehrt" });
@@ -122,7 +122,7 @@ describe("R10 · A6 — le double clic sur le même constat", () => {
     expect(await meineGlocken()).toHaveLength(1);
   });
 
-  it.fails("A6 — deux fois le même constat : UN motif, UNE trace", async () => {
+  it("A6 — deux fois le même constat : UN motif, UNE trace", async () => {
     await durchfuehrungRepository.setzen({ ...basis,
       status: "nicht_durchgefuehrt", grundId: "krank" });
     await durchfuehrungRepository.setzen({ ...basis,

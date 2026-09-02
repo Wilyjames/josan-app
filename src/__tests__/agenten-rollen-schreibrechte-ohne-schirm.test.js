@@ -97,7 +97,7 @@ describe("ROLLEN · A4 — la clause du Wortlaut a-t-elle son mécanisme ?", () 
     expect(benutztVon("schreibRechteFehler")).not.toEqual([]);
   });
 
-  it.fails("② un écran rend les domaines réglables et leurs étiquettes", () => {
+  it("② un écran rend les domaines réglables et leurs étiquettes", () => {
     expect(benutztVon("SCHREIB_BEREICHE")).not.toEqual([]);
   });
 

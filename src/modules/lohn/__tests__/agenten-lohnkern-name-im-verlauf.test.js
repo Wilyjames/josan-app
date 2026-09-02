@@ -56,22 +56,21 @@ describe("LOHNKERN · les deux portes des Abzüge du Verlauf", () => {
     expect(gleicherName("Hans Müller", "Hans Mueller")).toBe(false); // ni surnom, ni transcription
   });
 
-  // DÉFAUT — la seconde porte du même memo compare des chaînes nues.
-  it.fails("la porte du Kraftstoff pose la même question que celle du Vorschuss", () => {
-    // Mesure : la ligne lue vaut `if ((l.maName || "") !== name) continue;`
-    // — une comparaison `!==` là où la ligne voisine appelle `gleicherName`.
+  // RÉPARÉ le 02.09.2026 — la seconde porte du même memo comparait des
+  // chaînes nues ; elle appelle désormais la même autorité que sa voisine.
+  it("la porte du Kraftstoff pose la même question que celle du Vorschuss", () => {
     expect(KRAFTSTOFF_FILTER).toContain("gleicherName");
+    expect(KRAFTSTOFF_FILTER).not.toContain("!== name");
   });
 
-  // DÉFAUT — conséquence chiffrée, posée sur la règle que la ligne applique.
-  it.fails("une coupe carburant saisie « hans müller » atteint « Hans Müller »", () => {
+  // Conséquence chiffrée, posée sur la règle que la ligne applique.
+  it("une coupe carburant saisie « hans müller » atteint « Hans Müller »", () => {
     const maName = "hans müller";   // la ligne Kraftstoff, saisie au bureau
     const name = "Hans Müller";     // le nom des Stammdaten, celui du Verlauf
-    // Ce que fait la ligne 606, à l'identique :
-    const erreicht = (maName || "") === name;
-    // Mesure : `false`. La coupe existe, elle est confirmée, elle porte le
-    // bon mois — et le Verlauf de cet homme ne la retient jamais, pendant
-    // que son Vorschuss du même mois, lui, est retenu.
+    // Ce que fait la ligne réparée, à l'identique :
+    const erreicht = gleicherName(maName, name);
+    // Et l'espace finale d'import, mesurée en production sur T14-MA-B :
+    expect(gleicherName("Hans Müller ", name)).toBe(true);
     expect(erreicht).toBe(true);
   });
 });

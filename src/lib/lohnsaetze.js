@@ -64,7 +64,7 @@
 //     quel que soit l'appelant.
 // ============================================================
 import { sGet, schreibAbsichtMerken } from "./storage.js";
-import { DISPO_ALLOW } from "./roles.js";
+import { ansichtenVon } from "./roles.js";
 
 export const STAMMDATEN_KEY = "app:stammdaten";
 /** `state:lohn…` : la serrure du 13.08 la couvre par son LIKE, dès sa naissance. */
@@ -103,7 +103,10 @@ export function verschmelzen(sd, ls) {
 /** Ce rôle peut-il RÉGLER les taux ? La même liste que l'écran (vue
  *  « loehne » = Stundenlöhne), donc jamais une copie qui vieillit. */
 export function darfLohnsaetze(drole) {
-  return (DISPO_ALLOW[drole] || []).includes("loehne");
+  // R06 (02.09.2026, agents) : `DISPO_ALLOW["constructor"]` rendait une
+  // fonction, et `.includes` levait une exception dans la serrure de la paie.
+  // `ansichtenVon` ne répond que pour un VRAI profil.
+  return ansichtenVon(drole).includes("loehne");
 }
 
 // Ce que CETTE page a lu en dernier pour la clé de paie. Sert à re-fusionner

@@ -67,7 +67,11 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   }) });
   const liste = useMemo(() => (q.data && q.data.liste) || [], [q.data]);
   const bkonfig = useMemo(() => (q.data && q.data.bkonfig) || {}, [q.data]);
-  const geschlossen = !!((q.data && q.data.abschluesse) || {})[monat];
+  // « Le verrou du Büro ne se lève jamais » (02.09.2026, agents) : depuis que
+  // monatOeffnen existe, la clé SURVIT à la levée — elle porte son histoire —
+  // et seul `status: "geschlossen"` ferme, comme au verrou du mois.
+  const bAbschluss = ((q.data && q.data.abschluesse) || {})[monat] || null;
+  const geschlossen = !!bAbschluss && bAbschluss.status !== "offen";
 
   const eintraege = useMemo(() => liste.filter((e) => String(e.datum || "").slice(0, 7) === monat)
     .sort((a, b) => String(a.datum).localeCompare(String(b.datum))), [liste, monat]);

@@ -46,16 +46,18 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { zahlungStatus, zahlungDifferenz, zahlungsStand } from "../logic.js";
+import { zahlungStatus, zahlungDifferenz, zahlungVorgabe, zahlungsStand } from "../logic.js";
 
 const VERTRAEGE_VUE = readFileSync(
   new URL("../components/UnterkunftVertraege.jsx", import.meta.url), "utf8");
 
 const JOUR = "2026-09-02";
 
-/** L'expression de l'écran, recopiée VERBATIM depuis la l.68 — le test
- *  l'épingle ci-dessous pour qu'elle ne puisse pas changer sans lui. */
-const vorgabeDerBox = (z) => String(zahlungDifferenz(z) || z.betragSoll);
+/** RÉPARÉ le 02.09.2026 : l'écran n'a plus d'arithmétique à lui. Il appelle
+ *  `zahlungVorgabe` — la seule autorité du RESTE — et le test appelle la même
+ *  fonction, plus une copie de l'expression qui pouvait diverger d'elle.
+ *  La KETTE ci-dessous épingle l'appel dans la source. */
+const vorgabeDerBox = (z) => String(zahlungVorgabe(z));
 
 const SOLDEE_IN_KLAERUNG = { id: "uz:p-r13-v:2026-08", unterkunftId: "p-r13",
   vertragId: "p-r13-v", monat: "2026-08", faelligAm: "2026-08-01",
@@ -66,11 +68,13 @@ const TEIL = { id: "uz:p-r13-v:2026-09", unterkunftId: "p-r13", vertragId: "p-r1
   betragSoll: 1000, betragIst: 300, bezahltAm: "2026-09-01", status: "" };
 
 describe("R13 · la boîte d'encaissement et le reste", () => {
-  it("KETTE · l'écran calcule bien sa valeur par défaut avec un `||`", () => {
+  it("KETTE · l'écran lit sa valeur par défaut dans la logique, pas dans un `||`", () => {
     // Verbatim à la source : si cette ligne change, le test doit être relu.
-    expect(VERTRAEGE_VUE).toContain("vorgabe: String(zahlungDifferenz(z) || z.betragSoll)");
-    // Et le bouton n'est caché que sur « Bezahlt ».
-    expect(VERTRAEGE_VUE).toContain('{status !== "Bezahlt" && <button');
+    expect(VERTRAEGE_VUE).toContain("vorgabe: String(zahlungVorgabe(z))");
+    expect(VERTRAEGE_VUE, "le `||` qui confondait 0 et « pas de valeur » a disparu")
+      .not.toContain("zahlungDifferenz(z) || z.betragSoll");
+    // Et le bouton n'apparaît plus que s'il RESTE quelque chose à encaisser.
+    expect(VERTRAEGE_VUE).toContain('{status !== "Bezahlt" && zahlungVorgabe(z) > 0 && <button');
   });
 
   it("SAIN — après un versement PARTIEL, la boîte propose bien le RESTE", () => {
@@ -94,16 +98,17 @@ describe("R13 · la boîte d'encaissement et le reste", () => {
     // La décision prime sur les montants : le statut n'est PAS « Bezahlt ».
     expect(zahlungStatus(SOLDEE_IN_KLAERUNG, JOUR)).toBe("In Klärung");
     expect(zahlungStatus(SOLDEE_IN_KLAERUNG, JOUR) !== "Bezahlt",
-      "donc l'écran rend le bouton d'encaissement").toBe(true);
+      "le mot ne suffisait donc pas à cacher le bouton — c'est le RESTE qui le décide"
+    ).toBe(true);
   });
 
   // ---- LE DÉFAUT ----
-  it.fails("la boîte repropose le SOLL ENTIER quand il n'y a plus rien à payer", () => {
+  it("la boîte repropose le SOLL ENTIER quand il n'y a plus rien à payer", () => {
     expect(vorgabeDerBox(SOLDEE_IN_KLAERUNG),
       "le reste vaut 0 — l'écran propose 1000").toBe("0");
   });
 
-  it.fails("le geste proposé DOUBLE l'encaissement du mois", () => {
+  it("le geste proposé DOUBLE l'encaissement du mois", () => {
     // `erfassen` ajoute : betragIst + la valeur proposée par la boîte.
     const propose = +vorgabeDerBox(SOLDEE_IN_KLAERUNG);
     const apres = Math.round(((+SOLDEE_IN_KLAERUNG.betragIst || 0) + propose) * 100) / 100;

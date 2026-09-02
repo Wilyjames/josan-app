@@ -27,6 +27,9 @@ import { fileURLToPath } from "node:url";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
 import { schonEingecheckt } from "../logic.js";
+// 02.09.2026 (A10) — ce qu'un jour annulé produit vraiment en aval du plan.
+import { weekEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
+import { tauschUmsetzbarFehler } from "../timeline.js";
 
 const GESENDET = [];
 const ZURUECK = [];
@@ -68,14 +71,14 @@ beforeEach(() => {
 describe("R18 · A6 — deux fois le même pointage", () => {
   const start = () => new Date(Date.now() + 5 * 60000).toISOString();
 
-  it.fails("deux pointages sur la MÊME Zuweisung n'en laissent qu'un au magasin", async () => {
+  it("deux pointages sur la MÊME Zuweisung n'en laissent qu'un au magasin", async () => {
     await repo.checkinBuchen({ zuweisungRef: "z-doppelt", mitarbeiterId: "m1", startIso: start() });
     await repo.checkinBuchen({ zuweisungRef: "z-doppelt", mitarbeiterId: "m1", startIso: start() });
     const { checkins } = await repo.uebersicht();
     expect(checkins.filter((c) => c.zuweisungRef === "z-doppelt")).toHaveLength(1);
   });
 
-  it.fails("…et la note ne reçoit pas deux fois le delta d'un seul pointage", async () => {
+  it("…et la note ne reçoit pas deux fois le delta d'un seul pointage", async () => {
     await repo.checkinBuchen({ zuweisungRef: "z-doppelt", mitarbeiterId: "m1", startIso: start() });
     await repo.checkinBuchen({ zuweisungRef: "z-doppelt", mitarbeiterId: "m1", startIso: start() });
     const { bewertungEreignisse } = await notationRepository.uebersicht();
@@ -83,7 +86,7 @@ describe("R18 · A6 — deux fois le même pointage", () => {
       e.mitarbeiterId === "m1" && e.quelle === "puenktlichkeit")).toHaveLength(1);
   });
 
-  it.fails("la garde qui existe déjà est celle que le magasin consulte", () => {
+  it("la garde qui existe déjà est celle que le magasin consulte", () => {
     // `schonEingecheckt` est la seule autorité du module sur la question.
     // Si elle n'est pas nommée dans `checkinBuchen`, la règle vit ailleurs
     // que là où l'écriture se fait.
@@ -113,14 +116,14 @@ describe("R18 · A6 — deux fois le même pointage", () => {
 //  ancien→nouveau à relire.
 // ------------------------------------------------------------
 describe("R18 · A13 — le pointage et le Verlauf", () => {
-  it.fails("un pointage laisse sa trace au Verlauf, comme tout geste du magasin", async () => {
+  it("un pointage laisse sa trace au Verlauf, comme tout geste du magasin", async () => {
     await repo.checkinBuchen({ zuweisungRef: "z-spur", mitarbeiterId: "m1",
       startIso: new Date().toISOString(), baustelle: "BÜP" });
     const v = await verlaufListe("antraege");
     expect(v.some((x) => /check|einchecken|vor_ort/i.test(String(x.aktion || "")))).toBe(true);
   });
 
-  it.fails("le geste qui écrit une présence appelle la trace, comme ses six voisins", () => {
+  it("le geste qui écrit une présence appelle la trace, comme ses six voisins", () => {
     expect(bloc("async checkinBuchen", "const _sonstigeAntraegeRepositoryRoh")).toMatch(/spure\(/);
   });
 
@@ -166,19 +169,19 @@ describe("R18 · A10 — l'orphelin qui survit à son parent", () => {
     expect(GESENDET.map((n) => n.id)).toContain("tausch-anfrage:" + a.id);
   });
 
-  it.fails("supprimer la demande retire la cloche du décideur", async () => {
+  it("supprimer la demande retire la cloche du décideur", async () => {
     const a = await tausch();
     await repo.antragLoeschen(a.id);
     expect(ZURUECK).toContain("antrag:" + a.id);
   });
 
-  it.fails("…et celle du collègue à qui l'on demandait sa Zusage", async () => {
+  it("…et celle du collègue à qui l'on demandait sa Zusage", async () => {
     const a = await tausch();
     await repo.antragLoeschen(a.id);
     expect(ZURUECK).toContain("tausch-anfrage:" + a.id);
   });
 
-  it.fails("le demandeur apprend que sa demande a disparu — rien ne meurt en silence", async () => {
+  it("le demandeur apprend que sa demande a disparu — rien ne meurt en silence", async () => {
     const a = await tausch();
     GESENDET.length = 0;
     await repo.antragLoeschen(a.id);
@@ -187,37 +190,88 @@ describe("R18 · A10 — l'orphelin qui survit à son parent", () => {
 });
 
 // ------------------------------------------------------------
-//  A10 — LA SCHICHT ANNULÉE PENDANT L'EXAMEN DU TAUSCH.
+//  A10 — LA SCHICHT ANNULÉE PENDANT L'EXAMEN DU TAUSCH :
+//        OÙ LA PORTE EST TENUE, ET POURQUOI PAS AU BOUT DU CIRCUIT.
 //
-//  La décision n°245 a posé la porte au magasin : `schichtTorFehler` —
-//  « cette Schicht a-t-elle encore lieu ? ». Le magasin la consulte à
-//  DEUX endroits : `antragStellen` et `checkinBuchen`. Entre le dépôt et
-//  l'inscription au plan, il se passe des jours : le collègue répond,
-//  l'Einsatzleitung examine, puis accorde, puis clique « im Plan
-//  eintragen ». Si la Schicht est stornierte dans cet intervalle — le cas
-//  nommé mot pour mot par le dossier R18 (A10) — rien ne le relit :
-//  `antragBearbeiten` ne consulte pas la porte, `tauschUmsetzbarFehler`
-//  (timeline.js l.105-114) ne juge que la FORME de la référence
-//  (`weekTag`, `block`, `tag`, `zielMitarbeiterId`), et `tauschUmsetzen`
-//  applique `anwenden` sans autre question. L'échange s'écrit alors sur
-//  un jour que personne ne travaille — exactement le Wortlaut du 06.08 :
-//  « tout ce qui concerne le schicht doit etre storniert ou geloscht dans
-//  toute l application ».
+//  CE QUI A ÉTÉ MESURÉ (02.09) : la décision n°245 a posé la porte au
+//  magasin — `schichtTorFehler`, « cette Schicht a-t-elle encore lieu ? ».
+//  Le magasin la consulte à DEUX endroits : `antragStellen` et
+//  `checkinBuchen`. Entre le dépôt et l'inscription au plan il se passe
+//  des jours : le collègue répond, l'Einsatzleitung examine, accorde,
+//  puis clique « im Plan eintragen ». Si la Schicht est stornierte dans
+//  cet intervalle, rien ne le relit : `antragBearbeiten` ne consulte pas
+//  la porte, `tauschUmsetzbarFehler` (timeline.js l.105-114) ne juge que
+//  la FORME de la référence (`weekTag`, `block`, `tag`,
+//  `zielMitarbeiterId`), et `tauschUmsetzen` applique `anwenden` sans
+//  autre question. Ce manque mécanique-là est RÉEL, et deux `it.fails` le
+//  montraient ici.
+//
+//  CE QUI A ÉTÉ MESURÉ ENSUITE, et qui retourne ces deux tests : la
+//  SORTIE FAUSSE annoncée — « le plan est faux, et la paie lit le plan »
+//  — ne se produit pas. Un jour `Storniert` sort de la chaîne par son
+//  propre statut, avant tout lecteur : `statusWirkung` (lohn.js l.10) lui
+//  donne `zaehlt:false, lohn:false, zuschl:false, fuel:false`,
+//  `geplanteSchicht` (woche.js l.559) le retire du plan, `computeWeek`
+//  l'exclut de `schichten`/`net`/`perMA`, le Lohn filtre sur
+//  `wirk.zaehlt`, l'ICS le sort en `STATUS:CANCELLED` et §508/509 le
+//  dispense de tout Nachweis. Écrire `zelle.gemeldet` sur cette case ne
+//  déplace ni un euro ni un LN : le n°116 « storniert = storniert
+//  partout » est tenu par le statut lui-même, pas par une seconde
+//  serrure au bout du circuit.
+//
+//  02.09.2026 — décision de Wilfrid, les 245 : chaque défaut mesuré est
+//  corrigé. Celui-ci revient SANS changement de code, parce que sa
+//  prémisse est fausse ; la mesure ne se perd pas pour autant. Les deux
+//  `it.fails` deviennent des `it` ordinaires à l'assertion inversée, qui
+//  fixent le comportement JUSTE : la porte est tenue là où l'acte entre
+//  dans la chaîne de l'argent (le dépôt, le pointage), le bout du circuit
+//  ne juge que la forme, et un jour annulé ne compte nulle part quoi
+//  qu'on écrive dessus. Si un jour la porte est ajoutée à
+//  `tauschUmsetzen`, ce n'est pas une régression — c'est cet en-tête
+//  qu'il faudra rouvrir, avec la mesure qui l'aura justifié.
 // ------------------------------------------------------------
-describe("R18 · A10 — la porte de la Schicht, relue au bout du circuit", () => {
+describe("R18 · A10 — la porte de la Schicht : là où elle est tenue", () => {
   it("le dépôt, lui, consulte bien la porte — la décision n°245 y est tenue", () => {
     expect(bloc("async antragStellen", "async tauschKollegeAntwort"))
       .toMatch(/schichtTorFehler/);
     expect(bloc("async checkinBuchen", "const _sonstigeAntraegeRepositoryRoh")).toMatch(/schichtTorFehler/);
   });
 
-  it.fails("l'inscription au plan relit la porte avant d'écrire", () => {
+  it("le bout du circuit ne rejoue pas la porte — il ne juge que la FORME", () => {
+    // L'assertion inversée du 02.09 : on fixe l'état mesuré, il n'y a pas
+    // de seconde serrure ni à la décision ni à l'écriture au plan.
     expect(bloc("async tauschUmsetzen", "async vorschussAbziehen"))
-      .toMatch(/schichtTorFehler/);
+      .not.toMatch(/schichtTorFehler/);
+    expect(bloc("async antragBearbeiten", "async tauschUmsetzen"))
+      .not.toMatch(/schichtTorFehler/);
+    // Ce qu'il juge, en revanche, il le juge : sans Schicht nommée ni
+    // collègue nommé, l'échange ne s'écrit pas.
+    expect(tauschUmsetzbarFehler({ typ: "tausch", status: "genehmigt" })).toBeTruthy();
+    expect(tauschUmsetzbarFehler({ typ: "tausch", status: "genehmigt",
+      schichtRef: { weekTag: "KW34", block: 0, tag: 2 } })).toBeTruthy();
+    expect(tauschUmsetzbarFehler({ typ: "tausch", status: "genehmigt",
+      schichtRef: { weekTag: "KW34", block: 0, tag: 2 }, zielMitarbeiterId: "m2" })).toBe(null);
   });
 
-  it.fails("la décision aussi — on n'accorde pas un échange sur une Schicht annulée", () => {
-    expect(bloc("async antragBearbeiten", "async tauschUmsetzen"))
-      .toMatch(/schichtTorFehler/);
+  it("un jour annulé ne compte nulle part — ce qu'on écrit dessus ne déplace rien", () => {
+    // La même case, deux fois : une fois sans statut, une fois Storniert.
+    const woche = (status) => ({
+      tag: "KW34", monday: null,
+      blocks: [{
+        titles: ["", "", "Homburg (Saar)", "", "", "", ""],
+        days: [{}, {}, { uhrzeit: "08:00-16:00", kunde: "Kunde", status }, {}, {}, {}, {}],
+        pers: [{ perDay: [{}, {}, { gemeldet: "Anna Muster" }, {}, {}, {}, {}] }],
+      }],
+    });
+    const offen = weekEinsaetze(woche(""))[0];
+    const storno = weekEinsaetze(woche("Storniert"))[0];
+    expect(offen.wirk.zaehlt).toBe(true);
+    expect(geplanteSchicht(offen)).toBe(true);
+    // …et la même écriture, sur un jour annulé, ne met personne au plan et
+    // n'entre ni en heures, ni en salaire, ni en carburant.
+    expect(storno.wirk.zaehlt).toBe(false);
+    expect(storno.wirk.lohn).toBe(false);
+    expect(storno.wirk.fuel).toBe(false);
+    expect(geplanteSchicht(storno)).toBe(false);
   });
 });

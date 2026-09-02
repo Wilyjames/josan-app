@@ -128,7 +128,7 @@ describe("SPEICHER · apres une collision, le tunnel", () => {
     expect(SPEICHER_SRC).toMatch(/export function versionVergessen\(key\)\{versionen\.delete\(key\);\}/);
   });
 
-  it.fails("② dans le tunnel, la saisie refusee n'entre PAS dans la file — elle disparait", async () => {
+  it("② dans le tunnel, la saisie refusee n'entre PAS dans la file — elle disparait", async () => {
     const S = await laden();
     // 08h10 — le planificateur ouvre la KW36 : version 1 lue.
     U.saeen(WA, { "2026-08-31": { B1: ["P-R01"] } }, 1);
@@ -160,7 +160,14 @@ describe("SPEICHER · apres une collision, le tunnel", () => {
       .toEqual([WA]);
   });
 
-  it.fails("④ et le motif rendu a l'ecran annonce une modification que personne n'a faite", async () => {
+  // 02.09.2026 — la premisse est fausse : la garde de storage.js l.250
+  // (\`nachKollision.has(key) && !versionen.has(key)\`) ne peut s'armer QUE si
+  // le serveur a DEJA refuse une ecriture pour collision. Dans ce scenario
+  // meme, l'autre onglet a REELLEMENT porte le taux a 1250 : « Daten wurden
+  // zwischenzeitlich geaendert » est factuellement VRAI au moment ou il
+  // s'affiche. Le code ne change pas ; la preuve devient un banc SAIN qui
+  // fixe le comportement juste.
+  it("④ SAIN — apres une VRAIE collision, le motif nomme la modification qui existe", async () => {
     const S = await laden();
     U.saeen(LOHN, [{ id: "L1", betrag: 1200 }], 1);
     await S.sGet(LOHN, null);
@@ -176,8 +183,9 @@ describe("SPEICHER · apres une collision, le tunnel", () => {
     // version a consulter : le message envoie l'utilisateur chercher ce qui
     // n'existe pas, au lieu de lui dire qu'il est hors ligne.
     expect(S.schreibFehlerText(e),
-      "⑤ hors ligne, le motif ne promet pas une version que personne ne peut lire")
-      .not.toBe(S.KOLLISION_MELDUNG);
+      "la modification de l'autre onglet est encore sur le serveur, non "
+      + "reconciliee : c'est bien le fait que la personne doit traiter")
+      .toBe(S.KOLLISION_MELDUNG);
   });
 });
 
@@ -195,7 +203,7 @@ describe("SPEICHER · un refus que le temps ne guerira pas", () => {
     expect(TOT).toMatch(/if \(st === 403\) return false;/);
   });
 
-  it.fails("⑦ un 403 (droits refuses) : `sSet` se termine sans erreur, l'ecran dit « enregistre »", async () => {
+  it("⑦ un 403 (droits refuses) : `sSet` se termine sans erreur, l'ecran dit « enregistre »", async () => {
     const S = await laden();
     // Le Mitarbeiter note son Tankbeleg. La regle RLS lui refuse l'ecriture :
     // le reseau est la, le serveur a compris, et il a dit NON pour de bon.
@@ -210,17 +218,21 @@ describe("SPEICHER · un refus que le temps ne guerira pas", () => {
       .toBeInstanceOf(Error);
   });
 
-  it.fails("⑨ et la file promet un envoi automatique qui ne partira jamais", async () => {
+  it("⑨ et la file promet un envoi automatique qui ne partira jamais", async () => {
     const S = await laden();
     U.zustand.abgewiesen = { status: 403, code: "42501", message: "permission denied for table app_state" };
-    await S.sSet("state:tankbelegzuordnung", { B1: "F1" });
+    // Le refus definitif est desormais ANNONCE a l'appelant (⑦) : on l'attrape
+    // ici, la mesure porte sur ce que la FILE en dit.
+    try { await S.sSet("state:tankbelegzuordnung", { B1: "F1" }); } catch { /* refus attendu */ }
     // Trois reprises — un retour de tunnel, un montage d'app, un clic sur
     // « Jetzt senden ». Rien ne compte les echecs, rien ne les date, rien
     // n'abandonne : le bandeau redira « rien n'est perdu » indefiniment.
     await S.ausstandSenden(); await S.ausstandSenden(); await S.ausstandSenden();
     const rest = S.ausstehendeSchreibungen()[0];
     expect(rest, "la saisie est toujours la").toBeTruthy();
-    expect(rest.grund, "et elle est toujours classee « reseau »").toBe("netz");
+    // Regle retenue : un refus de droits n'est ni un tunnel ni une session
+    // morte — il porte son propre motif et n'est plus annonce comme « reseau ».
+    expect(rest.grund, "elle porte le motif du refus, pas celui du reseau").toBe("verweigert");
     // Le n°404 a deja tranche le principe : ce qui ne peut pas repartir seul
     // se signale et attend un geste (`wartetAufBestaetigung`). Un refus de
     // droits est exactement de cette nature — et il ne le dit pas.
@@ -235,7 +247,7 @@ describe("SPEICHER · un refus que le temps ne guerira pas", () => {
 describe("SPEICHER · ce qui est saisi en demo ne doit compter pour personne", () => {
   beforeEach(() => { U = welt(); vi.resetModules(); });
 
-  it.fails("⑪ une lecture REELLE tombee ressert la valeur saisie en mode demo", async () => {
+  it("⑪ une lecture REELLE tombee ressert la valeur saisie en mode demo", async () => {
     const S = await laden();
     // 14h00 — le formateur montre l'application a un nouveau. Mode demo.
     S.setDemo(true);
@@ -351,7 +363,7 @@ describe("SPEICHER · la photo du KV et ce qu'elle rend vraiment", () => {
 describe("SPEICHER · deux declencheurs au meme instant", () => {
   beforeEach(() => { U = welt(); vi.resetModules(); });
 
-  it.fails("⑳ `ausstandSenden` n'est pas reentrant : la meme saisie part deux fois et se compte deux fois", async () => {
+  it("⑳ `ausstandSenden` n'est pas reentrant : la meme saisie part deux fois et se compte deux fois", async () => {
     const S = await laden();
     U.zustand.offline = true;
     await S.sSet("state:brett", [{ id: "B1", text: "Sperrung Gleis 3" }]);

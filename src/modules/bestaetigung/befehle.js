@@ -19,6 +19,7 @@ import { bestaetigungRepository, rueckRepository } from "./repository.js";
 import {
   sKey, wKey, schnappschuss, alleSchichtenVon, selbstAntwortErlaubt,
   wochenStatus, legacyProjektion, wochenBilanz,
+  rueckwirkendeFaellige, RUECKWIRKEND_TEXT,
 } from "./logic.js";
 import { istRueckwirkend } from "./rueck.js";
 import { ablehnungGrundFehler } from "./versionierung.js";
@@ -114,6 +115,13 @@ export const wocheBestaetigen = befehlDefinieren("wocheBestaetigen", {
   pruefen: ({ week, name, faellige }) => {
     if (!week || !clean(name)) return "Woche oder Name fehlt";
     if (!(faellige || []).length) return "nichts zu bestätigen";
+    // 02.09.2026 — décision de Wilfrid, les 245 : la porte de la SEMAINE dit
+    // le §3.4 comme la porte unitaire (l.74-78). Ce que cela remplace : « ici
+    // on ne vérifie que — la liste est-elle vide ? », la règle rétroactive
+    // étant laissée au seul hook React. Le Mitarbeiter ne signe pas lui-même
+    // une Schicht finie : l'Einsatzleitung inscrit, Schicht par Schicht, par
+    // `schichtBestaetigen` en stellvertretend (motif et source exigés).
+    if (rueckwirkendeFaellige(faellige).length) return RUECKWIRKEND_TEXT;
     return null;
   },
 

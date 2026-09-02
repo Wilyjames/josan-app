@@ -72,15 +72,17 @@ describe("① fmtCountdown — « dans » moins trente minutes", () => {
     expect(fmtCountdown(864e5)).toBe("in 1 Tag");
   });
 
-  it.fails("une Schicht commencée il y a 30 min ne devrait pas s'annoncer « in -30 Min »", () => {
+  it("une Schicht commencée il y a 30 min ne devrait pas s'annoncer « in -30 Min »", () => {
     expect(fmtCountdown(-30 * MIN)).not.toContain("-");
   });
 
   it("la mesure exacte de ce qui s'affiche aujourd'hui dans la fenêtre des 6 h", () => {
-    expect(fmtCountdown(-30 * MIN), "07:30 pour une Schicht de 07:00").toBe("in -30 Min");
-    expect(fmtCountdown(-(5 * STD + 30 * MIN)), "12:30, cinq heures plus tard").toBe("in -30 Min");
-    expect(fmtCountdown(-2 * STD), "09:00 : le passé se dit « in 0 Min »").toBe("in 0 Min");
-    expect(fmtCountdown(0), "…et l'instant zéro dit exactement la même chose").toBe("in 0 Min");
+    // Repare le 02.09.2026 : ce qui a commence se dit « seit », et deux
+    // instants distants de cinq heures ne portent plus le meme texte.
+    expect(fmtCountdown(-30 * MIN), "07:30 pour une Schicht de 07:00").toBe("seit 30 Min");
+    expect(fmtCountdown(-(5 * STD + 30 * MIN)), "12:30, cinq heures plus tard").toBe("seit 5 Std 30 Min");
+    expect(fmtCountdown(-2 * STD), "09:00 : le passé se dit « seit »").toBe("seit 2 Std 0 Min");
+    expect(fmtCountdown(0), "…et l'instant zéro reste un « in »").toBe("in 0 Min");
   });
 
   it("la chaîne qui produit l'entrée négative existe bel et bien, des deux côtés", () => {
@@ -91,11 +93,10 @@ describe("① fmtCountdown — « dans » moins trente minutes", () => {
     expect(app, "App.jsx l.9396 : elle part telle quelle au formateur").toContain("fmtCountdown(diff)");
   });
 
-  it("la preuve du texte : aucune garde de signe dans fmtCountdown", () => {
+  it("la preuve du texte : le signe est lu AVANT le calcul", () => {
     const bloc = FORMAT_SRC.slice(FORMAT_SRC.indexOf("export function fmtCountdown"));
-    expect(bloc).toContain("const d=Math.floor(ms/864e5)");
-    expect(bloc, "ni Math.max, ni ms<0, ni Math.abs")
-      .not.toMatch(/Math\.max\(0,\s*ms|ms\s*<\s*0|Math\.abs\(ms/);
+    expect(bloc, "le signe est une question posee en premier").toContain("const vorbei=ms<0");
+    expect(bloc, "et le calcul se fait sur la valeur absolue").toContain("Math.abs(ms)");
   });
 });
 
@@ -145,19 +146,20 @@ describe("② tsLabel — la trace sans son année", () => {
     expect(tsLabel(heute)).toMatch(/^\d{2}:\d{2}$/);
   });
 
-  it.fails("un horodatage d'une autre année devrait porter son année", () => {
+  it("un horodatage d'une autre année devrait porter son année", () => {
     expect(tsLabel(ALT)).toContain("2025");
   });
 
-  it.fails("un horodatage absent ne devrait pas devenir un texte d'écran", () => {
+  it("un horodatage absent ne devrait pas devenir un texte d'écran", () => {
     expect(tsLabel(undefined)).toBe("");
   });
 
   it("la mesure exacte de ce qui s'affiche aujourd'hui", () => {
-    expect(tsLabel(ALT), "jour et mois, jamais l'année").toBe("15.01. 08:30");
-    expect(tsLabel(undefined), "le catch ne rattrape rien : toLocale* ne lève pas")
-      .toBe("Invalid Date Invalid Date");
-    expect(tsLabel(null), "null vaut l'époque 1970, et se date sans son année").toBe("01.01. 01:00");
+    // Repare le 02.09.2026 : l'annee et le fuseau Europe/Berlin, et rien du
+    // tout quand il n'y a pas d'horodatage.
+    expect(tsLabel(ALT), "jour, mois ET annee").toBe("15.01.2025 08:30");
+    expect(tsLabel(undefined), "un horodatage absent n'est pas un texte d'ecran").toBe("");
+    expect(tsLabel(null), "null non plus ne devient pas le 1er janvier 1970").toBe("");
   });
 
   it("la loi que ce formateur enfreint est écrite dans la maison même", () => {
@@ -169,8 +171,9 @@ describe("② tsLabel — la trace sans son année", () => {
     expect(ligne, "tsLabel est bien sur une ligne").toBeTruthy();
     const bloc = FORMAT_SRC.slice(FORMAT_SRC.indexOf("export function tsLabel"),
       FORMAT_SRC.indexOf("// ---------- Helpers ----------"));
-    expect(bloc, "aucun fuseau nommé").not.toContain("timeZone");
-    expect(bloc, "aucune année demandée").not.toContain("year");
+    // Repare le 02.09.2026 : le formateur obeit desormais a la loi de la maison.
+    expect(bloc, "le fuseau est nomme").toContain("timeZone:BERLIN_TZ");
+    expect(bloc, "l'annee est demandee").toContain('year:"numeric"');
   });
 
   it("la seconde tsLabel, privée et divergente, vit bien dans DiagnoseView", () => {

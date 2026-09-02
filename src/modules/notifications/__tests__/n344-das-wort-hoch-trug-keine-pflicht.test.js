@@ -156,8 +156,12 @@ describe("n°344 KETTE AMONT — verwaltung et fuhrpark écrivent `hoch`, la clo
     expect(stufen).toEqual([60, 30]);
 
     // le producteur — FuhrparkWaechter l.42 — nomme les trois barreaux.
+    // 02.09.2026, agents : le tick fuhrpark (R12 — un TÜV EXPIRÉ franchissait
+    // les trois étages sans plancher) a préfixé le premier barreau d'un
+    // `abgelaufen ||` : périmé = kritisch, quel que soit l'étage. Les trois
+    // barreaux que ce garde surveille, eux, n'ont pas bougé.
     const w = src("src/modules/fuhrpark/components/FuhrparkWaechter.jsx");
-    expect(w).toMatch(/prioritaet: stufe <= 7 \? "kritisch" : stufe <= 30 \? "hoch" : "normal"/);
+    expect(w).toMatch(/prioritaet: (?:abgelaufen \|\| )?stufe <= 7 \? "kritisch" : stufe <= 30 \? "hoch" : "normal"/);
 
     const prioVon = (stufe) => (stufe <= 7 ? "kritisch" : stufe <= 30 ? "hoch" : "normal");
     const { zuErledigen, infos } = gruppiere(

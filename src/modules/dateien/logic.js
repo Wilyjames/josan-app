@@ -197,15 +197,28 @@ export function postfachLn(week, bi, lnState = {}) {
     const lnVor = isX(D.ln) || (rec && (rec.st === "geprueft" || rec.st === "akzeptiert"));
     tage.push({
       d, dd: dayDate(week.monday, d), uhrzeit: D.uhrzeit || "", anr: D.anr || "",
+      // « Le volet LN du dossier réclame un Lieferschein pour un jour ANNULÉ »
+      // (02.09.2026, agents) — n°116 : le jour reste VISIBLE dans le dossier
+      // avec son mot brut (n°259 : le dossier ne tait plus l'annulation), mais
+      // il ne DOIT plus rien : personne n'est allé sur le chantier, aucun
+      // Lieferschein n'existera jamais et aucune Rechnung n'est due. Sinon
+      // l'écran réclame pour toujours un papier impossible et le dossier ne
+      // peut PLUS être déclaré complet. Même définition que
+      // `postfachBaustellen` (l.160) et `zielBefund` (l.90) — c'est leur
+      // divergence qui avait fait le n°262.
+      storniert: tagStorniert(D),
       status: D.status || "", ln: !!lnVor, re: isX(D.re),
       lnStatus: rec ? rec.st : "", lnDatei: rec ? rec.fileId || null : null, lnName: rec ? rec.fname || "" : "",
       // Wortlaut 24.07 : « dans tout les zuordnung il doit avoir le nom et la date ».
       lnHerkunft: rec ? herkunftText(rec) : "",
     });
   }
-  const ohneLn = tage.filter((t) => !t.ln).length;
-  const ohneRe = tage.filter((t) => !t.re).length;
-  return { tage, ohneLn, ohneRe, komplett: tage.length > 0 && ohneLn === 0 && ohneRe === 0 };
+  const ohneLn = tage.filter((t) => !t.storniert && !t.ln).length;
+  const ohneRe = tage.filter((t) => !t.storniert && !t.re).length;
+  // « komplett » se juge sur les jours TRAVAILLÉS : un dossier dont tous les
+  // jours sont annulés ne se déclare pas complet par forfait.
+  const gearbeitet = tage.filter((t) => !t.storniert).length;
+  return { tage, ohneLn, ohneRe, komplett: gearbeitet > 0 && ohneLn === 0 && ohneRe === 0 };
 }
 
 /** Volet Kraftstoff du dossier : conso agrégée + Tankbelege attribués au Kasten. */

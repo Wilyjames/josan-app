@@ -50,6 +50,13 @@ const stundenBisNaechste = (z, monday) => {
     const start = new Date(d);
     start.setHours(m ? +m[1] : 0, m ? +m[2] : 0, 0, 0);
     const h = (start - new Date()) / 3600000;
+    // « Une durée illisible (NaN) fait dire "noch früh genug" à l'escalade »
+    // (02.09.2026, agents) — la SOURCE du NaN est ici : une date de jour
+    // illisible et le calcul n'aboutit pas, sans que rien ne le vérifie. Une
+    // durée qu'on n'a pas su calculer ne commande pas le barème : on l'écarte
+    // du minimum (le garde-fou de `relanceStufe` la lit désormais comme
+    // « durée inconnue », pas comme « encore le temps »).
+    if (!Number.isFinite(h)) continue;
     if (min == null || h < min) min = h;
   }
   return min == null ? null : Math.round(min * 10) / 10;

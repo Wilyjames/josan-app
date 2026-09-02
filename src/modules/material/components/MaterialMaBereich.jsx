@@ -358,8 +358,12 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
   // MÊME `einheitFehler` que l'écriture et que le sheet Lager — une règle, un
   // texte. Le cas miroir (unité au Lager → retour impossible) grisait son
   // bouton SANS dire pourquoi : un refus exige son motif (décision du 09.08).
-  const einheitNehmenFehler = einheitFehler({ artikelId: artikel.id, einheitNr, typ: "ausgabe" }, bewegungen);
-  const einheitZurueckFehler = einheitFehler({ artikelId: artikel.id, einheitNr, typ: "rueckgabe" }, bewegungen);
+  // 02.09.2026, agents — « le juge de l'écran ignore le plafond du comptoir
+  // sur le numéro d'unité QR » : on lui passe l'ARTICLE, il porte les deux
+  // règles (solde de l'unité ET plafond du Bestand) et l'écran ne découvre
+  // plus le refus au dernier clic.
+  const einheitNehmenFehler = einheitFehler({ artikel, artikelId: artikel.id, einheitNr, typ: "ausgabe" }, bewegungen);
+  const einheitZurueckFehler = einheitFehler({ artikel, artikelId: artikel.id, einheitNr, typ: "rueckgabe" }, bewegungen);
   const einheitRaus = !!einheitNehmenFehler;
   const kannNehmen = einheitNr != null ? !einheitRaus : !meineDavon.length;
   const kannZurueck = einheitNr != null ? (einheitRaus && !!meineDavon.length) : !!meineDavon.length;

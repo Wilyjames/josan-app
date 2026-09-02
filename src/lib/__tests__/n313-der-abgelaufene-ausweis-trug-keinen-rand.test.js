@@ -151,16 +151,18 @@ describe("n°313 · KETTE amont — ce que les modules voisins écrivent réelle
     for (const m of mots) expect(HABILLEES).toContain(prioKlasse(m));
   });
 
-  it("⑪ Fuhrpark : un véhicule dont le TÜV est EXPIRÉ lève ses trois étages, et les trois sont habillés", () => {
+  it("⑪ Fuhrpark : un véhicule dont le TÜV est EXPIRÉ ne lève plus que le plancher critique, et il est habillé", () => {
     // Le véhicule mesuré en production : FINALTEST-FZ-02, TÜV au 2026-08-09.
+    // Depuis le 02.09 (campagne des 245, R12) : un TÜV DÉJÀ expiré ne rejoue plus les
+    // paliers 60 et 30 — ils sont derrière nous ; il ne lève que le plancher 7.
     const stufen = tuevMeldungStufen({ id: "fz-n313", kennzeichen: "FINALTEST-FZ-02",
       tuevBis: "2026-08-09" }, new Date("2026-08-21T08:00:00"));
-    expect(stufen.map((s) => s.stufe)).toEqual([60, 30, 7]);
+    expect(stufen.map((s) => s.stufe)).toEqual([7]);
     // Le mot est choisi par le composant : `stufe <= 7 ? kritisch : <= 30 ? hoch : normal`.
     expect(FZ_WAECHTER).toMatch(/stufe <= 7 \? "kritisch" : stufe <= 30 \? "hoch" : "normal"/);
     const mots = stufen.map((s) => (s.stufe <= 7 ? "kritisch" : s.stufe <= 30 ? "hoch" : "normal"));
-    expect(mots).toEqual(["normal", "hoch", "kritisch"]);
-    expect(mots.map(prioKlasse)).toEqual(["info", "wichtig", "kritisch"]);
+    expect(mots).toEqual(["kritisch"]);
+    expect(mots.map(prioKlasse)).toEqual(["kritisch"]);
     for (const m of mots) expect(HABILLEES).toContain(prioKlasse(m));
   });
 

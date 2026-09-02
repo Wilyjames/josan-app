@@ -51,9 +51,11 @@
 //  Non pour ①-③ : la table dit qu'elle est réglable, et deux étages sur
 //  trois ne lisent pas le réglage.
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { darfSchreiben, SCHREIB_BEREICHE } from "../../../lib/roles.js";
+import { MEM, setDemo } from "../../../lib/storage.js";
+import { abschlussRepository } from "../repository.js";
 
 const REPO = readFileSync(new URL("../repository.js", import.meta.url), "utf8");
 const SCHIRM = readFileSync(new URL("../components/MonatsAbschluss.jsx", import.meta.url), "utf8");
@@ -62,13 +64,29 @@ const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "u
 /** La surcharge qu'un Administrator a le droit d'enregistrer (Wortlaut §14.2). */
 const OHNE_LOHN = { abschluss: ["master", "chefin"] };
 const MIT_VERWALTUNG = { abschluss: ["master", "chefin", "lohn", "verwaltung"] };
+// Le mois COURANT : depuis Q15 le dépôt refuse un mois futur.
+const MONAT = (() => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+})();
+
+beforeEach(() => {
+  for (const k of Object.keys(MEM)) delete MEM[k];
+  setDemo(true);
+});
 
 describe("R06 · garde-fou du banc — les deux étages sont bien ceux-là", () => {
-  it("le dépôt pose la question sans troisième argument", () => {
-    expect(REPO).toContain('darfSchreiben("abschluss", rolle)');
+  // 02.09.2026 — décision de Wilfrid, les 245 : « la porte du mois lit le
+  // réglage de la matrice (troisième argument de darfSchreiben /
+  // rechteDienst.darf) aux deux étages ». Ces deux garde-fous PROTÉGEAIENT
+  // l'ancienne règle : ils vérifiaient mot pour mot que la question était
+  // posée SANS troisième argument. Ils ne sont pas supprimés — ils sont
+  // retournés, et tiennent désormais le réglage en place aux deux étages.
+  it("le dépôt pose la question AVEC la surcharge", () => {
+    expect(REPO).toContain('darfSchreiben("abschluss", rolle, schreibRechte)');
   });
   it("l'écran aussi", () => {
-    expect(SCHIRM).toContain('rechteDienst.darf("abschluss", drole || "")');
+    expect(SCHIRM).toContain('rechteDienst.darf("abschluss", drole || "", schreibRechte)');
   });
   it("SAIN — le domaine existe bien dans la table réglable, avec ses trois profils", () => {
     expect(SCHREIB_BEREICHE.abschluss.standard).toEqual(["master", "chefin", "lohn"]);
@@ -83,31 +101,56 @@ describe("R06 · garde-fou du banc — les deux étages sont bien ceux-là", () 
 });
 
 describe("R06 · le Monatsabschluss et la matrice réglable", () => {
-  it.fails("① le dépôt juge la rôle CONTRE la surcharge enregistrée", () => {
+  // RÉPARÉ le 02.09.2026 (décision de Wilfrid, les 245). Les deux étages
+  // passent la surcharge : repository.js `rolleFehler(rolle, schreibRechte)`
+  // et MonatsAbschluss.jsx `rechteDienst.darf("abschluss", drole || "",
+  // schreibRechte)`. ①②③④⑤ sont redevenus des `it` ordinaires.
+  it("① le dépôt juge la rôle CONTRE la surcharge enregistrée", () => {
     expect(REPO).toMatch(/darfSchreiben\(\s*"abschluss"\s*,\s*rolle\s*,/);
   });
 
-  it.fails("② l'écran cache le bouton selon la surcharge, pas selon la seule règle standard", () => {
+  it("② l'écran cache le bouton selon la surcharge, pas selon la seule règle standard", () => {
     expect(SCHIRM).toMatch(/rechteDienst\.darf\(\s*"abschluss"[^)]*,[^)]*,/);
   });
 
-  it.fails("③ un droit RETIRÉ par surcharge est refusé aussi au dépôt", () => {
-    // Ce que le dépôt calcule vraiment (l.23) contre ce que l'administrateur a réglé.
-    const wasDasDepotSagt = darfSchreiben("abschluss", "lohn");
-    const wasGeregeltIst = darfSchreiben("abschluss", "lohn", OHNE_LOHN);
-    expect(wasDasDepotSagt).toBe(wasGeregeltIst);
+  // ③ et ④ mesuraient `darfSchreiben` toute seule — deux appels de la même
+  // fonction, l'un avec surcharge l'autre sans : ils ne pouvaient jamais être
+  // égaux, et surtout ils ne touchaient jamais le dépôt. On mesure désormais
+  // ce que la décision demande : LE DÉPÔT, exercé sur le magasin mémoire.
+  it("③ un droit RETIRÉ par surcharge est refusé aussi au dépôt", async () => {
+    // La GF retire la Lohnbuchhaltung du domaine. Sans troisième argument, le
+    // dépôt calculait `darfSchreiben("abschluss","lohn")` → true et fermait le
+    // mois quand même : la décision de l'administrateur était annulée.
+    await expect(abschlussRepository.schliessen({
+      monat: MONAT, akteur: "Lohn", rolle: "lohn", schreibRechte: OHNE_LOHN,
+    })).rejects.toThrow(/schliessen einen Monat/);
+    expect(await abschlussRepository.istGeschlossen(MONAT), "le mois est resté ouvert").toBe(false);
   });
 
-  it.fails("④ un droit AJOUTÉ par surcharge passe la porte du dépôt", () => {
-    const wasDasDepotSagt = darfSchreiben("abschluss", "verwaltung");
-    const wasGeregeltIst = darfSchreiben("abschluss", "verwaltung", MIT_VERWALTUNG);
-    expect(wasDasDepotSagt).toBe(wasGeregeltIst);
+  it("④ un droit AJOUTÉ par surcharge passe la porte du dépôt", async () => {
+    // La Verwaltung n'est PAS dans la liste standard : sans surcharge, refus.
+    await expect(abschlussRepository.schliessen({
+      monat: MONAT, akteur: "Verwaltung", rolle: "verwaltung",
+    })).rejects.toThrow(/schliessen einen Monat/);
+    // Avec la surcharge que la GF a enregistrée, la porte s'ouvre.
+    const a = await abschlussRepository.schliessen({
+      monat: MONAT, akteur: "Verwaltung", rolle: "verwaltung", schreibRechte: MIT_VERWALTUNG,
+    });
+    expect(a.status).toBe("geschlossen");
   });
 
-  it.fails("⑤ le message de refus ne récite pas trois profils quand la table est réglable", () => {
+  it("⑤ le message de refus ne récite pas trois profils quand la table est réglable", async () => {
     expect(REPO).not.toContain("Nur Geschaeftsfuehrung, Lohnbuchhaltung und Administrator");
+    // Il NOMME la liste effective — celle que l'administrateur a réglée.
+    await expect(abschlussRepository.schliessen({
+      monat: MONAT, akteur: "Lohn", rolle: "lohn", schreibRechte: OHNE_LOHN,
+    })).rejects.toThrow(/Geschäftsführung/);
   });
 
+  // ⑥ RESTE UN DÉFAUT CONSTATÉ. Rendre la garde obligatoire est une RÈGLE
+  // MÉTIER (question 17) que la consigne du 02.09 ne tranche pas : elle dit
+  // « la porte du mois lit le réglage de la matrice », rien de plus. Tant que
+  // Wilfrid n'a pas tranché, `rolle = null` demeure et cette mesure attend.
   it.fails("⑥ la garde du dépôt n'est pas facultative — un appelant sans rôle est jugé aussi", () => {
     expect(REPO).not.toMatch(/rolle\s*=\s*null/);
   });

@@ -304,14 +304,23 @@ export const umwegGueltig = (u) => !!(u && clean(u.adresse) && clean(u.grund));
 // n°76 (04.08) : l'adresse doit être GENAU — Straße ET Ort obligatoirement,
 // sinon l'Anfrage ne peut pas se faire. Deux formes acceptées :
 // « Bahnhofstr. 5, 67346 Speyer » (virgule) ou « Bahnhofstr. 5 67346 Speyer ».
+// Q28 — « GENAU laissait passer une adresse sans rue » (02.09.2026, agents).
+// La branche « avec virgule » ne demandait qu'UNE LETTRE de chaque côté :
+// « Mannheim, Deutschland », « Hallo, Welt », « a, b » traversaient l'étape
+// ② du Stepper et la route partait du centre d'une ville entière. Wilfrid a
+// tranché : bug franc — on tient l'entrée 76 (« STRASSE + ORT OBLIGATOIRES,
+// DÉPART ET ARRIVÉE »). Une rue se reconnaît à son NUMÉRO : les deux
+// branches exigent maintenant la même chose, un chiffre du côté de la rue
+// (la branche sans virgule le demandait déjà par sa PLZ à 5 chiffres).
 export function adresseGenau(s) {
   const t = clean(s);
   if (!t) return false;
   const teile = t.split(",").map((x) => clean(x)).filter(Boolean);
-  if (teile.length >= 2 && /[A-Za-zÄÖÜäöüß]/.test(teile[0])
+  if (teile.length >= 2 && /[A-Za-zÄÖÜäöüß]/.test(teile[0]) && /\d/.test(teile[0])
     && /[A-Za-zÄÖÜäöüß]/.test(teile[teile.length - 1])) return true;
-  // sans virgule : rue (avec lettres) + PLZ à 5 chiffres + ville
-  return /[A-Za-zÄÖÜäöüß]/.test((t.split(/\b\d{5}\b/)[0] || ""))
+  // sans virgule : rue (lettres + numéro) + PLZ à 5 chiffres + ville
+  const vorPlz = t.split(/\b\d{5}\b/)[0] || "";
+  return /[A-Za-zÄÖÜäöüß]/.test(vorPlz) && /\d/.test(vorPlz)
     && /\b\d{5}\b\s+[A-Za-zÄÖÜäöüß]/.test(t);
 }
 
@@ -368,14 +377,28 @@ function betraegeAus(zeile) {
   return out;
 }
 
+// Q27 — « au-dessus de 500 €, l'OCR rendait la TVA et la donnait pour le
+// total » (02.09.2026, agents). La borne était appliquée AVANT le choix du
+// maximum : le « Summe 612,45 EUR » d'un plein de Bus était jeté, et
+// l'heuristique repartait sur ce qui restait des lignes à mot-clé — la TVA,
+// qui porte le même mot « EUR ». Le montant rendu n'était ni bon ni `null` :
+// il était FAUX et se présentait comme lu (n°242 : l'incertitude n'atteignait
+// pas celui qui décide). Wilfrid a tranché : au-delà de la borne, champ VIDE
+// et « à vérifier » — JAMAIS de substitution par un autre montant du ticket.
+const ausserhalbGrenze = (liste) => liste.some((x) => x > 500);
+
 export function ocrBetragAusText(text) {
   const zeilen = String(text || "").split(/\r?\n/);
   const plausibel = (x) => x >= 0.5 && x <= 500;
   // 1) lignes à mot-clé — on prend le plus grand montant de ces lignes.
-  const mitKeyword = zeilen.filter((z) => KEYWORD_RE.test(z)).flatMap(betraegeAus).filter(plausibel);
+  const kandidaten = zeilen.filter((z) => KEYWORD_RE.test(z)).flatMap(betraegeAus);
+  if (ausserhalbGrenze(kandidaten)) return null;   // Q27 : rien plutôt qu'un faux
+  const mitKeyword = kandidaten.filter(plausibel);
   if (mitKeyword.length) return rund2(Math.max(...mitKeyword));
   // 2) repli : plus grand montant plausible du texte entier.
-  const alle = zeilen.flatMap(betraegeAus).filter(plausibel);
+  const alleRoh = zeilen.flatMap(betraegeAus);
+  if (ausserhalbGrenze(alleRoh)) return null;      // Q27 : idem sur le repli
+  const alle = alleRoh.filter(plausibel);
   return alle.length ? rund2(Math.max(...alle)) : null;
 }
 
@@ -398,8 +421,11 @@ export function ocrFelderAusText(text) {
   const t = String(text || "");
   const zeilen = t.split(/\r?\n/);
   const plausibel = (x) => x >= 0.5 && x <= 500;
-  const betraege = [...new Set(zeilen.filter((z) => KEYWORD_RE.test(z))
-    .flatMap(betraegeAus).filter(plausibel))];
+  // Q27 (02.09.2026, agents) : hors borne, RIEN n'est proposé — ni montant
+  // principal, ni candidat Multitank. `betrag: null` fait tomber « betrag »
+  // dans `unsicher` : le décideur lit « à vérifier », pas un faux chiffre.
+  const kandidaten = zeilen.filter((z) => KEYWORD_RE.test(z)).flatMap(betraegeAus);
+  const betraege = ausserhalbGrenze(kandidaten) ? [] : [...new Set(kandidaten.filter(plausibel))];
   const betrag = ocrBetragAusText(t);
 
   const dm = t.match(DATUM_RE);
@@ -699,11 +725,20 @@ export const istGenehmigt = (status) => GENEHMIGT_STATUS.includes(status);
  *  quand elle AVANCE. `monat` = "YYYY-MM" ; la clé du mois est le
  *  `createdAt` — la même que `berichtAggregat`, pour que les deux
  *  surfaces du module découpent le mois au même endroit. */
+// DÉFAUT « le mois se coupait à deux endroits différents » (02.09.2026,
+// agents). La promesse ci-dessus n'était pas tenue : la coupe se faisait sur
+// le TEXTE de l'horodatage — `String(a.createdAt).slice(0, 7)`, donc en UTC —
+// alors que `berichtAggregat` passe par `periodenKey`, qui lit la date LOCALE,
+// et que l'écran envoie ici un `monthKey(heute)` lui aussi LOCAL
+// (`lib/dates.js` l. 128, `LeitstandAnfragen.jsx` l. 259). À Berlin (+1 h /
+// +2 h) la dernière soirée d'un mois basculait donc dans le mois suivant pour
+// une seule des deux surfaces — famille du n°267, cette fois par le fuseau.
+// Une seule autorité pour la clé du mois : `periodenKey`.
 export function genehmigteDesMonats(anfragen = [], monat = "") {
   const m = clean(monat);
   if (!m) return [];
   return (anfragen || []).filter((a) => a && istGenehmigt(a.status)
-    && String(a.createdAt || "").slice(0, 7) === m);
+    && periodenKey(a.createdAt, "monat") === m);
 }
 
 /** Anfragen genehmigt liées à une Schicht — par schichtId, optionnellement

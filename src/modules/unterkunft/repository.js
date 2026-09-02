@@ -10,7 +10,7 @@ import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { isoDay, heuteIso, monthKey } from "../../lib/dates.js";
 import { unterkunftFehler, deckt, tagVorher, kapazitaetsBilanz,
-  zuordnungFehler, vertragFehler, zahlungFehler, regelnMitStandard, monateVon,
+  zuordnungFehler, anteilSummeFehler, vertragFehler, zahlungFehler, regelnMitStandard, monateVon,
   vertragBezeichnung } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
 
@@ -536,6 +536,12 @@ const _zuordnungen = {
       quelle: daten.quelle === "einsatzplanung" ? "einsatzplanung" : "manuell",
       notiz: daten.notiz || "", beendet: false, ts: new Date().toISOString() };
     const alt = await _zuordnungen.liste();
+    // Q24 — 02.09.2026, agents · WILFRID A TRANCHÉ : les parts « manuell »
+    // sont des pourcentages ABSOLUS du loyer, et une maison dont elles ne font
+    // pas 100 % ne s'enregistre pas. Le calcul ne les étire plus ; sans ce
+    // refus, la moitié d'un loyer resterait non imputée sans décision.
+    const anteilFehler = anteilSummeFehler(alt, z);
+    if (anteilFehler) throw new Error(anteilFehler);
     const neu = [...alt, z];
     await sSet(UNTERKUNFT_ZUORDNUNG_KEY, { zuordnungen: neu });
     await logEreignis({ domaene: "unterkunft", aktion: "zuordnung_angelegt", akteur, ref: z.id,
@@ -557,6 +563,10 @@ const _zuordnungen = {
     const nz = { ...z, ...patch, id: z.id, unterkunftId: z.unterkunftId };
     const fehler = zuordnungFehler(nz);
     if (fehler) throw new Error(fehler);
+    // Q24 (02.09.2026, agents) — même règle qu'à la création : la somme des
+    // parts manuelles de la maison doit faire 100 %, sinon rien ne s'écrit.
+    const anteilFehler = anteilSummeFehler(alt, nz);
+    if (anteilFehler) throw new Error(anteilFehler);
     const neu = alt.map((x) => (x.id === id ? nz : x));
     await sSet(UNTERKUNFT_ZUORDNUNG_KEY, { zuordnungen: neu });
     await logEreignis({ domaene: "unterkunft", aktion: "zuordnung_geaendert", akteur, ref: id,

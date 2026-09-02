@@ -23,6 +23,17 @@ export function datevDatum(d) {
   return two(dt.getDate()) + two(dt.getMonth() + 1) + dt.getFullYear();
 }
 
+/** Q51 (02.09.2026, agents) — la date de l'EN-TÊTE technique EXTF, en
+ *  AAAAMMJJ. Les lignes d'écriture, elles, gardent le JJMMAAAA de
+ *  `datevDatum` : ce sont deux champs différents, pas deux avis. */
+export function datevDatum8(d) {
+  const j = datevDatum(d);
+  return j ? j.slice(4) + j.slice(2, 4) + j.slice(0, 2) : "";
+}
+
+/** Longueur des comptes généraux (Sachkonten) — 4 chez DATEV. */
+const SACHKONTENLAENGE = "4";
+
 /** Nombre → montant DATEV (2 décimales, virgule, sans séparateur de milliers). */
 export function datevBetrag(x) {
   const n = Math.round((+x || 0) * 100) / 100;
@@ -67,10 +78,17 @@ export function extfKopf({ berater = "", mandant = "", wjBeginn = "", von = "", 
   const f = new Array(31).fill("");
   f[0] = "EXTF"; f[1] = "700"; f[2] = "21"; f[3] = "Buchungsstapel"; f[4] = "7";
   f[5] = heute + "000000"; // Erzeugt-am (approx, sans horodatage précis)
-  f[10] = berater; f[11] = mandant; f[12] = wjBeginn ? datevDatum(wjBeginn) : "";
-  f[13] = von ? datevDatum(von).slice(4) + datevDatum(von).slice(2, 4) + datevDatum(von).slice(0, 2) : ""; // AAAAMMJJ
-  f[14] = von ? datevDatum(von) : "";
-  f[15] = bis ? datevDatum(bis) : "";
+  // Q51 (02.09.2026, agents ; tranché par Wilfrid : « bug franc, réparer comme
+  // la recommandation ») — L'EN-TÊTE PORTAIT DEUX DATES VOISINES DANS DEUX
+  // FORMATS, ET LA CASE DE LA SACHKONTENLÄNGE PORTAIT UNE DATE. Dans l'ordre
+  // officiel EXTF v700, le 13e champ (index 12) est le WJ-Beginn en AAAAMMJJ
+  // et le 14e (index 13) est la LONGUEUR de compte général — 4 chez DATEV.
+  // Les Datum-vom/bis (14, 15) sont eux aussi en AAAAMMJJ : un seul format de
+  // date dans tout l'en-tête, celui que l'import attend.
+  f[10] = berater; f[11] = mandant; f[12] = datevDatum8(wjBeginn);
+  f[13] = SACHKONTENLAENGE;
+  f[14] = datevDatum8(von);
+  f[15] = datevDatum8(bis);
   f[16] = bezeichnung;
   return f.map((x) => csvFeld(x, { immerQuote: typeof x === "string" && x !== "" && isNaN(x) })).join(";");
 }
@@ -87,9 +105,18 @@ const BUCHUNG_KOPF = [
 export function datevBuchungenCsv(saetze, meta = {}) {
   // Convention DATEV : nombres/dates/comptes bruts ; champs texte entre guillemets.
   const T = (v) => csvFeld(v == null ? "" : v, { immerQuote: true });
+  // Q50 (02.09.2026, agents ; tranché par Wilfrid : « un montant négatif sort
+  // au DATEV en H avec sa valeur absolue ») — UNE GUTSCHRIFT SORTAIT COMME UN
+  // DÉBIT DU MÊME MONTANT : le signe était effacé deux fois. `Math.abs` prenait
+  // la valeur, et le sens était posé en dur à « S » par `rechnungenZuBuchungen`
+  // pour TOUTE facture. Une note de crédit de -500,00 € partait en débit de
+  // 500,00 € : 1 000,00 € d'écart au grand livre sur une seule ligne, sans un
+  // message. La fonction basse (`datevBetrag(-500)` → « -500,00 ») était juste ;
+  // c'est ici, à la porte, que le sens se perdait. Le montant reste positif —
+  // DATEV le veut ainsi — et c'est le Soll/Haben-Kennzeichen qui le porte.
   const zeilen = (saetze || []).map((s) => [
     datevBetrag(Math.abs(s.betrag || 0)),
-    T(s.sollHaben === "H" ? "H" : "S"),
+    T((+s.betrag || 0) < 0 ? "H" : (s.sollHaben === "H" ? "H" : "S")),
     T(s.wkz || "EUR"),
     s.konto || "",
     s.gegenkonto || "",

@@ -47,7 +47,7 @@ const formular = (km) => ({
 });
 
 describe("R12 — le compteur vide passe la porte du protocole", () => {
-  it.fails("① UNIT — un Kilometerstand LAISSE VIDE doit etre refuse, +\"\" vaut 0", () => {
+  it("① UNIT — un Kilometerstand LAISSE VIDE doit etre refuse, +\"\" vaut 0", () => {
     // Ce que l'ecran envoie quand l'utilisateur ne tape rien dans le champ.
     expect(
       protokollFehler(formular("")),
@@ -55,28 +55,35 @@ describe("R12 — le compteur vide passe la porte du protocole", () => {
     ).toBe("Kilometerstand ist Pflicht");
   });
 
-  it.fails("② UNIT — un compteur fait d'espaces passe aussi (+\" \" === 0)", () => {
+  it("② UNIT — un compteur fait d'espaces passe aussi (+\" \" === 0)", () => {
     expect(protokollFehler(formular("  "))).toBe("Kilometerstand ist Pflicht");
   });
 
-  it.fails("③ KETTE — le depot signe le protocole et inscrit 0 km au dossier du vehicule", async () => {
+  it("③ KETTE — le depot signe le protocole et inscrit 0 km au dossier du vehicule", async () => {
     const f = await fuhrparkRepository.speichern({ kennzeichen: "DA-KM 1", typ: "auto", tuevBis: "2030-12-31" });
     await fuhrparkRepository.fuehrerscheinSetzen("ma-km", { nummer: "B-KM", klassen: "B", gueltigBis: "2030-12-31" });
     // Le geste : Übernahme signee sur le telephone, champ « Kilometerstand » vide.
-    const p = await fuhrparkRepository.protokollAnlegen({
-      ...formular(""), fahrzeugId: f.id, maId: "ma-km",
-    });
-    // Aujourd'hui le protocole existe et porte km === 0 : le compteur reel du
-    // vehicule est perdu, et la notification a la Leitung annonce « · 0 km ».
+    // REPARE 02.09.2026 : l'assertion attendait `p` null — mais la maison ne
+    // depose PAS un protocole a moitie, elle REFUSE le geste a la porte. On
+    // mesure donc le refus, et qu'aucun protocole a 0 km n'est ecrit.
+    let refus = null;
+    try {
+      await fuhrparkRepository.protokollAnlegen({
+        ...formular(""), fahrzeugId: f.id, maId: "ma-km",
+      });
+    } catch (e) { refus = e && e.message; }
     expect(
-      p,
-      "repository.js:474 — protokollFehler laisse passer, l.487 ecrit `km: +p.km` === 0",
-    ).toBeNull();
+      refus,
+      "repository.js — protokollFehler doit refuser le compteur vide AVANT le depot",
+    ).toBe("Kilometerstand ist Pflicht");
+    const u = await fuhrparkRepository.uebersicht();
+    expect((u.protokolle || []).filter((x) => x.fahrzeugId === f.id),
+      "aucun protocole signe a 0 km n'est entre au dossier").toEqual([]);
   });
 });
 
 describe("R12 — la restitution ne demande a personne s'il en a le droit", () => {
-  it.fails("④ KETTE — un TIERS signe la Ruckgabe et libere la voiture d'un autre", async () => {
+  it("④ KETTE — un TIERS signe la Ruckgabe et libere la voiture d'un autre", async () => {
     const f = await fuhrparkRepository.speichern({ kennzeichen: "DA-KM 2", typ: "auto", tuevBis: "2030-12-31" });
     await fuhrparkRepository.fuehrerscheinSetzen("ma-eins", { nummer: "B-1", klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnen({ fahrzeugId: f.id, mitarbeiterId: "ma-eins", mitarbeiterName: "Erster Fahrer", akteur: "Administrator" });
@@ -99,7 +106,7 @@ describe("R12 — la restitution ne demande a personne s'il en a le droit", () =
     ).toBeTruthy();
   });
 
-  it.fails("⑤ KETTE — la Ruckgabe accepte un compteur INFERIEUR a celui de l'Ubernahme", async () => {
+  it("⑤ KETTE — la Ruckgabe accepte un compteur INFERIEUR a celui de l'Ubernahme", async () => {
     const f = await fuhrparkRepository.speichern({ kennzeichen: "DA-KM 3", typ: "auto", tuevBis: "2030-12-31" });
     await fuhrparkRepository.fuehrerscheinSetzen("ma-drei", { nummer: "B-3", klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.protokollAnlegen({

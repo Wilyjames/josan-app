@@ -596,7 +596,10 @@ function SchulungenTab({ vw, mitarbeiter, toast }) {
             <thead><tr><th>{tt("Thema")}</th><th>{tt("Mitarbeiter")}</th><th>{tt("Zeitraum (von – bis)")}</th><th>{tt("Status")}</th><th className="r">{tt("Kosten")}</th><th>{tt("Bezahlt")}</th><th /></tr></thead>
             <tbody>
               {list.map((s) => {
-                const von = s.von || s.datum, bis = s.bis || s.von || s.datum;
+                // 02.09.2026, agents (R07) — l'écran doit lire la MÊME fin que le
+                // verrou du planning (`bisDatum`) : il annonçait « vorbei »
+                // pendant que `schulungsSperren` refusait encore l'homme.
+                const von = s.von || s.datum, bis = s.bis || s.bisDatum || s.von || s.datum;
                 const heute = isoDay(new Date());
                 const phase = !von ? "—"
                   : heute < String(von).slice(0, 10) ? tt("geplant")
@@ -714,12 +717,16 @@ function UrlaubTab({ vw, mitarbeiter, toast }) {
       genommen: k.genommen ?? "", uebertrag: k.uebertrag ?? "", jahr: k.jahr || now.getFullYear() });
     setEdit(m.id);
   };
+  // 02.09.2026, agents (R04) — n°227 : le compte ne bouge jamais sans un humain.
+  // Cet appel envoyait quatre chiffres et pas un nom, alors que l'écran lit déjà
+  // `verlaufAkteur()` quelques lignes plus haut pour le Verfall.
   const speichern = async (maId) => {
+    const akteur = (verlaufAkteur() && verlaufAkteur().name) || null;
     try {
       await vw.urlaubSpeichern(maId, {
         anspruch: zahl(entwurf.anspruch) ?? 0, genommen: zahl(entwurf.genommen) ?? 0,
         uebertrag: zahl(entwurf.uebertrag) ?? 0, jahr: +entwurf.jahr || now.getFullYear(),
-      });
+      }, akteur);
       toast && toast("✓ " + tt("Urlaubskonto gespeichert"));
       setEdit(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }

@@ -51,7 +51,7 @@ describe("R14 · A13/A6 — descendre de la voiture où l'on n'est jamais monté
   // périmée, un clic sur la mauvaise ligne, une reprise hors ligne : le geste
   // est plausible. ATTENDU : refus, comme la montée refuse le doublon.
   // OBSERVÉ : l'appel réussit, la liste des passagers est inchangée.
-  it.fails("A13 · faire descendre quelqu'un qui n'est pas à bord ne provoque aucun refus", async () => {
+  it("A13 · faire descendre quelqu'un qui n'est pas à bord ne provoque aucun refus", async () => {
     const f = await eineFahrt();
     await fahrgemeinschaftRepository.einsteigen(f.id, { maId: "ma-bernd", name: "Bernd" }, "EL");
     await expect(fahrgemeinschaftRepository.aussteigen(f.id, "Fantomas", "EL"),
@@ -63,7 +63,7 @@ describe("R14 · A13/A6 — descendre de la voiture où l'on n'est jamais monté
   // Après l'appel ci-dessus, le Verlauf porte une ligne `ausgestiegen` dont
   // `details.wer` vaut « Fantomas ». Relue trois mois plus tard, elle dit que
   // Fantomas est descendu de cette voiture. Il n'y est jamais monté.
-  it.fails("A13 · le Verlauf enregistre une descente qui n'a pas eu lieu", async () => {
+  it("A13 · le Verlauf enregistre une descente qui n'a pas eu lieu", async () => {
     const f = await eineFahrt();
     await fahrgemeinschaftRepository.einsteigen(f.id, { maId: "ma-bernd", name: "Bernd" }, "EL");
     await fahrgemeinschaftRepository.aussteigen(f.id, "Fantomas", "EL").catch(() => {});
@@ -78,7 +78,7 @@ describe("R14 · A13/A6 — descendre de la voiture où l'on n'est jamais monté
   // seconde fois (F5 / double clic). Le deuxième appel réécrit l'état et pose
   // une DEUXIÈME ligne « ausgestiegen » pour le même homme et la même Fahrt.
   // La répétition d'un geste ne doit pas se répéter dans le journal.
-  it.fails("A6 · le double clic sur « aussteigen » double la ligne du Verlauf", async () => {
+  it("A6 · le double clic sur « aussteigen » double la ligne du Verlauf", async () => {
     const f = await eineFahrt();
     await fahrgemeinschaftRepository.einsteigen(f.id, { maId: "ma-bernd", name: "Bernd" }, "EL");
     await fahrgemeinschaftRepository.aussteigen(f.id, "Bernd", "EL");
@@ -93,7 +93,7 @@ describe("R14 · A13/A6 — descendre de la voiture où l'on n'est jamais monté
   // là où `fahrt_angelegt`, `fahrt_geaendert`, `eingestiegen` et
   // `ausgestiegen` le portent tous). Le journal ne peut donc pas rattacher la
   // ligne « fahrt_geloescht » à la Fahrt supprimée.
-  it.fails("A13 · la trace de la suppression n'ancre aucune Fahrt (`ref` absent)", async () => {
+  it("A13 · la trace de la suppression n'ancre aucune Fahrt (`ref` absent)", async () => {
     const f = await eineFahrt();
     await fahrgemeinschaftRepository.loeschen(f.id, "EL", "Einsatz abgesagt");
     const v = await verlaufListe("fahrgemeinschaft");

@@ -9,7 +9,7 @@
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { niemandVorOrt } from "../../lib/woche.js";
-import { isoDay } from "../../lib/dates.js";
+import { isoDay, BERLIN_TZ } from "../../lib/dates.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -66,10 +66,44 @@ export const ANTRAG_ERLEDIGT = [
 /** Une demande attend-elle encore un geste ? */
 export const antragOffen = (status) => !ANTRAG_ERLEDIGT.includes(String(status || ""));
 
+// ------------------------------------------------------------
+//  « Le 15 tombe un jour trop tôt : l'échéance du Vorschuss se calcule sur
+//  le jour de Greenwich, pas sur celui de Berlin » — 02.09.2026, agents
+//  (R03/A4-A12, R18/A12). Wilfrid : bug franc, on répare.
+//
+//  Ce qu'on donne à `abzugFaelligkeit` n'est pas une date mais un
+//  horodatage UTC (`repository.js` : `abzugFaelligkeit(jetztIso)`).
+//  `slice(0, 10)` en tirait le jour de GREENWICH. L'entreprise décide à
+//  Berlin — UTC+2 l'été, UTC+1 l'hiver : toute décision prise après 22:00
+//  (été) ou 23:00 (hiver) portait la date de la VEILLE, et le pivot de
+//  l'entrée 115 du Wortlaut est justement une comparaison de jour. Mesuré :
+//  un accord du 16 août 00h30 à Berlin devenait dû le 15 AOÛT — un 15 déjà
+//  passé, aussitôt « ueberfaellig », et l'argent coupé sur la paie d'août.
+//
+//  Le fuseau est celui que la maison nomme déjà (`BERLIN_TZ`, dates.js) :
+//  une seule autorité pour « quelle heure il est chez nous ».
+// ------------------------------------------------------------
+/** Le jour de BERLIN d'un horodatage (ou d'une date) — `AAAA-MM-JJ`, ou
+ *  null si ce n'est pas un instant lisible. */
+function berlinTag(datumIso) {
+  const d = datumIso instanceof Date ? datumIso : new Date(String(datumIso || "").trim());
+  if (Number.isNaN(d.getTime())) return null;
+  // n°170 — ON N'INVENTE PAS DE JOUR. L'entrée doit déjà en nommer un :
+  // `new Date("2026-08")` est un instant valide (le 1er du mois), et le
+  // relire comme un jour fabriquerait une échéance que personne n'a écrite.
+  if (!(datumIso instanceof Date)
+    && !/^\d{4}-\d{2}-\d{2}/.test(String(datumIso || "").trim())) return null;
+  const teile = new Intl.DateTimeFormat("en-US", { timeZone: BERLIN_TZ,
+    year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(d);
+  const w = (t) => (teile.find((p) => p.type === t) || {}).value;
+  return `${w("year")}-${w("month")}-${w("day")}`;
+}
+
 /** n°115 : LE 15 QUI COUPE. Un Vorschuss accordé jusqu'au 15 inclus part
- *  au salaire du 15 de CE mois ; accordé après, au 15 du mois SUIVANT. */
+ *  au salaire du 15 de CE mois ; accordé après, au 15 du mois SUIVANT.
+ *  Le jour comparé à 15 est celui de BERLIN (02.09.2026, agents). */
 export function abzugFaelligkeit(datumIso) {
-  const s = String(datumIso || "").slice(0, 10);
+  const s = berlinTag(datumIso) || "";
   const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (!m) return null;
   let jahr = +m[1], monat = +m[2];
@@ -181,9 +215,24 @@ export function antragFehler(a) {
   if (!ANTRAG_TYP.includes(x.typ)) return "Art wählen (Tausch/Vorschuss)";
   if (x.typ === "vorschuss") {
     const b = +x.betrag;
-    if (!x.betrag || Number.isNaN(b) || b <= 0) return "Betrag angeben";
+    // « Un Betrag infini entre dans la chaîne de l'argent » — 02.09.2026,
+    // agents (R18/A5-A11). Trois portes gardaient ce champ, aucune ne
+    // demandait si le nombre était FINI : `+"1e999"` vaut Infinity, qui est
+    // truthy, non-NaN et strictement positif. Il entrait au magasin, puis
+    // `vorschussRest` rendait un reste infini et `abzugKappung` écrêtait
+    // contre un infini. `Number.isFinite` couvre NaN et l'infini d'un coup.
+    if (!x.betrag || !Number.isFinite(b) || b <= 0) return "Betrag angeben";
   }
   if (x.typ === "tausch" && !clean(x.grund) && !x.schichtRef) return "Grund oder Schicht angeben";
+  // « Le Tausch avec soi-même est accepté et naît kollege » — 02.09.2026,
+  // agents (R18/A5, « le Tausch avec soi-même (refusé) »). Personne ne
+  // comparait le demandeur et le collègue nommé : la demande naissait dans
+  // l'état qui « wartet auf die Zusage des Kollegen », et le collègue attendu
+  // ÉTAIT le demandeur. Il se répondait oui à lui-même, l'Einsatzleitung
+  // accordait, et le plan recevait un échange où le nom ne change pas de main.
+  if (x.typ === "tausch" && x.zielMitarbeiterId && x.mitarbeiterId
+    && x.zielMitarbeiterId === x.mitarbeiterId)
+    return "Ein Tausch mit sich selbst ist kein Tausch — bitte einen Kollegen wählen";
   return null;
 }
 
@@ -194,9 +243,19 @@ export function antraegeVon(antraege, mitarbeiterId) {
     .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
 }
 
-/** Compteur d'Anträge ouverts (badge Dispo). */
+/** Compteur d'Anträge ouverts (badge Dispo).
+ *
+ *  « Le badge du décideur compte encore l'ancienne définition de offen —
+ *  rechute du n°69 » — 02.09.2026, agents (R18/A9). Le n°69 a renversé la
+ *  définition trente lignes plus haut, dans CE fichier : est ouvert tout ce
+ *  qui n'est ni abgelehnt, ni abgezogen, ni umgesetzt. Le compteur affiché à
+ *  côté du panneau, lui, filtrait encore `status === "beantragt"`, en dur —
+ *  quatre états du catalogue (kollege, pruefung, rueckfrage, genehmigt)
+ *  attendaient un geste et le badge disait « 0 ». C'est exactement le fait
+ *  mesuré en production au n°69 : « SCHICHT-TAUSCH (0 offen) » alors que DEUX
+ *  demandes attendaient quelqu'un. Une seule définition, ici comme là. */
 export function offeneAnzahl(antraege, drole) {
-  return antraegeFuer(antraege, drole).filter((a) => a.status === "beantragt").length;
+  return antraegeFuer(antraege, drole).filter((a) => antragOffen(a.status)).length;
 }
 
 // ============================================================

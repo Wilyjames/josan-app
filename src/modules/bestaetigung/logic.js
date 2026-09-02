@@ -23,7 +23,7 @@
 //  changement de Schicht, un changement de fonction en est un.
 // ============================================================
 import { dayDate } from "../../lib/dates.js";
-import { parseHM, gleicherName, namensSchluessel } from "../../lib/format.js";
+import { parseHM, splitUhrzeit, gleicherName, namensSchluessel } from "../../lib/format.js";
 import { weekEinsaetze, schnappschuss, fingerprint, gleicherFingerprint } from "../../lib/woche.js";
 import { bestaetigungErneutNoetig, bestaetigungDeckt } from "./versionierung.js";
 
@@ -86,6 +86,43 @@ export function selbstAntwortErlaubt(e, monday, now = new Date()) {
   const en = schichtEnde(e, monday);
   return !en || now <= en;
 }
+
+// ------------------------------------------------------------
+//  02.09.2026 — décision de Wilfrid, les 245 : LE MÊME JUGE À LA PORTE DE LA
+//  SEMAINE.
+//
+//  Ce que cela remplace : « la règle rétroactive du §3.4 vit UNIQUEMENT dans
+//  le hook React (`faelligeVon`, hooks.js:68) » — la porte de la semaine
+//  (`wocheBestaetigen.pruefen`, befehle.js) ne vérifiait que « la liste est
+//  elle vide ». Une règle qui ne vit que dans un écran n'est pas une règle :
+//  c'est une habitude de cet écran, et la fenêtre mordait même par lui (une
+//  liste `faellige` calculée à 14:59 et postée à 15:01 passait sans un mot).
+//  La porte ne voit pas les Einsätze — elle voit les `{ schichtKey, snap }`
+//  qu'elle s'apprête à signer : la fin de Schicht se relit du SNAPSHOT, avec
+//  la même arithmétique, pour qu'il n'y ait pas un second juge.
+// ------------------------------------------------------------
+/** Fin de Schicht relue depuis le snapshot écrit (`d` = jour absolu ISO,
+ *  `u` = « 07:00-15:00 »). Même arithmétique que `schichtEnde`, y compris le
+ *  passage de minuit ; sans jour ou sans heure lisible : null (aucun verdict). */
+export function schichtEndeAusSnap(snap) {
+  if (!snap || !snap.d) return null;
+  const [von, bis] = splitUhrzeit(snap.u || "");
+  return schichtEnde({ tag: 0, von, bis }, `${snap.d}T00:00:00`);
+}
+/** `selbstAntwortErlaubt` pour un snapshot : la porte « Ganze Woche » ne
+ *  reçoit pas les Einsätze, elle reçoit `{ schichtKey, snap }`. */
+export function selbstAntwortErlaubtAusSnap(snap, now = new Date()) {
+  const en = schichtEndeAusSnap(snap);
+  return !en || now <= en;
+}
+/** Les entrées d'une confirmation de semaine que le Mitarbeiter n'a plus le
+ *  droit de signer lui-même (Schicht terminée). Vide = rien de rétroactif. */
+export const rueckwirkendeFaellige = (faellige, now = new Date()) =>
+  (faellige || []).filter((f) => !selbstAntwortErlaubtAusSnap(f && f.snap, now));
+/** Le texte du §3.4, un seul exemplaire pour les deux portes (unitaire et
+ *  semaine) : allemand, sans tt() — comme la porte unitaire depuis toujours. */
+export const RUECKWIRKEND_TEXT =
+  "Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung.";
 
 /** Liste ce qui a changé entre la version confirmée et l'actuelle —
  *  alimente le bandeau « Geändert — bitte neu bestätigen ».
@@ -302,8 +339,20 @@ export function wochenBilanz(week, statusMap) {
   for (const e of weekEinsaetze(week)) {
     if (!e.wirk.zaehlt && !e.unbestaetigt) continue;
     const st = (statusMap.get(e.id) || { st: "offen" }).st;
-    if (!proName.has(e.name)) proName.set(e.name, []);
-    proName.get(e.name).push(st);
+    // « wochenBilanz compte un homme deux fois — "1 von 2 bestätigt" quand
+    // aucun salarié n'est vert » (02.09.2026, agents). Quinze lignes plus
+    // haut, `zaehlende` et `legacyProjektion` demandent « est-ce le même
+    // homme ? » à `gleicherName` (n°320) ; ici le nom BRUT de la cellule
+    // servait de CLÉ — la définition même du n°321, et depuis le n°345 /
+    // Wortlaut 169 (26.08) la casse ne distingue plus deux hommes. Un seul
+    // salarié écrit « Hans Müller » puis « hans müller » se lisait
+    // « 2 von 2 Mitarbeitern bestätigt », et à moitié confirmé
+    // « 1 von 2 bestätigt » alors que `legacyProjektion` rendait false sur
+    // la MÊME statusMap : le même écran disait « il en reste un » et « il
+    // n'y en a aucun ». Même clé que `wKey`, donc.
+    const nk = namensSchluessel(e.name);
+    if (!proName.has(nk)) proName.set(nk, []);
+    proName.get(nk).push(st);
     if (st === "bestaetigt") minuten += e.net;
   }
   let gruen = 0;

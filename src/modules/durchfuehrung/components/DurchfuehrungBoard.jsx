@@ -172,10 +172,15 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   // jour — un seul fait, réclamé deux fois sous deux noms. Le groupement vit
   // désormais dans `abschluss.js`, où chaque question lit SA donnée : les
   // constats de ligne pour l'un, le statut du jour pour l'autre.
+  // 02.09.2026 — décision de Wilfrid, les 245 : la TROISIÈME question, « les
+  // Ist-Zeiten ont-elles été saisies ? », reçoit enfin SA donnée. `df.liste`
+  // ne porte que les heures du PLAN (`{ ...e }`) ; le dossier réel est celui
+  // que l'écran tient déjà en main — `ist`, clé `Einsatz.id`, la table même
+  // que PraesenzKontrolle remplit et que la paie relit.
   const schichtAmpeln = abschlussDatenJeSchicht(df.liste, (block, tag) => {
     const blk = (week.blocks || [])[block];
     return ((blk && blk.days && blk.days[tag]) || {}).status;
-  }).map(abschlussAmpel);
+  }, ist).map(abschlussAmpel);
 
   const zeilenId = (z) => `${z.name}|${z.schichtKey}`;
   const imAbschluss = (z) => geschlosseneMonate.includes(isoDay(z.datum).slice(0, 7));
@@ -205,7 +210,12 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   };
 
   const alleBestaetigen = async () => {
-    const offene = machbareOffene;
+    // 02.09.2026, agents · « Le geste de masse écrase un “nicht durchgeführt”
+    // et laisse la pénalité de −5 ». Le repository sait désormais défaire ce
+    // qu'il écrase, mais reprendre une note demande de savoir DE QUI : les
+    // constats écrits avant cette date ne portent pas encore leur maId. On le
+    // donne donc ici aussi, comme le fait `setze` ligne par ligne.
+    const offene = machbareOffene.map((z) => ({ ...z, maId: maIdVon(z.name) }));
     if (!offene.length) return;
     // Un constat en lot engage la paie de plusieurs personnes : la boîte les
     // nomme, pour qu'on voie CE QU'ON valide avant de le valider.

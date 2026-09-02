@@ -61,37 +61,61 @@ afterEach(() => setGlobalDemo(false));
 //  A6 / A14 — LA REPETITION ET LES DEUX DRAPEAUX
 // ============================================================
 describe("R25 · le drapeau LOCAL et le drapeau SERVEUR peuvent diverger", () => {
-  it.fails("le Werksreset se croit dans le reel, sa garde lit le SERVEUR, ses ecritures suivent le LOCAL — la production n'est pas remise a zero et personne ne le sait", async () => {
-    // NAISSANCE DU FAIT. `werksReset` (global.js:181-184) refuse de tourner
-    // pendant la demo globale, et il a raison : « der Reset gilt der echten
-    // Welt ». Mais sa garde interroge `globalDemoStatus()` — le drapeau
-    // SERVEUR — tandis que toutes ses ecritures passent par `sSet`, qui
-    // obeit au drapeau LOCAL de la page (`istGlobalDemo()`, storage.js:59).
-    // Les deux ne sont pas le meme fait : App.jsx ne recale le local sur le
-    // serveur qu'au cycle de rafraichissement (App.jsx:690, `key ===
-    // "app:demoglobal"`), donc jusqu'a un tick entier apres.
-    //
-    // SCENARIO CONCRET, deux masters. Master A allume la demo ; la page de
-    // master B bascule. Master A l'eteint : le drapeau serveur retombe.
-    // Avant que la page de B ait recu l'echo, B lance le Werksreset.
+  // 02.09.2026 — decision de Wilfrid, les 245 : ce fait-la a ete mesure, puis
+  // REFUTE, et la refutation tient. La divergence des deux drapeaux est reelle
+  // (la garde de `werksReset` lit le drapeau SERVEUR, global.js:204-205, ses
+  // ecritures suivent le drapeau LOCAL, storage.js:59), mais le scenario des
+  // deux masters n'a AUCUN CHEMIN : la seule porte applicative du Werksreset
+  // est le bouton de la DiagnoseView, et ce bouton est ferme par
+  // `istGlobalDemo()` — le drapeau LOCAL, celui-la meme auquel obeissent les
+  // ecritures. Tant que la page se croit en demo, le bouton est gris ; quand
+  // elle n'y est plus, les deux drapeaux disent la meme chose sous elle.
+  // La consigne du 02.09 pour ce cas : le code ne bouge pas, la preuve devient
+  // un test SAIN qui epingle la porte. Le jour ou quelqu'un retire ce
+  // `disabled`, ce test rougit et le defaut redevient atteignable.
+  it("la porte du Werksreset est fermee par le drapeau LOCAL — celui auquel obeissent ses ecritures : la divergence des deux drapeaux n'a pas de chemin (CHAINE)", async () => {
+    // ① MESURE — dans l'etat divergent lui-meme, le mur tient : ce qu'une
+    // ecriture du reset toucherait part dans `demo:`, le reel ne bouge pas.
+    // C'est ce qui rend la porte necessaire, et c'est ce que la porte ferme.
     await echteWeltAufbauen();
     setGlobalDemo(true);                            // la page de B est encore en demo
     await sSet(GLOBAL_DEMO_KEY, { aktiv: false });  // le serveur, lui, dit « eteint »
     expect((await globalDemoStatus()).aktiv, "le serveur dit bien : eteint").toBe(false);
     expect(istGlobalDemo(), "la page, elle, est encore en demo").toBe(true);
+    await sSet("state:msgs", []);                   // l'ecriture-type du reset
+    expect(MEM["demo:state:msgs"], "① elle atterrit dans le monde parallele").toEqual([]);
+    expect(MEM["state:msgs"], "② et le reel garde ses saisies")
+      .toEqual([{ id: "echt-1", text: "echte Nachricht" }]);
 
-    const r = await werksReset(ADMIN, "master");    // la garde laisse passer
-    expect(r.backup, "la fonction annonce un reset reussi").toBe(WERKSRESET_BACKUP_KEY);
-
-    // SORTIE FAUSSE, mesuree dans le magasin brut : tout est parti dans le
-    // monde parallele. La production garde ses saisies de test, la
-    // sauvegarde « reversible » est enfermee dans la demo, et le Verlauf
-    // REEL n'a aucune trace du Werksreset annonce a l'ecran.
-    expect(MEM["demo:state:msgs"], "① la demo a bien ete videe").toEqual([]);
-    expect(MEM["demo:backup:werksreset:latest"], "② la sauvegarde est dans la demo").toBeTruthy();
-    expect(MEM["backup:werksreset:latest"], "③ …et nulle part dans le reel").toBeUndefined();
-    expect(MEM["state:msgs"], "④ CE QUI EST FAUX : le reel n'a pas ete remis a zero")
-      .toEqual([]);
+    // ② CHAINE — pourquoi le texte de la source et non un rendu : la porte est
+    // un attribut JSX d'un composant d'un AUTRE module ; le monter demanderait
+    // un DOM et tout l'arbre de la Diagnose. Ce qui est epingle ici est
+    // exactement ce qui ferme le chemin : le nombre de portes, le nom du
+    // drapeau lu, et le `disabled` du bouton qui appelle `resetStarten`.
+    const racine = path.join(process.cwd(), "src");
+    const dateien = [];
+    const gehen = (d) => {
+      for (const e of readdirSync(d)) {
+        if (e === "__tests__" || e === "node_modules") continue;
+        const p = path.join(d, e);
+        if (statSync(p).isDirectory()) gehen(p);
+        else if (/\.(js|jsx)$/.test(e)) dateien.push(p);
+      }
+    };
+    gehen(racine);
+    // Un APPEL, pas la declaration (`export async function werksReset(`).
+    const ruft = (src) => [...src.matchAll(/(\w+)\s+werksReset\s*\(/g)]
+      .some((m) => m[1] !== "function");
+    const rufer = dateien.filter((f) => ruft(readFileSync(f, "utf8")));
+    expect(rufer.map((f) => path.basename(f)), "③ une seule porte applicative")
+      .toEqual(["DiagnoseView.jsx"]);
+    const view = readFileSync(rufer[0], "utf8");
+    expect(/const\s+demoAn\s*=\s*istGlobalDemo\(\)/.test(view),
+      "④ la vue lit le drapeau LOCAL — le meme que les ecritures").toBe(true);
+    const aufruf = view.indexOf("onClick={resetStarten}");
+    const knopf = view.slice(view.lastIndexOf("<button", aufruf), aufruf);
+    expect(/disabled=\{[^}]*demoAn/.test(knopf),
+      "⑤ et le bouton du Werksreset est ferme par ce meme drapeau").toBe(true);
   });
 
   it.fails("rallumer la demo DEUX FOIS ecrit la seconde trace dans le journal de la demo — le Verlauf reel ne sait pas qu'on a rebranche", async () => {

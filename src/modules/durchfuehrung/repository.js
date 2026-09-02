@@ -35,6 +35,39 @@ async function melde(n) {
   catch (e) { console.warn("[durchfuehrung] notification", e); }
 }
 
+// 02.09.2026, agents · « La cloche du constat négatif survit à son retrait »
+// (étalon n°184). §11.1 : l'émetteur RETIRE sa cloche quand le fait est réglé.
+// L'id est déterministe, donc l'émetteur sait toujours laquelle est la sienne —
+// il n'a aucune excuse pour la laisser affirmer « Sie wird nicht vergütet » sur
+// une Schicht que l'Einsatzplanung a rétablie. Best-effort comme `melde` :
+// retirer une cloche ne fait pas échouer le constat.
+const glockenId = (tag, schichtKey) => `durchfuehrung:${tag}:${schichtKey}`;
+async function ziehGlockeZurueck(tag, schichtKey) {
+  try { await notificationsRepository.zurueckziehen(glockenId(tag, schichtKey)); }
+  catch (e) { console.warn("[durchfuehrung] Glocke zurückziehen", e); }
+}
+
+/** SCÉNARIO 1B, en un seul geste : la pénalité de fiabilité posée par un
+ *  constat négatif part avec lui. Les DEUX portes du magasin l'appellent —
+ *  une règle écrite dans une seule fuit par l'autre (doctrine S-072). */
+async function nimmNoteZurueck(maId, tag, schichtKey) {
+  if (!maId) return;
+  try {
+    await notationRepository.bewertungZuruecknehmen({
+      mitarbeiterId: maId, quelle: "manuell", refId: `${tag}:${schichtKey}`,
+    });
+  } catch (e) { console.warn("[durchfuehrung] Bewertung zurücknehmen", e); }
+}
+
+/** Le jour ISO d'une ligne de travail. `arbeitsliste` pose un objet Date
+ *  (logic.js:163), un appelant direct pose une chaîne « 2026-08-03 » : les
+ *  deux formes arrivent ici, et §5.2 se juge sur le MOIS. Sans normalisation,
+ *  `String(new Date(…))` rend « Mon Aug 03 2026 » et la garde du mois clos ne
+ *  reconnaît plus rien (02.09.2026, agents — vu en réparant le geste de masse). */
+const tagIso = (d) => (d instanceof Date
+  ? (isNaN(d) ? "" : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`)
+  : String(d || "").slice(0, 10));
+
 /** Le constat change la PAIE : woche.js doit le connaître IMMÉDIATEMENT.
  *  Sans cela, l'effet n'arriverait qu'au prochain rafraîchissement (et pas du
  *  tout en démo, où le temps réel est coupé) — l'écran afficherait « nicht
@@ -94,7 +127,14 @@ const _durchfuehrungRepositoryRoh = {
     // l'écran — sinon la règle fuit par le premier autre appelant venu.
     const grundFehler = ausfallGrundFehler(status, grundId);
     if (grundFehler) throw new Error(grundFehler);
-    const korrektur = await korrekturKontext({ schichtDatum, rolle, notiz, grundId });
+    // 02.09.2026, agents · « Le motif est validé NETTOYÉ et rangé BRUT — il perd
+    // son nom en route ». Deux autorités sur la même donnée : la garde jugeait
+    // `clean(grundId)` (logic.js:78) et le magasin écrivait la valeur brute, que
+    // `grundLabel` compare ensuite à l'octet. « ␣krank␣ » passait donc la porte
+    // et se rangeait illisible : Verlauf sans motif, cloche sans « Grund: … ».
+    // UNE seule forme jugée, rangée et relue — celle que la garde a validée.
+    const grund = clean(grundId);
+    const korrektur = await korrekturKontext({ schichtDatum, rolle, notiz, grundId: grund });
     if (korrektur && !korrektur.erlaubt) throw new Error(korrektur.fehler.join(" · "));
 
     const S = await sGet(DURCH_KEY, {});
@@ -103,19 +143,26 @@ const _durchfuehrungRepositoryRoh = {
     const schichten = { ...(alt.schichten || {}) };
     const ts = new Date().toISOString();
 
+    // 02.09.2026, agents · le magasin garde le MITARBEITER que le constat
+    // désigne. Sans lui, la seconde porte (`alleDurchgefuehrt`, qui ne reçoit
+    // que des lignes d'écran) ne saurait pas de QUI reprendre la pénalité
+    // qu'un constat négatif a posée : elle laissait le −5 en place.
+    const vorherEintrag = (alt.schichten && alt.schichten[schichtKey]) || null;
+    const maIdEintrag = maId || (vorherEintrag && vorherEintrag.maId) || null;
+
     if (status === "offen") {
       delete schichten[schichtKey]; // retour à « rien constaté »
     } else if (status === "durchgefuehrt") {
       schichten[schichtKey] = {
         st: status, ts, akteur: akteur || "Einsatzplanung",
-        grundId: "", notiz: clean(notiz) || "",
+        grundId: "", notiz: clean(notiz) || "", maId: maIdEintrag,
         ...herkunftFelder(akteur, ts),
       };
     } else {
       schichten[schichtKey] = {
         st: status, ts, akteur: akteur || "Einsatzplanung",
-        grundId: status === "nicht_durchgefuehrt" ? (grundId || "") : "",
-        notiz: clean(notiz) || "",
+        grundId: status === "nicht_durchgefuehrt" ? grund : "",
+        notiz: clean(notiz) || "", maId: maIdEintrag,
         ...herkunftFelder(akteur, ts), // Wortlaut : nom + date, comme partout
       };
     }
@@ -138,30 +185,45 @@ const _durchfuehrungRepositoryRoh = {
     // Le constat de Durchführung COMMANDE LA PAIE (`betrifftGeld: true`, dix
     // lignes plus haut). Il se journalise TOUJOURS. La distinction reste : le
     // cas clos garde son nom `korrektur_<art>`, l'ordinaire prend le sien.
-    const vorherSt = (alt.schichten && alt.schichten[schichtKey] && alt.schichten[schichtKey].st) || "offen";
-    try {
-      await logEreignis({ domaene: "durchfuehrung",
-        aktion: korrektur ? "korrektur_" + korrektur.art : "durchfuehrung_" + status,
-        akteur: akteur || "Einsatzplanung",
-        vorher: vorherSt, nachher: status,
-        grund: clean(notiz) || grundLabel(grundId) || null,
-        ref: { tag, name, schichtKey, schichtDatum },
-        details: korrektur
-          ? { art: korrektur.art, wort: korrektur.wort,
-            wirktAuf: korrektur.wirktAuf, hinweis: korrektur.hinweis }
-          : { baustelle: baustelle || null, datum: datumLabel || null },
-      });
-    } catch (e) { console.warn("[durchfuehrung] Verlauf", e); }
+    const vorherSt = (vorherEintrag && vorherEintrag.st) || "offen";
+    // 02.09.2026, agents · Q20 — « Deux fois le même constat = deux lignes au
+    // Verlauf, dont une où rien ne change ». `vorherSt` était calculé et jamais
+    // comparé à `status` : un double-clic sur « Speichern » (ou F5 puis même
+    // saisie) écrivait une seconde ligne `nicht_durchgefuehrt →
+    // nicht_durchgefuehrt`, une « décision » qui ne décide rien — et sur un
+    // mois clos elle réclamait un Nachtrag pour un non-changement.
+    // TRANCHÉ PAR WILFRID : bug franc — on ne journalise pas un no-op. Le
+    // magasin et la cloche étaient déjà idempotents (même st, même grundId, id
+    // de cloche déterministe) : la trace rejoint ses deux voisines.
+    const neuEintrag = schichten[schichtKey] || null;
+    const unveraendert = vorherSt === status && (status === "offen"
+      || ((vorherEintrag.grundId || "") === ((neuEintrag && neuEintrag.grundId) || "")
+        && (vorherEintrag.notiz || "") === ((neuEintrag && neuEintrag.notiz) || "")));
+    if (!unveraendert) {
+      try {
+        await logEreignis({ domaene: "durchfuehrung",
+          aktion: korrektur ? "korrektur_" + korrektur.art : "durchfuehrung_" + status,
+          akteur: akteur || "Einsatzplanung",
+          vorher: vorherSt, nachher: status,
+          grund: clean(notiz) || grundLabel(grund) || null,
+          ref: { tag, name, schichtKey, schichtDatum },
+          details: korrektur
+            ? { art: korrektur.art, wort: korrektur.wort,
+              wirktAuf: korrektur.wirktAuf, hinweis: korrektur.hinweis }
+            : { baustelle: baustelle || null, datum: datumLabel || null },
+        });
+      } catch (e) { console.warn("[durchfuehrung] Verlauf", e); }
+    }
 
     if (status === "nicht_durchgefuehrt") {
       const wo = baustelle ? ` · ${baustelle}` : "";
       const wann = datumLabel ? ` (${datumLabel})` : "";
-      const warum = [grundLabel(grundId), clean(notiz)].filter(Boolean).join(" — ");
+      const warum = [grundLabel(grund), clean(notiz)].filter(Boolean).join(" — ");
       if (maId) await melde({
         an: "ma:" + maId, typ: "schicht_nicht_durchgefuehrt", prioritaet: "wichtig",
         // id déterministe : re-constater le MÊME fait remplace la cloche au
         // lieu d'en empiler une nouvelle à chaque correction.
-        id: `durchfuehrung:${tag}:${schichtKey}`,
+        id: glockenId(tag, schichtKey),
         titel: "Schicht als NICHT durchgeführt erfasst",
         text: `Deine Schicht${wann}${wo} wurde von der Einsatzplanung als nicht durchgeführt erfasst.`
           + (warum ? ` Grund: ${warum}.` : "")
@@ -189,12 +251,15 @@ const _durchfuehrungRepositoryRoh = {
     // SCÉNARIO 1B : le constat est RETIRÉ (erreur reconnue) ou remplacé par
     // « durchgeführt ». La pénalité de note doit partir avec lui, sinon le
     // Mitarbeiter reste puni pour une faute qui n'a pas eu lieu.
-    if (maId && status !== "nicht_durchgefuehrt") {
-      try {
-        await notationRepository.bewertungZuruecknehmen({
-          mitarbeiterId: maId, quelle: "manuell", refId: `${tag}:${schichtKey}`,
-        });
-      } catch (e) { console.warn("[durchfuehrung] Bewertung zurücknehmen", e); }
+    //
+    // 02.09.2026, agents · « La cloche du constat négatif survit à son retrait »
+    // (n°184) : ce bloc ne défaisait qu'UNE moitié. La note revenait, la cloche
+    // continuait d'affirmer « Sie wird nicht vergütet » sur une Schicht rendue
+    // à la paie. Un orphelin qui survit à son parent. La cloche part aussi —
+    // et sans maId, car l'id de la cloche ne dépend que de la Schicht.
+    if (status !== "nicht_durchgefuehrt") {
+      await nimmNoteZurueck(maIdEintrag, tag, schichtKey);
+      if (vorherSt === "nicht_durchgefuehrt") await ziehGlockeZurueck(tag, schichtKey);
     }
     invalidate();
     return schichten[schichtKey] || null;
@@ -209,27 +274,67 @@ const _durchfuehrungRepositoryRoh = {
     // passer en silence rendrait la clôture décorative ; les compter dans le
     // total ferait croire qu'elles ont été traitées.
     const geschlossen = new Set();
-    for (const m of new Set(eintraege.map((e) => String(e.datum || "").slice(0, 7))
+    for (const m of new Set(eintraege.map((e) => tagIso(e.datum).slice(0, 7))
       .filter((m) => /^\d{4}-\d{2}$/.test(m)))) {
       try { if (await abschlussRepository.istGeschlossen(m)) geschlossen.add(m); }
       catch { /* magasin illisible : on ne bloque pas */ }
     }
     const uebersprungen = eintraege
-      .filter((e) => geschlossen.has(String(e.datum || "").slice(0, 7)));
+      .filter((e) => geschlossen.has(tagIso(e.datum).slice(0, 7)));
     const zuSetzen = eintraege.filter((e) => !uebersprungen.includes(e));
     if (!zuSetzen.length) return { anzahl: 0, uebersprungen };
     const S = await sGet(DURCH_KEY, {});
     const neu = { ...S };
     const ts = new Date().toISOString();
+    // 02.09.2026, agents · « Le geste de masse écrase un “nicht durchgeführt”
+    // et laisse la pénalité de −5 » : la boucle réécrivait `durchgefuehrt` sur
+    // tout ce qu'on lui donnait, sans jamais REGARDER l'état antérieur. Ce que
+    // l'on écrase se retient donc ici, pour être défait plus bas — exactement
+    // ce que fait le SCÉNARIO 1B de `setzen`. Le repository est le point de
+    // passage unique (S-072) : la règle ne peut pas dépendre du filtre de
+    // l'écran (`machbareOffene`), qui n'est qu'un appelant parmi d'autres.
+    const gebucht = [];      // ce qui CHANGE — une décision, donc une trace
+    const rueckgaengig = []; // les constats négatifs que ce geste dément
     for (const e of zuSetzen) {
       const k = dwKey(tag, e.name);
       const alt = neu[k] || { schichten: {} };
+      const vorherEintrag = (alt.schichten || {})[e.schichtKey] || null;
+      const vorherSt = (vorherEintrag && vorherEintrag.st) || "offen";
+      const maIdEintrag = e.maId || (vorherEintrag && vorherEintrag.maId) || null;
       neu[k] = { ...alt, ts, schichten: { ...(alt.schichten || {}),
         [e.schichtKey]: { st: "durchgefuehrt", ts, akteur: akteur || "Einsatzplanung",
-          grundId: "", notiz: "", ...herkunftFelder(akteur, ts) } } };
+          grundId: "", notiz: "", maId: maIdEintrag, ...herkunftFelder(akteur, ts) } } };
+      if (vorherSt !== "durchgefuehrt") gebucht.push({ e, vorherSt });
+      if (vorherSt === "nicht_durchgefuehrt") rueckgaengig.push({ e, maId: maIdEintrag });
     }
     await sSet(DURCH_KEY, neu);
     anwenden(neu);
+
+    // 02.09.2026, agents · « Le constat de MASSE n'entre jamais au Verlauf ».
+    // La règle est écrite vingt lignes plus haut, payée par le défaut n°62 :
+    // le constat de Durchführung COMMANDE LA PAIE, il se journalise TOUJOURS.
+    // Elle n'avait été posée que dans `setzen` ; ce bouton-ci remettait trois
+    // salaires à compter sans une ligne de journal (famille (iii), comme le
+    // n°239). UNE trace par Schicht — c'est par Schicht que la paie bouge.
+    // Q20 vaut ici aussi : une Schicht DÉJÀ « durchgeführt » ne décide rien.
+    for (const { e, vorherSt } of gebucht) {
+      try {
+        await logEreignis({ domaene: "durchfuehrung", aktion: "durchfuehrung_durchgefuehrt",
+          akteur: akteur || "Einsatzplanung",
+          vorher: vorherSt, nachher: "durchgefuehrt", grund: null,
+          ref: { tag, name: e.name, schichtKey: e.schichtKey,
+            schichtDatum: tagIso(e.datum) || null },
+          details: { baustelle: e.baustelle || null, datum: tagIso(e.datum) || null,
+            // ce qui distingue ce geste : il a été pris en lot, pas ligne à ligne
+            sammelbestaetigung: true, anzahl: zuSetzen.length },
+        });
+      } catch (err) { console.warn("[durchfuehrung] Verlauf (Sammel)", err); }
+    }
+    // … et ce que le démenti doit emporter : la note ET la cloche.
+    for (const { e, maId } of rueckgaengig) {
+      await nimmNoteZurueck(maId, tag, e.schichtKey);
+      await ziehGlockeZurueck(tag, e.schichtKey);
+    }
     invalidate();
     return { anzahl: zuSetzen.length, uebersprungen };
   },

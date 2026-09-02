@@ -27,7 +27,7 @@ export default function FuhrparkWaechter() {
     const soll = []; // ce que la règle émettrait MAINTENANT — cache ignoré
     for (const f of fp.fahrzeuge) {
       if (f.status === "stillgelegt") continue;
-      for (const { stufe, tage } of tuevMeldungStufen(f)) {
+      for (const { stufe, tage, abgelaufen } of tuevMeldungStufen(f)) {
         const key = `fz-tuev:${f.id}:${stufe}`;
         const empfaenger = ["dispo:fuhrpark", "dispo:chefin"];
         for (const an of empfaenger) soll.push(`${key}:${an}`);
@@ -39,8 +39,14 @@ export default function FuhrparkWaechter() {
         for (const an of empfaenger) {
           lot.push({
             id: `${key}:${an}`, an, typ: "fz_tuev",
-            prioritaet: stufe <= 7 ? "kritisch" : stufe <= 30 ? "hoch" : "normal",
-            titel: stufe <= 7 ? "TÜV läuft JETZT ab" : "TÜV-Termin planen",
+            // Q59 — 02.09.2026, agents : le titre et la priorité se choisissaient
+            // sur le seul `stufe`, alors que le TEXTE, lui, lisait déjà `tage < 0`.
+            // La même cloche annonçait donc « TÜV-Termin planen » en priorité
+            // NORMALE sur un corps qui dit « TÜV ist ABGELAUFEN ». Un message qui
+            // ment sur son propre contenu ne réveille personne : titre, priorité
+            // et texte lisent maintenant la MÊME chose (`abgelaufen`/`tage`).
+            prioritaet: abgelaufen || stufe <= 7 ? "kritisch" : stufe <= 30 ? "hoch" : "normal",
+            titel: abgelaufen ? "TÜV ist ABGELAUFEN" : stufe <= 7 ? "TÜV läuft JETZT ab" : "TÜV-Termin planen",
             text, ziel: { view: "fzwartung" },
           });
         }

@@ -74,7 +74,7 @@ describe("R09 · A2 — le chiffre de la Bilanz, suivi de bout en bout", () => {
     expect(offeneVon(w, NOM_A, st)).toHaveLength(0);
   });
 
-  it.fails("DÉFAUT · un seul salarié planifié ⇒ `gesamt` vaut 1, pas 2", () => {
+  it("DÉFAUT · un seul salarié planifié ⇒ `gesamt` vaut 1, pas 2", () => {
     const w = KW32();
     const b = wochenBilanz(w, wochenStatus(w, {}, confAlleGruen(w)));
     // MESURE : { gruen: 2, gesamt: 2, minuten: 960 } — la Disposition lit
@@ -83,7 +83,7 @@ describe("R09 · A2 — le chiffre de la Bilanz, suivi de bout en bout", () => {
     expect(b.gesamt).toBe(1);
   });
 
-  it.fails("DÉFAUT · à moitié confirmé, la Bilanz n'annonce pas un homme tout vert", () => {
+  it("DÉFAUT · à moitié confirmé, la Bilanz n'annonce pas un homme tout vert", () => {
     const w = KW32();
     const conf2 = confAlleGruen(w);
     const k = wKey(w.tag, NOM_A);
@@ -141,7 +141,7 @@ describe("R09 · A5 — les bords que la Bilanz et la relance doivent tenir", ()
     expect(relanceStufe({ stundenBisStart: 200, abgelehnt: true }).stufe).toBe("ersatz");
   });
 
-  it.fails("DÉFAUT · une durée illisible n'a pas le droit de dire « noch früh genug »", () => {
+  it("DÉFAUT · une durée illisible n'a pas le droit de dire « noch früh genug »", () => {
     // Entrée plausible : `stundenBisNaechste` (UnbestaetigtBoard.jsx l.42-55)
     // rend `min` sans jamais vérifier que le calcul a abouti — une date de jour
     // illisible, et `h` vaut NaN. Toutes les comparaisons `<=` de `relanceStufe`

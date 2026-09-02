@@ -21,9 +21,10 @@
 //     suit pas.
 //
 //  ET UNE SECONDE FUITE, mesurée dans le même texte : sous `dualSchreiben()`,
-//  la Zuordnung MANUELLE part au serveur avec `p_baustelle: null`
-//  (repository.js:375) — le chantier choisi par l'homme n'atteint jamais la
-//  RPC. Le KV et le serveur divergent en silence.
+//  la Zuordnung MANUELLE partait au serveur sans son chantier — le nom choisi
+//  par l'homme n'atteignait jamais la RPC. RÉPARÉE le 02.09.2026 (décision de
+//  Wilfrid, les 245) : le repository envoie désormais `r.baustelle`, ce que le
+//  KV vient d'écrire. La garde de régression ④ est donc un `it` ordinaire.
 //
 //  CE QUI EST MESURÉ ICI : le TEXTE de la source (test de CHAÎNE), parce que
 //  la promesse porte sur ce que le code appelle, pas sur une valeur rendue.
@@ -58,29 +59,33 @@ describe("R19 · la porte Statistik et son journal (étalon n°273)", () => {
   });
 
   // ---------- le défaut ----------
-  it.fails("① `repository.js` n'écrit AUCUN Verlauf — cinq écritures, zéro journal", () => {
+  it("① `repository.js` n'écrit AUCUN Verlauf — cinq écritures, zéro journal", () => {
     expect(REPO).toContain("logEreignis");
   });
 
-  it.fails("② la Zuordnung, qui déplace l'argent d'un chantier à l'autre, ne se journalise pas", () => {
+  it("② la Zuordnung, qui déplace l'argent d'un chantier à l'autre, ne se journalise pas", () => {
     const fn = region(REPO, "async zuordnungSetzen", "// ---------- Kosten propres");
     expect(fn, "zuordnungSetzen doit tracer qui déplace quel euro, et depuis où")
       .toContain("logEreignis");
   });
 
-  it.fails("③ régler le modèle de coûts change TOUTE la répartition — sans une ligne de journal", () => {
+  it("③ régler le modèle de coûts change TOUTE la répartition — sans une ligne de journal", () => {
     const fn = region(REPO, "async kostenmodellSetzen", "async kostenmodellZuruecksetzen");
     expect(fn).toContain("logEreignis");
   });
 
-  it.fails("④ la Zuordnung manuelle part au serveur SANS sa Baustelle (`p_baustelle: null`)", () => {
+  // ---------- RÉPARÉ — 02.09.2026, décision de Wilfrid, les 245 ----------
+  it("④ la Zuordnung manuelle part au serveur AVEC sa Baustelle", () => {
     const rpcRegion = region(REPO, 'rpc("kosten_zuordnung_manuell"', "return r;");
-    // L'homme a choisi « Karlsruhe Gbf » ; la RPC reçoit `null`. Le KV garde
-    // le chantier, le serveur reçoit une Zuordnung manuelle sans cible.
+    // L'homme a choisi « Karlsruhe Gbf » : la RPC reçoit ce que le KV vient
+    // d'écrire, pas un vide. Le nul avait été défendu au motif que le serveur
+    // le refuse (migration p7:228) — c'était l'aveu du défaut : la décision
+    // manuelle n'atteignait alors jamais le serveur.
     expect(rpcRegion).not.toContain("p_baustelle: null");
+    expect(rpcRegion).toContain("p_baustelle: r.baustelle");
   });
 
-  it.fails("⑤ un refus ou une remise à zéro ne remontent jamais au serveur", () => {
+  it("⑤ un refus ou une remise à zéro ne remontent jamais au serveur", () => {
     const fn = region(REPO, "async zuordnungSetzen(args)", "async eigeneKostenSpeichern");
     // `bestaetigt` et `manuell` ont leur RPC ; `abgelehnt` (→ pauschal) et
     // `vorschlag` (→ efface la décision) n'en ont aucune. Sous dualSchreiben,

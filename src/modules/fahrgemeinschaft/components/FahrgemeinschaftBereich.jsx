@@ -261,7 +261,16 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
                   : <button className="btn-ghost sm" onClick={() => setZustieg({ fahrtId: f.id, maId: "" })}>+ {tt("Mitfahrer")}</button>}
                 {(f.mitfahrer || []).map((m) => (
                   <button key={m.maId || m.name} className="btn-ghost sm" title={tt("aussteigen")}
-                    onClick={async () => { await fahrgemeinschaftRepository.aussteigen(f.id, m.maId || m.name, akteur); toast && toast(tt("Ausgestiegen")); }}>
+                    onClick={async () => {
+                      // 02.09.2026, agents : la descente refuse désormais un
+                      // homme qui n'est pas à bord (vue périmée, double clic).
+                      // Le refus se montre, comme celui de la montée juste
+                      // au-dessus — il ne part pas en promesse non tenue.
+                      try {
+                        await fahrgemeinschaftRepository.aussteigen(f.id, m.maId || m.name, akteur);
+                        toast && toast(tt("Ausgestiegen"));
+                      } catch (e) { toast && toast(e.message, "err"); }
+                    }}>
                     ↩ {m.name || m.maId}</button>))}
                 <button className="btn-ghost sm" onClick={async () => {
                   const a = await frage({

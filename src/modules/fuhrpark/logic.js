@@ -211,11 +211,46 @@ export function fahrzeugFuerMitarbeiterAm(zuordnungen, mitarbeiterId, dateIso) {
   return cands[0].fahrzeugId;
 }
 
-/** Validation d'une saisie de période (formulaire « Neue Periode »). */
-export function zuordnungPeriodeFehler({ mitarbeiterId, von, bis } = {}) {
+/** Deux périodes se recouvrent-elles au JOUR près ? (bis vide = ouverte). */
+function periodenUeberlappen(z, von, bis) {
+  const a1 = dtag(z && z.von), a2 = dtag(z && z.bis);
+  const b1 = dtag(von), b2 = dtag(bis);
+  if (!a1 || !b1) return false;
+  return (!b2 || a1 <= b2) && (!a2 || b1 <= a2);
+}
+
+/** Validation d'une saisie de période (formulaire « Neue Periode »).
+ *
+ *  02.09.2026, agents — « Deux Zuordnungen concurrentes sur le même véhicule le
+ *  même jour, sans refus ni motif » : la fonction ne recevait même pas le tableau
+ *  des zuordnungen, le chevauchement lui était structurellement invisible. Le
+ *  DOSSIER R12 §IV pose pourtant la règle mot pour mot — « deux Zuordnungen
+ *  simultanees sur le meme vehicule (UNE gagne avec motif pour l autre) » : le
+ *  créneau déjà pris se refuse, et ne cède qu'à un MOTIF explicite (`grund`),
+ *  qui est alors porté par la période fermée (voir `zuordnungMitPeriode`).
+ *  Symétrique du même défaut : le même Mitarbeiter portait deux périodes
+ *  OUVERTES sur deux véhicules, et les Fahrten étaient imputées à la mauvaise
+ *  plaque. `id` exclut la période qu'on est en train d'éditer. */
+export function zuordnungPeriodeFehler({ mitarbeiterId, von, bis, fahrzeugId, id, grund, zuordnungen } = {}) {
   if (!mitarbeiterId) return "Mitarbeiter wählen";
   if (!von) return "Von-Datum ist Pflicht";
   if (bis && dtag(bis) < dtag(von)) return "Bis muss nach Von liegen";
+  if (grund || !Array.isArray(zuordnungen)) return null;
+  if (fahrzeugId) {
+    // `(bis || z.bis)` : une période OUVERTE qui succède à une période OUVERTE
+    // est la RELÈVE nominale du §126 — le chemin ouvert la clôt proprement à
+    // `von` (« les conducteurs changent rapidement »). Ce n'est pas un
+    // chevauchement ; on ne refuse que ce que l'écriture ne résout pas seule.
+    const belegt = zuordnungen.find((z) => z && z.id !== id && z.fahrzeugId === fahrzeugId
+      && z.mitarbeiterId && z.mitarbeiterId !== mitarbeiterId && (bis || z.bis)
+      && periodenUeberlappen(z, von, bis));
+    if (belegt) return `Fahrzeug ist in diesem Zeitraum bereits vergeben (${belegt.mitarbeiterName || belegt.mitarbeiterId}) — Grund angeben`;
+  }
+  if (!bis) {
+    const anderes = zuordnungen.find((z) => z && z.id !== id && z.mitarbeiterId === mitarbeiterId
+      && !z.bis && z.fahrzeugId && z.fahrzeugId !== fahrzeugId);
+    if (anderes) return "Mitarbeiter hat bereits ein anderes Fahrzeug offen — Grund angeben";
+  }
   return null;
 }
 
@@ -233,10 +268,34 @@ export function zuordnungMitPeriode(zuordnungen, neu) {
   // zugeordnetAm. La Zuordnung sur période perdait son auteur, alors que le
   // Wortlaut l'exige sur TOUTE Zuordnung. On repart du rec fourni.
   const basis = { ...(neu || {}), mitarbeiterName: mitarbeiterName || null };
+  // 02.09.2026, agents — « n°417 n'est réparé que sur UN des deux chemins de
+  // fermeture ». `zuordnungenAktualisiert` nomme celui qui ferme (beendetVon /
+  // beendetAm, lus par herkunftText) ; cette porte-ci — celle du §126, la
+  // « période précise », justement celle que le Wortlaut réclame — fermait
+  // muette, et l'Historie retombait mot pour mot dans le récit de n°417.
+  // Second volet du même geste — « Une période fermée AVANT d'avoir commencé » :
+  // `bis: von` ne comparait jamais le `von` de la NOUVELLE période à celui de
+  // l'ancienne, et écrivait des périodes à durée négative (« du 10.09 au
+  // 01.09 »). On ne ferme donc jamais avant le début.
+  const schliesst = (z, ende) => ({
+    ...z,
+    bis: !z.von || String(ende) >= String(z.von) ? ende : z.von,
+    beendetVon: (neu && neu.zugeordnetVon) || "",
+    beendetAm: (neu && neu.zugeordnetAm) || ende,
+    ...(neu && neu.grund ? { beendetGrund: String(neu.grund) } : {}),
+  });
   if (!bis) {
-    zu = zu.map((z) => z.fahrzeugId === fahrzeugId && !z.bis ? { ...z, bis: von } : z);
+    zu = zu.map((z) => z.fahrzeugId === fahrzeugId && !z.bis ? schliesst(z, von) : z);
     if (mitarbeiterId) zu.push({ ...basis, bis: null });
   } else if (mitarbeiterId) {
+    // DOSSIER R12 §IV — « deux Zuordnungen simultanees sur le meme vehicule
+    // (UNE gagne avec motif pour l autre) ». 02.09.2026, agents : une période
+    // BORNÉE était empilée sans regarder qui occupait le créneau, et le perdant
+    // restait comptable d'un véhicule qu'il ne conduisait plus. La nouvelle
+    // gagne ; celle qu'elle recouvre est fermée à son `von` et porte le motif.
+    zu = zu.map((z) => (z.fahrzeugId === fahrzeugId && z.id !== (neu && neu.id)
+      && z.mitarbeiterId && z.mitarbeiterId !== mitarbeiterId
+      && periodenUeberlappen(z, von, bis)) ? schliesst(z, von) : z);
     zu.push({ ...basis, bis });
   }
   return zu;
@@ -648,12 +707,24 @@ export function fahrerOptionLabel(name, fs, t = (s) => s) {
 export const PROTOKOLL_ART = [["uebernahme", "Fahrzeug-Übernahme"], ["rueckgabe", "Fahrzeug-Rückgabe"]];
 export const TANKSTAND = ["voll", "3/4", "1/2", "1/4", "leer"];
 
-export function protokollFehler(p) {
+// « Le Kilometerstand laissé VIDE passe la porte du protocole et devient 0 »
+// (02.09.2026, agents) : la garde lisait `!(+x.km >= 0)`, or `+"" === 0`, donc
+// `0 >= 0`, donc AUCUN refus — et l'écran produit exactement ce bord
+// (FahrzeugProtokollSheet.jsx:23 `useState("")` ; un input number vide rend "",
+// pas undefined). Le protocole SIGNÉ inscrivait alors 0 km au dossier.
+// Même jour, même équipe — « Le compteur peut RECULER entre deux protocoles » :
+// la fonction ne relisait jamais le protocole précédent. Elle reçoit désormais
+// les protocoles du dossier et exige la monotonie du compteur.
+export function protokollFehler(p, protokolle) {
   const x = p || {};
   if (!x.fahrzeugId) return "Fahrzeug wählen";
   if (!clean(x.maName)) return "Mitarbeiter ist Pflicht";
   if (x.art !== "uebernahme" && x.art !== "rueckgabe") return "Art wählen (Übernahme / Rückgabe)";
-  if (!(+x.km >= 0)) return "Kilometerstand ist Pflicht";
+  const km = typeof x.km === "string" ? x.km.trim() : x.km;
+  if (km === "" || km == null || !(Number(km) >= 0)) return "Kilometerstand ist Pflicht";
+  const vorheriges = letztesProtokoll(protokolle, x.fahrzeugId);
+  if (vorheriges && Number(vorheriges.km) >= 0 && Number(km) < Number(vorheriges.km))
+    return `Kilometerstand kann nicht zurückgehen (zuletzt ${vorheriges.km} km)`;
   if (!clean(x.zustand)) return "Zustand des Fahrzeugs ist Pflicht (zustimmen)";
   if (x.art === "uebernahme" && !x.bedingungenOk) return "Die schriftlichen Bedingungen müssen bestätigt werden";
   if (x.art === "uebernahme" && !x.schaedenUebernahme) return "Die Übernahme von Schäden/Strafen muss bestätigt werden";
@@ -674,13 +745,27 @@ export function letztesProtokoll(protokolle, fahrzeugId) {
 // ============================================================
 export const TUEV_STUFEN = [60, 30, 7];
 
-/** Stufen atteintes pour un véhicule : [{stufe, tage}] (tage restants). */
+/** Stufen atteintes pour un véhicule : [{stufe, tage, abgelaufen}] (tage restants).
+ *
+ *  Q59 — 02.09.2026, agents : « L'échelier TÜV n'a pas de plancher, et le titre
+ *  de la cloche ment sur son propre texte ». `TUEV_STUFEN.filter(s => tage <= s)`
+ *  n'avait que la borne HAUTE : un TÜV expiré depuis deux ans (tage = -730)
+ *  ouvrait les TROIS échelons à la fois, donc SIX notifications (trois familles
+ *  × deux destinataires) pour une seule voiture. Wilfrid a tranché : « bug franc,
+ *  réparer comme la recommandation ». Deux gestes, donc :
+ *   · un PLANCHER — un TÜV déjà périmé n'est plus un échelier, c'est UNE seule
+ *     relance, la plus urgente (7 = kritisch) ;
+ *   · l'expiration se NOMME à la source (`abgelaufen`), au lieu de laisser
+ *     chaque consommateur refaire le jugement — la sentinelle ne le faisait
+ *     qu'à moitié (le texte lisait `tage < 0`, le titre et la priorité non). */
 export function tuevMeldungStufen(fahrzeug, now = new Date()) {
   if (!fahrzeug || !fahrzeug.tuevBis) return [];
   const bis = new Date(fahrzeug.tuevBis + "T23:59:59");
   if (isNaN(bis)) return [];
   const tage = Math.floor((bis - now) / 86400000);
-  return TUEV_STUFEN.filter((s) => tage <= s).map((stufe) => ({ stufe, tage }));
+  const abgelaufen = tage < 0;
+  const stufen = abgelaufen ? [TUEV_STUFEN[TUEV_STUFEN.length - 1]] : TUEV_STUFEN.filter((s) => tage <= s);
+  return stufen.map((stufe) => ({ stufe, tage, abgelaufen }));
 }
 
 // ============================================================

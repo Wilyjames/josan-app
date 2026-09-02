@@ -270,7 +270,13 @@ describe("R26 · deux resets, deux verdicts sur le même paramètre", () => {
     expect((await sGet("state:verwaltung", {})).maDokumente, "les papiers des Mitarbeiter").toHaveLength(1);
   });
 
-  it.fails("⒦ `dashboardsZuruecksetzen` efface le catalogue des QUALIFICATIONS", async () => {
+  // 02.09.2026 — décision de Wilfrid, les 245 : `state:qualis` rejoint les
+  // clés gardées par `dashboardsZuruecksetzen`. Ce que cela remplace : la
+  // portée de reset « décidée et écrite » de l'AUDIT 06.08 (JOSAN-P1-009),
+  // « ce qu'un reset détruit reste décidé par STATE_KEYS ». La règle du lieu
+  // (global.js:140) l'emporte : ce qui se PARAMÈTRE reste, comme pour le
+  // droit à congé et les papiers (Q46, Q47).
+  it("⒦ `dashboardsZuruecksetzen` GARDE le catalogue des QUALIFICATIONS", async () => {
     await dashboardsZuruecksetzen({ wer: "Admin", grund: "fin de recette" });
     expect(await sGet("state:qualis", null),
       "`qualis` est nommé PARAMÈTRE par `global.js` et le Werksreset le garde ; "
@@ -319,19 +325,21 @@ describe("R26 · deux resets, deux verdicts sur le même paramètre", () => {
 //  (RESET-SEPTEMBER.md). Le bouton « Alle System- und Materialprotokolle
 //  endgültig leeren » (`DiagnoseView.jsx:412`) appelle une fonction qui
 //  ne demande ni motif, ni mot, ne prend aucune photo, n'écrit aucune
-//  trace — et emporte l'audit des remises à zéro.
+  // 02.09.2026 — décision de Wilfrid, les 245 : la trace de QUI a remis
+  // l'app à zéro et POURQUOI survit à l'effacement des protocoles. Ce que
+  // cela remplace : le Wortlaut n°41 (« même les Protokolle » du jeu de
+  // test), qui justifiait `sSet(ADMIN_RESET_AUDIT_KEY, [])`. Les journaux
+  // d'exploitation partent ; l'audit des remises à zéro reste.
+//  trace — et GARDE l'audit des remises à zéro.
 // ============================================================
 describe("R26 · l'effacement des protocoles ne laisse rien derrière lui", () => {
   it("⒪ `adminProtokolleLoeschen` emporte l'audit des remises à zéro", async () => {
     await dashboardsZuruecksetzen({ wer: "Admin", grund: "fin de recette" });
     expect(await dashboardResetAudit(), "l'audit existe avant").toHaveLength(1);
     await adminProtokolleLoeschen();
-    expect(await dashboardResetAudit(),
-      "`backup.js:257` vide `state:admin_reset_audit` : la seule preuve de "
-      + "QUI a remis l'app à zéro et POURQUOI. L'audit 24.07 avait fait "
-      + "survivre cette trace au reset lui-même ; le bouton d'à côté "
-      + "l'emporte quand même")
-      .toHaveLength(1);
+    expect((await dashboardResetAudit()).map((e) => e.aktion),
+      "la remise à zéro reste nommée, et l'effacement des protocoles s'ajoute")
+      .toEqual(["dashboards_zurueckgesetzt", "protokolle_geloescht"]);
   });
 
   it("⒫ …sans aucune sauvegarde préalable, contre son propre commentaire", async () => {

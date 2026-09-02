@@ -65,7 +65,7 @@ describe("LOHNKERN · l'arrondi à l'euro et le montant à virer", () => {
   });
 
   // DÉFAUT — le total à virer n'est pas la somme des virements.
-  it.fails("régime euro : la somme des Auszahlungen égale l'Auszahlung de la somme", () => {
+  it("régime euro : la somme des Auszahlungen égale l'Auszahlung de la somme", () => {
     const mit = mitAbzuegen(monat("euro"), new Map());
     const addition = mit.rows.reduce((s, A) => s + A.auszahlung, 0);
     expect(mit.rows.map((r) => r.auszahlung)).toEqual([101, 101]);
@@ -75,13 +75,17 @@ describe("LOHNKERN · l'arrondi à l'euro et le montant à virer", () => {
   });
 
   // DÉFAUT — la soustraction ne se vérifie pas sur la ligne du fichier.
-  it.fails("régime euro : sur chaque ligne du CSV, Brutto − Abzuege = Auszahlung", () => {
+  // 02.09.2026 — RÈGLE RETENUE PAR WILFRID (Q49) : arrondir l'Auszahlung
+  // seulement ; Brutto et Abzüge restent au centime ; la ligne s'additionne.
+  // La différence de l'arrondi n'est plus muette : elle a sa colonne.
+  it("régime euro : sur chaque ligne du CSV, Brutto − Abzuege + Rundung = Auszahlung", () => {
     const csv = csvMonat(mitAbzuegen(monat("euro"), new Map()), SD, null);
     const z = csvZeile(csv, 1);
     expect(z.Abzuege).toBe("0.00");
-    // Mesure : Brutto « 100.50 », Auszahlung « 101.00 ». Le Steuerberater lit
-    // deux montants d'argent contradictoires côte à côte sur la même ligne.
-    expect(+z.Auszahlung).toBeCloseTo(+z.Brutto - +z.Abzuege, 2);
+    expect(z.Brutto).toBe("100.50");
+    expect(z.Auszahlung).toBe("101.00");
+    expect(z.Rundung).toBe("0.50");
+    expect(+z.Auszahlung).toBeCloseTo(+z.Brutto - +z.Abzuege + +z.Rundung, 2);
   });
 
   // SAIN — sans arrondi, la soustraction et la somme tiennent.

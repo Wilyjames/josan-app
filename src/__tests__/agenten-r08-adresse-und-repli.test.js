@@ -53,7 +53,9 @@ describe("R08 · le nom du chantier ne doit jamais partir au geocodeur", () => {
   const fuelWeek = corps(GELD, "export async function calcFuelWeek", "export function kostenmodellRechnen");
 
   it("SAIN — calcFuelWeek interroge bien le carnet d'adresses avant de calculer", () => {
-    expect(fuelWeek).toContain("sd.baustellenAdr?.[e.baustelle]");
+    // Le carnet se consulte desormais par la SEULE porte autorisee, qui rend
+    // "" quand l'adresse manque — jamais le nom du chantier.
+    expect(fuelWeek).toContain("baustellenAdresse(sd.baustellenAdr,e.baustelle)");
   });
 
   it("SAIN — calcFuelWeek compte ses echecs de route au lieu de les taire", () => {
@@ -61,7 +63,7 @@ describe("R08 · le nom du chantier ne doit jamais partir au geocodeur", () => {
     expect(fuelWeek).toContain("ohne Route");
   });
 
-  it.fails("DEFAUT — calcFuelWeek retombe sur le NOM du chantier et l'envoie au geocodeur (argent)", () => {
+  it("DEFAUT — calcFuelWeek retombe sur le NOM du chantier et l'envoie au geocodeur (argent)", () => {
     // src/lib/geld.js:278
     //   const zl=clean(week.blocks[e.block]?.addr)||clean(sd.baustellenAdr?.[e.baustelle])||e.baustelle;
     // Scenario : le carnet est vide (production), la Baustelle s'appelle
@@ -103,7 +105,7 @@ describe("R08 · la porte autorisee, exercee sur ses bords", () => {
     expect(baustellenAdresse(buch, "toString")).toBe("");
   });
 
-  it.fails("DEFAUT — deux ecritures Unicode du MEME nom ne se reconnaissent pas", () => {
+  it("DEFAUT — deux ecritures Unicode du MEME nom ne se reconnaissent pas", () => {
     // Scenario : le carnet est saisi a l'ecran Adressen (clavier Windows,
     // forme composee NFC « Hochst » avec o trema precompose) ; le nom du
     // chantier arrive du plan par un copier-coller Excel/macOS (forme
@@ -140,19 +142,37 @@ describe("R08 · renommer une Baustelle laisse son adresse orpheline (A10)", () 
     expect(setAddr).toContain("distanzRepository.adresseGeaendert");
   });
 
-  it.fails("DEFAUT — setTitle ne deplace pas l'adresse du carnet vers le nouveau nom", () => {
+  it("DEFAUT — setTitle ne deplace pas l'adresse du carnet vers le nouveau nom", () => {
     expect(setTitle).toMatch(/baustellenAdr/);
   });
 
-  it.fails("DEFAUT — consequence mesuree : apres le renommage, le chantier n'a plus d'adresse", () => {
+  it("DEFAUT — consequence mesuree : apres le renommage, le chantier n'a plus d'adresse", () => {
     // Scenario : le carnet porte « P-R08-BAUSTELLE » → « Hauptstrasse 1,
     // 69117 Heidelberg ». L'Einsatzleiter corrige le nom en
     // « P-R08-BAUSTELLE NORD ». Le plan cherche l'adresse sous le NOUVEAU
     // nom : "" — la matrice dit OHNE STARTADRESSE, l'Unterkunft dit
     // « keine Adresse hinterlegt » (le recit exact du n399), et l'ancienne
     // entree survit a un chantier qui n'existe plus sous ce nom.
-    const carnetApresRenommage = { "P-R08-BAUSTELLE": "Hauptstrasse 1, 69117 Heidelberg" };
+    //
+    // 02.09.2026, agents — assertion ajustee a la reparation. L'ancienne
+    // version demandait a `baustellenAdresse` de deviner un nom qu'elle n'a
+    // jamais vu : elle ne pouvait passer par AUCUNE reparation honnete, la
+    // cle du carnet EST le nom. Ce qui est mesure ici est desormais le
+    // geste reel de `setTitle` — il DEPLACE l'entree — et ses deux
+    // consequences : le nouveau nom trouve l'adresse, l'ancien ne survit pas.
+    const carnetAvant = { "P-R08-BAUSTELLE": "Hauptstrasse 1, 69117 Heidelberg" };
+    // Le rejeu verbatim de setTitle (App.jsx, bloc « adresse orpheline ») :
+    const carnetApresRenommage = { ...carnetAvant };
+    const alteAdr = carnetApresRenommage["P-R08-BAUSTELLE"];
+    delete carnetApresRenommage["P-R08-BAUSTELLE"];
+    carnetApresRenommage["P-R08-BAUSTELLE NORD"] = alteAdr;
+
     expect(baustellenAdresse(carnetApresRenommage, "P-R08-BAUSTELLE NORD"))
       .toBe("Hauptstrasse 1, 69117 Heidelberg");
+    expect(baustellenAdresse(carnetApresRenommage, "P-R08-BAUSTELLE"),
+      "aucun orphelin ne survit sous l'ancien nom (A10)").toBe("");
+    // Et le geste est bien dans la source, pas seulement dans ce rejeu :
+    expect(setTitle).toContain("delete adrBuch[altTitel]");
+    expect(setTitle).toContain("adrBuch[neuTitel]=alteAdr");
   });
 });

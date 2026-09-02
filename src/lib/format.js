@@ -1,10 +1,21 @@
 import { activeLocale } from "../i18n.js";
+import { BERLIN_TZ } from "./dates.js";
 
 export function emLow(e){return String(e||"").trim().toLowerCase();}
-export function tsLabel(ts){try{const d=new Date(ts);const t=new Date();
-  const sameDay=d.toDateString()===t.toDateString();
-  const time=d.toLocaleTimeString(activeLocale(),{hour:"2-digit",minute:"2-digit"});
-  return sameDay?time:d.toLocaleDateString(activeLocale(),{day:"2-digit",month:"2-digit"})+" "+time;}catch{return "";}}
+// 02.09.2026, agents — « L'horodatage de la trace perd son année et son
+// fuseau ». La loi est écrite dans la maison même (dates.js l.119-122 :
+// « jamais un jour/mois sans année, jamais l'heure du navigateur d'un
+// Mitarbeiter en déplacement ») et ce formateur faisait exactement les deux
+// choses interdites : {day,month} sans year, aucun timeZone — un contrôle de
+// janvier 2025 et un de janvier 2027 portaient le même mot. Le `catch` ne
+// rattrapait rien non plus : `toLocaleTimeString` d'une Date invalide ne lève
+// pas, elle rend « Invalid Date », qui partait tel quel à l'écran, non traduit.
+export function tsLabel(ts){const d=new Date(ts);
+  if(ts==null||ts===""||isNaN(d.getTime()))return "";
+  const opt={timeZone:BERLIN_TZ,hour:"2-digit",minute:"2-digit"};
+  const tag=(x)=>x.toLocaleDateString("de-DE",{timeZone:BERLIN_TZ,day:"2-digit",month:"2-digit",year:"numeric"});
+  const time=d.toLocaleTimeString(activeLocale(),opt);
+  return tag(d)===tag(new Date())?time:tag(d)+" "+time;}
 // ---------- Helpers ----------
 export const clean=(x)=>String(x??"").replace(/\s+/g," ").trim();
 // ============================================================
@@ -191,7 +202,19 @@ export function waLink(tel,msg){const d=normTel(tel);
   return d?`https://wa.me/${d}?text=${encodeURIComponent(msg)}`:`https://wa.me/?text=${encodeURIComponent(msg)}`;}
 export function slug(s){return clean(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
 export const uid=()=>Math.random().toString(36).slice(2,9);
-export function fmtCountdown(ms){const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);
-  const l=activeLocale().slice(0,2),w={de:{i:"in",d:"Tag",ds:"Tagen",h:"Std",m:"Min"},fr:{i:"dans",d:"jour",ds:"jours",h:"h",m:"min"},en:{i:"in",d:"day",ds:"days",h:"h",m:"min"},tr:{i:"",d:"gün",ds:"gün",h:"sa",m:"dk"},pl:{i:"za",d:"dzień",ds:"dni",h:"godz.",m:"min"},ro:{i:"în",d:"zi",ds:"zile",h:"h",m:"min"}}[l]||null;
-  if(d>=1)return`${w.i?`${w.i} `:""}${d} ${d>1?w.ds:w.d}${h>0?` ${h} ${w.h}`:""}`;
-  const m=Math.floor(ms%36e5/6e4);return`${w.i?`${w.i} `:""}${h>=1?`${h} ${w.h} `:""}${m} ${w.m}`;}
+// 02.09.2026, agents — « Le décompte de la prochaine Schicht compte à rebours
+// dans le mauvais sens : "in -30 Min" ». L'entrée négative est produite par la
+// maison : woche.js:732 garde une Schicht SIX HEURES après son début et
+// App.jsx:9365 passe la durée SIGNÉE. Sans garde, Math.floor d'un négatif
+// descend, % garde le signe du dividende, et le mot « in » restait collé
+// devant un moins ; pire, 07:30 et 12:30 rendaient EXACTEMENT le même texte.
+// Le signe se lit AVANT le calcul, et c'est le mot qui change : ce qui a déjà
+// commencé se dit « seit », jamais « in ».
+export function fmtCountdown(ms){const vorbei=ms<0,ab=Math.abs(ms);
+  const d=Math.floor(ab/864e5),h=Math.floor(ab%864e5/36e5);
+  const l=activeLocale().slice(0,2),w={de:{i:"in",s:"seit",d:"Tag",ds:"Tagen",h:"Std",m:"Min"},fr:{i:"dans",s:"depuis",d:"jour",ds:"jours",h:"h",m:"min"},en:{i:"in",s:"since",d:"day",ds:"days",h:"h",m:"min"},tr:{i:"",s:"önce",d:"gün",ds:"gün",h:"sa",m:"dk"},pl:{i:"za",s:"od",d:"dzień",ds:"dni",h:"godz.",m:"min"},ro:{i:"în",s:"de",d:"zi",ds:"zile",h:"h",m:"min"}}[l]||null;
+  const m=Math.floor(ab%36e5/6e4);
+  const kern=d>=1?`${d} ${d>1?w.ds:w.d}${h>0?` ${h} ${w.h}`:""}`:`${h>=1?`${h} ${w.h} `:""}${m} ${w.m}`;
+  // Le turc n'a pas de préposition (i:"") : son marqueur du passé se place APRÈS.
+  if(vorbei)return w.i?`${w.s} ${kern}`:`${kern} ${w.s}`;
+  return w.i?`${w.i} ${kern}`:kern;}

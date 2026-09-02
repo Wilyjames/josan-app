@@ -23,6 +23,22 @@ const rid = () =>
 
 const invalidiere = () => { try { queryClient.invalidateQueries({ queryKey: FAHRG_QK }); } catch { /* hors React */ } };
 
+// Bloc 25 — comparer deux Baustellen se fait TOUJOURS de la même façon.
+// Hissé au module le 02.09.2026 (agents, défaut « déplacer une Fahrt sur une
+// Baustelle déjà desservie neutralise la justification du deuxième
+// véhicule ») : la règle vaut à la création ET au changement, donc son
+// critère ne peut pas vivre dans une seule des deux fonctions.
+const gleich = (x) => String(x || "").trim().toLowerCase();
+
+/** Bloc 25 — combien de véhicules roulent DÉJÀ vers ce chantier ce jour-là
+ *  (la Fahrt jugée exclue). Le compte se fait pour les deux portes. */
+const schonUnterwegs = (fahrten, datum, baustelle, ausserId) =>
+  fahrten.filter((x) => x.id !== ausserId && x.datum === datum
+    && gleich(x.baustelle) === gleich(baustelle)).length;
+
+const MEHRFAHRZEUG_PFLICHT =
+  "Für diese Baustelle fährt an dem Tag schon ein Fahrzeug — Grund für das weitere Fahrzeug ist Pflicht";
+
 /** JOSAN-P1-010 — le véhicule choisi doit pouvoir rouler. `fahrzeuge` vient de
  *  l'appelant (comme `gueltigeBaustellen` côté Material) ; sans lui, on ne juge
  *  pas — mais on n'invente pas non plus d'autorisation. */
@@ -53,11 +69,9 @@ const _roh = {
     // Bloc 25 : « justification si plusieurs véhicules sont utilisés » —
     // un DEUXIÈME véhicule vers la même Baustelle le même jour exige un
     // Grund (l'objectif : pas de véhicules inutiles).
-    const gleich = (x) => String(x || "").trim().toLowerCase();
-    const schonDa = alt.filter((x) => x.datum === daten.datum
-      && gleich(x.baustelle) === gleich(daten.baustelle)).length;
+    const schonDa = schonUnterwegs(alt, daten.datum, daten.baustelle, null);
     if (schonDa > 0 && !String(daten.mehrfahrzeugGrund || "").trim())
-      throw new Error("Für diese Baustelle fährt an dem Tag schon ein Fahrzeug — Grund für das weitere Fahrzeug ist Pflicht");
+      throw new Error(MEHRFAHRZEUG_PFLICHT);
     const f = { id: rid(), datum: daten.datum, baustelle: daten.baustelle,
       abfahrtOrt: daten.abfahrtOrt || "", abfahrtZeit: daten.abfahrtZeit || "",
       // Bloc 25 : la DESTINATION est un champ propre (défaut : la Baustelle).
@@ -85,7 +99,35 @@ const _roh = {
     // sinon la règle ne tiendrait qu'à la création, et une modification
     // suffirait à y mettre la voiture qui est au garage.
     if (patch && "fahrzeugId" in patch) fahrzeugPruefen(neu.fahrzeugId, patch.fahrzeuge);
+    // « Le changement de conducteur (TEST 78) contourne la porte du permis »
+    // — 02.09.2026, agents. La phrase juste au-dessus vaut MOT POUR MOT pour
+    // le CONDUCTEUR : Wortlaut 170 / décision Q16 du 26.08 — personne ne
+    // conduit sans permis au dossier. `anlegen` appelait
+    // `fuehrerscheinPruefen` (l.51), `aendern` non, et le geste du TEST 78
+    // (changement de véhicule ET de conducteur en cours de semaine) passe
+    // précisément par ici. Le DATUM compte autant que le nom : un permis
+    // valable le 07.09 peut être périmé quand on déplace la Fahrt plus loin
+    // (§ `fahrbereitAm` : la seule date qui compte est celle où la voiture
+    // roule).
+    if (patch && ("fahrerId" in patch || "fahrerName" in patch || "datum" in patch))
+      fuehrerscheinPruefen(neu.fahrerId, patch.fuehrerscheine, neu.datum);
+    // « Déplacer une Fahrt sur une Baustelle déjà desservie neutralise la
+    // justification du deuxième véhicule (Bloc 25) » — 02.09.2026, agents.
+    // Même raison que le véhicule : une règle posée à la seule création se
+    // contourne par une modification. Changer la destination ou le jour, c'est
+    // se poser la question du deuxième véhicule pour la PREMIÈRE fois.
+    if (patch && ("baustelle" in patch || "datum" in patch)) {
+      const schonDa = schonUnterwegs(alt, neu.datum, neu.baustelle, id);
+      if (schonDa > 0 && !String(neu.mehrfahrzeugGrund || "").trim())
+        throw new Error(MEHRFAHRZEUG_PFLICHT);
+      // Le motif n'appartient qu'à la situation qui l'exige : la Fahrt qui
+      // redevient seule sur son chantier ne garde pas une justification vide.
+      neu.mehrfahrzeugGrund = schonDa > 0 ? String(neu.mehrfahrzeugGrund).trim() : null;
+    }
     delete neu.fahrzeuge;
+    // La table des permis est un PARAMÈTRE du contrôle, pas une donnée de la
+    // Fahrt — exactement comme la flotte juste au-dessus.
+    delete neu.fuehrerscheine;
     await sSet(FAHRG_KEY, { fahrten: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "fahrt_geaendert", akteur,
       ref: id, details: { felder: Object.keys(patch || {}) } });
@@ -98,8 +140,14 @@ const _roh = {
     const f = alt.find((x) => x.id === id);
     if (!f) return false;
     await sSet(FAHRG_KEY, { fahrten: alt.filter((x) => x.id !== id) });
+    // « La suppression est la seule action du module dont la trace n'ancre
+    // aucune Fahrt (`ref` absent) » — 02.09.2026, agents. `ref` est l'ancre
+    // métier du Verlauf (lib/verlauf.js) : ses quatre sœurs du même fichier la
+    // portent, et sans elle le fil fahrt_angelegt → eingestiegen →
+    // ausgestiegen → fahrt_geloescht ne se recolle sur aucun identifiant.
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "fahrt_geloescht", akteur,
-      grund: grund || null, details: { datum: f.datum, ziel: f.baustelle, mitfahrer: (f.mitfahrer || []).length } });
+      ref: id, grund: grund || null,
+      details: { datum: f.datum, ziel: f.baustelle, mitfahrer: (f.mitfahrer || []).length } });
     invalidiere();
     return true;
   },
@@ -131,8 +179,19 @@ const _roh = {
     if (!f) throw new Error("Fahrt nicht gefunden.");
     // n°321 : et « descendre » est la même question. Un nom qui diverge d'une
     // espace laissait le passager dans la voiture après son propre geste.
-    const neu = { ...f, mitfahrer: (f.mitfahrer || []).filter((m) =>
-      m.maId !== maIdOderName && !gleicherName(m.name, maIdOderName)) };
+    const bleiben = (f.mitfahrer || []).filter((m) =>
+      m.maId !== maIdOderName && !gleicherName(m.name, maIdOderName));
+    // « Faire descendre quelqu'un qui n'est pas à bord réussit — et le Verlauf
+    // enregistre une descente qui n'a pas eu lieu » — 02.09.2026, agents.
+    // La MONTÉE refuse le doublon et le DIT (l. « Sitzt schon in diesem
+    // Auto. ») ; la descente n'avait pas de symétrique : elle réécrivait
+    // l'état pour rien et posait une ligne « ausgestiegen » au nom d'un homme
+    // qui n'était jamais monté — et deux lignes pour un double clic. Le §1 veut
+    // un journal qui dit ce qui S'EST PASSÉ, pas ce qu'on a cliqué : pas de
+    // fait, pas d'écriture, pas de trace.
+    if (bleiben.length === (f.mitfahrer || []).length)
+      throw new Error("Sitzt nicht in diesem Auto.");
+    const neu = { ...f, mitfahrer: bleiben };
     await sSet(FAHRG_KEY, { fahrten: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "ausgestiegen", akteur,
       ref: id, details: { wer: maIdOderName, ziel: f.baustelle, datum: f.datum } });

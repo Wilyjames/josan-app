@@ -87,6 +87,19 @@ export function prioInfo(prio) {
 // elles trient en tête et deviennent überfällig comme les autres.
 const istOffen = (t) => t && ["offen", "zugewiesen", "in_arbeit", "blockiert"].includes(t.status);
 
+// « Une Aufgabe geprueft ne compte ni comme ouverte ni comme faite » et
+// « Une Aufgabe ANNULEE est rangee dans le bac erledigt » (02.09.2026,
+// agents). Wilfrid a tranché : bug franc, on répare comme la page des 59
+// le recommande. Les huit statuts se rangent donc en TROIS familles, une
+// seule fois, ici — et plus « tout ce qui n'est pas ouvert » sous le nom
+// d'un seul des quatre états fermés :
+//   · ouvert       offen, zugewiesen, in_arbeit, blockiert
+//   · FAIT         erledigt, geprueft   (geprueft = la validation finale du
+//                  Bloc 26 : elle porte son geprueftVon et son geprueftAm)
+//   · ABANDONNÉ    storniert, verworfen (retirée : ce n'est pas accompli)
+const istFertig = (t) => t && ["erledigt", "geprueft"].includes(t.status);
+const istAbgebrochen = (t) => t && ["storniert", "verworfen"].includes(t.status);
+
 /** null = valide, sinon clé du message d'erreur (tt). */
 export function todoFehler(t) {
   const x = t || {};
@@ -94,6 +107,13 @@ export function todoFehler(t) {
   if (!x.besitzerRolle && !x.besitzerId) return "Empfänger (Rolle) wählen";
   if (x.besitzerRolle && !KOORD_ROLLEN.includes(x.besitzerRolle)) return "Unbekannte Rolle";
   if (x.prioritaet && !TODO_PRIO.includes(x.prioritaet)) return "Unbekannte Priorität";
+  // « Une Aufgabe peut naitre avec un statut inconnu, et devient invisible
+  // partout » (02.09.2026, agents). TODO_STATUS et TODO_QUELLE sont déclarés
+  // quarante lignes plus haut et `todoStatus` les refuse une fois la tâche
+  // née — la porte de NAISSANCE, elle, laissait tout passer : la tâche
+  // existait (gesamt 1) et n'était nulle part (offen 0, erledigt 0).
+  if (x.status && !TODO_STATUS.includes(x.status)) return "Unbekannter Status";
+  if (x.quelle && !TODO_QUELLE.includes(x.quelle)) return "Unbekannte Quelle";
   return null;
 }
 
@@ -132,8 +152,14 @@ export function todosFiltern(todos, { rolle, status, quelle, prioritaet, person,
     (!p || t.besitzerId === person
       || clean(t.besitzerName).toLowerCase().includes(p)
       || (t.mitwirkende || []).some((m) => clean(m && (m.name || m)).toLowerCase().includes(p))) &&
-    (!fristVon || (t.deadline && String(t.deadline).slice(0, 10) >= fristVon)) &&
-    (!fristBis || (t.deadline && String(t.deadline).slice(0, 10) <= fristBis)) &&
+    // « Deux definitions du jour d'une echeance : le filtre lit UTC, le
+    // calendrier lit Berlin » (02.09.2026, agents). Trancher l'ISO rend le
+    // jour UTC ; `lib/dates.js` porte depuis le n°252 l'avertissement exact
+    // (« entre 00:00 et 02:00 UTC est encore la veille »), et le calendrier
+    // (`todo/logic.js#deadlineTag`) lit déjà le jour LOCAL. Une seule
+    // autorité du jour : isoTag, la même que meinArbeitstag.
+    (!fristVon || (t.deadline && isoTag(new Date(t.deadline)) >= fristVon)) &&
+    (!fristBis || (t.deadline && isoTag(new Date(t.deadline)) <= fristBis)) &&
     (!vonDatum || String(t.createdAt || "").slice(0, 10) >= vonDatum) &&
     (!bisDatum || String(t.createdAt || "").slice(0, 10) <= bisDatum));
 }
@@ -162,7 +188,9 @@ export function todoZusammenfassung(todos, now = new Date()) {
   return {
     gesamt: l.length,
     offen: l.filter(istOffen).length,
-    erledigt: l.filter((t) => t.status === "erledigt").length,
+    // 02.09.2026, agents : `geprueft` tombait entre les deux colonnes —
+    // « 12 Aufgaben · 0 offen · 0 erledigt ». Elle se compte ici (istFertig).
+    erledigt: l.filter(istFertig).length,
     ueberfaellig: l.filter((t) => istUeberfaellig(t, now)).length,
     kritisch: l.filter((t) => t.prioritaet === "kritisch" && istOffen(t)).length,
   };
@@ -224,7 +252,12 @@ export function offeneFristen(todos, now = new Date()) {
     zuBeantworten: todosSortiert(zuBeantworten),
     laufend: todosSortiert(laufend),
     ueberfaellig: todosSortiert(zug.filter((t) => istUeberfaellig(t, now))),
-    erledigt: todosSortiert(zug.filter((t) => !istOffen(t))),
+    // 02.09.2026, agents : le bac s'appelait « erledigt » et sa population
+    // était « tout ce qui n'est pas ouvert » — une tâche qu'on m'a RETIRÉE
+    // s'y lisait comme une tâche que j'ai accomplie. Chaque bac porte
+    // désormais le nom de ce qu'il contient (istFertig / istAbgebrochen).
+    erledigt: todosSortiert(zug.filter(istFertig)),
+    abgebrochen: todosSortiert(zug.filter(istAbgebrochen)),
   };
 }
 
@@ -342,7 +375,13 @@ export function gfKennzahlen(q = {}) {
       { key: "kraftstoff", label: "Kraftstoff", betrag: kraftstoff },
       { key: "kfz",        label: "Kfz-Kosten", betrag: kfz },
       { key: "verwaltung", label: "Verwaltung", betrag: verwaltung },
-    ].filter((p) => p.betrag > 0),
+      // « Un poste de cout negatif quitte la liste sans quitter le total »
+      // (02.09.2026, agents). Une Gutschrift du garage (Kfz −300 €) sortait
+      // de la liste et restait dans `kostenGesamt` : la colonne additionnée
+      // ne faisait plus la ligne « Kosten gesamt ». Seul le poste NUL se
+      // tait — un poste qui pèse se montre, quel que soit son signe (A2 :
+      // un chiffre suivi de bout en bout).
+    ].filter((p) => p.betrag !== 0),
   };
 }
 

@@ -39,8 +39,11 @@ export function useKonversation(konvId, michId, { michName } = {}) {
       laedt: q.isLoading,
       fehler: q.error || null,
       refresh,
-      senden: async (msg) => {
-        const r = await chatRepository.senden(konvId, { vonId: michId, vonName: michName, ...msg });
+      // Q30 (02.09.2026, agents) : `optionen` porte `nurLesen` jusqu'au
+      // repository, qui tient désormais la règle « fil archivé = lecture
+      // seule » — l'écran n'en est plus le seul gardien.
+      senden: async (msg, optionen) => {
+        const r = await chatRepository.senden(konvId, { vonId: michId, vonName: michName, ...msg }, optionen);
         refresh();
         return r;
       },

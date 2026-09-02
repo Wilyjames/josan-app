@@ -61,27 +61,27 @@ describe("R15 · le socle de la mesure (la clause et sa serrure)", () => {
 });
 
 describe("R15 · DEFAUT — une adresse sans rue passe pour « genau »", () => {
-  it.fails("« Mannheim, Deutschland » n a pas de Strasse : elle doit etre refusee", () => {
+  it("« Mannheim, Deutschland » n a pas de Strasse : elle doit etre refusee", () => {
     expect(adresseGenau("Mannheim, Deutschland")).toBe(false);
   });
 
-  it.fails("le Stepper bloque une adresse de depart sans rue (entree 76)", () => {
+  it("le Stepper bloque une adresse de depart sans rue (entree 76)", () => {
     const e = { startAdresse: "Mannheim, Deutschland", zielAdresse: ZIEL_OK };
     expect(schrittFehler(2, e), "l etape ② doit rendre son motif").toMatch(/genau/);
   });
 
-  it.fails("le Stepper bloque une adresse d ARRIVEE sans rue (« depart ET arrivee »)", () => {
+  it("le Stepper bloque une adresse d ARRIVEE sans rue (« depart ET arrivee »)", () => {
     const e = { startAdresse: ZIEL_OK, zielAdresse: "Speyer, Deutschland" };
     expect(schrittFehler(2, e)).toMatch(/genau/);
   });
 
-  it.fails("un brouillon a l adresse sans rue se rouvre a l etape ②, pas au recap", () => {
+  it("un brouillon a l adresse sans rue se rouvre a l etape ②, pas au recap", () => {
     const entwurf = { schichtId: "S1", startAdresse: "Mannheim, Deutschland",
       zielAdresse: ZIEL_OK, umwege: [], fahrzeugTyp: "auto" };
     expect(ersteOffeneStufe(entwurf), "l etape encore invalide").toBe(2);
   });
 
-  it.fails("deux mots et une virgule ne font pas une adresse", () => {
+  it("deux mots et une virgule ne font pas une adresse", () => {
     // La condition ne demande qu une lettre a gauche et une a droite.
     expect(adresseGenau("Hallo, Welt")).toBe(false);
     expect(adresseGenau("a, b")).toBe(false);

@@ -49,13 +49,16 @@ import { abschlussDatenJeSchicht, abschlussAmpel,
 
 /** Une ligne de la Durchführung : une personne, un jour. */
 const Z = (name, status, extra = {}) => ({ name, status, block: 0, tag: 3,
-  von: "07:00", bis: "15:00", ...extra });
+  von: "07:00", bis: "15:00", id: name + "-" + (extra.tag ?? 3), ...extra });
 /** Le statut du JOUR — la seconde donnée, celle qui n'a rien à voir. */
 const SANS_STATUS = () => "";
 const MIT_STATUS = () => "Erfolgreich";
+/* 02.09 — décision Q21 : les heures du PLAN ne comptent plus comme réel. Le vert
+   exige donc une saisie Ist, que cette table fournit (clé = id de la ligne). */
+const IST = (liste) => Object.fromEntries(liste.map((z) => [z.id, { von: "07:05", bis: "15:10" }]));
 
-const daten = (liste, statusVon = SANS_STATUS) =>
-  abschlussDatenJeSchicht(liste, statusVon)[0];
+const daten = (liste, statusVon = SANS_STATUS, ist = {}) =>
+  abschlussDatenJeSchicht(liste, statusVon, ist)[0];
 
 // ------------------------------------------------------------
 //  ÉTAGE 1 — UNIT : les deux questions, séparées.
@@ -94,7 +97,8 @@ describe("n°194 · UNIT — deux questions, deux données", () => {
   });
 
   it("⑤ ⭐ tout constaté ET statut posé : le feu passe au VERT", () => {
-    const d = daten([Z("A", "durchgefuehrt"), Z("B", "durchgefuehrt")], MIT_STATUS);
+    const lignes = [Z("A", "durchgefuehrt"), Z("B", "durchgefuehrt")];
+    const d = daten(lignes, MIT_STATUS, IST(lignes));
     const a = abschlussAmpel(d);
     expect(a.ampel).toBe("gruen");
     expect(a.abschliessbar).toBe(true);
@@ -181,7 +185,7 @@ describe("n°194 · KETTE — de la liste jusqu'au bandeau ABSCHLUSS", () => {
   });
 
   it("⑬ ⭐ statut posé partout : 100 % et plus aucun point", () => {
-    const ampeln = abschlussDatenJeSchicht(KW32, MIT_STATUS).map(abschlussAmpel);
+    const ampeln = abschlussDatenJeSchicht(KW32, MIT_STATUS, IST(KW32)).map(abschlussAmpel);
     const u = abschlussUebersicht(ampeln);
     expect(u.gruen).toBe(2);
     expect(u.rot).toBe(0);

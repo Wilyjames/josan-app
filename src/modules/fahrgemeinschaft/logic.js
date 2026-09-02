@@ -656,9 +656,19 @@ export function ersparnisRechnen({ kmReferenz, kmFahrgemeinschaft, regeln } = {}
   if (kmReferenz == null || kmFahrgemeinschaft == null)
     return { kmReferenz: null, kmFahrgemeinschaft: null, kmErsparnis: null, liter: null, betrag: null };
   const km = Math.max(0, kmReferenz - kmFahrgemeinschaft);
-  const liter = km * (+R.verbrauchL100 || 0) / 100;
+  // « Les euros sont calculés sur des litres que l'écran n'affiche pas —
+  // l'argent arrondi à deux endroits » — Q25, 02.09.2026, agents ; règle
+  // retenue par Wilfrid : bug franc, on répare.
+  // Les litres SORTAIENT arrondis au dixième (R1) pendant que les euros
+  // partaient de la valeur non arrondie : 8,6 L affichés × 1,80 €/L = 15,48 €
+  // alors que l'app annonçait 15,45 €. Trois centimes qu'on ne peut pas
+  // retrouver depuis l'écran — et ces montants sont ADDITIONNÉS par la
+  // Statistik (§19.4). Un seul chiffre fait désormais autorité pour ce
+  // centime : LES LITRES RENDUS. Les euros se calculent sur eux, donc l'écran
+  // se recompose toujours.
+  const liter = R1(km * (+R.verbrauchL100 || 0) / 100);
   return { kmReferenz: R1(kmReferenz), kmFahrgemeinschaft: R1(kmFahrgemeinschaft),
-    kmErsparnis: R1(km), liter: R1(liter), betrag: R2(liter * (+R.kraftstoffPreis || 0)) };
+    kmErsparnis: R1(km), liter, betrag: R2(liter * (+R.kraftstoffPreis || 0)) };
 }
 
 // ------------------------------------------------------------
@@ -908,11 +918,23 @@ export function fgAnalyse({
           regeln: kand.verbrauch ? { ...R, verbrauchL100: kand.verbrauch } : R });
         // §12 : l'heure de départ RECOMMANDÉE — Schichtbeginn moins le trajet
         // estimé (50 km/h) moins 15 min de marge. Une recommandation, pas un ordre.
-        const abfahrtEmpfohlen = (() => {
-          if (fahrer.min == null || fahrerKm == null) return "";
+        //
+        // « L'heure de départ recommandée est écrasée sur « 00:00 » quand le
+        // départ tombe la veille » — 02.09.2026, agents. `Math.max(0, …)` ne
+        // protégeait pas du débordement : il le rendait INVISIBLE et rendait
+        // l'heure fausse. 305 km pour une Schicht à 05:00 → départ à 22:39 LA
+        // VEILLE ; qui lisait « 00:00 » partait 2 h 39 trop tard. Le module
+        // travaille explicitement sur de longues distances (un chantier à
+        // 1 921 km, §5). Le champ sait se taire quand il ne sait pas ; quand il
+        // sait, il doit dire VRAI — donc l'heure réelle, et de quel jour elle est.
+        const abfahrt = (() => {
+          if (fahrer.min == null || fahrerKm == null) return { zeit: "", tageVorher: 0 };
           const fahrminuten = Math.round((fahrerKm + gesamtUmweg) / 50 * 60) + 15;
-          const t = Math.max(0, fahrer.min - fahrminuten);
-          return String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0");
+          const roh = fahrer.min - fahrminuten;
+          const tageVorher = roh < 0 ? Math.ceil(-roh / 1440) : 0;
+          const t = roh + tageVorher * 1440;
+          return { zeit: String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0"),
+            tageVorher };
         })();
         // ---- §8 : le score, motifs à l'appui ----
         const gleicheUnterkunft = alle.every((p) => p.unterkunftId && p.unterkunftId === fahrer.unterkunftId);
@@ -938,7 +960,9 @@ export function fgAnalyse({
             ({ maId, name, start, startQuelle, von, umweg, unterkunftName })),
           treffpunkt: gleicheUnterkunft ? (fahrer.unterkunftName || "") : "",
           unterkunftName: fahrer.unterkunftName || null,
-          abfahrtEmpfohlen,
+          abfahrtEmpfohlen: abfahrt.zeit,
+          // La veille (ou plus tôt) : l'heure seule mentirait sur le JOUR.
+          abfahrtVortag: abfahrt.tageVorher > 0, abfahrtTageVorher: abfahrt.tageVorher,
           // §4 : une Schicht non confirmée reste une SIMULATION — jamais
           // intégrée définitivement (le repository refuse de la valider).
           simulation: alle.some((p) => p.unbestaetigt),

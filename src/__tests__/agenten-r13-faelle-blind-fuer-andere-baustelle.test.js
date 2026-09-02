@@ -99,7 +99,7 @@ describe("R13 · la bannière Unterkunft-Fälle et le lit d'un autre chantier", 
   });
 
   // ---- LE DÉFAUT ----
-  it.fails("KETTE · le bloc des Fälle ne connaît que `fehlt` et `pruefung`", () => {
+  it("KETTE · le bloc des Fälle ne connaît que `fehlt` et `pruefung`", () => {
     const debut = APP.indexOf("const st=hausStufeVon(m.name,maUnterkunftAm(unterkuenfte,m.id,dd2)");
     expect(debut, "le bloc des Unterkunft-Fälle est bien à sa place").toBeGreaterThan(0);
     const fin = APP.indexOf("if(!ohne.length)continue;", debut);
@@ -112,7 +112,7 @@ describe("R13 · la bannière Unterkunft-Fälle et le lit d'un autre chantier", 
       .toContain("andere_baustelle");
   });
 
-  it.fails("KETTE · deux autres lecteurs ne passent pas le chantier — le fait ne peut PAS naître", () => {
+  it("KETTE · deux autres lecteurs ne passent pas le chantier — le fait ne peut PAS naître", () => {
     // Sans 4e argument, `unterkunftPasstZuBaustelle` rend `true` par
     // construction : ces deux appels ne peuvent jamais voir un lit mal placé.
     expect(APP,

@@ -52,7 +52,7 @@ const zugewiesen = () => koordinationRepository.todoSpeichern({
 });
 
 describe("R20 · le cycle Organisation ecrit sans laisser de trace", () => {
-  it.fails("proposer une organisation change le statut : ce changement doit s'inscrire au Verlauf", async () => {
+  it("proposer une organisation change le statut : ce changement doit s'inscrire au Verlauf", async () => {
     const t = await zugewiesen();
     expect(t.status).toBe("offen");
     const o = await koordinationRepository.todoOrganisation({
@@ -63,21 +63,28 @@ describe("R20 · le cycle Organisation ecrit sans laisser de trace", () => {
     expect((o.statusVerlauf || [])[0]).toMatchObject({ von: "offen", nach: "in_arbeit" });
   });
 
-  it.fails("une organisation ACCEPTEE ne doit pas se retrograder en silence par une re-proposition", async () => {
+  it("une organisation ACCEPTEE ne doit pas se retrograder en silence par une re-proposition", async () => {
     const t = await zugewiesen();
     await koordinationRepository.todoOrganisation({
       id: t.id, organisationDeadline: "2026-06-18T00:00:00.000Z",
     });
     const ok = await koordinationRepository.todoOrganisationAkzeptieren({ id: t.id });
     expect(ok.organisationStatus).toBe("akzeptiert");
-    const wieder = await koordinationRepository.todoOrganisation({
+    // Q34, tranchee par Wilfrid le 02.09.2026 : la porte REFUSE une
+    // re-proposition sur une organisation acceptee tant qu'elle n'est pas
+    // retiree explicitement — et le refus dit son motif. L'assertion suit
+    // la regle retenue : le banc mesurait les deux issues possibles
+    // (« ou bien la porte refuse, ou bien elle garde la memoire »).
+    await expect(koordinationRepository.todoOrganisation({
       id: t.id, organisationDeadline: "2026-07-30T00:00:00.000Z",
-    });
-    // Ou bien la porte refuse, ou bien elle garde la memoire du retrait.
+    })).rejects.toThrow(/akzeptiert/);
+    const { todos } = await koordinationRepository.uebersicht();
+    const wieder = todos.find((x) => x.id === t.id);
     expect(wieder.organisationStatus).toBe("akzeptiert");
+    expect(wieder.organisationDeadline).toBe("2026-06-18T00:00:00.000Z");
   });
 
-  it.fails("accepter deux fois la meme organisation reste UN evenement (A6 : la repetition)", async () => {
+  it("accepter deux fois la meme organisation reste UN evenement (A6 : la repetition)", async () => {
     const t = await zugewiesen();
     await koordinationRepository.todoOrganisation({
       id: t.id, organisationDeadline: "2026-06-18T00:00:00.000Z",

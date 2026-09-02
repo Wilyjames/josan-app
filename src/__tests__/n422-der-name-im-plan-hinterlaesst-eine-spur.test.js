@@ -23,7 +23,14 @@ describe("n°422 — poser ou retirer un nom au plan s'écrit au Verlauf", () =>
     const bloc = APP.slice(i - 200, i + 300);
     expect(bloc).toContain('domaene:"plan"');
     expect(bloc).toContain("ref:week.tag");
-    expect(bloc).toContain("nachher:e.zugewiesen");
+    // 02.09.2026, agents — « Les deux moitiés du Verlauf du plan ne parlent
+    // pas la même langue » : `e.zugewiesen` est un IDENTIFIANT, alors que la
+    // ligne « retire » (② ci-dessous) porte un NOM. Les deux lignes d'une
+    // même cellule ne se rejoignaient pas à l'œil (A13). `nachher` porte
+    // désormais le NOM ; l'identifiant reste, dans `details.maId`, où il
+    // lève l'homonymie sans changer la monnaie de la ligne.
+    expect(bloc).toContain("nachher:e.name||e.zugewiesen");
+    expect(bloc).toContain("maId:e.zugewiesen");
     expect(bloc).toContain("baustelle:spurBaustelle()");
     expect(bloc).toContain("funktion:zelle.funktion||null");
   });

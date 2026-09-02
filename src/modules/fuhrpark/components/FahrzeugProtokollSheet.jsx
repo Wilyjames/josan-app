@@ -15,7 +15,11 @@ import { QrCode } from "../../../components/QrCode.jsx";
 import SignaturPad from "../../../components/SignaturPad.jsx";
 import { TANKSTAND, fuehrerscheinStatus, fuehrerscheinSperre, letztesProtokoll } from "../logic.js";
 
-export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [], wer, selbst = false, maVorgabe = null, toast, onClose }) {
+// Q58 (02.09.2026, agents) — DÉCISION WILFRID : « seul le conducteur courant ou
+// le rôle Fuhrpark peut signer la Rückgabe ». Le sheet transmet donc le rôle de
+// l'écran qui l'ouvre (`rolle`) ; le flux QR self-service n'en a pas, et c'est
+// exactement le point : là-bas, seul le conducteur courant signe sa restitution.
+export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [], wer, rolle = null, selbst = false, maVorgabe = null, toast, onClose }) {
   const letzte = letztesProtokoll(fp.protokolle, fahrzeug.id);
   const startArt = letzte && letzte.art === "uebernahme" ? "rueckgabe" : "uebernahme";
   const [art, setArt] = useState(startArt);
@@ -48,7 +52,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
       await saveFile(unterschriftId, { name: `Unterschrift-${fahrzeug.kennzeichen}-${art}.png`, type: "image/png", data: unterschrift });
       await fp.protokollAnlegen({ fahrzeugId: fahrzeug.id, maId: ma?.id || null, maName: ma?.name || maName,
         art, km, tank, zustand, maengel, bedingungen, bedingungenOk, schaedenUebernahme: schaeden,
-        selbstAbholung: selbst, unterschriftId, wer });
+        selbstAbholung: selbst, unterschriftId, wer, rolle });
       toast && toast("✓ " + (art === "uebernahme" ? tt("Fahrzeug übernommen — Protokoll unterschrieben") : tt("Fahrzeug zurückgegeben — Protokoll unterschrieben")));
       onClose && onClose();
     } catch (e) { toast && toast(tt(e.message), "err"); }

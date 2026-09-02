@@ -33,6 +33,9 @@ import { fuhrparkRepository } from "../../fuhrpark/repository.js";
 import { faelleRepository } from "../repository.js";
 import { isoDay, dayDate } from "../../../lib/dates.js";
 import { clean } from "../../../lib/format.js";
+// A10 (02.09.2026, agents) : la porte NOMMEE de suppression d un Kasten. Le
+// semis ne coupe plus les blocs dans son coin — il emprunte le meme chemin.
+import { baustellenLoeschplan, baustelleSidecarsLoeschen } from "../../../lib/baustelleCascade.js";
 
 import { tt } from "../../../i18n.js";
 export default function SaatPanel({ data, setStammdaten, week, wi, updateWeek,
@@ -167,15 +170,36 @@ export default function SaatPanel({ data, setStammdaten, week, wi, updateWeek,
       if (bi >= 0) {
         setIst(istOhneSaat(ist, week.tag, bi));
       }
-      // ON RETIRE DE LA FIN VERS LE DEBUT. Un `splice` a l index 2 decale tout
-      // ce qui suit : retirer ensuite l index 5 emporterait le bloc 6. C est la
-      // meme raison qui interdit le splice au milieu dans `delP` — sauf qu ici
-      // ca supprimerait le travail de quelqu un d autre.
-      const zuLoeschen = [...new Set([...saatBlockIndizes(week), ...(bi >= 0 ? [bi] : [])])]
-        .sort((a, b2) => b2 - a);
-      if (zuLoeschen.length) {
-        updateWeek(wi, (w) => { for (const i of zuLoeschen) w.blocks.splice(i, 1); });
-        sagen(`${zuLoeschen.length} Baustelle(n) + Ist-Zeiten entfernt`);
+      // A10 · « le SaatPanel retire des Kästen sans la cascade : les photos
+      // glissent de chantier » (02.09.2026, agents). Le retrait se faisait ici
+      // par `w.blocks.splice(i, 1)`, de la fin vers le debut — ce qui evitait
+      // bien de decaler les index PENDANT la boucle, mais laissait tous les
+      // sidecars a cle POSITIONNELLE (`${week.tag}|${bi}`) pointer l ancienne
+      // place. Mesure : semaine 15.02, [0] Kaiserslautern retire, les trois
+      // photos de Mannheim (cle `|1`) s affichaient dans le dossier de Berlin
+      // et celles de Berlin nulle part. Le commentaire de la cascade le dit
+      // mot pour mot : « sans reindexation, un "nicht durchgefuehrt"
+      // GLISSERAIT sur le chantier qui prend la place du supprime ».
+      //
+      // Le semis passe donc par LA MEME PORTE que la Disposition : le plan
+      // nomme les Kästen (par TITRE, comme `saatBlockIndizes` — jamais par
+      // position), `baustelleSidecarsLoeschen` reindexe photos, LN, factures,
+      // statuts, Bestätigungen et Durchfuehrung, puis on retire les blocs
+      // d apres CE plan. Une seule autorite sur la suppression d un Kasten.
+      const alleWeeks = (data && data.weeks) || (week ? [week] : []);
+      const plan = baustellenLoeschplan(alleWeeks, {
+        baustellen: [SAAT_BAUSTELLE, ...SAAT_BAUSTELLEN.map((b) => b.name)],
+      });
+      if (plan.refs.length) {
+        const erg = await baustelleSidecarsLoeschen(plan,
+          { wer: "saat-panel", grund: "Saat purgiert" });
+        const proWoche = {};
+        plan.refs.forEach((r) => (proWoche[r.weekTag] || (proWoche[r.weekTag] = new Set())).add(r.bi));
+        alleWeeks.forEach((w, i) => {
+          const ids = proWoche[w.tag];
+          if (ids) updateWeek(i, (nw) => { nw.blocks = nw.blocks.filter((_, idx) => !ids.has(idx)); });
+        });
+        sagen(`${plan.refs.length} Baustelle(n) + Ist-Zeiten entfernt · ${erg.bereiche} Bereiche bereinigt`);
       }
 
       const fzListe = (await fuhrparkRepository.uebersicht()).fahrzeuge || [];

@@ -60,7 +60,7 @@ describe("R14 · A12 — le changement de conducteur passe-t-il la porte du perm
   // depuis le 01.01.2026, et la table des permis est fournie exactement comme
   // à la création. ATTENDU (Wortlaut 170) : refus nommé. OBSERVÉ : la Fahrt
   // est réécrite, Boris est conducteur, aucun mot.
-  it.fails("A12 · le MÊME permis périmé passe par `aendern` — la porte n'existe qu'à la création", async () => {
+  it("A12 · le MÊME permis périmé passe par `aendern` — la porte n'existe qu'à la création", async () => {
     const f = await fahrgemeinschaftRepository.anlegen({
       datum: TAG, baustelle: "Worms Hbf", fahrerId: "ma-anna", fahrerName: "Anna",
       plaetze: 3, fuehrerscheine: SCHEINE }, "EL");
@@ -73,7 +73,7 @@ describe("R14 · A12 — le changement de conducteur passe-t-il la porte du perm
   // MESURE (KETTE) : la garde du permis est nommée une seule fois dans le
   // repository, à `anlegen`. On épingle la règle : les DEUX chemins qui
   // désignent un conducteur doivent la traverser.
-  it.fails("A12 · KETTE — `aendern` du repository n'appelle jamais `fuehrerscheinPruefen`", () => {
+  it("A12 · KETTE — `aendern` du repository n'appelle jamais `fuehrerscheinPruefen`", () => {
     const src = quelle("modules/fahrgemeinschaft/repository.js");
     const bloc = src.slice(src.indexOf("  async aendern(id, patch, akteur)"),
       src.indexOf("  async loeschen(id, akteur, grund)"));
@@ -97,7 +97,7 @@ describe("R14 · Bloc 25 — la justification du deuxième véhicule survit-elle
   // Anna roule déjà le même jour. Deux véhicules, même jour, même chantier,
   // `mehrfahrzeugGrund: null` — l'objectif du Bloc 25 (« pas de véhicules
   // inutiles ») est contourné par un simple changement de destination.
-  it.fails("A12 · déplacer une Fahrt sur une Baustelle déjà desservie ne réveille pas la règle", async () => {
+  it("A12 · déplacer une Fahrt sur une Baustelle déjà desservie ne réveille pas la règle", async () => {
     await fahrgemeinschaftRepository.anlegen({
       datum: TAG, baustelle: "Worms Hbf", fahrerId: "ma-anna", fahrerName: "Anna", plaetze: 3 }, "EL");
     const cem = await fahrgemeinschaftRepository.anlegen({
@@ -108,7 +108,7 @@ describe("R14 · Bloc 25 — la justification du deuxième véhicule survit-elle
   });
 
   // La preuve du dommage, quand le refus n'a pas eu lieu : l'état final.
-  it.fails("A12 · l'état après le déplacement : deux voitures, un chantier, aucune justification", async () => {
+  it("A12 · l'état après le déplacement : deux voitures, un chantier, aucune justification", async () => {
     await fahrgemeinschaftRepository.anlegen({
       datum: TAG, baustelle: "Worms Hbf", fahrerId: "ma-anna", fahrerName: "Anna", plaetze: 3 }, "EL");
     const cem = await fahrgemeinschaftRepository.anlegen({
@@ -116,8 +116,22 @@ describe("R14 · Bloc 25 — la justification du deuxième véhicule survit-elle
     await fahrgemeinschaftRepository.aendern(cem.id, { baustelle: "Worms Hbf" }, "EL").catch(() => {});
     const liste = await fahrgemeinschaftRepository.liste();
     const worms = liste.filter((f) => f.datum === TAG && f.baustelle === "Worms Hbf");
-    expect(worms.length, "deux véhicules vers Worms Hbf le même jour").toBe(2);
-    expect(worms.some((f) => f.mehrfahrzeugGrund),
-      "au moins l'un des deux doit porter la justification du Bloc 25").toBe(true);
+    // 02.09.2026 — l'assertion est ADAPTÉE à la règle appliquée : le
+    // déplacement sans Grund est désormais REFUSÉ, l'état final ne peut donc
+    // plus montrer les deux voitures ensemble. Ce qui est mesuré reste le
+    // DOMMAGE nommé par le défaut (« deux véhicules, un chantier, aucune
+    // justification »), pas le chemin par lequel on l'évite.
+    expect(worms.filter((f) => !f.mehrfahrzeugGrund).length,
+      "au plus UNE voiture sans justification sur un chantier le même jour (Bloc 25)").toBe(1);
+    expect(liste.find((f) => f.id === cem.id).baustelle,
+      "le refus n'écrit rien à moitié : la Fahrt est restée où elle était").toBe("Mainz Hbf");
+    // Et le geste LÉGITIME existe toujours : avec son motif, le déplacement passe.
+    await fahrgemeinschaftRepository.aendern(cem.id,
+      { baustelle: "Worms Hbf", mehrfahrzeugGrund: "Material passt nicht in ein Fahrzeug" }, "EL");
+    const nachher = (await fahrgemeinschaftRepository.liste())
+      .filter((f) => f.datum === TAG && f.baustelle === "Worms Hbf");
+    expect(nachher.length, "deux véhicules vers Worms Hbf le même jour").toBe(2);
+    expect(nachher.filter((f) => !f.mehrfahrzeugGrund).length,
+      "le deuxième véhicule porte sa justification").toBe(1);
   });
 });

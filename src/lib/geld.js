@@ -3,6 +3,9 @@ import { revDate, dayDate, tagStart, tagEnde } from "./dates.js";
 import { lohnVoll, maByName } from "./lohn.js";
 import { allEinsaetze, weekEinsaetze } from "./woche.js";
 import { distanceKm } from "./geo.js";
+// R08 (02.09.2026, agents) : la SEULE porte autorisée vers une adresse de
+// chantier — elle rend "" quand l'adresse manque, jamais le nom du chantier.
+import { baustellenAdresse } from "./baustellen-adresse.js";
 
 export const AUSGABE_TYPEN=["Schulung/Fortbildung","Kraftstoff","Verpflegung","Ausrüstung/PSA","Unterkunft","Lohn/Gehalt","Versicherung","Sonstiges"];
 export const FIN_DEF={rechnungen:[],ausgaben:[],margeZiel:20,matpreise:{},kostenmodell:[],reglinks:{},regZeit:{}};
@@ -275,7 +278,15 @@ export async function calcFuelWeek(data,sd,wt,fuelwk,setFuelwk,toast){
   const autos=weekEinsaetze(week).filter(e=>e.auto&&e.wirk.fuel);
   let km2=0,fails=0;
   for(const e of autos){const st=maByName(sd,e.name)?.start||"";
-    const zl=clean(week.blocks[e.block]?.addr)||clean(sd.baustellenAdr?.[e.baustelle])||e.baustelle;
+    // R08 (02.09.2026, agents) — « le NOM du chantier repartait au géocodeur
+    // dans le calcul du carburant ». Le repli sur le NOM du chantier envoyait
+    // « FINALTEST-BAU-002 » à un géocodeur qui rend presque toujours quelque
+    // chose (le repli Photon n'a pas de filtre pays) : le nom devenait un
+    // lieu, le lieu des kilomètres, des litres et des EUROS écrits dans
+    // state:fuelwk — et `fails` restait à 0, donc rien ne le disait. La porte
+    // de baustellen-adresse.js l'interdit nommément ; ce chemin-ci, celui de
+    // l'argent, ne l'importait pas. Sans adresse : "" → fails++ → « ohne Route ».
+    const zl=clean(week.blocks[e.block]?.addr)||baustellenAdresse(sd.baustellenAdr,e.baustelle);
     if(!st||!zl){fails++;continue;}
     const km=await distanceKm(st,zl);
     if(km==null){fails++;continue;}

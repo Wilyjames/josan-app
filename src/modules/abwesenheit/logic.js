@@ -10,6 +10,12 @@
 //  rétroactive), nachweis/vertrag (règles de paie n°64/n°104).
 // ============================================================
 import { isoDay } from "../../lib/dates.js";
+// 02.09.2026, agents — « Le bandeau des absences dit “Urlaub” là où la paie dit
+// “Krank” » : le barème « un jour porte UNE catégorie » existe déjà, et il ne
+// doit en exister QU'UN — celui du Nachweis (n°111, n°235, « Krank statt
+// Urlaub »). On l'IMPORTE plutôt que d'en réécrire un second ici : deux
+// barèmes pour une même question, c'est exactement le piège du SINGLE_SOURCE.
+import { KATEGORIE_VORRANG } from "../lohn/nachweis.js";
 
 const tag = (x) => String(x || "").slice(0, 10);
 
@@ -69,12 +75,29 @@ export function abwesenheitsListe({ antraege = [], verf = {}, mitarbeiter = [], 
     nichtVerfuegbar: nichtVerfuegbar.sort(chrono) };
 }
 
-/** Qui manque AUJOURD'HUI — le bandeau d'en-tête de l'écran. */
+/** Qui manque AUJOURD'HUI — le bandeau d'en-tête de l'écran.
+ *
+ *  02.09.2026, agents — « Le bandeau des absences dit “Urlaub” là où la paie
+ *  dit “Krank” » : la boucle gardait la PREMIÈRE entrée par nom, et l'ordre du
+ *  spread faisait la loi (Urlaub d'abord). Un homme en congé qui tombe malade
+ *  était donc annoncé « Urlaub » au bandeau pendant que le Nachweis du même
+ *  jour écrivait « Krank statt Urlaub » — l'Einsatzleitung lisait la mauvaise
+ *  raison, et personne ne réclamait l'AU qui va avec. On tranche désormais
+ *  avec le SEUL barème de la maison, `KATEGORIE_VORRANG` : Krank passe avant
+ *  Urlaub, et « Nicht verfügbar » (absent du barème) vient en dernier. */
+const artRang = (art) => {
+  const i = KATEGORIE_VORRANG.indexOf(art);
+  return i < 0 ? 99 : i;
+};
+
 export function heuteAbwesend(liste) {
   const alle = [...(liste.urlaub || []), ...(liste.krank || []), ...(liste.nichtVerfuegbar || [])];
   const heute = alle.filter((a) => a.status === "aktiv");
   const proName = new Map();
-  for (const a of heute) if (!proName.has(a.name)) proName.set(a.name, a.art);
+  for (const a of heute) {
+    const alt = proName.get(a.name);
+    if (alt === undefined || artRang(a.art) < artRang(alt)) proName.set(a.name, a.art);
+  }
   return [...proName.entries()].map(([name, art]) => ({ name, art }))
     .sort((a, b) => a.name.localeCompare(b.name));
 }
@@ -198,13 +221,41 @@ export const AU_MAHN_STUFEN = [
  *  tient le dossier, le Lohn a déjà payé. Les deux l'apprennent. */
 export const AU_ESKALATION_EMPFAENGER = ["verwaltung", "lohn"];
 
+// ------------------------------------------------------------
+//  02.09.2026, agents · Q12 — « La relance d'AU ne clôt jamais un dossier :
+//  sept mois après, même étage “kritisch” ». Un arrêt du 03 au 07.11.2025
+//  jamais justifié réclamait encore, le 03.06.2026, « bitte umgehend
+//  nachreichen » — deux exercices de paie plus loin, le Steuerberater ayant
+//  bouclé. Le n°213 avait donné la PORTE pour vider la liste ; il manquait la
+//  FIN : rien ne disait qu'un dossier-ci n'est plus rattrapable.
+//
+//  RÈGLE TRANCHÉE PAR WILFRID : clore la relance après la fin de l'arrêt
+//  (N jours), et marquer le dossier « AU jamais reçu ». N = 30 : un mois après
+//  la fin de l'arrêt, le mois de paie qui portait ce Krank est bouclé — la
+//  pièce ne changerait plus rien au décompte, on cesse de réclamer.
+//
+//  Ce qu'on NE fait PAS : effacer la ligne. Le n°112 est formel — « un Vorgang
+//  ohne Beleg verschwindet nicht, weil das Datum vorbei ist ». Le dossier
+//  reste VISIBLE, avec son étage atteint ; il cesse seulement d'être relancé
+//  (cf. `AbwesenheitWaechter`, qui saute les dossiers clos).
+// ------------------------------------------------------------
+export const AU_ABSCHLUSS_TAGE = 30;
+
+/** Le mot que porte un dossier clos sans jamais avoir reçu sa pièce. */
+export const AU_ABSCHLUSS_GRUND = "AU nie erhalten";
+
 /** Krankmeldungen `genehmigt` SANS justificatif, avec l'ancienneté en jours
  *  entiers et l'étage de rappel atteint (le plus haut, pas tous — sinon le
  *  Mitarbeiter reçoit trois messages le quatorzième jour).
  *
  *  `null` en `stufe` = trop tôt pour rappeler : la ligne existe quand même,
  *  parce que la Verwaltung doit VOIR ce qui est en attente avant que ça
- *  devienne un retard. */
+ *  devienne un retard.
+ *
+ *  Q12 (02.09.2026, agents) : chaque ligne dit maintenant si son dossier est
+ *  CLOS — `abgeschlossen` + `grund` — passé `AU_ABSCHLUSS_TAGE` jours après la
+ *  FIN de l'arrêt (`bis`, l'information vivait déjà sur la ligne). Un dossier
+ *  clos garde son étage atteint pour mémoire, mais on ne le relance plus. */
 export function krankOhneAU(antraege, heute = new Date()) {
   const h = heute instanceof Date ? heute : new Date(heute);
   return (antraege || [])
@@ -213,7 +264,13 @@ export function krankOhneAU(antraege, heute = new Date()) {
       const ab = new Date(tag(a.von) + "T00:00:00");
       const tage = isNaN(ab) ? 0 : Math.max(0, Math.floor((h - ab) / 86400000));
       const stufe = [...AU_MAHN_STUFEN].reverse().find((s) => tage >= s.tage) || null;
-      return { id: a.id, name: a.name, von: tag(a.von), bis: tag(a.bis || a.von), tage, stufe };
+      const bis = tag(a.bis || a.von);
+      const ende = new Date(bis + "T00:00:00");
+      // Tant que l'arrêt court (ou finit aujourd'hui), rien n'est clos.
+      const tageNachEnde = isNaN(ende) ? 0 : Math.floor((h - ende) / 86400000);
+      const abgeschlossen = tageNachEnde > AU_ABSCHLUSS_TAGE;
+      return { id: a.id, name: a.name, von: tag(a.von), bis, tage, stufe,
+        tageNachEnde, abgeschlossen, grund: abgeschlossen ? AU_ABSCHLUSS_GRUND : null };
     })
     .sort((x, y) => y.tage - x.tage);
 }
@@ -250,11 +307,22 @@ export function auNachreichenFehler(antrag, { fileId } = {}) {
 }
 
 /** L'Antrag qui reçoit sa pièce — et QUI l'a apportée, QUAND. On ne remplace
- *  jamais une AU existante (`auNachreichenFehler` l'interdit en amont) : un
- *  justificatif déjà déposé est un fait acquis, pas un brouillon. */
+ *  jamais une AU existante : un justificatif déjà déposé est un fait acquis,
+ *  pas un brouillon.
+ *
+ *  02.09.2026, agents — « `mitAuNachgereicht` ne relit pas sa porte : un second
+ *  dépôt écrase l'AU déjà déposée ». Le commentaire promettait la règle, la
+ *  fonction ne vérifiait rien : elle s'en remettait à `auNachreichenFehler`
+ *  « en amont ». Or A6, la répétition : le bureau clique « nachreichen »,
+ *  l'upload traîne, il reclique — les deux gestes partent de la MÊME liste,
+ *  celle capturée au rendu, où `fileId` est encore vide, donc les deux passent
+ *  la porte d'en haut. La première AU et son horodatage étaient perdus, et le
+ *  justificatif effectivement contrôlé n'était plus celui qui restait
+ *  attaché. La fonction relit désormais SA porte sur la liste qu'elle reçoit :
+ *  ce qu'elle refuse, elle le rend intact. */
 export function mitAuNachgereicht(antraege, id, { fileId, fname, akteur, jetzt } = {}) {
   const stempel = { am: jetzt || new Date().toISOString(), von: txt(akteur) };
-  return (antraege || []).map((a) => (a && a.id === id
+  return (antraege || []).map((a) => (a && a.id === id && !auNachreichenFehler(a, { fileId })
     ? { ...a, fileId, fname: txt(fname) || "AU-Bescheinigung", auNachgereicht: stempel }
     : a));
 }

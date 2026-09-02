@@ -83,14 +83,14 @@ describe("R03 · A2 — l'avance a moitie coupee revient entiere a l'ecran", () 
   });
 
   // DEFAUT — 300 EUR deja pris, l'ecran en reclame encore 500.
-  it.fails("une avance de 500 EUR deja coupee de 300 EUR n'en annonce plus que 200", () => {
+  it("une avance de 500 EUR deja coupee de 300 EUR n'en annonce plus que 200", () => {
     const z = lohnZeilenAus({ res: RES, vorschuesse: [VORSCHUSS_TEIL], sd: SD });
     // Mesure : `vorschussOffen` vaut 500 — le reduce lit `v.betrag`, jamais `v.abzuege`.
     expect(z[0].vorschussOffen, "300 EUR sont deja partis").toBe(200);
   });
 
   // DEFAUT — l'avertissement d'avant-cloture ment sur le montant.
-  it.fails("l'avertissement d'avant-cloture nomme le RESTE, pas le montant accorde", () => {
+  it("l'avertissement d'avant-cloture nomme le RESTE, pas le montant accorde", () => {
     const z = lohnZeilenAus({ res: RES, vorschuesse: [VORSCHUSS_TEIL], sd: SD });
     const a = lohnAnomalien(z, null, "2026-09-01").find((x) => /Vorschuss/.test(x.text || ""));
     // Mesure : « Vorschuss 500,00 € genehmigt, aber nicht abgezogen ».
@@ -117,7 +117,7 @@ describe("R03 · A11 — la retenue carburant que le Pruefassistent ne voit pas"
 
   // DEFAUT — le filtre lit `k.name` et `k.mitarbeiterId`, deux champs que
   // ces objets n'ont jamais eus : la somme est STRUCTURELLEMENT toujours 0.
-  it.fails("une retenue carburant de 57,40 EUR en attente est comptee sur la ligne de l'homme", () => {
+  it("une retenue carburant de 57,40 EUR en attente est comptee sur la ligne de l'homme", () => {
     const z = lohnZeilenAus({ res: RES, kraftstoff: [LOHNABZUG], sd: SD });
     // Mesure : `kraftstoffAbzugOffen` vaut 0 — gleicherName(undefined, "Max Mustermann")
     // est faux, et `k.mitarbeiterId` est undefined.
@@ -126,7 +126,7 @@ describe("R03 · A11 — la retenue carburant que le Pruefassistent ne voit pas"
 
   // DEFAUT — l'avertissement « Kraftstoff-Abzug steht aus » ne peut donc
   // jamais naitre : la ligne 240 du Pruefassistent est morte.
-  it.fails("le mois ne se declare pas pret avec une retenue carburant en attente", () => {
+  it("le mois ne se declare pas pret avec une retenue carburant en attente", () => {
     const z = lohnZeilenAus({ res: RES, kraftstoff: [LOHNABZUG], sd: SD });
     const a = lohnAnomalien(z, null, "2026-09-01").find((x) => /Kraftstoff-Abzug/.test(x.text || ""));
     // Mesure : `a` est undefined — l'avertissement n'existe pas.

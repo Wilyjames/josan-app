@@ -176,16 +176,50 @@ export function abschlussUebersicht(schichten = []) {
 //  wiederkehrt, ist es kein Vergessen, sondern eine Lücke im Ablauf » — et le
 //  point qui revenait toujours était un défaut de l'application elle-même.
 // ============================================================
+// ------------------------------------------------------------
+//  02.09.2026 — décision de Wilfrid, les 245 : `zeitenErfasst` lit
+//  désormais les IST-Zeiten, plus les heures du PLAN.
+//
+//  ANCIENNE RÈGLE, REMPLACÉE (celle qui vivait ici, l.198) :
+//      `if (String(z.von || "").trim() && String(z.bis || "").trim())`
+//  `z` est une ligne d'`arbeitsliste` (logic.js l.156), bâtie par `{ ...e }`
+//  sur l'Einsatz du PLAN ; le dossier de constat relu juste au-dessus n'ajoute
+//  que `status`, `grundId`, `notiz`, `akteur`, `ts`, `datum` — aucune heure
+//  réelle. `z.von` / `z.bis` viennent donc de `splitUhrzeit(D.uhrzeit)`
+//  (woche.js l.326), c'est-à-dire du plan. La question « les heures RÉELLES
+//  ont-elles été saisies ? » recevait ainsi la réponse d'une AUTRE question :
+//  « le plan portait-il un horaire ? ». Le point ROUGE l.40 (« Ist-Zeiten
+//  fehlen — die Schicht zählt sonst 0 Stunden ») ne se levait que pour une
+//  journée sans horaire au plan — jamais parce que le réel manquait.
+//
+//  Le REFUTATEUR l'avait écarté (« règle de fond déguisée en bug ; le point
+//  rouge PEUT se lever — une Schicht sans horaire »). Vérifié à nouveau : il
+//  se lève, mais sur le PLAN, pas sur le réel — aucune Ist-Zeit n'entrait dans
+//  ce chemin. Wortlaut entrée 109 : « l'Ist se corrige À LA MAIN, il ne se
+//  déduit pas du plan » ; et ce sont ces heures-là qui partent au Stundenzettel
+//  puis à la paie (lohn.js `istEinsatz`).
+//
+//  Ce qui compte comme heure réelle est la règle DÉJÀ écrite du module voisin
+//  (ln/klaerung.js l.186, colonne « mit Ist-Zeit ») : un relevé qui porte
+//  `von` ET `bis`. L'arbitrage (`st === "ok"`) décide de ce que la paie
+//  RETIENT ; il ne décide pas de ce qui a été SAISI — et le point dit
+//  « fehlen ».
+// ------------------------------------------------------------
 /** Les données d'Ampel de chaque Schicht, groupées par `block:tag`.
  *
- *  `liste`     : les lignes de la Durchführung ({ block, tag, status, von, bis })
+ *  `liste`     : les lignes de la Durchführung ({ id, block, tag, status })
  *  `statusVon` : (block, tag) -> le statut du JOUR (Erfolgreich / Problem / …)
+ *  `istZeiten` : le dossier des heures RÉELLES, `{ [einsatzId]: { von, bis } }`
+ *                — la table même que la paie relit (`lohnVoll(…, ist[e.id])`).
+ *                Absente : aucune heure réelle n'a été saisie, le point rouge
+ *                se lève.
  *
  *  Une journée n'entre que si au moins une de ses lignes est constatée — on ne
  *  réclame rien d'une journée dont personne n'a encore rien dit.
  *  `durchgefuehrt` répond à SA question : reste-t-il une ligne non constatée ?
- *  `statusGesetzt` garde la sienne : le statut du jour est-il posé ? */
-export function abschlussDatenJeSchicht(liste, statusVon = () => "") {
+ *  `statusGesetzt` garde la sienne : le statut du jour est-il posé ?
+ *  `zeitenErfasst` garde la sienne : le RÉEL a-t-il été saisi ? */
+export function abschlussDatenJeSchicht(liste, statusVon = () => "", istZeiten = {}) {
   const je = new Map();
   const offen = new Map();
   for (const z of liste || []) {
@@ -195,7 +229,8 @@ export function abschlussDatenJeSchicht(liste, statusVon = () => "") {
     if (!je.has(k)) je.set(k, { z0: z, personen: 0, mitZeit: 0 });
     const g = je.get(k);
     g.personen += 1;
-    if (String(z.von || "").trim() && String(z.bis || "").trim()) g.mitZeit += 1;
+    const rec = (istZeiten || {})[z.id];
+    if (rec && String(rec.von || "").trim() && String(rec.bis || "").trim()) g.mitZeit += 1;
   }
   return [...je.entries()].map(([k, { z0, personen, mitZeit }]) => {
     const st = String(statusVon(z0.block, z0.tag) || "").trim();

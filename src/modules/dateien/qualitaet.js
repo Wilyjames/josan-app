@@ -12,9 +12,16 @@
 //  même document » (l'identité économique).
 // ============================================================
 import { clean, euro } from "../../lib/format.js";
+// n°252 — « QUEL JOUR SOMMES-NOUS ? » NE SE DEMANDE PAS À UTC (lib/dates.js) :
+// `isoDay` est l'AUTORITÉ du jour en heure locale. Ce module la lit au lieu de
+// recalculer le sien — c'est ainsi qu'une trentaine de sites avaient dérivé.
+import { isoDay } from "../../lib/dates.js";
 
 const norm = (s) => clean(s).toLowerCase().replace(/\s+/g, " ");
 const tag = (d) => String(d || "").slice(0, 10);
+// Le jour d'une date, en heure LOCALE. `toISOString()` rendait le jour UTC :
+// entre 00:00 et 02:00 en Allemagne, c'est encore la VEILLE.
+const tagLokal = (d) => (d instanceof Date ? isoDay(d) : tag(d));
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
 // ---------- §12.1 les doublons ----------
@@ -93,9 +100,17 @@ export function qualitaet(datei = {}, regeln = null) {
   const M = (art, text) => maengel.push({ art, wort: MANGEL_WORT[art], text });
 
   if (d.lesbar === false) M("unlesbar", "die Datei lässt sich nicht lesen");
-  if (+d.seitenErwartet > 0 && +d.seiten > 0 && +d.seiten < +d.seitenErwartet)
-    M("seite_fehlt", `${d.seiten} von ${d.seitenErwartet} Seiten`);
-  else if (+d.seiten > 0 && +d.seiten < R.mindestSeiten)
+  // « Le document de ZÉRO page (ou de compte négatif) est déclaré in Ordnung »
+  // (02.09.2026, agents). Les DEUX branches exigeaient `+d.seiten > 0` : le
+  // bord zéro n'entrait donc dans aucune, et un PDF tronqué (lesbar, mais 0
+  // page sur 3 attendues) sortait « gut / in Ordnung » — le §12.2 le comptait
+  // ensuite « vorhanden ». Un compte de pages MESURÉ est un fait, même quand
+  // il vaut 0 ou qu'un import erroné le rend négatif ; seul un `seiten` ABSENT
+  // reste « non mesuré » (« ce qui n'est pas mesuré n'est pas reproché »).
+  const seitenGemessen = d.seiten != null && d.seiten !== "" && Number.isFinite(+d.seiten);
+  if (+d.seitenErwartet > 0 && seitenGemessen && +d.seiten < +d.seitenErwartet)
+    M("seite_fehlt", `${+d.seiten} von ${d.seitenErwartet} Seiten`);
+  else if (seitenGemessen && +d.seiten < R.mindestSeiten)
     M("unvollstaendig", "zu wenige Seiten");
   if (d.unterschriftNoetig && d.unterschriftGefunden === false)
     M("unterschrift_fehlt", "auf dem Dokument ist keine Unterschrift zu finden");
@@ -104,7 +119,10 @@ export function qualitaet(datei = {}, regeln = null) {
   if (+d.drehung && Math.abs(+d.drehung) >= 45)
     M("gedreht", `um ${Math.round(+d.drehung)}° gedreht`);
 
-  const geprueft = d.lesbar != null || +d.seiten > 0 || d.ocrSicherheit != null
+  // Un compte de pages de 0 est une MESURE, pas une absence de mesure — sinon
+  // le document tronqué retomberait dans « nicht geprüft », l'autre façon de
+  // ne rien reprocher (même défaut, 02.09.2026).
+  const geprueft = d.lesbar != null || seitenGemessen || d.ocrSicherheit != null
     || d.unterschriftNoetig != null || d.drehung != null;
   return {
     maengel, geprueft,
@@ -131,7 +149,13 @@ export const ZUSTAND_WORT = { vorhanden: "Vorhanden", fehlt: "Fehlt", abgelaufen
  */
 export function vollstaendigkeit({ baustelle, erwartet = [], vorhanden = [],
   heute = new Date() } = {}) {
-  const h = tag(heute instanceof Date ? heute.toISOString() : heute);
+  // « La validité d'un document se demande à UTC — la règle n°252 déjà payée
+  // est enfreinte » (02.09.2026, agents). MESURÉ : Postfach ouvert le mardi
+  // 02.03.27 à 00:30 heure de Berlin, Sicherheitsplan gueltigBis 01.03.27 —
+  // `toISOString()` rendait "2027-03-01", la veille, donc « vorhanden », quote
+  // 100 %, « vollständig » : l'écran §12.2 déclarait le chantier en règle avec
+  // un plan de sécurité périmé. À 12:00 le même jour, il était « abgelaufen ».
+  const h = tagLokal(heute);
   const zeilen = (erwartet || []).map((e) => {
     const treffer = (vorhanden || []).filter((v) => v && norm(v.typ) === norm(e.typ));
     if (!treffer.length) return { typ: e.typ, zustand: "fehlt" };

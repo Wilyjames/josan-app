@@ -78,19 +78,22 @@ describe("ROLLEN · garde-fou du banc — la porte est bien celle-là", () => {
 });
 
 describe("ROLLEN · A3/A5 — le compte rétrogradé, à l'instant où il l'est", () => {
-  it.fails("① un compte dont le profil a été VIDÉ n'hérite pas de l'Administrator", () => {
+  // 02.09.2026 — décision de Wilfrid, les 245 : la question que ce banc
+  // posait est tranchée. \`droleListe\` replie sur KEIN_PROFIL, jamais sur
+  // master ; les trois preuves passent en \`it\` ordinaires.
+  it("① un compte dont le profil a été VIDÉ n'hérite pas de l'Administrator", () => {
     expect(droleListe({ role: "disposition", email: "p-rolle@josan-test.invalid" }))
       .not.toContain("master");
   });
 
-  it.fails("② un compte dont le profil n'existe plus n'hérite pas de l'Administrator", () => {
+  it("② un compte dont le profil n'existe plus n'hérite pas de l'Administrator", () => {
     // « einsatzplaner » : nommé par la migration Q23 du 02.09 comme un rôle
     // que « aucun profil ne porte en production ».
     expect(droleListe({ drole: "einsatzplaner" })).not.toContain("master");
     expect(droleListe({ droles: ["gast", "praktikant"] })).not.toContain("master");
   });
 
-  it.fails("③ et l'app n'ouvre pas le Datencenter du Master à ce compte-là", () => {
+  it("③ et l'app n'ouvre pas le Datencenter du Master à ce compte-là", () => {
     const liste = droleListe({ role: "disposition", drole: "einsatzplaner" });
     const start = liste.includes("einsatzplaner") ? "einsatzplaner" : liste[0] || "master";
     expect(istAdmin(start)).toBe(false);

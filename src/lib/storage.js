@@ -4,6 +4,19 @@
 // était une session morte. Le fait est désormais LU. La règle de
 // reconnaissance vit à côté, sans import, pour rester relisible.
 import { istSitzungTot, sitzungTotMelden, sitzungWiederDa } from "./sitzung-tot.js";
+
+// 02.09.2026, agents — UN REFUS QUE LE TEMPS NE GUÉRIRA PAS. Le serveur a
+// répondu, il a compris, et il a dit NON : RLS qui refuse l'écriture à ce rôle
+// (403 / 42501), contrainte violée, charge trop grosse. Ce n'est ni un tunnel
+// (rien n'est revenu) ni une session morte (`sitzung-tot.js` : « ses droits,
+// pas sa session »). Un 408/429 reste un « réessaie », donc un tunnel.
+export const istVerweigert=(fehler)=>{
+  const st=Number(fehler&&fehler.status);
+  return Number.isFinite(st)&&st>=400&&st<500&&st!==401&&st!==408&&st!==429&&!istSitzungTot(fehler);
+};
+// Les motifs de file qui ne repartent JAMAIS seuls : ils attendent un geste
+// (`ausstandBestaetigen`), comme le n°404 l'a tranché pour la session morte.
+const HALTEGRUENDE=new Set(["sitzung","kollision","verweigert"]);
 // ============================================================
 //  12.08 · DÉFAUT n°98 — L'APP ENTIÈRE ÉTAIT RETOMBÉE SUR LE localStorage.
 //
@@ -30,7 +43,20 @@ export const modus=()=>istTeamModus()?"team":"lokal";
 export const MEM={};
 // Mode DÉMO : tout se passe en mémoire — aucune lecture/écriture vers Supabase.
 export let DEMO=false;
-export function setDemo(v){DEMO=v;}
+// 02.09.2026, agents — « ce qui est saisi en mode DEMO ressort d'une lecture
+// RÉELLE tombée ». `MEM[key]=val` est posé AVANT le test `if(DEMO)`, et `MEM`
+// est PARTAGÉ entre la démo locale et le réel (contrairement à setGlobalDemo,
+// qui préfixe `demo:` et isole jusqu'au miroir). Une saisie de démonstration
+// restait donc dans `MEM` après `setDemo(false)`, et `sGet` sert `MEM` AVANT le
+// miroir dès que le réseau tombe : le chiffre de la démo devenait le chiffre
+// sur lequel on décide. Wortlaut 68, cité plus bas : « quand on va enlever le
+// mode démo, toutes les données des tests ne doivent pas être considérées ».
+// Ce que la démo a écrit s'oublie donc au passage de la bascule, dans les deux
+// sens — App.jsx:383 la rend réversible dans la même page.
+const DEMO_GESCHRIEBEN=new Set();
+export function setDemo(v){
+  if(!!v!==!!DEMO){for(const k of DEMO_GESCHRIEBEN)delete MEM[k];DEMO_GESCHRIEBEN.clear();}
+  DEMO=v;}
 const withFallback=(value,fb)=>value==null?fb:value;
 // P8 OFFLINE : miroir localStorage du DERNIER état lu/écrit (mode team).
 // Hors ligne, l'app relit ce miroir au lieu d'afficher du vide. Les binaires
@@ -248,8 +274,21 @@ export async function sSet(rohKey,val){const key=echteKey(rohKey);
   // doit ni figer le miroir sur une valeur qui n'existe nulle part, ni
   // retarder la relecture qui lèvera la garde.)
   if(!DEMO&&istTeamModus()&&nachKollision.has(key)&&!versionen.has(key)){
+    // 02.09.2026, agents — « hors ligne après une collision, la saisie n'entre
+    // pas dans la file : elle disparaît ». Le banc que la source déclarait non
+    // joué (l.99-104) a été joué : dans le tunnel, la lecture tombée oublie la
+    // version sans toucher `nachKollision`, la garde devient vraie POUR
+    // TOUJOURS, et le refus partait avant `MEM`, avant l'horodatage et avant
+    // `ausstandMerken` — la cellule posée n'existait ni en mémoire, ni au
+    // miroir, ni dans la file, ni au serveur. Le REFUS reste (rejouer une
+    // écriture périmée est le défaut n°428 lui-même), mais la saisie est
+    // gardée : comme au n°404, ce qui ne peut pas repartir seul attend un
+    // geste (`ausstandBestaetigen`) et ne s'envoie jamais tout seul par-dessus
+    // l'écriture de l'autre onglet.
+    ausstandMerken(key,JSON.stringify(val),"kollision");
     const k=new Error("Kollision (veraltet): "+key);k.kollision=true;throw k;}
   MEM[key]=val;
+  if(DEMO)DEMO_GESCHRIEBEN.add(key);   // Wortlaut 68 : la démo s'oublie à sa sortie
   try{ if(schreibBeobachter) schreibBeobachter(rohKey); }catch{ /* témoin */ }
   LETZTE_LOKALE_SCHREIBUNG[key]=Date.now();
   if(DEMO){meldeSchreiben(key);return;}
@@ -275,7 +314,18 @@ export async function sSet(rohKey,val){const key=echteKey(rohKey);
       // On garde la saisie (rien ne se perd), mais on cesse de mentir sur la
       // cause, et l'écran de connexion reprend la main.
       const tot=istSitzungTot(e);
+      // 02.09.2026, agents — « un 403 (droits refusés) est nommé hors ligne :
+      // sSet résout sans erreur, l'écran dit “enregistré” ». `sitzung-tot.js`
+      // l.99 tranche déjà `if (st === 403) return false;` — « ses droits, pas
+      // sa session » — et tout ce qui n'était ni collision ni 401 tombait donc
+      // dans la branche du tunnel : la promesse resolvait, l'écran affichait
+      // « gespeichert », et la file annonçait « rien n'est perdu, ils sont
+      // envoyés automatiquement » pour une écriture que le serveur avait
+      // refusée POUR DE BON. Un refus définitif se dit à l'appelant, et il
+      // attend un geste au lieu de repartir à chaque retour de réseau.
+      const verweigert=!tot&&istVerweigert(e);
       if(tot){sitzungTotMelden();console.warn("[storage] Sitzung abgelaufen — nicht gesendet:",key);}
+      else if(verweigert)console.warn("[storage] vom Server abgelehnt — nicht gesendet:",key);
       // HORS LIGNE (P8) : la saisie n'est PAS perdue. Elle est mise en attente
       // et repartira dès le retour du réseau. Sans cette file, un Mitarbeiter
       // qui note son Tankbeleg dans un tunnel voyait son écran dire « ok » et
@@ -293,8 +343,11 @@ export async function sSet(rohKey,val){const key=echteKey(rohKey);
       // document sans fichier derrière. Ce qui ne peut pas attendre ne fait
       // pas semblant : l'appelant reçoit l'erreur, et n'écrit pas la suite.
       if(SPIEGEL_AUS(key)){console.warn("[storage] Datei nicht gesendet — kann nicht warten:",key);throw e;}
-      ausstandMerken(key,json,tot?"sitzung":"netz");
+      ausstandMerken(key,json,tot?"sitzung":verweigert?"verweigert":"netz");
       spiegel(key,json);   // l'écran garde ce que l'utilisateur vient de saisir
+      // Le refus définitif est ANNONCÉ, après la mise en file : rien n'est
+      // perdu, mais l'écran ne dira pas « enregistré » pour un « non » ferme.
+      if(verweigert){meldeSchreiben(key);throw e;}
     }
     meldeSchreiben(key);return;}
   try{localStorage.setItem(key,JSON.stringify(val));}catch{}
@@ -329,7 +382,7 @@ function ausstandMerken(key,json,grund="netz"){
   if(SPIEGEL_AUS(key))return;
   const o={...ausstandLesen()};
   // n°404 : UNE entrée par clé, et la cause de la DERNIÈRE écriture fait foi.
-  o[key]={json,ts:Date.now(),grund:grund==="sitzung"?"sitzung":"netz"};
+  o[key]={json,ts:Date.now(),grund:HALTEGRUENDE.has(grund)?grund:"netz"};
   ausstandSchreiben(o);
 }
 /** n°404 — la reconfirmation est un GESTE, jamais un effet de bord : seule
@@ -337,7 +390,7 @@ function ausstandMerken(key,json,grund="netz"){
  *  (l'écran, après que la personne a relu sa saisie) qui le dit. */
 export function ausstandBestaetigen(key){
   const o=ausstandLesen();
-  if(!o[key]||o[key].grund!=="sitzung")return false;
+  if(!o[key]||!HALTEGRUENDE.has(o[key].grund))return false;
   ausstandSchreiben({...o,[key]:{...o[key],grund:"bestaetigt"}});
   return true;
 }
@@ -353,12 +406,33 @@ export function ausstehendeSchreibungen(){
   const o=ausstandLesen();
   // n°404 : une entrée sans `grund` vient d'avant — un tunnel, elle repart seule.
   return Object.entries(o).map(([key,v])=>({key,ts:v&&v.ts||null,
-    grund:(v&&v.grund)||"netz",wartetAufBestaetigung:!!(v&&v.grund==="sitzung")}));
+    grund:(v&&v.grund)||"netz",wartetAufBestaetigung:!!(v&&HALTEGRUENDE.has(v.grund))}));
 }
 
+// 02.09.2026, agents — « ausstandSenden n'est pas réentrant : la même saisie
+// part deux fois et se compte deux fois ». `Object.keys(o)` fige l'instantané
+// de la file, et aucun verrou ne protégeait la fonction : les trois
+// déclencheurs (l'écouteur `online`, `ausstandBeimStart`, le bouton « Jetzt
+// senden ») pouvaient tomber dans le même tick — la vie d'un téléphone qui
+// sort d'un tunnel pendant que l'app se recharge. Le rejeu étant un upsert
+// INCONDITIONNEL, le second envoi ré-écrasait une écriture tierce arrivée
+// entre les deux et faisait monter la version de DEUX pas pour un seul geste
+// humain, ce que R08 §IV interdit nommément. UN SEUL envoi à la fois : celui
+// qui arrive pendant qu'un autre travaille attend son résultat et n'envoie
+// rien — il n'a donc rien envoyé à annoncer (gesendet:0).
+let versandLaeuft=null;
 /** Rejouer la file. Rendu : { gesendet, offen }. Un échec ne vide jamais la
  *  file — ce qui n'est pas parti reste, et repartira au prochain essai. */
 export async function ausstandSenden(){
+  if(versandLaeuft){
+    const r=await versandLaeuft.catch(()=>null);
+    return{gesendet:0,offen:r?r.offen:ausstehendeSchreibungen().length,
+      zurueckgehalten:r?r.zurueckgehalten:0,schonUnterwegs:true};
+  }
+  versandLaeuft=ausstandSendenIntern();
+  try{return await versandLaeuft;}finally{versandLaeuft=null;}
+}
+async function ausstandSendenIntern(){
   if(DEMO||!istTeamModus())return{gesendet:0,offen:0};
   const o=ausstandLesen();
   const keys=Object.keys(o);
@@ -368,7 +442,7 @@ export async function ausstandSenden(){
     // n°404 : ce qu'une session morte a refusé ne repart pas seul. Il reste
     // dans la file (rien n'est perdu), visible (`wartetAufBestaetigung`), et
     // part au premier `ausstandSenden` qui suit `ausstandBestaetigen(key)`.
-    if(o[key]&&o[key].grund==="sitzung"){zurueckgehalten++;continue;}
+    if(o[key]&&HALTEGRUENDE.has(o[key].grund)){zurueckgehalten++;continue;}
     try{
       await window.storage.set(key,o[key].json,true);
       sitzungWiederDa();       // ce chemin ne passe PAS par sSet : sans ceci, une

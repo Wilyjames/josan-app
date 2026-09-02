@@ -17,6 +17,17 @@
 //  la remplacer par une devinette la détruit.
 // ============================================================
 
+// 02.09.2026, agents — « la porte des adresses ne normalise pas comme le reste
+// de la maison (Unicode NFC/NFD) ». Le carnet est saisi au clavier Windows
+// (« Höchst », ö PRÉCOMPOSÉ) et le nom du chantier arrive du plan par un
+// copier-coller Excel/macOS (o + U+0308) : les deux s'affichent IDENTIQUES et
+// ne se reconnaissaient pas — la matrice disait « OHNE STARTADRESSE » alors
+// que l'adresse était enregistrée. C'est la MÊME question que pose déjà
+// `baustelleCascade.js#norm`, la norme de la maison pour un nom de chantier :
+// une seule autorité pour « ce nom désigne-t-il le même chantier ».
+const norm = (v) => String(v ?? "").replace(/\s+/g, " ").trim().toLowerCase()
+  .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
 /** L'adresse ENREGISTRÉE d'un chantier, ou "" — jamais son nom.
  *  @param {Record<string,string>} buch le carnet (stammdaten.baustellenAdr)
  *  @param {string} baustelle le nom du chantier
@@ -32,10 +43,10 @@ export function baustellenAdresse(buch, baustelle) {
   // et une clef se cherchait au caractère près. Le NOM se reconnaît sans
   // égard à la casse ni aux blancs ; l'ADRESSE, elle, reste ce qu'elle est :
   // "" quand elle manque — ce n'est pas un repli sur le nom.
-  const gesucht = String(baustelle).trim().toLowerCase();
+  const gesucht = norm(baustelle);
   if (!gesucht) return "";
   for (const [name, wert] of Object.entries(buch)) {
-    if (String(name).trim().toLowerCase() === gesucht && typeof wert === "string" && wert.trim()) return wert.trim();
+    if (norm(name) === gesucht && typeof wert === "string" && wert.trim()) return wert.trim();
   }
   return "";
 }

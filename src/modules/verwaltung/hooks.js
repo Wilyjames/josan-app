@@ -56,7 +56,9 @@ export function useVerwaltung() {
       personalakteTrennen: aktion(() => verwaltungRepository.personalakteTrennen()),
       schulungSpeichern: aktion((a) => verwaltungRepository.schulungSpeichern(a)),
       schulungLoeschen: aktion((a) => verwaltungRepository.schulungLoeschen(a)),
-      urlaubSpeichern: aktion((maId, konto) => verwaltungRepository.urlaubSpeichern(maId, konto)),
+      // 02.09.2026, agents (R04, n°227) : la correction manuelle porte le nom
+      // de qui l'a faite — l'écran le passe, le repository l'écrit et le trace.
+      urlaubSpeichern: aktion((maId, konto, akteur) => verwaltungRepository.urlaubSpeichern(maId, konto, akteur)),
       kostenSpeichern: aktion((a) => verwaltungRepository.kostenSpeichern(a)),
       kostenLoeschen: aktion((a) => verwaltungRepository.kostenLoeschen(a)),
       funktionenSetzen: aktion((maId, fn) => verwaltungRepository.funktionenSetzen(maId, fn)),

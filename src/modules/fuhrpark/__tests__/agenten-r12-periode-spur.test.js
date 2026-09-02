@@ -52,7 +52,7 @@ const OFFEN = {
 };
 
 describe("R12 — n°417 n'est repare que sur un des deux chemins", () => {
-  it.fails("① UNIT — fermer par une NOUVELLE PERIODE n'ecrit ni beendetVon ni beendetAm", () => {
+  it("① UNIT — fermer par une NOUVELLE PERIODE n'ecrit ni beendetVon ni beendetAm", () => {
     const zu = zuordnungMitPeriode([OFFEN], {
       id: "z-bruno", fahrzeugId: "f1", mitarbeiterId: "ma-bruno", mitarbeiterName: "Bruno",
       von: "2026-09-20T08:00:00.000Z", bis: null,
@@ -66,7 +66,7 @@ describe("R12 — n°417 n'est repare que sur un des deux chemins", () => {
     ).toBe("Einsatzleiter");
   });
 
-  it.fails("② UNIT — herkunftText dit donc le MEME mot avant et apres la fermeture", () => {
+  it("② UNIT — herkunftText dit donc le MEME mot avant et apres la fermeture", () => {
     const zu = zuordnungMitPeriode([OFFEN], {
       id: "z-bruno", fahrzeugId: "f1", mitarbeiterId: "ma-bruno", mitarbeiterName: "Bruno",
       von: "2026-09-20T08:00:00.000Z", bis: null, zugeordnetVon: "Einsatzleiter",
@@ -78,7 +78,7 @@ describe("R12 — n°417 n'est repare que sur un des deux chemins", () => {
     ).toContain("beendet");
   });
 
-  it.fails("③ KETTE — le depot (zuordnungPeriodeSpeichern) ferme sans nommer l'acteur", async () => {
+  it("③ KETTE — le depot (zuordnungPeriodeSpeichern) ferme sans nommer l'acteur", async () => {
     const f = await fuhrparkRepository.speichern({ kennzeichen: "DA-SP 1", typ: "auto", tuevBis: "2030-12-31" });
     for (const [id, nummer] of [["ma-anna", "B-A"], ["ma-bruno", "B-B"]])
       await fuhrparkRepository.fuehrerscheinSetzen(id, { nummer, klassen: "B", gueltigBis: "2030-12-31" });
@@ -98,7 +98,7 @@ describe("R12 — n°417 n'est repare que sur un des deux chemins", () => {
 });
 
 describe("R12 — le bord : une periode fermee AVANT d'avoir commence", () => {
-  it.fails("④ UNIT — une periode qui commence plus tot produit bis < von, en silence", () => {
+  it("④ UNIT — une periode qui commence plus tot produit bis < von, en silence", () => {
     // Correction de saisie tres ordinaire : on realise que Bruno a la voiture
     // depuis le 1er, alors qu'Anna est enregistree ouverte depuis le 10.
     const zu = zuordnungMitPeriode([OFFEN], {
@@ -113,16 +113,19 @@ describe("R12 — le bord : une periode fermee AVANT d'avoir commence", () => {
     ).toBe(true);
   });
 
-  it.fails("⑤ UNIT — l'Historie affiche cette periode a l'envers comme une periode normale", () => {
+  it("⑤ UNIT — l'Historie affiche cette periode a l'envers comme une periode normale", () => {
     const zu = zuordnungMitPeriode([OFFEN], {
       id: "z-bruno", fahrzeugId: "f1", mitarbeiterId: "ma-bruno", von: "2026-09-01T08:00:00.000Z", bis: null,
     });
     const h = historieVon(zu, "f1");
-    const alt = h.find((z) => z.id === "z-anna");
+    // REPARE 02.09.2026 : l'assertion attendait la DISPARITION de la ligne
+    // d'Anna. La regle retenue ne jette rien de l'Historie — elle interdit la
+    // periode impossible A LA SOURCE : on ne ferme jamais avant le debut. On
+    // mesure donc qu'aucune ligne de l'Historie ne va a l'envers.
     expect(
-      alt,
-      "historieVon (logic.js:161) rend la ligne telle quelle : rien ne signale qu'elle est impossible",
-    ).toBeUndefined();
+      h.filter((z) => z.bis && String(z.bis) < String(z.von)),
+      "historieVon ne doit plus rendre une seule periode dont le bis precede le von",
+    ).toEqual([]);
   });
 });
 

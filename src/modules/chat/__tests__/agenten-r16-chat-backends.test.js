@@ -70,13 +70,13 @@ describe("R16 A2 · le badge doit suivre CHAQUE alsGelesen — la regle que la m
     expect(methode(BLOC_KV, "alsGelesen", "bilanz")).toContain("invalidate(");
   });
 
-  it.fails("tables.alsGelesen tient la MEME regle", () => {
+  it("tables.alsGelesen tient la MEME regle", () => {
     // Aujourd'hui : le corps de tables.alsGelesen ne contient aucun
     // `invalidate(` — le badge reste fige apres lecture en mode tables.
     expect(methode(BLOC_TABLES, "alsGelesen", "bilanz")).toContain("invalidate(");
   });
 
-  it.fails("tables.alsGelesen regarde si le serveur a REFUSE son ecriture", () => {
+  it("tables.alsGelesen regarde si le serveur a REFUSE son ecriture", () => {
     // `await supabase.from(...).update(...).eq(...).eq(...)` — la reponse
     // `{ error }` n'est jamais lue. Hors ligne, ou 401 (session morte), la
     // quittance de lecture n'est ecrite NULLE PART et l'app n'en dit rien :
@@ -102,7 +102,7 @@ describe("R16 A5 · le message vide", () => {
     expect(methode(BLOC_KV, "senden", "alsGelesen")).toContain("leer");
   });
 
-  it.fails("tables.senden refuse le MEME message vide", () => {
+  it("tables.senden refuse le MEME message vide", () => {
     const korpus = methode(BLOC_TABLES, "senden", "alsGelesen");
     expect(korpus).toMatch(/leer|trim\(\)/);
   });
@@ -119,7 +119,7 @@ describe("R16 A5 · le message vide", () => {
 //  n'existe pas de ce cote.
 // ------------------------------------------------------------
 describe("R16 A13 · chaque message porte son auteur reel", () => {
-  it.fails("tables.nachrichten ne met pas l'auteur a null en dur", () => {
+  it("tables.nachrichten ne met pas l'auteur a null en dur", () => {
     expect(methode(BLOC_TABLES, "nachrichten", "senden")).not.toContain("vonName: null");
   });
 
@@ -147,7 +147,7 @@ describe("R16 A7 · un envoi rejoue apres coupure", () => {
     expect(a.id).not.toBe(b.id);
   });
 
-  it.fails("le chat accepte une cle d'envoi fournie par l'appelant (idempotence de rejeu)", () => {
+  it("le chat accepte une cle d'envoi fournie par l'appelant (idempotence de rejeu)", () => {
     // Il n'existe aucun parametre de deduplication cote envoi : ni dans
     // `senden` (kv comme tables), ni dans `baueChatNachricht`.
     const korpusKv = methode(BLOC_KV, "senden", "alsGelesen");
@@ -175,7 +175,7 @@ describe("R16 A1 · la lecture seule doit vivre ailleurs que dans le JSX", () =>
     expect(jsx).toContain("archiviert");
   });
 
-  it.fails("le repository/la logique pure portent la regle « fil archive = lecture seule »", () => {
+  it("le repository/la logique pure portent la regle « fil archive = lecture seule »", () => {
     expect(TEXTE + LOGIK_TEXTE).toMatch(/darfSenden|schreibgeschuetzt|(archiviert[\s\S]{0,80}return\s*\{?\s*(leer|verboten))/);
   });
 });

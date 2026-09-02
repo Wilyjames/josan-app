@@ -31,6 +31,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import process from "node:process";
 import { csvDatev, csvMonat, mitAbzuegen } from "../logic.js";
+import { lohnDateiname } from "../../../lib/export/brand.js";
 
 const SRC = readFileSync(new URL("../components/LohnBereich.jsx", import.meta.url), "utf8");
 
@@ -55,46 +56,57 @@ describe("R01 · KETTE · le nom des fichiers de paie", () => {
     expect(SRC).toContain('lohnDateiname("DATEV_Lohn", "monat", mk)');
   });
 
-  it.fails("① la sixieme porte fabrique son nom a la main, hors de lohnDateiname", () => {
-    // Mesure : le nom est un gabarit litteral dans le composant.
-    expect(SRC).toContain("`Josan_Verlauf_${name}_${periode}.csv`");
+  // 02.09.2026, reparation : la sixieme porte passe par lohnDateiname. La
+  // mesure du gabarit litteral n'a plus d'objet — on mesure l'inverse.
+  it("① la sixieme porte passe elle aussi par lohnDateiname", () => {
+    expect(SRC).not.toContain("`Josan_Verlauf_${name}_${periode}.csv`");
+    expect(SRC).toContain('lohnDateiname(`Verlauf_${name}`, "monat", periodenKey(anker, periode))');
     // Un seul endroit nomme les fichiers du Lohn — sinon la regle se reperd.
-    const appels = SRC.split(/\n/).filter((l) => l.includes("ladeCsv("));
+    // (La DEFINITION de ladeCsv n'est pas un appel : elle nomme son parametre
+    // `name`, et l'inclure faisait echouer la mesure sans rien mesurer.)
+    const appels = SRC.split(/\n/)
+      .filter((l) => l.includes("ladeCsv(") && !/function ladeCsv/.test(l));
+    expect(appels).toHaveLength(3);
     expect(appels.every((l) => /ladeCsv\(datei/.test(l)
       && !/`Josan_/.test(SRC.slice(SRC.indexOf(l) - 200, SRC.indexOf(l))))).toBe(true);
   });
 
-  it.fails("② deux mois du meme homme sortent sous le MEME nom de fichier", () => {
-    // `periode` vaut le MODE (« monat »), jamais le mois : le nom ne peut pas
-    // distinguer aout de septembre, alors que le temoin voisin le sait
-    // (`zeitraum: periodenKey(anker, periode)`).
-    const gabarit = "`Josan_Verlauf_${name}_${periode}.csv`";
-    expect(SRC).toContain(gabarit);
+  // 02.09.2026, reparation : le nom porte desormais la PERIODE (periodenKey),
+  // comme le temoin voisin, et passe par la porte des noms qui nettoie. On
+  // mesure donc le nom PRODUIT, pas le texte de la source.
+  it("② deux mois du meme homme sortent sous deux noms distincts et propres", () => {
     expect(SRC).toContain("zeitraum: periodenKey(anker, periode)");
-    // Le nom du fichier doit porter la meme periode que la trace.
-    expect(SRC).toContain("`Josan_Verlauf_${name}_${periodenKey(anker, periode)}.csv`");
+    const aout = lohnDateiname("Verlauf_Hans Müller", "monat", "2026-08");
+    const sept = lohnDateiname("Verlauf_Hans Müller", "monat", "2026-09");
+    expect(aout).not.toBe(sept);
+    expect(aout).toBe("Josan_Verlauf_Hans-M-ller_2026-08.csv");
+    // Le nom est nettoye : un « / » ou un « ; » n'entre plus dans le download.
+    expect(lohnDateiname("Verlauf_A/B;C", "monat", "2026-08"))
+      .toBe("Josan_Verlauf_A-B-C_2026-08.csv");
   });
 });
 
 describe("R01 · A5 · les bords d'un champ texte dans le fichier DATEV", () => {
-  it.fails("③ un retour chariot dans un nom coupe la ligne du fichier DATEV", () => {
+  // 02.09.2026, reparation : \r est neutralise comme ; \n et " — la mesure
+  // « le \r survit » devient donc son contraire.
+  it("③ un retour chariot dans un nom ne coupe plus la ligne du fichier DATEV", () => {
     const csv = csvDatev(einMann("Meier\rSchmidt"), { mitarbeiter: [] }, null);
-    // Mesure : le \r survit a `replace(/[;\n"]/g, " ")`.
-    expect(csv).toContain("\r");
+    expect(csv).not.toContain("\r");
     // Un lecteur CSV qui coupe sur \r y voit une ligne de plus.
     const zeilenLf = csv.split("\n").filter(Boolean).length;
     const zeilenCr = csv.split(/\r\n|\r|\n/).filter(Boolean).length;
     expect(zeilenCr).toBe(zeilenLf);
   });
 
-  it.fails("④ un nom qui commence par « = » sort en formule vivante dans les deux CSV", () => {
+  // 02.09.2026, reparation : le champ texte est desamorce par une apostrophe
+  // (convention des tableurs) dans les DEUX portes.
+  it("④ un nom qui commence par « = » ne sort plus en formule vivante", () => {
     const nom = "=1+1";
     const datev = csvDatev(einMann(nom), { mitarbeiter: [] }, null);
     const monat = csvMonat(einMann(nom), { mitarbeiter: [] }, null);
-    // Mesure : le champ part tel quel (csvDatev) ou simplement entre
-    // guillemets (csvMonat) — dans les deux cas le tableur l'evalue.
-    expect(datev.split("\n")[1].startsWith("=1+1;")).toBe(true);
-    expect(monat.split("\n")[1].startsWith('"=1+1";')).toBe(true);
+    expect(datev.split("\n")[1].startsWith("'=1+1;")).toBe(true);
+    expect(monat.split("\n")[1].startsWith('"\'=1+1";')).toBe(true);
+    expect(monat.split("\n")[1].startsWith('"=')).toBe(false);
     // Un champ texte d'un fichier comptable ne doit jamais s'ouvrir en formule.
     expect(datev.split("\n")[1].startsWith("=")).toBe(false);
   });

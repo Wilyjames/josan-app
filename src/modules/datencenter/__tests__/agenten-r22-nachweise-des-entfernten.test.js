@@ -76,12 +76,12 @@ describe("R22 · A9 — la colonne « Wer » nomme quelqu'un", () => {
     expect(einNachweis().qualis[0].von).toBe("Disposition");
   });
 
-  it.fails("le document rend l'auteur du Nachweis, pas sa désignation", () => {
+  it("le document rend l'auteur du Nachweis, pas sa désignation", () => {
     const d = sammleDokumente(einNachweis());
     expect(d[0].wer, "wer porte la Bezeichnung du certificat").toBe("Disposition");
   });
 
-  it.fails("chercher l'auteur ramène la pièce", () => {
+  it("chercher l'auteur ramène la pièce", () => {
     const d = sammleDokumente(einNachweis());
     expect(filtereDokumente(d, { suche: "Disposition" })).toHaveLength(1);
   });
@@ -102,12 +102,12 @@ describe("R22 · A9 — la colonne « Wer » nomme quelqu'un", () => {
 //  s'il est encore valable.
 // ------------------------------------------------------------
 describe("R22 · A12 — un document du centre porte une date", () => {
-  it.fails("le Nachweis a une date", () => {
+  it("le Nachweis a une date", () => {
     const d = sammleDokumente(einNachweis());
     expect(d[0].datum, "q.erstellt n'existe pas dans state:qualis").not.toBeNull();
   });
 
-  it.fails("… et il ne tombe donc pas systématiquement sous une pièce ancienne", () => {
+  it("… et il ne tombe donc pas systématiquement sous une pièce ancienne", () => {
     const d = sammleDokumente({
       ...einNachweis(),
       lohn: [{ id: "l1", fileId: "f1", fname: "Lohn 01/2024.pdf", ts: "2024-01-31T00:00:00Z" }],
@@ -149,7 +149,11 @@ describe("R22 · A10 — le retrait atteint TOUTES les tables qui portent l'homm
     expect(APP).toContain("{sd.mitarbeiter.map(m=><option key={m.id} value={m.id}>{m.name}</option>)}");
   });
 
-  it.fails("le retrait d'un homme atteint aussi ses Nachweise (state:qualis)", () => {
+  // 02.09.2026 — réparé HORS de ce module : `verwaltungRepository`
+  // (`mitarbeiterEntfernt`) archive désormais aussi les Nachweise, décision de
+  // Wilfrid « les 245 ». La preuve est retournée ici parce que le banc vit
+  // dans le Datencenter, mais le geste appartient à la Verwaltung.
+  it("le retrait d'un homme atteint aussi ses Nachweise (state:qualis)", () => {
     expect(VERWALTUNG_REPO + APP, "aucun geste de retrait ne nomme state:qualis")
       .toMatch(/mitarbeiterEntfernt[\s\S]{0,1200}qualis/);
   });

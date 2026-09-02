@@ -16,8 +16,10 @@
 import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { backendFuer } from "../../data/backendFlag.js";
-import { baueChatNachricht, sortNachrichten, chatBilanz, maBaustellen, direktKonvId } from "./logic.js";
-import { slug, gleicherName } from "../../lib/format.js";
+import { baueChatNachricht, sortNachrichten, chatBilanz, maBaustellen, direktKonvId,
+  darfSenden, konvArchiviert, nachrichtLeer } from "./logic.js";
+import { slug, clean, gleicherName } from "../../lib/format.js";
+import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 
 export const CHAT_KONV_KEY = (konvId) => "chat:konv:" + konvId;
 export const chatQK = (konvId) => ["chat", konvId];
@@ -37,6 +39,16 @@ function invalidate(konvId) {
   } catch { /* hors React */ }
 }
 
+// Q31 (« Un envoi rejoué après coupure fabrique un second message »,
+// 02.09.2026, agents — Wilfrid a tranché : bug franc) : le message DÉJÀ posé
+// sous CETTE clé d'envoi, s'il existe. C'est la mémoire du rejeu, côté client :
+// même clé = même message, jamais un second.
+function schonGesendet(store, schluessel) {
+  const k = clean(schluessel);
+  if (!k) return null;
+  return ((store && store.messages) || []).find((m) => m && m.sendeSchluessel === k) || null;
+}
+
 // ============================================================
 //  Backend KV (sert aussi la démo, en mémoire) — RÉTROCOMPAT : n'écrit jamais
 //  state:msgs / chat:{tag} (clés v1 intactes) ; namespace neuf `chat:konv:*`.
@@ -46,9 +58,14 @@ const kv = {
     return sortNachrichten(await sGet(CHAT_KONV_KEY(konvId), { messages: [] }));
   },
   async senden(konvId, msg) {
-    const t = String((msg && msg.text) || "").trim();
-    if (!t && !(msg && (msg.dateiName || msg.dateiId))) return { leer: true };
+    // A5 — la règle du vide est PURE depuis le 02.09.2026 (les deux backends
+    // la tiennent, au lieu de ce seul bloc).
+    if (nachrichtLeer(msg)) return { leer: true };
     const store = await sGet(CHAT_KONV_KEY(konvId), { messages: [] });
+    // Q31, 02.09.2026 (agents) : même `sendeSchluessel` = même message. Le
+    // rejeu après coupure rend ce qui est déjà posé, il n'en pose pas un second.
+    const schon = schonGesendet(store, msg && msg.sendeSchluessel);
+    if (schon) return { msg: schon, doppelt: true };
     const neu = baueChatNachricht(msg);
     const messages = [...((store && store.messages) || []), neu].slice(-CHAT_MAX);
     await sSet(CHAT_KONV_KEY(konvId), { ...store, messages });
@@ -143,32 +160,71 @@ async function konvUuid(konvId) {
   return uuid;
 }
 
+// A13 (« En mode tables, le message perd son auteur réel », 02.09.2026,
+// agents) : `profiles` ne porte pas de nom — il porte `mitarbeiter_id`, et le
+// NOM est celui des Stammdaten (l'unique autorité, n°320/321). À défaut,
+// l'e-mail du compte : jamais `null`, jamais une bulle anonyme.
+async function autorNamen(zeilen) {
+  const namen = new Map();
+  if (!(zeilen || []).some((r) => r && r.autor_id)) return namen;
+  const sd = await sGet(STAMMDATEN_KEY, null);
+  const liste = (sd && sd.mitarbeiter) || [];
+  for (const r of zeilen || []) {
+    if (!r || !r.autor_id || namen.has(r.autor_id)) continue;
+    const p = r.autor || null;
+    const maId = p && p.mitarbeiter_id;
+    const ma = maId ? liste.find((m) => m && String(m.id) === String(maId)) : null;
+    namen.set(r.autor_id, (ma && ma.name) || (p && p.email) || "");
+  }
+  return namen;
+}
+
 const tables = {
   async nachrichten(konvId) {
     const kid = await konvUuid(konvId);
     if (!kid) return kv.nachrichten(konvId); // pas de fil tables → KV
     const supabase = await sb();
     const { data, error } = await supabase.from("nachrichten")
-      .select("id,konversation_id,autor_id,text,datei_id,gepinnt,created_at")
+      .select("id,konversation_id,autor_id,text,datei_id,gepinnt,created_at,autor:profiles(id,email,mitarbeiter_id)")
       .eq("konversation_id", kid)
       .order("created_at", { ascending: true })
       .limit(CHAT_MAX);
     if (error) throw new Error("nachrichten: " + error.message);
+    // A13, 02.09.2026 (agents) : l'auteur était écrit EN DUR à `null` ici, et
+    // l'écran affichait une colonne de bulles sans nom ni initiales. Le nom
+    // vient maintenant du compte auteur ; `gelesenVon` reste vide côté tables
+    // (la lecture y est datée par personne dans konversation_teilnehmer, pas
+    // message par message).
+    const namen = await autorNamen(data);
     return (data || []).map((r) => ({
-      id: r.id, text: r.text || "", vonId: r.autor_id, vonName: null,
+      id: r.id, text: r.text || "", vonId: r.autor_id, vonName: namen.get(r.autor_id) || "—",
       ts: r.created_at, dateiName: r.datei_id ? "Datei" : null, gepinnt: !!r.gepinnt, gelesenVon: [],
     }));
   },
   async senden(konvId, msg) {
+    // A5, 02.09.2026 (agents) : le même message vide était refusé en `kv` et
+    // passait ici — une bulle vide dans le fil de toute l'équipe. Même règle,
+    // pure, pour les deux backends.
+    if (nachrichtLeer(msg)) return { leer: true };
     const kid = await konvUuid(konvId);
     if (!kid) return kv.senden(konvId, msg); // pas de fil tables → KV
+    // Q31, 02.09.2026 (agents) : le miroir KV est écrit à CHAQUE envoi tables,
+    // c'est donc lui qui garde la mémoire des `sendeSchluessel`. Un rejeu après
+    // coupure y retrouve son message au lieu d'en insérer un second.
+    const schluessel = clean(msg && msg.sendeSchluessel);
+    if (schluessel) {
+      const schon = schonGesendet(await sGet(CHAT_KONV_KEY(konvId), { messages: [] }), schluessel);
+      if (schon) return { msg: schon, doppelt: true };
+    }
     const supabase = await sb();
     const zeile = { konversation_id: kid, text: (msg && msg.text) || null };
     if (msg && msg.dateiId) zeile.datei_id = msg.dateiId;
     const { error } = await supabase.from("nachrichten").insert(zeile); // autor forcé par trigger
     if (error) throw new Error("nachrichten (senden): " + error.message);
     // Miroir KV best-effort (rollback d'équipe possible sans perte de fil).
-    kv.senden(konvId, msg).catch(() => { /* le fil tables reste la référence */ });
+    // ATTENDU depuis le 02.09.2026 (Q31) : non attendu, il échappait à la file
+    // d'écritures sérialisées (l.271) et deux envois rapprochés en perdaient un.
+    await kv.senden(konvId, msg).catch(() => { /* le fil tables reste la référence */ });
     invalidate(konvId);
     return { ok: true };
   },
@@ -179,9 +235,17 @@ const tables = {
     const { data: auth } = await supabase.auth.getUser();
     const uid = auth && auth.user && auth.user.id;
     if (!uid) return;
-    await supabase.from("konversation_teilnehmer")
+    // « La quittance de lecture valide seule hors-ligne / en 401 » (02.09.2026,
+    // agents) : la réponse { error } n'était jamais lue — hors ligne ou session
+    // morte, l'écran se comportait comme si tout était lu et RIEN n'était écrit.
+    // Famille du n°339, déjà payée côté sGet.
+    const { error } = await supabase.from("konversation_teilnehmer")
       .update({ letzte_lesung_am: new Date().toISOString() })
       .eq("konversation_id", kid).eq("profil_id", uid);
+    if (error) throw new Error("alsGelesen: " + error.message);
+    // « Le badge de non-lus ne redescend jamais après lecture » (02.09.2026,
+    // agents) : la règle écrite l.34-37 vaut pour LES DEUX backends.
+    invalidate(konvId);
   },
   async bilanz(konvId, michId) {
     const kid = await konvUuid(konvId);
@@ -190,13 +254,17 @@ const tables = {
     const supabase = await sb();
     const { data: auth } = await supabase.auth.getUser();
     const uid = auth && auth.user && auth.user.id;
-    const { data: t } = await supabase.from("konversation_teilnehmer")
+    const { data: t, error: lesungFehler } = await supabase.from("konversation_teilnehmer")
       .select("letzte_lesung_am").eq("konversation_id", kid).eq("profil_id", uid).maybeSingle();
+    if (lesungFehler) throw new Error("bilanz (lesung): " + lesungFehler.message);
     const seit = t && t.letzte_lesung_am;
     let q = supabase.from("nachrichten").select("id", { count: "exact", head: true })
       .eq("konversation_id", kid).neq("autor_id", uid);
     if (seit) q = q.gt("created_at", seit);
-    const { count } = await q;
+    // 02.09.2026 (agents) : un `count` undefined (requête refusée) devenait
+    // « zéro non-lu ». Un refus n'est pas un zéro — on le dit.
+    const { count, error: zaehlFehler } = await q;
+    if (zaehlFehler) throw new Error("bilanz (nachrichten): " + zaehlFehler.message);
     return { gesamt: 0, ungelesen: count || 0 };
   },
   /** TABLES : résout l'uuid de la konversation du Schicht (créée par trigger). */
@@ -223,7 +291,19 @@ const backends = { kv, tables };
 
 const _chatRepositoryRoh = {
   async nachrichten(konvId) { return backends[chatBackend()].nachrichten(konvId); },
-  async senden(konvId, msg) { return backends[chatBackend()].senden(konvId, msg); },
+  /** Q30 (« La lecture seule (vue empruntée R6, fil archivé) n'existe qu'à
+   *  l'écran », 02.09.2026, agents — Wilfrid a tranché : bug franc). La garde
+   *  de MaChatSchichten.jsx vit AUSSI ici, donc pour les deux backends et pour
+   *  tout appelant (autre écran, rejeu, vue empruntée qui oublie `nurLesen`).
+   *  `konvArchiviert` ne rend `true` que sur un id à semaine datable : on ne
+   *  refuse que ce qu'on SAIT fermé. */
+  async senden(konvId, msg, optionen) {
+    const verdikt = darfSenden(
+      { archiviert: konvArchiviert(konvId) === true },
+      { nurLesen: !!(optionen && optionen.nurLesen) });
+    if (!verdikt.ok) return { verboten: verdikt.grund };
+    return backends[chatBackend()].senden(konvId, msg);
+  },
   async alsGelesen(konvId, michId) { return backends[chatBackend()].alsGelesen(konvId, michId); },
   async bilanz(konvId, michId) { return backends[chatBackend()].bilanz(konvId, michId); },
   async schichtKonvId(schicht) { return backends[chatBackend()].schichtKonvId(schicht); },

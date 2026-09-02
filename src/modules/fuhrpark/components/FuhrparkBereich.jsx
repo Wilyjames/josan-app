@@ -442,7 +442,12 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
   const periodeSpeichern = async () => {
     if (sperre) return toast && toast(tt(sperre), "err");
     if (fsRefus(pMa)) return;
-    const fehler = zuordnungPeriodeFehler({ mitarbeiterId: pMa, von: pVon, bis: pBis || null });
+    // 02.09.2026, agents — « Deux Zuordnungen concurrentes sur le même véhicule
+    // le même jour » : l'écran validait sans jamais regarder les périodes déjà
+    // posées, le créneau pris lui était invisible. Il les passe désormais, comme
+    // le dépôt, et refuse AVANT l'aller-retour (DOSSIER R12 §IV).
+    const fehler = zuordnungPeriodeFehler({ mitarbeiterId: pMa, von: pVon, bis: pBis || null,
+      fahrzeugId: f.id, zuordnungen });
     if (fehler) return toast && toast(tt(fehler), "warn");
     setBusy(true);
     try {
@@ -835,8 +840,12 @@ function ProtokollTab({ fp, mitarbeiter, toast }) {
       </div>
     </section>
     <ProtokollListe fp={fp} toast={toast} />
+    {/* Q58 (02.09.2026) : la Rückgabe ne se signe plus par n'importe qui. Cet
+        écran EST celui du Fuhrpark (il porte déjà wer="Fuhrpark-Manager") — il
+        nomme donc son rôle, et le flux QR self-service, lui, ne le nomme pas :
+        là-bas, seul le conducteur courant peut signer. */}
     {protFz && <FahrzeugProtokollSheet fahrzeug={protFz} fp={fp} mitarbeiter={mitarbeiter}
-      wer="Fuhrpark-Manager" toast={toast} onClose={() => setProtFz(null)} />}
+      wer="Fuhrpark-Manager" rolle="fuhrpark" toast={toast} onClose={() => setProtFz(null)} />}
     {postfach && <FahrzeugPostfach f={postfach.f} fp={fp} wer="Fuhrpark-Manager"
       artStart={postfach.artStart} toast={toast} onClose={() => setPostfach(null)} />}
   </>);
@@ -962,8 +971,12 @@ function ZuordnungTab({ fp, mitarbeiter, toast, akteur }) {
       </div>
     </section>
     <ProtokollListe fp={fp} toast={toast} />
+    {/* Q58 (02.09.2026) : la Rückgabe ne se signe plus par n'importe qui. Cet
+        écran EST celui du Fuhrpark (il porte déjà wer="Fuhrpark-Manager") — il
+        nomme donc son rôle, et le flux QR self-service, lui, ne le nomme pas :
+        là-bas, seul le conducteur courant peut signer. */}
     {protFz && <FahrzeugProtokollSheet fahrzeug={protFz} fp={fp} mitarbeiter={mitarbeiter}
-      wer="Fuhrpark-Manager" toast={toast} onClose={() => setProtFz(null)} />}
+      wer="Fuhrpark-Manager" rolle="fuhrpark" toast={toast} onClose={() => setProtFz(null)} />}
     {postfach && <FahrzeugPostfach f={postfach.f} fp={fp} wer="Fuhrpark-Manager"
       artStart={postfach.artStart} toast={toast} onClose={() => setPostfach(null)} />}
   </>);

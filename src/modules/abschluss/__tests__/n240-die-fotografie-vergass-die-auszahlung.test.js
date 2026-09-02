@@ -43,6 +43,11 @@ vi.mock("../../../lib/storage.js", () => ({
   sGet: async (k, d) => (MEM.has(k) ? MEM.get(k) : d),
   sSet: async (k, v) => { MEM.set(k, v); return v; },
   seriellesRepository: (_key, roh) => roh,
+  // 02.09.2026, agents : la clôture écrit désormais sa ligne au Verlauf de la
+  // maison (n°158). `logEreignis` sérialise sur la clé du journal — le faux
+  // magasin doit donc offrir ce verrou-là aussi, sinon l'E/S simulée casse un
+  // geste qui, lui, est réel.
+  sSeriell: async (_k, fn) => fn(),
 }));
 
 const { abschlussRepository } = await import("../repository.js");

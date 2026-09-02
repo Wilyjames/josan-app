@@ -23,8 +23,9 @@ import path from "node:path";
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { setDemo, MEM, sGet, sSet } from "../../../lib/storage.js";
 import { anschlaegeRepository, ANSCHLAEGE_KEY, LESUNGEN_KEY } from "../repository.js";
-import { baueAnschlag, istGueltig, migriereBrett, anschlaegeFuer, alleAnschlaege, lesungenBilanz } from "../logic.js";
+import { baueAnschlag, istGueltig, migriereBrett, anschlaegeFuer, alleAnschlaege, lesungenBilanz, anschlagZiel } from "../logic.js";
 import { anschlagNotif } from "../../notifications/ereignisse.js";
+import { EVENTLOG_KEY } from "../../../lib/verlauf.js";
 
 const HOOKS_TEXTE = readFileSync(
   path.join(process.cwd(), "src", "modules", "anschlaege", "hooks.js"), "utf8");
@@ -64,23 +65,28 @@ describe("R16 A13 · l'Aushang publie doit arriver a la cloche avec SON id", () 
     expect(r.id).toBeUndefined();
   });
 
-  it("mesure : la ligne de cablage lit `r.id`, pas `r.anschlag.id` (source, verbatim)", () => {
-    expect(HOOKS_TEXTE).toContain("id: (r && r.id) || payload.id");
+  // 02.09.2026, reparation : la ligne de cablage ne recopie plus le retour du
+  // magasin a la main — elle appelle `anschlagZiel` (logic.js), ce que le banc
+  // peut donc EXECUTER au lieu de le rejouer de memoire.
+  it("mesure : la ligne de cablage passe par anschlagZiel (source, verbatim)", () => {
+    expect(HOOKS_TEXTE).toContain("const cible = anschlagZiel(payload, r);");
+    expect(HOOKS_TEXTE).not.toContain("id: (r && r.id) || payload.id");
   });
 
-  it.fails("la cible envoyee a la cloche porte l'id de l'annonce qui vient d'etre ecrite", async () => {
+  it("la cible envoyee a la cloche porte l'id de l'annonce qui vient d'etre ecrite", async () => {
     const payload = { titel: "Betriebsversammlung", text: "Freitag 15:00", zielgruppe: "alle" };
     const r = await anschlaegeRepository.erstellen(payload);
-    // La ligne exacte de hooks.js l.82, rejouee sur le retour REEL.
-    const cible = { ...(r || {}), ...payload, id: (r && r.id) || payload.id };
+    // Le cablage REEL de hooks.js, execute sur le retour REEL.
+    const cible = anschlagZiel(payload, r);
     expect(cible.id).toBe(r.anschlag.id);
   });
 
-  it.fails("la cloche du Brett a donc un id deterministe (republier REMPLACE, banc n°52 ⑬)", async () => {
+  it("la cloche du Brett a donc un id deterministe (republier REMPLACE, banc n°52 ⑬)", async () => {
     const payload = { titel: "Betriebsversammlung", text: "Freitag 15:00" };
     const r = await anschlaegeRepository.erstellen(payload);
-    const cible = { ...(r || {}), ...payload, id: (r && r.id) || payload.id };
+    const cible = anschlagZiel(payload, r);
     expect(typeof anschlagNotif("ma:daniel", cible).id).toBe("string");
+    expect(anschlagNotif("ma:daniel", cible).id).toBe("anschlag:" + r.anschlag.id + ":ma:daniel");
   });
 
   it("mesure : sans id, la cloche AJOUTE au lieu de remplacer (source, verbatim)", () => {
@@ -113,12 +119,12 @@ describe("R16 A5 · l'annonce vide", () => {
     expect(jsx).toContain("if (!titel.trim() && !text.trim())");
   });
 
-  it.fails("le repository refuse le MEME vide (sa garde `leer` doit pouvoir se declencher)", async () => {
+  it("le repository refuse le MEME vide (sa garde `leer` doit pouvoir se declencher)", async () => {
     const r = await anschlaegeRepository.erstellen({ titel: "", text: "" });
     expect(r.leer).toBe(true);
   });
 
-  it.fails("et rien n'est ecrit au magasin des Anschlaege", async () => {
+  it("et rien n'est ecrit au magasin des Anschlaege", async () => {
     await anschlaegeRepository.erstellen({ titel: "   ", text: "" });
     const store = await sGet(ANSCHLAEGE_KEY, { items: [] });
     expect(store.items.length).toBe(0);
@@ -138,7 +144,7 @@ describe("R16 A10 · la retention evince une annonce et abandonne ses quittances
   beforeEach(frischerLaden);
   afterEach(() => { setDemo(false); });
 
-  it.fails("la 201e publication n'abandonne pas les quittances de la 1re", async () => {
+  it("la 201e publication n'abandonne pas les quittances de la 1re", async () => {
     const items = Array.from({ length: 200 }, (_, i) =>
       baueAnschlag({ id: "an-alt-" + i, titel: "Aushang " + i, ts: "2026-01-01T00:00:0" + (i % 10) + ".000Z" }));
     await sSet(ANSCHLAEGE_KEY, { items });
@@ -156,38 +162,68 @@ describe("R16 A10 · la retention evince une annonce et abandonne ses quittances
 });
 
 // ------------------------------------------------------------
-//  A10 (2) · CE QUE LA SUPPRESSION EMPORTE — QUESTION DE REGLE
+//  A10 (2) · CE QUE LA SUPPRESSION EMPORTE — REGLE TRANCHEE
 //
-//  repository.js l.52-53 : `loeschen` efface aussi `lesungen[id]`.
-//  Le dossier R16 A10 dit l'inverse : « l'anschlag retire et ses signatures
-//  (GARDEES : elles datent un fait) ». Une signature « gelesen und
-//  verstanden » est un acte date d'une personne ; l'effacer efface la
-//  preuve qu'elle avait lu. C'est une REGLE de fond — Wilfrid tranche.
+//  02.09.2026 — decision de Wilfrid, les 245 : retirer un Aushang GARDE ses
+//  signatures (elles datent un fait) et ecrit au Verlauf.
+//
+//  ANCIENNE REGLE REMPLACEE : `loeschen` effacait aussi `lesungen[id]`
+//  (`if (les && les[id]) { … delete rest[id]; await sSet(LESUNGEN_KEY, rest); }`)
+//  et son en-tete l'assumait — « Supprimer une annonce (+ ses accuses) ».
+//  Le dossier R16 A10 disait deja l'inverse mot pour mot : « l'anschlag
+//  retire et ses signatures (GARDEES : elles datent un fait) ». Une signature
+//  « gelesen und verstanden » est un acte DATE d'une personne NOMMEE : elle
+//  ne dit pas que l'annonce existe, elle dit que Daniel a lu l'obligation de
+//  port des EPI le 01.09 a 07:00. Et le retrait lui-meme ne laissait aucune
+//  trace de QUI ni de QUAND (A15). Les deux bancs ci-dessous fixent la regle
+//  neuve ; le premier, qui mesurait l'ancienne, mesure desormais la nouvelle.
 // ------------------------------------------------------------
 describe("R16 A10 · la suppression d'un Aushang et ses signatures (regle)", () => {
   beforeEach(frischerLaden);
   afterEach(() => { setDemo(false); });
 
-  it("mesure : aujourd'hui, supprimer l'annonce efface aussi les signatures", async () => {
+  // Ce banc protegeait l'ancienne regle (« supprimer l'annonce efface aussi
+  // les signatures »). Il n'est pas supprime : il est retourne sur la
+  // decision du 02.09.2026, et garde le meme scenario PSA-Pflicht.
+  it("mesure : supprimer l'annonce ne touche plus aux signatures (02.09.2026, les 245)", async () => {
     const r = await anschlaegeRepository.erstellen({ titel: "PSA-Pflicht", text: "ab Montag" });
     const id = r.anschlag.id;
     await anschlaegeRepository.alsGelesen({ id, leserId: "p-daniel", wann: "2026-09-01T07:00:00.000Z" });
     await anschlaegeRepository.loeschen({ id });
     const lesungen = await sGet(LESUNGEN_KEY, {});
-    expect(lesungen[id]).toBeUndefined();
+    expect(lesungen[id]).toBeDefined();
   });
 
-  it.fails("dossier R16 A10 : les signatures sont GARDEES — elles datent un fait", async () => {
+  it("dossier R16 A10 : les signatures sont GARDEES — elles datent un fait", async () => {
     const r = await anschlaegeRepository.erstellen({ titel: "PSA-Pflicht", text: "ab Montag" });
     const id = r.anschlag.id;
     await anschlaegeRepository.alsGelesen({ id, leserId: "p-daniel", wann: "2026-09-01T07:00:00.000Z" });
     await anschlaegeRepository.loeschen({ id });
     const lesungen = await sGet(LESUNGEN_KEY, {});
     expect(lesungen[id] && lesungen[id]["p-daniel"]).toBe("2026-09-01T07:00:00.000Z");
+    // et l'annonce, elle, a bien quitte le Brett
+    const store = await sGet(ANSCHLAEGE_KEY, { items: [] });
+    expect(store.items.some((a) => a.id === id)).toBe(false);
   });
 
-  it.fails("et la suppression laisse une trace au Verlauf (qui a retire quoi, quand)", () => {
-    // `loeschen` ecrit deux cles KV et n'appelle ni eventlog ni journal.
+  it("et la suppression laisse une trace au Verlauf (qui a retire quoi, quand)", async () => {
+    const r = await anschlaegeRepository.erstellen({ titel: "PSA-Pflicht", text: "ab Montag" });
+    const id = r.anschlag.id;
+    await anschlaegeRepository.alsGelesen({ id, leserId: "p-daniel", wann: "2026-09-01T07:00:00.000Z" });
+    await anschlaegeRepository.loeschen({ id, von: "Miriam", vonRolle: "dispo" });
+
+    const log = await sGet(EVENTLOG_KEY, []);
+    const ev = log.filter((e) => e.domaene === "anschlaege" && e.aktion === "geloescht").pop();
+    expect(ev).toBeTruthy();
+    expect(ev.akteur).toBe("Miriam");        // QUI
+    expect(typeof ev.ts).toBe("string");     // QUAND
+    expect(ev.ref).toBe(id);                 // QUOI
+    // combien de signatures ce retrait laisse debout
+    expect(ev.details.unterschriften).toBe(1);
+    expect(ev.details.signaturenBehalten).toBe(true);
+  });
+
+  it("la source de `loeschen` nomme bien le journal (verbatim)", () => {
     expect(REPO_TEXTE.slice(REPO_TEXTE.indexOf("async loeschen("), REPO_TEXTE.indexOf("async alsGelesen(")))
       .toMatch(/eventlog|verlauf|journal|protokoll/i);
   });
@@ -224,11 +260,11 @@ describe("R16 A12 · la date de fin d'un Aushang", () => {
     expect(istGueltig({ gueltigBis: "2026-12-31" }, new Date(2027, 0, 1, 0, 0))).toBe(false);
   });
 
-  it.fails("un horodatage complet en gueltigBis ne fait pas disparaitre l'annonce", () => {
+  it("un horodatage complet en gueltigBis ne fait pas disparaitre l'annonce", () => {
     expect(istGueltig({ gueltigBis: "2026-12-31T00:00:00.000Z" }, HEUTE)).toBe(true);
   });
 
-  it.fails("une date de fin illisible ne cache pas l'annonce en silence", () => {
+  it("une date de fin illisible ne cache pas l'annonce en silence", () => {
     // Aujourd'hui : NaN → false → l'avis est retire de la vue du lecteur,
     // sans message, alors que la vue gestion le montre toujours.
     const store = { items: [baueAnschlag({ id: "a1", titel: "PSA", gueltigBis: "31.12.2026" })] };
@@ -257,7 +293,7 @@ describe("R16 A6 · migriereBrett rejouee", () => {
     expect(r2.items.length).toBe(1);
   });
 
-  it.fails("une entree legacy SANS id ne se reimporte pas non plus", () => {
+  it("une entree legacy SANS id ne se reimporte pas non plus", () => {
     const brett = [{ text: "Aushang ohne id", ts: "2026-01-01T00:00:00.000Z" }];
     const r1 = migriereBrett(brett, {}, { items: [] }, {});
     const r2 = migriereBrett(brett, {}, { items: r1.items }, r1.lesungen);

@@ -217,15 +217,39 @@ export function laeuftAbListe(maDokumente, dokumentTypen, mitarbeiter, now = new
   //  donc un vrai trou de couverture reste visible. On ne se tait que
   //  lorsqu'un exemplaire couvre réellement au-delà.
   // ============================================================
+  //  02.09.2026, agents (R07) — « le renouvellement UNBEFRISTET ne fait pas
+  //  taire l'alarme » et « le renouvellement NON CONTRÔLÉ fait taire une
+  //  alarme qu'il ne couvre pas » : deux moitiés du même défaut. Le tri ne
+  //  regardait QUE la date — `!d.ablaufAm` était jeté d'entrée (un unbefristet
+  //  est pourtant la couverture la plus longue qui soit) et le contrôle du
+  //  Bloc 9 n'était jamais lu (un exemplaire non contrôlé gagnait le concours
+  //  de dates et éteignait l'alarme pendant que `maPlanbar` bloquait l'homme).
+  //  La couverture se juge donc ICI comme là-bas : valable ET geprüft.
   const massgeblich = new Map();       // `personne|type` → l'exemplaire qui fait foi
   for (const d of (maDokumente || [])) {
-    if (d.deletedAt || !d.ablaufAm) continue;
+    if (d.deletedAt) continue;
     const k = `${d.mitarbeiterId}|${d.typId}`;
+    const t0 = typById.get(d.typId);
+    const gueltig = !d.ablaufAm || tageBis(d.ablaufAm, now) >= 0;
+    const deckt = gueltig && dokumentPruefung(d) === "geprueft";
+    const st = dokumentStatus(d.ablaufAm, t0 && t0.warnungTage, now);
+    const alarmiert = st === "abgelaufen" || st === "laeuft_ab";
+    // sans Ablaufdatum, la portée va aussi loin qu'une date puisse aller
+    const reichweite = d.ablaufAm ? String(d.ablaufAm) : "9999-12-31";
     const bisher = massgeblich.get(k);
-    if (!bisher || String(d.ablaufAm) > String(bisher.ablaufAm)) massgeblich.set(k, d);
+    // Celui qui COUVRE l'emporte, et entre deux qui couvrent le plus loin
+    // (n°180). Quand AUCUN ne couvre, celui qui ALARME parle — sinon un
+    // exemplaire non contrôlé, valable sur le papier, masquerait le périmé —
+    // et entre deux qui alarment, le plus récent (n°180 ④).
+    const besser = !bisher
+      || (deckt && !bisher.deckt)
+      || (deckt === bisher.deckt && !deckt && alarmiert && !bisher.alarmiert)
+      || (deckt === bisher.deckt && alarmiert === bisher.alarmiert
+        && reichweite > bisher.reichweite);
+    if (besser) massgeblich.set(k, { dok: d, deckt, alarmiert, reichweite });
   }
   return [...massgeblich.values()]
-    .map((d) => {
+    .map(({ dok: d }) => {
       const t = typById.get(d.typId);
       return {
         ...d,
@@ -303,7 +327,16 @@ export function schulungFehler(s) {
   if (x.kosten != null && String(x.kosten) !== "" && !(+x.kosten >= 0)) return "Kosten dürfen nicht negativ sein";
   if (x.ablaufAm && x.datum && x.ablaufAm < x.datum) return "Ablaufdatum liegt vor dem Kursdatum";
   // n°72 : la Schulung est une période von–bis — la fin ne précède pas le début.
-  if (x.von && x.bis && String(x.bis).slice(0, 10) < String(x.von).slice(0, 10)) return "Bis liegt vor Von";
+  // 02.09.2026, agents (R07) — « la période à l'envers passe la validation par
+  // l'ancienne graphie » : le repository accepte toujours datum/bisDatum en
+  // entrée, et cette garde ne lisait que la graphie neuve. Une période à
+  // l'envers entrait donc sans un mot, puis `schulungsSperren` SAUTAIT la
+  // Schulung entière (`if (… bis < von) continue`) : elle coûtait, elle
+  // s'affichait, et elle ne bloquait personne. On juge la période telle
+  // qu'elle sera ÉCRITE — les deux graphies passent la même porte.
+  const vonEff = x.von || x.datum;
+  const bisEff = x.bis || x.bisDatum || x.von || x.datum;
+  if (vonEff && bisEff && String(bisEff).slice(0, 10) < String(vonEff).slice(0, 10)) return "Bis liegt vor Von";
   return null;
 }
 // ------------------------------------------------------------
@@ -650,6 +683,19 @@ export function urlaubStornoPlan(gebucht, antragId) {
   return { zurueck: Math.max(0, beitrag - transferiert), umbuchung };
 }
 
+/** Q13 (02.09.2026, agents) — les jours d'une liste comptés PAR ANNÉE civile.
+ *  Règle tranchée par Wilfrid : un congé à cheval sur le 31.12 se COUPE — les
+ *  jours de janvier appartiennent au droit de l'année suivante. */
+export function jahreVonTagen(tage) {
+  const out = {};
+  for (const t of tage || []) {
+    const j = String(t).slice(0, 4);
+    if (!/^\d{4}$/.test(j)) continue;
+    out[j] = (out[j] || 0) + 1;
+  }
+  return out;
+}
+
 /** Date de remise à zéro du Übertrag pour un Jahr donné : LE 30 MARS.
  *  « Remis à zéro le 30 mars » = le 30, c'est déjà zéro — le report se
  *  prend jusqu'au 29 inclus. */
@@ -664,7 +710,15 @@ export function uebertragGueltig(konto, now = new Date()) {
 export function urlaubFehler(k) {
   for (const f of ["anspruch", "genommen", "uebertrag"]) {
     const v = k && k[f];
-    if (v != null && String(v) !== "" && !(+v >= 0)) return "Werte dürfen nicht negativ sein";
+    if (v == null || String(v) === "") continue;
+    // 02.09.2026, agents (R04) — « `urlaubFehler` refuse une saisie non
+    // numérique avec un motif FAUX » : `+"12,5"` vaut NaN et `NaN >= 0` est
+    // faux, si bien qu'on demandait à la Verwaltung de retirer un signe moins
+    // que personne n'avait tapé — et le mensonge partait dans les six langues.
+    // La virgule allemande est l'entrée la plus plausible de cet écran : ce
+    // qui l'empêche se NOMME, ce n'est pas un négatif.
+    if (!Number.isFinite(+v)) return "Bitte eine Zahl eingeben — Dezimalpunkt statt Komma";
+    if (!(+v >= 0)) return "Werte dürfen nicht negativ sein";
   }
   return null;
 }

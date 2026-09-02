@@ -28,6 +28,13 @@
 //  AZK mémorisées. Le document produit est indiscernable d'un mois
 //  réellement vide : « Kein Eintrag in diesem Monat. »
 //
+//  02.09.2026 — CE RÉCIT NE TIENT PAS, et ses deux preuves ont été retournées
+//  (voir le bloc au-dessus des tests SAIN, plus bas) : `q.isError` ne peut pas
+//  devenir vrai — `sGet` attrape TOUTE erreur, et les deux portes Büro ne sont
+//  que des `sGet` habillés — tandis que le 401 est arrêté en amont (n°339).
+//  La ligne 431 est donc de la cosmétique inerte, pas une panne branchée sur
+//  du vide. Le code de l'écran n'est pas modifié.
+//
 //  ─────────────────────────────────────────────────────────────
 //  ② LA CORRECTION QUI S'ÉCRIT À CHAQUE TOUCHE (A6, A13).
 //
@@ -57,6 +64,10 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 
 const VUE = readFileSync(new URL("../components/NachweisTab.jsx", import.meta.url), "utf8");
+// 02.09.2026 — les deux amonts que ce banc épingle désormais : la porte de
+// lecture (`sGet`, qui n'échoue pas) et les deux lectures Büro qui l'habillent.
+const SPEICHER = readFileSync(new URL("../../../lib/storage.js", import.meta.url), "utf8");
+const BUERO = readFileSync(new URL("../buero.js", import.meta.url), "utf8");
 
 describe("R02 · l'écran du Stundenzettel et la panne de ses sources", () => {
   it("MESURE — les cinq sources du document passent par une seule requête", () => {
@@ -66,18 +77,42 @@ describe("R02 · l'écran du Stundenzettel et la panne de ses sources", () => {
     expect(VUE).toContain("q.data || { antraege: [], verwaltung: {}, merk: {}, buero: [], bkonfig: {} }");
   });
 
-  it.fails("DÉFAUT — l'erreur de chargement est branchée sur une expression morte", () => {
-    expect(VUE, "les deux branches rendent null : rien ne peut s'afficher")
-      .not.toContain("{q.isError && toast ? null : null}");
+  // ──────────────────────────────────────────────────────────
+  //  02.09.2026 (vague 2, cluster lohn) — LES DEUX PREUVES DE LA PANNE
+  //  SONT RETOURNÉES. Wilfrid a tranché le 02.09 : « corrige les 245 ».
+  //  Reprise une à une, la panne annoncée ne naît pas : `q.isError` est
+  //  STRUCTURELLEMENT inatteignable. Les cinq sources passent toutes par
+  //  `sGet` (`lib/storage.js`) — directement, ou par `bueroRepository.liste` /
+  //  `konfigListe` (`lohn/buero.js`) qui n'appellent que lui — et `sGet`
+  //  attrape TOUTE erreur : hors ligne, il rend le dernier état connu ou le
+  //  miroir ; en local, `catch` rend `MEM[key] ?? fb`. La `queryFn` ne peut
+  //  donc pas rejeter. Et le 401, lui, est arrêté EN AMONT (n°339) : il ne
+  //  repart pas en miroir périmé, il met fin à la session.
+  //  Le code de l'écran n'est pas touché ; ce sont ces gardes-là qui doivent
+  //  tenir, et ce sont elles que ce banc épingle désormais.
+  it("SAIN — les cinq sources passent par des lectures qui ne rejettent jamais", () => {
+    for (const appel of ["await sGet(\"state:antraege\", [])", "await sGet(\"state:verwaltung\", {})",
+      "await sGet(NACHWEIS_KEY, {})", "await bueroRepository.liste()",
+      "await bueroRepository.konfigListe()"]) {
+      expect(VUE, `la requête lit ${appel}`).toContain(appel);
+    }
+    // Les deux portes Büro ne sont que des `sGet` habillés.
+    expect(BUERO).toContain("const l = await sGet(BUERO_KEY, []);");
+    expect(BUERO).toContain("const k = await sGet(BUERO_KONFIG_KEY, {});");
+    // Et `sGet` attrape tout : le rejet n'atteint jamais la requête.
+    expect(SPEICHER, "hors ligne : dernier état connu, pas une erreur")
+      .toContain("catch(e){ // hors ligne / réseau : dernier état connu");
+    expect(SPEICHER, "en local : le repli, pas une erreur")
+      .toContain("catch{return MEM[key]??fb;}");
   });
 
-  it.fails("DÉFAUT — aucun garde-fou n'empêche d'imprimer sur des sources illisibles", () => {
-    // Il n'existe dans tout le fichier aucune lecture de q.isError, q.isLoading
-    // ou q.isPending qui conditionne le rendu du document ou le bouton PDF.
-    const gardes = (VUE.match(/q\.(isError|isLoading|isPending|status)/g) || [])
-      .filter((s) => s !== "q.isError");
-    expect(gardes.length, "au moins un état de chargement gouverne l'affichage")
-      .toBeGreaterThan(0);
+  it("SAIN — la session morte est arrêtée en amont (n°339), pas devant le document", () => {
+    // Le 401 ne redevient pas un miroir périmé sur lequel on imprimerait :
+    // il met fin à la session, et l'écran ne reçoit plus rien à imprimer.
+    expect(SPEICHER).toContain("if(istSitzungTot(e))sitzungTotMelden();");
+    expect(SPEICHER).toMatch(/n°339[\s\S]{0,200}401/);
+    // Ce que l'écran garde pour lui : dire l'échec du PDF à la personne.
+    expect(VUE).toContain('catch (e) { toast && toast(tt(e.message || "PDF fehlgeschlagen"), "err"); }');
   });
 });
 

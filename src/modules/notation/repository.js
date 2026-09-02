@@ -327,14 +327,47 @@ const kv = {
     // La note suit la décision — une seule fois, et jamais en double.
     const ohneMalus = S.bewertungEreignisse.filter((e) =>
       !(e.quelle === "stellungnahme" && e.refId === id && e.mitarbeiterId === mitarbeiterId));
-    const bewertungEreignisse = entscheidung === "verschuldet"
-      ? [...ohneMalus, { id: uid(), ...verursacherEreignis(mitarbeiterId, id, S.regeln, begruendung),
-        erstelltVon: entschiedenVon || null, createdAt: jetzt() }]
-      : ohneMalus;
+    // Le malus est nommé AVANT d'être posé : la trace du Verlauf relit son
+    // delta ici même au lieu de le recalculer. Deux calculs, ce serait deux
+    // autorités pour le même point de note — et un jour deux chiffres.
+    const malus = entscheidung === "verschuldet"
+      ? { id: uid(), ...verursacherEreignis(mitarbeiterId, id, S.regeln, begruendung),
+        erstelltVon: entschiedenVon || null, createdAt: jetzt() }
+      : null;
+    const bewertungEreignisse = malus ? [...ohneMalus, malus] : ohneMalus;
 
     await sSet(NOTATION_KEY, { ...S,
       stellungnahmen: S.stellungnahmen.map((x) => x.id === id ? neu : x),
       bewertungEreignisse });
+
+    // ---------------------------------------------------------------
+    // « notation.schuldEntscheiden declare un homme fautif et note son malus
+    // sans une ligne au Verlauf » — 02.09.2026, agents (doctrine n°158 : une
+    // écriture sans trace est une faute).
+    //
+    // La décision était pourtant la SEULE chose qui fasse bouger une note, et
+    // elle ne laissait que l'objet métier (`entschiedenVon`/`entschiedenAm`),
+    // enfermé dans state:notation : invisible à l'écran Verlauf, absent de
+    // l'export CSV. Six mois plus tard, la note est basse et le journal
+    // universel ne sait ni QUI a tranché, ni QUAND, ni POURQUOI.
+    //
+    // Cahier §1 : ancien → nouveau statut, motif quand il est obligatoire
+    // (n°203, il l'est ici), personne + rôle. Le retrait (`offen`) se trace
+    // au même titre : c'est lui qui rend le malus, et une reprise muette
+    // ferait douter du chiffre autant que la décision muette.
+    // ---------------------------------------------------------------
+    const vorherige = ((s.schuldfrage || {})[mitarbeiterId] || {}).status || "offen";
+    await spure({
+      aktion: "schuldfrage_entschieden",
+      akteur: entschiedenVon || null,
+      vorher: vorherige, nachher: entscheidung,
+      grund: clean(begruendung) || null,
+      ref: { stellungnahmeId: id, mitarbeiterId, betreff: s.betreff || null,
+        baustelle: s.baustelle || null },
+      details: { malus: malus ? malus.delta : 0,
+        bewertungId: malus ? malus.id : null,
+        zurueckgenommen: ohneMalus.length !== S.bewertungEreignisse.length },
+    });
 
     // §11.1 — la demande de Stellungnahme est close : sa cloche se retire.
     // Une notification qui reste après coup fait douter de toutes les autres.

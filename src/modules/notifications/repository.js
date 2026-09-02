@@ -363,14 +363,44 @@ const kv = {
       await sSet(KV_STATUS_KEY, { ...raw, [ns]: eigen });
     });
   },
+  // « L'accusé recule la date de lecture, et le rejeu redate l'accusé »
+  // (A6 / A13 — 02.09.2026, agents). Le même patch, mais POSÉ SEULEMENT LÀ OÙ
+  // RIEN N'EST ÉCRIT : une date déjà posée appartient au geste qui l'a posée.
+  // Les deux autres backends le font depuis toujours (démo : `n.gelesen_am ||
+  // jetzt` ; tables : `.is("bestaetigt_am", null)`) — le KV, celui qui tourne
+  // en production, écrasait. `erinnern` reste seul à pouvoir REMETTRE `g` à
+  // null : il passe par `_setStatus`, qui écrase toujours.
+  async _setStatusErstmals(who, id, patch) {
+    return sSeriell(KV_STATUS_KEY, async () => {
+      const raw = await sGet(KV_STATUS_KEY, {});
+      const ns = nsVon(who);
+      const eigen = { ...((raw || {})[ns] || {}) };
+      const neu = { ...(eigen[id] || {}) };
+      for (const [k, v] of Object.entries(patch)) if (!neu[k]) neu[k] = v;
+      eigen[id] = neu;
+      await sSet(KV_STATUS_KEY, { ...raw, [ns]: eigen });
+    });
+  },
+  /** La date de lecture peut vivre à DEUX endroits : le journal de statut
+   *  (markGelesen) et la notification elle-même (le sidecar v2 en est plein —
+   *  le seed pose `gelesen_am`). L'accusé ne date la lecture que si AUCUN des
+   *  deux ne la porte déjà : `wendeStatusAn` fait gagner `s.g` sur
+   *  `n.gelesen_am`, un `g` posé ici reculerait donc la vraie heure. */
+  async _schonGelesen(id) {
+    const posee = (await sGet(KV_NOTIF_V2_KEY, [])) || [];
+    const eigen = posee.find((n) => n && n.id === id);
+    return !!(eigen && eigen.gelesen_am);
+  },
   async bestaetigen(who, id) {
     const jetzt = new Date().toISOString();
-    await this._setStatus(who, id, { b: jetzt, g: jetzt });
+    const gelesen = await this._schonGelesen(id);
+    await this._setStatusErstmals(who, id, gelesen ? { b: jetzt } : { b: jetzt, g: jetzt });
   },
   // REFINEMENT #11 — refus : marqué erledigt via le sidecar de statut (lu + accusé).
   async ablehnen(who, id) {
     const jetzt = new Date().toISOString();
-    await this._setStatus(who, id, { b: jetzt, g: jetzt });
+    const gelesen = await this._schonGelesen(id);
+    await this._setStatusErstmals(who, id, gelesen ? { b: jetzt } : { b: jetzt, g: jetzt });
   },
   // REFINEMENT #11 — snooze : repousse la Frist ET remet la notif en NON-LUE
   // (sinon elle resterait dans « Infos » et ne réémergerait jamais).
@@ -697,7 +727,14 @@ export const notificationsRepository = {
   async ablehnen(who, id, grund) { return backends[notificationsBackend()].ablehnen(who, id, grund); },
   async erinnern(who, id, stunden) { return backends[notificationsBackend()].erinnern(who, id, stunden); },
   // §11.1 — l'émetteur retire sa cloche quand le fait est réglé.
-  async zurueckziehen(id) { return backends[notificationsBackend()].zurueckziehen(id); },
+  // « Le retrait d'une cloche n'a pas de place à la table » — 02.09.2026,
+  // agents. Le backend `tables` ne déclare AUCUN `zurueckziehen` : en mode
+  // équipe (`v2:read_from = tables`) l'appel tombait sur `undefined`, et les
+  // onze appelants — tous enveloppés d'un try/catch qui console.warn —
+  // laissaient la cloche d'un fait RÉGLÉ sonner pour toujours. Même routage
+  // que ses quatre sœurs qui travaillent sur le sidecar KV (lui reste écrit
+  // même en mode tables, Doppelschreiben 24.07) : tables → kv.
+  async zurueckziehen(id) { const be = notificationsBackend(); return backends[be === "tables" ? "kv" : be].zurueckziehen(id); },
   // n°266 — la SORTIE d'une sentinelle : se relire, puis retirer en lot. Comme
   // `sende`/`sendeAlle`, ces deux-là travaillent TOUJOURS sur le sidecar KV,
   // qui reste écrit même en mode tables (Doppelschreiben 24.07) : lire ailleurs

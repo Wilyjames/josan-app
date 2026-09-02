@@ -154,8 +154,13 @@ describe("n°404 — UNIT/KETTE : ce qu'une session morte a refusé ne repart pa
 
   it("⑥ KETTE (source) — la cause part de `sSet` vers la file, et le rejeu la lit", () => {
     const src = readFileSync(new URL("../storage.js", import.meta.url), "utf8");
-    expect(src, "sSet transmet la cause à la file").toContain('ausstandMerken(key,json,tot?"sitzung":"netz")');
-    expect(src, "le rejeu retient ce qu'une session morte a refusé").toContain('o[key].grund==="sitzung"){zurueckgehalten++;continue;}');
+    // 02.09.2026, agents : la file porte désormais TROIS causes qui ne
+    // repartent pas seules (session morte, collision hors ligne, refus de
+    // droits). La phrase épinglée est la même — la cause part de `sSet` vers
+    // la file, et le rejeu la lit — elle se dit avec `HALTEGRUENDE`.
+    expect(src, "sSet transmet la cause à la file").toContain('ausstandMerken(key,json,tot?"sitzung":verweigert?"verweigert":"netz")');
+    expect(src, "le rejeu retient ce qu'une session morte a refusé").toContain('HALTEGRUENDE.has(o[key].grund)){zurueckgehalten++;continue;}');
+    expect(src, "…et « sitzung » est bien l'un de ces motifs retenus").toContain('const HALTEGRUENDE=new Set(["sitzung"');
     expect(src, "la reconfirmation est exportée").toContain("export function ausstandBestaetigen(key)");
   });
 });

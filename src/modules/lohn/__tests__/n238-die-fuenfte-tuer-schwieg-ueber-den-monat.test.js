@@ -49,6 +49,9 @@ vi.mock("../../../lib/storage.js", () => ({
   sGet: async (k, d) => (MEM.has(k) ? MEM.get(k) : d),
   sSet: async (k, v) => { MEM.set(k, v); return v; },
   seriellesRepository: (_key, roh) => roh,
+  // 02.09.2026 : les depots tracent desormais leurs ecritures (doctrine
+  // n°158) et logEreignis passe par sSeriell — le mock doit le porter.
+  sSeriell: async (_k, fn) => fn(),
 }));
 
 const { abschlussRepository } = await import("../../abschluss/repository.js");

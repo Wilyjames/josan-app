@@ -57,7 +57,7 @@ describe("R07 · supprimer une Bestellung livrée", () => {
     expect(psaUnterMindest(u.psaArtikel), "10 ≥ 5 : plus sous le minimum").toHaveLength(0);
   });
 
-  it.fails("DÉFAUT — la suppression retire le coût mais laisse la marchandise au stock", async () => {
+  it("DÉFAUT — la suppression retire le coût mais laisse la marchandise au stock", async () => {
     const { a, b } = await livrer();
     await verwaltungRepository.psaBestellungLoeschen(b.id);
     const u = await verwaltungRepository.uebersicht();
@@ -66,16 +66,19 @@ describe("R07 · supprimer une Bestellung livrée", () => {
       "une livraison qu'on annule ne laisse pas dix paires derrière elle").toBe(0);
   });
 
-  it("MESURE — l'état exact APRÈS la suppression : 10 paires, zéro euro", async () => {
+  // Q52, 02.09.2026, agents — RÉPARÉ : la mesure disait « dix paires restent au
+  // Bestand, sans aucune ligne pour les payer ». Décision de Wilfrid : la
+  // suppression défait les DEUX gestes de la livraison, le stock comme le coût.
+  it("MESURE — l'état exact APRÈS la suppression : zéro paire, zéro euro", async () => {
     const { a, b } = await livrer();
     await verwaltungRepository.psaBestellungLoeschen(b.id);
     const u = await verwaltungRepository.uebersicht();
     expect(u.psaBestellungen, "la Bestellung est partie").toHaveLength(0);
     expect(kostenSumme(u.kostenPositionen), "son coût aussi").toBe(0);
     expect(u.psaArtikel.find((x) => x.id === a.id).bestand,
-      "…et dix paires restent au Bestand, sans aucune ligne pour les payer").toBe(10);
+      "…et la marchandise avec — plus rien qu'aucune ligne ne paie").toBe(0);
     expect(psaUnterMindest(u.psaArtikel),
-      "le Mindestbestand se croit couvert par un stock que rien ne justifie").toHaveLength(0);
+      "le Mindestbestand redevient visible : 0 < 5").toHaveLength(1);
   });
 
   it("SAIN — livrer deux fois ne compte qu'une fois (idempotent)", async () => {

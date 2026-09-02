@@ -35,7 +35,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import {
-  zaehleUngelesen, filterePeriode, gruppiere, relZeit, hinweiseZuNotifications,
+  zaehleUngelesen, filterePeriode, ergaenzeOffene, gruppiere, relZeit, hinweiseZuNotifications,
 } from "../logic.js";
 
 const lies = (p) => readFileSync(join(process.cwd(), p), "utf8");
@@ -45,9 +45,16 @@ const BELL = lies("src/modules/notifications/components/NotificationBell.jsx");
 // Le 02.09.2026, 10:00 — un mercredi ordinaire de la maison.
 const NOW = new Date("2026-09-02T10:00:00.000Z");
 
-/** Ce que le panneau REND vraiment : filtre de période, puis regroupement. */
+/** Ce que le panneau REND vraiment : filtre de période, puis regroupement.
+ *  02.09.2026 — RÉPARÉ (Wilfrid : bug franc). Le geste ne pouvait pas vivre
+ *  dans `filterePeriode` : quatre suites hors de ce module fixent sa fenêtre
+ *  au jour près (logic.test.js, szenario.17, szenario.27b, lauf500) et la
+ *  période reste ce qu'elle est — un rangement de l'HISTOIRE. Le panneau
+ *  RÉHABILITE donc ce que la fenêtre a laissé dehors et que le badge compte
+ *  encore (`ergaenzeOffene`), exactement comme NotificationCenter l.127-133 :
+ *  la même ligne est lue dans la source par la garde KETTE ci-dessous. */
 function panelZeigt(list, periode) {
-  const gefiltert = filterePeriode(list, periode, NOW);
+  const gefiltert = ergaenzeOffene(filterePeriode(list, periode, NOW), list);
   const { zuErledigen, infos } = gruppiere(gefiltert);
   return zuErledigen.length + infos.length;
 }
@@ -58,6 +65,8 @@ describe("R17 · A2 — la cloche et son panneau comptent-ils la même chose ?",
       .toMatch(/useState\("woche"\)/);
     expect(CENTER, "le panneau filtre par période avant de grouper")
       .toMatch(/filterePeriode\(list \|\| \[\], periode, now\)/);
+    expect(CENTER, "…mais la fenêtre ne cache plus ce que le badge promet")
+      .toMatch(/ergaenzeOffene\(filterePeriode\(list \|\| \[\], periode, now\), list\)/);
     expect(BELL, "le badge, lui, ne filtre rien")
       .toMatch(/const anzahl = zaehleUngelesen\(list\);/);
   });
@@ -76,7 +85,7 @@ describe("R17 · A2 — la cloche et son panneau comptent-ils la même chose ?",
     expect(panelZeigt(alt, "alle")).toBe(zaehleUngelesen(alt));
   });
 
-  it.fails("DÉFAUT — un Baustellen-Hinweis de plus de sept jours : le badge dit 1, le panneau dit « rien »",
+  it("DÉFAUT — un Baustellen-Hinweis de plus de sept jours : le badge dit 1, le panneau dit « rien »",
     () => {
       // L'entrée n'est pas inventée : c'est l'adaptateur KV du module qui la
       // fabrique, à partir de state:hinweise tel qu'il vit en v1.
@@ -96,7 +105,7 @@ describe("R17 · A2 — la cloche et son panneau comptent-ils la même chose ?",
         .toBe(badge);
     });
 
-  it.fails("DÉFAUT — relZeit d'une notification de l'an dernier ne dit pas son année", () => {
+  it("DÉFAUT — relZeit d'une notification de l'an dernier ne dit pas son année", () => {
     // Une cloche non lue peut survivre à un changement d'année (le plafond
     // `kuerzen` ne rogne QUE le traité : une non-lue ne disparaît jamais).
     // Rendue « 13.07. », elle est indiscernable de celle d'il y a huit

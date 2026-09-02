@@ -18,6 +18,19 @@ import { lnKey } from "../ln/logic.js";
 
 export const ABSCHLUSS_STATUS = ["offen", "geprueft", "geschlossen"];
 
+// « Un mois qui n'existe pas se ferme (2026-13, 2026-00) » (02.09.2026,
+// agents). La FORME était vérifiée (`\d{4}-\d{2}`), le MOIS ne l'était pas :
+// un appelant qui construit `annee + "-" + (m+1)` posait son verrou sur
+// « 2026-13 » — invisible, puisque aucun écran n'affiche un treizième mois —
+// pendant que décembre, le vrai, restait ouvert. L'entrée 156 : la clôture
+// suit le mois CALENDAIRE, et un mois calendaire va de 01 à 12. UNE SEULE
+// définition de « c'est un mois » pour tout le module.
+const istMonat = (m) => /^\d{4}-(0[1-9]|1[0-2])$/.test(clean(m) || "");
+
+// « Un compte négatif efface les points ouverts » (02.09.2026, agents) : un
+// nombre d'objets à traiter ne descend pas sous zéro. Voir `abschlussPruefung`.
+const anzahl = (n) => Math.max(0, +n || 0);
+
 /** Les points qui doivent être en ordre avant de fermer. Chacun est une
  *  question simple à laquelle on répond oui ou non — pas un score. */
 export function abschlussPruefung({
@@ -37,8 +50,15 @@ export function abschlussPruefung({
   // (modules/lohn/klaerung.js), seule autorité de ce fait.
   offeneKlaerungen = 0,
 } = {}) {
-  const imMonat = (einsaetze || []).filter((e) =>
-    e && e.date && monatVon(e.date) === monat);
+  // « Un contrôle sans mois nommé se déclare prêt » (02.09.2026, agents).
+  // `monat = null` par défaut : `monatVon(date) === null` ne retenait que les
+  // dates ILLISIBLES — donc zéro Einsatz, zéro point ouvert, et la pastille
+  // verte « bereit » sur un mois ANONYME. Un contrôle qui ne sait pas de quel
+  // mois il parle ne conclut rien : il ne compte rien, et il ne déclare rien.
+  const monatOk = istMonat(monat);
+  const imMonat = monatOk
+    ? (einsaetze || []).filter((e) => e && e.date && monatVon(e.date) === monat)
+    : [];
   // CORRECTION 08.08 (banc transversal) : `wirk.zaehlt` seul RETIRAIT d'ici
   // les Schichten non confirmées — c'est-à-dire exactement celles que le point
   // « Alle Stunden bestätigt » existe pour compter. Le mois s'affichait donc
@@ -73,27 +93,34 @@ export function abschlussPruefung({
   const punkte = [
     { id: "bestaetigt", label: "Alle Stunden bestätigt", offen: unbestaetigt,
       hinweis: "Nicht bestätigte Stunden werden bezahlt, ohne dass jemand sie bestätigt hat." },
-    { id: "ist", label: "Ist-Zeiten entschieden", offen: offeneIstZeiten,
+    { id: "ist", label: "Ist-Zeiten entschieden", offen: anzahl(offeneIstZeiten),
       hinweis: "Abweichungen ohne Entscheidung verfälschen den Lohn." },
-    { id: "belege", label: "Tankbelege eingereicht", offen: offeneBelege,
+    { id: "belege", label: "Tankbelege eingereicht", offen: anzahl(offeneBelege),
       hinweis: "Ohne Beleg bleibt vorgestrecktes Geld unbelegt." },
     { id: "ln", label: "Leistungsnachweise vollständig", offen: ohneLn,
       hinweis: "Ohne LN kann die Baustelle nicht abgerechnet werden." },
-    { id: "kosten", label: "Kosten-Vorschläge entschieden", offen: offeneVorschlaege,
+    { id: "kosten", label: "Kosten-Vorschläge entschieden", offen: anzahl(offeneVorschlaege),
       hinweis: "Unentschiedene Zuordnungen verfälschen die Rentabilität." },
-    { id: "lohnpruefung", label: "Lohn ohne schwere Auffälligkeit", offen: +lohnBlocker || 0,
+    { id: "lohnpruefung", label: "Lohn ohne schwere Auffälligkeit", offen: anzahl(lohnBlocker),
       hinweis: "Null-Euro-Schichten und doppelte Stunden werden sonst so ausgezahlt." },
     // n°236 — MÊME LEÇON QUE LE 08.08, UN CRAN PLUS LOIN. Le Prüfassistent
     // parlait à son écran sans être entendu ici ; la Lohn-Klärung parlait à son
     // onglet. Le circuit du Bloc 13 se termine sur « für Lohn freigegeben » :
     // tant que ce mot n'est pas prononcé, la paie du point contesté attend.
-    { id: "klaerung", label: "Lohn-Klärungen erledigt", offen: +offeneKlaerungen || 0,
+    { id: "klaerung", label: "Lohn-Klärungen erledigt", offen: anzahl(offeneKlaerungen),
       hinweis: "Ein Fall, der noch geklärt wird, ist noch nicht für Lohn freigegeben." },
   ];
-  const offenGesamt = punkte.reduce((s, p) => s + (+p.offen || 0), 0);
+  // « Un compte négatif efface les points ouverts et déclare le mois bereit »
+  // (02.09.2026, agents). `offenGesamt` était une SOMME, et `bereit` la
+  // testait à zéro : `offeneVorschlaege = -3` effaçait trois Ist-Zeiten
+  // encore ouvertes, et l'écran affichait dans la MÊME vue la ligne ambre
+  // « 3 offen » et la pastille verte « bereit ». Deux gestes : chaque compte
+  // est ramené à un nombre d'objets (`anzahl`, aucun point ne se soustrait à
+  // un autre), et `bereit` demande « AUCUN point ouvert », pas « somme nulle ».
+  const offenGesamt = punkte.reduce((s, p) => s + p.offen, 0);
   return {
     punkte,
-    bereit: offenGesamt === 0,
+    bereit: monatOk && punkte.every((p) => !p.offen),
     offenGesamt,
     einsaetze: zaehlende.length,
   };
@@ -142,7 +169,19 @@ export function schnappschuss({ monat, lohnRes = null, rentabilitaet = null, pru
       netMin: summe.netMin || 0,
       grund: r2(summe.grund),
       zuschlaege: r2(summe.zuschlagSum),
-      brutto: r2(summe.bruttoGerundet != null ? summe.bruttoGerundet : summe.brutto),
+      // 02.09.2026 — décision de Wilfrid, les 245 : UN BRUT ABSENT EST
+      // INCONNU, PAS ZÉRO. L'ancienne règle — celle que la note de `r2` pose
+      // deux paragraphes plus bas, « un montant ABSENT garde le zéro qu'il a
+      // toujours eu » — est remplacée ICI, pour le brut de la photo. Sur un
+      // `summe` vide (clôture partie avant que le calcul de paie soit là),
+      // `r2(undefined)` rendait 0 : la photo figeait un mois à 0,00 €, puis
+      // `abweichungZumSchnappschuss` annonçait +709,29 € d'écart sur un mois
+      // où personne n'avait touché à rien, et le DATEV portait
+      // « MonatAbschlussBrutto 0.00 ». Même règle que `abzuege` et
+      // `auszahlung` juste en dessous (n°240) : on distingue « rien » de
+      // « on n'a pas regardé ».
+      brutto: summe.bruttoGerundet != null ? r2(summe.bruttoGerundet)
+        : (summe.brutto != null ? r2(summe.brutto) : null),
       // n°240 : ce qui est RETENU et ce qui est VERSÉ. `null` — et non zéro —
       // quand l'appelant fournit un calcul sans retenues : on distingue « rien
       // n'a été retenu » de « on n'a pas regardé ».
@@ -161,7 +200,26 @@ export function schnappschuss({ monat, lohnRes = null, rentabilitaet = null, pru
   };
 }
 
-const r2 = (x) => Math.round((+x || 0) * 100) / 100;
+// « L'arrondi de la photo n'est pas symétrique, et ravale l'illisible en
+// zéro » (02.09.2026, agents). Deux faits dans une seule ligne :
+//   · `Math.round` pousse le demi vers +l'infini : 0,125 montait à 0,13 et
+//     -0,125 montait à -0,12. Un mois déficitaire s'écartait donc d'un
+//     centime du `toFixed(2)` qu'écrivent les écrans — étalon n°231, le
+//     fichier dit NI PLUS NI MOINS que l'écran. On arrondit à l'écart de
+//     zéro, exactement comme `toFixed`.
+//   · `+x || 0` transformait un montant PRÉSENT mais illisible (« 709,29 »,
+//     virgule allemande, donc NaN) en 0,00 € sans un mot. Un montant qu'on
+//     ne sait pas lire est INCONNU, pas nul : `null`, la règle que le n°240
+//     pose déjà pour les retenues quelques lignes plus haut. Un montant
+//     ABSENT, lui, garde le zéro qu'il a toujours eu — ce défaut-là (le brut
+//     à zéro d'un mois jamais calculé) est un autre fait, non tranché ici.
+const r2 = (x) => {
+  if (x == null || x === "") return 0;
+  const n = +x;
+  if (!Number.isFinite(n)) return null;
+  const betrag = Math.round(Math.abs(n) * 100) / 100;
+  return n < 0 ? -betrag : betrag;
+};
 
 /** L'écart entre la photo et la réalité d'aujourd'hui. Un mois clôturé qui
  *  bouge n'est pas une catastrophe — c'est une chose à EXPLIQUER. Encore
@@ -170,8 +228,13 @@ export function abweichungZumSchnappschuss(snap, lohnRes) {
   if (!snap || !snap.lohn || !lohnRes || !lohnRes.summe) return null;
   const jetzt = r2(lohnRes.summe.bruttoGerundet != null
     ? lohnRes.summe.bruttoGerundet : lohnRes.summe.brutto);
-  const damals = r2(snap.lohn.brutto);
-  const diff = r2(jetzt - damals);
+  // 02.09.2026, les 245 : UNE PHOTO SANS BRUT NE SE COMPARE PAS. `r2(null)`
+  // rendait 0, et l'écart annonçait tout le brut d'aujourd'hui comme un
+  // mouvement du mois. On ne compare pas ce qu'on ne sait pas — c'est déjà la
+  // règle du VERSÉ trois lignes plus bas (n°240) : `damals` reste `null`, et
+  // aucun écart n'est annoncé sur un mois dont la photo n'a jamais eu de brut.
+  const damals = snap.lohn.brutto != null ? r2(snap.lohn.brutto) : null;
+  const diff = damals != null ? r2(jetzt - damals) : 0;
   // n°240 — LE SECOND MONTANT. Un Abzug posé ou retiré après la clôture ne
   // touche pas le brut : sans cette comparaison-ci, le mois se déclarait
   // « unverändert » pendant que le versé avait bougé. Les deux montants sont
@@ -254,7 +317,9 @@ export const VERMERK_SPALTEN =
  *  sait pas : un champ vide est honnête, un zéro serait un mensonge. */
 export function vermerkFelder(v) {
   if (!v || !v.status) return ";;;;";
-  const z = (x) => (x == null ? "" : r2(x).toFixed(2));
+  // Un montant illisible rend désormais `null` (voir `r2`) : la colonne reste
+  // VIDE plutôt que d'écrire un 0,00 € que personne n'a calculé.
+  const z = (x) => { const n = x == null ? null : r2(x); return n == null ? "" : n.toFixed(2); };
   const vz = (x) => (x == null ? "" : (x > 0 ? "+" : "") + z(x));
   return [v.status, z(v.damals), vz(v.differenz),
     z(v.auszahlungDamals), vz(v.auszahlungDifferenz)].join(";");
@@ -262,7 +327,9 @@ export function vermerkFelder(v) {
 
 export function abschlussFehler(a) {
   const x = a || {};
-  if (!clean(x.monat) || !/^\d{4}-\d{2}$/.test(clean(x.monat))) return "Monat fehlt (JJJJ-MM)";
+  // 02.09.2026, agents : `\d{4}-\d{2}` laissait passer 2026-13, 2026-00,
+  // 2026-99. Le message ne change pas — c'est bien un mois qui manque.
+  if (!istMonat(x.monat)) return "Monat fehlt (JJJJ-MM)";
   if (x.status && !ABSCHLUSS_STATUS.includes(x.status)) return "Unbekannter Status";
   return null;
 }

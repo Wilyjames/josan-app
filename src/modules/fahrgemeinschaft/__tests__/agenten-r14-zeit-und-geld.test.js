@@ -74,7 +74,7 @@ describe("R14 · A12/A5 — l'heure recommandée quand le départ tombe la veill
   //   `Math.max(0, 300 − 381)` = 0 → l'app écrit « 00:00 ».
   // Un conducteur qui lit « 00:00 » part 2 h 39 trop tard et arrive après le
   // début du chantier — la recommandation ne se tait pas, elle se trompe.
-  it.fails("A5 · un départ qui tombe la veille est écrasé sur « 00:00 » sans un mot", () => {
+  it("A5 · un départ qui tombe la veille est écrasé sur « 00:00 » sans un mot", () => {
     const r = fgAnalyse({ ...BASIS,
       eintraege: [{ name: "Anna", von: "05:00", status: "Geplant" },
         { name: "Bernd", von: "05:00", status: "Geplant" }] });
@@ -106,7 +106,7 @@ describe("R14 · A11 — le centime : litres et euros doivent se recomposer", ()
   // reproductible par celui qui lit l'écran : il ne peut pas retrouver le
   // montant à partir des litres qu'on lui montre. Ces chiffres remontent à
   // la Statistik (§19.4) où ils sont ADDITIONNÉS.
-  it.fails("A11 · les euros sont calculés sur des litres que l'écran n'affiche pas", () => {
+  it("A11 · les euros sont calculés sur des litres que l'écran n'affiche pas", () => {
     const e = ersparnisRechnen({ kmReferenz: 201, kmFahrgemeinschaft: 100 });
     expect(e.kmErsparnis).toBe(101);
     expect(e.liter, "litres affichés").toBe(8.6);

@@ -128,7 +128,7 @@ describe("R24 · ce qui ENTRE dans le cache hors ligne", () => {
   let sw;
   beforeEach(() => { sw = null; });
 
-  it.fails("① une reponse 503 est ecrite dans le cache, et devient l'app hors ligne", async () => {
+  it("① une reponse 503 est ecrite dans le cache, et devient l'app hors ligne", async () => {
     // Le serveur est en panne cinq minutes et rend sa page d'erreur (503,
     // text/html). Le fetch handler de `sw.js` l.143-148 ne regarde JAMAIS le
     // statut : `const fehlgeleitet = istSkript && /text\/html/…` ne filtre que
@@ -142,27 +142,35 @@ describe("R24 · ce qui ENTRE dans le cache hors ligne", () => {
     expect(wurzel, "une reponse 503 n'a rien a faire dans le cache de l'app").toBeUndefined();
   });
 
-  it.fails("② et le 503 mis en cache est SERVI ensuite, comme s'il etait l'app", async () => {
+  it("② et le 503 mis en cache est SERVI ensuite, comme s'il etait l'app", async () => {
     // Suite du meme fait : le lendemain, le telephone est dans un tunnel.
-    // `fetch` rejette, le repli `caches.match(req)` rend la page d'erreur
+    // `fetch` rejette, le repli `caches.match(req)` rendait la page d'erreur
     // d'hier — 200 pour le navigateur, cockpit mort pour l'homme. Rien, nulle
-    // part, ne dira que ce qui s'affiche est un vieux 503.
-    // Jour 1 — le serveur rend son 503, le worker l'enregistre (fait ①).
+    // part, ne disait que ce qui s'affiche est un vieux 503.
+    //
+    // REPARE le 02.09.2026 (agents) : la premiere assertion de ce banc lisait
+    // le DEFAUT (« le 503 d'hier est bien dans le cache — c'est le fait ① »).
+    // Le fait ① etant repare a la racine — `sw.js` n'ecrit plus qu'une reponse
+    // `ok` —, elle est retournee a la REGLE : rien d'hier n'est garde, donc
+    // rien d'hier ne peut etre servi. Le jour 2 mesure ce qui compte encore :
+    // hors ligne, la racine ne rend jamais le corps du 503.
+    // Jour 1 — le serveur rend son 503 ; le worker ne le garde PAS.
     const jour1 = coquille(async () => antwort({ status: 503, typ: "text/html", koerper: "503" }));
     await jour1.feuere("fetch", { request: anfrage("/") });
     const cachee = jour1.inhalt(CACHE).find(([u]) => u === abs("/"));
-    expect(cachee, "le 503 d'hier est bien dans le cache — c'est le fait ①").toBeTruthy();
+    expect(cachee, "le 503 d'hier ne doit plus entrer dans le cache — c'est le fait ①").toBeUndefined();
 
-    // Jour 2 — le telephone est dans un tunnel, le reseau rejette.
+    // Jour 2 — le telephone est dans un tunnel, le reseau rejette. Seule la
+    // coquille precachee de la veille est la.
     sw = coquille(async () => { throw new TypeError("Failed to fetch"); });
-    sw.setze(CACHE, "/", cachee[1]);
+    sw.setze(CACHE, "/index.html", antwort({ status: 200, typ: "text/html", koerper: "<!DOCTYPE html>" }));
     const res = await sw.feuere("fetch", { request: anfrage("/") });
     expect(res, "le repli hors ligne doit exister").toBeTruthy();
     const r = await res;
     expect(r && r.koerper, "hors ligne, l'app ne doit pas servir la page d'erreur d'hier").not.toBe("503");
   });
 
-  it.fails("③ le meme trou pour un 404 : un chunk disparu entre en cache sous son propre nom", async () => {
+  it("③ le meme trou pour un 404 : un chunk disparu entre en cache sous son propre nom", async () => {
     // Apres un deploiement, `assets/index-ALT.js` n'existe plus. Certains
     // hebergeurs rendent un vrai 404 (et non le repli SPA) : `istSkript` est
     // vrai mais le content-type est `application/json` ou `text/plain`, donc
@@ -179,15 +187,17 @@ describe("R24 · ce qui ENTRE dans le cache hors ligne", () => {
 //     D'ECRIRE, ELLE LE REND QUAND MEME.
 // ---------------------------------------------------------------------------
 describe("R24 · ce qui SORT du cache quand le reseau manque", () => {
-  it.fails("④ hors ligne, un script absent recoit index.html — la garde `fehlgeleitet` n'a pas de jumelle en lecture", async () => {
-    // `sw.js` l.134-140 explique, en toutes lettres, pourquoi enregistrer du
-    // HTML sous une URL de script laissait « l'ecran casse hors ligne pour
-    // toujours ». La garde existe A L'ECRITURE (l.145). Le repli de la l.155
-    // — `caches.match(req).then((r) => r || caches.match("/index.html"))` —
-    // n'en a AUCUNE : `istSkript` est calcule l.140 et jamais relu ici.
-    // Scenario : telephone hors ligne, l'onglet demande un chunk que le cache
-    // n'a pas -> il recoit `index.html` (200, text/html) sous une URL `.js`.
-    // Le navigateur refuse le module : ecran mort, et rien ne le dit.
+  it("④ hors ligne, un script absent ne recoit JAMAIS index.html — la jumelle en lecture de `fehlgeleitet`", async () => {
+    // 02.09.2026 — decision de Wilfrid, les 245 : REPARE dans `public/sw.js`.
+    // Le refutateur avait ecarte le fait au motif que l'effet etait
+    // « transitoire, borne a la duree du hors-ligne » — il reconnaissait
+    // pourtant que « le mecanisme decrit existe ». Wilfrid a tranche : la
+    // garde `fehlgeleitet`, qui ne valait que pour l'ECRITURE, a desormais sa
+    // JUMELLE EN LECTURE (`istDatei`). Le repli SPA ne sert plus que les
+    // PAGES ; une URL de fichier absente du cache recoit un 504 honnete.
+    // Scenario mesure : telephone hors ligne, l'onglet demande un chunk que
+    // le cache n'a pas. Avant, il recevait `index.html` (200, text/html) sous
+    // une URL `.js` — le navigateur refuse le module, ecran mort, sans un mot.
     const sw = coquille(async () => { throw new TypeError("Failed to fetch"); });
     sw.setze(CACHE, "/index.html", antwort({ status: 200, typ: "text/html", koerper: "<!DOCTYPE html>" }));
     const res = await sw.feuere("fetch", { request: anfrage("/assets/index-NEU.js") });
@@ -196,11 +206,12 @@ describe("R24 · ce qui SORT du cache quand le reseau manque", () => {
     expect(typ, "un `.js` demande hors ligne ne doit jamais recevoir du text/html").not.toMatch(/text\/html/);
   });
 
-  it.fails("⑤ le meme repli s'applique a une IMAGE : la photo manquante devient une page HTML", async () => {
-    // Aucun filtre sur la destination : `/logo-neu.png` absent du cache rend
-    // `index.html`. Une balise <img> affiche alors un cadre casse, et une
-    // lecture de blob (export PDF, apercu de photo de chantier) recoit du
-    // HTML la ou elle attend des octets d'image.
+  it("⑤ le repli ne s'applique plus a une IMAGE : la photo manquante ne devient pas une page HTML", async () => {
+    // 02.09.2026 — decision de Wilfrid, les 245 : meme geste que ④. Avant, il
+    // n'y avait AUCUN filtre sur la destination : `/foto-1234.png` absent du
+    // cache rendait `index.html`. Une balise <img> affichait alors un cadre
+    // casse, et une lecture de blob (export PDF, apercu de photo de chantier)
+    // recevait du HTML la ou elle attend des octets d'image.
     const sw = coquille(async () => { throw new TypeError("offline"); });
     sw.setze(CACHE, "/index.html", antwort({ status: 200, typ: "text/html", koerper: "<!DOCTYPE html>" }));
     const r = await (await sw.feuere("fetch", { request: anfrage("/foto-1234.png") }));
@@ -212,7 +223,7 @@ describe("R24 · ce qui SORT du cache quand le reseau manque", () => {
 //  ③ L'INSTALLATION EST TOUT-OU-RIEN, ET SON ECHEC EST MUET.
 // ---------------------------------------------------------------------------
 describe("R24 · l'installation de la coquille hors ligne", () => {
-  it.fails("⑥ un SEUL fichier manquant dans KERN annule TOUT le precache, sans un mot", async () => {
+  it("⑥ un SEUL fichier manquant dans KERN annule TOUT le precache, sans un mot", async () => {
     // `sw.js` l.63-66 : `caches.open(CACHE).then((c) => c.addAll(KERN)).catch(() => {})`.
     // `addAll` est tout-ou-rien (spec Cache) et le `.catch(() => {})` avale.
     // Scenario mesure ici : `/favicon.svg` est retire du deploiement (ou une
@@ -239,21 +250,33 @@ describe("R24 · l'installation de la coquille hors ligne", () => {
     }
   });
 
-  it.fails("⑧ KERN ne contient AUCUN script : la promesse du premier demarrage hors ligne n'est pas tenue", () => {
-    // `sw.js` l.60-62 promet, au present : « l'app demarre hors ligne meme si
-    // la page n'a jamais ete revisitee ». La ligne suivante du MEME commentaire
-    // se dement : « les JS/CSS haches entrent dans le cache au premier
-    // chargement en ligne ». `index.html` seul rend le voile de chargement
-    // (#boot0, index.html l.47-52) et rien d'autre : sans le bundle d'entree,
-    // le telephone reste sur « wird geladen » indefiniment. Aucun mecanisme
-    // ne lit le manifeste de build pour precacher le bundle.
+  it("⑧ SAIN — KERN precache la COQUILLE, jamais un fichier hache : c'est la regle, pas un oubli", () => {
+    // POURQUOI CE TEST A CHANGE DE SENS (02.09.2026, les 245). Il accusait
+    // KERN de ne contenir aucun script et concluait que « la promesse du
+    // premier demarrage hors ligne n'est pas tenue ». La lecture etait fausse
+    // sur deux points, et le code a donc ete laisse INTACT :
+    //   1) le commentaire de `public/sw.js` dit « meme si la page n'a jamais
+    //      ete REvisitee », pas « visitee ». La promesse est : apres UN
+    //      chargement en ligne, plus besoin de revenir en ligne pour
+    //      redemarrer. La phrase suivante — « les JS/CSS haches entrent dans
+    //      le cache au premier chargement en ligne » — enonce la MEME regle,
+    //      elle ne la dement pas ;
+    //   2) mettre un `.js` en dur dans KERN serait meme une faute : les
+    //      fichiers de build portent leur empreinte dans leur nom et changent
+    //      a chaque deploiement. Une URL figee ici ferait echouer `addAll`
+    //      (tout-ou-rien) au premier build suivant — zero entree en cache.
+    // Ce que le banc fixe desormais : la coquille reste une coquille, et
+    // c'est le handler `fetch` qui met les fichiers haches en cache.
     const m = SW_QUELLE.match(/const KERN\s*=\s*\[([\s\S]*?)\];/);
     expect(m, "KERN introuvable dans public/sw.js").toBeTruthy();
-    expect(m[1], "le noyau precache doit contenir de quoi DEMARRER, pas seulement de quoi afficher")
-      .toMatch(/\.(js|mjs|css)/);
+    expect(m[1], "aucune URL hachee ne doit etre figee dans le noyau precache")
+      .not.toMatch(/\.(js|mjs|css)/);
+    expect(m[1], "le noyau precache doit porter la page").toContain("/index.html");
+    expect(SW_QUELLE, "les JS/CSS entrent par le handler fetch, pas par KERN")
+      .toMatch(/c\.put\(req, copy\)/);
   });
 
-  it.fails("⑨ deux icones citees par index.html ne sont jamais precachees", () => {
+  it("⑨ deux icones citees par index.html ne sont jamais precachees", () => {
     // index.html l.9 `/favicon.png` et l.10 `/icon-180.png` (apple-touch-icon,
     // l'icone de l'ecran d'accueil iOS). KERN precache `/favicon.svg`, que
     // index.html ne cite nulle part. Premier demarrage hors ligne : l'icone
@@ -282,25 +305,34 @@ describe("R24 · TWA Android — ce que la maison declare et ce qu'elle construi
     expect(e.target.sha256_cert_fingerprints[0]).toMatch(/^([0-9A-F]{2}:){31}[0-9A-F]{2}$/);
   });
 
-  it.fails("⑪ le paquet verifie par assetlinks n'est celui d'AUCUNE configuration du depot", () => {
-    // `public/.well-known/assetlinks.json` verifie `de.josan_cockpit.twa`.
-    // `capacitor.config.json` l.2 construit `de.josancockpit.app`.
-    // Deux identifiants distincts, un seul verifie. Consequence concrete :
-    // l'app Android construite depuis ce depot n'est PAS reconnue comme
-    // proprietaire du domaine — la barre d'adresse du navigateur reste
-    // visible, et les liens `josan-cockpit.de` ouvrent Chrome au lieu de
-    // l'app. Rien dans le depot ne relie les deux : le manifeste ne porte pas
-    // de `related_applications`, et aucun dossier `android/` n'existe.
+  it("⑪ le paquet verifie par assetlinks est declare par la maison", () => {
+    // 02.09.2026 — decision de Wilfrid, les 245 : REPARE dans
+    // `public/manifest.webmanifest`. Le refutateur invoquait un CHOIX
+    // DOCUMENTE — docs/AUTOPILOT/KONZEPT-V10.md §5.5 « Le paquet mobile » :
+    // « L'application vit aussi en paquet Android (TWA, validé sur
+    // téléphone) » — pour justifier qu'un paquet verifie par le .well-known
+    // ne soit ecrit NULLE PART dans le depot. Ce choix est renverse : ce que
+    // le domaine delegue, la maison le declare. Le manifeste porte desormais
+    // `related_applications: [{ platform: "play", id: "de.josan_cockpit.twa" }]`.
+    // A noter — `capacitor.config.json` l.2 (`de.josancockpit.app`) n'est PAS
+    // un contre-exemple : c'est le bundle identifier iOS (package.json ne
+    // porte que @capacitor/ios), et il ne peut par construction pas figurer
+    // dans un assetlinks dont le namespace est "android_app".
     const paquet = ASSETLINKS[0].target.package_name;
     const declares = [CAPACITOR.appId, ...(MANIFEST.related_applications || []).map((a) => a.id)];
     expect(declares, "le paquet verifie doit exister quelque part dans la maison").toContain(paquet);
   });
 
-  it.fails("⑫ le manifeste ne declare aucune application liee — l'installation web et l'app Android s'ignorent", () => {
-    // Sans `related_applications`, Android ne sait pas que le site et l'app
-    // sont la meme chose : l'utilisateur peut installer les DEUX et se
-    // retrouver avec deux icones, deux sessions, deux etats hors ligne.
+  it("⑫ le manifeste declare l'application liee — l'installation web et l'app Android se connaissent", () => {
+    // 02.09.2026 — decision de Wilfrid, les 245 : meme geste que ⑪. Sans
+    // `related_applications`, Android ne savait pas que le site et l'app sont
+    // la meme chose : l'utilisateur pouvait installer les DEUX et se retrouver
+    // avec deux icones, deux sessions, deux etats hors ligne.
+    // `prefer_related_applications` reste FAUX : on declare la parente, on ne
+    // detourne pas l'installation web vers le magasin.
     expect(MANIFEST.related_applications, "manifest.webmanifest").toBeTruthy();
+    expect(MANIFEST.related_applications.map((a) => a.platform)).toContain("play");
+    expect(MANIFEST.prefer_related_applications, "l'installation web reste le chemin par defaut").toBe(false);
   });
 });
 
@@ -312,7 +344,7 @@ describe("R24 · notificationclick — le lien profond promis par la notificatio
     notification: { close: () => {}, data: { url } },
   });
 
-  it.fails("㉑ si `navigate` echoue, le lien profond est perdu SANS trace et sans repli", async () => {
+  it("㉑ si `navigate` echoue, le lien profond est perdu SANS trace et sans repli", async () => {
     // `sw.js` l.119 : `if ("navigate" in w) w.navigate(url).catch(() => {});`
     // puis `return w.focus();`. `WindowClient.navigate()` REJETTE quand la
     // fenetre n'est pas controlee par ce worker — le cas normal apres un
@@ -349,7 +381,7 @@ describe("R24 · notificationclick — le lien profond promis par la notificatio
 //  ⑥ LES SIX LANGUES ET LA COQUILLE INSTALLEE.
 // ---------------------------------------------------------------------------
 describe("R24 · l'icone installee et les six langues", () => {
-  it.fails("⑬ le manifeste est fige en allemand pour une maison qui parle six langues", () => {
+  it("⑬ le manifeste est fige en allemand pour une maison qui parle six langues", () => {
     // `manifest.webmanifest` l.2-4 et l.11 : `name`, `short_name`,
     // `description` en allemand, `"lang": "de"`. Un collegue turc ou roumain
     // qui installe l'app depuis son telephone en langue turque obtient une

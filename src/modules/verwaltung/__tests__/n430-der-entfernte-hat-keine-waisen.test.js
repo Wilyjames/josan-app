@@ -15,7 +15,7 @@
 // ------------------------------------------------------------
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
-import { MEM, setDemo } from "../../../lib/storage.js";
+import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
 import { verwaltungRepository } from "../repository.js";
 import { laeuftAbListe, nichtPlanbar } from "../logic.js";
@@ -55,10 +55,16 @@ describe("n°430 — les documents partent avec le Mitarbeiter, archivés et tra
     expect(ev.details).toEqual({ mitarbeiterId: "ma-430", typId: t.id });
   });
 
+  // 02.09.2026 — décision de Wilfrid, les 245 : la cascade du retrait atteint
+  // désormais AUSSI les Nachweise (`state:qualis`), archivés comme les
+  // Dokumente. Le geste rend donc deux comptes, `archiviert` ET `nachweise` —
+  // ce `toEqual` protégeait la forme d'avant. Il est adapté, pas supprimé :
+  // « rien à archiver » reste « rien n'est fait, rien n'est tracé ».
   it("② sans document vivant, le geste ne fait rien et ne trace rien", async () => {
-    expect(await verwaltungRepository.mitarbeiterEntfernt("ma-inconnu", "Verwaltung")).toEqual({ archiviert: 0 });
-    expect(await verwaltungRepository.mitarbeiterEntfernt(null)).toEqual({ archiviert: 0 });
+    expect(await verwaltungRepository.mitarbeiterEntfernt("ma-inconnu", "Verwaltung")).toEqual({ archiviert: 0, nachweise: 0 });
+    expect(await verwaltungRepository.mitarbeiterEntfernt(null)).toEqual({ archiviert: 0, nachweise: 0 });
     expect((await verlaufListe("verwaltung")).filter((e) => e.aktion === "dokument_archiviert")).toHaveLength(0);
+    expect((await verlaufListe("verwaltung")).filter((e) => e.aktion === "nachweis_archiviert")).toHaveLength(0);
   });
 
   it("③ les documents des AUTRES ne bougent pas", async () => {
@@ -75,5 +81,77 @@ describe("n°430 — les documents partent avec le Mitarbeiter, archivés et tra
     const app = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
     expect(app).toContain("verwaltungRepository.mitarbeiterEntfernt(m.id");
     expect(app, "la boîte le DIT").toContain("Dokumente werden archiviert");
+  });
+});
+
+// ------------------------------------------------------------
+//  02.09.2026 — DÉCISION DE WILFRID, LES 245 : LA CASCADE VA AUSSI AUX
+//  NACHWEISE (`state:qualis`).
+//
+//  CE QUE CELA REMPLACE : la doctrine du n°168, écrite au-dessus du `del` des
+//  Stammdaten — « le retrait EMPORTE les réglages propres à la personne […] et
+//  LAISSE les faits — plan, Verlauf, NACHWEISE, paie déjà produite ». Les
+//  Nachweise y étaient nommément du côté de ce qui reste.
+//
+//  CE QUI L'A RENVERSÉE (mesure R22) : la catégorie « Mitarbeiter-Dokumente »
+//  du Datencenter est nourrie par DEUX sources — verwaltung.maDokumente ET
+//  state:qualis. Le n°430 n'archivait que la première. Le Nachweis de l'homme
+//  retiré restait donc au centre avec un `maId` qui ne désigne plus personne,
+//  pendant que le seul écran capable de l'effacer (ZertPflege) ne montre plus
+//  jamais un homme absent de la liste : invisible là où on l'effacerait,
+//  visible là où on ne peut rien en faire — l'angle mort que le n°168 dénonce
+//  lui-même, rejoué sur une autre table.
+// ------------------------------------------------------------
+describe("02.09 — le retrait atteint aussi les Nachweise, archivés et tracés", () => {
+  const nachweise = () => ([
+    { id: "q-430-1", maId: "ma-430", name: "Sehtest G25", ablauf: "2027-01-31", fileId: "f7", fname: "Sehtest.pdf", von: "Disposition" },
+    { id: "q-430-2", maId: "ma-430", name: "SAKRA", ablauf: "", fileId: "f8", fname: "Sakra.pdf", von: "Disposition" },
+    { id: "q-430-3", maId: "ma-bleibt", name: "Sehtest G25", ablauf: "2027-02-28", fileId: "f9", fname: "B.pdf", von: "Disposition" },
+  ]);
+
+  it("① les Nachweise de l'homme retiré sont archivés — pas détruits", async () => {
+    await sSet("state:qualis", nachweise());
+    const r = await verwaltungRepository.mitarbeiterEntfernt("ma-430", "Verwaltung");
+    expect(r.nachweise, "deux Nachweise partent avec lui").toBe(2);
+    const q = await sGet("state:qualis", []);
+    expect(q, "rien n'est détruit : les trois lignes sont toujours là").toHaveLength(3);
+    for (const id of ["q-430-1", "q-430-2"]) {
+      const n = q.find((x) => x.id === id);
+      expect(n.deletedAt, `${id} archivé`).toBeTruthy();
+      expect(n.archiviertGrund).toBe("mitarbeiter_entfernt");
+      expect(n.fileId, "le fichier reste relisible").toBeTruthy();
+    }
+  });
+
+  it("② le Nachweis d'un AUTRE homme ne bouge pas", async () => {
+    await sSet("state:qualis", nachweise());
+    await verwaltungRepository.mitarbeiterEntfernt("ma-430", "Verwaltung");
+    const q = await sGet("state:qualis", []);
+    expect(q.filter((x) => !x.deletedAt).map((x) => x.id)).toEqual(["q-430-3"]);
+  });
+
+  it("③ n°158 — une ligne au Verlauf par Nachweis, qui nomme l'homme et la pièce", async () => {
+    await sSet("state:qualis", nachweise());
+    await verwaltungRepository.mitarbeiterEntfernt("ma-430", "Verwaltung");
+    const ev = (await verlaufListe("verwaltung")).filter((e) => e.aktion === "nachweis_archiviert");
+    expect(ev, "deux pièces archivées, deux lignes").toHaveLength(2);
+    const un = ev.find((e) => e.ref === "q-430-1");
+    expect(un.grund).toBe("Mitarbeiter entfernt");
+    expect(un.vorher, "ce que la pièce promettait avant de partir").toBe("2027-01-31");
+    expect(un.details).toEqual({ mitarbeiterId: "ma-430", bezeichnung: "Sehtest G25", fname: "Sehtest.pdf" });
+  });
+
+  it("④ le geste est idempotent : rejouer le retrait n'archive rien deux fois", async () => {
+    await sSet("state:qualis", nachweise());
+    await verwaltungRepository.mitarbeiterEntfernt("ma-430", "Verwaltung");
+    const zweitens = await verwaltungRepository.mitarbeiterEntfernt("ma-430", "Verwaltung");
+    expect(zweitens).toEqual({ archiviert: 0, nachweise: 0 });
+    expect((await verlaufListe("verwaltung")).filter((e) => e.aktion === "nachweis_archiviert")).toHaveLength(2);
+  });
+
+  it("⑤ un homme sans Nachweis : le geste des Dokumente n'en souffre pas", async () => {
+    const t = await verwaltungRepository.dokumentTypSpeichern({ name: "P-N430-Q", kategorie: "schein" });
+    await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: "ma-ohne", typId: t.id, ausgestelltAm: iso(-10), ablaufAm: iso(20) });
+    expect(await verwaltungRepository.mitarbeiterEntfernt("ma-ohne", "Verwaltung")).toEqual({ archiviert: 1, nachweise: 0 });
   });
 });

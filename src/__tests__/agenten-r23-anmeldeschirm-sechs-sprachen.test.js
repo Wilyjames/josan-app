@@ -105,15 +105,21 @@ describe("R23 · A8 — l'écran d'accueil et les six langues", () => {
       .toEqual([]);
   });
 
-  it.fails("③ DÉFAUT — le garde des six langues exclut l'écran d'accueil, et ne dit pas pourquoi", () => {
+  it("③ RÉPARÉ — le garde des six langues exclut l'écran d'accueil, et ne dit pas pourquoi", () => {
     // Les exclusions de semis sont NOMMÉES et argumentées sur trente lignes ;
     // celle-ci est une ligne nue. Un garde qui se tait sur ce qu'il ne garde
     // pas est un garde qui ment sur sa couverture.
+    // 02.09.2026, agents : la ligne nue est partie. AuthGate.jsx est parcouru
+    // comme le reste de src/ ; ce qu'il doit encore est nommé phrase par phrase
+    // dans le banc (dette plafonnée, à payer par le module « app »), de sorte
+    // qu'une phrase NEUVE sans traduction rougit désormais sur-le-champ.
     expect(DECKUNG, "i18n.coverage.test.js ne doit plus laisser sortir le premier écran des 69")
       .not.toMatch(/AuthGate\.jsx`\)\)\s*continue;/);
+    expect(DECKUNG, "la dette restante de l'écran d'accueil doit être écrite, pas tue")
+      .toMatch(/GATE_SCHULD_KEYS/);
   });
 
-  it.fails("④ DÉFAUT — l'écran « nouveau mot de passe » ne passe PAS par le traducteur", () => {
+  it("④ DÉFAUT — l'écran « nouveau mot de passe » ne passe PAS par le traducteur", () => {
     // AuthGate.jsx l.305 « Neues Passwort », l.307 placeholder « Neues Passwort »,
     // l.311 « Speichern », l.312 « Abbrechen » : quatre chaînes écrites en dur
     // dans le JSX, hors de tt(). Le Roumain qui vient de cliquer sur son lien

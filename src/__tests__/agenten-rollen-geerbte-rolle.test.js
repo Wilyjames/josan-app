@@ -82,26 +82,26 @@ describe("ROLLEN · garde-fou du banc — la garde est bien celle-là", () => {
 });
 
 describe("ROLLEN · A5 — le bord : ce n'est pas un profil, et la garde dit oui", () => {
-  it.fails("① le validateur nomme l'héritage comme il nomme un rôle inconnu", () => {
+  it("① le validateur nomme l'héritage comme il nomme un rôle inconnu", () => {
     expect(schreibRechteFehler("plan", ["toString"])).toBe("Unbekannte Rolle: toString");
   });
 
-  it.fails("② une surcharge illisible retombe sur le standard — la promesse de la l.514", () => {
+  it("② une surcharge illisible retombe sur le standard — la promesse de la l.514", () => {
     expect(schreibRollen("plan", { plan: ["toString"] })).toEqual(DISPO_PLAN_SCHREIBT);
   });
 
-  it.fails("③ l'Einsatzleitung ne perd pas l'Einsatztabelle sur un mot qui n'est pas un rôle", () => {
+  it("③ l'Einsatzleitung ne perd pas l'Einsatztabelle sur un mot qui n'est pas un rôle", () => {
     const ueber = { plan: ["toString"] };
     expect(darfSchreiben("plan", "einsatzleiter", ueber)).toBe(true);
     expect(darfSchreiben("plan", "chefin", ueber)).toBe(true);
     expect(darfSchreiben("plan", "teamleiter", ueber)).toBe(true);
   });
 
-  it.fails("④ le repli du menu tient debout : un nom hérité rend un écran, pas une exception", () => {
+  it("④ le repli du menu tient debout : un nom hérité rend un écran, pas une exception", () => {
     expect(startAnsicht("constructor")).toBe("datencenter");
   });
 
-  it.fails("⑤ la même question posée par la paie ne lève pas d'exception non plus", () => {
+  it("⑤ la même question posée par la paie ne lève pas d'exception non plus", () => {
     expect(darfLohnsaetze("constructor")).toBe(false);
   });
 });

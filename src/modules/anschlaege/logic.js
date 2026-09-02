@@ -11,6 +11,7 @@
 //  Testable sans React ni base.
 // ============================================================
 import { clean, slug } from "../../lib/format.js";
+import { isoDay } from "../../lib/dates.js";
 
 // ------------------------------------------------------------
 //  Zielgruppen (destinataires d'une annonce)
@@ -87,12 +88,68 @@ export function anschlagEmpfaenger(anschlag, { mitarbeiter = [], droles = [], is
   return [...out];
 }
 
+// ------------------------------------------------------------
+//  R16 A13 — « L'AUSHANG PUBLIÉ ARRIVAIT À LA CLOCHE SANS SON IDENTITÉ »
+//  (02.09.2026, agents).
+//
+//  hooks.js l.82 construisait la cible ainsi :
+//     { ...(r || {}), ...payload, id: (r && r.id) || payload.id }
+//  Or `anschlaegeRepository.erstellen` rend { store, anschlag } : il n'existe
+//  AUCUN `r.id`, et l'écran ne passe pas d'id. La cible partait donc sans id —
+//  et `notificationsRepository.sende` AJOUTE quand l'avis n'a pas d'id au lieu
+//  de remplacer. Republier (ou double-cliquer « Veröffentlichen ») empilait des
+//  cloches jumelles dont aucune ne disait de quel Aushang elle parlait. Le banc
+//  n°52 ⑬ promettait l'inverse, mais il testait `anschlagNotif` avec un id
+//  déjà posé : la fonction était verte, le câblage troué.
+//
+//  La cible se construit désormais sur l'annonce TELLE QU'ÉCRITE (elle porte
+//  son id), complétée du payload pour ce que le magasin ne renvoie pas.
+// ------------------------------------------------------------
+export function anschlagZiel(payload = {}, ergebnis = null) {
+  const geschrieben = (ergebnis && ergebnis.anschlag) || null;
+  return {
+    ...(payload || {}),
+    ...(geschrieben || {}),
+    id: (geschrieben && geschrieben.id) || (payload && payload.id) || null,
+  };
+}
+
+// ------------------------------------------------------------
+//  R16 A12 — « UNE DATE DE FIN NON NORMALISÉE FAIT DISPARAÎTRE L'ANNONCE EN
+//  SILENCE » (02.09.2026, agents).
+//
+//  `new Date(bis + "T23:59:59")` supposait que `gueltigBis` soit TOUJOURS un
+//  YYYY-MM-DD nu — ce que rend l'<input type="date"> de SchwarzesBrett.jsx,
+//  et lui seul. Un horodatage complet (restauration de backup : state:anschlaege
+//  passe par lib/backup.js, import, tout autre appelant) donnait
+//  « 2026-12-31T00:00:00.000ZT23:59:59 » → Invalid Date → `false` : l'avis
+//  quittait la vue de TOUS les lecteurs sans un mot, pendant qu'`alleAnschlaege`
+//  (vue gestion) continuait de l'afficher. Deux écrans, deux vérités.
+//
+//  On normalise donc AVANT de comparer ; et une date qu'on n'arrive pas à lire
+//  ne cache plus rien — montrer un avis un jour de trop se voit et se corrige,
+//  le cacher en silence ne se voit jamais.
+// ------------------------------------------------------------
+/** Le JOUR (YYYY-MM-DD) d'un `gueltigBis`, ou `null` s'il est illisible. */
+export function gueltigBisTag(bis) {
+  if (bis instanceof Date) return isNaN(bis.getTime()) ? null : isoDay(bis);
+  const s = clean(bis);
+  if (!s) return null;
+  const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);           // 2026-12-31[T…]
+  if (iso) return `${iso[1]}-${iso[2]}-${iso[3]}`;
+  const de = s.match(/^(\d{1,2})[.\-/](\d{1,2})[.\-/](\d{4})$/); // 31.12.2026
+  if (de) return `${de[3]}-${de[2].padStart(2, "0")}-${de[1].padStart(2, "0")}`;
+  return null;
+}
+
 /** Encore valide ? (pas de date de fin, ou date de fin ≥ aujourd'hui.) */
 export function istGueltig(anschlag, now = new Date()) {
   const bis = anschlag && anschlag.gueltigBis;
   if (!bis) return true;
+  const tag = gueltigBisTag(bis);
+  if (!tag) return true; // illisible → on ne retire RIEN de la vue en silence
   const heute = new Date(now); heute.setHours(0, 0, 0, 0);
-  const d = new Date(bis + "T23:59:59");
+  const d = new Date(tag + "T23:59:59");
   return !isNaN(d.getTime()) && d.getTime() >= heute.getTime();
 }
 
@@ -176,22 +233,37 @@ export function baueAnschlag({ id, titel, text, dateiName, dateiId, zielgruppe, 
 /** Convertit les entrées legacy `brett` en Anschläge (Zielgruppe = alle) et
  *  reporte les accusés `brettack`. Idempotent : ne réimporte pas un id déjà
  *  présent dans `store.items`. Retour : { items, lesungen, migriert }. */
+/** R16 A6 — « LA MIGRATION N'EST IDEMPOTENTE QUE SI L'ENTRÉE A UN ID »
+ *  (02.09.2026, agents). Une entrée `state:brett` SANS id passait la garde
+ *  (`vorhanden.has(undefined)` est toujours faux) et `baueAnschlag` lui
+ *  fabriquait un id ALÉATOIRE : `migriereVomLegacy()` étant appelée au
+ *  démarrage, le même vieil avis revenait en copie à chaque ouverture de
+ *  l'app, chacune réclamant sa propre Lesebestätigung. L'id se déduit donc du
+ *  CONTENU (horodatage + texte) : rejouer la migration retombe sur le même. */
+function legacyAnschlagId(b) {
+  if (b && b.id) return String(b.id);
+  return "brett-" + slug(String((b && b.ts) || "") + "-" + String((b && b.text) || "")).slice(0, 48);
+}
+
 export function migriereBrett(brett = [], brettAck = {}, store = { items: [] }, lesungen = {}) {
   const vorhanden = new Set(((store && store.items) || []).map((a) => a.id));
   const neu = [];
   const neuLesungen = { ...(lesungen || {}) };
   let migriert = 0;
   for (const b of brett || []) {
-    if (!b || vorhanden.has(b.id)) continue;
+    if (!b) continue;
+    const bId = legacyAnschlagId(b);
+    if (vorhanden.has(bId)) continue;
+    vorhanden.add(bId); // deux entrées identiques dans le MÊME lot ne font qu'une
     const a = baueAnschlag({
-      id: b.id, titel: b.wichtig ? "Wichtig" : "Aushang", text: b.text,
+      id: bId, titel: b.wichtig ? "Wichtig" : "Aushang", text: b.text,
       von: b.von || "Disposition", zielgruppe: ZIELGRUPPE_ALLE, ts: b.ts,
     });
     a.migriert = true;
     neu.push(a);
     // brettAck[id] = { <leserId>: iso } → repris tel quel (mêmes ids lecteur).
-    const ack = (brettAck || {})[b.id];
-    if (ack && Object.keys(ack).length) neuLesungen[b.id] = { ...ack };
+    const ack = (brettAck || {})[b.id != null ? b.id : bId];
+    if (ack && Object.keys(ack).length) neuLesungen[bId] = { ...ack };
     migriert++;
   }
   return {

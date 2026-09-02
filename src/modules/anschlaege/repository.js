@@ -11,6 +11,8 @@
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { isoDay } from "../../lib/dates.js";
+import { clean } from "../../lib/format.js";
+import { logEreignis } from "../../lib/verlauf.js";
 import { baueAnschlag, migriereBrett } from "./logic.js";
 
 export const ANSCHLAEGE_KEY = "state:anschlaege";
@@ -34,25 +36,77 @@ const _anschlaegeRepositoryRoh = {
   /** Créer une annonce. */
   async erstellen({ titel, text, dateiName, dateiId, zielgruppe, gueltigBis, von, vonRolle }) {
     const store = await sGet(ANSCHLAEGE_KEY, { items: [] });
+    // R16 A5 (02.09.2026, agents) — « LA GARDE ANNONCE VIDE ÉTAIT MORTE ».
+    // Elle jugeait l'objet CONSTRUIT (`!a.titel`), or `baueAnschlag` donne
+    // toujours au moins le titre « Aushang » : la garde ne pouvait jamais se
+    // déclencher, et seul l'écran refusait le vide. On juge donc la SAISIE —
+    // écran ET réseau refusent le même vide (A1). Sans cela, un import ou un
+    // rejeu publiait un « Aushang » sans contenu et réclamait une
+    // Lesebestätigung à toute la maison, tout en rendant `{ leer: true }`
+    // jamais : l'appelant se croyait refusé alors qu'il venait d'écrire.
+    if (!clean(titel) && !clean(text)) return { store, leer: true };
     const a = baueAnschlag({ titel, text, dateiName, dateiId, zielgruppe, gueltigBis, von, vonRolle });
-    if (!a.titel && !a.text) return { store, leer: true };
-    const items = [...((store && store.items) || []), a].slice(-MAX);
+    const alle = [...((store && store.items) || []), a];
+    const items = alle.slice(-MAX);
     const neu = { ...store, items };
     await sSet(ANSCHLAEGE_KEY, neu);
+    // R16 A10 (02.09.2026, agents) — « LA RÉTENTION ÉVINÇAIT UNE ANNONCE ET
+    // ABANDONNAIT SES QUITTANCES ». `.slice(-MAX)` coupait la tête de la liste
+    // sans toucher aux lectures et sans un mot : les signatures « gelesen und
+    // verstanden » restaient pour toujours sous un id qui ne désignait plus
+    // rien — des orphelins qui grossissent la clé à chaque tour. Ce que la
+    // rétention emporte, elle l'emporte en ENTIER, et elle le DIT (doctrine
+    // n°158 : pas d'écriture muette). `loeschen` nettoyait déjà ; ce chemin non.
+    const verdraengt = alle.slice(0, alle.length - items.length)
+      .map((x) => x && x.id).filter(Boolean);
+    if (verdraengt.length) {
+      const les = await sGet(LESUNGEN_KEY, {});
+      const rest = { ...(les || {}) };
+      let quittungen = 0;
+      for (const id of verdraengt) if (rest[id]) { delete rest[id]; quittungen++; }
+      if (quittungen) await sSet(LESUNGEN_KEY, rest);
+      await logEreignis({
+        domaene: "anschlaege", aktion: "verdraengt", akteur: von || null, ref: a.id,
+        details: { grenze: MAX, verdraengt, quittungen },
+      });
+    }
     invalidate();
     return { store: neu, anschlag: a };
   },
 
-  /** Supprimer une annonce (+ ses accusés). */
-  async loeschen({ id }) {
+  /** Retirer une annonce du Brett — ses signatures RESTENT (voir ci-dessous). */
+  async loeschen({ id, von, vonRolle }) {
     if (!id) return;
     const store = await sGet(ANSCHLAEGE_KEY, { items: [] });
-    const items = ((store && store.items) || []).filter((a) => a.id !== id);
+    const alte = (store && store.items) || [];
+    const weg = alte.find((a) => a.id === id) || null;
+    const items = alte.filter((a) => a.id !== id);
     await sSet(ANSCHLAEGE_KEY, { ...store, items });
+    // 02.09.2026 — décision de Wilfrid, les 245 : retirer un Aushang GARDE ses
+    // signatures (elles datent un fait) et écrit au Verlauf.
+    //
+    // ANCIENNE RÈGLE REMPLACÉE — l'en-tête disait « Supprimer une annonce
+    // (+ ses accusés) » et le corps l'appliquait :
+    //   `if (les && les[id]) { const rest = { ...les }; delete rest[id];
+    //    await sSet(LESUNGEN_KEY, rest); }`
+    // Le dossier R16 A10 disait pourtant l'inverse, mot pour mot :
+    // « l'anschlag retiré et ses signatures (GARDÉES : elles datent un fait) ».
+    // Une signature « gelesen und verstanden » n'affirme pas que l'annonce
+    // existe : elle affirme que le 01.09 à 07:00 Daniel a lu l'obligation de
+    // port des EPI. Retirer l'annonce périmée effaçait cette preuve d'un clic
+    // — et n'en laissait aucune de QUI l'avait retirée ni QUAND (A15, Wortlaut
+    // l.12 « qui a fait quoi »). Après un accident ou un contrôle, il ne
+    // restait rien. Les lectures survivent donc à leur annonce, et le retrait
+    // se dit au Verlauf (doctrine n°158 : pas d'écriture muette) avec le
+    // nombre de signatures que ce retrait laisse debout.
     const les = await sGet(LESUNGEN_KEY, {});
-    if (les && les[id]) { const rest = { ...les }; delete rest[id]; await sSet(LESUNGEN_KEY, rest); }
+    const unterschriften = Object.keys((les && les[id]) || {}).length;
+    await logEreignis({
+      domaene: "anschlaege", aktion: "geloescht", akteur: von || null, rolle: vonRolle || null,
+      ref: id, details: { titel: (weg && weg.titel) || null, unterschriften, signaturenBehalten: true },
+    });
     invalidate();
-    return { ok: true };
+    return { ok: true, unterschriften };
   },
 
   /** Marquer une annonce lue par ce lecteur (idempotent). */

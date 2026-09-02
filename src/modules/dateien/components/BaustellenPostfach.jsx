@@ -581,7 +581,9 @@ export default function BaustellenPostfach(props) {
     if (!kannSchreiben || !kasten || !f) return;
     if (!await frage({ titel: tt("Dieses Foto wirklich entfernen?"), text: f.name || "" })) return;
     try {
-      await dateienRepository.fotoLoeschen(kasten.key, f.id);
+      // R21 A13 (Q37, 02.09.2026) : le retrait dit désormais QUI — même
+      // `akteur` que les trois autres suppressions de ce panneau.
+      await dateienRepository.fotoLoeschen(kasten.key, f.id, akteur);
       qc.invalidateQueries({ queryKey: FOTOS_QK });
       toast && toast(tt("Foto entfernt"));
     } catch (e) { toast && toast(tt("Löschen fehlgeschlagen") + (e && e.message ? `: ${e.message}` : ""), "err"); }

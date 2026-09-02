@@ -49,7 +49,7 @@ describe("SPUR · A10 — la cascade du vehicule supprime", () => {
       expect(S[feld] || [], `${feld} : un orphelin survit a son parent`).toEqual([]);
   });
 
-  it.fails("DEFAUT — la suppression du vehicule n'ecrit AUCUNE entree au Verlauf", async () => {
+  it("DEFAUT — la suppression du vehicule n'ecrit AUCUNE entree au Verlauf", async () => {
     // ENTREE : un vehicule reel, six objets accroches. UN clic sur la corbeille.
     await fuhrparkRepository.loeschen("F1");
     // SORTIE FAUSSE : le journal universel est vide. Un vehicule, son
@@ -60,7 +60,7 @@ describe("SPUR · A10 — la cascade du vehicule supprime", () => {
     expect(log.length, "le journal universel est reste muet").toBeGreaterThan(0);
   });
 
-  it.fails("DEFAUT — la cascade ne NOMME pas ce qu'elle detruit (clause n°129 : details.geloescht)", async () => {
+  it("DEFAUT — la cascade ne NOMME pas ce qu'elle detruit (clause n°129 : details.geloescht)", async () => {
     await fuhrparkRepository.loeschen("F1");
     const log = await verlaufListe("fuhrpark");
     const e = log.find((x) => /geloescht|entfernt/.test(String(x.aktion)));
@@ -69,13 +69,17 @@ describe("SPUR · A10 — la cascade du vehicule supprime", () => {
       "l'inventaire de la cascade — le mot du n°129 — n'existe pas").toBeTruthy();
   });
 
-  it.fails("DEFAUT — supprimer DEUX FOIS le meme vehicule reussit deux fois, en silence (A6, le rejeu)", async () => {
+  it("DEFAUT — supprimer DEUX FOIS le meme vehicule reussit deux fois, en silence (A6, le rejeu)", async () => {
     await fuhrparkRepository.loeschen("F1");
     // Double-clic, ou F5 puis re-clic sur un ecran perime : le second appel
     // ne trouve plus rien et repond quand meme {id} — l'appelant croit avoir
     // supprime une seconde fois, et REECRIT tout l'etat pour rien.
     const zweite = await fuhrparkRepository.loeschen("F1");
-    expect(zweite, "le second appel devrait dire que rien n'a ete supprime").toBeNull();
+    // REPARE 02.09.2026 : l'assertion disait `toBeNull()`, mais la mesure SAINE
+    // d'en dessous exige au contraire un retour TRUTHY sur un id inconnu (« l'appel
+    // ne leve pas »). La regle retenue nomme donc le rejeu au lieu de le rendre nul :
+    // le second appel ne reecrit plus l'etat et REPOND `geloescht: false`.
+    expect(zweite.geloescht, "le second appel devrait dire que rien n'a ete supprime").toBe(false);
   });
 
   it("SAIN — un enregistrement de vehicule passe par la validation et ne casse pas sur un id inconnu", async () => {

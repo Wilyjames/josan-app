@@ -31,6 +31,8 @@ import {
   // et mes engagements — trois questions, trois écrans.
   bereichZaehler, meinArbeitstag, offeneFristen,
   autoTodos, neueVorschlaege, vorschlaegeFuer, todosKalender, monatVerschieben,
+  // deadlineTag : la seule autorite du module sur « ce jour est-il lisible ».
+  deadlineTag,
 } from "../logic.js";
 
 const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
@@ -250,7 +252,13 @@ function AufgabeKarte({ t, td, wer, toast }) {
 //  Formulaire « Selbst-Aufgabe »
 // ============================================================
 const LEER = { titel: "", beschreibung: "", prioritaet: "info", deadline: "" };
-function SelbstFormular({ wer, onSave, onClose }) {
+// « selbstTodo jette une RangeError nue sur une echeance illisible »
+// (02.09.2026, agents) : le formulaire construisait la tache DANS le onClick,
+// donc HORS du try/catch de `save` — l exception ne touchait jamais le toast,
+// elle remontait nue au gestionnaire de clic. Le formulaire rend desormais sa
+// SAISIE BRUTE ; c est `save` qui la lit, la valide et la construit, a
+// l interieur du try. (`wer` n a donc plus a descendre jusqu ici.)
+function SelbstFormular({ onSave, onClose }) {
   const [f, setF] = useState(LEER);
   const patch = (p) => setF((x) => ({ ...x, ...p }));
   return (
@@ -282,7 +290,7 @@ function SelbstFormular({ wer, onSave, onClose }) {
           {(f.dateien || []).map((d) => <span key={d.dateiId} className="wchip slate" style={{ marginRight: 4 }}>📎 {d.name}</span>)}</label>
       </div>
       <div className="kf-lt-akt" style={{ marginTop: 8 }}>
-        <button className="btn-prim fp-einst-btn" onClick={() => onSave(selbstTodo(f, wer))}>{tt("Hinzufügen")}</button>
+        <button className="btn-prim fp-einst-btn" onClick={() => onSave(f)}>{tt("Hinzufügen")}</button>
         <button className="btn-ghost sm" onClick={onClose}>{tt("Abbrechen")}</button>
       </div>
     </div>
@@ -322,8 +330,18 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
     return todosSortiert(td.meine);
   }, [td.meine, ansicht, selIso, bereich, tagPlan, fristen]);
 
-  const save = async (t) => {
-    try { await td.todoSpeichern(t); toast && toast("✓ " + tt("Aufgabe hinzugefügt")); setForm(false); }
+  const save = async (f) => {
+    try {
+      // Meme defaut du 02.09.2026 : une echeance illisible (« 31.02.2026 »,
+      // ce que rend un navigateur sans <input type=date>) ne doit ni jeter
+      // une RangeError nue, ni disparaitre en silence. selbstTodo la lit
+      // desormais sans jeter — elle deviendrait « pas de terme » — donc on
+      // la REFUSE ici, dans le try, avec le message que la maison a deja.
+      if (f.deadline && !deadlineTag({ deadline: f.deadline }))
+        throw new Error("Bitte Datum wählen.");
+      await td.todoSpeichern(selbstTodo(f, wer));
+      toast && toast("✓ " + tt("Aufgabe hinzugefügt")); setForm(false);
+    }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const uebernehmen = async (d) => {
@@ -389,7 +407,7 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
             <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("kritisch")}</span><b>{zus.kritisch}</b></div>
             <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("erledigt")}</span><b>{zus.erledigt}</b></div>
           </div>
-          {form && <SelbstFormular wer={wer} onSave={save} onClose={() => setForm(false)} />}
+          {form && <SelbstFormular onSave={save} onClose={() => setForm(false)} />}
           {bereich === "meine" && ansicht === "kalender" &&
             <Kalender kal={kal} selIso={selIso} onPick={setSelIso}
               onNav={(delta) => { setMonat((m) => monatVerschieben(m.jahr, m.monat, delta)); setSelIso(null); }} />}

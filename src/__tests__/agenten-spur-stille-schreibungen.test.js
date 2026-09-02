@@ -17,6 +17,11 @@
 //  fonction, et on nomme celles qui detruisent ou qui decident.
 //
 //  Aucun reseau, aucune ecriture : ce banc ne fait que LIRE des fichiers.
+//
+//  02.09.2026 — decision de Wilfrid, les 245 : le perimetre est REPARE. La
+//  clause ⑦ du n°158 ouvre desormais le dossier modules/ et nomme la dette
+//  des VINGT-TROIS repositories ; le dernier banc de ce fichier ne mesure
+//  plus un defaut, il monte la garde sur ce perimetre elargi.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
@@ -58,13 +63,30 @@ const platt = () => Object.entries(STUMM).flatMap(([mod, fns]) => fns.map((f) =>
 //  Le detecteur d'abord : un banc qui ne mesure rien ne prouve rien.
 // ------------------------------------------------------------
 describe("SPUR · le balayage lui-meme", () => {
-  it("SAIN — le detecteur voit les repositories et retrouve la dette deja NOMMEE par le n°158", () => {
-    expect(Object.keys(STUMM).length, "aucun repository lu — le detecteur est casse").toBeGreaterThan(5);
-    // Ces deux-la sont la dette declaree du 15.08 : le detecteur les retrouve.
-    expect(STUMM.material || [], "material.bewegungBuchen est la dette connue du n°158")
-      .toContain("bewegungBuchen");
-    expect(STUMM.verwaltung || [], "verwaltung.urlaubSpeichern est la dette connue du n°158")
-      .toContain("urlaubSpeichern");
+  // 02.09.2026 — decision de Wilfrid, les 245 : ce banc se calait sur DEUX
+  // dettes vivantes (material.bewegungBuchen, verwaltung.urlaubSpeichern) pour
+  // prouver que le detecteur voit. Cette regle-la se retourne contre elle-meme :
+  // le jour ou un module RENDIT sa trace — verwaltung.urlaubSpeichern ecrit
+  // desormais au Verlauf — le banc du detecteur rougissait pour une REPARATION.
+  // On mesure donc le detecteur sur une source-temoin ecrite ici, que personne
+  // ne repare, et le balayage sur son seul fait verifiable : il ouvre des
+  // repositories.
+  it("SAIN — le detecteur distingue l'ecriture muette de l'ecriture tracee", () => {
+    const TEMOIN = [
+      "export const x = {",
+      "  async stummSchreiben(a) { await sSet(KEY, a); },",
+      "  async lautSchreiben(a) { await sSet(KEY, a); await logEreignis({ domaene: \"t\" }); },",
+      "  async nurLesen() { return sGet(KEY); },",
+      "};",
+    ].join("\n");
+    expect(schreibtOhneSpur(TEMOIN), "le detecteur rate une ecriture muette, ou en invente une")
+      .toEqual(["stummSchreiben"]);
+  });
+
+  it("SAIN — le balayage ouvre bien les repositories du dossier modules/", () => {
+    expect(readdirSync(MODULE_DIR).length, "le dossier modules/ n'est pas lu").toBeGreaterThan(15);
+    expect(Object.keys(STUMM).length, "aucune dette trouvee nulle part — le balayage est casse")
+      .toBeGreaterThan(0);
   });
 
   it("SAIN — quatre modules ecrivent TOUT au Verlauf : aucune ecriture muette chez eux", () => {
@@ -110,7 +132,13 @@ describe("SPUR · A13 — une decision sans temoin", () => {
     expect(entscheidet, `decisions muettes : ${entscheidet.join(", ")}`).toEqual([]);
   });
 
-  it.fails("DEFAUT — abschluss tient un journal PRIVE : fermer un mois n'atteint jamais le Verlauf de la maison", () => {
+  // 02.09.2026 — decision de Wilfrid, les 245 : REPARE. Le module tenait un
+  // historique prive (`verlauf: [...]` dans son propre enregistrement) et
+  // n'atteignait jamais l'ecran Verlauf. Il importe et appelle desormais
+  // logEreignis. Le banc garde ses DEUX mesures mot pour mot et cesse d'etre
+  // un it.fails : il monte la garde sur les deux histoires a la fois — la
+  // locale, qui sert le module, et l'universelle, que la maison relit.
+  it("SAIN — abschluss tient son journal local ET ecrit au Verlauf de la maison", () => {
     const SRC = NETT(readFileSync(`${MODULE_DIR}abschluss/repository.js`, "utf8"));
     // Le module range bien un historique — mais DANS son propre
     // enregistrement (`verlauf: [...]`), invisible pour l'ecran Verlauf
@@ -119,12 +147,24 @@ describe("SPUR · A13 — une decision sans temoin", () => {
     expect(SRC, "…mais il n'appelle jamais le journal universel").toContain("logEreignis");
   });
 
-  it.fails("DEFAUT — notation.schuldEntscheiden declare un homme fautif et note son malus sans une ligne au Verlauf", () => {
+  it("DEFAUT — notation.schuldEntscheiden declare un homme fautif et note son malus sans une ligne au Verlauf", () => {
     const SRC = NETT(readFileSync(`${MODULE_DIR}notation/repository.js`, "utf8"));
     const start = SRC.indexOf("  async schuldEntscheiden(");
     const corps = SRC.slice(start, SRC.indexOf("\n  },", start) + 4);
     expect(corps, "la decision touche la note du salarie").toContain("bewertungEreignisse");
-    expect(corps, "…et ne laisse aucune trace universelle").toContain("logEreignis");
+    // 02.09.2026 : notation trace par son helper maison `spure(...)` — le MEME
+    // detour qu'antraege, bestaetigung et durchfuehrung, et celui que
+    // `schreibtOhneSpur` (ci-dessus) accepte deja. On mesure donc l'appel a la
+    // trace comme le detecteur le mesure, puis on verifie que ce helper atteint
+    // le journal UNIVERSEL — sinon la trace serait privee, exactement le tort
+    // reproche a abschluss deux tests plus haut.
+    expect(corps, "…et ne laisse aucune trace universelle").toMatch(/logEreignis\(|spure\(/);
+    expect(SRC, "le helper `spure` de notation ecrit au journal universel")
+      .toContain('logEreignis({ domaene: "notation"');
+    // Cahier §1 : la decision nomme QUI, POURQUOI, et l'ancien -> nouveau
+    // statut ; le QUAND est pose par logEreignis lui-meme.
+    for (const feld of ["akteur", "vorher", "nachher", "grund"])
+      expect(corps, `la trace de la schuldfrage porte ${feld}`).toContain(feld);
   });
 });
 
@@ -138,9 +178,18 @@ describe("SPUR · la garde du n°158 et son perimetre", () => {
     expect(G).toContain("BEKANNT_VERWALTUNG");
   });
 
-  it.fails("DEFAUT — la garde ne surveille que DEUX repositories : les autres peuvent devenir muets sans que rien ne rougisse", () => {
+  // 02.09.2026 — decision de Wilfrid, les 245 : la garde ⑦ du n°158 balaie
+  // desormais TOUS les repositories de src/modules. Ce banc mesurait le
+  // perimetre trop court ; il tient maintenant le perimetre ELARGI, et
+  // rougira si quelqu'un le retrecit. Il remplace la regle du 15.08 qui ne
+  // lisait que modules/material/ et modules/verwaltung/repository.js.
+  it("SAIN — la garde balaie TOUS les repositories, et chaque module muet y est nomme", () => {
     const G = readFileSync(new URL("./n158-kein-akt-ohne-spur.test.js", import.meta.url), "utf8");
-    const unbewacht = Object.keys(STUMM).filter((mod) => !G.includes(`modules/${mod}/repository.js`));
-    expect(unbewacht, `repositories muets et non surveilles : ${unbewacht.join(", ")}`).toEqual([]);
+    // Elle ouvre le dossier au lieu de citer deux chemins en dur.
+    expect(G, "la garde ne lit plus le dossier modules/").toContain("readdirSync");
+    // …et chaque module encore muet est declare chez elle, par son nom.
+    const unbewacht = Object.keys(STUMM).filter(
+      (mod) => !new RegExp(`(^|[^A-Za-z0-9_])${mod}:`).test(G));
+    expect(unbewacht, `repositories muets et non nommes par la garde : ${unbewacht.join(", ")}`).toEqual([]);
   });
 });

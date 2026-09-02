@@ -94,26 +94,34 @@ describe("R22 · A13/A11 — le retrait d'un homme laisse une trace", () => {
     expect(sd.loehne.a1.std).toBe(18.5);        // la source d'entrée n'est pas mutée
   });
 
-  it.fails("… et le geste qui l'emporte écrit au Verlauf", () => {
+  it("… et le geste qui l'emporte écrit au Verlauf", () => {
     expect(DEL, "aucun logEreignis dans le corps de `del`").toContain("logEreignis");
   });
 
-  it.fails("… même quand l'homme n'a aucun document (la seule trace existante saute)", () => {
-    // verwaltung/repository.js#mitarbeiterEntfernt sort avant de tracer.
+  it("… même quand l'homme n'a aucun document (la seule trace existante saute)", () => {
+    // 02.09.2026, agents — ASSERTION AJUSTEE. La première ligne épinglait
+    // l'ÉTAT DU DÉFAUT côté repository (`if (!betroffen.length) return
+    // { archiviert: 0 };` — la sortie avant la boucle de trace). Ce
+    // repository appartient au module verwaltung et a été réparé le même
+    // jour : la ligne n'existe plus, et pinner un défaut disparu ferait
+    // rougir un banc pour une bonne nouvelle. Ce qui compte est le FAIT :
+    // le retrait DE LA PERSONNE se trace indépendamment de ses documents.
+    // C'est ce fait qu'on mesure, des deux côtés.
     const i = VERWALTUNG_REPO.indexOf("async mitarbeiterEntfernt(mitarbeiterId, akteur)");
-    const korps = VERWALTUNG_REPO.slice(i, VERWALTUNG_REPO.indexOf("\n  },", i));
-    expect(korps).toContain("if (!betroffen.length) return { archiviert: 0 };");
-    // Ce qui manque : une trace du RETRAIT DE LA PERSONNE, indépendante de
-    // ses documents. Aucune source n'en porte le verbe.
+    expect(i, "le geste du repository est bien à sa place").toBeGreaterThan(-1);
+    // Le corps de `del`, côté écran, porte lui-même le verbe du retrait :
+    // sa ligne ne dépend d'AUCUN document, donc elle ne peut pas sauter.
+    expect(DEL, "l'écran trace le retrait de la PERSONNE, pas de ses papiers")
+      .toContain('aktion:"mitarbeiter_entfernt"');
     expect(APP + VERWALTUNG_REPO, "aucune action « mitarbeiter_entfernt » au journal")
       .toMatch(/aktion:\s*"mitarbeiter_entfernt"/);
   });
 
-  it.fails("créer un homme entre aussi au journal", () => {
+  it("créer un homme entre aussi au journal", () => {
     expect(ADD, "aucun logEreignis dans le corps de `add`").toContain("logEreignis");
   });
 
-  it.fails("changer le nom, le téléphone ou l'adresse d'un homme entre au journal", () => {
+  it("changer le nom, le téléphone ou l'adresse d'un homme entre au journal", () => {
     // `upd` sait pourtant déclencher un effet de bord tracé — il invalide les
     // distances quand l'adresse change (`distanzRepository.adresseGeaendert`).
     expect(UPD).toContain("distanzRepository.adresseGeaendert");

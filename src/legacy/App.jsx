@@ -41,7 +41,7 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 // et la PORTE y est un argument obligatoire — deux ecrans ne peuvent plus
 // ecrire le meme fichier pour le meme mois.
 import { lohnDateiname } from "../lib/export/brand.js";
-import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, dispoEintragFaellig, DISPO_ALLOW, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin } from "../lib/roles.js";
+import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin } from "../lib/roles.js";
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, netMinutes, maByName, rateFor, zusatzFuer, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS } from "../lib/lohn.js";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
@@ -887,16 +887,75 @@ export default function App({account,onSignOut}={}){
     await persistAll(nd);setData(nd);setWi(0);
     toast(tt("Woche angelegt — die Planung kann direkt in der App beginnen."));
   };
-  const copyWeek=(srcI)=>{setData(d=>{const src=d.weeks[srcI];const m=revDate(src.monday);if(!m)return d;
+  // ============================================================
+  //  02.09.2026, agents — CE QUE LA COPIE DE SEMAINE NE DOIT PAS EMPORTER.
+  //
+  //  Q54, tranché par Wilfrid : « effacer aussi rechnr (facture du Kasten)
+  //  et shareId à la copie de semaine ». Une facture encaissée UNE fois ne
+  //  peut pas être rattachée à deux Kasten — `geld.js#doppelteZuordnung`
+  //  excuse explicitement « un seul chantier, même sur plusieurs semaines :
+  //  normal », donc elle ne crierait pas (A11). Et deux Schichten ne
+  //  partagent pas un seul lien de partage.
+  //
+  //  Q55, tranché par Wilfrid : « copier gemeldet seulement, vider
+  //  abgerechnet dans la semaine copiée ». `abgerechnet` est un fait du
+  //  PASSÉ (le remplaçant saisi après coup) ; woche.js:329 pose `ab||gm`,
+  //  donc le remplaçant d'un jour vécu deviendrait le planifié d'un jour à
+  //  venir — et c'est ce nom-là que liraient la Bestätigung et la paie.
+  //
+  //  A5 : le garde-fou d'année d'`addWeek` (JAHR_MIN/JAHR_MAX) protège aussi
+  //  la copie — deux portes ne peuvent pas donner deux réponses au même fait.
+  //  A13 (« qui a posé, qui a retiré, QUI A COPIÉ ») : la copie entre au
+  //  Verlauf ; un toast de trois secondes ne porte aucun nom d'auteur.
+  // ============================================================
+  //  02.09.2026 — décision de Wilfrid, les 245 : LA COPIE POSE LA QUESTION À
+  //  LA PORTE, pour chaque personne reportée. C'était la PISTE OUVERTE du
+  //  n°189 (« copyWeek recopie une semaine entière +7 jours sans consulter la
+  //  porte UNE SEULE FOIS … Lu dans le code, JAMAIS joué ») ; elle est jouée.
+  //  L'ancienne lecture — « ce n'est pas un contournement : la copie est un
+  //  brouillon, l'écran repeindra les cellules en rouge » — est renversée :
+  //  Wortlaut 171 et 33 valent au geste, pas seulement à l'affichage. Un nom
+  //  que `darfEingeplantWerden` refuse au jour CIBLE (congé approuvé, document
+  //  expiré, formation, indisponibilité) n'est pas reporté ; le POSTE reste,
+  //  vide, pour que l'Einsatzleiter voie ce qui est à repourvoir, et chaque
+  //  écarté est nommé avec son motif (`sperrText`, comme les six autres écrans
+  //  qui écrivent une cellule) puis inscrit au Verlauf.
+  //  La porte arrive du PlanEdit (`tuerFuerName`), qui seul tient le contexte
+  //  mémoïsé (documents, formations, disponibilités) : une porte, un contexte,
+  //  jamais une seconde règle recopiée ici (garde G1 / U0.2).
+  const copyWeek=(srcI,tuerFuerNamen)=>{setData(d=>{const src=d.weeks[srcI];const m=revDate(src.monday);if(!m)return d;
     const nmon=new Date(m);nmon.setDate(m.getDate()+7);
+    const jahr=nmon.getFullYear();
+    if(jahr<JAHR_MIN||jahr>JAHR_MAX){toast(tt("Nur Jahre von 2000 bis 2099 — die Wochen-Nummer trägt zwei Ziffern."),"warn");return d;}
     const tag=weekTagFor(nmon);
     if(d.weeks.some(x=>x.tag===tag)){toast(tt("Zielwoche existiert bereits"),"warn");return d;}
     const blocks=JSON.parse(JSON.stringify(src.blocks));
-    blocks.forEach(b=>b.days.forEach(D=>{D.status="";D.kritisch="";D.ln="";D.lo="";D.re="";}));
+    blocks.forEach(b=>{b.rechnr="";b.days.forEach(D=>{D.status="";D.kritisch="";D.ln="";D.lo="";D.re="";D.shareId="";});
+      (b.pers||[]).forEach(p=>(p.perDay||[]).forEach(pd=>{pd.abgerechnet="";pd.abMaId="";}));});
+    // La porte, appelée pour chaque nom reporté, sur la DATE CIBLE (+7 jours) :
+    // c'est le jour d'arrivée qui décide, jamais le jour d'origine.
+    const abgewiesen=[];
+    if(typeof tuerFuerNamen==="function")blocks.forEach((b,bi)=>(b.pers||[]).forEach(p=>(p.perDay||[]).forEach((pd,dd)=>{
+      const nm=clean(pd&&pd.gemeldet);if(!nm)return;
+      const datum=new Date(nmon);datum.setDate(nmon.getDate()+dd);
+      const urteil=tuerFuerNamen(nm,datum,clean(pd.funktion))||{};
+      if(urteil.erlaubt!==false)return;
+      abgewiesen.push({name:nm,block:bi,tag:dd,gruende:urteil.gruende||[]});
+      // Le poste reste ouvert, la personne s'en va : la copie ne doit pas
+      // effacer le travail à faire, seulement le nom que la porte refuse.
+      pd.gemeldet="";pd.maId="";pd.auto="";})));
+    const refus=[...new Map(abgewiesen.map(a=>[a.name+"|"+(sperrText(a.gruende,tt,dateLabel)||""),a])).values()]
+      .map(a=>{const gr=sperrText(a.gruende,tt,dateLabel);
+        return "⛔ "+a.name+" "+tt("kann nicht eingeplant werden")+(gr?" — "+gr:"");}).join(" · ");
     const w={tag,monday:nmon.toISOString(),blocks};
     const weeks=[...d.weeks,w].sort((a,b)=>String(a.monday).localeCompare(String(b.monday)));
     const nd={...d,weeks};persistAll(nd);
-    setWi(weeks.findIndex(x=>x.tag===tag));toast("Woche kopiert → "+tag);return nd;});};
+    logEreignis({domaene:"plan",aktion:"woche_kopiert",ref:tag,vorher:src.tag,nachher:tag,
+      details:{quelle:src.tag,ziel:tag,kaesten:blocks.length,
+        // A13 : la trace dit AUSSI qui n'est pas venu, et pourquoi.
+        abgewiesen:abgewiesen.map(a=>({name:a.name,block:a.block,tag:a.tag,gruende:a.gruende}))}}).catch(()=>{});
+    setWi(weeks.findIndex(x=>x.tag===tag));
+    toast("Woche kopiert → "+tag+(refus?" · "+refus:""),refus?"warn":undefined);return nd;});};
 
   const loadFile=(f)=>{const rd=new FileReader();
     rd.onload=async(e)=>{try{
@@ -1339,7 +1398,22 @@ function Dispo(props){
     if(ref)ref.current=drole;
     if(e.schreiben)props.setDispoProfiles({...(props.dispoProfiles||{}),[e.schluessel]:e.eintrag});
   },[props.account?.email,drole,props.dispoProfiles]);
-  const allow=DISPO_ALLOW[drole]||DISPO_ALLOW.master;
+  // 02.09.2026 — décision de Wilfrid, les 245 : UN PROFIL QUE LA MATRICE NE
+  // CONNAÎT PAS NE REÇOIT PAS LE TROUSSEAU DE L'ADMINISTRATOR. La ligne disait
+  // `DISPO_ALLOW[drole]||DISPO_ALLOW.master` — repli sur le PLUS LARGE des
+  // droits, `diagnose` compris, la seule vue que le Wortlaut 161 réserve
+  // nommément à l'Administrator. L'ancienne règle, écrite au-dessus de
+  // `droleListe` (roles.js) — « repli sur [drole] puis ["master"] » — est
+  // renversée : quand l'app ne sait pas QUI regarde, elle ne répond plus « le
+  // Master » (n°155, n°156). On ne recopie pas ici la forme sûre : on appelle
+  // l'autorité UNIQUE que la maison s'est donnée le même jour,
+  // `roles.js#ansichtenVon` — `istProfil(drole) ? DISPO_ALLOW[drole] : []` —,
+  // celle qu'utilise déjà la serrure de la paie (`lohnsaetze.js#darfLohnsaetze`).
+  // Repli sur RIEN, et pas d'index hérité (`DISPO_ALLOW["constructor"]`). Un
+  // compte au rôle disparu (« controlling », renommé « statistiker ») voit
+  // donc un menu vide au lieu des soixante vues du Master, et la Disposition
+  // le dit au lieu de le servir.
+  const allow=ansichtenVon(drole);
   const NAV=NAVG.map(([grp,items])=>[grp,items.filter(it=>allow.includes(it[0]))]).filter(g=>g[1].length);
   // n°156 : l'accueil est DÉCLARÉ (DROLE_START), plus le premier élément d'une liste.
   const[view,setView]=useState(()=>startAnsicht(drole));
@@ -2715,8 +2789,36 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const b=week.blocks[bi];if(!b)return;
     // Un MA confirmé retiré par la suppression du jour doit être prévenu —
     // même trou de synchro que delP/setP (audit 23.07, « Aus Schicht entfernt »).
+    const namen=b.pers.map(p=>clean(p.perDay[d]&&p.perDay[d].gemeldet)).filter(Boolean);
     b.pers.forEach((p,pi)=>{const nm=clean(p.perDay[d]&&p.perDay[d].gemeldet);if(nm)meldeEntfernt(bi,pi,d,nm);});
-    mut(w=>{const z=w.blocks[bi];if(!z)return;Object.assign(z.days[d],{uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:""});z.titles[d]="";z.pers.forEach(p=>Object.assign(p.perDay[d],leereZelle()));});
+    // 02.09.2026, agents — « Supprimer une Schicht entière n'écrit aucun
+    // procès verbal au Verlauf ». Wortlaut (40) : « la suppression est une
+    // cascade automatique, DOCUMENTÉE » ; A13 : « la suppression cascade
+    // laisse son procès verbal ». La seule trace possible venait de
+    // `meldeEntfernt`, qui SORT avant d'écrire quand la Bestätigung n'est ni
+    // « bestaetigt » ni « geaendert » — cinq hommes posés le matin même
+    // partaient donc sans une ligne. Le même geste fait cellule par cellule
+    // (setP) en laisse une par nom : deux chemins, un seul tracé.
+    logEreignis({domaene:"plan",aktion:"schicht_geloescht",ref:week.tag,
+      vorher:namen.join(", ")||null,nachher:null,
+      details:{woche:week.tag,block:bi,tag:d,
+        baustelle:clean(b.titles&&b.titles[d])||clean((b.titles||[]).find(Boolean))||"—",
+        personen:namen,material:((b.mat||[]).filter(x=>x&&Number(x.tag)===d)).length}}).catch(()=>{});
+    // 02.09.2026 — décision de Wilfrid, les 245 : LE MATÉRIEL DATÉ D'UN JOUR
+    // SUPPRIMÉ PART AVEC LE JOUR. Cela renverse la lecture d'hier, celle qui
+    // excusait l'oubli : « le matériel n'est pas un enfant de la Schicht mais
+    // du KASTEN ; `tag` n'est qu'une étiquette de jour, librement éditable par
+    // le Materialwirt (`mat[mi].tag=+e.target.value`), donc "du matériel sur
+    // un jour sans Schicht" est un état NORMAL, pas un orphelin. » Cet état
+    // reste normal quand c'est un humain qui le pose ; il ne l'est plus quand
+    // c'est la suppression qui le fabrique. La précaution déjà écrite dans
+    // `delSchicht` — « au lieu d'un splice local qui laisserait Material/Kosten
+    // orphelins » — ne valait que pour la DERNIÈRE Schicht du Kasten ; elle
+    // vaut maintenant pour toutes. Le prédicat est celui du procès verbal
+    // ci-dessus, au caractère près : ce qui est compté est exactement ce qui
+    // est retiré (n°326 — la boîte ne ment ni en trop, ni en moins).
+    mut(w=>{const z=w.blocks[bi];if(!z)return;Object.assign(z.days[d],{uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:""});z.titles[d]="";z.pers.forEach(p=>Object.assign(p.perDay[d],leereZelle()));
+      z.mat=(z.mat||[]).filter(x=>!(x&&Number(x.tag)===d));});
     setOpenBi(null);};
   const delSchicht=(bi,d)=>{const b=week.blocks[bi];if(!b)return;
     // Si c'est la derniere Schicht, supprimer le Kasten via la cascade globale
@@ -2728,15 +2830,34 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const D=b.days[d]||{};
     const titel=clean(b.titles[d])||clean((b.titles||[]).find(Boolean))||tt("Baustelle");
     const team=b.pers.map(p=>clean(p.perDay[d]&&p.perDay[d].gemeldet)).filter(Boolean);
+    // 02.09.2026, agents — « La boîte de confirmation ne nomme pas le
+    // matériel qu'elle vide ». Elle comptait les personnes et taisait les
+    // lignes de `b.mat` posées sur CE jour : l'Einsatzleiter validait en
+    // croyant n'avoir perdu que des affectations. A10 exige la cascade
+    // « nommée, comptée, documentée ». (Allemand sans tt() : aucune clef i18n
+    // existante ne porte cette phrase, et le banc interdit d'en créer une.)
+    // 02.09.2026 — décision de Wilfrid, les 245 : la phrase disait « …bleiben
+    // am Baustellenkasten stehen — sie werden NICHT gelöscht », parce que
+    // c'était alors la vérité du geste. `delSchichtAusfuehren` emporte
+    // désormais les lignes de CE jour ; l'annonce suit l'acte, au même
+    // prédicat, sinon la boîte redevient l'étalon n°326 à l'envers.
+    const matDesTages=(b.mat||[]).filter(x=>x&&Number(x.tag)===d);
     setLoeschFrage({bi,d,titel,
       text:`${tt(DAYS[d])} · ${titel}${D.uhrzeit?" · "+D.uhrzeit:""}`,
       details:[
         team.length?`${team.length} ${tt("eingeplante Person(en) werden entfernt und benachrichtigt")}: ${team.join(", ")}`:tt("Niemand ist an diesem Tag eingeplant."),
+        matDesTages.length?`${matDesTages.length} Material-Position(en) dieses Tages werden mit dem Tag gelöscht`:"Kein Material an diesem Tag",
         tt("Die Baustelle selbst bleibt bestehen — nur dieser Tag wird geleert."),
       ].join(" · ")});};
   const dupB=(bi)=>{
     mut(w=>{const cp=JSON.parse(JSON.stringify(w.blocks[bi]));
     cp.days.forEach(D=>{D.status="";D.kritisch="";D.ln="";D.lo="";D.re="";});w.blocks.splice(bi+1,0,cp);});
+    // 02.09.2026, agents — A13 « qui a posé, qui a retiré, QUI A COPIÉ » :
+    // la duplication d'un Kasten ne laissait rien non plus. Même ligne que
+    // `woche_kopiert`, à l'échelle du Kasten.
+    logEreignis({domaene:"plan",aktion:"kasten_dupliziert",ref:week.tag,
+      vorher:null,nachher:clean((week.blocks[bi]&&week.blocks[bi].titles||[]).find(Boolean))||null,
+      details:{woche:week.tag,quelleBlock:bi,zielBlock:bi+1}}).catch(()=>{});
     // Les fils de chat portent l'index du bloc : l'insertion décale bi+1…
     // (audit 23.07 — sinon une équipe voit les messages d'une autre Baustelle).
     chatRepository.bloeckeVerschieben(week.tag,bi+1).catch(e=>console.warn("[plan] chat-verschub",e));};
@@ -2796,6 +2917,27 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // les confirmés en « neu bestätigen » — il faut le leur DIRE (dédup session).
     if(!nurLesen){const b0=week.blocks[bi];
       if(b0)for(let d=0;d<7;d++)if(b0.days[d].uhrzeit||b0.days[d].kunde||b0.days[d].anr)meldeAenderung(bi,d);}
+    // 02.09.2026, agents — « Renommer une Baustelle laisse son adresse
+    // orpheline sous l'ancien nom ». `stammdaten.baustellenAdr` est clé par
+    // le NOM : renommé, le chantier perd son adresse (matrice « OHNE
+    // STARTADRESSE », Unterkunft « keine Adresse hinterlegt », maBedarfStufe
+    // « pruefen »), et l'ancienne entrée survit à un chantier qui n'existe
+    // plus sous ce nom (A10, orphelin). Le voisin `setAddr` sait déjà qu'un
+    // déménagement périme les trajets : la même conscience manquait d'un
+    // cran au-dessus. On DÉPLACE l'entrée, on ne la duplique pas — deux
+    // adresses pour un chantier seraient deux autorités.
+    const altTitel=clean((week.blocks[bi]&&week.blocks[bi].titles||[]).find(Boolean));
+    const neuTitel=clean(val);
+    if(!nurLesen&&setStammdaten&&altTitel&&neuTitel&&altTitel!==neuTitel){
+      const adrBuch={...((data.stammdaten&&data.stammdaten.baustellenAdr)||{})};
+      const alteAdr=clean(adrBuch[altTitel]);
+      if(alteAdr&&!clean(adrBuch[neuTitel])){
+        delete adrBuch[altTitel];adrBuch[neuTitel]=alteAdr;
+        setStammdaten({...data.stammdaten,baustellenAdr:adrBuch});
+        logEreignis({domaene:"stammdaten",aktion:"baustellen_adresse_verschoben",ref:neuTitel,
+          vorher:altTitel,nachher:neuTitel,details:{adresse:alteAdr}}).catch(()=>{});
+      }
+    }
     mut(w=>{const b=w.blocks[bi];
     for(let d=0;d<7;d++)if(b.titles[d]||b.days[d].uhrzeit||b.days[d].kunde||b.days[d].anr)b.titles[d]=val;
     if(!b.titles.some(Boolean))b.titles[0]=val;});};
@@ -2816,13 +2958,31 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       // Désactiver un jour où des personnes sont posées = les retirer :
       // garde-fou + notif « Aus Schicht entfernt » aux confirmés (audit 23.07).
       const betroffen=b0.pers.map((p,pi)=>({pi,nm:clean(p.perDay[d]&&p.perDay[d].gemeldet)})).filter(x=>x.nm);
-      if(betroffen.length){
+      // 02.09.2026 — décision de Wilfrid, les 245 : DÉSACTIVER UN JOUR EMPORTE
+      // SON MATÉRIEL, exactement comme le supprimer. Deux chemins produisaient
+      // le même orphelin ; une règle sans autorité unique finit toujours par se
+      // contredire (garde G1). Le garde-fou ne parlait que des personnes
+      // (« X eingeplante Person(en) werden von diesem Tag entfernt ») : il
+      // nomme désormais aussi les lignes de `mat` de ce jour, et la doctrine
+      // n°158 veut que l'écriture laisse sa ligne au Verlauf — celle-ci n'en
+      // laissait aucune. Prédicat identique à `delSchichtAusfuehren` :
+      // compté = annoncé = retiré. (Allemand sans tt() : aucune clef i18n
+      // existante ne porte cette phrase, et le banc interdit d'en créer une.)
+      const matDesTages=(b0.mat||[]).filter(x=>x&&Number(x.tag)===d);
+      if(betroffen.length||matDesTages.length){
         // n°145 : le rouge reste — des affectations disparaissent vraiment. Mais
         // le bouton nomme LE geste demandé, pas une suppression qui n'a pas lieu.
         if(!await frage({titel:tt("Tag deaktivieren?"),okLabel:tt("Tag deaktivieren"),
           text:`${betroffen.length} ${tt("eingeplante Person(en) werden von diesem Tag entfernt.")}`,
-          details:betroffen.map(x=>x.nm).join(", ")}))return;
-        betroffen.forEach(x=>meldeEntfernt(bi,x.pi,d,x.nm));}}
+          details:[betroffen.map(x=>x.nm).join(", "),
+            matDesTages.length?`${matDesTages.length} Material-Position(en) dieses Tages werden mit dem Tag gelöscht`:"",
+          ].filter(Boolean).join(" · ")}))return;
+        betroffen.forEach(x=>meldeEntfernt(bi,x.pi,d,x.nm));}
+      logEreignis({domaene:"plan",aktion:"tag_deaktiviert",ref:week.tag,
+        vorher:betroffen.map(x=>x.nm).join(", ")||null,nachher:null,
+        details:{woche:week.tag,block:bi,tag:d,
+          baustelle:clean(b0.titles&&b0.titles[d])||clean((b0.titles||[]).find(Boolean))||"—",
+          personen:betroffen.map(x=>x.nm),material:matDesTages.length}}).catch(()=>{});}
     if(!aktiv&&!nurLesen){
       // Réactivation avec 07:00-15:00 par défaut → les anciens confirmés du jour
       // repassent « geaendert » : notif « neu bestätigen » (dédup session).
@@ -2834,7 +2994,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
           if(id&&!seen.has(id)){seen.add(id);melde(schichtAenderungNotif(id,baustelle,{wi,weekTag:week.tag,block:bi,tag:d}));}});
         if(seen.size)aendNotifiziert.current.add(key);}}
     mut(w=>{const b=w.blocks[bi];const D=b.days[d];
-    if(D.uhrzeit||D.kunde||D.anr){Object.assign(D,{uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:""});b.titles[d]="";}
+    if(D.uhrzeit||D.kunde||D.anr){Object.assign(D,{uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:""});b.titles[d]="";
+      // 02.09.2026 — les 245 : le matériel du jour désactivé part avec lui
+      // (même geste que `delSchichtAusfuehren`, même prédicat).
+      b.mat=(b.mat||[]).filter(x=>!(x&&Number(x.tag)===d));}
     else{D.uhrzeit="07:00-15:00";b.titles[d]=b.titles.find(Boolean)||"";
       // n°400 : le repli de nom pose par `setTitle` (l.2797) quand le Kasten
       // n'avait AUCUN jour a fait son temps — le nom vit desormais sur un
@@ -3168,8 +3331,16 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       logEreignis({domaene:"plan",aktion:"schicht_entfernt",ref:week.tag,vorher:e.entfernt,nachher:null,
         details:{woche:week.tag,block:bi,tag:d,baustelle:spurBaustelle(),funktion:zelle.funktion||null}}).catch(()=>{});}
     if(e.zugewiesen){const key=`${week.tag}:${bi}:${d}:${e.zugewiesen}`;
-      logEreignis({domaene:"plan",aktion:"schicht_zugewiesen",ref:week.tag,vorher:zelle.gemeldet||null,nachher:e.zugewiesen,
-        details:{woche:week.tag,block:bi,tag:d,baustelle:spurBaustelle(),funktion:zelle.funktion||null}}).catch(()=>{});
+      // 02.09.2026, agents — « Les deux moitiés du Verlauf du plan ne parlent
+      // pas la même langue ». `e.zugewiesen` est un IDENTIFIANT
+      // (clean(patch.maId) || idFuerName), `e.entfernt` est un NOM : la ligne
+      // « pose » immatriculait là où la ligne « retire » nomme, et les deux
+      // lignes d'une même cellule ne se rejoignaient pas à l'œil (A13). La
+      // décision SAIT le nom — elle le rend dans `e.name` : c'est LUI qui
+      // entre au journal, l'identifiant restant dans `details` pour lever
+      // l'homonymie sans changer la monnaie de la ligne.
+      logEreignis({domaene:"plan",aktion:"schicht_zugewiesen",ref:week.tag,vorher:zelle.gemeldet||null,nachher:e.name||e.zugewiesen,
+        details:{woche:week.tag,block:bi,tag:d,baustelle:spurBaustelle(),funktion:zelle.funktion||null,maId:e.zugewiesen}}).catch(()=>{});
       if(!zuweisNotifiziert.current.has(key)){zuweisNotifiziert.current.add(key);
         const baustelle=spurBaustelle();
         melde(schichtZuweisungNotif(e.zugewiesen,baustelle,{wi,weekTag:week.tag,block:bi,tag:d}));}}
@@ -3300,8 +3471,14 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 return "unnoetig";})();
               const ukZahlen=(()=>{let fehlt=0,pruefen=0;
                 if(dd)for(const pp of personen){
-                  const st_=hausStufeVon(pp.name,maUnterkunftAm(unterkuenfte,pp.name,dd),b.addr);
-                  if(st_==="fehlt")fehlt++;else if(st_==="pruefung")pruefen++;}
+                  // 02.09.2026, agents — Q23, tranché par Wilfrid (« bug franc :
+                  // réparer comme la recommandation »). Sans le 4e argument,
+                  // `unterkunftPasstZuBaustelle` rend `true` par construction :
+                  // ce lecteur ne pouvait JAMAIS voir un lit rattaché à une
+                  // AUTRE Baustelle (n°149). Le nom du chantier du jour part
+                  // avec la question.
+                  const st_=hausStufeVon(pp.name,maUnterkunftAm(unterkuenfte,pp.name,dd),b.addr,clean(b.titles&&b.titles[d]));
+                  if(st_==="fehlt"||st_==="andere_baustelle")fehlt++;else if(st_==="pruefung")pruefen++;}
                 return{fehlt,pruefen};})();
               const stunden=(()=>{if(!dd||!zeitOk||!clean(D.uhrzeit))return null;
                 const m=String(D.uhrzeit).match(/^\s*(\d{1,2})[:.](\d{2})/);if(!m)return null;
@@ -3749,7 +3926,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               // viennent de loin SANS logement ce jour-là.
               const fehlt=b.pers.filter(p=>{const pd=p.perDay[d];const nmw=pd&&(pd.gemeldet||pd.abgerechnet);
                 if(!clean(nmw))return false;
-                return hausStufeVon(nmw,dd?maUnterkunftAm(unterkuenfte,nmw,dd):null,b.addr)==="fehlt";}).length;
+                // 02.09.2026, agents — Q23 : même cécité que `ukZahlen`. Le
+                // compteur de l'en-tête reçoit désormais le chantier du jour ;
+                // un lit qui appartient à une AUTRE Baustelle n'est pas un lit
+                // ici (n°149), il compte donc dans le même chiffre.
+                const st_=hausStufeVon(nmw,dd?maUnterkunftAm(unterkuenfte,nmw,dd):null,b.addr,clean(b.titles&&b.titles[d]));
+                return st_==="fehlt"||st_==="andere_baustelle";}).length;
               return fehlt?<span className="wchip red" title={tt("ohne Unterkunft, wohnen weit")} style={{marginLeft:3}}>{fehlt}</span>:null;})()}</th><th className="c">🚗{(()=>{
               // Konzept FG §20 : le compteur par Schicht — combien de planifiés
               // ne sont encore DANS aucune Fahrgemeinschaft (ni Vorschlag).
@@ -3978,7 +4160,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   return(<div>
     <div className="plan-toolbar no-print">
       {!nurLesen&&<button className="btn-dark" onClick={addB}>{I.plus}<span>{tt("Baustelle")}</span></button>}
-      {!nurLesen&&<button className="btn-ghost" onClick={()=>copyWeek(wi)}>{I.copy}<span>{tt("Woche kopieren → +7")} {tt("Tage")}</span></button>}
+      {/* 02.09.2026 — les 245 : la copie emporte LA PORTE avec elle. `tuerFuerName`
+          est la porte unique de cet écran (U0.2), figée sur le contexte mémoïsé. */}
+      {!nurLesen&&<button className="btn-ghost" onClick={()=>copyWeek(wi,tuerFuerName)}>{I.copy}<span>{tt("Woche kopieren → +7")} {tt("Tage")}</span></button>}
       <button className="btn-ghost" onClick={()=>window.print()}>{I.print}<span>{tt("Drucken")}</span></button>
       <button className="btn-ghost" onClick={()=>printEinsatzplan(week,toast)}>📄<span>{tt("Plan als PDF")}</span></button>
       {!nurLesen&&<button className="btn-ghost" onClick={async()=>{const {exportBaukastenExcel}=await import("../lib/excel.js");exportBaukastenExcel(data,toast);}}>📊<span>{tt("Excel (Baukasten)")}</span></button>}
@@ -4420,7 +4604,16 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
           (b.pers||[]).forEach(p=>{const pd=p.perDay[d];
             const m=personDerZelle(data.stammdaten,pd).ma;if(!m)return;
             const st=hausStufeVon(m.name,maUnterkunftAm(unterkuenfte,m.id,dd2),b.addr,clean(b.titles&&b.titles[d]));
-            if(st==="fehlt")ohne.push(m.id);
+            // 02.09.2026, agents — Q23, tranché par Wilfrid (« bug franc :
+            // réparer comme la recommandation de la page des 59 »).
+            // `maHausStatus` rend CINQ verdicts ; ce bloc n'en connaissait que
+            // deux. `andere_baustelle` (le fait créé par le n°149 : il a un
+            // lit, mais pas pour CE chantier) ne tombait ni dans `ohne` ni
+            // dans `unklar` — il disparaissait du compteur, et la bannière
+            // écrivait « Unterkunft-Fälle 0 » sur le MÊME écran où la cellule
+            // passait en ambre. A4 : « la bannière voit tous ses cas ».
+            // Il n'a pas de lit POUR CE JOUR-LÀ : c'est un cas, pas un doute.
+            if(st==="fehlt"||st==="andere_baustelle")ohne.push(m.id);
             // « pruefung » = `maBedarfStufe` a rendu "pruefen" : il MANQUE une
             // adresse (celle du salarie ou celle de la Baustelle), donc on ne
             // sait pas si cette personne a besoin d'un lit. Ce n'est PAS un cas
@@ -5169,7 +5362,10 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
         // n°217 : deux Anträge chevauchants — les jours déjà comptés ne se
         // recomptent pas, et l'écran le DIT au lieu de se taire.
         else if(r.schonGedeckt)toast(`🏖 ${tt("Tage schon durch anderen Urlaub gezählt — 0 abgezogen")}`,"warn");})
-      .catch(e=>console.warn("[urlaub] Verbuchung",e));
+      // 02.09.2026, agents — A7 « le refus d'écriture se dit » : hors ligne
+      // ou sur un 401, le congé était approuvé à l'écran et le compte n'avait
+      // pas bougé, sans un mot — l'échec n'allait qu'à la CONSOLE.
+      .catch(e=>{console.warn("[urlaub] Verbuchung",e);toast("Urlaubstage konnten NICHT vom Konto abgezogen werden","err");});
     // Wortlaut (33) : le congé ne retire personne du plan tout seul. Si des
     // Schichten sont touchées, l'EINSATZLEITUNG doit libérer d'abord —
     // c'est elle qui sait si le chantier tient sans lui.
@@ -5304,7 +5500,31 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
   const setStatus=async(id,status,grund)=>{const a=antraege.find(x=>x.id===id);
     const ok=await setAntraege(antraege.map(x=>x.id===id?{...x,status,...(grund?{grund}:{}),entschieden:new Date().toISOString()}:x));
     if(!ok)return;   // le refus a déjà été dit, et il a été dit franchement
-    toast(status==="genehmigt"?"Antrag genehmigt":status==="in_pruefung"?"Antrag in Prüfung":status==="abgelehnt"?"Antrag abgelehnt":status==="storniert"?"Antrag storniert — Tage zurückgebucht":"Antrag wieder offen");
+    // ============================================================
+    //  02.09.2026, agents — « L'écran promet "Tage zurückgebucht" AVANT de
+    //  savoir, et l'échec d'écriture ne se dit pas » (A7).
+    //  Le toast partait vingt lignes AVANT l'appel à `urlaubStornieren`, et
+    //  celui-ci était en fire-and-forget. Trois façons de mentir, toutes
+    //  atteignables : (1) `maByName` ne trouve personne — aucun storno n'a
+    //  lieu ; (2) `urlaubStornieren` rend `{tage:0}` quand rien n'avait été
+    //  décompté ; (3) hors ligne ou 401 — la promesse rejette dans une
+    //  console. Le storno part donc D'ABORD, on ATTEND son verdict, et la
+    //  phrase ne dit que ce qui a réellement été rendu.
+    //  (Allemand sans tt() : le banc interdit de créer une clef i18n.)
+    // ============================================================
+    let stornoSatz="Antrag storniert";
+    if(a&&a.typ==="urlaub"&&status!=="genehmigt"&&a.status==="genehmigt"){
+      const m0=maByName(data&&data.stammdaten,a.name);
+      if(!m0)stornoSatz="Antrag storniert — kein Mitarbeiter zu diesem Namen: Konto NICHT geändert";
+      else{
+        const r=await verwaltungRepository.urlaubStornieren({maId:m0.id,antragId:a.id,
+          akteur:DROLE_LABEL[drole]||"Verwaltung"})
+          .catch(e=>{console.warn("[urlaub] Storno",e);toast("Rückbuchung fehlgeschlagen — das Konto wurde NICHT geändert","err");return null;});
+        stornoSatz=r&&r.tage>0?`Antrag storniert — Tage zurückgebucht: ${r.tage}`
+          :(r?"Antrag storniert — 0 Tage zurückgebucht (nichts war abgezogen)":"Antrag storniert — Konto NICHT geändert");
+      }
+    }
+    toast(status==="genehmigt"?"Antrag genehmigt":status==="in_pruefung"?"Antrag in Prüfung":status==="abgelehnt"?"Antrag abgelehnt":status==="storniert"?stornoSatz:"Antrag wieder offen");
     // Bloc 2 (mission 48) : validation/refus TRACÉS — qui, rôle, ancien→nouveau
     // statut, entité concernée, documents. L'acteur/rôle viennent de la session.
     if(a)logEreignis({domaene:"antraege",aktion:"antrag_"+status,
@@ -5324,11 +5544,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
     // quelqu'un le corrige à la main — et personne ne le corrigeait. Le solde
     // affiché au Mitarbeiter était donc faux toute l'année.
     // Retirer une approbation rend les jours — sinon le solde ne remonte jamais.
-    if(a&&a.typ==="urlaub"&&status!=="genehmigt"&&a.status==="genehmigt"){
-      const m0=maByName(data&&data.stammdaten,a.name);
-      if(m0)verwaltungRepository.urlaubStornieren({maId:m0.id,antragId:a.id,
-        akteur:DROLE_LABEL[drole]||"Verwaltung"}).catch(e=>console.warn("[urlaub] Storno",e));
-    }
+    // (le storno lui-même est joué plus haut, AVANT la phrase qui l'annonce)
     if(a&&a.typ==="urlaub"&&status==="genehmigt"&&a.status!=="genehmigt")
       urlaubGenehmigtWirkung(a);
     // n°111 : le déclencheur qui manquait — un Krank confirmé PAR-DESSUS un
@@ -8542,8 +8758,29 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
       distanzRepository.adresseGeaendert({alt,neu:v},"stammdaten")
         .then(n2=>{if(n2)toast(`${n2} ${tt("Strecken verworfen — Adresse geändert")}`,"warn");})
         .catch(e=>console.warn("[distanz] invalidierung",e));
-    }};
-  const add=()=>setStammdaten({...sd,mitarbeiter:[...sd.mitarbeiter,{id:uid(),name:"Neuer Mitarbeiter",start:"",tel:"",email:""}]});
+    }
+    // 02.09.2026, agents — « Modifier le nom, le téléphone ou l'adresse d'un
+    // Mitarbeiter n'entre pas au journal » (n°158 : dix actes joués, cinq
+    // entrées au journal). Le NOM est la clé de l'identité dans la moitié de
+    // l'app (`namensSchluessel`, n°321/n°345) : plan, heures et Nachweise s'y
+    // raccrochent. La forme canonique porte déjà `vorher`/`nachher`
+    // (lib/verlauf.js:17-24) — c'est exactement la question pour laquelle un
+    // Verlauf existe. a===b reste muet, comme `pauseJournal` trente lignes
+    // plus haut ; le journal ne bloque jamais une saisie.
+    {const a0=alt==null||alt===""?"—":String(alt);const b0=v==null||v===""?"—":String(list[i][f]);
+      if(a0!==b0)logEreignis({domaene:"stammdaten",aktion:"mitarbeiter_geaendert",
+        ref:(list[i]&&list[i].id)||"",vorher:a0,nachher:b0,
+        details:{feld:f,name:(list[i]&&list[i].name)||""}}).catch(()=>{});}};
+  const add=()=>setStammdaten({...sd,mitarbeiter:[...sd.mitarbeiter,neuerMitarbeiterMitSpur()]});
+  // 02.09.2026, agents — « Créer un Mitarbeiter n'entre pas au journal » :
+  // A3 (« un homme : créé, complété, actif, retiré ») n'avait pas de première
+  // borne. La fiche apparaît aussitôt dans le plan, la paie et l'Unterkunft ;
+  // six mois plus tard, personne ne pouvait dire d'où elle venait.
+  const neuerMitarbeiterMitSpur=()=>{
+    const m={id:uid(),name:"Neuer Mitarbeiter",start:"",tel:"",email:""};
+    logEreignis({domaene:"stammdaten",aktion:"mitarbeiter_angelegt",ref:m.id,
+      vorher:null,nachher:m.name,details:{id:m.id}}).catch(()=>{});
+    return m;};
   // n°168 : le retrait EMPORTE les réglages propres à la personne (son taux
   // horaire, que plus aucun écran ne montrerait) et LAISSE les faits — plan,
   // Verlauf, Nachweise, paie déjà produite. La boîte le dit maintenant, au
@@ -8553,6 +8790,18 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
       details:tt("Der Eintrag, sein Stundenlohn und seine Dokumente verschwinden (Dokumente werden archiviert, im Verlauf nachlesbar). Geleistete Schichten, Nachweise und der Verlauf bleiben."),
       wort:tt("LÖSCHEN")})){
       setStammdaten(mitarbeiterEntfernen(sd,i));
+      // 02.09.2026, agents — « Retirer un Mitarbeiter n'écrit aucune ligne au
+      // Verlauf — et ce retrait supprime de l'ARGENT ». La seule trace
+      // existante vient de verwaltungRepository.mitarbeiterEntfernt et parle
+      // de DOCUMENTS (`dokument_archiviert`) — elle saute entièrement quand
+      // l'homme n'en a aucun (`if (!betroffen.length) return …`). Le taux
+      // horaire, lui, part toujours (n°168). C'est le n°158 sur l'acte le
+      // plus lourd du territoire : on écrit le retrait DE LA PERSONNE,
+      // indépendamment de ses papiers, avec le taux qui s'en va.
+      logEreignis({domaene:"stammdaten",aktion:"mitarbeiter_entfernt",ref:(m&&m.id)||"",
+        vorher:(m&&m.name)||null,nachher:null,
+        details:{id:(m&&m.id)||"",name:(m&&m.name)||"",
+          stundenlohn:(m&&m.id&&sd.loehne&&sd.loehne[m.id])?sd.loehne[m.id].std??null:null}}).catch(()=>{});
       // n°430 : ses Dokumente partent avec lui — archivés (deletedAt) et tracés,
       // jamais orphelins (l'alarme redescend, le Dokumenttyp redevient supprimable).
       if(m&&m.id)verwaltungRepository.mitarbeiterEntfernt(m.id,verlaufAkteur()).catch((e)=>console.warn("[verwaltung] Dokumente des entfernten Mitarbeiters:",e&&e.message));}};

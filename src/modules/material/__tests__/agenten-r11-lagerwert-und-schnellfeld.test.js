@@ -35,7 +35,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { materialRepository, MATERIAL_KEY } from "../repository.js";
 import { _resetDemo as resetNotifications } from "../../notifications/repository.js";
-import { artikelStand, lagerInventar, inventarKennzahlen, inventarArtikelFehler } from "../logic.js";
+import { artikelStand, lagerInventar, inventarRadar, inventarKennzahlen, inventarArtikelFehler } from "../logic.js";
 
 const ID = "p-r11-kegel";
 
@@ -78,19 +78,33 @@ describe("R11 · le nombre que le tableau du Lager annonce", () => {
   //  d'inventaire à 2. Le comptoir (`artikelStand.imLager`, l'autorité que
   //  `bewegungBuchen` interroge pour dire « Diese Menge ist nicht im Lager
   //  verfügbar ») répond 0. Le tableau « INVENTAR – LAGERBESTAND »
-  //  (`lagerInventar.verfuegbar`) répond −6. Un stock négatif n'existe pas
+  //  (`lagerInventar.verfuegbar`) répondait −6. Un stock négatif n'existe pas
   //  dans un dépôt : c'est un nombre que personne ne peut lire.
-  it.fails("DÉFAUT — lagerInventar rend un disponible négatif, le comptoir dit zéro", async () => {
+  //  RÉPARÉ le 02.09.2026 — décision de Wilfrid, les 245. La réfutation
+  //  invoquait un CHOIX documenté : `src/legacy/App.jsx`, colonne
+  //  « Verfügbar » du tableau, peignait `a.verfuegbar<0` en ambre — le
+  //  négatif était donc VOULU à l'écran. Ce choix est renversé : la table
+  //  et le comptoir disent le même nombre (dossier IV, Intégrité ; A11),
+  //  `lagerInventar` LIT `imLager` au lieu de refaire la soustraction, et
+  //  la branche ambre de l'écran devient morte (rendue au cluster « app »).
+  it("RÉPARÉ — lagerInventar dit le nombre du comptoir, jamais un négatif", async () => {
     await semeAchtDraussenUndInventurAufZwei();
     const S = MEM[MATERIAL_KEY];
     const artikel = S.inventar[0];
     const zeile = lagerInventar(S.inventar, [], { bewegungen: S.bewegungen })[0];
     const stand = artikelStand(artikel, S.bewegungen);
 
-    // Mesuré : le tableau écrit −6.
-    expect(zeile.verfuegbar).toBe(-6);
+    // Le tableau ne descend plus sous zéro — ce que disait déjà le comptoir.
+    expect(zeile.verfuegbar).toBe(0);
     // Promesse de la fonction : « on prend le stand complet et on s'y tient ».
     expect(zeile.verfuegbar).toBe(stand.imLager);
+    // Et ce qui est DEHORS reste dit en toutes lettres : 8, non effacés.
+    expect(zeile.draussen).toBe(8);
+    // Le Radar hérite du nombre borné : `fehlt` ne gonfle plus du négatif.
+    const mitMindest = lagerInventar([{ ...artikel, mindest: 5 }], [],
+      { bewegungen: S.bewegungen })[0];
+    expect(mitMindest.unterMindest).toBe(true);
+    expect(inventarRadar([mitMindest])[0].fehlt).toBe(5); // 5 − 0, plus 5 − (−6)
   });
 
   // ---- DÉFAUT ② — la porte discrète accepte un nombre qui n'en est pas un ----
@@ -100,13 +114,21 @@ describe("R11 · le nombre que le tableau du Lager annonce", () => {
   //  est ÉCRITE. Le prix de l'article n'est plus un nombre, la valeur du
   //  stock cesse d'être calculable, et le Verlauf note « preis: NaN ».
   //  Le formulaire, lui, aurait refusé — deux portes, une seule règle.
-  it.fails("DÉFAUT — inventarFeld écrit NaN pour un prix à virgule allemande", async () => {
+  //  RÉPARÉ le 02.09.2026 : la porte discrète lit ses nombres avec le lecteur
+  //  de la maison (`mengeZahl`) et demande son verdict au juge du formulaire
+  //  (`inventarZahlFehler`). Des deux issues que ce test nommait — « ou bien
+  //  12.5, ou bien un refus nommé » — la maison retient la PREMIÈRE : la
+  //  virgule allemande se lit, ici comme partout ailleurs dans le module.
+  it("DÉFAUT — inventarFeld écrit NaN pour un prix à virgule allemande", async () => {
     const neu = await materialRepository.inventarFeld(ID, "preis", "12,50");
-    // Mesuré : ce qui est stocké n'est pas un nombre.
-    expect(Number.isNaN(neu.preis)).toBe(true);
-    expect(Number.isNaN(MEM[MATERIAL_KEY].inventar[0].preis)).toBe(true);
+    // Ce qui est stocké est un nombre — et c'est le bon.
+    expect(neu.preis).toBe(12.5);
+    expect(MEM[MATERIAL_KEY].inventar[0].preis).toBe(12.5);
     // Ce que la maison promet : ou bien 12.5, ou bien un refus nommé.
     expect(Number.isFinite(neu.preis)).toBe(true);
+    // Et ce qui n'est pas un nombre du tout est refusé EN NOMMANT le champ.
+    await expect(materialRepository.inventarFeld(ID, "preis", "zwölf"))
+      .rejects.toThrow("Preis ist keine gültige Zahl");
   });
 
   // ---- DÉFAUT ③ — le refus du formulaire ment sur le motif ----
@@ -114,12 +136,23 @@ describe("R11 · le nombre que le tableau du Lager annonce", () => {
   //  il accuse le signe. « 12,50 » n'est pas négatif — il est mal formé.
   //  Un refus doit dire POURQUOI (doctrine du 09.08, n°289) ; celui-ci
   //  envoie le magasinier chercher un moins qui n'existe pas.
-  it.fails("DÉFAUT — « 12,50 » est refusé au motif qu'il serait négatif", () => {
+  //  RÉPARÉ le 02.09.2026 (Q57, « bug franc ») : « 12,50 » n'est plus refusé
+  //  du tout — il est LU 12.5, comme `mengeZahl` le lit partout ailleurs. Ce
+  //  qui n'est pas un nombre reçoit un refus qui nomme le FORMAT, et le signe
+  //  n'est accusé que quand il y a vraiment un moins. L'assertion de mesure
+  //  (« Preis darf nicht negativ sein » pour une virgule) est remplacée par
+  //  la règle retenue.
+  it("DÉFAUT — « 12,50 » est refusé au motif qu'il serait négatif", () => {
     const msg = inventarArtikelFehler({ name: "P-R11 Leitkegel", preis: "12,50" });
-    // Mesuré : le mot exact rendu par la maison.
-    expect(msg).toBe("Preis darf nicht negativ sein");
-    // Un refus qui ment est un refus de trop : le motif doit nommer le format.
-    expect(msg).not.toMatch(/negativ/);
+    // La virgule allemande passe la porte : plus de refus menteur.
+    expect(msg).toBe(null);
+    // Ce qui n'est pas un nombre est refusé — et le motif nomme le format.
+    const malformé = inventarArtikelFehler({ name: "P-R11 Leitkegel", preis: "zwölf" });
+    expect(malformé).toBe("Preis ist keine gültige Zahl");
+    expect(malformé).not.toMatch(/negativ/);
+    // Et le signe n'est accusé que là où il y a vraiment un moins.
+    expect(inventarArtikelFehler({ name: "P-R11 Leitkegel", preis: "-12,50" }))
+      .toBe("Preis darf nicht negativ sein");
   });
 
   // ---- SAIN — ce que ces mêmes portes tiennent ----

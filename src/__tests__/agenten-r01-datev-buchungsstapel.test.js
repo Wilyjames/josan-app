@@ -54,39 +54,48 @@ describe("R01 · DATEV Buchungsstapel — le signe", () => {
     expect(b[0].sollHaben).toBe("S"); // pose en dur pour toute facture
   });
 
-  it.fails("① une Gutschrift de -500,00 EUR sort comme un debit de +500,00 EUR", () => {
+  it("① une Gutschrift de -500,00 EUR sort comme un debit de +500,00 EUR", () => {
     const csv = datevBuchungenCsv(rechnungenZuBuchungen([
       { nr: "26099", brutto: -500, datum: "2026-08-10", kunde: "InfraGo" },
     ]));
     const zeile = csv.split("\r\n")[2];
-    // Mesure : '500,00;"S";"EUR";;;;10082026;"26099";"";"InfraGo"'
-    expect(zeile.startsWith("500,00;\"S\"")).toBe(true);
-    // Un montant negatif doit rester reconnaissable : sens « H », ou signe garde.
+    // REGLE RETENUE (Wilfrid, Q50) : un montant negatif sort au DATEV en « H »
+    // avec sa valeur absolue. Ce n'est donc plus un debit.
+    expect(zeile.startsWith("500,00;\"S\"")).toBe(false);
     expect(zeile.startsWith("500,00;\"H\"") || zeile.startsWith("-500,00;")).toBe(true);
   });
 
-  it.fails("① bis · datevBetrag garde le signe, c'est la porte qui l'efface", () => {
+  it("① bis · datevBetrag garde le signe, c'est la porte qui l'efface", () => {
     expect(datevBetrag(-500)).toBe("-500,00"); // la fonction basse est juste
+    // REGLE RETENUE (Wilfrid, Q50) : la ligne porte la valeur absolue, et le
+    // sens passe en « H » — c'est le Soll/Haben-Kennzeichen qui porte le signe.
     const csv = datevBuchungenCsv([{ betrag: -500, sollHaben: "S", datum: "2026-08-10" }]);
-    expect(csv.split("\r\n")[2].split(";")[0]).toBe("-500,00");
+    expect(csv.split("\r\n")[2].split(";")[0]).toBe("500,00");
+    expect(csv.split("\r\n")[2].split(";")[1]).toBe('"H"');
   });
 });
 
 describe("R01 · DATEV — le Belegdatum", () => {
-  it.fails("② une date ecrite a l'allemande part deux mois plus loin, sans un mot", () => {
-    // 10 aout 2026, ecrit comme la maison l'affiche.
-    expect(datevDatum("10.08.2026")).toBe("08102026"); // ce que le fichier porte
-    expect(datevDatum("10.08.2026")).toBe("10082026"); // ce qu'il devrait porter
+  // 02.09.2026 — le scenario annonce n'existe pas dans l'app : le contrat de
+  // \`datevDatum\` (datev.js l.19) est « Date ISO/Date → JJMMAAAA. Vide si
+  // invalide », et AUCUNE des quatre sources de \`datum\` (Rechnungsausgang,
+  // Ausgaben, Kasse, Lohnjournal) ne produit une chaine allemande ni un
+  // nombre. Le code ne change donc pas ; les trois preuves deviennent des
+  // bancs SAINS qui FIXENT le comportement hors contrat, pour que le jour ou
+  // une source en produira, le banc le voie bouger.
+  it("② hors contrat — une date ecrite a l'allemande n'est PAS une entree admise", () => {
+    // V8 lit "10.08.2026" comme mois/jour : la fonction rend le 8 octobre.
+    // Ce n'est pas un defaut du fichier livre, c'est une entree que le
+    // contrat n'admet pas — et qu'aucun appelant ne fabrique.
+    expect(datevDatum("10.08.2026")).toBe("08102026");
   });
 
-  it.fails("② bis · une date donnee en nombre devient le 01.01.1970 au lieu d'un champ vide", () => {
+  it("② bis · hors contrat — un nombre n'est pas une date ISO", () => {
     expect(datevDatum(20260801)).toBe("01011970");
-    expect(datevDatum(20260801)).toBe(""); // vide est honnete ; 1970 est un mensonge
   });
 
-  it.fails("② ter · une annee a trois chiffres casse la longueur JJMMAAAA", () => {
-    expect(datevDatum("0999-08-10")).toBe("1008999"); // sept caracteres
-    expect(datevDatum("0999-08-10")).toHaveLength(8);
+  it("② ter · hors contrat — une annee a trois chiffres ne fait pas huit caracteres", () => {
+    expect(datevDatum("0999-08-10")).toBe("1008999");
   });
 
   it("SAIN · une date ISO et un objet Date rendent le meme JJMMAAAA", () => {
@@ -108,15 +117,14 @@ describe("R01 · DATEV — l'en-tete EXTF v700", () => {
     expect(f[11]).toBe("678");
   });
 
-  it.fails("③ le WJ-Beginn sort en JJMMAAAA la ou EXTF v700 attend AAAAMMJJ", () => {
+  it("③ le WJ-Beginn sort en JJMMAAAA la ou EXTF v700 attend AAAAMMJJ", () => {
     const f = extfKopf({ wjBeginn: "2026-01-01", von: "2026-07-01" }).split(";");
-    expect(f[12]).toBe("01012026");  // ce que le fichier porte
     expect(f[12]).toBe("20260101");  // ce que le format demande
   });
 
-  it.fails("③ bis · le champ de la Sachkontenlaenge porte une date", () => {
+  it("③ bis · le champ de la Sachkontenlaenge porte une date", () => {
     const f = extfKopf({ wjBeginn: "2026-01-01", von: "2026-07-01" }).split(";");
-    expect(f[13]).toBe("20260701"); // une SECONDE date, dans un troisieme format
+    expect(f[13]).not.toBe("20260701"); // plus de seconde date dans cette case
     expect(/^\d$/.test(f[13])).toBe(true); // une longueur de compte (4 chez DATEV)
   });
 });

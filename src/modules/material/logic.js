@@ -418,7 +418,23 @@ export function lagerInventar(inventar, verlauf, { bewegungen = null } = {}) {
       const st = stand ? stand[normName(a.name)] : null;
       const d = st ? st.draussen : (draussen[normName(a.name)] || 0);
       const defekt = st ? st.defekt || 0 : 0;
-      const verfuegbar = Math.round((bestand - d - defekt) * 100) / 100;
+      // 02.09.2026 — decision de Wilfrid, les 245 : le disponible de ce
+      // tableau ne descend plus sous zero. L'ANCIENNE REGLE que cela
+      // remplace est le choix rendu a l'ecran — `src/legacy/App.jsx`,
+      // colonne « Verfügbar » du tableau « INVENTAR — LAGERBESTAND » :
+      // `a.verfuegbar<0 ? C.amber : undefined`, un negatif volontairement
+      // peint en ambre pour signaler « il y en a plus dehors que possede ».
+      // Mesure : bestand repris a 2 alors que 8 sont dehors — le comptoir
+      // (`artikelStand.imLager`, l'autorite que `bewegungBuchen` interroge
+      // pour refuser une sortie) dit 0, ce tableau disait −6, et
+      // `unterMindest` puis `inventarRadar` heritaient du −6
+      // (fehlt = mindest − (−6)). Un depot n'a pas de stock negatif : on LIT
+      // `imLager` au lieu de refaire la soustraction — ce que la promesse du
+      // 09.08, en tete de cette fonction, annoncait deja. Le chemin sans
+      // `bewegungen` applique le meme plancher : UNE notion, UN nombre.
+      const verfuegbar = st
+        ? st.imLager
+        : Math.round(Math.max(0, bestand - d - defekt) * 100) / 100;
       const mindest = a.mindest == null || a.mindest === "" ? null : +a.mindest;
       const preis = +a.preis || 0;
       const unterMindest = mindest != null && verfuegbar < mindest;
@@ -453,14 +469,39 @@ export function inventarKennzahlen(inventarAngereichert) {
   };
 }
 
+/** Le libellé allemand de chacun des trois nombres de l'article — le refus le
+ *  nomme, l'écran l'affiche. */
+const INVENTAR_ZAHL_LABEL = { bestand: "Bestand", mindest: "Mindestbestand",
+  preis: "Preis", qrAnzahl: "QR-Anzahl" };
+
+/** Q57 — « le refus du formulaire ment sur son motif » (02.09.2026, agents).
+ *  `!(+x.preis >= 0)` attrapait le NÉGATIF et le MAL FORMÉ, et n'accusait que
+ *  le signe : « 12,50 » (la seule virgule qu'un clavier DE produise) renvoyait
+ *  le magasinier chercher un moins qui n'existe pas. Wilfrid a tranché « bug
+ *  franc » : la virgule allemande se LIT, comme `mengeZahl` la lit déjà partout
+ *  ailleurs dans le module, et ce qui n'est pas un nombre est refusé en nommant
+ *  le FORMAT — un refus dit POURQUOI (doctrine du 09.08, n°289, n°317).
+ *  UNE SEULE FOIS LA RÈGLE : la porte discrète de la table (`inventarFeld`,
+ *  repository) juge avec cette même fonction. */
+export function inventarZahlFehler(feld, wert) {
+  const label = INVENTAR_ZAHL_LABEL[feld] || feld;
+  if (wert == null || String(wert).trim() === "") return null;
+  const n = mengeZahl(wert);
+  if (n == null || !Number.isFinite(n)) return `${label} ist keine gültige Zahl`;
+  if (n < 0) return `${label} darf nicht negativ sein`;
+  return null;
+}
+
 /** Validation d'un article d'inventaire (miroir des règles du repository). */
 export function inventarArtikelFehler(a) {
   const x = a || {};
   if (!String(x.name || "").trim()) return "Name ist Pflicht";
-  if (x.bestand != null && String(x.bestand) !== "" && !(+x.bestand >= 0)) return "Bestand darf nicht negativ sein";
-  if (x.mindest != null && String(x.mindest) !== "" && !(+x.mindest >= 0)) return "Mindestbestand darf nicht negativ sein";
-  if (x.preis != null && String(x.preis) !== "" && !(+x.preis >= 0)) return "Preis darf nicht negativ sein";
-  return null;
+  return inventarZahlFehler("bestand", x.bestand)
+    || inventarZahlFehler("mindest", x.mindest)
+    || inventarZahlFehler("preis", x.preis)
+    // Q56 : `qrAnzahl` n'était validé NULLE PART — ni son signe, ni son
+    // format — alors qu'il commande une planche d'étiquettes.
+    || inventarZahlFehler("qrAnzahl", x.qrAnzahl);
 }
 
 // ============================================================
@@ -640,12 +681,20 @@ export function scanArtikelId(text, inventar = []) {
  * catégories explicitement activées par l'administrateur. */
 export function qrEinheiten(artikel, qrEinzelKategorien = {}) {
   if (!artikel) return [null];
+  const n = Math.max(0, Math.floor(mengeZahl(artikel.bestand) || 0));
   // 23.07 : nombre d'Einzel-QR CHOISI par article (qrAnzahl) — prime sur le
   // switch de catégorie. « 10 ordis → 10 étiquettes Nr. 1-10 auf einmal ».
+  // Q56 — « l'imprimeuse produit des numéros d'unité que le comptoir refusera
+  // toujours » (02.09.2026, agents) : `bestand: 3 · qrAnzahl: 10` imprimait
+  // Nr. 1-10, et sept objets partaient avec une étiquette qu'AUCUNE Ausgabe
+  // ne pouvait booker (le plafond du Bestand, repository.js / `einheitFehler`).
+  // Wilfrid a tranché « bug franc » : le Bestand est le PLAFOND des DEUX
+  // branches. `qrAnzahl` choisit toujours COMBIEN d'étiquettes on tire — mais
+  // jamais au-dessus de ce que le magasin possède, exactement comme la branche
+  // de catégorie le fait depuis le n°289 (« 0 Bestand → 0 étiquette »).
   const eigen = Math.max(0, Math.floor(mengeZahl(artikel.qrAnzahl) || 0));
-  if (eigen > 0) return Array.from({ length: eigen }, (_, i) => i + 1);
+  if (eigen > 0) return Array.from({ length: Math.min(eigen, n) }, (_, i) => i + 1);
   if (!qrEinzelKategorien[artikel.kategorie]) return [null];
-  const n = Math.max(0, Math.floor(mengeZahl(artikel.bestand) || 0));
   return Array.from({ length: n }, (_, i) => i + 1);
 }
 
@@ -861,9 +910,21 @@ export function einheitHalter(artikelId, einheitNr, bewegungen = []) {
 
 /** Le refus nommé, ou null si le geste est possible. Le repository refuse
  *  l'écriture avec, l'écran grise le bouton avec : UNE SEULE FOIS LA RÈGLE. */
-export function einheitFehler({ artikelId, einheitNr, typ }, bewegungen = []) {
+// « Le juge de l'écran ignore le plafond du comptoir sur le numéro d'unité
+// QR » (02.09.2026, agents) : le comptoir portait une SECONDE porte que ce
+// juge ne connaissait pas — l'unité dont le NUMÉRO dépasse le Bestand
+// (repository.js). L'unité n° 10 d'un article à 3 pièces passait donc l'écran
+// en vert, formulaire entier rempli, et tombait au dernier clic : mot pour mot
+// la forme fermée par le n°288, puis par le n°394 pour le plafond de la
+// Rückgabe. Le juge reçoit désormais l'ARTICLE et porte les DEUX règles ;
+// sans `artikel` il juge comme avant — le solde de l'unité, rien d'autre.
+export function einheitFehler({ artikel, artikelId, einheitNr, typ }, bewegungen = []) {
   if (einheitNr == null) return null;
-  const draussen = einheitDraussen(artikelId, einheitNr, bewegungen);
+  const id = artikelId != null ? artikelId : (artikel && artikel.id);
+  const nr = Math.floor(Number(einheitNr));
+  if (artikel && nr > 0 && nr > Math.floor(Number(artikel.bestand) || 0))
+    return "QR-Einheit liegt außerhalb des Bestands";
+  const draussen = einheitDraussen(id, einheitNr, bewegungen);
   if (typ === "ausgabe" && draussen) return "Diese QR-Einheit ist bereits ausgegeben";
   if (typ === "rueckgabe" && !draussen) return "Diese QR-Einheit ist bereits im Lager";
   return null;

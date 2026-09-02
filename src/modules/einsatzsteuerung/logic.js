@@ -3137,14 +3137,49 @@ export function zellenEntscheidung({
 
   // Qui part, qui arrive — calcule ICI pour que l appelant n ait pas a le
   // redeviner, et pour qu on n oublie pas celui qu on deplace (U6.4).
-  let entfernt = "", zugewiesen = "";
-  if (!nurLesen && f === "gemeldet") {
-    const alt = clean((zelle || {}).gemeldet);
-    if (alt && !gleicherName(alt, nameNu)) entfernt = alt; // n°345 : l'autorité, pas une copie
-    zugewiesen = clean(patch.maId) || clean(idFuerName(stammdaten, clean(nameNu)));
+  //
+  // Q01 · « la colonne qui decide de la paie (abgerechnet) n'a pas de temoin :
+  // ni notification, ni Verlauf » (02.09.2026, agents). Ce calcul etait enferme
+  // dans `f === "gemeldet"`. Or `abgerechnet` est le champ que `personDerZelle`
+  // fait PRIMER — la personne EFFECTIVE de la ligne, celle que la Lohn lira
+  // (A11 : la cellule posee est la MERE de la paie). Y taper un autre nom
+  // changeait donc la main sans prevenir personne : l'appelant n'ecrit au
+  // Verlauf et ne notifie QUE si `entfernt` ou `zugewiesen` est plein.
+  // REGLE RETENUE PAR WILFRID : « prevenir les deux (celui qui part, celui qui
+  // arrive) et tracer au Verlauf, comme pour gemeldet ». Les DEUX champs de nom
+  // passent donc ici.
+  //
+  // « L'echange de deux homonymes est un geste muet » (02.09.2026, agents) :
+  // on ne compare plus deux NOMS. `gleicherName` disait « c'est le meme » quand
+  // A1 cedait la place a A2 — meme nom, autre personne, aucun « Aus Schicht
+  // entfernt » pour celui qui reste sur le carreau. La comparaison porte
+  // desormais sur la PERSONNE que la colonne designait avant / apres, lue par
+  // `personDerZelle` — la meme autorite que l'ecran et que la paie. Le nom ne
+  // sert de recours que lorsqu'aucun des deux cotes n'est identifiable.
+  let entfernt = "", entferntId = "", zugewiesen = "";
+  if (!nurLesen && istName) {
+    // « wie gemeldet » : une colonne `abgerechnet` VIDE designe la personne de
+    // `gemeldet` — c'est ce que dit `personDerZelle`. Pour ce champ, on lit
+    // donc la cellule ENTIERE. Pour `gemeldet`, on isole sa propre paire
+    // nom/identifiant : un `abgerechnet` deja pose primerait et repondrait pour
+    // une autre colonne que celle qu'on ecrit.
+    const wenDesFeldes = (z) => (f === "abgerechnet"
+      ? personDerZelle(stammdaten, z)
+      : personDerZelle(stammdaten, { gemeldet: clean(z.gemeldet), maId: clean(z.maId) }));
+    const vorher = wenDesFeldes(zelle || {});
+    const nachher = wenDesFeldes({ ...(zelle || {}), ...patch });
+    zugewiesen = clean(patch[ID_FELD[f]]) || clean(idFuerName(stammdaten, clean(nameNu)))
+      || clean(nachher.maId);
+    const andere = (clean(vorher.maId) && clean(nachher.maId))
+      ? clean(vorher.maId) !== clean(nachher.maId)
+      : !gleicherName(vorher.name, nachher.name);
+    // n°345 : l'autorité, pas une copie
+    if (clean(vorher.name) && andere) { entfernt = clean(vorher.name); entferntId = clean(vorher.maId); }
   }
+  // `entferntId` voyage a cote du nom : chez deux homonymes, un nom ne designe
+  // personne — l'appelant qui notifie le retrait doit pouvoir viser l'ID.
   return { erlaubt: true, patch, grund: "", gruende: [],
-    entfernt, zugewiesen, name: clean(nameNu) };
+    entfernt, entferntId, zugewiesen, name: clean(nameNu) };
 }
 
 /** Le texte du refus, pour que l'appelant n'ait pas à le composer — et pour

@@ -58,7 +58,11 @@ describe("SPUR · A14 — le journal sous son propre poids", () => {
     expect(archiv[0].aktion).toBe("a0");
   });
 
-  it.fails("DEFAUT — a 4000 archives, la doyenne est JETEE en silence, malgre « rien n'est jete en douce »", async () => {
+  // 02.09.2026 — decision de Wilfrid, les 245 : rien n'est jete en douce, au
+  // second seuil comme au premier. Ce que cela remplace : le CHOIX documente
+  // \`ARCHIV_MAX = 4000\` comme borne qui coupe par la tete — il devient un
+  // SEUIL D'ALERTE, et le franchissement laisse sa propre entree.
+  it("REPARE — a 4000 archives, la doyenne n'est plus jetee : « rien n'est jete en douce »", async () => {
     // ENTREES : archives deja pleines (4000, la plus vieille nommee arch-0),
     // fenetre vive pleine (500). Puis UN acte de plus — n'importe lequel.
     await sSet(EVENTLOG_ARCHIV_KEY,
@@ -76,7 +80,7 @@ describe("SPUR · A14 — le journal sous son propre poids", () => {
     expect(doyenne, "arch-0 (la doyenne) a ete jetee sans un mot").toBeTruthy();
   });
 
-  it.fails("DEFAUT — la purge des archives ne laisse elle-meme aucune trace au journal", async () => {
+  it("REPARE — le franchissement du seuil d'archives laisse sa trace au journal", async () => {
     await sSet(EVENTLOG_ARCHIV_KEY,
       Array.from({ length: 4000 }, (_, i) => eintrag(i, { id: "arch-" + i, aktion: "arch_a" + i })));
     await sSet(EVENTLOG_KEY, Array.from({ length: 500 }, (_, i) => eintrag(i, { id: "vive-" + i })));
@@ -148,7 +152,7 @@ describe("SPUR · A13 — qui a agi, et ce qui se fait passer pour quelqu'un", (
     expect(akteurPerson(null)).toBeNull();
   });
 
-  it.fails("DEFAUT — « [object Object] » deja transforme en texte franchit la garde et s'inscrit comme une personne", async () => {
+  it("DEFAUT — « [object Object] » deja transforme en texte franchit la garde et s'inscrit comme une personne", async () => {
     // ENTREE : un appelant qui interpole (`${akteur}`) au lieu de passer
     // l'objet. C'est la chaine mesuree DEUX FOIS en production, citee dans
     // l'en-tete de verlauf.js. La garde akteurPerson ne regarde que les
@@ -161,7 +165,7 @@ describe("SPUR · A13 — qui a agi, et ce qui se fait passer pour quelqu'un", (
     expect(ev.akteur, "un objet mort passe pour quelqu'un").toBe("System");
   });
 
-  it.fails("DEFAUT — un identifiant brut passe pour une personne (0c5fz6o, mesure au n°159)", async () => {
+  it("DEFAUT — un identifiant brut passe pour une personne (0c5fz6o, mesure au n°159)", async () => {
     setVerlaufAkteur(null);
     const ev = await logEreignis({ domaene: "plan", aktion: "zelle_gesetzt", akteur: "0c5fz6o" });
     // Le n°159 nomme cet identifiant parmi ce qui n'est PAS une personne.

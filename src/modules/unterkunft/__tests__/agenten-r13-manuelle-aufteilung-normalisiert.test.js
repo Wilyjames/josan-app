@@ -55,7 +55,7 @@
 //  (repository.js l.535).
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { aufteilungJeBaustelle, naechteImMonat, tagVorher, monateVon,
+import { aufteilungJeBaustelle, anteilSummeFehler, naechteImMonat, tagVorher, monateVon,
   zeitraumUeberlappt } from "../logic.js";
 
 const HAUS = { id: "p-r13-geteilt", name: "P-R13-GETEILT", plaetze: 4,
@@ -89,28 +89,51 @@ describe("R13 · la répartition manuelle d'un loyer", () => {
   });
 
   // ---- LE DÉFAUT ----
-  it.fails("« manuell » étire 30 % + 20 % jusqu'à 100 % du loyer", () => {
+  it("« manuell » étire 30 % + 20 % jusqu'à 100 % du loyer", () => {
     const t = aufteilungJeBaustelle({ unterkunft: HAUS, zuordnungen: ZUO,
       monat: MONAT, kosten: 1000, methode: "manuell" });
     expect(t.teile.map((x) => x.betrag),
       "30 % et 20 % de 1000 € ; aujourd'hui : 600 et 400").toEqual([300, 200]);
   });
 
-  it.fails("… et le pourcentage rendu n'est pas celui qui a été saisi", () => {
+  it("… et le pourcentage rendu n'est pas celui qui a été saisi", () => {
     const t = aufteilungJeBaustelle({ unterkunft: HAUS, zuordnungen: ZUO,
       monat: MONAT, kosten: 1000, methode: "manuell" });
     expect(t.teile.map((x) => x.anteil),
       "0,30 et 0,20 saisis ; aujourd'hui : 0,60 et 0,40").toEqual([0.3, 0.2]);
   });
 
-  it.fails("… et les 500 € non imputés ne sont visibles nulle part", () => {
+  it("… et les 500 € non imputés ne sont visibles nulle part", () => {
+    // ASSERTION ADAPTÉE À LA RÈGLE RETENUE (Q24, 02.09.2026) — Wilfrid a
+    // tranché : `anteilProzent` est un pourcentage ABSOLU, et une répartition
+    // dont la somme ne fait pas 100 est REFUSÉE à l'écriture. Le non-imputé
+    // ne peut donc pas se confondre avec le Leerstand : la vacance, c'est de
+    // l'argent payé pour un lit vide (ici 0, la maison est pleine — le test
+    // « LE FAIT MESURÉ » ci-dessus le mesure) ; ceci, c'est de l'argent
+    // qu'aucun chantier n'a reçu. Il sort sous son propre nom.
     const t = aufteilungJeBaustelle({ unterkunft: HAUS, zuordnungen: ZUO,
       monat: MONAT, kosten: 1000, methode: "manuell" });
     const impute = Math.round(t.teile.reduce((s, x) => s + x.betrag, 0) * 100);
     const reste = Math.round(t.betragMonat * 100) - impute;
-    expect(Math.round(t.leerstand.betrag * 100),
+    expect(Math.round(t.nichtZugeordnet.betrag * 100),
       "ce que personne n'a imputé doit rester lisible").toBe(reste);
     expect(reste, "la moitié du loyer").toBe(50000);
+    expect(Math.round(t.leerstand.betrag * 100) + impute + reste,
+      "aucun centime perdu ni inventé").toBe(100000);
+  });
+
+  it("la règle de Wilfrid : une répartition manuelle qui ne fait pas 100 % ne s'écrit pas", () => {
+    // Q24 — le refus est à l'ÉCRITURE, c'est ce qui rend le cas ci-dessus
+    // impossible sur des données neuves ; `aufteilungJeBaustelle` reste
+    // honnête sur les anciennes au lieu d'étirer les parts.
+    expect(anteilSummeFehler([ZUO[0]], ZUO[1]),
+      "30 % + 20 % = 50 % : refusé, avec le chiffre dans le message")
+      .toBe("Manuelle Anteile müssen zusammen 100 % ergeben — aktuell 50 %.");
+    expect(anteilSummeFehler([ZUO[0]], { ...ZUO[1], anteilProzent: 70 }),
+      "30 % + 70 % : la maison est entière, on écrit").toBe(null);
+    expect(anteilSummeFehler([{ ...ZUO[0], anteilProzent: null }],
+      { ...ZUO[1], anteilProzent: null }),
+      "aucune part manuelle : rien à vérifier, le cas courant").toBe(null);
   });
 });
 

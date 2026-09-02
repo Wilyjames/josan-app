@@ -136,8 +136,17 @@ describe("n°289 · UNIT — combien d'étiquettes cette sélection produit-elle
     expect(qrEinheiten(KEGEL, { sonstiges: true })).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
   });
 
+  // Q56 (02.09.2026, agents) — « l'imprimeuse produit des numéros d'unité que
+  // le comptoir refusera toujours » : `qrAnzahl: 10` sur un Bestand de 3
+  // imprimait Nr. 1-10, dont sept qu'aucune Ausgabe ne pouvait booker.
+  // Wilfrid a tranché « bug franc » : `qrAnzahl` prime toujours sur le switch
+  // de CATÉGORIE — il dit COMBIEN d'étiquettes on tire — mais le BESTAND
+  // reste le plafond, la règle que la clause ① tenait déjà pour l'autre
+  // branche (« 0 Bestand → 0 étiquette »). Les deux branches l'appliquent.
   it("⑤ `qrAnzahl` prime sur le Bestand (« 10 ordis → 10 étiquettes ») et un article sans rien vaut 1", () => {
-    expect(etikettenAnzahl({ ...BOX, qrAnzahl: 3 }, { sonstiges: true })).toBe(3);
+    expect(etikettenAnzahl({ ...BOX, bestand: 5, qrAnzahl: 3 }, { sonstiges: true })).toBe(3);
+    // …et sous le plafond : Bestand 0 ne produit aucune étiquette, comme en ①.
+    expect(etikettenAnzahl({ ...BOX, qrAnzahl: 3 }, { sonstiges: true })).toBe(0);
     expect(etikettenAnzahl(null, { sonstiges: true })).toBe(0);
     expect(etikettenAnzahl([], { sonstiges: true })).toBe(0);
   });

@@ -42,13 +42,13 @@ import { describe, it, expect } from "vitest";
 import { todoZusammenfassung, gfKennzahlen, offeneFristen, todosNachRolle } from "../logic.js";
 
 describe("R20 · les compteurs du cockpit", () => {
-  it.fails("une Aufgabe geprueft est une Aufgabe faite — elle doit se compter quelque part", () => {
+  it("une Aufgabe geprueft est une Aufgabe faite — elle doit se compter quelque part", () => {
     const z = todoZusammenfassung([{ id: "a", status: "geprueft" }]);
     expect(z.gesamt).toBe(1);
     expect(z.offen + z.erledigt).toBe(1);
   });
 
-  it.fails("la somme des postes affiches doit faire le total des couts affiche", () => {
+  it("la somme des postes affiches doit faire le total des couts affiche", () => {
     const k = gfKennzahlen({
       erloese: 10000, lohn: 4000, kraftstoff: 500, kfzKosten: -300, verwaltungKosten: 200,
     });
@@ -56,7 +56,7 @@ describe("R20 · les compteurs du cockpit", () => {
     expect(k.posten.reduce((s, p) => s + p.betrag, 0)).toBe(k.kostenGesamt);
   });
 
-  it.fails("une Aufgabe annulee n'est pas une Aufgabe faite (REGLE : a trancher)", () => {
+  it("une Aufgabe annulee n'est pas une Aufgabe faite (REGLE : a trancher)", () => {
     const f = offeneFristen([
       { id: "a", quelle: "zugewiesen", status: "storniert" },
       { id: "b", quelle: "zugewiesen", status: "erledigt" },

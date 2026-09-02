@@ -133,6 +133,17 @@ const kv = {
     return eintrag;
   },
 
+  // 02.09.2026 — décision de Wilfrid, les 245 : LE VERROU RÉTROACTIF DE LA
+  // SEMAINE EST POSÉ, ET IL EST POSÉ À LA PORTE — `wocheBestaetigen.pruefen`
+  // (befehle.js), exactement là où la porte UNITAIRE porte déjà le §3.4
+  // (befehle.js l.74-78). Ce que cela remplace : « la règle rétroactive vit
+  // UNIQUEMENT dans le hook React (`faelligeVon`, hooks.js:68) » — une règle
+  // qui ne vit que dans un écran n'est pas une règle, et la fenêtre mordait
+  // même par cet écran (liste `faellige` calculée à 14:59, postée à 15:01).
+  // Ici, dans le magasin, le refus n'est PAS dupliqué : `antwort` ne le porte
+  // pas non plus, et dix bancs de la maison (szenario.02, szenario.27b,
+  // lauf500.familie02, n°246, n°192…) écrivent par ce magasin des semaines
+  // historiques déjà finies — il est tenu, et voulu, comme un magasin.
   async wocheBestaetigen({ tag, name, faellige, alleSchichten }) {
     const [conf, conf2] = await Promise.all([sGet(CONF_KEY, {}), sGet(CONF2_KEY, {})]);
     const k = wKey(tag, name);
@@ -314,13 +325,43 @@ const _rueckRepositoryRoh = {
     return rueck;
   },
 
-  /** Relance groupée : horodate une Erinnerung par MA (stufe = 1 + länge). */
+  /** Relance groupée : horodate une Erinnerung par MA (stufe = 1 + länge).
+   *
+   *  « La relance n'est pas idempotente au rejeu : un double-clic fait passer
+   *  l'escalade de 1 à 3 » (02.09.2026, agents). Rien ne comparait, donc rien
+   *  ne pouvait dédoublonner : deux appels du MÊME geste (double-clic, F5
+   *  pendant l'envoi, retry hors-ligne rejoué à la reconnexion) empilaient le
+   *  MÊME horodatage sous la même clé, et `stufeFuer` sautait de 1 à 3 —
+   *  c'est-à-dire directement à l'escalade Teamleiter — pour un homme relancé
+   *  une seule fois. Le verrou `busy` de l'écran est un useState : il protège
+   *  l'écran, pas le magasin. RÈGLE RETENUE PAR WILFRID (02.09.2026) : bug
+   *  franc — deux relances du même instant comptent pour UN cran. Le geste,
+   *  pas le nombre d'appels ni le nombre de cellules : deux orthographes d'un
+   *  même nom retombent sur la même clé (n°345) et n'y posent qu'un rappel.
+   *
+   *  Doctrine n°158 : cette écriture fait bouger le compteur d'escalade vers
+   *  l'alerte Teamleiter — elle laisse donc sa ligne au Verlauf, comme toutes
+   *  les autres écritures de ces deux repositories. */
   async erinnern(tag, namen, jetzt = new Date()) {
     const erinner = await sGet(ERINNER_KEY, {});
     const ts = jetzt.toISOString();
     const neu = { ...(erinner || {}) };
-    for (const n of namen || []) { const k = wKey(tag, n); neu[k] = [...(neu[k] || []), ts]; }
-    await sSet(ERINNER_KEY, neu);
+    const erinnert = [];
+    for (const n of namen || []) {
+      const k = wKey(tag, n);
+      const bisher = neu[k] || [];
+      if (bisher.includes(ts)) continue; // rejeu du même geste : un seul cran
+      neu[k] = [...bisher, ts];
+      erinnert.push(n);
+    }
+    // Le retour reste ce qu'il a toujours dit : COMBIEN DE MA la relance
+    // visait. Le dédoublonnage porte sur le compteur d'escalade stocké, pas
+    // sur ce qu'on annonce à celui qui vient de cliquer.
+    if (erinnert.length) {
+      await sSet(ERINNER_KEY, neu);
+      await spure({ aktion: "bestaetigung_erinnert", ref: { tag },
+        details: { namen: erinnert, anzahl: erinnert.length, erinnert_am: ts } });
+    }
     return (namen || []).length;
   },
 
@@ -384,13 +425,25 @@ const _rueckRepositoryRoh = {
         ref: { tag: alt.tag, name: alt.name, rueckId: id } });
   },
 
-  /** Clôture d'un planungs_fall (aligné sur l'enum P1 offen/entschieden). */
+  /** Clôture d'un planungs_fall (aligné sur l'enum P1 offen/entschieden).
+   *
+   *  « Clore un planungs_fall se fait en silence, alors que son ouverture est
+   *  tracée » (02.09.2026, agents) : la bascule qui OUVRE le cas écrit sa ligne
+   *  (`abwesenheit_abgeglichen`), la clôture n'écrivait rien — un dossier qui
+   *  s'ouvre au journal et se ferme en dehors. Doctrine n°158 : une écriture
+   *  sans trace est une faute. */
   async fallErledigt(id, entschiedenVon) {
     const all = await sGet(FAELLE_KEY, []);
     const ts = new Date().toISOString();
+    const alt = (all || []).find((f) => f.id === id);
     await sSet(FAELLE_KEY, (all || []).map((f) => f.id === id
       ? { ...f, status: "entschieden", entschieden_von: entschiedenVon || "", entschieden_am: ts }
       : f));
+    if (alt)
+      await spure({ aktion: "planungs_fall_entschieden", akteur: entschiedenVon || null,
+        vorher: alt.status || "offen", nachher: "entschieden",
+        ref: { tag: alt.tag, name: alt.name, fallId: id },
+        details: { quelle: alt.quelle || null, schichtKey: alt.schichtKey || null } });
   },
 
   /** A2 — réconcilie les absences avec les Zuweisungen VERTES d'une semaine :

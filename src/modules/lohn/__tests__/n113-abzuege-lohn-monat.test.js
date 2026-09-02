@@ -101,11 +101,19 @@ describe("n°113 · ce qui a été coupé du mois se retrouve dans le mois", () 
     expect(s.auszahlung).toBe(rund(s.brutto - s.abzuege));
   });
 
-  it("⑧ `bruttoGerundet` prime quand il existe — on ne paie pas deux arrondis", () => {
+  // Q49, 02.09.2026 — RÈGLE RETENUE PAR WILFRID : « arrondir l'Auszahlung
+  // seulement ; Brutto et Abzüge restent au centime ; Brutto − Abzüge =
+  // Auszahlung tient ». Le n°113 avait fait de `bruttoGerundet` l'autorité de
+  // la soustraction : le CSV du mois publiait alors un Brutto au centime à
+  // côté d'une Auszahlung descendue d'un Brutto arrondi, et la ligne du
+  // Steuerberater ne s'additionnait plus. `bruttoGerundet` ne décide plus
+  // d'un euro — il reste sur la ligne pour l'affichage des Konditionen.
+  it("⑧ un Brutto arrondi ne commande plus la soustraction — on ne paie pas deux arrondis", () => {
     const r = mitAbzuegen(
       { ...RES, rows: [{ ...RES.rows[0], bruttoGerundet: 333 }], summe: { ...RES.summe, bruttoGerundet: 333 } },
       abzuegeJeMitarbeiter({ antraege: ANTRAEGE, kraftstoff: KRAFTSTOFF, monat: MONAT }));
-    expect(r.rows[0].auszahlung).toBe(rund(333 - 450.12));
+    expect(r.rows[0].auszahlung).toBe(rund(RES.rows[0].brutto - 450.12));
+    expect(r.rows[0].rundung, "regime 'none' : aucun centime a expliquer").toBe(0);
   });
 });
 

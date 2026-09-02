@@ -9,7 +9,8 @@ import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean, euro } from "../../lib/format.js";
-import { antragFehler, puenktlichkeit, abzugFaelligkeit, naechsteFaelligkeit } from "./logic.js";
+import { antragFehler, puenktlichkeit, abzugFaelligkeit, naechsteFaelligkeit,
+  schonEingecheckt } from "./logic.js";
 // §7 — les quatre interdits du Vorschuss, et le chemin autorisé des statuts.
 import { vorschussAbzugFehler, antragUebergangFehler, vorschussRest,
   tauschKollegeFehler, tauschUmsetzbarFehler, abzugKappung } from "./timeline.js";
@@ -84,6 +85,18 @@ const kv = {
     const torFehler = await schichtTorFehler(a && a.schichtRef);
     if (torFehler) throw new Error(torFehler);
     const S = norm(await sGet(SONSTIGE_KEY, null));
+    // « Le rejeu du même dépôt crée deux Anträge partageant un id » —
+    // 02.09.2026, agents (R18/A6, « la double soumission : UNE demande »).
+    // `id: a.id || uid()` puis un simple `[...S.antraege, neu]` : rien ne
+    // regardait si cet id était déjà dans la liste. Un double clic, un retry
+    // réseau ou la file hors-ligne qui repart écrivaient DEUX lignes portant
+    // le même id — et `antragBearbeiten` (`find` puis `map`) n'en voyait
+    // qu'une tout en écrasant les deux. Le rejeu rend la demande DÉJÀ déposée :
+    // pas de seconde ligne, pas de seconde cloche chez le décideur.
+    if (a && a.id) {
+      const schon = S.antraege.find((x) => x.id === a.id);
+      if (schon) return schon;
+    }
     const neu = {
       id: a.id || uid(), mitarbeiterId: a.mitarbeiterId || null,
       name: clean(a.name) || null, typ: a.typ,
@@ -188,6 +201,16 @@ const kv = {
     const S = norm(await sGet(SONSTIGE_KEY, null));
     const a = S.antraege.find((x) => x.id === id);
     if (!a) throw new Error("Antrag nicht gefunden");
+    // « Une seconde décision efface la première, et sans droit de décider » —
+    // 02.09.2026, agents (R18/A6 : « la double décision — la PREMIÈRE fait
+    // foi »). Une décision déjà prise ne se reprend pas : le second appel ne
+    // réécrit ni le nom du décideur, ni le motif, ni l'échéance de la coupe,
+    // n'ajoute pas de ligne au Verlauf et ne renvoie pas une seconde
+    // notification au demandeur. Il rend la décision qui fait foi. Rouvrir
+    // une décision reste possible — mais par le chemin nommé
+    // (`abgelehnt → pruefung`), pas en re-signant la même.
+    if ((status === "genehmigt" || status === "abgelehnt") && a.status === status)
+      return a;
     // §7 — le chemin autorisé est tenu ICI aussi : l'écran peut se tromper
     // de bouton, le magasin ne doit pas suivre. « Rückfrage » exige une
     // question écrite — sinon le demandeur reçoit une attente sans objet.
@@ -210,7 +233,16 @@ const kv = {
       bearbeitetVon: bearbeitetVon || null, updatedAt: jetztIso };
     // n°115 : un Vorschuss accordé porte AUSSITÔT sa date de coupe — le 15
     // de ce mois s'il est accordé jusqu'au 15, sinon le 15 du mois suivant.
-    if (a.typ === "vorschuss" && status === "genehmigt") {
+    // « Le second accord déplace l'échéance de la coupe du Vorschuss » —
+    // 02.09.2026, agents (R18/A6-A11). Cette pose s'exécutait à CHAQUE
+    // passage « genehmigt », sans jamais demander si une échéance existait :
+    // un accord re-signé la recalculait sur l'horodatage du jour. Or
+    // `vorschussAbzugFehler` s'appuie exactement sur `abzugFaellig` pour tenir
+    // l'interdit ③ du §7 (« JAMAIS la mauvaise période ») — déplacer
+    // l'échéance déplace la barrière elle-même, et le Mitarbeiter est coupé un
+    // mois plus tôt ou plus tard que la date que la notification lui a
+    // annoncée. Une échéance déjà fixée est un fait : elle ne se rejoue pas.
+    if (a.typ === "vorschuss" && status === "genehmigt" && !neu.abzugFaellig) {
       neu.entschiedenAm = jetztIso;
       neu.abzugFaellig = abzugFaelligkeit(jetztIso);
     }
@@ -424,6 +456,39 @@ const kv = {
     // « Conserve les historiques, même lorsque l'élément n'est plus actif »).
     if (alt) await spure({ aktion: "antrag_geloescht", vorher: alt.status, nachher: "geloescht",
       ref: { antragId: id, typ: alt.typ, name: alt.name } });
+    // ------------------------------------------------------------
+    //  Q33 · « L'Antrag supprimé laisse ses cloches sonner, et personne n'est
+    //  prévenu » — 02.09.2026, agents (R18/A10-A4). Wilfrid : bug franc, on
+    //  répare comme recommandé.
+    //
+    //  La ligne partait, ses cloches restaient : le collègue nommé continuait
+    //  de recevoir « Schichttausch — deine Zusage fehlt » pour un Antrag qui
+    //  n'existe plus, et son clic ouvrait un écran vide ; le Lohn gardait
+    //  « vom Lohn abziehen » pour une dette sans existence. Le module SAIT
+    //  faire — `tauschUmsetzen` et `vorschussAbziehen` retirent les leurs en
+    //  citant §11.1 : « le fait est réglé — la laisser sonner ferait chercher
+    //  un travail déjà fait ». Une demande supprimée est un fait réglé de la
+    //  façon la plus définitive qui soit. On retire donc TOUTES celles que son
+    //  cycle a pu semer, et le demandeur l'apprend : rien ne meurt en silence
+    //  (la famille du n°220).
+    // ------------------------------------------------------------
+    if (alt) {
+      for (const mId of ["antrag:" + id, "antrag:" + id + ":lohn",
+        "tausch-anfrage:" + id, "tausch-kollege:" + id, "tausch-entscheiden:" + id,
+        "tausch-umsetzen:" + id, "antrag-lohn:" + id, "antrag-rueckfrage:" + id,
+        "antrag-entscheid:" + id]) {
+        try { await notificationsRepository.zurueckziehen(mId); }
+        catch (e) { console.warn("[antraege] Meldung zurückziehen", e); }
+      }
+      if (alt.mitarbeiterId)
+        await melde({ an: "ma:" + alt.mitarbeiterId, typ: "antrag_geloescht",
+          prioritaet: "wichtig", id: "antrag-geloescht:" + id,
+          titel: alt.typ === "vorschuss" ? "Vorschuss-Antrag zurückgezogen"
+            : "Schichttausch-Antrag zurückgezogen",
+          text: "Der Antrag ist nicht mehr im System."
+            + (alt.grund ? ` · ${alt.grund}` : ""),
+          ziel: { tab: "antr" } });
+    }
     return { id };
   },
 
@@ -437,6 +502,17 @@ const kv = {
     const torFehler = await schichtTorFehler(zuweisungRef);
     if (torFehler) throw new Error(torFehler);
     const S = norm(await sGet(SONSTIGE_KEY, null));
+    // « Le check-in n'est pas idempotent, et la note double avec lui » —
+    // 02.09.2026, agents (R18/A6). La garde existait dans le même module —
+    // `schonEingecheckt` (logic.js) — et seul l'ÉCRAN la consultait : un
+    // double tap sur « 📍 Ich bin vor Ort », ou un rejeu de la file
+    // hors-ligne, écrivait DEUX présences pour la même Zuweisung, et la note
+    // objective recevait deux fois le delta d'un seul pointage. C'est la leçon
+    // de S050, déjà écrite quinze lignes plus haut pour un autre geste : « le
+    // bouton peut se cacher, le magasin doit refuser ». Le rejeu rend le
+    // pointage déjà écrit — on ne pointe pas deux fois la même Schicht.
+    if (zuweisungRef && schonEingecheckt(S.checkins, zuweisungRef))
+      return S.checkins.find((c) => c.zuweisungRef === zuweisungRef);
     const am = jetzt();                                    // horodaté serveur-like
     const p = startIso ? puenktlichkeit(am, startIso) : { minuten: 0, stufe: "puenktlich" };
     const neu = {
@@ -445,6 +521,18 @@ const kv = {
       minuten: p.minuten, stufe: p.stufe,
     };
     await sSet(SONSTIGE_KEY, { ...S, checkins: [...S.checkins, neu] });
+    // « Le check-in écrit une présence sans aucune trace au Verlauf » —
+    // 02.09.2026, agents (R18/A13, « qui a demandé, qui a décidé »). Les six
+    // autres gestes de ce magasin tracent tous ; celui-ci — le SEUL qui
+    // écrive une PRÉSENCE, « die Grundlage der LN-Prüfung » — n'écrivait rien.
+    // Qui a pointé, à quelle heure, sur quelle Schicht, avec quel retard : la
+    // note en gardait le delta, le Verlauf central ne gardait rien, donc un
+    // pointage contesté n'avait aucun ancien→nouveau à relire. Doctrine
+    // n°158 : une écriture sans logEreignis est une faute.
+    await spure({ aktion: "checkin_gebucht", akteur: mitarbeiterId || null,
+      rolle: "mitarbeiter", nachher: neu.stufe,
+      ref: { checkinId: neu.id, zuweisungRef: neu.zuweisungRef, baustelle: neu.baustelle },
+      details: { am: neu.am, startIso: neu.startIso, minuten: neu.minuten } });
     // Alimente la composante Pünktlichkeit de la note objective (best-effort).
     if (mitarbeiterId) {
       try {

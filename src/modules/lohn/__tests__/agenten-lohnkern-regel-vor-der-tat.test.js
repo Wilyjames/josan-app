@@ -67,23 +67,20 @@ describe("LOHNKERN · le témoin de la règle qui paie", () => {
     expect(normLohnKonfig({ zielStundenWoche: -5 }).zielStundenWoche).toBe(40);
   });
 
-  // DÉFAUT — le témoin précède le fait et ne dépend pas de lui.
-  it.fails("la trace de la règle s'écrit APRÈS l'écriture qui la rend vraie", () => {
-    // Mesure : la ligne `journal(…)` est AVANT `await kf.konfigSetzen(patch)`.
+  // RÉPARÉ le 02.09.2026 — le témoin suit le fait.
+  it("la trace de la règle s'écrit APRÈS l'écriture qui la rend vraie", () => {
     expect(iJournal).toBeGreaterThan(iSchreiben);
   });
 
-  // DÉFAUT — rien ne retire la trace si l'écriture échoue.
-  it.fails("l'écriture ratée de la règle ne laisse pas un témoignage debout", () => {
-    const bloc = SCREEN_Z.slice(Math.max(0, iJournal - 4), iSchreiben + 2).join("\n");
-    // Mesure : le bloc `setKonfig` ne contient ni `try` ni `catch` — une
-    // exception de `konfigSetzen` remonte, le toast ne s'affiche pas, et
-    // l'entrée « lohn-regel geaendert » reste dans le Verlauf.
+  // RÉPARÉ — l'écriture ratée ne laisse plus un témoignage debout : le bloc
+  // va desormais de l'écriture (gardée) au journal qui la suit.
+  it("l'écriture ratée de la règle ne laisse pas un témoignage debout", () => {
+    const bloc = SCREEN_Z.slice(Math.max(0, iSchreiben - 4), iJournal + 2).join("\n");
     expect(/\btry\b/.test(bloc) && /\bcatch\b/.test(bloc)).toBe(true);
   });
 
-  // DÉFAUT — le repository, seule porte commune, ne trace rien.
-  it.fails("le repository qui écrit la règle de paie nomme un témoin", () => {
+  // RÉPARÉ — le repository, seule porte commune, nomme son témoin.
+  it("le repository qui écrit la règle de paie nomme un témoin", () => {
     // Mesure : `repository.js` ne contient aucune trace (journal / spur /
     // protokoll / verlauf). Le témoin du n°226 vit dans UN composant ; toute
     // autre porte qui appellerait `konfigSetzen` changerait la paie en silence.

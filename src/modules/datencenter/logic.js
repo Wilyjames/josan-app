@@ -49,7 +49,15 @@ export const ALLES_ROLLEN = ["master", "chefin", "teamleiter"];
 const VERTRAULICH = new Set(["au", "ma_dokument", "lohn"]);
 
 export function kategorienFuer(drole) {
-  if (!drole || ALLES_ROLLEN.includes(drole)) return KATEGORIEN.map((k) => k.id);
+  // Q39 · « Un profil vide ouvre la santé et la paie » (02.09.2026, agents).
+  // La première ligne disait `!drole ||` : un profil ABSENT recevait les onze
+  // catégories — or `drole` vaut "" par défaut (hooks.js, DatencenterView), et
+  // un rendu avant que la session ait posé le profil suffisait à ouvrir les
+  // Krankmeldungen et les Lohnabrechnungen de tout le monde. Wilfrid a
+  // tranché : bug franc. Un profil qu'on ne connaît pas n'obtient pas plus
+  // qu'un profil sans domaine propre — il tombe dans le repli du bas, qui
+  // refuse déjà la santé et la paie.
+  if (ALLES_ROLLEN.includes(drole)) return KATEGORIEN.map((k) => k.id);
   const eigene = KATEGORIEN.filter((k) => (k.rollen || []).includes(drole)).map((k) => k.id);
   if (eigene.length) return eigene;
   // AUDIT 24.07 (scénario Verwaltung) : un profil sans domaine propre
@@ -86,6 +94,12 @@ export function bearbStatusVon(dok, statusOverlay = {}) {
 export function bearbBilanz(dokumente) {
   const z = { gesamt: 0, neu: 0, in_bearbeitung: 0, bearbeitet: 0, archiviert: 0 };
   for (const d of dokumente || []) {
+    // « Corbeille ouverte : le bandeau KPI compte la corbeille » (02.09.2026,
+    // agents). `papierkorb` est un état d'ÉCRAN, et il entrait dans la liste
+    // qui nourrit ce bandeau : cliquer sur 🗑 pour regarder faisait passer
+    // « Neu » de 0 à 1 alors que rien n'était arrivé. Une pièce RETIRÉE
+    // n'attend plus rien de personne — où qu'on l'affiche, elle ne compte pas.
+    if (d && d.geloescht) continue;
     z.gesamt++;
     const st = d.bearbStatus || "neu";
     if (z[st] != null) z[st]++;
@@ -117,7 +131,10 @@ const dok = ({ id, dateiId, name, kategorie, bezug, datum, wer, herkunft, startS
  *  centre affiche ce qui est disponible (un profil qui n'a pas accès au
  *  Fuhrpark ne fournit simplement pas ces documents). */
 export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhrpark = null,
-  verwaltung = null, antraege = [], qualis = [], lohn = [], fotos = {}, rechnungZuordnung = {} } = {}) {
+  verwaltung = null, antraege = [], qualis = [], lohn = [], fotos = {}, rechnungZuordnung = {},
+  // `mitarbeiter` : {id, name} des Stammdaten — sert UNIQUEMENT à rendre
+  // lisible la Zuordnung d'une pièce du personnel (voir plus bas, § 6).
+  mitarbeiter = [] } = {}) {
   const out = [];
   const wochenTitel = (tag, bi) => {
     const w = (weeks || []).find((x) => x && x.tag === tag);
@@ -212,11 +229,24 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
     const t = (Array.isArray(vw.dokumentTypen) ? vw.dokumentTypen : []).find((x) => x.id === id);
     return t ? t.name || t.label || "" : "";
   };
+  // « La Zuordnung d'une pièce du personnel est une clé brute » (02.09.2026,
+  // agents ; TEST 42 « chercher par nom … la fiche dit tout et sa source »).
+  // La colonne Zuordnung imprimait `fv4sfx5`, `wer` restait vide, et comme la
+  // recherche ne lit que name/bezug/wer/label, le nom de l'homme n'était nulle
+  // part : chercher « Hans Müller » ne ramenait jamais son G25. Le geste juste
+  // vivait vingt-cinq lignes plus haut — `fzName` résout la clé d'un véhicule
+  // en plaque lisible. On fait pareil pour une personne. La clé nue reste le
+  // repli quand les Stammdaten ne sont pas lisibles : une pièce sans Zuordnung
+  // du tout serait pire qu'une pièce mal nommée.
+  const maName = (id) => {
+    const m = (Array.isArray(mitarbeiter) ? mitarbeiter : []).find((x) => x && x.id === id);
+    return (m && (m.name || m.nachname || "")) || "";
+  };
   for (const d of Array.isArray(vw.maDokumente) ? vw.maDokumente : []) {
     if (!d || d.deletedAt || (!d.dateiId && !d.fname)) continue;
     out.push(dok({
       id: "md:" + d.id, dateiId: d.dateiId, name: d.fname || typLabel(d.typId) || "Dokument",
-      kategorie: "ma_dokument", bezug: d.mitarbeiterId || "",
+      kategorie: "ma_dokument", bezug: maName(d.mitarbeiterId) || d.mitarbeiterId || "",
       datum: d.ausgestelltAm || d.createdAt, wer: "",
       herkunft: { view: "stamm", id: d.mitarbeiterId },
     }));
@@ -241,7 +271,20 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
     out.push(dok({
       id: "quali:" + q.id, dateiId: q.fileId, name: q.fname || q.name || "Dokument",
       kategorie: "ma_dokument", bezug: q.name || "",
-      datum: q.erstellt, wer: q.name || "", herkunft: { view: "dokumente", id: q.id },
+      // Q40 · « Le champ date d'un Nachweis lit une propriété qui n'existe
+      // nulle part » (02.09.2026, agents). Aucun des deux écrivains de
+      // state:qualis (ZertPflege, MaProfil) ne pose `erstellt` : `iso()`
+      // rendait donc null, la pièce entrait sans date et le tri par défaut
+      // (datum · desc) la faisait tomber derrière une Lohnabrechnung de 2024.
+      // Wilfrid a tranché : bug franc. Le Nachweis porte la date qui compte —
+      // son `ablauf`, celle qui décide s'il est encore valable.
+      datum: q.erstellt || q.ablauf,
+      // « La colonne Wer d'un Nachweis porte la désignation du certificat, pas
+      // un auteur » (02.09.2026, agents). `q.name` est la Bezeichnung
+      // (« Sehtest G25 ») ; l'auteur réel est `q.von`, celui-là même que
+      // ZertPflege affiche dans sa propre ligne. `dok()` documente `wer` comme
+      // la personne du document, et l'écran lui donne sa colonne.
+      wer: q.von || "", herkunft: { view: "dokumente", id: q.id },
     }));
   }
 
@@ -358,5 +401,8 @@ export function nurMeineKategorien(dokumente, drole) {
 /** Badge de navigation : pièces du domaine du profil encore à traiter. */
 export function datencenterBadge(dokumente, drole) {
   return nurMeineKategorien(dokumente, drole)
+    // Même geste que `bearbBilanz` (02.09.2026, agents) : une pièce retirée
+    // ne fabrique pas de travail à faire, donc jamais de chiffre au badge.
+    .filter((d) => !d.geloescht)
     .filter((d) => (d.bearbStatus || "neu") === "neu" || d.bearbStatus === "in_bearbeitung").length;
 }

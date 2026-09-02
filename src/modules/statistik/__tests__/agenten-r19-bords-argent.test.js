@@ -81,7 +81,7 @@ describe("R19 · les bords de l'argent", () => {
   });
 
   // ---------- les défauts ----------
-  it.fails("① le matériel d'un chantier sans Einsatz de la période s'évapore sans trace", () => {
+  it("① le matériel d'un chantier sans Einsatz de la période s'évapore sans trace", () => {
     const res = rentabilitaetJeBaustelle({
       einsaetze: [EINSATZ], erloes: { e1: 1000 },
       // Le module Material a valorisé 500 € sortis sur BAU-B. BAU-B n'a aucun
@@ -95,7 +95,7 @@ describe("R19 · les bords de l'argent", () => {
     expect(total).toBe(500);
   });
 
-  it.fails("② une ventilation à 0 % verse la TOTALITÉ au dernier chantier, en silence", () => {
+  it("② une ventilation à 0 % verse la TOTALITÉ au dernier chantier, en silence", () => {
     const bs = new Map([zeile("BAU-A", { tage: 5 }), zeile("BAU-B", { tage: 5 })]);
     verteileKostenPositionen({
       bs,
@@ -111,14 +111,14 @@ describe("R19 · les bords de l'argent", () => {
     expect(bs.get("BAU-B").sonstigeCt).toBeLessThan(100000);
   });
 
-  it.fails("③ un montant infini passe la porte de saisie et contamine tout le tableau", () => {
+  it("③ un montant infini passe la porte de saisie et contamine tout le tableau", () => {
     // "1e400" est une saisie plausible (copier-coller, export d'un tableur).
     expect(eigeneKostenFehler({ kategorie: "material", betrag: "1e400" }),
       "un Betrag non fini doit être refusé, comme le négatif l'est").toBeTruthy();
     expect(Number.isFinite(positionBetragCt({ betrag: "1e400" }))).toBe(true);
   });
 
-  it.fails("④ le CSV du Bericht laisse passer une formule de tableur", () => {
+  it("④ le CSV du Bericht laisse passer une formule de tableur", () => {
     // n°88 a rendu ce fichier lisible par Excel — il l'a aussi rendu
     // exécutable : un chantier nommé « =1+1 » sort tel quel.
     const f = csvFeld("=1+1");

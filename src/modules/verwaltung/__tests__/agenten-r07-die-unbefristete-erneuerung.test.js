@@ -59,20 +59,21 @@ describe("R07 · le renouvellement UNBEFRISTET ne fait pas taire l'alarme", () =
     expect(p.gruende).toEqual([]);
   });
 
-  it.fails("DÉFAUT — la liste d'échéances alarme quand même sur le périmé remplacé", () => {
+  it("DÉFAUT — la liste d'échéances alarme quand même sur le périmé remplacé", () => {
     const liste = laeuftAbListe(DOSSIER, [TYP], MA, NOW);
     // La couverture la plus longue qui soit est au dossier : la liste doit se taire.
     expect(liste.map((d) => d.id),
       "un renouvellement UNBEFRISTET couvre au-delà de toute date — rien à annoncer").toEqual([]);
   });
 
-  it("MESURE — ce que la liste répond AUJOURD'HUI, en toutes lettres", () => {
+  // 02.09.2026, agents — RÉPARÉ : la mesure disait « 1 ligne, P-dok-alt,
+  // abgelaufen, −430 jours ». `laeuftAbListe` juge désormais la couverture
+  // comme `maPlanbar` (valable ET geprüft) : l'unbefristet couvre, la liste se
+  // tait, et les deux fonctions répondent enfin la même chose sur ce dossier.
+  it("MESURE — ce que la liste répond APRÈS la réparation, en toutes lettres", () => {
     const liste = laeuftAbListe(DOSSIER, [TYP], MA, NOW);
-    expect(liste).toHaveLength(1);
-    expect(liste[0].id).toBe("P-dok-alt");
-    expect(liste[0].status).toBe("abgelaufen");
-    // Le compteur de jours en retard grandit tout seul, exactement comme au n°180.
-    expect(liste[0].tage).toBeLessThan(-400);
+    expect(liste).toHaveLength(0);
+    expect(maPlanbar(DOSSIER, [TYP], [], NOW).planbar, "…et l'homme reste planbar").toBe(true);
   });
 
   it("SAIN — sans le renouvellement, la liste alarme (on ne masque rien)", () => {
@@ -98,7 +99,7 @@ describe("R07 · le renouvellement NON CONTRÔLÉ fait taire l'alarme qu'il ne c
     expect(p.gruende[0].pruef).toBe("ungeprueft");
   });
 
-  it.fails("DÉFAUT — la liste d'échéances se tait alors que rien ne couvre", () => {
+  it("DÉFAUT — la liste d'échéances se tait alors que rien ne couvre", () => {
     const liste = laeuftAbListe(DOSSIER, [TYP], MA, NOW);
     // L'homme est bloqué ; la seule liste qui dit à la Verwaltung quoi faire
     // n'affiche RIEN. Le périmé est masqué par un exemplaire qui, de l'aveu
@@ -107,9 +108,14 @@ describe("R07 · le renouvellement NON CONTRÔLÉ fait taire l'alarme qu'il ne c
       "un exemplaire non contrôlé ne couvre pas — l'alarme doit rester").toBeGreaterThan(0);
   });
 
-  it("MESURE — le silence de la liste, mesuré, pendant que la porte refuse", () => {
+  // 02.09.2026, agents — RÉPARÉ : la mesure disait « zéro ligne à l'échéancier »
+  // pendant que la porte du planning refusait l'homme. Un exemplaire non
+  // contrôlé ne couvre rien : il ne peut plus faire taire l'alarme du périmé.
+  it("MESURE — la liste parle enfin, pendant que la porte refuse", () => {
     const liste = laeuftAbListe(DOSSIER, [TYP], MA, NOW);
-    expect(liste, "AUJOURD'HUI : zéro ligne à l'échéancier").toHaveLength(0);
+    expect(liste, "l'échéancier montre le seul dossier à traiter").toHaveLength(1);
+    expect(liste[0].id).toBe("P-dok-alt");
+    expect(liste[0].status).toBe("abgelaufen");
     expect(maPlanbar(DOSSIER, [TYP], [], NOW).planbar, "…et l'homme reste bloqué").toBe(false);
   });
 });
