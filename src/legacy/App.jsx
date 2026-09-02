@@ -4874,8 +4874,29 @@ function MonatView({data,ist}){
   // n°188 — meme motif qu au Lohn-Monat : la barre des mois se construit sur
   // ce qui est PLANIFIE, le calcul reste sur ce qui COMPTE.
   const monatsQuelle=useMemo(()=>allEinsaetze(data).map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date&&geplanteSchicht(e)),[data]);
-  const months=useMemo(()=>[...new Set(monatsQuelle.map(e=>monthKey(e.date)))].sort(),[monatsQuelle]);
-  const[mk,setMk]=useState(()=>{const cur=monthKey(new Date());return months.includes(cur)?cur:(months[0]||cur);});
+  // ------------------------------------------------------------
+  //  02.09.2026 — LE MOIS DANS LEQUEL ON VIT DOIT S'OUVRIR (décision de
+  //  Wilfrid, K-1417). Il a vu la barre sauter d'août à décembre et l'a dit ;
+  //  puis il a posé lui-même la bonne hypothèse : « je ne sais pas si c est
+  //  parcequ il ya que des datens pour ces mois la..si c est le cas c est que
+  //  c est normal ». Reproduit dans son navigateur, sa session : août → ›
+  //  décembre → › janvier. C'est vrai, et c'est la vérité des données —
+  //  septembre, octobre et novembre 2026 ne portent aucune Schicht planifiée.
+  //
+  //  Ce qui restait faux : le mois COURANT était donc inatteignable tant qu'il
+  //  était vide. On ne pouvait pas ouvrir le mois où l'on est, ni y lire le
+  //  zéro qui est la réponse juste. Il entre donc TOUJOURS dans la barre. Les
+  //  mois vides du PASSÉ, eux, restent absents : la barre dit ce qui a eu
+  //  lieu, plus le mois d'aujourd'hui.
+  //
+  //  L'atterrissage ne bouge pas — on arrive là où l'on arrivait hier : le
+  //  mois courant s'il porte des données, sinon le premier mois qui en porte.
+  //  Sinon l'écran s'ouvrirait sur un mois vide et l'on croirait tout perdu.
+  // ------------------------------------------------------------
+  const monateMitDaten=useMemo(()=>[...new Set(monatsQuelle.map(e=>monthKey(e.date)))].sort(),[monatsQuelle]);
+  const monatJetzt=monthKey(new Date());
+  const months=useMemo(()=>monateMitDaten.includes(monatJetzt)?monateMitDaten:[...monateMitDaten,monatJetzt].sort(),[monateMitDaten,monatJetzt]);
+  const[mk,setMk]=useState(()=>monateMitDaten.includes(monatJetzt)?monatJetzt:(monateMitDaten[0]||monatJetzt));
   const[mode,setMode]=useState("monat");
   useEffect(()=>{if(months.length&&!months.includes(mk))setMk(months[0]);},[months.join("|")]);
   const list=mode==="quartal"?all:all.filter(e=>monthKey(e.date)===mk);

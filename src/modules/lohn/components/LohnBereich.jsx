@@ -154,11 +154,20 @@ function PeriodSwitch({ periode, setPeriode, anker, setAnker }) {
 //  1) LOHN-MONAT AUTOMATISCH
 // ============================================================
 function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, goto, onZiel, lnState = {} }) {
-  const monate = useMemo(() => monateVerfuegbar(einsaetze), [einsaetze]);
-  const [mk, setMk] = useState(() => {
-    const c = monthKey(new Date());
-    return monate.includes(c) ? c : (monate[monate.length - 1] || c);
-  });
+  // 02.09.2026 (décision de Wilfrid, K-1417) — LE MOIS OÙ L'ON VIT S'OUVRE
+  // TOUJOURS, même vide : on doit pouvoir y lire le zéro, qui est la réponse
+  // juste. `monateVerfuegbar` reste PURE (ses bancs ne dépendent d'aucune
+  // horloge) ; c'est ici que l'horloge entre, à un seul endroit.
+  const monateMitDaten = useMemo(() => monateVerfuegbar(einsaetze), [einsaetze]);
+  const monatJetzt = monthKey(new Date());
+  const monate = useMemo(
+    () => (monateMitDaten.includes(monatJetzt) ? monateMitDaten : [...monateMitDaten, monatJetzt].sort()),
+    [monateMitDaten, monatJetzt],
+  );
+  // L'atterrissage ne bouge pas : le mois courant s'il porte des données,
+  // sinon le DERNIER mois qui en porte — jamais un écran vide à l'ouverture.
+  const [mk, setMk] = useState(() =>
+    monateMitDaten.includes(monatJetzt) ? monatJetzt : (monateMitDaten[monateMitDaten.length - 1] || monatJetzt));
   const [open, setOpen] = useState({});
   const mi = monate.indexOf(mk);
 

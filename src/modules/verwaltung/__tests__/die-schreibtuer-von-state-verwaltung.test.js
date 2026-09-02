@@ -15,6 +15,10 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+// « process » n'est pas un global du navigateur : ce banc lit des FICHIERS,
+// il tourne sous Node et le dit, comme les autres bancs qui lisent le dépôt
+// (stammdaten, n324, n149). Sans cet import la Porte est ROUGE dès P1.
+import process from "node:process";
 import { DISPO_ALLOW } from "../../../lib/roles.js";
 
 const SQL = readFileSync(
