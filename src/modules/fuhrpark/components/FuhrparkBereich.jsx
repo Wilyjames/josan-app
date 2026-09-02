@@ -49,6 +49,7 @@ import {
   panneStatusInfo, fuehrerscheinStatus, fuehrerscheinSperre, fuehrerscheinBestand,
   fahrerOptionLabel, FS_KLASSEN,
   fahrzeugWarnung,
+  fahrzeugAuswahlLabel,
 } from "../logic.js";
 // Konzept Optimierung 08.08 §4.1 — le repérage de ce qui coûte pour rien.
 import { unnoetigeFahrzeuge, fahrzeugEmpfehlung } from "../effizienz.js";
@@ -1163,7 +1164,7 @@ function EreignisseTab({ fp, toast }) {
           <label className="lbl" style={{ display: "inline-block" }}>{tt("Filter Fahrzeug")}
             <select className="inp" value={fzFilter} onChange={(e) => setFzFilter(e.target.value)}>
               <option value="">{tt("— alle Fahrzeuge —")}</option>
-              {fp.fahrzeuge.map((f) => <option key={f.id} value={f.id}>{f.kennzeichen}{f.name ? " · " + f.name : ""}</option>)}
+              {fp.fahrzeuge.map((f) => <option key={f.id} value={f.id}>{fahrzeugAuswahlLabel(f)}</option>)}
             </select></label>
         </div>
 
@@ -1172,7 +1173,7 @@ function EreignisseTab({ fp, toast }) {
             <div className="fp-form">
               <label className="lbl">{tt("Fahrzeug")} *
                 <select className="inp" value={form.fahrzeugId} onChange={(e) => setForm({ ...form, fahrzeugId: e.target.value })}>
-                  {fp.fahrzeuge.map((f) => <option key={f.id} value={f.id}>{f.kennzeichen}{f.name ? " · " + f.name : ""}</option>)}
+                  {fp.fahrzeuge.map((f) => <option key={f.id} value={f.id}>{fahrzeugAuswahlLabel(f)}</option>)}
                 </select></label>
               <label className="lbl">{tt("Ereignistyp")} *
                 <select className="inp" value={form.typ} onChange={(e) => setForm({ ...form, typ: e.target.value })}>
@@ -1363,7 +1364,7 @@ function VersicherungTab({ fp, toast }) {
       <div className="hint">{tt("Versicherungsnummer, Zeitraum und Beiträge je Fahrzeug. Importierte Daten können geprüft, bearbeitet oder gelöscht werden.")}</div>
       <div className="kf-lt-betraege" style={{marginTop:10}}><div className="kf-lt-b frei"><span className="lbl" style={{margin:0}}>{tt("Gesamte Versicherungsbeiträge")}</span><b>{euro(summe)}</b></div></div>
       {form&&<div ref={vsRef} className="kf-item blau" style={{margin:"12px 0"}}><div className="fp-form">
-        <label className="lbl">{tt("Fahrzeug")} *<select className="inp" value={form.fahrzeugId||""} onChange={(e)=>{const f=byId.get(e.target.value);setForm({...form,fahrzeugId:e.target.value,kennzeichen:f?.kennzeichen||""});}}>{fp.fahrzeuge.map((f)=><option key={f.id} value={f.id}>{f.kennzeichen} · {f.name||"—"}</option>)}</select></label>
+        <label className="lbl">{tt("Fahrzeug")} *<select className="inp" value={form.fahrzeugId||""} onChange={(e)=>{const f=byId.get(e.target.value);setForm({...form,fahrzeugId:e.target.value,kennzeichen:f?.kennzeichen||""});}}>{fp.fahrzeuge.map((f)=><option key={f.id} value={f.id}>{fahrzeugAuswahlLabel(f)}</option>)}</select></label>
         <label className="lbl">{tt("Versicherungsnummer")} *<input className="inp" value={form.versicherungsnummer||""} onChange={(e)=>setForm({...form,versicherungsnummer:e.target.value})}/></label>
         <label className="lbl">{tt("Von")}<input className="inp" type="date" value={form.von||""} onChange={(e)=>setForm({...form,von:e.target.value})}/></label>
         <label className="lbl">{tt("Bis")}<input className="inp" type="date" value={form.bis||""} onChange={(e)=>setForm({...form,bis:e.target.value})}/></label>
@@ -1430,7 +1431,7 @@ function KfzKostenTab({ fp, toast }) {
               <label className="lbl">{tt("Fahrzeug")}
                 <select className="inp" value={form.fahrzeugId || ""} onChange={(e) => setForm({ ...form, fahrzeugId: e.target.value })}>
                   <option value="">{tt("— kein Fahrzeug (Flotte) —")}</option>
-                  {fp.fahrzeuge.map((f) => <option key={f.id} value={f.id}>{f.kennzeichen}{f.name ? " · " + f.name : ""}</option>)}
+                  {fp.fahrzeuge.map((f) => <option key={f.id} value={f.id}>{fahrzeugAuswahlLabel(f)}</option>)}
                 </select></label>
               <label className="lbl">{tt("Bezeichnung")}
                 <input className="inp" value={form.bezeichnung} onChange={(e) => setForm({ ...form, bezeichnung: e.target.value })} /></label>

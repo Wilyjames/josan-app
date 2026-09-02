@@ -57,6 +57,30 @@ export function fahrzeugNutzungssperre(fahrzeug, now = new Date()) {
   return null;
 }
 
+// ---------- Q27 — LE TÜV EXPIRÉ SE DIT AUSSI LÀ OÙ PERSONNE NE CONDUIT ----------
+//  Décision de Wilfrid, 02.09.2026 : « un signal visible, jamais un refus ».
+//
+//  Mesuré à l'écran le 22.08 (différentiel A → B sur P-TEST70-FZ, TÜV ramené du
+//  11.09.26 au 01.08.26) : les `<select>` de Kfz-Kosten, Versicherung et
+//  Ereignisse rendaient le véhicule expiré EXACTEMENT comme un véhicule sain.
+//  La réserve d'alors disait, à raison, « y choisir un véhicule ne met personne
+//  au volant » — et c'est pourquoi on ne BLOQUE pas ici : `fahrzeugNutzungs-
+//  sperre` reste seule à refuser, sur les surfaces qui mettent quelqu'un au
+//  volant (Zuordnung, Kraftstoff-Anfrage). Mais qui pose un coût, une assurance
+//  ou un sinistre gagne à savoir que le véhicule ne peut pas rouler.
+//
+//  Ce label est tout ce que Q27 ajoute : le nom du véhicule, suivi de sa marque
+//  quand le TÜV est dépassé. Rien n'est refusé, rien n'est caché.
+export const TUEV_ABGELAUFEN_MARKE = "TÜV abgelaufen";
+
+export function fahrzeugAuswahlLabel(fahrzeug, now = new Date()) {
+  if (!fahrzeug) return "—";
+  const kennz = fahrzeug.kennzeichen || "—";
+  const basis = fahrzeug.name ? `${kennz} · ${fahrzeug.name}` : kennz;
+  const t = tuevInfo(fahrzeug.tuevBis, now);
+  return t && t.stufe === "abgelaufen" ? `${basis} — ⚠ ${TUEV_ABGELAUFEN_MARKE}` : basis;
+}
+
 /** n°418 (K-0263, mesuré en production le 29.08) — un véhicule WERKSTATT se
  *  laissait assigner sans un mot. Décision de Wilfrid (02.09) : l'assignation
  *  passe (on prépare un véhicule qui sort de réparation), mais la carte le
