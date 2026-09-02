@@ -1,0 +1,108 @@
+{
+  "rubrik": "A8",
+  "schluessel": "R08|a8-sperrtext-sechs-sprachen",
+  "schritte": [
+    "ecran ouvert (production josan-cockpit.de, profil Administrator)",
+    "Wochenplan rendu",
+    "semaine KW 36 · 31.08-06.09.26 : 2 carte(s) de Schicht, 1 cellule(s) de nom VIDE apres ouverture du Kasten",
+    "sol : 2 cellules de nom dont 1 vides ; langue en place = de",
+    "de : VERT — toast lu « ⛔ ZZ-PRUEFNAME-A8-OHNE-AKTE kann nicht eingeplant werden — Kein Mitarbeiter mit diesem Namen »",
+    "fr : VERT — toast lu « ⛔ ZZ-PRUEFNAME-A8-OHNE-AKTE ne peut pas être planifié — Aucun collaborateur de ce nom »",
+    "en : VERT — toast lu « ⛔ ZZ-PRUEFNAME-A8-OHNE-AKTE cannot be planned — No employee with this name »",
+    "tr : VERT — toast lu « ⛔ ZZ-PRUEFNAME-A8-OHNE-AKTE planlanamaz — Bu isimde çalışan yok »",
+    "pl : VERT — toast lu « ⛔ ZZ-PRUEFNAME-A8-OHNE-AKTE nie da się zaplanować — Brak pracownika o tym nazwisku »",
+    "ro : VERT — toast lu « ⛔ ZZ-PRUEFNAME-A8-OHNE-AKTE nu poate fi planificat — Niciun angajat cu acest nume »",
+    "langue restauree : de"
+  ],
+  "sprachen": [
+    {
+      "sprache": "de",
+      "gewaehlt": "de",
+      "getippt": true,
+      "toast": "⛔ ZZ-PRUEFNAME-A8-OHNE-AKTE kann nicht eingeplant werden — Kein Mitarbeiter mit diesem Namen",
+      "verbot_uebersetzt": true,
+      "motiv_uebersetzt": true,
+      "zelle_leer_geblieben": true,
+      "gruen": true
+    },
+    {
+      "sprache": "fr",
+      "gewaehlt": "fr",
+      "getippt": true,
+      "toast": "⛔ ZZ-PRUEFNAME-A8-OHNE-AKTE ne peut pas être planifié — Aucun collaborateur de ce nom",
+      "verbot_uebersetzt": true,
+      "motiv_uebersetzt": true,
+      "zelle_leer_geblieben": true,
+      "gruen": true
+    },
+    {
+      "sprache": "en",
+      "gewaehlt": "en",
+      "getippt": true,
+      "toast": "⛔ ZZ-PRUEFNAME-A8-OHNE-AKTE cannot be planned — No employee with this name",
+      "verbot_uebersetzt": true,
+      "motiv_uebersetzt": true,
+      "zelle_leer_geblieben": true,
+      "gruen": true
+    },
+    {
+      "sprache": "tr",
+      "gewaehlt": "tr",
+      "getippt": true,
+      "toast": "⛔ ZZ-PRUEFNAME-A8-OHNE-AKTE planlanamaz — Bu isimde çalışan yok",
+      "verbot_uebersetzt": true,
+      "motiv_uebersetzt": true,
+      "zelle_leer_geblieben": true,
+      "gruen": true
+    },
+    {
+      "sprache": "pl",
+      "gewaehlt": "pl",
+      "getippt": true,
+      "toast": "⛔ ZZ-PRUEFNAME-A8-OHNE-AKTE nie da się zaplanować — Brak pracownika o tym nazwisku",
+      "verbot_uebersetzt": true,
+      "motiv_uebersetzt": true,
+      "zelle_leer_geblieben": true,
+      "gruen": true
+    },
+    {
+      "sprache": "ro",
+      "gewaehlt": "ro",
+      "getippt": true,
+      "toast": "⛔ ZZ-PRUEFNAME-A8-OHNE-AKTE nu poate fi planificat — Niciun angajat cu acest nume",
+      "verbot_uebersetzt": true,
+      "motiv_uebersetzt": true,
+      "zelle_leer_geblieben": true,
+      "gruen": true
+    }
+  ],
+  "konsolenfehler": [],
+  "wochen": [
+    "KW 32 · 03.08-09.08.26",
+    "KW 33 · 10.08-16.08.26",
+    "KW 34 · 17.08-23.08.26",
+    "KW 35 · 24.08-30.08.26",
+    "KW 36 · 31.08-06.09.26",
+    "KW 53 · 28.12-03.01.27",
+    "KW 07 · 15.02-21.02.27",
+    "KW 09 · 01.03-07.03.27",
+    "KW 10 · 08.03-14.03.27",
+    "KW 33 · 14.08-20.08.28",
+    "KW 33 · 11.08-17.08.36",
+    "KW 33 · 10.08-16.08.76",
+    "KW 30 · 26.07-01.08.77",
+    "KW 31 · 02.08-08.08.77",
+    "KW 51 · 26.12-01.01.78",
+    "KW 52 · 02.01-08.01.78",
+    "KW 04 · 30.01-05.02.78"
+  ],
+  "woche": "KW 36 · 31.08-06.09.26",
+  "sol": {
+    "zellen": 2,
+    "leer": 1,
+    "sprachwahl": true,
+    "lang": "de"
+  },
+  "sprache_wiederhergestellt": "de",
+  "verdikt": "GRUEN"
+}
