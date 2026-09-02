@@ -50,8 +50,15 @@ describe("n°117 · un seul bandeau dit l'état du réseau", () => {
 
   it("⑤ et il promet ce que le code fait vraiment : la mise en attente", () => {
     expect(LEISTE).toMatch(/gespeichert und später gesendet/);
+    // 02.09 — n°404 a donne une CAUSE a la file (`ausstandMerken(key, json,
+    // tot ? "sitzung" : "netz")`) : ce qu'une session morte a refuse ne repart
+    // plus seul. L'assertion fermait la parenthese apres `json` et virait donc
+    // au rouge sur un enrichissement legitime du code qu'elle surveille. Ce
+    // qu'elle a a prouver ici, c'est que la promesse du bandeau (« gespeichert
+    // und spaeter gesendet ») est TENUE par une mise en file de cette saisie —
+    // pas le nombre d'arguments que la file prend.
     expect(STORAGE, "`ausstandMerken` — la file qui rend la promesse vraie")
-      .toMatch(/ausstandMerken\(key,\s*json\)/);
+      .toMatch(/ausstandMerken\(key,\s*json[,)]/);
   });
 
   it("⑥ il compte ce qui attend — une file muette vaut une perte", () => {

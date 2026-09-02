@@ -63,7 +63,7 @@
 //     là-bas aussi : la porte du blob ne laisse plus passer ces champs,
 //     quel que soit l'appelant.
 // ============================================================
-import { sGet } from "./storage.js";
+import { sGet, schreibAbsichtMerken } from "./storage.js";
 import { DISPO_ALLOW } from "./roles.js";
 
 export const STAMMDATEN_KEY = "app:stammdaten";
@@ -164,6 +164,21 @@ export async function stammdatenLesen() {
  *  s'appuie JAMAIS sur une mémoire absente — sans lecture préalable, on
  *  écrit comme avant.  Banc : `__tests__/n429-ein-feld-geaendert-…`. */
 export async function stammdatenSchreiben(sd, { schreiben, drole }) {
+  //  ⑤ LA GARDE ANTI-ÉCHO SUIT LA SAISIE, PAS LE TOUR D'ÉCRITURE (n°431, le
+  //     résidu — mesuré en production le 02.09). Le garde-fou ② impose
+  //     d'attendre `state:lohnsaetze` avant de déposer le blob ; `sSet`
+  //     n'horodate donc `app:stammdaten` qu'un aller-retour réseau APRÈS la
+  //     saisie. Pendant cet intervalle, une lecture partie AVANT la saisie
+  //     revenait, la garde du n°283 la jugeait fraîche, et l'état d'AVANT
+  //     était reposé à L'ÉCRAN pendant que le magasin, lui, gardait la
+  //     nouvelle valeur : la classe d'imposition remise à 1 réapparaissait à 5
+  //     — enregistrée, et invisible. Pire que l'affichage : la saisie SUIVANTE
+  //     repart de l'écran, donc du 5 périmé, et le réécrit pour de bon.
+  //
+  //     La première clé n'a jamais eu ce trou (elle part la première, `sSet`
+  //     l'horodate à l'instant de la saisie) : seule la SECONDE dérivait. On
+  //     ne réordonne rien — ② protège un salaire — on avance l'horodatage.
+  schreibAbsichtMerken(STAMMDATEN_KEY);
   if (darfLohnsaetze(drole)) {
     const neu = lohnTeil(sd);
     const ok = await schreiben(LOHNSAETZE_KEY, neu);
