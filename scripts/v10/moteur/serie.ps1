@@ -61,6 +61,19 @@ function Wachhalten { [Josan.Wach]::SetThreadExecutionState([uint32]2147483649) 
 # de vie du moteur) : LocalCache\Roaming\Claude\claude-code\<version>\claude.exe.
 # La version la plus recente gagne, par date d'ecriture.
 function ClaudeCli {
+  # 02.09 — L'INSTALLATION NATIVE D'ABORD, ET VOICI POURQUOI. `claude update`
+  # a mis a jour le CLI de 2.1.255 vers 2.1.258 ce jour-la, et le moteur
+  # serait reste sur 2.1.255 POUR TOUJOURS : la mise a jour ecrit dans
+  # l'installation dite « native » (~\.local\bin\claude.exe), que cette
+  # fonction ne regardait pas, tandis que les dossiers versionnes de MSIX et
+  # de Roaming gardent les anciennes versions cote a cote sans jamais en
+  # recevoir de neuve. Chaque mise a jour faite par Wilfrid aurait donc
+  # profite a tout le monde SAUF au moteur, en silence, indefiniment.
+  #
+  # C'est aussi la seule des trois qui se tient a jour toute seule : les
+  # deux autres reculent dans le temps a mesure qu'elles vieillissent.
+  $nativ = Join-Path $env:USERPROFILE ".local\bin\claude.exe"
+  if (Test-Path $nativ) { return $nativ }
   $msix = Get-ChildItem "$env:LOCALAPPDATA\Packages\Claude_*\LocalCache\Roaming\Claude\claude-code\*\claude.exe" `
     -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1
   if ($msix) { return $msix.FullName }
