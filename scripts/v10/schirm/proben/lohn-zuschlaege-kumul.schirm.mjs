@@ -45,6 +45,7 @@
 //  figé » ; n°240 ; n°232), indépendante des règles vivantes.
 // ============================================================
 import { klickText } from "../../gemeinsam.mjs";
+import { monatMitZeileSuchen, monatFehlschlagSatz } from "../lohn-monat-suchen.mjs";
 
 const MA = "T14-MA-B";
 const MONAT = "2026-08";
@@ -261,8 +262,18 @@ export const probe = {
     }
 
     // ---------- 3. Cross-surface : Lohn-Monat, ligne dépliée — même fait ----------
-    const pretLM = await versLohnMonatEtChercher(page, o, MA);
-    o.ok(pretLM, `l'écran Lohn-Monat (module) se rend et retrouve ${MA} par la recherche`);
+    let pretLM = await versLohnMonatEtChercher(page, o, MA);
+    // K-1414 / n°435 : l'écran n'ouvre pas forcément sur le mois du semis — la
+    // barre des mois suit les données. Avant de conclure, on RECULE.
+    let recul = null;
+    if (!pretLM) {
+      recul = await monatMitZeileSuchen(page, o, MA);
+      o.mesure("recul_barre_des_mois", recul);
+      pretLM = recul.trouve;
+    }
+    o.ok(pretLM, pretLM
+      ? `l'écran Lohn-Monat (module) se rend et retrouve ${MA}${recul ? " au mois " + recul.mois : " par la recherche"}`
+      : monatFehlschlagSatz(MA, recul || {}));
     if (pretLM) {
       const detail = await oeffneUndLiesDetail(page, o, MA, TAG);
       o.mesure("lohnmonat_detail_23_08", detail);

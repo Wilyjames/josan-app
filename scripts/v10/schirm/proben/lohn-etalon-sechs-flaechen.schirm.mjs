@@ -44,6 +44,7 @@
 //  seulement au banc.
 // ============================================================
 import { klickText } from "../../gemeinsam.mjs";
+import { monatSuchenNachLabel } from "../lohn-monat-suchen.mjs";
 
 async function naviLohnAutomatisch(page, o) {
   const geste = async () => {
@@ -262,6 +263,14 @@ export const probe = {
     if (pret) {
       await chercheSuche(page, "T4-MA-STORNO");
       await o.attendre(1000);
+      // K-1414 / n°435 — L'ÉTALON EST DATÉ : août 2026. Trouver « une ligne au
+      // nom du témoin » ne suffit pas, le même témoin porte une ligne dans
+      // d'autres mois avec d'autres montants. L'écran ouvre là où les données
+      // le posent (février 2027 le 02.09) : on recule jusqu'au mois de
+      // l'étalon, et son absence devient une assertion NOMMÉE.
+      const auf = await monatSuchenNachLabel(page, o, /August 2026/i);
+      o.mesure("mois_de_l_etalon", auf);
+      o.ok(auf.trouve, `la barre des mois s'ouvre sur le mois de l'étalon (August 2026) — visités : ${auf.visites.filter(Boolean).join(" → ")}`);
       const ligneModule = await lieLmRow(page, "T4-MA-STORNO");
       o.mesure("lohn_monat_module_ligne_t4ma_storno", ligneModule);
       o.ok(Array.isArray(ligneModule) && ligneModule.length === 9,
