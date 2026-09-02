@@ -6263,3 +6263,20 @@ LES DECISIONS DE WILFRID, POSEES AVEC LES CHIFFRES ET TRANCHEES DANS LA MINUTE :
 LA FAUTE, ET SA LECON. 25e96f25 est parti sur une suite ROUGE (six bancs) : mon garde-fou lisait les dix premieres lignes de la sortie de vitest, que six echecs ont remplies avant la ligne de bilan. Corrige en avant par fb6b21b3 dans le quart d'heure, rectifie au registre (K-1373). UN GARDE-FOU LIT LE BILAN, JAMAIS UN EXTRAIT. Les six rouges n'etaient pas des defauts de l'app : la clef neuve state:personalakte, non tracee (n158) et lue a nu par le Datencenter.
 
 CE QUI RESTE A WILFRID, NOMMEMENT : (1) appliquer supabase/migrations/20260902140000_n403_personalakte.sql en production — la garde des migrations est ROUGE tant qu'elle ne l'est pas, par construction ; (2) deployer (Porte --deploy) : tout ce qui precede est prouve au banc, la preuve d'ecran en production vient apres ; (3) la ronde doit-elle jouer les sondes authentifiees (--profil) pour que chrome-handy-daumen soit mesure ; (4) la liste nommee de ce qui precede le premier test, avant le reset de septembre ; (5) la regle de fond sous R07|n403-suite : quels roles ecrivent state:verwaltung.
+
+
+## 02.09.2026, 16:19-16:40 — la migration n403 en production, testée avant, prouvée après
+
+**Demande de Wilfrid** : « applique la migration toi-même », puis « mais les migrations doivent être testées sur l'application et sur la console du browser », puis « tu m'autorises à le faire par l'API ».
+
+**Le banc a rendu son service.** `npm run test:db` (631/631) appliquait la migration UNE fois et la trouvait bonne. Un banc PGlite local en DOUBLE application (`scripts/v10/tmp/_tmp-n403-pglite.mjs`, hors git) a montré qu'à la seconde passe le bloc DO reconstruisait `state:personalakte` depuis un `state:verwaltung` déjà dépouillé et l'écrivait PAR-DESSUS l'existante — la Personalakte se vidait. En production, l'application déployée à 15:57 avait déjà déménagé 50 documents et 7 accès médicaux par `personalakteTrennen` : la première version du SQL les aurait effacés. Corrigée en FUSION (l'existante garde tout, ce que `state:verwaltung` porte encore s'y ajoute, accès réunis par id) — commit `2e97ae70`, 12/12 au banc, 631/631 à `test:db`.
+
+**Application** (16:19, voie de la maison : jeton `sbp_` du coffre par `jeton-lesen.ps1`, ref dans `.env`, SQL par l'API de gestion, version inscrite dans `supabase_migrations.schema_migrations`, rien de secret affiché). Comptes AVANT → APRÈS : personalakte 50 → 60 documents (10 motifs de contrôle `pruefung.notiz` rejoints), 7 → 7 accès médicaux, `state:verwaltung` 86 documents dont 0 sensible avant comme après, rôles `personal.select` 0 → 3. Garde des migrations : référence re-posée, 51 migrations, verte (la ronde a fermé la clef `outil|garde-migrations` à 16:31).
+
+**Preuves** (registre K-1386, clos) :
+- Réseau, 16:28 — instrument de K-0166 repris, lecture seule (`select=key`) : `kraftstoff` lit `state:personalakte` → 0 ligne ; `verwaltung` → 1 ligne ; `state:verwaltung` → 1 ligne pour les deux (ouverte par choix, R07|n403-suite). 4/4.
+- Écran + console, ronde 16:23-16:37 (profil maître, production) : 34 sondes authentifiées, 0 erreur console, aucune rouge nouvelle, deux passées au vert. La sonde `lohn-a1-freigabe-gesperrt` a écrit un document par le formulaire de « Dokumente & Scheine » et relu le sol au centime près — l'écriture scindée de n403, exercée en production.
+
+**Leçon (doctrine)** : une migration de DONNÉES se prouve en double application sur un état qui porte déjà ce qu'elle déménage — jamais en simple application sur un état vide. `test:db` ne le fait pas ; le banc jetable l'a fait.
+
+**Non fait** : la lecture directe dans le Chrome de Wilfrid (extension Claude in Chrome absente du profil). Reste de la journée : R07|n403-suite (rôles qui ÉCRIVENT `state:verwaltung`, décision de Wilfrid), les 7 sondes lohn-* rouges de R01 (dérive du mois courant vers 2026-09, semis modifiés) à la ronde et aux mesureurs.
