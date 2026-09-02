@@ -24,7 +24,20 @@
 export function baustellenAdresse(buch, baustelle) {
   if (!buch || !baustelle) return "";
   const adr = buch[baustelle];
-  return typeof adr === "string" ? adr.trim() : "";
+  if (typeof adr === "string" && adr.trim()) return adr.trim();
+  // n°399 (K-0263, reproduit trois fois en production) : le carnet PORTAIT
+  // l'adresse (« Hauptstrasse 1, 69117 Heidelberg » pour P-R08-BAUSTELLE,
+  // confirmée depuis Kraftstoff → Adressen), et l'Unterkunft répondait
+  // « keine Adresse hinterlegt » — le nom lui arrivait par un champ libre,
+  // et une clef se cherchait au caractère près. Le NOM se reconnaît sans
+  // égard à la casse ni aux blancs ; l'ADRESSE, elle, reste ce qu'elle est :
+  // "" quand elle manque — ce n'est pas un repli sur le nom.
+  const gesucht = String(baustelle).trim().toLowerCase();
+  if (!gesucht) return "";
+  for (const [name, wert] of Object.entries(buch)) {
+    if (String(name).trim().toLowerCase() === gesucht && typeof wert === "string" && wert.trim()) return wert.trim();
+  }
+  return "";
 }
 
 export default baustellenAdresse;

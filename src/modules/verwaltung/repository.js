@@ -148,6 +148,9 @@ const kv = {
     await sSet(PERSONALAKTE_KEY, { ...A, dokumente,
       medizinischZugriffe: [...zugriffe.filter((z) => z && !bekannt.has(z.id)), ...A.medizinischZugriffe] });
     await sSet(VERWALTUNG_KEY, { ...S, medizinischZugriffe: [], maDokumente: (S.maDokumente || []).map(ohneSensibles) });
+    // n°158 : aucune écriture muette — un déménagement se dit, avec ses comptes.
+    await spure({ aktion: "personalakte_getrennt", akteur: "System",
+      details: { dokumente: sensibleDocs.length, medizinischZugriffe: zugriffe.length } });
     return { verschoben: sensibleDocs.length + zugriffe.length };
   },
 

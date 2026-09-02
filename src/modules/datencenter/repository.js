@@ -15,7 +15,7 @@ import { herkunftFelder } from "../../lib/herkunft.js";
 import { queryClient } from "../../data/queryClient.js";
 import { FUELREQ_KEY } from "../kraftstoff/repository.js";
 import { FUHRPARK_KEY } from "../fuhrpark/repository.js";
-import { VERWALTUNG_KEY } from "../verwaltung/repository.js";
+import { verwaltungRepository } from "../verwaltung/repository.js";
 import { LN_KEY } from "../ln/repository.js";
 import { dateienRepository } from "../dateien/repository.js";
 
@@ -73,7 +73,9 @@ const _datencenterRepositoryRoh = {
         sGet(LN_KEY, {}).catch(() => ({})),
         sGet(FUELREQ_KEY, null).catch(() => null),
         sGet(FUHRPARK_KEY, null).catch(() => null),
-        sGet(VERWALTUNG_KEY, null).catch(() => null),
+        // n°403 : la Personalakte est à part — la vue réunie porte le fichier
+        // d'un document quand on a le droit de le voir, la clef nue jamais plus.
+        verwaltungRepository.uebersicht().catch(() => null),
         sGet("state:antraege", []).catch(() => []),
         sGet("state:qualis", []).catch(() => []),
         sGet("state:lohn", []).catch(() => []),
