@@ -1,8 +1,8 @@
 # BALAYAGE FAMILLE (ii) : LES EXPORTS SANS LECTEUR DE PRODUCTION
 
 Généré le 2026-09-02 par scripts/v10/balayage/familie-ii.mjs (V10, l'organe des
-balayages). 1994 exports examinés dans 294
-fichiers de production ; 394 candidats sans aucun lecteur de
+balayages). 2003 exports examinés dans 294
+fichiers de production ; 395 candidats sans aucun lecteur de
 production hors de leur propre fichier.
 
 AVERTISSEMENT, à relire avant toute action : ceci est une liste de
@@ -234,7 +234,7 @@ suppression sans motif écrit.
 | KOSTEN_REIHENFOLGE | src/modules/einsatzsteuerung/logic.js | 1 |
 | MAGERER_GEWINN_JE_PERSON | src/modules/einsatzsteuerung/logic.js | 1 |
 | maNachId | src/modules/einsatzsteuerung/logic.js | 0 |
-| maSuchen | src/modules/einsatzsteuerung/logic.js | 2 |
+| maSuchen | src/modules/einsatzsteuerung/logic.js | 3 |
 | NAMENSFELDER | src/modules/einsatzsteuerung/logic.js | 0 |
 | namensPatch | src/modules/einsatzsteuerung/logic.js | 2 |
 | NOTE_GEWICHT_PRO_PUNKT | src/modules/einsatzsteuerung/logic.js | 1 |
@@ -408,6 +408,7 @@ suppression sans motif écrit.
 | gebuchteUrlaubstage | src/modules/verwaltung/logic.js | 1 |
 | urlaubstageListe | src/modules/verwaltung/logic.js | 1 |
 | verdraengteUrlaubstage | src/modules/verwaltung/logic.js | 2 |
+| PERSONALAKTE_KEY | src/modules/verwaltung/repository.js | 1 |
 | downloadSharePointExcel | src/sharepoint.js | 0 |
 | sharepointConfigured | src/sharepoint.js | 0 |
 | FS_SKALA | src/styles.js | 1 |

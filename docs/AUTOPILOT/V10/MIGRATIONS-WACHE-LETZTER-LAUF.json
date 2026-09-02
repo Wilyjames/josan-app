@@ -1,10 +1,10 @@
 {
-  "joue_le": "2026-09-02T11:32:04.555Z",
+  "joue_le": "2026-09-02T15:32:58.420Z",
   "verdikt": "GRUEN",
   "gruende": [],
-  "migrationen_depot": 50,
-  "migrationen_basis": 50,
-  "abdruck": "2f3da2157c06b4f7f8c5d26436969507d94e91dd8031e9a71738cb25ce06f25e",
+  "migrationen_depot": 51,
+  "migrationen_basis": 51,
+  "abdruck": "f30391f077f55b6ed696c1e50d744e816964c1f32b278033115d1f070249a75b",
   "grants": 552,
   "rls": 74,
   "policies": 128
