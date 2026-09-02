@@ -166,11 +166,16 @@ export const probe = {
 
     // le sélecteur de mois reste fonctionnel après avoir traversé les
     // trois mois brouillon : on revient au mois courant et on relit.
-    const retour = await waehleMonat(page, "2026-08");
-    o.ok(retour, "après les trois mois brouillon, le sélecteur revient sans erreur au mois courant (2026-08)");
+    // 02.09.2026 — LE MOIS COURANT SE LIT A L'HORLOGE, JAMAIS EN DUR. « 2026-08 »
+    // ecrit a la main etait vrai le jour de l'ecriture et faux le 1er septembre
+    // a minuit : une sonde figee sur une date rougit toute seule au changement
+    // de mois et fait croire a un defaut de l'application.
+    const monatJetzt = new Date().toISOString().slice(0, 7);
+    const retour = await waehleMonat(page, monatJetzt);
+    o.ok(retour, `après les trois mois brouillon, le sélecteur revient sans erreur au mois courant (${monatJetzt})`);
     await o.attendre(1200);
     const finale = await lireEtatMois(page);
-    o.ok(!!finale && finale.monatCourant === "2026-08", `le mois courant relu est bien 2026-08 (lu: ${finale && finale.monatCourant})`);
+    o.ok(!!finale && finale.monatCourant === monatJetzt, `le mois courant relu est bien ${monatJetzt} (lu: ${finale && finale.monatCourant})`);
     await page.screenshot({ path: "v10-r01-a5-mois-brouillon.jpeg", type: "jpeg", quality: 70 });
   },
 };

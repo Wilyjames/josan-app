@@ -130,8 +130,16 @@ export const probe = {
       // « aucun mois avec données » était fausse pour CE compte. Le bord
       // qui compte reste vrai : le MOIS COURANT (2026-08, celui où
       // aucune campagne n'a jamais rien semé sur ce compte) est vide.
-      o.ok(!!etat && etat.monatCourant === "2026-08",
-        `${MOIS_VIDE_MA} : le mois courant du Nachweis est bien 2026-08 (lu: ${etat && etat.monatCourant})`);
+      // 02.09.2026 — LE MOIS COURANT SE LIT A L'HORLOGE, JAMAIS EN DUR.
+      // Cette assertion portait « 2026-08 » ecrit a la main : vrai le jour ou
+      // elle a ete ecrite, faux le 1er septembre a minuit. Une sonde figee sur
+      // une date rougit toute seule au changement de mois et fait croire a un
+      // defaut de l'application — c'est la meme faute que la cecite du mois
+      // (K-1414), vue par l'autre bout. Le bord qu'elle mesure n'a jamais ete
+      // « aout » : c'est LE MOIS OU L'ON EST, celui ou ce semis n'a rien.
+      const monatJetzt = new Date().toISOString().slice(0, 7);
+      o.ok(!!etat && etat.monatCourant === monatJetzt,
+        `${MOIS_VIDE_MA} : le mois courant du Nachweis est bien ${monatJetzt} (lu: ${etat && etat.monatCourant})`);
       o.ok(!!etat && etat.gesamt === "0,00 €",
         `${MOIS_VIDE_MA}, mois vide : le panneau Lohnkosten se rend et Lohnkosten-Gesamt = 0,00 € — lu ${JSON.stringify(etat && etat.gesamt)}`);
       o.ok(!!etat && !(etat.lignes || []).some((l) => /NaN|undefined/.test(l)),
