@@ -130,6 +130,19 @@ const MESURE = (familles) => `(() => {
     }
     return out.join(" < ").slice(0, 110);
   };
+  // Q22 (tranchee par Wilfrid le 02.09.2026) — LA LOI DU POUCE SE MESURE SUR
+  // CE QUE LE DOIGT VISE. Une case a cocher ou un bouton radio natif fait
+  // 13x13 dans tous les navigateurs ; quand il vit DANS son <label>, c'est le
+  // label qui l'active sur toute sa surface, et c'est donc le label qu'on
+  // vise. Les deux radios de la Sperrregel mesuraient 13x13 pour un label de
+  // 321x56 : la sonde criait sur une cible que personne ne rate.
+  // Le compte BRUT reste dit a cote (…_roh) : un chiffre qui baisse parce que
+  // l'instrument a change d'avis ne prouve rien, il doit pouvoir se relire.
+  const zielRect = (e) => {
+    const l = e.closest("label");
+    return l && l.contains(e) ? l.getBoundingClientRect() : e.getBoundingClientRect();
+  };
+  const unterSchwelle = (e) => { const r = zielRect(e); return Math.min(r.width, r.height) < 44; };
   const decrire = (e) => {
     const r = e.getBoundingClientRect();
     return {
@@ -157,10 +170,9 @@ const MESURE = (familles) => `(() => {
   const familles = {};
   for (const sel of ${JSON.stringify(familles)}) {
     const vus = visibles(sel);
-    familles[sel] = { vus: vus.length, sous44: vus.filter((e) => {
-      const r = e.getBoundingClientRect();
-      return Math.min(r.width, r.height) < 44;
-    }).map(decrire) };
+    familles[sel] = { vus: vus.length, sous44: vus.filter(unterSchwelle).map(decrire),
+      sous44_roh: vus.filter((e) => { const r = e.getBoundingClientRect();
+        return Math.min(r.width, r.height) < 44; }).length };
   }
   const sous44 = Object.values(familles).reduce((n, f) => n + f.sous44.length, 0);
   // (b) LE BALAYAGE COMPLET de la loi du pouce sur cet ecran.
@@ -169,9 +181,11 @@ const MESURE = (familles) => `(() => {
   //     quelqu'un rendra inerte un bouton qui devait agir, la mesure le
   //     dise encore.
   const balayage = [], hors_cible = [];
+  let balayage_roh_nb = 0;
   for (const e of visibles("button, a[href], input, select, textarea, [role=button]")) {
     const r = e.getBoundingClientRect();
-    if (Math.min(r.width, r.height) >= 44) continue;
+    if (Math.min(r.width, r.height) < 44) balayage_roh_nb += 1;
+    if (!unterSchwelle(e)) continue;
     if (getComputedStyle(e).pointerEvents === "none") { hors_cible.push(decrire(e)); continue; }
     balayage.push(decrire(e));
   }
@@ -201,7 +215,10 @@ const MESURE = (familles) => `(() => {
   };
   const dansTab = balayage.filter((d) => d.tab);
   const horsTab = balayage.filter((d) => !d.tab);
-  return { L1, familles, familles_sous44: sous44, balayage_nb: balayage.length, balayage: balayage.slice(0, 60),
+  const sous44_roh = Object.values(familles).reduce((n2, f) => n2 + (f.sous44_roh || 0), 0);
+  return { L1, familles, familles_sous44: sous44, familles_sous44_roh: sous44_roh,
+           regel: "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)",
+           balayage_roh_nb, balayage_nb: balayage.length, balayage: balayage.slice(0, 60),
            tabelle_nb: dansTab.length, ausser_tabelle_nb: horsTab.length,
            gabarite_tabelle: recense(dansTab).slice(0, 25),
            gabarite_ausser_tabelle: recense(horsTab).slice(0, 40),
