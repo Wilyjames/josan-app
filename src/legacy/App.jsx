@@ -3020,10 +3020,20 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     }};
   // Audit LIVE 06.08 : la ligne neuve arrivait PRÉ-REMPLIE avec le premier
   // Mitarbeiter de la liste (alphabétique) — en production, ça affectait
-  // « Alain » par accident, notification réelle comprise. La ligne naît VIDE ;
-  // seule la fonction est pré-choisie (inerte tant qu'aucun nom n'est saisi).
+  // « Alain » par accident, notification réelle comprise. La ligne naît VIDE.
+  //
+  // Q25, tranchée par Wilfrid le 02.09.2026 : LA FONCTION NON PLUS N'EST PLUS
+  // PRÉ-CHOISIE. Elle l'était — `FUNKTIONEN[0]`, c'est-à-dire « 100 SI »,
+  // premier de la liste — et le commentaire d'alors la disait « inerte tant
+  // qu'aucun nom n'est saisi ». Le scan du plan réel (K-0079, 29.08, lecture
+  // seule des 17 semaines) a montré le contraire : SEIZE lignes « (offen) »
+  // sur 51 lignes de personnel, dont QUATORZE en 100 SI et deux en 150 SA.
+  // Une fonction que personne n'a choisie n'est pas inerte : elle se voit sur
+  // la carte du mosaïque et elle part avec la ligne. La fonction est un choix,
+  // jamais un héritage de l'ordre de la liste — le sélecteur porte déjà son
+  // « — Funktion — » vide, et la carte affiche « — » quand rien n'est choisi.
   const addP=(bi,d)=>mut(w=>{const row=leereZeile();
-    row.perDay[d]={...leereZelle(),funktion:FUNKTIONEN[0]};w.blocks[bi].pers.push(row);});
+    row.perDay[d]=leereZelle();w.blocks[bi].pers.push(row);});
   // Un MA CONFIRMÉ retiré/remplacé doit être PRÉVENU — sinon il se présente au
   // chantier (trou synchro plan↔Bestätigung). Dédup par semaine/jour/ligne/MA.
   const meldeEntfernt=(bi,pi,d,altName)=>{
