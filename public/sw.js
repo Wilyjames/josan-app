@@ -60,10 +60,41 @@ let seitLetztemSchnitt = 0;
 // Coquille précachée à l'installation (P8 offline) : l'app démarre hors ligne
 // même si la page n'a jamais été revisitée ; les JS/CSS hachés entrent dans le
 // cache au premier chargement en ligne (handler fetch ci-dessous).
-const KERN = ["/", "/index.html", "/manifest.webmanifest", "/logo.png", "/icon-192.png", "/icon-512.png", "/favicon.svg"];
+// « La coquille precache un fichier que personne ne demande, et pas les deux
+// icones qu'index.html cite » (02.09.2026, agents). `index.html` l.9 demande
+// `/favicon.png` et l.10 `/icon-180.png` (l'apple-touch-icon de l'ecran
+// d'accueil iOS) A CHAQUE chargement : hors ligne, elles n'etaient pas la et
+// le repli leur rendait `index.html` — onglet sans icone, iOS sans icone
+// d'accueil. Elles entrent donc dans le noyau ; `/favicon.svg` y reste, il est
+// servi tel quel aux navigateurs qui le preferent.
+const KERN = ["/", "/index.html", "/manifest.webmanifest", "/logo.png", "/icon-192.png", "/icon-512.png", "/favicon.svg", "/favicon.png", "/icon-180.png"];
+
+// « Un seul fichier absent annule TOUT le precache de la coquille hors ligne,
+// sans un mot » (02.09.2026, agents). `Cache.addAll` est tout-ou-rien par
+// specification et lève sur une réponse non-`ok` : un 403 de CDN sur le seul
+// `/favicon.svg` laissait ZÉRO entrée en cache — ni `/`, ni `/index.html`, ni
+// le manifeste — et le `.catch(() => {})` rendait l'échec muet. On pose donc
+// les fichiers UN PAR UN : ce qui répond entre, ce qui manque est NOMMÉ.
+async function kernVorladen() {
+  const fehlt = [];
+  try {
+    const c = await caches.open(CACHE);
+    for (const u of KERN) {
+      try {
+        const res = await fetch(u);
+        if (res && res.ok) await c.put(u, res);
+        else fehlt.push(u + " (" + (res && res.status) + ")");
+      } catch { fehlt.push(u + " (Netz)"); }
+    }
+  } catch { return fehlt; }
+  // Une coquille incomplète est une promesse rompue (l.60-62) : elle le dit.
+  // Un Service Worker n'a pas de Verlauf — la console est sa seule trace.
+  if (fehlt.length) console.warn("[sw] Offline-Schale unvollstaendig:", fehlt.join(", "));
+  return fehlt;
+}
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(KERN)).catch(() => {}));
+  e.waitUntil(kernVorladen());
   self.skipWaiting();
 });
 self.addEventListener("activate", (e) => e.waitUntil((async () => {
@@ -116,7 +147,22 @@ self.addEventListener("notificationclick", (e) => {
         let sameOrigin = false;
         try { sameOrigin = new URL(w.url).origin === self.location.origin; } catch { /* url opaque */ }
         if (sameOrigin) {
-          if ("navigate" in w) w.navigate(url).catch(() => {});
+          // « Le lien profond d'une notification se perd en silence quand
+          // `navigate` echoue » (02.09.2026, agents). `WindowClient.navigate()`
+          // REJETTE quand la fenêtre n'est pas contrôlée par CE worker — le cas
+          // normal juste après un déploiement (onglet ouvert avant lui) et le
+          // cas iOS. Le `.catch(() => {})` avalait le rejet : la notification
+          // était fermée (l.110), l'app revenait au premier plan sur l'écran
+          // d'avant, et `?notif=8842` n'arrivait NULLE PART. On retombe donc
+          // sur `openWindow`, qui porte l'URL entière, et on le dit.
+          if ("navigate" in w) {
+            return w.navigate(url)
+              .then((k) => (k || w).focus())
+              .catch(() => {
+                console.warn("[sw] navigate refusé, ouverture d'une fenêtre :", url);
+                return self.clients.openWindow(url);
+              });
+          }
           return w.focus();
         }
       }
@@ -138,20 +184,53 @@ self.addEventListener("fetch", (e) => {
   // toujours, bien après la correction. Une réponse dont le TYPE ne
   // correspond pas à ce qui était demandé n'a rien à faire dans le cache.
   const istSkript = /\.(js|mjs|css)$/i.test(url.pathname);
+  // 02.09.2026 — décision de Wilfrid, les 245 : la garde `fehlgeleitet`
+  // reçoit sa JUMELLE EN LECTURE. La règle écrite juste au-dessus ne valait
+  // que pour l'ÉCRITURE — « une réponse dont le TYPE ne correspond pas à ce
+  // qui était demandé n'a rien à faire dans le cache » — et le repli hors
+  // ligne, lui, rendait `index.html` pour N'IMPORTE QUELLE requête GET absente
+  // du cache : un `.js` recevait du text/html sous une URL de script (le
+  // navigateur refuse le module, écran mort, aucun message), et une image
+  // absente recevait une page HTML (balise <img> cassée, et une lecture de
+  // blob — export PDF, aperçu de photo de chantier — recevait du HTML là où
+  // elle attend des octets). Le repli SPA n'a de sens que pour une PAGE ; une
+  // URL de FICHIER se reconnaît à son extension, et `.html` reste une page.
+  const istDatei = istSkript || (/\.[a-z0-9]{2,5}$/i.test(url.pathname) && !/\.html?$/i.test(url.pathname));
   e.respondWith(
     fetch(req)
       .then((res) => {
         const typ = res.headers.get("content-type") || "";
         const fehlgeleitet = istSkript && /text\/html/i.test(typ);
+        // « Une réponse que le serveur a REFUSÉE (503/404/401) est écrite dans
+        // le cache et devient l'app hors ligne » (02.09.2026, agents). Le
+        // filtre `fehlgeleitet` ci-dessus ne regarde que le croisement
+        // type/extension : un 503 `text/html` sur « / » n'est pas un script,
+        // donc il entrait en cache — et le lendemain, dans un tunnel, le
+        // repli de la l.155 servait la page d'erreur d'hier comme si elle
+        // était l'app. Même trou pour un 404 `text/plain` sous une URL de
+        // chunk. On ne garde que ce que le serveur a VRAIMENT servi : `ok`
+        // (200-299), et jamais un 206 — un fragment n'est pas un fichier, et
+        // le vrai `Cache.put` le refuse de toute façon.
+        const abgelehnt = !res.ok || res.status === 206;
         if (!fehlgeleitet) {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
-          // Le cache reste borné même sans nouvelle activation (un onglet
-          // resté ouvert des semaines télécharge, lui aussi, sans fin).
-          if (++seitLetztemSchnitt >= 25) { seitLetztemSchnitt = 0; beschneideCache(); }
+          if (!abgelehnt) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+            // Le cache reste borné même sans nouvelle activation (un onglet
+            // resté ouvert des semaines télécharge, lui aussi, sans fin).
+            if (++seitLetztemSchnitt >= 25) { seitLetztemSchnitt = 0; beschneideCache(); }
+          }
         }
         return res;
       })
-      .catch(() => caches.match(req).then((r) => r || caches.match("/index.html")))
+      .catch(() => caches.match(req).then((r) => {
+        if (r) return r;
+        // Jumelle en lecture (02.09.2026) : jamais de HTML sous une URL de
+        // fichier. Un 504 honnête laisse une <img> montrer son cadre et un
+        // import de module échouer avec un message lisible — plutôt qu'un
+        // écran mort dont rien ne dit la cause.
+        if (istDatei) return new Response("", { status: 504, statusText: "Offline", headers: { "content-type": "text/plain" } });
+        return caches.match("/index.html");
+      }))
   );
 });

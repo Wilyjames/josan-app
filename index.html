@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0A1523">
 <title>JOSAN Cockpit — Einsatzplanung</title>
+<!-- Q42 — « Le manifeste PWA est figé en allemand pour une maison qui parle six
+     langues » (02.09.2026, agents). WILFRID A TRANCHÉ : bug franc, on répare.
+     Des deux voies du dossier R24 (négocier le manifeste par `Accept-Language`
+     côté Worker, ou assumer un nom de produit unique et intraduisible), c'est
+     la seconde qui est posée : `manifest.webmanifest` ne porte plus que le nom
+     de marque « Josan Cockpit » et celui de la maison, et `lang` vaut `mul`
+     (plusieurs langues) au lieu de `de`. La seule surface vue AVANT d'ouvrir
+     l'app ne parle donc plus une seule des six langues au nom des cinq autres.
+     Le commentaire vit ici : un fichier JSON n'en accepte pas. -->
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/icon-180.png">

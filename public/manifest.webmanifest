@@ -1,18 +1,22 @@
 {
-  "name": "Josan Cockpit — Einsatzplanung",
+  "name": "Josan Cockpit",
   "short_name": "Josan Cockpit",
-  "description": "Einsatzplanung, Finanzen, Kraftstoff, Löhne und Team-Kommunikation für Josan-Bahnbetrieb.",
+  "description": "Josan Cockpit · Josan-Bahnbetrieb",
   "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#0A1523",
   "theme_color": "#0A1523",
-  "lang": "de",
+  "lang": "mul",
   "dir": "ltr",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
-  ]
+  ],
+  "related_applications": [
+    { "platform": "play", "id": "de.josan_cockpit.twa" }
+  ],
+  "prefer_related_applications": false
 }
