@@ -253,12 +253,27 @@ describe("n°298 · KETTE — armé ici, et une seule implémentation pour deux 
   // complète tourne à 4 workers. Mesuré : 1,6 s seul, 23,4 s sous contention —
   // un test d'E/S qui rougit par manque de temps serait un faux défaut de plus
   // (cf. RETEST-QUEUE l.105). `withFileTypes` évite un statSync par entrée.
+  // 02.09 · CE COMPTE RENDAIT LA PORTE ROUGE SUR DU CODE QUI NE PART JAMAIS.
+  //  Il lisait TOUT `scripts/`, y compris l'atelier JETABLE des ticks du
+  //  moteur (`scripts/v10/tmp`) et les sondes `_tmp-*` déposées hors de cet
+  //  atelier. Deux rouges, la même cause : une sonde d'un instant qui CITE le
+  //  motif — pour écrire au registre, justement — s'ajoute au compte ; et une
+  //  sonde effacée entre le `readdirSync` et le `readFileSync` fait tomber le
+  //  test en ENOENT sur un fichier qui n'existe plus. MESURÉ : suite complète
+  //  du 02.09 18:18, seul rouge des 9 681 tests, « ENOENT ... scripts\v10\tmp\
+  //  _tmp-avant.mjs ». C'est le rouge FANTÔME du 28.08, déjà payé une fois
+  //  côté lint : `eslint.config.js` ignore exactement ces deux formes depuis.
+  //  La règle, elle, ne bouge pas — le motif reste écrit à UN seul endroit
+  //  dans le code LIVRÉ, et c'est le seul code que la Porte garde.
+  const JETABLE = /^_tmp-/;
+  const ATELIER = join(RACINE, "scripts", "v10", "tmp");
   it("⑭ le motif du registre n'est écrit qu'à UN endroit (scripts/ + src/__tests__/)", () => {
     const traeger = [];
     const lauf = (d) => {
       for (const e of readdirSync(d, { withFileTypes: true })) {
-        if (e.isDirectory()) { lauf(join(d, e.name)); continue; }
+        if (e.isDirectory()) { if (join(d, e.name) !== ATELIER) lauf(join(d, e.name)); continue; }
         if (!/\.(mjs|cjs|js)$/.test(e.name)) continue;
+        if (JETABLE.test(e.name)) continue; // une sonde d'un instant ne garde pas la Porte
         if (e.name === "n298-registre-ausloeser.test.js") continue; // ce banc cite le motif pour le compter
         if (readFileSync(join(d, e.name), "utf8").includes("\\[→ \\(")) traeger.push(e.name);
       }
