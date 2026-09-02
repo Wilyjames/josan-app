@@ -13,6 +13,23 @@ A5 les bords (zero, vide, enorme, negatif, la masse generative)
 A6 la repetition (double clic, F5, rejouer le meme geste)
 A7 la panne (hors ligne, 401, cle vide, session morte)
 A8 les six langues (de, fr, en, tr, pl, ro — signes compris)
+   MANDAT DE A8, tranche par Wilfrid le 02.09.2026 (Q24). La bascule de
+   langue SE JOUE en production. Elle s'ecartait depuis le 27.08 avec la
+   meme phrase, dans treize entrees du BAUJOURNAL et sept ticks distincts,
+   parce que `app:ui` est un blob SERVEUR unique, partage par toute la
+   maison : le basculer, c'est changer la langue de tout le monde le temps
+   de la mesure. Trois regles rendent ce geste licite, et il n'est licite
+   qu'a ces trois conditions :
+     1. il se joue sur le PROFIL DE CAMPAGNE (compte de role du coffre
+        DPAPI), jamais sur le compte de Wilfrid ;
+     2. la valeur d'origine est RELUE avant, et REMISE dans un bloc
+        `finally` quoi qu'il arrive — c'est deja ce que font
+        r07-a8-sechs-sprachen-probe.mjs et r08-a8-sechs-sprachen-probe.mjs,
+        precedents K-0219 / K-0228 ;
+     3. la sonde ne touche AUCUNE donnee metier : elle lit un libelle, un
+        toast, un motif de refus — jamais un enregistrement.
+   Une rubrique qu'on ecarte sans poser la question qui la debloquerait
+   coute un tick par nuit. Celle-ci a coute sept ticks avant d'etre posee.
 A9 l ecran (responsive 3 largeurs, 2 themes, la loi du pouce, contraste)
 A10 orphelins et cascades (rien ne survit a son parent sans le dire)
 A11 l argent (le centime, les arrondis, une seule autorite)
