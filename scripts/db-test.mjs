@@ -2542,12 +2542,34 @@ await erwarte("anon ne lit AUCUNE clé du KV",
 await alsServer();
 
 // CE QUI EST FERMÉ : la paie, pour qui n'a pas lohn.select.
+//
+// Q23, tranchée par Wilfrid le 02.09.2026 — `einsatzleiter` A QUITTÉ CETTE
+// LISTE, et ce n'est pas un relâchement : le Bloc 15 (mission 48) du Wortlaut
+// lui promet le suivi de la paie mot pour mot, et l'écran le lui montrait déjà
+// en lecture seule pendant que la base lui fermait la porte. Il LIT désormais,
+// et l'invariant qui compte se déplace juste en dessous : il n'ÉCRIT PAS.
 for (const r of ["materialwirtschaft", "kraftstoff", "fuhrpark", "mitarbeiter",
-                 "einsatzleiter", "teamleiter", "statistiker"]) {
+                 "teamleiter", "statistiker"]) {
   await als(r, U.ma1);
   await erwarte(`${r} ne lit PAS state:lohn`,
     `select count(*) from public.app_state where key = 'state:lohn'`, [], "0");
 }
+await alsServer();
+
+// Q23 — L'EINSATZLEITUNG LIT LA PAIE ET NE L'ÉCRIT PAS. Les deux moitiés se
+// tiennent : sans la seconde, donner la lecture aurait donné l'écriture par la
+// même porte, puisque jusqu'au 02.09 une seule permission gouvernait les deux.
+await als("einsatzleiter", U.ma1);
+await erwarte("einsatzleiter LIT state:lohn (Bloc 15, Q23)",
+  `select count(*) from public.app_state where key = 'state:lohn'`, [], "1");
+await erwarte("einsatzleiter n'ÉCRIT PAS la paie",
+  `select public.app_state_schreibbar('state:lohn')`, [], "false");
+await erwarte("einsatzleiter n'écrit pas non plus les taux horaires",
+  `select public.app_state_schreibbar('state:lohnsaetze')`, [], "false");
+await alsServer();
+await als("lohn", U.ma1);
+await erwarte("le métier de la paie l'écrit toujours",
+  `select public.app_state_schreibbar('state:lohn')`, [], "true");
 await alsServer();
 
 // CE QUI RESTE OUVERT, et doit le rester : le reste du KV.
