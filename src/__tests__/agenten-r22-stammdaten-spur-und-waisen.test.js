@@ -1,0 +1,168 @@
+// ============================================================
+//  R22 · STAMMDATEN — L'ACTE QUI N'ENTRE PAS AU JOURNAL, ET LE SALAIRE
+//  QUE PLUS PERSONNE NE PEUT NOMMER.
+//
+//  CE QUI L'A FAIT NAÎTRE. Deux textes de la maison, tous deux dans le
+//  dossier R22 :
+//
+//  ① La l.12 du Wortlaut source — « un Verlauf pour savoir qui a fait
+//     quoi » — et son étalon payé n°158 : « dix actes joués, cinq entrées
+//     au journal ». Le dossier en fait sa rubrique A13 : « ce territoire
+//     EST la trace ».
+//  ② L'étalon n°168, écrit en toutes lettres dans src/lib/stammdaten.js
+//     l. 40-76 : le magasin portait DÉJÀ, au moment de la correction, un
+//     salaire orphelin `{std: 18}` appartenant à un id qu'aucun
+//     Mitarbeiter ne porte — « INVISIBLE et INDÉLÉBILE par l'écran ».
+//     La correction a écrit `verwaisteLohnsaetze` pour, dit son propre
+//     commentaire l. 78-79, « servir au retrait, ET À DIRE ce qu'un
+//     magasin traîne déjà ».
+//
+//  CE QUI EST MESURÉ ICI : le TEXTE des sources, à la source, verbatim —
+//  le corps des trois gestes de l'écran Stammdaten (`upd`, `add`, `del`)
+//  et la liste des appelants de `verwaisteLohnsaetze` dans tout src/.
+//  Rien n'est déduit d'un comportement supposé : on lit ce que le fichier
+//  contient.
+//
+//  CE QUE CE BANC NE TRANCHE PAS : le libellé exact de l'entrée de
+//  Verlauf ni son domaine (« stammdaten », « personal » ?), ni l'écran où
+//  la liste des salaires orphelins doit s'afficher. Il mesure qu'il n'y a
+//  aujourd'hui NI l'un NI l'autre.
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { mitarbeiterEntfernen, verwaisteLohnsaetze } from "../lib/stammdaten.js";
+
+const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
+const VERWALTUNG_REPO = readFileSync(
+  new URL("../modules/verwaltung/repository.js", import.meta.url), "utf8");
+
+/** Le corps d'un geste de l'écran Stammdaten, découpé à ses bornes réelles. */
+const korpus = (von, bis) => {
+  const i = APP.indexOf(von);
+  if (i < 0) return "";
+  const j = APP.indexOf(bis, i + von.length);
+  return APP.slice(i, j > i ? j : i + 2000);
+};
+
+const UPD = korpus("const upd=(i,f,v)=>{const list=sd.mitarbeiter.slice();", "const add=()=>setStammdaten");
+const ADD = korpus("const add=()=>setStammdaten({...sd,mitarbeiter:[...sd.mitarbeiter,", "const del=async(i)=>");
+const DEL = korpus("const del=async(i)=>{const m=sd.mitarbeiter[i];", "// ---- Gestion des comptes");
+
+describe("R22 · garde-fou du banc — on lit bien les trois gestes de l'écran", () => {
+  it("les trois corps sont trouvés, et ce sont bien eux", () => {
+    expect(UPD, "upd — modifier une fiche").toContain("setStammdaten({...sd,mitarbeiter:list})");
+    expect(ADD, "add — créer un homme").toContain("Neuer Mitarbeiter");
+    expect(DEL, "del — retirer un homme").toContain("mitarbeiterEntfernen(sd,i)");
+    expect(DEL, "le mot LÖSCHEN est bien demandé").toContain("LÖSCHEN");
+  });
+
+  it("le même écran SAIT tracer : la Pausenregel, elle, entre au journal", () => {
+    // La preuve que l'outil est là, à trente lignes de distance : le même
+    // composant écrit `logEreignis` pour un changement de règle de pause.
+    const pause = korpus("const pauseJournal=(aktion,ref,vorher,nachher)=>{", "const pauseSpur=");
+    expect(pause).toContain("logEreignis({domaene:\"lohn\"");
+  });
+});
+
+// ------------------------------------------------------------
+//  ① RETIRER UN HOMME N'ÉCRIT PAS UNE LIGNE SUR LUI.
+//
+//  App.jsx l. 8551-8558, corps de `del` :
+//      setStammdaten(mitarbeiterEntfernen(sd,i));
+//      if(m&&m.id)verwaltungRepository.mitarbeiterEntfernt(m.id,verlaufAkteur())…
+//
+//  La seule trace produite vient de `verwaltungRepository.mitarbeiterEntfernt`
+//  (verwaltung/repository.js l. 321-338) et elle parle de DOCUMENTS
+//  (`aktion: "dokument_archiviert"`) — et seulement si l'homme en avait :
+//  `if (!betroffen.length) return { archiviert: 0 };` (l. 326) sort AVANT
+//  la boucle de trace.
+//
+//  SCÉNARIO, joué à la main sur la doctrine du n°168 : Wilfrid retire un
+//  Mitarbeiter sans document, taux horaire 18,50 €/h posé sur sa fiche.
+//  La liste passe de 70 à 69, `loehne[<son id>]` est effacé — donc DE
+//  L'ARGENT est supprimé — et le Verlauf global ne porte AUCUNE entrée :
+//  ni qui, ni quand, ni quel taux est parti. Six mois plus tard, personne
+//  ne peut dire si l'homme a été retiré ou n'a jamais existé.
+//  C'est le n°158 mot pour mot : l'acte est joué, le journal est muet.
+// ------------------------------------------------------------
+describe("R22 · A13/A11 — le retrait d'un homme laisse une trace", () => {
+  it("le retrait emporte bien de l'argent (rappel du n°168, état sain)", () => {
+    const sd = { mitarbeiter: [{ id: "a1", name: "P-Test" }], loehne: { a1: { std: 18.5 } } };
+    const neu = mitarbeiterEntfernen(sd, 0);
+    expect(neu.mitarbeiter).toHaveLength(0);
+    expect(neu.loehne).toEqual({});             // 18,50 €/h supprimés
+    expect(sd.loehne.a1.std).toBe(18.5);        // la source d'entrée n'est pas mutée
+  });
+
+  it.fails("… et le geste qui l'emporte écrit au Verlauf", () => {
+    expect(DEL, "aucun logEreignis dans le corps de `del`").toContain("logEreignis");
+  });
+
+  it.fails("… même quand l'homme n'a aucun document (la seule trace existante saute)", () => {
+    // verwaltung/repository.js#mitarbeiterEntfernt sort avant de tracer.
+    const i = VERWALTUNG_REPO.indexOf("async mitarbeiterEntfernt(mitarbeiterId, akteur)");
+    const korps = VERWALTUNG_REPO.slice(i, VERWALTUNG_REPO.indexOf("\n  },", i));
+    expect(korps).toContain("if (!betroffen.length) return { archiviert: 0 };");
+    // Ce qui manque : une trace du RETRAIT DE LA PERSONNE, indépendante de
+    // ses documents. Aucune source n'en porte le verbe.
+    expect(APP + VERWALTUNG_REPO, "aucune action « mitarbeiter_entfernt » au journal")
+      .toMatch(/aktion:\s*"mitarbeiter_entfernt"/);
+  });
+
+  it.fails("créer un homme entre aussi au journal", () => {
+    expect(ADD, "aucun logEreignis dans le corps de `add`").toContain("logEreignis");
+  });
+
+  it.fails("changer le nom, le téléphone ou l'adresse d'un homme entre au journal", () => {
+    // `upd` sait pourtant déclencher un effet de bord tracé — il invalide les
+    // distances quand l'adresse change (`distanzRepository.adresseGeaendert`).
+    expect(UPD).toContain("distanzRepository.adresseGeaendert");
+    expect(UPD, "aucun logEreignis dans le corps de `upd`").toContain("logEreignis");
+  });
+});
+
+// ------------------------------------------------------------
+//  ② LE SALAIRE ORPHELIN QUE PERSONNE NE REGARDE.
+//
+//  src/lib/stammdaten.js l. 78-84 :
+//      /** Les entrées de `loehne` qui n'appartiennent plus à aucun
+//       *  Mitarbeiter. Sert au retrait, et à DIRE ce qu'un magasin traîne
+//       *  déjà. */
+//      export function verwaisteLohnsaetze(sd) { … }
+//
+//  La fonction est juste. Elle n'est appelée par AUCUN fichier de
+//  l'application : ses seuls appelants sont son propre banc
+//  (src/__tests__/n168-was-ein-abgang-mitnimmt.test.js).
+//
+//  SCÉNARIO, celui décrit par le n°168 lui-même : le magasin de production
+//  portait déjà `{std: 18}` sous un id sans porteur au moment de la
+//  correction. `mitarbeiterEntfernen` ne nettoie que l'homme qu'on retire
+//  MAINTENANT ; les orphelins d'AVANT restent. Aucun écran ne les montre
+//  (la table des salaires se dessine en parcourant les Mitarbeiter),
+//  aucun bouton ne les efface — et ils repartent dans chaque export et
+//  chaque sauvegarde, exactement ce que le défaut décrivait.
+// ------------------------------------------------------------
+describe("R22 · A10 — l'orphelin qui a survécu à son parent est NOMMÉ", () => {
+  it("la fonction qui les nomme existe et dit juste (état sain)", () => {
+    const sd = { mitarbeiter: [{ id: "a1", name: "P-Test" }],
+      loehne: { a1: { std: 18.5 }, alt9: { std: 18 } } };
+    expect(verwaisteLohnsaetze(sd)).toEqual(["alt9"]);
+    expect(verwaisteLohnsaetze({})).toEqual([]);
+    expect(verwaisteLohnsaetze()).toEqual([]);
+  });
+
+  it("un retrait ne nettoie QUE l'homme retiré — l'orphelin d'avant reste", () => {
+    const sd = { mitarbeiter: [{ id: "a1", name: "P-Test" }],
+      loehne: { a1: { std: 18.5 }, alt9: { std: 18 } } };
+    const neu = mitarbeiterEntfernen(sd, 0);
+    expect(verwaisteLohnsaetze(neu)).toEqual(["alt9"]);   // toujours là, sans porteur
+  });
+
+  it.fails("… et un écran de l'application appelle cette fonction", () => {
+    // Le seul appelant hors banc serait dans App.jsx ou un module.
+    const module = readFileSync(new URL("../modules/lohn/logic.js", import.meta.url), "utf8");
+    const alles = APP + module;
+    expect(alles, "verwaisteLohnsaetze n'est appelée par aucun écran")
+      .toContain("verwaisteLohnsaetze");
+  });
+});
