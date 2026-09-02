@@ -131,7 +131,15 @@ describe("n°168 · UNIT — ce qu'un retrait emporte", () => {
 // « documenter ne doit jamais casser un banc ».
 const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8")
   .replace(/^\s*\/\/.*$/gm, "");
-const SATZ = "Der Eintrag und sein Stundenlohn verschwinden. Geleistete Schichten, Nachweise und der Verlauf bleiben.";
+// n°430 (adopte le 02.09) — LA PHRASE A GRANDI, ET SON HISTOIRE RESTE ICI.
+//  Le correctif « l'efface ne laisse pas d'orphelins » archive desormais les
+//  documents du partant au lieu de les abandonner. La boite le DIT : sans
+//  cette mention, l'ecran promettait deux moities alors que le depart en
+//  emportait une troisieme en silence. Ce banc SUIT la phrase, il ne la fige
+//  pas — ce qu'il garde, c'est qu'elle annonce ce qui part ET ce qui reste,
+//  dans les six langues. Les deux etats anterieurs sont gardes en refus plus
+//  bas : une phrase ne retombe pas en arriere sans qu'on le voie.
+const SATZ = "Der Eintrag, sein Stundenlohn und seine Dokumente verschwinden (Dokumente werden archiviert, im Verlauf nachlesbar). Geleistete Schichten, Nachweise und der Verlauf bleiben.";
 
 /** App.jsx porte PLUSIEURS `const del=async(i)=>` (règles de Zuschlag, etc.).
  *  On désigne le nôtre par son CONTENU — « Mitarbeiter entfernen? » — jamais
@@ -163,7 +171,9 @@ describe("n°168 · KETTE — l'écran appelle la règle, et dit ce qu'elle fait
   it("⑪ et elle annonce les DEUX moitiés : ce qui part, ce qui reste", () => {
     const del = maDel();
     expect(del).toContain(SATZ);
-    // l'ancienne phrase ne parlait que des Stammdaten
+    // la 2e phrase taisait le sort des documents (n°430)
+    expect(del).not.toMatch(/Der Eintrag und sein Stundenlohn verschwinden./);
+    // la 1re ne parlait que des Stammdaten
     expect(del).not.toMatch(/Der Eintrag verschwindet aus den Stammdaten\./);
   });
 

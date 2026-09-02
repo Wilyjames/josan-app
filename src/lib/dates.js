@@ -136,3 +136,22 @@ export function quartalLabel(data){if(!data?.weeks?.length)return"";
   if(!arr.length)return"";const f=arr[0],l=arr[arr.length-1];
   const ml=(m,y)=>new Date(y,m,1).toLocaleDateString(activeLocale(),{month:"short"}).replace(/\.$/,"");
   return (f[0]===l[0]&&f[1]===l[1])?`${ml(f[0],f[1])} ${f[1]}`:`${ml(f[0],f[1])}–${ml(l[0],l[1])} ${l[1]}`;}
+
+// ============================================================
+//  n°412 (K-0263, 29.08) — L'ANCRE DU FUTUR. La Wochen-Übersicht proposait ses
+//  semaines futures APRÈS LA DERNIÈRE SEMAINE EXISTANTE, quelle qu'elle soit :
+//  plan:index portait des tags égarés (14.08.28, 11.08.36, 10.08.76, 2078 …)
+//  et, sans un clic, les douze premières semaines proposées étaient en 2078.
+//  L'ancre suit la dernière semaine seulement si elle est PROCHE (dans
+//  `horizontWochen`, 52 par défaut) et à venir ; sinon c'est le lundi courant.
+//  Le Cahier §2 (« jusqu'à 100 ans ») reste tenu : rien n'empêche de CRÉER
+//  loin — seule la PROPOSITION suit le présent.
+// ============================================================
+export function zukunftAnker(letzterMontag, heute = new Date(), horizontWochen = 52) {
+  const t = new Date(heute); t.setHours(0, 0, 0, 0); t.setDate(t.getDate() - ((t.getDay() + 6) % 7));
+  if (!letzterMontag) return t;
+  const l = new Date(letzterMontag);
+  if (isNaN(l)) return t;
+  const abstand = (l.getTime() - t.getTime()) / (7 * 86400000);
+  return abstand >= 0 && abstand <= horizontWochen ? l : t;
+}

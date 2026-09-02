@@ -1218,7 +1218,8 @@ html{scroll-behavior:smooth}
 .anw.on{background:${C.primPale};border-color:${C.prim};color:${C.primDeep}}
 .mc-ln{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;background:${C.paper};border:1px dashed ${C.line};border-radius:10px;padding:7px 10px;font-size:var(--fs-sm)}
 .ist-form{display:inline-flex;gap:6px;align-items:center}
-.m-x{margin-left:auto;background:transparent;border:none;font-size:var(--fs-3xl);color:${C.slate};line-height:1;padding:2px 6px;border-radius:8px}
+/* n°411 (K-0200, mesuré 27x26 à 375px) : la loi du pouce « s'applique PLEINEMENT … croix de fermeture … partout, à toutes les largeurs » — 44x44 minimum, le glyphe centré. */
+.m-x{margin-left:auto;background:transparent;border:none;font-size:var(--fs-3xl);color:${C.slate};line-height:1;padding:2px 6px;border-radius:8px;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 .m-x:hover{background:${C.lineSoft};color:${C.ink}}
 .notfall{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#FDF0EE;border:1px solid #F3D1CC;border-radius:var(--r);padding:12px 14px;margin-top:16px}
 .notfall b{color:${C.red};font-size:var(--fs-md)}

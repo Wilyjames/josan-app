@@ -8,7 +8,7 @@ import { C, css, FONT_STACK } from "../styles.js";
 import { LOGO } from "../lib/logo.js";
 import { LANG, tt, ttFor, LANGS, setActiveLang, activeLocale } from "../i18n.js";
 import { supabase } from "../supabase.js";
-import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso } from "../lib/dates.js";
+import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso, zukunftAnker } from "../lib/dates.js";
 import { setVerlaufAkteur, logEreignis, verlaufAkteur } from "../lib/verlauf.js";
 import { schichtStatusSpur } from "../lib/planspur.js";
 import { wochenFenster, inBloecken, ordneNachIndex } from "../lib/ladeplan.js";
@@ -4967,7 +4967,11 @@ function QuartalView({data,openWeek,anlegen}){
     // le lundi courant), en sautant celles qui existent déjà.
     const vorhanden=new Set(data.weeks.map(w=>w.tag));
     const letzter=data.weeks.length?revDate(data.weeks[data.weeks.length-1].monday):null;
-    const basis=letzter||(()=>{const t=today0();t.setDate(t.getDate()-((t.getDay()+6)%7));return t;})();
+    // n°412 (K-0263) : l'ancre etait la DERNIERE semaine existante, quelle
+    // qu'elle soit — un tag egare en 2078 et l'Übersicht ne proposait plus que
+    // 2078, sans un clic. L'ancre suit la derniere semaine si elle est proche
+    // (52 semaines), sinon le lundi courant (src/lib/dates.js, zukunftAnker).
+    const basis=zukunftAnker(letzter,today0());
     const zukunft=[];
     for(let k=1;zukunft.length<zukunftN&&k<zukunftN+120;k++){
       const m=new Date(basis.getTime()+k*7*86400000);
@@ -6414,8 +6418,13 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
   const vAnkerIso=vPer==="alle"?null:(vAnker?new Date(vAnker).toISOString():null);
   const gefiltert=useMemo(()=>verlaufFiltern(verlauf,{periode:vPer,ankerIso:vAnkerIso,suche:q,status:stF}),
     [verlauf,vPer,vAnkerIso,q,stF]);
-  // Date stable pour les memos (un new Date() par render casserait le cache).
-  const heute=useMemo(()=>today0(),[]);
+  // n°419 (K-0257, 29.08) : ce memo posait « heute » a MINUIT et le figeait
+  // pour toute la session, pendant que Material-QR (MaterialVerfolgung.jsx)
+  // passe new Date() a la MEME offeneRueckgaben — la meme position sortait
+  // UEBERFAELLIG d'un cote et pas de l'autre, au meme instant. Une seule
+  // horloge : l'instant reel, memorise sur les memes dependances que les
+  // memos qui le lisent (pas un new Date() par render, qui casserait le cache).
+  const heute=useMemo(()=>new Date(),[mat.inventar,mat.bewegungen,data.weeks]);
   const radar=useMemo(()=>offeneRueckgaben(mat.inventar,mat.bewegungen,data.weeks,heute).filter(r=>r.ueberfaellig),[mat.inventar,mat.bewegungen,data.weeks,heute]);
   // Correction 18.07 : Bestand & Radar = VRAI inventaire du Lager (sidecar
   // state:material), suivi en TEMPS RÉEL en croisant l'inventaire avec le

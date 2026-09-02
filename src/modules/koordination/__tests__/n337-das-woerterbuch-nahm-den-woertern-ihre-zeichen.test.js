@@ -943,7 +943,25 @@ const PORTEURS_L209 = [
 // n°355 (27.08) : tr 15 -> 16 — le nouveau titre « Vardiya YAPILMADI
 // olarak kaydedildi » porte la majuscule EXACTE de « yapılmadı » (ı -> I,
 // comme SIFIRLA) ; le detecteur la flague, la langue l'innocente. Assume.
-const PLAFOND = { fr: 4, tr: 16, pl: 5, ro: 3 };
+// n°430 (02.09) : fr 4 -> 7 — LE DETECTEUR LES FLAGUE, LA LANGUE LES
+// INNOCENTE. La phrase d'effacement d'un Mitarbeiter a grandi (les
+// documents sont archives, non plus abandonnes) et sa traduction francaise
+// porte « archives » ACCENTUE, participe passe. Ce jumeau accentue n'existait
+// nulle part avant elle : en naissant, il fait apparaitre trois valeurs ou
+// « archives » est le NOM COMMUN, correctement nu — « dans les archives »,
+// « Masquer les archives », « Afficher les archives ». Les accentuer serait
+// poser une faute a l'ecran pour verdir un banc, exactement le poison que
+// l'entete de ce fichier interdit. Elles sont donc ASSUMEES, comme les
+// quatre d'avant (« s'effectue », « documente l'acceptation », « le clic
+// annule », « Pertes et casse ») qui sont elles aussi des formes justes.
+// A RETENIR, et c'est la vraie lecon : ce plafond est un NOMBRE, et un
+// nombre bouge des qu'une traduction LEGITIME introduit un jumeau accentue
+// neuf, sans qu'aucune faute soit entree au dictionnaire. La digue garde
+// bien ce qu'elle promet — que les vraies fautes ne se multiplient pas —
+// mais elle fait payer un examen a chaque ajout honnete. Pinner la LISTE
+// plutot que le COMPTE dirait lesquelles ont bouge sans rien deviner ; ce
+// n'est pas fait ici, c'est deposE au registre.
+const PLAFOND = { fr: 7, tr: 16, pl: 5, ro: 3 };
 
 const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");
 const GF_SOURCE = fs.readFileSync(GF, "utf8");

@@ -299,7 +299,11 @@ async function jouer() {
 
   for (const ecran of ECRANS) {
     for (const l of LARGEURS) {
-      for (const theme of THEMES) {
+      // Q28, TRANCHEE PAR WILFRID le 02.09 : l'Anmeldung est un ecran
+      // d'image unique (fond ecrit en dur, video de rail) — l'axe des themes
+      // n'y change rien (K-0084 : six cellules declarees, trois images). Un
+      // ecran `einzelbild` ne se multiplie plus par un axe qu'il n'a pas.
+      for (const theme of (ecran.einzelbild ? ["hell"] : THEMES)) {
         const cle = `${ecran.nom}.${l.nom}.${theme}`;
         const page = await navigateur.newPage();
         // DETERMINISME PAR CONSTRUCTION : les polices externes (Google

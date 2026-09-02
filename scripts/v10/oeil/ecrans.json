@@ -1,3 +1,7 @@
 [
-  { "nom": "anmeldung", "pfad": "/" }
+  {
+    "nom": "anmeldung",
+    "pfad": "/",
+    "einzelbild": true
+  }
 ]

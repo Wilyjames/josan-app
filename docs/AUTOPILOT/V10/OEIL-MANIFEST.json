@@ -10,15 +10,6 @@
         "L6": []
       }
     },
-    "anmeldung.handy.dunkel": {
-      "empreinte": "77b74f1a2c4e1057",
-      "basis": {
-        "L2": [],
-        "L3": [],
-        "L5": [],
-        "L6": []
-      }
-    },
     "anmeldung.tablette.hell": {
       "empreinte": "9746d45cbc4c53c2",
       "basis": {
@@ -28,25 +19,7 @@
         "L6": []
       }
     },
-    "anmeldung.tablette.dunkel": {
-      "empreinte": "9746d45cbc4c53c2",
-      "basis": {
-        "L2": [],
-        "L3": [],
-        "L5": [],
-        "L6": []
-      }
-    },
     "anmeldung.arbeitsplatz.hell": {
-      "empreinte": "3687937198fa4522",
-      "basis": {
-        "L2": [],
-        "L3": [],
-        "L5": [],
-        "L6": []
-      }
-    },
-    "anmeldung.arbeitsplatz.dunkel": {
       "empreinte": "3687937198fa4522",
       "basis": {
         "L2": [],

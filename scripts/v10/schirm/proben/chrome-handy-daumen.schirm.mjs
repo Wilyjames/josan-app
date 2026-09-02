@@ -72,6 +72,9 @@ const FAMILLES_CORRIGEES = [
   ".side-foot .side-out", ".mvs-grp button.side-grp-h",
   ".burger", ".mbt", ".mbt-lang", ".nbell",
   ".seg2 button", ".mp button", ".wp button", ".linkbtn",
+  // n411 (02.09) : la croix de fermeture des modales (.m-x), 27x26 a 375px,
+  // relevee a 44x44 dans styles.js — 20 modales dans 15 fichiers, une regle.
+  ".m-x",
   // n386 (28.08) : les trois croix « Stufe entfernen » de la
   // Pausenregel, relevees de 25x21 a 44x44 dans les Stammdaten. Elles
   // entrent ICI et pas ailleurs, parce que l'ecran des Stammdaten ne

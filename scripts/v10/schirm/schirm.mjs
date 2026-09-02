@@ -38,6 +38,9 @@ import puppeteer from "puppeteer-core";
 import { nimmWennFrei, gib } from "../moteur/schleuse.mjs";
 import { chromePfad, serveurLocal, sitzungAmSchirm, sitzungBefund, speicherSchluessel, konsoleSortieren, RAHMEN_KONSOLE_ERWARTET } from "../gemeinsam.mjs";
 
+// K-0395 : 90 s — au-dessus des 46-50 s mesures sous charge, sous le timeout de 20 min du couloir.
+export const NAVIGATION_PLAFOND_MS = 90000;
+
 // Le nom qui tient l'ecluse du navigateur, unique par processus : deux SCHIRM
 // du meme nom se rendraient le verrou l'un de l'autre (le vol deja paye par
 // la Porte, ou la sortie du second liberait la fenetre du premier).
@@ -144,6 +147,7 @@ try {
     let schirm = { lebt: false, zustand: "unlesbar", grund: "profil illisible (la page n'a pas repondu)", sekunden: 0 };
     let befund = { lebt: false, motif: "jeton non relu (la page n'a pas repondu)" };
     const sonde = await navigateur.newPage();
+    sonde.setDefaultNavigationTimeout(NAVIGATION_PLAFOND_MS);   // K-0395
     try {
       await sonde.goto(BASE, { waitUntil: "domcontentloaded" });
       // Le JETON se lit d'abord, a la seconde ou l'ancien garde le lisait :
@@ -236,6 +240,14 @@ try {
     // du profil, qui est tout son sens.
     const contexteIsole = probe.braucht === "oeffentlich" ? await navigateur.createBrowserContext() : null;
     const page = contexteIsole ? await contexteIsole.newPage() : await navigateur.newPage();
+    // K-0395 (schirm|plafond-de-navigation) : le plafond Puppeteer par defaut
+    // (30 s) est ATTEIGNABLE sous la charge reelle d'une campagne — mesure
+    // 46-50 s sur domcontentloaded, 3 fois sur 3 — et franchi, la sonde meurt
+    // sur sa premiere ligne sans jouer une assertion. 31 des 34 sondes s'en
+    // remettaient au defaut. Le plafond se pose ICI, une fois, pour toutes ;
+    // les attentes de chaque sonde restent les siennes (rendre une sonde
+    // patiente peut la rendre aveugle : ce n'est pas le meme geste).
+    page.setDefaultNavigationTimeout(NAVIGATION_PLAFOND_MS);
     // n°384 : une ligne de console qui ne dit pas DE QUOI elle parle ne se
     // trie pas. « Failed to load resource: net::ERR_INTERNET_DISCONNECTED »
     // est le MÊME texte pour un morceau de l'app et pour un appel à la table
