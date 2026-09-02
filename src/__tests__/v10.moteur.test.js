@@ -964,7 +964,11 @@ describe("v10 · une collision n'est pas un defaut (28.08)", () => {
     // Du code qui ne part jamais en production ne garde pas la Porte —
     // et un fichier d'un instant supprime pendant le lint la rendait
     // ROUGE sur un fichier qui n'existe plus.
-    expect(c).toMatch(/globalIgnores\(\['dist', 'scripts\/v10\/tmp'\]\)/);
+    // n400 (02.09) : la liste peut s'allonger (les sondes jetables se
+    // reconnaissent aussi a leur nom, _tmp-*, ou qu'elles vivent) — l'atelier
+    // tmp y reste, en tete, comme le 28.08.
+    expect(c).toMatch(/globalIgnores\(\['dist', 'scripts\/v10\/tmp'(?:, '[^']+')*\]\)/);
+    expect(c, "n400 : une sonde jetable se reconnait a son nom").toContain("'**/_tmp-*'");
     const contrat = readFileSync(join(RACINE, "docs/AUTOPILOT/V10/PROMPT-MOTEUR.md"), "utf8").replace(/\s+/g, " ");
     expect(contrat, "et le contrat dit au worker ou les ecrire").toContain("scripts/v10/tmp/");
   });

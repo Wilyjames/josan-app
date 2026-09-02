@@ -11,7 +11,11 @@ export default defineConfig([
   // fichier supprime PENDANT le lint rendait la Porte ROUGE en ENOENT
   // sur un fichier qui n'existe plus (mesure du 28.08, 23h). Du code
   // qui ne part jamais en production ne garde pas la Porte.
-  globalIgnores(['dist', 'scripts/v10/tmp']),
+  // n400 (02.09) : la meme course existait HORS de tmp — un worker a efface
+  // scripts/v10/oeil/_tmp-check-protokoll.mjs pendant que la Porte lintait
+  // (ENOENT, P1 rouge, 19:59 le 29.08). Une sonde jetable se reconnait a son
+  // nom (_tmp-*), ou qu'elle vive : elle ne garde pas la Porte.
+  globalIgnores(['dist', 'scripts/v10/tmp', '**/_tmp-*', '**/_tmp-*.mjs']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [

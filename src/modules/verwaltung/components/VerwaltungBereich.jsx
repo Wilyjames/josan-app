@@ -15,7 +15,7 @@ import { frage } from "../../../lib/frage.js";
 import { dateLabel, berlinZeit, isoDay, heuteIso } from "../../../lib/dates.js";
 import { clean, euro } from "../../../lib/format.js";
 import { prepFile, saveFile, getFile, downloadDataUrl } from "../../../lib/files.js";
-import { sGet } from "../../../lib/storage.js";
+import { sGet, ausstehendeSchreibungen } from "../../../lib/storage.js";
 import { useFuhrpark } from "../../fuhrpark/hooks.js";
 import { useVerwaltung } from "../hooks.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
@@ -369,12 +369,19 @@ function MaDokumente({ vw, maId, mitarbeiter, toast }) {
   // tour de pile la traversent. La garde est un ref, synchrone ; l'état ne
   // sert qu'au rendu du bouton.
   const dokLaeuft = useRef(false);
+  // n°410-suite (K-0199) : pendant un vrai 401, le formulaire se fermait et le
+  // toast disait « gespeichert » — la file avait RETENU l'écriture (n°404). Le
+  // storage ne jette pas (rien n'est perdu) ; l'écran, lui, doit le savoir.
+  const zurueckgehalten = () => ausstehendeSchreibungen()
+    .some((x) => x.wartetAufBestaetigung && (x.key === "state:verwaltung" || x.key === "state:personalakte"));
+  const NICHT_GESENDET = "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe wartet im Banner auf dein OK.";
   const speichernDok = async () => {
     if (dokLaeuft.current) return;
     dokLaeuft.current = true;
     setDokBusy(true);
     try {
       await vw.dokumentSpeichern({ ...form, mitarbeiterId: maId });
+      if (zurueckgehalten()) { toast && toast("⛔ " + tt(NICHT_GESENDET), "err"); return; }
       toast && toast("✓ " + tt("Dokument gespeichert"));
       setForm(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
@@ -414,6 +421,7 @@ function MaDokumente({ vw, maId, mitarbeiter, toast }) {
       }
       await vw.dokumentPruefen({ id: d.id, status,
         akteur: (verlaufAkteur() && verlaufAkteur().name) || "Verwaltung", notiz });
+      if (zurueckgehalten()) { toast && toast("⛔ " + tt(NICHT_GESENDET), "err"); return; }
       toast && toast("✓ " + tt("Kontrolle gespeichert — im Verlauf dokumentiert"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };

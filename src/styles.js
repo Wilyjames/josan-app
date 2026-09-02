@@ -2187,6 +2187,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .off-btn{margin-left:auto;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.55);
   background:rgba(255,255,255,.16);color:#fff;font-weight:800;font-size:var(--fs-sm);cursor:pointer;font-family:inherit}
 .off-btn:disabled{opacity:.55;cursor:default}
+.off-wartend{margin-left:8px}   /* n°404-suite : ce qui attend un OK, dit a part */
 .kf-bew{display:flex;align-items:baseline;gap:8px;font-size:var(--fs-sm);background:#fff;border:1px solid ${C.lineSoft};border-radius:11px;padding:8px 12px;flex-wrap:wrap}
 .kf-bew-g{font-weight:800;color:${C.ink}}
 .kf-bew-n{flex:1;color:${C.slate};font-size:var(--fs-xs);min-width:120px}
