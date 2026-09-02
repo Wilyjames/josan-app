@@ -114,6 +114,20 @@ export function abdruck(repo) {
     if (!zaehlt(pfad)) continue;
     m.set(pfad, marke(join(repo, pfad)));
   }
+  // 02.09, QUATRIEME MAIN — LA GARDE COMPARAIT DEUX INSTANTS, PAS UN
+  // INTERVALLE. Mesure du soir meme : la Porte de cadence a rougi sur P2
+  // pendant que j'ecrivais deux sondes et un banc, puis je les ai COMMITES
+  // avant la fin de la marche. Au debut de P2 ces fichiers n'etaient pas
+  // encore touches ; a la fin ils etaient commites, donc absents de
+  // `git status` — les deux empreintes etaient IDENTIQUES et la garde n'a
+  // rien vu. La Porte a donc declare ROUGE un arbre qui avait bel et bien
+  // bouge sous elle (le banc rejoue seul passe, et la suite complete aussi).
+  //
+  // Un commit PENDANT la mesure est un mouvement, meme quand le travail
+  // sort de `git status` en y entrant. On empreinte donc aussi la TETE :
+  // elle ne peut pas revenir a sa valeur d'avant en cours de marche.
+  const tete = spawnSync("git", ["rev-parse", "HEAD"], { cwd: repo, encoding: "utf8", shell: false });
+  m.set("HEAD", tete.status === 0 ? (tete.stdout || "").trim() : "INCONNUE");
   return m;
 }
 

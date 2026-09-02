@@ -163,6 +163,34 @@ describe("baumbewegung UNIT — l'empreinte mesure un fait, pas une ressemblance
     // declare l'ignorance, l'appelant rejouera et l'ECRIRA.
     expect(gewandert(join(repo, "nexiste-pas"), new Map())).toBeNull();
   });
+
+  // ------------------------------------------------------------
+  //  02.09, QUATRIEME MAIN — LE TRAVAIL QUI ENTRE ET SORT ENTRE LES DEUX
+  //  EMPREINTES. Mesure du soir meme, sur la Porte de cadence : elle a
+  //  rougi sur P2 pendant qu'un fichier neuf etait ecrit PUIS COMMITE
+  //  avant la fin de la marche. Au debut, il n'existait pas ; a la fin, il
+  //  etait commite, donc absent de `git status` — deux empreintes
+  //  identiques, et la garde aveugle. Le rouge a ete impute a
+  //  l'application ; le banc rejoue seul passait.
+  //
+  //  Une garde qui compare deux INSTANTS ne voit pas ce qui traverse
+  //  l'INTERVALLE. La TETE, elle, ne revient pas en arriere.
+  // ------------------------------------------------------------
+  it("un commit PENDANT la mesure est un mouvement, meme si git status revient au meme", () => {
+    const vorher = abdruck(repo);
+    writeFileSync(join(repo, "src", "neuf.js"), "export const a = 1;");
+    spawnSync("git", ["add", "-A"], { cwd: repo, encoding: "utf8" });
+    spawnSync("git", ["commit", "-m", "travail entre deux empreintes", "--no-gpg-sign"], { cwd: repo, encoding: "utf8" });
+    const bouge = gewandert(repo, vorher);
+    // git status est revenu au meme etat : sans la TETE, la liste serait vide
+    expect(bouge).toContain("HEAD");
+  });
+
+  it("l'empreinte porte la TETE, et sa valeur est la vraie", () => {
+    const e = abdruck(repo);
+    const tete = spawnSync("git", ["rev-parse", "HEAD"], { cwd: repo, encoding: "utf8" });
+    expect(e.get("HEAD")).toBe((tete.stdout || "").trim());
+  });
 });
 
 // ------------------------------------------------------------
