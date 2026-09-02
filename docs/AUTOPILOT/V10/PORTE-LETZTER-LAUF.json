@@ -1,26 +1,19 @@
 {
-  "joue_le": "2026-09-02T15:28:36.500Z",
+  "joue_le": "2026-09-02T16:01:20.981Z",
   "mode": "CONTROLE",
   "etapes": [
     {
-      "nom": "P1 eslint (54 fichier(s) touche(s))",
-      "ok": true,
-      "exit": 0,
-      "duree_s": 38,
-      "queue": "[BABEL] Note: The code generator has deoptimised the styling of C:\\Users\\wilfr\\josan-app\\src\\legacy\\App.jsx as it exceeds the max of 500KB."
-    },
-    {
-      "nom": "P2 vitest (suite complète)",
+      "nom": "P1 eslint (57 fichier(s) touche(s))",
       "ok": false,
       "exit": 1,
-      "duree_s": 261,
-      "queue": " ❯ src/__tests__/n398-marqueur-destructif.test.js:82:3\n     80|   });\n     81|\n     82|   siWindows(\"une migration destructive NUE reste refusee\", () => {\n       |   ^\n     83|     expect(refusees({ \"b_nue.sql\": DESTRUCTIVE }),\n     84|       \"sans marqueur, un DROP TABLE ne part jamais en production\")\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯"
+      "duree_s": 32,
+      "queue": "C:\\Users\\wilfr\\josan-app\\src\\modules\\verwaltung\\__tests__\\die-schreibtuer-von-state-verwaltung.test.js\n  21:8  error  'process' is not defined  no-undef\n✖ 1 problem (1 error, 0 warnings)\n[BABEL] Note: The code generator has deoptimised the styling of C:\\Users\\wilfr\\josan-app\\src\\legacy\\App.jsx as it exceeds the max of 500KB."
     }
   ],
   "verdict": "ROUGE",
   "perimeter": {
     "anker": "2465595f2bf85684b17465c608a7da2d92716398",
-    "dateien": 747
+    "dateien": 753
   },
   "commit_gruen": "2465595f2bf85684b17465c608a7da2d92716398"
 }

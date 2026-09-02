@@ -184,6 +184,60 @@ const lireLigneEtCase = (page, nom) => page.evaluate((n) => {
   return { ligne_trouvee: true, checked: box ? box.checked : null };
 }, nom);
 
+// ============================================================
+//  02.09 — LE MOIS QUE LA SONDE N'AVAIT JAMAIS CHOISI.
+//
+//  Mesuré en production ce jour : l'écran LOHN-GRUNDLAGE s'ouvrait sur
+//  « Februar 2027 » et ne portait QU'UNE ligne (T4-MA-STORNO) ; la
+//  recherche « P-R01-WERKSTUDENT » rendait ZÉRO ligne, et les trois
+//  assertions de la case « abgerechnet » lisaient `null`. Reculer de
+//  trois mois au sélecteur rendait AOÛT 2026, ses HUIT lignes, et la
+//  cible parmi elles — les Einsätze du semis sont intacts.
+//
+//  La cause n'est pas dans l'application : `mk` s'initialise sur le
+//  mois COURANT s'il porte des Einsätze, sinon sur le DERNIER connu
+//  (App.jsx l.7004). Le 28.08 (K-0120, 26/26 vertes) le mois courant
+//  ÉTAIT août, celui du semis : la sonde tombait juste par hasard du
+//  calendrier. Depuis, des mois postérieurs (déc. 2026, janv./févr.
+//  2027) sont entrés dans les données, le « dernier connu » est passé
+//  à février 2027, et la sonde a continué de chercher sa ligne là où
+//  elle ne pouvait plus être.
+//
+//  Une sonde ne déduit pas un verrou cassé de sa propre cécité (leçon
+//  du n°435). On CHOISIT donc le mois qui porte la ligne, et l'absence
+//  de ce mois devient une assertion NOMMÉE — jamais plus un « refus
+//  d'écriture » imaginaire imputé à l'application.
+// ============================================================
+const versMonatMitZeile = async (page, o, nom) => {
+  const etat = () => page.evaluate((n) => {
+    const lab = document.querySelector(".mp .mp-l");
+    const prec = [...document.querySelectorAll(".mp button")][0];
+    return {
+      mois: lab ? lab.innerText.trim() : null,
+      recul_possible: !!prec && !prec.disabled,
+      cible: [...document.querySelectorAll("tr.lm-row")]
+        .some((t) => ((t.querySelector("td.b") || {}).innerText || "").includes(n)),
+    };
+  }, nom);
+  const reculer = () => page.evaluate(() => {
+    const b = [...document.querySelectorAll(".mp button")][0];
+    if (!b || b.disabled) return false;
+    b.click(); return true;
+  });
+
+  const visites = [];
+  let e = await etat();
+  visites.push(e.mois);
+  // 14 reculs : plus d'un an de mois connus, borné pour ne jamais tourner.
+  for (let i = 0; i < 14 && !e.cible && e.recul_possible; i++) {
+    if (!(await reculer())) break;
+    await o.attendre(700);
+    e = await etat();
+    visites.push(e.mois);
+  }
+  return { trouve: e.cible, mois: e.mois, visites };
+};
+
 const cliquerCase = (page, nom) => page.evaluate((n) => {
   const tr = [...document.querySelectorAll("tr.lm-row")].find((t) => (t.querySelector("td.b") || {}).innerText.includes(n));
   const box = tr ? tr.querySelector('td label.chk input[type="checkbox"]') : null;
@@ -265,8 +319,13 @@ export const probe = {
     if (!surLegacy) { await klickText(page, "Lohn"); await o.attendre(1000); surLegacy = await versLegacyLohnMonat(page, o); }
     o.ok(surLegacy, "l'écran legacy LOHN-GRUNDLAGE (Lohn-Monat) se rend");
     if (surLegacy) {
-      await suchenMa(page, CANDIDAT);
+      const chercheOk = await suchenMa(page, CANDIDAT);
+      o.ok(chercheOk, "le champ « Mitarbeiter suchen » existe et la recherche est posée");
       await o.attendre(600);
+      const moisAvant = await versMonatMitZeile(page, o, CANDIDAT);
+      o.mesure("mois_porteur_avant", moisAvant);
+      o.ok(moisAvant.trouve,
+        `LE MOIS QUI PORTE LES EINSÄTZE DE ${CANDIDAT} EST OUVERT (lu: ${JSON.stringify(moisAvant)})`);
       const ligneAvant = await lireLigneEtCase(page, CANDIDAT);
       o.mesure("case_abgerechnet_avant_clic", ligneAvant);
       o.ok(!!ligneAvant && ligneAvant.checked === false, `la ligne de ${CANDIDAT} existe, case « abgerechnet » DÉCOCHÉE avant le clic (lu: ${JSON.stringify(ligneAvant)})`);
@@ -316,8 +375,13 @@ export const probe = {
     let surLegacy2 = await versLegacyLohnMonat(page, o);
     if (!surLegacy2) { await klickText(page, "Lohn"); await o.attendre(1000); surLegacy2 = await versLegacyLohnMonat(page, o); }
     if (surLegacy2) {
-      await suchenMa(page, CANDIDAT);
+      const chercheOk2 = await suchenMa(page, CANDIDAT);
+      o.ok(chercheOk2, "le champ « Mitarbeiter suchen » répond encore après le déblocage");
       await o.attendre(600);
+      const moisApres = await versMonatMitZeile(page, o, CANDIDAT);
+      o.mesure("mois_porteur_apres", moisApres);
+      o.ok(moisApres.trouve,
+        `LE MOIS PORTEUR EST ROUVERT APRÈS DÉBLOCAGE (lu: ${JSON.stringify(moisApres)})`);
       await cliquerCase(page, CANDIDAT);
       await o.attendre(500);
       const coche = await lireLigneEtCase(page, CANDIDAT);
