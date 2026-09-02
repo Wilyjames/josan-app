@@ -1,11 +1,111 @@
 # Les defauts de la campagne V10
 
-Etat mesure le 29.08.2026 au registre `docs/AUTOPILOT/V10/REGISTER/KONSTATE.jsonl`.
+Registre de reference : `docs/AUTOPILOT/V10/REGISTER/KONSTATE.jsonl`.
 
 Un defaut est une clef qui a porte un constat et que personne n'a requalifiee ensuite.
 Un rapport est un test qui passe et ne demande aucune correction : il n'entre pas dans
 ces comptes. Un constat requalifie en rapport (art `eingeordnet`) n'a jamais ete un defaut,
 et il est compte comme le moteur lui-meme le compte.
+
+<!-- 03.09.2026 : l'en-tete disait « Etat mesure le 29.08.2026 » et donnait 142/69/73/115
+     comme s'ils etaient l'etat courant. Le registre a grossi de K-1058 a K-1576 depuis
+     (nuit des 32 agents, K-1452..K-1524). L'en-tete garde le chiffre du 29.08 mais il est
+     desormais date, et le comptage de ce soir est pose a cote, avec la commande qui le refait. -->
+
+## Ce que porte le registre au 03.09.2026
+
+Comptage du 03.09.2026 sur `KONSTATE.jsonl` (1581 lignes, K-0001 a K-1576, 624 clefs
+distinctes), en appliquant la regle ci-dessus clef par clef : une clef qui porte au moins
+un `konstat` et aucun `eingeordnet` est un defaut ; elle est close si elle porte un `clot`.
+
+| | | |
+|---|---:|---|
+| Clefs distinctes au registre | **624** | |
+| Defauts (konstat sans requalification) | **245** | dont |
+| — clos | **148** | |
+| — encore en file | **97** | |
+
+<!-- 03.09.2026 : les 245/148/97 sont recomptes ce soir par la regle ecrite ci-dessus.
+     Ils ne prolongent PAS la serie 142/69/73 du 29.08 : le comptage de l'epoque n'est pas
+     reproductible ligne a ligne par cette regle (elle rend 120/68/52 sur le registre
+     tronque au 29.08). Les deux series sont donc donnees separement, jamais additionnees. -->
+
+Pour refaire le compte sans le croire sur parole :
+
+```
+node -e "const fs=require('fs');const L=fs.readFileSync('docs/AUTOPILOT/V10/REGISTER/KONSTATE.jsonl','utf8').split(/
+?
+/).filter(Boolean).map(l=>JSON.parse(l));const k=new Map();for(const o of L){if(!o.schluessel)continue;const e=k.get(o.schluessel)||{};e[o.art]=(e[o.art]||0)+1;k.set(o.schluessel,e);}let d=0,c=0;for(const e of k.values())if(e.konstat&&!e.eingeordnet){d++;if(e.clot)c++;}console.log({clefs:k.size,defauts:d,clos:c,file:d-c});"
+```
+
+## La nuit des 32 agents (02–03.09.2026)
+
+<!-- 03.09.2026 : ce document ne connaissait rien apres le 29.08. La campagne d'agents du
+     02.09 (bilan docs/AUTOPILOT/V10/AGENTEN-BILAN-2026-09-02.md) a depose 73 constats
+     graves au registre en un bloc, K-1452..K-1524 : sans cette section les tableaux du
+     29.08 ci-dessous se lisent comme l'etat complet, ce qu'ils ne sont plus. -->
+
+Trente-deux agents de mesure, HORS du moteur, ont lu le code et prouve par des tests.
+Chaque defaut juge grave est passe devant un refutateur. Chiffres du bilan :
+
+| | |
+|---|---:|
+| Territoires | 32 |
+| Defauts rapportes | 245 |
+| dont graves | 112 |
+| graves CONFIRMES par le refutateur | 73 |
+| graves REFUTES | 39 |
+| moyens et bas, a juger par les ticks | 133 |
+| questions de REGLE pour Wilfrid | 59 |
+
+Les 73 graves confirmes sont au registre en `K-1452..K-1524`, un `konstat` chacun, clefs
+`<Revier>|agenten-…` (75 clefs `agenten-` en tout au registre le 03.09). Le dossier des
+59 questions de regle est `K-1525`, **clos par `K-1542`** : Wilfrid a tranche les 59 en une
+fois et retenu toutes les recommandations. Les regles retenues sont portees, question par
+question, par les listes de reparation `docs/AUTOPILOT/V10/INSTRUIT/AGENTEN/FIX-ARBEITSLISTE.json`
+(183 entrees) et `FIX-ARBEITSLISTE-2.json` (40 entrees) — 223 entrees, 28 grappes,
+101 hautes / 101 moyennes / 21 basses, 54 numeros de question distincts. Quarante-cinq
+agents de reparation ont ensuite traite la quasi-totalite de ces entrees.
+
+Decisions de regle qui changent ce que les instruments doivent attendre a l'ecran :
+
+- **Q22** — la loi du pouce se mesure sur le libelle qui active, pas sur la boite qui l'entoure.
+- **Q25** — « + Mitarbeiter » ne pre-choisit plus 100 SI ; la carte affiche « (offen) ».
+- **Q27** — les `<select>` de Kfz-Kosten, Versicherung et Ereignisse portent « — ⚠ TÜV abgelaufen ».
+- **Q06 / Q41** — un profil inconnu ouvre « konto » avec `KEIN_PROFIL_TEXT`, jamais le menu master.
+
+## Comment lire la suite de tests sans se tromper de rouge
+
+<!-- 03.09.2026 : convention neuve, nee avec les tests d'agents du 02.09. Un lecteur de
+     bilan vitest qui ne la connait pas compte les « expected fail » comme des echecs et
+     declare rouge une suite verte — c'est exactement le defaut d'instrument que ce
+     document doit empecher. -->
+
+Les tests des agents s'appellent `src/**/__tests__/agenten-<territoire>-*.test.js`
+(97 fichiers le 03.09). Un defaut s'y prouve par `it.fails(...)` :
+
+- le test **PASSE** tant que le defaut existe ;
+- le jour de la reparation il rougit, et on le **retourne en `it(...)`**.
+
+Consequence pour qui lit un bilan vitest : la suite compte des **« expected fail »**, et
+ce ne sont **PAS des rouges**. Un instrument qui grep `fail` dans la sortie declare rouge
+une suite verte. Etat mesure le 03.09 dans les fichiers `agenten-*` : **102** appels
+`it.fails(` restants pour **878** `it(` — sans qu'on puisse dire depuis le seul texte
+lesquels sont un defaut encore ouvert et lesquels attendent d'etre retournes.
+
+La suite entiere fait **769 fichiers de test** (~10 700 tests) et tourne **6 a 10 minutes** :
+tout timeout tare sur « une suite de 2 minutes » tuera la mesure avant qu'elle ait un
+verdict. Pour ne lancer que ce qui touche un fichier :
+`npx vitest run <fichiers> --no-file-parallelism`.
+
+## L'instantane du 29.08.2026
+
+<!-- 03.09.2026 : ces deux tableaux sont l'etat MESURE LE 29.08.2026, conserve tel quel.
+     Ils ne sont plus le compte courant (voir « Ce que porte le registre au 03.09.2026 »)
+     et plusieurs de leurs lignes ont ete closes depuis — par exemple schirm|lohn-panne
+     (K-1533), schirm|lohn-a1-freigabe-gesperrt (K-1526, rouverte K-1545) et les clefs
+     porte|2026-08-29 / 2026-08-30 (K-1535/K-1536). Un en-tete qui raconte un etat disparu
+     se met a jour, il ne s'efface pas. -->
 
 | | |
 |---|---|
@@ -14,7 +114,7 @@ et il est compte comme le moteur lui-meme le compte.
 | Encore en file | **73** |
 | Rapports | 115 |
 
-## Les defauts clos (69)
+### Les defauts clos au 29.08.2026 (69)
 
 ### HORS REVIER (1)
 
@@ -115,7 +215,7 @@ et il est compte comme le moteur lui-meme le compte.
 
 1. `schirm|cadre-proben-process-exit-tue-le-lauf`  SCHIRM MOURAIT AVANT D AVOIR MESURE, DEPUIS UNE JOURNEE
 
-## Les defauts encore en file (73)
+### Les defauts encore en file au 29.08.2026 (73)
 
 ### OEIL (1)
 

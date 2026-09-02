@@ -30,6 +30,37 @@
 //  Ce tick PROUVE (ou refute) cette hypothese A L'ECRAN, en production,
 //  sur une paire Mitarbeiter+Dokumenttyp entierement jetable.
 //
+//  ------------------------------------------------------------
+//  03.09.2026 — CE QUE CETTE SONDE MESURE A CHANGE DE SIGNE.
+//
+//  L'hypothese ci-dessus a ete CONFIRMEE en production le 29.08 (K-0427,
+//  defaut n°430) : le document survivait vivant, l'alarme ne redescendait
+//  jamais, le Dokumenttyp restait verrouille pour toujours.
+//
+//  Wilfrid a tranche le 02.09 (nuit des 245 defauts ; dossier des regles
+//  K-1525 clos par K-1542) : ARCHIVER. `src/legacy/App.jsx#del` appelle
+//  desormais `verwaltungRepository.mitarbeiterEntfernt(m.id, verlaufAkteur())`,
+//  qui pose `deletedAt` + `archiviertGrund:"mitarbeiter_entfernt"` sur chaque
+//  document vivant du partant (et depuis le 02.09 sur ses Nachweise), ecrit
+//  une ligne `dokument_archiviert` au Verlauf, fait REDESCENDRE l'alarme et
+//  REND le Dokumenttyp supprimable. Le banc de la maison :
+//  src/modules/verwaltung/__tests__/n430-der-entfernte-hat-keine-waisen.test.js.
+//
+//  LAISSEE EN L'ETAT, cette sonde aurait rendu « A_EXAMINER » sur une
+//  reparation qui marche : ses trois dernieres etapes attendaient encore le
+//  monde d'avant (alarme qui ne redescend pas, ligne « nicht mehr vorhanden »,
+//  type refuse a la suppression). C'est la cecite d'instrument de K-1414 vue
+//  par l'autre bout — la rougeur n'aurait rien dit de l'application. La sonde
+//  est donc RETOURNEE : meme geste, meme fixture, mais elle mesure la
+//  CASCADE (archive, trace, alarme retombee, type redevenu supprimable).
+//  L'hypothese d'origine reste ecrite au-dessus, jamais effacee : c'est elle
+//  qui a fait naitre n°430.
+//
+//  EFFET DE BORD HEUREUX : le type redevenant supprimable, la sonde se
+//  NETTOIE. Avant, elle laissait un residu inextirpable et refusait de
+//  rejouer (« fixtures existent deja »).
+//  ------------------------------------------------------------
+//
 //  Usage : node scripts/v10/oeil/r07-a10-mitarbeiter-mit-dokumenten-probe.mjs
 // ============================================================
 import { writeFileSync } from "node:fs";
@@ -39,13 +70,41 @@ import { ecran, klick, stabil, text, bild, schliessen, fehler } from "../fahrer.
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
-const MA_NOM = "P-R07-A10-CASCADE-MA";
-const TYP_NOM = "P-R07-A10-CASCADE-TYP";
+// 03.09.2026 — LA FIXTURE PORTE L'HEURE DE SON TICK. Les deux noms etaient
+// FIXES, et la sonde s'arretait sur « fixtures existent deja — sonde non
+// jetable » : ecrite pour ne jouer qu'une fois (le residu etait alors
+// inextirpable), elle etait morte des le second tick. Depuis n°430 elle se
+// nettoie ; qu'elle puisse aussi REJOUER apres un tick interrompu.
+const STEMPEL = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "");
+const MA_NOM = `P-R07-A10-CASCADE-MA-${STEMPEL}`;
+const TYP_NOM = `P-R07-A10-CASCADE-TYP-${STEMPEL}`;
 const AUSGESTELLT = "2020-01-01";
-const ABLAUF = "2026-09-18"; // ~20 jours apres le 29.08.2026 -- dans la fenetre d'alerte [30,7]
 
-const rapport = { am: new Date().toISOString(), etapes: [] };
+// 03.09.2026 — DATE EN DUR, MEME FAUTE QUE K-1414/02.09 : « 2026-09-18 »
+// disait « dans 20 jours » le 29.08, et rien d'autre. Passe le 18.09 le
+// document naitrait ABGELAUFEN, la ligne « LÄUFT DEMNÄCHST AB » ne
+// compterait plus pareil, et la sonde aurait accuse l'application de sa
+// propre cecite au calendrier. L'echeance se lit maintenant a l'HORLOGE.
+// La fenetre d'alerte est WARNUNG_STANDARD = [30, 7] (verwaltung/logic.js) :
+// `laeuft_ab` des que l'echeance est a 30 jours ou moins. 20 jours tient au
+// milieu — assez loin de 30 pour qu'un tick de minuit ne bascule rien,
+// assez loin de 0 pour ne jamais etre lu « abgelaufen ».
+const inTagen = (n) => {
+  const d = new Date(Date.now() + n * 86400000);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
+const ABLAUF = inTagen(20);
+
+// Les noms et l'echeance du tick sont ECRITS au rapport : un residu se
+// nettoie a la main s'il faut, et on ne le cherche pas a l'aveugle.
+const rapport = { am: new Date().toISOString(), fixtures: { MA_NOM, TYP_NOM, ABLAUF }, etapes: [] };
 function bildSur(nom, page) { return bild(nom, page).catch((e) => { rapport["bild_echec_" + nom] = String((e && e.message) || e); }); }
+
+// 03.09.2026 — LE SOL SE REND DANS UN `finally`, JAMAIS DANS LE CHEMIN
+// HEUREUX SEUL. La sonde ecrit en production (un Mitarbeiter, un type, un
+// document) ; une interruption au milieu laissait tout cela derriere elle
+// sans que rien ne le dise. `page` vit donc hors du `try`.
+let page = null;
 
 async function lireVerwaltung(page, typNom, maNom, maIdConnu) {
   return page.evaluate(async (typNom, maNom, maIdConnu) => {
@@ -55,7 +114,8 @@ async function lireVerwaltung(page, typNom, maNom, maIdConnu) {
     const s = repS && repS.value ? JSON.parse(repS.value) : {};
     const typ = (v.dokumentTypen || []).find((t) => t.name === typNom);
     const ma = (s.mitarbeiter || []).find((m) => m.name === maNom || (maIdConnu && m.id === maIdConnu));
-    const docsDuType = typ ? (v.maDokumente || []).filter((d) => d.typId === typ.id && !d.deletedAt) : [];
+    const tousDuType = typ ? (v.maDokumente || []).filter((d) => d.typId === typ.id) : [];
+    const docsDuType = tousDuType.filter((d) => !d.deletedAt);
     return {
       mitarbeiterAnzahl: (s.mitarbeiter || []).length,
       maPresent: !!ma,
@@ -65,6 +125,16 @@ async function lireVerwaltung(page, typNom, maNom, maIdConnu) {
       typId: typ ? typ.id : null,
       docsDuTypeAnzahl: docsDuType.length,
       docsDuType: docsDuType.map((d) => ({ id: d.id, mitarbeiterId: d.mitarbeiterId, deletedAt: d.deletedAt || null })),
+      // 03.09.2026, n°430 — RIEN N'EST DETRUIT, DONC RIEN NE DOIT DISPARAITRE
+      // DE LA LECTURE. Le filtre `!deletedAt` d'origine rendait l'archive
+      // INVISIBLE : la sonde aurait lu « 0 document » et n'aurait pas su
+      // distinguer « archive proprement » de « efface en douce ». Les deux
+      // se lisent desormais, et l'archive nomme son motif.
+      docsDuTypeArchiviert: tousDuType.filter((d) => d.deletedAt).map((d) => ({
+        id: d.id, mitarbeiterId: d.mitarbeiterId, deletedAt: d.deletedAt,
+        archiviertGrund: d.archiviertGrund || null,
+      })),
+      docsDuTypeGesamt: tousDuType.length,
     };
   }, typNom, maNom, maIdConnu || null);
 }
@@ -75,7 +145,7 @@ function baldAbAnzahl(t) {
 }
 
 try {
-  const page = await ecran();
+  page = await ecran();
   const t0 = await text(page);
   rapport.session_ok = t0.includes("Mein Konto") && t0.includes("Showroom");
   if (!rapport.session_ok) throw new Error("le menu lateral (Mein Konto/Showroom) n'est pas rendu — session absente");
@@ -265,19 +335,25 @@ try {
 
   const apresSuppressionMa = await lireVerwaltung(page, TYP_NOM, MA_NOM, MA_ID);
   rapport.apres_suppression_mitarbeiter = apresSuppressionMa;
-  rapport.etapes.push({ pas: "mitarbeiter_supprime", ok: !apresSuppressionMa.maPresent
+  // 03.09.2026, n°430 — CE QUI S'ATTEND ICI EST L'INVERSE DE 2026-08-29 :
+  // le document ne survit plus vivant, il est ARCHIVE (deletedAt pose,
+  // motif « mitarbeiter_entfernt ») et il reste LISIBLE. « Rien n'est
+  // detruit » se mesure : docsDuTypeGesamt ne bouge pas.
+  rapport.etapes.push({ pas: "mitarbeiter_supprime_documents_archives", ok: !apresSuppressionMa.maPresent
     && apresSuppressionMa.mitarbeiterAnzahl === avant.mitarbeiterAnzahl
-    && apresSuppressionMa.docsDuTypeAnzahl === 1
-    && apresSuppressionMa.docsDuType[0] && apresSuppressionMa.docsDuType[0].deletedAt === null });
+    && apresSuppressionMa.docsDuTypeAnzahl === 0
+    && apresSuppressionMa.docsDuTypeGesamt === 1
+    && apresSuppressionMa.docsDuTypeArchiviert.length === 1
+    && apresSuppressionMa.docsDuTypeArchiviert[0].archiviertGrund === "mitarbeiter_entfernt" });
 
-  // -------- 5) LE DOCUMENT SURVIT-IL, ORPHELIN, DANS L'ECHEANCIER ? --------
+  // -------- 5) L'ALARME REDESCEND-ELLE, LE DOCUMENT CESSE-T-IL D'APPELER ? --------
   const okNavDok3 = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Scheine");
   if (!okNavDok3) throw new Error("re-navigation (2) 'Dokumente & Scheine' a echoue");
   await stabil(page, { minMs: 600 });
   const tApresSuppression = await text(page);
   rapport.baldAb_apres_suppression = baldAbAnzahl(tApresSuppression);
   rapport.baldAb_ligne_orpheline = (tApresSuppression.match(new RegExp("[^\\n]*" + TYP_NOM + "[^\\n]*", "g")) || []);
-  await bildSur("r07-a10c-05-echeance-orpheline.jpeg", page);
+  await bildSur("r07-a10c-05-echeance-retombee.jpeg", page);
 
   const orphelinConfirme = await page.evaluate((maId) => {
     // Le select "UNTERLAGENKASTEN — JE MITARBEITER" liste-t-il encore le Mitarbeiter supprime ?
@@ -288,12 +364,17 @@ try {
   }, MA_ID);
   rapport.orphelin_confirme = orphelinConfirme;
 
-  rapport.etapes.push({ pas: "document_orphelin_visible_dans_echeance", ok:
-    rapport.baldAb_apres_suppression === rapport.baldAb_apres_depot // le compteur ne redescend PAS
-    && rapport.baldAb_ligne_orpheline.some((l) => l.includes("nicht mehr vorhanden"))
+  // 03.09.2026, n°430 — L'ALARME REDESCEND. Le compteur revient a sa valeur
+  // d'avant le depot, plus aucune ligne du type ne subsiste dans
+  // « LÄUFT DEMNÄCHST AB », et le Mitarbeiter a bien quitte le select
+  // (ce dernier point etait deja vrai avant la reparation : on le garde,
+  // c'est lui qui prouve qu'aucun ecran ne menait plus au document).
+  rapport.etapes.push({ pas: "echeance_retombee_apres_cascade", ok:
+    rapport.baldAb_apres_suppression === (rapport.baldAb_avant ?? 0)
+    && rapport.baldAb_ligne_orpheline.length === 0
     && !orphelinConfirme.select_contient_encore_le_ma });
 
-  // -------- 6) LE TYPE RESTE-T-IL BLOQUE A LA SUPPRESSION POUR TOUJOURS ? --------
+  // -------- 6) LE TYPE EST-IL REDEVENU SUPPRIMABLE ? --------
   const okNavDok4 = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Scheine");
   if (!okNavDok4) throw new Error("re-navigation (3) 'Dokumente & Scheine' a echoue");
   await stabil(page, { minMs: 400 });
@@ -318,19 +399,27 @@ try {
     return true;
   });
   if (!okConfirmeTyp) throw new Error("confirmation (suppression type) impossible");
-  // Capture IMMEDIATE : le toast de refus est transitoire (App.jsx l.422, 2600 ms).
+  // Capture IMMEDIATE : le toast est transitoire (App.jsx, 2600 ms). On
+  // guette les DEUX phrases — le refus d'hier (« Noch N Dokumente … erst
+  // entfernen ») et l'acquittement d'aujourd'hui — pour que la sonde
+  // NOMME le monde qu'elle a trouve au lieu de le supposer.
   const tTentativeTyp = await text(page);
   rapport.toast_refus_type_texte = tTentativeTyp.match(/Noch\s*\d+\s*Dokument[^\n.]*|[^\n]*erst entfernen[^\n]*/i)?.[0] || null;
-  await bildSur("r07-a10c-06-type-bloque.jpeg", page);
-  await stabil(page, { minMs: 300 });
+  rapport.toast_type_geloescht = /Dokumenttyp gelöscht/.test(tTentativeTyp);
+  await bildSur("r07-a10c-06-type-supprimable.jpeg", page);
+  await stabil(page, { minMs: 400 });
 
   const final = await lireVerwaltung(page, TYP_NOM, MA_NOM, MA_ID);
   rapport.final = final;
-  rapport.etapes.push({ pas: "type_definitivement_bloque", ok:
-    final.typPresent && final.docsDuTypeAnzahl === 1 && !!rapport.toast_refus_type_texte });
+  // 03.09.2026, n°430 — le type n'est plus verrouille par un document dont
+  // le porteur n'existe plus : il part, et il n'y a plus AUCUN refus.
+  rapport.etapes.push({ pas: "type_redevenu_supprimable", ok:
+    !final.typPresent && !rapport.toast_refus_type_texte });
 
-  rapport.hypothese_confirmee = rapport.etapes.every((e) => e.ok);
-  rapport.verdict = rapport.hypothese_confirmee ? "DEFAUT_CONFIRME" : "A_EXAMINER";
+  rapport.cascade_confirmee = rapport.etapes.every((e) => e.ok);
+  // Le verdict ne dit plus « DEFAUT_CONFIRME » : ce que cette sonde garde
+  // desormais est une REPARATION (n°430). Vert quand la cascade tient.
+  rapport.verdict = rapport.cascade_confirmee ? "VERT" : "A_EXAMINER";
   rapport.erreurs_console = fehler.slice();
   console.log(JSON.stringify(rapport, null, 2));
 } catch (e) {
@@ -339,6 +428,21 @@ try {
   console.log(JSON.stringify(rapport, null, 2));
   process.exitCode = 1;
 } finally {
+  // 03.09.2026 — L'ETAT DU SOL, LU ET NOMME AVANT DE FERMER. On ne devine
+  // pas ce qui reste : on le RELIT. Ce qui subsiste est ecrit noir sur
+  // blanc, avec les noms exacts — un residu qu'on ne sait pas nommer est
+  // un residu que personne ne nettoiera. La lecture elle-meme ne peut pas
+  // faire echouer la fermeture : son erreur est CONSIGNEE, jamais avalee.
+  if (page) {
+    try {
+      const reste = await lireVerwaltung(page, TYP_NOM, MA_NOM);
+      rapport.sol_final = reste;
+      rapport.residu_a_nettoyer = (reste.maPresent || reste.typPresent || reste.docsDuTypeGesamt > 0)
+        ? { mitarbeiter: reste.maPresent ? MA_NOM : null, typ: reste.typPresent ? TYP_NOM : null,
+            dokumente: reste.docsDuTypeGesamt }
+        : null;
+    } catch (e) { rapport.sol_final_lecture_echec = String((e && e.message) || e); }
+  }
   const cible = join(repo, "docs", "AUTOPILOT", "V10", "R07-A10-MITARBEITER-MIT-DOKUMENTEN.json");
   writeFileSync(cible, JSON.stringify(rapport, null, 1), "utf8");
   await schliessen();

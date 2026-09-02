@@ -14,11 +14,23 @@
 //  taux, ni une heure, ni une validation. Elle ouvre Lohn (automatisch),
 //  attend que l'ecran se TAISE, et rend le tableau tel quel.
 //
+//  03.09.2026, K-1414 · ELLE CHOISIT SON MOIS AVANT DE LIRE. Elle notait le
+//  libelle du mois (`BÜRO-STUNDEN · <mois>`) et n'en faisait RIEN : le jour
+//  ou l'ecran n'ouvre pas sur le mois attendu, « identique au centime »
+//  compare deux mois differents — une cecite d'instrument prise pour un fait.
+//  Mesure faite ce jour dans src : l'onglet Büro porte son PROPRE mois,
+//  `useState(monthKey(new Date()))` servi par un `input[type=month]`
+//  (src/modules/lohn/components/BueroTab.jsx:27 et :170) — et NON la barre
+//  `.mp` du Lohn-Monat. L'outil partage scripts/v10/schirm/lohn-monat-suchen.mjs
+//  recule dans la barre `.mp` : il ne mord pas ici, le geste vit donc en clair
+//  plus bas. Le mois voulu se lit A L'HORLOGE (K-1417), jamais en dur.
+//
 //  Usage : node scripts/v10/oeil/n370-lohn-monat-lesen.mjs --rolle lohn
+//          [--monat 2026-09]   defaut : le mois courant, lu a l'horloge
 // ============================================================
 import puppeteer from "puppeteer-core";
 import { execFileSync } from "node:child_process";
-import { writeFileSync, readFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { homedir, tmpdir } from "node:os";
@@ -31,6 +43,15 @@ const repo = join(ici, "..", "..", "..");
 const COFFRE = join(homedir(), "JosanV10", "rollen-konten.credential.xml");
 const iR = process.argv.indexOf("--rolle");
 const ROLLE = iR > 0 ? process.argv[iR + 1] : "lohn";
+// 03.09.2026 · LE MOIS SE LIT A L'HORLOGE. Aucune date en dur ici : le mois
+// courant est calcule au lancement, et `--monat 2026-08` ne sert qu'a
+// re-mesurer un mois passe a la main. Format `YYYY-MM`, celui de
+// `input[type=month]` — insensible a la langue de l'ecran (six langues).
+const iM = process.argv.indexOf("--monat");
+const jetzt = new Date();
+const MONAT = iM > 0 && /^\d{4}-\d{2}$/.test(process.argv[iM + 1] || "")
+  ? process.argv[iM + 1]
+  : jetzt.getFullYear() + "-" + String(jetzt.getMonth() + 1).padStart(2, "0");
 
 function geheimnis() {
   const pw = execFileSync("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command",
@@ -80,7 +101,14 @@ try {
   await page.keyboard.sendCharacter(konto.mail);
   await page.focus("input[type=password]");
   await page.keyboard.sendCharacter(pw);
-  await page.evaluate(() => document.querySelector("form button[type=submit]").click());
+  // 03.09.2026 · le bouton absent se NOMME. `querySelector(...).click()` sur
+  // un ecran de connexion qui a bouge rendait « Cannot read properties of
+  // null » — une panne d'instrument deguisee en panne d'app.
+  await page.evaluate(() => {
+    const b = document.querySelector("form button[type=submit]");
+    if (!b) throw new Error("bouton de connexion introuvable (form button[type=submit])");
+    b.click();
+  });
   let dedans = false;
   for (let i = 0; i < 40 && !dedans; i++) {
     await new Promise((s) => setTimeout(s, 900));
@@ -89,10 +117,14 @@ try {
   if (!dedans) throw new Error("la connexion de " + konto.mail + " n'aboutit pas");
   await stabil();
 
+  // 03.09.2026 · `[data-view]` et `[data-v]` n'existent NULLE PART dans src
+  // (verifie ce jour, `grep -rn "data-view" src/` : aucune ligne). Seul le
+  // libelle ouvrait donc la vue ; l'attribut mort partait en promesse. Le
+  // menu est bati sur des libelles passes par `tt` (src/legacy/App.jsx:1294),
+  // et c'est ce libelle qu'on cherche.
   const ouvert = await page.evaluate(() => {
-    const c = [...document.querySelectorAll("[data-view],[data-v],button,a,li")]
-      .find((e) => (e.getAttribute("data-view") || e.getAttribute("data-v")) === "lohnauto"
-        || /^\s*Lohn\s*\(automatisch\)\s*$/i.test(e.innerText || ""));
+    const c = [...document.querySelectorAll("button,a,li")]
+      .find((e) => /^\s*Lohn\s*\(automatisch\)\s*$/i.test(e.innerText || ""));
     if (!c) return false;
     c.click(); return true;
   });
@@ -108,6 +140,36 @@ try {
   rapport.buero_tab_geklickt = ongOk;
   await stabil();
 
+  // ---- LE MOIS, CHOISI AVANT LA LECTURE (K-1414, 03.09.2026).
+  // L'onglet Büro tient son mois dans un `input[type=month]` (BueroTab.jsx:170).
+  // On lit d'abord OU l'ecran a atterri, puis on le pose sur le mois voulu —
+  // et seulement s'il differe. Poser une valeur sur un champ controle par
+  // React demande le setter natif + un evenement `input` : sans lui React
+  // reecrit son ancienne valeur au rendu suivant, et la sonde croirait avoir
+  // choisi. Ce n'est PAS une ecriture en production : le mois est un etat
+  // d'ecran, rien ne part vers la base.
+  rapport.monat_soll = MONAT;
+  rapport.monat_wahl = await page.evaluate((soll) => {
+    const inp = document.querySelector("input[type=month]");
+    if (!inp) return { feld: false, vorher: null, nachher: null };
+    const vorher = inp.value;
+    if (vorher === soll) return { feld: true, vorher, nachher: vorher, gesetzt: false };
+    const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+    setter.call(inp, soll);
+    inp.dispatchEvent(new Event("input", { bubbles: true }));
+    inp.dispatchEvent(new Event("change", { bubbles: true }));
+    return { feld: true, vorher, nachher: inp.value, gesetzt: true };
+  }, MONAT);
+  if (rapport.monat_wahl.gesetzt) await stabil();
+  rapport.monat_gewaehlt = await page.evaluate(() => {
+    const inp = document.querySelector("input[type=month]");
+    return inp ? inp.value : null;
+  });
+  // Le verdict de l'instrument sur lui-meme : si le mois lu n'est pas le mois
+  // voulu, tout ce qui suit parle d'un AUTRE mois — le rapport le dit, il ne
+  // laisse pas le lecteur le deviner.
+  rapport.monat_stimmt = rapport.monat_gewaehlt === MONAT;
+
   const t = await page.evaluate(() => document.body.innerText || "");
   const i = t.indexOf("MITARBEITER");
   rapport.tabelle = i >= 0 ? t.slice(i, i + 1400) : null;
@@ -117,14 +179,22 @@ try {
   rapport.konsole = konsole;
   await page.screenshot({ path: join(repo, "docs/AUTOPILOT/V10/v10-n370-monat-" + ROLLE + ".jpeg"), type: "jpeg", quality: 72 });
   console.log("colonnes euro : " + rapport.spalten_euro + " · verrou nomme : " + rapport.gesperrt_hinweis
-    + " · mois : " + rapport.monat);
+    + " · mois voulu " + MONAT + " · mois ouvert " + rapport.monat_gewaehlt
+    + (rapport.monat_stimmt ? "" : "  ⚠ MOIS NON ATTEINT — la lecture ci-dessous parle d'un autre mois")
+    + " · libelle : " + rapport.monat);
   console.log("--- TABLEAU ---\n" + (rapport.tabelle || "(MITARBEITER introuvable)"));
   console.log("console : " + konsole.length + " erreur(s)");
 } catch (e) {
   rapport.fehler = String(e).slice(0, 300);
   console.log("ERREUR : " + rapport.fehler);
 } finally {
-  writeFileSync(join(repo, "docs/AUTOPILOT/V10/N370-MONAT-" + ROLLE.toUpperCase() + ".json"),
-    JSON.stringify(rapport, null, 1), "utf8");
-  await nav.close();
+  // 03.09.2026 · le navigateur se ferme MEME si l'ecriture du rapport casse :
+  // un `writeFileSync` qui echoue (dossier absent, disque plein) laissait un
+  // Chrome headless vivant, et le couloir suivant mourait sur « browser is
+  // already running ». Les deux gestes sont donc separes, le second inconditionnel.
+  try {
+    writeFileSync(join(repo, "docs/AUTOPILOT/V10/N370-MONAT-" + ROLLE.toUpperCase() + ".json"),
+      JSON.stringify(rapport, null, 1), "utf8");
+  } catch (e) { console.log("rapport NON ecrit : " + String(e).slice(0, 200)); }
+  await nav.close().catch((e) => console.log("fermeture du navigateur : " + String(e).slice(0, 120)));
 }

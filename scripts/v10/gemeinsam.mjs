@@ -3,9 +3,26 @@
 //  poste, le serveur local de build, l'attente HTTP. Zéro dépendance
 //  neuve, zéro conflit avec la campagne (jamais son profil, jamais son
 //  serveur partagé).
+//
+//  ÉTAT AU 03.09.2026 (nuit) — ce que ce fichier doit savoir de l'app,
+//  parce que ses lectures d'écran en dépendent :
+//   · la nuit du 02.09, HORS moteur, 32 agents de mesure ont déposé 245
+//     défauts (73 graves, registre K-1452..K-1524 ; le dossier des règles
+//     K-1525 est clos par K-1542, Wilfrid a retenu toutes les
+//     recommandations), puis 45 agents de réparation en ont réparé la
+//     quasi-totalité (docs/AUTOPILOT/V10/AGENTEN-BILAN-2026-09-02.md) ;
+//   · les bancs de ces agents (`src/**/__tests__/agenten-<territoire>-*.test.js`)
+//     prouvent un défaut par `it.fails(...)` : le test PASSE tant que le
+//     défaut vit et se RETOURNE en `it(...)` à la réparation. Un bilan
+//     vitest compte donc des « expected fail » qui ne sont PAS des rouges
+//     — aucun outil ne doit les lire comme des échecs ;
+//   · Q06/Q41 : un compte SANS profil connu (KEIN_PROFIL) ouvre « konto »,
+//     jamais le menu du master. Sa barre latérale est RENDUE mais VIDE
+//     (`ansichtenVon` rend [] → `NAV` vide, App.jsx l.1416-1417) : voir
+//     `menueBefund`, qui cesse d'attendre un menu qui ne viendra pas.
 // ============================================================
 import { existsSync } from "node:fs";
-import { join } from "node:path";
+import { isAbsolute, join } from "node:path";
 import { homedir } from "node:os";
 import { spawn } from "node:child_process";
 
@@ -19,9 +36,27 @@ import { spawn } from "node:child_process";
 //  c'est le profil maitre. Tout outil navigateur passe par ICI — jamais
 //  un chemin en dur — pour qu'un mesureur ne marche jamais sur le
 //  navigateur d'un autre.
+//
+//  K-0997 (02.09 au soir) — UN PROFIL SE DONNE EN CHEMIN ABSOLU.
+//  La variable était rendue TELLE QUELLE. Un appelant qui y mettait un
+//  chemin RELATIF (« R08 », « Users/wilfr/JosanV10/profil ») faisait
+//  ouvrir le couloir à Chrome depuis le cwd du worker, c'est-à-dire à la
+//  RACINE du dépôt : les dossiers `R08/` et `UserswilfrJosanV10profil/`
+//  y sont nés, la garde d'arbre de la Porte les a comptés comme un
+//  mouvement de l'arbre, et `.gitignore` (l.53-54) a dû les écarter
+//  après coup. Le nom seul suffit désormais : `profilPfad()` le range
+//  sous `~/JosanV10/couloirs/` — l'emplacement du pool
+//  (`oeil/profil-couloir.mjs` l.34) — et ne rend JAMAIS un relatif.
 // ============================================================
 export function profilPfad() {
-  return process.env.JOSAN_V10_PROFIL || join(homedir(), "JosanV10", "profil");
+  const donne = (process.env.JOSAN_V10_PROFIL || "").trim();
+  if (!donne) return join(homedir(), "JosanV10", "profil");
+  if (isAbsolute(donne)) return donne;
+  // Un relatif n'est pas corrigé en silence : on le range où le pool range
+  // les siens, et on le dit, pour que l'appelant fautif soit réparable.
+  const range = join(homedir(), "JosanV10", "couloirs", donne.replace(/^[./\\]+/, "").replace(/[/\\]+/g, "-"));
+  console.error(`[gemeinsam] JOSAN_V10_PROFIL etait RELATIF ("${donne}") — K-0997 : range sous ${range}`);
+  return range;
 }
 
 export function chromePfad() {
@@ -34,26 +69,56 @@ export function chromePfad() {
   return p;
 }
 
-export async function attendreHttp(url, essais = 40) {
+// 03.09 — UNE ATTENTE SANS PLAFOND N'EST PAS UNE ATTENTE. `fetch` sans
+// signal peut rester en vol indéfiniment (port filtré, DNS qui pend) :
+// la boucle avait bien 40 tours, mais un seul tour pouvait ne jamais
+// finir, et l'outil restait figé sans rien dire. Chaque tour porte
+// désormais sa propre limite, et l'échec garde son dernier motif — un
+// `catch {}` muet ne dit ni « refusé » ni « expiré ».
+export async function attendreHttp(url, essais = 40, proTryMs = 2000) {
+  let dernier = null;
   for (let i = 0; i < essais; i++) {
-    try { const r = await fetch(url); if (r.status < 500) return true; } catch { }
-    await new Promise((res) => setTimeout(res, 250));
+    try {
+      const r = await fetch(url, { signal: AbortSignal.timeout(proTryMs) });
+      if (r.status < 500) return true;
+      dernier = `HTTP ${r.status}`;
+    } catch (e) { dernier = String((e && e.message) || e); }
+    await warten(250);
   }
+  attendreHttp.dernierGrund = dernier;   // lisible par l'appelant qui rapporte
   return false;
 }
 
 /** Démarre vite preview sur le build existant ; rend null si un serveur
- *  écoute déjà (il est alors réutilisé et ne sera pas arrêté ici). */
+ *  écoute déjà (il est alors réutilisé et ne sera pas arrêté ici).
+ *
+ *  03.09 — LE PORT SE LIT DANS `base`, IL NE SE SUPPOSE PAS. Le port
+ *  4173 était en dur pendant que l'appelant pouvait donner son URL
+ *  (`schirm.mjs` l.61 : `--url`). Qui lançait sur un autre port voyait
+ *  « Le serveur local n'a pas repondu » — un diagnostic faux : le
+ *  serveur répondait, ailleurs. */
 export async function serveurLocal(repo, base) {
   if (await attendreHttp(base, 2)) return null;
   if (!existsSync(join(repo, "dist", "index.html"))) {
     throw new Error("dist/ absent. Lancer d'abord: npm run build");
   }
+  let port = "4173";
+  try { port = new URL(base).port || (new URL(base).protocol === "https:" ? "443" : "80"); }
+  catch { throw new Error(`Adresse locale illisible : ${base}`); }
   const vite = join(repo, "node_modules", "vite", "bin", "vite.js");
-  const s = spawn(process.execPath, [vite, "preview", "--port", "4173", "--strictPort"], {
+  const s = spawn(process.execPath, [vite, "preview", "--port", port, "--strictPort"], {
     cwd: repo, stdio: "ignore",
   });
-  if (!(await attendreHttp(base))) { s.kill(); throw new Error("Le serveur local n'a pas repondu."); }
+  // Sans écouteur, un spawn qui échoue (node introuvable) lève un
+  // « unhandled error event » et tue l'outil au lieu de le renseigner.
+  let demarrageFehler = null;
+  s.on("error", (e) => { demarrageFehler = String((e && e.message) || e); });
+  if (!(await attendreHttp(base))) {
+    s.kill();
+    throw new Error(`Le serveur local n'a pas repondu sur ${base} (port ${port})`
+      + `${demarrageFehler ? ` — vite: ${demarrageFehler}` : ""}`
+      + `${attendreHttp.dernierGrund ? ` — dernier: ${attendreHttp.dernierGrund}` : ""}`);
+  }
   return s;
 }
 
@@ -247,9 +312,19 @@ export async function sitzungAmSchirm(page, opts = {}) {
   let vue = null;
   let zustand = "unentschieden";
   let profilwahlDurchschritten = false;
+  // 03.09 — UN ÉCRAN ILLISIBLE N'EST PAS UN ÉCRAN INDÉCIS. Le `catch {}`
+  // muet rendait le même « l'ecran n'a pas fini de se poser » qu'une page
+  // simplement lente, que la page soit fermée, plantée ou en navigation.
+  // La dernière erreur de lecture est gardée et rendue avec le constat :
+  // elle nomme l'INSTRUMENT au lieu d'accuser l'app.
+  let lesefehler = null;
+  let leseVersuche = 0;
+  let leseFehlschlaege = 0;
 
   while (Date.now() - depart < sekunden * 1000) {
-    try { vue = await schirmLesen(page); } catch { /* re-rendu ou navigation en cours */ }
+    leseVersuche += 1;
+    try { vue = await schirmLesen(page); lesefehler = null; }
+    catch (e) { leseFehlschlaege += 1; lesefehler = String((e && e.message) || e); }  // re-rendu ou navigation en cours
     zustand = schirmDeutung(vue);
 
     if (zustand === "profilwahl" && aufProfilwahl && !profilwahlDurchschritten) {
@@ -268,15 +343,43 @@ export async function sitzungAmSchirm(page, opts = {}) {
       formularSeit = null;
     }
     const urteil = schirmUrteil(zustand);
-    if (urteil.gesetzt) return { ...urteil, zustand, sekunden: seit(), gesehen: vue, profilwahlDurchschritten };
+    if (urteil.gesetzt) return { ...urteil, zustand, sekunden: seit(), gesehen: vue, profilwahlDurchschritten, lesefehler };
     await warten(takt);
   }
 
+  // Toutes les lectures ont échoué : le verdict porte sur l'instrument.
+  const nieGelesen = leseVersuche > 0 && leseFehlschlaege === leseVersuche;
   return {
-    gesetzt: false, lebt: false, zustand, sekunden: seit(), gesehen: vue, profilwahlDurchschritten,
-    grund: `l'ecran n'a pas fini de se poser en ${sekunden} s (dernier etat lu : ${zustand})`,
+    gesetzt: false, lebt: false, zustand, sekunden: seit(), gesehen: vue, profilwahlDurchschritten, lesefehler,
+    grund: nieGelesen
+      ? `l'ecran n'a JAMAIS pu etre lu en ${sekunden} s (${leseFehlschlaege}/${leseVersuche} lectures en erreur) — derniere erreur : ${lesefehler}`
+      : `l'ecran n'a pas fini de se poser en ${sekunden} s (dernier etat lu : ${zustand}`
+        + `${lesefehler ? `, derniere lecture en erreur : ${lesefehler}` : ""})`,
   };
 }
+
+// ============================================================
+//  LE MOIS COURANT SE LIT À L'HORLOGE, ET DANS LE FUSEAU DE L'APP.
+//
+//  03.09 — trois fois le même prix payé, chaque fois plus court : une
+//  sonde a d'abord écrit « 2026-08 » à la main (vrai le jour dit, faux
+//  le 1er septembre à minuit : deux sondes du Lohn ROUGES le 02.09 au
+//  matin sans qu'une ligne d'app ait bougé), puis a lu
+//  `new Date().toISOString().slice(0,7)` — de l'UTC, alors que l'app
+//  calcule sa clé en heure LOCALE (src/lib/dates.js#monthKey :
+//  getFullYear/getMonth) : entre 00 h et 02 h le 1er d'un mois (CEST =
+//  UTC+2) les deux ne nomment pas le même mois.
+//
+//  Le geste juste vit ICI, une fois, pour que la prochaine sonde n'ait
+//  pas à le redécouvrir : il était recopié dans `proben/`
+//  (lohn-bord-mois-vide-taux-null.schirm.mjs l.58). Le CHOIX du mois à
+//  l'écran, lui, n'est pas de ce fichier : il appartient à
+//  `schirm/lohn-monat-suchen.mjs` (monatMitZeileSuchen,
+//  monatSuchenNachLabel), et la barre des mois porte TOUJOURS le mois
+//  courant depuis K-1417.
+// ============================================================
+export const monatSchluessel = (d = new Date()) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
 
 // ============================================================
 //  NAVIGUER PAR LE TEXTE — pour les sondes SCHIRM « sitzung ».
@@ -321,15 +424,40 @@ export async function wartenAuf(page, pruefung, sekunden = 45, pas = 500) {
 
 /** Le menu latéral est FINI de se rendre : son DERNIER groupe est là.
  *  C'est le groupe TEAM — « Mein Konto » puis « Showroom »
- *  (src/legacy/App.jsx l.1231) — et les profils de la Disposition le
- *  portent tous (DISPO_ALLOW donne `konto` et `showroom` à chacun).
- *  Quand il est là, tout ce qui le précède est déjà rendu : on peut
- *  cliquer dans le menu sans viser un élément qui n'existe pas encore. */
+ *  (`NAVG`, src/legacy/App.jsx l.1259 s., dernière entrée) — et les
+ *  profils de la Disposition le portent tous (DISPO_ALLOW donne `konto`
+ *  et `showroom` à chacun). Quand il est là, tout ce qui le précède est
+ *  déjà rendu : on peut cliquer dans le menu sans viser un élément qui
+ *  n'existe pas encore.
+ *
+ *  DEUX RÉSERVES, RELUES LE 03.09 sur le src :
+ *   · les libellés passent par `tt(lbl)` (App.jsx l.1642) : ce repère ne
+ *     vaut qu'en allemand, la langue du profil V10 ;
+ *   · un profil SANS droits ne le porte pas du tout — `NAV` est filtré
+ *     par `ansichtenVon(drole)` (l.1416-1417) et rend [] pour
+ *     KEIN_PROFIL (Q06/Q41). Attendre ce groupe-là est alors une attente
+ *     de 45 s sur un fait qui ne viendra jamais : voir `menueBefund`. */
 export async function wartenAufMenue(page, sekunden = 45) {
   return wartenAuf(page, () => {
-    const t = document.body.innerText;
+    const t = (document.body && document.body.innerText) || "";
     return t.includes("Mein Konto") && t.includes("Showroom");
   }, sekunden);
+}
+
+/** Ce que la barre latérale PORTE, à l'instant. Lecture brute, sans
+ *  jugement — `menueBefund` la nomme. */
+export async function menueLesen(page) {
+  return page.evaluate(() => {
+    const nav = document.querySelector("nav.side-nav");
+    const t = (document.body && document.body.innerText) || "";
+    return {
+      seitenleiste: !!nav,
+      gruppen: nav ? nav.querySelectorAll(".side-grp").length : 0,
+      eintraege: nav ? nav.querySelectorAll(".side-grp-items button").length : 0,
+      profilwahl: !!document.querySelector(".pw-h1"),
+      teamGruppe: t.includes("Mein Konto") && t.includes("Showroom"),
+    };
+  });
 }
 
 /** n°387, second visage — L'ECRAN EST-IL SEULEMENT CLIQUABLE ?
@@ -342,28 +470,109 @@ export async function wartenAufMenue(page, sekunden = 45) {
  *  celle-ci a echoue aussi — deux rouges, une seule cause, et un couplage
  *  que personne n'avait ecrit. Chaque sonde se rend donc son propre sol. */
 export async function menueBereit(page, sekunden = 45, profil = "Administrator") {
-  if (await wartenAufMenue(page, 3)) return true;
-  const surChoix = await wartenAuf(page, () => !document.querySelector(".side-nav"), 10);
-  if (surChoix) await klickText(page, profil);
-  return wartenAufMenue(page, sekunden);
+  return (await menueBefund(page, sekunden, profil)).bereit;
 }
 
+/** 03.09 — LE MÊME GESTE, MAIS IL DIT POURQUOI IL ÉCHOUE.
+ *
+ *  Deux réparations, mesurées sur le src de cette nuit :
+ *
+ *  1) « PAS DE BARRE » N'EST PAS « ÉCRAN DE CHOIX ». Le geste testait
+ *     `!document.querySelector(".side-nav")` et en concluait « Profil
+ *     wählen » : une app encore en train de charger répondait vrai, la
+ *     sonde cliquait un texte absent, et l'échec du clic était jeté. La
+ *     porte du profil a un repère à elle, `.pw-h1` (App.jsx l.1314) —
+ *     c'est LUI qu'on attend, et le clic manqué est désormais nommé.
+ *
+ *  2) Q06/Q41 — UN MENU VIDE EST UN ÉTAT, PAS UNE LENTEUR. Un compte
+ *     sans profil connu (KEIN_PROFIL) rend bien `nav.side-nav`, mais
+ *     `NAV` y est VIDE (`ansichtenVon` rend [], App.jsx l.1416-1417) :
+ *     ni « Mein Konto », ni « Showroom », jamais. L'attente y brûlait
+ *     ses 45 s puis rendait `false` sans motif, et la sonde suivante
+ *     écrivait « le menu ne se rend pas » — un défaut d'application
+ *     inventé à partir d'une décision d'application. On s'arrête dès que
+ *     la barre vide TIENT, et on le dit.
+ *
+ *  NOTE : `KEIN_PROFIL_TEXT` (roles.js l.501) n'est encore rendu par
+ *  aucun JSX ce soir — le fait lisible à l'écran est la barre VIDE, pas
+ *  ce texte. Le jour où l'app l'affichera, il viendra ici en second
+ *  témoin.
+ *
+ *  @returns {{bereit:boolean, grund:string, gesehen:object|null}}
+ */
+export async function menueBefund(page, sekunden = 45, profil = "Administrator") {
+  if (await wartenAufMenue(page, 3)) return { bereit: true, grund: "le groupe TEAM est rendu : le menu est complet", gesehen: null };
+
+  const surChoix = await wartenAuf(page, () => !!document.querySelector(".pw-h1"), 10);
+  let geklickt = null;
+  if (surChoix) {
+    geklickt = await klickText(page, profil);
+    if (!geklickt) {
+      return {
+        bereit: false, gesehen: await menueLesen(page).catch(() => null),
+        grund: `l'ecran « Profil wählen » est rendu mais aucune tuile ne porte « ${profil} » — le profil demande n'existe pas pour ce compte`,
+      };
+    }
+  }
+
+  // On attend le premier des DEUX faits : le menu complet, ou la barre
+  // vide qui tient (Q06/Q41). Sans le second, l'attente est aveugle.
+  const fin = Date.now() + sekunden * 1000;
+  let leerSeit = null;
+  let vue = null;
+  for (;;) {
+    try { vue = await menueLesen(page); } catch { vue = null; }
+    if (vue && vue.teamGruppe) return { bereit: true, grund: "le groupe TEAM est rendu : le menu est complet", gesehen: vue };
+    if (vue && vue.seitenleiste && vue.eintraege === 0 && !vue.profilwahl) {
+      if (leerSeit === null) leerSeit = Date.now();
+      else if (Date.now() - leerSeit >= 2500) {
+        return {
+          bereit: false, gesehen: vue,
+          grund: "Q06/Q41 : la barre laterale est rendue et VIDE — ce compte n'a aucun profil connu (KEIN_PROFIL), l'app ouvre « konto » et ne donne aucun menu. Ce n'est pas un defaut de rendu.",
+        };
+      }
+    } else leerSeit = null;
+    if (Date.now() > fin) break;
+    await warten(500);
+  }
+  return {
+    bereit: false, gesehen: vue,
+    grund: `le menu n'est pas complet apres ${sekunden} s`
+      + `${surChoix ? " (porte du profil traversee)" : " (aucun ecran « Profil wählen » vu)"}`
+      + `${vue ? ` — barre: ${vue.seitenleiste ? "oui" : "non"}, entrees: ${vue.eintraege}` : " — ecran illisible"}`,
+  };
+}
+
+/** 03.09 — LE PLUS PETIT, OUI ; LE PLUS CACHÉ, NON.
+ *  Le tri prenait `a.innerText.length` pendant que le filtre acceptait
+ *  `innerText || textContent` : un élément NON RENDU (innerText vide,
+ *  textContent plein) pesait donc 0 et gagnait le tri à tous les coups.
+ *  Le clic partait sur lui — programmatiquement il « réussit », la sonde
+ *  lisait `true`, et l'écran ne bougeait pas. Le texte servant au tri est
+ *  maintenant celui qui a servi au filtre, et ce qui est rendu passe
+ *  d'abord ; le caché reste en dernier recours (un item de groupe replié
+ *  garde sa boîte, il n'est pas perdu pour autant).
+ *  `label` reste dans la liste des cibles PAR DÉCISION : Q22 — la loi du
+ *  pouce se mesure sur le libellé QUI ACTIVE, pas sur la case seule. */
 export async function klickText(page, txt, { genau = false, tag = null, nth = 0 } = {}) {
   const ok = await page.evaluate((txt, genau, tag, nth) => {
     const sel = tag || "button, a, [role=button], [role=tab], li, div[onclick], summary, label";
-    const els = [...document.querySelectorAll(sel)].filter((e) => {
+    const els = [];
+    for (const e of document.querySelectorAll(sel)) {
       const t = (e.innerText || e.textContent || "").trim();
-      if (!t) return false;
-      return genau ? t === txt : t.includes(txt);
-    });
-    els.sort((a, b) => (a.innerText || "").length - (b.innerText || "").length);
-    const e = els[nth];
-    if (!e) return false;
-    e.scrollIntoView({ block: "center" });
-    e.click();
+      if (!t) continue;
+      if (genau ? t !== txt : !t.includes(txt)) continue;
+      const gerendert = !!(e.offsetParent || e.getClientRects().length);
+      els.push({ e, laenge: t.length, gerendert });
+    }
+    els.sort((a, b) => (b.gerendert - a.gerendert) || (a.laenge - b.laenge));
+    const treffer = els[nth];
+    if (!treffer) return false;
+    treffer.e.scrollIntoView({ block: "center" });
+    treffer.e.click();
     return true;
   }, txt, genau, tag, nth);
-  if (ok) await new Promise((r) => setTimeout(r, 800));
+  if (ok) await warten(800);
   return ok;
 }
 

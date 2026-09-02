@@ -9,11 +9,39 @@
 //  Zéro token, zéro jugement : le Greffier mesure et classe, le
 //  magistrat juge. Usage : node scripts/v10/greffier/greffier.mjs
 //  Sorties : docs/AUTOPILOT/V10/DIGEST.md et VORPHASE.md
+//
+//  ÉTAT AU 03.09.2026 (nuit) — l'en-tête se met à jour, il ne s'efface
+//  pas. Le geste historique (digest + pré-phase) reste ; le geste qui
+//  sert vraiment le moteur est désormais `--naechste`. Cette nuit, HORS
+//  du moteur, 32 agents de mesure ont rapporté 245 défauts (73 graves
+//  confirmés, K-1452..K-1524 ; dossier de règles K-1525 clos par K-1542)
+//  et 45 agents de réparation en ont réparé la quasi-totalité — bilan
+//  AGENTEN-BILAN-2026-09-02.md. Ce que le Greffier en fait : il SERT ces
+//  faits au tick (LAGE_DER_SUITE, en tête de chaque dossier instruit),
+//  pour qu'aucun tick ne relise en « rouge » les `it.fails` des agents
+//  ni ne re-déclare un fait déjà mesuré cette nuit.
 // ============================================================
-import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync, existsSync, writeSync } from "node:fs";
 import { execSync } from "node:child_process";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { horodatage, LAGE_DER_SUITE } from "./instruktion.mjs";
+
+// ---- UNE LIGNE QUE LE SUPERVISEUR DOIT VRAIMENT RECEVOIR (03.09) ----
+//  Le moteur (serie.ps1) lit UNE ligne JSON sur la sortie de `--naechste`
+//  et décide de tout le tick avec. Or sous Windows, quand stdout est un
+//  TUYAU (c'est le cas : PowerShell capture la sortie), Node écrit de
+//  façon ASYNCHRONE — et `process.exit()` n'attend pas la vidange. Un
+//  `console.log(...)` suivi d'un `process.exit(0)` peut donc partir
+//  TRONQUÉ ou vide, et le superviseur lit un JSON cassé : il croit qu'il
+//  n'y a rien à faire. On écrit par `writeSync` sur le descripteur 1,
+//  qui est rendu APRÈS l'écriture réelle. Repli sur le flux normal si le
+//  descripteur refuse (EAGAIN sur certains tuyaux) : mieux vaut la
+//  chance d'être lu que la certitude de ne rien dire.
+const direJson = (obj) => {
+  const s = JSON.stringify(obj) + "\n";
+  try { writeSync(1, s); } catch { process.stdout.write(s); }
+};
 
 // ---- Greffier v2 : l'aiguillage des gestes d'instruction ----
 //   --dossier R01        compile le dossier instruit d'un Revier
@@ -67,10 +95,10 @@ import { fileURLToPath } from "node:url";
       // toutes les comparaisons possibles. SEC a deux passages, comme
       // un Revier ; le reset final attend ce SEC.
       if (stand.schlussphase_migrationen !== "SEC") {
-        console.log(JSON.stringify({
+        direJson({
           typ: "endpruefung", id: "MIGRATIONS",
           dossier: "docs/AUTOPILOT/V10/DOSSIERS/MIGRATIONS-ENDPRUEFUNG.md",
-        }));
+        });
         process.exit(0);
       }
       // LA FIN DE LA CAMPAGNE EXISTE MAINTENANT (29.08). Ce point n'est
@@ -80,13 +108,13 @@ import { fileURLToPath } from "node:url";
       // file momentanement vide. La campagne pouvait donc s'achever sans
       // que personne, jamais, ne l'apprenne — alors que c'est l'instant
       // que Wilfrid attend pour decider du reset final.
-      console.log(JSON.stringify({ typ: "nichts", beendet: true,
-        grund: "plus aucun Revier a mesurer, et l'epreuve finale des migrations est SEC" }));
+      direJson({ typ: "nichts", beendet: true,
+        grund: "plus aucun Revier a mesurer, et l'epreuve finale des migrations est SEC" });
       process.exit(0);
     }
     if (wahl.typ === "revier") {
       const r = instruisDossier(wahl.eintrag);
-      console.log(JSON.stringify({ typ: "revier", revier: wahl.eintrag, dossier: r.fichier }));
+      direJson({ typ: "revier", revier: wahl.eintrag, dossier: r.fichier });
       process.exit(0);
     }
     // Un constat ou une derive : le dossier instruit est compile ici —
@@ -123,9 +151,19 @@ import { fileURLToPath } from "node:url";
         // essai avait ecrit le fichier avec node, donc sans BOM. On le
         // retire ici en plus de ne plus l'ecrire la-bas : deux gardes
         // valent mieux qu'une sur un signal qu'on ne voit pas manquer.
-        const compte = JSON.parse(rf(j(repo2, "docs", "AUTOPILOT", "V10", "TICK-TIMEOUTS.json"), "utf8").replace(/^﻿/, ""));
+        const tf = j(repo2, "docs", "AUTOPILOT", "V10", "TICK-TIMEOUTS.json");
+        // JAMAIS MUET (03.09) : le catch nu rendait 0 pour TOUTE cause —
+        // fichier absent (normal) comme fichier casse (grave). Un compteur
+        // casse effacait donc l'avertissement sans un mot, exactement le
+        // silence que le BOM avait deja produit ci-dessus. L'absence reste
+        // muette parce qu'elle est normale ; tout le reste CRIE sur stderr.
+        if (!ex(tf)) return 0;
+        const compte = JSON.parse(rf(tf, "utf8").replace(/^﻿/, ""));
         return +(compte[e.id] || 0);
-      } catch { return 0; }
+      } catch (err) {
+        console.error(`GREFFIER: TICK-TIMEOUTS.json illisible (${err.message}) — l'avertissement des ticks morts ne peut pas paraitre.`);
+        return 0;
+      }
     })();
     const warnung = tote > 0
       ? [`## ⚠ CE DOSSIER A DEJA TUE ${tote} TICK(S) AU TIMEOUT DE 75 MIN.`,
@@ -140,9 +178,13 @@ import { fileURLToPath } from "node:url";
       : null;
 
     const teile = [
-      `# DOSSIER INSTRUIT · ${wahl.typ.toUpperCase()} ${e.id} — compile le ${new Date().toISOString().slice(0, 16).replace("T", " ")}`,
+      `# DOSSIER INSTRUIT · ${wahl.typ.toUpperCase()} ${e.id} — compile le ${horodatage()} (heure locale)`,
       "",
       ...(warnung ? [warnung] : []),
+      // 03.09 : le meme bloc qu'au dossier d'un Revier — un tick de constat
+      // lance la suite tout autant qu'un mesureur, et lira les memes
+      // « expected fail » des 85 bancs en it.fails ecrits cette nuit.
+      LAGE_DER_SUITE,
       "L'entree du registre, verbatim :",
       "",
       "    " + JSON.stringify(e),
@@ -167,7 +209,7 @@ import { fileURLToPath } from "node:url";
     const sortie2 = j(repo2, "docs", "AUTOPILOT", "V10", "INSTRUIT");
     mk(sortie2, { recursive: true });
     wf(j(sortie2, "ARBEIT.md"), teile.join("\n"), "utf8");
-    console.log(JSON.stringify({ typ: wahl.typ, id: e.id, schluessel: e.schluessel || null, dossier: "docs/AUTOPILOT/V10/INSTRUIT/ARBEIT.md" }));
+    direJson({ typ: wahl.typ, id: e.id, schluessel: e.schluessel || null, dossier: "docs/AUTOPILOT/V10/INSTRUIT/ARBEIT.md" });
     process.exit(0);
   }
 }
@@ -175,7 +217,9 @@ import { fileURLToPath } from "node:url";
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
 const lire = (p) => readFileSync(join(repo, p), "utf8");
-const jour = new Date().toISOString().slice(0, 16).replace("T", " ");
+// 03.09 : l'heure LOCALE, jamais l'UTC — un digest compile a 01h32 dans la
+// nuit portait « la veille » en tete et se lisait comme un rapport perime.
+const jour = horodatage();
 
 // ---- la pré-phase : les lignes OPEN de la file gelée ----
 const file = lire("docs/TEST-ULTIME/RETEST-QUEUE.md").split("\n");
@@ -193,10 +237,28 @@ ouvertes.sort((a, b) => (RANG[a.prio] ?? 9) - (RANG[b.prio] ?? 9) || a.ligne - b
 // ---- l'arbre : l'adoption du worker 88 ----
 // Les modifiés ET les fichiers neufs de src/supabase/scripts : le banc du
 // worker 88 était un fichier neuf non suivi, l'angle mort est corrigé.
-const statut = execSync("git status --short", { cwd: repo, encoding: "utf8" })
-  .split("\n")
-  .filter((l) => /^ ?M /.test(l) || (/^\?\? (src|supabase|scripts)\//.test(l)))
-  .map((l) => l.replace(/^ ?(M|\?\?) +/, "").trim());
+// 03.09, trois corrections mesurees sur ce seul appel :
+//  ① AUCUNE BORNE : un `git status` qui pend (index verrouille par un autre
+//    processus, ce qui arrive quand trois orchestrateurs travaillent en
+//    parallele comme la nuit du 02.09) figeait le digest sans fin et sans
+//    un mot. Borne dure : 30 s, et l'echec se DIT.
+//  ② LE FILTRE ETAIT TROP ETROIT : `/^ ?M /` attrape « M  » et « M », mais
+//    PAS « MM » (modifie, indexe, re-modifie) ni « AM » — precisement
+//    l'etat d'un fichier qu'un tick a touche deux fois. Ces fichiers-la
+//    manquaient donc a la liste d'adoption, qui est justement faite pour
+//    ne rien laisser tomber. On lit les DEUX colonnes de statut de git.
+//  ③ L'ECHEC NE SE TAISAIT PAS, il n'existait pas : sans catch, une seule
+//    faute de git tuait tout le digest. Ici l'arbre devient « inconnu ».
+let statut = [];
+try {
+  statut = execSync("git status --short", { cwd: repo, encoding: "utf8", timeout: 30000, maxBuffer: 16 * 1024 * 1024 })
+    .split("\n")
+    .filter((l) => /^[ MARC][MD] /.test(l) || /^[MARC][ MD] /.test(l) || /^\?\? (src|supabase|scripts)\//.test(l))
+    .map((l) => l.slice(3).trim())
+    .filter(Boolean);
+} catch (e) {
+  console.error(`GREFFIER: l'arbre n'a pas pu etre lu (${e.message}) — la liste d'adoption sera vide, ce qui n'est PAS la preuve d'un arbre propre.`);
+}
 const PROTEGES = [".claude/launch.json", "package.json", "package-lock.json"];
 const adoption = statut.filter((f) => !PROTEGES.includes(f));
 
@@ -206,15 +268,42 @@ const dossiers = readdirSync(join(repo, "docs", "AUTOPILOT", "V10", "DOSSIERS"))
 const rediges = dossiers.filter((f) => lire(`docs/AUTOPILOT/V10/DOSSIERS/${f}`).includes("ETAT : REDIGE")).length;
 
 // ---- les gardes et la Porte : derniers rapports ----
-const lireJson = (p) => (existsSync(join(repo, p)) ? JSON.parse(lire(p)) : null);
+// 03.09 : le BOM de PowerShell et le rapport tronque, deux fois payes
+// ailleurs dans ce fichier, n'avaient jamais ete reportes ici. `JSON.parse`
+// A NU : un seul rapport d'organe casse — et ils sont ecrits pendant qu'un
+// organe tourne, donc parfois a moitie — faisait tomber TOUT le digest,
+// VORPHASE comprise. On retire le BOM, et un fichier illisible se DIT au
+// lieu de tuer la page ou de se faire passer pour un organe absent.
+const lireJson = (p) => {
+  if (!existsSync(join(repo, p))) return null;
+  try { return JSON.parse(lire(p).replace(/^﻿/, "")); } catch (e) {
+    console.error(`GREFFIER: ${p} illisible (${e.message}).`);
+    return { verdict: "ILLISIBLE", mode: "?", joue_le: "" };
+  }
+};
 const porte = lireJson("docs/AUTOPILOT/V10/PORTE-LETZTER-LAUF.json");
 const oeil = lireJson("docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json");
 const schirm = lireJson("docs/AUTOPILOT/V10/SCHIRM-LETZTER-LAUF.json");
+// 03.09 : deux fautes sur la garde de completude.
+//  ① SANS BORNE : la garde tournait sans timeout ; une garde qui pend (elle
+//    lit des centaines de fichiers, et la machine porte huit workers vitest)
+//    figeait le digest indefiniment. Borne : 2 min — large pour une garde
+//    qui tient en secondes, jamais tarée sur l'idee qu'elle sera rapide.
+//  ② LE CATCH NU CONFONDAIT DEUX CHOSES : une garde qui declare une faute
+//    (elle a tourne, elle a juge) et une garde qu'on n'a PAS PU JOUER
+//    (script deplace, node absent, borne atteinte). Les deux s'ecrivaient
+//    « ROUGE » — un rouge qui ne veut rien dire fait relire pour rien. La
+//    raison est retenue et portee au digest.
 let gardes = "INCONNU";
+let gardesMotif = "";
 try {
-  execSync("node scripts/v10/gardes/vollstaendigkeit.mjs", { cwd: repo, encoding: "utf8", stdio: "pipe" });
+  execSync("node scripts/v10/gardes/vollstaendigkeit.mjs", { cwd: repo, encoding: "utf8", stdio: "pipe", timeout: 120000 });
   gardes = "VERTE";
-} catch { gardes = "ROUGE"; }
+} catch (e) {
+  const injouable = e.code === "ETIMEDOUT" || e.code === "ENOENT" || typeof e.status !== "number";
+  gardes = injouable ? "INJOUABLE" : "ROUGE";
+  gardesMotif = String(e.stdout || e.stderr || e.message).split("\n").filter(Boolean).slice(-1)[0] || "";
+}
 
 // ---- VORPHASE.md ----
 const stand = lireJson("docs/AUTOPILOT/V10/VORPHASE-STAND.json") || {};
@@ -245,7 +334,7 @@ let d = `# V10 · DIGEST (généré le ${jour})
 
 L'état du chantier en une page, calculé, jamais tenu à la main.
 
-ÉTAT DES ORGANES : complétude ${gardes} (gardes G1/G4/G6/G7) · Porte
+ÉTAT DES ORGANES : complétude ${gardes}${gardesMotif ? ` — « ${gardesMotif.slice(0, 160)} »` : ""} (gardes G1/G4/G6/G7) · Porte
 ${porte ? porte.verdict + " (" + porte.mode + ", " + porte.joue_le.slice(0, 16).replace("T", " ") + ")" : "jamais jouée"} · Œil ${oeil ? oeil.verdict : "?"} · SCHIRM ${schirm ? schirm.verdict + " (" + schirm.mode + ")" : "?"}.
 
 DOSSIERS : ${rediges}/${dossiers.length} rédigés.
@@ -261,6 +350,16 @@ package.json, package-lock.json, capacitor.config.json, la Stellungnahme.
 L'ORDRE DU CHANTIER : ① le Greffier (cette page) · ② la pré-phase
 corrections, adoption du worker 88 en premier, chaque clôture par la
 Porte · ③ la Campagne Zéro s'ouvre par R1 quand la pré-phase est vide.
+
+LA NUIT DES AGENTS (02→03.09), hors du moteur : 32 agents de mesure, 245
+défauts rapportés dont 73 graves CONFIRMÉS (registre K-1452..K-1524) ;
+le dossier des règles K-1525 est CLOS par K-1542 (Wilfrid a retenu toutes
+les recommandations) ; 45 agents de réparation en ont réparé la
+quasi-totalité. Détail : AGENTEN-BILAN-2026-09-02.md, listes
+INSTRUIT/AGENTEN/FIX-ARBEITSLISTE.json et -2.json. Conséquence pour qui
+lit la suite : ~770 fichiers / ~10 700 tests, 6 à 10 minutes, et des
+« expected fail » qui ne sont PAS des rouges (convention it.fails des
+bancs agenten-*).
 
 LES CINQ DÉCISIONS DE DOCTRINE de Wilfrid (concept, ch. 15) restent
 ouvertes, sans urgence : liste blanche de l'Exécuteur, fréquences de la

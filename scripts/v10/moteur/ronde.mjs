@@ -3,7 +3,7 @@
 //  (KONZEPT-MOTEUR, fige le 27.08 : « les test doivent se faire 24h/24
 //  ne doivent jamais s aretter »).
 //
-//  UN processus, quatre boucles entrelacees :
+//  UN processus, CINQ boucles entrelacees (A, B, C, D et la Porte) :
 //   Couloir A : les sondes SCHIRM sur la PRODUCTION, toutes les 10 min.
 //   Couloir B : l'Oeil et le volet mobile, a CHAQUE BUILD NEUF.
 //   Couloir C : le calcul pur (balayages, couverture, docket du Juge,
@@ -22,6 +22,26 @@
 //  proprement ; la tache planifiee la releve. Chaque tour est
 //  journalise : un moteur qui ne dit pas ce qu'il fait n'est pas un
 //  moteur, c'est un fantome.
+//
+//  03.09 (nuit) — CE QUE LA CAMPAGNE DES AGENTS CHANGE ICI. 32 agents de
+//  mesure ont depose 245 defauts (73 graves, registre K-1452..K-1524 ;
+//  dossier des regles K-1525 clos par K-1542, toutes recommandations
+//  retenues), 45 agents de reparation en ont repare la quasi-totalite
+//  (docs/AUTOPILOT/V10/AGENTEN-BILAN-2026-09-02.md). Trois consequences
+//  pour la ronde :
+//   · un defaut d'agent se prouve par `it.fails(...)` — le banc PASSE tant
+//     que le defaut vit et se RETOURNE en `it(...)` a la reparation. Les
+//     « expected fail » d'une suite NE SONT PAS des rouges. La ronde ne lit
+//     aucun bilan vitest (c'est la Porte qui le fait, porte.mjs/vitestBilanz)
+//     et elle ne doit jamais se mettre a en lire un sans compter ces
+//     passes-la comme des passes ;
+//   · la suite pese ~770 fichiers / ~10 700 tests, 6 a 10 minutes : tout
+//     filet pose au-dessus de la Porte se tare sur CE temps, jamais sur une
+//     suite de deux minutes (voir PORTE_FILET_MIN plus bas) ;
+//   · la garde des migrations (couloir C) compte 53 migrations depuis les
+//     deux posees le 02.09 (droit d'ecrire state:verwaltung, Einsatzleitung
+//     lit la paie) : un ecart n'est pas une panne de l'outil, c'est un
+//     constat, et il se depose comme tel.
 // ============================================================
 
 import { spawn } from "node:child_process";
@@ -65,7 +85,20 @@ function werkzeug(nom, args, timeoutMin = 20, umgebung = null) {
   return new Promise((fertig) => {
     const p = spawn("node", args, { cwd: repo, shell: false, env: umgebung ? { ...process.env, ...umgebung } : process.env });
     let aus = "", tot = false;
-    const uhr = setTimeout(() => { tot = true; try { p.kill(); } catch { /* deja mort */ } }, timeoutMin * 60000);
+    // 03.09 : ABATTRE LE PERE NE SUFFISAIT PAS. `p.kill()` termine le node
+    // de l'outil ; sous Windows le Chrome que SCHIRM ou l'Oeil avait lance
+    // lui SURVIT — il garde le verrou CHROME (25 min, logik.mjs) et ecrit
+    // encore pendant que la mesure suivante croit mesurer seule. Meme lecon
+    // que waisenFaellen de porte.mjs (02.09 soir) : on abat l'arbre, et le
+    // geste rate se DIT au lieu d'etre avale par un catch muet.
+    const uhr = setTimeout(() => {
+      tot = true;
+      try { p.kill(); } catch (e) { log(`${nom}: abattage impossible — ${e.message}`); }
+      if (process.platform === "win32" && p.pid) {
+        try { spawn("taskkill", ["/PID", String(p.pid), "/T", "/F"], { stdio: "ignore", shell: false }).unref(); }
+        catch (e) { log(`${nom}: descendance non abattue — ${e.message}`); }
+      }
+    }, timeoutMin * 60000);
     const sammle = (d) => { aus += d; if (aus.length > 65536) aus = aus.slice(-65536); };
     p.stdout.on("data", sammle);
     p.stderr.on("data", sammle);
@@ -80,11 +113,32 @@ function werkzeug(nom, args, timeoutMin = 20, umgebung = null) {
 const liesJson = (p) => { try { return JSON.parse(readFileSync(join(repo, p), "utf8")); } catch { return null; } };
 
 /** Attendre la fenetre de mesure : si la Porte build ou deploie, le
- *  couloir patiente au lieu de mesurer un sol qui bouge. */
+ *  couloir patiente au lieu de mesurer un sol qui bouge.
+ *
+ *  03.09 : L'ATTENTE ETAIT MUETTE ET SANS BORNE. Un `for (;;)` qui ne disait
+ *  rien : quand MESS restait pris, le couloir dormait sans une ligne au
+ *  journal — le fantome que l'en-tete interdit. Elle se NOMME toutes les
+ *  deux minutes (avec le porteur et son age) et elle rend la main au bout
+ *  d'un plafond : le tour est saute, avec son motif, et le couloir revient
+ *  au tic suivant plutot que de rester couche pour de bon. Le plafond est
+ *  volontairement plus large que SCHLEUSE_MESS_MAX_MIN (15) : c'est le
+ *  verdict de l'ecluse qui reprend un verrou orphelin, pas cette attente. */
+const MESS_WARTE_MAX_MIN = 25;
 async function messfensterFrei() {
+  const bis = Date.now() + MESS_WARTE_MAX_MIN * 60000;
+  let gesagt = 0;
   for (; ;) {
     if (stopGesetzt()) return false;
-    if (pruefe("MESS").frei) return true;
+    const v = pruefe("MESS");
+    if (v.frei) return true;
+    if (Date.now() > bis) {
+      log(`MESS: tenue par ${v.wer || "?"} depuis ${v.alterMin ?? "?"} min — tour saute apres ${MESS_WARTE_MAX_MIN} min d'attente`);
+      return false;
+    }
+    if (Date.now() - gesagt > 120000) {
+      gesagt = Date.now();
+      log(`MESS: fenetre occupee par ${v.wer || "?"} (${v.alterMin ?? "?"} min) — le couloir attend`);
+    }
     await new Promise((r) => setTimeout(r, 10000));
   }
 }
@@ -114,10 +168,36 @@ async function couloirA() {
       const args = ["scripts/v10/schirm/schirm.mjs", "--produktion"];
       if (existsSync(PROFIL_MAITRE)) args.push("--profil", PROFIL_MAITRE);
       else if (!ohneProfilGesagt) { ohneProfilGesagt = true; log("A: pas de profil maitre (" + PROFIL_MAITRE + ") — sondes publiques seulement, jusqu'a fenetre-anmeldung"); }
+      const beginn = Date.now();
       const r = await werkzeug("schirm", args, 20, { JOSAN_V10_SCHIRM_RAPPORT: SCHIRM_RONDE_A });
       const rapport = liesJson(`docs/AUTOPILOT/V10/${SCHIRM_RONDE_A}`);
+      // 03.09 : LA RONDE LISAIT LE RAPPORT SANS EN DATER LA MESURE. Si SCHIRM
+      // meurt avant d'ecrire (abattu a 20 min, Chrome introuvable, verrou
+      // CHROME tenu, profil verrouille), `liesJson` rend celui du TOUR
+      // PRECEDENT — et la ronde FERMAIT des clefs au vu d'un « VERT » vieux
+      // de dix minutes. Une cloture est une mesure : elle exige une mesure de
+      // CE tour. Le rapport porte `joue_le`, pose au demarrage de SCHIRM
+      // (schirm.mjs) ; s'il est anterieur au lancement, il n'a pas ete ecrit
+      // par nous, on ne lit rien et on le DIT — l'aveuglement se depose.
+      const gemessen = Boolean(rapport) && Date.parse(rapport.joue_le || "") >= beginn;
+      if (!gemessen) {
+        log(`A: rapport ${SCHIRM_RONDE_A} ${rapport ? `plus vieux que ce tour (joue_le ${rapport.joue_le})` : "absent ou illisible"}`
+          + ` — aucun constat, aucune cloture (schirm exit ${r.code})`);
+        try {
+          lege("A", {
+            schluessel: "schirm|sans-rapport",
+            was: "le couloir A n'a pas de mesure de ce tour : SCHIRM ne rend pas de rapport frais",
+            fehl: [`exit ${r.code}`, r.ausgabe.slice(-600)],
+          });
+        } catch (e) { log(`A: depot impossible — ${e.message}`); }
+      } else {
+        try {
+          if (schliesse("A", { schluessel: "schirm|sans-rapport", was: `SCHIRM rend a nouveau un rapport frais (${rapport.joue_le}) — la clef ouverte sur l'aveuglement se ferme sur cette mesure` }))
+            log("A: rapport frais retrouve — clef fermee");
+        } catch (e) { log(`A: cloture impossible — ${e.message}`); }
+      }
       let rouges = 0;
-      for (const s of (rapport && rapport.sondes) || []) {
+      for (const s of (gemessen && rapport.sondes) || []) {
         if (s.verdict === "VERT") {
           // 02.09 : CE QUI S'OUVRE AU ROUGE SE FERME AU VERT (voir ausgang.mjs).
           try {
@@ -154,8 +234,8 @@ async function couloirA() {
           });
         } catch (e) { log(`A: depot impossible — ${e.message}`); }
       }
-      log(`A: sondes production ${r.ok ? "vertes" : "ROUGES"} (${rouges} constat(s) depose(s))`);
-    }
+      log(`A: sondes production ${gemessen ? (r.ok ? "vertes" : "ROUGES") : "NON MESUREES"} (${rouges} constat(s) depose(s))`);
+    } else if (!stopGesetzt()) log("A: tour saute — la fenetre de mesure n'a pas ete rendue");
     await schlafen(RONDE_A_TAKT_MIN * 60000);
   }
 }
@@ -188,6 +268,10 @@ async function couloirB() {
         }
       }
       log(`B: Oeil ${oeil.ok ? "vert" : "ROUGE"} · mobile ${mobil.ok ? "vert" : "ROUGE"}`);
+    } else if (kennung && kennung !== dernierBuild && !stopGesetzt()) {
+      // 03.09 : le build neuf reste NON VU tant que la fenetre est prise —
+      // `dernierBuild` ne bouge pas, l'Oeil le regardera au tic suivant.
+      log(`B: build neuf (${kennung}) en attente — la fenetre de mesure n'a pas ete rendue`);
     }
     await schlafen(60000);
   }
@@ -235,7 +319,10 @@ async function couloirC() {
     const richter = await werkzeug("docket", ["scripts/v10/richter/richter.mjs"]);
     for (const ligne of richter.ausgabe.split("\n").filter((l) => l.includes("a juger :"))) {
       const m = ligne.match(/\((\d+)\).*echue le (\d{4}-\d{2}-\d{2})/);
-      if (m) try { lege("C", { schluessel: `urteil|${m[1]}|${m[2]}`, was: ligne.trim() }); } catch { /* deja depose */ }
+      // 03.09 : le catch etait MUET (« deja depose ») — il avalait aussi bien
+      // un doublon qu'un registre en panne. Un depot rate se dit.
+      if (m) try { lege("C", { schluessel: `urteil|${m[1]}|${m[2]}`, was: ligne.trim() }); }
+      catch (e) { log(`C: depot du docket impossible (${m[1]}) — ${e.message}`); }
     }
     log("C: tour de calcul fini");
     await schlafen(RONDE_C_TAKT_MIN * 60000);
@@ -247,13 +334,20 @@ async function couloirD() {
   while (!stopGesetzt()) {
     const d = nimm("D", "ronde-einlesen");
     if (d.genommen) {
+      // 03.09 : `einlesen()` etait NU dans le try. Le finally rendait bien la
+      // voie, mais l'exception remontait, rejetait le Promise.all du bas de
+      // page et TUAIT la ronde entiere — le 24h/24 devenait « jusqu'a la
+      // premiere ecriture refusee ». L'echec s'ecrit, la voie se rend, le
+      // couloir revient dans cinq minutes.
       try {
         const r = einlesen();
         if (r.gelesen) {
           await werkzeug("greffier", ["scripts/v10/greffier/greffier.mjs"], 5);
-          log(`D: ingere ${r.versetzt} constat(s) neuf(s), ${r.doppelt} deja connus`);
+          log(`D: ingere ${r.versetzt} constat(s) neuf(s), ${r.doppelt} deja connus`
+            + (r.abgelehnt ? `, ${r.abgelehnt} mis a l'ecart` : "") + (r.nachgeholt ? `, ${r.nachgeholt} boite(s) .arbeit reprise(s)` : ""));
         }
-      } finally { gib("D", "ronde-einlesen"); }
+      } catch (e) { log(`D: ingestion en echec — ${e.message}`); }
+      finally { gib("D", "ronde-einlesen"); }
     } else if (d.wer && d.wer !== "ronde-einlesen") {
       log(`D: voie occupee par ${d.wer} (${d.alterMin} min) — l'ingestion attend`);
     }
@@ -262,18 +356,30 @@ async function couloirD() {
 }
 
 // ---------- La Porte, toutes les deux heures ----------
+// 03.09 : LE FILET ETAIT PLUS COURT QUE LA MARCHE. La ronde abattait la Porte
+// a 30 min. Or porte.mjs se tare sur la suite telle qu'elle est ce soir
+// (~770 fichiers / ~10 700 tests, 6 a 10 min mesurees) : ZEITBUDGET_MIN = 20
+// PAR MARCHE, et son propre en-tete le dit — « P1 + P2 au pire font deja
+// 19 min, une reprise de P2 passe la borne de 30 min de la ronde ». Le filet
+// abattait donc une Porte SAINE au milieu d'un deploiement, en laissant MESS
+// pris et des Chrome orphelins derriere elle. Un filet se pose AU-DESSUS du
+// budget de l'outil : la Porte declare elle-meme son rouge (« SANS REPONSE »),
+// la ronde n'abat que ce qui a vraiment cesse de vivre. 75 min = les marches a
+// leur budget plein, et bien en dessous des 120 min de cadence (PORTE_TAKT_MIN).
+const PORTE_FILET_MIN = 75;
 async function porteTakt() {
   while (!stopGesetzt()) {
     await schlafen(PORTE_TAKT_MIN * 60000);
     if (stopGesetzt()) break;
     log("PORTE: rejeu du patrimoine (cadence 2 h)");
-    const r = await werkzeug("porte", ["scripts/v10/porte/porte.mjs"], 30);
+    const r = await werkzeug("porte", ["scripts/v10/porte/porte.mjs"], PORTE_FILET_MIN);
     if (!r.ok) {
       log(`PORTE: ROUGE (exit ${r.code}) — constat depose`);
       // 02.09 : UNE clef stable, pas une par jour — six clefs porte|<date>
       // ouvertes pour la meme Porte rouge coutaient six ticks de jugement.
+      // 03.09 : catch muet retire — un registre qui refuse n'est pas « deja depose ».
       try { lege("C", { schluessel: "porte|rouge-au-rejeu", was: `la Porte est ROUGE au rejeu de cadence (${new Date().toISOString().slice(0, 10)})`, queue: r.ausgabe.slice(-600) }); }
-      catch { /* deja depose */ }
+      catch (e) { log(`PORTE: depot impossible — ${e.message}`); }
     } else {
       log("PORTE: verte");
       // 02.09 : la Porte revenue verte ferme la clef stable ET les anciennes
@@ -298,6 +404,27 @@ async function schlafen(ms) {
   }
 }
 
+// ---------- un couloir qui tombe ne couche pas la maison ----------
+// 03.09 : les cinq boucles partent d'un seul Promise.all. La moindre
+// exception non rattrapee dans l'une (registre verrouille, disque plein,
+// ausgang qui refuse une ligne) rejetait la promesse globale et le processus
+// mourait EN ENTIER, silencieusement, jusqu'a la prochaine tache planifiee :
+// « 24h/24 » devenait « jusqu'a la premiere erreur ». Le couloir qui tombe se
+// releve seul apres une minute, et sa chute s'ecrit avec sa pile.
+async function dauerlauf(nom, lauf) {
+  while (!stopGesetzt()) {
+    try { await lauf(); return; }
+    catch (e) {
+      const pile = e && e.stack ? e.stack.split("\n").slice(0, 3).map((l) => l.trim()).join(" | ") : String(e);
+      log(`${nom}: TOMBE — ${pile} — releve dans 60 s`);
+    }
+    await schlafen(60000);
+  }
+}
+
 log(`RONDE: demarrage (pid ${process.pid}) — couloirs A/B/C/D + Porte 2 h. STOP: ${STOP}`);
-await Promise.all([couloirA(), couloirB(), couloirC(), couloirD(), porteTakt()]);
+await Promise.all([
+  dauerlauf("A", couloirA), dauerlauf("B", couloirB), dauerlauf("C", couloirC),
+  dauerlauf("D", couloirD), dauerlauf("PORTE", porteTakt),
+]);
 log("RONDE: STOP vu — extinction propre.");

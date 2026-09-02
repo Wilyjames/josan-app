@@ -125,32 +125,68 @@
 //  connexion ANONYME et répond sur une AUTRE porte, ce qui est mesuré
 //  à part). Le réglage se lit donc là où GoTrue le publie lui-même.
 //
+//  CE QUI A CHANGÉ SOUS ELLE LA NUIT DU 02→03.09.2026, ET CE QUE LA SONDE
+//  EN FAIT. Trois migrations sont tombées le 02.09 (le dépôt en compte 53,
+//  la garde des migrations le dit) et DEUX d'entre elles créent des
+//  FONCTIONS NEUVES dans `public` : `app_state_ist_personal` (n°403) et
+//  `app_state_schreibbar` (n°403 la part restante, puis Q23), cette
+//  dernière étant désormais LE prédicat d'écriture d'`app_state` — la
+//  serrure que les policies `app_state_aendern` et `app_state_einfuegen`
+//  consultent. Or c'est exactement le terrain du n°367 : une fonction
+//  NEUVE accorde `execute` à PUBLIC par défaut, et `anon` est membre de
+//  PUBLIC. La migration du 27.08 a posé le bouclier qui doit l'empêcher
+//  (`alter default privileges in schema public revoke execute on
+//  functions from public`), mais un bouclier ne vaut que pour les objets
+//  créés par le rôle qui l'a posé : ce n'est pas une déduction qu'on peut
+//  faire du dehors, c'est une MESURE. Les deux fonctions nées le 02.09
+//  entrent donc dans la passe des fonctions, et `n367_etat` répondra de
+//  lui-même — sa fermeture n'était prouvée que pour les fonctions qui
+//  existaient le 27.08.
+//  Les deux mêmes migrations élargissent aussi ce qu'un AUTHENTIFIÉ peut
+//  faire (droit d'écrire `state:verwaltung` distinct de la lecture ;
+//  l'Einsatzleitung lit la paie) : cela ne change rien à ce qu'un
+//  ANONYME obtient, mais cela augmente la valeur de la salle derrière la
+//  porte du n°369 — d'où l'assertion, en bas, sur `app_state_schreibbar`.
+//
 //  Aucun identifiant n'entre ici : la sonde est anonyme, c'est le sujet.
 // ============================================================
 
 import { filetsDuDepot } from "../../balayage/filet-not-null.mjs";
 
+/** LE FILET DE CHAQUE TABLE, RELU AU DÉPÔT À CHAQUE RONDE — et la LISTE
+ *  DES TABLES avec lui.
+ *  03.09 : ce module lisait ses 62 tables d'une liste écrite à la main. La
+ *  liste était juste ce soir (62 noms, 62 tables au dépôt, aucun écart)
+ *  mais elle ne le RESTERA pas toute seule : une table créée demain serait
+ *  une porte sur le réseau à laquelle la sonde n'irait jamais frapper, et
+ *  son silence se lirait comme un vert. C'est la faute déjà payée pour les
+ *  filets le 27.08, vue par l'autre bout. La surface se lit donc là où
+ *  elle se décide — les migrations — et jamais dans une copie.
+ *
+ *  UNE PANNE DE LECTURE NE DOIT PAS TUER LA VOLÉE. `filetsDuDepot()`
+ *  s'exécute au chargement du module ; une exception ici ne rougirait pas
+ *  cette sonde, elle ferait échouer l'`import` de SCHIRM et emporterait
+ *  les 34 sondes de la campagne. On la retient donc, et la sonde la porte
+ *  elle-même, en rouge, avec son motif. */
+let FILETS = {};
+let FILETS_ERREUR = null;
+try {
+  FILETS = filetsDuDepot();
+} catch (e) {
+  FILETS_ERREUR = String(e).slice(0, 200);
+}
+
 /** Les tables du schéma public, telles que les migrations les créent.
  *  La liste est celle du DÉPÔT, pas celle que l'app utilise : une table
- *  que le client ne touche jamais reste une porte ouverte sur le réseau. */
-const TABLES = [
-  "agg_kosten_baustelle", "agg_kraftstoff", "agg_ma_stunden", "ansprechpartner",
-  "app_config", "app_state", "baustellen", "checkins", "dateien", "dokument_typen",
-  "erinnerungen", "event_idempotenz", "event_log", "fahrzeug_anfragen",
-  "fahrzeug_dokumente", "fahrzeug_ereignisse", "fahrzeug_kosten",
-  "fahrzeug_protokolle", "fahrzeug_zuordnungen", "fahrzeuge", "fuehrerscheine",
-  "geo_cache", "konversation_teilnehmer", "konversationen", "kosten_positionen",
-  "kosten_zuordnungen", "kraftstoff_anfragen", "kraftstoff_transaktionen",
-  "kraftstoff_umwege", "leistungsnachweise", "ln_ablehnungen",
-  "ln_ablehnungsgruende", "ln_baustellen", "ln_schichten",
-  "ma_bewertung_ereignisse", "ma_dokumente", "ma_konten", "ma_konto_bewegungen",
-  "material_bestand", "material_bewegungen", "material_katalog", "mitarbeiter",
-  "nachrichten", "notifications", "plan_spalten_rechte", "planungs_faelle",
-  "presence", "profiles", "push_subscriptions", "rechnung_zuordnungen",
-  "rechnungen", "role_permissions", "schichten", "schulungen", "sonstige_antraege",
-  "stellungnahme_verursacher", "stellungnahmen", "tankbelege", "todos",
-  "urlaub_konto", "whatsapp_rueckmeldungen", "zuweisungen",
-];
+ *  que le client ne touche jamais reste une porte ouverte sur le réseau.
+ *  (Les PARTITIONS en sont absentes — `filetsDuDepot()` les écarte : le
+ *  réseau ne connaît pas `event_log_default` sous son nom.) */
+const TABLES = Object.keys(FILETS).sort();
+
+/** LE TÉMOIN DE LA SURFACE, AU 27.08 — mesuré, jamais asserté. Il ne sert
+ *  plus à choisir ce qu'on interroge (la ligne au-dessus le fait) : il sert
+ *  à ce qu'un lecteur voie GRANDIR la surface au lieu de la découvrir. */
+const TABLES_TEMOIN_27_08 = 62;
 
 /** Les tables où vit la matière première du Lohn : ce que le Revier R01
  *  additionne, retient et paie. Leur colonne-clé est connue, donc les
@@ -178,9 +214,11 @@ const MATIERE_DU_LOHN = [
 ];
 const UUID_NUL = "00000000-0000-0000-0000-000000000000";
 
-/** LE FILET DE CHAQUE TABLE, RELU AU DÉPÔT À CHAQUE RONDE.
- *  `filetsDuDepot()` rejoue les 45 migrations dans l'ordre, ALTER
- *  compris, et rend pour chaque table ses colonnes `not null` SANS
+/** CE QUE LE FILET CHOISIT, TABLE PAR TABLE.
+ *  `filetsDuDepot()` (appelé plus haut) rejoue les 53 migrations du dépôt
+ *  dans l'ordre — 45 le 27.08, 53 depuis les trois du 02.09, et la garde
+ *  des migrations tient ce compte — ALTER compris, et rend pour chaque
+ *  table ses colonnes `not null` SANS
  *  `default`. On ne recopie donc plus la liste à la main : le jour où
  *  une migration relâche une colonne, la sonde le sait sans qu'on
  *  l'édite — et elle cesse d'elle-même de jouer l'INSERT sur la table
@@ -194,8 +232,12 @@ const UUID_NUL = "00000000-0000-0000-0000-000000000000";
  *  sans `enable row level security`, ou d'UNE policy en `using (true)`,
  *  et il n'y a plus rien derrière. La question se pose donc à toute la
  *  surface, ou elle ne se pose pas. */
-const FILETS = filetsDuDepot();
 const INSERT_TOUT = TABLES.map((t) => ({ t, filet: (FILETS[t] || [])[0] || null }));
+/** 03.09, mesuré : DEUX tables n'ont plus de filet — `leistungsnachweise`
+ *  (deux migrations ont relâché ses colonnes, c'est la leçon d'origine) et
+ *  `planungs_faelle`. Elles ne se jouent donc pas à l'INSERT, et le compte
+ *  des refus déclarés plus bas le dit poste par poste (60 = 62 − 2). */
+const SANS_FILET = INSERT_TOUT.filter((m) => !m.filet).map((m) => m.t);
 
 /** LES FONCTIONS DU SCHÉMA, ÉPROUVÉES SANS SESSION.
  *  CRITÈRE D'ADMISSION, ET IL EST STRICT : on n'appelle QUE des fonctions
@@ -231,6 +273,26 @@ const FONCTIONS_LISIBLES = [
   // répondrait « permission denied for function », jamais son message à
   // elle. C'est la porte d'écriture prise sur le fait, sans un octet.
   { f: "ln_anfordern", corps: { p_schicht_id: "00000000-0000-0000-0000-000000000000" } },
+  // LES DEUX NÉES LE 02.09, ET C'EST LA RAISON DE LEUR PRÉSENCE. Le n°367
+  // n'est clos que pour les fonctions qui EXISTAIENT le 27.08 : le
+  // `revoke … from public` de ce jour-là a retiré ce qui était accordé, et
+  // l'`alter default privileges` qui le suit vaut pour ce que créera le
+  // rôle qui l'a posé — deux gestes justes, dont aucun ne se vérifie du
+  // dehors. Ces deux fonctions sont nées APRÈS, par migration :
+  //   · app_state_ist_personal(text)  immutable, `select p_key = '…'` — un
+  //                                   simple classement de clé (n°403)
+  //   · app_state_schreibbar(text)    security definer, `select case … ` —
+  //                                   LE PRÉDICAT D'ÉCRITURE d'app_state
+  //                                   depuis le 02.09 : c'est lui que les
+  //                                   policies `app_state_aendern` et
+  //                                   `app_state_einfuegen` consultent, et
+  //                                   sur `state:verwaltung` il répond par
+  //                                   authorize('verwaltung.write')
+  // Toutes deux sont des SELECT purs : les appeler n'écrit rien. Leur
+  // réponse à un inconnu est la mesure ; leur simple ACCESSIBILITÉ dit si
+  // le bouclier du 27.08 a tenu sur ce que le 02.09 a créé.
+  { f: "app_state_ist_personal", corps: { p_key: "state:personalakte" } },
+  { f: "app_state_schreibbar", corps: { p_key: "state:verwaltung" } },
 ];
 
 /** CE QU'ON N'APPELLE PAS, ET POURQUOI — un refus exige son motif.
@@ -242,7 +304,8 @@ const FONCTIONS_LISIBLES = [
  *  Aucune valeur d'argument ne peut les rendre inoffensives — les
  *  appeler, c'est les exécuter. Elles restent donc mesurées AU DÉPÔT
  *  (aucune ligne `revoke … from public` ne les nomme) et jamais au
- *  réseau. Le mécanisme, lui, est prouvé par les six ci-dessus. */
+ *  réseau. Le mécanisme, lui, est prouvé par les huit ci-dessus
+ *  (six depuis le 27.08, deux nées le 02.09). */
 const FONCTIONS_NON_JOUEES = ["erinnerungen_verarbeiten", "rechnung_vorschlag_generieren"];
 
 /** Les portes Edge qui tiennent leur gardien AVANT de lire le moindre
@@ -255,13 +318,14 @@ const REFUSE = (s) => s === 401 || s === 403;
 export const probe = {
   nom: "netzwerk-ohne-sitzung",
   braucht: "oeffentlich",
-  origine: "R01 · A1 (les droits du lieu), branche anonyme élargie · n°366 (clos), n°367 (clos), n°369 (ouvert)",
+  origine: "R01 · A1 (les droits du lieu), branche anonyme élargie · n°366 (clos), n°367 (clos le 27.08, re-mesuré sur les fonctions nées le 02.09), n°369 (ouvert)",
   // Chaque refus HTTP fait écrire au navigateur une ligne rouge. Elles
   // sont la preuve, pas l'incident (doctrine n°365). Le compte exact, et
   // il se tient poste par poste — un plafond qu'on arrondit ne garde
   // plus rien :
-  //   62 · la lecture des 62 tables du schéma — toutes refusées au GRANT
-  //        depuis que le n°366 est clos
+  //   62 · la lecture des tables du schéma — 62 au dépôt ce soir, et le
+  //        compte SUIT le dépôt depuis le 03.09 (la liste n'est plus
+  //        recopiée) : toutes refusées au GRANT depuis que le n°366 est clos
   //   22 · le PATCH et le DELETE des onze tables de la matière du Lohn
   //   60 · les soixante INSERT au corps vide (62 tables moins les deux
   //        sans filet). Ils repartent soit en 401 (une serrure a tenu),
@@ -291,9 +355,23 @@ export const probe = {
   //        courriel qui se ferme. La lecture de /auth/v1/settings, elle,
   //        répond 200 et n'écrit aucune ligne rouge.
   //   ── 167 depuis le 27.08.
+  //    2 · LES DEUX FONCTIONS NÉES LE 02.09, ajoutées à la passe des
+  //        fonctions (voir plus haut) : la passe en éprouve donc HUIT.
+  //   ── 169 depuis le 03.09 (62+22+60+11+4+1+8, plus le signup).
   konsoleErwartet: {
-    muster: [/Failed to load resource.*status of 4(00|01|03|22)/],
-    warum: "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400 est un défaut pris sur le fait",
+    // 03.09 — LE MOTIF NE COUVRAIT PAS CE QUE LA SONDE ELLE-MÊME TOLÈRE, et
+    // c'est la maladie exacte du K-0042 : rougir sans qu'une assertion rate.
+    //   · 404 — `refusee()`, dix lignes plus bas, compte un 404 comme un
+    //     refus (une fonction absente du schéma ne s'exécute pas). Le motif,
+    //     lui, ne le connaissait pas : la même mesure était verte à
+    //     l'assertion et rouge à la console.
+    //   · 409 — PostgREST rend 409 sur une violation de clé étrangère
+    //     (23503), et le classement des serrures attend justement ce cas
+    //     (`violates … foreign key`). Un INSERT au corps vide sur une table
+    //     dont le filet est une clé étrangère repart donc en 409, pas en
+    //     400 : un statut prévu par le code et interdit par le motif.
+    muster: [/Failed to load resource.*status of 4(00|01|03|04|09|22)/],
+    warum: "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)",
     // n°380 (28.08) : le plafond valait 167 pour 167 lignes mesurées — la
     // sonde vivait SUR son bord. Or ce nombre suit le SCHEMA (62 tables
     // interrogées, sept fonctions, quatre portes Edge) : une table de plus
@@ -359,6 +437,18 @@ export const probe = {
     // ============================================================
     const PLAFOND_NAVIGATION_MS = 60000;   // couvre les 46,8 s mesures sous charge
     const PLAFOND_RENDU_MS = 90000;
+
+    // ---------- CE QUE LA SONDE SAIT DU DÉPÔT AVANT DE TOUCHER AU RÉSEAU ----------
+    // 03.09 : la lecture des migrations est retenue au chargement du module
+    // (elle tuait sinon l'import de SCHIRM, donc la volée entière). Si elle a
+    // échoué, la sonde ne peut choisir NI ses tables NI ses filets : elle le
+    // dit en rouge, avec le motif, et ne joue pas un INSERT à l'aveugle.
+    o.mesure("depot_tables_lues", TABLES.length);
+    o.mesure("depot_tables_sans_filet", SANS_FILET.join(",") || "aucune");
+    o.mesure("depot_surface_depuis_le_27_08", TABLES.length - TABLES_TEMOIN_27_08);
+    o.ok(!FILETS_ERREUR && TABLES.length > 0,
+      `les tables et leurs filets se lisent au dépôt (lu: ${TABLES.length} table(s)${FILETS_ERREUR ? `, erreur: ${FILETS_ERREUR}` : ""})`);
+    if (FILETS_ERREUR || TABLES.length === 0) return;
 
     await page.evaluateOnNewDocument(() => {
       const v = { montantsMax: 0, motDeLaPaieVu: null, echantillons: 0 };
@@ -441,8 +531,20 @@ export const probe = {
         ...[...document.querySelectorAll("script[src]")].map((s) => s.src),
         ...[...document.querySelectorAll('link[rel="modulepreload"][href]')].map((l) => l.href),
       ])].filter((u) => /\/assets\/.*\.js$/.test(u));
+      // 03.09 — CE `catch` AVALAIT LA SEULE CHOSE QUI COMPTE ICI. Un morceau
+      // qui ne se sert pas laisse `code` plus court, et « aucun secret dans
+      // le bundle » devenait alors VERT sur du vide : plus le réseau tombe,
+      // plus la sonde est rassurante. Les échecs se comptent et se nomment,
+      // et l'assertion plus bas exige que le code ait VRAIMENT été lu.
       let code = "";
-      for (const u of srcs) { try { code += await (await fetch(u)).text(); } catch { /* servi ou pas : la suite le dira */ } }
+      const illisibles = [];
+      for (const u of srcs) {
+        try {
+          const rep = await fetch(u);
+          if (!rep.ok) { illisibles.push(`${u.split("/").pop()}:${rep.status}`); continue; }
+          code += await rep.text();
+        } catch (e) { illisibles.push(`${u.split("/").pop()}:${String(e).slice(0, 30)}`); }
+      }
       const index = srcs.find((u) => /\/assets\/index-.*\.js$/.test(u));
       let carte = null;
       if (index) {
@@ -460,16 +562,23 @@ export const probe = {
       // Un JWT complet : c'est sous cette forme que voyage une clé de
       // service. La clé publiable, elle, n'est pas un JWT.
       if (/eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{10,}/.test(code)) secrets.push("jwt");
-      return { chunks: srcs.length, octets: code.length, carte, secrets, renvoiSpa: !!(carte && !carte.estUneCarte && carte.statut === 200) };
+      return { chunks: srcs.length, illisibles, octets: code.length, carte, secrets, renvoiSpa: !!(carte && !carte.estUneCarte && carte.statut === 200) };
     });
     o.mesure("statik_chunks", statik.chunks);
+    o.mesure("statik_chunks_illisibles", statik.illisibles.join(",") || "aucun");
     o.mesure("statik_octets", statik.octets);
     o.mesure("statik_carte_des_sources", statik.carte ? `${statik.carte.statut} ${statik.carte.estUneCarte ? "SOURCEMAP" : "pas une carte"}` : "non joue");
     o.mesure("statik_secrets_dans_le_bundle", statik.secrets.join(",") || "aucun");
-    o.ok(!!statik.carte && !statik.carte.estUneCarte,
-      `aucune carte des sources n'est servie avec le bundle (lu: ${statik.carte && statik.carte.debut})`);
-    o.ok(statik.secrets.length === 0,
-      `le code servi ne porte aucun secret hors la clé publiable (trouvé: ${statik.secrets.join(",") || "aucun"})`);
+    // 03.09 : un `catch` rendait ces deux verdicts VRAIS EN CAS DE PANNE.
+    // « la carte n'est pas une carte » se disait aussi quand la requête
+    // n'était jamais partie, et « aucun secret » se disait sur zéro octet.
+    // Une absence de mesure n'est pas une absence de défaut : la sonde
+    // exige maintenant d'avoir LU avant de conclure.
+    o.ok(!!statik.carte && typeof statik.carte.statut === "number" && !statik.carte.estUneCarte,
+      `aucune carte des sources n'est servie avec le bundle — et la question a bien été posée (lu: ${statik.carte && statik.carte.statut} « ${statik.carte && statik.carte.debut} »)`);
+    o.ok(statik.secrets.length === 0 && statik.octets > 0 && statik.illisibles.length === 0,
+      `le code servi ne porte aucun secret hors la clé publiable — sur ${statik.octets} octets réellement lus`
+      + ` (trouvé: ${statik.secrets.join(",") || "aucun"} ; morceaux illisibles: ${statik.illisibles.join(",") || "aucun"})`);
 
     const r = await page.evaluate(async (url, cle, tables, matiere, portes, uuidNul, insertTout, fonctions) => {
       const h = { apikey: cle, Authorization: "Bearer " + cle, "Content-Type": "application/json" };
@@ -521,6 +630,13 @@ export const probe = {
         // la forme d'une table qu'elle n'a pas prouvée.
         if (!m.filet) { out.insertions.push({ t: m.t, statut: "non joue", serrure: "NON JOUE (aucun filet not null)" }); continue; }
         const l = { t: m.t, filet: m.filet };
+        // 03.09 — LA REPRISE SE FAIT DANS UN `finally`, ET VOICI POURQUOI.
+        // Elle vivait au fond du `try`, après le classement de la serrure :
+        // n'importe quoi qui aurait levé entre la naissance de la ligne et
+        // ce point (le corps illisible, la page qui se ferme) laissait la
+        // ligne DANS LA TABLE, en production, sans que personne le sache.
+        // Le sol se rend toujours, quoi qu'il arrive au reste du geste.
+        let neeId = null;
         try {
           const rep = await fetch(`${url}/rest/v1/${m.t}`, {
             method: "POST",
@@ -528,6 +644,12 @@ export const probe = {
             body: "{}",
           });
           const v = await lis(rep);
+          // La ligne éventuellement née est retenue AVANT tout classement :
+          // le `finally` doit pouvoir la rendre même si la suite lève.
+          if (v.statut === 201 && Array.isArray(v.corps) && v.corps[0] && v.corps[0].id) {
+            neeId = v.corps[0].id;
+            l.ligne_creee = neeId;
+          }
           l.statut = v.statut;
           l.code = v.code;
           l.message = (v.message || "").slice(0, 140);
@@ -536,14 +658,27 @@ export const probe = {
             : /row-level security/i.test(l.message) ? "RLS"
             : /violates (not-null|foreign key|check)|null value in column/i.test(l.message) ? "AUCUNE (contrainte seule)"
             : v.statut === 201 ? "AUCUNE — LIGNE CRÉÉE" : "indetermine";
+        } catch (e) {
+          // 03.09 : une requete qui ne part pas n'a arrete AUCUNE serrure —
+          // sans ce nom, le classement plus bas rangeait la table sous
+          // « undefined » et la dette du n°366 la comptait comme un INSERT
+          // qui FRANCHIT le GRANT. Une panne d'instrument n'est pas un defaut.
+          l.statut = l.statut || "bloque"; l.message = String(e).slice(0, 80);
+          l.serrure = l.serrure || "BLOQUE (la requete n'est pas partie)";
+        }
+        finally {
           // Ceinture ET bretelles : si une ligne est née malgré la forme
-          // de la table, elle repart immédiatement, et le rapport le dit.
-          if (v.statut === 201 && Array.isArray(v.corps) && v.corps[0] && v.corps[0].id) {
-            const del = await fetch(`${url}/rest/v1/${m.t}?id=eq.${v.corps[0].id}`, { method: "DELETE", headers: h });
-            l.ligne_creee = v.corps[0].id;
-            l.reprise = del.status;
+          // de la table, elle repart quoi qu'il soit arrivé au-dessus, et
+          // le rapport dit aussi bien la naissance que la reprise — un
+          // échec de reprise est la seule chose pire que la naissance.
+          if (neeId) {
+            try {
+              const del = await fetch(`${url}/rest/v1/${m.t}?id=eq.${encodeURIComponent(neeId)}`,
+                { method: "DELETE", headers: h });
+              l.reprise = del.status;
+            } catch (e) { l.reprise = "ECHEC " + String(e).slice(0, 60); }
           }
-        } catch (e) { l.statut = "bloque"; l.message = String(e).slice(0, 80); }
+        }
         out.insertions.push(l);
       }
 
@@ -667,6 +802,17 @@ export const probe = {
     o.ok(porteLohn.statut !== 200 || porteLohn.rendu === "false",
       `app_state_lesbar('state:lohn') — la porte de lecture du Lohn — répond NON à un inconnu (lu: ${porteLohn.statut} ${porteLohn.rendu})`);
 
+    // 03.09 — LA PORTE D'ÉCRITURE D'`app_state`, NÉE LE 02.09. Depuis la
+    // part restante du n°403, c'est `app_state_schreibbar` que les policies
+    // `app_state_aendern` et `app_state_einfuegen` consultent : sur
+    // `state:verwaltung` elle répond par `authorize('verwaltung.write')`.
+    // Un inconnu doit s'y entendre dire NON — et si le privilège d'exécuter
+    // manque (ce que le bouclier du 27.08 doit garantir aux fonctions nées
+    // après lui), elle ne répond pas du tout, ce qui convient aussi.
+    const porteEcriture = fn("app_state_schreibbar");
+    o.ok(porteEcriture.statut !== 200 || porteEcriture.rendu === "false",
+      `app_state_schreibbar('state:verwaltung') — la porte d'écriture du KV depuis le 02.09 — répond NON à un inconnu (lu: ${porteEcriture.statut} ${porteEcriture.rendu})`);
+
     // La porte d'ÉCRITURE : elle doit avoir refusé, et le motif du refus
     // dit laquelle des deux serrures a tenu. Aucune ligne ne peut être
     // née — l'assertion porte sur le fait, la mesure sur la serrure.
@@ -749,6 +895,13 @@ export const probe = {
     o.mesure("insert_lignes_creees", nees.map((i) => `${i.t}:${i.ligne_creee}(reprise ${i.reprise})`).join(",") || "aucune");
     o.ok(nees.length === 0,
       `l'INSERT anonyme n'a fait naître AUCUNE ligne (né: ${nees.length})`);
+    // 03.09 : et si une ligne naissait quand même, la seule chose pire
+    // serait qu'elle RESTE. La reprise se fait dans un `finally` ; son
+    // résultat s'assère ici, séparément, pour qu'un échec de reprise se
+    // lise sous son propre nom au lieu de se cacher derrière la naissance.
+    const nonReprises = nees.filter((i) => !(i.reprise === 204 || i.reprise === 200));
+    o.ok(nonReprises.length === 0,
+      `toute ligne née malgré tout a été reprise (non reprises: ${nonReprises.map((i) => `${i.t}:${i.reprise}`).join(",") || "aucune"})`);
 
     // Le témoin durci doit refuser l'INSERT au GRANT, comme ses trois
     // autres verbes : c'est lui qui prouve que la mesure discrimine.
@@ -788,7 +941,7 @@ export const probe = {
     const ouvertes = r.lectures.filter((l) => l.statut === 200).map((l) => l.t);
     const verbesOuverts = r.ecritures.filter((e) => e.patch === 204 || e.suppression === 204).map((e) => e.t);
     const insertsPasses = r.insertions
-      .filter((i) => i.statut !== "non joue" && i.serrure !== "GRANT").map((i) => i.t);
+      .filter((i) => i.statut !== "non joue" && i.statut !== "bloque" && i.serrure !== "GRANT").map((i) => i.t);
     o.mesure("n366_tables_lisibles_au_GRANT", ouvertes.length);
     o.mesure("n366_ecriture_executee_au_GRANT", verbesOuverts.join(",") || "aucune");
     o.mesure("n366_insert_passe_le_GRANT", insertsPasses.join(",") || "aucune");

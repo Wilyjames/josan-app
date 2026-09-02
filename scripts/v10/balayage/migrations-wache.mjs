@@ -7,7 +7,9 @@
 //  (chaque Revier éprouve le sien à l'écran), l'épreuve finale
 //  (Wortlaut 183, complète, avant le reset final).
 //
-//  CE QUE CETTE GARDE MESURE, toutes les 30 minutes, sans un token :
+//  CE QUE CETTE GARDE MESURE, à chaque tour du couloir C (cadence
+//  RONDE_C_TAKT_MIN de scripts/v10/moteur/logik.mjs — 30 min au
+//  03.09.2026 ; la lire là plutôt que la figer ici), sans un token :
 //   ① la LISTE : chaque migration du dépôt est appliquée en base
 //     (supabase_migrations.schema_migrations), et la base ne porte
 //     aucune migration inconnue du dépôt ;
@@ -24,11 +26,32 @@
 //  sortie rouge, la ronde dépose le constat, la série juge. La leçon
 //  n371 en mécanisme : plus jamais neuf jours d'angle mort.
 //
+//  OÙ EN EST LA GARDE (mise à jour du 03.09.2026 — l'en-tête ne disait
+//  encore aucun chiffre, et un en-tête qui raconte un état disparu se
+//  met à jour, jamais ne s'efface) :
+//   · le dépôt porte 53 migrations. Les deux dernières ont été posées le
+//     02.09 par le frère de cette garde, scripts/v10/balayage/
+//     migration-anwenden.mjs (l'outil qui APPLIQUE une migration nommée,
+//     né le 02.09 pour que plus aucun script jetable ne touche la base) :
+//     20260902180000_n403_suite_schreibrecht (droit d'écrire
+//     state:verwaltung) et 20260902190000_q23_lohn_lesen_einsatzleitung
+//     (l'Einsatzleitung LIT la paie sans l'écrire) ;
+//   · la référence a donc été RE-POSÉE le 02.09 à 17:12 UTC avec le motif
+//     REFERENZ_EVOLUTION — 53 migrations, 552 GRANTs, 74 tables sous RLS,
+//     128 policies — et le dernier tour, 02.09 à 23:35 UTC, est VERT.
+//   · la nuit du 02→03.09, 45 agents de réparation ont travaillé HORS de
+//     cette garde et n'ont RIEN écrit sous supabase/ : si l'empreinte des
+//     droits bouge sans migration nouvelle, ce n'est donc pas eux — c'est
+//     bien la console, et c'est exactement ce que cette garde existe pour
+//     nommer.
+//
 //  Sortie : docs/AUTOPILOT/V10/MIGRATIONS-WACHE-LETZTER-LAUF.json
 //  Exit 0 = rien à signaler (ou référence née / re-posée avec motif) ;
-//  exit 1 = dérive ou liste trouée, le détail dans la sortie.
+//  exit 1 = dérive, liste trouée, accès perdu, référence illisible ou
+//  rapport non écrit — TOUT état où la garde ne garde pas est un fait à
+//  juger, jamais un saut silencieux.
 // ============================================================
-import { readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { join, dirname } from "node:path";
@@ -59,6 +82,14 @@ export function wacheVerdikt({ referenz, listen, abdruck, depotListe }) {
   if (listen.fremdInBasis.length)
     gruende.push(`${listen.fremdInBasis.length} migration(s) en base INCONNUE(S) du depot : ${listen.fremdInBasis.join(", ")}`);
   if (!referenz) return { verdikt: "REFERENZ_NEU", gruende };
+  // 03.09.2026 — une référence tronquée (écriture coupée, champ renommé) faisait
+  // exploser `referenz.migrationen.includes` en TypeError : la garde mourait sur
+  // une pile au lieu de rendre un verdict. Une référence illisible RENAÎT, et le
+  // dit — sortie rouge, pour que personne ne prenne cette re-pose pour un vert.
+  if (typeof referenz.abdruck !== "string" || !Array.isArray(referenz.migrationen)) {
+    gruende.push("la reference versionnee est ILLISIBLE (abdruck ou migrationen manquant) : elle renait, ce tour ne garde rien");
+    return { verdikt: "REFERENZ_NEU", gruende };
+  }
   if (referenz.abdruck === abdruck) return { verdikt: gruende.length ? "ROT" : "GRUEN", gruende };
   // L'empreinte a changé. Des migrations nouvelles depuis la référence ?
   const neue = depotListe.filter((v) => !referenz.migrationen.includes(v));
@@ -70,42 +101,90 @@ export function wacheVerdikt({ referenz, listen, abdruck, depotListe }) {
 
 // ---- le monde : la base, le jeton, le dépôt ----
 
+// 03.09.2026 — DEUX FAUTES DE CE PONT, corrigées ensemble.
+//  ① `catch { return null; }` avalait TOUT : coffre vide, jeton d'une autre
+//     forme, PowerShell introuvable, pont cassé — et la garde annonçait
+//     toujours « jeton sbp_ absent du coffre Windows ». Un diagnostic faux
+//     coûte plus cher qu'un diagnostic manquant. jeton-lesen.ps1 sort
+//     maintenant des codes qui se distinguent (2 coffre vide, 3 jeton non
+//     sbp_, 4 pont cassé) : on les NOMME.
+//  ② execFileSync sans timeout : un powershell pendu tenait le couloir C
+//     jusqu'à la hache des 15 min de la ronde, à chaque tour. Borné à 60 s —
+//     lire une entrée du Credential Manager prend moins d'une seconde.
+const JETON_GRUENDE = {
+  2: "le coffre Windows ne porte aucune entree « Supabase CLI:supabase » (npx supabase login)",
+  3: "l'entree du coffre existe mais ne porte pas un jeton sbp_ (npx supabase login pour la refaire)",
+  4: "le pont jeton-lesen.ps1 n'a pas pu se compiler (Add-Type) — voir la ligne d'erreur ci-dessus",
+};
+
 function jetonLesen() {
+  let brut;
   try {
-    const j = execFileSync("powershell.exe",
-      ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", join(repo, "scripts", "v10", "balayage", "jeton-lesen.ps1")],
-      { encoding: "utf8" }).trim();
-    return j.startsWith("sbp_") ? j : null;
-  } catch { return null; }
+    brut = execFileSync("powershell.exe",
+      ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", join(ici, "jeton-lesen.ps1")],
+      { encoding: "utf8", timeout: 60_000, windowsHide: true });
+  } catch (e) {
+    if (e.signal === "SIGTERM" || e.code === "ETIMEDOUT")
+      return { jeton: null, grund: "le pont jeton-lesen.ps1 n'a pas repondu en 60 s (coffre verrouille, invite d'identite ?)" };
+    return { jeton: null, grund: JETON_GRUENDE[e.status] || `le pont jeton-lesen.ps1 sort en erreur (exit ${e.status ?? "?"}) — ${e.message}` };
+  }
+  const j = String(brut).trim();
+  if (!j.startsWith("sbp_"))
+    return { jeton: null, grund: `le pont a rendu ${j.length} caractere(s) qui ne commencent pas par sbp_` };
+  return { jeton: j, grund: null };
 }
 
 function refLesen() {
-  try {
-    const env = readFileSync(join(repo, ".env"), "utf8");
-    const m = env.match(/VITE_SUPABASE_URL\s*=\s*"?https:\/\/([a-z0-9]+)\.supabase\.co/);
-    return m ? m[1] : null;
-  } catch { return null; }
+  let env;
+  // 03.09.2026 — même faute que ci-dessus : « .env absent » et « .env présent
+  // mais sans VITE_SUPABASE_URL » se disaient d'une seule voix.
+  try { env = readFileSync(join(repo, ".env"), "utf8"); }
+  catch (e) { return { ref: null, grund: `.env illisible a la racine du depot — ${e.code || e.message}` }; }
+  const m = env.match(/VITE_SUPABASE_URL\s*=\s*"?https:\/\/([a-z0-9]+)\.supabase\.co/);
+  return m ? { ref: m[1], grund: null } : { ref: null, grund: "VITE_SUPABASE_URL ne se laisse pas lire dans .env" };
 }
 
 async function sql(jeton, ref, query) {
-  const r = await fetch(`https://api.supabase.com/v1/projects/${ref}/database/query`, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${jeton}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ query }),
-  });
-  if (!r.ok) throw new Error(`API ${r.status} sur la requete (${query.slice(0, 60)}...)`);
-  return r.json();
+  // 03.09.2026 — fetch sans borne : une API muette laissait la garde attendre
+  // sans fin (le couloir C ne rendait plus la main). 60 s ; ces cinq requêtes
+  // de catalogue rendent en moins d'une seconde. Et le corps de la réponse
+  // entre dans le message : « API 500 » tout seul n'a jamais rien réparé.
+  let r;
+  try {
+    r = await fetch(`https://api.supabase.com/v1/projects/${ref}/database/query`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${jeton}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ query }),
+      signal: AbortSignal.timeout(60_000),
+    });
+  } catch (e) {
+    throw new Error(`${e.name === "TimeoutError" ? "pas de reponse en 60 s" : e.message} sur la requete (${query.slice(0, 60)}...)`);
+  }
+  const texte = await r.text();
+  if (!r.ok) throw new Error(`API ${r.status} sur la requete (${query.slice(0, 60)}...) : ${texte.slice(0, 200)}`);
+  // La garde compte des lignes : si l'API rend autre chose qu'un tableau, le
+  // `.map` d'après mourait en TypeError sans dire pourquoi.
+  let lignes;
+  try { lignes = JSON.parse(texte); }
+  catch { throw new Error(`reponse illisible (non-JSON, ${texte.length} caracteres) sur la requete (${query.slice(0, 60)}...)`); }
+  if (!Array.isArray(lignes)) throw new Error(`l'API n'a pas rendu un tableau de lignes sur la requete (${query.slice(0, 60)}...)`);
+  return lignes;
 }
 
 // ---- le main ----
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const depotListe = readdirSync(join(repo, "supabase", "migrations"))
-    .filter((f) => f.endsWith(".sql")).map((f) => f.replace(/_.*$/, "").replace(".sql", "")).sort();
+  // 03.09.2026 — la version se tirait par `replace(/_.*$/,"")`, ce qui rendait
+  // le NOM ENTIER d'un fichier sans underscore et le glissait dans la
+  // comparaison comme une fausse migration manquante. On prend la rune de tête
+  // de chiffres, et un nom hors convention se NOMME au lieu de se déguiser.
+  const dateien = readdirSync(join(repo, "supabase", "migrations")).filter((f) => f.endsWith(".sql"));
+  const missgestaltet = dateien.filter((f) => !/^\d{14}_.+\.sql$/.test(f)).sort();
+  const depotListe = dateien.map((f) => f.match(/^\d+/)?.[0] ?? f.replace(/\.sql$/, "")).sort();
 
-  const jeton = jetonLesen();
-  const ref = refLesen();
+  const { jeton, grund: jetonGrund } = jetonLesen();
+  const { ref, grund: refGrund } = refLesen();
   if (!jeton || !ref) {
-    console.log(`GARDE MIGRATIONS: ACCES PERDU — ${!jeton ? "jeton sbp_ absent du coffre Windows (npx supabase login)" : "ref projet introuvable dans .env"}.`);
+    console.log(`GARDE MIGRATIONS: ACCES PERDU — ${jetonGrund || refGrund}.`);
     console.log("La garde ne garde RIEN tant que l'acces manque : c'est un fait a juger, pas un saut silencieux.");
     process.exit(1);
   }
@@ -130,25 +209,65 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const stoff = JSON.stringify({ grants, rls, policies, funktionen });
   const abdruck = createHash("sha256").update(stoff).digest("hex");
   const listen = vergleicheListen(depotListe, basisListe);
-  const referenz = existsSync(REFERENZ_DATEI) ? JSON.parse(readFileSync(REFERENZ_DATEI, "utf8")) : null;
+  // 03.09.2026 — un JSON.parse à nu sur la référence : un fichier tronqué par
+  // une écriture coupée abattait la garde sur une pile. Une référence
+  // impossible à relire est une référence ILLISIBLE (le verdict sait la
+  // traiter), pas un plantage.
+  let referenz = null;
+  if (existsSync(REFERENZ_DATEI)) {
+    try { referenz = JSON.parse(readFileSync(REFERENZ_DATEI, "utf8")); }
+    catch (e) { console.log(`GARDE MIGRATIONS: reference illisible sur le disque — ${e.message}`); referenz = {}; }
+  }
   const v = wacheVerdikt({ referenz, listen, abdruck, depotListe });
+
+  // Les motifs nés APRÈS le verdict (nom de fichier hors convention, rapport
+  // non écrit) rougissent le tour, mais ne doivent PAS transformer une
+  // « évolution légitime » — dont le motif est bénin par construction — en
+  // rouge : c'est ce drapeau, et non la longueur de gruende, qui décide.
+  let rotNachtrag = false;
+  if (missgestaltet.length) {
+    v.gruende.push(`${missgestaltet.length} fichier(s) de supabase/migrations hors convention <14 chiffres>_<nom>.sql : ${missgestaltet.join(", ")}`);
+    rotNachtrag = true;
+    if (v.verdikt === "GRUEN") v.verdikt = "ROT"; // sinon le motif partait au rapport et le tour sortait vert quand même
+  }
 
   const rapport = {
     joue_le: new Date().toISOString(), verdikt: v.verdikt, gruende: v.gruende,
     migrationen_depot: depotListe.length, migrationen_basis: basisListe.length,
+    dateien_missgestaltet: missgestaltet,
     abdruck, grants: grants.length, rls: rls.length, policies: policies.length,
   };
-  writeFileSync(RAPPORT_DATEI, JSON.stringify(rapport, null, 2));
+  // 03.09.2026 — le rapport s'écrivait à nu : un docs/ absent ou en lecture
+  // seule tuait la garde AVANT qu'elle ait dit son verdict, et le tour se
+  // lisait comme un plantage muet. Le verdict se rend TOUJOURS ; l'échec
+  // d'écriture devient lui-même un motif nommé.
+  try {
+    mkdirSync(dirname(RAPPORT_DATEI), { recursive: true });
+    writeFileSync(RAPPORT_DATEI, JSON.stringify(rapport, null, 2));
+  } catch (e) {
+    console.log(`GARDE MIGRATIONS: rapport NON ECRIT (${RAPPORT_DATEI}) — ${e.message}`);
+    v.gruende.push("le rapport du tour n'a pas pu s'ecrire : la garde a mesure, mais rien ne le prouve sur le disque");
+    rotNachtrag = true;
+    if (v.verdikt === "GRUEN") v.verdikt = "ROT";
+  }
 
   if (v.verdikt === "REFERENZ_NEU" || v.verdikt === "REFERENZ_EVOLUTION") {
-    writeFileSync(REFERENZ_DATEI, JSON.stringify({
-      posee_le: new Date().toISOString(), motif: v.verdikt,
-      migrationen: depotListe, abdruck,
-      detail: { grants: grants.length, rls: rls.length, policies: policies.length },
-    }, null, 2));
+    // Une re-pose qui échoue et se tait ferait revivre la MÊME « évolution
+    // légitime » à chaque tour, sans que rien ne bouge : rouge, et nommé.
+    try {
+      writeFileSync(REFERENZ_DATEI, JSON.stringify({
+        posee_le: new Date().toISOString(), motif: v.verdikt,
+        migrationen: depotListe, abdruck,
+        detail: { grants: grants.length, rls: rls.length, policies: policies.length },
+      }, null, 2));
+    } catch (e) {
+      console.log(`GARDE MIGRATIONS: ROUGE — la reference n'a PAS pu se re-poser (${e.message}).`);
+      console.log("  sans elle, le meme verdict renaitra a chaque tour sans que rien n'ait bouge.");
+      process.exit(1);
+    }
     console.log(`GARDE MIGRATIONS: ${v.verdikt === "REFERENZ_NEU" ? "reference NEE" : "reference RE-POSEE (evolution legitime)"} — ${depotListe.length} migrations, empreinte ${abdruck.slice(0, 12)}…`);
     for (const g of v.gruende) console.log("  " + g);
-    process.exit(v.gruende.length && v.verdikt === "REFERENZ_NEU" ? 1 : 0);
+    process.exit((v.verdikt === "REFERENZ_NEU" && v.gruende.length) || rotNachtrag ? 1 : 0);
   }
   if (v.verdikt === "ROT") {
     console.log("GARDE MIGRATIONS: ROUGE.");

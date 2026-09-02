@@ -18,6 +18,24 @@
 //  UEBERSICHT gagne une colonne -> retour arriere (pflicht=false) ->
 //  suppression -> contre-epreuve identique a l'avant.
 //
+//  03.09.2026 — DEFAUTS DE L'INSTRUMENT REPARES DANS CE FICHIER (nuit des
+//  agents : 245 defauts mesures, 73 graves, K-1452..K-1524 ; dossier des
+//  regles K-1525 clos par K-1542) :
+//   · LE PLUS GRAVE — le retour arriere (pflicht=false) et la suppression
+//     du type vivaient dans le SEUL fil heureux. Entre l'etape 3 et
+//     l'etape 4, TOUS les Mitarbeiter sont "nicht planbar" a cause de ce
+//     type jetable : une panne au milieu (selecteur disparu, Speichern
+//     muet) laissait l'entreprise entiere bloquee jusqu'a une main
+//     humaine. Le sol se rend maintenant TOUJOURS, dans le finally, et le
+//     rapport dit ce que le nettoyage de secours a pu faire.
+//   · le libelle du bouton Pflicht etait lu sur la CELLULE (td[2]), qui
+//     porte aussi la marque d'impression : on lit desormais le BOUTON,
+//     et l'etat se juge sur "⚠" en tete, pas sur une egalite de chaine
+//     allemande (le meme ecran passe ses libelles par tt(), six langues).
+//   · le rapport n'etait imprime qu'en deux endroits jumeaux ; il l'est
+//     une seule fois, dans le finally, APRES le nettoyage — sans quoi la
+//     trace du nettoyage n'atteignait jamais la sortie standard.
+//
 //  Usage : node scripts/v10/oeil/r07-a5-kategorie-hors-catalogue-probe.mjs
 // ============================================================
 import { writeFileSync } from "node:fs";
@@ -69,7 +87,12 @@ async function lireEcran(page) {
       gesperrt_avec_motif_typ: avecMotifTyp.length,
       register_titre: registerTitre,
       ligne_typ_presente: !!ligneTyp,
-      ligne_typ_bouton: ligneTyp ? ((ligneTyp.querySelectorAll("td")[2] || {}).innerText || "").trim() : null,
+      // 03.09 : le BOUTON, pas la cellule — td[2] porte aussi <span
+      // class="print-only">⚠</span> (VerwaltungBereich.jsx, table
+      // DOKUMENTTYPEN). Et l'etat se juge sur le "⚠" de tete : le libelle
+      // "Pflicht" passe par tt() et change de langue.
+      ligne_typ_bouton: ligneTyp ? (((ligneTyp.querySelectorAll("td")[2] || {}).querySelector("button") || {}).innerText || "").trim() : null,
+      ligne_typ_pflicht_on: ligneTyp ? /^⚠/.test((((ligneTyp.querySelectorAll("td")[2] || {}).querySelector("button") || {}).innerText || "").trim()) : null,
       colonne_uebersicht_presente: colonneUebersicht,
     };
   }, TYP_NOM);
@@ -167,8 +190,15 @@ async function supprimerTyp(page) {
   await stabil(page, { minMs: 400 });
 }
 
+// 03.09.2026 — ce que la sonde POSE vit hors du fil heureux : le finally
+// doit pouvoir le retirer meme si le tick meurt au milieu (un type Pflicht
+// oublie bloque TOUS les Mitarbeiter).
+let page = null;
+let typPose = false;
+let pflichtActive = false;
+
 try {
-  const page = await ecran();
+  page = await ecran();
   const t0 = await text(page);
   rapport.session_ok = t0.includes("Mein Konto") && t0.includes("Showroom");
   if (!rapport.session_ok) throw new Error("le menu lateral (Mein Konto/Showroom) n'est pas rendu — session absente");
@@ -190,6 +220,7 @@ try {
 
   // -------- 2) CREER LE TYPE (kategorie valable "sonstiges", pflicht=false) --------
   await creerTyp(page);
+  typPose = true;
   const apresCreationStorage = await lireStorage(page);
   rapport.apres_creation_storage = apresCreationStorage;
   const apresCreationEcran = await lireEcran(page);
@@ -203,6 +234,7 @@ try {
 
   // -------- 3) BASCULER PFLICHT — personne ne possede ce type, tous bloques --------
   await basculerPflicht(page);
+  pflichtActive = true;
   const apresPflichtStorage = await lireStorage(page);
   rapport.apres_pflicht_storage = apresPflichtStorage;
   const apresPflichtEcran = await lireEcran(page);
@@ -212,11 +244,12 @@ try {
     apresPflichtStorage.typPflicht === true
     && apresPflichtEcran.gesperrt_avec_motif_typ === apresPflichtStorage.mitarbeiterAnzahl
     && apresPflichtEcran.gesperrt_total >= apresPflichtEcran.gesperrt_avec_motif_typ
-    && apresPflichtEcran.ligne_typ_bouton === "⚠ Pflicht" });
+    && apresPflichtEcran.ligne_typ_pflicht_on === true });
 
   // -------- 4) RETOUR ARRIERE : pflicht=false, le motif disparait --------
   await basculerPflicht(page);
   const apresRetourStorage = await lireStorage(page);
+  pflichtActive = apresRetourStorage.typPflicht === true;
   rapport.apres_retour_storage = apresRetourStorage;
   const apresRetourEcran = await lireEcran(page);
   rapport.apres_retour_ecran = apresRetourEcran;
@@ -225,10 +258,11 @@ try {
     apresRetourStorage.typPflicht === false
     && apresRetourEcran.gesperrt_avec_motif_typ === 0
     && apresRetourEcran.gesperrt_total === avantEcran.gesperrt_total
-    && apresRetourEcran.ligne_typ_bouton === "·" });
+    && apresRetourEcran.ligne_typ_pflicht_on === false });
 
   // -------- 5) SUPPRIMER LE TYPE --------
   await supprimerTyp(page);
+  typPose = false;
   await bildSur("r07-a5-05-apres-suppression.jpeg", page);
 
   // -------- 6) CONTRE-EPREUVE --------
@@ -244,15 +278,37 @@ try {
     && finalEcran.gesperrt_total === avantEcran.gesperrt_total });
 
   rapport.verdict = rapport.etapes.every((e) => e.ok) ? "VERT" : "A_EXAMINER";
-  rapport.erreurs_console = fehler.slice();
-  console.log(JSON.stringify(rapport, null, 2));
 } catch (e) {
   rapport.erreur = String((e && e.message) || e);
-  rapport.erreurs_console = fehler.slice();
-  console.log(JSON.stringify(rapport, null, 2));
+  rapport.verdict = "A_EXAMINER";
   process.exitCode = 1;
 } finally {
+  // 03.09.2026 — LE SOL SE REND TOUJOURS : un type jetable reste Pflicht
+  // = TOUS les Mitarbeiter "nicht planbar" jusqu'a une main humaine.
+  // D'abord lever le Pflicht (le fait qui blesse), ensuite retirer le type.
+  if (page && (pflichtActive || typPose)) {
+    rapport.nettoyage_de_secours = {};
+    try {
+      const okNav = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Scheine");
+      if (!okNav) throw new Error("retour a 'Dokumente & Scheine' impossible");
+      await stabil(page, { minMs: 400 });
+      if (pflichtActive) {
+        await basculerPflicht(page);
+        const s = await lireStorage(page);
+        rapport.nettoyage_de_secours.pflicht = s.typPflicht ? "ECHEC — encore Pflicht" : "leve";
+      }
+      if (typPose) {
+        await supprimerTyp(page);
+        const s2 = await lireStorage(page);
+        rapport.nettoyage_de_secours.typ = s2.typPresent ? "ECHEC — encore au dossier" : "supprime";
+      }
+    } catch (e2) {
+      rapport.nettoyage_de_secours.erreur = String((e2 && e2.message) || e2);
+    }
+  }
+  rapport.erreurs_console = fehler.slice();
   const cible = join(repo, "docs", "AUTOPILOT", "V10", "R07-A5-KATEGORIE-HORS-CATALOGUE.json");
   writeFileSync(cible, JSON.stringify(rapport, null, 1), "utf8");
+  console.log(JSON.stringify(rapport, null, 2));
   await schliessen();
 }

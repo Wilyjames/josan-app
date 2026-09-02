@@ -19,17 +19,55 @@
 //  orphelin ne reste pour cet artikelId).
 //
 //  Usage : node scripts/v10/oeil/r11-a10-artikel-mit-einheiten-draussen-loeschen-probe.mjs
+//
+//  03.09.2026 — TICK D'ADAPTATION « oeil-66 », après la nuit des 32 agents
+//  de mesure / 45 agents de réparation (245 défauts, 73 graves confirmés,
+//  K-1452..K-1524 ; règles closes par K-1542). Cinq défauts de
+//  l'INSTRUMENT, tous mesurés dans ce fichier :
+//
+//  1) LE TÉMOIN POUVAIT SURVIVRE À LA MESURE. « la suppression EST le
+//     nettoyage » n'est vrai que si l'on ARRIVE jusqu'à elle : tout throw
+//     entre la création (§1) et le clic « OK, löschen » (§4) laissait
+//     P-R11-A10-LOESCHEN-* EN PRODUCTION, avec ses mouvements. Le
+//     `finally` repasse désormais par `aufraeumen()` et le dit.
+//  2) `process.exit()` dans le `finally` coupait le `console.log` qui le
+//     précède : sous Windows, l'écriture vers un pipe est asynchrone et la
+//     sortie JSON arrivait tronquée au lecteur du moteur. → `process.exitCode`.
+//  3) BERICHT et KAPPE étaient RELATIFS : le rapport atterrissait où
+//     l'appelant se tenait (même famille que K-0997, les profils Chrome
+//     donnés en relatif qui ont fabriqué R08/ à la racine). → chemins
+//     absolus, ancrés sur le dépôt / ~/JosanV10.
+//  4) Un `const bestand = inputs[3]` mort dans un `p.evaluate` qui ne rendait
+//     que la liste des champs : bruit qui faisait croire à une saisie.
+//  5) Deux catch muets (`klick("Administrator").catch(() => {})` et le pont
+//     storage) avalaient l'erreur. Ils la NOMMENT maintenant dans R.
+//
+//  VÉRIFIÉ CONTRE src/ LE 03.09 (lecture seule) : « Artikel gespeichert » /
+//  « Artikel entfernt » (App.jsx l.6729 / l.6751), « Ausgegeben an »
+//  (MaterialAktionSheet.jsx l.140), « Materialausgabe starten » (l.199),
+//  « Wer nimmt es mit? (für die Rückverfolgung) » (l.222) + datalist
+//  `#mat-empfaenger` (l.234), « Ausgabe verbindlich buchen » (l.255),
+//  « Ausgeben / Zurücknehmen » (MaterialVerfolgung.jsx l.1070), `.modal`
+//  (Bestaetigen.jsx l.72) et « OK, löschen » (l.151). La modale de
+//  `invLoeschen` (App.jsx l.6740) passe `okLabel` mais AUCUN `wort:` —
+//  aucun mot à taper, le clic suffit ; ses lignes portent bien
+//  « ⚠ N noch draußen » (l.6739), ce que `modaleNommeDraussen` cherche.
 // ============================================================
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
 import { ecran, klick, stabil, text, bild, fehler, schliessen } from "../fahrer.mjs";
 
 const NOM = "P-R11-A10-LOESCHEN-" + Date.now().toString(36);
 const BAUSTELLE = "P-R11-BAU";
-const BERICHT = "docs/AUTOPILOT/V10/R11-A10-ARTIKEL-DRAUSSEN-LOESCHEN-PROBE.json";
-const KAPPE = "r11-a10-modale-avant-ok.jpeg";
+// 03.09 — ancré sur le dépôt (ce fichier vit dans scripts/v10/oeil/), plus
+// jamais sur le dossier courant de l'appelant.
+const REPO = resolve(fileURLToPath(new URL(".", import.meta.url)), "../../..");
+const BERICHT = join(REPO, "docs/AUTOPILOT/V10/R11-A10-ARTIKEL-DRAUSSEN-LOESCHEN-PROBE.json");
+const BILDER = join(homedir(), "JosanV10", "bilder");
+const KAPPE = join(BILDER, "r11-a10-modale-avant-ok.jpeg");
 
 const COFFRE = join(homedir(), "JosanV10", "rollen-konten.credential.xml");
 function geheimnis() {
@@ -42,8 +80,42 @@ function geheimnis() {
 
 const R = { am: new Date().toISOString(), artikel: NOM, baustelle: BAUSTELLE, fehler: null };
 
+// 03.09 — le témoin est-il en production À CETTE SECONDE ? Le drapeau vit
+// hors du try : le `finally` en a besoin même quand la mesure meurt tôt.
+let artikelDebout = false;
+let pageGlobale = null;
+
+/** Le témoin jetable ne survit JAMAIS au tick. La suppression mesurée reste
+ *  le geste principal ; ceci n'est que le filet, et il ne lève jamais. */
+async function aufraeumen() {
+  const a = { nötig: artikelDebout, geste: null, ennuis: [] };
+  if (!artikelDebout || !pageGlobale) return a;
+  try {
+    await klick("Material", { p: pageGlobale });
+    await klick("Bestand & Radar", { p: pageGlobale });
+    await stabil(pageGlobale);
+    const amorce = await pageGlobale.evaluate((nom) => {
+      const tr = [...document.querySelectorAll("tr")].find((t) => (t.innerText || "").includes(nom) && (t.innerText || "").includes("🗑"));
+      const b = tr ? [...tr.querySelectorAll("button")].find((x) => (x.innerText || "").includes("🗑")) : null;
+      if (!b) return false;
+      b.scrollIntoView({ block: "center" }); b.click(); return true;
+    }, NOM);
+    if (!amorce) { a.geste = "ligne déjà absente"; artikelDebout = false; return a; }
+    await stabil(pageGlobale);
+    a.geste = (await klick("OK, löschen", { p: pageGlobale })) ? "supprimé au filet" : "« OK, löschen » introuvable";
+    await stabil(pageGlobale);
+    artikelDebout = await pageGlobale.evaluate((nom) => [...document.querySelectorAll("tr")].some((t) => (t.innerText || "").includes(nom)), NOM);
+    if (artikelDebout) a.ennuis.push("ARTICLE « " + NOM + " » ENCORE EN PRODUCTION — à retirer à la main");
+  } catch (e) {
+    a.ennuis.push(String((e && e.message) || e));
+  }
+  return a;
+}
+
 try {
+  fs.mkdirSync(BILDER, { recursive: true });
   const p = await ecran({ profil: "Administrator" });
+  pageGlobale = p;
   // Le couloir profil-R11 est partage entre ticks successifs : une session
   // expiree ouvre le formulaire de login plutot que le menu. Meme geste que
   // r11-balayage-rubriques-restantes.mjs (K-0219) -- reconnexion directe au
@@ -66,7 +138,10 @@ try {
     }, pw);
     await klick("Anmelden", { p });
     await stabil(p);
-    await klick("Administrator", { p }).catch(() => {});
+    // 03.09 — le catch ne mange plus l'erreur : la tuile de profil peut ne
+    // pas exister (un seul rôle) et c'est normal, mais un ÉCHEC doit se lire.
+    try { R.clicProfil = await klick("Administrator", { p }); }
+    catch (e) { R.clicProfil = "erreur: " + String((e && e.message) || e); }
     await stabil(p);
   }
 
@@ -86,13 +161,13 @@ try {
       inp.dispatchEvent(new Event("input", { bubbles: true }));
     }
   }, NOM);
-  // Gesamtbestand = 3 (4e input numerique de la fp-form, apres Bezeichnung/Kategorie/Gruppe/Einheit)
-  await p.evaluate(() => {
-    const inputs = [...document.querySelectorAll(".fp-form input.inp")];
-    const bestand = inputs[3]; // Bezeichnung(0, en fait select Kategorie a part)…
-    return inputs.map((i) => i.type + ":" + (i.placeholder || ""));
-  }).then((v) => { R.champsForm = v; });
-  // Renseigne Gesamtbestand par son placeholder/position reelle (robuste au DOM lu ci-dessus)
+  // 03.09 — un `const bestand = inputs[3]` mort traînait ici et laissait
+  // croire à une saisie par position. Ce geste ne fait QUE relever les
+  // champs pour le rapport ; la vraie saisie se fait par LIBELLÉ, juste en
+  // dessous (le seul repère qui ne bouge pas quand le formulaire change).
+  R.champsForm = await p.evaluate(() =>
+    [...document.querySelectorAll(".fp-form input.inp")].map((i) => i.type + ":" + (i.placeholder || "")));
+  // Renseigne Gesamtbestand par son LIBELLE (jamais par un index de colonne)
   await p.evaluate(() => {
     const labels = [...document.querySelectorAll(".fp-form label.lbl")];
     const lbl = labels.find((l) => (l.innerText || "").includes("Gesamtbestand"));
@@ -108,6 +183,11 @@ try {
   R.klickSpeichern = await klick("Speichern");
   await stabil(p);
   R.toastApresCreation = await text(p).then((t) => (t.match(/Artikel gespeichert[^\n]*/) || [null])[0]);
+  // 03.09 — À PARTIR D'ICI IL Y A QUELQUE CHOSE EN PRODUCTION. Le drapeau se
+  // lève sur la LIGNE réellement présente, jamais sur le seul toast (2600 ms,
+  // App.jsx l.422 : il peut être mort avant qu'on le lise).
+  artikelDebout = await p.evaluate((nom) => [...document.querySelectorAll("tr")].some((t) => (t.innerText || "").includes(nom)), NOM);
+  R.artikelAngelegt = artikelDebout;
 
   // ---- 2. sortir 1 unite sur la Baustelle P-R11-BAU ---------------
   R.klickMaterialQR = await klick("Material-QR");
@@ -214,12 +294,16 @@ try {
   await stabil(p);
   R.toastApresSuppression = await text(p).then((t) => (t.match(/Artikel entfernt[^\n]*/) || [null])[0]);
   R.ligneApresSuppression = await zeileLire(p, NOM);
+  // Le geste mesuré EST le nettoyage : si la ligne a disparu, le filet du
+  // `finally` n'a plus rien à faire.
+  artikelDebout = !!R.ligneApresSuppression;
 
   // ---- 5. le pont storage : aucun orphelin ------------------------
-  R.storageApres = await p.evaluate((nom) => {
-    const raw = window.storage || window.__storage || null;
-    return { storageAccessible: !!raw };
-  }, NOM).catch(() => ({ storageAccessible: false }));
+  // 03.09 — le catch rendait « storageAccessible:false » aussi bien pour
+  // « le pont n'existe pas » que pour « la lecture a levé » : deux faits
+  // très différents rendus par le même mot. Ils se distinguent désormais.
+  R.storageApres = await p.evaluate(() => ({ storageAccessible: !!(window.storage || window.__storage) }))
+    .catch((e) => ({ storageAccessible: null, lectureImpossible: String((e && e.message) || e) }));
 
   R.erreursConsole = fehler.slice(0, 15);
   R.verdict = {
@@ -234,8 +318,16 @@ try {
   R.fehler = String((e && e.message) || e);
   R.gruen = false;
 } finally {
+  // 03.09 — LE SOL SE REND ICI, TOUJOURS : le filet passe AVANT la fermeture
+  // du navigateur, sinon il n'a plus d'écran pour agir.
+  R.aufraeumen = await aufraeumen();
+  R.temoinLaisseEnProduction = artikelDebout;
+  if (artikelDebout) R.gruen = false;
   await schliessen();
+  fs.mkdirSync(join(BERICHT, ".."), { recursive: true });
   fs.writeFileSync(BERICHT, JSON.stringify(R, null, 1));
   console.log(JSON.stringify(R, null, 1));
-  process.exit(R.gruen ? 0 : 1);
+  // 03.09 — `process.exit()` coupait ce console.log (écriture vers un pipe
+  // asynchrone sous Windows) : le moteur lisait un JSON tronqué.
+  process.exitCode = R.gruen ? 0 : 1;
 }

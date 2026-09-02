@@ -31,8 +31,56 @@
 //  cliquer par position. Le cas est mené JUSQU'À « für Lohn freigegeben »
 //  avant la fin du lauf : rien n'est laissé en suspens sur les 69 réels
 //  (aucun n'est touché — seul un Mitarbeiter P-R01-* porte le cas).
+//
+//  ------------------------------------------------------------
+//  03.09.2026 — TICK D'ADAPTATION (campagne des 32 mesureurs + 45 répareurs,
+//  245 défauts relevés, 73 graves, registre K-1452..K-1524 ; dossier des
+//  règles K-1525 clos par K-1542). QUATRE DÉFAUTS DE L'INSTRUMENT, corrigés
+//  ici — aucun ne disait quoi que ce soit de l'application :
+//
+//  1) CÉCITÉ DU MOIS (K-1414 / K-1417). Le bandeau « Lohn-Freigabe wartet
+//     auf Klärung » n'est PAS global : LohnBereich.jsx l.263 le construit par
+//     `offeneFaelleImMonat(klaerQ.data, mk)` — il ne montre que les cas du
+//     mois AFFICHÉ. Or le cas que cette sonde pose naît dans le mois du
+//     KlaerungTab (`useState(monthKey(new Date()))` — le mois COURANT, lu à
+//     l'horloge), tandis que le Lohn-Monat atterrit sur le mois courant
+//     SEULEMENT s'il porte des Einsätze, sinon sur le dernier mois qui en
+//     porte (l.169-170) — février 2027 le 02.09, comme K-1414 l'a payé.
+//     La sonde lisait donc un bandeau d'un AUTRE mois et rougissait à faux.
+//     Elle CHOISIT désormais son mois avant de lire, et ce mois se lit à
+//     l'horloge — jamais une date en dur (banc v10.keine-sonde-friert-ein-
+//     datum-ein). Le parcours de la barre est celui de l'outil PARTAGÉ
+//     scripts/v10/schirm/lohn-monat-suchen.mjs (monatSuchenNachLabel), qui
+//     depuis le tick schirm-monat du 03.09 va en arrière PUIS en avant : le
+//     mois courant est toujours dans la barre (K-1417), mais l'atterrissage
+//     peut tomber au milieu, donc devant lui. Aucun pas n'est réécrit ici.
+//
+//  2) SOL NON RENDU APRÈS UNE ÉCRITURE. Cette sonde ÉCRIT (elle ouvre un
+//     Fall). Un retour anticipé ou une exception au milieu du circuit
+//     laissait le cas à mi-chemin — et un cas non libéré du mois courant
+//     salit le bandeau de TOUTES les sondes du Lohn au lauf suivant, ainsi
+//     que la clôture (abschluss/logic.js). Le circuit se termine désormais
+//     dans un `finally` : le cas est POUSSÉ jusqu'à « für Lohn freigegeben »
+//     quoi qu'il arrive, et la case « auch freigegebene zeigen » retrouve
+//     son état d'origine.
+//
+//  3) TÉMOIN CHOISI PAR POSITION. `zeigeErledigteAktivieren` prenait la
+//     PREMIÈRE `.chk.fns input` de la PAGE ENTIÈRE — LohnBereich en porte
+//     d'autres. La case se trouve maintenant par son libellé, dans la
+//     section LOHN-KLÄRUNG seule.
+//
+//  4) LA CARTE DU FORMULAIRE pouvait passer pour la carte d'un cas :
+//     `liesKarte` cherchait `.uk-karte` contenant le marqueur sans exclure
+//     « ⚖ Fall anlegen ». L'exclusion est explicite.
+//
+//  CE QUE CETTE SONDE NE PEUT PAS JUGER SEULE : tous les libellés qu'elle
+//  compare passent par `tt()` (six langues). En allemand ils sont identiques
+//  au texte source ; dans une autre langue, chaque `===` rougirait à faux.
+//  La langue de l'écran est donc MESURÉE (`schirm_sprache`) pour qu'un rouge
+//  nomme sa cause au lieu d'accuser l'application.
 // ============================================================
 import { klickText } from "../../gemeinsam.mjs";
+import { monatSuchenNachLabel, monatFehlschlagSatz } from "../lohn-monat-suchen.mjs";
 
 const MARKER = "P-R01-TEST51-KLAERUNG";
 const MA = "P-R01-VOLLZEIT";
@@ -86,6 +134,40 @@ const warteAufTitel = async (page, o, muster) => {
   return false;
 };
 
+// ============================================================
+//  03.09.2026 · LE MOIS SE CHOISIT AVANT DE LIRE (K-1414, K-1417).
+//
+//  Le libellé du mois courant se calcule à L'HORLOGE (jamais une date en
+//  dur : banc v10.keine-sonde-friert-ein-datum-ein) et DANS LA LANGUE DE
+//  L'ÉCRAN : `monthLabel` (src/lib/dates.js l.129) rend
+//  `toLocaleDateString(activeLocale(), {month:"long", year:"numeric"})`, et
+//  i18n.js l.2741 recopie cette locale dans `document.documentElement.lang`.
+//  On la lit donc À LA PAGE — « September 2026 » en allemand, « septembre
+//  2026 » en français : la sonde n'a aucun nom de mois écrit en dur.
+// ============================================================
+const aktuellerMonatLabel = (page) => {
+  const jetzt = new Date();
+  return page.evaluate((jahr, monatIndex) => {
+    const loc = document.documentElement.lang || undefined;
+    return new Date(jahr, monatIndex, 1).toLocaleDateString(loc, { month: "long", year: "numeric" });
+  }, jetzt.getFullYear(), jetzt.getMonth());
+};
+
+/** Le geste complet : onglet Lohn-Monat, PUIS le mois courant, PUIS la
+ *  lecture. Le parcours de la barre est celui de l'outil PARTAGÉ
+ *  (`monatSuchenNachLabel`, tick schirm-monat du 03.09) : il va en arrière
+ *  D'ABORD puis en avant — nécessaire ici, car le mois courant peut être
+ *  DEVANT le mois d'atterrissage (K-1417 : le mois courant est toujours dans
+ *  la barre, l'atterrissage peut donc tomber au milieu). Rien de ce parcours
+ *  n'est réécrit ici. Rend ce que la barre a visité, pour qu'un échec nomme
+ *  les mois regardés au lieu d'accuser l'application. */
+async function zumLohnMonatAktuell(page, o, label) {
+  await segment(page, o, "Lohn-Monat");
+  await warteAufTitel(page, o, "LOHN-MONAT — AUTOMATISCH");
+  const re = new RegExp(`^\\s*${label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*$`, "i");
+  return monatSuchenNachLabel(page, o, re);
+}
+
 // ---------- Onglet Klärung : formulaire « Fall anlegen » ----------
 async function fallAnlegen(page, ma, schicht, grund) {
   return page.evaluate((ma, schicht, grund) => {
@@ -118,8 +200,13 @@ async function fallAnlegenAbsenden(page) {
 }
 
 // ---------- Lire la carte d'un cas (onglet Klärung), par marqueur ----------
+// 03.09.2026 : la carte du FORMULAIRE (« ⚖ Fall anlegen ») est une
+// `.uk-karte` comme les autres et se tient AVANT la liste ; elle ne doit
+// jamais être prise pour la carte d'un cas.
 const liesKarte = (page, marker) => page.evaluate((marker) => {
-  const k = [...document.querySelectorAll(".uk-karte")].find((k) => (k.innerText || "").includes(marker));
+  const k = [...document.querySelectorAll(".uk-karte")]
+    .filter((x) => !/Fall anlegen/.test(((x.querySelector(".uk-name") || {}).innerText || "")))
+    .find((k) => (k.innerText || "").includes(marker));
   if (!k) return null;
   const chip = k.querySelector(".wchip");
   const frage = k.querySelector(".klr-dialog.frage");
@@ -170,15 +257,23 @@ const liesBandeau = (page) => page.evaluate(() => {
   return h ? h.innerText.trim() : null;
 });
 
-// ---------- Onglet « auch freigegebene zeigen » ----------
-async function zeigeErledigteAktivieren(page) {
-  return page.evaluate(() => {
-    const cb = [...document.querySelectorAll(".chk.fns input[type=checkbox]")][0];
-    if (!cb) return false;
-    if (!cb.checked) cb.click();
-    return true;
-  });
-}
+// ---------- Case « auch freigegebene zeigen » ----------
+// 03.09.2026 : elle se prenait par POSITION (première `.chk.fns input` de la
+// page entière) — LohnBereich en porte d'autres, et l'onglet Klärung n'est
+// pas seul à l'écran. On la trouve par son libellé, DANS la section
+// LOHN-KLÄRUNG, et l'on rend l'état PRÉCÉDENT pour pouvoir le restaurer.
+const zeigeErledigteSetzen = (page, soll) => page.evaluate((soll) => {
+  const s = [...document.querySelectorAll("section.sec")]
+    .find((x) => /LOHN-KLÄRUNG/.test((x.querySelector(".sec-t") || {}).innerText || ""));
+  if (!s) return null;
+  const lab = [...s.querySelectorAll("label.chk.fns")]
+    .find((l) => /freigegebene/i.test(l.innerText || ""));
+  const cb = lab && lab.querySelector("input[type=checkbox]");
+  if (!cb) return null;
+  const vorher = cb.checked;
+  if (soll !== null && cb.checked !== soll) cb.click();
+  return vorher;
+}, soll === undefined ? null : soll);
 
 // ---------- Durchführung : la section « KLÄRUNGEN DES LOHNBÜROS » ----------
 const liesDurchfuehrungKarte = (page, marker) => page.evaluate((marker) => {
@@ -220,17 +315,35 @@ export const probe = {
   braucht: "sitzung",
   origine: "R01 · TEST 51 (KLÄRUNG)",
   joue: async (page, o) => {
+    // 03.09.2026 — LE MOIS DE TRAVAIL SE LIT À L'HORLOGE, PAS DANS LE CODE.
+    // Le KlaerungTab ouvre le cas dans `monthKey(new Date())` ; c'est donc
+    // CE mois-là que le bandeau du Lohn-Monat doit afficher.
+    let monatLabel = null;
+    let checkboxVorher = null;
+
+    const lauf = async () => {
     await page.goto(o.base, { waitUntil: "networkidle2" });
     await o.attendre(3000);
     const surLaMaison = await page.evaluate(() => !document.querySelector("input[type=password]"));
     o.ok(surLaMaison, "le profil V10 arrive connecté (aucun formulaire de connexion)");
     if (!surLaMaison) return;
 
+    // Tous les libellés comparés plus bas passent par tt() : la langue de
+    // l'écran est MESURÉE pour qu'un rouge nomme sa cause (voir l'en-tête).
+    monatLabel = await aktuellerMonatLabel(page);
+    o.mesure("schirm_sprache", await page.evaluate(() => document.documentElement.lang || null));
+    o.mesure("monat_jetzt_label", monatLabel);
+
     // ---------- 1. Lohn-Monat AVANT : baseline du bandeau ----------
     let pret = await naviLohnAutomatisch(page, o);
     o.ok(pret, "l'écran « Lohn (automatisch) » se rend");
     if (!pret) return;
-    await segment(page, o, "Lohn-Monat");
+    const m0 = await zumLohnMonatAktuell(page, o, monatLabel);
+    o.mesure("lohnmonat_monatswahl_avant", m0);
+    o.ok(m0.trouve, m0.trouve
+      ? `la barre des mois s'ouvre sur le mois courant « ${m0.mois} » — le bandeau lu est celui du mois du cas`
+      : monatFehlschlagSatz(`le mois courant « ${monatLabel} »`, m0));
+    if (!m0.trouve) return;
     const bandeauAvant = await liesBandeau(page);
     o.mesure("lohnmonat_bandeau_avant", bandeauAvant);
     o.ok(!(bandeauAvant || "").includes(MARKER),
@@ -257,7 +370,10 @@ export const probe = {
     // à créer : la trace d'un Fall est permanente, comme celle d'un mois
     // clos). Le rejeu vérifie alors l'état TERMINAL et s'arrête là,
     // plutôt que d'empiler un second cas sous le même marqueur.
-    await zeigeErledigteAktivieren(page);
+    // Mémoriser l'état de la case AVANT de la cocher : le sol se rend dans
+    // le  (03.09.2026).
+    const v = await zeigeErledigteSetzen(page, true);
+    if (checkboxVorher === null) checkboxVorher = v;
     await o.attendre(1000);
     const dejaJoue = await liesKarte(page, MARKER);
     if (dejaJoue && dejaJoue.status === "für Lohn freigegeben") {
@@ -265,7 +381,9 @@ export const probe = {
       o.ok(true, `rejeu : le cas du marqueur ${MARKER} existe déjà, terminal « für Lohn freigegeben » (posé par un lauf antérieur) — circuit non rejoué, seul l'état final est re-vérifié`);
       o.ok((dejaJoue.frage || "").includes(FRAGE) && (dejaJoue.antwort || "").includes(ANTWORT) && (dejaJoue.entscheidung || "").includes(ENTSCHEIDUNG),
         "la trace complète (question, réponse, décision) reste lisible sur le cas terminal");
-      await segment(page, o, "Lohn-Monat");
+      // Chaque retour au Lohn-Monat RECHOISIT le mois courant : l'onglet se
+    // remonte à son atterrissage à chaque changement de segment.
+    await zumLohnMonatAktuell(page, o, monatLabel);
       const bandeauDejaJoue = await liesBandeau(page);
       o.mesure("lohnmonat_bandeau_dejavu", bandeauDejaJoue);
       o.ok(!(bandeauDejaJoue || "").includes(MARKER) && !(bandeauDejaJoue && bandeauDejaJoue.includes(MA) && !bandeauDejaJoue.includes("freigegeben")),
@@ -287,7 +405,9 @@ export const probe = {
       `le nouveau cas porte le statut « Klärung erforderlich » — lu ${JSON.stringify(k1 && k1.status)}`);
 
     // ---------- 3. Le bandeau du Lohn-Monat cite désormais ce cas ----------
-    await segment(page, o, "Lohn-Monat");
+    // Chaque retour au Lohn-Monat RECHOISIT le mois courant : l'onglet se
+    // remonte à son atterrissage à chaque changement de segment.
+    await zumLohnMonatAktuell(page, o, monatLabel);
     const bandeau2 = await liesBandeau(page);
     o.mesure("lohnmonat_bandeau_apres_anlegen", bandeau2);
     o.ok(!!bandeau2 && bandeau2.includes(MA) && bandeau2.includes("Klärung erforderlich"),
@@ -340,7 +460,9 @@ export const probe = {
     o.ok(!!k3 && k3.status === "Antwort erhalten", `statut « Antwort erhalten » après la réponse de l'Einsatzleitung — lu ${JSON.stringify(k3 && k3.status)}`);
     o.ok(!!k3 && (k3.antwort || "").includes(ANTWORT), "la réponse reste visible sur le cas, avec son auteur et son horodatage (trace)");
 
-    await segment(page, o, "Lohn-Monat");
+    // Chaque retour au Lohn-Monat RECHOISIT le mois courant : l'onglet se
+    // remonte à son atterrissage à chaque changement de segment.
+    await zumLohnMonatAktuell(page, o, monatLabel);
     const bandeau3 = await liesBandeau(page);
     o.mesure("lohnmonat_bandeau_apres_antwort", bandeau3);
     o.ok(!!bandeau3 && bandeau3.includes(MA) && bandeau3.includes("Antwort erhalten"),
@@ -365,7 +487,9 @@ export const probe = {
     o.ok(!!k4 && (k4.entscheidung || "").includes(ENTSCHEIDUNG), "la décision reste visible sur le cas (trace)");
 
     // ---------- 8. « geklärt » ne libère toujours pas la paie (n°236 tenu) ----------
-    await segment(page, o, "Lohn-Monat");
+    // Chaque retour au Lohn-Monat RECHOISIT le mois courant : l'onglet se
+    // remonte à son atterrissage à chaque changement de segment.
+    await zumLohnMonatAktuell(page, o, monatLabel);
     const bandeau4 = await liesBandeau(page);
     o.mesure("lohnmonat_bandeau_apres_geklaert", bandeau4);
     o.ok(!!bandeau4 && bandeau4.includes(MA) && bandeau4.includes("geklärt"),
@@ -385,19 +509,91 @@ export const probe = {
     const disparu = await liesKarte(page, MARKER);
     o.mesure("fall_disparu_de_la_liste_ouverte", disparu);
     o.ok(!disparu, "le cas quitte la liste par défaut (offeneFaelle) une fois libéré");
-    await zeigeErledigteAktivieren(page);
+    const v5 = await zeigeErledigteSetzen(page, true);
+    if (checkboxVorher === null) checkboxVorher = v5;
     await o.attendre(1000);
     const k5 = await liesKarte(page, MARKER);
     o.mesure("fall_apres_freigabe", k5);
     o.ok(!!k5 && k5.status === "für Lohn freigegeben", `statut final « für Lohn freigegeben » (« auch freigegebene zeigen » activé) — lu ${JSON.stringify(k5 && k5.status)}`);
 
     // ---------- 10. Le bandeau du Lohn-Monat cite désormais un cas de moins ----------
-    await segment(page, o, "Lohn-Monat");
+    // Chaque retour au Lohn-Monat RECHOISIT le mois courant : l'onglet se
+    // remonte à son atterrissage à chaque changement de segment.
+    await zumLohnMonatAktuell(page, o, monatLabel);
     const bandeau5 = await liesBandeau(page);
     o.mesure("lohnmonat_bandeau_apres_freigabe", bandeau5);
     o.ok(!(bandeau5 || "").includes(MARKER) && !(bandeau5 && bandeau5.includes(MA) && bandeau5.includes("geklärt")),
       `le point contesté n'attend plus — ce cas précis a quitté le bandeau — lu ${JSON.stringify(bandeau5)}`);
 
     await page.screenshot({ path: "v10-r01-test51-klaerung.jpeg", type: "jpeg", quality: 70 });
+    };
+
+    // ============================================================
+    //  03.09.2026 · LE SOL SE REND, MEME QUAND LE CIRCUIT TOMBE.
+    //
+    //  Cette sonde est la seule du Lohn qui ECRIT un objet nouveau. Un
+    //  retour anticipe (« l'onglet ne se rend pas »), une exception, un
+    //  timeout : le Fall restait a mi-chemin, et un cas non libere du mois
+    //  courant fait rougir a faux le bandeau de TOUTES les sondes du Lohn au
+    //  lauf suivant — et bloque la cloture (abschluss/logic.js), qui lit la
+    //  meme autorite `offeneFaelleImMonat` (n°236).
+    //
+    //  Le nettoyage POUSSE donc le cas jusqu'a « für Lohn freigegeben » par
+    //  les memes boutons que le circuit, en BOUCLE BORNEE (au plus un pas par
+    //  statut, jamais « tant que ») — puis rend la case a son etat d'origine.
+    //  Il ne rougit RIEN : ce qu'il n'a pas pu ranger, il le MESURE
+    //  (`aufraeumen`) ; un rangement mue laisserait la trace sans le fait.
+    // ============================================================
+    const aufraeumen = async () => {
+      const spur = { versuche: [], status_ende: null, fehler: null };
+      try {
+        await zumLohnMonatAktuell(page, o, monatLabel);
+        await segment(page, o, "Klärung");
+        if (!(await warteAufTitel(page, o, "LOHN-KLÄRUNG"))) {
+          spur.fehler = "l'onglet Klärung ne se rend pas — rangement impossible";
+          return spur;
+        }
+        await zeigeErledigteSetzen(page, true);
+        await o.attendre(800);
+        // Au plus quatre pas : le circuit ne compte que quatre transitions.
+        for (let i = 0; i < 4; i++) {
+          const k = await liesKarte(page, MARKER);
+          if (!k) { spur.status_ende = "aucun cas au marqueur"; return spur; }
+          spur.status_ende = k.status;
+          if (k.status === "für Lohn freigegeben") return spur;
+          if (k.status === "Frage gesendet") {
+            // La reponse ne se donne que cote Durchführung ; le rangement ne
+            // traverse pas la frontiere — il le DIT.
+            spur.fehler = "cas reste « Frage gesendet » : la reponse appartient a l'Einsatzleitung (Durchführung), le rangement ne la donne pas";
+            return spur;
+          }
+          if (k.status === "geklärt") {
+            spur.versuche.push(["freigeben", await klickExactInKarte(page, MARKER, "💶 für Lohn freigeben")]);
+          } else {
+            // « Klärung erforderlich » ou « Antwort erhalten » : trancher.
+            const r = await klickExactInKarte(page, MARKER, "✔ geklärt …");
+            await o.attendre(400);
+            const f = await fuelleTextareaInKarte(page, MARKER, ENTSCHEIDUNG + " [Rangement automatique de la sonde]");
+            await o.attendre(300);
+            spur.versuche.push(["geklaert", r, f, await klickExactInKarte(page, MARKER, "✔ geklärt")]);
+          }
+          await o.attendre(1800);
+        }
+      } catch (e) {
+        // JAMAIS DE CATCH MUET : l'echec du rangement est un fait du rapport.
+        spur.fehler = `exception pendant le rangement : ${String(e).slice(0, 160)}`;
+      }
+      return spur;
+    };
+
+    try {
+      await lauf();
+    } finally {
+      const spur = await aufraeumen();
+      o.mesure("aufraeumen", spur);
+      if (checkboxVorher === false) {
+        try { await zeigeErledigteSetzen(page, false); } catch (e) { o.mesure("aufraeumen_checkbox_fehler", String(e).slice(0, 160)); }
+      }
+    }
   },
 };

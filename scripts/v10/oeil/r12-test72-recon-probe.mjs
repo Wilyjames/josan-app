@@ -4,6 +4,15 @@
 //  véhicule P-R12-FLOTTE existe-t-il et est-il libre ? un Mitarbeiter
 //  P-* porte-t-il déjà un Führerschein valable ?
 //
+//  03.09.2026 — ADAPTATION (doctrine du banc v10.keine-sonde-friert-ein-
+//  datum-ein, 02.09) : « valable » ne s'écrit pas dans une date en dur, il se
+//  DÉDUIT de l'horloge du run. La reco rendait `gueltigBis` brut et laissait
+//  celui qui la relit comparer de tête ; elle rend maintenant `gueltigJetzt`
+//  (mesuré contre `new Date()`) et, pour le véhicule, `tuevAbgelaufen` — Q27
+//  (décision du 02.09) fait porter aux <select> de Kfz-Kosten / Versicherung /
+//  Ereignisse la marque « — ⚠ TÜV abgelaufen », et P-R12-FLOTTE est justement
+//  le véhicule dont le TÜV reste délibérément dépassé (K-0082).
+//
 //  Usage : node scripts/v10/oeil/r12-test72-recon-probe.mjs
 // ============================================================
 import puppeteer from "puppeteer-core";
@@ -43,13 +52,25 @@ const rapport = { am: new Date().toISOString(), fehler: null };
 try {
   const ctx = await nav.createBrowserContext();
   const page = await ctx.newPage();
+  // 03.09 : les deux sondes soeurs (TEST 72/73) posent 60 s ; celle-ci gardait
+  // les 30 s par defaut de puppeteer et rougissait la premiere sous charge.
+  page.setDefaultNavigationTimeout(60000);
   await page.goto("https://josan-cockpit.de/", { waitUntil: "domcontentloaded" });
   await new Promise((s) => setTimeout(s, 2500));
   await page.focus("input[type=email]");
   await page.keyboard.sendCharacter(master.mail);
   await page.focus("input[type=password]");
   await page.keyboard.sendCharacter(pw);
-  await page.evaluate(() => document.querySelector("form button[type=submit]").click());
+  // 03.09 : `querySelector(...).click()` sur un bouton absent jetait
+  // « Cannot read properties of null » — une panne d'ECRAN dite en langage de
+  // moteur. Le motif se nomme.
+  const soumis = await page.evaluate(() => {
+    const b = document.querySelector("form button[type=submit]");
+    if (!b) return false;
+    b.click();
+    return true;
+  });
+  if (!soumis) throw new Error("bouton de soumission du formulaire de connexion introuvable");
   let dedans = false;
   for (let i = 0; i < 25 && !dedans; i++) {
     await new Promise((s) => setTimeout(s, 900));
@@ -62,8 +83,11 @@ try {
     await new Promise((s) => setTimeout(s, 1000));
   }
 
-  const lecture = await page.evaluate(async () => {
-    const out = {};
+  // 03.09 : l'horloge du RUN entre dans la page — aucune date de validité
+  // n'est écrite ici, elles sont toutes comparées à ce jour-là.
+  const heuteIso = new Date().toISOString().slice(0, 10);
+  const lecture = await page.evaluate(async (heute) => {
+    const out = { gemessenAm: heute };
     try {
       const repSd = await window.storage.get("app:stammdaten", true);
       const sd = repSd && repSd.value ? JSON.parse(repSd.value) : {};
@@ -76,16 +100,31 @@ try {
       const fahrzeuge = Array.isArray(fp.fahrzeuge) ? fp.fahrzeuge : [];
       out.fahrzeugeGesamt = fahrzeuge.length;
       const flotte = fahrzeuge.find((f) => f.kennzeichen === "P-R12-FLOTTE");
-      out.pR12Flotte = flotte ? { id: flotte.id, mitarbeiterId: flotte.mitarbeiterId, tuevBis: flotte.tuevBis || null } : null;
+      // Q27 (02.09) : le TÜV dépassé se DIT dans les <select> (« — ⚠ TÜV
+      // abgelaufen ») sans rien refuser. P-R12-FLOTTE porte ce TÜV dépassé
+      // exprès (K-0082) : la reco le nomme, pour que la sonde TEST 73 ne
+      // prenne pas la marque du label pour un véhicule introuvable.
+      out.pR12Flotte = flotte ? {
+        id: flotte.id, mitarbeiterId: flotte.mitarbeiterId, tuevBis: flotte.tuevBis || null,
+        tuevAbgelaufen: flotte.tuevBis ? flotte.tuevBis < heute : null,
+      } : null;
       out.fuehrerscheineAnzahl = Object.keys(fp.fuehrerscheine || {}).length;
       // Le nom associé à chaque fiche Führerschein, pour repérer un P-* déjà prêt.
+      // `gueltigJetzt` se mesure contre l'horloge du run, jamais contre une
+      // date écrite ici : une fiche « valable » l'est AUJOURD'HUI ou ne l'est pas.
       out.fuehrerscheineParMa = Object.entries(fp.fuehrerscheine || {}).map(([maId, fs]) => {
         const m = ma.find((x) => x.id === maId);
-        return { maId, name: m ? m.name : "(orphelin)", nummer: fs.nummer || null, gueltigBis: fs.gueltigBis || null };
+        return {
+          maId, name: m ? m.name : "(orphelin)", nummer: fs.nummer || null,
+          gueltigBis: fs.gueltigBis || null,
+          gueltigJetzt: fs.gueltigBis ? fs.gueltigBis >= heute : null,
+        };
       });
+      out.pStarMitGueltigemFs = out.fuehrerscheineParMa
+        .filter((f) => /^P-/i.test(f.name || "") && f.gueltigJetzt === true).map((f) => f.name);
     } catch (e) { out.fehler = String(e).slice(0, 300); }
     return out;
-  });
+  }, heuteIso);
   rapport.lecture = lecture;
 } catch (e) {
   rapport.fehler = String(e && e.message || e);

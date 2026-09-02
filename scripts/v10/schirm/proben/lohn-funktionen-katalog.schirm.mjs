@@ -17,8 +17,9 @@
 //      (src/lib/funktionen.js FUNKTIONS_KATALOG) ;
 //    · SON LIBELLE : le damier du Nachweis (Lohn automatisch > Nachweis)
 //      est la SEULE surface qui porte le NOM COMPLET de la fonction (le
-//      title de chaque colonne, NachweisTab.jsx l.281) — verifie pour
-//      les 13 codes, dans l'ordre ;
+//      title de chaque colonne, NachweisTab.jsx — verifie le 03.09.2026 :
+//      `title={f.name}`, contenu `{f.code}<small> {f.kuerzel}</small>`)
+//      — verifie pour les 13 codes, dans l'ordre ;
 //    · SON TARIF : la ligne AUSGANGSWERT (FUNKTIONSZUSATZ) est lisible
 //      et numerique pour les 13 codes (aucun code ne rend une cellule
 //      cassee) — valeurs relevees en mesure, jamais jugees (reglage de
@@ -32,7 +33,53 @@
 //
 //  RE-EXECUTION : sonde 100% lecture (P-R01-GERING36 n'a jamais recu de
 //  bareme propre, cf. TEST 43) — aucun etat a poser, aucune regression
-//  possible d'un lauf a l'autre.
+//  possible d'un lauf a l'autre. Rien a restaurer : le seul geste est le
+//  choix d'un Mitarbeiter dans un <select> d'affichage du Nachweis, qui
+//  n'ecrit nulle part. La capture, elle, est prise dans un `finally` —
+//  une sortie anticipee laissait jusqu'ici la volee SANS trace du moment
+//  ou la sonde a renonce.
+//
+//  POURQUOI CETTE SONDE N'APPELLE PAS lohn-monat-suchen.mjs (K-1414/K-1417,
+//  02.09.2026). L'outil partage recule dans la BARRE des mois `.mp` des
+//  ecrans Lohn-Monat — en arriere PUIS en avant depuis K-1417, le mois
+//  courant entrant toujours dans la barre, l'ecran peut atterrir en son
+//  MILIEU. Les deux ecrans lus ici n'ont pas de `.mp` : Stundenlöhne
+//  est un ecran de Stammdaten, sans mois du tout, et le Nachweis choisit
+//  son mois dans un <select> qui OUVRE SUR LE MOIS COURANT, lu a l'horloge
+//  (`useState(monthKey(new Date()))`, NachweisTab.jsx l.34). Et surtout :
+//  ce que la sonde lit — les en-tetes des colonnes, leurs codes, kuerzel et
+//  noms — ne depend d'aucun mois. Aucune date en dur ici, donc, et aucune
+//  a y mettre (banc v10.keine-sonde-friert-ein-datum-ein).
+//
+//  CORRECTIONS DE L'INSTRUMENT — nuit du 02→03.09.2026 (tick d'adaptation,
+//  apres les 32 agents de mesure : 245 defauts, 73 graves, K-1452..K-1524,
+//  regles closes K-1525..K-1542) :
+//    1. la navigation cliquait `klickText(page, "Lohn")` : klickText prend
+//       le PLUS COURT libelle qui CONTIENT le texte — dans le groupe
+//       VERWALTUNG c'est « Lohn-Monat », pas « Lohn ». Le clic partait sur
+//       un autre ecran ; seul le clic exact suivant sauvait la sonde. Les
+//       groupes du menu restent ouverts au bureau
+//       (styles.js `.side-grp:not(.mvs-grp) .side-grp-items{max-height:none}`),
+//       donc l'entree exacte se clique directement ;
+//    2. quatre `page.evaluate` deferencaient une section ou une ligne sans
+//       la verifier (`sec.querySelectorAll(...)`, `(…||{}).innerText.startsWith`).
+//       La ligne `tr.lm-det` (« ± Zusätze dieses Mitarbeiters », colSpan 5)
+//       n'a PAS de `td.b` : des qu'elle est depliee, `undefined.startsWith`
+//       jetait, et le lauf ne rendait qu'un « exception: TypeError » qui ne
+//       disait rien de l'application. Chaque lecture rend desormais un motif
+//       nomme ;
+//    3. cecite du temoin : « temoin introuvable » n'ecrivait pas QUI etait
+//       la. La sonde rend maintenant les noms lus (et les options du
+//       <select> du Nachweis) — un instrument aveugle ne doit pas pouvoir
+//       passer pour un defaut de l'app (LECON n°435) ;
+//    4. le Grundlohn du temoin est assure AVANT de juger la decomposition :
+//       sans Grundlohn, l'app n'affiche deliberement aucun heritage et le
+//       title vaut le seul nom de la fonction (App.jsx, n°133). L'ancienne
+//       version aurait crie « title illisible » treize fois pour un defaut
+//       de decor, pas de code.
+//
+//  Ce fichier est une sonde et rien d'autre : `proben/` ne contient que des
+//  `*.schirm.mjs` (K-0087).
 // ============================================================
 import { klickText } from "../../gemeinsam.mjs";
 
@@ -41,7 +88,7 @@ const MA_SANS_BAREME = "P-R01-GERING36";
 
 // Copie verbatim de src/lib/funktionen.js FUNKTIONS_KATALOG — l'origine
 // du SOLL de cette sonde, jamais lue par import (le navigateur ne charge
-// que le bundle servi).
+// que le bundle servi). Relue le 03.09.2026 : identique, 13 codes.
 const FUNKTIONS_KATALOG = [
   { code: "100", kuerzel: "SI",      name: "Sicherungsposten" },
   { code: "150", kuerzel: "SA",      name: "Sakra" },
@@ -64,7 +111,7 @@ const lireHeaderCodeKuerzel = (page, secMatcher, skip = 0) => page.evaluate((sec
   if (!sec) return null;
   return [...sec.querySelectorAll("thead th")].slice(skip).map((th) => ({
     code: (th.innerText || "").trim().split(/\s+/)[0].trim(),
-    kuerzel: (th.querySelector("small") || {}).innerText?.trim() || "",
+    kuerzel: ((th.querySelector("small") || {}).innerText || "").trim(),
     title: th.getAttribute("title") || "",
   }));
 }, secMatcher, skip);
@@ -74,138 +121,202 @@ export const probe = {
   braucht: "sitzung",
   origine: "R01 · TEST 44 (CODES DES FONCTIONS)",
   joue: async (page, o) => {
-    await page.goto(o.base, { waitUntil: "networkidle2" });
-    await o.attendre(3000);
-    const surLaMaison = await page.evaluate(() => !document.querySelector("input[type=password]"));
-    o.ok(surLaMaison, "le profil V10 arrive connecté (aucun formulaire de connexion)");
-    if (!surLaMaison) return;
+    // 03.09.2026 — la capture est la trace du lauf : elle doit exister
+    // MÊME quand la sonde renonce en route (avant, les `return` la sautaient
+    // et le lecteur n'avait plus que des phrases pour deviner l'écran).
+    try {
+      await page.goto(o.base, { waitUntil: "networkidle2" });
+      await o.attendre(3000);
+      const surLaMaison = await page.evaluate(() => !document.querySelector("input[type=password]"));
+      o.ok(surLaMaison, "le profil V10 arrive connecté (aucun formulaire de connexion)");
+      if (!surLaMaison) return;
 
-    // ---------- 1. Stundenlöhne : deux en-têtes, treize codes chacun ----------
-    const versStundenloehne = async () => {
-      await klickText(page, "Lohn");
-      await o.attendre(1500);
-      await klickText(page, "Stundenlöhne", { genau: true });
-      let pret = false;
-      for (let i = 0; i < 12 && !pret; i++) {
-        await o.attendre(800);
-        pret = await page.evaluate(() => [...document.querySelectorAll("section.sec")]
-          .some((s) => /STUNDENLÖHNE.*JE MITARBEITER/.test((s.querySelector(".sec-t") || {}).innerText || "")));
-      }
-      return pret;
-    };
-    let pret = await versStundenloehne();
-    if (!pret) pret = await versStundenloehne();
-    o.ok(pret, "la section STUNDENLÖHNE JE MITARBEITER & FUNKTION est rendue");
-    if (!pret) return;
+      // ---------- 1. Stundenlöhne : deux en-têtes, treize codes chacun ----------
+      // 03.09.2026 : plus de clic sur « Lohn » — klickText prend le plus COURT
+      // libellé contenant le texte, c'est-à-dire « Lohn-Monat ». L'entrée du
+      // menu se clique exactement, le groupe VERWALTUNG étant déplié au bureau.
+      const versStundenloehne = async () => {
+        await klickText(page, "Stundenlöhne", { genau: true });
+        let pret = false;
+        for (let i = 0; i < 12 && !pret; i++) {
+          await o.attendre(800);
+          pret = await page.evaluate(() => [...document.querySelectorAll("section.sec")]
+            .some((s) => /STUNDENLÖHNE.*JE MITARBEITER/.test((s.querySelector(".sec-t") || {}).innerText || "")));
+        }
+        return pret;
+      };
+      let pret = await versStundenloehne();
+      if (!pret) pret = await versStundenloehne();
+      o.ok(pret, "la section STUNDENLÖHNE JE MITARBEITER & FUNKTION est rendue");
+      if (!pret) return;
 
-    const headZusatz = await lireHeaderCodeKuerzel(page, "^FUNKTIONSZUSATZ");
-    const headStunden = await lireHeaderCodeKuerzel(page, "STUNDENLÖHNE.*JE MITARBEITER", 4);
-    o.mesure("header_funktionszusatz", headZusatz);
-    o.mesure("header_stundenloehne", headStunden);
+      const headZusatz = await lireHeaderCodeKuerzel(page, "^FUNKTIONSZUSATZ");
+      const headStunden = await lireHeaderCodeKuerzel(page, "STUNDENLÖHNE.*JE MITARBEITER", 4);
+      o.mesure("header_funktionszusatz", headZusatz);
+      o.mesure("header_stundenloehne", headStunden);
 
-    const matchKatalog = (lus) => Array.isArray(lus) && lus.length === FUNKTIONS_KATALOG.length
-      && FUNKTIONS_KATALOG.every((f, i) => lus[i] && lus[i].code === f.code && lus[i].kuerzel === f.kuerzel
-        && lus[i].title === `${f.code} ${f.kuerzel}`);
-    o.ok(matchKatalog(headZusatz),
-      `FUNKTIONSZUSATZ : les 13 codes+kuerzel, dans l'ordre, correspondent au catalogue source (lu: ${JSON.stringify(headZusatz)})`);
-    o.ok(matchKatalog(headStunden),
-      `STUNDENLÖHNE JE MITARBEITER : les 13 codes+kuerzel, dans l'ordre, correspondent au catalogue source (lu: ${JSON.stringify(headStunden)})`);
+      const matchKatalog = (lus) => Array.isArray(lus) && lus.length === FUNKTIONS_KATALOG.length
+        && FUNKTIONS_KATALOG.every((f, i) => lus[i] && lus[i].code === f.code && lus[i].kuerzel === f.kuerzel
+          && lus[i].title === `${f.code} ${f.kuerzel}`);
+      o.ok(matchKatalog(headZusatz),
+        `FUNKTIONSZUSATZ : les 13 codes+kuerzel, dans l'ordre, correspondent au catalogue source (lu: ${JSON.stringify(headZusatz)})`);
+      o.ok(matchKatalog(headStunden),
+        `STUNDENLÖHNE JE MITARBEITER : les 13 codes+kuerzel, dans l'ordre, correspondent au catalogue source (lu: ${JSON.stringify(headStunden)})`);
 
-    // ---------- 2. Son tarif : l'AUSGANGSWERT des 13 codes est lisible ----------
-    const ausgangswerte = await page.evaluate(() => {
-      const sec = [...document.querySelectorAll("section.sec")]
-        .find((s) => /^FUNKTIONSZUSATZ/.test((s.querySelector(".sec-t") || {}).innerText || ""));
-      const row = sec.querySelectorAll("tbody tr")[0];
-      return [...row.querySelectorAll("input")].map((i) => ({ valeur: i.value, placeholder: i.placeholder }));
-    });
-    o.mesure("ausgangswerte_13_codes", ausgangswerte);
-    o.ok(ausgangswerte.length === 13 && ausgangswerte.every((c) => c.valeur === "" || Number.isFinite(Number(c.valeur))),
-      `SON TARIF : les 13 cellules AUSGANGSWERT se lisent, chacune vide ou numérique (lu: ${JSON.stringify(ausgangswerte)})`);
-
-    // ---------- 3. Son effet sur la paie : le calcul tient pour les 13 codes,
-    //    sur un témoin SANS aucun barème propre (établi par TEST 43) ----------
-    const treize = await page.evaluate((ma, codes) => {
-      const secS = [...document.querySelectorAll("section.sec")]
-        .find((s) => /STUNDENLÖHNE.*JE MITARBEITER/.test((s.querySelector(".sec-t") || {}).innerText || ""));
-      const headCodes = [...secS.querySelectorAll("thead th")].slice(4).map((th) => th.innerText.trim().split("\n")[0]);
-      const tr = [...secS.querySelectorAll("tbody tr")].find((r) => (r.querySelector("td.b") || {}).innerText.startsWith(ma));
-      if (!tr) return null;
-      const std = tr.querySelectorAll("td")[3].querySelector("input").value;
-      return codes.map((code) => {
-        const idx = headCodes.indexOf(code);
-        const cell = idx >= 0 ? tr.querySelectorAll("td")[4 + idx].querySelector("input") : null;
-        return cell ? { code, std, valeur: cell.value, placeholder: cell.placeholder, title: cell.title } : { code, std, manquant: true };
+      // ---------- 2. Son tarif : l'AUSGANGSWERT des 13 codes est lisible ----------
+      // 03.09.2026 : `sec` et sa première ligne sont vérifiés — une section
+      // absente jetait un TypeError que le lauf rendait en « exception: … »,
+      // sans jamais dire CE QUI manquait.
+      const ausgangswerte = await page.evaluate(() => {
+        const sec = [...document.querySelectorAll("section.sec")]
+          .find((s) => /^FUNKTIONSZUSATZ/.test((s.querySelector(".sec-t") || {}).innerText || ""));
+        if (!sec) return { motif: "section FUNKTIONSZUSATZ absente de l'écran" };
+        const row = sec.querySelectorAll("tbody tr")[0];
+        if (!row) return { motif: "la section FUNKTIONSZUSATZ ne porte aucune ligne AUSGANGSWERT" };
+        return { cellules: [...row.querySelectorAll("input")].map((i) => ({ valeur: i.value, placeholder: i.placeholder })) };
       });
-    }, MA_SANS_BAREME, FUNKTIONS_KATALOG.map((f) => f.code));
-    o.mesure("effet_paie_13_codes_temoin", treize);
-    o.ok(!!treize && treize.length === 13 && treize.every((c) => !c.manquant),
-      `${MA_SANS_BAREME} : les 13 cellules de fonction existent (lu: ${treize ? treize.filter((c) => c.manquant).length : "?"} manquante(s))`);
-    if (treize) {
-      const grundlohn = Number(treize[0].std);
-      const toutesSansOverride = treize.every((c) => c.valeur === "");
-      o.ok(toutesSansOverride,
-        `${MA_SANS_BAREME} : aucun taux explicite sur aucun des 13 codes (témoin d'héritage pur, lu: ${JSON.stringify(treize.map((c) => c.valeur))})`);
-      const coherent = treize.map((c) => {
-        const m = c.title.match(/([\d,]+)\s*€\s*([+−])\s*([\d,]+)\s*€\s*=\s*([\d,]+)\s*€\/h/);
-        if (!m) return { code: c.code, ok: false, motif: `title illisible: "${c.title}"` };
-        const base = Number(m[1].replace(",", "."));
-        const signe = m[2] === "−" ? -1 : 1;
-        const zu = Number(m[3].replace(",", "."));
-        const total = Number(m[4].replace(",", "."));
-        const attendu = Math.round((base + signe * zu) * 100) / 100;
-        const placeholderNum = Number(String(c.placeholder).replace(",", "."));
-        const ok = base === grundlohn && attendu === total && placeholderNum === total;
-        return { code: c.code, ok, base, zu: signe * zu, total, placeholder: c.placeholder };
-      });
-      o.mesure("coherence_calcul_13_codes", coherent);
-      o.ok(coherent.every((c) => c.ok),
-        `SON EFFET SUR LA PAIE, pour les 13 codes : Grundlohn ± Zusatz = placeholder, cohérent partout (échecs: ${JSON.stringify(coherent.filter((c) => !c.ok))})`);
-    }
+      o.mesure("ausgangswerte_13_codes", ausgangswerte);
+      const cellules = ausgangswerte.cellules || null;
+      o.ok(!!cellules && cellules.length === 13 && cellules.every((c) => c.valeur === "" || Number.isFinite(Number(c.valeur))),
+        `SON TARIF : les 13 cellules AUSGANGSWERT se lisent, chacune vide ou numérique (lu: ${JSON.stringify(ausgangswerte)})`);
 
-    // ---------- 4. Son libellé : le damier du Nachweis porte le NOM COMPLET ----------
-    const versNachweis = async () => {
-      await klickText(page, "Lohn (automatisch)", { genau: true });
-      await o.attendre(1500);
-      await klickText(page, "Nachweis", { genau: true });
-      let ok = false;
-      for (let i = 0; i < 10 && !ok; i++) {
-        await o.attendre(700);
-        ok = await page.evaluate(() => [...document.querySelectorAll("section.sec")]
-          .some((s) => /STUNDENZETTEL/.test((s.querySelector(".sec-t") || {}).innerText || "")));
+      // ---------- 3. Son effet sur la paie : le calcul tient pour les 13 codes,
+      //    sur un témoin SANS aucun barème propre (établi par TEST 43) ----------
+      // 03.09.2026 · cécité du témoin : la lecture rend AUSSI les noms trouvés.
+      // « témoin introuvable » sans dire qui était là est une cécité
+      // d'instrument, pas un défaut de l'application (LEÇON n°435).
+      const releve = await page.evaluate((ma, codes) => {
+        const secS = [...document.querySelectorAll("section.sec")]
+          .find((s) => /STUNDENLÖHNE.*JE MITARBEITER/.test((s.querySelector(".sec-t") || {}).innerText || ""));
+        if (!secS) return { motif: "section STUNDENLÖHNE JE MITARBEITER absente de l'écran" };
+        const headCodes = [...secS.querySelectorAll("thead th")].slice(4).map((th) => th.innerText.trim().split("\n")[0]);
+        // La ligne « ± Zusätze dieses Mitarbeiters » (tr.lm-det, colSpan 5)
+        // n'a pas de td.b : lire son innerText sans garde jetait.
+        const lignes = [...secS.querySelectorAll("tbody tr")]
+          .map((r) => ({ r, nom: ((r.querySelector("td.b") || {}).innerText || "").trim() }))
+          .filter((x) => x.nom);
+        const tr = (lignes.find((x) => x.nom.startsWith(ma)) || {}).r;
+        if (!tr) return { motif: "témoin absent de la table", noms: lignes.map((x) => x.nom.split("\n")[0]).slice(0, 40) };
+        const tds = [...tr.querySelectorAll("td")];
+        const stdInput = tds[3] ? tds[3].querySelector("input") : null;
+        if (!stdInput) return { motif: "la colonne Std. (Grundlohn) du témoin ne porte pas de champ" };
+        const std = stdInput.value;
+        return {
+          std,
+          codes: codes.map((code) => {
+            const idx = headCodes.indexOf(code);
+            const cell = idx >= 0 && tds[4 + idx] ? tds[4 + idx].querySelector("input") : null;
+            return cell
+              ? { code, valeur: cell.value, placeholder: cell.placeholder, title: cell.title }
+              : { code, manquant: true };
+          }),
+        };
+      }, MA_SANS_BAREME, FUNKTIONS_KATALOG.map((f) => f.code));
+      o.mesure("effet_paie_13_codes_temoin", releve);
+      const treize = releve.codes || null;
+      o.ok(!!treize && treize.length === 13 && treize.every((c) => !c.manquant),
+        `${MA_SANS_BAREME} : les 13 cellules de fonction existent (lu: ${treize ? `${treize.filter((c) => c.manquant).length} manquante(s)` : releve.motif}${releve.noms ? ` — présents: ${JSON.stringify(releve.noms)}` : ""})`);
+      if (treize) {
+        const grundlohn = Number(String(releve.std).replace(",", "."));
+        // 03.09.2026 : sans Grundlohn, l'app N'AFFICHE VOLONTAIREMENT aucun
+        // héritage (n°133 : « afficher 0 ferait croire à un taux de zéro ») et
+        // le title vaut le seul nom de la fonction. Juger la décomposition sans
+        // avoir assuré le Grundlohn faisait rougir 13 fois un décor manquant.
+        const grundlohnLisible = Number.isFinite(grundlohn) && grundlohn > 0;
+        o.ok(grundlohnLisible,
+          `${MA_SANS_BAREME} : le Grundlohn (colonne Std.) est posé et lisible — sans lui l'app n'affiche aucun héritage, et la décomposition n'est pas jugeable (lu: "${releve.std}")`);
+        const toutesSansOverride = treize.every((c) => c.valeur === "");
+        o.ok(toutesSansOverride,
+          `${MA_SANS_BAREME} : aucun taux explicite sur aucun des 13 codes (témoin d'héritage pur, lu: ${JSON.stringify(treize.map((c) => c.valeur))})`);
+        if (grundlohnLisible) {
+          const coherent = treize.map((c) => {
+            const m = String(c.title || "").match(/([\d,]+)\s*€\s*([+−])\s*([\d,]+)\s*€\s*=\s*([\d,]+)\s*€\/h/);
+            if (!m) return { code: c.code, ok: false, motif: `title illisible: "${c.title}"` };
+            const base = Number(m[1].replace(",", "."));
+            const signe = m[2] === "−" ? -1 : 1;
+            const zu = Number(m[3].replace(",", "."));
+            const total = Number(m[4].replace(",", "."));
+            const attendu = Math.round((base + signe * zu) * 100) / 100;
+            const placeholderNum = Number(String(c.placeholder).replace(",", "."));
+            const ok = base === grundlohn && attendu === total && placeholderNum === total;
+            return { code: c.code, ok, base, zu: signe * zu, total, placeholder: c.placeholder };
+          });
+          o.mesure("coherence_calcul_13_codes", coherent);
+          o.ok(coherent.every((c) => c.ok),
+            `SON EFFET SUR LA PAIE, pour les 13 codes : Grundlohn ± Zusatz = placeholder, cohérent partout (échecs: ${JSON.stringify(coherent.filter((c) => !c.ok))})`);
+        }
       }
-      return ok;
-    };
-    let surNachweis = await versNachweis();
-    if (!surNachweis) surNachweis = await versNachweis();
-    o.ok(surNachweis, "l'onglet Nachweis (Lohn automatisch) se rend");
-    if (surNachweis) {
-      await page.evaluate((name) => {
-        const sec = [...document.querySelectorAll("section.sec")].find((s) => /STUNDENZETTEL/.test((s.querySelector(".sec-t") || {}).innerText || ""));
-        const sel = sec.querySelector(".kf-lt-akt select");
+
+      // ---------- 4. Son libellé : le damier du Nachweis porte le NOM COMPLET ----------
+      const versNachweis = async () => {
+        await klickText(page, "Lohn (automatisch)", { genau: true });
+        await o.attendre(1500);
+        await klickText(page, "Nachweis", { genau: true });
+        let ok = false;
+        for (let i = 0; i < 10 && !ok; i++) {
+          await o.attendre(700);
+          ok = await page.evaluate(() => [...document.querySelectorAll("section.sec")]
+            .some((s) => /STUNDENZETTEL/.test((s.querySelector(".sec-t") || {}).innerText || "")));
+        }
+        return ok;
+      };
+      let surNachweis = await versNachweis();
+      if (!surNachweis) surNachweis = await versNachweis();
+      o.ok(surNachweis, "l'onglet Nachweis (Lohn automatisch) se rend");
+      if (!surNachweis) return;
+
+      // 03.09.2026 : la barre d'actions du Nachweis porte DEUX <select> — le
+      // Mitarbeiter puis le MOIS (NachweisTab.jsx). Prendre « le premier »
+      // marchait par chance ; la sonde choisit maintenant celui qui porte
+      // VRAIMENT le témoin, et nomme les options quand il n'y est pas.
+      const choix = await page.evaluate((name) => {
+        const sec = [...document.querySelectorAll("section.sec")]
+          .find((s) => /STUNDENZETTEL/.test((s.querySelector(".sec-t") || {}).innerText || ""));
+        if (!sec) return { motif: "section STUNDENZETTEL absente de l'écran" };
+        const selects = [...sec.querySelectorAll(".kf-lt-akt select")];
+        const sel = selects.find((s) => [...s.options].some((op) => op.value === name));
+        if (!sel) {
+          return {
+            motif: "le témoin n'est proposé par aucun <select> du Nachweis",
+            options: selects.map((s) => [...s.options].map((op) => op.value).slice(0, 30)),
+          };
+        }
         const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
         setter.call(sel, name);
         sel.dispatchEvent(new Event("change", { bubbles: true }));
+        return { pose: sel.value };
       }, MA_TEMOIN);
+      o.mesure("choix_temoin_nachweis", choix);
+      o.ok(choix.pose === MA_TEMOIN,
+        `${MA_TEMOIN} se choisit dans le Nachweis (lu: ${JSON.stringify(choix)})`);
+      if (choix.pose !== MA_TEMOIN) return;
       await o.attendre(1800);
 
       const damier = await page.evaluate(() => {
-        const sec = [...document.querySelectorAll("section.sec")].find((s) => /STUNDENZETTEL/.test((s.querySelector(".sec-t") || {}).innerText || ""));
+        const sec = [...document.querySelectorAll("section.sec")]
+          .find((s) => /STUNDENZETTEL/.test((s.querySelector(".sec-t") || {}).innerText || ""));
+        if (!sec) return { motif: "section STUNDENZETTEL absente de l'écran" };
         const tbl = sec.querySelectorAll("table.tbl")[0];
-        if (!tbl) return null;
-        return [...tbl.querySelectorAll("thead th")].slice(0, 13).map((th) => ({
-          code: (th.innerText || "").trim().split(/\s+/)[0].trim(),
-          kuerzel: (th.querySelector("small") || {}).innerText?.trim() || "",
-          name: th.getAttribute("title") || "",
-        }));
+        if (!tbl) return { motif: "le damier des compteurs n'est pas rendu (aucune table.tbl dans la section)" };
+        return {
+          colonnes: [...tbl.querySelectorAll("thead th")].slice(0, 13).map((th) => ({
+            code: (th.innerText || "").trim().split(/\s+/)[0].trim(),
+            kuerzel: ((th.querySelector("small") || {}).innerText || "").trim(),
+            name: th.getAttribute("title") || "",
+          })),
+        };
       });
       o.mesure("damier_nachweis_13_codes", damier);
-      const nomsOk = !!damier && damier.length === 13
-        && FUNKTIONS_KATALOG.every((f, i) => damier[i] && damier[i].code === f.code
-          && damier[i].kuerzel.trim() === f.kuerzel && damier[i].name === f.name);
+      const colonnes = damier.colonnes || null;
+      const nomsOk = !!colonnes && colonnes.length === 13
+        && FUNKTIONS_KATALOG.every((f, i) => colonnes[i] && colonnes[i].code === f.code
+          && colonnes[i].kuerzel === f.kuerzel && colonnes[i].name === f.name);
       o.ok(nomsOk,
         `SON LIBELLÉ : le damier du Nachweis (${MA_TEMOIN}) porte le NOM COMPLET des 13 fonctions, dans l'ordre (lu: ${JSON.stringify(damier)})`);
+    } finally {
+      // La trace, toujours — y compris quand la sonde a renoncé plus haut.
+      await page.screenshot({ path: "v10-r01-test44-funktionen-katalog.jpeg", type: "jpeg", quality: 70 })
+        .catch((e) => o.mesure("capture_fehlgeschlagen", String(e).slice(0, 200)));
     }
-
-    await page.screenshot({ path: "v10-r01-test44-funktionen-katalog.jpeg", type: "jpeg", quality: 70 });
   },
 };

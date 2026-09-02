@@ -25,6 +25,34 @@
 //  l'entrée dont le `fahrzeugId` vient de mourir. Ce n'est pas un banc à
 //  côté : c'est EXACTEMENT ce que le clic vient d'écrire en production.
 //
+//  ------------------------------------------------------------
+//  03.09.2026 (tick d'adaptation oeil-84) — LE DEFAUT VISE A ETE REPARE.
+//  src/modules/fuhrpark/repository.js, `loeschen(id, akteur)` (relu ce
+//  jour) filtre desormais SEPT collections : zuordnungen, ereignisse,
+//  kfzKosten, versicherungen ET dokumente ET protokolle (n390, 28.08 —
+//  « das Auto ging, die Papiere blieben »). La nuit du 02.09 y a ajoute
+//  deux reparations d'agents : une ligne au Verlauf (doctrine n°158 —
+//  `logEreignis fuhrpark/fahrzeug_geloescht` avec `details.geloescht` qui
+//  NOMME ce qui est parti, clause du n°129), et un id inconnu qui ne
+//  reecrit plus l'etat pour rien mais le DIT (`{geloescht:false}`, loi du
+//  n°307). La lecture du dessus reste : elle dit pourquoi cette sonde
+//  existe. Mais la sonde a change de metier.
+//
+//  CE QU'ELLE MESURE DESORMAIS : la NON-REGRESSION de n390. Le document
+//  DOIT partir avec le vehicule dans l'ecriture meme du clic « Löschen ».
+//  Un document survivant = regression, et c'est le rouge a lever.
+//
+//  TROIS DEFAUTS D'INSTRUMENT corriges le meme jour :
+//   · le mot de confirmation etait tape en dur (« LÖSCHEN ») alors que la
+//     boite le rend par `tt()` (six langues, Bestaetigen.jsx l.115-124) :
+//     la sonde tombait des que l'ecran n'etait pas en allemand. Elle LIT
+//     maintenant le mot demande dans le DOM (le `placeholder` du champ) et
+//     tape CELUI-LA.
+//   · le vehicule cree ne se rendait pas : une erreur entre la creation et
+//     la suppression laissait P-R12-ORPHAN, avec son document, EN
+//     PRODUCTION. Un nettoyage de secours vit maintenant dans le `finally`.
+//   · un `catch` avalait sans compter les corps de requete illisibles.
+//
 //  Usage : node scripts/v10/oeil/r12-cascade-orphelins-probe.mjs
 // ============================================================
 import puppeteer from "puppeteer-core";
@@ -66,11 +94,14 @@ const nav = await puppeteer.launch({
   args: ["--no-first-run", "--no-sandbox"], defaultViewport: { width: 1440, height: 1000 },
 });
 
-const rapport = { am: new Date().toISOString(), fehler: null };
+const rapport = { am: new Date().toISOString(), fehler: null, corpsIllisibles: 0 };
 const ecritures = []; // { url, methode, cle, valeur (parsed) }
+// 03.09.2026 — `page` vit HORS du try : le `finally` doit pouvoir rendre
+// le sol (retirer P-R12-ORPHAN) meme quand la mesure casse au milieu.
+let page = null;
 try {
   const ctx = await nav.createBrowserContext();
-  const page = await ctx.newPage();
+  page = await ctx.newPage();
   page.setDefaultNavigationTimeout(60000);
   page.on("request", (r) => {
     const m = r.method();
@@ -85,7 +116,7 @@ try {
         if (brut && typeof brut.value === "string") {
           ecritures.push({ methode: m, valeur: JSON.parse(brut.value) });
         }
-      } catch { /* corps illisible - ignoré, pas la mesure */ }
+      } catch { rapport.corpsIllisibles++; /* corps illisible : compté, jamais avalé */ }
     }
   });
   const console_ = [];
@@ -211,15 +242,21 @@ try {
   if (!ouvertSuppr.ok) throw new Error(ouvertSuppr.motif);
   await new Promise((s) => setTimeout(s, 500));
 
+  // 03.09.2026 — LE MOT SE LIT, IL NE SE DEVINE PAS. La boîte rend le mot
+  // par `tt("LÖSCHEN")` (Bestaetigen.jsx l.115-124) : en français il n'est
+  // pas « LÖSCHEN ». Le champ se reconnaît à son `autocapitalize=characters`
+  // (le seul de la boîte), et le mot à taper est son propre `placeholder`.
   const motTape = await page.evaluate(() => {
-    const inp = document.querySelector(".modal input.inp[placeholder='LÖSCHEN']");
-    if (!inp) return false;
+    const inp = [...document.querySelectorAll(".modal input.inp")]
+      .find((i) => (i.getAttribute("autocapitalize") || "").toLowerCase() === "characters");
+    if (!inp || !inp.placeholder) return null;
     const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
-    setter.call(inp, "LÖSCHEN");
+    setter.call(inp, inp.placeholder);
     inp.dispatchEvent(new Event("input", { bubbles: true }));
-    return true;
+    return inp.placeholder;
   });
-  if (!motTape) throw new Error("champ du mot de confirmation 'LÖSCHEN' introuvable");
+  if (!motTape) throw new Error("champ du mot de confirmation introuvable (input.inp[autocapitalize=characters] dans .modal)");
+  rapport.wortDerBoxe = motTape;
   await new Promise((s) => setTimeout(s, 300));
 
   const avantSuppr = ecritures.length;
@@ -236,7 +273,10 @@ try {
   if (ecritures.length === avantSuppr) throw new Error("aucune écriture 'state:fuhrpark' après la suppression");
   await new Promise((s) => setTimeout(s, 2500));
   rapport.ecranApresSuppression = await page.evaluate((kz) => {
-    const titre = [...document.querySelectorAll(".sec-t")].find((e) => e.innerText.includes("FUHRPARK — FAHRZEUGE"));
+    // 03.09.2026 — le titre passe par tt() : on le cherche sur FAHRZEUGE et,
+    // à défaut, sur le compteur « (n) » de la première section rendue.
+    const titre = [...document.querySelectorAll(".sec-t")].find((e) => /FAHRZEUGE|VEHICULE|VÉHICULE/i.test(e.innerText))
+      || [...document.querySelectorAll(".sec-t")][0];
     const carteEncore = [...document.querySelectorAll(".kf-item-t")].some((e) => e.innerText.includes(kz));
     return { titreCompteur: titre ? titre.innerText : null, carteEncoreAffichee: carteEncore };
   }, KENNZEICHEN);
@@ -252,15 +292,64 @@ try {
   rapport.documentOrphelinPersiste = !!documentEncore;
   rapport.documentOrphelin = documentEncore || null;
 
+  // 03.09.2026 — verdict RETOURNÉ depuis n390 (28.08) : la cascade emporte
+  // maintenant dokumente et protokolle. Le rouge n'est plus la confirmation
+  // de l.236, c'est sa RÉGRESSION.
   rapport.verdict = (!vehiculeEncore && !!documentEncore)
-    ? "ROUGE — l.236 CONFIRMÉ À L'ÉCRAN : le véhicule disparaît, son document survit, orphelin, dans la même écriture réseau que le clic 'Löschen' a produite. Invisible désormais (aucune carte Postfach ne le liste plus)."
+    ? "ROUGE — RÉGRESSION de n390 : le véhicule disparaît, son document survit, orphelin, dans l'écriture même que le clic 'Löschen' a produite — repository.js#loeschen doit filtrer dokumente sur fahrzeugId."
     : (!vehiculeEncore && !documentEncore)
-      ? "VERT — SURPRISE : le document a disparu avec le véhicule, l.236 est caduque, à revérifier avant de le classer VERIFIE-CLOS."
+      ? "VERT — non-régression n390 : le document est parti avec le véhicule dans l'écriture même du clic 'Löschen'."
       : "INCONCLUANT — le véhicule n'a pas été supprimé par le geste, voir 'ecritures'";
   rapport.erreursConsole = console_.slice(0, 20);
 } catch (e) {
   rapport.fehler = String(e && e.message || e);
 } finally {
+  // ---------- LE SOL SE REND TOUJOURS (03.09.2026) ----------
+  // La sonde CRÉE un véhicule en production. Si elle casse entre la
+  // création et la suppression, P-R12-ORPHAN reste — avec son document.
+  // Une tentative de retrait, et quand elle échoue, elle le DIT.
+  if (page && rapport.fahrzeugId && rapport.vehiculeSupprime !== true) {
+    try {
+      await klickText(page, "Fahrzeugliste");
+      await new Promise((s) => setTimeout(s, 800));
+      const ouvert = await page.evaluate((kz) => {
+        const carte = [...document.querySelectorAll(".kf-item")]
+          .find((c) => (c.querySelector(".kf-item-t")?.innerText || "").includes(kz));
+        const btn = carte && [...carte.querySelectorAll("button")].find((b) => b.innerText.includes("Löschen"));
+        if (!btn) return false;
+        btn.click();
+        return true;
+      }, KENNZEICHEN);
+      if (ouvert) {
+        await new Promise((s) => setTimeout(s, 500));
+        const mot = await page.evaluate(() => {
+          const inp = [...document.querySelectorAll(".modal input.inp")]
+            .find((i) => (i.getAttribute("autocapitalize") || "").toLowerCase() === "characters");
+          if (!inp || !inp.placeholder) return false;
+          const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+          setter.call(inp, inp.placeholder);
+          inp.dispatchEvent(new Event("input", { bubbles: true }));
+          return true;
+        });
+        if (mot) {
+          await new Promise((s) => setTimeout(s, 300));
+          await page.evaluate(() => {
+            const btn = [...document.querySelectorAll(".modal .m-actions button.btn-prim")].find((b) => !b.disabled);
+            if (btn) btn.click();
+          });
+          await new Promise((s) => setTimeout(s, 1500));
+        }
+        rapport.notreinigung = { versucht: true, wortGesetzt: !!mot };
+      } else {
+        rapport.notreinigung = { versucht: true, karteNichtGefunden: true };
+      }
+    } catch (e2) {
+      rapport.notreinigung = { versucht: true, fehler: String((e2 && e2.message) || e2) };
+    }
+    if (!rapport.notreinigung || rapport.notreinigung.fehler || rapport.notreinigung.karteNichtGefunden) {
+      rapport.vonHandPruefen = "vérifier à la main que " + KENNZEICHEN + " et son document ne sont plus en production";
+    }
+  }
   await nav.close();
 }
 

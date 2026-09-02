@@ -16,6 +16,19 @@
 #
 #  Ce script ne s'installe pas lui-meme : install-moteur.ps1 est le
 #  geste de Wilfrid.
+#
+#  OU EN EST LA MAISON, NUIT DU 02 AU 03.09.2026 (l'en-tete se met a jour,
+#  il ne s'efface pas). Hors du moteur : 32 agents de mesure ont depose
+#  245 defauts, 73 graves confirmes (registre K-1452..K-1524 ; le dossier
+#  des regles K-1525 est clos par K-1542, Wilfrid a retenu toutes les
+#  recommandations), puis 45 agents de reparation en ont repare la
+#  quasi-totalite (docs/AUTOPILOT/V10/AGENTEN-BILAN-2026-09-02.md).
+#  CE QUE LA SERIE DOIT EN SAVOIR, ET RIEN DE PLUS : la suite qu'un worker
+#  lance dans son tick pese ~770 fichiers / ~10 700 tests et dure 6 a 10
+#  minutes ; un defaut s'y prouve par it.fails, donc le bilan compte des
+#  « expected fail » qui ne sont PAS des rouges — la serie passe le tail au
+#  classement SANS jamais chercher un motif « fail » (voir plus bas).
+#  Les modeles ne bougent pas : opus juge, sonnet mesure.
 # ============================================================
 param([string]$Repo = "C:\Users\wilfr\josan-app")
 
@@ -246,8 +259,12 @@ function PoolLebende {
     }
     if ($p) { $v += $w; continue }
     # Mort : on classe sa sortie et on l'ecrit, jamais un silence.
+    # 03.09 : le chemin du journal est VERIFIE avant Test-Path. Une fiche de
+    # pool tronquee (ecriture interrompue par un STOP ou un arret de la
+    # machine) donne $w.log = $null, et Test-Path refuse un chemin nul en
+    # PS 5.1 : l'erreur partait au journal a chaque tour d'entretien.
     $tail = ""
-    if (Test-Path $w.log) { $tail = ((Get-Content $w.log -Tail 40 -EA 0) -join "`n") }
+    if ($w.log -and (Test-Path $w.log)) { $tail = ((Get-Content $w.log -Tail 40 -EA 0) -join "`n") }
     # 02.09 : le VRAI code de sortie, pas « 0 » en dur. 8 332 refus « weekly
     # limit » ont ete classes OK et relances dans la minute. Le worker
     # l'ecrit dans <log>.exit a sa mort (voir $psi plus bas).
@@ -275,6 +292,21 @@ function PoolLebende {
 
 function PoolPflegen {
   if (Test-Path $Stop) { return }
+  # 03.09 — SANS CLI, ON NE LANCE RIEN. L'entretien du pool tourne AUSSI
+  # pendant les attentes (DormirEtNourrir), y compris celle de « CLI
+  # introuvable » : $cli valait alors $null, la ligne du mesureur devenait
+  # `| & '' ...`, le processus mourait aussitot, sa place se repourvoyait a
+  # la minute suivante — et chaque tour refaisait un couloir de profil
+  # Chrome neuf pour rien. Le CLI se re-resout ici (lecon 7), et son absence
+  # s'ecrit une fois par quart d'heure au lieu de se repeter en boucle.
+  $cli = ClaudeCli
+  if (-not $cli) {
+    if (-not $script:CliLogUhr -or ((Get-Date) - $script:CliLogUhr).TotalMinutes -ge 15) {
+      $script:CliLogUhr = Get-Date
+      Log "POOL: aucun CLI Claude - aucun mesureur lance (le drapeau du Bureau porte le motif)."
+    }
+    return
+  }
   # LA FENETRE DE MESURE VAUT AUSSI POUR LE POOL (28.08 22h, voie (a)).
   # La Porte prend l'ecluse MESS pendant toute sa course — mais seule la
   # RONDE la respectait ; les mesureurs, eux, ecrivaient par-dessus.
@@ -288,8 +320,14 @@ function PoolPflegen {
   # collision, il ne la ferme pas. La fermer demanderait un arbre par
   # worker (voie (b)), qui se decidera sur la mesure de ce qui reste.
   $m = MoteurCli "schleuse-pruefe" @("MESS") $null
-  $libre = $true
-  try { $libre = ($m.out | ConvertFrom-Json).frei } catch { }
+  # 03.09 : LE DOUTE SE RANGE DU COTE DE L'ARBRE. Ce catch etait muet ET
+  # optimiste : une lecture d'ecluse ratee (node tombe, JSON tronque)
+  # laissait $libre a $true, donc des mesureurs lances EN PLEINE course de
+  # la Porte — precisement la collision que ce garde existe pour eviter.
+  # Une lecture ratee vaut desormais « prise » (l'entretien revient dans une
+  # minute, rien n'est perdu) et le motif s'ecrit, jamais un silence.
+  $libre = $false
+  try { $libre = ($m.out | ConvertFrom-Json).frei } catch { Log "POOL: fenetre MESS illisible ($($m.out)) - traitee comme PRISE, aucun mesureur lance." }
   if (-not $libre) { Log "POOL: une Porte mesure (fenetre MESS prise) - aucun mesureur lance, l'arbre reste immobile."; return }
   # 02.09 : une LIMITE ou un RESEAU mort lus chez un mesureur (PoolLebende)
   # couchent le pool jusqu'a l'heure dite — aucun lancement d'ici la.
@@ -308,7 +346,9 @@ function PoolPflegen {
   foreach ($v in $vivants) { $liste += @{ typ = "revier"; revier = $v.revier; pid = $v.pid } }
   if ($script:ImTick) { $liste += @{ typ = "urteil"; pid = $PID } }
   $plan = MoteurCli "pool-plan" @($freiMB, $browser) ((ConvertTo-Json $liste -Compress -Depth 4))
-  $p = $null; try { $p = $plan.out | ConvertFrom-Json } catch { return }
+  # 03.09 : un plan illisible se DIT. Ce retour muet pouvait durer des heures
+  # (pool vide, aucune mesure, aucune ligne au journal pour l'expliquer).
+  $p = $null; try { $p = $plan.out | ConvertFrom-Json } catch { Log "POOL: plan illisible ($($plan.out)) - aucun lancement ce tour."; return }
   if ($p.speicher -and $p.speicher.gebremst) {
     # Dit une fois par quart d'heure, jamais a chaque minute : un frein n'est pas une panne.
     if (-not $script:SpeicherLogUhr -or ((Get-Date) - $script:SpeicherLogUhr).TotalMinutes -ge 15) {
@@ -334,6 +374,13 @@ function PoolPflegen {
     # 2. son couloir de profil, refait a neuf (session fraiche du maitre)
     $couloir = (& node "scripts/v10/oeil/profil-couloir.mjs" $r 2>$null | Select-Object -Last 1)
     if (-not $couloir) { Log "POOL: couloir de profil impossible pour $r - saute."; continue }
+    # K-0997 : UN PROFIL CHROME SE DONNE TOUJOURS EN CHEMIN ABSOLU. Un chemin
+    # relatif parti d'ici a fabrique un dossier `R08/` et un
+    # `UserswilfrJosanV10profil/` a la racine du depot. profil-couloir.mjs
+    # rend bien un absolu (join(homedir(),"JosanV10","couloirs",...)), mais la
+    # serie ne le CROIT pas : elle le verifie avant de le poser dans
+    # JOSAN_V10_PROFIL, la ou l'erreur ne se verrait qu'a la trace laissee.
+    if (-not [System.IO.Path]::IsPathRooted($couloir)) { Log ("POOL: couloir NON ABSOLU pour {0} ({1}) - saute (K-0997)." -f $r, $couloir); continue }
     # 3. le calibrage decide du modele et de la charge (Wortlaut 178)
     $wahl = MoteurCli "worker-wahl" @("revier", $doss, "0") $null
     $modell = "claude-sonnet-5"; $budget = 10000
@@ -464,6 +511,16 @@ while ($true) {
     # toutes les 5 s - pose pendant un tick, il abat le worker en cours
     # (le STOP couche TOUT, y compris ce qui tourne, pas seulement la
     # prochaine iteration). Le timeout dur de 75 min reste la borne.
+    #
+    # CE QUE 75 MIN VALENT DEPUIS LA NUIT DU 02 AU 03.09. La suite n'est plus
+    # celle d'aout : ~770 fichiers, ~10 700 tests, 6 a 10 MINUTES par course
+    # (les tests des agents, src/**/__tests__/agenten-<territoire>-*.test.js,
+    # ou un defaut se prouve par it.fails). Un worker qui mesure avant ET
+    # apres depense donc 12 a 20 min de ses 75 en pur vitest : la borne reste
+    # tenable, mais elle n'est plus large, et le compte par dossier
+    # (TICK-TIMEOUTS.json, plus bas) est ce qui empeche un gros dossier de la
+    # rejouer sans fin. Toute borne PLUS COURTE posee ici serait taree sur
+    # l'ancienne suite de deux minutes et abattrait des ticks qui travaillent.
     $limite = (Get-Date).AddMinutes(75)
     $stopVu = $false
     $poolUhr = Get-Date
@@ -486,6 +543,16 @@ while ($true) {
       $motif = if ($stopVu) { "STOP pose pendant le tick" } else { "TIMEOUT 75 min" }
       Log "$motif - worker abattu."
       & taskkill /PID $proc.Id /T /F 2>$null | Out-Null
+      # 03.09 : ON ATTEND LA MORT AVANT DE LIRE LE CODE. taskkill rend la
+      # main avant que le processus soit reellement tombe ; `$proc.ExitCode`
+      # lu dans la seconde qui suit leve « Process must exit before requested
+      # information can be determined », l'erreur est avalee par
+      # ErrorActionPreference=Continue et la valeur rendue est VIDE. Chez
+      # klassifiziere, la chaine vide devient 0 (+("") === 0) : un TIMEOUT de
+      # 75 min se classait « OK ». Consequence : $fehlerFolge remis a zero et
+      # le compte par dossier jamais incremente — le dossier trop gros
+      # revenait sans fin, exactement ce que la 186 etendue devait empecher.
+      try { [void]$proc.WaitForExit(15000) } catch { Log "Le worker abattu n a pas rendu son code en 15 s - classe comme timeout (124)." }
       # UN DOSSIER QUI TUE SE SOUVIENT (29.08). K-0074 a tue DEUX ticks a
       # pleine charge — 150 min d'opus — alors que la regle du decoupage
       # (188) etait dans le contrat des deux workers. Un worker absorbe a
@@ -510,15 +577,34 @@ while ($true) {
     }
     if ($stopVu) { PoolAbraeumen "STOP pendant le tick"; MoteurCli "schleuse-gib" @("D", "serie") $null | Out-Null; Log "STOP - la serie se couche."; $mutex.ReleaseMutex(); exit 0 }
 
-    $ausgabe = ""
-    if (Test-Path $ausLog) { $ausgabe = (Get-Content $ausLog -Raw -ErrorAction SilentlyContinue | Select-Object -Last 1) }
+    # 03.09 : la variable $ausgabe vivait ici, ecrite et jamais lue, et son
+    # `-Raw | Select-Object -Last 1` rendait de toute facon le fichier ENTIER
+    # (une seule chaine, donc « la derniere »). Seul $tail sert. Effacee
+    # plutot que corrigee : un mort qui fait croire a une lecture est pire
+    # qu'une ligne absente.
+    #
+    # LES 60 DERNIERES LIGNES, ET CE QU'ELLES CONTIENNENT DEPUIS CETTE NUIT.
+    # Le contrat impose au worker EXACTEMENT une ligne MOTEUR_STATUS a la fin
+    # (PROMPT-MOTEUR.md), et deuteStatusZeile garde la DERNIERE : la fenetre
+    # de 60 lignes la tient. Mais le tail porte aussi, maintenant, des bilans
+    # vitest de la nuit des agents (~770 fichiers, ~10 700 tests, 6 a 10 min)
+    # ou un defaut se PROUVE par it.fails : la suite compte des « expected
+    # fail » qui ne sont PAS des rouges. La classification (logik.mjs) ne lit
+    # ici que LIMIT / MOTEUR_STATUS / jeton / reseau — elle ne cherche aucun
+    # motif « fail », et elle ne doit jamais en recevoir un : un /fail/ naif
+    # classerait FEHLER des ticks parfaitement verts, dossier mis de cote a
+    # la deuxieme fois par la 186 etendue.
     $tail = ""
     if (Test-Path $ausLog) { $tail = ((Get-Content $ausLog -Tail 60 -ErrorAction SilentlyContinue) -join "`n") }
-    $kl = MoteurCli "klassifiziere" @([string]$proc.ExitCode) $tail
+    # 124 : le code des morts par timeout, jamais un 0 par defaut (voir plus haut).
+    $exitCode = 124
+    try { if ($proc.HasExited) { $exitCode = $proc.ExitCode } } catch { }
+    if ($null -eq $exitCode -or "$exitCode" -eq "") { $exitCode = 124 }
+    $kl = MoteurCli "klassifiziere" @([string]$exitCode) $tail
     $klasse = $null
-    try { $klasse = ($kl.out | ConvertFrom-Json) } catch { }
+    try { $klasse = ($kl.out | ConvertFrom-Json) } catch { Log "Classification illisible ($($kl.out)) - le tick compte pour un FEHLER." }
     $nom = if ($klasse) { $klasse.klasse } else { "FEHLER" }
-    Log "TICK fini: classe $nom (exit $($proc.ExitCode)). Journal du worker: $ausLog"
+    Log "TICK fini: classe $nom (exit $exitCode). Journal du worker: $ausLog"
 
     # L'ECLUSE SE REND ICI, avant les attentes (mesure du 28.08 : les
     # Start-Sleep du switch — 5/15/45 min, une limite d'usage — vivent
@@ -571,7 +657,12 @@ while ($true) {
         # Le drapeau reste pose : Wilfrid voit, mais les tests continuent.
         Set-Content $Drapeau "Le moteur a MIS UN DOSSIER DE COTE et a continue.`r`n`r`nMotif : $motif`r`n`r`nRien n'est perdu : le fait reste au registre, visible, et revient dans la file des que sa cause disparait ou que tu reponds.`r`n`r`nJournal du worker : $ausLog" -Encoding utf8
         if ($arbeit.id) {
+          # 03.09 : la reponse de « beiseite » etait rangee dans $bs et jamais
+          # lue. Une mise de cote qui ECHOUE (registre pris, id inconnu) se
+          # racontait donc comme un succes, et le dossier revenait en tete au
+          # tick suivant sans que rien ne l'explique au journal.
           $bs = MoteurCli "beiseite" @([string]$arbeit.id, $motif) $null
+          if ($bs.code -ne 0) { Log ("BLOQUE : la mise de cote de {0} a ECHOUE ({1}) - le dossier reviendra en file." -f $arbeit.id, $bs.out) }
           Log ("BLOQUE : {0} - dossier {1} MIS DE COTE, la serie continue (Wortlaut 186)." -f $motif, $arbeit.id)
         } else {
           Log ("BLOQUE : {0} - pas d'id a mettre de cote (Revier), la serie continue." -f $motif)
@@ -612,6 +703,7 @@ while ($true) {
         } elseif ($arbeit.id -and $arbeit.id -eq $script:LetzterFehlerId) { $script:FehlerJeDossier += 1 } else { $script:LetzterFehlerId = $arbeit.id; $script:FehlerJeDossier = 1 }
         if (-not $refus -and $arbeit.id -and $script:FehlerJeDossier -ge 2) {
           $bs = MoteurCli "beiseite" @([string]$arbeit.id, "deux echecs consecutifs (timeout/erreur) sur ce meme dossier : trop gros pour un tick de 75 min, a decouper ou a reprendre autrement") $null
+          if ($bs.code -ne 0) { Log ("La mise de cote de {0} a ECHOUE ({1}) - le dossier reviendra en file." -f $arbeit.id, $bs.out) }
           Log ("ECHEC #{0} sur {1} pour la 2e fois - MIS DE COTE (186 etendue), la serie continue." -f $fehlerFolge, $arbeit.id)
           $fehlerFolge = 0
           $script:LetzterFehlerId = $null

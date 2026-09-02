@@ -16,6 +16,28 @@
 //  toast citant "Noch 1 Dokument" -> suppression du document -> nouvelle
 //  tentative de suppression du type -> ATTENDU : succes -> contre-epreuve.
 //
+//  ADAPTATION 03.09.2026 (tick oeil-27, apres la nuit des 32 mesureurs +
+//  45 reparateurs : 245 defauts, 73 graves, registre K-1452..K-1524, regles
+//  closes par K-1542). LU DANS src CE SOIR pour re-viser l'instrument :
+//   · le refus vient de verwaltung/repository.js dokumentTypLoeschen —
+//     « Noch N Dokument(e) dieses Typs — erst entfernen, dann löschen. » ;
+//     l'ecran le passe par tt() dans un toast (VerwaltungBereich.jsx
+//     `loeschen`). Le libelle est CONFIRME, la sonde le cherche tel quel.
+//   · TROIS DEFAUTS DE L'INSTRUMENT corriges ici, aucun de l'application :
+//     — le toast etait lu UNE fois, tout de suite apres le clic : la
+//       reponse du repository est asynchrone, la lecture arrivait avant
+//       lui et rendait `toast_refus_vu:false` sur une app SAINE. Il se
+//       GUETTE maintenant (poll 150ms, borne a 2600ms = la duree du toast
+//       maison) et la sonde dit en combien de ms elle l'a vu.
+//     — les dates du document etaient figees (2020-01-01 / 2099-01-01).
+//       Elles se lisent a l'horloge : delivre il y a un an, expire dans
+//       dix — le document reste « gültig » quel que soit le jour de la
+//       course (doctrine « aucune sonde ne fige une date »).
+//     — le type et le document jetables n'etaient rendus QUE si tout
+//       allait bien : une erreur au milieu les laissait en PRODUCTION et
+//       la course suivante mourait sur « existe deja — sonde non
+//       jetable ». Le sol se rend maintenant dans un `finally`.
+//
 //  Usage : node scripts/v10/oeil/r07-a10-typ-mit-dokumenten-probe.mjs
 // ============================================================
 import { writeFileSync } from "node:fs";
@@ -27,12 +49,42 @@ const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
 const TYP_NOM = "P-R07-A10-TYP-MIT-DOK";
 const CIBLE_MA = "P-R01-WERKSTUDENT";
-const AUSGESTELLT = "2020-01-01";
-const ABLAUF = "2099-01-01";
 
-const rapport = { am: new Date().toISOString(), etapes: [] };
+/** 03.09.2026 (oeil-27) : les dates du document se lisent a l'horloge.
+ *  « 2020-01-01 / 2099-01-01 » etait vrai le jour de l'ecriture et le
+ *  restait par chance, pas par construction — la maison ne fige pas une
+ *  date qu'une sonde compare a aujourd'hui. */
+function isoDansNJours(n) {
+  const d = new Date();
+  d.setUTCHours(0, 0, 0, 0);
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+const AUSGESTELLT = isoDansNJours(-365);
+const ABLAUF = isoDansNJours(3650);
+// La duree du toast maison (App.jsx) : au-dela, le temoin a disparu et
+// l'absence ne prouve plus rien.
+const TOAST_MS = 2600;
+const TOAST_PAS_MS = 150;
+
+const rapport = { am: new Date().toISOString(), etapes: [], fenetres: { ausgestellt: AUSGESTELLT, ablauf: ABLAUF } };
 
 function bildSur(nom, page) { return bild(nom, page).catch((e) => { rapport["bild_echec_" + nom] = String((e && e.message) || e); }); }
+
+/** GUETTER UN TEMOIN, ne pas le rater. Relit le corps rendu jusqu'a ce que
+ *  le motif y soit, ou jusqu'a la fin de la fenetre du toast — bornee, donc
+ *  jamais une boucle sans fin. Rend le texte vu ET le delai, pour que le
+ *  rapport dise « vu en 340 ms » plutot que « vu ». */
+async function guetterToast(page, motif) {
+  const t0 = Date.now();
+  while (Date.now() - t0 < TOAST_MS) {
+    const t = await text(page).catch(() => "");
+    const m = t.match(motif);
+    if (m) return { texte: m[0], apres_ms: Date.now() - t0 };
+    await new Promise((r) => setTimeout(r, TOAST_PAS_MS));
+  }
+  return { texte: null, apres_ms: Date.now() - t0 };
+}
 
 async function lireStorage(page) {
   return page.evaluate(async (nomTyp, nomMa) => {
@@ -53,8 +105,81 @@ async function lireStorage(page) {
   }, TYP_NOM, CIBLE_MA);
 }
 
+/** LE SOL RENDU — 03.09.2026 (oeil-27). Retire le document jetable puis le
+ *  type jetable, dans CET ordre (le repository refuse le type tant qu'un
+ *  document le porte). Idempotent, borne, et il RAPPORTE : un nettoyage
+ *  muet est un nettoyage qu'on croit fait. */
+async function nettoyer(pourquoi) {
+  const trace = { pourquoi, doc_clique: false, typ_clique: false };
+  try {
+    trace.navigation = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Scheine");
+    await stabil(page, { minMs: 400 });
+    const maChoisi = await page.evaluate((nomMa) => {
+      const sec = [...document.querySelectorAll(".sec")].find((s) => (s.innerText || "").includes("UNTERLAGENKASTEN — JE MITARBEITER"));
+      const sel = sec && sec.querySelector(".sec-h select.inp");
+      const opt = sel && [...sel.options].find((o) => o.textContent.trim() === nomMa);
+      if (!opt) return false;
+      const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
+      setter.call(sel, opt.value);
+      sel.dispatchEvent(new Event("change", { bubbles: true }));
+      return true;
+    }, CIBLE_MA);
+    trace.ma_choisi = maChoisi;
+    if (maChoisi) {
+      await stabil(page, { minMs: 400 });
+      trace.doc_clique = await page.evaluate((nomTyp) => {
+        const sec = [...document.querySelectorAll(".sec")].find((s) => (s.innerText || "").includes("UNTERLAGENKASTEN — JE MITARBEITER"));
+        const item = sec && [...sec.querySelectorAll(".kf-liste .kf-item")].find((it) => (it.innerText || "").includes(nomTyp));
+        const btn = item && [...item.querySelectorAll("button")].find((b) => (b.innerText || "").trim() === "🗑");
+        if (!btn) return false;
+        btn.click();
+        return true;
+      }, TYP_NOM);
+      if (trace.doc_clique) {
+        await stabil(page, { minMs: 400 });
+        trace.doc_confirme = await page.evaluate(() => {
+          const modal = document.querySelector(".modal-bg .modal");
+          const btn = modal && [...modal.querySelectorAll("button")].find((b) => (b.innerText || "").includes("löschen") || (b.innerText || "").includes("entfernen") || (b.innerText || "").includes("OK"));
+          if (!btn || btn.disabled) return false;
+          btn.click();
+          return true;
+        });
+        await stabil(page, { minMs: 500 });
+      }
+    }
+    trace.typ_clique = await page.evaluate((nomTyp) => {
+      const sec = [...document.querySelectorAll(".sec")].find((s) => (s.innerText || "").includes("DOKUMENTTYPEN — REGISTER"));
+      const tr = sec && [...sec.querySelectorAll("table.tbl tbody tr")]
+        .find((r) => ((r.querySelector("td.b") || {}).innerText || "").includes(nomTyp));
+      const btn = tr && [...tr.querySelectorAll("button")].find((b) => (b.innerText || "").trim() === "🗑");
+      if (!btn) return false;
+      btn.click();
+      return true;
+    }, TYP_NOM);
+    if (trace.typ_clique) {
+      await stabil(page, { minMs: 400 });
+      trace.typ_confirme = await page.evaluate(() => {
+        const modal = document.querySelector(".modal-bg .modal");
+        const btn = modal && [...modal.querySelectorAll("button")].find((b) => (b.innerText || "").includes("löschen") || (b.innerText || "").includes("OK"));
+        if (!btn || btn.disabled) return false;
+        btn.click();
+        return true;
+      });
+      await stabil(page, { minMs: 500 });
+    }
+    const reste = await lireStorage(page);
+    trace.contre_epreuve = { typ_absent: !reste.typPresent, docs_du_type: reste.docsDuTypeAnzahl };
+    trace.ok = !reste.typPresent && reste.docsDuTypeAnzahl === 0;
+  } catch (e) {
+    trace.erreur = String((e && e.message) || e);
+    trace.ok = false;
+  }
+  return trace;
+}
+
+let page = null, typCree = false, rendu = false;
 try {
-  const page = await ecran();
+  page = await ecran();
   const t0 = await text(page);
   rapport.session_ok = t0.includes("Mein Konto") && t0.includes("Showroom");
   if (!rapport.session_ok) throw new Error("le menu lateral (Mein Konto/Showroom) n'est pas rendu — session absente");
@@ -88,6 +213,7 @@ try {
   await stabil(page, { minMs: 400 });
 
   const apresCreation = await lireStorage(page);
+  typCree = !!apresCreation.typPresent; // le sol devient du a partir d'ici
   rapport.apres_creation = apresCreation;
   await bildSur("r07-a10b-02-type-cree.jpeg", page);
   rapport.etapes.push({ pas: "type_cree", ok: apresCreation.typPresent
@@ -173,11 +299,14 @@ try {
     return true;
   });
   if (!confirme1) throw new Error("confirmation (tentative 1) impossible");
-  // Capture IMMEDIATE : le toast de la maison dure 2600 ms (App.jsx l.422).
-  // La 1re preuve n'avait attendu qu'apres `stabil()` et l'avait manque.
-  const tTentative1 = await text(page);
-  rapport.toast_refus_texte = tTentative1.match(/Noch\s*\d+\s*Dokument[^\n.]*|[^\n]*erst entfernen[^\n]*/i)?.[0] || null;
-  rapport.toast_refus_vu = !!rapport.toast_refus_texte;
+  // 03.09.2026 (oeil-27) : GUETTE, ne capture plus a l'aveugle. Le toast de
+  // la maison dure 2600 ms (App.jsx), mais il ne PARAIT qu'apres le rejet
+  // asynchrone de dokumentTypLoeschen : une lecture unique et immediate
+  // arrivait AVANT lui et faisait mentir la sonde sur une app saine.
+  const vu1 = await guetterToast(page, /Noch\s*\d+\s*Dokument[^\n.]*|[^\n]*erst entfernen[^\n]*/i);
+  rapport.toast_refus_texte = vu1.texte;
+  rapport.toast_refus_apres_ms = vu1.apres_ms;
+  rapport.toast_refus_vu = !!vu1.texte;
   await bildSur("r07-a10b-04-refus-suppression.jpeg", page);
   await stabil(page, { minMs: 300 });
 
@@ -254,14 +383,18 @@ try {
     return true;
   });
   if (!confirme2) throw new Error("confirmation (tentative 2) impossible");
-  const tTentative2 = await text(page);
-  rapport.toast_succes_vu = /gelöscht/.test(tTentative2);
+  // Meme guet pour le temoin de succes (« 🗑 Dokumenttyp gelöscht »).
+  const vu2 = await guetterToast(page, /Dokumenttyp gelöscht|gelöscht/);
+  rapport.toast_succes_texte = vu2.texte;
+  rapport.toast_succes_apres_ms = vu2.apres_ms;
+  rapport.toast_succes_vu = !!vu2.texte;
   await bildSur("r07-a10b-06-suppression-reussie.jpeg", page);
   await stabil(page, { minMs: 300 });
 
   // -------- 7) CONTRE-EPREUVE --------
   const final = await lireStorage(page);
   rapport.final = final;
+  rendu = !final.typPresent && final.docsDuTypeAnzahl === 0;
   rapport.etapes.push({ pas: "contre_epreuve", ok:
     !final.typPresent && final.dokumentTypenAnzahl === avant.dokumentTypenAnzahl });
 
@@ -275,6 +408,10 @@ try {
   console.log(JSON.stringify(rapport, null, 2));
   process.exitCode = 1;
 } finally {
+  // 03.09.2026 (oeil-27) : LE SOL SE REND ICI, quoi qu'il soit arrive au
+  // milieu. Sans ce bloc, le type jetable (et son document) survivaient a
+  // toute erreur et la course suivante mourait sur « existe deja ».
+  if (typCree && !rendu && page) rapport.nettoyage_de_secours = await nettoyer("apres_erreur");
   const cible = join(repo, "docs", "AUTOPILOT", "V10", "R07-A10-TYP-MIT-DOKUMENTEN.json");
   writeFileSync(cible, JSON.stringify(rapport, null, 1), "utf8");
   await schliessen();

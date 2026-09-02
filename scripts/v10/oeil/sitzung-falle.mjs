@@ -28,6 +28,19 @@
 //
 //  Le secret ne passe jamais par ici : seul le coffre le touche, et il
 //  n'imprime que VERT ou ROUGE.
+//
+//  03.09.2026 — TROIS CORRECTIONS D'INSTRUMENT (tick oeil-12) :
+//   · `--lesen` et `--beweis` rendent le sol dans un `finally` : la fenetre
+//     se fermait en DERNIERE ligne, et toute panne avant elle laissait un
+//     Chrome vivant sur le profil, donc le geste suivant mort-ne.
+//   · `--coffre` ne mange plus la panne : stderr et le message du lancement
+//     entrent dans le compte rendu, a cote du code.
+//   · les profils se donnent en chemin ABSOLU (K-0997) : le piege sous
+//     `tmpdir()`, le profil reel sous `~/JosanV10` — jamais un chemin
+//     relatif, qui a deja fabrique `R08/` et `UserswilfrJosanV10profil/` a la
+//     racine du depot.
+//  Les selecteurs de ce fichier ont ete confrontes a src ce jour :
+//  `.side-grp-h` existe (src/legacy/App.jsx:1375 et :1640).
 // ============================================================
 import puppeteer from "puppeteer-core";
 import { join, dirname } from "node:path";
@@ -94,28 +107,51 @@ if (geste === "--falle") {
 
 if (geste === "--lesen") {
   const { nav, page } = await fenetre(PROFIL);
-  dit("profil", PROFIL);
-  // LES QUATRE LECTURES DU CONSTAT : 3 s, 8 s, 15 s, 25 s — la MEME
-  // instance, jamais relancee (troisieme moitie du n°379 : relancer un
-  // navigateur par geste fait tourner le refresh_token, et la mesure
-  // n'est plus reproductible).
-  const t0 = Date.now();
-  for (const s of [3, 8, 15, 25]) {
-    while (Date.now() - t0 < s * 1000) await warten(200);
-    dit(`ecran_${s}s`, { zustand: schirmDeutung(await schirmLesen(page)), sekunden: s });
+  // 03.09.2026 · LE SOL SE REND TOUJOURS. `nav.close()` etait la derniere
+  // ligne du geste : une lecture d'ecran qui casse (ou un profil deja pris)
+  // laissait une fenetre Chrome VIVANTE sur le profil — et le geste suivant
+  // mourait sur « the browser is already running for … ». La fermeture vit
+  // desormais dans un `finally`, et la panne repart en code 1, nommee.
+  let code = 0;
+  try {
+    dit("profil", PROFIL);
+    // LES QUATRE LECTURES DU CONSTAT : 3 s, 8 s, 15 s, 25 s — la MEME
+    // instance, jamais relancee (troisieme moitie du n°379 : relancer un
+    // navigateur par geste fait tourner le refresh_token, et la mesure
+    // n'est plus reproductible).
+    const t0 = Date.now();
+    for (const s of [3, 8, 15, 25]) {
+      while (Date.now() - t0 < s * 1000) await warten(200);
+      dit(`ecran_${s}s`, { zustand: schirmDeutung(await schirmLesen(page)), sekunden: s });
+    }
+    dit("jeton_du_disque", sitzungBefund(await speicherSchluessel(page)));
+    dit("garde_n379", await sitzungAmSchirm(page, { sekunden: 40 }));
+    if (args[1] && !args[1].startsWith("--")) await page.screenshot({ path: join(repo, "docs", "AUTOPILOT", "V10", args[1]), type: "jpeg", quality: 70 });
+  } catch (e) {
+    code = 1;
+    dit("panne_lesen", String(e).slice(0, 220));
+  } finally {
+    await nav.close().catch((e) => dit("fermeture", String(e).slice(0, 120)));
   }
-  dit("jeton_du_disque", sitzungBefund(await speicherSchluessel(page)));
-  dit("garde_n379", await sitzungAmSchirm(page, { sekunden: 40 }));
-  if (args[1] && !args[1].startsWith("--")) await page.screenshot({ path: join(repo, "docs", "AUTOPILOT", "V10", args[1]), type: "jpeg", quality: 70 });
-  await nav.close();
-  process.exit(0);
+  process.exit(code);
 }
 
 if (geste === "--coffre") {
-  let sortie = "", code = 0;
+  // 03.09.2026 · LA PANNE DU COFFRE SE NOMME. Le `catch` ne gardait que
+  // `stdout` : un coffre qui ne demarre pas (node absent, fichier introuvable)
+  // rendait « code 1, dit: "" » — un ROUGE muet, impossible a distinguer d'un
+  // coffre qui a parle et refuse. On garde aussi stderr et le message, en les
+  // bornant. Le secret ne passe jamais par la : le coffre n'imprime que son
+  // verdict.
+  let sortie = "", stderr = "", code = 0, panne = null;
   try { sortie = execFileSync("node", [join(ici, "sitzung-coffre.mjs"), "--profil", PROFIL], { encoding: "utf8" }); }
-  catch (e) { sortie = String((e && e.stdout) || ""); code = (e && e.status) || 1; }
-  dit("coffre", { profil: PROFIL, code, dit: sortie.trim() });
+  catch (e) {
+    sortie = String((e && e.stdout) || "");
+    stderr = String((e && e.stderr) || "").trim().slice(0, 300);
+    panne = e && e.status == null ? String(e.message || e).slice(0, 200) : null;
+    code = (e && e.status) || 1;
+  }
+  dit("coffre", { profil: PROFIL, code, dit: sortie.trim(), stderr, panne });
   process.exit(code);
 }
 
@@ -124,12 +160,23 @@ if (geste === "--coffre") {
 // elle ne se contourne pas) et on lit l'app derriere.
 if (geste === "--beweis") {
   const { nav, page } = await fenetre(PROFIL);
-  const r = await sitzungAmSchirm(page, { sekunden: 40, aufProfilwahl: (p) => klickText(p, "Lohn") });
-  dit("garde_apres_traversee", { zustand: r.zustand, lebt: r.lebt, sekunden: r.sekunden, porte: r.profilwahlDurchschritten });
-  dit("groupes_du_menu", await page.evaluate(() => [...document.querySelectorAll(".side-grp-h")].map((b) => (b.innerText || "").trim())));
-  if (args[1] && !args[1].startsWith("--")) await page.screenshot({ path: join(repo, "docs", "AUTOPILOT", "V10", args[1]), type: "jpeg", quality: 70 });
-  await nav.close();
-  process.exit(r.lebt && r.zustand === "angemeldet" ? 0 : 1);
+  // 03.09.2026 · meme raison qu'au `--lesen` : la fenetre se ferme dans un
+  // `finally`, jamais en derniere ligne d'un chemin qui peut casser avant.
+  // `.side-grp-h` est bien le bouton des groupes du menu (verifie ce jour :
+  // src/legacy/App.jsx:1375 et :1640, src/styles.js:1323).
+  let code = 1;
+  try {
+    const r = await sitzungAmSchirm(page, { sekunden: 40, aufProfilwahl: (p) => klickText(p, "Lohn") });
+    dit("garde_apres_traversee", { zustand: r.zustand, lebt: r.lebt, sekunden: r.sekunden, porte: r.profilwahlDurchschritten });
+    dit("groupes_du_menu", await page.evaluate(() => [...document.querySelectorAll(".side-grp-h")].map((b) => (b.innerText || "").trim())));
+    if (args[1] && !args[1].startsWith("--")) await page.screenshot({ path: join(repo, "docs", "AUTOPILOT", "V10", args[1]), type: "jpeg", quality: 70 });
+    code = r.lebt && r.zustand === "angemeldet" ? 0 : 1;
+  } catch (e) {
+    dit("panne_beweis", String(e).slice(0, 220));
+  } finally {
+    await nav.close().catch((e) => dit("fermeture", String(e).slice(0, 120)));
+  }
+  process.exit(code);
 }
 
 console.log(`geste inconnu : ${geste}`);

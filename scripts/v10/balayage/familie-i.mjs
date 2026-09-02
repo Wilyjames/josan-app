@@ -13,10 +13,41 @@
 //  Le parseur est un marcheur de parenthèses qui saute chaînes et
 //  commentaires ; un code inhabituel peut lui échapper.
 //
+//  ÉTAT MESURÉ LE 03.09.2026 (relevé de cette nuit, pas une promesse) :
+//  293 fichiers de production, 117 blocs useEffect/setInterval lus,
+//  0 bloc perdu par le marcheur. L'ancien jeu de marqueurs ne voyait
+//  qu'UN candidat sur ces 117 blocs — chiffre trop propre pour être
+//  vrai : il ne regardait que l'écriture ÉCRITE EN TOUTES LETTRES dans
+//  le bloc. Deux cécités corrigées ce soir :
+//
+//   1) 03.09.2026 — ÉCRITURE INDIRECTE. `useEffect(() => { laden(); })`
+//      où `laden` écrit était invisible. Un deuxième passage résout UN
+//      niveau d'indirection (fonction déclarée dans le MÊME fichier) et
+//      note la voie dans la colonne « voie ». Mesuré : 5 blocs de plus,
+//      tous dans src/legacy/App.jsx. Deux niveaux, ou une fonction
+//      importée d'un autre fichier, restent hors de portée — c'est dit
+//      dans le rapport, ce n'est pas caché.
+//
+//   2) 03.09.2026, suite de la garde n158 (« kein Akt ohne Spur »,
+//      src/__tests__/n158-kein-akt-ohne-spur.test.js) élargie ce soir à
+//      TOUS les repositories avec une liste BEKANNT : depuis, l'écriture
+//      durable passe par `<x>Repository.<verbe>()` et ne contient plus
+//      forcément `.insert(` ni `sSet(`. Marqueur ajouté. Mesuré ce soir :
+//      0 bloc — l'instrument ne trouve rien AUJOURD'HUI, il est posé
+//      pour ne pas devenir aveugle DEMAIN.
+//
+//  CE QUE LE BALAYAGE NE LIT PAS, ET POURQUOI : les fichiers
+//  src/**/__tests__/**, *.test.js et i18n.auto.js sont écartés. Ce n'est
+//  pas de la pudeur : depuis les 32 agents de mesure (registre
+//  K-1452..K-1524, dossier des règles K-1525 clos par K-1542), les bancs
+//  agenten-<territoire>-*.test.js PROUVENT un défaut par `it.fails(...)`
+//  — ils écrivent exprès ce que ce balayage dénonce. Les compter serait
+//  compter la preuve pour le crime.
+//
 //  Usage : node scripts/v10/balayage/familie-i.mjs
 //  Sortie : docs/AUTOPILOT/V10/BALAYAGE-FAMILIE-I.md
 // ============================================================
-import { readdirSync, readFileSync, writeFileSync, statSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, statSync } from "node:fs";
 import { join, relative, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -30,20 +61,32 @@ const SRC = join(repo, "src");
 // quatre faux positifs de nettoyage d'URL sur le premier lauf).
 const MARQUEURS = ["sSet(", "spiegelSchreiben(", ".insert(", ".upsert(", ".update(", ".rpc("];
 const RE_DELETE_DB = /\.delete\(\s*\)/;
+// 03.09.2026 · garde n158 élargie à TOUS les repositories : l'écriture
+// durable s'appelle maintenant materialRepository.inventarSpeichern(…),
+// verwaltungRepository.…Loeschen(…). Aucun des marqueurs ci-dessus ne la
+// voit. Mesuré ce soir : 0 bloc concerné — marqueur de veille.
+const RE_REPO_ECRIT =
+  /\b[A-Za-z0-9_$]*[Rr]epository\.[A-Za-z0-9_$]*(?:[Ss]peichern|[Ll]oeschen|[Aa]nlegen|[Ee]ntfernen|[Aa]endern|[Ss]etzen|[Ss]chreiben)\s*\(/;
 const DECLENCHEURS = ["useEffect(", "setInterval("];
 
+// 03.09.2026 · le marcheur ne descend pas dans un node_modules imbriqué
+// (familie-ii.mjs s'en gardait déjà, celui-ci non).
 const fichiers = [];
 (function marcher(d) {
   for (const n of readdirSync(d)) {
     const p = join(d, n);
-    if (statSync(p).isDirectory()) marcher(p);
+    if (statSync(p).isDirectory()) { if (n !== "node_modules") marcher(p); }
     else if (/\.(js|jsx)$/.test(n) && !/__tests__|\.test\.|i18n\.auto/.test(p)) fichiers.push(p);
   }
 })(SRC);
 
-/** Extrait le bloc d'appel équilibré qui commence à l'ouvrante de `depuis`. */
-function blocEquilibre(texte, depuis) {
-  let i = texte.indexOf("(", depuis);
+/**
+ * Extrait le bloc équilibré qui commence au premier `ouvre` trouvé à
+ * partir de `depuis`. Saute chaînes et commentaires. Rend null quand la
+ * fermeture manque — et ce null est COMPTÉ (voir `perdus`), jamais avalé.
+ */
+function blocEquilibre(texte, depuis, ouvre = "(", ferme = ")") {
+  let i = texte.indexOf(ouvre, depuis);
   if (i < 0) return null;
   let prof = 0;
   for (let j = i; j < texte.length; j++) {
@@ -56,45 +99,128 @@ function blocEquilibre(texte, depuis) {
     }
     if (c === "/" && texte[j + 1] === "/") { while (j < texte.length && texte[j] !== "\n") j++; continue; }
     if (c === "/" && texte[j + 1] === "*") { j = texte.indexOf("*/", j) + 1; if (j === 0) return null; continue; }
-    if (c === "(") prof++;
-    else if (c === ")") { prof--; if (prof === 0) return texte.slice(i, j + 1); }
+    if (c === ouvre) prof++;
+    else if (c === ferme) { prof--; if (prof === 0) return texte.slice(i, j + 1); }
   }
   return null;
 }
 
+/** Les marqueurs d'écriture visibles dans un morceau de code. */
+function ecrituresVues(bloc) {
+  const vus = MARQUEURS.filter((m) => bloc.includes(m)).map((m) => m.replace("(", ""));
+  if (RE_DELETE_DB.test(bloc)) vus.push(".delete()");
+  if (RE_REPO_ECRIT.test(bloc)) vus.push("repository.<écrit>");
+  return vus;
+}
+
+/**
+ * 03.09.2026 · UN niveau d'indirection. Rend, pour un fichier, le CORPS
+ * de chaque fonction qu'il déclare : `function nom(...) { … }`,
+ * `const nom = (…) => { … }`, `const nom = async (…) => { … }`. Le corps
+ * est pris en accolades équilibrées ; une flèche à corps court
+ * (`=> repo.update(x)`) est prise jusqu'à la fin de sa ligne. Pas de
+ * tranche arbitraire de N caractères : elle attribuerait à `nom`
+ * l'écriture de la fonction SUIVANTE.
+ */
+function corpsDesFonctions(texte) {
+  const corps = new Map();
+  const RE_DECL =
+    /(?:function\s+([A-Za-z0-9_$]+)\s*\(|(?:const|let|var)\s+([A-Za-z0-9_$]+)\s*=\s*(?:async\s+)?\()/g;
+  for (const m of texte.matchAll(RE_DECL)) {
+    const nom = m[1] || m[2];
+    if (!nom || corps.has(nom)) continue;
+    const params = blocEquilibre(texte, m.index, "(", ")");
+    if (!params) continue;
+    const apres = texte.indexOf(params, m.index) + params.length;
+    const tete = texte.slice(apres, apres + 40);
+    const accolade = tete.indexOf("{");
+    const fleche = tete.indexOf("=>");
+    if (accolade >= 0 && (fleche < 0 || accolade > fleche)) {
+      const b = blocEquilibre(texte, apres + accolade, "{", "}");
+      if (b) corps.set(nom, b);
+    } else if (fleche >= 0) {
+      // flèche à corps court : la ligne suffit, et rien de plus.
+      const debut = apres + fleche;
+      const fin = texte.indexOf("\n", debut);
+      corps.set(nom, texte.slice(debut, fin < 0 ? texte.length : fin));
+    }
+  }
+  return corps;
+}
+
+// Appels nommés dans un bloc, hors mots-clés du langage et hors appels
+// de méthode (`obj.nom(` est exclu par le lookbehind sur le point).
+const RE_APPEL = /(?<![A-Za-z0-9_$.])([a-z][A-Za-z0-9_$]*)\s*\(/g;
+const MOTS = new Set([
+  "if", "for", "while", "switch", "catch", "return", "typeof", "await", "function",
+  "setTimeout", "setInterval", "clearInterval", "clearTimeout", "useEffect", "require",
+]);
+
 const candidats = [];
+let blocsLus = 0;
+let blocsPerdus = 0;
 for (const f of fichiers) {
   const texte = readFileSync(f, "utf8");
+  let corps = null; // construit à la demande : coûteux, inutile sur 250 fichiers sur 293
   for (const dec of DECLENCHEURS) {
     let de = 0;
+    // borne : `de` avance d'au moins dec.length à chaque tour, indexOf
+    // ne peut donc pas rendre deux fois la même position.
     while (true) {
       const pos = texte.indexOf(dec, de);
       if (pos < 0) break;
       de = pos + dec.length;
       const bloc = blocEquilibre(texte, pos);
-      if (!bloc) continue;
-      const trouves = MARQUEURS.filter((m) => bloc.includes(m));
-      if (RE_DELETE_DB.test(bloc)) trouves.push(".delete()");
-      if (!trouves.length) continue;
+      // Un bloc sans fermeture est un TROU dans la mesure : il se
+      // compte et se dit dans le rapport, il ne se tait pas.
+      if (!bloc) { blocsPerdus++; continue; }
+      blocsLus++;
       const ligne = texte.slice(0, pos).split("\n").length;
+      const directes = ecrituresVues(bloc);
+      if (directes.length) {
+        candidats.push({
+          fichier: relative(repo, f).replaceAll("\\", "/"),
+          ligne, declencheur: dec.replace("(", ""),
+          ecritures: directes, voie: "directe", taille: bloc.length,
+        });
+        continue;
+      }
+      // Deuxième passage : l'écriture est-elle au bout d'un appel ?
+      if (corps === null) corps = corpsDesFonctions(texte);
+      const vues = new Set();
+      const voies = new Set();
+      for (const m of bloc.matchAll(RE_APPEL)) {
+        const nom = m[1];
+        if (MOTS.has(nom) || !corps.has(nom)) continue;
+        const e = ecrituresVues(corps.get(nom));
+        if (!e.length) continue;
+        for (const x of e) vues.add(x);
+        voies.add(nom);
+      }
+      if (!vues.size) continue;
       candidats.push({
         fichier: relative(repo, f).replaceAll("\\", "/"),
         ligne, declencheur: dec.replace("(", ""),
-        ecritures: trouves.map((m) => m.replace("(", "")),
-        taille: bloc.length,
+        ecritures: [...vues], voie: `via ${[...voies].join(", ")}()`, taille: bloc.length,
       });
     }
   }
 }
 candidats.sort((a, b) => a.fichier.localeCompare(b.fichier) || a.ligne - b.ligne);
 
+const directs = candidats.filter((c) => c.voie === "directe").length;
+// Le jour se lit à l'horloge, jamais en dur (banc
+// v10.keine-sonde-friert-ein-datum-ein).
 const jour = new Date().toISOString().slice(0, 10);
 let md = `# BALAYAGE FAMILLE (i) : LES ÉCRITURES NÉES D'UN MONTAGE
 
 Généré le ${jour} par scripts/v10/balayage/familie-i.mjs. ${fichiers.length}
-fichiers de production parcourus ; ${candidats.length} blocs useEffect ou
-setInterval contenant au moins un marqueur d'écriture (sSet,
-spiegelSchreiben, insert, upsert, update, delete, rpc).
+fichiers de production parcourus ; ${blocsLus} blocs useEffect ou setInterval
+lus, ${blocsPerdus} perdus par le marcheur de parenthèses ; ${candidats.length}
+blocs contenant au moins un marqueur d'écriture (sSet, spiegelSchreiben,
+insert, upsert, update, delete, rpc, <x>Repository.<verbe d'écriture>),
+dont ${directs} en toutes lettres dans le bloc et ${candidats.length - directs}
+au bout d'un appel (colonne « voie »).
 
 AVERTISSEMENT : des CANDIDATS, pas des condamnés. Une écriture de montage
 peut être légitime et voulue (réparation au chargement, version du
@@ -103,10 +229,26 @@ est : quel FAIT du monde justifie cette écriture, et « le composant
 s'est monté » est-il ce fait ? Les précédents payés : n°302 (naviguer
 écrivait « il a lu ») et n°307 (deux sessions se ré-écrivaient sans fin).
 
-| fichier | ligne | déclencheur | écritures vues | taille du bloc |
-|---|---|---|---|---|
+CE QUE CE RAPPORT NE VOIT PAS, dit sans détour : deux niveaux
+d'indirection (\`useEffect(a)\` → \`a()\` → \`b()\` qui écrit) ; une fonction
+qui écrit et vient d'un AUTRE fichier ; une écriture derrière un nom
+calculé. Les bancs agenten-<territoire>-*.test.js et les tests en général
+sont écartés du balayage : ils prouvent un défaut par \`it.fails(...)\` et
+écrivent exprès ce qui est ici dénoncé. \`${blocsPerdus} perdus\` est le
+témoin de santé du parseur : s'il quitte zéro, l'instrument est devenu
+aveugle quelque part et ce chiffre le dit.
+
+| fichier | ligne | déclencheur | écritures vues | voie | taille du bloc |
+|---|---|---|---|---|---|
 `;
-for (const c of candidats) md += `| ${c.fichier} | ${c.ligne} | ${c.declencheur} | ${c.ecritures.join(", ")} | ${c.taille} |\n`;
-writeFileSync(join(repo, "docs", "AUTOPILOT", "V10", "BALAYAGE-FAMILIE-I.md"), md);
-console.log(`BALAYAGE (i): ${fichiers.length} fichiers, ${candidats.length} ecritures de montage candidates.`);
+for (const c of candidats) {
+  md += `| ${c.fichier} | ${c.ligne} | ${c.declencheur} | ${c.ecritures.join(", ")} | ${c.voie} | ${c.taille} |\n`;
+}
+const sortie = join(repo, "docs", "AUTOPILOT", "V10", "BALAYAGE-FAMILIE-I.md");
+mkdirSync(dirname(sortie), { recursive: true });
+writeFileSync(sortie, md);
+console.log(
+  `BALAYAGE (i): ${fichiers.length} fichiers, ${blocsLus} blocs lus (${blocsPerdus} perdus), ` +
+  `${candidats.length} ecritures de montage candidates (${directs} directes, ${candidats.length - directs} indirectes).`
+);
 console.log("Rapport: docs/AUTOPILOT/V10/BALAYAGE-FAMILIE-I.md");

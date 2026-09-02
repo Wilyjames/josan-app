@@ -25,9 +25,54 @@
 //     atterrir EXACTEMENT une fois — jamais perdue, jamais doublée —
 //     vérifié par un rechargement FRANC après coup (le mirroir local
 //     ne suffit pas comme preuve, doctrine TEST 53/A2).
+//
+//  ────────────────────────────────────────────────────────────
+//  ADAPTATION DE LA NUIT DU 02→03.09.2026 (tick « probe-lohn-panne »).
+//  Contexte mesuré ce soir HORS du moteur : 32 agents de mesure, 245
+//  défauts rapportés dont 73 graves confirmés (registre K-1452..K-1524),
+//  dossier des règles K-1525 clos par K-1542 (Wilfrid a retenu toutes les
+//  recommandations), puis 45 agents de réparation. Les défauts s'y prouvent
+//  par `it.fails(...)` dans src/**\/__tests__/agenten-<territoire>-*.test.js
+//  — un « expected fail » est un test QUI PASSE tant que le défaut vit,
+//  jamais un rouge. Cette sonde-ci ne lit aucun bilan vitest : rien à
+//  reprendre de ce côté.
+//
+//  TROIS DÉFAUTS DE L'INSTRUMENT corrigés ici cette nuit — aucun ne disait
+//  quoi que ce soit de l'application :
+//
+//  a) CÉCITÉ DU MOIS (leçon K-1414, tranche K-1417). Le bord 1 lisait
+//     `tr.st-sum` sur le mois où l'écran atterrit. Or la barre des mois ne
+//     porte que les mois qui comptent une Schicht, le mois COURANT y entre
+//     toujours (K-1417), et le récapitulatif N'EXISTE PAS quand le mois est
+//     vide (LohnBereich.jsx : `{!res.rows.length && …"Keine Einsätze in
+//     diesem Monat."}` — le `<tr className="st-sum">` n'est rendu que si
+//     `res.rows.length`). La comparaison avant/après valait donc
+//     « null === null » : un VERT qui ne prouvait rien. La sonde CHOISIT
+//     désormais son mois AVANT de lire, avec l'outil partagé
+//     scripts/v10/schirm/lohn-monat-suchen.mjs (aucun helper recopié), et
+//     ne juge le bord que sur un récapitulatif qui existe.
+//
+//  b) SOL NON RENDU. Le retour du réseau et la restitution du Grundlohn
+//     vivaient au fond de trois `if` imbriqués : la moindre exception après
+//     l'écriture hors ligne laissait le témoin décalé d'un cran pour toutes
+//     les Reviere voisines — le cliquet de n°431, ce que `semis-soll` existe
+//     précisément pour empêcher. Réseau et sol se rendent maintenant dans un
+//     `finally`, et l'échec de la restitution PARLE (assertion), il ne se
+//     tait pas.
+//
+//  c) LECTURE QUI JETTE. `lireGrundlohn`/`ecrireGrundlohn` faisaient
+//     `(… || {}).innerText.startsWith(…)` : une ligne sans `td.b` tuait la
+//     sonde en pleine coupure, sans une seule assertion. Elles rendent
+//     désormais `null` et l'assertion nomme ce qui manque.
+//
+//  Rien ici ne touche aux modèles du moteur, ni à src/, supabase/ ou
+//  package.json (lecture seule, pour s'aligner sur l'écran réel).
 // ============================================================
 import { klickText } from "../../gemeinsam.mjs";
 import { grundlohnBasisHerstellen, grundlohnSolZurueckgeben } from "../semis-soll.mjs";
+// 03.09.2026 · K-1414/K-1417 — le geste du mois est PARTAGÉ, jamais recopié
+// dans une sonde : `proben/` ne contient que des sondes (K-0087).
+import { monatMitZeileSuchen, monatFehlschlagSatz } from "../lohn-monat-suchen.mjs";
 
 const MA_OFFLINE = "P-R01-TZ80-OHNE-Z";
 
@@ -99,21 +144,33 @@ async function naviStundenloehne(page, o) {
   }
   return pret;
 }
+// 03.09.2026 · défaut (c) de l'en-tête — `(… || {}).innerText.startsWith(ma)`
+// jetait un TypeError dès qu'une ligne du tableau n'avait pas de `td.b`
+// (séparateur, ligne de somme). En pleine coupure, la sonde mourait sans une
+// seule assertion : le rapport ne disait alors ni le bord, ni pourquoi. Une
+// lecture qui ne trouve pas rend `null` ; c'est l'assertion qui juge.
 const lireGrundlohn = (ma) => {
   const secS = [...document.querySelectorAll("section.sec")]
     .find((s) => /STUNDENLÖHNE.*JE MITARBEITER/.test((s.querySelector(".sec-t") || {}).innerText || ""));
   if (!secS) return null;
-  const tr = [...secS.querySelectorAll("tbody tr")].find((r) => (r.querySelector("td.b") || {}).innerText.startsWith(ma));
+  const tr = [...secS.querySelectorAll("tbody tr")]
+    .find((r) => ((r.querySelector("td.b") || {}).innerText || "").startsWith(ma));
   if (!tr) return null;
-  const input = tr.querySelectorAll("td")[3].querySelector("input");
+  const cellule = tr.querySelectorAll("td")[3];
+  const input = cellule ? cellule.querySelector("input") : null;
   return input ? input.value : null;
 };
 async function ecrireGrundlohn(page, ma, valeur) {
   return page.evaluate((ma, valeur) => {
     const secS = [...document.querySelectorAll("section.sec")]
       .find((s) => /STUNDENLÖHNE.*JE MITARBEITER/.test((s.querySelector(".sec-t") || {}).innerText || ""));
-    const tr = [...secS.querySelectorAll("tbody tr")].find((r) => (r.querySelector("td.b") || {}).innerText.startsWith(ma));
-    const input = tr.querySelectorAll("td")[3].querySelector("input");
+    if (!secS) return null;
+    const tr = [...secS.querySelectorAll("tbody tr")]
+      .find((r) => ((r.querySelector("td.b") || {}).innerText || "").startsWith(ma));
+    if (!tr) return null;
+    const cellule = tr.querySelectorAll("td")[3];
+    const input = cellule ? cellule.querySelector("input") : null;
+    if (!input) return null;
     const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
     setter.call(input, String(valeur));
     input.dispatchEvent(new Event("input", { bubbles: true }));
@@ -189,17 +246,21 @@ export const probe = {
     // sur le cache, jamais sur le code jugé).
     const tombees = [];
     let fenetre = "en ligne";
-    page.on("requestfailed", (r) => {
-      let hote = "";
-      try { hote = new URL(r.url()).host; } catch { /* url illisible */ }
+    const surRefus = (r) => {
+      // 03.09.2026 · une URL illisible n'est ni « app » ni « donnee » : la
+      // ranger d'office en « donnee » (ce que faisait le `catch` muet) faisait
+      // mentir le tri du rapport. Elle se nomme maintenant pour ce qu'elle est.
+      let hote = null;
+      try { hote = new URL(r.url()).host; } catch { hote = null; }
       tombees.push({
         fenetre,
-        quoi: hote.endsWith("josan-cockpit.de") ? "app" : "donnee",
+        quoi: hote === null ? "unlesbar" : hote.endsWith("josan-cockpit.de") ? "app" : "donnee",
         typ: r.resourceType(),
         url: r.url().slice(0, 160),
         grund: (r.failure() || {}).errorText || "",
       });
-    });
+    };
+    page.on("requestfailed", surRefus);
     // La DURÉE de chaque fenêtre est la grandeur qui explique tout (voir le
     // bloc n°384 plus haut) : elle est donc mesurée, jamais supposée.
     const duree = {};
@@ -229,30 +290,49 @@ export const probe = {
     o.ok(pret, "l'écran Lohn-Monat (automatisch) se rend");
     if (pret) {
       await segment(page, o, "Lohn-Monat");
+      // 03.09.2026 · défaut (a) : CHOISIR LE MOIS AVANT DE LIRE. La barre des
+      // mois porte toujours le mois courant (K-1417) et l'écran atterrit là où
+      // sont les données ; sur un mois sans Einsatz il n'y a PAS de
+      // `tr.st-sum`, et la comparaison avant/après valait « null === null ».
+      // On recule avec l'outil partagé jusqu'au mois qui porte le témoin.
+      const rMois = await monatMitZeileSuchen(page, o, MA_OFFLINE);
+      o.mesure("a7_monat_gewaehlt", rMois);
       const recapAvant = await liesModulRecap(page);
       o.mesure("a7_recap_avant_coupure", recapAvant);
+      // Un récapitulatif ABSENT n'est pas un défaut de l'app : c'est la sonde
+      // qui regarde un mois vide (K-1414). Elle le dit sous son propre nom,
+      // en nommant les mois visités, au lieu de rendre un vert creux.
+      o.ok(recapAvant !== null,
+        `le mois lu porte bien un récapitulatif (tr.st-sum) — sans lui, le bord de l'export ne se juge pas : ${monatFehlschlagSatz(MA_OFFLINE, rMois)}`);
 
       await horsLigne(true, "coupure-export");
-      await o.attendre(300);
-      const clicOk = await page.evaluate(() => {
-        const s = [...document.querySelectorAll("section.sec")].find((x) => /LOHN-MONAT — AUTOMATISCH/.test((x.querySelector(".sec-t") || {}).innerText || ""));
-        if (!s) return false;
-        const btn = [...s.querySelectorAll("button")].find((b) => (b.innerText || "").trim() === "CSV");
-        if (!btn) return false;
-        btn.click();
-        return true;
-      });
-      o.ok(clicOk, "le bouton CSV se clique alors que la page est HORS LIGNE (setOfflineMode)");
-      await o.attendre(1500);
-      const toasts = await liesToasts(page);
-      o.mesure("a7_toasts_export_hors_ligne", toasts);
-      o.ok(toasts.length > 0 && toasts.every((t) => !/err/.test(t.type)),
-        `l'export CSV réussit malgré la coupure totale — un export est une LECTURE en mémoire (Blob local), aucun réseau requis — lu ${JSON.stringify(toasts)}`);
-      const recapApres = await liesModulRecap(page);
-      o.mesure("a7_recap_apres_export_hors_ligne", recapApres);
-      o.ok(JSON.stringify(recapApres) === JSON.stringify(recapAvant),
-        "le récapitulatif du mois est IDENTIQUE avant/après l'export hors ligne (un export n'écrit jamais)");
-      await horsLigne(false);
+      // 03.09.2026 · défaut (b) : le réseau se rend TOUJOURS. Une exception au
+      // milieu de la fenêtre laissait la page hors ligne pour tout le reste de
+      // la sonde — et la fenêtre ouverte fabriquait ensuite des refus qu'aucun
+      // geste ne réclamait.
+      try {
+        await o.attendre(300);
+        const clicOk = await page.evaluate(() => {
+          const s = [...document.querySelectorAll("section.sec")].find((x) => /LOHN-MONAT — AUTOMATISCH/.test((x.querySelector(".sec-t") || {}).innerText || ""));
+          if (!s) return false;
+          const btn = [...s.querySelectorAll("button")].find((b) => (b.innerText || "").trim() === "CSV");
+          if (!btn) return false;
+          btn.click();
+          return true;
+        });
+        o.ok(clicOk, "le bouton CSV se clique alors que la page est HORS LIGNE (setOfflineMode)");
+        await o.attendre(1500);
+        const toasts = await liesToasts(page);
+        o.mesure("a7_toasts_export_hors_ligne", toasts);
+        o.ok(toasts.length > 0 && toasts.every((t) => !/err/.test(t.type)),
+          `l'export CSV réussit malgré la coupure totale — un export est une LECTURE en mémoire (Blob local), aucun réseau requis — lu ${JSON.stringify(toasts)}`);
+        const recapApres = await liesModulRecap(page);
+        o.mesure("a7_recap_apres_export_hors_ligne", recapApres);
+        o.ok(JSON.stringify(recapApres) === JSON.stringify(recapAvant),
+          `le récapitulatif du mois est IDENTIQUE avant/après l'export hors ligne (un export n'écrit jamais) — mois lu : ${rMois.mois || "?"}`);
+      } finally {
+        await horsLigne(false);
+      }
       await o.attendre(500);
     }
 
@@ -274,59 +354,92 @@ export const probe = {
       });
       if (basis != null) {
         const cible = String(Number(basis) + 1);
+        // 03.09.2026 · défaut (b) — À PARTIR D'ICI LE TÉMOIN EST DÉPLACÉ.
+        // Quoi qu'il arrive ensuite (exception dans la page, écran perdu,
+        // reload qui n'aboutit pas), le réseau PUIS le sol se rendent dans le
+        // `finally`. Sans lui, le Grundlohn restait à `cible` et le cliquet de
+        // n°431 tournait d'un cran pour les Reviere qui partagent la même
+        // production — le défaut d'instrument le plus cher de tous, puisqu'il
+        // fait rougir des sondes voisines qui, elles, ne fautent pas.
+        let solRendu = false;
+        const rendreLeSol = () => grundlohnSolZurueckgeben({
+          ma: MA_OFFLINE,
+          lire: (ma) => page.evaluate(lireGrundlohn, ma),
+          ecrire: (ma, v) => ecrireGrundlohn(page, ma, v),
+          attendre: (ms) => o.attendre(ms), o, praefix: "a7",
+        });
+        try {
+          await horsLigne(true, "coupure-ecriture");
+          await o.attendre(300);
+          const ecrit = await ecrireGrundlohn(page, MA_OFFLINE, cible);
+          o.mesure("a7_grundlohn_ecrit_hors_ligne", ecrit);
+          o.ok(ecrit === cible, `le champ accepte la frappe pendant la coupure (lu: ${JSON.stringify(ecrit)})`);
+          await o.attendre(1800);
 
-        await horsLigne(true, "coupure-ecriture");
-        await o.attendre(300);
-        const ecrit = await ecrireGrundlohn(page, MA_OFFLINE, cible);
-        o.mesure("a7_grundlohn_ecrit_hors_ligne", ecrit);
-        o.ok(ecrit === cible, `le champ accepte la frappe pendant la coupure (lu: ${ecrit})`);
-        await o.attendre(1800);
+          const bandeauHorsLigne = await liesOfflineLeiste(page);
+          o.mesure("a7_bandeau_hors_ligne", bandeauHorsLigne);
+          o.ok(!!bandeauHorsLigne && /Kein Netz/.test(bandeauHorsLigne),
+            `le bandeau dit HONNÊTEMENT la coupure pendant l'écriture (« Kein Netz ») — lu: ${JSON.stringify(bandeauHorsLigne)}`);
+          o.ok(!!bandeauHorsLigne && /1\s*(Änderung wartet|Änderungen warten)/.test(bandeauHorsLigne),
+            `UNE SEULE saisie en attente (une entrée par clé, jamais un journal) — lu: ${JSON.stringify(bandeauHorsLigne)}`);
 
-        const bandeauHorsLigne = await liesOfflineLeiste(page);
-        o.mesure("a7_bandeau_hors_ligne", bandeauHorsLigne);
-        o.ok(!!bandeauHorsLigne && /Kein Netz/.test(bandeauHorsLigne),
-          `le bandeau dit HONNÊTEMENT la coupure pendant l'écriture (« Kein Netz ») — lu: ${JSON.stringify(bandeauHorsLigne)}`);
-        o.ok(!!bandeauHorsLigne && /1\s*(Änderung wartet|Änderungen warten)/.test(bandeauHorsLigne),
-          `UNE SEULE saisie en attente (une entrée par clé, jamais un journal) — lu: ${JSON.stringify(bandeauHorsLigne)}`);
+          // ---------- RETOUR DE RÉSEAU ----------
+          await horsLigne(false);
+          let bandeauApres = await liesOfflineLeiste(page);
+          for (let i = 0; i < 10 && bandeauApres && /Änderung/.test(bandeauApres); i++) {
+            await o.attendre(800);
+            bandeauApres = await liesOfflineLeiste(page);
+          }
+          o.mesure("a7_bandeau_apres_retour", bandeauApres);
+          o.ok(!bandeauApres || !/Änderung/.test(bandeauApres),
+            `le bandeau ne porte plus AUCUNE saisie en attente après le retour de réseau (envoi automatique) — lu: ${JSON.stringify(bandeauApres)}`);
 
-        // ---------- RETOUR DE RÉSEAU ----------
-        await horsLigne(false);
-        let bandeauApres = await liesOfflineLeiste(page);
-        for (let i = 0; i < 10 && bandeauApres && /Änderung/.test(bandeauApres); i++) {
-          await o.attendre(800);
-          bandeauApres = await liesOfflineLeiste(page);
-        }
-        o.mesure("a7_bandeau_apres_retour", bandeauApres);
-        o.ok(!bandeauApres || !/Änderung/.test(bandeauApres),
-          `le bandeau ne porte plus AUCUNE saisie en attente après le retour de réseau (envoi automatique) — lu: ${JSON.stringify(bandeauApres)}`);
+          // Rechargement FRANC : preuve que le SERVEUR (pas le miroir local)
+          // porte exactement la valeur écrite pendant la coupure — doctrine
+          // TEST 53 / A2 (un mirroir périmé ne prouve rien).
+          await page.reload({ waitUntil: "networkidle2" });
+          await o.attendre(3000);
+          const surProfilChoix = await page.evaluate(() => !document.querySelector(".side-nav"));
+          if (surProfilChoix) { await klickText(page, "Lohn"); await o.attendre(1500); }
+          const surStunden2 = await naviStundenloehne(page, o);
+          o.ok(surStunden2, "après reload franc : STUNDENLÖHNE se retrouve (la session tient au rechargement)");
+          if (surStunden2) {
+            const apresReload = await page.evaluate(lireGrundlohn, MA_OFFLINE);
+            o.mesure("a7_grundlohn_apres_retour_et_reload", apresReload);
+            o.ok(apresReload === cible,
+              `RETOUR DE RÉSEAU SANS DOUBLE COMPTE : le serveur porte EXACTEMENT ${cible} après reload franc (ni perdu à ${basis}, ni doublé/concaténé) — lu: ${JSON.stringify(apresReload)}`);
 
-        // Rechargement FRANC : preuve que le SERVEUR (pas le miroir local)
-        // porte exactement la valeur écrite pendant la coupure — doctrine
-        // TEST 53 / A2 (un mirroir périmé ne prouve rien).
-        await page.reload({ waitUntil: "networkidle2" });
-        await o.attendre(3000);
-        const surProfilChoix = await page.evaluate(() => !document.querySelector(".side-nav"));
-        if (surProfilChoix) { await klickText(page, "Lohn"); await o.attendre(1500); }
-        const surStunden2 = await naviStundenloehne(page, o);
-        o.ok(surStunden2, "après reload franc : STUNDENLÖHNE se retrouve (la session tient au rechargement)");
-        if (surStunden2) {
-          const apresReload = await page.evaluate(lireGrundlohn, MA_OFFLINE);
-          o.mesure("a7_grundlohn_apres_retour_et_reload", apresReload);
-          o.ok(apresReload === cible,
-            `RETOUR DE RÉSEAU SANS DOUBLE COMPTE : le serveur porte EXACTEMENT ${cible} après reload franc (ni perdu à ${basis}, ni doublé/concaténé) — lu: ${apresReload}`);
-
-          // ---------- SOL RENDU (n°431 : vers la CONSTANTE, pas vers « avant ») ----------
-          await grundlohnSolZurueckgeben({
-            ma: MA_OFFLINE,
-            lire: (ma) => page.evaluate(lireGrundlohn, ma),
-            ecrire: (ma, v) => ecrireGrundlohn(page, ma, v),
-            attendre: (ms) => o.attendre(ms), o, praefix: "a7",
-          });
+            // ---------- SOL RENDU (n°431 : vers la CONSTANTE, pas vers « avant ») ----------
+            await rendreLeSol();
+            solRendu = true;
+          }
+        } finally {
+          // Le réseau d'abord (sans lui, rien ne se rend), le sol ensuite.
+          try {
+            await horsLigne(false);
+            if (!solRendu) {
+              const repris = await naviStundenloehne(page, o);
+              o.mesure("a7_ecran_repris_pour_rendre_le_sol", repris);
+              if (repris) { await rendreLeSol(); solRendu = true; }
+            }
+          } catch (e) {
+            // JAMAIS muet : ce catch existe pour que l'échec de la restitution
+            // ne masque pas l'erreur d'origine, pas pour l'avaler. Il MESURE,
+            // et l'assertion juste en dessous rougit.
+            o.mesure("a7_sol_rendu_fehler", String(e).slice(0, 200));
+          }
+          o.ok(solRendu,
+            `LE SOL EST RENDU : ${MA_OFFLINE} revient à la constante de semis-soll (n°431) quoi qu'il soit arrivé au bord`
+            + ` — sinon son Grundlohn reste à ${cible} et fait rougir les sondes voisines`);
         }
       }
     }
 
     const bilan = o.horsLigneBilan();
+    // 03.09.2026 · le compte est ARRÊTÉ au moment où il est jugé : sans cela,
+    // les abandons du dernier écran continuaient d'entrer dans un tableau déjà
+    // lu, et le chiffre du rapport ne correspondait plus à l'assertion.
+    page.off("requestfailed", surRefus);
     o.mesure("a7_refus_provoques", bilan);
     // n°384 · LA VRAIE GARDE. La coupure appartient à la sonde : tout ce qui
     // tombe PENDANT ses fenêtres est son propre ouvrage. Ce qui tombe EN

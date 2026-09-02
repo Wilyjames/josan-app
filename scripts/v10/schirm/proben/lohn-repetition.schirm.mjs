@@ -32,8 +32,48 @@
 //     n'existe déjà sur le bouton « schließen » lui-même (un bug de rendu
 //     qui en poserait deux serait, lui, un fait de LECTURE, sans jamais
 //     cliquer dessus).
+//
+//  ── 03.09.2026 · ADAPTATION DE L'INSTRUMENT (nuit des 32 mesures + 45
+//     réparations, registre K-1452..K-1524, règles closes par K-1542). Ce
+//     fichier portait quatre défauts d'INSTRUMENT, pas d'application :
+//
+//     a) CÉCITÉ DU MOIS (K-1414 / K-1417). Le bord n°1 lisait `tr.st-sum`
+//        du mois où l'écran atterrit, sans jamais toucher `.mp`. Or la barre
+//        des mois ne porte que les mois qui comptent une Schicht (le mois
+//        courant y entre toujours, K-1417) et LohnBereich rend
+//        « Keine Einsätze in diesem Monat. » AU LIEU du tableau quand le
+//        mois ouvert est vide — donc aucun `tr.st-sum`, donc un ROUGE qui ne
+//        disait rien de l'application. La sonde CHOISIT désormais son mois
+//        avec l'outil partagé `../lohn-monat-suchen.mjs` (elle recule
+//        jusqu'au mois qui porte la ligne du témoin) et, si elle échoue,
+//        NOMME les mois visités. Aucune date n'est écrite en dur ici : le
+//        mois se lit à l'écran, jamais à une constante.
+//
+//     b) SOL NON RENDU. Le bord n°2 ÉCRIT (il ouvre un Fall). La remise à
+//        l'état terminal « für Lohn freigegeben » vivait dans le fil normal :
+//        la moindre exception au milieu laissait un cas ouvert en
+//        « Frage gesendet » sur le compte P-R01-*. Elle est passée dans un
+//        `finally` — la restauration est due, quoi qu'il arrive.
+//
+//     c) FAUX ROUGE SUR LA CLÔTURE. Le bord n°3 exigeait `=== 1` bouton de
+//        clôture. MonatsAbschluss.jsx rend un SEUL bouton par un ternaire
+//        (« Monat schließen » OU « Trotzdem schließen ») et N'EN REND AUCUN
+//        quand le mois est déjà fermé ou quand le droit manque. Le fait
+//        cherché est « aucun DOUBLON de rendu » : la borne est donc `<= 1`,
+//        et la sonde dit l'état lu (chip « geschlossen » / « bereit » /
+//        « n offen ») au lieu d'accuser l'application d'un état légitime.
+//
+//     d) BOUCLE ET GARDES. `fallAnlegen` déréférençait le <select> et deux
+//        <input> sans garde (une carte de formulaire absente devenait une
+//        exception opaque) et ne vérifiait pas que le témoin figure DANS la
+//        liste des Mitarbeiter — un nom absent laissait la valeur vide et
+//        le cas n'était jamais créé, sans un mot. Les gestes rendent
+//        maintenant une raison nommée, jamais un `false` muet.
 // ============================================================
 import { klickText } from "../../gemeinsam.mjs";
+// 03.09.2026 · K-1414 : le geste « choisir son mois avant de lire » ne se
+// recopie pas — il vit une seule fois, hors de proben/ (K-0087).
+import { monatMitZeileSuchen, monatFehlschlagSatz } from "../lohn-monat-suchen.mjs";
 
 const MARKER = "P-R01-A6-KLAERUNG-F5";
 const MA = "P-R01-TEILZEIT80";
@@ -85,13 +125,20 @@ const warteAufTitel = async (page, o, muster) => {
 const liesToasts = (page) => page.evaluate(() => [...document.querySelectorAll(".toast")]
   .map((t) => ({ texte: t.innerText, type: t.className })));
 
+// 03.09.2026 · K-1414 : le récapitulatif rend AUSSI le mois lu et le nombre
+// de lignes. Un `tds` nul ne veut pas dire « l'app a perdu la somme » — il
+// veut dire, le plus souvent, « le mois ouvert est vide » (LohnBereich rend
+// alors « Keine Einsätze in diesem Monat. » sans tableau). La sonde doit
+// pouvoir distinguer les deux avant de rougir.
 const liesModulRecap = (page) => page.evaluate(() => {
   const s = [...document.querySelectorAll("section.sec")].find((x) => /LOHN-MONAT — AUTOMATISCH/.test((x.querySelector(".sec-t") || {}).innerText || ""));
   if (!s) return null;
   const monat = (s.querySelector(".mp-l") || {}).innerText || null;
   const sum = s.querySelector("tr.st-sum");
   const tds = sum ? [...sum.querySelectorAll("td")].map((td) => td.innerText.trim()) : null;
-  return { monat, tds };
+  const zeilen = s.querySelectorAll("tr.lm-row").length;
+  const leer = /Keine Einsätze in diesem Monat/.test(s.innerText || "");
+  return { monat, tds, zeilen, leer };
 });
 
 // ---------- clic DOUBLE réel : deux .click() synchrones, aucun await entre les deux ----------
@@ -110,22 +157,32 @@ async function doppelKlickButtonInSektion(page, titleMuster, buttonText) {
 }
 
 // ---------- Onglet Klärung : formulaire « Fall anlegen » ----------
+// 03.09.2026 · le geste rendait `false` — ou lançait une exception opaque —
+// sans jamais dire POURQUOI. Il rend maintenant {ok, grund} : carte absente,
+// <select> absent, témoin hors de la liste des Mitarbeiter (le cas le plus
+// traître : la valeur reste vide et le Fall n'est jamais créé, en silence).
 async function fallAnlegen(page, ma, schicht, grund) {
   return page.evaluate((ma, schicht, grund) => {
     const kartes = [...document.querySelectorAll(".uk-karte")];
     const formKarte = kartes.find((k) => ((k.querySelector(".uk-name") || {}).innerText || "").trim() === "⚖ Fall anlegen");
-    if (!formKarte) return false;
+    if (!formKarte) return { ok: false, grund: "la carte « ⚖ Fall anlegen » ne se rend pas" };
     const sel = formKarte.querySelector("select.inp");
+    if (!sel) return { ok: false, grund: "le <select> Mitarbeiter du formulaire est absent" };
+    const noms = [...sel.options].map((op) => op.value);
+    if (!noms.includes(ma)) {
+      return { ok: false, grund: `le témoin ${ma} ne figure pas dans la liste des Mitarbeiter — proposés : ${JSON.stringify(noms.slice(0, 12))}` };
+    }
+    const inputs = [...formKarte.querySelectorAll("input.inp")];
+    if (inputs.length < 2) return { ok: false, grund: `le formulaire porte ${inputs.length} champ(s) texte au lieu de 2 (Schicht, Grund)` };
     const setterSel = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
     setterSel.call(sel, ma);
     sel.dispatchEvent(new Event("change", { bubbles: true }));
-    const inputs = [...formKarte.querySelectorAll("input.inp")];
     const setterInp = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
     setterInp.call(inputs[0], schicht);
     inputs[0].dispatchEvent(new Event("input", { bubbles: true }));
     setterInp.call(inputs[1], grund);
     inputs[1].dispatchEvent(new Event("input", { bubbles: true }));
-    return true;
+    return { ok: sel.value === ma, grund: sel.value === ma ? "rempli" : `le <select> n'a pas retenu ${ma} (lu « ${sel.value} »)` };
   }, ma, schicht, grund);
 }
 async function fallAnlegenAbsenden(page) {
@@ -181,9 +238,15 @@ async function fuelleTextareaInKarte(page, marker, texte) {
     return true;
   }, marker, texte);
 }
+// 03.09.2026 · la case « auch freigegebene zeigen » se prenait au premier
+// `.chk.fns` de TOUTE la page — un autre écran monté au-dessus l'aurait
+// cochée à sa place. Elle se prend maintenant DANS la section LOHN-KLÄRUNG.
 async function zeigeErledigteAktivieren(page) {
   return page.evaluate(() => {
-    const cb = [...document.querySelectorAll(".chk.fns input[type=checkbox]")][0];
+    const s = [...document.querySelectorAll("section.sec")]
+      .find((x) => /LOHN-KLÄRUNG/.test((x.querySelector(".sec-t") || {}).innerText || ""));
+    if (!s) return false;
+    const cb = s.querySelector(".chk.fns input[type=checkbox]");
     if (!cb) return false;
     if (!cb.checked) cb.click();
     return true;
@@ -225,12 +288,78 @@ async function fuelleTextareaDansDurchfuehrungKarte(page, marker, texte) {
   }, marker, texte);
 }
 
+// 03.09.2026 · MonatsAbschluss.jsx rend UN SEUL bouton de clôture par un
+// ternaire (« Monat schließen » quand le contrôle est prêt, sinon
+// « Trotzdem schließen ») et AUCUN quand le mois est déjà fermé, quand le
+// droit de clôturer manque, ou tant que le panneau charge (`if (laedt)
+// return null`). La sonde lit donc aussi le chip d'état et le titre, pour
+// nommer la situation au lieu de la confondre avec un défaut.
 const liesAbschluss = (page) => page.evaluate(() => {
   const s = [...document.querySelectorAll("section.sec")].find((x) => /MONATSABSCHLUSS/.test((x.querySelector(".sec-t") || {}).innerText || ""));
   if (!s) return null;
   const boutons = [...s.querySelectorAll("button")].map((b) => b.innerText.trim());
-  return { boutons };
+  const titre = (s.querySelector(".sec-t") || {}).innerText || null;
+  const chip = s.querySelector(".sec-h .wchip");
+  return { titre, etat: chip ? chip.innerText.trim() : null, boutons };
 });
+
+// ---------- LA RESTAURATION — doctrine TEST 51 : rien en suspens ----------
+// 03.09.2026 · sortie du fil normal pour vivre dans un `finally`. Elle mène
+// le cas jusqu'à « für Lohn freigegeben » : réponse de l'Einsatzleitung
+// (Durchführung), puis « geklärt », puis la libération. Elle N'AVALE PAS son
+// erreur — ce qu'elle n'a pas pu faire est nommé au rapport, sinon un sol
+// non rendu passerait pour un lauf propre.
+async function circuitSchliessen(page, o) {
+  const etapes = [];
+  try {
+    await klickText(page, "Durchführung");
+    const surDf = await warteAufTitel(page, o, "KLÄRUNGEN DES LOHNBÜROS|DURCHFÜHRUNG DER SCHICHTEN");
+    etapes.push({ etape: "durchfuehrung_rendue", ok: surDf });
+    o.ok(surDf, "l'écran Durchführung se rend (frontière traversée, Wortlaut 176)");
+    if (surDf) {
+      const carteDf = await liesDurchfuehrungKarte(page, MARKER);
+      etapes.push({ etape: "carte_cote_einsatzleitung", ok: !!carteDf });
+      o.ok(!!carteDf, "le cas apparaît côté Einsatzleitung, après le F5");
+      const revealAntwort = await klickExactDansDurchfuehrungKarte(page, MARKER, "💬 Antworten");
+      if (revealAntwort) {
+        await o.attendre(500);
+        await fuelleTextareaDansDurchfuehrungKarte(page, MARKER, ANTWORT);
+        await o.attendre(300);
+        await klickExactDansDurchfuehrungKarte(page, MARKER, "Antworten");
+        await o.attendre(1800);
+      }
+      etapes.push({ etape: "antwort_envoyee", ok: !!revealAntwort });
+    }
+
+    await naviLohnAutomatisch(page, o);
+    await segment(page, o, "Klärung");
+    await warteAufTitel(page, o, "LOHN-KLÄRUNG");
+    const revealGekl = await klickExactInKarte(page, MARKER, "✔ geklärt …");
+    if (revealGekl) {
+      await o.attendre(500);
+      await fuelleTextareaInKarte(page, MARKER, ENTSCHEIDUNG);
+      await o.attendre(300);
+      await klickExactInKarte(page, MARKER, "✔ geklärt");
+      await o.attendre(1800);
+    }
+    etapes.push({ etape: "geklaert", ok: !!revealGekl });
+    const freiOk = await klickExactInKarte(page, MARKER, "💶 für Lohn freigeben");
+    if (freiOk) await o.attendre(1800);
+    etapes.push({ etape: "fuer_lohn_freigegeben", ok: !!freiOk });
+
+    await zeigeErledigteAktivieren(page);
+    await o.attendre(1000);
+    const kFinal = await liesKarte(page, MARKER);
+    o.mesure("f5_fall_final", kFinal);
+    o.mesure("restauration_etapes", etapes);
+    o.ok(!!kFinal && kFinal.status === "für Lohn freigegeben",
+      `le cas est refermé jusqu'à « für Lohn freigegeben » avant la fin du lauf — rien laissé en suspens sur ce compte P-R01-* — lu ${JSON.stringify(kFinal && kFinal.status)}`);
+  } catch (e) {
+    // JAMAIS un catch muet : l'échec de la restauration EST un fait rouge.
+    o.mesure("restauration_etapes", etapes);
+    o.ok(false, `la restauration du cas ${MARKER} s'est interrompue — le sol n'est PAS rendu : ${String(e).slice(0, 200)} (étapes faites : ${JSON.stringify(etapes)})`);
+  }
+}
 
 export const probe = {
   nom: "lohn-repetition",
@@ -251,9 +380,26 @@ export const probe = {
     if (!pret) return;
     await segment(page, o, "Lohn-Monat");
 
-    const recapAvant = await liesModulRecap(page);
+    // 03.09.2026 · K-1414/K-1417 — CHOISIR SON MOIS AVANT DE LIRE. L'écran
+    // atterrit là où les données le portent (le mois courant est toujours
+    // dans la barre, mais il peut être vide). On recule jusqu'au mois qui
+    // porte la ligne du témoin : la « Summe » comparée avant/après le double
+    // clic doit exister, sans quoi la comparaison ne prouve rien.
+    let recap0 = await liesModulRecap(page);
+    let recul = null;
+    if (!recap0 || !Array.isArray(recap0.tds)) {
+      recul = await monatMitZeileSuchen(page, o, MA);
+      o.mesure("recul_barre_des_mois", recul);
+      recap0 = await liesModulRecap(page);
+    }
+    const recapAvant = recap0;
     o.mesure("recap_avant_double_export", recapAvant);
-    o.ok(!!recapAvant && Array.isArray(recapAvant.tds), "le récapitulatif du mois se lit avant le double clic");
+    o.ok(!!recapAvant && Array.isArray(recapAvant.tds),
+      recapAvant && Array.isArray(recapAvant.tds)
+        ? `le récapitulatif du mois se lit avant le double clic — mois « ${recapAvant.monat} », ${recapAvant.zeilen} ligne(s)`
+        : (recul ? monatFehlschlagSatz(MA, recul)
+          : `aucune ligne « Summe » dans le mois ouvert (« ${recapAvant && recapAvant.monat}` +
+            `», vide=${recapAvant && recapAvant.leer}) — le mois n'a pas pu être choisi`));
 
     const doubleOk = await doppelKlickButtonInSektion(page, "LOHN-MONAT — AUTOMATISCH", "CSV");
     o.ok(doubleOk, "le bouton « CSV » se double-clique (deux .click() synchrones, sans attente entre les deux)");
@@ -287,11 +433,16 @@ export const probe = {
         o.ok(true, `rejeu : le cas du marqueur ${MARKER} est déjà terminal (posé par un lauf antérieur) — le bord F5 n'est pas rejoué, seul l'état final est revérifié`);
         const nb = await zaehleKarten(page, MARKER);
         o.ok(nb === 1, `une SEULE carte porte ce marqueur, même après plusieurs lauf de cette sonde (aucune double écriture accumulée) — lu ${nb}`);
-      } else {
+      } else try {
+        // 03.09.2026 · TOUT CE BLOC ÉCRIT. Ce qu'il ouvre, le `finally` le
+        // referme — quelle que soit la sortie (assertion rouge, exception
+        // Puppeteer, reload qui tourne mal). Le sol se rend TOUJOURS.
         // ---------- Poser le cas, jusqu'à « Frage gesendet » ----------
         if (!dejaJoue) {
           const formOk = await fallAnlegen(page, MA, MARKER, "A6 SCHIRM — " + FRAGE);
-          o.ok(formOk, "le formulaire « Fall anlegen » se remplit (Mitarbeiter/Schicht/Grund)");
+          o.mesure("fall_anlegen_formular", formOk);
+          o.ok(formOk && formOk.ok,
+            `le formulaire « Fall anlegen » se remplit (Mitarbeiter/Schicht/Grund) — ${formOk && formOk.grund}`);
           await o.attendre(400);
           const absOk = await fallAnlegenAbsenden(page);
           o.ok(absOk, "le bouton « Fall anlegen » se clique");
@@ -341,45 +492,16 @@ export const probe = {
             `AUCUNE PERTE : après F5, le cas porte ENCORE « Frage gesendet » (pas retombé à « Klärung erforderlich », pas avancé tout seul) — lu ${JSON.stringify(apresReload && apresReload.status)}`);
           o.ok(!!apresReload && (apresReload.frage || "").includes(FRAGE),
             "la question posée avant le F5 reste lisible sur la carte après le F5");
-
-          // ---------- Refermer le circuit — doctrine TEST 51 : rien en suspens ----------
-          await klickText(page, "Durchführung");
-          const surDf = await warteAufTitel(page, o, "KLÄRUNGEN DES LOHNBÜROS|DURCHFÜHRUNG DER SCHICHTEN");
-          o.ok(surDf, "l'écran Durchführung se rend (frontière traversée, Wortlaut 176)");
-          if (surDf) {
-            const carteDf = await liesDurchfuehrungKarte(page, MARKER);
-            o.ok(!!carteDf, "le cas apparaît côté Einsatzleitung, après le F5");
-            const revealAntwort = await klickExactDansDurchfuehrungKarte(page, MARKER, "💬 Antworten");
-            if (revealAntwort) {
-              await o.attendre(500);
-              await fuelleTextareaDansDurchfuehrungKarte(page, MARKER, ANTWORT);
-              await o.attendre(300);
-              await klickExactDansDurchfuehrungKarte(page, MARKER, "Antworten");
-              await o.attendre(1800);
-            }
-          }
-
-          await naviLohnAutomatisch(page, o);
-          await segment(page, o, "Klärung");
-          await warteAufTitel(page, o, "LOHN-KLÄRUNG");
-          const revealGekl = await klickExactInKarte(page, MARKER, "✔ geklärt …");
-          if (revealGekl) {
-            await o.attendre(500);
-            await fuelleTextareaInKarte(page, MARKER, ENTSCHEIDUNG);
-            await o.attendre(300);
-            await klickExactInKarte(page, MARKER, "✔ geklärt");
-            await o.attendre(1800);
-          }
-          const freiOk = await klickExactInKarte(page, MARKER, "💶 für Lohn freigeben");
-          if (freiOk) await o.attendre(1800);
-
-          await zeigeErledigteAktivieren(page);
-          await o.attendre(1000);
-          const kFinal = await liesKarte(page, MARKER);
-          o.mesure("f5_fall_final", kFinal);
-          o.ok(!!kFinal && kFinal.status === "für Lohn freigegeben",
-            `le cas est refermé jusqu'à « für Lohn freigegeben » avant la fin du lauf — rien laissé en suspens sur ce compte P-R01-* — lu ${JSON.stringify(kFinal && kFinal.status)}`);
         }
+      } finally {
+        // 03.09.2026 · LE SOL SE REND DANS UN `finally`. La remise du cas à
+        // « für Lohn freigegeben » vivait dans le fil normal : une seule
+        // exception au milieu du bord (un reload qui tarde, une carte qui
+        // n'est pas encore repeinte) laissait un cas OUVERT sur le compte
+        // P-R01-* — et le lauf suivant en trouvait deux. La restauration
+        // est due, pas conditionnelle. Elle ne pose AUCUNE assertion tant
+        // qu'elle échoue faute d'écran : elle dit ce qu'elle a pu faire.
+        await circuitSchliessen(page, o);
       }
     }
 
@@ -388,11 +510,24 @@ export const probe = {
     // ============================================================
     await naviLohnAutomatisch(page, o);
     await segment(page, o, "Lohn-Monat");
+    await warteAufTitel(page, o, "MONATSABSCHLUSS");
     const abschluss = await liesAbschluss(page);
     o.mesure("abschluss_boutons", abschluss);
+    // 03.09.2026 · LA BORNE EST « AUCUN DOUBLON », PAS « EXACTEMENT UN ».
+    // MonatsAbschluss.jsx (l.147-151) rend UN SEUL bouton de clôture par un
+    // ternaire — « 🔒 Monat schließen » quand le contrôle est prêt, sinon
+    // « 🔒 Trotzdem schließen » — et N'EN REND AUCUN dans trois états
+    // parfaitement légitimes : mois déjà fermé (chip « ✓ geschlossen »),
+    // droit de clôturer absent (`darfSchliessen`), panneau encore en charge
+    // (`if (laedt) return null`). L'ancien `=== 1` faisait de ces trois
+    // états un ROUGE qui ne disait rien de l'application. Le fait cherché
+    // par ce bord est le DOUBLON de rendu : la borne est donc `<= 1`, et
+    // l'état lu est nommé pour que le rapport reste lisible.
     const nbSchliessen = abschluss ? abschluss.boutons.filter((b) => /schließen/i.test(b)).length : 0;
-    o.ok(nbSchliessen === 1,
-      `le panneau MONATSABSCHLUSS ne porte QU'UN SEUL bouton de clôture (aucun doublon de rendu) — jamais cliqué par cette sonde, action financière réelle hors périmètre R01 (même doctrine que TEST 53) — lu boutons=${JSON.stringify(abschluss && abschluss.boutons)}`);
+    o.ok(nbSchliessen <= 1,
+      `le panneau MONATSABSCHLUSS ne porte AUCUN DOUBLON du bouton de clôture (lu ${nbSchliessen} ; 1 = mois ouvert, 0 = mois déjà fermé / droit absent / panneau en charge) — jamais cliqué par cette sonde, action financière réelle hors périmètre R01 (même doctrine que TEST 53) — état=${JSON.stringify(abschluss && abschluss.etat)} boutons=${JSON.stringify(abschluss && abschluss.boutons)}`);
+    o.ok(!!abschluss,
+      `le panneau MONATSABSCHLUSS se rend sous le tableau du mois — titre lu ${JSON.stringify(abschluss && abschluss.titre)}`);
 
     await page.screenshot({ path: "v10-r01-a6-repetition.jpeg", type: "jpeg", quality: 70 });
   },

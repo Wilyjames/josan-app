@@ -16,6 +16,24 @@
 //  Buchen : il note l'instant ou (si) bestand/statut/kostenLiee bascule,
 //  ou confirme qu'apres 12s rien n'a bouge (defaut reel).
 //
+//  ADAPTATION 03.09.2026 (tick oeil-27, apres la nuit des 32 mesureurs +
+//  45 reparateurs — 245 defauts, 73 graves, K-1452..K-1524, regles closes
+//  par K-1542). TROIS DEFAUTS DE L'INSTRUMENT corriges ici, aucun de
+//  l'application :
+//   · le nettoyage vivait DANS le try : toute erreur entre la creation de
+//     l'artikel et la fin laissait P-R07-A11-DELAI-ARTIKEL + sa Bestellung
+//     + sa Kostenposition en PRODUCTION, et la course suivante mourait sur
+//     « existe deja — sonde non jetable ». Il vit maintenant dans un
+//     `finally`, idempotent, et DIT ce qu'il a fait (rapport.nettoyage).
+//   · la ligne de la Bestellung etait cherchee par le seul nom de
+//     l'artikel : la ligne de l'ARTIKEL le porte aussi, et le 🗑 tombait
+//     sur elle. On discrimine par « geliefert », comme la sonde soeur
+//     r07-a11-argent-probe.mjs le fait deja.
+//   · le seuil de bascule etait « bestand === 15 » ecrit a la main. Il se
+//     DERIVE desormais du bestand de depart + la menge commandee : la
+//     sonde ne peut plus etre verte pour un mauvais motif si les valeurs
+//     de semis changent.
+//
 //  Usage : node scripts/v10/oeil/r07-a11-livraison-delai-probe.mjs
 // ============================================================
 import puppeteer from "puppeteer-core";
@@ -86,8 +104,67 @@ function confirmerModal(page, motTexte) {
 }
 
 let nav, page;
+// 03.09.2026 (oeil-27) : hissés au module pour que le `finally` puisse
+// rendre le sol meme quand le try meurt au milieu d'une ecriture.
+let artikelCree = null, bestCree = null, nettoyeDansLeTry = false;
 const rapport = { am: new Date().toISOString(), etapes: [], poll: [] };
 function bildSur(nom) { return bild(nom, page).catch((e) => { rapport["bild_echec_" + nom] = String((e && e.message) || e); }); }
+
+/** LE SOL RENDU — 03.09.2026 (oeil-27). Supprime la Bestellung (qui fait
+ *  tomber sa Kostenposition en cascade, repository.js) puis l'artikel.
+ *  Idempotent : ce qui n'existe plus rend simplement `false`. Ne jette
+ *  jamais — il RAPPORTE, car un nettoyage muet est un nettoyage qu'on
+ *  croit fait. */
+async function nettoyer(pourquoi) {
+  const trace = { pourquoi, bestellung_cliquee: false, artikel_clique: false };
+  try {
+    await klick("PSA & Kleidung", { p: page });
+    await stabil(page, { minMs: 300 });
+    // La ligne de l'ARTIKEL porte le meme nom que celle de la Bestellung :
+    // « geliefert » (ou « offen ») discrimine la commande. Sans lui, le 🗑
+    // tombait sur l'artikel et laissait la Bestellung orpheline.
+    trace.bestellung_cliquee = await page.evaluate((artNom) => {
+      const tr = [...document.querySelectorAll("table.tbl tbody tr")]
+        .find((r) => (r.innerText || "").includes(artNom)
+          && ((r.innerText || "").includes("geliefert") || (r.innerText || "").includes("offen")));
+      const btn = tr && [...tr.querySelectorAll("button.linkbtn")].find((b) => (b.innerText || "").trim() === "🗑");
+      if (!btn) return false;
+      btn.click();
+      return true;
+    }, ARTIKEL_NOM);
+    if (trace.bestellung_cliquee) {
+      await stabil(page, { minMs: 300 });
+      trace.bestellung_confirmee = await confirmerModal(page, "löschen");
+      await stabil(page, { minMs: 400 });
+    }
+    trace.artikel_clique = await page.evaluate((nom) => {
+      const tr = [...document.querySelectorAll("table.tbl tbody tr")]
+        .find((r) => ((r.querySelector("td.b") || {}).innerText || "").includes(nom));
+      const btn = tr && [...tr.querySelectorAll("button.linkbtn")].find((b) => (b.innerText || "").trim() === "🗑");
+      if (!btn) return false;
+      btn.click();
+      return true;
+    }, ARTIKEL_NOM);
+    if (trace.artikel_clique) {
+      await stabil(page, { minMs: 300 });
+      trace.artikel_confirme = await confirmerModal(page, "löschen");
+      await stabil(page, { minMs: 400 });
+    }
+    const vwFinal = await lireVerwaltung(page);
+    trace.contre_epreuve = {
+      artikel_absent: !(vwFinal.psaArtikel || []).some((a) => a.name === ARTIKEL_NOM),
+      bestellung_absente: !bestCree || !(vwFinal.psaBestellungen || []).some((b) => b.id === bestCree.id),
+      kosten_psa_absente: !bestCree || !(vwFinal.kostenPositionen || []).some((k) => k.quelleId === bestCree.id),
+    };
+    trace.ok = Object.values(trace.contre_epreuve).every(Boolean);
+  } catch (e) {
+    // Jamais avale : un nettoyage qui echoue laisse de la production sale,
+    // et le prochain tick doit LIRE pourquoi.
+    trace.erreur = String((e && e.message) || e);
+    trace.ok = false;
+  }
+  return trace;
+}
 
 try {
   const pw = geheimnis();
@@ -135,7 +212,7 @@ try {
   await stabil(page, { minMs: 400 });
 
   const vwApresArtikel = await lireVerwaltung(page);
-  const artikelCree = (vwApresArtikel.psaArtikel || []).find((a) => a.name === ARTIKEL_NOM);
+  artikelCree = (vwApresArtikel.psaArtikel || []).find((a) => a.name === ARTIKEL_NOM);
   if (!artikelCree) throw new Error("l'artikel jetable n'est pas apparu au storage");
   rapport.psa_artikel_cree = { bestand: artikelCree.bestand, mindest: artikelCree.mindest };
 
@@ -165,9 +242,14 @@ try {
   await stabil(page, { minMs: 400 });
 
   const vwApresBest = await lireVerwaltung(page);
-  const bestCree = (vwApresBest.psaBestellungen || []).find((b) => b.artikelId === artikelCree.id);
+  bestCree = (vwApresBest.psaBestellungen || []).find((b) => b.artikelId === artikelCree.id);
   if (!bestCree) throw new Error("la Bestellung jetable n'est pas apparue au storage");
   rapport.psa_bestellung_creee = { menge: bestCree.menge, betrag: bestCree.betrag, status: bestCree.status };
+
+  // 03.09.2026 (oeil-27) : le seuil se DERIVE, il ne s'ecrit plus (« 15 »
+  // etait 5+10 fige a la main — faux des qu'un semis change).
+  const BESTAND_ATTENDU = (+artikelCree.bestand || 0) + (+bestCree.menge || 0);
+  rapport.bestand_attendu = BESTAND_ATTENDU;
 
   // ---- LE GESTE MESURE : clic geliefert -> Buchen, puis POLL, pas stabil() unique ----
   const clicLivrerOk = await klick("geliefert", { p: page });
@@ -191,7 +273,7 @@ try {
       kosten_liee: !!kosten,
     };
     rapport.poll.push(point);
-    if (point.bestand === 15 && point.statut === "geliefert" && point.kosten_liee) { bascule = point; break; }
+    if (point.bestand === BESTAND_ATTENDU && point.statut === "geliefert" && point.kosten_liee) { bascule = point; break; }
   }
   await bildSur("r07-a11-delai-apres-poll.jpeg");
 
@@ -199,41 +281,11 @@ try {
     ? { bascule: true, apres_ms: bascule.t_ms, lecture: "(b) delai de propagation — pas un defaut d'ecriture" }
     : { bascule: false, apres_ms: null, lecture: "(a) aucune bascule en " + (POLL_MAX * POLL_MS) + "ms — defaut reel probable" };
 
-  // -------- NETTOYAGE --------
-  const clicSuppBestOk = await page.evaluate((artNom) => {
-    const tr = [...document.querySelectorAll("table.tbl tbody tr")].find((r) => (r.innerText || "").includes(artNom));
-    if (!tr) return false;
-    const btn = [...tr.querySelectorAll("button.linkbtn")].find((b) => (b.innerText || "").trim() === "🗑");
-    if (!btn) return false;
-    btn.click();
-    return true;
-  }, ARTIKEL_NOM);
-  if (clicSuppBestOk) {
-    await stabil(page, { minMs: 300 });
-    await confirmerModal(page, "löschen");
-    await stabil(page, { minMs: 400 });
-  }
-  const clicSuppArtOk = await page.evaluate((nom) => {
-    const tr = [...document.querySelectorAll("table.tbl tbody tr")].find((r) => ((r.querySelector("td.b") || {}).innerText || "").includes(nom));
-    if (!tr) return false;
-    const btn = [...tr.querySelectorAll("button.linkbtn")].find((b) => (b.innerText || "").trim() === "🗑");
-    if (!btn) return false;
-    btn.click();
-    return true;
-  }, ARTIKEL_NOM);
-  if (clicSuppArtOk) {
-    await stabil(page, { minMs: 300 });
-    await confirmerModal(page, "löschen");
-    await stabil(page, { minMs: 400 });
-  }
-
-  const vwFinal = await lireVerwaltung(page);
-  rapport.contre_epreuve_finale = {
-    artikel_absent: !(vwFinal.psaArtikel || []).some((a) => a.name === ARTIKEL_NOM),
-    bestellung_absente: !(vwFinal.psaBestellungen || []).some((b) => b.artikelId === artikelCree.id),
-    kosten_psa_absente: !(vwFinal.kostenPositionen || []).some((k) => k.quelleId === bestCree.id),
-  };
-  rapport.nettoyage_ok = Object.values(rapport.contre_epreuve_finale).every(Boolean);
+  // -------- NETTOYAGE (chemin normal ; le `finally` le rejoue si on meurt avant) --------
+  rapport.nettoyage = await nettoyer("chemin_normal");
+  nettoyeDansLeTry = rapport.nettoyage.ok;
+  rapport.contre_epreuve_finale = rapport.nettoyage.contre_epreuve || null;
+  rapport.nettoyage_ok = !!rapport.nettoyage.ok;
 
   rapport.erreurs_console = fehler.slice();
   console.log(JSON.stringify(rapport, null, 2));
@@ -243,7 +295,16 @@ try {
   console.log(JSON.stringify(rapport, null, 2));
   process.exitCode = 1;
 } finally {
+  // 03.09.2026 (oeil-27) : LE SOL SE REND ICI, quoi qu'il soit arrive.
+  // Sans ce bloc, une erreur au milieu laissait l'artikel jetable en
+  // production et la course suivante mourait sur « existe deja ».
+  if (!nettoyeDansLeTry && page && artikelCree) {
+    rapport.nettoyage_de_secours = await nettoyer("apres_erreur");
+  }
   const cible = join(repo, "docs", "AUTOPILOT", "V10", "R07-A11-LIVRAISON-DELAI.json");
   writeFileSync(cible, JSON.stringify(rapport, null, 1), "utf8");
-  if (nav) { try { await nav.close(); } catch { /* deja fermee */ } }
+  // Le catch ne « rate » plus en silence : il DIT pourquoi la fermeture a
+  // echoue (un Chrome qui survit affame les autres mesureurs).
+  if (nav) { try { await nav.close(); } catch (e) { rapport.fermeture_echec = String((e && e.message) || e); } }
+  writeFileSync(cible, JSON.stringify(rapport, null, 1), "utf8");
 }

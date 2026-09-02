@@ -42,9 +42,70 @@
 //  la ligne dépliée du Lohn-Monat module montre les Lohnarten une par une
 //  et leur somme égale le Brutto affiché — n°230 tenu à l'écran, pas
 //  seulement au banc.
+//
+//  ------------------------------------------------------------
+//  03.09.2026 (tick d'adaptation « probe-lohn-etalon-sechs-flaechen ») —
+//  L'INSTRUMENT NE VOYAIT SON MOIS QUE SUR UNE SEULE DE SES SIX SURFACES.
+//
+//  CE QUI L'A FAIT NAÎTRE. K-1414 a donné à cette sonde le geste du mois,
+//  et elle ne l'avait posé qu'AVANT la surface 2. Or trois autres lectures
+//  de cette même sonde vivent, elles aussi, sous une barre de mois :
+//    · la surface 3 (legacy LOHN-GRUNDLAGE) — son titre PORTE le mois
+//      (src/legacy/App.jsx:7515, `LOHN-GRUNDLAGE ${monthLabel(mk)} — ALLE
+//      MITARBEITER`) et le regex `/LOHN-GRUNDLAGE/` l'acceptait quel qu'il
+//      soit : on lisait un Brutto d'un mois quelconque en le nommant
+//      « l'étalon d'août » ;
+//    · les surfaces 5 et 6 (CSV, DATEV, ligne T14-MA-B) — la surface 3 a
+//      RECHARGÉ la page (`page.goto`), donc `mk` est revenu à son
+//      atterrissage : ces trois lectures repartaient à l'aveugle.
+//  Depuis K-1417 le mois COURANT est TOUJOURS dans la barre
+//  (LohnBereich.jsx:161-169) : l'écran peut atterrir n'importe où, et « ce
+//  qui s'ouvre » n'est plus jamais « le dernier mois de données ». Chaque
+//  surface choisit donc SON mois avant de lire.
+//
+//  CE QUE CE TICK CORRIGE AUSSI :
+//    · un échec de la recherche de mois se disait « August 2026 introuvable »
+//      et partait au compte de l'APPLICATION. L'outil partagé nomme désormais
+//      la barre bloquée, le budget coupé et la lecture impossible
+//      (`monatFehlschlagSatz`, 03.09) : la phrase les recopie, et les
+//      assertions d'argent ne sont PLUS ÉMISES quand le mois n'a pas été
+//      atteint — une cécité d'instrument ne rend pas un rouge sur l'argent.
+//    · le mois « 2026-08 » du Stundenzettel était POSÉ sans vérifier que
+//      l'option existe : un `select.value` refusé laisse l'écran sur un autre
+//      mois, en silence. Le choix est maintenant CONSTATÉ.
+//    · le filtre de recherche (`.inp.search`) était rendu par un appel nu en
+//      fin de bloc : une exception au milieu le laissait planté sur le témoin
+//      pour les sondes suivantes. Le sol se rend TOUJOURS dans un `finally`.
+//    · `segment()` était défini et jamais appelé (l'onglet se prend par
+//      `klickText`) — un outil mort dans une sonde fait croire à un geste qui
+//      n'a pas lieu.
+//    · `(r.querySelector("td")||{}).innerText.includes(...)` levait un
+//      TypeError sur une ligne sans cellule ; l'exception, au rapport, n'avait
+//      plus de sujet.
+//  L'ÉTALON, LUI, RESTE DATÉ : août 2026 est le mois du semis, pas « le mois
+//  courant » — le banc v10.keine-sonde-friert-ein-datum-ein n'interdit que la
+//  seconde lecture, et son test ③ garde nommément cette sonde.
+//
+//  CE QUI N'A PAS ÉTÉ TOUCHÉ. Le contexte de la nuit (245 défauts mesurés,
+//  73 graves K-1452..K-1524, dossier des règles clos par K-1542) est celui des
+//  bancs `src/**/__tests__/agenten-<territoire>-*.test.js`, où un défaut se
+//  prouve par `it.fails(...)` — une sonde SCHIRM ne joue pas à ce jeu-là : elle
+//  ne porte que des `o.ok(...)` au SOLL, et ses rouges se lisent au rapport du
+//  couloir, jamais dans un compte d'« expected fail ».
 // ============================================================
 import { klickText } from "../../gemeinsam.mjs";
+// 03.09.2026 — `monatFehlschlagSatz` vient de l'outil partagé : la phrase qui
+// distingue « le mois n'existe pas » de « l'instrument n'a pas su y aller » est
+// écrite UNE fois, à côté du geste (K-1414, enrichie le 03.09).
+// Le banc v10.die-sonde-waehlt-ihren-monat-bevor-sie-liest (test ⑤) lit CETTE
+// ligne au caractère près : elle reste seule sur son import.
 import { monatSuchenNachLabel } from "../lohn-monat-suchen.mjs";
+import { monatFehlschlagSatz } from "../lohn-monat-suchen.mjs";
+
+// 03.09.2026 — LE MOIS DE L'ÉTALON, UN SEUL GESTE POUR LES QUATRE SURFACES QUI
+// LISENT SOUS UNE BARRE DE MOIS. Il vit ici et non dans l'outil partagé : c'est
+// le mois de CETTE sonde (son semis), pas une règle du Lohn.
+const versMonatDesEtalons = (page, o) => monatSuchenNachLabel(page, o, /August 2026/i);
 
 async function naviLohnAutomatisch(page, o) {
   const geste = async () => {
@@ -64,18 +125,9 @@ async function naviLohnAutomatisch(page, o) {
   return pret;
 }
 
-async function segment(page, o, label) {
-  const ok = await page.evaluate((label) => {
-    const btn = [...document.querySelectorAll(".plan-toolbar .seg2 button")]
-      .find((b) => (b.innerText || "").trim() === label);
-    if (!btn) return false;
-    btn.scrollIntoView({ block: "center" });
-    btn.click();
-    return true;
-  }, label);
-  await o.attendre(1200);
-  return ok;
-}
+// 03.09.2026 — `segment()` (clic sur `.plan-toolbar .seg2 button`) vivait ici
+// sans qu'aucune ligne ne l'appelle : les onglets se prennent par `klickText`.
+// Un outil mort dans une sonde laisse croire à un geste qui n'a pas lieu.
 
 async function klickButtonInSektion(page, titleMuster, buttonText) {
   return page.evaluate((titleMuster, buttonText) => {
@@ -112,13 +164,29 @@ async function versNachweis(page, o) {
   if (!pret) pret = await geste();
   return pret;
 }
+// 03.09.2026 — LE CHOIX SE CONSTATE, IL NE SE SUPPOSE PAS. Poser une `value`
+// qu'aucune <option> ne porte laisse le <select> là où il était, SANS erreur :
+// l'écran restait sur un autre mois (ou sur « — Mitarbeiter wählen — ») et la
+// sonde lisait son Lohkosten-Gesamt en le nommant « août 2026 ». Les deux
+// listes sont dressées à partir des données (NachweisTab.jsx:198 pour les mois,
+// `sd.mitarbeiter` pour les noms) : ce qu'on a VRAIMENT sélectionné est rendu.
 async function waehleImNachweis(page, name, monat) {
-  await page.evaluate((name, monat) => {
+  return page.evaluate((name, monat) => {
     const s = [...document.querySelectorAll("section.sec")].find((x) => /STUNDENZETTEL/.test((x.querySelector(".sec-t") || {}).innerText || ""));
-    const sels = s.querySelectorAll(".kf-lt-akt select");
+    if (!s) return { section: false };
+    const sels = [...s.querySelectorAll(".kf-lt-akt select")];
+    if (sels.length < 2) return { section: true, selects: sels.length };
     const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
+    const opt = (sel, v) => [...sel.options].some((o) => o.value === v);
+    const nomOffert = opt(sels[0], name);
+    const moisOffert = opt(sels[1], monat);
     setter.call(sels[0], name); sels[0].dispatchEvent(new Event("change", { bubbles: true }));
     setter.call(sels[1], monat); sels[1].dispatchEvent(new Event("change", { bubbles: true }));
+    return {
+      section: true, selects: sels.length, nomOffert, moisOffert,
+      nomPose: sels[0].value, moisPose: sels[1].value,
+      moisLabel: (sels[1].selectedOptions[0] || {}).text || null,
+    };
   }, name, monat);
 }
 const lieStundenzettelLohnkosten = (page) => page.evaluate(() => {
@@ -144,10 +212,21 @@ async function chercheSuche(page, texte) {
 const lieLmRow = (page, nomMuster) => page.evaluate((nomMuster) => {
   const s = [...document.querySelectorAll("section.sec")].find((x) => /LOHN-MONAT — AUTOMATISCH/.test((x.querySelector(".sec-t") || {}).innerText || ""));
   if (!s) return null;
-  const tr = [...s.querySelectorAll("tr.lm-row")].find((r) => (r.querySelector("td") || {}).innerText.includes(nomMuster));
+  // 03.09.2026 : `(…||{}).innerText.includes(…)` levait un TypeError sur une
+  // ligne sans cellule — une exception qui, au rapport, n'a plus de sujet.
+  const tr = [...s.querySelectorAll("tr.lm-row")].find((r) => ((r.querySelector("td") || {}).innerText || "").includes(nomMuster));
   if (!tr) return null;
   return [...tr.querySelectorAll("td")].map((td) => td.innerText.trim());
 }, nomMuster);
+
+// 03.09.2026 — LE MOIS QUE L'ÉCRAN DIT PORTER, LU SUR SA PROPRE BARRE. Rendu
+// avec chaque mesure : un chiffre sans son mois ne prouve rien d'un étalon daté.
+const liesMonatLabel = (page) => page.evaluate(() => {
+  const barres = [...document.querySelectorAll(".mp")];
+  const mp = barres.find((b) => b.querySelector("button")) || barres[0] || null;
+  const l = mp ? mp.querySelector(".mp-l") : null;
+  return l ? l.innerText.trim() : null;
+});
 
 // ---------- 3. Écran legacy (LOHN-GRUNDLAGE) : la ligne, BRUT SEUL structurellement ----------
 async function versLegacyLohnMonat(page, o) {
@@ -248,7 +327,14 @@ export const probe = {
     const surNachweis = await versNachweis(page, o);
     o.ok(surNachweis, "l'onglet Nachweis se rend");
     if (surNachweis) {
-      await waehleImNachweis(page, "T4-MA-STORNO", "2026-08");
+      // 03.09.2026 : « 2026-08 » est le mois du SEMIS de l'étalon, pas « le mois
+      // courant » — un étalon a le droit d'être daté (banc
+      // v10.keine-sonde-friert-ein-datum-ein, test ③). Ce qui manquait, c'est la
+      // preuve que le <select> l'a bien PRIS.
+      const choix = await waehleImNachweis(page, "T4-MA-STORNO", "2026-08");
+      o.mesure("stundenzettel_choix_pose", choix);
+      o.ok(!!choix && choix.nomPose === "T4-MA-STORNO" && choix.moisPose === "2026-08",
+        `le Stundenzettel est bien posé sur T4-MA-STORNO / 2026-08 (option offerte, valeur retenue) — lu ${JSON.stringify(choix)}`);
       await o.attendre(1800);
       const lk = await lieStundenzettelLohnkosten(page);
       o.mesure("stundenzettel_lohnkosten_t4ma_storno_2026_08", lk);
@@ -261,46 +347,81 @@ export const probe = {
     // ---------- SURFACE 2 : Lohn-Monat module (chaîne complète) ----------
     pret = await naviLohnAutomatisch(page, o);
     if (pret) {
-      await chercheSuche(page, "T4-MA-STORNO");
-      await o.attendre(1000);
-      // K-1414 / n°435 — L'ÉTALON EST DATÉ : août 2026. Trouver « une ligne au
-      // nom du témoin » ne suffit pas, le même témoin porte une ligne dans
-      // d'autres mois avec d'autres montants. L'écran ouvre là où les données
-      // le posent (février 2027 le 02.09) : on recule jusqu'au mois de
-      // l'étalon, et son absence devient une assertion NOMMÉE.
-      const auf = await monatSuchenNachLabel(page, o, /August 2026/i);
-      o.mesure("mois_de_l_etalon", auf);
-      o.ok(auf.trouve, `la barre des mois s'ouvre sur le mois de l'étalon (August 2026) — visités : ${auf.visites.filter(Boolean).join(" → ")}`);
-      const ligneModule = await lieLmRow(page, "T4-MA-STORNO");
-      o.mesure("lohn_monat_module_ligne_t4ma_storno", ligneModule);
-      o.ok(Array.isArray(ligneModule) && ligneModule.length === 9,
-        `la ligne du Lohn-Monat module porte ses 9 colonnes (Mitarbeiter…Auszahlung, toggle) — lu ${JSON.stringify(ligneModule)}`);
-      o.ok(Array.isArray(ligneModule) && ligneModule[5] === "88,00 €",
-        `Brutto module = 88,00 € — lu ${ligneModule && ligneModule[5]}`);
-      o.ok(Array.isArray(ligneModule) && /6,98/.test(ligneModule[6] || ""),
-        `Abzüge module = −6,98 € — lu ${ligneModule && ligneModule[6]}`);
-      o.ok(Array.isArray(ligneModule) && ligneModule[7] === "81,02 €",
-        `Auszahlung module = 81,02 € — L'ÉTALON, prouvé à l'écran — lu ${ligneModule && ligneModule[7]}`);
-      await chercheSuche(page, "");
+      // 03.09.2026 — LE SOL SE REND TOUJOURS. Le filtre `.inp.search` était
+      // remis par un appel nu en fin de bloc : une exception au milieu (une
+      // `page.evaluate` meurt quand l'app renavigue) le laissait planté sur le
+      // témoin, et la sonde suivante ne voyait plus qu'une ligne.
+      try {
+        await chercheSuche(page, "T4-MA-STORNO");
+        await o.attendre(1000);
+        // K-1414 / n°435 — L'ÉTALON EST DATÉ : août 2026. Trouver « une ligne au
+        // nom du témoin » ne suffit pas, le même témoin porte une ligne dans
+        // d'autres mois avec d'autres montants. L'écran ouvre là où les données
+        // le posent (février 2027 le 02.09) ; depuis K-1417 le mois courant est
+        // TOUJOURS dans la barre, donc l'atterrissage peut tomber au MILIEU —
+        // l'outil partagé regarde les deux côtés. L'absence du mois est une
+        // assertion NOMMÉE, et elle dit si c'est l'écran ou l'instrument.
+        const auf = await versMonatDesEtalons(page, o);
+        o.mesure("mois_de_l_etalon", auf);
+        o.ok(auf.trouve, auf.trouve
+          ? `la barre des mois s'ouvre sur le mois de l'étalon (August 2026) — visités : ${auf.visites.filter(Boolean).join(" → ")}`
+          : monatFehlschlagSatz("August 2026", auf));
+        // 03.09.2026 : SANS le mois de l'étalon, AUCUNE assertion d'argent. Les
+        // 165,00 € de février 2027 lus comme un étalon à 88,00 € ont donné trois
+        // rouges qui ne disaient rien de l'application (K-1414) — on ne les
+        // réémet pas sous un autre nom.
+        if (!auf.trouve) {
+          o.mesure("argent_module_non_mesure", "mois de l'étalon non atteint — aucune assertion d'argent émise (une cécité d'instrument ne rougit pas l'application)");
+        } else {
+          const ligneModule = await lieLmRow(page, "T4-MA-STORNO");
+          o.mesure("lohn_monat_module_ligne_t4ma_storno", { mois: auf.mois, ligne: ligneModule });
+          o.ok(Array.isArray(ligneModule) && ligneModule.length === 9,
+            `la ligne du Lohn-Monat module porte ses 9 colonnes (Mitarbeiter…Auszahlung, toggle) — lu ${JSON.stringify(ligneModule)}`);
+          o.ok(Array.isArray(ligneModule) && ligneModule[5] === "88,00 €",
+            `Brutto module (${auf.mois}) = 88,00 € — lu ${ligneModule && ligneModule[5]}`);
+          o.ok(Array.isArray(ligneModule) && /6,98/.test(ligneModule[6] || ""),
+            `Abzüge module (${auf.mois}) = −6,98 € — lu ${ligneModule && ligneModule[6]}`);
+          o.ok(Array.isArray(ligneModule) && ligneModule[7] === "81,02 €",
+            `Auszahlung module (${auf.mois}) = 81,02 € — L'ÉTALON, prouvé à l'écran — lu ${ligneModule && ligneModule[7]}`);
+        }
+      } finally {
+        await chercheSuche(page, "");
+      }
     }
 
     // ---------- SURFACE 3 : écran legacy LOHN-GRUNDLAGE (brut seul, structurellement) ----------
     const surLegacy = await versLegacyLohnMonat(page, o);
     o.ok(surLegacy, "l'écran legacy « LOHN-GRUNDLAGE » se rend");
     if (surLegacy) {
-      const ligneLegacy = await lieLegacyRow(page, "T4-MA-STORNO");
-      o.mesure("lohn_grundlage_legacy_ligne_t4ma_storno", ligneLegacy);
-      o.ok(Array.isArray(ligneLegacy) && ligneLegacy.length === 8,
-        `la ligne legacy porte EXACTEMENT 8 colonnes (Mitarbeiter, Einsätze, Netto h, Grundlohn, Zuschläge, Brutto, abgerechnet, toggle) — AUCUNE colonne Abzüge/Auszahlung n'existe sur cette surface (n°241) — lu ${JSON.stringify(ligneLegacy)}`);
-      o.ok(Array.isArray(ligneLegacy) && ligneLegacy[5] === "88,00 €",
-        `Brutto legacy = 88,00 € — même Brutto que le module, sur une surface qui ne va jamais plus loin — lu ${ligneLegacy && ligneLegacy[5]}`);
-      // n°377, CORRIGÉ ET CLOS (K-0038) : cette surface affichait la clé de
-      // comparaison (namensSchluessel, minuscules) au lieu du nom réel des
-      // Stammdaten. L'assertion, écrite rouge par le tick de mesure pour
-      // PORTER la preuve d'écran, porte désormais le SOLL : le nom, ici,
-      // est celui que montrent le module et le Verlauf, au caractère près.
-      o.ok(Array.isArray(ligneLegacy) && ligneLegacy[0].startsWith("T4-MA-STORNO"),
-        `n°377 : le nom en tête de ligne legacy est « T4-MA-STORNO » — le même qu'au module et au Verlauf, la clé de comparaison ne s'affiche plus — lu ${JSON.stringify(ligneLegacy && ligneLegacy[0])}`);
+      // 03.09.2026 (ce tick) — CETTE SURFACE AUSSI VIT SOUS UNE BARRE DE MOIS.
+      // Le titre de la section PORTE le mois (src/legacy/App.jsx:7515 :
+      // `LOHN-GRUNDLAGE ${monthLabel(mk).toUpperCase()} — ALLE MITARBEITER`),
+      // et le regex `/LOHN-GRUNDLAGE/` l'acceptait quel qu'il soit. Pire : la
+      // surface 3 vient d'un `page.goto`, donc le mois choisi en surface 2 est
+      // perdu et l'écran est REVENU à son atterrissage. On refait le geste.
+      const aufLegacy = await versMonatDesEtalons(page, o);
+      o.mesure("mois_de_l_etalon_legacy", aufLegacy);
+      o.ok(aufLegacy.trouve, aufLegacy.trouve
+        ? `l'écran legacy est posé sur le mois de l'étalon (August 2026) — visités : ${aufLegacy.visites.filter(Boolean).join(" → ")}`
+        : monatFehlschlagSatz("August 2026 (écran legacy)", aufLegacy));
+      if (!aufLegacy.trouve) {
+        o.mesure("argent_legacy_non_mesure",
+          `mois de l'étalon non atteint sur l'écran legacy (barre sur « ${await liesMonatLabel(page)} ») — aucune assertion d'argent émise`);
+      } else {
+        const ligneLegacy = await lieLegacyRow(page, "T4-MA-STORNO");
+        o.mesure("lohn_grundlage_legacy_ligne_t4ma_storno", { mois: aufLegacy.mois, ligne: ligneLegacy });
+        o.ok(Array.isArray(ligneLegacy) && ligneLegacy.length === 8,
+          `la ligne legacy porte EXACTEMENT 8 colonnes (Mitarbeiter, Einsätze, Netto h, Grundlohn, Zuschläge, Brutto, abgerechnet, toggle) — AUCUNE colonne Abzüge/Auszahlung n'existe sur cette surface (n°241) — lu ${JSON.stringify(ligneLegacy)}`);
+        o.ok(Array.isArray(ligneLegacy) && ligneLegacy[5] === "88,00 €",
+          `Brutto legacy (${aufLegacy.mois}) = 88,00 € — même Brutto que le module, sur une surface qui ne va jamais plus loin — lu ${ligneLegacy && ligneLegacy[5]}`);
+        // n°377, CORRIGÉ ET CLOS (K-0038) : cette surface affichait la clé de
+        // comparaison (namensSchluessel, minuscules) au lieu du nom réel des
+        // Stammdaten. L'assertion, écrite rouge par le tick de mesure pour
+        // PORTER la preuve d'écran, porte désormais le SOLL : le nom, ici,
+        // est celui que montrent le module et le Verlauf, au caractère près.
+        o.ok(Array.isArray(ligneLegacy) && ligneLegacy[0].startsWith("T4-MA-STORNO"),
+          `n°377 : le nom en tête de ligne legacy est « T4-MA-STORNO » — le même qu'au module et au Verlauf, la clé de comparaison ne s'affiche plus — lu ${JSON.stringify(ligneLegacy && ligneLegacy[0])}`);
+      }
     }
 
     // ---------- SURFACE 4 : Mitarbeiter-Verlauf (chaîne complète) ----------
@@ -331,6 +452,18 @@ export const probe = {
     // ---------- SURFACE 5 : CSV (module) — le geste et son toast, jamais le contenu ----------
     pret = await naviLohnAutomatisch(page, o);
     if (pret) {
+      // 03.09.2026 (ce tick) — LES DEUX EXPORTS ET LA LIGNE T14-MA-B PARTAIENT
+      // À L'AVEUGLE. Ces trois lectures viennent APRÈS le `page.goto` de la
+      // surface 3 : le mois choisi en surface 2 est perdu, l'écran est revenu à
+      // son atterrissage, et depuis K-1417 celui-ci peut être n'importe où —
+      // dont le mois courant, vide. Un « CSV exportiert ✓ » d'un mois vide ne
+      // prouve rien de l'étalon, et la ligne T14-MA-B n'existe simplement pas
+      // hors du mois où TEST 48 a travaillé (23.08.2026).
+      const aufExport = await versMonatDesEtalons(page, o);
+      o.mesure("mois_de_l_etalon_exports", aufExport);
+      o.ok(aufExport.trouve, aufExport.trouve
+        ? `les exports et la relecture de T14-MA-B se font sur le mois de l'étalon (August 2026) — visités : ${aufExport.visites.filter(Boolean).join(" → ")}`
+        : monatFehlschlagSatz("August 2026 (exports CSV/DATEV)", aufExport));
       const csvOk = await klickButtonInSektion(page, "LOHN-MONAT — AUTOMATISCH", "CSV");
       o.ok(csvOk, "le bouton « CSV » (module) se clique");
       await o.attendre(1200);
@@ -359,18 +492,26 @@ export const probe = {
       // la ligne dépliée de T14-MA-B affiche bien « kein Satz » aujourd'hui
       // (aucun Grundlohn actif), donc AUCUNE Lohnart n'y apparaît, ce qui
       // est la conséquence exacte et attendue de la restauration de TEST 48.
-      await chercheSuche(page, "T14-MA-B");
-      await o.attendre(1000);
-      const etatRestaure = await page.evaluate(() => {
-        const s = [...document.querySelectorAll("section.sec")].find((x) => /LOHN-MONAT — AUTOMATISCH/.test((x.querySelector(".sec-t") || {}).innerText || ""));
-        if (!s) return null;
-        const tr = [...s.querySelectorAll("tr.lm-row")].find((r) => (r.querySelector("td") || {}).innerText.includes("T14-MA-B"));
-        return tr ? [...tr.querySelectorAll("td")].map((td) => td.innerText.trim()) : null;
-      });
-      o.mesure("t14ma_b_etat_restaure_apres_test48", etatRestaure);
-      o.ok(Array.isArray(etatRestaure) && etatRestaure[3] === "0,00 €",
-        `T14-MA-B, sans Grundlohn actif (« sol rendu » par TEST 48), porte Grundlohn 0,00 € — aucune Lohnart n'est donc recalculée ici ; la preuve d'écran de n°230 reste celle, déjà tenue, de TEST 48 — lu ${JSON.stringify(etatRestaure)}`);
-      await chercheSuche(page, "");
+      // 03.09.2026 : même « sol rendu » qu'en surface 2 — le filtre revient dans
+      // un `finally`, jamais par un appel nu qu'une exception saute.
+      try {
+        await chercheSuche(page, "T14-MA-B");
+        await o.attendre(1000);
+        // 03.09.2026 : la ligne se lit par `lieLmRow`, l'outil de cette sonde —
+        // ce bloc en redéclarait une copie (même sélecteur, même filtre), et la
+        // copie a gardé le `.innerText.includes` qui lève sur une ligne sans
+        // cellule. Un helper dupliqué vieillit à part de son original.
+        const etatRestaure = aufExport.trouve ? await lieLmRow(page, "T14-MA-B") : null;
+        o.mesure("t14ma_b_etat_restaure_apres_test48", { mois: aufExport.mois, ligne: etatRestaure });
+        if (!aufExport.trouve) {
+          o.mesure("t14ma_b_non_mesure", "mois de l'étalon non atteint — la ligne T14-MA-B n'a pas été relue (elle n'existe que dans le mois où TEST 48 a travaillé)");
+        } else {
+          o.ok(Array.isArray(etatRestaure) && etatRestaure[3] === "0,00 €",
+            `T14-MA-B, sans Grundlohn actif (« sol rendu » par TEST 48), porte Grundlohn 0,00 € en ${aufExport.mois} — aucune Lohnart n'est donc recalculée ici ; la preuve d'écran de n°230 reste celle, déjà tenue, de TEST 48 — lu ${JSON.stringify(etatRestaure)}`);
+        }
+      } finally {
+        await chercheSuche(page, "");
+      }
     }
 
     await page.screenshot({ path: "v10-r01-a2-etalon-sechs-flaechen.jpeg", type: "jpeg", quality: 70 });

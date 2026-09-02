@@ -11,6 +11,11 @@
 //    M4  la taille du paquet est mesurée et consignée (budget
 //        informatif en v1 : le premier chiffre devient l'étalon).
 //
+//  03.09.2026 — M2 et M3 exigent désormais que l'app soit MONTÉE (le
+//  `#boot0` du HTML a disparu), et non que `#root` existe : `#root` est
+//  livré dans index.html, il ne prouvait rien. Les pièces communes
+//  (navigateur, attente HTTP, serveur local) viennent de gemeinsam.mjs.
+//
 //  CE QUE LA V1 NE PROUVE PAS, ET DIT : les gestes vitaux authentifiés
 //  (pointer, scanner QR, confirmer, écrire au chat) attendent la
 //  session du profil v10 ; le clavier virtuel et l'appareil photo
@@ -20,11 +25,11 @@
 //  réutilisé ou lancé). Rapport : docs/AUTOPILOT/V10/MOBIL-LETZTER-LAUF.json
 // ============================================================
 
-import { spawn } from "node:child_process";
-import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from "node:fs";
+import { writeFileSync, mkdirSync, readdirSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
+import { chromePfad, serveurLocal } from "../gemeinsam.mjs";
 import { nimmWennFrei, gib } from "../moteur/schleuse.mjs";
 
 // Nom unique par processus : deux porteurs du meme nom se rendraient le
@@ -39,21 +44,14 @@ const repo = join(ici, "..", "..", "..");
 const BASE = "http://localhost:4173";
 const RAPPORT = join(repo, "docs", "AUTOPILOT", "V10", "MOBIL-LETZTER-LAUF.json");
 
-const CHROME = [
-  "C:/Program Files/Google/Chrome/Application/chrome.exe",
-  "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
-  "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
-].find((p) => existsSync(p));
-if (!CHROME) { console.error("MOBIL: aucun navigateur trouve."); process.exit(2); }
-
+// 03.09.2026 — la liste des navigateurs et l'attente HTTP étaient
+// RECOPIÉES ici alors que gemeinsam.mjs les porte (`chromePfad`,
+// `attendreHttp`, `serveurLocal`). Deux copies d'une même règle
+// finissent par diverger : celle d'ici tenait un 200 pour la seule
+// preuve de vie (`r.ok`), quand la copie commune accepte tout ce qui
+// n'est pas une panne serveur — un `vite preview` qui répond 404 à la
+// racine faisait attendre 10 s puis échouer une mesure prête à jouer.
 let serveur = null;
-async function attendreHttp(url, essais = 40) {
-  for (let i = 0; i < essais; i++) {
-    try { const r = await fetch(url); if (r.ok) return true; } catch { }
-    await new Promise((res) => setTimeout(res, 250));
-  }
-  return false;
-}
 
 // M4 — la taille du paquet, dossier par dossier.
 function tailleDist() {
@@ -88,10 +86,58 @@ async function jouer() {
     }
   }
   const navigateur = await puppeteer.launch({
-    executablePath: CHROME, headless: "new",
+    executablePath: chromePfad(), headless: "new",
     args: ["--no-first-run", "--disable-extensions", "--disable-gpu"],
   });
-  const page = await navigateur.newPage();
+  // 03.09.2026 — `navigateur.close()` était la ligne qui suivait M3, sur
+  // le chemin heureux : une loi qui levait (un `page.reload` au-delà de
+  // son délai lève) laissait un Chrome VIVANT et l'écluse TENUE, et le
+  // mesureur suivant attendait vingt minutes un navigateur que personne
+  // ne rendrait. Ce qui a été pris se rend dans un `finally`.
+  try {
+    return await mesurer(await navigateur.newPage(), rapport);
+  } finally {
+    try { await navigateur.close(); } catch { /* déjà mort : rien à fermer */ }
+    try { gib("CHROME", MOI_CHROME); } catch { /* la maison a disparu */ }
+  }
+}
+
+// ============================================================
+//  03.09.2026 — M2 ET M3 SE CONTENTAIENT DE `#root`, QUI EST DANS LE
+//  FICHIER.
+//
+//  `index.html` livre `<div id="root"><div id="boot0">…</div></div>` :
+//  la coquille de chargement est ÉCRITE dans le HTML. `!!document
+//  .getElementById("root")` était donc VRAI dès que le navigateur avait
+//  le HTML — même hors ligne avec un paquet JS introuvable, même sur une
+//  page morte où rien n'avait démarré. Un faux vert, exactement ce que
+//  l'en-tête de ce fichier interdit.
+//
+//  La preuve que l'app DÉMARRE, c'est que React a pris la place : le
+//  `#boot0` du HTML disparaît quand la racine se rend. On l'attend, avec
+//  une borne — un montage n'est pas instantané, et lire trop tôt aurait
+//  fabriqué un faux ROUGE à la place du faux vert.
+// ============================================================
+async function montageLesen(page, sekunden = 12) {
+  const bis = Date.now() + sekunden * 1000;
+  let vue = { wurzel: false, boot_weg: false, kinder: 0, titre: "" };
+  while (Date.now() <= bis) {
+    vue = await page.evaluate(() => {
+      const r = document.getElementById("root");
+      return {
+        wurzel: !!r,
+        boot_weg: !document.getElementById("boot0"),
+        kinder: r ? r.children.length : 0,
+        titre: (document.title || "").slice(0, 60),
+      };
+    });
+    if (vue.wurzel && vue.boot_weg && vue.kinder > 0) break;
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  return { verdict: !!(vue.wurzel && vue.boot_weg && vue.kinder > 0), ...vue };
+}
+
+async function mesurer(page, rapport) {
   await page.setViewport({ width: 375, height: 812, isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
 
   // M1 — le SW s'enregistre et devient actif (le build PROD l'enregistre au load).
@@ -104,7 +150,6 @@ async function jouer() {
         new Promise((_, rej) => setTimeout(() => rej(new Error("delai")), 15000)),
       ]);
       const build = await new Promise((res) => {
-        const c = new MessageChannel();
         // le SW répond {sw: BUILD, cache} sur "build?" — la porte de diagnostic qu'il expose.
         navigator.serviceWorker.addEventListener("message", (e) => res(e.data), { once: true });
         (reg.active || {}).postMessage && reg.active.postMessage("build?");
@@ -123,10 +168,7 @@ async function jouer() {
   let m2 = { verdict: false };
   try {
     await page.reload({ waitUntil: "domcontentloaded", timeout: 20000 });
-    m2 = await page.evaluate(() => ({
-      verdict: !!document.getElementById("root"),
-      titre: document.title.slice(0, 60),
-    }));
+    m2 = await montageLesen(page);
   } catch (e) { m2 = { verdict: false, fehler: String(e).slice(0, 120) }; }
   rapport.lois.M2 = m2;
 
@@ -135,11 +177,9 @@ async function jouer() {
   let m3 = { verdict: false };
   try {
     await page.reload({ waitUntil: "networkidle2", timeout: 30000 });
-    m3 = { verdict: await page.evaluate(() => !!document.getElementById("root")) };
+    m3 = await montageLesen(page);
   } catch (e) { m3 = { verdict: false, fehler: String(e).slice(0, 120) }; }
   rapport.lois.M3 = m3;
-
-  await navigateur.close();
 
   // M4 — la taille, consignée. Le premier chiffre est l'étalon ; un budget
   // dur viendra quand la direction l'aura décidé (jamais inventé ici).
@@ -149,8 +189,9 @@ async function jouer() {
     gestes_vitaux: "EN ATTENTE de la session du profil v10 (pointer, scanner, confirmer, chat)",
     clavier_virtuel_et_camera: "APPAREIL REEL seulement (jalon)",
   };
-  for (const [nom, l] of Object.entries(rapport.lois))
+  for (const l of Object.values(rapport.lois))
     if (!l.verdict) rapport.verdict = "ROUGE";
+  mkdirSync(dirname(RAPPORT), { recursive: true });
   writeFileSync(RAPPORT, JSON.stringify(rapport, null, 2));
   for (const [nom, l] of Object.entries(rapport.lois))
     console.log(`  ${l.verdict ? "vert " : "ROUGE"} ${nom} ${JSON.stringify(l).slice(0, 140)}`);
@@ -159,14 +200,10 @@ async function jouer() {
 }
 
 try {
-  if (!(await attendreHttp(BASE, 2))) {
-    if (!existsSync(join(repo, "dist", "index.html"))) {
-      console.error("MOBIL: dist/ absent. Lancer d'abord: npm run build"); process.exit(2);
-    }
-    const vite = join(repo, "node_modules", "vite", "bin", "vite.js");
-    serveur = spawn(process.execPath, [vite, "preview", "--port", "4173", "--strictPort"], { cwd: repo, stdio: "ignore" });
-    if (!(await attendreHttp(BASE))) { console.error("MOBIL: le serveur n'a pas repondu."); process.exit(2); }
-  }
+  // `serveurLocal` rend null quand un serveur écoute déjà : il est alors
+  // réutilisé, et surtout PAS arrêté par nous à la sortie.
+  try { serveur = await serveurLocal(repo, BASE); }
+  catch (e) { console.error("MOBIL: " + ((e && e.message) || e)); process.exit(2); }
   process.exitCode = await jouer();
 } finally {
   if (serveur) serveur.kill();

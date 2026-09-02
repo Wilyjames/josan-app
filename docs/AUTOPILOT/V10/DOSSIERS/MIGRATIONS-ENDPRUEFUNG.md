@@ -13,8 +13,25 @@ les comparaisons possible. »
 ## Le protocole, migration par migration
 
 L'inventaire : TOUS les fichiers de supabase/migrations/ au moment où
-la phase se joue (46 au 27.08, plus celles nées pendant la campagne).
+la phase se joue (46 au 27.08 ; 53 comptées le 03.09.2026, la garde
+migrations-wache.mjs porte le même 53). Le nombre ci-dessus n'est pas
+une borne : il se RECOMPTE au moment de jouer, il ne se recopie pas.
 Aucun échantillon, aucun « les plus importantes » : toutes.
+
+<!-- 03.09.2026 · le compte disait 46 quand la base en porte 53 : trois
+     nées depuis, dont deux le 02.09 (20260902180000, le droit d'écrire
+     state:verwaltung ; 20260902190000, l'Einsatzleitung qui lit la
+     paie — décision Q23). Elles entrent dans l'épreuve comme les
+     autres, et la mesure 3 « à l'écran » les vise nommément : le
+     droit NEUF se prouve des deux côtés (Wortlaut 177) exactement
+     comme un droit retiré. -->
+
+Les deux dernières nées (02.09) sont les plus jeunes et donc les moins
+éprouvées : elles OUVRENT un droit au lieu d'en fermer un, et un droit
+ouvert par erreur ne se voit pas au refus — il se voit à ce qu'un
+profil lit et ne devrait pas. Pour celles-là, la mesure 3 se joue
+d'abord par le côté NÉGATIF : un profil voisin, qui n'a pas reçu le
+droit, reste refusé.
 
 Pour CHAQUE migration, cinq mesures, dans cet ordre :
 
@@ -71,6 +88,22 @@ SEC → reset final → campagne close.
 
 ## Les outils déjà en place
 
+<!-- 03.09.2026 · la liste ne nommait que l'applicateur de marathon et
+     ignorait les deux outils v10 nés depuis : la garde en continu
+     (l'étage 1 du Wortlaut 184) et l'applicateur nommé. Un dossier qui
+     envoie le joueur vers un script jetable fabrique le défaut que
+     migration-anwenden.mjs a été écrit pour supprimer. -->
+- scripts/v10/balayage/migration-anwenden.mjs (l'applicateur v10 : il
+  refuse tout SQL qui n'est pas un FICHIER de supabase/migrations,
+  s'arrête si la version est déjà inscrite, compte avant/après et
+  n'imprime aucun secret ; `--pruefen` dit ce qu'il ferait sans écrire).
+  C'est LUI qu'on appelle pour poser une migration, jamais un script
+  écrit pour l'occasion.
+- scripts/v10/balayage/migrations-wache.mjs (la garde en continu,
+  étage 1 : la LISTE dépôt ↔ base et l'EMPREINTE des droits effectifs
+  contre docs/AUTOPILOT/V10/MIGRATIONS-REFERENZ.json). Cette phase-ci
+  est l'étage 3 ; elle NE remplace pas la garde et ne s'appuie pas non
+  plus sur son verdict — elle re-mesure.
 - scripts/marathon/migration-supabase.ps1 (l'applicateur, 7 gardes)
 - le jeton DPAPI du coffre (lecture de la base par l'API de management)
 - scripts/v10/schirm/ (les sondes d'écran, contexte isolé n376 pour

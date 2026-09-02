@@ -27,14 +27,34 @@
 //                      FUHRPARK_SCHREIBT → LECTURE SEULE aussi (menu
 //                      présent, contenu grisé)
 //
+//  --- 03.09.2026, tick d'ADAPTATION (nuit des 32 mesureurs, registre
+//  K-1452..K-1524 ; dossier des regles clos par K-1542). Ce que ce tick
+//  a corrige DANS L'INSTRUMENT, sans toucher a ce qu'il mesure :
+//    · K-0997 — le profil Chrome jetable etait pris dans `tmpdir()`.
+//      La maison n'a qu'un seul endroit pour un profil de navigateur :
+//      un chemin ABSOLU sous ~/JosanV10/couloirs (profil-couloir.mjs
+//      l.34, baumbewegung.mjs l.75). Un profil ailleurs echappe au
+//      balayage des couloirs et s'entasse. Il est desormais pose LA,
+//      et RETIRE dans le `finally` — un couloir par role, jamais un
+//      couloir orphelin.
+//    · Un `catch` qui avalait la CAUSE : les cinq essais de lancement
+//      de Chrome jetaient a la fin « Chrome ne se lance pas apres 5
+//      essais », sans la raison. La derniere erreur est rendue.
+//    · `querySelector("form button[type=submit]").click()` mourait en
+//      « Cannot read properties of null » quand l'ecran de connexion
+//      n'etait pas encore rendu — un message qui ne dit rien. L'ecran
+//      de connexion passe toutes ses chaines par `tt` (six langues) :
+//      la sonde ne s'accroche donc qu'a des selecteurs de TYPE, jamais
+//      a un libelle, et elle nomme ce qui manque.
+//
 //  Usage : node scripts/v10/oeil/r12-a1-fuhrpark-rollen-probe.mjs
 // ============================================================
 import puppeteer from "puppeteer-core";
 import { execFileSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { writeFileSync, rmSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { homedir, tmpdir } from "node:os";
+import { homedir } from "node:os";
 import process from "node:process";
 import { chromePfad } from "../gemeinsam.mjs";
 import { ROLLEN } from "./rollen-konten.mjs";
@@ -42,6 +62,10 @@ import { ROLLEN } from "./rollen-konten.mjs";
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
 const COFFRE = join(homedir(), "JosanV10", "rollen-konten.credential.xml");
+// K-0997 : un profil Chrome se donne TOUJOURS en chemin ABSOLU sous
+// ~/JosanV10/couloirs. Un chemin relatif (ou un tmpdir de passage) a
+// deja fabrique R08/ et UserswilfrJosanV10profil/ a la racine du depot.
+const couloir = (marke) => join(homedir(), "JosanV10", "couloirs", "r12-a1-" + marke + "-" + process.pid);
 
 function geheimnis() {
   const pw = execFileSync("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", `
@@ -54,20 +78,40 @@ function geheimnis() {
 }
 
 async function naviLancen(marke) {
+  let derniere = null;
   for (let essai = 1; essai <= 5; essai++) {
     try {
       return await puppeteer.launch({
         executablePath: chromePfad(), headless: "new", timeout: 120000, protocolTimeout: 180000,
-        userDataDir: join(tmpdir(), "v10-r12-a1-" + marke + "-" + process.pid + "-" + essai),
+        userDataDir: couloir(marke) + "-" + essai,
         args: ["--no-first-run", "--no-sandbox"],
         defaultViewport: { width: 1440, height: 1000 },
       });
     } catch (e) {
+      derniere = e;
       console.log("  lancement Chrome, essai " + essai + "/5 : " + String(e).slice(0, 110));
       await new Promise((s) => setTimeout(s, 6000));
     }
   }
-  throw new Error("Chrome ne se lance pas apres 5 essais");
+  // La CAUSE se transmet : « Chrome ne se lance pas » sans le pourquoi
+  // a deja coute une nuit de relance a l'aveugle.
+  throw new Error("Chrome ne se lance pas apres 5 essais — derniere cause : "
+    + String((derniere && derniere.message) || derniere).slice(0, 200));
+}
+
+// Le couloir se rend comme le sol se rend : ce que la sonde a pose, elle
+// le retire, meme quand elle meurt. Un retrait qui echoue (Chrome tient
+// encore le dossier) n'est pas avale : il est NOMME dans le rapport.
+const couloirsRestants = [];
+function couloirRaeumen(marke) {
+  for (let essai = 1; essai <= 5; essai++) {
+    const p = couloir(marke) + "-" + essai;
+    try {
+      rmSync(p, { recursive: true, force: true });
+    } catch (e) {
+      couloirsRestants.push({ pfad: p, fehler: String((e && e.message) || e).slice(0, 160) });
+    }
+  }
 }
 
 const pw = geheimnis();
@@ -101,7 +145,12 @@ for (const cible of CIBLES) {
     await page.keyboard.sendCharacter(r.mail);
     await page.focus("input[type=password]");
     await page.keyboard.sendCharacter(pw);
-    await page.evaluate(() => document.querySelector("form button[type=submit]").click());
+    const soumis = await page.evaluate(() => {
+      const b = document.querySelector("form button[type=submit]");
+      if (!b) return false;
+      b.click(); return true;
+    });
+    if (!soumis) throw new Error("ecran de connexion : aucun bouton de soumission rendu");
     let dedans = false;
     for (let i = 0; i < 20 && !dedans; i++) {
       await new Promise((s) => setTimeout(s, 900));
@@ -145,7 +194,11 @@ for (const cible of CIBLES) {
     const ecritPartout = Object.values(detail.vues).every((v) => !v.bandeau && !v.fieldsetDisabled);
 
     if (cible.attendu === "ECRIT") {
-      const ok = toutesVuesLues && ecritPartout && detail.vues["Fahrzeugliste"].boutonPresent === true;
+      // `?.` : si la vue Fahrzeugliste n'a pas pu s'ouvrir, l'entree ne
+      // porte qu'un `fehler` — la lire sans garde tuait la sonde AVANT
+      // qu'elle ait pu ecrire son rapport, et le role suivant n'etait
+      // jamais mesure.
+      const ok = toutesVuesLues && ecritPartout && detail.vues["Fahrzeugliste"]?.boutonPresent === true;
       verdict = ok ? "vert " : "ROUGE";
       detail.motif = ok
         ? "aucune vue ne porte fieldset[disabled] ni le bandeau Nur-Lese-Zugriff ; 'Fahrzeug hinzufügen' present"
@@ -159,12 +212,16 @@ for (const cible of CIBLES) {
     }
   } catch (e) {
     verdict = "ROUGE"; detail = { fehler: String(e).slice(0, 200) };
-  } finally { await nav.close(); }
+  } finally {
+    await nav.close().catch((e) => { detail.schliessen_fehler = String((e && e.message) || e).slice(0, 160); });
+    couloirRaeumen(cible.drole);
+  }
   if (verdict.trim() === "ROUGE") rouges += 1;
   rapport.rollen[cible.drole] = { attendu: cible.attendu, verdict: verdict.trim(), ...detail };
   console.log(`  ${verdict} ${cible.drole.padEnd(14)} ${detail.motif || detail.fehler || ""}`);
 }
 
+if (couloirsRestants.length) rapport.couloirs_non_rendus = couloirsRestants;
 const cible = join(repo, "docs", "AUTOPILOT", "V10", "R12-A1-FUHRPARK-ROLLEN-PROBE.json");
 writeFileSync(cible, JSON.stringify(rapport, null, 1), "utf8");
 console.log(JSON.stringify(rapport, null, 1));

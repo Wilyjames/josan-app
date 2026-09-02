@@ -14,11 +14,34 @@
 //    · master        Administrator      — voit TOUT, diagnose comprise
 //    · chefin        Geschäftsführung   — voit tout SAUF diagnose
 //    · lohn          Lohnbuchhaltung    — le métier : lohnauto+lohn+lohnmonat+loehne
-//    · einsatzleiter Einsatzleitung     — lohnauto SEUL côté Lohn ; côté Fuhrpark,
-//                                          accès (Wortlaut 11) mais LECTURE SEULE
-//    · verwaltung    Verwaltung         — témoin négatif : aucune vue de paie
-//    · kraftstoff    Kraftstoff         — Fuhrpark ENTIER en LECTURE SEULE (Wortlaut 23)
+//    · einsatzleiter Einsatzleitung     — le SUIVI de la paie, en LECTURE (Q23,
+//                                          migration 20260902190000) ; côté
+//                                          Fuhrpark, accès (Wortlaut 11) mais
+//                                          LECTURE SEULE
+//    · verwaltung    Verwaltung         — témoin négatif de la PAIE : il écrit
+//                                          son territoire (verwaltung.write,
+//                                          migration 20260902180000), jamais la paie
+//    · kraftstoff    Kraftstoff         — Fuhrpark ENTIER en LECTURE SEULE (Wortlaut 23) ;
+//                                          témoin de K-0166 : depuis le 02.09 il
+//                                          n'écrit PLUS state:verwaltung
 //    · fuhrpark      Fuhrpark           — le métier : Fuhrpark ENTIER, ÉCRIT
+//
+//  CE QUE LES DEUX MIGRATIONS DU 02.09.2026 ONT CHANGÉ SOUS CES COMPTES —
+//  l'en-tête décrivait un état disparu ; il est remis à jour, pas effacé :
+//   · 20260902180000 (n°403, part restante) : l'ÉCRITURE de state:verwaltung a
+//     désormais son propre prédicat, `app_state_schreibbar`. Neuf rôles sur
+//     seize la perdent — dont kraftstoff, le rôle qui avait servi à mesurer
+//     K-0166 (POST → 201 sur un territoire dont il ne voit aucun écran) ;
+//   · 20260902190000 (Q23) : `einsatzleiter` entre dans la serrure de la paie
+//     en LECTURE (`lohn.select`), et l'écriture devient `lohn.write` — les
+//     trois rôles qui écrivaient hier (lohn, geschaeftsfuehrung, administrator)
+//     et personne d'autre.
+//  DONC : le compte `einsatzleiter` n'est plus le témoin « lohnauto seul ». Il
+//  est le témoin qui LIT le suivi Büro/Baustelle (`nurSuivi`, LohnBereich.jsx
+//  l.1156) et à qui l'ÉCRITURE doit être refusée — un meilleur témoin qu'hier,
+//  puisqu'il sépare les deux moitiés de la serrure. Ces comptes ne portent
+//  aucun droit par eux-mêmes : ils portent un `drole`, et c'est la base qui
+//  juge. Ce bloc dit ce qu'ils PROUVENT, jamais ce qu'ils accordent.
 //
 //  LE SECRET : un seul mot de passe, tiré au hasard à la création,
 //  posé au coffre DPAPI de Windows (%USERPROFILE%\JosanV10\
@@ -33,6 +56,10 @@
 //
 //  Usage : node scripts/v10/oeil/rollen-konten.mjs [--pruefen]
 //  Sortie : VERT/ROUGE, et le compte rendu par rôle. Jamais un secret.
+//  Code de sortie : 0 si tout est posé, 1 dès qu'un rôle est en échec ou
+//  manquant (02.09 — la dernière ligne annonçait « VERT » même après des
+//  rouges par rôle, et `process.exit` coupait la sortie avant qu'elle
+//  s'écoule sur un tuyau ; le verdict compte désormais ses propres échecs).
 // ============================================================
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -50,9 +77,11 @@ export const ROLLEN = [
   { drole: "master", mail: "p-rolle-master@josan-test.invalid", was: "Administrator — voit tout, diagnose comprise" },
   { drole: "chefin", mail: "p-rolle-chefin@josan-test.invalid", was: "Geschaeftsfuehrung — tout sauf diagnose" },
   { drole: "lohn", mail: "p-rolle-lohn@josan-test.invalid", was: "Lohnbuchhaltung — le metier de la paie" },
-  { drole: "einsatzleiter", mail: "p-rolle-einsatzleiter@josan-test.invalid", was: "Einsatzleitung — lohnauto SEUL" },
-  { drole: "verwaltung", mail: "p-rolle-verwaltung@josan-test.invalid", was: "Verwaltung — temoin negatif, aucune vue de paie" },
-  { drole: "kraftstoff", mail: "p-rolle-kraftstoff@josan-test.invalid", was: "Kraftstoff — Fuhrpark entier en lecture seule (Wortlaut 23)" },
+  // 02.09 · migration 20260902190000 (Q23) : l'Einsatzleitung LIT la paie.
+  { drole: "einsatzleiter", mail: "p-rolle-einsatzleiter@josan-test.invalid", was: "Einsatzleitung — LIT le suivi de la paie, ne l'ecrit pas (Q23)" },
+  { drole: "verwaltung", mail: "p-rolle-verwaltung@josan-test.invalid", was: "Verwaltung — temoin negatif de la paie ; ecrit son propre territoire" },
+  // 02.09 · migration 20260902180000 (n403) : kraftstoff perd verwaltung.write.
+  { drole: "kraftstoff", mail: "p-rolle-kraftstoff@josan-test.invalid", was: "Kraftstoff — Fuhrpark en lecture seule ; n'ecrit plus state:verwaltung (K-0166)" },
   { drole: "fuhrpark", mail: "p-rolle-fuhrpark@josan-test.invalid", was: "Fuhrpark — le metier, Fuhrpark entier en ecriture" },
 ];
 
@@ -104,7 +133,12 @@ function refLesen() {
 async function serviceKey(jeton, ref) {
   const r = await fetch(`https://api.supabase.com/v1/projects/${ref}/api-keys`, { headers: { Authorization: `Bearer ${jeton}` } });
   if (!r.ok) throw new Error(`api-keys: HTTP ${r.status}`);
-  const k = (await r.json()).find((x) => x.name === "service_role");
+  // 02.09 — `.find` sur une reponse qui n'est pas un tableau jetait un
+  // « x.find is not a function » qui ne disait rien de la cause reelle
+  // (une erreur d'API rendue en objet). On nomme ce qu'on a recu.
+  const liste = await r.json();
+  if (!Array.isArray(liste)) throw new Error(`api-keys: reponse inattendue (${typeof liste})`);
+  const k = liste.find((x) => x.name === "service_role");
   if (!k || !k.api_key) throw new Error("cle service_role introuvable");
   return k.api_key;
 }
@@ -143,32 +177,53 @@ const main = async () => {
   const key = await serviceKey(jeton, ref);
   const base = `https://${ref}.supabase.co`;
 
-  // Les comptes existants, lus une fois (l'API admin pagine par 1000).
-  const rListe = await auth(`${base}/auth/v1/admin/users?per_page=1000`, key, "GET");
-  if (!rListe.ok) throw new Error(`liste des comptes: HTTP ${rListe.status}`);
-  const vorhanden = new Map(((await rListe.json()).users || []).map((u) => [String(u.email || "").toLowerCase(), u.id]));
+  // ---------- Les comptes existants ----------
+  // 02.09 — le commentaire disait « l'API admin pagine par 1000 » et le code
+  // ne lisait QU'UNE page : un compte au-dela de la premiere se lisait ABSENT,
+  // puis sa creation se faisait refuser (« already registered ») et le role
+  // passait en ROUGE sans qu'aucun droit n'ait bouge. On pagine pour de bon,
+  // avec une BORNE : une boucle qui suit un serveur n'a pas le droit d'etre
+  // infinie, et une page vide ou une page qui se repete arrete tout.
+  const vorhanden = new Map();
+  for (let seite = 1; seite <= 20; seite++) {
+    const rListe = await auth(`${base}/auth/v1/admin/users?page=${seite}&per_page=1000`, key, "GET");
+    if (!rListe.ok) throw new Error(`liste des comptes (page ${seite}): HTTP ${rListe.status}`);
+    const users = (await rListe.json()).users || [];
+    for (const u of users) vorhanden.set(String(u.email || "").toLowerCase(), u.id);
+    if (users.length < 1000) break;
+    if (seite === 20) console.log("  note : 20 000 comptes lus, la pagination s'arrete la (borne de securite).");
+  }
+  // La cle du registre est en minuscules : on cherche de la meme facon.
+  const bekannt = (mail) => vorhanden.get(String(mail).toLowerCase());
 
   const ALLE = [...ROLLEN, ...MITARBEITER_KONTEN.map((m) => ({ ...m, drole: "mitarbeiter" }))];
   if (NUR_PRUEFEN) {
-    for (const r of ALLE) console.log(`  ${vorhanden.has(r.mail) ? "present" : "ABSENT "}  ${r.drole.padEnd(14)} ${r.mail}`);
-    const n = ALLE.filter((r) => vorhanden.has(r.mail)).length;
+    for (const r of ALLE) console.log(`  ${bekannt(r.mail) ? "present" : "ABSENT "}  ${r.drole.padEnd(14)} ${r.mail}`);
+    const n = ALLE.filter((r) => bekannt(r.mail)).length;
     console.log(`${n === ALLE.length ? "VERT" : "ROUGE"} · ${n}/${ALLE.length} compte(s) present(s).`);
-    process.exit(n === ALLE.length ? 0 : 1);
+    // 02.09 — `process.exit()` coupait le processus avant que la sortie posee
+    // sur un tuyau soit ecoulee : le verdict se perdait quand l'appelant
+    // capturait stdout. On pose le CODE et on laisse Node finir de parler.
+    process.exitCode = n === ALLE.length ? 0 : 1;
+    return;
   }
 
   const { pw, neu } = geheimnis();
   console.log(`coffre : ${neu ? "mot de passe TIRE et pose" : "mot de passe deja pose, reutilise"} (${COFFRE})`);
 
-  let crees = 0, deja = 0;
+  // 02.09 — `fehler` manquait : un role refuse imprimait ROUGE puis `continue`,
+  // et la derniere ligne annoncait quand meme « VERT ». Un verdict qui ignore
+  // ses propres rouges est pire qu'aucun verdict. Il compte, et il decide.
+  let crees = 0, deja = 0, fehler = 0;
   for (const r of ROLLEN) {
-    let uid = vorhanden.get(r.mail);
+    let uid = bekannt(r.mail);
     if (uid) { deja += 1; }
     else {
       // email_confirm: le compte est utilisable tout de suite, aucun
       // courriel n'est envoye a un domaine .invalid qui n'existe pas.
       const c = await auth(`${base}/auth/v1/admin/users`, key, "POST",
         { email: r.mail, password: pw, email_confirm: true });
-      if (!c.ok) { console.log(`  ROUGE ${r.drole} — creation refusee (HTTP ${c.status}) : ${(await c.text()).slice(0, 160)}`); continue; }
+      if (!c.ok) { fehler += 1; console.log(`  ROUGE ${r.drole} — creation refusee (HTTP ${c.status}) : ${(await c.text()).slice(0, 160)}`); continue; }
       uid = (await c.json()).id;
       crees += 1;
     }
@@ -181,19 +236,21 @@ const main = async () => {
     if (!p.ok) {
       const up = await auth(`${base}/rest/v1/profiles?id=eq.${uid}`, key, "PATCH",
         { role: "disposition", drole: r.drole, droles: [r.drole], aktiv: true });
-      if (!up.ok) { console.log(`  ROUGE ${r.drole} — profil non pose (HTTP ${up.status}) : ${(await up.text()).slice(0, 160)}`); continue; }
+      if (!up.ok) { fehler += 1; console.log(`  ROUGE ${r.drole} — profil non pose (HTTP ${up.status}) : ${(await up.text()).slice(0, 160)}`); continue; }
     }
-    console.log(`  ${uid ? "ok   " : "     "} ${r.drole.padEnd(14)} ${r.was}`);
+    // `uid` est forcement pose ici (sinon le `continue` ci-dessus a joue) :
+    // le ternaire d'avant ne rendait jamais sa branche vide.
+    console.log(`  ok    ${r.drole.padEnd(14)} ${r.was}`);
   }
 
   // ---------- q26 : le(s) compte(s) MITARBEITER, autre porte, autre profil ----------
   for (const m of MITARBEITER_KONTEN) {
-    let uid = vorhanden.get(m.mail);
+    let uid = bekannt(m.mail);
     if (uid) { deja += 1; }
     else {
       const c = await auth(`${base}/auth/v1/admin/users`, key, "POST",
         { email: m.mail, password: pw, email_confirm: true });
-      if (!c.ok) { console.log(`  ROUGE mitarbeiter — creation refusee (HTTP ${c.status}) : ${(await c.text()).slice(0, 160)}`); continue; }
+      if (!c.ok) { fehler += 1; console.log(`  ROUGE mitarbeiter — creation refusee (HTTP ${c.status}) : ${(await c.text()).slice(0, 160)}`); continue; }
       uid = (await c.json()).id;
       crees += 1;
     }
@@ -202,12 +259,15 @@ const main = async () => {
     if (!p.ok) {
       const { id, ...ohneId } = profil;
       const up = await auth(`${base}/rest/v1/profiles?id=eq.${uid}`, key, "PATCH", ohneId);
-      if (!up.ok) { console.log(`  ROUGE mitarbeiter — profil non pose (HTTP ${up.status}) : ${(await up.text()).slice(0, 160)}`); continue; }
+      if (!up.ok) { fehler += 1; console.log(`  ROUGE mitarbeiter — profil non pose (HTTP ${up.status}) : ${(await up.text()).slice(0, 160)}`); continue; }
     }
     console.log(`  ok    ${"mitarbeiter".padEnd(14)} ${m.was}`);
   }
 
-  console.log(`VERT · ${crees} compte(s) cree(s), ${deja} deja present(s), ${ROLLEN.length + MITARBEITER_KONTEN.length} compte(s) au total.`);
+  const total = ROLLEN.length + MITARBEITER_KONTEN.length;
+  console.log(`${fehler === 0 ? "VERT" : "ROUGE"} · ${crees} compte(s) cree(s), ${deja} deja present(s), `
+    + `${fehler} en echec, ${total} compte(s) au total.`);
+  if (fehler > 0) process.exitCode = 1;
 };
 
 // Le main ne tourne QUE si ce fichier est appele directement. Sans cette

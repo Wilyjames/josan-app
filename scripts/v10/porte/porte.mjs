@@ -6,8 +6,11 @@
 //  production) devient physiquement impossible.
 //
 //  Les étapes, sérielles :
-//   P1  eslint, propre ;
-//   P2  la suite vitest COMPLÈTE (bancs de campagne + banc génératif) ;
+//   P1  eslint, propre (98 s sur 80 fichiers le 02.09 ; jusqu'à 9 min
+//       sur un gros diff) ;
+//   P2  la suite vitest COMPLÈTE (bancs de campagne + banc génératif ;
+//       depuis le 02.09 aussi les bancs des agents,
+//       src/**/__tests__/agenten-<territoire>-*.test.js) ;
 //   P3  le build, code de sortie lu sans tube (la leçon du 12.08) ;
 //   P4  l'Œil : la matrice contre le référentiel, lois L1..L4 ;
 //   P5  SCHIRM en local : le ticket ;
@@ -22,12 +25,42 @@
 //  Usage :
 //    node scripts/v10/porte/porte.mjs             (contrôle, sans envoi)
 //    node scripts/v10/porte/porte.mjs --deploy    (contrôle puis envoi)
+//
+//  DEPUIS LE 02.09 (SOIR), CE QUE LA SUITE EST DEVENUE (32 agents de
+//  mesure, 45 de réparation — AGENTEN-BILAN-2026-09-02.md) : 245 défauts
+//  rapportés, 112 jugés graves, 73 CONFIRMÉS par un réfutateur (registre
+//  K-1452..K-1524), puis réparés dans la nuit ; le dossier des règles
+//  K-1525 est clos par K-1542, Wilfrid ayant retenu toutes les
+//  recommandations. Compté le 03.09 sur l'arbre : 769 fichiers de test,
+//  dont 97 bancs d'agents (src/**/__tests__/agenten-<territoire>-*.test.js),
+//  ~10 700 tests, 6 à 10 minutes pour P2. Les bancs des agents
+//  prouvent un défaut par `it.fails(...)` : le test PASSE tant que le
+//  défaut existe et se retourne en `it(...)` à la réparation. Le bilan
+//  de vitest compte donc des « expected fail » qui ne sont PAS des
+//  rouges. P2 ne lit que le CODE DE SORTIE de vitest, jamais son texte
+//  — c'est ce qui la garde juste : un lecteur qui compterait les mots
+//  « fail » du bilan prendrait ces attendus pour des échecs. La ligne
+//  « Tests … » entre au rapport (`bilanz`) pour DÉCRIRE, pas pour juger.
+//
+//  CE QUE P2 PORTE DEPUIS CETTE NUIT, et que la Porte n'a pas à savoir
+//  autrement que par le code de sortie de vitest — écrit ici pour que
+//  personne ne cherche ailleurs pourquoi la suite a grossi : la garde
+//  n158 (aucune écriture sans Verlauf) couvre désormais TOUS les
+//  repositories avec une liste BEKANNT ; la garde des migrations est
+//  passée à 53 (deux posées le 02.09 : 20260902180000, droit d'écrire
+//  state:verwaltung ; 20260902190000, l'Einsatzleitung lit la paie —
+//  scripts/v10/balayage/migration-anwenden.mjs en applique une par son
+//  nom) ; et les décisions Q22..Q30 ont leurs bancs (Q22 : la loi du
+//  pouce se mesure sur le label qui ACTIVE ; Q25 : « + Mitarbeiter » ne
+//  pré-choisit plus 100 SI, la carte dit « (offen) » ; Q27 : les
+//  <select> de Kfz-Kosten/Versicherung/Ereignisse portent
+//  « — ⚠ TÜV abgelaufen »). Aucune de ces gardes ne s'appelle d'ici :
+//  elles vivent dans la suite, et P2 les joue toutes.
 // ============================================================
 import { spawnSync } from "node:child_process";
 import { writeFileSync, readFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { homedir } from "node:os";
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
@@ -62,7 +95,9 @@ function sautMitGrund(nom, motif) {
 // ============================================================
 // 29.08 — « UNKNOWN: unknown error, open » est le VERROU DE FICHIER de
 // Windows : un test ecrit docs/AUTOPILOT/V10/INSTRUIT/R01.md a l'instant ou
-// un mesureur du pool ecrit le meme fichier. Mesure du jour : rouge en
+// un mesureur du pool ecrit le meme fichier (depuis le 02.09, INSTRUIT/ est
+// hors git — .gitignore l.42 — mais le fichier s'ecrit toujours, et le
+// verrou reste possible). Mesure du jour : rouge en
 // suite complete, VERT quand le test est rejoue seul. Le signe manquait a
 // cette liste, donc la Porte n'aurait pas rejoue : elle aurait bloque un
 // deploiement sain. Le motif reste etroit a dessein — un verrou nomme, pas
@@ -97,35 +132,111 @@ const KOLLISION = /ENOENT|no such file or directory|EBUSY|EPERM.*open|UNKNOWN.*o
 const { abdruck, gewandert } = await import("./baumbewegung.mjs");
 const OHNE_GIT = "git n'a pas repondu : impossible de dire si l'arbre a bouge — on rejoue plutot que de bloquer";
 
+// ============================================================
+//  02.09 (SOIR) — UNE MARCHE N'AVAIT PAS DE BORNE.
+//
+//  `spawnSync` attendait sans limite : une suite qui pend (un worker
+//  vitest bloque, un Chrome qui ne repond plus) tenait la fenetre MESS
+//  pour toujours, et les couloirs A/B/C du moteur avec elle. La ronde
+//  abat la Porte ENTIERE a 30 min (ronde.mjs, werkzeug("porte", …, 30))
+//  — mais une Porte lancee a la main ou par le routeur n'a personne
+//  au-dessus d'elle. Le budget est PAR MARCHE et se tare sur la suite
+//  telle qu'elle est ce soir (AGENTEN-BILAN-2026-09-02) : P2 de 6 a
+//  10 min (330 s mesurees a 18:00Z), P1 jusqu'a 9 min sur un gros diff.
+//  Le DOUBLE du pire mesure — pas le budget d'une suite de 2 minutes,
+//  qui declarerait ROUGE une suite saine.
+//
+//  Un budget depasse est ROUGE, il s'ECRIT (« SANS REPONSE »), et il ne
+//  se rejoue PAS : rejouer doublerait un temps deja hors mesure, et la
+//  collision n'y est pour rien. Sous Windows, terminer le shell laisse
+//  vivre ses enfants (le node de vitest) : on les abat par leur parent,
+//  sans quoi la marche suivante mesurerait a cote d'un fantome qui ecrit.
+//  A noter, hors de ce fichier : P1 + P2 au pire font deja 19 min, une
+//  reprise de P2 passe la borne de 30 min de la ronde.
+// ============================================================
+const ZEITBUDGET_MIN = 20;
+
+/** Les enfants d'un shell abattu par le budget. `spawnSync` termine cmd.exe,
+ *  pas ce que cmd.exe avait lance ; les orphelins gardent le pid de leur
+ *  parent mort, c'est par lui qu'on les retrouve. Windows seulement — la
+ *  machine du moteur ; ailleurs on le DIT plutot que de faire semblant. */
+function waisenFaellen(pid) {
+  if (!pid) return "pid du shell inconnu, rien a abattre";
+  if (process.platform !== "win32") return `plateforme ${process.platform} : les enfants du shell ${pid} ne sont pas abattus (geste Windows seulement)`;
+  const r = spawnSync("powershell", ["-NoProfile", "-NonInteractive", "-Command",
+    `Get-CimInstance Win32_Process -Filter 'ParentProcessId=${Number(pid)}' | ForEach-Object { taskkill /PID $_.ProcessId /T /F | Out-Null; $_.ProcessId }`],
+    { encoding: "utf8", shell: false, timeout: 60000 });
+  const abattus = (r.stdout || "").split("\n").map((s) => s.trim()).filter(Boolean);
+  return abattus.length ? `enfant(s) du shell ${pid} abattu(s) : ${abattus.join(", ")}` : `aucun enfant vivant sous le shell ${pid}`;
+}
+
+/** SANS REPONSE : la marche a ete COUPEE, on n'a pas de mesure. `spawnSync`
+ *  le dit de deux facons — l'erreur ETIMEDOUT du budget, ou un enfant
+ *  termine par un SIGNAL sans code de sortie (le geste du budget sous
+ *  Windows, ou un taskkill venu d'ailleurs). Les deux valent « rien
+ *  mesure », et aucune ne se rejoue : rejouer doublerait un temps deja
+ *  hors mesure. Le rapport dit LAQUELLE des deux, pour ne pas nommer
+ *  « budget depasse » ce qui n'en est pas un. (03.09) */
+function ohneAntwort(r) {
+  if (r.error && r.error.code === "ETIMEDOUT") return true;
+  return r.status === null && Boolean(r.signal);
+}
+
+/** La ligne « Tests  N passed | … » de vitest, debarrassee de ses couleurs.
+ *  Elle DECRIT ce que P2 a joue (les `it.fails` des agents y comptent
+ *  comme passes) ; le verdict reste le code de sortie. */
+const FARBEN = new RegExp(String.fromCharCode(27) + "\\[[0-9;]*m", "g");
+function vitestBilanz(ausgabe) {
+  const m = ausgabe.replace(FARBEN, "").match(/^\s*Tests\s+\d.*$/m);
+  return m ? m[0].trim().replace(/\s+/g, " ") : null;
+}
+
 function etape(nom, commande, args, options = {}) {
   const debut = Date.now();
   process.stdout.write(`  ${nom} ... `);
   const vorher = abdruck(repo);
-  let r = spawnSync(commande, args, {
-    cwd: repo, shell: true, encoding: "utf8",
-    maxBuffer: 64 * 1024 * 1024, ...options,
-  });
+  // 02.09 (soir) : les deux lancers partagent le meme budget (voir ZEITBUDGET_MIN).
+  const lauf = { cwd: repo, shell: true, encoding: "utf8", maxBuffer: 64 * 1024 * 1024, timeout: ZEITBUDGET_MIN * 60000, ...options };
+  let r = spawnSync(commande, args, lauf);
   let reprise = null;
+  // 03.09 — LE BUDGET NE VALAIT QUE POUR LE PREMIER LANCER. `ueberzogen`
+  // et `waisen` etaient des `const` calcules sur `r` AVANT la reprise, et
+  // jamais relus apres. Une marche rejouee qui pendait sortait donc en
+  // « ROUGE (exit null) » — le mot faux — et surtout ses enfants (le node
+  // de vitest) n'etaient PAS abattus : ils continuaient d'ecrire pendant
+  // que la marche suivante mesurait, ce que la regle des orphelins
+  // ci-dessus interdit precisement. On les recalcule apres le second
+  // lancer ; la reprise, elle, reste UNE.
+  let ueberzogen = ohneAntwort(r);
+  let coupure = ueberzogen ? (r.error && r.error.code) || `signal ${r.signal}` : null;
+  let waisen = ueberzogen ? waisenFaellen(r.pid) : null;
   const texte = (r.stdout || "") + (r.stderr || "");
-  const bewegt = r.status === 0 ? [] : gewandert(repo, vorher);
-  if (r.status !== 0 && (KOLLISION.test(texte) || bewegt === null || bewegt.length)) {
+  const bewegt = r.status === 0 || ueberzogen ? [] : gewandert(repo, vorher);
+  if (r.status !== 0 && !ueberzogen && (KOLLISION.test(texte) || bewegt === null || bewegt.length)) {
     const signe = (texte.match(KOLLISION) || [""])[0]
       || (bewegt === null ? OHNE_GIT : `l'arbre a bouge pendant la mesure (${bewegt.length} fichier(s))`);
     process.stdout.write(`(collision « ${signe} » — on rejoue une fois) `);
-    r = spawnSync(commande, args, {
-      cwd: repo, shell: true, encoding: "utf8",
-      maxBuffer: 64 * 1024 * 1024, ...options,
-    });
-    reprise = { motif: signe, verdict_apres: r.status === 0 ? "vert" : "ROUGE",
+    r = spawnSync(commande, args, lauf);
+    ueberzogen = ohneAntwort(r);
+    if (ueberzogen) { coupure = (r.error && r.error.code) || `signal ${r.signal}`; waisen = waisenFaellen(r.pid); }
+    reprise = { motif: signe, verdict_apres: ueberzogen ? "SANS REPONSE" : r.status === 0 ? "vert" : "ROUGE",
       ...(bewegt === null ? { attribution: "INCONNUE" }
         : bewegt.length ? { attribution: "SUR", gewandert: bewegt.slice(0, 12) } : {}) };
   }
   const duree = Math.round((Date.now() - debut) / 1000);
   const ok = r.status === 0;
-  const queue = ((r.stdout || "") + (r.stderr || "")).split("\n").filter(Boolean).slice(-8).join("\n");
-  rapport.etapes.push({ nom, ok, exit: r.status, duree_s: duree, queue: queue.slice(0, 2000), ...(reprise ? { reprise } : {}) });
+  const ausgabe = (r.stdout || "") + (r.stderr || "");
+  const queue = ausgabe.split("\n").filter(Boolean).slice(-8).join("\n");
+  const bilanz = vitestBilanz(ausgabe);
+  rapport.etapes.push({ nom, ok, exit: r.status, duree_s: duree, queue: queue.slice(0, 2000),
+    ...(ueberzogen ? { zeit_ueberzogen: true, budget_min: ZEITBUDGET_MIN, coupure, waisen } : {}),
+    ...(bilanz ? { bilanz } : {}),
+    ...(reprise ? { reprise } : {}) });
   if (reprise) console.log(`     ↳ rejouee apres collision (« ${reprise.motif} ») — ${reprise.verdict_apres}`);
-  console.log(ok ? `vert (${duree}s)` : `ROUGE (exit ${r.status}, ${duree}s)`);
+  if (bilanz) console.log(`     ↳ ${bilanz}`);
+  console.log(ok ? `vert (${duree}s)`
+    : ueberzogen ? `SANS REPONSE apres ${duree}s — marche coupee (${coupure}, budget de ${ZEITBUDGET_MIN} min), abattue (${waisen}) : ROUGE`
+      : `ROUGE (exit ${r.status}, ${duree}s)`);
   if (!ok) {
     rapport.verdict = "ROUGE";
     console.log("  --- dernières lignes ---");
@@ -158,7 +269,29 @@ if (!mess.genommen) {
   process.exit(3);
 }
 if (mess.verwaist) console.log(`  (verrou orphelin repris : ${mess.grund})`);
-process.on("exit", () => { try { gib("MESS", MOI); } catch { /* rien */ } });
+// 03.09 — CE `catch` ETAIT MUET, ET LE REFUS NE SE LISAIT NULLE PART.
+// `gib` REND UN BOOLEEN : il REFUSE de rendre un verrou dont le nom
+// n'est pas le notre (schleuse.mjs l.140). Si MESS avait ete repris
+// comme orphelin puis pris par un autre pendant la course, la Porte
+// sortait en croyant l'avoir rendu — et le pool restait suspendu
+// jusqu'au plafond d'age sans que personne sache pourquoi. On le DIT,
+// des deux cotes : le refus comme l'erreur.
+process.on("exit", () => {
+  try {
+    if (!gib("MESS", MOI))
+      console.error(`PORTE: la fenetre MESS n'etait plus a ${MOI} — rien rendu (reprise orpheline pendant la course ?).`);
+  } catch (e) {
+    console.error(`PORTE: la fenetre MESS n'a PAS pu etre rendue (${String(e.message).slice(0, 90)}) — le pool restera suspendu jusqu'au plafond d'age.`);
+  }
+});
+// Ctrl+C, ou un arret demande, ne joue PAS le `exit` ci-dessus : node
+// meurt sur le signal et MESS reste pris. Deux lignes suffisent a
+// repasser par la sortie propre. (Un `taskkill /F` ne laisse jouer
+// personne : c'est alors la reprise d'orphelin de l'ecluse qui vaut,
+// et elle se dit — « verrou orphelin repris » ci-dessus.)
+const abgang = () => process.exit(130);
+process.on("SIGINT", abgang);
+process.on("SIGTERM", abgang);
 
 // ============================================================
 //  n373 (27.08) — « VERDICT PRODUCTION » ETAIT UN MOT PLUS GRAND QUE
@@ -178,7 +311,38 @@ process.on("exit", () => { try { gib("MESS", MOI); } catch { /* rien */ } });
 //  paye hors Vollzeit EST la regle, Buero compris) et repasse au vert
 //  d'elle-meme. Brancher --profil ne ferme donc plus la Porte sur rien.
 // ============================================================
-const PROFIL_V10 = join(homedir(), "JosanV10", "profil");
+// 02.09 (soir), K-0997 : un profil Chrome se donne TOUJOURS en chemin
+// ABSOLU — des sondes a chemin relatif ont fabrique des couloirs a la
+// racine du depot (R08/, UserswilfrJosanV10profil/, ignores depuis).
+// Celui-ci l'est, et il n'est PAS un couloir du pool
+// (~/JosanV10/couloirs/profil-<Revier>) : c'est le profil AUTHENTIFIE de
+// P7, garde a part, present sur la machine (dossier verifie le 03.09).
+//
+// 03.09 — LE CHEMIN ETAIT RECOPIE ICI ALORS QUE gemeinsam.mjs LE PORTE
+// DEJA. `join(homedir(), "JosanV10", "profil")` etait une SECONDE verite
+// pour un meme chemin (profilPfad, Wortlaut 187) : le jour ou l'une
+// bouge, l'autre vieillit en silence. Mais P7 veut le profil MAITRE,
+// celui qui porte la SESSION — jamais le couloir d'un mesureur ; or
+// profilPfad rend d'abord JOSAN_V10_PROFIL, que la serie pose pour
+// chaque worker (serie.ps1 l.335). On pose donc la question SANS la
+// variable, et on la REMET dans un `finally` : ce processus lance
+// ensuite SCHIRM, qui la relira.
+const { profilPfad } = await import("../gemeinsam.mjs");
+function meisterProfil() {
+  const couloir = process.env.JOSAN_V10_PROFIL;
+  if (couloir === undefined) return profilPfad();
+  delete process.env.JOSAN_V10_PROFIL;
+  try { return profilPfad(); }
+  finally { process.env.JOSAN_V10_PROFIL = couloir; }
+}
+const PROFIL_V10 = meisterProfil();
+// Et son absence se DIT AVANT P7, pas apres : sans lui, les sondes
+// d'ecran authentifie sont SAUTEES (schirmBefund les nomme deja) et le
+// « VERTE » de la Porte ne mesurerait plus la paie du tout.
+if (DEPLOY && !existsSync(PROFIL_V10)) {
+  console.log(`  (AVERTISSEMENT : le profil ${PROFIL_V10} n'existe pas — les sondes d'ecran authentifie de P7 seront SAUTEES)`);
+  rapport.profil_fehlt = PROFIL_V10;
+}
 
 // ============================================================
 //  K-0087 (29.08) — LA PORTE ATTESTAIT LE RAPPORT D'UN AUTRE.
@@ -256,8 +420,19 @@ function schirmBefund(marche, fichier, modeErwartet) {
 //  ET LE REPLI EST TOUJOURS L'INTÉGRALE : pas d'ancre connue, un git
 //  qui bronche, un doute quelconque → on relit TOUT. Une optimisation
 //  qui échoue doit coûter du temps, jamais de la couverture.
+//
+//  02.09 (soir), les chiffres d'aujourd'hui : P1 sur 80 fichiers touchés
+//  = 98 s (jusqu'à 9 min sur un gros diff), P2 = 330 s pour ~10 700
+//  tests, P3 = 6 s, P4 = 15 s, P5 = 38 s — 8 min de Porte (18:00Z).
 // ============================================================
 function seitLetztemGruen() {
+  // 03.09 — LE CATCH AVALAIT LE MOTIF. Un rapport ILLISIBLE et un rapport
+  // SANS ancre menaient au meme mot (« aucune ancre verte connue ») : la
+  // Porte relisait tout — 472 s d'eslint mesurees le 02.09 — sans que
+  // personne puisse jamais dire POURQUOI, donc sans pouvoir le reparer.
+  // Le repli ne change pas d'un pouce (integral, toujours) ; seule la
+  // cause cesse d'etre perdue.
+  let technisch = null;
   const anker = (() => {
     try {
       const alt = JSON.parse(readFileSync(join(repo, "docs", "AUTOPILOT", "V10", "PORTE-LETZTER-LAUF.json"), "utf8"));
@@ -268,10 +443,15 @@ function seitLetztemGruen() {
       // et la Porte relisait TOUT (472 s d eslint mesurees ce jour) tant
       // qu un vert n etait pas revenu -- sous charge, jamais. Le perimetre
       // reste « tout ce qui a bouge depuis le dernier vert prouve ».
-      return /^[0-9a-f]{7,40}$/.test(alt.commit_gruen || "") ? alt.commit_gruen : null;
-    } catch { return null; }
+      if (/^[0-9a-f]{7,40}$/.test(alt.commit_gruen || "")) return alt.commit_gruen;
+      technisch = `le rapport precedent (verdict « ${alt.verdict || "?"} », joue le ${alt.joue_le || "?"}) ne porte pas d'ancre de forme SHA`;
+      return null;
+    } catch (e) {
+      technisch = `PORTE-LETZTER-LAUF.json illisible ou absent (${String(e.message).slice(0, 90)})`;
+      return null;
+    }
   })();
-  if (!anker) return { alles: true, grund: "aucune ancre verte connue — on relit tout" };
+  if (!anker) return { alles: true, grund: "aucune ancre verte connue — on relit tout", technisch };
   const lauf = (args) => {
     const r = spawnSync("git", args, { cwd: repo, encoding: "utf8", shell: false });
     if (r.status !== 0) return null;
@@ -286,9 +466,11 @@ function seitLetztemGruen() {
 }
 
 const geaendert = seitLetztemGruen();
-if (geaendert.alles) console.log(`  (périmètre : INTÉGRAL — ${geaendert.grund})`);
+if (geaendert.alles) console.log(`  (périmètre : INTÉGRAL — ${geaendert.grund}${geaendert.technisch ? ` [${geaendert.technisch}]` : ""})`);
 else console.log(`  (périmètre : ${geaendert.dateien.length} fichier(s) depuis ${geaendert.anker.slice(0, 8)})`);
-rapport.perimeter = geaendert.alles ? { integral: true, grund: geaendert.grund } : { anker: geaendert.anker, dateien: geaendert.dateien.length };
+rapport.perimeter = geaendert.alles
+  ? { integral: true, grund: geaendert.grund, ...(geaendert.technisch ? { technisch: geaendert.technisch } : {}) }
+  : { anker: geaendert.anker, dateien: geaendert.dateien.length };
 
 // Le lint ne vaut que pour le code LIVRÉ (src, scripts) : les brouillons
 // d'archive v6 sous docs/AUTOPILOT/local ne partent pas en production.
@@ -341,7 +523,12 @@ if (rapport.verdict === "VERTE") {
   try {
     const alt = JSON.parse(readFileSync(join(repo, "docs", "AUTOPILOT", "V10", "PORTE-LETZTER-LAUF.json"), "utf8"));
     if (alt.commit_gruen) rapport.commit_gruen = alt.commit_gruen;
-  } catch { /* pas d'ancre a reporter */ }
+    // 02.09 (soir) : une ancre absente se DIT — le prochain lauf relira
+    // tout, et le rapport en porte la raison au lieu de la taire.
+    else rapport.anker_hinweis = "le rapport precedent ne portait aucune ancre verte : le prochain lauf relira tout";
+  } catch (e) {
+    rapport.anker_hinweis = `aucune ancre precedente a recopier (${String(e.message).slice(0, 90)}) : le prochain lauf relira tout`;
+  }
 }
 
 const sortie = join(repo, "docs", "AUTOPILOT", "V10");

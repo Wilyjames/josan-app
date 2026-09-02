@@ -1,20 +1,49 @@
 // ============================================================
 //  V10 · LES BOITES DE SORTIE DES COULOIRS (KONZEPT-MOTEUR 2.1bis).
 //
-//  Les couloirs A/B/C ne touchent JAMAIS les registres : deux
+//  Les couloirs A/B/C n'ECRIVENT JAMAIS dans les registres : deux
 //  ecrivains paralleles referaient la collision d'ids apprise deux
 //  fois. Chaque couloir APPEND dans sa propre boite (un fichier JSONL
 //  par couloir, un seul ecrivain par fichier — c'est ce qui rend le
 //  parallele sur), et le Greffier, SEUL ecrivain des registres, ingere
 //  en serie au couloir D : lire la boite, verser au registre des
 //  constats (dedouble par schluessel), vider la boite.
+//  Depuis le 02.09 (« ce qui s'ouvre au rouge se ferme au vert »), un
+//  couloir LIT le registre — offeneEintraege, jamais une ecriture —
+//  pour ne deposer une cloture que sur une clef encore ouverte.
 //
 //  L'ingestion est un geste du couloir D : l'appelant detient
 //  SCHLEUSE_D quand il l'appelle. La bibliotheque ne verrouille pas
 //  elle-meme (une decision par couche), elle le DIT.
+//
+//  Depuis le 02.09 (adaptation du soir) : RIEN NE SE PERD, RIEN NE
+//  BLOQUE. L'ingestion renommait la boite en `.arbeit`, versait, puis
+//  effacait ; si elle mourait en route (registre verrouille par un
+//  autre ecrivain, ligne refusee et rejetee jusqu'a l'appelant — le
+//  couloir D de la ronde n'a pas de catch, il mourait avec), le
+//  `.arbeit` restait au sol et le tour SUIVANT l'ECRASAIT par un nouveau
+//  rename : des constats perdus sans une ligne de journal. Desormais un
+//  `.arbeit` orphelin se lit D'ABORD (nachgeholt) ; un registre
+//  verrouille remet la boite au tour suivant (vertagt) sans rien
+//  effacer ; une ligne que le registre refuse pour elle-meme part a
+//  l'ecart dans `<couloir>.abgelehnt.jsonl` avec son motif (abgelehnt)
+//  et les autres lignes passent — Wortlaut 186 : le moteur ne bloque
+//  plus. Chaque compte est dans le resultat ET sur stderr.
+//
+//  Adaptation du 03.09 (nuit des 32 mesureurs + 45 reparateurs, registre
+//  K-1452..K-1542) : l'ordre des branches du catch avait un trou. Une
+//  CLOTURE refusee parce que le registre etait VERROUILLE tombait dans la
+//  branche « une cloture qui ne trouve plus rien d'ouvert est un doublon »
+//  — posee AVANT le test du verrou — donc comptee `doppelt`, puis effacee
+//  avec le `.arbeit` si aucune ligne suivante ne rencontrait le verrou a
+//  son tour (un lot de clotures pures, exactement ce que produit une ronde
+//  toute verte apres une nuit de reparations). Le verrou se lit desormais
+//  EN PREMIER, et la tolerance de la cloture ne couvre plus que le motif
+//  qu'elle vise (« Rien a clore ») : tout autre refus repart a l'ecart avec
+//  sa cause, jamais dans un compte muet.
 // ============================================================
 
-import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync, renameSync, readdirSync, rmSync } from "node:fs";
+import { readFileSync, appendFileSync, existsSync, mkdirSync, renameSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { homedir } from "node:os";
 import { schreibeEintrag, offeneEintraege } from "../greffier/register.mjs";
@@ -69,40 +98,142 @@ export function schliesse(couloir, { schluessel, was } = {}) {
 /** Ferme TOUTES les clefs ouvertes dont le schluessel repond au motif ;
  *  rend la liste. `was` peut etre une fonction de l'entree fermee. */
 export function schliesseAlle(couloir, muster, was) {
-  const ziele = offeneEintraege("konstate").filter((e) => muster.test(e.schluessel || ""));
+  // 03.09 : un motif porte avec le drapeau `g` (ou `y`) garde son lastIndex
+  // d'un `.test()` a l'autre — il aurait ferme UNE clef sur DEUX, en silence,
+  // et la moitie des clefs porte|<date> seraient restees ouvertes a couter un
+  // tick de jugement chacune. Le motif est relu sans etat avant le filtre.
+  const m = muster instanceof RegExp ? new RegExp(muster.source, muster.flags.replace(/[gy]/g, "")) : new RegExp(muster);
+  const ziele = offeneEintraege("konstate").filter((e) => m.test(e.schluessel || ""));
   for (const e of ziele) lege(couloir, { art: "clot", schluessel: e.schluessel, was: typeof was === "function" ? was(e) : was });
   return ziele.map((e) => e.schluessel);
+}
+
+// 02.09 (soir) : une ligne que le registre refuse POUR ELLE-MEME (sans
+// schluessel valable, id pose par le couloir, JSON casse...) ne doit ni
+// bloquer les lignes suivantes ni disparaitre : elle part a l'ecart, avec
+// son motif, dans une boite que personne n'ingere et que Wilfrid peut lire.
+function beiseiteLegen(couloir, k, fehler, resultat) {
+  resultat.abgelehnt += 1;
+  const motif = String(fehler || "").split("\n")[0].slice(0, 300);
+  const ligne = JSON.stringify({ ...(k && typeof k === "object" ? k : { roh: k }), abgelehnt_am: new Date().toISOString(), fehler: motif });
+  // 03.09 : la mise a l'ecart elle-meme pouvait mourir (dossier disparu sous
+  // les pieds, disque plein) et emporter avec elle l'ingestion des DEUX
+  // couloirs suivants. Elle recree son dossier, et si le sol se derobe quand
+  // meme, la ligne part au JOURNAL en entier plutot que nulle part.
+  try {
+    mkdirSync(MAISON, { recursive: true });
+    appendFileSync(join(MAISON, `${couloir}.abgelehnt.jsonl`), ligne + "\n", "utf8");
+  } catch (e) {
+    console.error(`ausgang: couloir ${couloir} — IMPOSSIBLE d'ecrire la mise a l'ecart (${e && e.message || e}) ; la ligne refusee est recopiee ici : ${ligne}`);
+    return;
+  }
+  console.error(`ausgang: couloir ${couloir} — une ligne refusee par le registre est mise a l'ecart (${couloir}.abgelehnt.jsonl) : ${motif}`);
+}
+
+// Le registre est verrouille par un autre ecrivain (mitSchloss, > 30 s) :
+// transitoire, la boite se relit au tour suivant, rien ne s'efface.
+const REGISTER_BESETZT = /est verrouille depuis/;
+
+/** Verse un fichier de travail au registre. Rend true si le fichier a ete
+ *  entierement traite (et efface), false s'il reste au sol pour le tour
+ *  suivant (registre verrouille : vertagt). */
+// Le registre refuse la cloture d'une clef qui n'est plus dans la file :
+// c'est son message a lui, et c'est le SEUL que la cloture a le droit de
+// traverser en silence (voir register.mjs, « Rien a clore »).
+const NICHTS_ZU_SCHLIESSEN = /Rien a clore/;
+
+function verse(couloir, arbeit, resultat) {
+  // 03.09 : la boite de travail peut disparaitre entre l'existsSync et la
+  // lecture (nettoyage concurrent, tour precedent mort tard). Avant, l'erreur
+  // remontait nue et tuait l'ingestion des couloirs suivants.
+  let inhalt;
+  try { inhalt = readFileSync(arbeit, "utf8"); }
+  catch (e) {
+    if (e && e.code === "ENOENT") return true;              // deja versee ailleurs : rien au sol
+    resultat.vertagt.push(couloir);
+    console.error(`ausgang: couloir ${couloir} — boite de travail illisible (${e && e.code || e}), relue au tour suivant`);
+    return false;
+  }
+  for (const ligne of inhalt.split("\n").filter(Boolean)) {
+    resultat.gelesen += 1;
+    let k;
+    try { k = JSON.parse(ligne); }
+    catch (e) { beiseiteLegen(couloir, ligne, `ligne illisible : ${e.message}`, resultat); continue; }
+    try {
+      schreibeEintrag("konstate", k);
+      resultat.versetzt += 1;
+    } catch (e) {
+      const motif = String(e && e.message || e);
+      // 03.09 — L'ORDRE DES BRANCHES EST LUI-MEME UNE GARDE. Le verrou se
+      // lit AVANT tout le reste : un registre occupe est transitoire et ne
+      // dit RIEN de la ligne. Pose apres la tolerance des clotures, il
+      // transformait une cloture parfaitement valable en « doublon », et un
+      // lot de clotures pures (une ronde toute verte) partait a la benne au
+      // rmSync final, sans une ligne de journal.
+      if (REGISTER_BESETZT.test(motif)) {
+        resultat.vertagt.push(couloir);
+        console.error(`ausgang: couloir ${couloir} — registre verrouille, la boite ${couloir}.jsonl.arbeit reste au sol pour le tour suivant (${motif.slice(0, 120)})`);
+        return false;
+      }
+      if (/Deja au registre/.test(motif)) resultat.doppelt += 1;
+      // 02.09 : une cloture qui ne trouve plus rien d'ouvert (deux tours
+      // verts avant l'ingestion) est un doublon, pas une panne de la ronde.
+      // 03.09 : et SEULEMENT celle-la. Le test portait sur `k.art === "clot"`
+      // — il avalait donc aussi bien un id pose par le couloir, une entree
+      // vide ou un disque plein, tous comptes « doppelt » et perdus sans
+      // motif. Une cloture refusee pour une autre raison part a l'ecart.
+      else if (k && k.art === "clot" && NICHTS_ZU_SCHLIESSEN.test(motif)) resultat.doppelt += 1;
+      else beiseiteLegen(couloir, k, motif, resultat);
+    }
+  }
+  rmSync(arbeit, { force: true });
+  return true;
 }
 
 /** L'ingestion, couloir D, Greffier seul : chaque boite est d'abord
  *  RENOMMEE (le couloir continue d'ecrire dans une boite neuve, rien
  *  ne se perd), puis versee au registre des constats. Un schluessel
  *  deja OUVERT au registre est ignore sans bruit (§39) : la ronde
- *  revoit le meme ecart a chaque tour tant qu'il n'est pas juge. */
+ *  revoit le meme ecart a chaque tour tant qu'il n'est pas juge.
+ *  Resultat : { gelesen, versetzt, doppelt, abgelehnt, nachgeholt, vertagt }. */
 export function einlesen() {
-  const resultat = { gelesen: 0, versetzt: 0, doppelt: 0 };
+  const resultat = { gelesen: 0, versetzt: 0, doppelt: 0, abgelehnt: 0, nachgeholt: 0, vertagt: [] };
   if (!existsSync(MAISON)) return resultat;
   for (const couloir of COULOIRS) {
-    const p = boite(couloir);
-    if (!existsSync(p)) continue;
-    const arbeit = p + ".arbeit";
-    try { renameSync(p, arbeit); } catch { continue; /* boite en cours d'ecriture : au prochain tour */ }
-    for (const ligne of readFileSync(arbeit, "utf8").split("\n").filter(Boolean)) {
-      resultat.gelesen += 1;
-      let k;
-      try { k = JSON.parse(ligne); } catch { continue; }
-      try {
-        schreibeEintrag("konstate", k);
-        resultat.versetzt += 1;
-      } catch (e) {
-        if (/Deja au registre/.test(String(e))) resultat.doppelt += 1;
-        // 02.09 : une cloture qui ne trouve plus rien d'ouvert (deux tours
-        // verts avant l'ingestion) est un doublon, pas une panne de la ronde.
-        else if (k.art === "clot") resultat.doppelt += 1;
-        else throw e;
-      }
+    // 03.09 (Wortlaut 186, « le moteur ne bloque plus ») : un accident sur
+    // la boite A ne doit pas emporter B et C avec lui. Chaque couloir est
+    // ingere pour lui-meme ; ce qui casse est DIT, compte en vertagt, et
+    // laisse au sol pour le tour suivant — jamais efface sur une panne.
+    try { einCouloir(couloir, resultat); }
+    catch (e) {
+      resultat.vertagt.push(couloir);
+      console.error(`ausgang: couloir ${couloir} — ingestion interrompue (${e && e.message || e}) ; la boite reste au sol, les autres couloirs continuent`);
     }
-    rmSync(arbeit, { force: true });
   }
   return resultat;
+}
+
+/** L'ingestion d'UNE boite (voir einlesen). Elle rend la main — jamais un
+ *  `continue` : c'est l'appelant qui tient la boucle des couloirs. */
+function einCouloir(couloir, resultat) {
+  const p = boite(couloir);
+  const arbeit = p + ".arbeit";
+  // 02.09 (soir) : un .arbeit laisse par une ingestion morte en route se
+  // lit D'ABORD — avant, le rename ci-dessous l'ecrasait sans un mot. S'il
+  // reste au sol (registre verrouille), la boite neuve attend avec lui :
+  // la renommer maintenant serait l'ecraser a nouveau.
+  if (existsSync(arbeit)) {
+    resultat.nachgeholt += 1;
+    if (!verse(couloir, arbeit, resultat)) return;
+  }
+  if (!existsSync(p)) return;
+  try { renameSync(p, arbeit); }
+  catch (e) {
+    // Boite en cours d'ecriture par son couloir (Windows refuse le rename
+    // d'un fichier ouvert) : au prochain tour — dit, et compte.
+    resultat.vertagt.push(couloir);
+    console.error(`ausgang: couloir ${couloir} — boite occupee (${e && e.code || e}), relue au tour suivant`);
+    return;
+  }
+  verse(couloir, arbeit, resultat);
 }

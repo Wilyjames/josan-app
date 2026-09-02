@@ -10,11 +10,34 @@
 //  dans l'onglet KOSTEN, comptee dans le Gesamt. Nettoyage complet a la
 //  fin (contre-epreuve).
 //
-//  CONTOURNEMENT ASSUME (K-0130/K-0143, re-confirme par ce tick le
-//  28.08 20:1x : couloir profil-R07 fraichement derive, ecran de
-//  connexion) : connexion DIRECTE par compte de role "master" (coffre
-//  DPAPI), contexte EPHEMERE — meme geste que r07-a6-repetition-probe.mjs
-//  et r07-a9-ecran-matrice-probe.mjs (K-0142, K-0151).
+//  CONTOURNEMENT ASSUME (K-0130/K-0143, re-confirme le 28.08 : couloir
+//  profil-R07 fraichement derive, ecran de connexion) : connexion DIRECTE
+//  par compte de role "master" (coffre DPAPI), contexte EPHEMERE — meme
+//  geste que r07-a6-repetition-probe.mjs et r07-a9-ecran-matrice-probe.mjs
+//  (K-0142, K-0151). Contexte ephemere = AUCUN profil sur disque : rien a
+//  donner en chemin, donc rien a donner en RELATIF (K-0997 ne mord pas
+//  ici ; une sonde qui derive un couloir le donnerait absolu sous
+//  ~/JosanV10/couloirs).
+//
+//  ADAPTATION 03.09.2026 (tick oeil-27, apres la nuit des 32 mesureurs +
+//  45 reparateurs : 245 defauts, 73 graves, registre K-1452..K-1524,
+//  regles closes par K-1542). QUATRE DEFAUTS DE L'INSTRUMENT corriges ici,
+//  aucun de l'application :
+//   · « bestand === 15 » et « bestand_avant: 5 » etaient ecrits a la main
+//     (5 semes + 10 commandes). Ils se DERIVENT du semis reel : la sonde
+//     ne peut plus etre verte pour un mauvais motif, ni rouge parce qu'un
+//     semis a change.
+//   · la ligne KOSTEN etait cherchee sur « 88,20 » et sur le nom
+//     "R07-A11-KETTE-ARTIKEL" recopie DANS l'evaluate — deux copies muettes
+//     des constantes du haut. Elles sont passees en argument, et le montant
+//     est formate a l'allemande depuis BESTELLUNG_BETRAG.
+//   · cet evaluate recevait un parametre `quelleId` que personne ne lui
+//     passait : un argument mort qui faisait croire a un filtre.
+//   · le nettoyage vivait DANS le try : toute erreur apres la creation
+//     laissait la Schulung, l'artikel PSA, sa Bestellung et sa
+//     Kostenposition en PRODUCTION — et la course suivante mourait sur
+//     « existe deja — sonde non jetable ». Le sol se rend maintenant dans
+//     un `finally`, idempotent, et le rapport DIT ce qui a ete rendu.
 //
 //  Usage : node scripts/v10/oeil/r07-a11-argent-probe.mjs
 // ============================================================
@@ -120,9 +143,90 @@ function setInputValue(page, selector, valeur) {
   }, selector, valeur);
 }
 
+/** Le montant tel que l'ecran allemand l'ecrit (1234.5 -> « 1.234,50 »).
+ *  03.09.2026 (oeil-27) : la sonde cherchait « 88,20 » en dur — une copie
+ *  muette de BESTELLUNG_BETRAG, fausse au premier changement de montant. */
+function montantDe(v) {
+  return v.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
 let nav, page;
+// 03.09.2026 (oeil-27) : hisses au module pour que le `finally` puisse
+// rendre le sol meme quand le try meurt au milieu d'une ecriture.
+let artikelCree = null, bestCree = null, schulungCreee = false, rendu = false;
 const rapport = { am: new Date().toISOString(), etapes: [] };
 function bildSur(nom) { return bild(nom, page).catch((e) => { rapport["bild_echec_" + nom] = String((e && e.message) || e); }); }
+
+/** LE SOL RENDU — 03.09.2026 (oeil-27). Supprime la Bestellung (qui fait
+ *  tomber sa Kostenposition en cascade, verwaltung/repository.js), puis
+ *  l'artikel PSA, puis la Schulung. Idempotent : ce qui n'existe plus rend
+ *  simplement `false`. Ne jette jamais — il RAPPORTE. */
+async function nettoyer(pourquoi) {
+  const trace = { pourquoi };
+  try {
+    trace.nav_psa = await klick("PSA & Kleidung", { p: page });
+    await stabil(page, { minMs: 300 });
+    // La ligne de l'ARTIKEL porte le meme nom : le statut discrimine la
+    // commande, sinon le 🗑 tombe sur l'artikel et laisse la Bestellung.
+    trace.bestellung_cliquee = await page.evaluate((artNom) => {
+      const tr = [...document.querySelectorAll("table.tbl tbody tr")]
+        .find((r) => (r.innerText || "").includes(artNom)
+          && ((r.innerText || "").includes("geliefert") || (r.innerText || "").includes("offen")));
+      const btn = tr && [...tr.querySelectorAll("button.linkbtn")].find((b) => (b.innerText || "").trim() === "🗑");
+      if (!btn) return false;
+      btn.click();
+      return true;
+    }, ARTIKEL_NOM);
+    if (trace.bestellung_cliquee) {
+      await stabil(page, { minMs: 300 });
+      trace.bestellung_confirmee = await confirmerModal(page, "löschen");
+      await stabil(page, { minMs: 400 });
+    }
+    trace.artikel_clique = await page.evaluate((nom) => {
+      const tr = [...document.querySelectorAll("table.tbl tbody tr")]
+        .find((r) => ((r.querySelector("td.b") || {}).innerText || "").includes(nom));
+      const btn = tr && [...tr.querySelectorAll("button.linkbtn")].find((b) => (b.innerText || "").trim() === "🗑");
+      if (!btn) return false;
+      btn.click();
+      return true;
+    }, ARTIKEL_NOM);
+    if (trace.artikel_clique) {
+      await stabil(page, { minMs: 300 });
+      trace.artikel_confirme = await confirmerModal(page, "löschen");
+      await stabil(page, { minMs: 400 });
+    }
+    if (schulungCreee) {
+      trace.nav_schulungen = await klick("Schulungen", { p: page });
+      await stabil(page, { minMs: 300 });
+      trace.schulung_cliquee = await page.evaluate((thema) => {
+        const tr = [...document.querySelectorAll("table.tbl tbody tr")]
+          .find((r) => ((r.querySelector("td.b") || {}).innerText || "").includes(thema));
+        const btn = tr && [...tr.querySelectorAll("button.linkbtn")].find((b) => (b.innerText || "").trim() === "🗑");
+        if (!btn) return false;
+        btn.click();
+        return true;
+      }, SCHULUNG_THEMA);
+      if (trace.schulung_cliquee) {
+        await stabil(page, { minMs: 300 });
+        trace.schulung_confirmee = await confirmerModal(page, "löschen") || await confirmerModal(page, "OK");
+        await stabil(page, { minMs: 400 });
+      }
+    }
+    const vwFinal = await lireVerwaltung(page);
+    trace.contre_epreuve = {
+      artikel_absent: !(vwFinal.psaArtikel || []).some((a) => a.name === ARTIKEL_NOM),
+      bestellung_absente: !bestCree || !(vwFinal.psaBestellungen || []).some((b) => b.id === bestCree.id),
+      kosten_psa_absente: !bestCree || !(vwFinal.kostenPositionen || []).some((k) => k.quelleId === bestCree.id),
+      schulung_absente: !(vwFinal.schulungen || []).some((s) => s.thema === SCHULUNG_THEMA),
+    };
+    trace.ok = Object.values(trace.contre_epreuve).every(Boolean);
+  } catch (e) {
+    // Jamais avale : de la production sale se LIT dans le rapport.
+    trace.erreur = String((e && e.message) || e);
+    trace.ok = false;
+  }
+  return trace;
+}
 
 try {
   const pw = geheimnis();
@@ -214,6 +318,7 @@ try {
 
   const apresCreationVw = await lireVerwaltung(page);
   const creee = (apresCreationVw.schulungen || []).find((s) => s.thema === SCHULUNG_THEMA);
+  schulungCreee = !!creee; // le sol devient du a partir d'ici
   const ligneEcran = await trouverLigne(page, "🎓 " + SCHULUNG_THEMA);
   const gesamtApresCreation = await kostenGesamtSchulung(page);
   await bildSur("r07-a11-02-schulung-creee.jpeg");
@@ -261,6 +366,8 @@ try {
   await stabil(page, { minMs: 400 });
 
   const apresSuppressionVw = await lireVerwaltung(page);
+  // Le sol n'est rendu que si le storage le DIT — jamais parce qu'on a cliqué.
+  schulungCreee = (apresSuppressionVw.schulungen || []).some((s) => s.thema === SCHULUNG_THEMA);
   const gesamtApresSuppression = await kostenGesamtSchulung(page);
   await bildSur("r07-a11-04-schulung-supprimee.jpeg");
   rapport.schulung_nettoyage = {
@@ -304,7 +411,7 @@ try {
   await stabil(page, { minMs: 400 });
 
   const vwApresArtikel = await lireVerwaltung(page);
-  const artikelCree = (vwApresArtikel.psaArtikel || []).find((a) => a.name === ARTIKEL_NOM);
+  artikelCree = (vwApresArtikel.psaArtikel || []).find((a) => a.name === ARTIKEL_NOM);
   const ligneArtikel = await trouverLigne(page, "🦺 " + ARTIKEL_NOM);
   await bildSur("r07-a11-06-psa-artikel-cree.jpeg");
   rapport.psa_artikel_cree = { storage: artikelCree ? { bestand: artikelCree.bestand, mindest: artikelCree.mindest } : null, ligne_ecran: ligneArtikel };
@@ -337,9 +444,15 @@ try {
   await stabil(page, { minMs: 400 });
 
   const vwApresBest = await lireVerwaltung(page);
-  const bestCree = (vwApresBest.psaBestellungen || []).find((b) => b.artikelId === artikelCree.id);
+  bestCree = (vwApresBest.psaBestellungen || []).find((b) => b.artikelId === artikelCree.id);
   rapport.psa_bestellung_creee = bestCree ? { menge: bestCree.menge, betrag: bestCree.betrag, status: bestCree.status } : null;
   rapport.etapes.push({ pas: "psa_bestellung_creee_offen", ok: !!bestCree && +bestCree.menge === 10 && Math.abs(+bestCree.betrag - BESTELLUNG_BETRAG) < 0.001 && bestCree.status === "offen" });
+  if (!bestCree) throw new Error("la Bestellung jetable n'est pas apparue au storage — la suite mesurerait le neant");
+
+  // 03.09.2026 (oeil-27) : le seuil se DERIVE du semis reel, il ne s'ecrit
+  // plus (« 15 » etait 5+10 fige a la main).
+  const BESTAND_AVANT = +artikelCree.bestand || 0;
+  const BESTAND_ATTENDU = BESTAND_AVANT + (+bestCree.menge || 0);
 
   const clicLivrerOk = await klick("geliefert", { p: page });
   if (!clicLivrerOk) throw new Error("clic '📦 geliefert' introuvable");
@@ -355,69 +468,45 @@ try {
   const ligneArtikelApres = await trouverLigne(page, "🦺 " + ARTIKEL_NOM);
   await bildSur("r07-a11-08-bestellung-livree.jpeg");
   rapport.psa_livraison = {
-    bestand_avant: 5, bestand_apres_storage: artikelApresLivraison ? +artikelApresLivraison.bestand : null,
+    bestand_avant: BESTAND_AVANT, bestand_attendu: BESTAND_ATTENDU,
+    bestand_apres_storage: artikelApresLivraison ? +artikelApresLivraison.bestand : null,
     bestellung_status: bestApresLivraison ? bestApresLivraison.status : null,
     kosten_liee: kostenLiee ? { kategorie: kostenLiee.kategorie, betrag: kostenLiee.betrag, bezeichnung: kostenLiee.bezeichnung } : null,
     ligne_ecran_artikel: ligneArtikelApres,
   };
   rapport.etapes.push({
     pas: "psa_livraison_stock_et_cout",
-    ok: !!artikelApresLivraison && +artikelApresLivraison.bestand === 15
+    ok: !!artikelApresLivraison && +artikelApresLivraison.bestand === BESTAND_ATTENDU
       && bestApresLivraison && bestApresLivraison.status === "geliefert"
       && !!kostenLiee && kostenLiee.kategorie === "psa_kleidung" && Math.abs(+kostenLiee.betrag - BESTELLUNG_BETRAG) < 0.001
-      && !!ligneArtikelApres && ligneArtikelApres.includes("15"),
+      && !!ligneArtikelApres && ligneArtikelApres.includes(String(BESTAND_ATTENDU)),
   });
 
   // -------- Vérification côté onglet KOSTEN : la ligne psa_kleidung existe --------
   const okNavKosten = await klick("Kosten", { p: page, genau: true });
   if (!okNavKosten) throw new Error("navigation 'Kosten' a echoue");
   await stabil(page, { minMs: 400 });
-  const ligneKostenEcran = await page.evaluate((quelleId) => {
+  // 03.09.2026 (oeil-27) : le nom de l'artikel etait RECOPIE dans
+  // l'evaluate (et un parametre `quelleId` mort y trainait). Il est passe
+  // en argument depuis la constante du haut — une seule verite.
+  const ligneKostenEcran = await page.evaluate((artNom) => {
     const rows = [...document.querySelectorAll("table.tbl tbody tr")];
-    return rows.map((r) => r.innerText.replace(/\n/g, " · ")).find((t) => t.includes("PSA-Bestellung") && t.includes("R07-A11-KETTE-ARTIKEL"));
-  });
+    return rows.map((r) => r.innerText.replace(/\n/g, " · ")).find((t) => t.includes("PSA-Bestellung") && t.includes(artNom));
+  }, ARTIKEL_NOM);
   await bildSur("r07-a11-09-onglet-kosten.jpeg");
+  const montantAttendu = montantDe(BESTELLUNG_BETRAG);
   rapport.kosten_onglet_ligne = ligneKostenEcran || null;
-  rapport.etapes.push({ pas: "kosten_onglet_montre_la_ligne_psa", ok: !!ligneKostenEcran && ligneKostenEcran.includes("88,20") });
+  rapport.kosten_montant_attendu = montantAttendu;
+  rapport.etapes.push({ pas: "kosten_onglet_montre_la_ligne_psa", ok: !!ligneKostenEcran && ligneKostenEcran.includes(montantAttendu) });
 
-  // -------- NETTOYAGE : supprimer la Bestellung (cascade sa Kostenposition, repository.js l.642-654), puis l'article --------
-  await klick("PSA & Kleidung", { p: page });
-  await stabil(page, { minMs: 300 });
-  const clicSuppBestOk = await page.evaluate((artNom) => {
-    const tr = [...document.querySelectorAll("table.tbl tbody tr")].find((r) => (r.innerText || "").includes(artNom) && (r.innerText || "").includes("geliefert"));
-    if (!tr) return false;
-    const btn = [...tr.querySelectorAll("button.linkbtn")].find((b) => (b.innerText || "").trim() === "🗑");
-    if (!btn) return false;
-    btn.click();
-    return true;
-  }, ARTIKEL_NOM);
-  if (!clicSuppBestOk) throw new Error("bouton loeschen (Bestellung) introuvable");
-  await stabil(page, { minMs: 300 });
-  await confirmerModal(page, "löschen");
-  await stabil(page, { minMs: 400 });
-
-  const clicSuppArtOk = await page.evaluate((nom) => {
-    const tr = [...document.querySelectorAll("table.tbl tbody tr")].find((r) => ((r.querySelector("td.b") || {}).innerText || "").includes(nom));
-    if (!tr) return false;
-    const btn = [...tr.querySelectorAll("button.linkbtn")].find((b) => (b.innerText || "").trim() === "🗑");
-    if (!btn) return false;
-    btn.click();
-    return true;
-  }, ARTIKEL_NOM);
-  if (!clicSuppArtOk) throw new Error("bouton loeschen (PSA-Artikel) introuvable");
-  await stabil(page, { minMs: 300 });
-  await confirmerModal(page, "löschen");
-  await stabil(page, { minMs: 400 });
+  // -------- NETTOYAGE : la Bestellung d'abord (cascade sa Kostenposition,
+  // verwaltung/repository.js), puis l'article. Chemin normal ; le `finally`
+  // le rejoue si la course meurt avant d'y arriver. --------
+  rapport.nettoyage = await nettoyer("chemin_normal");
   await bildSur("r07-a11-10-nettoyage-psa.jpeg");
-
-  const vwFinal = await lireVerwaltung(page);
-  rapport.contre_epreuve_finale = {
-    artikel_absent: !(vwFinal.psaArtikel || []).some((a) => a.name === ARTIKEL_NOM),
-    bestellung_absente: !(vwFinal.psaBestellungen || []).some((b) => b.artikelId === (artikelCree || {}).id),
-    kosten_psa_absente: !(vwFinal.kostenPositionen || []).some((k) => k.quelleId === (bestCree || {}).id),
-    schulung_absente: !(vwFinal.schulungen || []).some((s) => s.thema === SCHULUNG_THEMA),
-  };
-  rapport.etapes.push({ pas: "contre_epreuve_finale_rien_ne_reste", ok: Object.values(rapport.contre_epreuve_finale).every(Boolean) });
+  rendu = rapport.nettoyage.ok;
+  rapport.contre_epreuve_finale = rapport.nettoyage.contre_epreuve || null;
+  rapport.etapes.push({ pas: "contre_epreuve_finale_rien_ne_reste", ok: !!rapport.nettoyage.ok });
 
   rapport.verdict = rapport.etapes.every((e) => e.ok) ? "VERT" : "A_EXAMINER";
   rapport.erreurs_console = fehler.slice();
@@ -428,7 +517,17 @@ try {
   console.log(JSON.stringify(rapport, null, 2));
   process.exitCode = 1;
 } finally {
+  // 03.09.2026 (oeil-27) : LE SOL SE REND ICI, quoi qu'il soit arrive au
+  // milieu. Sans ce bloc, une Schulung payee, un artikel PSA, sa Bestellung
+  // et sa Kostenposition survivaient a toute erreur en PRODUCTION, et la
+  // course suivante mourait sur « existe deja — sonde non jetable ».
+  if (!rendu && page && (artikelCree || schulungCreee)) {
+    rapport.nettoyage_de_secours = await nettoyer("apres_erreur");
+  }
   const cible = join(repo, "docs", "AUTOPILOT", "V10", "R07-A11-ARGENT.json");
   writeFileSync(cible, JSON.stringify(rapport, null, 1), "utf8");
-  if (nav) { try { await nav.close(); } catch { /* deja fermee */ } }
+  // Le catch ne « rate » plus en silence : un Chrome qui survit affame les
+  // autres mesureurs, la raison doit se LIRE.
+  if (nav) { try { await nav.close(); } catch (e) { rapport.fermeture_echec = String((e && e.message) || e); } }
+  writeFileSync(cible, JSON.stringify(rapport, null, 1), "utf8");
 }

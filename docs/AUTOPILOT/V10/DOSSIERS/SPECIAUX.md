@@ -1,5 +1,40 @@
 # DOSSIER DES PRENEURS SPECIAUX — METHODE-v10, OEIL, G3
 
+<!-- 03.09.2026 · nuit du 02-03.09, registre K-1452..K-1524 : 32 agents
+     de mesure ont rapporte 245 defauts (73 graves confirmes), puis
+     45 agents de reparation en ont repare la quasi-totalite. Le dossier
+     des regles K-1525 est clos par K-1542 (Wilfrid a retenu toutes les
+     recommandations). L'entree (43) du Wortlaut dit « SANS AGENTS » et
+     reste VERBATIM : elle parlait des agents qui JOUENT la recette a la
+     place de la mesure. Les agenten-* de cette nuit sont l'inverse —
+     des bancs qui figent un defaut pour qu'il ne se reperde pas. Le
+     dossier le note pour que personne ne lise une contradiction la ou
+     il y a deux choses differentes. -->
+
+## LA NUIT DU 02-03.09 ET LA CONVENTION DES BANCS D'AGENTS
+
+Bilan : docs/AUTOPILOT/V10/AGENTEN-BILAN-2026-09-02.md ; listes de
+travail docs/AUTOPILOT/V10/INSTRUIT/AGENTEN/FIX-ARBEITSLISTE.json et
+-2.json.
+
+COMMENT UN DEFAUT SE PROUVE, DESORMAIS : les bancs s'appellent
+src/**/__tests__/agenten-<territoire>-*.test.js ; le defaut s'ecrit
+`it.fails(...)`. Le test PASSE tant que le defaut EXISTE, et se RETOURNE
+en `it(...)` le jour de la reparation. La consequence est la seule chose
+que ce dossier tient a graver : la suite compte des « expected fail »
+qui NE SONT PAS des rouges. Qui lit un bilan vitest et additionne les
+« failed » sans separer les expected declare rouge une suite verte —
+c'est un defaut d'INSTRUMENT, pas d'application.
+
+LA TAILLE DE LA SUITE : ~770 fichiers, ~10 700 tests, 6 a 10 minutes.
+Aucun outil qui la lance ne se donne un delai de 2 minutes.
+
+CE QUE (43) INTERDISAIT ET CE QU'ELLE N'INTERDIT PAS : l'entree
+interdit de faire JOUER la grande recette par des agents a la place de
+la mesure. Elle n'interdit pas d'ECRIRE un banc qui fige un defaut
+mesure. Les 245 defauts de la nuit sont tous nes d'une mesure ; ce sont
+les bancs qui les empechent de revenir.
+
 ## METHODE-v10
 
 la loi de METHODE : heritee par la doctrine du concept et les gardes de la v10, pas par un ecran.

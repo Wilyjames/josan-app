@@ -20,11 +20,31 @@
 //  Versicherung, document listé au Postfach — les trois lus à l'écran,
 //  pas supposés depuis l'écriture réseau seule.
 //
+//  03.09.2026 — ADAPTATION DE L'INSTRUMENT (trois défauts mesurés, aucun dans
+//  l'app) :
+//   ① Les validités ADAC/Versicherung étaient ÉCRITES EN DUR (2027-12-31,
+//     2026-01-01). C'est la faute que le banc v10.keine-sonde-friert-ein-datum-
+//     ein a nommée le 02.09 par l'autre bout : le jour où l'horloge dépasse la
+//     date, la sonde rougit sans qu'une ligne de l'app ait bougé. Une validité
+//     se POSE depuis l'horloge du run (aujourd'hui + N ans), et le rapport dit
+//     laquelle il a posée.
+//   ② Le <select> Fahrzeug de la Versicherung était rempli par un `sel.value =`
+//     nu : React garde un value-tracker sur les <select> comme sur les <input>,
+//     et son onChange (l.1380 de FuhrparkBereich.jsx) recopie AUSSI le
+//     `kennzeichen` du véhicule choisi. Écriture avalée = contrat rangé sous
+//     le PREMIER véhicule de la flotte, sans un mot. Le setter natif était
+//     déjà calculé dans le fichier — et jamais utilisé. Il l'est.
+//   ③ Q27 (décision du 02.09) : ce <select> porte désormais « — ⚠ TÜV
+//     abgelaufen » derrière le Kennzeichen, et P-R12-FLOTTE est précisément le
+//     véhicule au TÜV délibérément dépassé (K-0082). La recherche d'option
+//     reste donc une recherche par SOUS-CHAÎNE, et le rapport garde le libellé
+//     entier pour que la marque se lise au lieu de se deviner.
+//
 //  Usage : node scripts/v10/oeil/r12-test73-postfach-adac-versicherung-probe.mjs
 // ============================================================
 import puppeteer from "puppeteer-core";
 import { execFileSync } from "node:child_process";
-import { writeFileSync, mkdtempSync } from "node:fs";
+import { writeFileSync, mkdtempSync, rmSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { homedir, tmpdir } from "node:os";
@@ -37,10 +57,21 @@ const repo = join(ici, "..", "..", "..");
 const COFFRE = join(homedir(), "JosanV10", "rollen-konten.credential.xml");
 const KENNZEICHEN = "P-R12-FLOTTE";
 const ADAC_NR = "P-R12-ADAC-001";
-const ADAC_BIS = "2027-12-31";
 const VERS_NR = "P-R12-VERS-001";
-const VERS_VON = "2026-01-01";
-const VERS_BIS = "2027-12-31";
+
+// 03.09 — LES DATES SE LISENT A L'HORLOGE (défaut ① de l'en-tête). Une
+// validité posée par la sonde doit être future LE JOUR OU ELLE TOURNE ; un
+// début de contrat doit être passé. `+ N ans` / `- 1 an` tiennent cela sans
+// qu'aucune date ne soit gravée dans le fichier.
+const MAINTENANT = new Date();
+function isoDecale({ jahre = 0 }) {
+  const d = new Date(MAINTENANT.getTime());
+  d.setFullYear(d.getFullYear() + jahre);
+  return d.toISOString().slice(0, 10);
+}
+const ADAC_BIS = isoDecale({ jahre: 2 });   // toujours valable au run
+const VERS_VON = isoDecale({ jahre: -1 });  // toujours déjà commencé
+const VERS_BIS = isoDecale({ jahre: 2 });   // toujours en cours
 
 function geheimnis() {
   const pw = execFileSync("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command",
@@ -65,7 +96,13 @@ const nav = await puppeteer.launch({
   args: ["--no-first-run", "--no-sandbox"], defaultViewport: { width: 1440, height: 1000 },
 });
 
-const rapport = { am: new Date().toISOString(), fehler: null };
+const rapport = {
+  am: MAINTENANT.toISOString(), fehler: null,
+  // 03.09 : les dates POSÉES par ce run sont dites, sinon la relecture du JSON
+  // ne peut plus savoir ce qui a été écrit dans le sol.
+  gesetzteDaten: { adacBis: ADAC_BIS, versVon: VERS_VON, versBis: VERS_BIS },
+  corpsIllisibles: 0,
+};
 const ecritures = [];
 try {
   const ctx = await nav.createBrowserContext();
@@ -80,7 +117,14 @@ try {
         const body = JSON.parse(r.postData() || "{}");
         const brut = Array.isArray(body) ? body[0] : body;
         if (brut && typeof brut.value === "string") ecritures.push({ methode: m, valeur: JSON.parse(brut.value) });
-      } catch { /* corps illisible - ignoré */ }
+      } catch (e) {
+        // 03.09 : ce catch etait MUET. Une ecriture au corps illisible se
+        // comptait alors comme « aucune ecriture », et la sonde accusait
+        // l'ecran d'un silence qui etait le sien. Le compteur et le premier
+        // motif partent au rapport.
+        rapport.corpsIllisibles++;
+        if (!rapport.premierCorpsIllisible) rapport.premierCorpsIllisible = String(e && e.message || e).slice(0, 200);
+      }
     }
   });
   const console_ = [];
@@ -92,7 +136,15 @@ try {
   await page.keyboard.sendCharacter(master.mail);
   await page.focus("input[type=password]");
   await page.keyboard.sendCharacter(pw);
-  await page.evaluate(() => document.querySelector("form button[type=submit]").click());
+  // 03.09 : sans ce garde, un formulaire absent sortait « Cannot read
+  // properties of null » — une panne d'ecran dite en langage de moteur.
+  const soumis = await page.evaluate(() => {
+    const b = document.querySelector("form button[type=submit]");
+    if (!b) return false;
+    b.click();
+    return true;
+  });
+  if (!soumis) throw new Error("bouton de soumission du formulaire de connexion introuvable");
   let dedans = false;
   for (let i = 0; i < 25 && !dedans; i++) {
     await new Promise((s) => setTimeout(s, 900));
@@ -191,12 +243,18 @@ try {
   if (ecritures.length === avantAdacSave) throw new Error("aucune écriture après 'Speichern' ADAC");
   await new Promise((s) => setTimeout(s, 500));
 
-  rapport.chipAdacApresSave = await page.evaluate((kz) => {
+  // 03.09 — Q27 : la carte peut porter PLUSIEURS `.kf-chip` (dont « ⛔ TÜV
+  // abgelaufen », et P-R12-FLOTTE le porte exprès, K-0082). `querySelector`
+  // prenait le PREMIER : la sonde aurait lu la marque du TÜV et déclaré l'ADAC
+  // absent. On lit tous les chips, et on nomme celui qui parle d'ADAC.
+  const chips = await page.evaluate((kz) => {
     const cartes = [...document.querySelectorAll(".kf-item")];
     const carte = cartes.find((c) => (c.querySelector(".kf-item-t")?.innerText || "").includes(kz));
-    const chip = carte && carte.querySelector(".kf-chip");
-    return chip ? chip.innerText.trim() : null;
+    if (!carte) return null;
+    return [...carte.querySelectorAll(".kf-chip")].map((c) => c.innerText.trim());
   }, KENNZEICHEN);
+  rapport.chipsCarteApresSave = chips;
+  rapport.chipAdacApresSave = (chips || []).find((c) => /ADAC/i.test(c)) || null;
   await page.screenshot({ path: join(repo, "r12-test73-B-adac.jpeg"), type: "jpeg", quality: 85 });
 
   // ---------- 3) VERSICHERUNG-TAB : un contrat ----------
@@ -211,23 +269,38 @@ try {
   const versRempli = await page.evaluate((kz, nr, von, bis) => {
     const sel = document.querySelector(".kf-item.blau select.inp");
     if (!sel) return { ok: false, motif: "select 'Fahrzeug' introuvable" };
+    // Q27 (02.09) : le libellé porte « <Kennzeichen> — ⚠ TÜV abgelaufen »
+    // quand le TÜV est dépassé — c'est le cas de P-R12-FLOTTE (K-0082). La
+    // recherche reste donc une SOUS-CHAÎNE, jamais une égalité.
     const opt = [...sel.options].find((o) => o.text.includes(kz));
     if (!opt) return { ok: false, motif: "option '" + kz + "' introuvable au select", options: [...sel.options].map((o) => o.text) };
-    sel.value = opt.value; sel.dispatchEvent(new Event("change", { bubbles: true }));
     const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
-    const nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value")?.set;
+    // 03.09 — DÉFAUT ② : ce setter natif était calculé ici et JAMAIS appelé ;
+    // le `sel.value =` nu qui le remplaçait pouvait être avalé par le
+    // value-tracker de React, et l'onChange du champ (qui recopie AUSSI le
+    // `kennzeichen`) ne partait pas : le contrat se rangeait alors sous le
+    // PREMIER véhicule de la flotte, en silence.
+    const selSetter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value")?.set;
+    if (selSetter) selSetter.call(sel, opt.value); else sel.value = opt.value;
+    sel.dispatchEvent(new Event("change", { bubbles: true }));
     const form = document.querySelector(".kf-item.blau .fp-form");
+    if (!form) return { ok: false, motif: "formulaire Versicherung introuvable" };
     const inputs = [...form.querySelectorAll("input.inp")];
-    const nrInp = inputs[0], vonInp = inputs.find((i) => i.type === "date");
     const dates = inputs.filter((i) => i.type === "date");
+    // Le numéro est le premier champ NON-date : `inputs[0]` supposait un ordre
+    // que le formulaire n'a jamais promis.
+    const nrInp = inputs.find((i) => i.type !== "date");
     if (!nrInp || dates.length < 2) return { ok: false, motif: "champs numéro/dates introuvables" };
     setter.call(nrInp, nr); nrInp.dispatchEvent(new Event("input", { bubbles: true }));
     setter.call(dates[0], von); dates[0].dispatchEvent(new Event("input", { bubbles: true }));
     setter.call(dates[1], bis); dates[1].dispatchEvent(new Event("input", { bubbles: true }));
-    return { ok: true, optionTexte: opt.text };
+    // Le choix se RELIT : une valeur posée n'est pas une valeur prise.
+    return { ok: true, optionTexte: opt.text, selectValeurApres: sel.value, selectPris: sel.value === opt.value };
   }, KENNZEICHEN, VERS_NR, VERS_VON, VERS_BIS);
   if (!versRempli.ok) throw new Error(versRempli.motif + (versRempli.options ? " · options: " + versRempli.options.join(" | ") : ""));
   rapport.versicherungVehiculeChoisi = versRempli.optionTexte;
+  rapport.versicherungSelectPris = versRempli.selectPris;
+  if (!versRempli.selectPris) throw new Error("le <select> Fahrzeug n'a pas pris '" + KENNZEICHEN + "' (valeur relue : " + versRempli.selectValeurApres + ")");
   await new Promise((s) => setTimeout(s, 300));
 
   const avantVersSave = ecritures.length;
@@ -293,7 +366,14 @@ try {
 } catch (e) {
   rapport.fehler = String(e && e.message || e);
 } finally {
+  // 03.09 : le navigateur ET l'atelier temporaire se rendent TOUJOURS — le
+  // mkdtemp restait sur le disque à chaque run, un dossier de plus par mesure.
   await nav.close();
+  try { rmSync(tmp, { recursive: true, force: true }); }
+  catch (e) { rapport.tmpNichtGeraeumt = String(e && e.message || e).slice(0, 200); }
+  // Un rapport sans verdict laisse le relecteur deviner : une sortie par
+  // l'erreur EST un rouge, et se dit comme tel.
+  if (!rapport.verdict) rapport.verdict = "ROUGE — sortie par l'erreur : " + (rapport.fehler || "motif non nomme");
 }
 
 const cible = join(repo, "docs", "AUTOPILOT", "V10", "R12-TEST73-PROBE.json");

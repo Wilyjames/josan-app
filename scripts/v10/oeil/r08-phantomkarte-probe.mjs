@@ -30,13 +30,44 @@
 //  (mot LÖSCHEN exige) et l'ecran est relu.
 //
 //  RIEN N'EST TOUCHE DE P-R08-BAUSTELLE : lecture seule sur elle.
+//
+//  ADAPTATION DU 03.09.2026 (nuit des 32 agents de mesure / 45 de
+//  reparation, 245 defauts, 73 graves K-1452..K-1524, regles closes par
+//  K-1542). Corriges ICI, dans l'instrument — l'app n'est pas touchee :
+//   1. LE SEMIS N'ETAIT PAS ARRACHE EN CAS D'ERREUR. L'acte 3 vivait
+//      dans le `try` : toute panne apres la creation de P-R08-PHANTOM
+//      (bouton disparu, mosaique muet, navigateur ferme) laissait le
+//      semis DANS LE PLAN DE PRODUCTION. Il est passe dans un `finally`,
+//      commande par le temoin `semisGesaet`.
+//   2. Le rapport s'ecrivait sous `process.cwd()/docs/…` : lance depuis
+//      un autre dossier, il tombait a cote ou echouait. Le chemin se
+//      calcule maintenant depuis `import.meta.url` (la racine du depot
+//      est fixe par rapport a ce fichier).
+//   3. Helpers dupliques : `warten` et le corps de `klickTexte` vivent
+//      deja dans scripts/v10/gemeinsam.mjs (`warten`, `klickText`,
+//      `wartenAuf`, `wartenAufMenue`). Seule reste ici la COMPOSITION
+//      « cliquer puis attendre que l'ecran se taise », qui n'y est pas.
+//   4. La boucle de connexion attendait 40 s de DUREE : `wartenAufMenue`
+//      (n°387) attend le FAIT — « Mein Konto » ET « Showroom ».
+//   5. Le clic sur le bouton de connexion dereferencait `null` dans la
+//      page si le formulaire n'etait pas rendu ; il est nomme.
+//
+//  SELECTEURS RELUS DANS src/ CE SOIR — tous encore vrais : `.wm-col` /
+//  `.wm-d` (App.jsx l.2106-2107), `.wm-card`, `.wm-del` (l.2120),
+//  `.wm-found` (l.2103), `.k2-days` + `.daychip` (l.3429-3430),
+//  `.k2-empty` (l.3431), `.k2-day` (l.3436), `.k2-name` (l.3371),
+//  placeholder « Suchen — Baustelle · … ».
 // ============================================================
 import puppeteer from "puppeteer-core";
 import { execFileSync } from "node:child_process";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
 import { writeFileSync } from "node:fs";
-import { chromePfad } from "../gemeinsam.mjs";
+import { chromePfad, warten, wartenAufMenue, klickText } from "../gemeinsam.mjs";
+
+// scripts/v10/oeil/<ce fichier> → la racine du depot est trois crans plus haut.
+const REPO = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 
 const COFFRE = join(homedir(), "JosanV10", "rollen-konten.credential.xml");
 const MAIL = "p-rolle-einsatzleiter@josan-test.invalid";
@@ -53,30 +84,31 @@ function geheimnis() {
   return pw;
 }
 
-const warten = (ms) => new Promise((r) => setTimeout(r, ms));
 const bild = (p, datei) => p.screenshot({ path: datei, type: "jpeg", quality: 80 });
 
-/** Attendre que l'ecran se TAISE (jamais un delai fixe) — fahrer.mjs, meme regle. */
+/** Attendre que l'ecran se TAISE (jamais un delai fixe) — fahrer.mjs, meme regle.
+ *  03.09.2026 : la lecture qui echoue ne se tait plus. Une page en train de
+ *  naviguer rend `evaluate` impossible — c'est normal et cela vaut « pas
+ *  encore calme » ; mais l'ecart etait AVALE, et une page morte passait pour
+ *  une page stable. Les echecs sont comptes et rendus a l'appelant. */
 async function stabil(p, { maxS = 25, minMs = 700 } = {}) {
   await warten(minMs);
-  let avant = -1, calme = 0;
+  let avant = -1, calme = 0, fehlversuche = 0;
   for (let i = 0; i < maxS && calme < 2; i++) {
-    const n = await p.evaluate(() => document.body.innerText.length).catch(() => -1);
+    let n = -1;
+    try { n = await p.evaluate(() => document.body.innerText.length); }
+    catch { fehlversuche++; }
     calme = (n === avant && n > 0) ? calme + 1 : 0;
     avant = n;
     if (calme < 2) await warten(700);
   }
+  return { ruhig: calme >= 2, laenge: avant, fehlversuche };
 }
 
-async function klickTexte(p, txt, { tag = "button, a, [role=button], [role=tab], li, div[onclick], summary, label", genau = false } = {}) {
-  const ok = await p.evaluate((txt, tag, genau) => {
-    const els = [...document.querySelectorAll(tag)].filter((e) => {
-      const t = (e.innerText || e.textContent || "").trim();
-      return t && (genau ? t === txt : t.includes(txt));
-    }).sort((a, b) => (a.innerText || "").length - (b.innerText || "").length);
-    if (!els[0]) return false;
-    els[0].scrollIntoView({ block: "center" }); els[0].click(); return true;
-  }, txt, tag, genau);
+/** COMPOSITION, pas duplication : `klickText` (gemeinsam.mjs) clique le plus
+ *  petit element portant le texte ; ici on attend en plus que l'ecran se taise. */
+async function klickTexte(p, txt, opts = {}) {
+  const ok = await klickText(p, txt, opts);
   if (ok) await stabil(p);
   return ok;
 }
@@ -159,9 +191,16 @@ const nav = await puppeteer.launch({
 
 const rapport = { am: new Date().toISOString(), rolle: MAIL, erreurs_console: [] };
 
+// 03.09.2026 — hors du `try` pour que le `finally` puisse arracher le semis :
+// `page` (la surface) et `semisGesaet` (le temoin, leve des que P-R08-PHANTOM
+// existe dans le plan de production).
+let page = null;
+let semisGesaet = false;
+let semisGeerntet = false;
+
 try {
   const ctx = await nav.createBrowserContext();
-  const page = await ctx.newPage();
+  page = await ctx.newPage();
   page.on("console", (m) => { if (m.type() === "error") rapport.erreurs_console.push(m.text().slice(0, 300)); });
   page.on("pageerror", (e) => rapport.erreurs_console.push("PAGEERROR " + String(e).slice(0, 300)));
 
@@ -171,14 +210,16 @@ try {
   await page.keyboard.sendCharacter(MAIL);
   await page.focus("input[type=password]");
   await page.keyboard.sendCharacter(pw);
-  await page.evaluate(() => document.querySelector("form button[type=submit]").click());
+  // Nomme, plutot que de dereferencer null dans la page.
+  const okSubmit = await page.evaluate(() => {
+    const b = document.querySelector("form button[type=submit]");
+    if (!b) return false;
+    b.click(); return true;
+  });
+  if (!okSubmit) throw new Error("bouton d'envoi du formulaire de connexion introuvable");
 
-  let dedans = false;
-  for (let i = 0; i < 40 && !dedans; i++) {
-    await warten(1000);
-    dedans = await page.evaluate(() => document.body.innerText.includes("Mein Konto"));
-  }
-  if (!dedans) throw new Error("connexion einsatzleiter : le menu ne s'est jamais rendu");
+  // n°387 — on attend le FAIT (dernier groupe du menu), pas 40 s de duree.
+  if (!await wartenAufMenue(page, 45)) throw new Error("connexion einsatzleiter : le menu ne s'est jamais rendu");
 
   await klickTexte(page, "PLANUNG");
   await warten(500);
@@ -239,8 +280,16 @@ try {
     };
   });
 
-  // Le nom, tape comme un homme le tape.
-  await page.evaluate(() => { const i = document.querySelector("[id^='kasten-'] .k2-name"); i.focus(); });
+  // Le nom, tape comme un homme le tape. Le champ est NOMME s'il manque.
+  const okNom = await page.evaluate(() => {
+    const i = document.querySelector("[id^='kasten-'] .k2-name");
+    if (!i) return false;
+    i.focus(); return true;
+  });
+  if (!okNom) throw new Error("champ .k2-name du Kasten neuf introuvable (App.jsx l.3371)");
+  // Le temoin se leve AVANT la frappe : des la premiere lettre le semis
+  // existe dans le plan, et le `finally` doit pouvoir l'arracher.
+  semisGesaet = true;
   await page.keyboard.type(NOM_SEMIS, { delay: 40 });
   await stabil(page);
 
@@ -277,6 +326,36 @@ try {
   }
 
   // ---------------- ACTE 3 · RENDRE LE SOL ----------------
+  await solZurueckgeben();
+} catch (e) {
+  rapport.ERREUR = String((e && e.stack) || e);
+  process.exitCode = 1;
+} finally {
+  // 03.09.2026 — LE SOL SE REND MEME QUAND LA SONDE MEURT.
+  if (semisGesaet && !semisGeerntet) {
+    try {
+      await solZurueckgeben();
+      rapport.sol_rendu_par_finally = true;
+    } catch (e2) {
+      rapport.SOL_NON_RENDU = String((e2 && e2.stack) || e2);
+      rapport.SOL_NON_RENDU_AVERTISSEMENT =
+        `le semis ${NOM_SEMIS} vit peut-etre encore dans le Wochenplan de production — a supprimer a la main (mot LÖSCHEN)`;
+      process.exitCode = 1;
+    }
+  }
+  await nav.close();
+}
+
+const cible = join(REPO, "docs", "AUTOPILOT", "V10", "R08-PHANTOMKARTE.json");
+writeFileSync(cible, JSON.stringify(rapport, null, 2), "utf8");
+console.log(JSON.stringify(rapport, null, 2));
+
+/** ARRACHER LE SEMIS par la cascade normale (le mot LÖSCHEN est exige),
+ *  puis relire le sol. Idempotente par `semisGeerntet` : appelee sur le
+ *  chemin normal ET par le `finally` quand celui-la n'y est pas arrive. */
+async function solZurueckgeben() {
+  if (!page || semisGeerntet) return;
+  semisGeerntet = true;
   const okCroix = await page.evaluate((nom) => {
     const carte = [...document.querySelectorAll(".wm-card")].find((c) => (c.innerText || "").includes(nom));
     const x = carte && carte.querySelector(".wm-del");
@@ -320,12 +399,4 @@ try {
 
   // Contre-epreuve : l'heritee n'a pas bouge.
   rapport.acte3_heritee_intacte = await planLesen(page, NOM_HERITE);
-} catch (e) {
-  rapport.ERREUR = String((e && e.stack) || e);
-} finally {
-  await nav.close();
 }
-
-const cible = join(process.cwd(), "docs", "AUTOPILOT", "V10", "R08-PHANTOMKARTE.json");
-writeFileSync(cible, JSON.stringify(rapport, null, 2), "utf8");
-console.log(JSON.stringify(rapport, null, 2));

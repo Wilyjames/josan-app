@@ -22,6 +22,13 @@
 //  que l'ecran se comporte bien — c'est un PREALABLE, jamais un verdict
 //  (« un banc n'est pas un navigateur », et un bundle non plus).
 //
+//  ETAT AU 03.09.2026. Deux temoins : n406 (28.08, au site d'appel) et
+//  Q27 (02.09, une chaine litterale cherchee dans le module entier). Un
+//  temoin se PERIME : quand la ligne de source qu'il cite disparait, il
+//  ne prouve plus rien et se remplace — chacun nomme donc sa source.
+//  Chaque telechargement porte sa borne de temps et refuse une reponse
+//  qui n'est pas 2xx : une page de panne n'est pas un build.
+//
 //  Usage : node scripts/v10/oeil/produktion-build-probe.mjs
 // ============================================================
 import { writeFileSync } from "node:fs";
@@ -60,29 +67,71 @@ const ZEUGEN = [
     avant: "le bouton est un <button> litteral — build d'AVANT le correctif n°406",
     apres: "la porte de lecture est un composant (LeseKnopf, role=button) — build D'APRES le correctif n°406",
   },
+  {
+    // 03.09 — UN TEMOIN DE LA NUIT DU 02.09. Q27 (« le TÜV expire se
+    // signale, jamais ne refuse ») ajoute UNE chose et une seule au produit :
+    // le label de choix d'un vehicule porte son avertissement.
+    //   src/modules/fuhrpark/logic.js, fahrzeugAuswahlLabel :
+    //     `${basis} — ⚠ ${TUEV_ABGELAUFEN_MARKE}`
+    // La minification renomme tout sauf les chaines : le fragment «  — ⚠  »
+    // survit tel quel, ou qu'il atterrisse dans le module. On cherche donc
+    // dans le MODULE ENTIER (ganze_datei), pas autour de l'ancre : le
+    // template est coupe en morceaux que le compilateur peut eloigner.
+    // L'ancre, elle, est le nom de la marque, present dans les deux builds.
+    nom: "q27-tuev-im-auswahllabel",
+    ancre: "TÜV abgelaufen",
+    ganze_datei: true,
+    marque: /— ⚠ /,
+    avant: "aucun label de choix ne porte l'avertissement — build d'AVANT Q27 (02.09)",
+    apres: "le label de choix d'un vehicule porte « — ⚠ TÜV abgelaufen » — build D'APRES Q27 (02.09)",
+  },
 ];
 
 const rapport = { am: new Date().toISOString(), base: BASE, dateien: [], zeugen: {} };
 
-const seite = await (await fetch(BASE)).text();
+// 03.09 — UNE SONDE QUI PEND N'EST PAS UNE SONDE. `fetch` sans horloge
+// attend indefiniment un hote muet : la serie perdait un mesureur entier
+// sur une production injoignable, sans un mot. Chaque appel porte donc sa
+// borne, et le motif se dit au lieu de se subir. Meme raison pour `ok` :
+// une page d'erreur 502 est du texte, elle aurait ete lue comme un build
+// sans modules et aurait accuse le deploiement.
+const HOLEN_MS = 20000;
+async function holen(url, quoi) {
+  let r;
+  try { r = await fetch(url, { signal: AbortSignal.timeout(HOLEN_MS) }); }
+  catch (e) { throw new Error(`${quoi} injoignable (${url}) : ${e && (e.name === "TimeoutError" ? `pas de reponse en ${HOLEN_MS / 1000} s` : e.message)}`); }
+  if (!r.ok) throw new Error(`${quoi} repond HTTP ${r.status} (${url}) — ce n'est pas un build, c'est une panne.`);
+  return r.text();
+}
+
+const seite = await holen(BASE, "la page servie");
 const quellen = [...seite.matchAll(/src="([^"]+\.js)"/g)].map((m) => m[1]);
 if (!quellen.length) throw new Error("aucun module JavaScript trouve dans la page servie");
 
 for (const q of quellen) {
   const url = q.startsWith("http") ? q : new URL(q, BASE).href;
-  const code = await (await fetch(url)).text();
+  const code = await holen(url, "un module servi");
   rapport.dateien.push({ url, groesse: code.length });
   for (const z of ZEUGEN) {
     const i = code.indexOf(z.ancre);
     if (i < 0) continue;
-    const kontext = code.slice(Math.max(0, i - z.fenetre), i + 80);
+    // Deux formes de temoin : la marque se cherche AUTOUR de l'ancre (le
+    // site d'appel, quand c'est lui qui distingue les builds), ou dans le
+    // MODULE ENTIER quand la marque est une chaine litterale que la
+    // minification deplace mais ne detruit pas.
+    const kontext = z.ganze_datei ? code : code.slice(Math.max(0, i - z.fenetre), i + 80);
     const getroffen = z.marque.test(kontext);
+    // Une ancre peut vivre dans PLUSIEURS modules (le catalogue i18n porte
+    // les memes chaines que le composant). Un temoin trouve ne se laisse
+    // donc pas ecraser par un module suivant qui ne porte que l'ancre :
+    // le premier module qui montre la marque a dit le vrai.
+    if (!getroffen && rapport.zeugen[z.nom] && rapport.zeugen[z.nom].marke_da) continue;
     rapport.zeugen[z.nom] = {
       datei: url,
       gefunden: true,
       marke_da: getroffen,
       lesart: getroffen ? z.apres : z.avant,
-      kontext: kontext.slice(-260),
+      kontext: (z.ganze_datei ? code.slice(Math.max(0, i - 120), i + 140) : kontext).slice(-260),
     };
   }
 }

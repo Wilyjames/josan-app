@@ -15,6 +15,32 @@
 //  bout sans qu'un octet ne se depose. Une table SANS filet ne se joue
 //  jamais : l'INSERT y ferait naitre une ligne pour de bon.
 //
+//  03.09.2026 — DEUX AVEUGLEMENTS DE L'INSTRUMENT, MESURES ET FERMES.
+//  (1) UNE INSTRUCTION, PLUSIEURS COLONNES. Postgres pose plusieurs
+//  colonnes en un seul `alter table` separe par des virgules, et le depot
+//  s'en sert : 20260717360000_ln_rechnung_zeitraum.sql l.320-324 pose
+//  quatre colonnes de `rechnungen` d'un coup. L'ancienne lecture prenait
+//  la PREMIERE colonne puis avalait tout le reste de l'instruction comme
+//  sa definition — `von_datum` heritait du `not null default false` de
+//  `source_ausgang`, trois colonnes sur quatre disparaissaient. Un filet
+//  pouvait ainsi etre annonce sur une colonne qui n'en portait pas : la
+//  sonde aurait joue une table SANS filet, et une ligne serait nee.
+//  Chaque instruction est desormais decoupee a la virgule de premier
+//  niveau, action par action.
+//  (2) L'ORDRE DANS LE FICHIER. Les actes etaient rejoues par CATEGORIE
+//  (toutes les creations, puis tous les ajouts, puis les alter, puis les
+//  suppressions) — un `drop` ecrit AVANT un `create` du meme nom dans le
+//  meme fichier s'appliquait APRES lui. Le depot d'aujourd'hui n'a pas ce
+//  cas, mais la doctrine du fichier est de rejouer les migrations DANS
+//  L'ORDRE : les actes sont maintenant tries par leur position.
+//
+//  PORTEE : les 53 migrations du 03.09.2026 (les deux dernieres posees le
+//  02.09 : 20260902180000 droit d'ecrire state:verwaltung, 20260902190000
+//  l'Einsatzleitung lit la paie) ne portent que des `insert` et des
+//  fonctions — elles ne changent aucun filet. La garde des migrations est
+//  a 53 ; scripts/v10/balayage/migration-anwenden.mjs applique une
+//  migration nommee.
+//
 //  Usage :
 //    node scripts/v10/balayage/filet-not-null.mjs           (tableau)
 //    node scripts/v10/balayage/filet-not-null.mjs --json    (pour une sonde)
@@ -56,6 +82,19 @@ function corpsApres(sql, depuis) {
   return null;
 }
 
+/** 03.09.2026 — La fin d'une instruction : le premier `;` hors
+ *  parentheses. Un `numeric(12,2)` ou un `references t (id)` n'en porte
+ *  pas, mais on ne se laisse pas surprendre par une parenthese ouverte. */
+function finInstruction(sql, depuis) {
+  let profondeur = 0;
+  for (let i = depuis; i < sql.length; i++) {
+    if (sql[i] === "(") profondeur++;
+    else if (sql[i] === ")") profondeur--;
+    else if (sql[i] === ";" && profondeur <= 0) return i;
+  }
+  return sql.length;   // derniere instruction d'un fichier sans `;` final
+}
+
 export function filetsDuDepot() {
   const tables = {};   // nom -> { colonne -> { notNull, aDefaut } }
   const fichiers = readdirSync(dossier).filter((f) => f.endsWith(".sql")).sort();
@@ -67,60 +106,93 @@ export function filetsDuDepot() {
       .replace(/--[^\n]*/g, "")
       .replace(/\/\*[\s\S]*?\*\//g, "");
 
+    // 03.09.2026 : on RASSEMBLE d'abord les actes avec leur position, on
+    // les rejoue ensuite dans l'ordre du fichier — jamais par categorie.
+    const actes = [];
+    let m;
+
     // ---- create table ----
     const creation = /create\s+table\s+(?:if\s+not\s+exists\s+)?public\.([a-z0-9_]+)/gi;
-    let m;
-    while ((m = creation.exec(sql))) {
-      const nom = m[1];
-      // Une PARTITION n'a pas de colonnes propres : elle herite de sa
-      // table mere, et le reseau ne la connait pas sous son nom.
-      if (/partition\s+of/i.test(sql.slice(m.index, m.index + 200))) continue;
-      const bloc = corpsApres(sql, m.index);
-      if (!bloc) continue;
-      // `if not exists` : une seconde creation ne redefinit rien.
-      if (tables[nom]) continue;
-      const cols = {};
-      for (const piece of morceaux(bloc.corps)) {
-        if (CONTRAINTE.test(piece)) continue;
-        const col = (piece.match(/^"?([a-z0-9_]+)"?/i) || [])[1];
-        if (!col) continue;
-        const estCle = /\bprimary\s+key\b/i.test(piece);          // primary key => not null
-        const aDefaut = /\bdefault\b/i.test(piece)
-          || /\b(generated|serial|bigserial|identity)\b/i.test(piece);
-        cols[col] = { notNull: /\bnot\s+null\b/i.test(piece) || estCle, aDefaut };
-      }
-      tables[nom] = cols;
-    }
+    while ((m = creation.exec(sql))) actes.push({ ou: m.index, genre: "creer", table: m[1], depuis: m.index });
 
-    // ---- alter table ... add column ----
-    const ajout = /alter\s+table\s+(?:if\s+exists\s+)?public\.([a-z0-9_]+)\s+add\s+column\s+(?:if\s+not\s+exists\s+)?"?([a-z0-9_]+)"?([^;]*);/gi;
-    while ((m = ajout.exec(sql))) {
-      const [, t, col, reste] = m;
-      if (!tables[t]) tables[t] = {};
-      if (tables[t][col]) continue;
-      tables[t][col] = {
-        notNull: /\bnot\s+null\b/i.test(reste),
-        aDefaut: /\bdefault\b/i.test(reste) || /\bgenerated\b/i.test(reste),
-      };
-    }
-
-    // ---- alter column : le relachement et le durcissement ----
-    const alterCol = /alter\s+table\s+(?:if\s+exists\s+)?public\.([a-z0-9_]+)\s+alter\s+column\s+"?([a-z0-9_]+)"?\s+(drop\s+not\s+null|set\s+not\s+null|drop\s+default|set\s+default)/gi;
-    while ((m = alterCol.exec(sql))) {
-      const [, t, col, acte] = m;
-      if (!tables[t] || !tables[t][col]) continue;
-      const a = acte.toLowerCase().replace(/\s+/g, " ");
-      if (a === "drop not null") tables[t][col].notNull = false;
-      if (a === "set not null") tables[t][col].notNull = true;
-      if (a === "drop default") tables[t][col].aDefaut = false;
-      if (a === "set default") tables[t][col].aDefaut = true;
-    }
-
-    // ---- drop table / drop column ----
+    // ---- drop table ----
     const suppr = /drop\s+table\s+(?:if\s+exists\s+)?public\.([a-z0-9_]+)/gi;
-    while ((m = suppr.exec(sql))) delete tables[m[1]];
-    const supprCol = /alter\s+table\s+(?:if\s+exists\s+)?public\.([a-z0-9_]+)\s+drop\s+column\s+(?:if\s+exists\s+)?"?([a-z0-9_]+)"?/gi;
-    while ((m = supprCol.exec(sql))) { if (tables[m[1]]) delete tables[m[1]][m[2]]; }
+    while ((m = suppr.exec(sql))) actes.push({ ou: m.index, genre: "supprimerTable", table: m[1] });
+
+    // ---- alter table : UNE instruction, PLUSIEURS actions separees par
+    //      des virgules (`add column a …, add column b …;`). On decoupe.
+    const alter = /alter\s+table\s+(?:only\s+)?(?:if\s+exists\s+)?public\.([a-z0-9_]+)\s+/gi;
+    while ((m = alter.exec(sql))) {
+      const t = m[1];
+      const fin = finInstruction(sql, m.index + m[0].length);
+      for (const action of morceaux(sql.slice(m.index + m[0].length, fin))) {
+        actes.push({ ou: m.index, genre: "action", table: t, action });
+      }
+    }
+
+    actes.sort((a, b) => a.ou - b.ou);
+
+    for (const acte of actes) {
+      if (acte.genre === "creer") {
+        // Une PARTITION n'a pas de colonnes propres : elle herite de sa
+        // table mere, et le reseau ne la connait pas sous son nom.
+        if (/partition\s+of/i.test(sql.slice(acte.depuis, acte.depuis + 200))) continue;
+        const bloc = corpsApres(sql, acte.depuis);
+        if (!bloc) continue;
+        // `if not exists` : une seconde creation ne redefinit rien.
+        if (tables[acte.table]) continue;
+        const cols = {};
+        for (const piece of morceaux(bloc.corps)) {
+          if (CONTRAINTE.test(piece)) continue;
+          const col = (piece.match(/^"?([a-z0-9_]+)"?/i) || [])[1];
+          if (!col) continue;
+          const estCle = /\bprimary\s+key\b/i.test(piece);          // primary key => not null
+          const aDefaut = /\bdefault\b/i.test(piece)
+            || /\b(generated|serial|bigserial|identity)\b/i.test(piece);
+          cols[col] = { notNull: /\bnot\s+null\b/i.test(piece) || estCle, aDefaut };
+        }
+        tables[acte.table] = cols;
+        continue;
+      }
+
+      if (acte.genre === "supprimerTable") { delete tables[acte.table]; continue; }
+
+      const t = acte.table;
+      const a = acte.action;
+
+      // ---- add column ----
+      let x = a.match(/^add\s+column\s+(?:if\s+not\s+exists\s+)?"?([a-z0-9_]+)"?([\s\S]*)$/i);
+      if (x) {
+        const [, col, reste] = x;
+        if (!tables[t]) tables[t] = {};
+        if (tables[t][col]) continue;                               // `if not exists`
+        tables[t][col] = {
+          notNull: /\bnot\s+null\b/i.test(reste) || /\bprimary\s+key\b/i.test(reste),
+          aDefaut: /\bdefault\b/i.test(reste) || /\b(generated|serial|bigserial|identity)\b/i.test(reste),
+        };
+        continue;
+      }
+
+      // ---- alter column : le relachement et le durcissement ----
+      x = a.match(/^alter\s+column\s+"?([a-z0-9_]+)"?\s+(drop\s+not\s+null|set\s+not\s+null|drop\s+default|set\s+default)/i);
+      if (x) {
+        const [, col, acteCol] = x;
+        if (!tables[t] || !tables[t][col]) continue;
+        const quoi = acteCol.toLowerCase().replace(/\s+/g, " ");
+        if (quoi === "drop not null") tables[t][col].notNull = false;
+        if (quoi === "set not null") tables[t][col].notNull = true;
+        if (quoi === "drop default") tables[t][col].aDefaut = false;
+        if (quoi === "set default") tables[t][col].aDefaut = true;
+        continue;
+      }
+
+      // ---- drop column ----
+      x = a.match(/^drop\s+column\s+(?:if\s+exists\s+)?"?([a-z0-9_]+)"?/i);
+      if (x && tables[t]) delete tables[t][x[1]];
+      // Tout le reste (add constraint, enable row level security, owner to…)
+      // ne touche pas au filet : on le laisse passer SANS l'avaler en
+      // silence — il n'y a rien a en apprendre pour un `not null`.
+    }
   }
 
   const out = {};

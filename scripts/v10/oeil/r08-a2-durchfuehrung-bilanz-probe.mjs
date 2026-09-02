@@ -4,7 +4,7 @@
 //  SESSION NAVIGATEUR CONTINUE (lecon de K-0448/K-0463 : jamais reprendre
 //  entre deux sessions/rechargements separes sur un fixture partage).
 //
-//  CONSTAT PREALABLE (ce tick) : la Bestaetigung fermee par K-0384 a ete
+//  CONSTAT PREALABLE (02.09, tick d'origine) : la Bestaetigung fermee par K-0384 a ete
 //  PERDUE — K-0448 a detruit puis recree le Kasten Samstag de
 //  P-R08-BAUSTELLE en testant le chemin OK de l'entree 28, et sa
 //  restauration n'a repose QUE le Kasten et son adresse, jamais le
@@ -20,10 +20,33 @@
 //  PLANUNG -> Wochenbilanz -> lecture du nom.
 //
 //  Usage : node scripts/v10/oeil/r08-a2-durchfuehrung-bilanz-probe.mjs
+//
+//  ADAPTATION 03.09.2026 (nuit, tick oeil-45), apres les 32 mesureurs et
+//  les 45 reparateurs du 02.09 (245 defauts, 73 graves, K-1452..K-1524 ;
+//  dossier des regles clos par K-1542) :
+//   · Q25 — « + Mitarbeiter » NE PRE-CHOISIT PLUS de nom (la carte de la
+//     mosaique affiche desormais « (offen) », App.jsx l. 2127). La ligne
+//     ajoutee arrive donc VIDE : la sonde ne prend plus le champ par un
+//     calcul d'indice (`inps[length - 2]`, faux des qu'une autre ligne
+//     existait), elle prend le DERNIER champ « gemeldet » RESTE VIDE et
+//     refuse d'ecraser un nom pose par quelqu'un d'autre.
+//   · Le champ « Suchen — Baustelle » etait pose sans verifier qu'il
+//     existe : absent, l'evaluate levait un TypeError anonyme au lieu de
+//     nommer la cause.
+//   · Le jeton d'ecluse n'etait rendu que par le gestionnaire `exit` ; il
+//     l'est aussi dans le `finally`, avec une fermeture de navigateur qui
+//     ne peut plus garder le Chrome verrouille pour la nuit.
+//   · Les captures s'ecrivaient sous process.cwd() (chemin relatif, meme
+//     famille que K-0997) : elles sont ancrees sur le depot.
+//   · Le script sortait en 0 meme quand le verdikt etait faux : il pose
+//     desormais process.exitCode.
+//  Aucune date en dur ici : la semaine lue est celle de l'ecran (banc
+//  v10.keine-sonde-friert-ein-datum-ein).
 // ============================================================
 import puppeteer from "puppeteer-core";
 import { execFileSync } from "node:child_process";
-import { join } from "node:path";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
 import { chromePfad } from "../gemeinsam.mjs";
 import { nimmWennFrei, gib } from "../moteur/schleuse.mjs";
@@ -35,6 +58,11 @@ for (const ev of ["exit", "SIGINT", "SIGTERM"]) {
   process.on(ev, () => { try { gib("CHROME", MOI_CHROME); } catch { /* la maison a disparu */ } });
 }
 
+// 03.09 (oeil-45) : les captures s'ecrivaient la ou le shell se trouvait.
+// Elles sont ancrees sur le depot par import.meta.url — jamais un chemin
+// relatif (K-0997 : R08/ et UserswilfrJosanV10profil/ nes de cet oubli).
+const ici = dirname(fileURLToPath(import.meta.url));
+const BILDER = join(ici, "..", "..", "..", "docs", "AUTOPILOT", "V10");
 const COFFRE = join(homedir(), "JosanV10", "rollen-konten.credential.xml");
 const MAIL = "p-rolle-einsatzleiter@josan-test.invalid";
 const NOM_BAUSTELLE = "P-R08-BAUSTELLE";
@@ -52,7 +80,8 @@ function geheimnis() {
 }
 
 const warten = (ms) => new Promise((r) => setTimeout(r, ms));
-const bild = (p, datei) => p.screenshot({ path: datei, type: "jpeg", quality: 80 });
+const bild = (p, datei) => p.screenshot({ path: join(BILDER, datei), type: "jpeg", quality: 80 })
+  .catch(() => { /* une capture ratee n'annule pas une mesure reussie */ });
 
 async function klickTexte(p, txt, { tag = "button, a, [role=button], [role=tab], li, div[onclick], summary, label", genau = false } = {}) {
   return p.evaluate((txt, tag, genau) => {
@@ -119,11 +148,17 @@ try {
   await warten(500);
   await klickTexte(page, "Wochenplan", { genau: false });
   await warten(1200);
-  await page.evaluate((placeholderBit, valeur) => {
+  // 03.09 (oeil-45) : sans ce garde-fou, un champ de recherche renomme
+  // faisait lever un TypeError anonyme dans la page ; on nomme la cause.
+  const rechercheOk = await page.evaluate((placeholderBit, valeur) => {
     const inp = [...document.querySelectorAll("input")].find((i) => (i.placeholder || "").includes(placeholderBit));
+    if (!inp) return false;
     const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
     setter.call(inp, valeur); inp.dispatchEvent(new Event("input", { bubbles: true }));
+    return true;
   }, "Suchen — Baustelle", NOM_BAUSTELLE);
+  constats.recherche_baustelle = rechercheOk;
+  if (!rechercheOk) throw new Error("champ « Suchen — Baustelle » introuvable au Wochenplan");
   await warten(1200);
 
   const ouverte = await page.evaluate((nom) => {
@@ -145,9 +180,17 @@ try {
     constats.ligne_ajoutee = ligneAjoutee;
     if (!ligneAjoutee) throw new Error("bouton + Mitarbeiter introuvable");
     await warten(900);
+    // Q25 (02.09) : « + Mitarbeiter » ne pre-choisit plus de nom — la
+    // ligne naît VIDE et la carte de la mosaique affiche « (offen) ».
+    // L'ancien `inps[inps.length - 2]` supposait que la derniere paire
+    // (gemeldet, abgerechnet) etait forcement la ligne neuve : faux des
+    // qu'une autre ligne existe, et cela ECRASAIT un nom deja pose. On
+    // prend le dernier champ « gemeldet » RESTE VIDE, jamais un plein.
     const nomOk = await page.evaluate((val) => {
       const inps = [...document.querySelectorAll('#k2-detail input[list="k2-manames"]')];
-      const inp = inps[inps.length - 2]; // "gemeldet"
+      const gemeldet = inps.filter((_, i) => i % 2 === 0); // gemeldet, puis abgerechnet
+      const vides = gemeldet.filter((i) => !(i.value || "").trim());
+      const inp = vides[vides.length - 1];
       if (!inp) return false;
       const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
       setter.call(inp, val);
@@ -156,7 +199,8 @@ try {
       return true;
     }, CANDIDAT);
     constats.nom_pose_ok = nomOk;
-    if (!nomOk) throw new Error("champ Gemeldet als introuvable");
+    if (!nomOk) throw new Error("aucun champ « Gemeldet als » VIDE apres « + Mitarbeiter » "
+      + "(Q25 : la ligne devrait naitre vide, la carte affichant « (offen) »)");
     await warten(1500);
   } else {
     constats.deja_pose = true;
@@ -356,11 +400,18 @@ try {
     bilanz_nomme_le_candidat: ligneBilanz.trouve,
   };
 
-  console.log(JSON.stringify(constats, null, 2));
+  // 03.09 (oeil-45) : le script sortait en 0 quand le verdikt etait faux
+  // — un moteur qui ne lit que le code de sortie prenait une chaine
+  // cassee pour une chaine verte.
+  if (!Object.values(constats.verdikt).every(Boolean)) process.exitCode = 1;
 } catch (e) {
   constats.erreur = String((e && e.message) || e);
-  console.log(JSON.stringify(constats, null, 2));
   process.exitCode = 1;
 } finally {
-  await nav.close();
+  // Le jeton d'ecluse est rendu ICI aussi (pas seulement par le
+  // gestionnaire `exit`) : un nav.close() qui leve ne doit pas laisser le
+  // Chrome verrouille pour toute la nuit.
+  try { await nav.close(); } catch { /* navigateur deja mort */ }
+  gib("CHROME", MOI_CHROME);
+  console.log(JSON.stringify(constats, null, 2));
 }

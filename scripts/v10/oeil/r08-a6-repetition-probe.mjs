@@ -3,7 +3,7 @@
 //
 //  Ce que le dossier R08 n'avait encore jamais joue : le meme nom pose
 //  deux fois le meme jour dans le meme Kasten (le detecteur `dayCount`/
-//  `doppelt`, App.jsx l.2502+3270+3719, existe et n'avait jamais ete vu
+//  `doppelt`, App.jsx l.2576+3463+3945/3954, existe et n'avait jamais ete vu
 //  a l'ecran depuis ce dossier) ; le double-clic sur « + Mitarbeiter »
 //  (race d'ecriture, meme famille que n401/n402 trouves en R07/A6) ; le
 //  double-clic sur la croix de suppression d'une ligne ; F5 juste apres
@@ -14,15 +14,43 @@
 //  SEMIS ISOLE : P-R08-A6, jamais P-R08-BAUSTELLE (l'heritee reste un
 //  temoin fige de n400, K-0152 l'a dit explicitement). Nettoyage complet
 //  en fin de script, quoi qu'il arrive (finally), par la meme cascade
-//  que r08-phantomkarte-probe.mjs (croix .wm-del, mot LÖSCHEN).
+//  que r08-phantomkarte-probe.mjs (croix .wm-del, mot lu dans la boite).
+//
+//  03.09.2026 — ADAPTATION (tick oeil-48). Defauts d'INSTRUMENT corriges,
+//  trouves en relisant src/ tel qu'il est cette nuit :
+//   · ACTE 3 posait le nom du temoin a l'index `lignesAvantF5.length` — une
+//     ligne APRES la derniere (les lignes etaient deja relues APRES l'ajout) :
+//     `tr` valait undefined, `taperNomLigne` rendait false, personne ne le
+//     regardait, et le F5 mesurait un temoin JAMAIS ECRIT. Index corrige a
+//     `length - 1`, et TOUS les retours de pose sont verifies ;
+//   · `lireLignes` prenait le premier `.wchip.amber` de la ligne pour le chip
+//     « Doppel: » — or les avertissements ArbZG portent la MEME classe
+//     (App.jsx l.3954, `title="Arbeitszeitgesetz"`). Une ligne sans doublon
+//     mais avec un avertissement horaire rendait un faux « doppel_chip ».
+//     Le chip du doublon est desormais reconnu par son title (celui d'ArbZG
+//     est ecarte) et les chips ArbZG sont comptes a part ;
+//   · le mot de la boite de suppression etait ecrit en dur (« LÖSCHEN ») ; la
+//     boite le TRADUIT (App.jsx l.2875) et l'affiche dans le placeholder de
+//     son champ (Bestaetigen.jsx l.120-124) — on le lit a l'ecran ;
+//   · cliches et rapport partaient en chemin RELATIF / `process.cwd()`
+//     (famille K-0997) : tout est ancre sur le depot via import.meta.url ;
+//   · Q25 : « + Mitarbeiter » ne pre-choisit plus 100 SI — une ligne neuve
+//     s'affiche « (offen) » sur la carte (App.jsx l.2127+3190-3199). Le
+//     double-clic de l'ACTE 2 se voit donc AUSSI a l'ecran : le nombre de
+//     « (offen) » de la carte est releve.
 // ============================================================
 import puppeteer from "puppeteer-core";
 import { execFileSync } from "node:child_process";
-import { join } from "node:path";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
 import { writeFileSync } from "node:fs";
 import { chromePfad } from "../gemeinsam.mjs";
 
+// 03.09.2026 — le depot se calcule depuis le fichier, jamais depuis le cwd :
+// un chemin relatif fabrique des dossiers a la racine (K-0997).
+const ici = dirname(fileURLToPath(import.meta.url));
+const repo = join(ici, "..", "..", "..");
 const COFFRE = join(homedir(), "JosanV10", "rollen-konten.credential.xml");
 const MAIL = "p-rolle-einsatzleiter@josan-test.invalid";
 const NOM = "P-R08-A6";
@@ -40,7 +68,7 @@ function geheimnis() {
 }
 
 const warten = (ms) => new Promise((r) => setTimeout(r, ms));
-const bild = (p, datei) => p.screenshot({ path: datei, type: "jpeg", quality: 80 });
+const bild = (p, datei) => p.screenshot({ path: join(repo, datei), type: "jpeg", quality: 80 });
 
 async function stabil(p, { maxS = 25, minMs = 700 } = {}) {
   await warten(minMs);
@@ -161,7 +189,7 @@ async function taperNomLigne(page, index, valeur) {
   // marchent deja (r08-test23-team-vortag-probe.mjs, r07-a2-planbar-kette-
   // probe.mjs) : cibler la ligne <tr> par sa POSITION, puis son PREMIER
   // input[list=k2-manames] (colonne "gemeldet", toujours avant "abgerechnet"
-  // dans le DOM, App.jsx l.3728-3729) -- independant de toute langue.
+  // dans le DOM, App.jsx l.3954-3955) -- independant de toute langue.
   //
   // CAUSE REELLE (trouvee par CE tick, en lisant darfEingeplantWerden/n343,
   // src/modules/einsatzsteuerung/logic.js l.319+) : la porte (entree 171)
@@ -175,6 +203,16 @@ async function taperNomLigne(page, index, valeur) {
   // fait en choisissant l'option de la datalist) est un SEUL depot de la
   // valeur COMPLETE, en une fois -- exactement le pattern deja eprouve par
   // r08-test23-team-vortag-probe.mjs (l.173-178).
+  //
+  // 03.09.2026 — CE PARAGRAPHE RACONTE UN ETAT DISPARU, il est tenu a jour :
+  // n°423 (K-0263) a REPARE cette porte. Un prefixe strict d'un nom connu
+  // n'est plus un inconnu -- `setP` sort sans juger (App.jsx :
+  // `if(f==="gemeldet"&&clean(v)&&istNamensPraefix(data.stammdaten,v))return;`)
+  // et le champ garde le texte tape (StabilesFeld, App.jsx l.3954). La frappe
+  // caractere par caractere d'un nom VALIDE aboutit donc aujourd'hui. Le
+  // depot unique reste le geste choisi ici : c'est celui de l'utilisateur qui
+  // prend l'option de la datalist, et il fait juger la porte UNE fois, sur le
+  // nom entier -- ce que ce tick mesure.
   return page.evaluate((index, valeur) => {
     const k = document.querySelector("[id^='kasten-']");
     if (!k) return false;
@@ -200,14 +238,33 @@ async function lireLignes(page) {
     if (!table) return [];
     return [...table.querySelectorAll("tbody tr")].map((tr) => {
       const inp = tr.querySelector("input[list=k2-manames]");
-      const dbl = tr.querySelector(".wchip.amber");
+      // 03.09.2026 — App.jsx l.3954 pose DEUX sortes de `.wchip.amber` sur la
+      // meme cellule : le doublon (title traduit « Am selben Tag mehrfach
+      // eingeplant: … ») et les avertissements ArbZG (title="Arbeitszeitgesetz",
+      // jamais traduit). Prendre le premier venu fabriquait un faux doublon.
+      const ambres = [...tr.querySelectorAll(".wchip.amber")];
+      const arbzg = ambres.filter((c) => (c.getAttribute("title") || "") === "Arbeitszeitgesetz");
+      const dbl = ambres.find((c) => (c.getAttribute("title") || "") !== "Arbeitszeitgesetz") || null;
       return {
         nom: inp ? inp.value : null,
         doppel_chip: dbl ? dbl.textContent.trim() : null,
         doppel_titre: dbl ? dbl.getAttribute("title") : null,
+        arbzg_chips: arbzg.map((c) => c.textContent.trim()),
       };
     });
   });
+}
+
+// Q25 (03.09.2026) — « + Mitarbeiter » ne pre-choisit plus 100 SI : une ligne
+// sans nom s'affiche « (offen) » sur la carte du mosaique (App.jsx l.2127).
+// Compter ces « (offen) » rend VISIBLE a l'ecran la ligne de trop d'un
+// double-clic, sans passer par state:wa.
+async function offenAufKarte(page, nom) {
+  return page.evaluate((nom) => {
+    const carte = [...document.querySelectorAll(".wm-card")].find((c) => (c.innerText || "").includes(nom));
+    if (!carte) return null;
+    return (carte.innerText.match(/\(offen\)/g) || []).length;
+  }, nom);
 }
 
 let ctx, page;
@@ -249,14 +306,16 @@ try {
   rapport.jour_actif_apres_toggle = await page.evaluate(() => [...document.querySelectorAll("[id^='kasten-'] .daychip")].filter((c) => c.classList.contains("on")).map((c) => c.textContent.trim()));
 
   // ---- ACTE 1 · LE MEME NOM DEUX FOIS LE MEME JOUR ----
+  // 03.09.2026 — chaque pose est VERIFIEE : une pose muette (ligne absente)
+  // faisait mesurer un doublon qui n'avait jamais ete ecrit.
   if (!await ajouterMitarbeiter(page)) throw new Error("+ Mitarbeiter (ligne 1) introuvable");
   await stabil(page);
-  await taperNomLigne(page, 0, CANDIDAT);
+  if (!await taperNomLigne(page, 0, CANDIDAT)) throw new Error("pose du nom (ligne 1) impossible : ligne ou champ absent");
   await stabil(page);
 
   if (!await ajouterMitarbeiter(page)) throw new Error("+ Mitarbeiter (ligne 2) introuvable");
   await stabil(page);
-  await taperNomLigne(page, 1, CANDIDAT);
+  if (!await taperNomLigne(page, 1, CANDIDAT)) throw new Error("pose du nom (ligne 2) impossible : ligne ou champ absent");
   await stabil(page);
 
   rapport.acte1_lignes = await lireLignes(page);
@@ -272,13 +331,22 @@ try {
   const apresRace = (await planLesen(page, NOM)).treffer[0];
   rapport.acte2_pers_apres = apresRace ? apresRace.pers.length : null;
   rapport.acte2_delta_attendu_2 = (rapport.acte2_pers_apres - rapport.acte2_pers_avant);
+  rapport.acte2_lignes = await lireLignes(page);
+  // Q25 : la ligne de trop se voit sur la carte, en « (offen) ».
+  rapport.acte2_offen_sur_la_carte = await offenAufKarte(page, NOM);
   await bild(page, "r08-a6-p2-apres-double-clic-add.jpeg");
 
   // ---- ACTE 3 · F5 JUSTE APRES UNE POSE (temoin frais, jour deja actif) ----
   if (!await ajouterMitarbeiter(page)) throw new Error("+ Mitarbeiter (temoin F5) introuvable");
   await stabil(page);
   const lignesAvantF5 = await lireLignes(page);
-  await taperNomLigne(page, lignesAvantF5.length, TEMOIN_F5);
+  // 03.09.2026 — les lignes sont relues APRES l'ajout : la ligne neuve est la
+  // DERNIERE, d'index length-1. L'ancien `lignesAvantF5.length` visait une
+  // ligne inexistante, `taperNomLigne` rendait false sans etre lu, et le F5
+  // mesurait un temoin jamais ecrit — l'acte 3 ne prouvait rien.
+  if (!await taperNomLigne(page, lignesAvantF5.length - 1, TEMOIN_F5))
+    throw new Error("pose du temoin F5 impossible : ligne " + (lignesAvantF5.length - 1) + " absente");
+  rapport.acte3_lignes_avant_reload = await lireLignes(page);
   // relecture immediate, sans attente supplementaire : c'est le point
   // dur d'un F5, l'ecriture doit avoir eu lieu au fil de la frappe.
   rapport.acte3_avant_reload = await planLesen(page, NOM);
@@ -359,18 +427,31 @@ try {
     }).catch(() => null);
     rapport.nettoyage_boite = boite;
     if (boite && boite.exige_un_mot) {
-      await page.evaluate(() => {
-        const inp = document.querySelector(".modal-bg .modal input[placeholder]");
+      // 03.09.2026 — le mot exige est TRADUIT (App.jsx l.2875 `wort:tt("LÖSCHEN")`)
+      // et la boite l'affiche elle-meme dans le placeholder de son champ
+      // (Bestaetigen.jsx l.120-124, seul champ en autocapitalize="characters").
+      // L'ecrire en dur laissait un sol SALE des que la session n'etait pas
+      // en allemand — on recopie le mot que la boite montre.
+      rapport.nettoyage_mot = await page.evaluate(() => {
+        const m = document.querySelector(".modal-bg .modal");
+        const inp = m && (m.querySelector('input[autocapitalize="characters"]')
+          || [...m.querySelectorAll("input[placeholder]")].pop());
+        if (!inp) return null;
+        const mot = inp.getAttribute("placeholder") || "";
         const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
-        setter.call(inp, "LÖSCHEN"); inp.dispatchEvent(new Event("input", { bubbles: true }));
-      }).catch(() => {});
+        setter.call(inp, mot); inp.dispatchEvent(new Event("input", { bubbles: true }));
+        return mot;
+      }).catch(() => null);
       await warten(400);
     }
-    await page.evaluate(() => {
+    rapport.nettoyage_bouton_clique = await page.evaluate(() => {
       const m = document.querySelector(".modal-bg .modal");
-      const b = m && [...m.querySelectorAll("button")].find((x) => /löschen|OK/i.test(x.innerText || "") && !x.disabled);
-      if (b) b.click();
-    }).catch(() => {});
+      const boutons = m ? [...m.querySelectorAll("button")].filter((x) => !x.disabled) : [];
+      const b = boutons.find((x) => /löschen|supprim|delete|sil|usu|şterge|OK/i.test(x.innerText || ""))
+        || boutons[boutons.length - 1];
+      if (!b) return false;
+      b.click(); return true;
+    }).catch(() => false);
     await stabil(page).catch(() => {});
     let reste = null;
     for (let i = 0; i < 15; i++) {
@@ -385,6 +466,11 @@ try {
   await nav.close();
 }
 
-const cible = join(process.cwd(), "docs", "AUTOPILOT", "V10", "R08-A6-REPETITION.json");
+const cible = join(repo, "docs", "AUTOPILOT", "V10", "R08-A6-REPETITION.json");
 writeFileSync(cible, JSON.stringify(rapport, null, 2), "utf8");
-console.log(JSON.stringify({ ok: !rapport.ERREUR, cible }, null, 2));
+// 03.09.2026 — le sol non rendu est un incident, pas un detail du rapport :
+// il se voit dans le code de sortie.
+const solRendu = !!(rapport.nettoyage_sol_rendu && rapport.nettoyage_sol_rendu.treffer
+  && !rapport.nettoyage_sol_rendu.treffer.length);
+console.log(JSON.stringify({ ok: !rapport.ERREUR, sol_rendu: solRendu, cible }, null, 2));
+if (rapport.ERREUR || rapport.NETTOYAGE_ERREUR || !solRendu) process.exitCode = 1;

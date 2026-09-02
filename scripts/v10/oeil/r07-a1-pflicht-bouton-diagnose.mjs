@@ -11,18 +11,40 @@
 //  trancher defaut reel vs artefact de sonde (residu du tick mort mal
 //  purge avant la creation, cause de duplicate-name la plus probable).
 //
+//  ------------------------------------------------------------
+//  03.09.2026 — TROIS DEFAUTS D'INSTRUMENT CORRIGES (aucun de l'app) :
+//    · le couloir Chrome partait dans `tmpdir()`. K-0997 a montre ce que
+//      coute un chemin de profil pris ailleurs qu'a la source : des
+//      dossiers fantomes (R08/, UserswilfrJosanV10profil/) nes a la
+//      racine du depot. Un profil se donne en chemin ABSOLU sous
+//      ~/JosanV10/couloirs, et nulle part ailleurs ;
+//    · la capture s'ecrivait en chemin RELATIF — donc dans le repertoire
+//      d'ou l'on lance, jamais deux fois au meme endroit ;
+//    · `pause()` re-ecrivait `warten()` de gemeinsam.mjs.
+//    · et surtout : le type jetable n'etait purge que dans le chemin
+//      HEUREUX. Toute erreur entre la creation et le nettoyage laissait
+//      « P-R07-A1-KETTE-PRUEFTYP » en production — c'est ce residu-la que
+//      l'en-tete ci-dessus soupconne d'avoir fabrique les duplicate-name
+//      du tick precedent. Le sol se rend maintenant dans un `finally`.
+//  ------------------------------------------------------------
+//
 //  Usage : node scripts/v10/oeil/r07-a1-pflicht-bouton-diagnose.mjs
 // ============================================================
 import puppeteer from "puppeteer-core";
 import { execFileSync } from "node:child_process";
-import { homedir, tmpdir } from "node:os";
-import { join } from "node:path";
+import { homedir } from "node:os";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 import process from "node:process";
-import { chromePfad } from "../gemeinsam.mjs";
+import { chromePfad, warten } from "../gemeinsam.mjs";
 import { ROLLEN } from "./rollen-konten.mjs";
 
 const COFFRE = join(homedir(), "JosanV10", "rollen-konten.credential.xml");
 const TYP_NOM = "P-R07-A1-KETTE-PRUEFTYP";
+const ici = dirname(fileURLToPath(import.meta.url));
+const REPO = join(ici, "..", "..", "..");
+// K-0997 : un couloir de profil se donne ABSOLU, sous ~/JosanV10/couloirs.
+const COULOIR = join(homedir(), "JosanV10", "couloirs", "profil-r07-a1-diag2-" + process.pid);
 
 function geheimnis() {
   const pw = execFileSync("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", `
@@ -34,7 +56,8 @@ function geheimnis() {
   return pw;
 }
 
-async function pause(ms) { await new Promise((s) => setTimeout(s, ms)); }
+// 03.09.2026 — `pause()` etait `warten()` de gemeinsam.mjs, re-ecrit ici.
+const pause = warten;
 
 /** Lit l'etat reseau du type jetable — poll jusqu'a un etat STABLE (pas
  *  un delai fixe) : jusqu'a `maxMs`, deux lectures consecutives egales. */
@@ -54,21 +77,25 @@ async function etatTyp(page, maxMs = 4000) {
     if (calme >= 2) return now;
     await pause(300);
   }
-  return JSON.parse(avant);
+  // 03.09.2026 — `JSON.parse(null)` rendait `null` en silence : la sonde
+  // aurait ensuite lu `.typPresent` sur rien. Un etat jamais lu se DIT.
+  return avant ? JSON.parse(avant) : { typPresent: null, typId: null, total: null, jamais_lu: true };
 }
 
 const consoleMsgs = [];
 const pw = geheimnis();
 const r = ROLLEN.find((x) => x.drole === "verwaltung");
+if (!r) throw new Error("aucun compte de role 'verwaltung' dans rollen-konten.mjs");
 const nav = await puppeteer.launch({
   executablePath: chromePfad(), headless: "new", timeout: 120000, protocolTimeout: 180000,
-  userDataDir: join(tmpdir(), "v10-r07-a1-diag2-" + process.pid),
+  userDataDir: COULOIR,
   args: ["--no-first-run", "--no-sandbox"],
   defaultViewport: { width: 1440, height: 1000 },
 });
-const rapport = {};
+const rapport = { am: new Date().toISOString(), fixture: TYP_NOM };
+let page = null;
 try {
-  const page = await nav.newPage();
+  page = await nav.newPage();
   page.on("console", (m) => { if (m.type() === "error") consoleMsgs.push(m.text().slice(0, 300)); });
   page.on("pageerror", (e) => consoleMsgs.push("PAGEERROR " + String(e).slice(0, 300)));
   await page.goto("https://josan-cockpit.de/", { waitUntil: "domcontentloaded", timeout: 60000 });
@@ -220,11 +247,48 @@ try {
     });
   }
 
-  await page.screenshot({ path: "r07-a1-diagnose-v2.jpeg", type: "jpeg", quality: 70 });
+  // 03.09.2026 — la capture partait en chemin RELATIF (le repertoire de
+  // lancement). Elle se pose au depot, toujours au meme endroit.
+  await page.screenshot({ path: join(REPO, "r07-a1-diagnose-v2.jpeg"), type: "jpeg", quality: 70 });
 } catch (e) {
   rapport.fehler = String((e && e.message) || e);
   rapport.consoleErreurs = consoleMsgs.slice();
 } finally {
-  await nav.close().catch(() => {});
+  // 03.09.2026 — LE SOL SE REND ICI, PAS DANS LE CHEMIN HEUREUX. Le type
+  // jetable ne doit JAMAIS survivre au tick : c'est un residu de ce genre
+  // qui fabrique les duplicate-name du tick suivant, puis un « defaut »
+  // qui n'existe pas. Purge par l'ECRAN (le seul geste dont on mesure le
+  // contrat), avec confirmation reseau, et le resultat au rapport.
+  if (page) {
+    try {
+      const reste = await etatTyp(page, 3000);
+      if (reste.typPresent) {
+        const clic = await page.evaluate((nom) => {
+          const sec = [...document.querySelectorAll(".sec")].find((s) => (s.innerText || "").includes("DOKUMENTTYPEN — REGISTER"));
+          const tr = sec ? [...sec.querySelectorAll("table.tbl tbody tr")].find((rr) => ((rr.querySelector("td.b") || {}).innerText || "").includes(nom)) : null;
+          const btn = tr && [...tr.querySelectorAll("button")].find((b) => (b.innerText || "").trim() === "🗑");
+          if (!btn) return "bouton loeschen introuvable";
+          btn.click(); return null;
+        }, TYP_NOM);
+        if (!clic) {
+          await pause(500);
+          await page.evaluate(() => {
+            const modal = document.querySelector(".modal-bg .modal");
+            const btn = modal && [...modal.querySelectorAll("button")].find((b) => (b.innerText || "").includes("löschen") || (b.innerText || "").includes("OK"));
+            if (btn && !btn.disabled) btn.click();
+          });
+        }
+        const apres = await etatTyp(page, 3000);
+        rapport.purgeFinale = { tente: true, clic, typPresentApres: apres.typPresent };
+        // Un residu qui SURVIT se dit : le prochain tick doit le savoir.
+        if (apres.typPresent) rapport.RESIDU_EN_PRODUCTION = TYP_NOM;
+      } else {
+        rapport.purgeFinale = { tente: false, raison: "aucun residu" };
+      }
+    } catch (e) { rapport.purgeFinale = { tente: true, echec: String((e && e.message) || e) }; }
+  }
+  // La fermeture ne doit pas masquer son propre echec (couloir verrouille,
+  // navigateur deja mort) : elle est consignee, pas avalee.
+  await nav.close().catch((e) => { rapport.fermetureEchec = String((e && e.message) || e); });
 }
 console.log(JSON.stringify(rapport, null, 1));

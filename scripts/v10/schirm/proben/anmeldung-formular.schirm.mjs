@@ -17,8 +17,29 @@
 //
 //  AUCUN identifiant réel n'entre ici : domaine `.invalid`, jamais soumis.
 // ============================================================
+//  03.09.2026 — CE QUE L'INSTRUMENT SAIT DE L'ECRAN QU'IL VISE.
+//  L'ecran de connexion (src/AuthGate.jsx) passe TOUTES ses chaines par
+//  `tt` : « Mitarbeiter », « Disposition », « Anmelden » changent avec la
+//  langue, dans six langues. Cette sonde ne compare donc AUCUN libelle a
+//  un mot allemand : elle compte des elements et lit des RANGS. Relu ce
+//  soir a la source : `form onSubmit={login}` (l. 425), les deux
+//  `button.jg-tab` (l. 427-428, type="button", donc jamais pris pour le
+//  submit), `input type="email"` (l. 430), le mot de passe en
+//  `type={showPw ? "text" : "password"}` (l. 432) et le bouton
+//  `type="submit" disabled={busy}` (l. 437). Les cinq selecteurs de la
+//  sonde existent toujours, mot pour mot.
+// ============================================================
 const FAUX_MAIL = "p-test-v10@josan.invalid";
 const FAUX_PW = "nicht-echt-v10";
+
+// 03.09 — LE PLAFOND EST-IL LE VERDICT, OU L'INSTRUMENT QUI LACHE ?
+// Deux `catch` de cette sonde attribuaient a l'ECRAN toute exception de
+// `waitForFunction` — « Execution context was destroyed », « Target
+// closed », une page qui meurt : des pannes de l'INSTRUMENT, jamais un
+// fait sur le produit. La ligne de navigation faisait deja le tri
+// (K-0990, plus bas) ; la regle est ici, une fois, pour les trois.
+const estDepassement = (e) => (e && e.name === "TimeoutError")
+  || /timeout|waiting failed|exceeded/i.test(String(e));
 
 export const probe = {
   nom: "anmeldung-formular",
@@ -67,175 +88,254 @@ export const probe = {
 
     let appelsAuth = 0;
     page.on("request", (r) => { if (/auth\/v1/.test(r.url())) appelsAuth++; });
-    // Le refus se rend par TOUS les chemins de sortie de la sonde, y
-    // compris quand l'ecran n'est jamais venu : le compteur veille depuis
-    // la premiere requete, il a donc toujours quelque chose a dire.
+    // ============================================================
+    //  03.09 — LE REFUS SE RENDAIT SUR DEUX CHEMINS, PAS SUR TOUS.
+    //  K-0990 avait deja nomme le fait : une exception qui coupe la sonde
+    //  avant cette ligne fait TAIRE la seule assertion qui parle de
+    //  securite — SCHIRM n'ecrit alors qu'un « exception: … » anonyme
+    //  (schirm.mjs, le `catch` autour de `probe.joue`). K-0990 n'a
+    //  couvert que le cas « pas de champ a l'ecran » : restaient
+    //  `page.focus`, les trois `page.evaluate` et le clic d'onglet, qui
+    //  meurent tous si la page se ferme sous la sonde. Le compte veille
+    //  depuis la premiere requete : il doit se rendre depuis un `finally`,
+    //  qui est le seul endroit que tous les chemins traversent. Le garde
+    //  `refusRendu` le rend IDEMPOTENT : une assertion, jamais deux.
+    // ============================================================
+    let refusRendu = false;
     const refusAuth = () => {
+      if (refusRendu) return;
+      refusRendu = true;
       o.mesure("appels_auth", appelsAuth);
       o.ok(appelsAuth === 0, `la sonde n'a soumis AUCUNE authentification (lu: ${appelsAuth})`);
     };
 
-    const tNav = Date.now();
-    let navigationMs = null, plafondFranchiMs = null;
     try {
-      await page.goto(o.base + "/", { waitUntil: "domcontentloaded", timeout: PLAFOND_NAVIGATION_MS });
-      navigationMs = Date.now() - tNav;
-    } catch (e) {
-      if (!/Navigation timeout/i.test(String(e))) throw e;   // une panne reste une panne
-      plafondFranchiMs = Date.now() - tNav;
-    }
-    o.mesure("navigation_ms", navigationMs);
-    o.mesure("navigation_plafond_franchi_ms", plafondFranchiMs);
+      const tNav = Date.now();
+      let navigationMs = null, plafondFranchiMs = null;
+      try {
+        await page.goto(o.base + "/", { waitUntil: "domcontentloaded", timeout: PLAFOND_NAVIGATION_MS });
+        navigationMs = Date.now() - tNav;
+      } catch (e) {
+        if (!/Navigation timeout/i.test(String(e))) throw e;   // une panne reste une panne
+        plafondFranchiMs = Date.now() - tNav;
+      }
+      o.mesure("navigation_ms", navigationMs);
+      o.mesure("navigation_plafond_franchi_ms", plafondFranchiMs);
 
-    // ============================================================
-    //  K-0093 (29.08) — CETTE SONDE A CRIE UN DEFAUT QUI N'EXISTAIT PAS,
-    //  et elle l'a fait avec ses cinq premieres assertions d'un coup.
-    //
-    //  Elle attendait ici 1500 ms FIXES apres `domcontentloaded`, puis
-    //  lisait le DOM. Or `domcontentloaded` ne dit rien du rendu d'une
-    //  SPA : il dit que le HTML est la, pas que React a monte quoi que
-    //  ce soit. Quand le chargement traine, la lecture tombe sur le
-    //  splash « Ladt ... » — 0 formulaire, 0 champ, bouton null, 0 onglet :
-    //  EXACTEMENT les cinq fehl de K-0093, mot pour mot.
-    //
-    //  MESURE EN PRODUCTION (docs/AUTOPILOT/V10/K0093-QUAND-LE-FORMULAIRE-ARRIVE.json,
-    //  11 manches sur josan-cockpit.de) : le formulaire finit TOUJOURS
-    //  par se rendre, 11 fois sur 11 — mais 3 fois sur 11 il n'etait pas
-    //  encore la a l'instant ou cette sonde lisait, jusqu'a 5,4 s plus
-    //  tard. Et la manche fautive n'avait AUCUN bridage : `domcontentloaded`
-    //  seul a mis de 0,8 s a 13,1 s selon les manches. Un delai fixe ne
-    //  pouvait pas couvrir cet ecart, aucune valeur ne l'aurait pu.
-    //
-    //  ON N'ALLONGE DONC PAS LE DELAI, ON ECOUTE (doctrine du pilote,
-    //  fahrer.mjs (2)). Et la sonde ne devient pas aveugle pour autant :
-    //  si le formulaire n'arrive JAMAIS, c'est un fait sur le produit,
-    //  et il rougit ici sous son propre nom, avec l'ecran reellement lu.
-    // ============================================================
-    //  K-0990 : ET LE PLAFOND DU RENDU EST, LUI, LE VERDICT — il se
-    //  mesure donc, il ne s'estime pas. Il valait 30 s comptees apres la
-    //  navigation : assez a vide, jamais assez sous charge. Les deux
-    //  campagnes de mesure disponibles disent, chacune sous son bridage :
-    //  57-59 s depuis le depart (K0094-QUAND-L-ECRAN-ARRIVE.json) et,
-    //  sous le bridage plus dur de ce tick, jusqu'a 58,8 s APRES une
-    //  navigation deja longue — soit 167 s de bout en bout
-    //  (K0990-QUAND-L-ECRAN-ARRIVE.json, manche 3).
-    //
-    //  ET LE FAIT QUI COMPTE EST CELUI-CI : L'ECRAN EST ARRIVE 6 FOIS
-    //  SUR 6, avec ses six langues, y compris la manche ou la navigation
-    //  a franchi 180 s. Pas une fois le produit n'a manque au rendez-vous ;
-    //  c'est l'instrument qui partait trop tot. Le plafond couvre donc
-    //  le pire MESURE (jamais le pire imagine) : 150 s apres la reprise
-    //  de la main, soit 210 s de patience totale.
-    const PLAFOND_RENDU_MS = 150000;
-    const t0 = Date.now();
-    let renduMs = null;
-    try {
-      await page.waitForFunction(() => document.querySelectorAll("form").length === 1
-        && document.querySelectorAll("input[type=email]").length === 1
-        && document.querySelectorAll("input[type=password]").length === 1
-        && !!document.querySelector("form button[type=submit]")
-        && document.querySelectorAll(".jg-tab").length >= 2,
-        { timeout: PLAFOND_RENDU_MS, polling: 100 });
-      renduMs = Date.now() - t0;
-    } catch {
-      const dernier = await page.evaluate(() => (document.body ? document.body.innerText : "")
-        .replace(/\s+/g, " ").slice(0, 120));
-      o.ok(false, `le formulaire de connexion ne s'est JAMAIS rendu en ${PLAFOND_RENDU_MS / 1000} s`
-        + ` — dernier ecran lu : « ${dernier} ». Ce n'est pas une lenteur, c'est un ecran qui ne vient pas.`);
-    }
-    o.mesure("rendu_du_formulaire_ms", renduMs);
+      // ============================================================
+      //  K-0093 (29.08) — CETTE SONDE A CRIE UN DEFAUT QUI N'EXISTAIT PAS,
+      //  et elle l'a fait avec ses cinq premieres assertions d'un coup.
+      //
+      //  Elle attendait ici 1500 ms FIXES apres `domcontentloaded`, puis
+      //  lisait le DOM. Or `domcontentloaded` ne dit rien du rendu d'une
+      //  SPA : il dit que le HTML est la, pas que React a monte quoi que
+      //  ce soit. Quand le chargement traine, la lecture tombe sur le
+      //  splash « Ladt ... » — 0 formulaire, 0 champ, bouton null, 0 onglet :
+      //  EXACTEMENT les cinq fehl de K-0093, mot pour mot.
+      //
+      //  MESURE EN PRODUCTION (docs/AUTOPILOT/V10/K0093-QUAND-LE-FORMULAIRE-ARRIVE.json,
+      //  11 manches sur josan-cockpit.de) : le formulaire finit TOUJOURS
+      //  par se rendre, 11 fois sur 11 — mais 3 fois sur 11 il n'etait pas
+      //  encore la a l'instant ou cette sonde lisait, jusqu'a 5,4 s plus
+      //  tard. Et la manche fautive n'avait AUCUN bridage : `domcontentloaded`
+      //  seul a mis de 0,8 s a 13,1 s selon les manches. Un delai fixe ne
+      //  pouvait pas couvrir cet ecart, aucune valeur ne l'aurait pu.
+      //
+      //  ON N'ALLONGE DONC PAS LE DELAI, ON ECOUTE (doctrine du pilote,
+      //  fahrer.mjs (2)). Et la sonde ne devient pas aveugle pour autant :
+      //  si le formulaire n'arrive JAMAIS, c'est un fait sur le produit,
+      //  et il rougit ici sous son propre nom, avec l'ecran reellement lu.
+      // ============================================================
+      //  K-0990 : ET LE PLAFOND DU RENDU EST, LUI, LE VERDICT — il se
+      //  mesure donc, il ne s'estime pas. Il valait 30 s comptees apres la
+      //  navigation : assez a vide, jamais assez sous charge. Les deux
+      //  campagnes de mesure disponibles disent, chacune sous son bridage :
+      //  57-59 s depuis le depart (K0094-QUAND-L-ECRAN-ARRIVE.json) et,
+      //  sous le bridage plus dur de ce tick, jusqu'a 58,8 s APRES une
+      //  navigation deja longue — soit 167 s de bout en bout
+      //  (K0990-QUAND-L-ECRAN-ARRIVE.json, manche 3).
+      //
+      //  ET LE FAIT QUI COMPTE EST CELUI-CI : L'ECRAN EST ARRIVE 6 FOIS
+      //  SUR 6, avec ses six langues, y compris la manche ou la navigation
+      //  a franchi 180 s. Pas une fois le produit n'a manque au rendez-vous ;
+      //  c'est l'instrument qui partait trop tot. Le plafond couvre donc
+      //  le pire MESURE (jamais le pire imagine) : 150 s apres la reprise
+      //  de la main, soit 210 s de patience totale.
+      const PLAFOND_RENDU_MS = 150000;
+      const t0 = Date.now();
+      let renduMs = null;
+      try {
+        await page.waitForFunction(() => document.querySelectorAll("form").length === 1
+          && document.querySelectorAll("input[type=email]").length === 1
+          && document.querySelectorAll("input[type=password]").length === 1
+          && !!document.querySelector("form button[type=submit]")
+          && document.querySelectorAll(".jg-tab").length >= 2,
+          { timeout: PLAFOND_RENDU_MS, polling: 100 });
+        renduMs = Date.now() - t0;
+      } catch (e) {
+        // 03.09 — ce `catch` etait NU : il ecrivait « l'ecran n'est jamais
+        // venu » aussi bien pour un plafond franchi (un fait sur le
+        // produit) que pour une page morte sous la sonde (un fait sur
+        // l'instrument). Seul un DEPASSEMENT rend le verdict ; le reste
+        // remonte sous son vrai nom — et le refus au reseau se rend quand
+        // meme, il est dans le `finally`.
+        if (!estDepassement(e)) throw e;
+        const dernier = await page.evaluate(() => (document.body ? document.body.innerText : "")
+          .replace(/\s+/g, " ").slice(0, 120)).catch(() => "(page devenue illisible)");
+        o.ok(false, `le formulaire de connexion ne s'est JAMAIS rendu en ${PLAFOND_RENDU_MS / 1000} s`
+          + ` — dernier ecran lu : « ${dernier} ». Ce n'est pas une lenteur, c'est un ecran qui ne vient pas.`);
+      }
+      o.mesure("rendu_du_formulaire_ms", renduMs);
 
-    const forme = await page.evaluate(() => ({
-      formulaires: document.querySelectorAll("form").length,
-      mails: document.querySelectorAll("input[type=email]").length,
-      pws: document.querySelectorAll("input[type=password]").length,
-      bouton: (document.querySelector("form button[type=submit]") || {}).textContent || null,
-      desactive: document.querySelector("form button[type=submit]")
-        ? document.querySelector("form button[type=submit]").disabled : null,
-      onglets: document.querySelectorAll(".jg-tab").length,
-    }));
-    o.mesure("formulaires", forme.formulaires);
-    o.ok(forme.formulaires === 1, `un seul formulaire de connexion, non ambigu (lu: ${forme.formulaires})`);
-    o.ok(forme.mails === 1 && forme.pws === 1, "un champ E-Mail et un champ Passwort");
-    o.ok(!!forme.bouton, `le formulaire porte son bouton de soumission (lu: ${forme.bouton})`);
-    o.ok(forme.desactive === false, "le bouton de soumission n'est pas désactivé à l'arrivée");
-    o.ok(forme.onglets >= 2, `les onglets Mitarbeiter/Disposition sont là (lu: ${forme.onglets})`);
+      const forme = await page.evaluate(() => ({
+        formulaires: document.querySelectorAll("form").length,
+        mails: document.querySelectorAll("input[type=email]").length,
+        pws: document.querySelectorAll("input[type=password]").length,
+        bouton: (document.querySelector("form button[type=submit]") || {}).textContent || null,
+        desactive: document.querySelector("form button[type=submit]")
+          ? document.querySelector("form button[type=submit]").disabled : null,
+        onglets: document.querySelectorAll(".jg-tab").length,
+      }));
+      o.mesure("formulaires", forme.formulaires);
+      o.ok(forme.formulaires === 1, `un seul formulaire de connexion, non ambigu (lu: ${forme.formulaires})`);
+      o.ok(forme.mails === 1 && forme.pws === 1, "un champ E-Mail et un champ Passwort");
+      o.ok(!!forme.bouton, `le formulaire porte son bouton de soumission (lu: ${forme.bouton})`);
+      o.ok(forme.desactive === false, "le bouton de soumission n'est pas désactivé à l'arrivée");
+      o.ok(forme.onglets >= 2, `les onglets Mitarbeiter/Disposition sont là (lu: ${forme.onglets})`);
 
-    // ============================================================
-    //  K-0990, SECOND TOUR — LE CHEMIN D'ECHEC ETAIT SALE, ET IL COUTAIT
-    //  L'ASSERTION LA PLUS IMPORTANTE.
-    //
-    //  Rejouee sous bridage pendant que la machine passait sous le seuil
-    //  de memoire (3,96 % libres), la sonde corrigee a rencontre pour de
-    //  bon son plafond de rendu : l'ecran en etait encore a « JOSAN
-    //  COCKPIT WIRD GELADEN » a 210 s. Elle a alors fait exactement ce
-    //  qu'on lui demandait — nommer le FAIT et l'ecran reellement lu, au
-    //  lieu de mourir sur le nom de l'instrument. Puis elle est tombee
-    //  sur `page.focus("input[type=email]")`, qui ne peut pas focaliser
-    //  un champ absent : « No element found for selector ».
-    //
-    //  CE N'ETAIT PAS QU'UNE LIGNE DE BRUIT. L'exception coupait la
-    //  sonde AVANT son assertion de refus — « aucune authentification
-    //  soumise » — c'est-a-dire avant la seule qui parle de securite, et
-    //  la seule qui restait mesurable puisque son compteur veille depuis
-    //  la premiere requete. Un ecran lent faisait donc taire une preuve
-    //  qui n'avait rien a voir avec la lenteur.
-    //
-    //  Quand le formulaire n'est pas la, la sonde s'arrete donc ICI, avec
-    //  son motif (un refus exige son motif), et rend d'abord le compte
-    //  qu'elle tient depuis le debut.
-    // ============================================================
-    if (forme.mails !== 1 || forme.pws !== 1) {
-      o.ok(false, "le collage et le re-rendu ne sont pas joues : sans champ a l'ecran, il n'y a rien"
-        + " a coller et rien a re-rendre. Ce n'est pas un verdict sur l'etat React, c'est l'absence"
-        + " de son sujet — le defaut est au-dessus, sur l'ecran qui n'est pas venu.");
+      // ============================================================
+      //  K-0990, SECOND TOUR — LE CHEMIN D'ECHEC ETAIT SALE, ET IL COUTAIT
+      //  L'ASSERTION LA PLUS IMPORTANTE.
+      //
+      //  Rejouee sous bridage pendant que la machine passait sous le seuil
+      //  de memoire (3,96 % libres), la sonde corrigee a rencontre pour de
+      //  bon son plafond de rendu : l'ecran en etait encore a « JOSAN
+      //  COCKPIT WIRD GELADEN » a 210 s. Elle a alors fait exactement ce
+      //  qu'on lui demandait — nommer le FAIT et l'ecran reellement lu, au
+      //  lieu de mourir sur le nom de l'instrument. Puis elle est tombee
+      //  sur `page.focus("input[type=email]")`, qui ne peut pas focaliser
+      //  un champ absent : « No element found for selector ».
+      //
+      //  CE N'ETAIT PAS QU'UNE LIGNE DE BRUIT. L'exception coupait la
+      //  sonde AVANT son assertion de refus — « aucune authentification
+      //  soumise » — c'est-a-dire avant la seule qui parle de securite, et
+      //  la seule qui restait mesurable puisque son compteur veille depuis
+      //  la premiere requete. Un ecran lent faisait donc taire une preuve
+      //  qui n'avait rien a voir avec la lenteur.
+      //
+      //  Quand le formulaire n'est pas la, la sonde s'arrete donc ICI, avec
+      //  son motif (un refus exige son motif).
+      //  03.09 : le compte n'est plus rendu a la main juste avant ce
+      //  `return` — il l'est par le `finally` du bloc, qui couvre AUSSI
+      //  les chemins que K-0990 n'avait pas vus. Il arrive donc en
+      //  DERNIERE assertion de la sonde, toujours present, jamais double.
+      // ============================================================
+      if (forme.mails !== 1 || forme.pws !== 1) {
+        o.ok(false, "le collage et le re-rendu ne sont pas joues : sans champ a l'ecran, il n'y a rien"
+          + " a coller et rien a re-rendre. Ce n'est pas un verdict sur l'etat React, c'est l'absence"
+          + " de son sujet — le defaut est au-dessus, sur l'ecran qui n'est pas venu.");
+        return;
+      }
+
+      // Le collage : insertText, exactement ce que produit un Ctrl+V ou un
+      // gestionnaire de mots de passe — aucun keydown par caractère.
+      await page.focus("input[type=email]");
+      await page.keyboard.sendCharacter(FAUX_MAIL);
+      await page.focus("input[type=password]");
+      await page.keyboard.sendCharacter(FAUX_PW);
+      const pose = await page.evaluate(() => ({
+        mail: document.querySelector("input[type=email]").value.length,
+        pw: document.querySelector("input[type=password]").value.length,
+      }));
+      o.mesure("colle_mail_signes", pose.mail);
+      o.mesure("colle_pw_signes", pose.pw);
+      o.ok(pose.mail === FAUX_MAIL.length && pose.pw === FAUX_PW.length,
+        `le collage remplit les deux champs (lu: ${pose.mail} et ${pose.pw} signes)`);
+
+      // ============================================================
+      //  03.09 — LE TEMOIN DU RE-RENDU ETAIT AVEUGLE, ET C'ETAIT LE
+      //  TEMOIN DE TOUTE LA SONDE.
+      //
+      //  Elle lisait le libelle de l'onglet actif et assertait
+      //  `apres.onglet !== null`. Or `.jg-tab.on` EXISTE DEJA A
+      //  L'ARRIVEE : `mode` vaut "mitarbeiter" au montage
+      //  (src/AuthGate.jsx l. 94), le premier onglet porte donc `on` des
+      //  le premier rendu. L'assertion etait vraie AVANT le clic : elle
+      //  aurait passe meme si le clic n'avait rien fait, meme si React
+      //  n'avait jamais re-rendu — et alors « la valeur collee SURVIT au
+      //  re-rendu », juste en dessous, ne prouvait plus rien du tout.
+      //  Un temoin qui ne peut pas tomber ne temoigne pas.
+      //
+      //  On mesure donc le CHANGEMENT, et par le RANG de l'onglet actif,
+      //  pas par son texte : les deux libelles passent par `tt` et
+      //  changent avec la langue (six langues), le rang non. Le clic
+      //  lui-meme dit s'il a trouve sa cible, au lieu de ne rien faire
+      //  en silence quand aucun onglet inactif n'existe.
+      // ============================================================
+      const ongletAvant = await page.evaluate(() => {
+        const t = [...document.querySelectorAll(".jg-tab")];
+        const i = t.findIndex((x) => x.classList.contains("on"));
+        return { rang: i, texte: i >= 0 ? t[i].textContent : null };
+      });
+      // `classList.contains("on")` et non `className.includes("on")` :
+      // le second dirait « actif » de n'importe quelle classe portant ces
+      // deux lettres.
+      const cibleTrouvee = await page.evaluate(() => {
+        const t = [...document.querySelectorAll(".jg-tab")].find((x) => !x.classList.contains("on"));
+        if (!t) return false;
+        t.click();
+        return true;
+      });
+      o.mesure("onglet_cible_trouvee", cibleTrouvee);
+      // K-0093 : meme raison qu'en haut, un cran plus bas. On attend que
+      // l'onglet ACTIF ait change — le fait meme qu'on va mesurer — au lieu
+      // de parier 600 ms dessus. Le plafond atteint ne fait rien taire :
+      // l'assertion qui suit lit le DOM et dira ce qu'elle voit.
+      // 03.09 : mais il ne se tait plus NON PLUS. Le `.catch(() => {})`
+      // d'avant avalait aussi bien le plafond qu'une page morte, et ne
+      // laissait aucune trace au rapport : on mesure l'un, on releve
+      // l'autre.
+      const tOnglet = Date.now();
+      let bascule = null, basculePlafondMs = null;
+      try {
+        await page.waitForFunction((rangAvant) => {
+          const t = [...document.querySelectorAll(".jg-tab")];
+          return t.findIndex((x) => x.classList.contains("on")) !== rangAvant;
+        }, { timeout: 5000, polling: 50 }, ongletAvant.rang);
+        bascule = Date.now() - tOnglet;
+      } catch (e) {
+        if (!estDepassement(e)) throw e;
+        basculePlafondMs = Date.now() - tOnglet;
+      }
+      o.mesure("onglet_bascule_ms", bascule);
+      o.mesure("onglet_bascule_plafond_franchi_ms", basculePlafondMs);
+
+      const apres = await page.evaluate(() => {
+        const t = [...document.querySelectorAll(".jg-tab")];
+        const i = t.findIndex((x) => x.classList.contains("on"));
+        return {
+          mail: document.querySelector("input[type=email]").value.length,
+          pw: document.querySelector("input[type=password]").value.length,
+          rang: i,
+          onglet: i >= 0 ? t[i].textContent : null,
+          valide: document.querySelector("form") ? document.querySelector("form").checkValidity() : null,
+        };
+      });
+      o.mesure("apres_rerendu_mail_signes", apres.mail);
+      o.mesure("apres_rerendu_pw_signes", apres.pw);
+      o.mesure("onglet_avant_clic", ongletAvant.texte);
+      o.mesure("onglet_avant_rang", ongletAvant.rang);
+      o.mesure("onglet_apres_clic", apres.onglet);
+      o.mesure("onglet_apres_rang", apres.rang);
+      o.ok(cibleTrouvee === true && ongletAvant.rang >= 0 && apres.rang >= 0
+        && apres.rang !== ongletAvant.rang,
+        "le clic a bien change l'onglet ACTIF, donc React a re-rendu"
+        + ` (lu: rang ${ongletAvant.rang} → ${apres.rang}, cible trouvee : ${cibleTrouvee})`);
+      o.ok(apres.mail === FAUX_MAIL.length && apres.pw === FAUX_PW.length,
+        `la valeur collée SURVIT au re-rendu : l'état React la porte (lu: ${apres.mail} et ${apres.pw} signes)`);
+      o.ok(apres.valide === true, "le formulaire est valide au sens HTML : rien ne retiendra la soumission");
+    } finally {
       refusAuth();
-      return;
     }
-
-    // Le collage : insertText, exactement ce que produit un Ctrl+V ou un
-    // gestionnaire de mots de passe — aucun keydown par caractère.
-    await page.focus("input[type=email]");
-    await page.keyboard.sendCharacter(FAUX_MAIL);
-    await page.focus("input[type=password]");
-    await page.keyboard.sendCharacter(FAUX_PW);
-    const pose = await page.evaluate(() => ({
-      mail: document.querySelector("input[type=email]").value.length,
-      pw: document.querySelector("input[type=password]").value.length,
-    }));
-    o.mesure("colle_mail_signes", pose.mail);
-    o.mesure("colle_pw_signes", pose.pw);
-    o.ok(pose.mail === FAUX_MAIL.length && pose.pw === FAUX_PW.length,
-      `le collage remplit les deux champs (lu: ${pose.mail} et ${pose.pw} signes)`);
-
-    // Le re-rendu : l'autre onglet appelle setMode, React re-rend le
-    // formulaire. C'est ici que le défaut redouté se verrait.
-    const ongletAvant = await page.evaluate(() =>
-      (document.querySelector(".jg-tab.on") || {}).textContent || null);
-    await page.evaluate(() => {
-      const t = [...document.querySelectorAll(".jg-tab")].find((x) => !x.className.includes("on"));
-      if (t) t.click();
-    });
-    // K-0093 : meme raison qu'en haut, un cran plus bas. On attend que
-    // l'onglet ACTIF ait change — le fait meme qu'on va mesurer — au lieu
-    // de parier 600 ms dessus. Le plafond atteint ne fait rien taire :
-    // l'assertion qui suit lit le DOM et dira ce qu'elle voit.
-    await page.waitForFunction((avant) =>
-      ((document.querySelector(".jg-tab.on") || {}).textContent || null) !== avant,
-      { timeout: 5000, polling: 50 }, ongletAvant).catch(() => { });
-    const apres = await page.evaluate(() => ({
-      mail: document.querySelector("input[type=email]").value.length,
-      pw: document.querySelector("input[type=password]").value.length,
-      onglet: (document.querySelector(".jg-tab.on") || {}).textContent || null,
-      valide: document.querySelector("form") ? document.querySelector("form").checkValidity() : null,
-    }));
-    o.mesure("apres_rerendu_mail_signes", apres.mail);
-    o.mesure("apres_rerendu_pw_signes", apres.pw);
-    o.mesure("onglet_apres_clic", apres.onglet);
-    o.ok(apres.onglet !== null, "le clic a bien changé d'onglet, donc React a re-rendu");
-    o.ok(apres.mail === FAUX_MAIL.length && apres.pw === FAUX_PW.length,
-      `la valeur collée SURVIT au re-rendu : l'état React la porte (lu: ${apres.mail} et ${apres.pw} signes)`);
-    o.ok(apres.valide === true, "le formulaire est valide au sens HTML : rien ne retiendra la soumission");
-    refusAuth();
   },
 };

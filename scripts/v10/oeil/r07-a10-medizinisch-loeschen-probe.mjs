@@ -37,6 +37,20 @@
 //       souvent APRES que le toast ephemere se soit efface. Un toast se
 //       guette, il ne s'attend pas : `warteAufText` sonde toutes les
 //       100 ms et s'arrete des qu'il l'a vu.
+//
+//  03.09.2026, TICK D'ADAPTATION — DEUX DEFAUTS D'INSTRUMENT DE PLUS :
+//    ③ `warteAufText` avalait l'erreur de lecture (`.catch(() => false)`) :
+//       une page morte se lisait « toast pas vu », donc un DEFAUT de
+//       l'application. L'erreur remonte desormais avec le verdict.
+//    ④ le 2e exemplaire depose ne repartait que dans le chemin HEUREUX.
+//       Toute sortie par le `catch` (cible ambigue, boite sans mot a
+//       saisir) laissait un document medical de plus sur un fixture reel.
+//       La reprise se fait maintenant dans le `finally`, PAR L'ECRAN —
+//       jamais par une ecriture KV, qui n'ecrirait aucune ligne de
+//       Verlauf (n°158, garde elargie a tous les repositories).
+//  Ce que la sonde mesure, lui, n'a pas bouge : le medical reste
+//  loeschbar (entree 74), la boite exige toujours le mot LÖSCHEN
+//  (VerwaltungBereich.jsx, `frage({ …, wort: tt("LÖSCHEN") })`).
 // ============================================================
 import { writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -53,6 +67,16 @@ const MARQUEUR_ABLAUF = "2099-01-01";
 const BILD = process.env.JOSAN_V10_BILD_PREFIX || "r07-a10";
 
 const rapport = { am: new Date().toISOString(), etapes: [] };
+
+// 03.09.2026 — LA SONDE DEPOSE UN DOCUMENT AVANT DE LE SUPPRIMER : entre les
+// deux, toute erreur (cible ambigue, protocole muet, boite qui n'exige pas le
+// mot) sortait par le `catch` en LAISSANT le 2e exemplaire sur le dossier
+// medical d'un fixture reel. Le sol se rend donc dans le `finally` : `page` et
+// l'identite du depot vivent hors du `try`. Meme lecon que n427, un cran plus
+// haut : une sonde qui ecrit rend ce qu'elle a ecrit, meme quand elle echoue.
+let page = null;
+let deposeId = null;
+let supprime = false;
 
 function setzeInput(page, selector, wert) {
   return page.evaluate((sel, w) => {
@@ -72,17 +96,22 @@ function setzeInput(page, selector, wert) {
  *  par construction ce qui ne fait que passer. */
 async function warteAufText(page, muster, msMax = 6000) {
   const t0 = Date.now();
+  let dernierEchec = null;
   while (Date.now() - t0 < msMax) {
+    // 03.09.2026 — `.catch(() => false)` AVALAIT l'erreur : une page morte,
+    // une navigation en cours ou un contexte detruit se lisaient « toast
+    // pas vu », c'est-a-dire un DEFAUT de l'application. La derniere
+    // erreur remonte desormais avec le verdict.
     const vu = await page.evaluate((m) => new RegExp(m).test(document.body.innerText || ""), muster.source)
-      .catch(() => false);
+      .catch((e) => { dernierEchec = String((e && e.message) || e); return false; });
     if (vu) return { vu: true, nach_ms: Date.now() - t0 };
     await new Promise((r) => setTimeout(r, 100));
   }
-  return { vu: false, nach_ms: Date.now() - t0 };
+  return { vu: false, nach_ms: Date.now() - t0, lecture_echec: dernierEchec };
 }
 
 try {
-  const page = await ecran();
+  page = await ecran();
   const t0 = await text(page);
   rapport.session_ok = t0.includes("Mein Konto") && t0.includes("Showroom");
   if (!rapport.session_ok) throw new Error("le menu lateral (Mein Konto/Showroom) n'est pas rendu — session absente");
@@ -186,6 +215,7 @@ try {
   if (neuDok.length !== 1)
     throw new Error(`le depot n'a pas produit UN document neuf mais ${neuDok.length} — rien ne sera supprime`);
   rapport.depot = neuDok[0];
+  deposeId = neuDok[0].id;   // ce que le `finally` devra reprendre s'il le faut
   rapport.type_choisi = neuDok[0].typ;
   rapport.etapes.push({ pas: "depot_2e_exemplaire", ok: true, type: neuDok[0].typ, id: neuDok[0].id });
 
@@ -318,6 +348,7 @@ try {
   rapport.toast_geloescht_vu = rapport.toast_geloescht.vu;
   await stabil(page, { minMs: 500 });
   await bild(`${BILD}-05-apres-loeschen.jpeg`, page);
+  supprime = true;
   rapport.etapes.push({ pas: "loeschen_confirme", ok: true });
 
   // -------- Contre-epreuve : etat revenu identique --------
@@ -387,6 +418,72 @@ try {
   console.log(JSON.stringify(rapport, null, 2));
   process.exitCode = 1;
 } finally {
+  // 03.09.2026 — LE 2e EXEMPLAIRE NE SURVIT PAS AU TICK. Si la sonde s'est
+  // arretee entre le depot et la suppression, le document depose est ici
+  // repris par l'ECRAN (meme geste que la sonde mesure : bouton .del, mot
+  // LÖSCHEN), et le resultat est ECRIT. Ce qui resiste est NOMME par son
+  // identifiant — un residu qu'on ne sait pas nommer ne sera pas nettoye.
+  //
+  // LA REPRISE PASSE PAR L'ECRAN, JAMAIS PAR LE PONT KV : une ecriture
+  // directe dans `state:verwaltung` n'ecrirait AUCUNE ligne de Verlauf —
+  // c'est exactement le defaut n°158 que la maison garde depuis (garde
+  // elargie a TOUS les repositories, avec sa liste BEKANNT). Une sonde ne
+  // se donne pas le droit qu'elle refuse a l'application.
+  if (page && deposeId && !supprime) {
+    rapport.reprise_du_depot = { id: deposeId };
+    try {
+      // La cible se redesigne EXACTEMENT comme dans le chemin nominal :
+      // nom + marqueur d'echeance + type, les trois traits que l'ecran
+      // ECRIT (n427). Une reprise ambigue n'est pas une reprise : elle
+      // s'arrete et nomme le residu.
+      const marke = rapport.marqueur_a_lecran;
+      const typ = (rapport.depot || {}).typ;
+      const clic = (!marke || !typ) ? "cible jamais identifiee" : await page.evaluate((nom, m, t) => {
+        const items = [...document.querySelectorAll(".kf-item")].filter((it) => {
+          const x = it.innerText || "";
+          return x.includes(nom) && x.includes(m) && x.includes(t);
+        });
+        if (items.length !== 1) return `cible non unique (${items.length})`;
+        const btn = items[0].querySelector("button.del");
+        if (!btn) return "bouton loeschen introuvable";
+        btn.click();
+        return null;
+      }, CIBLE_MA, marke, typ);
+      if (!clic) {
+        await stabil(page, { minMs: 400 });
+        await page.evaluate(() => {
+          const modal = document.querySelector(".modal-bg .modal");
+          const inp = modal && modal.querySelector("input[placeholder]");
+          if (inp) {
+            const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+            setter.call(inp, "LÖSCHEN");
+            inp.dispatchEvent(new Event("input", { bubbles: true }));
+          }
+        });
+        await stabil(page, { minMs: 300 });
+        await page.evaluate(() => {
+          const modal = document.querySelector(".modal-bg .modal");
+          const btn = modal && [...modal.querySelectorAll("button")].find((b) => (b.innerText || "").includes("löschen") || (b.innerText || "").includes("OK"));
+          if (btn && !btn.disabled) btn.click();
+        });
+        await stabil(page, { minMs: 500 });
+      } else {
+        rapport.reprise_du_depot.obstacle = clic;
+      }
+      // On RELIT : une reprise qui se croit faite ne vaut rien.
+      const vivant = await page.evaluate(async (id) => {
+        const rep = await window.storage.get("state:verwaltung", true);
+        const v = rep && rep.value ? JSON.parse(rep.value) : {};
+        const d = (v.maDokumente || []).find((x) => x.id === id);
+        return !!(d && !d.deletedAt);
+      }, deposeId);
+      rapport.reprise_du_depot.encore_vivant = vivant;
+      if (vivant) rapport.RESIDU_EN_PRODUCTION = deposeId;
+    } catch (e) {
+      rapport.reprise_du_depot.echec = String((e && e.message) || e);
+      rapport.RESIDU_EN_PRODUCTION = deposeId;
+    }
+  }
   // Un rejeu n'ECRASE PAS la preuve du passage precedent : le nom du
   // rapport se donne par l'environnement quand on rejoue (29.08).
   const cible = join(repo, "docs", "AUTOPILOT", "V10",

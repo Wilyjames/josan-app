@@ -45,6 +45,23 @@
 //  6) Rückgabe (km suivant), pour rendre le véhicule libre — sol rendu,
 //     comme à la clôture de TEST 72.
 //
+//  ADAPTATION DU 03.09.2026 (tick oeil-78), trois faits neufs :
+//  a) LE SOL EST RENDU DANS UN finally, plus a la fin du chemin heureux :
+//     le §6 (Rückgabe) reste le geste noble, mais toute casse entre le §2
+//     et lui laissait P-R12-PROTOKOLL assigne — et la sonde suivante
+//     s'arretait sur son propre garde-fou « sol sale ». Le retrait est
+//     permis meme sous sperre TÜV (n°289), donc la restauration ne peut
+//     pas buter sur la regle qu'elle-meme cite plus haut.
+//  b) Q27 (02.09, decisions retenues par Wilfrid) : les <select> de
+//     Kfz-Kosten / Versicherung / Ereignisse portent desormais le suffixe
+//     « — ⚠ TÜV abgelaufen » sur le vehicule concerne. Les recherches
+//     d'option de cette sonde se font par `o.text.includes(kennzeichen)`,
+//     donc elles traversent ce suffixe sans changer — verifie ce soir,
+//     note ici pour que personne ne les « repare » en egalite stricte.
+//  c) le compteur d'ecritures REST ne mange plus les corps illisibles en
+//     silence (rapport.corpsIllisibles) : c'est LUI qui decide de tous
+//     les « aucune ecriture state:fuhrpark apres … » du script.
+//
 //  Usage : node scripts/v10/oeil/r12-a2-suivi-vehicule-probe.mjs
 // ============================================================
 import puppeteer from "puppeteer-core";
@@ -94,11 +111,22 @@ const nav = await puppeteer.launch({
   args: ["--no-first-run", "--no-sandbox"], defaultViewport: { width: 1440, height: 1000 },
 });
 
-const rapport = { am: new Date().toISOString(), fehler: null };
+const rapport = { am: new Date().toISOString(), fehler: null, corpsIllisibles: [] };
 const ecritures = [];
+
+// 03.09.2026 (tick ADAPTATION oeil-78) : `page` etait enferme dans le try
+// et la Rückgabe — l'unique geste qui rend le sol — etait la DERNIERE ligne
+// du chemin heureux. Toute casse entre la Zuordnung SOFORT et elle laissait
+// P-R12-PROTOKOLL assigne, et la sonde suivante s'arretait d'elle-meme sur
+// « sol sale, a nettoyer avant de rejouer ». Une sonde qui ecrit rend
+// TOUJOURS le sol, dans un finally. Le retrait reste permis meme sous
+// sperre TÜV (logic.js#fahrzeugNutzungssperre, n°289 : seul l'ASSIGNER est
+// refuse), donc cette restauration ne peut pas se heurter a la regle.
+let page = null;
+let assigne = false;
 try {
   const ctx = await nav.createBrowserContext();
-  const page = await ctx.newPage();
+  page = await ctx.newPage();
   page.setDefaultNavigationTimeout(60000);
   page.on("request", (r) => {
     const m = r.method();
@@ -109,7 +137,13 @@ try {
         const body = JSON.parse(r.postData() || "{}");
         const brut = Array.isArray(body) ? body[0] : body;
         if (brut && typeof brut.value === "string") ecritures.push({ methode: m, valeur: JSON.parse(brut.value) });
-      } catch { /* corps illisible - ignoré */ }
+      // 03.09.2026 (tick ADAPTATION oeil-78) : ce catch etait MUET. Or ce
+      // compteur d'ecritures est le temoin de TOUTE la sonde (« aucune
+      // ecriture state:fuhrpark apres … ») : un corps illisible faisait
+      // rougir un geste pourtant reussi, sans jamais dire pourquoi.
+      } catch (e) {
+        rapport.corpsIllisibles.push({ methode: m, motif: String((e && e.message) || e).slice(0, 200), corps: (r.postData() || "").slice(0, 200) });
+      }
     }
   });
   const console_ = [];
@@ -227,6 +261,9 @@ try {
   }, KENNZEICHEN);
   if (rapport._sperreAvantGeste) throw new Error("P-R12-PROTOKOLL porte une sperre inattendue avant le geste : " + rapport._sperreAvantGeste);
 
+  // le drapeau se leve AVANT l'ecriture : si le change part et que la
+  // lecture d'apres casse, le finally doit quand meme rendre le sol.
+  assigne = true;
   const avantZuordnung = ecritures.length;
   const selectionSofort = await page.evaluate((kz, nom) => {
     const cartes = [...document.querySelectorAll(".kf-item")];
@@ -541,6 +578,46 @@ try {
 } catch (e) {
   rapport.fehler = String(e && e.message || e);
 } finally {
+  // ---------- LE SOL SE REND ICI, TOUJOURS (03.09.2026, oeil-78) ----------
+  // Chemin heureux : la Rückgabe a deja libere le vehicule, `dejaLibre`
+  // le dit et rien n'est ecrit. Chemin casse : on referme la modale, on
+  // revient sur « Auto ↔ Mitarbeiter » et on remet le select a « niemand ».
+  if (assigne && page) {
+    try {
+      try { await page.evaluate(() => { document.querySelector(".modal .m-x")?.click(); }); }
+      catch (eM) { rapport.corpsIllisibles.push({ etape: "fermeture modale (finally)", motif: String((eM && eM.message) || eM).slice(0, 200) }); }
+      await warten(300);
+      await klickText(page, "Auto ↔ Mitarbeiter");
+      await wartenAuf(page, () => document.querySelectorAll(".kf-item").length > 0, 20, 400);
+      const rendu = await page.evaluate((kz) => {
+        const carte = [...document.querySelectorAll(".kf-item")].find((c) => (c.querySelector(".kf-item-t")?.innerText || "").includes(kz));
+        if (!carte) return { ok: false, motif: "carte introuvable" };
+        const sel = [...carte.querySelectorAll(".kf-lt-form select.inp")].find((s) => !s.closest(".fp-periode-form"));
+        if (!sel) return { ok: false, motif: "select 'Aktueller Fahrer (sofort)' introuvable" };
+        if (sel.value === "") return { ok: true, dejaLibre: true };
+        const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
+        setter.call(sel, "");
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+        return { ok: true, dejaLibre: false };
+      }, KENNZEICHEN);
+      // wartenAuf (gemeinsam) ne passe aucun argument a la page : ici le
+      // Kennzeichen doit voyager, donc boucle BORNEE explicite (20 x 500 ms).
+      let libre = false;
+      for (let i = 0; i < 20 && !libre; i++) {
+        libre = await page.evaluate((kz) => {
+          const carte = [...document.querySelectorAll(".kf-item")].find((c) => (c.querySelector(".kf-item-t")?.innerText || "").includes(kz));
+          const sel = carte && [...carte.querySelectorAll(".kf-lt-form select.inp")].find((s) => !s.closest(".fp-periode-form"));
+          return !!sel && sel.value === "";
+        }, KENNZEICHEN);
+        if (!libre) await warten(500);
+      }
+      rapport.solRenduDansFinally = { ...rendu, libre };
+      if (!libre) rapport.solSale = KENNZEICHEN + " est reste assigne — A NETTOYER A LA MAIN avant de rejouer.";
+    } catch (e2) {
+      rapport.solRenduDansFinally = { ok: false, motif: String((e2 && e2.message) || e2) };
+      rapport.solSale = KENNZEICHEN + " : la restauration elle-meme a echoue — A NETTOYER A LA MAIN.";
+    }
+  }
   await nav.close();
 }
 

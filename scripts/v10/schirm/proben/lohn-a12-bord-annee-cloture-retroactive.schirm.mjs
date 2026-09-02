@@ -7,22 +7,78 @@
 //  appartiennent a R4, la porte d'ici les LIT. »
 //
 //  CE QUE CETTE SONDE JOUE, EN PRODUCTION, SUR LES DONNEES REELLES
-//  (aucun semis - le selecteur de mois ne porte que les mois qui ont
-//  deja des Einsaetze, lib/lohn.js periodeListe) :
-//    1. LE BORD D'ANNEE : on remonte le selecteur mois par mois jusqu'a
-//       la butee (bouton "‹" desactive), en verifiant a CHAQUE mois que
-//       le tableau rend une ligne Summe numerique et que la console
-//       reste muette - et on nomme le premier mois ou l'annee affichee
-//       change (le franchissement Dec -> Jan, ou son symetrique).
-//    2. LA CLOTURE RETROACTIVE, SANS JAMAIS CLOTURER : sur CHAQUE mois
-//       visite, on lit le badge du panneau MONATSABSCHLUSS. Un mois
-//       CLOS n'est JAMAIS rouvert par cette sonde (fermer/ouvrir un mois
-//       est une action financiere qui touche tous les Mitarbeiter reels
-//       - interdite au moteur, doctrine deja actee par le tick A6 du
-//       27.08). On verifie seulement la SERRURE du bouton "Monat wieder
-//       oeffnen" : le champ de motif existe, le bouton "Oeffnen" est
-//       DESACTIVE tant que le motif est vide, et s'ACTIVE des qu'un
-//       texte y est tape - sans jamais cliquer "Oeffnen".
+//  (aucun semis) :
+//    1. TOUTE LA BARRE DES MOIS, PAS LA MOITIE. On part du mois
+//       d'atterrissage, on monte d'abord jusqu'a la butee HAUTE (bouton
+//       « › » desactive), puis on redescend mois par mois jusqu'a la butee
+//       BASSE (« ‹ » desactive), en verifiant a CHAQUE mois que le tableau
+//       rend une ligne Summe numerique et qu'aucun NaN/undefined ne
+//       paraisse — et on nomme le premier mois ou l'annee affichee change
+//       (le franchissement Dec -> Jan, ou son symetrique).
+//    2. LA CLOTURE RETROACTIVE, SANS JAMAIS CLOTURER : sur chaque mois
+//       visite, on lit le badge du panneau MONATSABSCHLUSS. Un mois CLOS
+//       n'est JAMAIS rouvert par cette sonde (fermer/ouvrir un mois est une
+//       action financiere qui touche tous les Mitarbeiter reels — interdite
+//       au moteur, doctrine deja actee par le tick A6 du 27.08). On verifie
+//       seulement la SERRURE du bouton « Monat wieder öffnen » : le champ de
+//       motif existe, le bouton « Öffnen » est DESACTIVE tant que le motif
+//       est vide, et s'ACTIVE des qu'un texte y est tape — sans jamais
+//       cliquer « Öffnen ».
+//
+//  ------------------------------------------------------------
+//  02.09.2026 — CE QUE L'EN-TETE DISAIT ET QUI N'EST PLUS VRAI
+//  (on met a jour, on n'efface pas) :
+//
+//  · « le selecteur de mois ne porte que les mois qui ont deja des
+//    Einsaetze, lib/lohn.js periodeListe ». DEUX erreurs. La fonction
+//    s'appelle `monateVerfuegbar` et vit dans src/modules/lohn/logic.js
+//    (l.110), pas dans un `periodeListe` de lib/lohn.js — ce nom n'existe
+//    nulle part dans src/. Et depuis K-1417 (decision de Wilfrid, 02.09,
+//    LohnBereich.jsx l.157-165) le MOIS COURANT entre TOUJOURS dans la
+//    barre, meme vide : `monate = monateMitDaten.includes(monatJetzt)
+//    ? monateMitDaten : [...monateMitDaten, monatJetzt].sort()`. La sonde
+//    le VERIFIE maintenant au lieu de raconter le contraire.
+//
+//  · « on remonte le selecteur mois par mois jusqu'a la butee ». Elle ne
+//    remontait que depuis le mois d'ATTERRISSAGE : tous les mois SITUES
+//    APRES lui restaient invisibles. Or l'atterrissage n'est pas la fin de
+//    la barre (LohnBereich l.169-171 : mois courant s'il porte des donnees,
+//    sinon le DERNIER mois qui en porte — et K-1417 ajoute le mois courant
+//    par-dessus). La sonde des mois brouillon voisine
+//    (lohn-bord-mois-un-jour) montre trois mois FUTURS reels : 2026-12,
+//    2027-01, 2027-02. Cette sonde-ci ne les avait jamais lus. Corrige : on
+//    monte d'abord a la butee haute.
+//
+//  · « en verifiant a chaque mois que la console reste muette ». Elle ne
+//    lisait la console nulle part. C'est le CADRE qui le fait, une fois
+//    pour toute la sonde (schirm.mjs l.290, `konsoleSortieren` avec
+//    RAHMEN_KONSOLE_ERWARTET) — pas la sonde, et pas par mois. Dit tel quel.
+//
+//  · le mois clos etait NOMME puis la serrure etait jouee sur un AUTRE
+//    mois : la boucle finissait a la butee basse, et le panneau
+//    MONATSABSCHLUSS affiche a ce moment-la est celui du mois AFFICHE
+//    (LohnBereich l.491, `<MonatsAbschluss monat={mk} …>`), pas celui du
+//    mois clos rencontre en chemin. Quand le plus vieux mois n'etait pas
+//    clos, le bouton « Monat wieder öffnen » n'existait pas (il ne vit que
+//    dans la branche `geschlossen && ab.schnappschuss`, MonatsAbschluss.jsx
+//    l.159/216) et TOUTE la serrure passait a la trappe en silence, pendant
+//    que la mesure `mois_clos_trouve` affirmait le contraire. C'est
+//    exactement la cecite du mois de K-1414 : la sonde choisit desormais son
+//    mois AVANT de lire, avec l'outil partage
+//    scripts/v10/schirm/lohn-monat-suchen.mjs (`monatSuchenNachLabel`,
+//    `monatFehlschlagSatz`) — et si elle ne le retrouve pas, elle NOMME les
+//    mois visites au lieu d'accuser l'application.
+//
+//  · le champ de motif et le bouton « Öffnen » etaient cherches dans TOUT
+//    le document (`.sec input.inp[placeholder]`, `button.btn-ghost.sm`) : le
+//    premier `input.inp` a placeholder de la page n'est pas forcement celui
+//    du MONATSABSCHLUSS. Les deux sont maintenant cherches DANS la section
+//    MONATSABSCHLUSS, et nulle part ailleurs.
+//
+//  · rien ne rendait le sol apres l'ecriture : le champ de motif restait
+//    ouvert, rempli d'un texte de sonde, si une exception partait entre la
+//    frappe et le rechargement. Le rechargement est passe dans un `finally`.
+//  ------------------------------------------------------------
 //
 //  CE QUE CETTE SONDE NE JOUE PAS, ET POURQUOI (ecrit, pas cache) :
 //    - une Schicht a cheval sur minuit au bord du mois n'est PAS semee
@@ -35,8 +91,18 @@
 //    - l'Uebertrag et le 30.03 : proprietes de R4, cette sonde ne fait
 //      que constater qu'aucune valeur ne sort NaN/undefined quand la
 //      porte du Lohn-Monat les affiche en passant (lecture seule).
+//
+//  NOTE DE FAMILLE (nuit du 02-03.09.2026) : les defauts de l'APPLICATION
+//  se prouvent ailleurs, par les tests des agents
+//  (src/**/__tests__/agenten-<territoire>-*.test.js), ou un `it.fails(...)`
+//  PASSE tant que le defaut vit et se retourne en `it(...)` a la reparation.
+//  Ici, rien de tel : une sonde du Schirm regarde l'ecran reel et ne compte
+//  aucun « expected fail ».
 // ============================================================
 import { klickText } from "../../gemeinsam.mjs";
+// 03.09.2026, K-1414 — on ne reecrit pas un chercheur de mois : il existe.
+// (L'outil vit HORS de proben/, car ce dossier ne porte que des sondes, K-0087.)
+import { monatSuchenNachLabel, monatFehlschlagSatz } from "../lohn-monat-suchen.mjs";
 
 async function naviLohnAutomatisch(page, o) {
   const geste = async () => {
@@ -60,15 +126,57 @@ const lireEtatMois = (page) => page.evaluate(() => {
   const secs = [...document.querySelectorAll("section.sec")];
   const secLohn = secs.find((x) => /LOHN-MONAT — AUTOMATISCH/.test((x.querySelector(".sec-t") || {}).innerText || ""));
   const secAbschluss = secs.find((x) => /MONATSABSCHLUSS/.test((x.querySelector(".sec-t") || {}).innerText || ""));
-  const monatLabel = secLohn ? (secLohn.querySelector(".mp-l") || {}).innerText || null : null;
-  const prevDesactive = secLohn ? !!(secLohn.querySelector(".mp button:first-child") || {}).disabled : null;
+  const monatLabel = secLohn ? ((secLohn.querySelector(".mp-l") || {}).innerText || "").trim() || null : null;
+  // 03.09.2026 — on nomme les boutons par leur TEXTE (« ‹ » / « › »), pas par
+  // leur rang : `:first-child` disait la meme chose tant que l'ordre tenait,
+  // et mentirait le jour ou l'on glisse un bouton devant (LohnBereich l.411-415).
+  const btns = secLohn ? [...secLohn.querySelectorAll(".mp button")] : [];
+  const bPrev = btns.find((b) => b.textContent.trim() === "‹");
+  const bNext = btns.find((b) => b.textContent.trim() === "›");
   const sumTr = secLohn ? secLohn.querySelector("table.tbl tbody tr.st-sum") : null;
   const sumTds = sumTr ? [...sumTr.querySelectorAll("td")].map((td) => td.innerText.trim()) : null;
   const texteBrut = secLohn ? secLohn.innerText : "";
   const porteNaN = /\bNaN\b|\bundefined\b/.test(texteBrut);
-  const badgeAbschluss = secAbschluss ? (secAbschluss.querySelector(".sec-h .wchip") || {}).innerText || null : null;
+  const vide = /Keine Einsätze in diesem Monat/.test(texteBrut);
+  const badgeAbschluss = secAbschluss ? ((secAbschluss.querySelector(".sec-h .wchip") || {}).innerText || "").trim() || null : null;
   const geschlossen = !!badgeAbschluss && /geschlossen|✓/.test(badgeAbschluss);
-  return { monatLabel, prevDesactive, sumTds, porteNaN, geschlossen, aAbschluss: !!secAbschluss };
+  return {
+    monatLabel,
+    prevDesactive: bPrev ? !!bPrev.disabled : null,
+    nextDesactive: bNext ? !!bNext.disabled : null,
+    sumTds, porteNaN, vide, badgeAbschluss, geschlossen, aAbschluss: !!secAbschluss,
+  };
+});
+
+/** Un pas dans la barre, DANS la section du Lohn (jamais dans un autre `.mp`
+ *  de la page). L'outil partage `lohn-monat-suchen.mjs` cherche UN mois ; ici
+ *  il faut LIRE CHAQUE mois au passage, ce qu'aucune de ses deux fonctions ne
+ *  rend — d'ou ce pas, et lui seul, ecrit ici. */
+const unPas = (page, sens) => page.evaluate((s) => {
+  const secLohn = [...document.querySelectorAll("section.sec")]
+    .find((x) => /LOHN-MONAT — AUTOMATISCH/.test((x.querySelector(".sec-t") || {}).innerText || ""));
+  if (!secLohn) return false;
+  const b = [...secLohn.querySelectorAll(".mp button")].find((x) => x.textContent.trim() === s);
+  if (!b || b.disabled) return false;
+  b.click();
+  return true;
+}, sens);
+
+/** Le libelle du mois courant tel que l'ecran l'ecrirait — lu a l'HORLOGE,
+ *  jamais en dur (02.09.2026, banc v10.keine-sonde-friert-ein-datum-ein).
+ *  `monthLabel` (src/lib/dates.js l.129) passe par `activeLocale()` : la langue
+ *  de l'ecran n'est pas connue d'ici, on rend donc les candidats des six
+ *  langues de la maison et l'on accepte celui qui tombe. */
+const libellesDuMoisCourant = (page) => page.evaluate(() => {
+  const d = new Date();
+  const p = new Date(d.getFullYear(), d.getMonth(), 1);
+  const langues = [undefined, "de-DE", "fr-FR", "en-US", "pl-PL", "ro-RO", "tr-TR"];
+  return [...new Set(langues.map((l) => p.toLocaleDateString(l, { month: "long", year: "numeric" })))];
+});
+
+const maigre = (v) => ({
+  monatLabel: v.monatLabel, sumTds: v.sumTds, porteNaN: v.porteNaN,
+  vide: v.vide, badgeAbschluss: v.badgeAbschluss, geschlossen: v.geschlossen,
 });
 
 export const probe = {
@@ -89,43 +197,77 @@ export const probe = {
     o.ok(pret, "l'écran « LOHN-MONAT — AUTOMATISCH » se rend");
     if (!pret) return;
 
-    // ---------- 1. remonter le selecteur jusqu'a la butee, mois par mois ----------
-    const visites = [];
-    let closFound = null;
+    const atterrissage = await lireEtatMois(page);
+    o.mesure("mois_atterrissage", atterrissage && atterrissage.monatLabel);
+    o.ok(!!(atterrissage && atterrissage.monatLabel),
+      `l'écran atterrit sur un mois nommé (lu: ${JSON.stringify(atterrissage && atterrissage.monatLabel)})`);
+    if (!atterrissage || !atterrissage.monatLabel) return;
+
+    // ---------- 1a. MONTER d'abord jusqu'à la butée HAUTE ----------
+    // 03.09.2026 : sans ce premier temps, tous les mois postérieurs à
+    // l'atterrissage restaient invisibles (les trois mois futurs mesurés par
+    // lohn-bord-mois-un-jour n'avaient jamais été lus ici).
+    const enHaut = [];
     for (let i = 0; i < 36; i++) {
+      const etat = await lireEtatMois(page);
+      if (!etat.monatLabel || etat.nextDesactive) break;
+      enHaut.push(etat.monatLabel);
+      if (!(await unPas(page, "›"))) break;
+      await o.attendre(700);
+    }
+    o.mesure("montee_avant_survol", enHaut);
+
+    // ---------- 1b. redescendre la barre ENTIÈRE, mois par mois ----------
+    const visites = [];
+    const closDansLaDescente = [];
+    for (let i = 0; i < 48; i++) {
       const etat = await lireEtatMois(page);
       if (!etat.monatLabel) break;
       visites.push(etat);
-      if (etat.geschlossen && !closFound) closFound = etat;
+      if (etat.geschlossen) closDansLaDescente.push(etat);
       if (etat.prevDesactive) break;
-      await page.evaluate(() => {
-        const btns = [...document.querySelectorAll(".mp button")];
-        const prev = btns.find((b) => b.textContent.trim() === "‹");
-        if (prev && !prev.disabled) prev.click();
-      });
+      if (!(await unPas(page, "‹"))) break;
       await o.attendre(700);
     }
-    o.mesure("mois_visites", visites);
+    o.mesure("mois_visites", visites.map(maigre));
     // NB : « au moins deux mois » suppose un historique de production sur
-    // plusieurs mois. Si la butée ("‹" désactivé) est atteinte DÈS le
-    // premier mois lu, la production n'a aujourd'hui qu'un seul mois avec
-    // des Einsätze — un fait de donnée, pas un défaut du sélecteur. La
-    // seule chose qui doit rester vraie : au moins UN mois se rend proprement.
+    // plusieurs mois. Si la butée (« ‹ » désactivé) est atteinte DÈS le
+    // premier mois lu, la production n'a aujourd'hui qu'un seul mois dans la
+    // barre — un fait de donnée, pas un défaut du sélecteur. La seule chose
+    // qui doit rester vraie : au moins UN mois se rend proprement.
     o.ok(visites.length >= 1, `le selecteur a rendu au moins un mois — lu ${visites.length}`);
     if (visites.length < 2) {
       o.mesure("un_seul_mois_en_production", {
-        motif: "la butée (‹ désactivé) est atteinte dès le premier mois lu — l'historique de production ne porte qu'un seul mois avec des Einsätze pour l'instant",
+        motif: "la butée (‹ désactivé) est atteinte dès le premier mois lu — la barre ne porte qu'un seul mois pour l'instant",
         monatLabel: visites[0] ? visites[0].monatLabel : null,
       });
     }
 
-    const sansNaN = visites.filter((v) => v.porteNaN);
-    o.ok(sansNaN.length === 0,
-      `aucun mois visité ne porte NaN/undefined à l'écran (Summe et champs dérivés propres) — fautifs: ${JSON.stringify(sansNaN.map((v) => v.monatLabel))}`);
+    const avecNaN = visites.filter((v) => v.porteNaN);
+    o.ok(avecNaN.length === 0,
+      `aucun mois visité ne porte NaN/undefined à l'écran (Summe et champs dérivés propres) — fautifs: ${JSON.stringify(avecNaN.map((v) => v.monatLabel))}`);
 
-    const sommesPropres = visites.filter((v) => v.sumTds && v.sumTds.length > 0);
-    o.ok(sommesPropres.length === visites.length,
-      `chaque mois visité rend une ligne Summe — ${sommesPropres.length}/${visites.length}`);
+    // 03.09.2026 — un mois VIDE ne rend PAS de ligne Summe : LohnBereich
+    // l.451/455 n'affiche la table que `si res.rows.length`, et sort sinon
+    // « Keine Einsätze in diesem Monat ». Depuis K-1417 le mois courant entre
+    // dans la barre MÊME VIDE : exiger une Summe partout rendrait ROUGE le
+    // comportement voulu. L'exigence porte donc sur les mois QUI PORTENT des
+    // lignes ; le mois vide doit, lui, le DIRE.
+    const attendus = visites.filter((v) => !v.vide);
+    const sommesPropres = attendus.filter((v) => v.sumTds && v.sumTds.length > 0);
+    o.ok(sommesPropres.length === attendus.length,
+      `chaque mois NON VIDE rend une ligne Summe — ${sommesPropres.length}/${attendus.length}`
+      + ` (mois vides, qui l'écrivent au lieu d'une table : ${JSON.stringify(visites.filter((v) => v.vide).map((v) => v.monatLabel))})`);
+
+    // ---------- 1c. K-1417 : le mois COURANT est TOUJOURS dans la barre ----------
+    // Décision de Wilfrid du 02.09 après « ca spingen d aout a decembre ».
+    // Le mois courant se lit à l'HORLOGE — aucune date en dur ici.
+    const candidatsMois = await libellesDuMoisCourant(page);
+    const tousLesMois = [...enHaut, ...visites.map((v) => v.monatLabel)].filter(Boolean);
+    o.mesure("mois_courant_attendu", candidatsMois);
+    o.ok(tousLesMois.some((m) => candidatsMois.includes(m)),
+      `K-1417 : la barre des mois porte TOUJOURS le mois courant — attendu l'un de ${JSON.stringify(candidatsMois)},`
+      + ` barre lue : ${JSON.stringify(tousLesMois)}`);
 
     // ---------- 2. le bord d'année, nommé s'il a été traversé ----------
     const annees = visites.map((v) => (v.monatLabel.match(/\d{4}/) || [])[0]).filter(Boolean);
@@ -135,58 +277,109 @@ export const probe = {
       const idxBord = annees.findIndex((a, i) => i > 0 && a !== annees[i - 1]);
       o.ok(idxBord > 0, `le bord d'année est franchi et nommé : ${visites[idxBord - 1].monatLabel} → ${visites[idxBord].monatLabel}, aucun défaut sur les deux mois`);
     } else {
-      o.mesure("bord_annee_non_atteint", { motif: "le selecteur ne porte pas deux années sur ses mois avec Einsaetze — historique trop court côté production pour ce test", monate: visites.length });
+      o.mesure("bord_annee_non_atteint", { motif: "la barre ne porte pas deux années — historique trop court côté production pour ce test", monate: visites.length });
     }
 
-    // ---------- 3. correction rétroactive : la serrure du bouton "wieder öffnen", jamais actionnée ----------
-    if (closFound) {
-      o.mesure("mois_clos_trouve", closFound.monatLabel);
-      // revenir sur ce mois précis si on l'a dépassé
-      // (on est parti du mois courant en remontant : closFound est déjà à l'écran
-      //  au moment où on l'a détecté seulement si c'est le DERNIER lu — sinon on
-      //  ne re-navigue pas, par prudence : la sonde reste sur ce qu'elle a sous la main)
-      const ouvrable = await page.evaluate(() => {
-        const secs = [...document.querySelectorAll("section.sec")];
-        const secAbschluss = secs.find((x) => /MONATSABSCHLUSS/.test((x.querySelector(".sec-t") || {}).innerText || ""));
-        if (!secAbschluss) return null;
-        const btn = [...secAbschluss.querySelectorAll("button.linkbtn")].find((b) => /wieder ö|wieder oe/i.test(b.textContent));
-        if (!btn) return { boutonPresent: false };
-        btn.click();
-        return { boutonPresent: true };
-      });
-      o.mesure("ouverture_du_champ_motif", ouvrable);
-      if (ouvrable && ouvrable.boutonPresent) {
-        await o.attendre(400);
-        const avant = await page.evaluate(() => {
-          const inp = document.querySelector('.sec input.inp[placeholder]');
-          const btn = [...document.querySelectorAll("button.btn-ghost.sm")].find((b) => /Öffnen|Oeffnen/i.test(b.textContent));
-          return { champPresent: !!inp, boutonDesactiveAvant: btn ? btn.disabled : null };
-        });
-        o.ok(avant.champPresent, "le champ de motif « Warum wird der Monat wieder geöffnet? » apparaît");
-        o.ok(avant.boutonDesactiveAvant === true,
-          `le bouton « Öffnen » est DÉSACTIVÉ tant qu'aucun motif n'est tapé — lu disabled=${avant.boutonDesactiveAvant}`);
+    // ---------- 3. correction rétroactive : la serrure du bouton « wieder öffnen », jamais actionnée ----------
+    // 03.09.2026, K-1414 — LA SONDE CHOISIT SON MOIS AVANT DE LIRE. On est ici
+    // à la butée BASSE : le panneau MONATSABSCHLUSS affiché est celui du plus
+    // vieux mois, pas celui du mois clos rencontré en chemin. On repart donc
+    // d'un écran neuf et l'on RECULE jusqu'au mois clos nommé, avec l'outil
+    // partagé — et si on ne l'y retrouve pas, on NOMME les mois visités.
+    o.mesure("mois_clos_vus", closDansLaDescente.map((v) => v.monatLabel));
+    const cible = closDansLaDescente[0] || null;
+    o.mesure("mois_clos_choisi", cible && cible.monatLabel);
 
-        await page.evaluate(() => {
-          const inp = document.querySelector('.sec input.inp[placeholder]');
-          if (!inp) return;
-          const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
-          setter.call(inp, "R01 — TEST A12 (jamais cliqué, sonde de lecture)");
-          inp.dispatchEvent(new Event("input", { bubbles: true }));
-        });
-        await o.attendre(300);
-        const apres = await page.evaluate(() => {
-          const btn = [...document.querySelectorAll("button.btn-ghost.sm")].find((b) => /Öffnen|Oeffnen/i.test(b.textContent));
-          return { boutonDesactiveApres: btn ? btn.disabled : null };
-        });
-        o.ok(apres.boutonDesactiveApres === false,
-          `le bouton « Öffnen » s'ACTIVE dès qu'un motif est tapé — lu disabled=${apres.boutonDesactiveApres}`);
+    if (cible) {
+      await page.reload({ waitUntil: "networkidle2" });
+      await o.attendre(2500);
+      const reNavi = await naviLohnAutomatisch(page, o);
+      o.ok(reNavi, "après le survol, l'écran « LOHN-MONAT — AUTOMATISCH » se rend à nouveau");
+      if (reNavi) {
+        // Le libellé part en RegExp chez l'outil partagé : on l'échappe, sinon
+        // un libellé de langue à ponctuation (le point de « Sept. » suffit)
+        // deviendrait un joker et ferait s'arrêter la recherche sur le mauvais mois.
+        const motif = new RegExp(cible.monatLabel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
+        const recul = await monatSuchenNachLabel(page, o, motif);
+        o.ok(recul.trouve, recul.trouve
+          ? `la sonde revient sur le mois clos ${cible.monatLabel} avant de lire sa serrure`
+          : monatFehlschlagSatz(cible.monatLabel, recul));
 
-        // On referme sans jamais cliquer "Öffnen" : rechargement franc, aucune écriture.
-        await page.reload({ waitUntil: "networkidle2" });
-        await o.attendre(2000);
+        if (recul.trouve) {
+          const surPlace = await lireEtatMois(page);
+          o.ok(!!surPlace.geschlossen,
+            `le mois retrouvé ${surPlace.monatLabel} est bien CLOS (badge lu: ${JSON.stringify(surPlace.badgeAbschluss)})`);
+
+          // Le champ de motif et le bouton « Öffnen » vivent DANS la section
+          // MONATSABSCHLUSS (MonatsAbschluss.jsx l.219-224) : on ne les cherche
+          // nulle part ailleurs. Le bouton « Monat wieder öffnen » n'existe que
+          // si le rôle a le droit `abschluss` (l.55, `darfSchliessen`) ET si le
+          // mois porte un schnappschuss (l.159) — son absence n'est donc PAS
+          // un défaut, elle se MESURE.
+          const ouvrable = await page.evaluate(() => {
+            const secAbschluss = [...document.querySelectorAll("section.sec")]
+              .find((x) => /MONATSABSCHLUSS/.test((x.querySelector(".sec-t") || {}).innerText || ""));
+            if (!secAbschluss) return { sectionPresente: false, boutonPresent: false };
+            const btn = [...secAbschluss.querySelectorAll("button.linkbtn")].find((b) => /wieder ö|wieder oe/i.test(b.textContent));
+            if (!btn) return { sectionPresente: true, boutonPresent: false };
+            btn.click();
+            return { sectionPresente: true, boutonPresent: true };
+          });
+          o.mesure("ouverture_du_champ_motif", ouvrable);
+
+          if (ouvrable.boutonPresent) {
+            // 03.09.2026 — LE SOL SE REND TOUJOURS. On ouvre un champ de motif
+            // et on y TAPE : si quoi que ce soit part en exception entre la
+            // frappe et la fin, le champ resterait ouvert et rempli d'un texte
+            // de sonde sur un écran de production. Le rechargement est dans un
+            // `finally`, jamais dans le fil heureux seul.
+            try {
+              await o.attendre(400);
+              const avant = await page.evaluate(() => {
+                const secAbschluss = [...document.querySelectorAll("section.sec")]
+                  .find((x) => /MONATSABSCHLUSS/.test((x.querySelector(".sec-t") || {}).innerText || ""));
+                const inp = secAbschluss ? secAbschluss.querySelector("input.inp[placeholder]") : null;
+                const btn = secAbschluss
+                  ? [...secAbschluss.querySelectorAll("button.btn-ghost.sm")].find((b) => /Öffnen|Oeffnen/i.test(b.textContent))
+                  : null;
+                return { champPresent: !!inp, placeholder: inp ? inp.placeholder : null, boutonDesactiveAvant: btn ? btn.disabled : null };
+              });
+              o.ok(avant.champPresent,
+                `le champ de motif « Warum wird der Monat wieder geöffnet? » apparaît dans MONATSABSCHLUSS (placeholder lu: ${JSON.stringify(avant.placeholder)})`);
+              o.ok(avant.boutonDesactiveAvant === true,
+                `le bouton « Öffnen » est DÉSACTIVÉ tant qu'aucun motif n'est tapé — lu disabled=${avant.boutonDesactiveAvant}`);
+
+              const frappe = await page.evaluate(() => {
+                const secAbschluss = [...document.querySelectorAll("section.sec")]
+                  .find((x) => /MONATSABSCHLUSS/.test((x.querySelector(".sec-t") || {}).innerText || ""));
+                const inp = secAbschluss ? secAbschluss.querySelector("input.inp[placeholder]") : null;
+                if (!inp) return false;
+                const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+                setter.call(inp, "R01 — TEST A12 (jamais cliqué, sonde de lecture)");
+                inp.dispatchEvent(new Event("input", { bubbles: true }));
+                return true;
+              });
+              o.ok(frappe, "le motif se laisse taper dans le champ (aucune frappe perdue)");
+              await o.attendre(300);
+              const apres = await page.evaluate(() => {
+                const secAbschluss = [...document.querySelectorAll("section.sec")]
+                  .find((x) => /MONATSABSCHLUSS/.test((x.querySelector(".sec-t") || {}).innerText || ""));
+                const btn = secAbschluss
+                  ? [...secAbschluss.querySelectorAll("button.btn-ghost.sm")].find((b) => /Öffnen|Oeffnen/i.test(b.textContent))
+                  : null;
+                return { boutonDesactiveApres: btn ? btn.disabled : null };
+              });
+              o.ok(apres.boutonDesactiveApres === false,
+                `le bouton « Öffnen » s'ACTIVE dès qu'un motif est tapé — lu disabled=${apres.boutonDesactiveApres}`);
+            } finally {
+              // On referme sans JAMAIS cliquer « Öffnen » : rechargement franc,
+              // aucune écriture — et il a lieu même si ce qui précède a jeté.
+              await page.reload({ waitUntil: "networkidle2" });
+              await o.attendre(2000);
+            }
+          }
+        }
       }
-    } else {
-      o.mesure("mois_clos_trouve", null);
     }
 
     await page.screenshot({ path: "v10-r01-a12-bord-mois-annee.jpeg", type: "jpeg", quality: 70 });

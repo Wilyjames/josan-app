@@ -39,8 +39,13 @@ export function wortlautEintraege() {
 export function zitateImCode() {
   let brut = "";
   try {
-    brut = execSync('git grep -o -E "Wortlaut (n[°o] ?)?[0-9]{1,3}" -- src', { cwd: repo, encoding: "utf8" });
-  } catch { /* zero */ }
+    brut = execSync('git grep -o -E "Wortlaut ((n°|no) ?)?[0-9]{1,3}" -- src', { cwd: repo, encoding: "utf8" });
+  } catch (err) {
+    // 03.09 (agent doc-WORTLAUT-ABDECKUNG) : git grep sort 1 quand il ne trouve RIEN
+    // — zero legitime — et plus de 1 sur panne. Le catch muet annoncait alors
+    // « plus une seule regle citee dans tout le code » comme un resultat.
+    if (err.status !== 1) throw err;
+  }
   const je = new Map();
   for (const ligne of brut.split("\n").filter(Boolean)) {
     const [datei, fund] = [ligne.slice(0, ligne.indexOf(":")), ligne.slice(ligne.indexOf(":") + 1)];
@@ -77,7 +82,10 @@ export function moduleOhneGesetz() {
     let brut = "";
     try {
       brut = execSync(`git grep -l "Wortlaut" -- "src/modules/${mod.name}"`, { cwd: repo, encoding: "utf8" });
-    } catch { /* zero */ }
+    } catch (err) {
+      // 03.09 : meme lecon — une panne de git accusait un module d etre sans loi.
+      if (err.status !== 1) throw err;
+    }
     if (!brut.trim()) aus.push(mod.name);
   }
   return aus;
@@ -115,7 +123,7 @@ export function kompiliere() {
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le ${new Date().toISOString().slice(0, 16).replace("T", " ")}.
+Compile le ${new Date().toLocaleString("sv-SE", { timeZone: "Europe/Berlin" }).slice(0, 16)}.
 
 ## Le compte
 

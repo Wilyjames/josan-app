@@ -38,16 +38,40 @@
 //     08:16 (N370-VOR-SUIVI-EL.json), quand les taux vivaient encore dans
 //     `app:stammdaten`.
 //
+//  ── 03.09.2026, TROISIEME MAIN (tick d'ADAPTATION oeil-15) ──
+//
+//  ③ LE SOL SE RENDAIT DANS LE `try`. Entre l'ecriture et la reprise, trois
+//     `await` pouvaient jeter (relecture REST, capture d'ecran, reseau qui
+//     hoquette) : le `catch` posait alors `rapport.fehler`, le `finally`
+//     fermait Chrome — et le taux MAJORE restait en PRODUCTION sur le semis.
+//     Une sonde qui ecrit rend TOUJOURS, meme quand elle echoue : la reprise
+//     vit maintenant dans une fonction idempotente appelee a sa place ET dans
+//     le `finally` (K-1452..K-1524, doctrine des 45 reparateurs du 02.09).
+//
+//  ④ ELLE COMPARAIT L'ETALON D'AOUT AU MOIS QUE L'ECRAN VOULAIT BIEN OUVRIR.
+//     La barre des mois ne porte que les mois qui comptent une Schicht, plus
+//     le mois COURANT depuis K-1417 ; l'atterrissage suit donc les donnees et
+//     n'a jamais ete « aout ». La sonde lisait fevrier 2027 (une ligne, T12-B
+//     a 165,00 €) et criait « paie fausse » — K-1414, la cecite du mois.
+//     Elle RECULE desormais jusqu'a « August 2026 » par l'outil partage
+//     scripts/v10/schirm/lohn-monat-suchen.mjs, et si ce mois est hors de la
+//     barre elle le DIT (mois visites nommes) au lieu d'accuser la paie.
+//
+//  ⑤ LE COULOIR DE PROFIL PARTAIT DANS `tmpdir()`. La maison veut un chemin
+//     ABSOLU sous ~/JosanV10/couloirs (K-0997 : les chemins hors de la reserve
+//     ont fabrique R08/ et UserswilfrJosanV10profil/ a la racine du depot).
+//
 //  Usage : node scripts/v10/oeil/n370-lohnsatz-schreiben.mjs [--marke <nom>]
 // ============================================================
 import puppeteer from "puppeteer-core";
 import { execFileSync } from "node:child_process";
-import { writeFileSync, readFileSync } from "node:fs";
+import { writeFileSync, readFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { homedir, tmpdir } from "node:os";
+import { homedir } from "node:os";
 import process from "node:process";
-import { chromePfad } from "../gemeinsam.mjs";
+import { chromePfad, warten } from "../gemeinsam.mjs";
+import { monatSuchenNachLabel, monatFehlschlagSatz } from "../schirm/lohn-monat-suchen.mjs";
 import { ROLLEN } from "./rollen-konten.mjs";
 
 const ici = dirname(fileURLToPath(import.meta.url));
@@ -94,7 +118,12 @@ const konto = ROLLEN.find((r) => r.drole === "lohn");
 // Le couloir se donne par `userDataDir` — l'OPTION, pas un `--user-data-dir`
 // glissé dans `args` : puppeteer doit savoir quel dossier il surveille,
 // sinon son diagnostic parle d'un couloir et sa surveillance d'un autre.
-const COULOIR = join(tmpdir(), "v10-n370-" + MARKE + "-" + process.pid);
+// 03.09 (K-0997) — et le couloir vit sous la RESERVE, en chemin absolu :
+// ~/JosanV10/couloirs. Un chemin relatif, ou un dossier hors reserve, a deja
+// fabrique R08/ et UserswilfrJosanV10profil/ a la racine du depot.
+const COULOIRE_STALL = join(homedir(), "JosanV10", "couloirs");
+mkdirSync(COULOIRE_STALL, { recursive: true });
+const COULOIR = join(COULOIRE_STALL, "v10-n370-" + MARKE + "-" + process.pid);
 // Et l'attente du point d'entrée passe de 30 s à 120 s : sous un poste
 // chargé, Chrome met plus de 30 s à annoncer son WebSocket, et la
 // TimeoutError part en rejet NON RATTRAPÉ — elle tuait le processus par
@@ -234,7 +263,19 @@ const lohnMonatLesen = async () => {
     const n = await page.evaluate(() => (document.body.innerText || "").length);
     if (n === vor && n > 0) { if (++gleich >= 2) break; } else { gleich = 0; vor = n; }
   }
-  return page.evaluate((noms) => {
+  // 03.09 (K-1414, puis K-1417) — LA SONDE CHOISIT SON MOIS AVANT DE LIRE.
+  // L'etalon ci-dessus est DATE : aout 2026, le mois des semis. La barre des
+  // mois, elle, ne porte que les mois qui comptent une Schicht plus le mois
+  // courant, et l'atterrissage suit les donnees — fevrier 2027 le 02.09. Lire
+  // « le mois que l'ecran a bien voulu ouvrir » et le comparer a un etalon
+  // d'aout, c'est rendre ROUGE une paie juste. On recule par l'outil partage.
+  const auf = await monatSuchenNachLabel(page, { attendre: warten }, /August\s*2026/i);
+  if (!auf.trouve) {
+    // Une cecite d'instrument se NOMME, elle ne se deguise pas en paie fausse.
+    return { gefunden: true, monatGewaehlt: auf, zeilen: {},
+      grund: monatFehlschlagSatz("August 2026", auf) };
+  }
+  const gelesen = await page.evaluate((noms) => {
     const t = document.body.innerText || "";
     const zeilen = {};
     for (const n of noms) {
@@ -253,12 +294,15 @@ const lohnMonatLesen = async () => {
       zeilen,
     };
   }, Object.keys(ETALON_AUGUST));
+  return { ...gelesen, monatGewaehlt: auf };
 };
 
 /** Le verdict au centime : chaque ligne trouvée doit être identique. */
 function centimeVergleich(gelesen) {
   const out = { gleich: true, zeilen: {} };
   if (!gelesen || !gelesen.gefunden) return { gleich: false, grund: "ecran Lohn (automatisch) introuvable" };
+  // 03.09 — le mois de l'etalon hors de la barre n'est PAS une paie fausse.
+  if (gelesen.grund) return { gleich: false, instrument: true, grund: gelesen.grund };
   for (const [n, soll] of Object.entries(ETALON_AUGUST)) {
     const ist = gelesen.zeilen[n];
     const ok = !!ist && ist.h === soll.h && ist.eur === soll.eur;
@@ -266,6 +310,47 @@ function centimeVergleich(gelesen) {
     if (!ok) out.gleich = false;
   }
   return out;
+}
+
+// ── 03.09 : LA DETTE DE SOL, ET SA REPRISE IDEMPOTENTE ────────────────
+//  Dès que le geste part, la sonde DOIT à la production la valeur d'origine.
+//  `schuld` la porte. La reprise s'appelle à sa place dans le récit ET dans le
+//  `finally` : entre les deux vivaient trois `await` (relecture REST, capture,
+//  réseau) dont un rejet laissait le taux majoré EN PRODUCTION. Un sol non
+//  rendu ne se tait jamais — il se crie dans le rapport.
+let schuld = null;
+async function solZurueckgeben() {
+  if (!schuld) return;
+  const { name, alt } = schuld;
+  schuld = null;                       // idempotente : on ne rend qu'une fois
+  try {
+    // Le geste se fait sur Stundenlöhne : si le récit a quitté l'écran (ou
+    // s'est arrêté ailleurs), on y revient avant de reposer la valeur.
+    const daheim = await page.evaluate(() => {
+      if (document.querySelector("table.tbl.loehne tbody tr")) return true;
+      const c = [...document.querySelectorAll("[data-view],[data-v],button,a,li")]
+        .find((e) => (e.getAttribute("data-view") || e.getAttribute("data-v")) === "loehne"
+          || /^\s*Stundenl(ö|oe)hne\s*$/i.test(e.innerText || ""));
+      if (!c) return false;
+      c.click(); return true;
+    });
+    if (!daheim) throw new Error("l'ecran Stundenlohne est introuvable pour rendre le sol");
+    await warten(4000);
+    const repose = await satzSetzen(name, alt);
+    if (!repose) throw new Error("la ligne '" + name + "' est introuvable pour rendre le sol");
+    await warten(7000);
+    const gerendert = await lesen(name);
+    rapport.schritte.push({ was: "SOL-RENDU", stand: gerendert });
+    rapport.sol_rendu = String(gerendert["state:lohnsaetze"].satz ?? "") === String(alt ?? "");
+    console.log("RENDU  satz(lohnsaetze)=" + gerendert["state:lohnsaetze"].satz
+      + " · sol rendu : " + rapport.sol_rendu);
+  } catch (e) {
+    rapport.sol_rendu = false;
+    rapport.sol_rendu_fehler = String(e).slice(0, 240);
+    rapport.sol_geschuldet = { name, alt };
+    console.log("ALARME : le sol n'a PAS ete rendu — reposer '" + name + "' a '" + alt
+      + "' A LA MAIN. Motif : " + rapport.sol_rendu_fehler);
+  }
 }
 
 try {
@@ -339,6 +424,8 @@ try {
   // --- LE GESTE : régler le taux
   const alt = ziel.alt;
   const neu = String(Math.round(((Number(alt || 0) || 0) + 0.5) * 100) / 100);
+  // La dette naît AVANT le clic : un geste à moitié parti se rend quand même.
+  schuld = { name: ziel.name, alt };
   rapport.gesetzt = await satzSetzen(ziel.name, neu);
   await new Promise((s) => setTimeout(s, 7000));   // l'écriture part, puis le miroir
 
@@ -356,14 +443,8 @@ try {
     app_stammdaten_ohne_den_neuen_satz: nachher["app:stammdaten"].satz !== neu,
   };
 
-  // --- RENDRE LE SOL
-  await satzSetzen(ziel.name, alt);
-  await new Promise((s) => setTimeout(s, 7000));
-  const gerendert = await lesen(ziel.name);
-  rapport.schritte.push({ was: "SOL-RENDU", stand: gerendert });
-  rapport.sol_rendu = String(gerendert["state:lohnsaetze"].satz ?? "") === String(alt ?? "");
-  console.log("RENDU  satz(lohnsaetze)=" + gerendert["state:lohnsaetze"].satz
-    + " · sol rendu : " + rapport.sol_rendu);
+  // --- RENDRE LE SOL (la même reprise que celle du `finally`)
+  await solZurueckgeben();
   await page.screenshot({ path: join(repo, "v10-n370-" + MARKE + "-C-sol-rendu.jpeg"), type: "jpeg", quality: 72 });
 
   // --- ET LA PAIE, UNE FOIS LE SOL RENDU : c'est CE chiffre-là qui doit
@@ -382,8 +463,11 @@ try {
   rapport.fehler = String(e).slice(0, 400);
   console.log("ERREUR : " + rapport.fehler);
 } finally {
+  // 03.09 — LE SOL D'ABORD, LE NAVIGATEUR ENSUITE. Sans cette ligne, toute
+  // erreur survenue après le geste laissait un taux majoré en production.
+  await solZurueckgeben();
   rapport.konsole = konsole;
-  await nav.close().catch(() => {});
+  await nav.close().catch((e) => console.log("fermeture de Chrome : " + String(e).slice(0, 90)));
 }
 
 const ausgabe = join(repo, "docs", "AUTOPILOT", "V10", "N370-SCHREIBEN-" + MARKE + ".json");

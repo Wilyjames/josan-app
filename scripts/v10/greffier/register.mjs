@@ -16,6 +16,23 @@
 //
 //  QUI ECRIT : les organes de la phase D (Confronteur, Vigile, Juge).
 //  La bibliotheque ne juge rien : elle tient le registre.
+//
+//  ETAT MESURE LE 03.09 AU MATIN (nuit des agents, HORS moteur) — le
+//  registre des constats a passe le millier et demi : 1581 lignes, dernier
+//  id K-1576, ZERO ligne illisible, zero collision. La nuit y a verse les
+//  245 defauts rapportes par 32 agents de mesure (73 graves, K-1452..K-1524)
+//  puis le dossier des regles K-1525, clos par K-1542 (Wilfrid a retenu
+//  toutes les recommandations) ; 45 agents de reparation en ont repare la
+//  quasi-totalite. Repartition des `art` a cette heure : 360 bericht,
+//  343 zurueckgestellt, 330 wiederaufnahme, 298 konstat, 186 clot,
+//  36 eingeordnet, 4 berichtigung, 23 sans art (entrees d'avant la regle).
+//  CE QUE LA NUIT PROUVE A LA BIBLIOTHEQUE : le verrou du 02.09 a tenu
+//  seize ecrivains, et la preuve d'un defaut ne passe plus par le registre
+//  seul — un defaut d'agent se prouve par un `it.fails(...)` dans
+//  src/**/__tests__/agenten-<territoire>-*.test.js (le test PASSE tant que
+//  le defaut vit, et se RETOURNE en `it(...)` a la reparation). Le registre
+//  n'en sait rien et n'a pas a en savoir : il tient le fait, le banc tient
+//  la preuve. Un `bericht` qui cite son test agenten reste un bericht.
 // ============================================================
 
 import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync, rmSync, statSync } from "node:fs";
@@ -49,7 +66,19 @@ const chemin = (nom) => {
 export function liesRegister(nom) {
   const p = chemin(nom);
   if (!existsSync(p)) return [];
-  return readFileSync(p, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
+  return readFileSync(p, "utf8").split("\n").filter(Boolean).map((l, i) => {
+    try { return JSON.parse(l); }
+    catch (e) {
+      // 03.09 : une ligne abimee remontait en « Unexpected token » NU —
+      // l'appelant (ausgang, moteur-cli, digest) ne savait ni quel registre
+      // ni quelle ligne, et l'erreur tombait au milieu d'une ingestion. On
+      // ne l'avale pas — une entree perdue en silence serait pire que
+      // l'arret — on la NOMME, avec le numero de ligne qui la trouve.
+      throw new Error(`Registre ${nom} : ligne ${i + 1} illisible dans ${p} (${e.message}). `
+        + "Le banc `pruefeRegisterIntegritaet` la localise a froid ; le registre est append only : "
+        + "on repare la ligne, on n'efface pas le fichier.");
+    }
+  });
 }
 
 /** Le prochain id monotone (D-0001, D-0002, ...). L'index qui fait foi
@@ -91,15 +120,38 @@ export function mitSchloss(nom, fn) {
   mkdirSync(DOSSIER, { recursive: true });
   const schloss = chemin(nom) + ".lock";
   const start = Date.now();
+  // 03.09 (nuit des agents) — DEUX DEFAUTS D'INSTRUMENT SUR CETTE BOUCLE.
+  //  (a) `catch { continue; }` autour du statSync avalait TOUTE panne de
+  //      lecture du verrou (droits refuses, disque, poignee tenue par un
+  //      antivirus sur NTFS), pas seulement le verrou rendu entre-temps —
+  //      et repartait au mkdir SANS regarder l'heure ni dormir : une
+  //      boucle sans borne, a fond de processeur, sur un verrou qu'on ne
+  //      pouvait plus lire. Un tick de 12 minutes s'y perdait entier.
+  //  (b) la reprise d'un verrou orphelin repartait elle aussi par
+  //      `continue`, hors du controle de duree.
+  // Desormais : seul ENOENT (le verrou rendu entre le mkdir et le stat) se
+  // retente en silence, toute autre panne remonte ; l'echeance se lit a
+  // CHAQUE tour d'attente ; et la reprise d'orphelin garde son retour
+  // immediat mais BORNE (cinq reprises d'affilee = quelque chose d'autre
+  // ne va pas, on le dit au lieu de tourner).
+  let uebernahmen = 0;
   for (;;) {
     try { mkdirSync(schloss); break; }
     catch (e) {
       if (!e || e.code !== "EEXIST") throw e;
-      let alter = 0;
-      try { alter = Date.now() - statSync(schloss).mtimeMs; } catch { continue; }   // deja rendu entre-temps
-      if (alter > SCHLOSS_VERWAIST_MS) { try { rmSync(schloss, { recursive: true, force: true }); } catch { /* concurrent */ } continue; }
-      if (Date.now() - start > SCHLOSS_MAX_MS)
-        throw new Error(`Le registre ${nom} est verrouille depuis ${Math.round(alter / 1000)} s (${schloss}) : on n'ecrit pas par-dessus.`);
+      let alter = null;
+      try { alter = Date.now() - statSync(schloss).mtimeMs; }
+      catch (eStat) { if (!eStat || eStat.code !== "ENOENT") throw eStat; }   // ENOENT : deja rendu entre-temps
+      if (alter !== null && alter > SCHLOSS_VERWAIST_MS) {
+        try { rmSync(schloss, { recursive: true, force: true }); } catch { /* repris par un autre */ }
+        if (++uebernahmen <= 5) continue;
+        throw new Error(`Le registre ${nom} : cinq verrous orphelins repris d'affilee (${schloss}) — `
+          + "un ecrivain meurt en boucle sous le verrou ; on n'ecrit pas par-dessus.");
+      }
+      const attente = Date.now() - start;
+      if (attente > SCHLOSS_MAX_MS)
+        throw new Error(`Le registre ${nom} est verrouille depuis ${Math.round((alter === null ? attente : alter) / 1000)} s `
+          + `(${schloss}) : on n'ecrit pas par-dessus.`);
       schlafe(20 + Math.floor(Math.random() * 30));
     }
   }
@@ -122,25 +174,29 @@ export function schreibeEintrag(nom, eintrag = {}) {
     // La meme regle que `offeneEintraege` — une clef mise de cote n'est
     // PAS dans la file. Sans cette ligne, la garde disait « deja ouvert »
     // d'un fait mis de cote : le refus etait juste, le motif mentait.
-    const offen = new Map();
-    for (const e of alle) {
-      if (e.schluessel) {
-        if (AUS_DER_REIHE.has(e.art)) offen.delete(e.schluessel);
-        else offen.set(e.schluessel, e.id);
-      }
-    }
+    // 03.09 : cette regle etait ECRITE DEUX FOIS (ici et dans
+    // `offeneEintraege`) — deux copies a maintenir pour une seule loi. Elle
+    // vit maintenant dans `offenAus`, et la garde la calcule sur `alle`,
+    // l'UNIQUE lecture faite sous le verrou.
+    const offen = offenAus(alle);
     // Wortlaut 186 : l'etat d'une clef est OUVERT, MIS DE COTE, ou CLOS.
     // Chaque art n'a de sens que depuis certains etats — sans quoi un
     // fait mis de cote se ferait re-constater en boucle, ce que la mise
     // de cote existe precisement pour empecher.
-    const beiseite = new Set(zurueckgestellteEintraege(nom).map((e) => e.schluessel));
+    // 03.09 : ici, `zurueckgestellteEintraege(nom)` RELISAIT le fichier —
+    // une SECONDE lecture sous le verrou, alors que la doctrine du verrou
+    // (« lire, numeroter et ecrire dans UN geste ») dit qu'on lit une fois
+    // et qu'on juge sur CETTE lecture. Sur KONSTATE.jsonl (1581 lignes au
+    // 03.09) c'etait le fichier entier relu et re-parse a chaque ecriture,
+    // verrou tenu — le temps de verrou double pour rien.
+    const beiseite = zurueckgestelltAus(alle);
     // `eingeordnet` ne DECLARE pas un fait : il reconnait qu'une entree
     // deja au registre etait un rapport, pas un defaut. Sans cette
     // ligne, la garde du doublon le refusait — et le tri restait
     // impossible sur tout ce qui etait deja depose.
     const neuerFakt = !["clot", "zurueckgestellt", "wiederaufnahme", "eingeordnet"].includes(eintrag.art);
     if (neuerFakt && offen.has(eintrag.schluessel))
-      throw new Error(`Deja au registre, ouvert : ${eintrag.schluessel} (${offen.get(eintrag.schluessel)}). `
+      throw new Error(`Deja au registre, ouvert : ${eintrag.schluessel} (${offen.get(eintrag.schluessel).id}). `
         + "Une entree de cloture (art:'clot') le citera ; jamais un doublon.");
     if (neuerFakt && beiseite.has(eintrag.schluessel))
       throw new Error(`Deja au registre, MIS DE COTE : ${eintrag.schluessel}. `
@@ -179,8 +235,27 @@ export function schreibeEintrag(nom, eintrag = {}) {
         + "la machine ira mieux. Rien de ton travail n'est perdu, il change seulement de nature.");
     }
   }
-  mkdirSync(DOSSIER, { recursive: true });
-  const komplett = { id: idAus(alle, nom), am: new Date().toISOString(), ...eintrag };
+  // (le dossier est deja pose par `mitSchloss`, avant le verrou)
+  //
+  // 03.09 — L'HORLOGE DU REGISTRE NE S'ECRASE PLUS PAR L'APPELANT.
+  // `{ ...eintrag }` s'etalait APRES `am` : un appelant qui portait son
+  // propre `am` (ausgang verse des boites de couloir ecrites plus tot)
+  // remplacait l'heure du registre par la sienne. Mesure sur
+  // KONSTATE.jsonl le 03.09 : 25 lignes portent un `am` ANTERIEUR a la
+  // ligne precedente — un registre append only dont les dates reculent.
+  // Ce n'est pas cosmetique : moteur-cli lit `e.am` d'une mise de cote
+  // pour juger sa MATURITE de reprise (reifeZurWiederaufnahme) ; une
+  // date d'origine trop vieille rend un fait « mur » a l'instant meme ou
+  // il est mis de cote, et le renvoie dans la file au tour suivant.
+  // Le registre date ce qu'il ecrit, quand il l'ecrit ; la date de
+  // l'appelant n'est pas perdue, elle devient `gemeldet_am` (constate le).
+  const { am: gemeldet, ...rest } = eintrag;
+  const komplett = {
+    id: idAus(alle, nom),
+    am: new Date().toISOString(),
+    ...(gemeldet ? { gemeldet_am: gemeldet } : {}),
+    ...rest,
+  };
   appendFileSync(chemin(nom), JSON.stringify(komplett) + "\n", "utf8");
   return komplett;
   });
@@ -221,23 +296,59 @@ export function schreibeEintrag(nom, eintrag = {}) {
 //  l'entree, on ecrit qu'elle a ete reconnue pour ce qu'elle est.
 //  Ni l'un ni l'autre ne CLOT quoi que ce soit : rien n'est juge ici,
 //  rien n'est efface, et un vrai defaut mal classe se re-constate.
+//
+//  OU EN EST LE TRI, MESURE LE 03.09 : 360 `bericht` et 36 `eingeordnet`
+//  au registre des constats, contre 298 `konstat`. Le tri n'a pas seche :
+//  plus d'une entree sur deux est de la memoire, et le correcteur ne
+//  l'ouvre plus. La nuit des agents l'a confirme dans l'autre sens — les
+//  73 defauts GRAVES (K-1452..K-1524) etaient de vrais konstats, chacun
+//  tenu par un `it.fails(...)` d'un banc agenten-<territoire>.
 // ============================================================
 const AUS_DER_REIHE = new Set(["clot", "zurueckgestellt", "bericht", "eingeordnet"]);
 
 /** L'AVEU D'UNE MESURE QUI N'A PAS EU LIEU. Volontairement etroit : il vise
  *  la SUBSTITUTION declaree (le code joue a la place de l'ecran, aucun
  *  navigateur ouvert), jamais le simple mot « saturation » — un rapport a le
- *  droit de raconter qu'un tick PRECEDENT a manque de memoire. */
+ *  droit de raconter qu'un tick PRECEDENT a manque de memoire.
+ *
+ *  03.09 — CE QUE LA GARDE NE VISE PAS. La nuit des agents a introduit une
+ *  preuve qui n'est ni un ecran ni une lecture de code : le `it.fails(...)`
+ *  d'un banc src/**\/__tests__/agenten-<territoire>-*.test.js, qui PASSE tant
+ *  que le defaut vit. Un rapport qui cite un tel banc a bien mesure quelque
+ *  chose, et rien ici ne l'attrape : la garde ne lit que l'AVEU d'avoir
+ *  remplace l'ecran par une lecture de code. Elle reste donc telle quelle —
+ *  un banc n'est toujours pas un navigateur, et les pires defauts vivent
+ *  entre le calcul et l'ecran. */
 const MESSUNG_ERSETZT = /mesure de code a la place|messung.*statt.*bildschirm|aucun chrome (n'a ete )?lanc|kein chrome gestartet|pas pu mesurer a l'?ecran/i;
 
-export function offeneEintraege(nom) {
+// L'ETAT DES CLEFS, CALCULE SUR UNE LECTURE DEJA FAITE (03.09).
+//  Une seule loi, un seul code : la garde du doublon (dans `schreibeEintrag`,
+//  sous le verrou) et les lecteurs publics lisaient la MEME regle ecrite
+//  DEUX FOIS. Deux copies d'une regle finissent toujours par diverger — et
+//  celle du verrou relisait en plus le fichier une seconde fois. Ces deux
+//  fonctions sont pures : on leur donne la lecture, elles rendent l'etat.
+export function offenAus(alle) {
   const offen = new Map();
-  for (const e of liesRegister(nom)) {
-    if (!e.schluessel) continue;
+  for (const e of alle || []) {
+    if (!e || !e.schluessel) continue;
     if (AUS_DER_REIHE.has(e.art)) offen.delete(e.schluessel);
     else offen.set(e.schluessel, e);
   }
-  return [...offen.values()];
+  return offen;
+}
+
+export function zurueckgestelltAus(alle) {
+  const beiseite = new Map();
+  for (const e of alle || []) {
+    if (!e || !e.schluessel) continue;
+    if (e.art === "zurueckgestellt") beiseite.set(e.schluessel, e);
+    else if (e.art === "clot" || e.art === "wiederaufnahme") beiseite.delete(e.schluessel);
+  }
+  return beiseite;
+}
+
+export function offeneEintraege(nom) {
+  return [...offenAus(liesRegister(nom)).values()];
 }
 
 /** Les faits MIS DE COTE et pas encore repris : ni clos, ni dans la
@@ -250,13 +361,7 @@ export function berichte(nom) {
 }
 
 export function zurueckgestellteEintraege(nom) {
-  const beiseite = new Map();
-  for (const e of liesRegister(nom)) {
-    if (!e.schluessel) continue;
-    if (e.art === "zurueckgestellt") beiseite.set(e.schluessel, e);
-    else if (e.art === "clot" || e.art === "wiederaufnahme") beiseite.delete(e.schluessel);
-  }
-  return [...beiseite.values()];
+  return [...zurueckgestelltAus(liesRegister(nom)).values()];
 }
 
 /** Le banc d'unicite, rejouable a froid : ids uniques et monotones,
@@ -274,8 +379,13 @@ export function pruefeRegisterIntegritaet(nom) {
     if (vus.has(e.id)) fautes.push(`id en collision : ${e.id}`);
     vus.add(e.id);
     const n = parseInt(String(e.id).split("-")[1], 10);
+    // 03.09 : un id sans numero lisible (« K-abc ») tombait dans la branche
+    // « non monotone » — le banc criait le bon defaut sous le MAUVAIS nom, et
+    // `n || 0` faisait ensuite reculer le compteur en silence. Chaque faute
+    // porte desormais son propre nom.
+    if (!Number.isFinite(n)) { fautes.push(`ligne ${i + 1} : id sans numero lisible (${e.id})`); continue; }
     if (!(n > dernier)) fautes.push(`id non monotone : ${e.id} apres ${dernier}`);
-    dernier = Math.max(dernier, n || 0);
+    dernier = Math.max(dernier, n);
   }
   return fautes;
 }

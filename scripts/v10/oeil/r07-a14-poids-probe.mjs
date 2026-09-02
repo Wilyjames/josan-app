@@ -14,6 +14,18 @@
 //  connexion directe (compte de role "master", coffre DPAPI) dans un
 //  contexte EPHEMERE — le couloir profil-R07/MAITRE reste sans session.
 //
+//  03.09.2026 — TROIS CECITES D'INSTRUMENT ENLEVEES (nuit des 32 mesureurs /
+//  45 reparateurs, registre K-1452..K-1524) :
+//    · les titres de section se lisaient par `(...||{}).innerText.includes()`,
+//      qui leve DANS la page des qu'une .sec est sans titre : l'erreur rendue
+//      ne nommait alors ni l'ecran ni la section ;
+//    · l'attente du menu sortait MUETTE au bout de 60 s — la sonde mesurait
+//      un ecran qui n'etait pas venu, et Q06/Q41 (profil inconnu → « konto »
+//      + KEIN_PROFIL_TEXT) ressortait deguise en « onglet introuvable » ;
+//    · une section ABSENTE se lisait comme une grille vide, et le verdict
+//      accusait l'application de ce que l'instrument n'avait pas vu.
+//  Ce que la sonde ne sait toujours pas juger seule est nomme, jamais devine.
+//
 //  Usage : node scripts/v10/oeil/r07-a14-poids-probe.mjs
 // ============================================================
 import puppeteer from "puppeteer-core";
@@ -53,6 +65,13 @@ async function stabil(page, { maxS = 30, minMs = 800 } = {}) {
   return { ms: Date.now() - t0, laenge: avant, ruhig: calme >= 2 };
 }
 
+// 03.09.2026 (Q06/Q41) : un profil INCONNU n'ouvre pas le menu master, il ouvre
+// « konto » et y ecrit KEIN_PROFIL_TEXT (src/lib/roles.js l.501). Sans ce
+// temoin, la sonde attendait « Mein Konto » soixante secondes EN SILENCE puis
+// mourait plus loin sur « onglet 'Dokumente & Scheine' introuvable » — une
+// phrase qui accuse l'ecran quand c'est le COMPTE qui n'a pas de profil.
+const KEIN_PROFIL_TEXT = "Kein Profil hinterlegt";
+
 async function anmelden(page, mail, pw) {
   await page.goto("https://josan-cockpit.de/", { waitUntil: "domcontentloaded", timeout: 60000 });
   await new Promise((s) => setTimeout(s, 2500));
@@ -60,18 +79,39 @@ async function anmelden(page, mail, pw) {
   await page.keyboard.sendCharacter(mail);
   await page.focus("input[type=password]");
   await page.keyboard.sendCharacter(pw);
-  await page.evaluate(() => document.querySelector("form button[type=submit]").click());
+  // 03.09.2026 : le clic passait par `document.querySelector(...).click()` NU —
+  // bouton absent, l'erreur qui remonte est un « Cannot read properties of
+  // null » sans sujet. On dit ce qui manque. L'ecran de connexion passe ses
+  // chaines par tt() (six langues) : on vise la FORME, jamais un libelle.
+  const envoiOk = await page.evaluate(() => {
+    const b = document.querySelector("form button[type=submit]");
+    if (!b) return false;
+    b.click();
+    return true;
+  });
+  if (!envoiOk) throw new Error("bouton d'envoi du formulaire de connexion introuvable (form button[type=submit])");
   let dedans = false;
   for (let i = 0; i < 25 && !dedans; i++) {
     await new Promise((s) => setTimeout(s, 900));
     dedans = await page.evaluate(() => !document.querySelector("input[type=password]"));
   }
   if (!dedans) throw new Error("la connexion n'aboutit pas");
-  for (let i = 0; i < 60; i++) {
-    const a = await page.evaluate(() => document.body.innerText.includes("Mein Konto"));
-    if (a) break;
-    await new Promise((s) => setTimeout(s, 1000));
+  let menuVu = false;
+  for (let i = 0; i < 60 && !menuVu; i++) {
+    const vu = await page.evaluate((sansProfil) => {
+      const t = document.body.innerText;
+      return { menu: t.includes("Mein Konto"), sansProfil: t.includes(sansProfil) };
+    }, KEIN_PROFIL_TEXT);
+    if (vu.sansProfil) {
+      throw new Error("le compte de role 'master' ouvre « konto » avec KEIN_PROFIL_TEXT (Q06/Q41) — "
+        + "aucun profil ne lui est rattache ; rien de ce qui suit ne mesurerait Dokumente & Scheine");
+    }
+    menuVu = vu.menu;
+    if (!menuVu) await new Promise((s) => setTimeout(s, 1000));
   }
+  // La boucle sortait MUETTE au bout de 60 s : la sonde continuait a mesurer
+  // un ecran qui n'etait pas venu. Elle rend desormais ce qu'elle a vu.
+  return { menu_vu: menuVu };
 }
 
 const pw = geheimnis();
@@ -90,7 +130,10 @@ try {
   page.on("console", (m) => { if (m.type() === "error") rapport.console.push(m.text().slice(0, 300)); });
   page.on("pageerror", (e) => rapport.console.push("PAGEERROR " + String(e).slice(0, 300)));
 
-  await anmelden(page, master.mail, pw);
+  rapport.anmeldung = await anmelden(page, master.mail, pw);
+  if (!rapport.anmeldung.menu_vu)
+    throw new Error("le menu lateral (« Mein Konto ») n'est pas rendu apres 60 s — l'ecran n'est pas venu, "
+      + "rien de ce qui suit ne mesurerait la grille");
 
   const t0 = Date.now();
   const okNav = await page.evaluate(() => {
@@ -110,9 +153,15 @@ try {
 
   const lecture = await page.evaluate(() => {
     const secs = [...document.querySelectorAll(".sec")];
-    const secGesperrt = secs.find((s) => (s.querySelector(".sec-t") || {}).innerText.includes("WER IST NICHT PLANBAR"));
-    const secUebersicht = secs.find((s) => (s.querySelector(".sec-t") || {}).innerText.includes("ÜBERSICHT"));
-    const badgeTxt = secGesperrt ? secGesperrt.querySelector(".sec-t").innerText : null;
+    // 03.09.2026 : `(s.querySelector(".sec-t") || {}).innerText.includes(...)`
+    // levait un TypeError DANS la page des qu'une seule .sec du DOM n'avait pas
+    // de titre — le tick rendait alors « ERREUR : Cannot read properties of
+    // undefined », qui ne nomme ni l'ecran ni la section manquante. Le titre se
+    // lit par une chaine toujours definie, et l'ABSENCE de section se dit.
+    const titre = (s) => ((s && s.querySelector(".sec-t")) || {}).innerText || "";
+    const secGesperrt = secs.find((s) => titre(s).includes("WER IST NICHT PLANBAR"));
+    const secUebersicht = secs.find((s) => titre(s).includes("ÜBERSICHT"));
+    const badgeTxt = secGesperrt ? titre(secGesperrt) : null;
     const badgeN = badgeTxt ? parseInt((badgeTxt.match(/\((\d+)\)/) || [])[1], 10) : null;
     const items = secGesperrt ? [...secGesperrt.querySelectorAll(".kf-liste .kf-item.rot")] : [];
     const items_detail = items.map((it) => {
@@ -131,6 +180,11 @@ try {
       items_avec_motifs_vides: items_detail.filter((d) => d.gruende_vide).length,
       motifs_par_personne: [...new Set(items_detail.map((d) => d.nMotifs))].sort((a, b) => a - b),
       lignesTable, colonnesTypen, chipsGesperrtDansTable,
+      // Une section absente n'est pas « zero ligne » : on le DIT, sinon un
+      // ecran non rendu se lit comme une grille vide et le verdict accuse
+      // l'application (03.09.2026).
+      section_nicht_planbar_trouvee: !!secGesperrt,
+      section_uebersicht_trouvee: !!secUebersicht,
     };
   });
   rapport.lecture = lecture;
@@ -148,7 +202,8 @@ try {
   const t1 = Date.now();
   const clicLigneOk = await page.evaluate(() => {
     const secs = [...document.querySelectorAll(".sec")];
-    const secUebersicht = secs.find((s) => (s.querySelector(".sec-t") || {}).innerText.includes("ÜBERSICHT"));
+    const titre = (s) => ((s && s.querySelector(".sec-t")) || {}).innerText || "";
+    const secUebersicht = secs.find((s) => titre(s).includes("ÜBERSICHT"));
     const tr = secUebersicht ? secUebersicht.querySelector("table.tbl tbody tr:nth-child(2)") : null;
     if (!tr) return false;
     tr.click();
@@ -179,7 +234,9 @@ try {
   // documentes et donc planbar) — confirme, BAUJOURNAL.md l.2870, stable
   // depuis le 22.08 (n334).
   rapport.verdict = (
-    lecture.badgeN != null
+    lecture.section_nicht_planbar_trouvee
+    && lecture.section_uebersicht_trouvee
+    && lecture.badgeN != null
     && lecture.items_ecran === lecture.badgeN
     && lecture.lignesTable >= lecture.badgeN
     && lecture.chipsGesperrtDansTable === lecture.badgeN

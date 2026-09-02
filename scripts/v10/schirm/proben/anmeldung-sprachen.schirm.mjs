@@ -5,7 +5,12 @@
 //  SOLL (d'où il vient) : i18n.js sert LANGS = de, fr, en, tr, pl, ro ;
 //  la campagne a payé des défauts de diacritiques (turc, roumain) et de
 //  mélange de langues (n335, n336) — cette sonde garde l'entrée de la
-//  maison. Lois : ① le choix de langue offre exactement les six ;
+//  maison. L'écran qu'elle regarde est `src/AuthGate.jsx` : il passe
+//  TOUTES ses chaînes par `tt()` et porte UN seul `<select>`, celui de
+//  la langue (`className="jg-lang"`, `aria-label="Sprache / Language"`,
+//  AuthGate.jsx l.406-410) — c'est LUI que la sonde vise désormais par
+//  son nom, et non plus « le premier select venu » (03.09, voir plus bas).
+//  Lois : ① le choix de langue offre exactement les six ;
 //  ② passer à une autre langue CHANGE le texte de l'écran (le français
 //  au minimum, témoin fort) ; ③ aucune clé brute du dictionnaire ne
 //  s'affiche, et cela À AUCUN INSTANT du voyage, pas seulement quand la
@@ -61,6 +66,62 @@ export const probe = {
     //  DU DOCUMENT et retient le PIRE de tout le voyage. La sonde est
     //  maintenant plus patiente ET plus severe qu'avant.
     // ============================================================
+    //  03.09.2026 (nuit) — TICK D'ADAPTATION, apres la campagne des 32
+    //  agents de mesure (245 defauts, 73 graves, registre K-1452..K-1524,
+    //  dossier des regles clos par K-1542) et des 45 agents de reparation.
+    //  Quatre defauts de L'INSTRUMENT, mesures a la source, pas supposes :
+    //
+    //  (a) LA SONDE VISAIT « LE PREMIER select VENU ». `querySelector(
+    //      "select")` designait le bon element par accident de position.
+    //      Le jour ou un autre `<select>` monte plus haut dans le DOM de
+    //      l'ecran public, la sonde attend 150 s un objet qui ne viendra
+    //      pas, puis accuse l'app de n'avoir « JAMAIS rendu » son choix de
+    //      langue : un faux rouge sur l'ecran d'entree. Elle nomme
+    //      desormais `select.jg-lang` (AuthGate.jsx l.406) et ne retombe
+    //      sur « le premier select » qu'a defaut, en le DISANT (mesure
+    //      `select_vise`).
+    //
+    //  (b) LA LOI ④ POUVAIT VERDIR SUR LE MENU LUI-MEME. Elle otait
+    //      « Türkçe » du texte, puis cherchait [çğşİı] — or la liste des
+    //      langues affiche AUSSI « Français », dont le ç est dans la
+    //      classe. Le turc pouvait donc « porter ses signes » alors que
+    //      l'ecran entier serait reste allemand : un VERT FAUX. Les SIX
+    //      noms de langue sont maintenant otes avant la lecture.
+    //      Mesure du 03.09 sur i18n.js (ttFor) : sur les 7 phrases que
+    //      l'ecran au repos met dans son innerText, le turc en rend 3
+    //      — « Çalışanlar », « Sevkiyat », « Giriş yap » — qui portent ç,
+    //      ş et ı hors du menu. La loi tient donc, mais par ce qu'elle
+    //      voulait mesurer, et non plus par le nom d'une autre langue.
+    //
+    //  (c) UN CHANGEMENT DE LANGUE POUVAIT MOURIR SANS RIEN DIRE.
+    //      `choisir()` faisait `s.options[i].value` avec i = -1 quand
+    //      l'etiquette manquait, et `s` nul quand le select manquait : une
+    //      TypeError crue remontait au cadre en « exception: … », zero
+    //      assertion, aucune phrase lisible. Et le `.catch(() => {})` de
+    //      l'attente avalait TOUTE erreur, pas seulement le plafond. Les
+    //      deux sont nommes : refus explicite pour l'etiquette absente,
+    //      plafond mesure (`langue_*_ms`) et RELANCE de ce qui n'est pas
+    //      un plafond.
+    //
+    //  (d) LE SOL N'ETAIT PAS RENDU DANS UN `finally`. Le retour a
+    //      l'allemand etait la DERNIERE ligne du voyage : toute sortie
+    //      anticipee laissait l'ecran en turc ou en roumain, et le choix
+    //      dans `localStorage` (`josan_login_lang`, AuthGate.jsx l.18).
+    //      Le contexte isole du cadre le sauvait par accident ; la
+    //      restauration est desormais un `finally`, comme partout ailleurs.
+    //
+    //  DETTE DE L'APP, NOMMEE ET NON JUGEE ICI (R23 · A8, banc
+    //  src/__tests__/agenten-r23-anmeldeschirm-sechs-sprachen.test.js,
+    //  ses lois ① et ② encore en `it.fails` cette nuit — donc encore des
+    //  « expected fail » attendus, jamais des rouges) : 17 des 28 phrases
+    //  de AuthGate.jsx restent sans traduction en en/tr/pl/ro. La sonde
+    //  la CHIFFRE (`lignes_restees_allemandes`) sans en faire un verdict :
+    //  ce n'est pas a l'instrument de decider a la place de Wilfrid.
+    // ============================================================
+    // Le select de langue, nomme (a). Le repli reste possible mais se dit.
+    const SELECT_LANGUE = "select.jg-lang";
+    // Les six etiquettes de i18n.js (LANGS) — otees avant la loi ④ (b).
+    const NOMS_DE_LANGUE = ["Deutsch", "Français", "English", "Türkçe", "Polski", "Română"];
     // Le plafond de la navigation n'est pas un verdict : c'est l'instant
     // ou l'on cesse d'interroger `goto` pour aller regarder le DOM
     // soi-meme. Il reste donc COURT, et sera franchi sous bridage (68 a
@@ -77,21 +138,32 @@ export const probe = {
 
     // La loi ③, tenue sur TOUT l'intervalle et non plus a quatre instants.
     const CLE_BRUTE = "(?:^|\\s)[a-z][a-z0-9_]*(?:\\.[a-z0-9_]+){2,}(?:\\s|$)";
-    await page.evaluateOnNewDocument((source) => {
+    // 03.09 — la veille etait une boucle SANS BORNE : un `setInterval` de
+    // 150 ms jamais arrete, qui force un calcul de mise en page a chaque
+    // tour. Sous le bridage ou la sonde vit (cpu x20), c'est l'instrument
+    // qui ralentit ce qu'il mesure. Elle porte desormais sa borne : elle
+    // s'eteint d'elle-meme au-dela du voyage le plus long jamais mesure
+    // (167 s de bout en bout, K0990-QUAND-L-ECRAN-ARRIVE.json), et elle
+    // DIT pourquoi elle s'est eteinte (`veille_arret`).
+    const VEILLE_PAS_MS = 150;
+    const VEILLE_DUREE_MAX_MS = 420000;                 // 7 min : 2,5 x le pire voyage mesure
+    await page.evaluateOnNewDocument((source, selecteur, pasMs, dureeMaxMs) => {
       const rx = new RegExp(source);
-      const v = { echantillons: 0, cleBruteVue: null, langues: 0 };
+      const v = { echantillons: 0, cleBruteVue: null, langues: 0, arret: null };
       window.__veilleSprachen = v;
-      setInterval(() => {
+      const debut = Date.now();
+      const id = setInterval(() => {
+        if (Date.now() - debut > dureeMaxMs) { v.arret = "borne de duree atteinte"; clearInterval(id); return; }
         const t = document.body ? (document.body.innerText || "") : "";
         v.echantillons++;
-        const s = document.querySelector("select");
-        if (s && s.options.length > v.langues) v.langues = s.options.length;
+        const s = document.querySelector(selecteur) || document.querySelector("select");
+        if (s && s.options && s.options.length > v.langues) v.langues = s.options.length;
         if (v.cleBruteVue === null) {
           const m = t.match(rx);
           if (m) v.cleBruteVue = m[0].trim().slice(0, 80);
         }
-      }, 150);
-    }, CLE_BRUTE);
+      }, pasMs);
+    }, CLE_BRUTE, SELECT_LANGUE, VEILLE_PAS_MS, VEILLE_DUREE_MAX_MS);
 
     const tNav = Date.now();
     let navigationMs = null, plafondFranchiMs = null;
@@ -108,10 +180,10 @@ export const probe = {
     const tRendu = Date.now();
     let renduMs = null;
     try {
-      await page.waitForFunction(() => {
-        const s = document.querySelector("select");
+      await page.waitForFunction((sel) => {
+        const s = document.querySelector(sel) || document.querySelector("select");
         return !!s && s.options.length === 6;
-      }, { timeout: PLAFOND_RENDU_MS, polling: 100 });
+      }, { timeout: PLAFOND_RENDU_MS, polling: 100 }, SELECT_LANGUE);
       renduMs = Date.now() - tRendu;
     } catch {
       const dernier = await page.evaluate(() => (document.body ? document.body.innerText : "")
@@ -121,11 +193,17 @@ export const probe = {
     }
     o.mesure("rendu_du_choix_ms", renduMs);
 
-    const texteEcran = () => page.evaluate(() => document.body.innerText);
-    const optionsSelect = () => page.evaluate(() => {
-      const s = document.querySelector("select");
+    const texteEcran = () => page.evaluate(() => (document.body ? document.body.innerText : ""));
+    const optionsSelect = () => page.evaluate((sel) => {
+      const s = document.querySelector(sel) || document.querySelector("select");
       return s ? [...s.options].map((x) => x.textContent.trim()) : [];
-    });
+    }, SELECT_LANGUE);
+    // (a) : dire QUEL select a repondu — le sien, ou le premier venu.
+    o.mesure("select_vise", await page.evaluate((sel) => (document.querySelector(sel)
+      ? sel : (document.querySelector("select") ? "repli: le premier select venu" : "aucun select")), SELECT_LANGUE));
+    // (b) : le texte de l'ecran DEBARRASSE des six noms de langue, seul
+    // support honnete des lois qui cherchent des signes ou une difference.
+    const sansNomsDeLangue = (t) => NOMS_DE_LANGUE.reduce((s, n) => s.split(n).join(" "), t);
 
     // ① le choix des langues, exactement les six de i18n.js
     const options = await optionsSelect();
@@ -145,39 +223,89 @@ export const probe = {
     // texte, ou, pour le retour, il a retrouve l'allemand de depart. Le
     // plafond atteint ne fait rien taire : la lecture qui suit lit le DOM
     // et l'assertion dira ce qu'elle voit, comme avant.
+    // 03.09 (c) : un geste qui ne peut pas se poser le DIT, au lieu de
+    // mourir en TypeError anonyme ; et l'attente ne rattrape plus QUE son
+    // propre plafond — ce qui n'est pas un plafond remonte, comme partout.
     const choisir = async (etiquette, attenduExact = null) => {
       const avant = await texteEcran();
-      await page.evaluate((et) => {
-        const s = document.querySelector("select");
+      const refus = await page.evaluate((et, sel) => {
+        const s = document.querySelector(sel) || document.querySelector("select");
+        if (!s) return "aucun choix de langue a l'ecran";
         const i = [...s.options].findIndex((x) => x.textContent.trim() === et);
+        if (i < 0) return `l'etiquette « ${et} » n'est pas dans le choix de langue`;
         s.value = s.options[i].value;
         s.dispatchEvent(new Event("change", { bubbles: true }));
-      }, etiquette);
-      await page.waitForFunction((av, ex) => {
-        const t = document.body.innerText;
-        return ex === null ? t !== av : t === ex;
-      }, { timeout: PLAFOND_LANGUE_MS, polling: 100 }, avant, attenduExact).catch(() => { });
+        return null;
+      }, etiquette, SELECT_LANGUE);
+      o.ok(refus === null, `le choix « ${etiquette} » a pu etre pose sur l'ecran${refus ? ` — ${refus}` : ""}`);
+      if (refus !== null) return avant;
+      const tLangue = Date.now();
+      let atteint = true;
+      try {
+        await page.waitForFunction((av, ex) => {
+          const t = document.body ? document.body.innerText : "";
+          return ex === null ? t !== av : t === ex;
+        }, { timeout: PLAFOND_LANGUE_MS, polling: 100 }, avant, attenduExact);
+      } catch (e) {
+        if (!/timeout|waiting failed/i.test(String(e))) throw e;   // une panne reste une panne
+        atteint = false;                                           // le plafond ne fait rien taire : la lecture suit
+      }
+      o.mesure(`langue_${etiquette}_ms`, atteint ? Date.now() - tLangue : null);
+      o.mesure(`langue_${etiquette}_plafond_franchi`, !atteint);
       return texteEcran();
     };
 
-    const francais = await choisir("Français");
-    o.ok(francais !== allemand, "passer au francais change le texte de l'ecran");
-    o.ok(!cleBrute.test(francais), "aucune cle brute en francais");
+    // 03.09 (d) : le sol se rend TOUJOURS, meme si le voyage casse en route.
+    try {
+      const francais = await choisir("Français");
+      o.ok(francais !== allemand, "passer au francais change le texte de l'ecran");
+      o.ok(!cleBrute.test(francais), "aucune cle brute en francais");
 
-    // ④ le turc rend ses signes propres quelque part sur l'écran
-    const turc = await choisir("Türkçe");
-    o.ok(turc !== allemand, "passer au turc change le texte de l'ecran");
-    o.ok(/[çğşİı]/.test(turc.replace(/Türkçe/g, "")), "le turc porte ses signes (hors le nom de la langue)");
-    o.ok(!cleBrute.test(turc), "aucune cle brute en turc");
+      // ④ le turc rend ses signes propres quelque part sur l'écran —
+      // et la lecture se fait HORS du menu des langues, dont « Français »
+      // porterait le ç a la place du turc (03.09 (b)).
+      const turc = await choisir("Türkçe");
+      o.ok(turc !== allemand, "passer au turc change le texte de l'ecran");
+      o.ok(/[çğşİı]/.test(sansNomsDeLangue(turc)),
+        "le turc porte ses signes AILLEURS que dans les six noms de langue");
+      o.ok(!cleBrute.test(turc), "aucune cle brute en turc");
 
-    const roumain = await choisir("Română");
-    o.ok(!cleBrute.test(roumain), "aucune cle brute en roumain");
-    o.mesure("longueurs", { de: allemand.length, fr: francais.length, tr: turc.length, ro: roumain.length });
+      const roumain = await choisir("Română");
+      o.ok(roumain !== allemand, "passer au roumain change le texte de l'ecran");
+      o.ok(!cleBrute.test(roumain), "aucune cle brute en roumain");
+      o.mesure("longueurs", { de: allemand.length, fr: francais.length, tr: turc.length, ro: roumain.length });
 
-    // retour au sol : l'allemand, comme trouvé. Le critere d'attente est
-    // ici l'etat EXACT qu'on s'apprete a asserer (K-0990).
-    const retour = await choisir("Deutsch", allemand);
-    o.ok(retour === allemand, "le retour a l'allemand rend l'ecran de depart, caractere pour caractere");
+      // La dette de R23 · A8, CHIFFREE et non jugee : combien de lignes de
+      // l'ecran (hors noms de langue, hors nom propre) restent MOT POUR MOT
+      // l'allemand une fois la langue changee. Mesure du 03.09 sur i18n.js :
+      // 4 des 7 phrases visibles sont encore allemandes en en/tr/pl/ro.
+      const lignes = (t) => sansNomsDeLangue(t).split("\n").map((x) => x.trim())
+        .filter((x) => x.length > 3 && /[A-Za-zÀ-ž]/.test(x) && !/Josan|Romuald/.test(x));
+      const restees = (t) => { const de = new Set(lignes(allemand)); return lignes(t).filter((x) => de.has(x)); };
+      o.mesure("lignes_restees_allemandes", {
+        de_total: lignes(allemand).length,
+        fr: restees(francais).length, tr: restees(turc).length, ro: restees(roumain).length,
+        exemples_tr: restees(turc).slice(0, 3),
+      });
+
+      // retour au sol : l'allemand, comme trouvé. Le critere d'attente est
+      // ici l'etat EXACT qu'on s'apprete a asserer (K-0990).
+      const retour = await choisir("Deutsch", allemand);
+      o.ok(retour === allemand, "le retour a l'allemand rend l'ecran de depart, caractere pour caractere");
+    } finally {
+      // Le sol, quoi qu'il arrive. L'ecran de connexion garde le choix dans
+      // `localStorage` (`josan_login_lang`, AuthGate.jsx l.18) : le contexte
+      // isole du cadre l'emporte, mais un sol se rend, il ne se delegue pas.
+      // L'echec de la restauration est MESURE, jamais avale.
+      await page.evaluate((sel) => {
+        const s = document.querySelector(sel) || document.querySelector("select");
+        if (!s) return;
+        const i = [...s.options].findIndex((x) => x.textContent.trim() === "Deutsch");
+        if (i < 0) return;
+        s.value = s.options[i].value;
+        s.dispatchEvent(new Event("change", { bubbles: true }));
+      }, SELECT_LANGUE).catch((e) => o.mesure("restauration_du_sol_echouee", String(e).slice(0, 160)));
+    }
 
     // ③ tenue sur TOUT le voyage, et non plus aux quatre instants de
     // lecture : la veille armee a la creation du document a echantillonne
@@ -187,6 +315,12 @@ export const probe = {
     o.mesure("veille_echantillons", veille ? veille.echantillons : null);
     o.mesure("veille_langues_max", veille ? veille.langues : null);
     o.mesure("veille_cle_brute_vue", veille ? veille.cleBruteVue : null);
+    // 03.09 : la veille a une borne — si elle s'est eteinte AVANT la fin du
+    // voyage, la loi ③ n'a pas couvert le dernier bout, et cela se lit ici.
+    o.mesure("veille_arret", veille ? (veille.arret || "veille encore vivante") : null);
+    o.ok(!!veille && veille.arret === null,
+      `la veille a tenu tout le voyage sans atteindre sa borne de ${VEILLE_DUREE_MAX_MS / 1000} s`
+      + ` (etat: ${veille ? (veille.arret || "vivante") : "aucune veille"})`);
     o.ok(!!veille && veille.echantillons > 0,
       `l'ecran a bien ete veille en continu depuis sa creation (echantillons: ${veille ? veille.echantillons : "aucun"})`);
     o.ok(!!veille && veille.cleBruteVue === null,

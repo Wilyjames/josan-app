@@ -42,11 +42,32 @@
 //    8) CONTRE-EPREUVE : retour a l'etat AVANT (planbar, un seul
 //       exemplaire, silence des deux radars).
 //
+//  MISE A JOUR DU 03.09.2026 — LA REGLE JUGEE ICI A BOUGE LE 02.09. Les
+//  agents R07 ont trouve deux moities du meme defaut dans `laeuftAbListe`
+//  (logic.js) : le renouvellement UNBEFRISTET ne faisait pas taire l'alarme
+//  (`!d.ablaufAm` etait jete d'entree) et le renouvellement NON CONTROLE en
+//  faisait taire une qu'il ne couvrait pas. La couverture se juge desormais
+//  comme dans `maPlanbar` : VALABLE **ET** geprueft. Ce que ce tick doit en
+//  retenir : un exemplaire tout juste depose par le formulaire n'est PAS
+//  geprueft, donc il ne couvre rien — le scenario ci-dessous ne depose que
+//  des exemplaires DEJA PERIMES, il reste juste ; deposer un exemplaire
+//  VALABLE pour eteindre une alarme, en revanche, ne marcherait plus.
+//
+//  ET IL REND SON SOL DANS UN FINALLY. Ce tick ecrit en production (depot,
+//  edition, suppression) ; la remise en etat vivait au pas 7, dans le chemin
+//  heureux. Toute levee entre 2 et 7 laissait P-R01-BUERO a deux exemplaires
+//  avec un original perime, et le tick suivant accusait l'application de ce
+//  que la sonde avait fait. La date d'expiration, elle, se lit maintenant a
+//  l'horloge (« 2026-08-01 » ecrit en dur etait la faute exacte punie par le
+//  banc v10.keine-sonde-friert-ein-datum-ein).
+//
 //  Usage : node scripts/v10/oeil/r07-a3-dokument-lebenszyklus-probe.mjs
 // ============================================================
 import { writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+// « process » n'est pas un global du navigateur : ce tick tourne sous Node.
+import process from "node:process";
 import { ecran, klick, stabil, text, bild, schliessen, fehler } from "../fahrer.mjs";
 
 const ici = dirname(fileURLToPath(import.meta.url));
@@ -55,11 +76,27 @@ const CANDIDAT = "P-R01-BUERO";
 const TYP_CIBLE = "Arbeitserlaubnis";
 const ABLAUF_ORIGINAL = "2031-12-31";
 const HIST_AUSGESTELLT = "2018-01-01";
-const HIST_ABLAUF = "2019-06-01";       // historique, deja bien perime
+const HIST_ABLAUF = "2019-06-01";       // historique, deja bien perime, DATE FIXE assumee
+
+/** Une date ISO decalee de `jours` par rapport a MAINTENANT — l'horloge, pas
+ *  le calendrier de celui qui a ecrit la sonde (banc
+ *  v10.keine-sonde-friert-ein-datum-ein, 02.09.2026). */
+function isoDecale(jours) {
+  const d = new Date();
+  d.setUTCDate(d.getUTCDate() + jours);
+  return d.toISOString().slice(0, 10);
+}
 
 const rapport = { am: new Date().toISOString(), etapes: [] };
+// L'ecran, hors du try : le finally qui rend le sol en a besoin, et il ne
+// redemande JAMAIS le jeton Chrome si l'ecran n'a jamais ete ouvert (l'ecluse
+// de fahrer.mjs attend jusqu'a 20 min).
+let page = null;
 
-function bildSur(nom, page) { return bild(nom, page).catch((e) => { rapport["bild_echec_" + nom] = String((e && e.message) || e); }); }
+// Chemin ABSOLU (K-0997, meme lecon que les profils Chrome) : `bild()` passe le
+// nom nu a puppeteer, qui le resout contre le cwd du PROCESSUS — un tick lance
+// d'ailleurs semait ses captures hors du depot. 03.09.2026.
+function bildSur(nom, page) { return bild(join(repo, nom), page).catch((e) => { rapport["bild_echec_" + nom] = String((e && e.message) || e); }); }
 
 // Reproduit tag()/dateLabel() (src/lib/dates.js) : jour, mois, ANNEE SUR 2
 // CHIFFRES, separes par des points — c'est ce que l'ecran affiche reellement
@@ -246,10 +283,18 @@ async function supprimerHistorique(page) {
 }
 
 try {
-  const page = await ecran();
+  page = await ecran();
   const t0 = await text(page);
   rapport.session_ok = t0.includes("Mein Konto") && t0.includes("Showroom");
-  if (!rapport.session_ok) throw new Error("le menu lateral (Mein Konto/Showroom) n'est pas rendu — session absente");
+  // Q06/Q41 (02.09) : un profil INCONNU ouvre « konto » avec KEIN_PROFIL_TEXT,
+  // jamais le menu master — sans ce temoin, ce cas se lisait « session absente »
+  // et faisait chercher une panne de session inexistante.
+  if (!rapport.session_ok) {
+    rapport.kein_profil = t0.includes("Kein Profil hinterlegt");
+    throw new Error(rapport.kein_profil
+      ? "le compte ouvre « konto » avec KEIN_PROFIL_TEXT (Q06/Q41) — aucun profil rattache, pas une panne de session"
+      : "le menu lateral (Mein Konto/Showroom) n'est pas rendu — session absente");
+  }
 
   // -------- 1) ETAT AVANT --------
   const avantStorage = await lireStorage(page);
@@ -291,9 +336,27 @@ try {
     && kfListeApresDepot.some((s) => /abgelaufen/i.test(s)) && kfListeApresDepot.some((s) => /gültig|unbefristet/i.test(s)) });
 
   // -------- 5) EXPIRER L'ORIGINAL, PLUS RECEMMENT QUE L'HISTORIQUE --------
-  // Doit rester >= ausgestelltAm original (dokumentFehler, logic.js), et
-  // posterieur a HIST_ABLAUF pour devenir "le plus recent" des deux perimes.
-  const ABLAUF_ORIGINAL_EXPIRE = AUSGESTELLT_ORIGINAL && AUSGESTELLT_ORIGINAL > "2024-06-01" ? "2026-08-01" : "2024-06-01";
+  // 03.09.2026 — LA DATE SE LIT A L'HORLOGE, elle ne s'ecrit plus a la main.
+  // CE QUI L'A FAIT NAITRE : cette ligne portait « 2026-08-01 » en dur pour
+  // dire « perime depuis peu ». C'etait vrai le jour de son ecriture ; le
+  // 02.09 la maison a paye deux sondes du Lohn pour exactement cette faute
+  // (K-1414 puis le banc v10.keine-sonde-friert-ein-datum-ein). Ici la date
+  // doit tenir TROIS conditions a la fois, et aucune n'est une question de
+  // calendrier : perimee (< aujourd'hui), POSTERIEURE a l'historique
+  // (HIST_ABLAUF, pour etre « la plus recente des deux »), et >= a
+  // l'Ausstellungsdatum de l'exemplaire (dokumentFehler, logic.js l.279+).
+  // Quinze jours en arriere les tient toutes les trois, quel que soit le jour
+  // ou ce tick tourne.
+  const HIER_QUINZE = isoDecale(-15);
+  const ABLAUF_ORIGINAL_EXPIRE = (AUSGESTELLT_ORIGINAL && AUSGESTELLT_ORIGINAL > HIER_QUINZE)
+    ? AUSGESTELLT_ORIGINAL          // exemplaire delivre tout recemment : on ne peut pas remonter avant
+    : HIER_QUINZE;
+  if (!(ABLAUF_ORIGINAL_EXPIRE > HIST_ABLAUF))
+    throw new Error("l'echeance choisie (" + ABLAUF_ORIGINAL_EXPIRE + ") n'est pas posterieure a l'historique ("
+      + HIST_ABLAUF + ") — le pas 6 ne pourrait pas prouver que c'est LE PLUS RECENT qui parle");
+  if (!(ABLAUF_ORIGINAL_EXPIRE < isoDecale(0)))
+    throw new Error("l'echeance choisie (" + ABLAUF_ORIGINAL_EXPIRE + ") n'est pas perimee aujourd'hui — "
+      + "l'exemplaire d'origine a ete delivre trop recemment pour que ce scenario tienne");
   rapport.ablauf_original_expire_choisi = ABLAUF_ORIGINAL_EXPIRE;
   await editerExemplaire(page, ABLAUF_ORIGINAL, ABLAUF_ORIGINAL_EXPIRE);
   await bildSur("r07-a3-03-original-expire.jpeg", page);
@@ -331,14 +394,72 @@ try {
 
   rapport.verdict = rapport.etapes.every((e) => e.ok) ? "VERT" : "A_EXAMINER";
   rapport.erreurs_console = fehler.slice();
-  console.log(JSON.stringify(rapport, null, 2));
 } catch (e) {
   rapport.erreur = String((e && e.message) || e);
   rapport.erreurs_console = fehler.slice();
-  console.log(JSON.stringify(rapport, null, 2));
   process.exitCode = 1;
 } finally {
+  // ============================================================
+  //  03.09.2026 — LE SOL SE REND TOUJOURS, MEME QUAND LA SONDE MEURT.
+  //
+  //  CE QUI L'A FAIT NAITRE : ce tick DEPOSE un 2e exemplaire (pas 2) puis
+  //  EXPIRE celui d'origine (pas 5), et ne rendait le sol qu'au pas 7, dans
+  //  le chemin heureux. Toute levee entre 2 et 7 — crayon introuvable, boite
+  //  de confirmation absente, plafond de temps du moteur — laissait en
+  //  PRODUCTION un P-R01-BUERO a deux exemplaires dont le valable etait
+  //  perime : la fixture permanente de R01 partait fausse pour tous les ticks
+  //  suivants, et le pas 1 de la prochaine execution ("etat de depart
+  //  inattendu") accusait l'application de ce que la sonde avait fait.
+  //
+  //  Le rattrapage lit l'etat REEL (jamais ce qu'il croit avoir fait), ne
+  //  touche que ce qui s'ecarte de l'origine, ne masque aucune erreur, et
+  //  DIT ce qu'il n'a pas pu rendre. Le rapport ne s'imprime qu'apres lui.
+  // ============================================================
+  const solRendu = { tente: false, ecran_disponible: !!page };
+  try {
+    if (!page) { solRendu.rien_a_rendre = true; throw new Error("SAUT"); }
+    const etat = await lireStorage(page);
+    solRendu.etat_lu = etat;
+    // L'historique se reconnait a SA date de delivrance, jamais a sa place
+    // dans la liste : l'ordre du storage n'est promis par personne.
+    const original = (etat.exemplaires || []).find((d) => d.ausgestelltAm !== HIST_AUSGESTELLT);
+    const historique = (etat.exemplaires || []).find((d) => d.ausgestelltAm === HIST_AUSGESTELLT);
+    solRendu.tente = !!historique || !!(original && original.ablaufAm !== ABLAUF_ORIGINAL);
+    if (solRendu.tente) {
+      // Une seule navigation, un seul Unterlagenkasten ouvert : les deux
+      // gestes se jouent sur le meme ecran.
+      const nav = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Scheine");
+      if (!nav) throw new Error("navigation 'Dokumente & Scheine' impossible pour rendre le sol");
+      await ouvrirUnterlagenkasten(page);
+      // `editerExemplaire` retrouve l'item par la DATE AFFICHEE : sans
+      // ablaufAm (unbefristet) il n'y a rien a afficher, donc rien a viser —
+      // on le DIT plutot que de casser sur un `deDatum(null)`.
+      if (original && original.ablaufAm !== ABLAUF_ORIGINAL) {
+        if (!original.ablaufAm) throw new Error("l'exemplaire d'origine est devenu UNBEFRISTET — "
+          + "impossible de le retrouver par sa date affichee ; a remettre a la main");
+        await editerExemplaire(page, original.ablaufAm, ABLAUF_ORIGINAL);
+      }
+      if (historique) await supprimerHistorique(page);
+      const apres = await lireStorage(page);
+      solRendu.etat_apres = apres;
+      solRendu.rendu = apres.exemplairesAnzahl === 1
+        && (apres.exemplaires[0] || {}).ablaufAm === ABLAUF_ORIGINAL;
+    }
+  } catch (e) {
+    if (!solRendu.rien_a_rendre) solRendu.echec = String((e && e.message) || e);
+  }
+  rapport.sol_rendu_au_finally = solRendu;
+  if (solRendu.echec || solRendu.rendu === false) {
+    rapport.verdict = "SOL_NON_RENDU";
+    rapport.avertissement = "LE SOL N'EST PAS RENDU : " + CANDIDAT + " peut porter un exemplaire "
+      + TYP_CIBLE + " en trop et/ou un original perime (attendu : 1 exemplaire, ablaufAm "
+      + ABLAUF_ORIGINAL + "). A remettre a la main avant tout autre tick R07.";
+    process.exitCode = 1;
+  }
   const cible = join(repo, "docs", "AUTOPILOT", "V10", "R07-A3-DOKUMENT-LEBENSZYKLUS.json");
   writeFileSync(cible, JSON.stringify(rapport, null, 1), "utf8");
+  // Le rapport s'imprime ICI, apres le rattrapage : imprime dans le try, il
+  // taisait ce que le finally venait de faire du sol.
+  console.log(JSON.stringify(rapport, null, 2));
   await schliessen();
 }

@@ -13,6 +13,18 @@
 > et `chefTel` vivent dans le meme blob et restent lisibles par toute
 > session connectee. Ce ne sont pas des salaires. A instruire a part.
 >
+> <!-- 03.09.2026 · re-verifie a la nuit du 02-03.09 : ce reste est
+>      TOUJOURS ouvert, aucune des migrations posees depuis (53 au
+>      total, dont 20260902180000 et 20260902190000) ne le touche.
+>      Note ici pour qu'un lecteur ne prenne pas « n370 clos » pour
+>      « le blob est propre ». -->
+> **Etat du reste au 03.09.2026 : toujours ouvert.** Les migrations
+> posees depuis la cloture (la base en porte 53) ne visent ni `dispoPin`
+> ni `chefTel` : `20260902180000` ouvre le droit d'ecrire
+> `state:verwaltung`, `20260902190000` ouvre la lecture de la paie a
+> l'Einsatzleitung (Q23). Le blob `app:stammdaten` n'a plus ses taux,
+> il garde ces deux clefs-la.
+>
 > **Ce qui suit est le dossier tel qu il a ete instruit, non retouche.**
 > Il parle au futur (« pret a jouer », « ce qui reste a faire ») parce
 > que c est ce qu il disait quand il a ete ecrit, et une piece

@@ -19,10 +19,29 @@
 //  (compte master) le marque "geprüft", B (compte verwaltung) le
 //  supprime. Verdict : le systeme doit soit appliquer les deux
 //  gestes dans un ordre coherent (avec le second qui echoue proprement
-//  si sa cible a disparu — le message d'erreur existe au code, ligne
-//  399 de VerwaltungBereich.jsx), soit les deux ensemble sans
-//  corruption (aucune resurrection, aucun doublon, aucune perte
-//  silencieuse d'un AUTRE document du meme Mitarbeiter).
+//  si sa cible a disparu — le message d'erreur existe au code de
+//  VerwaltungBereich.jsx ; on ne cite plus un NUMERO de ligne, il a
+//  bouge depuis, cf les 45 agents de reparation du 02.09), soit les
+//  deux ensemble sans corruption (aucune resurrection, aucun doublon,
+//  aucune perte silencieuse d'un AUTRE document du meme Mitarbeiter).
+//
+//  ADAPTATION 03.09.2026 (nuit, tick oeil-45), apres la campagne des 32
+//  mesureurs + 45 reparateurs (245 defauts, 73 graves, K-1452..K-1524,
+//  dossier des regles clos par K-1542) : trois defauts d'INSTRUMENT
+//  corriges ici, tous du meme genre — l'instrument mentait au lieu de
+//  se taire.
+//   1) « aucune_perte_ni_doublon_sur_le_reste » etait pousse avec
+//      ok:true EN DUR, avec un commentaire promettant une verification
+//      « ci-dessous » qui n'existait pas : un pas toujours vert ne
+//      prouve rien. Il porte desormais rapport.autres_documents_intacts.
+//   2) LE SOL N'ETAIT PAS RENDU si le verdict levait : le document
+//      jetable (marqueur R07) restait EN PRODUCTION sur
+//      P-R01-TZ80-OHNE-Z. Le nettoyage est passe dans un `finally`,
+//      comme la fermeture du contexte B.
+//   3) confirmerModal() etait avale par un `.catch(() => false)` muet ;
+//      son resultat est desormais consigne dans le rapport.
+//  La date d'emission du document se lit deja a l'horloge (jamais une
+//  date en dur — banc v10.keine-sonde-friert-ein-datum-ein).
 // ============================================================
 import { writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -80,7 +99,10 @@ async function lireEtatDoc(page) {
     const typ = (v.dokumentTypen || []).find((t) => t.name === typCible);
     const doc = (v.maDokumente || []).find((d) => ma && d.mitarbeiterId === ma.id
       && d.typId === (typ || {}).id && (d.notiz || "").includes(marqueur));
-    const journal = ((v.eventlog || [])).length; // sonde de reference seulement
+    // 03.09 (oeil-45) : une variable `journal` etait calculee ici et
+    // jamais rendue — un lecteur croyait le Verlauf mesure alors qu'il
+    // ne l'etait pas. Le Verlauf se lit par lireVerlaufPour(), sur
+    // state:eventlog, seule source que la garde n158 reconnaisse.
     return { maId: ma ? ma.id : null, typId: typ ? typ.id : null,
       doc: doc ? { id: doc.id, deletedAt: doc.deletedAt || null,
         pruefung: doc.pruefung || null } : null,
@@ -190,9 +212,17 @@ async function supprimerSiPresent(page) {
 }
 
 let ctxB = null;
+// 03.09 (oeil-45) : ces trois temoins vivent HORS du try pour que le
+// `finally` puisse rendre le sol meme si le verdict leve au milieu. Un
+// document jetable oublie en production est une trace de mesure, pas
+// une mesure.
+let pageAGlobale = null;
+let documentPose = false;
+let baselineGesamt = null;
 
 try {
   const pageA = await ecran();
+  pageAGlobale = pageA;
   const t0 = await text(pageA);
   rapport.session_a_ok = t0.includes("Mein Konto");
   if (!rapport.session_a_ok) throw new Error("session A absente");
@@ -223,7 +253,11 @@ try {
   // -------- Depot du document jetable (session A) --------
   const avant = await lireEtatDoc(pageA);
   rapport.avant_depot = avant;
+  baselineGesamt = avant.maDokumenteGesamt;
   if (avant.doc) throw new Error("un document du marqueur existe deja — nettoyage prealable requis");
+  documentPose = true; // des l'INTENTION d'ecrire : si deposer() meurt a
+  // mi-chemin (Speichern parti, rapport perdu), le finally doit quand meme
+  // chercher le marqueur et le retirer.
   await deposer(pageA);
   await bild("r07-transversal-00-depot.jpeg", pageA).catch(() => {});
   const apresDepot = await lireEtatDoc(pageA);
@@ -249,7 +283,12 @@ try {
   rapport.etapes.push({ pas: "clics_simultanes", ok: okA && okB1, detail: { clic_geprueft_a: okA, clic_supprimer_b: okB1 } });
   // La confirmation de suppression (boite modale) suit tout de suite,
   // pendant que la reprise CAS de A (mitWiederholung) peut encore tourner.
-  await confirmerModal(pageB).catch(() => false);
+  // 03.09 (oeil-45) : ce `.catch(() => false)` etait muet — une modale qui
+  // ne s'ouvre pas, ou une page detachee, passait pour un succes. Le
+  // resultat (et l'echec) sont desormais consignes.
+  rapport.confirmation_modale_b = await confirmerModal(pageB)
+    .then((ok) => ({ ok }))
+    .catch((e) => ({ ok: false, fehler: String((e && e.message) || e).slice(0, 200) }));
 
   await new Promise((s) => setTimeout(s, 2500));
   await stabil(pageA, { minMs: 300 }).catch(() => {});
@@ -272,42 +311,57 @@ try {
   // proprement OU s'est applique AVANT la suppression puis ecrase, les deux
   // sont sains), soit geprueft SANS suppression (delete a echoue/retente et
   // pas encore abouti — improbable a +2.5s mais pas une corruption en soi).
-  // Ce qui SERAIT un defaut : ancun des deux effets visible nulle part (perte
+  // Ce qui SERAIT un defaut : aucun des deux effets visible nulle part (perte
   // silencieuse), ou une incoherence entre A et B (deja verifiee ci-dessus),
   // ou une erreur console NON geree (crash React) sur l'une des deux sessions.
   rapport.diagnostic = { supprime, geprueft_applique: !!geprueftApplique,
     au_moins_un_effet_trace: supprime || !!geprueftApplique || verlauf.length > 0 };
   rapport.etapes.push({ pas: "au_moins_un_effet_honore_sans_perte_silencieuse", ok: rapport.diagnostic.au_moins_un_effet_trace });
 
+  // 03.09 (oeil-45) : ce pas etait pousse avec ok:true EN DUR, en promettant
+  // une verification « ci-dessous au nettoyage » qui n'a jamais existe. Il
+  // porte maintenant le comptage reel : le total des maDokumente du
+  // Mitarbeiter doit valoir la baseline + (0 si le delete a gagne, 1 sinon).
   rapport.autres_documents_intacts = finalA.maDokumenteGesamt === avant.maDokumenteGesamt + (supprime ? 0 : 1);
-  rapport.etapes.push({ pas: "aucune_perte_ni_doublon_sur_le_reste", ok: true }); // verifie par comptage ci-dessous au nettoyage
+  rapport.etapes.push({ pas: "aucune_perte_ni_doublon_sur_le_reste", ok: rapport.autres_documents_intacts,
+    detail: { baseline: avant.maDokumenteGesamt, apres_course: finalA.maDokumenteGesamt, supprime } });
 
   await bild("r07-transversal-01-apres-race-a.jpeg", pageA).catch(() => {});
   await bild("r07-transversal-02-apres-race-b.jpeg", pageB).catch(() => {});
-
-  // -------- NETTOYAGE : le document jetable ne doit survivre a aucun cas --------
-  if (!supprime) {
-    await supprimerSiPresent(pageA);
-  }
-  await stabil(pageA, { minMs: 300 }).catch(() => {});
-  const apresNettoyage = await lireEtatDoc(pageA);
-  rapport.apres_nettoyage = apresNettoyage;
-  const nettoye = !apresNettoyage.doc || !!apresNettoyage.doc.deletedAt;
-  rapport.etapes.push({ pas: "nettoyage_final", ok: nettoye });
-  rapport.retour_baseline_maDokumenteGesamt = apresNettoyage.maDokumenteGesamt === avant.maDokumenteGesamt;
-  rapport.etapes.push({ pas: "retour_a_la_baseline_maDokumenteGesamt", ok: rapport.retour_baseline_maDokumenteGesamt });
-
-  rapport.erreurs_console_a = fehlerA.slice();
-  rapport.verdict = rapport.etapes.every((e) => e.ok)
-    && !rapport.erreurs_console_a.length && !rapport.erreurs_console_b.length ? "VERT" : "A_EXAMINER";
-  console.log(JSON.stringify(rapport, null, 2));
 } catch (e) {
   rapport.erreur = String((e && e.message) || e);
-  rapport.erreurs_console_a = fehlerA.slice();
-  console.log(JSON.stringify(rapport, null, 2));
   process.exitCode = 1;
 } finally {
+  // -------- NETTOYAGE : le document jetable ne doit survivre a AUCUN cas,
+  // pas meme a un verdict qui leve au milieu (03.09, oeil-45). Il vivait
+  // dans le `try` : toute erreur posterieure au depot laissait le marqueur
+  // « R07 TRANSVERSAL KONKURRENZ PROBE » en production.
+  if (documentPose && pageAGlobale) {
+    try {
+      await supprimerSiPresent(pageAGlobale);
+      await stabil(pageAGlobale, { minMs: 300 }).catch(() => {});
+      const apresNettoyage = await lireEtatDoc(pageAGlobale);
+      rapport.apres_nettoyage = apresNettoyage;
+      const nettoye = !apresNettoyage.doc || !!apresNettoyage.doc.deletedAt;
+      rapport.etapes.push({ pas: "nettoyage_final", ok: nettoye });
+      rapport.retour_baseline_maDokumenteGesamt = baselineGesamt != null
+        && apresNettoyage.maDokumenteGesamt === baselineGesamt;
+      rapport.etapes.push({ pas: "retour_a_la_baseline_maDokumenteGesamt", ok: rapport.retour_baseline_maDokumenteGesamt,
+        detail: { baseline: baselineGesamt, apres_nettoyage: apresNettoyage.maDokumenteGesamt } });
+    } catch (e2) {
+      // Un nettoyage qui echoue est un FAIT bruyant : le sol reste sale et
+      // le tick suivant doit le savoir, jamais un catch muet.
+      rapport.nettoyage_impossible = String((e2 && e2.message) || e2).slice(0, 300);
+      rapport.etapes.push({ pas: "nettoyage_final", ok: false });
+      process.exitCode = 1;
+    }
+  }
+
+  rapport.erreurs_console_a = fehlerA.slice();
+  rapport.verdict = !rapport.erreur && rapport.etapes.length && rapport.etapes.every((e) => e.ok)
+    && !rapport.erreurs_console_a.length && !rapport.erreurs_console_b.length ? "VERT" : "A_EXAMINER";
   const cible = join(repo, "docs", "AUTOPILOT", "V10", "R07-TRANSVERSAL-KONKURRENZ.json");
   writeFileSync(cible, JSON.stringify(rapport, null, 1), "utf8");
-  if (ctxB) { try { await ctxB.close(); } catch {} }
+  if (ctxB) { try { await ctxB.close(); } catch { /* contexte deja mort */ } }
+  console.log(JSON.stringify(rapport, null, 2));
 }

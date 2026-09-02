@@ -14,7 +14,24 @@
 //
 //  Elle NE FAIT QUE LIRE. Aucune écriture en production, jamais.
 //
+//  03.09.2026, K-1414 · L'ÉCRAN DU SUIVI CHOISIT SON MOIS AVANT DE LIRE.
+//  L'empreinte des euros du suivi était prise sur le mois où l'écran avait
+//  atterri — jamais nommé. Deux passages « avant / après » pouvaient donc
+//  comparer août et février et rendre ROUGE une paie intacte. Mesuré ce jour
+//  dans src : l'onglet Büro tient son mois dans un `input[type=month]`
+//  (src/modules/lohn/components/BueroTab.jsx:27 et :170), et
+//  `einsatzleiter` y atterrit directement (LohnBereich.jsx:1188-1189,
+//  `nurSuivi`). La barre `.mp` de l'outil partagé
+//  scripts/v10/schirm/lohn-monat-suchen.mjs appartient au Lohn-Monat : elle
+//  ne mord pas sur cet onglet. Le mois se lit À L'HORLOGE (K-1417).
+//
+//  03.09.2026 · ET LES DEUX DÉLAIS FIXES SONT PARTIS. 3,5 s et 4,5 s posés
+//  DANS `page.evaluate` : le même défaut que l'en-tête de
+//  n370-lohn-monat-lesen.mjs dénonce chez la sonde d'écriture. On clique, on
+//  attend que l'écran se TAISE (`stabil`, côté Node), on lit ensuite.
+//
 //  Usage : node scripts/v10/oeil/n370-lohnsaetze-probe.mjs [--marke <nom>]
+//          [--monat 2026-09]  defaut : le mois courant, lu a l'horloge
 //  Sortie : docs/AUTOPILOT/V10/N370-<marke>.json + le compte rendu en clair.
 //  Jamais un secret, jamais un taux en clair — des NOMBRES et une EMPREINTE,
 //  qui suffisent à dire « identique au centime » d'un passage à l'autre.
@@ -47,6 +64,15 @@ const NUR_STD = ["verwaltung", "einsatzleiter", "lohn", "master"];
 // `--nur lohn,master` : re-mesurer un rôle sans repayer les quatre.
 const iNur = process.argv.indexOf("--nur");
 const NUR = iNur > 0 ? process.argv[iNur + 1].split(",").map((x) => x.trim()) : NUR_STD;
+// 03.09.2026, K-1414/K-1417 · LE MOIS SE LIT A L'HORLOGE, jamais en dur.
+// `--monat 2026-08` ne sert qu'a re-mesurer un mois passe a la main. Format
+// `YYYY-MM` — celui de `input[type=month]`, insensible a la langue de
+// l'ecran (le libelle des mois passe par `tt`, six langues).
+const iMonat = process.argv.indexOf("--monat");
+const jetzt = new Date();
+const MONAT = iMonat > 0 && /^\d{4}-\d{2}$/.test(process.argv[iMonat + 1] || "")
+  ? process.argv[iMonat + 1]
+  : jetzt.getFullYear() + "-" + String(jetzt.getMonth() + 1).padStart(2, "0");
 
 function geheimnis() {
   const pw = execFileSync("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command",
@@ -125,11 +151,49 @@ const naviLancen = async () => {
   throw new Error("Chrome ne se lance pas apres 6 essais");
 };
 
-const rapport = { marke: MARKE, am: new Date().toISOString(), bundle, rollen: {} };
+/** 03.09.2026 · L'ATTENTE QUI ÉCOUTE, à la place des délais fixes.
+ *  On rend la main quand l'écran s'est tu deux mesures de suite (même
+ *  longueur de texte). Bornée : `maxS` secondes, jamais une boucle sans fin.
+ *  Même geste que n370-lohn-monat-lesen.mjs — il vit dans chaque sonde parce
+ *  que gemeinsam.mjs n'en porte pas encore l'équivalent (voir `offen`). */
+async function stabil(page, { maxS = 30, minMs = 700 } = {}) {
+  let vor = -1, gleich = 0;
+  for (let i = 0; i < (maxS * 1000) / minMs; i++) {
+    await new Promise((s) => setTimeout(s, minMs));
+    const n = await page.evaluate(() => (document.body.innerText || "").length);
+    if (n === vor && n > 0) { if (++gleich >= 2) return n; } else { gleich = 0; vor = n; }
+  }
+  return vor;
+}
+
+/** 03.09.2026, K-1414 · POSER LE MOIS DE L'ONGLET BÜRO (`input[type=month]`).
+ *  Un champ contrôlé par React n'accepte pas `inp.value = …` : sans le setter
+ *  natif et l'événement `input`, React réécrit son ancienne valeur au rendu
+ *  suivant et la sonde croirait avoir choisi. Ce n'est PAS une écriture en
+ *  production — le mois est un état d'écran, rien ne part vers la base. */
+const monatWaehlen = (page, soll) => page.evaluate((m) => {
+  const inp = document.querySelector("input[type=month]");
+  if (!inp) return { feld: false, vorher: null, nachher: null, gesetzt: false };
+  const vorher = inp.value;
+  if (vorher === m) return { feld: true, vorher, nachher: vorher, gesetzt: false };
+  const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+  setter.call(inp, m);
+  inp.dispatchEvent(new Event("input", { bubbles: true }));
+  inp.dispatchEvent(new Event("change", { bubbles: true }));
+  return { feld: true, vorher, nachher: inp.value, gesetzt: true };
+}, soll);
+
+const rapport = { marke: MARKE, am: new Date().toISOString(), bundle, monat_soll: MONAT, rollen: {} };
 
 try {
   for (const r of ROLLEN.filter((x) => NUR.includes(x.drole))) {
     const nav = await naviLancen();
+    // 03.09.2026 · LE SOL SE REND TOUJOURS. La fermeture était la dernière
+    // ligne du tour de boucle : une panne AVANT elle — `newPage()` refusé,
+    // une ligne de compte rendu qui casse — laissait un Chrome headless vivant
+    // et le couloir suivant mourait sur « browser is already running ». Elle
+    // vit désormais dans un `finally`, comme toute restitution de sol.
+    try {
     const page = await nav.newPage();
     const konsole = [];
     page.on("console", (m) => { if (m.type() === "error") konsole.push(m.text().slice(0, 220)); });
@@ -217,19 +281,27 @@ try {
         }, CLES, FELDER, SB_URL, clef);
         // ---- L'ÉCRAN : pour qui porte « loehne », les taux tels qu'ils s'affichent.
         if ((DISPO_ALLOW[r.drole] || []).includes("loehne")) {
-          bericht.ecran = await page.evaluate(async () => {
-            const cible = [...document.querySelectorAll("[data-view],[data-v],button,a,li")]
-              .find((e) => (e.getAttribute("data-view") || e.getAttribute("data-v")) === "loehne"
-                || /^\s*Stundenl(ö|oe)hne\s*$/i.test(e.innerText || ""));
-            if (!cible) return { gefunden: false };
-            cible.click();
-            await new Promise((s) => setTimeout(s, 3500));
-            const t = document.body.innerText;
-            const werte = [...document.querySelectorAll("input")]
-              .map((i) => i.value).filter((v) => v !== "" && /^[0-9]+([.,][0-9]+)?$/.test(v));
-            return { gefunden: true, titel: /Stundenl(ö|oe)hne/i.test(t),
-              gefuellteFelder: werte.length, roh: werte.join("|") };
+          // 03.09.2026 · `[data-view]`/`[data-v]` n'existent NULLE PART dans
+          // src (vérifié ce jour : `grep -rn "data-view" src/` ne rend rien).
+          // Seul le libellé ouvrait la vue ; l'attribut mort était une
+          // promesse. Le menu est bâti sur des libellés (App.jsx:1294).
+          const geklickt = await page.evaluate(() => {
+            const cible = [...document.querySelectorAll("button,a,li")]
+              .find((e) => /^\s*Stundenl(ö|oe)hne\s*$/i.test(e.innerText || ""));
+            if (!cible) return false;
+            cible.click(); return true;
           });
+          if (!geklickt) bericht.ecran = { gefunden: false };
+          else {
+            await stabil(page);   // l'écran se tait — plus de 3,5 s en dur
+            bericht.ecran = await page.evaluate(() => {
+              const t = document.body.innerText;
+              const werte = [...document.querySelectorAll("input")]
+                .map((i) => i.value).filter((v) => v !== "" && /^[0-9]+([.,][0-9]+)?$/.test(v));
+              return { gefunden: true, titel: /Stundenl(ö|oe)hne/i.test(t),
+                gefuellteFelder: werte.length, roh: werte.join("|") };
+            });
+          }
           if (bericht.ecran && bericht.ecran.roh != null) {
             bericht.ecran.empreinte = empreinte(bericht.ecran.roh);
             delete bericht.ecran.roh;   // aucun salaire en clair dans le dépôt
@@ -246,22 +318,39 @@ try {
         //  contre une panne sans que personne ne la voie.
         if ((DISPO_ALLOW[r.drole] || []).includes("lohnauto")
             && !(DISPO_ALLOW[r.drole] || []).includes("loehne")) {
-          bericht.suivi = await page.evaluate(async () => {
-            const cible = [...document.querySelectorAll("[data-view],[data-v],button,a,li")]
-              .find((e) => (e.getAttribute("data-view") || e.getAttribute("data-v")) === "lohnauto"
-                || /^\s*Lohn\s*\(automatisch\)\s*$/i.test(e.innerText || ""));
-            if (!cible) return { gefunden: false };
-            cible.click();
-            await new Promise((s) => setTimeout(s, 4500));
-            const t = document.body.innerText;
-            // Les montants tels qu'ils s'affichent, dans l'ordre du tableau.
-            const euros = (t.match(/-?[0-9][0-9.]*,[0-9]{2}\s*€/g) || []).map((x) => x.trim());
-            const nullen = euros.filter((x) => /^0,00\s*€$/.test(x)).length;
-            return { gefunden: true, buero: /B(ü|ue)ro/.test(t),
-              spalten: /Baustelle \(€\)/.test(t) && /B(ü|ue)ro \(€\)/.test(t),
-              zeilenText: t.length, betraege: euros.length, nullBetraege: nullen,
-              roh: euros.join("|") };
+          const suiviGeklickt = await page.evaluate(() => {
+            const cible = [...document.querySelectorAll("button,a,li")]
+              .find((e) => /^\s*Lohn\s*\(automatisch\)\s*$/i.test(e.innerText || ""));
+            if (!cible) return false;
+            cible.click(); return true;
           });
+          if (!suiviGeklickt) bericht.suivi = { gefunden: false };
+          else {
+            await stabil(page);   // l'écran se tait — plus de 4,5 s en dur
+            // LE MOIS D'ABORD, LA LECTURE ENSUITE (K-1414). L'empreinte des
+            // euros ne vaut « identique au centime » que si les deux passages
+            // parlent du MÊME mois — et il est nommé dans le rapport.
+            const wahl = await monatWaehlen(page, MONAT);
+            if (wahl.gesetzt) await stabil(page);
+            const monatIst = await page.evaluate(() => {
+              const inp = document.querySelector("input[type=month]");
+              return inp ? inp.value : null;
+            });
+            bericht.suivi = await page.evaluate(() => {
+              const t = document.body.innerText;
+              // Les montants tels qu'ils s'affichent, dans l'ordre du tableau.
+              const euros = (t.match(/-?[0-9][0-9.]*,[0-9]{2}\s*€/g) || []).map((x) => x.trim());
+              const nullen = euros.filter((x) => /^0,00\s*€$/.test(x)).length;
+              return { gefunden: true, buero: /B(ü|ue)ro/.test(t),
+                spalten: /Baustelle \(€\)/.test(t) && /B(ü|ue)ro \(€\)/.test(t),
+                zeilenText: t.length, betraege: euros.length, nullBetraege: nullen,
+                roh: euros.join("|") };
+            });
+            bericht.suivi.monat_soll = MONAT;
+            bericht.suivi.monat_ist = monatIst;
+            bericht.suivi.monat_stimmt = monatIst === MONAT;
+            bericht.suivi.monat_feld = wahl.feld;
+          }
           if (bericht.suivi && bericht.suivi.roh != null) {
             bericht.suivi.empreinte = empreinte(bericht.suivi.roh);
             delete bericht.suivi.roh;   // aucun euro en clair dans le dépôt
@@ -270,10 +359,17 @@ try {
         }
         // La capture : un chiffre dans un JSON n'est pas un écran (contrat,
         // geste 3). Le fichier vit à la racine du dépôt comme les autres.
+        // 03.09.2026 · la capture ratée se NOMME. Le `catch` posait `bild:
+        // null` et avalait la raison : un lecteur ne pouvait pas distinguer
+        // « pas de capture demandée » de « la capture a échoué ».
         try {
           bericht.bild = "v10-n370-" + MARKE.toLowerCase() + "-" + r.drole + ".jpeg";
           await page.screenshot({ path: join(repo, bericht.bild), type: "jpeg", quality: 72 });
-        } catch (e) { bericht.bild = null; }
+        } catch (e) {
+          bericht.bild = null;
+          bericht.bild_fehler = String(e).slice(0, 160);
+          console.log("    (capture " + r.drole + " impossible : " + bericht.bild_fehler + ")");
+        }
       }
     } catch (e) { bericht.fehler = String(e).slice(0, 200); }
     bericht.konsole = konsole;
@@ -294,11 +390,16 @@ try {
     }
     if (bericht.suivi) {
       console.log("               ecran Lohn (suivi)  : " + (bericht.suivi.gefunden
-        ? "colonnes euro " + bericht.suivi.spalten + " · " + bericht.suivi.betraege + " montant(s), dont "
+        ? "mois " + bericht.suivi.monat_ist + " (voulu " + bericht.suivi.monat_soll + ")"
+          + (bericht.suivi.monat_stimmt ? "" : " ⚠ MOIS NON ATTEINT")
+          + " · colonnes euro " + bericht.suivi.spalten + " · " + bericht.suivi.betraege + " montant(s), dont "
           + bericht.suivi.nullBetraege + " a 0,00 EUR, empreinte " + bericht.suivi.empreinte
         : "vue non trouvee"));
     }
-    await nav.close().catch(() => {});
+    } finally {
+      await nav.close().catch((e) =>
+        console.log("    (fermeture du navigateur de " + r.drole + " : " + String(e).slice(0, 90) + ")"));
+    }
   }
 } catch (e) {
   // Un rôle qui casse ne doit pas emporter la mesure des autres : ce qui a

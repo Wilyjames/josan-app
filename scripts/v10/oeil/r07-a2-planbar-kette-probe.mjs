@@ -26,11 +26,24 @@
 //  Nettoyage a chaque etape (ligne .edp-del supprimee), sol P-R08-
 //  BAUSTELLE reverifie identique a la fin.
 //
+//  03.09.2026 — CE TICK ECRIT EN PRODUCTION, DONC IL REND SON SOL DANS UN
+//  FINALLY. La restauration du pas 5 vivait dans le chemin heureux : toute
+//  levee entre le pas 2 et le pas 5 laissait la fixture permanente
+//  P-R01-TZ80-OHNE-Z BLOQUEE et une ligne parasite dans le Kasten, pour
+//  tous les ticks suivants. Le rattrapage est desormais au finally, muet
+//  quand il n'a rien a faire, bruyant quand il echoue (verdict
+//  SOL_NON_RENDU), et le rapport ne s'imprime qu'APRES lui.
+//  Q25 (02.09) est prise en compte : « + Mitarbeiter » ne pre-choisit plus
+//  de fonction — la carte affiche « (offen) » sans « 100 SI ».
+//
 //  Usage : node scripts/v10/oeil/r07-a2-planbar-kette-probe.mjs
 // ============================================================
 import { writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+// « process » n'est pas un global du navigateur : ce tick tourne sous Node et
+// le dit (meme discipline que les bancs de la Porte et que r07-a14).
+import process from "node:process";
 import { ecran, klick, stabil, text, bild, schliessen, fehler } from "../fahrer.mjs";
 
 const ici = dirname(fileURLToPath(import.meta.url));
@@ -45,6 +58,11 @@ const ABLAUF_BLOQUE = "2026-06-01";
 const BAUSTELLE = "P-R08-BAUSTELLE";
 
 const rapport = { am: new Date().toISOString(), etapes: [] };
+// L'ecran, hors du try : le finally qui rend le sol en a besoin. Il reste
+// `null` si `ecran()` n'a jamais abouti — et le finally ne redemande alors
+// PAS le jeton Chrome (l'ecluse de fahrer.mjs attend jusqu'a 20 min : un
+// rattrapage ne doit jamais couter cette attente-la, 03.09.2026).
+let page = null;
 
 function setzeInput(page, selector, wert) {
   return page.evaluate((sel, w) => {
@@ -132,8 +150,12 @@ async function editerAblaufAm(page, nouvelleDate) {
   }
 }
 
+// Le chemin de l'image se donne ABSOLU (K-0997, meme lecon que les profils
+// Chrome) : `bild()` passe le nom nu a puppeteer, qui le resout contre le cwd
+// du PROCESSUS. Un tick lance depuis un autre dossier semait ses captures
+// hors du depot, et personne ne les retrouvait. 03.09.2026.
 async function bildSur(nom, page) {
-  try { await bild(nom, page); } catch (e) { rapport["bild_echec_" + nom] = String((e && e.message) || e); }
+  try { await bild(join(repo, nom), page); } catch (e) { rapport["bild_echec_" + nom] = String((e && e.message) || e); }
 }
 
 async function lireGesperrtPanel(page) {
@@ -176,7 +198,19 @@ async function ouvrirKastenBaustelle(page) {
   await stabil(page, { minMs: 400 });
 }
 
+// Q25 (decision de Wilfrid, 02.09.2026) : « + Mitarbeiter » ne PRE-CHOISIT
+// plus de fonction. La ligne nait vide — la carte du mosaique affiche
+// « (offen) » et « — » la ou elle affichait « (offen) · 100 SI » (K-0079 avait
+// vu 16 lignes ouvertes dont 14 en 100 SI, une fonction que personne n'avait
+// choisie). Ce que la sonde en RETIENT : elle ne lit ni n'attend de fonction,
+// et la comparaison du sol (avant ecriture / apres nettoyage) reste valable
+// puisqu'elle compare deux etats du MEME ecran, jamais un libelle fige.
 async function tenterZuweisung(page) {
+  // ATTENTION : deux champs du Kasten portent `list="k2-manames"` — « gemeldet »
+  // (App.jsx l.3954, StabilesFeld, placeholder « Name … ») puis « abgerechnet »
+  // (l.3955). `querySelector` rend le PREMIER, donc « gemeldet » : c'est bien
+  // celui que le refus de planification garde. Ecrit ici pour que personne ne
+  // « simplifie » ce selecteur en croyant qu'il est unique (03.09.2026).
   const dejaLigne = await page.evaluate(() => !!document.querySelector('#k2-detail input[list="k2-manames"]'));
   let ligneAjoutee = false;
   if (!dejaLigne) {
@@ -210,10 +244,18 @@ async function nettoyerLigne(page) {
 }
 
 try {
-  const page = await ecran();
+  page = await ecran();
   const t0 = await text(page);
   rapport.session_ok = t0.includes("Mein Konto") && t0.includes("Showroom");
-  if (!rapport.session_ok) throw new Error("le menu lateral (Mein Konto/Showroom) n'est pas rendu — session absente");
+  // Q06/Q41 (02.09) : un profil INCONNU n'ouvre pas le menu master, il ouvre
+  // « konto » avec KEIN_PROFIL_TEXT. Sans ce temoin, ce cas-la se lisait
+  // « session absente » et faisait chercher une panne de session inexistante.
+  if (!rapport.session_ok) {
+    rapport.kein_profil = t0.includes("Kein Profil hinterlegt");
+    throw new Error(rapport.kein_profil
+      ? "le compte ouvre « konto » avec KEIN_PROFIL_TEXT (Q06/Q41) — aucun profil rattache, pas une panne de session"
+      : "le menu lateral (Mein Konto/Showroom) n'est pas rendu — session absente");
+  }
 
   // -------- 1) ETAT AVANT --------
   const avantStorage = await lireStorage(page);
@@ -272,7 +314,11 @@ try {
   rapport.sol_identique_apres_refus = solApresNettoyage1 === solAvantEcriture;
 
   // -------- 5) LE DEBLOCAGE : restaurer ablaufAm --------
-  await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Scheine");
+  // La navigation etait jouee sans que son resultat soit lu (`a && b` nu) :
+  // un menu qui ne repond pas laissait la sonde editer l'ecran precedent et
+  // rendre « restauration echouee » — un faux rouge. 03.09.2026.
+  const okNav3 = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Scheine");
+  if (!okNav3) throw new Error("navigation 'Dokumente & Scheine' (deblocage) a echoue");
   await editerAblaufAm(page, ABLAUF_ORIGINAL);
   await bildSur("r07-a2-05-apres-deblocage.jpeg", page);
   const apresDeblocageStorage = await lireStorage(page);
@@ -285,7 +331,8 @@ try {
   rapport.gesperrt_panel_apres_deblocage = gesperrtApresDeblocage;
   rapport.etapes.push({ pas: "panel_gesperrt_redescend", ok: !gesperrtApresDeblocage.candidat_liste });
 
-  await klick("PLANUNG") && await klick("Wochenplan");
+  const okNav4 = await klick("PLANUNG") && await klick("Wochenplan");
+  if (!okNav4) throw new Error("navigation 'Wochenplan' (contre-epreuve) a echoue");
   await ouvrirKastenBaustelle(page);
   const acceptation = await tenterZuweisung(page);
   rapport.acceptation_ecriture = acceptation;
@@ -305,14 +352,65 @@ try {
     ? "VERT" : "A_EXAMINER";
 
   rapport.erreurs_console = fehler.slice();
-  console.log(JSON.stringify(rapport, null, 2));
 } catch (e) {
   rapport.erreur = String((e && e.message) || e);
   rapport.erreurs_console = fehler.slice();
-  console.log(JSON.stringify(rapport, null, 2));
   process.exitCode = 1;
 } finally {
+  // ============================================================
+  //  03.09.2026 — LE SOL SE REND TOUJOURS, MEME QUAND LA SONDE MEURT.
+  //
+  //  CE QUI L'A FAIT NAITRE : la restauration de `ablaufAm` vivait au pas 5,
+  //  DANS le corps du try. Toute levee entre le pas 2 (blocage) et le pas 5
+  //  — un crayon introuvable, un toast qui ne vient pas, le plafond de temps
+  //  du moteur — laissait P-R01-TZ80-OHNE-Z BLOQUE en production, avec une
+  //  ligne parasite dans le Kasten de P-R08-BAUSTELLE. La fixture permanente
+  //  de R01 partait alors fausse pour tous les ticks suivants, et le defaut
+  //  suivant mesure de travers. Une sonde qui ecrit rend son sol dans un
+  //  finally, jamais dans son chemin heureux.
+  //
+  //  Ce rattrapage est MUET quand il n'a rien a faire (sol deja rendu au
+  //  pas 5) et il ne masque jamais l'erreur d'origine : il la laisse passer
+  //  et depose ce qu'il a fait dans `rapport.sol_rendu_au_finally`.
+  // ============================================================
+  const solRendu = { tente: false, ecran_disponible: !!page };
+  try {
+    if (!page) {
+      // Rien n'a ete ouvert, donc rien n'a ete ecrit : ce n'est pas un sol
+      // perdu, et cela ne doit pas se lire comme tel.
+      solRendu.rien_a_rendre = true;
+      throw new Error("SAUT");
+    }
+    const etat = await lireStorage(page);
+    solRendu.ablauf_lu = etat.ablaufAm;
+    if (etat.dokId && etat.ablaufAm !== ABLAUF_ORIGINAL) {
+      solRendu.tente = true;
+      const nav = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Scheine");
+      if (!nav) throw new Error("navigation 'Dokumente & Scheine' impossible pour rendre le sol");
+      await editerAblaufAm(page, ABLAUF_ORIGINAL);
+      const apres = await lireStorage(page);
+      solRendu.ablauf_apres = apres.ablaufAm;
+      solRendu.rendu = apres.ablaufAm === ABLAUF_ORIGINAL;
+    }
+    // La ligne parasite du Kasten : elle ne survit pas non plus a une mort
+    // en cours de route. `nettoyerLigne` est inoffensif s'il n'y a rien.
+    solRendu.ligne_kasten_supprimee = await nettoyerLigne(page);
+  } catch (e) {
+    // JAMAIS silencieux : un sol qu'on n'a PAS pu rendre est le fait le plus
+    // grave que ce tick puisse rapporter — il doit se lire dans le rapport.
+    if (!solRendu.rien_a_rendre) solRendu.echec = String((e && e.message) || e);
+  }
+  rapport.sol_rendu_au_finally = solRendu;
+  if (solRendu.echec || solRendu.rendu === false) {
+    rapport.verdict = "SOL_NON_RENDU";
+    rapport.avertissement = "LE SOL N'EST PAS RENDU : " + CANDIDAT + " peut etre reste BLOQUE en production "
+      + "(ablaufAm attendu " + ABLAUF_ORIGINAL + "). A remettre a la main avant tout autre tick R07.";
+    process.exitCode = 1;
+  }
   const cible = join(repo, "docs", "AUTOPILOT", "V10", "R07-A2-PLANBAR-KETTE.json");
   writeFileSync(cible, JSON.stringify(rapport, null, 1), "utf8");
+  // Le rapport s'imprime ICI, apres le rattrapage : imprime dans le try, il
+  // taisait ce que le finally venait de faire du sol (03.09.2026).
+  console.log(JSON.stringify(rapport, null, 2));
   await schliessen();
 }

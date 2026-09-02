@@ -15,6 +15,25 @@
 //  fois, jamais d'agent.
 // ============================================================
 
+// ---- CE QUE LA NUIT DES AGENTS A CHANGE POUR LE MOTEUR (03.09) ----
+//  Le 02.09 au soir, HORS du moteur : 32 agents de mesure ont depose 245
+//  defauts (73 graves, registre K-1452..K-1524 ; le dossier des regles
+//  K-1525 est clos par K-1542, Wilfrid ayant retenu toutes les
+//  recommandations), puis 45 agents de reparation en ont repare la quasi-
+//  totalite (docs/AUTOPILOT/V10/AGENTEN-BILAN-2026-09-02.md).
+//  Rien de tout cela ne juge a la place du moteur — mais DEUX faits
+//  changent ce que le moteur lit et combien de temps il attend :
+//   · un defaut se prouve par `it.fails(...)` dans
+//     src/**/__tests__/agenten-<territoire>-*.test.js : le test PASSE tant
+//     que le defaut existe et se RETOURNE en `it(...)` a la reparation. Le
+//     bilan de vitest compte donc des « expected fail » qui ne sont PAS des
+//     rouges. Ici, personne ne lit un bilan vitest : la classe d'un worker
+//     sort de SA ligne de statut et de son code de sortie (le seul lecteur
+//     de bilan est porte.mjs, qui ne lit que le code de sortie de vitest).
+//   · la suite fait ~770 fichiers / ~10 700 tests, 6 a 10 minutes — ce qui
+//     a rendu la fenetre MESS de 15 min plus courte que la Porte qu'elle
+//     protege (voir SCHLEUSE_MESS_MAX_MIN plus bas).
+//
 // ---- Le calibrage (Wortlaut 178, decision du 27.08 au soir) ----
 //  Le MODELE suit la NATURE du travail, la CHARGE suit la DIFFICULTE
 //  du cas, et l'un ne compense jamais l'autre. Verbatim de Wilfrid :
@@ -65,7 +84,18 @@ export const RONDE_C_TAKT_MIN = 30;            // le calcul pur
 //     de mesure ne s'arretent que pendant qu'un build change sous eux.
 //  Un verrou est un fichier { wer, pid, seit }. Le verdict est pur.
 export const SCHLEUSE_D_MAX_MIN = 90;          // un worker (75) + marge : au-dela, VERWAIST
-export const SCHLEUSE_MESS_MAX_MIN = 15;       // un build+deploy tient en minutes, jamais plus
+// 03.09 · LA FENETRE DE MESURE ETAIT PLUS COURTE QUE LA PORTE QU'ELLE
+//  PROTEGE. Le plafond disait 15 min (« un build+deploy tient en minutes »)
+//  du temps ou la suite tenait en deux minutes. Mesure de cette nuit : la
+//  suite fait ~770 fichiers / ~10 700 tests, 6 a 10 minutes, et porte.mjs
+//  se donne DEJA ZEITBUDGET_MIN = 20 pour le seul P2 — build, deploy et les
+//  sondes P5/P7 en plus. Or la Porte tient MESS pour TOUTE sa course : au
+//  bout de 15 min, l'ecluse declarait son verrou ORPHELIN et le pool
+//  relancait des mesureurs sous une Porte encore en train de mesurer —
+//  exactement la collision que serie.ps1 raconte (vitest ROUGE sur un test
+//  qu'un autre worker ECRIVAIT, vert deux minutes plus tard). Le plafond
+//  couvre donc la course entiere, et reste bien en deca de D (90).
+export const SCHLEUSE_MESS_MAX_MIN = 45;       // P2 (20) + build/deploy + P5/P7, jamais plus
 
 // n°433 · UN FICHIER DE VERROU NE PROUVE PAS UN PORTEUR VIVANT.
 //  Mesure du 01.09 : le verrou CHROME etait tenu par `fahrer-23860`,
@@ -88,14 +118,20 @@ export function schleuseVerdikt(inhalt, jetztMs, maxAlterMin, lebtPid = null) {
   const alterMin = (jetztMs - seit) / 60000;
   if (alterMin > maxAlterMin)
     return { frei: true, verwaist: true, grund: `verrou de ${inhalt.wer || "?"} age de ${Math.round(alterMin)} min (max ${maxAlterMin})` };
+  // 03.09 : le catch ne mange plus l'erreur. Le SENS ne change pas (seul un
+  //  `false` explicite libere), mais un doute muet est un doute qu'on ne
+  //  mesure jamais : si la question « ce pid vit-il ? » n'a pas pu etre
+  //  posee, le verdict le DIT, et le journal peut le compter.
+  let pidUnklar = null;
   if (typeof lebtPid === "function" && Number.isFinite(inhalt.pid)) {
     let lebt = null;
-    try { lebt = lebtPid(inhalt.pid); } catch { lebt = null; }
+    try { lebt = lebtPid(inhalt.pid); } catch (e) { lebt = null; pidUnklar = String(e?.message || e); }
     if (lebt === false)
       return { frei: true, verwaist: true,
         grund: `verrou de ${inhalt.wer || "?"} tenu par un processus MORT (pid ${inhalt.pid}, pose il y a ${Math.round(alterMin)} min)` };
   }
-  return { frei: false, wer: inhalt.wer || "?", alterMin: Math.round(alterMin) };
+  return { frei: false, wer: inhalt.wer || "?", alterMin: Math.round(alterMin),
+    ...(pidUnklar ? { pidUnklar } : {}) };
 }
 
 // ---- Le build neuf (couloir B : l'Oeil a chaque build neuf) ----
@@ -172,10 +208,29 @@ export function deuteStatusZeile(ausgabe = "") {
   return { status: trouve[1].toUpperCase(), grund: (trouve[2] || "").trim() || "sans motif" };
 }
 
+// 03.09 · CE QUE LE MOTEUR LIT N'EST PLUS UN JOURNAL DE MOTEUR. La serie
+//  passe ici les 40 a 60 DERNIERES lignes du journal du worker, et depuis
+//  la nuit des agents ces lignes sont presque toujours un bilan vitest
+//  (~770 fichiers, ~10 700 tests) plein de noms de tests, de piles et de
+//  messages d'erreur mimes. Deux motifs y attrapaient n'importe quoi :
+//   · « authentication » tout nu — l'ecran de connexion est justement une
+//     rubrique mesuree cette nuit (six langues par tt) : un worker qui
+//     echoue EN PARLANT de la connexion se faisait classer JETON, ce qui
+//     leve le drapeau « jeton mort » et suspend la reprise jusqu'a une
+//     reconnexion humaine ;
+//   · « fetch failed » / « network error » / ECONNREFUSED tout nus — ce
+//     sont les mots ordinaires d'une suite de tests : un vrai echec de
+//     dossier passait pour un reseau mort, donc « rien n'est mis de cote »
+//     et le meme dossier repartait indefiniment.
+//  Les deux motifs sont donc ANCRES sur la parole du CLI lui-meme. Le
+//  desequilibre est voulu et assume : rater une vraie limite coute une
+//  tempete de relances (8 332 le 01.09), une fausse limite ne coute qu'une
+//  heure de sommeil — le motif de LIMIT reste donc large.
+const JETON_MARKEN = /invalid api key|not logged in|please run [`'"/]*login|authentication[ _-]?(?:error|failed|required)|401 unauthorized|(?:oauth |api )?token (?:has )?expired|credentials? (?:are )?invalid/i;
+const NETZ_MARKEN = /can(?:no|['’])t reach the api server|(?:ENOTFOUND|ECONNREFUSED|ECONNRESET|ETIMEDOUT|EAI_AGAIN)[^\n]{0,80}(?:api\.anthropic|anthropic\.com|api server)|(?:api\.anthropic\.com|anthropic api)[^\n]{0,80}(?:ENOTFOUND|ECONNREFUSED|ECONNRESET|ETIMEDOUT|fetch failed)/i;
+
 export function klassifiziereSortie({ code, ausgabe = "", stopGesetzt = false }) {
   if (stopGesetzt) return { klasse: "STOP" };
-  const lim = deuteLimit(ausgabe);
-  if (lim.limit) return { klasse: "LIMIT", wiederUm: lim.wiederUm };
   // n363 : la LIGNE DE STATUT est lue avant le code de sortie. Un worker
   // bloque sort proprement (code 0) : sans cette lecture, le code 0 seul
   // disait « OK », la serie remettait le meme dossier bloque au worker
@@ -183,15 +238,25 @@ export function klassifiziereSortie({ code, ausgabe = "", stopGesetzt = false })
   // Seule une ligne qui COMMENCE par le statut compte (le contrat lui-meme
   // cite « ou MOTEUR_STATUS: BLOCKED <motif> », un worker peut le reciter),
   // et c'est la DERNIERE qui fait foi.
+  // 03.09 : elle est lue AVANT le reniflage du texte. Un worker qui a
+  // reellement fini prononce son propre verdict ; le CLI refuse AVANT que
+  // le worker ne parle, donc un refus n'a jamais de ligne de statut, et
+  // les 8 332 refus « weekly limit » du 01.09 restent classes LIMIT.
   const statut = deuteStatusZeile(ausgabe);
   if (statut.status === "BLOCKED") return { klasse: "BLOCKED", grund: statut.grund };
-  if (statut.status === "OK" || code === 0) return { klasse: "OK" };
-  if (/invalid api key|not logged in|authentication|token expired/i.test(ausgabe))
+  if (statut.status === "OK") return { klasse: "OK" };
+  const lim = deuteLimit(ausgabe);
+  if (lim.limit) return { klasse: "LIMIT", wiederUm: lim.wiederUm };
+  if (JETON_MARKEN.test(ausgabe))
     return { klasse: "JETON", grund: "le jeton CLI est mort — drapeau sur le Bureau, reprise a la reconnexion" };
   // 02.09 : l'API injoignable n'est ni un echec du dossier ni un jeton mort
   // (41 workers du 01.09 : « Can't reach the API server (ENOTFOUND) »).
-  if (/can't reach the api server|ENOTFOUND|ECONNREFUSED|ECONNRESET|ETIMEDOUT|fetch failed|network error/i.test(ausgabe))
+  if (NETZ_MARKEN.test(ausgabe))
     return { klasse: "NETZ", grund: "l'API est injoignable — on attend, rien n'est mis de cote" };
+  // Le code de sortie est le DERNIER mot, jamais le premier : le 02.09 a
+  // mesure qu'il valait « 0 » en dur quand personne ne l'ecrivait (8 332
+  // refus classes OK). Un jeton mort ou une API absente le disent mieux.
+  if (code === 0) return { klasse: "OK" };
   return { klasse: "FEHLER" };
 }
 
@@ -353,7 +418,14 @@ export function poolPlan({
   const frei = kandidatenReviere.filter((r) => !schonBelegt.has(r));
   const wahl = waehleReviere(frei, fürWahl, platz);
   for (const r of wahl.gewaehlt) starten.push({ typ: "revier", revier: r });
-  return { nWorker, platz: nWorker - laufende.length, starten, abgelehnt: wahl.abgelehnt, speicher };
+  // 03.09 : `platz` disait la place BRUTE (plafond moins vivants) alors que
+  //  le frein memoire et le correcteur l'avaient deja mangee : le plan
+  //  annoncait « 4 places » en ne lancant personne, et le journal donnait
+  //  l'image d'un pool qui refuse sans raison. `platz` dit maintenant les
+  //  places REELLEMENT offertes a la mesure, `platzRoh` garde l'ancien
+  //  compte pour qui le lisait.
+  return { nWorker, platz: Math.max(0, platz), platzRoh: nWorker - laufende.length,
+    starten, abgelehnt: wahl.abgelehnt, speicher };
 }
 
 // ============================================================

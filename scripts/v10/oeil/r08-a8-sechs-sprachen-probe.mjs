@@ -6,7 +6,28 @@
 //  ce tick tape un tel nom dans la cellule "Name…" (gemeldet) du plan,
 //  lit le toast d'erreur EXACT (`.toasts .toast`, jamais le body entier),
 //  et le refait dans les cinq autres langues du selecteur global
-//  (select.mbt-lang, App.jsx l.1617), meme mecanisme que K-0228 (R07-A8).
+//  (select.mbt-lang, App.jsx l.1691), meme mecanisme que K-0228 (R07-A8).
+//
+//  03.09.2026 — ADAPTATION (tick oeil-48) ; l'en-tete racontait un etat
+//  disparu, il est mis a jour, pas efface :
+//   · le selecteur de langue a bouge de l.1617 a l.1691 (App.jsx) ;
+//   · le nom etait depose CARACTERE PAR CARACTERE. C'etait le geste juste
+//     AVANT n°423 (K-0263) : chaque prefixe etait alors refuse et rendait un
+//     toast. La porte a ete REPAREE — `setP` sort sans juger quand la frappe
+//     est un prefixe strict d'un nom connu (App.jsx, `istNamensPraefix`) et
+//     le champ garde son texte (StabilesFeld, App.jsx l.3954). Taper lettre
+//     a lettre un nom INCONNU produit alors un toast par lettre, sur des
+//     bouts de nom (« R », « R0 »…) : le tick mesurait la traduction du refus
+//     d'un fragment, pas celle du nom qu'il croyait poser. Le nom complet est
+//     desormais depose EN UNE FOIS (le geste d'un utilisateur qui choisit
+//     dans la datalist), comme r08-test23-team-vortag-probe.mjs ;
+//   · « + Mitarbeiter » n'est plus cherche par son libelle (traduit des la
+//     premiere bascule de langue) mais par `button.btn-addp` du detail
+//     (App.jsx l.4029). Depuis Q25 la ligne neuve n'a plus de fonction
+//     pre-choisie — la carte affiche « (offen) » (App.jsx l.2127) — ce qui
+//     ne change rien ici : ce tick ne touche jamais la fonction ;
+//   · le `catch` du finally avalait l'erreur de restauration en silence : la
+//     raison est desormais consignee dans `rapport.restaure_fehler`.
 //
 //  Le refus lui-meme (Wortlaut 171) est deja mesure et confirme par
 //  K-0139..K-0145 -- ce tick ne rejoue PAS cette preuve, il verifie que
@@ -63,24 +84,38 @@ async function klickTexte(p, txt, { tag = "button, a, [role=button], [role=tab],
   }, txt, tag);
 }
 
+// 03.09.2026 — un seul endroit dit OU est le champ (le detail k2-detail,
+// App.jsx l.4892 ; la colonne "gemeldet" est le PREMIER input[list=k2-manames]
+// de la ligne, avant "abgerechnet", App.jsx l.3954-3955).
+const CHAMP_NOM = '#k2-detail input[list="k2-manames"], input[list="k2-manames"]';
+
+// Rend true/false — le silence d'un champ absent ne doit plus passer pour un
+// effacement reussi (l'appelant verifie).
 async function champNomEffacer(page) {
-  await page.evaluate(() => {
-    const inp = document.querySelector('#k2-detail input[list="k2-manames"]') || document.querySelector('input[list="k2-manames"]');
-    if (!inp) return;
+  return page.evaluate((sel) => {
+    const inp = document.querySelector(sel);
+    if (!inp) return false;
     const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
     setter.call(inp, ""); inp.dispatchEvent(new Event("input", { bubbles: true }));
-  });
+    inp.dispatchEvent(new Event("blur", { bubbles: true }));
+    return true;
+  }, CHAMP_NOM);
 }
 
+// n°423 / K-0263 : la porte juge le nom COMPLET, une seule fois. Un depot
+// unique de la valeur entiere est donc le seul geste qui mesure le refus du
+// NOM ; la frappe lettre a lettre ne mesurait plus que des fragments.
 async function champNomTaper(page, valeur) {
-  for (const car of valeur) {
-    await page.evaluate((car) => {
-      const inp = document.querySelector('#k2-detail input[list="k2-manames"]') || document.querySelector('input[list="k2-manames"]');
-      const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
-      setter.call(inp, inp.value + car);
-      inp.dispatchEvent(new Event("input", { bubbles: true }));
-    }, car);
-  }
+  return page.evaluate((sel, valeur) => {
+    const inp = document.querySelector(sel);
+    if (!inp) return false;
+    const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+    inp.focus();
+    setter.call(inp, valeur);
+    inp.dispatchEvent(new Event("input", { bubbles: true }));
+    inp.dispatchEvent(new Event("blur", { bubbles: true }));
+    return true;
+  }, CHAMP_NOM, valeur);
 }
 
 async function toastLire(page) {
@@ -160,17 +195,26 @@ try {
   await warten(1000);
   await bild(page, "r08-a8-a-detail-ouvert.jpeg");
 
-  const dejaLigne = await page.evaluate(() => !!document.querySelector('input[list="k2-manames"]'));
+  const dejaLigne = await page.evaluate((sel) => !!document.querySelector(sel), CHAMP_NOM);
   if (!dejaLigne) {
-    await klickTexte(page, "+ Mitarbeiter");
+    // 03.09.2026 — par la CLASSE, pas par le libelle : « + Mitarbeiter » est
+    // traduit (App.jsx l.4029, `+ {tt("Mitarbeiter")}`) et ce tick change de
+    // langue en cours de route.
+    const ajoute = await page.evaluate(() => {
+      const d = document.querySelector("#k2-detail") || document;
+      const b = d.querySelector("button.btn-addp");
+      if (!b) return false;
+      b.scrollIntoView({ block: "center" }); b.click(); return true;
+    });
+    if (!ajoute) throw new Error("bouton d'ajout de ligne (button.btn-addp) introuvable dans le detail");
     await warten(800);
   }
-  const champNom = await page.evaluate(() => !!(document.querySelector('#k2-detail input[list="k2-manames"]') || document.querySelector('input[list="k2-manames"]')));
+  const champNom = await page.evaluate((sel) => !!document.querySelector(sel), CHAMP_NOM);
   if (!champNom) throw new Error("aucun champ de nom (k2-manames) trouve dans le detail");
 
   // ---------- BASELINE ALLEMANDE ----------
   await champNomEffacer(page);
-  await champNomTaper(page, NOM_INCONNU);
+  if (!await champNomTaper(page, NOM_INCONNU)) throw new Error("le champ de nom a disparu avant la pose du nom inconnu (de)");
   await warten(900);
   const toastDe = await toastLire(page);
   rapport.de_baseline = {
@@ -198,7 +242,7 @@ try {
     await warten(900);
 
     await champNomEffacer(page);
-    await champNomTaper(page, NOM_INCONNU);
+    if (!await champNomTaper(page, NOM_INCONNU)) throw new Error("le champ de nom a disparu avant la pose du nom inconnu (" + lg + ")");
     await warten(900);
     const toastLg = await toastLire(page);
     const att = ATTENDU[lg];
@@ -230,11 +274,25 @@ try {
       const revenu = await page.evaluate(() => document.querySelector("select.mbt-lang")?.value || null);
       rapport.restaure_de = revenu === "de";
     }
-  } catch { /* meilleur effort de restauration, deja consigne */ }
+  } catch (e2) {
+    // 03.09.2026 — le catch etait MUET : une restauration ratee laissait la
+    // session dans une autre langue sans que rien ne le dise, et le tick
+    // suivant (nettoyage, boite de confirmation) tombait dessus.
+    rapport.restaure_fehler = String((e2 && e2.message) || e2);
+  }
   await nav.close();
 }
 
+// 03.09.2026 — un verdict lisible et un code de sortie : la ronde ne doit pas
+// prendre un rapport ecrit pour une preuve verte (langue non restauree, ou
+// une des cinq langues restee allemande).
+rapport.verdict = {
+  cinq_langues_vertes: Object.keys(ATTENDU).every((lg) => rapport.langues[lg] && rapport.langues[lg].vert),
+  de_restaure: rapport.restaure_de === true,
+  fehler: rapport.fehler,
+};
 const cible = join(repo, "docs", "AUTOPILOT", "V10", "R08-A8-SECHS-SPRACHEN.json");
 writeFileSync(cible, JSON.stringify(rapport, null, 1), "utf8");
 console.log(JSON.stringify(rapport, null, 1));
 console.log("ecrit : " + cible);
+if (rapport.fehler || !rapport.verdict.de_restaure) process.exitCode = 1;

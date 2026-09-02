@@ -3,17 +3,32 @@
 //  PowerShell. La serie (serie.ps1) ne recopie AUCUNE logique : elle
 //  appelle ce CLI, et la verite vit dans logik.mjs, testee au banc.
 //
-//  Gestes :
-//    schleuse-nimm <D|MESS> <wer>     exit 0 = prise (stdout JSON)
-//    schleuse-gib  <D|MESS> <wer>     exit 0 = rendue
+//  Gestes (03.09 : l'en-tete n'en listait que sept sur douze — cinq
+//  gestes nes entre le 28.08 et le 02.09 n'etaient nommes NULLE PART,
+//  ni ici ni dans le message d'erreur du bas ; un en-tete qui raconte
+//  un etat disparu se met a jour, il ne s'efface pas) :
+//    schleuse-nimm <D|MESS|CHROME> <wer> [pid]  exit 0 = prise (JSON)
+//    schleuse-gib  <D|MESS|CHROME> <wer>        exit 0 = rendue
+//    schleuse-pruefe <D|MESS|CHROME>  LIT une ecluse sans la prendre
+//                                     (Wortlaut 187, voie a)
 //    klassifiziere <code>             lit la sortie du worker sur stdin,
 //                                     rend la classe en JSON
 //    warte-ms <stunde> <minute>       ms jusqu'a l'heure locale donnee
 //    fehler-warte-ms <n>              ms d'attente apres n echecs de suite
 //    worker-wahl <typ> <dossier> <n>  modele + charge pour ce travail
 //                                     (Wortlaut 178), en JSON
+//    pool-plan <freiMB> <browser>     lit les workers VIVANTS sur stdin,
+//                                     rend ce qu'il faut lancer (187)
+//    wiederaufnahmen                  rend leur chance aux mises de cote
+//                                     mures, sous l'ecluse D
+//    beiseite <id> <motif…>           sort un dossier de la file AVEC son
+//                                     motif (Wortlaut 186)
 //    einlesen                         verse les boites A/B/C au registre
 //                                     sous l'ecluse D (voir ci-dessous)
+//
+//  LES MODELES NE BOUGENT PAS : opus et sonnet restent ou logik.mjs les
+//  pose (MODELL_MESSEN / MODELL_URTEIL) ; ce pont ne fait que relayer
+//  workerWahl, il n'en nomme aucun.
 // ============================================================
 
 import process from "node:process";
@@ -27,6 +42,15 @@ import { klassifiziereSortie, warteBisMs, wartezeitNachFehler, workerWahl, istRe
 const [geste, ...rest] = process.argv.slice(2);
 
 async function stdinLesen() {
+  // 03.09 : BOUCLE SANS BORNE. `for await (… of process.stdin)` n'a de fin
+  // que si quelqu'un ferme l'entree. Lance a la main dans un terminal
+  // (`node moteur-cli.mjs pool-plan`), ou par un appelant qui oublie le
+  // pipe, stdin est une CONSOLE : elle ne se ferme jamais et le CLI reste
+  // pendu — la serie, elle, attend ce node dans son tick. Une console
+  // n'a rien a nous dire : on rend le vide tout de suite, et les gestes
+  // qui lisent stdin (klassifiziere, pool-plan) retombent sur leur
+  // defaut annonce au lieu de figer le moteur.
+  if (process.stdin.isTTY) return "";
   const morceaux = [];
   for await (const c of process.stdin) morceaux.push(c);
   // Le BOM se retire ICI, une fois pour tous les gestes (29.08). Un
@@ -52,7 +76,16 @@ if (geste === "schleuse-pruefe") {
   process.exit(gib(rest[0], rest[1] || "serie") ? 0 : 1);
 } else if (geste === "klassifiziere") {
   const ausgabe = await stdinLesen();
-  const r = klassifiziereSortie({ code: +(rest[0] ?? 1), ausgabe });
+  // 03.09 : un code d'echec ILLISIBLE ne doit jamais passer pour un succes.
+  // `+(rest[0] ?? 1)` rendait NaN quand le PowerShell passait "" (un
+  // $LASTEXITCODE non pose apres un lancement avorte) ; NaN n'est egal a
+  // rien, donc jamais a 0 — la classe tombait deja du bon cote, mais par
+  // accident. On le dit maintenant : illisible = echec, et on l'ecrit.
+  const roh = rest[0];
+  const code = Number.isFinite(+roh) && String(roh ?? "").trim() !== "" ? +roh : 1;
+  if (code === 1 && roh !== undefined && String(roh).trim() !== "1")
+    console.error(`klassifiziere: code de sortie illisible (${JSON.stringify(roh)}) — traite comme un ECHEC (1), jamais comme un succes.`);
+  const r = klassifiziereSortie({ code, ausgabe });
   console.log(JSON.stringify(r));
 } else if (geste === "warte-ms") {
   const ms = warteBisMs({ stunde: +rest[0], minute: +(rest[1] || 0) }, new Date());
@@ -64,8 +97,12 @@ if (geste === "schleuse-pruefe") {
   // Un dossier illisible fait retomber le calibrage sur « hoch » alors
   // que son texte aurait pu declencher « max » (lohn, migration, droits).
   // Silencieux, cela reviendrait a juger la paie au rabais sans le dire.
+  // 03.09 : la RAISON manquait. « illisible » ne disait pas si le dossier
+  // etait absent (ENOENT — normal pour un Revier, qui n'en a pas) ou
+  // refuse (EPERM/EBUSY — un vrai defaut a corriger) ; on lisait la meme
+  // ligne dans les deux cas et on ne savait pas laquelle poursuivre.
   try { dossierText = readFileSync(rest[1] || "", "utf8"); }
-  catch (e) { console.error(`worker-wahl: dossier illisible (${rest[1]}) — calibrage sur le seul typ, la charge max ne peut plus se declencher par le texte.`); }
+  catch (e) { console.error(`worker-wahl: dossier illisible (${rest[1] || "aucun chemin donne"} — ${e.code || e.message}) — calibrage sur le seul typ, la charge max ne peut plus se declencher par le texte.`); }
   console.log(JSON.stringify(workerWahl(rest[0] || "revier", { dossierText, fehlerVorher: +(rest[2] || 0) })));
 } else if (geste === "pool-plan") {
   // Wortlaut 187 : le PowerShell mesure le monde (qui vit) et demande ICI
@@ -86,11 +123,30 @@ if (geste === "schleuse-pruefe") {
     console.error(`pool-plan: liste des workers vivants ILLISIBLE (${e.message.slice(0, 60)}) — `
       + `debut recu : ${JSON.stringify(brut.slice(0, 40))}. Le pool va se croire VIDE : `
       + `aucun mesureur ne sera lance ce tour, plutot que d'en lancer en double.`);
+    // 03.09 : on sortait sans RIEN dire sur stdout. Le `ConvertFrom-Json`
+    // de serie.ps1 levait alors sur la chaine vide et tombait dans son
+    // `catch { return }` — un plan vide DECIDE et un pont casse s'y
+    // lisaient pareil. On rend donc un plan vide, explicite et parsable.
+    console.log(JSON.stringify({ starten: [], grund: "liste des workers vivants illisible — tour saute, rien lance" }));
     process.exit(0);   // mieux vaut ne rien lancer que doubler ce qui tourne
   }
   const repo = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
   let stand = {};
-  try { stand = JSON.parse(readFileSync(join(repo, "docs", "AUTOPILOT", "V10", "KAMPAGNE-STAND.json"), "utf8")); } catch { }
+  // 03.09 · LE SECOND CATCH MUET DU MOTEUR, frere de celui du BOM ci-dessus.
+  // Ce fichier porte la liste des Reviere SEC (deja securises). S'il est
+  // illisible et qu'on avale, `stand` reste vide, `secs` reste vide, et
+  // les 26 Reviere redeviennent candidats — la campagne RELANCE des
+  // Reviere deja finis, en silence, pendant que les vrais restants
+  // attendent leur tour. Le fichier ABSENT est normal (premiere
+  // campagne) ; le fichier PRESENT et casse ne l'est jamais : il parle.
+  const standDatei = join(repo, "docs", "AUTOPILOT", "V10", "KAMPAGNE-STAND.json");
+  try { stand = JSON.parse(readFileSync(standDatei, "utf8")); }
+  catch (e) {
+    if (e.code !== "ENOENT")
+      console.error(`pool-plan: KAMPAGNE-STAND.json illisible (${e.code || e.message.slice(0, 60)}) — `
+        + `aucun Revier n'est reconnu SEC ce tour : les 26 redeviennent candidats et des Reviere DEJA FINIS `
+        + `peuvent etre relances. Le plan reste rendu, mais son choix de Revier n'est pas fiable tant que ce fichier ne se lit pas.`);
+  }
   // LE PIEGE DES DEUX ORTHOGRAPHES : le STAND ecrit « R01 », les familles
   // et le concept ecrivent « R1 ». Un Revier mal orthographie tomberait
   // en famille « frei » et se jouerait a cote de son propre jumeau.
@@ -133,9 +189,14 @@ if (geste === "schleuse-pruefe") {
   // et le worker qui la reprend re-mesure lui-meme si la cause a disparu.
   const { reifeZurWiederaufnahme } = await import("./logik.mjs");
   const { liesRegister, schreibeEintrag, zurueckgestellteEintraege } = await import("../greffier/register.mjs");
-  const tout = liesRegister("konstate");
   const d = nimm("D", "serie-wiederaufnahme");
   if (!d.genommen) { console.log(JSON.stringify({ uebersprungen: true, wer: d.wer })); process.exit(0); }
+  // 03.09 : le registre se lisait AVANT de prendre l'ecluse. Le compte des
+  // reprises deja faites (`deja`) datait alors d'avant le verrou : une
+  // reprise ecrite entre la lecture et la prise ne se voyait pas, le
+  // palier repartait de zero et le meme fait revenait deux fois dans la
+  // file. On lit ce qu'on a le droit de lire : sous l'ecluse.
+  const tout = liesRegister("konstate");
   const repris = [];
   try {
     for (const e of zurueckgestellteEintraege("konstate")) {
@@ -162,7 +223,18 @@ if (geste === "schleuse-pruefe") {
   const motif = (rest.slice(1).join(" ") || "").trim() || "sans motif rendu par le worker";
   const e = liesRegister("konstate").find((x) => x.id === id);
   if (!e || !e.schluessel) { console.log(JSON.stringify({ beiseite: false, grund: `id ${id} introuvable ou sans clef` })); process.exit(0); }
+  // 03.09 : SEUL GESTE QUI PRENAIT L'ECLUSE SANS REGARDER SI IL L'AVAIT.
+  // `einlesen` et `wiederaufnahmen` verifient `genommen` et se sautent ;
+  // ici on ecrivait dans tous les cas, et le rapport ne disait pas sous
+  // quel regime. Se sauter serait PIRE que d'ecrire : sans son motif au
+  // registre, le dossier bloque revient en tete au tick suivant et la
+  // campagne tourne en rond sur lui — exactement le defaut que le
+  // Wortlaut 186 a paye. L'ecriture passe donc quand meme (le registre a
+  // son propre verrou atomique, mitSchloss/mkdir), mais elle l'AVOUE.
   const d = nimm("D", "serie-beiseite");
+  if (!d.genommen)
+    console.error(`beiseite: ecluse D tenue par ${d.wer || "?"} — la mise de cote s'ecrit quand meme `
+      + `(le registre a son propre verrou) : perdre le motif ferait revenir ce dossier bloque a chaque tick.`);
   try {
     schreibeEintrag("konstate", {
       art: "zurueckgestellt", schluessel: e.schluessel, defekt: e.defekt || "",
@@ -171,7 +243,7 @@ if (geste === "schleuse-pruefe") {
         + "ou quand Wilfrid a repondu. Le fait reste VRAI et reste visible (zurueckgestellteEintraege) ; il n'est pas clos.",
       was: `MIS DE COTE par la serie apres un tick qui n'a pas abouti (Wortlaut 186 : le moteur ne bloque plus). Motif : ${motif}`,
     });
-    console.log(JSON.stringify({ beiseite: true, schluessel: e.schluessel }));
+    console.log(JSON.stringify({ beiseite: true, schluessel: e.schluessel, unterSchleuse: d.genommen === true }));
   } catch (err) {
     console.log(JSON.stringify({ beiseite: false, grund: err.message }));
   } finally { if (d.genommen) gib("D", "serie-beiseite"); }
@@ -193,6 +265,14 @@ if (geste === "schleuse-pruefe") {
     console.log(JSON.stringify(r));
   } finally { gib("D", "serie-einlesen"); }
 } else {
-  console.error("moteur-cli: geste inconnu — schleuse-nimm|schleuse-gib|klassifiziere|warte-ms|fehler-warte-ms|worker-wahl");
+  // 03.09 : ce message n'avait pas suivi. Il nommait six gestes sur douze —
+  // schleuse-pruefe, pool-plan, wiederaufnahmen, beiseite, einlesen y
+  // manquaient depuis leur naissance (28.08 au 02.09). Une faute de frappe
+  // sur « pool-plan » rendait donc un message qui ne le citait pas : on
+  // cherchait un geste disparu qui n'avait jamais ete retire. La liste
+  // vit ici, en un seul endroit, avec celle de l'en-tete.
+  const GESTEN = ["schleuse-nimm", "schleuse-gib", "schleuse-pruefe", "klassifiziere", "warte-ms",
+    "fehler-warte-ms", "worker-wahl", "pool-plan", "wiederaufnahmen", "beiseite", "einlesen"];
+  console.error(`moteur-cli: geste inconnu (${JSON.stringify(geste ?? null)}) — ${GESTEN.join("|")}`);
   process.exit(2);
 }

@@ -7,25 +7,44 @@
 //  Faute de cet outil, chaque application passait par un script jetable
 //  réécrit à la main — c'est-à-dire par du code que personne ne relit.
 //
+//  CE QU'IL A DÉJÀ POSÉ (mise à jour du 03.09.2026 : l'en-tête racontait un
+//  outil qui n'avait encore rien appliqué ; il en a appliqué deux) —
+//  le 02.09 en production, par Wilfrid, comptes de rôle réels :
+//    · 18h · 20260902180000_n403_suite_schreibrecht (K-1423) : le droit
+//      d'écrire state:verwaltung, neuf rôles sur seize le perdent ;
+//    · 19h · 20260902190000_q23_lohn_lesen_einsatzleitung (K-1427) :
+//      l'Einsatzleitung LIT la paie sans l'écrire — permissions 242 → 246,
+//      migrations 52 → 53.
+//  La garde des migrations se tient donc à 53 : tout écart mesuré par
+//  migrations-wache.mjs se lit contre ce nombre.
+//
 //  CE QU'IL FAIT, ET RIEN D'AUTRE :
 //    1. il refuse toute version qui n'est pas un FICHIER de supabase/migrations
 //       (aucun SQL ne peut lui être dicté depuis la ligne de commande) ;
 //    2. il s'arrête si la version est déjà inscrite en base (idempotent) ;
 //    3. il compte AVANT, exécute, inscrit la version dans
-//       supabase_migrations.schema_migrations, compte APRÈS ;
+//       supabase_migrations.schema_migrations, RELIT que l'inscription a pris,
+//       compte APRÈS ;
 //    4. il n'imprime jamais un secret : ni le jeton, ni la clé, ni le contenu
-//       des lignes — seulement des nombres et des noms de rôle.
+//       des lignes — seulement des nombres et des noms de rôle ;
+//    5. il ne laisse JAMAIS l'opérateur ignorer un état à moitié posé : si
+//       quoi que ce soit casse après l'exécution du SQL, il DIT que la base a
+//       reçu la migration et donne l'inscription à refaire à la main.
 //
 //  Même chemin d'accès que la garde : le jeton sbp_ du coffre Windows par
 //  jeton-lesen.ps1, la référence du projet lue dans .env, le SQL exécuté par
-//  l'API de gestion Supabase.
+//  l'API de gestion Supabase. Tous les chemins sont ABSOLUS, dérivés de
+//  import.meta.url : la leçon K-0997 (un chemin relatif a fabriqué R08/ et
+//  UserswilfrJosanV10profil/ à la racine du dépôt) vaut ici aussi.
 //
 //  Usage : node scripts/v10/balayage/migration-anwenden.mjs <version> [--pruefen]
+//          <version> : les 14 chiffres, OU le nom de fichier entier
+//                      (20260902190000_q23_lohn_lesen_einsatzleitung.sql).
 //          --pruefen : dit ce qui serait fait, n'écrit rien.
 // ============================================================
 import { readFileSync, readdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { join, dirname } from "node:path";
+import { basename, join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import process from "node:process";
 
@@ -33,12 +52,31 @@ const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
 const DIR = join(repo, "supabase", "migrations");
 const NUR_PRUEFEN = process.argv.includes("--pruefen");
-const VERSION = (process.argv[2] || "").replace(/[^0-9]/g, "");
+
+// 03.09.2026 — l'argument se lisait en argv[2] et se nettoyait par
+// replace(/[^0-9]/g,"") : deux pièges mesurés sur les noms du dépôt.
+//  ① « --pruefen 20260902190000 » (le drapeau d'abord, ce que fait la main)
+//     donnait une version VIDE ;
+//  ② coller le nom du fichier, le geste naturel, donnait un FAUX numéro :
+//     "20260902190000_q23_lohn_lesen_einsatzleitung.sql" → "2026090219000023"
+//     (le 23 de q23 recollé), puis « aucune migration ... .sql ».
+// On prend donc le premier argument qui n'est pas un drapeau et on ne garde
+// que sa RUNE DE TÊTE de chiffres, sur le nom de base seul.
+export function versionLesen(argv) {
+  const arg = argv.slice(2).find((a) => !a.startsWith("--"));
+  if (!arg) return "";
+  const m = basename(String(arg)).match(/^\d+/);
+  return m ? m[0] : "";
+}
+const VERSION = versionLesen(process.argv);
 
 function jetonLesen() {
+  // 03.09.2026 — execFileSync sans timeout : un powershell qui reste pendu
+  // (coffre Windows verrouillé, invite d'identité) tenait le tick pour
+  // toujours. Toute attente de ce fichier est désormais BORNÉE.
   const j = execFileSync("powershell.exe",
     ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", join(ici, "jeton-lesen.ps1")],
-    { encoding: "utf8" }).trim();
+    { encoding: "utf8", timeout: 60_000, windowsHide: true }).trim();
   if (!j.startsWith("sbp_")) throw new Error("jeton sbp_ absent du coffre Windows (npx supabase login)");
   return j;
 }
@@ -49,14 +87,23 @@ function refLesen() {
   return m[1];
 }
 async function sql(jeton, ref, query) {
+  // 03.09.2026 — fetch sans borne : une API muette (réseau coupé au milieu de
+  // la nuit) laissait le script attendre sans fin, migration à moitié posée.
+  // Deux minutes : une migration de ce dépôt s'exécute en secondes.
   const r = await fetch(`https://api.supabase.com/v1/projects/${ref}/database/query`, {
     method: "POST",
     headers: { Authorization: `Bearer ${jeton}`, "Content-Type": "application/json" },
     body: JSON.stringify({ query }),
+    signal: AbortSignal.timeout(120_000),
   });
   const texte = await r.text();
   if (!r.ok) throw new Error(`API ${r.status} : ${texte.slice(0, 300)}`);
-  try { return JSON.parse(texte); } catch { return texte; }
+  // 03.09.2026 — ce catch rendait le TEXTE brut sans rien dire : l'appelant
+  // faisait ensuite `[0]` sur une chaîne et imprimait « AVANT : undefined ».
+  // Une erreur avalée est une erreur qui ment ; on la nomme. On n'imprime pas
+  // le corps (il porterait des lignes) : sa longueur suffit à la diagnostiquer.
+  try { return JSON.parse(texte); }
+  catch { throw new Error(`reponse illisible de l'API (non-JSON, ${texte.length} caracteres)`); }
 }
 
 /** L'état que TOUTE migration de ce dépôt peut changer, en nombres seulement. */
@@ -67,8 +114,30 @@ const ETAT = `select
      where schemaname = 'public' and tablename = 'app_state')                 as policies_app_state,
   (select count(*)::int from supabase_migrations.schema_migrations)           as migrations`;
 
+// 03.09.2026 — `(await sql(...))[0]` sur une réponse d'une autre forme rendait
+// `undefined`, et JSON.stringify(undefined) imprimait « AVANT : undefined » :
+// un chiffre manquant qui passait pour un compte. On exige la forme.
+async function etatLesen(jeton, ref, quand) {
+  const lignes = await sql(jeton, ref, ETAT);
+  if (!Array.isArray(lignes) || !lignes.length || typeof lignes[0] !== "object")
+    throw new Error(`compte ${quand} illisible : l'API n'a pas rendu une ligne de nombres`);
+  return lignes[0];
+}
+
+// 03.09.2026 — le texte de la migration était collé dans un dollar-quoting
+// « $mig<hasard>$ » jamais vérifié : si le SQL portait par malchance ce même
+// marqueur, l'inscription cassait APRÈS l'exécution. On cherche un marqueur
+// absent du texte, et la recherche est BORNÉE (jamais de boucle sans fin).
+export function tagWaehlen(text, max = 1000) {
+  for (let i = 0; i < max; i += 1) {
+    const tag = `$mig${i}$`;
+    if (!text.includes(tag)) return tag;
+  }
+  throw new Error("aucun marqueur de dollar-quoting libre dans le texte de la migration");
+}
+
 const main = async () => {
-  if (!VERSION) throw new Error("usage : node scripts/v10/balayage/migration-anwenden.mjs <version>");
+  if (!VERSION) throw new Error("usage : node scripts/v10/balayage/migration-anwenden.mjs <version|fichier.sql> [--pruefen]");
   const datei = readdirSync(DIR).find((f) => f.startsWith(VERSION + "_") && f.endsWith(".sql"));
   if (!datei) throw new Error(`aucune migration ${VERSION}_*.sql dans supabase/migrations`);
   const nom = datei.replace(/^\d+_/, "").replace(/\.sql$/, "");
@@ -81,17 +150,45 @@ const main = async () => {
   const deja = await sql(jeton, ref, `select version from supabase_migrations.schema_migrations where version = '${VERSION}'`);
   if (Array.isArray(deja) && deja.length) { console.log("DEJA APPLIQUEE en base — rien a faire."); return; }
 
-  const avant = (await sql(jeton, ref, ETAT))[0];
+  const avant = await etatLesen(jeton, ref, "AVANT");
   console.log("AVANT :", JSON.stringify(avant));
-  if (NUR_PRUEFEN) { console.log("--pruefen : rien n'a ete ecrit."); return; }
+  if (NUR_PRUEFEN) { console.log(`--pruefen : rien n'a ete ecrit (la migration ${VERSION} SERAIT executee puis inscrite).`); return; }
 
-  await sql(jeton, ref, migration);
-  console.log("MIGRATION EXECUTEE.");
-  const tag = "$mig" + Math.floor(Math.random() * 1e6) + "$";
-  await sql(jeton, ref, `insert into supabase_migrations.schema_migrations (version, name, statements)
-    values ('${VERSION}', '${nom}', array[${tag}${migration}${tag}]) on conflict do nothing`);
-  console.log("INSCRITE dans supabase_migrations.schema_migrations.");
-  console.log("APRES :", JSON.stringify((await sql(jeton, ref, ETAT))[0]));
+  // 03.09.2026 — entre l'exécution et l'inscription il y a une fenêtre : la
+  // base a reçu le schéma, le registre ne le sait pas encore. Quand ça cassait
+  // là, l'opérateur ne lisait qu'un « ROUGE · … » et croyait n'avoir rien fait
+  // — la garde (migrations-wache.mjs) rougissait ensuite en « migration du
+  // depot JAMAIS appliquee », faux. Le sol est désormais TOUJOURS rendu : ce
+  // finally dit l'état réel, quoi qu'il arrive.
+  let ausgefuehrt = false;
+  let eingetragen = false;
+  const tag = tagWaehlen(migration);
+  try {
+    await sql(jeton, ref, migration);
+    ausgefuehrt = true;
+    console.log("MIGRATION EXECUTEE.");
+
+    // Le nom vient d'un nom de fichier : il passe par le même dollar-quoting
+    // que le corps, plus aucune apostrophe ne peut casser (ni détourner) la
+    // requête d'inscription.
+    await sql(jeton, ref, `insert into supabase_migrations.schema_migrations (version, name, statements)
+      values ('${VERSION}', ${tag}${nom}${tag}, array[${tag}${migration}${tag}]) on conflict do nothing`);
+
+    // 03.09.2026 — « on conflict do nothing » peut ne RIEN faire sans le dire.
+    // On relit : l'inscription n'est acquise que si la base la rend.
+    const kontrolle = await sql(jeton, ref, `select version from supabase_migrations.schema_migrations where version = '${VERSION}'`);
+    eingetragen = Array.isArray(kontrolle) && kontrolle.length > 0;
+    if (!eingetragen) throw new Error("l'inscription n'a pas pris : la version reste absente de schema_migrations");
+    console.log("INSCRITE dans supabase_migrations.schema_migrations.");
+    console.log("APRES :", JSON.stringify(await etatLesen(jeton, ref, "APRES")));
+  } finally {
+    if (ausgefuehrt && !eingetragen) {
+      console.log("ATTENTION — ETAT A MOITIE POSE : le SQL de la migration A ETE EXECUTE en base,");
+      console.log("mais la version n'est PAS inscrite dans supabase_migrations.schema_migrations.");
+      console.log(`La garde des migrations rougira en disant « ${VERSION} jamais appliquee » : c'est FAUX.`);
+      console.log(`A FAIRE : rejouer cet outil (il est idempotent sur l'inscription) ou inscrire ${VERSION} (${nom}) a la main.`);
+    }
+  }
 };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

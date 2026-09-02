@@ -30,6 +30,30 @@
 //  P-R01-BUERO (fixture permanente, deja utilisee sans dommage par
 //  R07-A6). Nettoyage inconditionnel (finally) avant toute sortie.
 //
+//  ADAPTATION DU 03.09.2026 (tick oeil-39, nuit du 02 au 03.09). Les
+//  selecteurs sont RE-VERIFIES dans src cette nuit et tiennent tous
+//  (VerwaltungBereich.jsx : .sec-t l.290, "＋ Typ" l.293, .kf-item-t
+//  "📄 <nom>" l.476, "✓ geprüft" l.497). Quatre defauts d'INSTRUMENT
+//  corriges :
+//   · armerCasse401() appelait page.setRequestInterception(true) SANS
+//     l'attendre : le clic "Speichern" pouvait partir avant que le piege
+//     soit arme, et la sonde aurait alors mesure une ecriture SAINE en
+//     croyant mesurer un 401. armerCasse401 est desormais async/await.
+//   · l'en-tete promettait un "nettoyage inconditionnel (finally)" que le
+//     code ne tenait pas : le nettoyage vivait dans le try. Il est
+//     maintenant reellement dans le finally, et le desarmement du piege
+//     aussi -- une interception laissee armee estropie la page suivante.
+//   · les deux attentes de 3000 ms en dur apres le clic casse sont
+//     remplacees par l'attente du FAIT (une reponse app_state reellement
+//     observee), bornee a 10 s -- on ne suppose plus que 3 s suffisent.
+//   · les captures partaient en chemin RELATIF (cwd de l'appelant, meme
+//     maladie que K-0997) : elles vont en ABSOLU dans docs/AUTOPILOT/V10/.
+//  Contexte de la nuit : 245 defauts rapportes par 32 agents de mesure (73
+//  graves, K-1452..K-1524), repares par 45 agents ; regles K-1525 closes
+//  par K-1542. Les tests d'agent prouvent un defaut par it.fails(...) et
+//  PASSENT tant que le defaut vit ; cette sonde-ci n'est pas un test
+//  vitest et ne compte aucun "expected fail".
+//
 //  Usage : node scripts/v10/oeil/r07-a7-panne-401-probe.mjs
 // ============================================================
 import puppeteer from "puppeteer-core";
@@ -38,6 +62,7 @@ import { writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
+import process from "node:process";
 import { chromePfad } from "../gemeinsam.mjs";
 import { klick, stabil, text, bild, fehler } from "../fahrer.mjs";
 import { ROLLEN } from "./rollen-konten.mjs";
@@ -47,7 +72,7 @@ const repo = join(ici, "..", "..", "..");
 const TYP_NOM = "P-R07-A7-KETTE-PRUEFTYP";
 const CANDIDAT = "P-R01-BUERO";
 const COFFRE = join(homedir(), "JosanV10", "rollen-konten.credential.xml");
-const dit = (k, v) => console.log(k + " :: " + JSON.stringify(v));
+// 03.09 (tick oeil-39) : le helper dit() ne servait nulle part -- retire.
 
 function geheimnis() {
   const pw = execFileSync("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command",
@@ -219,9 +244,13 @@ async function ouvrirFormulaireDepot(page, ablaufAm) {
 /** Casse SEULEMENT l'Authorization des ecritures app_state (PATCH/POST),
  *  jamais les GET ni /auth/v1/* -- meme geste que r01-a7-echt-401-probe.
  *  Retourne un objet qu'on peut interroger (compteur, reponses reelles). */
-function armerCasse401(page) {
+// 03.09 (tick oeil-39) : page.setRequestInterception() rend une PROMESSE,
+// et elle n'etait pas attendue -- le clic pouvait partir avant que le piege
+// soit arme, et la sonde aurait mesure une ecriture SAINE en croyant tenir
+// un vrai 401. On l'attend maintenant ; l'appelant attend armerCasse401.
+async function armerCasse401(page) {
   const etat = { actif: true, interceptions: 0, reponses: [] };
-  page.setRequestInterception(true);
+  await page.setRequestInterception(true);
   const surRequest = (req) => {
     const url = req.url();
     const methode = req.method();
@@ -248,6 +277,20 @@ function armerCasse401(page) {
   return etat;
 }
 
+/** 03.09 : attend qu'une ecriture app_state ait REELLEMENT recu sa reponse
+ *  (le serveur a parle) au lieu de dormir 3 s en esperant. Borne dure a
+ *  10 s ; si rien ne part, le rapport le dit deja par interceptions === 0.
+ *  Rend true si une reponse a ete vue, false si le plafond a ete atteint --
+ *  le rapport garde ce fait plutot que de le taire. */
+async function attendreReponseEcriture(etat, plafondMs = 10000) {
+  const t0 = Date.now();
+  while (Date.now() - t0 < plafondMs) {
+    if (etat.reponses.length > 0) { await new Promise((r) => setTimeout(r, 800)); return true; }
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  return false;
+}
+
 async function reconnecterSiNecessaire(page, mail, pw) {
   await page.reload({ waitUntil: "domcontentloaded" });
   await new Promise((s) => setTimeout(s, 3000));
@@ -259,7 +302,52 @@ async function reconnecterSiNecessaire(page, mail, pw) {
 
 let nav = null;
 const rapport = { am: new Date().toISOString(), etapes: [] };
-function bildSur(nom, page) { return bild(nom, page).catch((e) => { rapport["bild_echec_" + nom] = String((e && e.message) || e); }); }
+// 03.09 (tick oeil-39) : le nom nu partait dans le cwd de l'appelant --
+// meme maladie de chemin relatif que K-0997 sur les profils Chrome. Les
+// captures rejoignent le rapport, en ABSOLU, sous docs/AUTOPILOT/V10/.
+const CAPTURES = join(repo, "docs", "AUTOPILOT", "V10");
+function bildSur(nom, page) {
+  return bild(join(CAPTURES, nom), page).catch((e) => { rapport["bild_echec_" + nom] = String((e && e.message) || e); });
+}
+
+// ============================================================
+//  LE SOL SE REND TOUJOURS (03.09, tick oeil-39). L'en-tete promettait un
+//  "nettoyage inconditionnel (finally)" que le code ne tenait pas : il
+//  vivait dans le try, et le moindre jet (401 qui tue la session, purge
+//  qui echoue, depot prealable qui ne donne pas exactement un exemplaire)
+//  laissait le type jetable P-R07-A7-KETTE-PRUEFTYP et ses exemplaires
+//  dans le state:verwaltung de PRODUCTION. Il est desormais appele depuis
+//  le finally ; ce qu'il n'arrive pas a rendre devient un FAIT du rapport.
+//  Boucle bornee : au plus un tour par exemplaire lu.
+// ============================================================
+let nettoyageFait = false;
+async function nettoyer(p) {
+  if (nettoyageFait || !p) return;
+  nettoyageFait = true;
+  const etat = await lireStorage(p);
+  if (etat.lecture_ok === false) { rapport.nettoyage = etat; return; }
+  if (!etat.typPresent) { rapport.nettoyage = { rien_a_rendre: true }; return; }
+  for (let i = 0; i < etat.exemplaires.length; i++) {
+    const vise = await p.evaluate((typCible) => {
+      const items = [...document.querySelectorAll(".kf-item")]
+        .filter((it) => (it.querySelector(".kf-item-t") || {}).innerText === "📄 " + typCible);
+      const item = items.find((it) => [...it.querySelectorAll("button")].some((b) => (b.innerText || "").trim() === "🗑"));
+      if (!item) return false;
+      [...item.querySelectorAll("button")].find((b) => (b.innerText || "").trim() === "🗑").click();
+      return true;
+    }, TYP_NOM);
+    if (!vise) break;
+    await stabil(p, { minMs: 400 });
+    await p.evaluate(() => {
+      const modal = document.querySelector(".modal-bg .modal");
+      const btn = modal && [...modal.querySelectorAll("button")].find((b) => (b.innerText || "").includes("löschen") || (b.innerText || "").includes("OK"));
+      if (btn && !btn.disabled) btn.click();
+    });
+    await stabil(p, { minMs: 400 });
+  }
+  await supprimerTyp(p);
+  rapport.nettoyage = await lireStorage(p);
+}
 
 let page;
 try {
@@ -307,9 +395,10 @@ try {
   const J31 = isoDansNJours(31);
   await ouvrirFormulaireDepot(page, J31);
   const consoleAvantDepot = fehler.length;
-  const casse1 = armerCasse401(page);
+  const casse1 = await armerCasse401(page);
   const clicDepotOk = await klick("Speichern", { genau: true, p: page });
-  await new Promise((s) => setTimeout(s, 3000));
+  // 03.09 : on attend la REPONSE reellement observee (le fait), pas 3 s.
+  rapport.attente_reponse_depot = await attendreReponseEcriture(casse1);
   await casse1.desarmer();
   const formEncoreOuvertApres = await page.evaluate(() => !!document.querySelector('input[type="date"]'));
   const apresDepotInterrompuStorage = await lireStorage(page);
@@ -383,7 +472,7 @@ try {
   if (apresDepotReelStorage.exemplairesAnzahl !== 1) throw new Error("depot reel prealable n'a pas produit exactement un exemplaire — sous-test 2 non fiable");
   if (apresDepotReelStorage.exemplaires[0].pruefStatus === "geprueft") throw new Error("l'exemplaire nait deja geprueft — pas un etat de depart valide pour ce sous-test");
 
-  const casse2 = armerCasse401(page);
+  const casse2 = await armerCasse401(page);
   const clicControleOk = await page.evaluate((typCible) => {
     const items = [...document.querySelectorAll(".kf-item")]
       .filter((it) => (it.querySelector(".kf-item-t") || {}).innerText === "📄 " + typCible);
@@ -394,7 +483,7 @@ try {
     btn.click();
     return true;
   }, TYP_NOM);
-  await new Promise((s) => setTimeout(s, 3000));
+  rapport.attente_reponse_controle = await attendreReponseEcriture(casse2);
   await casse2.desarmer();
   const surLoginApresControle = await surFormulaireConnexion(page);
   await bildSur("r07-a7-02-controle-pendant-401.jpeg", page);
@@ -417,28 +506,8 @@ try {
     && apresReconnexion2Storage.exemplaires[0].pruefStatus !== "geprueft";
   rapport.etapes.push({ pas: "rien_ne_sest_valide_seul_au_retour_2_statut_toujours_non_controle", ok: statutRestauNonControle });
 
-  // -------- NETTOYAGE --------
-  const exemplairesRestants = (await lireStorage(page)).exemplaires;
-  for (const ex of exemplairesRestants) {
-    await page.evaluate((typCible) => {
-      const items = [...document.querySelectorAll(".kf-item")]
-        .filter((it) => (it.querySelector(".kf-item-t") || {}).innerText === "📄 " + typCible);
-      const item = items.find((it) => it.querySelector("button"));
-      if (!item) return false;
-      const btn = [...item.querySelectorAll("button")].find((b) => (b.innerText || "").trim() === "🗑");
-      if (!btn) return false;
-      btn.click();
-      return true;
-    }, TYP_NOM);
-    await stabil(page, { minMs: 400 });
-    await page.evaluate(() => {
-      const modal = document.querySelector(".modal-bg .modal");
-      const btn = modal && [...modal.querySelectorAll("button")].find((b) => (b.innerText || "").includes("löschen") || (b.innerText || "").includes("OK"));
-      if (btn && !btn.disabled) btn.click();
-    });
-    await stabil(page, { minMs: 400 });
-  }
-  await supprimerTyp(page);
+  // -------- NETTOYAGE (voir nettoyer(), rappele par le finally) --------
+  await nettoyer(page);
   await bildSur("r07-a7-04-nettoyage.jpeg", page);
 
   // -------- CONTRE-EPREUVE --------
@@ -456,6 +525,13 @@ try {
   console.log(JSON.stringify(rapport, null, 2));
   process.exitCode = 1;
 } finally {
+  // 03.09 : le sol se rend meme quand un sous-test a jete plus haut, et
+  // une interception restee armee ne doit pas estropier la derniere page.
+  if (page) {
+    try { await page.setRequestInterception(false); } catch { /* jamais armee */ }
+    try { await nettoyer(page); }
+    catch (e) { rapport.nettoyage_echec = String((e && e.message) || e); }
+  }
   const cible = join(repo, "docs", "AUTOPILOT", "V10", "R07-A7-PANNE-401.json");
   writeFileSync(cible, JSON.stringify(rapport, null, 1), "utf8");
   if (nav) { try { await nav.close(); } catch { /* deja fermee */ } }

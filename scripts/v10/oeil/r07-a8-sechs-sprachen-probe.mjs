@@ -3,8 +3,9 @@
 //  « abgelaufen », deja retraduits pour n334 — le garder), les titres de
 //  section (WER IST NICHT PLANBAR, LAEUFT DEMNAECHST AB, DOKUMENTTYPEN —
 //  REGISTER) doivent changer de mot dans les SIX langues du selecteur
-//  global (select.mbt-lang, App.jsx l.1617) — jamais rester en allemand,
-//  jamais fuir une cle brute non traduite.
+//  global (select.mbt-lang — src/legacy/App.jsx l.1691 depuis le passage
+//  en legacy/ ; l'en-tete disait encore « App.jsx l.1617 », re-verifie
+//  le 03.09) — jamais rester en allemand, jamais fuir une cle brute.
 //
 //  LECTURE SEULE POUR L'APPLICATION : aucun document, aucun type, aucun
 //  Mitarbeiter touche. Le SEUL etat modifie est la preference de langue
@@ -16,6 +17,28 @@
 //  K-0176/K-0199/K-0215) : connexion directe (compte de role "master",
 //  coffre DPAPI) dans un contexte EPHEMERE.
 //
+//  ADAPTATION DU 03.09.2026 (tick oeil-39, nuit du 02 au 03.09). Les cinq
+//  SOLL ci-dessous ont ete RE-LUS cette nuit dans src/i18n.auto.js
+//  (fr l.3708/3711/3721, en l.8266/8269/8279, tr l.12903/12906/12916,
+//  pl l.17477/17480/17490, ro l.22057/22060/22070) : aucun n'a bouge. Les
+//  titres a l'ecran portent un compteur (« ... (3) »), d'ou la
+//  comparaison par includes() et non par egalite. Quatre defauts
+//  d'INSTRUMENT corriges :
+//   · un echec ne se voyait PAS au dehors : rapport.fehler etait rempli et
+//     le processus sortait quand meme en 0. Il sort maintenant en 1 --
+//     l'appelant ne peut plus prendre une sonde rouge pour une verte.
+//   · stabil() etait recopie ici alors que fahrer.mjs l'exporte : le double
+//     est retire, la version partagee est importee.
+//   · les captures atterrissaient a la RACINE du depot (chemin relatif) ;
+//     elles rejoignent le rapport dans docs/AUTOPILOT/V10/, en absolu.
+//   · un helper mort (secTitre) trainait dans lireEcran, avec un parametre
+//     jamais lu -- retire ; et le catch de restauration etait muet.
+//  Contexte de la nuit : 245 defauts mesures par 32 agents (73 graves,
+//  K-1452..K-1524), repares par 45 agents ; regles K-1525 closes par
+//  K-1542. Les tests d'agent prouvent un defaut par it.fails(...) et
+//  PASSENT tant qu'il vit ; cette sonde-ci n'est pas un test vitest et ne
+//  compte aucun « expected fail ».
+//
 //  Usage : node scripts/v10/oeil/r07-a8-sechs-sprachen-probe.mjs
 // ============================================================
 import puppeteer from "puppeteer-core";
@@ -26,11 +49,17 @@ import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
 import process from "node:process";
 import { chromePfad } from "../gemeinsam.mjs";
+// 03.09 : stabil() et bild() viennent du pilote partage (fahrer.mjs) --
+// le double local etait une deuxieme verite a maintenir pour rien.
+import { stabil, bild } from "../fahrer.mjs";
 import { ROLLEN } from "./rollen-konten.mjs";
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
 const COFFRE = join(homedir(), "JosanV10", "rollen-konten.credential.xml");
+// 03.09 : les captures partaient a la RACINE du depot (chemin relatif au
+// repo) ; elles vivent maintenant la ou vit le rapport.
+const CAPTURES = join(repo, "docs", "AUTOPILOT", "V10");
 
 function geheimnis() {
   const pw = execFileSync("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command",
@@ -40,18 +69,6 @@ function geheimnis() {
     "finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($b) }"], { encoding: "utf8" }).trim();
   if (!pw) throw new Error("coffre des comptes de role vide - rejouer rollen-konten.mjs");
   return pw;
-}
-
-async function stabil(page, { maxS = 30, minMs = 800 } = {}) {
-  await new Promise((r) => setTimeout(r, minMs));
-  let avant = -1, calme = 0;
-  for (let i = 0; i < maxS && calme < 2; i++) {
-    const n = await page.evaluate(() => document.body.innerText.length).catch(() => -1);
-    calme = (n === avant && n > 0) ? calme + 1 : 0;
-    avant = n;
-    if (calme < 2) await new Promise((r) => setTimeout(r, 1000));
-  }
-  return { laenge: avant, ruhig: calme >= 2 };
 }
 
 async function anmelden(page, mail, pw) {
@@ -76,7 +93,9 @@ async function anmelden(page, mail, pw) {
 }
 
 // SOLL — traductions deja publiees par le catalogue (src/i18n.auto.js),
-// verifiees ICI a l'ecran, jamais recopiees en aveugle du code.
+// re-lues dans le catalogue le 03.09 (aucune n'a bouge) puis verifiees ICI
+// a l'ecran : le catalogue dit ce qui DOIT s'afficher, l'ecran dit ce qui
+// s'affiche, et c'est l'ecart entre les deux qui est mesure.
 const ATTENDU = {
   fr: { titrePlanbar: "QUI NE PEUT PAS ÊTRE PLANIFIÉ", titreAb: "EXPIRE BIENTÔT", titreTypen: "TYPES DE DOCUMENTS — REGISTRES" },
   en: { titrePlanbar: "WHO CAN'T BE PLANNED", titreAb: "EXPIRES SOON", titreTypen: "DOCUMENT TYPES — REGISTERS" },
@@ -87,10 +106,8 @@ const ATTENDU = {
 
 function lireEcran(page) {
   return page.evaluate(() => {
-    const secTitre = (motDe) => {
-      const el = [...document.querySelectorAll(".sec-t")].find((e) => (e.textContent || "").length > 0);
-      return el ? el.textContent.trim() : null;
-    };
+    // 03.09 : le helper secTitre() n'etait appele nulle part (et ignorait
+    // son propre parametre) -- retire.
     const titres = [...document.querySelectorAll(".sec-t")].map((e) => e.textContent.trim());
     const gesperrtSec = [...document.querySelectorAll(".sec")].find((s) => /planbar|planifi|planned|planlanamaz|planowa|planificat/i.test(s.querySelector(".sec-t")?.textContent || ""));
     const premierMotif = gesperrtSec ? (gesperrtSec.querySelector(".kf-item-g")?.textContent || "").trim() : null;
@@ -131,7 +148,7 @@ try {
   rapport.langues.de_baseline = avant;
   if (!/WER IST NICHT PLANBAR/.test(avant.titres.join(" | ")))
     throw new Error("baseline allemande introuvable (WER IST NICHT PLANBAR absent) — titres lus: " + JSON.stringify(avant.titres));
-  await page.screenshot({ path: join(repo, "r07-a8-de-baseline.jpeg"), type: "jpeg", quality: 70 });
+  await bild(join(CAPTURES, "r07-a8-de-baseline.jpeg"), page);
 
   for (const lg of ["fr", "en", "tr", "pl", "ro"]) {
     const bascule = await page.evaluate((lg) => {
@@ -156,7 +173,7 @@ try {
       resteAllemandAuLieuDeTraduire: encoreAllemand,
       vert: titrePlanbarVu && titreAbVu && titreTypenVu && !encoreAllemand,
     };
-    if (lg === "fr") await page.screenshot({ path: join(repo, "r07-a8-fr.jpeg"), type: "jpeg", quality: 70 });
+    if (lg === "fr") await bild(join(CAPTURES, "r07-a8-fr.jpeg"), page);
   }
 } catch (e) {
   rapport.fehler = String(e && e.message || e);
@@ -172,13 +189,30 @@ try {
       });
       await stabil(page, { maxS: 10 });
       const revenu = await page.evaluate(() => document.querySelector("select.mbt-lang")?.value || null);
+      // 03.09 : « pas de selecteur » n'est pas « restaure » -- on garde
+      // la valeur reellement lue, jamais un null muet.
       rapport.restaure_de = revenu === "de";
+      rapport.restaure_de_valeur_lue = revenu;
     }
-  } catch { /* meilleur effort de restauration, deja consigne */ }
+  } catch (e) {
+    // 03.09 : ce catch etait muet -- la langue de la session pouvait rester
+    // en roumain sans que rien ne le dise. La cause est consignee.
+    rapport.restaure_de = false;
+    rapport.restaure_de_echec = String((e && e.message) || e);
+  }
   await nav.close();
 }
+
+// 03.09 : un verdict lisible d'un coup d'oeil, et surtout une SORTIE non
+// nulle quand la sonde a echoue -- rapport.fehler etait rempli et le
+// processus sortait quand meme en 0, si bien qu'un appelant qui lit le code
+// de retour prenait une sonde rouge pour une verte.
+const LANGUES = ["fr", "en", "tr", "pl", "ro"];
+rapport.toutes_langues_vertes = !rapport.fehler && LANGUES.every((lg) => rapport.langues[lg] && rapport.langues[lg].vert);
+rapport.verdict = rapport.fehler ? "ERREUR" : (rapport.toutes_langues_vertes && rapport.restaure_de === true ? "VERT" : "A_EXAMINER");
 
 const cible = join(repo, "docs", "AUTOPILOT", "V10", "R07-A8-SECHS-SPRACHEN.json");
 writeFileSync(cible, JSON.stringify(rapport, null, 1), "utf8");
 console.log(JSON.stringify(rapport, null, 1));
 console.log("ecrit : " + cible);
+if (rapport.fehler) process.exitCode = 1;

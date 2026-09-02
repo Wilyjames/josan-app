@@ -28,11 +28,32 @@
 //  Contrat (tick MESURE) : aucune ligne de code touchée. Un défaut ici
 //  s'écrit au registre, il ne se corrige pas dans ce tick.
 //
+//  ------------------------------------------------------------
+//  03.09.2026 · TICK D'ADAPTATION (oeil-96) — CE QUI A CHANGÉ ICI.
+//  ① LE SOL N'ÉTAIT PAS RENDU : la restauration ③ vivait dans le `try`,
+//     et une erreur en ② laissait P-R01-VOLLZEIT ABGELAUFEN en
+//     PRODUCTION. Elle est passée dans le `finally`.
+//  ② LA DATE VENAIT D'UTC : `toISOString()` décalait « hier » d'un jour
+//     de plus quand la sonde tourne la nuit depuis Europe/Berlin. La
+//     date se compose maintenant à l'horloge LOCALE, comme l'app.
+//  ③ LE SOL ÉTAIT SUPPOSÉ : 2029-12-31 se réécrivait en dur. On relève
+//     la valeur AVANT et on restaure celle-là ; l'écart se dit.
+//  Plus : profil Chrome ABSOLU sous ~/JosanV10/couloirs, effacé en
+//  sortie (K-0997) ; captures rangées sous docs/AUTOPILOT/V10/ (elles
+//  salissaient la racine que la Porte empreinte) ; corps de requête
+//  illisible COMPTÉ au lieu d'être avalé ; le label de l'option
+//  « Fahrer für Periode » relevé (fahrerOptionLabel rend « ⛔ <nom> —
+//  <grund> », logic.js l.696) — même famille que les <select> qui
+//  portent « — ⚠ TÜV abgelaufen » (Q27).
+//  Ce fichier est un INSTRUMENT (navigateur, production) : il ne se juge
+//  pas par la suite vitest — les défauts d'écran se prouvent par les
+//  `it.fails(...)` de src/**/__tests__/agenten-*.test.js.
+//
 //  Usage : node scripts/v10/oeil/r12-test71-periode-abgelaufen-probe.mjs
 // ============================================================
 import puppeteer from "puppeteer-core";
 import { execFileSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { writeFileSync, rmSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
@@ -41,14 +62,23 @@ import { ROLLEN } from "./rollen-konten.mjs";
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
+// 03.09.2026 — les captures tombaient à la RACINE du dépôt, que la Porte
+// empreinte (baumbewegung) : chaque mesure faisait bouger l'arbre.
+const BILDER = join(repo, "docs", "AUTOPILOT", "V10");
 const COFFRE = join(homedir(), "JosanV10", "rollen-konten.credential.xml");
 
 const MA_GUELTIG = "P-R01-VOLLZEIT";
 const KENNZEICHEN = "DA-AB 1350";
-const FS_BIS_VALIDE = "2029-12-31"; // sol posé par K-0124 — restauré tel quel
+const FS_BIS_VALIDE = "2029-12-31"; // sol posé par K-0124 — sol ATTENDU, pas imposé
+// 03.09.2026 — `toISOString()` datait en UTC : joué la nuit depuis
+// Europe/Berlin (UTC+2), « hier » devenait avant-hier. L'app compare des
+// jours LOCAUX (isoDay) : on date comme elle.
+function isoJourLokal(d) {
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
 function hier() {
   const d = new Date(); d.setDate(d.getDate() - 1);
-  return d.toISOString().slice(0, 10);
+  return isoJourLokal(d);
 }
 const FS_BIS_EXPIRE = hier();
 
@@ -66,7 +96,13 @@ const pw = geheimnis();
 const master = ROLLEN.find((r) => r.drole === "master");
 if (!master) throw new Error("compte de role 'master' introuvable");
 
-const PROFIL = join(homedir(), "JosanV10", "tmp-profils", "r12-test71-periode-" + process.pid);
+// K-0997 — un profil Chrome se donne TOUJOURS en chemin ABSOLU, sous
+// ~/JosanV10/couloirs. Ce couloir-ci est jetable (la sonde se connecte
+// elle-même par le coffre) : il s'efface en sortie, pour ne pas laisser
+// d'orphelin comme les 185 Mo balayés le 29.08.
+const PROFIL = process.env.JOSAN_V10_PROFIL
+  || join(homedir(), "JosanV10", "couloirs", "tmp-r12-test71-periode-" + process.pid);
+const PROFIL_JETABLE = !process.env.JOSAN_V10_PROFIL;
 const nav = await puppeteer.launch({
   executablePath: chromePfad(), headless: "new", userDataDir: PROFIL,
   args: ["--no-first-run", "--no-sandbox"], defaultViewport: { width: 1440, height: 1000 },
@@ -133,9 +169,47 @@ async function lireLigneFuehrerscheinStable(page, nom, attendu) {
   return derniere;
 }
 
+async function chercherFuehrerschein(page, nom) {
+  await page.evaluate((q) => {
+    const inp = document.querySelector("input.inp.search");
+    if (!inp) return;
+    const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+    setter.call(inp, q);
+    inp.dispatchEvent(new Event("input", { bubbles: true }));
+  }, nom);
+  await warten(400);
+}
+
+// ============================================================
+//  LE SOL SE REND DANS UN `finally`, PAS À LA FIN DU CHEMIN HEUREUX.
+//  (03.09.2026) Cette sonde ÉCRIT en production : elle fait expirer un
+//  permis. Tant que ③ vivait dans le `try`, la moindre erreur en ②
+//  laissait le témoin cassé pour toute la campagne.
+// ============================================================
+let page = null;
+let solExpire = false;
+let solAvant = FS_BIS_VALIDE;
+
+async function restaurerSol(quand) {
+  const surFs2 = await klickText(page, "Führerscheine");
+  if (!surFs2) throw new Error("menu 'Führerscheine' introuvable (restauration " + quand + ")");
+  await warten(1000);
+  await chercherFuehrerschein(page, MA_GUELTIG);
+  const o2 = await ouvrirFuehrerscheinEdit(page, MA_GUELTIG);
+  if (!o2.ok) throw new Error("ouverture édition Führerschein (restauration " + quand + ") : " + o2.motif);
+  await warten(400);
+  await ecrireGueltigBisEtSauver(page, solAvant);
+  rapport.fuehrerscheinApresRestauration = await lireLigneFuehrerscheinStable(page, MA_GUELTIG, solAvant);
+  rapport.solRestaure = !!(rapport.fuehrerscheinApresRestauration
+    && rapport.fuehrerscheinApresRestauration.bis === solAvant
+    && /gültig/i.test(rapport.fuehrerscheinApresRestauration.statut));
+  rapport.restaurationVoie = quand;
+  if (rapport.solRestaure) solExpire = false;
+}
+
 try {
   const ctx = await nav.createBrowserContext();
-  const page = await ctx.newPage();
+  page = await ctx.newPage();
   page.setDefaultNavigationTimeout(60000);
   page.on("request", (r) => {
     const m = r.method();
@@ -146,7 +220,13 @@ try {
         const body = JSON.parse(r.postData() || "{}");
         const brut = Array.isArray(body) ? body[0] : body;
         if (brut && typeof brut.value === "string") ecritures.push({ methode: m, valeur: JSON.parse(brut.value) });
-      } catch { /* corps illisible - ignoré */ }
+      } catch (e) {
+        // 03.09.2026 — un corps illisible était AVALÉ : la sonde comptait
+        // alors zéro écriture et concluait « la porte tient » sans avoir
+        // rien su lire. L'aveuglement se compte, il ne se tait pas.
+        rapport.corpsUnlesbar = (rapport.corpsUnlesbar || 0) + 1;
+        rapport.corpsUnlesbarLetzter = String(e && e.message || e);
+      }
     }
   });
 
@@ -169,22 +249,20 @@ try {
   const surFs = await klickText(page, "Führerscheine");
   if (!surFs) throw new Error("menu 'Führerscheine' introuvable");
   await warten(1000);
-  await page.evaluate((q) => {
-    const inp = document.querySelector("input.inp.search");
-    if (!inp) return;
-    const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
-    setter.call(inp, q);
-    inp.dispatchEvent(new Event("input", { bubbles: true }));
-  }, MA_GUELTIG);
-  await warten(400);
+  await chercherFuehrerschein(page, MA_GUELTIG);
 
   const o1 = await ouvrirFuehrerscheinEdit(page, MA_GUELTIG);
   if (!o1.ok) throw new Error("ouverture édition Führerschein (avant) : " + o1.motif);
   rapport.fuehrerscheinAvant = o1.avant;
+  // 03.09.2026 — on restaure ce qu'on a TROUVÉ, pas ce qu'on espérait.
+  solAvant = (o1.avant && o1.avant.bis) || FS_BIS_VALIDE;
+  rapport.solAvant = solAvant;
+  rapport.solConformeAttendu = solAvant === FS_BIS_VALIDE;
   await warten(400);
   await ecrireGueltigBisEtSauver(page, FS_BIS_EXPIRE);
+  solExpire = true;
   rapport.fuehrerscheinApresExpiration = await lireLigneFuehrerscheinStable(page, MA_GUELTIG, FS_BIS_EXPIRE);
-  await page.screenshot({ path: join(repo, "r12-test71-periode-A-fuehrerschein-expire.jpeg"), type: "jpeg", quality: 85 });
+  await page.screenshot({ path: join(BILDER, "r12-test71-periode-A-fuehrerschein-expire.jpeg"), type: "jpeg", quality: 85 });
 
   // ---------- ② AUTO ↔ MITARBEITER : « Neue Periode » avec permis expiré ----------
   const surZuo = await klickText(page, "Auto ↔ Mitarbeiter");
@@ -241,43 +319,40 @@ try {
   rapport.toastApresTentative = await page.evaluate(() =>
     [...document.querySelectorAll(".toast")].map((t) => t.textContent));
   rapport.ecrituresApresTentative = ecritures.length - ecrituresAvantTentative;
-  await page.screenshot({ path: join(repo, "r12-test71-periode-B-refus-abgelaufen.jpeg"), type: "jpeg", quality: 85 });
+  await page.screenshot({ path: join(BILDER, "r12-test71-periode-B-refus-abgelaufen.jpeg"), type: "jpeg", quality: 85 });
 
-  // ---------- ③ RESTAURATION : P-R01-VOLLZEIT reprend 2029-12-31 ----------
-  const surFs2 = await klickText(page, "Führerscheine");
-  if (!surFs2) throw new Error("menu 'Führerscheine' introuvable (restauration)");
-  await warten(1000);
-  await page.evaluate((q) => {
-    const inp = document.querySelector("input.inp.search");
-    if (!inp) return;
-    const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
-    setter.call(inp, q);
-    inp.dispatchEvent(new Event("input", { bubbles: true }));
-  }, MA_GUELTIG);
-  await warten(400);
-  const o2 = await ouvrirFuehrerscheinEdit(page, MA_GUELTIG);
-  if (!o2.ok) throw new Error("ouverture édition Führerschein (restauration) : " + o2.motif);
-  await warten(400);
-  await ecrireGueltigBisEtSauver(page, FS_BIS_VALIDE);
-  rapport.fuehrerscheinApresRestauration = await lireLigneFuehrerscheinStable(page, MA_GUELTIG, FS_BIS_VALIDE);
-  rapport.solRestaure = !!(rapport.fuehrerscheinApresRestauration
-    && rapport.fuehrerscheinApresRestauration.bis === FS_BIS_VALIDE
-    && /gültig/i.test(rapport.fuehrerscheinApresRestauration.statut));
-  await page.screenshot({ path: join(repo, "r12-test71-periode-C-fuehrerschein-restaure.jpeg"), type: "jpeg", quality: 85 });
+  // ---------- ③ RESTAURATION : la fiche reprend le sol RELEVÉ ----------
+  await restaurerSol("nominale");
+  await page.screenshot({ path: join(BILDER, "r12-test71-periode-C-fuehrerschein-restaure.jpeg"), type: "jpeg", quality: 85 });
 
   rapport.ecrituresTotales = ecritures.length;
   const toastNommeHomme = (rapport.toastApresTentative || []).some((t) => t.includes(MA_GUELTIG) || t.includes("Führerschein abgelaufen"));
   const toastPorteDate = (rapport.toastApresTentative || []).some((t) => t.includes(FS_BIS_EXPIRE));
   rapport.verdict =
     (rapport.ecrituresApresTentative === 0 && toastNommeHomme && toastPorteDate && rapport.solRestaure)
-      ? "VERT — la porte « Neue Periode » refuse un permis ABGELAUFEN, le toast nomme le motif ET porte la date exacte (" + FS_BIS_EXPIRE + "), zéro écriture réseau. Sol restauré (" + MA_GUELTIG + " · " + FS_BIS_VALIDE + " · gültig)."
+      ? "VERT — la porte « Neue Periode » refuse un permis ABGELAUFEN, le toast nomme le motif ET porte la date exacte (" + FS_BIS_EXPIRE + "), zéro écriture réseau. Sol restauré (" + MA_GUELTIG + " · " + solAvant + " · gültig)."
       : "ROUGE — écart mesuré, voir le détail (ecrituresApresTentative=" + rapport.ecrituresApresTentative
         + ", toastNommeHomme=" + toastNommeHomme + ", toastPorteDate=" + toastPorteDate
         + ", solRestaure=" + rapport.solRestaure + ").";
 } catch (e) {
   rapport.fehler = String(e && e.message || e);
 } finally {
+  // LE SOL D'ABORD (03.09.2026) : une sonde qui a expiré un permis en
+  // production le rend, même quand elle a échoué.
+  if (solExpire && page) {
+    try {
+      await restaurerSol("secours");
+    } catch (e2) {
+      rapport.solNotfallFehler = String(e2 && e2.message || e2);
+      rapport.solRestaure = false;
+    }
+  }
+  rapport.solNochAbgelaufen = solExpire;
   await nav.close();
+  if (PROFIL_JETABLE) {
+    try { rmSync(PROFIL, { recursive: true, force: true }); }
+    catch (e3) { rapport.profilNichtGeloescht = String(e3 && e3.message || e3); }
+  }
 }
 
 const cible = join(repo, "docs", "AUTOPILOT", "V10", "R12-TEST71-PERIODE-ABGELAUFEN-PROBE.json");

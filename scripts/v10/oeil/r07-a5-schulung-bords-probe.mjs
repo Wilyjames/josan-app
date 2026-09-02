@@ -7,21 +7,42 @@
 //      (logic.js l.306, "Bis liegt vor Von") — verifie A L'ECRAN (toast
 //      d'erreur, rien cree), pas seulement par le test unitaire deja vert.
 //   2) LA GRUPPENSCHULUNG ("Mitarbeiter (leer = alle)", option UI
-//      explicite en verwaltung/components/VerwaltungBereich.jsx l.541-544)
-//      VERROUILLE-T-ELLE LA PLANIFICATION DE QUICONQUE ? Lecture de code
-//      prealable (logic.js) : schulungsSperren() ignore toute Schulung
-//      dont mitarbeiterId est vide (l.330 : `if (!s.mitarbeiterId ...)
-//      continue`), et le meme filtre exact existe dans
-//      einsatzsteuerung/logic.js l.311. Hypothese : une Schulung "alle"
-//      ne bloque PERSONNE, contrairement a l'intention du Wortlaut 72
-//      ("pendant cette periode, le Mitarbeiter n'est PAS programmable")
-//      et a ce que l'UI annonce ("Gruppenschulung"). Prouve ici en
-//      tentant une Zuweisung reelle sur le Kasten Samstag de
-//      P-R08-BAUSTELLE (meme discipline que K-0079/A2 : territoire d'un
-//      autre dossier, jamais touche autrement) pendant la periode de
-//      cette Gruppenschulung.
+//      explicite en verwaltung/components/VerwaltungBereich.jsx)
+//      VERROUILLE-T-ELLE LA PLANIFICATION DE QUICONQUE ?
 //
-//  Nettoyage complet a chaque etape (contre-epreuve incluse).
+//      02.09.2026 — CE BORD EST REPARE, L'EN-TETE LE DIT (K-1525..K-1542,
+//      Wilfrid a retenu toutes les recommandations). L'ancienne mesure —
+//      "schulungsSperren() ignore toute Schulung dont mitarbeiterId est
+//      vide, une Gruppenschulung ne bloque PERSONNE" (defaut n°425,
+//      K-0263/K-0265) — n'est plus l'etat du code. Relu cette nuit,
+//      src/modules/verwaltung/logic.js : `export const ALLE = "*"`, puis
+//      `const wer = s.mitarbeiterId || ALLE` et une clef `*|<jour>` ;
+//      `inSchulung()` lit la clef nominative PUIS `*|<jour>`. La porte de
+//      l'einsatzsteuerung pousse le motif SPERRE.SCHULUNG ("in Schulung",
+//      logic.js), et l'ecran le rend en "⛔ <nom> kann nicht eingeplant
+//      werden — in Schulung".
+//
+//      CE TICK N'EST DONC PLUS UNE CHASSE, C'EST UNE SENTINELLE : la
+//      Zuweisung du CANDIDAT sur le Kasten de P-R08-BAUSTELLE, le jour
+//      EXACT de la Gruppenschulung, doit etre REFUSEE. Si elle passe, la
+//      reparation du 02.09 a regresse — verdict REGRESSION_N425.
+//      (Meme discipline que K-0079/A2 : territoire d'un autre dossier,
+//      jamais touche autrement, et rendu tel qu'il etait.)
+//
+//  03.09.2026 — DEFAUTS DE L'INSTRUMENT REPARES DANS CE FICHIER :
+//   · le nettoyage (Schulung jetable + ligne de plan) vivait dans le seul
+//     fil heureux : une panne au milieu laissait une Gruppenschulung
+//     ouverte qui VERROUILLE desormais TOUT LE MONDE ce jour-la. Il se
+//     rend maintenant TOUJOURS, dans le finally, et il est trace.
+//   · la sonde ecrivait dans la PREMIERE ligne de personnel du Kasten
+//     (querySelector) : sur un Kasten deja garni elle ecrasait le nom
+//     d'un autre puis supprimait sa ligne. Elle ajoute desormais sa
+//     PROPRE ligne, sur le BON JOUR, et n'ecrit que dans la derniere.
+//   · Q25 (02.09) : "+ Mitarbeiter" ne pre-choisit plus ni nom ni
+//     fonction (plus de "100 SI" herite) — la ligne naît vide et la carte
+//     affiche "(offen)". Le temoin du sol le sait.
+//   · les navigations dont le resultat etait jete (klick && klick sans
+//     `if`) sont verifiees.
 //
 //  Usage : node scripts/v10/oeil/r07-a5-schulung-bords-probe.mjs
 // ============================================================
@@ -136,33 +157,90 @@ async function lireDateKastenIso(page, nomBaustelle) {
   return `${year}-${String(month).padStart(2, "0")}-${String(info).padStart(2, "0")}`;
 }
 
-async function tenterZuweisung(page) {
-  const dejaLigne = await page.evaluate(() => !!document.querySelector('#k2-detail input[list="k2-manames"]'));
-  let ligneAjoutee = false;
-  if (!dejaLigne) {
-    ligneAjoutee = await klick("+ Mitarbeiter", { p: page });
-    await stabil(page, { minMs: 400 });
-  }
-  const nomOk = await setterEvent(page, '#k2-detail input[list="k2-manames"]', CANDIDAT, "input");
-  if (!nomOk) throw new Error("champ Gemeldet als (k2-manames) introuvable");
+// 03.09.2026 — CECITE DU TEMOIN, mesuree en relisant src/legacy/App.jsx :
+// le detail d'un Kasten rend UNE table de personnel PAR JOUR actif, chacune
+// suivie de SON bouton "+ Mitarbeiter" (addP(bi,d), l.4029). L'ancienne
+// sonde cliquait le premier bouton venu : la ligne pouvait naître un autre
+// jour que celui de la Gruppenschulung, la porte n'avait alors rien a
+// refuser, et le rapport aurait crie "ACCEPTE (aucun verrou)" sur un fait
+// qui n'existe pas. On vise desormais le jour par son nom, dans .k2-day >
+// .k2-dayh > b.k2-dn (l.3437), calcule depuis la date lue a l'ecran.
+const TAGE_DE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
+function tagNameDe(iso) {
+  const d = new Date(iso + "T12:00:00");
+  return TAGE_DE[(d.getDay() + 6) % 7];
+}
+
+/** Compte les lignes "Gemeldet als" du bloc-jour vise. */
+function lignesDuJour(page, tagName) {
+  return page.evaluate((tn) => {
+    const jour = [...document.querySelectorAll("#k2-detail .k2-day")]
+      .find((j) => ((j.querySelector(".k2-dayh .k2-dn") || {}).innerText || "").trim() === tn);
+    if (!jour) return -1;
+    return jour.querySelectorAll('input[list="k2-manames"]').length;
+  }, tagName);
+}
+
+async function tenterZuweisung(page, tagName) {
+  // La sonde ajoute TOUJOURS sa propre ligne et n'ecrit que dans la
+  // DERNIERE : elle n'ecrase jamais le travail d'un autre dossier.
+  const avant = await lignesDuJour(page, tagName);
+  if (avant < 0) throw new Error("bloc-jour '" + tagName + "' introuvable dans #k2-detail");
+  const ligneAjoutee = await page.evaluate((tn) => {
+    const jour = [...document.querySelectorAll("#k2-detail .k2-day")]
+      .find((j) => ((j.querySelector(".k2-dayh .k2-dn") || {}).innerText || "").trim() === tn);
+    const btn = jour && [...jour.querySelectorAll("button.btn-addp")]
+      .find((b) => (b.innerText || "").trim().startsWith("+") && (b.innerText || "").includes("Mitarbeiter"));
+    if (!btn) return false;
+    btn.click();
+    return true;
+  }, tagName);
+  if (!ligneAjoutee) throw new Error("bouton '+ Mitarbeiter' du jour " + tagName + " introuvable");
+  await stabil(page, { minMs: 400 });
+  const apres = await lignesDuJour(page, tagName);
+  if (apres !== avant + 1)
+    throw new Error("'+ Mitarbeiter' n'a pas ajoute exactement une ligne le " + tagName + " (" + avant + " -> " + apres + ")");
+  const nomOk = await page.evaluate((tn, nom) => {
+    const jour = [...document.querySelectorAll("#k2-detail .k2-day")]
+      .find((j) => ((j.querySelector(".k2-dayh .k2-dn") || {}).innerText || "").trim() === tn);
+    const champs = jour ? [...jour.querySelectorAll('input[list="k2-manames"]')] : [];
+    const inp = champs[champs.length - 1];
+    if (!inp) return false;
+    const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+    setter.call(inp, nom);
+    inp.dispatchEvent(new Event("input", { bubbles: true }));
+    return true;
+  }, tagName, CANDIDAT);
+  if (!nomOk) throw new Error("champ Gemeldet als (k2-manames) introuvable dans la ligne neuve");
   await stabil(page, { minMs: 500 });
-  const valeurRestee = await page.evaluate(() =>
-    document.querySelector('#k2-detail input[list="k2-manames"]')?.value || null);
+  const valeurRestee = await page.evaluate((tn) => {
+    const jour = [...document.querySelectorAll("#k2-detail .k2-day")]
+      .find((j) => ((j.querySelector(".k2-dayh .k2-dn") || {}).innerText || "").trim() === tn);
+    const champs = jour ? [...jour.querySelectorAll('input[list="k2-manames"]')] : [];
+    const inp = champs[champs.length - 1];
+    return inp ? inp.value || null : null;
+  }, tagName);
   const t = await text(page);
   const toastRefus = /kann nicht eingeplant werden/.test(t);
-  return { ligne_ajoutee: ligneAjoutee, valeur_apres_saisie: valeurRestee,
+  return { jour_vise: tagName, lignes_avant: avant, lignes_apres: apres,
+    valeur_apres_saisie: valeurRestee,
     accepte: valeurRestee === CANDIDAT, toast_refus_vu: toastRefus,
+    motif_schulung_vu: /in Schulung/.test(t),
     toast_extrait: toastRefus ? (t.match(/⛔[^\n]*kann nicht eingeplant werden[^\n]*/) || [null])[0] : null };
 }
 
-async function nettoyerLigne(page) {
-  const supprime = await page.evaluate(() => {
-    const row = document.querySelector('#k2-detail input[list="k2-manames"]')?.closest("tr");
+/** Retire la DERNIERE ligne du jour vise — celle que cette sonde a ajoutee. */
+async function nettoyerLigne(page, tagName) {
+  const supprime = await page.evaluate((tn) => {
+    const jour = [...document.querySelectorAll("#k2-detail .k2-day")]
+      .find((j) => ((j.querySelector(".k2-dayh .k2-dn") || {}).innerText || "").trim() === tn);
+    const champs = jour ? [...jour.querySelectorAll('input[list="k2-manames"]')] : [];
+    const row = champs.length ? champs[champs.length - 1].closest("tr") : null;
     const bouton = row ? row.querySelector(".edp-del") : null;
     if (!bouton) return false;
     bouton.click();
     return true;
-  });
+  }, tagName);
   await stabil(page, { minMs: 400 });
   return supprime;
 }
@@ -189,8 +267,14 @@ function confirmerModal(page, motTexte) {
   }, motTexte);
 }
 
+// 03.09.2026 — ce que la sonde POSE vit ici, hors du fil heureux : le
+// finally doit pouvoir le retirer meme si le tick meurt au milieu.
+let page = null;
+let gruppePosee = false;
+let jourLignePosee = null;
+
 try {
-  const page = await ecran();
+  page = await ecran();
   const t0 = await text(page);
   rapport.session_ok = t0.includes("Mein Konto") && t0.includes("Showroom");
   if (!rapport.session_ok) throw new Error("le menu lateral (Mein Konto/Showroom) n'est pas rendu — session absente");
@@ -249,13 +333,17 @@ try {
   rapport.date_kasten_baustelle = { iso: dateKastenIso };
 
   await ouvrirKastenBaustelle(page);
-  const solAvant = await page.evaluate(() => {
-    const carte = [...document.querySelectorAll(".wm-card")].find((c) => (c.innerText || "").includes("P-R08-BAUSTELLE"));
-    return carte ? carte.innerText.slice(0, 200) : null;
-  });
+  // Q25 (02.09) : une ligne neuve n'herite plus ni du nom ni de la fonction
+  // — la carte gagne alors "(offen)" et un "—". Le temoin du sol lit donc la
+  // carte ENTIERE (plus de tranche a 200 signes qui coupait avant le fait).
+  const solAvant = await page.evaluate((nom) => {
+    const carte = [...document.querySelectorAll(".wm-card")].find((c) => (c.innerText || "").includes(nom));
+    return carte ? carte.innerText : null;
+  }, BAUSTELLE);
   rapport.sol_baustelle_avant = solAvant;
 
-  await klick("PERSONAL & KOSTEN", { p: page }) && await klick("Schulungen", { p: page });
+  if (!(await klick("PERSONAL & KOSTEN", { p: page })) || !(await klick("Schulungen", { p: page })))
+    throw new Error("retour a 'Schulungen' a echoue (volet Gruppenschulung)");
   await stabil(page, { minMs: 400 });
   if (!await ouvrirFormSchulung(page)) throw new Error("clic '+ Schulung' a echoue (volet Gruppenschulung)");
   await stabil(page, { minMs: 300 });
@@ -271,44 +359,55 @@ try {
   await stabil(page, { minMs: 500 });
 
   const vwApresGruppe = await lireVerwaltung(page);
-  const gruppeCreee = (vwApresGruppe.schulungen || []).find((s) => s.thema === THEMA_GRUPPE);
+  const gruppe = (vwApresGruppe.schulungen || []).find((s) => s.thema === THEMA_GRUPPE);
+  gruppePosee = !!gruppe;
   await bildSur("r07-a5-04-gruppenschulung-creee.jpeg", page);
-  rapport.gruppenschulung_creation = gruppeCreee
-    ? { mitarbeiterId: gruppeCreee.mitarbeiterId, von: gruppeCreee.von, bis: gruppeCreee.bis }
+  rapport.gruppenschulung_creation = gruppe
+    ? { mitarbeiterId: gruppe.mitarbeiterId, von: gruppe.von || gruppe.datum, bis: gruppe.bis || gruppe.bisDatum }
     : null;
-  rapport.etapes.push({ pas: "gruppenschulung_creee_sans_mitarbeiterId", ok: !!gruppeCreee && !gruppeCreee.mitarbeiterId });
+  rapport.etapes.push({ pas: "gruppenschulung_creee_sans_mitarbeiterId", ok: !!gruppe && !gruppe.mitarbeiterId });
 
   // Tenter la Zuweisung du CANDIDAT sur le Kasten, exactement le jour de la Gruppenschulung.
-  await klick("PLANUNG") && await klick("Wochenplan");
+  if (!(await klick("PLANUNG")) || !(await klick("Wochenplan")))
+    throw new Error("retour au 'Wochenplan' a echoue (tentative de Zuweisung)");
   await ouvrirKastenBaustelle(page);
-  const tentative = await tenterZuweisung(page);
+  const jourCible = tagNameDe(dateKastenIso);
+  const tentative = await tenterZuweisung(page, jourCible);
+  jourLignePosee = jourCible;
   rapport.tentative_zuweisung_pendant_gruppenschulung = tentative;
   await bildSur("r07-a5-05-zuweisung-pendant-gruppenschulung.jpeg", page);
-  // Attendu par Wortlaut 72 : REFUS ("in Schulung"). Constate ici ce qui se passe reellement.
+  // 02.09 (n°425 repare) : le REFUS est desormais la loi, plus une esperance.
+  // "alle" veut dire tout le monde — schulungsSperren() pose la clef `*|jour`
+  // et inSchulung() la lit apres la clef nominative. Une acceptation ici est
+  // une REGRESSION de la reparation, pas un defaut neuf.
   rapport.etapes.push({
     pas: "zuweisung_pendant_gruppenschulung",
-    attendu: "refus (in Schulung)",
-    constate: tentative.accepte ? "ACCEPTE (aucun verrou)" : "refuse",
-    ok_conforme_wortlaut_72: !tentative.accepte,
+    attendu: "refus (in Schulung) — n°425 repare le 02.09, Gruppenschulung = tout le monde",
+    constate: tentative.accepte ? "ACCEPTE (aucun verrou) — REGRESSION n°425" : "refuse",
+    ok: !tentative.accepte,
   });
 
   // Nettoyage : retirer la ligne (qu'elle ait ete acceptee ou refusee-vide), verifier sol identique.
-  await nettoyerLigne(page);
-  const solApresNettoyage = await page.evaluate(() => {
-    const carte = [...document.querySelectorAll(".wm-card")].find((c) => (c.innerText || "").includes("P-R08-BAUSTELLE"));
-    return carte ? carte.innerText.slice(0, 200) : null;
-  });
+  const ligneRetiree = await nettoyerLigne(page, jourCible);
+  if (!ligneRetiree) throw new Error("la ligne de plan posee le " + jourCible + " n'a pas pu etre retiree");
+  jourLignePosee = null;
+  const solApresNettoyage = await page.evaluate((nom) => {
+    const carte = [...document.querySelectorAll(".wm-card")].find((c) => (c.innerText || "").includes(nom));
+    return carte ? carte.innerText : null;
+  }, BAUSTELLE);
   rapport.sol_baustelle_apres_nettoyage = solApresNettoyage;
   rapport.sol_identique = solApresNettoyage === solAvant;
 
   // Supprimer la Gruppenschulung.
-  await klick("PERSONAL & KOSTEN", { p: page }) && await klick("Schulungen", { p: page });
+  if (!(await klick("PERSONAL & KOSTEN", { p: page })) || !(await klick("Schulungen", { p: page })))
+    throw new Error("retour a 'Schulungen' a echoue (suppression de la Gruppenschulung)");
   await stabil(page, { minMs: 400 });
   if (!await supprimerSchulungParThema(page, THEMA_GRUPPE)) throw new Error("bouton loeschen (Gruppenschulung) introuvable");
   await stabil(page, { minMs: 300 });
   if (!await confirmerModal(page, "entfernen") && !await confirmerModal(page, "löschen") && !await confirmerModal(page, "OK"))
     throw new Error("confirmation de suppression (Gruppenschulung) impossible");
   await stabil(page, { minMs: 400 });
+  gruppePosee = false;
 
   const vwFinal = await lireVerwaltung(page);
   await bildSur("r07-a5-06-nettoyage-final.jpeg", page);
@@ -320,16 +419,46 @@ try {
   rapport.etapes.push({ pas: "contre_epreuve_finale", ok: Object.values(rapport.contre_epreuve_finale).every(Boolean) });
 
   const toutesEtapesTechniquesOk = rapport.etapes.filter((e) => e.pas !== "zuweisung_pendant_gruppenschulung").every((e) => e.ok);
-  rapport.verdict = toutesEtapesTechniquesOk ? (rapport.tentative_zuweisung_pendant_gruppenschulung.accepte ? "DEFAUT_CONSTATE" : "VERT") : "A_EXAMINER";
-  rapport.erreurs_console = fehler.slice();
-  console.log(JSON.stringify(rapport, null, 2));
+  rapport.verdict = !toutesEtapesTechniquesOk ? "A_EXAMINER"
+    : rapport.tentative_zuweisung_pendant_gruppenschulung.accepte ? "REGRESSION_N425"
+      : rapport.sol_identique ? "VERT" : "A_EXAMINER";
 } catch (e) {
   rapport.erreur = String((e && e.message) || e);
-  rapport.erreurs_console = fehler.slice();
-  console.log(JSON.stringify(rapport, null, 2));
+  rapport.verdict = "A_EXAMINER";
   process.exitCode = 1;
 } finally {
+  // 03.09.2026 — LE SOL SE REND TOUJOURS. Une Gruppenschulung laissee
+  // ouverte verrouille DESORMAIS tout le monde ce jour-la (n°425 repare le
+  // 02.09) : l'oublier ne serait plus une trace, ce serait une panne de
+  // planification pour l'equipe entiere. Meme chose pour la ligne de plan
+  // posee dans le Kasten d'un autre dossier.
+  if (page && (jourLignePosee || gruppePosee)) {
+    rapport.nettoyage_de_secours = {};
+    if (jourLignePosee) {
+      try {
+        const ok = await nettoyerLigne(page, jourLignePosee);
+        rapport.nettoyage_de_secours.ligne_plan = ok ? "retiree" : "ECHEC — bouton × introuvable";
+      } catch (e2) { rapport.nettoyage_de_secours.ligne_plan = "ECHEC — " + String((e2 && e2.message) || e2); }
+    }
+    if (gruppePosee) {
+      try {
+        if (!(await klick("PERSONAL & KOSTEN", { p: page })) || !(await klick("Schulungen", { p: page })))
+          throw new Error("navigation 'Schulungen' impossible");
+        await stabil(page, { minMs: 400 });
+        if (!await supprimerSchulungParThema(page, THEMA_GRUPPE)) throw new Error("bouton loeschen introuvable");
+        await stabil(page, { minMs: 300 });
+        if (!await confirmerModal(page, "entfernen") && !await confirmerModal(page, "löschen") && !await confirmerModal(page, "OK"))
+          throw new Error("confirmation impossible");
+        await stabil(page, { minMs: 400 });
+        const reste = await lireVerwaltung(page);
+        rapport.nettoyage_de_secours.gruppenschulung =
+          (reste.schulungen || []).some((s) => s.thema === THEMA_GRUPPE) ? "ECHEC — encore au dossier" : "supprimee";
+      } catch (e2) { rapport.nettoyage_de_secours.gruppenschulung = "ECHEC — " + String((e2 && e2.message) || e2); }
+    }
+  }
+  rapport.erreurs_console = fehler.slice();
   const cible = join(repo, "docs", "AUTOPILOT", "V10", "R07-A5-SCHULUNG-BORDS.json");
   writeFileSync(cible, JSON.stringify(rapport, null, 1), "utf8");
+  console.log(JSON.stringify(rapport, null, 2));
   await schliessen();
 }

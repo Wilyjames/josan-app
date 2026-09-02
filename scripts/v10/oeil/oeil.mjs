@@ -1,7 +1,12 @@
 // ============================================================
 //  V10 · L'ŒIL — la matrice de rendu et les lois mesurables du front end
 //  (KONZEPT-V10.md, chapitre 5). Version 1 : l'écran public (Anmeldung),
-//  trois largeurs, deux thèmes, quatre lois, référentiel par empreintes.
+//  trois largeurs, deux thèmes, SIX lois (L1..L6), référentiel par
+//  empreintes.
+//  (03.09.2026 — l'en-tête disait encore « quatre lois » depuis l'ajout de
+//  L5 et L6 : un en-tête qui raconte un état disparu se met à jour, il ne
+//  s'efface pas. Et Q28, 02.09 : l'Anmeldung est `einzelbild`, un seul
+//  thème y est mesuré — la matrice compte TROIS cellules, jamais six.)
 //
 //  Zéro token : tout est local. Zéro conflit avec la campagne v6 : l'Œil
 //  a son propre navigateur (profil éphémère), son propre serveur (vite
@@ -143,14 +148,30 @@ const THEMES = ["hell", "dunkel"];
 
 // ---------- serveur local (vite preview sur le build existant) ----------
 let serveur = null;
+// 03.09 — le refus de connexion est ATTENDU tant que le serveur monte : la
+// boucle sonde, elle n'avale pas pour autant. La DERNIERE erreur est gardee
+// et redite si l'attente echoue, au lieu de laisser « le serveur n'a pas
+// repondu » sans son motif (un port pris, un pare-feu, un ECONNREFUSED).
+let derniereErreurHttp = null;
 async function attendreHttp(url, essais = 40) {
   for (let i = 0; i < essais; i++) {
-    try { const r = await fetch(url); if (r.ok || r.status === 200) return true; } catch { }
+    try { const r = await fetch(url); if (r.ok || r.status === 200) return true; }
+    catch (e) { derniereErreurHttp = e && (e.cause?.code || e.code || e.message); }
     await new Promise((res) => setTimeout(res, 250));
   }
   return false;
 }
 async function demarrerServeur() {
+  // 03.09 — `--serveur` sert LE SOL PROPRE, et lui seul. Avec `--url` vise
+  // ailleurs, monter un vite preview sur 4173 puis attendre une reponse de
+  // l'autre hote melange deux sols : ou bien l'attente echoue sur un
+  // serveur qui va tres bien, ou bien la prod repond et l'Œil annonce
+  // « serveur deja a l'ecoute » pour un serveur qu'il n'a pas lance. Meme
+  // doctrine que K-0086 : le refus se dit au lieu de se subir.
+  if (SOL_ETRANGER) {
+    console.error(`OEIL: --serveur REFUSE avec un sol etranger (${BASE}). Le serveur local ne sert que ${SOL_PROPRE} ; vise ailleurs, l'hote est deja debout.`);
+    process.exit(2);
+  }
   if (await attendreHttp(BASE, 2)) { console.log("OEIL: serveur deja a l'ecoute, il est reutilise."); return; }
   if (!existsSync(join(repo, "dist", "index.html"))) {
     console.error("OEIL: dist/ absent. Lancer d'abord: npm run build"); process.exit(2);
@@ -159,7 +180,10 @@ async function demarrerServeur() {
   serveur = spawn(process.execPath, [vite, "preview", "--port", "4173", "--strictPort"], {
     cwd: repo, stdio: "ignore",
   });
-  if (!(await attendreHttp(BASE))) { console.error("OEIL: le serveur n'a pas repondu."); process.exit(2); }
+  if (!(await attendreHttp(BASE))) {
+    console.error(`OEIL: le serveur n'a pas repondu sur ${BASE} apres 10 s${derniereErreurHttp ? ` (derniere erreur: ${derniereErreurHttp})` : ""}.`);
+    process.exit(2);
+  }
 }
 
 // ---------- les lois, mesurées dans la page ----------
@@ -171,15 +195,39 @@ const MESURE_LOIS = (estMobile) => `(() => {
     const s = getComputedStyle(e);
     return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none";
   });
-  let L2 = { verdict: true, fautifs: [] };
+  // Q22 (tranchée par Wilfrid le 02.09.2026, appliquée ici le 03.09) —
+  // LA LOI DU POUCE SE MESURE SUR LE LABEL QUI ACTIVE. Une case à cocher
+  // ou un radio natif fait 13x13 dans tous les navigateurs ; quand il vit
+  // DANS son <label>, c'est le label qui l'active sur toute sa surface, et
+  // c'est donc lui que le doigt vise. Mesure qui a fondé la décision (sonde
+  // chrome-handy-daumen) : deux radios de 13x13 portés par un label de
+  // 321x56 — l'instrument criait sur une cible que personne ne rate.
+  // LA MOITIÉ QUI PROTÈGE L'AUTRE, celle qu'on perd toujours : le compte
+  // BRUT reste dit à côté (champ « roh »), sinon un chiffre baisserait parce que
+  // l'instrument a changé d'avis, et plus personne ne pourrait le relire.
+  // Règle identique à scripts/v10/schirm/proben/chrome-handy-daumen.schirm.mjs
+  // (zielRect). Elle vit en double parce qu'elle s'exécute DANS la page :
+  // rien de gemeinsam.mjs n'y est importable. Les deux copies se lisent
+  // ensemble — changer l'une seule ferait diverger deux mesures du même fait.
+  const zielRect = (e) => {
+    const l = e.closest("label");
+    return l && l.contains(e) ? l.getBoundingClientRect() : e.getBoundingClientRect();
+  };
+  let L2 = { verdict: true, fautifs: [], roh: 0 };
   if (${estMobile}) {
     for (const e of visibles("button, a[href], input, select, textarea, [role=button]")) {
-      const r = e.getBoundingClientRect();
+      const brut = e.getBoundingClientRect();
+      if (Math.min(brut.width, brut.height) < 44) L2.roh += 1;
+      const r = zielRect(e);
       const min = Math.min(r.width, r.height);
       if (min < 44) L2.fautifs.push({
         balise: e.tagName.toLowerCase(),
+        type: e.getAttribute("type") || "",
         texte: (e.innerText || e.value || e.getAttribute("aria-label") || "").trim().slice(0, 40),
         px: Math.round(min),
+        // ce que le doigt avait vraiment sous lui, quand un label porte la cible
+        label_wh: (() => { const l = e.closest("label"); if (!l) return ""; const q = l.getBoundingClientRect();
+          return Math.round(q.width) + "x" + Math.round(q.height); })(),
       });
     }
     L2.verdict = L2.fautifs.length === 0;
@@ -268,6 +316,23 @@ const MESURE_LOIS = (estMobile) => `(() => {
 })()`;
 
 // ---------- la matrice ----------
+// 03.09 — LE NAVIGATEUR SE REND TOUJOURS, MEME QUAND LA MESURE MEURT.
+// Il vivait dans une variable locale de `jouer()` et n'etait ferme qu'a la
+// fin du chemin heureux : une cellule qui jetait (goto en timeout, page
+// detruite) laissait un Chrome headless vivant jusqu'a la mort du process,
+// avec le jeton de l'ecluse rendu par le crochet `exit` mais le navigateur,
+// lui, toujours debout sur une machine qui n'a pas un giga-octet a perdre.
+// Il est donc hors de la fonction, et rendu dans le `finally` du bas —
+// comme le serveur. Ce qu'on prend, on le rend dans un finally, jamais
+// « a la fin ».
+let navigateur = null;
+async function fermerNavigateur() {
+  if (!navigateur) return;
+  const n = navigateur;
+  navigateur = null;                         // jamais deux fermetures
+  try { await n.close(); }
+  catch (e) { console.error(`OEIL: le navigateur a refuse de se fermer (${e && e.message}) — dit, jamais avale.`); }
+}
 async function jouer() {
   // L'ECLUSE DU NAVIGATEUR (29.08, decision de Wilfrid). Meme regle que
   // pour le pilote : six mesureurs tournent, un seul Chrome vit. L'Oeil
@@ -281,7 +346,7 @@ async function jouer() {
       + `${jeton.alterMin ?? "?"} min par ${jeton.wer ?? "un autre mesureur"}, 20 min d'attente n'ont pas suffi. `
       + "Aucune capture n'est rendue plutot qu'une capture fausse.");
   }
-  const navigateur = await puppeteer.launch({
+  navigateur = await puppeteer.launch({
     executablePath: CHROME, headless: "new",
     args: ["--no-first-run", "--disable-extensions", "--hide-scrollbars",
       "--disable-gpu", "--force-color-profile=srgb", "--force-device-scale-factor=1",
@@ -492,6 +557,9 @@ async function jouer() {
           empreinte, gel,
           details: {
             L2_fautifs: lois.L2.fautifs.slice(0, 15), L2_nombre: lois.L2.fautifs.length,
+            // Q22, 03.09 : le compte BRUT (avant la règle du label) reste
+            // lisible à côté du compte jugé — la moitié qui protège l'autre.
+            L2_nombre_roh: lois.L2.roh,
             L3_fautifs: lois.L3.fautifs.slice(0, 10), L4_erreurs: L4.erreurs,
             L5_hors_palette: horsPalette.slice(0, 12), L5_nombre: horsPalette.length,
             L6_fautifs: lois.L6.fautifs.slice(0, 12), L6_nombre: lois.L6.fautifs.length,
@@ -508,7 +576,7 @@ async function jouer() {
       }
     }
   }
-  await navigateur.close();
+  await fermerNavigateur();
   gib("CHROME", MOI_OEIL);   // le jeton part AVEC le navigateur, jamais apres
 
   // K-0084 — LE DOUBLON SE NOMME. Deux cellules qui rendent la MEME
@@ -549,7 +617,16 @@ async function jouer() {
   // un geste qui n'a pas eu lieu.
   if (APPROUVER && approuvees) manifesteNeuf.approuve_le = new Date().toISOString();
   if (APPROUVER && !approuvees) console.log("  AUCUNE cellule approuvee : le referentiel n'est pas date de ce jour.");
-  writeFileSync(MANIFEST, JSON.stringify(manifesteNeuf, null, 2));
+  // 03.09 — LE REFERENTIEL NE S'ECRIT QUE QUAND ON L'APPROUVE. Le manifeste
+  // etait reecrit a CHAQUE lauf : une cellule neuve (sans reference) y
+  // gravait son empreinte du jour sans que personne ne l'approuve, et le
+  // lauf suivant la comparait a elle-meme — « IDENTIQUES » contre une
+  // reference que nul n'a jamais regardee. Pire depuis un sol etranger
+  // (`--url` sur la production) : le refus de `--referenz` (K-0086) etait
+  // contourne par la porte de derriere, et des pixels venus d'ailleurs
+  // entraient quand meme dans le referentiel du sol propre. Une mesure
+  // LIT le referentiel ; seule une approbation l'ECRIT.
+  if (APPROUVER) writeFileSync(MANIFEST, JSON.stringify(manifesteNeuf, null, 2));
   writeFileSync(RAPPORT, JSON.stringify(rapport, null, 2));
   console.log(`\nOEIL: ${rapport.verdict}. Rapport: docs/AUTOPILOT/V10/${NOM_RAPPORT}` + (APPROUVER ? (approuvees ? ` (${approuvees} reference(s) posee(s))` : " (AUCUNE reference posee)") : ""));
   return rapport.verdict === "VERT" ? 0 : 1;
@@ -560,5 +637,10 @@ try {
   const code = await jouer();
   process.exitCode = code;
 } finally {
+  // Ce qu'on a pris, on le rend — dans cet ordre : le navigateur (qui pese),
+  // puis le jeton de l'ecluse (qui bloque les cinq autres mesureurs), puis
+  // le serveur. Aucun de ces trois gestes n'attend le chemin heureux.
+  await fermerNavigateur();
+  try { gib("CHROME", MOI_OEIL); } catch { /* la maison a disparu */ }
   if (serveur) serveur.kill();
 }

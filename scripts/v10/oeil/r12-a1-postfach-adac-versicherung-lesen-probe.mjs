@@ -41,22 +41,51 @@
 //  Le vehicule lu est P-R12-FLOTTE, materiel de campagne persistant
 //  cree par K-0074 (il RESTE, il n'est pas seme puis efface).
 //
+//  --- 03.09.2026, tick d'ADAPTATION (nuit des 32 mesureurs, registre
+//  K-1452..K-1524 ; dossier des regles clos par K-1542). Ce que ce tick
+//  a corrige DANS L'INSTRUMENT, sans rien changer a ce qu'il mesure :
+//    · K-0997 — le profil Chrome jetable vivait dans `tmpdir()`. Un
+//      profil de navigateur se donne en chemin ABSOLU sous
+//      ~/JosanV10/couloirs (profil-couloir.mjs l.34) et se RETIRE
+//      apres usage ; un couloir qui reste est nomme dans le rapport.
+//    · L'attente en dur `new Promise((s) => setTimeout(s, n))` etait
+//      recopiee huit fois alors que gemeinsam.mjs exporte deja
+//      `warten(ms)` (l.292). Un seul endroit ou l'attente est ecrite.
+//    · SONDE QUI NE POUVAIT PAS ROUGIR : le fichier se terminait sur un
+//      `console.log` et sortait TOUJOURS avec le code 0 — un differentiel
+//      casse (kraftstoff qui ecrit, ou qui ne voit plus rien) passait
+//      pour un succes aupres du moteur. Le verdict deja calcule dans
+//      `rapport.urteil` commande maintenant le code de sortie.
+//
 //  Usage : node scripts/v10/oeil/r12-a1-postfach-adac-versicherung-lesen-probe.mjs
 // ============================================================
 import puppeteer from "puppeteer-core";
 import { execFileSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { writeFileSync, rmSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { homedir, tmpdir } from "node:os";
+import { homedir } from "node:os";
 import process from "node:process";
-import { chromePfad } from "../gemeinsam.mjs";
+import { chromePfad, warten } from "../gemeinsam.mjs";
 import { ROLLEN } from "./rollen-konten.mjs";
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
 const COFFRE = join(homedir(), "JosanV10", "rollen-konten.credential.xml");
 const FLOTTE = "P-R12-FLOTTE";
+// K-0997 : chemin ABSOLU, sous les couloirs de la maison, jamais tmpdir.
+const couloir = (marke) => join(homedir(), "JosanV10", "couloirs", "r12-lesen-" + marke + "-" + process.pid);
+const couloirsRestants = [];
+function couloirRaeumen(marke) {
+  for (let essai = 1; essai <= 5; essai++) {
+    const p = couloir(marke) + "-" + essai;
+    try {
+      rmSync(p, { recursive: true, force: true });
+    } catch (e) {
+      couloirsRestants.push({ pfad: p, fehler: String((e && e.message) || e).slice(0, 160) });
+    }
+  }
+}
 
 function geheimnis() {
   const pw = execFileSync("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", `
@@ -69,20 +98,24 @@ function geheimnis() {
 }
 
 async function naviLancen(marke) {
+  let derniere = null;
   for (let essai = 1; essai <= 5; essai++) {
     try {
       return await puppeteer.launch({
         executablePath: chromePfad(), headless: "new", timeout: 120000, protocolTimeout: 180000,
-        userDataDir: join(tmpdir(), "v10-r12-lesen-" + marke + "-" + process.pid + "-" + essai),
+        userDataDir: couloir(marke) + "-" + essai,
         args: ["--no-first-run", "--no-sandbox"],
         defaultViewport: { width: 1440, height: 1100 },
       });
     } catch (e) {
+      derniere = e;
       console.log("  lancement Chrome, essai " + essai + "/5 : " + String(e).slice(0, 110));
-      await new Promise((s) => setTimeout(s, 6000));
+      await warten(6000);
     }
   }
-  throw new Error("Chrome ne se lance pas apres 5 essais");
+  // La CAUSE se transmet : un « ne se lance pas » sans raison ne se repare pas.
+  throw new Error("Chrome ne se lance pas apres 5 essais — derniere cause : "
+    + String((derniere && derniere.message) || derniere).slice(0, 200));
 }
 
 /** L'ecran se TAIT — jamais un delai fixe (doctrine de fahrer.mjs, que
@@ -90,13 +123,13 @@ async function naviLancen(marke) {
  *  profil PERSISTANT du couloir, et un compte de role exige sa propre
  *  session, son propre Chrome, son propre userDataDir jetable). */
 async function stabil(page, { maxS = 30, minMs = 800 } = {}) {
-  await new Promise((r) => setTimeout(r, minMs));
+  await warten(minMs);
   let avant = -1, calme = 0;
   for (let i = 0; i < maxS && calme < 2; i++) {
     const n = await page.evaluate(() => document.body.innerText.length).catch(() => -1);
     calme = (n === avant && n > 0) ? calme + 1 : 0;
     avant = n;
-    if (calme < 2) await new Promise((r) => setTimeout(r, 1000));
+    if (calme < 2) await warten(1000);
   }
   return calme >= 2;
 }
@@ -129,7 +162,7 @@ for (const cible of CIBLES) {
     const page = await nav.newPage();
     page.on("console", (m) => { if (m.type() === "error") detail.konsole.push(m.text().slice(0, 200)); });
     await page.goto("https://josan-cockpit.de/", { waitUntil: "domcontentloaded", timeout: 60000 });
-    await new Promise((s) => setTimeout(s, 2500));
+    await warten(2500);
     await page.focus("input[type=email]");
     await page.keyboard.sendCharacter(r.mail);
     await page.focus("input[type=password]");
@@ -137,7 +170,7 @@ for (const cible of CIBLES) {
     await page.evaluate(() => document.querySelector("form button[type=submit]").click());
     let dedans = false;
     for (let i = 0; i < 25 && !dedans; i++) {
-      await new Promise((s) => setTimeout(s, 900));
+      await warten(900);
       dedans = await page.evaluate(() => !document.querySelector("input[type=password]"));
     }
     if (!dedans) throw new Error("connexion n'aboutit pas");
@@ -147,7 +180,7 @@ for (const cible of CIBLES) {
         const t = document.body.innerText || "";
         return !t.includes("WIRD GELADEN") && t.includes("Fahrzeugpostfach");
       });
-      if (!ancre) await new Promise((s) => setTimeout(s, 1000));
+      if (!ancre) await warten(1000);
     }
     if (!ancre) throw new Error("menu jamais rendu (entree Fahrzeugpostfach absente)");
 
@@ -232,11 +265,11 @@ for (const cible of CIBLES) {
       b.click();
       return { bouton_absent: false };
     });
-    await new Promise((s) => setTimeout(s, 1800));
+    await warten(1800);
     detail.postfach.corbeille_cliquee.frage_apparue = await page.evaluate(() =>
       /wirklich/i.test(document.body.innerText || ""));
     await page.keyboard.press("Escape");
-    await new Promise((s) => setTimeout(s, 800));
+    await warten(800);
     detail.postfach.corbeille_cliquee.documents_apres = await page.evaluate(() => {
       const boite = document.querySelector(".modal-bg");
       return boite ? [...boite.querySelectorAll(".kf-item .kf-item-t")].map((e) => (e.innerText || "").trim()) : [];
@@ -294,7 +327,11 @@ for (const cible of CIBLES) {
     await page.screenshot({ path: join(repo, bilder[bilder.length - 1]), type: "jpeg", quality: 70 });
   } catch (e) {
     detail.fehler = String(e).slice(0, 250);
-  } finally { await nav.close(); }
+  } finally {
+    // Le navigateur ET son couloir se rendent, meme quand la sonde meurt.
+    await nav.close().catch((e2) => { detail.schliessen_fehler = String((e2 && e2.message) || e2).slice(0, 160); });
+    couloirRaeumen(cible.drole);
+  }
   rapport.rollen[cible.drole] = detail;
   console.log("  " + cible.drole.padEnd(12) + " " + (detail.fehler || "trois surfaces lues"));
 }
@@ -347,6 +384,31 @@ rapport.urteil = {
     : null,
 };
 rapport.bilder = bilder;
+if (couloirsRestants.length) rapport.couloirs_non_rendus = couloirsRestants;
 const cible = join(repo, "docs", "AUTOPILOT", "V10", "R12-A1-POSTFACH-ADAC-VERSICHERUNG-LESEN.json");
 writeFileSync(cible, JSON.stringify(rapport, null, 1), "utf8");
 console.log(JSON.stringify(rapport, null, 1));
+
+// ---- LE VERDICT COMMANDE LE CODE DE SORTIE ---------------------------
+// 03.09.2026 : la sonde sortait toujours en 0, meme quand le differentiel
+// etait casse — le moteur la lisait donc comme verte quoi qu'elle mesure.
+// Les DEUX moities du Wortlaut 23 doivent tenir, et la boite ouverte par
+// le correctif n°406 ne doit rien laisser ecrire.
+const u = rapport.urteil;
+const vt = u.moitie_voit_tout;
+const rd = u.dedans_la_boite_rien_ne_secrit;
+const rouges = [];
+if (k.fehler) rouges.push("kraftstoff : " + k.fehler);
+if (f.fehler) rouges.push("fuhrpark : " + f.fehler);
+if (u.moitie_ne_modifie_rien !== true) rouges.push("moitie « ne modifie rien » non prouvee");
+if (!vt || !vt.adac || !vt.versicherung || !vt.postfach_documents) rouges.push("moitie « voit tout » non prouvee");
+if (!rd || !rd.hochladen_inerte || !rd.loeschen_inerte || !rd.select_art_inerte || !rd.corbeille_sans_effet) {
+  rouges.push("dans la boite du n°406, une commande d'ecriture n'est pas inerte");
+}
+if (u.k0074_non_regression && Object.values(u.k0074_non_regression).some((x) => x !== true)) {
+  rouges.push("regression cote fuhrpark (temoin K-0074)");
+}
+console.log(rouges.length === 0
+  ? "VERT · kraftstoff voit les trois surfaces et n'y ecrit rien ; le temoin K-0074 tient."
+  : "ROUGE · " + rouges.length + " ecart(s) : " + rouges.join(" | "));
+process.exit(rouges.length === 0 ? 0 : 1);

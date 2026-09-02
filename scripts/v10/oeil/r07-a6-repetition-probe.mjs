@@ -3,7 +3,9 @@
 //  F5 EN PLEIN CONTROLE.
 //
 //  "Double depot du meme document ; double bascule Pflicht ; F5 en plein
-//  controle." dokumentFehler() (verwaltung/logic.js l.279) n'interdit PAS
+//  controle." dokumentFehler() (src/modules/verwaltung/logic.js l.303 --
+//  le chemin verwaltung/logic.js l.279 de l'en-tete d'origine n'existe
+//  plus depuis le demenagement en modules ; verifie le 03.09) n'interdit PAS
 //  deux exemplaires identiques du meme type pour le meme Mitarbeiter — ce
 //  n'est donc pas la un defaut a chercher (K-0101/A3 etablit deja que
 //  plusieurs exemplaires coexistent, le valable gagne). Ce que A6 mesure
@@ -28,6 +30,28 @@
 //  fournie, independantes du mecanisme de connexion) — seule la connexion
 //  elle-meme est locale a ce script, jamais reportee au fichier partage.
 //
+//  ADAPTATION DU 03.09.2026 (tick oeil-39, nuit du 02 au 03.09). Confronte
+//  a l'app de cette nuit : les selecteurs sont RE-VERIFIES dans src et tous
+//  tiennent -- .sec-t "DOKUMENTTYPEN — REGISTER" (VerwaltungBereich.jsx
+//  l.290), bouton "＋ Typ" (l.293), td[2] du registre qui porte "·" ou
+//  "⚠ Pflicht" (l.330-332), .kf-item-t "📄 <nom>" (l.476), bouton
+//  "✓ geprüft" (l.497). Trois defauts d'INSTRUMENT corriges le meme jour :
+//   · le NETTOYAGE vivait dans le try -- un sous-test qui jette laissait le
+//     type jetable et ses exemplaires DANS state:verwaltung de production.
+//     Il est desormais dans le finally : le sol se rend toujours.
+//   · le clic de retour vers le registre (sous-test 3) n'etait ni verifie ni
+//     lu -- un clic rate faisait mesurer le mauvais ecran en silence.
+//   · les captures partaient en chemin RELATIF (donc dans le cwd de qui
+//     lance) -- meme maladie que K-0997 sur les profils Chrome ; elles vont
+//     maintenant en ABSOLU dans docs/AUTOPILOT/V10/, ou vivent les autres.
+//  Contexte de la nuit : 32 agents de mesure ont rapporte 245 defauts (73
+//  graves, K-1452..K-1524), 45 agents de reparation en ont repare la quasi-
+//  totalite ; les regles K-1525 sont closes par K-1542. Les tests d'agent
+//  (src/**/__tests__/agenten-<territoire>-*.test.js) prouvent un defaut par
+//  it.fails(...) -- ils PASSENT tant que le defaut vit. Cette sonde-ci n'est
+//  pas un test vitest : elle mesure l'app vivante, elle ne compte aucun
+//  "expected fail".
+//
 //  Usage : node scripts/v10/oeil/r07-a6-repetition-probe.mjs
 // ============================================================
 import puppeteer from "puppeteer-core";
@@ -36,6 +60,7 @@ import { writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
+import process from "node:process";
 import { chromePfad } from "../gemeinsam.mjs";
 import { klick, stabil, text, bild, fehler } from "../fahrer.mjs";
 import { ROLLEN } from "./rollen-konten.mjs";
@@ -81,7 +106,13 @@ let nav = null;
 
 const rapport = { am: new Date().toISOString(), etapes: [] };
 
-function bildSur(nom, page) { return bild(nom, page).catch((e) => { rapport["bild_echec_" + nom] = String((e && e.message) || e); }); }
+// 03.09 (tick oeil-39) : le nom nu partait dans le cwd de l'appelant --
+// meme maladie de chemin relatif que K-0997. Les captures rejoignent le
+// rapport, en ABSOLU, sous docs/AUTOPILOT/V10/.
+const CAPTURES = join(repo, "docs", "AUTOPILOT", "V10");
+function bildSur(nom, page) {
+  return bild(join(CAPTURES, nom), page).catch((e) => { rapport["bild_echec_" + nom] = String((e && e.message) || e); });
+}
 
 function isoDansNJours(n) {
   const d = new Date();
@@ -237,6 +268,45 @@ async function doubleClicSpeichern(page) {
   });
 }
 
+// ============================================================
+//  LE SOL SE REND TOUJOURS (03.09, tick oeil-39). Le nettoyage vivait
+//  dans le try : un sous-test qui jetait (F5 sans side-nav, bouton
+//  "✓ geprüft" introuvable, double bascule incoherente) laissait le type
+//  jetable P-R07-A6-KETTE-PRUEFTYP et ses exemplaires dans le
+//  state:verwaltung de PRODUCTION. Il est desormais appele depuis le
+//  finally, une seule fois, et ce qu'il n'arrive pas a rendre devient un
+//  FAIT du rapport (nettoyage_echec) au lieu d'un silence.
+//  Boucle bornee : au plus un tour par exemplaire lu, jamais "tant qu'il
+//  en reste".
+// ============================================================
+let nettoyageFait = false;
+async function nettoyer(p) {
+  if (nettoyageFait || !p) return;
+  nettoyageFait = true;
+  const etat = await lireStorage(p);
+  if (!etat.typPresent) { rapport.nettoyage = { rien_a_rendre: true }; return; }
+  for (let i = 0; i < etat.exemplaires.length; i++) {
+    const vise = await p.evaluate((typCible) => {
+      const items = [...document.querySelectorAll(".kf-item")]
+        .filter((it) => (it.querySelector(".kf-item-t") || {}).innerText === "📄 " + typCible);
+      const item = items.find((it) => [...it.querySelectorAll("button")].some((b) => (b.innerText || "").trim() === "🗑"));
+      if (!item) return false;
+      [...item.querySelectorAll("button")].find((b) => (b.innerText || "").trim() === "🗑").click();
+      return true;
+    }, TYP_NOM);
+    if (!vise) break;
+    await stabil(p, { minMs: 400 });
+    await p.evaluate(() => {
+      const modal = document.querySelector(".modal-bg .modal");
+      const btn = modal && [...modal.querySelectorAll("button")].find((b) => (b.innerText || "").includes("löschen") || (b.innerText || "").includes("OK"));
+      if (btn && !btn.disabled) btn.click();
+    });
+    await stabil(p, { minMs: 400 });
+  }
+  await supprimerTyp(p);
+  rapport.nettoyage = await lireStorage(p);
+}
+
 let page;
 try {
   const pw = geheimnis();
@@ -352,7 +422,10 @@ try {
   //  sans stabil entre les deux). Attendu : deux bascules reelles ->
   //  retour a l'etat initial (pflicht=false), storage et ecran d'accord.
   // ============================================================
+  // 03.09 : le retour au registre etait clique sans jamais etre lu -- un
+  // clic rate faisait mesurer la bascule Pflicht sur le mauvais ecran.
   const okRetourTypen = await klick("Dokumente & Scheine", { p: page });
+  if (!okRetourTypen) throw new Error("retour au registre 'Dokumente & Scheine' a echoue avant la double bascule");
   await stabil(page, { minMs: 300 });
   const avantBasculeStorage = await lireStorage(page);
   await basculerPflichtUneFois(page);
@@ -372,31 +445,9 @@ try {
     apresDoubleBasculeStorage.typPflicht === avantBasculeStorage.typPflicht
     && boutonEcran === "·" });
 
-  // -------- NETTOYAGE --------
-  const exemplairesRestants = (await lireStorage(page)).exemplaires;
-  for (const ex of exemplairesRestants) {
-    await page.evaluate((typCible, idCible) => {
-      const items = [...document.querySelectorAll(".kf-item")]
-        .filter((it) => (it.querySelector(".kf-item-t") || {}).innerText === "📄 " + typCible);
-      const item = items.find((it) => it.querySelector("button"));
-      if (!item) return false;
-      const btn = [...item.querySelectorAll("button")].find((b) => (b.innerText || "").trim() === "🗑");
-      if (!btn) return false;
-      btn.click();
-      return true;
-    }, TYP_NOM, ex.id);
-    await stabil(page, { minMs: 400 });
-    await page.evaluate(() => {
-      const modal = document.querySelector(".modal-bg .modal");
-      const btn = modal && [...modal.querySelectorAll("button")].find((b) => (b.innerText || "").includes("löschen") || (b.innerText || "").includes("OK"));
-      if (btn && !btn.disabled) btn.click();
-    });
-    await stabil(page, { minMs: 400 });
-  }
-  await supprimerTyp(page);
+  // -------- NETTOYAGE + CONTRE-EPREUVE --------
+  await nettoyer(page);
   await bildSur("r07-a6-04-nettoyage.jpeg", page);
-
-  // -------- CONTRE-EPREUVE --------
   const finalStorage = await lireStorage(page);
   rapport.final_storage = finalStorage;
   rapport.etapes.push({ pas: "contre_epreuve", ok: !finalStorage.typPresent && finalStorage.exemplairesAnzahl === 0 });
@@ -410,6 +461,11 @@ try {
   console.log(JSON.stringify(rapport, null, 2));
   process.exitCode = 1;
 } finally {
+  // 03.09 : le sol se rend meme quand un sous-test a jete plus haut.
+  if (page) {
+    try { await nettoyer(page); }
+    catch (e) { rapport.nettoyage_echec = String((e && e.message) || e); }
+  }
   const cible = join(repo, "docs", "AUTOPILOT", "V10", "R07-A6-REPETITION.json");
   writeFileSync(cible, JSON.stringify(rapport, null, 1), "utf8");
   if (nav) { try { await nav.close(); } catch { /* deja fermee */ } }

@@ -9,13 +9,15 @@
 //  Le système n'entre JAMAIS d'identifiants : c'est la doctrine, et
 //  c'est pourquoi cette fenêtre existe.
 //
+//  Le profil ouvert est celui de `profilPfad()` (gemeinsam.mjs) : le
+//  couloir JOSAN_V10_PROFIL s'il est donne, sinon le profil maitre.
+//
 //  Usage : node scripts/v10/oeil/fenetre-anmeldung.mjs
 // ============================================================
 import puppeteer from "puppeteer-core";
-import { join } from "node:path";
+import { isAbsolute } from "node:path";
 import { mkdirSync } from "node:fs";
-import { homedir } from "node:os";
-import { chromePfad, sitzungImSpeicher, speicherSchluessel } from "../gemeinsam.mjs";
+import { chromePfad, profilPfad, sitzungImSpeicher, speicherSchluessel } from "../gemeinsam.mjs";
 import { nimmWennFrei, gib } from "../moteur/schleuse.mjs";
 
 // Nom unique par processus : deux porteurs du meme nom se rendraient le
@@ -28,7 +30,22 @@ for (const ev of ["exit", "SIGINT", "SIGTERM"]) {
 // USERPROFILE, jamais AppData : une session nee ici doit etre VISIBLE
 // du moteur reel — la virtualisation MSIX (27.08) envoyait le profil
 // d'une fenetre lancee depuis l'app Claude dans un monde parallele.
-const PROFIL = join(homedir(), "JosanV10", "profil");
+//
+// 03.09.2026 — le chemin etait RECOPIE ici (`join(homedir(),"JosanV10",
+// "profil")`) alors que gemeinsam.mjs le porte deja : la copie ignorait
+// JOSAN_V10_PROFIL, donc un mesureur a qui le superviseur donne SON
+// couloir ouvrait quand meme le profil MAITRE — deux navigateurs sur le
+// meme profil, exactement ce que l'ecluse existe pour empecher. Un seul
+// chemin, celui de `profilPfad()`.
+const PROFIL = profilPfad();
+// K-0997 : un profil Chrome se donne TOUJOURS en chemin ABSOLU. Un
+// chemin relatif ne fait pas d'erreur — il fabrique un dossier
+// (« R08/ », « UserswilfrJosanV10profil/ ») a la racine du depot et la
+// session naitrait dans un profil que personne ne retrouve.
+if (!isAbsolute(PROFIL)) {
+  throw new Error(`PROFIL RELATIF REFUSE (K-0997) : « ${PROFIL} ». `
+    + "JOSAN_V10_PROFIL doit porter un chemin ABSOLU, sous ~/JosanV10/couloirs.");
+}
 mkdirSync(PROFIL, { recursive: true });
 
 console.log("FENÊTRE V10 : connecte-toi une fois, puis ferme la fenêtre.");
@@ -61,11 +78,17 @@ await page.goto("https://josan-cockpit.de/", { waitUntil: "domcontentloaded" });
 //  que la fenêtre vit (elle ne peut plus se lire une fois fermée), et la
 //  dernière lecture connue devient le verdict, avec son code de sortie.
 // ============================================================
+//  03.09.2026 — le battement etait de 2 s : une session nee dans les
+//  deux dernieres secondes avant la fermeture n'etait jamais relevee et
+//  la fenetre sortait ROUGE sur un geste REUSSI. Une seconde, et la
+//  derniere erreur de lecture est gardee : un ROUGE doit pouvoir dire
+//  s'il a lu « pas de jeton » ou s'il n'a rien pu lire du tout.
 let derniereLecture = false;
+let derniereErreur = null;
 const battement = setInterval(async () => {
-  try { derniereLecture = sitzungImSpeicher(await speicherSchluessel(page)); }
-  catch { /* page en cours de navigation ou déjà fermée */ }
-}, 2000);
+  try { derniereLecture = sitzungImSpeicher(await speicherSchluessel(page)); derniereErreur = null; }
+  catch (e) { derniereErreur = String((e && e.message) || e).slice(0, 160); }
+}, 1000);
 
 nav.on("disconnected", () => {
   clearInterval(battement);
@@ -74,6 +97,8 @@ nav.on("disconnected", () => {
     process.exit(0);
   }
   console.log("ROUGE · AUCUNE session dans le profil V10 : la fenêtre a été fermée sans connexion aboutie.");
+  if (derniereErreur) console.log("        Dernière lecture impossible : " + derniereErreur);
+  console.log("        Profil lu : " + PROFIL);
   console.log("        Le profil existe mais ne vaut rien pour le moteur — relance cette même commande.");
   process.exit(1);
 });

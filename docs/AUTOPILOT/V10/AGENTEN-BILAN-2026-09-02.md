@@ -2,6 +2,9 @@
 
 Décision de Wilfrid, 02.09 au soir : « lance les agents multiples… ils doivent détecter toutes les erreurs possibles qui sont encore dans l'application… lance les 32 en 1 fois… ma machine supporte tout ». Trente-deux territoires — les six points centraux de l'application, puis les 26 Reviere du programme — chacun confié à un agent Opus 5 qui LIT le code et PROUVE par des tests ; chaque défaut jugé grave passé devant un refutateur Opus qui cherche la garde en amont ou la décision documentée qui le contredirait. Trois orchestrateurs côte à côte, tous les agents en même temps. Aucun agent n'a touché au code de l'application, ni à la production, ni à git.
 
+<!-- 03.09.2026, tick d'adaptation : ce renvoi manquait. Sans lui, un lecteur qui s'arrête au titre part chasser des défauts que 45 agents ont réparés dans la nuit qui a suivi. -->
+> **La suite de cette nuit est en bas de page** — § « La nuit du 02→03.09 : les 45 agents de réparation ». Les 245 défauts ci-dessous sont l'état AU MOMENT DE LA MESURE ; la quasi-totalité a été reprise depuis. Ce qui reste ouvert se compte sur l'arbre, pas ici : `grep -rl "it.fails" src --include="agenten-*.test.js"`.
+
 | | |
 |---|---:|
 | Territoires | 32 |
@@ -15,7 +18,8 @@ Décision de Wilfrid, 02.09 au soir : « lance les agents multiples… ils doive
 | fichiers de test écrits | 85 |
 | mesures « sain » | 362 |
 
-Les tests des agents s'écrivent en `it.fails` : ils PASSENT aujourd'hui parce que l'assertion échoue, et rougiront le jour où quelqu'un répare — ce jour-là on les retourne en `it`. Les rapports détaillés, un par territoire, sont dans `docs/AUTOPILOT/V10/INSTRUIT/AGENTEN/` (hors git).
+<!-- 03.09.2026, tick d'adaptation. L'en-tête d'origine disait « ils PASSENT AUJOURD'HUI […] et rougiront le jour où quelqu'un répare ». Ce jour est venu la même nuit : les 45 agents de réparation ont tourné (§ « La nuit du 02→03.09 » en bas de page). L'ancienne phrase est gardée mot pour mot ci-dessous, elle n'est plus le présent. Mesure de l'arbre au 03.09 : 97 fichiers `agenten-*.test.js`, dont 53 sans un seul `it.fails` et 44 en portant encore 124. -->
+Les tests des agents portent tous le même nom : `src/**/__tests__/agenten-<territoire>-*.test.js`. Ils s'écrivent en `it.fails` — telle était la règle posée le 02.09 : « ils PASSENT aujourd'hui parce que l'assertion échoue, et rougiront le jour où quelqu'un répare — ce jour-là on les retourne en `it` ». Un `it.fails` vert PROUVE donc que le défaut est encore là ; un `it` vert prouve qu'il est réparé. Conséquence pour qui lit un bilan vitest : la suite compte des « expected fail » qui ne sont PAS des rouges — on lit `failed`, jamais `expected fail`, et jamais le total. La suite complète fait ~770 fichiers / ~10 700 tests et tourne en 6 à 10 minutes : un timeout de deux minutes la tue au milieu et n'est pas un rouge non plus. Les rapports détaillés, un par territoire, sont dans `docs/AUTOPILOT/V10/INSTRUIT/AGENTEN/` (hors git), avec les deux listes de réparation `FIX-ARBEITSLISTE.json` (183 fiches) et `FIX-ARBEITSLISTE-2.json` (40 fiches).
 
 ## Par territoire
 
@@ -56,7 +60,8 @@ Les tests des agents s'écrivent en `it.fails` : ils PASSENT aujourd'hui parce q
 
 ## Les 73 graves confirmés
 
-Chacun est au registre (`<Revier>|agenten-…`), fichier:ligne, scénario et preuve.
+<!-- 03.09.2026, tick d'adaptation : la phrase disait « au registre » sans dire OÙ. Relevé sur docs/AUTOPILOT/V10/REGISTER/KONSTATE.jsonl : les 73 occupent exactement K-1452 → K-1524 (73 clefs, aucune manquante), horodatées 2026-09-02T18:3x Z. -->
+Chacun est au registre — `docs/AUTOPILOT/V10/REGISTER/KONSTATE.jsonl`, clefs **K-1452 → K-1524** (une par grave, schlüssel `<Revier>|agenten-…`) — avec fichier:ligne, scénario et preuve.
 
 - **PLAN — La colonne qui decide de la paie (abgerechnet) n'a pas de temoin : ni notification, ni Verlauf** (`src/modules/einsatzsteuerung/logic.js:3141`, règle de fond). Lundi, Anna Müller (A1) est posee et CONFIRMEE sur la Baustelle. Mercredi, l'Einsatzleiter tape « Bernd Krause » dans la colonne abgerechnet de la meme cellule. Sortie mesuree : patch={abgerechnet:"Bernd Krause", abMaId:"B1"}, entfernt="", zugewiesen="". personDerZelle sur la cellule resultante rend B1 — c'est Bernd que la Lohn lira (A11 : la cellule posee est la MERE de la pai *Preuve : src/modules/einsatzsteuerung/__tests__/agenten-plan-abgerechnet-und-homonyme.test.js — « DEFAUT — changer la personne PAYEE ne nomme personne a prevenir » et « *
 - **PLAN — L'echange de deux homonymes est un geste muet : le remplace n'est jamais prevenu** (`src/modules/einsatzsteuerung/logic.js:3143`). Anna Müller (A1, Hambourg) est posee et CONFIRMEE sur la Schicht de mardi. L'Einsatzleiter s'apercoit que c'est l'autre Anna Müller (A2, Breme) qu'il voulait et choisit « Anna Müller · 28195 Bremen » dans la liste k2-manames. Sortie mesuree : patch.maId="A2", zugewiesen="A2", entfernt="". App.jsx:3167 n'appelle donc pas meldeEntfernt : A1 ne recoit JAMAIS « Aus Schicht entfernt *Preuve : src/modules/einsatzsteuerung/__tests__/agenten-plan-abgerechnet-und-homonyme.test.js — « DEFAUT — l'homonyme remplace n'est pas nomme, donc jamais prevenu »*
@@ -132,9 +137,19 @@ Chacun est au registre (`<Revier>|agenten-…`), fichier:ligne, scénario et pre
 - **R12 — n°417 n'est réparé que sur UN des deux chemins de fermeture — la période du §126 ferme sans se nommer** (`src/modules/fuhrpark/logic.js:242`). Anna, période ouverte depuis le 10.09 posée par l'Administrateur. L'Einsatzleiter ouvre une période pour Bruno au 20.09 via « Neue Periode ». La période d'Anna est close — et herkunftText rend « Administrator · 10.09.26 », le MÊME libellé qu'avant la fermeture : le récit de n°417 mot pour mot, sur l'autre chemin. Mesure identique au banc du dépôt : zuordnungPeriodeSpeichern → b *Preuve : src/modules/fuhrpark/__tests__/agenten-r12-periode-spur.test.js ① ② ③ (AssertionError: expected undefined to be 'Einsatzleiter' ; expected 'Administrator · 10.0*
 - **R12 — L'échelier TÜV n'a pas de plancher, et le titre de la cloche ment sur son propre texte** (`src/modules/fuhrpark/logic.js:684`, règle de fond). tuevBis = 2024-09-02, now = 2026-09-02 → [{60,-730},{30,-730},{7,-730}]. Le Fuhrpark-Manager et la Chefin reçoivent, pour la MÊME voiture, un message intitulé « TÜV-Termin planen » en priorité NORMALE dont le corps dit « TÜV ist ABGELAUFEN (2024-09-02) ». Même résultat pour un TÜV expiré d'un seul jour. *Preuve : src/modules/fuhrpark/__tests__/agenten-r12-tuev-stufen.test.js ① ② ③ ④ (AssertionError: expected [{stufe:60,tage:-730},…(2)] to have a length of 1 but got 3 ; e*
 
-## Les 59 questions de règle — Wilfrid tranche
+<!-- 03.09.2026, tick d'adaptation : le titre disait « Wilfrid tranche » (à venir). Il a tranché le soir même. K-1525 ouvre le dossier des 59 en une seule clef (« une clef par question coûterait un tick par nuit pour rien ») ; K-1542 le clôt à 21 h : « WILFRID A TRANCHE LES 59 EN UNE FOIS — pour toutes les questions tu vas suivre tes recommandations, elles sont toutes justes ». Le titre est mis à jour, la liste est gardée entière. -->
+## Les 59 questions de règle — TRANCHÉES le 02.09 à 21 h (K-1525 ouvert → K-1542 clos)
 
 Un agent n'a pas le droit de décider de l'argent ni d'une règle de fond. Ce sont des faits mesurés dont la CORRECTION est un choix.
+
+Wilfrid a tranché les 59 **en une fois**, en retenant TOUTES les recommandations (« elles sont toutes justes »). La décision retenue de chaque question est portée fiche par fiche dans `INSTRUIT/AGENTEN/FIX-ARBEITSLISTE.json` (champ `regle_retenue`, 38 fiches de règle) et `-2.json` (champ `consigne`, 16 fiches) — 54 fiches de règle au total, les cinq autres questions étant rangées avec leur défaut. Le plus souvent la décision est « bug franc : réparer comme la recommandation de la page des 59 » ; quelques-unes portent une règle écrite, par exemple :
+
+- **le repli sur `master` est mort** — « un compte sans rôle connu ne retombe JAMAIS sur master : repli sur le rôle le moins puissant (un profil vide, sans vue), et le dire à l'écran ». Même règle pour une valeur de `drole` inconnue. C'est ce qui donne, ce soir, l'ouverture sur « konto » avec `KEIN_PROFIL_TEXT` au lieu du menu master ;
+- **l'OCR hors borne ne substitue rien** — « au-delà de la borne de plausibilité : champ vide et mention "à vérifier", jamais de substitution par un autre montant » (le défaut R15 des tickets > 500 € ci-dessus) ;
+- **pas de ratio sur zéro tête** — « sans tête, la carte n'affiche pas "je Kopf" : elle affiche le loyer entier avec le mot "Miete" ou un tiret, jamais un ratio sur zéro ».
+
+<!-- 03.09.2026 : piège de lecture relevé en confrontant les fiches au code réparé. Le numéro Q est PAR CLUSTER, pas global — `Q27` désigne l'OCR au-dessus de 500 € dans src/modules/kraftstoff/logic.js:380 ET le label « TÜV abgelaufen » des <select> dans src/modules/fuhrpark/logic.js:60 ; `Q25` désigne les litres/euros de src/modules/fahrgemeinschaft/logic.js:660 ET la fonction plus jamais pré-choisie de src/legacy/App.jsx:3188. Un « Q… » nu ne suffit donc pas à nommer une décision. -->
+> **Comment citer une question.** Le champ `q` des deux listes est un rang DANS SON CLUSTER (champ `cluster` de la même fiche), pas un numéro global : deux clusters portent le même `Q27`. Une citation qui tient s'écrit `Q27 · kraftstoff` ou `Q27 · fuhrpark`, jamais `Q27` seul.
 
 - **PLAN — La colonne qui decide de la paie (abgerechnet) n'a pas de temoin : ni notification, ni Verlauf** (`src/modules/einsatzsteuerung/logic.js:3141`, haute, confirmé). `if (!nurLesen && f === "gemeldet") { ... }` enferme le calcul de QUI PART / QUI ARRIVE (entfernt, zugewiesen) dans le seul champ `gemeldet`. Le second champ de nom, `abgerechnet`, est pourtant celui que `personDerZelle` fait PRIMER (« la personne EFFECTIVE de la ligne », logic.js:41) et il est edit
 - **PLAN — Le materiel du jour supprime survit au jour : orphelin dans b.mat** (`src/legacy/App.jsx:2714`, haute, refuté). delSchichtAusfuehren vide days[d], titles[d] et toutes les cellules perDay[d], mais ne touche JAMAIS z.mat. Or le materiel du plan est date : addMat pousse {tag:d,...} (App.jsx:3186) et tout le reste de l'app le relit par m=>(+(m.tag??0))===d. Le code connait le risque et l'ecrit deux lignes plus ha
@@ -144,7 +159,8 @@ Un agent n'a pas le droit de décider de l'argent ni d'une règle de fond. Ce so
 - **ROLLEN — Le compte qu'on retrograde devient Administrator** (`src/lib/roles.js:462`, haute, refuté). `droleListe` finit par `return out.length ? out : ["master"];`. Le repli n'est pas neutre : c'est le role le plus puissant de la maison. App.jsx:452-455 s'en sert deux fois de suite : `let start=account.drole||droleList[0]||"master";` puis `if(!droleList.includes(start))start=droleList[0]||"master";
 - **ZEIT — Le mois d'une semaine est celui de son lundi : six jours de septembre payés sur le budget carburant d'août** (`src/legacy/App.jsx:6279`, moyenne). `const monthRows=(mk)=>rowsAll.filter(r=>r.monday&&monthKey(r.monday)===mk);` (KraftstoffView), avec sa liste de mois App.jsx:6264 `data.weeks.map(w=>{const m=revDate(w.monday);return m?monthKey(m):null;})`. monthKey (dates.js:128) est correcte ; ce qui est faux est la date qu'on lui donne — le LUND
 - **ZEIT — Le radar de repos ArbZG ajoute 24 heures fixes à une nuit qui en dure 25 : la fin du poste de nuit recule d'une heure** (`src/lib/woche.js:595`, haute, refuté). `if(en<=s)en=new Date(en.getTime()+86400000);` dans ruheVerstoesse (le Ruhezeit-Radar V11, seuil 11 h ArbZG), après `const s=new Date(d.getTime()+a*60000);let en=new Date(d.getTime()+b*60000);` (l.594). Le « jour suivant » est écrit en millisecondes FIXES. L'autorité de la maison ne fait jamais cela
-- **SPUR — Quinze repositories ecrivent sans temoin, et la garde du n°158 n'en surveille que deux** (`src/__tests__/n158-kein-akt-ohne-spur.test.js:153`, haute, refuté). La clause ⑦ du n°158 (« aucune nouvelle ecriture muette ne s'ajoute ») ne lit que modules/material/repository.js et modules/verwaltung/repository.js. Le meme detecteur applique aux 23 repositories trouve des ecritures sans trace dans : fuhrpark 20, kraftstoff 14, koordination 11 (todoLoeschen:174, z
+<!-- 03.09.2026, tick d'adaptation : cet énoncé raconte un état disparu dans la nuit. Relu à la source, `src/__tests__/n158-kein-akt-ohne-spur.test.js` balaie maintenant TOUS les modules (`balayeAlleRepositories` lit `../modules/<mod>/repository.js` pour chaque dossier de src/modules) et la dette est NOMMÉE dans une table `BEKANNT` module par module (material, verwaltung, abschluss, anschlaege, antraege, bestaetigung, …), la garde interdisant d'AJOUTER une écriture muette non déclarée (l.244). Le titre reste, il date le constat ; la phrase qui suit dit l'état d'aujourd'hui. -->
+- **[ÉLARGI DEPUIS — voir la note ci-dessus] SPUR — Quinze repositories ecrivent sans temoin, et la garde du n°158 n'en surveille que deux** (`src/__tests__/n158-kein-akt-ohne-spur.test.js:153`, haute, refuté). La clause ⑦ du n°158 (« aucune nouvelle ecriture muette ne s'ajoute ») ne lit que modules/material/repository.js et modules/verwaltung/repository.js. Le meme detecteur applique aux 23 repositories trouve des ecritures sans trace dans : fuhrpark 20, kraftstoff 14, koordination 11 (todoLoeschen:174, z
 - **SPUR — Un identifiant brut occupe encore la case QUI (0c5fz6o), contre la promesse du n°159** (`src/lib/verlauf.js:95`, basse). La garde ne rejette que les libelles de role (`return ROLLEN_WORTE.has(s.toLowerCase()) ? null : s;`). L'en-tete du n°159 range pourtant « un identifiant brut (0c5fz6o, p99mdwp) » parmi ce qui n'est PAS une personne, et promet que ce qui n'est pas une personne s'efface au profit de l'acteur de sessi
 - **R03 — Le 15 tombe un jour trop tot : l'echeance du Vorschuss se calcule sur le jour de Greenwich, pas sur celui de Berlin** (`src/modules/antraege/logic.js:72`, moyenne). `const s = String(datumIso || "").slice(0, 10);` puis `if (+m[3] > 15) { monat++; ... }` (ligne 76). Ce qu'on donne a `abzugFaelligkeit` n'est pas une date mais un horodatage UTC : antraege/repository.js:215 (`neu.abzugFaellig = abzugFaelligkeit(jetztIso)`) et :328. Decouper dix caracteres d'un horo
 - **R04 — La relance d'AU ne clot jamais un dossier : sept mois apres, meme etage « kritisch »** (`src/modules/abwesenheit/logic.js:208`, basse). krankOhneAU ne regarde ni le contrat ni la fin de l'arret : il rend toute Krankmeldung genehmigt sans fileId, avec le plus haut etage atteint, sans jamais dire qu'un dossier n'est plus rattrapable ni le ranger. L'information existe pourtant sur la ligne (`bis`), et periodenStatus sait dire « vorbei 
@@ -377,3 +393,52 @@ Non soumis au refutateur (temps). Ils sont dans les rapports de territoire et da
 - R11 · moyenne · Le refus du formulaire ment sur son motif (« 12,50 » accusé d'être négatif) (`src/modules/material/logic.js:462`)
 - R12 · moyenne · Le compteur peut RECULER entre deux protocoles (aucune relecture du précédent) (`src/modules/fuhrpark/logic.js:651`)
 - R12 · moyenne · Une période fermée AVANT d'avoir commencé : bis < von, écrit en silence (`src/modules/fuhrpark/logic.js:242`)
+
+<!-- 03.09.2026, tick d'adaptation « doc-AGENTEN-BILAN-2026-09-02 ». Ce bilan s'arrêtait sur la mesure : 245 défauts posés, rien de réparé. La même nuit, 45 agents de réparation ont tourné hors du moteur. Un bilan qui s'arrête à la veille de sa propre suite envoie le prochain lecteur chercher des défauts déjà morts : la suite est écrite ici, chiffrée sur l'arbre tel qu'il est au 03.09, sans rien effacer de ce qui précède. -->
+## La nuit du 02→03.09 : les 45 agents de réparation
+
+Les 32 agents de mesure n'ont rien réparé — c'était leur consigne. Dans la même nuit, **45 agents de réparation** ont repris les 245 défauts, à partir de deux listes de travail écrites depuis ce bilan :
+
+| | | |
+|---|---:|---|
+| `INSTRUIT/AGENTEN/FIX-ARBEITSLISTE.json` | 183 fiches | 62 hautes · 100 moyennes · 21 basses — dont 38 portant une règle tranchée (`regle_retenue`) |
+| `INSTRUIT/AGENTEN/FIX-ARBEITSLISTE-2.json` | 40 fiches | 39 hautes · 1 moyenne — dont 16 portant une règle (`consigne`) |
+
+Chaque fiche garde `cluster`, `q`, `revier`, `fichier`, `ligne`, `gravite`, `description`, `scenario`, `preuve` — c'est-à-dire le défaut de ce bilan, plus la décision de Wilfrid quand il y en avait une.
+
+### Ce que l'arbre en dit, mesuré au 03.09
+
+Compté sur `src/`, pas rapporté :
+
+| | |
+|---|---:|
+| Fichiers `agenten-*.test.js` dans `src/` | 97 |
+| … sans un seul `it.fails` (le défaut est réparé, le banc est retourné en `it`) | 53 |
+| … portant encore au moins un `it.fails` | 44 |
+| `it.fails` restants, tous fichiers confondus | 124 |
+
+La quasi-totalité des défauts a donc été reprise, et le reste est nommé par un `it.fails` vivant : **la liste de ce qui reste ne se demande à personne, elle se compte** — `grep -rl "it.fails" src --include="agenten-*.test.js"`.
+
+### Ce qui a changé dans l'app cette nuit, et qu'une sonde doit savoir
+
+Les réparations ont laissé leur récit dans le code, à la date et au numéro de question (`// … 02.09.2026, agents — Q…`). Les faits d'écran qui touchent une sonde :
+
+- **la fonction n'est plus pré-choisie** à « + Mitarbeiter » : la ligne naît vide, plus de `FUNKTIONEN[0]` (« 100 SI ») hérité de l'ordre de la liste, et la carte affiche « (offen) » / « — » quand rien n'est choisi (`src/legacy/App.jsx:3188`, Q25 · app). Une sonde qui attendait « 100 SI » sur une ligne neuve lit maintenant du vide, et ce vide est le comportement JUSTE ;
+- **le TÜV expiré se dit aussi là où personne ne conduit** : les `<select>` de Kfz-Kosten, Versicherung et Ereignisse rendent le véhicule expiré avec « — ⚠ TÜV abgelaufen » accolé à son label (`src/modules/fuhrpark/logic.js:60`, `TUEV_ABGELAUFEN_MARKE`, Q27 · fuhrpark). Rien n'est REFUSÉ là — seul `fahrzeugNutzungssperre` refuse, sur les surfaces qui mettent quelqu'un au volant ;
+- **un profil inconnu n'ouvre plus le menu master** : il ouvre « konto » avec `KEIN_PROFIL_TEXT`. C'est l'application des règles retenues sur le repli `master` (Q06 · rollen, Q41 · R23) ;
+- **l'écran de connexion passe ses chaînes par `tt`** (six langues) ;
+- **la garde du n°158** (écritures sans Verlauf) balaie désormais TOUS les repositories, dette déclarée dans une table `BEKANNT` — voir la note en tête du § des questions de règle ;
+- **deux migrations sont posées le 02.09** : `20260902180000_n403_suite_schreibrecht.sql` (droit d'écrire `state:verwaltung`) et `20260902190000_q23_lohn_lesen_einsatzleitung.sql` (l'Einsatzleitung lit la paie). `supabase/migrations/` en compte **53**, et c'est le chiffre que tient la garde. Une migration nommée s'applique par `scripts/v10/balayage/migration-anwenden.mjs`.
+
+### Les trois pièges qui font qu'on relit ce bilan de travers
+
+<!-- 03.09.2026 : les trois erreurs de lecture rencontrées en confrontant ce bilan à l'arbre. Elles sont écrites ici parce qu'elles ne se voient pas dans les chiffres. -->
+
+1. **« expected fail » n'est pas un rouge.** La convention `it.fails` en fabrique par construction. Un bilan vitest se lit sur `failed`, jamais sur le total, jamais sur `expected fail`. Et la suite complète (~770 fichiers, ~10 700 tests) tourne en 6 à 10 minutes : un timeout taillé pour deux minutes la coupe et ne prouve rien.
+2. **`Q…` est un rang dans son cluster**, pas un numéro global : `Q25 · app` (la fonction pré-choisie) et `Q25 · fahrgemeinschaft` (les litres arrondis) sont deux questions différentes ; idem `Q27 · kraftstoff` (l'OCR au-dessus de 500 €) et `Q27 · fuhrpark` (le label TÜV).
+3. **Le mois courant se lit à l'horloge, jamais dans ce document.** Les dates écrites ici (02.09.2026, les scénarios en août) sont un procès-verbal : elles ne se recopient pas dans une sonde. La barre des mois porte TOUJOURS le mois courant (K-1417) ; une sonde recule dans les mois par l'outil partagé `scripts/v10/schirm/lohn-monat-suchen.mjs` (`monatMitZeileSuchen`, `monatSuchenNachLabel`), et le banc `src/__tests__/v10.keine-sonde-friert-ein-datum-ein.test.js` refuse toute sonde qui gèlerait une date en dur. De même, un profil Chrome se donne TOUJOURS en chemin ABSOLU sous `~/JosanV10/couloirs` — les chemins relatifs ont fabriqué `R08/` et `UserswilfrJosanV10profil/` à la racine du dépôt (K-0997).
+
+### Ce que ce bilan ne peut pas dire
+
+- Il ne dit pas, défaut par défaut, LEQUEL des 245 est réparé : les fiches de réparation ne portent pas d'état final, et l'unique preuve mécanique est le `it.fails` encore vivant (44 fichiers, 124 assertions). Le compte exact par territoire demande de rejouer les 97 fichiers `agenten-*` et de lire, pour chacun, `failed` et `expected fail` séparément.
+- Il ne dit rien de ce que les réparations donnent À L'ÉCRAN, en production : « (offen) » sur la carte, « — ⚠ TÜV abgelaufen » dans les trois `<select>`, l'ouverture sur « konto » d'un profil inconnu et les six langues de l'écran de connexion sont lues ici DANS LE CODE. Leur preuve d'écran appartient aux sondes du couloir A.

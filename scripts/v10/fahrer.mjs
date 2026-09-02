@@ -19,13 +19,67 @@
 //
 //  Le profil vient de l'environnement (JOSAN_V10_PROFIL) : en pool,
 //  chaque mesureur a son couloir et ne vole la session de personne.
+//
+//  ── MISE A JOUR 03.09.2026 (nuit des agents) ─────────────────────────
+//  Ce que la nuit a appris a l'INSTRUMENT, et que ce pilote applique :
+//  · 32 agents de mesure ont rapporte 245 defauts (73 graves confirmes,
+//    K-1452..K-1524 ; dossier des regles K-1525 clos par K-1542, toutes
+//    recommandations retenues). Les tests des agents s'appellent
+//    src/**/__tests__/agenten-<territoire>-*.test.js et prouvent un defaut
+//    par `it.fails(...)` : la suite compte donc des « expected fail » qui
+//    NE SONT PAS des rouges — qui lit un bilan vitest doit les soustraire.
+//  · AUCUNE DATE EN DUR ICI, et il ne doit jamais y en avoir : ce pilote
+//    ne connait ni mois ni jour. Une sonde qui parle du « mois courant »
+//    le lit a l'horloge (banc v10.keine-sonde-friert-ein-datum-ein), et
+//    une sonde du Lohn CHOISIT SON MOIS AVANT DE LIRE, par
+//    scripts/v10/schirm/lohn-monat-suchen.mjs (monatMitZeileSuchen /
+//    monatSuchenNachLabel) — la barre des mois ne porte que les mois qui
+//    comptent une Schicht, plus le mois courant (K-1417). Le pilote rend
+//    un ecran, jamais un mois : il n'y a rien a dupliquer ici.
+//  · Trois defauts de l'instrument repares ci-dessous, tous de la meme
+//    famille — l'instrument qui se tait au lieu de dire qu'il n'a pas
+//    mesure : le jeton CHROME garde apres un demarrage rate, le sol
+//    jamais rendu qui passait quand meme a la mesure, et le profil donne
+//    en chemin relatif (K-0997).
 // ============================================================
 import puppeteer from "puppeteer-core";
+import { isAbsolute, join } from "node:path";
+import { homedir } from "node:os";
 import { chromePfad, profilPfad, menueBereit } from "./gemeinsam.mjs";
 import { nimmWennFrei, gib } from "./moteur/schleuse.mjs";
 
 const BASE = "https://josan-cockpit.de";
 let nav = null, page = null;
+let bodenMenue = null, bodenProfil = null;
+
+/** Les erreurs de console du tick — un ecran n'est jamais juge sans elles.
+ *
+ *  03.09 : la liste est BORNEE. Une page qui boucle sur une erreur (React
+ *  qui re-rend en echec) en poussait des milliers ; le rapport devenait
+ *  illisible et le worker gonflait. On garde les 500 premieres — les
+ *  suivantes sont COMPTEES, jamais jetees en silence : un rapport qui
+ *  omet sans le dire vaut un rapport faux. */
+export const fehler = [];
+const FEHLER_MAX = 500;
+let fehlerVerworfen = 0;
+const fehlerNotieren = (t) => {
+  if (fehler.length < FEHLER_MAX) fehler.push(t);
+  else if (++fehlerVerworfen === 1) fehler.push(`… PLAFOND ${FEHLER_MAX} LIGNES ATTEINT — la suite est comptee, voir fehlerUeberzahl()`);
+};
+/** Combien de lignes de console n'ont pas ete gardees (0 = rien n'a manque). */
+export const fehlerUeberzahl = () => fehlerVerworfen;
+
+/** LE COULOIR EST TOUJOURS ABSOLU (K-0997). Un JOSAN_V10_PROFIL relatif
+ *  (« R08 ») faisait naitre R08/ et UserswilfrJosanV10profil/ a la RACINE
+ *  du depot, selon le repertoire courant du worker — deux dossiers fantomes
+ *  ramasses a la main. `profilPfad()` (gemeinsam.mjs, lecture seule pour
+ *  moi) rend la variable telle quelle : on l'ancre ICI, sous
+ *  ~/JosanV10/couloirs, avant de la confier a Chrome. */
+function couloirAbsolu() {
+  const p = profilPfad();
+  if (isAbsolute(p)) return p;
+  return join(homedir(), "JosanV10", "couloirs", p.replace(/^[.\\/]+/, "").replace(/^couloirs[\\/]/, ""));
+}
 
 // LE NOM QUI TIENT L'ECLUSE. Unique par processus : deux mesureurs qui
 // s'appelleraient tous deux « fahrer » se rendraient le verrou l'un de
@@ -67,17 +121,33 @@ export async function ecran({ neu = false, viewport = { width: 1600, height: 110
         + "elle n'a pas ete jouee.");
     }
     jetonChrome = true;
-    nav = await puppeteer.launch({
-      executablePath: chromePfad(), headless: "new",
-      userDataDir: profilPfad(),
-      args: ["--no-first-run", "--no-sandbox",
-      // 29.08 — un couloir est JETABLE : il ne doit rien telecharger ni
-      // rien garder. Sans ces drapeaux il gonflait a 100 Mo par mesure.
-      "--disable-gpu", "--disable-component-update", "--disk-cache-size=1", "--media-cache-size=1", "--disable-features=OptimizationHints,MediaRouter"], defaultViewport: viewport,
-    });
+    // 03.09 — LE JETON RENDU AUSSI QUAND CHROME NE S'OUVRE PAS. Mesure :
+    // `jetonChrome = true` precede le lancement (il le faut : un Chrome
+    // a moitie ne doit pas rester hors ecluse), mais si `launch` leve
+    // — binaire introuvable, couloir deja tenu par un Chrome zombie,
+    // memoire — le jeton restait pris pour toute la vie du worker (jusqu'a
+    // 75 min), pendant que le tick continuait a LIRE DU CODE. Les cinq
+    // autres mesureurs attendaient un navigateur qui n'existait pas.
+    // On rend donc le bien partage sur le champ, et on relaie l'erreur.
+    try {
+      nav = await puppeteer.launch({
+        executablePath: chromePfad(), headless: "new",
+        // K-0997 : ABSOLU, toujours (voir couloirAbsolu ci-dessus).
+        userDataDir: couloirAbsolu(),
+        args: ["--no-first-run", "--no-sandbox",
+        // 29.08 — un couloir est JETABLE : il ne doit rien telecharger ni
+        // rien garder. Sans ces drapeaux il gonflait a 100 Mo par mesure.
+        "--disable-gpu", "--disable-component-update", "--disk-cache-size=1", "--media-cache-size=1", "--disable-features=OptimizationHints,MediaRouter"], defaultViewport: viewport,
+      });
+    } catch (e) {
+      nav = null;
+      if (jetonChrome) { try { gib("CHROME", MOI); } catch { /* la maison a disparu */ } jetonChrome = false; }
+      throw new Error("PAS PU OUVRIR LE NAVIGATEUR (couloir " + couloirAbsolu() + ") : " + String(e && e.message ? e.message : e)
+        + " — depose cette rubrique en art:'konstat', jamais en art:'bericht' : elle n'a pas ete jouee.");
+    }
     [page] = await nav.pages();
-    page.on("console", (m) => { if (m.type() === "error") fehler.push(m.text().slice(0, 300)); });
-    page.on("pageerror", (e) => fehler.push("PAGEERROR " + String(e).slice(0, 300)));
+    page.on("console", (m) => { if (m.type() === "error") fehlerNotieren(m.text().slice(0, 300)); });
+    page.on("pageerror", (e) => fehlerNotieren("PAGEERROR " + String(e).slice(0, 300)));
   }
   // `menueBereit` decide sur « pas de side-nav = ecran de choix » — vrai
   // pendant DEUX ecrans distincts et successifs : le splash « WIRD
@@ -98,7 +168,21 @@ export async function ecran({ neu = false, viewport = { width: 1600, height: 110
   // plus longtemps n'y change rien : ce n'est pas de la lenteur, c'est un
   // chargement MORT — le meme piege que le port ouvert qui ne prouve pas
   // un navigateur vivant. On RECHARGE, jusqu'a trois fois.
+  //
+  // 03.09 — ET SI LE SPLASH NE FINIT JAMAIS, ON LE DIT. Avant : au bout des
+  // trois rechargements, `bereit` restait faux et on passait QUAND MEME a
+  // `menueBereit` puis a la mesure. La sonde lisait alors « JOSAN | COCKPIT |
+  // WIRD GELADEN », n'y trouvait ni son bouton ni son libelle, et deposait un
+  // ROUGE au nom de l'application — la faute exacte que K-1414 a nommee de
+  // l'autre bout (une cecite d'instrument prise pour un defaut). Un splash
+  // mort n'est jamais un ecran mesurable : personne ne peut avoir besoin de
+  // le mesurer, donc on leve, et la rubrique repart dans la file.
+  //
+  // Le `catch` de lecture ne se contente plus de rendre false : il RETIENT
+  // sa cause (contexte detruit par une renavigation, frame detachee), pour
+  // que le message final nomme ce qui s'est passe au lieu d'un « pas pret ».
   let bereit = false;
+  let lesefehler = null;
   for (let versuch = 0; versuch < 3 && !bereit; versuch++) {
     await page.goto(BASE + "/", { waitUntil: "domcontentloaded" });
     for (let i = 0; i < 40; i++) {
@@ -106,18 +190,40 @@ export async function ecran({ neu = false, viewport = { width: 1600, height: 110
         const t = document.body.innerText || "";
         if (t.includes("WIRD GELADEN")) return false;
         return !!document.querySelector(".side-nav") || !!document.querySelector("button.pw-tile");
-      }).catch(() => false);
+      }).catch((e) => { lesefehler = String(e && e.message ? e.message : e).slice(0, 200); return false; });
       if (pret) { bereit = true; break; }
       await new Promise((r) => setTimeout(r, 500));
     }
   }
-  await menueBereit(page, 45, profil);
+  if (!bereit) {
+    const vu = await page.evaluate(() => (document.body.innerText || "").slice(0, 200)).catch(() => "(illisible)");
+    await schliessen();
+    throw new Error("PAS PU MESURER A L'ECRAN : apres trois rechargements en 60 s, "
+      + BASE + " n'a rendu ni menu (.side-nav) ni porte de profil (button.pw-tile). "
+      + `Ce que l'ecran montrait : « ${vu.replace(/\s+/g, " ").trim()} »`
+      + (lesefehler ? ` ; derniere erreur de lecture : ${lesefehler}` : "")
+      + ". Depose cette rubrique en art:'konstat' (elle reviendra dans la file), jamais en art:'bericht' : "
+      + "elle n'a pas ete jouee, et l'ecran vide est une cecite de l'instrument, pas un defaut de l'app.");
+  }
+
+  // 03.09 — LE SOL EST UN FAIT, PAS UNE ESPERANCE. `menueBereit` REND un
+  // booleen, et ce retour etait jete : quand le menu ne venait pas (porte de
+  // profil restee fermee, ou profil demande inconnu — Q06/Q41 : l'app ouvre
+  // alors « konto » avec KEIN_PROFIL_TEXT et JAMAIS le menu master), `ecran()`
+  // rendait la page de la porte comme si c'etait l'ecran demande. On garde le
+  // fait pour que la sonde puisse le DIRE (`bodenGelegt()`), sans lever : une
+  // sonde a le droit de mesurer exactement cette porte-la.
+  bodenMenue = await menueBereit(page, 45, profil);
+  bodenProfil = profil;
   await stabil(page);
   return page;
 }
 
-/** Les erreurs de console du tick — un ecran n'est jamais juge sans elles. */
-export const fehler = [];
+/** Le sol sous la derniere mesure : le menu est-il venu, et pour quel profil.
+ *  `menue:false` ne veut pas dire « l'app est cassee » — un profil sans role
+ *  ouvre « konto » avec KEIN_PROFIL_TEXT (Q06/Q41). Il veut dire : ce que tu
+ *  vas lire n'est PAS le menu, dis-le dans ton rapport. */
+export const bodenGelegt = () => ({ menue: bodenMenue, profil: bodenProfil });
 
 /** ATTENDRE QUE L'ECRAN SE TAISE : deux lectures consecutives de meme
  *  longueur, non nulle. Rend ce qu'il a attendu et ce qu'il a lu, pour
@@ -125,21 +231,44 @@ export const fehler = [];
  *  l'ecran qui n'a pas encore commence a se rendre — sans lui, un corps
  *  vide serait « stable » a zero et on mesurerait le neant. */
 export async function stabil(p = page, { maxS = 30, minMs = 800 } = {}) {
+  p = dieSeite(p, "stabil");
   const t0 = Date.now();
   await new Promise((r) => setTimeout(r, minMs));
   let avant = -1, calme = 0;
-  for (let i = 0; i < maxS && calme < 2; i++) {
-    const n = await p.evaluate(() => document.body.innerText.length).catch(() => -1);
+  // 03.09 — DEUX BORNES, ET LA CAUSE NOMMEE.
+  // ① `maxS` comptait des TOURS, pas des secondes : chaque tour paie en plus
+  //    la lecture de la page, et un « plafond de 30 s » en coutait souvent 40
+  //    a 50 — de quoi faire mourir au timeout la sonde qui tenait l'ecluse.
+  //    L'horloge borne desormais le plafond pour de bon (le compte de tours
+  //    reste, il ne peut plus mentir a lui seul).
+  // ② `.catch(() => -1)` avalait la cause : l'ecran qui renavigue detruit le
+  //    contexte, et la sonde lisait « ruhig:false » sans savoir pourquoi.
+  const bis = t0 + maxS * 1000;
+  let grund = null;
+  for (let i = 0; i < maxS && calme < 2 && Date.now() < bis; i++) {
+    const n = await p.evaluate(() => document.body.innerText.length)
+      .catch((e) => { grund = String(e && e.message ? e.message : e).slice(0, 160); return -1; });
     calme = (n === avant && n > 0) ? calme + 1 : 0;
     avant = n;
     if (calme < 2) await new Promise((r) => setTimeout(r, 1000));
   }
-  return { wartete_ms: Date.now() - t0, laenge: avant, ruhig: calme >= 2 };
+  return { wartete_ms: Date.now() - t0, laenge: avant, ruhig: calme >= 2, ...(grund ? { grund } : {}) };
+}
+
+/** L'ECRAN AVANT LE GESTE. 03.09 : `p = page` vaut `null` tant que `ecran()`
+ *  n'a pas ete appele, et le geste mourait sur « Cannot read properties of
+ *  null (reading 'evaluate') » — une phrase qui n'apprend rien a qui relit un
+ *  rapport a 3 h du matin. On nomme la cause. */
+function dieSeite(p, geste) {
+  if (p) return p;
+  throw new Error(`${geste}() a ete appele sans ecran : appelle d'abord \`await ecran()\` `
+    + "(le pilote garde UN navigateur pour tout le tick, il n'en ouvre pas un par geste).");
 }
 
 /** Clique le premier element CLIQUABLE portant ce texte, puis attend que
  *  l'ecran se taise — jamais un delai fixe apres un clic. */
 export async function klick(txt, { genau = false, p = page } = {}) {
+  p = dieSeite(p, "klick");
   const ok = await p.evaluate((txt, genau) => {
     const els = [...document.querySelectorAll("button, a, [role=button], [role=tab], li, div[onclick], summary, label")]
       .filter((e) => {
@@ -159,9 +288,9 @@ export async function klick(txt, { genau = false, p = page } = {}) {
 /** Le texte reellement rendu, en entier — JAMAIS tronque (28.08 : une
  *  lecture des 4000 premiers signes faisait passer le menu de `master`
  *  pour vide, et la sonde criait une regression inexistante). */
-export const text = (p = page) => p.evaluate(() => document.body.innerText);
+export const text = (p = page) => dieSeite(p, "text").evaluate(() => document.body.innerText);
 
-export const bild = (datei, p = page) => p.screenshot({ path: datei, type: "jpeg", quality: 70 });
+export const bild = (datei, p = page) => dieSeite(p, "bild").screenshot({ path: datei, type: "jpeg", quality: 70 });
 
 /** Le sol rendu du navigateur : a appeler a la fin du tick.
  *
@@ -172,9 +301,18 @@ export const bild = (datei, p = page) => p.screenshot({ path: datei, type: "jpeg
  *  le monde. Le verrou orphelin finirait par se reprendre seul, mais 25
  *  minutes perdues sont 25 minutes perdues. */
 export async function schliessen() {
-  if (nav) { try { await nav.close(); } catch { /* deja fermee */ } }
-  nav = null; page = null;
-  if (jetonChrome) { gib("CHROME", MOI); jetonChrome = false; }
+  // 03.09 — LE JETON SE REND MEME SI LA FERMETURE ECHOUE. `nav.close()` qui
+  // leve autrement que par un rejet (jamais vu, mais rien ne l'interdit)
+  // sautait les trois lignes suivantes et gardait l'ecluse : d'ou le
+  // `finally`. C'est la meme regle que partout ailleurs cette nuit — ce
+  // qu'on a pris, on le rend TOUJOURS, pas seulement sur le chemin heureux.
+  try {
+    if (nav) { try { await nav.close(); } catch { /* deja fermee */ } }
+  } finally {
+    nav = null; page = null;
+    bodenMenue = null; bodenProfil = null;
+    if (jetonChrome) { try { gib("CHROME", MOI); } catch { /* la maison a disparu */ } jetonChrome = false; }
+  }
 }
 
 // LE JETON RENDU MEME QUAND LE TICK MEURT MAL. `exit` couvre la fin

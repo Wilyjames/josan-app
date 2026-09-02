@@ -20,7 +20,15 @@
 //
 //  Usage : node scripts/v10/oeil/profil-couloir.mjs <nom>   (ex. R7)
 //  Sortie : le CHEMIN du couloir sur stdout, rien d'autre — la serie le
-//           passe au worker par JOSAN_V10_PROFIL.
+//           passe au worker par JOSAN_V10_PROFIL. Tout le reste (avis,
+//           refus, motifs) part sur stderr : stdout est un chemin, pas un
+//           journal.
+//
+//  K-0997 — CE CHEMIN EST ABSOLU, ET IL DOIT LE RESTER. Un appelant qui
+//  reconstruit un chemin RELATIF a fabrique des profils la ou il se
+//  trouvait : un dossier `R08/` et un `UserswilfrJosanV10profil/` sont nes
+//  a la racine du depot. Le couloir se donne toujours tel qu'il sort d'ici,
+//  sous ~/JosanV10/couloirs, jamais recompose ailleurs.
 // ============================================================
 import { cpSync, mkdirSync, existsSync, rmSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -77,14 +85,42 @@ balayeOrphelins(COULOIR);
 
 // Le couloir se REFAIT a chaque appel : une session fraiche du maitre,
 // jamais un etat qui a derive tout seul depuis hier.
-rmSync(COULOIR, { recursive: true, force: true });
+// 03.09 : un Chrome encore vivant DANS ce couloir tient ses fichiers, et
+// rmSync jette alors un EBUSY brut. Le motif se dit — un couloir qu'on n'a
+// pas pu refaire porte peut-etre la session d'hier, et le mesureur qui
+// tombera sur l'ecran de connexion doit pouvoir remonter jusqu'ici.
+try { rmSync(COULOIR, { recursive: true, force: true }); }
+catch (e) { console.error(`profil-couloir : ${COULOIR} n'a pas pu etre refait a neuf (${e.code}) — un Chrome y vit peut-etre encore ; l'ancien etat reste dessous.`); }
 mkdirSync(join(COULOIR, "Default", "Network"), { recursive: true });
 
+// 03.09 — UN COULOIR SANS SESSION N'EST PAS UNE ERREUR VISIBLE, ET C'EST LE
+// PIEGE. Le catch d'ici avalait tout : quand « Local Storage » ou les
+// cookies ne se copiaient pas (fichier verrouille par le Chrome du maitre,
+// disque plein), le couloir sortait quand meme, le mesureur ouvrait
+// l'ecran de connexion, et sa mesure rendait « l'app est cassee » sur une
+// app qui allait tres bien. On copie toujours au mieux — mais ce qui a
+// manque se DIT, et ce qui porte la session se dit plus fort.
+const SESSION = new Set(["Local Storage", "Cookies"]);
+const manques = [];
 for (const parts of PORTEURS) {
   const de = join(MAITRE, ...parts);
-  if (!existsSync(de)) continue;           // absent chez le maitre : rien a porter
+  const quoi = parts[parts.length - 1];
+  if (!existsSync(de)) {                   // absent chez le maitre : rien a porter
+    if (SESSION.has(quoi)) manques.push(`${quoi} (absent chez le maitre)`);
+    continue;
+  }
   try { cpSync(de, join(COULOIR, ...parts), { recursive: true }); }
-  catch { /* un fichier verrouille par un Chrome vivant : le couloir vaut quand meme */ }
+  catch (e) {
+    // un fichier verrouille par un Chrome vivant : le couloir vaut quand
+    // meme, mais on nomme ce qui n'a pas suivi.
+    console.error(`profil-couloir : ${quoi} non copie (${e.code}).`);
+    if (SESSION.has(quoi)) manques.push(`${quoi} (${e.code})`);
+  }
+}
+if (manques.length) {
+  console.error(`profil-couloir : ATTENTION — le couloir ${nom} part SANS son porteur de session : ${manques.join(", ")}. `
+    + "Le mesureur ne verra que l'ecran de connexion ; ce n'est pas un defaut de l'app. "
+    + "Refaire le maitre : fenetre-anmeldung.mjs, ou sitzung-coffre.mjs.");
 }
 
 console.log(COULOIR);

@@ -38,9 +38,10 @@
 //           1 + "ROUGE ..." sinon, avec le motif, jamais le secret.
 // ============================================================
 import puppeteer from "puppeteer-core";
-import { join } from "node:path";
+import { join, isAbsolute } from "node:path";
 import { mkdirSync } from "node:fs";
 import { homedir } from "node:os";
+import process from "node:process";
 import { chromePfad } from "../gemeinsam.mjs";
 import { anmeldenImFenster } from "./anmeldung-im-fenster.mjs";
 import { nimmWennFrei, gib } from "../moteur/schleuse.mjs";
@@ -55,7 +56,24 @@ for (const ev of ["exit", "SIGINT", "SIGTERM"]) {
 const args = process.argv.slice(2);
 const lireArg = (n, d) => { const i = args.indexOf(n); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
 
+// ============================================================
+//  K-0997 (03.09.2026) — UN PROFIL CHROME SE DONNE TOUJOURS EN CHEMIN
+//  ABSOLU.
+//
+//  `--profil R08/` et `--profil ~/JosanV10/profil` (le tilde n'est pas
+//  etendu par Node) ont fabrique, a la RACINE du depot, les dossiers
+//  `R08/` et `UserswilfrJosanV10profil/` : le `mkdirSync` ci-dessous les
+//  creait sans un mot, puis Chrome ouvrait un profil VIDE — donc sans
+//  session — et le coffre rendait un ROUGE dont le motif ne nommait
+//  jamais la vraie cause. Le refus arrive maintenant AVANT toute
+//  ecriture sur le disque, et il dit le chemin recu.
+// ============================================================
 const PROFIL = lireArg("--profil", join(homedir(), "JosanV10", "profil"));
+if (!isAbsolute(PROFIL)) {
+  console.log(`ROUGE · --profil doit etre un chemin ABSOLU (K-0997), recu « ${PROFIL} » — `
+    + `les couloirs vivent sous ${join(homedir(), "JosanV10", "couloirs")}, le maitre sous ${join(homedir(), "JosanV10", "profil")}.`);
+  process.exit(1);
+}
 mkdirSync(PROFIL, { recursive: true });
 
 // headless:false, JAMAIS "new" — mesure du 27.08 : le Chrome headless
@@ -81,11 +99,20 @@ const nav = await puppeteer.launch({
 });
 const [page] = await nav.pages();
 
+// 03.09.2026 — LA FENETRE SE FERME TOUJOURS, ET DANS UN `finally`.
+// Le jet precedent fermait dans le `try` PUIS dans le `catch` : une
+// erreur levee par `bringToFront` ou par le collage passait bien par le
+// second, mais toute sortie ajoutee entre les deux (un `return`, un
+// refus precoce) aurait laisse un Chrome vivant sur le profil — et un
+// profil tenu par un processus mort est exactement ce qui affame le
+// mesureur suivant. Un seul point de fermeture, garanti.
+let vivant = false;
 try {
-  await page.goto("https://josan-cockpit.de/", { waitUntil: "domcontentloaded" });
+  await page.goto("https://josan-cockpit.de/", { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.bringToFront();
 
   const r = await anmeldenImFenster(page);
+  vivant = !!r.lebt;
 
   // Le mot rendu porte toujours CE QUE L'ECRAN A MONTRE et en combien
   // de temps : n°368 — « vivante » ne se reecrit plus sans son sujet.
@@ -93,11 +120,9 @@ try {
   if (r.lebt && r.geste === "schon_offen") console.log(`VERT · session deja vivante — ${ou} : ${r.grund}`);
   else if (r.lebt) console.log(`VERT · session nee par le coffre — ${ou}.`);
   else console.log(`ROUGE · ${r.grund} (${ou}).`);
-
-  await nav.close();
-  process.exit(r.lebt ? 0 : 1);
 } catch (e) {
   console.log(`ROUGE · erreur inattendue : ${(e && e.message) || e}`);
+} finally {
   try { await nav.close(); } catch { /* deja fermee */ }
-  process.exit(1);
 }
+process.exit(vivant ? 0 : 1);

@@ -35,10 +35,13 @@ const COFFRE_SCRIPT = join(ici, "..", "..", "marathon", "josan-secret-clipboard.
  *  le secret — seul JOSAN_CLIPBOARD_READY sort du process, le même
  *  contrat que le script v6. */
 export function poseAuPressePapiers(champ) {
+  // 03.09.2026 — l'appel n'avait AUCUNE borne : un powershell.exe qui
+  // attend (coffre verrouille, prompt DPAPI) figeait la mesure pour
+  // toujours, et le tick mourait sans rien rendre. 30 s, puis l'erreur.
   const out = execFileSync("powershell.exe", [
     "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", COFFRE_SCRIPT,
     "-Field", champ, "-AutoClearSeconds", "20",
-  ], { encoding: "utf8" });
+  ], { encoding: "utf8", timeout: 30000, windowsHide: true });
   if (!/JOSAN_CLIPBOARD_READY/.test(out)) throw new Error("le coffre n'a pas repondu READY");
 }
 
@@ -49,13 +52,22 @@ export async function videPressePapiersMaintenant(page) {
   catch { /* page en cours de navigation */ }
 }
 
+// 03.09.2026 — le vidage etait la DERNIERE ligne du chemin heureux :
+// si le collage echouait (champ disparu, page en navigation), la
+// fonction sortait par l'exception et le secret restait au
+// presse-papiers jusqu'a l'auto-clear du coffre — 20 s pendant
+// lesquelles n'importe quel Ctrl+V le recopiait. Ce qui se restaure
+// se restaure dans un `finally`, jamais sur le chemin heureux.
 export async function colleEtVide(page, selecteur, champ) {
   await page.focus(selecteur);
   poseAuPressePapiers(champ);
-  await page.keyboard.down("Control");
-  await page.keyboard.press("KeyV");
-  await page.keyboard.up("Control");
-  await videPressePapiersMaintenant(page);
+  try {
+    await page.keyboard.down("Control");
+    await page.keyboard.press("KeyV");
+    await page.keyboard.up("Control");
+  } finally {
+    await videPressePapiersMaintenant(page);
+  }
 }
 
 // ============================================================
@@ -112,20 +124,37 @@ export async function anmeldenImFenster(page, opts = {}) {
     };
   }
 
-  const bouton = await page.evaluate(() => {
+  // 03.09.2026 — le bouton est `disabled` pendant que la requete vole
+  // (AuthGate : `disabled={busy}`, garde no-reentry du 02.09). Un
+  // `.click()` sur un bouton desactive ne fait RIEN et ne leve rien :
+  // l'instrument annoncait « soumis » puis attendait 45 s un ecran que
+  // personne n'avait demande. On lit son etat, on ne le suppose pas.
+  // On releve aussi le texte du formulaire AVANT : c'est le temoin qui
+  // permettra de nommer un refus sans dependre d'une langue (l'ecran de
+  // connexion passe toutes ses chaines par tt, six langues).
+  const avantTexte = await texteDuFormulaires(page);
+  const clic = await page.evaluate(() => {
     const b = document.querySelector("form button[type=submit]");
-    if (b) b.click();
-    return !!b;
+    if (!b) return { da: false };
+    if (b.disabled) return { da: true, deaktiviert: true };
+    b.click();
+    return { da: true, deaktiviert: false };
   });
-  if (!bouton) {
+  if (!clic.da) {
     return { lebt: false, zustand: "anmeldeformular", geste: "nichts", grund: "aucun bouton de soumission trouve", sekunden: seit() };
   }
+  if (clic.deaktiviert) {
+    return {
+      lebt: false, zustand: "anmeldeformular", geste: "nichts", sekunden: seit(),
+      grund: "le bouton « Anmelden » etait desactive (une connexion est deja en vol) : rien n'a ete soumis",
+    };
+  }
 
-  // APRÈS le clic, on redemande à l'écran. `haltenMs` est nul : ici, un
-  // formulaire encore là n'est plus un état transitoire à laisser mûrir,
-  // c'est un refus — et il se lit tout de suite, pour ne pas confondre
-  // « identifiants refusés » avec « l'app n'a pas fini de décider ».
-  const apres = await attendreNachAnmeldung(page, nachSekunden, opts.aufProfilwahl);
+  // APRÈS le clic, on redemande à l'écran. Rien n'est laissé mûrir ici :
+  // un formulaire qui reste ET qui s'est mis à parler est un refus, et
+  // il se lit tout de suite, pour ne pas confondre « identifiants
+  // refusés » avec « l'app n'a pas fini de décider ».
+  const apres = await attendreNachAnmeldung(page, nachSekunden, opts.aufProfilwahl, avantTexte);
   if (apres.lebt) return { lebt: true, zustand: apres.zustand, geste: "angemeldet", grund: apres.grund, sekunden: seit() };
   return {
     lebt: false, zustand: apres.zustand, geste: "nichts", sekunden: seit(),
@@ -133,22 +162,83 @@ export async function anmeldenImFenster(page, opts = {}) {
   };
 }
 
-/** Après la soumission : on attend l'écran de travail, et on distingue
- *  le refus (« Ungültige Anmeldedaten » sous le formulaire) de l'attente. */
-async function attendreNachAnmeldung(page, sekunden, aufProfilwahl) {
+/** Les LIGNES rendues par les <form> de la page. Sert de TÉMOIN : une
+ *  ligne qui n'y était pas avant la soumission est un message de l'app.
+ *  Lignes, et non un bloc de texte : le libellé du bouton devient « … »
+ *  pendant que la requête vole (`disabled={busy}`), et un bloc entier
+ *  aurait donc « changé » une seconde après le clic, sans aucun refus. */
+async function texteDuFormulaires(page) {
+  try {
+    return await page.evaluate(() => [...document.querySelectorAll("form")]
+      .flatMap((f) => (f.innerText || "").split("\n"))
+      .map((s) => s.trim()).filter(Boolean));
+  } catch { return []; }
+}
+
+/** Après la soumission : on attend l'écran de travail, et on distingue le
+ *  refus de l'attente.
+ *
+ *  03.09.2026 — trois défauts d'instrument corrigés ici :
+ *   · le refus n'était pas lu du tout. Le commentaire promettait de
+ *     reconnaître « Ungültige Anmeldedaten » : cette phrase n'existe
+ *     nulle part dans src/. AuthGate rend QUATRE messages (02.09,
+ *     agents) — « E-Mail oder Passwort falsch. », le câble, le
+ *     rate-limit, le compte non activé — et les traduit par tt() en six
+ *     langues. On ne cherche donc AUCUNE phrase : on compare le texte du
+ *     formulaire à celui d'avant le clic, et ce qui a poussé EST le
+ *     motif, dans la langue où l'app l'a dit.
+ *   · `aufProfilwahl` était rappelé à CHAQUE tour tant que la porte du
+ *     profil restait là : une porte qui ne s'ouvre pas se faisait
+ *     cliquer quarante-cinq fois. Une seule traversée, comme
+ *     `sitzungAmSchirm` (gemeinsam.mjs) le fait déjà.
+ *   · `catch { continue; }` avalait la lecture : page fermée ou cible
+ *     détachée, l'instrument tournait jusqu'au bout puis accusait
+ *     l'écran d'être « resté sur unentschieden ». L'erreur est gardée et
+ *     nommée ; une cible morte arrête tout de suite. */
+async function attendreNachAnmeldung(page, sekunden, aufProfilwahl, avantTexte = []) {
   const depart = Date.now();
   let zustand = "unentschieden";
   let vue = null;
+  let letzterFehler = null;
+  let profilwahlDurchschritten = false;
   while (Date.now() - depart < sekunden * 1000) {
     await warten(1000);
-    try { vue = await schirmLesen(page); } catch { continue; }
+    try { vue = await schirmLesen(page); letzterFehler = null; }
+    catch (e) {
+      letzterFehler = String((e && e.message) || e).slice(0, 160);
+      // Une cible morte ne ressuscite pas : continuer serait mentir sur
+      // ce qui a été mesuré.
+      if (/Target closed|Session closed|detached|Protocol error/i.test(letzterFehler)) {
+        return { lebt: false, zustand, grund: `l'ecran n'est plus lisible : ${letzterFehler}` };
+      }
+      continue;
+    }
     zustand = schirmDeutung(vue);
     if (zustand === "angemeldet") return { lebt: true, zustand, grund: "la barre laterale est rendue apres le collage" };
     if (zustand === "profilwahl") {
-      if (typeof aufProfilwahl === "function") { await aufProfilwahl(page); await warten(2500); continue; }
+      if (typeof aufProfilwahl === "function" && !profilwahlDurchschritten) {
+        profilwahlDurchschritten = true;
+        await aufProfilwahl(page);
+        await warten(2500);
+        continue;
+      }
       return { lebt: true, zustand, grund: "l'ecran « Profil wählen » est rendu apres le collage : la session est nee" };
     }
     if (zustand === "kein_zugang") return { lebt: false, zustand, grund: "le compte est connecte mais SANS role" };
+    if (zustand === "anmeldeformular" && avantTexte.length) {
+      // Une ligne NEUVE et parlante (le « … » du bouton en vol est trop
+      // court pour compter) : l'app vient de dire pourquoi elle refuse.
+      const neu = (await texteDuFormulaires(page))
+        .filter((l) => l.length >= 5 && !avantTexte.includes(l));
+      if (neu.length) {
+        return {
+          lebt: false, zustand,
+          grund: `le formulaire a repondu : « ${neu.join(" · ").slice(0, 200)} » `
+            + "(identifiants refuses, compte non active, trop d'essais, ou serveur hors d'atteinte — l'app le dit dans sa langue)",
+        };
+      }
+    }
   }
-  return { lebt: false, zustand, grund: `l'ecran est reste sur « ${zustand} » ${sekunden} s apres la soumission` };
+  const queue = letzterFehler ? ` (derniere lecture impossible : ${letzterFehler})` : "";
+  return { lebt: false, zustand, grund: `l'ecran est reste sur « ${zustand} » ${sekunden} s apres la soumission${queue}` };
 }

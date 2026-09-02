@@ -12,14 +12,37 @@
 //  se relire). Ce tick tranche si le meme delai suffit pour boucler toute
 //  la chaine creation->Pflicht->retour->suppression sous verwaltung.
 //
+//  ADAPTATION 03.09.2026 (nuit du 02 au 03 ; 32 agents de mesure, 245
+//  defauts dont 73 graves — registre K-1452..K-1524, dossier des regles
+//  K-1525 clos par K-1542). QUATRE defauts de l'INSTRUMENT corriges ici,
+//  aucun d'eux dans l'app :
+//   ① L'ATTENTE DU BLOCAGE ETAIT FAUSSE. La sonde exigeait que
+//     « WER IST NICHT PLANBAR » CROISSE des qu'un type devient Pflicht.
+//     Or le regime par defaut est `nur_abgelaufen`
+//     (src/modules/verwaltung/logic.js l.118-127, defaut n°181) : un type
+//     Pflicht que PERSONNE ne possede ne bloque personne — l'app a
+//     raison, et l'instrument la declarait ROUGE. Le regime se LIT
+//     desormais dans `app:stammdaten` avant de juger, et l'attente suit
+//     le regime en vigueur.
+//   ② LE SOL N'ETAIT PAS RENDU. Si la bascule ou la relecture echouait
+//     entre la creation et la suppression, le type jetable RESTAIT en
+//     production. La chaine d'ecriture vit maintenant dans un try/finally
+//     qui repurge toujours, et DIT ce que la repurge a fait.
+//   ③ LE BOUTON PFLICHT ETAIT PRIS PAR SA POSITION (`td[2]`). Il se prend
+//     par ce qu'il EST : le bouton de la ligne qui n'est ni ✎ ni 🗑
+//     (VerwaltungBereich.jsx l.326-338) — insensible a une colonne de
+//     plus et aux six langues (le libelle passe par tt).
+//   ④ PROFIL CHROME (K-0997) : chemin ABSOLU sous ~/JosanV10/couloirs,
+//     jamais tmpdir, et le couloir est efface apres chaque role.
+//
 //  Usage : node scripts/v10/oeil/r07-a1-droits-dokumente-probe-v3.mjs
 // ============================================================
 import puppeteer from "puppeteer-core";
 import { execFileSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { writeFileSync, mkdirSync, rmSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { homedir, tmpdir } from "node:os";
+import { homedir } from "node:os";
 import process from "node:process";
 import { chromePfad } from "../gemeinsam.mjs";
 import { ROLLEN } from "./rollen-konten.mjs";
@@ -43,12 +66,19 @@ function geheimnis() {
 
 async function pause(ms) { await new Promise((s) => setTimeout(s, ms)); }
 
+// K-0997 (29.08) : un profil Chrome se donne TOUJOURS en chemin ABSOLU sous
+// ~/JosanV10/couloirs — les chemins relatifs avaient fabrique R08/ et
+// UserswilfrJosanV10profil/ a la racine du depot.
+const couloirDe = (marke) => join(homedir(), "JosanV10", "couloirs", "sonde-r07-a1v3-" + marke + "-" + process.pid);
+
 async function naviLancen(marke) {
+  const couloir = couloirDe(marke);
+  mkdirSync(couloir, { recursive: true });
   for (let essai = 1; essai <= 5; essai++) {
     try {
       return await puppeteer.launch({
         executablePath: chromePfad(), headless: "new", timeout: 120000, protocolTimeout: 180000,
-        userDataDir: join(tmpdir(), "v10-r07-a1v3-" + marke + "-" + process.pid + "-" + essai),
+        userDataDir: couloir,
         args: ["--no-first-run", "--no-sandbox"],
         defaultViewport: { width: 1440, height: 1000 },
       });
@@ -125,7 +155,27 @@ async function lireStorageStable(page, maxMs = 8000) {
     if (calme >= 2) return { ...now, tempsMs: Date.now() - t0, stable: true };
     await pause(300);
   }
+  // 03.09 : `avant` peut valoir null si maxMs est trop court pour un seul
+  // passage — JSON.parse(null) rendait « null » et la suite plantait sur
+  // une propriete de null, loin de la cause. On le DIT.
+  if (avant === null) return { dokumentTypenAnzahl: null, typPresent: null, typPflicht: null, tempsMs: maxMs, stable: false, jamais_lu: true };
   return { ...JSON.parse(avant), tempsMs: maxMs, stable: false };
+}
+
+/** 03.09 (defaut ① de l'en-tete) — LE REGIME DE BLOCAGE SE LIT, IL NE SE
+ *  SUPPOSE PAS. `app:stammdaten` n'est couvert par aucune serrure de
+ *  LECTURE (etabli par le n370, K-0103) : la session verwaltung le lit
+ *  comme l'app. Regime absent/inconnu => le standard `nur_abgelaufen`,
+ *  exactement comme dokumentRegel() (logic.js l.124-127). */
+async function lireRegel(page) {
+  return page.evaluate(async () => {
+    try {
+      const rep = await window.storage.get("app:stammdaten", true);
+      const sd = rep && rep.value ? JSON.parse(rep.value) : null;
+      const r = sd && sd.dokumentRegel;
+      return { lu: !!sd, regel: (r === "auch_fehlend" || r === "nur_abgelaufen") ? r : "nur_abgelaufen" };
+    } catch (e) { return { lu: false, regel: null, erreur: String(e).slice(0, 200) }; }
+  });
 }
 
 async function lireGesperrt(page) {
@@ -174,6 +224,18 @@ async function purgerResidu(page) {
   return apres;
 }
 
+/** 03.09 (defaut ②) — RENDRE LE SOL. Appelee dans un finally : elle ne
+ *  jette JAMAIS (une erreur y masquerait la cause reelle), mais elle ne
+ *  ravale rien non plus — ce qu'elle n'a pas pu effacer part au rapport. */
+async function rendreLeSol(page) {
+  try {
+    const apres = await purgerResidu(page);
+    return { rendu: !apres.typPresent, dokumentTypenAnzahl: apres.dokumentTypenAnzahl };
+  } catch (e) {
+    return { rendu: false, erreur: String((e && e.message) || e).slice(0, 300) };
+  }
+}
+
 async function creerTyp(page) {
   const okOuvrir = await page.evaluate(() => {
     const b = [...document.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "＋ Typ");
@@ -220,8 +282,15 @@ async function basculerPflicht(page) {
       if (!sec) return "section introuvable";
       const tr = [...sec.querySelectorAll("table.tbl tbody tr")].find((r) => ((r.querySelector("td.b") || {}).innerText || "").includes(nomTyp));
       if (!tr) return "ligne introuvable";
-      const btn = tr.querySelectorAll("td")[2].querySelector("button");
-      if (!btn) return "bouton introuvable";
+      // 03.09 (defaut ③) : le bouton Pflicht se prend par ce qu'il EST — le
+      // seul bouton de la ligne qui ne soit ni ✎ ni 🗑 (VerwaltungBereich.jsx
+      // l.326-338). Son libelle est « · » ou « ⚠ Pflicht » et passe par tt
+      // (six langues) ; sa POSITION (td[2]) ne survivrait pas a une colonne.
+      const btn = [...tr.querySelectorAll("button")].find((b) => {
+        const t = (b.innerText || "").trim();
+        return t !== "✎" && t !== "🗑";
+      });
+      if (!btn) return "bouton Pflicht introuvable dans la ligne";
       btn.click(); return true;
     }, TYP_NOM);
     if (ok === true) { clique = true; break; }
@@ -265,6 +334,14 @@ let rouges = 0;
 
 for (const drole of Object.keys(ATTENDU)) {
   const r = ROLLEN.find((x) => x.drole === drole);
+  // 03.09 : un role absent de rollen-konten.mjs plantait plus loin sur
+  // « r.mail de undefined » — la cause se dit ici, pas trois etapes apres.
+  if (!r || !r.mail) {
+    rapport.roles[drole] = { verdict: "ROUGE", erreur: "role absent de rollen-konten.mjs (rejouer rollen-konten.mjs)" };
+    rouges += 1;
+    console.log("  ROUGE " + drole + " — role absent de rollen-konten.mjs");
+    continue;
+  }
   const nav = await naviLancen(drole);
   const detail = { attendu_menu: ATTENDU[drole] };
   try {
@@ -278,32 +355,57 @@ for (const drole of Object.keys(ATTENDU)) {
       await ouvrirDokumente(page);
       const avantStorage = await purgerResidu(page);
       const avantGesperrt = await lireGesperrt(page);
+      const regime = await lireRegel(page);
+      detail.regime = regime;
       await page.screenshot({ path: join(repo, "r07-a1-v3-verwaltung-01-avant.jpeg"), type: "jpeg", quality: 70 });
 
-      const creation = await creerTyp(page);
-      const apresCreation = await lireStorageStable(page);
-      const pflicht1 = await basculerPflicht(page);
-      const apresPflicht = await lireStorageStable(page);
-      const apresPflichtGesperrt = await lireGesperrt(page);
-      await page.screenshot({ path: join(repo, "r07-a1-v3-verwaltung-02-apres-pflicht.jpeg"), type: "jpeg", quality: 70 });
+      // 03.09 (defaut ②) : entre la creation et la suppression, TOUT ce qui
+      // peut echouer laissait le type jetable en production. Le sol se rend
+      // desormais dans un finally, et la repurge se DIT dans le rapport.
+      let typPose = false;
+      try {
+        const creation = await creerTyp(page);
+        typPose = true;
+        const apresCreation = await lireStorageStable(page);
+        const pflicht1 = await basculerPflicht(page);
+        const apresPflicht = await lireStorageStable(page);
+        const apresPflichtGesperrt = await lireGesperrt(page);
+        await page.screenshot({ path: join(repo, "r07-a1-v3-verwaltung-02-apres-pflicht.jpeg"), type: "jpeg", quality: 70 });
 
-      const pflicht2 = await basculerPflicht(page);
-      const apresRetour = await lireStorageStable(page);
-      const apresRetourGesperrt = await lireGesperrt(page);
+        const pflicht2 = await basculerPflicht(page);
+        const apresRetour = await lireStorageStable(page);
+        const apresRetourGesperrt = await lireGesperrt(page);
 
-      await supprimerTyp(page);
-      const finalStorage = await lireStorageStable(page);
-      const finalGesperrt = await lireGesperrt(page);
-      await page.screenshot({ path: join(repo, "r07-a1-v3-verwaltung-03-apres-suppression.jpeg"), type: "jpeg", quality: 70 });
+        await supprimerTyp(page);
+        const finalStorage = await lireStorageStable(page);
+        typPose = !!finalStorage.typPresent;
+        const finalGesperrt = await lireGesperrt(page);
+        await page.screenshot({ path: join(repo, "r07-a1-v3-verwaltung-03-apres-suppression.jpeg"), type: "jpeg", quality: 70 });
 
-      detail.chaine = { creation, pflicht1, pflicht2 };
-      detail.ecriture = {
-        creation_ok: apresCreation.typPresent && apresCreation.typPflicht === false,
-        pflicht_bloque_ok: apresPflicht.typPflicht === true && apresPflichtGesperrt.gesperrt_avec_motif_typ === apresPflichtGesperrt.gesperrt_total && apresPflichtGesperrt.gesperrt_total > avantGesperrt.gesperrt_total,
-        retour_debloque_ok: apresRetour.typPflicht === false && apresRetourGesperrt.gesperrt_total === avantGesperrt.gesperrt_total,
-        suppression_ok: !finalStorage.typPresent && finalStorage.dokumentTypenAnzahl === avantStorage.dokumentTypenAnzahl && finalGesperrt.gesperrt_total === avantGesperrt.gesperrt_total,
-      };
-      detail.temps = { apresCreation: apresCreation.tempsMs, apresPflicht: apresPflicht.tempsMs, apresRetour: apresRetour.tempsMs, finalStorage: finalStorage.tempsMs };
+        // 03.09 (defaut ①) : l'attente SUIT le regime en vigueur.
+        //  · auch_fehlend : le type Pflicht que personne ne possede bloque
+        //    tout le monde — le compte CROIT et chaque bloque porte le motif.
+        //  · nur_abgelaufen (standard) : un document seulement MANQUANT ne
+        //    bloque personne — le compte ne bouge pas, aucun motif n'apparait.
+        const bloqueAttendu = regime.regel === "auch_fehlend"
+          ? apresPflichtGesperrt.gesperrt_total > avantGesperrt.gesperrt_total
+            && apresPflichtGesperrt.gesperrt_avec_motif_typ === apresPflichtGesperrt.gesperrt_total
+          : apresPflichtGesperrt.gesperrt_total === avantGesperrt.gesperrt_total
+            && apresPflichtGesperrt.gesperrt_avec_motif_typ === 0;
+
+        detail.chaine = { creation, pflicht1, pflicht2 };
+        detail.ecriture = {
+          regime_lu: regime.regel !== null,
+          creation_ok: apresCreation.typPresent && apresCreation.typPflicht === false,
+          pflicht_ecrit_ok: apresPflicht.typPflicht === true,
+          pflicht_effet_conforme_au_regime_ok: bloqueAttendu,
+          retour_debloque_ok: apresRetour.typPflicht === false && apresRetourGesperrt.gesperrt_total === avantGesperrt.gesperrt_total,
+          suppression_ok: !finalStorage.typPresent && finalStorage.dokumentTypenAnzahl === avantStorage.dokumentTypenAnzahl && finalGesperrt.gesperrt_total === avantGesperrt.gesperrt_total,
+        };
+        detail.temps = { apresCreation: apresCreation.tempsMs, apresPflicht: apresPflicht.tempsMs, apresRetour: apresRetour.tempsMs, finalStorage: finalStorage.tempsMs };
+      } finally {
+        if (typPose) detail.sol_rendu = await rendreLeSol(page);
+      }
     }
 
     const verdict = detail.menu_ok && (drole !== "verwaltung" || Object.values(detail.ecriture).every(Boolean)) ? "vert " : "ROUGE";
@@ -317,7 +419,12 @@ for (const drole of Object.keys(ATTENDU)) {
     console.log(`  ROUGE ${drole} — ${detail.erreur}`);
   } finally {
     rapport.roles[drole] = detail;
-    await nav.close().catch(() => {});
+    // La fermeture peut echouer (Chrome deja mort) : ce n'est pas une mesure,
+    // mais on le DIT au lieu de l'avaler en silence.
+    await nav.close().catch((e) => { detail.fermeture_navigateur = String(e).slice(0, 120); });
+    // K-0997 : le couloir du role part avec lui — pas de profil orphelin.
+    try { rmSync(couloirDe(drole), { recursive: true, force: true }); }
+    catch (e) { detail.couloir_reste = String(e).slice(0, 120); }
   }
 }
 

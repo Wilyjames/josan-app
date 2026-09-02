@@ -26,12 +26,36 @@
 //  A7 (LA PANNE — upload de protocole interrompu, scan QR sans
 //  reseau : exige une simulation reseau, hors du budget de ce tick,
 //  depose en konstat autonome pour le prochain).
+//
+//  03.09.2026 (tick d'adaptation oeil-84) — CE QUI A CHANGE DEPUIS.
+//  L'en-tete ci-dessus dit l'etat du dossier AU JOUR DU DECOUPAGE ; il
+//  reste, mais il ne dit plus la nuit du 02-03.09 :
+//   · A7 a EU son instrument : scripts/v10/oeil/r12-a7-upload-hors-ligne-
+//     probe.mjs (panne reseau simulee par setOfflineMode). « Hors du
+//     budget de ce tick » est de l'histoire, plus un reste a faire.
+//   · Q27 (decision de Wilfrid, 02.09 ; src/modules/fuhrpark/logic.js,
+//     `fahrzeugAuswahlLabel`) : les <option> des <select> Kfz-Kosten /
+//     Versicherung / Ereignisse portent « — ⚠ TÜV abgelaufen » quand le
+//     TUEV est depasse — un signal, jamais un refus. Ce balayage le
+//     COMPTE (lecture seule) au lieu de passer a cote.
+//   · Trois defauts d'INSTRUMENT corriges ici le 03.09 : rapport et images
+//     partaient dans `process.cwd()` (un lancement depuis un autre dossier
+//     les semait hors du depot — desormais chemin absolu tire de
+//     import.meta.url) ; le retour de la langue en allemand vivait dans le
+//     `try` (une erreur au milieu laissait le profil PARTAGE en francais —
+//     il vit maintenant dans le `finally`) ; trois `.catch` muets avalaient
+//     leur motif (ils le NOMMENT desormais dans le rapport).
 // ============================================================
 import { execFileSync } from "node:child_process";
-import { join } from "node:path";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
 import { writeFileSync } from "node:fs";
 import { ecran, klick, text, bild, stabil, schliessen, fehler } from "../fahrer.mjs";
+
+// 03.09.2026 — le depot se deduit du FICHIER, jamais du dossier courant.
+const ici = dirname(fileURLToPath(import.meta.url));
+const repo = join(ici, "..", "..", "..");
 
 const COFFRE = join(homedir(), "JosanV10", "rollen-konten.credential.xml");
 function geheimnis() {
@@ -42,12 +66,18 @@ function geheimnis() {
     "finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($b) }"], { encoding: "utf8" }).trim();
 }
 
-const rapport = { am: new Date().toISOString() };
+const rapport = { am: new Date().toISOString(), gesten_stumm: [] };
 const t0 = Date.now();
+// 03.09.2026 — un `.catch` qui ne dit rien est une cecite : tout geste
+// facultatif qui echoue laisse ici son motif, et le rapport le porte.
+const stumm = (was) => (e) => { rapport.gesten_stumm.push(was + ": " + String((e && e.message) || e)); return false; };
+// La langue est un etat PARTAGE du profil : ce qu'on change, on le rend.
+let langueChangee = false;
+let page = null;
 
 try {
   console.error("etape: ecran()");
-  const page = await ecran({ profil: "Administrator" });
+  page = await ecran({ profil: "Administrator" });
   console.error("etape: ecran() rendu");
   const surConnexion = await page.evaluate(() => {
     const f = [...document.querySelectorAll("form")];
@@ -71,7 +101,7 @@ try {
     console.error("etape: apres clic Anmelden");
     await stabil(page);
     console.error("etape: stabil apres connexion");
-    await klick("Administrator", { p: page }).catch(() => {});
+    await klick("Administrator", { p: page }).catch(stumm("klick(Administrator)"));
     await stabil(page);
     console.error("etape: profil choisi");
   }
@@ -83,7 +113,7 @@ try {
   await stabil(page);
   rapport.a14_ms_ouverture_fuhrpark = Date.now() - tAvantFuhrpark;
   rapport.a9_titre_apres_clic = await page.evaluate(() => document.querySelector("h1,.sec-t,header")?.innerText || null);
-  await bild(join(process.cwd(), "r12-a9-fuhrpark-flotte.jpeg"), page);
+  await bild(join(repo, "r12-a9-fuhrpark-flotte.jpeg"), page);
 
   const texteFlotte = await text(page);
   rapport.longueur_texte_flotte = texteFlotte.length;
@@ -101,10 +131,10 @@ try {
 
   // ---- A9 (suite) : onglet Auto <-> Mitarbeiter (Führerschein-Datenbank) ----
   const tAvantAutoMa = Date.now();
-  await klick("Auto ↔ Mitarbeiter").catch(() => klick("Auto"));
+  await klick("Auto ↔ Mitarbeiter").catch((e) => { stumm("klick(Auto ↔ Mitarbeiter)")(e); return klick("Auto"); });
   await stabil(page);
   rapport.a14_ms_ouverture_auto_ma = Date.now() - tAvantAutoMa;
-  await bild(join(process.cwd(), "r12-a9-fuhrpark-auto-mitarbeiter.jpeg"), page);
+  await bild(join(repo, "r12-a9-fuhrpark-auto-mitarbeiter.jpeg"), page);
   const texteAutoMa = await text(page);
   rapport.a9_sections_auto_ma = {
     fuehrerschein_datenbank: /FÜHRERSCHEIN-DATENBANK/i.test(texteAutoMa),
@@ -115,11 +145,11 @@ try {
 
   // ---- A9 (suite) : onglet Protokolle ----
   const tAvantProt = Date.now();
-  const okProt = await klick("Protokolle").catch(() => false);
+  const okProt = await klick("Protokolle").catch(stumm("klick(Protokolle)"));
   if (okProt) {
     await stabil(page);
     rapport.a14_ms_ouverture_protokolle = Date.now() - tAvantProt;
-    await bild(join(process.cwd(), "r12-a9-fuhrpark-protokolle.jpeg"), page);
+    await bild(join(repo, "r12-a9-fuhrpark-protokolle.jpeg"), page);
     const texteProt = await text(page);
     rapport.a9_sections_protokolle = {
       titre_present: /PROTOKOLL/i.test(texteProt),
@@ -133,19 +163,35 @@ try {
   // ---- A8 : le selecteur de six langues (select.mbt-lang, App.jsx l.1617)
   // existe et change le texte (Fuhrpark) — un <select>, jamais un bouton :
   // page.select(), pas klick(). ----
+  // ---- Q27 (decision de Wilfrid, 02.09) : le TUEV depasse se DIT aussi
+  // la ou personne ne conduit — `fahrzeugAuswahlLabel` colle « — ⚠ TÜV
+  // abgelaufen » derriere le nom du vehicule dans les <select> Kfz-Kosten,
+  // Versicherung et Ereignisse. Lecture seule : on COMPTE les <option> qui
+  // portent la marque, on n'en choisit aucune. Zero n'est pas un defaut en
+  // soi (aucun vehicule n'a peut-etre le TUEV depasse) — d'ou les deux
+  // nombres, pour qu'un humain puisse en juger. ----
+  rapport.q27_tuev_marke_in_selects = await page.evaluate(() => {
+    const opts = [...document.querySelectorAll("select option")];
+    return { options_total: opts.length,
+      options_mit_tuev_marke: opts.filter((o) => /⚠\s*TÜV abgelaufen/.test(o.textContent || "")).length };
+  });
+
   const selecteurPresent = await page.evaluate(() => !!document.querySelector("select.mbt-lang"));
   rapport.a8_selecteur_langue_trouve = selecteurPresent;
   if (selecteurPresent) {
     const avantTexte = await text(page);
     await page.select("select.mbt-lang", "fr");
+    langueChangee = true;   // des cet instant, le `finally` DOIT rendre l'allemand
     await stabil(page);
     const texteFr = await text(page);
     rapport.a8_texte_change_en_francais = texteFr.slice(0, 400) !== avantTexte.slice(0, 400);
-    rapport.a8_fuehrerschein_traduit_fr = /PERMIS DE CONDUIRE|PERMIS-BASE|FÜHRERSCHEIN/i.test(texteFr) === false || /PERMIS/i.test(texteFr);
-    await bild(join(process.cwd(), "r12-a8-fuhrpark-fr.jpeg"), page);
-    // remise en allemand
-    await page.select("select.mbt-lang", "de").catch(() => {});
-    await stabil(page);
+    // 03.09.2026 — l'ancienne mesure se contredisait (une double negation qui
+    // rendait `true` des que l'allemand RESTAIT, c'est-a-dire au moment meme
+    // ou la traduction manque). Elle dit maintenant une chose simple : le
+    // francais est arrive ET l'allemand est parti.
+    rapport.a8_fuehrerschein_traduit_fr = /PERMIS/i.test(texteFr) && !/FÜHRERSCHEIN-DATENBANK/i.test(texteFr);
+    await bild(join(repo, "r12-a8-fuhrpark-fr.jpeg"), page);
+    // La remise en allemand ne vit plus ici : elle est au `finally`.
   }
 
   rapport.a14_ms_total_balayage = Date.now() - t0;
@@ -154,9 +200,22 @@ try {
 } catch (e) {
   rapport.ERREUR = String((e && e.stack) || e);
 } finally {
+  // 03.09.2026 — LE SOL SE REND TOUJOURS. La langue vit dans le profil
+  // PARTAGE (Administrator) : laisser l'ecran en francais parce qu'une
+  // erreur est tombee au milieu, c'est piper toute mesure qui vient apres.
+  if (langueChangee && page) {
+    try {
+      await page.select("select.mbt-lang", "de");
+      await stabil(page);
+      rapport.a8_sprache_zurueckgestellt = true;
+    } catch (e2) {
+      rapport.a8_sprache_zurueckgestellt = false;
+      rapport.gesten_stumm.push("retour langue de: " + String((e2 && e2.message) || e2));
+    }
+  }
   await schliessen();
 }
 
-const cible = join(process.cwd(), "docs", "AUTOPILOT", "V10", "R12-BALAYAGE-RUBRIQUES-RESTANTES.json");
+const cible = join(repo, "docs", "AUTOPILOT", "V10", "R12-BALAYAGE-RUBRIQUES-RESTANTES.json");
 writeFileSync(cible, JSON.stringify(rapport, null, 2), "utf8");
 console.log(JSON.stringify({ ok: !rapport.ERREUR, cible }, null, 2));

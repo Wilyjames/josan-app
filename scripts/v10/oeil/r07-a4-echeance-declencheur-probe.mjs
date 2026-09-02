@@ -39,6 +39,22 @@
 //  libelle au bon seuil — ne depend PAS du total ambiant : c'est ce que
 //  les etapes verifient desormais, plus aucune ne compare a "avant".
 //
+//  03.09.2026 — DEFAUTS DE L'INSTRUMENT REPARES DANS CE FICHIER (nuit des
+//  agents : 245 defauts mesures, 73 graves, K-1452..K-1524 ; dossier des
+//  regles K-1525 clos par K-1542) :
+//   · le nettoyage (exemplaire + type jetable) vivait dans le SEUL fil
+//     heureux. Une panne apres le depot laissait l'exemplaire ET le type
+//     dans l'arbre partage — et le radar LAEUFT DEMNAECHST AB, qui est
+//     PARTAGE (lecon du 29.08 ci-dessus), s'en trouvait fausse pour tous
+//     les ticks suivants. Le sol se rend maintenant TOUJOURS, dans le
+//     finally, et le rapport dit ce que le nettoyage de secours a fait.
+//   · le rapport etait imprime dans le fil heureux ET dans le catch ; il
+//     l'est une seule fois, dans le finally, APRES le nettoyage — sans
+//     quoi la trace du nettoyage n'atteignait jamais la sortie standard.
+//   · aucune date en dur ici : les quatre echeances se calculent a
+//     l'horloge (isoDansNJours), comme l'exige le banc
+//     v10.keine-sonde-friert-ein-datum-ein.
+//
 //  Usage : node scripts/v10/oeil/r07-a4-echeance-declencheur-probe.mjs
 // ============================================================
 import { writeFileSync } from "node:fs";
@@ -266,8 +282,14 @@ async function supprimerExemplaire(page, ablaufActuelIso) {
   await stabil(page, { minMs: 400 });
 }
 
+// 03.09.2026 — ce que la sonde POSE vit hors du fil heureux : le finally
+// doit pouvoir le retirer meme si le tick meurt au milieu.
+let page = null;
+let typPose = false;
+let exemplairePose = null; // ISO de l'echeance actuellement portee par l'exemplaire
+
 try {
-  const page = await ecran();
+  page = await ecran();
   const t0 = await text(page);
   rapport.session_ok = t0.includes("Mein Konto") && t0.includes("Showroom");
   if (!rapport.session_ok) throw new Error("le menu lateral (Mein Konto/Showroom) n'est pas rendu — session absente");
@@ -287,6 +309,7 @@ try {
 
   // -------- 1) CREER LE TYPE JETABLE (pflicht=false) --------
   await creerTyp(page);
+  typPose = true;
   const s1 = await lireStorage(page);
   rapport.apres_creation_type = s1;
   rapport.etapes.push({ pas: "type_cree", ok: s1.typPresent && !s1.typPflicht });
@@ -296,6 +319,7 @@ try {
   // -------- 2) DEPOSER A 31 JOURS : GUELTIG, HORS RADAR --------
   const J31 = isoDansNJours(31);
   await deposerExemplaire(page, J31);
+  exemplairePose = J31;
   await bildSur("r07-a4-01-depot-31j.jpeg", page);
   const e1 = await lireEcran(page);
   rapport.j31 = { ablaufAm: J31, ecran: e1 };
@@ -305,6 +329,7 @@ try {
   // -------- 3) EDITER A 30 JOURS EXACT : LE SEUIL, LAEUFT_AB --------
   const J30 = isoDansNJours(30);
   await editerExemplaire(page, J31, J30);
+  exemplairePose = J30;
   await bildSur("r07-a4-02-edit-30j-seuil.jpeg", page);
   const e2 = await lireEcran(page);
   rapport.j30 = { ablaufAm: J30, ecran: e2 };
@@ -315,6 +340,7 @@ try {
   // -------- 4) EDITER A 7 JOURS : TOUJOURS LAEUFT_AB, TAGE=7 --------
   const J7 = isoDansNJours(7);
   await editerExemplaire(page, J30, J7);
+  exemplairePose = J7;
   await bildSur("r07-a4-03-edit-7j.jpeg", page);
   const e3 = await lireEcran(page);
   rapport.j7 = { ablaufAm: J7, ecran: e3 };
@@ -325,6 +351,7 @@ try {
   // -------- 5) EDITER A HIER : ABGELAUFEN, TOUJOURS DANS LE RADAR --------
   const HIER = isoDansNJours(-1);
   await editerExemplaire(page, J7, HIER);
+  exemplairePose = HIER;
   await bildSur("r07-a4-04-edit-hier-abgelaufen.jpeg", page);
   const e4 = await lireEcran(page);
   rapport.hier = { ablaufAm: HIER, ecran: e4 };
@@ -334,8 +361,10 @@ try {
 
   // -------- 6) DEBLOCAGE --------
   await supprimerExemplaire(page, HIER);
+  exemplairePose = null;
   await bildSur("r07-a4-05-exemplaire-supprime.jpeg", page);
   await supprimerTyp(page);
+  typPose = false;
   await bildSur("r07-a4-06-type-supprime.jpeg", page);
 
   // -------- 7) CONTRE-EPREUVE --------
@@ -347,15 +376,37 @@ try {
     && finalEcran.baldab_compteur === finalEcran.baldab_items_reels });
 
   rapport.verdict = rapport.etapes.every((e) => e.ok) ? "VERT" : "A_EXAMINER";
-  rapport.erreurs_console = fehler.slice();
-  console.log(JSON.stringify(rapport, null, 2));
 } catch (e) {
   rapport.erreur = String((e && e.message) || e);
-  rapport.erreurs_console = fehler.slice();
-  console.log(JSON.stringify(rapport, null, 2));
+  rapport.verdict = "A_EXAMINER";
   process.exitCode = 1;
 } finally {
+  // 03.09.2026 — LE SOL SE REND TOUJOURS. Le type jetable et son exemplaire
+  // sont visibles de TOUS les ticks (le radar LAEUFT DEMNAECHST AB est
+  // partage) : les laisser derriere, c'est fausser les mesures des autres.
+  // L'exemplaire d'abord (il vit DANS le type), le type ensuite.
+  if (page && (exemplairePose || typPose)) {
+    rapport.nettoyage_de_secours = {};
+    try {
+      if (exemplairePose) {
+        await supprimerExemplaire(page, exemplairePose);
+        rapport.nettoyage_de_secours.exemplaire = "supprime";
+      }
+    } catch (e2) { rapport.nettoyage_de_secours.exemplaire = "ECHEC — " + String((e2 && e2.message) || e2); }
+    try {
+      if (typPose) {
+        const okNav = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Scheine");
+        if (!okNav) throw new Error("retour a 'Dokumente & Scheine' impossible");
+        await stabil(page, { minMs: 400 });
+        await supprimerTyp(page);
+        const s = await lireStorage(page);
+        rapport.nettoyage_de_secours.typ = s.typPresent ? "ECHEC — encore au dossier" : "supprime";
+      }
+    } catch (e2) { rapport.nettoyage_de_secours.typ = "ECHEC — " + String((e2 && e2.message) || e2); }
+  }
+  rapport.erreurs_console = fehler.slice();
   const cible = join(repo, "docs", "AUTOPILOT", "V10", "R07-A4-ECHEANCE-DECLENCHEUR.json");
   writeFileSync(cible, JSON.stringify(rapport, null, 1), "utf8");
+  console.log(JSON.stringify(rapport, null, 2));
   await schliessen();
 }

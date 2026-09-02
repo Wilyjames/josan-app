@@ -13,15 +13,35 @@
 //  travail du tick qui jouera A1, pas de ce déblocage.
 //
 //  Le mot de passe vient du coffre DPAPI, en mémoire, jamais imprimé.
+//
+//  03.09.2026 — CE QUE LA NUIT DES AGENTS A CHANGÉ ICI. 32 mesureurs ont
+//  rapporté 245 défauts (73 graves, K-1452..K-1524 ; règles K-1525 close
+//  par K-1542), 45 réparateurs en ont refait la quasi-totalité. Trois
+//  faits touchent CET instrument :
+//   · l'écran de connexion passe toutes ses chaînes par `tt` (six
+//     langues) et distingue depuis le 02.09 le câble, le rate-limit et
+//     le compte non activé — plus aucun motif allemand en dur ici ;
+//   · deux écrans de l'app portent un `input[type=password]` sans être
+//     l'AuthGate (les PIN Mitarbeiter/Disposition) : la naissance de la
+//     session se lit par `schirmDeutung`, jamais par l'absence d'un
+//     champ ;
+//   · le groupe TEAM du menu a glissé de la l.1231 à la l.1306.
+//
 //  Usage : node scripts/v10/oeil/rollen-probe.mjs
 // ============================================================
 import puppeteer from "puppeteer-core";
 import { execFileSync } from "node:child_process";
-import { join, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 import { homedir } from "node:os";
 import process from "node:process";
-import { chromePfad } from "../gemeinsam.mjs";
+// 03.09.2026 — `dirname` et `fileURLToPath` etaient importes et jamais
+// appeles (reste d'un jet qui calculait la racine du depot lui-meme) :
+// un import mort est une piste fausse pour qui relit.
+// `warten`, `wartenAuf`, `wartenAufMenue`, `schirmLesen` et
+// `schirmDeutung` viennent de gemeinsam.mjs : ce script en portait des
+// COPIES (l'attente de l'ancre, la boucle de sommeil, la lecture de
+// l'ecran). Deux copies d'une meme regle finissent par diverger.
+import { chromePfad, warten, wartenAuf, wartenAufMenue, schirmLesen, schirmDeutung } from "../gemeinsam.mjs";
 import { ROLLEN } from "./rollen-konten.mjs";
 import { nimmWennFrei, gib } from "../moteur/schleuse.mjs";
 
@@ -75,23 +95,83 @@ try {
     const page = await ctx.newPage();
     let verdict = "?", detail = "";
     try {
-      await page.goto("https://josan-cockpit.de/", { waitUntil: "domcontentloaded" });
-      await new Promise((s) => setTimeout(s, 2500));
+      await page.goto("https://josan-cockpit.de/", { waitUntil: "domcontentloaded", timeout: 60000 });
+      // 03.09.2026 — ON ATTEND LE FORMULAIRE, JAMAIS UNE DUREE (n°387).
+      // Le jet precedent dormait 2,5 s puis focalisait `input[type=email]` :
+      // sur un passage charge le champ n'existait pas encore et l'echec
+      // sortait en « exception », c'est-a-dire sans nom.
+      const formulaire = await wartenAuf(page, () => {
+        const f = [...document.querySelectorAll("form")];
+        return f.some((x) => x.querySelector("input[type=email]") && x.querySelector("input[type=password]"));
+      }, 40);
+      if (!formulaire) {
+        verdict = "ROUGE";
+        detail = "le formulaire de connexion ne s'est jamais rendu en 40 s — rien n'est conclu sur les droits";
+        console.log(`  ${verdict} ${r.drole.padEnd(14)} ${detail}`);
+        rouges += 1;
+        continue;
+      }
       await page.focus("input[type=email]");
       await page.keyboard.sendCharacter(r.mail);
       await page.focus("input[type=password]");
       await page.keyboard.sendCharacter(pw);
-      await page.evaluate(() => document.querySelector("form button[type=submit]").click());
-
-      // La session naît-elle ? (le formulaire disparaît)
-      let dedans = false;
-      for (let i = 0; i < 20 && !dedans; i++) {
-        await new Promise((s) => setTimeout(s, 900));
-        dedans = await page.evaluate(() => !document.querySelector("input[type=password]"));
+      // Le bouton peut manquer (ecran change) : un `.click()` sur `null`
+      // partait en « exception : TypeError », un motif qui ne dit rien.
+      const soumis = await page.evaluate(() => {
+        const b = document.querySelector("form button[type=submit]");
+        if (!b) return false;
+        b.click(); return true;
+      });
+      if (!soumis) {
+        verdict = "ROUGE";
+        detail = "aucun bouton « Anmelden » (form button[type=submit]) sur l'ecran de connexion";
+        console.log(`  ${verdict} ${r.drole.padEnd(14)} ${detail}`);
+        rouges += 1;
+        continue;
       }
+
+      // ============================================================
+      //  03.09.2026 — LA SESSION SE LIT A L'ECRAN NOMME, PAS A
+      //  L'ABSENCE D'UN CHAMP.
+      //
+      //  Le jet precedent concluait « dedans » des que plus aucun
+      //  `input[type=password]` n'existait. Deux ecrans de l'app en
+      //  portent un SANS que la session AuthGate soit en cause : le PIN
+      //  des Mitarbeiter et le PIN de la Disposition (src/legacy/App.jsx
+      //  l.1212 et l.1223). Et l'inverse est vrai aussi : l'ecran
+      //  « Profil wählen » (.pw-h1) PROUVE une session vivante alors
+      //  qu'aucun mot de passe n'y figure. `schirmLesen` +
+      //  `schirmDeutung` (gemeinsam.mjs, n°379) nomment ces etats une
+      //  seule fois pour toute la maison — on les lit, on ne les
+      //  redevine pas ici.
+      // ============================================================
+      let zustand = "unentschieden";
+      for (let i = 0; i < 25 && zustand !== "angemeldet" && zustand !== "profilwahl"; i++) {
+        await warten(900);
+        zustand = schirmDeutung(await schirmLesen(page));
+      }
+      const dedans = zustand === "angemeldet" || zustand === "profilwahl";
       if (!dedans) {
-        const msg = await page.evaluate(() => (document.body.innerText.match(/E-Mail oder Passwort falsch|[A-ZÄÖÜ][^\n]{5,80}/) || [""])[0]);
-        verdict = "ROUGE"; detail = `la connexion n'aboutit pas — ecran : « ${msg.slice(0, 60)} »`;
+        // 02.09.2026 — L'ECRAN DE CONNEXION PARLE SIX LANGUES. Le jet
+        // precedent cherchait « E-Mail oder Passwort falsch » en dur :
+        // AuthGate passe ses chaines par `tt` et, depuis le 02.09,
+        // distingue le cable, le rate-limit et le compte non active
+        // (src/AuthGate.jsx, `anmeldeFehlerText`). Un motif fige aurait
+        // rendu « ecran : «  » » dans cinq langues sur six. On rend donc
+        // le TEXTE DU FORMULAIRE tel qu'il est, quelle que soit la langue.
+        const msg = await page.evaluate(() => {
+          const f = [...document.querySelectorAll("form")]
+            .find((x) => x.querySelector("input[type=email]") && x.querySelector("input[type=password]"));
+          return ((f && f.innerText) || document.body.innerText || "").replace(/\s+/g, " ").trim();
+        });
+        verdict = "ROUGE";
+        detail = `la connexion n'aboutit pas — ecran « ${zustand} » : « ${msg.slice(0, 140)} »`;
+      } else if (zustand === "profilwahl") {
+        // L'ecran « Profil wählen » prouve la session ET arrete le menu :
+        // aucun droit ne se conclut tant que la porte du profil n'est pas
+        // traversee. Un ROUGE QUI SE NOMME, pas un droit perdu.
+        verdict = "ROUGE";
+        detail = "session vivante mais l'ecran « Profil wählen » attend un choix — le menu n'est pas rendu, aucun droit n'est conclu";
       } else {
         // ============================================================
         //  n°387 (28.08) — ON ATTEND LE FAIT QU'ON VA LIRE, JAMAIS UN
@@ -111,8 +191,10 @@ try {
         //  devait garder a gardé ».
         //
         //  L'ANCRE : le menu se termine par le groupe TEAM
-        //  (src/legacy/App.jsx l.1231 — « Mein Konto » puis
-        //  « Showroom »), et les CINQ rôles le portent : DISPO_ALLOW
+        //  (src/legacy/App.jsx l.1306 au 03.09.2026 — la ligne portait
+        //  l.1231 le 28.08, le fichier a grandi depuis ; c'est bien
+        //  toujours `["TEAM",[["konto","Mein Konto"…],["showroom",
+        //  "Showroom"…]]]`), et les CINQ rôles le portent : DISPO_ALLOW
         //  donne `konto` et `showroom` à tous. Tant qu'elle manque, le
         //  menu n'est pas fini ; quand elle est là, tout ce qui la
         //  PRÉCÈDE — le groupe VERWALTUNG et ses libellés de paie
@@ -120,15 +202,11 @@ try {
         //  silence, et son absence devient un ROUGE QUI SE NOMME au lieu
         //  d'un « aucun libellé » qui se lit comme un droit perdu.
         // ============================================================
+        //  03.09.2026 — la boucle d'attente etait une COPIE de
+        //  `wartenAufMenue` (gemeinsam.mjs), a la seconde de pas pres.
+        //  Le meme fait s'attend au meme endroit pour toute la maison.
         const t0 = Date.now();
-        let ancre = false;
-        for (let i = 0; i < 60 && !ancre; i++) {
-          ancre = await page.evaluate(() => {
-            const t = document.body.innerText;
-            return t.includes("Mein Konto") && t.includes("Showroom");
-          });
-          if (!ancre) await new Promise((s) => setTimeout(s, 1000));
-        }
+        const ancre = await wartenAufMenue(page, 60);
         const msAncre = Date.now() - t0;
         const offert = await page.evaluate(() => {
           const clefs = new Set();
@@ -165,9 +243,16 @@ try {
           : `SOLL ${paieSoll.length ? paieSoll.join("+") : "aucune vue de paie"} · LU ${offert.clefs.length ? (paieVu.join("+") || "aucune") : (libelles ? "libelles de paie presents" : "aucun libelle de paie")} · menu rendu en ${(msAncre / 1000).toFixed(1)} s`;
       }
     } catch (e) { verdict = "ROUGE"; detail = `exception : ${String(e).slice(0, 120)}`; }
+    finally {
+      // 03.09.2026 — LE CONTEXTE SE REND TOUJOURS. Il etait ferme APRES
+      // le `console.log`, hors de toute garde : un `continue` ou une
+      // erreur de fermeture laissait le contexte du role precedent
+      // vivant, et le role suivant heritait d'un navigateur charge —
+      // la fuite de session que l'isolement par role devait empecher.
+      try { await ctx.close(); } catch (e) { console.log(`  (le contexte de ${r.drole} ne s'est pas ferme : ${String(e).slice(0, 80)})`); }
+    }
     if (verdict.trim() === "ROUGE") rouges += 1;
     console.log(`  ${verdict} ${r.drole.padEnd(14)} ${detail}`);
-    await ctx.close();
   }
 } finally { await nav.close(); }
 

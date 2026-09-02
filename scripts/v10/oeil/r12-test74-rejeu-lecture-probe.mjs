@@ -22,6 +22,25 @@
 //  Un compteur d'ecritures state:fuhrpark est arme quand meme : il doit
 //  finir a ZERO. Une sonde de lecture qui ecrit est une sonde qui ment.
 //
+//  ------------------------------------------------------------
+//  03.09.2026 — L'EN-TETE SE MET A JOUR, IL NE S'EFFACE PAS. Cette sonde est
+//  nee le 29.08 « un jour apres K-0098 » : ce n'est plus vrai, plusieurs
+//  deploiements ont passe (32 mesureurs et 45 reparateurs entre-temps, K-1452
+//  a K-1524). L'ECART DE TEMPS NE SE GRAVE NULLE PART dans le code : la sonde
+//  ne compare aucune date en dur, elle lit ce que l'ecran porte et cite les
+//  chips lus. Ce que ce tick a corrige dans l'instrument :
+//   · l'attente dupliquee `new Promise(setTimeout)` cede la place a `warten`
+//     de scripts/v10/gemeinsam.mjs (un seul helper, un seul endroit) ;
+//   · l'ecluse etait prise mais rendue APRES un `nav.close()` qui peut jeter :
+//     elle est desormais rendue dans un `finally` imbrique, toujours ;
+//   · le clic sur le segment « Alle » n'etait pas verifie — une periode « Tag »
+//     lue pour « Alle » fabriquerait un vide qui n'existe pas ;
+//   · l'absence de la section du vehicule cible etait comptee comme un « vide
+//     correct » : elle est desormais un defaut, car FahrtenTab rend UNE section
+//     par vehicule (proFz couvre fp.fahrzeuge entier) ;
+//   · le verdict ne recite plus la date « 28.08.26 » de memoire : il rend le
+//     chip de date REELLEMENT lu sur la carte.
+//
 //  Usage : node scripts/v10/oeil/r12-test74-rejeu-lecture-probe.mjs
 // ============================================================
 import puppeteer from "puppeteer-core";
@@ -30,7 +49,7 @@ import { writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
-import { chromePfad, klickText, wartenAufMenue } from "../gemeinsam.mjs";
+import { chromePfad, klickText, wartenAufMenue, warten } from "../gemeinsam.mjs";
 import { nimmWennFrei, gib } from "../moteur/schleuse.mjs";
 import { ROLLEN } from "./rollen-konten.mjs";
 
@@ -95,7 +114,7 @@ try {
   page.on("console", (m) => { if (m.type() === "error") console_.push(m.text().slice(0, 300)); });
 
   await page.goto("https://josan-cockpit.de/", { waitUntil: "domcontentloaded" });
-  await new Promise((s) => setTimeout(s, 2500));
+  await warten(2500);
   await page.focus("input[type=email]");
   await page.keyboard.sendCharacter(master.mail);
   await page.focus("input[type=password]");
@@ -103,7 +122,7 @@ try {
   await page.evaluate(() => document.querySelector("form button[type=submit]").click());
   let dedans = false;
   for (let i = 0; i < 25 && !dedans; i++) {
-    await new Promise((s) => setTimeout(s, 900));
+    await warten(900);
     dedans = await page.evaluate(() => !document.querySelector("input[type=password]"));
   }
   if (!dedans) throw new Error("la connexion master n'aboutit pas");
@@ -111,14 +130,14 @@ try {
 
   // ---------- 0) LE VEHICULE PERSISTANT EST-IL TOUJOURS LA ? ----------
   if (!await klickText(page, "Fahrzeugliste")) throw new Error("menu 'Fahrzeugliste' introuvable");
-  await new Promise((s) => setTimeout(s, 1200));
+  await warten(1200);
   rapport.vehiculeExistant = await page.evaluate((kz) =>
     [...document.querySelectorAll(".kf-item-t")].some((e) => e.innerText.includes(kz)), KENNZEICHEN);
   if (!rapport.vehiculeExistant) throw new Error("P-R12-FLOTTE introuvable en production");
 
   // ---------- 1) EREIGNISSE, LU LA OU LE 28.08 L'A POSE ----------
   if (!await klickText(page, "Ereignisse")) throw new Error("menu 'Ereignisse' introuvable");
-  await new Promise((s) => setTimeout(s, 1200));
+  await warten(1200);
   rapport.ereignis = await page.evaluate((besch, kz) => {
     const items = [...document.querySelectorAll(".kf-liste .kf-item")];
     const it = items.find((c) => (c.querySelector(".kf-item-g")?.innerText || "").includes(besch)
@@ -140,7 +159,7 @@ try {
 
   // ---------- 2) KFZ-KOSTEN, LUS LA OU LE 28.08 LES A POSES ----------
   if (!await klickText(page, "Kfz-Kosten")) throw new Error("menu 'Kfz-Kosten' introuvable");
-  await new Promise((s) => setTimeout(s, 1200));
+  await warten(1200);
   rapport.kostenLigne = await page.evaluate((bez) => {
     const l = [...document.querySelectorAll("table.tbl tbody tr")].find((r) => r.innerText.includes(bez));
     return l ? l.innerText.replace(/\s+/g, " ").trim() : null;
@@ -168,9 +187,19 @@ try {
 
   // ---------- 3) FAHRTEN JE FAHRZEUG ----------
   if (!await klickText(page, "Fahrten je Fahrzeug")) throw new Error("menu 'Fahrten je Fahrzeug' introuvable");
-  await new Promise((s) => setTimeout(s, 1200));
-  await klickText(page, "Alle", { genau: true });
-  await new Promise((s) => setTimeout(s, 1500));
+  await warten(1200);
+  // 03.09 — le retour du clic n'etait pas regarde : sans le segment « Alle »,
+  // la sonde lit la periode « Tag » en croyant lire « Alle » et conclut a un
+  // vide qui n'existe pas. Un ecran non pose se dit, il ne se suppose pas.
+  if (!await klickText(page, "Alle", { genau: true })) {
+    throw new Error("segment de periode 'Alle' introuvable — la lecture porterait sur une autre periode");
+  }
+  await warten(1500);
+  rapport.periodeLue = await page.evaluate(() => {
+    const seg = document.querySelector(".seg2 button.on");
+    const chip = document.querySelector("section.sec .kf-chip.grau");
+    return { boutonActif: seg ? seg.innerText.trim() : null, zeitraumChip: chip ? chip.innerText.trim() : null };
+  });
 
   rapport.fahrten = await page.evaluate((kz) => {
     const sections = [...document.querySelectorAll("section.sec")].slice(1); // 0 = recap global
@@ -218,18 +247,28 @@ try {
   const p = rapport.fahrten.preuveQuelle;
   const fahrtenOk = !!p && p.lignes.every((l) => l.some((c) => /Anfrage|Einsatzplan/i.test(c)));
   const cible = rapport.fahrten.sectionVehiculeCible;
-  const videCorrect = !cible || cible.lignes.length > 0 || /Keine Fahrten/i.test(cible.hint || cible.titre || "");
+  // 03.09 — `!cible` etait compte comme un vide CORRECT : la sonde rendait VERT
+  // quand la section du vehicule avait disparu de l'ecran, c'est-a-dire au moment
+  // meme ou il aurait fallu rougir. FahrtenTab rend UNE section par vehicule
+  // (proFz part de fp.fahrzeuge entier) : l'absence est un defaut, pas un vide.
+  const videCorrect = !!cible
+    && (cible.lignes.length > 0 || /Keine Fahrten/i.test(cible.hint || cible.titre || ""));
   const sansEcriture = ecritures.length === 0;
+  // Le chip de date est LU, il n'est pas recite de memoire (aucune date en dur).
+  const chipDatum = (e && e.chips.find((c) => /^📅/.test(c))) || null;
+  rapport.ereignisChipDatum = chipDatum;
 
   rapport.verdict = (ereignisOk && kostenOk && fahrtenOk && videCorrect && sansEcriture)
-    ? "VERT — TEST 74 rejoue a l'ecran en LECTURE SEULE, un jour apres K-0098 : l'Unfall 250,00 EUR (carte rot, chip date 28.08.26) et la Reparatur 99,90 EUR (ligne du tableau) sont TOUJOURS lus sur P-R12-FLOTTE ; le Gesamt affiche egale la somme des lignes lues (arithmetique verifiee, pas une constante gravee) ; la colonne 'Quelle' est presente et renseignee sur un vehicule reel de la production ; l'etat vide de P-R12-FLOTTE est correct ; ZERO ecriture app_state n'a ete emise. K-0098 etait un rapport vert : il peut etre clos."
-    : "ROUGE — voir ereignis / kostenLigne / fahrten / ecrituresAppState";
+    ? `VERT — TEST 74 rejoue a l'ecran en LECTURE SEULE, plusieurs deploiements apres K-0098 : l'Unfall 250,00 EUR (carte rot, chip de date lu a l'ecran : ${chipDatum || "sans chip de date"}) et la Reparatur 99,90 EUR (ligne du tableau) sont TOUJOURS lus sur P-R12-FLOTTE ; le Gesamt affiche egale la somme des lignes lues (arithmetique verifiee, pas une constante gravee) ; la colonne 'Quelle' est presente et renseignee sur un vehicule reel de la production ; l'etat vide de P-R12-FLOTTE est correct ; ZERO ecriture app_state n'a ete emise. K-0098 etait un rapport vert : il peut etre clos.`
+    : "ROUGE — voir ereignis / kostenLigne / fahrten / periodeLue / ecrituresAppState";
   rapport.details = { ereignisOk, kostenOk, fahrtenOk, videCorrect, sansEcriture };
 } catch (err) {
   rapport.fehler = String(err && err.message || err);
 } finally {
-  await nav.close();
-  gib("CHROME", MOI_CHROME);
+  // 03.09 — le sol se rend TOUJOURS : `nav.close()` peut jeter (Chrome deja
+  // mort, contexte perdu), et l'ecluse restait alors tenue jusqu'au plafond,
+  // affamant les cinq autres mesureurs. Le `gib` passe dans son propre finally.
+  try { await nav.close(); } finally { gib("CHROME", MOI_CHROME); }
 }
 
 const cible = join(repo, "docs", "AUTOPILOT", "V10", "R12-TEST74-REJEU-LECTURE-PROBE.json");

@@ -30,10 +30,17 @@ import { ROLLEN } from "./rollen-konten.mjs";
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
 const COFFRE = join(homedir(), "JosanV10", "rollen-konten.credential.xml");
-// Les huit clés que la serrure du 13.08 dit couvrir, plus la neuve, plus un
+// Les clés que la serrure du 13.08 dit couvrir, plus la neuve, plus un
 // TÉMOIN NÉGATIF (`state:material`) qui doit rester lisible par tout le monde.
+// 03.09 (tick d'ADAPTATION oeil-15) — l'en-tête annonçait « les huit clés » et
+// la liste en portait sept : un en-tête qui raconte un état disparu se met à
+// jour. Et deux migrations posées le 02.09 changent ce qu'il faut interroger :
+//   · 20260902180000 — `verwaltung` gagne le DROIT D'ÉCRIRE `state:verwaltung` ;
+//   · 20260902190000 — l'Einsatzleitung LIT la paie.
+// `state:verwaltung` entre donc dans les clés lues : c'est le témoin qui dira
+// si la serrure neuve tient, et pour qui.
 const CLES = ["state:lohn", "state:lohnabschluss", "state:nachweis", "state:buero",
-  "state:lohnsaetze", "state:material", "app:stammdaten"];
+  "state:lohnsaetze", "state:verwaltung", "state:material", "app:stammdaten"];
 const NUR = ["verwaltung", "lohn", "einsatzleiter"];
 
 function geheimnis() {
@@ -120,9 +127,18 @@ try {
       console.log(`      app_state_ist_lohn('state:lohnsaetze') → ${JSON.stringify(befund.funktionen.ist_lohn_state_lohnsaetze)}`);
       console.log(`      authorize('lohn.select')               → ${JSON.stringify(befund.funktionen.authorize_lohn_select)}`);
     } catch (e) { rapport.rollen[r.drole] = { fehler: String(e).slice(0, 160) }; }
-    await ctx.close();
+    await ctx.close().catch((e) => console.log("fermeture du contexte : " + String(e).slice(0, 90)));
   }
-} finally { await nav.close(); }
+} catch (e) {
+  // 03.09 — CE QU'ON A MESURÉ S'ÉCRIT MÊME QUAND LA VOLÉE CASSE. Une panne
+  // hors du `try` intérieur (createBrowserContext, newPage) emportait tout le
+  // rapport : les rôles déjà mesurés disparaissaient avec elle, et le tick
+  // suivant repartait de zéro.
+  rapport.fehler = String((e && e.message) || e).slice(0, 300);
+  console.log("ERREUR : " + rapport.fehler);
+} finally {
+  await nav.close().catch((e) => console.log("fermeture de Chrome : " + String(e).slice(0, 90)));
+}
 
 writeFileSync(join(repo, "docs", "AUTOPILOT", "V10", "N370-SERRURE-KONTROLLE.json"), JSON.stringify(rapport, null, 1));
 console.log("\necrit : docs/AUTOPILOT/V10/N370-SERRURE-KONTROLLE.json");

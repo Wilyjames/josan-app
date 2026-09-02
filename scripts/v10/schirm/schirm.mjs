@@ -30,9 +30,29 @@
 //  Sortie : docs/AUTOPILOT/V10/<rapport> + code de sortie. Le NOM du
 //  rapport appartient a l'APPELANT (JOSAN_V10_SCHIRM_RAPPORT), jamais a
 //  SCHIRM : voir la garde plus bas (K-0087).
+//
+//  ETAT AU 03.09.2026 (l'en-tete se met a jour, il ne s'efface pas) :
+//    · 34 sondes vivent dans proben/ ; le compte du 29.08 (« 35 ») reste
+//      ecrit plus bas parce qu'il DATE une mesure, pas parce qu'il vaut
+//      encore.
+//    · LE MOIS NE SE DEVINE PAS. La barre des mois ne porte que les mois
+//      qui comptent une Schicht, et le mois COURANT y entre toujours
+//      (K-1417) : une sonde du Lohn CHOISIT son mois avant de lire, par
+//      l'outil partage scripts/v10/schirm/lohn-monat-suchen.mjs
+//      (monatMitZeileSuchen / monatSuchenNachLabel). Le cadre ne refait
+//      pas ce geste a leur place et n'en garde AUCUNE copie : un helper
+//      duplique ici serait un second mois, donc un second defaut.
+//    · AUCUNE DATE EN DUR, NULLE PART. L'heure du lauf se lit a
+//      l'horloge (`new Date()` ci-dessous) ; le banc
+//      v10.keine-sonde-friert-ein-datum-ein garde les sondes.
+//    · UN PROFIL SE DONNE EN CHEMIN ABSOLU (K-0997, garde plus bas).
+//    · UN LAUF QUI MEURT ECRIT QUAND MEME SON RAPPORT (03.09, garde
+//      `abbruch` plus bas) : sans elle, l'appelant relisait le rapport
+//      de son lauf PRECEDENT et le prenait pour celui du jour — c'est
+//      la mecanique meme de K-0087, sous un autre nom de fichier.
 // ============================================================
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { join, dirname, isAbsolute } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import puppeteer from "puppeteer-core";
 import { nimmWennFrei, gib } from "../moteur/schleuse.mjs";
@@ -47,8 +67,26 @@ export const NAVIGATION_PLAFOND_MS = 90000;
 const MOI_SCHIRM = `schirm-${process.pid}`;
 // Le jeton rendu meme quand le lauf meurt mal : un SCHIRM tue au timeout ne
 // confisque pas le navigateur des mesureurs pendant les 25 min du plafond.
-for (const ev of ["exit", "SIGINT", "SIGTERM"]) {
-  process.on(ev, () => { try { gib("CHROME", MOI_SCHIRM); } catch { /* la maison a disparu */ } });
+//
+// 03.09 — DEUX DEFAUTS DE CETTE BOUCLE, mesures en la relisant :
+//  (a) POSER UN ECOUTEUR SUR SIGINT/SIGTERM DESARME LA MORT. Node remplace
+//      le comportement par defaut des qu'un ecouteur existe : un SCHIRM
+//      recevant Ctrl+C ou le SIGTERM du couloir rendait son jeton... puis
+//      CONTINUAIT de tourner, navigateur ouvert, jusqu'au kill dur. Le
+//      signal se conclut donc explicitement (128 + n, la convention du
+//      shell), apres avoir rendu le jeton.
+//  (b) UN CATCH MUET EST UN FAIT PERDU. Si l'ecluse ne se laisse pas
+//      rendre, le mesureur suivant attendra 25 min sans jamais savoir
+//      pourquoi : le motif part sur stderr, la ou un handler de sortie
+//      peut encore ecrire.
+const jetonZurueck = (ev) => {
+  try { gib("CHROME", MOI_SCHIRM); } catch (e) {
+    process.stderr.write(`SCHIRM: jeton CHROME NON rendu a la sortie (${ev}) — ${String(e).slice(0, 160)}\n`);
+  }
+};
+process.on("exit", () => jetonZurueck("exit"));
+for (const [ev, code] of [["SIGINT", 130], ["SIGTERM", 143]]) {
+  process.on(ev, () => { jetonZurueck(ev); process.exit(code); });
 }
 
 const ici = dirname(fileURLToPath(import.meta.url));
@@ -61,6 +99,25 @@ const PROD = drapeau("--produktion");
 const BASE = PROD ? "https://josan-cockpit.de" : lireArg("--url", "http://localhost:4173");
 const FILTRE = lireArg("--filtre", "");
 const PROFIL = lireArg("--profil", null);
+
+// ============================================================
+//  K-0997 (02.09) — UN PROFIL CHROME SE DONNE EN CHEMIN ABSOLU.
+//  Un `--profil` relatif ne rate pas : Chrome le CREE, sous le cwd du
+//  lanceur. C'est ainsi que la racine du depot a recu un dossier `R08/`
+//  et un `UserswilfrJosanV10profil/` — un profil neuf, donc vide, donc
+//  SANS session : toutes les sondes « sitzung » sautaient avec le motif
+//  du n°364 (« le profil fourni ne porte AUCUNE session »), et le lauf
+//  rendait un vert qui ne prouvait plus rien de la paie.
+//  Le refus porte son motif, comme celui du nom de rapport : un profil
+//  vit sous ~/JosanV10/couloirs, en absolu, et nulle part ailleurs.
+// ============================================================
+if (PROFIL && !isAbsolute(PROFIL)) {
+  console.error(`SCHIRM: --profil REFUSE (« ${PROFIL} ») — un chemin ABSOLU est attendu (K-0997).`
+    + " Un chemin relatif ne rate pas : Chrome fabrique un profil NEUF sous le cwd du lanceur"
+    + " (R08/, UserswilfrJosanV10profil/ a la racine du depot), sans session, et les sondes"
+    + " « sitzung » sautent toutes en rendant un vert qui ne prouve rien.");
+  process.exit(2);
+}
 
 // ============================================================
 //  K-0087 (29.08) — UN RAPPORT NOMME « LETZTER-LAUF » N'APPARTIENT A
@@ -93,12 +150,33 @@ const NOM_RAPPORT = RAPPORT_DEMANDE || "SCHIRM-LETZTER-LAUF.json";
 
 const dossierProben = join(ici, "proben");
 const fichiers = readdirSync(dossierProben).filter((f) => f.endsWith(".schirm.mjs")).sort();
+// Le tri du filtre se fait ICI, avant d'ouvrir Chrome : un filtre qui ne
+// vise rien doit se dire tout de suite, pas apres 20 min d'ecluse.
+const choisis = FILTRE ? fichiers.filter((f) => f.includes(FILTRE)) : fichiers;
+
+// ============================================================
+//  03.09 — UN VERT SANS SONDE JOUEE N'EST PAS UN VERT. `--filtre lohn-a13`
+//  (une sonde qui n'existe pas encore, un nom mal recopie) parcourait zero
+//  fichier, ne poussait aucune ligne, et sortait « SCHIRM: VERT » avec le
+//  code 0 : l'appelant lisait un rapport a `sondes: []` comme une preuve.
+//  Un organe de mesure qui n'a rien mesure ne rend pas un verdict.
+// ============================================================
+if (!choisis.length) {
+  console.error(`SCHIRM: AUCUNE SONDE A JOUER${FILTRE ? ` (--filtre « ${FILTRE} »)` : ""} —`
+    + ` ${fichiers.length} sonde(s) dans proben/, aucune retenue. Un lauf sans mesure ne rend pas un vert.`);
+  process.exit(2);
+}
 
 let serveur = null;
 // Le rapport porte SON nom et l'appel qui l'a produit : celui qui le
 // retrouve plus tard sait de qui il est, sans avoir a le deduire du
 // fichier qui le contient (K-0087).
-const rapport = { joue_le: new Date().toISOString(), rapport: NOM_RAPPORT, aufruf: args.join(" "), base: BASE, mode: PROD ? "PRODUKTION" : "LOKAL", sondes: [], verdict: "VERT" };
+const rapport = { joue_le: new Date().toISOString(), rapport: NOM_RAPPORT, aufruf: args.join(" "), base: BASE, mode: PROD ? "PRODUKTION" : "LOKAL", geplant: choisis.length, sondes: [], verdict: "VERT" };
+
+// Declare hors du try : la fermeture du navigateur et la reddition du jeton
+// appartiennent au `finally`, sinon un lauf qui jette laisse un Chrome
+// orphelin ET l'ecluse tenue jusqu'a la sortie du processus (03.09).
+let navigateur = null;
 
 try {
   if (drapeau("--serveur") && !PROD) serveur = await serveurLocal(repo, BASE);
@@ -114,7 +192,7 @@ try {
       + `${jetonSchirm.alterMin ?? "?"} min par ${jetonSchirm.wer ?? "un autre mesureur"}, `
       + "et 20 min d'attente n'ont pas suffi. Aucun verdict n'est rendu plutot qu'un verdict faux.");
   }
-  const navigateur = await puppeteer.launch({
+  navigateur = await puppeteer.launch({
     executablePath: chromePfad(), headless: "new",
     userDataDir: PROFIL || undefined,
     // Un profil de mesure est JETABLE : il ne doit rien telecharger ni rien
@@ -196,8 +274,7 @@ try {
   //  `process.exit` d'autrui. Un fichier refuse rend le lauf ROUGE : un
   //  organe de mesure qui n'a pas pu tout jouer ne rend pas un vert.
   // ============================================================
-  for (const f of fichiers) {
-    if (FILTRE && !f.includes(FILTRE)) continue;
+  for (const f of choisis) {
     const source = readFileSync(join(dossierProben, f), "utf8");
     // On lit le CODE, pas les commentaires : ce fichier-ci parle de
     // `process.exit` et d'`export const probe` dans sa propre garde, et
@@ -213,8 +290,27 @@ try {
       rapport.verdict = "ROUGE";
       continue;
     }
-    const { probe } = await import(pathToFileURL(join(dossierProben, f)).href);
-    const ligne = { nom: probe.nom, origine: probe.origine || "", verdict: "VERT", assertions: [], mesures: {}, console_erreurs: [] };
+    // 03.09 — LA GARDE CI-DESSUS NE COUVRE QUE CE QU'ELLE SAIT LIRE. Elle
+    // arrete le `process.exit` et l'absence d'`export const probe` ; elle ne
+    // peut rien contre un module qui JETTE a l'import (une faute de syntaxe,
+    // un `import` vers un outil renomme — lohn-monat-suchen.mjs vient d'etre
+    // remanie, un chemin faux suffirait). Non rattrapee, cette exception
+    // quittait la boucle, sautait les sondes restantes et n'ecrivait rien
+    // d'elle : exactement le trou de K-0087, par une autre porte. Le fichier
+    // fautif rougit sous son nom, et la volee continue.
+    let probe;
+    try {
+      ({ probe } = await import(pathToFileURL(join(dossierProben, f)).href));
+    } catch (e) {
+      const motif = `ce fichier a JETE a l'import, avant la premiere assertion : ${String(e).slice(0, 300)}`;
+      console.log(`  ROUGE ${f}  IMPORT IMPOSSIBLE — ${motif}`);
+      rapport.sondes.push({ nom: f, verdict: "ROUGE", refus_cadre: motif, assertions: [{ ok: false, phrase: motif }], mesures: {}, console_erreurs: [] });
+      rapport.verdict = "ROUGE";
+      continue;
+    }
+    // Le nom de FICHIER supplee un `nom` oublie : une ligne de rapport sans
+    // sujet ne se relit pas (n°368).
+    const ligne = { nom: probe.nom || f, origine: probe.origine || "", verdict: "VERT", assertions: [], mesures: {}, console_erreurs: [] };
 
     if (probe.braucht === "sitzung" && (!PROFIL || !sitzungLebt)) {
       ligne.verdict = "UEBERSPRUNGEN";
@@ -222,7 +318,7 @@ try {
         ? "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire"
         : "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)";
       rapport.sondes.push(ligne);
-      console.log(`  saut  ${probe.nom}  (${ligne.motif})`);
+      console.log(`  saut  ${ligne.nom}  (${ligne.motif})`);
       continue;
     }
 
@@ -275,9 +371,24 @@ try {
     } catch (e) {
       ligne.verdict = "ROUGE";
       ligne.assertions.push({ ok: false, phrase: `exception: ${String(e).slice(0, 200)}` });
+    } finally {
+      // 03.09 — LE SOL SE REND TOUJOURS. La fermeture vivait APRES le catch :
+      // il suffisait qu'elle-meme jette (une page deja detachee, un contexte
+      // ferme par l'app) pour que la boucle meure en emportant les sondes
+      // suivantes, ET pour laisser un onglet ouvert par sonde jusqu'a la fin
+      // du lauf. Un `finally` rend l'onglet quoi qu'il arrive, et l'echec de
+      // la fermeture devient un fait nomme au lieu d'une volee perdue.
+      try { await page.close(); } catch (e) {
+        ligne.verdict = "ROUGE";
+        ligne.assertions.push({ ok: false, phrase: `l'onglet n'a pas pu etre referme : ${String(e).slice(0, 160)}` });
+      }
+      try {
+        if (contexteIsole) await contexteIsole.close();
+      } catch (e) {
+        ligne.verdict = "ROUGE";
+        ligne.assertions.push({ ok: false, phrase: `le contexte isole n'a pas pu etre referme : ${String(e).slice(0, 160)}` });
+      }
     }
-    await page.close();
-    if (contexteIsole) await contexteIsole.close();
     // n°365 : une sonde qui PROUVE un refus provoque elle-meme des lignes
     // rouges (« 401 »). Elle peut les declarer — avec leur motif et leur
     // plafond — et elles restent alors AU RAPPORT, absorbees, jamais jetees.
@@ -302,19 +413,53 @@ try {
     }
     // Les lignes que PERSONNE n'a declarees restent ce qu'elles ont
     // toujours ete : un fait sur la production, et un rouge sec.
-    if (ligne.console_erreurs.length) { ligne.verdict = "ROUGE"; }
+    // 03.09 — MAIS ELLES LE DISENT. Ce rouge-la se posait SANS assertion :
+    // le couloir A recopie `fehl: []` (K-0042, les phrases des assertions
+    // ratees) et rendait donc « ROUGE, aucun motif » — un constat qu'aucun
+    // lecteur ne peut suivre. C'est la meme exigence que le n°380 pour le
+    // depassement : une sonde rouge doit toujours pouvoir dire pourquoi.
+    if (ligne.console_erreurs.length) {
+      o.ok(false, `${ligne.console_erreurs.length} erreur(s) console qu'aucune declaration n'attendait`
+        + ` — la premiere : ${String(ligne.console_erreurs[0]).slice(0, 200)}`);
+    }
     if (ligne.verdict === "ROUGE") rapport.verdict = "ROUGE";
     const ratees = ligne.assertions.filter((a) => !a.ok).length;
-    console.log(`  ${ligne.verdict === "ROUGE" ? "ROUGE" : "vert "} ${probe.nom}  ${ligne.assertions.length - ratees}/${ligne.assertions.length} assertions`
+    console.log(`  ${ligne.verdict === "ROUGE" ? "ROUGE" : "vert "} ${ligne.nom}  ${ligne.assertions.length - ratees}/${ligne.assertions.length} assertions`
       + (ligne.console_erreurs.length ? ` · ${ligne.console_erreurs.length} erreurs console` : "")
       + (tri.absorbiert.length ? ` · ${tri.absorbiert.length} refus attendus absorbes` : "")
       + (ligne.console_ueberzaehlig ? ` · ${ligne.console_ueberzaehlig.length} refus AU-DELA du plafond` : ""));
     for (const a of ligne.assertions) if (!a.ok) console.log(`        NON: ${a.phrase}`);
     rapport.sondes.push(ligne);
   }
-  await navigateur.close();
-  gib("CHROME", MOI_SCHIRM);   // le jeton part AVEC le navigateur
+} catch (e) {
+  // ============================================================
+  //  03.09 — UN LAUF QUI MEURT ECRIT QUAND MEME SON RAPPORT.
+  //  Ce try n'avait AUCUN catch : l'ecluse refusee au bout de 20 min, un
+  //  Chrome introuvable (chromePfad), un build local qui ne se leve pas —
+  //  et l'exception traversait tout, sautait l'ecriture des dernieres
+  //  lignes et laissait EN PLACE le rapport du lauf PRECEDENT, avec sa
+  //  date et son verdict a lui. L'appelant (la Porte, la ronde) le
+  //  relisait comme celui du jour : un vert vieux de plusieurs heures
+  //  atteste sous le nom d'un lauf mort. C'est K-0087 mot pour mot, une
+  //  fois le nom de fichier deja separe par appelant.
+  //  Le rapport sort donc ROUGE, avec le motif, et les sondes deja jouees
+  //  restent lisibles — ce qui a ete mesure avant la chute reste une
+  //  mesure.
+  // ============================================================
+  rapport.verdict = "ROUGE";
+  rapport.abbruch = String(e && e.stack ? e.stack : e).slice(0, 800);
+  rapport.abgebrochen_nach = rapport.sondes.length;
+  console.log(`\nSCHIRM: LAUF INTERROMPU apres ${rapport.sondes.length}/${rapport.geplant} sonde(s) — ${String(e).slice(0, 300)}`);
 } finally {
+  // Le navigateur et le jeton partent ENSEMBLE, et par le chemin qui passe
+  // aussi quand le lauf tombe : un Chrome orphelin tient l'ecluse jusqu'a la
+  // fin du processus et affame les cinq autres mesureurs.
+  if (navigateur) {
+    try { await navigateur.close(); } catch (e) {
+      console.error(`SCHIRM: le navigateur n'a pas pu etre referme — ${String(e).slice(0, 200)}`);
+    }
+  }
+  gib("CHROME", MOI_SCHIRM);   // le jeton part AVEC le navigateur
   if (serveur) serveur.kill();
 }
 

@@ -20,12 +20,33 @@
 //  r08-test14-classement-probe.mjs : connexion directe par le compte de
 //  role master (coffre DPAPI rollen-konten.credential.xml), contexte
 //  Chrome temporaire et isole, jamais le profil partage.
+//
+//  ---- ADAPTATION DU 03.09.2026 (tick oeil-63, apres K-1452..K-1542) ----
+//   1. CE QUE CETTE SONDE LAISSE DERRIERE ELLE EST DIT. Elle CREE une
+//      semaine (le clic du Wortlaut 62 EST l'ecriture mesuree) et ne peut
+//      pas la retirer : l'ecran n'offre aucun « supprimer la semaine ».
+//      C'etait vrai avant, ce n'etait ecrit nulle part. Le constat porte
+//      desormais `semaine_creee_non_retiree` : une trace en production
+//      qui ne se dit pas est une trace qu'on croit ne pas avoir laissee.
+//   2. AUCUNE DATE EN DUR, ET CELA SE VERIFIE : la semaine visee se
+//      CHERCHE dans la barre du futur, jamais un mois nomme d'avance.
+//      Le format lu est celui de `weekTagFor` (src/lib/dates.js l.11 :
+//      « 17.08-23.08.26 » — jour+mois du lundi, puis jour+mois+ANNEE du
+//      dimanche, n°191) et l'en-tete celui de `weekLabel` (l.33 :
+//      « KW 38 · 14.09-20.09.26 »). Les deux relus le 03.09.2026.
+//   3. HELPERS PARTAGES : `warten`, le clic par texte et l'attente du
+//      menu viennent de scripts/v10/gemeinsam.mjs. Trois copies du meme
+//      geste, c'etaient trois endroits ou le corriger.
+//   4. LA NAVIGATION A UNE BORNE (60 s), comme chez sa jumelle
+//      r08-test16-ruhezeit-probe.mjs : une sonde qui n'en pose pas herite
+//      des 30 s par defaut et meurt sur une production lente sans savoir
+//      dire pourquoi.
 // ============================================================
 import puppeteer from "puppeteer-core";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { homedir } from "node:os";
-import { chromePfad } from "../gemeinsam.mjs";
+import { chromePfad, warten, klickText, wartenAufMenue } from "../gemeinsam.mjs";
 
 const COFFRE = join(homedir(), "JosanV10", "rollen-konten.credential.xml");
 const MAIL = "p-rolle-master@josan-test.invalid";
@@ -40,20 +61,8 @@ function geheimnis() {
   return pw;
 }
 
-const warten = (ms) => new Promise((r) => setTimeout(r, ms));
 const bild = (p, datei) => p.screenshot({ path: datei, type: "jpeg", quality: 80 });
 async function texte(p) { return p.evaluate(() => document.body.innerText); }
-
-async function klickTexte(p, txt, { tag = "button, a, [role=button], [role=tab], li, div[onclick], summary, label", genau = false } = {}) {
-  return p.evaluate((txt, tag, genau) => {
-    const els = [...document.querySelectorAll(tag)].filter((e) => {
-      const t = (e.innerText || e.textContent || "").trim();
-      return t && (genau ? t === txt : t.includes(txt));
-    }).sort((a, b) => (a.innerText || "").length - (b.innerText || "").length);
-    if (!els[0]) return false;
-    els[0].scrollIntoView({ block: "center" }); els[0].click(); return true;
-  }, txt, tag, genau);
-}
 
 async function stabil(p, { maxS = 30, minMs = 800 } = {}) {
   await warten(minMs);
@@ -78,9 +87,10 @@ const constats = { erreurs_console: [] };
 try {
   const ctx = await nav.createBrowserContext();
   const page = await ctx.newPage();
+  page.setDefaultNavigationTimeout(60000);   // 03.09.2026 : borne dite, pas heritee
   page.on("console", (m) => { if (m.type() === "error") constats.erreurs_console.push(m.text().slice(0, 300)); });
 
-  await page.goto("https://josan-cockpit.de/", { waitUntil: "domcontentloaded" });
+  await page.goto("https://josan-cockpit.de/", { waitUntil: "domcontentloaded", timeout: 60000 });
   await warten(2500);
   await page.focus("input[type=email]");
   await page.keyboard.sendCharacter(MAIL);
@@ -88,17 +98,12 @@ try {
   await page.keyboard.sendCharacter(pw);
   await page.evaluate(() => document.querySelector("form button[type=submit]").click());
 
-  let dedans = false;
-  for (let i = 0; i < 30 && !dedans; i++) {
-    await warten(1000);
-    dedans = await page.evaluate(() => document.body.innerText.includes("Mein Konto") && document.body.innerText.includes("Showroom"));
-  }
-  if (!dedans) throw new Error("connexion master : le menu ne s'est jamais rendu");
+  if (!(await wartenAufMenue(page, 45))) throw new Error("connexion master : le menu ne s'est jamais rendu");
 
-  await klickTexte(page, "PLANUNG");
+  await klickText(page, "PLANUNG");
   await warten(500);
   const t0av = Date.now();
-  const clicUebersicht = await klickTexte(page, "Wochen-Übersicht", { genau: false });
+  const clicUebersicht = await klickText(page, "Wochen-Übersicht", { genau: false });
   constats.clic_uebersicht = clicUebersicht;
   await stabil(page);
   constats.premier_rendu_ms = Date.now() - t0av;
@@ -161,6 +166,11 @@ try {
     th.click(); return true;
   }, cible.texte);
   if (!clicCree) throw new Error("clic sur la case '+ KW' ciblee a echoue");
+  // 03.09.2026 — L'ECRITURE EST DITE AU MOMENT OU ELLE A LIEU : ce clic
+  // cree une semaine VIDE qui reste en production (aucun geste d'ecran ne
+  // la retire). Elle est nommee ici pour qu'un lecteur du rapport sache
+  // exactement ce que la mesure a coute.
+  constats.semaine_creee_non_retiree = cible.texte;
   await stabil(page);
   await bild(page, "r08-t22-c-semaine-creee-ouverte.jpeg");
 
@@ -185,11 +195,13 @@ try {
   const blocs = await page.evaluate(() => document.querySelectorAll(".wm-card").length);
   constats.blocs_dans_semaine_creee = blocs;
 
-  console.log(JSON.stringify(constats, null, 2));
+  constats.verdict = (constats.entete_format_ok && constats.entete_mois_coherent_avec_uebersicht) ? "VERT" : "A_EXAMINER";
 } catch (e) {
   constats.erreur = String((e && e.message) || e);
-  console.log(JSON.stringify(constats, null, 2));
   process.exitCode = 1;
 } finally {
+  // Le constat se dit dans le `finally` : meme morte en chemin, la sonde
+  // doit pouvoir nommer la semaine qu'elle a creee (03.09.2026).
+  console.log(JSON.stringify(constats, null, 2));
   await nav.close();
 }

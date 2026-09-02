@@ -4,6 +4,13 @@ Compile mecaniquement depuis les 26 dossiers de Reviere (la source fait
 foi : docs/AUTOPILOT/V10/DOSSIERS/). Chaque Revier se joue en TROIS
 couches ensemble, et le verdict est l ecran du navigateur en production.
 
+ETAT DE CE DOCUMENT : compile le 27.08.2026, relu et corrige le
+03.09.2026. La compilation a mal recopie deux lignes de la batterie
+(A14, A15) et ne connaissait pas la campagne des 32 + 45 agents du
+02.09 ; la section « CE QUE L INSTRUMENT SAIT AU 03.09.2026 », plus bas,
+porte ce que la maison est devenue cette nuit-la. Les etalons nXXX cites
+dans les dossiers datent d AVANT cette campagne : beaucoup sont repares.
+
 LA BATTERIE, les quinze questions posees a CHAQUE territoire :
 A1 les droits du lieu (qui peut voir, qui peut ecrire, la lecture seule)
 A2 un chiffre suivi de bout en bout (sa genealogie, ses consommateurs)
@@ -31,12 +38,43 @@ A8 les six langues (de, fr, en, tr, pl, ro — signes compris)
    Une rubrique qu'on ecarte sans poser la question qui la debloquerait
    coute un tick par nuit. Celle-ci a coute sept ticks avant d'etre posee.
 A9 l ecran (responsive 3 largeurs, 2 themes, la loi du pouce, contraste)
+   LA LOI DU POUCE SE MESURE SUR LE LABEL QUI ACTIVE, tranche par
+   Wilfrid le 02.09.2026 (Q22) : le doigt vise la surface qui declenche
+   (un label de 321x56), jamais la seule case de 13x13. Toute sonde qui
+   compte des cibles sous 44 px compte ainsi — sinon elle rend rouge un
+   ecran que le pouce atteint tres bien.
 A10 orphelins et cascades (rien ne survit a son parent sans le dire)
 A11 l argent (le centime, les arrondis, une seule autorite)
 A12 le temps (fuseaux, minuit, semaines, mois clos, l historique fige)
+   AUCUNE DATE EN DUR DANS UNE SONDE (K-1414/K-1417, 02.09.2026) : le
+   mois courant se lit a l horloge, jamais a une chaine ecrite dans le
+   fichier. La barre des mois ne porte que les mois qui comptent une
+   Schicht planifiee, PLUS le mois courant qui y entre TOUJOURS ; il n a
+   jamais ete tranche que l ecran ouvre sur aout. Une sonde du Lohn
+   CHOISIT son mois avant de lire, par l outil partage
+   scripts/v10/schirm/lohn-monat-suchen.mjs (monatMitZeileSuchen,
+   monatSuchenNachLabel, monatFehlschlagSatz) qui recule de mois en mois
+   et nomme les mois visites quand il echoue. Le banc
+   src/__tests__/v10.keine-sonde-friert-ein-datum-ein.test.js garde la
+   regle, et v10.die-sonde-waehlt-ihren-monat-bevor-sie-liest.test.js
+   garde le geste.
 A13 la trace (le Verlauf : qui a fait quoi, quand, pourquoi)
-A14 la concurrence (deux sessions sur la meme cle, le pas de deux)
-A15 la coherence des ecrans freres (le meme fait dit pareil partout)
+A14 le poids (cent articles, mille unites : le lieu reste vif sous la
+   masse)
+   CORRECTION DU 03.09.2026 : ces deux dernieres lignes disaient « la
+   concurrence » et « la coherence des ecrans freres ». Les 26 dossiers
+   source disent A14 · LE POIDS et A15 · SES CLAUSES DU WORTLAUT (voir
+   DOSSIERS/R11.md l.181 et l.184) ; la concurrence, elle, vit au
+   TRANSVERSAL DU LIEU juste dessous. Un tick qui cherchait la decision
+   Q29 (« A14 se clot sur l echelle reelle ») sous la rubrique de la
+   concurrence ne pouvait pas la trouver.
+A15 ses clauses du Wortlaut (les charnieres du lieu, VERBATIM a la
+   source)
+   Q29, tranchee par Wilfrid le 02.09.2026 : A14 SE CLOT SUR L ECHELLE
+   REELLE MESUREE. 26 articles mesures, rien de lent ; aucun semis en
+   volume avant le reset de septembre, et la rubrique se rouvre le jour
+   ou le stock grandit. Elle paraissait mot pour mot dans dix-sept
+   dossiers et le registre la citait vingt-neuf fois sans la trancher.
 
 LE TRANSVERSAL DU LIEU, joue chez chaque Revier sur SES cles : la
 concurrence a deux sessions, l integrite des cascades et suppressions,
@@ -45,6 +83,124 @@ sa panne, sa repetition.
 L EFFECTIF DE TEST (Wortlaut 174 et 175) : les Mitarbeiter-test P-* se
 creent UNE fois, documents Pflicht valides, planifiables, et restent
 jusqu a la fin des tests. Le sol rendu vaut pour tout le reste.
+
+
+====================================================================
+CE QUE L INSTRUMENT SAIT AU 03.09.2026 — LA MAISON A CHANGE CETTE NUIT
+
+Ajoute le 03.09.2026 : le programme decrivait la maison du 27.08. Dans
+la nuit du 02 au 03.09 elle a bouge deux fois — 32 agents de mesure,
+puis 45 agents de reparation — et une sonde qui joue le programme sans
+savoir ce qui suit rend rouge ce qui va tres bien.
+
+## 1. LA CAMPAGNE DES AGENTS (02.09.2026, hors du moteur)
+
+Trente-deux agents de mesure — les six points centraux plus les 26
+Reviere de ce programme — ont rapporte 245 defauts, dont 112 juges
+graves et 73 CONFIRMES par un refutateur ; 133 moyens et bas restent a
+juger par les ticks, et 59 questions de regle sont remontees. Les 73
+graves sont au registre sous K-1452..K-1524. Le dossier des regles
+K-1525 est clos par K-1542 : Wilfrid a retenu TOUTES les
+recommandations. Puis 45 agents de reparation en ont repare la
+quasi-totalite.
+
+  Bilan chiffre  : docs/AUTOPILOT/V10/AGENTEN-BILAN-2026-09-02.md
+  Rapports       : docs/AUTOPILOT/V10/INSTRUIT/AGENTEN/ (hors git)
+  Listes de fix  : INSTRUIT/AGENTEN/FIX-ARBEITSLISTE.json et -2.json
+
+CONSEQUENCE POUR LE PROGRAMME : un etalon cite plus bas (nXXX) peut
+avoir ete repare cette nuit. Avant de rejouer une clause, on lit le
+registre K-1452..K-1524 et le bilan ; un ecran qui ne montre plus le
+defaut de l etalon n est pas une sonde qui ment, c est une reparation.
+
+## 2. LES TESTS DES AGENTS : it.fails, ET CE QU IL FAUT LIRE
+
+Les tests ecrits par les agents s appellent
+
+    src/**/__tests__/agenten-<territoire>-*.test.js
+
+(97 fichiers au 03.09 : agenten-zeit-*, agenten-spur-*, agenten-r12-*,
+…). Leur convention est INVERSE de l habitude :
+
+  - un defaut se prouve par `it.fails(...)` — le test PASSE tant que le
+    defaut existe, parce que l assertion echoue ;
+  - a la reparation, on le RETOURNE en `it(...)` — et il passe alors
+    pour la bonne raison ;
+  - un `it.fails` qui devient ROUGE annonce donc une REPARATION, pas
+    une regression : on retourne le test, on ne « repare » pas la sonde.
+
+CE QUI SE LIT D UN BILAN VITEST : la suite compte des « expected fail »
+(ou « todo »/« skipped » selon le reporter). CE NE SONT PAS DES ROUGES.
+Un outil qui lit un bilan vitest et compte les echecs doit compter les
+`failed`, jamais additionner les `expected fail` — sinon il declare la
+maison en feu la nuit ou tout va bien.
+
+TAILLE ET DUREE DE LA SUITE : ~770 fichiers, ~10 700 tests, 6 a 10
+MINUTES. Aucun timeout tare sur « une suite de 2 minutes » : ce qui
+attend la suite entiere attend au moins 15 minutes. Pour n en jouer
+qu une part, on nomme les fichiers :
+
+    npx vitest run <fichiers> --no-file-parallelism
+
+## 3. LES OUTILS PARTAGES (on ne re-ecrit pas ce qui existe)
+
+  scripts/v10/schirm/lohn-monat-suchen.mjs — CHOISIR SON MOIS avant de
+    lire une ligne du Lohn : monatMitZeileSuchen(page, o, nom),
+    monatSuchenNachLabel(page, o, muster), monatFehlschlagSatz(nom, r).
+    Il RECULE de mois en mois et rend les mois visites. Aucune sonde du
+    Lohn ne re-ecrit ce geste chez elle (K-1414/K-1417).
+  scripts/v10/schirm/gemeinsam.mjs — le socle commun des sondes SCHIRM.
+    Un helper qui y vit ne se duplique pas dans une sonde.
+  scripts/v10/balayage/migration-anwenden.mjs — applique UNE migration
+    nommee, sans toucher au reste.
+
+REGLES DE FABRICATION D UNE SONDE, rappelees ici parce que la campagne
+les a vues violees : un fichier de proben/ ne contient QU UNE sonde
+*.schirm.mjs (K-0087) ; un profil Chrome se donne TOUJOURS en chemin
+ABSOLU sous ~/JosanV10/couloirs — les chemins relatifs ont fabrique des
+dossiers R08/ et UserswilfrJosanV10profil/ a la racine du depot
+(K-0997) ; toute ecriture rend le sol dans un bloc `finally`, quoi qu il
+arrive (c est aussi la condition 2 du mandat A8) ; aucun catch muet, une
+erreur avalee est un defaut de l instrument, pas un ecran sain ; aucune
+boucle sans borne (le recul dans les mois est borne a 14 ou 20 pas).
+
+## 4. LE SOCLE QUI A BOUGE LE 02.09 (a relire avant de jouer)
+
+  MIGRATIONS : deux posees le 02.09 —
+    20260902180000 (le droit d ecrire state:verwaltung)
+    20260902190000 (l Einsatzleitung LIT la paie, decision Q23 : la
+      serrure s ouvre a einsatzleiter en LECTURE (lohn.select), sans
+      saisie ni validation ; l ecran ne change pas, il cesse d etre
+      vide).
+  La garde des migrations est a 53. Un dossier qui compte 51 ou 52
+  migrations lit un etat disparu.
+
+  GARDE n158 (aucune ecriture sans Verlauf) : elle ne couvre plus les
+  seuls Material et Verwaltung — elle couvre TOUS les repositories, avec
+  une liste BEKANNT par domaine. Un repository neuf entre dans la liste
+  ou il rend le banc rouge : c est voulu.
+
+  DECISIONS TRANCHEES LE 02.09.2026, jouables telles quelles :
+    Q22 la loi du pouce se lit sur le label qui active (voir A9).
+    Q23 l Einsatzleitung garde le suivi de la paie, en LECTURE.
+    Q24 le mandat de A8 (voir la rubrique A8 ci-dessus).
+    Q25 « + Mitarbeiter » ne pre-choisit plus 100 SI : le poste ouvert
+        nait SANS fonction, la carte du mosaique affiche « (offen) »
+        tout court (joue en R8).
+    Q27 le TUEV expire se SIGNALE sur les surfaces comptables sans
+        rien bloquer : les <select> de Kfz-Kosten, Versicherung et
+        Ereignisse portent « — ⚠ TÜV abgelaufen » (joue en R12).
+    Q28 l Anmeldung publique reste un ECRAN D IMAGE UNIQUE : elle ne
+        suit pas le theme, et les vues anmeldung.*.dunkel sortent du
+        referentiel de l OEIL (joue en R23).
+    Q29 A14 se clot sur l echelle reelle mesuree (voir A14).
+    Q30 un Fehlschlag de remise previent LA DISPOSITION, jamais un
+        Mitarbeiter nomme (Wortlaut 163 ; joue en R11).
+    Q06/Q41 un profil inconnu ouvre « konto » avec KEIN_PROFIL_TEXT
+        (src/lib/roles.js) — JAMAIS le menu master (joue en R6).
+  Q26 (des identifiants de connexion pour un compte Mitarbeiter P-*)
+  reste OUVERTE : les ecrans « Mitarbeiter-Ansicht » de R6 attendent
+  cette decision et ne se forcent pas.
 
 
 
@@ -93,6 +249,23 @@ son verdict, aucune resumee.
 PREREQUIS DU SCENARIO : un Mitarbeiter P-* JOUABLE (ses documents P-*
 valables et controles, sinon la porte du planning refuse : dependance
 R7) ; les mois HISTORIQUES se lisent sans jamais s ecrire.
+
+LE MOIS, AVANT TOUTE LECTURE (ajoute le 03.09.2026, K-1414/K-1417) :
+c est ici que la cecite du mois coute le plus cher. La barre des mois
+du Lohn ne porte que les mois qui comptent une Schicht planifiee, PLUS
+le mois courant qui y entre toujours ; l ecran n ouvre donc pas sur un
+mois convenu d avance. Trois sondes du Lohn lisaient `tr.lm-row` sans
+jamais toucher au selecteur `.mp` : tant que la production ouvrait sur
+aout 2026 elles trouvaient leur temoin, et le jour ou l ecran a ouvert
+sur fevrier 2027 elles ont rendu ROUGE un etalon de 88,00 EUR, une case
+« abgerechnet » lue null et un temoin « introuvable ». Aucune de ces
+rougeurs ne disait rien de l application. Toute sonde de ce dossier
+CHOISIT son mois par scripts/v10/schirm/lohn-monat-suchen.mjs
+(monatMitZeileSuchen / monatSuchenNachLabel) avant de lire une ligne, et
+ne compare JAMAIS le mois courant a une date ecrite dans son fichier.
+L Einsatzleitung LIT desormais cette paie (Q23, migration
+20260902190000) : le differentiel des droits de la porte se rejoue
+sous einsatzleiter en lecture seule, sans saisie ni validation.
 
 ## IV. LE TRANSVERSAL DU LIEU
 
@@ -323,10 +496,25 @@ verrou. Une frontiere se prouve des deux cotes.
    fois) ; et la fin ouverte a compte heritee : l ECRITURE d un role
    (Rollen, Speichern) rejouee a l ecran apres les migrations.
 
+6. LE PROFIL INCONNU, ajoute le 03.09.2026 (Q06/Q41) : un compte dont
+   le profil n est pas reconnu ouvre « konto » et y lit
+   KEIN_PROFIL_TEXT (src/lib/roles.js) ; il ne voit JAMAIS le menu
+   master. C est un differentiel a jouer avec un compte P-* au profil
+   inexistant, et son verdict est un ECRAN, pas un log.
+7. LA SERRURE DE LA PAIE, migration 20260902190000 du 02.09 (Q23) :
+   einsatzleiter LIT la paie (lohn.select) sans saisir ni valider. La
+   matrice de ce dossier compte cette ouverture ; la porte se joue en
+   R1. La garde des migrations est a 53 —
+   scripts/v10/balayage/migration-anwenden.mjs applique une migration
+   nommee quand un environnement de test en retard doit se rattraper.
+
 PREREQUIS : des comptes P-* de PLUSIEURS profils (au moins master,
-chefin, un profil Dispo etroit, un compte Mitarbeiter) ; c est le
-Revier qui consomme le plus de comptes, et il les definit pour les
-autres.
+chefin, un profil Dispo etroit, un compte Mitarbeiter, et un compte au
+profil INCONNU pour le differentiel Q06/Q41) ; c est le Revier qui
+consomme le plus de comptes, et il les definit pour les autres. Q26
+(donner des identifiants de connexion a un compte Mitarbeiter P-*)
+reste OUVERTE au 03.09 : les ecrans « Mitarbeiter-Ansicht » du TEST 4
+attendent cette decision et ne se forcent pas.
 
 ## IV. LE TRANSVERSAL DU LIEU
 
@@ -419,6 +607,12 @@ l ecran ET pour l ecriture, et chaque refus porte son motif.
    n325 : il nomme ses 69 ecartes et leurs motifs, plus jamais un zero
    muet) ; les noms proposes correspondent a la fonction voulue
    (entree 30) ; il ne relance jamais un plan vide (etalon n269).
+   Q25, tranchee le 02.09.2026 et jouee ICI : cliquer « + Mitarbeiter »
+   sur un Kasten NE PRE-CHOISIT PLUS 100 SI. Le poste ouvert nait SANS
+   fonction et la carte du mosaique affiche « (offen) » tout court —
+   plus « (offen) · 100 SI » comme au constat K-0079. Une sonde qui
+   cherche encore « 100 SI » sur cette carte cherche un texte qui n
+   existe plus.
 4. TEST 15, adresses et matrice : une adresse introuvable ne fait plus
    tourner la matrice sans fin (etalon n174), le geocodeur recoit une
    adresse et jamais un nom de chantier (etalon n175).
@@ -607,12 +801,21 @@ plus dense en decisions de Wilfrid : quatre entrees du Wortlaut (160,
    jours toute seule), l.221 (le radar prouve en train de TIRER sur le
    motif anciennete), l.21 (le differentiel Q8).
 7. Le jour se demande a l heure de Berlin, jamais a UTC (etalon n252) ;
-   le Fehlschlag previent (fin ouverte l.220, frontiere R17 pour la
-   cloche du profil).
+   le Fehlschlag previent. La fin ouverte l.220 est TRANCHEE depuis le
+   02.09.2026 (Q30) : un Fehlschlag de remise previent LA DISPOSITION —
+   l equipe qui tient le Lager — et JAMAIS un Mitarbeiter nomme
+   (Wortlaut 163 : un automate n accuse pas un homme sur une
+   heuristique). La frontiere R17 dit ce que la cloche en fait ; le
+   verdict se lit chez la Disposition, pas dans la cloche d un homme.
+8. A14 (le poids) est CLOSE sur l echelle reelle depuis le 02.09.2026
+   (Q29) : 26 articles mesures, rien de lent. Aucun semis en volume ne
+   se joue ici avant le reset de septembre ; la rubrique se rouvre le
+   jour ou le stock grandit.
 
 PREREQUIS : des articles P-* a l inventaire, des unites P-* etiquetees,
-une Baustelle P-* ; le sol rendu apres CHAQUE geste (le comptoir des
-vraies pieces ne bouge jamais).
+une Baustelle P-* ; le sol rendu apres CHAQUE geste, DANS UN BLOC
+`finally` quoi qu il arrive (le comptoir des vraies pieces ne bouge
+jamais : une sonde qui meurt en plein storno laisserait le stock faux).
 
 ## IV. LE TRANSVERSAL DU LIEU
 
@@ -639,8 +842,15 @@ R19 (les couts au tableau). Une frontiere se prouve des deux cotes.
    dates et une serrure que le Fuhrpark n avait jamais lues : la boite
    des Wartungen ne met plus un non-fait en tete) ; la fin ouverte
    l.237 (le TUV expire se signale AUSSI sur les surfaces d ecriture
-   comptable) ; la fin ouverte l.219 (la veille des 14 jours prouvee en
-   train de TIRER, pas seulement de refuser).
+   comptable) est TRANCHEE ET FAITE depuis le 02.09.2026 (Q27) : UN
+   SIGNAL VISIBLE, JAMAIS UN REFUS — poser un cout ne met personne au
+   volant. Ce qui se lit a l ecran aujourd hui : les <select> de
+   KfzKostenTab, VersicherungTab et EreignisseTab portent le suffixe
+   « — ⚠ TÜV abgelaufen » sur le vehicule expire, et rien ne bloque la
+   saisie. La sonde compare le libelle de l option, pas une couleur ;
+   le differentiel se joue sur P-TEST70-FZ (TUV repousse en arriere).
+   La fin ouverte l.219 (la veille des 14 jours prouvee en train de
+   TIRER, pas seulement de refuser) reste, elle, a jouer.
 2. TEST 71, l homme et le permis : l entree 170 VERBATIM (pas de
    Zuordnung sans permis au dossier, l absent refuse comme le perime,
    decision confirmee ; la parenthese de l enonce est caduque, la
@@ -1135,6 +1345,15 @@ MEME homme).
    (entree 99) et dit les CONSEQUENCES (entree 126) ; la fiche de paie
    et le Verlauf disent la MEME chose (etalon n322 : 88 EUR d un cote,
    rien de l autre, plus jamais).
+   LA GARDE n158 A GRANDI (03.09.2026) : le banc
+   src/__tests__/n158-kein-akt-ohne-spur.test.js ne surveille plus les
+   seuls Material et Verwaltung — il couvre TOUS les repositories, avec
+   une liste BEKANNT par domaine. Une methode d ecriture neuve doit
+   entrer dans BEKANNT ou elle rend le banc rouge : c est voulu, et
+   c est la reponse mecanique au « vingt Verlauf ecrits a la main,
+   c est vingt occasions d en oublier un ». La preuve d ECRAN reste
+   due : le banc garde le declencheur, le Verlauf de production garde
+   le fait.
 2. TEST 6, la rectification : elle atteint l ecran qui portait la
    valeur dementie (etalon n160), l original reste lisible, la
    rectification porte son auteur.
@@ -1194,6 +1413,17 @@ l herite et l etend.
    identique), puis l interieur : le menu ne parle plus allemand a
    quatre langues sur cinq (etalon n162), chaque profil garde SA
    langue, le changement est immediat et complet.
+   ETAT AU 03.09.2026 : l ecran de connexion (src/AuthGate.jsx) passe
+   ses chaines par tt() — messages d erreur, session expiree, invites
+   compris — donc les six langues s y verifient sur du TEXTE TRADUIT,
+   et une chaine allemande en dur y est un defaut, plus une fatalite.
+   Le commentaire l.252 nomme encore les deux phrases restees sans
+   clef : elles se relevent, elles ne se supposent pas.
+   Q28, tranchee le 02.09.2026 : l Anmeldung publique reste un ECRAN D
+   IMAGE UNIQUE. Elle ne suit AUCUN theme ; les vues anmeldung.*.dunkel
+   sont sorties du referentiel OEIL-MANIFEST.json et n424 se clot
+   dessus. Une sonde qui reclame ici un theme sombre reclame un ecran
+   que Wilfrid a decide de ne pas avoir.
 3. TEST 10, les Zugaenge : les comptes de connexion, leur creation
    (frontiere R6 pour les droits qu ils portent), le compte desactive
    qui n entre plus (motif), le mot de passe change qui invalide ou

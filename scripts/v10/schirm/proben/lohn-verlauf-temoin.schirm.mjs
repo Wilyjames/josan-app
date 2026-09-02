@@ -21,21 +21,69 @@
 //     titre que pour un réglage : la sonde l'EXIGE désormais, et rougit
 //     tant qu'aucune entrée d'export ne porte l'acteur.
 //
-//  3. LA GRILLE ABSENZEN & LOHN N'A JAMAIS DE TÉMOIN (négatif, LECTURE
-//     SEULE — cette grille gouverne la paie de Mitarbeiter RÉELS,
-//     interdite à un tick de mesure, cf. n°371/K-0030) — `setAbsenzRegel`
-//     et `absenzStandard` (LohnBereich.jsx) n'appellent ni `journal()`
-//     ni `spur()`. C'est la mécanique qui explique pourquoi n°371 a pu
-//     rester dix jours sans auteur ni date : le mal n'est pas guéri, la
-//     même grille resterait aussi muette pour le PROCHAIN clic.
+//  3. LA GRILLE ABSENZEN & LOHN (négatif à l'origine, LECTURE SEULE —
+//     cette grille gouverne la paie de Mitarbeiter RÉELS, interdite à un
+//     tick de mesure, cf. n°371/K-0030). CE VOLET A CHANGÉ DE SUJET, et
+//     l'en-tête le dit plutôt que de l'effacer : au 03.09.2026, relu dans
+//     LohnBereich.jsx, `setAbsenzRegel` (≈ l.1031) ET `absenzStandard`
+//     (≈ l.1039) sont TOUS DEUX précédés d'un `journal(...)` — « absenz-
+//     regel geaendert » et « absenz-regeln standard », avec vertragsart,
+//     kategorie, vorher et nachher. Le mal du n°371 EST guéri à la
+//     source. Ce que la sonde peut encore prouver sans toucher la grille
+//     est donc étroit, et elle ne prétend pas davantage : elle CONSIGNE
+//     ce que le Verlauf porte sur ces mots-là. Prouver le témoin du
+//     PROCHAIN clic demanderait de cliquer — interdit ici ; c'est nommé
+//     dans `offen`.
+//
+// ------------------------------------------------------------
+//  03.09.2026 · CE QUE CE TICK D'ADAPTATION A CORRIGÉ DANS L'INSTRUMENT
+//  (aucune ligne d'application n'a bougé) :
+//   · K-1414 / K-1417 — la sonde CHOISIT SON MOIS avant d'exporter. Elle
+//     lisait le CSV de n'importe quel mois où l'écran avait atterri ; le
+//     jour où l'atterrissage suit les données (février 2027 le 02.09),
+//     elle attestait « qui, quand, quel mois » d'un mois qu'elle n'avait
+//     pas choisi. Elle recule maintenant par `monatSuchenNachLabel`
+//     (outil partagé `lohn-monat-suchen.mjs`) jusqu'au MOIS COURANT.
+//   · DATE EN DUR — l'assertion « l'entrée dit QUEL MOIS est parti »
+//     testait `/2026-/`. Vrai jusqu'au 31.12.2026, faux le 1er janvier à
+//     minuit, et muette sur le mois. Le mois courant se lit à l'horloge
+//     (`new Date().toISOString().slice(0, 7)`), et l'assertion compare
+//     désormais `monat: AAAA-MM` du témoin au mois RÉELLEMENT ouvert.
+//   · SOL NON RENDU — le Grundlohn du témoin était remis en place dans
+//     le fil normal du volet 1. Toute exception entre l'écriture et la
+//     restauration (un écran qui ne se rend pas, un sélecteur disparu)
+//     laissait le compte P-R01-* à +1 pour toutes les sondes suivantes.
+//     La restauration vit maintenant dans un `finally`.
+//   · LECTURES QUI LEVAIENT — `liesGrundlohn`, `ecrireGrundlohn` et les
+//     deux réglages du filtre de domaine déréférençaient sans garde
+//     (`(… || {}).innerText.startsWith`, `sel.value` sur un `sel` nul) :
+//     une section absente tuait la sonde entière au lieu de rougir une
+//     assertion. Chacune rend un constat nommé.
+//   · FILTRE DE DOMAINE — il se choisissait par le TEXTE de l'option
+//     (« 💶 Lohn »), qui passe par `tt()` et change avec la langue. Il se
+//     choisit par la VALEUR (`lohn`), qui est la clé du domaine.
 // ============================================================
 import { klickText, wartenAuf, wartenAufMenue } from "../../gemeinsam.mjs";
 import { grundlohnBasisHerstellen, grundlohnSolZurueckgeben } from "../semis-soll.mjs";
+// K-1414/K-1417 (02-03.09) : le mois se CHOISIT avant de lire, et le mois
+// courant se lit à l'horloge. Les deux gestes vivent dans l'outil partagé —
+// une sonde qui s'en refait une copie chez elle est la même dette, écrite deux
+// fois (`monatJetzt` y est exporté depuis le 03.09).
+import { monatJetzt, monatSuchenNachLabel, monatFehlschlagSatz } from "../lohn-monat-suchen.mjs";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const MA_TEMOIN = "P-R01-TZ80-OHNE-Z";
+// Le libellé du mois courant tel que la barre `.mp` l'écrit. Il se dérive de
+// l'HORLOGE, jamais d'une constante : « August 2026 » écrit à la main était vrai
+// jusqu'au 31.08 et rouge le 1er septembre (banc
+// v10.keine-sonde-friert-ein-datum-ein). La locale est fixée à l'allemand parce
+// que toute cette sonde lit déjà l'écran allemand (« LOHN-MONAT — AUTOMATISCH »,
+// « Stundenlöhne ») : si l'app tournait dans une autre langue, c'est la sonde
+// entière qui serait aveugle, pas ce seul libellé.
+const moisCourantLabel = () =>
+  new Date().toLocaleDateString("de-DE", { month: "long", year: "numeric" });
 
 async function attendreSection(page, o, muster, essais = 10, pas = 700) {
   for (let i = 0; i < essais; i++) {
@@ -119,21 +167,30 @@ const liesEntrees = (page) => page.evaluate(() => {
     bezug: (e.querySelector(".vlf-ref") || {}).innerText || "",
   }));
 });
+// 03.09 — `(… || {}).innerText.startsWith(…)` LÈVE quand la cellule manque :
+// `undefined.startsWith` n'est pas « ligne absente », c'est la sonde qui meurt
+// et le SOL du témoin qui reste en l'air. Toute lecture de cellule passe par
+// `|| ""`, et l'absence rend `null` — un fait, pas une exception.
 const liesGrundlohn = (page, ma) => page.evaluate((ma) => {
   const secS = [...document.querySelectorAll("section.sec")]
     .find((s) => /STUNDENLÖHNE.*JE MITARBEITER/.test((s.querySelector(".sec-t") || {}).innerText || ""));
   if (!secS) return null;
-  const tr = [...secS.querySelectorAll("tbody tr")].find((r) => (r.querySelector("td.b") || {}).innerText.startsWith(ma));
+  const tr = [...secS.querySelectorAll("tbody tr")]
+    .find((r) => ((r.querySelector("td.b") || {}).innerText || "").startsWith(ma));
   if (!tr) return null;
-  const input = tr.querySelectorAll("td")[3].querySelector("input");
+  const input = (tr.querySelectorAll("td")[3] || { querySelector: () => null }).querySelector("input");
   return input ? input.value : null;
 }, ma);
 async function ecrireGrundlohn(page, ma, valeur) {
   return page.evaluate((ma, valeur) => {
     const secS = [...document.querySelectorAll("section.sec")]
       .find((s) => /STUNDENLÖHNE.*JE MITARBEITER/.test((s.querySelector(".sec-t") || {}).innerText || ""));
-    const tr = [...secS.querySelectorAll("tbody tr")].find((r) => (r.querySelector("td.b") || {}).innerText.startsWith(ma));
-    const input = tr.querySelectorAll("td")[3].querySelector("input");
+    if (!secS) return null;
+    const tr = [...secS.querySelectorAll("tbody tr")]
+      .find((r) => ((r.querySelector("td.b") || {}).innerText || "").startsWith(ma));
+    if (!tr) return null;
+    const input = (tr.querySelectorAll("td")[3] || { querySelector: () => null }).querySelector("input");
+    if (!input) return null;
     const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
     setter.call(input, String(valeur));
     input.dispatchEvent(new Event("input", { bubbles: true }));
@@ -157,8 +214,11 @@ async function ecrireGrundlohnAvecFocus(page, ma, valeur) {
   await page.evaluate((ma) => {
     const secS = [...document.querySelectorAll("section.sec")]
       .find((s) => /STUNDENLÖHNE.*JE MITARBEITER/.test((s.querySelector(".sec-t") || {}).innerText || ""));
-    const tr = [...secS.querySelectorAll("tbody tr")].find((r) => (r.querySelector("td.b") || {}).innerText.startsWith(ma));
-    tr.querySelectorAll("td")[3].querySelector("input").focus();
+    if (!secS) return;
+    const tr = [...secS.querySelectorAll("tbody tr")]
+      .find((r) => ((r.querySelector("td.b") || {}).innerText || "").startsWith(ma));
+    const input = tr && (tr.querySelectorAll("td")[3] || { querySelector: () => null }).querySelector("input");
+    if (input) input.focus();
   }, ma);
   await new Promise((r) => setTimeout(r, 150));
   return ecrireGrundlohn(page, ma, valeur);
@@ -238,32 +298,52 @@ export const probe = {
       }
     }
     if (avant != null && cible != null) {
-      const surV1 = await naviVerlauf(page, o);
-      o.ok(surV1, "l'écran VERLAUF — WER HAT WAS GETAN se rend");
-      if (surV1) {
-        await suchen(page, MA_TEMOIN);
-        await o.attendre(900);
-        const entrees = await liesEntrees(page);
-        o.mesure("a13_verlauf_apres_edition", entrees);
-        const temoin = (entrees || []).find((e) => /grundlohn geaendert/.test(e.aktion));
-        o.ok(!!temoin, `une entrée « grundlohn geaendert » existe pour ${MA_TEMOIN} — lu: ${JSON.stringify(entrees)}`);
-        if (temoin) {
-          o.ok(temoin.meta.includes(String(avant)) && temoin.meta.includes(cible),
-            `l'entrée porte l'ANCIEN (${avant}) ET le NOUVEAU (${cible}) — lu: ${JSON.stringify(temoin.meta)}`);
-          o.ok(/👤/.test(temoin.meta) && !/👤\s*System/i.test(temoin.meta),
-            `l'entrée nomme un ACTEUR réel, pas « System » — lu: ${JSON.stringify(temoin.meta)}`);
+      // ============================================================
+      //  03.09 — LE SOL SE REND DANS UN `finally`, TOUJOURS.
+      //  Le rendu vivait dans le fil normal, après les lectures du Verlauf :
+      //  une seule exception entre l'écriture et lui (un écran qui ne se rend
+      //  pas, un `.vlf-filter select` disparu, la page qui renavigue sous une
+      //  `page.evaluate`) laissait le Grundlohn de P-R01-TZ80-OHNE-Z à
+      //  `avant + 1` — et TOUTES les sondes suivantes du couloir mesuraient
+      //  sur ce résidu, exactement la faute que le n°431/K-0498 a payée en
+      //  lisant « 19 → 18 » là où l'étalon disait « 17 → 18 ». Une sonde qui
+      //  écrit doit rendre son sol même quand elle meurt.
+      // ============================================================
+      try {
+        const surV1 = await naviVerlauf(page, o);
+        o.ok(surV1, "l'écran VERLAUF — WER HAT WAS GETAN se rend");
+        if (surV1) {
+          await suchen(page, MA_TEMOIN);
+          await o.attendre(900);
+          const entrees = await liesEntrees(page);
+          o.mesure("a13_verlauf_apres_edition", entrees);
+          const temoin = (entrees || []).find((e) => /grundlohn geaendert/.test(e.aktion));
+          o.ok(!!temoin, `une entrée « grundlohn geaendert » existe pour ${MA_TEMOIN} — lu: ${JSON.stringify(entrees)}`);
+          if (temoin) {
+            o.ok(temoin.meta.includes(String(avant)) && temoin.meta.includes(cible),
+              `l'entrée porte l'ANCIEN (${avant}) ET le NOUVEAU (${cible}) — lu: ${JSON.stringify(temoin.meta)}`);
+            o.ok(/👤/.test(temoin.meta) && !/👤\s*System/i.test(temoin.meta),
+              `l'entrée nomme un ACTEUR réel, pas « System » — lu: ${JSON.stringify(temoin.meta)}`);
+          }
         }
-      }
-      // ---------- SOL RENDU, et sa PROPRE trace ----------
-      const surStunden2 = await naviStundenloehne(page, o);
-      if (surStunden2) {
-        // n°431 : vers la CONSTANTE, pas vers « avant ».
-        await grundlohnSolZurueckgeben({
-          ma: MA_TEMOIN,
-          lire: (ma) => liesGrundlohn(page, ma),
-          ecrire: (ma, v) => ecrireGrundlohnAvecFocus(page, ma, v),
-          attendre: (ms) => o.attendre(ms), o, praefix: "a13",
-        });
+      } finally {
+        // ---------- SOL RENDU ----------
+        // Le rendu ne doit JAMAIS masquer la faute qui l'a déclenché : s'il
+        // échoue à son tour, il le CONSIGNE et laisse remonter l'exception
+        // d'origine (un `catch` muet ici rendrait un vert sur un sol sali).
+        const surStunden2 = await naviStundenloehne(page, o);
+        o.mesure("a13_sol_rendu_ecran_atteint", surStunden2);
+        if (surStunden2) {
+          // n°431 : vers la CONSTANTE, pas vers « avant ».
+          await grundlohnSolZurueckgeben({
+            ma: MA_TEMOIN,
+            lire: (ma) => liesGrundlohn(page, ma),
+            ecrire: (ma, v) => ecrireGrundlohnAvecFocus(page, ma, v),
+            attendre: (ms) => o.attendre(ms), o, praefix: "a13",
+          });
+        } else {
+          o.ok(false, `le SOL de ${MA_TEMOIN} n'a PAS pu être rendu : l'écran STUNDENLÖHNE ne s'est pas rendu après l'écriture (valeur laissée : ${cible})`);
+        }
       }
       const surV2 = await naviVerlauf(page, o);
       if (surV2) {
@@ -286,6 +366,24 @@ export const probe = {
       const surMonat = await naviLohnAutomatisch(page, o, "Lohn-Monat");
       o.ok(surMonat, "l'écran LOHN-MONAT — AUTOMATISCH se rend, avant l'export");
       if (surMonat) {
+        // ============================================================
+        //  03.09 · K-1414/K-1417 — LA SONDE CHOISIT LE MOIS QU'ELLE EXPORTE.
+        //  `csv()` (LohnBereich.jsx ≈ l.311) exporte `mk`, le mois de la barre
+        //  `.mp`, et le témoin le nomme (`ref.monat`). Cette sonde cliquait CSV
+        //  sur le mois où l'écran avait atterri — et l'atterrissage suit les
+        //  données (février 2027 le 02.09). Elle attestait donc « quel mois est
+        //  parti » d'un mois qu'elle n'avait pas choisi, et le jour où
+        //  l'atterrissage change, la même ligne d'application vaut vert ou
+        //  rouge au hasard. On se porte sur le MOIS COURANT — celui que K-1417
+        //  garantit présent dans la barre — et l'échec, s'il vient, NOMME les
+        //  mois visités au lieu d'accuser l'application.
+        // ============================================================
+        const moisVoulu = moisCourantLabel();
+        const auf = await monatSuchenNachLabel(page, o, new RegExp(moisVoulu, "i"));
+        o.mesure("a13_mois_choisi_avant_export", auf);
+        o.ok(auf.trouve, auf.trouve
+          ? `la barre des mois se porte sur le mois courant (${moisVoulu})`
+          : monatFehlschlagSatz(`le mois courant (${moisVoulu})`, auf));
         const clicOk = await page.evaluate(() => {
           const s = [...document.querySelectorAll("section.sec")].find((x) => /LOHN-MONAT — AUTOMATISCH/.test((x.querySelector(".sec-t") || {}).innerText || ""));
           const btn = s && [...s.querySelectorAll("button")].find((b) => (b.innerText || "").trim() === "CSV");
@@ -295,13 +393,25 @@ export const probe = {
         await o.attendre(1800);
         const surV3 = await naviVerlauf(page, o);
         if (surV3) {
-          await page.evaluate(() => {
+          // 03.09 — LE DOMAINE SE CHOISIT PAR SA CLÉ, PAS PAR SON LIBELLÉ.
+          // `<option value={d}>{dIc(d)} {dLabel(d)}</option>` (VerlaufView.jsx
+          // ≈ l.254) : la valeur est la clé du domaine (`lohn`), le texte passe
+          // par `tt()` et suit la langue de l'écran. Chercher « Lohn » dans le
+          // TEXTE, c'était faire dépendre le filtre de la langue active. Et
+          // `s`/`sel` peuvent manquer : un déréférencement nu tuait la sonde
+          // au lieu de rendre un fait.
+          const filtreOk = await page.evaluate(() => {
             const s = [...document.querySelectorAll("section.sec")]
               .find((x) => /VERLAUF — WER HAT WAS GETAN/.test((x.querySelector(".sec-t") || {}).innerText || ""));
-            const sel = s.querySelector(".vlf-filter select");
-            const opt = [...sel.options].find((o) => /Lohn\b/.test(o.textContent));
-            if (opt) { sel.value = opt.value; sel.dispatchEvent(new Event("change", { bubbles: true })); }
+            const sel = s && s.querySelector(".vlf-filter select");
+            if (!sel) return "aucun select de domaine";
+            const opt = [...sel.options].find((x) => x.value === "lohn");
+            if (!opt) return `aucune option « lohn » — vues : ${[...sel.options].map((x) => x.value).join(",")}`;
+            sel.value = opt.value;
+            sel.dispatchEvent(new Event("change", { bubbles: true }));
+            return true;
           });
+          o.ok(filtreOk === true, `le filtre de domaine se porte sur « lohn » — lu: ${JSON.stringify(filtreOk)}`);
           await o.attendre(900);
           await suchen(page, "");
           await o.attendre(900);
@@ -318,13 +428,46 @@ export const probe = {
               `l'entrée d'export nomme QUI — lu: ${JSON.stringify(exportTrace.meta)}`);
             o.ok(!!(exportTrace.zeit || "").trim(),
               `l'entrée d'export porte QUAND — lu: ${JSON.stringify(exportTrace.zeit)}`);
-            o.ok(/2026-/.test(exportTrace.bezug || "") || /2026-/.test(exportTrace.meta || ""),
-              `l'entrée d'export dit QUEL MOIS est parti — lu: ${JSON.stringify(exportTrace.bezug)}`);
+            // ============================================================
+            //  03.09 — « QUEL MOIS » SE COMPARE AU MOIS OUVERT, PAS À 2026.
+            //  L'assertion testait `/2026-/` : vraie pour n'importe quel mois
+            //  de 2026, et FAUSSE le 1er janvier 2027 à minuit sans qu'une
+            //  ligne de l'application ait bougé — la faute exacte que le banc
+            //  v10.keine-sonde-friert-ein-datum-ein garde depuis le 02.09.
+            //  `exportSpur` range `monat: AAAA-MM` (LohnBereich.jsx ≈ l.312) et
+            //  `refText` le rend dans `.vlf-ref` : on lit donc CE mois-là et on
+            //  le confronte au mois courant tiré de l'horloge — la seule
+            //  comparaison qui prouve que le témoin dit le bon mois, et non
+            //  qu'il dit une année.
+            // ============================================================
+            const attendu = monatJetzt();
+            const lu = ((exportTrace.bezug || "") + " " + (exportTrace.meta || ""))
+              .match(/(\d{4}-\d{2})/);
+            o.mesure("a13_export_mois_attendu", attendu);
+            o.mesure("a13_export_mois_lu", lu ? lu[1] : null);
+            o.ok(!!lu, `l'entrée d'export dit QUEL MOIS est parti (une clé AAAA-MM) — lu: ${JSON.stringify(exportTrace.bezug)}`);
+            // Le mois nommé n'est exigible que si la sonde a bien pu SE PORTER
+            // sur le mois courant : sinon elle a exporté le mois où l'écran
+            // était, et lui reprocher de le dire serait accuser l'application
+            // d'une cécité d'instrument (K-1414).
+            if (lu && auf.trouve) {
+              o.ok(lu[1] === attendu,
+                `le témoin nomme le mois RÉELLEMENT exporté (${attendu}) — lu: ${lu[1]} · bezug: ${JSON.stringify(exportTrace.bezug)}`);
+            } else if (lu) {
+              o.mesure("a13_export_mois_non_verifiable",
+                `mois courant non atteint dans la barre (dernier ouvert : ${auf.mois || "?"}) — le témoin dit ${lu[1]}, aucun verdict sur l'application`);
+            }
           }
         }
       }
     } finally {
-      try { rmSync(dossierDl, { recursive: true, force: true }); } catch { /* nettoyage best-effort */ }
+      // 03.09 — UN CATCH NE MANGE PLUS L'ERREUR. Le nettoyage reste
+      // best-effort (un dossier temporaire qui survit ne fausse aucune
+      // mesure), mais l'échec se CONSIGNE : sinon un profil de mesure qui
+      // n'arrive plus à nettoyer son couloir remplit le disque en silence,
+      // et personne ne sait par quoi.
+      try { rmSync(dossierDl, { recursive: true, force: true }); }
+      catch (e) { o.mesure("a13_nettoyage_dossier_temp_echoue", `${dossierDl} — ${String(e).slice(0, 160)}`); }
     }
 
     // ============================================================
@@ -332,6 +475,15 @@ export const probe = {
     //     modifier serait toucher la paie de Mitarbeiter RÉELS, interdit
     //     à un tick de mesure). On lit son état, et on relit le Verlauf
     //     — exactement la méthode de K-0030, rejouée aujourd'hui.
+    //
+    //  03.09 — CE VOLET NE MESURE PLUS UN MANQUE : IL EST GUÉRI À LA SOURCE.
+    //  Relu ce soir dans LohnBereich.jsx, `setAbsenzRegel` (≈ l.1031) et
+    //  `absenzStandard` (≈ l.1039) sont précédés d'un `journal(...)` qui porte
+    //  vertragsart, kategorie, vorher et nachher. Les recherches ci-dessous
+    //  restent donc des CONSIGNATIONS (`o.mesure`) et non des assertions : sans
+    //  clic — interdit ici — aucune entrée neuve ne peut naître, et exiger
+    //  qu'il en existe déjà une ferait rougir l'application pour le seul motif
+    //  que personne n'a touché la grille depuis le dernier archivage.
     // ============================================================
     const surKond = await naviLohnAutomatisch(page, o, "Konditionen");
     o.ok(surKond, "l'écran KONDITIONEN se rend (lecture seule, aucun clic sur la grille)");
@@ -340,12 +492,18 @@ export const probe = {
     }
     const surV4 = await naviVerlauf(page, o);
     if (surV4) {
-      await page.evaluate(() => {
+      // Le filtre laissé sur « lohn » par le volet 2 doit être RENDU à « tous
+      // les domaines », sinon les trois recherches ci-dessous cherchent dans un
+      // sous-ensemble sans le dire. `s`/`sel` peuvent manquer : gardés.
+      const filtreRendu = await page.evaluate(() => {
         const s = [...document.querySelectorAll("section.sec")]
           .find((x) => /VERLAUF — WER HAT WAS GETAN/.test((x.querySelector(".sec-t") || {}).innerText || ""));
-        const sel = s.querySelector(".vlf-filter select");
+        const sel = s && s.querySelector(".vlf-filter select");
+        if (!sel) return "aucun select de domaine";
         if (sel.value) { sel.value = ""; sel.dispatchEvent(new Event("change", { bubbles: true })); }
+        return true;
       });
+      o.mesure("a13_filtre_domaine_rendu_a_tous", filtreRendu);
       for (const mot of ["urlaub", "absenz-regel", "regel"]) {
         await suchen(page, mot);
         await o.attendre(900);

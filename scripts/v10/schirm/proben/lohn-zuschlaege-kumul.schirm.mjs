@@ -43,12 +43,60 @@
 //  réel). La garantie existe et est bancée : `state:monatsabschluss`
 //  fige le brut à la clôture (abschluss.test.js, « le brut du mois,
 //  figé » ; n°240 ; n°232), indépendante des règles vivantes.
+//
+//  ------------------------------------------------------------
+//  RÉVISION DE LA NUIT DU 02→03.09.2026 — CE QUI A CHANGÉ SOUS LA SONDE.
+//  Cette nuit, HORS du moteur, 32 agents de mesure ont déposé 245 constats
+//  (73 graves confirmés, registre K-1452..K-1524 ; le dossier des règles
+//  K-1525 est clos par K-1542, Wilfrid ayant retenu toutes les
+//  recommandations), puis 45 agents de réparation en ont refermé la
+//  quasi-totalité (docs/AUTOPILOT/V10/AGENTEN-BILAN-2026-09-02.md).
+//  Leurs bancs vivent sous src/**/__tests__/agenten-<territoire>-*.test.js
+//  et prouvent un défaut par `it.fails(...)` : le test PASSE tant que le
+//  défaut existe et se RETOURNE en `it(...)` à la réparation. Qui rapproche
+//  un bilan vitest de cette suite (~770 fichiers, ~10 700 tests, 6 à 10 min)
+//  d'un rapport SCHIRM compte donc des « expected fail » qui NE SONT PAS
+//  des rouges. Cette sonde, elle, ne lit AUCUN bilan vitest : elle mesure à
+//  l'écran, et ne rend rouge que ce qu'elle a lu de ses yeux.
+//
+//  QUATRE FAITS DE CETTE NUIT TOUCHENT CE QUE CETTE SONDE FAIT :
+//   · K-1417 — la barre des mois porte TOUJOURS le mois courant. L'écran
+//     Lohn-Monat n'ouvre donc PAS sur août 2026 : il ouvre là où l'horloge
+//     et les données le posent, et il porte des lignes. Chercher « une
+//     ligne au nom du témoin » la trouvait alors DANS LE MAUVAIS MOIS,
+//     puis le jour « 23.08 » manquait : une cécité d'instrument rendue
+//     comme un défaut de l'application. Corrigé § 3 ci-dessous.
+//   · K-1414 — un étalon DATÉ exige SON mois, pas une ligne qui lui
+//     ressemble (12,66 € et 50,63 € ne valent qu'en août 2026). La sonde
+//     va donc à « August 2026 » par `monatSuchenNachLabel` AVANT de lire ;
+//     `monatMitZeileSuchen` reste le second filet, et l'échec NOMME les
+//     mois visités.
+//   · Le <select> de mois du Nachweis ne porte que les mois qui ont des
+//     données : écrire « 2026-08 » dans un <select> sans cette option ne
+//     fait RIEN, en silence. La sonde RELIT ce que le sélecteur a pris.
+//   · Le geste du Grundlohn touche un salarié RÉEL : la restauration est
+//     passée dans un `finally`. Avant, une exception entre la pose et la
+//     restauration laissait T14-MA-B à 18 €/h sur la grille de paie.
+//  Q25 (« + Mitarbeiter » ne pré-choisit plus 100 SI, la carte dit
+//  « (offen) ») est SANS effet ici : cette sonde ne crée aucun Einsatz,
+//  elle RELIT l'objet de campagne P-TEST48-ZUSCHLAG semé par la v6.
+//  ------------------------------------------------------------
 // ============================================================
 import { klickText } from "../../gemeinsam.mjs";
 import { monatMitZeileSuchen, monatFehlschlagSatz } from "../lohn-monat-suchen.mjs";
+// 03.09.2026 · K-1414 — l'étalon daté exige SON mois. Import SÉPARÉ à
+// dessein : le banc v10.die-sonde-waehlt-ihren-monat-bevor-sie-liest ④
+// épingle la ligne ci-dessus mot pour mot ; on ajoute à côté au lieu de
+// réécrire ce qu'un banc tient.
+import { monatSuchenNachLabel } from "../lohn-monat-suchen.mjs";
 
 const MA = "T14-MA-B";
+// ÉTALON DATÉ, pas « le mois courant » : le semis de campagne vit le
+// 23.08.2026 et les montants ne valent que là. Le banc
+// v10.keine-sonde-friert-ein-datum-ein ne vise que la date en dur donnée
+// POUR le mois d'aujourd'hui — celle-ci nomme le mois d'un semis.
 const MONAT = "2026-08";
+const MONAT_LABEL = /August 2026/i; // le même mois, tel que la barre l'écrit
 const TAG = "23.08.";
 const RATE_SEMIS = "18";
 
@@ -70,18 +118,29 @@ async function versStundenloehne(page, o) {
   return pret;
 }
 
+//  03.09.2026 — CE QUI SE LIT DANS LA PAGE NE JETTE PLUS D'EXCEPTION NUE.
+//  L'écran Stundenlöhne rend AUSSI des `tr.lm-det` (le tiroir « ± Zusätze »,
+//  App.jsx:6038) qui n'ont pas de `td.b` : `(…||{}).innerText.startsWith(…)`
+//  y devenait un TypeError, et la sonde mourait au lieu de rendre un rouge
+//  qui se lit. Même règle pour la section absente : on rend `existe:false`
+//  avec le MOTIF, jamais un silence.
 const lireStdZeile = (page, name) => page.evaluate((name) => {
   const s = [...document.querySelectorAll("section.sec")].find((x) => /STUNDENLÖHNE.*JE MITARBEITER/.test((x.querySelector(".sec-t") || {}).innerText || ""));
-  const tr = [...s.querySelectorAll("tbody tr")].find((r) => (r.querySelector("td.b") || {}).innerText.startsWith(name));
-  if (!tr) return { existe: false };
-  const input = tr.querySelectorAll("td")[3].querySelector("input");
+  if (!s) return { existe: false, grund: "la section STUNDENLÖHNE n'est pas rendue" };
+  const tr = [...s.querySelectorAll("tbody tr")].find((r) => ((r.querySelector("td.b") || {}).innerText || "").startsWith(name));
+  if (!tr) return { existe: false, grund: `aucune ligne ne commence par « ${name} »` };
+  const input = tr.querySelectorAll("td")[3] && tr.querySelectorAll("td")[3].querySelector("input");
+  if (!input) return { existe: false, grund: "la colonne Std. (4e) ne porte pas de champ" };
   return { existe: true, std: input.value };
 }, name);
 
 const setzeStd = (page, name, wert) => page.evaluate((name, wert) => {
   const s = [...document.querySelectorAll("section.sec")].find((x) => /STUNDENLÖHNE.*JE MITARBEITER/.test((x.querySelector(".sec-t") || {}).innerText || ""));
-  const tr = [...s.querySelectorAll("tbody tr")].find((r) => (r.querySelector("td.b") || {}).innerText.startsWith(name));
-  const input = tr.querySelectorAll("td")[3].querySelector("input");
+  if (!s) return null;
+  const tr = [...s.querySelectorAll("tbody tr")].find((r) => ((r.querySelector("td.b") || {}).innerText || "").startsWith(name));
+  if (!tr) return null;
+  const input = tr.querySelectorAll("td")[3] && tr.querySelectorAll("td")[3].querySelector("input");
+  if (!input) return null;
   const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
   setter.call(input, wert);
   input.dispatchEvent(new Event("input", { bubbles: true }));
@@ -110,25 +169,31 @@ async function versNachweis(page, o) {
   return pret;
 }
 
-async function waehleMitarbeiter(page, name) {
-  await page.evaluate((name) => {
-    const s = [...document.querySelectorAll("section.sec")].find((x) => /STUNDENZETTEL/.test((x.querySelector(".sec-t") || {}).innerText || ""));
-    const sel = s.querySelector(".kf-lt-akt select");
-    const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
-    setter.call(sel, name);
-    sel.dispatchEvent(new Event("change", { bubbles: true }));
-  }, name);
-}
-async function waehleMonat(page, monat) {
-  await page.evaluate((monat) => {
-    const s = [...document.querySelectorAll("section.sec")].find((x) => /STUNDENZETTEL/.test((x.querySelector(".sec-t") || {}).innerText || ""));
-    const sels = s.querySelectorAll(".kf-lt-akt select");
-    const sel = sels[1];
-    const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
-    setter.call(sel, monat);
-    sel.dispatchEvent(new Event("change", { bubbles: true }));
-  }, monat);
-}
+//  03.09.2026 — UN <select> NE PREND PAS CE QU'IL N'A PAS, ET SE TAIT.
+//  NachweisTab ne propose que les mois qui portent des données
+//  (NachweisTab.jsx:198-202, `monate`) et le Mitarbeiter n'est proposé que
+//  s'il passe la recherche globale (l.229). Écrire une valeur absente de la
+//  liste laisse le <select> où il est, SANS erreur : la sonde lisait alors
+//  un AUTRE mois — la faute même de K-1414, par l'autre porte. Ces deux
+//  gestes RENDENT donc ce que l'écran a réellement pris, et l'appelant en
+//  fait une assertion nommée.
+const waehleImSelect = (page, index, wert) => page.evaluate((index, wert) => {
+  const s = [...document.querySelectorAll("section.sec")].find((x) => /STUNDENZETTEL/.test((x.querySelector(".sec-t") || {}).innerText || ""));
+  if (!s) return { gesetzt: false, grund: "la section STUNDENZETTEL n'est pas rendue" };
+  const sel = s.querySelectorAll(".kf-lt-akt select")[index];
+  if (!sel) return { gesetzt: false, grund: `le ${index + 1}e <select> du Stundenzettel manque` };
+  const optionen = [...sel.options].map((o) => o.value);
+  if (!optionen.includes(wert)) {
+    return { gesetzt: false, wert: sel.value, optionen, grund: `« ${wert} » n'est pas proposé` };
+  }
+  const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
+  setter.call(sel, wert);
+  sel.dispatchEvent(new Event("change", { bubbles: true }));
+  return { gesetzt: sel.value === wert, wert: sel.value, optionen };
+}, index, wert);
+
+const waehleMitarbeiter = (page, name) => waehleImSelect(page, 0, name);
+const waehleMonat = (page, monat) => waehleImSelect(page, 1, monat);
 
 const lireTagZeile = (page, tag) => page.evaluate((tag) => {
   const s = [...document.querySelectorAll("section.sec")].find((x) => /STUNDENZETTEL/.test((x.querySelector(".sec-t") || {}).innerText || ""));
@@ -143,11 +208,16 @@ const lireTagZeile = (page, tag) => page.evaluate((tag) => {
   return { existe: true, als: tds[2], von: tds[3], bis: tds[4], std: tds[6], uez: tds[7], nz: tds[8], sz: tds[9], fz: tds[10] };
 }, tag);
 
+//  03.09.2026 — le panneau Lohnkosten n'existe QUE si un Mitarbeiter est
+//  choisi et que le mois porte un document (NachweisTab.jsx, `{n && …}`).
+//  Sans garde, `panel.querySelectorAll` jetait — un rouge sans phrase.
 const lireZuschlagZeile = (page, kuerzel) => page.evaluate((kuerzel) => {
   const s = [...document.querySelectorAll("section.sec")].find((x) => /STUNDENZETTEL/.test((x.querySelector(".sec-t") || {}).innerText || ""));
+  if (!s) return { existe: false, grund: "la section STUNDENZETTEL n'est pas rendue" };
   const panel = [...s.querySelectorAll(".ln-panel")].find((p) => /^Lohnkosten$/.test((p.querySelector(".ln-panel-t") || {}).innerText || ""));
+  if (!panel) return { existe: false, grund: "aucun panneau « Lohnkosten » — le document du mois est vide" };
   const tr = [...panel.querySelectorAll("tbody tr")].find((r) => ((r.querySelector("td") || {}).innerText || "").trim().startsWith(kuerzel + " – "));
-  if (!tr) return { existe: false };
+  if (!tr) return { existe: false, grund: `aucune ligne « ${kuerzel} – … » dans Lohnkosten` };
   const tds = [...tr.querySelectorAll("td")].map((t) => t.innerText.trim());
   return { existe: true, label: tds[0], stunden: tds[1], summe: tds[3] };
 }, kuerzel);
@@ -188,8 +258,11 @@ async function oeffneUndLiesDetail(page, o, name, tag) {
     return rows[0] || null;
   }, name);
   const existe = await page.evaluate((el) => !!el, row);
-  if (!existe) return { existe: false };
+  if (!existe) { await row.dispose(); return { existe: false }; }
   await page.evaluate((el) => el.click(), row);
+  // 03.09 : un JSHandle retenu garde un nœud DOM vivant côté navigateur —
+  // sur une volée qui enchaîne les sondes, cela finit par peser.
+  await row.dispose();
   await o.attendre(1200);
   const detail = await page.evaluate((name, tag) => {
     const rows = [...document.querySelectorAll("table.tbl tbody tr.lm-row")]
@@ -228,22 +301,45 @@ export const probe = {
     if (!avant || !avant.existe) return;
 
     // ---------- 1. Pose temporaire du Grundlohn (étalon v6 : 18 €/h) ----------
+    //  03.09.2026 — TOUT CE QUI SUIT LA POSE VIT DANS UN `try`, ET LA
+    //  RESTAURATION DANS SON `finally`. T14-MA-B est un salarié RÉEL : jusqu'ici,
+    //  une exception entre la pose et le § 4 (un `page.evaluate` sur un écran
+    //  qui renavigue suffit) laissait 18 €/h posés sur la grille de paie et le
+    //  rapport ne le disait nulle part. Le sol se rend TOUJOURS, même quand la
+    //  mesure meurt.
     const poseVal = await setzeStd(page, MA, RATE_SEMIS);
     o.mesure("std_pose", poseVal);
     o.ok(poseVal === RATE_SEMIS, `${MA} : Grundlohn posé à ${RATE_SEMIS} (lu ${poseVal})`);
     await o.attendre(1000);
 
+    try {
     // ---------- 2. Nachweis : le damier du 23.08 et le panneau Lohnkosten ----------
     let pretNW = await versNachweis(page, o);
     o.ok(pretNW, "l'onglet Nachweis (Lohn automatisch) se rend");
     if (pretNW) {
-      await waehleMitarbeiter(page, MA);
+      const maGewaehlt = await waehleMitarbeiter(page, MA);
+      o.mesure("nachweis_mitarbeiter_gewaehlt", maGewaehlt);
+      o.ok(maGewaehlt && maGewaehlt.gesetzt,
+        `le Stundenzettel a réellement pris ${MA} — ${(maGewaehlt && maGewaehlt.grund) || "lu « " + (maGewaehlt && maGewaehlt.wert) + " »"}`);
       await o.attendre(1000);
-      await waehleMonat(page, MONAT);
+      // K-1414, par l'autre porte : un mois qu'on croit posé et qui ne l'est
+      // pas fait lire un AUTRE mois. On relit ce que le <select> a pris, et
+      // on ne conclut sur le damier que si c'est bien MONAT.
+      const monatGewaehlt = await waehleMonat(page, MONAT);
+      o.mesure("nachweis_monat_gewaehlt", monatGewaehlt);
+      o.ok(monatGewaehlt && monatGewaehlt.gesetzt,
+        `le Stundenzettel a réellement pris ${MONAT} — ${(monatGewaehlt && monatGewaehlt.grund) || "lu « " + (monatGewaehlt && monatGewaehlt.wert) + " »"}`
+        + ` (mois proposés : ${((monatGewaehlt && monatGewaehlt.optionen) || []).join(", ") || "aucun"})`);
       await o.attendre(1800);
 
       const tagZeile = await lireTagZeile(page, TAG);
       o.mesure("damier_23_08", tagZeile);
+      // 03.09 : les étalons ne se jugent QUE si l'écran est bien sur MONAT.
+      // Sans cette garde, une cécité d'instrument (mois non pris) produisait
+      // cinq rouges qui accusaient l'application — la faute exacte de K-1414.
+      if (!(monatGewaehlt && monatGewaehlt.gesetzt)) {
+        o.mesure("etalons_nachweis_non_juges", { grund: "l'écran n'est pas sur " + MONAT });
+      } else {
       o.ok(tagZeile && tagZeile.existe, `${MA} porte une ligne le ${TAG} en ${MONAT} (objet de campagne P-TEST48-ZUSCHLAG, So 18:00–02:00)`);
       o.ok(tagZeile && Number(String(tagZeile.nz).replace(",", ".")) > 0,
         `le ${TAG} porte des heures de NUIT (NZ) — lu ${tagZeile && tagZeile.nz}`);
@@ -259,14 +355,27 @@ export const probe = {
       o.mesure("lohnkosten_sz", szLigne);
       o.ok(szLigne && szLigne.summe === "50,63 €",
         `Sonntagszuschlag du mois = 50,63 € (étalon v6, 5,63 h × 18 € × 50 %) — lu ${szLigne && szLigne.summe}`);
+      }
     }
 
     // ---------- 3. Cross-surface : Lohn-Monat, ligne dépliée — même fait ----------
     let pretLM = await versLohnMonatEtChercher(page, o, MA);
+    // 03.09.2026 · K-1417 + K-1414 — LE MOIS D'ABORD, LA LIGNE ENSUITE.
+    // Depuis K-1417 la barre porte TOUJOURS le mois courant : l'écran ouvre sur
+    // un mois qui a des lignes, et la recherche par nom y trouve son témoin
+    // SANS être au bon mois. Les montants ci-dessous (12,66 / 50,63 / 198,29)
+    // ne valent QU'EN AOÛT 2026 — c'est le mois qu'il faut, pas une ligne qui
+    // ressemble au témoin (K-1414 : 165,00 € lu là où l'étalon vaut 88,00 €).
+    // On y va donc explicitement, et l'échec le DIT au lieu d'accuser l'app.
+    const auf = await monatSuchenNachLabel(page, o, MONAT_LABEL);
+    o.mesure("lohnmonat_mois_de_l_etalon", auf);
+    o.ok(auf.trouve, auf.trouve
+      ? `la barre des mois est posée sur le mois de l'étalon (${auf.mois}, ${auf.zeilen} ligne(s))`
+      : monatFehlschlagSatz(`le mois « ${MONAT_LABEL.source} »`, auf));
     // K-1414 / n°435 : l'écran n'ouvre pas forcément sur le mois du semis — la
     // barre des mois suit les données. Avant de conclure, on RECULE.
     let recul = null;
-    if (!pretLM) {
+    if (!pretLM || auf.trouve) {
       recul = await monatMitZeileSuchen(page, o, MA);
       o.mesure("recul_barre_des_mois", recul);
       pretLM = recul.trouve;
@@ -274,7 +383,13 @@ export const probe = {
     o.ok(pretLM, pretLM
       ? `l'écran Lohn-Monat (module) se rend et retrouve ${MA}${recul ? " au mois " + recul.mois : " par la recherche"}`
       : monatFehlschlagSatz(MA, recul || {}));
-    if (pretLM) {
+    // Le témoin trouvé DANS UN AUTRE MOIS ne prouve rien de l'étalon : on le
+    // dit, et on ne juge pas les montants sur un mois qui n'est pas le leur.
+    const imEtalonMonat = !!(recul && recul.mois && MONAT_LABEL.test(recul.mois));
+    if (pretLM && !imEtalonMonat) {
+      o.mesure("temoin_hors_mois_de_l_etalon", { mois: recul && recul.mois, visites: recul && recul.visites });
+    }
+    if (pretLM && imEtalonMonat) {
       const detail = await oeffneUndLiesDetail(page, o, MA, TAG);
       o.mesure("lohnmonat_detail_23_08", detail);
       o.ok(detail && detail.jourTrouve, `la ligne dépliée porte un jour ${TAG}`);
@@ -288,18 +403,32 @@ export const probe = {
       }
     }
     await page.screenshot({ path: "v10-r01-test48-zuschlaege-kumul.jpeg", type: "jpeg", quality: 70 });
-
-    // ---------- 4. RESTAURATION — sol rendu, revérifié ----------
-    let pretRestore = await versStundenloehne(page, o);
-    o.ok(pretRestore, "retour sur Stundenlöhne pour restaurer");
-    if (pretRestore) {
-      const restVal = await setzeStd(page, MA, avant.std);
-      o.mesure("std_restaure", restVal);
-      o.ok(restVal === avant.std, `${MA} : Grundlohn restauré à l'état lu avant geste ("${avant.std}") — lu "${restVal}"`);
-      await o.attendre(1000);
-      const apres = await lireStdZeile(page, MA);
-      o.mesure("std_apres_restauration_rechargee", apres);
-      o.ok(apres && apres.std === avant.std, `sol rendu, revérifié après rechargement implicite du champ — lu "${apres && apres.std}"`);
+    } finally {
+      // ---------- 4. RESTAURATION — sol rendu, revérifié, QUOI QU'IL ARRIVE ----------
+      //  03.09.2026 : ce bloc est un `finally`. La mesure peut mourir n'importe
+      //  où au-dessus (contexte d'exécution perdu, écran qui renavigue) — la
+      //  grille de paie d'un salarié RÉEL, elle, doit revenir à l'état LU avant
+      //  le geste. Et si la restauration elle-même échoue, elle le CRIE : un
+      //  catch muet ici laisserait 18 €/h posés sans que le rapport le dise.
+      try {
+        const pretRestore = await versStundenloehne(page, o);
+        o.ok(pretRestore, "retour sur Stundenlöhne pour restaurer");
+        if (pretRestore) {
+          const restVal = await setzeStd(page, MA, avant.std);
+          o.mesure("std_restaure", restVal);
+          o.ok(restVal === avant.std, `${MA} : Grundlohn restauré à l'état lu avant geste ("${avant.std}") — lu "${restVal}"`);
+          await o.attendre(1000);
+          const apres = await lireStdZeile(page, MA);
+          o.mesure("std_apres_restauration_rechargee", apres);
+          o.ok(apres && apres.existe && apres.std === avant.std,
+            `sol rendu, revérifié après rechargement implicite du champ — lu "${apres && apres.std}"`);
+        } else {
+          o.ok(false, `RESTAURATION IMPOSSIBLE : l'écran Stundenlöhne ne s'est pas rendu — ${MA} reste peut-être à ${RATE_SEMIS} €/h, À REMETTRE À LA MAIN ("${avant.std}")`);
+        }
+      } catch (e) {
+        o.mesure("restauration_fehler", String(e).slice(0, 300));
+        o.ok(false, `RESTAURATION EN ERREUR : ${String(e).slice(0, 200)} — ${MA} reste peut-être à ${RATE_SEMIS} €/h, À REMETTRE À LA MAIN ("${avant.std}")`);
+      }
     }
   },
 };

@@ -20,6 +20,30 @@
 //  contrat ne pose pas de document réel, seule la mesure compte ici).
 //
 //  Usage : node scripts/v10/oeil/r12-l238-kraftstoff-tuev-probe.mjs
+//
+//  03.09.2026 (tick oeil-90 — on adapte l'INSTRUMENT, pas l'application).
+//  QUATRE CÉCITÉS ÔTÉES, chacune mesurée en relisant src/ :
+//  ① L'ÉTAPE ⑤ ÉTAIT LUE SUR UNE CLASSE QUI N'EXISTE PAS. La sonde
+//     interrogeait `.kf-recap .kf-row` ; KraftstoffAnfrage.jsx rend
+//     `<div className="kfs-recap">` (l.563). Le sélecteur ne rendait
+//     JAMAIS rien : `recapLigneFahrzeug` restait null, `signalEtape5`
+//     faux, et le verdict aurait crié ROUGE contre une application qui
+//     affiche pourtant `⛔ TÜV abgelaufen — bitte melden` (l.596, dans un
+//     `<b class="kf-tuev-weg">`). On lit la vraie classe, ET le témoin
+//     dédié : un signal se prouve par sa marque, pas par une sous-chaîne.
+//  ② LE MOT « Fahrzeug » PASSE PAR tt() (six langues, comme l'écran de
+//     connexion) : la ligne du récapitulatif se vise par son icône 🚗 ;
+//     son texte ne sert qu'à rendre compte.
+//  ③ LE SOL SE REND TOUJOURS. « Zurück » n'était cliqué que sur le chemin
+//     heureux : une erreur au milieu de l'assistant laissait le brouillon
+//     ouvert pour le mesureur suivant. Il part désormais en `finally`, et
+//     les erreurs de console y sont recueillies aussi (elles étaient
+//     perdues exactement le jour où elles comptaient).
+//  ④ « AUCUN SIGNAL AUX DEUX ÉTAPES » N'EST PAS UNE PREUVE DE DÉFAUT :
+//     le sol (P-R12-FLOTTE, TÜV -10 j) a pu être nettoyé, ou son
+//     `tuevBis` renouvelé — depuis l'assistant, la sonde ne peut pas
+//     trancher. Elle rend INCONCLUANT et NOMME les deux causes, au lieu
+//     d'accuser l'application de sa propre cécité (leçon K-1414).
 // ============================================================
 import { writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -111,26 +135,46 @@ try {
   const okW4 = await klick("Weiter");
   if (!okW4) throw new Error("etape 4 -> 5 refusee");
   await stabil(page, { maxS: 5 });
-  rapport.recapLigneFahrzeug = await page.evaluate(() => {
-    const rows = [...document.querySelectorAll(".kf-recap .kf-row")];
-    const ligne = rows.find((r) => r.innerText.includes("Fahrzeug"));
-    return ligne ? ligne.innerText.replace(/\s+/g, " ").trim() : null;
+  // 03.09.2026 — LA VRAIE CLASSE EST `kfs-recap` (KraftstoffAnfrage.jsx
+  // l.563), et la ligne se vise par son icone 🚗 : le mot "Fahrzeug" passe
+  // par tt() et change avec la langue de l'ecran. `.kf-tuev-weg` (l.596) est
+  // la marque meme du signal ; `nLignes` dit si l'ecran a seulement ete lu.
+  const recap = await page.evaluate(() => {
+    const rows = [...document.querySelectorAll(".kfs-recap .kf-row")];
+    const ligne = rows.find((r) => ((r.querySelector(".kf-k") || {}).innerText || "").includes("🚗"))
+      || rows.find((r) => (r.innerText || "").includes("Fahrzeug"));
+    return {
+      texte: ligne ? ligne.innerText.replace(/\s+/g, " ").trim() : null,
+      marque: !!(ligne && ligne.querySelector(".kf-tuev-weg")),
+      nLignes: rows.length,
+    };
   });
+  rapport.recapLigneFahrzeug = recap.texte;
+  rapport.recapMarqueTuev = recap.marque;
+  rapport.recapNLignes = recap.nLignes;
   await bild(join(repo, "r12-l238-C-etape5-recap.jpeg"), page);
 
-  // Pas d'envoi : "Zurück" referme le brouillon sans creer d'Anfrage
-  // reelle — seule la mesure du signal TÜV comptait dans ce tick.
-  await klick("Zurück");
-
   rapport.signalEtape4 = /TÜV/.test(rapport.chipEtape4Apres || "");
-  rapport.signalEtape5 = /TÜV/.test(rapport.recapLigneFahrzeug || "");
-  rapport.erreursConsole = fehler.slice(0, 20);
+  rapport.signalEtape5 = recap.marque || /TÜV/.test(rapport.recapLigneFahrzeug || "");
   rapport.verdict = (rapport.signalEtape4 && rapport.signalEtape5)
-    ? "VERT — l.238 (moitie Kraftstoff) CONFIRME A L'ECRAN : la Kraftstoff-Anfrage signale le TÜV abgelaufen de P-R12-FLOTTE a l'etape 4 (choix du vehicule, chipEtape4Apres) ET a l'etape 5 (recapitulatif avant envoi, recapLigneFahrzeug). La moitie Fahrgemeinschaft reste ouverte : elle attend le TEST 75 (R14)."
-    : "ROUGE — voir chipEtape4Apres/recapLigneFahrzeug";
+    ? "VERT — l.238 (moitie Kraftstoff) CONFIRME A L'ECRAN : la Kraftstoff-Anfrage signale le TÜV abgelaufen de P-R12-FLOTTE a l'etape 4 (choix du vehicule, chipEtape4Apres) ET a l'etape 5 (recapitulatif avant envoi, recapLigneFahrzeug + marque .kf-tuev-weg). La moitie Fahrgemeinschaft reste ouverte : elle attend le TEST 75 (R14)."
+    : (!rapport.signalEtape4 && !rapport.signalEtape5)
+      // 03.09.2026 — une sonde ne deduit pas un defaut de sa propre cecite
+      // (K-1414). Aucun signal NULLE PART se lit d'abord comme un sol perdu.
+      ? "INCONCLUANT — aucun signal TÜV ni a l'etape 4 ni a l'etape 5, et cet assistant ne permet pas de trancher entre : (a) LE SOL A DISPARU — P-R12-FLOTTE supprime, ou son tuevBis renouvele donc plus 'abgelaufen' (le chip n'a alors AUCUNE raison de paraitre) ; (b) l'application ne signale plus rien. A trancher en lisant le TÜV de P-R12-FLOTTE dans Fahrzeugliste AVANT de conclure quoi que ce soit. Voir chipEtape4Apres, recapLigneFahrzeug, recapNLignes."
+      : "ROUGE — le signal existe d'un cote et pas de l'autre (le sol est donc bon, un vehicule au TÜV expire est bien choisi) : etape 4 = " + rapport.signalEtape4 + ", etape 5 = " + rapport.signalEtape5 + ". Voir chipEtape4Apres et recapLigneFahrzeug/recapMarqueTuev.";
 } catch (e) {
   rapport.fehler = String((e && e.message) || e);
 } finally {
+  // 03.09.2026 — LE SOL SE REND TOUJOURS, MEME QUAND LA MESURE ECHOUE.
+  // "Zurück" referme le brouillon sans creer d'Anfrage reelle ; il n'etait
+  // clique que sur le chemin heureux, donc jamais le jour d'une erreur —
+  // l'assistant restait ouvert au milieu pour le mesureur suivant. L'echec
+  // du retour est NOMME, jamais avale.
+  try { await klick("Zurück"); } catch (e2) { rapport.retourAbandonEchoue = String((e2 && e2.message) || e2); }
+  // Les erreurs de console etaient recueillies sur le seul chemin heureux :
+  // perdues exactement le jour ou elles expliquent l'echec.
+  rapport.erreursConsole = fehler.slice(0, 20);
   await schliessen();
 }
 

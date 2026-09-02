@@ -25,14 +25,35 @@
 //  state:verwaltung -- nettoyee par service_role en fin de sonde (meme
 //  mecanique que r01-a1-schreiben-netzwerk-probe.mjs).
 //
+//  ADAPTATION 03.09.2026 (nuit du 02 au 03 ; registre K-1452..K-1524,
+//  dossier des regles K-1525 clos par K-1542). Quatre defauts de
+//  l'INSTRUMENT, aucun dans l'app :
+//   (1) LE SOL N'ETAIT PAS RENDU EN CAS DE CASSE. Le nettoyage de la cle
+//     jetable vivait a la fin du grand try : une erreur a l'ecran ou a la
+//     relecture laissait la cle en base. Il est passe dans un finally.
+//   (2) DEUX LECTURES SANS FILET (bundle servi, clef publiable) plantaient
+//     en « properties of null » ; chaque manque se nomme desormais.
+//   (3) CHROME FUYAIT : si la connexion echouait, le navigateur lance
+//     n'etait jamais ferme. Fermeture garantie + couloir efface.
+//   (4) PROFIL CHROME (K-0997) : chemin ABSOLU sous ~/JosanV10/couloirs,
+//     jamais tmpdir.
+//  Les rejets non rattrapes ne sont plus seulement dits a la console :
+//  ils partent au rapport.
+//
+//  A SAVOIR POUR LIRE LE VOLET ECRAN : les libelles du menu passent par
+//  tt() et l'app parle six langues (i18n.js l.2098-2114). Cette sonde
+//  compare l'ALLEMAND (« Dokumente & Scheine », « Medizin. Unterlagen ») :
+//  elle est juste tant que le compte de role reste en allemand ; un compte
+//  bascule en francais la rendrait rouge sans qu'aucun droit n'ait bouge.
+//
 //  Usage : node scripts/v10/oeil/r07-a1-medizin-rechte-probe.mjs
 // ============================================================
 import puppeteer from "puppeteer-core";
 import { execFileSync } from "node:child_process";
-import { writeFileSync, readFileSync } from "node:fs";
+import { writeFileSync, readFileSync, mkdirSync, rmSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { homedir, tmpdir } from "node:os";
+import { homedir } from "node:os";
 import process from "node:process";
 import { chromePfad } from "../gemeinsam.mjs";
 import { ROLLEN } from "./rollen-konten.mjs";
@@ -57,11 +78,21 @@ const env = readFileSync(join(repo, ".env"), "utf8");
 const SB_URL = (env.match(/VITE_SUPABASE_URL\s*=\s*"?(https:\/\/[a-z0-9]+\.supabase\.co)/) || [])[1];
 if (!SB_URL) throw new Error("VITE_SUPABASE_URL illisible dans .env");
 
+// 03.09 : trois lectures sans filet (`m[1]`, `match(...)[0]`) plantaient en
+// « cannot read properties of null » — un bundle renomme ou une page d'erreur
+// rendait la cause illisible. Chaque manque se NOMME desormais.
 async function clefDesBundles() {
-  const html = await (await fetch("https://josan-cockpit.de/")).text();
+  const rHtml = await fetch("https://josan-cockpit.de/");
+  if (!rHtml.ok) throw new Error("josan-cockpit.de ne rend pas la page : HTTP " + rHtml.status);
+  const html = await rHtml.text();
   const m = html.match(/src="(\/assets\/index-[^"]+\.js)"/);
-  const js = await (await fetch("https://josan-cockpit.de" + m[1])).text();
-  return { bundle: m[1], clef: js.match(/sb_publishable_[A-Za-z0-9_-]+/)[0] };
+  if (!m) throw new Error("aucun bundle /assets/index-*.js dans la page servie (page d'erreur ou build renomme ?)");
+  const rJs = await fetch("https://josan-cockpit.de" + m[1]);
+  if (!rJs.ok) throw new Error("bundle " + m[1] + " illisible : HTTP " + rJs.status);
+  const js = await rJs.text();
+  const clef = js.match(/sb_publishable_[A-Za-z0-9_-]+/);
+  if (!clef) throw new Error("clef publiable sb_publishable_* absente du bundle " + m[1]);
+  return { bundle: m[1], clef: clef[0] };
 }
 
 async function connecte(mail, pw, clef) {
@@ -108,7 +139,16 @@ const dit = (bucket, nom, valeur, attendu) => {
   console.log(`  ${passe ? "VERT" : "ROUGE"} · ${bucket}.${nom} :: ${JSON.stringify(valeur).slice(0, 220)}`);
 };
 
-process.on("unhandledRejection", (e) => console.log("rejet ignore : " + String(e).slice(0, 90)));
+// 03.09 : un rejet non rattrape etait ecrit a la console et disparaissait
+// avec elle. Il part maintenant AUSSI au rapport — un instrument ne ravale
+// pas ce qu'il a vu (il ne fait toujours pas tomber la sonde : la mesure
+// continue, mais elle porte la trace).
+rapport.rejets_non_rattrapes = [];
+process.on("unhandledRejection", (e) => {
+  const t = String(e).slice(0, 200);
+  rapport.rejets_non_rattrapes.push(t);
+  console.log("rejet non rattrape (consigne) : " + t);
+});
 
 async function stabil(page, { maxS = 40, minMs = 700 } = {}) {
   let vor = -1, gleich = 0;
@@ -120,12 +160,36 @@ async function stabil(page, { maxS = 40, minMs = 700 } = {}) {
   return vor;
 }
 
+// K-0997 : profil Chrome en chemin ABSOLU sous ~/JosanV10/couloirs.
+const couloirDe = (tag) => join(homedir(), "JosanV10", "couloirs", "sonde-r07-a1-medizin-" + tag + "-" + process.pid);
+
 async function connexionEcran(mail, pw, tag) {
+  const couloir = couloirDe(tag);
+  mkdirSync(couloir, { recursive: true });
   const nav = await puppeteer.launch({
     executablePath: chromePfad(), headless: "new", timeout: 120000, protocolTimeout: 600000,
-    userDataDir: join(tmpdir(), "v10-r07-a1-medizin-" + tag + "-" + process.pid),
+    userDataDir: couloir,
     args: ["--no-first-run", "--no-sandbox"], defaultViewport: { width: 1600, height: 1100 },
   });
+  // 03.09 : quand la connexion echouait, ce Chrome n'etait JAMAIS ferme —
+  // le processus survivait a la sonde et tenait son profil (la machine a
+  // 7,2 Go, cf. l'ecluse du 29.08). Tout ce qui suit le lancement vit donc
+  // sous un try qui ferme avant de relancer l'erreur.
+  try {
+    return await connexionEcranDedans(nav, mail, pw);
+  } catch (e) {
+    await nav.close().catch(() => {});
+    fermerCouloir(tag);
+    throw e;
+  }
+}
+
+function fermerCouloir(tag) {
+  try { rmSync(couloirDe(tag), { recursive: true, force: true }); }
+  catch (e) { console.log("couloir " + tag + " reste en place : " + String(e).slice(0, 90)); }
+}
+
+async function connexionEcranDedans(nav, mail, pw) {
   const page = await nav.newPage();
   const konsole = [];
   page.on("console", (m) => { if (m.type() === "error") konsole.push(m.text().slice(0, 200)); });
@@ -164,9 +228,20 @@ async function menuPorte(page, libelle) {
   }, libelle);
 }
 
+// 03.09 (SOL NON RENDU) : le nettoyage de la cle de sonde vivait A LA FIN
+// du grand try. Si la relecture (etape 3) ou l'ecran jetait, la cle jetable
+// « state:r07-a1-medizin-rechte-probe » RESTAIT en base — une sonde qui
+// laisse son gravier. Le nettoyage est passe dans un finally ; ce qu'il
+// faut pour l'executer (clef publiable, jetons, drapeau d'ecriture) vit
+// donc au-dessus du try.
+let clefPubliable = null;
+const jetons = {};
+let sondeEcrite = false;
+
 try {
   const pw = geheimnis();
   const { bundle, clef } = await clefDesBundles();
+  clefPubliable = clef;
   console.log("bundle servi : " + bundle + "  ·  clef publiable : " + clef.slice(0, 24) + "…");
   const konto = (drole) => ROLLEN.find((r) => r.drole === drole);
 
@@ -181,7 +256,8 @@ try {
     dit("ecran", "kraftstoff_console_erreurs", kf.konsole.length, kf.konsole.length === 0);
     await kf.page.screenshot({ path: join(repo, "r07-a1-ecran-kraftstoff.jpeg"), type: "jpeg", quality: 80 });
   } finally {
-    await kf.nav.close();
+    await kf.nav.close().catch((e) => console.log("fermeture kraftstoff : " + String(e).slice(0, 90)));
+    fermerCouloir("kraftstoff");
   }
 
   const vw = await connexionEcran(konto("verwaltung").mail, pw, "verwaltung");
@@ -193,11 +269,11 @@ try {
     dit("ecran", "verwaltung_console_erreurs", vw.konsole.length, vw.konsole.length === 0);
     await vw.page.screenshot({ path: join(repo, "r07-a1-ecran-verwaltung.jpeg"), type: "jpeg", quality: 80 });
   } finally {
-    await vw.nav.close();
+    await vw.nav.close().catch((e) => console.log("fermeture verwaltung : " + String(e).slice(0, 90)));
+    fermerCouloir("verwaltung");
   }
 
   // ---------- VOLET RESEAU ----------
-  const jetons = {};
   for (const drole of ["kraftstoff", "verwaltung"]) jetons[drole] = await connecte(konto(drole).mail, pw, clef);
   console.log("les deux comptes de role sont connectes (JWT reels, porte REST).");
 
@@ -217,6 +293,7 @@ try {
     "return=representation");
   const corpsInsert = await rInsert.text();
   const kfEcritSonde = rInsert.status === 201 && /marqueur/.test(corpsInsert);
+  sondeEcrite = kfEcritSonde || rInsert.status === 409 || rInsert.status === 200;
   dit("reseau", "kraftstoff_ecrit_cle_de_sonde_non_lohn", { status: rInsert.status, corps: corpsInsert.slice(0, 200) }, undefined);
 
   // 3) Relecture par verwaltung (role legitime) -- confirme que la valeur posee
@@ -230,26 +307,6 @@ try {
       !!valeurRelue && valeurRelue.marqueur === MARQUEUR && valeurRelue.ecrit_par === "kraftstoff");
   }
 
-  // ---------- nettoyage : service_role, seule porte qui efface ----------
-  try {
-    const jetonGestion = jetonGestionLesen();
-    const ref = (SB_URL.match(/https:\/\/([a-z0-9]+)\.supabase\.co/) || [])[1];
-    const serviceKey = await serviceKeyLesen(jetonGestion, ref);
-    const rDel = await fetch(SB_URL + "/rest/v1/app_state?key=eq." + encodeURIComponent(TEST_KEY), {
-      method: "DELETE",
-      headers: { apikey: serviceKey, Authorization: "Bearer " + serviceKey, Prefer: "return=representation" },
-    });
-    const corpsDel = await rDel.text();
-    dit("reseau", "nettoyage_cle_de_sonde_effacee", { status: rDel.status, corps: corpsDel.slice(0, 160) }, rDel.ok);
-  } catch (e) {
-    dit("reseau", "nettoyage_cle_de_sonde_effacee", { erreur: String(e).slice(0, 200) }, false);
-  }
-  const rApresNettoyage = await rest(jetons.verwaltung, clef, "GET",
-    "/rest/v1/app_state?key=eq." + encodeURIComponent(TEST_KEY) + "&select=key", undefined);
-  const zApres = await rApresNettoyage.json();
-  dit("reseau", "sol_rendu_aucune_ligne_residuelle", { lignes: Array.isArray(zApres) ? zApres.length : null },
-    Array.isArray(zApres) && zApres.length === 0);
-
   rapport.constat_reseau = kfLitVerwaltung
     ? "CONFIRME EMPIRIQUEMENT : le role kraftstoff (aucun menu Personal & Kosten a l'ecran) lit ET ecrit toute cle app_state non classee PAIE par REST direct, y compris state:verwaltung (maDokumente, medizinischZugriffe -- Art. 9 DSGVO). Ecart ECRAN/RESEAU confirme, pas seulement lu dans le commentaire de la migration."
     : "NON CONFIRME : la cle reelle state:verwaltung n'a pas ete lue par kraftstoff -- a re-verifier (la policy a peut-etre change depuis 20260813120000).";
@@ -257,6 +314,35 @@ try {
   ok = false;
   rapport.erreur = String(e).slice(0, 400);
   console.log("ERREUR : " + rapport.erreur);
+} finally {
+  // ---------- nettoyage : service_role, seule porte qui efface ----------
+  // Toujours joue, meme si la mesure a casse en chemin : une sonde rend son sol.
+  if (sondeEcrite) {
+    try {
+      const jetonGestion = jetonGestionLesen();
+      const ref = (SB_URL.match(/https:\/\/([a-z0-9]+)\.supabase\.co/) || [])[1];
+      const serviceKey = await serviceKeyLesen(jetonGestion, ref);
+      const rDel = await fetch(SB_URL + "/rest/v1/app_state?key=eq." + encodeURIComponent(TEST_KEY), {
+        method: "DELETE",
+        headers: { apikey: serviceKey, Authorization: "Bearer " + serviceKey, Prefer: "return=representation" },
+      });
+      const corpsDel = await rDel.text();
+      dit("reseau", "nettoyage_cle_de_sonde_effacee", { status: rDel.status, corps: corpsDel.slice(0, 160) }, rDel.ok);
+    } catch (e) {
+      dit("reseau", "nettoyage_cle_de_sonde_effacee", { erreur: String(e).slice(0, 200) }, false);
+    }
+    // Le sol se CONSTATE, il ne se suppose pas : on relit apres avoir efface.
+    try {
+      if (!jetons.verwaltung || !clefPubliable) throw new Error("pas de session verwaltung : sol non constatable");
+      const rApres = await rest(jetons.verwaltung, clefPubliable, "GET",
+        "/rest/v1/app_state?key=eq." + encodeURIComponent(TEST_KEY) + "&select=key", undefined);
+      const zApres = await rApres.json();
+      dit("reseau", "sol_rendu_aucune_ligne_residuelle", { lignes: Array.isArray(zApres) ? zApres.length : null },
+        Array.isArray(zApres) && zApres.length === 0);
+    } catch (e) {
+      dit("reseau", "sol_rendu_aucune_ligne_residuelle", { erreur: String(e).slice(0, 200) }, false);
+    }
+  }
 }
 
 rapport.verdikt = ok ? "VERT" : "ROUGE";

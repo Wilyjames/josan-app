@@ -7,14 +7,14 @@
 //  Lohn-Freigabe verrouillée (bandeau documents/Klärung, indépendant
 //  du rôle, jamais mesurée) ». Le volet Klärung est déjà prouvé par
 //  TEST 51 (le même bandeau, autre motif). CETTE sonde prend le volet
-//  DOCUMENTS : `lohnSperren` (LohnBereich.jsx l.279-284, nourri par
+//  DOCUMENTS : `lohnSperren` (LohnBereich.jsx l.288-293, nourri par
 //  `nichtPlanbar` — la MÊME porte qui bloque la planification,
 //  Wortlaut 165) qui (a) affiche le bandeau rouge « Lohn-Freigabe
 //  gesperrt » dans LOHN-MONAT — AUTOMATISCH, ET (b) BLOQUE VRAIMENT
 //  l'écriture — la case « abgerechnet » de l'écran legacy LOHN-MONAT
-//  refuse de se cocher pour un Mitarbeiter bloqué (App.jsx#toggleAb
-//  l.7033-7051, AUDIT 06.08 JOSAN-P1-047 : « un texte rouge n'est pas
-//  un verrou »).
+//  refuse de se cocher pour un Mitarbeiter bloqué (legacy/App.jsx#
+//  toggleAb l.7354-7372, AUDIT 06.08 JOSAN-P1-047 : « un texte rouge
+//  n'est pas un verrou »).
 //
 //  LE GESTE, SÛR ET RÉVERSIBLE : un document RÉEL (Arbeitserlaubnis)
 //  d'un compte P-R01-* est édité par le VRAI formulaire de la
@@ -32,12 +32,62 @@
 //  refusée par l'écran mais acceptée par la base) reste à son propre
 //  tick, même prudence que TEST 43/n370 — cette sonde ne parle qu'à
 //  l'écran.
+//
+//  ------------------------------------------------------------
+//  03.09.2026 (tick d'adaptation, nuit du 02 au 03) — CE QUE CETTE
+//  SONDE A DÉSAPPRIS.
+//
+//  L'en-tête ci-dessus datait du 28.08 et racontait un monde qui
+//  n'existe plus. Quatre défauts D'INSTRUMENT (pas d'application)
+//  corrigés ce tick, dans l'esprit des dossiers K-1414/K-1417 et des
+//  73 défauts graves relevés par les 32 agents de mesure :
+//
+//   ① LA DATE ÉTAIT FIGÉE. `ABLAUF_BLOQUE = "2026-06-01"` portait en
+//     commentaire « avant aujourd'hui (28.08.2026) ». Une sonde qui
+//     parle de « maintenant » le lit à l'horloge (banc
+//     v10.keine-sonde-friert-ein-datum-ein) : l'échéance bloquante se
+//     calcule, et l'on VÉRIFIE qu'elle tombe bien entre l'ausgestelltAm
+//     lu et le jour même, au lieu de l'espérer.
+//
+//   ② LE MOIS SE CHOISISSAIT ICI, EN DOUBLE. Cette sonde portait sa
+//     propre copie du recul dans la barre des mois. L'outil PARTAGÉ
+//     `../lohn-monat-suchen.mjs` fait mieux depuis K-1417 : il va en
+//     arrière PUIS en avant (le mois courant est toujours dans la
+//     barre, l'écran peut atterrir au milieu), il est borné en pas ET
+//     en temps, et il distingue « introuvable » de « barre bloquée ».
+//     La copie locale ne savait que reculer.
+//
+//   ③ LE SOL N'ÉTAIT PAS RENDU SI QUELQUE CHOSE TOMBAIT. Entre le
+//     blocage et la restauration, toute exception (le runner les
+//     attrape, schirm.mjs l.275) laissait P-R01-WERKSTUDENT bloqué en
+//     PRODUCTION, et toutes les volées suivantes rouges. La
+//     restauration est due, quoi qu'il arrive : `finally`.
+//
+//   ④ DEUX ASSERTIONS PASSAIENT PAR CÉCITÉ. « X n'est PAS listé dans
+//     WER IST NICHT PLANBAR » restait VERTE quand la section n'avait
+//     même pas été trouvée. Un témoin absent n'est pas un témoin
+//     favorable : la section doit être VUE pour que son silence compte.
 // ============================================================
 import { klickText, menueBereit } from "../../gemeinsam.mjs";
+import { monatMitZeileSuchen, monatFehlschlagSatz } from "../lohn-monat-suchen.mjs";
 
 const CANDIDAT = "P-R01-WERKSTUDENT";
 const TYP_CIBLE = "Arbeitserlaubnis";
-const ABLAUF_BLOQUE = "2026-06-01"; // après l'ausgestelltAm du prealable (2026-01-xx), avant "aujourd'hui" (28.08.2026)
+
+// 03.09.2026 (①) — L'ÉCHÉANCE BLOQUANTE SE CALCULE, ELLE NE S'ÉCRIT PAS.
+// Elle doit être (a) strictement PASSÉE pour que `nichtPlanbar` la voie
+// « abgelaufen », (b) postérieure à l'ausgestelltAm du document, sans quoi
+// le formulaire porterait une incohérence que la sonde aurait fabriquée.
+// 30 jours en arrière évitent toute discussion de minuit/fuseau (la volée
+// tourne de nuit, et `toISOString` parle UTC quand l'app parle Berlin).
+const JOURS_EN_ARRIERE = 30;
+const jourISO = (ms) => new Date(ms).toISOString().slice(0, 10);
+const dateBloquante = (ausgestelltAm) => {
+  const trenteJours = Date.now() - JOURS_EN_ARRIERE * 864e5;
+  const apresEmission = ausgestelltAm ? Date.parse(ausgestelltAm) + 864e5 : NaN;
+  return jourISO(Number.isFinite(apresEmission) && apresEmission > trenteJours
+    ? apresEmission : trenteJours);
+};
 
 const lireDok = (page) => page.evaluate(async (nomCible, typCible) => {
   const repV = await window.storage.get("state:verwaltung", true);
@@ -71,55 +121,106 @@ async function versDokumente(page, o) {
 
 /** Choisit le Mitarbeiter dans le <select> de l'UNTERLAGENKASTEN — bien
  *  plus fiable qu'un clic de ligne dans l'ÜBERSICHT (aucune ambiguïté de
- *  nom partiel, aucune dépendance à l'ordre de tri de la table). */
+ *  nom partiel, aucune dépendance à l'ordre de tri de la table).
+ *
+ *  03.09.2026 — L'ÉGALITÉ STRICTE NE SUFFIT PLUS. Les décisions Q25/Q27 ont
+ *  appris que les libellés de l'app GRANDISSENT : une carte gagne « (offen) »,
+ *  un <option> de véhicule gagne « — ⚠ TÜV abgelaufen ». Le jour où le nom du
+ *  Mitarbeiter gagnerait une marque, `=== n` rendrait faux et la sonde
+ *  accuserait l'application d'un sélecteur cassé. On essaie l'égalité, puis
+ *  le préfixe — et l'échec reste un échec NOMMÉ (les options lues sont rendues). */
 const choisirMa = (page, nom) => page.evaluate((n) => {
   const sec = [...document.querySelectorAll("section.sec")]
     .find((s) => (s.querySelector(".sec-t") || {}).innerText === "UNTERLAGENKASTEN — JE MITARBEITER");
-  if (!sec) return false;
+  if (!sec) return { ok: false, motif: "section UNTERLAGENKASTEN introuvable" };
   const sel = sec.querySelector("select.inp");
-  if (!sel) return false;
-  const opt = [...sel.options].find((o) => o.textContent === n);
-  if (!opt) return false;
+  if (!sel) return { ok: false, motif: "le <select> de l'UNTERLAGENKASTEN est absent" };
+  const options = [...sel.options].map((o) => (o.textContent || "").trim());
+  const opt = [...sel.options].find((o) => (o.textContent || "").trim() === n)
+    || [...sel.options].find((o) => (o.textContent || "").trim().startsWith(n));
+  if (!opt) return { ok: false, motif: `aucune option pour « ${n} »`, options: options.slice(0, 12) };
   const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
   setter.call(sel, opt.value);
   sel.dispatchEvent(new Event("change", { bubbles: true }));
-  return true;
+  return { ok: true, libelle: (opt.textContent || "").trim() };
 }, nom);
+
+// 03.09.2026 — LE CRAYON, LA DATE ET LE « Speichern » SONT CEUX DE LA MÊME
+// BOÎTE. L'ancien code cherchait `.kf-item` dans TOUT le document (or « LÄUFT
+// DEMNÄCHST AB » porte les mêmes titres « 📄 <typ> » pour d'AUTRES hommes),
+// prenait `input[type=date]` n°1 du document entier, et cliquait le PREMIER
+// « Speichern » de la page (celui des Funktionen si son formulaire est ouvert).
+// Trois façons d'agir à côté sans jamais le dire. Tout est désormais SCOPÉ à
+// la section UNTERLAGENKASTEN, et chaque échec porte son motif.
+//  Le sélecteur est recopié dans chaque `page.evaluate` : une closure ne
+//  traverse pas la frontière du navigateur, et `eval` n'a rien à faire ici.
+const TITRE_UNTERLAGEN = "UNTERLAGENKASTEN — JE MITARBEITER";
 
 async function editerAblaufAm(page, o, nouvelleDate) {
   await o.attendre(500);
-  const crayonOk = await page.evaluate((typCible) => {
-    const items = [...document.querySelectorAll(".kf-item")]
+  const crayon = await page.evaluate((typCible, titre) => {
+    const sec = [...document.querySelectorAll("section.sec")]
+      .find((s) => (s.querySelector(".sec-t") || {}).innerText === titre);
+    if (!sec) return { ok: false, motif: "section UNTERLAGENKASTEN introuvable" };
+    const item = [...sec.querySelectorAll(".kf-item")]
       .filter((it) => (it.querySelector(".kf-item-t") || {}).innerText === "📄 " + typCible)
-      .filter((it) => it.querySelector("button"));
-    const item = items[0];
-    if (!item) return false;
-    const btn = [...item.querySelectorAll("button")].find((b) => (b.innerText || "").trim() === "✎");
-    if (!btn) return false;
-    btn.click();
-    return true;
-  }, TYP_CIBLE);
-  if (!crayonOk) return false;
+      .find((it) => [...it.querySelectorAll("button")].some((b) => (b.innerText || "").trim() === "✎"));
+    if (!item) return { ok: false, motif: `aucune carte « 📄 ${typCible} » portant un crayon ✎` };
+    [...item.querySelectorAll("button")].find((b) => (b.innerText || "").trim() === "✎").click();
+    return { ok: true };
+  }, TYP_CIBLE, TITRE_UNTERLAGEN);
+  if (!crayon.ok) return crayon;
+
   await o.attendre(300);
-  const dateOk = await page.evaluate((val) => {
-    const dates = [...document.querySelectorAll('input[type="date"]')];
-    if (dates.length < 2) return false;
+  const date = await page.evaluate((val, titre) => {
+    const sec = [...document.querySelectorAll("section.sec")]
+      .find((s) => (s.querySelector(".sec-t") || {}).innerText === titre);
+    const form = sec ? sec.querySelector(".kf-item.blau .fp-form") : null;
+    if (!form) return { ok: false, motif: "le formulaire du document ne s'est pas ouvert" };
+    const dates = [...form.querySelectorAll('input[type="date"]')];
+    // Ausgestellt am, puis Ablaufdatum (VerwaltungBereich.jsx l.458/460).
+    if (dates.length < 2) return { ok: false, motif: `le formulaire ne porte que ${dates.length} champ(s) date` };
     const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
     setter.call(dates[1], val);
     dates[1].dispatchEvent(new Event("input", { bubbles: true }));
     dates[1].dispatchEvent(new Event("change", { bubbles: true }));
-    return true;
-  }, nouvelleDate);
-  if (!dateOk) return false;
-  const saveOk = await klickText(page, "Speichern", { genau: true });
-  await o.attendre(500);
-  return saveOk;
+    return { ok: true, lu: dates[1].value };
+  }, nouvelleDate, TITRE_UNTERLAGEN);
+  if (!date.ok) return date;
+
+  const save = await page.evaluate((titre) => {
+    const sec = [...document.querySelectorAll("section.sec")]
+      .find((s) => (s.querySelector(".sec-t") || {}).innerText === titre);
+    const boite = sec ? sec.querySelector(".kf-item.blau") : null;
+    const btn = boite ? [...boite.querySelectorAll("button")]
+      .find((b) => (b.innerText || "").trim() === "Speichern") : null;
+    if (!btn) return { ok: false, motif: "le « Speichern » du formulaire du document est absent" };
+    if (btn.disabled) return { ok: false, motif: "« Speichern » est désactivé (garde dokBusy, n°401)" };
+    btn.click();
+    return { ok: true };
+  }, TITRE_UNTERLAGEN);
+  if (!save.ok) return save;
+
+  // n°401 : l'écriture ferme le formulaire quand elle a abouti. On ATTEND cette
+  // fermeture (bornée) au lieu de dormir 500 ms au hasard — et si elle ne vient
+  // pas, on le DIT plutôt que de mesurer un état à moitié écrit.
+  let ferme = false;
+  for (let i = 0; i < 20 && !ferme; i++) {
+    await o.attendre(300);
+    ferme = await page.evaluate((titre) => {
+      const sec = [...document.querySelectorAll("section.sec")]
+        .find((s) => (s.querySelector(".sec-t") || {}).innerText === titre);
+      return !sec || !sec.querySelector(".kf-item.blau .fp-form");
+    }, TITRE_UNTERLAGEN);
+  }
+  return ferme ? { ok: true, valeur: nouvelleDate }
+    : { ok: false, motif: "le formulaire est resté ouvert après « Speichern » — écriture non confirmée" };
 }
 
 const lireGesperrtPanel = (page, nom) => page.evaluate((n) => {
   const sec = [...document.querySelectorAll("section.sec")]
     .find((s) => (s.innerText || "").includes("WER IST NICHT PLANBAR"));
-  if (!sec) return { section_trouvee: false };
+  if (!sec) return { section_trouvee: false, candidat_liste: false, candidat_motif: null };
   const item = [...sec.querySelectorAll(".kf-item")].find((it) => (it.innerText || "").includes(n));
   return { section_trouvee: true, candidat_liste: !!item,
     candidat_motif: item ? item.innerText.replace(/\n/g, " · ") : null };
@@ -145,6 +246,10 @@ async function versLohnAutoMonat(page, o) {
   return surMonat;
 }
 
+// Le bandeau ne dépend PAS du mois ouvert : `lohnSperren` est calculé sur TOUS
+// les Mitarbeiter (LohnBereich.jsx l.288-293, `nichtPlanbar(sd.mitarbeiter …)`),
+// et il est rendu même quand le mois n'a aucune ligne. Il n'y a donc rien à
+// choisir avant de le lire — contrairement à la case « abgerechnet » plus bas.
 const lireBandeauGesperrt = (page) => page.evaluate(() => {
   const hint = [...document.querySelectorAll(".hint")].find((h) => (h.innerText || "").includes("Lohn-Freigabe gesperrt"));
   return { vorhanden: !!hint, text: hint ? hint.innerText : null };
@@ -177,8 +282,13 @@ const suchenMa = (page, nom) => page.evaluate((n) => {
   return true;
 }, nom);
 
+// 03.09.2026 — `(t.querySelector("td.b") || {}).innerText.includes(n)` JETAIT :
+// sur une ligne sans `td.b`, `undefined.includes` lève une TypeError qui, elle,
+// remontait au runner en « exception » anonyme — et, pire, sautait la
+// restauration. Le repli vaut chaîne vide : une ligne muette n'est pas la nôtre.
 const lireLigneEtCase = (page, nom) => page.evaluate((n) => {
-  const tr = [...document.querySelectorAll("tr.lm-row")].find((t) => (t.querySelector("td.b") || {}).innerText.includes(n));
+  const tr = [...document.querySelectorAll("tr.lm-row")]
+    .find((t) => ((((t.querySelector("td.b") || {}).innerText) || "")).includes(n));
   if (!tr) return null;
   const box = tr.querySelector('td label.chk input[type="checkbox"]');
   return { ligne_trouvee: true, checked: box ? box.checked : null };
@@ -196,7 +306,7 @@ const lireLigneEtCase = (page, nom) => page.evaluate((n) => {
 //
 //  La cause n'est pas dans l'application : `mk` s'initialise sur le
 //  mois COURANT s'il porte des Einsätze, sinon sur le DERNIER connu
-//  (App.jsx l.7004). Le 28.08 (K-0120, 26/26 vertes) le mois courant
+//  (legacy/App.jsx). Le 28.08 (K-0120, 26/26 vertes) le mois courant
 //  ÉTAIT août, celui du semis : la sonde tombait juste par hasard du
 //  calendrier. Depuis, des mois postérieurs (déc. 2026, janv./févr.
 //  2027) sont entrés dans les données, le « dernier connu » est passé
@@ -207,39 +317,20 @@ const lireLigneEtCase = (page, nom) => page.evaluate((n) => {
 //  du n°435). On CHOISIT donc le mois qui porte la ligne, et l'absence
 //  de ce mois devient une assertion NOMMÉE — jamais plus un « refus
 //  d'écriture » imaginaire imputé à l'application.
+//
+//  03.09 (②) — CE GESTE NE VIT PLUS ICI. Il était recopié dans cette
+//  sonde (un recul, 14 pas, rien d'autre) alors que l'outil partagé
+//  `../lohn-monat-suchen.mjs` existe. Depuis K-1417 — le mois courant
+//  est TOUJOURS dans la barre, donc l'écran peut atterrir AU MILIEU —
+//  l'outil regarde en arrière PUIS en avant, se borne aussi en TEMPS,
+//  et sait dire « la barre n'a pas bougé » au lieu d'« introuvable ».
+//  Une copie locale qui ne sait que reculer refait, par l'autre bout,
+//  la faute que K-1414 a nommée. On appelle l'outil.
 // ============================================================
-const versMonatMitZeile = async (page, o, nom) => {
-  const etat = () => page.evaluate((n) => {
-    const lab = document.querySelector(".mp .mp-l");
-    const prec = [...document.querySelectorAll(".mp button")][0];
-    return {
-      mois: lab ? lab.innerText.trim() : null,
-      recul_possible: !!prec && !prec.disabled,
-      cible: [...document.querySelectorAll("tr.lm-row")]
-        .some((t) => ((t.querySelector("td.b") || {}).innerText || "").includes(n)),
-    };
-  }, nom);
-  const reculer = () => page.evaluate(() => {
-    const b = [...document.querySelectorAll(".mp button")][0];
-    if (!b || b.disabled) return false;
-    b.click(); return true;
-  });
-
-  const visites = [];
-  let e = await etat();
-  visites.push(e.mois);
-  // 14 reculs : plus d'un an de mois connus, borné pour ne jamais tourner.
-  for (let i = 0; i < 14 && !e.cible && e.recul_possible; i++) {
-    if (!(await reculer())) break;
-    await o.attendre(700);
-    e = await etat();
-    visites.push(e.mois);
-  }
-  return { trouve: e.cible, mois: e.mois, visites };
-};
 
 const cliquerCase = (page, nom) => page.evaluate((n) => {
-  const tr = [...document.querySelectorAll("tr.lm-row")].find((t) => (t.querySelector("td.b") || {}).innerText.includes(n));
+  const tr = [...document.querySelectorAll("tr.lm-row")]
+    .find((t) => ((((t.querySelector("td.b") || {}).innerText) || "")).includes(n));
   const box = tr ? tr.querySelector('td label.chk input[type="checkbox"]') : null;
   if (!box) return false;
   box.click();
@@ -251,6 +342,19 @@ const dernierToast = (page) => page.evaluate(() => {
   const t = toasts[toasts.length - 1];
   return t ? { classe: t.className, texte: t.innerText } : null;
 });
+
+/** Le chemin complet vers la ligne du témoin dans l'écran legacy : on s'y rend,
+ *  on cherche le nom, PUIS on choisit le mois qui porte la ligne. L'ordre
+ *  compte — la recherche filtre le mois ouvert, elle ne le change pas. */
+async function versLigneLegacy(page, o) {
+  let sur = await versLegacyLohnMonat(page, o);
+  if (!sur) { await klickText(page, "Lohn"); await o.attendre(1000); sur = await versLegacyLohnMonat(page, o); }
+  if (!sur) return { sur: false, cherche: false, recul: null };
+  const cherche = await suchenMa(page, CANDIDAT);
+  await o.attendre(600);
+  const recul = await monatMitZeileSuchen(page, o, CANDIDAT);
+  return { sur: true, cherche, recul };
+}
 
 export const probe = {
   nom: "lohn-a1-freigabe-gesperrt",
@@ -271,6 +375,25 @@ export const probe = {
     if (!avant.maId || !avant.dokId) return;
     o.ok(avant.pruefStatus === "geprueft", `le document part CONTRÔLÉ (geprüft) — lu: ${avant.pruefStatus}`);
 
+    // 03.09 (①) — SANS ÉCHÉANCE D'ORIGINE, PAS DE GESTE. Un document sans
+    // ablaufAm (« unbefristet ») ne peut pas être restauré à l'identique par
+    // ce formulaire : écrire une date puis « rendre le vide » n'est pas rendre
+    // le sol. On refuse d'écrire, et on le DIT — jamais une sonde ne laisse la
+    // production dans un état qu'elle ne sait pas défaire.
+    const aUneEcheance = !!avant.ablaufAm && /^\d{4}-\d{2}-\d{2}$/.test(avant.ablaufAm);
+    o.ok(aUneEcheance,
+      `le document porte une échéance d'origine restaurable (lu ablaufAm: ${JSON.stringify(avant.ablaufAm)})`);
+    if (!aUneEcheance) return;
+
+    const AUJOURD_HUI = jourISO(Date.now());
+    const ABLAUF_BLOQUE = dateBloquante(avant.ausgestelltAm);
+    o.mesure("echeance_bloquante_calculee", { aujourd_hui: AUJOURD_HUI, ablauf_bloque: ABLAUF_BLOQUE,
+      ausgestellt_am: avant.ausgestelltAm, ablauf_origine: avant.ablaufAm });
+    o.ok(ABLAUF_BLOQUE < AUJOURD_HUI && (!avant.ausgestelltAm || avant.ausgestelltAm <= ABLAUF_BLOQUE),
+      `l'échéance bloquante est LUE À L'HORLOGE et tombe entre l'ausgestelltAm et aujourd'hui`
+      + ` (${avant.ausgestelltAm} ≤ ${ABLAUF_BLOQUE} < ${AUJOURD_HUI})`);
+    if (!(ABLAUF_BLOQUE < AUJOURD_HUI)) return;
+
     // ---------- BASELINE : ni bandeau ni blocage avant tout geste ----------
     const surAutoAvant = await versLohnAutoMonat(page, o);
     o.ok(surAutoAvant, "LOHN-MONAT — AUTOMATISCH (Lohn automatisch) se rend, AVANT tout blocage");
@@ -284,83 +407,112 @@ export const probe = {
     o.ok(surDok1, "l'écran « Dokumente & Scheine » se rend");
     if (!surDok1) return;
     const choisi1 = await choisirMa(page, CANDIDAT);
-    o.ok(choisi1, `${CANDIDAT} est choisi dans le sélecteur UNTERLAGENKASTEN`);
+    o.mesure("choix_ma_unterlagenkasten", choisi1);
+    o.ok(choisi1.ok, `${CANDIDAT} est choisi dans le sélecteur UNTERLAGENKASTEN (lu: ${JSON.stringify(choisi1)})`);
+    if (!choisi1.ok) return;
     await o.attendre(500);
     const gesperrtAvantBlocage = await lireGesperrtPanel(page, CANDIDAT);
     o.mesure("gesperrt_panel_avant", gesperrtAvantBlocage);
-    o.ok(!gesperrtAvantBlocage.candidat_liste, `${CANDIDAT} n'est PAS listé dans WER IST NICHT PLANBAR avant le geste`);
+    // 03.09 (④) : la section doit être VUE. Sans elle, « pas listé » ne dit rien.
+    o.ok(gesperrtAvantBlocage.section_trouvee && !gesperrtAvantBlocage.candidat_liste,
+      `WER IST NICHT PLANBAR est LU, et ${CANDIDAT} n'y est PAS avant le geste (lu: ${JSON.stringify(gesperrtAvantBlocage)})`);
 
-    const editeOk = await editerAblaufAm(page, o, ABLAUF_BLOQUE);
-    o.ok(editeOk, `le formulaire (crayon ✎ sur ${TYP_CIBLE}, champ Ablaufdatum, Speichern) a été utilisé`);
+    // ============================================================
+    //  03.09 (③) — À PARTIR D'ICI LE SOL EST SALE. L'ÉCRITURE ELLE-MÊME est
+    //  dans le `try` : un « Speichern » parti dont l'attente de fermeture
+    //  jette laisserait sinon la date bloquante posée sans restauration.
+    //  Tout vit donc sous `finally` : le retour à l'Ablaufdatum d'origine est DU,
+    //  qu'une assertion tombe, qu'un sélecteur ait disparu ou qu'une
+    //  `page.evaluate` jette. Sans cela, une seule exception laissait
+    //  P-R01-WERKSTUDENT bloqué EN PRODUCTION et rougissait toutes les
+    //  volées suivantes — une sonde qui casse ce qu'elle mesure.
+    // ============================================================
+    try {
+      const edite = await editerAblaufAm(page, o, ABLAUF_BLOQUE);
+      o.mesure("edition_blocage", edite);
+      o.ok(edite.ok, `le formulaire (crayon ✎ sur ${TYP_CIBLE}, champ Ablaufdatum, Speichern) a été utilisé`
+        + (edite.ok ? "" : ` — ÉCHEC D'INSTRUMENT : ${edite.motif}`));
 
-    const apresBlocage = await lireDok(page);
-    o.mesure("dok_apres_blocage", apresBlocage);
-    o.ok(apresBlocage.ablaufAm === ABLAUF_BLOQUE, `l'Ablaufdatum porte la date bloquée (lu: ${apresBlocage.ablaufAm}, attendu: ${ABLAUF_BLOQUE})`);
-    o.ok(apresBlocage.pruefStatus === "geprueft", `la pruefung (geprüft) reste INTACTE — seul l'Ablaufdatum a changé (lu: ${apresBlocage.pruefStatus})`);
+      const apresBlocage = await lireDok(page);
+      o.mesure("dok_apres_blocage", apresBlocage);
+      o.ok(apresBlocage.ablaufAm === ABLAUF_BLOQUE, `l'Ablaufdatum porte la date bloquée (lu: ${apresBlocage.ablaufAm}, attendu: ${ABLAUF_BLOQUE})`);
+      o.ok(apresBlocage.pruefStatus === "geprueft", `la pruefung (geprüft) reste INTACTE — seul l'Ablaufdatum a changé (lu: ${apresBlocage.pruefStatus})`);
 
-    const gesperrtApresBlocage = await lireGesperrtPanel(page, CANDIDAT);
-    o.mesure("gesperrt_panel_apres_blocage", gesperrtApresBlocage);
-    o.ok(gesperrtApresBlocage.candidat_liste && /abgelaufen/.test(gesperrtApresBlocage.candidat_motif || ""),
-      `${CANDIDAT} apparaît maintenant dans WER IST NICHT PLANBAR, motif « abgelaufen » (lu: ${gesperrtApresBlocage.candidat_motif})`);
+      const gesperrtApresBlocage = await lireGesperrtPanel(page, CANDIDAT);
+      o.mesure("gesperrt_panel_apres_blocage", gesperrtApresBlocage);
+      o.ok(gesperrtApresBlocage.candidat_liste && /abgelaufen/.test(gesperrtApresBlocage.candidat_motif || ""),
+        `${CANDIDAT} apparaît maintenant dans WER IST NICHT PLANBAR, motif « abgelaufen » (lu: ${gesperrtApresBlocage.candidat_motif})`);
 
-    await page.screenshot({ path: "v10-r01-a1-freigabe-01-document-bloque.jpeg", type: "jpeg", quality: 70 });
+      await page.screenshot({ path: "v10-r01-a1-freigabe-01-document-bloque.jpeg", type: "jpeg", quality: 70 });
 
-    // ---------- MESURE (a) : LE BANDEAU DANS LOHN-MONAT — AUTOMATISCH ----------
-    const surAuto2 = await versLohnAutoMonat(page, o);
-    o.ok(surAuto2, "LOHN-MONAT — AUTOMATISCH se rend, APRÈS blocage");
-    const bandeauApres = await lireBandeauGesperrt(page);
-    o.mesure("bandeau_apres_blocage", bandeauApres);
-    o.ok(bandeauApres.vorhanden && bandeauApres.text.includes(CANDIDAT) && bandeauApres.text.includes(TYP_CIBLE),
-      `LE BANDEAU ROUGE « Lohn-Freigabe gesperrt » CITE ${CANDIDAT} ET ${TYP_CIBLE} (lu: ${JSON.stringify(bandeauApres.text)})`);
-    await page.screenshot({ path: "v10-r01-a1-freigabe-02-bandeau-lohn-monat.jpeg", type: "jpeg", quality: 70 });
+      // ---------- MESURE (a) : LE BANDEAU DANS LOHN-MONAT — AUTOMATISCH ----------
+      const surAuto2 = await versLohnAutoMonat(page, o);
+      o.ok(surAuto2, "LOHN-MONAT — AUTOMATISCH se rend, APRÈS blocage");
+      const bandeauApres = await lireBandeauGesperrt(page);
+      o.mesure("bandeau_apres_blocage", bandeauApres);
+      o.ok(bandeauApres.vorhanden && bandeauApres.text.includes(CANDIDAT) && bandeauApres.text.includes(TYP_CIBLE),
+        `LE BANDEAU ROUGE « Lohn-Freigabe gesperrt » CITE ${CANDIDAT} ET ${TYP_CIBLE} (lu: ${JSON.stringify(bandeauApres.text)})`);
+      await page.screenshot({ path: "v10-r01-a1-freigabe-02-bandeau-lohn-monat.jpeg", type: "jpeg", quality: 70 });
 
-    // ---------- MESURE (b) : LE REFUS D'ÉCRITURE, ÉCRAN LEGACY LOHN-MONAT ----------
-    let surLegacy = await versLegacyLohnMonat(page, o);
-    if (!surLegacy) { await klickText(page, "Lohn"); await o.attendre(1000); surLegacy = await versLegacyLohnMonat(page, o); }
-    o.ok(surLegacy, "l'écran legacy LOHN-GRUNDLAGE (Lohn-Monat) se rend");
-    if (surLegacy) {
-      const chercheOk = await suchenMa(page, CANDIDAT);
-      o.ok(chercheOk, "le champ « Mitarbeiter suchen » existe et la recherche est posée");
-      await o.attendre(600);
-      const moisAvant = await versMonatMitZeile(page, o, CANDIDAT);
-      o.mesure("mois_porteur_avant", moisAvant);
-      o.ok(moisAvant.trouve,
-        `LE MOIS QUI PORTE LES EINSÄTZE DE ${CANDIDAT} EST OUVERT (lu: ${JSON.stringify(moisAvant)})`);
-      const ligneAvant = await lireLigneEtCase(page, CANDIDAT);
-      o.mesure("case_abgerechnet_avant_clic", ligneAvant);
-      o.ok(!!ligneAvant && ligneAvant.checked === false, `la ligne de ${CANDIDAT} existe, case « abgerechnet » DÉCOCHÉE avant le clic (lu: ${JSON.stringify(ligneAvant)})`);
+      // ---------- MESURE (b) : LE REFUS D'ÉCRITURE, ÉCRAN LEGACY LOHN-MONAT ----------
+      const legacy = await versLigneLegacy(page, o);
+      o.ok(legacy.sur, "l'écran legacy LOHN-GRUNDLAGE (Lohn-Monat) se rend");
+      if (legacy.sur) {
+        o.ok(legacy.cherche, "le champ « Mitarbeiter suchen » existe et la recherche est posée");
+        o.mesure("mois_porteur_avant", legacy.recul);
+        o.ok(legacy.recul.trouve,
+          legacy.recul.trouve
+            ? `LE MOIS QUI PORTE LES EINSÄTZE DE ${CANDIDAT} EST OUVERT : ${legacy.recul.mois}`
+              + ` (visités : ${(legacy.recul.visites || []).filter(Boolean).join(" → ")})`
+            : monatFehlschlagSatz(CANDIDAT, legacy.recul));
+        const ligneAvant = await lireLigneEtCase(page, CANDIDAT);
+        o.mesure("case_abgerechnet_avant_clic", ligneAvant);
+        o.ok(!!ligneAvant && ligneAvant.checked === false, `la ligne de ${CANDIDAT} existe, case « abgerechnet » DÉCOCHÉE avant le clic (lu: ${JSON.stringify(ligneAvant)})`);
 
-      if (ligneAvant && ligneAvant.checked === false) {
-        const cliqueOk = await cliquerCase(page, CANDIDAT);
-        o.ok(cliqueOk, "la case « abgerechnet » est cliquée pendant que le document est bloqué");
-        await o.attendre(500);
-        const ligneApres = await lireLigneEtCase(page, CANDIDAT);
-        o.mesure("case_abgerechnet_apres_clic_bloque", ligneApres);
-        o.ok(!!ligneApres && ligneApres.checked === false,
-          `LA CASE RESTE DÉCOCHÉE — LE REFUS EST RÉEL, PAS SEULEMENT UN TEXTE ROUGE (lu: ${JSON.stringify(ligneApres)})`);
-        const toast = await dernierToast(page);
-        o.mesure("toast_refus", toast);
-        o.ok(!!toast && /err/.test(toast.classe) && toast.texte.includes(CANDIDAT) && toast.texte.includes("gesperrt") && toast.texte.includes(TYP_CIBLE),
-          `LE TOAST DE REFUS NOMME ${CANDIDAT} ET ${TYP_CIBLE} (lu: ${JSON.stringify(toast)})`);
+        if (ligneAvant && ligneAvant.checked === false) {
+          const cliqueOk = await cliquerCase(page, CANDIDAT);
+          o.ok(cliqueOk, "la case « abgerechnet » est cliquée pendant que le document est bloqué");
+          await o.attendre(500);
+          const ligneApres = await lireLigneEtCase(page, CANDIDAT);
+          o.mesure("case_abgerechnet_apres_clic_bloque", ligneApres);
+          o.ok(!!ligneApres && ligneApres.checked === false,
+            `LA CASE RESTE DÉCOCHÉE — LE REFUS EST RÉEL, PAS SEULEMENT UN TEXTE ROUGE (lu: ${JSON.stringify(ligneApres)})`);
+          const toast = await dernierToast(page);
+          o.mesure("toast_refus", toast);
+          o.ok(!!toast && /err/.test(toast.classe) && toast.texte.includes(CANDIDAT) && toast.texte.includes("gesperrt") && toast.texte.includes(TYP_CIBLE),
+            `LE TOAST DE REFUS NOMME ${CANDIDAT} ET ${TYP_CIBLE} (lu: ${JSON.stringify(toast)})`);
+        }
+        await page.screenshot({ path: "v10-r01-a1-freigabe-03-refus-abgerechnet.jpeg", type: "jpeg", quality: 70 });
       }
-      await page.screenshot({ path: "v10-r01-a1-freigabe-03-refus-abgerechnet.jpeg", type: "jpeg", quality: 70 });
-    }
-
-    // ---------- GESTE 2 : DÉBLOCAGE — restaurer l'Ablaufdatum d'ORIGINE ----------
-    const surDok2 = await versDokumente(page, o);
-    o.ok(surDok2, "retour sur « Dokumente & Scheine » pour restaurer");
-    if (surDok2) {
-      await choisirMa(page, CANDIDAT);
-      await o.attendre(500);
-      const restaureOk = await editerAblaufAm(page, o, avant.ablaufAm);
-      o.ok(restaureOk, "le formulaire a restauré l'Ablaufdatum d'origine");
-      const apresRestauration = await lireDok(page);
-      o.mesure("dok_apres_restauration", apresRestauration);
-      o.ok(apresRestauration.ablaufAm === avant.ablaufAm && apresRestauration.pruefStatus === "geprueft",
-        `L'ÉTAT D'ORIGINE EST RESTAURÉ AU CENTIME PRÈS — SOL RENDU (lu: ${JSON.stringify(apresRestauration)}, attendu ablaufAm: ${avant.ablaufAm})`);
-      const gesperrtApresDeblocage = await lireGesperrtPanel(page, CANDIDAT);
-      o.mesure("gesperrt_panel_apres_deblocage", gesperrtApresDeblocage);
-      o.ok(!gesperrtApresDeblocage.candidat_liste, `${CANDIDAT} a QUITTÉ WER IST NICHT PLANBAR (lu: ${JSON.stringify(gesperrtApresDeblocage)})`);
+    } finally {
+      // ---------- GESTE 2 : DÉBLOCAGE — restaurer l'Ablaufdatum d'ORIGINE ----------
+      // JAMAIS MUET : si la restauration échoue, elle rougit SOUS SON NOM. Un
+      // `catch {}` ici rendrait la sonde verte sur une production cassée — la
+      // faute exacte que le registre appelle « le garde-fou qui cache le manque ».
+      try {
+        const surDok2 = await versDokumente(page, o);
+        o.ok(surDok2, "retour sur « Dokumente & Scheine » pour restaurer");
+        if (surDok2) {
+          const choisi2 = await choisirMa(page, CANDIDAT);
+          o.ok(choisi2.ok, `${CANDIDAT} est de nouveau choisi pour la restauration (lu: ${JSON.stringify(choisi2)})`);
+          await o.attendre(500);
+          const restaure = await editerAblaufAm(page, o, avant.ablaufAm);
+          o.mesure("edition_restauration", restaure);
+          o.ok(restaure.ok, "le formulaire a restauré l'Ablaufdatum d'origine"
+            + (restaure.ok ? "" : ` — ÉCHEC : ${restaure.motif}`));
+          const apresRestauration = await lireDok(page);
+          o.mesure("dok_apres_restauration", apresRestauration);
+          o.ok(apresRestauration.ablaufAm === avant.ablaufAm && apresRestauration.pruefStatus === "geprueft",
+            `L'ÉTAT D'ORIGINE EST RESTAURÉ AU CENTIME PRÈS — SOL RENDU (lu: ${JSON.stringify(apresRestauration)}, attendu ablaufAm: ${avant.ablaufAm})`);
+          const gesperrtApresDeblocage = await lireGesperrtPanel(page, CANDIDAT);
+          o.mesure("gesperrt_panel_apres_deblocage", gesperrtApresDeblocage);
+          o.ok(gesperrtApresDeblocage.section_trouvee && !gesperrtApresDeblocage.candidat_liste,
+            `WER IST NICHT PLANBAR est LU, et ${CANDIDAT} l'a QUITTÉ (lu: ${JSON.stringify(gesperrtApresDeblocage)})`);
+        }
+      } catch (e) {
+        o.ok(false, `LA RESTAURATION A ÉCHOUÉ — ${CANDIDAT} peut être resté bloqué en production,`
+          + ` son Ablaufdatum d'origine était ${avant.ablaufAm} : ${String(e).slice(0, 200)}`);
+      }
     }
 
     // ---------- MESURE FINALE : le bandeau retombe, la case redevient cliquable ----------
@@ -372,27 +524,32 @@ export const probe = {
         `LE BANDEAU NE CITE PLUS ${CANDIDAT} APRÈS DÉBLOCAGE (lu: ${JSON.stringify(bandeauFinal)})`);
     }
 
-    let surLegacy2 = await versLegacyLohnMonat(page, o);
-    if (!surLegacy2) { await klickText(page, "Lohn"); await o.attendre(1000); surLegacy2 = await versLegacyLohnMonat(page, o); }
-    if (surLegacy2) {
-      const chercheOk2 = await suchenMa(page, CANDIDAT);
-      o.ok(chercheOk2, "le champ « Mitarbeiter suchen » répond encore après le déblocage");
-      await o.attendre(600);
-      const moisApres = await versMonatMitZeile(page, o, CANDIDAT);
-      o.mesure("mois_porteur_apres", moisApres);
-      o.ok(moisApres.trouve,
-        `LE MOIS PORTEUR EST ROUVERT APRÈS DÉBLOCAGE (lu: ${JSON.stringify(moisApres)})`);
-      await cliquerCase(page, CANDIDAT);
-      await o.attendre(500);
-      const coche = await lireLigneEtCase(page, CANDIDAT);
-      o.mesure("case_abgerechnet_apres_deblocage", coche);
-      o.ok(!!coche && coche.checked === true, `UNE FOIS LE DOCUMENT VALIDE, LA CASE SE COCHE (lu: ${JSON.stringify(coche)})`);
-      // Décocher reste permis (App.jsx#toggleAb) — sol rendu, aucune libération résiduelle sur ce compte P-*.
-      await cliquerCase(page, CANDIDAT);
-      await o.attendre(500);
-      const decoche = await lireLigneEtCase(page, CANDIDAT);
-      o.mesure("case_abgerechnet_sol_rendu", decoche);
-      o.ok(!!decoche && decoche.checked === false, `SOL RENDU — la case redevient DÉCOCHÉE (lu: ${JSON.stringify(decoche)})`);
+    const legacy2 = await versLigneLegacy(page, o);
+    if (legacy2.sur) {
+      o.ok(legacy2.cherche, "le champ « Mitarbeiter suchen » répond encore après le déblocage");
+      o.mesure("mois_porteur_apres", legacy2.recul);
+      o.ok(legacy2.recul.trouve,
+        legacy2.recul.trouve
+          ? `LE MOIS PORTEUR EST ROUVERT APRÈS DÉBLOCAGE : ${legacy2.recul.mois}`
+          : monatFehlschlagSatz(CANDIDAT, legacy2.recul));
+      if (legacy2.recul.trouve) {
+        // La case COCHÉE est une libération de salaire : elle se rend, elle
+        // aussi, quoi qu'il arrive. Décocher reste permis (toggleAb).
+        await cliquerCase(page, CANDIDAT);
+        await o.attendre(500);
+        try {
+          const coche = await lireLigneEtCase(page, CANDIDAT);
+          o.mesure("case_abgerechnet_apres_deblocage", coche);
+          o.ok(!!coche && coche.checked === true, `UNE FOIS LE DOCUMENT VALIDE, LA CASE SE COCHE (lu: ${JSON.stringify(coche)})`);
+        } finally {
+          await cliquerCase(page, CANDIDAT);
+          await o.attendre(500);
+          const decoche = await lireLigneEtCase(page, CANDIDAT);
+          o.mesure("case_abgerechnet_sol_rendu", decoche);
+          o.ok(!!decoche && decoche.checked === false,
+            `SOL RENDU — la case redevient DÉCOCHÉE, aucune libération résiduelle (lu: ${JSON.stringify(decoche)})`);
+        }
+      }
       await page.screenshot({ path: "v10-r01-a1-freigabe-04-debloque-case-cliquable.jpeg", type: "jpeg", quality: 70 });
     }
   },

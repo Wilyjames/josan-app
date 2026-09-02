@@ -36,7 +36,15 @@ import { ecran, klick, stabil, bild, schliessen, fehler } from "../fahrer.mjs";
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
-const PHASE = process.argv.includes("--phase") ? process.argv[process.argv.indexOf("--phase") + 1] : "vorher";
+// 03.09 (tick d'ADAPTATION oeil-15) — « --phase » posé en DERNIER argument
+// rendait `undefined`, et le script mourait tout en bas sur
+// `PHASE.toUpperCase()`, APRÈS avoir déjà écrit en production. Une phase qu'on
+// ne sait pas nommer s'arrête AVANT d'ouvrir le navigateur.
+const iPhase = process.argv.indexOf("--phase");
+const PHASE = iPhase > 0 ? String(process.argv[iPhase + 1] || "") : "vorher";
+if (PHASE !== "vorher" && PHASE !== "nachher") {
+  throw new Error("--phase attend 'vorher' ou 'nachher' (recu : " + JSON.stringify(process.argv[iPhase + 1]) + ")");
+}
 const PURGE = process.argv.includes("--purge");
 const KZ = PHASE === "nachher" ? "P-R12-KASKADE" : "P-R12-ORPHAN";
 // Le residu se reconnait par SON NOM, jamais par « est orphelin » : une purge
@@ -73,6 +81,8 @@ const zustand = (p) => p.evaluate(async () => {
 
 const rapport = { am: new Date().toISOString(), phase: PHASE, purge: PURGE, fehler: null };
 const ecritures = [];
+// Les corps d'écriture qu'on n'a pas su lire : nommés, jamais avalés (03.09).
+const ecritureLesefehler = [];
 
 /** Le clic « Loeschen » + la boite a mot, sur la carte d'un Kennzeichen.
  *  Rend null si le vehicule est parti, sinon le MOTIF de l'echec. */
@@ -117,7 +127,13 @@ try {
         const body = JSON.parse(r.postData() || "{}");
         const brut = Array.isArray(body) ? body[0] : body;
         if (brut && typeof brut.value === "string") ecritures.push({ methode: m, valeur: JSON.parse(brut.value) });
-      } catch { /* corps illisible */ }
+      } catch (e) {
+        // 03.09 — UN CORPS ILLISIBLE NE SE TAIT PLUS. Ce `catch` muet avalait
+        // la seule preuve de l'écriture : le compteur `ecritures` ne bougeait
+        // pas, et la sonde concluait « aucune écriture après la suppression »
+        // — un défaut d'instrument rendu comme un défaut de l'app.
+        ecritureLesefehler.push({ methode: m, grund: String(e).slice(0, 140) });
+      }
     }
   });
 
@@ -250,6 +266,7 @@ try {
         : "INCONCLUANT — le vehicule n'a pas ete supprime par le geste.";
   }
   rapport.erreursConsole = fehler.slice(0, 20);
+  rapport.ecritureLesefehler = ecritureLesefehler;
 } catch (e) {
   rapport.fehler = String((e && e.message) || e);
 } finally {

@@ -33,6 +33,32 @@
 //  (02.09, seconde main : `scripts/` non plus n'est pas entier — le
 //  navigateur des marches et les jetables en sortent. Le detail, et la
 //  mesure qui l'a paye, sont sur `zaehlt` juste dessous.)
+//
+//  03.09, SIXIEME MAIN — LA NUIT QUI A LE PLUS FAIT BOUGER L'ARBRE, ET CE
+//  QU'ELLE APPREND A CETTE GARDE. Le 02.09 au soir, HORS moteur : 32 agents
+//  de mesure ont rapporte 245 defauts (73 graves confirmes, K-1452..K-1524 ;
+//  le dossier des regles K-1525 est clos par K-1542), puis 45 agents de
+//  reparation en ont repare la quasi-totalite
+//  (docs/AUTOPILOT/V10/AGENTEN-BILAN-2026-09-02.md). Trois consequences ici,
+//  et aucune ne desserre quoi que ce soit :
+//
+//   · les bancs des agents s'ecrivent `src/**/__tests__/agenten-<territoire>
+//     -*.test.js` — donc DANS `src/`, donc DANS le perimetre, et c'est
+//     voulu : un agent qui retourne un `it.fails(...)` en `it(...)` pendant
+//     que P2 court reecrit un fichier que P2 est en train de LIRE. C'est mot
+//     pour mot le cas (1) du 28.08, celui qu'aucun motif de texte n'attrape.
+//     Cette nuit-la est la premiere ou ce cas est devenu ordinaire.
+//
+//   · le VERDICT reste le code de sortie, jamais un comptage : la suite
+//     compte des « expected fail » (les `it.fails` qui prouvent un defaut
+//     encore ouvert) et ce ne sont PAS des rouges. Cette garde ne lit aucun
+//     bilan, elle ne compare que des marques de fichiers — elle ne peut donc
+//     pas s'y tromper, et il ne faut jamais lui donner ce role.
+//
+//   · les LISTES de travail des agents (docs/AUTOPILOT/V10/INSTRUIT/AGENTEN/
+//     FIX-ARBEITSLISTE.json et -2.json) vivent sous `docs/` : hors perimetre,
+//     comme tout ce que les marches ecrivent. La limite assumee ci-dessus
+//     tient toujours, et n'a toujours pas ete payee par un fantome.
 // ============================================================
 import { spawnSync } from "node:child_process";
 import { statSync } from "node:fs";
@@ -51,8 +77,10 @@ import { join } from "node:path";
  *
  *     TROISIEME MAIN, 02.09, ET ELLE CORRIGE LES DEUX PREMIERES : le pool
  *     ne pose PAS ce couloir sous `scripts/`. Il le pose HORS de l'arbre,
- *     `~/JosanV10/couloirs/profil-<Revier>` (profil-couloir.mjs l.34,
- *     chemin absolu passe par JOSAN_V10_PROFIL, serie.ps1 l.335). Les 209
+ *     `~/JosanV10/couloirs/profil-<Revier>` (03.09 : les deux renvois ci-apres
+ *     avaient glisse avec leurs fichiers — c'est scripts/v10/oeil/
+ *     profil-couloir.mjs l.38, `join(homedir(), "JosanV10", …)`, et le chemin
+ *     absolu passe par JOSAN_V10_PROFIL en serie.ps1 l.393). Les 209
  *     fichiers mesures ici venaient de la SONDE elle-meme, qui avait donne
  *     a Chrome un chemin RELATIF : elle a fabrique le couloir qu'elle
  *     croyait observer, puis generalise depuis son propre accident.
@@ -65,6 +93,14 @@ import { join } from "node:path";
  *     interdit pour docs/. Le depot l'ignore desormais (.gitignore l.49),
  *     ce qui coupe la meme racine plus haut : un couloir tombe ici ne
  *     salit plus l'arbre et n'atteint plus le lint integral de P1.
+ *
+ *     CINQUIEME MAIN, 02.09 au soir : le meme accident (chemin relatif,
+ *     K-0997) a fabrique deux couloirs a la RACINE du depot, `R08/` et
+ *     `UserswilfrJosanV10profil/`, ignores depuis (.gitignore l.53-54).
+ *     `zaehlt` les laissait deja dehors — a la racine, seul un FICHIER de
+ *     configuration compte, jamais un dossier. C'est ecrit ici pour que
+ *     le prochain couloir tombe ailleurs ne soit pas reinstruit : un
+ *     profil Chrome se donne en chemin ABSOLU sous ~/JosanV10/couloirs/.
  *
  *   · les JETABLES : `scripts/v10/tmp` et les `_tmp-*` ou qu'ils vivent.
  *     eslint les ignore deja (eslint.config.js, n400) : aucune marche ne
@@ -88,18 +124,64 @@ export function zaehlt(pfad) {
 }
 
 /** La marque d'un fichier : ce qui change des qu'on l'ecrit. `ABWESENT`
- *  vaut marque a part entiere — un fichier efface a bouge, lui aussi. */
+ *  vaut marque a part entiere — un fichier efface a bouge, lui aussi.
+ *
+ *  03.09, SIXIEME MAIN — LE CATCH AVALAIT LE MOTIF. Un fichier VERROUILLE
+ *  (EBUSY, EPERM : Windows, et six workers qui ecrivent pendant une Porte)
+ *  rendait EXACTEMENT la meme marque qu'un fichier EFFACE. Deux ignorances
+ *  differentes lues comme un seul fait : « absent » d'un cote de l'empreinte
+ *  et lisible de l'autre nomme un mouvement qui peut n'etre qu'un verrou, et
+ *  la cause ne paraissait NULLE PART — la reprise ecrivait « src/X.jsx a
+ *  bouge » sans jamais dire d'ou elle le tenait. On garde le repli (une
+ *  MARQUE, jamais une exception qui tuerait l'empreinte entiere), mais on DIT
+ *  laquelle : `ABWESENT` pour ENOENT seul, `UNLESBAR:<code>` sinon. Deux
+ *  lectures verrouillees de suite restent egales entre elles — on n'invente
+ *  pas un mouvement qu'on n'a pas vu. */
 function marke(voll) {
   try { const s = statSync(voll); return `${s.mtimeMs}:${s.size}`; }
-  catch { return "ABWESENT"; }
+  catch (e) { return e && e.code && e.code !== "ENOENT" ? `UNLESBAR:${e.code}` : "ABWESENT"; }
 }
+
+// ------------------------------------------------------------
+//  03.09, SIXIEME MAIN — LA GARDE N'AVAIT PAS DE BORNE, ALORS QUE LA MARCHE
+//  QU'ELLE JUGE EN A UNE.
+//
+//  `porte.mjs` borne chaque marche (ZEITBUDGET_MIN = 20 min, tare sur la
+//  suite telle qu'elle est : ~770 fichiers, ~10 700 tests, P2 de 6 a 10 min)
+//  et lui donne 64 Mo de tampon. Ses DEUX appels a git n'avaient ni l'un ni
+//  l'autre, et ils tournent HORS de ce budget — dans `etape`, avant le
+//  `spawnSync` mesure et apres lui :
+//
+//   · SANS `timeout` : un `.git/index.lock` laisse par un git tue (la Porte
+//     abat des processus par leur parent, `waisenFaellen`) fait attendre
+//     `git status` sans fin. La Porte ne rend alors jamais la main, et la
+//     borne de 30 min de la ronde est le seul filet — absent d'une Porte
+//     lancee a la main ou par le routeur, ce que l'en-tete du budget de
+//     porte.mjs dit deja mot pour mot.
+//
+//   · SANS `maxBuffer` : Node coupe a 1 Mo. `--untracked-files=all` liste
+//     CHAQUE fichier non suivi, et l'accident K-0997 en a pose des centaines
+//     a la racine (`R08/`, `UserswilfrJosanV10profil/` — 176 fichiers pour
+//     UNE page chargee dans un couloir neuf). Tampon depasse = git abattu,
+//     statut nul, empreinte `null` : la garde repond « je ne sais pas » a
+//     tout, et CHAQUE rouge se rejoue en `attribution: INCONNUE`. Une garde
+//     qui ne sait plus rien coute une Porte de plus a chaque echec — c'est
+//     le « elle ne mesurerait plus rien » que l'en-tete interdit.
+//
+//  Le budget est genereux (2 min pour un `git status`) : il ne juge rien, il
+//  empeche seulement l'attente infinie. Un depassement rend un statut non nul,
+//  donc `null`, donc l'ignorance DITE — jamais devinee.
+// ------------------------------------------------------------
+const GIT_ZEIT_MS = 120000;
+const GIT_PUFFER = 64 * 1024 * 1024;
+const git = (repo, args) => spawnSync("git", args,
+  { cwd: repo, encoding: "utf8", shell: false, timeout: GIT_ZEIT_MS, maxBuffer: GIT_PUFFER });
 
 /** L'empreinte de l'arbre, ou `null` si git n'a pas repondu. On ne
  *  parcourt pas le disque : git connait deja tout ce qui n'est pas a sa
  *  place, et il exclut ce qui est ignore (dist/, node_modules/). */
 export function abdruck(repo) {
-  const r = spawnSync("git", ["status", "--porcelain=v1", "-z", "--untracked-files=all"],
-    { cwd: repo, encoding: "utf8", shell: false });
+  const r = git(repo, ["status", "--porcelain=v1", "-z", "--untracked-files=all"]);
   if (r.status !== 0) return null;
   const stuecke = (r.stdout || "").split("\0");
   const m = new Map();
@@ -126,8 +208,19 @@ export function abdruck(repo) {
   // Un commit PENDANT la mesure est un mouvement, meme quand le travail
   // sort de `git status` en y entrant. On empreinte donc aussi la TETE :
   // elle ne peut pas revenir a sa valeur d'avant en cours de marche.
-  const tete = spawnSync("git", ["rev-parse", "HEAD"], { cwd: repo, encoding: "utf8", shell: false });
-  m.set("HEAD", tete.status === 0 ? (tete.stdout || "").trim() : "INCONNUE");
+  //
+  // 03.09, SIXIEME MAIN — « INCONNUE » ETAIT UNE IGNORANCE DEVINEE. Quand
+  // `rev-parse` echouait (verrou sur le depot apparu entre les deux appels,
+  // branche encore sans commit), les deux empreintes portaient la MEME chaine
+  // « INCONNUE » : elles se comparaient EGALES, et la garde affirmait que la
+  // tete n'avait pas bouge alors qu'elle n'avait pas su la lire. C'est
+  // exactement le defaut que la quatrieme main venait de payer, remis a
+  // l'envers. La doctrine de ce fichier ne connait qu'un repli : ne pas savoir
+  // se DIT (`null`), l'appelant rejoue et l'ECRIT (`attribution: INCONNUE` au
+  // rapport de la Porte). On ne l'ecrit donc plus dans l'empreinte.
+  const tete = git(repo, ["rev-parse", "HEAD"]);
+  if (tete.status !== 0) return null;
+  m.set("HEAD", (tete.stdout || "").trim());
   return m;
 }
 

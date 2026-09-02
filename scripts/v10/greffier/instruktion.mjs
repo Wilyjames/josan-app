@@ -14,10 +14,23 @@
 //  clause, les dossiers qui la citent, les bancs qui la portent. La
 //  liste est DRESSEE, jamais executee : executer appartient au moteur,
 //  dont le concept s'elabore avec Wilfrid.
+//
+//  ETAT AU 03.09.2026 (nuit) — l'en-tete se met a jour, il ne s'efface
+//  pas. Dans la nuit du 02 au 03.09, HORS du moteur : 32 agents de
+//  mesure ont rapporte 245 defauts (112 juges graves, 73 CONFIRMES par
+//  un refutateur, registre K-1452..K-1524 ; le dossier de regles
+//  K-1525 est clos par K-1542, Wilfrid ayant retenu toutes les
+//  recommandations), puis 45 agents de reparation en ont repare la
+//  quasi-totalite. Bilan : docs/AUTOPILOT/V10/AGENTEN-BILAN-2026-09-02.md,
+//  listes INSTRUIT/AGENTEN/FIX-ARBEITSLISTE.json et -2.json.
+//  Trois faits que l'instruction doit SERVIR au tick (LAGE_DER_SUITE) :
+//  les bancs des agents s'appellent src/**/__tests__/agenten-<territoire>-*.test.js,
+//  un defaut s'y prouve par it.fails(...) — le banc PASSE tant que le
+//  defaut vit et se RETOURNE en it(...) a la reparation ; la suite
+//  compte donc des « expected fail » qui NE SONT PAS des rouges.
 // ============================================================
 
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, statSync } from "node:fs";
-import { execSync } from "node:child_process";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { offeneEintraege, REGISTER } from "./register.mjs";
@@ -26,6 +39,51 @@ import { eintragVerbatim } from "../../wortlaut-registre.mjs";
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
 const lire = (p) => readFileSync(join(repo, p), "utf8");
+
+// ---- L'HEURE DE LA MAISON, PAS CELLE DE GREENWICH (03.09, nuit) ----
+//  Tous les en-tetes instruits etaient dates par `new Date().toISOString()`,
+//  c'est-a-dire en UTC. Mesure faite cette nuit meme : a 01h32 heure locale
+//  (CEST, UTC+2), le dossier compile portait « 2026-09-02 23:32 » — la
+//  VEILLE. Le digest et les dossiers sont precisement ce qu'on relit pour
+//  savoir ce qui s'est passe cette nuit-la ; ils mentaient d'un jour a
+//  chaque compilation faite entre minuit et 02h. On date desormais a
+//  l'horloge LOCALE, la seule qu'un lecteur puisse verifier a sa montre.
+//  Un seul horodateur pour les deux fichiers du Greffier : greffier.mjs
+//  l'importe d'ici plutot que de le recopier.
+export function horodatage(d = new Date()) {
+  const p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+// ============================================================
+//  CE QUE LA SUITE DIT CETTE NUIT — SERVI AU TICK, JAMAIS DEDUIT PAR LUI
+//  (03.09, nuit ; bilan des 32 + 45 agents du 02.09).
+//
+//  CE QUI L'A FAIT NAITRE : 85 fichiers de bancs neufs ecrits en une nuit,
+//  tous en `it.fails`. Un tick qui lance la suite et voit « 41 expected
+//  fail » sans savoir ce que c'est conclut « la suite est rouge », rend
+//  BLOCKED, et brule son tick sur une suite qui allait bien. L'instruction
+//  le lui dit EN TETE DE SON DOSSIER, la ou il regarde — meme geste que
+//  l'avertissement des ticks morts.
+// ============================================================
+export const LAGE_DER_SUITE = [
+  "## LA SUITE, TELLE QU'ELLE EST DEPUIS LA NUIT DU 02 AU 03.09",
+  "",
+  "- Les bancs des agents s'appellent `src/**/__tests__/agenten-<territoire>-*.test.js`.",
+  "- Un defaut s'y prouve par `it.fails(...)` : le banc PASSE tant que le defaut",
+  "  VIT, et se RETOURNE en `it(...)` le jour de la reparation. Un `it.fails` qui",
+  "  devient rouge est donc une BONNE nouvelle : le defaut est mort, retourne-le.",
+  "- La suite compte des « expected fail » : ce ne sont PAS des rouges. Ne lis",
+  "  jamais un bilan vitest en comptant `failed` sans retrancher les attendus.",
+  "- La suite complete fait ~770 fichiers / ~10 700 tests et prend 6 a 10 minutes :",
+  "  ne lui donne pas un timeout de 2 minutes, et ne la relance pas « pour voir ».",
+  "- 245 defauts mesures le 02.09 (73 graves confirmes, K-1452..K-1524) ont ete",
+  "  repares dans la nuit par 45 agents : avant de re-declarer un fait, lis le",
+  "  bilan (`docs/AUTOPILOT/V10/AGENTEN-BILAN-2026-09-02.md`) et la section n372",
+  "  ci-dessous. Le dossier de regles K-1525 est CLOS par K-1542 : Wilfrid a",
+  "  retenu toutes les recommandations, elles ne sont plus a rediscuter.",
+  "",
+].join("\n");
 
 // ---- le Wortlaut, lu verbatim — par l'AUTORITE du registre (n298 ⑭ :
 // le motif ne vit que dans wortlaut-registre.mjs, jamais recopie) ----
@@ -109,6 +167,13 @@ const MEMOIRES = [
   "docs/TEST-ULTIME/ABDECKUNG.md", "docs/TEST-ULTIME/PASS-REGISTRY.md",
   "docs/TEST-ULTIME/RETEST-QUEUE.md",
   "docs/AUTOPILOT/V10/BAUJOURNAL.md",
+  // 03.09, nuit : la memoire de la nuit des agents. 245 defauts mesures et
+  // presque tous repares hors du moteur — sans ces deux pages, le deja-vu
+  // laissait un tick re-declarer, comme neuf, un fait que 32 agents avaient
+  // deja nomme, prouve et parfois deja corrige quelques heures plus tot.
+  // C'est exactement la faute K-0023 (n372), a une campagne d'intervalle.
+  "docs/AUTOPILOT/V10/AGENTEN-BILAN-2026-09-02.md",
+  "docs/AUTOPILOT/V10/BILAN-DEFAUTS.md",
   "docs/AUTOPILOT/V10/REGISTER/KONSTATE.jsonl",
   "docs/AUTOPILOT/V10/REGISTER/DERIVEN.jsonl",
   "docs/AUTOPILOT/V10/REGISTER/VORAUSSICHT.jsonl",
@@ -168,6 +233,58 @@ export function vorbefund(schluessel, { max = 10, ausser = null } = {}) {
   return trouve.sort((a, b) => b.score - a.score || a.datei.localeCompare(b.datei)).slice(0, max);
 }
 
+// ============================================================
+//  LE CODE LIVRE SE CHERCHE AU DISQUE, PAS DANS L'INDEX DE GIT
+//  (03.09, nuit — c'est la lecon de l'adoption du worker 88, jamais
+//  reportee sur la propagation).
+//
+//  CE QUI L'A FAIT NAITRE : `git grep -l ... -- src` ne voit QUE ce que
+//  git suit. Dans la nuit du 02 au 03.09, 32 agents de mesure ont depose
+//  85 fichiers de bancs, et les agents de reparation d'autres encore :
+//  97 fichiers src/**/__tests__/agenten-*.test.js sont au disque ce
+//  matin, la plupart JAMAIS commites. La propagation d'une decision de
+//  Wilfrid etait donc aveugle PRECISEMENT aux bancs qui portent les
+//  faits de cette nuit — elle rendait « 3 fichiers » la ou il y en a
+//  peut-etre trente, et personne ne voit un resultat qui manque.
+//  Deuxieme faute reparee au passage : `git grep "Wortlaut 170"` en
+//  texte nu attrapait aussi « Wortlaut 1700 » ; la borne (?!\d) le
+//  ferme, et n°170 / n170 sont acceptes comme partout ailleurs ici.
+//  Troisieme : plus aucun git dans le Greffier — il dit ce QUI EXISTE.
+// ============================================================
+const IGNORE = new Set(["node_modules", ".git", "dist", "build", "coverage", ".vite", ".next"]);
+const LISIBLE = /\.(js|jsx|ts|tsx|mjs|cjs|sql|md|json)$/;
+const clauseRegex = (n) => new RegExp(`Wortlaut\\s+(?:n[°o]\\s*)?${n}(?!\\d)`);
+
+/** Les fichiers de `racine` dont le TEXTE porte `rx`, en chemins repo
+ *  relatifs a barres droites, tries. Parcours BORNE : `max` fichiers au
+ *  plus — une arborescence qui enflerait ne doit pas faire tourner le
+ *  Greffier sans fin, et la borne atteinte se DIT au lieu de se taire. */
+function fichiersPortant(racine, rx, max = 20000) {
+  const trouve = [];
+  const pile = [racine];
+  let vus = 0, borne = false;
+  while (pile.length) {
+    const d = pile.pop();
+    let entrees;
+    // Un dossier illisible (droits, lien casse) est un fait normal ici et
+    // ne doit pas tuer la propagation ; il est saute, pas avale en silence.
+    try { entrees = readdirSync(d, { withFileTypes: true }); }
+    catch (e) { console.error(`GREFFIER: dossier saute ${d} (${e.code || e.message}).`); continue; }
+    for (const e of entrees) {
+      if (IGNORE.has(e.name)) continue;
+      const p = join(d, e.name);
+      if (e.isDirectory()) { pile.push(p); continue; }
+      if (!LISIBLE.test(e.name)) continue;
+      if (++vus > max) { borne = true; pile.length = 0; break; }
+      let t;
+      try { t = readFileSync(p, "utf8"); } catch { continue; }
+      if (rx.test(t)) trouve.push(p.slice(repo.length + 1).replace(/\\/g, "/"));
+    }
+  }
+  if (borne) console.error(`GREFFIER: parcours borne a ${max} fichiers sous ${racine} — la liste peut etre incomplete.`);
+  return trouve.sort();
+}
+
 // ---- la table de repartition, inversee par Revier ----
 function revendicationsDe(revier) {
   const z = JSON.parse(lire("docs/AUTOPILOT/V10/ZUTEILUNG.json"));
@@ -187,7 +304,7 @@ export function instruisDossier(revier) {
   const revend = revendicationsDe(nom.replace(/^R0/, "R"));
 
   // Les clauses citees par le dossier ET revendiquees a la table.
-  const citees = new Set([...(revend.wortlaut || [])]);
+  const citees = new Set([...(revend.wortlaut || [])].map(String));
   for (const m of dossier.matchAll(/Wortlaut\s+(?:n[°o]\s*)?(\d{1,3})/g)) citees.add(m[1]);
   const clauses = [...citees].sort((a, b) => a - b)
     .map((n) => ({ n, texte: clauseVerbatim(n) })).filter((c) => c.texte);
@@ -200,16 +317,29 @@ export function instruisDossier(revier) {
   }
 
   // L'etat des organes, tel que leurs derniers rapports le disent.
-  const organe = (p) => { try { return JSON.parse(lire(p)); } catch { return null; } };
+  // ---- UN RAPPORT ILLISIBLE N'EST PAS UN ORGANE MUET (03.09) ----
+  //  Le catch rendait `null`, et le dossier ecrivait alors « aucun lauf » :
+  //  indiscernable d'un organe qui n'a jamais tourne. Le BOM UTF-8 de
+  //  PowerShell suffit a produire ce silence (la lecon du 29.08, deja payee
+  //  sur TICK-TIMEOUTS.json et jamais reportee ici). On retire le BOM, et
+  //  si le fichier reste illisible on le DIT — sur stderr et dans le dossier.
+  const organe = (p) => {
+    if (!existsSync(join(repo, p))) return null;
+    try { return JSON.parse(lire(p).replace(/^﻿/, "")); } catch (e) {
+      console.error(`GREFFIER: ${p} illisible (${e.message}).`);
+      return { verdict: "ILLISIBLE (le fichier existe mais ne se lit pas)", joue_le: "" };
+    }
+  };
   const porte = organe("docs/AUTOPILOT/V10/PORTE-LETZTER-LAUF.json");
   const oeil = organe("docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json");
 
   const parts = [];
-  parts.push(`# DOSSIER INSTRUIT · ${nom} — compile le ${new Date().toISOString().slice(0, 16).replace("T", " ")}`);
+  parts.push(`# DOSSIER INSTRUIT · ${nom} — compile le ${horodatage()} (heure locale)`);
   parts.push("");
   parts.push("Compile par le Greffier (zero token). Le texte du dossier fait foi ;");
   parts.push("les clauses sont lues VERBATIM a la source au moment de la compilation.");
   parts.push("");
+  parts.push(LAGE_DER_SUITE);
   parts.push("## L'etat des organes au moment de l'instruction");
   parts.push("");
   parts.push(`Porte : ${porte ? porte.verdict + " (" + String(porte.joue_le).slice(0, 16) + ")" : "aucun lauf"}.`);
@@ -259,11 +389,7 @@ export function propageEntscheidung(nummer) {
   }
 
   // Les bancs qui portent la clause (le code livre, jamais les archives).
-  let bancs = [];
-  try {
-    const brut = execSync(`git grep -l "Wortlaut ${n}" -- src`, { cwd: repo, encoding: "utf8" });
-    bancs = brut.split("\n").filter(Boolean);
-  } catch { /* zero resultat */ }
+  const bancs = fichiersPortant(join(repo, "src"), clauseRegex(n));
 
   return {
     entscheidung: n,
