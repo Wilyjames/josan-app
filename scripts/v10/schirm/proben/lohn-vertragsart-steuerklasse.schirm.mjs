@@ -33,14 +33,22 @@
 //  174+175) reste d'un lauf à l'autre.
 // ============================================================
 import { klickText } from "../../gemeinsam.mjs";
+import { sollGrundlohn } from "../semis-soll.mjs";
 
+// n°431 — le Grundlohn canonique ne se recopie plus ici : il se LIT au seul
+// endroit qui le porte (schirm/semis-soll.mjs). Cette table était jusqu'ici le
+// seul endroit du dépôt à connaître ces valeurs, et c'est précisément parce que
+// les trois sondes qui écrivent le même champ ne pouvaient PAS s'y référer
+// qu'elles restauraient chacune vers sa propre lecture — le cliquet de n°431.
+// Deux tables jumelles auraient reconstruit le même piège une marche plus loin.
 const SOLL = {
-  "P-R01-VOLLZEIT":    { vertrag: "vollzeit_168",    stkl: "1", std: "15" },
-  "P-R01-TEILZEIT80":  { vertrag: "teilzeit_80",     stkl: "1", std: "16" },
-  "P-R01-TZ80-OHNE-Z": { vertrag: "teilzeit_80_oz",  stkl: "4", std: "17" },
-  "P-R01-GERING36":    { vertrag: "geringfuegig_36", stkl: "6", std: "18" },
-  "P-R01-WERKSTUDENT": { vertrag: "werkstudent_80",  stkl: "1", std: "19" },
+  "P-R01-VOLLZEIT":    { vertrag: "vollzeit_168",    stkl: "1" },
+  "P-R01-TEILZEIT80":  { vertrag: "teilzeit_80",     stkl: "1" },
+  "P-R01-TZ80-OHNE-Z": { vertrag: "teilzeit_80_oz",  stkl: "4" },
+  "P-R01-GERING36":    { vertrag: "geringfuegig_36", stkl: "6" },
+  "P-R01-WERKSTUDENT": { vertrag: "werkstudent_80",  stkl: "1" },
 };
+for (const [nom, soll] of Object.entries(SOLL)) soll.std = sollGrundlohn(nom);
 
 const VERTRAGSARTEN = [
   { id: "geringfuegig_36",  label: "Geringfügig 36 h (SAKRA)" },

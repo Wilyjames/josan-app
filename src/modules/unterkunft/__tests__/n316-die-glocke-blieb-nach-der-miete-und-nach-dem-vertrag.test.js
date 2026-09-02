@@ -87,6 +87,12 @@ const iso = (d) => d.toISOString().slice(0, 10);
 const dans = (tage) => { const d = new Date(); d.setDate(d.getDate() + tage); return iso(d); };
 const HEUTE = iso(new Date());
 const MONAT = HEUTE.slice(0, 7);
+// Le decor demande une echeance IMPAYEE et DEPASSEE. Ancree au 1er du mois
+// COURANT, elle n etait pas encore depassee le 1er (HEUTE = echeance) : la
+// Porte a vu rouge le 01.09 sans qu une ligne de src/ ait bouge. Le contrat
+// part donc du 1er du mois PRECEDENT, dont l echeance est depassee tout mois.
+const VORMONAT = (() => { const [j, m] = MONAT.split("-").map(Number);
+  return new Date(Date.UTC(j, m - 2, 1)).toISOString().slice(0, 7); })();
 
 const UK = { id: "u1", name: "P-BANC-UK-316", plaetze: 4, status: "Aktiv",
   adresse: "Bahnhofstr. 1, 67059 Ludwigshafen", belegungen: [], zahlungen: [] };
@@ -273,9 +279,9 @@ describe("n°316 · KETTE — du geste métier jusqu'à la cloche du destinatair
    *  dans la fenêtre réglée (60 j), et son échéance du mois, impayée. */
   async function decor() {
     const v = await unterkunftVertragRepository.anlegen({ unterkunftId: "u1",
-      partner: "P-BANC-N316-VERMIETER", von: `${MONAT}-01`, bis: dans(50),
+      partner: "P-BANC-N316-VERMIETER", von: `${VORMONAT}-01`, bis: dans(50),
       betrag: 1, kuendigungsfristTage: 30 }, "Banc n316");
-    const zs = await unterkunftZahlungRepository.planErzeugen(v.id, MONAT, "Banc n316");
+    const zs = await unterkunftZahlungRepository.planErzeugen(v.id, VORMONAT, "Banc n316");
     return { v, z: zs[zs.length - 1] };
   }
 

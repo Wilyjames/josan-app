@@ -18,7 +18,7 @@
 //  La bibliotheque ne juge rien : elle tient le registre.
 // ============================================================
 
-import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync, rmSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -56,14 +56,55 @@ export function liesRegister(nom) {
  *  est le FICHIER lui-meme : on relit avant de numeroter, jamais un
  *  compteur en memoire — la lecon des collisions, apprise deux fois. */
 export function naechsteId(nom) {
+  return idAus(liesRegister(nom), nom);
+}
+
+/** L'id suivant a partir d'une lecture DEJA faite (02.09 : sous verrou, on
+ *  lit une fois et on numerote sur CETTE lecture, jamais sur une autre). */
+export function idAus(alle, nom) {
   const { praefix } = REGISTER[nom] || {};
   if (!praefix) throw new Error(`Registre inconnu : ${nom}`);
-  const alle = liesRegister(nom);
-  const max = alle.reduce((m, e) => {
+  const max = (alle || []).reduce((m, e) => {
     const n = parseInt(String(e.id || "").split("-")[1], 10);
     return Number.isFinite(n) && n > m ? n : m;
   }, 0);
   return `${praefix}-${String(max + 1).padStart(4, "0")}`;
+}
+
+// ---- LE VERROU D'ECRITURE (02.09) ----
+//  Cinq collisions d'id au registre des constats (K-1169, K-1257, K-1266,
+//  K-1278, K-1299) : deux processus relisaient le meme fichier a 8 ms
+//  d'ecart, calculaient le meme max+1, et s'ajoutaient l'un derriere
+//  l'autre. « Relire avant de numeroter » ne suffit pas quand seize
+//  ecrivains relisent en meme temps : lire, numeroter et ecrire doivent
+//  tenir dans UN geste que personne d'autre ne traverse. Un dossier
+//  <registre>.lock pose par mkdir (atomique sur NTFS comme ailleurs),
+//  meme doctrine que l'ecluse : un verrou de plus de 60 s est orphelin et
+//  se reprend ; passe 30 s d'attente, on refuse d'ecrire par-dessus
+//  plutot que de mentir.
+const SCHLOSS_MAX_MS = 30000;
+const SCHLOSS_VERWAIST_MS = 60000;
+function schlafe(ms) { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); }
+
+export function mitSchloss(nom, fn) {
+  if (!REGISTER[nom]) throw new Error(`Registre inconnu : ${nom}`);
+  mkdirSync(DOSSIER, { recursive: true });
+  const schloss = chemin(nom) + ".lock";
+  const start = Date.now();
+  for (;;) {
+    try { mkdirSync(schloss); break; }
+    catch (e) {
+      if (!e || e.code !== "EEXIST") throw e;
+      let alter = 0;
+      try { alter = Date.now() - statSync(schloss).mtimeMs; } catch { continue; }   // deja rendu entre-temps
+      if (alter > SCHLOSS_VERWAIST_MS) { try { rmSync(schloss, { recursive: true, force: true }); } catch { /* concurrent */ } continue; }
+      if (Date.now() - start > SCHLOSS_MAX_MS)
+        throw new Error(`Le registre ${nom} est verrouille depuis ${Math.round(alter / 1000)} s (${schloss}) : on n'ecrit pas par-dessus.`);
+      schlafe(20 + Math.floor(Math.random() * 30));
+    }
+  }
+  try { return fn(); }
+  finally { try { rmSync(schloss, { recursive: true, force: true }); } catch { /* deja rendu */ } }
 }
 
 /** Ajoute une entree. L'id est attribue ICI (jamais par l'appelant) ;
@@ -74,6 +115,8 @@ export function naechsteId(nom) {
 export function schreibeEintrag(nom, eintrag = {}) {
   if (!eintrag || typeof eintrag !== "object") throw new Error("Entree vide.");
   if (eintrag.id) throw new Error("L'id est attribue par le registre, jamais par l'appelant.");
+  // 02.09 : lire, numeroter et ecrire sous UN verrou (voir mitSchloss).
+  return mitSchloss(nom, () => {
   const alle = liesRegister(nom);
   if (eintrag.schluessel) {
     // La meme regle que `offeneEintraege` — une clef mise de cote n'est
@@ -137,9 +180,10 @@ export function schreibeEintrag(nom, eintrag = {}) {
     }
   }
   mkdirSync(DOSSIER, { recursive: true });
-  const komplett = { id: naechsteId(nom), am: new Date().toISOString(), ...eintrag };
+  const komplett = { id: idAus(alle, nom), am: new Date().toISOString(), ...eintrag };
   appendFileSync(chemin(nom), JSON.stringify(komplett) + "\n", "utf8");
   return komplett;
+  });
 }
 
 /** Les faits encore OUVERTS d'un registre (clefs jamais closes). */

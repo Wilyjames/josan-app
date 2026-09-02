@@ -6134,3 +6134,83 @@ en allemand mais plus le toast, cueilli dans le DOM puis disparu avant
 la capture (il vit 2600 ms, l'allemand etait la premiere iteration).
 Adopter une preuve n'est pas la recopier : c'est la relire et dire
 exactement ce qu'elle prouve, et par quel moyen.
+
+## 02.09 : rendre le sol ne suffit pas, il faut casser le cliquet qui le salit
+
+n431 a passe quatre jours a faire l'aller-retour dans la file. Quatre
+mises de cote, quatre reprises automatiques, motif identique a chaque
+fois : "trop gros pour un tick de 75 min". Le dossier n'etait pas gros.
+Il etait MAL COUPE, et chaque tick recoupait au meme endroit.
+
+CE QUE K-0475 AVAIT ECRIT. Le konstat d'origine nommait deux
+remediations : un GESTE D'ECRAN (reposer les valeurs canoniques des
+comptes de semis qui avaient glisse) et une CORRECTION D'INSTRUMENT
+(faire restaurer les sondes vers la constante canonique au lieu de leur
+propre lecture de depart). Deux parts, deux natures : la premiere est
+une MESURE, la seconde un JUGEMENT.
+
+CE QUI S'EST PASSE. K-0498 a fait la premiere, proprement, et l'a
+prouvee a l'ecran. Puis il a rejoue les sondes, et il a vu le glissement
+REVENIR pendant son propre tick, quelques minutes apres avoir repose les
+valeurs. Il l'a ecrit noir sur blanc : la correction d'instrument n'est
+pas faite, le glissement reviendra. Apres quoi quatre ticks se sont
+succede en essayant de refaire la part deja faite, chacun ouvrant un
+navigateur, chacun mourant au timeout.
+
+POURQUOI LA MAUVAISE COUPE ETAIT SI STABLE. Une part de mesure APPELLE
+l'ecran, et l'ecran est ce qui coute. Un tick qui lit un dossier ou la
+mesure est nommee en premier va vers la mesure, meme quand elle est
+faite, parce que la relire coute moins que de relire toute l'histoire.
+La part de jugement, elle, ne demandait aucun navigateur : elle tenait
+entierement dans du code et un banc. Elle etait la moins chere des deux,
+et c'est pourtant elle qui est restee au sol quatre jours.
+
+LA REGLE QUI EN SORT. Quand un konstat prescrit plusieurs remediations,
+lire d'abord LAQUELLE est deja faite, et surtout de quelle NATURE est
+celle qui reste. Une part qui ne demande pas l'ecran se joue meme sous
+un seuil de memoire qui interdit l'ecran. Un dossier qui meurt en
+repetition n'est presque jamais trop gros : il est coupe selon l'ordre
+ou les parts ont ete ECRITES, au lieu de l'ordre ou elles peuvent etre
+JOUEES.
+
+ET LE FOND, QUI VAUT AU DELA DE n431. Rendre le sol repare l'etat ;
+cela ne touche pas le mecanisme qui l'abime. Ici trois sondes
+partageaient un champ et restauraient chacune vers SA propre lecture de
+depart : sous cinq Reviere concurrents, cette lecture etait deja le
+residu d'une voisine, adopte pour verite et repose comme telle. Le
+glissement avancait d'un cran a chaque tour, un cliquet, jamais du
+hasard. La preuve tient dans un chiffre : le champ trouve portait
+exactement la valeur canonique du compte SUIVANT dans la table. Une
+restauration vers une CONSTANTE est idempotente, donc deux sondes
+concurrentes qui restaurent toutes deux vers la meme constante
+convergent quel que soit leur entrelacement. Le banc l'a enumere :
+sur les vingt entrelacements de deux sondes, l'ancienne discipline en
+rate quatre et atterrit sur 18 la ou le canonique est 17, exactement le
+chiffre lu a l'ecran par K-0498 ; la nouvelle n'en rate aucun. Quand un
+etat sale revient apres avoir ete nettoye, ce n'est pas le nettoyage
+qu'il faut refaire.
+
+## 02.09.2026 (session Wilfrid + Claude, hors tick) : LA LIMITE HEBDOMADAIRE N'ETAIT PAS LUE, ET LE POOL NE REGARDAIT PAS LA MACHINE
+
+CE QUI A ETE MESURE, AVANT DE TOUCHER A QUOI QUE CE SOIT. Deux audits en lecture seule (Fable 5.1) sur le moteur, le registre et la Porte, puis des comptes refaits a la main sur le registre et les journaux de C:\Users\wilfr\JosanV10.
+
+1. 543 des 681 ticks de jugement (29.08 -> 01.09) et 8 332 lancements de mesureurs ont recu « You've hit your weekly limit · resets Sep 2, 10pm (Europe/Berlin) ». deuteLimit (logik.mjs) cherchait « hit your limit » : le mot « weekly » lui echappait. Classes FEHLER (le juge) ou OK (le pool, dont le code de sortie etait ecrit « 0 » en dur, serie.ps1 PoolLebende), ces refus de cinq secondes ont produit 292 des 342 mises de cote — toutes avec le motif faux « trop gros pour un tick de 75 min » — et 204 des 319 reprises. La moitie du registre est ce brassage.
+
+2. Sur les 24 dernieres heures : 142 ticks de mesure, 135 « redispatch identique », 124 « memoire sous le seuil, aucun ecran ». La machine (LIFEBOOK E5512A, 7,2 Go) avait 5 % de memoire libre, Brave 1,3 Go, l'app Claude, WhatsApp. La decision du 28.08 (« je ne veux pas que la limite de la ram soit berucksichtigt, fais toujours 6 Reviere en meme temps — la machine est dediee ») reposait sur une premisse qui ne tient pas : la machine n'est pas dediee.
+
+3. Cinq collisions d'id au registre des constats (K-1169, K-1257, K-1266, K-1278, K-1299), toutes nees de deux ecrivains relisant le meme fichier a moins de 20 ms d'ecart. « Relire avant de numeroter » (la lecon apprise deux fois) ne protege pas contre seize ecrivains qui relisent ensemble.
+
+4. La Porte etait ROUGE par calendrier, pas par defaut produit : trois tests dependaient de la date (n248 ecrivait « 2026-09 » en dur comme mois SUIVANT ; fuhrpark ecrivait « 2026-09-01 » comme bis futur ; n316 ancrait un contrat au 1er du mois courant et attendait une echeance DEPASSEE le 1er) et un quatrieme figeait Q20 « OUVERTE » alors que Wilfrid l'a tranchee (Wortlaut 180). Et l'ancre verte de la Porte etait jetee des qu'un lauf etait rouge (porte.mjs seitLetztemGruen) : 472 s d'eslint integral a chaque course, contre 63-97 s le 28.08.
+
+5. Les quatre sondes de production « rouges » (anmeldung-formular, anmeldung-sprachen, lohn-ohne-sitzung, netzwerk-ohne-sitzung) etaient une panne DNS du 01.09 10:46Z (ERR_NAME_NOT_RESOLVED, et 41 workers « Can't reach the API server »). La ronde du 02.09 10:14Z les rend vertes toutes les quatre — mais la ronde ne clot jamais au vert ce qu'elle a ouvert au rouge.
+
+LA DECISION DE WILFRID, REVISEE SUR MESURE (02.09). Le plafond de 6 reste le plafond. Ce qui change : on ne LANCE un mesureur que s'il pourra ouvrir un ecran. L'ordre de lecture est celui de la lecon K-0183 : compter les navigateurs D'ABORD (deux chrome.exe vivants, on ne lance rien, meme au-dessus du seuil), lire la memoire ENSUITE (1 Go pour la machine, 600 Mo par mesureur ; zero navigateur et au moins 512 Mo, on peut mesurer meme sous le seuil). La regle vit dans logik.mjs (zusatzNachSpeicher), testee a froid ; serie.ps1 ne fait que mesurer et transmettre.
+
+CE QUI A ETE CORRIGE, SANS TOUCHER A L'ARGENT NI AUX REGLES DE FOND.
+- logik.mjs : deuteLimit lit « hit your weekly limit » et l'heure « resets Sep 2, 10pm » ; klassifiziereSortie rend NETZ quand l'API est injoignable ; zusatzNachSpeicher et poolPlan(freiMB, browser).
+- serie.ps1 : le mesureur ecrit son vrai code de sortie (<log>.exit) et le pool le lit ; LIMIT et NETZ couchent le pool jusqu'a l'heure lue ; la serie lit Mo libres et chrome.exe avant chaque plan ; un refus (< 1 Ko, < 2 min) n'est plus compte comme echec du dossier et ne met rien de cote ; NETZ attend 5 min sans beiseite ; l'attente 5/15/45 bat (fin des faux REVEIL) ; l'ecluse D porte le PID de la serie, pas celui du node ephemere.
+- register.mjs : lire, numeroter et ecrire sous un verrou <registre>.lock (mkdir, orphelin a 60 s, refus a 30 s) ; banc a six ecrivains concurrents.
+- porte.mjs : l'ancre verte survit a un lauf rouge.
+- Tests : n248, fuhrpark bis, n316 calcules depuis la date ; Q20 lu tel que tranche ; ㉑ et ㊶ reecrits sur la doctrine du jour.
+
+CE QUI RESTE A WILFRID, NOMMEMENT. Les huit clefs argent / regle de fond : R12|a11-kostenmodell (n413), R12|a11-kosten-zuordnung (n414), R12|a5-neue-periode-permis-expire (n408), R12|a3-vehicule-werkstatt (n418), R07-A5|gruppenschulung (n425), R08|n412-ancre-du-futur (Q31), R12|l238-volet-kraftstoff (Q26), schirm|chrome-handy-daumen (Q21/Q22). Et deux choix de doctrine non pris ici : cloturer automatiquement au vert les clefs schirm|*/outil|*/porte|* que la ronde ouvre au rouge (27 clefs de bruit administratif) ; sortir INSTRUIT/*.md de git (l'arbre est sale en permanence, 225 commits « redispatch » depuis le 28.08).

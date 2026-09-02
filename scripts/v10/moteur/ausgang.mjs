@@ -17,7 +17,7 @@
 import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync, renameSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { homedir } from "node:os";
-import { schreibeEintrag } from "../greffier/register.mjs";
+import { schreibeEintrag, offeneEintraege } from "../greffier/register.mjs";
 
 const MAISON = process.env.JOSAN_V10_AUSGANG_DIR
   || join(homedir(), "JosanV10", "ausgang");
@@ -48,6 +48,32 @@ export function lege(couloir, konstat = {}) {
   appendFileSync(boite(couloir), JSON.stringify(avecArt) + "\n", "utf8");
 }
 
+// ---- CE QUI S'OUVRE AU ROUGE SE FERME AU VERT (02.09) ----
+//  La ronde deposait un constat a chaque sonde, outil ou Porte ROUGE, et
+//  ne fermait JAMAIS au retour du vert. Mesure : quatre sondes « rouges »
+//  du 01.09 (panne DNS, ERR_NAME_NOT_RESOLVED) etaient vertes le lendemain
+//  a 10:14Z — et restaient ouvertes, chacune coutant un tick de jugement
+//  Opus a chaque passage ; six clefs porte|<date> pour la meme Porte rouge.
+//  La ronde ferme donc elle-meme, sur SA mesure, ce qu'elle a ouvert. Une
+//  cloture ne part que si la clef est OUVERTE au registre (sinon la garde
+//  du registre la refuserait, a juste titre) ; elle passe par la meme boite
+//  que les constats, et l'ingestion la verse sous le meme verrou.
+export function schliesse(couloir, { schluessel, was } = {}) {
+  if (!schluessel) throw new Error("Une cloture porte un schluessel.");
+  const offen = offeneEintraege("konstate").some((e) => e.schluessel === schluessel);
+  if (!offen) return false;
+  lege(couloir, { art: "clot", schluessel, was });
+  return true;
+}
+
+/** Ferme TOUTES les clefs ouvertes dont le schluessel repond au motif ;
+ *  rend la liste. `was` peut etre une fonction de l'entree fermee. */
+export function schliesseAlle(couloir, muster, was) {
+  const ziele = offeneEintraege("konstate").filter((e) => muster.test(e.schluessel || ""));
+  for (const e of ziele) lege(couloir, { art: "clot", schluessel: e.schluessel, was: typeof was === "function" ? was(e) : was });
+  return ziele.map((e) => e.schluessel);
+}
+
 /** L'ingestion, couloir D, Greffier seul : chaque boite est d'abord
  *  RENOMMEE (le couloir continue d'ecrire dans une boite neuve, rien
  *  ne se perd), puis versee au registre des constats. Un schluessel
@@ -70,6 +96,9 @@ export function einlesen() {
         resultat.versetzt += 1;
       } catch (e) {
         if (/Deja au registre/.test(String(e))) resultat.doppelt += 1;
+        // 02.09 : une cloture qui ne trouve plus rien d'ouvert (deux tours
+        // verts avant l'ingestion) est un doublon, pas une panne de la ronde.
+        else if (k.art === "clot") resultat.doppelt += 1;
         else throw e;
       }
     }

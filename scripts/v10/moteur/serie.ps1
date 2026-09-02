@@ -214,6 +214,9 @@ function DormirEtNourrir([int64]$ms, [string]$motif) {
   $poolUhr = Get-Date
   while ((Get-Date) -lt $fin) {
     if (Test-Path $Stop) { Log "STOP vu pendant l'attente ($motif) - reaction immediate."; return $true }
+    # 02.09 : l'attente BAT. Sans cette ligne, 284 des 303 « REVEIL : la
+    # machine a dormi » suivaient une simple attente 5/15/45 min.
+    Set-Content -Path $Herz -Value (Get-Date -Format o) -Encoding ascii
     if (((Get-Date) - $poolUhr).TotalSeconds -ge 60) {
       $poolUhr = Get-Date
       $script:ImTick = $false
@@ -245,9 +248,26 @@ function PoolLebende {
     # Mort : on classe sa sortie et on l'ecrit, jamais un silence.
     $tail = ""
     if (Test-Path $w.log) { $tail = ((Get-Content $w.log -Tail 40 -EA 0) -join "`n") }
-    $kl = MoteurCli "klassifiziere" @("0") $tail
-    $nom = "FEHLER"; try { $nom = ($kl.out | ConvertFrom-Json).klasse } catch { }
+    # 02.09 : le VRAI code de sortie, pas « 0 » en dur. 8 332 refus « weekly
+    # limit » ont ete classes OK et relances dans la minute. Le worker
+    # l'ecrit dans <log>.exit a sa mort (voir $psi plus bas).
+    $code = "0"
+    $ef = "$($w.log).exit"
+    if (Test-Path $ef) { try { $c = (Get-Content $ef -Raw -EA 0).Trim(); if ($c -match '^-?\d+$') { $code = $c } } catch { } }
+    $kl = MoteurCli "klassifiziere" @($code) $tail
+    $klm = $null; $nom = "FEHLER"; try { $klm = ($kl.out | ConvertFrom-Json); $nom = $klm.klasse } catch { }
     Log ("MESUREUR {0} fini : classe {1}. Journal : {2}" -f $w.revier, $nom, $w.log)
+    # 02.09 : une LIMITE ou un RESEAU mort couchent le pool jusqu'a l'heure
+    # lue (ou 5 min) — plus une relance par minute contre un mur.
+    if ($nom -eq "LIMIT") {
+      $ms = 3600000
+      if ($klm.wiederUm) { $wm = MoteurCli "warte-ms" @([string]$klm.wiederUm.stunde, [string]$klm.wiederUm.minute) $null; if ($wm.out -match "^\d+$") { $ms = [int64]$wm.out } }
+      $script:PoolPauseBis = (Get-Date).AddMilliseconds($ms)
+      Log ("POOL: LIMITE d'usage lue chez le mesureur {0} - le pool dort {1} min, aucun lancement d'ici la." -f $w.revier, [math]::Round($ms / 60000))
+    } elseif ($nom -eq "NETZ") {
+      $script:PoolPauseBis = (Get-Date).AddMinutes(5)
+      Log ("POOL: API injoignable chez le mesureur {0} - le pool dort 5 min." -f $w.revier)
+    }
     Remove-Item $f.FullName -Force -EA 0
   }
   return @($v)
@@ -271,14 +291,31 @@ function PoolPflegen {
   $libre = $true
   try { $libre = ($m.out | ConvertFrom-Json).frei } catch { }
   if (-not $libre) { Log "POOL: une Porte mesure (fenetre MESS prise) - aucun mesureur lance, l'arbre reste immobile."; return }
+  # 02.09 : une LIMITE ou un RESEAU mort lus chez un mesureur (PoolLebende)
+  # couchent le pool jusqu'a l'heure dite — aucun lancement d'ici la.
+  if ($script:PoolPauseBis -and (Get-Date) -lt $script:PoolPauseBis) { return }
+  # 02.09 : la machine est LUE avant de lancer (decision de Wilfrid, revisee
+  # sur mesure : 7,2 Go, 5 % libres, 87 % des ticks sans ecran). Les
+  # navigateurs d'abord, la memoire ensuite (K-0183) — la regle vit dans
+  # logik.mjs (zusatzNachSpeicher), ici on ne fait que mesurer.
+  $freiMB = ""; $browser = ""
+  try { $freiMB = [string][int]((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1024) } catch { }
+  try { $browser = [string]@(Get-Process -Name chrome -ErrorAction SilentlyContinue).Count } catch { }
   $vivants = PoolLebende
   # La serie EST le correcteur : elle s'annonce au plan comme tel quand
   # elle tient un tick, sinon le plan lui rendrait un second correcteur.
   $liste = @()
   foreach ($v in $vivants) { $liste += @{ typ = "revier"; revier = $v.revier; pid = $v.pid } }
   if ($script:ImTick) { $liste += @{ typ = "urteil"; pid = $PID } }
-  $plan = MoteurCli "pool-plan" @() ((ConvertTo-Json $liste -Compress -Depth 4))
+  $plan = MoteurCli "pool-plan" @($freiMB, $browser) ((ConvertTo-Json $liste -Compress -Depth 4))
   $p = $null; try { $p = $plan.out | ConvertFrom-Json } catch { return }
+  if ($p.speicher -and $p.speicher.gebremst) {
+    # Dit une fois par quart d'heure, jamais a chaque minute : un frein n'est pas une panne.
+    if (-not $script:SpeicherLogUhr -or ((Get-Date) - $script:SpeicherLogUhr).TotalMinutes -ge 15) {
+      $script:SpeicherLogUhr = Get-Date
+      Log ("POOL: frein memoire - {0}." -f $p.speicher.grund)
+    }
+  }
   foreach ($s in @($p.starten)) {
     if ($s.typ -ne "revier") { continue }   # le jugement est la boucle, pas le pool
     if (Test-Path $Stop) { return }
@@ -306,7 +343,7 @@ function PoolPflegen {
     $pTmp = Join-Path $PoolDir ("prompt-{0}.tmp" -f $r)
     Set-Content -Path $pTmp -Value $prompt -Encoding utf8
     $ausLog = Join-Path $Maison ("mesureur-{0}-{1}.log" -f $r, (Get-Date -Format "yyyyMMdd-HHmmss"))
-    $psi = "`$env:JOSAN_V10_TICK='1'; `$env:MAX_THINKING_TOKENS='$budget'; `$env:JOSAN_V10_PROFIL='$couloir'; Get-Content '$pTmp' -Raw | & '$cli' -p --model $modell --dangerously-skip-permissions *>> '$ausLog'"
+    $psi = "`$env:JOSAN_V10_TICK='1'; `$env:MAX_THINKING_TOKENS='$budget'; `$env:JOSAN_V10_PROFIL='$couloir'; Get-Content '$pTmp' -Raw | & '$cli' -p --model $modell --dangerously-skip-permissions *>> '$ausLog'; [IO.File]::WriteAllText('$ausLog.exit', [string]`$LASTEXITCODE)"
     $proc = Start-Process -FilePath "powershell" -ArgumentList "-NoProfile", "-Command", $psi `
       -WorkingDirectory $Repo -WindowStyle Hidden -PassThru
     @{ revier = $r; pid = $proc.Id; log = $ausLog; seit = (Get-Date -Format o) } |
@@ -397,7 +434,7 @@ while ($true) {
   }
 
   # Couloir D : le tick entier du worker passe l'ecluse.
-  $d = MoteurCli "schleuse-nimm" @("D", "serie") $null
+  $d = MoteurCli "schleuse-nimm" @("D", "serie", "$PID") $null
   if ($d.code -ne 0) {
     Log "Ecluse D occupee ($($d.out)) - attente 60 s."
     if (DormirEtNourrir 60000 "ecluse D occupee") { continue }
@@ -411,6 +448,7 @@ while ($true) {
     $modell = "claude-opus-5"; $budget = 32000; $charge = "hoch"
     try { $w = $wahl.out | ConvertFrom-Json; if ($w.modell) { $modell = $w.modell; $budget = $w.budget; $charge = $w.charge } } catch { }
     Log "TICK: $($arbeit.typ) $($arbeit.id) - dossier $($arbeit.dossier) - worker $modell charge $charge (budget $budget)."
+    $script:TickStart = Get-Date
     $contrat = Get-Content (Join-Path $Repo "docs\AUTOPILOT\V10\PROMPT-MOTEUR.md") -Raw
     $dossierText = Get-Content (Join-Path $Repo ($arbeit.dossier -replace "/", "\")) -Raw
     $prompt = $contrat + "`n`n==== TON DOSSIER ====`n`n" + $dossierText
@@ -540,12 +578,26 @@ while ($true) {
         }
         $fehlerFolge = 0   # ce n'est pas un echec du moteur : il a tranche et il avance.
       }
+      "NETZ" {
+        # 02.09 : l'API injoignable (ENOTFOUND, « Can't reach the API server »)
+        # n'est ni un echec du dossier ni un jeton mort : 5 min, sans beiseite.
+        Log "RESEAU - l'API est injoignable ($($klasse.grund)) - attente 5 min, rien n'est mis de cote."
+        DormirEtNourrir 300000 "reseau" | Out-Null
+      }
       "JETON" {
         Set-Content $Drapeau "Le jeton Claude est mort. Refais claude auth login, le moteur reprend seul." -Encoding utf8
         Log "JETON mort - drapeau pose (lecon 6). Essai dans 5 min."
         DormirEtNourrir 300000 "jeton mort" | Out-Null
       }
       default {
+        # 02.09 : UN REFUS N'EST PAS UN ECHEC DU DOSSIER. 543 ticks « weekly
+        # limit » de 5 s ont ete comptes comme deux echecs consecutifs et ont
+        # mis 292 dossiers de cote avec le motif faux « trop gros pour 75 min ».
+        # Un worker qui n'a rien ecrit (< 1 Ko) et n'a pas tourne (< 2 min)
+        # n'a pas ECHOUE sur le dossier : il n'a pas commence.
+        $lauf = 9999; if ($script:TickStart) { $lauf = ((Get-Date) - $script:TickStart).TotalSeconds }
+        $taille = 0; if (Test-Path $ausLog) { try { $taille = (Get-Item $ausLog).Length } catch { } }
+        $refus = ($taille -lt 1024 -and $lauf -lt 120)
         $fehlerFolge += 1
         # Wortlaut 186, etendu aux TIMEOUTS (28.08 soir) : la mise de cote
         # ne couvrait que les BLOCKED que le worker DECLARE. Un dossier
@@ -555,8 +607,10 @@ while ($true) {
         # pendant que la file passait de 20 a 51). DEUX echecs sur le MEME
         # dossier = il est trop gros pour un tick : mis de cote avec ce
         # motif, et la serie prend le suivant dans la seconde.
-        if ($arbeit.id -and $arbeit.id -eq $script:LetzterFehlerId) { $script:FehlerJeDossier += 1 } else { $script:LetzterFehlerId = $arbeit.id; $script:FehlerJeDossier = 1 }
-        if ($arbeit.id -and $script:FehlerJeDossier -ge 2) {
+        if ($refus) {
+          Log ("REFUS d'infrastructure ({0} octets en {1} s) - ce n'est PAS un echec du dossier {2} : rien n'est mis de cote, on attend." -f $taille, [int]$lauf, $arbeit.id)
+        } elseif ($arbeit.id -and $arbeit.id -eq $script:LetzterFehlerId) { $script:FehlerJeDossier += 1 } else { $script:LetzterFehlerId = $arbeit.id; $script:FehlerJeDossier = 1 }
+        if (-not $refus -and $arbeit.id -and $script:FehlerJeDossier -ge 2) {
           $bs = MoteurCli "beiseite" @([string]$arbeit.id, "deux echecs consecutifs (timeout/erreur) sur ce meme dossier : trop gros pour un tick de 75 min, a decouper ou a reprendre autrement") $null
           Log ("ECHEC #{0} sur {1} pour la 2e fois - MIS DE COTE (186 etendue), la serie continue." -f $fehlerFolge, $arbeit.id)
           $fehlerFolge = 0

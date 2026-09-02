@@ -227,7 +227,14 @@ function seitLetztemGruen() {
   const anker = (() => {
     try {
       const alt = JSON.parse(readFileSync(join(repo, "docs", "AUTOPILOT", "V10", "PORTE-LETZTER-LAUF.json"), "utf8"));
-      return alt.verdict === "VERTE" && /^[0-9a-f]{7,40}$/.test(alt.commit_gruen || "") ? alt.commit_gruen : null;
+      // 02.09 : l ancre ne depend PLUS du verdict du dernier lauf. Un lauf
+      // rouge ne pose jamais d ancre (voir la fin du fichier) : il RECOPIE
+      // la precedente, qui reste donc le dernier etat prouve VERT. La
+      // condition `alt.verdict === "VERTE"` la jetait des le premier rouge,
+      // et la Porte relisait TOUT (472 s d eslint mesurees ce jour) tant
+      // qu un vert n etait pas revenu -- sous charge, jamais. Le perimetre
+      // reste « tout ce qui a bouge depuis le dernier vert prouve ».
+      return /^[0-9a-f]{7,40}$/.test(alt.commit_gruen || "") ? alt.commit_gruen : null;
     } catch { return null; }
   })();
   if (!anker) return { alles: true, grund: "aucune ancre verte connue — on relit tout" };

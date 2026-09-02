@@ -42,7 +42,10 @@ if (geste === "schleuse-pruefe") {
   const { pruefe } = await import("./schleuse.mjs");
   console.log(JSON.stringify(pruefe(rest[0] || "MESS")));
 } else if (geste === "schleuse-nimm") {
-  const r = nimm(rest[0], rest[1] || "serie");
+  // 02.09 (n°433, suite) : le porteur REEL de l'ecluse est le processus qui
+  // la demande (la serie, $PID), pas ce node ephemere qui meurt aussitot —
+  // sinon le verrou etait juge orphelin des sa pose.
+  const r = nimm(rest[0], rest[1] || "serie", rest[2] ? +rest[2] : undefined);
   console.log(JSON.stringify(r));
   process.exit(r.genommen ? 0 : 1);
 } else if (geste === "schleuse-gib") {
@@ -111,11 +114,16 @@ if (geste === "schleuse-pruefe") {
     ...(courant && !secs.has(courant) ? [courant] : []),
     ...alle.filter((r) => r !== courant && !secs.has(r)),
   ];
+  // 02.09 : la serie mesure la machine (Mo libres, chrome.exe vivants) et
+  // les passe ici ; la regle vit dans logik.mjs, testee a froid.
+  const zahl = (x) => (x !== undefined && x !== "" && Number.isFinite(+x)) ? +x : null;
   const plan = poolPlan({
     laufende: laufende.map((w) => ({ ...w, revier: w.revier ? kurz(w.revier) : undefined })),
     konstateOffen: offeneEintraege("konstate").length > 0,
     derivenOffen: offeneEintraege("deriven").length > 0,
     kandidatenReviere: kandidaten,
+    freiMB: zahl(rest[0]),
+    browser: zahl(rest[1]),
   });
   console.log(JSON.stringify(plan));
 } else if (geste === "wiederaufnahmen") {

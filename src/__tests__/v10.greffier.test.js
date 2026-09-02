@@ -23,7 +23,7 @@ const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const bac = mkdtempSync(join(tmpdir(), "josan-v10-register-"));
 process.env.JOSAN_V10_REGISTER_DIR = bac;
 
-const { schreibeEintrag, offeneEintraege, pruefeRegisterIntegritaet, REGISTER } =
+const { schreibeEintrag, offeneEintraege, pruefeRegisterIntegritaet, REGISTER, liesRegister } =
   await import("../../scripts/v10/greffier/register.mjs");
 const { clauseVerbatim, instruisDossier, propageEntscheidung } =
   await import("../../scripts/v10/greffier/instruktion.mjs");
@@ -78,6 +78,29 @@ describe("v10 · Greffier UNIT — la discipline des registres", () => {
   it("⑥ un registre inconnu est refuse par son nom", () => {
     expect(() => schreibeEintrag("inconnu", { was: "x" })).toThrow(/Registre inconnu/);
   });
+
+  it("⑥bis six ecrivains CONCURRENTS, zero collision d'id — le verrou du 02.09", async () => {
+    // Cinq collisions reelles au registre des constats (K-1169, K-1257,
+    // K-1266, K-1278, K-1299) : deux processus relisaient le meme fichier a
+    // 8 ms d'ecart et numerotaient pareil. Le banc a froid (⑤) ne voyait
+    // qu'un fichier deja faux ; celui-ci fait ecrire six processus a la fois.
+    const { spawn } = await import("node:child_process");
+    const { pathToFileURL } = await import("node:url");
+    const lib = pathToFileURL(join(RACINE, "scripts", "v10", "greffier", "register.mjs")).href;
+    const code = `const { schreibeEintrag } = await import(${JSON.stringify(lib)});
+      for (let i = 0; i < 5; i++) schreibeEintrag("konstate", { art: "bericht", was: "banc concurrent " + process.pid + " " + i });`;
+    const avant = liesRegister("konstate").length;
+    const fins = Array.from({ length: 6 }, () => new Promise((res) => {
+      const p = spawn(process.execPath, ["--input-type=module", "-e", code],
+        { env: { ...process.env, JOSAN_V10_REGISTER_DIR: bac }, stdio: ["ignore", "ignore", "pipe"] });
+      let err = ""; p.stderr.on("data", (d) => { err += d; });
+      p.on("exit", (c) => res({ code: c, err }));
+    }));
+    const r = await Promise.all(fins);
+    expect(r.map((x) => x.code), r.map((x) => x.err).join("\n")).toEqual([0, 0, 0, 0, 0, 0]);
+    expect(liesRegister("konstate").length - avant, "trente entrees, aucune perdue").toBe(30);
+    expect(pruefeRegisterIntegritaet("konstate"), "aucune collision, aucun saut en arriere").toEqual([]);
+  }, 60000);
 });
 
 describe("v10 · Greffier KETTE — l'instruction lit la source, jamais une copie", () => {

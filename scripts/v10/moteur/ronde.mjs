@@ -30,7 +30,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
 import process from "node:process";
-import { lege, einlesen } from "./ausgang.mjs";
+import { lege, einlesen, schliesse, schliesseAlle } from "./ausgang.mjs";
 import { pruefe, nimm, gib } from "./schleuse.mjs";
 import { buildKennungAusIndex, RONDE_A_TAKT_MIN, RONDE_C_TAKT_MIN, PORTE_TAKT_MIN } from "./logik.mjs";
 
@@ -104,7 +104,15 @@ async function couloirA() {
       const rapport = liesJson(`docs/AUTOPILOT/V10/${SCHIRM_RONDE_A}`);
       let rouges = 0;
       for (const s of (rapport && rapport.sondes) || []) {
-        if (s.verdict === "VERT" || s.verdict === "UEBERSPRUNGEN") continue;
+        if (s.verdict === "VERT") {
+          // 02.09 : CE QUI S'OUVRE AU ROUGE SE FERME AU VERT (voir ausgang.mjs).
+          try {
+            if (schliesse("A", { schluessel: `schirm|${s.nom}`, was: `la sonde ${s.nom} est VERTE en production au rejeu de la ronde (${(rapport && rapport.joue_le) || new Date().toISOString()}) — la clef ouverte au rouge se ferme sur cette mesure` }))
+              log(`A: ${s.nom} verte — clef fermee`);
+          } catch (e) { log(`A: cloture impossible — ${e.message}`); }
+          continue;
+        }
+        if (s.verdict === "UEBERSPRUNGEN") continue;
         rouges += 1;
         // n°381 (28.08) — UN CONSTAT DOIT SAVOIR DIRE POURQUOI IL EST
         // ROUGE. `fehl` ne se recopiait que des ASSERTIONS ratees. Or une
@@ -201,6 +209,12 @@ async function couloirC() {
         log(`C: ${nom} ROUGE (exit ${r.code})`);
         try { lege("C", { schluessel: `outil|${nom}`, was: `l'outil ${nom} sort rouge (exit ${r.code})`, queue: r.ausgabe.slice(-600) }); }
         catch (e) { log(`C: depot impossible — ${e.message}`); }
+      } else {
+        // 02.09 : l'outil revenu vert ferme sa propre clef (voir ausgang.mjs).
+        try {
+          if (schliesse("C", { schluessel: `outil|${nom}`, was: `l'outil ${nom} sort vert (exit 0) au tour de calcul — la clef ouverte au rouge se ferme sur cette mesure` }))
+            log(`C: ${nom} vert — clef fermee`);
+        } catch (e) { log(`C: cloture impossible — ${e.message}`); }
       }
     }
     // Le docket du Juge : chaque prediction echue devient un constat.
@@ -242,9 +256,21 @@ async function porteTakt() {
     const r = await werkzeug("porte", ["scripts/v10/porte/porte.mjs"], 30);
     if (!r.ok) {
       log(`PORTE: ROUGE (exit ${r.code}) — constat depose`);
-      try { lege("C", { schluessel: `porte|${new Date().toISOString().slice(0, 10)}`, was: "la Porte est ROUGE au rejeu de cadence", queue: r.ausgabe.slice(-600) }); }
-      catch { /* deja depose aujourd'hui */ }
-    } else log("PORTE: verte");
+      // 02.09 : UNE clef stable, pas une par jour — six clefs porte|<date>
+      // ouvertes pour la meme Porte rouge coutaient six ticks de jugement.
+      try { lege("C", { schluessel: "porte|rouge-au-rejeu", was: `la Porte est ROUGE au rejeu de cadence (${new Date().toISOString().slice(0, 10)})`, queue: r.ausgabe.slice(-600) }); }
+      catch { /* deja depose */ }
+    } else {
+      log("PORTE: verte");
+      // 02.09 : la Porte revenue verte ferme la clef stable ET les anciennes
+      // clefs datees encore ouvertes — sur SA mesure, pas sur une lecture.
+      try {
+        const jour = new Date().toISOString().slice(0, 10);
+        const zu = schliesseAlle("C", /^porte\|(rouge-au-rejeu|\d{4}-\d{2}-\d{2})$/,
+          (e) => `la Porte est VERTE au rejeu de cadence du ${jour} — la clef ${e.schluessel} ouverte au rouge se ferme sur cette mesure`);
+        if (zu.length) log(`PORTE: verte — ${zu.length} clef(s) fermee(s) : ${zu.join(", ")}`);
+      } catch (e) { log(`PORTE: cloture impossible — ${e.message}`); }
+    }
   }
 }
 

@@ -81,6 +81,13 @@ import { verlaufListe } from "../../../lib/verlauf.js";
 const MA = "T4-MA-STORNO";
 const BETRAG = 6.98;
 const MONAT = new Date().toISOString().slice(0, 7);
+// Le mois SUIVANT se CALCULE. Ecrit en dur ("2026-09"), il a rattrape MONAT au
+// 1er septembre et le test s est contredit lui-meme : Porte ROUGE depuis
+// porte|2026-09-01, sans qu une ligne de src/ ait bouge.
+const NAECHSTER_MONAT = (() => {
+  const [j, m] = MONAT.split("-").map(Number);
+  return new Date(Date.UTC(j, m, 1)).toISOString().slice(0, 7);
+})();
 
 beforeEach(() => { setDemo(true); Object.keys(MEM).forEach((k) => delete MEM[k]); });
 
@@ -123,7 +130,7 @@ describe("UNIT — §4.3 : la règle, son refus motivé, et le Verlauf qui doit 
 
     expect(belegverlustPruefung({ maId: "ein-anderer", monat: MONAT, verlauf }).erlaubt,
       "un AUTRE Mitarbeiter garde son droit — la limite est par personne").toBe(true);
-    expect(belegverlustPruefung({ maId: MA, monat: "2026-09", verlauf }).erlaubt,
+    expect(belegverlustPruefung({ maId: MA, monat: NAECHSTER_MONAT, verlauf }).erlaubt,
       "le mois SUIVANT rouvre le droit — la limite est mensuelle").toBe(true);
   });
 

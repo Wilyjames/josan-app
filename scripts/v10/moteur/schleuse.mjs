@@ -63,11 +63,15 @@ export function pruefe(art, jetztMs = Date.now(), lebtPid = lebtProzess) {
 
 /** Prendre l'ecluse. Rend true si prise (ou reprise d'un verrou
  *  orphelin, en le journalisant chez l'appelant via le retour). */
-export function nimm(art, wer) {
+export function nimm(art, wer, pid = process.pid) {
   const v = pruefe(art);
   if (!v.frei) return { genommen: false, ...v };
   mkdirSync(MAISON, { recursive: true });
-  writeFileSync(chemin(art), JSON.stringify({ wer, pid: process.pid, seit: new Date().toISOString() }), "utf8");
+  // 02.09 : le pid ecrit est celui du PORTEUR (la serie), pas du node
+  // ephemere qui pose le verrou pour elle — sans quoi lebtProzess rendait
+  // ESRCH des la pose et le verdict disait « orphelin » a tort.
+  const traeger = Number.isFinite(+pid) && +pid > 0 ? +pid : process.pid;
+  writeFileSync(chemin(art), JSON.stringify({ wer, pid: traeger, seit: new Date().toISOString() }), "utf8");
   return { genommen: true, verwaist: v.verwaist || false, grund: v.grund };
 }
 

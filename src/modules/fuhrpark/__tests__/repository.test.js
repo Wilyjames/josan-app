@@ -132,7 +132,11 @@ describe("zuordnungPeriode — Zuordnung par période précise (Wortlaut §126)"
     await fuhrparkRepository.zuordnen({ fahrzeugId: f.id, mitarbeiterId: "m1", mitarbeiterName: "M1" });
     let u = await fuhrparkRepository.uebersicht();
     const offen = u.zuordnungen.find((z) => !z.bis);
-    await fuhrparkRepository.zuordnungPeriodeBearbeiten({ id: offen.id, bis: "2026-09-01" });
+    // Le bis se CALCULE : ecrit en dur ("2026-09-01"), il est passe DERRIERE le von
+    // (= aujourd hui) le 2 septembre, et la regle « Bis muss nach Von liegen » a
+    // refuse a juste titre. Le test etait faux, pas la regle.
+    const morgen = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+    await fuhrparkRepository.zuordnungPeriodeBearbeiten({ id: offen.id, bis: morgen });
     u = await fuhrparkRepository.uebersicht();
     expect(u.zuordnungen.find((z) => z.id === offen.id).bis).toBeTruthy();
     expect(u.fahrzeuge[0].mitarbeiterId).toBe(null);

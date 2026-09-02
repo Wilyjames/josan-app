@@ -27,6 +27,7 @@
 //     ne suffit pas comme preuve, doctrine TEST 53/A2).
 // ============================================================
 import { klickText } from "../../gemeinsam.mjs";
+import { grundlohnBasisHerstellen, grundlohnSolZurueckgeben } from "../semis-soll.mjs";
 
 const MA_OFFLINE = "P-R01-TZ80-OHNE-Z";
 
@@ -262,11 +263,17 @@ export const probe = {
     const surStunden1 = await naviStundenloehne(page, o);
     o.ok(surStunden1, "la section STUNDENLÖHNE JE MITARBEITER se rend, avant la coupure");
     if (surStunden1) {
-      const avant = await page.evaluate(lireGrundlohn, MA_OFFLINE);
-      o.mesure("a7_grundlohn_avant", avant);
-      o.ok(avant != null && avant !== "", `${MA_OFFLINE} existe et porte un Grundlohn dans STUNDENLÖHNE (lu: ${avant})`);
-      if (avant != null && avant !== "") {
-        const cible = String(Number(String(avant).replace(",", ".")) + 1);
+      // n°431 — la sonde part du SOL CANONIQUE, jamais de sa lecture locale.
+      // Sous cinq Reviere concurrents, « avant » peut déjà être le résidu
+      // d'une voisine ; bâtir la cible dessus fait tourner le cliquet d'un cran.
+      const { basis } = await grundlohnBasisHerstellen({
+        ma: MA_OFFLINE,
+        lire: (ma) => page.evaluate(lireGrundlohn, ma),
+        ecrire: (ma, v) => ecrireGrundlohn(page, ma, v),
+        attendre: (ms) => o.attendre(ms), o, praefix: "a7",
+      });
+      if (basis != null) {
+        const cible = String(Number(basis) + 1);
 
         await horsLigne(true, "coupure-ecriture");
         await o.attendre(300);
@@ -306,14 +313,15 @@ export const probe = {
           const apresReload = await page.evaluate(lireGrundlohn, MA_OFFLINE);
           o.mesure("a7_grundlohn_apres_retour_et_reload", apresReload);
           o.ok(apresReload === cible,
-            `RETOUR DE RÉSEAU SANS DOUBLE COMPTE : le serveur porte EXACTEMENT ${cible} après reload franc (ni perdu à ${avant}, ni doublé/concaténé) — lu: ${apresReload}`);
+            `RETOUR DE RÉSEAU SANS DOUBLE COMPTE : le serveur porte EXACTEMENT ${cible} après reload franc (ni perdu à ${basis}, ni doublé/concaténé) — lu: ${apresReload}`);
 
-          // ---------- SOL RENDU ----------
-          await ecrireGrundlohn(page, MA_OFFLINE, avant);
-          await o.attendre(2200);
-          const restaure = await page.evaluate(lireGrundlohn, MA_OFFLINE);
-          o.mesure("a7_grundlohn_restaure", restaure);
-          o.ok(restaure === String(avant), `sol rendu : ${MA_OFFLINE} reprend son Grundlohn d'avant la sonde (lu: ${restaure})`);
+          // ---------- SOL RENDU (n°431 : vers la CONSTANTE, pas vers « avant ») ----------
+          await grundlohnSolZurueckgeben({
+            ma: MA_OFFLINE,
+            lire: (ma) => page.evaluate(lireGrundlohn, ma),
+            ecrire: (ma, v) => ecrireGrundlohn(page, ma, v),
+            attendre: (ms) => o.attendre(ms), o, praefix: "a7",
+          });
         }
       }
     }

@@ -41,6 +41,7 @@
 //  n'a rien vu.
 // ============================================================
 import { klickText, menueBereit } from "../../gemeinsam.mjs";
+import { grundlohnBasisHerstellen, grundlohnSolZurueckgeben } from "../semis-soll.mjs";
 
 const MA_A = "P-R01-GERING36";
 const MA_B = "P-R01-TZ80-OHNE-Z";
@@ -159,21 +160,33 @@ export const probe = {
     o.ok(pretA && pretB, "les DEUX onglets atteignent STUNDENLÖHNE JE MITARBEITER, chacun sa propre lecture de l'état");
     if (!pretA || !pretB) { await pageB.close(); return; }
 
-    // L'enregistreur AVANT le moindre geste : ce qui n'est pas observé au
-    // moment où il apparaît ne se rattrape pas après coup.
+    // n°431 — LA BASE CANONIQUE D'ABORD, et AVANT l'enregistreur : reposer un
+    // champ qui a glissé est une écriture, donc un toast possible, et un toast
+    // de préparation n'a rien à faire dans la capture de la manche 1. Cette
+    // sonde-ci est celle qui écrit les DEUX comptes partagés : c'est elle qui
+    // faisait tourner le cliquet le plus vite.
+    const baseA = await grundlohnBasisHerstellen({
+      ma: MA_A,
+      lire: (ma) => pageA.evaluate(lireGrundlohn, ma),
+      ecrire: (ma, v) => ecrireGrundlohn(pageA, ma, v),
+      attendre: (ms) => o.attendre(ms), o, praefix: "transversal_A",
+    });
+    const baseB = await grundlohnBasisHerstellen({
+      ma: MA_B,
+      lire: (ma) => pageB.evaluate(lireGrundlohn, ma),
+      ecrire: (ma, v) => ecrireGrundlohn(pageB, ma, v),
+      attendre: (ms) => o.attendre(ms), o, praefix: "transversal_B",
+    });
+    const avantA = baseA.basis, avantB = baseB.basis;
+    if (avantA == null || avantB == null) { await pageB.close(); return; }
+
+    // L'enregistreur AVANT le moindre geste MESURÉ : ce qui n'est pas observé
+    // au moment où il apparaît ne se rattrape pas après coup.
     await poserAufzeichner(pageA);
     await poserAufzeichner(pageB);
 
-    const avantA = await pageA.evaluate(lireGrundlohn, MA_A);
-    const avantB = await pageB.evaluate(lireGrundlohn, MA_B);
-    o.mesure("transversal_avant_A", { ma: MA_A, valeur: avantA });
-    o.mesure("transversal_avant_B", { ma: MA_B, valeur: avantB });
-    o.ok(avantA != null && avantA !== "", `${MA_A} porte un Grundlohn lisible sur la PAGE A (lu: ${avantA})`);
-    o.ok(avantB != null && avantB !== "", `${MA_B} porte un Grundlohn lisible sur la PAGE B (lu: ${avantB})`);
-    if (avantA == null || avantB == null) { await pageB.close(); return; }
-
-    const cibleA = String(Number(String(avantA).replace(",", ".")) + 1);
-    const cibleB = String(Number(String(avantB).replace(",", ".")) + 1);
+    const cibleA = String(Number(avantA) + 1);
+    const cibleB = String(Number(avantB) + 1);
 
     // LE GESTE : les deux écritures partent EN MÊME TEMPS (Promise.all, deux
     // pages distinctes donc deux connexions réseau indépendantes) — chacune
@@ -280,27 +293,29 @@ export const probe = {
           `n°428 — le réglage que l'AUTRE session avait enregistré tient (${perdant.autre} lu: ${autre}, enregistré: ${perdant.autreCible})`);
       }
 
-      // ---------- SOL RENDU (Wortlaut 174+175) ----------
-      if (apresA !== String(avantA)) {
-        await ecrireGrundlohn(pageA, MA_A, avantA);
-        await o.attendre(2000);
-      }
+      // ---------- SOL RENDU (Wortlaut 174+175, n°431) ----------
+      // On repose la CONSTANTE, et SANS CONDITION : reposer une valeur déjà
+      // bonne ne coûte rien, et le « si ça a changé » d'avant ne voyait pas
+      // le cas où une voisine avait écrit entre la mesure et la restauration.
       // Ré-ouvrir la page pour restaurer B nécessite sa propre lecture
       // fraîche (la sonde ne suppose jamais qu'un onglet fermé peut encore
       // écrire) : on restaure les DEUX depuis PAGE A, qui vient de recharger.
-      if (apresB !== String(avantB)) {
-        await ecrireGrundlohn(pageA, MA_B, avantB);
-        await o.attendre(2000);
-      }
+      await ecrireGrundlohn(pageA, MA_A, avantA);
+      await o.attendre(2000);
+      await ecrireGrundlohn(pageA, MA_B, avantB);
+      await o.attendre(2000);
       await pageA.reload({ waitUntil: "domcontentloaded", timeout: 60000 });
       await o.attendre(2500);
       const pretSol = await naviStundenloehne(pageA, o, "sol");
       if (pretSol) {
-        const solA = await pageA.evaluate(lireGrundlohn, MA_A);
-        const solB = await pageA.evaluate(lireGrundlohn, MA_B);
-        o.mesure("transversal_sol_rendu", { A: solA, B: solB });
-        o.ok(solA === String(avantA), `sol rendu : ${MA_A} reprend son Grundlohn d'avant la sonde (lu: ${solA}, attendu: ${avantA})`);
-        o.ok(solB === String(avantB), `sol rendu : ${MA_B} reprend son Grundlohn d'avant la sonde (lu: ${solB}, attendu: ${avantB})`);
+        for (const [ma, praefix] of [[MA_A, "transversal_A"], [MA_B, "transversal_B"]]) {
+          await grundlohnSolZurueckgeben({
+            ma,
+            lire: (m) => pageA.evaluate(lireGrundlohn, m),
+            ecrire: (m, v) => ecrireGrundlohn(pageA, m, v),
+            attendre: (ms) => o.attendre(ms), o, praefix,
+          });
+        }
       }
     }
     await pageB.close();

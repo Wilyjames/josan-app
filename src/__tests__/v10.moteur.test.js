@@ -30,7 +30,7 @@ const {
   WORKER_MODELL, SCHLEUSE_D_MAX_MIN, workerWahl, CHARGE_BUDGET,
 } = await import("../../scripts/v10/moteur/logik.mjs");
 const { nimm, gib, pruefe } = await import("../../scripts/v10/moteur/schleuse.mjs");
-const { lege, einlesen } = await import("../../scripts/v10/moteur/ausgang.mjs");
+const { lege, einlesen, schliesse } = await import("../../scripts/v10/moteur/ausgang.mjs");
 const { liesRegister, schreibeEintrag, REGISTER } = await import("../../scripts/v10/greffier/register.mjs");
 
 beforeEach(() => {
@@ -244,7 +244,10 @@ describe("v10 · moteur KETTE — les pieces sont reellement cablees", () => {
     // abat le worker sans attendre 75 min. La borne de 75 min reste.
     expect(serie).toContain("AddMinutes(75)");
     expect(serie).toContain("claude-opus-5");
-    expect(serie).toContain('"schleuse-nimm" @("D", "serie")');
+    // 02.09 : la serie prend D par son nom ET donne son PID (le porteur reel,
+    // n°433 suite) — sinon le verrou portait le pid du node ephemere et
+    // passait pour orphelin des sa pose.
+    expect(serie).toContain('"schleuse-nimm" @("D", "serie", "$PID")');
     expect(serie).toContain("JOSAN-MOTEUR-BESOIN-DE-TOI");
     expect(serie).toContain("SetThreadExecutionState");
     // n363 : la classe BLOCKED existe dans logik.mjs — elle doit avoir son
@@ -531,9 +534,15 @@ describe("v10 · moteur KETTE — la Porte nomme ce qu'elle ne mesure pas (n373)
     expect(porte, "le mot trop grand a disparu de la marche").not.toContain("P7 SCHIRM (verdict production)");
   });
 
-  it("㉒ la question de doctrine est POSEE, pas tranchee : Q20 existe et reste ouverte", () => {
+  // 02.09 (f967935e) : Q20 est TRANCHEE par Wilfrid depuis le Wortlaut 180 (28.08),
+  // et son etiquette a ete rectifiee ce jour. Un test qui la figeait « OUVERTE »
+  // aurait rendu la Porte ROUGE pour une decision deja prise : il verifie
+  // desormais que le dossier existe, cite la decision, et nomme toujours
+  // la marche et l ecart en cause.
+  it("㉒ la question de doctrine Q20 existe, cite sa decision et nomme ce qu elle tranche", () => {
     const q20 = SRC("docs/AUTOPILOT/V10/FRAGEN/Q20.md");
-    expect(q20).toContain("ETAT : OUVERTE");
+    expect(q20, "l etat est TRANCHEE, pas OUVERTE").toContain("ETAT : TRANCHEE PAR WILFRID");
+    expect(q20, "la decision est citee du Wortlaut, jamais interpretee").toContain("Wortlaut, entree n°180");
     expect(q20, "elle nomme la marche en cause").toContain("--profil");
     expect(q20, "elle nomme l'ecart reserve").toContain("n371");
   });
@@ -545,14 +554,46 @@ describe("v10 · moteur KETTE — la Porte nomme ce qu'elle ne mesure pas (n373)
 //  la mesure se parallelise, le jugement reste seriel.
 // ============================================================
 describe("v10 · moteur UNIT — le parallelisme (Wortlaut 187)", () => {
-  it("㉑ le nombre de workers est TOUJOURS le plafond de Wilfrid — la RAM n'entre plus en compte", async () => {
-    const { wieVieleWorker, WORKER_MAX } = await import("../../scripts/v10/moteur/logik.mjs");
+  it("㉑ le plafond reste celui de Wilfrid (6) — et depuis le 02.09 la memoire borne ce qu'on AJOUTE", async () => {
+    const { wieVieleWorker, WORKER_MAX, zusatzNachSpeicher, SOCKEL_MB, WORKER_MB, BROWSER_MAX } =
+      await import("../../scripts/v10/moteur/logik.mjs");
     expect(WORKER_MAX).toBe(6);
-    // Decision du 28.08, verbatim : « je ne veux pas que la limite de la
-    // ram soit berucksictigt fai tjrs 6 revier e meme temps ». Le premier
-    // jet bornait par la memoire libre ; la decision l'a retire — la
-    // machine est dediee, TOUJOURS 6, quelle que soit la memoire lue.
+    // Le plafond ne bouge pas avec la memoire : c'est une borne, pas une mesure.
     for (const frei of [0, 1300, 5200, 7200, 64000]) expect(wieVieleWorker(frei)).toBe(6);
+    // Decision du 28.08 (« ignorer la RAM, toujours 6 ») REVISEE par Wilfrid
+    // le 02.09 sur mesure : 7,2 Go, 5 % libres, 124 ticks sur 142 sans ecran
+    // faute de memoire. Ce qu'on AJOUTE au pool se borne par la memoire libre,
+    // dans l'ordre de la lecon K-0183 : les navigateurs d'abord, la memoire ensuite.
+    expect(zusatzNachSpeicher({ freiMB: null, laufende: 2 }).zusatz, "memoire non lue : le plafond seul").toBe(4);
+    expect(zusatzNachSpeicher({ freiMB: 7000, browser: 0, laufende: 0 }).zusatz, "large : le plafond").toBe(6);
+    expect(zusatzNachSpeicher({ freiMB: SOCKEL_MB + 2 * WORKER_MB + 10, browser: 0, laufende: 1 }).zusatz, "deux places de plus").toBe(2);
+    expect(zusatzNachSpeicher({ freiMB: 380, browser: 0, laufende: 0 }).zusatz, "sous 512 Mo, meme sans navigateur : rien").toBe(0);
+    expect(zusatzNachSpeicher({ freiMB: 614, browser: 0, laufende: 0 }).zusatz, "K-0183 : zero navigateur peut mesurer sous le seuil").toBe(1);
+    expect(zusatzNachSpeicher({ freiMB: 6000, browser: BROWSER_MAX, laufende: 0 }).zusatz, "deux navigateurs : rien, meme au-dessus").toBe(0);
+    expect(zusatzNachSpeicher({ freiMB: 6000, browser: 1, laufende: 6 }).zusatz, "le pool est plein").toBe(0);
+  });
+
+  it("㉑bis le plan du pool respecte la borne memoire sans priver le jugement", async () => {
+    const { poolPlan, SOCKEL_MB, WORKER_MB } = await import("../../scripts/v10/moteur/logik.mjs");
+    const p = poolPlan({ konstateOffen: true, kandidatenReviere: ["R7", "R11", "R19", "R21", "R24"], freiMB: SOCKEL_MB + WORKER_MB + 5, browser: 0 });
+    expect(p.starten.filter((s) => s.typ === "urteil").length, "le correcteur est toujours demande").toBe(1);
+    expect(p.starten.filter((s) => s.typ === "revier").map((s) => s.revier), "une seule place pour un mesureur").toEqual(["R7"]);
+    const rien = poolPlan({ kandidatenReviere: ["R7", "R11"], freiMB: 6000, browser: 3 });
+    expect(rien.starten, "trois navigateurs vivants : on ne lance rien").toEqual([]);
+    expect(rien.speicher.gebremst).toBe(true);
+    const sans = poolPlan({ kandidatenReviere: ["R7", "R11"] });
+    expect(sans.starten.map((s) => s.revier), "memoire non lue : comme avant").toEqual(["R7", "R11"]);
+  });
+
+  it("㉑ter la limite HEBDOMADAIRE et l'API injoignable sont lues (02.09)", async () => {
+    const { deuteLimit, klassifiziereSortie } = await import("../../scripts/v10/moteur/logik.mjs");
+    const txt = "You've hit your weekly limit · resets Sep 2, 10pm (Europe/Berlin)";
+    const l = deuteLimit(txt);
+    expect(l.limit, "543 workers et 8 332 mesureurs l'ont recue sans etre compris").toBe(true);
+    expect(l.wiederUm).toEqual({ stunde: 22, minute: 0 });
+    expect(klassifiziereSortie({ code: 1, ausgabe: txt }).klasse).toBe("LIMIT");
+    expect(klassifiziereSortie({ code: 1, ausgabe: "API Error: Can't reach the API server (ENOTFOUND)" }).klasse).toBe("NETZ");
+    expect(klassifiziereSortie({ code: 1, ausgabe: "boum" }).klasse, "un vrai echec reste un echec").toBe("FEHLER");
   });
 
   it("㉒ deux Reviere de la MEME famille ne se jouent jamais ensemble", async () => {
@@ -834,7 +875,13 @@ describe("v10 · la Porte mesure ce qui a CHANGE (28.08)", () => {
     // rien et RECOPIE l'ancienne : sinon le prochain tick batirait son
     // perimetre sur un etat jamais prouve.
     expect(p).toContain("function seitLetztemGruen");
-    expect(p, "l'ancre ne vient que d'un VERTE").toMatch(/alt\.verdict === "VERTE"[\s\S]{0,80}commit_gruen/);
+    // 02.09 : l ancre est LUE quel que soit le verdict du dernier lauf. Un
+    // rouge ne la POSE jamais (ci-dessous), il la recopie : elle reste donc
+    // le dernier vert prouve. La condition « alt.verdict === VERTE » a la
+    // lecture la jetait des le premier rouge, et la Porte relisait TOUT
+    // (472 s d eslint mesurees ce jour) tant qu un vert n etait pas revenu.
+    expect(p, "la lecture de l ancre ne depend plus du verdict").not.toContain("return alt.verdict === \"VERTE\" &&");
+    expect(p, "seule une forme de SHA fait foi").toContain("/^[0-9a-f]{7,40}$/.test(alt.commit_gruen");
     expect(p, "un rouge recopie l'ancre precedente").toMatch(/rapport\.verdict === "VERTE"[\s\S]{0,900}alt\.commit_gruen/);
     // Le non-committe ET le non-suivi comptent : un fichier neuf jamais
     // ajoute a git est du code qui part quand meme en production.
@@ -1102,5 +1149,33 @@ describe("v10 · un catch muet est ce qui rend un defaut invisible (29.08)", () 
     // Et le calibrage avoue quand il n'a pas pu lire le dossier : sans
     // le texte, « max » ne peut plus se declencher (lohn, migration).
     expect(cli).toMatch(/dossier illisible/);
+  });
+});
+
+// ============================================================
+//  02.09 · CE QUI S'OUVRE AU ROUGE SE FERME AU VERT.
+//  La ronde ouvrait un constat a chaque rouge et ne fermait jamais au
+//  vert : quatre sondes vertes depuis 24 h et six clefs porte|<date>
+//  restaient ouvertes, chacune coutant un tick de jugement par passage.
+// ============================================================
+describe("v10 · ce qui s'ouvre au rouge se ferme au vert (02.09)", () => {
+  it("㊿ schliesse ne depose rien pour une clef fermee ou inconnue, et une cloture pour une clef ouverte", () => {
+    expect(schliesse("A", { schluessel: "schirm|inconnue", was: "x" }), "rien a fermer").toBe(false);
+    lege("A", { schluessel: "schirm|test-sonde", was: "la sonde test-sonde est ROUGE en production" });
+    einlesen();
+    expect(liesRegister("konstate").filter((e) => e.schluessel === "schirm|test-sonde").map((e) => e.art)).toEqual(["konstat"]);
+    expect(schliesse("A", { schluessel: "schirm|test-sonde", was: "verte au rejeu" }), "la clef est ouverte : cloture deposee").toBe(true);
+    expect(einlesen().versetzt).toBe(1);
+    expect(liesRegister("konstate").filter((e) => e.schluessel === "schirm|test-sonde").map((e) => e.art)).toEqual(["konstat", "clot"]);
+    expect(schliesse("A", { schluessel: "schirm|test-sonde", was: "encore" }), "fermee : plus rien a fermer").toBe(false);
+  });
+
+  it("㊿bis la ronde ferme elle-meme ses clefs schirm|, outil| et porte| quand la mesure revient verte", () => {
+    const ronde = readFileSync(join(RACINE, "scripts/v10/moteur/ronde.mjs"), "utf8");
+    expect(ronde, "la sonde verte ferme sa clef").toContain('schliesse("A", { schluessel: `schirm|${s.nom}`');
+    expect(ronde, "l'outil vert ferme sa clef").toContain('schliesse("C", { schluessel: `outil|${nom}`');
+    expect(ronde, "une clef stable pour la Porte, pas une par jour").toContain('"porte|rouge-au-rejeu"');
+    expect(ronde, "la Porte verte ferme la stable ET les anciennes datees").toContain("schliesseAlle(");
+    expect(ronde, "la ronde ne deploie toujours pas").not.toContain("--deploy");
   });
 });

@@ -30,6 +30,7 @@
 //     même grille resterait aussi muette pour le PROCHAIN clic.
 // ============================================================
 import { klickText, wartenAuf, wartenAufMenue } from "../../gemeinsam.mjs";
+import { grundlohnBasisHerstellen, grundlohnSolZurueckgeben } from "../semis-soll.mjs";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -217,11 +218,20 @@ export const probe = {
     o.ok(surStunden, "la section STUNDENLÖHNE JE MITARBEITER se rend");
     let avant = null, cible = null;
     if (surStunden) {
-      avant = await liesGrundlohn(page, MA_TEMOIN);
-      o.mesure("a13_grundlohn_avant", avant);
-      o.ok(avant != null && avant !== "", `${MA_TEMOIN} porte un Grundlohn lisible (lu: ${avant})`);
-      if (avant != null && avant !== "") {
-        cible = String(Number(String(avant).replace(",", ".")) + 1);
+      // n°431 — le témoin du Verlauf compare l'ANCIEN au NOUVEAU : si l'ANCIEN
+      // est le résidu d'une sonde voisine plutôt que la valeur canonique, la
+      // comparaison porte sur du sable et la sonde rougit pour la faute d'une
+      // autre. C'est exactement ce que K-0498 a mesuré en direct (« 19 -> 18 »
+      // attendu « 17 -> 18 »). On ÉTABLIT donc la base avant de mesurer.
+      const base = await grundlohnBasisHerstellen({
+        ma: MA_TEMOIN,
+        lire: (ma) => liesGrundlohn(page, ma),
+        ecrire: (ma, v) => ecrireGrundlohnAvecFocus(page, ma, v),
+        attendre: (ms) => o.attendre(ms), o, praefix: "a13",
+      });
+      avant = base.basis;
+      if (avant != null) {
+        cible = String(Number(avant) + 1);
         const ecrit = await ecrireGrundlohnAvecFocus(page, MA_TEMOIN, cible);
         o.ok(ecrit === cible, `le champ accepte la nouvelle valeur (lu: ${ecrit})`);
         await o.attendre(1500);
@@ -247,11 +257,13 @@ export const probe = {
       // ---------- SOL RENDU, et sa PROPRE trace ----------
       const surStunden2 = await naviStundenloehne(page, o);
       if (surStunden2) {
-        await ecrireGrundlohnAvecFocus(page, MA_TEMOIN, avant);
-        await o.attendre(1500);
-        const restaure = await liesGrundlohn(page, MA_TEMOIN);
-        o.mesure("a13_grundlohn_restaure", restaure);
-        o.ok(restaure === String(avant), `sol rendu : ${MA_TEMOIN} reprend son Grundlohn d'avant la sonde (lu: ${restaure})`);
+        // n°431 : vers la CONSTANTE, pas vers « avant ».
+        await grundlohnSolZurueckgeben({
+          ma: MA_TEMOIN,
+          lire: (ma) => liesGrundlohn(page, ma),
+          ecrire: (ma, v) => ecrireGrundlohnAvecFocus(page, ma, v),
+          attendre: (ms) => o.attendre(ms), o, praefix: "a13",
+        });
       }
       const surV2 = await naviVerlauf(page, o);
       if (surV2) {

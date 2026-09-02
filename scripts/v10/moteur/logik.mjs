@@ -113,10 +113,16 @@ export function buildKennungAusIndex(indexHtml) {
 //  dite ; sans heure, l'appelant attend par paliers.
 export function deuteLimit(text) {
   const t = String(text || "");
-  if (!/usage limit|rate limit|limit reached|out of.*(credits|usage)|hit your limit/i.test(t))
+  // 02.09 : le CLI dit aussi « You've hit your WEEKLY limit · resets Sep 2, 10pm »
+  // (543 workers et 8 332 mesureurs du 29.08 au 01.09, tous classes FEHLER :
+  // le mot « weekly » entre « your » et « limit » echappait au motif).
+  if (!/usage limit|rate limit|limit reached|out of.*(credits|usage)|hit your (?:\w+ )?limit|(?:daily|weekly|monthly) limit/i.test(t))
     return { limit: false };
   // « resets at 5pm », « resets at 17:00 », « try again at 5:30 PM »
-  const m = t.match(/(?:resets?|try again|available)\s+(?:at|after)\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/i);
+  // « resets Sep 2, 10pm (Europe/Berlin) » : la date optionnelle est sautee,
+  // l'heure est lue ; warteBisMs la prend aujourd'hui ou demain, et une
+  // limite plus lointaine se relit simplement au reveil suivant.
+  const m = t.match(/(?:resets?|try again|available)\s+(?:at|after)?\s*(?:[A-Za-z]{3,9}\.?\s+\d{1,2},?\s*)?(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/i);
   if (!m) return { limit: true, wiederUm: null };
   let h = +m[1];
   const min = +(m[2] || 0);
@@ -182,6 +188,10 @@ export function klassifiziereSortie({ code, ausgabe = "", stopGesetzt = false })
   if (statut.status === "OK" || code === 0) return { klasse: "OK" };
   if (/invalid api key|not logged in|authentication|token expired/i.test(ausgabe))
     return { klasse: "JETON", grund: "le jeton CLI est mort — drapeau sur le Bureau, reprise a la reconnexion" };
+  // 02.09 : l'API injoignable n'est ni un echec du dossier ni un jeton mort
+  // (41 workers du 01.09 : « Can't reach the API server (ENOTFOUND) »).
+  if (/can't reach the api server|ENOTFOUND|ECONNREFUSED|ECONNRESET|ETIMEDOUT|fetch failed|network error/i.test(ausgabe))
+    return { klasse: "NETZ", grund: "l'API est injoignable — on attend, rien n'est mis de cote" };
   return { klasse: "FEHLER" };
 }
 
@@ -242,6 +252,32 @@ export function wieVieleWorker(_freiMB, { max = WORKER_MAX } = {}) {
   return max;
 }
 
+//  LA BORNE MEMOIRE, RETABLIE (02.09) — decision de Wilfrid, REVISEE sur
+//  mesure. Sur 24 h : 142 ticks de mesure, 124 « memoire sous le seuil,
+//  aucun ecran », 135 « redispatch identique » ; 7,2 Go de RAM, 5 % libres,
+//  et la machine n'est pas dediee (Brave 1,3 Go). Le plafond de 6 reste le
+//  plafond ; ce qui change, c'est qu'on ne LANCE un mesureur que s'il
+//  pourra ouvrir un ecran. La lecon K-0183 (BAUJOURNAL) commande l'ordre
+//  de lecture : compter les navigateurs D'ABORD, lire la memoire ENSUITE —
+//  zero chrome.exe peut mesurer meme sous le seuil, deux ne le doivent
+//  pas meme au-dessus.
+export const SOCKEL_MB = 1024;            // ce que la machine garde (seuil K-0183 : ~1 Go)
+export const WORKER_MB = 600;             // un mesureur et son navigateur
+export const BROWSER_MAX = 2;             // au-dela, un lancement de plus les fait tomber ensemble
+export const OHNE_BROWSER_MIN_MB = 512;   // K-0183 a mesure vert a 614 Mo, zero navigateur
+
+/** Combien de mesureurs on peut AJOUTER a ceux qui tournent. Pur. */
+export function zusatzNachSpeicher({ freiMB = null, browser = null, laufende = 0, max = WORKER_MAX } = {}) {
+  const decke = Math.max(0, max - laufende);
+  if (!Number.isFinite(freiMB)) return { zusatz: decke, gebremst: false, grund: "memoire non lue — le plafond seul decide" };
+  if (Number.isFinite(browser) && browser >= BROWSER_MAX)
+    return { zusatz: 0, gebremst: decke > 0, grund: `${browser} navigateur(s) deja vivant(s) : un de plus les ferait tomber ensemble (K-0183)` };
+  let n = Math.floor((freiMB - SOCKEL_MB) / WORKER_MB);
+  if (n < 1 && browser === 0 && laufende === 0 && freiMB >= OHNE_BROWSER_MIN_MB) n = 1;
+  n = Math.max(0, Math.min(decke, n));
+  return { zusatz: n, gebremst: n < decke, grund: `${freiMB} Mo libres, ${Number.isFinite(browser) ? browser : "?"} navigateur(s) : ${n} place(s) sur ${decke}` };
+}
+
 /** Les Reviere qu'on peut AJOUTER a ceux qui tournent deja, dans la
  *  limite de `platz` places. Rend la liste, jamais une supposition :
  *  chaque refus a son motif, lisible au journal. */
@@ -290,8 +326,10 @@ export function poolPlan({
   derivenOffen = false,
   kandidatenReviere = [],  // Reviere non-SEC, dans l'ordre du danger
   max = WORKER_MAX,
+  freiMB = null,           // 02.09 : la memoire libre lue par la serie (null = non lue)
+  browser = null,          // 02.09 : les chrome.exe vivants, comptes par la serie
 } = {}) {
-  const nWorker = wieVieleWorker(0, { max });   // la RAM n'entre plus en compte (28.08)
+  const nWorker = wieVieleWorker(freiMB, { max });   // le plafond de Wilfrid, inchange
   let platz = nWorker - laufende.length;
   const starten = [];
   if (platz < 1) return { nWorker, platz: 0, starten };
@@ -306,12 +344,16 @@ export function poolPlan({
   //    de decider) comptent pour les exclusifs.
   const urteilPräsent = urteilLaeuft || starten.some((s) => s.typ === "urteil");
   const laufendeReviere = laufende.filter((w) => w.typ === "revier" && w.revier).map((w) => w.revier);
+  // 02.09 : la borne memoire ne touche que les MESUREURS qu'on ajoute — le
+  // correcteur n'est pas une place du pool, et il a deja ete decide ci-dessus.
+  const speicher = zusatzNachSpeicher({ freiMB, browser, laufende: laufendeReviere.length, max: nWorker - (urteilPräsent ? 1 : 0) });
+  platz = Math.min(platz, speicher.zusatz);
   const fürWahl = urteilPräsent ? [...laufendeReviere, "__urteil__"] : laufendeReviere;
   const schonBelegt = new Set(laufendeReviere);
   const frei = kandidatenReviere.filter((r) => !schonBelegt.has(r));
   const wahl = waehleReviere(frei, fürWahl, platz);
   for (const r of wahl.gewaehlt) starten.push({ typ: "revier", revier: r });
-  return { nWorker, platz: nWorker - laufende.length, starten, abgelehnt: wahl.abgelehnt };
+  return { nWorker, platz: nWorker - laufende.length, starten, abgelehnt: wahl.abgelehnt, speicher };
 }
 
 // ============================================================

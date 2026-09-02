@@ -36,3 +36,7 @@ supabase/.branches/
 tmp/
 # JOSAN MARATHON v6 — journal/flags locaux uniquement (jamais dans git)
 docs/AUTOPILOT/local/
+
+# 02.09 : les dossiers instruits sont REGENERES a chaque mesureur (greffier --dossier) ;
+# suivis par git, ils salissaient l arbre en permanence (225 commits « redispatch »).
+docs/AUTOPILOT/V10/INSTRUIT/
