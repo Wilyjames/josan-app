@@ -41,9 +41,24 @@ function liesLock(art) {
   try { return JSON.parse(readFileSync(p, "utf8")); } catch { return { seit: "illisible" }; }
 }
 
+/** LE PORTEUR VIT-IL ENCORE ? (n°433) `kill(pid, 0)` ne tue rien : il
+ *  demande. ESRCH = plus personne. EPERM = quelqu'un, hors de portee,
+ *  donc VIVANT. Toute autre reponse est un « je ne sais pas » — et un
+ *  doute ne libere jamais un verrou (voir schleuseVerdikt). */
+export function lebtProzess(pid) {
+  if (!Number.isFinite(pid) || pid <= 0) return null;
+  if (pid === process.pid) return true;
+  try { process.kill(pid, 0); return true; }
+  catch (e) {
+    if (e && e.code === "ESRCH") return false;
+    if (e && e.code === "EPERM") return true;
+    return null;
+  }
+}
+
 /** Le verdict, a l'instant : { frei, verwaist?, wer?, alterMin? }. */
-export function pruefe(art, jetztMs = Date.now()) {
-  return schleuseVerdikt(liesLock(art), jetztMs, REGELN[art].maxMin);
+export function pruefe(art, jetztMs = Date.now(), lebtPid = lebtProzess) {
+  return schleuseVerdikt(liesLock(art), jetztMs, REGELN[art].maxMin, lebtPid);
 }
 
 /** Prendre l'ecluse. Rend true si prise (ou reprise d'un verrou

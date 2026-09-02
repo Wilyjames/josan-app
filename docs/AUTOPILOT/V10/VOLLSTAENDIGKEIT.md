@@ -1,4 +1,4 @@
-# V10 · ÉTAT DE LA COMPLÉTUDE (généré le 2026-09-01)
+# V10 · ÉTAT DE LA COMPLÉTUDE (généré le 2026-09-02)
 
 Le garde énumère ce que la fusion doit revendiquer et le compare à la
 table de répartition (ZUTEILUNG.json). ROUGE tant qu'un élément est

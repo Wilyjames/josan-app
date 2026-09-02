@@ -1,20 +1,20 @@
 {
-  "joue_le": "2026-09-01T17:20:45.975Z",
+  "joue_le": "2026-09-02T08:22:41.451Z",
   "mode": "CONTROLE",
   "etapes": [
     {
       "nom": "P1 eslint (code livré, INTEGRAL)",
       "ok": true,
       "exit": 0,
-      "duree_s": 219,
+      "duree_s": 334,
       "queue": "[BABEL] Note: The code generator has deoptimised the styling of C:\\Users\\wilfr\\josan-app\\src\\legacy\\App.jsx as it exceeds the max of 500KB."
     },
     {
       "nom": "P2 vitest (suite complète)",
       "ok": false,
       "exit": 1,
-      "duree_s": 123,
-      "queue": "\u001b[36m \u001b[2m❯\u001b[22m src/modules/unterkunft/__tests__/n316-die-glocke-blieb-nach-der-miete-und-nach-dem-vertrag.test.js:\u001b[2m284:37\u001b[22m\u001b[39m\n    \u001b[90m282|\u001b[39m   it(\"⑫ AMONT — encaisser le solde fait sortir l'échéance du soll (règ…\n    \u001b[90m283|\u001b[39m     \u001b[35mconst\u001b[39m { v\u001b[33m,\u001b[39m z } \u001b[33m=\u001b[39m \u001b[35mawait\u001b[39m \u001b[34mdecor\u001b[39m()\u001b[33m;\u001b[39m\n    \u001b[90m284|\u001b[39m     \u001b[34mexpect\u001b[39m(\u001b[34mzahlungStatus\u001b[39m(z\u001b[33m,\u001b[39m \u001b[33mHEUTE\u001b[39m))\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[32m\"Überfällig\"\u001b[39m)\u001b[33m;\u001b[39m\n    \u001b[90m   |\u001b[39m                                     \u001b[31m^\u001b[39m\n    \u001b[90m285|\u001b[39m     const paye = await unterkunftZahlungRepository.erfassen(z.id, { be…\n    \u001b[90m286|\u001b[39m     \u001b[34mexpect\u001b[39m(\u001b[34mzahlungStatus\u001b[39m(paye\u001b[33m,\u001b[39m \u001b[33mHEUTE\u001b[39m))\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[32m\"Bezahlt\"\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯\u001b[22m\u001b[39m"
+      "duree_s": 143,
+      "queue": "\u001b[36m \u001b[2m❯\u001b[22m src/modules/kraftstoff/__tests__/n248-die-anerkannte-verlust-hatte-keine-tuer.test.js:\u001b[2m127:68\u001b[22m\u001b[39m\n    \u001b[90m125|\u001b[39m       \"un AUTRE Mitarbeiter garde son droit — la limite est par person…\n    \u001b[90m126|\u001b[39m     expect(belegverlustPruefung({ maId: MA, monat: \"2026-09\", verlauf …\n    \u001b[90m127|\u001b[39m       \"le mois SUIVANT rouvre le droit — la limite est mensuelle\").toB…\n    \u001b[90m   |\u001b[39m                                                                    \u001b[31m^\u001b[39m\n    \u001b[90m128|\u001b[39m   })\u001b[33m;\u001b[39m\n    \u001b[90m129|\u001b[39m\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯\u001b[22m\u001b[39m"
     }
   ],
   "verdict": "ROUGE",

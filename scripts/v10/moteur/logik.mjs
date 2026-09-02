@@ -67,13 +67,34 @@ export const RONDE_C_TAKT_MIN = 30;            // le calcul pur
 export const SCHLEUSE_D_MAX_MIN = 90;          // un worker (75) + marge : au-dela, VERWAIST
 export const SCHLEUSE_MESS_MAX_MIN = 15;       // un build+deploy tient en minutes, jamais plus
 
-export function schleuseVerdikt(inhalt, jetztMs, maxAlterMin) {
+// n°433 · UN FICHIER DE VERROU NE PROUVE PAS UN PORTEUR VIVANT.
+//  Mesure du 01.09 : le verrou CHROME etait tenu par `fahrer-23860`,
+//  pose 18 min plus tot ; le processus 23860 etait MORT, et l'ecluse
+//  repondait « tenue » parce qu'elle ne juge que l'AGE. Le tick suivant
+//  a attendu vingt-cinq minutes un navigateur que personne ne tenait —
+//  exactement le manque que l'ecluse existe pour empecher, pris par
+//  l'autre bout. Meme famille que le port ouvert du 17.08 : on demande
+//  au SERVICE, jamais au canal.
+//
+//  `lebtPid` est INJECTE : cette fonction reste pure et testable, la
+//  liveness vit dans schleuse.mjs avec les fichiers. Et le doute a un
+//  SENS CHOISI — seul un `false` explicite libere. Se tromper vers
+//  l'attente coute des minutes ; se tromper vers la reprise lance deux
+//  Chrome sur une machine qui n'en supporte qu'un.
+export function schleuseVerdikt(inhalt, jetztMs, maxAlterMin, lebtPid = null) {
   if (!inhalt) return { frei: true };
   const seit = Date.parse(inhalt.seit || "");
   if (!Number.isFinite(seit)) return { frei: true, verwaist: true, grund: "verrou illisible" };
   const alterMin = (jetztMs - seit) / 60000;
   if (alterMin > maxAlterMin)
     return { frei: true, verwaist: true, grund: `verrou de ${inhalt.wer || "?"} age de ${Math.round(alterMin)} min (max ${maxAlterMin})` };
+  if (typeof lebtPid === "function" && Number.isFinite(inhalt.pid)) {
+    let lebt = null;
+    try { lebt = lebtPid(inhalt.pid); } catch { lebt = null; }
+    if (lebt === false)
+      return { frei: true, verwaist: true,
+        grund: `verrou de ${inhalt.wer || "?"} tenu par un processus MORT (pid ${inhalt.pid}, pose il y a ${Math.round(alterMin)} min)` };
+  }
   return { frei: false, wer: inhalt.wer || "?", alterMin: Math.round(alterMin) };
 }
 
