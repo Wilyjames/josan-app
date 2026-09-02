@@ -105,7 +105,9 @@ export function zielErreichbar(n, who) {
   if (who.art !== "dispo") return true;
   const z = n.ziel;
   if (!z || !z.view) return true;
-  return (DISPO_ALLOW[who.drole] || DISPO_ALLOW.master || []).includes(z.view);
+  // Q06/Q41 (03.09) : un profil que la matrice ignore n hérite plus du menu du
+  // Master — sans droits déclarés, la cloche ne lui ouvre rien.
+  return (DISPO_ALLOW[who.drole] || []).includes(z.view);
 }
 
 /** A5 — livraison stricte : le destinataire matche `an` ET la notif le concerne.
@@ -131,7 +133,8 @@ export function sicheresZiel(n, who) {
   const z = (n && n.ziel) || null;
   if (!z || !who || who.art !== "dispo") return z;
   if (!z.view) return z;
-  const allow = DISPO_ALLOW[who.drole] || DISPO_ALLOW.master || [];
+  // Q06/Q41 (03.09) : plus de repli sur le menu du Master pour un profil inconnu.
+  const allow = DISPO_ALLOW[who.drole] || [];
   if (allow.includes(z.view)) return z;
   // n°156 : dernier recours = l'accueil DÉCLARÉ du profil (startAnsicht), plus
   // la première entrée d'une liste. STATS_BASE rend ce recours quasi théorique ;

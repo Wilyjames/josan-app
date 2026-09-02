@@ -107,6 +107,9 @@ export function todoFehler(t) {
   if (!x.besitzerRolle && !x.besitzerId) return "Empfänger (Rolle) wählen";
   if (x.besitzerRolle && !KOORD_ROLLEN.includes(x.besitzerRolle)) return "Unbekannte Rolle";
   if (x.prioritaet && !TODO_PRIO.includes(x.prioritaet)) return "Unbekannte Priorität";
+  // 03.09 (renvoi de la vague 2) : `selbstTodo` jetait une RangeError nue sur une
+  // échéance illisible — la date invalide mourait plus loin, sans nommer le champ.
+  if (x.deadline && Number.isNaN(new Date(x.deadline).getTime())) return "Bitte Datum wählen.";
   // « Une Aufgabe peut naitre avec un statut inconnu, et devient invisible
   // partout » (02.09.2026, agents). TODO_STATUS et TODO_QUELLE sont déclarés
   // quarante lignes plus haut et `todoStatus` les refuse une fois la tâche

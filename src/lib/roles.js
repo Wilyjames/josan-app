@@ -313,7 +313,10 @@ export function startAnsicht(drole){
   // ouvre son propre compte, le seul écran qui ne montre les affaires de
   // personne — et l'app y dit KEIN_PROFIL_TEXT.
   if(drole===KEIN_PROFIL)return "konto";
-  const allow=(istProfil(drole)?DISPO_ALLOW[drole]:null)||DISPO_ALLOW.master;
+  // Q06/Q41 · 03.09 (renvoi de la vague 2) : un drole que la matrice ignore ne
+  // reçoit plus le menu du Master par la bande — il rejoint KEIN_PROFIL.
+  const allow=istProfil(drole)?DISPO_ALLOW[drole]:null;
+  if(!allow)return "konto";
   const s=DROLE_START[drole];
   return (s&&allow.includes(s))?s:(allow[0]||"cockpit");}
 // ------------------------------------------------------------

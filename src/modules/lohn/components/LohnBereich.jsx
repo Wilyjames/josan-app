@@ -489,7 +489,8 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
           n'a ni `abzuege` ni `auszahlung`, et la clôture était le seul lecteur
           de cet écran à ne pas les voir. */}
       <MonatsAbschluss monat={mk} monatLabel={monthLabel(mk)} pruefung={pruefung}
-        lohnRes={resA} drole={drole} toast={toast} goto={goto} />
+        lohnRes={resA} drole={drole} toast={toast} goto={goto}
+        schreibRechte={(data && data.stammdaten && data.stammdaten.schreibrechte) || null} />
     </div>
   );
 }

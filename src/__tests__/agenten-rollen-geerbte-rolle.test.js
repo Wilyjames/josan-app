@@ -76,8 +76,10 @@ describe("ROLLEN · garde-fou du banc — la garde est bien celle-là", () => {
     expect(schreibRollen("plan", { plan: "nimportequoi" })).toEqual(DISPO_PLAN_SCHREIBT);
   });
 
-  it("SAIN — un profil inconnu retombe bien sur le menu du master (repli écrit)", () => {
-    expect(startAnsicht("gast")).toBe("datencenter");
+  // 03.09 (Q06/Q41) : ce qui était SAIN hier est devenu le défaut. Un profil
+  // inconnu n ouvre plus le Datencenter du Master, il ouvre son compte.
+  it("un profil inconnu ouvre son compte, pas le Datencenter du Master", () => {
+    expect(startAnsicht("gast")).toBe("konto");
   });
 });
 
@@ -97,8 +99,8 @@ describe("ROLLEN · A5 — le bord : ce n'est pas un profil, et la garde dit oui
     expect(darfSchreiben("plan", "teamleiter", ueber)).toBe(true);
   });
 
-  it("④ le repli du menu tient debout : un nom hérité rend un écran, pas une exception", () => {
-    expect(startAnsicht("constructor")).toBe("datencenter");
+  it("④ un nom hérité rend un écran, pas une exception — et cet écran est le compte", () => {
+    expect(startAnsicht("constructor")).toBe("konto");
   });
 
   it("⑤ la même question posée par la paie ne lève pas d'exception non plus", () => {

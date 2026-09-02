@@ -6,6 +6,9 @@
 import React from "react";
 import { C, css, FONT_STACK } from "../styles.js";
 import { LOGO } from "../lib/logo.js";
+// 03.09 (renvoi de la vague 2) : un NOM de chantier n est pas une adresse. Seul
+// point de passage autorise vers le carnet — il rend "" au lieu de deviner.
+import { baustellenAdresse } from "../lib/baustellen-adresse.js";
 import { LANG, tt, ttFor, LANGS, setActiveLang, activeLocale } from "../i18n.js";
 import { supabase } from "../supabase.js";
 import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso, zukunftAnker } from "../lib/dates.js";
@@ -4979,7 +4982,8 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
   // celui-ci, même concept, comparait à l'octet — la tournée partait de nulle
   // part pour un nom divergent.
   const startOf=(n)=>maByName(sd,n)?.start||"";
-  const endOf=(e)=>clean(week.blocks[e.block]?.addr)||clean(sd.baustellenAdr?.[e.baustelle])||e.baustelle;
+  // 03.09 : le repli `|| e.baustelle` envoyait le NOM du chantier au géocodeur.
+  const endOf=(e)=>clean(week.blocks[e.block]?.addr)||baustellenAdresse(sd.baustellenAdr,e.baustelle);
   // Start effectif = surcharge libre de la ligne, sinon adresse du Stammdaten
   const effStart=(k,n)=>{const m=manStart[k];return (m!=null&&m!=="")?m:startOf(n);};
   const recalcRow=async(k,n,e)=>{const s=effStart(k,n),z=endOf(e);if(!s||!z){setAkm(a=>({...a,[k]:null}));return;}const km=await distanceKm(s,z);setAkm(a=>({...a,[k]:km}));};

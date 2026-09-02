@@ -74,10 +74,12 @@ describe("R06 · garde-fou du banc — les lignes mesurées sont bien là", () =
   // plus dans App.jsx, elle n'y est pas. La ligne jumelle de
   // `notifications/logic.js` appartient à un autre module : le banc continue
   // de la mesurer telle qu'elle est.
-  it("le menu se calcule bien par repli sur la liste du Master", () => {
+  // 03.09 : le repli sur le menu du Master est SUPPRIME jusque dans la cloche.
+  it("le menu ne se replie plus sur la liste du Master, nulle part", () => {
     expect(APP).not.toContain("const allow=DISPO_ALLOW[drole]||DISPO_ALLOW.master;");
     expect(APP).toContain("const allow=ansichtenVon(drole);");
-    expect(NOTIF).toContain("DISPO_ALLOW[who.drole] || DISPO_ALLOW.master");
+    expect(NOTIF).not.toContain("DISPO_ALLOW.master");
+    expect(NOTIF).toContain("DISPO_ALLOW[who.drole] || []");
   });
   // 02.09.2026 — la forme sûre a cessé d'être une FORME recopiée d'un fichier
   // à l'autre : elle est devenue une AUTORITÉ, `roles.js#ansichtenVon`
@@ -115,13 +117,13 @@ describe("R06 · le repli d'un profil inconnu", () => {
     expect(allowVon(VERALTET).length).toBeLessThanOrEqual(STATS_BASE.length + 4);
   });
 
-  it.fails("③ l'app n'ouvre pas un profil inconnu sur l'écran d'accueil de l'Administrator", () => {
+  it("③ l’app n’ouvre pas un profil inconnu sur l’écran d’accueil de l’Administrator", () => {
     expect(startAnsicht(VERALTET)).not.toBe(DROLE_START.master);
   });
 
   // 02.09.2026 — décision de Wilfrid, les 245 : \`droleListe\` replie sur le
-  // profil VIDE. Cette preuve-là est réparée ; ①②③⑤ mesurent le repli du
-  // MENU (DISPO_ALLOW[inconnu] || DISPO_ALLOW.master), qui vit ailleurs.
+  // profil VIDE. 03.09 : ③ et ⑤ sont réparées à leur tour — le repli du
+  // MENU sur le Master a disparu de roles.js et de la cloche (Q06/Q41).
   it("④ un profil RENOMMÉ ne devient pas Administrator en silence", () => {
     // Règle métier : `droleListe` ne distingue pas « ce compte n'a aucun
     // rôle » (le compte fondateur) de « ce compte porte un rôle qui a
@@ -129,7 +131,7 @@ describe("R06 · le repli d'un profil inconnu", () => {
     expect(droleListe({ email: "alt@josan.de", drole: VERALTET })).not.toContain("master");
   });
 
-  it.fails("⑤ la cloche n'ouvre pas au profil inconnu une vue qu'aucun profil ne lui a donnée", () => {
+  it("⑤ la cloche n'ouvre pas au profil inconnu une vue qu'aucun profil ne lui a donnée", () => {
     const wer = { art: "dispo", drole: VERALTET };
     expect(zielErreichbar({ ziel: { view: "diagnose" } }, wer)).toBe(false);
   });
