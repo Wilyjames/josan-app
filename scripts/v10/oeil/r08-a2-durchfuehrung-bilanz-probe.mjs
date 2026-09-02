@@ -26,6 +26,14 @@ import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { homedir } from "node:os";
 import { chromePfad } from "../gemeinsam.mjs";
+import { nimmWennFrei, gib } from "../moteur/schleuse.mjs";
+
+// L'ECLUSE DU NAVIGATEUR (29.08) : un seul Chrome vit a la fois. Nom
+// unique par processus, jeton rendu meme si la sonde meurt mal.
+const MOI_CHROME = `r08-a2-bilanz-${process.pid}`;
+for (const ev of ["exit", "SIGINT", "SIGTERM"]) {
+  process.on(ev, () => { try { gib("CHROME", MOI_CHROME); } catch { /* la maison a disparu */ } });
+}
 
 const COFFRE = join(homedir(), "JosanV10", "rollen-konten.credential.xml");
 const MAIL = "p-rolle-einsatzleiter@josan-test.invalid";
@@ -70,6 +78,14 @@ async function setzeFeld(p, selecteur, valeur) {
 }
 
 const pw = geheimnis();
+{
+  const j = await nimmWennFrei("CHROME", MOI_CHROME, { pollMs: 10000, maxWartenMs: 20 * 60000 });
+  if (!j.genommen) {
+    throw new Error("PAS PU OUVRIR LE NAVIGATEUR : l'ecluse est tenue depuis "
+      + `${j.alterMin ?? "?"} min par ${j.wer ?? "un autre mesureur"}`
+      + ", et 20 min d'attente n'ont pas suffi. Rien n'est mesure plutot qu'une mesure fausse.");
+  }
+}
 const nav = await puppeteer.launch({
   executablePath: chromePfad(), headless: "new",
   args: ["--no-first-run", "--no-sandbox"], defaultViewport: { width: 1600, height: 1100 },
