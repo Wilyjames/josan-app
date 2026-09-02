@@ -28,7 +28,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
-import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, ACHSE , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART , optimierungVorschlag, optimierungenEinzeln, optimierungText , korrekturFaktor, korrekturText , benachrichtigungenBuendeln, benachrichtigungText , systematikText, distanzAnzeige , optimierungAnnehmen, optimierungAblehnen  , vorschlagFestschreiben , systematikOhnePersonenurteil , fahrtKostenTeilen, streckenSumme, KOSTEN_LABEL, KOSTEN_ART, lageText , baremWechselText , korrigiertePrognose, schluesselKonflikt , prognoseGegenRealitaet, ACHSEN_REIHENFOLGE , abweichungGrundText , fahrtPosten, summe , letzteAntwort, beantwortetAberOffen , bascheVergleich } from "../modules/einsatzsteuerung/logic.js";
+import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, istNamensPraefix, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, ACHSE , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART , optimierungVorschlag, optimierungenEinzeln, optimierungText , korrekturFaktor, korrekturText , benachrichtigungenBuendeln, benachrichtigungText , systematikText, distanzAnzeige , optimierungAnnehmen, optimierungAblehnen  , vorschlagFestschreiben , systematikOhnePersonenurteil , fahrtKostenTeilen, streckenSumme, KOSTEN_LABEL, KOSTEN_ART, lageText , baremWechselText , korrigiertePrognose, schluesselKonflikt , prognoseGegenRealitaet, ACHSEN_REIHENFOLGE , abweichungGrundText , fahrtPosten, summe , letzteAntwort, beantwortetAberOffen , bascheVergleich } from "../modules/einsatzsteuerung/logic.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
@@ -3142,14 +3142,26 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         if(a){simAn(a);return;}
       }
     }
+    // n°423 : un nom en cours de frappe (préfixe d'un nom connu) ne passe pas
+    // la porte — il n'est pas encore quelqu'un. Le champ (StabilesFeld) garde
+    // le texte tapé ; la porte juge le nom complet, une fois.
+    if(f==="gemeldet"&&clean(v)&&istNamensPraefix(data.stammdaten,v))return;
     const e=zellenEntscheidung({zelle,feld:f,wert:v,stammdaten:data.stammdaten,
       tuer:(ma,funktion,name)=>tuer(ma,dayDate(week.monday,d),funktion,name),
       funktion:zelle.funktion,nurLesen});
     if(!e.erlaubt){const txt=zellenRefusText(e,tt,dateLabel);if(txt)toast(txt,"err");return;}
-    if(e.entfernt)meldeEntfernt(bi,pi,d,e.entfernt);
+    // n°422 (K-0263, confirmé à l'écran le 29.08) : la pose d'un nom au plan
+    // — et son retrait — n'écrivaient AUCUNE ligne au Verlauf. La rubrique A13
+    // (la trace) l'exige : qui a mis qui, où, quel jour.
+    const spurBaustelle=()=>{const b=week.blocks[bi];return (b&&(b.titles[d]||b.titles.find(Boolean)))||"—";};
+    if(e.entfernt){meldeEntfernt(bi,pi,d,e.entfernt);
+      logEreignis({domaene:"plan",aktion:"schicht_entfernt",ref:week.tag,vorher:e.entfernt,nachher:null,
+        details:{woche:week.tag,block:bi,tag:d,baustelle:spurBaustelle(),funktion:zelle.funktion||null}}).catch(()=>{});}
     if(e.zugewiesen){const key=`${week.tag}:${bi}:${d}:${e.zugewiesen}`;
+      logEreignis({domaene:"plan",aktion:"schicht_zugewiesen",ref:week.tag,vorher:zelle.gemeldet||null,nachher:e.zugewiesen,
+        details:{woche:week.tag,block:bi,tag:d,baustelle:spurBaustelle(),funktion:zelle.funktion||null}}).catch(()=>{});
       if(!zuweisNotifiziert.current.has(key)){zuweisNotifiziert.current.add(key);
-        const b=week.blocks[bi];const baustelle=(b&&(b.titles[d]||b.titles.find(Boolean)))||"—";
+        const baustelle=spurBaustelle();
         melde(schichtZuweisungNotif(e.zugewiesen,baustelle,{wi,weekTag:week.tag,block:bi,tag:d}));}}
     (f==="auto"?mutAuto:mut)(w=>{Object.assign(w.blocks[bi].pers[pi].perDay[d],e.patch);});};
   const delP=(bi,pi,d)=>{
@@ -3747,7 +3759,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               return(<tr key={pi}>
                 <td><select className="k2-in cell" value={pd.funktion} onChange={e=>setP(bi,pi,d,"funktion",e.target.value)}>
                   <option value="">{tt("— Funktion —")}</option>{[...new Set([pd.funktion,...FUNKTIONEN])].filter(Boolean).map(f=><option key={f}>{f}</option>)}</select>{isSakraFn(pd.funktion)&&<span className="sakra-chip">⭐</span>}</td>
-                <td><input list="k2-manames" className={"k2-in cell"+(bstFarbe?" bst-nm-"+bstFarbe:"")} title={bstFarbe==="gruen"?tt("bestätigt"):bstFarbe==="orange"?tt("unsicher / neu zu bestätigen"):bstFarbe==="rot"?tt("nicht bestätigt"):""} value={pd.gemeldet||""} placeholder={tt("Name …")} onChange={e=>setP(bi,pi,d,"gemeldet",e.target.value)}/>{auslChip(nmC)}{ruheChip(nmC,week.tag,d)}{noteChip(nmC,pd)}{a&&<span className="wchip red">{a}!</span>}{dbl&&<span className="wchip amber" title={tt("Am selben Tag mehrfach eingeplant")+": "+dblWo}>{tt("Doppel:")} {dayCount[pd.gemeldet+"|"+d]}{tt("×")}</span>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</td>
+                <td><StabilesFeld list="k2-manames" className={"k2-in cell"+(bstFarbe?" bst-nm-"+bstFarbe:"")} title={bstFarbe==="gruen"?tt("bestätigt"):bstFarbe==="orange"?tt("unsicher / neu zu bestätigen"):bstFarbe==="rot"?tt("nicht bestätigt"):""} value={pd.gemeldet||""} placeholder={tt("Name …")} onChange={e=>setP(bi,pi,d,"gemeldet",e.target.value)}/>{auslChip(nmC)}{ruheChip(nmC,week.tag,d)}{noteChip(nmC,pd)}{a&&<span className="wchip red">{a}!</span>}{dbl&&<span className="wchip amber" title={tt("Am selben Tag mehrfach eingeplant")+": "+dblWo}>{tt("Doppel:")} {dayCount[pd.gemeldet+"|"+d]}{tt("×")}</span>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</td>
                 <td><input list="k2-manames" className="k2-in cell" value={pd.abgerechnet||""} placeholder={tt("wie gemeldet")} onChange={e=>setP(bi,pi,d,"abgerechnet",e.target.value)}/></td>
                 {/* Wortlaut 45bis : LA COLONNE UNTERKUNFT — remontée automatique
                     du module, setzen manuel par jour et par homme. Choisir un

@@ -287,6 +287,12 @@ export async function sSet(rohKey,val){const key=echteKey(rohKey);
       // vrai 401 est reparti seul, sans que personne ne le revoie. Ce qu'une
       // session morte a refusé attend désormais une reconfirmation explicite
       // (`ausstandBestaetigen`) ; ce qu'un tunnel a retenu repart seul, comme avant.
+      // n°416 (K-0263, mesuré en production) : un BINAIRE (file:/foto:) ne
+      // passe ni par la file ni par le miroir — hors ligne, il était perdu en
+      // silence pendant que sa métadonnée, elle, repartait : une carte de
+      // document sans fichier derrière. Ce qui ne peut pas attendre ne fait
+      // pas semblant : l'appelant reçoit l'erreur, et n'écrit pas la suite.
+      if(SPIEGEL_AUS(key)){console.warn("[storage] Datei nicht gesendet — kann nicht warten:",key);throw e;}
       ausstandMerken(key,json,tot?"sitzung":"netz");
       spiegel(key,json);   // l'écran garde ce que l'utilisateur vient de saisir
     }

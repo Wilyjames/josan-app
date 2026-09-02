@@ -56,6 +56,9 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen }) {
   // Bloc 9 (mission 48) : les 4 types nommés par la mission existent
   // toujours au catalogue — idempotent, n'ajoute que les manquants.
   useEffect(() => { vw.standardTypenSicherstellen && vw.standardTypenSicherstellen().catch(() => {}); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // n°403 : ce que state:verwaltung porte encore de sensible part dans la
+  // Personalakte — idempotent, joué par les rôles qui ouvrent cet écran.
+  useEffect(() => { vw.personalakteTrennen && vw.personalakteTrennen().catch(() => {}); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   // Bloc 9 : « Ajoute des alertes avant expiration » — cloche dédupliquée
   // (id déterministe par document+échéance) vers le canal Verwaltung dès
   // qu'un document entre dans sa fenêtre d'avertissement (warnungTage).
@@ -362,15 +365,20 @@ function MaDokumente({ vw, maId, mitarbeiter, toast }) {
   // que le premier était en vol. Une garde `dokBusy` : le bouton se
   // désactive à l'envoi et ne revient qu'après la réponse.
   const [dokBusy, setDokBusy] = useState(false);
+  // n°420 a montré la limite d'une garde par état : deux clics dans le même
+  // tour de pile la traversent. La garde est un ref, synchrone ; l'état ne
+  // sert qu'au rendu du bouton.
+  const dokLaeuft = useRef(false);
   const speichernDok = async () => {
-    if (dokBusy) return;
+    if (dokLaeuft.current) return;
+    dokLaeuft.current = true;
     setDokBusy(true);
     try {
       await vw.dokumentSpeichern({ ...form, mitarbeiterId: maId });
       toast && toast("✓ " + tt("Dokument gespeichert"));
       setForm(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
-    finally { setDokBusy(false); }
+    finally { dokLaeuft.current = false; setDokBusy(false); }
   };
   const loeschen = async (id) => {
     // n°360 (famille n°328/n°326, file v6 l.246) : la question DIT sur quoi

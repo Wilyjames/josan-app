@@ -6,7 +6,7 @@
 //  QR quand le Manager n'est pas là (selbst=true → il est notifié).
 //  Modèle d'UX : MaterialAktionSheet (mobile-first, fermeture après Buchung).
 // ============================================================
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { saveFile } from "../../../lib/files.js";
@@ -34,7 +34,13 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
   const fsAkte = (fp.fuehrerscheine || {})[ma?.id];   // la fiche porte la DATE
   const fs = fuehrerscheinStatus(fsAkte);             // le statut porte l'ÉTAT
 
+  // n°420 (K-0263, mesuré en production) : deux clics dans le MÊME tour de
+  // pile JS créaient DEUX protokolle — `busy` est un état React, posé APRÈS
+  // le rendu, donc invisible au second clic. La garde doit être synchrone.
+  const laeuft = useRef(false);
   const speichern = async () => {
+    if (laeuft.current) return;
+    laeuft.current = true;
     setBusy(true);
     try {
       if (!unterschrift) throw new Error("Unterschrift auf dem Telefon ist Pflicht");
@@ -46,7 +52,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
       toast && toast("✓ " + (art === "uebernahme" ? tt("Fahrzeug übernommen — Protokoll unterschrieben") : tt("Fahrzeug zurückgegeben — Protokoll unterschrieben")));
       onClose && onClose();
     } catch (e) { toast && toast(tt(e.message), "err"); }
-    setBusy(false);
+    finally { laeuft.current = false; setBusy(false); }
   };
 
   return (

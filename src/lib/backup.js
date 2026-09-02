@@ -12,7 +12,7 @@ import { sGet, sSet } from "./storage.js";
 // Sidecars state:* connus (miroir des *_KEY des modules). Un state:* inconnu
 // (nouveau module) n'est pas perdu : sammleBackup complète avec plan:* + app:*.
 export const STATE_KEYS = [
-  "state:abschluss", "state:anschlaege", "state:anschlag_lesungen", "state:antraege",
+  "state:abschluss", "state:personalakte", "state:anschlaege", "state:anschlag_lesungen", "state:antraege",
   "state:anwesen", "state:baustelle_delete_audit", "state:baustellenfotos", "state:brett", "state:brettack",
   "state:conf", "state:conf2", "state:dateien_status", "state:dispomsgs", "state:dispoprofiles",
   "state:elkontrolle", "state:erinner", "state:eventlog", "state:eventlog_archiv", "state:finanzen", "state:fuelreq", "state:fuelwk",
@@ -111,6 +111,7 @@ const RESET_DEFAULTS = {
   "state:statistik": { zuordnungen: {}, eigeneKosten: [] },
   "state:tankbelegzuordnung": {}, "state:verf": {},
   "state:chatindex": [], "state:fileindex": [],
+  "state:personalakte": { dokumente: {}, medizinischZugriffe: [] },   // n°403 : fichiers, notes, accès médicaux — à part
   "state:verwaltung": { dokumentTypen: [], maDokumente: [], schulungen: [], kostenPositionen: [], urlaubKonto: {}, maFunktionen: {}, medizinischZugriffe: [], psaArtikel: [], psaBestellungen: [] },
   "state:wa": {}, "state:warueck": [],
 };

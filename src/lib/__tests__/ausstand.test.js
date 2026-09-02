@@ -97,7 +97,9 @@ describe("Écrire quand le réseau est tombé", () => {
     // qui attendait — y compris les saisies des autres écrans.
     const S = await laden();
     U.zustand.offline = true;
-    await S.sSet("file:foto-1", { data: "x".repeat(500) });
+    // n°416 (02.09) : un binaire qui ne peut pas attendre ne fait plus semblant —
+    // il JETTE, et il n entre toujours pas dans la file.
+    await expect(S.sSet("file:foto-1", { data: "x".repeat(500) })).rejects.toThrow();
     await S.sSet("state:plan", { woche: "KW33" });
     expect(S.ausstehendeSchreibungen().map((x) => x.key),
       "seul l'état métier attend").toEqual(["state:plan"]);

@@ -431,7 +431,8 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
     setBusy(true);
     try {
       const m = (mitarbeiter || []).find((x) => x.id === mitarbeiterId) || null;
-      await zuordnen({ fahrzeugId: f.id, mitarbeiterId: mitarbeiterId || null, mitarbeiterName: m ? m.name : null, akteur });
+      // n°405 : l'écran dit ce qu'il a vu — le conducteur au moment du geste.
+      await zuordnen({ fahrzeugId: f.id, mitarbeiterId: mitarbeiterId || null, mitarbeiterName: m ? m.name : null, akteur, erwartetMaId: f.mitarbeiterId || null });
       toast && toast("✓ " + tt("Zuordnung gespeichert"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
     setBusy(false);

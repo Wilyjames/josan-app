@@ -116,8 +116,14 @@ export function fahrzeugFehler(f, vorhandene = []) {
 //  nouvelle si un MA est nommé. Pure : retourne le nouveau tableau.
 export function zuordnungenAktualisiert(zuordnungen, neu, jetztIso) {
   const { fahrzeugId, mitarbeiterId, mitarbeiterName } = neu || {};
+  // n°417 (K-0263, mesuré en production le 29.08) : la fermeture d'une période
+  // ouverte n'était qu'un `bis` posé sur l'entrée existante — l'Historie
+  // affichait, après un retrait, STRICTEMENT le même « qui · quand » qu'avant.
+  // Le geste qui ferme (retrait, ou nouvelle assignation) laisse désormais sa
+  // marque : beendetVon / beendetAm, lus par herkunftText.
+  const beendet = { beendetVon: (neu && neu.zugeordnetVon) || "", beendetAm: jetztIso };
   const zu = (zuordnungen || []).map((z) =>
-    z.fahrzeugId === fahrzeugId && !z.bis ? { ...z, bis: jetztIso } : z);
+    z.fahrzeugId === fahrzeugId && !z.bis ? { ...z, bis: jetztIso, ...beendet } : z);
   // Comme zuordnungMitPeriode : on repart du rec fourni au lieu de le
   // reconstruire, sinon zugeordnetVon / zugeordnetAm sont perdus et la
   // Zuordnung n'a plus d'auteur (Wortlaut : nom + date sur toute Zuordnung).

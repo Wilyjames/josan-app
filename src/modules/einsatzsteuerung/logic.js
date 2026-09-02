@@ -53,6 +53,21 @@ export function maSuchen(sd, name) {
   return ((sd && sd.mitarbeiter) || []).filter((m) => m && norm(m.name) === n);
 }
 
+/** n°423 (K-0263, mesuré en production) : un nom tapé CARACTÈRE PAR CARACTÈRE
+ *  était refusé à chaque touche (« P kann nicht eingeplant werden ») et le
+ *  champ contrôlé revenait vide — seule la sélection dans la liste passait.
+ *  Un texte qui est le DÉBUT d'un nom connu n'est pas un inconnu : c'est
+ *  quelqu'un qu'on est en train d'écrire. Vrai si `text` est un préfixe
+ *  strict (insensible à la casse) d'au moins un nom des Stammdaten. */
+export function istNamensPraefix(sd, text) {
+  const n = norm(text);
+  if (!n) return false;
+  return ((sd && sd.mitarbeiter) || []).some((m) => {
+    const name = m && norm(m.name);
+    return !!name && name !== n && name.startsWith(n);
+  });
+}
+
 export function maNachId(sd, id) {
   const i = clean(id);
   if (!i) return null;

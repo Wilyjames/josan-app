@@ -76,9 +76,12 @@ describe("n°402 — deux bascules font deux bascules", () => {
 describe("n°401 — un seul « Speichern » en vol à la fois", () => {
   it("⑤ KETTE — la garde busy existe et désactive le bouton", () => {
     expect(JSX).toContain("const [dokBusy, setDokBusy] = useState(false);");
-    expect(JSX).toContain("if (dokBusy) return;");
+    // n°420 a montré qu'un état React ne garde pas contre deux clics dans le
+    // même tour de pile : la garde est un ref, synchrone ; l'état sert au bouton.
+    expect(JSX).toContain("const dokLaeuft = useRef(false);");
+    expect(JSX).toContain("if (dokLaeuft.current) return;");
     expect(JSX).toContain("onClick={speichernDok} disabled={dokBusy}");
-    expect(JSX, "la garde se relâche toujours, même sur erreur").toContain("finally { setDokBusy(false); }");
+    expect(JSX, "la garde se relâche toujours, même sur erreur").toContain("finally { dokLaeuft.current = false; setDokBusy(false); }");
   });
 });
 

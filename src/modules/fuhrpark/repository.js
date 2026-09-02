@@ -153,13 +153,25 @@ const kv = {
   /** Zuordnung véhicule ↔ MA — HISTORISÉE (miroir du trigger serveur) :
    *  la période ouverte est close, une nouvelle s'ouvre si un MA est
    *  nommé ; mitarbeiterId null = véhicule freigegeben. */
-  async zuordnen({ fahrzeugId, mitarbeiterId, mitarbeiterName, akteur }) {
+  async zuordnen({ fahrzeugId, mitarbeiterId, mitarbeiterName, akteur, erwartetMaId }) {
     const S = norm(await sGet(FUHRPARK_KEY, null));
     const f = S.fahrzeuge.find((x) => x.id === fahrzeugId);
     if (!f) throw new Error("Fahrzeug nicht gefunden");
     const neuId = mitarbeiterId || null;
     if ((f.mitarbeiterId || null) === neuId)
       return { fahrzeugId, mitarbeiterId: neuId }; // rien à faire (comme le trigger)
+    // n°405 (K-0263, mesuré en production, deux sessions à 2 ms d'écart) : la
+    // seconde écriture recouvrait la première APRÈS sa collision CAS, et les
+    // deux écrans disaient « Zuordnung gespeichert ». L'écran dit désormais
+    // ce qu'il a VU (erwartetMaId) ; si le véhicule a changé de mains entre
+    // temps — la relecture sur état frais le montre — on refuse, en nommant.
+    if (erwartetMaId !== undefined && (f.mitarbeiterId || null) !== (erwartetMaId || null)) {
+      const offen = (S.zuordnungen || []).find((z) => z.fahrzeugId === fahrzeugId && !z.bis);
+      const wer = (offen && offen.mitarbeiterName) || f.mitarbeiterId || null;
+      throw new Error(wer
+        ? `Fahrzeug wurde inzwischen ${wer} zugeordnet — bitte neu laden und erneut wählen`
+        : "Fahrzeug wurde inzwischen freigegeben — bitte neu laden und erneut wählen");
+    }
     // DÉCISION WILFRID 07.08 (JOSAN-P1-033) : pas de Zuordnung sans permis
     // valable — même verrou que la Zuordnung par période et que la remise
     // des clés. Retirer (neuId null) reste toujours permis.

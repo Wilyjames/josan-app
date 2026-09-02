@@ -55,10 +55,14 @@ export function herkunftDatum(ts) {
 export function herkunftText(rec) {
   const { name, ts } = herkunft(rec);
   const datum = herkunftDatum(ts);
-  if (!name && !datum) return "";
-  if (!datum) return name;
-  if (!name) return datum;
-  return `${name} · ${datum}`;
+  const anfang = !name && !datum ? "" : !datum ? name : !name ? datum : `${name} · ${datum}`;
+  // n°417 : une période FERMÉE dit aussi qui l'a fermée, et quand — sinon le
+  // retrait est invisible dans l'Historie (même libellé qu'avant le geste).
+  const bv = rec && rec.beendetVon ? String(rec.beendetVon).trim() : "";
+  const bd = rec && rec.beendetAm ? herkunftDatum(rec.beendetAm) : "";
+  if (!bv && !bd) return anfang;
+  const ende = `beendet: ${[bv, bd].filter(Boolean).join(" · ")}`;
+  return anfang ? `${anfang} · ${ende}` : ende;
 }
 
 /** Idem, préfixé du verbe métier — « Zugeordnet von Anna Muster · 24.07.2026 ». */

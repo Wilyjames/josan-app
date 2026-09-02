@@ -46,6 +46,16 @@ const kategorieOderSonstiges = (k) =>
   (DOKUMENT_KATEGORIEN.includes(k) ? k : "sonstiges");
 
 export const VERWALTUNG_KEY = "state:verwaltung";
+// n°403 (K-0166, 29.08 ; décision de Wilfrid du 02.09) — LA PORTE ÉCRAN N'EST
+// PAS LA PORTE RÉSEAU. Un rôle kraftstoff lisait et écrivait state:verwaltung
+// par REST alors que le menu lui cache « Dokumente & Scheine » et « Medizin.
+// Unterlagen ». Fermer state:verwaltung casserait le Einsatzplan, la Paie, la
+// vue du Mitarbeiter, le Teamleiter et le GF-Cockpit (tous lisent maDokumente
+// pour la planification). La PERSONALAKTE — les fichiers, les notes et le
+// journal des accès médicaux (Art. 9 DSGVO) — vit donc dans SA clé, fermée par
+// RLS (migration 20260902140000_n403_personalakte.sql) ; state:verwaltung ne
+// garde des documents que ce qui sert à planifier : type, dates, statut.
+export const PERSONALAKTE_KEY = "state:personalakte";
 
 export function verwaltungBackend() {
   if (DEMO) return "kv";
@@ -67,6 +77,42 @@ const LEER = {
   psaArtikel: [], psaBestellungen: [],
 };
 const norm = (s) => ({ ...LEER, ...(s || {}) });
+
+// ---------- n°403 : la Personalakte, à part ----------
+/** Ce qui, d'un document, ne sert PAS à planifier : le fichier, son nom, la note. */
+const SENSIBEL = ["dateiId", "fname", "notiz"];
+const LEERE_AKTE = () => ({ dokumente: {}, medizinischZugriffe: [] });
+/** Rend la Personalakte, ou null quand elle est hors de portée (RLS : la ligne
+ *  n'est simplement pas rendue — pas un 401, pas une session morte). */
+async function akteLesen() {
+  try {
+    const A = await sGet(PERSONALAKTE_KEY, null);
+    if (!A || typeof A !== "object") return null;
+    return { dokumente: A.dokumente && typeof A.dokumente === "object" ? A.dokumente : {},
+      medizinischZugriffe: Array.isArray(A.medizinischZugriffe) ? A.medizinischZugriffe : [] };
+  } catch { return null; }
+}
+/** La lecture que l'écran reçoit : les documents publics, complétés de leur
+ *  part sensible quand la Personalakte est lisible. */
+function zusammenfuehren(S, A) {
+  if (!A) return { ...S, medizinischZugriffe: Array.isArray(S.medizinischZugriffe) ? S.medizinischZugriffe : [] };
+  const maDokumente = (S.maDokumente || []).map((d) => {
+    const s = A.dokumente[d.id];
+    if (!s) return d;
+    const { pruefungNotiz, ...rest } = s;
+    const pruefung = pruefungNotiz != null && d.pruefung ? { pruefung: { ...d.pruefung, notiz: pruefungNotiz } } : {};
+    return { ...d, ...rest, ...pruefung };
+  });
+  const zugriffe = A.medizinischZugriffe.length ? A.medizinischZugriffe : (S.medizinischZugriffe || []);
+  return { ...S, maDokumente, medizinischZugriffe: zugriffe };
+}
+/** Un document sans sa part sensible — ce que state:verwaltung garde. */
+function ohneSensibles(d) {
+  const o = { ...d };
+  for (const k of SENSIBEL) delete o[k];
+  if (o.pruefung && o.pruefung.notiz != null) { const { notiz, ...p } = o.pruefung; void notiz; o.pruefung = p; }
+  return o;
+}
 const zahl = (v) => (v == null || String(v) === "" ? null : +v);
 // Statuts de Bestellung admissibles à la saisie (la livraison passe par liefern).
 const PSA_STATUS_SET = new Set(["offen", "bestellt"]);
@@ -76,7 +122,33 @@ const PSA_STATUS_SET = new Set(["offen", "bestellt"]);
 // ============================================================
 const kv = {
   async uebersicht() {
-    return norm(await sGet(VERWALTUNG_KEY, null));
+    // n°403 : la Personalakte complète la lecture quand elle est lisible.
+    return zusammenfuehren(norm(await sGet(VERWALTUNG_KEY, null)), await akteLesen());
+  },
+
+  /** n°403 — LE DÉMÉNAGEMENT, idempotent : ce que state:verwaltung porte
+   *  encore de sensible (fichiers, notes, accès médicaux) passe dans la
+   *  Personalakte, et state:verwaltung ne garde que le planifiable. Appelé au
+   *  montage de l'écran Verwaltung (rôles habilités) ; la migration SQL fait le
+   *  même geste côté serveur pour ce qui dormait déjà en production. */
+  async personalakteTrennen() {
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const sensibleDocs = (S.maDokumente || []).filter((d) => d && (SENSIBEL.some((k) => d[k] != null) || (d.pruefung && d.pruefung.notiz != null)));
+    const zugriffe = Array.isArray(S.medizinischZugriffe) ? S.medizinischZugriffe : [];
+    if (!sensibleDocs.length && !zugriffe.length) return { verschoben: 0 };
+    const A = (await akteLesen()) || LEERE_AKTE();
+    const dokumente = { ...A.dokumente };
+    for (const d of sensibleDocs) {
+      const teil = {};
+      for (const k of SENSIBEL) if (d[k] != null) teil[k] = d[k];
+      if (d.pruefung && d.pruefung.notiz != null) teil.pruefungNotiz = d.pruefung.notiz;
+      dokumente[d.id] = { ...(dokumente[d.id] || {}), ...teil };
+    }
+    const bekannt = new Set(A.medizinischZugriffe.map((z) => z && z.id));
+    await sSet(PERSONALAKTE_KEY, { ...A, dokumente,
+      medizinischZugriffe: [...zugriffe.filter((z) => z && !bekannt.has(z.id)), ...A.medizinischZugriffe] });
+    await sSet(VERWALTUNG_KEY, { ...S, medizinischZugriffe: [], maDokumente: (S.maDokumente || []).map(ohneSensibles) });
+    return { verschoben: sensibleDocs.length + zugriffe.length };
   },
 
   // ---------- Dokumenttypen (catalogue) ----------
@@ -167,11 +239,15 @@ const kv = {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const fehler = dokumentFehler(dok);
     if (fehler) throw new Error(fehler);
+    // n°403 : ce qui sert à planifier reste ici ; le fichier, son nom et la
+    // note partent dans la Personalakte (voir SENSIBEL).
     const felder = {
       mitarbeiterId: dok.mitarbeiterId,
       typId: dok.typId,
       ausgestelltAm: dok.ausgestelltAm || null,
       ablaufAm: dok.ablaufAm || null,
+    };
+    const sensibel = {
       dateiId: dok.dateiId || null,
       fname: dok.fname || null,
       notiz: clean(dok.notiz) || null,
@@ -197,10 +273,15 @@ const kv = {
           notiz: clean(dok.pruefung.notiz) || null };
       })()
       : undefined;
+    // n°403 : la note de contrôle est sensible — elle suit le fichier.
+    const pruefungOeffentlich = pruefung ? { status: pruefung.status, wer: pruefung.wer, am: pruefung.am } : undefined;
     const neu = alt
-      ? { ...alt, ...felder, ...(pruefung ? { pruefung } : {}) }
-      : { id: dok.id || uid(), ...felder, ...(pruefung ? { pruefung } : {}),
+      ? { ...ohneSensibles(alt), ...felder, ...(pruefungOeffentlich ? { pruefung: pruefungOeffentlich } : {}) }
+      : { id: dok.id || uid(), ...felder, ...(pruefungOeffentlich ? { pruefung: pruefungOeffentlich } : {}),
           deletedAt: null, createdAt: new Date().toISOString() };
+    const A = (await akteLesen()) || LEERE_AKTE();
+    await sSet(PERSONALAKTE_KEY, { ...A, dokumente: { ...A.dokumente,
+      [neu.id]: { ...(A.dokumente[neu.id] || {}), ...sensibel, ...(pruefung ? { pruefungNotiz: pruefung.notiz } : {}) } } });
     await sSet(VERWALTUNG_KEY, {
       ...S,
       maDokumente: alt ? S.maDokumente.map((d) => (d.id === neu.id ? neu : d)) : [...S.maDokumente, neu],
@@ -210,8 +291,8 @@ const kv = {
     // bloque la planification J-30/J-7.
     await spure({ aktion: alt ? "dokument_geaendert" : "dokument_erfasst", ref: neu.id,
       vorher: alt ? (alt.ablaufAm || "—") : null, nachher: neu.ablaufAm || "—",
-      details: { mitarbeiterId: neu.mitarbeiterId, typId: neu.typId, fname: neu.fname } });
-    return neu;
+      details: { mitarbeiterId: neu.mitarbeiterId, typId: neu.typId, fname: sensibel.fname } });
+    return { ...neu, ...sensibel, ...(pruefung ? { pruefung } : {}) };
   },
 
   async dokumentLoeschen(id) {
@@ -264,10 +345,13 @@ const kv = {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const alt = S.maDokumente.find((d) => d.id === id && !d.deletedAt);
     if (!alt) throw new Error("Dokument nicht gefunden");
-    const pruefung = { status, wer: clean(akteur) || null,
-      am: new Date().toISOString(), notiz: clean(notiz) || null };
+    const pruefung = { status, wer: clean(akteur) || null, am: new Date().toISOString() };
+    // n°403 : le motif du contrôle est une note — il suit le fichier, dans la Personalakte.
+    const pruefungNotiz = clean(notiz) || null;
+    const A = (await akteLesen()) || LEERE_AKTE();
+    await sSet(PERSONALAKTE_KEY, { ...A, dokumente: { ...A.dokumente, [id]: { ...(A.dokumente[id] || {}), pruefungNotiz } } });
     await sSet(VERWALTUNG_KEY, { ...S,
-      maDokumente: S.maDokumente.map((d) => (d.id === id ? { ...d, pruefung } : d)) });
+      maDokumente: S.maDokumente.map((d) => (d.id === id ? { ...ohneSensibles(d), pruefung } : d)) });
     await spure({ aktion: "dokument_" + status, akteur: akteur || null,
       vorher: (alt.pruefung && alt.pruefung.status) || "ungeprueft", nachher: status,
       grund: clean(notiz) || null, ref: { dokumentId: id, typId: alt.typId, mitarbeiterId: alt.mitarbeiterId },
@@ -326,8 +410,12 @@ const kv = {
       id: uid(), dokumentId, mitarbeiterId: d.mitarbeiterId,
       akteur: akteur || "Verwaltung", ts: new Date().toISOString(),
     };
-    await sSet(VERWALTUNG_KEY, { ...S, medizinischZugriffe: [zugriff, ...S.medizinischZugriffe] });
-    return { dokumentId, mitarbeiterId: d.mitarbeiterId, dateiId: d.dateiId, fname: d.fname };
+    // n°403 : le journal des accès médicaux vit dans la Personalakte, et le
+    // fichier qu'on ouvre aussi — un rôle qui ne la lit pas n'ouvre rien.
+    const A = (await akteLesen()) || LEERE_AKTE();
+    const s = A.dokumente[dokumentId] || {};
+    await sSet(PERSONALAKTE_KEY, { ...A, medizinischZugriffe: [zugriff, ...A.medizinischZugriffe] });
+    return { dokumentId, mitarbeiterId: d.mitarbeiterId, dateiId: s.dateiId ?? d.dateiId ?? null, fname: s.fname ?? d.fname ?? null };
   },
 
   // ---------- Schulungen ----------
@@ -775,6 +863,8 @@ const _verwaltungRepositoryRoh = {
   },
   // n°430 : les documents d'un Mitarbeiter supprimé sont archivés et tracés.
   async mitarbeiterEntfernt(mitarbeiterId, akteur) { return kv.mitarbeiterEntfernt(mitarbeiterId, akteur); },
+  // n°403 : la Personalakte à part — le déménagement, idempotent.
+  async personalakteTrennen() { return kv.personalakteTrennen(); },
   async dokumentSpeichern(dok) {
     const neu = await kv.dokumentSpeichern(dok);
     if (verwaltungBackend() === "tables")

@@ -53,6 +53,7 @@ export function useVerwaltung() {
       uebertragVerfallBuchen: aktion((a) => verwaltungRepository.uebertragVerfallBuchen(a)),
       standardTypenSicherstellen: aktion(() => verwaltungRepository.standardTypenSicherstellen()),
       medizinischOeffnen: aktion((a) => verwaltungRepository.medizinischOeffnen(a)),
+      personalakteTrennen: aktion(() => verwaltungRepository.personalakteTrennen()),
       schulungSpeichern: aktion((a) => verwaltungRepository.schulungSpeichern(a)),
       schulungLoeschen: aktion((a) => verwaltungRepository.schulungLoeschen(a)),
       urlaubSpeichern: aktion((maId, konto) => verwaltungRepository.urlaubSpeichern(maId, konto)),
