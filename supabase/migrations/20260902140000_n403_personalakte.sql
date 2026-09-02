@@ -61,17 +61,24 @@ as $$
               else true end;
 $$;
 
--- 4) Le déménagement de ce qui dort déjà en production.
+-- 4) Le déménagement de ce qui dort déjà en production — en FUSION.
+--    Mesuré au banc PGlite (02.09, double application) : reconstruire la
+--    Personalakte à partir d'un state:verwaltung déjà dépouillé et l'écrire
+--    par-dessus l'existante la VIDAIT à la seconde passe. L'existante garde
+--    tout ce qu'elle a ; ce que state:verwaltung porte encore s'y ajoute.
 do $$
 declare
   v    jsonb;
+  alt  jsonb;
   docs jsonb;
+  zugr jsonb;
   akte jsonb;
 begin
   select value::jsonb into v from public.app_state where key = 'state:verwaltung';
   if v is null then return; end if;
+  select value::jsonb into alt from public.app_state where key = 'state:personalakte';
 
-  -- la part sensible de chaque document, indexée par id
+  -- la part sensible de chaque document encore dans state:verwaltung, indexée par id
   select coalesce(jsonb_object_agg(d->>'id', jsonb_strip_nulls(jsonb_build_object(
            'dateiId',       d->'dateiId',
            'fname',         d->'fname',
@@ -79,11 +86,24 @@ begin
            'pruefungNotiz', d->'pruefung'->'notiz'))), '{}'::jsonb)
     into docs
     from jsonb_array_elements(coalesce(v->'maDokumente', '[]'::jsonb)) d
-   where d ? 'id';
+   where d ? 'id'
+     and (d ? 'dateiId' or d ? 'fname' or d ? 'notiz' or (d->'pruefung') ? 'notiz');
+
+  -- les accès médicaux : l'existant, plus ceux de state:verwaltung pas encore connus (par id)
+  select coalesce(jsonb_agg(z), '[]'::jsonb) into zugr
+    from (
+      select distinct on (z->>'id') z
+        from (
+          select jsonb_array_elements(coalesce(alt->'medizinischZugriffe', '[]'::jsonb)) z
+          union all
+          select jsonb_array_elements(coalesce(v->'medizinischZugriffe', '[]'::jsonb)) z
+        ) s
+       order by z->>'id', 1
+    ) t;
 
   akte := jsonb_build_object(
-    'dokumente',           docs,
-    'medizinischZugriffe', coalesce(v->'medizinischZugriffe', '[]'::jsonb));
+    'dokumente',           coalesce(alt->'dokumente', '{}'::jsonb) || docs,
+    'medizinischZugriffe', zugr);
 
   insert into public.app_state (key, value)
   values ('state:personalakte', akte::text)
