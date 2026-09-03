@@ -109,18 +109,17 @@ describe("R08 · la copie de semaine ne consulte jamais la porte (Wortlaut 171 /
   // contexte pour l'ecran et l'ecriture) ; la copie l'appelle sur la DATE
   // CIBLE, ecarte le nom refuse en laissant le POSTE ouvert, le nomme avec son
   // motif et l'inscrit au Verlauf.
-  it("DEFAUT — copyWeek reporte 69 noms sur +7 jours sans poser UNE question a la porte", () => {
-    // Scenario : lundi 24.08 le Kasten P-R08-BAUSTELLE porte P-R08-MA-A.
+  it("REPARE — copyWeek pose desormais UNE question a la porte pour chacun des noms reportes", () => {
+    // Scenario evite : lundi 24.08 le Kasten P-R08-BAUSTELLE porte P-R08-MA-A.
     // P-R08-MA-A a un Urlaub GENEHMIGT du 31.08 au 04.09 (R4) et son
     // Sicherheitsschein expire le 30.08 (R7). L'Einsatzleiter clique
-    // « Woche kopieren → +7 Tage ». La semaine du 31.08 nait avec
-    // P-R08-MA-A pose sur le lundi 31.08 : en conge ET sans document.
-    // La meme pose, faite a la main dans la cellule, aurait ete REFUSEE
-    // avec motif par `zellenEntscheidung`. Wortlaut 171 (« la porte du
-    // planning exige un salarie enregistre ») et 33 (« un conge ne touche
-    // pas au plan sans l'accord de l'Einsatzleiter) sont contournes par un
-    // seul clic. Ce que doit FAIRE la copie face a un refus (ecarter la
-    // cellule, la poser en rouge, demander) est une question de REGLE.
+    // « Woche kopieren → +7 Tage ». Avant reparation, la semaine du 31.08
+    // naissait avec P-R08-MA-A pose sur le lundi 31.08 : en conge ET sans
+    // document — alors que la meme pose, faite a la main dans la cellule,
+    // aurait ete REFUSEE avec motif par `zellenEntscheidung`. Wortlaut 171
+    // (« la porte du planning exige un salarie enregistre ») et 33 (« un
+    // conge ne touche pas au plan sans l'accord de l'Einsatzleiter) etaient
+    // contournes par un seul clic.
     // 1) la porte est appelee — sur la date CIBLE, nom par nom ;
     expect(copyWeek).toMatch(/tuerFuerNamen\(nm,datum/);
     expect(copyWeek).toContain("datum.setDate(nmon.getDate()+dd)");
@@ -135,19 +134,19 @@ describe("R08 · la copie de semaine ne consulte jamais la porte (Wortlaut 171 /
     expect(APP).toContain("copyWeek(wi,tuerFuerName)");
   });
 
-  it("DEFAUT — la copie n'ecrit aucune ligne au Verlauf : personne ne sait qui a copie (A13)", () => {
+  it("REPARE — la copie ecrit desormais au Verlauf : on sait qui a copie (A13)", () => {
     // A13 nomme trois gestes : « qui a pose, qui a retire, QUI A COPIE ».
     // Les deux premiers ont ete instruits (n422 : `schicht_zugewiesen` /
     // `schicht_entfernt` dans setP). Le troisieme cree une semaine ENTIERE
-    // de cellules — l'acte le plus large de l'ecran — et ne laisse rien.
+    // de cellules — l'acte le plus large de l'ecran — et ne laissait rien.
     expect(copyWeek).toContain("logEreignis");
   });
 
-  it("DEFAUT — le garde-fou d'annee d'addWeek ne protege pas la copie (A5 : a cheval sur l'annee)", () => {
+  it("REPARE — le garde-fou d'annee d'addWeek protege desormais la copie (A5 : a cheval sur l'annee)", () => {
     // `addWeek` refuse une annee hors [2000, 2099] et rend le motif
     // « jahr » ; `copyWeek` fabrique son lundi par `nmon.setDate(+7)` et
-    // n'interroge JAMAIS ces bornes. Copier la derniere semaine de 2099
-    // fabrique une semaine de 2100 que la creation manuelle refuse.
+    // n'interrogeait JAMAIS ces bornes. Copier la derniere semaine de 2099
+    // fabriquait une semaine de 2100 que la creation manuelle refuse.
     expect(copyWeek).toMatch(/JAHR_MIN|JAHR_MAX/);
   });
 });
@@ -172,32 +171,31 @@ describe("R08 · ce que la copie emporte avec elle (A11 · l'argent, A3 · le cy
     expect([b.days[0].ln, b.days[0].lo, b.days[0].re]).toEqual(["", "", ""]);
   });
 
-  it("DEFAUT — la copie emporte le NUMERO DE FACTURE du Kasten (A11)", () => {
-    // Scenario : le Kasten de la semaine 35 porte rechnr « 26010 », la
-    // facture reelle du chantier. On copie la semaine. Le Kasten de la
-    // semaine 36 — pas encore travaillee — porte le MEME « 26010 ».
-    // `geld.js#kaestenJeRechnungsNr` rend alors DEUX Kasten pour cette
-    // facture, et `doppelteZuordnung` ne crie pas : elle excuse
+  it("REPARE — la copie n'emporte plus le NUMERO DE FACTURE du Kasten (A11)", () => {
+    // Scenario evite : le Kasten de la semaine 35 porte rechnr « 26010 », la
+    // facture reelle du chantier. On copie la semaine. Avant reparation, le
+    // Kasten de la semaine 36 — pas encore travaillee — portait le MEME
+    // « 26010 ». `geld.js#kaestenJeRechnungsNr` rendait alors DEUX Kasten
+    // pour cette facture, et `doppelteZuordnung` ne criait pas : elle excuse
     // explicitement « un seul chantier (meme sur plusieurs semaines) :
-    // normal ». Une facture encaissee une fois est rattachee deux fois,
-    // en silence. La liste des champs remis a zero (status/kritisch/
-    // ln/lo/re) ne contient ni rechnr ni shareId.
+    // normal ». Une facture encaissee une fois etait rattachee deux fois,
+    // en silence.
     expect(kopiereBloecke(source)[0].rechnr).toBe("");
   });
 
-  it("DEFAUT — la copie emporte le shareId du jour : deux Schichten, un seul lien de partage", () => {
+  it("REPARE — la copie n'emporte plus le shareId du jour : deux Schichten n'ont plus un seul lien de partage", () => {
     expect(kopiereBloecke(source)[0].days[0].shareId).toBe("");
   });
 
-  it("DEFAUT — la copie emporte le nom ABGERECHNET, et c'est lui qui gagne dans le plan copie", () => {
-    // Scenario mesure ici : semaine 35, la cellule dit gemeldet
-    // « P-R08-MA-A » et abgerechnet « P-R08-MA-ERSATZ » (le remplacant
-    // saisi APRES coup, un fait du passe). On copie la semaine.
-    // `weekEinsaetze` applique sa convention `abgerechnet || gemeldet` :
-    // l'Einsatz de la semaine 36 s'appelle « P-R08-MA-ERSATZ ». Le
-    // remplacant d'un jour vecu devient le planifie d'un jour a venir,
-    // sans que personne ne l'ait pose — et c'est ce nom-la que liront la
-    // Bestaetigung, la notification et la paie.
+  it("REPARE — la copie n'emporte plus le nom ABGERECHNET dans le plan copie", () => {
+    // Scenario evite : semaine 35, la cellule dit gemeldet « P-R08-MA-A » et
+    // abgerechnet « P-R08-MA-ERSATZ » (le remplacant saisi APRES coup, un
+    // fait du passe). On copie la semaine. Avant reparation, `weekEinsaetze`
+    // appliquait sa convention `abgerechnet || gemeldet` : l'Einsatz de la
+    // semaine 36 s'appelait « P-R08-MA-ERSATZ ». Le remplacant d'un jour
+    // vecu devenait le planifie d'un jour a venir, sans que personne ne
+    // l'ait pose — et c'est ce nom-la qu'auraient lu la Bestaetigung, la
+    // notification et la paie.
     const kopie = { tag: "KW36", monday: "2026-08-31T00:00:00.000Z", blocks: kopiereBloecke(source) };
     expect(weekEinsaetze(kopie).map((e) => e.name)).toEqual(["P-R08-MA-A"]);
   });
@@ -279,7 +277,7 @@ describe("R08 · dupliquer un Kasten decale les index et n'en previent qu'un seu
     expect(dupB).toMatch(/zellenEntscheidung|darfEingeplantWerden|tuer\(/);
   });
 
-  it("DEFAUT — la duplication n'ecrit rien au Verlauf non plus (A13)", () => {
+  it("REPARE — la duplication ecrit desormais au Verlauf (A13)", () => {
     expect(dupB).toContain("logEreignis");
   });
 });

@@ -63,12 +63,14 @@ describe("R08 · le nom du chantier ne doit jamais partir au geocodeur", () => {
     expect(fuelWeek).toContain("ohne Route");
   });
 
-  it("DEFAUT — calcFuelWeek retombe sur le NOM du chantier et l'envoie au geocodeur (argent)", () => {
-    // src/lib/geld.js:278
+  // 03.09 : REPARE. geld.js:289 appelle desormais baustellenAdresse(), plus de
+  // repli sur e.baustelle — la preuve se retourne.
+  it("REPARE — calcFuelWeek ne retombe plus sur le NOM du chantier au geocodeur (argent)", () => {
+    // Ancien src/lib/geld.js:278 :
     //   const zl=clean(week.blocks[e.block]?.addr)||clean(sd.baustellenAdr?.[e.baustelle])||e.baustelle;
-    // Scenario : le carnet est vide (production), la Baustelle s'appelle
-    // « FINALTEST-BAU-002 ». `zl` vaut « FINALTEST-BAU-002 », `distanceKm`
-    // rend « quelque chose », km*2 → litres → euros dans state:fuelwk.
+    // Scenario evite : le carnet est vide (production), la Baustelle s'appelle
+    // « FINALTEST-BAU-002 ». `zl` valait « FINALTEST-BAU-002 », `distanceKm`
+    // rendait « quelque chose », km*2 → litres → euros dans state:fuelwk.
     expect(fuelWeek).not.toMatch(/\|\|\s*e\.baustelle/);
   });
 
@@ -106,16 +108,18 @@ describe("R08 · la porte autorisee, exercee sur ses bords", () => {
     expect(baustellenAdresse(buch, "toString")).toBe("");
   });
 
-  it("DEFAUT — deux ecritures Unicode du MEME nom ne se reconnaissent pas", () => {
-    // Scenario : le carnet est saisi a l'ecran Adressen (clavier Windows,
+  // 03.09 : REPARE. baustellen-adresse.js#norm normalise desormais NFD comme
+  // baustelleCascade.js#norm — la preuve se retourne.
+  it("REPARE — deux ecritures Unicode du MEME nom se reconnaissent desormais", () => {
+    // Scenario evite : le carnet est saisi a l'ecran Adressen (clavier Windows,
     // forme composee NFC « Hochst » avec o trema precompose) ; le nom du
     // chantier arrive du plan par un copier-coller Excel/macOS (forme
     // decomposee NFD : o + U+0308). Les deux chaines s'affichent
-    // IDENTIQUES a l'ecran. `baustellenAdresse` ne compare que trim +
+    // IDENTIQUES a l'ecran. `baustellenAdresse` comparait seulement trim +
     // toLowerCase — alors que `lib/baustelleCascade.js#norm`, la norme de
     // la maison pour un nom de chantier, fait `.normalize("NFD")` et
-    // retire les diacritiques. Resultat : l'adresse EXISTE et la matrice
-    // affiche « OHNE STARTADRESSE ».
+    // retire les diacritiques. Avant reparation : l'adresse EXISTAIT et la
+    // matrice affichait « OHNE STARTADRESSE ».
     const nfc = "Baustelle Höchst";
     const nfd = "Baustelle Höchst";
     expect(nfc.normalize("NFC")).not.toBe(nfd);   // ce sont bien deux chaines differentes
@@ -143,17 +147,19 @@ describe("R08 · renommer une Baustelle laisse son adresse orpheline (A10)", () 
     expect(setAddr).toContain("distanzRepository.adresseGeaendert");
   });
 
-  it("DEFAUT — setTitle ne deplace pas l'adresse du carnet vers le nouveau nom", () => {
+  // 03.09 : REPARE. setTitle deplace desormais l'entree du carnet — la
+  // preuve se retourne.
+  it("REPARE — setTitle deplace bien l'adresse du carnet vers le nouveau nom", () => {
     expect(setTitle).toMatch(/baustellenAdr/);
   });
 
-  it("DEFAUT — consequence mesuree : apres le renommage, le chantier n'a plus d'adresse", () => {
-    // Scenario : le carnet porte « P-R08-BAUSTELLE » → « Hauptstrasse 1,
+  it("REPARE — consequence mesuree : apres le renommage, le chantier garde son adresse", () => {
+    // Scenario evite : le carnet porte « P-R08-BAUSTELLE » → « Hauptstrasse 1,
     // 69117 Heidelberg ». L'Einsatzleiter corrige le nom en
-    // « P-R08-BAUSTELLE NORD ». Le plan cherche l'adresse sous le NOUVEAU
-    // nom : "" — la matrice dit OHNE STARTADRESSE, l'Unterkunft dit
-    // « keine Adresse hinterlegt » (le recit exact du n399), et l'ancienne
-    // entree survit a un chantier qui n'existe plus sous ce nom.
+    // « P-R08-BAUSTELLE NORD ». Avant reparation, le plan cherchait l'adresse
+    // sous le NOUVEAU nom : "" — la matrice disait OHNE STARTADRESSE,
+    // l'Unterkunft « keine Adresse hinterlegt » (le recit exact du n399), et
+    // l'ancienne entree survivait a un chantier qui n'existait plus sous ce nom.
     //
     // 02.09.2026, agents — assertion ajustee a la reparation. L'ancienne
     // version demandait a `baustellenAdresse` de deviner un nom qu'elle n'a
