@@ -39,18 +39,30 @@
 //  ET LA NUIT DU 02 AU 03.09 A REMIS UNE COUCHE (42 agents, un par banc
 //  — AGENTEN-98-PREUVES-2026-09-03.md, AGENTEN-V10-NACHT-2026-09-03.md) :
 //  146 preuves de plus réparées, 39 rendues SAINES, 13 laissées debout,
-//  et 31 RÈGLES POSÉES À WILFRID, encore sans réponse. Registre : 69 des
-//  73 clefs de campagne sont FERMÉES ; 4 restent ouvertes — K-1462,
-//  K-1463, K-1468, K-1469. UNE QUESTION OUVERTE N'EST PAS UN DÉFAUT :
-//  tant que Wilfrid n'a pas répondu, ces 31 points se nomment « en
-//  attente de décision », jamais en rouge — ni ici, ni dans une sonde.
+//  et 31 RÈGLES POSÉES À WILFRID. Registre : 69 des 73 clefs de campagne
+//  sont FERMÉES ; 4 restent ouvertes — K-1462, K-1463, K-1468, K-1469.
 //
-//  COMPTÉ LE 03.09 SUR L'ARBRE : 772 fichiers de test, dont 100 bancs
-//  d'agents (src/**/__tests__/agenten-<territoire>-*.test.js), 10 789
-//  tests VERTS et 11 seulement « expected fail » (ils étaient 98 la nuit
-//  même, mesurés à 00:46Z, et 469 le 02.09 : la vague les a retournés).
-//  P2 : 283 s mesurées le 03.09 à 00:46Z ; 2 à 3 min machine libre, 6 à
-//  10 min sous charge. Les bancs des agents prouvent un défaut par
+//  03.09 AU MATIN — LES 31 SONT TRANCHÉES, ET CE PARAGRAPHE DISAIT LE
+//  CONTRAIRE. Il portait « encore sans réponse », et la règle qui suivait
+//  (« tant que Wilfrid n'a pas répondu, ces 31 points se nomment en
+//  attente de décision ») commandait donc à la Porte et aux sondes de
+//  ménager un état qui n'existe plus. Wilfrid a répondu EN BLOC — « toutes
+//  les questions ont comme réponse ta recommandation » — et 15 agents
+//  d'implémentation les ont POSÉES le matin même (ENTSCHEIDUNGEN-31-
+//  2026-09-03.md). La conséquence pour l'instrument tient en une phrase,
+//  et elle est plus exigeante que l'ancienne : UNE SONDE MESURE DÉSORMAIS
+//  LA RÈGLE NOUVELLE, JAMAIS L'ANCIENNE. Un écran qui obéit à la décision
+//  n'est pas un défaut ; un écran resté à l'état d'avant en est un. Les
+//  31 sont listées plus bas, en tête de ce que P2 câble.
+//
+//  COMPTÉ LE 03.09 AU MATIN SUR L'ARBRE : 790 fichiers de test, dont 118
+//  bancs d'agents (src/**/__tests__/agenten-<territoire>-*.test.js),
+//  ~10 975 tests VERTS et 7 seulement « expected fail » (ils étaient 11
+//  après la nuit, 98 à 00:46Z, et 469 le 02.09 : les vagues les ont
+//  retournés). Le compte des 7 se relit à tout instant, sans jouer la
+//  suite : `it.fails(` sous src/ — c'est LUI la vérité, jamais ce
+//  commentaire. P2 : 283 s mesurées le 03.09 à 00:46Z ; 2 à 3 min machine
+//  libre, 6 à 10 min sous charge. Les bancs des agents prouvent un défaut par
 //  `it.fails(...)` : le test PASSE tant que le défaut existe et se
 //  retourne en `it(...)` à la réparation. Le bilan de vitest les compte
 //  À PART, dans un seau « expected fail » qui n'est PAS un seau de
@@ -65,28 +77,42 @@
 //  autrement que par le code de sortie de vitest — écrit ici pour que
 //  personne ne cherche ailleurs pourquoi la suite a grossi : la garde
 //  n158 (aucune écriture sans Verlauf) couvre désormais TOUS les
-//  repositories avec une liste BEKANNT ; la garde des migrations est
-//  passée à 53 le 02.09 (20260902180000, droit d'écrire state:verwaltung ;
-//  20260902190000, l'Einsatzleitung lit la paie) puis à 54 le 03.09
-//  (20260903031700_rolle_aus_drole_drei_profile, APPLIQUÉE en production
-//  à 04h, empreinte des droits 6e27776a48da : unterkunft,
-//  fahrgemeinschaft et projektmanager rentrent dans
-//  public.rolle_aus_drole et obtiennent enfin leur claim user_role —
+//  repositories avec une liste BEKANNT ; et les décisions du 02.09 au soir
+//  Q22..Q30 ont leurs bancs (attention au NUMÉRO : ce Q22..Q30-là est
+//  celui des huit questions du 02.09 au soir, PAS celui des 31 du 03.09
+//  au matin — deux listes, deux numérotations, et un lecteur pressé les
+//  confond. Q22 : la loi du pouce se mesure sur le label qui ACTIVE ;
+//  Q25 : « + Mitarbeiter » ne pré-choisit plus 100 SI, la carte dit
+//  « (offen) » ; Q27 : les <select> de Kfz-Kosten/Versicherung/Ereignisse
+//  portent « — ⚠ TÜV abgelaufen »).
+//
+//  LA GARDE DES MIGRATIONS, ÉTAT DU 03.09 AU MATIN — ET CE PASSAGE
+//  VIEILLISSAIT D'UNE MIGRATION PAR NUIT. Il disait « 53 le 02.09 puis 54
+//  le 03.09 » et donnait l'empreinte des droits 6e27776a48da : les deux
+//  chiffres sont morts avant midi. Le compte est de 57 migrations (dépôt
+//  et base d'accord, MIGRATIONS-WACHE-LETZTER-LAUF.json du 03.09 06:13Z),
+//  l'empreinte des droits vaut e1334423811b, et la référence a été
+//  RE-POSÉE sur elle (552 grants, 74 RLS, 128 policies). Les quatre
+//  dernières, toutes APPLIQUÉES : 20260903031700 (rolle_aus_drole — les
+//  trois profils perdus obtiennent leur claim user_role), 20260903090000
+//  (Q13, permissions miroir), 20260903091000 (Q15, lohnsatz.select),
+//  20260903092000 (kosten_zuordnung_manuell accepte le texte).
 //  scripts/v10/balayage/migration-anwenden.mjs en applique une par son
-//  nom) ; et les décisions Q22..Q30 ont leurs bancs (Q22 : la loi du
-//  pouce se mesure sur le label qui ACTIVE ; Q25 : « + Mitarbeiter » ne
-//  pré-choisit plus 100 SI, la carte dit « (offen) » ; Q27 : les
-//  <select> de Kfz-Kosten/Versicherung/Ereignisse portent
-//  « — ⚠ TÜV abgelaufen »).
+//  nom. LA LEÇON POUR CET EN-TÊTE : ne plus recopier ici un compte qui
+//  bouge — le nommer avec sa SOURCE, qui, elle, se relit.
 //
 //  ET DEPUIS LA NUIT DU 03.09, LA SUITE CÂBLE AUSSI CECI — écrit ici
 //  pour qu'aucune sonde n'accuse un écran qui obéit désormais à la
-//  règle : Q06/Q41, un profil inconnu ouvre « konto » et la cloche ne
-//  lui ouvre RIEN (roles.js#startAnsicht et notifications/logic.js ne
-//  replient plus sur DISPO_ALLOW.master) ; Q21, les heures du PLAN ne
-//  comptent plus comme réel (abschlussDatenJeSchicht prend un 3e
-//  argument istZeiten) ; Q49, le total du fichier DATEV vaut
-//  l'AUSZAHLUNG et non le brut (lignes 2000 Abzuege et 2001 Rundung), et
+//  règle. (Les Qnn de CE paragraphe sont ceux des RENVOIS de la nuit,
+//  encore une autre numérotation que les huit du 02.09 au soir et que
+//  les 31 du 03.09 au matin ; les trois listes se croisent sur les mêmes
+//  numéros sans parler des mêmes choses.) Q06/Q41, un profil inconnu
+//  ouvre « konto » et la cloche ne lui ouvre RIEN (roles.js#startAnsicht
+//  et notifications/logic.js ne replient plus sur DISPO_ALLOW.master) ;
+//  Q21, les heures du PLAN ne comptent plus comme réel
+//  (abschlussDatenJeSchicht prend un 3e argument istZeiten) ; Q49, le
+//  total du fichier DATEV vaut l'AUSZAHLUNG et non le brut (lignes 2000
+//  Abzuege et 2001 Rundung), et
 //  « 1000;Grundlohn;0.00;0.00 » ne s'écrit plus pour un mois sans
 //  Einsatz, sans heure et sans euro ; un TÜV déjà expiré ne lève plus
 //  que le plancher 7 ; un nom de chantier n'est jamais une adresse
@@ -98,12 +124,56 @@
 //  les deux listes de dette VIDES, leur plafond à zéro) ; la garde n337
 //  tolère 17 valeurs turques sans signes (« Tekrar dene ») ; un
 //  Stundenlohn orphelin se retire à la main depuis l'écran
-//  Stundenlöhne, sous mot à taper. Une seule de ces lignes reste
-//  SUSPENDUE, et ce n'est pas un défaut : les trois profils rendus par
-//  la migration ont un rôle et ZÉRO permission (role_permissions ne les
-//  connaît pas), donc authorize() leur rend encore faux — c'est la
-//  question Q13, posée à Wilfrid. Aucune de ces gardes ne s'appelle
-//  d'ici : elles vivent dans la suite, et P2 les joue toutes.
+//  Stundenlöhne, sous mot à taper.
+//
+//  LA LIGNE « SUSPENDUE » NE L'EST PLUS (03.09, matin). Ce paragraphe
+//  finissait sur une exception : les trois profils rendus par la
+//  migration avaient un rôle et ZÉRO permission, donc authorize() leur
+//  rendait faux, « c'est la question Q13, posée à Wilfrid ». Q13 est
+//  TRANCHÉE et POSÉE : la migration 20260903090000 leur donne leurs
+//  permissions MIROIR — exactement ce que DISPO_ALLOW leur montrait
+//  déjà, jamais un euro de paie. Il n'y a donc plus rien de suspendu
+//  ici, et une sonde qui verrait encore ces trois-là sans droit mesure
+//  un DÉFAUT, non une attente.
+//
+//  LES 31 DÉCISIONS DU MATIN, TELLES QU'UNE SONDE DOIT LES MESURER
+//  (ENTSCHEIDUNGEN-31-2026-09-03.md fait foi ; ce résumé sert à ne pas
+//  crier sur un écran qui obéit) : un Einsatz à date illisible paraît
+//  dans Lohn ▸ Klärung sous « Datum unlesbar » (Q1) ; rallumer une démo
+//  déjà allumée ne fait RIEN (Q2) ; « Protokolle leeren » exige motif et
+//  auteur réel (Q3) ; « Stunden gerundet angezeigt » est écrit sous
+//  Lohnkosten (Q4) ; aucun mois clos n'est retouché, l'outil est
+//  scripts/v10/balayage/avances-doppelt.mjs (Q5) ; la sentinelle S3
+//  compare au BRUTTO, Lohnarten brutes seules (Q6) ; les quatre décisions
+//  d'argent du carburant tracent AVEC le montant (Q7) ; _setStatus et
+//  _setStatusErstmals ne tracent PAS (Q8) ; les trois profils de
+//  DARF_RECHTE_AENDERN sont unentziehbar là où le standard les porte
+//  (Q9) ; le PDF du Nachweis porte la case « (offen) » (Q10) ; un mois
+//  sans heures mais avec coupe ouvre sa ligne Brutto 0 / Auszahlung
+//  négative (Q11) ; reposer après un retrait ne notifie personne (Q12) ;
+//  permissions miroir pour unterkunft/fahrgemeinschaft/projektmanager
+//  (Q13) ; deux sujets de Mitteilungen (Q14) ; permission lohnsatz.select
+//  — les taux NOMINATIFS restent aux 3 rôles d'hier, l'Einsatzleitung
+//  garde les euros du SUIVI (Q15) ; BueroTab montre ces euros à
+//  l'Einsatzleitung et son bandeau ne nomme plus lohn.select (Q16) ;
+//  kraftstoff et fuhrpark lisent le bloc 04 (Q17) ; material lit 06, lnb
+//  07 et 08 (Q18) ; teamleiter a 8 blocs, sans 04 (Q19) ; les droits se
+//  relisent à CHAQUE changement d'écran, la phrase du panneau a changé
+//  (Q20) ; la cloche vise un COMPTE, adresse konto:<id>, rechtEntzogenNotif
+//  (Q21) ; les jours de janvier mis de côté se reprennent au passage
+//  d'année (Q22) ; le carburant se range jour par jour, calcFuelWeek.proTag
+//  (Q23) ; les trois phrases d'erreur de l'écran de connexion passent par
+//  tt(), dette à ZÉRO (Q24) ; le domaine « buero » entre dans la matrice
+//  (Q25) ; la garde des deux verrous du mois est OBLIGATOIRE — un appel
+//  sans profil est REFUSÉ (Q26/Q29) ; le chip du Wochenplan exige une
+//  Ist-Zeit à partir du 01.09.2026 (Q27) ; gueltigBis sur les documents
+//  qui expirent (Q28) ; la trace de clôture nomme le profil RÉEL (Q30) ;
+//  un Stundenlohn orphelin se retire à la main (Q31). Et Q49 : la photo
+//  de clôture prend `summe.brutto`, jamais `summe.bruttoGerundet`
+//  (abschluss/logic.js) — c'est de l'argent, Wilfrid l'a tranché.
+//
+//  Aucune de ces gardes ne s'appelle d'ici : elles vivent dans la suite,
+//  et P2 les joue toutes.
 // ============================================================
 import { spawnSync } from "node:child_process";
 import { writeFileSync, readFileSync, mkdirSync, existsSync } from "node:fs";
@@ -194,8 +264,8 @@ const OHNE_GIT = "git n'a pas repondu : impossible de dire si l'arbre a bouge �
 //  Le DOUBLE du pire mesure — pas le budget d'une suite de 2 minutes,
 //  qui declarerait ROUGE une suite saine.
 //
-//  03.09 — LA SUITE A ENCORE GROSSI (772 fichiers, 10 789 verts, 11
-//  « expected fail ») ET LE BUDGET NE BOUGE PAS. Mesure de la nuit :
+//  03.09 (MATIN) — LA SUITE A ENCORE GROSSI (790 fichiers, ~10 975 verts,
+//  7 « expected fail ») ET LE BUDGET NE BOUGE PAS. Mesure de la nuit :
 //  P2 283 s a 00:46Z, machine libre ; 2 a 3 min libre, 6 a 10 min sous
 //  charge — le pire mesure reste 10 min, le double reste 20. Baisser le
 //  budget a la mesure du jour LIBRE (3 min) rendrait ROUGE, sous charge,
@@ -246,9 +316,10 @@ function ohneAntwort(r) {
  *  Ils ne le font PAS : vitest les compte A PART, dans son propre seau.
  *  Releve du 03.09 a 00:46Z, dans PORTE-LETZTER-LAUF.json :
  *    « Tests 10626 passed | 98 expected fail (10724) »
- *  — et la marche etait VERTE (exit 0). Depuis la vague de cette nuit, la
- *  meme ligne se lit « 10 789 passed | 11 expected fail (10 800) ». Le
- *  chiffre qui suit « passed » n'est donc pas le total, et un lecteur qui
+ *  — et la marche etait VERTE (exit 0). Apres la vague de la nuit la meme
+ *  ligne se lisait « 10 789 passed | 11 expected fail (10 800) » ; apres
+ *  les 15 agents du MATIN elle se lit « ~10 975 passed | 7 expected fail ».
+ *  Le chiffre qui suit « passed » n'est donc pas le total, et un lecteur qui
  *  additionnerait mal — ou qui verrait le mot « fail » — croirait la Porte
  *  rouge sur une suite saine. */
 const FARBEN = new RegExp(String.fromCharCode(27) + "\\[[0-9;]*m", "g");
@@ -262,7 +333,8 @@ function vitestBilanz(ausgabe) {
  *  ce seau : elle est un defaut CONNU, pas un rouge de la Porte, et elle
  *  n'a jamais touche le code de sortie. On le nomme au rapport et a
  *  l'ecran pour que la phrase de l'instrument dise ce que le chiffre veut
- *  dire : 11 preuves ouvertes le 03.09, 98 la nuit meme, 469 le 02.09. */
+ *  dire : 7 preuves ouvertes le 03.09 au matin, 11 apres la nuit, 98 a
+ *  00:46Z, 469 le 02.09. */
 function erwarteteFehler(bilanz) {
   const m = bilanz && bilanz.match(/(\d+)\s+expected fail/);
   return m ? Number(m[1]) : null;
@@ -317,7 +389,7 @@ function etape(nom, commande, args, options = {}) {
   // 03.09 : la ligne ci-dessus porte le mot « fail ». On dit tout de suite
   // ce qu'il vaut, sinon un lecteur presse ferme un deploiement sain.
   if (offeneBeweise !== null)
-    console.log(`     ↳ dont ${offeneBeweise} preuve(s) d'agent encore ouverte(s) (« expected fail ») — pas un rouge : 11 le 03.09, 98 la nuit meme, 469 le 02.09`);
+    console.log(`     ↳ dont ${offeneBeweise} preuve(s) d'agent encore ouverte(s) (« expected fail ») — pas un rouge : 7 le 03.09 au matin, 11 apres la nuit, 98 a 00:46Z, 469 le 02.09`);
   console.log(ok ? `vert (${duree}s)`
     : ueberzogen ? `SANS REPONSE apres ${duree}s — marche coupee (${coupure}, budget de ${ZEITBUDGET_MIN} min), abattue (${waisen}) : ROUGE`
       : `ROUGE (exit ${r.status}, ${duree}s)`);
@@ -355,7 +427,8 @@ if (!mess.genommen) {
 if (mess.verwaist) console.log(`  (verrou orphelin repris : ${mess.grund})`);
 // 03.09 — CE `catch` ETAIT MUET, ET LE REFUS NE SE LISAIT NULLE PART.
 // `gib` REND UN BOOLEEN : il REFUSE de rendre un verrou dont le nom
-// n'est pas le notre (schleuse.mjs l.140). Si MESS avait ete repris
+// n'est pas le notre (schleuse.mjs, `export function gib` — l.219 le
+// 03.09, le renvoi avait glisse de l.140 avec ses lignes). Si MESS avait ete repris
 // comme orphelin puis pris par un autre pendant la course, la Porte
 // sortait en croyant l'avoir rendu — et le pool restait suspendu
 // jusqu'au plafond d'age sans que personne sache pourquoi. On le DIT,
@@ -408,7 +481,8 @@ process.on("SIGTERM", abgang);
 // bouge, l'autre vieillit en silence. Mais P7 veut le profil MAITRE,
 // celui qui porte la SESSION — jamais le couloir d'un mesureur ; or
 // profilPfad rend d'abord JOSAN_V10_PROFIL, que la serie pose pour
-// chaque worker (serie.ps1 l.335). On pose donc la question SANS la
+// chaque worker (serie.ps1, la ligne qui compose `$psi` — l.406 le
+// 03.09, le renvoi disait encore l.335). On pose donc la question SANS la
 // variable, et on la REMET dans un `finally` : ce processus lance
 // ensuite SCHIRM, qui la relira.
 const { profilPfad } = await import("../gemeinsam.mjs");
@@ -516,6 +590,20 @@ function schirmBefund(marche, fichier, modeErwartet) {
 //  périmètre de plusieurs centaines de fichiers : le repli intégral de
 //  P1 est devenu l'ordinaire, pas l'exception, et il coûte du temps —
 //  jamais de la couverture.
+//
+//  03.09 (MATIN) — CE QUE LE DERNIER RAPPORT DIT, ET CE QU'IL NE DIT PAS.
+//  Ce lauf de 00:46Z est le DERNIER en date, et son verdict est ROUGE :
+//  P1/P2/P3/P4 verts, P5 SCHIRM rouge. Sa cause n'est PAS le code —
+//  Supabase répond HTTP 402 à tout (« Service for this project is … »),
+//  et les 174 erreurs de console que P5 relève en descendent toutes. Une
+//  Porte lue trop vite fait donc croire l'arbre cassé alors que la suite
+//  était verte le même quart d'heure. Conséquences mécaniques, écrites
+//  ici pour qu'on ne les redécouvre pas : un rouge N'ANCRE RIEN, l'ancre
+//  est restée 0a2f085f, et le prochain périmètre part de là — après les
+//  vagues de la nuit et du matin il vaut plusieurs centaines de fichiers,
+//  donc P1 repartira en REPLI INTÉGRAL. Ce qui est mesuré depuis : 790
+//  fichiers, ~10 975 verts, 7 « expected fail », 57 migrations et
+//  l'empreinte des droits e1334423811b.
 // ============================================================
 function seitLetztemGruen() {
   // 03.09 — LE CATCH AVALAIT LE MOTIF. Un rapport ILLISIBLE et un rapport

@@ -10,7 +10,8 @@
 //  CE QUE CETTE SONDE PROUVE, ET CE QU'ELLE NE FAIT PAS :
 //  Les CINQ portes d'export (CSV/DATEV du module, CSV/DATEV de l'écran
 //  legacy LOHN-GRUNDLAGE, DATEV du Büro) et l'accord au centime
-//  Lohnarten=Brutto (n°230, n°241) sont déjà un BANC clos (UNIT/KETTE,
+//  Lohnarten=Brutto (n°230, n°241 — depuis le 03.09, voir Q6/Q49 plus bas :
+//  les Lohnarten BRUTES seules) sont déjà un BANC clos (UNIT/KETTE,
 //  n241-zwei-tueren-ein-dateiname.test.js) — cette sonde ne le rejoue
 //  pas, elle prouve à l'ÉCRAN, en production, que les cinq boutons
 //  existent, se cliquent sans erreur et que la PORTE (MonatsAbschluss)
@@ -61,6 +62,48 @@
 //  (n°378, « ein Export lässt wer und wann »). C'est le prix, connu et
 //  accepté, de prouver la porte à l'écran ; aucune donnée de paie, aucun
 //  état de mois n'est touché.
+//
+//  ------------------------------------------------------------------
+//  MATIN DU 03.09.2026 — LES 31 RÈGLES SONT POSÉES, ET QUATRE TOUCHENT
+//  CETTE PORTE-CI. La campagne est finie (245 défauts, 194 réparés, 69 des
+//  73 clefs closes ; 7 « expected fail » restent dans ~790 fichiers et
+//  ~10 975 tests verts — un expected fail n'est PAS un rouge). Ce que cette
+//  sonde raconte de la porte DATEV doit maintenant dire la règle NOUVELLE :
+//
+//   · Q49 — LE TOTAL DU FICHIER DATEV EST L'AUSZAHLUNG, PAS LE BRUTTO.
+//     L'arrondi ne touche que l'Auszahlung (Brutto et Abzüge restent au
+//     centime) ; il a donc reçu sa PROPRE Lohnart, 2001 « Rundung
+//     (Auszahlung) », à côté de la 2000 « Abzuege (Vorschuss/Kraftstoff) »
+//     déjà négative (src/modules/lohn/logic.js l.775-835). La somme de TOUTES
+//     les Lohnarten du fichier vaut donc l'euro VERSÉ — avant, le
+//     Steuerberater déclarait 195,53 € pour une paie de 196,00 €.
+//     ET CE QUI NE CHANGE PAS : la ligne 1000 (Grundlohn) à ZÉRO ne s'écrit
+//     toujours pas — « un fichier relu ne porte pas de bruit » (l.796 :
+//     `if (A.count || grundStd || grundEur)`). Un mois de pures absences
+//     payées n'ouvre plus par « 1000;Grundlohn;0.00;0.00 ».
+//   · Q6 — LA SENTINELLE S3 COMPARE AU BRUTTO. `pruefeLohnCent` ne somme
+//     plus que les Lohnarten BRUTES : 2000 et 2001 en sortent
+//     (src/lib/sentinelle.js l.125-166, `ABZUG_LOHNARTEN`). Sans cela, chaque
+//     export DATEV d'un homme qui a une avance déposait un constat
+//     `lohn_cent` — la sentinelle criait sur une paie juste. La formule
+//     « l'accord au centime Lohnarten = Brutto » de l'en-tête ci-dessus reste
+//     donc vraie, mais des LOHNARTEN BRUTES seulement.
+//   · Q49, deuxième moitié — LA PHOTO DE CLÔTURE PREND `summe.brutto`, plus
+//     `summe.bruttoGerundet` (src/modules/abschluss/logic.js l.188-203 et
+//     249-257). Le panneau MONATSABSCHLUSS que cette sonde LIT photographie
+//     donc le brut EXACT ; en régime « auf Euro », un mois à 202,51 € était
+//     figé à 203,00 € et se relisait avec 0,49 € d'écart. La sonde ne clôt
+//     toujours RIEN — elle lit.
+//   · Q4 — la section LOHN-MONAT et l'onglet Büro portent désormais la
+//     mention « Stunden gerundet angezeigt — der Lohn rechnet mit der exakten
+//     Dauer. » (LohnBereich.jsx l.450 · BueroTab.jsx l.145/454, par `tt()`).
+//     Elle se mesure ici : une phrase retirée d'un écran ne casse aucun test.
+//
+//  UN CINQUIÈME FAIT, DE NAVIGATION (Q16) : la barre d'onglets du module ne
+//  montre « Lohn-Monat / Mitarbeiter-Verlauf / Nachweis » qu'aux profils qui
+//  ne sont pas en `nurSuivi` (LohnBereich.jsx l.1319-1324) ; l'Einsatzleitung
+//  n'y voit que « Büro ». Si l'écran ne se rend pas, ce peut être un DROIT et
+//  non un défaut — l'échec le dit maintenant au lieu d'accuser l'application.
 // ============================================================
 import { klickText } from "../../gemeinsam.mjs";
 // 03.09.2026 — RIEN DE CE QUE L'OUTIL PARTAGÉ SAIT DÉJÀ FAIRE N'EST RÉÉCRIT
@@ -96,6 +139,12 @@ const liesMonatLabel = (page) => page.evaluate(() => {
 
 /** Un libellé de mois lu à l'écran, rendu inoffensif comme motif exact. */
 const alsMuster = (label) => new RegExp(String(label).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
+
+// 03.09.2026 · Q4 — « Stunden gerundet angezeigt — der Lohn rechnet mit der
+// exakten Dauer. » passe par `tt()` : on la reconnaît par le mot « arrondi »
+// de chacune des six langues (src/i18n.auto.js), jamais par la seule chaîne
+// allemande — sinon la sonde rougirait sur une session française saine.
+const RUNDUNGS_HINWEIS = /gerundet|arrondi|rounded|yuvarlan|zaokr|rotunji/i;
 
 async function naviLohnAutomatisch(page, o) {
   const geste = async () => {
@@ -225,7 +274,12 @@ export const probe = {
 
     // ---------- 1. Le module « Lohn (automatisch) » → Lohn-Monat ----------
     let pret = await naviLohnAutomatisch(page, o);
-    o.ok(pret, "l'écran « LOHN-MONAT — AUTOMATISCH » (module) se rend");
+    // 03.09.2026 · Q16 — un écran absent peut être un DROIT. La barre d'onglets
+    // du module cache « Lohn-Monat » aux profils `nurSuivi` (l'Einsatzleitung
+    // n'y voit que « Büro ») : l'échec le NOMME au lieu d'accuser l'application.
+    o.ok(pret, "l'écran « LOHN-MONAT — AUTOMATISCH » (module) se rend"
+      + (pret ? "" : " — si le profil de la session est en « suivi seul » (Q16), l'onglet"
+        + " Lohn-Monat n'existe pas pour lui : c'est un droit, pas un défaut"));
     if (!pret) return;
 
     // 03.09.2026 — LE MOIS ATTERRI N'EST PAS « LE MOIS COURANT ». L'écran ouvre
@@ -237,6 +291,12 @@ export const probe = {
     const modul = await liesModulRecap(page);
     o.mesure("modul_recap_atterrissage", { mois_atterri: moisAtterri, mois_horloge: monatJetzt(), modul });
     o.ok(!!modul, "le récapitulatif du module se rend (section « LOHN-MONAT — AUTOMATISCH »)");
+    // 03.09.2026 · Q4 — la mention de l'arrondi des heures vit dans les `.hint`
+    // de la section, par `tt()` : on la reconnaît dans les six langues.
+    o.ok(!!modul && (modul.banniereFreigabe || []).some((h) => RUNDUNGS_HINWEIS.test(h)),
+      "Q4 : la section LOHN-MONAT porte la mention « Stunden gerundet angezeigt — der Lohn"
+      + " rechnet mit der exakten Dauer. » — lu "
+      + JSON.stringify((modul && modul.banniereFreigabe) || null));
     if (modul && modul.tabelle) {
       o.ok(Array.isArray(modul.tds) && modul.tds.length === 9,
         `le récapitulatif du mois (ligne « Summe ») porte ses 9 colonnes (Mitarbeiter, Einsätze, Netto h, Grundlohn, Zuschläge, Brutto, Abzüge, Auszahlung, —) — mois ${moisAtterri}, lu ${JSON.stringify(modul && modul.tds)}`);
@@ -290,6 +350,17 @@ export const probe = {
     // ---------- 4. Le Büro : sa PROPRE porte DATEV, séparée du chantier (n°143/n°238) ----------
     const surBuero = await segment(page, o, "Büro");
     o.ok(surBuero, "l'onglet « Büro » se rend");
+    // 03.09.2026 · Q4 — la MÊME mention sous la ventilation du Büro, où `fh()`
+    // arrondit les heures de la même façon (BueroTab.jsx l.145 et l.454).
+    const hintsBuero = await page.evaluate(() => {
+      const s = [...document.querySelectorAll("section.sec")]
+        .find((x) => /BÜRO-STUNDEN/.test((x.querySelector(".sec-t") || {}).innerText || ""));
+      return s ? [...s.querySelectorAll(".hint")].map((h) => (h.innerText || "").trim()).filter(Boolean) : null;
+    });
+    o.mesure("hints_buero_stunden", hintsBuero);
+    o.ok(Array.isArray(hintsBuero) && hintsBuero.some((h) => RUNDUNGS_HINWEIS.test(h)),
+      "Q4 : l'onglet Büro porte AUSSI la mention d'arrondi des heures — lu "
+      + JSON.stringify(hintsBuero));
     const datevBueroOk = await klickButtonInSektion(page, "BÜRO-STUNDEN", "⬇ DATEV (Büro)");
     o.ok(datevBueroOk, "le bouton « DATEV (Büro) » se clique — porte distincte du chantier");
     await o.attendre(1200);
@@ -424,8 +495,14 @@ export const probe = {
           `un mois clôturé (${trouve.mois}) ne propose PLUS « Monat schließen » — verrouillé, lu boutons=${JSON.stringify(trouve.ab.boutons)}`);
         o.ok(trouve.ab.boutons.some((b) => /wieder öffnen/i.test(b)),
           `un mois clôturé propose « Monat wieder öffnen » (réversible, avec motif) — JAMAIS cliqué par cette sonde (mois réel) — lu boutons=${JSON.stringify(trouve.ab.boutons)}`);
+        // 03.09.2026 · Q49 — cette photo fige désormais `summe.brutto`, le brut
+        // EXACT, et non plus `summe.bruttoGerundet` (abschluss/logic.js l.202,
+        // 256). En régime « auf Euro », un mois à 202,51 € était photographié
+        // 203,00 € et se relisait avec 0,49 € d'écart. On la LIT, on ne la
+        // recalcule pas : le banc agenten-abschluss-q49-die-foto-am-cent tient
+        // le centime, la sonde tient la LISIBILITÉ du document.
         o.ok(!!trouve.ab.geschlossenPhoto,
-          `la photo du mois clos (Mitarbeiter/Netto-Stunden/Brutto) reste lisible — lu ${JSON.stringify(trouve.ab.geschlossenPhoto)}`);
+          `la photo du mois clos (Mitarbeiter/Netto-Stunden/Brutto exact — Q49) reste lisible — lu ${JSON.stringify(trouve.ab.geschlossenPhoto)}`);
         await page.screenshot({ path: "v10-r01-test53-mois-clos.jpeg", type: "jpeg", quality: 70 });
       } else {
         o.mesure("mois_clos_absent_motif",

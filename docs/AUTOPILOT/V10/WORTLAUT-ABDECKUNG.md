@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-09-03 08:27.
+Compile le 2026-09-03 08:50.
 
 ## Le compte
 
@@ -59,7 +59,7 @@ Modules de src/modules sans UNE citation du Wortlaut :
 | 29 | LE KRAFTSTOFF SAISIT LES ADRESSES PRÉCISES DES BAUSTELLEN. | R15 | 0 | — |
 | 30 | LES NOMS PROPOSÉS DOIVENT CORRESPONDRE À LA FONCTION VOULUE. | R8 | 0 | — |
 | 31 | UN JUSTIFICATIF DÉPOSÉ PORTE SA BAUSTELLE, ET S'Y RANGE TOUT SEUL | R21 | 0 | — |
-| 32 | LA LEISTUNGSNOTE RESTE INTERNE. Le Mitarbeiter NE DOIT PAS voir sa | R20 | 4 | — |
+| 32 | LA LEISTUNGSNOTE RESTE INTERNE. Le Mitarbeiter NE DOIT PAS voir sa | R20 | 5 | — |
 | 33 | UN CONGÉ NE TOUCHE PAS AU PLAN SANS L'ACCORD DE L'EINSATZLEITER. | R8 | 4 | — |
 | 34 | AUCUNE ZUORDNUNG AUTOMATIQUE N'EST DÉFINITIVE SANS UN HOMME. | R19 | 6 | — |
 | 35 | AUCUNE FONCTION SANS CODE, NULLE PART. | R1 | 2 | — |

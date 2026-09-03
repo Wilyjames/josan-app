@@ -15,19 +15,27 @@
 //  liste est DRESSEE, jamais executee : executer appartient au moteur,
 //  dont le concept s'elabore avec Wilfrid.
 //
-//  ETAT AU 03.09.2026 (nuit) — l'en-tete se met a jour, il ne s'efface
-//  pas. Dans la nuit du 02 au 03.09, HORS du moteur : 32 agents de
-//  mesure ont rapporte 245 defauts (112 juges graves, 73 CONFIRMES par
-//  un refutateur, registre K-1452..K-1524 ; le dossier de regles
-//  K-1525 est clos par K-1542, Wilfrid ayant retenu toutes les
-//  recommandations), puis 45 agents de reparation en ont repare la
-//  quasi-totalite. Bilan : docs/AUTOPILOT/V10/AGENTEN-BILAN-2026-09-02.md,
-//  listes INSTRUIT/AGENTEN/FIX-ARBEITSLISTE.json et -2.json.
-//  Trois faits que l'instruction doit SERVIR au tick (LAGE_DER_SUITE) :
-//  les bancs des agents s'appellent src/**/__tests__/agenten-<territoire>-*.test.js,
-//  un defaut s'y prouve par it.fails(...) — le banc PASSE tant que le
-//  defaut vit et se RETOURNE en it(...) a la reparation ; la suite
-//  compte donc des « expected fail » qui NE SONT PAS des rouges.
+//  ETAT AU 03.09.2026 (matin) — l'en-tete se met a jour, il ne s'efface
+//  pas. LA CAMPAGNE EST FINIE. Le 02.09, hors du moteur, 32 agents de
+//  mesure ont rapporte 245 defauts (112 juges graves, 73 CONFIRMES par un
+//  refutateur, registre K-1452..K-1524 ; le dossier de regles K-1525 clos
+//  par K-1542) ; 45 agents en ont repare 194 et refuse 37 faute de
+//  producteur (bancs devenus SAINS) ; puis 42 agents, un par banc, ont
+//  rendu 146 preuves reparees, 39 saines, 13 laissees debout et 31
+//  questions de regle. Wilfrid a repondu EN BLOC — « toutes ont comme
+//  reponse ta recommandation » — et 15 agents d'implementation ont pose
+//  les 31 regles ce matin. Registre : 69 des 73 clefs de campagne closes,
+//  4 ouvertes (K-1462, K-1463, K-1468, K-1469).
+//  Bilans : AGENTEN-BILAN-2026-09-02.md, AGENTEN-REPARATION-2026-09-02.md,
+//  AGENTEN-98-PREUVES-2026-09-03.md, AGENTEN-V10-NACHT-2026-09-03.md,
+//  ENTSCHEIDUNGEN-31-2026-09-03.md.
+//  CE QUE L'INSTRUCTION DOIT SERVIR AU TICK (LAGE_DER_SUITE) : les bancs
+//  des agents s'appellent src/**/__tests__/agenten-<territoire>-*.test.js
+//  (118 au disque), un defaut s'y prouve par it.fails(...) — le banc PASSE
+//  tant que le defaut vit et se RETOURNE en it(...) a la reparation ; il
+//  n'en reste que 7, et ces « expected fail » NE SONT PAS des rouges. Et
+//  surtout : les 31 regles sont POSEES, donc une sonde mesure desormais la
+//  regle NOUVELLE, jamais celle d'avant ce matin.
 // ============================================================
 
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, statSync } from "node:fs";
@@ -56,32 +64,91 @@ export function horodatage(d = new Date()) {
 }
 
 // ============================================================
-//  CE QUE LA SUITE DIT CETTE NUIT — SERVI AU TICK, JAMAIS DEDUIT PAR LUI
-//  (03.09, nuit ; bilan des 32 + 45 agents du 02.09).
+//  CE QUE LA SUITE DIT CE MATIN — SERVI AU TICK, JAMAIS DEDUIT PAR LUI
+//  (03.09 au matin ; campagne des 32 + 45 + 42 agents, et les 31 regles).
 //
-//  CE QUI L'A FAIT NAITRE : 85 fichiers de bancs neufs ecrits en une nuit,
-//  tous en `it.fails`. Un tick qui lance la suite et voit « 41 expected
-//  fail » sans savoir ce que c'est conclut « la suite est rouge », rend
-//  BLOCKED, et brule son tick sur une suite qui allait bien. L'instruction
-//  le lui dit EN TETE DE SON DOSSIER, la ou il regarde — meme geste que
-//  l'avertissement des ticks morts.
+//  CE QUI L'A FAIT NAITRE : 118 fichiers de bancs d'agents ecrits en deux
+//  jours, tous nes en `it.fails`. Un tick qui lance la suite et voit des
+//  « expected fail » sans savoir ce que c'est conclut « la suite est
+//  rouge », rend BLOCKED, et brule son tick sur une suite qui allait bien.
+//  CE QUI L'A FAIT GRANDIR CE MATIN : les 31 regles sont tranchees ET
+//  posees. Le danger a change de camp — ce n'est plus le faux rouge, c'est
+//  la sonde qui mesure encore la regle d'HIER et rapporte un defaut la ou
+//  la maison a decide autrement. L'instruction le dit EN TETE DU DOSSIER,
+//  la ou le tick regarde — meme geste que l'avertissement des ticks morts.
 // ============================================================
 export const LAGE_DER_SUITE = [
-  "## LA SUITE, TELLE QU'ELLE EST DEPUIS LA NUIT DU 02 AU 03.09",
+  "## LA SUITE ET LES REGLES, TELLES QU'ELLES SONT LE 03.09.2026 AU MATIN",
   "",
-  "- Les bancs des agents s'appellent `src/**/__tests__/agenten-<territoire>-*.test.js`.",
-  "- Un defaut s'y prouve par `it.fails(...)` : le banc PASSE tant que le defaut",
-  "  VIT, et se RETOURNE en `it(...)` le jour de la reparation. Un `it.fails` qui",
-  "  devient rouge est donc une BONNE nouvelle : le defaut est mort, retourne-le.",
-  "- La suite compte des « expected fail » : ce ne sont PAS des rouges. Ne lis",
-  "  jamais un bilan vitest en comptant `failed` sans retrancher les attendus.",
-  "- La suite complete fait ~770 fichiers / ~10 700 tests et prend 6 a 10 minutes :",
-  "  ne lui donne pas un timeout de 2 minutes, et ne la relance pas « pour voir ».",
-  "- 245 defauts mesures le 02.09 (73 graves confirmes, K-1452..K-1524) ont ete",
-  "  repares dans la nuit par 45 agents : avant de re-declarer un fait, lis le",
-  "  bilan (`docs/AUTOPILOT/V10/AGENTEN-BILAN-2026-09-02.md`) et la section n372",
-  "  ci-dessous. Le dossier de regles K-1525 est CLOS par K-1542 : Wilfrid a",
-  "  retenu toutes les recommandations, elles ne sont plus a rediscuter.",
+  "- Les bancs des agents s'appellent `src/**/__tests__/agenten-<territoire>-*.test.js` :",
+  "  118 fichiers au disque. Un defaut s'y prouve par `it.fails(...)` — le banc PASSE",
+  "  tant que le defaut VIT, et se RETOURNE en `it(...)` le jour de la reparation.",
+  "  Un `it.fails` devenu rouge est donc une BONNE nouvelle : le defaut est mort.",
+  "- Il ne reste que 7 `it.fails` dans toute la suite (98 la nuit derniere, 469 le",
+  "  02.09). Ces « expected fail » ne sont PAS des rouges : ne lis jamais un bilan",
+  "  vitest en comptant `failed` sans retrancher les attendus, et lis le BILAN",
+  "  complet, jamais un extrait.",
+  "- La suite complete fait 790 fichiers / ~10 975 tests verts. Compte 2 a 3 minutes",
+  "  sur une machine libre, 6 a 10 sous charge : ne lui donne pas un timeout de",
+  "  2 minutes, et ne la relance pas « pour voir ».",
+  "",
+  "### LA CAMPAGNE EST FINIE — NE LA REJOUE PAS",
+  "",
+  "- 245 defauts mesures le 02.09 (112 graves : 73 confirmes, 39 refutes) ; 194",
+  "  repares par 45 agents, 37 refuses faute de producteur (leurs bancs sont SAINS) ;",
+  "  puis 42 agents un par banc : 146 preuves reparees, 39 saines, 13 laissees.",
+  "  Avant de re-declarer un fait, lis les bilans et la section n372 ci-dessous :",
+  "  `AGENTEN-BILAN-2026-09-02.md`, `AGENTEN-REPARATION-2026-09-02.md`,",
+  "  `AGENTEN-98-PREUVES-2026-09-03.md`, `AGENTEN-V10-NACHT-2026-09-03.md`.",
+  "- Registre : 69 des 73 clefs de campagne sont CLOSES. Quatre restent ouvertes,",
+  "  toutes de la dette des ecritures muettes : K-1462, K-1463 (R08), K-1468,",
+  "  K-1469 (R04). Rouvrir une clef close est possible mais bruyant : le registre",
+  "  ecrit `nach_clot` sur l'entree et le CRIE — assure-toi d'avoir mesure la regle",
+  "  d'aujourd'hui avant de le faire.",
+  "",
+  "### LES 31 REGLES SONT TRANCHEES ET POSEES — MESURE LA NOUVELLE",
+  "",
+  "Wilfrid a repondu en bloc (« toutes ont comme reponse ta recommandation ») et",
+  "15 agents les ont posees ce matin. Verbatim et chiffres : ENTSCHEIDUNGEN-31-2026-09-03.md.",
+  "Les pieges les plus surs pour une sonde qui daterait d'hier :",
+  "",
+  "- Une date d'Einsatz illisible n'est plus invisible : elle parait dans Lohn ▸",
+  "  Klaerung avec « Datum unlesbar » (Q1).",
+  "- Rallumer une demo deja allumee ne fait RIEN (porte idempotente, Q2).",
+  "- « Protokolle leeren » exige motif ET auteur reel, comme son voisin (Q3).",
+  "- Les heures restent arrondies a l'affichage, avec la mention sous Lohnkosten ;",
+  "  l'euro, lui, ne bouge pas (Q4).",
+  "- Aucun mois clos n'est retouche : les avances doubles se LISENT, outil",
+  "  `scripts/v10/balayage/avances-doppelt.mjs` (Q5).",
+  "- La sentinelle S3 compare au BRUTTO (Lohnarten brutes seules, sans 2000/2001) (Q6).",
+  "- Les quatre decisions d'argent du carburant tracent avec le MONTANT (Q7) ;",
+  "  `_setStatus`/`_setStatusErstmals` ne tracent pas (Q8).",
+  "- Les trois profils de DARF_RECHTE_AENDERN sont indecochables la ou le standard",
+  "  les porte (Q9) ; le PDF du Nachweis porte la case « (offen) » (Q10).",
+  "- Un mois sans heures mais avec coupe OUVRE sa ligne : Brutto 0, Auszahlung",
+  "  negative (Q11). Reposer un homme apres retrait ne notifie pas (Q12).",
+  "- unterkunft / fahrgemeinschaft / projektmanager ont leurs permissions miroir",
+  "  (migration 20260903090000, Q13) et deux sujets de Mitteilungen (Q14).",
+  "- Permission `lohnsatz.select` (20260903091000) : les taux nominatifs restent aux",
+  "  3 roles d'hier, l'Einsatzleitung garde les euros du suivi (Q15) — BueroTab les",
+  "  lui affiche et son bandeau ne nomme plus `lohn.select` (Q16).",
+  "- Blocs de la matrice : kraftstoff et fuhrpark lisent 04 (Q17) ; material lit 06,",
+  "  lnb 07 et 08 (Q18) ; teamleiter a 8 blocs, sans 04 (Q19) ; domaine « buero »",
+  "  dans la matrice (Q25).",
+  "- Les droits se relisent a chaque changement d'ecran (Q20) ; la cloche vise un",
+  "  COMPTE (adresse `konto:<id>`, `rechtEntzogenNotif`, Q21).",
+  "- Les jours de janvier mis de cote se reprennent au passage d'annee (Q22) ; le",
+  "  carburant se range jour par jour (`calcFuelWeek.proTag`, Q23).",
+  "- Les trois phrases d'erreur de l'ecran de connexion passent par `tt`, dette a",
+  "  zero (Q24). Le chip du Wochenplan exige une Ist-Zeit a partir du 01.09.2026 (Q27).",
+  "- Les deux verrous du mois ont une garde OBLIGATOIRE : un appel sans profil est",
+  "  REFUSE (Q26/Q29). `gueltigBis` sur les documents qui expirent (Q28).",
+  "- La trace de cloture nomme le profil reel (Q30) ; un Stundenlohn orphelin se",
+  "  retire a la main (Q31) ; la photo de cloture prend `summe.brutto` (Q49).",
+  "",
+  "Le dossier de regles K-1525 est CLOS par K-1542 : rien de tout cela ne se",
+  "rediscute. Une sonde qui mesure l'ancienne regle ne rapporte pas un defaut :",
+  "elle rapporte son propre retard.",
   "",
 ].join("\n");
 
@@ -119,7 +186,9 @@ const PLIE = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g,
 //  Le deja-vu relisait et REPLIAIT les quatorze memoires a CHAQUE appel :
 //  7,62 Mo et 58 797 lignes normalisees en NFD, autant de chaines neuves,
 //  a chaque clef interrogee. Tant que le corpus etait petit, nul ne l'a vu.
-//  Il grossit maintenant a chaque tick — KONSTATE.jsonl seul pese 2,65 Mo —
+//  Il grossit maintenant a chaque tick — KONSTATE.jsonl seul pesait 2,65 Mo
+//  ce jour-la, et 2,89 Mo pour 1675 lignes au matin du 03.09, quatre pages
+//  de memoire de plus etant desormais pliees avec lui —
 //  et la facture est devenue visible la ou elle fait le plus mal : dans la
 //  suite complete, ou huit workers vitest se partagent une machine mesuree
 //  ce jour a 0,38 Go libre sur 7,21 (5,3 %). Les bancs ⑱ et ⑱bis, qui
@@ -174,6 +243,17 @@ const MEMOIRES = [
   // C'est exactement la faute K-0023 (n372), a une campagne d'intervalle.
   "docs/AUTOPILOT/V10/AGENTEN-BILAN-2026-09-02.md",
   "docs/AUTOPILOT/V10/BILAN-DEFAUTS.md",
+  // 03.09, matin : les trois pages ecrites APRES ce bilan. Sans elles, le
+  // deja-vu ne connaissait que les defauts MESURES — pas ce qu'on en avait
+  // fait. Un tick pouvait donc lire « defaut confirme » et ignorer que la
+  // reparation etait posee, le scenario declare inexistant, ou la question
+  // tranchee. ENTSCHEIDUNGEN-31 est la plus importante des quatre : c'est
+  // la seule page ou une regle NOUVELLE se lit avec la question qu'elle
+  // remplace, et donc la seule qui empeche de mesurer l'ancienne.
+  "docs/AUTOPILOT/V10/AGENTEN-REPARATION-2026-09-02.md",
+  "docs/AUTOPILOT/V10/AGENTEN-98-PREUVES-2026-09-03.md",
+  "docs/AUTOPILOT/V10/AGENTEN-V10-NACHT-2026-09-03.md",
+  "docs/AUTOPILOT/V10/ENTSCHEIDUNGEN-31-2026-09-03.md",
   "docs/AUTOPILOT/V10/REGISTER/KONSTATE.jsonl",
   "docs/AUTOPILOT/V10/REGISTER/DERIVEN.jsonl",
   "docs/AUTOPILOT/V10/REGISTER/VORAUSSICHT.jsonl",
@@ -240,9 +320,10 @@ export function vorbefund(schluessel, { max = 10, ausser = null } = {}) {
 //
 //  CE QUI L'A FAIT NAITRE : `git grep -l ... -- src` ne voit QUE ce que
 //  git suit. Dans la nuit du 02 au 03.09, 32 agents de mesure ont depose
-//  85 fichiers de bancs, et les agents de reparation d'autres encore :
-//  97 fichiers src/**/__tests__/agenten-*.test.js sont au disque ce
-//  matin, la plupart JAMAIS commites. La propagation d'une decision de
+//  85 fichiers de bancs, et les agents de reparation d'autres encore ;
+//  apres la vague des 42 et les 15 agents des regles, ils sont 118
+//  fichiers src/**/__tests__/agenten-*.test.js au disque ce matin (mesure
+//  du 03.09), une part JAMAIS commitee. La propagation d'une decision de
 //  Wilfrid etait donc aveugle PRECISEMENT aux bancs qui portent les
 //  faits de cette nuit — elle rendait « 3 fichiers » la ou il y en a
 //  peut-etre trente, et personne ne voit un resultat qui manque.

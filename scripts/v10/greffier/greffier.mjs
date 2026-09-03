@@ -10,16 +10,19 @@
 //  magistrat juge. Usage : node scripts/v10/greffier/greffier.mjs
 //  Sorties : docs/AUTOPILOT/V10/DIGEST.md et VORPHASE.md
 //
-//  ÉTAT AU 03.09.2026 (nuit) — l'en-tête se met à jour, il ne s'efface
+//  ÉTAT AU 03.09.2026 (matin) — l'en-tête se met à jour, il ne s'efface
 //  pas. Le geste historique (digest + pré-phase) reste ; le geste qui
-//  sert vraiment le moteur est désormais `--naechste`. Cette nuit, HORS
-//  du moteur, 32 agents de mesure ont rapporté 245 défauts (73 graves
-//  confirmés, K-1452..K-1524 ; dossier de règles K-1525 clos par K-1542)
-//  et 45 agents de réparation en ont réparé la quasi-totalité — bilan
-//  AGENTEN-BILAN-2026-09-02.md. Ce que le Greffier en fait : il SERT ces
-//  faits au tick (LAGE_DER_SUITE, en tête de chaque dossier instruit),
-//  pour qu'aucun tick ne relise en « rouge » les `it.fails` des agents
-//  ni ne re-déclare un fait déjà mesuré cette nuit.
+//  sert vraiment le moteur est désormais `--naechste`. LA CAMPAGNE EST
+//  FINIE : 245 défauts mesurés le 02.09 (73 graves confirmés,
+//  K-1452..K-1524 ; dossier de règles K-1525 clos par K-1542), 194
+//  réparés par 45 agents et 37 refusés faute de producteur, puis 42
+//  agents un par banc (146 preuves réparées, 39 saines, 13 laissées, 31
+//  questions) ; les 31 règles sont tranchées et posées par 15 agents ce
+//  matin. Registre : 69 des 73 clefs de campagne closes, 4 ouvertes.
+//  Ce que le Greffier en fait : il SERT ces faits au tick
+//  (LAGE_DER_SUITE, en tête de chaque dossier instruit), pour qu'aucun
+//  tick ne relise en « rouge » les 7 `it.fails` restants, ne re-déclare
+//  un fait déjà réparé, ni ne mesure une règle que ce matin a remplacée.
 // ============================================================
 import { readFileSync, writeFileSync, readdirSync, existsSync, writeSync } from "node:fs";
 import { execSync } from "node:child_process";
@@ -182,8 +185,9 @@ const direJson = (obj) => {
       "",
       ...(warnung ? [warnung] : []),
       // 03.09 : le meme bloc qu'au dossier d'un Revier — un tick de constat
-      // lance la suite tout autant qu'un mesureur, et lira les memes
-      // « expected fail » des 85 bancs en it.fails ecrits cette nuit.
+      // lance la suite tout autant qu'un mesureur, lira les memes
+      // « expected fail » (7 au matin du 03.09, sur 118 bancs d'agents) et
+      // risque autant de mesurer une regle que les 31 decisions ont changee.
       LAGE_DER_SUITE,
       "L'entree du registre, verbatim :",
       "",
@@ -351,15 +355,29 @@ L'ORDRE DU CHANTIER : ① le Greffier (cette page) · ② la pré-phase
 corrections, adoption du worker 88 en premier, chaque clôture par la
 Porte · ③ la Campagne Zéro s'ouvre par R1 quand la pré-phase est vide.
 
-LA NUIT DES AGENTS (02→03.09), hors du moteur : 32 agents de mesure, 245
-défauts rapportés dont 73 graves CONFIRMÉS (registre K-1452..K-1524) ;
-le dossier des règles K-1525 est CLOS par K-1542 (Wilfrid a retenu toutes
-les recommandations) ; 45 agents de réparation en ont réparé la
-quasi-totalité. Détail : AGENTEN-BILAN-2026-09-02.md, listes
-INSTRUIT/AGENTEN/FIX-ARBEITSLISTE.json et -2.json. Conséquence pour qui
-lit la suite : ~770 fichiers / ~10 700 tests, 6 à 10 minutes, et des
-« expected fail » qui ne sont PAS des rouges (convention it.fails des
-bancs agenten-*).
+LA CAMPAGNE DES AGENTS EST FINIE (02→03.09), hors du moteur : 32 agents de
+mesure, 245 défauts rapportés dont 112 graves (73 CONFIRMÉS, registre
+K-1452..K-1524 ; 39 réfutés) ; le dossier des règles K-1525 est CLOS par
+K-1542 ; 45 agents en ont réparé 194 et refusé 37 faute de producteur
+(bancs devenus SAINS) ; puis 42 agents, un par banc : 146 preuves
+réparées, 39 saines, 13 laissées debout, 31 questions de règle. Wilfrid a
+répondu EN BLOC et 15 agents ont posé les 31 règles le matin du 03.09
+(migrations 20260903031700 / 090000 / 091000 / 092000, garde à 57, empreinte
+des droits e1334423811b). Détail : AGENTEN-BILAN-2026-09-02.md,
+AGENTEN-REPARATION-2026-09-02.md, AGENTEN-98-PREUVES-2026-09-03.md,
+AGENTEN-V10-NACHT-2026-09-03.md, ENTSCHEIDUNGEN-31-2026-09-03.md.
+
+REGISTRE : 69 des 73 clefs de campagne sont CLOSES ; 4 restent ouvertes
+(K-1462, K-1463, K-1468, K-1469 — la dette des écritures muettes).
+KONSTATE.jsonl : 1675 lignes, dernier id K-1670, 43 faits ouverts, aucun
+mis de côté.
+
+CONSÉQUENCE POUR QUI LIT LA SUITE : 790 fichiers / ~10 975 tests verts,
+2 à 3 minutes sur machine libre et 6 à 10 sous charge, et 7 « expected
+fail » qui ne sont PAS des rouges (convention it.fails des 118 bancs
+agenten-*, 98 la nuit dernière, 469 le 02.09). Et surtout : les 31 règles
+sont POSÉES — une sonde qui mesure encore la règle d'hier ne rapporte pas
+un défaut, elle rapporte son propre retard.
 
 LES CINQ DÉCISIONS DE DOCTRINE de Wilfrid (concept, ch. 15) restent
 ouvertes, sans urgence : liste blanche de l'Exécuteur, fréquences de la

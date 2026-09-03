@@ -71,6 +71,41 @@
 //  portent leur contrat, et le catalogue lu au premier rang du tableau est le
 //  même pour toutes les lignes. Q27 (« — ⚠ TÜV abgelaufen » dans les <select>
 //  Kfz/Versicherung/Ereignisse) ne touche pas les deux <select> du Lohn.
+//
+//  ============================================================
+//  03.09.2026, MATIN — Q15 : CETTE SONDE EST DEVENUE UNE SONDE DE DROITS,
+//  ET ELLE NE LE SAVAIT PAS.
+//
+//  Ce qu'elle lit — le tableau STUNDENLÖHNE JE MITARBEITER & FUNKTION —
+//  vit dans `state:lohnsaetze` depuis le n°370 (28.08). Jusqu'à hier cette
+//  clé tombait dans le LIKE `state:lohn%` d'`app_state_ist_lohn` : la lire
+//  demandait `lohn.select`, que Q23 (02.09) venait d'ouvrir à
+//  l'Einsatzleitung. Q15 (migration 20260903091000, appliquée ce matin) a
+//  découpé la paie en DEUX ÉTAGES : `state:lohnsaetze` exige désormais une
+//  permission NEUVE, `lohnsatz.select`, tenue aux trois seuls métiers de la
+//  paie — `administrator`, `geschaeftsfuehrung`, `lohn`. L'Einsatzleitung
+//  garde les euros du suivi (Q16 : BueroTab les lui affiche, et son bandeau
+//  ne nomme plus `lohn.select`) et ne voit PLUS les taux horaires.
+//
+//  CE QUE CELA FAIT À L'INSTRUMENT, ET C'EST LE POINT. Cette sonde tourne
+//  avec `--profil`, le profil Chrome propre à la V10. Si ce profil porte un
+//  compte SANS `lohnsatz.select`, tout le § 1 rougit — « la section
+//  STUNDENLÖHNE est rendue », les deux catalogues, les cinq lignes du semis
+//  — et ces rougeurs accuseraient l'app d'un défaut alors qu'elle
+//  appliquerait exactement la décision de Wilfrid. Un instrument qui ne sait
+//  pas de QUI il regarde l'écran ne mesure pas un produit, il mesure un
+//  droit. La sonde nomme donc son compte et sa lecture des taux AVANT de
+//  juger quoi que ce soit (`profil_sieht_lohnsaetze`), et dit en toutes
+//  lettres, dans la phrase du verdict, que l'absence des taux peut être Q15
+//  et non un défaut. Elle ne DÉCIDE rien à la place de Wilfrid : c'est un
+//  compte de mesure qui doit porter le bon rôle, pas une règle à plier.
+//
+//  ET LES LIGNES DE NachweisTab.jsx ONT GLISSÉ (Q4/Q11 y sont passées) :
+//  les deux <select> du bandeau sont aux l.265 (Mitarbeiter) et l.272
+//  (Monat), et `useState(monthKey(new Date()))` est à la l.34. La poignée
+//  `.kf-lt-akt` (l.264), les titres de panneau `Lohnkosten` (l.370) et
+//  `AZK` (l.419), les libellés `Lohnkosten-Gesamt` (l.400) et
+//  `Sollstunden (Vertrag)` (l.427) sont inchangés, mot pour mot.
 // ============================================================
 import { klickText } from "../../gemeinsam.mjs";
 import {
@@ -177,8 +212,9 @@ const lireNachweis = (page) => page.evaluate(() => {
 });
 
 // 03.09.2026 (③) — même geste, deux poignées : le 1er <select> de `.kf-lt-akt`
-// est le Mitarbeiter, le 2e est le MOIS (NachweisTab.jsx:223-231). Les deux se
-// posent par valeur, et l'absence se DIT.
+// est le Mitarbeiter, le 2e est le MOIS (NachweisTab.jsx l.265 et l.272 ce
+// matin — l.223-231 la nuit dernière, le JSX a glissé). Les deux se posent par
+// valeur, et l'absence se DIT.
 async function setzeKopfSelect(page, rang, wert) {
   return page.evaluate((rang, wert) => {
     const sec = [...document.querySelectorAll("section.sec")].find((s) => /STUNDENZETTEL/.test((s.querySelector(".sec-t") || {}).innerText || ""));
@@ -248,7 +284,17 @@ export const probe = {
     };
     let pret = await versStundenloehne();
     if (!pret) pret = await versStundenloehne();
-    o.ok(pret, "la section STUNDENLÖHNE JE MITARBEITER & FUNKTION est rendue");
+    // 03.09.2026 (Q15) — LE VERDICT NOMME L'AUTRE CAUSE POSSIBLE. Depuis la
+    // migration 20260903091000, `state:lohnsaetze` — d'où sort ce tableau —
+    // exige `lohnsatz.select`, que seuls administrator, geschaeftsfuehrung et
+    // lohn portent. Un profil de mesure passé à l'Einsatzleitung verrait ce
+    // rouge, et il ne dirait RIEN de l'app. Un refus exige son motif : la
+    // phrase porte les deux lectures possibles, et la mesure ci-dessous dit
+    // laquelle est la bonne.
+    o.mesure("profil_sieht_lohnsaetze", pret);
+    o.ok(pret, "la section STUNDENLÖHNE JE MITARBEITER & FUNKTION est rendue"
+      + " — si elle manque, lire d'abord Q15 (03.09) : les TAUX exigent `lohnsatz.select`,"
+      + " que l'Einsatzleitung n'a plus. Un profil de mesure sans ce droit rougit ici sans défaut de l'app.");
     if (!pret) return;
 
     // 03.09.2026 (③) — un tableau vide (aucun Mitarbeiter, ou tous filtrés) ne

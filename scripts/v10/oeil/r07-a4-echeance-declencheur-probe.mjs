@@ -16,7 +16,7 @@
 //  reellement dans ce module (le seuil a 30 jours, DOKUMENT_STATUS
 //  gueltig -> laeuft_ab -> abgelaufen) bascule EXACTEMENT a la bonne
 //  date, et le compteur "LAEUFT DEMNAECHST AB (n)" (baldAb.length,
-//  VerwaltungBereich.jsx l.113) reste TOUJOURS egal au nombre reel
+//  VerwaltungBereich.jsx l.116) reste TOUJOURS egal au nombre reel
 //  d'elements listes en dessous — jamais une moitie du fait (n256).
 //
 //  Type jetable P-R07-A4-KETTE-PRUEFTYP (kategorie=sonstiges,
@@ -54,6 +54,34 @@
 //   · aucune date en dur ici : les quatre echeances se calculent a
 //     l'horloge (isoDansNJours), comme l'exige le banc
 //     v10.keine-sonde-friert-ein-datum-ein.
+//
+//  03.09.2026, MATIN — RELU CONTRE L'APP APRES LES 31 DECISIONS.
+//  Les quatre faits sur lesquels ce tick repose ont ete reverifies dans
+//  src/ ce matin, apres que les 15 agents d'implementation ont pose les
+//  31 regles ; AUCUN n'a bouge :
+//   · `WARNUNG_STANDARD = [30, 7]` (verwaltung/logic.js l.32) et le seuil
+//     REEL `Math.max(...)` = 30 (l.54-55) ;
+//   · `DOKUMENT_STATUS = ["unbefristet","gueltig","laeuft_ab","abgelaufen"]`
+//     (l.48), et `dokumentStatus` rend "abgelaufen" des `tage < 0` (l.53) ;
+//   · le formulaire de creation d'un type n'expose TOUJOURS pas
+//     `warnungTage` — `setForm({ name, kategorie, pflicht })`
+//     (VerwaltungBereich.jsx l.293, champs l.306/l.310) : 30 reste la
+//     seule valeur atteignable a l'ecran ;
+//   · le chip lit `StatusChip` (l.41-47) : `tt(st.label)` puis
+//     ` · <n> Tage` en laeuft_ab et ` · <n> Tage überfällig` en
+//     abgelaufen — exactement ce que cherchent les quatre etapes.
+//
+//  CE QUE Q28 NE CHANGE PAS ICI, ET QU'IL FAUT SAVOIR POUR NE PAS
+//  REOUVRIR CE TICK POUR RIEN. La regle Q28 tranchee ce matin —
+//  « gueltigBis sur les documents qui expirent », un document perime se
+//  lit « abgelaufen » — a ete posee dans le DATENCENTER
+//  (modules/datencenter/logic.js l.146/154/259/303/370, l'ecran
+//  DokumentPruefung.jsx l.62/94-101/l.144). Elle donne au §12.2 une
+//  peremption qu'il n'avait pas. Le module VERWALTUNG mesure ici, lui,
+//  n'a pas de `gueltigBis` : sa peremption s'appelle `ablaufAm` et elle
+//  existait deja. Deux surfaces voisines, un seul mot ; ce tick reste sur
+//  `ablaufAm`, et c'est un tick du territoire datencenter qui doit
+//  mesurer `gueltigBis` a l'ecran.
 //
 //  Usage : node scripts/v10/oeil/r07-a4-echeance-declencheur-probe.mjs
 // ============================================================

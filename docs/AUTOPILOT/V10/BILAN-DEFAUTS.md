@@ -25,6 +25,23 @@ un `konstat` et aucun `eingeordnet` est un defaut ; elle est close si elle porte
 | — clos | **148** | |
 | — encore en file | **97** | |
 
+<!-- 03.09.2026 matin, tick docs-digest-bilan : le tableau ci-dessus est celui du SOIR
+     du 02.09, arrete a K-1576. Le registre a couru toute la nuit. Etat RE-MESURE ce
+     matin, ligne a ligne, sur le fichier lui-meme (aucun git, aucun reseau) :
+     1675 lignes, premier id K-0001, DERNIER id K-1670, 310 entrees d'art `konstat`
+     et 261 d'art `clot`. Le comptage par clef (defauts / clos / en file) demande
+     node : il n'a PAS ete rejoue ce matin, et c'est dit plutot que devine. -->
+
+### Ce que le registre porte ce matin (03.09.2026)
+
+| | | |
+|---|---:|---|
+| Lignes du registre | **1675** | mesure |
+| Dernier id | **K-1670** | mesure |
+| Entrees `konstat` | **310** | mesure |
+| Entrees `clot` | **261** | mesure |
+| Defauts / clos / en file par clef | — | **non rejoue ce matin**, voir la commande ci-dessous |
+
 <!-- 03.09.2026 : les 245/148/97 sont recomptes ce soir par la regle ecrite ci-dessus.
      Ils ne prolongent PAS la serie 142/69/73 du 29.08 : le comptage de l'epoque n'est pas
      reproductible ligne a ligne par cette regle (elle rend 120/68/52 sur le registre
@@ -36,6 +53,21 @@ Pour refaire le compte sans le croire sur parole :
 node -e "const fs=require('fs');const L=fs.readFileSync('docs/AUTOPILOT/V10/REGISTER/KONSTATE.jsonl','utf8').split(/
 ?
 /).filter(Boolean).map(l=>JSON.parse(l));const k=new Map();for(const o of L){if(!o.schluessel)continue;const e=k.get(o.schluessel)||{};e[o.art]=(e[o.art]||0)+1;k.set(o.schluessel,e);}let d=0,c=0;for(const e of k.values())if(e.konstat&&!e.eingeordnet){d++;if(e.clot)c++;}console.log({clefs:k.size,defauts:d,clos:c,file:d-c});"
+```
+
+<!-- 03.09.2026 matin, tick docs-digest-bilan : LA COMMANDE CI-DESSUS NE TOURNE PAS.
+     Ses deux antislashs ont ete manges a l'ecriture : le `/\r?\n/` est devenu un vrai
+     retour chariot au milieu du litteral, la commande est coupee en trois lignes et
+     node rend une erreur de syntaxe. Une commande donnee « pour ne pas croire sur
+     parole » et qui ne demarre pas est pire qu'aucune commande : on la croit sur
+     parole. Elle est gardee telle quelle au-dessus (elle dit l'intention, et sa
+     panne est une piece a conviction), et la version qui TOURNE est posee ici, sans
+     aucun antislash, donc a l'abri du meme accident. -->
+
+Version qui tourne (aucun antislash, rien a echapper) :
+
+```
+node -e "const fs=require('fs');const NL=String.fromCharCode(10);const L=fs.readFileSync('docs/AUTOPILOT/V10/REGISTER/KONSTATE.jsonl','utf8').split(NL).filter(Boolean).map(l=>JSON.parse(l));const k=new Map();for(const o of L){if(!o.schluessel)continue;const e=k.get(o.schluessel)||{};e[o.art]=(e[o.art]||0)+1;k.set(o.schluessel,e);}let d=0,c=0;for(const e of k.values())if(e.konstat&&!e.eingeordnet){d++;if(e.clot)c++;}console.log({lignes:L.length,clefs:k.size,defauts:d,clos:c,file:d-c});"
 ```
 
 ## La nuit des 32 agents (02–03.09.2026)
@@ -74,6 +106,78 @@ Decisions de regle qui changent ce que les instruments doivent attendre a l'ecra
 - **Q27** — les `<select>` de Kfz-Kosten, Versicherung et Ereignisse portent « — ⚠ TÜV abgelaufen ».
 - **Q06 / Q41** — un profil inconnu ouvre « konto » avec `KEIN_PROFIL_TEXT`, jamais le menu master.
 
+## La campagne est FINIE — chiffres du 03.09.2026 au matin
+
+<!-- 03.09.2026 matin, tick docs-digest-bilan : ce document s'arretait a la nuit des 32,
+     comme si la campagne courait encore. Elle est terminee. Sans cette section les
+     tableaux ci-dessus se lisent comme l'etat final, ce qu'ils ne sont plus : 194 des
+     245 defauts sont REPARES, et 69 des 73 clefs graves sont FERMEES. -->
+
+Apres les 32 mesureurs sont venues trois vagues, et elles closent la campagne.
+
+| ce qui a ete fait | combien |
+|---|---:|
+| defauts mesures le 02.09 | **245** |
+| — graves | 112 (**73** confirmes · 39 refutes) |
+| — moyens et bas | 133 |
+| reparés par **45 agents** | **194** |
+| refuses — scenario sans producteur, devenus des tests SAINS | **37** |
+| puis **42 agents, un par banc** : preuves reparees | **146** |
+| — bancs declares SAINS | 39 |
+| — preuves laissees debout | **13** |
+| — questions de regle posees a Wilfrid | **31** |
+| regles tranchees en bloc, posees par **15 agents** | 31 / 31 |
+| clefs de campagne FERMEES au registre | **69 / 73** |
+| clefs de campagne encore OUVERTES | **4** |
+| migrations au depot | **57** |
+| preuves encore debout dans la suite | **7** |
+
+Rapports : `AGENTEN-BILAN-2026-09-02.md`, `AGENTEN-REPARATION-2026-09-02.md`,
+`AGENTEN-98-PREUVES-2026-09-03.md`, `AGENTEN-V10-NACHT-2026-09-03.md`,
+`ENTSCHEIDUNGEN-31-2026-09-03.md`.
+
+**Un « refuse » n'est pas un defaut qui reste.** Les 37 refus disent : le scenario
+n'a pas de producteur dans l'app, personne ne peut fabriquer cet etat. Le banc n'est
+alors pas supprime, il est RETOURNE en test SAIN qui fige l'impossibilite. Un
+instrument qui compte 245 − 194 = 51 « defauts restants » se trompe de 37.
+
+### Les 4 clefs encore ouvertes, nommees
+
+Lues dans `KONSTATE.jsonl` ce matin, pas reprises d'un rapport :
+
+1. `K-1462` · R08 · `R08|agenten-spur-fermer-ou-rouvrir-un-mois-de-paie-n-atteint-jamais-le-verlauf-de-la-maison`
+2. `K-1463` · R08 · `R08|agenten-spur-notation-schuldentscheiden-declare-un-homme-fautif-et-note-son-malus-sans-une-li`
+3. `K-1468` · R04 · `R04|agenten-r04-la-correction-manuelle-d-un-compteur-d-urlaub-n-a-ni-humain-ni-trace`
+4. `K-1469` · R04 · `R04|agenten-r04-l-ecran-promet-tage-zurueckgebucht-avant-de-savoir-et-l-echec-d-ecriture-ne-se-d`
+
+Les quatre sont de la meme famille — **une ecriture sans temoin** — la premiere des
+quatre familles nommees par la nuit. Ce n'est pas un hasard de calendrier : c'est la
+famille qui demande de toucher au Verlauf de la maison, et elle a ete gardee pour la fin.
+
+### Les 31 regles du matin, et pourquoi elles concernent ce document
+
+Wilfrid a repondu en bloc (« toutes ont comme reponse ta recommandation ») et 15 agents
+les ont cablees le 03.09 au matin. **Une sonde ecrite avant elles mesure un ecran mort.**
+Elles sont ecrites une par une dans `ENTSCHEIDUNGEN-31-2026-09-03.md` et resumees dans
+`DIGEST.md`. Les quatre a retenir ici, parce qu'elles changent un COMPTE et pas seulement
+un libelle :
+
+- **Q11** — un mois sans heures mais avec coupe ouvre desormais sa ligne (Brutto 0,
+  Auszahlung negative). Un instrument qui comptait « les mois a zero heure ne comptent
+  pas » compte maintenant une ligne de plus, et ce n'est pas une regression.
+- **Q6** — la sentinelle S3 compare au **BRUTTO** (Lohnarten brutes seules), plus a la
+  somme d'avant. Le chiffre change de valeur sans qu'aucun euro n'ait bouge.
+- **Q26/Q29** — la garde des deux verrous du mois est **OBLIGATOIRE** : un appel de
+  service sans profil est REFUSE. 113 appels ont du etre signes dans 17 bancs pour une
+  decision de deux lignes.
+- **Q49** — la photo de cloture prend `summe.brutto`, plus `summe.bruttoGerundet`
+  (`src/modules/abschluss/logic.js`). Neuf bancs epinglaient la forme d'avant.
+
+**La lecon que ces quatre paient ensemble** : un banc KETTE epingle l'etat d'AVANT une
+decision. Chaque decision se paie donc AUSSI dans les bancs, et le banc doit citer la
+decision — sinon le rouge du lendemain se lit comme une regression alors qu'il est
+l'ancienne regle qui proteste.
+
 ## Comment lire la suite de tests sans se tromper de rouge
 
 <!-- 03.09.2026 : convention neuve, nee avec les tests d'agents du 02.09. Un lecteur de
@@ -82,20 +186,55 @@ Decisions de regle qui changent ce que les instruments doivent attendre a l'ecra
      document doit empecher. -->
 
 Les tests des agents s'appellent `src/**/__tests__/agenten-<territoire>-*.test.js`
-(97 fichiers le 03.09). Un defaut s'y prouve par `it.fails(...)` :
+(97 fichiers au soir du 02.09 ; **118 ce matin**, re-comptes fichier par fichier).
+Un defaut s'y prouve par `it.fails(...)` :
 
 - le test **PASSE** tant que le defaut existe ;
 - le jour de la reparation il rougit, et on le **retourne en `it(...)`**.
 
 Consequence pour qui lit un bilan vitest : la suite compte des **« expected fail »**, et
 ce ne sont **PAS des rouges**. Un instrument qui grep `fail` dans la sortie declare rouge
-une suite verte. Etat mesure le 03.09 dans les fichiers `agenten-*` : **102** appels
-`it.fails(` restants pour **878** `it(` — sans qu'on puisse dire depuis le seul texte
-lesquels sont un defaut encore ouvert et lesquels attendent d'etre retournes.
+une suite verte.
 
-La suite entiere fait **769 fichiers de test** (~10 700 tests) et tourne **6 a 10 minutes** :
-tout timeout tare sur « une suite de 2 minutes » tuera la mesure avant qu'elle ait un
-verdict. Pour ne lancer que ce qui touche un fichier :
+<!-- 03.09.2026 matin, tick docs-digest-bilan : les chiffres de ce paragraphe etaient
+     ceux du soir du 02.09 (102 it.fails, 769 fichiers, 6 a 10 min) et ils faisaient
+     mentir dans les DEUX sens — un instrument regle sur « ~100 expected fail attendus »
+     declare aujourd'hui la suite anormale alors qu'elle est presque entierement
+     reparee, et un timeout regle sur 10 min ne dit rien d'une machine libre. Tout est
+     re-mesure ce matin, par comptage direct dans src/, jamais repris d'un rapport. -->
+
+**Etat RE-MESURE le 03.09 au matin** : il reste **7** appels `it.fails(` dans tout
+`src/`, dans **cinq** fichiers seulement.
+
+| fichier | `it.fails(` |
+|---|---:|
+| `src/__tests__/agenten-rollen-lohnsaetze-am-netz.test.js` | 3 |
+| `src/__tests__/agenten-r06-das-entzogene-recht-wartet-auf-morgen.test.js` | 1 |
+| `src/modules/abschluss/__tests__/agenten-r06-monatsabschluss-uebergeht-die-uebersteuerung.test.js` | 1 |
+| `src/lib/__tests__/agenten-sentinelle-brutto-tuer.test.js` | 1 |
+| `src/modules/durchfuehrung/__tests__/agenten-r10-ist-zeiten-ampel.test.js` | 1 |
+
+Ce sont **les 7 preuves encore debout**, et la liste tient en cinq lignes : on peut
+desormais les NOMMER au lieu de les compter. La serie dit le travail fait : **469** le
+02.09, **98** dans la Porte de 02:55 cette nuit (`PORTE-LETZTER-LAUF.json`, etape P2 :
+772 fichiers, 10 626 passes | 98 expected fail), **7** ce matin.
+
+La suite entiere fait **790 fichiers de test** — compte fichier par fichier ce matin —
+pour ~**10 975** tests, ce dernier chiffre venant du lauf complet du matin et **non
+re-mesure ici** (le rejouer maintenant serait exactement ce que la regle 2 ci-dessous
+interdit). Elle tourne en
+**2 a 3 minutes sur machine libre** et **6 a 10 minutes sous charge** : le chiffre a
+retenir n'est pas une duree, c'est **de quoi elle depend**. Deux consequences, et la
+seconde coute plus cher que la premiere :
+
+1. tout timeout tare sur « une suite de 2 minutes » tuera la mesure des qu'une autre
+   chose tourne ;
+2. **on ne joue jamais la suite complete pendant qu'une vague d'agents ecrit.** Elle
+   mesure alors une cible mouvante, rougit des bancs sains, et n'avance pas (4 fichiers
+   en 20 minutes, mesure du 03.09). Un rouge obtenu dans ces conditions n'est pas un
+   constat : c'est du bruit signe.
+
+Pour ne lancer que ce qui touche un fichier :
 `npx vitest run <fichiers> --no-file-parallelism`.
 
 ## L'instantane du 29.08.2026

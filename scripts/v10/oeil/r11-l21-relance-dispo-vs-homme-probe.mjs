@@ -17,6 +17,24 @@
 //  K-1452..K-1524 ; regles closes par K-1542). Cette sonde reste ce
 //  qu'elle a toujours ete : le RELEVE a l'ecran, celui qu'aucun test
 //  unitaire ne peut faire — matiere a ecrire l'it.fails, jamais sa preuve.
+//
+//  03.09.2026, MATIN — RELU CONTRE L'APP APRES LES 31 DECISIONS.
+//  Les trois reperes de cette sonde tiennent tels quels : `RADAR_TAGE = 7`
+//  (material/logic.js l.36) et le motif `seit über ${RADAR_TAGE} Tagen
+//  draußen` (l.1520) ; la cloche est toujours `button.nbell`, l'ombre
+//  `.nbell-ov` et le panneau `.nbell-panel` (NotificationBell.jsx l.95/99/100).
+//
+//  CE QUI A CHANGE AUTOUR DE LA CLOCHE, ET QU'IL FAUT SAVOIR POUR LIRE CE
+//  RAPPORT — Q21. Une CINQUIEME forme d'adresse est nee ce matin :
+//  `konto:<id>`, un COMPTE nomme (notifications/logic.js l.116, KONTO_PRAEFIX ;
+//  `rechtEntzogenNotif`, ereignisse.js l.918). Le panneau lu ici peut donc
+//  porter des avis « Recht geändert » qui n'existaient pas hier. Cela ne touche
+//  ni `dispo_motif_present` ni `alex_mentionne_T12C` — les deux visent un texte
+//  precis — mais un panneau plus long n'est PAS une regression, et
+//  `R.panneauDispo` / `R.panneauAlex` sont a lire avec ce fait en tete.
+//  RESERVE HONNETE : l'avis `konto:<id>` n'est pas encore accepte par la
+//  fonction serveur `tables` (repository.js l.912-916) — ce que cette sonde
+//  verra a l'ecran en production peut donc differer de ce que le code rend.
 // ============================================================
 import { join, dirname } from "node:path";
 import { mkdirSync } from "node:fs";
@@ -144,5 +162,11 @@ try {
 } finally {
   await schliessen();
   console.log(JSON.stringify(R, null, 1));
-  process.exit(R.gruen ? 0 : 1);
+  // 03.09 (matin, tick oeil-daten-diagnose) — `process.exit()` DANS un
+  // finally, juste apres le `console.log`, coupait le JSON sous Windows
+  // (l'ecriture vers un pipe y est asynchrone) : le moteur recevait un
+  // rapport tronque et le classait illisible. Meme correction que
+  // r11-a10 (defaut 2) et r11-n391 le 03.09 ; ce fichier etait reste en
+  // arriere.
+  process.exitCode = R.gruen ? 0 : 1;
 }

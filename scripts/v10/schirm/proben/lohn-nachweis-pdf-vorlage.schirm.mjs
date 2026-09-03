@@ -74,6 +74,30 @@
 //  Les gardes lues cette nuit et respectées : un fichier de proben/ ne
 //  contient qu'une sonde (K-0087) ; les boucles restent bornées ; aucun
 //  catch n'avale plus une erreur sans la porter au rapport.
+//
+//  ── MATIN DU 03.09.2026 · Q10 — LE PAPIER PORTE LA CASE « (offen) » ────
+//  La campagne est finie (245 défauts, 194 réparés, 69 des 73 clefs closes ;
+//  7 « expected fail » dans ~790 fichiers et ~10 975 tests verts — un expected
+//  fail n'est PAS un rouge) et Wilfrid a tranché les 31 règles en bloc. UNE
+//  d'entre elles vit exactement sous cette sonde :
+//
+//  Q10 — depuis Q25, une Schicht peut naître SANS code de fonction (« +
+//  Mitarbeiter » ne pré-choisit plus rien, la carte dit « (offen) »).
+//  `nachweis.js` compte ces heures dans `zaehler.ohneFunktion` (l.280-293),
+//  l'écran leur ouvre une colonne « (offen) » dans le damier (NachweisTab.jsx
+//  l.327/332) — et depuis ce matin le PDF aussi : `nachweisVorlage.js` l.74-75
+//  produit la case, `nachweisPdf.js` lui donne la case libre sous Büro, et la
+//  laisse ABSENTE quand elle ne porte pas d'heures. Le gabarit officiel de
+//  Wilfrid reste donc intact tant que chaque Schicht a son code.
+//  MESURE QUI L'A FAIT NAÎTRE : une journée 06:45–15:20 (485 min nettes, sans
+//  fonction) — « Gesamt 8,08 » au tableau journalier, damier à 0,00 h dix
+//  lignes plus haut, sur LE MÊME feuillet remis à un salarié.
+//  CE QUE LA SONDE EN FAIT : elle lit à l'ÉCRAN si la colonne « (offen) »
+//  existe pour ce Mitarbeiter et ce mois, puis exige du PDF EXACTEMENT le même
+//  état — présente si l'écran la montre, absente sinon. Elle n'invente aucune
+//  Schicht sans fonction pour la faire apparaître : le semis reste celui de
+//  TEST 45. Le label « (offen) » est un LITTÉRAL du gabarit (il ne passe pas
+//  par `tt()`) — l'export reste allemand, comme « August » et « Krank ».
 // ============================================================
 import { klickText } from "../../gemeinsam.mjs";
 import { mkdtempSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
@@ -167,6 +191,23 @@ const lireGesamtEcran = (page) => page.evaluate(() => {
   if (!tr) return null;
   const tds = tr.querySelectorAll("td");
   return tds[tds.length - 1].innerText.trim();
+});
+
+// 03.09.2026 · Q10 — LA CASE « (offen) » DU DAMIER, LUE À L'ÉCRAN.
+// Le damier est le PREMIER `table.tbl` de la section (NachweisTab.jsx l.321) :
+// une ligne d'en-têtes, une ligne de valeurs. La colonne « (offen) » n'existe
+// QUE si des heures n'ont pas de code — son absence est donc une MESURE, pas
+// un échec ; c'est la comparaison écran ↔ papier qui porte le verdict.
+const lireOffenEcran = (page) => page.evaluate(() => {
+  const s = [...document.querySelectorAll("section.sec")]
+    .find((x) => /STUNDENZETTEL/.test((x.querySelector(".sec-t") || {}).innerText || ""));
+  if (!s) return { lu: false, grund: "la section STUNDENZETTEL n'est pas rendue" };
+  const tbl = s.querySelector("table.tbl");
+  if (!tbl) return { lu: false, grund: "aucun damier rendu (le mois n'a peut-être aucune donnée)" };
+  const ths = [...tbl.querySelectorAll("thead th")].map((t) => (t.innerText || "").trim());
+  const tds = [...tbl.querySelectorAll("tbody tr td")].map((t) => (t.innerText || "").trim());
+  const i = ths.indexOf("(offen)");
+  return { lu: true, entetes: ths, present: i >= 0, wert: i >= 0 ? (tds[i] ?? null) : null };
 });
 
 // Les toasts de l'app (src/legacy/App.jsx : `.toasts > .toast`). Un export qui
@@ -265,6 +306,12 @@ export const probe = {
       o.mesure("lohnkosten_gesamt_ecran_nachweis", gesamtEcran);
       o.ok(!!gesamtEcran, "l'écran Nachweis porte un « Lohnkosten-Gesamt » lisible");
 
+      // Q10 : l'état de la case « (offen) » À L'ÉCRAN, avant de le demander au
+      // papier. C'est l'écran qui fait foi ici — le damier du PDF doit être le
+      // même feuillet, pas un second calcul.
+      const offenEcran = await lireOffenEcran(page);
+      o.mesure("damier_offen_ecran_Q10", offenEcran);
+
       const { ok: clicOk1, fichier: fichier1, grund: grund1 } = await telecharger(page, dossier,
         () => klickBoutonSection(page, "STUNDENZETTEL", "PDF (Vorlage)"));
       o.ok(clicOk1, `le bouton « PDF (Vorlage) » de Nachweis se clique${clicOk1 ? "" : ` — ${grund1}`}`);
@@ -289,6 +336,26 @@ export const probe = {
         o.ok(texte.includes(MONAT_ETALON_MONAT) && texte.includes(MONAT_ETALON_JAHR),
           `le PDF du Nachweis porte le mois du semis en toutes lettres (${MONAT_ETALON_MONAT} ${MONAT_ETALON_JAHR})`);
         o.ok(items.includes("Krank"), "le damier du PDF porte la catégorie « Krank » (le statut semé par TEST 45, Wortlaut 63)");
+
+        // ---------- Q10 : ÉCRAN ET PAPIER MONTRENT LE MÊME DAMIER ----------
+        // 03.09.2026, décision de Wilfrid. La case « (offen) » n'existe QUE si
+        // des heures n'ont pas de code : la sonde n'en fabrique aucune, elle
+        // exige seulement que le PDF dise ce que l'écran dit. Un damier qui
+        // contredit le tableau journalier du MÊME feuillet est le défaut que
+        // cette règle a fermé.
+        const offenPdf = items.includes("(offen)");
+        o.mesure("damier_offen_pdf_Q10", { pdf: offenPdf, ecran: offenEcran });
+        if (!offenEcran.lu) {
+          o.mesure("Q10_non_juge",
+            `le damier de l'écran n'a pas pu être lu (${offenEcran.grund}) — l'accord écran/papier`
+            + " n'est PAS rendu en verdict : une cécité d'instrument ne juge pas l'application");
+        } else {
+          o.ok(offenPdf === offenEcran.present,
+            `Q10 : la case « (offen) » est au PDF exactement quand elle est à l'écran`
+            + ` — écran=${offenEcran.present}${offenEcran.present ? ` (${offenEcran.wert} h)` : ""}, PDF=${offenPdf}`
+            + (offenEcran.present ? "" : " ; ce mois-là aucune Schicht n'est sans code, le gabarit officiel garde ses treize colonnes"));
+        }
+
         gesamtPdf1 = nachGesamt(items);
         o.mesure("lohnkosten_gesamt_pdf_nachweis", gesamtPdf1);
         o.ok(!!gesamtPdf1, "le PDF du Nachweis porte un montant après « Lohnkosten-Gesamt »");

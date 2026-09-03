@@ -18,6 +18,16 @@
 //  src/__tests__/n158-kein-akt-ohne-spur.test.js (aucune écriture sans
 //  Verlauf). Ce balayage parle du premier, jamais du second.
 //
+//  ÉTAT MESURÉ (03.09.2026, après les 15 agents qui ont posé les 31 règles
+//  tranchées par Wilfrid ; refait, jamais recopié) : 2057 exports lus dans
+//  293 fichiers de production — 407 candidats sans lecteur de production
+//  hors de leur propre fichier, dont 95 que pas même un banc ne nomme.
+//  Bancs ordinaires : 673 ; bancs d'agents : 118 (c'étaient 100 — la vague
+//  des 42 en a laissé dix-huit de plus). Les règles du matin ont donc
+//  ajouté 17 exports et 7 candidats : une règle posée fait naître des
+//  fonctions dont l'appelant n'existe pas encore, et c'est exactement ce
+//  que cette colonne sert à ne pas oublier.
+//
 //  Usage  : node scripts/v10/balayage/familie-ii.mjs [--sortie <chemin.md>]
 //  Sortie : docs/AUTOPILOT/V10/BALAYAGE-FAMILIE-II.md
 //           (--sortie permet d'écrire ailleurs pour vérifier l'outil sans

@@ -34,12 +34,25 @@
 //  cas, mais la doctrine du fichier est de rejouer les migrations DANS
 //  L'ORDRE : les actes sont maintenant tries par leur position.
 //
-//  PORTEE : les 53 migrations du 03.09.2026 (les deux dernieres posees le
-//  02.09 : 20260902180000 droit d'ecrire state:verwaltung, 20260902190000
-//  l'Einsatzleitung lit la paie) ne portent que des `insert` et des
-//  fonctions — elles ne changent aucun filet. La garde des migrations est
-//  a 53 ; scripts/v10/balayage/migration-anwenden.mjs applique une
-//  migration nommee.
+//  PORTEE (03.09.2026, matin — l'en-tete disait 53 ; il en est arrive
+//  QUATRE depuis, un en-tete se met a jour, jamais ne s'efface) : le depot
+//  porte 57 migrations, et les quatre dernieres ne changent AUCUN filet —
+//  20260903031700 remplace un corps de fonction et remplit des
+//  `profiles.rolle` nulles ; 20260903090000 (Q13) et 20260903091000 (Q15)
+//  ne portent que des `insert` dans role_permissions ; 20260903092000
+//  (renvoi #26) depose une signature de fonction et en cree une autre.
+//  Aucun `create table`, aucun `add column`, aucun `alter column … not
+//  null` : le filet du depot est mot pour mot celui d'hier. La garde des
+//  migrations est a 57 (empreinte des droits e1334423811b…) ;
+//  scripts/v10/balayage/migration-anwenden.mjs applique une migration
+//  nommee.
+//
+//  CE QUE L'INSTRUMENT MESURE CE MATIN, refait et non recopie :
+//  62 tables lues dans les 57 migrations ; DEUX seulement sont SANS filet —
+//  `leistungsnachweise` (celle qui a paye la lecon du 27.08 : ses deux
+//  `not null` de naissance ont ete relaches par des ALTER ulterieurs) et
+//  `planungs_faelle`. Ces deux-la ne se jouent JAMAIS a l'INSERT anonyme :
+//  une ligne y naitrait pour de bon.
 //
 //  Usage :
 //    node scripts/v10/balayage/filet-not-null.mjs           (tableau)

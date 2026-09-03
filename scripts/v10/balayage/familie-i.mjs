@@ -13,17 +13,33 @@
 //  Le parseur est un marcheur de parenthèses qui saute chaînes et
 //  commentaires ; un code inhabituel peut lui échapper.
 //
-//  ÉTAT MESURÉ, RELEVÉ APRÈS LA NUIT DES AGENTS (03.09.2026, matin ;
-//  l'en-tête se met à jour, il ne s'efface pas) : 293 fichiers de
-//  production, 117 blocs useEffect/setInterval lus, 0 perdu par le
-//  marcheur, 6 candidats — 1 en toutes lettres et 5 au bout d'un appel,
-//  les six dans src/legacy/App.jsx. La vague de réparation du 02→03.09
-//  (194 puis 146 preuves reprises) n'a donc NI retiré NI ajouté une
-//  ligne à cette liste : le chiffre n'a pas bougé, et c'est une mesure
-//  refaite, pas une mesure recopiée. L'ancien jeu de marqueurs ne voyait
-//  qu'UN candidat sur ces 117 blocs — chiffre trop propre pour être
-//  vrai : il ne regardait que l'écriture ÉCRITE EN TOUTES LETTRES dans
-//  le bloc. Deux cécités corrigées ce soir :
+//  ÉTAT MESURÉ, RELEVÉ APRÈS LES 15 AGENTS D'IMPLÉMENTATION DES 31 RÈGLES
+//  (03.09.2026, fin de matinée ; l'en-tête d'avant disait 117 blocs et
+//  6 candidats — il se met à jour, il ne s'efface pas) : 293 fichiers de
+//  production, 118 blocs useEffect/setInterval lus, 0 perdu par le
+//  marcheur, 9 candidats — 4 en toutes lettres et 5 au bout d'un appel.
+//  Six vivent toujours dans src/legacy/App.jsx (leurs lignes ont glissé
+//  avec les règles posées ce matin : 541→601, 624→684, 5796→5941,
+//  8829→9062, 9319→9566, 10278→10525) et TROIS SONT NEUFS AU RAPPORT :
+//    · src/modules/chat/components/MaChatSchichten.jsx l.139 —
+//      `chatRepository.alsGelesen(...)` sous useEffect : c'est le n°302 en
+//      personne (naviguer marque « lu »), ici borné par un `nurLesen` ;
+//    · src/modules/statistik/components/WirtschaftCockpit.jsx l.180 —
+//      `notificationsRepository.sende(...)` en boucle sur les alarmes ;
+//    · src/modules/verwaltung/components/VerwaltungBereich.jsx l.65 —
+//      `notificationsRepository.sende(...)` sur les documents qui expirent.
+//  CE QUE CES TROIS PROUVENT SUR L'INSTRUMENT LUI-MÊME, et il faut le dire
+//  crûment : WirtschaftCockpit.jsx n'a pas été touché depuis le 13.08. Ce
+//  candidat était donc là hier, avant-hier, et l'en-tête d'hier annonçait
+//  « 0 bloc » pour le marqueur de veille `<x>Repository.<verbe>` puis
+//  « le compte reste 6 » — un chiffre RECOPIÉ, jamais remesuré après
+//  l'élargissement des verbes. Le marqueur de veille n'attendait pas
+//  demain : il voyait déjà. Leçon posée ici pour la prochaine main : un
+//  chiffre d'en-tête qui n'a pas été relu à la sortie du script n'est pas
+//  une mesure, c'est une phrase. L'ancien jeu de marqueurs, lui, ne voyait
+//  qu'UN candidat sur ces blocs — chiffre trop propre pour être vrai : il
+//  ne regardait que l'écriture ÉCRITE EN TOUTES LETTRES dans le bloc.
+//  Deux cécités corrigées le 03.09 :
 //
 //   1) 03.09.2026 — ÉCRITURE INDIRECTE. `useEffect(() => { laden(); })`
 //      où `laden` écrit était invisible. Un deuxième passage résout UN
@@ -37,9 +53,10 @@
 //      src/__tests__/n158-kein-akt-ohne-spur.test.js) élargie ce soir à
 //      TOUS les repositories avec une liste BEKANNT : depuis, l'écriture
 //      durable passe par `<x>Repository.<verbe>()` et ne contient plus
-//      forcément `.insert(` ni `sSet(`. Marqueur ajouté. Mesuré ce soir :
-//      0 bloc — l'instrument ne trouve rien AUJOURD'HUI, il est posé
-//      pour ne pas devenir aveugle DEMAIN.
+//      forcément `.insert(` ni `sSet(`. Marqueur ajouté. Annoncé « 0 bloc »
+//      ce soir-là ; REMESURÉ le 03.09 au matin : TROIS blocs (voir la liste
+//      ci-dessus). Le zéro d'hier n'était pas une bonne nouvelle, c'était
+//      un chiffre écrit avant la mesure.
 //
 //   2 bis) 03.09.2026, MATIN — LE MARQUEUR DE VEILLE ÉTAIT MYOPE, ET
 //      SON « 0 » N'EN DISAIT RIEN. Sept verbes seulement (speichern,
@@ -57,10 +74,13 @@
 //      notifications, material). Un « 0 bloc » rendu par une liste qui
 //      ne connaît pas les mots de l'application n'est pas une bonne
 //      nouvelle, c'est une mesure qui n'a pas eu lieu. Après
-//      élargissement, le compte de blocs candidats reste 6 : aucun de
-//      ces 287 appels ne vit sous un useEffect ni un setInterval. CE
-//      zéro-là, lui, est mesuré. Les verbes de LECTURE (lesen, list,
-//      liste, pruefen, uebersicht…) restent volontairement dehors.
+//      élargissement, l'en-tête annonçait « le compte reste 6 : aucun de
+//      ces 287 appels ne vit sous un useEffect ni un setInterval ». C'EST
+//      FAUX, et mesuré faux le 03.09 au matin : trois y vivent
+//      (`alsGelesen`, deux `sende`), et deux des trois verbes étaient déjà
+//      dans la liste étendue. Le compte est 9. Les verbes de LECTURE
+//      (lesen, list, liste, pruefen, uebersicht…) restent volontairement
+//      dehors.
 //
 //  CE QUE LE BALAYAGE NE LIT PAS, ET POURQUOI : les fichiers
 //  src/**/__tests__/**, *.test.js et i18n.auto.js sont écartés. Ce n'est
@@ -71,14 +91,18 @@
 //  compter la preuve pour le crime.
 //
 //  ÉTAT DE CETTE CAMPAGNE AU MATIN DU 03.09 (l'en-tête ci-dessus dit son
-//  ouverture, ceci dit sa suite) : 69 des 73 clefs K-1452..K-1524 sont
-//  FERMÉES ; quatre restent ouvertes, K-1462, K-1463, K-1468, K-1469.
-//  Les bancs d'agents n'ont pas disparu pour autant — 100 fichiers
-//  agenten-*.test.js vivent toujours sous src/ — mais leurs `it.fails`
-//  se sont retournés en `it()` à mesure des réparations : la suite ne
-//  porte plus que 11 « expected fail » (469 le 02.09, 98 avant la
-//  dernière vague). Un « expected fail » n'est PAS un rouge. Ils
-//  restent écartés du balayage tant qu'il en reste un seul.
+//  ouverture, ceci dit sa suite) : la campagne est FINIE — 245 défauts
+//  mesurés, 194 réparés, 37 refusés (scénario sans producteur, tests
+//  rendus SAINS), puis 42 agents un par banc (146 preuves reprises, 39
+//  saines, 13 laissées, 31 questions posées et TOUTES tranchées par
+//  Wilfrid le 03.09 au matin, puis posées par 15 agents). 69 des 73 clefs
+//  K-1452..K-1524 sont FERMÉES ; quatre restent ouvertes, K-1462, K-1463,
+//  K-1468, K-1469. Les bancs d'agents n'ont pas disparu pour autant —
+//  118 fichiers agenten-*.test.js vivent sous src/ (100 hier) — mais
+//  leurs `it.fails` se sont retournés en `it()` à mesure des réparations :
+//  la suite ne porte plus que 7 « expected fail » (98 la nuit dernière,
+//  469 le 02.09). Un « expected fail » n'est PAS un rouge. Ils restent
+//  écartés du balayage tant qu'il en reste un seul.
 //
 //  Usage : node scripts/v10/balayage/familie-i.mjs
 //  Sortie : docs/AUTOPILOT/V10/BALAYAGE-FAMILIE-I.md

@@ -36,6 +36,17 @@
 //  un autre module, une donnée de réglage) — chaque ligne est un
 //  CANDIDAT à instruire, pas un condamné.
 //
+//  ÉTAT MESURÉ (03.09.2026, après les 15 agents qui ont posé les 31 règles
+//  tranchées par Wilfrid ; mesure refaite, pas recopiée) : 293 fichiers de
+//  production, 8 promesses dont le nombre ne vit ni dans le code du
+//  fichier ni dans celui de son dossier, 143 textes « automatisch » en
+//  annexe. Les règles du matin ont posé des PHRASES d'écran (Q1 « Datum
+//  unlesbar », Q4 « Stunden gerundet angezeigt », Q10 la case (offen) du
+//  PDF, Q14 les deux sujets de Mitteilungen, Q20 la phrase du panneau des
+//  droits) : aucune ne promet un délai chiffré, et le compte des promesses
+//  sans mécanisme n'a donc pas de raison d'avoir bougé de leur fait. C'est
+//  le genre de non-mouvement qui ne vaut QUE s'il est remesuré — il l'est.
+//
 //  Usage : node scripts/v10/balayage/familie-iii.mjs
 //  Sortie : docs/AUTOPILOT/V10/BALAYAGE-FAMILIE-III.md
 // ============================================================

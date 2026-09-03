@@ -5,7 +5,8 @@ foi : docs/AUTOPILOT/V10/DOSSIERS/). Chaque Revier se joue en TROIS
 couches ensemble, et le verdict est l ecran du navigateur en production.
 
 ETAT DE CE DOCUMENT : compile le 27.08.2026, relu et corrige le
-03.09.2026. La compilation a mal recopie deux lignes de la batterie
+03.09.2026 en DEUX passages — la nuit des agents, puis le MATIN des 31
+decisions (section 5). La compilation a mal recopie deux lignes de la batterie
 (A14, A15) et ne connaissait pas la campagne des 32 + 45 agents du
 02.09 ; la section « CE QUE L INSTRUMENT SAIT AU 03.09.2026 », plus bas,
 porte ce que la maison est devenue cette nuit-la. Les etalons nXXX cites
@@ -93,18 +94,47 @@ la nuit du 02 au 03.09 elle a bouge deux fois — 32 agents de mesure,
 puis 45 agents de reparation — et une sonde qui joue le programme sans
 savoir ce qui suit rend rouge ce qui va tres bien.
 
-## 1. LA CAMPAGNE DES AGENTS (02.09.2026, hors du moteur)
+<!-- 03.09.2026, matin · le titre de cette section disait « LA MAISON A
+     CHANGE CETTE NUIT ». Elle a change UNE FOIS DE PLUS le matin : 42
+     agents (un par banc) puis 15 agents d implementation. La campagne
+     est FINIE ; les chiffres de la nuit restent ecrits a leur date, et
+     la section 5 porte l etat final. -->
+
+## 1. LA CAMPAGNE DES AGENTS (02→03.09.2026, hors du moteur) — FINIE
 
 Trente-deux agents de mesure — les six points centraux plus les 26
 Reviere de ce programme — ont rapporte 245 defauts, dont 112 juges
-graves et 73 CONFIRMES par un refutateur ; 133 moyens et bas restent a
+graves (73 CONFIRMES par un refutateur, 39 REFUTES et gardes au bilan
+pour ne pas etre redecouverts) ; 133 moyens et bas restent a
 juger par les ticks, et 59 questions de regle sont remontees. Les 73
 graves sont au registre sous K-1452..K-1524. Le dossier des regles
 K-1525 est clos par K-1542 : Wilfrid a retenu TOUTES les
-recommandations. Puis 45 agents de reparation en ont repare la
-quasi-totalite.
+recommandations.
+
+<!-- 03.09.2026, matin · AGENTEN-98-PREUVES / ENTSCHEIDUNGEN-31 · le
+     paragraphe s arretait a « 45 agents de reparation en ont repare la
+     quasi-totalite ». La suite manquait : les chiffres exacts, la vague
+     des 42 (un par banc), et la fermeture du registre de campagne. -->
+LES TROIS VAGUES, DANS L ORDRE, ET CE QU ELLES ONT RENDU :
+  1. 32 agents de mesure (02.09 au soir)   — 245 defauts.
+  2. 45 agents de reparation (02→03.09)    — 194 repares, 37 REFUSES
+     parce que le scenario n avait aucun producteur : ces preuves-la
+     sont devenues des tests SAINS, pas des rouges.
+  3. 42 agents, UN PAR BANC (03.09 au matin) — 146 preuves reparees,
+     39 declarees SAINES, 13 laissees en l etat, et 31 QUESTIONS DE
+     REGLE posees a Wilfrid : ce sont les 31 de la section 5.
+
+LE REGISTRE DE CAMPAGNE EST QUASI CLOS : 69 des 73 clefs de campagne
+sont FERMEES par RELECTURE DU BANC — on clot sur la preuve qui s est
+retournee en `it(…)`, jamais sur un rapport (« un rapport n est pas un
+constat »). QUATRE restent ouvertes et sont les seules a rejouer sur ce
+front : K-1462, K-1463, K-1468, K-1469.
 
   Bilan chiffre  : docs/AUTOPILOT/V10/AGENTEN-BILAN-2026-09-02.md
+  Reparation     : docs/AUTOPILOT/V10/AGENTEN-REPARATION-2026-09-02.md
+  Les 98 preuves : docs/AUTOPILOT/V10/AGENTEN-98-PREUVES-2026-09-03.md
+  La nuit du V10 : docs/AUTOPILOT/V10/AGENTEN-V10-NACHT-2026-09-03.md
+  Les 31 regles  : docs/AUTOPILOT/V10/ENTSCHEIDUNGEN-31-2026-09-03.md
   Rapports       : docs/AUTOPILOT/V10/INSTRUIT/AGENTEN/ (hors git)
   Listes de fix  : INSTRUIT/AGENTEN/FIX-ARBEITSLISTE.json et -2.json
 
@@ -119,8 +149,12 @@ Les tests ecrits par les agents s appellent
 
     src/**/__tests__/agenten-<territoire>-*.test.js
 
-(97 fichiers au 03.09 : agenten-zeit-*, agenten-spur-*, agenten-r12-*,
-…). Leur convention est INVERSE de l habitude :
+<!-- 03.09.2026, matin · compte refait a la main (glob
+     src/**/__tests__/agenten-*.test.js) : 118, pas 97. La vague des 42
+     en a ajoute. Un chiffre qui a bouge se reecrit a sa date. -->
+(118 fichiers au 03.09 au matin : agenten-zeit-*, agenten-spur-*,
+agenten-r12-*, agenten-lohnkern-*, …). Leur convention est INVERSE de
+l habitude :
 
   - un defaut se prouve par `it.fails(...)` — le test PASSE tant que le
     defaut existe, parce que l assertion echoue ;
@@ -135,9 +169,17 @@ Un outil qui lit un bilan vitest et compte les echecs doit compter les
 `failed`, jamais additionner les `expected fail` — sinon il declare la
 maison en feu la nuit ou tout va bien.
 
-TAILLE ET DUREE DE LA SUITE : ~770 fichiers, ~10 700 tests, 6 a 10
-MINUTES. Aucun timeout tare sur « une suite de 2 minutes » : ce qui
-attend la suite entiere attend au moins 15 minutes. Pour n en jouer
+<!-- 03.09.2026, matin · les deux chiffres de cette rubrique dataient de
+     la nuit (~770 fichiers, 469 « expected fail »). Apres les 42 agents
+     et les 15 d implementation, les it.fails ont ete RETOURNES en it()
+     presque partout : 7 restent. Un lecteur qui attend 469 echecs
+     attendus et n en trouve que 7 croirait a une suite tronquee. -->
+TAILLE ET DUREE DE LA SUITE, MESUREE LE 03.09 AU MATIN : 790 fichiers,
+~10 975 tests VERTS et SEPT « expected fail » (contre 98 la nuit
+derniere et 469 le 02.09 au soir : les it.fails se sont retournes au
+fur et a mesure des reparations). Duree : 2 a 3 minutes sur une machine
+libre, 6 a 10 sous charge — aucun timeout ne se tare sur la borne
+basse, ce qui attend la suite entiere prevoit large. Pour n en jouer
 qu une part, on nomme les fichiers :
 
     npx vitest run <fichiers> --no-file-parallelism
@@ -172,8 +214,21 @@ boucle sans borne (le recul dans les mois est borne a 14 ou 20 pas).
       serrure s ouvre a einsatzleiter en LECTURE (lohn.select), sans
       saisie ni validation ; l ecran ne change pas, il cesse d etre
       vide).
-  La garde des migrations est a 53. Un dossier qui compte 51 ou 52
-  migrations lit un etat disparu.
+<!-- 03.09.2026, matin · quatre migrations de plus ont ete APPLIQUEES en
+     production ce matin ; la garde est passee de 53 a 57 et la
+     reference a ete re-posee. Un dossier qui compte 53 lit desormais
+     un etat disparu, exactement comme celui qui comptait 51. -->
+  Et QUATRE posees le 03.09 au matin, appliquees en production —
+    20260903031700 (rolle_aus_drole : les trois profils que la base
+      avait perdus — unterkunft, fahrgemeinschaft, projektmanager)
+    20260903090000 (Q13 : leurs permissions serveur, miroir EXACT de ce
+      que l app leur montre deja, rien de plus)
+    20260903091000 (Q15 : permission lohnsatz.select — la paie se coupe
+      en deux etages, les taux nominatifs restent aux 3 roles d hier)
+    20260903092000 (kosten_zuordnung_manuell accepte le TEXTE).
+  La garde des migrations est a 57, VERTE, et l empreinte des droits
+  vaut e1334423811b. Un dossier qui compte 51, 52 ou 53 migrations lit
+  un etat disparu.
 
   GARDE n158 (aucune ecriture sans Verlauf) : elle ne couvre plus les
   seuls Material et Verwaltung — elle couvre TOUS les repositories, avec
@@ -201,6 +256,133 @@ boucle sans borne (le recul dans les mois est borne a 14 ou 20 pas).
   Q26 (des identifiants de connexion pour un compte Mitarbeiter P-*)
   reste OUVERTE : les ecrans « Mitarbeiter-Ansicht » de R6 attendent
   cette decision et ne se forcent pas.
+
+<!-- 03.09.2026, matin · DEUX SERIES DE Q PORTENT LES MEMES NUMEROS et
+     un tick s est deja trompe de serie. Ecrit ici pour que personne ne
+     cherche « la garde des verrous » sous « les identifiants du compte
+     Mitarbeiter ». -->
+  AVERTISSEMENT DE LECTURE — DEUX SERIES DE « Q » COHABITENT :
+    · la serie du 02.09 AU SOIR (Q22..Q30, Q06/Q41), celle qu on vient
+      de lire ci-dessus ; son Q26 est « les identifiants du compte
+      Mitarbeiter P-* », toujours ouverte ;
+    · la serie du 03.09 AU MATIN (Q1..Q31, section 5 ci-dessous) ; son
+      Q26 est « la garde des deux verrous du mois devient obligatoire »,
+      tranchee et cablee.
+  Un numero seul ne suffit donc jamais : on cite la DATE avec lui.
+
+<!-- 03.09.2026, matin · section NEUVE. Les 31 questions laissees par la
+     vague des 42 ont ete tranchees EN BLOC par Wilfrid (« toutes les
+     questions ont comme reponse ta recommandation ») puis posees dans
+     le code par 15 agents d implementation, territoires disjoints. Une
+     sonde qui mesure encore l ancienne regle rend ROUGE une app qui
+     obeit desormais a la nouvelle : c est la faute la plus chere de la
+     campagne, et cette section existe pour l empecher. Source verbatim
+     des 31 : docs/AUTOPILOT/V10/ENTSCHEIDUNGEN-31-2026-09-03.md. -->
+## 5. LES 31 REGLES POSEES LE 03.09.2026 — CE QUI SE MESURE DESORMAIS
+
+LA LOI DE CETTE SECTION : une sonde mesure la regle NOUVELLE, jamais
+l ancienne. Chaque ligne dit ce que l ecran ou l organe fait
+AUJOURD HUI, et nomme le Revier qui la joue.
+
+  Q1  (R1) un Einsatz a DATE ILLISIBLE n est plus invisible : il
+      apparait dans Lohn ▸ Klaerung avec la mention « Datum unlesbar »
+      (src/modules/lohn/klaerung.js, `datumUnlesbar: true`).
+  Q2  (R25) rallumer une demo DEJA allumee ne fait RIEN : la porte est
+      idempotente tant que le drapeau serveur dit « aktiv ». Le monde
+      demo en cours n est plus efface, et une seule trace au journal.
+  Q3  (R26) « Alle System- und Materialprotokolle endgueltig leeren »
+      exige desormais MOTIF et AUTEUR REEL, comme son voisin.
+  Q4  (R2) le panneau Lohnkosten porte la mention « Stunden gerundet
+      angezeigt — der Lohn rechnet mit der exakten Dauer. » (tt(), six
+      langues). Le CHIFFRE ne change pas : c est un affichage.
+  Q5  (R3) AUCUN mois clos n est retouche ; les avances versees deux
+      fois se LISENT par l outil scripts/v10/balayage/avances-doppelt.mjs
+      et Wilfrid tranche cas par cas.
+  Q6  (R1) l etalon du n230 devient le BRUTTO : la sentinelle S3 ne
+      somme que les Lohnarten BRUTES et ignore 2000 et 2001
+      (src/lib/sentinelle.js). Une sonde qui somme TOUTES les lignes et
+      les compare au Brutto mesure une regle morte.
+  Q7  (R3, R15) les QUATRE decisions d argent du carburant
+      (belegPruefen, lohnabzugBestaetigen, lohnabzugAblehnen,
+      aufrechnungFreischalten) tracent au Verlauf AVEC LE MONTANT en
+      euros.
+  Q8  (R17) `_setStatus` et `_setStatusErstmals` NE tracent PAS : la
+      trace reste chez leurs appelants (bestaetigen, ablehnen). Une
+      preuve A13 qui les reclame est SAINE, pas rouge.
+  Q9  (R6) les TROIS profils de DARF_RECHTE_AENDERN sont
+      `unentziehbar` la ou le standard les porte — plus seulement
+      l Administrator. Un Teamleiter ne peut plus retirer la
+      Geschaeftsfuehrung d un domaine ou elle decide.
+  Q10 (R2) le PDF du Nachweis porte la case « (offen) » quand elle
+      porte des heures — le damier redevient la somme des lignes.
+  Q11 (R1) un mois SANS heures mais AVEC une coupe ouvre sa ligne :
+      Brutto 0,00 EUR, Auszahlung NEGATIVE, a l ecran comme au CSV et
+      au DATEV (src/modules/lohn/logic.js).
+  Q12 (R8, R17) reposer un homme apres l avoir retire d une autre ligne
+      du MEME Kasten le meme jour n emet AUCUNE notification : il n a
+      jamais cesse d etre planifie ce jour-la.
+  Q13 (R6, R13, R14, R20) unterkunft, fahrgemeinschaft et
+      projektmanager ont leurs permissions SERVEUR, miroir exact de ce
+      que l app leur montre (migration 20260903090000). Avant ce matin
+      ils avaient un role et zero droit.
+  Q14 (R16) unterkunft et fahrgemeinschaft ont DEUX sujets de
+      Mitteilungen — allgemein et problem, ceux de l Einsatzleitung. Ils
+      ne lisent plus les six, donc plus le fil de PAIE.
+  Q15 (R1, R6) permission `lohnsatz.select` (migration 20260903091000) :
+      les taux horaires NOMINATIFS restent aux 3 roles d hier, et
+      l Einsatzleitung garde les EUROS DU SUIVI.
+  Q16 (R1, R6) BueroTab affiche les euros du suivi a l Einsatzleitung,
+      et son bandeau d explication NE NOMME PLUS `lohn.select`. Une
+      sonde qui cherche ce mot dans le message cherche un texte disparu.
+  Q17 (R12, R15) kraftstoff et fuhrpark LISENT le bloc « 04 · AUTO ·
+      KRAFTSTOFF » de la Wochenbilanz — le seul bloc en euros.
+  Q18 (R11, R2) material lit le bloc 06 ; lnb lit les blocs 07 et 08.
+  Q19 (R6) teamleiter monte a HUIT blocs (le niveau Einsatzleitung),
+      sans l argent du 04.
+  Q20 (R6) les droits se RELISENT a chaque changement d ecran, avant
+      chaque ecriture ; la phrase du panneau « … beim naechsten Oeffnen
+      der App » a ete REMPLACEE. Une sonde qui la cherche cherche une
+      chaine morte.
+  Q21 (R6, R17) la cloche sait viser UN COMPTE : cinquieme forme
+      d adresse `konto:<id>` (src/modules/notifications/logic.js,
+      `KONTO_PRAEFIX`) et l avis `rechtEntzogenNotif`.
+  Q22 (R4) les jours de janvier mis de cote par la coupe du 31.12 se
+      REPRENNENT au passage d annee : la poche `genommenJahre` se
+      replie dans le compte. Elle n etait jamais lue nulle part.
+  Q23 (R15, R19) le carburant se range JOUR PAR JOUR et non plus sous
+      le lundi de sa semaine : `calcFuelWeek` ecrit `proTag`
+      (src/lib/geld.js). Une semaine a cheval sur deux mois se partage.
+  Q24 (R23) les TROIS phrases d erreur de l ecran de connexion passent
+      par tt() — le plafond de dette i18n est monte le temps du
+      paiement puis retombe a ZERO. Une chaine allemande en dur y est
+      un defaut.
+  Q25 (R5, R1) la saisie des heures de bureau a son propre domaine
+      « buero » dans la matrice SCHREIB_BEREICHE (label
+      « Büro-Stunden ») : personne ne gagne ni ne perd un droit, mais
+      le droit devient LISIBLE et REGLABLE.
+  Q26 / Q29 (R5) la garde des DEUX verrous du mois est OBLIGATOIRE :
+      `schliessen` / `oeffnen` refusent un appel SANS profil, comme un
+      profil non autorise. 113 appels de service ont ete signes dans 17
+      bancs pour cette decision de deux lignes.
+  Q27 (R8, R10) le chip Abschluss-Ampel du Wochenplan exige une
+      IST-ZEIT reelle — mais SEULEMENT a partir du 01.09.2026
+      (`ISTZEIT_PFLICHT_AB`, src/legacy/App.jsx). Avant cette date,
+      l ancien controle de FORMAT, inchange. Une sonde qui joue la
+      regle neuve sur du passe rend rouge un historique irreparable.
+  Q28 (R21, R7) `gueltigBis` est cable sur les categories du Datencenter
+      qui EXPIRENT (plan de securite, attestations, TUEV) : §12.2
+      distingue enfin « perime » de « present ».
+  Q30 (R5, R6) la trace de cloture nomme le PROFIL REEL qui a agi, plus
+      les deux noms ecrits en dur.
+  Q31 (R22) un Stundenlohn ORPHELIN se retire A LA MAIN, depuis l ecran
+      Stundenloehne, sous mot a taper et avec sa ligne au Verlauf. Rien
+      ne s efface tout seul.
+  Q49 (R1, R5) la photo de cloture prend `summe.brutto` — l EXACT,
+      jamais `summe.bruttoGerundet` (src/modules/abschluss/logic.js).
+
+CE QUE LE MOTEUR NE CHANGE PAS, dit ici parce qu un agent l a demande :
+opus JUGE, sonnet MESURE, et RIEN dans la V10 n utilise Fable. Aucun
+nom de modele ne se touche.
 
 
 
@@ -267,6 +449,29 @@ L Einsatzleitung LIT desormais cette paie (Q23, migration
 20260902190000) : le differentiel des droits de la porte se rejoue
 sous einsatzleiter en lecture seule, sans saisie ni validation.
 
+<!-- 03.09.2026, matin · ENTSCHEIDUNGEN-31 · cinq des 31 regles tombent
+     dans ce dossier, dont trois touchent un EURO ou le fichier qui part
+     chez le Steuerberater. Une sonde de R1 qui ne les connait pas
+     mesure la paie d hier. -->
+CE QUE R1 MESURE DESORMAIS (31 regles du 03.09, section 5 ci-dessus) :
+  · Q1 — un Einsatz a date illisible n est plus muet : il remonte dans
+    Lohn ▸ Klaerung avec « Datum unlesbar » (klaerung.js). Le TEST 51
+    (Klaerung) compte donc un candidat de plus, et c est voulu.
+  · Q6 — l etalon du n230 est le BRUTTO : la somme des Lohnarten
+    BRUTES seules egale le Brutto au centime ; 2000 (Abzuege) et 2001
+    (Rundung) sont HORS de la somme. La sentinelle S3 (lib/sentinelle.js)
+    mesure ainsi. Sommer toutes les lignes et comparer au Brutto etait
+    vrai avant Q49 ; ca crie faux depuis.
+  · Q11 — un homme SANS heures mais AVEC une tranche de Vorschuss
+    coupee OUVRE sa ligne : Brutto 0,00 EUR / Auszahlung negative, a
+    l ecran, au CSV et au DATEV. Un mois muet est desormais un defaut.
+  · Q15/Q16 — les taux horaires NOMINATIFS ne passent plus le fil pour
+    l Einsatzleitung (permission lohnsatz.select, migration
+    20260903091000) ; les EUROS DU SUIVI, eux, s affichent, et le
+    bandeau d explication ne nomme plus lohn.select.
+  · Q49 — la photo de cloture prend `summe.brutto` (l EXACT), jamais
+    `summe.bruttoGerundet` : le TEST 53 se lit contre cette autorite.
+
 ## IV. LE TRANSVERSAL DU LIEU
 
 Concurrence : deux sessions sur les Konditionen (le pas de deux du n307
@@ -314,6 +519,25 @@ Chaque test se lit VERBATIM a ses lignes sources avant d etre joue.
    tout le monde le voit ; la Zuordnung elle meme se joue a fond en R19,
    ici on prouve que le LN la SUIT.
 
+<!-- 03.09.2026, matin · Q4 et Q10 · deux regles d AFFICHAGE tranchees
+     sur ce dossier : la mention d arrondi sous Lohnkosten, et la case
+     « (offen) » qui passe enfin dans le PDF. -->
+6. LES HEURES ARRONDIES SE DISENT (Q4, 03.09.2026) : le Stundenzettel
+   imprime « 8,08 h » et « 18,00 EUR/h » mais la ligne d argent vaut
+   145,50 EUR (la vraie duree : 485 min) — a la calculette,
+   8,08 x 18 = 145,44, et le document ne se verifiait plus tout seul.
+   La decision est un AFFICHAGE, pas un chiffre : la mention « Stunden
+   gerundet angezeigt — der Lohn rechnet mit der exakten Dauer. » figure
+   sous le panneau Lohnkosten (tt(), six langues ; LohnBereich.jsx et
+   BueroTab.jsx). Le montant, lui, ne bouge pas.
+7. LE PDF PORTE LA CASE « (offen) » (Q10, 03.09.2026) : le damier
+   imprime restait a 13 codes + Krank/Urlaub/Feiertag/UP/Buero + bloc
+   AZK, alors que l ecran avait deja recu la case conditionnelle. Le
+   PDF l ajoute desormais QUAND ELLE PORTE DES HEURES — le damier
+   redevient la somme des lignes, comme docs/VORLAGE-NACHWEIS.md §2
+   l exige. C est la seule entorse consentie au template de Wilfrid, et
+   elle est conditionnelle.
+
 PREREQUIS : un Mitarbeiter P-* jouable (dependance R7) et une Baustelle
 P-* avec Schichten reelles (dependance R8, R10).
 
@@ -355,6 +579,25 @@ Chaque test se lit VERBATIM a ses lignes sources avant d etre joue.
 4. La quatrieme porte (etalon n278) : AUCUNE porte n encaisse un euro
    sans ligne de journal ; le balayage des portes d argent du
    territoire est un devoir du scenario, pas une option.
+
+<!-- 03.09.2026, matin · Q5 et Q7 · une regle d argent et une regle de
+     trace. Q5 borne ce que ce dossier a le DROIT de toucher : rien
+     dans un mois clos. -->
+5. AUCUN MOIS CLOS N EST RETOUCHE (Q5, 03.09.2026). Depuis la nuit, une
+   avance dont le nom etait saisi avec une casse ou une espace
+   differente de celle des Stammdaten EST retenue — elle passait a la
+   trappe, donc l argent etait verse DEUX FOIS. Wilfrid a tranche : on
+   NE repasse PAS les mois deja clotures. Un OUTIL DE LECTURE liste les
+   cas — scripts/v10/balayage/avances-doppelt.mjs — et Wilfrid decide
+   cas par cas. Une sonde de ce dossier ne corrige donc jamais un mois
+   clos : elle le LIT et le nomme.
+6. LA TRACE PORTE LE MONTANT (Q7, 03.09.2026) : les quatre decisions
+   d argent du carburant (belegPruefen, lohnabzugBestaetigen,
+   lohnabzugAblehnen, aufrechnungFreischalten) ecrivent au Verlauf la
+   decision ET le montant en euros. Le quatrieme point ci-dessus (n278,
+   « aucune porte n encaisse un euro sans ligne de journal ») se mesure
+   donc maintenant avec le CHIFFRE dans la ligne, pas seulement le
+   verbe.
 
 PREREQUIS : un flux Kraftstoff amont jouable (frontiere R15) et un
 Mitarbeiter P-* jouable (R7).
@@ -400,6 +643,21 @@ Chaque test se lit VERBATIM a ses lignes sources avant d etre joue.
 4. L ecran des absences (entree 103) : la vue d ensemble et la saisie
    bureau, avec la trace visible (etalon n210) et l escalade qui
    arrive chez le Teamleiter (etalon n211).
+
+<!-- 03.09.2026, matin · Q22 · le passage d annee etait un TROU : les
+     jours mis de cote par la coupe du 31.12 partaient dans une poche
+     que rien, dans tout src/, ne relisait jamais. La rubrique A12 de ce
+     dossier mesure desormais la reprise. -->
+5. LE PASSAGE D ANNEE REPREND SES JOURS (Q22, 03.09.2026) : la regle
+   « on coupe au 31.12 » etait posee et tenue, et les jours de l AUTRE
+   annee partaient dans `konto.genommenJahre` avec le commentaire
+   « prets a etre repris quand le compte passera a cette annee-la ».
+   Or RIEN ne les reprenait : cinq occurrences dans tout src/, TOUTES
+   en ecriture, aucune lecture — ni dans `urlaubRest`, ni dans un
+   passage d annee, ni dans un ecran. La reprise est cablee depuis ce
+   matin : au passage a l annee suivante, la poche se REPLIE dans le
+   compte. Le differentiel se joue sur une fiche P-* qui franchit le
+   31.12, et son verdict est le compteur, pas un log.
 
 PREREQUIS : un Mitarbeiter P-* Vollzeit ET un P-* non Vollzeit (le
 differentiel des droits exige les deux) ; dependance R7 pour les jouer.
@@ -449,8 +707,32 @@ et qu aucune porte ne passe par dessus.
    state:lohnabschluss contre state:bueroabschluss (deux verrous, deux
    paies, entree 143 en frontiere).
 
+<!-- 03.09.2026, matin · Q26/Q29, Q25, Q30 · le point 2 decrivait des
+     verrous dont la garde etait FACULTATIVE : un appelant nu fermait le
+     mois de paie sans etre juge. Ce n est plus vrai depuis ce matin, et
+     c est LE fait central de ce dossier. -->
+5. LA GARDE DES VERROUS EST OBLIGATOIRE (Q26/Q29, 03.09.2026) : un
+   appel a `schliessen` / `oeffnen` SANS profil est REFUSE, comme un
+   profil non autorise. La porte de service nue n existe plus. Cette
+   decision de deux lignes a exige de signer 113 appels de service dans
+   17 bancs : une sonde qui appelle sans se nommer mesure un refus, et
+   ce refus est la bonne reponse.
+6. LA TRACE DE CLOTURE NOMME LE PROFIL REEL (Q30) : depuis que la
+   matrice est reglable, d autres profils que les trois d origine
+   franchissent la porte ; le journal inscrit le LIBELLE du profil qui a
+   reellement agi, plus deux noms ecrits en dur.
+7. LA SAISIE DU BUERO A SON PROPRE DOMAINE (Q25) : « buero » entre dans
+   SCHREIB_BEREICHE (label « Büro-Stunden », standard master + chefin +
+   lohn — exactement ce que BueroTab.jsx nommait en dur). Personne ne
+   gagne ni ne perd un droit ; le droit devient LISIBLE et REGLABLE, et
+   `unentziehbar("buero")` le protege du coup master + chefin (Q9). Le
+   differentiel de A1 se joue donc sur la MATRICE, plus sur une liste
+   recopiee au milieu d un ecran.
+
 PREREQUIS : un compte P-* d un profil autorise a fermer ET un compte
-P-* d un profil non autorise (la preuve est le REFUS du second).
+P-* d un profil non autorise (la preuve est le REFUS du second), PLUS
+un appel NU (sans profil) : depuis Q26/Q29 son refus est une preuve a
+part entiere.
 
 ## IV. LE TRANSVERSAL DU LIEU
 
@@ -504,9 +786,55 @@ verrou. Une frontiere se prouve des deux cotes.
 7. LA SERRURE DE LA PAIE, migration 20260902190000 du 02.09 (Q23) :
    einsatzleiter LIT la paie (lohn.select) sans saisir ni valider. La
    matrice de ce dossier compte cette ouverture ; la porte se joue en
-   R1. La garde des migrations est a 53 —
+   R1. La garde des migrations est a 57 —
    scripts/v10/balayage/migration-anwenden.mjs applique une migration
    nommee quand un environnement de test en retard doit se rattraper.
+
+<!-- 03.09.2026, matin · ENTSCHEIDUNGEN-31 · NEUF des 31 regles tombent
+     ici : c est le dossier le plus deplace de la matinee. La matrice
+     que ce dossier « prouve » n est plus celle d hier soir — trois
+     profils sont nes cote serveur, la Wochenbilanz s est ouverte bloc
+     par bloc, et le moment ou un droit retire mord a change. -->
+8. LA MATRICE DU 03.09.2026 AU MATIN, ce que R6 mesure DESORMAIS :
+   · Q13 — unterkunft, fahrgemeinschaft et projektmanager EXISTENT
+     cote serveur : leur claim user_role est pose (migration
+     20260903031700) et role_permissions leur donne le MIROIR EXACT de
+     ce que l app leur montre deja (migration 20260903090000). Avant ce
+     matin, `authorize()` leur rendait faux pour TOUT : un role et zero
+     droit. Le differentiel se joue sur les trois, ecran ET reseau.
+   · Q15/Q16 — permission `lohnsatz.select` (migration 20260903091000) :
+     les taux horaires NOMINATIFS restent aux 3 roles d hier ; les
+     euros du SUIVI vont a l Einsatzleitung, et le message d ecran ne
+     nomme plus `lohn.select` (il le nommait alors que Q23 venait de le
+     lui donner — le pire des deux mondes, corrige).
+   · Q17/Q18/Q19 — la Wochenbilanz s ouvre bloc par bloc :
+     kraftstoff et fuhrpark gagnent le bloc 04 (le seul en euros),
+     material le 06, lnb le 07 et le 08, et teamleiter monte a HUIT
+     blocs (tout sauf l argent du 04). Les profils NON tranches restent
+     au socle : un profil non tranche n est pas un profil autorise.
+     La source est `BILANZ_SECS` / `bilanzAbschnitte` (src/lib/roles.js).
+   · Q14 — unterkunft et fahrgemeinschaft ont DEUX sujets de
+     Mitteilungen (allgemein, problem) et non plus les six par repli :
+     la personne qui tient les logements lisait le fil de PAIE de
+     chaque salarie. Le repli lui-meme ne bouge pas — il ne vaut que
+     pour un role INCONNU du catalogue (`ROLE_TOPICS`, roles.js).
+   · Q9 — les TROIS profils de DARF_RECHTE_AENDERN sont `unentziehbar`
+     la ou le standard les porte, plus le seul Administrator. Un
+     Teamleiter ne peut plus retirer la Geschaeftsfuehrung — ni
+     lui-meme — d un domaine ou il decide.
+   · Q20 — LE MOMENT OU LE DROIT RETIRE MORD : les droits se RELISENT a
+     chaque changement d ecran, avant chaque ecriture. La phrase du
+     panneau « Die Person sieht die neue Rolle beim naechsten Oeffnen
+     der App. » a ete REMPLACEE ; une sonde qui la cherche cherche une
+     chaine morte.
+   · Q21 — la personne dont on retire un droit est PREVENUE : la cloche
+     sait desormais viser UN COMPTE, cinquieme forme d adresse
+     `konto:<id>` (KONTO_PRAEFIX, src/modules/notifications/logic.js),
+     par l avis `rechtEntzogenNotif`. Le verdict se lit chez la
+     personne, frontiere R17.
+   · Q25 — le domaine « buero » entre dans SCHREIB_BEREICHE : la saisie
+     des heures de bureau cesse d etre une liste recopiee dans
+     BueroTab.jsx et se lit au tableau des droits (joue en R5).
 
 PREREQUIS : des comptes P-* de PLUSIEURS profils (au moins master,
 chefin, un profil Dispo etroit, un compte Mitarbeiter, et un compte au
@@ -633,6 +961,29 @@ l ecran ET pour l ecriture, et chaque refus porte son motif.
    rendu), vers le covoiturage (R14), vers le logement (R13 : le
    deplacement du planning suit).
 
+<!-- 03.09.2026, matin · Q27 et Q12 · le chip de l Abschluss-Ampel du
+     Kasten ne mesure plus la meme chose depuis ce matin, et la
+     repetition du point 6 de la batterie (A6) a recu sa regle. Ce sont
+     deux mesures d ecran : une sonde qui joue l ancienne rougit. -->
+10. LE CHIP « ABSCHLUSS-AMPEL » DU KASTEN (Q27, 03.09.2026) : il
+   exigeait le seul FORMAT de la case `uhrzeit` — l heure PLANIFIEE,
+   tapee le lundi — et rendait donc l Ampel verte sans qu une heure
+   REELLE ait jamais ete declaree. Il exige desormais une IST-ZEIT en
+   table `ist` POUR LES JOURS A PARTIR DU 01.09.2026 seulement
+   (`ISTZEIT_PFLICHT_AB="2026-09-01"`, src/legacy/App.jsx). AVANT cette
+   date, l ancien controle de format, mot pour mot. La bascule est
+   datee POUR NE PAS repeindre en rouge des mois de Schichten dont la
+   paie est deja payee : une Ampel rouge sur du passe irreparable
+   n apprend qu a ignorer la couleur. Mesure de reference : semaine du
+   31.08 au 06.09.2026 — le lundi 31.08 a l ancienne regle, les six
+   jours du 01.09 au 06.09 a la neuve.
+11. LA REPETITION DU MEME NOM (Q12, A6) : retirer un homme d une ligne
+   d un Kasten et le REPOSER sur une autre ligne du MEME Kasten, le
+   MEME jour, n emet AUCUNE notification « Neue Schicht zugewiesen » —
+   il n a jamais cesse d etre planifie ce jour-la (la clef de pose
+   ignore la ligne : `weekTag:bi:d:maId`). Une sonde qui attend la
+   cloche attend un avis que Wilfrid a decide de ne pas envoyer.
+
 PREREQUIS : la fin ouverte heritee l.230 le dit crument : DEPLACER UN
 SALARIE REEL EST INJOUABLE tant que les 69 sont bloques par les
 documents. Le scenario exige des Mitarbeiter P-* jouables (R7) et une
@@ -734,6 +1085,18 @@ l Ist se corrige A LA MAIN (entree 109).
    la virgule (entree 132), apres la Schicht c est quelqu un d autre
    qui ecrit (entree 135), et les garde-fous ecrits sont TENUS (entrees
    136, 137 : deux etaient contredits, plus jamais).
+
+<!-- 03.09.2026, matin · Q27 · la regle « les heures du PLAN ne comptent
+     pas comme reel » ne vit plus seulement dans cet ecran : elle a
+     gagne le chip du Wochenplan, avec une DATE DE BASCULE. Le dossier
+     du reel doit dire ou passe cette frontiere. -->
+7. LA FRONTIERE DU REEL A BOUGE (Q27, 03.09.2026) : l exigence d une
+   Ist-Zeit reelle vaut AUSSI pour le chip Abschluss-Ampel du Kasten
+   (R8), mais SEULEMENT a partir du 01.09.2026. La Durchfuehrung, elle,
+   n a pas de date de bascule : son Ampel a toujours juge le reel. Une
+   sonde qui compare les deux ecrans sur une semaine d AOUT lira donc
+   deux verdicts differents SANS defaut — c est la bascule, pas une
+   incoherence.
 
 PREREQUIS : une Schicht P-* vecue de bout en bout (posee R8, confirmee
 R9) ; le storno d une position materielle P-* pour l etalon n261.
@@ -875,6 +1238,21 @@ R19 (les couts au tableau). Une frontiere se prouve des deux cotes.
    Kraftstoff-Manager le voit en LECTURE (entree 23), le paquet vit en
    menus principaux (entree 9) ; la matrice de R6 le verifie, ce
    dossier le joue.
+<!-- 03.09.2026, matin · Q17 et Q28 · deux ouvertures neuves qui
+     touchent ce territoire : un bloc en euros dans la Wochenbilanz, et
+     une date de validite sur les documents qui expirent. -->
+7. LE BLOC 04 DE LA WOCHENBILANZ (Q17, 03.09.2026) : kraftstoff ET
+   fuhrpark LISENT desormais « 04 · AUTO · KRAFTSTOFF » — le seul bloc
+   de l ecran qui affiche des euros — parce que c est precisement leur
+   matiere. Personne d autre ne le gagne ; le teamleiter, monte a huit
+   blocs le meme matin (Q19), en est explicitement exclu. La source est
+   `BILANZ_SECS` (src/lib/roles.js), jamais une liste recopiee.
+8. LES DATES DE VALIDITE (Q28, 03.09.2026, frontiere R21) : les
+   documents des categories qui EXPIRENT — plan de securite,
+   attestations, TUEV — portent un `gueltigBis`. Le §12.2 du Datencenter
+   ne distinguait que « present » et « manquant » ; il sait desormais
+   dire « perime ». La mecanique du TUEV de ce dossier et celle des
+   documents (R7) se rejoignent donc sur un troisieme ecran.
 
 PREREQUIS : un vehicule P-*, un Mitarbeiter P-* avec permis P-* valable
 et un autre SANS permis (le differentiel de 170 exige les deux) ; la
@@ -1026,6 +1404,26 @@ deux cotes.
    n est venu la remplir), la semaine rouge DIT pourquoi (etalon
    n323 : la lecon de la casse, gleicherName, frontiere R22).
 
+<!-- 03.09.2026, matin · Q23 et Q7 · le carburant a change de MOIS et de
+     TRACE le meme matin. Ce sont deux mesures d argent : une sonde qui
+     range la semaine sous son lundi mesure une regle morte. -->
+6. LE CARBURANT SE RANGE JOUR PAR JOUR (Q23, 03.09.2026) : le releve
+   est hebdomadaire (`fuelwk[tag] = {km,l,eur,n}`), et l ecran le
+   rangeait sous le mois de son LUNDI — alors que la paie et les
+   statistiques du MEME ecran rangent par JOUR. Depuis ce matin,
+   `calcFuelWeek` ecrit aussi les kilometres PAR JOUR (`proTag`,
+   src/lib/geld.js) : une semaine a cheval sur deux mois se PARTAGE,
+   chaque jour a son mois, comme les conges a cheval sur le 31.12. Le
+   jour se lit AVANT les deux sorties `continue` — un Einsatz sans
+   kilometres garde quand meme son jour.
+7. LES QUATRE DECISIONS D ARGENT TRACENT AVEC LEUR MONTANT (Q7,
+   03.09.2026) : `belegPruefen`, `lohnabzugBestaetigen`,
+   `lohnabzugAblehnen` et `aufrechnungFreischalten` n ecrivaient RIEN
+   au Verlauf. Elles y ecrivent desormais la decision ET le montant en
+   euros — le cahier §1 n enumerait que « ancien et nouveau statut ;
+   motif », Wilfrid a ajoute l euro. La preuve se lit au Verlauf (R22)
+   et la dette part en R3.
+
 PREREQUIS : un Mitarbeiter P-* avec compte et Schicht confirmee
 (frontieres R7, R8, R9), un vehicule P-* (R12).
 
@@ -1126,6 +1524,25 @@ bruit, notifications actionnables.
    avant que ce dossier se joue.
 6. Le push et son miroir serveur (push-dispatch) : la meme urgence des
    deux cotes, la fonction Edge redeployee et sa version verifiee.
+<!-- 03.09.2026, matin · Q21, Q8, Q12 · une FORME D ADRESSE NEUVE, et
+     deux silences declares licites. Une sonde qui reclame une cloche
+     la ou Wilfrid a decide le silence rend rouge une app saine. -->
+7. LA CINQUIEME FORME D ADRESSE (Q21, 03.09.2026) : la cloche ne savait
+   viser qu un PROFIL, jamais un COMPTE — on ne pouvait donc pas
+   prevenir la personne dont on venait de retirer un droit. Elle vise
+   desormais UN COMPTE NOMME : `konto:<id>` (KONTO_PRAEFIX,
+   src/modules/notifications/logic.js), regime le plus etroit des
+   trois, avec l avis `rechtEntzogenNotif` (« Recht geaendert »,
+   ereignisse.js). Le routage du TEST 92 compte cette cinquieme forme.
+8. DEUX SILENCES SONT LICITES, et se mesurent comme tels :
+   · Q8 — `_setStatus` et `_setStatusErstmals` NE tracent PAS. Un
+     accuse de lecture n est pas une decision : la trace reste chez
+     leurs appelants (bestaetigen, ablehnen), conformement au n158. Une
+     preuve A13 qui reclame une ligne au Verlauf sur ces deux methodes
+     est SAINE, pas rouge.
+   · Q12 — reposer un homme sur une autre ligne du meme Kasten le meme
+     jour n emet AUCUNE notification (frontiere R8). Le silence est la
+     regle, pas un producteur oublie.
 
 PREREQUIS : deux comptes P-* (producteur et lecteur) ; le chantier 173
 de la pre-phase FINI (l adoption du worker 88).
@@ -1373,6 +1790,16 @@ MEME homme).
    classe inventee ne casse rien, elle ne fait rien (entree 131).
 7. Les PDF du Verlauf : le template (entrees 50, 69, la retractation
    documentee).
+<!-- 03.09.2026, matin · Q31 · l orphelin du Stundenlohn a recu sa
+     regle. Elle dit surtout ce que l app NE fait PAS : la rubrique A10
+     de ce dossier ne cherche donc plus un nettoyage automatique. -->
+8. L ORPHELIN SE RETIRE A LA MAIN (Q31, 03.09.2026) : un Stundenlohn
+   sans porteur se retire depuis l ecran Stundenloehne, sous MOT A
+   TAPER et avec sa ligne au Verlauf. L app ne s en debarrasse PAS
+   toute seule, et c est la lecture la plus prudente des trois, choisie
+   exprès : RIEN NE S EFFACE TOUT SEUL. La rubrique A10 (orphelins et
+   cascades) mesure donc un orphelin qui RESTE et se voit, pas un
+   orphelin qui disparait.
 
 PREREQUIS : un Mitarbeiter P-* pour les differentiels d identite (les
 casses, les espaces), jamais un vrai homme.
@@ -1417,8 +1844,17 @@ l herite et l etend.
    ses chaines par tt() — messages d erreur, session expiree, invites
    compris — donc les six langues s y verifient sur du TEXTE TRADUIT,
    et une chaine allemande en dur y est un defaut, plus une fatalite.
-   Le commentaire l.252 nomme encore les deux phrases restees sans
-   clef : elles se relevent, elles ne se supposent pas.
+<!-- 03.09.2026, matin · Q24 · le paragraphe disait « deux phrases
+     restees sans clef ». Elles etaient TROIS, et elles sont PAYEES :
+     le plafond de dette i18n a ete monte le temps du paiement, puis
+     remis a ZERO. Une sonde qui les cherche en dur les cherche en
+     vain. -->
+   Q24, tranchee le 03.09.2026 : LES TROIS PHRASES D ERREUR de cet
+   ecran passent desormais par tt(). Le plafond de dette compte ce qui
+   est DU : il est monte le temps que le module i18n paie, puis est
+   RETOMBE A ZERO — un plafond de dette vide se remet a zero, sinon
+   c est un droit de tirage. Le garde des six langues les voit
+   maintenant ; une chaine allemande en dur y est un defaut.
    Q28, tranchee le 02.09.2026 : l Anmeldung publique reste un ECRAN D
    IMAGE UNIQUE. Elle ne suit AUCUN theme ; les vues anmeldung.*.dunkel
    sont sorties du referentiel OEIL-MANIFEST.json et n424 se clot
@@ -1515,6 +1951,17 @@ le site entier, SANS TRACE.
    monde demo se voient, et le reel ne voit rien.
 4. Le branchement : le SEUL Master allume et eteint (42) ; l allumage
    pendant des sessions vivantes ; l extinction qui rend tout.
+<!-- 03.09.2026, matin · Q2 · la porte d allumage etait REJOUABLE et le
+     second clic refaisait la photographie : le monde demo repartait du
+     reel et ce qui avait ete saisi pendant la visite etait perdu. La
+     A6 de ce dossier mesure donc l inverse depuis ce matin. -->
+5. LA PORTE D ALLUMAGE EST IDEMPOTENTE (Q2, 03.09.2026) : un SECOND
+   clic sur « Demo einschalten » alors que le drapeau serveur dit deja
+   « aktiv » NE FAIT RIEN. La demo en cours continue, ce qui y a ete
+   saisi survit, et le journal ne porte qu UNE trace. C est exactement
+   la rubrique A6 (la repetition) de ce Revier : la sonde clique DEUX
+   fois et prouve que rien ne bouge — auparavant elle aurait prouve un
+   monde efface.
 
 PREREQUIS : aucun objet P-* (la demo EST le bac a sable) ; la preuve
 d etancheite exige le compteur reseau arme des l entree.
@@ -1564,6 +2011,19 @@ vide par defaut.
    toutes).
 5. Les menus d avant restaures (entree 60 : la consolidation
    annulee) : la garde de regression sur la structure des menus.
+<!-- 03.09.2026, matin · Q3 · l ecran Diagnose portait DEUX boutons
+     destructeurs et DEUX doctrines opposees sur le motif. Wilfrid a
+     tranche pour la plus exigeante ; le differentiel de ce dossier se
+     joue desormais sur les deux, pas sur un seul. -->
+6. LES DEUX BOUTONS DESTRUCTEURS DE DIAGNOSE (Q3, 03.09.2026) : « Alle
+   operativen Tabellen … leeren » exigeait deja un Grund obligatoire
+   (blancs compris) et transmettait le nom REEL de l administrateur ;
+   son voisin « Alle System- und Materialprotokolle endgueltig leeren »
+   ne demandait QUE le mot LOESCHEN et appelait
+   `adminProtokolleLoeschen()` sans le moindre argument. MEME EXIGENCE
+   POUR LES DEUX depuis ce matin : motif obligatoire et auteur reel.
+   Une sonde qui n exige le motif que d un seul bouton mesure la
+   doctrine d hier.
 
 PREREQUIS : un environnement de restauration P-* (le backup se
 restaure a cote, jamais par-dessus le reel) ; le Werksreset ne se joue

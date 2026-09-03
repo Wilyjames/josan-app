@@ -78,6 +78,38 @@
 //  au texte source ; dans une autre langue, chaque `===` rougirait à faux.
 //  La langue de l'écran est donc MESURÉE (`schirm_sprache`) pour qu'un rouge
 //  nomme sa cause au lieu d'accuser l'application.
+//
+//  ------------------------------------------------------------
+//  03.09.2026, MATIN — LA CAMPAGNE EST FINIE, ET CET ONGLET A GAGNÉ UN MÉTIER
+//  (245 défauts mesurés le 02.09 · 112 graves, dont 73 confirmés et 39
+//  réfutés · 194 réparés · 42 agents un par banc · registre : 69 des 73 clefs
+//  fermées, 4 ouvertes — K-1462, K-1463, K-1468, K-1469 · suite : 790
+//  fichiers, ~10 975 tests verts, 7 « expected fail »). On met à jour, on
+//  n'efface pas.
+//
+//  · Q1 EST TRANCHÉE, ET ELLE VIT ICI. Wilfrid a répondu en bloc (« toutes
+//    les questions ont comme réponse ta recommandation ») : un Einsatz dont
+//    la DATE ne se lit pas n'est plus invisible — il remonte dans CET onglet,
+//    en tête de « Kandidaten aus dem Plan », avec la mention « Datum
+//    unlesbar » (src/modules/lohn/klaerung.js, `GRUND_DATUM_UNLESBAR` +
+//    `klaerungsKandidaten` l.123-156 ; écran KlaerungTab.jsx l.94-105).
+//    Trois traits que la sonde MESURE au lieu de les supposer :
+//      · sa colonne date est « — » (aucun mois connu, donc rien d'affichable) ;
+//      · il ignore le filtre de mois — il paraît quel que soit le mois choisi,
+//        sinon il resterait invisible douze fois sur douze ;
+//      · il se range EN TÊTE des candidats (l'écran n'en montre que 20).
+//    La sonde ne peut pas FABRIQUER un tel Einsatz depuis l'écran (la garde
+//    de `dayDate` refuse une date illisible à la naissance) : elle compte ce
+//    que la production porte, et n'accuse personne quand il n'y en a aucun.
+//
+//  · Q26/Q29 (le verrou du mois exige un profil) NE CONCERNE PAS LE CIRCUIT
+//    DE KLÄRUNG, mais elle dicte une règle à cette sonde : tout ce qu'elle
+//    fait passe par des BOUTONS de l'écran, jamais par un appel de service.
+//    L'écran, lui, porte toujours son profil. Une sonde qui appellerait
+//    `abschlussRepository.schliessen(...)` ou `oeffnen(...)` nue serait
+//    désormais refusée (« Rolle fehlt … ») et ce refus JUSTE se lirait comme
+//    un défaut de l'application.
+//  ------------------------------------------------------------
 // ============================================================
 import { klickText } from "../../gemeinsam.mjs";
 import { monatSuchenNachLabel, monatFehlschlagSatz } from "../lohn-monat-suchen.mjs";
@@ -225,6 +257,31 @@ const liesKarte = (page, marker) => page.evaluate((marker) => {
   };
 }, marker);
 
+// ============================================================
+//  03.09.2026 (Q1) — LES CANDIDATS QUE LA PAIE NE PEUT PAS TRANCHER SEULE.
+//
+//  Le panneau « Kandidaten aus dem Plan » (KlaerungTab.jsx l.94-105) est un
+//  `.ln-panel` de la section LOHN-KLÄRUNG ; chaque candidat est une `.rowbtns`
+//  dont le `span.fns` porte « <nom> · <datum> · <baustelle> — <grund> ». On
+//  lit le TEXTE de la ligne, jamais un rang : l'ordre est celui du module
+//  (les illisibles en tête), il n'est pas une adresse.
+// ============================================================
+const liesKandidaten = (page) => page.evaluate(() => {
+  const s = [...document.querySelectorAll("section.sec")]
+    .find((x) => /LOHN-KLÄRUNG/.test((x.querySelector(".sec-t") || {}).innerText || ""));
+  if (!s) return { section: false, panneau: false, titre: null, zeilen: [] };
+  const panel = [...s.querySelectorAll(".ln-panel")]
+    .find((p) => /Kandidaten/.test(((p.querySelector(".ln-panel-t") || {}).innerText || "").trim()));
+  if (!panel) return { section: true, panneau: false, titre: null, zeilen: [] };
+  return {
+    section: true, panneau: true,
+    titre: ((panel.querySelector(".ln-panel-t") || {}).innerText || "").trim(),
+    zeilen: [...panel.querySelectorAll(".rowbtns")]
+      .map((r) => ((r.querySelector("span.fns") || {}).innerText || "").trim())
+      .filter(Boolean),
+  };
+});
+
 // ---------- Cliquer un bouton EXACT dans la carte du marqueur ----------
 async function klickExactInKarte(page, marker, texteExact) {
   return page.evaluate((marker, texteExact) => {
@@ -362,6 +419,33 @@ export const probe = {
     }
     o.ok(surKlaerung, "l'onglet Klärung (« LOHN-KLÄRUNG — FÄLLE, DIE DIE PAIE NICHT ALLEIN ENTSCHEIDET ») se rend");
     if (!surKlaerung) return;
+
+    // ---------- 2bis. Q1 : LE FILET DES DATES ILLISIBLES ----------
+    // 03.09.2026 — décision de Wilfrid. Cette liste ramasse désormais ce que
+    // les portes de la paie refusaient en SILENCE. La sonde ne peut pas semer
+    // un tel Einsatz (la garde de `dayDate` refuse une date illisible à la
+    // naissance) : elle COMPTE ce que la production porte. Zéro candidat
+    // illisible n'est PAS un défaut — c'est une production saine.
+    const kandidaten = await liesKandidaten(page);
+    o.mesure("klaerung_kandidaten", kandidaten);
+    const unlesbar = (kandidaten.zeilen || []).filter((z) => /Datum unlesbar|unlesbar|illisible/i.test(z));
+    o.mesure("klaerung_datum_unlesbar", {
+      nombre: unlesbar.length, zeilen: unlesbar,
+      statut: unlesbar.length
+        ? "Q1 tenue : un Einsatz a date illisible remonte ici au lieu de disparaitre"
+        : "aucun Einsatz a date illisible dans la production ce lauf — Q1 non eprouvee a l ecran, pas un defaut",
+    });
+    o.ok(kandidaten.section, "la section LOHN-KLÄRUNG se lit (le panneau des candidats y vit ou n'y vit pas — encore faut-il l'avoir vue)");
+    if (unlesbar.length) {
+      // Le module pose « — » comme date (klaerung.js l.133) : aucun mois n'est
+      // connu, donc rien n'est affichable — et surtout pas une date inventée.
+      o.ok(unlesbar.every((z) => /·\s*—/.test(z)),
+        `Q1 : chaque candidat « Datum unlesbar » porte « — » à la place d'une date (lu: ${JSON.stringify(unlesbar)})`);
+      // Les illisibles se rangent EN TÊTE : c'est le défaut le plus urgent, et
+      // l'écran ne montre que 20 candidats (KlaerungTab l.60).
+      o.ok(/Datum unlesbar|unlesbar|illisible/i.test(kandidaten.zeilen[0] || ""),
+        `Q1 : les candidats à date illisible sont EN TÊTE de la liste (1re ligne lue: ${JSON.stringify(kandidaten.zeilen[0])})`);
+    }
 
     // ---------- Rejeu : la sonde LIT avant de POSER (leçon TEST 43) ----------
     // Un rejeu ultérieur retrouve un cas déjà mené jusqu'à « für Lohn

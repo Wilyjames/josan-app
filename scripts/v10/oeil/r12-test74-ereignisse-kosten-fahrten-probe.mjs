@@ -34,11 +34,23 @@
 //  l'écluse comme les lanceurs neufs (un seul Chrome à la fois sur les 7,2 Go
 //  du poste), et son inscription au gel devient sans objet.
 //
-//  03.09 — Q27 : les <option> du <select> Fahrzeug (Ereignisse comme
-//  Kfz-Kosten) portent maintenant " — ⚠ TÜV abgelaufen" quand le contrôle est
-//  périmé (src/modules/fuhrpark/logic.js, fahrzeugAuswahlLabel). La recherche
+//  03.09 — Q27 DU 02.09 (« le TÜV expiré se signale sur les surfaces
+//  comptables sans rien refuser ») : les <option> du <select> Fahrzeug
+//  (Ereignisse comme Kfz-Kosten) portent maintenant " — ⚠ TÜV abgelaufen"
+//  quand le contrôle est périmé (src/modules/fuhrpark/logic.js l.76-82,
+//  `fahrzeugAuswahlLabel`, marque `TUEV_ABGELAUFEN_MARKE` l.74). La recherche
 //  de l'option reste un `includes(kennzeichen)` : elle survit au suffixe. Le
 //  libellé réellement choisi est relevé au rapport.
+//
+//  ATTENTION AU HOMONYME (relevé le 03.09 au matin, tick oeil-zeit-geld) : il
+//  existe DEUX « Q27 » dans ce dépôt. Celui-ci est le Q27 du 02.09 au soir, sur
+//  le TÜV. Le Q27 du 03.09 au matin — celui que citent les sondes du temps —
+//  est tout autre chose : `ISTZEIT_PFLICHT_AB = "2026-09-01"` (App.jsx,
+//  au-dessus de PlanEdit), l'Ist-Zeit exigée par l'Abschluss-Ampel du
+//  Wochenplan à partir du 01.09.2026. Rien de cette sonde-ci n'en dépend : elle
+//  ne touche ni au Wochenplan, ni à une Schicht, ni à une Ampel. Le numéro est
+//  écrit avec sa date partout ci-dessous, pour qu'aucun lecteur ne mélange les
+//  deux décisions.
 //
 //  Usage : node scripts/v10/oeil/r12-test74-ereignisse-kosten-fahrten-probe.mjs
 //          (gelé par défaut ; ajouter --erneut-schreiben pour écrire vraiment)
@@ -205,7 +217,8 @@ try {
     const selects = [...form.querySelectorAll("select.inp")];
     const fzSel = selects[0], typSel = selects[1];
     if (!fzSel || !typSel) return { ok: false, motif: "selects Fahrzeug/Typ introuvables" };
-    // Q27 : l'option peut porter « — ⚠ TÜV abgelaufen » en suffixe — includes tient.
+    // Q27 DU 02.09 (TÜV) : l'option peut porter « — ⚠ TÜV abgelaufen » en
+    // suffixe (fahrzeugAuswahlLabel) — le `includes(kennzeichen)` y survit.
     const optFz = [...fzSel.options].find((o) => o.text.includes(kz));
     if (!optFz) return { ok: false, motif: "option vehicule introuvable", options: [...fzSel.options].map((o) => o.text) };
     fzSel.value = optFz.value; fzSel.dispatchEvent(new Event("change", { bubbles: true }));

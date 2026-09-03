@@ -43,34 +43,51 @@
 //     aucun bilan vitest (c'est la Porte qui le fait, porte.mjs/vitestBilanz)
 //     et elle ne doit jamais se mettre a en lire un sans compter ces
 //     passes-la comme des passes ;
-//   · LA SUITE A CHANGE DE TAILLE ET DE FORME (mesure du 03.09, apres la
-//     vague des 42) : 772 fichiers, 10 789 tests verts, et seulement 11
-//     « expected fail » — c'etaient 98 avant cette vague, 469 le 02.09. La
-//     duree n'a plus une valeur mais deux : 2 a 3 minutes machine libre, 6 a
-//     10 minutes sous charge. Tout filet pose au-dessus de la Porte se tare
-//     sur le PIRE des deux, jamais sur le meilleur — c'est sous charge que la
-//     ronde tourne (voir PORTE_FILET_MIN plus bas) ;
-//   · LA BASE A BOUGE (03.09, 04h) : la garde des migrations (couloir C) est
-//     VERTE a 54 migrations — c'etaient 53 apres les deux du 02.09 (droit
-//     d'ecrire state:verwaltung, Einsatzleitung lit la paie). La 54e est
-//     20260903031700_rolle_aus_drole_drei_profile.sql, APPLIQUEE en
-//     production : elle rend a public.rolle_aus_drole les trois profils
-//     perdus (unterkunft, fahrgemeinschaft, projektmanager), qui obtiennent
-//     enfin leur claim user_role. Empreinte des droits : 6e27776a48da. Un
-//     ecart n'est pas une panne de l'outil, c'est un constat, et il se depose
-//     comme tel ;
-//   · CE QUI N'EST PAS UN ROUGE (03.09) — LA CLASSIFICATION AVANT L'ACCUSATION.
-//     TRENTE ET UNE regles sont OUVERTES et attendent Wilfrid
-//     (AGENTEN-98-PREUVES-2026-09-03.md, section « Ce qui attend une
-//     decision »), et les trois profils rendus par la 54e migration ont un
-//     role mais ZERO permission — role_permissions ne les connait pas,
-//     authorize() leur rend encore faux : c'est la question Q13, pas un
-//     defaut a mesurer. Or le couloir A depose au registre TOUT verdict de
-//     sonde qui n'est ni VERT ni UEBERSPRUNGEN, et schirm.mjs n'en connait
-//     pas d'autre : le tri « en attente de decision » ne peut donc se faire
-//     que CHEZ LA SONDE, en amont, jamais ici. Une sonde qui mesure un de ces
-//     31 points sans le dire fait naitre ici un constat rouge sur une app
-//     saine — et une clef ouverte a tort coute un tick de jugement par nuit.
+//   · LA SUITE A CHANGE DE TAILLE ET DE FORME (mesure du 03.09 au matin,
+//     apres la vague des 42 et les quinze agents d'implementation) : 790
+//     fichiers, ~10 975 tests verts, et seulement SEPT « expected fail » —
+//     c'etaient 98 cette nuit, 469 le 02.09. La duree n'a plus une valeur
+//     mais deux : 2 a 3 minutes machine libre, 6 a 10 minutes sous charge.
+//     Tout filet pose au-dessus de la Porte se tare sur le PIRE des deux,
+//     jamais sur le meilleur — c'est sous charge que la ronde tourne (voir
+//     PORTE_FILET_MIN plus bas) ;
+//   · LA BASE A BOUGE QUATRE FOIS (03.09, 04h puis 09h) : la garde des
+//     migrations (couloir C) est VERTE a 57 migrations — 54 le 02.09 au soir.
+//     Les quatre neuves sont APPLIQUEES en production :
+//     20260903031700_rolle_aus_drole_drei_profile (les trois profils perdus —
+//     unterkunft, fahrgemeinschaft, projektmanager — obtiennent leur claim
+//     user_role), 20260903090000 (Q13 : leurs permissions miroir),
+//     20260903091000 (Q15 : permission lohnsatz.select, les taux nominatifs
+//     aux trois roles d'hier, les euros du suivi a l'Einsatzleitung) et
+//     20260903092000 (kosten_zuordnung_manuell accepte le texte). Empreinte
+//     des droits, re-posee au meme moment : e1334423811b. Un ecart n'est pas
+//     une panne de l'outil, c'est un constat, et il se depose comme tel ;
+//   · CE QUI N'EST PAS UN ROUGE (03.09, matin) — LA CLASSIFICATION AVANT
+//     L'ACCUSATION. Les TRENTE ET UNE regles ne sont plus en attente : Wilfrid
+//     a repondu en bloc (« toutes ont comme reponse ta recommandation ») et
+//     quinze agents les ont POSEES ce matin (ENTSCHEIDUNGEN-31-2026-09-03.md).
+//     Consequence exacte pour la ronde : une sonde mesure desormais la regle
+//     NOUVELLE, jamais l'ancienne — les trois profils rendus par la 54e
+//     migration ONT leurs permissions depuis la 55e (Q13), et une sonde restee
+//     sur l'etat d'hier fait naitre ici un constat rouge sur une app SAINE.
+//     Ce qui reste legitimement ouvert et n'est pas un defaut a mesurer : les
+//     QUATRE clefs de campagne ci-dessus, et les points « offen » nommes par
+//     les agents d'implementation (ENTSCHEIDUNGEN-31, section du bas). Or le
+//     couloir A depose au registre TOUT verdict de sonde qui n'est ni VERT ni
+//     UEBERSPRUNGEN, et schirm.mjs n'en connait pas d'autre (rapport.verdict
+//     ne vaut que VERT ou ROUGE, la ligne d'une sonde y ajoute
+//     UEBERSPRUNGEN) : le tri « en attente de decision » ne peut donc se faire
+//     que CHEZ LA SONDE, en amont, jamais ici — et une clef ouverte a tort
+//     coute un tick de jugement par nuit ;
+//   · UNE CLEF FERMEE NE SE ROUVRE QUE SUR UN FAIT NEUF. Le registre refuse le
+//     re-constat d'une clef OUVERTE (« Deja au registre, ouvert ») et ACCEPTE
+//     celui d'une clef close : rouvrir est donc un geste libre, et c'est la
+//     ronde qui doit se l'interdire sans preuve. Sa preuve est `gemessen` —
+//     un rapport de CE tour (`joue_le` posterieur au lancement). Sans lui, ni
+//     constat ni cloture : on ne rouvre pas une clef fermee cette nuit sur un
+//     rapport de dix minutes d'age, et on ne ferme pas non plus sur un vert
+//     perime. Apres une nuit ou 69 des 73 clefs de campagne se sont fermees,
+//     c'est cette garde-la qui les tient fermees.
 // ============================================================
 
 import { spawn } from "node:child_process";
@@ -81,7 +98,7 @@ import { homedir } from "node:os";
 import process from "node:process";
 import { lege, einlesen, schliesse, schliesseAlle } from "./ausgang.mjs";
 import { pruefe, nimm, gib } from "./schleuse.mjs";
-import { buildKennungAusIndex, RONDE_A_TAKT_MIN, RONDE_C_TAKT_MIN, PORTE_TAKT_MIN } from "./logik.mjs";
+import { buildKennungAusIndex, RONDE_A_TAKT_MIN, RONDE_C_TAKT_MIN, PORTE_TAKT_MIN, SCHLEUSE_MESS_MAX_MIN } from "./logik.mjs";
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
@@ -150,9 +167,20 @@ const liesJson = (p) => { try { return JSON.parse(readFileSync(join(repo, p), "u
  *  deux minutes (avec le porteur et son age) et elle rend la main au bout
  *  d'un plafond : le tour est saute, avec son motif, et le couloir revient
  *  au tic suivant plutot que de rester couche pour de bon. Le plafond est
- *  volontairement plus large que SCHLEUSE_MESS_MAX_MIN (15) : c'est le
- *  verdict de l'ecluse qui reprend un verrou orphelin, pas cette attente. */
-const MESS_WARTE_MAX_MIN = 25;
+ *  volontairement plus large que SCHLEUSE_MESS_MAX_MIN : c'est le verdict
+ *  de l'ecluse qui reprend un verrou orphelin, pas cette attente.
+ *
+ *  03.09 (adaptation) : IL ETAIT DEVENU PLUS COURT QUE CE QU'IL PROTEGE.
+ *  Le nombre en dur valait 25 et son commentaire citait « SCHLEUSE_MESS_MAX_MIN
+ *  (15) » — vrai le 02.09. Depuis, le plafond de la fenetre couvre la course
+ *  entiere de la Porte (45 min, logik.mjs : P2 a 20 min + build/deploy +
+ *  P5/P7) : la phrase disait donc le contraire de ce que faisait le code, et
+ *  les couloirs A et B sautaient leur tour a 25 min sous une Porte encore
+ *  parfaitement VIVANTE, vingt minutes avant que l'ecluse n'ait le droit de
+ *  la declarer orpheline. Le plafond se DERIVE maintenant du seul chiffre qui
+ *  commande (+5 min, la meme marge que standardWartenMs de schleuse.mjs), et
+ *  il ne peut plus deriver quand la suite rallonge encore. */
+const MESS_WARTE_MAX_MIN = SCHLEUSE_MESS_MAX_MIN + 5;
 async function messfensterFrei() {
   const bis = Date.now() + MESS_WARTE_MAX_MIN * 60000;
   let gesagt = 0;
@@ -398,8 +426,8 @@ async function couloirD() {
 
 // ---------- La Porte, toutes les deux heures ----------
 // 03.09 : LE FILET ETAIT PLUS COURT QUE LA MARCHE. La ronde abattait la Porte
-// a 30 min. Or porte.mjs se tare sur la suite telle qu'elle est ce soir
-// (772 fichiers / 10 789 tests ; 2 a 3 min machine libre, mais 6 a 10 min
+// a 30 min. Or porte.mjs se tare sur la suite telle qu'elle est ce matin
+// (790 fichiers / ~10 975 tests ; 2 a 3 min machine libre, mais 6 a 10 min
 // SOUS CHARGE — et une Porte de cadence tourne pendant que quatre couloirs
 // mesurent, donc c'est le second chiffre qui commande) : ZEITBUDGET_MIN = 20
 // PAR MARCHE, et son propre en-tete le dit — « P1 + P2 au pire font deja

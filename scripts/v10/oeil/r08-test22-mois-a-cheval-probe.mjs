@@ -41,12 +41,37 @@
 //      r08-test16-ruhezeit-probe.mjs : une sonde qui n'en pose pas herite
 //      des 30 s par defaut et meurt sur une production lente sans savoir
 //      dire pourquoi.
+//
+//  ---- ADAPTATION DU 03.09.2026, MATIN (tick oeil-zeit-geld) ----
+//   5. LES IMAGES PARTAIENT DANS LE DOSSIER COURANT (famille K-0997, deja
+//      payee par les sondes soeurs r08-test16 et r12-test74). `bild(page,
+//      "r08-t22-a-....jpeg")` ecrit LA OU LE PROCESSUS A ETE LANCE : depuis
+//      le moteur c'est la racine du depot, depuis un tick c'est ailleurs, et
+//      les trois captures d'un meme passage finissaient dans trois maisons
+//      differentes. Elles vont desormais, en chemin ABSOLU, dans
+//      docs/AUTOPILOT/V10/bilder — comme celles des sondes soeurs.
+//   6. LA CASE « ＋ KW » SE VISAIT PAR UN MOT QUI PASSE PAR tt(). App.jsx
+//      l.5489 ecrit `{tt("＋ KW")}{isoWeek(z.monday)}<small>{z.tag}</small>` :
+//      le texte de l'en-tete change avec la langue de l'ecran, et la sonde
+//      rendait alors « aucune semaine future » sur une Wochen-Übersicht
+//      parfaite (leçon K-1414 : une sonde aveugle accuse l'application). Ce
+//      qui NE se traduit PAS, c'est le signe « ＋ » et le weekTag lui-meme
+//      (« 17.08-23.08.26 », `weekTagFor`, src/lib/dates.js l.20). On vise
+//      donc « ＋ » + un weekTag lisible, et le compte des colonnes SANS
+//      « ＋ » est rapporte pour qu'un zero se lise pour ce qu'il est.
 // ============================================================
 import puppeteer from "puppeteer-core";
 import { execFileSync } from "node:child_process";
-import { join } from "node:path";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { mkdirSync } from "node:fs";
 import { homedir } from "node:os";
 import { chromePfad, warten, klickText, wartenAufMenue } from "../gemeinsam.mjs";
+
+// 03.09.2026 (5) — chemin ABSOLU pour les images (K-0997).
+const REPO = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
+const BILDER = join(REPO, "docs", "AUTOPILOT", "V10", "bilder");
+mkdirSync(BILDER, { recursive: true });
 
 const COFFRE = join(homedir(), "JosanV10", "rollen-konten.credential.xml");
 const MAIL = "p-rolle-master@josan-test.invalid";
@@ -61,7 +86,7 @@ function geheimnis() {
   return pw;
 }
 
-const bild = (p, datei) => p.screenshot({ path: datei, type: "jpeg", quality: 80 });
+const bild = (p, datei) => p.screenshot({ path: join(BILDER, datei), type: "jpeg", quality: 80 });
 async function texte(p) { return p.evaluate(() => document.body.innerText); }
 
 async function stabil(p, { maxS = 30, minMs = 800 } = {}) {
@@ -114,15 +139,30 @@ try {
     throw new Error("l'ecran Wochen-Übersicht ne s'est pas rendu");
   }
 
+  // 03.09.2026 (6) — LE « ＋ » ET LE weekTag, PAS LE MOT TRADUIT. « ＋ KW »
+  // passe par tt() (App.jsx l.5489) ; « 17.08-23.08.26 » ne passe par rien
+  // (weekTagFor, src/lib/dates.js l.20). Les colonnes SANS « ＋ » sont
+  // comptees a part : un zero de futur se distingue alors d'une cecite.
   const lireZukunft = () => page.evaluate(() => {
     const ths = [...document.querySelectorAll("th.kwcol")];
-    return ths.filter((th) => (th.innerText || "").includes("＋ KW")).map((th) => ({
-      texte: th.innerText.replace(/\n/g, " ").trim(),
-    }));
+    const tag = /\d{2}\.\d{2}-\d{2}\.\d{2}\.\d{2}/;
+    const futur = [], passe = [];
+    ths.forEach((th) => {
+      const texte = (th.innerText || "").replace(/\n/g, " ").trim();
+      // Le bouton « … +12 » est une colonne kwcol sans weekTag : il n'est
+      // ni une semaine future, ni une semaine existante.
+      if (!tag.test(texte)) return;
+      (texte.includes("＋") ? futur : passe).push({ texte });
+    });
+    return { futur, nPasse: passe.length, nColonnes: ths.length };
   });
 
-  let zuk = await lireZukunft();
-  constats.zukunft_initiale = { nombre: zuk.length, textes: zuk.map((z) => z.texte) };
+  let lu = await lireZukunft();
+  let zuk = lu.futur;
+  constats.zukunft_initiale = {
+    nombre: zuk.length, textes: zuk.map((z) => z.texte),
+    semaines_existantes: lu.nPasse, colonnes_kwcol: lu.nColonnes,
+  };
 
   // Cherche une case "JJ.MM-JJ.MM.AA" a cheval sur DEUX MOIS DE LA MEME
   // ANNEE : les deux MM different, mais AUCUN saut 12->01 (deja teste
@@ -148,14 +188,23 @@ try {
     });
     if (!clique) break;
     await stabil(page);
-    zuk = await lireZukunft();
+    lu = await lireZukunft();
+    zuk = lu.futur;
     essais++;
   }
   constats.extension_weitere_wochen = { clics: essais, nombre_apres: zuk.length, a_trouve_un_a_cheval: zuk.some(moisACheval) };
   await bild(page, "r08-t22-b-ubersicht-etendue.jpeg");
 
   const cible = zuk.find(moisACheval);
-  if (!cible) throw new Error("aucune semaine future a cheval sur deux mois (hors Nouvel An) trouvee dans la plage etendue");
+  // 03.09.2026 (6) — L'ECHEC DIT CE QU'IL A VU. Un « rien trouve » muet se lit
+  // comme un defaut de l'application ; ici c'est presque toujours la sonde qui
+  // n'a pas su lire (langue de l'ecran, colonnes non etendues).
+  if (!cible) {
+    throw new Error("aucune semaine future a cheval sur deux mois (hors Nouvel An) dans la plage etendue"
+      + ` — ${zuk.length} colonne(s) « ＋ », ${lu.nPasse} semaine(s) existante(s), `
+      + `${lu.nColonnes} colonnes kwcol au total, ${essais} clic(s) sur « … +12 ». `
+      + "Textes lus : " + zuk.slice(0, 8).map((z) => z.texte).join(" | "));
+  }
   constats.semaine_ciblee = cible.texte;
   const petitAvant = parseSmall(cible);
   constats.mois_attendus = { debut: petitAvant.md, fin: petitAvant.mf, annee: petitAvant.aa };

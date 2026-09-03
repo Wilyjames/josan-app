@@ -32,40 +32,73 @@
 //  rouge, pour qu'aucune migration déjà posée ne reste disponible demain
 //  comme excuse à une vraie dérive.
 //
-//  OÙ EN EST LA GARDE (état du 03.09.2026 au matin ; l'en-tête d'hier
-//  disait 53 et deux dernières migrations — un en-tête qui raconte un état
-//  disparu se met à jour, jamais ne s'efface) :
-//   · le dépôt porte 54 migrations (c'étaient 53 le 02.09 au soir). Les
-//     TROIS dernières ont été posées par le frère de cette garde,
+//  OÙ EN EST LA GARDE (état du 03.09.2026 après les quatre migrations du
+//  matin ; l'en-tête d'avant disait 54 et l'empreinte 6e27776a48da… — un
+//  en-tête qui raconte un état disparu se met à jour, jamais ne s'efface) :
+//   · le dépôt porte 57 migrations (54 cette nuit, 53 le 02.09 au soir).
+//     Les QUATRE dernières ont été posées par le frère de cette garde,
 //     scripts/v10/balayage/migration-anwenden.mjs (l'outil qui APPLIQUE une
 //     migration nommée, né le 02.09 pour que plus aucun script jetable ne
-//     touche la base) : le 02.09, 20260902180000_n403_suite_schreibrecht
-//     (droit d'écrire state:verwaltung) et
-//     20260902190000_q23_lohn_lesen_einsatzleitung (l'Einsatzleitung LIT la
-//     paie sans l'écrire) ; puis, la nuit du 02→03.09,
-//     20260903031700_rolle_aus_drole_drei_profile — la traduction
-//     drole → rolle rend enfin leur claim user_role aux trois profils que
-//     le n°389 avait perdus (unterkunft, fahrgemeinschaft, projektmanager).
-//   · la référence versionnée a été RE-POSÉE le 02.09 à 17:12 UTC avec le
-//     motif REFERENZ_EVOLUTION — 552 GRANTs, 74 tables sous RLS, 128
-//     policies, empreinte 6e27776a48da… — et le dernier tour, 03.09 à
-//     02:05 UTC (04:05 à la maison), est VERT : 54 au dépôt, 54 en base.
-//   · CE QUE LA MIGRATION DU 03.09 APPREND À CETTE GARDE. Elle a changé la
-//     base sans changer l'empreinte : elle ne touche ni GRANT, ni RLS, ni
-//     policy, ni droit d'exécution — seulement le CORPS d'une fonction et
-//     des lignes de profiles. L'empreinte est donc restée 6e27776a48da…,
-//     le verdict GRUEN n'a rien re-posé, et la LISTE de la référence est
+//     touche la base) :
+//       – 20260903031700_rolle_aus_drole_drei_profile (nuit du 02→03.09) :
+//         la traduction drole → rolle rend enfin leur claim user_role aux
+//         trois profils que le n°389 avait perdus (unterkunft,
+//         fahrgemeinschaft, projektmanager) ;
+//       – 20260903090000_q13_drei_profile_rechte (Q13) : les permissions
+//         miroir de ces trois-là — unterkunft 0 → 3, fahrgemeinschaft
+//         0 → 4, projektmanager 0 → 3, et jamais un euro de paie ;
+//       – 20260903091000_q15_lohnsatz_select (Q15) : la permission
+//         lohnsatz.select naît ; les taux nominatifs restent aux trois
+//         rôles d'hier, l'Einsatzleitung garde les euros du suivi ;
+//       – 20260903092000_renvoi26_kosten_zuordnung_manuell_text : la RPC
+//         kosten_zuordnung_manuell attendait des uuid et recevait du texte
+//         (« kp-1 », « Karlsruhe Gbf ») ; l'ancienne signature (uuid, uuid,
+//         text) est déposée, la neuve (text, text, text) la remplace.
+//   · la référence versionnée a été RE-POSÉE le 03.09 à 06:13:56 UTC avec
+//     le motif REFERENZ_EVOLUTION — 552 GRANTs, 74 tables sous RLS, 128
+//     policies, empreinte e1334423811b… — sur les quatre migrations
+//     ci-dessus ; docs/AUTOPILOT/V10/MIGRATIONS-WACHE-LETZTER-LAUF.json
+//     porte ce tour : 57 au dépôt, 57 en base, 0 fichier hors convention.
+//   · CE QUI A FAIT BOUGER L'EMPREINTE CE MATIN — dit avec la prudence que
+//     la mesure autorise. Le verdict est REFERENZ_EVOLUTION : l'empreinte a
+//     changé ET quatre migrations nouvelles l'expliquent, donc la référence
+//     s'est re-posée sans rougir, et c'est le bon comportement. MAIS la
+//     lecture statique des quatre fichiers ne dit PAS laquelle a bougé quoi,
+//     et il ne faut pas l'inventer : 090000 et 091000 n'écrivent que des
+//     lignes de `role_permissions` — ni un GRANT, ni une RLS, ni une policy,
+//     donc rien que ces quatre requêtes-là comptent ; 031700 et 091000 ne
+//     font que REMPLACER un corps de fonction (même nom, même signature) ;
+//     092000 dépose une signature (uuid,uuid,text) et en crée une autre
+//     (text,text,text), mais la requête `funktionen` compare des `proname`,
+//     pas des types — le nom, lui, ne change pas. Aucune des quatre n'a donc
+//     de raison ÉVIDENTE de déplacer l'empreinte, et elle s'est déplacée.
+//     Deux lectures possibles, et une seule requête les sépare : soit un
+//     `grant execute` re-émis a rendu `darf` vrai là où il ne l'était pas,
+//     soit quelque chose a bougé à la console entre le tour de 02:05 et
+//     celui de 06:13 — ce qui serait exactement la DÉRIVE que cette garde
+//     existe pour nommer, et qu'un REFERENZ_EVOLUTION vient d'absorber.
+//     À TRANCHER PAR UNE MESURE, pas par un raisonnement : comparer les 552
+//     GRANTs / 128 policies / lignes de `funktionen` de la référence
+//     d'hier à celle d'aujourd'hui. C'est le seul point de cet en-tête qui
+//     n'est pas prouvé au dépôt.
+//   · CE QUE LA MIGRATION DE LA NUIT AVAIT APPRIS À CETTE GARDE, et qui
+//     reste vrai. 20260903031700 a changé la base sans changer l'empreinte :
+//     elle ne touche ni GRANT, ni RLS, ni policy, ni droit d'exécution —
+//     seulement le CORPS d'une fonction et des lignes de profiles. Le
+//     verdict GRUEN n'a donc rien re-posé, et la LISTE de la référence est
 //     restée à 53 pendant que le dépôt en portait 54. Angle mort : la
 //     prochaine dérive de console aurait été EXCUSÉE en « évolution
 //     légitime » par cette migration-là, jamais inscrite à la référence.
-//     D'où le verdict REFERENZ_NACHTRAG ci-dessous (03.09) : empreinte
-//     stable + migrations manquantes à la liste = la référence se rattrape,
-//     sans rougir, et le dit. La leçon n371 tient par là aussi.
-//   · la nuit du 02→03.09, 45 puis 42 agents de réparation ont travaillé
-//     HORS de cette garde ; le SEUL écrit sous supabase/ est la migration
-//     ci-dessus. Si l'empreinte des droits bouge sans migration nouvelle,
-//     ce n'est donc toujours pas eux — c'est bien la console, et c'est
-//     exactement ce que cette garde existe pour nommer.
+//     D'où le verdict REFERENZ_NACHTRAG ci-dessous : empreinte stable +
+//     migrations manquantes à la liste = la référence se rattrape, sans
+//     rougir, et le dit. La leçon n371 tient par là aussi. (Ce matin le cas
+//     ne s'est pas présenté : 092000 a fait bouger l'empreinte, et
+//     REFERENZ_EVOLUTION a inscrit les quatre d'un coup.)
+//   · la nuit du 02→03.09 puis ce matin, 45 puis 42 puis 15 agents ont
+//     travaillé HORS de cette garde ; les SEULS écrits sous supabase/ sont
+//     les migrations ci-dessus. Si l'empreinte des droits bouge sans
+//     migration nouvelle, ce n'est donc toujours pas eux — c'est bien la
+//     console, et c'est exactement ce que cette garde existe pour nommer.
 //
 //  Sortie : docs/AUTOPILOT/V10/MIGRATIONS-WACHE-LETZTER-LAUF.json
 //  Exit 0 = rien à signaler (ou référence née / re-posée / rattrapée avec

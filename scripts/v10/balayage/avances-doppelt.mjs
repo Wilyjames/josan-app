@@ -42,13 +42,31 @@
 //
 //  CHOIX SECONDAIRE, PRIS AU PLUS PRUDENT (non tranche, ecrit ici).
 //  La photo d'un mois clos (`schnappschuss.lohn.abzuege`, abschluss/logic.js
-//  l.188) ne garde QU'UN TOTAL — elle n'a jamais porte la ligne par homme.
+//  l.207 — c'etait l.188 avant les regles posees le 03.09 au matin ; une
+//  reference de ligne se recale, elle ne se laisse pas pourrir) ne garde
+//  QU'UN TOTAL — elle n'a jamais porte la ligne par homme.
 //  On ne reconstruit donc PAS une paie par personne a partir du plan : ce
 //  serait un SECOND calcul, et un second calcul invente des euros. La
 //  colonne « retenue trouvee » dit ce que la photo prouve — le total du
 //  mois — et le verdict ne s'appuie que sur ce que ce total suffit a
 //  prouver. Quand la photo ne dit rien (`abzuege: null`, cas « on n'a pas
 //  regarde » du n°240), le verdict est UNBEKANNT : on ne devine pas.
+//
+//  DEUX REGLES POSEES LE MEME MATIN QUI CHANGENT CE QUE CET INSTRUMENT
+//  MESURE — et qu'il faut lire AVANT de juger une ligne.
+//   · Q11 (lohn/logic.js l.631) : « le mois sans heures mais avec une coupe
+//     OUVRE sa ligne — Brutto 0,00 EUR et Auszahlung negative ». Avant cette
+//     regle, un homme sans heures dont l'avance etait marquee recouvree
+//     n'avait AUCUNE ligne de paie : sa retenue n'entrait dans aucun total,
+//     et la photo du mois clos sortait a 0,00 EUR — c'est-a-dire un FEHLT.
+//     Une partie des FEHLT lus sur des mois FERMES AVANT le 03.09 vient donc
+//     de la, et non d'une egalite de chaine. Depuis, ce cas-la ne peut plus
+//     naitre ; ce qui reste au passe ne se repare pas pour autant tout seul.
+//   · Q49 (abschluss/logic.js l.202) : la photo prend desormais le brut
+//     EXACT (`summe.brutto`) et non `summe.bruttoGerundet`. La ligne que CET
+//     instrument lit — `schnappschuss.lohn.abzuege` — n'est PAS touchee : la
+//     retenue n'a jamais ete arrondie. On le note pour qu'aucune main ne
+//     croie devoir corriger un centime ici a cause de Q49.
 //
 //  Usage :
 //    node scripts/v10/balayage/avances-doppelt.mjs <sauvegarde.json>

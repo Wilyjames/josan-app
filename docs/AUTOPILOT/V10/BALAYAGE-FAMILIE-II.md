@@ -1,10 +1,10 @@
 # BALAYAGE FAMILLE (ii) : LES EXPORTS SANS LECTEUR DE PRODUCTION
 
 Généré le 2026-09-03 par scripts/v10/balayage/familie-ii.mjs (V10, l'organe des
-balayages). 2040 exports examinés dans 293
-fichiers de production ; 400 candidats sans aucun lecteur de
-production hors de leur propre fichier, dont 96 que pas même un
-banc ne nomme. Bancs lus : 673, plus 100 bancs d'agents
+balayages). 2057 exports examinés dans 293
+fichiers de production ; 407 candidats sans aucun lecteur de
+production hors de leur propre fichier, dont 95 que pas même un
+banc ne nomme. Bancs lus : 673, plus 118 bancs d'agents
 (agenten-*.test.js), comptés à part — voir la note sur les colonnes.
 
 AVERTISSEMENT, à relire avant toute action : ceci est une liste de
@@ -35,6 +35,7 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 |---|---|---|---|
 | versucheNeuLaden | src/components/FaulerBildschirm.jsx | 0 | 0 |
 | etikettenFehler | src/components/QrCode.jsx | 1 | 0 |
+| markenHolen | src/components/RichtigstellungMarke.jsx | 0 | 1 |
 | DEBOUNCE_MS | src/data/broadcast.js | 1 | 0 |
 | planTopic | src/data/broadcast.js | 1 | 0 |
 | starteTabellenRealtime | src/data/realtimeTabellen.js | 1 | 0 |
@@ -47,6 +48,7 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | SYNC_LOG_KEY | src/data/repositories/planung.js | 1 | 0 |
 | weekToRows | src/data/repositories/planung.js | 1 | 0 |
 | schichtOrt | src/data/schichtTor.js | 1 | 0 |
+| ISTZEIT_PFLICHT_AB | src/legacy/App.jsx | 0 | 1 |
 | aufgabeBereit | src/lib/aktionen.js | 1 | 0 |
 | aufgabePrioritaet | src/lib/aktionen.js | 2 | 0 |
 | meldungNochGueltig | src/lib/aktionen.js | 0 | 0 |
@@ -96,6 +98,7 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | _warteschlangeLaenge | src/lib/frage.js | 1 | 0 |
 | katalogMitZusatz | src/lib/funktionen.js | 1 | 0 |
 | nurGrundlohn | src/lib/funktionen.js | 2 | 0 |
+| fuelProTag | src/lib/geld.js | 0 | 1 |
 | kaestenJeRechnungsNr | src/lib/geld.js | 1 | 1 |
 | nrmBst | src/lib/geld.js | 1 | 0 |
 | GEO | src/lib/geo.js | 1 | 0 |
@@ -107,7 +110,7 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | kanalZustand | src/lib/kanalstatus.js | 0 | 1 |
 | AUSFALL_BEZAHLT_ZUSCHLAEGE | src/lib/lohn.js | 1 | 0 |
 | normPausen | src/lib/lohn.js | 1 | 0 |
-| PAUSE_DEF | src/lib/lohn.js | 2 | 0 |
+| PAUSE_DEF | src/lib/lohn.js | 2 | 1 |
 | pauseMinFor | src/lib/lohn.js | 1 | 0 |
 | gemerkterBlob | src/lib/lohnsaetze.js | 0 | 0 |
 | LOHN_FELDER | src/lib/lohnsaetze.js | 1 | 1 |
@@ -121,16 +124,17 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | FUNKTION_SCHEIN | src/lib/planungsAssistent.js | 1 | 0 |
 | tuerLage | src/lib/planungsAssistent.js | 2 | 0 |
 | BILANZ_SOCKEL | src/lib/roles.js | 0 | 1 |
-| KEIN_PROFIL | src/lib/roles.js | 1 | 2 |
-| KEIN_PROFIL_TEXT | src/lib/roles.js | 0 | 0 |
 | MATERIAL_SCHREIBT | src/lib/roles.js | 3 | 0 |
+| ABZUG_LOHNARTEN | src/lib/sentinelle.js | 0 | 1 |
+| istBruttoLohnart | src/lib/sentinelle.js | 0 | 1 |
 | istLadeSchreiben | src/lib/sentinelle.js | 1 | 0 |
 | konstatiere | src/lib/sentinelle.js | 1 | 0 |
 | LADEFENSTER_MS | src/lib/sentinelle.js | 1 | 0 |
-| liesKonstate | src/lib/sentinelle.js | 1 | 0 |
-| pruefeLohnCent | src/lib/sentinelle.js | 1 | 0 |
+| liesKonstate | src/lib/sentinelle.js | 1 | 1 |
+| pruefeLohnCent | src/lib/sentinelle.js | 1 | 1 |
 | pruefePlanbarkeit | src/lib/sentinelle.js | 1 | 0 |
-| SENTINELLE_KEY | src/lib/sentinelle.js | 1 | 0 |
+| SENTINELLE_KEY | src/lib/sentinelle.js | 1 | 1 |
+| summeBruttoZeilen | src/lib/sentinelle.js | 0 | 1 |
 | sitzungTotSchonGemeldet | src/lib/sitzung-tot.js | 0 | 0 |
 | KUNDEN_STANDARD | src/lib/stammdaten.js | 1 | 0 |
 | beimStartSenden | src/lib/storage.js | 1 | 1 |
@@ -139,9 +143,7 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | KOLLISION_MELDUNG | src/lib/storage.js | 2 | 0 |
 | seitherGeschrieben | src/lib/storage.js | 1 | 0 |
 | versionVergessen | src/lib/storage.js | 0 | 1 |
-| akteurPerson | src/lib/verlauf.js | 2 | 1 |
-| EVENTLOG_ARCHIV_KEY | src/lib/verlauf.js | 3 | 1 |
-| richtigstellungenMitArchiv | src/lib/verlauf.js | 0 | 1 |
+| EVENTLOG_ARCHIV_KEY | src/lib/verlauf.js | 3 | 2 |
 | istTeilzeit | src/lib/vertrag.js | 2 | 0 |
 | istVollzeit | src/lib/vertrag.js | 3 | 0 |
 | krankBezahlt | src/lib/vertrag.js | 3 | 0 |
@@ -343,9 +345,11 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | BUERO_KEY | src/modules/lohn/buero.js | 2 | 1 |
 | BUERO_KONFIG_KEY | src/modules/lohn/buero.js | 0 | 1 |
 | bueroDatevZeilen | src/modules/lohn/buero.js | 1 | 1 |
+| GRUND_DATUM_UNLESBAR | src/modules/lohn/klaerung.js | 0 | 1 |
 | einsatzTageVon | src/modules/lohn/nachweis.js | 1 | 1 |
 | VMA_STANDARD | src/modules/lohn/nachweis.js | 0 | 0 |
 | zaehltAlsEinsatz | src/modules/lohn/nachweis.js | 0 | 1 |
+| damierGitter | src/modules/lohn/nachweisPdf.js | 0 | 1 |
 | verlaufSeiten | src/modules/lohn/nachweisPdf.js | 1 | 0 |
 | VORLAGE_FARBEN | src/modules/lohn/nachweisVorlage.js | 0 | 0 |
 | LOHN_PRUEF_REGELN_STANDARD | src/modules/lohn/pruefassistent.js | 1 | 0 |
@@ -365,9 +369,11 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | QUELLE_LABEL | src/modules/notation/logic.js | 0 | 0 |
 | regelnDiff | src/modules/notation/repository.js | 1 | 0 |
 | zerlege | src/modules/notifications/aufraeumen.js | 3 | 0 |
+| aufgabeGeloeschtNotif | src/modules/notifications/ereignisse.js | 0 | 1 |
 | baustelleStorniertNotif | src/modules/notifications/ereignisse.js | 4 | 0 |
 | MATERIAL_GEPLANT_PRAEFIX | src/modules/notifications/ereignisse.js | 1 | 0 |
 | materialRueckgabeFaelligNotif | src/modules/notifications/ereignisse.js | 1 | 0 |
+| rechtEntzogenNotif | src/modules/notifications/ereignisse.js | 0 | 2 |
 | rueckgabeFaelligBasis | src/modules/notifications/ereignisse.js | 3 | 0 |
 | STORNO_STATUS | src/modules/notifications/ereignisse.js | 2 | 0 |
 | stornoLabel | src/modules/notifications/ereignisse.js | 1 | 0 |
@@ -377,17 +383,18 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | AKTION_KINDS | src/modules/notifications/logic.js | 3 | 0 |
 | FRIST_TYPEN | src/modules/notifications/logic.js | 1 | 0 |
 | istDispoZiel | src/modules/notifications/logic.js | 1 | 0 |
+| KONTO_PRAEFIX | src/modules/notifications/logic.js | 0 | 1 |
 | PRIO_RANG | src/modules/notifications/logic.js | 2 | 0 |
 | vergleicheZuErledigen | src/modules/notifications/logic.js | 5 | 0 |
-| zielErreichbar | src/modules/notifications/logic.js | 6 | 1 |
+| zielErreichbar | src/modules/notifications/logic.js | 6 | 2 |
 | bauePushPayload | src/modules/notifications/push.js | 2 | 0 |
 | DEMO_ENDPOINT | src/modules/notifications/push.js | 1 | 0 |
 | pushUrgency | src/modules/notifications/push.js | 3 | 0 |
 | urlBase64ToUint8Array | src/modules/notifications/push.js | 2 | 0 |
-| _kvBackend | src/modules/notifications/repository.js | 1 | 1 |
-| _resetDemo | src/modules/notifications/repository.js | 110 | 5 |
+| _kvBackend | src/modules/notifications/repository.js | 1 | 2 |
+| _resetDemo | src/modules/notifications/repository.js | 110 | 6 |
 | demoSeed | src/modules/notifications/repository.js | 2 | 0 |
-| KV_NOTIF_V2_KEY | src/modules/notifications/repository.js | 6 | 1 |
+| KV_NOTIF_V2_KEY | src/modules/notifications/repository.js | 6 | 2 |
 | KV_STATUS_KEY | src/modules/notifications/repository.js | 5 | 1 |
 | meldungUnveraendert | src/modules/notifications/repository.js | 1 | 0 |
 | gehoertZuProjekt | src/modules/projekte/logic.js | 2 | 0 |

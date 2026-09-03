@@ -38,10 +38,11 @@
 //     rouges. Ici, personne ne lit un bilan vitest : la classe d'un worker
 //     sort de SA ligne de statut et de son code de sortie (le seul lecteur
 //     de bilan est porte.mjs, qui ne lit que le code de sortie de vitest).
-//   · MISE A JOUR DU 03.09 (apres la vague des 42) : la suite fait 772
-//     fichiers / 10 789 tests verts, et il ne reste que 11 « expected fail »
-//     (98 avant cette vague, 469 le 02.09). Sa duree n'a plus une valeur mais
-//     deux : 2 a 3 minutes machine libre, 6 a 10 minutes SOUS CHARGE — et le
+//   · MISE A JOUR DU 03.09 AU MATIN (vague des 42, puis les quinze agents
+//     d'implementation) : la suite fait 790 fichiers / ~10 975 tests verts, et
+//     il ne reste que SEPT « expected fail » (98 cette nuit, 469 le 02.09).
+//     Sa duree n'a toujours pas une valeur mais deux : 2 a 3 minutes machine
+//     libre, 6 a 10 minutes SOUS CHARGE — et le
 //     moteur ne connait que le second regime, puisqu'il fait tourner six
 //     mesureurs pendant ce temps. C'est ce chiffre-la qui a rendu la fenetre
 //     MESS de 15 min plus courte que la Porte qu'elle protege (voir
@@ -51,8 +52,10 @@
 //     d implementation, docs/AUTOPILOT/V10/ENTSCHEIDUNGEN-31-2026-09-03.md).
 //     Les trois profils rendus par la migration 20260903031700 ont leurs
 //     permissions depuis 20260903090000 (Q13) ; la paie a deux etages depuis
-//     20260903091000 (Q15) ; la garde des migrations est a 57. Une sonde
-//     mesure donc la regle NOUVELLE, jamais l ancienne. Le moteur ne classe
+//     20260903091000 (Q15) ; la 57e (20260903092000) rend le texte a
+//     kosten_zuordnung_manuell. La garde des migrations est donc a 57, VERTE,
+//     empreinte des droits e1334423811b. Une sonde
+//     mesure la regle NOUVELLE, jamais l ancienne. Le moteur ne classe
 //     pas des mesures d app, il classe des sorties de worker : un dossier qui
 //     bute sur une regle NON tranchee revient en BLOCKED avec son motif, pas
 //     en FEHLER — et c est au worker de le dire dans sa ligne de statut
@@ -73,7 +76,13 @@ export const CHARGE_BUDGET = { mittel: 10000, hoch: 32000, max: 60000 }; // MAX_
 //  Les marques couvrent l'argent, les droits, la notation, la migration
 //  (heuristique de texte du dossier instruit ; un cas dur non marque
 //  reste a « hoch » — c'est toujours Opus, jamais un rabais).
-const MAX_MARKEN = /migration|lohn|paie|salaire|gehalt|datev|azk|rechte|droits|rollen|\brole\b|notation|abrechnung/i;
+// 03.09 : `abschluss` entre dans les marques. Les decisions du matin ont mis
+// de l'ARGENT dans la cloture du mois — Q26/Q29 (les deux verrous du mois
+// gardes obligatoirement), Q30 (la trace de cloture nomme le profil reel) et
+// Q49 (la photo de cloture prend summe.brutto) — alors qu'un dossier qui parle
+// de « Monatsabschluss » sans prononcer « lohn » ni « abrechnung » ne touchait
+// aucune marque et repartait a « hoch ». On escalade, on ne rabaisse jamais.
+const MAX_MARKEN = /migration|lohn|paie|salaire|gehalt|datev|azk|rechte|droits|rollen|\brole\b|notation|abrechnung|abschluss/i;
 
 export function brauchtMax({ dossierText = "", fehlerVorher = 0 } = {}) {
   if (fehlerVorher >= 1) return { max: true, grund: "l'echec precedent prouve le cas dur" };
@@ -110,8 +119,8 @@ export const RONDE_C_TAKT_MIN = 30;            // le calcul pur
 export const SCHLEUSE_D_MAX_MIN = 90;          // un worker (75) + marge : au-dela, VERWAIST
 // 03.09 · LA FENETRE DE MESURE ETAIT PLUS COURTE QUE LA PORTE QU'ELLE
 //  PROTEGE. Le plafond disait 15 min (« un build+deploy tient en minutes »)
-//  du temps ou la suite tenait en deux minutes. Mesure de cette nuit : la
-//  suite fait ~770 fichiers / ~10 700 tests, 6 a 10 minutes, et porte.mjs
+//  du temps ou la suite tenait en deux minutes. Mesure du 03.09 au matin : la
+//  suite fait 790 fichiers / ~10 975 tests, 6 a 10 minutes sous charge, et porte.mjs
 //  se donne DEJA ZEITBUDGET_MIN = 20 pour le seul P2 — build, deploy et les
 //  sondes P5/P7 en plus. Or la Porte tient MESS pour TOUTE sa course : au
 //  bout de 15 min, l'ecluse declarait son verrou ORPHELIN et le pool
@@ -235,7 +244,7 @@ export function deuteStatusZeile(ausgabe = "") {
 // 03.09 · CE QUE LE MOTEUR LIT N'EST PLUS UN JOURNAL DE MOTEUR. La serie
 //  passe ici les 40 a 60 DERNIERES lignes du journal du worker, et depuis
 //  la nuit des agents ces lignes sont presque toujours un bilan vitest
-//  (~770 fichiers, ~10 700 tests) plein de noms de tests, de piles et de
+//  (790 fichiers, ~10 975 tests) plein de noms de tests, de piles et de
 //  messages d'erreur mimes. Deux motifs y attrapaient n'importe quoi :
 //   · « authentication » tout nu — l'ecran de connexion est justement une
 //     rubrique mesuree cette nuit (six langues par tt) : un worker qui

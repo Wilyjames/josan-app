@@ -10,11 +10,34 @@
 //  La migration supabase/migrations/20260813120000_app_state_lohn_rollen.sql
 //  dit, EN CLAIR (l.60-61) : « RESTE DONC OUVERT ... state:verwaltung »
 //  -- app_state_lesbar() ne classe que les cles state:lohn% comme PAIE ;
-//  toute autre cle (dont state:verwaltung, qui porte maDokumente ET
-//  medizinischZugriffe, Art. 9 DSGVO) reste `for select to authenticated
-//  using (true)`. C'est le cote RESEAU, deja ecrit noir sur blanc, mais
-//  jamais VERIFIE empiriquement en production (loi anti-simplification :
-//  un commentaire SQL n'est pas une mesure).
+//  toute autre cle reste `for select to authenticated using (true)`. C'est le
+//  cote RESEAU, deja ecrit noir sur blanc, mais jamais VERIFIE empiriquement
+//  en production (loi anti-simplification : un commentaire SQL n'est pas une
+//  mesure).
+//
+//  ── 03.09.2026 · CE QUE CET EN-TETE DISAIT ET QUI EST FAUX DEPUIS LE 02.09 ──
+//
+//  Il ecrivait « state:verwaltung, qui porte maDokumente ET medizinischZugriffe,
+//  Art. 9 DSGVO ». Ce n'est plus vrai : le n°403 (migration 20260902140000,
+//  APPLIQUEE en production le 02.09 a 16:19) a SCINDE la Personalakte. Les
+//  pieces et le journal des acces medicaux vivent desormais dans
+//  `state:personalakte`, gardee par `personal.select` ; `state:verwaltung` ne
+//  garde que le reste (types de documents, formations, postes de cout,
+//  compteurs de conges) et son journal Art. 9 est VIDE — le banc
+//  src/modules/verwaltung/__tests__/n403-die-personalakte-hat-ihre-eigene-tuer.test.js
+//  l'epingle mot pour mot (« K-0166 : Art. 9 hors de la cle ouverte »).
+//  Une sonde qui continue de designer `state:verwaltung` comme la porte du
+//  medical mesure la porte d'hier : la vraie porte fermee est mesuree ICI
+//  depuis ce matin, et `state:verwaltung` reste mesuree comme ce qu'elle est —
+//  une cle ouverte en LECTURE a tout compte connecte.
+//
+//  ET L'ECRITURE A CHANGE DE COTE : la part restante du n°403 (migration
+//  20260902180000) a donne a `state:verwaltung` son propre predicat
+//  `app_state_schreibbar` → `verwaltung.write`, que kraftstoff n'a PAS. La
+//  sonde le demande a la base par RPC (lecture pure : la fonction est
+//  `stable`, elle ne mute rien), au lieu de tenter une ecriture reelle sur une
+//  cle reelle — on ne prouve pas une serrure en poussant la porte d'un
+//  territoire vivant.
 //
 //  CETTE SONDE NE LIT AUCUN CONTENU MEDICAL REEL : les requetes REST sur
 //  la cle reelle "state:verwaltung" demandent select=key SEULEMENT
@@ -286,6 +309,35 @@ try {
   dit("reseau", "kraftstoff_lit_state_verwaltung_reel", { status: rReel.status, lignes: Array.isArray(zReel) ? zReel.length : null },
     undefined); // pas de "vert attendu" : ce test MESURE le fait, ne le juge pas ok/pas-ok au sens vert/rouge de sonde
 
+  // 1bis) 03.09 — LA VRAIE PORTE DU MEDICAL, DEPUIS LE n°403 : state:personalakte.
+  //    Elle, on la JUGE : kraftstoff ne doit en lire AUCUNE ligne (personal.select
+  //    n'est pas a lui), et verwaltung doit en lire. select=key seulement.
+  const chemPA = "/rest/v1/app_state?key=eq.state%3Apersonalakte&select=key";
+  const rPaKf = await rest(jetons.kraftstoff, clef, "GET", chemPA, undefined);
+  const zPaKf = await rPaKf.json();
+  const kfLitPersonalakte = Array.isArray(zPaKf) && zPaKf.length > 0;
+  dit("reseau", "kraftstoff_lit_state_personalakte", { status: rPaKf.status, lignes: Array.isArray(zPaKf) ? zPaKf.length : null },
+    kfLitPersonalakte === false);
+  const rPaVw = await rest(jetons.verwaltung, clef, "GET", chemPA, undefined);
+  const zPaVw = await rPaVw.json();
+  dit("reseau", "verwaltung_lit_state_personalakte", { status: rPaVw.status, lignes: Array.isArray(zPaVw) ? zPaVw.length : null },
+    Array.isArray(zPaVw) && zPaVw.length > 0);
+
+  // 1ter) 03.09 — L'ECRITURE DE state:verwaltung, DEMANDEE A LA BASE, jamais
+  //    tentee : `app_state_schreibbar` est la fonction que les deux policies
+  //    d'ecriture appellent depuis la migration 20260902180000. Elle est
+  //    `stable` — l'interroger ne pose rien en production.
+  const schreibbar = async (drole) => {
+    const r = await rest(jetons[drole], clef, "POST", "/rest/v1/rpc/app_state_schreibbar",
+      { p_key: "state:verwaltung" });
+    const t = (await r.text()).trim();
+    return { status: r.status, wert: t, ja: r.ok ? t === "true" : null };
+  };
+  const schrKf = await schreibbar("kraftstoff");
+  const schrVw = await schreibbar("verwaltung");
+  dit("reseau", "kraftstoff_darf_state_verwaltung_schreiben", schrKf, schrKf.ja === false);
+  dit("reseau", "verwaltung_darf_state_verwaltung_schreiben", schrVw, schrVw.ja === true);
+
   // 2) Ecriture sur une cle DE SONDE (jamais state:verwaltung reel), par le
   //    role kraftstoff qui n'a pourtant AUCUN menu Personal & Kosten a l'ecran.
   const rInsert = await rest(jetons.kraftstoff, clef, "POST", "/rest/v1/app_state",
@@ -307,8 +359,11 @@ try {
       !!valeurRelue && valeurRelue.marqueur === MARQUEUR && valeurRelue.ecrit_par === "kraftstoff");
   }
 
+  // 03.09 — LE CONSTAT DIT L'ETAT D'AUJOURD'HUI, EN TROIS TEMPS : ce qui reste
+  // ouvert (la lecture de state:verwaltung), ce qui s'est ferme le 02.09
+  // (l'ecriture, n°403-suite ; le medical, parti dans state:personalakte).
   rapport.constat_reseau = kfLitVerwaltung
-    ? "CONFIRME EMPIRIQUEMENT : le role kraftstoff (aucun menu Personal & Kosten a l'ecran) lit ET ecrit toute cle app_state non classee PAIE par REST direct, y compris state:verwaltung (maDokumente, medizinischZugriffe -- Art. 9 DSGVO). Ecart ECRAN/RESEAU confirme, pas seulement lu dans le commentaire de la migration."
+    ? "ECART ECRAN/RESEAU TOUJOURS LA, MAIS RETRECI : le role kraftstoff (aucun menu Personal & Kosten a l'ecran) LIT encore par REST direct toute cle app_state non classee PAIE ni Personalakte, state:verwaltung comprise, et il ECRIT encore une cle non classee. Ce qui s'est ferme le 02.09 : les pieces et le journal Art. 9 vivent dans state:personalakte (personal.select) -- mesure ci-dessus ; et l'ECRITURE de state:verwaltung passe par verwaltung.write (app_state_schreibbar), qu'il n'a pas."
     : "NON CONFIRME : la cle reelle state:verwaltung n'a pas ete lue par kraftstoff -- a re-verifier (la policy a peut-etre change depuis 20260813120000).";
 } catch (e) {
   ok = false;

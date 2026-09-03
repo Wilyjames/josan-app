@@ -46,6 +46,45 @@
 //  src/**/__tests__/agenten-<territoire>-*.test.js et prouvent un défaut par
 //  `it.fails(...)` : ces « expected fail » ne sont PAS des rouges de la suite.
 //  A11 n'en lit aucun — elle mesure l'écran rendu, pas un bilan vitest.
+//
+//  ── MATIN DU 03.09.2026 · LES 31 RÈGLES SONT POSÉES ───────────────────
+//  La campagne est FINIE (245 défauts mesurés, 194 réparés, 69 des 73 clefs
+//  closes ; il reste 7 « expected fail » dans une suite de ~790 fichiers et
+//  ~10 975 tests verts — un expected fail n'est PAS un rouge). Wilfrid a
+//  tranché les 31 questions en bloc et 15 agents les ont câblées. TROIS
+//  d'entre elles changent CE QUE CETTE SONDE DOIT MESURER — la règle NOUVELLE,
+//  jamais l'ancienne :
+//
+//   · Q49 — L'ARRONDI NE TOUCHE QUE L'AUSZAHLUNG. Jusqu'au 02.09, l'Auszahlung
+//     descendait de `bruttoGerundet` pendant que les exports publiaient le
+//     Brutto au centime. Règle retenue : Brutto et Abzüge restent AU CENTIME,
+//     seule l'Auszahlung est arrondie selon `Konditionen ▸ Brutto-Rundung`
+//     (« keine » par défaut · « auf Cent » · « auf Euro » —
+//     src/modules/lohn/logic.js l.49 et l.593-604), et l'écart porte son propre
+//     champ `rundung` (colonne du CSV du mois, Lohnart DATEV 2001).
+//     CONSÉQUENCE POUR L'INSTRUMENT : « Auszahlung = Brutto + Abzüge » n'est
+//     une égalité AU CENTIME que si le régime est « keine » ou « auf Cent ».
+//     En « auf Euro », l'écart légitime va jusqu'à un demi-euro par ligne —
+//     et L'ÉCRAN N'A PAS DE COLONNE `Rundung` (LohnBereich.jsx : 9 colonnes,
+//     inchangées) pour le dire. A11 reconnaît donc ce régime à sa signature
+//     (chaque Auszahlung est un euro entier, et vaut l'arrondi de Brutto+Abzüge)
+//     au lieu d'accuser l'application d'un calcul faux.
+//     Q49, deuxième moitié : la photo de clôture prend désormais `summe.brutto`
+//     (abschluss/logic.js l.202 et 256), plus `summe.bruttoGerundet` — A11 ne
+//     la lit pas, TEST 53 s'en charge.
+//   · Q11 — UN MOIS SANS HEURES MAIS AVEC UNE COUPE OUVRE SA LIGNE :
+//     Brutto 0,00 € · Abzüge −300,00 € · Auszahlung −300,00 € (logic.js
+//     l.630-682, `ohneEinsatz: true`). Ces lignes-là sont désormais ORDINAIRES
+//     dans le tableau : A11 ne doit ni les compter pour des lignes vides, ni
+//     s'étonner d'un versement négatif. L'écran le marque : la case Auszahlung
+//     porte la classe `red` et le title « Die Abzüge übersteigen den Lohn
+//     dieses Monats » (LohnBereich.jsx l.552-554). A11 le VÉRIFIE.
+//   · Q4 — « Stunden gerundet angezeigt — der Lohn rechnet mit der exakten
+//     Dauer. » : la section porte maintenant cette mention en `.hint`
+//     (LohnBereich.jsx l.450, par `tt()`, donc six langues). C'est la moitié
+//     qui protège l'autre : le chiffre ne bouge pas, la raison de l'écart
+//     devient visible. A11 la mesure — une mention qui disparaît est une
+//     décision perdue.
 // ============================================================
 import { klickText } from "../../gemeinsam.mjs";
 import { monatSuchenNachLabel, monatFehlschlagSatz } from "../lohn-monat-suchen.mjs";
@@ -133,15 +172,38 @@ const liesPopulation = (page) => page.evaluate(() => {
     .find((x) => /LOHN-MONAT — AUTOMATISCH/.test((x.querySelector(".sec-t") || {}).innerText || ""));
   if (!s) return null;
   const monat = (s.querySelector(".mp-l") || {}).innerText || null;
-  const lignes = [...s.querySelectorAll("table.tbl tbody tr.lm-row")]
-    .map((tr) => [...tr.querySelectorAll("td")].map((td) => td.innerText.trim()));
+  const trs = [...s.querySelectorAll("table.tbl tbody tr.lm-row")];
+  const lignes = trs.map((tr) => [...tr.querySelectorAll("td")].map((td) => td.innerText.trim()));
+  // 03.09.2026 · Q11 — LE VERSEMENT NÉGATIF SE MONTRE, IL NE S'ARRONDIT PAS À
+  // ZÉRO. La case Auszahlung porte `red` et un title quand elle passe sous
+  // zéro (LohnBereich.jsx l.552-554) : on lit la MARQUE en même temps que le
+  // nombre, sinon on ne peut pas prouver que l'écran l'a dite.
+  const marque = trs.map((tr) => {
+    const td = [...tr.querySelectorAll("td")][7] || null;
+    return td ? { rouge: td.classList.contains("red"), titre: td.getAttribute("title") || "" } : null;
+  });
   const sumTr = s.querySelector("table.tbl tbody tr.st-sum");
   const sumTds = sumTr ? [...sumTr.querySelectorAll("td")].map((td) => td.innerText.trim()) : null;
+  const sumRouge = sumTr
+    ? !!([...sumTr.querySelectorAll("td")][7] || { classList: { contains: () => false } }).classList.contains("red")
+    : null;
   // « Keine Einsätze in diesem Monat. » : le mois est LÉGITIMEMENT vide, ce
   // n'est pas une panne du tableau. La sonde doit savoir faire la différence.
   const leerSatz = /Keine Einsätze in diesem Monat/.test((s.querySelector(".sec-b") || {}).innerText || "");
-  return { monat, lignes, sumTds, leerSatz };
+  // 03.09.2026 · Q4 — la mention d'arrondi vit dans les `.hint` de la section.
+  const hinweise = [...s.querySelectorAll(".hint")].map((h) => (h.innerText || "").trim()).filter(Boolean);
+  return { monat, lignes, marque, sumTds, sumRouge, leerSatz, hinweise };
 });
+
+// 03.09.2026 · Q4 — la phrase passe par `tt()` : elle se lit dans les SIX
+// langues de l'app (src/i18n.auto.js). On reconnaît la mention par le mot
+// « arrondi » de chaque langue, jamais par la seule chaîne allemande — sinon
+// la sonde rougirait sur une session française parfaitement saine.
+const RUNDUNGS_HINWEIS = /gerundet|arrondi|rounded|yuvarlan|zaokr|rotunji/i;
+
+// 03.09.2026 · Q49 — « auf Euro » ne peut écarter l'Auszahlung de plus d'un
+// demi-euro : au-delà, ce n'est plus l'arrondi, c'est un défaut.
+const ARRONDI_MAX_EURO = 0.5;
 
 // LohnBereich.jsx, tableau « LOHN-MONAT — AUTOMATISCH » : 9 colonnes.
 // 0 Mitarbeiter · 1 Einsätze · 2 Netto h · 3 Grundlohn · 4 Zuschläge ·
@@ -198,11 +260,27 @@ export const probe = {
         + (etat.leerSatz ? " ; l'écran dit « Keine Einsätze in diesem Monat. »" : ""));
       if (!etat.lignes.length) return;
 
-      // ---------- 1. chaque ligne : Auszahlung = Brutto + Abzüge, au centime ----------
+      // ---------- 0bis. Q4 : LA MENTION DE L'ARRONDI DES HEURES ----------
+      // 03.09.2026 — décision de Wilfrid. Elle ne coûte rien à mesurer et elle
+      // se perd sans bruit : une phrase retirée d'un écran ne casse aucun test.
+      o.mesure("hinweise_de_la_section", etat.hinweise);
+      o.ok((etat.hinweise || []).some((h) => RUNDUNGS_HINWEIS.test(h)),
+        "Q4 : la section porte la mention « Stunden gerundet angezeigt — der Lohn rechnet"
+        + " mit der exakten Dauer. » (le chiffre ne bouge pas, la raison de l'écart se dit)"
+        + ` — hints lus : ${JSON.stringify(etat.hinweise)}`);
+
+      // ---------- 1. chaque ligne : Auszahlung = Brutto + Abzüge ----------
+      // 03.09.2026 · Q49 — AU CENTIME, SAUF SI LA MAISON ARRONDIT À L'EURO.
+      // L'arrondi ne touche QUE l'Auszahlung ; l'écran ne montre pas la colonne
+      // `rundung` qui le dit. On sépare donc trois familles au lieu d'une :
+      // les lignes exactes, les lignes que l'arrondi « auf Euro » explique
+      // ENTIÈREMENT (Auszahlung = euro entier = arrondi de Brutto+Abzüge), et
+      // les FAUSSES. Seules les dernières rougissent.
       const vides = [];
       const malFormees = [];   // 03.09 : une ligne au mauvais nombre de colonnes
       const faux = [];         // n'est pas « une ligne sans euro » — on ne mélange plus.
-      const parses = etat.lignes.map((cols) => {
+      const arrondies = [];    // Q49 : l'écart EST l'arrondi, et rien d'autre.
+      const parses = etat.lignes.map((cols, i) => {
         const nom = cols[0];
         if (cols.length !== SPALTEN) { malFormees.push({ nom, colonnes: cols.length, cols }); return null; }
         const brutto = parseEur(cols[I_BRUTTO]);
@@ -214,8 +292,13 @@ export const probe = {
         }
         const attendu = Math.round((brutto + abzuege) * 100) / 100;
         const lu = Math.round(auszahlung * 100) / 100;
-        if (Math.abs(attendu - lu) > 0.001) faux.push({ nom, brutto, abzuege, auszahlung, attendu });
-        return { nom, brutto, abzuege, auszahlung };
+        const ecart = Math.round((lu - attendu) * 100) / 100;
+        const entier = Math.abs(lu - Math.round(lu)) < 0.001;
+        const parLArrondi = ecart !== 0 && Math.abs(ecart) <= ARRONDI_MAX_EURO
+          && entier && Math.round(attendu) === Math.round(lu);
+        if (ecart !== 0 && parLArrondi) arrondies.push({ nom, brutto, abzuege, auszahlung, attendu, rundung: ecart });
+        else if (Math.abs(ecart) > 0.001) faux.push({ nom, brutto, abzuege, auszahlung, attendu, ecart });
+        return { nom, brutto, abzuege, auszahlung, rundung: parLArrondi ? ecart : 0, marque: (etat.marque || [])[i] || null };
       });
 
       o.mesure("lignes_au_mauvais_nombre_de_colonnes", malFormees);
@@ -226,9 +309,37 @@ export const probe = {
       o.ok(vides.length === 0,
         `aucune ligne ne porte un Brutto/Abzüge/Auszahlung vide ou non numérique — fautives: ${JSON.stringify(vides)}`);
 
+      // Q49 : le régime d'arrondi se DÉDUIT des lignes (l'écran ne l'écrit
+      // nulle part) et se dit au rapport. « keine » / « auf Cent » = égalité au
+      // centime ; « auf Euro » = l'écart appartient au champ `rundung`.
+      const regime = arrondies.length ? "auf Euro (Q49 : l'écart est le champ « rundung »)"
+        : "keine / auf Cent (l'égalité tient au centime)";
+      o.mesure("regime_brutto_rundung_deduit", { regime, lignes_arrondies: arrondies });
+
       o.mesure("lignes_ou_auszahlung_ne_colle_pas", faux);
       o.ok(faux.length === 0,
-        `sur les ${etat.lignes.length} lignes rendues de ${etat.monat}, Auszahlung = Brutto + Abzüge au centime, sans exception — fautives: ${JSON.stringify(faux)}`);
+        `sur les ${etat.lignes.length} lignes rendues de ${etat.monat}, Auszahlung = Brutto + Abzüge`
+        + ` — au centime, ou à l'euro près quand la maison arrondit (Q49, régime déduit : ${regime})`
+        + ` — fautives: ${JSON.stringify(faux)}`);
+
+      // ---------- 1bis. Q11 : LA LIGNE NÉE D'UNE SEULE COUPE ----------
+      // 03.09.2026 — un mois sans heures mais avec un Vorschuss retenu ouvre sa
+      // ligne (Brutto 0,00 €, Auszahlung négative). Elle est ORDINAIRE : elle
+      // passe les mêmes contrôles que les autres. Ce que la sonde vérifie en
+      // plus, c'est que l'écran DIT le versement négatif au lieu de le taire.
+      const negatives = parses.filter((p) => p && p.auszahlung < 0);
+      o.mesure("lignes_auszahlung_negative_Q11", negatives.map((p) =>
+        ({ nom: p.nom, brutto: p.brutto, abzuege: p.abzuege, auszahlung: p.auszahlung, marque: p.marque })));
+      if (negatives.length) {
+        const muettes = negatives.filter((p) => !(p.marque && p.marque.rouge));
+        o.ok(muettes.length === 0,
+          `Q11 : chaque versement négatif est marqué en rouge sur sa case Auszahlung`
+          + ` (« Die Abzüge übersteigen den Lohn dieses Monats ») — muettes: ${JSON.stringify(muettes)}`);
+      } else {
+        o.mesure("Q11_sans_cas_ce_mois",
+          `aucune ligne du mois ${etat.monat} ne porte d'Auszahlung négative — la règle Q11 n'a rien à`
+          + " montrer ici ; ce n'est ni un vert ni un rouge, c'est un mois sans coupe supérieure au brut");
+      }
 
       // ---------- 2. la Summe égale la somme des lignes, au centime ----------
       // 03.09 : le total ne se compare aux lignes QUE si toutes les lignes ont
@@ -271,9 +382,30 @@ export const probe = {
       // ---------- 3. la Summe Auszahlung égale aussi Summe Brutto + Summe Abzüge ----------
       // Celle-ci ne dépend PAS de la lecture des lignes : elle se tient toute
       // seule sur la ligne « Summe », et reste donc mesurée dans tous les cas.
-      o.ok(sumAuszahlungAffiche !== null && sumBruttoAffiche !== null && sumAbzuegeAffiche !== null
-        && Math.abs(sumAuszahlungAffiche - Math.round((sumBruttoAffiche + sumAbzuegeAffiche) * 100) / 100) < 0.005,
-        `au niveau du total aussi, Auszahlung = Brutto + Abzüge — affiché brutto=${sumBruttoAffiche} abzuege=${sumAbzuegeAffiche} auszahlung=${sumAuszahlungAffiche}`);
+      // 03.09.2026 · Q49 — LE TOTAL N'EST PLUS UN SECOND ARRONDI. `summe.auszahlung`
+      // est la SOMME des virements (logic.js l.686 : « une seule autorité par
+      // centime »), donc l'écart du total est exactement la somme des arrondis
+      // des lignes — au plus un demi-euro par ligne, jamais un demi-euro tout
+      // court. La tolérance suit donc le nombre de lignes arrondies.
+      const toleranceTotal = arrondies.length ? ARRONDI_MAX_EURO * arrondies.length + 0.005 : 0.005;
+      const ecartTotal = (sumAuszahlungAffiche !== null && sumBruttoAffiche !== null && sumAbzuegeAffiche !== null)
+        ? Math.round((sumAuszahlungAffiche - (sumBruttoAffiche + sumAbzuegeAffiche)) * 100) / 100
+        : null;
+      const rundungLignes = Math.round(arrondies.reduce((s, a) => s + a.rundung, 0) * 100) / 100;
+      o.mesure("summe_ecart_de_l_arrondi_Q49",
+        { ecart_total: ecartTotal, somme_des_arrondis_des_lignes: rundungLignes, tolerance: toleranceTotal });
+      o.ok(ecartTotal !== null && Math.abs(ecartTotal) <= toleranceTotal
+        && (!arrondies.length || !toutesLues || Math.abs(ecartTotal - rundungLignes) < 0.005),
+        `au niveau du total aussi, Auszahlung = Brutto + Abzüge (+ l'arrondi Q49, qui vaut la somme des`
+        + ` arrondis des lignes : ${rundungLignes} €) — affiché brutto=${sumBruttoAffiche}`
+        + ` abzuege=${sumAbzuegeAffiche} auszahlung=${sumAuszahlungAffiche}, écart lu ${ecartTotal}`);
+
+      // Q11, au pied du tableau : un total négatif se marque comme une ligne.
+      if (sumAuszahlungAffiche !== null && sumAuszahlungAffiche < 0) {
+        o.ok(etat.sumRouge === true,
+          `Q11 : la Summe Auszahlung est négative (${sumAuszahlungAffiche}) — elle se montre en rouge`
+          + ` comme les lignes, lu rouge=${etat.sumRouge}`);
+      }
     } finally {
       try {
         await page.screenshot({ path: "v10-r01-a11-argent-population.jpeg", type: "jpeg", quality: 70 });

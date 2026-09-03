@@ -43,6 +43,24 @@
 //  aucun droit par eux-mêmes : ils portent un `drole`, et c'est la base qui
 //  juge. Ce bloc dit ce qu'ils PROUVENT, jamais ce qu'ils accordent.
 //
+//  ── 03.09.2026, MATIN · LES TROIS MIGRATIONS QUI CHANGENT CE QUE CES
+//  COMPTES PROUVENT (Wilfrid a tranché les 31 règles en bloc) ──
+//   · 20260903031700 (rolle_aus_drole) : `unterkunft`, `fahrgemeinschaft` et
+//     `projektmanager` reçoivent enfin leur RÔLE SERVEUR — le jeton porte le
+//     claim `user_role`. Sans compte de test, personne ne pouvait le voir.
+//   · 20260903090000 (Q13) : ces trois-là passent de ZÉRO à leurs permissions
+//     MIROIR de l'écran — `plan.select` + `mitarbeiter.select` pour les trois,
+//     `presence.select` pour les deux satellites, `fuhrpark.select` pour la
+//     Fahrgemeinschaft, `rentabilitaet.select` pour le Projektmanager. Et
+//     JAMAIS `lohn.select`, `lohnsatz.select`, `verwaltung.write`,
+//     `personal.select` : c'est ce « faux ailleurs » qui se mesure.
+//   · 20260903091000 (Q15) : la paie a désormais DEUX ÉTAGES. `lohnsatz.select`
+//     (les taux nominatifs) reste aux trois rôles d'hier — administrator,
+//     geschaeftsfuehrung, lohn ; `einsatzleiter` garde `lohn.select` (le suivi
+//     et ses euros, Q16) et PERD `state:lohnsaetze`. Le compte `einsatzleiter`
+//     devient donc le témoin de la COUPURE elle-même : un rôle qui lit un étage
+//     et pas l'autre. C'est n370-serrure-kontrolle.mjs qui en juge.
+//
 //  LE SECRET : un seul mot de passe, tiré au hasard à la création,
 //  posé au coffre DPAPI de Windows (%USERPROFILE%\JosanV10\
 //  rollen-konten.credential.xml, chiffré pour ce compte Windows seul).
@@ -51,7 +69,8 @@
 //  présent n'est PAS re-créé ni son mot de passe changé.
 //
 //  CE QUE CE SCRIPT NE FAIT PAS : toucher un compte réel. Il ne crée et
-//  ne modifie que les sept adresses @josan-test.invalid ci-dessous.
+//  ne modifie que les adresses @josan-test.invalid ci-dessous — les sept de
+//  la campagne, les TROIS de Q13 (03.09) et le Mitarbeiter de q26.
 //  Ces comptes partent au reset final, comme les P-R01-*.
 //
 //  Usage : node scripts/v10/oeil/rollen-konten.mjs [--pruefen]
@@ -84,6 +103,36 @@ export const ROLLEN = [
   { drole: "kraftstoff", mail: "p-rolle-kraftstoff@josan-test.invalid", was: "Kraftstoff — Fuhrpark en lecture seule ; n'ecrit plus state:verwaltung (K-0166)" },
   { drole: "fuhrpark", mail: "p-rolle-fuhrpark@josan-test.invalid", was: "Fuhrpark — le metier, Fuhrpark entier en ecriture" },
 ];
+
+// ============================================================
+//  03.09.2026 · LES TROIS PROFILS DE Q13 — CEUX QUI EXISTAIENT POUR LA BASE
+//  ET N'Y POUVAIENT RIEN.
+//
+//  La migration 20260903090000 leur a donne leurs permissions MIROIR ; aucune
+//  n'est prouvable sans un compte qui porte le drole. Ils sont declares A PART
+//  de ROLLEN, et non fondus dedans, pour une raison de mesure : les sept
+//  au-dessus existent en production depuis le 28.08 (une connexion refusee y
+//  est un ROUGE), ces trois-la naissent avec ce tick (une connexion refusee y
+//  est une PRECONDITION manquante — le compte n'est pas encore cree). Deux
+//  faits opposes ne se disent pas sous le meme mot.
+//
+//  Ce qu'ils prouvent, une fois crees et joues (n370-serrure-kontrolle.mjs) :
+//  authorize() VRAI sur leur miroir, FAUX partout ailleurs — et jamais un euro
+//  de paie ni une piece du personnel.
+// ============================================================
+export const ROLLEN_Q13 = [
+  { drole: "unterkunft", mail: "p-rolle-unterkunft@josan-test.invalid", neu: true,
+    was: "Unterkunft (Q13) — plan+mitarbeiter+presence en lecture, rien d'autre" },
+  { drole: "fahrgemeinschaft", mail: "p-rolle-fahrgemeinschaft@josan-test.invalid", neu: true,
+    was: "Fahrgemeinschaft (Q13) — les trois memes + la flotte en lecture" },
+  { drole: "projektmanager", mail: "p-rolle-projektmanager@josan-test.invalid", neu: true,
+    was: "Projektmanager (Q13) — plan+mitarbeiter+rentabilitaet, aucun cout deplace" },
+];
+
+/** Les comptes de ROLE, tous ensemble : les sept de la campagne et les trois
+ *  de Q13. La creation et `--pruefen` les traitent pareil ; seules les SONDES
+ *  distinguent le compte historique du compte neuf. */
+export const ALLE_ROLLEN = [...ROLLEN, ...ROLLEN_Q13];
 
 // ============================================================
 //  q26 / K-1334 — LE COMPTE MITARBEITER DE TEST (Wilfrid, 02.09 : « oui cree »).
@@ -253,8 +302,11 @@ const main = async () => {
   const bekannt = (mail) => vorhanden.get(String(mail).toLowerCase());
 
   // Ce qu'on attend de chaque compte : son identite ET son profil.
+  // 03.09 (Q13) : les trois profils neufs entrent dans le controle comme dans
+  // la creation — un compte qu'on cree et qu'on ne verifie pas n'existe qu'a
+  // moitie (la lecon de q26 : identite posee, profil jamais ecrit).
   const ALLE = [
-    ...ROLLEN.map((r) => ({ mail: r.mail, etikett: r.drole, role: "disposition", drole: r.drole })),
+    ...ALLE_ROLLEN.map((r) => ({ mail: r.mail, etikett: r.drole, role: "disposition", drole: r.drole })),
     ...MITARBEITER_KONTEN.map((m) => ({ mail: m.mail, etikett: "mitarbeiter", role: "mitarbeiter", mitarbeiterId: m.mitarbeiterId })),
   ];
 
@@ -294,7 +346,8 @@ const main = async () => {
   // et la derniere ligne annoncait quand meme « VERT ». Un verdict qui ignore
   // ses propres rouges est pire qu'aucun verdict. Il compte, et il decide.
   let crees = 0, deja = 0, fehler = 0;
-  for (const r of ROLLEN) {
+  // 03.09 (Q13) : dix comptes de role, plus le Mitarbeiter de q26.
+  for (const r of ALLE_ROLLEN) {
     let uid = bekannt(r.mail);
     if (uid) { deja += 1; }
     else {
@@ -342,7 +395,7 @@ const main = async () => {
     console.log(`  ok    ${"mitarbeiter".padEnd(14)} ${m.was}`);
   }
 
-  const total = ROLLEN.length + MITARBEITER_KONTEN.length;
+  const total = ALLE_ROLLEN.length + MITARBEITER_KONTEN.length;
   console.log(`${fehler === 0 ? "VERT" : "ROUGE"} · ${crees} compte(s) cree(s), ${deja} deja present(s), `
     + `${fehler} en echec, ${total} compte(s) au total.`);
   if (fehler > 0) process.exitCode = 1;

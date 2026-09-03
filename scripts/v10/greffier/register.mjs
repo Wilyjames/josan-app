@@ -17,22 +17,42 @@
 //  QUI ECRIT : les organes de la phase D (Confronteur, Vigile, Juge).
 //  La bibliotheque ne juge rien : elle tient le registre.
 //
-//  ETAT MESURE LE 03.09 AU MATIN (nuit des agents, HORS moteur) — le
-//  registre des constats a passe le millier et demi : 1581 lignes, dernier
-//  id K-1576, ZERO ligne illisible, zero collision. La nuit y a verse les
-//  245 defauts rapportes par 32 agents de mesure (73 graves, K-1452..K-1524)
-//  puis le dossier des regles K-1525, clos par K-1542 (Wilfrid a retenu
-//  toutes les recommandations) ; 45 agents de reparation en ont repare la
-//  quasi-totalite. Repartition des `art` a cette heure : 360 bericht,
-//  343 zurueckgestellt, 330 wiederaufnahme, 298 konstat, 186 clot,
-//  36 eingeordnet, 4 berichtigung, 23 sans art (entrees d'avant la regle).
-//  CE QUE LA NUIT PROUVE A LA BIBLIOTHEQUE : le verrou du 02.09 a tenu
+//  ETAT MESURE LE 03.09.2026 AU MATIN, LA CAMPAGNE FINIE (l'en-tete se
+//  met a jour, il ne s'efface pas ; l'etat d'avant reste lisible dans les
+//  commentaires dates plus bas). Mesure du jour, pas un souvenir :
+//  KONSTATE.jsonl = 1675 lignes, 2,89 Mo, dernier id K-1670, 43 faits
+//  ENCORE OUVERTS, ZERO mis de cote, zero ligne illisible. Les trois
+//  autres registres (DERIVEN, VORAUSSICHT, URTEILE) n'ont pas encore de
+//  fichier : ils naissent a la premiere entree, et un registre absent se
+//  lit comme vide, jamais comme une panne.
+//  Repartition des `art` a cette heure : 366 bericht, 343 zurueckgestellt,
+//  330 wiederaufnahme, 310 konstat, 261 clot, 36 eingeordnet,
+//  5 berichtigung, 1 vollzug, 23 sans art (entrees d'avant la regle).
+//
+//  LA CAMPAGNE DES AGENTS EST CLOSE, ET LE REGISTRE LE DIT. 245 defauts
+//  mesures le 02.09 par 32 agents (112 juges graves, 73 CONFIRMES par un
+//  refutateur — K-1452..K-1524, une clef par fait), le dossier des 59
+//  regles K-1525 clos par K-1542, 194 defauts repares par 45 agents et 37
+//  refuses faute de producteur (leurs bancs sont devenus SAINS), puis 42
+//  agents un par banc : 146 preuves reparees, 39 devenues saines, 13
+//  laissees debout, 31 questions de regle — toutes tranchees et posees ce
+//  matin. DES 73 CLEFS DE CAMPAGNE, 69 SONT FERMEES ; il en reste QUATRE,
+//  toutes de la dette des ecritures muettes : K-1462 et K-1463 (R08 :
+//  ouvrir/fermer un mois de paie, et la note de faute, n'atteignent pas le
+//  Verlauf), K-1468 et K-1469 (R04 : la correction manuelle d'un compteur
+//  d'Urlaub sans humain ni trace, et « Tage zurueckgebucht » promis avant
+//  de savoir). Une clef de campagne se ferme par RELECTURE DU BANC — le
+//  `it.fails` retourne en `it()` — jamais sur declaration.
+//
+//  CE QUE LA CAMPAGNE PROUVE A LA BIBLIOTHEQUE : le verrou du 02.09 a tenu
 //  seize ecrivains, et la preuve d'un defaut ne passe plus par le registre
 //  seul — un defaut d'agent se prouve par un `it.fails(...)` dans
 //  src/**/__tests__/agenten-<territoire>-*.test.js (le test PASSE tant que
-//  le defaut vit, et se RETOURNE en `it(...)` a la reparation). Le registre
-//  n'en sait rien et n'a pas a en savoir : il tient le fait, le banc tient
-//  la preuve. Un `bericht` qui cite son test agenten reste un bericht.
+//  le defaut vit, et se RETOURNE en `it(...)` a la reparation). Ces bancs
+//  sont 118 au disque ce matin et il n'y reste que 7 `it.fails` — le
+//  registre n'en sait rien et n'a pas a en savoir : il tient le fait, le
+//  banc tient la preuve. Un `bericht` qui cite son test agenten reste un
+//  bericht.
 // ============================================================
 
 import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync, rmSync, statSync } from "node:fs";
@@ -170,6 +190,19 @@ export function schreibeEintrag(nom, eintrag = {}) {
   // 02.09 : lire, numeroter et ecrire sous UN verrou (voir mitSchloss).
   return mitSchloss(nom, () => {
   const alle = liesRegister(nom);
+  // 03.09 — LA REOUVERTURE D'UNE CLEF CLOSE NE SE FAIT PLUS EN SILENCE.
+  //  La campagne a ferme 69 clefs sur 73, chacune par la relecture de son
+  //  banc. Une clef close PEUT renaitre — c'est la loi depuis toujours (un
+  //  fait peut se reproduire, banc ⑵) et rien ici ne l'interdit. Mais elle
+  //  renaissait sans une trace : l'entree neuve ne portait aucun lien vers
+  //  la cloture qu'elle annulait, et rien ne le disait a l'ecran. Un tick
+  //  qui re-declare un fait deja prouve mort — parce qu'il a mesure
+  //  l'ANCIENNE regle, ou lu un banc perime — rouvrait donc une clef de
+  //  campagne sans que personne ne l'apprenne. Desormais l'entree porte
+  //  `nach_clot` (l'id et la date de la cloture qu'elle rouvre) et la
+  //  reouverture CRIE sur stderr. Le registre n'interdit rien : il refuse
+  //  seulement d'oublier.
+  let wiedereroeffnung = null;
   if (eintrag.schluessel) {
     // La meme regle que `offeneEintraege` — une clef mise de cote n'est
     // PAS dans la file. Sans cette ligne, la garde disait « deja ouvert »
@@ -213,6 +246,16 @@ export function schreibeEintrag(nom, eintrag = {}) {
     }
     if (eintrag.art === "wiederaufnahme" && !beiseite.has(eintrag.schluessel))
       throw new Error(`Rien a reprendre : ${eintrag.schluessel} n'est pas mis de cote.`);
+    if (neuerFakt) {
+      const clos = geschlossenAus(alle).get(eintrag.schluessel);
+      if (clos) {
+        wiedereroeffnung = { id: clos.id, am: clos.am || clos.gemeldet_am || "" };
+        console.error(`GREFFIER: ${eintrag.schluessel} ROUVERT — cette clef avait ete close par `
+          + `${clos.id}${wiedereroeffnung.am ? " le " + String(wiedereroeffnung.am).slice(0, 16).replace("T", " ") : ""}. `
+          + "Verifie que tu as mesure la regle D'AUJOURD'HUI et non celle d'avant sa cloture ; "
+          + "si le fait est bien de retour, l'entree le dira par son champ `nach_clot`.");
+      }
+    }
     // UNE MESURE QUI N'A PAS EU LIEU N'EST PAS UN TEST VERT (29.08).
     //
     // Mesure du jour : ONZE rapports du registre avouent, dans leur propre
@@ -250,10 +293,16 @@ export function schreibeEintrag(nom, eintrag = {}) {
   // Le registre date ce qu'il ecrit, quand il l'ecrit ; la date de
   // l'appelant n'est pas perdue, elle devient `gemeldet_am` (constate le).
   const { am: gemeldet, ...rest } = eintrag;
+  // Meme doctrine que pour `am` : le lien de reouverture est CALCULE par le
+  // registre sur ce qu'il lit, jamais recu de l'appelant — sinon un tick
+  // pourrait affirmer rouvrir une cloture qui n'existe pas, ou taire celle
+  // qu'il rouvre vraiment.
+  delete rest.nach_clot;
   const komplett = {
     id: idAus(alle, nom),
     am: new Date().toISOString(),
     ...(gemeldet ? { gemeldet_am: gemeldet } : {}),
+    ...(wiedereroeffnung ? { nach_clot: wiedereroeffnung } : {}),
     ...rest,
   };
   appendFileSync(chemin(nom), JSON.stringify(komplett) + "\n", "utf8");
@@ -297,12 +346,13 @@ export function schreibeEintrag(nom, eintrag = {}) {
 //  Ni l'un ni l'autre ne CLOT quoi que ce soit : rien n'est juge ici,
 //  rien n'est efface, et un vrai defaut mal classe se re-constate.
 //
-//  OU EN EST LE TRI, MESURE LE 03.09 : 360 `bericht` et 36 `eingeordnet`
-//  au registre des constats, contre 298 `konstat`. Le tri n'a pas seche :
-//  plus d'une entree sur deux est de la memoire, et le correcteur ne
-//  l'ouvre plus. La nuit des agents l'a confirme dans l'autre sens — les
-//  73 defauts GRAVES (K-1452..K-1524) etaient de vrais konstats, chacun
-//  tenu par un `it.fails(...)` d'un banc agenten-<territoire>.
+//  OU EN EST LE TRI, MESURE LE 03.09 AU MATIN : 366 `bericht` et 36
+//  `eingeordnet` au registre des constats, contre 310 `konstat`. Le tri
+//  n'a pas seche : plus d'une entree sur deux est de la memoire, et le
+//  correcteur ne l'ouvre plus. La campagne l'a confirme dans l'autre sens
+//  — les 73 defauts GRAVES (K-1452..K-1524) etaient de vrais konstats,
+//  chacun tenu par un `it.fails(...)` d'un banc agenten-<territoire>, et
+//  69 d'entre eux se sont fermes par le retournement de ce banc.
 // ============================================================
 const AUS_DER_REIHE = new Set(["clot", "zurueckgestellt", "bericht", "eingeordnet"]);
 
@@ -347,6 +397,29 @@ export function zurueckgestelltAus(alle) {
   return beiseite;
 }
 
+// ---- LES CLEFS CLOSES (03.09, la campagne finie) ----
+//  Troisieme etat, jusqu'ici calcule par personne : une clef dont la
+//  DERNIERE entree de vie est un `clot`. On en a 69 sur 73 pour la seule
+//  campagne des agents, et elles ont coute une nuit de mesure et deux
+//  vagues d'agents. Rendre cet etat calculable est la condition pour que
+//  la re-declaration ne passe plus inapercue (voir `schreibeEintrag`).
+export function geschlossenAus(alle) {
+  const clos = new Map();
+  for (const e of alle || []) {
+    if (!e || !e.schluessel) continue;
+    if (e.art === "clot") clos.set(e.schluessel, e);
+    // Seul un fait NEUF fait revivre la clef ; un bericht ou un
+    // eingeordnet ne touche pas a sa vie, une mise de cote ne peut pas
+    // suivre une cloture (la garde plus haut la refuse deja).
+    else if (!AUS_DER_REIHE.has(e.art)) clos.delete(e.schluessel);
+  }
+  return clos;
+}
+
+export function geschlosseneEintraege(nom) {
+  return [...geschlossenAus(liesRegister(nom)).values()];
+}
+
 export function offeneEintraege(nom) {
   return [...offenAus(liesRegister(nom)).values()];
 }
@@ -364,8 +437,25 @@ export function zurueckgestellteEintraege(nom) {
   return [...zurueckgestelltAus(liesRegister(nom)).values()];
 }
 
+// ---- LES CINQ CICATRICES D'AVANT LE VERROU (03.09) ----
+//  Mesure du jour sur le registre REEL : `pruefeRegisterIntegritaet
+//  ("konstate")` ne rend PAS une liste vide, et ne la rendra jamais. Elle
+//  nomme les cinq collisions d'id du 02.09 (K-1169, K-1257, K-1266,
+//  K-1278, K-1299) — celles-la memes qui ont fait naitre le verrou — et
+//  leur double en « non monotone ». Un registre append only ne se reecrit
+//  pas : ces lignes restent. Le fait a couter deux fois : un tick qui joue
+//  ce banc a froid sur le vrai fichier lit dix fautes et croit le registre
+//  casse, alors qu'aucune n'est posterieure au verrou. `neueRegisterFautes`
+//  rend ce que le banc dit MOINS ces cicatrices datees : vide = sain
+//  DEPUIS le verrou, ce qui est la seule question qu'on se pose encore.
+export const VOR_SCHLOSS_KOLLISIONEN = {
+  konstate: ["K-1169", "K-1257", "K-1266", "K-1278", "K-1299"],
+};
+
 /** Le banc d'unicite, rejouable a froid : ids uniques et monotones,
- *  aucune ligne illisible. Rend la liste des fautes (vide = sain). */
+ *  aucune ligne illisible. Rend la liste des fautes (vide = sain).
+ *  Sur KONSTATE.jsonl, dix de ces fautes sont HISTORIQUES : voir
+ *  `VOR_SCHLOSS_KOLLISIONEN` et `neueRegisterFautes`. */
 export function pruefeRegisterIntegritaet(nom) {
   const fautes = [];
   const p = chemin(nom);
@@ -388,4 +478,12 @@ export function pruefeRegisterIntegritaet(nom) {
     dernier = Math.max(dernier, n);
   }
   return fautes;
+}
+
+/** Les fautes d'integrite POSTERIEURES au verrou du 02.09 : le banc a
+ *  froid, moins les cicatrices que l'append only a figees a jamais. Vide
+ *  = rien de neuf n'a abime le registre depuis que le verrou existe. */
+export function neueRegisterFautes(nom) {
+  const alt = VOR_SCHLOSS_KOLLISIONEN[nom] || [];
+  return pruefeRegisterIntegritaet(nom).filter((f) => !alt.some((id) => f.includes(id)));
 }

@@ -14,15 +14,17 @@
 //
 //  Le mot de passe vient du coffre DPAPI, en mémoire, jamais imprimé.
 //
-//  03.09.2026 — CE QUE LA NUIT DES AGENTS A CHANGÉ ICI. La campagne s'est
-//  refermée : 245 défauts rapportés (112 graves — 73 confirmés, 39
-//  réfutés), 194 réparés, puis 146 preuves de plus retournées banc par
-//  banc (39 devenues SAINES, 13 debout, 31 questions posées à Wilfrid).
+//  03.09.2026 (MATIN) — CE QUE LA NUIT DES AGENTS, PUIS LES 31 RÈGLES, ONT
+//  CHANGÉ ICI. La campagne s'est refermée : 245 défauts rapportés (112
+//  graves — 73 confirmés, 39 réfutés), 194 réparés, puis 146 preuves de
+//  plus retournées banc par banc (39 devenues SAINES, 13 debout, 31
+//  questions posées à Wilfrid — toutes tranchées « ta recommandation » et
+//  posées le matin même par 15 agents).
 //  Registre : 69 des 73 clefs de campagne sont FERMÉES (K-1452..K-1524) ;
 //  quatre restent OUVERTES — K-1462, K-1463, K-1468, K-1469. La suite
-//  tient désormais 772 fichiers et 10 789 tests verts, avec 11
-//  « expected fail » (98 avant cette vague, 469 le 02.09) — et un
-//  « expected fail » n'est PAS un rouge. Quatre faits touchent CET
+//  tient désormais 790 fichiers et ~10 975 tests verts, avec 7
+//  « expected fail » (98 la nuit dernière, 469 le 02.09) — et un
+//  « expected fail » n'est PAS un rouge. Cinq faits touchent CET
 //  instrument :
 //   · l'écran de connexion passe toutes ses chaînes par `tt` (six
 //     langues) et distingue depuis le 02.09 le câble, le rate-limit et
@@ -32,8 +34,20 @@
 //     l.1233) : la naissance de la session se lit par `schirmDeutung`,
 //     jamais par l'absence d'un champ ;
 //   · le groupe TEAM du menu a glissé de la l.1231 (28.08) à la l.1306
-//     (02.09) puis à la l.1316 (03.09) — App.jsx grandit, le FAIT
-//     attendu ne bouge pas ;
+//     (02.09), puis à la l.1316, puis à la l.1380 (03.09, matin des 31
+//     règles) — App.jsx grandit, le FAIT attendu ne bouge pas ;
+//   · Q13 (migration 20260903090000) A DONNÉ TROIS PROFILS DE PLUS À
+//     MESURER : `unterkunft`, `fahrgemeinschaft`, `projektmanager`
+//     existent enfin côté serveur (20260903031700) et portent leurs
+//     permissions miroir. Ils entrent ici par `ROLLEN_Q13`, et leur
+//     connexion refusée compte comme PRÉCONDITION (compte pas encore
+//     créé), jamais comme un droit perdu — les sept comptes historiques,
+//     eux, existent depuis le 28.08 : chez eux, un refus reste ROUGE ;
+//   · Q15/Q16 (migrations 20260903091000) ne changent RIEN à ce que cette
+//     sonde attend : `lohnauto` reste dans DISPO_ALLOW.einsatzleiter, donc
+//     le libellé « Lohn (automatisch) » doit toujours lui être offert. Ce
+//     qu'il ne lit plus, ce sont les TAUX (`state:lohnsaetze`) — un fait
+//     de base, mesuré par n370-serrure-kontrolle.mjs, pas par un menu ;
 //   · Q06/Q41 EST CÂBLÉ. `startAnsicht` (roles.js l.307-321) rend
 //     « konto » à tout profil que la matrice ignore, et la cloche ne lui
 //     ouvre plus rien (`zielErreichbar`/`sicheresZiel`,
@@ -62,7 +76,9 @@ import process from "node:process";
 // COPIES (l'attente de l'ancre, la boucle de sommeil, la lecture de
 // l'ecran). Deux copies d'une meme regle finissent par diverger.
 import { chromePfad, warten, wartenAuf, wartenAufMenue, schirmLesen, schirmDeutung } from "../gemeinsam.mjs";
-import { ROLLEN } from "./rollen-konten.mjs";
+// 03.09 (Q13) : les trois profils neufs se jouent ici aussi, mais sous un
+// autre regime de verdict — voir l'en-tete.
+import { ROLLEN, ROLLEN_Q13 } from "./rollen-konten.mjs";
 import { nimmWennFrei, gib } from "../moteur/schleuse.mjs";
 
 // Nom unique par processus : deux porteurs du meme nom se rendraient le
@@ -107,9 +123,11 @@ const nav = await puppeteer.launch({
   args: ["--no-first-run", "--no-sandbox"], defaultViewport: { width: 1440, height: 1000 },
 });
 
-let rouges = 0;
+let rouges = 0, preconds = 0;
+// 03.09 (Q13) : dix roles, sept anciens et trois neufs.
+const A_JOUER = [...ROLLEN, ...ROLLEN_Q13];
 try {
-  for (const r of ROLLEN) {
+  for (const r of A_JOUER) {
     // Contexte isolé par rôle : aucune session ne fuit d'un rôle à l'autre.
     const ctx = await nav.createBrowserContext();
     const page = await ctx.newPage();
@@ -184,8 +202,15 @@ try {
             .find((x) => x.querySelector("input[type=email]") && x.querySelector("input[type=password]"));
           return ((f && f.innerText) || document.body.innerText || "").replace(/\s+/g, " ").trim();
         });
-        verdict = "ROUGE";
-        detail = `la connexion n'aboutit pas — ecran « ${zustand} » : « ${msg.slice(0, 140)} »`;
+        // 03.09 (Q13) — UN COMPTE QUI N'EXISTE PAS ENCORE N'EST PAS UN DROIT
+        // PERDU. Les trois profils nes ce matin (`neu`) n'ont de compte que si
+        // rollen-konten.mjs a tourne depuis ; leur refus de connexion est une
+        // PRECONDITION manquante, et elle se dit avec ce mot-la. Meme famille
+        // que la barre laterale vide de Q06/Q41 ci-dessus.
+        verdict = r.neu ? "PRECOND" : "ROUGE";
+        detail = r.neu
+          ? `compte de role pas encore cree (ou mot de passe autre) — rejouer rollen-konten.mjs ; ecran « ${zustand} » : « ${msg.slice(0, 100)} »`
+          : `la connexion n'aboutit pas — ecran « ${zustand} » : « ${msg.slice(0, 140)} »`;
       } else if (zustand === "profilwahl") {
         // L'ecran « Profil wählen » prouve la session ET arrete le menu :
         // aucun droit ne se conclut tant que la porte du profil n'est pas
@@ -272,11 +297,13 @@ try {
       try { await ctx.close(); } catch (e) { console.log(`  (le contexte de ${r.drole} ne s'est pas ferme : ${String(e).slice(0, 80)})`); }
     }
     if (verdict.trim() === "ROUGE") rouges += 1;
-    console.log(`  ${verdict} ${r.drole.padEnd(14)} ${detail}`);
+    else if (verdict.trim() === "PRECOND") preconds += 1;
+    console.log(`  ${verdict.padEnd(7)} ${r.drole.padEnd(16)} ${detail}`);
   }
 } finally { await nav.close(); }
 
+const suffixe = preconds ? ` (+ ${preconds} precondition(s) : compte de role a creer)` : "";
 console.log(rouges === 0
-  ? `VERT · les ${ROLLEN.length} roles se connectent et voient ce que DISPO_ALLOW leur promet.`
-  : `ROUGE · ${rouges}/${ROLLEN.length} role(s) en ecart.`);
+  ? `VERT · ${A_JOUER.length - preconds}/${A_JOUER.length} roles se connectent et voient ce que DISPO_ALLOW leur promet${suffixe}.`
+  : `ROUGE · ${rouges}/${A_JOUER.length} role(s) en ecart${suffixe}.`);
 process.exit(rouges === 0 ? 0 : 1);

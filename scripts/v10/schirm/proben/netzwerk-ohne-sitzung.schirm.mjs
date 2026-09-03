@@ -126,8 +126,10 @@
 //  à part). Le réglage se lit donc là où GoTrue le publie lui-même.
 //
 //  CE QUI A CHANGÉ SOUS ELLE LA NUIT DU 02→03.09.2026, ET CE QUE LA SONDE
-//  EN FAIT. Trois migrations sont tombées le 02.09 (le dépôt en compte 53,
-//  la garde des migrations le dit) et DEUX d'entre elles créent des
+//  EN FAIT. Trois migrations sont tombées le 02.09 (le dépôt en comptait 53,
+//  la garde des migrations le dit — 57 depuis les QUATRE du 03.09 au matin,
+//  dont Q15 : voir en bas les deux portes ajoutées à la passe) et DEUX
+//  d'entre elles créent des
 //  FONCTIONS NEUVES dans `public` : `app_state_ist_personal` (n°403) et
 //  `app_state_schreibbar` (n°403 la part restante, puis Q23), cette
 //  dernière étant désormais LE prédicat d'écriture d'`app_state` — la
@@ -215,9 +217,13 @@ const MATIERE_DU_LOHN = [
 const UUID_NUL = "00000000-0000-0000-0000-000000000000";
 
 /** CE QUE LE FILET CHOISIT, TABLE PAR TABLE.
- *  `filetsDuDepot()` (appelé plus haut) rejoue les 53 migrations du dépôt
- *  dans l'ordre — 45 le 27.08, 53 depuis les trois du 02.09, et la garde
- *  des migrations tient ce compte — ALTER compris, et rend pour chaque
+ *  `filetsDuDepot()` (appelé plus haut) rejoue TOUTES les migrations du
+ *  dépôt dans l'ordre — 45 le 27.08, 53 après les trois du 02.09, 57
+ *  depuis les quatre du 03.09 au matin (rolle_aus_drole, Q13, Q15,
+ *  kosten_zuordnung_manuell), et la garde des migrations tient ce compte ;
+ *  aucune des quatre ne crée de TABLE, la surface reste donc celle du
+ *  02.09 — mesuré, pas supposé : `depot_tables_lues` le dira — ALTER
+ *  compris, et rend pour chaque
  *  table ses colonnes `not null` SANS
  *  `default`. On ne recopie donc plus la liste à la main : le jour où
  *  une migration relâche une colonne, la sonde le sait sans qu'on
@@ -293,6 +299,21 @@ const FONCTIONS_LISIBLES = [
   // le bouclier du 27.08 a tenu sur ce que le 02.09 a créé.
   { f: "app_state_ist_personal", corps: { p_key: "state:personalakte" } },
   { f: "app_state_schreibbar", corps: { p_key: "state:verwaltung" } },
+  // ---- 03.09.2026, MATIN — L'ÉTAGE NEUF DE LA PAIE (Q15) ----
+  // La migration 20260903091000 a réécrit `app_state_lesbar` (create or
+  // replace) et lui a mis une branche EN TÊTE : `state:lohnsaetze` — les
+  // TAUX HORAIRES — n'exige plus `lohn.select` mais une permission NEUVE,
+  // `lohnsatz.select`, tenue à administrator, geschaeftsfuehrung et lohn.
+  // Q23 avait ouvert les barèmes à l'Einsatzleitung par le LIKE
+  // `state:lohn%` ; Q15 les referme. Les deux portes ci-dessous sont donc
+  // NEUVES au sens de cette sonde, même si les fonctions, elles, ne le
+  // sont pas : ce qui est neuf, c'est la RÉPONSE qu'elles rendent, et un
+  // prédicat de lecture réécrit est le geste le plus risqué du dépôt.
+  // Elles portent un `etikett` parce que leur NOM est déjà pris plus haut
+  // par un autre argument — sans lui, la mesure de l'une écraserait celle
+  // de l'autre et `fn()` ne trouverait jamais que la première.
+  { f: "authorize", etikett: "authorize_lohnsatz_select", corps: { p_permission: "lohnsatz.select" } },
+  { f: "app_state_lesbar", etikett: "app_state_lesbar_lohnsaetze", corps: { p_key: "state:lohnsaetze" } },
 ];
 
 /** CE QU'ON N'APPELLE PAS, ET POURQUOI — un refus exige son motif.
@@ -357,7 +378,14 @@ export const probe = {
   //   ── 167 depuis le 27.08.
   //    2 · LES DEUX FONCTIONS NÉES LE 02.09, ajoutées à la passe des
   //        fonctions (voir plus haut) : la passe en éprouve donc HUIT.
-  //   ── 169 depuis le 03.09 (62+22+60+11+4+1+8, plus le signup).
+  //   ── 169 depuis le 03.09 au soir (62+22+60+11+4+1+8, plus le signup).
+  //    2 · LES DEUX PORTES DE Q15, ajoutées ce MATIN à la passe des
+  //        fonctions : `authorize('lohnsatz.select')` et
+  //        `app_state_lesbar('state:lohnsaetze')`. Les fonctions ne sont
+  //        pas neuves ; ce qui l'est, c'est la branche que la migration
+  //        20260903091000 a mise EN TÊTE d'`app_state_lesbar`. La passe en
+  //        éprouve donc DIX, et le compte suit — il ne s'arrondit pas.
+  //   ── 171 depuis le 03.09 au matin (62+22+60+11+4+1+10, plus le signup).
   konsoleErwartet: {
     // 03.09 — LE MOTIF NE COUVRAIT PAS CE QUE LA SONDE ELLE-MÊME TOLÈRE, et
     // c'est la maladie exacte du K-0042 : rougir sans qu'une assertion rate.
@@ -374,7 +402,8 @@ export const probe = {
     warum: "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)",
     // n°380 (28.08) : le plafond valait 167 pour 167 lignes mesurées — la
     // sonde vivait SUR son bord. Or ce nombre suit le SCHEMA (62 tables
-    // interrogées, sept fonctions, quatre portes Edge) : une table de plus
+    // interrogées, dix appels de fonction depuis Q15, quatre portes Edge) :
+    // une table de plus
     // en production, et la sonde rougissait sans qu'aucune assertion ne
     // rate. Un plafond se pose AU-DESSUS de la croissance prévisible, pas
     // sur la mesure du jour ; et depuis le n°380 son franchissement se
@@ -711,7 +740,11 @@ export const probe = {
       // Un privilège de table et un privilège d'exécution ne se retirent
       // pas du même geste, et ils ne viennent pas de la même main.
       for (const fn of fonctions) {
-        const l = { f: fn.f };
+        // 03.09 : `etikett` distingue deux appels de la MÊME fonction avec des
+        // arguments différents (Q15 : `authorize` et `app_state_lesbar` sont
+        // éprouvées deux fois chacune). Sans lui, la seconde mesure écrasait la
+        // première sous le même nom, et le rapport mentait par écrasement.
+        const l = { f: fn.f, etikett: fn.etikett || fn.f };
         try {
           const rep = await fetch(`${url}/rest/v1/rpc/${fn.f}`,
             { method: "POST", headers: h, body: JSON.stringify(fn.corps) });
@@ -790,8 +823,11 @@ export const probe = {
     // Trois assertions, et elles portent sur la RÉPONSE, pas sur le droit
     // d'appeler : quoi qu'il arrive au privilège d'exécution, aucune de
     // ces portes ne doit dire « oui » à quelqu'un qui n'a pas de session.
-    const fn = (n) => r.fonctions.find((x) => x.f === n) || {};
-    for (const x of r.fonctions) o.mesure("fonction_" + x.f, `${x.statut} ${x.rendu || x.code || ""}`.trim());
+    // 03.09 : la recherche et la mesure passent par l'ETIQUETTE, pas par le
+    // nom — deux appels de la même fonction avec des arguments différents
+    // (Q15) doivent se lire séparément au rapport.
+    const fn = (n) => r.fonctions.find((x) => (x.etikett || x.f) === n) || {};
+    for (const x of r.fonctions) o.mesure("fonction_" + (x.etikett || x.f), `${x.statut} ${x.rendu || x.code || ""}`.trim());
     const identite = fn("eigene_mitarbeiter_id");
     o.ok(identite.statut !== 200 || identite.rendu === "null",
       `eigene_mitarbeiter_id ne rend aucune identité à un inconnu (lu: ${identite.statut} ${identite.rendu})`);
@@ -812,6 +848,21 @@ export const probe = {
     const porteEcriture = fn("app_state_schreibbar");
     o.ok(porteEcriture.statut !== 200 || porteEcriture.rendu === "false",
       `app_state_schreibbar('state:verwaltung') — la porte d'écriture du KV depuis le 02.09 — répond NON à un inconnu (lu: ${porteEcriture.statut} ${porteEcriture.rendu})`);
+
+    // 03.09, MATIN — L'ÉTAGE NEUF DE LA PAIE (Q15), LES DEUX BOUTS.
+    // La migration 20260903091000 a réécrit `app_state_lesbar` et mis en TÊTE
+    // une branche qui renvoie `state:lohnsaetze` — les TAUX HORAIRES — vers
+    // une permission neuve, `lohnsatz.select`. Un prédicat de lecture réécrit
+    // est le geste le plus risqué du dépôt : une branche mal ordonnée ou un
+    // `else true` déplacé, et la porte s'ouvre d'un cran de trop. On mesure
+    // donc les deux bouts de la décision sur un inconnu — la permission
+    // elle-même, et la clé qu'elle garde.
+    const droitBareme = fn("authorize_lohnsatz_select");
+    o.ok(droitBareme.statut !== 200 || droitBareme.rendu === "false",
+      `authorize('lohnsatz.select') — l'étage des barèmes né ce matin — répond NON à un inconnu (lu: ${droitBareme.statut} ${droitBareme.rendu})`);
+    const porteBareme = fn("app_state_lesbar_lohnsaetze");
+    o.ok(porteBareme.statut !== 200 || porteBareme.rendu === "false",
+      `app_state_lesbar('state:lohnsaetze') — les TAUX HORAIRES — répond NON à un inconnu (lu: ${porteBareme.statut} ${porteBareme.rendu})`);
 
     // La porte d'ÉCRITURE : elle doit avoir refusé, et le motif du refus
     // dit laquelle des deux serrures a tenu. Aucune ligne ne peut être
@@ -952,8 +1003,9 @@ export const probe = {
     // ---------- LA VEILLE, RELUE EN DERNIER (K-0095) ----------
     // Armée à la création du document, donc AVANT le premier rendu, et
     // relue ici, donc APRÈS toute la mesure du réseau : elle couvre la
-    // navigation, la montée de l'écran et les 62 tables, les sept
-    // fonctions et les quatre portes Edge éprouvées depuis cette page.
+    // navigation, la montée de l'écran et les 62 tables, les DIX appels de
+    // fonction (03.09 : huit + les deux portes de Q15) et les quatre portes
+    // Edge éprouvées depuis cette page.
     // Le refus est ainsi prouvé sur TOUT l'intervalle, et non à l'instant
     // d'une seule lecture — c'est ce qui rend la sonde plus sévère
     // qu'avant son plafond, et pas seulement plus patiente.

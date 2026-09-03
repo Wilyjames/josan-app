@@ -13,8 +13,10 @@
 //  gesperrt » dans LOHN-MONAT — AUTOMATISCH, ET (b) BLOQUE VRAIMENT
 //  l'écriture — la case « abgerechnet » de l'écran legacy LOHN-MONAT
 //  refuse de se cocher pour un Mitarbeiter bloqué (legacy/App.jsx#
-//  toggleAb l.7354-7372, AUDIT 06.08 JOSAN-P1-047 : « un texte rouge
-//  n'est pas un verrou »).
+//  toggleAb l.7737-7756, AUDIT 06.08 JOSAN-P1-047 : « un texte rouge
+//  n'est pas un verrou »). (03.09.2026 : l'ancienne référence
+//  « l.7354-7372 » datait du 28.08 — le bloc a glissé de ~380 lignes, le
+//  refus n'a pas bougé ; il porte toujours le nom de l'homme, n°377.)
 //
 //  LE GESTE, SÛR ET RÉVERSIBLE : un document RÉEL (Arbeitserlaubnis)
 //  d'un compte P-R01-* est édité par le VRAI formulaire de la
@@ -67,6 +69,38 @@
 //     WER IST NICHT PLANBAR » restait VERTE quand la section n'avait
 //     même pas été trouvée. Un témoin absent n'est pas un témoin
 //     favorable : la section doit être VUE pour que son silence compte.
+//
+//  ------------------------------------------------------------
+//  03.09.2026, MATIN — LA CAMPAGNE EST FINIE, LES 31 RÈGLES SONT POSÉES
+//  (245 défauts mesurés le 02.09 · 112 graves, 73 confirmés et 39 réfutés
+//  · 194 réparés · 42 agents un par banc · 69 des 73 clefs fermées, 4
+//  ouvertes · suite : 790 fichiers, ~10 975 verts, 7 « expected fail » ·
+//  base : 57 migrations, garde VERTE, empreinte des droits e1334423811b).
+//  CE QUI TOUCHE CETTE SONDE, ET RIEN D'AUTRE :
+//
+//   ⑤ LE REFUS EST ÉCRIT EN ALLEMAND PARCE QUE L'ÉCRAN L'EST. Le toast
+//     du verrou passe par `tt()` (legacy/App.jsx l.7754 : « Lohn gesperrt,
+//     bis die Verwaltung das Dossier schließt ») et la sonde comparait le
+//     mot « gesperrt » sans jamais regarder la langue de la page. Dans une
+//     autre des six langues, l'assertion rougissait sur une application
+//     saine. La langue est désormais MESURÉE (`schirm_sprache`), et le mot
+//     allemand n'est exigé que là où il doit l'être ; ce qui reste vrai
+//     dans toutes les langues — le NOM de l'homme et le NOM du document —
+//     reste, lui, une assertion pleine.
+//
+//   ⑥ Q26/Q29 (le verrou du mois exige un profil) NE TOUCHE PAS CE
+//     CIRCUIT — mais elle dicte la même règle qu'ailleurs : cette sonde
+//     n'agit QUE par des formulaires et des cases de l'écran, jamais par
+//     un appel de service nu. Un appel nu serait refusé à juste titre, et
+//     ce refus se lirait comme un défaut de l'application.
+//
+//   ⑦ Q28 (le `gueltigBis` des documents qui expirent) vit dans le
+//     DATENCENTER (modules/datencenter), pas dans l'UNTERLAGENKASTEN de la
+//     Verwaltung : le formulaire édité ici porte toujours ses deux champs
+//     dans le même ordre — « Ausgestellt am » puis « Ablaufdatum (leer =
+//     unbefristet) », VerwaltungBereich.jsx l.458 et l.460. Vérifié ce
+//     matin : rien à changer au geste.
+//  ------------------------------------------------------------
 // ============================================================
 import { klickText, menueBereit } from "../../gemeinsam.mjs";
 import { monatMitZeileSuchen, monatFehlschlagSatz } from "../lohn-monat-suchen.mjs";
@@ -368,6 +402,14 @@ export const probe = {
     if (!surLaMaison) return;
     await menueBereit(page, 45);
 
+    // 03.09.2026 (⑤) — LA LANGUE DE L'ÉCRAN EST UN FAIT DU RAPPORT. Le toast
+    // du refus passe par tt() (six langues) : comparer « gesperrt » sans
+    // regarder la langue fait rougir la sonde sur une application saine.
+    // i18n.js recopie la locale active dans `document.documentElement.lang`.
+    const sprache = await page.evaluate(() => document.documentElement.lang || null);
+    o.mesure("schirm_sprache", sprache);
+    const aufDeutsch = !sprache || /^de/i.test(sprache);
+
     // ---------- ÉTAT AVANT, LU JAMAIS SUPPOSÉ ----------
     const avant = await lireDok(page);
     o.mesure("dok_avant", avant);
@@ -479,8 +521,13 @@ export const probe = {
             `LA CASE RESTE DÉCOCHÉE — LE REFUS EST RÉEL, PAS SEULEMENT UN TEXTE ROUGE (lu: ${JSON.stringify(ligneApres)})`);
           const toast = await dernierToast(page);
           o.mesure("toast_refus", toast);
-          o.ok(!!toast && /err/.test(toast.classe) && toast.texte.includes(CANDIDAT) && toast.texte.includes("gesperrt") && toast.texte.includes(TYP_CIBLE),
-            `LE TOAST DE REFUS NOMME ${CANDIDAT} ET ${TYP_CIBLE} (lu: ${JSON.stringify(toast)})`);
+          // Ce qui vaut dans les six langues : la classe d'erreur, le NOM de
+          // l'homme et le NOM du document (une donnée, jamais traduite). Le mot
+          // allemand « gesperrt » n'est exigé que sur un écran allemand.
+          o.ok(!!toast && /err/.test(toast.classe)
+            && toast.texte.includes(CANDIDAT) && toast.texte.includes(TYP_CIBLE)
+            && (!aufDeutsch || toast.texte.includes("gesperrt")),
+            `LE TOAST DE REFUS NOMME ${CANDIDAT} ET ${TYP_CIBLE} (langue de l'écran: ${JSON.stringify(sprache)}, lu: ${JSON.stringify(toast)})`);
         }
         await page.screenshot({ path: "v10-r01-a1-freigabe-03-refus-abgerechnet.jpeg", type: "jpeg", quality: 70 });
       }

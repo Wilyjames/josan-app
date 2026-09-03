@@ -27,8 +27,8 @@
 //      nettoyage`), jamais avale.
 //
 //  (2) LE BADGE ARBZG SE CHERCHAIT PAR UN TITRE QUI N'A JAMAIS EXISTE.
-//      `/arbzg/i.test(titre)` ne peut pas correspondre : App.jsx l.3954
-//      ecrit `title="Arbeitszeitgesetz"` — litteral, pas traduit. Le seul
+//      `/arbzg/i.test(titre)` ne peut pas correspondre : App.jsx ecrit
+//      `title="Arbeitszeitgesetz"` — litteral, pas traduit. Le seul
 //      test qui portait etait celui du texte. On lit maintenant le titre
 //      pour ce qu'il est, et les DEUX mots exacts que produit `arbzgMap`
 //      (src/lib/planungsAssistent.js) : « >10h » et « <11h Ruhe ».
@@ -40,12 +40,38 @@
 //
 //  (4) Q25 (tranchee par Wilfrid le 02.09) — « + Mitarbeiter » NE
 //      PRE-CHOISIT PLUS LA FONCTION. Elle valait `FUNKTIONEN[0]`, soit
-//      « 100 SI » ; App.jsx l.3198 (`addP`) cree desormais une ligne
-//      entierement vide et la carte du mosaique affiche « (offen) ».
+//      « 100 SI » ; `addP` cree desormais une ligne entierement vide (le
+//      <select> nait sur `<option value="">— Funktion —</option>`) et la
+//      carte du mosaique affiche « (offen) ».
 //      La sonde le CONSTATE (`funktion_vorbelegt`) au lieu de le supposer.
 //
 //  (5) Chemins d'images relatifs (famille K-0997) et navigateur pris sans
 //      l'ecluse du 29.08 : corriges comme chez les sondes soeurs.
+//
+//  ---- ADAPTATION DU 03.09.2026, MATIN (tick oeil-zeit-geld) ----
+//  Apres les 31 decisions posees ce matin, App.jsx relu en entier :
+//
+//  (6) LES NUMEROS DE LIGNE CITES AVAIENT TOUS BOUGE, et une sonde qui
+//      cite un numero faux envoie le lecteur suivant chercher au mauvais
+//      endroit. Releve du 03.09 au matin : le chip ArbZG de la LIGNE
+//      d'equipe est l.4208 (`az.map((w,wj)=><span className="wchip amber"
+//      title="Arbeitszeitgesetz">⚠ {w}</span>)`) — pas l.3954, qui porte
+//      aujourd'hui le chip « ⚠ ArbZG » de la LISTE DE CANDIDATS de
+//      l'assistant, un AUTRE chip au texte different. Le <select> Funktion
+//      est l.4206-4207, « + Mitarbeiter » (btn-addp) l.4283, le champ de
+//      recherche l.4444, le bouton `.edp-del` de la ligne l.4281. Les
+//      SELECTEURS, eux, sont tous verifies inchanges.
+//
+//  (7) Q27 (tranchee ce matin) — LE JOUR MESURE PEUT DESORMAIS PORTER UNE
+//      AMPEL ROUGE POUR UNE AUTRE RAISON QUE LA NOTRE. `ISTZEIT_PFLICHT_AB`
+//      = 2026-09-01 : a partir de cette date, le chip « Abschluss-Ampel »
+//      du jour n'accepte plus le seul FORMAT de `uhrzeit`, il exige une
+//      Ist-Zeit declaree en table `ist` pour CHAQUE personne de la Schicht.
+//      Or ce tick pose justement une personne de plus sur le jour, sans
+//      Ist-Zeit : l'Ampel du jour peut donc virer pendant la mesure. Ce
+//      n'est PAS l'ArbZG et ce n'est pas un defaut. La sonde releve
+//      separement les chips du JOUR (`chips_du_jour`) et ceux de la LIGNE
+//      (`chips_arbzg`), et nomme la date de bascule au rapport.
 //
 //  Usage : node scripts/v10/oeil/r08-test16-arbzg-uebertag-probe.mjs
 // ============================================================
@@ -75,6 +101,10 @@ const NOM_TEST = "P-R08-BAUSTELLE";
 const CANDIDAT = "P-R01-VOLLZEIT";
 const HEURES_AVANT = "07:00-15:00";
 const HEURES_TEST = "07:00-19:00";
+// 03.09.2026 (7) — Q27 : recopie de `ISTZEIT_PFLICHT_AB` (App.jsx, au-dessus de
+// PlanEdit). Ce fichier ne lit jamais le bundle de l'application : il mesure
+// l'ecran. Si Wilfrid deplace la bascule, cette ligne se corrige ici.
+const ISTZEIT_PFLICHT_AB = "2026-09-01";
 
 function geheimnis() {
   const pw = execFileSync("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", `
@@ -160,7 +190,7 @@ try {
     inp.dispatchEvent(new Event("input", { bubbles: true }));
     return true;
   }, "Suchen — Baustelle", NOM_TEST);
-  if (!okSearch) throw new Error("champ de recherche introuvable (placeholder « Suchen — Baustelle … », App.jsx l.4190)");
+  if (!okSearch) throw new Error("champ de recherche introuvable (placeholder « Suchen — Baustelle … », App.jsx l.4444)");
   await warten(1200);
 
   const ouverte = await page.evaluate((nom) => {
@@ -204,7 +234,7 @@ try {
   // ---- POSER LE CANDIDAT SUR CE JOUR (porte : nom valide, documents deja geprueft) ----
   const dejaLigne = await page.evaluate(() => !!document.querySelector('#k2-detail input[list="k2-manames"]'));
   if (!dejaLigne) {
-    // App.jsx l.4029 : `<button className="btn-addp">+ {tt("Mitarbeiter")}</button>`.
+    // App.jsx l.4283 : `<button className="btn-addp">+ {tt("Mitarbeiter")}</button>`.
     const ajoute = await klickText(page, "+ Mitarbeiter");
     constats.ligne_ajoutee = ajoute;
     if (ajoute) semis.ligne_ajoutee = true;
@@ -213,7 +243,7 @@ try {
     // au lieu de le supposer ; « 100 SI » ici serait une regression.
     constats.funktion_vorbelegt = await page.evaluate(() => {
       // La ligne qui vient de naitre est la DERNIERE ; sa premiere colonne
-      // est le <select> Funktion (App.jsx l.3952), juste avant « Gemeldet als ».
+      // est le <select> Funktion (App.jsx l.4206), juste avant « Gemeldet als ».
       const champs = [...document.querySelectorAll('#k2-detail input[list="k2-manames"]')];
       const row = champs.length ? champs[champs.length - 1].closest("tr") : null;
       const sel = row ? row.querySelector("select.k2-in.cell") : null;
@@ -230,16 +260,45 @@ try {
   constats.porte_a_accepte_le_nom = valeurRestee === CANDIDAT;
 
   // ---- LIRE LE BADGE ARBZG SUR LA LIGNE, AU MOMENT DE LA SAISIE ----
-  // App.jsx l.3954 : `{az.map(w => <span className="wchip amber"
-  // title="Arbeitszeitgesetz">⚠ {w}</span>)}`, ou `w` vaut exactement
-  // « >10h » ou « <11h Ruhe » (src/lib/planungsAssistent.js, arbzgMap).
+  // App.jsx l.4208 (relu le 03.09 au matin) : `{az.map((w,wj) => <span
+  // className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}`, ou `w`
+  // vaut exactement « >10h » ou « <11h Ruhe » (src/lib/planungsAssistent.js,
+  // arbzgMap). ATTENTION : le chip « ⚠ ArbZG » de l.3957 est un AUTRE chip, sur
+  // un AUTRE ecran (la liste de candidats de l'assistant) — il ne porte pas le
+  // motif, seulement le fait. C'est bien celui de la LIGNE qu'on lit ici.
+  //
+  // 03.09.2026 (7), Q27 — LES CHIPS DU JOUR SE LISENT A PART. L'Abschluss-Ampel
+  // du jour vit dans le `.k2-day` qui CONTIENT la ligne, pas dans la ligne : a
+  // partir du 01.09.2026 elle peut virer parce que la personne qu'on vient de
+  // poser n'a pas d'Ist-Zeit. Confondues avec les chips de la ligne, ces
+  // couleurs feraient accuser l'ArbZG d'un fait qui n'est pas le sien.
   const releve = await page.evaluate(() => {
-    const row = document.querySelector('#k2-detail input[list="k2-manames"]')?.closest("tr");
+    const champ = document.querySelector('#k2-detail input[list="k2-manames"]');
+    const row = champ?.closest("tr");
     if (!row) return null;
-    const chips = [...row.querySelectorAll(".wchip")].map((c) => ({ texte: c.innerText.trim(), titre: c.getAttribute("title") }));
-    return { html_row_snippet: row.innerHTML.slice(0, 1200), chips };
+    const jour = champ.closest(".k2-day");
+    const lire = (el) => [...el.querySelectorAll(".wchip")]
+      .map((c) => ({ texte: c.innerText.trim(), titre: c.getAttribute("title") }));
+    const chipsLigne = lire(row);
+    // Les chips du JOUR = ceux du `.k2-day` moins ceux qui vivent dans le
+    // tableau d'equipe (donc dans une ligne) : l'Ampel, la Bereitschaft, etc.
+    let chipsJour = null;
+    if (jour) {
+      const dansTableau = new Set([...jour.querySelectorAll(".k2-team .wchip")]);
+      chipsJour = [...jour.querySelectorAll(".wchip")]
+        .filter((c) => !dansTableau.has(c))
+        .map((c) => ({ texte: c.innerText.trim(), titre: c.getAttribute("title") }));
+    }
+    return { html_row_snippet: row.innerHTML.slice(0, 1200), chips: chipsLigne, chipsJour };
   });
   constats.releve_ligne = releve;
+  constats.chips_du_jour = releve && releve.chipsJour;
+  constats.istzeit_pflicht_ab = ISTZEIT_PFLICHT_AB;
+  constats.note_q27 = "Q27 (03.09.2026) : a partir du " + ISTZEIT_PFLICHT_AB
+    + ", l'Abschluss-Ampel du JOUR exige une Ist-Zeit declaree pour chaque personne "
+    + "de la Schicht. Cette sonde POSE une personne sans Ist-Zeit : une Ampel qui "
+    + "vire dans `chips_du_jour` est la regle tranchee, pas un defaut — et ce n'est "
+    + "jamais le badge ArbZG, qui vit dans `chips_arbzg` (la ligne).";
   const chipsArbzg = (releve?.chips || []).filter(
     (c) => (c.titre || "") === "Arbeitszeitgesetz" || /(^|\s|⚠)\s*(>\s*10\s*h|<\s*11\s*h)/i.test(c.texte || ""),
   );

@@ -8,7 +8,8 @@
 //  maison. L'écran qu'elle regarde est `src/AuthGate.jsx` : il passe
 //  TOUTES ses chaînes par `tt()` et porte UN seul `<select>`, celui de
 //  la langue (`className="jg-lang"`, `aria-label="Sprache / Language"`,
-//  AuthGate.jsx l.406-410) — c'est LUI que la sonde vise désormais par
+//  AuthGate.jsx l.436-440 — l.406-410 avant que Q24 ne fasse glisser le
+//  JSX, voir plus bas) — c'est LUI que la sonde vise désormais par
 //  son nom, et non plus « le premier select venu » (03.09, voir plus bas).
 //  Lois : ① le choix de langue offre exactement les six ;
 //  ② passer à une autre langue CHANGE le texte de l'écran (le français
@@ -16,7 +17,10 @@
 //  s'affiche, et cela À AUCUN INSTANT du voyage, pas seulement quand la
 //  sonde regarde (veille armée à la création du document, K-0990) ;
 //  ④ le turc rend ses signes propres (ç, ğ, ş, İ, ı) ;
-//  ⑤ zéro erreur console pendant tout le voyage (le runner la compte).
+//  ⑤ zéro erreur console pendant tout le voyage (le runner la compte) ;
+//  ⑥ (03.09 matin, Q24) AUCUNE ligne de l'écran ne reste MOT POUR MOT
+//  l'allemand une fois la langue changée — SANS EXCEPTION. C'était une
+//  mesure jusqu'à ce matin, c'est une loi depuis que la dette est payée.
 // ============================================================
 export const probe = {
   nom: "anmeldung-sprachen",
@@ -77,7 +81,9 @@ export const probe = {
     //      l'ecran public, la sonde attend 150 s un objet qui ne viendra
     //      pas, puis accuse l'app de n'avoir « JAMAIS rendu » son choix de
     //      langue : un faux rouge sur l'ecran d'entree. Elle nomme
-    //      desormais `select.jg-lang` (AuthGate.jsx l.406) et ne retombe
+    //      desormais `select.jg-lang` (AuthGate.jsx l.436 ce matin, l.406
+    //      la nuit derniere — Q24 a fait glisser le JSX de trente lignes,
+    //      et c'est exactement pourquoi on vise un NOM, pas un rang) et ne retombe
     //      sur « le premier select » qu'a defaut, en le DISANT (mesure
     //      `select_vise`).
     //
@@ -87,11 +93,15 @@ export const probe = {
     //      classe. Le turc pouvait donc « porter ses signes » alors que
     //      l'ecran entier serait reste allemand : un VERT FAUX. Les SIX
     //      noms de langue sont maintenant otes avant la lecture.
-    //      Mesure du 03.09 sur i18n.js (ttFor) : sur les 7 phrases que
-    //      l'ecran au repos met dans son innerText, le turc en rend 3
-    //      — « Çalışanlar », « Sevkiyat », « Giriş yap » — qui portent ç,
+    //      Mesure du 03.09 (nuit) sur i18n.js (ttFor) : sur les 7 phrases
+    //      que l'ecran au repos met dans son innerText, le turc en rendait
+    //      3 — « Çalışanlar », « Sevkiyat », « Giriş yap » — qui portent ç,
     //      ş et ı hors du menu. La loi tient donc, mais par ce qu'elle
     //      voulait mesurer, et non plus par le nom d'une autre langue.
+    //      RE-MESURE DU 03.09 AU MATIN : les SEPT sont traduites (voir
+    //      ⑥ plus bas), le turc en rend donc sept sur sept. La loi ④ ne
+    //      dependait deja plus du menu ; elle est maintenant portee par
+    //      tout l'ecran, et non plus par trois phrases sur sept.
     //
     //  (c) UN CHANGEMENT DE LANGUE POUVAIT MOURIR SANS RIEN DIRE.
     //      `choisir()` faisait `s.options[i].value` avec i = -1 quand
@@ -117,6 +127,45 @@ export const probe = {
     //  de AuthGate.jsx restent sans traduction en en/tr/pl/ro. La sonde
     //  la CHIFFRE (`lignes_restees_allemandes`) sans en faire un verdict :
     //  ce n'est pas a l'instrument de decider a la place de Wilfrid.
+    // ============================================================
+    //  03.09.2026, MATIN — LA DETTE EST PAYEE, ET LA MESURE DEVIENT LOI (⑥).
+    //
+    //  Wilfrid a tranche Q24 : « le plafond de dette compte ce qui est DU ».
+    //  Trois choses ont bouge cette nuit, et elles se lisent a la source, pas
+    //  au recit :
+    //    · les SEIZE clefs muettes du 02.09 sont posees dans i18n.auto.js —
+    //      les lois ① et ② du banc R23 · A8 sont retournees en `it()` et
+    //      portent « REPARE » dans leur titre ;
+    //    · les TROIS phrases d'erreur qui vivaient EN DUR dans
+    //      `anmeldeFehlerText` (429, compte non active, service coupe a 402)
+    //      sont entrees dans `tt()` et leurs cinq traductions sont posees ;
+    //    · les deux plafonds nommes — `DETTE_PLAFOND` du banc R23 · A8 et
+    //      `GATE_SCHULD_KEYS` du garde global `i18n.coverage.test.js` — sont
+    //      des listes VIDES, avec `toBeLessThanOrEqual(0)` au-dessus.
+    //
+    //  Verifie ce matin sur `ttFor`, phrase par phrase, pour les SEPT lignes
+    //  que l'ecran au repos met dans son innerText (les six noms de langue et
+    //  le nom propre otes) : « Willkommen zurück. », « Planung · Sicherheit ·
+    //  Team — alles im Blick. », « Mitarbeiter », « Disposition »,
+    //  « Anmelden », « Passwort vergessen? », « Anmeldung mit E-Mail und
+    //  Passwort. » — traduites en fr, en, tr, pl ET ro, aucune identique a
+    //  l'allemand.
+    //
+    //  CE QUI CHANGE POUR L'INSTRUMENT. `lignes_restees_allemandes` etait une
+    //  MESURE parce que la dette etait une decision de Wilfrid en attente. La
+    //  decision est prise et payee : la mesure devient une ASSERTION (⑥). Une
+    //  phrase neuve posee demain a l'ecran sans traduction rougit maintenant
+    //  ICI, au navigateur, et plus seulement au banc — c'est le sens de
+    //  « sans exception ». La mesure chiffree RESTE a cote de la loi : c'est
+    //  elle qui dira LAQUELLE des lignes a lache.
+    //
+    //  CE QUE CETTE SONDE NE PEUT PAS PROUVER, ET SON MOTIF. Les trois
+    //  phrases de Q24 ne paraissent a l'ecran qu'APRES une soumission
+    //  refusee ; cette sonde ne soumet rien (elle userait le quota
+    //  d'authentification du vrai domaine, cf. `anmeldung-formular`). Elles
+    //  ne sont donc PAS dans les sept lignes ci-dessus, et leur passage par
+    //  les six langues est prouve au banc (⑥ de R23 · A8), pas ici. Le dire
+    //  vaut mieux que de laisser croire que ⑥ les couvre.
     // ============================================================
     // Le select de langue, nomme (a). Le repli reste possible mais se dit.
     const SELECT_LANGUE = "select.jg-lang";
@@ -275,18 +324,39 @@ export const probe = {
       o.ok(!cleBrute.test(roumain), "aucune cle brute en roumain");
       o.mesure("longueurs", { de: allemand.length, fr: francais.length, tr: turc.length, ro: roumain.length });
 
-      // La dette de R23 · A8, CHIFFREE et non jugee : combien de lignes de
-      // l'ecran (hors noms de langue, hors nom propre) restent MOT POUR MOT
-      // l'allemand une fois la langue changee. Mesure du 03.09 sur i18n.js :
-      // 4 des 7 phrases visibles sont encore allemandes en en/tr/pl/ro.
+      // ⑥ (03.09 matin, Q24) — SANS EXCEPTION, ET C'EST DESORMAIS UNE LOI.
+      // Combien de lignes de l'ecran (hors noms de langue, hors nom propre)
+      // restent MOT POUR MOT l'allemand une fois la langue changee. C'etait
+      // une mesure tant que la dette de R23 · A8 etait une decision en
+      // attente ; Wilfrid a tranche Q24, les seize clefs et les trois phrases
+      // d'erreur sont posees dans i18n.auto.js, les deux plafonds nommes sont
+      // a ZERO. Une dette payee ne se garde pas en mesure : elle se garde en
+      // assertion, sinon la prochaine phrase muette rentre sans un bruit —
+      // c'est la faute exacte que la ligne nue du garde global avait commise.
+      // Mesure du 03.09 au matin sur ttFor : 0 des 7 lignes visibles reste
+      // allemande, dans les cinq langues.
       const lignes = (t) => sansNomsDeLangue(t).split("\n").map((x) => x.trim())
         .filter((x) => x.length > 3 && /[A-Za-zÀ-ž]/.test(x) && !/Josan|Romuald/.test(x));
       const restees = (t) => { const de = new Set(lignes(allemand)); return lignes(t).filter((x) => de.has(x)); };
+      const deTotal = lignes(allemand).length;
       o.mesure("lignes_restees_allemandes", {
-        de_total: lignes(allemand).length,
+        de_total: deTotal,
         fr: restees(francais).length, tr: restees(turc).length, ro: restees(roumain).length,
+        exemples_fr: restees(francais).slice(0, 3),
         exemples_tr: restees(turc).slice(0, 3),
+        exemples_ro: restees(roumain).slice(0, 3),
       });
+      // Le temoin d'abord : une lecture qui ne trouve RIEN a comparer rendrait
+      // « zero ligne restee allemande » sur du vide — le vert le plus faux qui
+      // soit. L'ecran doit d'abord porter ses lignes.
+      o.ok(deTotal >= 5,
+        `l'ecran au repos porte bien ses lignes traduisibles, sans quoi ⑥ verdirait sur du vide (lu: ${deTotal})`);
+      for (const [nom, texte] of [["francais", francais], ["turc", turc], ["roumain", roumain]]) {
+        const r = restees(texte);
+        o.ok(r.length === 0,
+          `⑥ Q24 — en ${nom}, AUCUNE ligne de l'ecran de connexion ne reste l'allemand mot pour mot`
+          + ` (lu: ${r.length} sur ${deTotal}${r.length ? ` — « ${r.slice(0, 3).join(" » « ")} »` : ""})`);
+      }
 
       // retour au sol : l'allemand, comme trouvé. Le critere d'attente est
       // ici l'etat EXACT qu'on s'apprete a asserer (K-0990).

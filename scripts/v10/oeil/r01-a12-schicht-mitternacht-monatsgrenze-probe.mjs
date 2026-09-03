@@ -44,7 +44,8 @@
 //
 //  (A) GRAVE — LA SONDE LISAIT LA MAUVAISE COLONNE, ET RENDAIT DONC
 //      TOUJOURS « rien au bord du mois ». Le tableau journalier du
-//      Nachweis (src/modules/lohn/components/NachweisTab.jsx l.340-348)
+//      Nachweis (src/modules/lohn/components/NachweisTab.jsx l.341-348,
+//      relu le 03.09 au matin — l'en-tete l.341, la cellule l.348)
 //      commence par `z.tagKurz` (« Mo », « Di ») ; LA DATE est la
 //      colonne SUIVANTE, ecrite « 31.08. ». Chercher « 31. » dans
 //      `l[0]` ne peut jamais correspondre :
@@ -60,7 +61,7 @@
 //      rend "" (et non « Invalid Date ») quand la date est illisible
 //      (src/lib/dates.js, banc zeit-datumsautoritaet ④/⑤). Or la barre
 //      des mois du Stundenzettel se fabrique par
-//      `s.add(monthKey(e.date))` (NachweisTab.jsx l.240-242) : un
+//      `s.add(monthKey(e.date))` (NachweisTab.jsx l.239-243) : un
 //      Einsatz a la date cassee y pose maintenant une entree VIDE, sans
 //      nom, au lieu d'un « Invalid Date » voyant. La sonde la NOMME
 //      (`mois_sans_date_lisible`) — elle ne la juge pas : « un Einsatz
@@ -77,6 +78,42 @@
 //      semaine precedente (« 25.08-31.08.26 »). Selon l'ordre des
 //      options, la sonde pouvait semer dans la semaine d'AVANT. Le
 //      lundi s'ancre desormais au DEBUT de la plage (« · 31.08- »).
+//
+//  ---- ADAPTATION DU 03.09.2026, MATIN (tick oeil-zeit-geld) ----
+//  APRES les 31 decisions posees ce matin. Trois faits :
+//
+//  (D) GRAVE — LE POINT (A) N'AVAIT ETE FAIT QU'A MOITIE. L'en-tete
+//      ci-dessus annonce depuis cette nuit que « la date se lit desormais
+//      dans la colonne DATUM (index 1) » ; le lecteur `lireTableauEtGesamt`
+//      CALCULE bien `colDate` par l'en-tete... et le VERDICT, dix lignes
+//      plus bas, cherchait toujours le jour dans `l[0]` — la colonne
+//      `z.tagKurz` (« Mo », « Di »). `ligneDuBord` restait donc null et
+//      `mois_suivant_porte_une_ligne_le_01` false quoi que porte l'ecran :
+//      un VERT faux, exactement sur le fait mesure. La colonne calculee est
+//      maintenant CELLE QU'ON LIT (`l[colDate]`), et `colonne_date_lue`
+//      sort au verdict — l'en-tete le promettait sans le tenir.
+//      (NachweisTab.jsx, relu ce matin : l.341 les en-tetes « Tag | Datum |
+//      als | von | bis | … », l.348 la cellule `z.datum.slice(8)`
+//      + « . » + `z.datum.slice(5,7)` + « . » = « 31.08. ».)
+//
+//  (E) LE JOUR SE COMPARE SUR LA FORME QUE L'ECRAN ECRIT. `String(
+//      getUTCDate())+"."` rend « 5. » pour un 5, alors que la cellule porte
+//      « 05.08. » (deux chiffres, `slice(8)`). Le bord de mois tombe
+//      toujours entre 28 et 31, donc le defaut ne s'est jamais vu — il
+//      attendait le premier reemploi. On compare desormais au libelle
+//      complet du jour (« 31.08. »), deja calcule par `jjmm`.
+//
+//  (F) Q27 (tranchee ce matin) — L'IST-ZEIT DEVIENT OBLIGATOIRE A PARTIR
+//      DU 01.09.2026 (`ISTZEIT_PFLICHT_AB`, App.jsx au-dessus de PlanEdit).
+//      Le chip « Abschluss-Ampel » du Kasten ne se contente plus du FORMAT
+//      de la case `uhrzeit` pour les jours >= a cette date : il exige une
+//      Ist-Zeit declaree en table `ist`, POUR CHAQUE personne de la Schicht.
+//      Cette sonde seme sur le DERNIER JOUR DU MOIS ECOULE : le 31.08.2026
+//      tant qu'on est en septembre (regle ANCIENNE, format seul), mais le
+//      30.09 des le 1er octobre — et alors l'Ampel du semis sera ROUGE sans
+//      Ist-Zeit. Ce serait la REGLE, pas un defaut. La sonde le dit
+//      (`istzeit_pflicht_am_jour_de_bord`) pour que le lecteur du rapport ne
+//      prenne pas la decision de Wilfrid pour une regression.
 //
 //  Usage : node scripts/v10/oeil/r01-a12-schicht-mitternacht-monatsgrenze-probe.mjs [capture.jpeg]
 // ============================================================
@@ -116,6 +153,16 @@ const MONTAG = iso(new Date(Date.UTC(GRENZTAG.getUTCFullYear(), GRENZTAG.getUTCM
 const jjmm = (d) => d.slice(8) + "." + d.slice(5, 7);
 const WOCHE_LABEL = jjmm(MONTAG);                // « 31.08 » — dans la barre des semaines
 const GRENZ_LABEL = jjmm(MONATSGRENZE);          // « 31.08 » — dans le tableau journalier
+// 03.09.2026 (point E) — LA CELLULE, MOT POUR MOT. NachweisTab.jsx l.348 ecrit
+// `z.datum.slice(8)` + "." + `z.datum.slice(5,7)` + "." : deux chiffres pour le
+// jour, un point final. « 5. » ne rencontrera jamais « 05.08. ».
+const GRENZ_ZELLE = GRENZ_LABEL + ".";           // « 31.08. »
+const ERSTER_ZELLE = "01." + MONAT_B.slice(5, 7) + "."; // « 01.09. »
+// 03.09.2026 (point F) — Q27 : la date de bascule de l'Ist-Zeit, recopiee de
+// `ISTZEIT_PFLICHT_AB` (App.jsx, au-dessus de PlanEdit). Elle n'est pas
+// importee : ce fichier ne lit jamais le bundle de l'application, il mesure
+// l'ecran. Si Wilfrid deplace la bascule, cette ligne se corrige ici.
+const ISTZEIT_PFLICHT_AB = "2026-09-01";
 const COFFRE = join(homedir(), "JosanV10", "rollen-konten.credential.xml");
 const dit = (k, v) => console.log(k + " :: " + JSON.stringify(v));
 
@@ -418,13 +465,14 @@ async function verlauf(page) {
     const lireJournalier = (monatCible) => page.evaluate((monatCible) => {
       const s = [...document.querySelectorAll("section.sec")].find((x) => /STUNDENZETTEL/.test((x.querySelector(".sec-t") || {}).innerText || ""));
       if (!s) return { options: [], gesetzt: false, affiche: null, motif: "section STUNDENZETTEL absente" };
-      // sels[0] = Mitarbeiter, sels[1] = Monat (NachweisTab.jsx l.265/271).
+      // sels[0] = Mitarbeiter (l.265), sels[1] = Monat (l.272) — NachweisTab.jsx,
+      // relu le 03.09 au matin : les deux <select class="inp"> de `.kf-lt-akt`.
       const sels = s.querySelectorAll(".kf-lt-akt select");
       const monatSel = sels[1];
       const options = monatSel ? [...monatSel.querySelectorAll("option")].map((o) => o.value) : [];
       // 03.09.2026 (tick oeil-zeit, point B) — L'ENTRÉE SANS NOM. La barre des
       // mois se fabrique par `s.add(monthKey(e.date))` (NachweisTab.jsx
-      // l.240-242). Depuis cette nuit `monthKey` rend "" pour une date
+      // l.239-243). Depuis cette nuit `monthKey` rend "" pour une date
       // illisible (avant : « NaN-NaN ») et `monthLabel("")` rend "" (avant :
       // « Invalid Date ») : le seau des Einsätze sans date lisible est
       // toujours là, mais il est devenu MUET — une option vide, sans
@@ -489,12 +537,17 @@ async function verlauf(page) {
 
     if (process.argv[2]) await page.screenshot({ path: join(repo, "docs", "AUTOPILOT", "V10", "v10-r01-a12-3-nachweis-" + process.argv[2]), type: "jpeg", quality: 70 });
 
-    // Le jour du bord se cherche par son propre numéro (« 31. » quand le mois
-    // en compte 31, « 30. » ou « 28. » ailleurs) : le tableau journalier
-    // n'appartient plus à août.
-    const jourDuBord = String(GRENZTAG.getUTCDate()) + ".";
-    const ligneDuBord = aoutTableau && aoutTableau.lignes ? aoutTableau.lignes.find((l) => (l[0] || "").trim().startsWith(jourDuBord)) : null;
-    const septALaLigne = septTableau && septTableau.lignes ? septTableau.lignes.some((l) => /^0?1\./.test(l[0] || "")) : false;
+    // 03.09.2026 (point D) — ON LIT LA COLONNE QU'ON A CALCULEE. `colDate` est
+    // trouve par l'en-tete « Datum » depuis cette nuit, mais le verdict cherchait
+    // encore dans `l[0]`, la colonne `z.tagKurz` (« Mo », « Di ») : la ligne du
+    // bord ne pouvait JAMAIS etre trouvee, et l'absence passait pour une mesure.
+    // La colonne est prise a chaque tableau (le mois du semis et le suivant
+    // peuvent, en theorie, ne pas rendre le meme en-tete).
+    const dateDe = (tab, l) => ((l && l[(tab && Number.isInteger(tab.colDate) && tab.colDate >= 0) ? tab.colDate : 1]) || "").trim();
+    const ligneDuBord = aoutTableau && aoutTableau.lignes
+      ? aoutTableau.lignes.find((l) => dateDe(aoutTableau, l).startsWith(GRENZ_ZELLE)) : null;
+    const septALaLigne = septTableau && septTableau.lignes
+      ? septTableau.lignes.some((l) => dateDe(septTableau, l).startsWith(ERSTER_ZELLE)) : false;
     const septHasNaN = septTableau && septTableau.gesamt ? /NaN|undefined/i.test(septTableau.gesamt) : false;
 
     return {
@@ -503,7 +556,19 @@ async function verlauf(page) {
       mois_du_semis: MONAT_A,
       mois_suivant: MONAT_B,
       ligne_du_bord_dans_le_mois_du_semis: ligneDuBord,
-      libelle_du_jour_cherche: GRENZ_LABEL,
+      libelle_du_jour_cherche: GRENZ_ZELLE,
+      libelle_du_premier_du_mois_suivant: ERSTER_ZELLE,
+      // Point D : la sonde DIT dans quelle colonne elle a lu la date, au lieu de
+      // la supposer — un `null` ci-dessus se lit alors pour ce qu'il est.
+      colonne_date_lue: {
+        mois_du_semis: aoutTableau && { index: aoutTableau.colDate, entetes: aoutTableau.entetes },
+        mois_suivant: septTableau && { index: septTableau.colDate, entetes: septTableau.entetes },
+      },
+      // Point F, Q27 : le jour du semis est-il DEJA soumis a l'obligation
+      // d'Ist-Zeit ? Si oui, une Abschluss-Ampel rouge sur ce Kasten est la
+      // regle tranchee par Wilfrid ce matin, pas une regression.
+      istzeit_pflicht_am_jour_de_bord: MONATSGRENZE >= ISTZEIT_PFLICHT_AB,
+      istzeit_pflicht_ab: ISTZEIT_PFLICHT_AB,
       mois_du_semis_gesamt: aoutTableau && aoutTableau.gesamt,
       mois_suivant_gesamt: septTableau && septTableau.gesamt,
       mois_suivant_porte_une_ligne_le_01: septALaLigne,

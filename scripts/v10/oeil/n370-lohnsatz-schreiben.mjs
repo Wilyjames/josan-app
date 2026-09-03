@@ -61,6 +61,22 @@
 //     ABSOLU sous ~/JosanV10/couloirs (K-0997 : les chemins hors de la reserve
 //     ont fabrique R08/ et UserswilfrJosanV10profil/ a la racine du depot).
 //
+//  ── 03.09.2026, MATIN (tick oeil-rollen) ──
+//
+//  ⑥ TROIS OUVERTURES DE VUE ESSAYAIENT `[data-view]` / `[data-v]` AVANT LE
+//     LIBELLE. Ces attributs n'existent NULLE PART dans src (mesure du jour :
+//     `grep -rn "data-view|data-v=" src/` rend zero ligne) ; le menu est bati
+//     sur des libelles (App.jsx l.1380 pour le groupe TEAM). Un selecteur mort
+//     n'est pas un repli : c'est une promesse que personne ne tient.
+//  ⑦ Q15 NE TOUCHE PAS CE ROLE, ET C'EST POUR CELA QU'IL RESTE LE BON PORTEUR
+//     DU GESTE. La migration 20260903091000 a coupe la paie en deux etages :
+//     `lohnsatz.select` (les taux) reste a administrator / geschaeftsfuehrung /
+//     `lohn` — les trois roles d'hier. `p-rolle-lohn` lit donc toujours l'ecran
+//     Stundenlohne et l'ecrit toujours (`lohn.write`, inchangee : la migration
+//     dit en toutes lettres qu'elle n'ajoute aucune branche d'ecriture). Ce que
+//     Q15 ferme, c'est la porte de l'Einsatzleitung — mesuree ailleurs, par
+//     n370-serrure-kontrolle.mjs.
+//
 //  Usage : node scripts/v10/oeil/n370-lohnsatz-schreiben.mjs [--marke <nom>]
 // ============================================================
 import puppeteer from "puppeteer-core";
@@ -248,10 +264,10 @@ const ETALON_AUGUST = {
  *  La lecture de référence, en lecture pure et par rôle, vit désormais
  *  dans scripts/v10/oeil/n370-lohn-monat-lesen.mjs. */
 const lohnMonatLesen = async () => {
+  // 03.09 : le LIBELLE seul — `[data-view]`/`[data-v]` sont morts (en-tete ⑥).
   const ouvert = await page.evaluate(() => {
-    const c = [...document.querySelectorAll("[data-view],[data-v],button,a,li")]
-      .find((e) => (e.getAttribute("data-view") || e.getAttribute("data-v")) === "lohnauto"
-        || /^\s*Lohn\s*\(automatisch\)\s*$/i.test(e.innerText || ""));
+    const c = [...document.querySelectorAll("button,a,li")]
+      .find((e) => /^\s*Lohn\s*\(automatisch\)\s*$/i.test(e.innerText || ""));
     if (!c) return false;
     c.click(); return true;
   });
@@ -328,9 +344,8 @@ async function solZurueckgeben() {
     // s'est arrêté ailleurs), on y revient avant de reposer la valeur.
     const daheim = await page.evaluate(() => {
       if (document.querySelector("table.tbl.loehne tbody tr")) return true;
-      const c = [...document.querySelectorAll("[data-view],[data-v],button,a,li")]
-        .find((e) => (e.getAttribute("data-view") || e.getAttribute("data-v")) === "loehne"
-          || /^\s*Stundenl(ö|oe)hne\s*$/i.test(e.innerText || ""));
+      const c = [...document.querySelectorAll("button,a,li")]
+        .find((e) => /^\s*Stundenl(ö|oe)hne\s*$/i.test(e.innerText || ""));
       if (!c) return false;
       c.click(); return true;
     });
@@ -397,9 +412,8 @@ try {
   // --- ouvrir Stundenlöhne et trouver la ligne d'un SEMIS
   const ziel = await page.evaluate(async (src) => {
     const nomDe = eval(src);
-    const c = [...document.querySelectorAll("[data-view],[data-v],button,a,li")]
-      .find((e) => (e.getAttribute("data-view") || e.getAttribute("data-v")) === "loehne"
-        || /^\s*Stundenl(ö|oe)hne\s*$/i.test(e.innerText || ""));
+    const c = [...document.querySelectorAll("button,a,li")]
+      .find((e) => /^\s*Stundenl(ö|oe)hne\s*$/i.test(e.innerText || ""));
     if (!c) return { gefunden: false };
     c.click();
     await new Promise((s) => setTimeout(s, 4000));

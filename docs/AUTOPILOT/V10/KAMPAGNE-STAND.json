@@ -1,5 +1,78 @@
 {
   "revier": "R08",
+  "revier_hinweis": "03.09.2026 matin, tick docs-digest-bilan : ce champ est LAISSE a R08 parce que des outils le lisent, mais il ne dit plus l avancement — LA CAMPAGNE EST FINIE. L etat qui fait foi est le bloc kampagne_beendet ci-dessous. Un champ qu on ne peut pas retirer sans casser un outil se DATE au lieu de mentir.",
+  "kampagne_beendet": {
+    "quand": "2026-09-03, matin",
+    "etat": "FINIE — 69 des 73 clefs de campagne fermees au registre, 4 ouvertes, 31 regles tranchees et posees",
+    "ordre_verbatim": "toutes les questions ont comme reponse ta recommandation / tout ce qui doit encore etre tranche se tranche selon ta recommandation et tu implementes tout",
+    "chiffres": {
+      "defauts_mesures_le_02_09": 245,
+      "graves": 112,
+      "graves_confirmes": 73,
+      "graves_refutes": 39,
+      "moyens_et_bas": 133,
+      "repares_par_45_agents": 194,
+      "refuses_scenario_sans_producteur_devenus_tests_sains": 37,
+      "vague_des_42_un_agent_par_banc": {
+        "preuves_reparees": 146,
+        "bancs_sains": 39,
+        "preuves_laissees": 13,
+        "questions_de_regle_posees": 31
+      },
+      "regles_posees_par_15_agents": 31,
+      "clefs_de_campagne_fermees": 69,
+      "clefs_de_campagne_ouvertes": 4,
+      "migrations_au_depot": 57,
+      "preuves_encore_debout": 7
+    },
+    "clefs_ouvertes": [
+      { "id": "K-1462", "revier": "R08", "schluessel": "R08|agenten-spur-fermer-ou-rouvrir-un-mois-de-paie-n-atteint-jamais-le-verlauf-de-la-maison" },
+      { "id": "K-1463", "revier": "R08", "schluessel": "R08|agenten-spur-notation-schuldentscheiden-declare-un-homme-fautif-et-note-son-malus-sans-une-li" },
+      { "id": "K-1468", "revier": "R04", "schluessel": "R04|agenten-r04-la-correction-manuelle-d-un-compteur-d-urlaub-n-a-ni-humain-ni-trace" },
+      { "id": "K-1469", "revier": "R04", "schluessel": "R04|agenten-r04-l-ecran-promet-tage-zurueckgebucht-avant-de-savoir-et-l-echec-d-ecriture-ne-se-d" }
+    ],
+    "clefs_ouvertes_famille": "les quatre sont de la MEME famille — une ecriture sans temoin — la premiere des quatre familles nommees par la nuit du 02.09. Elles ne sont pas oubliees : ce sont les dernieres, et elles demandent de toucher au Verlauf de la maison.",
+    "suite_de_tests": {
+      "fichiers": 790,
+      "tests_environ": 10975,
+      "expected_fail": 7,
+      "expected_fail_serie": "469 le 02.09 -> 98 dans la Porte de 02:55 la nuit -> 7 ce matin",
+      "duree_machine_libre_min": "2 a 3",
+      "duree_sous_charge_min": "6 a 10",
+      "regle": "un it.fails n est PAS un rouge, il se retourne en it() a la reparation. Un instrument regle sur une centaine d expected fail attendus declarerait aujourd hui anormale une suite presque entierement reparee : ce chiffre se RE-MESURE, il ne se recopie pas.",
+      "interdit": "ne jamais jouer la suite complete pendant qu une vague d agents ecrit — elle mesure une cible mouvante, rougit des bancs sains et n avance pas (4 fichiers en 20 minutes, mesure du 03.09)."
+    },
+    "bancs_agents": "src/**/__tests__/agenten-<territoire>-*.test.js — 97 fichiers au soir du 02.09, 118 ce matin (re-comptes fichier par fichier).",
+    "rapports": [
+      "docs/AUTOPILOT/V10/AGENTEN-BILAN-2026-09-02.md",
+      "docs/AUTOPILOT/V10/AGENTEN-REPARATION-2026-09-02.md",
+      "docs/AUTOPILOT/V10/AGENTEN-98-PREUVES-2026-09-03.md",
+      "docs/AUTOPILOT/V10/AGENTEN-V10-NACHT-2026-09-03.md",
+      "docs/AUTOPILOT/V10/ENTSCHEIDUNGEN-31-2026-09-03.md"
+    ],
+    "reste_apres_la_campagne": "les 4 clefs ci-dessus ; les 7 preuves debout ; les 82 points « offen » des agents d implementation (ENTSCHEIDUNGEN-31, section du bas) ; la readaptation finale de la V10 ; le 402 de production et le deploiement, tous deux gestes de Wilfrid.",
+    "lecon_d_orchestration": "une vague lancee dans l heure qui precede la reinitialisation de la fenetre de session (5 h, bornes connues d avance : 1:20, 6:20) MEURT ENTIERE — 33 agents perdus a 01:0x — et laisse des fichiers a moitie ecrits qui ont l air de travail fait. On regarde l heure AVANT de lancer, et on re-confie les memes fichiers a la vague suivante au lieu de croire l arbre."
+  },
+  "base_stand": {
+    "quand": "2026-09-03",
+    "migrations": 57,
+    "garde": "VERTE, reference re-posee",
+    "rapport": "docs/AUTOPILOT/V10/MIGRATIONS-WACHE-LETZTER-LAUF.json, joue le 2026-09-03T06:13:56Z, verdikt REFERENZ_EVOLUTION — empreinte changee, EXPLIQUEE par les 4 migrations neuves du depot. Une empreinte qui bouge pour une raison LUE n est pas une garde qui rougit.",
+    "migrations_du_03_09": [
+      "20260903031700 — rolle_aus_drole, les 3 profils perdus",
+      "20260903090000 — Q13, permissions miroir unterkunft/fahrgemeinschaft/projektmanager",
+      "20260903091000 — Q15, lohnsatz.select : taux nominatifs aux 3 roles d hier, euros du suivi a l Einsatzleitung",
+      "20260903092000 — kosten_zuordnung_manuell accepte le TEXTE"
+    ],
+    "empreinte_des_droits": "e1334423811b"
+  },
+  "produktion_402": {
+    "seit": "2026-09-03 01:20",
+    "was": "la production rend HTTP 402 « Service for this project is restricted due to the following violations: exceed_egress_quota » sur /auth/v1/token, /auth/v1/health ET /rest/v1/app_state. Registre K-1577.",
+    "consequence_pour_les_instruments": "AUCUN verdict d ecran authentifie n est mesurable. Toute sonde SCHIRM/Oeil jouee en production aujourd hui mesure un quota, pas l app. Les 31 regles du matin sont prouvees AU BANC, jamais au navigateur, et c est dit partout ou elles sont inscrites.",
+    "les_deux_feux_verts_qui_mentent": "josan-cockpit.de rend HTTP 200 (coquille statique servie par Cloudflare, qui ne touche jamais Supabase) et /auth/v1/health SANS clef rend 401 « No API key found », reponse normale d un service en bonne sante. Le mur ne sort qu avec la clef publiable. REGLE : on sonde le service avec les MEMES en-tetes que l application, ou on ne sonde rien.",
+    "qui_peut_lever": "Wilfrid seul (plan superieur ou retrait du plafond de depense). Le jour ou c est leve : node scripts/v10/oeil/rollen-konten.mjs, puis les sondes d ecran."
+  },
   "remise_a_zero": {
     "quand": "2026-08-27",
     "ordre_verbatim": "tu va tt corriger prufen q uil ya po d erreur et recommncer tt a zero",
@@ -54,10 +127,30 @@
     }
   },
   "porte_stand": "VERTE le 28.08 apres le tick de jugement du n369 : huit marches, P7 SCHIRM PRODUCTION vert en 536 s avec 28 sondes jouees et AUCUNE sautee (archives PORTE-N387-VERTE.json et SCHIRM-N387-P7-VERT.json). Le lauf PRECEDENT du meme matin etait ROUGE au P7 sur deux sondes, sans qu une ligne d app ait change (bundle index-BY3LVR9k.js identique avant et apres) : c etait le n387.",
+  "porte_stand_03_09": {
+    "quand": "2026-09-03T00:46:47Z (mode DEPLOY)",
+    "verdict": "ROUGE",
+    "ou": "P1 a P4 VERTS, P5 SCHIRM (ticket local) ROUGE — 4 sondes jouees, toutes les autres SAUTEES.",
+    "p1": "VERT sur 371 fichiers : « liste trop longue pour le shell, repli INTEGRAL ». Le repli de K-1587 marche — P1 juge de nouveau le CODE, alors que le 02.09 il tombait sur « Die Befehlszeile ist zu lang » avant d avoir rien mesure.",
+    "p2": "VERT — 772 fichiers, 10 626 passes | 98 expected fail (10 724), 274 s, demarre a 02:55:53 Berlin. C est la photo de LA NUIT, prise AVANT les 15 agents d implementation du matin : ce matin la suite fait 790 fichiers, ~10 975 tests et 7 expected fail.",
+    "p4_oeil": "VERT — matrice contre referentiel, anmeldung.* pixels IDENTIQUES.",
+    "ce_que_le_rouge_dit_vraiment": "le rouge a DEMENAGE du P1 au P5, et son motif ne parle toujours pas du code : le P5 ne peut plus jouer ses sondes d ecran (402 de production, et sonde authentifiee sans --profil). Un rouge dont le motif ne parle pas du code se repare comme une panne d instrument, pas comme un rouge de plus.",
+    "rapport": "docs/AUTOPILOT/V10/PORTE-LETZTER-LAUF.json (perimetre : ancre 0a2f085f, 469 fichiers)"
+  },
   "dernier_tick": {
     "quand": "2026-09-02 (tick de MESURE, sonnet, R01)",
     "dossier": "R01 -- hygiene de registre (reclassement eingeordnet de 4 konstat verts ballottes depuis le 28.08)",
     "verdict": "BERICHT -- aucune mesure neuve jouable (memoire sous le seuil, 5 clefs authentiques toutes JUGEMENT/deploiement/Wilfrid) ; 4 entrees mal classees (K-0107, K-0120, K-0122, K-0202, toutes VERTES sans reste_ouvert propre) reclassees eingeordnet (K-1262-K-1265), la file R01 passe de 9 a 5 clefs."
+  },
+  "dernier_tick_hinweis": "03.09.2026 matin, tick docs-digest-bilan : le bloc dernier_tick ci-dessus date du 02.09 et n a pas ete efface. Depuis, trois ticks de jugement ont ecrit au BAUJOURNAL (K-1333 le reset de septembre et le 402 ; K-1334 le compte sans profil et la Porte muette ; K-1363 R12/A5 repare au depot mais pas a l ecran), puis les vagues de reparation et les 15 agents d implementation. L etat qui fait foi n est plus ici : c est le registre (1675 lignes, dernier id K-1670, 261 clot au matin du 03.09) et le BAUJOURNAL.",
+  "registre_stand_03_09": {
+    "quand": "2026-09-03, matin",
+    "lignes": 1675,
+    "dernier_id": "K-1670",
+    "entrees_konstat": 310,
+    "entrees_clot": 261,
+    "mesure": "compte direct sur docs/AUTOPILOT/V10/REGISTER/KONSTATE.jsonl, aucun git, aucun reseau. Le comptage par CLEF (defauts / clos / en file) demande node et n a PAS ete rejoue ce matin : la commande qui le refait est dans BILAN-DEFAUTS.md.",
+    "regle": "on relit le REGISTRE, jamais la page."
   },
   "rollen_konten": {
     "quand": "2026-08-28",

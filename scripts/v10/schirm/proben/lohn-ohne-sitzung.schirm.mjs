@@ -40,6 +40,26 @@
 //  c'est risquer d'élargir la porte d'un cran de trop ; ce que cette
 //  sonde tient — `anon` ne lit RIEN, n'écrit RIEN — est justement ce
 //  qu'un élargissement raterait. Elle est jouée après chaque migration.
+//
+//  03.09.2026, MATIN — LA SERRURE A BOUGÉ UNE SECONDE FOIS, ET C'EST LE
+//  MÊME PRÉDICAT. Quatre migrations sont tombées ce matin (le dépôt en
+//  compte 57, la garde des migrations le dit) et l'une d'elles touche
+//  exactement ce que cette sonde surveille : `20260903091000` (Q15) fait
+//  un `create or replace` sur `app_state_lesbar` — LE prédicat que la
+//  policy `app_state_lesen` consulte — et lui ajoute une branche EN TÊTE :
+//    `when p_key = 'state:lohnsaetze' then authorize('lohnsatz.select')`
+//  Q23 (02.09) avait donné `lohn.select` à l'Einsatzleitung pour le SUIVI
+//  et lui avait ouvert les BARÈMES par la même porte (le LIKE
+//  `state:lohn%` d'`app_state_ist_lohn` attrape `state:lohnsaetze`) ; Q15
+//  referme ce second étage sur trois rôles — administrator,
+//  geschaeftsfuehrung, lohn. C'est un RÉTRÉCISSEMENT pour un rôle
+//  authentifié, donc rien qu'un anonyme puisse gagner. Mais le geste,
+//  lui, est le plus risqué qui soit : réécrire un prédicat de lecture.
+//  Une branche mal ordonnée, un `else true` déplacé, et la porte s'ouvre
+//  d'un cran de trop. Ce que cette sonde tient — `anon` ne lit RIEN sur
+//  les NEUF clés, `state:lohnsaetze` comprise — est justement la preuve
+//  qu'un tel accident raterait. Elle est jouée après chaque migration ;
+//  celle-ci en méritait deux.
 // ============================================================
 
 /** Les NEUF clés où vit l'argent du Revier R01 (territoire du dossier :
@@ -54,7 +74,17 @@
  *  la maison VIDÉE et jamais celle où les taux horaires vivent
  *  maintenant : un GRANT ouvert sur `state:lohnsaetze` serait passé sous
  *  la sonde sans une ligne rouge. La migration Q23 du 02.09 le redit en
- *  toutes lettres : c'est une clé de paie. Elle entre ici. */
+ *  toutes lettres : c'est une clé de paie. Elle entre ici.
+ *
+ *  03.09, MATIN — ET ELLE Y RESTE, MAIS ELLE N'EST PLUS LA MÊME CLÉ.
+ *  Q15 (migration 20260903091000) lui donne sa PROPRE permission,
+ *  `lohnsatz.select`, distincte de `lohn.select` : elle n'est plus une
+ *  clé de paie parmi d'autres, c'est l'étage des BARÈMES, tenu aux trois
+ *  seuls métiers de la paie. Pour un ANONYME cela ne change rien — il
+ *  n'a ni l'une ni l'autre — et c'est précisément pourquoi la liste ne
+ *  bouge pas : une permission neuve ne se lit pas dans un statut HTTP.
+ *  Ce que la sonde garde ici, c'est que le découpage en deux étages n'a
+ *  ouvert AUCUNE des deux portes à qui n'a pas de session. */
 const CLES_DE_L_ARGENT = [
   "state:lohn", "state:lohnabschluss", "state:lohnkonfig", "state:lohnklaerung",
   "state:buero", "state:buerokonfig", "state:bueroabschluss", "app:stammdaten",

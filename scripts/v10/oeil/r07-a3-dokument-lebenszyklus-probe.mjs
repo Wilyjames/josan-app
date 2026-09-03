@@ -61,6 +61,28 @@
 //  l'horloge (« 2026-08-01 » ecrit en dur etait la faute exacte punie par le
 //  banc v10.keine-sonde-friert-ein-datum-ein).
 //
+//  03.09.2026, MATIN — RELU CONTRE L'APP APRES LES 31 DECISIONS.
+//  Ce que ce tick vise a ete reverifie dans src/ ce matin, une fois les 31
+//  regles posees par les 15 agents d'implementation :
+//   · le chip d'etat est bien `StatusChip` (VerwaltungBereich.jsx l.41-47) :
+//     `abgelaufen`, `läuft ab · <n> Tage`, `gültig`, `unbefristet` — ce que
+//     cherche le pas 4 ;
+//   · la ligne d'un exemplaire porte toujours `📄 <typName>` en `.kf-item-t`
+//     (l.476) et `⏳ bis: <tag(ablaufAm)>` (l.485) : le reperage par la DATE
+//     AFFICHEE tient, et `deDatum` reproduit bien `tag()` ;
+//   · la corbeille appelle `frage({ titel, text })` SANS `wort`, SANS
+//     `eingabe`, SANS `geheimnis` (l.390-399) : rien a saisir. C'est le
+//     contrat general, et il n'a pas bouge ce matin.
+//  CE QUI A BOUGE AUTOUR, sans toucher ce scenario : sur le MEME ecran,
+//  marquer un document « unklar »/« ungültig » ouvre maintenant une boite a
+//  MOTIF OBLIGATOIRE (l.411-418) — meme famille que Q3 (« Protokolle leeren »
+//  exige motif et auteur). La lecture de la boite, plus bas, sait desormais
+//  distinguer les trois exigences au lieu de les confondre.
+//  ET CE QUI N'EST PAS ICI : Q28 (`gueltigBis`, un document perime se lit
+//  « abgelaufen ») a ete posee dans le DATENCENTER, pas dans Verwaltung — ce
+//  module-ci nomme sa peremption `ablaufAm` depuis toujours. Ne pas relire ce
+//  tick en croyant qu'il mesure Q28.
+//
 //  Usage : node scripts/v10/oeil/r07-a3-dokument-lebenszyklus-probe.mjs
 // ============================================================
 import { writeFileSync } from "node:fs";
@@ -259,17 +281,62 @@ async function supprimerHistorique(page) {
   if (!clicOk) throw new Error("bouton loeschen de l'historique introuvable");
   await stabil(page, { minMs: 400 });
 
+  // ============================================================
+  //  03.09.2026 (matin, tick oeil-daten-diagnose) — « UN MOT A TAPER » ET
+  //  « UN MOTIF A DONNER » NE SONT PAS LA MEME EXIGENCE.
+  //
+  //  CE QUI L'A FAIT NAITRE : `exige_un_mot` se lisait
+  //  `!!modal.querySelector("input[placeholder]")`. Relu ce matin,
+  //  src/components/Bestaetigen.jsx porte TROIS exigences distinctes, et ce
+  //  selecteur les melange toutes les trois — et en rate une :
+  //    · `wort` (l.115-124) : un mot a RECOPIER, `<input placeholder={wort}>` ;
+  //    · `eingabe` (l.104-112) : un MOTIF, `<textarea>` quand `mehrzeilig`,
+  //      sinon un `<input placeholder="">` — donc invisible au selecteur des
+  //      qu'il est multiligne, et INDISTINCT du mot quand il ne l'est pas
+  //      (`placeholder=""` satisfait `[placeholder]`) ;
+  //    · `geheimnis` (l.86-89) : un mot de passe.
+  //  Ce n'est pas une subtilite d'ecriture : les 31 decisions de ce matin ont
+  //  fait du MOTIF OBLIGATOIRE un geste courant de la maison (Q3, « Protokolle
+  //  leeren » exige motif et auteur ; et sur CET ECRAN, VerwaltungBereich.jsx
+  //  l.411-418, marquer un document « unklar »/« ungültig » ouvre desormais une
+  //  boite a `eingabe: { label: "Motiv (Pflicht)", pflicht: true, mehrzeilig:
+  //  true }`). Le jour ou la SUPPRESSION d'un document en demanderait un, la
+  //  sonde aurait rendu « exige_un_mot:false » et se serait cassee plus bas sur
+  //  un bouton reste desactive, sans jamais nommer la cause.
+  //
+  //  Ce que le contrat general dit AUJOURD'HUI, relu a la source
+  //  (VerwaltungBereich.jsx l.394-396) : `frage({ titel, text })` — ni `wort`,
+  //  ni `eingabe`, ni `geheimnis`. Rien a saisir, le clic suffit. La sonde
+  //  releve donc les trois separement et laisse le pas suivant le verifier.
+  // ============================================================
   const boite = await page.evaluate(() => {
     const modal = document.querySelector(".modal-bg .modal");
     if (!modal) return null;
     const btnOk = [...modal.querySelectorAll("button")].find((b) => (b.innerText || "").includes("löschen") || (b.innerText || "").includes("OK"));
+    const motif = modal.querySelector("textarea.inp");
+    const motPlaceholder = [...modal.querySelectorAll("input[placeholder]")]
+      .find((i) => i.type !== "password" && (i.placeholder || "").length > 0);
     return { titre: (modal.querySelector(".modal-h b") || {}).innerText || null,
       texte: (modal.querySelector("p") || {}).innerText || null,
-      exige_un_mot: !!modal.querySelector("input[placeholder]"),
+      // Un mot a RECOPIER : le placeholder EST le mot (Bestaetigen l.124).
+      exige_un_mot: !!motPlaceholder,
+      mot_attendu: motPlaceholder ? motPlaceholder.placeholder : null,
+      // Un MOTIF (Q3 / « Motiv (Pflicht) ») : textarea, ou input sans mot.
+      exige_un_motif: !!motif || [...modal.querySelectorAll("input.inp")]
+        .some((i) => i.type !== "password" && !(i.placeholder || "").length),
+      exige_un_mot_de_passe: !!modal.querySelector("input[type=password]"),
       bouton_disponible: !!btnOk, bouton_desactive: btnOk ? btnOk.disabled : null };
   });
   rapport.boite_confirmation_suppression = boite;
   if (!boite || !boite.bouton_disponible) throw new Error("boite de confirmation de suppression introuvable");
+  // 03.09 (matin) — un bouton PRESENT mais FERME est un fait, pas une panne
+  // de la sonde : `Bestaetigen` le desactive tant qu'un `wort`/`eingabe`
+  // obligatoire n'est pas rempli (l.47 `frei`, l.145 `disabled={!frei}`). Le
+  // dire ici evite que le clic du pas suivant echoue sans cause nommee.
+  if (boite.bouton_desactive) throw new Error("le bouton de confirmation est DESACTIVE : la boite exige "
+    + "desormais quelque chose (" + JSON.stringify({ mot: boite.exige_un_mot, motif: boite.exige_un_motif,
+      mot_de_passe: boite.exige_un_mot_de_passe }) + ") — le contrat general de suppression a change, "
+    + "ce tick doit etre reecrit avec la nouvelle exigence, jamais force");
 
   const confirmeOk = await page.evaluate(() => {
     const modal = document.querySelector(".modal-bg .modal");

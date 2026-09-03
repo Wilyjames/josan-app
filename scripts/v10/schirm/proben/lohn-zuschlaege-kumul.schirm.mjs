@@ -81,6 +81,35 @@
 //  « (offen) ») est SANS effet ici : cette sonde ne crée aucun Einsatz,
 //  elle RELIT l'objet de campagne P-TEST48-ZUSCHLAG semé par la v6.
 //  ------------------------------------------------------------
+//  MATIN DU 03.09.2026 — LA CAMPAGNE EST FINIE, LES 31 RÈGLES SONT POSÉES.
+//  Les chiffres du paragraphe ci-dessus datent de la nuit : à jour, ce sont
+//  245 défauts mesurés, 194 réparés par 45 agents, 37 refusés (scénario sans
+//  producteur → tests SAINS), puis 42 agents un par banc (146 preuves
+//  réparées, 39 saines, 13 laissées, 31 questions). Registre : 69 des 73
+//  clefs de campagne FERMÉES, 4 ouvertes (K-1462, K-1463, K-1468, K-1469).
+//  La suite : ~790 fichiers, ~10 975 tests verts et SEPT « expected fail »
+//  (98 la nuit dernière, 469 le 02.09) — un expected fail n'est toujours PAS
+//  un rouge, et cette sonde n'en lit aucun.
+//
+//  QUATRE DES 31 RÈGLES PASSENT PRÈS D'ICI, AUCUNE NE DÉPLACE UN ÉTALON :
+//   · Q10 — le damier du Stundenzettel peut ouvrir une colonne « (offen) »
+//     quand des heures n'ont pas de code (NachweisTab.jsx l.327, et le PDF
+//     depuis ce matin). Elle vit dans le PREMIER `table.tbl` de la section ;
+//     `lireTagZeile` lit le TABLEAU JOURNALIER par ses index fixes (Tag,
+//     Datum, als, von, bis, Pause, Std., ÜZ, NZ, SZ, FZ) — aucune colonne ne
+//     glisse. Vérifié le 03.09, pas supposé.
+//   · Q4 — la section Lohn-Monat porte une mention d'arrondi de plus, en
+//     `.hint` (LohnBereich.jsx l.450). Un `.hint` n'est pas une `tr.lm-row` :
+//     ni la recherche du témoin ni la lecture du détail n'en souffrent.
+//   · Q49 — l'arrondi ne touche désormais QUE l'Auszahlung ; Brutto, Zuschläge
+//     et le « Gesamt Einsatz » d'une ligne dépliée restent AU CENTIME. Les
+//     trois étalons de cette sonde (12,66 · 50,63 · 198,29) sont des chiffres
+//     de BRUT : ils ne bougent pas, quel que soit le réglage Brutto-Rundung.
+//   · Q11 — le Lohn-Monat peut désormais porter des lignes sans Einsatz
+//     (Brutto 0,00 €, Auszahlung négative) nées d'une seule retenue. Elles
+//     s'ajoutent aux `tr.lm-row` : la recherche par NOM reste juste, mais un
+//     comptage de lignes ne serait plus la même population qu'hier.
+//  ------------------------------------------------------------
 // ============================================================
 import { klickText } from "../../gemeinsam.mjs";
 import { monatMitZeileSuchen, monatFehlschlagSatz } from "../lohn-monat-suchen.mjs";

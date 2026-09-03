@@ -222,4 +222,11 @@ writeFileSync(cible, JSON.stringify(rapport, null, 1), "utf8");
 console.log(JSON.stringify(rapport, null, 1));
 // 03.09 — le code de sortie disait 0 meme apres l'echec de la connexion :
 // le superviseur classait le prealable « lu ». Il tranche desormais.
-process.exit(rapport.fehler ? 1 : 0);
+//
+// 03.09 (matin, tick oeil-daten-diagnose) — MAIS SANS COUPER LE JSON.
+// `process.exit()` juste apres un `console.log` tronque la sortie sous
+// Windows (ecriture vers un pipe asynchrone) : le prealable arrivait
+// coupe au superviseur, qui le lisait comme « rapport illisible » et non
+// comme « prealable en echec ». Meme correction que r11-a10 (defaut 2) et
+// r11-n391, faite ce matin sur les trois derniers fichiers du dossier.
+process.exitCode = rapport.fehler ? 1 : 0;

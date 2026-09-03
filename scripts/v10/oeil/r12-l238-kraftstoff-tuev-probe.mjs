@@ -10,7 +10,7 @@
 //
 //  Condition de sortie (RETEST-QUEUE) : « l'ouverture du profil
 //  Kraftstoff avec un véhicule au TÜV expiré ». KraftstoffAnfrage.jsx
-//  signale ⛔ TÜV à DEUX endroits (l.522 choix du véhicule, l.594
+//  signale ⛔ TÜV à DEUX endroits (l.527/531 choix du véhicule, l.596
 //  récapitulatif avant envoi) — ce tick clique les DEUX, à l'écran.
 //
 //  Geste : Anträge -> ⛽ Kraftstoff -> + Neue Anfrage -> "Material
@@ -25,7 +25,7 @@
 //  QUATRE CÉCITÉS ÔTÉES, chacune mesurée en relisant src/ :
 //  ① L'ÉTAPE ⑤ ÉTAIT LUE SUR UNE CLASSE QUI N'EXISTE PAS. La sonde
 //     interrogeait `.kf-recap .kf-row` ; KraftstoffAnfrage.jsx rend
-//     `<div className="kfs-recap">` (l.563). Le sélecteur ne rendait
+//     `<div className="kfs-recap">` (l.565). Le sélecteur ne rendait
 //     JAMAIS rien : `recapLigneFahrzeug` restait null, `signalEtape5`
 //     faux, et le verdict aurait crié ROUGE contre une application qui
 //     affiche pourtant `⛔ TÜV abgelaufen — bitte melden` (l.596, dans un
@@ -44,6 +44,21 @@
 //     `tuevBis` renouvelé — depuis l'assistant, la sonde ne peut pas
 //     trancher. Elle rend INCONCLUANT et NOMME les deux causes, au lieu
 //     d'accuser l'application de sa propre cécité (leçon K-1414).
+//
+//  03.09.2026, MATIN (tick oeil-zeit-geld) — deux corrections de plus, après
+//  la relecture de KraftstoffAnfrage.jsx du matin :
+//  ⑤ LES NUMÉROS DE LIGNE CITÉS ONT BOUGÉ. Relevé du 03.09 : le chip du
+//     choix du véhicule est l.527 (`tt("· ⛔ TÜV")` dans le `<b>`) et l.531
+//     (`" · " + tt("TÜV abgelaufen — bitte melden")`) ; le récapitulatif est
+//     l.565 (`kfs-recap`), la ligne 🚗 l.584, la marque `kf-tuev-weg` l.596.
+//     Les CLASSES et les icônes, elles, sont vérifiées inchangées.
+//  ⑥ « TÜV » N'EST PAS UN SIGNAL, C'EST UN MOT — ET IL PASSE PAR tt().
+//     `signalEtape4` ne testait que `/TÜV/`. Sur un écran en polonais ou en
+//     turc, la phrase du chip est traduite : rien ne garantit que ces trois
+//     lettres survivent, et la sonde rendrait « aucun signal » sur un écran
+//     qui signale. Ce qui NE se traduit PAS, c'est le pictogramme ⛔ (écrit
+//     en dur des deux côtés du tt(), l.527 et l.596). On accepte donc ⛔ OU
+//     « TÜV », et le rapport dit LEQUEL des deux a porté.
 // ============================================================
 import { writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -136,7 +151,7 @@ try {
   if (!okW4) throw new Error("etape 4 -> 5 refusee");
   await stabil(page, { maxS: 5 });
   // 03.09.2026 — LA VRAIE CLASSE EST `kfs-recap` (KraftstoffAnfrage.jsx
-  // l.563), et la ligne se vise par son icone 🚗 : le mot "Fahrzeug" passe
+  // l.565), et la ligne se vise par son icone 🚗 (l.584) : le mot "Fahrzeug" passe
   // par tt() et change avec la langue de l'ecran. `.kf-tuev-weg` (l.596) est
   // la marque meme du signal ; `nLignes` dit si l'ecran a seulement ete lu.
   const recap = await page.evaluate(() => {
@@ -154,8 +169,18 @@ try {
   rapport.recapNLignes = recap.nLignes;
   await bild(join(repo, "r12-l238-C-etape5-recap.jpeg"), page);
 
-  rapport.signalEtape4 = /TÜV/.test(rapport.chipEtape4Apres || "");
-  rapport.signalEtape5 = recap.marque || /TÜV/.test(rapport.recapLigneFahrzeug || "");
+  // 03.09.2026 ⑥ — LE PICTOGRAMME D'ABORD, LE MOT ENSUITE. « ⛔ » est ecrit en
+  // dur (l.527 et l.596) ; « TÜV » vient de tt() et peut disparaitre avec la
+  // langue. Le rapport dit lequel des deux temoins a porte.
+  const signeTuev = (txt) => {
+    const s = String(txt || "");
+    return { par_pictogramme: s.includes("⛔"), par_mot: /TÜV/.test(s) };
+  };
+  rapport.temoinsEtape4 = signeTuev(rapport.chipEtape4Apres);
+  rapport.temoinsEtape5 = { ...signeTuev(rapport.recapLigneFahrzeug), par_marque: recap.marque };
+  rapport.signalEtape4 = rapport.temoinsEtape4.par_pictogramme || rapport.temoinsEtape4.par_mot;
+  rapport.signalEtape5 = recap.marque
+    || rapport.temoinsEtape5.par_pictogramme || rapport.temoinsEtape5.par_mot;
   rapport.verdict = (rapport.signalEtape4 && rapport.signalEtape5)
     ? "VERT — l.238 (moitie Kraftstoff) CONFIRME A L'ECRAN : la Kraftstoff-Anfrage signale le TÜV abgelaufen de P-R12-FLOTTE a l'etape 4 (choix du vehicule, chipEtape4Apres) ET a l'etape 5 (recapitulatif avant envoi, recapLigneFahrzeug + marque .kf-tuev-weg). La moitie Fahrgemeinschaft reste ouverte : elle attend le TEST 75 (R14)."
     : (!rapport.signalEtape4 && !rapport.signalEtape5)

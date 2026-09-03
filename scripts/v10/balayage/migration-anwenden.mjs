@@ -7,10 +7,10 @@
 //  Faute de cet outil, chaque application passait par un script jetable
 //  réécrit à la main — c'est-à-dire par du code que personne ne relit.
 //
-//  CE QU'IL A DÉJÀ POSÉ (l'en-tête d'hier s'arrêtait à deux migrations et au
-//  nombre 53 ; il en a posé une TROISIÈME dans la nuit — un en-tête qui
+//  CE QU'IL A DÉJÀ POSÉ (l'en-tête d'avant s'arrêtait à trois migrations et
+//  au nombre 54 ; il en a posé TROIS de plus ce matin — un en-tête qui
 //  raconte un état disparu se met à jour, jamais ne s'efface) —
-//  en production, par Wilfrid, comptes de rôle réels :
+//  en production, comptes de rôle réels :
 //    · 02.09 18h · 20260902180000_n403_suite_schreibrecht (K-1423) : le droit
 //      d'écrire state:verwaltung, neuf rôles sur seize le perdent ;
 //    · 02.09 19h · 20260902190000_q23_lohn_lesen_einsatzleitung (K-1427) :
@@ -19,20 +19,42 @@
 //    · 03.09 04h · 20260903031700_rolle_aus_drole_drei_profile : la
 //      traduction drole → rolle avait perdu trois profils (unterkunft,
 //      fahrgemeinschaft, projektmanager) ; ils obtiennent enfin leur claim
-//      user_role — migrations 53 → 54.
-//  La garde des migrations se tient donc à 54 (c'étaient 53 le 02.09 au
-//  soir) : tout écart mesuré par migrations-wache.mjs se lit contre ce
-//  nombre, empreinte des droits 6e27776a48da….
+//      user_role — migrations 53 → 54 ;
+//    · 03.09 matin · 20260903090000_q13_drei_profile_rechte (Q13) : les
+//      permissions miroir des trois profils ci-dessus — unterkunft 0 → 3,
+//      fahrgemeinschaft 0 → 4, projektmanager 0 → 3, et jamais un euro de
+//      paie ; 54 → 55 ;
+//    · 03.09 matin · 20260903091000_q15_lohnsatz_select (Q15) : la
+//      permission `lohnsatz.select` naît — les taux nominatifs restent aux
+//      trois rôles d'hier, l'Einsatzleitung garde les euros du suivi ;
+//      55 → 56 ;
+//    · 03.09 matin · 20260903092000_renvoi26_kosten_zuordnung_manuell_text :
+//      la RPC attendait deux uuid et l'application lui envoyait du texte
+//      (« kp-1 », « Karlsruhe Gbf ») ; l'ancienne signature est déposée, la
+//      neuve (text, text, text) la remplace ; 56 → 57.
+//  La garde des migrations se tient donc à 57 : tout écart mesuré par
+//  migrations-wache.mjs se lit contre ce nombre, empreinte des droits
+//  e1334423811b… (référence re-posée le 03.09 à 06:13:56 UTC, motif
+//  REFERENZ_EVOLUTION, 552 GRANTs · 74 RLS · 128 policies).
 //
 //  CE QUE LA TROISIÈME A APPRIS AUX NOMBRES QUE CET OUTIL IMPRIME (03.09) :
 //  une migration peut être vraie sans bouger un seul compte de l'état
-//  ci-dessous. Celle-ci ne remplace qu'un corps de fonction et ne remplit
-//  que des `profiles.rolle` nulles : clefs, permissions et policies
+//  ci-dessous. 20260903031700 ne remplace qu'un corps de fonction et ne
+//  remplit que des `profiles.rolle` nulles : clefs, permissions et policies
 //  app_state sortent IDENTIQUES, seul `migrations` monte de un. AVANT et
 //  APRÈS égaux sur trois colonnes ne veulent donc pas dire « rien n'a été
-//  fait » — et les trois profils rendus au serveur ont un rôle et ZÉRO
-//  permission (role_permissions ne les connaît pas) : c'est la question Q13
-//  posée à Wilfrid, pas un défaut de cet outil ni de la migration.
+//  fait ».
+//
+//  ET CE QUE LES TROIS DU MATIN ONT RÉGLÉ (03.09) : les trois profils rendus
+//  au serveur avaient un rôle et ZÉRO permission — c'était la question Q13,
+//  posée à Wilfrid et NON un défaut de cet outil. Elle est TRANCHÉE et POSÉE
+//  depuis (20260903090000) : la colonne `permissions` de l'état ci-dessous
+//  est donc celle qui bouge quand ces migrations-là passent, pendant que
+//  20260903092000 ne bouge que `clefs`/`migrations` — elle ne fait que
+//  remplacer une signature de fonction. Laquelle des quatre a déplacé
+//  l'empreinte des droits (elle a bougé : 6e27776a48da… → e1334423811b…),
+//  la lecture des fichiers ne le dit pas ; c'est écrit en clair dans
+//  l'en-tête de migrations-wache.mjs plutôt que deviné ici.
 //
 //  CE QU'IL FAIT, ET RIEN D'AUTRE :
 //    1. il refuse toute version qui n'est pas un FICHIER de supabase/migrations

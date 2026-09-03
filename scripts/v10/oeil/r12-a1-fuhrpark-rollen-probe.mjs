@@ -12,8 +12,9 @@
 //  hors de cette sonde, comme pour le précédent de Lohn — à mesurer
 //  par un futur tick, jamais par un PATCH brut.
 //
-//  MÉCANISME LU (FuhrparkBereich.jsx l.1440-1469) : nurLesen =
-//  !darfFuhrparkSchreiben(drole). Si nurLesen, TOUT le contenu du
+//  MÉCANISME LU (FuhrparkBereich.jsx l.1518-1549 au 03.09.2026 — les lignes
+//  portaient l.1440-1469, le fichier a grandi ; le FAIT ne bouge pas) :
+//  nurLesen = !darfFuhrparkSchreiben(drole). Si nurLesen, TOUT le contenu du
 //  Fuhrpark est enveloppé dans <fieldset disabled> et un bandeau
 //  "Nur-Lese-Zugriff: Du siehst den kompletten Fuhrpark, kannst aber
 //  nichts ändern." apparaît. Sinon, rien de tout cela n'est rendu.
@@ -46,6 +47,17 @@
 //      de connexion passe toutes ses chaines par `tt` (six langues) :
 //      la sonde ne s'accroche donc qu'a des selecteurs de TYPE, jamais
 //      a un libelle, et elle nomme ce qui manque.
+//    · 03.09, MATIN — `[data-view]` ET `[data-v]` N'EXISTENT NULLE PART
+//      DANS src (mesure du jour : `grep -rn "data-view|data-v=" src/`
+//      rend ZERO ligne). L'ouverture d'une vue les essayait d'abord :
+//      un attribut mort n'est pas un selecteur de repli, c'est une
+//      promesse. Le menu est bati sur des LIBELLES (App.jsx l.1362 pour
+//      le groupe FUHRPARK) — c'est eux, et eux seuls, qu'on cherche.
+//    · Q20 (03.09) : les droits se relisent A CHAQUE CHANGEMENT D'ECRAN.
+//      Cette sonde ouvre TROIS vues d'affilee sous la meme session : si
+//      la relecture se perdait en chemin, le bandeau et le fieldset
+//      disparaitraient a la deuxieme vue. Le `every()` du verdict le dit
+//      deja — il exige les trois, pas la premiere.
 //
 //  Usage : node scripts/v10/oeil/r12-a1-fuhrpark-rollen-probe.mjs
 // ============================================================
@@ -170,10 +182,11 @@ for (const cible of CIBLES) {
     detail.vues = {};
     let toutesVuesLues = true;
     for (const vue of VUES) {
+      // 03.09 : les libelles, et rien d'autre — `[data-view]`/`[data-v]`
+      // n'existent pas dans src (voir l'en-tete).
       const clicOuvert = await page.evaluate((label) => {
-        const c = [...document.querySelectorAll("[data-view],[data-v],button,a,li")]
-          .find((e) => (e.getAttribute("data-view") || e.getAttribute("data-v")) === label
-            || (e.innerText || "").trim() === label);
+        const c = [...document.querySelectorAll("button,a,li")]
+          .find((e) => (e.innerText || "").trim() === label);
         if (!c) return false; c.click(); return true;
       }, vue.label);
       if (!clicOuvert) { detail.vues[vue.label] = { fehler: "menu introuvable" }; toutesVuesLues = false; continue; }

@@ -42,6 +42,18 @@
 //  (docs/AUTOPILOT/V10/AGENTEN-BILAN-2026-09-02.md). Trois consequences ici,
 //  et aucune ne desserre quoi que ce soit :
 //
+//  (03.09, SEPTIEME MAIN — LA CAMPAGNE EST FINIE, ET LE CHIFFRE FINAL EST
+//  PLUS GROS QUE CELUI CI-DESSUS. Le compte arrete : 245 defauts mesures,
+//  194 REPARES, 37 refuses — scenario sans producteur, leurs preuves sont
+//  devenues des tests SAINS. Puis 42 agents, un par banc : 146 preuves
+//  reparees, 39 saines, 13 laissees, 31 questions. Puis, ce matin, 15
+//  agents d'IMPLEMENTATION posant les 31 regles tranchees en bloc par
+//  Wilfrid — territoires DISJOINTS, 111 points, et quatre migrations. Ce
+//  dernier geste est le PLUS DUR pour cette garde : quinze agents ecrivant
+//  en meme temps sous src/ pendant qu'une Porte lit, c'est le cas (1) du
+//  28.08 multiplie par quinze. Rien n'est desserre pour autant — la
+//  reprise reste UNE, et un vrai defaut echoue toujours deux fois.)
+//
 //   · les bancs des agents s'ecrivent `src/**/__tests__/agenten-<territoire>
 //     -*.test.js` — donc DANS `src/`, donc DANS le perimetre, et c'est
 //     voulu : un agent qui retourne un `it.fails(...)` en `it(...)` pendant
@@ -51,7 +63,8 @@
 //
 //   · le VERDICT reste le code de sortie, jamais un comptage : la suite
 //     compte des « expected fail » (les `it.fails` qui prouvent un defaut
-//     encore ouvert) et ce ne sont PAS des rouges. Cette garde ne lit aucun
+//     encore ouvert — 469 le 02.09, 98 a 00:46Z, 7 le 03.09 au matin) et ce
+//     ne sont PAS des rouges. Cette garde ne lit aucun
 //     bilan, elle ne compare que des marques de fichiers — elle ne peut donc
 //     pas s'y tromper, et il ne faut jamais lui donner ce role.
 //
@@ -77,10 +90,13 @@ import { join } from "node:path";
  *
  *     TROISIEME MAIN, 02.09, ET ELLE CORRIGE LES DEUX PREMIERES : le pool
  *     ne pose PAS ce couloir sous `scripts/`. Il le pose HORS de l'arbre,
- *     `~/JosanV10/couloirs/profil-<Revier>` (03.09 : les deux renvois ci-apres
- *     avaient glisse avec leurs fichiers — c'est scripts/v10/oeil/
- *     profil-couloir.mjs l.38, `join(homedir(), "JosanV10", …)`, et le chemin
- *     absolu passe par JOSAN_V10_PROFIL en serie.ps1 l.393). Les 209
+ *     `~/JosanV10/couloirs/profil-<Revier>` (les deux renvois ci-apres
+ *     glissent a chaque main : verifies le 03.09 au matin, c'est
+ *     scripts/v10/oeil/profil-couloir.mjs l.42, `const COULOIR =
+ *     join(homedir(), "JosanV10", "couloirs", …)` — l.38 est le profil
+ *     MAITRE, un autre chemin —, et le chemin absolu passe par
+ *     JOSAN_V10_PROFIL en serie.ps1 l.406, la ligne qui compose `$psi` ;
+ *     le renvoi disait l.393). Les 209
  *     fichiers mesures ici venaient de la SONDE elle-meme, qui avait donne
  *     a Chrome un chemin RELATIF : elle a fabrique le couloir qu'elle
  *     croyait observer, puis generalise depuis son propre accident.
@@ -147,8 +163,10 @@ function marke(voll) {
 //  QU'ELLE JUGE EN A UNE.
 //
 //  `porte.mjs` borne chaque marche (ZEITBUDGET_MIN = 20 min, tare sur la
-//  suite telle qu'elle est : ~770 fichiers, ~10 700 tests, P2 de 6 a 10 min)
-//  et lui donne 64 Mo de tampon. Ses DEUX appels a git n'avaient ni l'un ni
+//  suite telle qu'elle est le 03.09 au matin : 790 fichiers, ~10 975 tests
+//  verts et 7 « expected fail », P2 de 6 a 10 min sous charge — 2 a 3
+//  machine libre) et lui donne 64 Mo de tampon. Ses DEUX appels a git
+//  n'avaient ni l'un ni
 //  l'autre, et ils tournent HORS de ce budget — dans `etape`, avant le
 //  `spawnSync` mesure et apres lui :
 //

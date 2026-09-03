@@ -57,6 +57,35 @@
 //  la colonne « Std. » à la place de la sienne, le panneau « ± Zusätze »
 //  restait ouvert après l'écriture, et la capture manquait dès qu'une
 //  assertion tombait avant elle.
+//
+//  ── MATIN DU 03.09.2026 · LES 31 RÈGLES SONT POSÉES ───────────────────
+//  La campagne est FINIE (245 défauts mesurés, 194 réparés, 69 des 73 clefs
+//  closes ; 7 « expected fail » dans ~790 fichiers et ~10 975 tests verts —
+//  un expected fail n'est PAS un rouge). Trois des règles tranchées en bloc
+//  par Wilfrid touchent CE TERRAIN, et aucune ne change le calcul mesuré ici :
+//
+//   · Q15 — LE €/h NOMINATIF EST UNE PERMISSION. `lohnsatz.select` naît par la
+//     migration 20260903091000 : les taux par Mitarbeiter restent aux TROIS
+//     profils du Lohnbüro d'hier (master · chefin · lohn —
+//     src/lib/lohnsaetze.js#darfLohnsaetze), l'Einsatzleitung garde les EUROS
+//     DU SUIVI mais pas les taux. CONSÉQUENCE POUR L'INSTRUMENT : un écran
+//     Stundenlöhne qui ne se rend pas peut être un DROIT et non un défaut —
+//     l'échec le dit désormais (voir l'assertion « sections vues »). Le profil
+//     du couloir V10 est Administrator, donc la sonde reste jouable.
+//   · Q16 — la barre d'onglets du module Lohn ne montre « Lohn-Monat /
+//     Mitarbeiter-Verlauf / Nachweis » qu'aux profils qui ne sont pas en
+//     « suivi seul » (LohnBereich.jsx l.1319-1324). Sans effet ici : cette
+//     sonde passe par l'entrée LEGACY « Stundenlöhne », pas par ces onglets.
+//   · Q31 — UN STUNDENLOHN ORPHELIN SE RETIRE À LA MAIN (rien ne le nettoie
+//     tout seul). C'est la contrepartie exacte de la ré-exécution décrite
+//     plus haut : le Funktionszusatz de 3,50 €/h que cette sonde pose une
+//     fois sur P-R01-VOLLZEIT/325 RESTE, par décision, et c'est pour cela que
+//     la sonde LIT ce qui est là au lieu de supposer un état vierge. Le jour
+//     où l'on voudra remettre le compteur à « — », c'est un geste humain,
+//     jamais un geste de sonde.
+//  Q49 (l'arrondi ne touche que l'Auszahlung) et Q11 (la ligne née d'une
+//  seule retenue) vivent au LOHN-MONAT, pas au barème : le Grundlohn et le
+//  Funktionszusatz mesurés ici sont des taux, jamais des versements.
 // ============================================================
 import { klickText } from "../../gemeinsam.mjs";
 //  Le Grundlohn canonique ne se retape pas ici : il se lit au seul endroit
@@ -236,8 +265,14 @@ export const probe = {
       //  Un échec NOMME ce qu'il a vu : sans cela, « la section n'est pas
       //  rendue » se lit comme un défaut de l'app alors que le clic a pu
       //  simplement mener ailleurs (leçon K-1414, transposée).
+      //  03.09.2026 · Q15 — un écran de TAUX absent peut être une PERMISSION.
+      //  `lohnsatz.select` (migration 20260903091000) réserve les €/h nominatifs
+      //  aux trois profils du Lohnbüro. Un échec qui ne nomme pas cette
+      //  possibilité se relit comme un défaut de l'application.
       o.ok(vu.pret, `la section STUNDENLÖHNE JE MITARBEITER & FUNKTION est rendue`
-        + `${vu.pret ? "" : ` — sections vues : ${vu.titres.join(" | ") || "aucune"}`}`);
+        + `${vu.pret ? "" : ` — sections vues : ${vu.titres.join(" | ") || "aucune"}`
+          + ` ; si le profil de la session n'a pas « lohnsatz.select » (Q15 : master · chefin · lohn),`
+          + ` cet écran ne lui est pas ouvert — c'est un droit, pas un défaut`}`);
       if (!vu.pret) return;
 
       const etat = await page.evaluate(LESEN, MA, CODE);

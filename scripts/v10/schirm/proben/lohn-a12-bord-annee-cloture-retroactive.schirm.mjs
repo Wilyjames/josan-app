@@ -34,7 +34,7 @@
 //    s'appelle `monateVerfuegbar` et vit dans src/modules/lohn/logic.js
 //    (l.110), pas dans un `periodeListe` de lib/lohn.js — ce nom n'existe
 //    nulle part dans src/. Et depuis K-1417 (decision de Wilfrid, 02.09,
-//    LohnBereich.jsx l.157-165) le MOIS COURANT entre TOUJOURS dans la
+//    LohnBereich.jsx l.161-166) le MOIS COURANT entre TOUJOURS dans la
 //    barre, meme vide : `monate = monateMitDaten.includes(monatJetzt)
 //    ? monateMitDaten : [...monateMitDaten, monatJetzt].sort()`. La sonde
 //    le VERIFIE maintenant au lieu de raconter le contraire.
@@ -42,7 +42,7 @@
 //  · « on remonte le selecteur mois par mois jusqu'a la butee ». Elle ne
 //    remontait que depuis le mois d'ATTERRISSAGE : tous les mois SITUES
 //    APRES lui restaient invisibles. Or l'atterrissage n'est pas la fin de
-//    la barre (LohnBereich l.169-171 : mois courant s'il porte des donnees,
+//    la barre (LohnBereich l.169-170 : mois courant s'il porte des donnees,
 //    sinon le DERNIER mois qui en porte — et K-1417 ajoute le mois courant
 //    par-dessus). La sonde des mois brouillon voisine
 //    (lohn-bord-mois-un-jour) montre trois mois FUTURS reels : 2026-12,
@@ -57,7 +57,7 @@
 //  · le mois clos etait NOMME puis la serrure etait jouee sur un AUTRE
 //    mois : la boucle finissait a la butee basse, et le panneau
 //    MONATSABSCHLUSS affiche a ce moment-la est celui du mois AFFICHE
-//    (LohnBereich l.491, `<MonatsAbschluss monat={mk} …>`), pas celui du
+//    (LohnBereich l.519, `<MonatsAbschluss monat={mk} …>`), pas celui du
 //    mois clos rencontre en chemin. Quand le plus vieux mois n'etait pas
 //    clos, le bouton « Monat wieder öffnen » n'existait pas (il ne vit que
 //    dans la branche `geschlossen && ab.schnappschuss`, MonatsAbschluss.jsx
@@ -98,6 +98,41 @@
 //  PASSE tant que le defaut vit et se retourne en `it(...)` a la reparation.
 //  Ici, rien de tel : une sonde du Schirm regarde l'ecran reel et ne compte
 //  aucun « expected fail ».
+//
+//  ------------------------------------------------------------
+//  03.09.2026, MATIN — LES 31 DECISIONS SONT POSEES. CE QUI TOUCHE CE BORD
+//  (245 defauts mesures, 194 repares, 42 agents un par banc ; 69 des 73
+//  clefs fermees, 4 ouvertes ; suite 790 fichiers, ~10 975 verts, 7
+//  « expected fail »). On met a jour, on n'efface pas.
+//
+//  · Q26/Q29 — LE VERROU DU MOIS EXIGE UN PROFIL. `schliessen` ET `oeffnen`
+//    refusent desormais un appelant qui ne se nomme pas (« Rolle fehlt — der
+//    Monatsabschluss wird immer unter einem Profil gefuehrt »,
+//    src/modules/abschluss/repository.js l.44-48, l.82, l.144). CETTE SONDE
+//    N'APPELLE AUCUN DES DEUX : elle ne touche que des BOUTONS, et l'ecran
+//    passe toujours son profil (MonatsAbschluss.jsx l.82-84 et l.96-97,
+//    `rolle: drole`). C'est la regle a tenir pour toute sonde du Lohn : un
+//    appel de service nu se ferait refuser JUSTEMENT, et ce refus se lirait
+//    comme un defaut de l'application. La serrure se LIT, elle ne se force
+//    pas — et « Öffnen » n'est jamais clique.
+//
+//  · Q30 — LA TRACE DE CLOTURE NOMME LE PROFIL REEL. Le badge du panneau
+//    ecrivait deux noms en dur (« Lohnbuchhaltung » si le profil etait lohn,
+//    « Geschaeftsfuehrung » sinon) ; il ecrit maintenant le libelle du
+//    profil qui a AGI (MonatsAbschluss.jsx l.36-41, `akteurName` sur
+//    DROLE_LABEL — quatorze profils). Le badge se lit « ✓ geschlossen ·
+//    <profil> » (l.113-115). La sonde le MESURE sans en faire un rouge :
+//    les mois fermes AVANT ce matin portent encore l'ancien nom, et une
+//    photo ancienne n'est pas un defaut d'aujourd'hui.
+//
+//  · Q11 — UN MOIS SANS HEURES MAIS AVEC UNE COUPE OUVRE SA LIGNE (Brutto
+//    0,00 €, Auszahlung negative ; `mitAbzuegen`, logic.js l.630-695). Deux
+//    consequences ICI : la ligne `tr.st-sum` peut porter une Auszahlung
+//    NEGATIVE — ce n'est ni un NaN ni un defaut — et la table du mois ne
+//    s'affiche que si `res.rows.length` (LohnBereich l.471-472), c'est-a-dire
+//    AVANT les retenues. La sonde mesure donc separement le mois qui se dit
+//    vide ; voir `mois_vide_mais_coupe_possible`.
+//  ------------------------------------------------------------
 // ============================================================
 import { klickText } from "../../gemeinsam.mjs";
 // 03.09.2026, K-1414 — on ne reecrit pas un chercheur de mois : il existe.
@@ -140,11 +175,17 @@ const lireEtatMois = (page) => page.evaluate(() => {
   const vide = /Keine Einsätze in diesem Monat/.test(texteBrut);
   const badgeAbschluss = secAbschluss ? ((secAbschluss.querySelector(".sec-h .wchip") || {}).innerText || "").trim() || null : null;
   const geschlossen = !!badgeAbschluss && /geschlossen|✓/.test(badgeAbschluss);
+  // 03.09.2026 (Q30) — LE BADGE NOMME LE PROFIL QUI A FERME. Le panneau ecrit
+  // « ✓ geschlossen · <profil> » (MonatsAbschluss.jsx l.113-115) : on prend ce
+  // qui suit le point median, sans jamais le comparer a un nom en dur — les
+  // mois fermes avant ce matin portent encore l'ancien libelle.
+  const abschlussProfil = badgeAbschluss && badgeAbschluss.includes("·")
+    ? badgeAbschluss.split("·").slice(1).join("·").trim() || null : null;
   return {
     monatLabel,
     prevDesactive: bPrev ? !!bPrev.disabled : null,
     nextDesactive: bNext ? !!bNext.disabled : null,
-    sumTds, porteNaN, vide, badgeAbschluss, geschlossen, aAbschluss: !!secAbschluss,
+    sumTds, porteNaN, vide, badgeAbschluss, abschlussProfil, geschlossen, aAbschluss: !!secAbschluss,
   };
 });
 
@@ -176,8 +217,19 @@ const libellesDuMoisCourant = (page) => page.evaluate(() => {
 
 const maigre = (v) => ({
   monatLabel: v.monatLabel, sumTds: v.sumTds, porteNaN: v.porteNaN,
-  vide: v.vide, badgeAbschluss: v.badgeAbschluss, geschlossen: v.geschlossen,
+  vide: v.vide, badgeAbschluss: v.badgeAbschluss,
+  abschlussProfil: v.abschlussProfil, geschlossen: v.geschlossen,
 });
+
+// 03.09.2026 (Q30) — LES QUATORZE LIBELLES DE PROFIL (src/lib/roles.js,
+// DROLE_LABEL). Ils servent a MESURER si le badge d'un mois clos nomme un
+// profil reel, jamais a rougir : un mois ferme avant le matin du 03.09 porte
+// encore l'un des deux noms ecrits en dur d'autrefois — et « Lohnbuchhaltung »
+// comme « Geschäftsführung » sont des profils REELS, donc la mesure ne peut pas
+// distinguer l'ancien du neuf a elle seule. Elle dit ce qu'elle voit.
+const PROFILE = ["Administrator", "Geschäftsführung", "Teamleiter", "Einsatzleitung",
+  "Statistiker", "Kraftstoff", "Fuhrpark", "Verwaltung", "Lohnbuchhaltung",
+  "Materialwirtschaft", "LN-Management", "Projektmanager", "Unterkunft", "Fahrgemeinschaft"];
 
 export const probe = {
   nom: "lohn-a12-bord-annee-cloture-retroactive",
@@ -242,6 +294,37 @@ export const probe = {
         monatLabel: visites[0] ? visites[0].monatLabel : null,
       });
     }
+
+    // ---------- 1d. Q30 : LA TRACE DE CLOTURE NOMME LE PROFIL REEL ----------
+    // 03.09.2026 — decision de Wilfrid. Le badge du panneau MONATSABSCHLUSS
+    // ecrivait deux noms en dur ; il ecrit maintenant le libelle du profil qui
+    // a AGI. On MESURE ce que chaque mois clos rencontre porte, sans rougir :
+    // les photos d'avant ce matin gardent leur ancien nom, et c'est juste.
+    const profils = closDansLaDescente
+      .map((v) => ({ mois: v.monatLabel, profil: v.abschlussProfil }))
+      .filter((x) => x.profil);
+    o.mesure("q30_profil_de_cloture", {
+      lus: profils,
+      hors_table: profils.filter((x) => !PROFILE.includes(x.profil)).map((x) => x.profil),
+      statut: profils.length
+        ? "mesure seule : un mois ferme avant le 03.09 porte encore l ancien libelle, ce n est pas un defaut"
+        : "aucun mois clos ne nomme de profil dans la barre visitee",
+    });
+
+    // ---------- 1e. Q11 : UN MOIS QUI SE DIT VIDE PEUT PORTER UNE COUPE ----------
+    // 03.09.2026 — `mitAbzuegen` ouvre desormais une ligne (Brutto 0,00 €,
+    // Auszahlung negative) pour qui n'a aucune heure mais une retenue. La table
+    // du mois, elle, ne s'affiche que si `res.rows.length` (LohnBereich
+    // l.471-472) — c'est-a-dire AVANT les retenues. Un mois ou PERSONNE n'a
+    // d'Einsatz mais ou quelqu'un est coupe dirait donc « Keine Einsätze in
+    // diesem Monat » sans montrer la ligne ouverte. La sonde ne peut pas
+    // trancher cela depuis l'ecran (elle ne sait pas s'il existe une coupe sur
+    // ce mois) : elle NOMME les mois vides rencontres, pour que le point se
+    // regarde ailleurs qu'a l'aveugle.
+    o.mesure("mois_vide_mais_coupe_possible", {
+      mois_vides: visites.filter((v) => v.vide).map((v) => v.monatLabel),
+      note: "la table du Lohn-Monat est conditionnee a res.rows (avant Abzuege) : une ligne Q11 seule ne s afficherait pas — a verifier hors sonde",
+    });
 
     const avecNaN = visites.filter((v) => v.porteNaN);
     o.ok(avecNaN.length === 0,
@@ -310,12 +393,20 @@ export const probe = {
           o.ok(!!surPlace.geschlossen,
             `le mois retrouvé ${surPlace.monatLabel} est bien CLOS (badge lu: ${JSON.stringify(surPlace.badgeAbschluss)})`);
 
+          // 03.09.2026 (Q30) — le badge du mois clos NOMME le profil qui a
+          // ferme. Mesure seule : voir `q30_profil_de_cloture` plus haut.
+          o.mesure("q30_profil_du_mois_cible",
+            { mois: surPlace.monatLabel, badge: surPlace.badgeAbschluss, profil: surPlace.abschlussProfil });
+
           // Le champ de motif et le bouton « Öffnen » vivent DANS la section
-          // MONATSABSCHLUSS (MonatsAbschluss.jsx l.219-224) : on ne les cherche
+          // MONATSABSCHLUSS (MonatsAbschluss.jsx l.227-233) : on ne les cherche
           // nulle part ailleurs. Le bouton « Monat wieder öffnen » n'existe que
-          // si le rôle a le droit `abschluss` (l.55, `darfSchliessen`) ET si le
-          // mois porte un schnappschuss (l.159) — son absence n'est donc PAS
+          // si le rôle a le droit `abschluss` (l.63, `darfSchliessen`) ET si le
+          // mois porte un schnappschuss (l.167) — son absence n'est donc PAS
           // un défaut, elle se MESURE.
+          // 03.09.2026 (Q26/Q29) — ET LE CLIC S'ARRETE LA. `oeffnen` exige
+          // maintenant un profil ; l'ecran le passe (l.96-97), mais la sonde ne
+          // franchit pas la porte : elle lit la SERRURE, elle n'ouvre rien.
           const ouvrable = await page.evaluate(() => {
             const secAbschluss = [...document.querySelectorAll("section.sec")]
               .find((x) => /MONATSABSCHLUSS/.test((x.querySelector(".sec-t") || {}).innerText || ""));

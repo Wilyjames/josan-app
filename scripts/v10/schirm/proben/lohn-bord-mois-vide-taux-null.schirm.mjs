@@ -35,35 +35,47 @@
 //  geste de cet écran-là — ce n'est pas un helper dupliqué.
 //
 //  ------------------------------------------------------------
-//  03.09.2026 — CE QUE LA NUIT DU 02 AU 03.09 A CHANGÉ SOUS CETTE SONDE
-//  (32 mesureurs, 45 répareurs, puis 42 agents ; registre K-1452..K-1524,
-//  69 clefs fermées, 4 ouvertes ; suite 772 fichiers / 10 789 verts /
-//  11 « expected fail »). On met à jour, on n'efface pas.
+//  03.09.2026 — CE QUE LA NUIT DU 02 AU 03.09, PUIS LE MATIN DES 31
+//  DÉCISIONS, ONT CHANGÉ SOUS CETTE SONDE (245 défauts mesurés le 02.09 :
+//  112 graves — 73 confirmés, 39 réfutés — et 133 moyens/bas ; 194 réparés
+//  par 45 agents, 37 refusés comme « scénario sans producteur » ; puis 42
+//  agents un par banc ; registre : 69 des 73 clefs FERMÉES, 4 ouvertes
+//  — K-1462, K-1463, K-1468, K-1469 ; suite : 790 fichiers, ~10 975 tests
+//  verts, 7 « expected fail »). On met à jour, on n'efface pas.
 //
-//  · LE « 0,00 € » DU MOIS VIDE N'EST PAS LA QUESTION OUVERTE Q11. La nuit
-//    laisse debout, chez Wilfrid, `lohnkern-abzug-ohne-zeile` : « un homme
-//    sans AUCUNE heure dans le mois mais qu'une retenue vise — faut-il
-//    ouvrir une ligne (Brutto 0,00 €, Abzüge 300,00 €, Auszahlung
-//    −300,00 €) ou publier 0,00 € ? » Cet écran-ci n'est PAS concerné, et
-//    la sonde le dit au lieu de le deviner : src/modules/lohn/nachweis.js
+//  · LE « 0,00 € » DU MOIS VIDE RESTE UNE LOI — ET Q11 EST TRANCHÉE.
+//    L'EN-TÊTE DISAIT « tant qu'il n'a pas répondu » : Wilfrid A RÉPONDU
+//    (en bloc, ce matin — « toutes les questions ont comme réponse ta
+//    recommandation »). Q11 : un homme sans AUCUNE heure du mois mais
+//    qu'une retenue vise OUVRE sa ligne — Brutto 0,00 €, Abzüge 300,00 €,
+//    Auszahlung −300,00 €. La règle est posée dans `mitAbzuegen`
+//    (src/modules/lohn/logic.js l.630-695, banc
+//    agenten-lohnkern-monat-ohne-stunden) et dans le Mitarbeiter-Verlauf
+//    (banc lohnkern-abzug-ohne-zeile). CET ÉCRAN-CI N'EST TOUJOURS PAS
+//    CONCERNÉ, et c'est mesuré, pas deviné : src/modules/lohn/nachweis.js
 //    ne connaît AUCUNE retenue (zéro occurrence de `abzug` dans le
 //    fichier) — le panneau Lohnkosten du Stundenzettel additionne des
-//    heures et des catégories, jamais des coupes. Le Lohn-Monat, lui,
-//    est l'écran d'à côté (mitAbzuegen, logic.js), et c'est LUI que la
-//    décision de Wilfrid déplacera. Tant qu'il n'a pas répondu, aucune
-//    sonde ne mesure ce point en rouge : ici il n'est même pas mesuré.
+//    heures et des catégories, jamais des coupes. La décision de Wilfrid a
+//    déplacé l'écran D'À CÔTÉ (Lohn-Monat), pas celui-ci : le 0,00 € reste
+//    la réponse juste ici, et il redevient une assertion pleine.
 //
-//  · monthKey REFUSE DÉSORMAIS UNE DATE ILLISIBLE et rend "" au lieu de
-//    « NaN-NaN » (src/lib/dates.js l.162, banc zeit-datumsautoritaet ④/⑤).
-//    Conséquence DIRECTE sur cet écran : NachweisTab l.239-243 sème sa
-//    liste de mois avec `monthKey(e.date)` — un Einsatz à date illisible
-//    y pose donc une option de VALEUR VIDE (monthLabel rend "" aussi, l.273
-//    : l'option est muette). Le repérage du <select> de mois exigeait que
-//    TOUTES les options soient des clés `AAAA-MM` : depuis la garde, il ne
-//    trouvait plus AUCUN sélecteur et la sonde rougissait sur la
-//    RÉPARATION du 03.09. Il tolère maintenant l'option vide, exige au
-//    moins une vraie clé, et MESURE les vides — leur sort est la question
-//    `zeit-datumsautoritaet`, également ouverte chez Wilfrid.
+//  · monthKey REFUSE UNE DATE ILLISIBLE et rend "" au lieu de « NaN-NaN »
+//    (src/lib/dates.js l.162, banc zeit-datumsautoritaet ④/⑤). Conséquence
+//    DIRECTE sur cet écran : NachweisTab l.239-243 sème sa liste de mois
+//    avec `monthKey(e.date)` — un Einsatz dont le `date` EXISTE mais ne se
+//    lit pas (le garde `if (e.date)` de la l.241 ne le retient pas) y pose
+//    une option de VALEUR VIDE, muette (monthLabel rend "" aussi, l.273).
+//    Le repérage du <select> exigeait que TOUTES les options soient des
+//    clés `AAAA-MM` : depuis la garde, il ne trouvait plus AUCUN sélecteur
+//    et la sonde rougissait sur la RÉPARATION. Il tolère l'option vide,
+//    exige au moins une vraie clé, et MESURE les vides.
+//    03.09.2026, MATIN — LEUR SORT N'EST PLUS UNE QUESTION OUVERTE : Q1 est
+//    tranchée. Un Einsatz à date illisible remonte dans Lohn ▸ Klärung avec
+//    la mention « Datum unlesbar » (src/modules/lohn/klaerung.js,
+//    `GRUND_DATUM_UNLESBAR`) — il est donc RAMASSÉ ailleurs, et l'option
+//    muette d'ici n'est pas un défaut mais la trace du même fait. La sonde
+//    voisine lohn-klaerung.schirm.mjs mesure l'autre bout ; ici on compte,
+//    on n'accuse pas, et l'on NOMME où le fait est traité.
 //  ------------------------------------------------------------
 //
 //  RÉ-EXÉCUTION (Wortlaut 174+175, doctrine TEST 43) : le semis du taux à
@@ -291,29 +303,33 @@ export const probe = {
         o.mesure("mois_vide_etat", etat);
         // 03.09.2026 — UNE OPTION VIDE SE NOMME, ELLE NE SE JUGE PAS. Depuis
         // la garde de monthKey (dates.js l.162), un Einsatz à date illisible
-        // entre dans cette liste avec une valeur "" (NachweisTab l.241). Le
-        // sort de ces Einsätze — invisibles, ou nommés « Datum unlesbar » dans
-        // Lohn ▸ Klärung — est la question `zeit-datumsautoritaet` POSÉE À
-        // WILFRID le 03.09 : tant qu'il n'a pas répondu, la sonde compte, elle
-        // n'accuse pas.
+        // entre dans cette liste avec une valeur "" (NachweisTab l.241).
+        // MATIN DU 03.09 — Q1 EST TRANCHÉE : ces Einsätze ne sont plus
+        // invisibles, ils remontent dans Lohn ▸ Klärung avec la mention
+        // « Datum unlesbar » (klaerung.js, `GRUND_DATUM_UNLESBAR`). L'option
+        // muette d'ici n'est donc pas un défaut : c'est la trace du MÊME fait,
+        // traité sur l'écran d'à côté. On compte, on nomme où il est ramassé,
+        // et l'on ne rougit pas.
         const optionsVides = ((etat && etat.options) || []).filter((x) => x === "").length;
         o.mesure("mois_vide_options_sans_cle", {
           nombre: optionsVides,
           statut: optionsVides
-            ? "attente de decision (zeit-datumsautoritaet, 03.09) — un Einsatz a date illisible pose une option muette ; ce n'est PAS mesure en rouge"
+            ? "Q1 tranchee (03.09) — un Einsatz a date illisible pose ici une option muette et remonte dans Lohn > Klaerung (« Datum unlesbar ») : mesure, PAS un rouge"
             : "aucune",
         });
         o.ok(!!etat && etat.panneau, "le panneau Lohnkosten se rend sur un mois vide (pas d'écran blanc)");
         o.ok(!!etat && etat.monatCourant === monatLokal,
           `la lecture porte bien sur ${monatLokal} (lu: ${etat && etat.monatCourant})`);
-        // 03.09.2026 — CE 0,00 € RESTE UNE LOI, PAS UNE QUESTION OUVERTE : le
+        // 03.09.2026 — CE 0,00 € RESTE UNE LOI, ET Q11 NE LA DÉPLACE PAS : le
         // Stundenzettel ne connaît aucune retenue (nachweis.js n'a pas une
-        // seule occurrence de `abzug`). La question laissée à Wilfrid
-        // (`lohnkern-abzug-ohne-zeile` : un mois sans heures MAIS avec une
-        // coupe) porte sur le Lohn-Monat / le DATEV, pas sur ce panneau.
+        // seule occurrence de `abzug`). La règle tranchée par Wilfrid ce matin
+        // (Q11 : un mois sans heures MAIS avec une coupe ouvre sa ligne à
+        // Brutto 0,00 € / Auszahlung négative) vit dans `mitAbzuegen`
+        // (logic.js) — donc au Lohn-Monat, au CSV et au DATEV, pas dans ce
+        // panneau-ci.
         o.ok(!!etat && etat.gesamt === "0,00 €",
           `${MOIS_VIDE_MA}, mois vide : Lohnkosten-Gesamt = 0,00 € — lu ${JSON.stringify(etat && etat.gesamt)}`
-          + " (le Stundenzettel ignore les retenues : la question ouverte lohnkern-abzug-ohne-zeile ne touche pas cet écran)");
+          + " (le Stundenzettel ignore les retenues : Q11 ouvre sa ligne au Lohn-Monat, pas sur cet écran)");
         o.ok(!!etat && !(etat.lignes || []).some((l) => /NaN|undefined/.test(l)),
           "aucune ligne du panneau Lohnkosten ne porte NaN ni undefined");
         await page.screenshot({ path: "v10-r01-a5-mois-vide.jpeg", type: "jpeg", quality: 70 });

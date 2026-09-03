@@ -27,6 +27,20 @@ R26.md, plus SPECIAUX.md) ; le garde de complétude est ROUGE, 482
 revendiqués sur 488 (§3bis) ; le casier des défauts a gagné la nuit des
 32 agents du 02.09 et sa convention de preuve (§3quater).
 
+<!-- 03.09.2026, matin · ENTSCHEIDUNGEN-31-2026-09-03.md · la ligne
+     ci-dessus s'arrêtait à la nuit. La campagne des agents est FINIE
+     depuis ce matin : 69 des 73 clés de campagne sont closes, et les 31
+     règles restées en suspens sont tranchées et posées dans le code.
+     Un Revier qui joue encore l'ancienne règle rend rouge une app qui
+     obéit à la nouvelle : §3quinquies. -->
+ÉTAT AU 03.09.2026, MATIN — LA CAMPAGNE DES AGENTS EST FINIE. Registre
+de campagne : 69 des 73 clés FERMÉES par RELECTURE DU BANC — on clôt
+sur la preuve qui s'est retournée en `it(…)`, jamais sur un rapport
+(« un rapport n'est pas un constat ») ; quatre restent ouvertes —
+K-1462, K-1463, K-1468, K-1469. Les 31 questions de règle laissées par la vague
+des 42 sont TRANCHÉES en bloc par Wilfrid et POSÉES par quinze agents
+d'implémentation (§3quinquies). La garde des migrations est à 57.
+
 
 ## 1. LA LOI DE COMPLÉTUDE
 
@@ -272,10 +286,26 @@ réparation ont traité la quasi-totalité des listes de travail
 docs/AUTOPILOT/V10/INSTRUIT/AGENTEN/FIX-ARBEITSLISTE.json (183 entrées)
 et -2.json (40 entrées).
 
+<!-- 03.09.2026, matin · le paragraphe s'arrêtait à « la quasi-totalité ».
+     Les chiffres exacts existent maintenant, et une TROISIÈME vague a
+     suivi. Écrit ici parce qu'un rédacteur qui lit « quasi-totalité »
+     ne sait pas si son défaut est dedans. -->
+LES TROIS VAGUES, ET CE QU'ELLES ONT RENDU : (1) 32 agents de mesure →
+245 défauts ; (2) 45 agents de réparation → **194 réparés**, **37
+REFUSÉS** parce que le scénario n'avait aucun producteur — ces preuves
+sont devenues des tests **SAINS**, pas des rouges ; (3) 42 agents, UN
+PAR BANC (03.09 au matin) → **146 preuves réparées, 39 SAINES, 13
+laissées, 31 questions de règle** (§3quinquies). Registre de campagne :
+**69 des 73 clés FERMÉES**, quatre ouvertes — K-1462, K-1463, K-1468,
+K-1469. Rapports : AGENTEN-REPARATION-2026-09-02.md,
+AGENTEN-98-PREUVES-2026-09-03.md, AGENTEN-V10-NACHT-2026-09-03.md,
+ENTSCHEIDUNGEN-31-2026-09-03.md.
+
 LA CONVENTION DE PREUVE, à connaître avant de lire une suite :
 
 - les bancs des agents s'appellent `src/**/__tests__/agenten-<territoire>-*.test.js`
-  (97 fichiers au 03.09) ;
+  (**118 fichiers** au 03.09 au matin — la vague des 42 en a ajouté ;
+  le chiffre de 97 datait de la nuit) ;
 - un défaut se prouve par `it.fails(…)` : le banc **PASSE tant que le
   défaut existe**, et il se RETOURNE en `it(…)` le jour de la
   réparation. Un banc agenten qui devient rouge annonce donc une
@@ -284,9 +314,18 @@ LA CONVENTION DE PREUVE, à connaître avant de lire une suite :
   mesure du 02.09 après le passage des agents — 769 fichiers, 10 210
   verts, **469 échecs attendus**, zéro régression. Une lecture de bilan
   vitest qui additionne les échecs attendus aux échecs ment ;
-- la suite complète pèse ~770 fichiers / ~10 700 tests et dure 6 à 10
-  minutes : aucun timeout de tick ne se tare sur deux minutes. Pour ne
-  lire que ses propres bancs :
+
+<!-- 03.09.2026, matin · les deux dernières puces portaient les chiffres
+     de la nuit. Les it.fails ont été retournés en it() au fil des
+     réparations : de 469 (02.09 au soir) à 98 (nuit) puis à SEPT ce
+     matin. Un lecteur qui attend 469 échecs attendus et n'en trouve
+     que 7 croirait à une suite tronquée. Les chiffres se réécrivent à
+     leur date, ils ne se rayent pas. -->
+- CE QUE LA SUITE PÈSE CE MATIN (03.09.2026) : **790 fichiers**,
+  **~10 975 tests verts**, **7 « expected fail »** — contre 98 la nuit
+  dernière et 469 le 02.09 au soir. Durée : **2 à 3 minutes** sur une
+  machine libre, 6 à 10 sous charge ; aucun timeout de tick ne se tare
+  sur la borne basse. Pour ne lire que ses propres bancs :
   `npx vitest run <fichiers> --no-file-parallelism`.
 
 CE QUE LES DÉCISIONS DE LA SOIRÉE CHANGENT DANS LES DOSSIERS (Q22..Q30,
@@ -345,7 +384,84 @@ existe déjà ; le dupliquer est un défaut d'instrument) :
   `node scripts/v10/balayage/migration-anwenden.mjs <version>` (jamais
   un script jetable) ; deux migrations sont posées le 02.09 —
   20260902180000 (droit d'écrire state:verwaltung) et 20260902190000
-  (l'Einsatzleitung lit la paie) — et la garde des migrations est à 53.
+  (l'Einsatzleitung lit la paie).
+
+<!-- 03.09.2026, matin · quatre migrations de plus ont été APPLIQUÉES en
+     production ce matin. Un dossier qui compte 53 lit désormais un état
+     disparu, exactement comme celui qui comptait 51. -->
+- QUATRE MIGRATIONS DE PLUS, posées et appliquées le 03.09 au matin :
+  **20260903031700** (rolle_aus_drole — les trois profils que la base
+  avait perdus : unterkunft, fahrgemeinschaft, projektmanager),
+  **20260903090000** (Q13, leurs permissions serveur en miroir exact de
+  ce que l'app leur montre), **20260903091000** (Q15, permission
+  `lohnsatz.select` — la paie coupée en deux étages) et
+  **20260903092000** (`kosten_zuordnung_manuell` accepte le texte).
+  **La garde des migrations est à 57**, VERTE, référence re-posée,
+  empreinte des droits `e1334423811b`.
+
+<!-- 03.09.2026, matin · ENTSCHEIDUNGEN-31-2026-09-03.md · section NEUVE.
+     §3quater s'arrêtait aux décisions de la SOIRÉE du 02.09 (Q22..Q30).
+     Le matin du 03.09 en a ajouté TRENTE ET UNE, tranchées en bloc et
+     posées dans le code par quinze agents. Chaque rédacteur de dossier
+     lit ce registre avant sa suite : sans cette section il ferait
+     mesurer à son Revier une règle que l'app n'applique plus. -->
+## 3quinquies. LES 31 RÈGLES DU 03.09.2026, ET LE REVIER QUI LES JOUE
+
+La vague des 42 agents (un par banc, moteur en STOP) a rendu **146
+preuves réparées, 39 déclarées SAINES, 13 laissées** et **31 questions
+de règle**. Wilfrid a répondu EN BLOC — « toutes les questions ont comme
+réponse ta recommandation », puis « tout ce qui doit encore être tranché
+se tranche selon ta recommandation et tu implémentes tout » — et quinze
+agents d'implémentation, territoires DISJOINTS, les ont posées le matin
+même (111 points).
+
+LA LOI DE CETTE SECTION, la même que celle de la §3quater : **un Revier
+mesure la règle NOUVELLE, jamais l'ancienne.** Les bancs KETTE épinglent
+l'état d'AVANT une décision — chaque décision se paie aussi dans les
+bancs, en citant la décision.
+
+| Q | la règle telle qu'elle est CÂBLÉE | Revier(s) |
+|---|---|---|
+| Q1 | un Einsatz à date illisible remonte dans Lohn ▸ Klärung avec « Datum unlesbar » (`lohn/klaerung.js`) | R1 |
+| Q2 | rallumer une démo déjà allumée ne fait RIEN : porte idempotente sur le drapeau serveur | R25 |
+| Q3 | « Protokolle leeren » exige motif obligatoire ET auteur réel, comme son voisin | R26 |
+| Q4 | mention « Stunden gerundet angezeigt … » sous Lohnkosten ; le chiffre ne bouge pas | R2, R1 |
+| Q5 | aucun mois clos retouché ; l'outil `scripts/v10/balayage/avances-doppelt.mjs` liste les cas | R3, R5 |
+| Q6 | la sentinelle S3 compare au BRUTTO : Lohnarten brutes seules, 2000/2001 hors somme | R1 |
+| Q7 | les quatre décisions d'argent du carburant tracent AVEC le montant en euros | R3, R15, R22 |
+| Q8 | `_setStatus` / `_setStatusErstmals` NE tracent pas : la trace reste chez les appelants | R17, R22 |
+| Q9 | les trois profils de `DARF_RECHTE_AENDERN` sont `unentziehbar` là où le standard les porte | R6 |
+| Q10 | le PDF du Nachweis porte la case « (offen) » quand elle porte des heures | R2 |
+| Q11 | un mois sans heures mais avec coupe ouvre sa ligne : Brutto 0 / Auszahlung négative | R1 |
+| Q12 | reposer après retrait sur le même Kasten le même jour : PAS de notification | R8, R17 |
+| Q13 | unterkunft / fahrgemeinschaft / projektmanager ont leurs permissions miroir (mig. 20260903090000) | R6, R13, R14, R20 |
+| Q14 | deux sujets de Mitteilungen (allgemein, problem) pour ces deux profils | R16, R6 |
+| Q15 | permission `lohnsatz.select` (mig. 20260903091000) : taux nominatifs aux 3 rôles d'hier | R1, R6 |
+| Q16 | BueroTab affiche les euros du suivi ; le bandeau ne nomme plus `lohn.select` | R1, R6 |
+| Q17 | kraftstoff et fuhrpark lisent le bloc 04 de la Wochenbilanz | R12, R15, R6 |
+| Q18 | material lit 06 ; lnb lit 07 et 08 | R11, R2, R6 |
+| Q19 | teamleiter monte à huit blocs, sans l'argent du 04 | R6 |
+| Q20 | les droits se relisent à chaque changement d'écran ; la phrase du panneau a changé | R6 |
+| Q21 | la cloche vise UN COMPTE : adresse `konto:<id>`, avis `rechtEntzogenNotif` | R17, R6 |
+| Q22 | les jours de janvier mis de côté se reprennent au passage d'année | R4 |
+| Q23 | le carburant se range JOUR PAR JOUR (`calcFuelWeek.proTag`, `lib/geld.js`) | R15, R19 |
+| Q24 | les trois phrases d'erreur de l'écran de connexion passent par `tt`, dette à ZÉRO | R23 |
+| Q25 | domaine « buero » (« Büro-Stunden ») dans `SCHREIB_BEREICHE` | R5, R6, R1 |
+| Q26 / Q29 | garde OBLIGATOIRE des deux verrous du mois : un appel sans profil est REFUSÉ | R5 |
+| Q27 | le chip du Wochenplan exige une Ist-Zeit **à partir du 01.09.2026** (`ISTZEIT_PFLICHT_AB`) | R8, R10 |
+| Q28 | `gueltigBis` sur les catégories qui expirent (sécurité, attestations, TÜV) | R21, R7, R12 |
+| Q30 | la trace de clôture nomme le PROFIL RÉEL qui a agi | R5, R6 |
+| Q31 | un Stundenlohn orphelin se retire À LA MAIN ; rien ne s'efface tout seul | R22 |
+| Q49 | la photo de clôture prend `summe.brutto` (l'exact), jamais `bruttoGerundet` | R1, R5 |
+
+DEUX SÉRIES DE « Q » COHABITENT, et un tick s'est déjà trompé de série :
+celle du **02.09 au soir** (Q22..Q30, Q06/Q41 — §3quater) et celle du
+**03.09 au matin** (Q1..Q31, ci-dessus). Leurs Q26 et Q29 ne disent pas
+la même chose du tout. Un numéro seul ne suffit jamais : on cite la
+DATE avec lui.
+
+LE MOTEUR NE BOUGE PAS : opus juge, sonnet mesure, et RIEN dans la V10
+n'utilise Fable. Aucun nom de modèle ne se touche.
 
 ## 4. L'OUVERTURE DE LA CAMPAGNE ZÉRO
 

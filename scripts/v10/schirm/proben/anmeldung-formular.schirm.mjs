@@ -21,13 +21,27 @@
 //  L'ecran de connexion (src/AuthGate.jsx) passe TOUTES ses chaines par
 //  `tt` : « Mitarbeiter », « Disposition », « Anmelden » changent avec la
 //  langue, dans six langues. Cette sonde ne compare donc AUCUN libelle a
-//  un mot allemand : elle compte des elements et lit des RANGS. Relu ce
-//  soir a la source : `form onSubmit={login}` (l. 425), les deux
-//  `button.jg-tab` (l. 427-428, type="button", donc jamais pris pour le
-//  submit), `input type="email"` (l. 430), le mot de passe en
-//  `type={showPw ? "text" : "password"}` (l. 432) et le bouton
-//  `type="submit" disabled={busy}` (l. 437). Les cinq selecteurs de la
-//  sonde existent toujours, mot pour mot.
+//  un mot allemand : elle compte des elements et lit des RANGS.
+// ------------------------------------------------------------
+//  03.09.2026, MATIN (Q24) — LES CINQ SELECTEURS ONT TENU, LEURS LIGNES
+//  NON. Wilfrid a tranche Q24 dans la nuit : les TROIS phrases d'erreur
+//  de `anmeldeFehlerText` (429, compte non active, service coupe a 402)
+//  sont entrees dans `tt()`. Le bloc a grossi d'une trentaine de lignes
+//  et tout le JSX a glisse d'autant. Relu a la source ce matin :
+//  `form onSubmit={login}` (l. 455), les deux `button.jg-tab` (l. 457-458,
+//  type="button", donc jamais pris pour le submit), `input type="email"`
+//  (l. 460), le mot de passe en `type={showPw ? "text" : "password"}`
+//  (l. 462) et le bouton `type="submit" disabled={busy}` (l. 467). Les
+//  cinq selecteurs de la sonde existent toujours, mot pour mot — c'est
+//  la NUMEROTATION qui avait vieilli, pas l'instrument. Une reference de
+//  ligne fausse ne rougit rien : elle envoie seulement le prochain
+//  lecteur verifier au mauvais endroit, ce qui est pire qu'un silence.
+//  ET LES TROIS PHRASES DE Q24 NE SE MESURENT PAS ICI : elles n'existent
+//  a l'ecran qu'APRES une soumission refusee, et cette sonde ne soumet
+//  rien (voir plus haut, le quota d'authentification du vrai domaine).
+//  Leur presence dans les six langues est prouvee au banc
+//  src/__tests__/agenten-r23-anmeldeschirm-sechs-sprachen.test.js (⑥),
+//  pas au navigateur.
 // ============================================================
 const FAUX_MAIL = "p-test-v10@josan.invalid";
 const FAUX_PW = "nicht-echt-v10";

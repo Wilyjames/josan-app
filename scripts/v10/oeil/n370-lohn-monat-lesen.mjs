@@ -20,20 +20,34 @@
 //  compare deux mois differents — une cecite d'instrument prise pour un fait.
 //  Mesure faite ce jour dans src : l'onglet Büro porte son PROPRE mois,
 //  `useState(monthKey(new Date()))` servi par un `input[type=month]`
-//  (src/modules/lohn/components/BueroTab.jsx:27 et :170) — et NON la barre
+//  (src/modules/lohn/components/BueroTab.jsx:33 et :255 — les lignes disaient
+//  :27 et :170, l'ecran a grandi le matin des 31 regles) — et NON la barre
 //  `.mp` du Lohn-Monat. L'outil partage scripts/v10/schirm/lohn-monat-suchen.mjs
 //  recule dans la barre `.mp` : il ne mord pas ici, le geste vit donc en clair
 //  plus bas. Le mois voulu se lit A L'HORLOGE (K-1417), jamais en dur.
+//
+//  03.09.2026, MATIN (Q15 / Q16) · LE BANDEAU QU'ELLE CHERCHAIT N'EXISTE PLUS.
+//  `gesperrt_hinweis` cherchait « Beträge nicht sichtbar … (lohn.select) ».
+//  Cette phrase n'est plus rendue par aucun ecran : Q16 a decide que les euros
+//  du suivi restent lisibles a l'Einsatzleitung, et le bandeau ne nomme plus
+//  `lohn.select` — il dit « Stundensätze bleiben der Lohnbuchhaltung
+//  vorbehalten… » (BueroTab.jsx:123, rendu :450). Une sonde qui cherche une
+//  phrase morte rend « false » pour toujours : elle ne mesure plus rien, et son
+//  faux tranquille passe pour une mesure. Elle cherche donc les DEUX — la
+//  neuve, et l'ancienne comme temoin d'un deploiement en retard — et compte les
+//  « — » que `betragZeigen` (:132) pose la ou les heures existent et le taux
+//  n'est pas lisible. Un « — » n'est pas un zero : c'est la distinction meme
+//  que le n°392 a posee.
 //
 //  Usage : node scripts/v10/oeil/n370-lohn-monat-lesen.mjs --rolle lohn
 //          [--monat 2026-09]   defaut : le mois courant, lu a l'horloge
 // ============================================================
 import puppeteer from "puppeteer-core";
 import { execFileSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { homedir, tmpdir } from "node:os";
+import { homedir } from "node:os";
 import process from "node:process";
 import { chromePfad } from "../gemeinsam.mjs";
 import { ROLLEN } from "./rollen-konten.mjs";
@@ -71,9 +85,14 @@ const bundle = (html.match(/src="(\/assets\/index-[^"]+\.js)"/) || [])[1];
 console.log("bundle servi : " + bundle + "  ·  role : " + ROLLE);
 
 process.on("unhandledRejection", (e) => console.log("rejet ignore : " + String(e).slice(0, 90)));
+// 03.09.2026 (K-0997) — le couloir de profil vit sous la RESERVE, en chemin
+// ABSOLU : ~/JosanV10/couloirs. Il partait dans `tmpdir()`, hors du balayage
+// des couloirs, comme celui qui a fabrique R08/ a la racine du depot.
+const COULOIRE_STALL = join(homedir(), "JosanV10", "couloirs");
+mkdirSync(COULOIRE_STALL, { recursive: true });
 const nav = await puppeteer.launch({
   executablePath: chromePfad(), headless: "new", timeout: 120000, protocolTimeout: 600000,
-  userDataDir: join(tmpdir(), "v10-n370-monat-" + ROLLE + "-" + process.pid),
+  userDataDir: join(COULOIRE_STALL, "v10-n370-monat-" + ROLLE + "-" + process.pid),
   args: ["--no-first-run", "--no-sandbox"], defaultViewport: { width: 1600, height: 1100 },
 });
 const page = await nav.newPage();
@@ -174,11 +193,16 @@ try {
   const i = t.indexOf("MITARBEITER");
   rapport.tabelle = i >= 0 ? t.slice(i, i + 1400) : null;
   rapport.spalten_euro = /Baustelle \(€\)/i.test(t) && /B(ü|ue)ro \(€\)/i.test(t);
-  rapport.gesperrt_hinweis = /Betr(ä|ae)ge nicht sichtbar/.test(t);
+  // 03.09 (Q16) : le bandeau NEUF, l'ancien comme temoin, et les tirets.
+  rapport.vorbehalt_hinweis = /Stundens(ä|ae)tze bleiben der Lohnbuchhaltung vorbehalten/.test(t);
+  rapport.altes_band = /Betr(ä|ae)ge nicht sichtbar/.test(t);
+  rapport.betrag_unbekannt = (t.match(/(^|\t)—(\t|$)/gm) || []).length;
   rapport.monat = (t.match(/B(?:Ü|ü|UE)RO-STUNDEN\s*·\s*([^\n]+)/) || [])[1] || null;
   rapport.konsole = konsole;
   await page.screenshot({ path: join(repo, "docs/AUTOPILOT/V10/v10-n370-monat-" + ROLLE + ".jpeg"), type: "jpeg", quality: 72 });
-  console.log("colonnes euro : " + rapport.spalten_euro + " · verrou nomme : " + rapport.gesperrt_hinweis
+  console.log("colonnes euro : " + rapport.spalten_euro + " · bandeau Q16 : " + rapport.vorbehalt_hinweis
+    + (rapport.altes_band ? " ⚠ ANCIEN BANDEAU (lohn.select) ENCORE SERVI" : "")
+    + " · montants « — » : " + rapport.betrag_unbekannt
     + " · mois voulu " + MONAT + " · mois ouvert " + rapport.monat_gewaehlt
     + (rapport.monat_stimmt ? "" : "  ⚠ MOIS NON ATTEINT — la lecture ci-dessous parle d'un autre mois")
     + " · libelle : " + rapport.monat);

@@ -30,6 +30,31 @@
 //  n370-lohn-monat-lesen.mjs dénonce chez la sonde d'écriture. On clique, on
 //  attend que l'écran se TAISE (`stabil`, côté Node), on lit ensuite.
 //
+//  ── 03.09.2026, MATIN · Q15 / Q16 — LA MESURE A UN SOLL, MAINTENANT ──
+//
+//  Cette sonde était née pour dire « les mêmes chiffres, au centime » AVANT
+//  une migration. La migration est passée, et la règle qu'elle mesure a changé
+//  de nature : `state:lohnsaetze` a sa PROPRE permission, `lohnsatz.select`
+//  (migration 20260903091000), tenue aux trois rôles d'hier — administrator,
+//  geschaeftsfuehrung, lohn. Ce que la sonde lit doit donc être JUGÉ, plus
+//  seulement relevé :
+//   · `lohn` et `master` LISENT `state:lohnsaetze` (lignes > 0) ;
+//   · `verwaltung` et `einsatzleiter` ne le lisent PLUS (zéro ligne) — pour
+//     l'Einsatzleitung c'est la moitié de Q23 qui manquait, pas un droit
+//     retiré ; pour la Verwaltung, c'est la fuite mesurée le 28.08 qui est
+//     enfin fermée.
+//   · `app:stammdaten` reste lisible par tous : le blob ne porte plus les taux
+//     depuis le n°370, et c'est CE fait-là que le compte d'octets prouve.
+//
+//  Q16, à l'écran du suivi : les deux colonnes € de la ventilation Büro ne
+//  sont plus gardées par `saetzeLesbar` (BueroTab.jsx l.121) — l'Einsatzleitung
+//  les VOIT. Mais faute de taux lisibles, `rateFor` ne trouve aucun Grundlohn :
+//  un montant nul sur des heures réelles s'écrit « — » et jamais « 0,00 € »
+//  (`betragZeigen`, l.132). Et le bandeau ne cite PLUS `lohn.select` : il dit
+//  « Stundensätze bleiben der Lohnbuchhaltung vorbehalten… » (l.123, rendu
+//  l.450). La sonde compte donc les « — » et cherche CETTE phrase — l'ancienne
+//  (« Beträge nicht sichtbar … (lohn.select) ») n'est plus rendue nulle part.
+//
 //  Usage : node scripts/v10/oeil/n370-lohnsaetze-probe.mjs [--marke <nom>]
 //          [--monat 2026-09]  defaut : le mois courant, lu a l'horloge
 //  Sortie : docs/AUTOPILOT/V10/N370-<marke>.json + le compte rendu en clair.
@@ -38,10 +63,10 @@
 // ============================================================
 import puppeteer from "puppeteer-core";
 import { execFileSync } from "node:child_process";
-import { writeFileSync, readFileSync } from "node:fs";
+import { writeFileSync, readFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { homedir, tmpdir } from "node:os";
+import { homedir } from "node:os";
 import { createHash } from "node:crypto";
 import process from "node:process";
 import { chromePfad } from "../gemeinsam.mjs";
@@ -53,6 +78,13 @@ const COFFRE = join(homedir(), "JosanV10", "rollen-konten.credential.xml");
 const iMarke = process.argv.indexOf("--marke");
 const MARKE = iMarke > 0 ? process.argv[iMarke + 1] : "mesure";
 const CLES = ["app:stammdaten", "state:lohnsaetze"];
+// 03.09 (Q15) — QUI LIT LES TAUX, écrit à la source : migration
+// 20260903091000, §1 (`lohnsatz.select` → administrator, geschaeftsfuehrung,
+// lohn). `einsatzleiter` a le SUIVI (Q23) et pas le BARÈME ; `verwaltung` n'a
+// jamais eu ni l'un ni l'autre. Un rôle absent de cette table est MESURÉ sans
+// être jugé — la sonde ne devine pas une règle que personne n'a écrite.
+const LOHNSATZ_SOLL = { master: true, chefin: true, lohn: true, einsatzleiter: false, verwaltung: false };
+let rouges = 0;
 const FELDER = ["loehne", "zuschlaege", "funktionsZusaetze", "dispoPin", "chefTel"];
 // Le témoin négatif d'abord, puis celui qui SUIT la paie sans la régler,
 // puis le métier, puis le maître. `einsatzleiter` est entré ici le 28.08
@@ -133,13 +165,20 @@ console.log("bundle servi : " + bundle);
 process.on("unhandledRejection", (e) => {
   console.log("  rejet non rattrape, ignore pendant la reprise : " + String(e).slice(0, 110));
 });
+// 03.09.2026 (K-0997) — LE COULOIR VIT SOUS LA RÉSERVE, en chemin ABSOLU.
+// Il partait dans `tmpdir()` : un profil de navigateur hors de
+// ~/JosanV10/couloirs échappe au balayage des couloirs et s'entasse (c'est
+// ce chemin-là qui a fabriqué R08/ et UserswilfrJosanV10profil/ à la racine
+// du dépôt). Même geste que n370-lohnsatz-schreiben.mjs et que le R12.
+const COULOIRE_STALL = join(homedir(), "JosanV10", "couloirs");
+mkdirSync(COULOIRE_STALL, { recursive: true });
 let couloirNr = 0;
 const naviLancen = async () => {
   for (let essai = 1; essai <= 6; essai++) {
     try {
       return await puppeteer.launch({
         executablePath: chromePfad(), headless: "new", timeout: 120000, protocolTimeout: 600000,
-        userDataDir: join(tmpdir(), "v10-n370-" + MARKE + "-" + process.pid + "-" + (++couloirNr)),
+        userDataDir: join(COULOIRE_STALL, "v10-n370-" + MARKE + "-" + process.pid + "-" + (++couloirNr)),
         args: ["--no-first-run", "--no-sandbox"],
         defaultViewport: { width: 1440, height: 1000 },
       });
@@ -312,10 +351,17 @@ try {
         //  28.08, geste 2/3 du n°370. Le Wortlaut (Bloc 15, mission 48) donne
         //  le SUIVI de la paie à l'Einsatzleitung ; l'onglet Büro y affiche
         //  deux colonnes en EUROS, calculées par `berechneLohnMonat` à partir
-        //  de `sd.loehne`. Ce rôle n'a pas `lohn.select` : le jour où les taux
-        //  passent derrière la serrure, il ne les lit plus. On ne le DÉDUIT
-        //  pas — on le MESURE, avant et après, sinon la faille se troque
-        //  contre une panne sans que personne ne la voie.
+        //  de `sd.loehne`. On ne le DÉDUIT pas — on le MESURE, avant et après,
+        //  sinon la faille se troque contre une panne sans que personne ne la
+        //  voie.
+        //
+        //  03.09.2026 — CE QUE CE COMMENTAIRE DISAIT ET QUI N'EST PLUS VRAI :
+        //  « ce rôle n'a pas `lohn.select` ». Il l'a depuis Q23 (02.09), et
+        //  Q15 lui a retiré l'étage d'à côté (`lohnsatz.select`). Le jour
+        //  annoncé est arrivé : les colonnes € RESTENT (Q16), les taux qui les
+        //  remplissent sont fermés, et le tableau écrit « — » là où il aurait
+        //  écrit un euro inventé. C'est ce trio — colonnes présentes, tirets,
+        //  bandeau neuf — que la lecture ci-dessous compte.
         if ((DISPO_ALLOW[r.drole] || []).includes("lohnauto")
             && !(DISPO_ALLOW[r.drole] || []).includes("loehne")) {
           const suiviGeklickt = await page.evaluate(() => {
@@ -344,6 +390,17 @@ try {
               return { gefunden: true, buero: /B(ü|ue)ro/.test(t),
                 spalten: /Baustelle \(€\)/.test(t) && /B(ü|ue)ro \(€\)/.test(t),
                 zeilenText: t.length, betraege: euros.length, nullBetraege: nullen,
+                // 03.09 (Q16) — LES DEUX MOTS QUI DISENT LE DROIT, À L'ÉCRAN.
+                // `vorbehalt` : le bandeau NEUF (BueroTab l.123) ; il ne cite
+                // plus `lohn.select`, ce n'est plus lui qui coupe.
+                // `altes_band` : l'ANCIENNE phrase — si elle réapparaît, c'est
+                // un déploiement en retard, pas un droit qui bouge.
+                // `unbekannt` : les « — » posés par `betragZeigen` là où les
+                // heures existent et le taux n'est pas lisible. Un « — » n'est
+                // PAS un zéro : c'est exactement ce que le n°392 a séparé.
+                vorbehalt: /Stundens(ä|ae)tze bleiben der Lohnbuchhaltung vorbehalten/.test(t),
+                altes_band: /Betr(ä|ae)ge nicht sichtbar/.test(t),
+                unbekannt: (t.match(/(^|\t)—(\t|$)/gm) || []).length,
                 roh: euros.join("|") };
             });
             bericht.suivi.monat_soll = MONAT;
@@ -373,16 +430,29 @@ try {
       }
     } catch (e) { bericht.fehler = String(e).slice(0, 200); }
     bericht.konsole = konsole;
-    rapport.rollen[r.drole] = bericht;
     const sr = bericht.porte_rest["app:stammdaten"] || {};
     const lr = bericht.porte_rest["state:lohnsaetze"] || {};
+    // 03.09 (Q15) — LE RELEVÉ DEVIENT UN VERDICT. Tant que la règle n'existait
+    // pas, lire « verwaltung : 1 ligne » était un FAIT à porter à Wilfrid ;
+    // depuis la migration 20260903091000 c'est un ÉCART, et il doit se voir.
+    const sollLesen = LOHNSATZ_SOLL[r.drole];
+    if (sollLesen !== undefined) {
+      bericht.lohnsaetze_soll = sollLesen;
+      bericht.lohnsaetze_ist = (lr.zeilen || 0) > 0;
+      bericht.lohnsaetze_stimmt = bericht.lohnsaetze_ist === sollLesen;
+      if (!bericht.lohnsaetze_stimmt) rouges += 1;
+    }
+    rapport.rollen[r.drole] = bericht;
     console.log("  " + r.drole.padEnd(12)
       + " REST app:stammdaten " + (sr.zeilen ?? "?") + " ligne(s) " + (sr.zeichen ?? "-") + " signes"
       + " · loehne=" + JSON.stringify((sr.felder || {}).loehne)
       + " zuschlaege=" + JSON.stringify((sr.felder || {}).zuschlaege)
       + " | REST state:lohnsaetze " + (lr.zeilen ?? "?") + " ligne(s)"
       + " loehne=" + JSON.stringify((lr.felder || {}).loehne)
-      + " | console " + konsole.length + " erreur(s)");
+      + " | console " + konsole.length + " erreur(s)"
+      + (bericht.lohnsaetze_soll === undefined ? ""
+        : " | taux " + (bericht.lohnsaetze_stimmt ? "OK" : "ECART")
+          + " (lu " + bericht.lohnsaetze_ist + ", attendu " + bericht.lohnsaetze_soll + ")"));
     if (bericht.ecran) {
       console.log("               ecran Stundenloehne : " + (bericht.ecran.gefunden
         ? bericht.ecran.gefuellteFelder + " champs remplis, empreinte " + bericht.ecran.empreinte
@@ -393,7 +463,10 @@ try {
         ? "mois " + bericht.suivi.monat_ist + " (voulu " + bericht.suivi.monat_soll + ")"
           + (bericht.suivi.monat_stimmt ? "" : " ⚠ MOIS NON ATTEINT")
           + " · colonnes euro " + bericht.suivi.spalten + " · " + bericht.suivi.betraege + " montant(s), dont "
-          + bericht.suivi.nullBetraege + " a 0,00 EUR, empreinte " + bericht.suivi.empreinte
+          + bericht.suivi.nullBetraege + " a 0,00 EUR, " + bericht.suivi.unbekannt + " a « — »"
+          + " · bandeau Q16 " + bericht.suivi.vorbehalt
+          + (bericht.suivi.altes_band ? " ⚠ ANCIEN BANDEAU (lohn.select) ENCORE SERVI" : "")
+          + ", empreinte " + bericht.suivi.empreinte
         : "vue non trouvee"));
     }
     } finally {
@@ -408,6 +481,14 @@ try {
   console.log("INTERROMPU : " + rapport.abbruch);
 }
 
+// 03.09 (Q15) — la sonde CONCLUT. Elle rendait 0 quoi qu'elle lise ; le jour
+// ou les deux etages de la paie se rejoindraient, la serie l'aurait lu « OK ».
+rapport.taux_ecarts = rouges;
+rapport.verdikt = rouges === 0 ? "VERT" : "ROUGE";
 const ziel = join(repo, "docs", "AUTOPILOT", "V10", "N370-" + MARKE + ".json");
 writeFileSync(ziel, JSON.stringify(rapport, null, 1));
 console.log("ecrit : " + ziel);
+console.log(rouges === 0
+  ? "VERT · chaque role lit state:lohnsaetze exactement comme la migration 20260903091000 le promet."
+  : "ROUGE · " + rouges + " role(s) en ecart sur la lecture des taux.");
+process.exitCode = rouges === 0 ? 0 : 1;

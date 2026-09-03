@@ -248,4 +248,12 @@ writeFileSync(cible, JSON.stringify(rapport, null, 2), "utf8");
 console.log(JSON.stringify({ ok: !rapport.ERREUR, lecture_valable: !!rapport.lecture_valable, cible }, null, 2));
 // 03.09 — le code de sortie disait 0 meme apres une exception : le
 // superviseur classait la rubrique « jouee ». Il tranche desormais.
-process.exit(rapport.ERREUR ? 1 : 0);
+//
+// 03.09 (matin, tick oeil-daten-diagnose) — ET IL TRANCHE SANS COUPER LA
+// SORTIE. `process.exit()` place juste apres un `console.log` coupe sous
+// Windows l'ecriture vers un pipe (elle y est asynchrone) : le moteur
+// lisait un JSON tronque et le classait « illisible » au lieu de le lire.
+// La lecon est deja payee deux fois dans ce dossier — r11-a10 (defaut 2)
+// et r11-n391 (fin d'en-tete) l'ont corrigee le 03.09 ; ce fichier etait
+// reste en arriere.
+process.exitCode = rapport.ERREUR ? 1 : 0;

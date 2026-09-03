@@ -40,12 +40,25 @@
 //     loi) ; elle affirme la COHÉRENCE (0 ligne ⇔ 0,00 €, jamais de NaN),
 //     vraie quel que soit l'état du compte. Un mois qui se remplit ne
 //     rougit plus l'instrument.
-//   · NachweisTab.jsx l.198 : `monate = new Set([monat])` ∪ mois des
+//   · NachweisTab.jsx l.239-243 : `monate = new Set([monat])` ∪ mois des
 //     Einsätze — la liste est semée par le mois SÉLECTIONNÉ, pas par
 //     aujourd'hui. Dès qu'on quitte le mois courant, celui-ci peut
 //     DISPARAÎTRE des options s'il ne porte aucun Einsatz. Le retour ne
 //     rougit donc plus : il relit les options avant de conclure, et
 //     nomme la raison mesurée.
+//     (03.09.2026, matin — l'ancienne référence « l.198 » datait d'avant le
+//     journal AZK ; le bloc a glissé, la règle n'a pas bougé.)
+//
+//  03.09.2026, MATIN — ÉTAT FINAL DE LA CAMPAGNE ET Q1. Les 31 règles sont
+//  tranchées et posées (Wilfrid a répondu en bloc), 69 des 73 clefs sont
+//  fermées (restent K-1462, K-1463, K-1468, K-1469), la suite compte 790
+//  fichiers, ~10 975 tests verts et 7 « expected fail ». Pour CE bord, une
+//  seule conséquence : l'option de VALEUR VIDE que tolère le repérage du
+//  <select> n'est plus une question ouverte. Q1 est tranchée — un Einsatz à
+//  date illisible remonte dans Lohn ▸ Klärung avec la mention « Datum
+//  unlesbar » (src/modules/lohn/klaerung.js). L'option muette d'ici est la
+//  trace du même fait, traitée sur l'écran d'à côté : elle se tolère, elle
+//  ne se juge pas.
 //
 //  L'OUTIL PARTAGÉ lohn-monat-suchen.mjs NE S'APPLIQUE PAS ICI, ET CE
 //  N'EST PAS UN OUBLI : il recule dans la barre des mois `.mp` de l'écran
@@ -71,7 +84,7 @@ const MA = "P-R01-TZ80-OHNE-Z";
 // voisine lohn-bord-mois-vide-taux-null, jamais reportée ici). `sels[1]`
 // supposait l'ordre de la barre `.kf-lt-akt` : NachweisTab y pose le
 // Mitarbeiter (l.265), le mois (l.272), puis un champ AZK Vormonat et deux
-// boutons de Bereich (l.275-291) — un champ glissé devant ferait lire le
+// boutons de Bereich (l.275-292) — un champ glissé devant ferait lire le
 // mauvais élément EN SILENCE. On reconnaît le sélecteur de mois à ce qu'il EST :
 // celui dont les options portent des clés `AAAA-MM`.
 // Et l'on TOLÈRE l'option de valeur vide : depuis la garde de monthKey
@@ -297,7 +310,7 @@ export const probe = {
       // de mois et fait croire a un defaut de l'application.
       // 03.09.2026 — `monatAnfangs` (le mois que l'ÉCRAN a ouvert) reste la
       // référence du retour : NachweisTab sème sa liste avec le mois SÉLECTIONNÉ
-      // (l.198, `new Set([monat])`), donc le mois courant peut avoir quitté les
+      // (l.239-243, `new Set([monat])`), donc le mois courant peut avoir quitté les
       // options s'il ne porte aucun Einsatz — ce n'est pas un défaut, et la
       // sonde le NOMME au lieu de rougir. `monatJetzt` reste l'horloge : le
       // retour vaut aussi quand l'écran a ouvert sur le mois d'aujourd'hui.
