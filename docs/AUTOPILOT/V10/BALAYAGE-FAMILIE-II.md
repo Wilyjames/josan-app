@@ -1,10 +1,10 @@
 # BALAYAGE FAMILLE (ii) : LES EXPORTS SANS LECTEUR DE PRODUCTION
 
 Généré le 2026-09-03 par scripts/v10/balayage/familie-ii.mjs (V10, l'organe des
-balayages). 2059 exports examinés dans 293
-fichiers de production ; 405 candidats sans aucun lecteur de
+balayages). 2059 exports examinés dans 294
+fichiers de production ; 404 candidats sans aucun lecteur de
 production hors de leur propre fichier, dont 95 que pas même un
-banc ne nomme. Bancs lus : 675, plus 139 bancs d'agents
+banc ne nomme. Bancs lus : 675, plus 140 bancs d'agents
 (agenten-*.test.js), comptés à part — voir la note sur les colonnes.
 
 AVERTISSEMENT, à relire avant toute action : ceci est une liste de
@@ -422,7 +422,6 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | kostenAusUnterkunft | src/modules/statistik/sammler.js | 10 | 0 |
 | prognoseRechnen | src/modules/statistik/wirtschaft.js | 5 | 0 |
 | ursachenAnalyse | src/modules/statistik/wirtschaft.js | 5 | 0 |
-| aufgabeLoeschenMitFrage | src/modules/todo/components/TodoEcke.jsx | 0 | 1 |
 | fristAusEreignis | src/modules/todo/logic.js | 1 | 0 |
 | belegtIstGeplant | src/modules/unterkunft/logic.js | 1 | 0 |
 | VERTRAG_WARNUNG_TAGE | src/modules/unterkunft/logic.js | 4 | 0 |

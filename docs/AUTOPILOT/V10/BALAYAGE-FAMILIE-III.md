@@ -1,6 +1,6 @@
 # BALAYAGE FAMILLE (iii) : LES PROMESSES CHIFFRÉES SANS MÉCANISME
 
-Généré le 2026-09-03 par scripts/v10/balayage/familie-iii.mjs. 293
+Généré le 2026-09-03 par scripts/v10/balayage/familie-iii.mjs. 294
 fichiers de production (les bancs `__tests__`, ceux des agents compris, et
 `i18n.auto.js` restent hors du balayage) ; 8 promesses dont le
 nombre ne vit ni dans le code du fichier ni dans celui de son dossier

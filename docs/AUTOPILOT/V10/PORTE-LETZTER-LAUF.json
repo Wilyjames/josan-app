@@ -1,41 +1,41 @@
 {
-  "joue_le": "2026-09-03T08:58:34.242Z",
+  "joue_le": "2026-09-03T09:13:22.340Z",
   "mode": "DEPLOY",
   "etapes": [
     {
-      "nom": "P1 eslint (75 fichier(s) touche(s))",
+      "nom": "P1 eslint",
       "ok": true,
-      "exit": 0,
-      "duree_s": 63,
-      "queue": "[BABEL] Note: The code generator has deoptimised the styling of C:\\Users\\wilfr\\josan-app\\src\\legacy\\App.jsx as it exceeds the max of 500KB."
+      "uebersprungen": true,
+      "motif": "aucun fichier .js/.jsx de src ou scripts n'a change depuis le dernier lauf vert (la ronde garde la couverture complete)",
+      "duree_s": 0
     },
     {
       "nom": "P2 vitest (suite complète)",
       "ok": true,
       "exit": 0,
-      "duree_s": 306,
-      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  814 passed (814)\n      Tests  11270 passed (11270)\n   Start at  10:59:44\n   Duration  298.10s (transform 76.57s, setup 0ms, import 646.45s, tests 253.98s, environment 138ms)",
+      "duree_s": 139,
+      "queue": "\u001b[22m\u001b[39m[unterkunft] notification Error: Netz weg\n    at Object.notificationsRepository.sende (C:/Users/wilfr/josan-app/src/modules/unterkunft/__tests__/n102-das-erklaerte-versprechen.test.js:110:57)\n    at melde (C:/Users/wilfr/josan-app/src/modules/unterkunft/repository.js:406:39)\n    at Object.belegen (C:/Users/wilfr/josan-app/src/modules/unterkunft/repository.js:210:13)\n\u001b[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)\u001b[39m\n    at mitWiederholung (C:/Users/wilfr/josan-app/src/lib/storage.js:631:16)\n\u001b[90mstderr\u001b[2m | src/data/__tests__/backendFlag.test.js\u001b[2m > \u001b[22m\u001b[2mbackendFuer — priorité des sources\u001b[2m > \u001b[22m\u001b[2mdrapeau de recette 'tables' → purgé au démarrage, retour au kv\n\u001b[22m\u001b[39m[v2] Recette-Flag »v2:read_from« entfernt — die App liest wieder das KV.",
       "bilanz": "Tests 11270 passed (11270)"
     },
     {
       "nom": "P3 build",
       "ok": true,
       "exit": 0,
-      "duree_s": 7,
-      "queue": "\u001b[33m\u001b[33m[PLUGIN_TIMINGS] \u001b[0mYour build spent significant time in plugins. Here is a breakdown:\n  - rolldown:vite-resolve (24%)\n  - vite:worker (17%)\n  - vite:asset (16%)\n  - vite:css-post (14%)\n  - vite:build-import-analysis (13%)\nSee https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.\n\u001b[39m"
+      "duree_s": 6,
+      "queue": "\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/anschlaege/components/SchwarzesBrett.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/anschlaege/index.js, dynamic import will not move module into another chunk.\n\u001b[39m\n\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/anschlaege/components/MaAnschlaege.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/anschlaege/index.js, dynamic import will not move module into another chunk.\n\u001b[39m\n\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/material/components/MaterialVerfolgung.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/material/index.js, dynamic import will not move module into another chunk.\n\u001b[39m\n\u001b[33m\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/material/components/MaterialMaBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/material/index.js, dynamic import will not move module into another chunk.\n\u001b[39m"
     },
     {
-      "nom": "P4 l'Œil (matrice vs référentiel)",
+      "nom": "P4 l'Œil",
       "ok": true,
-      "exit": 0,
-      "duree_s": 22,
-      "queue": "  vert  anmeldung.handy.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.tablette.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\nOEIL: VERT. Rapport: docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json"
+      "uebersprungen": true,
+      "motif": "aucun fichier de src/ n'a change depuis le dernier lauf vert : le build est identique, la matrice visuelle ne peut rien apprendre",
+      "duree_s": 0
     },
     {
       "nom": "P5 SCHIRM (ticket local)",
       "ok": true,
       "exit": 0,
-      "duree_s": 34,
+      "duree_s": 97,
       "queue": "  saut  lohn-verlauf-temoin  (sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne))\n  saut  lohn-vertragsart-steuerklasse  (sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne))\n  saut  lohn-vorschuss-uebersicht  (sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne))\n  saut  lohn-wortlaut35-psa-code  (sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne))\n  saut  lohn-zuschlaege-kumul  (sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne))\n  vert  netzwerk-ohne-sitzung  26/26 assertions · 169 refus attendus absorbes\nSCHIRM: VERT (LOKAL). Rapport: docs/AUTOPILOT/V10/SCHIRM-PORTE-P5.json\nSCHIRM: quota de sortie — 4 chargement(s) de l'app pour ce tour (4 sonde(s) ont charge, 0 pour la page de garde) — soit ~32/jour au battement de 180 min du couloir A, plus un tour par build neuf."
     },
     {
@@ -49,21 +49,21 @@
       "nom": "P6b wrangler deploy",
       "ok": true,
       "exit": 0,
-      "duree_s": 42,
-      "queue": "Uploaded 57 of 57 assets\n✨ Success! Uploaded 57 files (37 already uploaded) (5.56 sec)\nTotal Upload: 0.35 KiB / gzip: 0.26 KiB\nUploaded josan-app (14.57 sec)\nDeployed josan-app triggers (6.47 sec)\n  josan-cockpit.de (custom domain)\n  www.josan-cockpit.de (custom domain)\nCurrent Version ID: 17807a30-0fde-42c2-98d8-3e37691605b7"
+      "duree_s": 24,
+      "queue": "🌀 Starting asset upload...\nNo updated asset files to upload. Proceeding with deployment...\nTotal Upload: 0.35 KiB / gzip: 0.26 KiB\nUploaded josan-app (9.36 sec)\nDeployed josan-app triggers (6.69 sec)\n  josan-cockpit.de (custom domain)\n  www.josan-cockpit.de (custom domain)\nCurrent Version ID: 8a4e1eaf-78a2-4bb0-a869-7d7e2d6fac71"
     },
     {
       "nom": "P7 SCHIRM (production, ecrans authentifies compris — voir le detail)",
       "ok": true,
       "exit": 0,
-      "duree_s": 36,
+      "duree_s": 71,
       "queue": "  saut  lohn-verlauf-temoin  (sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire)\n  saut  lohn-vertragsart-steuerklasse  (sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire)\n  saut  lohn-vorschuss-uebersicht  (sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire)\n  saut  lohn-wortlaut35-psa-code  (sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire)\n  saut  lohn-zuschlaege-kumul  (sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire)\n  vert  netzwerk-ohne-sitzung  26/26 assertions · 169 refus attendus absorbes\nSCHIRM: VERT (PRODUKTION). Rapport: docs/AUTOPILOT/V10/SCHIRM-PORTE-P7.json\nSCHIRM: quota de sortie — 5 chargement(s) de l'app pour ce tour (4 sonde(s) ont charge, 1 pour la page de garde) — soit ~40/jour au battement de 180 min du couloir A, plus un tour par build neuf."
     }
   ],
   "verdict": "VERTE",
   "perimeter": {
-    "anker": "8d0b9aa3377d7528b8c985a456b80857d5c8180f",
-    "dateien": 94
+    "anker": "6c87e67dfd22801db88163f4200403a7036134e2",
+    "dateien": 14
   },
   "schirm_befund": [
     {
@@ -71,7 +71,7 @@
       "attribution": "SUR",
       "rapport": "SCHIRM-PORTE-P5.json",
       "mode": "LOKAL",
-      "joue_le": "2026-09-03T09:05:13.849Z",
+      "joue_le": "2026-09-03T09:15:48.501Z",
       "gespielt": 4,
       "uebersprungen": [
         {
@@ -201,7 +201,7 @@
       "attribution": "SUR",
       "rapport": "SCHIRM-PORTE-P7.json",
       "mode": "PRODUKTION",
-      "joue_le": "2026-09-03T09:06:29.796Z",
+      "joue_le": "2026-09-03T09:17:50.364Z",
       "gespielt": 4,
       "uebersprungen": [
         {
@@ -327,5 +327,5 @@
       ]
     }
   ],
-  "commit_gruen": "6c87e67dfd22801db88163f4200403a7036134e2"
+  "commit_gruen": "ec330a7cd844e8a2ca14d761cf2f8815ec0be8a1"
 }
