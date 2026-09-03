@@ -46,7 +46,7 @@ import {
   ereignisZeitlage,
   KFZ_KOSTEN_ART, kfzKostenArtLabel, kfzKostenSumme, kfzKostenNachArt, kfzKostenAngereichert,
   fahrtenJeFahrzeug, periodenLabel, periodenKey, zuordnungPeriodeFehler,
-  panneStatusInfo, fuehrerscheinStatus, fuehrerscheinSperre, fuehrerscheinBestand,
+  panneStatusInfo, fuehrerscheinStatus, fuehrerscheinSperre, fuehrerscheinSperreFuerZeitraum, fuehrerscheinBestand,
   fahrerOptionLabel, FS_KLASSEN,
   fahrzeugWarnung,
   fahrzeugAuswahlLabel,
@@ -413,14 +413,32 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
    *  compléter. La date vient de la FICHE : le statut ne la porte pas — le
    *  premier jet lisait `statut.gueltigBis`, et l'écran a rendu le refus SANS
    *  sa date là où le dépôt la citait. Mesuré à l'écran, corrigé, rejoué. */
-  const fsRefus = (mitarbeiterId) => {
-    const sp = mitarbeiterId ? fuehrerscheinSperre(fsVon(mitarbeiterId)) : null;
-    if (!sp) return false;
+  /** Le refus DIT, en six langues. Les morceaux se traduisent un par un —
+   *  jamais la phrase entière : composée, elle n'est dans aucun dictionnaire
+   *  et ressortirait en allemand (A8 : les motifs de refus dans les six
+   *  langues). C'est pourquoi l'écran ne réutilise pas le texte tout fait du
+   *  dépôt et se contente de sa DÉCISION. */
+  const fsMelden = (mitarbeiterId, sp, zeitraum) => {
     const m = (mitarbeiter || []).find((x) => x.id === mitarbeiterId) || null;
     const akte = akteVon(mitarbeiterId);
     const seit = sp.art === "abgelaufen" && akte && akte.gueltigBis ? ` (${akte.gueltigBis})` : "";
-    toast && toast((m ? m.name + " · " : "") + tt(sp.grund) + seit + " — " + tt(sp.hinweis), "err");
+    const nach = zeitraum ? " — " + tt("innerhalb der Periode") + ` (${zeitraum})` : "";
+    toast && toast((m ? m.name + " · " : "") + tt(sp.grund) + seit + " — " + tt(sp.hinweis) + nach, "err");
     return true;
+  };
+  const fsRefus = (mitarbeiterId) => {
+    const sp = mitarbeiterId ? fuehrerscheinSperre(fsVon(mitarbeiterId)) : null;
+    return sp ? fsMelden(mitarbeiterId, sp, null) : false;
+  };
+  /** n°408, le reste (03.09) — une PÉRIODE se juge sur ses propres dates, pas
+   *  à l'instant du clic. Même décision que le dépôt (`repository.js` l.232 et
+   *  l.278), prise ici AVANT l'aller-retour, comme l'écran le fait déjà pour
+   *  le créneau occupé. */
+  const fsRefusZeitraum = (mitarbeiterId, von, bis) => {
+    const t = mitarbeiterId ? fuehrerscheinSperreFuerZeitraum(akteVon(mitarbeiterId), von, bis) : null;
+    if (!t) return false;
+    return fsMelden(mitarbeiterId, t.sperre,
+      t.imZeitraum ? `${String(von).slice(0, 10)} – ${String(bis).slice(0, 10)}` : null);
   };
   const fahrerOptionen = (mitarbeiter || []).map((m) => (
     <option key={m.id} value={m.id}>{fahrerOptionLabel(m.name, fsVon(m.id), tt)}</option>
@@ -441,7 +459,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
 
   const periodeSpeichern = async () => {
     if (sperre) return toast && toast(tt(sperre), "err");
-    if (fsRefus(pMa)) return;
+    if (fsRefusZeitraum(pMa, pVon, pBis || null)) return;
     // 02.09.2026, agents — « Deux Zuordnungen concurrentes sur le même véhicule
     // le même jour » : l'écran validait sans jamais regarder les périodes déjà
     // posées, le créneau pris lui était invisible. Il les passe désormais, comme

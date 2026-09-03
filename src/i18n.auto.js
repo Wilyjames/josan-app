@@ -1,6 +1,9 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // n°408, le reste (03.09) — le refus de « Neue Periode » nomme la période
+    // quand le permis meurt PENDANT elle, et non avant qu'elle commence.
+    "innerhalb der Periode": "pendant la période",
     // 03.09 — le chip « Mahnung beendet » de l Abwesenheiten passe par tt().
     "Mahnung beendet": "Relance terminée",
     // n°391 (29.08) — la boîte de suppression d'un article d'inventaire nomme sa cible.
@@ -4595,6 +4598,9 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    // n°408, le reste (03.09) — le refus de « Neue Periode » nomme la période
+    // quand le permis meurt PENDANT elle, et non avant qu'elle commence.
+    "innerhalb der Periode": "within the period",
     "Mahnung beendet": "Reminder closed",
     // n°391 (29.08) — la boîte de suppression d'un article d'inventaire nomme sa cible.
     "noch draußen": "still out",
@@ -9188,6 +9194,9 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    // n°408, le reste (03.09) — le refus de « Neue Periode » nomme la période
+    // quand le permis meurt PENDANT elle, et non avant qu'elle commence.
+    "innerhalb der Periode": "dönem içinde",
     "Mahnung beendet": "Hatırlatma tamamlandı",
     // n°391 (29.08) — la boîte de suppression d'un article d'inventaire nomme sa cible.
     "noch draußen": "hâlâ dışarıda",
@@ -13781,6 +13790,9 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    // n°408, le reste (03.09) — le refus de « Neue Periode » nomme la période
+    // quand le permis meurt PENDANT elle, et non avant qu'elle commence.
+    "innerhalb der Periode": "w okresie",
     "Mahnung beendet": "Monit zakończony",
     // n°391 (29.08) — la boîte de suppression d'un article d'inventaire nomme sa cible.
     "noch draußen": "wciąż na zewnątrz",
@@ -18374,6 +18386,9 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    // n°408, le reste (03.09) — le refus de « Neue Periode » nomme la période
+    // quand le permis meurt PENDANT elle, et non avant qu'elle commence.
+    "innerhalb der Periode": "în cadrul perioadei",
     "Mahnung beendet": "Somație încheiată",
     // n°391 (29.08) — la boîte de suppression d'un article d'inventaire nomme sa cible.
     "noch draußen": "încă afară",

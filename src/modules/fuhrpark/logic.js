@@ -651,15 +651,46 @@ export function fuehrerscheinSperrText(fsAkte, name, now = new Date()) {
  *  SCHICHT ». Décision de Wilfrid (02.09) : valable sur TOUTE la période —
  *  au début (von) et à la fin (bis ; pour une période ouverte, von). */
 export function fuehrerscheinSperrTextFuerZeitraum(fsAkte, name, von, bis) {
+  const t = fuehrerscheinSperreFuerZeitraum(fsAkte, von, bis);
+  if (!t) return null;
+  const seit = t.sperre.art === "abgelaufen" && fsAkte && fsAkte.gueltigBis ? ` (${fsAkte.gueltigBis})` : "";
+  const kopf = (clean(name) ? clean(name) + " · " : "") + t.sperre.grund + seit + " — " + t.sperre.hinweis;
+  return t.imZeitraum
+    ? kopf + ` — innerhalb der Periode (${String(von).slice(0, 10)} – ${String(bis).slice(0, 10)})`
+    : kopf;
+}
+
+/** LA MÊME DÉCISION, NUE — pour l'écran (03.09, reste de n°408).
+ *
+ *  Le dépôt tenait la règle et l'écran ne la tenait pas : `periodeSpeichern`
+ *  appelait `fsRefus(pMa)`, qui juge le permis à l'instant du clic, jamais aux
+ *  dates saisies. La règle était écrite, juste, relue par le dépôt — et rien
+ *  ne l'appelait là où l'homme clique. Elle ne se recopie pas dans l'écran :
+ *  elle se rend ici, et les deux portes s'y assoient.
+ *
+ *  Deux torts, pas un. TROP PERMISSIF : permis valable aujourd'hui, période
+ *  entièrement postérieure à son expiration — l'écran laissait passer, le
+ *  dépôt refusait après l'aller-retour. TROP SÉVÈRE, et c'est celui qui
+ *  mordait : permis expiré aujourd'hui, période entièrement PASSÉE quand il
+ *  valait — le dépôt l'accepte (historique légitime), l'écran la refusait,
+ *  avec un motif parlant d'une date étrangère à la saisie.
+ *
+ *  @returns null si rien ne s'oppose, sinon { sperre, imZeitraum } — `imZeitraum`
+ *           dit que le permis est mort PENDANT la période (borne `bis`) et non
+ *           avant qu'elle commence : c'est ce qui autorise le refus à nommer la
+ *           période, plutôt qu'une date que l'écran ne montre nulle part.
+ */
+export function fuehrerscheinSperreFuerZeitraum(fsAkte, von, bis) {
   const anfang = von ? new Date(von) : new Date();
-  if (isNaN(anfang)) return fuehrerscheinSperrText(fsAkte, name);
-  const amAnfang = fuehrerscheinSperrText(fsAkte, name, anfang);
-  if (amAnfang) return amAnfang;
+  // Une date illisible ne fait pas tomber la porte : on retombe sur le
+  // jugement d'aujourd'hui, comme avant, plutôt que de laisser passer.
+  const amAnfang = fuehrerscheinSperre(fuehrerscheinStatus(fsAkte, isNaN(anfang) ? new Date() : anfang));
+  if (amAnfang) return { sperre: amAnfang, imZeitraum: false };
+  if (isNaN(anfang)) return null;
   const ende = bis ? new Date(bis) : null;
   if (!ende || isNaN(ende) || ende <= anfang) return null;
-  const amEnde = fuehrerscheinSperrText(fsAkte, name, ende);
-  if (!amEnde) return null;
-  return amEnde + ` — innerhalb der Periode (${String(von).slice(0, 10)} – ${String(bis).slice(0, 10)})`;
+  const amEnde = fuehrerscheinSperre(fuehrerscheinStatus(fsAkte, ende));
+  return amEnde ? { sperre: amEnde, imZeitraum: true } : null;
 }
 
 
