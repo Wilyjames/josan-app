@@ -72,14 +72,15 @@ describe("R08 · le nom du chantier ne doit jamais partir au geocodeur", () => {
     expect(fuelWeek).not.toMatch(/\|\|\s*e\.baustelle/);
   });
 
-  it.fails("DEFAUT — l'ecran Kraftstoff (endOf, App.jsx) porte le meme repli", () => {
-    // src/legacy/App.jsx:4789
+  // 03.09 : REPARE (renvoi de la vague 2). La preuve se retourne.
+  it("REPARE — l ecran Kraftstoff (endOf, App.jsx) a perdu le repli sur le nom", () => {
+    // src/legacy/App.jsx (03.09) : `|| baustellenAdresse(sd.baustellenAdr, e.baustelle)`.
     //   const endOf=(e)=>clean(week.blocks[e.block]?.addr)||clean(sd.baustellenAdr?.[e.baustelle])||e.baustelle;
     const endOf = corps(APP, "const endOf=(e)=>", "\n");
     expect(endOf).not.toMatch(/\|\|\s*e\.baustelle/);
   });
 
-  it.fails("DEFAUT — ni l'un ni l'autre ne passe par la seule porte autorisee", () => {
+  it("REPARE — les deux passent par la seule porte autorisee", () => {
     // La porte existe et interdit le repli ; deux sites de calcul d'argent
     // ne l'importent pas.
     expect(GELD).toContain("baustellen-adresse.js");
