@@ -22,6 +22,15 @@ n400
 
 l.266 · l.267 · l.268 · l.270 · l.271
 
+<!-- 03.09.2026 ~21h, COULOIR C (le calcul pur) : QUATRIEME effacement de
+     l ANNEXE ci-dessous, par la relance de mesure de ce couloir
+     (`node scripts/v10/gardes/vollstaendigkeit.mjs`, exit 1). Les quatre
+     chiffres sont RIGOUREUSEMENT inchanges depuis K-1750 : 100/100,
+     169/169, 188/189 (orphelin n400), 25/30 (l.266 l.267 l.268 l.270
+     l.271). L annexe est RESTAUREE telle quelle depuis HEAD par la main
+     qui l a effacee. K-1750 (le defaut de l outil : writeFileSync du
+     document ENTIER, sans recollage de queue) RESTE OUVERTE. -->
+
 <!-- 03.09.2026 au soir, COULOIR C · l'ANNEXE ci-dessous a ete EFFACEE une
      TROISIEME fois, par la relance de mesure de ce couloir
      (`node scripts/v10/gardes/vollstaendigkeit.mjs`, 4 chiffres releves :

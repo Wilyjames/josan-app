@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-03T16:56:42.077Z",
+  "joue_le": "2026-09-03T19:01:22.546Z",
   "rapport": "SCHIRM-PORTE-P5.json",
   "aufruf": "--serveur",
   "base": "http://localhost:4173",
@@ -97,8 +97,8 @@
         }
       ],
       "mesures": {
-        "navigation_ms": 347,
-        "rendu_du_formulaire_ms": 130,
+        "navigation_ms": 330,
+        "rendu_du_formulaire_ms": 114,
         "anmeldeschirm_handy": {
           "L1": true,
           "L2": {
@@ -278,14 +278,14 @@
         }
       ],
       "mesures": {
-        "navigation_ms": 288,
+        "navigation_ms": 314,
         "navigation_plafond_franchi_ms": null,
-        "rendu_du_formulaire_ms": 114,
+        "rendu_du_formulaire_ms": 105,
         "formulaires": 1,
         "colle_mail_signes": 24,
         "colle_pw_signes": 14,
         "onglet_cible_trouvee": true,
-        "onglet_bascule_ms": 10,
+        "onglet_bascule_ms": 4,
         "onglet_bascule_plafond_franchi_ms": null,
         "apres_rerendu_mail_signes": 24,
         "apres_rerendu_pw_signes": 14,
@@ -405,7 +405,7 @@
         },
         {
           "ok": true,
-          "phrase": "l'ecran a bien ete veille en continu depuis sa creation (echantillons: 4)"
+          "phrase": "l'ecran a bien ete veille en continu depuis sa creation (echantillons: 5)"
         },
         {
           "ok": true,
@@ -413,9 +413,9 @@
         }
       ],
       "mesures": {
-        "navigation_ms": 346,
+        "navigation_ms": 389,
         "navigation_plafond_franchi_ms": null,
-        "rendu_du_choix_ms": 124,
+        "rendu_du_choix_ms": 118,
         "select_vise": "select.jg-lang",
         "options_langue": [
           "Deutsch",
@@ -425,11 +425,11 @@
           "Polski",
           "Română"
         ],
-        "langue_Français_ms": 57,
+        "langue_Français_ms": 25,
         "langue_Français_plafond_franchi": false,
-        "langue_Türkçe_ms": 45,
+        "langue_Türkçe_ms": 25,
         "langue_Türkçe_plafond_franchi": false,
-        "langue_Română_ms": 30,
+        "langue_Română_ms": 91,
         "langue_Română_plafond_franchi": false,
         "longueurs": {
           "de": 262,
@@ -446,9 +446,9 @@
           "exemples_tr": [],
           "exemples_ro": []
         },
-        "langue_Deutsch_ms": 48,
+        "langue_Deutsch_ms": 24,
         "langue_Deutsch_plafond_franchi": false,
-        "veille_echantillons": 4,
+        "veille_echantillons": 5,
         "veille_langues_max": 6,
         "veille_cle_brute_vue": null,
         "veille_arret": "veille encore vivante"
@@ -463,7 +463,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-a1-freigabe-gesperrt",
@@ -472,7 +473,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-a10-zuschlagregel-loeschen",
@@ -481,7 +483,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-a11-auszahlung-egale-brutto-moins-abzuege",
@@ -490,7 +493,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-a12-bord-annee-cloture-retroactive",
@@ -499,7 +503,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-absenzen-kategorien",
@@ -508,7 +513,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-ausfallschicht",
@@ -517,7 +523,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-bord-mois-un-jour",
@@ -526,7 +533,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-bord-mois-vide-taux-null",
@@ -535,7 +543,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-bord-taux-virgule",
@@ -544,7 +553,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-buerolohn-doppelzugehoerigkeit",
@@ -553,7 +563,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-ecran-oeil",
@@ -562,7 +573,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-etalon-sechs-flaechen",
@@ -571,7 +583,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-export-bleibt-deutsch",
@@ -580,7 +593,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-funktionen-katalog",
@@ -589,7 +603,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-funktionszusatz-je-mann",
@@ -598,7 +613,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-grundlohn-berechnung",
@@ -607,7 +623,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-integritaet-suppression-pendant-export",
@@ -616,7 +633,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-klaerung",
@@ -625,7 +643,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-monatsabschluss-datev",
@@ -634,7 +653,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-nachweis-pdf-vorlage",
@@ -643,7 +663,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-ohne-sitzung",
@@ -732,16 +753,16 @@
         }
       ],
       "mesures": {
-        "navigation_ms": 297,
+        "navigation_ms": 304,
         "navigation_plafond_franchi_ms": null,
-        "rendu_du_formulaire_ms": 99,
+        "rendu_du_formulaire_ms": 147,
         "chemin_servi": "/lohn",
         "montants_a_l_ecran": 0,
         "veille_echantillons": 2,
         "veille_borne_atteinte": false,
         "veille_fehler": null,
         "veille_montants_max": 0,
-        "bundle": "index-B9gPr0KS.js",
+        "bundle": "index-DOEoMgku.js",
         "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
         "bundle_motif": null,
         "cles_de_l_argent_interrogees": 9,
@@ -813,7 +834,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-poids-population",
@@ -822,7 +844,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-repetition",
@@ -831,7 +854,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-transversal-konkurrenz",
@@ -840,7 +864,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-verlauf-temoin",
@@ -849,7 +874,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-vertragsart-steuerklasse",
@@ -858,7 +884,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-vorschuss-uebersicht",
@@ -867,7 +894,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-wortlaut35-psa-code",
@@ -876,7 +904,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-zuschlaege-kumul",
@@ -885,7 +914,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "netzwerk-ohne-sitzung",
@@ -906,7 +936,7 @@
         },
         {
           "ok": true,
-          "phrase": "le code servi ne porte aucun secret hors la clé publiable — sur 5265466 octets réellement lus (trouvé: aucun ; morceaux illisibles: aucun)"
+          "phrase": "le code servi ne porte aucun secret hors la clé publiable — sur 5268905 octets réellement lus (trouvé: aucun ; morceaux illisibles: aucun)"
         },
         {
           "ok": true,
@@ -990,7 +1020,7 @@
         },
         {
           "ok": true,
-          "phrase": "l'ecran racine a bien ete veille en continu depuis sa creation (echantillons: 96)"
+          "phrase": "l'ecran racine a bien ete veille en continu depuis sa creation (echantillons: 144)"
         },
         {
           "ok": true,
@@ -1001,14 +1031,14 @@
         "depot_tables_lues": 62,
         "depot_tables_sans_filet": "leistungsnachweise,planungs_faelle",
         "depot_surface_depuis_le_27_08": 0,
-        "navigation_ms": 314,
+        "navigation_ms": 291,
         "navigation_plafond_franchi_ms": null,
-        "rendu_de_la_balise_ms": 140,
-        "bundle": "index-B9gPr0KS.js",
+        "rendu_de_la_balise_ms": 103,
+        "bundle": "index-DOEoMgku.js",
         "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
         "statik_chunks": 59,
         "statik_chunks_illisibles": "aucun",
-        "statik_octets": 5265466,
+        "statik_octets": 5268905,
         "statik_carte_des_sources": "200 pas une carte",
         "statik_secrets_dans_le_bundle": "aucun",
         "tables_interrogees": 62,
@@ -1054,7 +1084,7 @@
         "n366_ecriture_executee_au_GRANT": "aucune",
         "n366_insert_passe_le_GRANT": "aucune",
         "n366_etat": "CLOS — anon n'a plus aucun privilege de table",
-        "veille_echantillons": 96,
+        "veille_echantillons": 144,
         "veille_montants_max": 0
       },
       "console_erreurs": [],
@@ -1739,7 +1769,14 @@
       ]
     }
   ],
-  "verdict": "VERT",
+  "verdict": "OHNE MESSUNG",
+  "ohne_messung": {
+    "warum": "SANS MESURE : 30 sonde(s) sur 35 n'ont PAS PU etre mesurees — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne) (K-1761 §3 : l'absence de mesure suffit, le jeton ne decide pas du verdict)",
+    "uebersprungen": 30,
+    "gespielt": 5,
+    "geplant": 35,
+    "fuer_den_leser": "SANS MESURE n'est ni un vert ni un rouge de l'app : c'est un ROUGE D'INSTRUMENT. La Porte (P5/P7) et la ronde du couloir A ne deploient rien sur ce lauf et ne concluent rien de la production."
+  },
   "takt_couloir_a_min": 180,
   "ladungen": {
     "app": 5,

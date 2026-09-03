@@ -323,8 +323,36 @@ try {
       + `${jetonSchirm.alterMin ?? "?"} min par ${jetonSchirm.wer ?? "un autre mesureur"}, `
       + `et ${SCHIRM_ECLUSE_WARTEN_MIN} min d'attente n'ont pas suffi. Aucun verdict n'est rendu plutot qu'un verdict faux.`);
   }
+  // ============================================================
+  //  03.09.2026 (soir) — COULOIR A · UN COFFRE NE SE COLLE PAS DANS UNE
+  //  FENETRE QUI N'EXISTE PAS.
+  //
+  //  K-1715 §2 fait naitre la session DANS la fenetre, en collant le
+  //  coffre au CLAVIER (Ctrl+V) depuis le presse-papiers de WINDOWS.
+  //  Chrome en `headless: "new"` ne lit PAS ce presse-papiers-la : le
+  //  collage rend ZERO signe. Mesure du 03.09 au soir, sur le build
+  //  local, deux fois de suite : `input[type=email].value.length = 0`,
+  //  `input[type=password].value.length = 0`, `form.checkValidity() =
+  //  false`. Le clic sur « Anmelden » ne declenchait donc que la
+  //  validation native du navigateur — AUCUN `onSubmit`, AUCUNE requete
+  //  `/auth/v1/token` (0 requete relevee), `busy` jamais leve. Et le
+  //  lauf rendait « les identifiants ont ete colles et soumis, aucune
+  //  session n'est nee » : deux affirmations fausses, puis 30 sondes
+  //  sautees sur 35 — a chaque tour, en local comme en production.
+  //
+  //  Le mode de la fenetre suit donc le GESTE qu'on va lui demander :
+  //  des qu'un couloir peut se connecter par le coffre, la fenetre est
+  //  REELLE. Les laufs sans profil (ou sans coffre) restent headless.
+  // ============================================================
+  const coffreVorab = coffreVorhanden();
+  const karteVorab = couloirKarteLesen(PROFIL);
+  const brauchtFenster = !!(PROFIL && karteVorab.karte && !karteVorab.karte.sitzung_kopiert && coffreVorab.da);
+  if (brauchtFenster) {
+    console.log("  fenetre : REELLE (non headless) — le coffre colle au clavier depuis le presse-papiers de Windows,"
+      + " que Chrome headless ne lit pas (collage mesure a 0 signe, 03.09)");
+  }
   navigateur = await puppeteer.launch({
-    executablePath: chromePfad(), headless: "new",
+    executablePath: chromePfad(), headless: brauchtFenster ? false : "new",
     userDataDir: PROFIL || undefined,
     // Un profil de mesure est JETABLE : il ne doit rien telecharger ni rien
     // garder (29.08 — 66 Mo de composants Chrome par couloir neuf).

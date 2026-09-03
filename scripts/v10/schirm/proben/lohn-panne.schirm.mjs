@@ -82,7 +82,7 @@ const MA_OFFLINE = "P-R01-TZ80-OHNE-Z";
 // « pret » ne doit donc reconnaître que le MODULE (n'importe lequel de ses
 // onglets), jamais un seul titre — le `segment()` qui suit se charge de
 // forcer l'onglet LOHN-MONAT quel que soit le point de départ.
-const TITRES_LOHN_AUTOMATISCH = /LOHN-MONAT — AUTOMATISCH|LOHN-KLÄRUNG|STUNDENLÖHNE.*JE MITARBEITER|NACHWEIS|MONATSABSCHLUSS/;
+const TITRES_LOHN_AUTOMATISCH = /LOHN-MONAT — AUTOMATISCH|LOHN-KLÄRUNG|(?:STUNDENLÖHNE|STUNDENSÄTZE).*JE MITARBEITER|NACHWEIS|MONATSABSCHLUSS/;
 async function naviLohnAutomatischMonat(page, o) {
   await klickText(page, "Lohn");
   await o.attendre(1200);
@@ -140,7 +140,7 @@ async function naviStundenloehne(page, o) {
   for (let i = 0; i < 8 && !pret; i++) {
     await o.attendre(700);
     pret = await page.evaluate(() => [...document.querySelectorAll("section.sec")]
-      .some((s) => /STUNDENLÖHNE.*JE MITARBEITER/.test((s.querySelector(".sec-t") || {}).innerText || "")));
+      .some((s) => /(?:STUNDENLÖHNE|STUNDENSÄTZE).*JE MITARBEITER/.test((s.querySelector(".sec-t") || {}).innerText || "")));
   }
   return pret;
 }
@@ -151,7 +151,7 @@ async function naviStundenloehne(page, o) {
 // lecture qui ne trouve pas rend `null` ; c'est l'assertion qui juge.
 const lireGrundlohn = (ma) => {
   const secS = [...document.querySelectorAll("section.sec")]
-    .find((s) => /STUNDENLÖHNE.*JE MITARBEITER/.test((s.querySelector(".sec-t") || {}).innerText || ""));
+    .find((s) => /(?:STUNDENLÖHNE|STUNDENSÄTZE).*JE MITARBEITER/.test((s.querySelector(".sec-t") || {}).innerText || ""));
   if (!secS) return null;
   const tr = [...secS.querySelectorAll("tbody tr")]
     .find((r) => ((r.querySelector("td.b") || {}).innerText || "").startsWith(ma));
@@ -163,7 +163,7 @@ const lireGrundlohn = (ma) => {
 async function ecrireGrundlohn(page, ma, valeur) {
   return page.evaluate((ma, valeur) => {
     const secS = [...document.querySelectorAll("section.sec")]
-      .find((s) => /STUNDENLÖHNE.*JE MITARBEITER/.test((s.querySelector(".sec-t") || {}).innerText || ""));
+      .find((s) => /(?:STUNDENLÖHNE|STUNDENSÄTZE).*JE MITARBEITER/.test((s.querySelector(".sec-t") || {}).innerText || ""));
     if (!secS) return null;
     const tr = [...secS.querySelectorAll("tbody tr")]
       .find((r) => ((r.querySelector("td.b") || {}).innerText || "").startsWith(ma));

@@ -1,7 +1,7 @@
 # BALAYAGE FAMILLE (i) : LES ÉCRITURES NÉES D'UN MONTAGE
 
 Généré le 2026-09-03 par scripts/v10/balayage/familie-i.mjs. 298
-fichiers de production parcourus ; 119 blocs useEffect ou setInterval
+fichiers de production parcourus ; 120 blocs useEffect ou setInterval
 lus, 0 perdus par le marcheur de parenthèses ; 8
 blocs contenant au moins un marqueur d'écriture (sSet, spiegelSchreiben,
 insert, upsert, update, delete, rpc, <x>Repository.<verbe d'écriture>),
@@ -26,11 +26,11 @@ aveugle quelque part et ce chiffre le dit.
 
 | fichier | ligne | déclencheur | écritures vues | voie | taille du bloc |
 |---|---|---|---|---|---|
-| src/legacy/App.jsx | 662 | useEffect | sSet | directe | 6057 |
-| src/legacy/App.jsx | 763 | useEffect | sSet | via conf2Geladen() | 8333 |
-| src/legacy/App.jsx | 6289 | useEffect | spiegelSchreiben | via setMsgs() | 191 |
-| src/legacy/App.jsx | 9609 | useEffect | spiegelSchreiben | via setDispoMsgs() | 338 |
-| src/legacy/App.jsx | 10126 | useEffect | spiegelSchreiben | via setMsgs() | 462 |
-| src/legacy/App.jsx | 11111 | useEffect | spiegelSchreiben | via setMsgs() | 221 |
+| src/legacy/App.jsx | 696 | useEffect | sSet | directe | 6057 |
+| src/legacy/App.jsx | 797 | useEffect | sSet | via conf2Geladen() | 8333 |
+| src/legacy/App.jsx | 6347 | useEffect | spiegelSchreiben | via setMsgs() | 191 |
+| src/legacy/App.jsx | 9667 | useEffect | spiegelSchreiben | via setDispoMsgs() | 338 |
+| src/legacy/App.jsx | 10187 | useEffect | spiegelSchreiben | via setMsgs() | 462 |
+| src/legacy/App.jsx | 11172 | useEffect | spiegelSchreiben | via setMsgs() | 221 |
 | src/modules/chat/components/MaChatSchichten.jsx | 158 | useEffect | repository.<écrit> | directe | 175 |
 | src/modules/statistik/components/WirtschaftCockpit.jsx | 222 | useEffect | repository.<écrit> | directe | 982 |

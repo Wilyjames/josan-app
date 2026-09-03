@@ -1,10 +1,10 @@
 # BALAYAGE FAMILLE (ii) : LES EXPORTS SANS LECTEUR DE PRODUCTION
 
 Généré le 2026-09-03 par scripts/v10/balayage/familie-ii.mjs (V10, l'organe des
-balayages). 2109 exports examinés dans 298
-fichiers de production ; 430 candidats sans aucun lecteur de
+balayages). 2112 exports examinés dans 298
+fichiers de production ; 431 candidats sans aucun lecteur de
 production hors de leur propre fichier, dont 84 que pas même un
-banc ne nomme. Bancs lus : 692, plus 354 bancs d'agents
+banc ne nomme. Bancs lus : 690, plus 367 bancs d'agents
 (agenten-*.test.js), comptés à part — voir la note sur les colonnes.
 
 AVERTISSEMENT, à relire avant toute action : ceci est une liste de
@@ -47,11 +47,13 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | schichtStatusEnum | src/data/repositories/planung.js | 1 | 0 |
 | SYNC_LOG_KEY | src/data/repositories/planung.js | 1 | 0 |
 | weekToRows | src/data/repositories/planung.js | 1 | 0 |
+| ablaufAmBootMelden | src/legacy/App.jsx | 0 | 1 |
 | dispoSitzung | src/legacy/App.jsx | 1 | 4 |
 | HAUS_STUFEN | src/legacy/App.jsx | 1 | 3 |
 | hausStufeSeau | src/legacy/App.jsx | 0 | 2 |
 | stableJson | src/legacy/App.jsx | 0 | 1 |
 | tauschAntwortFehler | src/legacy/App.jsx | 0 | 1 |
+| toastText | src/legacy/App.jsx | 0 | 1 |
 | aufgabeBereit | src/lib/aktionen.js | 1 | 0 |
 | aufgabePrioritaet | src/lib/aktionen.js | 2 | 0 |
 | meldungNochGueltig | src/lib/aktionen.js | 0 | 0 |
@@ -151,7 +153,6 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | beimStartSenden | src/lib/storage.js | 1 | 1 |
 | istEigeneSchreibung | src/lib/storage.js | 2 | 0 |
 | istVerweigert | src/lib/storage.js | 0 | 0 |
-| KOLLISION_MELDUNG | src/lib/storage.js | 2 | 2 |
 | repliKopie | src/lib/storage.js | 0 | 2 |
 | seitherGeschrieben | src/lib/storage.js | 1 | 0 |
 | versionVergessen | src/lib/storage.js | 0 | 2 |
@@ -172,8 +173,8 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | verfPerioden | src/modules/abwesenheit/logic.js | 1 | 0 |
 | istDispoLesung | src/modules/anschlaege/logic.js | 1 | 0 |
 | ANTRAG_ERLEDIGT | src/modules/antraege/logic.js | 1 | 0 |
-| ENTFALLEN_KOLLEGE_WEG | src/modules/antraege/repository.js | 0 | 1 |
-| ENTFALLEN_MITARBEITER_WEG | src/modules/antraege/repository.js | 0 | 1 |
+| ENTFALLEN_KOLLEGE_WEG | src/modules/antraege/repository.js | 1 | 1 |
+| ENTFALLEN_MITARBEITER_WEG | src/modules/antraege/repository.js | 1 | 1 |
 | ENTFALLEN_SCHICHT_STORNIERT | src/modules/antraege/repository.js | 0 | 1 |
 | ENTFALLEN_SCHON_GETAUSCHT | src/modules/antraege/repository.js | 0 | 1 |
 | SCHICHT_HAT_SCHON_ANTRAG | src/modules/antraege/repository.js | 0 | 1 |
@@ -193,7 +194,7 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | baustelleKonvId | src/modules/chat/logic.js | 4 | 0 |
 | baustelleTeam | src/modules/chat/logic.js | 3 | 0 |
 | zielBaustellen | src/modules/dateien/logic.js | 3 | 0 |
-| DUBLETTE_WAHRSCHEINLICH | src/modules/dateien/qualitaet.js | 3 | 6 |
+| DUBLETTE_WAHRSCHEINLICH | src/modules/dateien/qualitaet.js | 2 | 7 |
 | MANGEL_WORT | src/modules/dateien/qualitaet.js | 0 | 1 |
 | QUALITAET_MAENGEL | src/modules/dateien/qualitaet.js | 1 | 0 |
 | QUALITAET_REGELN_STANDARD | src/modules/dateien/qualitaet.js | 0 | 0 |

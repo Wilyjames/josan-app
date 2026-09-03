@@ -23,6 +23,7 @@ import { execSync } from "node:child_process";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { eintragMarken } from "../../wortlaut-registre.mjs";
+import { istEinstieg } from "../moteur/einstieg.mjs";
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
@@ -158,7 +159,10 @@ ${zeilen.join("\n")}
   return { eintraege: eintraege.length, ohneBeweis: ohneBeweis.length, moduleOhneGesetz: nackt };
 }
 
-if (process.argv[1] && process.argv[1].endsWith("wortlaut-abdeckung.mjs")) {
+// 03.09.2026 (Supervision, K-1799) : point d'entree par chemin resolu,
+// jamais par suffixe de nom (une sonde nommee *wortlaut-abdeckung.mjs
+// declenchait ce runner au lieu de jouer sa mesure).
+if (istEinstieg(import.meta.url, process.argv[1])) {
   const r = kompiliere();
   console.log(`ABDECKUNG: ${r.eintraege} entrees, ${r.ohneBeweis} sans preuve, `
     + `${r.moduleOhneGesetz.length} module(s) sans loi (${r.moduleOhneGesetz.join(", ") || "aucun"}).`);

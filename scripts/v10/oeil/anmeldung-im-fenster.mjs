@@ -92,6 +92,16 @@ export async function videPressePapiersMaintenant(page) {
 // presse-papiers jusqu'a l'auto-clear du coffre — 20 s pendant
 // lesquelles n'importe quel Ctrl+V le recopiait. Ce qui se restaure
 // se restaure dans un `finally`, jamais sur le chemin heureux.
+// 03.09.2026 (K-1788) — LE COLLAGE NE SE RELISAIT PAS. Chrome lance en
+// `headless: "new"` ne lit pas le presse-papiers de Windows : le Ctrl+V
+// partait, ne collait RIEN, et personne ne le voyait. Le refus affirmait
+// ensuite « les identifiants ont ete colles et soumis » — deux
+// affirmations mesurees FAUSSES le meme soir (mail 0 signe, mot de passe
+// 0 signe, checkValidity false, zero requete /auth/v1/token). C'est ce
+// motif menteur qui a fait passer un defaut d'instrument pour un mauvais
+// mot de passe pendant deux passes. On rend donc la LONGUEUR obtenue —
+// jamais le contenu : le secret ne quitte pas ce module, ni par un
+// retour, ni par un motif, ni par un journal.
 export async function colleEtVide(page, selecteur, champ) {
   await page.focus(selecteur);
   poseAuPressePapiers(champ);
@@ -102,6 +112,35 @@ export async function colleEtVide(page, selecteur, champ) {
   } finally {
     await videPressePapiersMaintenant(page);
   }
+  // Le champ peut avoir disparu sous nous (page en navigation) : -1 dit
+  // « pas de champ a relire », ce qui n'est pas « 0 signe colle ».
+  let zeichen = -1;
+  try {
+    zeichen = await page.evaluate((sel) => {
+      const el = document.querySelector(sel);
+      return el ? String(el.value || "").length : -1;
+    }, selecteur);
+  } catch { /* la page a bouge : on laisse -1, on n'invente pas */ }
+  return { zeichen };
+}
+
+/** LE JUGEMENT DU COLLAGE, pur — 03.09.2026 (K-1788). Il ne voit que
+ *  deux LONGUEURS, jamais un contenu, et il decide s'il y a matiere a
+ *  soumettre. Un champ vide est un defaut d'INSTRUMENT (fenetre
+ *  headless, focus perdu, coffre muet), jamais un mauvais mot de passe :
+ *  il se nomme AVANT que le clic ne fabrique une fausse piste. */
+export function collageUrteil(collage) {
+  const mail = Number(collage && collage.mail);
+  const pw = Number(collage && collage.pw);
+  if (!(mail > 0) || !(pw > 0)) {
+    return {
+      ok: false,
+      grund: `RIEN N'A ETE COLLE : ${mail} signe(s) dans le champ e-mail et ${pw} dans le mot de passe`
+        + " — le presse-papiers de Windows n'a pas atteint le champ (Chrome headless ne le lit pas)."
+        + " Aucune soumission n'a ete tentee : ce n'est pas un refus d'identifiants.",
+    };
+  }
+  return { ok: true, grund: `${mail} et ${pw} signes, relus dans les champs` };
 }
 
 // ============================================================
@@ -147,14 +186,29 @@ export async function anmeldenImFenster(page, opts = {}) {
     };
   }
 
+  let collage = { mail: -1, pw: -1 };
   try {
-    await colleEtVide(page, "form input[type=email]", "Username");
-    await colleEtVide(page, "form input[type=password]", "Password");
+    const m = await colleEtVide(page, "form input[type=email]", "Username");
+    const p = await colleEtVide(page, "form input[type=password]", "Password");
+    collage = { mail: m.zeichen, pw: p.zeichen };
   } catch (e) {
     await videPressePapiersMaintenant(page);
     return {
-      lebt: false, zustand: "anmeldeformular", geste: "nichts", sekunden: seit(),
+      lebt: false, zustand: "anmeldeformular", geste: "nichts", sekunden: seit(), collage,
       grund: `le coffre n'a pas pu etre lu : ${(e && e.message) || e}`,
+    };
+  }
+
+  // 03.09.2026 (K-1788) — ON NE SOUMET PAS UN FORMULAIRE VIDE, et
+  // surtout on ne raconte pas qu'on l'a fait. Un champ a 0 signe est un
+  // defaut d'INSTRUMENT (fenetre headless, focus perdu, coffre muet),
+  // jamais un mauvais mot de passe : il se dit avec ses chiffres, ici,
+  // avant que le clic ne fabrique une fausse piste.
+  const urteil = collageUrteil(collage);
+  if (!urteil.ok) {
+    return {
+      lebt: false, zustand: "anmeldeformular", geste: "nichts", sekunden: seit(), collage,
+      grund: urteil.grund,
     };
   }
 
@@ -175,11 +229,11 @@ export async function anmeldenImFenster(page, opts = {}) {
     return { da: true, deaktiviert: false };
   });
   if (!clic.da) {
-    return { lebt: false, zustand: "anmeldeformular", geste: "nichts", grund: "aucun bouton de soumission trouve", sekunden: seit() };
+    return { lebt: false, zustand: "anmeldeformular", geste: "nichts", collage, grund: "aucun bouton de soumission trouve", sekunden: seit() };
   }
   if (clic.deaktiviert) {
     return {
-      lebt: false, zustand: "anmeldeformular", geste: "nichts", sekunden: seit(),
+      lebt: false, zustand: "anmeldeformular", geste: "nichts", sekunden: seit(), collage,
       grund: "le bouton « Anmelden » etait desactive (une connexion est deja en vol) : rien n'a ete soumis",
     };
   }
@@ -189,10 +243,11 @@ export async function anmeldenImFenster(page, opts = {}) {
   // il se lit tout de suite, pour ne pas confondre « identifiants
   // refusés » avec « l'app n'a pas fini de décider ».
   const apres = await attendreNachAnmeldung(page, nachSekunden, opts.aufProfilwahl, avantTexte);
-  if (apres.lebt) return { lebt: true, zustand: apres.zustand, geste: "angemeldet", grund: apres.grund, sekunden: seit() };
+  if (apres.lebt) return { lebt: true, zustand: apres.zustand, geste: "angemeldet", grund: apres.grund, sekunden: seit(), collage };
   return {
-    lebt: false, zustand: apres.zustand, geste: "nichts", sekunden: seit(),
-    grund: `les identifiants ont ete colles et soumis, aucune session n'est nee (${apres.grund})`,
+    lebt: false, zustand: apres.zustand, geste: "nichts", sekunden: seit(), collage,
+    grund: `les identifiants ont ete colles (${collage.mail} et ${collage.pw} signes, relus dans les champs) et soumis,`
+      + ` aucune session n'est nee (${apres.grund})`,
   };
 }
 

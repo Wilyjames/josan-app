@@ -59,6 +59,11 @@ import { portFrei, bodenBesetzt, lebtNoch } from "../porte/baumbewegung.mjs";
 // l'Œil recopiait la meme regle a la main et n'importait rien — un
 // changement de la regle ICI serait passe sous un banc reste vert.
 import { gelUrteil, pixelWort } from "./gel.mjs";
+// 03.09.2026 (soir, couloir B) — L6 sur un DEGRADE. La page rend les faits
+// bruts (couleur du texte, `background-image` calcule, taille, graisse) ;
+// le jugement vit en fonctions pures, ici importees et jamais recopiees
+// (la lecon de K-1778 : une regle recopiee est une regle sans garde).
+import { verlaufUrteil } from "./kontrast.mjs";
 
 // Le nom qui tient l'ecluse, unique par processus : deux Oeils qui
 // s'appelleraient pareil se rendraient le verrou l'un de l'autre.
@@ -395,18 +400,27 @@ const MESURE_LOIS = (estMobile) => `(() => {
     const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
     return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
   };
+  // 03.09.2026 (soir, couloir B) — LE FOND ABSENT A DEUX CAUSES, ET ELLES
+  // NE VALENT PAS PAREIL. \`fondDe\` rendait \`null\` aussi bien pour un texte
+  // posé sur une IMAGE ou une VIDEO (mesure vraiment impossible sans
+  // compositing — c'est l'excuse que l'en-tête revendique) que pour un
+  // texte dont AUCUN ancêtre n'a de fond opaque jusqu'à la racine (rien
+  // n'est peint derrière : ce n'est pas une impossibilité de mesure, c'est
+  // un fond qu'on n'a pas trouvé). Les deux tombaient dans le même
+  // compteur et se couvraient l'un l'autre. La cause est désormais rendue.
   const fondDe = (e) => {
     let a = e;
     while (a && a !== document.documentElement) {
       const c = analyse(getComputedStyle(a).backgroundColor);
-      if (c && c.a >= 0.99) return c;
+      if (c && c.a >= 0.99) return { fond: c };
       const st = getComputedStyle(a);
-      if (st.backgroundImage && st.backgroundImage !== "none") return null;
+      if (st.backgroundImage && st.backgroundImage !== "none")
+        return { fond: null, cause: "image_ou_video", sur: a.tagName.toLowerCase(), bild: st.backgroundImage };
       a = a.parentElement;
     }
-    return null;
+    return { fond: null, cause: "aucun_fond_opaque", sur: "racine" };
   };
-  let L6 = { fautifs: [], sansFond: 0 };
+  let L6 = { fautifs: [], sansFond: 0, sansFondListe: [] };
   for (const e of tous) {
     const texteRes = [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join("").trim();
     if (!texteRes) continue;
@@ -417,8 +431,23 @@ const MESURE_LOIS = (estMobile) => `(() => {
     const s = getComputedStyle(e);
     const fg = analyse(s.color);
     if (!fg || fg.a < 0.05) continue;
-    const bg = fondDe(e);
-    if (!bg) { L6.sansFond += 1; continue; }
+    const trouve = fondDe(e);
+    const bg = trouve.fond;
+    if (!bg) {
+      L6.sansFond += 1;
+      // « compté, jamais tu » : un compteur nu ne se juge pas. On NOMME le
+      // texte qu'on n'a pas su mesurer, sa balise, sa taille et la cause.
+      L6.sansFondListe.push({
+        balise: e.tagName.toLowerCase(),
+        texte: (e.innerText || texteRes).trim().slice(0, 40),
+        cause: trouve.cause, sur: trouve.sur,
+        px: Math.round((parseFloat(s.fontSize) || 16) * 10) / 10,
+        // LES FAITS BRUTS, pour que NODE puisse juger un degrade : la
+        // couleur du texte et la couche de fond, telles que calculees.
+        couleur: s.color, gras: parseInt(s.fontWeight, 10) >= 700, bild: trouve.bild || "",
+      });
+      continue;
+    }
     // texte semi-transparent : composé sur son fond avant la mesure.
     const r = fg.r * fg.a + bg.r * (1 - fg.a), g = fg.g * fg.a + bg.g * (1 - fg.a), b = fg.b * fg.a + bg.b * (1 - fg.a);
     const l1 = lum(r, g, b), l2 = lum(bg.r, bg.g, bg.b);
@@ -598,6 +627,25 @@ async function jouer() {
         await page.evaluate(() => (document.fonts ? document.fonts.ready : Promise.resolve()));
         await new Promise((r) => setTimeout(r, 700));
         const lois = await page.evaluate(MESURE_LOIS(l.mobile));
+        // ============================================================
+        //  03.09.2026 (soir, couloir B) — L6 NE S'EXCUSE PLUS SUR UN DEGRADE.
+        //  Mesure de ce soir, sur le build local : les DEUX seuls textes que
+        //  L6 rangeait dans « sans fond » sur les trois cellules etaient les
+        //  DEUX BOUTONS de l'ecran public — « Mitarbeiter » (13 px) et
+        //  « Anmelden » (15 px) — tous deux sur un `linear-gradient`, et le
+        //  rapport n'en disait que le nombre : « 2 ». Un degre n'est pas une
+        //  video : ses arrets sont rendus en rgb() et se mesurent. Le
+        //  jugement est PUR et importe (kontrast.mjs) ; un degrade qui ECHOUE
+        //  devient un fautif L6 comme un autre, et n'est plus une excuse.
+        for (const t of (lois.L6.sansFondListe || [])) {
+          const u = verlaufUrteil(t);
+          t.mesure = u;
+          if (!u.messbar) continue;
+          t.cause = "degrade_mesure";
+          if (!u.ok) lois.L6.fautifs.push({ balise: t.balise, texte: t.texte, ratio: u.pire.ratio, seuil: u.seuil, sur: `degrade ${u.pire.fond}` });
+        }
+        // Le compteur ne retient que ce qui reste VRAIMENT non mesurable.
+        lois.L6.sansFond = (lois.L6.sansFondListe || []).filter((t) => !t.mesure || !t.mesure.messbar).length;
         const L4 = { verdict: erreursConsole.length === 0, erreurs: erreursConsole.slice(0, 5) };
         const png = join(AKTUELL, `${cle}.png`);
         // ============================================================
@@ -753,6 +801,9 @@ async function jouer() {
             L5_hors_palette: horsPalette.slice(0, 12), L5_nombre: horsPalette.length,
             L6_fautifs: lois.L6.fautifs.slice(0, 12), L6_nombre: lois.L6.fautifs.length,
             L6_sans_fond: lois.L6.sansFond,
+            // 03.09 (couloir B) — le compte nommait un nombre, jamais ses
+            // textes : « jamais passé sous silence » se tenait à moitié.
+            L6_sans_fond_liste: (lois.L6.sansFondListe || []).slice(0, 12),
             // l.8 ② — informatif : nomme le 404 fantôme quand il se montre.
             http: httpFehler.slice(0, 8),
           },

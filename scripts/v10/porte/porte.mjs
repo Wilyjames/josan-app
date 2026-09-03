@@ -677,7 +677,17 @@ function schirmBefund(marche, fichier, modeErwartet) {
     compte.instrument = "SANS MESURE";
     compte.instrument_motif = (r.ohne_messung && r.ohne_messung.warum) || "ecran indecis alors que le jeton du profil vit (K-1713)";
     console.log(`     ↳ ${marche} : SANS MESURE — ${compte.instrument_motif}`);
-    console.log("        Ni un vert ni un defaut de l'app : l'ecran n'a pas fini de se poser, RIEN n'a pu etre mesure.");
+    // 03.09.2026 (soir, Supervision, K-1804) : cette ligne AFFIRMAIT une
+    // cause qu'elle n'avait pas mesuree — « l'ecran n'a pas fini de se
+    // poser » — une ligne apres avoir imprime la vraie. Elle avait ete
+    // ecrite pour la SEULE premisse de K-1713 (jeton vivant devant un
+    // ecran indecis) ; K-1761 §3 a elargi OHNE MESSUNG a toute sonde non
+    // mesuree — dont l'absence de --profil — sans que la phrase suive.
+    // Le lauf du 03.09 a 19 h l'a payee : les cinq sondes publiques du
+    // meme lauf rendaient 21/21, 10/10, 27/27 et 26/26 sur ce meme build,
+    // l'ecran s'etait donc parfaitement pose. On ne dit plus que le motif
+    // releve, et ce qu'il implique — jamais une cause de plus.
+    console.log("        Ni un vert ni un defaut de l'app : c'est l'INSTRUMENT qui n'a rien regarde — voir le motif ci-dessus.");
   }
   rapport.schirm_befund = [...(rapport.schirm_befund || []), compte];
   if (saut.length) {

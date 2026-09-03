@@ -111,7 +111,7 @@ const lireCellule = (ma, code) => {
   const secs = [...document.querySelectorAll("section.sec")];
   const titre = (s) => ((s.querySelector(".sec-t") || {}).innerText || "");
   const premierMot = (th) => ((th.title || th.innerText || "").trim().split(/\s+/)[0] || "");
-  const secS = secs.find((s) => /STUNDENLÖHNE.*JE MITARBEITER/i.test(titre(s)));
+  const secS = secs.find((s) => /(STUNDENLÖHNE|STUNDENSÄTZE).*JE MITARBEITER/i.test(titre(s)));
   if (!secS) return { fehlt: "la section STUNDENLÖHNE JE MITARBEITER & FUNKTION" };
   // Les 4 premières colonnes sont fixes : Mitarbeiter · Vertrag · StKl. ·
   // Std. (src l.5985-5989 ; la colonne UZ est retirée depuis n282).
@@ -179,7 +179,7 @@ export const probe = {
       for (let i = 0; i < 8 && !pret; i++) {
         await o.attendre(700);
         pret = await page.evaluate(() => [...document.querySelectorAll("section.sec")]
-          .some((s) => /STUNDENLÖHNE.*JE MITARBEITER/i.test((s.querySelector(".sec-t") || {}).innerText || "")));
+          .some((s) => /(STUNDENLÖHNE|STUNDENSÄTZE).*JE MITARBEITER/i.test((s.querySelector(".sec-t") || {}).innerText || "")));
       }
       o.ok(pret, "la section STUNDENLÖHNE JE MITARBEITER & FUNKTION est rendue");
       if (!pret) return;
@@ -236,7 +236,7 @@ export const probe = {
       // ---------- LE SEMIS : un taux EXPLICITE, pas un Zusatz ----------
       const pose = await page.evaluate((ma, code, valeur) => {
         const secS = [...document.querySelectorAll("section.sec")]
-          .find((s) => /STUNDENLÖHNE.*JE MITARBEITER/i.test((s.querySelector(".sec-t") || {}).innerText || ""));
+          .find((s) => /(STUNDENLÖHNE|STUNDENSÄTZE).*JE MITARBEITER/i.test((s.querySelector(".sec-t") || {}).innerText || ""));
         if (!secS) return { fehlt: "la section STUNDENLÖHNE" };
         const premierMot = (th) => ((th.title || th.innerText || "").trim().split(/\s+/)[0] || "");
         const ths = [...secS.querySelectorAll("thead th")].slice(4);

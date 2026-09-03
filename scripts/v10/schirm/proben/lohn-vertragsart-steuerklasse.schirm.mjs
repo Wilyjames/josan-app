@@ -278,7 +278,7 @@ export const probe = {
       for (let i = 0; i < 12 && !pret; i++) {
         await o.attendre(800);
         pret = await page.evaluate(() => [...document.querySelectorAll("section.sec")]
-          .some((s) => /STUNDENLÖHNE.*JE MITARBEITER/.test((s.querySelector(".sec-t") || {}).innerText || "")));
+          .some((s) => /(?:STUNDENLÖHNE|STUNDENSÄTZE).*JE MITARBEITER/.test((s.querySelector(".sec-t") || {}).innerText || "")));
       }
       return pret;
     };

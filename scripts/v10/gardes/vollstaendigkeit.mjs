@@ -98,6 +98,25 @@ for (const g of gardes) {
 }
 md += `\nG2 et G3 se vérifient dossier par dossier (formulaire) ; G5 par les
 balayages, quand la répartition aura commencé.\n\n` + details.join("\n");
-writeFileSync(join(repo, "docs", "AUTOPILOT", "V10", "VOLLSTAENDIGKEIT.md"), md);
+// 03.09.2026 (soir, Supervision, K-1750) — LE GARDE N'EFFACE PLUS L'ANNEXE.
+// Il ecrivait le document ENTIER par un writeFileSync, sans relire ce qui
+// existait : QUATRE fois dans la seule journee du 03.09 (01h43, tick
+// docs-digest-bilan, K-1750 a 16h45, couloir C a 21h05) la prose posee a
+// la main sous le tableau a ete detruite — 275 lignes la derniere fois —
+// puis restauree a la main depuis HEAD. Mesurer honnetement la completude
+// ne doit pas coûter l'annexe. Desormais : le garde ecrit SON en-tete et
+// SA table, puis RECOLLE telle quelle la queue humaine, reperee par le
+// premier marqueur de niveau document (un commentaire HTML ou un `---`
+// en colonne 0) — meme geste que wortlaut-abdeckung.mjs.
+const bericht = join(repo, "docs", "AUTOPILOT", "V10", "VOLLSTAENDIGKEIT.md");
+let schwanz = "";
+try {
+  const alt = readFileSync(bericht, "utf8").split("\n");
+  const ab = alt.findIndex((l) => l.startsWith("<!--") || l === "---");
+  if (ab >= 0) schwanz = "\n" + alt.slice(ab).join("\n");
+} catch {
+  // premiere ecriture : il n'y a pas encore de queue a preserver.
+}
+writeFileSync(bericht, md + schwanz);
 console.log(`\nCOMPLÉTUDE: ${rouge ? "ROUGE" : "VERTE"}. Rapport: docs/AUTOPILOT/V10/VOLLSTAENDIGKEIT.md`);
 process.exitCode = rouge ? 1 : 0;

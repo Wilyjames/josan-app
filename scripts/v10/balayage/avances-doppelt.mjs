@@ -79,6 +79,7 @@
 import { readFileSync } from "node:fs";
 import { clean, euro, gleicherName, namensSchluessel } from "../../../src/lib/format.js";
 import { abzuegeJeMitarbeiter } from "../../../src/modules/lohn/logic.js";
+import { istEinstieg } from "../moteur/einstieg.mjs";
 
 const r2 = (x) => Math.round((+x || 0) * 100) / 100;
 const mois = (x) => String(x || "").slice(0, 7);
@@ -323,7 +324,10 @@ function tabelle(bericht, alle) {
   return out.join("\n");
 }
 
-if (process.argv[1] && process.argv[1].endsWith("avances-doppelt.mjs")) {
+// 03.09.2026 (Supervision, K-1799) : point d'entree par chemin resolu,
+// jamais par suffixe de nom (une sonde nommee *avances-doppelt.mjs
+// declenchait ce runner au lieu de jouer sa mesure).
+if (istEinstieg(import.meta.url, process.argv[1])) {
   const args = process.argv.slice(2);
   const datei = args.find((a) => !a.startsWith("--"));
   if (!datei) {

@@ -34,6 +34,7 @@ import { fileURLToPath } from "node:url";
 import { dokumenteVon } from "../../../src/modules/verwaltung/logic.js";
 import { tuevInfo } from "../../../src/modules/fuhrpark/logic.js";
 import { liesRegister, schreibeEintrag, offeneEintraege } from "../greffier/register.mjs";
+import { istEinstieg } from "../moteur/einstieg.mjs";
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
@@ -133,7 +134,10 @@ export function morgenlage(murListe, { schreibe = true } = {}) {
 }
 
 // ---- le runner nocturne ----
-if (process.argv[1] && process.argv[1].endsWith("vigile.mjs")) {
+// 03.09.2026 (Supervision, K-1799) : point d'entree par chemin resolu,
+// jamais par suffixe de nom (une sonde nommee *vigile.mjs
+// declenchait ce runner au lieu de jouer sa mesure).
+if (istEinstieg(import.meta.url, process.argv[1])) {
   const arg = process.argv.indexOf("--schnappschuss");
   if (arg < 0) { console.log("VIGILE: usage — node vigile.mjs --schnappschuss <backup.json>"); process.exit(2); }
   const schnapp = JSON.parse(readFileSync(process.argv[arg + 1], "utf8"));

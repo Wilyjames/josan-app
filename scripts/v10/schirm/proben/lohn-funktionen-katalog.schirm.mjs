@@ -141,7 +141,7 @@ export const probe = {
         for (let i = 0; i < 12 && !pret; i++) {
           await o.attendre(800);
           pret = await page.evaluate(() => [...document.querySelectorAll("section.sec")]
-            .some((s) => /STUNDENLÖHNE.*JE MITARBEITER/.test((s.querySelector(".sec-t") || {}).innerText || "")));
+            .some((s) => /(STUNDENLÖHNE|STUNDENSÄTZE).*JE MITARBEITER/.test((s.querySelector(".sec-t") || {}).innerText || "")));
         }
         return pret;
       };
@@ -151,7 +151,7 @@ export const probe = {
       if (!pret) return;
 
       const headZusatz = await lireHeaderCodeKuerzel(page, "^FUNKTIONSZUSATZ");
-      const headStunden = await lireHeaderCodeKuerzel(page, "STUNDENLÖHNE.*JE MITARBEITER", 4);
+      const headStunden = await lireHeaderCodeKuerzel(page, "(STUNDENLÖHNE|STUNDENSÄTZE).*JE MITARBEITER", 4);
       o.mesure("header_funktionszusatz", headZusatz);
       o.mesure("header_stundenloehne", headStunden);
 
@@ -187,7 +187,7 @@ export const probe = {
       // d'instrument, pas un défaut de l'application (LEÇON n°435).
       const releve = await page.evaluate((ma, codes) => {
         const secS = [...document.querySelectorAll("section.sec")]
-          .find((s) => /STUNDENLÖHNE.*JE MITARBEITER/.test((s.querySelector(".sec-t") || {}).innerText || ""));
+          .find((s) => /(STUNDENLÖHNE|STUNDENSÄTZE).*JE MITARBEITER/.test((s.querySelector(".sec-t") || {}).innerText || ""));
         if (!secS) return { motif: "section STUNDENLÖHNE JE MITARBEITER absente de l'écran" };
         const headCodes = [...secS.querySelectorAll("thead th")].slice(4).map((th) => th.innerText.trim().split("\n")[0]);
         // La ligne « ± Zusätze dieses Mitarbeiters » (tr.lm-det, colSpan 5)

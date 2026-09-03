@@ -119,7 +119,7 @@ async function bild(page, o, nom) {
 //  Le titre de section passe par `tt()` : ce motif suppose un profil de
 //  mesure en ALLEMAND, comme les onze sondes du Lohn qui le partagent. Il
 //  est écrit une seule fois ici et passé à chaque évaluation.
-const SEC_MUSTER = "STUNDENLÖHNE.*JE MITARBEITER";
+const SEC_MUSTER = "(STUNDENLÖHNE|STUNDENSÄTZE).*JE MITARBEITER";
 
 async function versStundenloehne(page, o) {
   const geste = async () => {

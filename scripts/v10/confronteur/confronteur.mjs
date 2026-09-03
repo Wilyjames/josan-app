@@ -30,6 +30,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { schreibeEintrag, offeneEintraege } from "../greffier/register.mjs";
+import { istEinstieg } from "../moteur/einstieg.mjs";
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
@@ -140,7 +141,10 @@ export function tourneeOhneOffene(forderungen) {
 }
 
 // ---- le runner : un instantane -> le rapport de tournee ----
-if (process.argv[1] && process.argv[1].endsWith("confronteur.mjs")) {
+// 03.09.2026 (Supervision, K-1799) : point d'entree par chemin resolu,
+// jamais par suffixe de nom (une sonde nommee *confronteur.mjs
+// declenchait ce runner au lieu de jouer sa mesure).
+if (istEinstieg(import.meta.url, process.argv[1])) {
   const arg = process.argv.indexOf("--schnappschuss");
   if (arg < 0) {
     console.log("CONFRONTEUR: usage — node confronteur.mjs --schnappschuss <backup.json>");

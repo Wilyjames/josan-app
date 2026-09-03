@@ -219,7 +219,7 @@ async function versStundenloehne(page, o) {
     for (let i = 0; i < 8 && !ok; i++) {
       await o.attendre(700);
       ok = await page.evaluate(() => [...document.querySelectorAll("section.sec")]
-        .some((s) => /STUNDENLÖHNE.*JE MITARBEITER/.test((s.querySelector(".sec-t") || {}).innerText || "")));
+        .some((s) => /(STUNDENLÖHNE|STUNDENSÄTZE).*JE MITARBEITER/.test((s.querySelector(".sec-t") || {}).innerText || "")));
     }
     return ok;
   };
@@ -238,7 +238,7 @@ async function versStundenloehne(page, o) {
 // nommé au lieu de casser.
 const lireCelluleTaux = (page, ma, code) => page.evaluate((ma, code) => {
   const secS = [...document.querySelectorAll("section.sec")]
-    .find((s) => /STUNDENLÖHNE.*JE MITARBEITER/.test((s.querySelector(".sec-t") || {}).innerText || ""));
+    .find((s) => /(STUNDENLÖHNE|STUNDENSÄTZE).*JE MITARBEITER/.test((s.querySelector(".sec-t") || {}).innerText || ""));
   if (!secS) return { idx: -1, grund: "section STUNDENLÖHNE absente" };
   // Quatre colonnes fixes avant les fonctions (Mitarbeiter · Vertrag · StKl. ·
   // Std.) — App.jsx, thead de la table `tbl loehne`.
@@ -365,7 +365,7 @@ export const probe = {
 
       const pose = await page.evaluate((ma, code) => {
         const secS = [...document.querySelectorAll("section.sec")]
-          .find((s) => /STUNDENLÖHNE.*JE MITARBEITER/.test((s.querySelector(".sec-t") || {}).innerText || ""));
+          .find((s) => /(STUNDENLÖHNE|STUNDENSÄTZE).*JE MITARBEITER/.test((s.querySelector(".sec-t") || {}).innerText || ""));
         if (!secS) return { ok: false, grund: "section STUNDENLÖHNE absente" };
         const headCodes = [...secS.querySelectorAll("thead th")].slice(4).map((th) => th.innerText.trim().split("\n")[0]);
         const idx = headCodes.indexOf(code);

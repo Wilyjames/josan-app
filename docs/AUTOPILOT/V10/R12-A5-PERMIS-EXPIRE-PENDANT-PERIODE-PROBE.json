@@ -1,11 +1,12 @@
 {
- "am": "2026-08-28T23:14:48.828Z",
+ "am": "2026-09-03T18:11:02.409Z",
  "MA_GUELTIG": "P-R01-VOLLZEIT",
  "KENNZEICHEN": "DA-AB 1350",
  "FS_BIS_VALIDE": "2029-12-31",
- "FS_BIS_DEMAIN": "2026-08-29",
- "PERIODE_VON": "2026-09-02",
- "PERIODE_BIS": "2026-09-07",
+ "FS_BIS_DEMAIN": "2026-09-04",
+ "PERIODE_VON": "2026-09-08",
+ "PERIODE_BIS": "2026-09-13",
+ "profil": "C:\\Users\\wilfr\\JosanV10\\couloirs\\profil-r12-a5-12500",
  "fehler": null,
  "fuehrerscheinAvant": {
   "nr": "P-R12-FS-0001",
@@ -16,20 +17,29 @@
  "fuehrerscheinApresDemain": {
   "nr": "P-R12-FS-0001",
   "klasse": "B",
-  "bis": "2026-08-29",
-  "statut": "LÄUFT IN 0 TAGEN AB"
+  "bis": "2026-09-04",
+  "statut": "LÄUFT IN 1 TAGEN AB"
  },
- "cartesVuesApresAttente": 47,
- "optionSelectionnee": "⏳ P-R01-VOLLZEIT — läuft in 0 Tagen ab",
+ "cartesVuesApresAttente": 48,
+ "optionSelectionnee": "⏳ P-R01-VOLLZEIT — läuft in 1 Tagen ab",
+ "optionDejaBloquee": false,
  "toastApresTentative": [
-  "✓ Periode gespeichert"
+  "P-R01-VOLLZEIT · Führerschein abgelaufen (2026-09-04) — Fahren ist nicht erlaubt — erst den neuen Führerschein eintragen."
  ],
- "ecrituresApresTentative": 1,
- "periodeAcceptee": true,
- "suppressionPeriode": {
-  "ok": true
+ "ecrituresApresTentative": 0,
+ "motifPermis": "P-R01-VOLLZEIT · Führerschein abgelaufen (2026-09-04) — Fahren ist nicht erlaubt — erst den neuen Führerschein eintragen.",
+ "motifChevauchement": null,
+ "toastSucces": false,
+ "suffixeInnerhalbDerPeriode": false,
+ "periodeAcceptee": false,
+ "verdict": "VERT — n°408 tient en production : la période est refusée avec son motif de permis « P-R01-VOLLZEIT · Führerschein abgelaufen (2026-09-04) — Fahren ist nicht erlaubt — erst den neuen Führerschein eintragen. » (0 écriture(s) state:fuhrpark sur le geste).",
+ "restauration": {
+  "periode": {
+   "ok": true,
+   "motif": "aucune période écrite — rien à supprimer"
+  },
+  "fuehrerschein": true
  },
- "suppressionEcrite": true,
  "fuehrerscheinApresRestauration": {
   "nr": "P-R12-FS-0001",
   "klasse": "B",
@@ -37,6 +47,6 @@
   "statut": "GÜLTIG"
  },
  "solRestaure": true,
- "ecrituresTotales": 4,
- "verdict": "ROUGE — la porte « Neue Periode » a ACCEPTÉ une période (2026-09-02 → 2026-09-07) entièrement postérieure à l'expiration du permis (2026-08-29) : le contrôle juge la validité à AUJOURD'HUI, jamais à la date « von » de la période demandée — écart avec le Wortlaut 170 / A12 (« le permis jugé à la date de la SCHICHT »)."
+ "ecrituresTotales": 2,
+ "corpsIllisibles": 0
 }

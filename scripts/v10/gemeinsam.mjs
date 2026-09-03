@@ -25,6 +25,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { isAbsolute, join } from "node:path";
 import { homedir } from "node:os";
 import { spawn } from "node:child_process";
+import { hafenErlaubt } from "./moteur/haefen.mjs";
 
 // ============================================================
 //  LE PROFIL DU MESUREUR (Wortlaut 187 — le parallelisme).
@@ -105,6 +106,17 @@ export async function serveurLocal(repo, base) {
   let port = "4173";
   try { port = new URL(base).port || (new URL(base).protocol === "https:" ? "443" : "80"); }
   catch { throw new Error(`Adresse locale illisible : ${base}`); }
+  // 03.09.2026 (soir, Supervision, K-1789) — UN PORT INTERDIT SE NOMME.
+  // Le couloir A a perdu un lauf entier (0/35) sur le port 4190 que la
+  // regle de ronde lui assignait : vite ECOUTAIT et imprimait
+  // « Local: http://localhost:4190/ », mais 4190 (managesieve) est sur
+  // la liste des « bad ports » de la specification Fetch et undici — donc
+  // le fetch de Node — refuse l'adresse AVANT toute socket. Le refus
+  // venait du CLIENT ; l'outil accusait le serveur (« n'a pas repondu »)
+  // et envoyait le lecteur chercher un serveur mort. On refuse maintenant
+  // AVANT de lancer vite, en nommant la vraie cause.
+  const hafen = hafenErlaubt(port);
+  if (!hafen.ok) throw new Error(`Port refuse pour ${base} : ${hafen.grund}`);
   const vite = join(repo, "node_modules", "vite", "bin", "vite.js");
   const s = spawn(process.execPath, [vite, "preview", "--port", port, "--strictPort"], {
     cwd: repo, stdio: "ignore",

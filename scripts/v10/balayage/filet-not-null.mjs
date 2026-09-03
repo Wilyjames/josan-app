@@ -61,6 +61,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { istEinstieg } from "../moteur/einstieg.mjs";
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const dossier = join(ici, "..", "..", "..", "supabase", "migrations");
@@ -217,7 +218,10 @@ export function filetsDuDepot() {
   return out;
 }
 
-if (process.argv[1] && process.argv[1].endsWith("filet-not-null.mjs")) {
+// 03.09.2026 (Supervision, K-1799) : point d'entree par chemin resolu,
+// jamais par suffixe de nom (une sonde nommee *filet-not-null.mjs
+// declenchait ce runner au lieu de jouer sa mesure).
+if (istEinstieg(import.meta.url, process.argv[1])) {
   const f = filetsDuDepot();
   if (process.argv.includes("--json")) {
     console.log(JSON.stringify(f, null, 1));

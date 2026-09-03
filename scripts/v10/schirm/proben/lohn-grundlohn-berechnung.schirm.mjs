@@ -156,7 +156,7 @@ const LESEN = (ma, code) => {
   const titre = (s) => ((s.querySelector(".sec-t") || {}).innerText || "").trim();
   const titres = secs.map(titre).filter(Boolean);
   const secZ = secs.find((s) => /FUNKTIONSZUSATZ/.test(titre(s)));
-  const secS = secs.find((s) => /STUNDENLÖHNE.*JE MITARBEITER/.test(titre(s)));
+  const secS = secs.find((s) => /(?:STUNDENLÖHNE|STUNDENSÄTZE).*JE MITARBEITER/.test(titre(s)));
   if (!secZ) return { motif: `section FUNKTIONSZUSATZ absente — sections vues : ${titres.join(" | ")}` };
   if (!secS) return { motif: `section STUNDENLÖHNE … JE MITARBEITER absente — sections vues : ${titres.join(" | ")}` };
 
@@ -205,7 +205,7 @@ const LESEN = (ma, code) => {
 //  même bouton — d'où un seul geste, appelé deux fois.
 const BASCULER = (ma) => {
   const secS = [...document.querySelectorAll("section.sec")]
-    .find((s) => /STUNDENLÖHNE.*JE MITARBEITER/.test(((s.querySelector(".sec-t") || {}).innerText || "")));
+    .find((s) => /(?:STUNDENLÖHNE|STUNDENSÄTZE).*JE MITARBEITER/.test(((s.querySelector(".sec-t") || {}).innerText || "")));
   if (!secS) return false;
   const tr = [...secS.querySelectorAll("tbody tr")]
     .find((r) => ((r.querySelector("td.b") || {}).innerText || "").startsWith(ma));
@@ -258,7 +258,7 @@ export const probe = {
         vu = await page.evaluate(() => {
           const titres = [...document.querySelectorAll("section.sec .sec-t")]
             .map((t) => (t.innerText || "").trim()).filter(Boolean);
-          return { pret: titres.some((t) => /STUNDENLÖHNE.*JE MITARBEITER/.test(t)), titres };
+          return { pret: titres.some((t) => /(?:STUNDENLÖHNE|STUNDENSÄTZE).*JE MITARBEITER/.test(t)), titres };
         });
       }
       o.mesure("sections_vues", vu.titres);
@@ -335,7 +335,7 @@ export const probe = {
 
         const pose = await page.evaluate((ma, code, valeur) => {
           const secS = [...document.querySelectorAll("section.sec")]
-            .find((s) => /STUNDENLÖHNE.*JE MITARBEITER/.test(((s.querySelector(".sec-t") || {}).innerText || "")));
+            .find((s) => /(?:STUNDENLÖHNE|STUNDENSÄTZE).*JE MITARBEITER/.test(((s.querySelector(".sec-t") || {}).innerText || "")));
           if (!secS) return { ok: false, motif: "section STUNDENLÖHNE disparue entre-temps" };
           const rows = [...secS.querySelectorAll("tbody tr")];
           const i = rows.findIndex((r) => ((r.querySelector("td.b") || {}).innerText || "").startsWith(ma));

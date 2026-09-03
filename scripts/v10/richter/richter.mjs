@@ -25,6 +25,7 @@ import { fileURLToPath } from "node:url";
 import { schreibeEintrag, liesRegister } from "../greffier/register.mjs";
 import { clauseVerbatim } from "../greffier/instruktion.mjs";
 import { eintragMarken } from "../../wortlaut-registre.mjs";
+import { istEinstieg } from "../moteur/einstieg.mjs";
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
@@ -70,7 +71,10 @@ export function urteile({ entscheidung, bis, prognose, fakten, verdikt, messgera
   });
 }
 
-if (process.argv[1] && process.argv[1].endsWith("richter.mjs")) {
+// 03.09.2026 (Supervision, K-1799) : point d'entree par chemin resolu,
+// jamais par suffixe de nom (une sonde nommee *richter.mjs
+// declenchait ce runner au lieu de jouer sa mesure).
+if (istEinstieg(import.meta.url, process.argv[1])) {
   const d = docket();
   const p = prognosen();
   console.log(`RICHTER: ${p.length} prediction(s) annexee(s) au Wortlaut, ${d.length} echue(s) sans jugement.`);

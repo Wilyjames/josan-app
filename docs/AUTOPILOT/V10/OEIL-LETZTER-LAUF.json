@@ -1,6 +1,6 @@
 {
-  "joue_le": "2026-09-03T16:57:23.122Z",
-  "base": "http://localhost:4173",
+  "joue_le": "2026-09-03T19:01:13.861Z",
+  "base": "http://localhost:4316",
   "cellules": [
     {
       "cle": "anmeldung.handy.hell",
@@ -27,6 +27,16 @@
           "gele": true
         }
       ],
+      "gel_am_klick": [
+        {
+          "readyState": 4,
+          "currentTime": 0,
+          "paused": true,
+          "derive_seit_dem_gel": false,
+          "gele": true
+        }
+      ],
+      "gel_derive": false,
       "details": {
         "L2_fautifs": [],
         "L2_nombre": 0,
@@ -37,7 +47,49 @@
         "L5_nombre": 0,
         "L6_fautifs": [],
         "L6_nombre": 0,
-        "L6_sans_fond": 2,
+        "L6_sans_fond": 0,
+        "L6_sans_fond_liste": [
+          {
+            "balise": "button",
+            "texte": "Mitarbeiter",
+            "cause": "degrade_mesure",
+            "sur": "button",
+            "px": 13,
+            "couleur": "rgb(18, 37, 61)",
+            "gras": true,
+            "bild": "linear-gradient(135deg, rgb(212, 188, 133), rgb(185, 154, 86))",
+            "mesure": {
+              "messbar": true,
+              "stopps": 2,
+              "seuil": 4.5,
+              "pire": {
+                "fond": "rgb(185, 154, 86)",
+                "ratio": 5.76
+              },
+              "ok": true
+            }
+          },
+          {
+            "balise": "button",
+            "texte": "Anmelden",
+            "cause": "degrade_mesure",
+            "sur": "button",
+            "px": 15,
+            "couleur": "rgb(18, 37, 61)",
+            "gras": true,
+            "bild": "linear-gradient(135deg, rgb(212, 188, 133), rgb(185, 154, 86))",
+            "mesure": {
+              "messbar": true,
+              "stopps": 2,
+              "seuil": 4.5,
+              "pire": {
+                "fond": "rgb(185, 154, 86)",
+                "ratio": 5.76
+              },
+              "ok": true
+            }
+          }
+        ],
         "http": []
       }
     },
@@ -66,6 +118,16 @@
           "gele": true
         }
       ],
+      "gel_am_klick": [
+        {
+          "readyState": 4,
+          "currentTime": 0,
+          "paused": true,
+          "derive_seit_dem_gel": false,
+          "gele": true
+        }
+      ],
+      "gel_derive": false,
       "details": {
         "L2_fautifs": [],
         "L2_nombre": 0,
@@ -76,7 +138,49 @@
         "L5_nombre": 0,
         "L6_fautifs": [],
         "L6_nombre": 0,
-        "L6_sans_fond": 2,
+        "L6_sans_fond": 0,
+        "L6_sans_fond_liste": [
+          {
+            "balise": "button",
+            "texte": "Mitarbeiter",
+            "cause": "degrade_mesure",
+            "sur": "button",
+            "px": 13,
+            "couleur": "rgb(18, 37, 61)",
+            "gras": true,
+            "bild": "linear-gradient(135deg, rgb(212, 188, 133), rgb(185, 154, 86))",
+            "mesure": {
+              "messbar": true,
+              "stopps": 2,
+              "seuil": 4.5,
+              "pire": {
+                "fond": "rgb(185, 154, 86)",
+                "ratio": 5.76
+              },
+              "ok": true
+            }
+          },
+          {
+            "balise": "button",
+            "texte": "Anmelden",
+            "cause": "degrade_mesure",
+            "sur": "button",
+            "px": 15,
+            "couleur": "rgb(18, 37, 61)",
+            "gras": true,
+            "bild": "linear-gradient(135deg, rgb(212, 188, 133), rgb(185, 154, 86))",
+            "mesure": {
+              "messbar": true,
+              "stopps": 2,
+              "seuil": 4.5,
+              "pire": {
+                "fond": "rgb(185, 154, 86)",
+                "ratio": 5.76
+              },
+              "ok": true
+            }
+          }
+        ],
         "http": []
       }
     },
@@ -105,6 +209,16 @@
           "gele": true
         }
       ],
+      "gel_am_klick": [
+        {
+          "readyState": 4,
+          "currentTime": 0,
+          "paused": true,
+          "derive_seit_dem_gel": false,
+          "gele": true
+        }
+      ],
+      "gel_derive": false,
       "details": {
         "L2_fautifs": [],
         "L2_nombre": 0,
@@ -115,7 +229,49 @@
         "L5_nombre": 0,
         "L6_fautifs": [],
         "L6_nombre": 0,
-        "L6_sans_fond": 2,
+        "L6_sans_fond": 0,
+        "L6_sans_fond_liste": [
+          {
+            "balise": "button",
+            "texte": "Mitarbeiter",
+            "cause": "degrade_mesure",
+            "sur": "button",
+            "px": 13,
+            "couleur": "rgb(18, 37, 61)",
+            "gras": true,
+            "bild": "linear-gradient(135deg, rgb(212, 188, 133), rgb(185, 154, 86))",
+            "mesure": {
+              "messbar": true,
+              "stopps": 2,
+              "seuil": 4.5,
+              "pire": {
+                "fond": "rgb(185, 154, 86)",
+                "ratio": 5.76
+              },
+              "ok": true
+            }
+          },
+          {
+            "balise": "button",
+            "texte": "Anmelden",
+            "cause": "degrade_mesure",
+            "sur": "button",
+            "px": 15,
+            "couleur": "rgb(18, 37, 61)",
+            "gras": true,
+            "bild": "linear-gradient(135deg, rgb(212, 188, 133), rgb(185, 154, 86))",
+            "mesure": {
+              "messbar": true,
+              "stopps": 2,
+              "seuil": 4.5,
+              "pire": {
+                "fond": "rgb(185, 154, 86)",
+                "ratio": 5.76
+              },
+              "ok": true
+            }
+          }
+        ],
         "http": []
       }
     }

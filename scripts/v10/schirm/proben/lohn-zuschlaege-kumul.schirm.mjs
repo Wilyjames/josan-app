@@ -138,7 +138,7 @@ async function versStundenloehne(page, o) {
     for (let i = 0; i < 12 && !ok; i++) {
       await o.attendre(800);
       ok = await page.evaluate(() => [...document.querySelectorAll("section.sec")]
-        .some((s) => /STUNDENLÖHNE.*JE MITARBEITER/.test((s.querySelector(".sec-t") || {}).innerText || "")));
+        .some((s) => /(?:STUNDENLÖHNE|STUNDENSÄTZE).*JE MITARBEITER/.test((s.querySelector(".sec-t") || {}).innerText || "")));
     }
     return ok;
   };
@@ -154,7 +154,7 @@ async function versStundenloehne(page, o) {
 //  qui se lit. Même règle pour la section absente : on rend `existe:false`
 //  avec le MOTIF, jamais un silence.
 const lireStdZeile = (page, name) => page.evaluate((name) => {
-  const s = [...document.querySelectorAll("section.sec")].find((x) => /STUNDENLÖHNE.*JE MITARBEITER/.test((x.querySelector(".sec-t") || {}).innerText || ""));
+  const s = [...document.querySelectorAll("section.sec")].find((x) => /(?:STUNDENLÖHNE|STUNDENSÄTZE).*JE MITARBEITER/.test((x.querySelector(".sec-t") || {}).innerText || ""));
   if (!s) return { existe: false, grund: "la section STUNDENLÖHNE n'est pas rendue" };
   const tr = [...s.querySelectorAll("tbody tr")].find((r) => ((r.querySelector("td.b") || {}).innerText || "").startsWith(name));
   if (!tr) return { existe: false, grund: `aucune ligne ne commence par « ${name} »` };
@@ -164,7 +164,7 @@ const lireStdZeile = (page, name) => page.evaluate((name) => {
 }, name);
 
 const setzeStd = (page, name, wert) => page.evaluate((name, wert) => {
-  const s = [...document.querySelectorAll("section.sec")].find((x) => /STUNDENLÖHNE.*JE MITARBEITER/.test((x.querySelector(".sec-t") || {}).innerText || ""));
+  const s = [...document.querySelectorAll("section.sec")].find((x) => /(?:STUNDENLÖHNE|STUNDENSÄTZE).*JE MITARBEITER/.test((x.querySelector(".sec-t") || {}).innerText || ""));
   if (!s) return null;
   const tr = [...s.querySelectorAll("tbody tr")].find((r) => ((r.querySelector("td.b") || {}).innerText || "").startsWith(name));
   if (!tr) return null;

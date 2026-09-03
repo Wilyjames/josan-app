@@ -64,6 +64,7 @@
 //     choisit par la VALEUR (`lohn`), qui est la clé du domaine.
 // ============================================================
 import { klickText, wartenAuf, wartenAufMenue } from "../../gemeinsam.mjs";
+import { portenHandlung, VERLAUF_GRUNDLOHN } from "./_lesbar.mjs";
 import { grundlohnBasisHerstellen, grundlohnSolZurueckgeben } from "../semis-soll.mjs";
 // K-1414/K-1417 (02-03.09) : le mois se CHOISIT avant de lire, et le mois
 // courant se lit à l'horloge. Les deux gestes vivent dans l'outil partagé —
@@ -132,7 +133,7 @@ async function naviStundenloehne(page, o) {
   await klickText(page, "Lohn");
   await o.attendre(1000);
   await klickText(page, "Stundenlöhne", { genau: true });
-  return attendreSection(page, o, /STUNDENLÖHNE.*JE MITARBEITER/, 8, 700);
+  return attendreSection(page, o, /(?:STUNDENLÖHNE|STUNDENSÄTZE).*JE MITARBEITER/, 8, 700);
 }
 async function naviVerlauf(page, o) {
   const clicOk = await klickText(page, "Verlauf (wer hat was getan)", { genau: true });
@@ -173,7 +174,7 @@ const liesEntrees = (page) => page.evaluate(() => {
 // `|| ""`, et l'absence rend `null` — un fait, pas une exception.
 const liesGrundlohn = (page, ma) => page.evaluate((ma) => {
   const secS = [...document.querySelectorAll("section.sec")]
-    .find((s) => /STUNDENLÖHNE.*JE MITARBEITER/.test((s.querySelector(".sec-t") || {}).innerText || ""));
+    .find((s) => /(?:STUNDENLÖHNE|STUNDENSÄTZE).*JE MITARBEITER/.test((s.querySelector(".sec-t") || {}).innerText || ""));
   if (!secS) return null;
   const tr = [...secS.querySelectorAll("tbody tr")]
     .find((r) => ((r.querySelector("td.b") || {}).innerText || "").startsWith(ma));
@@ -184,7 +185,7 @@ const liesGrundlohn = (page, ma) => page.evaluate((ma) => {
 async function ecrireGrundlohn(page, ma, valeur) {
   return page.evaluate((ma, valeur) => {
     const secS = [...document.querySelectorAll("section.sec")]
-      .find((s) => /STUNDENLÖHNE.*JE MITARBEITER/.test((s.querySelector(".sec-t") || {}).innerText || ""));
+      .find((s) => /(?:STUNDENLÖHNE|STUNDENSÄTZE).*JE MITARBEITER/.test((s.querySelector(".sec-t") || {}).innerText || ""));
     if (!secS) return null;
     const tr = [...secS.querySelectorAll("tbody tr")]
       .find((r) => ((r.querySelector("td.b") || {}).innerText || "").startsWith(ma));
@@ -213,7 +214,7 @@ async function ecrireGrundlohn(page, ma, valeur) {
 async function ecrireGrundlohnAvecFocus(page, ma, valeur) {
   await page.evaluate((ma) => {
     const secS = [...document.querySelectorAll("section.sec")]
-      .find((s) => /STUNDENLÖHNE.*JE MITARBEITER/.test((s.querySelector(".sec-t") || {}).innerText || ""));
+      .find((s) => /(?:STUNDENLÖHNE|STUNDENSÄTZE).*JE MITARBEITER/.test((s.querySelector(".sec-t") || {}).innerText || ""));
     if (!secS) return;
     const tr = [...secS.querySelectorAll("tbody tr")]
       .find((r) => ((r.querySelector("td.b") || {}).innerText || "").startsWith(ma));
@@ -317,7 +318,11 @@ export const probe = {
           await o.attendre(900);
           const entrees = await liesEntrees(page);
           o.mesure("a13_verlauf_apres_edition", entrees);
-          const temoin = (entrees || []).find((e) => /grundlohn geaendert/.test(e.aktion));
+          // 03.09.2026 (K-1397) — le motif etait /grundlohn geaendert/ contre un
+          //  libelle qui vaut « Grundlohn geändert » : casse ET umlaut. Il ne
+          //  pouvait matcher aucune entree, et la sonde accusait l'app en
+          //  imprimant les entrees qui existaient. On replie les deux cotes.
+          const temoin = (entrees || []).find((e) => portenHandlung(e.aktion, VERLAUF_GRUNDLOHN));
           o.ok(!!temoin, `une entrée « grundlohn geaendert » existe pour ${MA_TEMOIN} — lu: ${JSON.stringify(entrees)}`);
           if (temoin) {
             o.ok(temoin.meta.includes(String(avant)) && temoin.meta.includes(cible),
@@ -351,7 +356,7 @@ export const probe = {
         await o.attendre(900);
         const entreesApresRestauration = await liesEntrees(page);
         o.mesure("a13_verlauf_apres_restauration", entreesApresRestauration);
-        const nb = (entreesApresRestauration || []).filter((e) => /grundlohn geaendert/.test(e.aktion)).length;
+        const nb = (entreesApresRestauration || []).filter((e) => portenHandlung(e.aktion, VERLAUF_GRUNDLOHN)).length;
         o.ok(nb >= 2, `le SOL RENDU laisse SA PROPRE trace (2e entrée « grundlohn geaendert ») — lu: ${nb} entrée(s)`);
       }
     }
