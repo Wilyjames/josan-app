@@ -121,9 +121,24 @@ self.addEventListener("message", (e) => {
 // ne jamais "avaler" un push (les navigateurs pénalisent les pushes muets).
 // ---------------------------------------------------------------------------
 self.addEventListener("push", (e) => {
+  // 03.09.2026, R24 batterie A7 — LE REPLI QUI AVALAIT LE PUSH QU'IL DEVAIT
+  // SAUVER. La règle écrite juste au-dessus (l.120-121) est « ne jamais avaler
+  // un push ». Or le repli était `d = { text: e.data.text() }` NU dans le
+  // `catch` : `PushMessageData.text()` lève à son tour sur un corps qui n'est
+  // pas de l'UTF-8 valide (une charge binaire, un octet tronqué par la
+  // passerelle). L'exception sortait alors du listener, `showNotification`
+  // n'était jamais appelé — le push était MUET, exactement ce que la règle
+  // interdit, et les navigateurs retirent la permission après quelques-uns.
+  // Deuxième trou du même repli : un corps JSON VALIDE mais qui n'est pas un
+  // objet (`"Schicht abgesagt"`, un nombre) rendait une chaîne ; `d.text`
+  // était alors `undefined` et le message partait à la poubelle en silence.
   let d;
   try { d = e.data ? e.data.json() : {}; }
-  catch { d = { text: e.data ? e.data.text() : "" }; }
+  catch { try { d = { text: e.data ? e.data.text() : "" }; } catch { d = {}; } }
+  // `null` / `undefined` n'ont rien à dire : ils ne deviennent pas le MOT
+  // « null » sous l'icône de l'app.
+  if (d == null) d = {};
+  else if (typeof d !== "object") d = { text: String(d) };
   const titel = d.titel || "Josan Cockpit";
   const opts = {
     body: d.text || "",
