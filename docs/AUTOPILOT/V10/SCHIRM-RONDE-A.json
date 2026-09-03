@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-03T08:50:35.765Z",
+  "joue_le": "2026-09-03T09:07:35.727Z",
   "rapport": "SCHIRM-RONDE-A.json",
   "aufruf": "--produktion --profil C:\\Users\\wilfr\\JosanV10\\profil",
   "base": "https://josan-cockpit.de",
@@ -53,14 +53,14 @@
         }
       ],
       "mesures": {
-        "navigation_ms": 2131,
+        "navigation_ms": 790,
         "navigation_plafond_franchi_ms": null,
-        "rendu_du_formulaire_ms": 562,
+        "rendu_du_formulaire_ms": 277,
         "formulaires": 1,
         "colle_mail_signes": 24,
         "colle_pw_signes": 14,
         "onglet_cible_trouvee": true,
-        "onglet_bascule_ms": 16,
+        "onglet_bascule_ms": 33,
         "onglet_bascule_plafond_franchi_ms": null,
         "apres_rerendu_mail_signes": 24,
         "apres_rerendu_pw_signes": 14,
@@ -180,7 +180,7 @@
         },
         {
           "ok": true,
-          "phrase": "l'ecran a bien ete veille en continu depuis sa creation (echantillons: 9)"
+          "phrase": "l'ecran a bien ete veille en continu depuis sa creation (echantillons: 6)"
         },
         {
           "ok": true,
@@ -188,9 +188,9 @@
         }
       ],
       "mesures": {
-        "navigation_ms": 911,
+        "navigation_ms": 811,
         "navigation_plafond_franchi_ms": null,
-        "rendu_du_choix_ms": 655,
+        "rendu_du_choix_ms": 101,
         "select_vise": "select.jg-lang",
         "options_langue": [
           "Deutsch",
@@ -200,11 +200,11 @@
           "Polski",
           "Română"
         ],
-        "langue_Français_ms": 40,
+        "langue_Français_ms": 16,
         "langue_Français_plafond_franchi": false,
-        "langue_Türkçe_ms": 136,
+        "langue_Türkçe_ms": 47,
         "langue_Türkçe_plafond_franchi": false,
-        "langue_Română_ms": 22,
+        "langue_Română_ms": 16,
         "langue_Română_plafond_franchi": false,
         "longueurs": {
           "de": 262,
@@ -221,9 +221,9 @@
           "exemples_tr": [],
           "exemples_ro": []
         },
-        "langue_Deutsch_ms": 31,
+        "langue_Deutsch_ms": 66,
         "langue_Deutsch_plafond_franchi": false,
-        "veille_echantillons": 9,
+        "veille_echantillons": 6,
         "veille_langues_max": 6,
         "veille_cle_brute_vue": null,
         "veille_arret": "veille encore vivante"
@@ -507,16 +507,16 @@
         }
       ],
       "mesures": {
-        "navigation_ms": 935,
+        "navigation_ms": 793,
         "navigation_plafond_franchi_ms": null,
-        "rendu_du_formulaire_ms": 27,
+        "rendu_du_formulaire_ms": 87,
         "chemin_servi": "/lohn",
         "montants_a_l_ecran": 0,
         "veille_echantillons": 5,
         "veille_borne_atteinte": false,
         "veille_fehler": null,
         "veille_montants_max": 0,
-        "bundle": "index-ByRwc3E-.js",
+        "bundle": "index-BvVjb8jX.js",
         "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
         "bundle_motif": null,
         "cles_de_l_argent_interrogees": 9,
@@ -681,7 +681,7 @@
         },
         {
           "ok": true,
-          "phrase": "le code servi ne porte aucun secret hors la clé publiable — sur 5058538 octets réellement lus (trouvé: aucun ; morceaux illisibles: aucun)"
+          "phrase": "le code servi ne porte aucun secret hors la clé publiable — sur 5111060 octets réellement lus (trouvé: aucun ; morceaux illisibles: aucun)"
         },
         {
           "ok": true,
@@ -765,7 +765,7 @@
         },
         {
           "ok": true,
-          "phrase": "l'ecran racine a bien ete veille en continu depuis sa creation (echantillons: 157)"
+          "phrase": "l'ecran racine a bien ete veille en continu depuis sa creation (echantillons: 112)"
         },
         {
           "ok": true,
@@ -776,14 +776,14 @@
         "depot_tables_lues": 62,
         "depot_tables_sans_filet": "leistungsnachweise,planungs_faelle",
         "depot_surface_depuis_le_27_08": 0,
-        "navigation_ms": 3844,
+        "navigation_ms": 829,
         "navigation_plafond_franchi_ms": null,
-        "rendu_de_la_balise_ms": 207,
-        "bundle": "index-ByRwc3E-.js",
+        "rendu_de_la_balise_ms": 101,
+        "bundle": "index-BvVjb8jX.js",
         "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
-        "statik_chunks": 57,
+        "statik_chunks": 59,
         "statik_chunks_illisibles": "aucun",
-        "statik_octets": 5058538,
+        "statik_octets": 5111060,
         "statik_carte_des_sources": "200 pas une carte",
         "statik_secrets_dans_le_bundle": "aucun",
         "tables_interrogees": 62,
@@ -829,7 +829,7 @@
         "n366_ecriture_executee_au_GRANT": "aucune",
         "n366_insert_passe_le_GRANT": "aucune",
         "n366_etat": "CLOS — anon n'a plus aucun privilege de table",
-        "veille_echantillons": 157,
+        "veille_echantillons": 112,
         "veille_montants_max": 0
       },
       "console_erreurs": [],
@@ -1522,7 +1522,7 @@
     "lebt": false,
     "grund": "le formulaire de connexion TIENT : l'app n'a aucune session, quoi que porte le jeton du disque",
     "zustand": "anmeldeformular",
-    "sekunden": 8.3,
+    "sekunden": 8.1,
     "gesehen": {
       "seitenleiste": false,
       "profilwahl": false,
