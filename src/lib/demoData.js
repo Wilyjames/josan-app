@@ -13,7 +13,10 @@
 // ============================================================
 import { emptyBlock } from "./woche.js";
 import { leereZeile } from "../modules/einsatzsteuerung/logic.js";
-import { today0, weekTagFor, isoDay } from "./dates.js";
+// 03.09.2026 (Q23 bis) — `dayDate` : la SEULE façon de donner un jour de
+// calendrier à un index 0..6 de semaine. La démo se recale sur aujourd'hui à
+// chaque chargement ; ses dates ne peuvent donc pas être écrites en dur.
+import { today0, weekTagFor, isoDay, dayDate } from "./dates.js";
 
 export function demoData(){
   const monday=(()=>{const t=today0();t.setDate(t.getDate()-((t.getDay()+6)%7));return t;})();
@@ -77,6 +80,42 @@ export function demoData(){
   const iso2=(d)=>d.toISOString();
   const heute=new Date();
   const geb=(off)=>{const d=new Date(heute.getFullYear()-30,heute.getMonth(),heute.getDate()+off);return isoDay(d);};
+  // ------------------------------------------------------------
+  //  03.09.2026 (Q23 bis) — LA DÉMO MONTRE LE CARBURANT AU JOUR.
+  //
+  //  MESURE D'AVANT. L'entrée `fuelwk` de la semaine passée était écrite à la
+  //  main — `{km:390, l:31.2, eur:62.4}` — SANS `proTag`. Or depuis ce matin
+  //  c'est `proTag` qui ouvre les vues « jour » et « mois » (Q23), et le
+  //  moteur d'argent y range l'euro de carburant sous le jour où il a brûlé
+  //  (Q23 bis). La démo — tout ce qu'un visiteur voit avant de travailler —
+  //  montrait donc la seule vue qui n'existe plus : une moyenne de semaine,
+  //  et des écrans « pro Tag » vides.
+  //
+  //  LES CHIFFRES SONT LES SIENS, pas des chiffres neufs : 8 l/100 km à
+  //  2,00 €/l, exactement le rapport que portaient déjà les trois totaux,
+  //  répartis sur les TROIS jours où w0 met un homme au volant d'une Schicht
+  //  qui porte du carburant — lundi et mardi Karlsruhe (Daniel), dimanche
+  //  Karlsruhe (Mesut) :
+  //      150 + 140 + 100 = 390 km · 12 + 11,2 + 8 = 31,2 l ·
+  //      24,00 + 22,40 + 16,00 = 62,40 €.
+  //  Le total ne bouge pas d'un centime : c'est la même semaine, enfin datée.
+  //
+  //  LE VENDREDI DE WIESLOCH N'EN EST PAS. Bertan y a bien une voiture, mais
+  //  la Schicht est « Ausfallschicht bezahlt » : `statusWirkung` lui donne
+  //  `fuel:false` — la maison paie l'heure d'une Schicht annulée, personne
+  //  n'a roulé. Lui poser des kilomètres ferait mentir la démo et laisserait
+  //  un jour de `proTag` sans destinataire.
+  // ------------------------------------------------------------
+  const fuelDemoW0=(()=>{
+    const kmProTag={0:150,1:140,6:100};   // index de jour → km aller-retour
+    const proTag={};let sKm=0,sL=0,sEur=0;
+    Object.entries(kmProTag).forEach(([d,k])=>{
+      const t=isoDay(dayDate(w0.monday,+d));if(!t)return;
+      const l=Math.round(k*8/100*10)/10, eur=Math.round(l*2*100)/100;
+      proTag[t]={km:k,l,eur,n:1};
+      sKm+=k;sL=Math.round((sL+l)*10)/10;sEur=Math.round((sEur+eur)*100)/100;});
+    return {km:sKm,l:sL,eur:sEur,n:Object.keys(proTag).length,fails:0,
+      proTag,proTagVollstaendig:true,undatiert:0,ts:iso2(heute)};})();
   const demoStates={
    rechnreg:{stand:iso2(heute),rows:[
     {nr:"26001",anr:"A-2270",von:null,bis:null,netto:2400,brutto:2856,eingB:2856,eingNetto:2400,offen:0,status:"bez.",kunde:"InfraGo",baustelle:"Karlsruhe Gbf",datum:iso2(heute),faellig:iso2(heute),jahr:heute.getFullYear(),blatt:"Demo"},
@@ -125,7 +164,7 @@ export function demoData(){
    psaq:{[w1.tag+"_0_0_0"]:{ts:iso2(heute),name:"Daniel Hebinger"}},
    qualis:[{id:"dq1",maId:"daniel-hebinger",name:"Sehtest G25",ablauf:isoDay(new Date(heute.getTime()+300*86400000))},
            {id:"dq2",maId:"teddy-noumsi",name:"Tauglichkeit",ablauf:isoDay(new Date(heute.getTime()+200*86400000))}],
-   fuelwk:{[w0.tag]:{l:31.2,eur:62.4,km:390,ts:iso2(heute)}},
+   fuelwk:{[w0.tag]:fuelDemoW0},
    hinweise:{"0_0":"Zufahrt über Tor 3 — Schlüssel beim Fahrdienstleiter."},
    conf:{[w1.tag+"_Daniel Hebinger"]:iso2(heute)},
    dispoprofiles:{

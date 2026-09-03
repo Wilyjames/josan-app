@@ -1,5 +1,7 @@
 # LES 98 PREUVES — VAGUE DU 03.09.2026
 
+> **03.09, 10 h — TOUTES RETOURNÉES.** Les sept preuves laissées debout ci-dessous ont été réparées et retournées par la vague de finition (neuf agents), après les 31 décisions de Wilfrid. Suite : 795 fichiers, 11 067 tests, zéro expected fail. Ce document reste l'état de la nuit, à sa date.
+
 Ordre de Wilfrid : « lance les agents et corrige toutes les erreurs ». 42 agents
 Opus, un par banc, moteur V10 en STOP. Trois issues possibles par preuve :
 reparer et retourner la preuve ; montrer que le scenario n existe pas et poser un

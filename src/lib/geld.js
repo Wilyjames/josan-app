@@ -257,13 +257,76 @@ export function buildGeld(data,fin,opts){
       unmatched.push({nr:nrm||"manuell",anr:r.anr||"",baustelle:r.baustelle||"",eingNetto:+r.betrag||0,kunde:"",quelle:"manuell",id:r.id,grund,
         von:r.von||null,bis:r.bis||null,imBereich:imBereich(r.von,r.bis,r.baustelle)});}}
     else forderungen.push({nr:nrm||"manuell",anr:r.anr||"",baustelle:r.baustelle||"",offen:+r.betrag||0,eingNetto:0,kunde:"",faellig:null,datum:r.datum||null,status:"offen",quelle:"manuell",id:r.id});});
-  const fuelBy={};
+  // ------------------------------------------------------------
+  //  03.09.2026 (Q23 bis) — LE CARBURANT DE LA SEMAINE SE RÉPARTIT PAR JOUR
+  //  DÈS QUE LE JOUR EST CONNU.
+  //
+  //  MESURE D'AVANT. Depuis Q23, `calcFuelWeek` écrit `rec.proTag` : la
+  //  semaine sait, jour par jour, ses km, ses litres et ses euros. Ici on
+  //  continuait pourtant d'étaler le TOTAL DE SEMAINE sur tous les Einsätze
+  //  motorisés au seul prorata de leurs MINUTES — un homme qui roule 15 km
+  //  pendant 12 h recevait deux fois plus de carburant que celui qui en
+  //  roule 120 pendant 6 h, et une semaine à cheval sur deux mois
+  //  (31.08 → 06.09) versait à août des euros brûlés en septembre.
+  //
+  //  LA RÈGLE. Quand `rec.proTag` existe ET que la semaine sait dater tous
+  //  ses Einsätze (`proTagVollstaendig !== false`), l'euro d'un JOUR va aux
+  //  Einsätze DE CE JOUR — au prorata de leurs minutes À L'INTÉRIEUR du
+  //  jour, la seule clé de partage qui reste quand deux voitures roulent le
+  //  même jour. Sinon : l'ancien prorata de semaine, mot pour mot.
+  //
+  //  LE TOTAL NE BOUGE PAS D'UN CENTIME, dans les deux règles. Les poids des
+  //  jours sont RENORMALISÉS sur les seuls jours qui portent ici un Einsatz —
+  //  `proTag` connaît le jour d'une Schicht que `valid` écarte (stornierte,
+  //  non confirmée, 0 minute) et cet euro-là doit rester dans la semaine, pas
+  //  s'évaporer. La semaine distribue donc toujours exactement `eur`.
+  //
+  //  `fuelModus[tag_de_semaine]` DIT laquelle des deux règles a servi, et
+  //  pourquoi : un écran qui affiche « pro Tag » ne doit pas l'affirmer d'une
+  //  semaine d'avant Q23, qui n'a jamais eu qu'une moyenne.
+  // ------------------------------------------------------------
+  const fuelBy={};const fuelModus={};
   data.weeks.forEach((w,wi)=>{const rec=fuelwk[w.tag];if(!rec)return;
-    const eur=(O.fuelPreis&&rec.l!=null)?rec.l*O.fuelPreis:(rec.eur||0);
+    const proPreis=!!(O.fuelPreis&&rec.l!=null);
+    const eur=proPreis?rec.l*O.fuelPreis:(rec.eur||0);
     if(!eur)return;
     const autos=valid.filter(e=>e.wi===wi&&e.auto&&e.wirk.fuel);
     const tot=autos.reduce((s,e)=>s+e.net,0);if(!tot)return;
-    autos.forEach(e=>{fuelBy[e.id]=eur*e.net/tot;});});
+    const proWoche=(grund)=>{autos.forEach(e=>{fuelBy[e.id]=eur*e.net/tot;});
+      fuelModus[w.tag]={modus:"woche",grund};};
+    const pt=rec.proTag;
+    if(!pt||typeof pt!=="object"||!Object.keys(pt).length)return proWoche("kein_pro_tag");
+    // Q23 le dit lui-même : une semaine qui ne sait pas dater tous ses
+    // Einsätze ne force aucune somme. On ne la fait pas mentir ici non plus.
+    if(rec.proTagVollstaendig===false)return proWoche("pro_tag_unvollstaendig");
+    const proTagE={};autos.forEach(e=>{const t=isoDay(e.date);if(!t)return;
+      (proTagE[t]=proTagE[t]||[]).push(e);});
+    // Le poids d'un jour, c'est sa part de carburant — en LITRES quand le
+    // scénario impose un autre prix au litre, en euros sinon : les deux
+    // lectures doivent partager la semaine dans la même proportion.
+    const gew=(t)=>{const p=pt[t]||{};const v=+(proPreis?p.l:p.eur);return Number.isFinite(v)&&v>0?v:0;};
+    const netVon=(t)=>(proTagE[t]||[]).reduce((s,x)=>s+x.net,0);
+    const tage=Object.keys(pt).filter(t=>netVon(t)>0);
+    const gTot=tage.reduce((s,t)=>s+gew(t),0);
+    if(!tage.length)return proWoche("kein_treffer");
+    if(!gTot)return proWoche("kein_gewicht");
+    // Un jour sans carburant ne doit rien laisser d'ancien derrière lui : le
+    // motorisé du jour à 0 km porte un 0 explicite, pas un trou.
+    autos.forEach(e=>{fuelBy[e.id]=0;});
+    tage.forEach(t=>{const anteil=eur*gew(t)/gTot;const netT=netVon(t);
+      proTagE[t].forEach(x=>{fuelBy[x.id]=anteil*x.net/netT;});});
+    // Les deux désaccords possibles entre la répartition et le plan, COMPTÉS
+    // plutôt que tus — ils ne coûtent aucun euro (le total reste `eur`) mais
+    // ils déplacent l'argent d'un homme à un autre, et un écran doit pouvoir
+    // le dire : `ohneEinsatz` = un jour qui a brûlé du carburant et dont plus
+    // aucune Schicht ne compte ici ; `ohneTag` = un motorisé dont le jour est
+    // absent de `proTag` (Schicht ajoutée après le calcul) et qui repart donc
+    // à 0,00 €. Deux fois zéro = la répartition et le plan disent la même
+    // semaine.
+    fuelModus[w.tag]={modus:"tag",tage:tage.length,
+      ohneEinsatz:Object.keys(pt).filter(t=>gew(t)>0&&!netVon(t)).length,
+      ohneTag:autos.filter(e=>{const t=isoDay(e.date);
+        return !t||!Object.prototype.hasOwnProperty.call(pt,t);}).length};});
   const lohnBy={};const zuBy={};const netBy={};
   all.forEach(e=>{const L=lohnVoll(sd,e,e.date,istMap[e.id]);lohnBy[e.id]=L.total;zuBy[e.id]=L.zu.sum;netBy[e.id]=L.net;});
   const regAnrs=new Set(reg.filter(r=>!isRegStorno(r.status)).map(r=>r.anr).filter(Boolean));
@@ -274,7 +337,9 @@ export function buildGeld(data,fin,opts){
     return Object.values(m);})();
   // n°274 : la meme facture sur deux chantiers — nommee, jamais resolue en silence.
   const doppelt=doppelteZuordnung(data,O.rechnreg);
-  return{all,valid,erloes,lohnBy,zuBy,netBy,fuelBy,unmatched,forderungen,anrOffen,F,rnOf,doppelt};}
+  // 03.09.2026 (Q23 bis) — `fuelModus` voyage avec les euros : sans lui, un
+  // écran ne peut pas savoir si « pro Tag » est une mesure ou une moyenne.
+  return{all,valid,erloes,lohnBy,zuBy,netBy,fuelBy,fuelModus,unmatched,forderungen,anrOffen,F,rnOf,doppelt};}
 
 // ------------------------------------------------------------
 //  03.09.2026 — WILFRID TRANCHE (Q23) : LE CARBURANT DE LA SEMAINE

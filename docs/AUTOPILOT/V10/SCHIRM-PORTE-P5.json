@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-03T01:01:12.258Z",
+  "joue_le": "2026-09-03T07:26:53.394Z",
   "rapport": "SCHIRM-PORTE-P5.json",
   "aufruf": "--serveur",
   "base": "http://localhost:4173",
@@ -53,14 +53,14 @@
         }
       ],
       "mesures": {
-        "navigation_ms": 455,
+        "navigation_ms": 423,
         "navigation_plafond_franchi_ms": null,
-        "rendu_du_formulaire_ms": 270,
+        "rendu_du_formulaire_ms": 162,
         "formulaires": 1,
         "colle_mail_signes": 24,
         "colle_pw_signes": 14,
         "onglet_cible_trouvee": true,
-        "onglet_bascule_ms": 9,
+        "onglet_bascule_ms": 4,
         "onglet_bascule_plafond_franchi_ms": null,
         "apres_rerendu_mail_signes": 24,
         "apres_rerendu_pw_signes": 14,
@@ -151,6 +151,22 @@
         },
         {
           "ok": true,
+          "phrase": "l'ecran au repos porte bien ses lignes traduisibles, sans quoi ⑥ verdirait sur du vide (lu: 7)"
+        },
+        {
+          "ok": true,
+          "phrase": "⑥ Q24 — en francais, AUCUNE ligne de l'ecran de connexion ne reste l'allemand mot pour mot (lu: 0 sur 7)"
+        },
+        {
+          "ok": true,
+          "phrase": "⑥ Q24 — en turc, AUCUNE ligne de l'ecran de connexion ne reste l'allemand mot pour mot (lu: 0 sur 7)"
+        },
+        {
+          "ok": true,
+          "phrase": "⑥ Q24 — en roumain, AUCUNE ligne de l'ecran de connexion ne reste l'allemand mot pour mot (lu: 0 sur 7)"
+        },
+        {
+          "ok": true,
           "phrase": "le choix « Deutsch » a pu etre pose sur l'ecran"
         },
         {
@@ -163,7 +179,7 @@
         },
         {
           "ok": true,
-          "phrase": "l'ecran a bien ete veille en continu depuis sa creation (echantillons: 6)"
+          "phrase": "l'ecran a bien ete veille en continu depuis sa creation (echantillons: 4)"
         },
         {
           "ok": true,
@@ -171,9 +187,9 @@
         }
       ],
       "mesures": {
-        "navigation_ms": 498,
+        "navigation_ms": 354,
         "navigation_plafond_franchi_ms": null,
-        "rendu_du_choix_ms": 133,
+        "rendu_du_choix_ms": 136,
         "select_vise": "select.jg-lang",
         "options_langue": [
           "Deutsch",
@@ -185,30 +201,28 @@
         ],
         "langue_Français_ms": 22,
         "langue_Français_plafond_franchi": false,
-        "langue_Türkçe_ms": 65,
+        "langue_Türkçe_ms": 49,
         "langue_Türkçe_plafond_franchi": false,
-        "langue_Română_ms": 34,
+        "langue_Română_ms": 27,
         "langue_Română_plafond_franchi": false,
         "longueurs": {
           "de": 262,
           "fr": 279,
-          "tr": 259,
-          "ro": 259
+          "tr": 254,
+          "ro": 260
         },
         "lignes_restees_allemandes": {
           "de_total": 7,
           "fr": 0,
-          "tr": 4,
-          "ro": 4,
-          "exemples_tr": [
-            "Willkommen zurück.",
-            "Planung · Sicherheit · Team — alles im Blick.",
-            "Passwort vergessen?"
-          ]
+          "tr": 0,
+          "ro": 0,
+          "exemples_fr": [],
+          "exemples_tr": [],
+          "exemples_ro": []
         },
-        "langue_Deutsch_ms": 9,
+        "langue_Deutsch_ms": 34,
         "langue_Deutsch_plafond_franchi": false,
-        "veille_echantillons": 6,
+        "veille_echantillons": 4,
         "veille_langues_max": 6,
         "veille_cle_brute_vue": null,
         "veille_arret": "veille encore vivante"
@@ -407,7 +421,7 @@
     {
       "nom": "lohn-ohne-sitzung",
       "origine": "R01 · A1 (les droits du lieu), branche anonyme · n°365",
-      "verdict": "ROUGE",
+      "verdict": "VERT",
       "assertions": [
         {
           "ok": true,
@@ -446,92 +460,122 @@
           "phrase": "les 9 clés de l'argent ont toutes été interrogées (lu: 9)"
         },
         {
-          "ok": false,
-          "phrase": "state:lohn : lecture anonyme refusée (lu: HTTP 402)"
+          "ok": true,
+          "phrase": "state:lohn : lecture anonyme refusée (lu: HTTP 401)"
         },
         {
-          "ok": false,
-          "phrase": "state:lohnabschluss : lecture anonyme refusée (lu: HTTP 402)"
+          "ok": true,
+          "phrase": "state:lohnabschluss : lecture anonyme refusée (lu: HTTP 401)"
         },
         {
-          "ok": false,
-          "phrase": "state:lohnkonfig : lecture anonyme refusée (lu: HTTP 402)"
+          "ok": true,
+          "phrase": "state:lohnkonfig : lecture anonyme refusée (lu: HTTP 401)"
         },
         {
-          "ok": false,
-          "phrase": "state:lohnklaerung : lecture anonyme refusée (lu: HTTP 402)"
+          "ok": true,
+          "phrase": "state:lohnklaerung : lecture anonyme refusée (lu: HTTP 401)"
         },
         {
-          "ok": false,
-          "phrase": "state:buero : lecture anonyme refusée (lu: HTTP 402)"
+          "ok": true,
+          "phrase": "state:buero : lecture anonyme refusée (lu: HTTP 401)"
         },
         {
-          "ok": false,
-          "phrase": "state:buerokonfig : lecture anonyme refusée (lu: HTTP 402)"
+          "ok": true,
+          "phrase": "state:buerokonfig : lecture anonyme refusée (lu: HTTP 401)"
         },
         {
-          "ok": false,
-          "phrase": "state:bueroabschluss : lecture anonyme refusée (lu: HTTP 402)"
+          "ok": true,
+          "phrase": "state:bueroabschluss : lecture anonyme refusée (lu: HTTP 401)"
         },
         {
-          "ok": false,
-          "phrase": "app:stammdaten : lecture anonyme refusée (lu: HTTP 402)"
+          "ok": true,
+          "phrase": "app:stammdaten : lecture anonyme refusée (lu: HTTP 401)"
         },
         {
-          "ok": false,
-          "phrase": "state:lohnsaetze : lecture anonyme refusée (lu: HTTP 402)"
+          "ok": true,
+          "phrase": "state:lohnsaetze : lecture anonyme refusée (lu: HTTP 401)"
         },
         {
-          "ok": false,
-          "phrase": "modification anonyme refusée (lu: HTTP 402)"
+          "ok": true,
+          "phrase": "modification anonyme refusée (lu: HTTP 401)"
         },
         {
-          "ok": false,
-          "phrase": "suppression anonyme refusée (lu: HTTP 402)"
-        },
-        {
-          "ok": false,
-          "phrase": "11 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.state%3Alohn"
+          "ok": true,
+          "phrase": "suppression anonyme refusée (lu: HTTP 401)"
         }
       ],
       "mesures": {
-        "navigation_ms": 406,
+        "navigation_ms": 437,
         "navigation_plafond_franchi_ms": null,
-        "rendu_du_formulaire_ms": 119,
+        "rendu_du_formulaire_ms": 122,
         "chemin_servi": "/lohn",
         "montants_a_l_ecran": 0,
         "veille_echantillons": 3,
         "veille_borne_atteinte": false,
         "veille_fehler": null,
         "veille_montants_max": 0,
-        "bundle": "index-COoG-Sk1.js",
+        "bundle": "index-ByRwc3E-.js",
         "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
         "bundle_motif": null,
         "cles_de_l_argent_interrogees": 9,
-        "lecture_state_lohn": 402,
-        "lecture_state_lohnabschluss": 402,
-        "lecture_state_lohnkonfig": 402,
-        "lecture_state_lohnklaerung": 402,
-        "lecture_state_buero": 402,
-        "lecture_state_buerokonfig": 402,
-        "lecture_state_bueroabschluss": 402,
-        "lecture_app_stammdaten": 402,
-        "lecture_state_lohnsaetze": 402,
-        "patch_anonyme": 402,
-        "suppression_anonyme": 402
+        "lecture_state_lohn": 401,
+        "lecture_state_lohnabschluss": 401,
+        "lecture_state_lohnkonfig": 401,
+        "lecture_state_lohnklaerung": 401,
+        "lecture_state_buero": 401,
+        "lecture_state_buerokonfig": 401,
+        "lecture_state_bueroabschluss": 401,
+        "lecture_app_stammdaten": 401,
+        "lecture_state_lohnsaetze": 401,
+        "patch_anonyme": 401,
+        "suppression_anonyme": 401
       },
-      "console_erreurs": [
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.state%3Alohn",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.state%3Alohnabschluss",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.state%3Alohnkonfig",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.state%3Alohnklaerung",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.state%3Abuero",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.state%3Abuerokonfig",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.state%3Abueroabschluss",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.app%3Astammdaten",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.state%3Alohnsaetze",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?key=eq.p-sonde:existiert-nicht",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?key=eq.p-sonde:existiert-nicht"
+      "console_erreurs": [],
+      "console_absorbiert": [
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.state%3Alohn",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.state%3Alohnabschluss",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.state%3Alohnkonfig",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.state%3Alohnklaerung",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.state%3Abuero",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.state%3Abuerokonfig",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.state%3Abueroabschluss",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.app%3Astammdaten",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.state%3Alohnsaetze",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?key=eq.p-sonde:existiert-nicht",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?key=eq.p-sonde:existiert-nicht",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        }
       ]
     },
     {
@@ -618,7 +662,7 @@
     {
       "nom": "netzwerk-ohne-sitzung",
       "origine": "R01 · A1 (les droits du lieu), branche anonyme élargie · n°366 (clos), n°367 (clos le 27.08, re-mesuré sur les fonctions nées le 02.09), n°369 (ouvert)",
-      "verdict": "ROUGE",
+      "verdict": "VERT",
       "assertions": [
         {
           "ok": true,
@@ -634,67 +678,75 @@
         },
         {
           "ok": true,
-          "phrase": "le code servi ne porte aucun secret hors la clé publiable — sur 5009676 octets réellement lus (trouvé: aucun ; morceaux illisibles: aucun)"
+          "phrase": "le code servi ne porte aucun secret hors la clé publiable — sur 5058538 octets réellement lus (trouvé: aucun ; morceaux illisibles: aucun)"
         },
         {
           "ok": true,
           "phrase": "aucune table du schéma ne rend une seule ligne à un anonyme (lu: 0 table(s) bavarde(s))"
         },
         {
-          "ok": false,
-          "phrase": "app_state refuse la lecture anonyme au GRANT (lu: HTTP 402, code null)"
-        },
-        {
-          "ok": false,
-          "phrase": "app_state refuse aussi la modification et la suppression anonymes (lu: 402, 402)"
-        },
-        {
-          "ok": false,
-          "phrase": "la route RPC ne rend aucune identité à un anonyme (lu: 402 {\"message\":\"Service for this project is )"
+          "ok": true,
+          "phrase": "app_state refuse la lecture anonyme au GRANT (lu: HTTP 401, code 42501)"
         },
         {
           "ok": true,
-          "phrase": "eigene_mitarbeiter_id ne rend aucune identité à un inconnu (lu: 402 {\"message\":\"Service for this project is restricted due to the following violatio)"
+          "phrase": "app_state refuse aussi la modification et la suppression anonymes (lu: 401, 401)"
         },
         {
           "ok": true,
-          "phrase": "authorize('lohn.select') répond NON à un inconnu (lu: 402 {\"message\":\"Service for this project is restricted due to the following violatio)"
+          "phrase": "la route RPC ne rend aucune identité à un anonyme (lu: 401 {\"code\":\"42501\",\"details\":null,\"hint\":nu)"
         },
         {
           "ok": true,
-          "phrase": "app_state_lesbar('state:lohn') — la porte de lecture du Lohn — répond NON à un inconnu (lu: 402 {\"message\":\"Service for this project is restricted due to the following violatio)"
+          "phrase": "eigene_mitarbeiter_id ne rend aucune identité à un inconnu (lu: 401 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for func)"
         },
         {
           "ok": true,
-          "phrase": "app_state_schreibbar('state:verwaltung') — la porte d'écriture du KV depuis le 02.09 — répond NON à un inconnu (lu: 402 {\"message\":\"Service for this project is restricted due to the following violatio)"
+          "phrase": "authorize('lohn.select') répond NON à un inconnu (lu: 401 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for func)"
         },
         {
           "ok": true,
-          "phrase": "ln_anfordern (security definer, elle écrit) n'aboutit pas pour un inconnu (lu: 402)"
+          "phrase": "app_state_lesbar('state:lohn') — la porte de lecture du Lohn — répond NON à un inconnu (lu: 401 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for func)"
         },
         {
           "ok": true,
-          "phrase": "la porte Edge admin-accounts se ferme sans jeton (lu: bloque)"
+          "phrase": "app_state_schreibbar('state:verwaltung') — la porte d'écriture du KV depuis le 02.09 — répond NON à un inconnu (lu: 200 false)"
         },
         {
           "ok": true,
-          "phrase": "la porte Edge backfill se ferme sans jeton (lu: bloque)"
+          "phrase": "authorize('lohnsatz.select') — l'étage des barèmes né ce matin — répond NON à un inconnu (lu: 401 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for func)"
         },
         {
           "ok": true,
-          "phrase": "la porte Edge konfig se ferme sans jeton (lu: bloque)"
+          "phrase": "app_state_lesbar('state:lohnsaetze') — les TAUX HORAIRES — répond NON à un inconnu (lu: 401 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for func)"
         },
         {
           "ok": true,
-          "phrase": "la porte Edge notify se ferme sans jeton (lu: bloque)"
+          "phrase": "ln_anfordern (security definer, elle écrit) n'aboutit pas pour un inconnu (lu: 401)"
         },
         {
-          "ok": false,
-          "phrase": "la connexion ANONYME (compte sans courriel) est refusée (lu: 402 )"
+          "ok": true,
+          "phrase": "la porte Edge admin-accounts se ferme sans jeton (lu: 401)"
         },
         {
-          "ok": false,
-          "phrase": "aucun fournisseur externe n'ouvre un second chemin de compte (lu: indeterminé)"
+          "ok": true,
+          "phrase": "la porte Edge backfill se ferme sans jeton (lu: 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "la porte Edge konfig se ferme sans jeton (lu: 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "la porte Edge notify se ferme sans jeton (lu: 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "la connexion ANONYME (compte sans courriel) est refusée (lu: 422 anonymous_provider_disabled)"
+        },
+        {
+          "ok": true,
+          "phrase": "aucun fournisseur externe n'ouvre un second chemin de compte (lu: aucun)"
         },
         {
           "ok": true,
@@ -705,257 +757,758 @@
           "phrase": "toute ligne née malgré tout a été reprise (non reprises: aucune)"
         },
         {
-          "ok": false,
-          "phrase": "app_state refuse aussi l'INSERT anonyme au GRANT (lu: indetermine)"
+          "ok": true,
+          "phrase": "app_state refuse aussi l'INSERT anonyme au GRANT (lu: GRANT)"
         },
         {
           "ok": true,
-          "phrase": "l'ecran racine a bien ete veille en continu depuis sa creation (echantillons: 104)"
+          "phrase": "l'ecran racine a bien ete veille en continu depuis sa creation (echantillons: 171)"
         },
         {
           "ok": true,
           "phrase": "a AUCUN instant, sans session, un montant en euros ou un mot de la paie n'a paru a l'ecran racine (montants max vus: 0, mots de la paie: jamais)"
-        },
-        {
-          "ok": false,
-          "phrase": "174 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/agg_kosten_baustelle?select=*&limit=1"
         }
       ],
       "mesures": {
         "depot_tables_lues": 62,
         "depot_tables_sans_filet": "leistungsnachweise,planungs_faelle",
         "depot_surface_depuis_le_27_08": 0,
-        "navigation_ms": 271,
+        "navigation_ms": 357,
         "navigation_plafond_franchi_ms": null,
-        "rendu_de_la_balise_ms": 89,
-        "bundle": "index-COoG-Sk1.js",
+        "rendu_de_la_balise_ms": 99,
+        "bundle": "index-ByRwc3E-.js",
         "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
         "statik_chunks": 57,
         "statik_chunks_illisibles": "aucun",
-        "statik_octets": 5009676,
+        "statik_octets": 5058538,
         "statik_carte_des_sources": "200 pas une carte",
         "statik_secrets_dans_le_bundle": "aucun",
         "tables_interrogees": 62,
         "tables_qui_rendent_des_lignes": "aucune",
-        "app_state_lecture": "402/null",
-        "app_state_patch": 402,
-        "app_state_suppression": 402,
-        "rpc_eigene_mitarbeiter_id": "402 {\"message\":\"Service for this project is ",
-        "fonction_eigene_mitarbeiter_id": "402 {\"message\":\"Service for this project is restricted due to the following violatio",
-        "fonction_jwt_rolle": "402 {\"message\":\"Service for this project is restricted due to the following violatio",
-        "fonction_rolle_v2": "402 {\"message\":\"Service for this project is restricted due to the following violatio",
-        "fonction_authorize": "402 {\"message\":\"Service for this project is restricted due to the following violatio",
-        "fonction_app_state_lesbar": "402 {\"message\":\"Service for this project is restricted due to the following violatio",
-        "fonction_ln_anfordern": "402 {\"message\":\"Service for this project is restricted due to the following violatio",
-        "fonction_app_state_ist_personal": "402 {\"message\":\"Service for this project is restricted due to the following violatio",
-        "fonction_app_state_schreibbar": "402 {\"message\":\"Service for this project is restricted due to the following violatio",
-        "n367_fonctions_eprouvees": 8,
-        "n367_execute_ouvert_a_anon": "eigene_mitarbeiter_id,jwt_rolle,rolle_v2,authorize,app_state_lesbar,ln_anfordern,app_state_ist_personal,app_state_schreibbar",
-        "n367_ln_anfordern_motif_du_refus": "Service for this project is restricted due to the following violations: exceed_egress_quota. The project owner must upgr",
-        "n367_etat": "OUVERT — anon exécute encore 8 fonction(s) sur 8 éprouvées, dont une qui écrit",
-        "edge_admin_accounts": "bloque",
-        "edge_backfill": "bloque",
-        "edge_konfig": "bloque",
-        "edge_notify": "bloque",
-        "anmeldung_settings_statut": 402,
-        "anmeldung_anonyme": "402",
-        "anmeldung_fournisseurs_externes": "indeterminé",
-        "n369_inscription_par_courriel": "inactive",
-        "n369_disable_signup": "undefined",
-        "n369_confirmation_du_courriel": "PAS EXIGEE",
-        "n369_etat": "OUVERT — inscription libre par courriel avec la clé publiable du bundle (confirmation NON exigée)",
+        "app_state_lecture": "401/42501",
+        "app_state_patch": 401,
+        "app_state_suppression": 401,
+        "rpc_eigene_mitarbeiter_id": "401 {\"code\":\"42501\",\"details\":null,\"hint\":nu",
+        "fonction_eigene_mitarbeiter_id": "401 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for func",
+        "fonction_jwt_rolle": "401 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for func",
+        "fonction_rolle_v2": "401 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for func",
+        "fonction_authorize": "401 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for func",
+        "fonction_app_state_lesbar": "401 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for func",
+        "fonction_ln_anfordern": "401 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for func",
+        "fonction_app_state_ist_personal": "200 true",
+        "fonction_app_state_schreibbar": "200 false",
+        "fonction_authorize_lohnsatz_select": "401 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for func",
+        "fonction_app_state_lesbar_lohnsaetze": "401 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for func",
+        "n367_fonctions_eprouvees": 10,
+        "n367_execute_ouvert_a_anon": "app_state_ist_personal,app_state_schreibbar",
+        "n367_ln_anfordern_motif_du_refus": "permission denied for function ln_anfordern",
+        "n367_etat": "OUVERT — anon exécute encore 2 fonction(s) sur 10 éprouvées, dont une qui écrit",
+        "edge_admin_accounts": 401,
+        "edge_backfill": 401,
+        "edge_konfig": 401,
+        "edge_notify": 401,
+        "anmeldung_settings_statut": 200,
+        "anmeldung_anonyme": "422 anonymous_provider_disabled",
+        "anmeldung_fournisseurs_externes": "aucun",
+        "n369_inscription_par_courriel": "ACTIVE",
+        "n369_disable_signup": "true",
+        "n369_confirmation_du_courriel": "EXIGEE",
+        "n369_etat": "CLOS — le projet refuse l'inscription ; le seul chemin de compte reste l'invitation admin-accounts",
         "n369_non_joue": "l'inscription par courriel : la jouer, c'est la faire aboutir (compte réel + courriel réel)",
         "insert_lignes_creees": "aucune",
-        "app_state_insert": "402/null/indetermine",
-        "n366_insert_arrete_par_indetermine": "agg_kosten_baustelle,agg_kraftstoff,agg_ma_stunden,ansprechpartner,app_config,app_state,baustellen,checkins,dateien,dokument_typen,erinnerungen,event_idempotenz,event_log,fahrzeug_anfragen,fahrzeug_dokumente,fahrzeug_ereignisse,fahrzeug_kosten,fahrzeug_protokolle,fahrzeug_zuordnungen,fahrzeuge,fuehrerscheine,geo_cache,konversation_teilnehmer,konversationen,kosten_positionen,kosten_zuordnungen,kraftstoff_anfragen,kraftstoff_transaktionen,kraftstoff_umwege,ln_ablehnungen,ln_ablehnungsgruende,ln_baustellen,ln_schichten,ma_bewertung_ereignisse,ma_dokumente,ma_konten,ma_konto_bewegungen,material_bestand,material_bewegungen,material_katalog,mitarbeiter,nachrichten,notifications,plan_spalten_rechte,presence,profiles,push_subscriptions,rechnung_zuordnungen,rechnungen,role_permissions,schichten,schulungen,sonstige_antraege,stellungnahme_verursacher,stellungnahmen,tankbelege,todos,urlaub_konto,whatsapp_rueckmeldungen,zuweisungen",
+        "app_state_insert": "401/42501/GRANT",
+        "n366_insert_arrete_par_grant": "agg_kosten_baustelle,agg_kraftstoff,agg_ma_stunden,ansprechpartner,app_config,app_state,baustellen,checkins,dateien,dokument_typen,erinnerungen,event_idempotenz,event_log,fahrzeug_anfragen,fahrzeug_dokumente,fahrzeug_ereignisse,fahrzeug_kosten,fahrzeug_protokolle,fahrzeug_zuordnungen,fahrzeuge,fuehrerscheine,geo_cache,konversation_teilnehmer,konversationen,kosten_positionen,kosten_zuordnungen,kraftstoff_anfragen,kraftstoff_transaktionen,kraftstoff_umwege,ln_ablehnungen,ln_ablehnungsgruende,ln_baustellen,ln_schichten,ma_bewertung_ereignisse,ma_dokumente,ma_konten,ma_konto_bewegungen,material_bestand,material_bewegungen,material_katalog,mitarbeiter,nachrichten,notifications,plan_spalten_rechte,presence,profiles,push_subscriptions,rechnung_zuordnungen,rechnungen,role_permissions,schichten,schulungen,sonstige_antraege,stellungnahme_verursacher,stellungnahmen,tankbelege,todos,urlaub_konto,whatsapp_rueckmeldungen,zuweisungen",
         "n366_insert_arrete_par_non_joue_aucun_filet_not_null_": "leistungsnachweise,planungs_faelle",
         "reserve_plan_par_table": "app_state:null mitarbeiter:null schichten:null zuweisungen:null tankbelege:null kraftstoff_transaktionen:null ma_konten:null ma_konto_bewegungen:null urlaub_konto:null profiles:null leistungsnachweise:null",
         "reserve_tables_pleines_mais_muettes": "aucune",
         "reserve_verdict": "INDECIDABLE — aucune table n'annonce de lignes au plan (tables vides, ou reltuples jamais calcule)",
         "n366_tables_lisibles_au_GRANT": 0,
         "n366_ecriture_executee_au_GRANT": "aucune",
-        "n366_insert_passe_le_GRANT": "agg_kosten_baustelle,agg_kraftstoff,agg_ma_stunden,ansprechpartner,app_config,app_state,baustellen,checkins,dateien,dokument_typen,erinnerungen,event_idempotenz,event_log,fahrzeug_anfragen,fahrzeug_dokumente,fahrzeug_ereignisse,fahrzeug_kosten,fahrzeug_protokolle,fahrzeug_zuordnungen,fahrzeuge,fuehrerscheine,geo_cache,konversation_teilnehmer,konversationen,kosten_positionen,kosten_zuordnungen,kraftstoff_anfragen,kraftstoff_transaktionen,kraftstoff_umwege,ln_ablehnungen,ln_ablehnungsgruende,ln_baustellen,ln_schichten,ma_bewertung_ereignisse,ma_dokumente,ma_konten,ma_konto_bewegungen,material_bestand,material_bewegungen,material_katalog,mitarbeiter,nachrichten,notifications,plan_spalten_rechte,presence,profiles,push_subscriptions,rechnung_zuordnungen,rechnungen,role_permissions,schichten,schulungen,sonstige_antraege,stellungnahme_verursacher,stellungnahmen,tankbelege,todos,urlaub_konto,whatsapp_rueckmeldungen,zuweisungen",
-        "n366_etat": "OUVERT — anon garde SELECT sur 0 tables, UPDATE/DELETE s execute sur 0, et INSERT franchit le GRANT sur 60",
-        "veille_echantillons": 104,
+        "n366_insert_passe_le_GRANT": "aucune",
+        "n366_etat": "CLOS — anon n'a plus aucun privilege de table",
+        "veille_echantillons": 171,
         "veille_montants_max": 0
       },
-      "console_erreurs": [
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/agg_kosten_baustelle?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/agg_kraftstoff?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/agg_ma_stunden?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ansprechpartner?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_config?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/baustellen?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/checkins?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/dateien?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/dokument_typen?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/erinnerungen?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/event_idempotenz?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/event_log?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_anfragen?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_dokumente?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_ereignisse?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_kosten?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_protokolle?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_zuordnungen?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeuge?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fuehrerscheine?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/geo_cache?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/konversation_teilnehmer?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/konversationen?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kosten_positionen?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kosten_zuordnungen?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kraftstoff_anfragen?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kraftstoff_transaktionen?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kraftstoff_umwege?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/leistungsnachweise?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ln_ablehnungen?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ln_ablehnungsgruende?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ln_baustellen?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ln_schichten?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_bewertung_ereignisse?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_dokumente?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_konten?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_konto_bewegungen?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/material_bestand?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/material_bewegungen?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/material_katalog?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/mitarbeiter?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/nachrichten?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/notifications?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/plan_spalten_rechte?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/planungs_faelle?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/presence?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/profiles?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/push_subscriptions?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rechnung_zuordnungen?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rechnungen?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/role_permissions?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/schichten?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/schulungen?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/sonstige_antraege?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/stellungnahme_verursacher?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/stellungnahmen?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/tankbelege?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/todos?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/urlaub_konto?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/whatsapp_rueckmeldungen?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/zuweisungen?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?key=eq.p-sonde%3Aexistiert-nicht",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?key=eq.p-sonde%3Aexistiert-nicht",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/mitarbeiter?id=eq.00000000-0000-0000-0000-000000000000",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/mitarbeiter?id=eq.00000000-0000-0000-0000-000000000000",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/schichten?id=eq.00000000-0000-0000-0000-000000000000",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/schichten?id=eq.00000000-0000-0000-0000-000000000000",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/zuweisungen?id=eq.00000000-0000-0000-0000-000000000000",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/zuweisungen?id=eq.00000000-0000-0000-0000-000000000000",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/tankbelege?id=eq.00000000-0000-0000-0000-000000000000",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/tankbelege?id=eq.00000000-0000-0000-0000-000000000000",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kraftstoff_transaktionen?id=eq.00000000-0000-0000-0000-000000000000",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kraftstoff_transaktionen?id=eq.00000000-0000-0000-0000-000000000000",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_konten?id=eq.00000000-0000-0000-0000-000000000000",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_konten?id=eq.00000000-0000-0000-0000-000000000000",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_konto_bewegungen?id=eq.00000000-0000-0000-0000-000000000000",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_konto_bewegungen?id=eq.00000000-0000-0000-0000-000000000000",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/urlaub_konto?id=eq.00000000-0000-0000-0000-000000000000",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/urlaub_konto?id=eq.00000000-0000-0000-0000-000000000000",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/profiles?id=eq.00000000-0000-0000-0000-000000000000",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/profiles?id=eq.00000000-0000-0000-0000-000000000000",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/leistungsnachweise?id=eq.00000000-0000-0000-0000-000000000000",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/leistungsnachweise?id=eq.00000000-0000-0000-0000-000000000000",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/agg_kosten_baustelle",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/agg_kraftstoff",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/agg_ma_stunden",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ansprechpartner",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_config",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/baustellen",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/checkins",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/dateien",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/dokument_typen",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/erinnerungen",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/event_idempotenz",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/event_log",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_anfragen",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_dokumente",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_ereignisse",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_kosten",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_protokolle",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_zuordnungen",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeuge",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fuehrerscheine",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/geo_cache",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/konversation_teilnehmer",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/konversationen",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kosten_positionen",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kosten_zuordnungen",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kraftstoff_anfragen",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kraftstoff_transaktionen",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kraftstoff_umwege",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ln_ablehnungen",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ln_ablehnungsgruende",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ln_baustellen",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ln_schichten",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_bewertung_ereignisse",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_dokumente",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_konten",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_konto_bewegungen",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/material_bestand",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/material_bewegungen",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/material_katalog",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/mitarbeiter",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/nachrichten",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/notifications",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/plan_spalten_rechte",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/presence",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/profiles",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/push_subscriptions",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rechnung_zuordnungen",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rechnungen",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/role_permissions",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/schichten",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/schulungen",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/sonstige_antraege",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/stellungnahme_verursacher",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/stellungnahmen",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/tankbelege",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/todos",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/urlaub_konto",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/whatsapp_rueckmeldungen",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/zuweisungen",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/mitarbeiter?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/schichten?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/zuweisungen?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/tankbelege?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kraftstoff_transaktionen?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_konten?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_konto_bewegungen?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/urlaub_konto?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/profiles?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/leistungsnachweise?select=*&limit=1",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rpc/eigene_mitarbeiter_id",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rpc/eigene_mitarbeiter_id",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rpc/jwt_rolle",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rpc/rolle_v2",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rpc/authorize",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rpc/app_state_lesbar",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rpc/ln_anfordern",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rpc/app_state_ist_personal",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rpc/app_state_schreibbar",
-        "Access to fetch at 'https://uvtruhrykxkvjutbzkup.supabase.co/functions/v1/admin-accounts' from origin 'http://localhost:4173' has been blocked by CORS policy: Response to preflight request doesn't pas @ http://localhost:4173/",
-        "Failed to load resource: net::ERR_FAILED @ https://uvtruhrykxkvjutbzkup.supabase.co/functions/v1/admin-accounts",
-        "Access to fetch at 'https://uvtruhrykxkvjutbzkup.supabase.co/functions/v1/backfill' from origin 'http://localhost:4173' has been blocked by CORS policy: Response to preflight request doesn't pass acce @ http://localhost:4173/",
-        "Failed to load resource: net::ERR_FAILED @ https://uvtruhrykxkvjutbzkup.supabase.co/functions/v1/backfill",
-        "Access to fetch at 'https://uvtruhrykxkvjutbzkup.supabase.co/functions/v1/konfig' from origin 'http://localhost:4173' has been blocked by CORS policy: Response to preflight request doesn't pass access @ http://localhost:4173/",
-        "Failed to load resource: net::ERR_FAILED @ https://uvtruhrykxkvjutbzkup.supabase.co/functions/v1/konfig",
-        "Access to fetch at 'https://uvtruhrykxkvjutbzkup.supabase.co/functions/v1/notify' from origin 'http://localhost:4173' has been blocked by CORS policy: Response to preflight request doesn't pass access @ http://localhost:4173/",
-        "Failed to load resource: net::ERR_FAILED @ https://uvtruhrykxkvjutbzkup.supabase.co/functions/v1/notify",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/auth/v1/settings",
-        "Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/auth/v1/signup"
+      "console_erreurs": [],
+      "console_absorbiert": [
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/agg_kosten_baustelle?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/agg_kraftstoff?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/agg_ma_stunden?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ansprechpartner?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_config?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/baustellen?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/checkins?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/dateien?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/dokument_typen?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/erinnerungen?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/event_idempotenz?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/event_log?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_anfragen?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_dokumente?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_ereignisse?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_kosten?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_protokolle?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_zuordnungen?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeuge?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fuehrerscheine?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/geo_cache?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/konversation_teilnehmer?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/konversationen?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kosten_positionen?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kosten_zuordnungen?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kraftstoff_anfragen?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kraftstoff_transaktionen?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kraftstoff_umwege?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/leistungsnachweise?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ln_ablehnungen?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ln_ablehnungsgruende?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ln_baustellen?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ln_schichten?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_bewertung_ereignisse?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_dokumente?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_konten?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_konto_bewegungen?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/material_bestand?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/material_bewegungen?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/material_katalog?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/mitarbeiter?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/nachrichten?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/notifications?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/plan_spalten_rechte?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/planungs_faelle?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/presence?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/profiles?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/push_subscriptions?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rechnung_zuordnungen?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rechnungen?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/role_permissions?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/schichten?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/schulungen?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/sonstige_antraege?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/stellungnahme_verursacher?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/stellungnahmen?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/tankbelege?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/todos?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/urlaub_konto?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/whatsapp_rueckmeldungen?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/zuweisungen?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?key=eq.p-sonde%3Aexistiert-nicht",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?key=eq.p-sonde%3Aexistiert-nicht",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/mitarbeiter?id=eq.00000000-0000-0000-0000-000000000000",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/mitarbeiter?id=eq.00000000-0000-0000-0000-000000000000",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/schichten?id=eq.00000000-0000-0000-0000-000000000000",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/schichten?id=eq.00000000-0000-0000-0000-000000000000",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/zuweisungen?id=eq.00000000-0000-0000-0000-000000000000",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/zuweisungen?id=eq.00000000-0000-0000-0000-000000000000",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/tankbelege?id=eq.00000000-0000-0000-0000-000000000000",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/tankbelege?id=eq.00000000-0000-0000-0000-000000000000",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kraftstoff_transaktionen?id=eq.00000000-0000-0000-0000-000000000000",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kraftstoff_transaktionen?id=eq.00000000-0000-0000-0000-000000000000",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_konten?id=eq.00000000-0000-0000-0000-000000000000",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_konten?id=eq.00000000-0000-0000-0000-000000000000",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_konto_bewegungen?id=eq.00000000-0000-0000-0000-000000000000",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_konto_bewegungen?id=eq.00000000-0000-0000-0000-000000000000",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/urlaub_konto?id=eq.00000000-0000-0000-0000-000000000000",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/urlaub_konto?id=eq.00000000-0000-0000-0000-000000000000",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/profiles?id=eq.00000000-0000-0000-0000-000000000000",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/profiles?id=eq.00000000-0000-0000-0000-000000000000",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/leistungsnachweise?id=eq.00000000-0000-0000-0000-000000000000",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/leistungsnachweise?id=eq.00000000-0000-0000-0000-000000000000",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/agg_kosten_baustelle",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/agg_kraftstoff",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/agg_ma_stunden",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ansprechpartner",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_config",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/baustellen",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/checkins",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/dateien",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/dokument_typen",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/erinnerungen",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/event_idempotenz",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/event_log",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_anfragen",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_dokumente",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_ereignisse",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_kosten",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_protokolle",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeug_zuordnungen",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fahrzeuge",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/fuehrerscheine",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/geo_cache",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/konversation_teilnehmer",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/konversationen",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kosten_positionen",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kosten_zuordnungen",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kraftstoff_anfragen",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kraftstoff_transaktionen",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kraftstoff_umwege",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ln_ablehnungen",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ln_ablehnungsgruende",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ln_baustellen",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ln_schichten",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_bewertung_ereignisse",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_dokumente",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_konten",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_konto_bewegungen",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/material_bestand",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/material_bewegungen",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/material_katalog",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/mitarbeiter",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/nachrichten",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/notifications",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/plan_spalten_rechte",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/presence",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/profiles",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/push_subscriptions",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rechnung_zuordnungen",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rechnungen",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/role_permissions",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/schichten",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/schulungen",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/sonstige_antraege",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/stellungnahme_verursacher",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/stellungnahmen",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/tankbelege",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/todos",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/urlaub_konto",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/whatsapp_rueckmeldungen",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/zuweisungen",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/mitarbeiter?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/schichten?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/zuweisungen?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/tankbelege?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/kraftstoff_transaktionen?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_konten?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/ma_konto_bewegungen?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/urlaub_konto?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/profiles?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/leistungsnachweise?select=*&limit=1",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rpc/eigene_mitarbeiter_id",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rpc/eigene_mitarbeiter_id",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rpc/jwt_rolle",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rpc/rolle_v2",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rpc/authorize",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rpc/app_state_lesbar",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rpc/ln_anfordern",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rpc/authorize",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rpc/app_state_lesbar",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/functions/v1/admin-accounts",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/functions/v1/backfill",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/functions/v1/konfig",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/functions/v1/notify",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 422 () @ https://uvtruhrykxkvjutbzkup.supabase.co/auth/v1/signup",
+          "warum": "la sonde MESURE des refus : chaque 401 est une assertion verte, et chaque 400/409 est un défaut pris sur le fait (les deux serrures ouvertes, la contrainte seule ayant retenu la ligne)"
+        }
       ]
     }
   ],
-  "verdict": "ROUGE"
+  "verdict": "VERT"
 }

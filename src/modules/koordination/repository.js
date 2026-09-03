@@ -22,15 +22,25 @@
 //  nouveau, la personne et l'horodatage — sans rien perdre de l'histoire
 //  locale, qui sert le module. La règle n°158 s'applique ici comme ailleurs :
 //  une écriture qui ne laisse rien derrière elle n'a pas eu lieu.
+//
+//  03.09.2026 — RENVOI #13 : `todoLoeschen` ferme le cycle de la délégation.
+//  Assigner, proposer, accepter prévenaient déjà l'autre bout ; SUPPRIMER —
+//  le seul geste irréversible — ne prévenait personne. Il appelle désormais
+//  `aufgabeGeloeschtNotif` vers le `zugewiesenVon`, et sa trace cesse de
+//  faire signer le PORTEUR un acte qui est celui de la session.
 // ============================================================
 import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
 import { todoFehler, zielFehler, berichtFehler, TODO_STATUS, ZIEL_STATUS } from "./logic.js";
-import { logEreignis } from "../../lib/verlauf.js";
+// 03.09.2026 — Renvoi #13 : `verlaufAkteur()` rejoint les imports. C'est la
+// MÊME source de personne que `logEreignis` consulte en dernier recours
+// (n°159) : la cloche et le journal nomment donc le même auteur, ou personne.
+import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js";
-import { aufgabeZugewiesenNotif, organisationVorgeschlagenNotif, organisationAkzeptiertNotif } from "../notifications/ereignisse.js";
+import { aufgabeZugewiesenNotif, organisationVorgeschlagenNotif, organisationAkzeptiertNotif,
+  aufgabeGeloeschtNotif } from "../notifications/ereignisse.js";
 
 // Envoi de notification best-effort : ne casse jamais l'écriture du todo.
 async function melde(payload) {
@@ -252,13 +262,37 @@ const kv = {
     // action qui n'avait rien fait (le second clic de la corbeille).
     const t = S.todos.find((x) => x.id === id);
     if (!t) throw new Error("Aufgabe nicht gefunden");
+    // 03.09.2026 — RENVOI #13 : QUI SUPPRIME N'EST PAS QUI PORTAIT.
+    // La trace nommait `t.besitzerName || t.besitzerRolle` — le PORTEUR de
+    // la tâche, c'est-à-dire celui qui la SUBIT — dans la colonne « qui a
+    // agi ». Le Teamleiter qui efface la délégation d'Anna faisait signer
+    // Anna. C'est le même défaut que Q7 côté objectifs, à l'envers : on
+    // nommait quelqu'un, mais pas l'auteur. L'auteur est la personne de la
+    // SESSION (n°159) ; le porteur redescend dans `details`, avec le reste,
+    // et la colonne « rôle » revient au rôle de session que `logEreignis`
+    // pose lui-même — `t.besitzerRolle` est l'Abteilung visée, pas un rôle
+    // de décideur.
+    const wer = (verlaufAkteur() && verlaufAkteur().name) || null;
     await sSet(KOORD_KEY, { ...S, todos: S.todos.filter((x) => x.id !== id) });
     // Doctrine n°158 : une écriture sans trace est une faute — et une
     // délégation détruite est précisément ce qu'on doit pouvoir relire.
-    await spure({ aktion: "aufgabe_geloescht", akteur: t.besitzerName || t.besitzerRolle,
-      rolle: t.besitzerRolle || null, ref: id,
+    await spure({ aktion: "aufgabe_geloescht", akteur: wer, ref: id,
+      vorher: t.titel || null, nachher: null,
       details: { titel: t.titel, status: t.status, quelle: t.quelle,
+        besitzerRolle: t.besitzerRolle || null, besitzerName: t.besitzerName || null,
         zugewiesenVon: t.zugewiesenVon || null, deadline: t.deadline || null } });
+    // 03.09.2026 — RENVOI #13 : LE QUATRIÈME GESTE DE LA DÉLÉGATION PARLE.
+    // Le trio assigner / proposer / accepter prévenait déjà l'autre bout ;
+    // la SUPPRESSION — la seule irréversible — laissait le `zugewiesenVon`
+    // devant une ligne disparue de son « Überwachung », sans un mot : ni
+    // « c'est fait », ni « c'est annulé ». Le payload existait
+    // (notifications/ereignisse.js, posé sans appelant) ; il est appelé ici,
+    // APRÈS l'écriture et la trace, et seulement s'il y a quelqu'un à
+    // prévenir : une tâche prise pour soi-même (`quelle: "selbst"`) n'a pas
+    // de délégant, et `melde` n'échoue jamais la suppression.
+    if (t.zugewiesenVon)
+      await melde(aufgabeGeloeschtNotif(t.zugewiesenVon,
+        { titel: t.titel, besitzerRolle: t.besitzerRolle, wer, deadline: t.deadline || null }));
     return { id };
   },
 

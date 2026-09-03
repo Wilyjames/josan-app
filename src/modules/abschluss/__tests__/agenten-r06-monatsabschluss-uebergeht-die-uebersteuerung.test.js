@@ -65,6 +65,14 @@
 //     rendue obligatoire peut très bien garder ce défaut de paramètre). Il
 //     mesure désormais LA PORTE, exercée : un appelant nu ferme le mois, et
 //     un appelant nu ROUVRE un mois figé — c'est la seconde qui manquait.
+//
+//  03.09.2026, matin — WILFRID TRANCHE (Q29). « La garde du dépôt de clôture
+//  devient OBLIGATOIRE : un appel sans rôle est refusé comme un profil non
+//  autorisé » (docs/AUTOPILOT/V10/ENTSCHEIDUNGEN-31-2026-09-03.md, Q29). Le
+//  dépôt porte la garde en tête de `rolleFehler` (repository.js l.44-49) et
+//  les DEUX portes la traversent (`schliessen` l.79, `oeffnen` l.143). ⑥ n'est
+//  donc plus un défaut : la preuve se retourne et devient le garde-fou de la
+//  décision. Elle mesure toujours LA PORTE, jamais le texte du dépôt.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
@@ -138,15 +146,18 @@ describe("R06 · garde-fou du banc — les deux étages sont bien ceux-là", () 
     expect(darfSchreiben("abschluss", "lohn", OHNE_LOHN)).toBe(false);
   });
 
-  // 03.09.2026, nuit — LE FAIT QUI DÉSAMORCE ⑥ DANS L'APP D'AUJOURD'HUI.
-  // La garde du dépôt est facultative (« rolle && … », repository.js l.38) :
-  // qui n'annonce pas son rôle n'est pas jugé. Mesuré : 114 appels aux deux
-  // portes dans `src`, 99 sans rôle — tous dans des bancs. En production il
-  // n'y a QUE MonatsAbschluss.jsx, l.74 et l.88, et les deux se nomment. Le
-  // trou existe donc dans le dépôt, mais aucune source de l'app ne le
-  // traverse. Ce garde-fou tient ce fait : le jour où une porte de l'app
-  // ferme ou rouvre un mois de paie sans se nommer, il rougit ici, avant
-  // que Wilfrid ait tranché la question 17.
+  // 03.09.2026, nuit — LE FAIT QUI DÉSAMORÇAIT ⑥ DANS L'APP D'ALORS.
+  // La garde du dépôt était facultative (« rolle && … ») : qui n'annonçait pas
+  // son rôle n'était pas jugé. Mesuré : 114 appels aux deux portes dans `src`,
+  // 99 sans rôle — tous dans des bancs. En production il n'y avait QUE
+  // MonatsAbschluss.jsx, l.74 et l.88, et les deux se nomment.
+  // 03.09.2026, matin — Q29 a bouché le trou dans le dépôt lui-même (voir ⑥).
+  // Ce garde-fou GARDE SON SENS et change de rôle : il ne protège plus une
+  // porte ouverte, il dit d'AVANCE laquelle des sources de l'app rougirait
+  // désormais à l'exécution — un appel nu ne ferme plus rien, il lève une
+  // erreur en pleine face de l'utilisateur. Le jour où une source de l'app
+  // ferme ou rouvre un mois de paie sans se nommer, il rougit ici, avant que
+  // l'écran ne le découvre.
   it("SAIN — aucune source de l'app ne ferme ni ne rouvre un mois sans se nommer", () => {
     const nackt = [];
     for (const datei of produktionsDateien()) {
@@ -212,40 +223,60 @@ describe("R06 · le Monatsabschluss et la matrice réglable", () => {
     })).rejects.toThrow(/Geschäftsführung/);
   });
 
-  // ⑥ RESTE UN DÉFAUT CONSTATÉ, ET IL EST À WILFRID. Rendre la garde
-  // obligatoire est une RÈGLE MÉTIER (question 17) que la consigne du 02.09
-  // ne tranche pas : elle dit « la porte du mois lit le réglage de la
-  // matrice », rien de plus. Le dépôt le dit lui-même (repository.js l.36) :
-  // « la rolle reste FACULTATIVE […] elle n'est pas prise ici ».
+  // ⑥ ÉTAIT UN DÉFAUT À WILFRID (question 17), IL EST TRANCHÉ.
+  // 03.09.2026 — WILFRID TRANCHE (Q29, docs/AUTOPILOT/V10/
+  // ENTSCHEIDUNGEN-31-2026-09-03.md) : « Obligatoire : un appel sans rôle est
+  // refusé comme un profil non autorisé. » Le dépôt ne dit plus « la rolle
+  // reste FACULTATIVE » : `rolleFehler` (repository.js l.44) commence par
+  // `!rolle ? "Rolle fehlt — …"`, et les deux portes l'appellent en première
+  // ligne (`schliessen` l.79, `oeffnen` l.143).
   //
-  // 03.09.2026, nuit — LA MESURE A CHANGÉ DE NATURE. L'ancienne règle,
-  // `expect(REPO).not.toMatch(/rolle = null/)`, pinçait l'ÉCRITURE du dépôt
-  // et non sa porte : une garde rendue obligatoire garderait très bien ce
-  // défaut de paramètre (`rolle = null` puis refus quand il manque), et
-  // cette mesure serait restée rouge sur une réparation juste. On exerce
-  // maintenant les DEUX portes, avec des chiffres :
+  // LE GESTE MESURÉ NE CHANGE PAS, SON ATTENTE SE RETOURNE. On n'a jamais
+  // mesuré le TEXTE du dépôt (l'ancienne règle `not.toMatch(/rolle = null/)`
+  // pinçait l'ÉCRITURE et non la porte : une garde rendue obligatoire garde
+  // très bien ce défaut de paramètre — et c'est exactement ce qui est arrivé,
+  // la signature porte toujours `rolle = null`). On exerce LES DEUX PORTES :
   //   entrée   schliessen({ monat: <mois courant>, akteur: "Skript" }) — pas
-  //            de `rolle` ;
-  //   sortie   aujourd'hui : { status: "geschlossen" } — le mois de paie est
-  //            figé par un appelant que personne n'a jugé, et le même
-  //            appelant nu ROUVRE ensuite un mois figé (`oeffnen`) ;
-  //   attendu  si la garde devient obligatoire : le refus que reçoit déjà un
-  //            profil non autorisé (« Nur … schliessen einen Monat »), et le
-  //            mois reste dans l'état où il était.
-  // Le jour où Wilfrid tranche « oui », ce `it.fails` devient un `it` et le
-  // titre passe à « RÉPARÉ ». S'il tranche « non », il devient un test SAIN
-  // qui épingle la porte volontairement ouverte.
-  it.fails("⑥ la garde du dépôt n'est pas facultative — un appelant qui ne se nomme pas est jugé aussi", async () => {
-    await expect(abschlussRepository.schliessen({ rolle: "master",
+  //            de `rolle` ; puis, sur un mois RÉELLEMENT figé par la GF,
+  //            oeffnen({ …, akteur: "Skript" }) — pas de `rolle` non plus ;
+  //   avant    { status: "geschlossen" } aux deux portes — le mois de paie
+  //            figé, puis relevé, par un appelant que personne n'a jugé ;
+  //   après    refus « Rolle fehlt — der Monatsabschluss wird immer unter
+  //            einem Profil geführt », et l'état du mois ne bouge pas :
+  //            ouvert reste ouvert, fermé reste fermé.
+  // Le mot du refus a changé avec la décision : ce n'est plus « Nur … »
+  // (celui du profil NON AUTORISÉ, mesuré en ③ et ⑤), c'est celui du profil
+  // ABSENT. Les deux refus existent maintenant, et le banc les distingue —
+  // sans quoi « personne ne se nomme » se lirait comme « ce profil n'a pas le
+  // droit », et la GF irait régler dans la matrice un droit qui n'y manque pas.
+  it("⑥ RÉPARÉ — la garde du dépôt n'est pas facultative : un appelant qui ne se nomme pas est jugé aussi", async () => {
+    await expect(abschlussRepository.schliessen({
       monat: MONAT, akteur: "Skript",
-    })).rejects.toThrow(/schliessen einen Monat/);
+    })).rejects.toThrow(/Rolle fehlt/);
     expect(await abschlussRepository.istGeschlossen(MONAT), "le mois est resté ouvert").toBe(false);
-    // L'autre porte lève le verrou d'un mois déjà figé : elle porte la même
+    // L'autre porte lève le verrou d'un mois déjà figé : elle portait la même
     // garde facultative, et personne ne l'avait mesurée.
     await abschlussRepository.schliessen({ monat: MONAT, akteur: "GF", rolle: "master" });
-    await expect(abschlussRepository.oeffnen({ rolle: "master",
+    await expect(abschlussRepository.oeffnen({
       monat: MONAT, akteur: "Skript", grund: "Korrektur",
-    })).rejects.toThrow(/schliessen einen Monat/);
+    })).rejects.toThrow(/Rolle fehlt/);
     expect(await abschlussRepository.istGeschlossen(MONAT), "le mois est resté fermé").toBe(true);
+  });
+
+  it("⑥ le refus du profil ABSENT n'est pas celui du profil non autorisé", async () => {
+    await expect(abschlussRepository.schliessen({ monat: MONAT, akteur: "Skript" }))
+      .rejects.toThrow(/Rolle fehlt/);
+    await expect(abschlussRepository.schliessen({ monat: MONAT, akteur: "Verw", rolle: "verwaltung" }))
+      .rejects.toThrow(/schliessen einen Monat/);
+    expect(await abschlussRepository.istGeschlossen(MONAT), "aucun des deux n'a figé le mois").toBe(false);
+  });
+
+  it("⑥ la garde tient AUSSI quand la matrice est surchargée — elle passe avant elle", async () => {
+    // Une surcharge généreuse n'ouvre pas la porte à un appelant anonyme : la
+    // matrice règle QUI a le droit, pas SI l'on doit se nommer.
+    await expect(abschlussRepository.schliessen({
+      monat: MONAT, akteur: "Skript", schreibRechte: MIT_VERWALTUNG,
+    })).rejects.toThrow(/Rolle fehlt/);
+    expect(await abschlussRepository.istGeschlossen(MONAT)).toBe(false);
   });
 });

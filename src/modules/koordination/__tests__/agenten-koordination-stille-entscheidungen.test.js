@@ -105,10 +105,14 @@ describe("KOORDINATION · A13 — la decision de statut d'un Ziel", () => {
   });
 
   it("`wer` reste FACULTATIF : sans lui, l'acteur de session repond de la decision", async () => {
-    // 03.09.2026 — lecture prudente : aucun ecran ne passe encore `wer`
-    // (TeamleiterBereich.jsx l.500). On n'invente pas d'auteur, on reprend
-    // celui que le login a declare (n°159) — jamais un role deguise en
-    // quelqu'un.
+    // 03.09.2026 — lecture prudente : `wer` est ACCEPTE, jamais exige.
+    // ADAPTE le meme jour (Q7 bis) : la phrase disait « aucun ecran ne passe
+    // encore `wer` (TeamleiterBereich.jsx l.500) ». C'est faux depuis que
+    // l'ecran des Ziele passe `verlaufAkteur().name`. Ce que la clause
+    // protege reste entier : les AUTRES appelants (hooks, scenarios, reprise
+    // d'un lot) ne se nomment toujours pas, et pour eux on n'invente pas
+    // d'auteur — on reprend celui que le login a declare (n°159), jamais un
+    // role deguise en quelqu'un.
     const z = await ziel();
     await koordinationRepository.zielStatus({ id: z.id, status: "verfehlt" });
     const e = (await verlaufListe("koordination"))

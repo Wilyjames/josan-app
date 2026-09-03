@@ -199,7 +199,7 @@ const BEKANNT = {
     "fahrzeugDokumentLoeschen", "fahrzeugAnfrageStellen", "fahrzeugAnfrageErledigen",
     "protokollAnlegen", "panneMelden", "panneStatusSetzen"],
   koordination: ["todoSpeichern", "todoOrganisation",
-    "todoOrganisationAkzeptieren", "todoNachricht", "todoLoeschen", "zielSpeichern",
+    "todoOrganisationAkzeptieren", "todoNachricht", "zielSpeichern",
     "zielLoeschen", "berichtSpeichern", "berichtLoeschen"],
   kraftstoff: ["einreichen", "belegEinreichen", "tankbelegDirektAnlegen",
     "tankbelegDirektLoeschen", "belegPruefen", "lohnabzugVorschlagen",

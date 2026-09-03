@@ -59,6 +59,14 @@ export function useVerwaltung() {
       // 02.09.2026, agents (R04, n°227) : la correction manuelle porte le nom
       // de qui l'a faite — l'écran le passe, le repository l'écrit et le trace.
       urlaubSpeichern: aktion((maId, konto, akteur) => verwaltungRepository.urlaubSpeichern(maId, konto, akteur)),
+      // 03.09.2026, Q22 — LA PORTE DE PREMIÈRE LECTURE. `urlaubSpeichern` est la
+      // porte du FORMULAIRE ; celle-ci fait la même bascule d'année sans qu'un
+      // humain saisisse quoi que ce soit, pour qu'un compte resté sur l'année
+      // d'avant porte ses jours DÉJÀ PRIS avant que l'écran n'affiche un solde.
+      // Sans ce passe-plat, la porte du repository était écrite et prouvée mais
+      // aucun écran ne pouvait l'appeler : six jours de congé pris restaient
+      // invisibles au solde — de l'argent.
+      urlaubJahrUebernehmen: aktion((maId, jahr, akteur) => verwaltungRepository.urlaubJahrUebernehmen(maId, jahr, akteur)),
       kostenSpeichern: aktion((a) => verwaltungRepository.kostenSpeichern(a)),
       kostenLoeschen: aktion((a) => verwaltungRepository.kostenLoeschen(a)),
       funktionenSetzen: aktion((maId, fn) => verwaltungRepository.funktionenSetzen(maId, fn)),

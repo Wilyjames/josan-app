@@ -15,6 +15,13 @@
 //  sans un seul argument ; il exige désormais un MOTIF (le champ du voisin,
 //  même composant, chaîne déjà traduite) et transmet le nom RÉEL de la
 //  personne — `adminName()`, une seule source pour les trois boutons.
+//
+//  03.09.2026 — Q3 BIS : les TROIS derniers gestes signés en dur passent
+//  eux aussi par `adminName()`. `globalDemoAktivieren`,
+//  `globalDemoDeaktivieren` et `werksReset` recevaient la chaîne
+//  « Administrator » — un RÔLE, pas quelqu'un (n°159) — alors que ce sont
+//  les actes les moins réversibles de l'app. `rolle` reste "master" : c'est
+//  le DROIT que `nurMaster` contrôle, et il ne se confond pas avec un nom.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
@@ -504,14 +511,25 @@ export default function DiagnoseView(props) {
   const [busy6, setBusy6] = useState(false);
   const demoAn = istGlobalDemo();
   const demoSchalten = async () => {
+    // 03.09.2026 — Q3 bis : LES TROIS GESTES LES PLUS LOURDS SIGNAIENT
+    // « Administrator », c'est-à-dire un RÔLE (n°159) — le mot qui pèse déjà
+    // 100 des 310 entrées du journal. Basculer TOUTE la maison en démo, l'en
+    // sortir, ou vider le monde réel : trois actes que quelqu'un décide, et
+    // le journal ne pouvait nommer personne. Ils passent maintenant par la
+    // même source que les deux boutons voisins — `adminName()`, une seule
+    // fabrique du nom pour tout l'écran. `rolle` reste "master" : c'est le
+    // DROIT que `nurMaster` contrôle, il n'a pas à devenir un nom.
+    // Le repli garde le mot d'avant quand la session n'a pas de nom : ces
+    // trois portes exigent un `akteur` non vide côté demo/global.js.
+    const wer = adminName() || "Administrator";
     setBusy6(true);
     try {
-      if (demoAn) { await globalDemoDeaktivieren("Administrator", "master"); toast && toast(tt("Globale Demo AUS — alle sind zurück im echten Betrieb.")); }
+      if (demoAn) { await globalDemoDeaktivieren(wer, "master"); toast && toast(tt("Globale Demo AUS — alle sind zurück im echten Betrieb.")); }
       else {
         if (!await frage({ titel: tt("Globale Demo EINSCHALTEN?"), gefahr: false,
           details: tt("Alle Benutzer arbeiten dann in einer Kopie — nichts zählt im echten Betrieb."),
           okLabel: tt("Einschalten") })) { setBusy6(false); return; }
-        const r = await globalDemoAktivieren("Administrator", "master");
+        const r = await globalDemoAktivieren(wer, "master");
         toast && toast(tt("Globale Demo AN — Momentaufnahme erstellt") + ` (${r.kopiert})`);
       }
       setBump((b) => b + 1);
@@ -532,7 +550,11 @@ export default function DiagnoseView(props) {
     })) return;
     setBusy6(true);
     try {
-      const r = await werksReset("Administrator", "master");
+      // 03.09.2026 — Q3 bis : même source de nom que les quatre autres
+      // boutons d'administration (voir `adminName`, l.361). Un Werksreset
+      // est l'acte le moins réversible de l'app : sa ligne de journal doit
+      // pouvoir dire QUI, pas seulement « Administrator ».
+      const r = await werksReset(adminName() || "Administrator", "master");
       toast && toast(tt("Werksreset ausgeführt ✓ — Backup:") + " " + r.backup);
       setBump((b) => b + 1);
     } catch (e) { toast && toast(e.message, "err"); }

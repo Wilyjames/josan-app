@@ -10,6 +10,8 @@
 //   "dispo"          → tous les profils Disposition actifs (tronc commun ;
 //                      le repli de clic reste côté client — sicheresZiel)
 //   "dispo:<drole>"  → profils Disposition actifs dont drole/droles ∋ <drole>
+//   "konto:<id>"     → LE seul profil actif dont profiles.id = <id> (Q21,
+//                      03.09.2026 — l'adresse d'UN compte nommé)
 //
 // Confiance : tout profil AUTHENTIFIÉ et AKTIV peut émettre (parité exacte
 // avec la cloche KV actuelle — outil interne). Longueurs bornées.
@@ -32,6 +34,25 @@ const PRIOS = ["info", "wichtig", "kritisch"];
 // au SEUIL (`hoch` → `wichtig`), jamais chez l'émetteur : les producteurs
 // continuent d'écrire `hoch` (Wortlaut 173, « INCHANGÉ »).
 const prioNorm = (p: string) => (p === "hoch" ? "wichtig" : p);
+
+// 03.09.2026 (Q21) — LA CINQUIÈME FORME D'ADRESSE, CÔTÉ SERVEUR.
+// Le client la connaît depuis ce matin (src/modules/notifications/logic.js :
+// KONTO_PRAEFIX / istKontoZiel / kontoAdresse, et `passtZuWho` la lit AVANT
+// les deux régimes de service). Cette porte-ci, elle, la renvoyait en
+// `400 an: unbekanntes Format` — repository.js l.912 nommait la limite :
+// « un avis konto:<id> n'est PAS encore miroité dans la table ». Tant que
+// `v2:read_from` lit le KV personne ne perd rien ; le jour de la bascule,
+// c'est ici que l'avis se serait perdu. Miroir EXACT de `ma:<id>` — une
+// colonne d'égalité, rien d'autre : là `mitarbeiter_id`, ici `id`, la clé
+// primaire de `profiles` (= auth.users.id), celle que `saveRollen` manipule.
+const KONTO_PRAEFIX = "konto:";
+// `profiles.id` est de type `uuid` (baseline l.110) : une valeur qui n'en a
+// pas la forme ne rend pas une liste vide, elle fait ÉCHOUER la requête
+// (Postgres 22P02) et l'appelant lirait un 500 « le serveur est cassé » là
+// où la faute est dans l'adresse. On la nomme donc en 400, avec son propre
+// mot pour que le triage des logs ne la confonde pas avec un format inconnu.
+// (À retirer le jour où `profiles.id` cesserait d'être un uuid.)
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
@@ -57,7 +78,20 @@ Deno.serve(async (req) => {
 
     // ---- Routage an: → profils destinataires ----
     let q = admin.from("profiles").select("id").eq("aktiv", true);
-    if (an.startsWith("ma:")) {
+    // 03.09.2026 (Q21) — l'adresse personnelle passe EN PREMIER, comme dans
+    // `passtZuWho` : elle ne se lit ni comme un profil Dispo ni comme un
+    // Mitarbeiter, et le rôle du compte visé n'entre pas en compte (le seul
+    // filtre commun, `aktiv`, reste — un compte désactivé ne peut plus ouvrir
+    // la cloche, lui écrire ne préviendrait personne).
+    if (an.startsWith(KONTO_PRAEFIX)) {
+      const kontoId = an.slice(KONTO_PRAEFIX.length);
+      // `konto:` NU = faute d'émetteur, pas une diffusion : sans ce garde-fou
+      // un préfixe vide serait une adresse valide (côté client `istKontoZiel`
+      // le refuse déjà — même refus des deux côtés).
+      if (!kontoId) return json({ error: "an: unbekanntes Format" }, 400);
+      if (!UUID_RE.test(kontoId)) return json({ error: "an: unbekannte Konto-Id" }, 400);
+      q = q.eq("id", kontoId);
+    } else if (an.startsWith("ma:")) {
       const ziel = an.slice(3);
       q = ziel === "*" ? q.eq("role", "mitarbeiter") : q.eq("mitarbeiter_id", ziel);
     } else if (an === "dispo") {

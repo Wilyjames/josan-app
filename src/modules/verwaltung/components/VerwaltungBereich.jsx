@@ -708,6 +708,36 @@ function UrlaubTab({ vw, mitarbeiter, toast }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [vw.urlaubKonto]);
 
+  // 03.09.2026, Q22 (moitié ÉCRAN) — LA PREMIÈRE LECTURE D'UNE FICHE OUVRE LA
+  // POCHE. La coupe au 31.12 (Q13) range les jours de l'autre année dans
+  // `konto.genommenJahre`, « prêts à être repris quand le compte passera à
+  // cette année-là ». Le formulaire (`urlaubSpeichern`) faisait ce passage ;
+  // une fiche qu'on OUVRE sans rien saisir, elle, restait sur l'année d'avant
+  // et affichait un solde trop GÉNÉREUX — six jours de congé pris invisibles,
+  // donc de l'argent. On appelle donc la porte de première lecture AVANT
+  // d'afficher le solde, UNE seule fois par fiche et par année (marque en
+  // mémoire) ; le repository est idempotent (il n'écrit — et ne trace — rien
+  // quand il n'y a pas de poche pour l'année visée), la marque évite en plus
+  // l'aller-retour réseau à chaque rafraîchissement.
+  const uebernahmeGemacht = useRef(new Set());
+  // La reprise a-t-elle ÉCHOUÉ pour cette fiche ? Alors on cesse d'annoncer un
+  // solde qui arrive : on remontre les chiffres tels quels (l'état d'avant),
+  // plutôt que trois points qui ne finiraient jamais.
+  const [uebernahmeFehler, setUebernahmeFehler] = useState({});
+  useEffect(() => {
+    const jahr = now.getFullYear();
+    const k = dossierMa ? vw.urlaubKonto[dossierMa] : null;
+    if (!k || !(+k.jahr > 0) || +k.jahr >= jahr) return;
+    const marke = `${dossierMa}:${jahr}`;
+    if (uebernahmeGemacht.current.has(marke)) return;
+    uebernahmeGemacht.current.add(marke);
+    if (!vw.urlaubJahrUebernehmen) return;
+    const maId = dossierMa;
+    vw.urlaubJahrUebernehmen(maId, jahr, (verlaufAkteur() && verlaufAkteur().name) || "System")
+      .catch(() => setUebernahmeFehler((s) => ({ ...s, [maId]: true })));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dossierMa, vw.urlaubKonto]);
+
   const start = (m) => {
     const k = vw.urlaubKonto[m.id] || { anspruch: "", genommen: "", uebertrag: "", jahr: now.getFullYear() };
     // n°64 (04.08) : droit dérivé du contrat — Vollzeit 24 / Teilzeit 12 —
@@ -771,6 +801,14 @@ function UrlaubTab({ vw, mitarbeiter, toast }) {
               .sort((a, b) => String(b.erstellt || "").localeCompare(String(a.erstellt || "")));
             const chip = (st) => st === "genehmigt" ? "gruen" : st === "abgelehnt" ? "rot"
               : st === "storniert" ? "grau" : "orange";
+            // 03.09.2026, Q22 — tant que la reprise d'année court, le compte
+            // porte ENCORE les chiffres de l'année d'avant : on ne montre pas
+            // un solde qu'on sait faux, on dit qu'il arrive. La condition se
+            // DÉRIVE du compte lui-même (pas d'un drapeau qu'un effet poserait
+            // après coup) : elle est donc vraie DÈS le premier rendu, avant
+            // même que la porte de première lecture ait répondu.
+            const wartet = +k.jahr > 0 && +k.jahr < now.getFullYear()
+              && !!vw.urlaubJahrUebernehmen && !uebernahmeFehler[m.id];
             return (<>
               {/* n°64 : le droit vient du CONTRAT tant que personne n'a saisi
                   d'Anspruch à la main — et il compte dans le solde, pas
@@ -782,16 +820,20 @@ function UrlaubTab({ vw, mitarbeiter, toast }) {
                     Nachweis du même homme comptait moins de jours. Deux écrans,
                     deux vérités sur un droit du salarié — le tableau et la
                     fiche lisent maintenant le même effectif. */}
-                <span>{tt("Genommen")}: <b>{gen.effektiv}</b>
-                  {gen.verdraengt > 0 && <span className="kf-chip" style={{ marginLeft: 6 }}
+                <span>{tt("Genommen")}: <b>{wartet ? "…" : gen.effektiv}</b>
+                  {!wartet && gen.verdraengt > 0 && <span className="kf-chip" style={{ marginLeft: 6 }}
                     title={gen.tage.map((t) => t.tag + " → " + t.statt).join(" · ")}>
                     {tt("gebucht")} {gen.gebucht} · −{gen.verdraengt} {tt("verdrängt")}</span>}</span>
                 <span>{tt("Übertrag")}: <b>{k.uebertrag ?? "—"}</b></span>
                 {/* n°215 : même règle qu'au tableau — un solde sans droit
                     connu se dit « — », il ne s'invente pas en négatif. */}
-                <span>{tt("Rest")}: <b>{(() => { const r = urlaubRestAnzeige(k, now, std, belegt);
+                <span>{tt("Rest")}: <b>{wartet ? "…" : (() => { const r = urlaubRestAnzeige(k, now, std, belegt);
                   return r.unbekannt ? "—" : r.wert; })()}</b></span>
               </div>
+              {/* 03.09.2026, Q22 — le passage d'année est un FAIT, pas un
+                  chargement muet : l'écran le nomme le temps qu'il dure. */}
+              {wartet && <div className="hint" style={{ marginTop: 4 }}>
+                {tt("Jahreswechsel wird übernommen — der Saldo erscheint gleich.")}</div>}
               {!meine.length && <div className="hint" style={{ marginTop: 6 }}>{tt("Noch kein Urlaubsantrag dieses Mitarbeiters.")}</div>}
               {meine.map((a) => (
                 <div key={a.id} className="kf-item" style={{ marginTop: 6 }}>

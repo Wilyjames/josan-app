@@ -16,6 +16,8 @@ import { isoDay, dateLabel } from "../../../lib/dates.js";
 import { clean } from "../../../lib/format.js";
 import { problemSchichten } from "../../../lib/woche.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
+// 03.09.2026 — Q7 bis : l'acteur de session, pour NOMMER qui tranche un Ziel.
+import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { useKoordination } from "../hooks.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 import KraftstoffAbweichungen from "../../kraftstoff/components/KraftstoffAbweichungen.jsx";
@@ -496,8 +498,18 @@ function ZieleTab({ ko, toast }) {
       toast && toast("✓ " + tt("Ziel gespeichert")); setForm(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
+  // 03.09.2026 — Q7 bis : LE POINT D'APPEL SE NOMME.
+  // `zielStatus` accepte `wer` depuis le matin (repository.js) et AUCUN
+  // appelant ne le passait : « offen → erreicht » — la ligne que la GF relit
+  // au trimestre pour juger une Abteilung — arrivait au journal sans auteur
+  // explicite. On passe la PERSONNE de la session (`verlaufAkteur().name`),
+  // jamais le rôle : « Teamleiter » est un rôle, pas quelqu'un (n°159), et
+  // `logEreignis` remplirait de toute façon la colonne « rôle » lui-même.
+  // Quand la session n'a pas de nom, on passe `null` — on n'invente pas un
+  // auteur, et le repli de session (n°159) reste le dernier mot.
   const setStatus = async (id, status) => {
-    try { await ko.zielStatus({ id, status }); } catch (e) { toast && toast(tt(e.message), "err"); }
+    const wer = (verlaufAkteur() && verlaufAkteur().name) || null;
+    try { await ko.zielStatus({ id, status, wer }); } catch (e) { toast && toast(tt(e.message), "err"); }
   };
 
   return (

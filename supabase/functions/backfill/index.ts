@@ -500,6 +500,10 @@ Deno.serve(async (req) => {
       const aktive = (profsAlle || []).filter((p: any) => p.aktiv !== false);
       // Réplique de passtZuWho (routage strict Wortlaut 17.07).
       const zielProfile = (an: string) => {
+        // 03.09.2026 (Q21) — la cinquieme forme d adresse, konto:<id> : le seul
+        // compte dont profiles.id correspond, comme dans notify/index.ts et
+        // passtZuWho. Sans elle, le rejeu du backfill perdait l avis en silence.
+        if (an.startsWith("konto:")) return aktive.filter((p: any) => p.id === an.slice(6));
         if (an === "ma:*") return aktive.filter((p: any) => p.role === "mitarbeiter");
         if (an.startsWith("ma:")) return aktive.filter((p: any) => p.mitarbeiter_id === an.slice(3));
         if (an === "dispo") return aktive.filter((p: any) => p.role === "disposition");

@@ -126,16 +126,30 @@
 //    (3) la phrase du panneau suit le fait : « Wer die App gerade offen hat,
 //        sieht die Aenderung beim naechsten Wechsel des Bildschirms. »
 //
-//  CE QUI RESTE DEBOUT, et pourquoi. La preuve ③ (prevenir l'interesse) tient
-//  toujours : il n'existe pas d'adresse par COMPTE dans `passtZuWho`
+//  CE QUI RESTAIT DEBOUT, et pourquoi. La preuve ③ (prevenir l'interesse)
+//  tenait encore : il n'existait pas d'adresse par COMPTE dans `passtZuWho`
 //  ('dispo', 'dispo:<drole>', 'ma:*', 'ma:<id>'), et l'agent « notifications »
-//  n'exporte pas `rechtEntzogenNotif`. Q20 le dit : « sinon tu le nommes dans
-//  offen ». C'est fait ; le it.fails reste.
+//  n'exportait pas `rechtEntzogenNotif`. Q20 le disait : « sinon tu le nommes
+//  dans offen ». C'etait fait ; le it.fails restait.
+//
+//  ------------------------------------------------------------
+//  03.09.2026, MATIN (suite) — ③ TOMBE A SON TOUR : WILFRID A TRANCHE Q21.
+//  La cinquieme forme d'adresse `konto:<id>` est posee (notifications/logic.js,
+//  `istKontoZiel` / `kontoAdresse` / `passtZuWho`) et le payload
+//  `rechtEntzogenNotif` existe (notifications/ereignisse.js). Il ne manquait
+//  qu'un APPELANT : `saveRollen` sonne desormais UNE cloche par droit RETIRE
+//  (vorher moins nachher), apres l'ecriture et apres la trace n158. Les trois
+//  preuves du banc sont donc vertes ; il ne mesure plus une question ouverte,
+//  il garde une decision rendue.
 //  ------------------------------------------------------------
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { SCHREIB_BEREICHE, darfSchreiben, DISPO_ALLOW, KEIN_PROFIL, ansichtenVon, startAnsicht } from "../lib/roles.js";
+// 03.09.2026 (Q21) — la preuve ③ ne mesure plus un manque : elle mesure la
+// cloche qui le comble, et son ADRESSE. On appelle donc la vraie fonction.
+import { rechtEntzogenNotif } from "../modules/notifications/ereignisse.js";
+import { istKontoZiel, passtZuWho } from "../modules/notifications/logic.js";
 
 const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
 // 03.09.2026 — le portail d'entrée : c'est LUI qui relit les droits, et sa
@@ -304,16 +318,69 @@ describe("R06 · A12 — l'effet d'un retrait de droit", () => {
     expect(APP).toContain("if(routedRef.current||!account)return;");
   });
 
-  it.fails("③ le retrait est signalé à l'intéressé, il ne se découvre pas au hasard", () => {
-    // La maison a une cloche (`meldungsDienst`) et elle sait viser un
-    // profil ; le changement de droits ne l'emprunte pas.
-    //
-    // 03.09.2026 — mesuré : « viser un profil » est justement le
-    // problème. `passtZuWho` ne connaît que 'dispo', 'dispo:<drole>',
-    // 'ma:*' et 'ma:<id>' ; un compte Dispo n'a pas d'adresse à lui.
-    // Prévenir par `dispo:lohn` préviendrait les 1..n porteurs du profil
-    // ET l'Administrator. Il manque une adresse par COMPTE — décision
-    // d'architecture portée à Wilfrid (question B).
+  // ------------------------------------------------------------
+  //  03.09.2026, MATIN — ③ SE RETOURNE EN it(), PARCE QUE Q21 A ÉTÉ TRANCHÉE.
+  //
+  //  L'ancienne rédaction (conservée ci-dessous en récit) mesurait un MANQUE :
+  //  « la maison a une cloche et elle sait viser un profil ; le changement de
+  //  droits ne l'emprunte pas » — et la relecture du 03.09 avait chiffré
+  //  pourquoi la réparation était bloquée : `passtZuWho` ne connaissait que
+  //  'dispo', 'dispo:<drole>', 'ma:*' et 'ma:<id>'. Un compte Dispo n'avait
+  //  pas d'adresse à lui ; prévenir par `dispo:lohn` aurait prévenu les 1..n
+  //  porteurs du profil ET l'Administrator — l'inverse de ce qu'on veut dire.
+  //
+  //  Q21 a posé les deux pièces qui manquaient : la CINQUIÈME forme d'adresse
+  //  `konto:<id>` (notifications/logic.js) et le payload `rechtEntzogenNotif`
+  //  (notifications/ereignisse.js). Il ne restait qu'un appelant : `saveRollen`
+  //  l'a. La preuve ne mesure donc plus un manque — elle mesure la cloche, son
+  //  adresse, et le fait qu'elle ne sonne QUE pour un droit RETIRÉ.
+  // ------------------------------------------------------------
+  it("③ le retrait est signalé à l'intéressé, il ne se découvre pas au hasard", () => {
+    // (1) `saveRollen` emprunte bien la cloche — l'assertion d'origine, mot
+    //     pour mot, pour que le retournement se lise sans interprétation.
     expect(SAVE_ROLLEN).toMatch(/meldungsDienst|notification|melde/i);
+    // (2) …et c'est la cloche de Q21, pas une autre.
+    expect(APP).toContain("rechtEntzogenNotif");
+    expect(SAVE_ROLLEN).toContain("rechtEntzogenNotif({");
+    expect(SAVE_ROLLEN).toContain("kontoId:ziel.id");
+    expect(SAVE_ROLLEN).toContain("notificationsRepository.sende(n)");
+    // (3) elle sonne pour ce qui est RETIRÉ (vorher moins nachher), jamais
+    //     pour un droit AJOUTÉ : la question posée est « qu'est-ce que je
+    //     perds ». L'AVANT est capturé avant l'écriture, sinon il n'existerait
+    //     plus au moment de le comparer.
+    expect(SAVE_ROLLEN).toContain("const entzogen=altListe.filter(d=>!rollenSel.includes(d));");
+    expect(SAVE_ROLLEN).toContain("const altListe=droleListe(rollenEdit);");
+    // …et `alt`, la capture que le banc n°169 ⑥ épingle, n'a pas bougé d'un
+    // mot : ce banc-là découpe le handler au DERNIER `const ` avant l'appel
+    // admin, donc la ligne neuve se range AVANT elle, jamais entre elle et
+    // `callAdmin`. Deux gardes qui se croisent sans se gêner, et on le mesure.
+    expect(SAVE_ROLLEN).toContain('const ziel=rollenEdit, alt=droleListe(rollenEdit).join(", ");');
+    expect(SAVE_ROLLEN.indexOf("const altListe=droleListe(rollenEdit);"))
+      .toBeLessThan(SAVE_ROLLEN.indexOf("const ziel=rollenEdit, alt="));
+    expect(SAVE_ROLLEN.indexOf("const altListe=droleListe(rollenEdit);"))
+      .toBeLessThan(SAVE_ROLLEN.indexOf('callAdmin({action:"setDroles"'));
+    // (4) le domaine d'écriture n'est nommé que s'il est VRAIMENT perdu — un
+    //     profil restant peut encore l'ouvrir.
+    expect(SAVE_ROLLEN).toContain("darfSchreiben(b,d,srMatrix)&&!rollenSel.some(r=>darfSchreiben(b,r,srMatrix))");
+    // (5) après l'écriture ET après la trace n158 : une cloche perdue se
+    //     rattrape, un enregistrement annulé par une cloche, non.
+    expect(SAVE_ROLLEN.indexOf('aktion:"rollen_geaendert"'))
+      .toBeLessThan(SAVE_ROLLEN.indexOf("rechtEntzogenNotif({"));
+    expect(SAVE_ROLLEN).toContain('.catch(e=>console.warn("[rollen] notification",e))');
+  });
+
+  it("③ — l'avis va au COMPTE, pas aux 1..n porteurs du profil", () => {
+    const n = rechtEntzogenNotif({ kontoId: "KTO-7", name: "Anna Weber",
+      drole: "Lohnbuchhaltung", bereich: "Monatsabschluss", wer: "Wilfrid" });
+    expect(istKontoZiel(n.an), "la cinquième forme d'adresse").toBe(true);
+    expect(n.an).toBe("konto:KTO-7");
+    // L'intéressée le reçoit…
+    expect(passtZuWho(n, { art: "dispo", drole: "lohn", kontoId: "KTO-7" })).toBe(true);
+    // … son collègue du MÊME profil, non — c'est tout l'objet de Q21.
+    expect(passtZuWho(n, { art: "dispo", drole: "lohn", kontoId: "KTO-9" })).toBe(false);
+    // … et l'Administrator, qui voit pourtant TOUT le trafic Dispo, non plus.
+    expect(passtZuWho(n, { art: "dispo", drole: "master" })).toBe(false);
+    // `kritisch` : elle ne se perd pas dans un défilement de cloche.
+    expect(n.prioritaet).toBe("kritisch");
   });
 });

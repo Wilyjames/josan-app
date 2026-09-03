@@ -92,7 +92,20 @@ export function ohneLohnTeil(sd) {
 }
 
 /** Fusion pour la LECTURE : la clé de paie fait foi ; le blob est le repli
- *  tant que la migration de données n'a pas couru (garde-fou ③). */
+ *  tant que la migration de données n'a pas couru (garde-fou ③).
+ *
+ *  03.09.2026 (Q15) — ELLE NE CONNAÎT PAS LE PROFIL, ET C'EST TENU. La
+ *  question « la fusion doit-elle refuser les taux à qui n'y a pas droit ? »
+ *  est tranchée NON : `20260903091000_q15_lohnsatz_select.sql` a donné à
+ *  `state:lohnsaetze` sa permission à elle (`lohnsatz.select`, aux trois
+ *  métiers de la paie), donc la RLS rend zéro ligne à qui n'y a pas droit et
+ *  `ls` arrive à `null` — il n'y a rien à recopier. Un garde posé ICI
+ *  couperait au contraire pour TOUT LE MONDE : `stammdatenLesen` part d'un
+ *  `useEffect` fermé sur `[]` (App.jsx l.623) quand `session` vaut encore
+ *  `null` (l.375), et la première sauvegarde du Lohnmanager déposerait alors
+ *  `lohnTeil({}) === {}` sur la clé — la disparition silencieuse d'un salaire
+ *  que le garde-fou ② existe pour empêcher. Mesuré au banc
+ *  `src/__tests__/agenten-rollen-lohnsaetze-am-netz.test.js` (③). */
 export function verschmelzen(sd, ls) {
   if (sd == null && ls == null) return null;
   const out = { ...(sd || {}) };

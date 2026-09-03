@@ -319,11 +319,15 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     // n°230 / TEST 48). Divergence → constat au journal ; l'export part
     // quand même (le témoin n'est pas une porte).
     try {
+      // 03.09.2026 (Q6) — on remet à la sentinelle les LIGNES de l'homme, plus
+      // leur total : elle seule sait laisser dehors 2000 (Abzüge) et 2001
+      // (Rundung). Sommer ici comptait les retenues, donc un constat
+      // `lohn_cent` à chaque export pour chaque homme qui a une avance.
       const jeMann = {};
-      for (const z of datevZeilen(resA, sd)) jeMann[z.name] = (jeMann[z.name] || 0) + z.betrag;
+      for (const z of datevZeilen(resA, sd)) (jeMann[z.name] = jeMann[z.name] || []).push(z);
       for (const A of resA.rows)
         meldeLohnDivergenz({ name: A.name, monat: mk, brutto: A.brutto,
-          summeZeilen: jeMann[A.name] || 0, quelle: "csvDatev" });
+          zeilen: jeMann[A.name] || [], quelle: "csvDatev" });
     } catch { /* témoin */ }
     const datei = lohnDateiname("DATEV_Lohn", "monat", mk);
     ladeCsv(datei, csvDatev(resA, sd, abschlussSatz));

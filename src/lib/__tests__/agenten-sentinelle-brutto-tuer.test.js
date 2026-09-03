@@ -17,9 +17,12 @@
 //
 //  Les `it.fails` prouvent un défaut : ils PASSENT tant que le défaut
 //  vit, ils DEVIENNENT ROUGES le jour où il est réparé — et ce jour-là
-//  on les retourne en `it()`. Il en reste UN ici : le câblage du point
-//  d'appel (LohnBereich.jsx) somme encore toutes les lignes lui-même ;
-//  il n'appartient pas à cet agent (voir `offen`).
+//  on les retourne en `it()`.
+//  03.09.2026 — IL N'EN RESTE PLUS : le dernier (⑧, le câblage du point
+//  d'appel) est réparé. `LohnBereich.jsx` ne somme plus les lignes
+//  lui-même ; il groupe les lignes DATEV par homme et les remet à la
+//  sentinelle, qui seule sait en retirer 2000 et 2001. ⑧ est retourné en
+//  `it()` et ⑨ mesure le câblage sur un mois à deux hommes.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
@@ -113,8 +116,9 @@ describe("agents · Sentinelle Q6 — les Lohnarten brutes, et elles seules", ()
 
   it("⑤ l'appelant qui somme lui-même est pris tel quel — la sentinelle n'invente rien", () => {
     // Compatibilité : sans `zeilen`, plus rien n'est retirable ; le nombre
-    // donné est comparé mot pour mot. C'est le régime du point d'appel qui
-    // n'est pas encore recâblé — il doit rester lisible, pas silencieux.
+    // donné est comparé mot pour mot. 03.09.2026 — plus AUCUN point d'appel
+    // de l'app n'est dans ce régime ; il reste pour l'appelant du dehors (ou
+    // de demain) qui n'a qu'un total : mieux vaut lisible que silencieux.
     expect(pruefeLohnCent({ brutto: 200, summeZeilen: 193.02 })).toBe(true);
     expect(pruefeLohnCent({ brutto: 200, summeZeilen: 200 })).toBe(false);
     // `zeilen` gagne quand les deux sont donnés : la sentinelle somme.
@@ -141,14 +145,48 @@ describe("agents · Sentinelle Q6 — KETTE : la porte DATEV donne-t-elle ses li
     for (const la of ABZUG_LOHNARTEN) expect(src).toContain(`lohnart: ${la},`);
   });
 
-  it.fails("⑧ DÉFAUT VIVANT : le point d'appel somme encore TOUTES les lignes lui-même", () => {
-    // LohnBereich.jsx:322-326 fait `jeMann[z.name] += z.betrag` sur toutes
-    // les lignes, retenues comprises, puis passe `summeZeilen`. Tant que
-    // c'est le cas, la décision Q6 est posée mais pas CÂBLÉE — l'export
-    // réel continue d'inscrire un constat par homme qui a une avance.
-    // Le fichier n'appartient pas à cet agent (voir `offen`) : le jour où
-    // il passe `zeilen`, ce test devient ROUGE et se retourne en `it()`.
+  it("⑧ RÉPARÉ : le point d'appel remet ses LIGNES, il ne somme plus rien", () => {
+    // AVANT (défaut prouvé par cet `it.fails` jusqu'au 03.09.2026) :
+    // LohnBereich.jsx faisait `jeMann[z.name] += z.betrag` sur TOUTES les
+    // lignes, retenues comprises, puis passait `summeZeilen` — la décision
+    // Q6 était posée dans la bibliothèque mais pas CÂBLÉE, et l'export réel
+    // continuait d'inscrire un constat par homme qui a une avance.
+    // APRÈS : il groupe les lignes DATEV par homme et les remet telles
+    // quelles ; c'est la sentinelle qui retire 2000 et 2001.
     const jsx = SRC("../../modules/lohn/components/LohnBereich.jsx");
     expect(jsx).toMatch(/meldeLohnDivergenz\(\{[^}]*zeilen:/s);
+    expect(jsx, "plus de total pré-calculé").not.toMatch(/meldeLohnDivergenz\(\{[^}]*summeZeilen:/s);
+    expect(jsx, "les lignes sont groupées, pas additionnées")
+      .toMatch(/for \(const z of datevZeilen\([^)]*\)\)[^;]*\.push\(z\)/);
+  });
+
+  it("⑨ LE CÂBLAGE MESURÉ : deux hommes, une avance, un vrai écart", async () => {
+    // Le risque propre au point d'appel n'est pas la soustraction (⑧ le
+    // dit) : c'est le GROUPEMENT. Un mois porte plusieurs hommes, et les
+    // lignes arrivent à plat — mélanger deux hommes ferait parler le mauvais.
+    const res = {
+      monat: "2026-08",
+      rows: [
+        { name: "P-CABLE-AVANCE", count: 0, netMin: 0, grund: 0, zuschlagSum: 0,
+          katJe: { urlaub: { kuerzel: "Urlaub", stunden: 10, summe: 200 } },
+          zuschlaege: {}, brutto: 200, abzuege: 6.98, rundung: 0 },
+        { name: "P-CABLE-ECART", count: 0, netMin: 0, grund: 0, zuschlagSum: 0,
+          katJe: { urlaub: { kuerzel: "Urlaub", stunden: 10, summe: 199.5 } },
+          zuschlaege: {}, brutto: 200, abzuege: 0, rundung: 0 },
+      ],
+    };
+    // La forme EXACTE du point d'appel (LohnBereich.jsx, geste `datev`).
+    const jeMann = {};
+    for (const z of datevZeilen(res, {})) (jeMann[z.name] = jeMann[z.name] || []).push(z);
+    for (const A of res.rows)
+      meldeLohnDivergenz({ name: A.name, monat: res.monat, brutto: A.brutto,
+        zeilen: jeMann[A.name] || [], quelle: "csvDatev" });
+    await ruhe();
+
+    const k = (await liesKonstate()).filter((x) => x.art === "lohn_cent");
+    expect(k, "un seul homme parle : celui qui a un vrai écart").toHaveLength(1);
+    expect(k[0].name).toBe("P-CABLE-ECART");
+    expect(k[0].summeZeilen).toBe(199.5);
+    expect(k[0].diff).toBe(0.5);
   });
 });

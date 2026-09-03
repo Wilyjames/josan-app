@@ -1,6 +1,10 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt": "Profil manquant — la clôture du mois se fait toujours sous un profil",
+    // 03.09.2026 — les 31 decisions de Wilfrid : chaines neuves rendues par les
+    // agents d implementation, posees par la session.
+    "Jahreswechsel wird übernommen — der Saldo erscheint gleich.": "Le changement d'année est repris — le solde apparaît dans un instant.",
     "Endgültig leeren": "Vider définitivement",
     "Büro-Stunden": "Heures de bureau",
     // 03.09.2026 — titres et mots que l ecran traduit au rendu (tt(n.titel), tt(k.grund)).
@@ -4640,6 +4644,10 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt": "Profile missing — the month is always closed under a profile",
+    // 03.09.2026 — les 31 decisions de Wilfrid : chaines neuves rendues par les
+    // agents d implementation, posees par la session.
+    "Jahreswechsel wird übernommen — der Saldo erscheint gleich.": "Year change is being carried over — the balance will appear shortly.",
     "Endgültig leeren": "Empty permanently",
     "Büro-Stunden": "Office hours",
     // 03.09.2026 — titres et mots que l ecran traduit au rendu (tt(n.titel), tt(k.grund)).
@@ -9281,6 +9289,10 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt": "Profil eksik — ay kapanışı her zaman bir profil altında yapılır",
+    // 03.09.2026 — les 31 decisions de Wilfrid : chaines neuves rendues par les
+    // agents d implementation, posees par la session.
+    "Jahreswechsel wird übernommen — der Saldo erscheint gleich.": "Yıl geçişi devralınıyor — bakiye birazdan görünecek.",
     "Endgültig leeren": "Kalıcı olarak boşalt",
     "Büro-Stunden": "Ofis saatleri",
     // 03.09.2026 — titres et mots que l ecran traduit au rendu (tt(n.titel), tt(k.grund)).
@@ -13922,6 +13934,10 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt": "Brak profilu — zamknięcie miesiąca zawsze odbywa się pod profilem",
+    // 03.09.2026 — les 31 decisions de Wilfrid : chaines neuves rendues par les
+    // agents d implementation, posees par la session.
+    "Jahreswechsel wird übernommen — der Saldo erscheint gleich.": "Przeniesienie na nowy rok trwa — saldo pojawi się za chwilę.",
     "Endgültig leeren": "Opróżnij trwale",
     "Büro-Stunden": "Godziny biurowe",
     // 03.09.2026 — titres et mots que l ecran traduit au rendu (tt(n.titel), tt(k.grund)).
@@ -18563,6 +18579,10 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt": "Profil lipsă — închiderea lunii se face întotdeauna sub un profil",
+    // 03.09.2026 — les 31 decisions de Wilfrid : chaines neuves rendues par les
+    // agents d implementation, posees par la session.
+    "Jahreswechsel wird übernommen — der Saldo erscheint gleich.": "Trecerea în anul nou se preia — soldul apare imediat.",
     "Endgültig leeren": "Golește definitiv",
     "Büro-Stunden": "Ore de birou",
     // 03.09.2026 — titres et mots que l ecran traduit au rendu (tt(n.titel), tt(k.grund)).

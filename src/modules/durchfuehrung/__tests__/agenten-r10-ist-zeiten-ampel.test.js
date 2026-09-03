@@ -32,9 +32,20 @@
 //  `DurchfuehrungBoard.jsx` l.180 lui passe la table `ist` que l'écran tient
 //  déjà en main, et `legacy/App.jsx` l.1734 la lui donne (`ist={props.ist}`).
 //  Les preuves ci-dessous sont vertes, aucune n'est restée `it.fails`.
-//  Reste UNE surface, mesurée ce soir : le Wochenplan porte SA propre Ampel
-//  §5.2 (App.jsx l.3529-3553) et celle-là juge encore le réel sur l'horaire du
-//  PLAN. Hors propriété de cet agent — la preuve reste DEBOUT, plus bas.
+//  Restait UNE surface, mesurée ce soir-là : le Wochenplan porte SA propre
+//  Ampel §5.2 et celle-là jugeait encore le réel sur l'horaire du PLAN.
+//
+//  03.09.2026, matin — WILFRID TRANCHE (Q27, docs/AUTOPILOT/V10/
+//  ENTSCHEIDUNGEN-31-2026-09-03.md). La seconde surface est fermée, avec une
+//  DATE DE BASCULE : `export const ISTZEIT_PFLICHT_AB="2026-09-01"` (App.jsx
+//  l.2267). Avant elle, l'ancien contrôle de format survit mot pour mot —
+//  rendre l'exigence rétroactive repeindrait en rouge des mois de Schichten
+//  dont l'Ist-Zeit n'est plus saisissable et dont la paie est déjà payée, et
+//  une Ampel rouge sur du passé irréparable n'apprend qu'une chose : ignorer
+//  la couleur. À partir d'elle, il faut une Ist-Zeit en table `ist`, clé
+//  d'Einsatz de lib/woche.js, et de CHAQUE personne de la Schicht. La preuve
+//  qui restait DEBOUT se retourne donc ici : elle ne dit plus « le chip lit le
+//  plan », elle TIENT LA BASCULE — les deux côtés de la date.
 //
 //  R10 · A2 (un chiffre suivi de bout en bout), A11 (l'argent), A15 (entrée 109).
 // ============================================================
@@ -84,32 +95,80 @@ describe("R10 · A2 — KETTE : d'où vient l'heure que l'Ampel regarde", () => 
   });
 
   // ------------------------------------------------------------
-  //  DÉFAUT — 03.09.2026, R10 · A2 : LA MÊME QUESTION, UNE SECONDE SURFACE.
-  //  La réparation du 02.09 s'arrête à l'écran Durchführung. Le Kasten du
+  //  DÉFAUT RÉPARÉ — 03.09.2026, WILFRID TRANCHE (Q27). LA MÊME QUESTION,
+  //  SECONDE SURFACE, MAINTENANT FERMÉE.
+  //  La réparation du 02.09 s'arrêtait à l'écran Durchführung. Le Kasten du
   //  Wochenplan porte SA propre Abschluss-Ampel §5.2 (« ✔ Vollständig »,
-  //  legacy/App.jsx l.3529-3553), et celle-là pose encore la question du RÉEL
-  //  à l'horaire du PLAN :
-  //      l.3535  const zeitOk=/…\d{1,2}[:.]\d{2}-\d{1,2}[:.]\d{2}…/.test(D.uhrzeit||"")
-  //      l.3540  zeitenErfasst:zeitOk
-  //  MESURÉ. Entrée : un jour PASSÉ, `D.uhrzeit = "07:00-15:00"`, des gens
-  //  `gemeldet`, et PAS UNE seule Ist-Zeit saisie (table `ist` vide).
-  //  Sortie actuelle : zeitOk = true ⇒ zeitenErfasst = true ⇒ Ampel VERTE,
-  //  « Schicht ist vollständig ». Sortie attendue (Q21, décision de Wilfrid
-  //  des 245) : le point ROUGE « Ist-Zeiten fehlen — die Schicht zählt sonst
-  //  0 Stunden ». La donnée manquante est à portée de main : `PlanEdit`
-  //  (l.2153) reçoit déjà la prop `ist`, et la clé est celle que la paie
-  //  emploie — `${week.tag}_${bi}_${d}_${pi}` (lib/woche.js l.335).
-  //  HORS PROPRIÉTÉ de cet agent (src/legacy/App.jsx n'est pas dénoncé par ce
-  //  banc et 41 agents y passent la même nuit) : la preuve reste DEBOUT et se
-  //  retournera le jour où ce chip ira lire le réel.
+  //  legacy/App.jsx, PlanEdit), et celle-là posait la question du RÉEL à
+  //  l'horaire du PLAN : `const zeitOk=/…/.test(D.uhrzeit||"")` puis
+  //  `zeitenErfasst:zeitOk`.
+  //  MESURÉ ALORS. Entrée : un jour PASSÉ, `D.uhrzeit = "07:00-15:00"`, des
+  //  gens `gemeldet`, PAS UNE seule Ist-Zeit saisie (table `ist` vide).
+  //  Sortie : zeitOk = true ⇒ Ampel VERTE, « Schicht ist vollständig ».
+  //  CE QUE LA DÉCISION A CÂBLÉ. L'ancien contrôle garde son nom propre —
+  //  `formatOk`, le format de la case `uhrzeit`, inchangé mot pour mot — et ne
+  //  répond PLUS seul à la question du réel :
+  //      const istPflicht=!!dd&&isoDay(dd)>=ISTZEIT_PFLICHT_AB;
+  //      const zeitOk=istPflicht?(formatOk&&istAlleErfasst):formatOk;
+  //  `istAlleErfasst` va chercher le relevé RÉEL dans la table `ist`, à la clé
+  //  que la paie emploie (`${week.tag}_${bi}_${d}_${pi}`, lib/woche.js), et
+  //  l'exige de CHAQUE personne de la Schicht — deux hommes dehors dont un
+  //  seul a déclaré ses heures, c'est une Schicht dont le réel est incomplet
+  //  et dont la paie du second vaudrait 0.
+  //  LA PREUVE SE RETOURNE ET GARDE SON GESTE : elle mesurait « le chip lit le
+  //  plan », elle mesure « le chip lit le réel À PARTIR DE LA DATE, et le plan
+  //  seul avant ». Le côté ancien compte autant que le neuf : c'est lui qui
+  //  empêche de repeindre en rouge des mois déjà payés.
   // ------------------------------------------------------------
-  it.fails("DÉFAUT — le chip §5.2 du Wochenplan juge encore le réel sur l'horaire du PLAN", () => {
+  it("RÉPARÉ — le chip §5.2 du Wochenplan ne juge plus le réel sur le seul horaire du PLAN", () => {
     const app = lies("../../../legacy/App.jsx");
-    expect(app, "le Kasten répond « Ist-Zeiten erfasst ? » avec le format de D.uhrzeit")
-      .not.toContain("zeitenErfasst:zeitOk");
+    // La bascule est NOMMÉE et exportée : un seuil de date ne se devine pas
+    // dans une comparaison en ligne, il se cite.
+    expect(app).toContain('export const ISTZEIT_PFLICHT_AB="2026-09-01";');
+    expect(app).toContain("const istPflicht=!!dd&&isoDay(dd)>=ISTZEIT_PFLICHT_AB;");
+    // L'ancien contrôle survit — sous son vrai nom, et il ne SUFFIT plus.
+    expect(app).toContain('const formatOk=/^\\s*\\d{1,2}[:.]\\d{2}\\s*-\\s*\\d{1,2}[:.]\\d{2}\\s*$/.test(D.uhrzeit||"");');
+    expect(app).toContain("const zeitOk=istPflicht?(formatOk&&istAlleErfasst):formatOk;");
+    // Et la question du réel part vers la table `ist`, clé d'Einsatz de
+    // lib/woche.js — plus vers `D.uhrzeit`.
+    expect(app).toContain("const r=ist&&ist[`${week.tag}_${bi}_${d}_${pi}`];");
+    expect(app).toContain("return !!(r&&clean(r.von)&&clean(r.bis));});");
+    // L'ancienne ligne — le format seul, juste avant l'appel à l'Ampel —
+    // n'existe plus nulle part dans le fichier.
+    expect(app, "le Kasten répondait « Ist-Zeiten erfasst ? » avec le format de D.uhrzeit")
+      .not.toContain('const zeitOk=/^\\s*\\d{1,2}[:.]\\d{2}\\s*-\\s*\\d{1,2}[:.]\\d{2}\\s*$/.test(D.uhrzeit||"");');
   });
 
-  it("…et pourtant le dossier RÉEL est déjà en main dans ce composant (SAIN)", () => {
+  it("RÉPARÉ — la mesure du dossier, retournée : sans Ist-Zeit, le 03.09 rougit et le 31.08 non", () => {
+    const app = lies("../../../legacy/App.jsx");
+    // La date vient de la ligne que l'écran exécute, pas d'un chiffre recopié
+    // ici : App.jsx ne s'importe pas dans un banc (src/supabase.js touche
+    // `window` dès le chargement), on lit donc son texte réel.
+    const AB = (app.match(/export const ISTZEIT_PFLICHT_AB="([^"]+)";/) || [])[1];
+    expect(AB).toBe("2026-09-01");
+    // La règle du chip, isolée de React — mot pour mot la ligne `zeitOk`.
+    const zeitOk = (tag, formatOk, istAlleErfasst) =>
+      (tag >= AB ? (formatOk && istAlleErfasst) : formatOk);
+    // L'ENTRÉE DU DOSSIER : `D.uhrzeit = "07:00-15:00"` (format valide), des
+    // gens gemeldet, et la table `ist` vide.
+    const ampelAm = (tag, istAlleErfasst) => abschlussAmpel({
+      durchgefuehrt: true, statusGesetzt: true, teamErfasst: true,
+      zeitenErfasst: zeitOk(tag, true, istAlleErfasst),
+    });
+    // Avant la bascule : rien ne rougit rétroactivement.
+    expect(ampelAm("2026-08-31", false).ampel).toBe("gruen");
+    // À partir d'elle : le point ROUGE de §5.2, celui de ce dossier.
+    const heute = ampelAm("2026-09-03", false);
+    expect(heute.ampel).toBe("rot");
+    expect(heute.abschliessbar).toBe(false);
+    expect(heute.punkte.map((p) => p.was))
+      .toContain("Ist-Zeiten fehlen — die Schicht zählt sonst 0 Stunden");
+    // Et la condition se REMPLIT : un relevé réel rend la Schicht clôturable.
+    // Sans ce sens-là, « rouge » ne serait qu'un mur.
+    expect(ampelAm("2026-09-03", true).ampel).toBe("gruen");
+  });
+
+  it("…et le dossier RÉEL est bien en main dans ce composant (SAIN)", () => {
     const app = lies("../../../legacy/App.jsx");
     // `PlanEdit` reçoit la table `ist` en prop — celle-là même que la paie relit.
     expect(app).toMatch(/function PlanEdit\(\{[^}]*\bist\b/);

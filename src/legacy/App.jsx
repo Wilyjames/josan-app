@@ -71,7 +71,7 @@ import { NotificationBell, PushOptIn } from "../modules/notifications/index.js";
 import { notificationsRepository, seedeDemoNotifications } from "../modules/notifications/repository.js";
 import { KRANK_IM_URLAUB_EMPFAENGER, urlaubstageImKrank, antragStatusMeldung } from "../modules/abwesenheit/logic.js";
 import AbwesenheitWaechter from "../modules/abwesenheit/components/AbwesenheitWaechter.jsx";
-import { stornoNotifikationen, materialGeplantNotif, stornoMeldungFaellig, stornoAufgehoben, hinfaelligeStornoNotifs, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif, veralteteSchichtNotifs, DISPO_BOXEN_BEI_STORNO } from "../modules/notifications/ereignisse.js";
+import { stornoNotifikationen, materialGeplantNotif, stornoMeldungFaellig, stornoAufgehoben, hinfaelligeStornoNotifs, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif, veralteteSchichtNotifs, DISPO_BOXEN_BEI_STORNO, rechtEntzogenNotif } from "../modules/notifications/ereignisse.js";
 import { sicheresZiel } from "../modules/notifications/logic.js";
 import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository, sKey as bstKey, wKey, schnappschuss as bstSchnappschuss, alleSchichtenVon as bstAlleSchichten, selbstAntwortErlaubt, wochenBilanz } from "../modules/bestaetigung/index.js";
 import { rueckRepository } from "../modules/bestaetigung/repository.js";
@@ -4479,8 +4479,13 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       const anrs=new Set(EV.map(x=>x.anr).filter(Boolean));
       const rech=(normFin(fin).rechnungen||[]).filter(r=>r.anr&&anrs.has(clean(r.anr))).reduce((s,r)=>s+(+r.betrag||0),0);
       const fu=(fuelwk&&fuelwk[week.tag])?fuelwk[week.tag].eur:0;
+      // 03.09.2026 — Q23 (finition) : le chiffre reste celui de la SEMAINE —
+      // ce bandeau est un résumé de semaine, pas de mois — mais depuis « chaque
+      // jour à son mois » il peut tomber dans DEUX mois. Son `title` le dit,
+      // ou dit que la semaine est encore comptée à l'ancienne règle.
+      const fuTitel=fu?wochenMonatsTitel(fuelwk[week.tag]):"";
       const saldo=rech-lohnS-fu;
-      return(<div className="geld-banner no-print">🕒 {fmtH(EV.reduce((s,x)=>s+x.net,0))} {tt("h geplant · Lohn ≈")} <b>{euro(lohnS)}</b>{fu?<> {tt("· Kraftstoff")} <b>{euro(fu)}</b></>:null}
+      return(<div className="geld-banner no-print">🕒 {fmtH(EV.reduce((s,x)=>s+x.net,0))} {tt("h geplant · Lohn ≈")} <b>{euro(lohnS)}</b>{fu?<> {tt("· Kraftstoff")} <b title={fuTitel||undefined}>{euro(fu)}</b></>:null}
         {rech?<> {tt("· Rechnungen (A-Nr. der Woche)")} <b>{euro(rech)}</b> {tt("· Saldo")} <b style={{color:saldo>=0?"#A5DBAA":"#E3A0A0"}}>{euro(saldo)}</b></>
           :<span style={{color:"#8894A2"}}> {tt("· noch keine Rechnung zu den A-Nummern dieser Woche")}</span>}
       </div>);})()}
@@ -6785,6 +6790,58 @@ function KraftstoffFuelView(props){
     {seg==="v1"&&<KraftstoffView {...props} anfragen={lt.anfragen}/>}
   </div>);
 }
+// ============================================================
+//  03.09.2026 — Q23, FINITION : LES CHIFFRES DE SEMAINE DISENT ENFIN DANS
+//  QUEL(S) MOIS ILS TOMBENT.
+//
+//  CE QUI ÉTAIT DÉJÀ FAIT. Wilfrid a tranché « chaque jour à son mois » ;
+//  `lib/geld.js#calcFuelWeek` écrit `proTag` ({ "YYYY-MM-DD": {km,l,eur} }) et
+//  le total du MOIS l'agrège (`monthSum`, plus bas), le rapport mensuel aussi.
+//
+//  CE QUI RESTAIT, et pourquoi ce n'est PAS un chiffre à recouper. Trois
+//  lecteurs rendent un total de SEMAINE : le bandeau argent de la semaine
+//  (vue Plan), le rapport WhatsApp « KW xx », et le « Ist » de la prognose.
+//  Q23 range les JOURS dans leur mois ; elle ne coupe pas une semaine en deux
+//  — un total de semaine reste juste, et le découper serait répondre à une
+//  question que personne n'a posée. Ce qui manquait est autre chose : depuis
+//  Q23, ce total n'appartient plus forcément à UN mois, et aucun des trois ne
+//  le disait. Le chef qui compare son rapport KW à son rapport mensuel ne
+//  pouvait pas savoir pourquoi les deux ne s'additionnent pas.
+//
+//  LA RÈGLE APPLIQUÉE ICI : le chiffre ne bouge pas, il se NOMME. Quand
+//  `proTag` existe, on annonce la part de chaque mois ; quand il manque
+//  (semaine calculée avant le contrat), on dit que la semaine est encore
+//  comptée à l'ancienne — le même mot que le total du mois emploie déjà,
+//  jamais un silence qui laisserait croire à un partage qui n'a pas eu lieu.
+//
+//  Aucune chaîne neuve : le libellé se compose de clés déjà traduites dans
+//  les cinq langues (« Ganze Woche », « Tage », le mot de l'ancienne règle).
+// ============================================================
+/** Part de chaque mois dans un relevé de semaine — `null` si la semaine n'a
+ *  pas de `proTag` (rien ne permet alors de savoir quel jour a roulé). */
+const wochenMonatsAnteile=(rec)=>{
+  const pt=(rec&&rec.proTag&&typeof rec.proTag==="object"&&!Array.isArray(rec.proTag))?rec.proTag:null;
+  if(!pt)return null;
+  const m={};
+  Object.keys(pt).forEach(t=>{const mk=String(t).slice(0,7);if(!/^\d{4}-\d{2}$/.test(mk))return;
+    const v=pt[t]||{};
+    if(!m[mk])m[mk]={mk,km:0,l:0,eur:0,tage:0};
+    m[mk].km+=+v.km||0;m[mk].l+=+v.l||0;m[mk].eur+=+v.eur||0;m[mk].tage++;});
+  const liste=Object.keys(m).sort().map(mk=>({...m[mk],
+    km:Math.round(m[mk].km*10)/10,l:Math.round(m[mk].l*10)/10,eur:Math.round(m[mk].eur*100)/100}));
+  return liste.length?liste:null;
+};
+/** Le `title` d'un chiffre de SEMAINE : le total reste celui de la semaine, et
+ *  cette phrase dit dans quel(s) mois il tombe — ou qu'on l'ignore encore. */
+const wochenMonatsTitel=(rec)=>{
+  if(!rec)return "";
+  const ms=wochenMonatsAnteile(rec);
+  if(!ms)return tt("Ganze Woche")+" — 1 "
+    +tt("Woche(n) noch nach der alten Regel gezählt (ganze Woche im Monat des Montags) — neu berechnen verteilt sie auf die Tage.");
+  if(ms.length===1)return tt("Ganze Woche")+" · "+monthLabel(ms[0].mk);
+  return tt("Ganze Woche")+" · "
+    +ms.map(x=>`${monthLabel(x.mk)}: ${x.tage} ${tt("Tage")} · ${euro(x.eur)}`).join(" · ");
+};
 function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,anfragen}){
   const sd=data.stammdaten;
   const[seg,setSeg]=useState("woche");
@@ -6857,7 +6914,19 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
     const i=data.weeks.findIndex(x=>x.tag===wt);
     const prev=i>0?fuelwk[data.weeks[i-1].tag]:null;
     const cmp=prev&&prev.eur>0?Math.round((rec.eur-prev.eur)/prev.eur*100):null;
+    // 03.09.2026 — Q23 (finition) : LE RAPPORT DE SEMAINE DIT SON/SES MOIS.
+    // Le total KW ne change pas — c'est bien la semaine qu'on rapporte — mais
+    // il cesse de laisser croire qu'il tombe dans un seul mois : sans cette
+    // ligne, la Chefin qui additionne ses rapports KW ne retrouvait pas la
+    // « Summe » du rapport mensuel, sans savoir pourquoi.
+    const ms=wochenMonatsAnteile(rec);
+    const monatsZeile=ms
+      ?(ms.length>1
+        ?`\n📅 Woche über zwei Monate: `+ms.map(x=>`${monthLabel(x.mk)} ${x.tage} Tg · ${euro(x.eur)}`).join(" · ")
+        :`\n📅 Ganze Woche im Monat ${monthLabel(ms[0].mk)}`)
+      :`\n📅 Ganze Woche — noch nach der alten Regel gezählt (kein Tagesdetail; neu berechnen verteilt sie auf die Tage)`;
     return`*JOSAN-BAHNBETRIEB · Kraftstoff-Bericht KW ${String(kw).padStart(2,"0")}*\n_${wt}_\n\n🚗 Auto-Einsätze: ${rec.n}\n↔ ${rec.km.toFixed(1)} km (Hin & Rück)\n⛽ ${rec.l.toFixed(1)} l · 💶 ${euro(rec.eur)}\n(Verbrauch ${sd.verbrauch} l/100 km · Preis ${euro(sd.preis)}/l)`+
+      monatsZeile+
       (cmp!=null?`\nVergleich Vorwoche: ${cmp>0?"▲":cmp<0?"▼":"·"} ${Math.abs(cmp)} %`:"")+
       (rec.fails?`\n⚠ ${rec.fails} Strecke(n) ohne Route — km ggf. unvollständig`:"")+
       `\n\nJosan-Bahnbetrieb · Kraftstoff`;};
@@ -6907,7 +6976,12 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
           <div className="prog-card"><span className="prog-k">{tt("Geplante Auto-Schichten")}</span><b className="prog-v">{pg.autoSchichten}</b></div>
           <div className="prog-card"><span className="prog-k">{tt("Prognose Liter")}</span><b className="prog-v">{pg.prognoseL!=null?`~ ${pg.prognoseL.toFixed(1)} l`:"–"}</b></div>
           <div className="prog-card hi"><span className="prog-k">{tt("Prognose Kosten")}</span><b className="prog-v">{pg.prognoseEur!=null?`~ ${euro(pg.prognoseEur)}`:"–"}</b></div>
-          <div className="prog-card"><span className="prog-k">{ist?tt("Bereits berechnet (Ist)"):tt("Ist")}</span><b className="prog-v">{ist?euro(ist.eur):tt("noch offen")}</b></div>
+          {/* 03.09.2026 — Q23 (finition) : le « Ist » est le relevé de la
+              SEMAINE en cours (la prognose est hebdomadaire, elle ne rend
+              aucun chiffre de mois). Il garde donc son total de semaine, et
+              son `title` nomme le ou les mois où ces jours tombent — ou dit
+              que la semaine est encore comptée à l'ancienne règle. */}
+          <div className="prog-card" title={ist?wochenMonatsTitel(ist)||undefined:undefined}><span className="prog-k">{ist?tt("Bereits berechnet (Ist)"):tt("Ist")}</span><b className="prog-v">{ist?euro(ist.eur):tt("noch offen")}</b></div>
         </div>
         {!pg.hatBasis&&<div className="hint" style={{marginTop:8}}>{tt("Noch keine berechnete Woche als Basis — berechne unten mindestens eine Woche für eine belastbare Prognose.")}</div>}
       </Sec>);})()}
@@ -8885,6 +8959,14 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
     if(mine(rollenEdit)&&!rollenSel.some(r=>r==="master"||r==="chefin"))
       return toast&&toast(tt("Du musst Administrator oder Geschäftsführung behalten, sonst verlierst du den Zugang."),"warn");
     setBusyK(rollenEdit.id);
+    // 03.09.2026 (Q21) — LE MÊME « AVANT », EN LISTE, ET AVANT TOUT LE RESTE.
+    // `alt` (ligne suivante) sert la trace n°169 et ne bouge pas d'un mot — le
+    // banc n169 ⑥ découpe le handler à partir du DERNIER `const ` qui précède
+    // l'appel admin des rôles, donc rien ne peut s'intercaler entre lui et cet
+    // appel. `altListe` sert la cloche Q21 : c'est elle qui dit quels droits
+    // ont été RETIRÉS (vorher moins nachher). Capturée ici, avant l'écriture —
+    // après, `rollenSel` est le seul état que l'écran porte encore.
+    const altListe=droleListe(rollenEdit);
     const ziel=rollenEdit, alt=droleListe(rollenEdit).join(", ");
     try{await callAdmin({action:"setDroles",userId:ziel.id,droles:rollenSel});
       // n°169 — changer les rôles de quelqu'un change ce qu'il peut VOIR et
@@ -8893,6 +8975,45 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
         akteur:verlaufAkteur()?.name||"",rolle:verlaufAkteur()?.rolle||"",
         ref:{userId:ziel.id},vorher:alt,nachher:rollenSel.join(", "),
         details:{email:ziel.email||""}});
+      // ============================================================
+      //  03.09.2026 — WILFRID TRANCHE (Q21) : L'INTÉRESSÉ APPREND SON RETRAIT
+      //  DE SA CLOCHE, IL NE LE DÉCOUVRE PLUS AU HASARD D'UN ÉCRAN DISPARU.
+      //  (banc R06/A12, preuve ③ — elle se retourne en it() avec cette ligne.)
+      //
+      //  L'ADRESSE. `rechtEntzogenNotif` vise `konto:<id>` — la cinquième
+      //  forme de `passtZuWho` (Q21, notifications/logic.js), UN compte et
+      //  personne d'autre. `dispo:<drole>` aurait prévenu TOUS les porteurs du
+      //  profil plus l'Administrator : l'inverse exact de ce qu'on veut dire.
+      //
+      //  UNE CLOCHE PAR DROIT RETIRÉ. Un droit AJOUTÉ ne sonne pas : la
+      //  question posée est « qu'est-ce que je perds ». Deux retraits d'un même
+      //  geste font deux faits (pas d'`id` déterministe côté payload), donc le
+      //  second n'efface pas le premier.
+      //
+      //  LE DOMAINE D'ÉCRITURE N'EST NOMMÉ QUE S'IL EST VRAIMENT PERDU : un
+      //  profil RESTANT peut encore l'ouvrir (`rollenSel`), et annoncer une
+      //  perte qui n'a pas eu lieu serait un mensonge de plus. La surcharge
+      //  maison (`stammdaten.schreibrechte`) est consultée, sinon le calcul
+      //  parlerait d'une matrice que la maison n'applique pas.
+      //
+      //  APRÈS L'ÉCRITURE ET APRÈS LE VERLAUF, jamais avant : les rôles sont
+      //  déjà en base et la trace n158 déjà posée. Une cloche perdue se
+      //  rattrape ; un enregistrement annulé par une cloche, non — d'où le
+      //  `.catch` qui n'interrompt rien.
+      // ============================================================
+      const entzogen=altListe.filter(d=>!rollenSel.includes(d));
+      if(entzogen.length){
+        const srMatrix=(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null;
+        const werAendert=verlaufAkteur()?.name||"";
+        entzogen.forEach(d=>{
+          const verloren=Object.keys(SCHREIB_BEREICHE).filter(b=>
+            darfSchreiben(b,d,srMatrix)&&!rollenSel.some(r=>darfSchreiben(b,r,srMatrix)));
+          const n=rechtEntzogenNotif({kontoId:ziel.id,name:ziel.name||ziel.email||"",
+            drole:DROLE_LABEL[d]||d,
+            bereich:verloren.map(b=>(SCHREIB_BEREICHE[b]&&SCHREIB_BEREICHE[b].label)||b).join(", "),
+            wer:werAendert});
+          if(n)notificationsRepository.sende(n).catch(e=>console.warn("[rollen] notification",e));});
+      }
       toast&&toast(tt("Rollen gespeichert"));setRollenEdit(null);await loadKonten();}
     catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
 
