@@ -146,8 +146,8 @@ déclencheur manquant.
 | src/modules/ln/components/RechnungAbgleich.jsx | 400 | Für diese Baustellen liegt (noch) keine Rechnung im Ausgang. Sobald sie erscheint, wird sie hier automatisch v |
 | src/modules/lohn/components/LohnBereich.jsx | 355 | LOHN-MONAT — AUTOMATISCH |
 | src/modules/lohn/components/LohnBereich.jsx | 408 | LOHN-MONAT — AUTOMATISCH |
-| src/modules/lohn/components/LohnBereich.jsx | 1053 | AUTOMATISCHER LOHN — REGELN |
-| src/modules/lohn/components/LohnBereich.jsx | 1084 | Std. = Standardsatz. Leere Funktions-Felder nutzen den Standardsatz. Grundlage des automatischen Lohns. |
+| src/modules/lohn/components/LohnBereich.jsx | 1060 | AUTOMATISCHER LOHN — REGELN |
+| src/modules/lohn/components/LohnBereich.jsx | 1091 | Std. = Standardsatz. Leere Funktions-Felder nutzen den Standardsatz. Grundlage des automatischen Lohns. |
 | src/modules/lohn/components/NachweisTab.jsx | 145 | AZK Vormonat ${ma.name} · ${monat} wieder automatisch (Kette) |
 | src/modules/lohn/components/NachweisTab.jsx | 234 | Kette automatisch: das NEU des Vormonats fließt hierher; eine Hand-Eingabe hat Vorrang; Feld leeren = zurück z |
 | src/modules/lohn/components/NachweisTab.jsx | 241 | automatisch |
