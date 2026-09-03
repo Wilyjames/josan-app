@@ -19,7 +19,7 @@ import { logEreignis } from "../../lib/verlauf.js";
 // DÉCISION n°245 : une règle qui filtre une Schicht vit AU MAGASIN — l'écran
 // garde le refus motivé, il n'est plus la seule serrure. Voir schichtTor.js
 // pour la décision, son motif et ce qu'elle ne dit volontairement pas.
-import { schichtTorFehler, schichtOrt } from "../../data/schichtTor.js";
+import { schichtTorFehler, schichtOrt, schichtLage } from "../../data/schichtTor.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 /** §7 — les coupes d'UN Vorschuss, y compris celles enregistrées avant que
@@ -726,6 +726,59 @@ const kv = {
   },
 
   // ------------------------------------------------------------
+  //  03.09.2026 — K-1724 : LA CASCADE QUE PERSONNE N'APPELAIT.
+  //
+  //  MESURÉ (banc agenten-fix-k1724) : la porte `schichtStorniert` ci-dessus
+  //  existe, elle est prouvée, et le grep sur tout `src/modules` ne lui
+  //  trouvait AUCUN appelant hors de sa propre définition. Le seul écrivain
+  //  du plan (`planungRepository.writeWeek`) ne la connaît pas ; l'écran non
+  //  plus. Écrire un jour « Storniert » laissait donc le Tausch ouvert sur
+  //  cette case — le Wortlaut du 06.08 dit l'inverse, mot pour mot :
+  //  « tout ce qui concerne le schicht doit etre storniert ... MEME CHEZ LES
+  //  MITARBEITER ».
+  //
+  //  OÙ POSER L'APPEL. Le voisin qui annule n'appelle pas, et sa porte
+  //  (`planungRepository`) n'est pas de ce module. On ferme donc du côté qui
+  //  SAIT : à chaque fois que ce magasin regarde le monde, il vérifie que les
+  //  demandes encore ouvertes portent des cases qui ont encore lieu. Une
+  //  demande ne peut pas être vue « ouverte » plus longtemps que sa Schicht.
+  //
+  //  MÊME AUTORITÉ QUE LES TROIS PORTES D'ENTRÉE (n°245) : `schichtLage` →
+  //  `niemandVorOrt`. Pas une copie de la règle, la règle elle-même.
+  //  · LE DOUTE NE FERME JAMAIS : `gefunden:false` (plan illisible, semaine
+  //    purgée, référence d'une autre forme) laisse la demande vivante — une
+  //    panne de lecture ne doit pas coûter un Tausch.
+  //  · Une demande DÉJÀ décidée, coupée ou inscrite au plan n'est pas
+  //    touchée : `antraegeEntfallenLassen` ne prend que les ouvertes.
+  //  · CONVERGENT : après la fermeture, la demande n'est plus ouverte, donc
+  //    le passage suivant ne réécrit rien (et ne resonne pas).
+  //  Motif, trace n°158 et cloches : ceux de `schichtStorniert`, à l'identique.
+  // ------------------------------------------------------------
+  async schichtenAbgleichen({ akteur = null } = {}) {
+    const S = norm(await sGet(SONSTIGE_KEY, null));
+    const offene = S.antraege.filter((a) => a && antragOffen(a.status) && a.schichtRef);
+    if (!offene.length) return [];
+    // Une seule lecture du plan par case : deux demandes sur la même Schicht
+    // ne font pas deux allers-retours.
+    const gesehen = new Map();
+    const tote = new Set();
+    for (const a of offene) {
+      const schluessel = schichtSchluessel(a.schichtRef);
+      if (!schluessel) continue;                   // référence illisible : on ne touche à rien
+      if (!gesehen.has(schluessel)) {
+        let lage = null;
+        try { lage = await schichtLage(a.schichtRef); }
+        catch (e) { console.warn("[antraege] Plan nicht lesbar", e); }
+        gesehen.set(schluessel, !!(lage && lage.gefunden && !lage.findetStatt));
+      }
+      if (gesehen.get(schluessel)) tote.add(a.id);
+    }
+    if (!tote.size) return [];
+    return antraegeEntfallenLassen({
+      trifft: (x) => tote.has(x.id), grund: ENTFALLEN_SCHICHT_STORNIERT, akteur });
+  },
+
+  // ------------------------------------------------------------
   //  03.09.2026 — LA PORTE DE LA CASCADE DU MITARBEITER RETIRÉ.
   //
   //  Mesuré le 03.09 (R18/A10) : « le magasin n'expose AUCUN geste "ce
@@ -810,7 +863,22 @@ const kv = {
 };
 
 const _sonstigeAntraegeRepositoryRoh = {
-  async uebersicht() { return kv.uebersicht(); },
+  // 03.09.2026 — K-1724. La vue est le moment où ce magasin regarde le monde :
+  // avant de rendre la liste, il ferme les demandes dont la Schicht n'a plus
+  // lieu (voir `kv.schichtenAbgleichen`).
+  // ON N'ENTRE PAS DANS LA FILE ICI. `uebersicht` est déclarée `nurLesen` :
+  // elle est appelée AUSSI depuis l'intérieur d'écritures déjà sérialisées, et
+  // y remettre un jeton de la même file rendrait la lecture suspendue derrière
+  // l'écriture qui l'attend — mesuré : cinq bancs R18 en timeout à 20 s.
+  // On appelle donc la porte brute, exactement comme `kv.uebersicht()` juste
+  // en dessous. La demande fermée ne l'est jamais deux fois (l'abgleich ne
+  // prend que les OUVERTES), donc une course ne peut pas doubler une cloche.
+  // Il ne lève JAMAIS : une liste doit s'afficher même si le plan est muet.
+  async uebersicht() {
+    try { await kv.schichtenAbgleichen(); }
+    catch (e) { console.warn("[antraege] Schicht-Abgleich", e); }
+    return kv.uebersicht();
+  },
   async antragStellen(a) { return kv.antragStellen(a); },
   async antragBearbeiten(a) { return kv.antragBearbeiten(a); },
   async antragLoeschen(id) { return kv.antragLoeschen(id); },
@@ -830,6 +898,9 @@ const _sonstigeAntraegeRepositoryRoh = {
   // n'existe pas pour l'appelant). Elles sont SÉRIALISÉES comme le reste :
   // un storno et une décision lancés ensemble ne se chevauchent pas.
   async schichtStorniert(a) { return kv.schichtStorniert(a); },
+  // 03.09.2026 — K-1724 : le SENS INVERSE de `schichtStorniert`, pour les
+  // annulations que personne n'a annoncées (le plan est écrit ailleurs).
+  async schichtenAbgleichen(a) { return kv.schichtenAbgleichen(a); },
   async mitarbeiterEntfernt(maId, akteur) { return kv.mitarbeiterEntfernt(maId, akteur); },
   // `tauschUmsetzen` reste la DERNIÈRE ligne de cette façade : le détecteur
   // de la clause ⑦ (n158-kein-akt-ohne-spur) coupe chaque corps à la méthode

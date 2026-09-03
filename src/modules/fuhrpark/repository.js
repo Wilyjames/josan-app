@@ -703,6 +703,18 @@ const kv = {
   //  Remise/restitution EN ENTREPRISE, protocole dans l'app, signature sur
   //  téléphone, clause Schäden/Strafen. selbstAbholung = flux QR sans Manager
   //  → le Fuhrpark-Manager est notifié pour contrôle a posteriori.
+  //
+  //  R12, 03.09.2026 — Wortlaut n°5 (FAHRZEUG-QR SELF-SERVICE), cité ici par
+  //  son NUMÉRO CONTINU et pas seulement par son bloc de date. La règle était
+  //  tenue par le code et jouée au banc (`agenten-axe-r12-a1-a15-*` ⑤), mais
+  //  `wortlaut-abdeckung.mjs` ne compte que la forme « Wortlaut n°<n> » : elle
+  //  figurait donc parmi les DEUX règles « sans aucune preuve » du rapport,
+  //  alors qu'elle en avait. C'est ICI qu'elle vit, ligne par ligne : le QR
+  //  mène à `protokollAnlegen`, `art` dit Übernahme ou Rücknahme, le protocole
+  //  porte état + `bedingungen` + `schaedenUebernahme` + `unterschriftId`
+  //  (signature au téléphone), `ort` reste « Betrieb », `selbstAbholung`
+  //  marque le flux sans Manager, et la notification `prioritaet:"hoch"`
+  //  « — Protokoll prüfen » est le contrôle a posteriori que la règle exige.
   async protokollAnlegen(p) {
     const S = norm(await sGet(FUHRPARK_KEY, null));
     // 02.09.2026, agents : protokollFehler ne relisait jamais le protocole

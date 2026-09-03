@@ -219,10 +219,17 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
       name: b.fname || `Tankbeleg ${b.belegBetrag != null ? euro(b.belegBetrag) : ""}`,
       kategorie: "tankbeleg", bezug: b.note || "",
       datum: b.createdAt, wer: b.erfasstVon, herkunft: { view: "fuel", id: b.id },
+      // 03.09.2026 — K-1726 : LA PARTIE ARRIVE ENFIN. `kraftstoffRepository`
+      // garde désormais la station sur le Beleg (`tankstelle` : saisie du MA,
+      // à défaut la première station lue par l'OCR, Bloc 16). Avec elle, le
+      // niveau ③ (partie + montant + jour) voit le même ticket déposé deux
+      // fois — le Beleg Shell R-1 à 62,40 € photographié PUIS scanné. Sans
+      // elle (les Belege d'avant ce tick), on retombe sur "" : rien ne change
+      // pour l'ancien, personne ne perd de doublon déjà vu.
+      lieferant: b.tankstelle || "",
       // 03.09.2026 — R22 : le montant du Beleg (`belegBetrag`, en euros chez la
       // source) voyage désormais en centimes. Il ne suffit pas à lui seul à
-      // atteindre le niveau ③ (il y faut aussi une PARTIE, et aucune source de
-      // la maison ne capte la Tankstelle — noté pour Wilfrid), mais c'est lui
+      // atteindre le niveau ③ (il y faut aussi la PARTIE ci-dessus), mais c'est lui
       // qui donne son ordre à la liste des doublons (« le plus gros montant
       // d'abord ») et son euro au libellé du groupe : sans lui, `dubletten`
       // annonçait 0,00 € sur des pièces comptables.

@@ -236,14 +236,17 @@ const _durchfuehrungRepositoryRoh = {
         id: glockenId(tag, schichtKey),
         titel: tt("Schicht als NICHT durchgeführt erfasst"),
         text: `${tt("Deine Schicht")}${wann}${wo} ${tt("wurde von der Einsatzplanung als nicht durchgeführt erfasst.")}`
-          // « Grund » RESTE hors `tt()`, et c'est une dette assumée, pas un
-          // oubli : la clef « Grund » est DÉJÀ prise au catalogue par un autre
-          // sens (« Grund » → « Base », i18n.js) et la poser à nouveau
-          // traduirait « Grund: Krank gemeldet » par « Base : … ». Le mot
-          // demande une clef désambiguïsée, donc un geste du catalogue —
-          // rendu dans `i18n_manquant` sous `offen`. Le rendu allemand, lui,
-          // est figé par deux bancs hors propriété (n234, n183).
-          + (warum ? ` Grund: ${warum}.` : "")
+          // 03.09.2026 — K-1730, la dette est PAYÉE avec une clef qui ne
+          // collisionne pas. « Grund » seul est DÉJÀ pris au catalogue par un
+          // autre sens (« Grund » → « Base », i18n.js) : le poser ici dirait
+          // « Base : Krank gemeldet », un contresens mesuré. La clef porte
+          // donc les DEUX-POINTS — « Grund: » — ce qui la distingue de
+          // l'autre entrée et, tant que le catalogue ne l'a pas reçue, rend
+          // par repli d'identité EXACTEMENT la chaîne d'hier : le rendu
+          // allemand figé par les deux bancs hors propriété (n234, n183) ne
+          // bouge pas d'un octet. Les cinq traductions partent dans
+          // `i18n_manquant` (le catalogue est posé par la session).
+          + (warum ? ` ${tt("Grund:")} ${warum}.` : "")
           + ` ${tt("Sie wird nicht vergütet")} — ${tt("melde dich bitte, wenn das nicht stimmt.")}`,
         // AUDIT 06.08 (JOSAN-P1-015) — c'était `{ tab: "unbest" }`. « unbest »
         // est un identifiant de vue DISPOSITION ; l'app Mitarbeiter n'a que

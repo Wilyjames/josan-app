@@ -1,12 +1,13 @@
 {
-  "joue_le": "2026-09-03T09:07:21.554Z",
+  "joue_le": "2026-09-03T16:50:47.166Z",
+  "base": "http://localhost:4173",
   "lois": {
     "M1": {
       "verdict": true,
       "supporte": true,
       "actif": true,
       "build": {
-        "sw": "BvVjb8jX",
+        "sw": "B9gPr0KS",
         "cache": "josan-cockpit-v2"
       }
     },
@@ -26,8 +27,8 @@
     },
     "M4": {
       "verdict": true,
-      "total_mo": 11.1,
-      "code_mo": 9,
+      "total_mo": 11.2,
+      "code_mo": 9.2,
       "medien_mo": 2.1
     }
   },

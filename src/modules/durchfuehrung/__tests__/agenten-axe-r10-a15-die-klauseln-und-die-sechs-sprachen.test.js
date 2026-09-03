@@ -242,13 +242,17 @@ describe("R10 · A8 — les statuts, leurs motifs, et ce qui doit se traduire", 
     expect(dep, "un fragment allemand nu est revenu dans la cloche")
       .not.toContain('+ " Sie wird nicht vergütet');
     // ③ la DETTE qui reste n'est plus une réforme de code mais un registre :
-    // cinq clefs en attente de leurs cinq traductions (`i18n_manquant`), plus
-    // UN mot laissé exprès en allemand — « Grund », dont la clef est déjà
-    // prise au catalogue par un autre sens (« Base ») : le désambiguïser est
-    // un geste du catalogue, pas du dépôt. Le banc l'ÉPINGLE pour qu'on ne
-    // croie pas à un oubli.
-    expect(dep, "« Grund » reste hors tt() — collision de clef, dette nommée")
-      .toContain("` Grund: ${warum}.`");
+    // des clefs en attente de leurs cinq traductions (`i18n_manquant`).
+    // 03.09.2026 (soir) — K-1730 : le dernier mot laissé exprès en allemand,
+    // « Grund », est entré au catalogue lui aussi, sous une clef qui ne
+    // collisionne pas avec l'autre sens (« Grund » → « Base ») : « Grund: »,
+    // les deux-points compris. Tant que les cinq langues ne sont pas posées,
+    // le repli d'identité rend la chaîne d'hier — le rendu allemand figé plus
+    // haut ne bouge pas.
+    expect(dep, "« Grund: » est une clef de tt(), désambiguïsée")
+      .toContain('${tt("Grund:")} ${warum}.');
+    expect(dep, "et le mot allemand nu a disparu du dépôt")
+      .not.toContain("` Grund: ${warum}.`");
     // ce qui est déjà juste : le motif vient du CATALOGUE, pas d'une chaîne
     // fabriquée — le jour où le catalogue parle six langues, la cloche suit.
     expect(g.text).toContain(grundLabel("krank"));

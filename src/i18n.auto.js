@@ -3,6 +3,10 @@ export default {
   "fr": {
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
+    "Baustelle teilweise gelöscht": "Chantier partiellement supprimé",
+    "Dateistatus entfernt": "Statut de fichier retiré",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
     "Büro-Monat": "Le mois de bureau",
     "ist geschlossen.": "est clos.",
     "ist bereits geschlossen.": "est déjà clos.",
@@ -5156,6 +5160,10 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "Baustelle teilweise gelöscht": "Site partially deleted",
+    "Dateistatus entfernt": "File status removed",
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
     "Büro-Monat": "Office month",
@@ -10315,6 +10323,10 @@ export default {
   "tr": {
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
+    "Baustelle teilweise gelöscht": "Şantiye kısmen silindi",
+    "Dateistatus entfernt": "Dosya durumu kaldırıldı",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
     "Büro-Monat": "Büro ayı",
     "ist geschlossen.": "kapatıldı.",
     "ist bereits geschlossen.": "zaten kapatıldı.",
@@ -15470,6 +15482,10 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "Baustelle teilweise gelöscht": "Budowa częściowo usunięta",
+    "Dateistatus entfernt": "Status pliku usunięty",
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
     "Büro-Monat": "Miesiąc biurowy",
@@ -20628,6 +20644,10 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "Baustelle teilweise gelöscht": "Șantier șters parțial",
+    "Dateistatus entfernt": "Stare fișier eliminată",
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
     "Büro-Monat": "Luna de birou",

@@ -84,13 +84,19 @@ describe("finition i18n · la cloche du constat négatif", () => {
     expect(SRC).toContain('${tt("Sie wird nicht vergütet")} — ${tt("melde dich bitte, wenn das nicht stimmt.")}');
   });
 
-  it("⑤ « Grund » reste hors tt(), et c'est une dette NOMMÉE, pas un oubli", () => {
-    // La clef « Grund » est déjà prise au catalogue par un autre sens :
-    // la poser à nouveau rendrait « Base : Krank gemeldet » au Mitarbeiter.
-    expect(ttFor("fr", "Grund"), "la clef est prise, et par autre chose")
+  // 03.09.2026 (soir) — K-1730 : LA DETTE EST PAYÉE, ce test dit donc
+  // l'inverse de ce qu'il disait ce matin. « Grund » seul reste bien pris au
+  // catalogue par « Base » ; la cloche porte désormais la clef DÉSAMBIGUÏSÉE
+  // « Grund: » (les deux-points en font partie), qui ne collisionne avec
+  // rien et dont le repli d'identité rend, tant que le catalogue ne l'a pas
+  // reçue, exactement la chaîne d'hier — le test ③ ci-dessus, qui fige le
+  // rendu allemand mot pour mot, en est le témoin.
+  it("⑤ « Grund » passe par une clef DÉSAMBIGUÏSÉE — la dette de collision est payée", () => {
+    expect(ttFor("fr", "Grund"), "la clef nue est prise, et par autre chose")
       .not.toBe("Grund");
-    expect(SRC, "donc le mot reste allemand, en attendant une clef désambiguïsée")
-      .toContain("` Grund: ${warum}.`");
+    expect(SRC, "la cloche demande la clef qui ne collisionne pas")
+      .toContain('${tt("Grund:")} ${warum}.');
+    expect(SRC, "et plus le mot allemand nu").not.toContain("` Grund: ${warum}.`");
   });
 
   it("⑥ les CINQ parties de la cloche parlent les cinq langues — dette restante : AUCUNE", () => {

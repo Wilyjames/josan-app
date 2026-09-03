@@ -118,7 +118,9 @@ export function useDatencenter(weeks, { drole = "" } = {}) {
     alle, meine, sichtbar, zaehler, papierkorb, setPapierkorb, imPapierkorb,
     bilanz: zahlen, badge: datencenterBadge(aktive, drole),
     nurMeine, setNurMeine, nurOffen, setNurOffen,
-    bearbStatusSetzen: (id, st, akteur) => datencenterRepository.bearbStatusSetzen(id, st, akteur),
+    // 03.09.2026 — K-1725 : l'écran connaît déjà son profil (`drole`), il le
+    // NOMME désormais à la porte, qui le juge par la matrice « dateien ».
+    bearbStatusSetzen: (id, st, akteur) => datencenterRepository.bearbStatusSetzen(id, st, akteur, drole),
     dokumentSetzen: (id, patch, akteur) => datencenterRepository.dokumentSetzen(id, patch, akteur),
     suche, setSuche, kategorie, setKategorie,
     einst,

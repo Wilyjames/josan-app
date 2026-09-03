@@ -437,6 +437,8 @@ export default function App({account,onSignOut}={}){
   const[viewAsMa,setViewAsMa]=useState(null);   // Master/Chefin : voir la vue d'un Mitarbeiter précis
   const[welcome,setWelcome]=useState(null);     // accueil premium à la connexion
   const welcomedRef=useRef(false);
+  // 03.09.2026 (soir) · K-1728 — le déclencheur d'échéance au BOOT.
+  const ablaufGemeldetRef=useRef(false);
   const routedRef=useRef(false);
   // n°307 : ce que CETTE session a déjà inscrit dans l'annuaire Dispo. Tenu ici,
   // au-dessus de l'écran Disposition, pour survivre à ses montages/démontages.
@@ -488,8 +490,21 @@ export default function App({account,onSignOut}={}){
   const[toasts,setToasts]=useState([]);
   const fileRef=useRef();const saveT=useRef({});
 
+  // ============================================================
+  //  03.09.2026 (soir) · K-1729 — LE POINT UNIQUE OÙ UN REFUS DEVIENT UN
+  //  ÉCRAN TRADUIT. Mesuré (messung-k1729-refus-sans-tt) : des motifs venus
+  //  de portes réelles (`abschlussRepository.schliessen`,
+  //  `schreibRechteFehler`) arrivaient BRUTS dans cette div, en allemand,
+  //  langue active fr — alors que le catalogue connaissait déjà la phrase.
+  //  La dette était de BRANCHEMENT : cinquante appelants, un seul point de
+  //  rendu. `tt()` cherche la clef ENTIÈRE d'abord et rend la chaîne
+  //  inchangée quand elle n'est pas au catalogue : un message déjà traduit
+  //  (la plupart des appelants enveloppent déjà) reste intact, et un texte
+  //  composé (« ✓ Baustelle · 3 Kasten ») n'est jamais mutilé.
+  //  Un `msg` qui ne serait pas une chaîne (un nœud React) passe tel quel.
+  // ============================================================
   const toast=useCallback((msg,type="ok")=>{const id=uid();
-    setToasts(t=>[...t,{id,msg,type}]);
+    setToasts(t=>[...t,{id,msg:toastText(msg),type}]);
     setTimeout(()=>setToasts(t=>t.filter(x=>x.id!==id)),2600);},[]);
 
   // Auto-connexion via le compte Supabase (login email/mot de passe).
@@ -617,6 +632,25 @@ export default function App({account,onSignOut}={}){
     else if(session.role==="dispo"){setWelcome({name:dispoVorname(account?.email,dispoProfiles),id:account?.email?dpAvatarId(account.email):null});}
     else return;
     welcomedRef.current=true;
+  },[session,data]);
+
+  // ============================================================
+  //  03.09.2026 (soir) · K-1728 — L'ÉCHÉANCE SONNE AU BOOT, PLUS SEULEMENT
+  //  QUAND QUELQU'UN OUVRE LA VERWALTUNG.
+  //
+  //  Mesuré (messung-k1728-ablaufmelden-nicht-am-boot) : après le boot seul,
+  //  le magasin portait deux échéances actives et ZÉRO cloche `dok-ablauf:*` ;
+  //  la porte du magasin, elle, sonnait dès qu'on l'appelait. Le manque était
+  //  ici — `repository.js` l. 932 le disait lui-même : « le vrai déclencheur
+  //  est au boot (App.jsx), qui ne m'appartient pas ».
+  //  La porte est idempotente par palier (identifiant déterministe) et
+  //  n'écrit RIEN dans `state:verwaltung` : l'appeler au démarrage ne fait pas
+  //  d'un boot une écriture (garde n°158 tenue).
+  // ============================================================
+  useEffect(()=>{
+    if(ablaufGemeldetRef.current||!session||!data)return;
+    ablaufGemeldetRef.current=true;
+    ablaufAmBootMelden(data.stammdaten).catch(e=>console.warn("[boot] Ablauf-Meldung",e));
   },[session,data]);
 
   // Charge la DÉMO en local (interrupteur Master/Chefin, ou ?dev en local) — aucune écriture Supabase.
@@ -1198,7 +1232,11 @@ export default function App({account,onSignOut}={}){
       const nd={weeks:[],stammdaten:{...data.stammdaten,imports:[]}};setData(nd);setWi(0);await persistAll(nd);
       setHinweise(await sGet("state:hinweise",{}));setLnState(await sGet("state:ln",{}));setFin(normFin(await sGet("state:finanzen",null)));
       toast(`✓ Einsatzplanung entfernt · ${plan.refs.length} Baustellenkasten vollständig bereinigt`);
-    }catch(e){toast(tt(e.message||"Löschen fehlgeschlagen"),"err");}};
+    // 03.09.2026 (soir) · K-1691 — une collision de la cascade s'affichait
+    // BRUTE (« Kollision: state:lohn »). `schreibFehlerText` est la phrase
+    // humaine que le reste de l'app montre déjà (l. 1011/1022) ; le repli
+    // « Löschen fehlgeschlagen » reste celui de ce geste-ci.
+    }catch(e){toast(tt(e&&e.message?schreibFehlerText(e):"Löschen fehlgeschlagen"),"err");}};
   const useDemo=async()=>{const d=demoData();
     const nd={weeks:d.weeks.map(w=>unpackWeek(packWeek(w))),stammdaten:normSd(d.stammdaten)};
     setData(nd);setWi(d.weeks.length>1?1:0);await persistAll(nd);
@@ -1612,6 +1650,22 @@ function MaViewSwitch({list,onPick}){
 //  appelant et reste JOUABLE par un banc : une règle qu'on ne peut pas jouer
 //  n'est pas prouvée. Le coût est un rechargement à chaud de plus en
 //  développement ; le refus, une porte non testée en production.
+// 03.09.2026 (soir) · K-1729 — LE MOT QUE LE TOAST MONTRE. Nommé et exporté
+// pour qu'un banc puisse le jouer avec de VRAIS motifs de refus, sans monter
+// l'écran : c'est la fonction que `toast()` appelle, pas une copie.
+// eslint-disable-next-line react-refresh/only-export-components
+export const toastText=(msg)=>typeof msg==="string"?tt(msg):msg;
+
+// 03.09.2026 (soir) · K-1728 — LA PORTE QUE LE BOOT APPELLE. Nommée et
+// exportée pour qu'un banc puisse la jouer sans monter tout l'écran : c'est
+// EXACTEMENT ce que l'effet de démarrage exécute, pas une copie. Même
+// dérogation que la voisine ci-dessous, et pour la même raison : une porte
+// qu'aucun banc ne peut jouer n'est pas prouvée.
+// eslint-disable-next-line react-refresh/only-export-components
+export const ablaufAmBootMelden=(stammdaten,now=new Date())=>
+  verwaltungRepository.dokumentAblaufMelden({
+    mitarbeiter:(stammdaten&&stammdaten.mitarbeiter)||[],now});
+
 // eslint-disable-next-line react-refresh/only-export-components
 export const tauschAntwortFehler=({drole,grund,quelle,snap,stellvertretend=true,jetzt}={})=>{
   if(stellvertretend){
@@ -3380,7 +3434,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         return id?notificationsRepository.sende(baustelleGeloeschtNotif(id,titel)):Promise.resolve();}));
       setOpenBi(null);setPostfachBi(null);
       toast(`✓ ${titel} · ${erg.kaesten} ${tt("Kasten vollständig gelöscht")}`);
-    }catch(e){toast(tt(e.message||"Löschen fehlgeschlagen"),"err");}
+    // 03.09.2026 (soir) · K-1691 — MESURÉ à l'écran le 03.09 (piece
+    // R08-C77-KOLLISION-ODER-REFUS.json) : la cascade partielle rendait
+    // « Kollision: state:lohn » tel quel, un nom de clef technique là où il
+    // faut une phrase. `schreibFehlerText` la donne (KOLLISION_MELDUNG).
+    }catch(e){toast(tt(e&&e.message?schreibFehlerText(e):"Löschen fehlgeschlagen"),"err");}
   };
   const setTitle=(bi,val)=>{
     // L'Ort fait partie du fingerprint de Bestätigung : le renommer fait passer
@@ -9694,7 +9752,10 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
       .catch(()=>{});};                               // le journal ne bloque jamais une saisie
   const rechteSetzen=(bereich,liste)=>{
     const fehler=schreibRechteFehler(bereich,liste);
-    if(fehler){toast(fehler,"warn");return;}          // dit AVANT d'enregistrer
+    // 03.09.2026 (soir) · K-1729 — le motif partait BRUT à l'écran : en fr,
+    // « Mindestens eine Rolle wählen — … » alors que le catalogue traduit
+    // déjà la tête de phrase. Le manque était le branchement, pas le mot.
+    if(fehler){toast(tt(fehler),"warn");return;}      // dit AVANT d'enregistrer
     const vorher=schreibRollen(bereich,schreibRechte).join(", ");
     setStammdaten({...sd,schreibrechte:{...(sd.schreibrechte||{}),[bereich]:liste}});
     rechteSpur(bereich,vorher,schreibRollen(bereich,{[bereich]:liste}).join(", "));};

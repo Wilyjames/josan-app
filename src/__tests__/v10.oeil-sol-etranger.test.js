@@ -31,9 +31,28 @@ const OEIL = readFileSync(join(RACINE, "scripts", "v10", "oeil", "oeil.mjs"), "u
 const RONDE = readFileSync(join(RACINE, "scripts", "v10", "moteur", "ronde.mjs"), "utf8");
 
 describe("v10 · l'Œil et le sol etranger (K-0086)", () => {
-  it("① l'Œil sait dire si son sol est le sien ou un autre", () => {
-    expect(OEIL).toMatch(/SOL_PROPRE\s*=\s*"http:\/\/localhost:4173"/);
-    expect(OEIL).toMatch(/SOL_ETRANGER\s*=\s*BASE\s*!==\s*SOL_PROPRE/);
+  // 03.09 au soir — CE BANC A ETE LAISSE ROUGE PAR LA MAIN QUI A RENOMME
+  // LA SOURCE (K-1736, mesure du couloir C : rouge deux fois de suite a
+  // 18:30 et 18:31 ; K-1740/K-1741, la reparation de n436 dans le couloir
+  // B, qui a coupe `SOL_PROPRE` en deux a 18:29:40). C'est un banc KETTE :
+  // il lit le TEXTE de la source, et un symbole renomme le fait tomber
+  // sans qu'aucune regle n'ait bouge — les ② et ③ sont restes verts tout
+  // du long. LA GARDE N'EST PAS DESSERREE, elle est REMISE SUR SON OBJET :
+  // ce qui compte n'a jamais ete que le sol s'appelle « propre », c'est
+  // que l'Œil sache dire si le sol est le SIEN ou celui d'un AUTRE. Et
+  // l'acquis de n436 s'y ajoute, exige ici et non pas seulement tolere :
+  // le PORT ne decide plus de rien — seul un `--url` vise ailleurs fait
+  // un sol etranger, notre propre `vite preview` reste le notre sur 4173
+  // comme sur 4296.
+  it("① l'Œil sait dire si son sol est le sien ou un autre — et ce n'est plus le port qui en decide", () => {
+    expect(OEIL).toMatch(/PORT_HABITUEL\s*=\s*4173/);
+    expect(OEIL).toMatch(/SOL_HABITUEL\s*=\s*`http:\/\/localhost:\$\{PORT_HABITUEL\}`/);
+    expect(OEIL).toMatch(/SOL_ETRANGER\s*=\s*!!URL_DONNEE\s*&&\s*URL_DONNEE\s*!==\s*SOL_HABITUEL/);
+    // n436 : la definition d'AVANT liait le sol propre a une adresse en
+    // dur (`SOL_ETRANGER = BASE !== SOL_PROPRE`). Elle ne doit pas revenir
+    // — c'est elle qui clouait l'Œil a 4173 et lui faisait emprunter le
+    // serveur d'un autre mesureur.
+    expect(OEIL).not.toMatch(/SOL_ETRANGER\s*=\s*BASE\s*!==/);
   });
 
   it("② le nom du rapport depend du sol : le fichier de l'organe est reserve au sol propre", () => {

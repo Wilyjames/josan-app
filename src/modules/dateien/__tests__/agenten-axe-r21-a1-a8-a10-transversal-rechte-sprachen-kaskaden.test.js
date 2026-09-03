@@ -320,18 +320,26 @@ describe("A10 · orphelins et cascades", () => {
     expect(fileindexAbgleich(idx, ["b"]).stimmt, "l'index et les fichiers reels d'accord").toBe(true);
   });
 
-  it("le statut de suivi d'un fichier disparu reste, lui aussi (l'overlay n'est pas cascade)", async () => {
+  // 03.09.2026 (soir, K-1727) — CE TEST DISAIT L'INVERSE, ET IL AVAIT RAISON
+  // CE MATIN. Il constatait que l'overlay de suivi SURVIVAIT a la cascade
+  // (« la clef de l'overlay est un dateiId, PAS une clef tag|bi »). Le konstat
+  // K-1727 a nomme ce fait comme un defaut, et la cascade a ete reparee depuis
+  // (lib/baustelleCascade.js : collectRefIds ramasse desormais les
+  // IDENTIFIANTS des objets retires, pas seulement leurs binaires). Le
+  // constat d'hier est donc devenu faux : on le retourne ici, sur le MEME
+  // geste et la MEME porte reelle, plutot que de le laisser figer un defaut
+  // repare. Preuve jumelle : messung-k1727-dateien-status-non-cascade.test.js.
+  it("le statut de suivi d'un fichier disparu part AVEC lui (l'overlay est cascade — K-1727)", async () => {
     const weeks = [mkWeek3()];
     await sSet(BAUSTELLENFOTOS_KEY, { [`${TAG}|0`]: [{ id: "foto-a", fileId: "a" }] });
     await dateienRepository.statusSetzen("foto:foto-a", "bearbeitet", "Julia Frank");
     const plan = baustellenLoeschplan(weeks, { weekTag: TAG, bi: 0 });
     await baustelleSidecarsLoeschen(plan, { wer: "Sarah Kim" });
     const overlay = await sGet(DATEIEN_STATUS_KEY, {});
-    // Constat, pas verdict : la clef de l'overlay est un dateiId, PAS une clef
-    // `tag|bi` — la cascade la laisse donc passer intacte, par construction.
-    // Une ligne de suivi sans piece est inoffensive a l'ecran (rien ne la lit)
-    // mais elle grossit sans fin : a instruire avec le Speicher, pas ici.
-    expect(overlay["foto:foto-a"]).toBeTruthy();
+    // K-1727 repare : la cascade retire l'overlay par l'ID de la photo, pas
+    // par une clef `tag|bi` qu'il n'a jamais portee. Plus de ligne de suivi
+    // sans piece — le magasin ne grossit plus sans fin.
+    expect(overlay["foto:foto-a"]).toBeUndefined();
   });
 });
 

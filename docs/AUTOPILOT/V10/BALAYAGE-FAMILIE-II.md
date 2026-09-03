@@ -4,7 +4,7 @@ Généré le 2026-09-03 par scripts/v10/balayage/familie-ii.mjs (V10, l'organe d
 balayages). 2109 exports examinés dans 298
 fichiers de production ; 430 candidats sans aucun lecteur de
 production hors de leur propre fichier, dont 84 que pas même un
-banc ne nomme. Bancs lus : 681, plus 354 bancs d'agents
+banc ne nomme. Bancs lus : 692, plus 354 bancs d'agents
 (agenten-*.test.js), comptés à part — voir la note sur les colonnes.
 
 AVERTISSEMENT, à relire avant toute action : ceci est une liste de
@@ -193,7 +193,7 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | baustelleKonvId | src/modules/chat/logic.js | 4 | 0 |
 | baustelleTeam | src/modules/chat/logic.js | 3 | 0 |
 | zielBaustellen | src/modules/dateien/logic.js | 3 | 0 |
-| DUBLETTE_WAHRSCHEINLICH | src/modules/dateien/qualitaet.js | 2 | 6 |
+| DUBLETTE_WAHRSCHEINLICH | src/modules/dateien/qualitaet.js | 3 | 6 |
 | MANGEL_WORT | src/modules/dateien/qualitaet.js | 0 | 1 |
 | QUALITAET_MAENGEL | src/modules/dateien/qualitaet.js | 1 | 0 |
 | QUALITAET_REGELN_STANDARD | src/modules/dateien/qualitaet.js | 0 | 0 |

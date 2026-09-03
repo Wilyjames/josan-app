@@ -1,14 +1,5 @@
 # V10 · ÉTAT DE LA COMPLÉTUDE (généré le 2026-09-03)
 
-<!-- 03.09.2026, tick d'ADAPTATION docs-digest-bilan · corps RÉGÉNÉRÉ par
-     `node scripts/v10/gardes/vollstaendigkeit.mjs` pendant ce tick : les
-     quatre chiffres ci-dessous sont de cette relance, pas d'une copie.
-     Ils n'ont PAS bougé depuis la relance de cette nuit (100/100, 169/169,
-     188/189, 25/30). Le titre porte cette fois la bonne date : le garde
-     imprime le jour UTC, et à l'heure de ce tick UTC et Europe/Berlin
-     tombent le même jour. Le défaut d'horloge du point ① n'est pas
-     corrigé pour autant — il ne se voit qu'entre 00h00 et 02h00 Berlin. -->
-
 Le garde énumère ce que la fusion doit revendiquer et le compare à la
 table de répartition (ZUTEILUNG.json). ROUGE tant qu'un élément est
 orphelin : la complétude se conquiert, elle ne s'affirme pas.
@@ -31,6 +22,12 @@ n400
 
 l.266 · l.267 · l.268 · l.270 · l.271
 
+<!-- 03.09.2026 au soir, COULOIR C · l'ANNEXE ci-dessous a ete EFFACEE une
+     TROISIEME fois, par la relance de mesure de ce couloir
+     (`node scripts/v10/gardes/vollstaendigkeit.mjs`, 4 chiffres releves :
+     100/100, 169/169, 188/189, 25/30 — inchanges). Elle est RESTAUREE
+     telle quelle depuis HEAD. Le defaut de l'outil est desormais au
+     registre, avec sa preuve chiffree (275 lignes supprimees, git diff). -->
 ---
 
 # ANNEXE DU 03.09.2026 — CE QUE LE TABLEAU CI-DESSUS NE VOIT PAS

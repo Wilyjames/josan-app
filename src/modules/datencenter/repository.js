@@ -162,9 +162,18 @@ const _datencenterRepositoryRoh = {
    *  pour empêcher (« cinq enregistrements lancés ensemble n'en laissaient
    *  qu'un »). On délègue : une seule écriture, une seule file, un seul
    *  invalidate. */
-  async bearbStatusSetzen(dokId, status, akteur = "") {
+  //  03.09.2026 — K-1725. La délégation du n°250 laissait tomber le QUATRIÈME
+  //  argument de `dateienRepository.statusSetzen` : `drole`. Résultat mesuré
+  //  (banc agenten-fix-k1725) : un appelant du Datencenter qui NOMMAIT son
+  //  profil — « material », « statistiker », absents de
+  //  SCHREIB_BEREICHE.dateien — écrivait quand même le sidecar partagé
+  //  state:dateien_status. La porte du domaine existait, elle ne recevait
+  //  simplement pas de quoi juger. On la lui passe.
+  //  L'appelant MUET passe toujours (`darfDateien("")` = vrai, n°250 ⑥) :
+  //  on ne ferme aucun écran qui marche, on juge celui qui se nomme.
+  async bearbStatusSetzen(dokId, status, akteur = "", drole = "") {
     if (!dokId || !status) return null;
-    return (await dateienRepository.statusSetzen(dokId, status, akteur)) || null;
+    return (await dateienRepository.statusSetzen(dokId, status, akteur, drole)) || null;
   },
 
   async bearbStatusList() { return dateienRepository.statusList(); },

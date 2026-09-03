@@ -35,12 +35,13 @@ LES SEPT GESTES DU TICK :
 3. CONSTATER ou RAPPORTER, jamais confondus. Un DEFAUT : art konstat,
   n<NNN>, preuve d'ecran obligatoire. Un test qui PASSE, vert : art
   bericht — jamais konstat. Le correcteur ne lit que les konstat.
-  LIRE UN BILAN VITEST (03.09) : ~790 fichiers, ~11 000 verts, une
-  poignee d'« expected fail » — ce ne sont PAS des rouges ; 2 a 3 min a
-  vide, 6 a 10 sous charge. Dans agenten-<revier>-*.test.js un defaut se
-  prouve par it.fails et se RETOURNE en it() a la reparation.
+  BILAN VITEST (03.09 soir) : ~1 033 fichiers, ~13 800 verts, ZERO
+  expected fail ; 2-3 min a vide, 6-10 sous charge.
   LES 31 REGLES DU 03.09 SONT TRANCHEES ET POSEES (AGENTEN-98-PREUVES,
   ENTSCHEIDUNGEN-31) : on mesure la regle nouvelle, jamais l'ancienne.
+  AXES JOUES (AXES-2026-09-03.md) : lis DOSSIERS/R<nn>.md §VII/VIII
+  d abord ; un banc agenten-* vert ne se remesure pas ; l ecran est a
+  toi. Couloir SANS session, le coffre connecte ; SANS MESURE ≠ vert.
 4. CORRIGER, en tick de JUGEMENT seulement : banc rouge-avant,
   correctif, banc vert. Un tick de MESURE ne corrige JAMAIS le code :
   il joue, il CONSTATE ; le constat instruit un juge. Toute ecriture

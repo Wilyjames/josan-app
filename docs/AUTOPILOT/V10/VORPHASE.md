@@ -1,4 +1,4 @@
-# V10 · LA PRÉ-PHASE CORRECTIONS (générée le 2026-09-02 23:15)
+# V10 · LA PRÉ-PHASE CORRECTIONS (générée le 2026-09-03 18:40)
 
 Décision de Wilfrid (28.08, verbatim) : « a) toutes les corection a
 faire a la v6 seront faites dabord a la v10 avant le debut des test.. ».
@@ -8,19 +8,6 @@ héritée : mesure, correctif, banc rouge-avant, PORTE, verdict d'écran
 en production, sol rendu. La première tâche n'est pas une ligne : c'est
 l'ADOPTION du travail du worker 88, tué en plein chantier (fichiers
 modifiés non commités listés au digest).
-
-<!-- 03.09.2026, tick d'adaptation doc-VORPHASE. Fait mesuré ce tick :
-     scripts/v10/greffier/greffier.mjs l.219-241 réécrit ce fichier ENTIER à
-     chaque lauf ; rien ici ne se tient à la main sans le dire. -->
-> **CETTE PAGE EST RECONSTRUITE, PAS TENUE À LA MAIN.**
-> `scripts/v10/greffier/greffier.mjs` (l.219–241) réécrit le fichier en entier à
-> chaque lauf : le titre daté, cette intro, la table (les lignes OPEN de la file
-> v6 gelée) et le compte final. Le texte « ÉTAT V10 » de chaque ligne vient de
-> `docs/AUTOPILOT/V10/VORPHASE-STAND.json` (21 clés `l.<n>`, une par ligne, non
-> touché depuis le 27.08). Les notes datées du 03.09 ajoutées plus bas ont été
-> posées à la main DANS la page générée : elles vivent jusqu'au prochain
-> `node scripts/v10/greffier/greffier.mjs`. Leur place durable est le STAND et le
-> générateur — hors de la propriété de ce tick, donc nommés dans `offen`.
 
 | # | file l. | priorité | titre |
 |---|---|---|---|
@@ -48,82 +35,3 @@ modifiés non commités listés au digest).
 
 21 lignes ouvertes héritées. La pré-phase est FINIE quand
 cette table est vide et que chaque clôture porte son verdict d'écran.
-
----
-
-<!-- 03.09.2026 — nuit des agents (docs/AUTOPILOT/V10/AGENTEN-BILAN-2026-09-02.md,
-     registre K-1452…K-1524, dossier des règles K-1525 clos par K-1542). Les 21
-     lignes ci-dessus n'ont pas bougé (le STAND date du 27.08) ; ce qui a bougé,
-     c'est le SOL sur lequel se prennent leurs verdicts d'écran. Bloc ajouté à la
-     main : il disparaît au prochain lauf du Greffier. -->
-## CE QUE LA NUIT DU 02→03.09 CHANGE POUR CES 21 LIGNES
-
-**Aucune ligne de la table n'est close par la nuit des agents.** Les 32 agents de
-mesure ont travaillé HORS du moteur, sans toucher au code livré, à la production
-ni à git : 245 défauts rapportés, 112 graves, **73 graves CONFIRMÉS** par
-refutateur (registre `K-1452`…`K-1524`), 133 moyens/bas à juger par les ticks, 59
-questions de règle, 85 fichiers de test, 362 mesures « sain » — détail par
-territoire dans `docs/AUTOPILOT/V10/AGENTEN-BILAN-2026-09-02.md`. Les 45 agents de
-réparation ont ensuite travaillé les deux listes
-`docs/AUTOPILOT/V10/INSTRUIT/AGENTEN/FIX-ARBEITSLISTE.json` (183 entrées) et
-`-2.json` (40 entrées), et en ont réparé la quasi-totalité.
-
-**Le dossier des règles ne tranche PAS l.253 ni l.261.** `K-1525` → clos par
-`K-1542` (02.09, 21 h, « toutes tes recommandations sont justes ») porte la clé de
-registre `moteur|agenten-du-02-09-les-questions-de-regle-attendent-wilfrid` : ce
-sont les **59 questions des agents** (Q… du dossier `FRAGEN/`), pas la décision de
-FORMAT attendue par la ligne 14 (l.253, gabarits construits) et la ligne 18
-(l.261, texte de notification composé à l'émission). Ces deux lignes restent chez
-Wilfrid, aucune ligne de code écrite — la règle de la file tient.
-
-### Lire les chiffres de la colonne « ÉTAT V10 »
-Les comptes « suite 9226/9226 … 9275/9275 » sont des mesures **du 27–29.08** ; ils
-ne se comparent plus à un lauf de cette nuit :
-
-- la suite fait aujourd'hui **~770 fichiers / ~10 700 tests, 6 à 10 minutes** —
-  tout timeout taré sur « une suite de 2 minutes » ment ;
-- les tests des agents s'appellent
-  `src/**/__tests__/agenten-<territoire>-*.test.js` et prouvent un défaut par
-  **`it.fails(...)`** : le test **PASSE tant que le défaut existe** et se
-  **retourne en `it(...)` le jour de la réparation** ;
-- donc le bilan vitest compte des **« expected fail » qui NE SONT PAS des
-  rouges** : qui lit `failed` sans lire `expected fail` conclut faux, dans un sens
-  comme dans l'autre.
-
-### Ce qu'un verdict d'écran exige maintenant
-Presque chaque ligne ci-dessus finit par « RESTE le verdict d'écran (session
-v10) ». Le sol a changé depuis que ces textes ont été écrits :
-
-- **profil Chrome en chemin ABSOLU** sous `~/JosanV10/couloirs` — K-0997 : les
-  chemins relatifs ont fabriqué `R08/` et `UserswilfrJosanV10profil/` à la racine
-  du dépôt ;
-- **profil inconnu → l'écran `konto` avec `KEIN_PROFIL_TEXT`** (Q06/Q41,
-  `src/lib/roles.js`), jamais le menu master : une session ouverte sur un profil
-  non reconnu ne prouve RIEN, elle ne fait que ne pas planter ;
-- **la barre des mois porte TOUJOURS le mois courant** (K-1417) : une sonde qui
-  lit un mois le CHOISIT d'abord, par l'outil partagé
-  `scripts/v10/schirm/lohn-monat-suchen.mjs` (`monatMitZeileSuchen`,
-  `monatSuchenNachLabel`, `monatJetzt` qui lit l'horloge) — jamais une date en
-  dur, jamais un helper recopié (banc `v10.keine-sonde-friert-ein-datum-ein`) ;
-- **la loi du pouce se mesure sur le LABEL QUI ACTIVE** (Q22) : le verdict d'écran
-  encore dû par la ligne 5 (l.8, les cinq cibles de l'Anmeldung, mesurées en 08 au
-  bouton) se relit sous cette règle ; l'écran de connexion passe désormais ses
-  chaînes par `tt` (six langues), donc les verdicts de langue des lignes 11, 12,
-  13, 16 et 17 se jouent dans la même passe ;
-- **avant toute lecture en production** : les deux migrations posées le 02.09
-  (`20260902180000` droit d'écrire `state:verwaltung`, `20260902190000`
-  Einsatzleitung lit la paie) s'appliquent par
-  `node scripts/v10/balayage/migration-anwenden.mjs <nom>` ; la garde des
-  migrations est à **53**, ce qui est bien le compte de `supabase/migrations/*.sql`
-  ce matin ;
-- **écriture sans Verlauf** : la garde n158 couvre maintenant TOUS les
-  repositories avec une liste `BEKANNT` — un correctif de ces 21 lignes qui écrit
-  sans laisser de trace la fera rougir ;
-- deux libellés à ne pas prendre pour des régressions pendant une session :
-  « + Mitarbeiter » ne pré-choisit plus 100 SI (la carte affiche « (offen) »,
-  Q25), et les `<select>` de Kfz-Kosten / Versicherung / Ereignisse portent
-  « — ⚠ TÜV abgelaufen » (Q27).
-
-### Ce que ce tick n'a PAS pu juger
-Sans navigateur, aucun des verdicts d'écran ci-dessus n'a été joué : ils sont
-NOMMÉS, pas cochés. Aucune ligne de la table n'a été fermée par ce tick.

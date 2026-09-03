@@ -490,3 +490,18 @@ elle n'interdit pas ce que Wilfrid ordonne HORS du moteur. Les 32 agents
 de mesure et les 45 agents de réparation du 02.09 ont travaillé dehors,
 sans git, sans navigateur, sans production, et n'ont rien joué de la
 série (§3quater).
+
+<!-- 03.09.2026 · session, soir · CE QUI A CHANGÉ DANS LA PRATIQUE. « Ce que les
+     organes savent jouer se joue en machine ; le reste se joue à l'écran »
+     (§2) a été pris au mot : la batterie et le transversal des 26 dossiers
+     ont été joués par des agents, un par Revier, par tests fonctionnels sur
+     les portes réelles (AXES-2026-09-03.md). Chaque dossier porte depuis une
+     section VII (verdict rubrique par rubrique, avec le banc qui le prouve)
+     et VIII (ce que la réparation a fermé). La série n'a plus à remesurer
+     ce qu'un banc vert prouve : elle lit VII/VIII, et joue l'écran
+     (« am_schirm »). L'instrument : SCHIRM rend « SANS MESURE » devant un
+     écran indécis avec un jeton vivant, jamais VERT ; les couloirs de profil
+     partent sans session et se connectent par le coffre dans la fenêtre ;
+     le profil maître n'est plus copié. SEC reste un état recalculé : la
+     réouverture croisée après les réparations du soir se prouve par la
+     suite complète (machine) et par la ronde (écran). -->

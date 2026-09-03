@@ -74,6 +74,8 @@ export const AKTION_LABEL = {
   backup_wiederherstellung_abgebrochen: "Wiederherstellung abgebrochen",
   barem_gewechselt: "Barem gewechselt",
   baustelle_geloescht: "Baustelle gelöscht",
+  baustelle_teilweise_geloescht: "Baustelle teilweise gelöscht", // 03.09 (19 h), K-1691 : cascade partielle nommee
+  datei_status_entfernt: "Dateistatus entfernt", // 03.09 (19 h), K-1727 : cascade du statut de suivi
   baustellen_adresse_verschoben: "Baustellen-Adresse verschoben",
   beleg_ergaenzt: "Beleg ergänzt",
   belegt: "Belegt",

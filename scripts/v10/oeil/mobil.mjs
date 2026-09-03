@@ -21,15 +21,22 @@
 //  session du profil v10 ; le clavier virtuel et l'appareil photo
 //  n'existent qu'à l'appareil réel (jalon). Jamais de faux vert.
 //
-//  Usage : node scripts/v10/oeil/mobil.mjs   (dist/ requis, serveur 4173
-//  réutilisé ou lancé). Rapport : docs/AUTOPILOT/V10/MOBIL-LETZTER-LAUF.json
+//  Usage : node scripts/v10/oeil/mobil.mjs   (dist/ requis ; le serveur
+//  est le NOTRE, sur un port pris par nous — jamais celui d'un autre
+//  mesureur : n436, voir le pave plus bas).
+//  Rapport : docs/AUTOPILOT/V10/MOBIL-LETZTER-LAUF.json
 // ============================================================
 
 import { writeFileSync, mkdirSync, readdirSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { spawnSync } from "node:child_process";
 import puppeteer from "puppeteer-core";
 import { chromePfad, serveurLocal } from "../gemeinsam.mjs";
+// n436 : les FAITS du sol (prendre un port par un bind, savoir si
+// quelqu'un repond deja, savoir si NOTRE serveur vit encore) sont mesures
+// et tenus par un banc dans le module de la Porte. On les importe.
+import { portFrei, bodenBesetzt, lebtNoch } from "../porte/baumbewegung.mjs";
 import { nimmWennFrei, gib } from "../moteur/schleuse.mjs";
 
 // Nom unique par processus : deux porteurs du meme nom se rendraient le
@@ -41,7 +48,45 @@ for (const ev of ["exit", "SIGINT", "SIGTERM"]) {
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
-const BASE = "http://localhost:4173";
+// ============================================================
+//  n436, MESURE DU 03.09 AU SOIR — LE VOLET MOBILE EST MORT SUR LE SOL
+//  D'UN AUTRE, ET SANS MEME RENDRE DE RAPPORT.
+//
+//  FAIT, a la commande, dans le couloir B : `node scripts/v10/oeil/
+//  mobil.mjs` a trouve 4173 occupe par le `vite preview` (pid 17368) d'un
+//  AUTRE Œil (pid 20388) ; `serveurLocal` a rendu `null` — « il ecoute
+//  deja, on le reutilise » — puis le volet a attendu l'ecluse CHROME. Le
+//  temps qu'il l'obtienne, l'autre Œil avait fini et tue SON serveur dans
+//  son `finally` : `page.goto` est tombe sur `net::ERR_CONNECTION_REFUSED
+//  at http://localhost:4173/` (mobil.mjs l.144), exception nue, exit 1,
+//  et MOBIL-LETZTER-LAUF.json PAS REECRIT — la ronde aurait relu un
+//  rapport de la veille en croyant lire celui du jour.
+//
+//  LE PORT SE PREND, IL NE SE SUPPOSE PAS LIBRE. Le volet choisit
+//  desormais SON port (4173 d'abord, puis une suite propre a son pid) en
+//  le PRENANT par un bind, et ne monte son `vite preview` que la ; un
+//  port qui repond deja est a autrui, on passe au suivant.
+// ============================================================
+const PORT_HABITUEL = 4173;
+const PORTS_CANDIDATS = [PORT_HABITUEL,
+  ...Array.from({ length: 20 }, (_, i) => 4200 + ((process.pid + i) % 300))];
+let BASE = `http://localhost:${PORT_HABITUEL}`;
+/** Le premier port que PERSONNE ne tient — « libre » est un bind reussi,
+ *  jamais une absence de reponse HTTP (un socket muet fait jeter `fetch`
+ *  et n'en est pas moins pris). Rend `{ port }` ou `{ motifs }`. */
+async function portDuMesureur() {
+  const motifs = [];
+  for (const port of PORTS_CANDIDATS) {
+    if (await bodenBesetzt(`http://localhost:${port}`, 1500)) {
+      motifs.push(`${port} : un serveur y repond deja — il est a autrui, et son proprietaire le tue dans son finally (n436)`);
+      continue;
+    }
+    const libre = await portFrei(port);
+    if (libre === true) return { port, motifs };
+    motifs.push(`${port} : ${libre === false ? "PRIS (bind refuse) alors que rien n'y repond en HTTP (n436 ①)" : "impossible de savoir s'il est libre (bind sans reponse) — on ne devine pas"}`);
+  }
+  return { port: null, motifs };
+}
 const RAPPORT = join(repo, "docs", "AUTOPILOT", "V10", "MOBIL-LETZTER-LAUF.json");
 
 // 03.09.2026 — la liste des navigateurs et l'attente HTTP étaient
@@ -73,7 +118,11 @@ function tailleDist() {
 }
 
 async function jouer() {
-  const rapport = { joue_le: new Date().toISOString(), lois: {}, verdict: "VERT" };
+  // 03.09 (n436) — LE RAPPORT NOMME SON SOL. Tant que le port etait cloue
+  // a 4173, l'adresse allait de soi et le rapport la taisait ; du jour ou
+  // le sol demenage, un rapport muet sur son sol ne dit plus ou il a
+  // mesure. L'Œil le fait depuis toujours (champ `base`).
+  const rapport = { joue_le: new Date().toISOString(), base: BASE, lois: {}, verdict: "VERT" };
   // L'ECLUSE DU NAVIGATEUR (29.08, decision de Wilfrid) : un seul Chrome vit
   // a la fois. La machine a 7,2 Go et six mesureurs n'y tiennent pas ; le
   // worker qui manque de memoire renonce a l'ecran et lit du code a la place.
@@ -200,11 +249,50 @@ async function mesurer(page, rapport) {
 }
 
 try {
-  // `serveurLocal` rend null quand un serveur écoute déjà : il est alors
-  // réutilisé, et surtout PAS arrêté par nous à la sortie.
+  // n436 : le port est PRIS par nous avant tout lancement. `serveurLocal`
+  // ne peut donc plus rendre `null` pour « quelqu'un ecoute deja » — s'il
+  // le fait, c'est qu'un tiers s'est glisse entre le bind de controle et
+  // le lancement, et cela se DIT au lieu de se subir.
+  const sol = await portDuMesureur();
+  if (!sol.port) {
+    console.error(`MOBIL: aucun port libre pour le serveur de mesure. ${PORTS_CANDIDATS.length} essais :`);
+    for (const m of sol.motifs.slice(0, 6)) console.error("  " + m);
+    process.exit(2);
+  }
+  BASE = `http://localhost:${sol.port}`;
+  if (sol.port !== PORT_HABITUEL) console.log(`MOBIL: le port habituel ${PORT_HABITUEL} est pris (${sol.motifs[0]}) — sol propre sur ${BASE}.`);
   try { serveur = await serveurLocal(repo, BASE); }
   catch (e) { console.error("MOBIL: " + ((e && e.message) || e)); process.exit(2); }
-  process.exitCode = await jouer();
+  if (!serveur) {
+    console.error(`MOBIL: ${BASE} etait libre au bind et repond pourtant sans que nous l'ayons lance — le sol est a autrui, rien n'est mesure (n436 ①).`);
+    process.exit(2);
+  }
+  if (!lebtNoch(serveur)) {
+    console.error(`MOBIL: notre vite preview est MORT aussitot sur ${BASE} — le port a ete pris entre le bind et le lancement (n436 ②).`);
+    process.exit(2);
+  }
+  // LA PORTE QUI MANQUAIT (03.09, n436) — le choix du sol n'etait
+  // mesurable que par un lauf complet (Chrome, ecluse). `--sol` prend le
+  // sol, le DIT, le rend, et sort : rien a l'ecran, rien d'ecrit,
+  // l'ecluse jamais prise.
+  if (process.argv.slice(2).includes("--sol")) {
+    console.log(`SOL ${BASE}`);
+    console.log("RAPPORT MOBIL-LETZTER-LAUF.json");
+  } else {
+    process.exitCode = await jouer();
+  }
 } finally {
-  if (serveur) serveur.kill();
+  if (serveur) tuerLeServeur(serveur);
+}
+
+// Sous Windows, tuer le node de vite laisse vivre ce qu'il a lance : un
+// `vite preview` orphelin sur un port EST le fantome n436 pour la marche
+// suivante. On abat l'arbre par le pid.
+function tuerLeServeur(proc) {
+  if (!proc || !lebtNoch(proc)) return;
+  try {
+    if (process.platform === "win32")
+      spawnSync("taskkill", ["/PID", String(proc.pid), "/T", "/F"], { encoding: "utf8", shell: false, timeout: 30000 });
+    else proc.kill("SIGTERM");
+  } catch { proc.kill(); }
 }

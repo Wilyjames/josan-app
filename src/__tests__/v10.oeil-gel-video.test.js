@@ -27,6 +27,10 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+// 03.09.2026 (soir, supervision K-1778) : la regle du mot des pixels vit
+// desormais dans gel.mjs, et l'Œil l'IMPORTE au lieu de la recopier. Le
+// banc la JOUE ici, au lieu de lire un ternaire dans le texte source.
+import { pixelWort } from "../../scripts/v10/oeil/gel.mjs";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const OEIL = readFileSync(join(RACINE, "scripts", "v10", "oeil", "oeil.mjs"), "utf8");
@@ -65,7 +69,12 @@ describe("v10 · l'Œil et le gel de la video (n426)", () => {
     // l'expression tient sur plusieurs lignes : on la lit jusqu'au champ suivant
     const fin = lignes.findIndex((l, i) => i > debut && l.includes("empreinte"));
     const expressionPixels = lignes.slice(debut, fin + 1).join("\n");
-    expect(expressionPixels).toMatch(/GEL_IMPOSSIBLE/);
+    // LA REGLE, JOUEE (et non plus lue) : sans gel, jamais « ECART ».
+    expect(pixelWort({ gelOk: false, pixelsIdentiques: false })).toBe("GEL_IMPOSSIBLE");
+    expect(pixelWort({ gelOk: false, pixelsIdentiques: true })).toBe("GEL_IMPOSSIBLE");
+    // ET LE CABLAGE : l'Œil prend ce mot-la, il n'en fabrique pas un autre.
+    expect(expressionPixels).toMatch(/pixelWort\(\{ approuver: APPROUVER, gelOk, pixelsIdentiques \}\)/);
+    expect(OEIL).toMatch(/import \{ gelUrteil, pixelWort \} from "\.\/gel\.mjs";/);
     // Le verdict ROUGE ne se prononce sur les pixels que si le gel a tenu.
     const rDebut = lignes.findIndex((l) => l.includes("const rouge ="));
     expect(rDebut).toBeGreaterThan(-1);

@@ -94,6 +94,59 @@ const _dateienRepositoryRoh = {
     return this.statusSetzen(dateiId, "neu", bearbeiter, drole);
   },
 
+  // ------------------------------------------------------------
+  //  03.09.2026 — K-1727 : LA PORTE QUE LA CASCADE N'AVAIT PAS.
+  //
+  //  MESURÉ (banc messung-k1727) : quand une Baustelle est supprimée, son
+  //  Postfach part bien (`state:baustellenfotos`, cascade §IV réparée) mais
+  //  l'OVERLAY DE SUIVI du même fichier survit — `state:dateien_status`
+  //  garde « bearbeitet · Julia Frank » pour une photo qui n'existe plus.
+  //  CAUSE : les clefs de cet overlay sont des `foto:<id>` / `tankbeleg:<id>`
+  //  / un dateiId nu, JAMAIS des `tag|bi` ; `remapPipeKey` (lib/
+  //  baustelleCascade.js) ne les reconnaît donc pas et les laisse passer
+  //  telles quelles, et leur VALEUR ({status, ts, bearbeiter}) ne nomme aucun
+  //  chantier, donc `hatBaustellenFeld` ne les voit pas non plus.
+  //
+  //  LA CASCADE NE PEUT PAS DEVINER : seule la liste des fichiers qui
+  //  partent le sait. Voici donc l'adresse à appeler, du côté qui possède le
+  //  magasin — même forme que `mitarbeiterEntfernt` chez les Anträge : UN
+  //  geste nommé, idempotent, tracé (n°158), que le voisin appelle avec ce
+  //  qu'il a sous la main.
+  //  Elle accepte les trois formes qui circulent : `foto:<id>`,
+  //  `tankbeleg:<id>` ou l'id nu — et retire aussi les préfixées quand on ne
+  //  lui donne que l'id, parce que c'est exactement ce que la cascade a en
+  //  main (les entrées de `state:baustellenfotos`).
+  //  LA CASCADE DE LA BAUSTELLE, elle, s'est réparée le même soir chez elle
+  //  (lib/baustelleCascade.js : `collectRefIds` ramasse les identifiants des
+  //  objets retirés, pas seulement leurs binaires). Cette porte reste utile
+  //  aux AUTRES chemins par lesquels un fichier s'en va — le Postfach, une
+  //  suppression à la pièce — qui n'avaient, eux non plus, rien à appeler.
+  // ------------------------------------------------------------
+  async statusEntfernen(dateiIds, { wer = "", grund = "" } = {}) {
+    const liste = (Array.isArray(dateiIds) ? dateiIds : [dateiIds])
+      .map((x) => clean(x && typeof x === "object" ? (x.id || x.fileId) : x)).filter(Boolean);
+    if (!liste.length) return null;
+    // Les trois adresses possibles du MÊME fichier.
+    const treffer = new Set();
+    for (const id of liste) { treffer.add(id); treffer.add("foto:" + id); treffer.add("tankbeleg:" + id); }
+    const S = await sGet(DATEIEN_STATUS_KEY, {});
+    const weg = Object.keys(S).filter((k) => treffer.has(k));
+    if (!weg.length) return S;                 // idempotent : rien à retirer
+    const neu = { ...S };
+    for (const k of weg) delete neu[k];
+    await sSet(DATEIEN_STATUS_KEY, neu);
+    invalidateStatus();
+    // n°158 — un suivi qui disparaît est une décision, pas un détail : elle
+    // porte son auteur et son motif, comme la suppression qui l'a causée.
+    try {
+      await logEreignis({ domaene: "dateien", aktion: "datei_status_entfernt",
+        akteur: clean(wer) || null, ref: weg.join(","),
+        vorher: weg.map((k) => (S[k] && S[k].status) || "").join(","), nachher: null,
+        details: { dateien: weg, grund: clean(grund) || null } });
+    } catch { /* la trace ne défait pas une écriture déjà vraie */ }
+    return neu;
+  },
+
   // ---- Photos de chantier ----
   async fotosList() { return sGet(BAUSTELLENFOTOS_KEY, {}); },
 

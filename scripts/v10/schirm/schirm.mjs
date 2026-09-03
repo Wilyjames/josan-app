@@ -91,11 +91,14 @@ import { nimmWennFrei, gib } from "../moteur/schleuse.mjs";
 // donne sont le MEME fait vu de deux cotes ; ils se disent une fois, dans
 // logik.mjs, et la ronde derive le sien du nombre de sondes de proben/.
 import { RONDE_A_TAKT_MIN, SCHIRM_ECLUSE_WARTEN_MIN } from "../moteur/logik.mjs";
-import { chromePfad, serveurLocal, sitzungAmSchirm, sitzungBefund, speicherSchluessel, konsoleSortieren, RAHMEN_KONSOLE_ERWARTET, couloirKarteLesen, anmeldungImFensterErlaubt } from "../gemeinsam.mjs";
+import { chromePfad, serveurLocal, sitzungAmSchirm, sitzungBefund, speicherSchluessel, konsoleSortieren, RAHMEN_KONSOLE_ERWARTET, couloirKarteLesen, anmeldungImFensterErlaubt, klickText } from "../gemeinsam.mjs";
 // K-1715 §2 : le geste de connexion et la question « le coffre est-il
 // pose ? » vivent dans le module du coffre, jamais ici (le secret ne
 // traverse aucun autre fichier — n°379, Wortlaut 181).
 import { anmeldenImFenster, coffreVorhanden } from "../oeil/anmeldung-im-fenster.mjs";
+// K-1761 §3 : le verdict d'un lauf qui n'a pas tout mesure — fonction pure,
+// donc JOUABLE par un banc (schirm.mjs, lui, ouvre Chrome a l'import).
+import { laufVerdikt } from "./verdikt.mjs";
 
 // K-0395 : 90 s — au-dessus des 46-50 s mesures sous charge, et tres en dessous
 // du plafond que l'appelant nous donne (schirmPlafondMin, logik.mjs : il compte
@@ -140,6 +143,36 @@ const PROD = drapeau("--produktion");
 const BASE = PROD ? "https://josan-cockpit.de" : lireArg("--url", "http://localhost:4173");
 const FILTRE = lireArg("--filtre", "");
 const PROFIL = lireArg("--profil", null);
+
+// ============================================================
+//  03.09.2026 (soir) — K-1761 §1 · LA PORTE DU PROFIL NE SE TRAVERSAIT
+//  JAMAIS, ET C'EST CE QUI SAUTAIT 30 SONDES SUR 35.
+//
+//  MESURE (SCHIRM-COULOIR-A-LOKAL3.json) : « etat unentschieden apres
+//  150.8 s », 30 sondes sautees, exit 2 — sur un ECRAN PARFAITEMENT
+//  LISIBLE. Le meme profil, le meme build, le meme Chrome (headless
+//  "new", memes args) sondes a la main rendaient `profilwahl` des la 3e
+//  seconde, STABLE a 3/8/15/30 s, titre « Profil wählen », zero erreur
+//  console ; et un simple clic sur le libelle « 👑 Administrator » (le
+//  libelle QUI ACTIVE — Q22) rendait `angemeldet` des la 3e seconde,
+//  barre laterale complete.
+//
+//  L'ecran n'etait donc pas indecis : il ATTENDAIT UN CLIC QUE SCHIRM
+//  NE DONNAIT JAMAIS. `sitzungAmSchirm` et `anmeldenImFenster` acceptent
+//  tous deux `opts.aufProfilwahl` depuis le 03.09 (gemeinsam.mjs:427-460)
+//  — schirm.mjs ne le passait NULLE PART (zero occurrence dans ce
+//  fichier ; les quatre du depot vivaient toutes chez le fournisseur).
+//  Un rappel offert que personne ne branche est un rappel qui n'existe
+//  pas : la porte se traverse ici, avec le meme geste que `menueBefund`
+//  (klickText sur le profil), et le profil choisi est NOMME au rapport.
+// ============================================================
+const PROFIL_NAME = lireArg("--profilname", "Administrator");
+let profilwahlGeklickt = null;   // null = jamais rencontree ; true/false = clic rendu
+const durchDieProfilwahl = async (page) => {
+  profilwahlGeklickt = await klickText(page, PROFIL_NAME);
+  console.log(`  profil : porte « Profil wählen » rencontree — clic sur « ${PROFIL_NAME} » ${profilwahlGeklickt ? "RENDU" : "IMPOSSIBLE (aucune tuile ne porte ce nom)"}`);
+  return profilwahlGeklickt;
+};
 
 // ============================================================
 //  K-0997 (02.09) — UN PROFIL CHROME SE DONNE EN CHEMIN ABSOLU.
@@ -342,7 +375,29 @@ try {
     // dire au rapport un chargement de moins que ce que le quota a paye.
     ladungenZaehlen(sonde, gardeZaehler);
     try {
-      await sonde.goto(BASE, { waitUntil: "domcontentloaded" });
+      // ============================================================
+      //  03.09.2026 (soir) — K-1761 §2 · UNE PAGE DE GARDE NE SE REND PAS
+      //  SUR UN SEUL ESSAI. Un unique `goto` qui jette (ERR_ABORTED)
+      //  figeait `schirm={zustand:"unlesbar"}`, le geste du coffre
+      //  n'etait meme pas TENTE, et 29 sondes sautaient — sous un VERT
+      //  (SCHIRM-COULOIR-A-LOKAL2.json). Le caractere TRANSITOIRE est
+      //  mesure : le MEME goto, sur le MEME serveur et le MEME profil,
+      //  rend 200 en 116 ms d'un tour a l'autre et jette en 40 ms au
+      //  suivant. Trois essais, et l'echec final NOMME les trois.
+      // ============================================================
+      const versucheGoto = [];
+      for (let essai = 1; essai <= 3; essai++) {
+        try {
+          await sonde.goto(BASE, { waitUntil: "domcontentloaded" });
+          versucheGoto.push(`essai ${essai} : ouvert`);
+          break;
+        } catch (e) {
+          versucheGoto.push(`essai ${essai} : ${String((e && e.message) || e).slice(0, 90)}`);
+          if (essai === 3) throw new Error(`la page de garde n'a pas pu etre ouverte en 3 essais — ${versucheGoto.join(" | ")}`);
+          await new Promise((r) => setTimeout(r, 1500));
+        }
+      }
+      if (versucheGoto.length > 1) console.log(`  profil : page de garde ouverte au ${versucheGoto.length}e essai (${versucheGoto.join(" | ")})`);
       // Le JETON se lit d'abord, a la seconde ou l'ancien garde le lisait :
       // sinon l'app, qui jette la cle des que son relevement echoue, ferait
       // disparaitre du rapport la contradiction meme que le n°379 nomme.
@@ -351,7 +406,7 @@ try {
       // K-1713 : le jeton ne decide pas de la session (n°379) — il decide
       // de la PATIENCE (l'app met > 40 s a se poser en production, K-1714)
       // et du droit de conclure a une absence.
-      schirm = await sitzungAmSchirm(sonde, { jetonLebt: !!befund.lebt, jetonMotif: befund.motif });
+      schirm = await sitzungAmSchirm(sonde, { jetonLebt: !!befund.lebt, jetonMotif: befund.motif, aufProfilwahl: durchDieProfilwahl });
 
       // ============================================================
       //  03.09.2026 (soir) — K-1715 §2 · UN COULOIR SE FAIT SA PROPRE
@@ -387,7 +442,7 @@ try {
       anmeldung.karte = karte.befund;
       if (anmeldung.ja) {
         console.log(`  profil : connexion DANS LA FENETRE (coffre) — ${anmeldung.grund}`);
-        const geste = await anmeldenImFenster(sonde, { sekunden: 20 });
+        const geste = await anmeldenImFenster(sonde, { sekunden: 20, aufProfilwahl: durchDieProfilwahl });
         anmeldung.versucht = true;
         anmeldung.geste = geste.geste;
         anmeldung.ergebnis = { lebt: geste.lebt, zustand: geste.zustand, grund: geste.grund, sekunden: geste.sekunden };
@@ -397,6 +452,7 @@ try {
           schirm = await sitzungAmSchirm(sonde, {
             jetonLebt: true,
             jetonMotif: "session nee dans la fenetre par le coffre (K-1715 §2)",
+            aufProfilwahl: durchDieProfilwahl,
           });
           console.log(`  profil : apres connexion, l'ecran dit « ${schirm.zustand} » — ${schirm.grund || ""}`);
         } else {
@@ -434,6 +490,14 @@ try {
     rapport.sitzung_schirm = schirm;
     rapport.sitzung_befund = befund;   // le JETON : nommé, jamais décisif (n°379)
     rapport.anmeldung_im_fenster = anmeldung;   // K-1715 §2 : ce qui a été permis, tenté, obtenu — et pourquoi
+    // K-1761 §1 : la porte du profil est un FAIT du lauf — rencontree ou non,
+    // traversee ou non. Sans lui, un « unentschieden » ne se relit pas.
+    rapport.profilwahl = {
+      name: PROFIL_NAME,
+      angetroffen: profilwahlGeklickt !== null,
+      durchschritten: profilwahlGeklickt === true,
+      durch_die_garde: !!schirm.profilwahlDurchschritten,
+    };
     console.log(`  profil : ${PROFIL}`);
     console.log(`  profil : session ${rapport.sitzung} a l'ECRAN`
       + ` (etat « ${schirm.zustand} » apres ${schirm.sekunden} s`
@@ -695,6 +759,34 @@ try {
 //  Le 2 est deja le code du refus de cadre (--profil relatif, aucune sonde
 //  a jouer) : c'est le meme genre de fait, un instrument hors d'etat.
 // ============================================================
+// ============================================================
+//  03.09.2026 (soir) — K-1761 §3 · LA GARDE ETAIT MORTE DANS LE MODE QUE
+//  LA MAISON A ADOPTE LE MEME JOUR.
+//
+//  K-1713 n'armait `ohneMessung` que sur UNE premisse : « le JETON VIT
+//  devant un ecran indecis ». Or depuis K-1715 §1 le couloir part
+//  --ohne-sitzung : au premier tour le jeton est ABSENT PAR
+//  CONSTRUCTION, la premisse est donc TOUJOURS fausse, et un lauf qui
+//  n'avait joue que 5 sondes sur 34 rendait « SCHIRM: VERT », exit 0
+//  (SCHIRM-COULOIR-A-LOKAL2.json : 29 lignes « saut … », 5 vertes, code
+//  0). Le lauf voisin, jeton vivant, rendait SANS MESURE sur le MEME
+//  nombre de sondes non jouees : c'etait la vivacite du jeton, et non
+//  l'absence de mesure, qui decidait du verdict.
+//
+//  LA PREMISSE JUSTE EST LE FAIT LUI-MEME : des sondes qui devaient
+//  etre mesurees ne l'ont PAS ETE. Peu importe pourquoi, peu importe le
+//  jeton — un instrument qui n'a pas regarde ne rend pas un vert. Le
+//  motif du jeton reste, quand il existe, parce qu'il repare.
+// ============================================================
+//  La decision vit dans `verdikt.mjs` — en fonction PURE, parce qu'un
+//  lauf autonome ne s'importe pas et qu'une loi qu'aucun banc ne peut
+//  JOUER n'est pas une loi.
+const urteilDesLaufs = laufVerdikt({
+  sondes: rapport.sondes, geplant: rapport.geplant, ohneMessung, sprungGrund, verdict: rapport.verdict,
+});
+ohneMessung = urteilDesLaufs.ohneMessung;
+sprungGrund = urteilDesLaufs.sprungGrund;
+if (ohneMessung) for (const s of rapport.sondes) if (s.verdict === "UEBERSPRUNGEN") s.ohne_messung = true;
 if (ohneMessung && rapport.verdict === "VERT") rapport.verdict = "OHNE MESSUNG";
 if (ohneMessung) {
   const sautes = rapport.sondes.filter((s) => s.verdict === "UEBERSPRUNGEN");

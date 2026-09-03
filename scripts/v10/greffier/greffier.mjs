@@ -372,12 +372,31 @@ REGISTRE : 69 des 73 clefs de campagne sont CLOSES ; 4 restent ouvertes
 KONSTATE.jsonl : 1675 lignes, dernier id K-1670, 43 faits ouverts, aucun
 mis de côté.
 
-CONSÉQUENCE POUR QUI LIT LA SUITE : 790 fichiers / ~10 975 tests verts,
-2 à 3 minutes sur machine libre et 6 à 10 sous charge, et 7 « expected
-fail » qui ne sont PAS des rouges (convention it.fails des 118 bancs
-agenten-*, 98 la nuit dernière, 469 le 02.09). Et surtout : les 31 règles
-sont POSÉES — une sonde qui mesure encore la règle d'hier ne rapporte pas
-un défaut, elle rapporte son propre retard.
+L'APRÈS-MIDI ET LE SOIR DU 03.09, hors du moteur (STOP), trois vagues de
+plus : ① LE REJEU SUR LE FAIT (commit b56f3d70) — tout ce que la campagne
+avait écarté en lisant le code (37 refusés, 39 sains, 32 réfutés, 6 « faux
+positifs » n158) a été REJOUÉ par test fonctionnel : 156 verdicts, 112 sains
+prouvés, 37 défauts réels réparés ; n°159 tranché (par la porte de l'écran,
+l'homme de la session signe, jamais le service) ; AUSWERTUNG-2026-09-03.md.
+② LA BATTERIE DES AXES JOUÉE EN MACHINE (commit 91497602) — 26 agents, un
+par Revier : A1-A15 + les cinq volets du transversal, 520 rubriques rendues
+(490 jouées, 27 à l'écran, 3 sans objet), 97 défauts mesurés, 78 réparés ;
+chaque DOSSIERS/R<nn>.md porte une section VII (verdicts) et VIII (ce que la
+réparation a fermé) ; AXES-2026-09-03.md. ③ L'INSTRUMENT : SCHIRM rend « SANS
+MESURE » (exit 2) devant un écran indécis avec un jeton vivant, jamais VERT
+(K-1713) ; le pool ne copie plus la session du maître — couloir
+--ohne-sitzung, connexion par le coffre dans la fenêtre (K-1715) ; la Porte
+garde la cause de ses rouges (K-1405/K-1406) ; le balayage du Verlauf lit
+spur/pauseSpur, les codes morts sont exactement AKTION_HISTORISCH.
+
+CONSÉQUENCE POUR QUI LIT LA SUITE : ~1 033 fichiers / ~13 800 tests verts,
+ZÉRO « expected fail » (plus aucun it.fails debout : un défaut se répare
+dans le tick et sa preuve est un it() vert), 2 à 3 minutes sur machine
+libre et 6 à 10 sous charge. Ce qu'un banc agenten-axe-* / agenten-reparatur-*
+/ agenten-nachspiel-* prouve déjà ne se remesure pas : lis la section
+VII/VIII du dossier AVANT de jouer une rubrique. Les 31 règles sont
+POSÉES — une sonde qui mesure encore la règle d'hier ne rapporte pas un
+défaut, elle rapporte son propre retard.
 
 LES CINQ DÉCISIONS DE DOCTRINE de Wilfrid (concept, ch. 15) restent
 ouvertes, sans urgence : liste blanche de l'Exécuteur, fréquences de la

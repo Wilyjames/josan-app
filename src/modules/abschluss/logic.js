@@ -18,6 +18,7 @@
 //  pour l'argent du mois, la même que l'Auszahlung, le CSV et le DATEV.
 // ============================================================
 import { clean } from "../../lib/format.js";
+import { tt } from "../../i18n.js";
 import { lnKey } from "../ln/logic.js";
 
 export const ABSCHLUSS_STATUS = ["offen", "geprueft", "geschlossen"];
@@ -398,4 +399,15 @@ export function abschlussFehler(a) {
   if (!istMonat(x.monat)) return "Monat fehlt (JJJJ-MM)";
   if (x.status && !ABSCHLUSS_STATUS.includes(x.status)) return "Unbekannter Status";
   return null;
+}
+
+
+// 03.09.2026 — K-1729 : un refus de la porte (`abschlussRepository`) arrivait
+// à l'écran EN ALLEMAND alors que le catalogue connaissait déjà sa phrase :
+// le point d'affichage passait `e.message` nu au toast. Aucun texte neuf ici,
+// seulement le BRANCHEMENT qui manquait. Un motif inconnu du catalogue retombe
+// sur lui-même (repli identité de `tt`), donc rien ne se perd.
+export function abschlussFehlerText(e) {
+  const roh = e && e.message ? e.message : String(e == null ? "" : e);
+  return tt(roh);
 }

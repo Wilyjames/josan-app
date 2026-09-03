@@ -1,0 +1,52 @@
+{
+  "titre": "L'OEIL PHOTOGRAPHIE UNE AUTRE IMAGE DU FILM QUE CELLE QU'IL DECLARE AVOIR GELEE",
+  "quand": "2026-09-03, couloir B du soir (opus), moteur en STOP",
+  "objet": "anmeldung.tablette.hell, sur le BUILD LOCAL (vite preview, port choisi libre par l'outil apres n436)",
+  "le_fait": "Le lauf de 2026-09-03T16:45:25.230Z rend ROUGE : pixels ECART, empreinte 18fa78ca32d0927f, alors que L1..L6 sont TOUTES vertes et que le gel inscrit dans le rapport dit readyState 4, currentTime 0, paused true, peint 'frame', gele true. La capture n'est donc pas l'image zero du film : c'est une image PLUS LOIN dans rail-bg.mp4 (un homme de voie en orange y apparait a droite, absent de l'image de reference). Le gel du rapport ment sur ce que l'appareil a photographie.",
+  "chaine_de_garde": {
+    "capture_ROUGE": {
+      "fichier": "%USERPROFILE%/JosanV10/preuves/K1746-tablette-hell-LAUF-16h45-ECART.png",
+      "octets": 718557,
+      "sha256": "18fa78ca32d0927f0b71becb6066cbc2e9dc60dedc48392511f477b5201a94e3",
+      "empreinte_oeil": "18fa78ca32d0927f"
+    },
+    "capture_VERTE_60_s_plus_tard": {
+      "fichier": "%USERPROFILE%/JosanV10/preuves/K1746-tablette-hell-LAUF-16h46-IDENTIQUE.png",
+      "octets": 702291,
+      "sha256": "9746d45cbc4c53c2577c1bcff1b400b954866f2eea8c510beaf4fed688f26960",
+      "empreinte_oeil": "9746d45cbc4c53c2",
+      "note": "identique au referentiel approuve le 2026-08-27 (OEIL-MANIFEST.json)"
+    },
+    "carte_des_ecarts": "%USERPROFILE%/JosanV10/preuves/K1746-tablette-hell-DIFF.png",
+    "verification": "les 16 premiers hexa du sha256 de chaque PNG sont EXACTEMENT l'empreinte inscrite par l'Oeil : les deux pieces sont bien les captures des deux laufs."
+  },
+  "mesure_de_l_ecart": {
+    "outil": "pngjs, seuil 6 sur la somme R+G+B",
+    "taille": "768 x 1024",
+    "pixels_differents": 481720,
+    "part": "61.25 %",
+    "boite": { "minX": 0, "maxX": 767, "minY": 0, "maxY": 1023 },
+    "lecture": "plein cadre — la signature d'une image de film differente, jamais celle d'un antialiasing, d'un curseur ou d'une police"
+  },
+  "frequence_mesuree": {
+    "laufs_de_l_oeil": 5,
+    "rouges": 1,
+    "detail": [
+      { "quand": "16:45:25Z", "tablette": "18fa78ca32d0927f", "verdict": "ROUGE (ECART)" },
+      { "quand": "16:46Z", "tablette": "9746d45cbc4c53c2", "verdict": "VERT" },
+      { "quand": "16:52Z", "tablette": "9746d45cbc4c53c2", "verdict": "VERT" },
+      { "quand": "16:53Z", "tablette": "9746d45cbc4c53c2", "verdict": "VERT" },
+      { "quand": "16:54Z", "tablette": "9746d45cbc4c53c2", "verdict": "VERT" }
+    ],
+    "handy_et_arbeitsplatz": "77b74f1a2c4e1057 et 3687937198fa4522 sur les CINQ laufs, sans une variation — l'instabilite ne touche que la tablette"
+  },
+  "sondes_jouees": {
+    "gel-derive": "9 tours (3 par ecran, cache chaud) : le gel tient, currentTime 0 et paused true 800 ms apres le gel, aucune derive",
+    "gel-declic": "6 tours sur la tablette, CACHE HTTP DESARME (page.setCacheEnabled(false)) pour refaire l'arrivee froide de la video d'apres un build : gel inscrit = gel au declic sur les 6, UNE SEULE empreinte (48e43895510879b0) sur 6 tours",
+    "conclusion": "la course n'a PAS ete reprovoquee a la demande en 15 tours de sonde. Le fait ne tient donc pas d'une reproduction sur commande, il tient de la PIECE : les deux PNG et leurs empreintes."
+  },
+  "le_dommage": "scripts/v10/moteur/ronde.mjs l.349 : `if (c.pixels === 'ECART') rouges.push('pixels')`, puis l.357 `lege('B', { schluessel: `oeil|${c.cle}|pixels` })`. La ronde depose donc un konstat de REGRESSION contre l'application pour un desordre de l'instrument. La garde de n426 (K-0085) ne l'arrete pas : elle ne protege que la cellule NON GELEE (GEL_IMPOSSIBLE -> TROU, jamais ECART) ; ici le gel se declare REUSSI, et le faux rouge passe.",
+  "ce_que_cela_contredit": "K-0167 (close par K-1307 le 02.09) affirmait, mesure a l'appui : « DEUX laufs consecutifs de l'Oeil sur le meme build sont PIXEL POUR PIXEL IDENTIQUES sur les six cellules — l'instrument est parfaitement deterministe ». Ce soir, deux laufs a 60 secondes d'intervalle rendent 61,25 % de pixels d'ecart sur anmeldung.tablette.hell. La retraction de K-0165 par K-0167 reste juste sur son point (le flottement ne se DEPLACE pas de cellule en cellule au hasard : quatre laufs sur cinq sont identiques au referentiel), mais l'affirmation de determinisme parfait, elle, ne tient plus.",
+  "reparation_nommee_non_jouee": "Dans oeil.mjs, le gel est pris APRES le style tag, puis on attend document.fonts.ready et 700 ms AVANT le declic : entre les deux, rien ne reverifie. Il faut REPRENDRE le gel a l'instant du declic (regeler toute video qui a derive ou qui vient d'apparaitre) et inscrire dans le rapport le gel DU DECLIC, pas celui d'avant l'attente ; toute video regelee doit se nommer dans le rapport. Non joue ici : la propriete d'ecriture du couloir B sur oeil.mjs est bornee au cas ou une PORTE manque.",
+  "portee": "AUCUN ecran, AUCUNE largeur, AUCUN theme n'est rouge du fait de l'application. L'application, elle, est VERTE sur les trois cellules et sur les six lois L1..L6, cinq laufs de suite."
+}

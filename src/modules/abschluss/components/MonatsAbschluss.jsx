@@ -16,7 +16,7 @@ import { C } from "../../../styles.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { abschlussRepository } from "../repository.js";
-import { schnappschuss, abweichungZumSchnappschuss } from "../logic.js";
+import { schnappschuss, abweichungZumSchnappschuss, abschlussFehlerText } from "../logic.js";
 
 const std = (min) => `${Math.floor((min || 0) / 60)}:${String(Math.abs(min || 0) % 60).padStart(2, "0")}`;
 
@@ -86,7 +86,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
       });
       toast && toast(`🔒 ${monatLabel} ${tt("geschlossen")}`);
       laden();
-    } catch (e) { toast && toast(e.message, "err"); }
+    } catch (e) { toast && toast(abschlussFehlerText(e), "err"); }
     setBusy(false);
   };
 
@@ -98,7 +98,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
       toast && toast(tt("Monat wieder geöffnet"));
       setOeffnenOffen(false); setGrund("");
       laden();
-    } catch (e) { toast && toast(e.message, "err"); }
+    } catch (e) { toast && toast(abschlussFehlerText(e), "err"); }
     setBusy(false);
   };
 

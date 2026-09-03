@@ -10,8 +10,9 @@
 //
 //  Zéro token : tout est local. Zéro conflit avec la campagne v6 : l'Œil
 //  a son propre navigateur (profil éphémère), son propre serveur (vite
-//  preview sur 4173), et ne touche ni la production ni le profil
-//  JosanMarathon.
+//  preview sur un port PRIS PAR LUI — 4173 s'il est libre, le suivant
+//  sinon, jamais celui d'un autre : n436, voir le pavé plus bas), et ne
+//  touche ni la production ni le profil JosanMarathon.
 //
 //  Usage :
 //    node scripts/v10/oeil/oeil.mjs --serveur              (mesure et compare)
@@ -40,13 +41,24 @@
 // ============================================================
 
 import { createHash } from "node:crypto";
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync, existsSync, rmSync, copyFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
 import puppeteer from "puppeteer-core";
 import { nimmWennFrei, gib } from "../moteur/schleuse.mjs";
+// n436 : les FAITS du sol (prendre un port par un bind, savoir si
+// quelqu'un repond, savoir si NOTRE serveur vit encore) sont mesures et
+// tenus par un banc dans le module de la Porte. On les importe ; on ne
+// les recopie pas.
+import { portFrei, bodenBesetzt, lebtNoch } from "../porte/baumbewegung.mjs";
+// 03.09.2026 (soir, supervision K-1778) — L'ŒIL PREND SA DECISION DE GEL
+// LA OU LE BANC LA JOUE. `gel.mjs` etait un JUMEAU : ses deux fonctions
+// pures etaient prouvees par agenten-fix-instrument-k1755-k1758, mais
+// l'Œil recopiait la meme regle a la main et n'importait rien — un
+// changement de la regle ICI serait passe sous un banc reste vert.
+import { gelUrteil, pixelWort } from "./gel.mjs";
 
 // Le nom qui tient l'ecluse, unique par processus : deux Oeils qui
 // s'appelleraient pareil se rendraient le verrou l'un de l'autre.
@@ -73,9 +85,43 @@ const drapeau = (nom) => args.includes(nom);
 // propre est ce que la ronde lit pour deposer ses konstats, et un lauf
 // etranger l'a remplace en silence pendant ce tick — sauve et remis en
 // place a la main, ce qui ne se demande a personne.
-const SOL_PROPRE = "http://localhost:4173";
-const BASE = lireArg("--url", SOL_PROPRE);
-const SOL_ETRANGER = BASE !== SOL_PROPRE;
+// ============================================================
+//  n436, RESTE NOMME PAR K-1717 (03.09 au soir) — « LE SOL PROPRE »
+//  ETAIT UN PORT, ET C'EST UNE ADRESSE, PAS UNE PROPRIETE.
+//
+//  `SOL_PROPRE` valait `http://localhost:4173` en dur, et toute la suite
+//  en decoulait : le nom du rapport, le refus de `--referenz`, le refus
+//  de `--serveur`. Consequence mesuree A LA COMMANDE ce soir, dans ce
+//  couloir meme : `node scripts/v10/oeil/oeil.mjs --serveur` a ecrit
+//  « serveur deja a l'ecoute, il est reutilise » et a mesure ses trois
+//  cellules sur le `vite preview` (pid 17368, ne a 18:24:42) d'un AUTRE
+//  Œil (pid 20388, `oeil.mjs --serveur`, ne a 18:24:40) encore vivant.
+//  Le proprietaire tue le sien dans son `finally` : s'il avait fini deux
+//  secondes plus tot, mes `page.goto` tombaient — le fantome n436 du
+//  02.09, a l'identique.
+//
+//  CE QUI CLOUAIT L'ŒIL AU PORT, et que la Porte a nomme sans pouvoir le
+//  reparer (porte.mjs l.803-810) : viser un autre port faisait ecrire le
+//  rapport sous `OEIL-LETZTER-LAUF.<hote>.json`, que ni la ronde ni le
+//  greffier ni l'instruction ne lisent. Le remede coupe donc la question
+//  en deux, la ou elle avait ete confondue :
+//   · le SOL est ETRANGER quand un `--url` le fait viser un hote qu'on
+//     n'a pas lance (la production, une preview d'ailleurs) — la regle
+//     K-0086 reste entiere, et c'est elle qui renomme le rapport ;
+//   · le PORT n'est qu'une adresse. Notre propre `vite preview` sur le
+//     build local reste NOTRE sol, sur 4173 comme sur 4212 : le rapport
+//     garde son nom, et la ronde le lit.
+//  `--url http://localhost:4173` reste le sol habituel, sans renommage :
+//  qui vise le port de l'Œil ne vise pas ailleurs.
+// ============================================================
+const PORT_HABITUEL = 4173;
+const SOL_HABITUEL = `http://localhost:${PORT_HABITUEL}`;
+const URL_DONNEE = lireArg("--url", null);
+const SOL_ETRANGER = !!URL_DONNEE && URL_DONNEE !== SOL_HABITUEL;
+// Le sol se connait avant la mesure et APRES le choix du port : ce que
+// `--serveur` prend, il l'inscrit ici, et le rapport porte l'adresse
+// reellement mesuree (champ `base`).
+let BASE = URL_DONNEE || SOL_HABITUEL;
 const AVEC_SERVEUR = drapeau("--serveur");
 const APPROUVER = drapeau("--referenz");
 
@@ -101,7 +147,7 @@ const RAPPORT = join(repo, "docs", "AUTOPILOT", "V10", NOM_RAPPORT);
 // pixels venus d'ailleurs empoisonne toutes les mesures suivantes, et le
 // refus se dit au lieu de se subir.
 if (SOL_ETRANGER && APPROUVER) {
-  console.error(`OEIL: --referenz REFUSE depuis un sol etranger (${BASE}). Le referentiel s'approuve depuis ${SOL_PROPRE}, jamais d'ailleurs.`);
+  console.error(`OEIL: --referenz REFUSE depuis un sol etranger (${BASE}). Le referentiel s'approuve depuis ${SOL_HABITUEL}, jamais d'ailleurs.`);
   process.exit(2);
 }
 for (const d of [REFERENZ, AKTUELL, dirname(MANIFEST)]) mkdirSync(d, { recursive: true });
@@ -161,6 +207,73 @@ async function attendreHttp(url, essais = 40) {
   }
   return false;
 }
+// ============================================================
+//  PRENDRE LE SOL — LE PORT SE CHOISIT LIBRE, ET « LIBRE » EST UN BIND.
+//
+//  Les trois FAITS viennent du module de la Porte (baumbewegung.mjs, ou
+//  ils ont ete mesures et ou un banc les tient) : `portFrei` PREND le
+//  port au lieu de frapper — un socket muet fait jeter `fetch` et n'en
+//  est pas moins pris ; `bodenBesetzt` dit si quelqu'un repond deja ;
+//  `lebtNoch` dit si NOTRE serveur vit encore quand le port repond — un
+//  `vite --strictPort` mort-ne fait repondre le serveur d'AUTRUI, et
+//  c'est tout le fantome n436 ②. Le geste est ici, avec les mots de
+//  l'Œil, parce qu'un `grund` qui dirait « la Porte » dans un rapport de
+//  l'Œil mentirait sur qui a mesure ; les FAITS, eux, ne sont pas
+//  recopies.
+//
+//  ET L'ŒIL NE REPREND PLUS LE SERVEUR D'AUTRUI. Avec `--serveur` il
+//  monte le SIEN : un port pris n'est plus une aubaine, c'est un port
+//  suivant. Sans `--serveur`, rien ne change — on vise un serveur deja
+//  debout, et c'est ce qu'on a demande.
+// ============================================================
+const PORTS_CANDIDATS = [PORT_HABITUEL,
+  // Une suite PROPRE au processus : deux Œils lances la meme seconde ne
+  // se disputent pas le meme second choix.
+  ...Array.from({ length: 20 }, (_, i) => 4200 + ((process.pid + i) % 300))];
+async function prendreLeSol(port, vite) {
+  const url = `http://localhost:${port}`;
+  if (await bodenBesetzt(url, 1500))
+    return { eigen: false, grund: `un serveur repond deja sur ${url} : il est a autrui, et son proprietaire le tue dans son finally (n436)` };
+  const libre = await portFrei(port);
+  if (libre === false)
+    return { eigen: false, grund: `le port ${port} est PRIS (bind refuse) alors que rien n'y repond en HTTP — un serveur d'autrui y monte ou s'y tait (n436 ①)` };
+  if (libre === null)
+    return { eigen: false, grund: `impossible de savoir si le port ${port} est libre (bind sans reponse) — on ne devine pas, on passe au suivant` };
+  let proc = null;
+  try {
+    proc = spawn(process.execPath, [vite, "preview", "--port", String(port), "--strictPort"], {
+      cwd: repo, stdio: "ignore",
+    });
+  } catch (e) { return { eigen: false, grund: `vite n'a pas pu etre lance sur ${port} (${String(e && e.message).slice(0, 80)})` }; }
+  proc.on("error", (e) => { derniereErreurHttp = String((e && e.message) || e); });
+  for (let i = 0; i < 40; i++) {
+    if (!lebtNoch(proc))
+      return { eigen: false, proc, grund: `notre vite est MORT aussitot sur ${port} (sortie ${proc.exitCode ?? proc.signalCode}) — le port a ete pris entre le bind de controle et le lancement (n436 ②)` };
+    if (await bodenBesetzt(url, 500)) {
+      // VIVANT APRES la reponse, aussi : repondre n'est un titre de
+      // propriete que si le repondeur est le notre.
+      if (!lebtNoch(proc))
+        return { eigen: false, proc, grund: `notre vite est mort pendant la frappe sur ${port} — c'est le serveur d'autrui qui repond (n436 ②)` };
+      return { eigen: true, proc };
+    }
+    await new Promise((res) => setTimeout(res, 250));
+  }
+  tuerLeServeur(proc);
+  return { eigen: false, proc, grund: `notre vite n'a pas repondu sur ${url} en 10 s${derniereErreurHttp ? ` (${derniereErreurHttp})` : ""}` };
+}
+
+// Sous Windows, tuer le node de vite laisse vivre ce qu'il a lance : un
+// `vite preview` orphelin sur un port EST le fantome n436 pour la marche
+// suivante. On abat l'arbre par le pid, comme la Porte le fait pour P4.
+function tuerLeServeur(proc) {
+  if (!proc || !lebtNoch(proc)) return;
+  try {
+    if (process.platform === "win32")
+      spawnSync("taskkill", ["/PID", String(proc.pid), "/T", "/F"], { encoding: "utf8", shell: false, timeout: 30000 });
+    else proc.kill("SIGTERM");
+  } catch { proc.kill(); }
+}
+
 async function demarrerServeur() {
   // 03.09 — `--serveur` sert LE SOL PROPRE, et lui seul. Avec `--url` vise
   // ailleurs, monter un vite preview sur 4173 puis attendre une reponse de
@@ -169,21 +282,28 @@ async function demarrerServeur() {
   // « serveur deja a l'ecoute » pour un serveur qu'il n'a pas lance. Meme
   // doctrine que K-0086 : le refus se dit au lieu de se subir.
   if (SOL_ETRANGER) {
-    console.error(`OEIL: --serveur REFUSE avec un sol etranger (${BASE}). Le serveur local ne sert que ${SOL_PROPRE} ; vise ailleurs, l'hote est deja debout.`);
+    console.error(`OEIL: --serveur REFUSE avec un sol etranger (${BASE}). Le serveur local ne sert que ${SOL_HABITUEL} ; vise ailleurs, l'hote est deja debout.`);
     process.exit(2);
   }
-  if (await attendreHttp(BASE, 2)) { console.log("OEIL: serveur deja a l'ecoute, il est reutilise."); return; }
   if (!existsSync(join(repo, "dist", "index.html"))) {
     console.error("OEIL: dist/ absent. Lancer d'abord: npm run build"); process.exit(2);
   }
   const vite = join(repo, "node_modules", "vite", "bin", "vite.js");
-  serveur = spawn(process.execPath, [vite, "preview", "--port", "4173", "--strictPort"], {
-    cwd: repo, stdio: "ignore",
-  });
-  if (!(await attendreHttp(BASE))) {
-    console.error(`OEIL: le serveur n'a pas repondu sur ${BASE} apres 10 s${derniereErreurHttp ? ` (derniere erreur: ${derniereErreurHttp})` : ""}.`);
-    process.exit(2);
+  const motifs = [];
+  for (const port of PORTS_CANDIDATS) {
+    const sol = await prendreLeSol(port, vite);
+    if (sol.eigen) {
+      serveur = sol.proc;
+      BASE = `http://localhost:${port}`;
+      console.log(`OEIL: sol PROPRE — vite preview ${sol.proc.pid} sur ${BASE}`
+        + (port === PORT_HABITUEL ? "." : ` (le port habituel ${PORT_HABITUEL} etait pris : ${motifs[0]}).`));
+      return;
+    }
+    motifs.push(`${port} — ${sol.grund}`);
   }
+  console.error(`OEIL: aucun port libre pour le serveur de mesure. ${PORTS_CANDIDATS.length} essais :\n  `
+    + motifs.slice(0, 6).join("\n  "));
+  process.exit(2);
 }
 
 // ---------- les lois, mesurées dans la page ----------
@@ -475,12 +595,78 @@ async function jouer() {
           }
           return etats;
         }, 8000);
-        const gelOk = gel.every((g) => g.gele);
         await page.evaluate(() => (document.fonts ? document.fonts.ready : Promise.resolve()));
         await new Promise((r) => setTimeout(r, 700));
         const lois = await page.evaluate(MESURE_LOIS(l.mobile));
         const L4 = { verdict: erreursConsole.length === 0, erreurs: erreursConsole.slice(0, 5) };
         const png = join(AKTUELL, `${cle}.png`);
+        // ============================================================
+        //  03.09.2026 (soir) — K-1755 · LE GEL SE PROUVE AU DECLIC, PAS
+        //  700 ms AVANT.
+        //
+        //  Le rapport du lauf de 16:45 inscrivait un gel REUSSI
+        //  (readyState 4, currentTime 0, paused true, peint « frame »,
+        //  gele true) et rendait ROUGE sur anmeldung.tablette.hell avec
+        //  L1..L6 toutes vertes. La piece le tranche : la capture
+        //  (18fa78ca32d0927f, empreinte inscrite par l'Œil lui-meme)
+        //  n'est PAS l'image zero de rail-bg.mp4 — un homme de voie en
+        //  orange y apparait, absent de la reference. Mesure : 481 720
+        //  pixels differents sur 768x1024 (61,25 %), boite plein cadre —
+        //  signature d'une AUTRE IMAGE DU FILM, jamais d'un antialiasing
+        //  ni d'une police. 1 lauf sur 5 (16:45 rouge ; 16:46, 16:52,
+        //  16:53, 16:57 verts a 9746d45cbc4c53c2).
+        //
+        //  CAUSE STRUCTURELLE, ET C'EST ELLE QU'ON REPARE : entre le gel
+        //  et le declic il y a `document.fonts.ready`, 700 ms d'attente
+        //  et une mesure complete des lois. RIEN ne reverifiait que la
+        //  video etait encore a l'arret — un `play()` differe (l'attribut
+        //  autoplay que React repose au re-rendu) rejouait le film pendant
+        //  cette fenetre, et c'est le gel D'AVANT qui etait ecrit au
+        //  rapport. Le faux rouge etait alors INDISCERNABLE d'une
+        //  regression : ronde.mjs l.349 en fait `pixels === "ECART"` et
+        //  l.357 depose un konstat de REGRESSION contre l'app. La garde
+        //  de n426/K-0085 ne l'arretait pas : elle ne couvre que la
+        //  cellule NON GELEE (GEL_IMPOSSIBLE -> TROU), et ici le gel se
+        //  declarait REUSSI.
+        //
+        //  LE GEL EST DONC REPOSE ET RELU A LA SECONDE DU DECLIC. S'il a
+        //  derive, la cellule devient un TROU (GEL_IMPOSSIBLE) — jamais
+        //  un ECART : un instrument qui n'est pas sur de son image
+        //  n'accuse pas l'app.
+        // ============================================================
+        const gelAmKlick = await page.evaluate(async () => {
+          const attendre = (v, ev, ms) => new Promise((res) => {
+            let clos = false;
+            const fini = (ok) => { if (!clos) { clos = true; res(ok); } };
+            v.addEventListener(ev, () => fini(true), { once: true });
+            setTimeout(() => fini(false), ms);
+          });
+          const etats = [];
+          for (const v of [...document.querySelectorAll("video")]) {
+            try {
+              const derive = !v.paused || v.currentTime !== 0;
+              if (derive) {
+                v.pause();
+                if (v.currentTime !== 0) { const seek = attendre(v, "seeked", 3000); v.currentTime = 0; await seek; }
+              }
+              etats.push({
+                readyState: v.readyState, currentTime: v.currentTime, paused: v.paused,
+                derive_seit_dem_gel: derive,
+                gele: v.readyState >= 2 && v.paused && v.currentTime === 0,
+              });
+            } catch (e) { etats.push({ gele: false, erreur: String(e).slice(0, 120) }); }
+          }
+          return etats;
+        });
+        // Le gel qui compte est celui des DEUX instants : avant la mesure
+        // des lois, et a l'instant ou l'obturateur s'ouvre.
+        // 03.09.2026 (soir, supervision K-1778) : la regle vit dans
+        // gel.mjs::gelUrteil, la ou le banc la joue — plus de copie ici.
+        const { gelOk, derive } = gelUrteil(gel, gelAmKlick);
+        if (derive) {
+          console.log(`  GEL DERIVE ${cle} : la video a bouge entre le gel et le declic`
+            + ` (${JSON.stringify(gelAmKlick)}) — cellule NON MESUREE (TROU), aucun ECART n'est prononce (K-1755).`);
+        }
         await page.screenshot({ path: png, fullPage: false });
         const empreinte = createHash("sha256").update(readFileSync(png)).digest("hex").slice(0, 16);
         await page.close();
@@ -551,10 +737,13 @@ async function jouer() {
           // n426 : une capture non gelee ne se compare a rien. Elle ne dit
           // pas "ECART" (ce mot appelle un konstat de regression, et la
           // ronde en depose un), elle dit ce qu'elle est : un TROU.
-          pixels: APPROUVER ? "REFERENCE_POSEE"
-            : (!gelOk ? "GEL_IMPOSSIBLE"
-              : (pixelsIdentiques === null ? "SANS_REFERENCE" : (pixelsIdentiques ? "IDENTIQUES" : "ECART"))),
-          empreinte, gel,
+          // 03.09.2026 (soir, supervision K-1778) : le mot des pixels vient
+          // de gel.mjs::pixelWort — le meme mot que le banc joue.
+          pixels: pixelWort({ approuver: APPROUVER, gelOk, pixelsIdentiques }),
+          // K-1755 : les DEUX gels sont au rapport. `gel` est celui d'avant
+          // la mesure des lois ; `gel_am_klick` est celui de l'instant du
+          // declic — c'est lui qui autorise (ou non) le mot « ECART ».
+          empreinte, gel, gel_am_klick: gelAmKlick, gel_derive: derive,
           details: {
             L2_fautifs: lois.L2.fautifs.slice(0, 15), L2_nombre: lois.L2.fautifs.length,
             // Q22, 03.09 : le compte BRUT (avant la règle du label) reste
@@ -632,6 +821,19 @@ async function jouer() {
   return rapport.verdict === "VERT" ? 0 : 1;
 }
 
+// LA PORTE QUI MANQUAIT (03.09, n436) — le choix du sol n'etait mesurable
+// que par un lauf complet (Chrome, ecluse, soixante secondes) : aucun banc
+// ne pouvait l'atteindre, et c'est pourquoi le defaut a survecu a trois
+// ticks. `--sol` prend le sol, le DIT, le rend, et sort. Rien n'est mesure
+// a l'ecran, rien n'est ecrit, l'ecluse n'est pas prise.
+if (drapeau("--sol")) {
+  await demarrerServeur();
+  console.log(`SOL ${BASE}`);
+  console.log(`RAPPORT ${NOM_RAPPORT}`);
+  if (serveur) tuerLeServeur(serveur);
+  process.exit(0);
+}
+
 try {
   if (AVEC_SERVEUR) await demarrerServeur();
   const code = await jouer();
@@ -642,5 +844,5 @@ try {
   // le serveur. Aucun de ces trois gestes n'attend le chemin heureux.
   await fermerNavigateur();
   try { gib("CHROME", MOI_OEIL); } catch { /* la maison a disparu */ }
-  if (serveur) serveur.kill();
+  if (serveur) tuerLeServeur(serveur);
 }

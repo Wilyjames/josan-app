@@ -439,12 +439,39 @@ function etape(nom, commande, args, options = {}, zusatzSignatur = null) {
       && (KOLLISION.test(texte) || bewegt === null || bewegt.length || prozess.mit.length || zusatzSignatur)) {
     const signe = signatur(texte, bewegt, prozess, zusatzSignatur);
     process.stdout.write(`(collision « ${signe} » — on rejoue une fois) `);
+    // ============================================================
+    //  03.09.2026 (soir) — K-1744 · « SUR » SE DIT DU SECOND LANCER,
+    //  PAS DU PREMIER.
+    //
+    //  MESURE : PORTE-LETZTER-LAUF.json du 16:23:00Z nomme
+    //  src/__tests__/v10.oeil-sol-etranger.test.js parmi ses bancs
+    //  rouges avec `reprise.attribution = "SUR"` — ce banc est VERT
+    //  (rejoue seul a 16:50:20Z et dans le vitest complet de 16:51Z,
+    //  3/3). La cause tient en une ligne : `bewegt` etait calcule UNE
+    //  fois, sur l'empreinte d'AVANT le PREMIER lancer, et jamais repris.
+    //  « SUR » etait donc ecrit parce que l'arbre avait bouge au premier
+    //  tour, sans que personne ne verifie qu'il s'etait tenu tranquille
+    //  pendant le second — c'est-a-dire pendant le lancer QUI A DECIDE
+    //  du verdict. Une attribution qui ne regarde pas la mesure qu'elle
+    //  qualifie n'est pas une attribution.
+    //
+    //  L'arbre est donc rephotographie JUSTE AVANT la reprise et relu
+    //  juste apres : « SUR » ne se dit plus que d'un sol qui bougeait
+    //  ENCORE pendant le second lancer ; un sol redevenu tranquille rend
+    //  « UNSICHER », avec la phrase qui dit pourquoi.
+    // ============================================================
+    const vorZweitem = abdruck(repo);
     r = spawnSync(commande, args, lauf);
     ueberzogen = ohneAntwort(r);
     if (ueberzogen) { coupure = (r.error && r.error.code) || `signal ${r.signal}`; waisen = waisenFaellen(r.pid); }
+    const bewegtBeiReprise = gewandert(repo, vorZweitem);
     reprise = { motif: signe, verdict_apres: ueberzogen ? "SANS REPONSE" : r.status === 0 ? "vert" : "ROUGE",
-      ...(bewegt === null ? { attribution: "INCONNUE" }
-        : bewegt.length ? { attribution: "SUR", gewandert: bewegt.slice(0, 12) } : {}) };
+      ...(bewegt === null || bewegtBeiReprise === null ? { attribution: "INCONNUE" }
+        : bewegtBeiReprise.length ? { attribution: "SUR", gewandert: bewegtBeiReprise.slice(0, 12) }
+          : bewegt.length ? { attribution: "UNSICHER", gewandert: bewegt.slice(0, 12),
+            attribution_grund: "l'arbre avait bouge pendant le PREMIER lancer, mais il s'est tenu tranquille pendant la reprise :"
+              + " le verdict du second lancer ne s'explique donc pas par le mouvement du sol (K-1744)" }
+            : {}) };
   }
   const duree = Math.round((Date.now() - debut) / 1000);
   const ok = r.status === 0;

@@ -220,7 +220,12 @@ async function waehleImNachweis(page, name, monatVoulu) {
 // ---------- les lois, mesurées DANS la page — même méthode que l'Œil
 // (scripts/v10/oeil/oeil.mjs MESURE_LOIS), restreinte à L1/L2/L3 et à
 // la clause « montant tronqué » (L4 est du ressort du cadre SCHIRM). ----------
-const MESURE_ECRAN = (estMobile) => `(() => {
+// 03.09.2026 (couloir A) — EXPORTE, ET POUR UNE SEULE RAISON : la sonde
+// `anmeldeschirm-oeil-matrix` mesure les MEMES trois lois (L1/L2/L3, loi du
+// pouce Q22) sur l'ecran d'entree. Deux copies de ce bloc deriveraient — c'est
+// exactement la faute que Q22 a payee ici et dans chrome-handy-daumen. Le
+// mesureur se partage, il ne se recopie pas.
+export const MESURE_ECRAN = (estMobile) => `(() => {
   const doc = document.scrollingElement || document.documentElement;
   const L1 = doc.scrollWidth <= doc.clientWidth + 1;
   const visibles = (sel) => [...document.querySelectorAll(sel)].filter((e) => {

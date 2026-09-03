@@ -168,6 +168,19 @@ function collectFileIds(value, out = new Set()) {
   return out;
 }
 
+/** R21/R08 (03.09.2026, K-1727) — les IDENTIFIANTS des objets réellement
+ *  retirés. `collectFileIds` ne ramasse que le binaire (`fileId`) ; l'overlay
+ *  de suivi, lui, est indexé par l'id de la PHOTO ou du document. */
+function collectRefIds(value, out = new Set()) {
+  if (!value || typeof value !== "object") return out;
+  if (Array.isArray(value)) { value.forEach((v) => collectRefIds(v, out)); return out; }
+  for (const [k, v] of Object.entries(value)) {
+    if (/^(id|fotoId|belegId|dateiId)$/.test(k) && typeof v === "string" && v) out.add(v);
+    else collectRefIds(v, out);
+  }
+  return out;
+}
+
 // ------------------------------------------------------------
 //  03.09.2026, R21 (défaut ③) — LA CASCADE LAISSAIT SA LIGNE D'INDEX.
 //
@@ -202,6 +215,27 @@ async function fileindexZeilenEntfernen(fileIds) {
     await sSet(FILEINDEX_KEY, bleibt);
     return roh.filter((z) => weg.has(indexZeileId(z))).map(indexZeileId);
   });
+}
+
+/** R08 (03.09.2026, K-1690/K-1691) — écrit le lot et RAPPORTE ce qui est tombé.
+ *  `Promise.all` s'arrêtait au premier rejet : les autres écritures partaient
+ *  quand même (rien n'annule une promesse en vol), mais plus une seule ligne
+ *  après lui ne s'exécutait — ni audit, ni trace. Ici : chaque clef est tentée
+ *  (`allSettled`), puis les tombées sont REJOUÉES UNE FOIS, sérialisées par
+ *  `sSeriell` — une collision de VERSION se résout en relisant ; un refus de
+ *  DROIT (RLS) retombe et se nomme au lieu de passer pour une collision. */
+async function lotSchreiben(paare) {
+  const ergebnisse = await Promise.allSettled(paare.map(([k, v]) => sSet(k, v)));
+  const nochmal = paare.filter((_, i) => ergebnisse[i].status === "rejected");
+  // Les reprises partent ENSEMBLE : `sSeriell` sérialise déjà par clef, et deux
+  // clefs différentes n'ont rien à s'attendre. Une flotte de refus de droit
+  // coûte alors le temps d'UNE reprise, pas la somme de quarante.
+  const zweiter = await Promise.allSettled(nochmal.map(([k, v]) => sSeriell(k, () => sSet(k, v))));
+  return nochmal
+    .map(([k], i) => [k, zweiter[i]])
+    .filter(([, r]) => r.status === "rejected")
+    .map(([k, r]) => ({ key: k, fehler: clean(r.reason && r.reason.message) || "unbekannt",
+      kollision: !!(r.reason && r.reason.kollision) }));
 }
 
 export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", grund = "Baustelle geloescht" } = {}) {
@@ -575,26 +609,89 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
   // R21 (03.09.2026) : le binaire ET sa ligne — voir l'en-tête ci-dessus.
   const indexZeilen = await fileindexZeilenEntfernen(fileIds);
 
-  await Promise.all(ausstehend.map(([k, v]) => sSet(k, v))); // n°77 : tout part d'un coup
+  // ============================================================
+  //  K-1727 (03.09.2026) — L'OVERLAY DE SUIVI SURVIVAIT À SON FICHIER.
+  //  `state:dateien_status` est indexé par `foto:<id>` / `tankbeleg:<id>` /
+  //  un dateiId brut, JAMAIS par `tag|bi`. Il traversait donc `remapMap`,
+  //  qui renvoie une clef non pipée TELLE QUELLE, et sa valeur
+  //  ({status, ts, bearbeiter}) ne porte aucun nom de chantier : ni la clef
+  //  ni la valeur ne pouvaient le voir partir. Un chantier supprimé laissait
+  //  « bearbeitet · Julia Frank » collé à un fichier qui n'existe plus.
+  //  La mesure se fait ici sur ce qui est RÉELLEMENT parti — les binaires
+  //  détruits et les identifiants des objets retirés — jamais sur un nom.
+  // ============================================================
+  const wegIds = new Set([...fileIds, ...collectRefIds(removed)]);
+  const statusPaar = ausstehend.find(([k]) => k === "state:dateien_status");
+  if (statusPaar && wegIds.size) {
+    statusPaar[1] = Object.fromEntries(Object.entries(statusPaar[1] || {})
+      .filter(([k]) => {
+        const s = String(k);
+        return !wegIds.has(s) && !wegIds.has(s.slice(s.indexOf(":") + 1));
+      }));
+  }
+
+  // n°77 : tout part d'un coup — mais un lot qui tombe à moitié se DIT
+  // désormais, se rejoue une fois, et laisse sa trace (R08, 03.09.2026).
+  const gescheitert = await lotSchreiben(ausstehend);
   const altAudit = lese(BAUSTELLE_DELETE_AUDIT_KEY, []);
   const eintrag = { id: `bst-audit-${Date.now()}`, baustelle: plan.baustelle || null,
     baustellen: planNamen(plan), wer, grund,
     ts: new Date().toISOString(), kaesten: (plan.refs || []).length, bereiche, dateien: fileIds.size,
     // R21 (03.09.2026) : combien de LIGNES d'index sont parties avec eux.
-    indexzeilen: indexZeilen.length };
-  await sSet(BAUSTELLE_DELETE_AUDIT_KEY, [...(Array.isArray(altAudit) ? altAudit : []), eintrag]);
+    indexzeilen: indexZeilen.length,
+    // R08 (03.09.2026, K-1690/K-1691) : ce que le lot n'a PAS réussi à écrire.
+    // Vide = suppression complète ; non vide = suppression PARTIELLE, nommée.
+    unvollstaendig: gescheitert.map((g) => g.key), vollstaendig: gescheitert.length === 0 };
+  let auditFehler = null;
+  // L'audit s'écrit MÊME quand le lot est tombé : c'est précisément le cas où
+  // il fait foi (K-1690 : l'écran ne montrait qu'un toast, le disque rien).
+  try {
+    await sSet(BAUSTELLE_DELETE_AUDIT_KEY, [...(Array.isArray(altAudit) ? altAudit : []), eintrag]);
+  } catch (e) { auditFehler = e; }
   // La trace universelle (cahier §1) reçoit l'acte de suppression. Le champ
   // s'appelle `geloescht`, PAS `baustelle(n)` : une cascade ULTÉRIEURE d'un
   // chantier homonyme purgerait sinon ce protocole — or il est la seule chose
   // qui doit survivre à une suppression.
   try {
-    await logEreignis({ domaene: "planung", aktion: "baustelle_geloescht", akteur: wer, grund,
+    await logEreignis({ domaene: "planung",
+      // R08 (03.09.2026) : une suppression partielle n'est PAS une suppression.
+      // Le journal ne peut pas dire « geloescht » d'un chantier encore debout.
+      aktion: gescheitert.length ? "baustelle_teilweise_geloescht" : "baustelle_geloescht",
+      akteur: wer, grund,
       details: { geloescht: [...new Set([...(plan.refs || []).map((r) => clean(r.titel)),
         ...((plan.baustellen || []).map(clean))])].filter(Boolean),
         kaesten: eintrag.kaesten, bereiche, dateien: fileIds.size,
-        indexzeilen: indexZeilen.length } });
+        indexzeilen: indexZeilen.length,
+        unvollstaendig: eintrag.unvollstaendig, ursachen: gescheitert } });
   } catch { /* la cloche ne fait jamais échouer l'acte */ }
   queryClient.invalidateQueries();
+  // ============================================================
+  //  R08 · 03.09.2026 (K-1690 / K-1691) — LE LOT QUI TOMBE A MOITIE.
+  //  Mesuré à l'écran, en production, cinq fois : pour l'einsatzleiter, le
+  //  refus RLS sur state:lohn remontait BRUT (« Kollision: state:lohn »)
+  //  pendant que state:material et state:eventlog étaient RÉELLEMENT écrits
+  //  — cascade partielle, aucun audit (la ligne d'après le Promise.all
+  //  n'était jamais atteinte), aucune reprise. Le Promise.all donnait
+  //  l'illusion du tout-ou-rien : il n'annule aucun effet de bord en vol.
+  //  DÉSORMAIS l'acte NOMME ce qu'il n'a pas pu faire, et l'erreur porte
+  //  ses clefs sur elle au lieu de laisser un message de base de données
+  //  arriver tel quel sur un écran d'exploitation.
+  // ============================================================
+  if (gescheitert.length) {
+    const e = new Error("Baustelle nur teilweise gelöscht");
+    e.teilweise = true;
+    e.gescheiterteKeys = eintrag.unvollstaendig;
+    e.ursachen = gescheitert;
+    // PAS de `e.kollision` : c'est tout le sujet de K-1690. Le refus mesuré
+    // n'était PAS une collision — state:lohn restait à la MÊME version, donc
+    // personne n'avait écrit contre nous. Le porter ici ferait rendre à
+    // `schreibFehlerText` le message de collision (storage.js l.180) et
+    // remettrait le faux nom sur l'écran que cette réparation vient d'enlever.
+    // La nature de chaque cause reste lisible dans `e.ursachen[].kollision`.
+    e.audit = eintrag;
+    throw e;
+  }
+  if (auditFehler) throw auditFehler;
   return eintrag;
 }
 

@@ -63,6 +63,19 @@ const uid = () =>
     ? crypto.randomUUID()
     : "kf-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
 
+/** 03.09.2026 — K-1726. La première station lue par l'OCR (Bloc 16,
+ *  `ocrTickets[].station`), ou "". C'est un VORSCHLAG, au même rang que
+ *  `ocrBetrag` : il ne décide rien, il donne au Datencenter la PARTIE sans
+ *  laquelle le niveau ③ des doublons ne peut pas rapprocher deux dépôts du
+ *  même ticket. Un multi-ticket rend la première : le Beleg est UNE pièce. */
+const erstStation = (tickets) => {
+  for (const t of Array.isArray(tickets) ? tickets : []) {
+    const s = clean(t && (t.station || t.tankstelle));
+    if (s) return s;
+  }
+  return "";
+};
+
 const LEER = { anfragen: [], transaktionen: [], belege: [], bewegungen: [], konten: {}, chats: [],
   rueckzahlungen: [], lohnabzuege: [], belegverluste: [] };
 // 03.09.2026 · R15/A7 — UN MAGASIN ABÎMÉ FAISAIT EXPLOSER TOUTES LES PORTES.
@@ -329,7 +342,7 @@ const kv = {
   /** Upload du Tankbeleg par le MA (cahier §15) : la SAISIE du MA fait foi,
    *  l'OCR n'est stocké que comme Vorschlag ; Beleg < gesendet → bewegung
    *  négative (dette) sur le konto — miroir exact de la RPC serveur. */
-  async belegEinreichen({ maId, transaktionId, dateiId, dateiIds = [], belegBetrag, ocrBetrag, ocrTickets = [], ocrNichtGelesen = [], baustellen = [], trajektReal = "", kmStand = null }) {
+  async belegEinreichen({ maId, transaktionId, dateiId, dateiIds = [], belegBetrag, ocrBetrag, ocrTickets = [], ocrNichtGelesen = [], baustellen = [], trajektReal = "", kmStand = null, tankstelle = "" }) {
     const S = norm(await sGet(FUELREQ_KEY, null));
     const tx = S.transaktionen.find((t) => t.id === transaktionId);
     if (!tx) throw new Error("Transaktion nicht gefunden");
@@ -363,6 +376,19 @@ const kv = {
       baustellen: Array.isArray(baustellen) ? baustellen : [], trajektReal: clean(trajektReal),
       // km au compteur au moment du plein (Wortlaut).
       kmStand: kmStand == null || kmStand === "" ? null : +kmStand,
+      // ------------------------------------------------------------
+      //  03.09.2026 — K-1726 : LA PARTIE DU TANKBELEG ÉTAIT JETÉE.
+      //  Le Bloc 16 lit DÉJÀ la station, ticket par ticket (`ocrTickets[].
+      //  station`) — et personne ne la gardait sur le Beleg. Sans elle, le
+      //  niveau ③ des doublons (« même partie, même montant, même jour »,
+      //  dateien/qualitaet.js l.103) ne peut JAMAIS voir deux dépôts du même
+      //  ticket : le Beleg Shell R-1 à 62,40 € photographié puis scanné
+      //  restait invisible (konstat K-1726).
+      //  Ce champ est un CONSTAT, pas une vérité comptable : la saisie du MA
+      //  prime si elle existe, sinon la première station lue par l'OCR — le
+      //  même rang que `ocrBetrag`, qui n'est qu'un Vorschlag.
+      // ------------------------------------------------------------
+      tankstelle: clean(tankstelle) || erstStation(ocrTickets),
     };
     const bewegungen = diff < 0
       ? [...S.bewegungen, { id: uid(), maId, betrag: diff, grund: "tankbeleg_differenz",
@@ -425,7 +451,7 @@ const kv = {
    *  (transaktionId null) : fichier + Betrag + note + Einsatzzeitraum, destiné à
    *  être ensuite zugeordnet à un Kasten via lnManagementRepository.tankbelegZuordnen.
    *  Aucun impact konto/bewegung (pas de transaction de référence). */
-  async tankbelegDirektAnlegen({ dateiId, belegBetrag = null, note = "", akteur = "", von = null, bis = null }) {
+  async tankbelegDirektAnlegen({ dateiId, belegBetrag = null, note = "", akteur = "", von = null, bis = null, tankstelle = "" }) {
     const S = norm(await sGet(FUELREQ_KEY, null));
     const jetzt = new Date().toISOString();
     const beleg = {
@@ -435,6 +461,10 @@ const kv = {
       betragGesendet: null, ocrBetrag: null, ocrStatus: null,
       status: "eingereicht", createdAt: jetzt,
       note: clean(note), von: von || null, bis: bis || null, erfasstVon: akteur || "",
+      // 03.09.2026 — K-1726 : la station, quand le Postfach la saisit. Même
+      // motif que chez `belegEinreichen` : sans partie, le niveau ③ des
+      // doublons est aveugle au même ticket déposé deux fois.
+      tankstelle: clean(tankstelle),
     };
     await sSet(FUELREQ_KEY, { ...S, belege: [...S.belege, beleg] });
     // 03.09.2026 — n°158 (banc SPUR). Sa jumelle tankbelegDirektLoeschen s'est
