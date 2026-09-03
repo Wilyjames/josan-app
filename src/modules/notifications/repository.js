@@ -391,16 +391,30 @@ const kv = {
   // le font depuis toujours. Après « Erinnerung » le journal porte `g: null` —
   // falsy, donc la relecture se date de nouveau : c'est tout le sens du snooze.
   async markGelesen(who, id) { await this._setStatusErstmals(who, id, { g: new Date().toISOString() }); },
+  // 03.09.2026 — banc SPUR (A13, dette des écritures muettes). « Alles als
+  // gelesen markieren » N'EST PAS la lecture que Q8 exempte : un clic éteint
+  // le badge de TOUT ce qui restait, y compris ce que personne n'a ouvert.
+  // C'est le geste qu'on relit plus tard — « qui a vidé la cloche, et
+  // combien y avait-il dedans ». UNE ligne pour le lot (jamais une par
+  // cloche : le journal en deviendrait illisible, exactement ce que Q8
+  // refuse pour `markGelesen`), et seulement quand il marque vraiment.
   async markAlleGelesen(who) {
     const liste = await this.list(who);
     const jetzt = new Date().toISOString();
-    return sSeriell(KV_STATUS_KEY, async () => {
+    const offen = liste.filter((n) => n && !n.gelesen_am).map((n) => n.id);
+    const r = await sSeriell(KV_STATUS_KEY, async () => {
       const raw = await sGet(KV_STATUS_KEY, {});
       const ns = nsVon(who);
       const eigen = { ...((raw || {})[ns] || {}) };
       for (const n of liste) if (!n.gelesen_am) eigen[n.id] = { ...(eigen[n.id] || {}), g: jetzt };
       await sSet(KV_STATUS_KEY, { ...raw, [ns]: eigen });
     });
+    // la trace APRÈS l'écriture réussie, et jamais pour un lot vide (un
+    // deuxième clic sur une cloche déjà vide n'est pas un second acte).
+    if (offen.length) await spure({ aktion: "notifications_alle_gelesen", ref: nsVon(who),
+      vorher: String(offen.length), nachher: "0",
+      details: { anzahl: offen.length, empfaenger: nsVon(who), ids: offen.slice(0, 20) } });
+    return r;
   },
   // « L'accusé recule la date de lecture, et le rejeu redate l'accusé »
   // (A6 / A13 — 02.09.2026, agents). Le même patch, mais POSÉ SEULEMENT LÀ OÙ
@@ -495,13 +509,20 @@ const kv = {
     // Hors de la file sérielle, un snooze et une émission simultanés se
     // marchaient dessus (lost update). Même file, donc même garantie.
     const bis = new Date(Date.now() + stunden * 3600000).toISOString();
+    // 03.09.2026 — banc SPUR (A13) : on relit la Frist AVANT de la repousser,
+    // sinon le journal ne pourrait dire que le « après » (n°129 : l'acte
+    // nomme son objet, et le cahier §1 veut « ancien ET nouveau statut »).
+    let alteFrist = null;
+    let titel = null;
     kvSendeKette = kvSendeKette.then(async () => {
       const alt = await sGet(KV_NOTIF_V2_KEY, []);
+      const vorhanden = (alt || []).find((n) => n && n.id === id) || null;
+      if (vorhanden) { alteFrist = vorhanden.deadline || null; titel = vorhanden.titel || null; }
       await sSet(KV_NOTIF_V2_KEY, (alt || []).map((n) => (n.id === id ? { ...n, deadline: bis } : n)));
     }, () => {});
     await kvSendeKette;
     // Le statut passe par SA file — même garantie que _setStatus.
-    return sSeriell(KV_STATUS_KEY, async () => {
+    const r = await sSeriell(KV_STATUS_KEY, async () => {
       const raw = await sGet(KV_STATUS_KEY, {});
       const ns = nsVon(who);
       const eigen = { ...((raw || {})[ns] || {}) };
@@ -511,6 +532,15 @@ const kv = {
       if (neu[id] && !istNsKey(id)) { const kopie = { ...neu[id] }; delete kopie.g; neu[id] = kopie; }
       await sSet(KV_STATUS_KEY, neu);
     });
+    // 03.09.2026 — banc SPUR (A13) : « Erinnerung » est une DÉCISION, pas une
+    // lecture — quelqu'un repousse une échéance et se remet la cloche en
+    // non-lue. Sans cette ligne, une Frist reculée de trois heures en trois
+    // heures ne laissait rien derrière elle : le journal montrait la première
+    // date, l'écran la dernière, et personne ne pouvait dire QUI avait décalé.
+    await spure({ aktion: "notification_erinnerung", ref: id,
+      vorher: alteFrist, nachher: bis,
+      details: { stunden, empfaenger: nsVon(who), titel } });
+    return r;
   },
   /**
    * §11.1 (Konzept Optimierung 08.08) — « la notification disparaît quand
@@ -561,8 +591,9 @@ const kv = {
       };
       const alt = await sGet(KV_NOTIF_V2_KEY, []);
       let vorhandenGeaendert = false;
+      let vorhanden = null;
       if (n && n.id) {
-        const vorhanden = (alt || []).find((x) => x && x.id === n.id);
+        vorhanden = (alt || []).find((x) => x && x.id === n.id) || null;
         // Réémission à l'identique (le cas normal des Wächter à l'ouverture) :
         // aucune écriture, et la notification garde son âge réel.
         if (meldungUnveraendert(vorhanden, neu)) return vorhanden;
@@ -591,6 +622,27 @@ const kv = {
       //  sidecar récalcitrant ne doit jamais avaler la notification.
       // ------------------------------------------------------------
       if (n && n.id && vorhandenGeaendert) await statusVergessen(n.id);
+      // ------------------------------------------------------------
+      //  03.09.2026 — banc SPUR (A13). ÉMETTRE EST L'AFFIRMATION SYMÉTRIQUE
+      //  DU RETRAIT. `zurueckziehen` dit « le problème est RÉSOLU » et
+      //  l'écrit au Verlauf depuis ce matin ; `sende` dit « il y a quelque
+      //  chose à faire, et voici à qui je le demande » — et ne le disait à
+      //  personne. Les sentinelles (Material, Kraftstoff, Fuhrpark,
+      //  Fahrgemeinschaft) n'ont AUCUNE autre trace : leur constat naissait
+      //  et mourait dans la cloche.
+      //  Ce qui garde le journal lisible : une réémission À L'IDENTIQUE est
+      //  sortie plus haut SANS écrire — elle n'arrive donc jamais ici. Seuls
+      //  un avis NEUF et un avis dont le CONTENU a changé laissent une ligne,
+      //  et ce second cas est justement celui qui efface l'accusé de lecture
+      //  (statusVergessen, S-085) : la ligne dit pourquoi la cloche a resonné.
+      // ------------------------------------------------------------
+      await spure({
+        aktion: vorhandenGeaendert ? "notification_geaendert" : "notification_gesendet",
+        ref: neu.id,
+        vorher: vorhandenGeaendert ? (vorhanden.titel || vorhanden.typ || null) : null,
+        nachher: neu.titel || neu.typ || null,
+        details: { typ: neu.typ || null, an: neu.an || null, prioritaet: neu.prioritaet || null },
+      });
       return neu;
     };
     kvSendeKette = kvSendeKette.then(schreiben, schreiben); // survit à un échec
@@ -609,7 +661,9 @@ const kv = {
     if (!Array.isArray(liste) || !liste.length) return [];
     const schreiben = async () => {
       let aktuell = (await sGet(KV_NOTIF_V2_KEY, [])) || [];
+      const anfang = aktuell.length;
       const ergebnis = [];
+      const geschrieben = []; // ce qui a RÉELLEMENT été posé (banc SPUR A13)
       let geaendert = false;
       for (const n of liste) {
         const neu = {
@@ -625,9 +679,21 @@ const kv = {
         }
         aktuell = [...aktuell, neu];
         ergebnis.push(neu);
+        geschrieben.push(neu);
         geaendert = true;
       }
       if (geaendert) await sSet(KV_NOTIF_V2_KEY, await kuerzen(aktuell));
+      // 03.09.2026 — banc SPUR (A13) : même règle qu'à l'émission unitaire,
+      // UNE seule ligne pour le LOT (le lot existe pour n'écrire qu'une fois ;
+      // vingt lignes de Verlauf annuleraient ce gain — même arbitrage qu'au
+      // retrait en lot). Les réémissions à l'identique n'y figurent pas :
+      // elles n'ont rien écrit.
+      if (geschrieben.length) await spure({ aktion: "notifications_gesendet",
+        ref: geschrieben[0].id, vorher: String(anfang), nachher: String(aktuell.length),
+        details: { anzahl: geschrieben.length,
+          ids: geschrieben.map((x) => x.id).slice(0, 20),
+          typen: [...new Set(geschrieben.map((x) => x.typ || "?"))].slice(0, 10),
+          an: [...new Set(geschrieben.map((x) => x.an || "?"))].slice(0, 10) } });
       return ergebnis;
     };
     kvSendeKette = kvSendeKette.then(schreiben, schreiben);

@@ -78,7 +78,13 @@ const kv = {
 
   /** FERMER le mois. `erzwungen` : on ferme malgré des points ouverts — c'est
    *  permis (la vie ne s'arrête pas), mais c'est ÉCRIT. */
-  async schliessen({ monat, schnappschuss, akteur, erzwungen = false, notiz, rolle = null, schreibRechte = null }) {
+  // 03.09.2026 — LA SIGNATURE DISAIT ENCORE « FACULTATIF ». Depuis Q29 la
+  // garde est OBLIGATOIRE (`rolleFehler` refuse `!rolle`), mais le paramètre
+  // gardait `rolle = null` : une valeur par défaut annonce à qui lit la
+  // signature que l'argument peut être omis — exactement ce que la garde
+  // interdit. Le paramètre RESTE (il est lu), il n'a plus de défaut : la
+  // signature dit désormais la même chose que le corps.
+  async schliessen({ monat, schnappschuss, akteur, erzwungen = false, notiz, rolle, schreibRechte = null }) {
     const rf = rolleFehler(rolle, schreibRechte);
     if (rf) throw new Error(rf);
     const fehler = abschlussFehler({ monat }) || zukunftFehler(monat);
@@ -140,7 +146,10 @@ const kv = {
   /** ROUVRIR — jamais en silence : un motif est exigé. Rouvrir un mois
    *  clôturé, c'est toucher à des chiffres sur lesquels quelqu'un s'est déjà
    *  appuyé (une paie versée, une facture partie). */
-  async oeffnen({ monat, grund, akteur, rolle = null, schreibRechte = null }) {
+  // 03.09.2026 — même correction qu'à `schliessen` ci-dessus (Q29) : rouvrir
+  // un mois de paie est le geste JUMEAU de le fermer, il passe par la même
+  // `rolleFehler`, il perd donc le même défaut de paramètre.
+  async oeffnen({ monat, grund, akteur, rolle, schreibRechte = null }) {
     const rf = rolleFehler(rolle, schreibRechte);
     if (rf) throw new Error(rf);
     const S = await sGet(ABSCHLUSS_KEY, {});

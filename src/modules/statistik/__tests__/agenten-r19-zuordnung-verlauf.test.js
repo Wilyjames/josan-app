@@ -28,6 +28,18 @@
 //
 //  CE QUI EST MESURÉ ICI : le TEXTE de la source (test de CHAÎNE), parce que
 //  la promesse porte sur ce que le code appelle, pas sur une valeur rendue.
+//
+//  03.09.2026 — LA TRACE EST POSÉE, ET LES TITRES ① ② ③ DISAIENT ENCORE LE
+//  CONTRAIRE DE CE QU'ILS VÉRIFIENT. Les cinq écritures appellent `logEreignis`
+//  depuis le 02/03.09 ; ces trois `it` étaient devenus des GARDES vertes, mais
+//  leur nom (« n'écrit AUCUN Verlauf », « ne se journalise pas ») décrivait
+//  toujours le défaut d'origine. Un banc vert dont le titre annonce une panne
+//  fait douter du banc entier : les titres nomment désormais la promesse
+//  gardée, le récit du défaut reste dans cet en-tête, à sa place.
+//  Ce que ce banc-ci ne peut PAS dire — un texte qui contient « logEreignis »
+//  ne prouve pas qu'une ligne arrive au lecteur du Verlauf : c'est le banc
+//  voisin `agenten-statistik-spur-verlauf.test.js` qui rejoue les cinq actes
+//  et relit `verlaufListe("statistik")`.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
@@ -58,18 +70,18 @@ describe("R19 · la porte Statistik et son journal (étalon n°273)", () => {
       .toContain("herkunftFelder(akteur)");
   });
 
-  // ---------- le défaut ----------
-  it("① `repository.js` n'écrit AUCUN Verlauf — cinq écritures, zéro journal", () => {
+  // ---------- le défaut, RÉPARÉ : ces trois-là sont des gardes ----------
+  it("① `repository.js` tient un Verlauf — cinq écritures, cinq journaux", () => {
     expect(REPO).toContain("logEreignis");
   });
 
-  it("② la Zuordnung, qui déplace l'argent d'un chantier à l'autre, ne se journalise pas", () => {
+  it("② la Zuordnung, qui déplace l'argent d'un chantier à l'autre, se journalise", () => {
     const fn = region(REPO, "async zuordnungSetzen", "// ---------- Kosten propres");
     expect(fn, "zuordnungSetzen doit tracer qui déplace quel euro, et depuis où")
       .toContain("logEreignis");
   });
 
-  it("③ régler le modèle de coûts change TOUTE la répartition — sans une ligne de journal", () => {
+  it("③ régler le modèle de coûts change TOUTE la répartition — et laisse sa ligne de journal", () => {
     const fn = region(REPO, "async kostenmodellSetzen", "async kostenmodellZuruecksetzen");
     expect(fn).toContain("logEreignis");
   });
@@ -85,11 +97,16 @@ describe("R19 · la porte Statistik et son journal (étalon n°273)", () => {
     expect(rpcRegion).toContain("p_baustelle: r.baustelle");
   });
 
-  it("⑤ un refus ou une remise à zéro ne remontent jamais au serveur", () => {
+  it("⑤ le refus remonte au serveur ; la remise à zéro n'a pas de RPC et le DIT", () => {
     const fn = region(REPO, "async zuordnungSetzen(args)", "async eigeneKostenSpeichern");
-    // `bestaetigt` et `manuell` ont leur RPC ; `abgelehnt` (→ pauschal) et
-    // `vorschlag` (→ efface la décision) n'en ont aucune. Sous dualSchreiben,
-    // le serveur garde une décision que l'app a défaite.
+    // Le défaut mesuré : seuls `bestaetigt` et `manuell` avaient leur RPC, donc
+    // sous dualSchreiben le serveur gardait une décision que l'app avait défaite.
+    // `abgelehnt` a désormais la sienne (migration p7).
     expect(fn, "abgelehnt doit se propager comme les autres").toContain("abgelehnt");
+    expect(fn).toContain('rpc("kosten_zuordnung_ablehnen"');
+    // 03.09.2026 : `vorschlag` n'a TOUJOURS aucune RPC — il n'y a rien à
+    // appeler. Ce qui est gardé ici, c'est qu'il ne se taise pas là-dessus.
+    expect(fn, "la remise à zéro laisse KV et serveur diverger en silence")
+      .toContain("console.warn");
   });
 });

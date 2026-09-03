@@ -316,12 +316,34 @@ const _rueckRepositoryRoh = {
    *  `validieren` (rien ne s'applique sans passer par elle), celle-ci évite
    *  simplement de laisser saisir ce qui sera refusé. */
   async erfassen(rueck, { week, istEinsatzleiter = true } = {}) {
-    if (week && istRueckwirkend(week, rueck)) {
+    const rueckwirkend = !!(week && istRueckwirkend(week, rueck));
+    if (rueckwirkend) {
       const fehler = rueckwirkendFehler({ istEinsatzleiter, grund: rueck.grund, quelle: rueck.quelle });
       if (fehler) throw new Error(fehler);
     }
     const all = await sGet(RUECK_KEY, []);
     await sSet(RUECK_KEY, [...(all || []), rueck]);
+    // 03.09.2026 — n°158, DETTE DES ÉCRITURES MUETTES. La saisie était le
+    // SEUL geste durable de ce magasin sans une ligne au Verlauf : ses deux
+    // voisins immédiats tracent (`whatsapp_rueckmeldung_validiert`,
+    // `..._verworfen`), et `befehle.js` justifiait le silence par « la trace
+    // est portée par la validation, qui est la décision ». C'est vrai de
+    // l'EFFET — rien ne s'applique ici — et faux du FAIT : quelqu'un vient
+    // d'écrire une réponse À LA PLACE d'un Mitarbeiter, avec un canal
+    // (WhatsApp, téléphone) et, si la Schicht est déjà passée, un motif
+    // qu'exige `rueckwirkendFehler`. Un retour saisi puis JAMAIS validé —
+    // ou verworfen — ne laissait alors aucune trace universelle de qui
+    // l'avait transcrit ni d'où il venait, alors que le §3.4 promet que
+    // « le motif et le canal restent dans le dossier ». On trace le FAIT
+    // (vorher rien → nachher « offen », l'état de la file), pas l'effet.
+    await spure({ aktion: "whatsapp_rueckmeldung_erfasst",
+      akteur: (rueck && rueck.erfasst_von) || null,
+      vorher: null, nachher: "offen",
+      grund: (rueck && rueck.grund) || null,
+      ref: { tag: rueck && rueck.tag, name: rueck && rueck.name, rueckId: rueck && rueck.id },
+      details: { antwort: (rueck && rueck.antwort) || null, quelle: (rueck && rueck.quelle) || null,
+        umfang: (rueck && rueck.umfang) || null, schichtKey: (rueck && rueck.schichtKey) || null,
+        empfangen_am: (rueck && rueck.empfangen_am) || null, rueckwirkend } });
     return rueck;
   },
 

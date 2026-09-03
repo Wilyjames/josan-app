@@ -166,6 +166,15 @@ const kv = {
         ? S.fahrzeuge.map((f) => f.id === neu.id ? neu : f)
         : [...S.fahrzeuge, neu],
     });
+    // 03.09.2026 — dette des écritures muettes (n°158) : la FICHE du véhicule
+    // change (Kennzeichen, statut, TÜV, ADAC) et rien ne le disait. Un TÜV
+    // repoussé à la main est une décision : elle se lit au Verlauf.
+    await spure({ aktion: alt ? "fahrzeug_geaendert" : "fahrzeug_angelegt", ref: neu.id,
+      vorher: alt ? `${alt.kennzeichen || "—"} · ${alt.status || "—"}` : null,
+      nachher: `${neu.kennzeichen} · ${neu.status}`,
+      details: { kennzeichen: neu.kennzeichen, typ: neu.typ, status: neu.status,
+        tuevBis: neu.tuevBis || null, adacBis: neu.adacBis || null,
+        ...(alt && alt.tuevBis !== neu.tuevBis ? { tuevVorher: alt.tuevBis || null } : {}) } });
     return neu;
   },
 
@@ -272,6 +281,16 @@ const kv = {
     const fahrzeuge = bisIso ? S.fahrzeuge
       : S.fahrzeuge.map((x) => x.id === fahrzeugId ? { ...x, mitarbeiterId: mitarbeiterId || null } : x);
     await sSet(FUHRPARK_KEY, { ...S, fahrzeuge, zuordnungen });
+    // 03.09.2026 — dette des écritures muettes (n°158). Le §126 veut la
+    // Zuordnung PAR PÉRIODE ; c'est elle qui dit qui roulait le jour d'une
+    // amende ou d'un sinistre. Le motif (`grund`, exigé au chevauchement,
+    // dossier R12 §IV) part avec, sinon le refus de l'autre reste sans raison.
+    await spure({ aktion: "zuordnung_periode_gespeichert", ref: fahrzeugId, akteur: akteur || null,
+      vorher: f.mitarbeiterId || null, nachher: mitarbeiterId || null,
+      grund: clean(grund) || null,
+      details: { kennzeichen: f.kennzeichen || null, mitarbeiterId: mitarbeiterId || null,
+        mitarbeiterName: mitarbeiterName || null, von: vonIso, bis: bisIso,
+        laufend: !bisIso } });
     return { fahrzeugId, mitarbeiterId: mitarbeiterId || null };
   },
 
@@ -300,6 +319,15 @@ const kv = {
     if (!alt.bis && bisIso)
       fahrzeuge = S.fahrzeuge.map((x) => x.id === alt.fahrzeugId && x.mitarbeiterId === alt.mitarbeiterId ? { ...x, mitarbeiterId: null } : x);
     await sSet(FUHRPARK_KEY, { ...S, fahrzeuge, zuordnungen });
+    // 03.09.2026 — dette des écritures muettes (n°158) : déplacer une borne
+    // RÉÉCRIT le passé du véhicule (qui roulait du … au …). Les deux bornes
+    // sont nommées avant/après, sinon la correction est indiscernable d'un fait.
+    await spure({ aktion: "zuordnung_periode_bearbeitet", ref: id,
+      vorher: `${alt.von || "—"} → ${alt.bis || "laufend"}`,
+      nachher: `${vonIso || "—"} → ${bisIso || "laufend"}`,
+      details: { fahrzeugId: alt.fahrzeugId || null, mitarbeiterId: alt.mitarbeiterId || null,
+        mitarbeiterName: alt.mitarbeiterName || null,
+        beendet: !alt.bis && !!bisIso } });
     return { id };
   },
 
@@ -334,6 +362,18 @@ const kv = {
       verbrauchBus: verbrauchBus == null ? null : +verbrauchBus,
     };
     await sSet(FUHRPARK_KEY, { ...S, einstellungen });
+    // 03.09.2026 — dette des écritures muettes (n°158) : ces deux nombres
+    // multiplient TOUS les décomptes de carburant du module kraftstoff.
+    // Changer 12,5 en 9 l/100 km déplace de l'argent sans qu'un clic ne le
+    // dise — l'ancien et le nouveau chiffre sont donc au journal.
+    // n°90 : un nombre VISIBLE s'écrit à l'allemande — 12,5 et non 12.5.
+    // `vorher`/`nachher` sont lus tels quels par l'écran Verlauf.
+    const l100 = (v) => (v == null || v === "" ? "—" : String(v).replace(".", ",") + " l");
+    await spure({ aktion: "verbrauch_einstellungen_gespeichert", ref: "fuhrpark:einstellungen",
+      vorher: `Auto ${l100(S.einstellungen?.verbrauchAuto)} · Bus ${l100(S.einstellungen?.verbrauchBus)}`,
+      nachher: `Auto ${l100(einstellungen.verbrauchAuto)} · Bus ${l100(einstellungen.verbrauchBus)}`,
+      details: { verbrauchAuto: einstellungen.verbrauchAuto,
+        verbrauchBus: einstellungen.verbrauchBus, einheit: "l/100 km" } });
     return einstellungen;
   },
 
@@ -361,6 +401,17 @@ const kv = {
       ...S,
       ereignisse: alt ? S.ereignisse.map((e) => e.id === neu.id ? neu : e) : [...S.ereignisse, neu],
     });
+    // 03.09.2026 — dette des écritures muettes (n°158) + Q7 (une décision
+    // d'argent se trace AVEC son montant) : un Unfall à 1 200 € s'inscrivait
+    // dans le dossier du véhicule sans une ligne au Verlauf, et le coût
+    // pouvait être révisé après coup sans que l'ancien chiffre survive.
+    await spure({ aktion: alt ? "fahrzeug_ereignis_geaendert" : "fahrzeug_ereignis_angelegt",
+      ref: neu.id,
+      vorher: alt ? `${alt.typ || "—"} · ${euro(alt.kosten)}` : null,
+      nachher: `${neu.typ} · ${euro(neu.kosten)}`,
+      dateien: neu.dateiId ? [neu.dateiId] : undefined,
+      details: { fahrzeugId: neu.fahrzeugId, typ: neu.typ, datum: neu.datum,
+        kosten: euro(neu.kosten), beschreibung: neu.beschreibung || null } });
     return neu;
   },
 
@@ -401,6 +452,15 @@ const kv = {
       ...S,
       kfzKosten: alt ? S.kfzKosten.map((x) => x.id === neu.id ? neu : x) : [...S.kfzKosten, neu],
     });
+    // 03.09.2026 — dette des écritures muettes (n°158) + Q7 : ce ledger
+    // remonte au Statistiker et à la Verwaltung. `kfzKostenLoeschen` traçait
+    // déjà (banc SPUR A10) ; la SAISIE, elle, restait muette — on pouvait donc
+    // lire la disparition d'un montant sans jamais lire son arrivée.
+    await spure({ aktion: alt ? "kfz_kosten_geaendert" : "kfz_kosten_erfasst", ref: neu.id,
+      vorher: alt ? `${alt.art || "—"} · ${euro(alt.betrag)}` : null,
+      nachher: `${neu.art} · ${euro(neu.betrag)}`,
+      details: { fahrzeugId: neu.fahrzeugId, art: neu.art, betrag: euro(neu.betrag),
+        datum: neu.datum, bezeichnung: neu.bezeichnung || null } });
     return neu;
   },
 
@@ -428,6 +488,16 @@ const kv = {
     const alt=v.id&&(S.versicherungen||[]).find((x)=>x.id===v.id);
     const neu=alt?{...alt,...felder}:{id:v.id||uid(),...felder,createdAt:new Date().toISOString()};
     await sSet(FUHRPARK_KEY,{...S,versicherungen:alt?(S.versicherungen||[]).map((x)=>x.id===neu.id?neu:x):[...(S.versicherungen||[]),neu]});
+    // 03.09.2026 — dette des écritures muettes (n°158) + Q7 : la couverture
+    // d'un véhicule et sa prime. `versicherungLoeschen` traçait déjà (A10) ;
+    // sans celle-ci, on lisait qu'une police avait disparu sans jamais lire
+    // qu'elle avait existé, ni à quel montant.
+    await spure({ aktion: alt ? "versicherung_geaendert" : "versicherung_angelegt", ref: neu.id,
+      vorher: alt ? `${alt.versicherungsnummer || "—"} · ${euro(alt.beitrag)} · ${alt.status || "—"}` : null,
+      nachher: `${neu.versicherungsnummer} · ${euro(neu.beitrag)} · ${neu.status}`,
+      details: { fahrzeugId: neu.fahrzeugId, kennzeichen: neu.kennzeichen || null,
+        versicherungsnummer: neu.versicherungsnummer, beitrag: euro(neu.beitrag),
+        von: neu.von, bis: neu.bis, status: neu.status } });
     return neu;
   },
 
@@ -497,6 +567,16 @@ const kv = {
       geprueftVon: clean(daten?.geprueftVon) || null,
       privatAuto: !!daten?.privatAuto }; // Wortlaut 23.07 (11) : voiture privée ?
     await sSet(FUHRPARK_KEY, { ...S, fuehrerscheine: { ...(S.fuehrerscheine || {}), [maId]: neu } });
+    // 03.09.2026 — dette des écritures muettes (n°158). CE champ est le verrou
+    // de tout le module : `zuordnen`, la Zuordnung par période et la remise des
+    // clés refusent sur lui (décision Wilfrid 07.08, JOSAN-P1-033). Repousser
+    // `gueltigBis` d'un an, c'est rouvrir ces trois portes — la date d'avant,
+    // celle d'après et QUI a contrôlé le papier doivent rester lisibles.
+    await spure({ aktion: "fuehrerschein_gesetzt", ref: maId,
+      vorher: alt.gueltigBis || null, nachher: neu.gueltigBis || null,
+      details: { mitarbeiterId: maId, klasse: neu.klasse, nummer: neu.nummer || null,
+        gueltigBis: neu.gueltigBis || null, geprueftAm: neu.geprueftAm,
+        geprueftVon: neu.geprueftVon || null, privatAuto: neu.privatAuto } });
     return neu;
   },
 
@@ -512,6 +592,15 @@ const kv = {
       dateiId, dateiName: clean(dateiName) || null,
       wer: clean(wer) || null, ts: new Date().toISOString() };
     await sSet(FUHRPARK_KEY, { ...S, dokumente: [...(S.dokumente || []), neu] });
+    // 03.09.2026 — dette des écritures muettes (n°158) : `fahrzeugDokument-
+    // Loeschen` traçait déjà le retrait d'une pièce (A10) ; son DÉPÔT non. Le
+    // journal montrait donc des suppressions de documents dont l'arrivée
+    // n'existait nulle part. `dateien` porte l'id du fichier, comme au retrait.
+    await spure({ aktion: "fahrzeug_dokument_angelegt", ref: neu.id, akteur: neu.wer || null,
+      vorher: null, nachher: neu.titel,
+      dateien: neu.dateiId ? [neu.dateiId] : undefined,
+      details: { fahrzeugId: neu.fahrzeugId, art: neu.art, titel: neu.titel,
+        dateiName: neu.dateiName, wer: neu.wer } });
     return neu;
   },
   async fahrzeugDokumentLoeschen(id) {
@@ -536,6 +625,13 @@ const kv = {
     const neu = { id: uid(), maId: maId || null, maName: clean(maName), grund: clean(grund),
       status: "offen", createdAt: new Date().toISOString() };
     await sSet(FUHRPARK_KEY, { ...S, fahrzeugAnfragen: [...(S.fahrzeugAnfragen || []), neu] });
+    // 03.09.2026 — dette des écritures muettes (n°158) : la demande de véhicule
+    // d'un Mitarbeiter part au Fuhrpark avec un MOTIF obligatoire ; le cahier §1
+    // veut le motif au Verlauf « lorsqu'il est obligatoire ». Sans cette ligne,
+    // seule la réponse (fahrzeugAnfrageErledigen) aurait pu se lire.
+    await spure({ aktion: "fahrzeug_anfrage_gestellt", ref: neu.id, akteur: neu.maName,
+      vorher: null, nachher: "offen", grund: neu.grund,
+      details: { maId: neu.maId, maName: neu.maName, grund: neu.grund } });
     fpMelden({ an: "dispo:fuhrpark", typ: "fz_anfrage", prioritaet: "hoch",
       id: "fz-anfrage:" + neu.id, titel: "Fahrzeug-Anfrage",
       text: `${neu.maName} — ${neu.grund.slice(0, 90)}`, ziel: { view: "fzprotokoll" } });
@@ -547,6 +643,13 @@ const kv = {
     if (!alt) throw new Error("Anfrage nicht gefunden");
     const neu = { ...alt, status: "erledigt", antwort: clean(antwort) || null, erledigtAm: new Date().toISOString() };
     await sSet(FUHRPARK_KEY, { ...S, fahrzeugAnfragen: S.fahrzeugAnfragen.map((a) => (a.id === id ? neu : a)) });
+    // 03.09.2026 — dette des écritures muettes (n°158) : clore la demande d'un
+    // Mitarbeiter est une DÉCISION, et sa réponse lui est notifiée. Ce qui part
+    // vers quelqu'un doit pouvoir se relire ici — statut avant/après compris.
+    await spure({ aktion: "fahrzeug_anfrage_erledigt", ref: id,
+      vorher: alt.status || null, nachher: neu.status,
+      details: { maId: neu.maId, maName: neu.maName, grund: neu.grund || null,
+        antwort: neu.antwort, erledigtAm: neu.erledigtAm } });
     if (neu.maId) fpMelden({ an: "ma:" + neu.maId, typ: "fz_anfrage", prioritaet: "normal",
       id: "fz-anfrage:" + id, titel: "Fahrzeug-Anfrage beantwortet",
       text: neu.antwort || "Deine Fahrzeug-Anfrage wurde bearbeitet.", ziel: { tab: "profil" } });
@@ -606,6 +709,20 @@ const kv = {
           mitarbeiterName: p.art === "uebernahme" ? (clean(p.maName) || null) : null,
           ...herkunftFelder(clean(p.wer) || clean(p.maName)) },
         new Date().toISOString()) });
+    // 03.09.2026 — dette des écritures muettes (n°158). Le procès-verbal SIGNÉ
+    // de remise/restitution déplace la responsabilité du véhicule d'une
+    // personne à une autre, kilométrage et défauts à l'appui — et la
+    // `selbstAbholung` (QR, sans le Fuhrpark-Manager) le fait sans témoin.
+    // C'est exactement l'acte que le cahier §1 veut daté, nommé et signé.
+    await spure({ aktion: p.art === "uebernahme" ? "fahrzeug_uebernommen" : "fahrzeug_zurueckgegeben",
+      ref: neu.id, akteur: neu.wer || null,
+      vorher: fz.mitarbeiterId || null,
+      nachher: p.art === "uebernahme" ? (neu.maId || fz.mitarbeiterId || null) : null,
+      dateien: neu.unterschriftId ? [neu.unterschriftId] : undefined,
+      details: { fahrzeugId: fz.id, kennzeichen: fz.kennzeichen, art: neu.art,
+        maId: neu.maId, maName: neu.maName, km: neu.km, tank: neu.tank,
+        maengel: neu.maengel, selbstAbholung: neu.selbstAbholung,
+        unterschriftId: neu.unterschriftId || null } });
     // Notification : self-service QR → contrôle par le Manager ; sinon copie au MA.
     const titel = p.art === "uebernahme" ? "Fahrzeug übernommen" : "Fahrzeug zurückgegeben";
     const text = `${fz.kennzeichen} · ${neu.maName} · ${neu.km} km${neu.tank ? " · Tank " + neu.tank : ""}${neu.selbstAbholung ? " · per QR (ohne Manager)" : ""}`;
@@ -630,6 +747,15 @@ const kv = {
       panneStatus: "gemeldet", meldungVon: clean(maName) || null, meldungMaId: maId || null,
       createdAt: new Date().toISOString() };
     await sSet(FUHRPARK_KEY, { ...S, ereignisse: [...S.ereignisse, neu] });
+    // 03.09.2026 — dette des écritures muettes (n°158) : la panne ouvre un
+    // cycle qui finit par une facture à la Leitung. Son PREMIER pas — qui a
+    // signalé quoi, sur quelle voiture, quel jour — est ce que la suite citera.
+    await spure({ aktion: "panne_gemeldet", ref: neu.id, akteur: neu.meldungVon || null,
+      vorher: null, nachher: neu.panneStatus,
+      dateien: neu.fotoId ? [neu.fotoId] : undefined,
+      details: { fahrzeugId: neu.fahrzeugId, kennzeichen: fz.kennzeichen, datum: neu.datum,
+        beschreibung: neu.beschreibung, meldungVon: neu.meldungVon,
+        meldungMaId: neu.meldungMaId } });
     fpMelden({ an: "dispo:fuhrpark", typ: "fz_panne", prioritaet: "hoch",
       titel: "Panne gemeldet", text: `${fz.kennzeichen} · ${clean(maName) || "—"} — ${clean(beschreibung).slice(0, 90)}`,
       id: `fz-panne:${neu.id}`, ziel: { view: "fzereignis" } });
@@ -665,6 +791,22 @@ const kv = {
     await sSet(FUHRPARK_KEY, { ...S, ereignisse: S.ereignisse.map((e) => (e.id === id ? neu : e)) });
     const fz = S.fahrzeuge.find((f) => f.id === alt.fahrzeugId);
     const kz = fz ? fz.kennzeichen : alt.fahrzeugId;
+    // 03.09.2026 — dette des écritures muettes (n°158) + Q7. `an_leitung`
+    // envoie une facture à la direction et `geschaetzt` fixe le chiffre qu'elle
+    // lira : deux décisions d'argent, tracées AVEC leur montant. L'étape d'où
+    // l'on vient est nommée — c'est elle qui rendait le passage légitime.
+    // `euro(null)` dirait « 0,00 € » : une panne SANS chiffrage n'est pas une
+    // panne à zéro euro — c'est la faute même que le n°34 a fait corriger ici.
+    const eur = (v) => (v == null || v === "" ? null : euro(v));
+    await spure({ aktion: "panne_status_gesetzt", ref: id,
+      vorher: `${alt.panneStatus || "—"} · ${eur(alt.kosten) || "—"}`,
+      nachher: `${neu.panneStatus || alt.panneStatus || "—"} · ${eur(neu.kosten) || "—"}`,
+      dateien: neu.rechnungDateiId ? [neu.rechnungDateiId] : undefined,
+      details: { fahrzeugId: alt.fahrzeugId, kennzeichen: kz,
+        statusVorher: alt.panneStatus || null, statusNachher: neu.panneStatus || null,
+        kosten: eur(neu.kosten), kostenVorher: eur(alt.kosten),
+        rechnungDateiName: neu.rechnungDateiName || null,
+        beschreibung: alt.beschreibung || null } });
     if (status === "geschaetzt" && alt.meldungMaId)
       fpMelden({ an: "ma:" + alt.meldungMaId, typ: "fz_panne", prioritaet: "normal",
         titel: "Reparatur veranlasst", text: `${kz} — ${"deine Panne-Meldung ist beim Fuhrpark, Kosten geschätzt"}: ${euro((+neu.kosten).toFixed(2))}`,

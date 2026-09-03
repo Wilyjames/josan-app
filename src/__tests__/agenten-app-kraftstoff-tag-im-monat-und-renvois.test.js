@@ -53,14 +53,18 @@ describe("Q23 · le carburant se range par jour, pas par le lundi", () => {
     expect(APP).toContain("Woche(n) noch nach der alten Regel gezählt (ganze Woche im Monat des Montags) — neu berechnen verteilt sie auf die Tage.");
     expect(APP).toContain('<div className="kpis" title={altRegelHinweis(s)||undefined}>');
     // Le rapport WhatsApp porte le meme avertissement — il part au chef.
-    expect(APP).toContain("if(s.altRegel)t+=`\\n⚠ ${s.altRegel} Woche(n) noch nach der alten Regel gezählt");
+    // 03.09.2026 : la phrase passe desormais par tt() (le rapport WhatsApp est
+    // traduit), mais c'est LA MEME CLEF que le `title` de l'ecran — un seul
+    // avertissement, pas deux redactions qui divergeront.
+    expect(APP).toContain("if(s.altRegel)t+=`\\n⚠ ${s.altRegel} ${tt(\"Woche(n) noch nach der alten Regel gezählt");
   });
 
   it("le rapport WhatsApp ne se contredit plus : la ligne d'une semaine dit la PART du mois", () => {
     // Avant, chaque ligne affichait le total de la SEMAINE pendant que la
     // « Summe » juste dessous n'en comptait qu'une partie.
     expect(APP).not.toContain("rs.forEach(r=>{t+=r.rec?`KW ${r.monday?String(isoWeek(r.monday)).padStart(2,\"0\"):\"?\"} · ${r.rec.km.toFixed(0)} km · ${euro(r.rec.eur)}\\n`");
-    expect(APP).toContain("(tage<tageGesamt?` (${tage}/${tageGesamt} Tage in diesem Monat)`:\"\")");
+    // 03.09.2026 : meme ligne, meme format — le libelle passe par tt().
+    expect(APP).toContain("(tage<tageGesamt?` (${tage}/${tageGesamt} ${tt(\"Tage in diesem Monat\")})`:\"\")");
   });
 
   // LA MESURE DE LA DECISION. La regle d'agregation ecrite dans l'ecran est

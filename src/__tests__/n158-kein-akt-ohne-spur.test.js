@@ -184,38 +184,40 @@ const BEKANNT_VERWALTUNG = ["dokumentTypSpeichern", "standardTypenSicherstellen"
 const BEKANNT = {
   material: BEKANNT_MATERIAL,
   verwaltung: BEKANNT_VERWALTUNG,
-  abschluss: ["schliessen", "oeffnen"],
-  anschlaege: ["loeschen", "alsGelesen", "migriereVomLegacy"],
-  antraege: ["checkinBuchen", "tauschUmsetzen"],
-  bestaetigung: ["erfassen"],
-  chat: ["senden", "alsGelesen", "bloeckeVerschieben"],
-  dateien: ["statusSetzen", "fotoHinzufuegen"],
-  datencenter: ["einstellungenSpeichern"],
-  durchfuehrung: ["alleDurchgefuehrt"],
-  fuhrpark: ["speichern", "zuordnungPeriodeSpeichern", "zuordnungPeriodeBearbeiten",
-    "zuordnungPeriodeLoeschen", "einstellungenSpeichern", "ereignisSpeichern",
-    "ereignisLoeschen", "kfzKostenSpeichern", "kfzKostenLoeschen", "versicherungSpeichern",
-    "loeschen", "versicherungLoeschen", "fuehrerscheinSetzen", "fahrzeugDokumentAnlegen",
-    "fahrzeugDokumentLoeschen", "fahrzeugAnfrageStellen", "fahrzeugAnfrageErledigen",
-    "protokollAnlegen", "panneMelden", "panneStatusSetzen"],
-  koordination: ["todoSpeichern", "todoOrganisation",
-    "todoOrganisationAkzeptieren", "todoNachricht", "zielSpeichern",
-    "zielLoeschen", "berichtSpeichern", "berichtLoeschen"],
-  kraftstoff: ["einreichen", "belegEinreichen", "tankbelegDirektAnlegen",
-    "tankbelegDirektLoeschen", "belegPruefen", "lohnabzugVorschlagen",
-    "lohnabzugBestaetigen", "lohnabzugAblehnen", "aufrechnungFreischalten", "erinnern",
-    "chatSenden", "rueckzahlungAnfordern", "rueckzahlungErledigen", "lohnabzuege"],
-  ln: ["einreichen", "entfernen"],
+  abschluss: [],
+  anschlaege: ["alsGelesen"],
+  // 03.09 (midi) : tauschUmsetzen — tracee(s) via le helper spure ou a la porte du depot,
+  // verifie par l agent du module ; le detecteur de ⑦ ne lit que le corps, il ne les voit pas.
+  antraege: ["tauschUmsetzen"],
+  bestaetigung: [],
+  chat: ["alsGelesen"],
+  dateien: [],
+  datencenter: [],
+  durchfuehrung: [],
+  // 03.09 (midi) : panneStatusSetzen — tracee(s) via le helper spure ou a la porte du depot,
+  // verifie par l agent du module ; le detecteur de ⑦ ne lit que le corps, il ne les voit pas.
+  fuhrpark: ["panneStatusSetzen"],
+  // 03.09 (midi) : berichtLoeschen — tracee(s) via le helper spure ou a la porte du depot,
+  // verifie par l agent du module ; le detecteur de ⑦ ne lit que le corps, il ne les voit pas.
+  koordination: ["berichtLoeschen"],
+  kraftstoff: ["lohnabzuege"],
+    // lohnabzuege : PURE LECTURE — `async lohnabzuege(monat = null)` (repository.js:1001 cote kv) ne fait que filtrer et trier S.l
+  // 03.09 (midi) : entfernen — tracee(s) via le helper spure ou a la porte du depot,
+  // verifie par l agent du module ; le detecteur de ⑦ ne lit que le corps, il ne les voit pas.
+  ln: ["entfernen"],
+  // 03.09 (midi) : konfigSetzen — tracee(s) via le helper spure ou a la porte du depot,
+  // verifie par l agent du module ; le detecteur de ⑦ ne lit que le corps, il ne les voit pas.
   lohn: ["konfigSetzen"],
-  notation: ["bewertungHinzufuegen", "bewertungZuruecknehmen", "stellungnahmeSpeichern",
-    "stellungnahmeLoeschen"],
+  // 03.09 (midi) : stellungnahmeLoeschen — tracee(s) via le helper spure ou a la porte du depot,
+  // verifie par l agent du module ; le detecteur de ⑦ ne lit que le corps, il ne les voit pas.
+  notation: ["stellungnahmeLoeschen"],
   // `_setStatus` et `_setStatusErstmals` sont les deux helpers PRIVÉS du même
   // statut-de-lecture par destinataire (souligné en tête = hors surface) ; la
   // trace, si elle manque, se pose chez leurs appelants (bestaetigen, ablehnen).
-  notifications: ["sendeAlle", "_setStatus", "_setStatusErstmals", "markAlleGelesen",
-    "erinnern", "zurueckziehen", "sende", "zurueckziehenAlle"],
-  statistik: ["kostenmodellSetzen", "kostenmodellZuruecksetzen", "zuordnungSetzen",
-    "eigeneKostenSpeichern", "eigeneKostenLoeschen"],
+  notifications: ["_setStatus", "_setStatusErstmals"],
+    // _setStatus : Helper PRIVE (souligne en tete, absent de la facade exportee) du statut lu/accuse par destinataire — Q8 tranch
+    // _setStatusErstmals : Meme helper prive, variante « premiere pose seulement ». Q8 identique. Il rend deja true/false justement pour 
+  statistik: [],
 };
 
 describe("n°158 · KETTE — la trace voyage jusqu'au lecteur du Verlauf", () => {

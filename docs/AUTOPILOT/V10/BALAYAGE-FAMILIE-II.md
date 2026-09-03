@@ -2,9 +2,9 @@
 
 Généré le 2026-09-03 par scripts/v10/balayage/familie-ii.mjs (V10, l'organe des
 balayages). 2057 exports examinés dans 293
-fichiers de production ; 407 candidats sans aucun lecteur de
+fichiers de production ; 405 candidats sans aucun lecteur de
 production hors de leur propre fichier, dont 95 que pas même un
-banc ne nomme. Bancs lus : 673, plus 118 bancs d'agents
+banc ne nomme. Bancs lus : 674, plus 122 bancs d'agents
 (agenten-*.test.js), comptés à part — voir la note sur les colonnes.
 
 AVERTISSEMENT, à relire avant toute action : ceci est une liste de
@@ -48,7 +48,7 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | SYNC_LOG_KEY | src/data/repositories/planung.js | 1 | 0 |
 | weekToRows | src/data/repositories/planung.js | 1 | 0 |
 | schichtOrt | src/data/schichtTor.js | 1 | 0 |
-| ISTZEIT_PFLICHT_AB | src/legacy/App.jsx | 0 | 1 |
+| ISTZEIT_PFLICHT_AB | src/legacy/App.jsx | 0 | 2 |
 | aufgabeBereit | src/lib/aktionen.js | 1 | 0 |
 | aufgabePrioritaet | src/lib/aktionen.js | 2 | 0 |
 | meldungNochGueltig | src/lib/aktionen.js | 0 | 0 |
@@ -110,12 +110,12 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | kanalZustand | src/lib/kanalstatus.js | 0 | 1 |
 | AUSFALL_BEZAHLT_ZUSCHLAEGE | src/lib/lohn.js | 1 | 0 |
 | normPausen | src/lib/lohn.js | 1 | 0 |
-| PAUSE_DEF | src/lib/lohn.js | 2 | 1 |
+| PAUSE_DEF | src/lib/lohn.js | 2 | 2 |
 | pauseMinFor | src/lib/lohn.js | 1 | 0 |
 | gemerkterBlob | src/lib/lohnsaetze.js | 0 | 0 |
 | LOHN_FELDER | src/lib/lohnsaetze.js | 1 | 1 |
 | lohnsaetzeLesen | src/lib/lohnsaetze.js | 0 | 0 |
-| lohnsaetzeVergessen | src/lib/lohnsaetze.js | 1 | 0 |
+| lohnsaetzeVergessen | src/lib/lohnsaetze.js | 1 | 1 |
 | lohnTeil | src/lib/lohnsaetze.js | 1 | 1 |
 | NEULADUNG_SPERRE_MS | src/lib/neuladung.js | 1 | 0 |
 | sollNeuLaden | src/lib/neuladung.js | 1 | 0 |
@@ -369,11 +369,9 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | QUELLE_LABEL | src/modules/notation/logic.js | 0 | 0 |
 | regelnDiff | src/modules/notation/repository.js | 1 | 0 |
 | zerlege | src/modules/notifications/aufraeumen.js | 3 | 0 |
-| aufgabeGeloeschtNotif | src/modules/notifications/ereignisse.js | 0 | 1 |
 | baustelleStorniertNotif | src/modules/notifications/ereignisse.js | 4 | 0 |
 | MATERIAL_GEPLANT_PRAEFIX | src/modules/notifications/ereignisse.js | 1 | 0 |
 | materialRueckgabeFaelligNotif | src/modules/notifications/ereignisse.js | 1 | 0 |
-| rechtEntzogenNotif | src/modules/notifications/ereignisse.js | 0 | 2 |
 | rueckgabeFaelligBasis | src/modules/notifications/ereignisse.js | 3 | 0 |
 | STORNO_STATUS | src/modules/notifications/ereignisse.js | 2 | 0 |
 | stornoLabel | src/modules/notifications/ereignisse.js | 1 | 0 |
@@ -383,7 +381,7 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | AKTION_KINDS | src/modules/notifications/logic.js | 3 | 0 |
 | FRIST_TYPEN | src/modules/notifications/logic.js | 1 | 0 |
 | istDispoZiel | src/modules/notifications/logic.js | 1 | 0 |
-| KONTO_PRAEFIX | src/modules/notifications/logic.js | 0 | 1 |
+| KONTO_PRAEFIX | src/modules/notifications/logic.js | 0 | 2 |
 | PRIO_RANG | src/modules/notifications/logic.js | 2 | 0 |
 | vergleicheZuErledigen | src/modules/notifications/logic.js | 5 | 0 |
 | zielErreichbar | src/modules/notifications/logic.js | 6 | 2 |
@@ -392,7 +390,7 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | pushUrgency | src/modules/notifications/push.js | 3 | 0 |
 | urlBase64ToUint8Array | src/modules/notifications/push.js | 2 | 0 |
 | _kvBackend | src/modules/notifications/repository.js | 1 | 2 |
-| _resetDemo | src/modules/notifications/repository.js | 110 | 6 |
+| _resetDemo | src/modules/notifications/repository.js | 110 | 7 |
 | demoSeed | src/modules/notifications/repository.js | 2 | 0 |
 | KV_NOTIF_V2_KEY | src/modules/notifications/repository.js | 6 | 2 |
 | KV_STATUS_KEY | src/modules/notifications/repository.js | 5 | 1 |

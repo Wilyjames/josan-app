@@ -466,12 +466,61 @@ export function urlaubRest(konto, now = new Date(), standard = null, belegtDurch
  *  « on ne sait pas », et `urlaubAnspruchAnzeige` sait déjà la dire.
  *
  *  Retourne { wert, unbekannt } — `wert` reste le nombre, pour qui calcule ;
- *  `unbekannt` dit à l'écran de ne pas l'afficher comme un solde. */
+ *  `unbekannt` dit à l'écran de ne pas l'afficher comme un solde.
+ *
+ *  03.09.2026, Q22 (moitié AFFICHAGE) — le solde AFFICHÉ compte désormais les
+ *  jours mis de côté POUR l'année qu'on affiche (`urlaubKontoAnzeige`
+ *  ci-dessous), que la fiche ait été ouverte ou non. Lecture pure : rien ne
+ *  s'écrit ici, la reprise réelle reste à l'ouverture de la fiche. */
 export function urlaubRestAnzeige(konto, now = new Date(), standard = null, belegtDurch = null) {
   const k = konto || {};
   const roh = k.anspruch;
   const unbekannt = (roh == null || String(roh).trim() === "") && standard == null;
-  return { wert: urlaubRest(k, now, standard, belegtDurch), unbekannt };
+  const anz = urlaubKontoAnzeige(k, now).konto;
+  return { wert: urlaubRest(anz, now, standard, belegtDurch), unbekannt };
+}
+
+/** Q22 (03.09.2026, MOITIÉ AFFICHAGE) — L'ÉCRAN REPLIE LA POCHE EN LECTURE.
+ *
+ *  CE QUI RESTAIT FAUX CE MATIN. Q13 coupe un congé à cheval sur le 31.12 :
+ *  les jours de janvier attendent dans `konto.genommenJahre[2027]`. Q22 a posé
+ *  les deux portes qui REPRENNENT ces jours — le formulaire et la première
+ *  lecture d'une FICHE. Les deux ÉCRIVENT, et les deux passent par le dossier
+ *  d'UN Mitarbeiter. Le tableau général de l'onglet, lui, liste TOUT LE MONDE
+ *  sans ouvrir aucune fiche : pour les lignes qu'on n'a pas ouvertes, il
+ *  affichait encore `Rest 20` là où six jours de janvier étaient DÉJÀ pris —
+ *  24 − 4 au lieu de 24 − 6. Des jours de congé invisibles au solde, toujours
+ *  dans le même sens (en faveur du compte), et sur toute une liste à la fois.
+ *
+ *  LA RÈGLE POSÉE (session du 03.09) : L'AFFICHAGE NE REMPLACE PAS LA REPRISE,
+ *  IL CESSE DE MENTIR EN L'ATTENDANT. Cette fonction est une LECTURE — elle
+ *  n'écrit rien, ne trace rien, ne touche pas au magasin. Elle rend le compte
+ *  TEL QUE LA REPRISE L'ÉCRIRA quand la fiche s'ouvrira : même fonction pure
+ *  `jahresUebergang`, même garde que l'écran (le compte est resté sur une année
+ *  ANTÉRIEURE à celle qu'on affiche), et on n'en garde que `genommen`. Le
+ *  reste — `jahr`, `uebertrag`, `genommenJahre`, `gebuchteAntraege` — vient du
+ *  magasin, inchangé : un écran ne décide pas d'un passage d'année, il le
+ *  montre. La mort du report au 30.03 continue donc de se juger sur l'année
+ *  ÉCRITE (`uebertragGueltig`), au plus prudent.
+ *
+ *  Idempotente par construction : une fois la reprise ÉCRITE, la poche de
+ *  l'année visée vaut 0 et cette lecture ne change plus rien — le tableau
+ *  affiche le même chiffre avant et après, il n'y a pas deux vérités.
+ *
+ *  Rend { konto, uebernommen, vonJahr } — `uebernommen === 0` signifie
+ *  « rien à replier », et `konto` est alors l'objet reçu, inchangé. */
+export function urlaubKontoAnzeige(konto, now = new Date()) {
+  const k = konto || {};
+  const d = now instanceof Date ? now : new Date(now);
+  const jahr = isNaN(d) ? new Date().getFullYear() : d.getFullYear();
+  const von = +k.jahr || 0;
+  // Pas d'année écrite, ou fiche déjà à jour (voire en avance sur l'écran) :
+  // rien à replier. On ne ramène JAMAIS un compte en arrière pour l'afficher.
+  if (!(von > 0) || von >= jahr) return { konto: k, uebernommen: 0, vonJahr: von || null };
+  const ueb = jahresUebergang(k, jahr);
+  if (!ueb.uebernommen) return { konto: k, uebernommen: 0, vonJahr: ueb.vonJahr };
+  return { konto: { ...k, genommen: ueb.konto.genommen },
+    uebernommen: ueb.uebernommen, vonJahr: ueb.vonJahr };
 }
 
 /** Ce qu'il faut AFFICHER comme Anspruch : la saisie si elle existe, sinon le

@@ -392,6 +392,26 @@ export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erlo
   // la même essence deux fois — une fois vraie, une fois devinée.
   // Là où le réel existe, l'estimation se tait. Ailleurs, elle reste : mieux
   // vaut un ordre de grandeur que rien.
+  //
+  // 03.09.2026 — CETTE PHRASE NE VAUT QUE POUR UNE DES DEUX RÈGLES, et depuis
+  // Q23 il y en a deux (`buildGeld` les nomme dans `fuelModus[semaine]`) :
+  //  · modus « woche » — l'ancienne, et le paragraphe ci-dessus la décrit mot
+  //    pour mot : le total de la SEMAINE est étalé au prorata des minutes de
+  //    tous ses motorisés. Le montant est deviné, et sa place dans le temps
+  //    aussi — des euros tombent un jour où personne n'a roulé, et une semaine
+  //    à cheval (31.08 → 06.09) verse à août des euros brûlés en septembre.
+  //  · modus « tag » — depuis Q23 : l'euro d'un JOUR va aux Einsätze DE CE
+  //    JOUR (`rec.proTag`), au prorata des minutes de ce jour-là seulement.
+  //    Prise au pied de la lettre, « estimation » devient FAUSSE ici pour la
+  //    DATE : le jour est mesuré, il n'est plus moyenné. Ne restent devinés que
+  //    le litre et son prix ; le total de la semaine, lui, ne bouge pas d'un
+  //    centime entre les deux règles.
+  // La garde ci-dessous ne fait AUCUNE différence entre les deux, et elle a
+  // raison : elle se tait par BAUSTELLE là où le réel existe, quelle que soit
+  // la façon dont l'estimation s'est répartie dans le temps.
+  // Ce que cette fonction NE PEUT PAS dire : laquelle des deux règles a nourri
+  // les euros qu'elle agrège — `fuelModus` ne lui est pas passé, il voyage avec
+  // `buildGeld`. Un écran qui veut affirmer « pro Tag » doit le lire là-bas.
   const echt = echterKraftstoff instanceof Set ? echterKraftstoff : null;
   const bs = new Map();
   const get = (name) => {

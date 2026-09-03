@@ -768,6 +768,19 @@ export function csvMonat(res, sd, abschluss) {
 // Exportée : le DATEV legacy écrit les MÊMES numéros (deux portes, une table).
 export const KATEGORIE_LOHNART = { up: 1001, krank: 1002, urlaub: 1003, feiertag: 1004 };
 
+// 03.09.2026 — UNE SEULE VÉRITÉ POUR LES DEUX LOHNARTEN DE RETENUE.
+// `datevZeilen` écrit plus bas 2000 « Abzuege (Vorschuss/Kraftstoff) » (n°113)
+// et 2001 « Rundung (Auszahlung) » (Q49). Elles ne montent PAS le brut : elles
+// descendent l'Auszahlung — c'est pourquoi la sentinelle S3 les retire de sa
+// somme (Q6, tranché par Wilfrid). Or `lib/sentinelle.js` les RECOPIAIT en
+// littéraux : deux endroits pour un même fait, et rien pour empêcher l'un de
+// dériver sans l'autre. La liste vit ICI, à côté des lignes qui l'écrivent ;
+// la sentinelle l'importe.
+// Les numéros restent en TOUTES LETTRES dans `datevZeilen` : ce sont les
+// numéros qui partent chez le Steuerberater, et le banc ⑦ de
+// `agenten-sentinelle-brutto-tuer` les y épingle — un renumérotage se voit.
+export const ABZUG_LOHNARTEN = Object.freeze([2000, 2001]);
+
 // n°292 (Wortlaut 159) : `let laNext = 8100` A DISPARU. Il donnait le numéro
 // à l'ORDRE D'APPARITION DANS CET EXPORT — mesuré le 20.08 : désactiver le
 // Nachtzuschlag faisait glisser le Sonntagszuschlag de 8101 à 8100. Le numéro

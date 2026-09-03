@@ -357,19 +357,22 @@ function PoolPflegen {
   if ($script:PoolPauseBis -and (Get-Date) -lt $script:PoolPauseBis) { return }
   # 03.09.2026 — LE QUOTA DE SORTIE. Supabase a coupe le projet (402,
   # exceed_egress_quota) : 143 mesureurs dans la seule nuit du 02 au 03, chacun
-  # chargeant l'app en production plusieurs fois. Pas plus de 48 lancements par
-  # jour (MESSUNGEN_JE_TAG_MAX dans logik.mjs) : le compte se lit sur les
-  # journaux mesureur-*-<AAAAMMJJ>-*.log de la maison, donc il survit a un
-  # redemarrage de la serie. Le frein se dit une fois par quart d'heure.
+  # chargeant l'app en production plusieurs fois. Le compte du jour se lit sur
+  # les journaux mesureur-*-<AAAAMMJJ>-*.log de la maison, donc il survit a un
+  # redemarrage de la serie.
+  #
+  # 03.09 (soir) — LE FREIN NE VIT PLUS QUE D'UN COTE DU PONT. Il vivait
+  # DEUX fois : ici, avec le nombre 48 ECRIT EN DUR sous un commentaire qui
+  # renvoyait pourtant a MESSUNGEN_JE_TAG_MAX, et dans pool-plan (moteur-cli),
+  # qui freine sur la vraie constante avec le compte qu'on lui passe. Deux
+  # plafonds pour un seul fait : le jour ou Wilfrid change la constante, ce
+  # 48-ci ne l'apprend pas et c'est LUI qui decide, puisqu'il decide en
+  # premier. Le PowerShell garde ce qu'il sait faire — MESURER le monde — et
+  # la decision reste ou vit la logique : on passe le compte, on LIT
+  # `gebremstTag` / `tagesQuota` dans la reponse, et le journal se dit une
+  # fois par quart d'heure (un frein n'est pas une panne).
   $heute = Get-Date -Format "yyyyMMdd"
   $lancesHeute = @(Get-ChildItem -Path $Maison -Filter "mesureur-*-$heute-*.log" -ErrorAction SilentlyContinue).Count
-  if ($lancesHeute -ge 48) {
-    if (-not $script:BudgetLogUhr -or ((Get-Date) - $script:BudgetLogUhr).TotalMinutes -ge 15) {
-      $script:BudgetLogUhr = Get-Date
-      Log ("POOL: budget du jour atteint ({0} mesureurs lances le {1}) - aucun lancement avant minuit (quota de sortie, 03.09)." -f $lancesHeute, $heute)
-    }
-    return
-  }
   # 02.09 : la machine est LUE avant de lancer (decision de Wilfrid, revisee
   # sur mesure : 7,2 Go, 5 % libres, 87 % des ticks sans ecran). Les
   # navigateurs d'abord, la memoire ensuite (K-0183) — la regle vit dans
@@ -387,6 +390,17 @@ function PoolPflegen {
   # 03.09 : un plan illisible se DIT. Ce retour muet pouvait durer des heures
   # (pool vide, aucune mesure, aucune ligne au journal pour l'expliquer).
   $p = $null; try { $p = $plan.out | ConvertFrom-Json } catch { Log "POOL: plan illisible ($($plan.out)) - aucun lancement ce tour."; return }
+  # 03.09 (soir) : LE BUDGET DU JOUR, DIT PAR CELUI QUI LE TIENT. Le plan a
+  # deja retire les mesureurs de `starten` ; on sort quand meme ici pour que
+  # le motif s'ECRIVE (un tour muet ne se distingue pas d'un tour vide) et
+  # pour ne pas payer greffier/profil-couloir pour rien.
+  if ($p.gebremstTag) {
+    if (-not $script:BudgetLogUhr -or ((Get-Date) - $script:BudgetLogUhr).TotalMinutes -ge 15) {
+      $script:BudgetLogUhr = Get-Date
+      Log ("POOL: {0} ({1}/{2} le {3})." -f $p.grund, $p.heuteSchon, $p.tagesQuota, $heute)
+    }
+    return
+  }
   if ($p.speicher -and $p.speicher.gebremst) {
     # Dit une fois par quart d'heure, jamais a chaque minute : un frein n'est pas une panne.
     if (-not $script:SpeicherLogUhr -or ((Get-Date) - $script:SpeicherLogUhr).TotalMinutes -ge 15) {

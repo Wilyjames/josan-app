@@ -14,16 +14,19 @@
 // ------------------------------------------------------------
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
+import { schirmPlafondMin } from "../../scripts/v10/moteur/logik.mjs";
 
 const SCHIRM = readFileSync(new URL("../../scripts/v10/schirm/schirm.mjs", import.meta.url), "utf8");
 
 describe("v10 · SCHIRM — un plafond de navigation pour toutes les sondes (K-0395)", () => {
-  it("① la constante existe, au-dessus des 50 s mesurés et sous le timeout du couloir (20 min)", async () => {
+  // 03.09 : le « 20 min » de ce titre était le plafond du couloir. Il ne vaut
+  // plus 20 : il se dérive (schirmPlafondMin). On le LIT au lieu de le recopier.
+  it("① la constante existe, au-dessus des 50 s mesurés et sous le plafond que le couloir donne à SCHIRM", async () => {
     const m = SCHIRM.match(/export const NAVIGATION_PLAFOND_MS = (\d+);/);
     expect(m, "la constante est exportée").toBeTruthy();
     const ms = +m[1];
     expect(ms).toBeGreaterThanOrEqual(60000);
-    expect(ms).toBeLessThan(20 * 60000);
+    expect(ms).toBeLessThan(schirmPlafondMin(34) * 60000);
   });
 
   it("② chaque page créée par SCHIRM reçoit le plafond — la sonde de départ et les pages des proben", () => {

@@ -28,7 +28,7 @@ import {
   dokumentPruefung, PRUEF_LABEL, istVoraussetzung, dokumentRegel,
   schulungenAngereichert, schulungenKosten, kommendeSchulungen,
   urlaubAnspruchAnzeige, urlaubRestAnzeige, uebertragVerfaelltAm, uebertragGueltig,
-  belegteTageAusFakten, urlaubGenommenEffektiv,
+  belegteTageAusFakten, urlaubGenommenEffektiv, urlaubKontoAnzeige,
   kostenSumme, kostenNachKategorie, kostenLabel, istMedizinisch,
   psaStatusInfo, psaUnterMindest, psaBestellungenSumme,
 } from "../logic.js";
@@ -862,7 +862,21 @@ function UrlaubTab({ vw, mitarbeiter, toast }) {
               <th className="r">{tt("Übertrag")}</th><th className="r">{tt("Rest")}</th><th>{tt("Übertrag verfällt")}</th><th /></tr></thead>
             <tbody>
               {mitarbeiter.map((m) => {
-                const k = vw.urlaubKonto[m.id] || {};
+                const kRoh = vw.urlaubKonto[m.id] || {};
+                // 03.09.2026, Q22 (moitié AFFICHAGE) — LE TABLEAU GÉNÉRAL NE
+                // MENT PLUS EN ATTENDANT LA REPRISE. Les deux portes qui
+                // reprennent la poche `genommenJahre` (le formulaire et la
+                // première lecture d'une FICHE) écrivent, et passent par le
+                // dossier d'UN Mitarbeiter. Cette table-ci liste TOUT LE MONDE
+                // sans ouvrir aucune fiche : elle affichait `Rest 20` là où six
+                // jours de janvier étaient déjà pris (24 − 4 au lieu de 24 − 6).
+                // `urlaubKontoAnzeige` replie la poche EN LECTURE — aucune
+                // écriture, aucune trace : la reprise réelle reste à
+                // l'ouverture de la fiche, l'écran cesse seulement de mentir en
+                // l'attendant. Le compte BRUT (`kRoh`) reste celui que le
+                // formulaire d'édition ouvre — `start(m)` le lit au magasin.
+                const anzJahr = urlaubKontoAnzeige(kRoh, now);
+                const k = anzJahr.konto;
                 // AUDIT 06.08 (JOSAN-P1-036) — `urlaubRest` sans son 3e argument
                 // suppose un Anspruch de ZÉRO. Or le n°64.2 dit que le droit se
                 // DÉRIVE du contrat (Vollzeit 24 · Teilzeit 12) tant que personne
@@ -903,6 +917,11 @@ function UrlaubTab({ vw, mitarbeiter, toast }) {
                           procès-verbal — mais celui qui compte est l'effectif,
                           et l'écart est NOMMÉ jour par jour. */}
                       <td className="r">{gen.effektiv}
+                        {/* 03.09.2026, Q22 — le chiffre replié n'est pas encore
+                            ÉCRIT : la ligne le dit, elle ne le cache pas. */}
+                        {anzJahr.uebernommen > 0 && <span className="kf-chip" style={{ marginLeft: 6 }}
+                          title={tt("Aus dem Vorjahr zurückgelegte Tage — bereits genommen. Der Jahreswechsel wird beim Öffnen der Akte gebucht.")}>
+                          ↻ {anzJahr.vonJahr} → {now.getFullYear()}</span>}
                         {gen.verdraengt > 0 && <span className="kf-chip" style={{ marginLeft: 6 }}
                           title={tt("Gebucht") + ": " + gen.gebucht + " · "
                             + gen.tage.map((t) => t.tag + " → " + t.statt).join(" · ")}>

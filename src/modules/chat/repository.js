@@ -20,6 +20,9 @@ import { baueChatNachricht, sortNachrichten, chatBilanz, maBaustellen, direktKon
   darfSenden, konvArchiviert, nachrichtLeer } from "./logic.js";
 import { slug, clean, gleicherName } from "../../lib/format.js";
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
+// 03.09.2026 — le journal universel (n°158) : envoi et déplacement de fils
+// s'y inscrivent. Le module n'y écrivait rien jusqu'ici.
+import { logEreignis } from "../../lib/verlauf.js";
 
 export const CHAT_KONV_KEY = (konvId) => "chat:konv:" + konvId;
 export const chatQK = (konvId) => ["chat", konvId];
@@ -73,9 +76,34 @@ const kv = {
     // perdus à la restauration — pas d'API de listage). Best-effort.
     try{const idx=await sGet("state:chatindex",[]);
       if(!idx.includes(konvId))await sSet("state:chatindex",[...idx,konvId]);}catch{/* noop */}
+    // 03.09.2026 — dette des écritures muettes (doctrine n°158, « corrige
+    // tout »). Un ENVOI est un acte durable : il pose une consigne de chantier
+    // que l'équipe suivra, il déclenche un badge chez tout le fil, et la borne
+    // CHAT_MAX de rétention l.26 le fera disparaître sans un mot. Rien ne
+    // disait QUI avait écrit QUAND, ni dans QUEL fil, hors du fil lui-même —
+    // et un fil déplacé (bloeckeVerschieben) ou évincé emportait la preuve.
+    // LE TEXTE NE VA PAS AU JOURNAL : le Verlauf est lisible par la
+    // Disposition entière, un message privé entre collègues ne l'est pas. On
+    // trace le FAIT (fil, auteur, id du message, pièce jointe, longueur), pas
+    // le contenu — le fil reste l'unique endroit où on lit ce qui a été dit.
+    await logEreignis({
+      domaene: "chat", aktion: "nachricht_gesendet",
+      // `baueChatNachricht` met « — » quand l'appelant n'a pas nommé l'auteur :
+      // un tiret n'est pas quelqu'un (n°159). On rend la main à l'acteur de
+      // session plutôt que d'inscrire un tiret dans la colonne « qui ».
+      akteur: (neu && neu.vonName && neu.vonName !== "—") ? neu.vonName : null,
+      ref: konvId, nachher: neu.id,
+      details: { konvId, nachrichtId: neu.id, zeichen: String((neu && neu.text) || "").length,
+        datei: !!(neu && neu.dateiName), fadenLaenge: messages.length },
+    });
     invalidate(konvId);
     return { msg: neu };
   },
+  // 03.09.2026 — Q8, tranchée par Wilfrid : une LECTURE ne va pas au journal
+  // universel. La quittance vit déjà dans le message (`gelesenVon`), côté
+  // tables dans `konversation_teilnehmer.letzte_lesung_am` ; la tracer ici
+  // écrirait une entrée par message lu par chacun — un journal noyé n'est
+  // plus un journal. Reste dans la liste BEKANNT du banc n°158.
   async alsGelesen(konvId, michId) {
     if (!michId) return;
     const store = await sGet(CHAT_KONV_KEY(konvId), { messages: [] });
@@ -339,6 +367,22 @@ const _chatRepositoryRoh = {
       await sSet(CHAT_KONV_KEY(m.von), null);
     }
     await sSet("state:chatindex", indexNeu);
+    // 03.09.2026 — dette des écritures muettes (doctrine n°158, « corrige
+    // tout »). Ce geste RENOMME des fils entiers : chaque conversation
+    // bi ≥ abBi change d'identité et suit une AUTRE Baustelle, et l'ancienne
+    // clé est mise à `null`. C'est la seule écriture du module qui puisse
+    // faire croire qu'un message a été dit sur un autre chantier — et elle se
+    // faisait sans un mot. Le journal nomme donc le décalage, sa semaine, son
+    // point de départ et le compte de fils emportés ; les paires von → nach
+    // sont bornées (les vingt premières) pour qu'une semaine large n'écrive
+    // pas une entrée de journal illisible.
+    await logEreignis({
+      domaene: "chat", aktion: "faeden_verschoben", ref: weekTag,
+      vorher: moves.map((m) => m.von).slice(0, 20).join(", "),
+      nachher: moves.map((m) => m.nach).slice(0, 20).join(", "),
+      details: { weekTag, abBi, verschoben: moves.length,
+        faeden: moves.slice(0, 20).map((m) => ({ von: m.von, nach: m.nach })) },
+    });
     queryClient.invalidateQueries({ queryKey: ["chat"] });
     queryClient.invalidateQueries({ queryKey: ["chat-unread"] });
     return moves.length;

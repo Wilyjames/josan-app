@@ -110,6 +110,12 @@ const _anschlaegeRepositoryRoh = {
   },
 
   /** Marquer une annonce lue par ce lecteur (idempotent). */
+  // 03.09.2026 — Q8, tranchée par Wilfrid : une LECTURE ne va pas au journal
+  // universel. Cet accusé est déjà daté par personne dans `state:anschlag_
+  // lesungen` (c'est là que l'écran le lit, et que `loeschen` le compte) ;
+  // le doubler au Verlauf écrirait une ligne par Aushang ouvert par chacun —
+  // le journal deviendrait illisible, donc inutile, exactement ce que le
+  // n°158 cherche à protéger. Reste dans la liste BEKANNT du banc n°158.
   async alsGelesen({ id, leserId, wann }) {
     if (!id || !leserId) return;
     const les = await sGet(LESUNGEN_KEY, {});
@@ -131,8 +137,28 @@ const _anschlaegeRepositoryRoh = {
     const les = await sGet(LESUNGEN_KEY, {});
     const r = migriereBrett(brett, brettAck, store, les);
     if (r.migriert > 0) {
+      const vorherAnzahl = ((store && store.items) || []).length;
       await sSet(ANSCHLAEGE_KEY, { ...store, items: r.items });
       await sSet(LESUNGEN_KEY, r.lesungen);
+      // 03.09.2026 — dette des écritures muettes (doctrine n°158, « corrige
+      // tout »). La MIGRATION est l'écriture la plus lourde du module : elle
+      // fait naître des Aushänge que PERSONNE n'a publiés aujourd'hui, et elle
+      // reprend sous de NOUVEAUX ids les quittances « gelesen und verstanden »
+      // du legacy. Elle passait en silence : au Verlauf, ces annonces
+      // arrivaient sans dire d'où elles venaient ni quand le passage avait eu
+      // lieu — et si la reprise des accusés se trompait, rien ne permettait de
+      // dater la bascule pour départager le legacy et les Anschläge. Elle se
+      // dit donc, avec son AVANT et son APRÈS (cahier §1 : ancien → nouveau).
+      const lesungenNeu = Object.keys(r.lesungen || {}).length - Object.keys(les || {}).length;
+      await logEreignis({
+        domaene: "anschlaege", aktion: "legacy_migriert", ref: "state:brett",
+        // Le journal est APPEND-ONLY et relu des années plus tard, par un
+        // lecteur dont on ignore la langue : sa charge reste des CHIFFRES et
+        // des ids, jamais une phrase figée dans la langue de celui qui écrit.
+        vorher: String(vorherAnzahl), nachher: String((r.items || []).length),
+        details: { migriert: r.migriert, quelle: "state:brett",
+          legacyEintraege: brett.length, lesungenUebernommen: Math.max(0, lesungenNeu) },
+      });
       invalidate();
     }
     return { migriert: r.migriert };

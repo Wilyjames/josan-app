@@ -105,6 +105,24 @@ const kv = {
     };
     const neu = { ...ln, [key]: rec };
     await sSet(LN_KEY, neu);
+    // 03.09.2026 — n°158, dette des écritures muettes. `entfernen` nomme son
+    // objet depuis ce matin (A10) ; le DÉPÔT, lui, restait muet — or c'est le
+    // geste qui met une journée de travail en paiement, et le second dépôt
+    // d'une même clé est la CORRECTION d'un refus (S-085, le deuxième
+    // contrôle). Le journal doit distinguer les deux : la cloche du
+    // LN-Management le fait déjà, le Verlauf ne le faisait pas.
+    // Les fichiers joints sont nommés (n°129) : un Nachweis retiré plus tard
+    // se relit avec ce qu'il portait.
+    const korrektur = !!(alt && alt.st === "abgelehnt");
+    await spure({ aktion: korrektur ? "ln_korrigiert" : "ln_eingereicht",
+      akteur: rec.wer || null, ref: key,
+      vorher: (alt && alt.st) || null, nachher: rec.st,
+      dateien: alle.map((d) => d.fileId),
+      details: { key, quelle: rec.quelle, anzahlDateien: alle.length,
+        zeitraum: rec.zeitraum || null,
+        // S-085 : DIRE quel contrôle c'est — un refus derrière soi et le
+        // Nachweis qui arrive est le deuxième.
+        runde: (+(alt && alt.anzahlAblehnungen) || 0) + 1 } });
     return { rec, ln: neu };
   },
 

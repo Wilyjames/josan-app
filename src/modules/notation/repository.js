@@ -202,6 +202,22 @@ const kv = {
       createdAt: jetzt(),
     };
     await sSet(NOTATION_KEY, { ...S, bewertungEreignisse: [...S.bewertungEreignisse, neu] });
+    // 03.09.2026 — DETTE DES ÉCRITURES MUETTES (BEKANNT « notation »).
+    // C'est LE geste qui fait bouger une note : le point posé ici change ce
+    // qu'un homme vaut dans la maison — manuel (★ à l'écran), objectif
+    // (`bewertungEinmalig`) ou de ponctualité (`puenktlichkeitBuchen`) : tous
+    // passent par ici. La REPRISE (`bewertungZuruecknehmen`) traçait déjà son
+    // ancien → nouveau ; la POSE, elle, ne laissait rien — le journal montrait
+    // le retrait d'un malus dont il n'avait jamais vu l'arrivée.
+    // §1 : ancien → nouveau, la personne, l'horodatage. `vorher`/`nachher` =
+    // le total de points du Mitarbeiter avant et après — l'état qui change.
+    const vorher = S.bewertungEreignisse
+      .filter((x) => x.mitarbeiterId === neu.mitarbeiterId)
+      .reduce((s, x) => s + (+x.delta || 0), 0);
+    await spure({ aktion: "bewertung_hinzugefuegt", akteur: neu.erstelltVon || null,
+      ref: neu.id, vorher: String(vorher), nachher: String(vorher + neu.delta),
+      details: { mitarbeiterId: neu.mitarbeiterId, quelle: neu.quelle, delta: neu.delta,
+        refTabelle: neu.refTabelle, refId: neu.refId, notiz: neu.notiz } });
     return neu;
   },
 
@@ -287,6 +303,11 @@ const kv = {
     // AUDIT 24.07 : une Stellungnahme demandée à un Mitarbeiter ne lui était
     // signalée par RIEN — donc jamais répondue, et sa note en pâtissait sans
     // qu'il ait eu la moindre occasion de s'expliquer.
+    // 03.09.2026 — remonté d'un cran (il vivait dans la branche `else`) pour
+    // que la trace posée plus bas puisse dire QUI entre et QUI sort de la
+    // liste. Aucun changement de comportement : dans la branche `!alt`,
+    // `alt` est absent, donc l'ensemble est vide.
+    const warGenannt = new Set((alt && alt.verursacher) || []);
     if (!alt) {
       for (const maId of neu.verursacher) await bitteUmStellungnahme(neu, maId);
     } else {
@@ -294,7 +315,6 @@ const kv = {
       // RETIRE AUSSI SES CLOCHES. Son malus tombait déjà (ci-dessus) ; sa
       // demande d'explication, elle, restait — on continuait à réclamer sa
       // version d'une affaire où il n'est plus nommé.
-      const warGenannt = new Set(alt.verursacher || []);
       for (const maId of warGenannt)
         if (!nochGenannt.has(maId)) await zieheMeldungenZurueck(neu.id, maId);
       // Et la lacune symétrique, même motif : quelqu'un AJOUTÉ à une affaire
@@ -304,6 +324,35 @@ const kv = {
         for (const maId of neu.verursacher)
           if (!warGenannt.has(maId)) await bitteUmStellungnahme(neu, maId);
     }
+    // 03.09.2026 — DETTE DES ÉCRITURES MUETTES (BEKANNT « notation »).
+    // OUVRIR une mise en cause, c'est NOMMER des hommes dans une affaire qui
+    // pèse sur leur note et leur réclamer leur version des faits ; la MODIFIER,
+    // c'est en ajouter ou en retirer — et le retrait fait tomber leur malus
+    // (ci-dessus) et leurs cloches (n°204). Trois gestes lourds, aucune ligne
+    // au journal universel : `stellungnahmeStatus` (clôture) et
+    // `stellungnahmeLoeschen` (suppression) tracent depuis ce matin, mais la
+    // NAISSANCE du dossier — celle qu'on relit en premier — restait muette.
+    // Le CHIFFRE de la note ne sort pas d'ici (Wortlaut 32 : elle reste
+    // interne) : on compte les malus tombés, on ne dit pas leur valeur.
+    // `akteur` n'est passé qu'à la CRÉATION : `erstelltVon` y nomme l'auteur
+    // du geste ; à la modification il nomme encore le créateur d'origine, donc
+    // on le tait et l'acteur de session répond (n°159) — on n'invente personne.
+    const malusEntfernt = S.bewertungEreignisse.length - S2.bewertungEreignisse.length;
+    await spure({
+      aktion: alt ? "stellungnahme_geaendert" : "stellungnahme_erstellt",
+      akteur: alt ? null : (neu.erstelltVon || null),
+      ref: neu.id,
+      vorher: alt ? (alt.status || null) : null,
+      nachher: neu.status || null,
+      details: {
+        betreff: neu.betreff || null, baustelle: neu.baustelle || null,
+        schichtRef: neu.schichtRef || null,
+        verursacher: neu.verursacher.length,
+        neuGenannt: neu.verursacher.filter((m) => !warGenannt.has(m)).length,
+        nichtMehrGenannt: [...warGenannt].filter((m) => !nochGenannt.has(m)).length,
+        malusEntfernt,
+      },
+    });
     return neu;
   },
 

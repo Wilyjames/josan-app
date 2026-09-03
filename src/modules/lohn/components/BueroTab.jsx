@@ -97,10 +97,19 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   //  LE DRAPEAU SE LIT AU RÔLE, pas à la donnée : `sd.loehne` vide ne dit
   //  pas SI c'est un refus ou une entreprise qui n'a rien réglé — seul le
   //  rôle le sait de façon certaine. `darfLohnsaetze` est la liste de
-  //  l'écran Stundenlöhne, la même que celle des écritures (lohnsaetze.js),
-  //  et elle coïncide aujourd'hui avec `lohn.select`. Si un jour les deux
-  //  divergent, ce garde se ferme de trop et non de trop peu : il montre
-  //  « inconnu » là où la donnée serait lisible — jamais un faux montant.
+  //  l'écran Stundenlöhne, la même que celle des écritures (lohnsaetze.js).
+  //  03.09.2026 (Q15) — CORRECTION DE CE COMMENTAIRE : il disait « elle
+  //  coïncide aujourd'hui avec `lohn.select` ». C'est FAUX depuis deux
+  //  décisions. `lohn.select` est la permission du SUIVI, et Q23 (02.09) l'a
+  //  ouverte à un 4ᵉ profil — l'Einsatzleitung l'a. Ce que `darfLohnsaetze`
+  //  reproduit côté écran, c'est `lohnsatz.select` : la permission NEUVE des
+  //  BARÈMES, posée le 03.09 par la migration 20260903091000, tenue aux trois
+  //  profils d'hier (administrator, geschaeftsfuehrung, lohn) — exactement les
+  //  trois que ce garde laisse passer. Les deux nombres devaient différer :
+  //  4 rôles lisent le suivi, 3 lisent les taux. Si un jour la liste de
+  //  l'écran et `lohnsatz.select` divergent, ce garde se ferme de trop et non
+  //  de trop peu : il montre « inconnu » là où la donnée serait lisible —
+  //  jamais un faux montant.
   // ============================================================
   //  ------------------------------------------------------------
   //  03.09.2026 — WILFRID TRANCHE (Q15 / Q16). LA PAIE SE LIT À DEUX ÉTAGES.
@@ -130,6 +139,62 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   // s'affiche : la décision n'attend rien.
   const BETRAG_UNBEKANNT = tt("Kein Betrag berechenbar — die Stunden stehen, der Stundensatz ist für dieses Profil nicht lesbar.");
   const betragZeigen = (betrag, stunden) => saetzeLesbar || +betrag > 0 || !(+stunden > 0);
+  // ============================================================
+  //  03.09.2026 — WILFRID TRANCHE (Q15, LA MOITIÉ QUI RESTAIT).
+  //  UN MONTANT DÉRIVÉ QU'ON NE PEUT PLUS CALCULER SE LIT SUR LA PHOTO.
+  //
+  //  Ce qui restait ouvert au-dessus (« CHOIX SECONDAIRE ») : l'Einsatzleitung
+  //  voit les montants STOCKÉS du suivi, mais les DÉRIVÉS — les deux colonnes
+  //  € de cette ventilation — se calculent ICI, dans le navigateur, avec le
+  //  barème `sd.loehne` que Q15 lui a retiré (`rateFor` ne trouve rien, rend
+  //  0, et `betragZeigen` écrit « — »). Elle suit un mois sans en voir un euro.
+  //
+  //  CE QU'ON NE FAIT PAS : recalculer la paie ailleurs. L'argent n'a qu'une
+  //  autorité — lohn/logic.js —, pas une seconde en SQL ni une troisième ici.
+  //  CE QU'ON FAIT : lire une valeur FIGÉE, celle que la clôture du mois a
+  //  déjà prise. `schnappschuss` (abschluss/logic.js) gardait les totaux ; il
+  //  garde depuis ce matin la ligne de chaque homme — même instant, mêmes
+  //  chiffres. Ce n'est pas un calcul, c'est une photo qu'on relit.
+  //
+  //  UN MOIS PAS ENCORE CLOS N'A PAS DE PHOTO, et on n'en fabrique pas :
+  //  « — » reste, et la phrase le dit franchement au lieu de laisser croire à
+  //  une panne. Même doctrine que le n°392 — un montant absent se distingue
+  //  d'un zéro, et il DIT pourquoi il est absent.
+  //
+  //  Le mois clos n'est lu que s'il est VRAIMENT clos : un mois rouvert n'a
+  //  plus de vérité figée (`status !== "geschlossen"`), et sa photo redevient
+  //  un souvenir — la même règle qu'`abweichungZumSchnappschuss`.
+  // ============================================================
+  const NUR_NACH_ABSCHLUSS = tt("Erst nach Monatsabschluss sichtbar");
+  const AUS_DER_FOTO = tt("Festgehaltener Betrag aus dem Monatsabschluss — beim Schließen eingefroren, hier nicht neu gerechnet.");
+  const BUERO_OHNE_FOTO = tt("Der Büro-Abschluss hält keine Beträge fest — für diese Spalte gibt es keine Foto.");
+  const qAbschluss = useQuery({
+    // Même clé que l'écran de clôture (MonatsAbschluss.jsx) : une seule
+    // lecture pour les deux écrans, et le cache se vide au même moment.
+    queryKey: ["abschluss", monat],
+    queryFn: () => abschlussRepository.fuerMonat(monat),
+  });
+  const foto = useMemo(() => {
+    const ab = qAbschluss.data;
+    return ab && ab.status === "geschlossen" && ab.schnappschuss ? ab.schnappschuss : null;
+  }, [qAbschluss.data]);
+  // La photo se retrouve par `maId` d'abord (l'identifiant ne ment pas), par
+  // le nom ensuite : les lignes ouvertes par la seule retenue (Q11) n'ont pas
+  // d'Einsatz, donc pas de `maId`, et le nom est tout ce qu'elles portent.
+  const fotoJe = useMemo(() => {
+    const m = new Map();
+    for (const z of (foto && foto.lohn && foto.lohn.jeMitarbeiter) || []) {
+      if (z && z.maId) m.set("id:" + String(z.maId), z);
+      const n = String((z && z.name) || "").trim().toLowerCase();
+      if (n && !m.has("na:" + n)) m.set("na:" + n, z);
+    }
+    return m;
+  }, [foto]);
+  const fotoBetrag = (z) => {
+    const t = fotoJe.get("id:" + String((z && z.maId) || ""))
+      || fotoJe.get("na:" + String((z && z.name) || "").trim().toLowerCase());
+    return t && t.brutto != null ? t.brutto : null;
+  };
   // ------------------------------------------------------------
   //  03.09.2026 — WILFRID TRANCHE (Q4). LE BULLETIN NE SE VÉRIFIE PAS À LA
   //  CALCULETTE, ET IL DOIT LE DIRE.
@@ -448,6 +513,11 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                 Q16 (03.09) : le motif ne parle plus des euros du suivi — ils
                 s'affichent — mais des TAUX, qui restent au Lohnbüro. */}
             {!saetzeLesbar && <div className="hint">🔒 {N392_HINWEIS}</div>}
+            {/* Q15 (03.09, la moitié qui restait) : le motif s'écrit EN CLAIR,
+                comme au n°392 — une infobulle ne se survole pas au doigt. Deux
+                phrases, deux états : le mois est clos et ses euros viennent de
+                la photo ; il ne l'est pas et ils ne viennent de nulle part. */}
+            {!saetzeLesbar && <div className="hint">{foto ? `📷 ${AUS_DER_FOTO}` : `ℹ ${NUR_NACH_ABSCHLUSS}`}</div>}
             {/* Q4 (03.09) : les heures de la colonne sont ARRONDIES, l'euro ne
                 l'est pas. Sans cette ligne, l'écart de quelques centimes passe
                 pour une erreur de calcul. */}
@@ -462,23 +532,35 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                 {/* Bloc 11 : recherche globale par Mitarbeiter. */}
                 {zeilen.filter((z) => !suche || String(z.name || "").toLowerCase().includes(String(suche).toLowerCase())).map((z) => {
                   const soll = bueroSoll(bkonfig[z.maId]);
+                  // Q15 : le montant calculable d'abord ; à défaut, la photo
+                  // du mois clos ; à défaut, « — » qui dit pourquoi.
+                  const bstOk = betragZeigen(z.v.baustelle.betrag, z.v.baustelle.stunden);
+                  const bstFoto = bstOk ? null : fotoBetrag(z);
                   return (<tr key={z.maId || z.name}>
                     <td className="b">{z.unbekannt
                       ? <span className="wchip warn" title={tt("Nicht mehr in den Stammdaten — die erfassten Stunden bleiben, der Name fehlt.")}>
                           ⚠ {tt("Unbekannt")} · {z.maId}</span>
                       : z.name}{z.fix && <span className="wchip blue" style={{ marginLeft: 4 }} title={tt("Fixgehalt / Monat")}>{tt("fix")}</span>}</td>
                     <td className="r">{fh(z.v.baustelle.stunden)}</td>
-                    {/* Q16 : l'euro du SUIVI s'affiche pour tout profil qui
-                        atteint cet onglet — plus de garde de rôle ici. */}
-                    <td className="r">{betragZeigen(z.v.baustelle.betrag, z.v.baustelle.stunden)
-                      ? euro(z.v.baustelle.betrag)
-                      : <span className="fns" title={BETRAG_UNBEKANNT}>—</span>}</td>
+                    {/* Q16 : plus de garde de RÔLE sur cette colonne. Q15 : la
+                        photo du mois clos (📷) prend le relais — jamais
+                        confondue avec un euro d'aujourd'hui — quand
+                        `bstOk` (= betragZeigen) dit non. */}
+                    <td className="r">{bstOk ? euro(z.v.baustelle.betrag)
+                      : bstFoto != null
+                        ? <span title={AUS_DER_FOTO}>{euro(bstFoto)} <span className="fns">📷</span></span>
+                        : <span className="fns" title={`${BETRAG_UNBEKANNT} — ${NUR_NACH_ABSCHLUSS}`}>—</span>}</td>
                     <td className="r">{z.v.buero.stunden ? fh(z.v.buero.stunden) : "—"}
                       {z.erfasst > (z.v.buero.stunden || 0) &&
                         <span className="wchip red" style={{ marginLeft: 4 }} title={tt("erfasst, aber noch nicht validiert")}>+{fh(z.erfasst - (z.v.buero.stunden || 0))}</span>}</td>
+                    {/* Q15 : la colonne Büro n'a PAS de photo à lire. Le
+                        Monatsabschluss photographie la paie du CHANTIER
+                        (`lohnRes`) ; le verrou du bureau (buero.js#
+                        monatSchliessen) ne fige aucun montant. On ne fabrique
+                        pas la photo qui n'existe pas — le tiret le dit. */}
                     <td className="r">{betragZeigen(z.v.buero.betrag, z.v.buero.stunden)
                       ? (z.v.buero.betrag ? euro(z.v.buero.betrag) : "—")
-                      : <span className="fns" title={BETRAG_UNBEKANNT}>—</span>}</td>
+                      : <span className="fns" title={`${BETRAG_UNBEKANNT} — ${BUERO_OHNE_FOTO}`}>—</span>}</td>
                     <td className="r fns">{soll.monat ? fh(soll.monat) : "—"}</td>
                   </tr>);
                 })}

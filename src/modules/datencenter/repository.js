@@ -13,6 +13,9 @@
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
+// 03.09.2026 — le centre n'appelait pas encore le journal universel : sa
+// couche DOCUMENT décidait sans témoin (n°158, banc SPUR).
+import { logEreignis } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
 import { FUELREQ_KEY } from "../kraftstoff/repository.js";
 import { FUHRPARK_KEY } from "../fuhrpark/repository.js";
@@ -30,6 +33,48 @@ export const DATENCENTER_QK = ["datencenter"];
 // l'action est réversible (corbeille).
 const LEER = { sortFeld: "datum", sortRichtung: "desc", kategorien: null, dokumente: {} };
 
+// ------------------------------------------------------------
+//  03.09.2026 — n°158, dette des écritures muettes (banc SPUR, qui nomme
+//  « datencenter.einstellungenSpeichern »). CETTE PORTE ÉCRIT POUR DEUX
+//  RAISONS, et une seule est une décision :
+//   · le TRI et l'ordre des catégories — une préférence d'AFFICHAGE. Elle ne
+//     se trace pas : une ligne de Verlauf par clic de colonne noierait le
+//     journal, et la doctrine tient déjà les lectures dehors ;
+//   · la COUCHE DOCUMENT (`dokumente`) — renommer, re-classer, mettre à la
+//     corbeille ou restaurer une pièce. Ça, c'est une décision, elle est
+//     réversible mais elle change ce que TOUT LE MONDE voit du centre, et
+//     jusqu'ici elle n'avait aucun témoin.
+//  Une ligne PAR PIÈCE qui a bougé : le journal doit nommer LA pièce (n°129),
+//  pas dire « les documents ont changé ».
+// ------------------------------------------------------------
+const dokZeile = (d) => (d
+  ? ([d.name || "", d.kategorie || "", d.geloescht ? "Papierkorb" : ""].filter(Boolean).join(" · ") || "—")
+  : null);
+/** Ce que la pièce DIT — la herkunft (nom + date) change à chaque
+ *  enregistrement et ne décide rien : elle ne fait pas un acte à elle seule. */
+const dokKern = (d) => (d
+  ? JSON.stringify({ name: d.name || "", kategorie: d.kategorie || "", geloescht: !!d.geloescht })
+  : null);
+
+async function spure(altD, neuD, akteur) {
+  for (const id of new Set([...Object.keys(altD || {}), ...Object.keys(neuD || {})])) {
+    const v = (altD || {})[id] || null;
+    const n = (neuD || {})[id] || null;
+    if (dokKern(v) === dokKern(n)) continue; // Q20 : un no-op n'est pas un acte
+    const aktion = !n ? "dokument_zuruecksetzung"
+      : (n.geloescht && !(v && v.geloescht)) ? "dokument_in_papierkorb"
+        : (v && v.geloescht && !n.geloescht) ? "dokument_wiederhergestellt"
+          : v ? "dokument_geaendert" : "dokument_zugeordnet";
+    try {
+      await logEreignis({ domaene: "datencenter", aktion,
+        akteur: (akteur && String(akteur).trim()) || (n && n.zugeordnetVon) || null,
+        ref: id, vorher: dokZeile(v), nachher: dokZeile(n),
+        details: { id, name: (n && n.name) || null,
+          kategorie: (n && n.kategorie) || null, geloescht: !!(n && n.geloescht) } });
+    } catch { /* la trace ne défait pas une écriture déjà vraie */ }
+  }
+}
+
 const _datencenterRepositoryRoh = {
   /** Préférences de tri (jamais d'exception : le centre doit toujours s'ouvrir). */
   async einstellungen() {
@@ -37,11 +82,16 @@ const _datencenterRepositoryRoh = {
     return { ...LEER, ...(s || {}) };
   },
 
-  async einstellungenSpeichern(patch) {
+  /** `akteur` : qui enregistre. Il n'est demandé que par la couche DOCUMENT —
+   *  le tri n'a pas d'auteur à nommer (voir le bloc n°158 ci-dessus). */
+  async einstellungenSpeichern(patch, akteur) {
     const alt = await this.einstellungen();
     const neu = { ...alt, ...(patch || {}) };
     await sSet(DATENCENTER_KEY, neu);
     try { queryClient.invalidateQueries({ queryKey: DATENCENTER_QK }); } catch { /* hors React */ }
+    // La trace part APRÈS l'écriture, jamais avant : un témoin ne parle pas
+    // d'un fait qui n'a pas eu lieu.
+    if (patch && patch.dokumente) await spure(alt.dokumente, neu.dokumente, akteur);
     return neu;
   },
 
@@ -59,7 +109,9 @@ const _datencenterRepositoryRoh = {
     const leer = !neu.name && !neu.kategorie && !neu.geloescht; // herkunft seule ≠ entrée
     const dokumente = { ...(alt.dokumente || {}) };
     if (leer) delete dokumente[id]; else dokumente[id] = neu;
-    return this.einstellungenSpeichern({ dokumente });
+    // 03.09.2026 — l'acteur voyage jusqu'à la porte d'écriture : sans lui, le
+    // journal du centre aurait nommé la pièce sans nommer personne (n°159).
+    return this.einstellungenSpeichern({ dokumente }, akteur);
   },
 
   /** Les sidecars bruts dont le centre a besoin. Chaque lecture est isolée :

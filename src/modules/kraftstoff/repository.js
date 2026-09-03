@@ -296,6 +296,18 @@ const kv = {
       text: `${clean(neu.name) || "Mitarbeiter"} — ${neu.betragVorschlag != null ? euro(neu.betragVorschlag) : "Betrag offen"}`
         + (neu.besonderheit ? " · Besondere Fahrt" : ""),
       ziel: { view: "fuel" } });
+    // 03.09.2026 — n°158, la dette des écritures muettes (banc SPUR). La
+    // demande OUVRE le dossier d'argent : tout ce qui suit (annehmen, Beleg,
+    // Prüfung, Lohnabzug) laissait sa ligne, et le premier geste — celui qui
+    // pose un montant sur la table — n'en laissait aucune. Q7 : la trace porte
+    // le Vorschlag, sinon on relit une demande sans savoir de combien elle
+    // parlait.
+    await logEreignis({ domaene: "kraftstoff", aktion: "anfrage_eingereicht",
+      ref: neu.id, vorher: null, nachher: neu.status,
+      details: { mitarbeiter: clean(neu.name) || neu.maId || null,
+        betrag: neu.betragVorschlag == null ? null : euro(neu.betragVorschlag),
+        baustelle: (neu.schichtInfo && neu.schichtInfo.baustelle) || null,
+        schicht: neu.schichtId || null, besonderheit: !!neu.besonderheit } });
     return neu;
   },
 
@@ -375,6 +387,19 @@ const kv = {
       text: `Beleg ${euro(rund2(belegBetrag))} (gesendet ${euro(tx.betrag)})`
         + (ocrBetrag != null ? ` — OCR-Vorschlag ${euro(rund2(ocrBetrag))}` : "") + ".",
       ziel: { view: "fuel" } });
+    // 03.09.2026 — n°158 (banc SPUR). Le dépôt du justificatif est le moment
+    // où l'argent versé devient une DETTE : une différence négative part au
+    // konto du Mitarbeiter dans la même passe, et rien ne le disait au Verlauf.
+    // Q7 : le montant du Beleg, celui qui avait été envoyé, et l'écart porté au
+    // compte — les trois chiffres qu'on vient relire quand la retenue arrive.
+    await logEreignis({ domaene: "kraftstoff", aktion: "tankbeleg_eingereicht",
+      ref: beleg.id, vorher: alt ? alt.status : null, nachher: beleg.status,
+      dateien: beleg.dateien.length ? beleg.dateien : undefined,
+      details: { mitarbeiter: maId || null, betrag: euro(beleg.belegBetrag),
+        gesendet: euro(tx.betrag), differenz: diff < 0 ? euro(diff) : null,
+        ocrVorschlag: beleg.ocrBetrag == null ? null : euro(beleg.ocrBetrag),
+        nichtGelesen: beleg.ocrNichtGelesen.length || null,
+        baustellen: beleg.baustellen.length || null } });
     return { beleg, differenz: diff };
   },
 
@@ -397,6 +422,17 @@ const kv = {
       note: clean(note), von: von || null, bis: bis || null, erfasstVon: akteur || "",
     };
     await sSet(FUELREQ_KEY, { ...S, belege: [...S.belege, beleg] });
+    // 03.09.2026 — n°158 (banc SPUR). Sa jumelle tankbelegDirektLoeschen s'est
+    // vue poser sa ligne ce matin ; la CRÉATION restait muette, donc le journal
+    // savait dire qu'une pièce comptable avait disparu et jamais qu'elle était
+    // entrée. Q7 : le montant, quand il est saisi — un Tankbeleg du Postfach
+    // arrive parfois sans, et ce vide-là se relit aussi.
+    await logEreignis({ domaene: "kraftstoff", aktion: "tankbeleg_direkt_angelegt",
+      ref: beleg.id, vorher: null, nachher: beleg.status,
+      dateien: beleg.dateiId ? [beleg.dateiId] : undefined,
+      details: { betrag: beleg.belegBetrag == null ? null : euro(beleg.belegBetrag),
+        quelle: beleg.quelle, note: beleg.note || null,
+        von: beleg.von, bis: beleg.bis, wer: beleg.erfasstVon || null } });
     return { beleg };
   },
 
@@ -832,6 +868,15 @@ const kv = {
       titel: "Abzug vom Lohn vorgeschlagen",
       text: `${euro(neu.betrag)} — ${neu.grund}. Die Lohnbuchhaltung prüft; du wirst informiert.`,
       ziel: { tab: "antr", bereich: "kraftstoff" } });
+    // 03.09.2026 — n°158 (banc SPUR). La PROPOSITION manquait au trio : ses
+    // deux issues (bestaetigen, ablehnen) tracent depuis ce matin, l'ouverture
+    // non — on relisait le verdict d'une retenue sans jamais retrouver qui
+    // l'avait demandée, ni quand. Q7 : le montant proposé, qui n'est pas
+    // toujours celui qui sera retenu (la confirmation le plafonne à la dette).
+    await logEreignis({ domaene: "kraftstoff", aktion: "lohnabzug_vorgeschlagen",
+      ref: neu.id, vorher: null, nachher: neu.status,
+      details: { mitarbeiter: neu.maName || neu.maId, betrag: euro(neu.betrag),
+        monat: neu.monat, grund: neu.grund, wer: bearbeiter || null } });
     return neu;
   },
 
@@ -986,6 +1031,15 @@ const kv = {
       titel: "Tankbeleg fehlt — bitte einreichen",
       text: `Für die Zahlung von ${euro(b.betragGesendet)} fehlt noch der Beleg. Bitte Foto + Betrag einreichen.`,
       ziel: { tab: "antr" } });
+    // 03.09.2026 — n°158 (banc SPUR). La relance MONTE d'un cran sur le Beleg
+    // et l'écrit dans le magasin : c'est un état durable, pas une cloche de
+    // passage. Sans cette ligne, une troisième relance ne se distinguait plus
+    // d'une première — or c'est le compteur des relances qu'on produit le jour
+    // où la somme part en retenue sur salaire.
+    await logEreignis({ domaene: "kraftstoff", aktion: "tankbeleg_erinnert",
+      ref: belegId, vorher: String(b.erinnerungsStufe || 1), nachher: String(stufe),
+      details: { mitarbeiter: a.maId || null, betrag: euro(b.betragGesendet),
+        stufe, letzteErinnerungAm: jetzt } });
     return { belegId, stufe };
   },
 
@@ -1026,6 +1080,18 @@ const kv = {
         text: auszug,
         ziel: { tab: "antr", bereich: "kraftstoff" } });
     }
+    // 03.09.2026 — n°158 (banc SPUR). Ce fil n'est pas un bavardage : c'est là
+    // que le gestionnaire signale l'Abweichung d'un Tankbeleg et que le
+    // Mitarbeiter s'explique — le CONTRADICTOIRE d'une décision d'argent. Il
+    // partait au magasin sans une ligne, et une Prüfung tranchée trois jours
+    // plus tard se relisait sans l'échange qui l'a motivée. On journalise QUI
+    // a écrit, à quelle transaction, et l'extrait que la cloche portait déjà —
+    // jamais le message entier : le Verlauf ancre l'échange, il ne le recopie
+    // pas.
+    await logEreignis({ domaene: "kraftstoff", aktion: "nachricht_gesendet",
+      ref: transaktionId, vorher: null, nachher: null,
+      details: { nachricht: msg.id, von: absender, name: msg.name,
+        mitarbeiter: maId || null, auszug } });
     return msg;
   },
 
@@ -1259,6 +1325,14 @@ const _kraftstoffRepositoryRoh = {
       titel: "Kraftstoff zurückzahlen",
       text: `${euro(neu.betrag.toFixed(2))} — ${neu.grund || "Schicht entfallen"}. Bitte zurückzahlen oder mit dem Kraftstoff-Manager klären.`,
       ziel: { tab: "antr", bereich: "kraftstoff" } });
+    // 03.09.2026 — n°158 (banc SPUR). Réclamer de l'argent à un salarié est la
+    // demande la plus lourde du module — la cloche part en « kritisch » — et
+    // elle n'existait que là : une notification se marque lue, puis disparaît.
+    // Q7 : la somme réclamée EST la décision, elle s'écrit avec.
+    await logEreignis({ domaene: "kraftstoff", aktion: "rueckzahlung_angefordert",
+      ref: neu.id, vorher: null, nachher: neu.status,
+      details: { mitarbeiter: neu.maName || neu.maId, betrag: euro(neu.betrag),
+        anfrage: neu.anfrageId || null, grund: neu.grund, wer: neu.wer } });
     return neu;
   },
   async rueckzahlungErledigen({ id, art }) {
@@ -1271,6 +1345,15 @@ const _kraftstoffRepositoryRoh = {
       prioritaet: "normal", id: "ks-rueckzahlung:" + neu.anfrageId,
       titel: "Rückzahlung verbucht", text: `${euro((+neu.betrag).toFixed(2))} — ${neu.erledigtArt}. Danke!`,
       ziel: { tab: "antr", bereich: "kraftstoff" } });
+    // 03.09.2026 — n°158 (banc SPUR). Solder une réclamation d'argent est une
+    // quittance : elle dit qu'on ne redemandera plus rien. La MANIÈRE compte
+    // autant que le montant — « zurückgezahlt » (le salarié a sorti l'argent)
+    // et « mit Lohn aufgerechnet » (on l'a pris sur sa paie) ne se discutent
+    // pas de la même façon six mois plus tard. Q7 : montant ET art.
+    await logEreignis({ domaene: "kraftstoff", aktion: "rueckzahlung_erledigt",
+      ref: neu.id, vorher: alt.status, nachher: neu.status,
+      details: { mitarbeiter: neu.maName || neu.maId, betrag: euro(neu.betrag),
+        art: neu.erledigtArt, anfrage: neu.anfrageId || null, grund: neu.grund } });
     return neu;
   },
 

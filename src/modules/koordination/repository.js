@@ -28,6 +28,16 @@
 //  le seul geste irréversible — ne prévenait personne. Il appelle désormais
 //  `aufgabeGeloeschtNotif` vers le `zugewiesenVon`, et sa trace cesse de
 //  faire signer le PORTEUR un acte qui est celui de la session.
+//
+//  03.09.2026 — LA DETTE DES ÉCRITURES MUETTES EST VIDÉE (n°158, « corrige
+//  tout »). Le module traçait la FIN des histoires (suppression, statut,
+//  objectif jugé) et jamais leur DÉBUT : les SIX portes restantes —
+//  todoSpeichern, todoOrganisation, todoOrganisationAkzeptieren,
+//  todoNachricht, zielSpeichern, berichtSpeichern — écrivent désormais au
+//  journal universel, APRÈS l'écriture réussie. « Aufgaben · Aufgabe
+//  hinzugefügt » était le tout premier silence mesuré par le TEST 5 du
+//  15.08 ; il aura duré dix-neuf jours. Banc :
+//  __tests__/agenten-koordination-stille-schreibungen.test.js.
 // ============================================================
 import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -142,6 +152,23 @@ const kv = {
       ...S,
       todos: alt ? S.todos.map((x) => x.id === neu.id ? neu : x) : [...S.todos, neu],
     });
+    // 03.09.2026 — DETTE DES ÉCRITURES MUETTES (n°158) : la tâche NAÎT et se
+    // MODIFIE au journal universel. C'est le tout premier fait mesuré du
+    // n°158 — « Aufgaben · Aufgabe hinzugefügt » figurait dans la colonne
+    // MUET du TEST 5 — et il l'était encore. Une délégation dont la
+    // suppression est tracée (RENVOI #13) mais pas la CRÉATION laisse un
+    // Verlauf qui n'explique rien : on y lit la fin d'une histoire dont le
+    // début n'existe pas. Deux verbes distincts, parce que créer et corriger
+    // ne se relisent pas pareil ; ancien → nouveau titre, et dans `details`
+    // ce qu'un lecteur veut savoir (à qui, par qui, pour quand, quel statut).
+    await spure({ aktion: alt ? "aufgabe_geaendert" : "aufgabe_angelegt", ref: neu.id,
+      vorher: alt ? (alt.titel || null) : null, nachher: neu.titel || null,
+      details: { titel: neu.titel || null, status: neu.status || null,
+        quelle: neu.quelle || null, prioritaet: neu.prioritaet || null,
+        besitzerRolle: neu.besitzerRolle || null, besitzerName: neu.besitzerName || null,
+        zugewiesenVon: neu.zugewiesenVon || null, deadline: neu.deadline || null,
+        // Une correction qui recule un statut doit se voir SANS ouvrir la tâche.
+        ...(alt && alt.status !== neu.status ? { statusVorher: alt.status || null } : {}) } });
     // Wortlaut 18.07 : une NOUVELLE tâche assignée à une Abteilung → ce profil
     // reçoit la notification (organiser + tenir la Frist).
     if (!alt && neu.quelle === "zugewiesen" && neu.besitzerRolle)
@@ -211,6 +238,24 @@ const kv = {
         ? { statusVerlauf: [...(t.statusVerlauf || []), eintrag] }
         : {}) };
     await sSet(KOORD_KEY, { ...S, todos: S.todos.map((x) => x.id === id ? neu : x) });
+    // 03.09.2026 — DETTE DES ÉCRITURES MUETTES (n°158) : la PROPOSITION
+    // d'organisation entre au journal universel. Le commentaire ci-dessus
+    // disait déjà le tort — « proposer une organisation change le statut SANS
+    // trace au Verlauf » — et la réparation du 02.09 n'avait rempli que
+    // l'histoire LOCALE (`statusVerlauf`), celle que l'écran Verlauf ne lit
+    // pas. Or c'est ici que le porteur ENGAGE une échéance devant son
+    // demandeur : la Frist proposée est la promesse qu'on relira.
+    // n°159 : `besitzerRolle` est l'Abteilung qui porte, pas le rôle de qui
+    // décide — elle reste dans `details`.
+    await spure({ aktion: "aufgabe_organisation_vorgeschlagen", akteur: wer || null, ref: id,
+      vorher: t.organisationStatus || null, nachher: "vorgeschlagen",
+      details: { titel: t.titel || null, besitzerRolle: t.besitzerRolle || null,
+        zugewiesenVon: t.zugewiesenVon || null,
+        organisationDeadline: neu.organisationDeadline || null,
+        deadline: t.deadline || null,
+        // Le statut bouge dans la foulée (offen → in_arbeit) : on le dit,
+        // sinon deux entrées du Verlauf se contredisent à la lecture.
+        ...(status !== t.status ? { statusVorher: t.status || "offen", statusNachher: status } : {}) } });
     // Retour à l'Auftraggeber:in (Teamleiter/GF) : organisation à valider.
     if (neu.zugewiesenVon)
       await melde(organisationVorgeschlagenNotif(neu.zugewiesenVon,
@@ -232,6 +277,17 @@ const kv = {
     const neu = { ...t, organisationStatus: "akzeptiert",
       organisationAkzeptiertAm: t.organisationAkzeptiertAm || jetzt(), updatedAt: jetzt() };
     await sSet(KOORD_KEY, { ...S, todos: S.todos.map((x) => x.id === id ? neu : x) });
+    // 03.09.2026 — DETTE DES ÉCRITURES MUETTES (n°158) : l'ACCEPTATION est
+    // la décision du demandeur, celle qui rend la Frist opposable au porteur.
+    // Elle s'écrivait en silence. Elle est posée APRÈS le rejeu idempotent
+    // (A6 : le même fait, UNE entrée — le double-clic sort plus haut par
+    // `return t`, sans écriture, donc sans seconde ligne au journal).
+    await spure({ aktion: "aufgabe_organisation_akzeptiert", ref: id,
+      vorher: t.organisationStatus || null, nachher: "akzeptiert",
+      details: { titel: t.titel || null, besitzerRolle: t.besitzerRolle || null,
+        zugewiesenVon: t.zugewiesenVon || null, status: t.status || null,
+        organisationDeadline: neu.organisationDeadline || null,
+        akzeptiertAm: neu.organisationAkzeptiertAm || null } });
     // Le porteur est informé que son organisation est acceptée.
     if (neu.besitzerRolle)
       await melde(organisationAkzeptiertNotif(neu.besitzerRolle, { titel: neu.titel }));
@@ -250,6 +306,22 @@ const kv = {
     const eintrag = { id: uid(), von: von || null, text: nachricht, ts: jetzt() };
     const neu = { ...t, nachrichten: [...(t.nachrichten || []), eintrag], updatedAt: jetzt() };
     await sSet(KOORD_KEY, { ...S, todos: S.todos.map((x) => x.id === id ? neu : x) });
+    // 03.09.2026 — DETTE DES ÉCRITURES MUETTES (n°158) : le fil de la
+    // délégation entre au journal. Ce n'est pas du bavardage : c'est PAR ce
+    // fil que le demandeur relance, que le porteur signale un empêchement et
+    // qu'une échéance se renégocie — l'Überwachung n'a pas d'autre canal. Un
+    // message effacé avec la tâche (todoLoeschen emporte `nachrichten`) ne
+    // laissait alors AUCUNE trace qu'il ait existé.
+    // L'« avant » d'un message est vide ; le « après » porte son début, pour
+    // que la ligne du Verlauf se lise sans rouvrir la tâche. Le texte entier
+    // reste dans la tâche : le journal en cite, il ne recopie pas.
+    const auszug = nachricht.length > 120 ? nachricht.slice(0, 117) + "…" : nachricht;
+    await spure({ aktion: "aufgabe_nachricht_gesendet", akteur: von || null, ref: id,
+      vorher: null, nachher: auszug,
+      details: { titel: t.titel || null, von: von || null,
+        besitzerRolle: t.besitzerRolle || null, zugewiesenVon: t.zugewiesenVon || null,
+        nachrichtId: eintrag.id, zeichen: nachricht.length,
+        anzahl: neu.nachrichten.length } });
     return neu;
   },
 
@@ -312,6 +384,21 @@ const kv = {
       ...S,
       ziele: alt ? S.ziele.map((x) => x.id === neu.id ? neu : x) : [...S.ziele, neu],
     });
+    // 03.09.2026 — DETTE DES ÉCRITURES MUETTES (n°158) : un objectif
+    // d'Abteilung NAÎT et se REFORMULE au journal universel. `zielStatus`
+    // (atteint / manqué) et `zielLoeschen` parlaient déjà ; la POSE de
+    // l'objectif — ce qui fut visé, par qui, pour quelle période — restait
+    // muette. Sans elle, la ligne « offen → erreicht » que la GF relit au
+    // bilan juge une Abteilung sur une cible dont personne ne peut dire
+    // qui l'a fixée, ni si elle a été réécrite entre-temps.
+    // Un objectif reformulé après coup est exactement le fait qu'il faut
+    // pouvoir relire : ancien → nouveau titre le disent.
+    await spure({ aktion: alt ? "ziel_geaendert" : "ziel_angelegt", ref: neu.id,
+      vorher: alt ? (alt.titel || null) : null, nachher: neu.titel || null,
+      details: { titel: neu.titel || null, rolle: neu.rolle || null,
+        periode: neu.periode || null, datum: neu.datum || null,
+        status: neu.status || null,
+        ...(alt && alt.status !== neu.status ? { statusVorher: alt.status || null } : {}) } });
     return neu;
   },
 
@@ -386,6 +473,25 @@ const kv = {
       ...S,
       berichte: alt ? S.berichte.map((x) => x.id === neu.id ? neu : x) : [...S.berichte, neu],
     });
+    // 03.09.2026 — DETTE DES ÉCRITURES MUETTES (n°158) : le rapport de
+    // période entre au journal universel. `berichtLoeschen` disait déjà
+    // qu'un rapport DISPARAISSAIT (« la série statistique a un trou que rien
+    // n'explique ») ; son dépôt et ses corrections ne disaient rien. Un
+    // rapport de semaine réécrit après coup — ses Kennzahlen changées une
+    // fois la semaine close — est précisément ce qu'un lecteur doit pouvoir
+    // constater : ancien → nouveau titre le portent, et `kennzahlen` dit
+    // COMBIEN de chiffres accompagnaient le texte (le journal compte, il ne
+    // recopie pas la série : elle vit dans le rapport).
+    const kz = felder.kennzahlen && typeof felder.kennzahlen === "object"
+      ? (Array.isArray(felder.kennzahlen) ? felder.kennzahlen.length
+        : Object.keys(felder.kennzahlen).length)
+      : 0;
+    await spure({ aktion: alt ? "bericht_geaendert" : "bericht_erstellt",
+      akteur: neu.autor || null, ref: neu.id,
+      vorher: alt ? (alt.titel || null) : null, nachher: neu.titel || null,
+      details: { titel: neu.titel || null, abteilung: neu.abteilung || null,
+        periode: neu.periode || null, datum: neu.datum || null,
+        autor: neu.autor || null, kennzahlen: kz } });
     return neu;
   },
 

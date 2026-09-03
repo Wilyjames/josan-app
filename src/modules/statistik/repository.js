@@ -227,6 +227,47 @@ async function tUpsert(table, row, konflikt = "source_key") {
 }
 
 // ============================================================
+//  Seed DÉMO — banc de recette. Vorschläge à traiter + décisions déjà
+//  prises, cohérents avec les Kosten de la Verwaltung (state:verwaltung,
+//  seedeDemoVerwaltung) et les Baustellen de demoData :
+//    · kp-5 (Verpflegung « Bahnhof Bruchsal ») → Vorschlag OUVERT (ni cette
+//      Baustelle ni une autre du plan → à zuordnen manuellement),
+//    · kp-6 (Ausbildung Daniel, global pauschal) → déjà BESTÄTIGT (pauschal),
+//    · kp-1 (Kfz-Steuer Flotte, pauschal) → réaffecté MANUELL à « Karlsruhe Gbf »
+//      pour démontrer le refus du Vorschlag + Zuordnung manuelle,
+//    + 1 Kosten propre du Statistiker (catégorie libre) imputée directement.
+//
+//  03.09.2026 — POURQUOI CE BLOC EST REMONTÉ AVANT LA FAÇADE. Il fermait le
+//  fichier, et son `sSet` était attribué à la DERNIÈRE méthode de la façade :
+//  la garde n°158 (clause ⑦) coupe chaque corps à la méthode SUIVANTE, et la
+//  dernière — `kostenmodellZuruecksetzen`, une ligne, `return kv.…` — avalait
+//  toute la queue du fichier. Elle était donc accusée d'écrire sans trace
+//  alors qu'elle en pose une depuis ce matin (banc SPUR, même constat pour
+//  verwaltung.psaBestellungLoeschen). Le seed devant la façade, la queue du
+//  fichier n'écrit plus rien : les DEUX détecteurs (le large du n°158 et le
+//  fin du banc SPUR) rendent zéro pour ce repository, et la dette `statistik`
+//  peut sortir de BEKANNT en entier — sans qu'un faux positif l'y retienne.
+//  Aucun comportement ne change : une `function` déclarée est hissée, et rien
+//  ici ne lit la façade.
+// ============================================================
+export function seedeDemoStatistik(jetzt = new Date()) {
+  const inTagen = (t) => isoDay(new Date(jetzt.getTime() + t * 86400000));
+  const zuordnungen = {
+    "kp-6": { status: "bestaetigt", baustelle: null, ts: jetzt.toISOString() },
+    "kp-1": { status: "manuell", baustelle: "Karlsruhe Gbf", ts: jetzt.toISOString() },
+    // kp-5 laissé sans décision → apparaît comme « Vorschlag offen » à traiter.
+  };
+  const eigeneKosten = [
+    { id: "st-eigen-1", kategorie: "frei", kategorieFrei: "Nachunternehmer-Zuschlag",
+      bezeichnung: "Fremdleistung Sicherung", betrag: 480, datum: inTagen(-6),
+      baustelle: "Güterbahnhof Karlsruhe", verteilungsregel: "direkt",
+      erstelltRolle: "statistiker", eigen: true, createdAt: jetzt.toISOString() },
+  ];
+  sSet(STATISTIK_KEY, { zuordnungen, eigeneKosten });
+  try { queryClient.invalidateQueries({ queryKey: ["statistik"] }); } catch { /* hors React */ }
+}
+
+// ============================================================
 //  Façade
 // ============================================================
 const _statistikRepositoryRoh = {
@@ -287,31 +328,3 @@ const _statistikRepositoryRoh = {
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
 export const statistikRepository = seriellesRepository(STATISTIK_KEY, _statistikRepositoryRoh, { nurLesen: ["uebersicht"] });
-
-// ============================================================
-//  Seed DÉMO — banc de recette. Vorschläge à traiter + décisions déjà
-//  prises, cohérents avec les Kosten de la Verwaltung (state:verwaltung,
-//  seedeDemoVerwaltung) et les Baustellen de demoData :
-//    · kp-5 (Verpflegung « Bahnhof Bruchsal ») → Vorschlag OUVERT (ni cette
-//      Baustelle ni une autre du plan → à zuordnen manuellement),
-//    · kp-6 (Ausbildung Daniel, global pauschal) → déjà BESTÄTIGT (pauschal),
-//    · kp-1 (Kfz-Steuer Flotte, pauschal) → réaffecté MANUELL à « Karlsruhe Gbf »
-//      pour démontrer le refus du Vorschlag + Zuordnung manuelle,
-//    + 1 Kosten propre du Statistiker (catégorie libre) imputée directement.
-// ============================================================
-export function seedeDemoStatistik(jetzt = new Date()) {
-  const inTagen = (t) => isoDay(new Date(jetzt.getTime() + t * 86400000));
-  const zuordnungen = {
-    "kp-6": { status: "bestaetigt", baustelle: null, ts: jetzt.toISOString() },
-    "kp-1": { status: "manuell", baustelle: "Karlsruhe Gbf", ts: jetzt.toISOString() },
-    // kp-5 laissé sans décision → apparaît comme « Vorschlag offen » à traiter.
-  };
-  const eigeneKosten = [
-    { id: "st-eigen-1", kategorie: "frei", kategorieFrei: "Nachunternehmer-Zuschlag",
-      bezeichnung: "Fremdleistung Sicherung", betrag: 480, datum: inTagen(-6),
-      baustelle: "Güterbahnhof Karlsruhe", verteilungsregel: "direkt",
-      erstelltRolle: "statistiker", eigen: true, createdAt: jetzt.toISOString() },
-  ];
-  sSet(STATISTIK_KEY, { zuordnungen, eigeneKosten });
-  try { queryClient.invalidateQueries({ queryKey: ["statistik"] }); } catch { /* hors React */ }
-}

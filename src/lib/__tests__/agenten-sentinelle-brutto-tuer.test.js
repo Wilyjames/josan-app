@@ -31,7 +31,7 @@ import {
   ABZUG_LOHNARTEN, istBruttoLohnart, summeBruttoZeilen,
   pruefeLohnCent, meldeLohnDivergenz, liesKonstate, SENTINELLE_KEY,
 } from "../sentinelle.js";
-import { datevZeilen } from "../../modules/lohn/logic.js";
+import { datevZeilen, ABZUG_LOHNARTEN as ABZUG_AUS_LOGIC } from "../../modules/lohn/logic.js";
 
 const SRC = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 const ruhe = () => new Promise((r) => setTimeout(r, 20));
@@ -138,11 +138,33 @@ describe("agents · Sentinelle Q6 — les Lohnarten brutes, et elles seules", ()
 describe("agents · Sentinelle Q6 — KETTE : la porte DATEV donne-t-elle ses lignes ?", () => {
   it("⑦ les deux Lohnarten retirées sont bien celles que datevZeilen écrit", () => {
     const src = SRC("../../modules/lohn/logic.js");
-    // Si logic.js renomme ou renumérote ces deux lignes, ce banc le dit :
-    // la liste recopiée dans sentinelle.js ne peut pas dériver en silence.
+    // Si logic.js renomme ou renumérote ces deux lignes, ce banc le dit.
     expect(src).toContain("lohnart: 2000, bezeichnung: \"Abzuege (Vorschuss/Kraftstoff)\"");
     expect(src).toContain("lohnart: 2001, bezeichnung: \"Rundung (Auszahlung)\"");
     for (const la of ABZUG_LOHNARTEN) expect(src).toContain(`lohnart: ${la},`);
+  });
+
+  // 03.09.2026 — UNE SEULE VÉRITÉ. Jusqu'à ce matin, `sentinelle.js` portait
+  // son PROPRE `Object.freeze([2000, 2001])`, recopié de la porte DATEV et
+  // nommé comme tel dans `offen`. Le banc ⑦ ci-dessus ne mesurait que la
+  // moitié du risque : il vérifiait que logic.js écrit bien ces numéros, pas
+  // que la sentinelle lit LES MÊMES. Deux littéraux se corrigent séparément —
+  // et le jour où l'un bouge, la sentinelle retire un numéro mort et rougit
+  // de nouveau sur chaque homme qui a une avance (le défaut fondateur du Q6).
+  // La liste vit dans `modules/lohn/logic.js`, la sentinelle la réexporte.
+  it("⑦b la liste n'est plus RECOPIÉE : la sentinelle lit celle de la porte DATEV", () => {
+    // Le même objet des deux côtés — pas deux tableaux d'égale valeur.
+    expect(ABZUG_LOHNARTEN, "la sentinelle s'est refait une liste à elle")
+      .toBe(ABZUG_AUS_LOGIC);
+    const sen = SRC("../sentinelle.js")
+      .replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+    expect(sen, "sentinelle.js recopie de nouveau les numéros de retenue")
+      .not.toMatch(/\[\s*2000\s*,\s*2001\s*\]/);
+    expect(sen, "…et ne les tient plus de la porte qui les écrit")
+      .toMatch(/import \{ ABZUG_LOHNARTEN \} from "\.\.\/modules\/lohn\/logic\.js"/);
+    // Et la liste reste ce qu'elle doit être, vue depuis la porte.
+    expect([...ABZUG_AUS_LOGIC].sort()).toEqual([2000, 2001]);
+    expect(Object.isFrozen(ABZUG_AUS_LOGIC), "une liste qu'un appelant peut modifier").toBe(true);
   });
 
   it("⑧ RÉPARÉ : le point d'appel remet ses LIGNES, il ne somme plus rien", () => {

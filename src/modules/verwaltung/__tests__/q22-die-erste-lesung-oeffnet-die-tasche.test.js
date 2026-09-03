@@ -38,7 +38,7 @@ import { readFileSync } from "node:fs";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
 import { verwaltungRepository } from "../repository.js";
-import { urlaubRestAnzeige, urlaubGenommenEffektiv, urlaubAnspruchAnzeige } from "../logic.js";
+import { urlaubRest, urlaubRestAnzeige, urlaubGenommenEffektiv, urlaubAnspruchAnzeige } from "../logic.js";
 
 const HOOKS = readFileSync(new URL("../hooks.js", import.meta.url), "utf8");
 const JSX = readFileSync(new URL("../components/VerwaltungBereich.jsx", import.meta.url), "utf8");
@@ -68,10 +68,20 @@ describe("Q22 · la fiche ouverte en 2027 porte les jours de janvier", () => {
     const vorher = (await verwaltungRepository.uebersicht()).urlaubKonto[MA];
     expect(vorher.jahr, "le compte est resté sur l'année d'avant").toBe(2026);
     expect(vorher.genommenJahre["2027"], "six jours attendent dans la poche 2027").toBe(6);
-    // CE QUE VOYAIT L'ÉCRAN AVANT LA RÉPARATION : 24 − 4 = 20, six jours pris
-    // absents du solde. On l'inscrit pour que la mesure ait un point de départ.
+    // CE QUE VOYAIT L'ÉCRAN AVANT LA RÉPARATION DU MATIN : 24 − 4 = 20, six
+    // jours pris absents du solde. On l'inscrit pour que la mesure ait un
+    // point de départ.
+    //
+    // 03.09.2026, Q22 — MOITIÉ AFFICHAGE (midi) : `urlaubRestAnzeige` REPLIE
+    // désormais la poche EN LECTURE, pour le tableau général qui n'ouvre
+    // aucune fiche (banc `agenten-verwaltung-urlaub-anzeige.test.js`). Le
+    // point de départ se mesure donc sur `urlaubRest` — le calcul BRUT, qui
+    // n'a pas bougé — et la ligne suivante nomme ce que l'écran dit maintenant
+    // AVANT que la porte de première lecture n'ait écrit quoi que ce soit.
+    expect(urlaubRest(vorher, new Date("2027-02-02T09:00:00"), 24, {}),
+      "sans reprise ni repli d'affichage, le calcul est trop généreux").toBe(20);
     expect(urlaubRestAnzeige(vorher, new Date("2027-02-02T09:00:00"), 24, {}).wert,
-      "sans reprise, l'écran affichait un solde trop généreux").toBe(20);
+      "l'AFFICHAGE, lui, ne ment plus en attendant l'ouverture de la fiche").toBe(18);
 
     // ---- L'OUVERTURE DE LA FICHE EN 2027 (ce que fait désormais l'onglet) ----
     await verwaltungRepository.urlaubJahrUebernehmen(MA, 2027, "Verwaltung");

@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components -- 03.09.2026, todo-korb : `aufgabeLoeschenMitFrage` est la GARDE de la corbeille (la question posée avant `todoLoeschen`) ; elle vit ici parce qu'elle appartient à ce bouton-ci, et elle est exportée pour que le banc puisse la mettre à l'épreuve — répondre NON et vérifier que rien n'est supprimé — sans rendre l'écran. */
 // ============================================================
 //  TodoEcke — le « coin todo » de CHAQUE profil Dispo (P5, Wortlaut 18.07).
 //    · VUE CALENDRIER (grille mensuelle, tâches sur le jour de leur deadline)
@@ -13,6 +14,9 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
+// 03.09.2026 — la boîte de la maison entre dans le coin todo : voir
+// `aufgabeLoeschenMitFrage`.
+import { frage } from "../../../lib/frage.js";
 import { isoDay, dateLabel, dayDate } from "../../../lib/dates.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { useMeineTodos } from "../hooks.js";
@@ -183,6 +187,44 @@ function Nachrichten({ t, wer, onSend }) {
 }
 
 // ============================================================
+//  03.09.2026 — LA CORBEILLE DES AUFGABEN DEMANDE AVANT D'EFFACER.
+//
+//  Elle supprimait en UN clic, sans un mot : le seul geste irréversible de
+//  cet écran était aussi le seul qui ne posait aucune question. Et depuis le
+//  renvoi #13 il ne s'arrête plus au bord de l'écran — `todoLoeschen`
+//  (koordination/repository.js) prévient désormais le `zugewiesenVon` : un
+//  pouce distrait n'efface plus seulement chez soi, il écrit chez quelqu'un
+//  d'autre, et cette cloche-là ne se rattrape pas.
+//
+//  La boîte de la maison (`lib/frage.js`, décision du 10.08 : plus une seule
+//  fenêtre système) est ici SANS `wort` : une tâche personnelle n'est ni un
+//  Werksreset ni une Baustelle, faire taper « LÖSCHEN » pour une ligne qu'on
+//  s'est donnée à soi-même serait une brimade. Ce qui manquait n'était pas
+//  une épreuve, c'était la question.
+//
+//  Le geste vit ICI, exporté et non dans le `onClick`, parce que la règle
+//  « sans OUI, rien n'est supprimé » doit pouvoir être MISE À L'ÉPREUVE :
+//  `loeschen` n'est atteint qu'après une réponse vraie, et le banc du module
+//  monte un hôte qui répond non pour le vérifier.
+// ============================================================
+export async function aufgabeLoeschenMitFrage(t, loeschen) {
+  const ok = await frage({
+    titel: tt("Wirklich löschen?"),
+    // La tâche est NOMMÉE : une confirmation qui ne dit pas ce qu'elle
+    // efface ne protège rien (n°124).
+    text: (t && t.titel) || "",
+    details: tt("Die Aufgabe wird endgültig entfernt.")
+      // La cloche du renvoi #13 n'est annoncée que s'il y a quelqu'un à
+      // prévenir — exactement la condition du dépôt.
+      + (t && t.zugewiesenVon ? "\n" + tt("Der/die Auftraggeber:in wird über die Löschung benachrichtigt.") : ""),
+    okLabel: tt("OK, löschen"),
+  });
+  if (!ok) return false;
+  await loeschen();
+  return true;
+}
+
+// ============================================================
 //  Carte d'une tâche
 // ============================================================
 function AufgabeKarte({ t, td, wer, toast }) {
@@ -240,8 +282,12 @@ function AufgabeKarte({ t, td, wer, toast }) {
           <button className="btn-ghost sm" onClick={() => wrap(() => td.todoStatus({ id: t.id, status: "offen" }), "Aufgabe aktualisiert")}>↺ {tt("Wieder öffnen")}</button>}
         {(zugewiesen || anzahlMsg > 0) &&
           <button className="btn-ghost sm" onClick={() => setThreadOpen((o) => !o)}>💬 {tt("Nachrichten")}{anzahlMsg > 0 ? ` (${anzahlMsg})` : ""}</button>}
+        {/* 03.09.2026 — LA CORBEILLE NE DEMANDAIT RIEN (voir
+            `aufgabeLoeschenMitFrage` plus haut). La question passe par la
+            boîte de la maison ; sans un OUI, `td.todoLoeschen` n'est jamais
+            appelé — et aucun toast ne ment sur une suppression. */}
         {t.quelle === "selbst" &&
-          <button className="linkbtn" onClick={() => wrap(() => td.todoLoeschen(t.id), "Aufgabe gelöscht")}>🗑</button>}
+          <button className="linkbtn" onClick={() => aufgabeLoeschenMitFrage(t, () => wrap(() => td.todoLoeschen(t.id), "Aufgabe gelöscht"))}>🗑</button>}
       </div>
       {threadOpen && <Nachrichten t={t} wer={wer.rolle} onSend={(a) => wrap(() => td.todoNachricht(a), "Nachricht gesendet")} />}
     </div>

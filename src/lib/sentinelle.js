@@ -27,6 +27,9 @@
 //  (les 200 derniers constats) ; la Sentinelle n'écrit QUE son journal.
 // ============================================================
 import { sGet, sSet } from "./storage.js";
+// 03.09.2026 — les deux Lohnarten de retenue viennent de la porte qui les
+// ÉCRIT, elles ne sont plus recopiées ici (voir `ABZUG_LOHNARTEN` plus bas).
+import { ABZUG_LOHNARTEN } from "../modules/lohn/logic.js";
 
 export const SENTINELLE_KEY = "state:sentinelle";
 const JOURNAL_MAX = 200;
@@ -137,16 +140,23 @@ export function meldePlanbarkeit({ gesperrt, gesamt, quelle = "" }) {
 // SOURCE DES NUMÉROS : `src/modules/lohn/logic.js` — `datevZeilen()` écrit
 // 1000 (Grundlohn), `KATEGORIE_LOHNART` 1001..1004 (up/krank/urlaub/
 // feiertag), les Zuschläge sous leur numéro de règle (`lohnartFuerRegel`,
-// base 8100, SAISISSABLE par le Steuerberater), puis 2000 et 2001. Seuls
-// 2000/2001 y sont des littéraux non exportés : ils sont recopiés ici
-// (nommé dans `offen`), le reste n'a PAS besoin d'être recopié.
+// base 8100, SAISISSABLE par le Steuerberater), puis 2000 et 2001.
+// 03.09.2026 — LA RECOPIE EST DÉFAITE (elle était nommée dans `offen` la
+// veille) : `ABZUG_LOHNARTEN` était un second littéral `[2000, 2001]` écrit
+// ici, à côté de celui de `datevZeilen`. Deux endroits pour un même fait,
+// et rien pour empêcher l'un de dériver sans l'autre — le jour où la porte
+// DATEV renumérote sa retenue, la sentinelle continuerait de retirer un
+// numéro qui n'existe plus et rougirait sur chaque homme qui a une avance.
+// La liste vit désormais à sa source, `modules/lohn/logic.js`, à côté des
+// lignes qui l'écrivent ; on la RÉEXPORTE pour que les lecteurs de la
+// sentinelle (le banc Q6, LohnBereich) n'aient rien à changer.
 // LECTURE LA PLUS PRUDENTE (choix secondaire non tranché) : on nomme ce
 // qu'on RETIRE, jamais ce qu'on garde. Une liste blanche de numéros bruts
 // aurait rendu muette toute Lohnart neuve — un Zuschlag renuméroté 8200,
 // la ligne Büro 1010/1011 du n°143 — c'est-à-dire caché de l'argent. Ici
 // tout numéro inconnu, et tout numéro illisible, COMPTE dans le brut :
 // au pire la sentinelle parle, jamais elle ne se tait.
-export const ABZUG_LOHNARTEN = Object.freeze([2000, 2001]);
+export { ABZUG_LOHNARTEN };
 const ABZUG_SET = new Set(ABZUG_LOHNARTEN);
 export function istBruttoLohnart(lohnart) {
   const n = Math.trunc(+lohnart);

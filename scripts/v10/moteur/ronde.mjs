@@ -91,14 +91,14 @@
 // ============================================================
 
 import { spawn } from "node:child_process";
-import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
 import process from "node:process";
 import { lege, einlesen, schliesse, schliesseAlle } from "./ausgang.mjs";
 import { pruefe, nimm, gib } from "./schleuse.mjs";
-import { buildKennungAusIndex, RONDE_A_TAKT_MIN, RONDE_C_TAKT_MIN, PORTE_TAKT_MIN, SCHLEUSE_MESS_MAX_MIN } from "./logik.mjs";
+import { buildKennungAusIndex, RONDE_A_TAKT_MIN, RONDE_C_TAKT_MIN, PORTE_TAKT_MIN, SCHLEUSE_MESS_MAX_MIN, schirmPlafondMin } from "./logik.mjs";
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
@@ -231,6 +231,24 @@ const SCHIRM_RONDE_A = "SCHIRM-RONDE-A.json";
 // leurs couloirs (copies). Sans maitre connecte, on joue le public seulement,
 // et on le dit.
 const PROFIL_MAITRE = join(homedir(), "JosanV10", "profil");
+// 03.09.2026 — LA COLLISION DE TEMPS. On donnait a SCHIRM un plafond de
+// 20 min : EXACTEMENT ce que SCHIRM attend l'ecluse CHROME avant de renoncer
+// (schirm.mjs). Un SCHIRM qui obtenait l'ecluse a la 19e minute etait donc
+// abattu par SIGTERM a la seconde ou sa premiere sonde commencait — et abattu
+// avant d'avoir pu ecrire son rapport rouge, si bien que le couloir ne lisait
+// plus qu'un « rapport absent ou illisible » la ou la verite etait « l'ecluse
+// etait tenue ». Deux nombres egaux par coincidence, dans deux fichiers.
+// Le plafond se DERIVE maintenant (schirmPlafondMin, logik.mjs : attente de
+// l'ecluse + une minute par sonde + reserve) et le compte des sondes se MESURE
+// sur proben/ : une sonde de plus rallonge le plafond toute seule. Le compte
+// se prend UNE fois, au chargement — un readdir par tour ne dirait rien de
+// plus, et un dossier devenu illisible en pleine ronde ne doit pas raccourcir
+// le plafond en silence (schirmPlafondMin retombe alors sur les 34 du 03.09).
+const PROBEN_DIR = join(repo, "scripts", "v10", "schirm", "proben");
+let sondenZahl = 0;
+try { sondenZahl = readdirSync(PROBEN_DIR).filter((f) => f.endsWith(".schirm.mjs")).length; }
+catch (e) { log(`A: proben/ illisible (${e.code || e.message}) — plafond SCHIRM calcule sur le compte de repli`); }
+const SCHIRM_PLAFOND_MIN = schirmPlafondMin(sondenZahl);
 let ohneProfilGesagt = false;
 async function couloirA() {
   while (!stopGesetzt()) {
@@ -239,10 +257,10 @@ async function couloirA() {
       if (existsSync(PROFIL_MAITRE)) args.push("--profil", PROFIL_MAITRE);
       else if (!ohneProfilGesagt) { ohneProfilGesagt = true; log("A: pas de profil maitre (" + PROFIL_MAITRE + ") — sondes publiques seulement, jusqu'a fenetre-anmeldung"); }
       const beginn = Date.now();
-      const r = await werkzeug("schirm", args, 20, { JOSAN_V10_SCHIRM_RAPPORT: SCHIRM_RONDE_A });
+      const r = await werkzeug("schirm", args, SCHIRM_PLAFOND_MIN, { JOSAN_V10_SCHIRM_RAPPORT: SCHIRM_RONDE_A });
       const rapport = liesJson(`docs/AUTOPILOT/V10/${SCHIRM_RONDE_A}`);
       // 03.09 : LA RONDE LISAIT LE RAPPORT SANS EN DATER LA MESURE. Si SCHIRM
-      // meurt avant d'ecrire (abattu a 20 min, Chrome introuvable, verrou
+      // meurt avant d'ecrire (abattu au plafond, Chrome introuvable, verrou
       // CHROME tenu, profil verrouille), `liesJson` rend celui du TOUR
       // PRECEDENT — et la ronde FERMAIT des clefs au vu d'un « VERT » vieux
       // de dix minutes. Une cloture est une mesure : elle exige une mesure de

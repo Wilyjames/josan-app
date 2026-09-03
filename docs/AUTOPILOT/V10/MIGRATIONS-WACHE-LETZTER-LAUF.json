@@ -1,9 +1,7 @@
 {
-  "joue_le": "2026-09-03T06:13:56.400Z",
-  "verdikt": "REFERENZ_EVOLUTION",
-  "gruende": [
-    "empreinte changee, expliquee par 4 migration(s) nouvelle(s) du depot : 20260903031700, 20260903090000, 20260903091000, 20260903092000"
-  ],
+  "joue_le": "2026-09-03T08:00:54.723Z",
+  "verdikt": "GRUEN",
+  "gruende": [],
   "migrationen_depot": 57,
   "migrationen_basis": 57,
   "dateien_missgestaltet": [],

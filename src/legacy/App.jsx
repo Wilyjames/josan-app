@@ -19,7 +19,7 @@ import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";
 import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, parseHM, fmtH, initials, normTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
 import { planNachricht, planNachrichtenAlle, findetStatt } from "../lib/planNachricht.js";
 import { urlaubsAnspruchStandard } from "../lib/vertrag.js";
-import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubAnspruchAnzeige, urlaubRestAnzeige, uebertragGueltig, belegteTageAusFakten, urlaubGenommenEffektiv } from "../modules/verwaltung/logic.js";
+import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubAnspruchAnzeige, urlaubRestAnzeige, urlaubKontoAnzeige, uebertragGueltig, belegteTageAusFakten, urlaubGenommenEffektiv } from "../modules/verwaltung/logic.js";
 import { istTeamModus, DEMO, setDemo, sGet, sSet, istKollision, modus, schreibFehlerText } from "../lib/storage.js";
 import { distanceKm, naehe } from "../lib/geo.js";
 import { demoData } from "../lib/demoData.js";
@@ -6920,39 +6920,53 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
     // ligne, la Chefin qui additionne ses rapports KW ne retrouvait pas la
     // « Summe » du rapport mensuel, sans savoir pourquoi.
     const ms=wochenMonatsAnteile(rec);
+    // ============================================================
+    //  03.09.2026 — LE RAPPORT WHATSAPP PARLE ENFIN LA LANGUE DE QUI LE LIT.
+    //  Tout ce message était écrit en allemand brut, HORS de tt() : c'est le
+    //  seul texte de l'app qui SORT de l'app — la Chefin le copie tel quel
+    //  dans WhatsApp. Un écran allemand se contourne ; un message allemand
+    //  envoyé à quelqu'un qui ne lit pas l'allemand ne se contourne pas.
+    //  RIEN D'AUTRE NE BOUGE : mêmes sauts de ligne, mêmes puces, mêmes
+    //  emojis, mêmes chiffres aux mêmes décimales, même ordre. Seuls les MOTS
+    //  passent par tt(). « KW », « km », « l », « % » et le nom de la maison
+    //  restent tels quels — ce sont les termes internationaux du garde i18n.
+    // ============================================================
     const monatsZeile=ms
       ?(ms.length>1
-        ?`\n📅 Woche über zwei Monate: `+ms.map(x=>`${monthLabel(x.mk)} ${x.tage} Tg · ${euro(x.eur)}`).join(" · ")
-        :`\n📅 Ganze Woche im Monat ${monthLabel(ms[0].mk)}`)
-      :`\n📅 Ganze Woche — noch nach der alten Regel gezählt (kein Tagesdetail; neu berechnen verteilt sie auf die Tage)`;
-    return`*JOSAN-BAHNBETRIEB · Kraftstoff-Bericht KW ${String(kw).padStart(2,"0")}*\n_${wt}_\n\n🚗 Auto-Einsätze: ${rec.n}\n↔ ${rec.km.toFixed(1)} km (Hin & Rück)\n⛽ ${rec.l.toFixed(1)} l · 💶 ${euro(rec.eur)}\n(Verbrauch ${sd.verbrauch} l/100 km · Preis ${euro(sd.preis)}/l)`+
+        ?`\n📅 ${tt("Woche über zwei Monate")}: `+ms.map(x=>`${monthLabel(x.mk)} ${x.tage} ${tt("Tg")} · ${euro(x.eur)}`).join(" · ")
+        :`\n📅 ${tt("Ganze Woche im Monat")} ${monthLabel(ms[0].mk)}`)
+      :`\n📅 ${tt("Ganze Woche — noch nach der alten Regel gezählt (kein Tagesdetail; neu berechnen verteilt sie auf die Tage)")}`;
+    return`*JOSAN-BAHNBETRIEB · ${tt("Kraftstoff-Bericht")} KW ${String(kw).padStart(2,"0")}*\n_${wt}_\n\n🚗 ${tt("Auto-Einsätze")}: ${rec.n}\n↔ ${rec.km.toFixed(1)} km (${tt("Hin & Rück")})\n⛽ ${rec.l.toFixed(1)} l · 💶 ${euro(rec.eur)}\n(${tt("Verbrauch")} ${sd.verbrauch} l/100 km · ${tt("Preis")} ${euro(sd.preis)}/l)`+
       monatsZeile+
-      (cmp!=null?`\nVergleich Vorwoche: ${cmp>0?"▲":cmp<0?"▼":"·"} ${Math.abs(cmp)} %`:"")+
-      (rec.fails?`\n⚠ ${rec.fails} Strecke(n) ohne Route — km ggf. unvollständig`:"")+
-      `\n\nJosan-Bahnbetrieb · Kraftstoff`;};
+      (cmp!=null?`\n${tt("Vergleich Vorwoche")}: ${cmp>0?"▲":cmp<0?"▼":"·"} ${Math.abs(cmp)} %`:"")+
+      (rec.fails?`\n⚠ ${rec.fails} ${tt("Strecke(n) ohne Route — km ggf. unvollständig")}`:"")+
+      `\n\nJosan-Bahnbetrieb · ${tt("Kraftstoff")}`;};
   const moBericht=(mk)=>{const rs=monthRows(mk);const s=monthSum(mk);
     if(!s.n)return null;
     const idx=months.indexOf(mk);const pm=idx>0?monthSum(months[idx-1]):null;
     const cmp=pm&&pm.eur>0?Math.round((s.eur-pm.eur)/pm.eur*100):null;
-    let t=`*JOSAN-BAHNBETRIEB · Kraftstoff-Bericht ${monthLabel(mk)}*\n\n`;
+    // 03.09.2026 — même règle qu'au rapport de semaine : chaque phrase et
+    // chaque libellé passe par tt(), le format de ligne ne bouge pas d'un
+    // caractère (voir le bloc au-dessus de `monatsZeile`).
+    let t=`*JOSAN-BAHNBETRIEB · ${tt("Kraftstoff-Bericht")} ${monthLabel(mk)}*\n\n`;
     // 03.09.2026 — WILFRID TRANCHE (Q23) : LA LIGNE DE LA SEMAINE DIT LA PART
     // QUI TOMBE DANS CE MOIS, pas le total de la semaine. Sinon les lignes du
     // rapport ne s'additionnaient plus à la « Summe » juste dessous — un
     // rapport qui se contredit lui-même sous les yeux du chef.
     rs.forEach(r=>{const kw=r.monday?String(isoWeek(r.monday)).padStart(2,"0"):"?";
-      if(!r.rec){t+=`KW ${kw} · noch nicht berechnet\n`;return;}
+      if(!r.rec){t+=`KW ${kw} · ${tt("noch nicht berechnet")}\n`;return;}
       const pt=proTagVon(r.rec);
-      if(!pt){t+=`KW ${kw} · ${(+r.rec.km||0).toFixed(0)} km · ${euro(r.rec.eur)} (ganze Woche — alte Regel)\n`;return;}
+      if(!pt){t+=`KW ${kw} · ${(+r.rec.km||0).toFixed(0)} km · ${euro(r.rec.eur)} (${tt("ganze Woche — alte Regel")})\n`;return;}
       let km=0,eur=0,tage=0,tageGesamt=0;
       Object.keys(pt).forEach(tg=>{const v=pt[tg]||{};tageGesamt++;
         if(String(tg).slice(0,7)!==mk)return;km+=+v.km||0;eur+=+v.eur||0;tage++;});
       t+=`KW ${kw} · ${km.toFixed(0)} km · ${euro(Math.round(eur*100)/100)}`
-        +(tage<tageGesamt?` (${tage}/${tageGesamt} Tage in diesem Monat)`:"")+`\n`;});
-    t+=`\n*Summe: ${s.km.toFixed(1)} km · ${s.l.toFixed(1)} l · ${euro(s.eur)}*`;
-    if(s.altRegel)t+=`\n⚠ ${s.altRegel} Woche(n) noch nach der alten Regel gezählt (ganze Woche im Monat des Montags) — neu berechnen verteilt sie auf die Tage.`;
-    if(budget)t+=`\nBudget ${euro(budget)}: ${Math.round(s.eur/budget*100)} % verbraucht`;
-    if(cmp!=null)t+=`\nVergleich Vormonat: ${cmp>0?"▲":cmp<0?"▼":"·"} ${Math.abs(cmp)} %`;
-    t+=`\n\nJosan-Bahnbetrieb · Kraftstoff`;return t;};
+        +(tage<tageGesamt?` (${tage}/${tageGesamt} ${tt("Tage in diesem Monat")})`:"")+`\n`;});
+    t+=`\n*${tt("Summe")}: ${s.km.toFixed(1)} km · ${s.l.toFixed(1)} l · ${euro(s.eur)}*`;
+    if(s.altRegel)t+=`\n⚠ ${s.altRegel} ${tt("Woche(n) noch nach der alten Regel gezählt (ganze Woche im Monat des Montags) — neu berechnen verteilt sie auf die Tage.")}`;
+    if(budget)t+=`\n${tt("Budget")} ${euro(budget)}: ${Math.round(s.eur/budget*100)} % ${tt("verbraucht")}`;
+    if(cmp!=null)t+=`\n${tt("Vergleich Vormonat")}: ${cmp>0?"▲":cmp<0?"▼":"·"} ${Math.abs(cmp)} %`;
+    t+=`\n\nJosan-Bahnbetrieb · ${tt("Kraftstoff")}`;return t;};
   const sendWA=(msg)=>{if(!msg)return toast(tt("Erst berechnen — keine Daten"),"warn");
     window.open(waLink(chefTel,msg),"_blank");};
   const canParam=["master","chefin","kraftstoff"].includes(drole||"");
@@ -8830,6 +8844,45 @@ async function demoAdmin(body,sd){
   if(a==="delete"){DEMO_KONTEN=DEMO_KONTEN.filter(p=>p.id!==body.userId);return{ok:true};}
   return{ok:true};
 }
+// ============================================================
+//  03.09.2026 — WILFRID TRANCHE (Q21, LA PORTÉE) : ON NE PERD PAS SES DROITS
+//  QUE PAR « ✎ Rollen ».
+//
+//  Depuis ce matin, `saveRollen` prévient l'intéressé quand un profil lui est
+//  retiré. Mais DEUX gestes plus lourds encore restaient muets :
+//   · DÉSACTIVER un compte — la personne ne perd pas UN profil, elle perd
+//     TOUT, y compris le droit d'entrer ;
+//   · SUPPRIMER un compte — même chose, et sans retour possible.
+//  Mesuré en production le 13.08 (n°127) : le statut bascule, les boutons
+//  s'inversent, et la personne l'apprend en butant sur l'écran de connexion.
+//  Un droit retiré sans un mot, c'est une porte qu'on ferme dans le dos.
+//
+//  L'ADRESSE vient du module : `rechtEntzogenNotif` vise `konto:<id>` — UN
+//  compte, personne d'autre (5e forme de `passtZuWho`, Q21). On garde donc
+//  son enveloppe entière (adresse, `typ`, priorité `kritisch`, titre neutre
+//  « Recht geändert ») et on ne réécrit QUE le texte : ici, contrairement au
+//  changement de rôles, ce n'est pas un profil qui bouge — c'est l'accès
+//  lui-même. Le texte doit dire CE QUI ARRIVE, pas « tes droits ont changé ».
+//
+//  ON NE SONNE QUE POUR CE QUI SE PERD : réactiver un compte ne sonne pas
+//  (même règle qu'un droit AJOUTÉ dans `saveRollen`).
+//
+//  APRÈS l'écriture et APRÈS le Verlauf, jamais avant, et sans jamais
+//  interrompre : une cloche perdue se rattrape, un enregistrement annulé par
+//  une cloche, non — d'où le `.catch` qui n'arrête rien.
+// ============================================================
+/** Q21 — prévient la personne que son ACCÈS vient d'être retiré.
+ *  `art` : "deaktiviert" (réversible) ou "geloescht" (définitif). */
+function meldeZugangEntzug(kontoId,name,wer,art){
+  const n=rechtEntzogenNotif({kontoId,name,wer});
+  if(!n)return;
+  n.text=(clean(name)?clean(name)+" — ":"")
+    +(art==="geloescht"
+      ?tt("Dein Zugang wurde gelöscht. Du kannst dich nicht mehr anmelden, alle Rechte sind entzogen.")
+      :tt("Dein Zugang wurde deaktiviert. Du kannst dich nicht mehr anmelden und verlierst alle Rechte, bis er wieder aktiviert wird."))
+    +(clean(wer)?" ("+tt("geändert von")+" "+clean(wer)+")":"");
+  notificationsRepository.sende(n).catch(e=>console.warn("[zugang] notification",e));
+}
 // ================================================================
 // MEIN KONTO (Disposition) — persönlicher Zugang + Passwort + Team-Rollen
 // Ein Bereich wie das „Profil" beim Mitarbeiter. Jeder sieht seinen Zugang;
@@ -8919,6 +8972,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
         ref:{userId:p.id},vorher:an?"inaktiv":"aktiv",nachher:an?"aktiv":"inaktiv",
         details:{email:p.email||"",rollen:(p.droles||[]).join(", ")||p.drole||""}});
       toast&&toast(an?tt("Zugang aktiviert ✓"):tt("Zugang deaktiviert — im Verlauf dokumentiert"));
+      if(!an)meldeZugangEntzug(p.id,p.name||p.email||"",verlaufAkteur()?.name||"","deaktiviert");
       await loadKonten();}
     catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
   const deleteAcc=async(p)=>{if(!p||!p.id||mine(p))return;
@@ -8927,7 +8981,9 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
     setBusyK(p.id);try{await callAdmin({action:"delete",userId:p.id});
       await logEreignis({domaene:"zugaenge",aktion:"zugang_geloescht",akteur:verlaufAkteur(),
         ref:{userId:p.id},vorher:p.email||"",details:{email:p.email||""}});
-      toast&&toast(tt("Zugang gelöscht"));await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
+      toast&&toast(tt("Zugang gelöscht"));
+      meldeZugangEntzug(p.id,p.name||p.email||"",verlaufAkteur()?.name||"","geloescht");
+      await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
   const resetPw=async(acc)=>{if(!acc||!acc.id){toast&&toast("Noch kein Konto — zuerst einladen.","warn");return;}
     const temp="J"+Math.random().toString(36).slice(2,8)+Math.floor(10+Math.random()*89);
     setBusyK(acc.email);
@@ -9422,7 +9478,11 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
         akteur:verlaufAkteur()?.name||"",rolle:verlaufAkteur()?.rolle||"",
         ref:{userId:acc.id},vorher:acc.email||"",nachher:"kein Zugang",
         details:{email:acc.email||""}});
-      toast&&toast(tt("Zugang gelöscht"));await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
+      toast&&toast(tt("Zugang gelöscht"));
+      // Q21 — l'écran des Stammdaten supprime AUSSI un accès : la cloche ne
+      // peut pas dépendre de la porte par laquelle on est passé (n°169).
+      meldeZugangEntzug(acc.id,acc.name||acc.email||"",verlaufAkteur()?.name||"","geloescht");
+      await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
 
   return(<div>
     {isAdmin&&<Sec n="🎭" t="DEMO-MODUS" sub="Zeigt Beispiel-Daten zum Vorführen & Testen. Änderungen im Demo-Modus werden NICHT gespeichert und berühren die echten Daten nicht — nur Administrator & Geschäftsführung.">
@@ -10572,10 +10632,36 @@ function MaStunden({data,name}){
         // Le n°73 tranche : « chaque mitarbeiter a un suivi de urlaub qui est
         // géré depuis le PROFIL ADMINISTRATIF, et C'EST CELA qui se met dans le
         // profil du Mitarbeiter. » On lit donc le compte de la Verwaltung.
-        const konto=(vwMa.urlaubKonto||{})[ma&&ma.id]||{};
+        // ============================================================
+        //  03.09.2026 (Q22, MOITIÉ ÉCRAN — CÔTÉ SALARIÉ) : LES QUATRE LIGNES
+        //  DE CE BLOC LISENT LE MÊME COMPTE.
+        //
+        //  Le compte du magasin est passé ENTIER (`genommenJahre` compris) —
+        //  c'est ce que `urlaubRestAnzeige` exige depuis ce matin pour replier
+        //  la poche des jours de janvier. Mais le replier pour le SEUL « Rest »
+        //  aurait fabriqué ici la contradiction que le tableau de la Verwaltung
+        //  vient de perdre : « Genommen 4 » au-dessus d'un « Rest » calculé
+        //  sur 6. Sur l'écran de l'intéressé, deux chiffres de son propre droit
+        //  qui ne s'additionnent pas, c'est un litige.
+        //  On replie donc UNE FOIS, EN LECTURE (aucune écriture, aucune trace —
+        //  la reprise réelle reste à l'ouverture de la fiche côté Verwaltung),
+        //  et tout le bloc lit ce même `konto`.
+        //
+        //  L'ANNÉE AFFICHÉE SUIT LE CHIFFRE. `urlaubKontoAnzeige` laisse
+        //  volontairement `jahr` tel qu'il est ÉCRIT ; si la poche s'est
+        //  repliée, le « Genommen » montré est celui de l'année COURANTE, et
+        //  le titre doit le dire, sinon l'écran daterait de l'an dernier des
+        //  jours pris cette année. Le report, lui, continue de mourir sur
+        //  l'année écrite (`uebertragGueltig`, au plus prudent) — c'est aussi
+        //  ce que `urlaubRest` fait à l'intérieur.
+        // ============================================================
+        const kontoRoh=(vwMa.urlaubKonto||{})[ma&&ma.id]||{};
+        const now=new Date();
+        const anzJ=urlaubKontoAnzeige(kontoRoh,now);
+        const konto=anzJ.konto;
         const std=urlaubsAnspruchStandard(ma||{});
         const anz=urlaubAnspruchAnzeige(konto,std);
-        const now=new Date();const yr=konto.jahr||now.getFullYear();
+        const yr=anzJ.uebernommen?now.getFullYear():(kontoRoh.jahr||now.getFullYear());
         const total=anz.wert==null?0:anz.wert;
         // n°235 : ce qu'il a RÉELLEMENT pris — un jour repris par un Krank ou
         // par une journée de bureau n'est pas un congé pris. Même autorité que

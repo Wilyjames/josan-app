@@ -966,7 +966,10 @@ const PORTEURS_L209 = [
 // la langue n en met pas dans ces deux mots. La digue compte les valeurs sans
 // signes parce qu une valeur sans signe est SOUVENT de l allemand recopie ; ici
 // elle ne l est pas, et le plafond monte d une place en le disant.
-const PLAFOND = { fr: 7, tr: 17, pl: 5, ro: 3 };
+// 03.09 (midi) : le polonais passe de 5 a 6 — les cloches neuves de la vague
+// « corrige tout » (compte desactive, rapports) portent une valeur polonaise
+// JUSTE sans signe propre a la langue, comme « Tekrar dene » en turc ce matin.
+const PLAFOND = { fr: 7, tr: 17, pl: 6, ro: 3 };
 
 const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");
 const GF_SOURCE = fs.readFileSync(GF, "utf8");

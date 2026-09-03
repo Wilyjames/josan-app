@@ -86,10 +86,16 @@ import { nimmWennFrei, gib } from "../moteur/schleuse.mjs";
 // quel battement le couloir A rejoue ces sondes ; ce chiffre a UN proprietaire
 // (logik.mjs, RONDE_A_TAKT_MIN) et le jour ou il bougera, il bougera ici aussi.
 // Un « 180 » ecrit en dur ici serait une seconde cadence, donc un second defaut.
-import { RONDE_A_TAKT_MIN } from "../moteur/logik.mjs";
+// 03.09.2026 — ET L'ATTENTE DE L'ECLUSE AVEC ELLE. Meme lecon, meme
+// proprietaire : le chiffre que SCHIRM attend et le plafond que la ronde lui
+// donne sont le MEME fait vu de deux cotes ; ils se disent une fois, dans
+// logik.mjs, et la ronde derive le sien du nombre de sondes de proben/.
+import { RONDE_A_TAKT_MIN, SCHIRM_ECLUSE_WARTEN_MIN } from "../moteur/logik.mjs";
 import { chromePfad, serveurLocal, sitzungAmSchirm, sitzungBefund, speicherSchluessel, konsoleSortieren, RAHMEN_KONSOLE_ERWARTET } from "../gemeinsam.mjs";
 
-// K-0395 : 90 s — au-dessus des 46-50 s mesures sous charge, sous le timeout de 20 min du couloir.
+// K-0395 : 90 s — au-dessus des 46-50 s mesures sous charge, et tres en dessous
+// du plafond que l'appelant nous donne (schirmPlafondMin, logik.mjs : il compte
+// une minute par sonde, dont ces 90 s de chargement au pire).
 export const NAVIGATION_PLAFOND_MS = 90000;
 
 // Le nom qui tient l'ecluse du navigateur, unique par processus : deux SCHIRM
@@ -250,19 +256,19 @@ try {
   // Deux chiffres qui disent la meme chose derivent — et c'est la PHRASE que
   // le couloir recopie dans son constat, donc c'est elle qui aurait menti.
   //
-  // ET IL TOUCHE CELUI DE L'APPELANT : la ronde lance SCHIRM avec un timeout
-  // de 20 min (ronde.mjs, `werkzeug("schirm", args, 20, …)`). Attendre 20 min
-  // l'ecluse, c'est donc etre tue a la seconde ou on l'obtient — et tue par
-  // SIGTERM, sans que la garde `abbruch` plus bas puisse ecrire le rapport
-  // rouge qui NOMME l'ecluse. Le fait est ici ; l'aligner (attendre moins que
-  // l'appelant, ou lui faire dire son plafond) appartient a un tick qui
-  // possede les deux fichiers.
-  const ECLUSE_WARTEN_MIN = 20;
-  const jetonSchirm = await nimmWennFrei("CHROME", MOI_SCHIRM, { pollMs: 10000, maxWartenMs: ECLUSE_WARTEN_MIN * 60000 });
+  // 03.09 (soir) — ET LA COLLISION DE TEMPS EST FERMEE. Elle etait decrite
+  // ici sans pouvoir y etre reparee : la ronde lancait SCHIRM avec un timeout
+  // de 20 min, exactement ce qu'on attend l'ecluse. Obtenir l'ecluse a la
+  // 19e minute, c'etait etre tue par SIGTERM a la seconde ou la premiere sonde
+  // commence — sans que la garde `abbruch` plus bas puisse ecrire le rapport
+  // rouge qui NOMME l'ecluse, donc sans que le motif vrai atteigne le journal.
+  // Le chiffre a maintenant UN proprietaire (logik.mjs) et l'appelant DERIVE
+  // le sien du sien : attente + une minute par sonde + reserve.
+  const jetonSchirm = await nimmWennFrei("CHROME", MOI_SCHIRM, { pollMs: 10000, maxWartenMs: SCHIRM_ECLUSE_WARTEN_MIN * 60000 });
   if (!jetonSchirm.genommen) {
     throw new Error("PAS PU MESURER A L'ECRAN : l'ecluse du navigateur est tenue depuis "
       + `${jetonSchirm.alterMin ?? "?"} min par ${jetonSchirm.wer ?? "un autre mesureur"}, `
-      + `et ${ECLUSE_WARTEN_MIN} min d'attente n'ont pas suffi. Aucun verdict n'est rendu plutot qu'un verdict faux.`);
+      + `et ${SCHIRM_ECLUSE_WARTEN_MIN} min d'attente n'ont pas suffi. Aucun verdict n'est rendu plutot qu'un verdict faux.`);
   }
   navigateur = await puppeteer.launch({
     executablePath: chromePfad(), headless: "new",

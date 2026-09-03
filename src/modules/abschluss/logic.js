@@ -206,6 +206,45 @@ export function schnappschuss({ monat, lohnRes = null, rentabilitaet = null, pru
       // n'a été retenu » de « on n'a pas regardé ».
       abzuege: summe.abzuege != null ? r2(summe.abzuege) : null,
       auszahlung: summe.auszahlung != null ? r2(summe.auszahlung) : null,
+      // ------------------------------------------------------------
+      //  03.09.2026 — WILFRID TRANCHE (Q15, la moitié qui restait) : LA PHOTO
+      //  PORTE AUSSI LA LIGNE DE CHAQUE HOMME.
+      //
+      //  L'Einsatzleitung voit les montants STOCKÉS du suivi ; les montants
+      //  DÉRIVÉS restaient « — », parce qu'ils se recalculent dans le
+      //  navigateur à partir du barème (`rateFor` → `sd.loehne`) et que depuis
+      //  Q15 (migration 20260903091000, permission `lohnsatz.select`) la RLS ne
+      //  lui rend plus une seule ligne de `state:lohnsaetze`.
+      //
+      //  ON NE RECALCULE PAS LA PAIE AILLEURS — l'argent n'a qu'une autorité
+      //  (lohn/logic.js), et surtout pas en SQL. Ce qui manquait à l'écran
+      //  n'est pas un calcul, c'est une valeur FIGÉE : la clôture en fige déjà
+      //  une. `lohn` ne gardait que les TOTAUX ; la ventilation du Büro-Tab lit
+      //  une ligne PAR HOMME. La voici — même instant, mêmes chiffres que le
+      //  total juste au-dessus, un cran plus fin.
+      //
+      //  RÈGLES REPRISES TELLES QUELLES, jamais réinventées :
+      //   · le brut suit Q49 — l'exact d'abord, `bruttoGerundet` seulement à
+      //     défaut (un appelant qui n'apporte que l'arrondi garde un chiffre) ;
+      //   · retenues et versé restent `null` et non zéro (n°240) : un `lohnRes`
+      //     NU, sans `mitAbzuegen`, n'a pas de versé — on ne l'invente pas ;
+      //   · `maId` peut valoir `null` : les lignes ouvertes par la SEULE
+      //     retenue (Q11, lohn/logic.js) n'ont pas d'Einsatz donc pas
+      //     d'identifiant, et le nom reste leur seule clé, comme au DATEV.
+      //
+      //  PAR BAUSTELLE : PAS AJOUTÉ. Aucun écran ne le lit aujourd'hui et
+      //  `rentabilitaet` fige déjà le total du mois ; une photo porte ce qui se
+      //  relit, pas ce qui pourrait servir un jour.
+      // ------------------------------------------------------------
+      jeMitarbeiter: (lohnRes && Array.isArray(lohnRes.rows) ? lohnRes.rows : []).map((A) => ({
+        maId: (A && A.maId) || null,
+        name: (A && A.name) || "",
+        netMin: (A && A.netMin) || 0,
+        brutto: A && A.brutto != null ? r2(A.brutto)
+          : (A && A.bruttoGerundet != null ? r2(A.bruttoGerundet) : null),
+        abzuege: A && A.abzuege != null ? r2(A.abzuege) : null,
+        auszahlung: A && A.auszahlung != null ? r2(A.auszahlung) : null,
+      })),
     },
     rentabilitaet: rentabilitaet && rentabilitaet.summe ? {
       erloes: r2(rentabilitaet.summe.erloes),

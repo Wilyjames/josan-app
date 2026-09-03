@@ -1,7 +1,7 @@
 # BALAYAGE FAMILLE (i) : LES ÉCRITURES NÉES D'UN MONTAGE
 
 Généré le 2026-09-03 par scripts/v10/balayage/familie-i.mjs. 293
-fichiers de production parcourus ; 118 blocs useEffect ou setInterval
+fichiers de production parcourus ; 119 blocs useEffect ou setInterval
 lus, 0 perdus par le marcheur de parenthèses ; 9
 blocs contenant au moins un marqueur d'écriture (sSet, spiegelSchreiben,
 insert, upsert, update, delete, rpc, <x>Repository.<verbe d'écriture>),
@@ -28,10 +28,10 @@ aveugle quelque part et ce chiffre le dit.
 |---|---|---|---|---|---|
 | src/legacy/App.jsx | 601 | useEffect | sSet | directe | 4990 |
 | src/legacy/App.jsx | 684 | useEffect | sSet | via conf2Geladen() | 7483 |
-| src/legacy/App.jsx | 5941 | useEffect | spiegelSchreiben | via setMsgs() | 191 |
-| src/legacy/App.jsx | 9062 | useEffect | spiegelSchreiben | via setDispoMsgs() | 338 |
-| src/legacy/App.jsx | 9566 | useEffect | spiegelSchreiben | via setMsgs() | 462 |
-| src/legacy/App.jsx | 10525 | useEffect | spiegelSchreiben | via setMsgs() | 221 |
+| src/legacy/App.jsx | 5946 | useEffect | spiegelSchreiben | via setMsgs() | 191 |
+| src/legacy/App.jsx | 9183 | useEffect | spiegelSchreiben | via setDispoMsgs() | 338 |
+| src/legacy/App.jsx | 9687 | useEffect | spiegelSchreiben | via setMsgs() | 462 |
+| src/legacy/App.jsx | 10646 | useEffect | spiegelSchreiben | via setMsgs() | 221 |
 | src/modules/chat/components/MaChatSchichten.jsx | 139 | useEffect | repository.<écrit> | directe | 175 |
 | src/modules/statistik/components/WirtschaftCockpit.jsx | 180 | useEffect | repository.<écrit> | directe | 982 |
 | src/modules/verwaltung/components/VerwaltungBereich.jsx | 65 | useEffect | repository.<écrit> | directe | 1617 |

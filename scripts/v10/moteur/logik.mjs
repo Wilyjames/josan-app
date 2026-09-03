@@ -538,3 +538,33 @@ export function istRevierSchluessel(k) {
 // Le plafond est court a dessein : un tick qui garde le navigateur plus de
 // 25 minutes affame les cinq autres, et c'est alors lui l'anomalie.
 export const SCHLEUSE_CHROME_MAX_MIN = 25;
+
+// ---- LE PLAFOND DU SCHIRM (03.09.2026) : LA COLLISION DE TEMPS ----
+//  Elle etait ECRITE, noir sur blanc, dans schirm.mjs — sans pouvoir y etre
+//  reparee : SCHIRM attend l'ecluse CHROME jusqu'a 20 min, et la ronde le
+//  lancait avec `werkzeug("schirm", args, 20, …)`. Obtenir l'ecluse a la
+//  19e minute, c'etait donc etre abattu par SIGTERM a la seconde ou la
+//  premiere sonde commence — et abattu SANS rapport rouge : la garde
+//  `abbruch` de schirm.mjs n'a pas le temps d'ecrire, et le couloir A ne
+//  lisait plus qu'un « rapport absent ou illisible ». Le motif VRAI (l'ecluse
+//  etait tenue) n'atteignait jamais le journal. Deux fichiers, deux nombres
+//  egaux par coincidence, et aucun des deux ne savait ce que valait l'autre.
+//
+//  UNE SEULE VERITE, ICI : l'attente de l'ecluse et la duree d'un tour se
+//  disent au meme endroit, et le plafond de l'appelant s'en DERIVE. Il ne
+//  peut plus deriver quand une sonde de plus entre dans proben/ : le compte
+//  se PASSE en argument, il ne s'ecrit pas.
+export const SCHIRM_ECLUSE_WARTEN_MIN = 20;   // ce que SCHIRM attend l'ecluse CHROME avant de renoncer
+export const SCHIRM_SONDE_MAX_MIN = 1;        // une sonde au pire (NAVIGATION_PLAFOND_MS = 90 s, puis ses assertions)
+export const SCHIRM_RESERVE_MIN = 5;          // lancement de Chrome, page de garde, ecriture du rapport
+
+/** Le plafond que l'APPELANT doit donner a SCHIRM, en minutes :
+ *  attente de l'ecluse + le tour entier + la reserve. Sous ce chiffre,
+ *  abattre SCHIRM c'est le tuer PENDANT qu'il travaille, pas parce qu'il
+ *  est bloque. `sondenZahl` se compte sur proben/ chez l'appelant ; un
+ *  compte illisible retombe sur les 34 sondes du 03.09 plutot que sur zero
+ *  (un plafond de 25 min rendrait exactement la collision qu'on repare). */
+export function schirmPlafondMin(sondenZahl) {
+  const n = Number.isFinite(+sondenZahl) && +sondenZahl > 0 ? Math.ceil(+sondenZahl) : 34;
+  return SCHIRM_ECLUSE_WARTEN_MIN + n * SCHIRM_SONDE_MAX_MIN + SCHIRM_RESERVE_MIN;
+}

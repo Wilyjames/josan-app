@@ -104,3 +104,15 @@ Supabase a coupé le projet le 03.09 au matin (402, exceed_egress_quota). Cause 
 1. La Porte avec `--deploy`, lancée par Wilfrid à 09 h 22 : production sur l'état du matin.
 2. Une dernière vague finit la liste A (sept preuves, neuf renvois), puis suite, commit, seconde Porte.
 3. STOP retiré : la série choisit son Revier, batterie des axes puis transversal, sous le plafond de sortie.
+## D. CORRIGÉ À MIDI — LA LISTE A EST FERMÉE
+
+Quatorze agents Opus (« corrige tout », 03.09, 11 h 30) : la dette des écritures
+muettes tombe de 77 à 5 (quatre lectures ou aides exemptées par Q8, plus six
+faux positifs du détecteur, nommés avec leur motif) ; la moitié restante de Q15
+lit les montants dérivés sur la photo de clôture ; les congés se lisent juste
+hors de la fiche ; un compte désactivé ou supprimé prévient la personne ; les
+rapports WhatsApp passent par le traducteur ; la corbeille des Aufgaben demande
+confirmation ; la V10 aligne le temps d'attente de l'écluse et ne porte plus
+qu'une vérité pour le frein des 48. Suite : 813 fichiers, 11 258 tests, zéro
+preuve debout. Ce qui reste est le geste de Wilfrid : la seconde Porte et le
+déploiement des deux fonctions Edge.

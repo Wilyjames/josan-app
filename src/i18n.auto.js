@@ -1,6 +1,34 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Nachricht gesendet": "Message envoyé",
+    "Organisation vorgeschlagen — Auftraggeber:in benachrichtigt": "Organisation proposée — le client est informé",
+    // 03.09.2026 — les 31 decisions de Wilfrid : chaines neuves rendues par les
+    // agents d implementation, posees par la session.
+    "Erst nach Monatsabschluss sichtbar": "Visible seulement après la clôture du mois",
+    "Festgehaltener Betrag aus dem Monatsabschluss — beim Schließen eingefroren, hier nicht neu gerechnet.": "Montant figé issu de la clôture du mois — gelé à la fermeture, jamais recalculé ici.",
+    "Der Büro-Abschluss hält keine Beträge fest — für diese Spalte gibt es keine Foto.": "La clôture du bureau ne fige aucun montant — cette colonne n'a pas de photo.",
+    "Aus dem Vorjahr zurückgelegte Tage — bereits genommen. Der Jahreswechsel wird beim Öffnen der Akte gebucht.": "Jours mis de côté depuis l'année précédente — déjà pris. Le passage d'année sera enregistré à l'ouverture de la fiche.",
+    "Kraftstoff-Bericht": "Rapport carburant",
+    "Hin & Rück": "aller-retour",
+    "Preis": "Prix",
+    "Woche über zwei Monate": "Semaine à cheval sur deux mois",
+    "Tg": "j",
+    "Ganze Woche im Monat": "Semaine entière dans le mois",
+    "Ganze Woche — noch nach der alten Regel gezählt (kein Tagesdetail; neu berechnen verteilt sie auf die Tage)": "Semaine entière — encore comptée selon l'ancienne règle (aucun détail par jour ; recalculer la répartit sur les jours)",
+    "Vergleich Vorwoche": "Comparaison semaine précédente",
+    "Strecke(n) ohne Route — km ggf. unvollständig": "trajet(s) sans itinéraire — km éventuellement incomplets",
+    "noch nicht berechnet": "pas encore calculée",
+    "ganze Woche — alte Regel": "semaine entière — ancienne règle",
+    "Tage in diesem Monat": "jours dans ce mois",
+    "Budget": "Budget",
+    "verbraucht": "consommé",
+    "Vergleich Vormonat": "Comparaison mois précédent",
+    "Dein Zugang wurde deaktiviert. Du kannst dich nicht mehr anmelden und verlierst alle Rechte, bis er wieder aktiviert wird.": "Ton accès a été désactivé. Tu ne peux plus te connecter et tu perds tous tes droits jusqu'à sa réactivation.",
+    "Dein Zugang wurde gelöscht. Du kannst dich nicht mehr anmelden, alle Rechte sind entzogen.": "Ton accès a été supprimé. Tu ne peux plus te connecter, tous tes droits sont retirés.",
+    "geändert von": "modifié par",
+    "Die Aufgabe wird endgültig entfernt.": "La tâche sera définitivement supprimée.",
+    "Der/die Auftraggeber:in wird über die Löschung benachrichtigt.": "Le client sera informé de la suppression.",
     "Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt": "Profil manquant — la clôture du mois se fait toujours sous un profil",
     // 03.09.2026 — les 31 decisions de Wilfrid : chaines neuves rendues par les
     // agents d implementation, posees par la session.
@@ -4644,6 +4672,34 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Nachricht gesendet": "Message sent",
+    "Organisation vorgeschlagen — Auftraggeber:in benachrichtigt": "Organisation proposed — the client has been notified",
+    // 03.09.2026 — les 31 decisions de Wilfrid : chaines neuves rendues par les
+    // agents d implementation, posees par la session.
+    "Erst nach Monatsabschluss sichtbar": "Visible only after the month-end close",
+    "Festgehaltener Betrag aus dem Monatsabschluss — beim Schließen eingefroren, hier nicht neu gerechnet.": "Amount recorded at the month-end close — frozen when closing, never recalculated here.",
+    "Der Büro-Abschluss hält keine Beträge fest — für diese Spalte gibt es keine Foto.": "The office close records no amounts — there is no snapshot for this column.",
+    "Aus dem Vorjahr zurückgelegte Tage — bereits genommen. Der Jahreswechsel wird beim Öffnen der Akte gebucht.": "Days set aside from the previous year — already taken. The year change is booked when the file is opened.",
+    "Kraftstoff-Bericht": "Fuel report",
+    "Hin & Rück": "round trip",
+    "Preis": "Price",
+    "Woche über zwei Monate": "Week across two months",
+    "Tg": "d",
+    "Ganze Woche im Monat": "Whole week in month",
+    "Ganze Woche — noch nach der alten Regel gezählt (kein Tagesdetail; neu berechnen verteilt sie auf die Tage)": "Whole week — still counted under the old rule (no daily detail; recalculating spreads it over the days)",
+    "Vergleich Vorwoche": "Compared to previous week",
+    "Strecke(n) ohne Route — km ggf. unvollständig": "trip(s) without a route — km may be incomplete",
+    "noch nicht berechnet": "not calculated yet",
+    "ganze Woche — alte Regel": "whole week — old rule",
+    "Tage in diesem Monat": "days in this month",
+    "Budget": "Budget",
+    "verbraucht": "used",
+    "Vergleich Vormonat": "Compared to previous month",
+    "Dein Zugang wurde deaktiviert. Du kannst dich nicht mehr anmelden und verlierst alle Rechte, bis er wieder aktiviert wird.": "Your access has been deactivated. You can no longer sign in and lose all rights until it is reactivated.",
+    "Dein Zugang wurde gelöscht. Du kannst dich nicht mehr anmelden, alle Rechte sind entzogen.": "Your access has been deleted. You can no longer sign in; all rights have been withdrawn.",
+    "geändert von": "changed by",
+    "Die Aufgabe wird endgültig entfernt.": "The task will be permanently removed.",
+    "Der/die Auftraggeber:in wird über die Löschung benachrichtigt.": "The client will be notified of the deletion.",
     "Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt": "Profile missing — the month is always closed under a profile",
     // 03.09.2026 — les 31 decisions de Wilfrid : chaines neuves rendues par les
     // agents d implementation, posees par la session.
@@ -9289,6 +9345,34 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Nachricht gesendet": "Mesaj gönderildi",
+    "Organisation vorgeschlagen — Auftraggeber:in benachrichtigt": "Organizasyon önerildi — müşteri bilgilendirildi",
+    // 03.09.2026 — les 31 decisions de Wilfrid : chaines neuves rendues par les
+    // agents d implementation, posees par la session.
+    "Erst nach Monatsabschluss sichtbar": "Yalnızca ay kapanışından sonra görünür",
+    "Festgehaltener Betrag aus dem Monatsabschluss — beim Schließen eingefroren, hier nicht neu gerechnet.": "Ay kapanışında kaydedilen tutar — kapanışta dondurulmuş, burada yeniden hesaplanmaz.",
+    "Der Büro-Abschluss hält keine Beträge fest — für diese Spalte gibt es keine Foto.": "Büro kapanışı hiçbir tutarı kaydetmez — bu sütun için fotoğraf yoktur.",
+    "Aus dem Vorjahr zurückgelegte Tage — bereits genommen. Der Jahreswechsel wird beim Öffnen der Akte gebucht.": "Önceki yıldan ayrılan günler — zaten kullanıldı. Yıl geçişi, dosya açıldığında kaydedilir.",
+    "Kraftstoff-Bericht": "Yakıt raporu",
+    "Hin & Rück": "gidiş-dönüş",
+    "Preis": "Fiyat",
+    "Woche über zwei Monate": "İki aya yayılan hafta",
+    "Tg": "gün",
+    "Ganze Woche im Monat": "Tüm hafta şu ayda",
+    "Ganze Woche — noch nach der alten Regel gezählt (kein Tagesdetail; neu berechnen verteilt sie auf die Tage)": "Tüm hafta — hâlâ eski kurala göre sayılıyor (gün ayrıntısı yok; yeniden hesaplamak günlere dağıtır)",
+    "Vergleich Vorwoche": "Önceki haftayla karşılaştırma",
+    "Strecke(n) ohne Route — km ggf. unvollständig": "güzergâhsız yol — km eksik olabilir",
+    "noch nicht berechnet": "henüz hesaplanmadı",
+    "ganze Woche — alte Regel": "tüm hafta — eski kural",
+    "Tage in diesem Monat": "gün bu ayda",
+    "Budget": "Bütçe",
+    "verbraucht": "harcandı",
+    "Vergleich Vormonat": "Önceki ayla karşılaştırma",
+    "Dein Zugang wurde deaktiviert. Du kannst dich nicht mehr anmelden und verlierst alle Rechte, bis er wieder aktiviert wird.": "Erişimin devre dışı bırakıldı. Yeniden etkinleştirilene kadar giriş yapamaz ve tüm yetkilerini kaybedersin.",
+    "Dein Zugang wurde gelöscht. Du kannst dich nicht mehr anmelden, alle Rechte sind entzogen.": "Erişimin silindi. Artık giriş yapamazsın, tüm yetkilerin geri alındı.",
+    "geändert von": "değiştiren",
+    "Die Aufgabe wird endgültig entfernt.": "Görev kalıcı olarak silinecek.",
+    "Der/die Auftraggeber:in wird über die Löschung benachrichtigt.": "Müşteri silme işlemi hakkında bilgilendirilecek.",
     "Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt": "Profil eksik — ay kapanışı her zaman bir profil altında yapılır",
     // 03.09.2026 — les 31 decisions de Wilfrid : chaines neuves rendues par les
     // agents d implementation, posees par la session.
@@ -13934,6 +14018,34 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Nachricht gesendet": "Wiadomość wysłana",
+    "Organisation vorgeschlagen — Auftraggeber:in benachrichtigt": "Zaproponowano organizację — klient został powiadomiony",
+    // 03.09.2026 — les 31 decisions de Wilfrid : chaines neuves rendues par les
+    // agents d implementation, posees par la session.
+    "Erst nach Monatsabschluss sichtbar": "Widoczne dopiero po zamknięciu miesiąca",
+    "Festgehaltener Betrag aus dem Monatsabschluss — beim Schließen eingefroren, hier nicht neu gerechnet.": "Kwota utrwalona przy zamknięciu miesiąca — zamrożona w chwili zamknięcia, tutaj nie jest przeliczana.",
+    "Der Büro-Abschluss hält keine Beträge fest — für diese Spalte gibt es keine Foto.": "Zamknięcie biura nie utrwala żadnych kwot — dla tej kolumny nie ma zdjęcia.",
+    "Aus dem Vorjahr zurückgelegte Tage — bereits genommen. Der Jahreswechsel wird beim Öffnen der Akte gebucht.": "Dni odłożone z poprzedniego roku — już wykorzystane. Zmiana roku zostanie zaksięgowana przy otwarciu akt.",
+    "Kraftstoff-Bericht": "Raport paliwowy",
+    "Hin & Rück": "tam i z powrotem",
+    "Preis": "Cena",
+    "Woche über zwei Monate": "Tydzień na przełomie dwóch miesięcy",
+    "Tg": "dn.",
+    "Ganze Woche im Monat": "Cały tydzień w miesiącu",
+    "Ganze Woche — noch nach der alten Regel gezählt (kein Tagesdetail; neu berechnen verteilt sie auf die Tage)": "Cały tydzień — wciąż liczony według starej reguły (brak szczegółów dziennych; ponowne obliczenie rozdzieli go na dni)",
+    "Vergleich Vorwoche": "Porównanie z poprzednim tygodniem",
+    "Strecke(n) ohne Route — km ggf. unvollständig": "trasa(y) bez wyznaczonej drogi — km mogą być niepełne",
+    "noch nicht berechnet": "jeszcze nieobliczone",
+    "ganze Woche — alte Regel": "cały tydzień — stara reguła",
+    "Tage in diesem Monat": "dni w tym miesiącu",
+    "Budget": "Budżet",
+    "verbraucht": "zużyte",
+    "Vergleich Vormonat": "Porównanie z poprzednim miesiącem",
+    "Dein Zugang wurde deaktiviert. Du kannst dich nicht mehr anmelden und verlierst alle Rechte, bis er wieder aktiviert wird.": "Twój dostęp został dezaktywowany. Nie możesz się już zalogować i tracisz wszystkie uprawnienia, dopóki nie zostanie ponownie aktywowany.",
+    "Dein Zugang wurde gelöscht. Du kannst dich nicht mehr anmelden, alle Rechte sind entzogen.": "Twój dostęp został usunięty. Nie możesz się już zalogować, wszystkie uprawnienia zostały odebrane.",
+    "geändert von": "zmienione przez",
+    "Die Aufgabe wird endgültig entfernt.": "Zadanie zostanie trwale usunięte.",
+    "Der/die Auftraggeber:in wird über die Löschung benachrichtigt.": "Klient zostanie powiadomiony o usunięciu.",
     "Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt": "Brak profilu — zamknięcie miesiąca zawsze odbywa się pod profilem",
     // 03.09.2026 — les 31 decisions de Wilfrid : chaines neuves rendues par les
     // agents d implementation, posees par la session.
@@ -18579,6 +18691,34 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Nachricht gesendet": "Mesaj trimis",
+    "Organisation vorgeschlagen — Auftraggeber:in benachrichtigt": "Organizare propusă — clientul a fost notificat",
+    // 03.09.2026 — les 31 decisions de Wilfrid : chaines neuves rendues par les
+    // agents d implementation, posees par la session.
+    "Erst nach Monatsabschluss sichtbar": "Vizibil abia după închiderea lunii",
+    "Festgehaltener Betrag aus dem Monatsabschluss — beim Schließen eingefroren, hier nicht neu gerechnet.": "Sumă consemnată la închiderea lunii — înghețată la închidere, nu se recalculează aici.",
+    "Der Büro-Abschluss hält keine Beträge fest — für diese Spalte gibt es keine Foto.": "Închiderea biroului nu consemnează nicio sumă — pentru această coloană nu există fotografie.",
+    "Aus dem Vorjahr zurückgelegte Tage — bereits genommen. Der Jahreswechsel wird beim Öffnen der Akte gebucht.": "Zile puse deoparte din anul precedent — deja luate. Trecerea în anul nou se înregistrează la deschiderea dosarului.",
+    "Kraftstoff-Bericht": "Raport carburant",
+    "Hin & Rück": "dus-întors",
+    "Preis": "Preț",
+    "Woche über zwei Monate": "Săptămână peste două luni",
+    "Tg": "z",
+    "Ganze Woche im Monat": "Săptămâna întreagă în luna",
+    "Ganze Woche — noch nach der alten Regel gezählt (kein Tagesdetail; neu berechnen verteilt sie auf die Tage)": "Săptămâna întreagă — încă numărată după regula veche (fără detaliu pe zile; recalcularea o distribuie pe zile)",
+    "Vergleich Vorwoche": "Comparație cu săptămâna precedentă",
+    "Strecke(n) ohne Route — km ggf. unvollständig": "traseu(e) fără rută — km posibil incompleți",
+    "noch nicht berechnet": "încă necalculat",
+    "ganze Woche — alte Regel": "săptămână întreagă — regula veche",
+    "Tage in diesem Monat": "zile în această lună",
+    "Budget": "Buget",
+    "verbraucht": "consumat",
+    "Vergleich Vormonat": "Comparație cu luna precedentă",
+    "Dein Zugang wurde deaktiviert. Du kannst dich nicht mehr anmelden und verlierst alle Rechte, bis er wieder aktiviert wird.": "Accesul tău a fost dezactivat. Nu te mai poți autentifica și pierzi toate drepturile până la reactivare.",
+    "Dein Zugang wurde gelöscht. Du kannst dich nicht mehr anmelden, alle Rechte sind entzogen.": "Accesul tău a fost șters. Nu te mai poți autentifica, toate drepturile ți-au fost retrase.",
+    "geändert von": "modificat de",
+    "Die Aufgabe wird endgültig entfernt.": "Sarcina va fi ștearsă definitiv.",
+    "Der/die Auftraggeber:in wird über die Löschung benachrichtigt.": "Clientul va fi notificat despre ștergere.",
     "Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt": "Profil lipsă — închiderea lunii se face întotdeauna sub un profil",
     // 03.09.2026 — les 31 decisions de Wilfrid : chaines neuves rendues par les
     // agents d implementation, posees par la session.

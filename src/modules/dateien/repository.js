@@ -45,9 +45,26 @@ const _dateienRepositoryRoh = {
   async statusSetzen(dateiId, status, bearbeiter = "") {
     if (!dateiId || !status) return;
     const S = await sGet(DATEIEN_STATUS_KEY, {});
+    const vorher = (S[dateiId] && S[dateiId].status) || null;
     const neu = { ...S, [dateiId]: { status, ts: new Date().toISOString(), bearbeiter } };
     await sSet(DATEIEN_STATUS_KEY, neu);
     invalidateStatus();
+    // 03.09.2026 — n°158, dette des écritures muettes (banc SPUR A13, qui la
+    // nomme « dateien.statusSetzen »). Ce statut n'est PAS décoratif :
+    // « geloescht » retire la pièce de l'Eingang (soft-delete réversible),
+    // « archiviert » la sort du travail courant, et le Datencenter écrit par
+    // CETTE porte depuis le n°250 (`bearbStatusSetzen` délègue ici). Le voisin
+    // `fotoLoeschen` nomme son auteur depuis le 02.09 ; celle-ci ne disait
+    // toujours personne — la moitié muette du même magasin.
+    // Q20 : reposer le MÊME statut ne décide rien (double-clic, F5) — on ne
+    // journalise pas un no-op ; le magasin, lui, reste idempotent.
+    if (vorher !== status) {
+      try {
+        await logEreignis({ domaene: "dateien", aktion: "datei_status_" + status,
+          akteur: clean(bearbeiter) || null, ref: dateiId,
+          vorher, nachher: status, details: { dateiId, status } });
+      } catch { /* la trace ne défait pas une écriture déjà vraie */ }
+    }
     return neu;
   },
 
@@ -87,6 +104,28 @@ const _dateienRepositoryRoh = {
     const neu = { ...S, [baustelleKey]: liste };
     await sSet(BAUSTELLENFOTOS_KEY, neu);
     invalidateFotos();
+    // 03.09.2026 — n°158, dette des écritures muettes (banc SPUR). Le RETRAIT
+    // d'une photo nomme son auteur depuis le 02.09 ; le DÉPÔT, lui, écrivait
+    // le dossier de chantier sans une ligne au journal — l'autre moitié de la
+    // même paire. R21 A6 : « UN exemplaire ou deux versions NOMMÉES » — la
+    // seconde version se journalise donc SOUS SON NOM (`foto_aktualisiert`),
+    // avec ce qu'elle remplace.
+    // Q20 : le rejeu strictement identique (le double-clic de l'A6) ne décide
+    // rien — le magasin est idempotent, le journal aussi.
+    const unveraendert = !!alt && (alt.name || "") === eintrag.name
+      && (alt.note || "") === eintrag.note;
+    if (!unveraendert) {
+      const zeile = (f) => (f ? [f.name || "Foto", f.note || ""].filter(Boolean).join(" · ") : null);
+      try {
+        await logEreignis({ domaene: "dateien",
+          aktion: alt ? "foto_aktualisiert" : "foto_hinzugefuegt",
+          akteur: clean(eintrag.von) || null, ref: eintrag.id,
+          vorher: zeile(alt), nachher: zeile(eintrag),
+          dateien: [eintrag.fileId],
+          details: { baustelleKey, fileId: eintrag.fileId, name: eintrag.name,
+            note: eintrag.note, anzahl: liste.length } });
+      } catch { /* la trace ne défait pas une écriture déjà vraie */ }
+    }
     return neu;
   },
 
