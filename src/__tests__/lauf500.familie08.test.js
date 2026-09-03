@@ -359,14 +359,14 @@ describe("S196 · correction APRÈS Monatsabschluss", () => {
     expect(k.wirktAuf, "sans argent, le Lohn n'est pas touché").toEqual(["Statistik", "Verlauf"]);
   });
   it("le REPOSITORY refuse pour de vrai, pas seulement l'écran", async () => {
-    await abschlussRepository.schliessen({ monat: "2026-07", akteur: "GF" });
+    await abschlussRepository.schliessen({ rolle: "master", monat: "2026-07", akteur: "GF" });
     await expect(durchfuehrungRepository.setzen({ tag: "2026-07-12", name: "Anna",
       schichtKey: "b0:t3:p0", status: "durchgefuehrt", akteur: "Anna",
       rolle: "mitarbeiter", schichtDatum: "2026-07-12" }))
       .rejects.toThrow(/darf eine abgeschlossene Schicht nicht ändern/);
   });
   it("et le bon profil AVEC motif passe — la clôture n'est pas un mur", async () => {
-    await abschlussRepository.schliessen({ monat: "2026-07", akteur: "GF" });
+    await abschlussRepository.schliessen({ rolle: "master", monat: "2026-07", akteur: "GF" });
     await durchfuehrungRepository.setzen({ tag: "2026-07-12", name: "Anna",
       schichtKey: "b0:t3:p0", status: "durchgefuehrt", akteur: "EL", rolle: "einsatzleiter",
       notiz: "Stunden nachgetragen", schichtDatum: "2026-07-12" });
@@ -374,7 +374,7 @@ describe("S196 · correction APRÈS Monatsabschluss", () => {
     expect(statusVon(S, "2026-07-12", "Anna", "b0:t3:p0")).toBe("durchgefuehrt");
   });
   it("la correction tardive porte son NOM dans le Verlauf — elle est visible", async () => {
-    await abschlussRepository.schliessen({ monat: "2026-07", akteur: "GF" });
+    await abschlussRepository.schliessen({ rolle: "master", monat: "2026-07", akteur: "GF" });
     const k = await korrekturKontext({ schichtDatum: "2026-07-12", rolle: "einsatzleiter",
       notiz: "Stunden nachgetragen" });
     expect(k, "un mois clos donne toujours un contexte de correction").toBeTruthy();
@@ -390,7 +390,7 @@ describe("S196 · correction APRÈS Monatsabschluss", () => {
     expect(await korrekturKontext({ schichtDatum: "", rolle: "einsatzleiter" })).toBeNull();
   });
   it("le geste de MASSE saute les mois clos — et DIT lesquels", async () => {
-    await abschlussRepository.schliessen({ monat: "2026-07", akteur: "GF" });
+    await abschlussRepository.schliessen({ rolle: "master", monat: "2026-07", akteur: "GF" });
     const r = await durchfuehrungRepository.alleDurchgefuehrt({ tag: "2026-07-12",
       akteur: "EL", eintraege: [
         { name: "Anna", schichtKey: "b0:t3:p0", datum: "2026-07-12" },
@@ -404,40 +404,40 @@ describe("S196 · correction APRÈS Monatsabschluss", () => {
 
 describe("S197 · DOUBLE Abschluss", () => {
   it("fermer deux fois le même mois est refusé nommément", async () => {
-    await abschlussRepository.schliessen({ monat: "2026-07", akteur: "GF" });
-    await expect(abschlussRepository.schliessen({ monat: "2026-07", akteur: "GF" }))
+    await abschlussRepository.schliessen({ rolle: "master", monat: "2026-07", akteur: "GF" });
+    await expect(abschlussRepository.schliessen({ rolle: "master", monat: "2026-07", akteur: "GF" }))
       .rejects.toThrow(/bereits geschlossen/);
   });
   it("et le second essai ne double NI la photo NI l'historique", async () => {
-    await abschlussRepository.schliessen({ monat: "2026-07", akteur: "GF",
+    await abschlussRepository.schliessen({ rolle: "master", monat: "2026-07", akteur: "GF",
       schnappschuss: { monat: "2026-07", lohn: { brutto: 1000 } } });
     const avant = await abschlussRepository.fuerMonat("2026-07");
-    await abschlussRepository.schliessen({ monat: "2026-07", akteur: "GF" }).catch(() => {});
+    await abschlussRepository.schliessen({ rolle: "master", monat: "2026-07", akteur: "GF" }).catch(() => {});
     const apres = await abschlussRepository.fuerMonat("2026-07");
     expect(apres.verlauf, "un seul événement de clôture").toHaveLength(1);
     expect(apres.schnappschuss).toEqual(avant.schnappschuss);
   });
   it("rouvrir puis refermer laisse DEUX traces distinctes, pas une réécriture", async () => {
-    await abschlussRepository.schliessen({ monat: "2026-07", akteur: "GF" });
-    await abschlussRepository.oeffnen({ monat: "2026-07", akteur: "GF",
+    await abschlussRepository.schliessen({ rolle: "master", monat: "2026-07", akteur: "GF" });
+    await abschlussRepository.oeffnen({ rolle: "master", monat: "2026-07", akteur: "GF",
       grund: "Nachtrag Kunde" });
-    await abschlussRepository.schliessen({ monat: "2026-07", akteur: "GF" });
+    await abschlussRepository.schliessen({ rolle: "master", monat: "2026-07", akteur: "GF" });
     const a = await abschlussRepository.fuerMonat("2026-07");
     expect(a.verlauf.map((v) => v.aktion)).toEqual(["geschlossen", "geoeffnet", "geschlossen"]);
     expect(a.wiedergeoeffnetGrund, "la réouverture garde son motif").toBe("Nachtrag Kunde");
   });
   it("rouvrir SANS motif est refusé — on ne touche pas en silence à une paie versée", async () => {
-    await abschlussRepository.schliessen({ monat: "2026-07", akteur: "GF" });
-    await expect(abschlussRepository.oeffnen({ monat: "2026-07", akteur: "GF", grund: "  " }))
+    await abschlussRepository.schliessen({ rolle: "master", monat: "2026-07", akteur: "GF" });
+    await expect(abschlussRepository.oeffnen({ rolle: "master", monat: "2026-07", akteur: "GF", grund: "  " }))
       .rejects.toThrow(/Grund ist Pflicht/);
   });
   it("rouvrir un mois JAMAIS fermé n'invente pas une clôture", async () => {
-    await expect(abschlussRepository.oeffnen({ monat: "2026-07", akteur: "GF", grund: "x" }))
+    await expect(abschlussRepository.oeffnen({ rolle: "master", monat: "2026-07", akteur: "GF", grund: "x" }))
       .rejects.toThrow(/nicht geschlossen/);
   });
   it("un mois mal formé n'entre pas dans le magasin", async () => {
     expect(abschlussFehler({ monat: "Juli" })).toMatch(/JJJJ-MM/);
-    await expect(abschlussRepository.schliessen({ monat: "2026-7", akteur: "GF" }))
+    await expect(abschlussRepository.schliessen({ rolle: "master", monat: "2026-7", akteur: "GF" }))
       .rejects.toThrow();
   });
 });
@@ -526,23 +526,23 @@ describe("S200 · statut modifié APRÈS Lohn déjà calculé", () => {
     const snap = schnappschuss({ monat: "2026-07", lohnRes: { summe: { brutto: 100 } },
       pruefung: p });
     expect(snap.offenBeimSchliessen, "5 points restés ouverts, écrits noir sur blanc").toBe(5);
-    const a = await abschlussRepository.schliessen({ monat: "2026-07", akteur: "GF",
+    const a = await abschlussRepository.schliessen({ rolle: "master", monat: "2026-07", akteur: "GF",
       schnappschuss: snap, erzwungen: true, notiz: "Kunde drängt" });
     expect(a.erzwungen).toBe(true);
     expect(a.notiz).toBe("Kunde drängt");
     expect(a.verlauf[0].erzwungen).toBe(true);
   });
   it("après réouverture, la photo RESTE : c'est elle qui montre l'écart", async () => {
-    await abschlussRepository.schliessen({ monat: "2026-07", akteur: "GF",
+    await abschlussRepository.schliessen({ rolle: "master", monat: "2026-07", akteur: "GF",
       schnappschuss: { monat: "2026-07", lohn: { brutto: 24000, netMin: 38400 } } });
-    await abschlussRepository.oeffnen({ monat: "2026-07", akteur: "GF", grund: "Korrektur" });
+    await abschlussRepository.oeffnen({ rolle: "master", monat: "2026-07", akteur: "GF", grund: "Korrektur" });
     const a = await abschlussRepository.fuerMonat("2026-07");
     expect(a.status).toBe("offen");
     expect(a.schnappschuss.lohn.brutto, "sans la photo, l'écart serait invisible").toBe(24000);
   });
   it("un mois rouvert redevient modifiable — le verrou suit l'état, pas l'histoire", async () => {
-    await abschlussRepository.schliessen({ monat: "2026-07", akteur: "GF" });
-    await abschlussRepository.oeffnen({ monat: "2026-07", akteur: "GF", grund: "Korrektur" });
+    await abschlussRepository.schliessen({ rolle: "master", monat: "2026-07", akteur: "GF" });
+    await abschlussRepository.oeffnen({ rolle: "master", monat: "2026-07", akteur: "GF", grund: "Korrektur" });
     expect(await abschlussRepository.istGeschlossen("2026-07")).toBe(false);
     await durchfuehrungRepository.setzen({ tag: "2026-07-12", name: "Anna",
       schichtKey: "b0:t3:p0", status: "durchgefuehrt", akteur: "Anna", rolle: "mitarbeiter",

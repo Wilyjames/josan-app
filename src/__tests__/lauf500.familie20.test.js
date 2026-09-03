@@ -46,8 +46,8 @@ describe("S489 · DOUBLE TAP sur un bouton", () => {
   });
   it("deux clics SIMULTANÉS sur « Monat schließen » : une seule clôture", async () => {
     const res = await Promise.allSettled([
-      abschlussRepository.schliessen({ monat: "2026-07", akteur: "GF" }),
-      abschlussRepository.schliessen({ monat: "2026-07", akteur: "GF" }),
+      abschlussRepository.schliessen({ rolle: "master", monat: "2026-07", akteur: "GF" }),
+      abschlussRepository.schliessen({ rolle: "master", monat: "2026-07", akteur: "GF" }),
     ]);
     expect(res.filter((x) => x.status === "fulfilled")).toHaveLength(1);
     const a = await abschlussRepository.fuerMonat("2026-07");
@@ -311,7 +311,7 @@ describe("S482 · pièce jointe dans le Chat · S485 · tableau sur tablette", (
 describe("S500 · Durchführung RAPIDE sur le chantier — la dernière", () => {
   it("le geste de masse existe, et il DIT ce qu'il a sauté", async () => {
     const { durchfuehrungRepository } = await import("../modules/durchfuehrung/repository.js");
-    await abschlussRepository.schliessen({ monat: "2026-07", akteur: "GF" });
+    await abschlussRepository.schliessen({ rolle: "master", monat: "2026-07", akteur: "GF" });
     const r = await durchfuehrungRepository.alleDurchgefuehrt({ tag: "2026-07-12",
       akteur: "EL", eintraege: [
         { name: "Anna", schichtKey: "b0:t3:p0", datum: "2026-07-12" },

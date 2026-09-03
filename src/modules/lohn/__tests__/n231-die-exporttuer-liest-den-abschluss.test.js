@@ -138,7 +138,7 @@ describe("n231 UNIT — abschlussVermerk : nommer l'état du mois, ou se taire",
 describe("n231 KETTE — du dépôt de clôture jusqu'aux deux fichiers du Steuerberater", () => {
   it("CLÔTURE → PAIE : un mois fermé par le VRAI dépôt se retrouve nommé dans les deux portes", async () => {
     const avant = lohnMonat(20);                                  // 200,00 €
-    await abschlussRepository.schliessen({
+    await abschlussRepository.schliessen({ rolle: "master",
       monat: MONAT, akteur: "P-TEST48", schnappschuss: schnappschuss({ monat: MONAT, lohnRes: avant }) });
     const satz = await abschlussRepository.fuerMonat(MONAT);
     expect(satz.status).toBe("geschlossen");
@@ -168,7 +168,7 @@ describe("n231 KETTE — du dépôt de clôture jusqu'aux deux fichiers du Steue
 
   it("PAIE → CLÔTURE : le fichier cite le MÊME écart que l'écran, au centime", async () => {
     const avant = lohnMonat(20);
-    await abschlussRepository.schliessen({
+    await abschlussRepository.schliessen({ rolle: "master",
       monat: MONAT, akteur: "P-TEST48", schnappschuss: schnappschuss({ monat: MONAT, lohnRes: avant }) });
     const satz = await abschlussRepository.fuerMonat(MONAT);
     const apres = lohnMonat(30);
@@ -189,7 +189,7 @@ describe("n231 KETTE — du dépôt de clôture jusqu'aux deux fichiers du Steue
   });
 
   it("l'export ne RÉÉCRIT rien : les montants restent ceux du calcul vivant", async () => {
-    await abschlussRepository.schliessen({
+    await abschlussRepository.schliessen({ rolle: "master",
       monat: MONAT, akteur: "P-TEST48", schnappschuss: schnappschuss({ monat: MONAT, lohnRes: lohnMonat(20) }) });
     const satz = await abschlussRepository.fuerMonat(MONAT);
     const apres = lohnMonat(30);
@@ -222,9 +222,9 @@ describe("n231 KETTE — du dépôt de clôture jusqu'aux deux fichiers du Steue
     // (c) un mois rouvert par le VRAI dépôt, motif exigé : le fichier NOMME
     //     qu'il est redevenu ouvert, et cesse de le comparer à une photo que
     //     l'écran ne présente plus. Ni plus ni moins que l'écran.
-    await abschlussRepository.schliessen({
+    await abschlussRepository.schliessen({ rolle: "master",
       monat: MONAT, akteur: "P-TEST48", schnappschuss: schnappschuss({ monat: MONAT, lohnRes: res }) });
-    await abschlussRepository.oeffnen({
+    await abschlussRepository.oeffnen({ rolle: "master",
       monat: MONAT, akteur: "P-TEST48", grund: "P-TEST48 — sol rendu apres la clause F" });
     const rouvert = await abschlussRepository.fuerMonat(MONAT);
     expect(rouvert.status).toBe("offen");
@@ -234,7 +234,7 @@ describe("n231 KETTE — du dépôt de clôture jusqu'aux deux fichiers du Steue
   });
 
   it("un export reste une LECTURE : deux appels de suite donnent le même fichier", async () => {
-    await abschlussRepository.schliessen({
+    await abschlussRepository.schliessen({ rolle: "master",
       monat: MONAT, akteur: "P-TEST48", schnappschuss: schnappschuss({ monat: MONAT, lohnRes: lohnMonat(20) }) });
     const satz = await abschlussRepository.fuerMonat(MONAT);
     const res = lohnMonat(30);

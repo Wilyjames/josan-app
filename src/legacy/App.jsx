@@ -44,7 +44,7 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 // et la PORTE y est un argument obligatoire — deux ecrans ne peuvent plus
 // ecrire le meme fichier pour le meme mois.
 import { lohnDateiname } from "../lib/export/brand.js";
-import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin } from "../lib/roles.js";
+import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, unentziehbar } from "../lib/roles.js";
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, netMinutes, maByName, rateFor, zusatzFuer, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS } from "../lib/lohn.js";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
@@ -9144,7 +9144,9 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
             <td><b>{SCHREIB_BEREICHE[b].label}</b></td>
             <td><div style={{display:"flex",flexWrap:"wrap",gap:8}}>{["master",...DROLE_ORDER].map(r=>(
               <label key={r} className="lbl" style={{display:"flex",gap:4,alignItems:"center",margin:0}}>
-                <input type="checkbox" disabled={r==="master"} checked={aktiv.includes(r)}
+                {/* Q9 (03.09, Wilfrid) : les profils qui changent les droits gardent
+                    le leur la ou le standard les porte — plus seulement l Administrator. */}
+                <input type="checkbox" disabled={unentziehbar(b).includes(r)} checked={aktiv.includes(r)}
                   onChange={e=>rechtUmschalten(b,r,e.target.checked)}/>
                 <span>{DROLE_LABEL[r]||r}</span></label>))}</div></td>
             <td>{eigen&&<button className="linkbtn" onClick={()=>rechteStandard(b)}>{tt("Standard")}</button>}</td></tr>);})}

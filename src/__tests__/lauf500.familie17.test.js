@@ -145,7 +145,7 @@ describe("S408 · le Projektmanager décide-t-il son PROPRE Nachtrag ?", () => {
 
 describe("S415 · action CACHÉE mais repository appelable", () => {
   it("la Durchführung d'un mois clos est refusée AU REPOSITORY, pas à l'écran", async () => {
-    await abschlussRepository.schliessen({ monat: "2026-07", akteur: "GF" });
+    await abschlussRepository.schliessen({ rolle: "master", monat: "2026-07", akteur: "GF" });
     await expect(durchfuehrungRepository.setzen({ tag: "2026-07-12", name: "Anna",
       schichtKey: "b0:t3:p0", status: "durchgefuehrt", akteur: "Anna",
       rolle: "mitarbeiter", schichtDatum: "2026-07-12" }))
@@ -261,7 +261,7 @@ describe("S423 · Demo écrit vers Prod — ÉTANCHÉITÉ", () => {
 
 describe("S425 · action critique SANS entrée Verlauf — AUDITABILITÉ", () => {
   it("une correction sur mois clos écrit une trace NOMMÉE", async () => {
-    await abschlussRepository.schliessen({ monat: "2026-07", akteur: "GF" });
+    await abschlussRepository.schliessen({ rolle: "master", monat: "2026-07", akteur: "GF" });
     await durchfuehrungRepository.setzen({ tag: "2026-07-12", name: "Anna",
       schichtKey: "b0:t3:p0", status: "durchgefuehrt", akteur: "EL",
       rolle: "einsatzleiter", notiz: "Stunden nachgetragen", schichtDatum: "2026-07-12" });
@@ -274,8 +274,8 @@ describe("S425 · action critique SANS entrée Verlauf — AUDITABILITÉ", () =>
       .toBe("nachtrag");
   });
   it("la clôture et la réouverture d'un mois laissent chacune leur trace", async () => {
-    await abschlussRepository.schliessen({ monat: "2026-07", akteur: "GF" });
-    await abschlussRepository.oeffnen({ monat: "2026-07", akteur: "GF",
+    await abschlussRepository.schliessen({ rolle: "master", monat: "2026-07", akteur: "GF" });
+    await abschlussRepository.oeffnen({ rolle: "master", monat: "2026-07", akteur: "GF",
       grund: "Nachtrag Kunde" });
     const a = await abschlussRepository.fuerMonat("2026-07");
     expect(a.verlauf.map((v) => v.aktion)).toEqual(["geschlossen", "geoeffnet"]);

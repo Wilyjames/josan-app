@@ -14,6 +14,7 @@ import { tt } from "../../../i18n.js";
 import { euro, euroOderStrich } from "../../../lib/format.js";
 import { C } from "../../../styles.js";
 import { rechteDienst } from "../../../lib/dienste.js";
+import { DROLE_LABEL } from "../../../lib/roles.js";
 import { abschlussRepository } from "../repository.js";
 import { schnappschuss, abweichungZumSchnappschuss } from "../logic.js";
 
@@ -31,6 +32,13 @@ const ZIEL = {
   ln: { view: "ln", wo: "Leistungsnachweise" },
   kosten: { view: "statzuord", wo: "Kosten-Zuordnung" },
 };
+
+// 03.09.2026 — WILFRID TRANCHE (Q30). La trace de cloture nommait DEUX profils
+// en dur : « Lohnbuchhaltung » si le profil etait lohn, « Geschaeftsfuehrung »
+// sinon. Depuis que la matrice est reglable, d autres profils franchissent la
+// porte — et le journal les rangeait tous sous un nom qui n etait pas le leur.
+// La table des libelles en connait quatorze : on ecrit celui qui a agi.
+const akteurName = (drole) => tt(DROLE_LABEL[drole] || "Geschäftsführung");
 
 export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, drole, toast, goto,
   // 02.09.2026 — decision de Wilfrid, les 245 : la surcharge de la matrice
@@ -72,7 +80,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
     setBusy(true);
     try {
       await abschlussRepository.schliessen({
-        monat, akteur: tt(drole === "lohn" ? "Lohnbuchhaltung" : "Geschäftsführung"), rolle: drole,
+        monat, akteur: akteurName(drole), rolle: drole,
         schreibRechte,
         erzwungen, schnappschuss: schnappschuss({ monat, lohnRes, pruefung }),
       });
@@ -86,7 +94,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
     setBusy(true);
     try {
       await abschlussRepository.oeffnen({ monat, grund, rolle: drole, schreibRechte,
-        akteur: tt(drole === "lohn" ? "Lohnbuchhaltung" : "Geschäftsführung") });
+        akteur: akteurName(drole) });
       toast && toast(tt("Monat wieder geöffnet"));
       setOeffnenOffen(false); setGrund("");
       laden();

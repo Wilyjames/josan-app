@@ -93,7 +93,7 @@ describe("n°62 · mois OUVERT — le constat ordinaire entre AUSSI au Verlauf",
 
 describe("n°62 · mois CLOS — la correction garde son nom (pas de régression)", () => {
   it("une correction sur mois clos reste `korrektur_`, pas `durchfuehrung_`", async () => {
-    await abschlussRepository.schliessen({ monat: "2026-08", akteur: "Lohnbuchhaltung",
+    await abschlussRepository.schliessen({ rolle: "master", monat: "2026-08", akteur: "Lohnbuchhaltung",
       schnappschuss: { lohn: { brutto: 1000 } } });
     await durchfuehrungRepository.setzen({ ...basis, status: "nicht_durchgefuehrt",
       grundId: "nicht_erschienen", rolle: "einsatzleiter",
@@ -112,7 +112,7 @@ describe("n°62 · la règle est la même pour les deux chemins", () => {
     expect((await durch()).length, "mois ouvert").toBe(1);
 
     for (const k of Object.keys(MEM)) delete MEM[k];
-    await abschlussRepository.schliessen({ monat: "2026-08", akteur: "Lohnbuchhaltung",
+    await abschlussRepository.schliessen({ rolle: "master", monat: "2026-08", akteur: "Lohnbuchhaltung",
       schnappschuss: { lohn: { brutto: 1000 } } });
     await durchfuehrungRepository.setzen({ ...basis, status: "durchgefuehrt",
       rolle: "einsatzleiter", notiz: "war doch da" });

@@ -786,6 +786,13 @@ const kv = {
     // déclarait. S'il ne déclarait rien, le justificatif restait orphelin pour
     // toujours — approuvé, payé, et rangé nulle part. L'approbation le range
     // maintenant elle-même, depuis la Schicht de sa demande.
+    // Q7 (03.09) : le controle du ticket fixe le montant qui compte — il se lit
+    // au Verlauf avec le montant retenu et la correction qui en decoule.
+    await logEreignis({ domaene: "kraftstoff", aktion: "tankbeleg_geprueft",
+      ref: belegId, vorher: b.status || null, nachher: "geprueft",
+      details: { mitarbeiter: a.maId, betrag: euro(final), gesendet: euro(b.betragGesendet),
+        korrektur: delta !== 0 ? euro(delta) : null, ocrUebernommen: !!ocrUebernommen,
+        wer: bearbeiter || null } });
     const zugeordnet = await belegAutoZuordnen(b, a, bearbeiter);
     return { belegId, betragFinal: final, differenz: rund2(final - b.betragGesendet),
       korrektur: delta, zugeordnet };
@@ -864,6 +871,18 @@ const kv = {
       titel: "Lohnabzug bestätigt",
       text: `${alt.maName || alt.maId}: ${euro(betrag)} abgezogen — Konto auf 0.`,
       ziel: { view: "fuel" } });
+    // 03.09.2026 — WILFRID TRANCHE (Q7). Les quatre décisions d'argent de ce
+    // module étaient MUETTES : la retenue sur salaire se décidait, s'appliquait,
+    // et le Verlauf de la maison n'en savait rien. Le cahier §1 n'exige que
+    // « ancien et nouveau statut, motif » ; la décision ajoute LE MONTANT, parce
+    // qu'une retenue sans son chiffre ne se relit pas : on saurait qu'on a coupé,
+    // jamais combien. Le montant écrit est celui RÉELLEMENT retenu, plafonné à la
+    // dette, jamais celui qui avait été proposé.
+    await logEreignis({ domaene: "kraftstoff", aktion: "lohnabzug_bestaetigt",
+      ref: id, vorher: alt.status, nachher: neu.status,
+      details: { mitarbeiter: alt.maName || alt.maId, betrag: euro(betrag),
+        gekuerzt: betrag < alt.betrag ? euro(alt.betrag) : null,
+        monat: neu.monat, grund: alt.grund, wer: bearbeiter || null } });
     return { lohnabzug: neu, ausgleich, saldo: saldoAus(
       [...S.bewegungen, ausgleich].filter((b) => b.maId === alt.maId)) };
   },
@@ -900,6 +919,12 @@ const kv = {
       titel: "Lohnabzug abgelehnt",
       text: `${alt.maName || alt.maId}: ${euro(alt.betrag)} NICHT abgezogen${neu.abgelehntGrund ? " — " + neu.abgelehntGrund : ""}. Die Differenz bleibt offen.`,
       ziel: { view: "fuel" } });
+    // Q7 (03.09) : la décision d'argent laisse sa trace, avec son montant.
+    await logEreignis({ domaene: "kraftstoff", aktion: "lohnabzug_abgelehnt",
+      ref: id, vorher: alt.status, nachher: neu.status,
+      details: { mitarbeiter: alt.maName || alt.maId, betrag: euro(alt.betrag),
+        monat: alt.monat, grund: alt.grund,
+        ablehnungsgrund: neu.abgelehntGrund, wer: bearbeiter || null } });
     return neu;
   },
 
@@ -928,6 +953,11 @@ const kv = {
         ? "Dein offener Kraftstoff-Saldo darf jetzt mit dem Lohn verrechnet werden."
         : "Dein Kraftstoff-Saldo wird nicht mehr mit dem Lohn verrechnet.",
       ziel: { tab: "antr", bereich: "kraftstoff" } });
+    // Q7 (03.09) : la levee ou le retrait du droit de compenser touche le
+    // salaire — elle se lit au Verlauf, avec le solde en jeu.
+    await logEreignis({ domaene: "kraftstoff", aktion: "aufrechnung_freigeschaltet",
+      ref: maId, vorher: null, nachher: an ? "frei" : "gesperrt",
+      details: { saldo: euro(saldoAus(S.bewegungen.filter((b) => b.maId === maId))) } });
     return { maId, aufrechnungFreigeschaltet: !!an,
       saldo: saldoAus(S.bewegungen.filter((b) => b.maId === maId)) };
   },

@@ -92,7 +92,7 @@ describe("La photo — le vrai contenu d'une clôture", () => {
 
 describe("Fermer, et rouvrir", () => {
   it("fermer fige le mois, avec le nom et la date", async () => {
-    const a = await abschlussRepository.schliessen({
+    const a = await abschlussRepository.schliessen({ rolle: "master",
       monat: MONAT, schnappschuss: schnappschuss({ monat: MONAT, lohnRes: lohnRes(45000) }),
       akteur: "Lohnbuchhaltung" });
     expect(a.status).toBe("geschlossen");
@@ -102,26 +102,26 @@ describe("Fermer, et rouvrir", () => {
   });
 
   it("on ne ferme pas deux fois", async () => {
-    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Lohn" });
-    await expect(abschlussRepository.schliessen({ monat: MONAT, akteur: "Lohn" }))
+    await abschlussRepository.schliessen({ rolle: "master", monat: MONAT, akteur: "Lohn" });
+    await expect(abschlussRepository.schliessen({ rolle: "master", monat: MONAT, akteur: "Lohn" }))
       .rejects.toThrow(/bereits geschlossen/);
   });
 
   it("rouvrir EXIGE un motif — on ne rouvre pas en silence", async () => {
     // Rouvrir, c'est toucher à des chiffres sur lesquels quelqu'un s'est déjà
     // appuyé : une paie versée, une facture partie.
-    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Lohn" });
-    await expect(abschlussRepository.oeffnen({ monat: MONAT, akteur: "Chefin" }))
+    await abschlussRepository.schliessen({ rolle: "master", monat: MONAT, akteur: "Lohn" });
+    await expect(abschlussRepository.oeffnen({ rolle: "master", monat: MONAT, akteur: "Chefin" }))
       .rejects.toThrow(/Grund/);
   });
 
   it("rouvrir NE DÉTRUIT PAS la photo — sinon la clôture ne servirait à rien", async () => {
     // Si rouvrir effaçait la photo, il suffirait de rouvrir pour faire
     // disparaître le passé. La photo reste : elle devient la preuve.
-    await abschlussRepository.schliessen({
+    await abschlussRepository.schliessen({ rolle: "master",
       monat: MONAT, schnappschuss: schnappschuss({ monat: MONAT, lohnRes: lohnRes(45000) }),
       akteur: "Lohn" });
-    const a = await abschlussRepository.oeffnen({
+    const a = await abschlussRepository.oeffnen({ rolle: "master",
       monat: MONAT, grund: "Krankmeldung nachgereicht", akteur: "Chefin" });
     expect(a.status).toBe("offen");
     expect(a.schnappschuss.lohn.brutto, "la photo tient").toBe(45000);
@@ -129,35 +129,35 @@ describe("Fermer, et rouvrir", () => {
   });
 
   it("chaque ouverture et fermeture laisse une trace", async () => {
-    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Lohn" });
-    await abschlussRepository.oeffnen({ monat: MONAT, grund: "Korrektur", akteur: "Chefin" });
-    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Lohn" });
+    await abschlussRepository.schliessen({ rolle: "master", monat: MONAT, akteur: "Lohn" });
+    await abschlussRepository.oeffnen({ rolle: "master", monat: MONAT, grund: "Korrektur", akteur: "Chefin" });
+    await abschlussRepository.schliessen({ rolle: "master", monat: MONAT, akteur: "Lohn" });
     const a = await abschlussRepository.fuerMonat(MONAT);
     expect(a.verlauf.map((v) => v.aktion),
       "on peut relire toute l'histoire du mois").toEqual(["geschlossen", "geoeffnet", "geschlossen"]);
   });
 
   it("une clôture forcée est marquée comme telle", async () => {
-    const a = await abschlussRepository.schliessen({ monat: MONAT, akteur: "Chefin", erzwungen: true,
+    const a = await abschlussRepository.schliessen({ rolle: "master", monat: MONAT, akteur: "Chefin", erzwungen: true,
       notiz: "Steuerberater braucht die Zahlen heute" });
     expect(a.erzwungen, "on ferme quand même — mais on l'écrit").toBe(true);
     expect(a.notiz).toContain("Steuerberater");
   });
 
   it("un mois mal formé est refusé", async () => {
-    await expect(abschlussRepository.schliessen({ monat: "juillet", akteur: "Lohn" }))
+    await expect(abschlussRepository.schliessen({ rolle: "master", monat: "juillet", akteur: "Lohn" }))
       .rejects.toThrow(/Monat/);
   });
 
   it("rouvrir un mois jamais fermé ne fait rien de dangereux", async () => {
-    await expect(abschlussRepository.oeffnen({ monat: MONAT, grund: "x", akteur: "Chefin" }))
+    await expect(abschlussRepository.oeffnen({ rolle: "master", monat: MONAT, grund: "x", akteur: "Chefin" }))
       .rejects.toThrow(/nicht geschlossen/);
   });
 
   it("deux clôtures lancées EN MÊME TEMPS n'en produisent qu'une", async () => {
     const r = await Promise.allSettled([
-      abschlussRepository.schliessen({ monat: MONAT, akteur: "A" }),
-      abschlussRepository.schliessen({ monat: MONAT, akteur: "B" }),
+      abschlussRepository.schliessen({ rolle: "master", monat: MONAT, akteur: "A" }),
+      abschlussRepository.schliessen({ rolle: "master", monat: MONAT, akteur: "B" }),
     ]);
     expect(r.filter((x) => x.status === "fulfilled"), "une seule passe").toHaveLength(1);
     const a = await abschlussRepository.fuerMonat(MONAT);

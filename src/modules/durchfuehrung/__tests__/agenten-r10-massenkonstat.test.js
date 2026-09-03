@@ -185,7 +185,7 @@ describe("R10 · A5/A12 — les bords du geste de masse (SAIN)", () => {
   });
 
   it("un mois CLOS sort du lot, et on DIT lesquelles — §5.2 tenu", async () => {
-    await abschlussRepository.schliessen({ monat: "2026-08", akteur: "Lohnbuchhaltung",
+    await abschlussRepository.schliessen({ rolle: "master", monat: "2026-08", akteur: "Lohnbuchhaltung",
       schnappschuss: { lohn: { brutto: 1000 } } });
     const res = await durchfuehrungRepository.alleDurchgefuehrt({
       tag: TAG, eintraege: drei, akteur: "Einsatzleitung" });

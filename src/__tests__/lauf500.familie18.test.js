@@ -110,14 +110,14 @@ describe("S426/S427 · pas de clôture SILENCIEUSE", () => {
       pruefung: p });
     expect(snap.offenBeimSchliessen, "la clôture dit ce qu'elle laisse derrière elle")
       .toBe(5);
-    const a = await abschlussRepository.schliessen({ monat: "2026-07", akteur: "GF",
+    const a = await abschlussRepository.schliessen({ rolle: "master", monat: "2026-07", akteur: "GF",
       schnappschuss: snap, erzwungen: true, notiz: "Kunde drängt" });
     expect(a.erzwungen).toBe(true);
     expect(a.notiz).toBe("Kunde drängt");
     expect(a.verlauf[0].erzwungen, "et l'histoire garde le forçage").toBe(true);
   });
   it("une clôture PROPRE n'est pas marquée forcée", async () => {
-    const a = await abschlussRepository.schliessen({ monat: "2026-07", akteur: "GF",
+    const a = await abschlussRepository.schliessen({ rolle: "master", monat: "2026-07", akteur: "GF",
       schnappschuss: schnappschuss({ monat: "2026-07",
         lohnRes: { summe: { brutto: 24000 } },
         pruefung: abschlussPruefung({ monat: "2026-07", einsaetze: [] }) }) });
@@ -262,9 +262,9 @@ describe("S445 · correction APRÈS clôture — traçable et RECALCULÉE", () =
     expect(e.auffaellig).toBe(true);
   });
   it("la photo SURVIT à une réouverture — sans elle, l'écart serait invisible", async () => {
-    await abschlussRepository.schliessen({ monat: "2026-07", akteur: "GF",
+    await abschlussRepository.schliessen({ rolle: "master", monat: "2026-07", akteur: "GF",
       schnappschuss: { monat: "2026-07", lohn: { brutto: 24000, netMin: 38400 } } });
-    await abschlussRepository.oeffnen({ monat: "2026-07", akteur: "GF",
+    await abschlussRepository.oeffnen({ rolle: "master", monat: "2026-07", akteur: "GF",
       grund: "Nachtrag Kunde" });
     const a = await abschlussRepository.fuerMonat("2026-07");
     expect(a.status).toBe("offen");
@@ -272,10 +272,10 @@ describe("S445 · correction APRÈS clôture — traçable et RECALCULÉE", () =
     expect(a.wiedergeoeffnetGrund).toBe("Nachtrag Kunde");
   });
   it("refermer ne perd NI la photo NI le motif de la réouverture", async () => {
-    await abschlussRepository.schliessen({ monat: "2026-07", akteur: "GF",
+    await abschlussRepository.schliessen({ rolle: "master", monat: "2026-07", akteur: "GF",
       schnappschuss: { monat: "2026-07", lohn: { brutto: 24000 } } });
-    await abschlussRepository.oeffnen({ monat: "2026-07", akteur: "GF", grund: "Korrektur" });
-    await abschlussRepository.schliessen({ monat: "2026-07", akteur: "GF",
+    await abschlussRepository.oeffnen({ rolle: "master", monat: "2026-07", akteur: "GF", grund: "Korrektur" });
+    await abschlussRepository.schliessen({ rolle: "master", monat: "2026-07", akteur: "GF",
       schnappschuss: { monat: "2026-07", lohn: { brutto: 24500 } } });
     const a = await abschlussRepository.fuerMonat("2026-07");
     expect(a.schnappschuss.lohn.brutto, "la nouvelle photo remplace l'ancienne").toBe(24500);

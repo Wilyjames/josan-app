@@ -284,7 +284,7 @@ describe("S050 · modification depuis un profil NON AUTORISÉ", () => {
   });
   it("SOLL : le REPOSITORY refuse pour de vrai sur un mois clos", async () => {
     const { abschlussRepository } = await import("../modules/abschluss/repository.js");
-    await abschlussRepository.schliessen({ monat: "2026-07", akteur: "GF" });
+    await abschlussRepository.schliessen({ rolle: "master", monat: "2026-07", akteur: "GF" });
     await expect(durchfuehrungRepository.setzen({ tag: "KW28", name: "Anna",
       schichtKey: "b0:t0:p0", status: "durchgefuehrt", akteur: "Anna",
       rolle: "mitarbeiter", schichtDatum: "2026-07-12" }),
@@ -297,7 +297,7 @@ describe("S050 · modification depuis un profil NON AUTORISÉ", () => {
   });
   it("SOLL ⑨ : ce qui est autorisé laisse une TRACE nommée", async () => {
     const { abschlussRepository } = await import("../modules/abschluss/repository.js");
-    await abschlussRepository.schliessen({ monat: "2026-07", akteur: "GF" });
+    await abschlussRepository.schliessen({ rolle: "master", monat: "2026-07", akteur: "GF" });
     await durchfuehrungRepository.setzen({ tag: "KW28", name: "Anna",
       schichtKey: "b0:t0:p0", status: "durchgefuehrt", akteur: "EL",
       rolle: "einsatzleiter", notiz: "nachgetragen", schichtDatum: "2026-07-12" });

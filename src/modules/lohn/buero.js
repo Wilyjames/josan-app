@@ -63,7 +63,12 @@ const monatFehler = (monat) => {
 // figeait la paie du bureau de l'autre. Il lit désormais la même surcharge, et
 // son refus NOMME la liste effective au lieu de réciter trois noms en dur —
 // un refus qui ment sur les profils autorisés envoie chercher le mauvais.
-const rolleFehler = (rolle, schreibRechte) => (rolle && !darfSchreiben("abschluss", rolle, schreibRechte)
+// 03.09.2026 — WILFRID TRANCHE (Q26) : la garde ferme aux DEUX verrous d un
+// coup. Le mois du bureau fige la meme matiere que celui du chantier ; un
+// appelant sans profil ne le fige plus.
+const rolleFehler = (rolle, schreibRechte) => (!rolle
+  ? "Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt"
+  : !darfSchreiben("abschluss", rolle, schreibRechte)
   ? "Nur " + schreibRollen("abschluss", schreibRechte).map((r) => DROLE_LABEL[r] || r).join(", ")
     + " schliessen einen Monat" : null);
 

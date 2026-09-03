@@ -60,6 +60,14 @@ export async function globalDemoAktivieren(akteur, rolle) {
   //  réelle pendant que le drapeau SERVEUR dit « démo » (c'est le défaut A7,
   //  refermé plus bas dans `globalDemoDeaktivieren`).
   // ============================================================
+  // 03.09.2026 — WILFRID TRANCHE (Q2). Le second clic NE REFAIT RIEN tant que
+  // le drapeau DURABLE dit deja « aktiv » : la demo en cours continue, ce qui a
+  // ete saisi dedans survit, et une seule trace part au journal reel. Le
+  // drapeau lu est celui du SERVEUR, pas le local : c est lui qui dit ce que
+  // voient les autres. Le geste devient idempotent — recliquer sur un ecran qui
+  // n a pas encore repondu ne detruit plus le monde parallele.
+  const durable = await globalDemoStatus();
+  if (durable && durable.aktiv) return { kopiert: 0, schonAktiv: true, seit: durable.ts || null };
   const warSchonDemo = istGlobalDemo();
   setGlobalDemo(false);
   try {

@@ -96,8 +96,8 @@ describe("R05 A13 — poser et lever un verrou n'ecrit rien au Verlauf global", 
   });
 
   it("le verrou tient tout de meme SON journal local : qui, quand, pourquoi", async () => {
-    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Chefin" });
-    await abschlussRepository.oeffnen({ monat: MONAT, akteur: "Lohn", grund: "Korrektur AZK" });
+    await abschlussRepository.schliessen({ rolle: "master", monat: MONAT, akteur: "Chefin" });
+    await abschlussRepository.oeffnen({ rolle: "master", monat: MONAT, akteur: "Lohn", grund: "Korrektur AZK" });
     const a = await abschlussRepository.fuerMonat(MONAT);
     expect(a.verlauf.map((v) => v.aktion)).toEqual(["geschlossen", "geoeffnet"]);
     expect(a.verlauf[1].grund).toBe("Korrektur AZK");
@@ -125,7 +125,7 @@ describe("R05 A12 — le mois du verrou n'est pas verifie comme un mois", () => 
     // decembre. Le verrou se pose sur « 2026-13 », il n'apparait sur aucun
     // ecran de mois (il n'y a pas de treizieme mois a afficher), et decembre
     // — le vrai — reste ouvert. Un verrou qu'on ne voit pas est pire qu'aucun.
-    await expect(abschlussRepository.schliessen({ monat: "2026-13", akteur: "Chefin" }))
+    await expect(abschlussRepository.schliessen({ rolle: "master", monat: "2026-13", akteur: "Chefin" }))
       .rejects.toThrow();
   });
 
@@ -134,7 +134,7 @@ describe("R05 A12 — le mois du verrou n'est pas verifie comme un mois", () => 
     // il se relit ». Repare a la racine (logic.js, `istMonat`) : le verrou est
     // refuse a la pose, donc il n'y a rien a relire — et decembre, le vrai,
     // reste le seul mois qu'on puisse fermer.
-    await expect(abschlussRepository.schliessen({ monat: "2026-13", akteur: "Chefin" }))
+    await expect(abschlussRepository.schliessen({ rolle: "master", monat: "2026-13", akteur: "Chefin" }))
       .rejects.toThrow(/Monat fehlt/);
     expect(await abschlussRepository.istGeschlossen("2026-13")).toBe(false);
   });
@@ -144,7 +144,7 @@ describe("R05 A12 — le mois du verrou n'est pas verifie comme un mois", () => 
     // trente-six ans d'ici. Toute correction de ce mois sera refusee par
     // durchfuehrung/repository.js (korrekturKontext), et personne n'ira
     // chercher le verrou la-bas.
-    await expect(abschlussRepository.schliessen({ monat: "2062-08", akteur: "Chefin" }))
+    await expect(abschlussRepository.schliessen({ rolle: "master", monat: "2062-08", akteur: "Chefin" }))
       .rejects.toThrow();
   });
 
@@ -152,10 +152,10 @@ describe("R05 A12 — le mois du verrou n'est pas verifie comme un mois", () => 
     // REGLE de Wilfrid (02.09.2026) : un mois FUTUR ne se ferme pas. Les deux
     // mois de ce passage d'annee sont donc pris DERRIERE nous — le fait
     // mesure reste le meme : deux verrous voisins ne se confondent pas.
-    await abschlussRepository.schliessen({ monat: "2025-12", akteur: "Chefin" });
+    await abschlussRepository.schliessen({ rolle: "master", monat: "2025-12", akteur: "Chefin" });
     expect(await abschlussRepository.istGeschlossen("2025-12")).toBe(true);
     expect(await abschlussRepository.istGeschlossen("2026-01"), "janvier reste ouvert").toBe(false);
-    await abschlussRepository.schliessen({ monat: "2026-01", akteur: "Chefin" });
+    await abschlussRepository.schliessen({ rolle: "master", monat: "2026-01", akteur: "Chefin" });
     const tout = await abschlussRepository.list();
     expect(Object.keys(tout).sort()).toEqual(["2025-12", "2026-01"]);
   });
@@ -163,7 +163,7 @@ describe("R05 A12 — le mois du verrou n'est pas verifie comme un mois", () => 
   it("REGLE (Q15) — le mois COURANT, lui, se ferme : c'est l'autre moitie de la decision", async () => {
     const d = new Date();
     const jetzt = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
-    const a = await abschlussRepository.schliessen({ monat: jetzt, akteur: "Chefin" });
+    const a = await abschlussRepository.schliessen({ rolle: "master", monat: jetzt, akteur: "Chefin" });
     expect(a.status).toBe("geschlossen");
   });
 });
@@ -179,13 +179,13 @@ describe("R05 A2/A11 — la photo, ce que la re-cloture lui fait", () => {
   // (`schnappschuss || (alt && alt.schnappschuss) || null`) : ces deux
   // mesures-ci sont donc redevenues des `it` ordinaires.
   it("refermer sans photo n'efface pas celle qu'on avait arretee", async () => {
-    await abschlussRepository.schliessen({
+    await abschlussRepository.schliessen({ rolle: "master",
       monat: MONAT, akteur: "Chefin", schnappschuss: schnappschuss({ monat: MONAT, lohnRes: lohnRes(709.29) }),
     });
-    await abschlussRepository.oeffnen({ monat: MONAT, akteur: "Lohn", grund: "Abzug korrigiert" });
+    await abschlussRepository.oeffnen({ rolle: "master", monat: MONAT, akteur: "Lohn", grund: "Abzug korrigiert" });
     // Un appelant qui ne fournit pas de photo : un script, une porte legacy,
     // une reprise apres panne. Rien dans la signature ne l'en empeche.
-    const apres = await abschlussRepository.schliessen({ monat: MONAT, akteur: "Chefin" });
+    const apres = await abschlussRepository.schliessen({ rolle: "master", monat: MONAT, akteur: "Chefin" });
     expect(apres.schnappschuss, "les 709,29 EUR arretes en aout ne se perdent pas").not.toBeNull();
   });
 
@@ -200,17 +200,17 @@ describe("R05 A2/A11 — la photo, ce que la re-cloture lui fait", () => {
   // au-dessus : un drapeau nu ne DETRUIT plus la photo d'avant. On fixe donc
   // le comportement juste : le verrou nu est accepte, et il n'efface rien.
   it("un verrou pose SANS photo est accepte — mais il n'efface plus rien", async () => {
-    const a = await abschlussRepository.schliessen({ monat: MONAT, akteur: "Chefin" });
+    const a = await abschlussRepository.schliessen({ rolle: "master", monat: MONAT, akteur: "Chefin" });
     expect(a.status).toBe("geschlossen");
     expect(a.schnappschuss, "aucune photo n'existait : il n'y a rien a heriter").toBeNull();
   });
 
   it("CONSEQUENCE MESUREE — apres la re-cloture nue, le fichier sait dire d'ou l'on vient", async () => {
-    await abschlussRepository.schliessen({
+    await abschlussRepository.schliessen({ rolle: "master",
       monat: MONAT, akteur: "Chefin", schnappschuss: schnappschuss({ monat: MONAT, lohnRes: lohnRes(709.29) }),
     });
-    await abschlussRepository.oeffnen({ monat: MONAT, akteur: "Lohn", grund: "Abzug korrigiert" });
-    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Chefin" });
+    await abschlussRepository.oeffnen({ rolle: "master", monat: MONAT, akteur: "Lohn", grund: "Abzug korrigiert" });
+    await abschlussRepository.schliessen({ rolle: "master", monat: MONAT, akteur: "Chefin" });
     const v = abschlussVermerk(await abschlussRepository.fuerMonat(MONAT), lohnRes(759.91));
     // Avant le 02.09 : "geschlossen;;;;" — le Steuerberater recevait 759,91
     // EUR sans un mot du 709,29 qui avait ete arrete. Les 50,62 EUR d'ecart
@@ -219,10 +219,10 @@ describe("R05 A2/A11 — la photo, ce que la re-cloture lui fait", () => {
   });
 
   it("la photo NON nulle, elle, traverse bien la reouverture et se relit", async () => {
-    await abschlussRepository.schliessen({
+    await abschlussRepository.schliessen({ rolle: "master",
       monat: MONAT, akteur: "Chefin", schnappschuss: schnappschuss({ monat: MONAT, lohnRes: lohnRes(709.29) }),
     });
-    await abschlussRepository.oeffnen({ monat: MONAT, akteur: "Lohn", grund: "x" });
+    await abschlussRepository.oeffnen({ rolle: "master", monat: MONAT, akteur: "Lohn", grund: "x" });
     const a = await abschlussRepository.fuerMonat(MONAT);
     expect(a.schnappschuss.lohn.brutto).toBe(709.29);
     expect(a.status).toBe("offen");
@@ -339,31 +339,31 @@ describe("R05 A3 — un mois rouvert porte encore les marques de sa fermeture", 
   // « offen », les champs disent « ferme par la Geschaeftsfuehrung le 2 ».
   // Tout lecteur qui teste un champ plutot que le statut se trompe.
   it("rouvrir efface le nom du fermeur : le mois n'est plus ferme par personne", async () => {
-    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Chefin", erzwungen: true });
-    await abschlussRepository.oeffnen({ monat: MONAT, akteur: "Lohn", grund: "Korrektur" });
+    await abschlussRepository.schliessen({ rolle: "master", monat: MONAT, akteur: "Chefin", erzwungen: true });
+    await abschlussRepository.oeffnen({ rolle: "master", monat: MONAT, akteur: "Lohn", grund: "Korrektur" });
     const a = await abschlussRepository.fuerMonat(MONAT);
     expect(a.geschlossenVon, "un mois ouvert n'a pas de fermeur").toBeNull();
   });
 
   it("le statut, LUI, est juste — et c'est bien lui que l'ecran lit", async () => {
-    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Chefin" });
-    await abschlussRepository.oeffnen({ monat: MONAT, akteur: "Lohn", grund: "Korrektur" });
+    await abschlussRepository.schliessen({ rolle: "master", monat: MONAT, akteur: "Chefin" });
+    await abschlussRepository.oeffnen({ rolle: "master", monat: MONAT, akteur: "Lohn", grund: "Korrektur" });
     expect(await abschlussRepository.istGeschlossen(MONAT)).toBe(false);
     const src = R("modules/abschluss/components/MonatsAbschluss.jsx");
     expect(src).toMatch(/ab\.status === "geschlossen"/);
   });
 
   it("on ne rouvre pas deux fois : le second geste est refuse avec son motif", async () => {
-    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Chefin" });
-    await abschlussRepository.oeffnen({ monat: MONAT, akteur: "Lohn", grund: "Korrektur" });
-    await expect(abschlussRepository.oeffnen({ monat: MONAT, akteur: "Lohn", grund: "encore" }))
+    await abschlussRepository.schliessen({ rolle: "master", monat: MONAT, akteur: "Chefin" });
+    await abschlussRepository.oeffnen({ rolle: "master", monat: MONAT, akteur: "Lohn", grund: "Korrektur" });
+    await expect(abschlussRepository.oeffnen({ rolle: "master", monat: MONAT, akteur: "Lohn", grund: "encore" }))
       .rejects.toThrow(/nicht geschlossen/);
   });
 
   it("A6 — refermer apres reouverture laisse DEUX poses et UNE levee, dans l'ordre", async () => {
-    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Chefin" });
-    await abschlussRepository.oeffnen({ monat: MONAT, akteur: "Lohn", grund: "Korrektur" });
-    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Chefin" });
+    await abschlussRepository.schliessen({ rolle: "master", monat: MONAT, akteur: "Chefin" });
+    await abschlussRepository.oeffnen({ rolle: "master", monat: MONAT, akteur: "Lohn", grund: "Korrektur" });
+    await abschlussRepository.schliessen({ rolle: "master", monat: MONAT, akteur: "Chefin" });
     const a = await abschlussRepository.fuerMonat(MONAT);
     expect(a.verlauf.map((v) => v.aktion)).toEqual(["geschlossen", "geoeffnet", "geschlossen"]);
     expect(a.wiedergeoeffnetGrund, "ce qui a eu lieu ne cesse pas d'avoir eu lieu").toBe("Korrektur");

@@ -35,7 +35,15 @@ import { logEreignis } from "../../lib/verlauf.js";
 // contre `schreibRechte` (stammdaten.schreibrechte) et NOMME la liste
 // effective. La rolle reste FACULTATIVE : rendre la garde obligatoire est une
 // autre decision (question 17), elle n est pas prise ici.
-const rolleFehler = (rolle, schreibRechte) => (rolle && !darfSchreiben("abschluss", rolle, schreibRechte)
+// 03.09.2026 — WILFRID TRANCHE (Q26, Q29). LA GARDE DEVIENT OBLIGATOIRE. Un
+// appelant qui ne se nommait pas n etait jamais juge : monatSchliessen(mois,
+// « Skript ») figeait le mois de paie, et rouvrait un mois fige, sans qu aucun
+// des quatorze profils ait a repondre de rien. L ecran passe toujours son
+// profil ; le seul appelant nu etait la porte de service, et une porte de
+// service qui fige la paie est une porte tout court.
+const rolleFehler = (rolle, schreibRechte) => (!rolle
+  ? "Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt"
+  : !darfSchreiben("abschluss", rolle, schreibRechte)
   ? "Nur " + schreibRollen("abschluss", schreibRechte).map((r) => DROLE_LABEL[r] || r).join(", ")
     + " schliessen einen Monat" : null);
 

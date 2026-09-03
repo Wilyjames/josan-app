@@ -120,9 +120,9 @@ describe("S381 · deux onglets approuvent le MÊME Nachtrag", () => {
 
 describe("S382 · deux onglets clôturent le MÊME mois", () => {
   it("la 2e clôture est refusée — et rien n'est doublé", async () => {
-    await abschlussRepository.schliessen({ monat: "2026-07", akteur: "GF",
+    await abschlussRepository.schliessen({ rolle: "master", monat: "2026-07", akteur: "GF",
       schnappschuss: { monat: "2026-07", lohn: { brutto: 1000 } } });
-    await expect(abschlussRepository.schliessen({ monat: "2026-07", akteur: "Lohn" }))
+    await expect(abschlussRepository.schliessen({ rolle: "master", monat: "2026-07", akteur: "Lohn" }))
       .rejects.toThrow(/bereits geschlossen/);
     const a = await abschlussRepository.fuerMonat("2026-07");
     expect(a.verlauf, "un seul événement de clôture").toHaveLength(1);
@@ -130,8 +130,8 @@ describe("S382 · deux onglets clôturent le MÊME mois", () => {
   });
   it("deux clôtures LANCÉES ENSEMBLE : une seule passe", async () => {
     const res = await Promise.allSettled([
-      abschlussRepository.schliessen({ monat: "2026-07", akteur: "GF" }),
-      abschlussRepository.schliessen({ monat: "2026-07", akteur: "Lohn" }),
+      abschlussRepository.schliessen({ rolle: "master", monat: "2026-07", akteur: "GF" }),
+      abschlussRepository.schliessen({ rolle: "master", monat: "2026-07", akteur: "Lohn" }),
     ]);
     expect(res.filter((x) => x.status === "fulfilled"),
       "la file sérielle fait relire l'état à la seconde").toHaveLength(1);

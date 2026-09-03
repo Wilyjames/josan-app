@@ -573,14 +573,21 @@ export const BILANZ_SECS={
  lohn:["01","02","03","05","09"],
  // 03.09 : les neuf profils que la table oubliait — au socle, jusqu'à ce que
  // Wilfrid les élargisse bloc par bloc.
- teamleiter:[...BILANZ_SOCKEL],
+ // 03.09.2026 — WILFRID TRANCHE (Q17, Q18, Q19). Chacun lit le bloc de son
+ // PROPRE metier, et rien de plus. Le 04 est le seul bloc de l ecran qui
+ // affiche des euros : il va au carburant et au parc, dont c est precisement
+ // la matiere, et a personne d autre. Le Teamleiter monte au niveau de
+ // l Einsatzleitung (huit blocs) parce qu il coordonne et surveille tout,
+ // mais l argent du 04 ne le regarde pas. Les profils non tranches restent au
+ // socle : un profil non tranche n est pas un profil autorise.
+ teamleiter:["01","02","03","05","06","07","08","09"],
  unterkunft:[...BILANZ_SOCKEL],
  fahrgemeinschaft:[...BILANZ_SOCKEL],
- kraftstoff:[...BILANZ_SOCKEL],
- fuhrpark:[...BILANZ_SOCKEL],
+ kraftstoff:[...BILANZ_SOCKEL,"04"].sort(),
+ fuhrpark:[...BILANZ_SOCKEL,"04"].sort(),
  verwaltung:[...BILANZ_SOCKEL],
- material:[...BILANZ_SOCKEL],
- lnb:[...BILANZ_SOCKEL],
+ material:[...BILANZ_SOCKEL,"06"].sort(),
+ lnb:[...BILANZ_SOCKEL,"07","08"].sort(),
  projektmanager:[...BILANZ_SOCKEL]};
 /** Les blocs de la Wochenbilanz qu'un profil a le droit de lire. Un nom que
  *  la matrice ne connaît pas (profil vidé, espace collée depuis un tableau,
@@ -713,12 +720,27 @@ export function darfSchreiben(bereich, drole, overrides) {
  *  c'est ici que le mensonge se répare. Les trois refus couvrent désormais
  *  EXACTEMENT les trois cas où `schreibRollen` ignore la saisie : pas un
  *  tableau, tableau vide, aucun profil connu dedans. */
+/** 03.09.2026 — WILFRID TRANCHE (Q9). L Administrator etait le seul
+ *  indecochable : un Teamleiter pouvait retirer la Geschaeftsfuehrung — ou
+ *  lui-meme — d un domaine ou il decide, et il ne restait qu un seul profil
+ *  pour rouvrir la porte. Les trois profils qui ont le droit de CHANGER les
+ *  droits gardent le leur, mais seulement la ou le STANDARD les porte deja :
+ *  proteger n est pas elargir. */
+export function unentziehbar(bereich) {
+  const def = SCHREIB_BEREICHE[bereich];
+  if (!def) return [];
+  return DARF_RECHTE_AENDERN.filter((r) => (def.standard || []).includes(r));
+}
+
 export function schreibRechteFehler(bereich, rollen) {
   if (!SCHREIB_BEREICHE[bereich]) return "Unbekannter Bereich";
   if (!Array.isArray(rollen)) return "Rollenliste fehlt";
   if (!rollen.length) return "Mindestens eine Rolle wählen — eine leere Liste ändert nichts (Standard bleibt).";
   const unbekannt = rollen.filter((r) => !istProfil(r));
   if (unbekannt.length) return "Unbekannte Rolle: " + unbekannt.join(", ");
+  // Q9 (03.09) : voir unentziehbar() juste au-dessus.
+  const weg = unentziehbar(bereich).filter((r) => !rollen.includes(r));
+  if (weg.length) return "Diese Profile behalten ihr Schreibrecht: " + weg.map((r) => DROLE_LABEL[r] || r).join(", ");
   return null;
 }
 

@@ -58,15 +58,15 @@ describe("R05 A3 — le verrou du Buero se pose et ne se leve JAMAIS", () => {
   // repose — et la clef garde son histoire d'un bout a l'autre.
   it("pose, teste, rouvert, repose — le cycle complet du verrou Buero", async () => {
     // Scenario reel : on visait juillet, on a frappe le mois courant.
-    await bueroRepository.monatSchliessen(MONAT, "Lohnbüro");
+    await bueroRepository.monatSchliessen(MONAT, "Lohnbüro", "master");
     await expect(bueroRepository.eintragen({
       maId: "daniel-hebinger", datum: MONAT + "-12", stunden: 8, akteur: "Lohnbüro",
     })).rejects.toThrow(/geschlossen/);
     expect(Object.keys(await sGet(BUERO_ABSCHLUSS_KEY, {}))).toEqual([MONAT]);
 
     // ROUVERT — jamais en silence : un motif est exige.
-    await expect(bueroRepository.monatOeffnen(MONAT, "  ", "Lohnbüro")).rejects.toThrow(/Grund/);
-    const auf = await bueroRepository.monatOeffnen(MONAT, "falscher Monat getroffen", "Lohnbüro");
+    await expect(bueroRepository.monatOeffnen(MONAT, "  ", "Lohnbüro", "master")).rejects.toThrow(/Grund/);
+    const auf = await bueroRepository.monatOeffnen(MONAT, "falscher Monat getroffen", "Lohnbüro", "master");
     expect(auf.status).toBe("offen");
     expect(auf.wiedergeoeffnetGrund).toBe("falscher Monat getroffen");
     const ein = await bueroRepository.eintragen({
@@ -75,7 +75,7 @@ describe("R05 A3 — le verrou du Buero se pose et ne se leve JAMAIS", () => {
     expect(ein.stunden, "les heures du mois rentrent de nouveau").toBe(8);
 
     // REPOSE — et l'histoire des deux gestes tient dans la clef.
-    const zu = await bueroRepository.monatSchliessen(MONAT, "Lohnbüro");
+    const zu = await bueroRepository.monatSchliessen(MONAT, "Lohnbüro", "master");
     expect(zu.status).toBe("geschlossen");
     expect(zu.verlauf.map((v) => v.aktion)).toEqual(["geschlossen", "geoeffnet", "geschlossen"]);
     await expect(bueroRepository.eintragen({
@@ -98,8 +98,8 @@ describe("R05 A3 — le verrou du Buero se pose et ne se leve JAMAIS", () => {
   });
 
   it("la double pose, elle, est bien refusee — et le dit", async () => {
-    await bueroRepository.monatSchliessen(MONAT, "Lohnbüro");
-    await expect(bueroRepository.monatSchliessen(MONAT, "Lohnbüro"))
+    await bueroRepository.monatSchliessen(MONAT, "Lohnbüro", "master");
+    await expect(bueroRepository.monatSchliessen(MONAT, "Lohnbüro", "master"))
       .rejects.toThrow(/bereits geschlossen/);
   });
 });
@@ -163,18 +163,18 @@ describe("R05 A12/A5 — le mois du verrou Buero n'est pas verifie", () => {
   // buero.js:142 : `if (!monat) throw ...` — c'est tout. Aucune forme, aucun
   // calendrier. La cle posee est celle qu'on a passee.
   it("un mois mal forme est refuse", async () => {
-    await expect(bueroRepository.monatSchliessen("august", "Lohnbüro")).rejects.toThrow();
+    await expect(bueroRepository.monatSchliessen("august", "Lohnbüro", "master")).rejects.toThrow();
   });
 
   it("un treizieme mois est refuse", async () => {
-    await expect(bueroRepository.monatSchliessen("2026-13", "Lohnbüro")).rejects.toThrow();
+    await expect(bueroRepository.monatSchliessen("2026-13", "Lohnbüro", "master")).rejects.toThrow();
   });
 
   // 02.09.2026, reparation : le CONSTAT mesurait la clef decorative « august »
   // qui s'installait et ne bloquait rien. Elle ne s'installe plus du tout ;
   // le constat mesure donc que RIEN ne reste derriere le refus.
   it("le mois mal forme ne laisse aucune clef derriere lui", async () => {
-    await expect(bueroRepository.monatSchliessen("august", "Lohnbüro")).rejects.toThrow(/JJJJ-MM/);
+    await expect(bueroRepository.monatSchliessen("august", "Lohnbüro", "master")).rejects.toThrow(/JJJJ-MM/);
     const ein = await bueroRepository.eintragen({
       maId: "daniel-hebinger", datum: "2026-08-12", stunden: 8, akteur: "Lohnbüro",
     });
@@ -186,7 +186,7 @@ describe("R05 A12/A5 — le mois du verrou Buero n'est pas verifie", () => {
     const ein = await bueroRepository.eintragen({
       maId: "daniel-hebinger", datum: MONAT + "-12", stunden: 8, akteur: "Lohnbüro",
     });
-    await bueroRepository.monatSchliessen(MONAT, "Lohnbüro");
+    await bueroRepository.monatSchliessen(MONAT, "Lohnbüro", "master");
     await expect(bueroRepository.eintragen({
       maId: "daniel-hebinger", datum: MONAT + "-13", stunden: 8, akteur: "Lohnbüro",
     })).rejects.toThrow(/geschlossen/);

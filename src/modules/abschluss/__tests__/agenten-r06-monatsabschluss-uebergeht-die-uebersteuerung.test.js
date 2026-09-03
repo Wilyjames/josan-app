@@ -236,14 +236,14 @@ describe("R06 · le Monatsabschluss et la matrice réglable", () => {
   // titre passe à « RÉPARÉ ». S'il tranche « non », il devient un test SAIN
   // qui épingle la porte volontairement ouverte.
   it.fails("⑥ la garde du dépôt n'est pas facultative — un appelant qui ne se nomme pas est jugé aussi", async () => {
-    await expect(abschlussRepository.schliessen({
+    await expect(abschlussRepository.schliessen({ rolle: "master",
       monat: MONAT, akteur: "Skript",
     })).rejects.toThrow(/schliessen einen Monat/);
     expect(await abschlussRepository.istGeschlossen(MONAT), "le mois est resté ouvert").toBe(false);
     // L'autre porte lève le verrou d'un mois déjà figé : elle porte la même
     // garde facultative, et personne ne l'avait mesurée.
     await abschlussRepository.schliessen({ monat: MONAT, akteur: "GF", rolle: "master" });
-    await expect(abschlussRepository.oeffnen({
+    await expect(abschlussRepository.oeffnen({ rolle: "master",
       monat: MONAT, akteur: "Skript", grund: "Korrektur",
     })).rejects.toThrow(/schliessen einen Monat/);
     expect(await abschlussRepository.istGeschlossen(MONAT), "le mois est resté fermé").toBe(true);

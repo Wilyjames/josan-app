@@ -25,7 +25,7 @@ const basis = {
   status: "nicht_durchgefuehrt", grundId: "nicht_erschienen", akteur: "Einsatzleitung",
 };
 
-const schliesseAugust = () => abschlussRepository.schliessen({
+const schliesseAugust = () => abschlussRepository.schliessen({ rolle: "master",
   monat: "2026-08", akteur: "Lohnbuchhaltung", schnappschuss: { lohn: { brutto: 1000 } } });
 
 beforeEach(() => {

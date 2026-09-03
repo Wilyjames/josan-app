@@ -102,12 +102,12 @@ describe("Bloc 15 — validation, Fixgehalt, Soll et clôture du mois", () => {
 
   it("le mois CLÔTURÉ n'accepte plus rien — saisie, correction, validation, re-clôture", async () => {
     const e = await bueroRepository.eintragen({ maId: "m1", datum: "2026-08-05", stunden: 4 });
-    await bueroRepository.monatSchliessen("2026-08", "Lohnbüro");
+    await bueroRepository.monatSchliessen("2026-08", "Lohnbüro", "master");
     await expect(bueroRepository.eintragen({ maId: "m1", datum: "2026-08-20", stunden: 2 }))
       .rejects.toThrow(/geschlossen/);
     await expect(bueroRepository.loeschen(e.id, "Lohnbüro")).rejects.toThrow(/geschlossen/);
     await expect(bueroRepository.pruefen(e.id, "Lohnbüro")).rejects.toThrow(/geschlossen/);
-    await expect(bueroRepository.monatSchliessen("2026-08", "L")).rejects.toThrow(/bereits/);
+    await expect(bueroRepository.monatSchliessen("2026-08", "L", "master")).rejects.toThrow(/bereits/);
     // Un AUTRE mois reste ouvert — la clôture ne déborde jamais.
     const s = await bueroRepository.eintragen({ maId: "m1", datum: "2026-09-01", stunden: 2 });
     expect(s.stunden).toBe(2);

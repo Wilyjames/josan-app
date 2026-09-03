@@ -130,45 +130,37 @@ describe("R25 · le drapeau LOCAL et le drapeau SERVEUR peuvent diverger", () =>
       "⑤ et le bouton du Werksreset est ferme par ce meme drapeau").toBe(true);
   });
 
-  it("REPARE — rallumer la demo DEUX FOIS trace les DEUX branchements dans le journal REEL, et la seconde photographie part encore du reel", async () => {
-    // NAISSANCE DU FAIT. Allumer la demo est une decision REELLE : le banc
-    // szenario.27c (A8) l'exige et le prouve pour le premier clic.
-    // `globalDemoAktivieren` appelait `logEreignis` AVANT `setGlobalDemo(true)`
-    // — juste pour cela. Mais quand la demo est DEJA allumee (double-clic, F5
-    // puis re-clic, deuxieme onglet du master), le drapeau local valait deja
-    // `true` a l'entree de la fonction : le `logEreignis` partait alors dans
-    // `demo:state:eventlog`. Et la mesure a montre PIRE que la trace perdue :
-    // la photographie se lisait ELLE-MEME (`sGet("state:msgs")` rendait
-    // `demo:state:msgs`, vide depuis `demoRaumLeeren`) — le second clic
-    // effacait le monde parallele au lieu de le refaire.
+  it("REGLE (Q2) — rallumer la demo DEJA allumee ne refait RIEN : une trace, et le monde demo survit", async () => {
+    // NAISSANCE DU FAIT. Le master clique « Demo einschalten », l ecran ne
+    // repond pas assez vite (DiagnoseView n a qu un busy local, pas de verrou
+    // partage), il reclique. Mesure du 02.09 : le drapeau local valait deja vrai
+    // a l entree, le logEreignis partait dans demo:state:eventlog — le
+    // journal REEL ne portait qu un branchement sur deux — et la photographie se
+    // lisait ELLE-MEME, donc le second clic EFFACAIT le monde parallele au lieu
+    // de le refaire.
     //
-    // SCENARIO CONCRET : le master clique « Demo einschalten », l'ecran ne
-    // repond pas assez vite (DiagnoseView n'a qu'un `busy6` local, pas de
-    // verrou partage), il reclique. Deux branchements, une seule trace.
-    //
-    // REPARE le 03.09.2026 (agents) : `globalDemoAktivieren` BAISSE le drapeau
-    // local avant de photographier, et le remet a sa valeur d'avant si la
-    // photographie echoue (global.js). Tout `sGet` de la photographie lit donc
-    // le reel, et le `logEreignis` y atterrit aussi.
+    // 03.09.2026 — WILFRID TRANCHE (Q2). Les deux lectures refermaient le
+    // defaut ; il a choisi la porte IDEMPOTENTE : tant que le drapeau DURABLE
+    // dit « aktiv », le second clic ne fait RIEN. La demo en cours continue, ce
+    // qui a ete saisi dedans survit, et une seule decision est tracee — parce
+    // qu il n y a eu qu un seul branchement.
     await echteWeltAufbauen();
     await globalDemoAktivieren(ADMIN, "master");
     expect((MEM["state:eventlog"] || []).filter((e) => e.aktion === "demo_global_an"),
       "① le premier clic est trace dans le journal REEL").toHaveLength(1);
 
-    await globalDemoAktivieren(ADMIN, "master");    // le second clic
-    const echt = (MEM["state:eventlog"] || []).filter((e) => e.aktion === "demo_global_an");
-    const inDerDemo = (MEM["demo:state:eventlog"] || []).filter((e) => e.aktion === "demo_global_an");
-    expect(echt, "② le journal REEL porte les DEUX branchements").toHaveLength(2);
-    expect(inDerDemo.length,
-      "③ et le journal du monde demo ne porte que la COPIE du reel — pas une trace de plus")
-      .toBe(1);
-    // ④ la preuve que la seconde photographie a bien lu le REEL : le monde
-    // parallele rouvre avec les saisies de l'entreprise, pas vide.
-    expect(MEM["demo:state:msgs"], "④ le second clic REFAIT la copie au lieu de la vider")
-      .toEqual([{ id: "echt-1", text: "echte Nachricht" }]);
+    // quelqu un travaille DANS la demo entre les deux clics
+    MEM["demo:state:msgs"] = [{ id: "demo-1", text: "waehrend der Demo getippt" }];
+
+    const zweiter = await globalDemoAktivieren(ADMIN, "master");    // le second clic
+    expect(zweiter && zweiter.schonAktiv, "② le second clic se declare sans effet").toBe(true);
+    expect((MEM["state:eventlog"] || []).filter((e) => e.aktion === "demo_global_an"),
+      "③ et il ne trace RIEN de plus : un branchement, une trace").toHaveLength(1);
+    expect(MEM["demo:state:msgs"],
+      "④ ce qui a ete saisi PENDANT la demo survit au second clic")
+      .toEqual([{ id: "demo-1", text: "waehrend der Demo getippt" }]);
     expect(istGlobalDemo(), "⑤ et la page est bien restee en demo").toBe(true);
-  });
-});
+  });});
 
 // ============================================================
 //  A6 / A10 — CE QUE LE MONDE PARALLELE GARDE ENTRE DEUX BRANCHEMENTS

@@ -179,7 +179,7 @@ describe("n240 KETTE — du calcul de la paie jusqu'au fichier du Steuerberater"
     expect(vivant.summe.brutto).toBe(200);
     expect(vivant.summe.auszahlung).toBe(170);
 
-    await abschlussRepository.schliessen({
+    await abschlussRepository.schliessen({ rolle: "master",
       monat: MONAT, akteur: "P-TEST53",
       schnappschuss: schnappschuss({ monat: MONAT, lohnRes: vivant }) });
 
@@ -192,7 +192,7 @@ describe("n240 KETTE — du calcul de la paie jusqu'au fichier du Steuerberater"
   });
 
   it("CLÔTURE → PAIE : la retenue annulée après clôture est NOMMÉE dans les deux fichiers", async () => {
-    await abschlussRepository.schliessen({
+    await abschlussRepository.schliessen({ rolle: "master",
       monat: MONAT, akteur: "P-TEST53",
       schnappschuss: schnappschuss({ monat: MONAT, lohnRes: lohnMitAbzug(30) }) });
     const satz = await abschlussRepository.fuerMonat(MONAT);
@@ -214,7 +214,7 @@ describe("n240 KETTE — du calcul de la paie jusqu'au fichier du Steuerberater"
   });
 
   it("LA CHARNIÈRE : le fichier cite le MÊME écart de versé que l'écran, au centime", async () => {
-    await abschlussRepository.schliessen({
+    await abschlussRepository.schliessen({ rolle: "master",
       monat: MONAT, akteur: "P-TEST53",
       schnappschuss: schnappschuss({ monat: MONAT, lohnRes: lohnMitAbzug(30) }) });
     const satz = await abschlussRepository.fuerMonat(MONAT);
@@ -236,7 +236,7 @@ describe("n240 KETTE — du calcul de la paie jusqu'au fichier du Steuerberater"
   });
 
   it("les colonnes d'ORIGINE ne bougent pas : les deux neuves sont en QUEUE", async () => {
-    await abschlussRepository.schliessen({
+    await abschlussRepository.schliessen({ rolle: "master",
       monat: MONAT, akteur: "P-TEST53",
       schnappschuss: schnappschuss({ monat: MONAT, lohnRes: lohnMitAbzug(30) }) });
     const satz = await abschlussRepository.fuerMonat(MONAT);
@@ -251,7 +251,7 @@ describe("n240 KETTE — du calcul de la paie jusqu'au fichier du Steuerberater"
   });
 
   it("l'export ne RÉÉCRIT rien : nommer le versé n'a pas ramené le fichier à la photo", async () => {
-    await abschlussRepository.schliessen({
+    await abschlussRepository.schliessen({ rolle: "master",
       monat: MONAT, akteur: "P-TEST53",
       schnappschuss: schnappschuss({ monat: MONAT, lohnRes: lohnMitAbzug(30) }) });
     const satz = await abschlussRepository.fuerMonat(MONAT);

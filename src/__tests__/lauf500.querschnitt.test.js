@@ -273,7 +273,7 @@ describe("ACTE 3 · constat négatif — la paie, le projet et le Mitarbeiter su
 //  ACTE 4 — LE MOIS EST CLÔTURÉ
 // ============================================================
 describe("ACTE 4 · mois clôturé — le verrou s'applique partout, sans être un mur", () => {
-  const fermerJuillet = () => abschlussRepository.schliessen({ monat: "2026-07",
+  const fermerJuillet = () => abschlussRepository.schliessen({ rolle: "master", monat: "2026-07",
     akteur: "GF" });
 
   it("DURCHFÜHRUNG : le mauvais profil est refusé", async () => {
@@ -317,7 +317,7 @@ describe("ACTE 4 · mois clôturé — le verrou s'applique partout, sans être 
   });
   it("le mois ROUVERT redevient modifiable — le verrou suit l'état, pas l'histoire", async () => {
     await fermerJuillet();
-    await abschlussRepository.oeffnen({ monat: "2026-07", akteur: "GF", grund: "Korrektur" });
+    await abschlussRepository.oeffnen({ rolle: "master", monat: "2026-07", akteur: "GF", grund: "Korrektur" });
     expect(await abschlussRepository.istGeschlossen("2026-07")).toBe(false);
     await durchfuehrungRepository.setzen({ tag: "KW28", name: "Anna",
       schichtKey: "b0:t0:p0", status: "durchgefuehrt", akteur: "Anna",
