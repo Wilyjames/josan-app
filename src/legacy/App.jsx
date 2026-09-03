@@ -31,7 +31,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
-import { namensListe, personDerZelle, leereZelle, leereZeile, darfEingeplantWerden, istNamensPraefix, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, ACHSE , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART , optimierungVorschlag, optimierungenEinzeln, optimierungText , korrekturFaktor, korrekturText , benachrichtigungenBuendeln, benachrichtigungText , systematikText, distanzAnzeige , optimierungAnnehmen, optimierungAblehnen  , vorschlagFestschreiben , systematikOhnePersonenurteil , fahrtKostenTeilen, streckenSumme, KOSTEN_LABEL, KOSTEN_ART, lageText , baremWechselText , korrigiertePrognose, schluesselKonflikt , prognoseGegenRealitaet, ACHSEN_REIHENFOLGE , abweichungGrundText , fahrtPosten, summe , letzteAntwort, beantwortetAberOffen , bascheVergleich } from "../modules/einsatzsteuerung/logic.js";
+import { namensListe, personDerZelle, leereZelle, leereZeile, zeileSichtbarAmTag, darfEingeplantWerden, istNamensPraefix, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, ACHSE , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART , optimierungVorschlag, optimierungenEinzeln, optimierungText , korrekturFaktor, korrekturText , benachrichtigungenBuendeln, benachrichtigungText , systematikText, distanzAnzeige , optimierungAnnehmen, optimierungAblehnen  , vorschlagFestschreiben , systematikOhnePersonenurteil , fahrtKostenTeilen, streckenSumme, KOSTEN_LABEL, KOSTEN_ART, lageText , baremWechselText , korrigiertePrognose, schluesselKonflikt , prognoseGegenRealitaet, ACHSEN_REIHENFOLGE , abweichungGrundText , fahrtPosten, summe , letzteAntwort, beantwortetAberOffen , bascheVergleich } from "../modules/einsatzsteuerung/logic.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
@@ -619,39 +619,57 @@ export default function App({account,onSignOut}={}){
     // plan s'hydrate en arrière-plan par vagues, dans l'ordre de l'index.
     const fenster=wochenFenster(idx||[]);
     const weeks=[];
-    for(const tag of fenster.sofort){const w=await planungRepository.readWeek(tag);if(w)weeks.push(w);}
+    // 03.09.2026 — LE DEMARRAGE LISAIT EN SERIE. Mesure en production : chaque
+    // aller-retour Supabase coute 150 a 400 ms depuis ici ; la fenetre de
+    // semaines puis vingt-cinq clefs d etat, lues UNE PAR UNE, faisaient a elles
+    // seules 8 a 12 s — et sous le filet des 15 s (voir plus bas) la barre
+    // laterale n arrivait plus en 60 s. Les lectures independantes partent
+    // ensemble ; l ordre des setters ne change pas.
+    weeks.push(...(await Promise.all(fenster.sofort.map((tag)=>planungRepository.readWeek(tag).catch(()=>null)))).filter(Boolean));
     const sd=await stammdatenLesen();          // n°370 : blob + `state:lohnsaetze`
     setData({weeks,stammdaten:normSd(sd)});
     const t=weekIndexForDate({weeks},today0());if(t>=0)setWi(t);
-    setAntraegeS(await sGet("state:antraege",[]));
-    setHinweiseS(await sGet("state:hinweise",{}));
-    {const c1=confGeladen(await sGet("state:conf",{})),c2=conf2Geladen(await sGet("state:conf2",{}));
+    // 03.09.2026 — UNE SEULE VAGUE au lieu de vingt-cinq allers-retours en serie
+    // (mesure : voir la fenetre des semaines juste au-dessus). Les setters
+    // gardent leur ordre d origine ; la porte de confirmation se branche AVANT
+    // le premier rendu des totaux, comme avant.
+    const [vAntraege,vHinweise,vConf,vConf2,vWa,vMsgs,vLohn,vFin,vFuelwk,vLohnAb,vAbschluss,vQualis,vRechnreg,vLn,vIst,vVerf,vBrett,vBrettAck,vPsaq,vAnwesen,vDispoProfiles,vDispoMsgs,vShowroom,vDf]=await Promise.all([
+      sGet("state:antraege",[]),sGet("state:hinweise",{}),sGet("state:conf",{}),sGet("state:conf2",{}),
+      sGet("state:wa",{}),sGet("state:msgs",[]),sGet("state:lohn",[]),sGet("state:finanzen",null),
+      sGet("state:fuelwk",{}),sGet("state:lohnabschluss",{}),sGet("state:abschluss",{}),sGet("state:qualis",[]),
+      sGet("state:rechnreg",{stand:"",rows:[]}),sGet("state:ln",{}),sGet("state:ist",{}),sGet("state:verf",{}),
+      sGet("state:brett",[]),sGet("state:brettack",{}),sGet("state:psaq",{}),sGet("state:anwesen",{}),
+      sGet("state:dispoprofiles",{}),sGet("state:dispomsgs",[]),sGet("state:showroom",[]),sGet("state:durchfuehrung",{}),
+    ]);
+    setAntraegeS(vAntraege);
+    setHinweiseS(vHinweise);
+    {const c1=confGeladen(vConf),c2=conf2Geladen(vConf2);
       // Porte de confirmation (cahier §2) : sans elle branchée, une Schicht
       // non confirmée compterait comme avant — la brancher AVANT le premier
       // rendu des totaux.
       setBestaetigungsTor({conf:c1,conf2:c2});}
-    waGeladen(await sGet("state:wa",{}));
-    setMsgsS(await sGet("state:msgs",[]));
-    setLohnS(await sGet("state:lohn",[]));
-    setFinS(normFin(await sGet("state:finanzen",null)));
-    setFuelwkS(await sGet("state:fuelwk",{}));
-    setLohnAbS(await sGet("state:lohnabschluss",{}));
-    setAbschlussS(await sGet("state:abschluss",{}));
-    setQualisS(await sGet("state:qualis",[]));
-    setRechnregS(await sGet("state:rechnreg",{stand:"",rows:[]}));
-    setLnStateS(await sGet("state:ln",{}));
-    setIstS(await sGet("state:ist",{}));
-    setVerfS(await sGet("state:verf",{}));
-    setBrettS(await sGet("state:brett",[]));
-    setBrettAckS(await sGet("state:brettack",{}));
+    waGeladen(vWa);
+    setMsgsS(vMsgs);
+    setLohnS(vLohn);
+    setFinS(normFin(vFin));
+    setFuelwkS(vFuelwk);
+    setLohnAbS(vLohnAb);
+    setAbschlussS(vAbschluss);
+    setQualisS(vQualis);
+    setRechnregS(vRechnreg);
+    setLnStateS(vLn);
+    setIstS(vIst);
+    setVerfS(vVerf);
+    setBrettS(vBrett);
+    setBrettAckS(vBrettAck);
     // P6 : migration unique de l'ancien Schwarzes Brett → Anschläge (idempotent).
     try{await anschlaegeRepository.migriereVomLegacy();}catch(e){console.warn("[anschlaege] Migration",e);}
-    setPsaqS(await sGet("state:psaq",{}));
-    setAnwesenS(await sGet("state:anwesen",{}));
-    setDispoProfilesS(await sGet("state:dispoprofiles",{}));
-    setDispoMsgsS(await sGet("state:dispomsgs",[]));
-    setShowroomS(await sGet("state:showroom",[]));
-    dfGeladen(await sGet("state:durchfuehrung",{})); // constat post-Schicht → Lohn/Statistik · n°345 : rattrapage des clés
+    setPsaqS(vPsaq);
+    setAnwesenS(vAnwesen);
+    setDispoProfilesS(vDispoProfiles);
+    setDispoMsgsS(vDispoMsgs);
+    setShowroomS(vShowroom);
+    dfGeladen(vDf); // constat post-Schicht → Lohn/Statistik · n°345 : rattrapage des clés
     // n°233 : la case « Ausfall (bezahlt): Zuschläge einrechnen » vit dans son
     // sidecar, et le module Lohn ne se monte qu'en visitant son écran. Sans ce
     // chargement au démarrage, le Nachweis, le DATEV et le bandeau de coût du
@@ -788,9 +806,18 @@ export default function App({account,onSignOut}={}){
       queryClient.invalidateQueries();
     };
     const planifie=(change)=>{clearTimeout(rtTimer);rtTimer=setTimeout(()=>refresh(change),180);};
-    const t=setInterval(()=>refresh({}),15000);                 // filet de sécurité
+    // 03.09.2026 — LE FILET DE SECURITE RECHARGEAIT TOUT LE MAGASIN TOUTES LES
+    // QUINZE SECONDES, dans chaque onglet ouvert, visible ou non : mesure en
+    // production, 6 relectures completes du plan et 261 requetes en 60 s pour
+    // UN navigateur — et un tiers du quota de sortie du mois. Le temps reel
+    // (storage.subscribe, juste dessous) porte les changements a l instant ;
+    // le filet ne rattrape que ce qu il aurait manque. Deux minutes, et rien
+    // tant que l onglet est cache : il relira tout en revenant au premier plan.
+    const t=setInterval(()=>{if(typeof document!=="undefined"&&document.hidden)return;refresh({});},120000);
+    const sichtbar=()=>{if(typeof document!=="undefined"&&!document.hidden)planifie({});};
+    if(typeof document!=="undefined")document.addEventListener("visibilitychange",sichtbar);
     const unsub=(window.storage&&window.storage.subscribe)?window.storage.subscribe(planifie):null; // temps réel instantané
-    return()=>{clearInterval(t);clearTimeout(rtTimer);if(unsub)unsub();};},[]);
+    return()=>{clearInterval(t);clearTimeout(rtTimer);if(unsub)unsub();if(typeof document!=="undefined")document.removeEventListener("visibilitychange",sichtbar);};},[]);
 
   // ------------------------------------------------------------
   //  MIROIR d'un état React vers le magasin partagé.
@@ -2266,6 +2293,17 @@ const VU_KANDIDATEN=10;
 // ============================================================
 export const ISTZEIT_PFLICHT_AB="2026-09-01";
 function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise,conf,antraege,toast,fin,fuelwk,drole,verf,ist,qualis,lnState,setLnState,rechnreg,planZiel,setStammdaten,setIst,setQualis}){
+  // 03.09.2026 (R08/A6) — LES POSTES OUVERTS A L'INSTANT, PAR CLE
+  // `${week.tag}:${bi}:${pi}:${d}`. Depuis Q25 la ligne neuve est entierement
+  // vide, et le corps de la table ne montre que ce qui porte quelque chose CE
+  // jour-la : sans cet ensemble, « + Mitarbeiter » n'ouvrait plus aucun champ.
+  // Il est d'ECRAN et n'est jamais serialise — un rechargement efface les
+  // postes restes vides, et aucune ligne fantome ne s'installe dans le plan
+  // (K-0079, les seize « (offen) »). Les index sont stables : `delP` ne fait
+  // JAMAIS de splice au milieu (les Bestaetigungen sont clees par position),
+  // il ne retire que les dernieres lignes vides — une cle perimee ne peut donc
+  // pas designer la ligne d'un autre.
+  const[frischeZeilen,setFrischeZeilen]=useState(()=>new Set());
   const[newMon,setNewMon]=useState("");
   const[freiOpen,setFreiOpen]=useState({});
   // E2 : quel candidat a son detail de score ouvert (un seul a la fois).
@@ -3367,8 +3405,19 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // la carte du mosaïque et elle part avec la ligne. La fonction est un choix,
   // jamais un héritage de l'ordre de la liste — le sélecteur porte déjà son
   // « — Funktion — » vide, et la carte affiche « — » quand rien n'est choisi.
-  const addP=(bi,d)=>mut(w=>{const row=leereZeile();
-    row.perDay[d]=leereZelle();w.blocks[bi].pers.push(row);});
+  // 03.09.2026 (R08/A6) — LA LIGNE NEUVE SE DECLARE, SINON ELLE NAIT INVISIBLE.
+  // Depuis Q25 la cellule ouverte est entierement vide ; le corps de la table
+  // ne montre que les lignes qui portent quelque chose CE jour-la (les sept
+  // jours partagent `pers`). Sans cette declaration, « + Mitarbeiter » n'ouvrait
+  // plus aucun champ — mesure a l'ecran en production, R08-A6-REPETITION.json.
+  // Le fait est d'ECRAN, jamais ecrit dans la semaine : aucune ligne fantome
+  // ne doit survivre a un rechargement (K-0079, les seize « (offen) »).
+  const addP=(bi,d)=>{
+    const pi=(week&&week.blocks[bi]&&week.blocks[bi].pers.length)||0;
+    mut(w=>{const row=leereZeile();
+      row.perDay[d]=leereZelle();w.blocks[bi].pers.push(row);});
+    setFrischeZeilen(alt=>{const neu=new Set(alt);neu.add(`${week&&week.tag}:${bi}:${pi}:${d}`);return neu;});
+  };
   // Un MA CONFIRMÉ retiré/remplacé doit être PRÉVENU — sinon il se présente au
   // chantier (trou synchro plan↔Bestätigung). Dédup par semaine/jour/ligne/MA.
   // 03.09.2026 — WILFRID TRANCHE (renvoi (b) de la vague 3) : ON PRÉVIENT PAR
@@ -4195,7 +4244,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 return maFgStatusAm({fahrgemeinschaften:fgListe,vorschlaege:fgVorschlaegeListe,
                   maIdOderName:nmw,datum:isoDay(dd)}).stufe==="nicht_organisiert";}).length;
               return offen?<span className="wchip amber" title={tt("noch nicht organisiert — keine Fahrgemeinschaft, kein Vorschlag")} style={{marginLeft:3}}>{offen}</span>:null;})()}</th><th className="c"/></tr></thead>
-            <tbody>{b.pers.map((p,pi)=>{const pd=p.perDay[d];const has=clean(pd.gemeldet)||clean(pd.abgerechnet)||clean(pd.funktion);if(!has)return null;
+            <tbody>{b.pers.map((p,pi)=>{const pd=p.perDay[d];const has=zeileSichtbarAmTag(pd,frischeZeilen.has(`${week.tag}:${bi}:${pi}:${d}`));if(!has)return null;
               const nmw=pd.gemeldet||pd.abgerechnet;const a=isAbsent(abs,nmw,dd);const dbl=pd.gemeldet&&dayCount[pd.gemeldet+"|"+d]>1;const dblWo=dbl?[...(dayWo[pd.gemeldet+"|"+d]||[])].join(", "):"";
               const exp=expiredCerts(qualis,nmw,dd,clean(pd.maId)||clean(pd.abMaId));const az=arbzgHinweise(arbzg,nmw,d);
               const nmC=clean(pd.abgerechnet)||clean(pd.gemeldet); // Auslastung/Note: gleiche Konvention wie weekEinsaetze
