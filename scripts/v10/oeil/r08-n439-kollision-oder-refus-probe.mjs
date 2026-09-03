@@ -35,7 +35,7 @@ import { nimmWennFrei, gib } from "../moteur/schleuse.mjs";
 
 // 03.09.2026 — L ECLUSE DU NAVIGATEUR (banc v10.ecluse-navigateur ①) : un seul
 // Chrome a la fois dans la maison ; le jeton part aussi si la sonde meurt mal.
-const MOI_CHROME = "r08-probe-" + process.pid;
+const MOI_CHROME = `r08-probe-${process.pid}`;
 for (const ev of ["exit", "SIGINT", "SIGTERM"]) {
   process.on(ev, () => { try { gib("CHROME", MOI_CHROME); } catch { /* la maison a disparu */ } });
 }
