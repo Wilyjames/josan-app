@@ -92,9 +92,13 @@ describe("n345 · KETTE — les vrais voisins lisent l'autorité, aucune copie n
 
   it("⑩ le rattrapage est branché au chargement des trois cartes", () => {
     const src = quelle("src/legacy/App.jsx");
-    expect(src).toContain("confGeladen(await sGet(\"state:conf\"");
-    expect(src).toContain("waGeladen(await sGet(\"state:wa\"");
-    expect(src).toContain("conf2Geladen(await sGet(\"state:conf2\"");
+    // 03.09.2026 : le demarrage lit ses clefs en UNE vague (Promise.all) —
+    // les trois cartes arrivent par vConf/vWa/vConf2 ; le rattrapage reste branche.
+    expect(src).toMatch(/confGeladen\((await sGet\("state:conf"|vConf)\)/);
+    expect(src).toMatch(/waGeladen\((await sGet\("state:wa"|vWa)\)/);
+    expect(src).toMatch(/conf2Geladen\((await sGet\("state:conf2"|vConf2)\)/);
+    expect(src).toMatch(/sGet\("state:conf",\{\}\),sGet\("state:conf2",\{\}\)/);
+    expect(src).toMatch(/sGet\("state:wa",\{\}\)/);
     expect(src).toMatch(/lade\("state:conf",confGeladen/);
     expect(src).toMatch(/lade\("state:wa",waGeladen/);
   });

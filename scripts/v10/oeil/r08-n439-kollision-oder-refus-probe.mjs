@@ -31,6 +31,14 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { homedir } from "node:os";
 import { chromePfad, warten, wartenAufMenue, klickText } from "../gemeinsam.mjs";
+import { nimmWennFrei, gib } from "../moteur/schleuse.mjs";
+
+// 03.09.2026 — L ECLUSE DU NAVIGATEUR (banc v10.ecluse-navigateur ①) : un seul
+// Chrome a la fois dans la maison ; le jeton part aussi si la sonde meurt mal.
+const MOI_CHROME = "r08-probe-" + process.pid;
+for (const ev of ["exit", "SIGINT", "SIGTERM"]) {
+  process.on(ev, () => { try { gib("CHROME", MOI_CHROME); } catch { /* la maison a disparu */ } });
+}
 
 const COFFRE = join(homedir(), "JosanV10", "rollen-konten.credential.xml");
 const MAIL = "p-rolle-einsatzleiter@josan-test.invalid";
@@ -62,6 +70,11 @@ const version = (p, key) => p.evaluate(async (k) => {
 }, key);
 
 const j = { am: new Date().toISOString(), console: [], reseau_echecs: [] };
+{
+  const j = await nimmWennFrei("CHROME", MOI_CHROME, { pollMs: 10000, maxWartenMs: 20 * 60000 });
+  if (!j.genommen) throw new Error("PAS PU OUVRIR LE NAVIGATEUR : l ecluse est tenue depuis "
+    + (j.alterMin ?? "?") + " min par " + (j.wer ?? "un autre mesureur"));
+}
 const nav = await puppeteer.launch({
   executablePath: chromePfad(), headless: "new",
   args: ["--no-first-run", "--no-sandbox"], defaultViewport: { width: 1600, height: 1100 },
