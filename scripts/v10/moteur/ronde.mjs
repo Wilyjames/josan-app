@@ -181,6 +181,19 @@ const liesJson = (p) => { try { return JSON.parse(readFileSync(join(repo, p), "u
  *  commande (+5 min, la meme marge que standardWartenMs de schleuse.mjs), et
  *  il ne peut plus deriver quand la suite rallonge encore. */
 const MESS_WARTE_MAX_MIN = SCHLEUSE_MESS_MAX_MIN + 5;
+// 03.09.2026 — LE QUOTA DE SORTIE (voir RONDE_A_TAKT_MIN dans logik.mjs). Le
+// couloir A dort trois heures entre deux tours ; un build neuf, vu par le
+// couloir B, le reveille avant l'heure : c'est le seul moment ou la production
+// a change et merite d'etre remesuree. Le sommeil se prend par tranches d'une
+// minute pour lire le drapeau — et STOP — sans attendre la fin du battement.
+let buildSeitLetzterMessung = false;
+async function schlafenBisBuild(ms) {
+  const bis = Date.now() + ms;
+  while (Date.now() < bis) {
+    if (stopGesetzt() || buildSeitLetzterMessung) return;
+    await schlafen(Math.min(60000, bis - Date.now()));
+  }
+}
 async function messfensterFrei() {
   const bis = Date.now() + MESS_WARTE_MAX_MIN * 60000;
   let gesagt = 0;
@@ -293,7 +306,9 @@ async function couloirA() {
       }
       log(`A: sondes production ${gemessen ? (r.ok ? "vertes" : "ROUGES") : "NON MESUREES"} (${rouges} constat(s) depose(s))`);
     } else if (!stopGesetzt()) log("A: tour saute — la fenetre de mesure n'a pas ete rendue");
-    await schlafen(RONDE_A_TAKT_MIN * 60000);
+    await schlafenBisBuild(RONDE_A_TAKT_MIN * 60000);
+    if (buildSeitLetzterMessung) log("A: build neuf — le couloir se leve avant l'heure");
+    buildSeitLetzterMessung = false;
   }
 }
 
@@ -308,6 +323,7 @@ async function couloirB() {
       const oeil = await werkzeug("oeil", ["scripts/v10/oeil/oeil.mjs", "--serveur"], 10);
       const mobil = await werkzeug("mobil", ["scripts/v10/oeil/mobil.mjs"], 10);
       dernierBuild = kennung;
+      buildSeitLetzterMessung = true;   // 03.09 : reveille le couloir A (quota de sortie)
       const rapport = liesJson("docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json");
       for (const c of (rapport && rapport.cellules) || []) {
         const v = c.verdicts || {};

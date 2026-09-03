@@ -355,6 +355,21 @@ function PoolPflegen {
   # 02.09 : une LIMITE ou un RESEAU mort lus chez un mesureur (PoolLebende)
   # couchent le pool jusqu'a l'heure dite — aucun lancement d'ici la.
   if ($script:PoolPauseBis -and (Get-Date) -lt $script:PoolPauseBis) { return }
+  # 03.09.2026 — LE QUOTA DE SORTIE. Supabase a coupe le projet (402,
+  # exceed_egress_quota) : 143 mesureurs dans la seule nuit du 02 au 03, chacun
+  # chargeant l'app en production plusieurs fois. Pas plus de 48 lancements par
+  # jour (MESSUNGEN_JE_TAG_MAX dans logik.mjs) : le compte se lit sur les
+  # journaux mesureur-*-<AAAAMMJJ>-*.log de la maison, donc il survit a un
+  # redemarrage de la serie. Le frein se dit une fois par quart d'heure.
+  $heute = Get-Date -Format "yyyyMMdd"
+  $lancesHeute = @(Get-ChildItem -Path $Maison -Filter "mesureur-*-$heute-*.log" -ErrorAction SilentlyContinue).Count
+  if ($lancesHeute -ge 48) {
+    if (-not $script:BudgetLogUhr -or ((Get-Date) - $script:BudgetLogUhr).TotalMinutes -ge 15) {
+      $script:BudgetLogUhr = Get-Date
+      Log ("POOL: budget du jour atteint ({0} mesureurs lances le {1}) - aucun lancement avant minuit (quota de sortie, 03.09)." -f $lancesHeute, $heute)
+    }
+    return
+  }
   # 02.09 : la machine est LUE avant de lancer (decision de Wilfrid, revisee
   # sur mesure : 7,2 Go, 5 % libres, 87 % des ticks sans ecran). Les
   # navigateurs d'abord, la memoire ensuite (K-0183) — la regle vit dans

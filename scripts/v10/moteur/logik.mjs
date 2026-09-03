@@ -106,7 +106,16 @@ export function workerWahl(typ, { dossierText = "", fehlerVorher = 0 } = {}) {
 
 export const WORKER_TIMEOUT_MIN = 75;          // la lecon v6 : au-dela, abattu et adopte
 export const PORTE_TAKT_MIN = 120;             // decision 2 : la Porte toutes les deux heures
-export const RONDE_A_TAKT_MIN = 10;            // les sondes de production, en continu
+// 03.09.2026 — LE QUOTA DE SORTIE. Supabase a coupe le projet a 402
+// (exceed_egress_quota) : le couloir A jouait ses 34 sondes toutes les DIX
+// minutes, chacune chargeant l app (~1,5 Mo de magasin), soit ~4 900
+// chargements et ~7 Go PAR JOUR — le plan Free en donne 5 par MOIS, le plan
+// Pro 250. Mesure : 22 tours et 143 mesureurs dans la seule nuit du 02 au 03.
+// Le couloir A passe a TROIS HEURES de battement ; un build neuf (couloir B)
+// le reveille sans attendre, et c est la seule urgence qui existe : entre
+// deux deploiements, la production ne change pas, la remesurer ne prouve rien.
+export const RONDE_A_TAKT_MIN = 180;           // les sondes de production : 8 tours par jour, plus un par build neuf
+export const MESSUNGEN_JE_TAG_MAX = 48;        // mesureurs de la serie lances par jour, au plus (143 la nuit du 02.09)
 export const RONDE_C_TAKT_MIN = 30;            // le calcul pur
 
 // ---- L'ECLUSE (couloir D) et la fenetre de mesure ----
