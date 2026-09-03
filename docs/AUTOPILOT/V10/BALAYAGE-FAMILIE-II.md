@@ -1,10 +1,10 @@
 # BALAYAGE FAMILLE (ii) : LES EXPORTS SANS LECTEUR DE PRODUCTION
 
-Généré le 2026-09-02 par scripts/v10/balayage/familie-ii.mjs (V10, l'organe des
-balayages). 2033 exports examinés dans 293
-fichiers de production ; 399 candidats sans aucun lecteur de
-production hors de leur propre fichier, dont 98 que pas même un
-banc ne nomme. Bancs lus : 673, plus 97 bancs d'agents
+Généré le 2026-09-03 par scripts/v10/balayage/familie-ii.mjs (V10, l'organe des
+balayages). 2040 exports examinés dans 293
+fichiers de production ; 400 candidats sans aucun lecteur de
+production hors de leur propre fichier, dont 96 que pas même un
+banc ne nomme. Bancs lus : 673, plus 100 bancs d'agents
 (agenten-*.test.js), comptés à part — voir la note sur les colonnes.
 
 AVERTISSEMENT, à relire avant toute action : ceci est une liste de
@@ -58,6 +58,7 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | ADMIN_RESET_AUDIT_KEY | src/lib/backup.js | 0 | 1 |
 | BACKUP_VERSION | src/lib/backup.js | 1 | 2 |
 | backupDateiname | src/lib/backup.js | 3 | 1 |
+| backupGewicht | src/lib/backup.js | 0 | 1 |
 | _registerLeeren | src/lib/befehle.js | 0 | 0 |
 | befehlDefinition | src/lib/befehle.js | 2 | 0 |
 | BefehlFehler | src/lib/befehle.js | 2 | 0 |
@@ -112,17 +113,17 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | LOHN_FELDER | src/lib/lohnsaetze.js | 1 | 1 |
 | lohnsaetzeLesen | src/lib/lohnsaetze.js | 0 | 0 |
 | lohnsaetzeVergessen | src/lib/lohnsaetze.js | 1 | 0 |
-| lohnTeil | src/lib/lohnsaetze.js | 1 | 0 |
+| lohnTeil | src/lib/lohnsaetze.js | 1 | 1 |
 | NEULADUNG_SPERRE_MS | src/lib/neuladung.js | 1 | 0 |
 | sollNeuLaden | src/lib/neuladung.js | 1 | 0 |
 | PLAN_TRENNER | src/lib/planNachricht.js | 3 | 0 |
 | planEmpfaenger | src/lib/planNachricht.js | 6 | 0 |
 | FUNKTION_SCHEIN | src/lib/planungsAssistent.js | 1 | 0 |
 | tuerLage | src/lib/planungsAssistent.js | 2 | 0 |
+| BILANZ_SOCKEL | src/lib/roles.js | 0 | 1 |
 | KEIN_PROFIL | src/lib/roles.js | 1 | 2 |
 | KEIN_PROFIL_TEXT | src/lib/roles.js | 0 | 0 |
 | MATERIAL_SCHREIBT | src/lib/roles.js | 3 | 0 |
-| schreibRechteFehler | src/lib/roles.js | 4 | 3 |
 | istLadeSchreiben | src/lib/sentinelle.js | 1 | 0 |
 | konstatiere | src/lib/sentinelle.js | 1 | 0 |
 | LADEFENSTER_MS | src/lib/sentinelle.js | 1 | 0 |
@@ -132,7 +133,6 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | SENTINELLE_KEY | src/lib/sentinelle.js | 1 | 0 |
 | sitzungTotSchonGemeldet | src/lib/sitzung-tot.js | 0 | 0 |
 | KUNDEN_STANDARD | src/lib/stammdaten.js | 1 | 0 |
-| verwaisteLohnsaetze | src/lib/stammdaten.js | 1 | 1 |
 | beimStartSenden | src/lib/storage.js | 1 | 1 |
 | istEigeneSchreibung | src/lib/storage.js | 2 | 0 |
 | istVerweigert | src/lib/storage.js | 0 | 0 |
@@ -141,9 +141,9 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | versionVergessen | src/lib/storage.js | 0 | 1 |
 | akteurPerson | src/lib/verlauf.js | 2 | 1 |
 | EVENTLOG_ARCHIV_KEY | src/lib/verlauf.js | 3 | 1 |
-| richtigstellungenMitArchiv | src/lib/verlauf.js | 0 | 0 |
+| richtigstellungenMitArchiv | src/lib/verlauf.js | 0 | 1 |
 | istTeilzeit | src/lib/vertrag.js | 2 | 0 |
-| istVollzeit | src/lib/vertrag.js | 3 | 1 |
+| istVollzeit | src/lib/vertrag.js | 3 | 0 |
 | krankBezahlt | src/lib/vertrag.js | 3 | 0 |
 | STEUERKLASSE_INFO | src/lib/vertrag.js | 0 | 0 |
 | steuerklasseVon | src/lib/vertrag.js | 4 | 0 |
@@ -156,7 +156,6 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | AU_MAHN_STUFEN | src/modules/abwesenheit/logic.js | 3 | 0 |
 | periodenStatus | src/modules/abwesenheit/logic.js | 1 | 1 |
 | verfPerioden | src/modules/abwesenheit/logic.js | 1 | 0 |
-| gueltigBisTag | src/modules/anschlaege/logic.js | 0 | 0 |
 | istDispoLesung | src/modules/anschlaege/logic.js | 1 | 0 |
 | ANTRAG_ERLEDIGT | src/modules/antraege/logic.js | 1 | 0 |
 | ANTRAG_TIMELINE_WORT | src/modules/antraege/timeline.js | 2 | 0 |
@@ -188,7 +187,7 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | BEARB_META | src/modules/datencenter/logic.js | 0 | 0 |
 | bearbStatusVon | src/modules/datencenter/logic.js | 2 | 0 |
 | kategorienFuer | src/modules/datencenter/logic.js | 8 | 1 |
-| demoRaumLeeren | src/modules/demo/global.js | 0 | 0 |
+| demoRaumLeeren | src/modules/demo/global.js | 0 | 1 |
 | GLOBAL_DEMO_KEY | src/modules/demo/global.js | 2 | 1 |
 | KOMPLETT_LEEREN | src/modules/demo/global.js | 3 | 1 |
 | BEKANNTE_SCHLUESSEL | src/modules/diagnose/sammler.js | 0 | 0 |
@@ -244,6 +243,7 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | ID_FELD | src/modules/einsatzsteuerung/logic.js | 2 | 0 |
 | istFallStatus | src/modules/einsatzsteuerung/logic.js | 1 | 0 |
 | jugeableArten | src/modules/einsatzsteuerung/logic.js | 1 | 0 |
+| KEIN_DATUM_TEXT | src/modules/einsatzsteuerung/logic.js | 0 | 0 |
 | KORREKTUR_MAX | src/modules/einsatzsteuerung/logic.js | 1 | 0 |
 | KORREKTUR_MIN | src/modules/einsatzsteuerung/logic.js | 1 | 0 |
 | KORREKTUR_NEUTRAL | src/modules/einsatzsteuerung/logic.js | 1 | 0 |
@@ -342,9 +342,10 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | BUERO_ABSCHLUSS_KEY | src/modules/lohn/buero.js | 0 | 1 |
 | BUERO_KEY | src/modules/lohn/buero.js | 2 | 1 |
 | BUERO_KONFIG_KEY | src/modules/lohn/buero.js | 0 | 1 |
-| bueroDatevZeilen | src/modules/lohn/buero.js | 1 | 0 |
+| bueroDatevZeilen | src/modules/lohn/buero.js | 1 | 1 |
 | einsatzTageVon | src/modules/lohn/nachweis.js | 1 | 1 |
 | VMA_STANDARD | src/modules/lohn/nachweis.js | 0 | 0 |
+| zaehltAlsEinsatz | src/modules/lohn/nachweis.js | 0 | 1 |
 | verlaufSeiten | src/modules/lohn/nachweisPdf.js | 1 | 0 |
 | VORLAGE_FARBEN | src/modules/lohn/nachweisVorlage.js | 0 | 0 |
 | LOHN_PRUEF_REGELN_STANDARD | src/modules/lohn/pruefassistent.js | 1 | 0 |
@@ -432,39 +433,3 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | downloadSharePointExcel | src/sharepoint.js | 0 | 0 |
 | sharepointConfigured | src/sharepoint.js | 0 | 0 |
 | FS_SKALA | src/styles.js | 1 | 0 |
-
-
-## Deux lignes que la nuit du 02→03.09.2026 a rendues parlantes
-
-<!-- 03.09.2026, tick d'adaptation doc-BALAYAGE-FAMILIE-II. Rapport re-mesuré à
-     froid après les 45 agents de réparation (AGENTEN-BILAN-2026-09-02.md) ;
-     décisions Q06/Q41 et Q27 retenues (dossier des règles K-1525, clos par
-     K-1542). Faits vérifiés par lecture de src/ cette nuit. -->
-
-- **`KEIN_PROFIL_TEXT`** (src/lib/roles.js, aucun lecteur : ni production, ni
-  banc, ni banc d'agent) — Q06/Q41 veut qu'un profil inconnu ouvre « konto »
-  avec ce texte, jamais le menu master. La moitié de la règle vit :
-  `KEIN_PROFIL` route bien vers « konto » (roles.js:315) et des bancs le
-  gardent. L'autre moitié est orpheline — la chaîne « Kein Profil hinterlegt —
-  bitte bei der Disposition melden. » n'est rendue NULLE PART dans src/ ; hors
-  sa déclaration (roles.js:501) elle n'est citée que par un commentaire de son
-  propre fichier (roles.js:314). À instruire vers le HAUT : ce n'est pas un
-  export à supprimer, c'est un écran à brancher.
-- **`TUEV_ABGELAUFEN_MARKE`** (src/modules/fuhrpark/logic.js, 1 banc) — faux
-  positif, ligne close, à ne pas ré-instruire : la marque « — ⚠ TÜV abgelaufen »
-  que Q27 fait porter aux `<select>` de Kfz-Kosten, Versicherung et Ereignisse
-  est composée par `fahrzeugAuswahlLabel` DANS le même fichier (logic.js:81) ;
-  aucune production extérieure n'a besoin de la constante, et son unique banc
-  la garde à bon droit.
-
-<!-- 03.09.2026 : l'instrument estampille `new Date().toISOString()`, soit le
-     jour UTC. Lancé à 01h4x heure locale il date ce rapport du 02.09 alors que
-     la nuit est celle du 03 ; la mesure ci-dessus est donc celle de la nuit du
-     02→03.09.2026. La correction de l'horodatage appartient à familie-ii.mjs,
-     pas à ce document. -->
-
-LECTURE DES BILANS VITEST, pour qui instruira ces lignes : la suite fait ~770
-fichiers / ~10 700 tests en 6 à 10 minutes et elle compte des « expected fail »
-qui NE SONT PAS des rouges — un `it.fails(...)` qui passe PROUVE un défaut
-encore vivant, et se retourne en `it(...)` à la réparation. Un décompte qui le
-prend pour un échec condamne des lignes saines.
