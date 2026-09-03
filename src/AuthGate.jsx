@@ -479,7 +479,13 @@ export default function AuthGate() {
         <p className="jg-in2" style={{ color: "#C7D0DB", fontSize: "clamp(15px, 3.5vw, 19px)", fontWeight: 500, margin: "14px 0 3px", maxWidth: 480 }}>
           {tt("Willkommen zurück.")}
         </p>
-        <p className="jg-in2" style={{ color: "#8A97A6", fontSize: "clamp(12.5px, 3vw, 14.5px)", fontWeight: 600, letterSpacing: .3, margin: "0 0 20px" }}>
+        {/* 03.09.2026 — K-1828 : cette ligne etait #8A97A6. Mesuree au pixel sur ce qui
+            est VRAIMENT peint (video + trois voiles semi-transparents, fond compose
+            rgb(43,48,51)), elle rendait 4.49 pour un seuil de 4.5 a 12,5 px : sous le
+            seuil, d'un cheveu, sur les trois largeurs. Le 5.30/6.17 qu'annoncait l'Œil
+            etait calcule contre rgb(10,21,35), un fond jamais peint sous ce texte
+            (defaut d'instrument K-1827). #AEBAC8 rend 6.77 contre le fond compose. */}
+        <p className="jg-in2" style={{ color: "#AEBAC8", fontSize: "clamp(12.5px, 3vw, 14.5px)", fontWeight: 600, letterSpacing: .3, margin: "0 0 20px" }}>
           {tt("Planung · Sicherheit · Team — alles im Blick.")}
         </p>
 
@@ -499,7 +505,10 @@ export default function AuthGate() {
             {busy ? "…" : tt("Anmelden")}
           </button>
           <button type="button" className="jg-link" disabled={busy} onClick={forgot}>{tt("Passwort vergessen?")}</button>
-          <div style={{ color: "#7E8B9C", fontSize: "var(--fs-sm)", marginTop: 12, lineHeight: 1.5 }}>
+          {/* 03.09.2026 — K-1828 : cette ligne etait #7E8B9C, soit 3.27 contre le fond
+              REELLEMENT compose sous elle (rgb(51,59,70)) pour un seuil de 4.5 a 12 px —
+              il manquait 1.23. #C7D0DB rend 7.26 contre ce meme fond. */}
+          <div style={{ color: "#C7D0DB", fontSize: "var(--fs-sm)", marginTop: 12, lineHeight: 1.5 }}>
             {tt("Anmeldung mit E-Mail und Passwort.")}
           </div>
           <div className="jg-mobile-credit">© 2026 · Entwickelt von <b>Romuald Wilfrid Nya</b></div>

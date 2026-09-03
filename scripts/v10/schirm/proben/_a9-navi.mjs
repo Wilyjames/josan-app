@@ -1,0 +1,174 @@
+// ============================================================
+//  03.09.2026 — COULOIR A, RONDE 3 · L'OUTIL PARTAGE DES SONDES « A9 ».
+//
+//  POURQUOI IL EXISTE. Les 27 rubriques `am_schirm` du balayage des 26
+//  Reviere disent toutes la meme chose : « aucun composant ne se rend en
+//  memoire (ni jsdom ni @testing-library au depot), CE QUI RESTE EST A
+//  L'ECRAN ». Chacune nomme un ECRAN, un PROFIL, un GESTE et un ATTENDU.
+//  Huit d'entre elles se jouent sans rien semer ni detruire — c'est la
+//  regle du cadre SCHIRM (« une sonde ne SEME rien ») — et elles
+//  partagent toutes le meme prealable : ATTEINDRE l'ecran nomme.
+//
+//  CE QUE LE MENU EST VRAIMENT (lu dans src/legacy/App.jsx l.2041-2051,
+//  jamais suppose) : `nav.side-nav` porte des GROUPES `button.side-grp-h`
+//  et, sous chacun, `div.side-grp-items > button` ; l'entree courante
+//  porte la classe `on` (l.2051). UN SEUL groupe est ouvert a la fois
+//  (`setOpenGrp(gopen?null:grp)`) : cliquer l'entree sans avoir ouvert
+//  son groupe vise un bouton non rendu. D'ou `naviZu` : le groupe
+//  D'ABORD, l'entree ENSUITE, et le verdict lu sur `.on` — pas sur un
+//  titre de section, qui varie d'un ecran a l'autre.
+//
+//  LA LARGEUR SE CHANGE APRES LA NAVIGATION, JAMAIS AVANT : sous 900 px
+//  la barre laterale se replie derriere `setMenuOpen` et l'entree n'est
+//  plus atteignable. Les sondes naviguent a 1280, puis mesurent au
+//  telephone. (Lecon de lohn-ecran-oeil, meme geste.)
+// ============================================================
+import { klickText } from "../../gemeinsam.mjs";
+import { MESURE_ECRAN } from "./lohn-ecran-oeil.schirm.mjs";
+
+/** Le role master/Administrator, actif — copie du geste de
+ *  `lohn-ecran-oeil` (le groupe PROTOKOLL n'existe que pour lui). */
+export async function assurerAdministrator(page, o) {
+  const aProtokoll = () => page.evaluate(() => [...document.querySelectorAll(".side-grp-h")]
+    .some((b) => /PROTOKOLL/.test((b.innerText || "").trim())));
+  if (await aProtokoll()) return true;
+  const surChoix = await page.evaluate(() => !document.querySelector(".side-nav"));
+  if (!surChoix) {
+    const bascule = await klickText(page, "Profil wechseln");
+    if (!bascule) { o.mesure("a9_diag_profil_bascule_absente", true); return false; }
+    await o.attendre(1200);
+  }
+  await klickText(page, "Administrator");
+  await o.attendre(1500);
+  return aProtokoll();
+}
+
+/** Ouvre le groupe `gruppe` du menu, clique l'entree `eintrag`, et rend
+ *  ce que le menu DIT ensuite (l'entree active). Aucun titre d'ecran
+ *  n'est ecrit ici : chaque sonde lit le sien. */
+export async function naviZu(page, o, gruppe, eintrag) {
+  const ouvrirGroupe = () => page.evaluate((g) => {
+    const h = [...document.querySelectorAll(".side-grp-h")]
+      .find((b) => (b.innerText || "").replace(/\s+/g, " ").trim().toUpperCase().includes(g.toUpperCase()));
+    if (!h) return false;
+    const deja = h.nextElementSibling && h.nextElementSibling.querySelector("button")
+      && h.nextElementSibling.querySelector("button").getClientRects().length > 0;
+    if (!deja) { h.scrollIntoView({ block: "center" }); h.click(); }
+    return true;
+  }, gruppe);
+
+  const groupeLa = await ouvrirGroupe();
+  if (!groupeLa) return { ok: false, grund: `groupe « ${gruppe} » absent du menu`, groupes: await groupes(page) };
+  await o.attendre(700);
+
+  const clique = await page.evaluate((e) => {
+    const b = [...document.querySelectorAll(".side-grp-items button")]
+      .filter((x) => (x.innerText || "").replace(/\s+/g, " ").trim() === e)
+      .sort((a, b2) => (b2.getClientRects().length - a.getClientRects().length))[0];
+    if (!b) return false;
+    b.scrollIntoView({ block: "center" });
+    b.click();
+    return true;
+  }, eintrag);
+  if (!clique) {
+    return { ok: false, grund: `entree « ${eintrag} » absente du groupe « ${gruppe} »`, eintraege: await eintraege(page) };
+  }
+  await o.attendre(2500);
+  const aktiv = await page.evaluate(() => {
+    const b = document.querySelector(".side-grp-items button.on");
+    return b ? (b.innerText || "").replace(/\s+/g, " ").trim() : null;
+  });
+  return { ok: aktiv === eintrag, aktiv, gewollt: eintrag };
+}
+
+export const groupes = (page) => page.evaluate(() => [...document.querySelectorAll(".side-grp-h")]
+  .map((b) => (b.innerText || "").replace(/\s+/g, " ").trim()));
+
+export const eintraege = (page) => page.evaluate(() => [...document.querySelectorAll(".side-grp-items button")]
+  .map((b) => (b.innerText || "").replace(/\s+/g, " ").trim()).filter(Boolean).slice(0, 60));
+
+/** LA SESSION EST VIVANTE — le prealable de toute sonde authentifiee.
+ *
+ *  03.09 (ronde 3, corrige au premier lauf) : ce geste exigeait la BARRE
+ *  LATERALE, et rendait donc ROUGE un ecran parfaitement sain. Apres la
+ *  connexion, l'app pose « Profil wählen » (Q06/Q41) : la session EST
+ *  vivante, mais aucun `.side-nav` n'existe encore — c'est `assurerAdministrator`
+ *  qui choisit le role juste apres. Le prealable est donc : AUCUN formulaire
+ *  de mot de passe, et l'un des deux ecrans du connecte (la barre, ou la
+ *  porte du choix de profil). Confondre « pas encore de role » avec « pas
+ *  de session » aurait coute six sondes rouges pour un defaut inexistant. */
+export async function aufDerMaison(page, o, sekunden = 25) {
+  for (let i = 0; i < sekunden * 2; i++) {
+    const etat = await page.evaluate(() => ({
+      form: !!document.querySelector("input[type=password]"),
+      nav: !!document.querySelector(".side-nav"),
+      wahl: /Profil w[äa]hlen/i.test((document.body || {}).innerText || ""),
+    }));
+    if (etat.form) return { ok: false, grund: "formulaire de connexion — la session du couloir n'est pas vivante" };
+    if (etat.nav) return { ok: true, wo: "barre laterale" };
+    if (etat.wahl) return { ok: true, wo: "porte « Profil wählen » — le role se choisit juste apres" };
+    await o.attendre(500);
+  }
+  const dernier = await page.evaluate(() => (document.body ? document.body.innerText : "").replace(/\s+/g, " ").slice(0, 160));
+  return { ok: false, grund: `aucune barre de travail en ${sekunden}s — dernier ecran lu : « ${dernier} »` };
+}
+
+/** LES MOTS COUPES. Un montant tronque est un fait mesurable : la boite
+ *  qui le porte defile alors qu'elle ne le devrait pas (scrollWidth au
+ *  dela du clientWidth) OU son style dit `text-overflow: ellipsis` et le
+ *  texte deborde. On rend les fautifs NOMMES — jamais un compte seul. */
+export const MESURE_TRONQUE = `(() => {
+  const out = [];
+  const argent = /(\\d[\\d .]*,\\d{2}\\s*€)|(€\\s*\\d)/;
+  for (const e of document.querySelectorAll("td, th, .kpi, .chip, .wchip, .fakt, .uk-name, div, span")) {
+    const t = (e.innerText || "").trim();
+    if (!t || t.length > 80 || !argent.test(t)) continue;
+    if (e.querySelector("td, th, div, span")) continue;   // seulement la feuille qui PORTE le texte
+    const r = e.getBoundingClientRect();
+    if (r.width <= 0 || r.height <= 0) continue;
+    const s = getComputedStyle(e);
+    const coupe = e.scrollWidth > e.clientWidth + 1;
+    if (!coupe) continue;
+    out.push({ texte: t.slice(0, 40), classe: String(e.className || "").slice(0, 50),
+      w: Math.round(r.width), scrollW: e.scrollWidth, ellipsis: s.textOverflow });
+  }
+  return out.slice(0, 12);
+})()`;
+
+/** LA MATRICE DE L'OEIL SUR UN ECRAN DEJA ATTEINT — les trois lois du
+ *  cadre (MESURE_ECRAN, importee de `lohn-ecran-oeil` : deux copies
+ *  deriveraient) plus la lecture des montants coupes. Rien n'est
+ *  navigue ici : chaque sonde atteint SON ecran, ce geste-la lui
+ *  appartient. Rend le detail mesure, pour qu'un rouge nomme le fautif.
+ *  Le viewport est rendu au cadre (1280x900) dans un `finally`. */
+export async function matriceSurEcran(page, o, cle, tailles) {
+  const lus = {};
+  try {
+    for (const t of tailles) {
+      await page.setViewport({ width: t.largeur, height: t.hauteur, deviceScaleFactor: 1 });
+      await o.attendre(1400);
+      const m = await page.evaluate(MESURE_ECRAN(!!t.mobile));
+      const coupes = await page.evaluate(MESURE_TRONQUE);
+      lus[t.nom] = { ...m, montants_coupes: coupes };
+      o.mesure(`${cle}_${t.nom}`, lus[t.nom]);
+
+      o.ok(m.L1, `${cle} @ ${t.nom} (${t.largeur}px) — L1 : aucun defilement horizontal du corps de page`);
+      o.ok(m.L3.verdict, `${cle} @ ${t.nom} — L3 : tout tableau plus large que son cadre defile dans un ancetre`
+        + ` a overflow-x (fautifs : ${JSON.stringify(m.L3.fautifs.slice(0, 5))})`);
+      if (t.mobile) {
+        o.ok(m.L2.verdict, `${cle} @ ${t.nom} — L2 : toute cible interactive fait >=44px (${m.L2.regel})`
+          + ` — ${m.L2.fautifs.length} fautif(s) juge(s) sur ${m.L2.fautifs_roh_nb} brut(s) ;`
+          + ` fautifs : ${JSON.stringify(m.L2.fautifs.slice(0, 6).map((f) => ({ t: f.texte, px: f.px, el: f.element_wh })))}`);
+      }
+      o.ok(coupes.length === 0, `${cle} @ ${t.nom} — aucun montant tronque dans sa boite`
+        + ` (fautifs : ${JSON.stringify(coupes.slice(0, 5))})`);
+    }
+  } finally {
+    await page.setViewport({ width: 1280, height: 900 });
+  }
+  return lus;
+}
+
+export const HANDY = { nom: "handy390", largeur: 390, hauteur: 844, mobile: true };
+export const HANDY360 = { nom: "handy360", largeur: 360, hauteur: 800, mobile: true };
+export const ARBEITSPLATZ = { nom: "arbeitsplatz1280", largeur: 1280, hauteur: 800, mobile: false };

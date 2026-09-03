@@ -1,11 +1,236 @@
 {
-  "joue_le": "2026-09-03T10:15:30.590Z",
+  "joue_le": "2026-09-03T19:35:08.465Z",
   "rapport": "SCHIRM-LETZTER-LAUF.json",
-  "aufruf": "--produktion --profil C:\\Users\\wilfr\\JosanV10\\profil",
-  "base": "https://josan-cockpit.de",
-  "mode": "PRODUKTION",
-  "geplant": 34,
+  "aufruf": "--serveur --url http://localhost:4192",
+  "base": "http://localhost:4192",
+  "mode": "LOKAL",
+  "geplant": 35,
   "sondes": [
+    {
+      "nom": "anmeldeschirm-oeil-matrix",
+      "origine": "R23 · A9 point (1) — matrice de l'Œil sur l'écran d'entrée déconnecté (390x844 et 1280x800)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "l'écran mesuré est bien celui du visiteur anonyme (aucune barre latérale de travail)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ handy (390px) — L1 : aucun défilement horizontal du corps de page (scrollWidth/clientWidth lus)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ handy — L3 : tout tableau plus large que son cadre défile dans un ancêtre à overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ handy — L2 : toute cible interactive fait ≥44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 0 fautif(s) jugé(s) sur 0 brut(s), 0 hors cible (doigt traversant) ; fautifs : []"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ handy — l'onglet « Mitarbeiter » est rendu (button, 156x44)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ handy — l'onglet « Mitarbeiter » : cible effective ≥44px (lu : 44px, 156x44 ; boîte de l'élément 156x44)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ handy — l'onglet « Disposition » est rendu (button, 156x44)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ handy — l'onglet « Disposition » : cible effective ≥44px (lu : 44px, 156x44 ; boîte de l'élément 156x44)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ handy — le lien « Passwort vergessen? » est rendu (button, 328x44)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ handy — le lien « Passwort vergessen? » : cible effective ≥44px (lu : 44px, 328x44 ; boîte de l'élément 328x44)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ handy — le sélecteur de langue est rendu (select, 93x44)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ handy — le sélecteur de langue : cible effective ≥44px (lu : 44px, 93x44 ; boîte de l'élément 93x44)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ handy — le bouton « Anmelden » est rendu (button, 328x50)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ handy — le bouton « Anmelden » : cible effective ≥44px (lu : 50px, 328x50 ; boîte de l'élément 328x50)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ arbeitsplatz (1280px) — L1 : aucun défilement horizontal du corps de page (scrollWidth/clientWidth lus)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ arbeitsplatz — L3 : tout tableau plus large que son cadre défile dans un ancêtre à overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ arbeitsplatz — l'onglet « Mitarbeiter » est rendu (button, 157x44)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ arbeitsplatz — l'onglet « Disposition » est rendu (button, 157x44)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ arbeitsplatz — le lien « Passwort vergessen? » est rendu (button, 330x44)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ arbeitsplatz — le sélecteur de langue est rendu (select, 93x44)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ arbeitsplatz — le bouton « Anmelden » est rendu (button, 330x50)"
+        }
+      ],
+      "mesures": {
+        "navigation_ms": 357,
+        "rendu_du_formulaire_ms": 120,
+        "anmeldeschirm_handy": {
+          "L1": true,
+          "L2": {
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 0,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 0
+        },
+        "cibles_handy": {
+          "onglet_mitarbeiter": {
+            "da": true,
+            "px": 44,
+            "w": 156,
+            "h": 44,
+            "element_wh": "156x44",
+            "balise": "button",
+            "classe": "jg-tab on"
+          },
+          "onglet_disposition": {
+            "da": true,
+            "px": 44,
+            "w": 156,
+            "h": 44,
+            "element_wh": "156x44",
+            "balise": "button",
+            "classe": "jg-tab"
+          },
+          "lien_passwort_vergessen": {
+            "da": true,
+            "px": 44,
+            "w": 328,
+            "h": 44,
+            "element_wh": "328x44",
+            "balise": "button",
+            "classe": "jg-link"
+          },
+          "wahl_der_sprache": {
+            "da": true,
+            "px": 44,
+            "w": 93,
+            "h": 44,
+            "element_wh": "93x44",
+            "balise": "select",
+            "classe": "jg-lang"
+          },
+          "knopf_anmelden": {
+            "da": true,
+            "px": 50,
+            "w": 328,
+            "h": 50,
+            "element_wh": "328x50",
+            "balise": "button",
+            "classe": "jg-btn"
+          }
+        },
+        "anmeldeschirm_arbeitsplatz": {
+          "L1": true,
+          "L2": {
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 0,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 0
+        },
+        "cibles_arbeitsplatz": {
+          "onglet_mitarbeiter": {
+            "da": true,
+            "px": 44,
+            "w": 157,
+            "h": 44,
+            "element_wh": "157x44",
+            "balise": "button",
+            "classe": "jg-tab on"
+          },
+          "onglet_disposition": {
+            "da": true,
+            "px": 44,
+            "w": 157,
+            "h": 44,
+            "element_wh": "157x44",
+            "balise": "button",
+            "classe": "jg-tab"
+          },
+          "lien_passwort_vergessen": {
+            "da": true,
+            "px": 44,
+            "w": 330,
+            "h": 44,
+            "element_wh": "330x44",
+            "balise": "button",
+            "classe": "jg-link"
+          },
+          "wahl_der_sprache": {
+            "da": true,
+            "px": 44,
+            "w": 93,
+            "h": 44,
+            "element_wh": "93x44",
+            "balise": "select",
+            "classe": "jg-lang"
+          },
+          "knopf_anmelden": {
+            "da": true,
+            "px": 50,
+            "w": 330,
+            "h": 50,
+            "element_wh": "330x50",
+            "balise": "button",
+            "classe": "jg-btn"
+          }
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    },
     {
       "nom": "anmeldung-formular",
       "origine": "P0 du lot L209 (22.08) re-mesuré le 27.08 · n°364",
@@ -53,14 +278,14 @@
         }
       ],
       "mesures": {
-        "navigation_ms": 1764,
+        "navigation_ms": 311,
         "navigation_plafond_franchi_ms": null,
-        "rendu_du_formulaire_ms": 264,
+        "rendu_du_formulaire_ms": 114,
         "formulaires": 1,
         "colle_mail_signes": 24,
         "colle_pw_signes": 14,
         "onglet_cible_trouvee": true,
-        "onglet_bascule_ms": 16,
+        "onglet_bascule_ms": 14,
         "onglet_bascule_plafond_franchi_ms": null,
         "apres_rerendu_mail_signes": 24,
         "apres_rerendu_pw_signes": 14,
@@ -180,7 +405,7 @@
         },
         {
           "ok": true,
-          "phrase": "l'ecran a bien ete veille en continu depuis sa creation (echantillons: 7)"
+          "phrase": "l'ecran a bien ete veille en continu depuis sa creation (echantillons: 6)"
         },
         {
           "ok": true,
@@ -188,9 +413,9 @@
         }
       ],
       "mesures": {
-        "navigation_ms": 919,
+        "navigation_ms": 411,
         "navigation_plafond_franchi_ms": null,
-        "rendu_du_choix_ms": 115,
+        "rendu_du_choix_ms": 192,
         "select_vise": "select.jg-lang",
         "options_langue": [
           "Deutsch",
@@ -200,11 +425,11 @@
           "Polski",
           "Română"
         ],
-        "langue_Français_ms": 12,
+        "langue_Français_ms": 62,
         "langue_Français_plafond_franchi": false,
-        "langue_Türkçe_ms": 49,
+        "langue_Türkçe_ms": 38,
         "langue_Türkçe_plafond_franchi": false,
-        "langue_Română_ms": 33,
+        "langue_Română_ms": 88,
         "langue_Română_plafond_franchi": false,
         "longueurs": {
           "de": 262,
@@ -221,9 +446,9 @@
           "exemples_tr": [],
           "exemples_ro": []
         },
-        "langue_Deutsch_ms": 18,
+        "langue_Deutsch_ms": 55,
         "langue_Deutsch_plafond_franchi": false,
-        "veille_echantillons": 7,
+        "veille_echantillons": 6,
         "veille_langues_max": 6,
         "veille_cle_brute_vue": null,
         "veille_arret": "veille encore vivante"
@@ -238,7 +463,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-a1-freigabe-gesperrt",
@@ -247,7 +473,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-a10-zuschlagregel-loeschen",
@@ -256,7 +483,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-a11-auszahlung-egale-brutto-moins-abzuege",
@@ -265,7 +493,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-a12-bord-annee-cloture-retroactive",
@@ -274,7 +503,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-absenzen-kategorien",
@@ -283,7 +513,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-ausfallschicht",
@@ -292,7 +523,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-bord-mois-un-jour",
@@ -301,7 +533,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-bord-mois-vide-taux-null",
@@ -310,7 +543,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-bord-taux-virgule",
@@ -319,7 +553,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-buerolohn-doppelzugehoerigkeit",
@@ -328,7 +563,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-ecran-oeil",
@@ -337,7 +573,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-etalon-sechs-flaechen",
@@ -346,7 +583,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-export-bleibt-deutsch",
@@ -355,7 +593,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-funktionen-katalog",
@@ -364,7 +603,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-funktionszusatz-je-mann",
@@ -373,7 +613,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-grundlohn-berechnung",
@@ -382,7 +623,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-integritaet-suppression-pendant-export",
@@ -391,7 +633,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-klaerung",
@@ -400,7 +643,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-monatsabschluss-datev",
@@ -409,7 +653,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-nachweis-pdf-vorlage",
@@ -418,7 +663,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-ohne-sitzung",
@@ -447,7 +693,7 @@
         },
         {
           "ok": true,
-          "phrase": "l'ecran a bien ete veille en continu depuis sa creation (echantillons: 6)"
+          "phrase": "l'ecran a bien ete veille en continu depuis sa creation (echantillons: 4)"
         },
         {
           "ok": true,
@@ -507,16 +753,16 @@
         }
       ],
       "mesures": {
-        "navigation_ms": 946,
+        "navigation_ms": 442,
         "navigation_plafond_franchi_ms": null,
-        "rendu_du_formulaire_ms": 77,
+        "rendu_du_formulaire_ms": 178,
         "chemin_servi": "/lohn",
         "montants_a_l_ecran": 0,
-        "veille_echantillons": 6,
+        "veille_echantillons": 4,
         "veille_borne_atteinte": false,
         "veille_fehler": null,
         "veille_montants_max": 0,
-        "bundle": "index-BvVjb8jX.js",
+        "bundle": "index-DOEoMgku.js",
         "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
         "bundle_motif": null,
         "cles_de_l_argent_interrogees": 9,
@@ -588,7 +834,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-poids-population",
@@ -597,7 +844,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-repetition",
@@ -606,7 +854,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-transversal-konkurrenz",
@@ -615,7 +864,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-verlauf-temoin",
@@ -624,7 +874,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-vertragsart-steuerklasse",
@@ -633,7 +884,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-vorschuss-uebersicht",
@@ -642,7 +894,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-wortlaut35-psa-code",
@@ -651,7 +904,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "lohn-zuschlaege-kumul",
@@ -660,7 +914,8 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire"
+      "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)",
+      "ohne_messung": true
     },
     {
       "nom": "netzwerk-ohne-sitzung",
@@ -681,7 +936,7 @@
         },
         {
           "ok": true,
-          "phrase": "le code servi ne porte aucun secret hors la clé publiable — sur 5111060 octets réellement lus (trouvé: aucun ; morceaux illisibles: aucun)"
+          "phrase": "le code servi ne porte aucun secret hors la clé publiable — sur 5268905 octets réellement lus (trouvé: aucun ; morceaux illisibles: aucun)"
         },
         {
           "ok": true,
@@ -765,7 +1020,7 @@
         },
         {
           "ok": true,
-          "phrase": "l'ecran racine a bien ete veille en continu depuis sa creation (echantillons: 159)"
+          "phrase": "l'ecran racine a bien ete veille en continu depuis sa creation (echantillons: 187)"
         },
         {
           "ok": true,
@@ -776,14 +1031,14 @@
         "depot_tables_lues": 62,
         "depot_tables_sans_filet": "leistungsnachweise,planungs_faelle",
         "depot_surface_depuis_le_27_08": 0,
-        "navigation_ms": 1231,
+        "navigation_ms": 390,
         "navigation_plafond_franchi_ms": null,
-        "rendu_de_la_balise_ms": 70,
-        "bundle": "index-BvVjb8jX.js",
+        "rendu_de_la_balise_ms": 146,
+        "bundle": "index-DOEoMgku.js",
         "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
         "statik_chunks": 59,
         "statik_chunks_illisibles": "aucun",
-        "statik_octets": 5111060,
+        "statik_octets": 5268905,
         "statik_carte_des_sources": "200 pas une carte",
         "statik_secrets_dans_le_bundle": "aucun",
         "tables_interrogees": 62,
@@ -829,7 +1084,7 @@
         "n366_ecriture_executee_au_GRANT": "aucune",
         "n366_insert_passe_le_GRANT": "aucune",
         "n366_etat": "CLOS — anon n'a plus aucun privilege de table",
-        "veille_echantillons": 159,
+        "veille_echantillons": 187,
         "veille_montants_max": 0
       },
       "console_erreurs": [],
@@ -1514,41 +1769,20 @@
       ]
     }
   ],
-  "verdict": "VERT",
-  "sitzung": "ABSENTE",
-  "profil": "C:\\Users\\wilfr\\JosanV10\\profil",
-  "sitzung_schirm": {
-    "gesetzt": false,
-    "lebt": false,
-    "zustand": "unentschieden",
-    "sekunden": 40.4,
-    "gesehen": {
-      "seitenleiste": false,
-      "profilwahl": false,
-      "anmeldeformular": false,
-      "neuesPasswort": false,
-      "keinZugang": false,
-      "keinNetz": false,
-      "titel": "JOSAN · COCKPIT · WIRD GELADEN"
-    },
-    "profilwahlDurchschritten": false,
-    "lesefehler": null,
-    "grund": "l'ecran n'a pas fini de se poser en 40 s (dernier etat lu : unentschieden)"
-  },
-  "sitzung_befund": {
-    "lebt": true,
-    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
-    "echeance": "2026-09-03T10:20:27.000Z",
-    "perime": false,
-    "relevable": true,
-    "motif": "jeton encore valide"
+  "verdict": "OHNE MESSUNG",
+  "ohne_messung": {
+    "warum": "SANS MESURE : 30 sonde(s) sur 35 n'ont PAS PU etre mesurees — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne) (K-1761 §3 : l'absence de mesure suffit, le jeton ne decide pas du verdict)",
+    "uebersprungen": 30,
+    "gespielt": 5,
+    "geplant": 35,
+    "fuer_den_leser": "SANS MESURE n'est ni un vert ni un rouge de l'app : c'est un ROUGE D'INSTRUMENT. La Porte (P5/P7) et la ronde du couloir A ne deploient rien sur ce lauf et ne concluent rien de la production."
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
     "app": 5,
-    "garde": 1,
+    "garde": 0,
     "fremd": 0,
-    "sondes_die_luden": 4,
+    "sondes_die_luden": 5,
     "je_sonde": 1,
     "hochrechnung_je_tag": 40,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",

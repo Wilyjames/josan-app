@@ -1,6 +1,6 @@
 {
-  "joue_le": "2026-09-03T19:01:13.861Z",
-  "base": "http://localhost:4316",
+  "joue_le": "2026-09-03T20:33:36.860Z",
+  "base": "http://localhost:4344",
   "cellules": [
     {
       "cle": "anmeldung.handy.hell",
@@ -16,8 +16,8 @@
         "L6": true,
         "L6_herites": 0
       },
-      "pixels": "IDENTIQUES",
-      "empreinte": "77b74f1a2c4e1057",
+      "pixels": "ECART",
+      "empreinte": "1b0c8ff1d77abbef",
       "gel": [
         {
           "readyState": 4,
@@ -50,6 +50,86 @@
         "L6_sans_fond": 0,
         "L6_sans_fond_liste": [
           {
+            "balise": "h1",
+            "texte": "Josan Cockpit",
+            "cause": "degrade_mesure",
+            "sur": "div",
+            "px": 40,
+            "couleur": "rgb(255, 255, 255)",
+            "gras": true,
+            "bild": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) 100%)",
+            "mesure": {
+              "messbar": true,
+              "stopps": 3,
+              "seuil": 3,
+              "pire": {
+                "fond": "rgb(8, 16, 28)",
+                "ratio": 19.07
+              },
+              "ok": true
+            }
+          },
+          {
+            "balise": "span",
+            "texte": "Josan",
+            "cause": "degrade_mesure",
+            "sur": "div",
+            "px": 40,
+            "couleur": "rgb(185, 154, 86)",
+            "gras": true,
+            "bild": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) 100%)",
+            "mesure": {
+              "messbar": true,
+              "stopps": 3,
+              "seuil": 3,
+              "pire": {
+                "fond": "rgb(8, 16, 28)",
+                "ratio": 7.1
+              },
+              "ok": true
+            }
+          },
+          {
+            "balise": "p",
+            "texte": "Willkommen zurück.",
+            "cause": "degrade_mesure",
+            "sur": "div",
+            "px": 15,
+            "couleur": "rgb(199, 208, 219)",
+            "gras": false,
+            "bild": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) 100%)",
+            "mesure": {
+              "messbar": true,
+              "stopps": 3,
+              "seuil": 4.5,
+              "pire": {
+                "fond": "rgb(8, 16, 28)",
+                "ratio": 12.24
+              },
+              "ok": true
+            }
+          },
+          {
+            "balise": "p",
+            "texte": "Planung · Sicherheit · Team — alles im B",
+            "cause": "degrade_mesure",
+            "sur": "div",
+            "px": 12.5,
+            "couleur": "rgb(174, 186, 200)",
+            "gras": false,
+            "bild": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) 100%)",
+            "mesure": {
+              "messbar": true,
+              "stopps": 3,
+              "seuil": 4.5,
+              "pire": {
+                "fond": "rgb(8, 16, 28)",
+                "ratio": 9.68
+              },
+              "ok": true
+            }
+          },
+          {
             "balise": "button",
             "texte": "Mitarbeiter",
             "cause": "degrade_mesure",
@@ -71,6 +151,26 @@
           },
           {
             "balise": "button",
+            "texte": "Disposition",
+            "cause": "degrade_mesure",
+            "sur": "div",
+            "px": 13,
+            "couleur": "rgb(185, 196, 210)",
+            "gras": true,
+            "bild": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) 100%)",
+            "mesure": {
+              "messbar": true,
+              "stopps": 3,
+              "seuil": 4.5,
+              "pire": {
+                "fond": "rgb(8, 16, 28)",
+                "ratio": 10.8
+              },
+              "ok": true
+            }
+          },
+          {
+            "balise": "button",
             "texte": "Anmelden",
             "cause": "degrade_mesure",
             "sur": "button",
@@ -85,6 +185,86 @@
               "pire": {
                 "fond": "rgb(185, 154, 86)",
                 "ratio": 5.76
+              },
+              "ok": true
+            }
+          },
+          {
+            "balise": "button",
+            "texte": "Passwort vergessen?",
+            "cause": "degrade_mesure",
+            "sur": "div",
+            "px": 12,
+            "couleur": "rgb(174, 185, 198)",
+            "gras": true,
+            "bild": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) 100%)",
+            "mesure": {
+              "messbar": true,
+              "stopps": 3,
+              "seuil": 4.5,
+              "pire": {
+                "fond": "rgb(8, 16, 28)",
+                "ratio": 9.58
+              },
+              "ok": true
+            }
+          },
+          {
+            "balise": "div",
+            "texte": "Anmeldung mit E-Mail und Passwort.",
+            "cause": "degrade_mesure",
+            "sur": "div",
+            "px": 12,
+            "couleur": "rgb(199, 208, 219)",
+            "gras": false,
+            "bild": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) 100%)",
+            "mesure": {
+              "messbar": true,
+              "stopps": 3,
+              "seuil": 4.5,
+              "pire": {
+                "fond": "rgb(8, 16, 28)",
+                "ratio": 12.24
+              },
+              "ok": true
+            }
+          },
+          {
+            "balise": "div",
+            "texte": "© 2026 · Entwickelt von Romuald Wilfrid ",
+            "cause": "degrade_mesure",
+            "sur": "div",
+            "px": 11,
+            "couleur": "rgba(255, 255, 255, 0.55)",
+            "gras": false,
+            "bild": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) 100%)",
+            "mesure": {
+              "messbar": true,
+              "stopps": 3,
+              "seuil": 4.5,
+              "pire": {
+                "fond": "rgb(8, 16, 28)",
+                "ratio": 6.21
+              },
+              "ok": true
+            }
+          },
+          {
+            "balise": "b",
+            "texte": "Romuald Wilfrid Nya",
+            "cause": "degrade_mesure",
+            "sur": "div",
+            "px": 11,
+            "couleur": "rgb(212, 188, 133)",
+            "gras": true,
+            "bild": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) 100%)",
+            "mesure": {
+              "messbar": true,
+              "stopps": 3,
+              "seuil": 4.5,
+              "pire": {
+                "fond": "rgb(8, 16, 28)",
+                "ratio": 10.29
               },
               "ok": true
             }
@@ -107,8 +287,8 @@
         "L6": true,
         "L6_herites": 0
       },
-      "pixels": "IDENTIQUES",
-      "empreinte": "9746d45cbc4c53c2",
+      "pixels": "ECART",
+      "empreinte": "88c92bc75e6e1efa",
       "gel": [
         {
           "readyState": 4,
@@ -141,6 +321,86 @@
         "L6_sans_fond": 0,
         "L6_sans_fond_liste": [
           {
+            "balise": "h1",
+            "texte": "Josan Cockpit",
+            "cause": "degrade_mesure",
+            "sur": "div",
+            "px": 80.6,
+            "couleur": "rgb(255, 255, 255)",
+            "gras": true,
+            "bild": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) 100%)",
+            "mesure": {
+              "messbar": true,
+              "stopps": 3,
+              "seuil": 3,
+              "pire": {
+                "fond": "rgb(8, 16, 28)",
+                "ratio": 19.07
+              },
+              "ok": true
+            }
+          },
+          {
+            "balise": "span",
+            "texte": "Josan",
+            "cause": "degrade_mesure",
+            "sur": "div",
+            "px": 80.6,
+            "couleur": "rgb(185, 154, 86)",
+            "gras": true,
+            "bild": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) 100%)",
+            "mesure": {
+              "messbar": true,
+              "stopps": 3,
+              "seuil": 3,
+              "pire": {
+                "fond": "rgb(8, 16, 28)",
+                "ratio": 7.1
+              },
+              "ok": true
+            }
+          },
+          {
+            "balise": "p",
+            "texte": "Willkommen zurück.",
+            "cause": "degrade_mesure",
+            "sur": "div",
+            "px": 19,
+            "couleur": "rgb(199, 208, 219)",
+            "gras": false,
+            "bild": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) 100%)",
+            "mesure": {
+              "messbar": true,
+              "stopps": 3,
+              "seuil": 4.5,
+              "pire": {
+                "fond": "rgb(8, 16, 28)",
+                "ratio": 12.24
+              },
+              "ok": true
+            }
+          },
+          {
+            "balise": "p",
+            "texte": "Planung · Sicherheit · Team — alles im B",
+            "cause": "degrade_mesure",
+            "sur": "div",
+            "px": 14.5,
+            "couleur": "rgb(174, 186, 200)",
+            "gras": false,
+            "bild": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) 100%)",
+            "mesure": {
+              "messbar": true,
+              "stopps": 3,
+              "seuil": 4.5,
+              "pire": {
+                "fond": "rgb(8, 16, 28)",
+                "ratio": 9.68
+              },
+              "ok": true
+            }
+          },
+          {
             "balise": "button",
             "texte": "Mitarbeiter",
             "cause": "degrade_mesure",
@@ -162,6 +422,26 @@
           },
           {
             "balise": "button",
+            "texte": "Disposition",
+            "cause": "degrade_mesure",
+            "sur": "div",
+            "px": 13,
+            "couleur": "rgb(185, 196, 210)",
+            "gras": true,
+            "bild": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) 100%)",
+            "mesure": {
+              "messbar": true,
+              "stopps": 3,
+              "seuil": 4.5,
+              "pire": {
+                "fond": "rgb(8, 16, 28)",
+                "ratio": 10.8
+              },
+              "ok": true
+            }
+          },
+          {
+            "balise": "button",
             "texte": "Anmelden",
             "cause": "degrade_mesure",
             "sur": "button",
@@ -176,6 +456,86 @@
               "pire": {
                 "fond": "rgb(185, 154, 86)",
                 "ratio": 5.76
+              },
+              "ok": true
+            }
+          },
+          {
+            "balise": "button",
+            "texte": "Passwort vergessen?",
+            "cause": "degrade_mesure",
+            "sur": "div",
+            "px": 12,
+            "couleur": "rgb(174, 185, 198)",
+            "gras": true,
+            "bild": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) 100%)",
+            "mesure": {
+              "messbar": true,
+              "stopps": 3,
+              "seuil": 4.5,
+              "pire": {
+                "fond": "rgb(8, 16, 28)",
+                "ratio": 9.58
+              },
+              "ok": true
+            }
+          },
+          {
+            "balise": "div",
+            "texte": "Anmeldung mit E-Mail und Passwort.",
+            "cause": "degrade_mesure",
+            "sur": "div",
+            "px": 12,
+            "couleur": "rgb(199, 208, 219)",
+            "gras": false,
+            "bild": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) 100%)",
+            "mesure": {
+              "messbar": true,
+              "stopps": 3,
+              "seuil": 4.5,
+              "pire": {
+                "fond": "rgb(8, 16, 28)",
+                "ratio": 12.24
+              },
+              "ok": true
+            }
+          },
+          {
+            "balise": "div",
+            "texte": "© 2026 · Entwickelt von Romuald Wilfrid ",
+            "cause": "degrade_mesure",
+            "sur": "div",
+            "px": 11,
+            "couleur": "rgba(255, 255, 255, 0.55)",
+            "gras": false,
+            "bild": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) 100%)",
+            "mesure": {
+              "messbar": true,
+              "stopps": 3,
+              "seuil": 4.5,
+              "pire": {
+                "fond": "rgb(8, 16, 28)",
+                "ratio": 6.21
+              },
+              "ok": true
+            }
+          },
+          {
+            "balise": "span",
+            "texte": "Romuald Wilfrid Nya",
+            "cause": "degrade_mesure",
+            "sur": "div",
+            "px": 11,
+            "couleur": "rgb(212, 188, 133)",
+            "gras": true,
+            "bild": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) 100%)",
+            "mesure": {
+              "messbar": true,
+              "stopps": 3,
+              "seuil": 4.5,
+              "pire": {
+                "fond": "rgb(8, 16, 28)",
+                "ratio": 10.29
               },
               "ok": true
             }
@@ -198,8 +558,8 @@
         "L6": true,
         "L6_herites": 0
       },
-      "pixels": "IDENTIQUES",
-      "empreinte": "3687937198fa4522",
+      "pixels": "ECART",
+      "empreinte": "f461ccc631556c4c",
       "gel": [
         {
           "readyState": 4,
@@ -232,6 +592,86 @@
         "L6_sans_fond": 0,
         "L6_sans_fond_liste": [
           {
+            "balise": "h1",
+            "texte": "Josan Cockpit",
+            "cause": "degrade_mesure",
+            "sur": "div",
+            "px": 84,
+            "couleur": "rgb(255, 255, 255)",
+            "gras": true,
+            "bild": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) 100%)",
+            "mesure": {
+              "messbar": true,
+              "stopps": 3,
+              "seuil": 3,
+              "pire": {
+                "fond": "rgb(8, 16, 28)",
+                "ratio": 19.07
+              },
+              "ok": true
+            }
+          },
+          {
+            "balise": "span",
+            "texte": "Josan",
+            "cause": "degrade_mesure",
+            "sur": "div",
+            "px": 84,
+            "couleur": "rgb(185, 154, 86)",
+            "gras": true,
+            "bild": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) 100%)",
+            "mesure": {
+              "messbar": true,
+              "stopps": 3,
+              "seuil": 3,
+              "pire": {
+                "fond": "rgb(8, 16, 28)",
+                "ratio": 7.1
+              },
+              "ok": true
+            }
+          },
+          {
+            "balise": "p",
+            "texte": "Willkommen zurück.",
+            "cause": "degrade_mesure",
+            "sur": "div",
+            "px": 19,
+            "couleur": "rgb(199, 208, 219)",
+            "gras": false,
+            "bild": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) 100%)",
+            "mesure": {
+              "messbar": true,
+              "stopps": 3,
+              "seuil": 4.5,
+              "pire": {
+                "fond": "rgb(8, 16, 28)",
+                "ratio": 12.24
+              },
+              "ok": true
+            }
+          },
+          {
+            "balise": "p",
+            "texte": "Planung · Sicherheit · Team — alles im B",
+            "cause": "degrade_mesure",
+            "sur": "div",
+            "px": 14.5,
+            "couleur": "rgb(174, 186, 200)",
+            "gras": false,
+            "bild": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) 100%)",
+            "mesure": {
+              "messbar": true,
+              "stopps": 3,
+              "seuil": 4.5,
+              "pire": {
+                "fond": "rgb(8, 16, 28)",
+                "ratio": 9.68
+              },
+              "ok": true
+            }
+          },
+          {
             "balise": "button",
             "texte": "Mitarbeiter",
             "cause": "degrade_mesure",
@@ -247,6 +687,26 @@
               "pire": {
                 "fond": "rgb(185, 154, 86)",
                 "ratio": 5.76
+              },
+              "ok": true
+            }
+          },
+          {
+            "balise": "button",
+            "texte": "Disposition",
+            "cause": "degrade_mesure",
+            "sur": "div",
+            "px": 13,
+            "couleur": "rgb(185, 196, 210)",
+            "gras": true,
+            "bild": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) 100%)",
+            "mesure": {
+              "messbar": true,
+              "stopps": 3,
+              "seuil": 4.5,
+              "pire": {
+                "fond": "rgb(8, 16, 28)",
+                "ratio": 10.8
               },
               "ok": true
             }
@@ -270,13 +730,93 @@
               },
               "ok": true
             }
+          },
+          {
+            "balise": "button",
+            "texte": "Passwort vergessen?",
+            "cause": "degrade_mesure",
+            "sur": "div",
+            "px": 12,
+            "couleur": "rgb(174, 185, 198)",
+            "gras": true,
+            "bild": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) 100%)",
+            "mesure": {
+              "messbar": true,
+              "stopps": 3,
+              "seuil": 4.5,
+              "pire": {
+                "fond": "rgb(8, 16, 28)",
+                "ratio": 9.58
+              },
+              "ok": true
+            }
+          },
+          {
+            "balise": "div",
+            "texte": "Anmeldung mit E-Mail und Passwort.",
+            "cause": "degrade_mesure",
+            "sur": "div",
+            "px": 12,
+            "couleur": "rgb(199, 208, 219)",
+            "gras": false,
+            "bild": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) 100%)",
+            "mesure": {
+              "messbar": true,
+              "stopps": 3,
+              "seuil": 4.5,
+              "pire": {
+                "fond": "rgb(8, 16, 28)",
+                "ratio": 12.24
+              },
+              "ok": true
+            }
+          },
+          {
+            "balise": "div",
+            "texte": "© 2026 · Entwickelt von Romuald Wilfrid ",
+            "cause": "degrade_mesure",
+            "sur": "div",
+            "px": 11,
+            "couleur": "rgba(255, 255, 255, 0.55)",
+            "gras": false,
+            "bild": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) 100%)",
+            "mesure": {
+              "messbar": true,
+              "stopps": 3,
+              "seuil": 4.5,
+              "pire": {
+                "fond": "rgb(8, 16, 28)",
+                "ratio": 6.21
+              },
+              "ok": true
+            }
+          },
+          {
+            "balise": "span",
+            "texte": "Romuald Wilfrid Nya",
+            "cause": "degrade_mesure",
+            "sur": "div",
+            "px": 11,
+            "couleur": "rgb(212, 188, 133)",
+            "gras": true,
+            "bild": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) 100%)",
+            "mesure": {
+              "messbar": true,
+              "stopps": 3,
+              "seuil": 4.5,
+              "pire": {
+                "fond": "rgb(8, 16, 28)",
+                "ratio": 10.29
+              },
+              "ok": true
+            }
           }
         ],
         "http": []
       }
     }
   ],
-  "verdict": "VERT",
+  "verdict": "ROUGE",
   "cellules_distinctes": 3,
   "cellules_non_gelees": 0
 }

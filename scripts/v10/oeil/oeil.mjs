@@ -408,7 +408,54 @@ const MESURE_LOIS = (estMobile) => `(() => {
   // n'est peint derrière : ce n'est pas une impossibilité de mesure, c'est
   // un fond qu'on n'a pas trouvé). Les deux tombaient dans le même
   // compteur et se couvraient l'un l'autre. La cause est désormais rendue.
+  // 03.09.2026 (soir, correcteur R24/instrument) — K-1827 : LA VIDEO N'EST
+  // PAS UN ANCETRE, ET LA REMONTEE LA TRAVERSAIT SANS LA VOIR.
+  // \`fondDe\` ne parcourait que la chaine des PARENTS. Un element peint
+  // DERRIERE le texte sans le contenir — la <video> .jg-video de l'ecran de
+  // connexion est un FRERE (z-index 0), avec 3 a 6 voiles semi-transparents
+  // entre elle et le texte — n'est sur aucun chemin d'ancetres : la
+  // remontee l'ignorait et s'arretait sur le premier fond opaque plus loin
+  // (div.jg-root, rgb(10,21,35)). Mesure du couloir B : 11 textes sur 11
+  // avaient une video peinte sous eux, 9 etaient juges contre un fond QUE
+  // PERSONNE NE VOIT, et TOUJOURS dans le sens de la surestimation
+  // (h1 « Cockpit » 18.35 annonce contre 9.88 reel ; span « Josan » 6.83
+  // contre 3.46). On lit desormais la PILE REELLEMENT PEINTE sous le texte
+  // (elementsFromPoint au centre de sa boite), pas la seule parente : le
+  // premier fond opaque de cette pile fait foi, et une <video>/<img>/
+  // <canvas> rencontree AVANT lui rend la mesure impossible — c'est le
+  // \`sansFond\` que l'en-tete promet depuis toujours et qui rendait 0.
+  // La remontee des ancetres reste le repli quand la pile est indisponible
+  // (boite vide, texte hors de la fenetre) : on ne perd aucun cas.
+  const pilePeinte = (e) => {
+    const r = e.getBoundingClientRect();
+    if (!r.width || !r.height) return null;
+    if (r.bottom < 0 || r.top > window.innerHeight) return null;
+    const x = Math.min(Math.max(r.left + r.width / 2, 1), window.innerWidth - 1);
+    const y = Math.min(Math.max(r.top + r.height / 2, 1), window.innerHeight - 1);
+    const pile = document.elementsFromPoint(x, y) || [];
+    const i = pile.indexOf(e);
+    if (i >= 0) return pile.slice(i);
+    return pile.length ? pile : null;
+  };
+  const fondDeLaPile = (pile) => {
+    for (const n of pile) {
+      if (!n || !n.tagName) continue;
+      const t = n.tagName.toLowerCase();
+      if (t === "video" || t === "img" || t === "canvas" || t === "svg") {
+        const src = n.currentSrc || n.getAttribute("poster") || n.getAttribute("src") || t;
+        return { fond: null, cause: "image_ou_video", sur: t, bild: 'url("' + src + '")' };
+      }
+      const st = getComputedStyle(n);
+      const c = analyse(st.backgroundColor);
+      if (c && c.a >= 0.99) return { fond: c };
+      if (st.backgroundImage && st.backgroundImage !== "none")
+        return { fond: null, cause: "image_ou_video", sur: t, bild: st.backgroundImage };
+    }
+    return null;
+  };
   const fondDe = (e) => {
+    const pile = pilePeinte(e);
+    if (pile) { const trouve = fondDeLaPile(pile); if (trouve) return trouve; }
     let a = e;
     while (a && a !== document.documentElement) {
       const c = analyse(getComputedStyle(a).backgroundColor);

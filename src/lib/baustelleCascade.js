@@ -630,9 +630,47 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
       }));
   }
 
+  // ============================================================
+  //  R08 · 03.09.2026 (K-1690) — L'ÉCRITURE QUI NE CHANGEAIT RIEN FAISAIT
+  //  ÉCHOUER TOUTE LA SUPPRESSION.
+  //  Mesuré à l'écran, en production, cinq fois de suite, rôle
+  //  einsatzleiter : `state:lohn` valait `[]` — 2 octets, version 32 → 32.
+  //  PERSONNE n'avait écrit : c'est le nom même de la clef K-1690. Or la
+  //  cascade lui envoyait quand même le résultat de son filtre — `[]` sur
+  //  `[]`, octet pour octet identique — et c'est CE non-geste que le droit
+  //  RLS de l'einsatzleiter refusait. Le refus emportait alors le lot, la
+  //  suppression restait partielle, et le chantier restait debout.
+  //  On ne demande pas au serveur la permission d'écrire ce qui est DÉJÀ
+  //  écrit : un blob que la cascade n'a pas modifié ne part plus. Les clefs
+  //  réellement modifiées partent comme avant, et celles-ci sont NOMMÉES
+  //  dans l'audit (`unveraendert`) — pas effacées du récit.
+  //  Comparaison faite contre la valeur LUE au début de la cascade (`geladen`)
+  //  : c'est bien « ma transformation n'a rien changé », pas « le disque n'a
+  //  pas bougé ». Écrire par-dessus autrui ce qu'on n'a pas modifié ne
+  //  pourrait que l'écraser.
+  // ============================================================
+  /** « Ne porte AUCUNE donnée » — `[]`, `{}`, mais aussi la coquille que la
+   *  cascade fabrique pour un magasin jamais utilisé (`{kostenPositionen:[]}`).
+   *  N'est consulté QUE pour une clef absente du magasin : y écrire une
+   *  coquille vide ne rend rien lisible que `sGet(key, defaut)` ne rende déjà,
+   *  et réclame un droit d'écriture pour zéro contenu. */
+  const leerAlsGanzes = (v) => {
+    if (v === null || v === undefined) return true;
+    if (Array.isArray(v)) return v.length === 0;
+    if (typeof v !== "object") return false;
+    return Object.values(v).every(leerAlsGanzes);
+  };
+  const unveraendertBleibt = (key, val) => {
+    const alt = geladen.get(key);
+    if (alt === null || alt === undefined) return leerAlsGanzes(val);
+    try { return JSON.stringify(alt) === JSON.stringify(val); } catch { return false; }
+  };
+  const unveraendert = ausstehend.filter(([k, v]) => unveraendertBleibt(k, v)).map(([k]) => k);
+  const zuSchreiben = ausstehend.filter(([k, v]) => !unveraendertBleibt(k, v));
+
   // n°77 : tout part d'un coup — mais un lot qui tombe à moitié se DIT
   // désormais, se rejoue une fois, et laisse sa trace (R08, 03.09.2026).
-  const gescheitert = await lotSchreiben(ausstehend);
+  const gescheitert = await lotSchreiben(zuSchreiben);
   const altAudit = lese(BAUSTELLE_DELETE_AUDIT_KEY, []);
   const eintrag = { id: `bst-audit-${Date.now()}`, baustelle: plan.baustelle || null,
     baustellen: planNamen(plan), wer, grund,
@@ -641,7 +679,10 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
     indexzeilen: indexZeilen.length,
     // R08 (03.09.2026, K-1690/K-1691) : ce que le lot n'a PAS réussi à écrire.
     // Vide = suppression complète ; non vide = suppression PARTIELLE, nommée.
-    unvollstaendig: gescheitert.map((g) => g.key), vollstaendig: gescheitert.length === 0 };
+    unvollstaendig: gescheitert.map((g) => g.key), vollstaendig: gescheitert.length === 0,
+    // R08 (03.09.2026, K-1690) : traversé mais IDENTIQUE, donc jamais envoyé —
+    // et `geschrieben`, le nombre de magasins réellement partis sur le réseau.
+    unveraendert, geschrieben: zuSchreiben.length };
   let auditFehler = null;
   // L'audit s'écrit MÊME quand le lot est tombé : c'est précisément le cas où
   // il fait foi (K-1690 : l'écran ne montrait qu'un toast, le disque rien).

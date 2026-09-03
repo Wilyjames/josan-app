@@ -469,6 +469,30 @@ export const probe = {
     //  P-R01-WERKSTUDENT bloqué EN PRODUCTION et rougissait toutes les
     //  volées suivantes — une sonde qui casse ce qu'elle mesure.
     // ============================================================
+    //  03.09.2026 (soir, correcteur R01) — K-1545 : LA CASE « abgerechnet »
+    //  ÉTAIT LE SEUL SOL QUE CETTE SONDE NE RENDAIT PAS, ET IL EMPOISONNAIT
+    //  LE LAUF SUIVANT.
+    //  L'Ablaufdatum, lui, était lu AVANT (`avant.ablaufAm`) et restauré à
+    //  l'identique sous `finally` — la leçon était déjà apprise pour lui.
+    //  La case, elle, était PRÉSUMÉE décochée au départ (« checked === false »)
+    //  puis remise par un simple TOGGLE en fin de course. Deux conséquences,
+    //  toutes deux mesurées aux rondes 2 et 3 sur le build local :
+    //    ① un lauf qui s'arrêtait entre les deux clics laissait la case
+    //       COCHÉE, et le lauf suivant lisait cet état-là comme s'il était
+    //       celui de l'app ;
+    //    ② le triplet de rouges qui en sortait ({checked:true} attendu false,
+    //       puis {checked:false} attendu true, puis {checked:true} attendu
+    //       false) est apparu À L'IDENTIQUE, dans le même ordre, aux deux
+    //       rondes : ce n'est pas l'app qui répond faux, c'est la sonde qui
+    //       relit son propre sol non rendu (banc vert
+    //       src/modules/lohn/__tests__/messung-r01-k1545-abgerechnet-etat-non-remis.test.js,
+    //       où un seul état de départ faux reproduit mécaniquement les trois).
+    //  LA RÈGLE, désormais : on ne PRÉSUME plus l'état de départ, ON LE LIT
+    //  (`etatDepart`) ; le refus se juge contre l'état lu juste avant le clic,
+    //  jamais contre une valeur espérée ; et le sol se rend À L'ÉTAT TROUVÉ,
+    //  par clics comptés, pas par un toggle aveugle.
+    // ============================================================
+    let etatDepart = null;   // l'état de la case tel qu'on l'a TROUVÉ, jamais présumé
     try {
       const edite = await editerAblaufAm(page, o, ABLAUF_BLOQUE);
       o.mesure("edition_blocage", edite);
@@ -509,16 +533,27 @@ export const probe = {
             : monatFehlschlagSatz(CANDIDAT, legacy.recul));
         const ligneAvant = await lireLigneEtCase(page, CANDIDAT);
         o.mesure("case_abgerechnet_avant_clic", ligneAvant);
-        o.ok(!!ligneAvant && ligneAvant.checked === false, `la ligne de ${CANDIDAT} existe, case « abgerechnet » DÉCOCHÉE avant le clic (lu: ${JSON.stringify(ligneAvant)})`);
+        // K-1545 — ON LIT L'ÉTAT DE DÉPART, ON NE LE PRÉSUME PLUS. Ce que la
+        // sonde a le droit d'exiger ici, c'est que la LIGNE existe et que sa
+        // case soit LISIBLE ; l'état où elle se trouve est un fait à relever,
+        // et c'est lui qu'il faudra rendre en partant.
+        etatDepart = ligneAvant && typeof ligneAvant.checked === "boolean" ? ligneAvant.checked : null;
+        o.mesure("case_abgerechnet_etat_depart", etatDepart);
+        o.ok(etatDepart !== null,
+          `la ligne de ${CANDIDAT} existe et sa case « abgerechnet » est LISIBLE avant le clic (lu: ${JSON.stringify(ligneAvant)})`);
 
-        if (ligneAvant && ligneAvant.checked === false) {
+        if (etatDepart !== null) {
           const cliqueOk = await cliquerCase(page, CANDIDAT);
           o.ok(cliqueOk, "la case « abgerechnet » est cliquée pendant que le document est bloqué");
           await o.attendre(500);
           const ligneApres = await lireLigneEtCase(page, CANDIDAT);
           o.mesure("case_abgerechnet_apres_clic_bloque", ligneApres);
-          o.ok(!!ligneApres && ligneApres.checked === false,
-            `LA CASE RESTE DÉCOCHÉE — LE REFUS EST RÉEL, PAS SEULEMENT UN TEXTE ROUGE (lu: ${JSON.stringify(ligneApres)})`);
+          // LE REFUS SE JUGE CONTRE L'ÉTAT LU JUSTE AVANT, jamais contre une
+          // valeur espérée : un document bloqué n'a pas à CHANGER la case,
+          // quelle que soit la case où on la trouve.
+          o.ok(!!ligneApres && ligneApres.checked === etatDepart,
+            `LA CASE NE BOUGE PAS — LE REFUS EST RÉEL, PAS SEULEMENT UN TEXTE ROUGE`
+            + ` (état de départ: ${etatDepart}, lu après le clic: ${JSON.stringify(ligneApres)})`);
           const toast = await dernierToast(page);
           o.mesure("toast_refus", toast);
           // Ce qui vaut dans les six langues : la classe d'erreur, le NOM de
@@ -582,19 +617,35 @@ export const probe = {
       if (legacy2.recul.trouve) {
         // La case COCHÉE est une libération de salaire : elle se rend, elle
         // aussi, quoi qu'il arrive. Décocher reste permis (toggleAb).
+        // K-1545 — LE FAIT MESURÉ ICI EST QUE LE CLIC PASSE, c'est-à-dire que
+        // la case CHANGE d'état une fois le document valide ; ce n'est pas
+        // qu'elle atterrisse sur `true`, ce qui ne serait vrai que si on avait
+        // le droit de présumer d'où elle part.
+        const attendu = etatDepart === null ? null : !etatDepart;
         await cliquerCase(page, CANDIDAT);
         await o.attendre(500);
         try {
-          const coche = await lireLigneEtCase(page, CANDIDAT);
-          o.mesure("case_abgerechnet_apres_deblocage", coche);
-          o.ok(!!coche && coche.checked === true, `UNE FOIS LE DOCUMENT VALIDE, LA CASE SE COCHE (lu: ${JSON.stringify(coche)})`);
+          const bascule = await lireLigneEtCase(page, CANDIDAT);
+          o.mesure("case_abgerechnet_apres_deblocage", bascule);
+          o.ok(!!bascule && (attendu === null || bascule.checked === attendu),
+            `UNE FOIS LE DOCUMENT VALIDE, LE CLIC PASSE : la case bascule de ${etatDepart} à ${attendu}`
+            + ` (lu: ${JSON.stringify(bascule)})`);
         } finally {
-          await cliquerCase(page, CANDIDAT);
-          await o.attendre(500);
-          const decoche = await lireLigneEtCase(page, CANDIDAT);
-          o.mesure("case_abgerechnet_sol_rendu", decoche);
-          o.ok(!!decoche && decoche.checked === false,
-            `SOL RENDU — la case redevient DÉCOCHÉE, aucune libération résiduelle (lu: ${JSON.stringify(decoche)})`);
+          // SOL RENDU À L'ÉTAT TROUVÉ, par clics COMPTÉS et non par un toggle
+          // aveugle : on relit après chaque clic, et si le sol n'est pas rendu
+          // on le DIT sous son nom — une sonde qui laisse un état derrière elle
+          // empoisonne le lauf suivant, et c'est exactement ce qui s'est passé
+          // aux rondes 2 et 3 (trois rouges identiques, deux laufs de suite).
+          let rendu = await lireLigneEtCase(page, CANDIDAT);
+          for (let essai = 0; essai < 2 && rendu && etatDepart !== null && rendu.checked !== etatDepart; essai += 1) {
+            await cliquerCase(page, CANDIDAT);
+            await o.attendre(500);
+            rendu = await lireLigneEtCase(page, CANDIDAT);
+          }
+          o.mesure("case_abgerechnet_sol_rendu", { etat_depart: etatDepart, rendu });
+          o.ok(!!rendu && etatDepart !== null && rendu.checked === etatDepart,
+            `SOL RENDU — la case est REVENUE À L'ÉTAT OÙ ELLE A ÉTÉ TROUVÉE (${etatDepart}),`
+            + ` aucune libération résiduelle, le lauf suivant repart propre (lu: ${JSON.stringify(rendu)})`);
         }
       }
       await page.screenshot({ path: "v10-r01-a1-freigabe-04-debloque-case-cliquable.jpeg", type: "jpeg", quality: 70 });

@@ -4,7 +4,7 @@ Généré le 2026-09-03 par scripts/v10/balayage/familie-ii.mjs (V10, l'organe d
 balayages). 2112 exports examinés dans 298
 fichiers de production ; 431 candidats sans aucun lecteur de
 production hors de leur propre fichier, dont 84 que pas même un
-banc ne nomme. Bancs lus : 690, plus 367 bancs d'agents
+banc ne nomme. Bancs lus : 699, plus 372 bancs d'agents
 (agenten-*.test.js), comptés à part — voir la note sur les colonnes.
 
 AVERTISSEMENT, à relire avant toute action : ceci est une liste de
@@ -412,7 +412,7 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | pushUrgency | src/modules/notifications/push.js | 3 | 1 |
 | urlBase64ToUint8Array | src/modules/notifications/push.js | 2 | 0 |
 | _kvBackend | src/modules/notifications/repository.js | 1 | 9 |
-| _resetDemo | src/modules/notifications/repository.js | 110 | 38 |
+| _resetDemo | src/modules/notifications/repository.js | 111 | 38 |
 | demoSeed | src/modules/notifications/repository.js | 2 | 0 |
 | KV_NOTIF_V2_KEY | src/modules/notifications/repository.js | 6 | 4 |
 | KV_STATUS_KEY | src/modules/notifications/repository.js | 5 | 2 |

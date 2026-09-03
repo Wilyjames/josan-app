@@ -255,9 +255,38 @@ export const probe = {
       o.ok(!!etat, "le tableau du mois courant se relit après le choix du mois");
       if (!etat) return;
 
+      // ============================================================
+      //  03.09.2026 (soir, correcteur R01) — UNE SONDE QUI EXIGE UN SEMIS
+      //  QU'ELLE N'A PAS LE DROIT DE FAIRE ROUGIT SANS RIEN PROUVER.
+      //  Cette assertion exigeait « au moins une ligne rendue » dans le mois
+      //  COURANT. Or le cadre SCHIRM interdit de semer, et le mois courant
+      //  (September 2026) ne porte aucun Einsatz : l'écran dit « Keine
+      //  Einsätze in diesem Monat. » et c'est LA RÉPONSE JUSTE, écrite noir
+      //  sur blanc dans LohnBereich.jsx (commentaire K-1417, décision de
+      //  Wilfrid du 02.09) : « LE MOIS OÙ L'ON VIT S'OUVRE TOUJOURS, MÊME
+      //  VIDE : on doit pouvoir y lire le ZÉRO, QUI EST LA RÉPONSE JUSTE. »
+      //  La sonde rougissait donc à chaque tour (rondes 2 ET 3, assertion
+      //  4/5) sur un fait qui n'est pas un défaut — banc vert
+      //  src/modules/lohn/__tests__/messung-r01-a11-mois-courant-vide-est-la-reponse-juste.test.js
+      //  (berechneLohnMonat rend rows:[], summe.brutto:0, jamais de NaN, et
+      //  l'identité A11 reste vraie sur la somme : 0 = 0).
+      //  DÉSORMAIS : un mois vide N'EST PLUS UN ROUGE, c'est une mesure — on
+      //  exige que l'écran le DISE (la phrase) au lieu de rester muet, et
+      //  l'identité de l'argent se mesure sur les lignes quand il y en a.
+      // ============================================================
+      const moisVide = Array.isArray(etat.lignes) && etat.lignes.length === 0;
+      o.mesure("mois_courant_lignes", { monat: etat.monat, lignes: (etat.lignes || []).length, leerSatz: !!etat.leerSatz });
+      if (moisVide) {
+        o.ok(!!etat.leerSatz,
+          `le mois courant (${etat.monat}) est VIDE et l'écran le DIT — « Keine Einsätze in diesem Monat. »`
+          + ` : le zéro est la réponse juste (K-1417), jamais un écran muet`);
+        // Rien à mesurer sur l'argent ce mois-ci, et on ne l'invente pas :
+        // le reste de la volée est SANS OBJET, pas rouge.
+        o.mesure("identite_a11_sans_objet", "mois courant vide — aucune ligne d'argent à confronter");
+        return;
+      }
       o.ok(Array.isArray(etat.lignes) && etat.lignes.length > 0,
-        `le mois courant (${etat.monat}) porte au moins une ligne rendue — lu ${etat.lignes && etat.lignes.length}`
-        + (etat.leerSatz ? " ; l'écran dit « Keine Einsätze in diesem Monat. »" : ""));
+        `le mois courant (${etat.monat}) porte des lignes rendues — lu ${etat.lignes && etat.lignes.length}`);
       if (!etat.lignes.length) return;
 
       // ---------- 0bis. Q4 : LA MENTION DE L'ARRONDI DES HEURES ----------
