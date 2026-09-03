@@ -487,10 +487,17 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
           n°240 : `resA`, pas `res`. La photo doit figer ce que les hommes
           TOUCHENT, pas seulement ce que les Schichten produisent ; `res` nu
           n'a ni `abzuege` ni `auszahlung`, et la clôture était le seul lecteur
-          de cet écran à ne pas les voir. */}
+          de cet écran à ne pas les voir.
+          03.09 : cette ligne lisait `data.stammdaten` — et `data` n'existe
+          PAS ici. C'est un prop de LohnBereich (l.1184), pas de MonatTab, qui
+          reçoit la même chose sous le nom `sd` (l.1185, `const sd =
+          data.stammdaten`). Un identifiant libre ne rend pas `undefined` en
+          JS : il JETTE, et le rendu de tout l'écran Lohn tombait avec lui. Le
+          `&&` de gauche ne protégeait rien — il faut que le nom existe pour
+          qu'on puisse le tester. */}
       <MonatsAbschluss monat={mk} monatLabel={monthLabel(mk)} pruefung={pruefung}
         lohnRes={resA} drole={drole} toast={toast} goto={goto}
-        schreibRechte={(data && data.stammdaten && data.stammdaten.schreibrechte) || null} />
+        schreibRechte={(sd && sd.schreibrechte) || null} />
     </div>
   );
 }

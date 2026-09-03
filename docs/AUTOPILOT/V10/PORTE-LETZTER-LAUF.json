@@ -1,19 +1,19 @@
 {
-  "joue_le": "2026-09-02T22:45:16.150Z",
-  "mode": "CONTROLE",
+  "joue_le": "2026-09-03T00:18:23.724Z",
+  "mode": "DEPLOY",
   "etapes": [
     {
-      "nom": "P1 eslint (207 fichier(s) touche(s))",
+      "nom": "P1 eslint (370 fichier(s) — liste trop longue pour le shell, repli INTEGRAL)",
       "ok": false,
       "exit": 1,
-      "duree_s": 0,
-      "queue": "Die Befehlszeile ist zu lang.\r"
+      "duree_s": 80,
+      "queue": "C:\\Users\\wilfr\\josan-app\\src\\modules\\lohn\\__tests__\\agenten-r01-monatstab-freier-bezeichner.test.js\n  87:19  error  'nichtGebunden' is not defined  no-undef\n  87:36  error  'nichtGebunden' is not defined  no-undef\n✖ 2 problems (2 errors, 0 warnings)\n[BABEL] Note: The code generator has deoptimised the styling of C:\\Users\\wilfr\\josan-app\\src\\legacy\\App.jsx as it exceeds the max of 500KB."
     }
   ],
   "verdict": "ROUGE",
   "perimeter": {
     "anker": "0a2f085fddaee12b5e971c5f0e4f25c6e48dcbae",
-    "dateien": 255
+    "dateien": 467
   },
   "commit_gruen": "0a2f085fddaee12b5e971c5f0e4f25c6e48dcbae"
 }

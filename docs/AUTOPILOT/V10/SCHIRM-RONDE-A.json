@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-03T00:00:22.353Z",
+  "joue_le": "2026-09-03T00:11:27.459Z",
   "rapport": "SCHIRM-RONDE-A.json",
   "aufruf": "--produktion --profil C:\\Users\\wilfr\\JosanV10\\profil",
   "base": "https://josan-cockpit.de",
@@ -53,9 +53,9 @@
         }
       ],
       "mesures": {
-        "navigation_ms": 1150,
+        "navigation_ms": 807,
         "navigation_plafond_franchi_ms": null,
-        "rendu_du_formulaire_ms": 121,
+        "rendu_du_formulaire_ms": 93,
         "formulaires": 1,
         "colle_mail_signes": 24,
         "colle_pw_signes": 14,
@@ -171,9 +171,9 @@
         }
       ],
       "mesures": {
-        "navigation_ms": 826,
+        "navigation_ms": 876,
         "navigation_plafond_franchi_ms": null,
-        "rendu_du_choix_ms": 106,
+        "rendu_du_choix_ms": 68,
         "select_vise": "select.jg-lang",
         "options_langue": [
           "Deutsch",
@@ -183,11 +183,11 @@
           "Polski",
           "Română"
         ],
-        "langue_Français_ms": 12,
+        "langue_Français_ms": 11,
         "langue_Français_plafond_franchi": false,
-        "langue_Türkçe_ms": 13,
+        "langue_Türkçe_ms": 66,
         "langue_Türkçe_plafond_franchi": false,
-        "langue_Română_ms": 11,
+        "langue_Română_ms": 15,
         "langue_Română_plafond_franchi": false,
         "longueurs": {
           "de": 262,
@@ -206,7 +206,7 @@
             "Passwort vergessen?"
           ]
         },
-        "langue_Deutsch_ms": 7,
+        "langue_Deutsch_ms": 15,
         "langue_Deutsch_plafond_franchi": false,
         "veille_echantillons": 6,
         "veille_langues_max": 6,
@@ -495,9 +495,9 @@
         }
       ],
       "mesures": {
-        "navigation_ms": 766,
+        "navigation_ms": 840,
         "navigation_plafond_franchi_ms": null,
-        "rendu_du_formulaire_ms": 27,
+        "rendu_du_formulaire_ms": 63,
         "chemin_servi": "/lohn",
         "montants_a_l_ecran": 0,
         "veille_echantillons": 5,
@@ -710,7 +710,7 @@
         },
         {
           "ok": true,
-          "phrase": "l'ecran racine a bien ete veille en continu depuis sa creation (echantillons: 85)"
+          "phrase": "l'ecran racine a bien ete veille en continu depuis sa creation (echantillons: 116)"
         },
         {
           "ok": true,
@@ -725,9 +725,9 @@
         "depot_tables_lues": 62,
         "depot_tables_sans_filet": "leistungsnachweise,planungs_faelle",
         "depot_surface_depuis_le_27_08": 0,
-        "navigation_ms": 777,
+        "navigation_ms": 934,
         "navigation_plafond_franchi_ms": null,
-        "rendu_de_la_balise_ms": 82,
+        "rendu_de_la_balise_ms": 26,
         "bundle": "index-hvdAWXjz.js",
         "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
         "statik_chunks": 57,
@@ -776,7 +776,7 @@
         "n366_ecriture_executee_au_GRANT": "aucune",
         "n366_insert_passe_le_GRANT": "agg_kosten_baustelle,agg_kraftstoff,agg_ma_stunden,ansprechpartner,app_config,app_state,baustellen,checkins,dateien,dokument_typen,erinnerungen,event_idempotenz,event_log,fahrzeug_anfragen,fahrzeug_dokumente,fahrzeug_ereignisse,fahrzeug_kosten,fahrzeug_protokolle,fahrzeug_zuordnungen,fahrzeuge,fuehrerscheine,geo_cache,konversation_teilnehmer,konversationen,kosten_positionen,kosten_zuordnungen,kraftstoff_anfragen,kraftstoff_transaktionen,kraftstoff_umwege,ln_ablehnungen,ln_ablehnungsgruende,ln_baustellen,ln_schichten,ma_bewertung_ereignisse,ma_dokumente,ma_konten,ma_konto_bewegungen,material_bestand,material_bewegungen,material_katalog,mitarbeiter,nachrichten,notifications,plan_spalten_rechte,presence,profiles,push_subscriptions,rechnung_zuordnungen,rechnungen,role_permissions,schichten,schulungen,sonstige_antraege,stellungnahme_verursacher,stellungnahmen,tankbelege,todos,urlaub_konto,whatsapp_rueckmeldungen,zuweisungen",
         "n366_etat": "OUVERT — anon garde SELECT sur 0 tables, UPDATE/DELETE s execute sur 0, et INSERT franchit le GRANT sur 60",
-        "veille_echantillons": 85,
+        "veille_echantillons": 116,
         "veille_montants_max": 0
       },
       "console_erreurs": [
@@ -965,7 +965,7 @@
     "lebt": false,
     "grund": "le formulaire de connexion TIENT : l'app n'a aucune session, quoi que porte le jeton du disque",
     "zustand": "anmeldeformular",
-    "sekunden": 8.1,
+    "sekunden": 8.2,
     "gesehen": {
       "seitenleiste": false,
       "profilwahl": false,

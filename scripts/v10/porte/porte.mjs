@@ -488,8 +488,21 @@ const suite = [
   () => {
     if (lintbar && lintbar.length === 0)
       return sautMitGrund("P1 eslint", "aucun fichier .js/.jsx de src ou scripts n'a change depuis le dernier lauf vert (la ronde garde la couverture complete)");
-    const args = lintbar ? ["eslint", ...lintbar] : ["eslint", "src", "scripts"];
-    return etape(lintbar ? `P1 eslint (${lintbar.length} fichier(s) touche(s))` : "P1 eslint (code livré, INTEGRAL)", "npx", args);
+    // 03.09 — « Die Befehlszeile ist zu lang. » P1 est tombee ROUGE en 0 s,
+    // exit 1, sur 369 fichiers : `etape` passe par le shell, et cmd.exe
+    // refuse au-dela de 8191 caracteres. Ce rouge-la ne disait RIEN du code
+    // — il disait que la liste etait trop longue — et il fermait la Porte a
+    // tout le monde, donc le deploiement, des qu'un perimetre grossissait.
+    // Une liste trop longue se REPLIE sur l'integral : `src scripts` est un
+    // SURENSEMBLE du perimetre, on ne perd aucune couverture, on paie du
+    // temps. Jamais l'inverse : on ne tronque pas une liste de controle.
+    const BUDGET = 7000; // caracteres d'arguments, sous les 8191 de cmd.exe
+    const zuLang = lintbar && lintbar.join(" ").length > BUDGET;
+    const args = lintbar && !zuLang ? ["eslint", ...lintbar] : ["eslint", "src", "scripts"];
+    const titel = !lintbar ? "P1 eslint (code livré, INTEGRAL)"
+      : zuLang ? `P1 eslint (${lintbar.length} fichier(s) — liste trop longue pour le shell, repli INTEGRAL)`
+      : `P1 eslint (${lintbar.length} fichier(s) touche(s))`;
+    return etape(titel, "npx", args);
   },
   () => etape("P2 vitest (suite complète)", "npx", ["vitest", "run"]),
   () => etape("P3 build", "npm", ["run", "build"]),

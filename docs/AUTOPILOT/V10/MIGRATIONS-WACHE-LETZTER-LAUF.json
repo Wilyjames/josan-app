@@ -1,9 +1,10 @@
 {
-  "joue_le": "2026-09-02T23:35:50.003Z",
+  "joue_le": "2026-09-03T00:06:17.925Z",
   "verdikt": "GRUEN",
   "gruende": [],
   "migrationen_depot": 53,
   "migrationen_basis": 53,
+  "dateien_missgestaltet": [],
   "abdruck": "6e27776a48da270dcdb5829d24adde5862cc4fc6fae780dfda283190dc65321a",
   "grants": 552,
   "rls": 74,

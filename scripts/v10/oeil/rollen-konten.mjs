@@ -111,6 +111,62 @@ export const MITARBEITER_KONTEN = [
     was: "Mitarbeiter de test (q26) — temoin P-R01-VOLLZEIT" },
 ];
 
+// ============================================================
+//  LE PROFIL POSE, ET LE MANQUE NOMME (03.09 — reparation de q26).
+//
+//  CE QUI S'ETAIT PASSE. Le compte Mitarbeiter de q26 a bien ete cree le
+//  02.09 a 15:55:29 (auth.users, courriel confirme) et n'a JAMAIS recu sa
+//  ligne de profil : 0 ligne dans public.profiles, mesure du 03.09. Cause :
+//  `public.profiles.droles` est NOT NULL (defaut '{}'), et ce seul compte
+//  posait `droles: null`. Le POST tombait, le PATCH de secours renvoyait le
+//  MEME null et tombait pareil ; l'identite restait, orpheline. Les sept
+//  comptes de role, eux, passent `droles: [drole]` — et les sept ont leur
+//  profil. Le differentiel designe la ligne.
+//
+//  Les deux profils se construisent donc ICI, une fois, exportes et mesures
+//  au banc (src/__tests__/agenten-rollen-q26-mitarbeiter-konto.test.js) :
+//  une colonne NOT NULL ne se decouvre pas en production.
+// ============================================================
+
+/** Le profil d'un compte de ROLE : un Dispo, `drole` et `droles` alignes. */
+export const profilFuerRolle = (uid, r) => ({
+  id: uid, email: r.mail, role: "disposition",
+  drole: r.drole, droles: [r.drole], aktiv: true,
+});
+
+/** Le profil d'un compte MITARBEITER : aucune Dispo, mais un rattachement.
+ *  `droles` vaut [] et jamais null — c'est exactement le defaut de la
+ *  colonne, dit en clair plutot que laisse au hasard d'une omission. */
+export const profilFuerMitarbeiter = (uid, m) => ({
+  id: uid, email: m.mail, role: "mitarbeiter",
+  drole: null, droles: [], mitarbeiter_id: m.mitarbeiterId, aktiv: true,
+});
+
+/** CE QUI MANQUE A UN COMPTE POUR SERVIR, en une phrase — ou null s'il sert.
+ *
+ *  Jusqu'au 03.09, `--pruefen` ne regardait que `auth.users` : il imprimait
+ *  « present » et « VERT · 8/8 » sur un compte sans profil, incapable
+ *  d'ouvrir un seul ecran. Un garde-fou qui atteste l'identite et jamais le
+ *  profil ne mesure pas ce qu'il promet. Il regarde les deux, maintenant.
+ *
+ *  @param soll  ce qu'on attend : { mail, role, drole?, mitarbeiterId? }
+ *  @param ist   la ligne de public.profiles, ou undefined si elle manque
+ */
+export function kontoLuecke(soll, ist) {
+  if (!ist) return "identite creee, mais AUCUNE ligne de profil";
+  if (ist.role !== soll.role) return `profil au mauvais role (lu ${ist.role || "vide"}, attendu ${soll.role})`;
+  if (ist.aktiv !== true) return "profil inactif";
+  if (soll.role === "mitarbeiter") {
+    if (!ist.mitarbeiter_id) return "profil Mitarbeiter sans rattachement (mitarbeiter_id vide)";
+    if (ist.mitarbeiter_id !== soll.mitarbeiterId) {
+      return `rattache au mauvais temoin (lu ${ist.mitarbeiter_id}, attendu ${soll.mitarbeiterId})`;
+    }
+  } else if (ist.drole !== soll.drole) {
+    return `profil au mauvais drole (lu ${ist.drole || "vide"}, attendu ${soll.drole})`;
+  }
+  return null;
+}
+
 const COFFRE = join(homedir(), "JosanV10", "rollen-konten.credential.xml");
 
 /** Le jeton de gestion (sbp_), par le pont process-a-process. */
@@ -196,15 +252,38 @@ const main = async () => {
   // La cle du registre est en minuscules : on cherche de la meme facon.
   const bekannt = (mail) => vorhanden.get(String(mail).toLowerCase());
 
-  const ALLE = [...ROLLEN, ...MITARBEITER_KONTEN.map((m) => ({ ...m, drole: "mitarbeiter" }))];
+  // Ce qu'on attend de chaque compte : son identite ET son profil.
+  const ALLE = [
+    ...ROLLEN.map((r) => ({ mail: r.mail, etikett: r.drole, role: "disposition", drole: r.drole })),
+    ...MITARBEITER_KONTEN.map((m) => ({ mail: m.mail, etikett: "mitarbeiter", role: "mitarbeiter", mitarbeiterId: m.mitarbeiterId })),
+  ];
+
   if (NUR_PRUEFEN) {
-    for (const r of ALLE) console.log(`  ${bekannt(r.mail) ? "present" : "ABSENT "}  ${r.drole.padEnd(14)} ${r.mail}`);
-    const n = ALLE.filter((r) => bekannt(r.mail)).length;
-    console.log(`${n === ALLE.length ? "VERT" : "ROUGE"} · ${n}/${ALLE.length} compte(s) present(s).`);
+    // 03.09 — ce controle ne lisait QUE auth.users : il declarait « present »
+    // un compte sans profil, donc inutilisable. Il lit les deux tables.
+    const uids = ALLE.map((r) => bekannt(r.mail)).filter(Boolean);
+    const profile = new Map();
+    if (uids.length) {
+      const rProf = await auth(`${base}/rest/v1/profiles?select=id,email,role,drole,mitarbeiter_id,aktiv`
+        + `&id=in.(${uids.join(",")})`, key, "GET");
+      if (!rProf.ok) throw new Error(`lecture des profils : HTTP ${rProf.status}`);
+      for (const p of await rProf.json()) profile.set(p.id, p);
+    }
+
+    let gut = 0;
+    for (const r of ALLE) {
+      const uid = bekannt(r.mail);
+      if (!uid) { console.log(`  ABSENT   ${r.etikett.padEnd(14)} ${r.mail} — aucune identite`); continue; }
+      const luecke = kontoLuecke(r, profile.get(uid));
+      if (luecke) console.log(`  INCOMPLET ${r.etikett.padEnd(13)} ${r.mail} — ${luecke}`);
+      else { gut += 1; console.log(`  ok       ${r.etikett.padEnd(14)} ${r.mail}`); }
+    }
+    console.log(`${gut === ALLE.length ? "VERT" : "ROUGE"} · ${gut}/${ALLE.length} compte(s) utilisable(s) `
+      + `(identite ET profil).`);
     // 02.09 — `process.exit()` coupait le processus avant que la sortie posee
     // sur un tuyau soit ecoulee : le verdict se perdait quand l'appelant
     // capturait stdout. On pose le CODE et on laisse Node finir de parler.
-    process.exitCode = n === ALLE.length ? 0 : 1;
+    process.exitCode = gut === ALLE.length ? 0 : 1;
     return;
   }
 
@@ -229,13 +308,12 @@ const main = async () => {
     }
     // Le profil Dispo, exactement comme l'Edge admin-accounts le pose
     // (role disposition, drole ET droles alignes — coherence multi-profils).
-    const p = await auth(`${base}/rest/v1/profiles?on_conflict=id`, key, "POST", {
-      id: uid, email: r.mail, role: "disposition", drole: r.drole, droles: [r.drole], aktiv: true,
-    });
+    const profil = profilFuerRolle(uid, r);
+    const p = await auth(`${base}/rest/v1/profiles?on_conflict=id`, key, "POST", profil);
     // 201 cree, 409 deja la (on repasse alors en PATCH pour aligner le role)
     if (!p.ok) {
-      const up = await auth(`${base}/rest/v1/profiles?id=eq.${uid}`, key, "PATCH",
-        { role: "disposition", drole: r.drole, droles: [r.drole], aktiv: true });
+      const { id, ...ohneId } = profil;
+      const up = await auth(`${base}/rest/v1/profiles?id=eq.${uid}`, key, "PATCH", ohneId);
       if (!up.ok) { fehler += 1; console.log(`  ROUGE ${r.drole} — profil non pose (HTTP ${up.status}) : ${(await up.text()).slice(0, 160)}`); continue; }
     }
     // `uid` est forcement pose ici (sinon le `continue` ci-dessus a joue) :
@@ -254,7 +332,7 @@ const main = async () => {
       uid = (await c.json()).id;
       crees += 1;
     }
-    const profil = { id: uid, email: m.mail, role: "mitarbeiter", drole: null, droles: null, mitarbeiter_id: m.mitarbeiterId, aktiv: true };
+    const profil = profilFuerMitarbeiter(uid, m);
     const p = await auth(`${base}/rest/v1/profiles?on_conflict=id`, key, "POST", profil);
     if (!p.ok) {
       const { id, ...ohneId } = profil;
