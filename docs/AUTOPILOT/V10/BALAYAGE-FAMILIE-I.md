@@ -1,11 +1,11 @@
 # BALAYAGE FAMILLE (i) : LES ÉCRITURES NÉES D'UN MONTAGE
 
-Généré le 2026-09-03 par scripts/v10/balayage/familie-i.mjs. 294
+Généré le 2026-09-03 par scripts/v10/balayage/familie-i.mjs. 298
 fichiers de production parcourus ; 119 blocs useEffect ou setInterval
-lus, 0 perdus par le marcheur de parenthèses ; 9
+lus, 0 perdus par le marcheur de parenthèses ; 8
 blocs contenant au moins un marqueur d'écriture (sSet, spiegelSchreiben,
 insert, upsert, update, delete, rpc, <x>Repository.<verbe d'écriture>),
-dont 4 en toutes lettres dans le bloc et 5
+dont 3 en toutes lettres dans le bloc et 5
 au bout d'un appel (colonne « voie »).
 
 AVERTISSEMENT : des CANDIDATS, pas des condamnés. Une écriture de montage
@@ -26,12 +26,11 @@ aveugle quelque part et ce chiffre le dit.
 
 | fichier | ligne | déclencheur | écritures vues | voie | taille du bloc |
 |---|---|---|---|---|---|
-| src/legacy/App.jsx | 601 | useEffect | sSet | directe | 5071 |
-| src/legacy/App.jsx | 684 | useEffect | sSet | via conf2Geladen() | 7592 |
-| src/legacy/App.jsx | 5966 | useEffect | spiegelSchreiben | via setMsgs() | 194 |
-| src/legacy/App.jsx | 9259 | useEffect | spiegelSchreiben | via setDispoMsgs() | 342 |
-| src/legacy/App.jsx | 9767 | useEffect | spiegelSchreiben | via setMsgs() | 468 |
-| src/legacy/App.jsx | 10752 | useEffect | spiegelSchreiben | via setMsgs() | 224 |
-| src/modules/chat/components/MaChatSchichten.jsx | 139 | useEffect | repository.<écrit> | directe | 175 |
-| src/modules/statistik/components/WirtschaftCockpit.jsx | 180 | useEffect | repository.<écrit> | directe | 982 |
-| src/modules/verwaltung/components/VerwaltungBereich.jsx | 65 | useEffect | repository.<écrit> | directe | 1617 |
+| src/legacy/App.jsx | 662 | useEffect | sSet | directe | 6057 |
+| src/legacy/App.jsx | 763 | useEffect | sSet | via conf2Geladen() | 8333 |
+| src/legacy/App.jsx | 6289 | useEffect | spiegelSchreiben | via setMsgs() | 191 |
+| src/legacy/App.jsx | 9609 | useEffect | spiegelSchreiben | via setDispoMsgs() | 338 |
+| src/legacy/App.jsx | 10126 | useEffect | spiegelSchreiben | via setMsgs() | 462 |
+| src/legacy/App.jsx | 11111 | useEffect | spiegelSchreiben | via setMsgs() | 221 |
+| src/modules/chat/components/MaChatSchichten.jsx | 158 | useEffect | repository.<écrit> | directe | 175 |
+| src/modules/statistik/components/WirtschaftCockpit.jsx | 222 | useEffect | repository.<écrit> | directe | 982 |
