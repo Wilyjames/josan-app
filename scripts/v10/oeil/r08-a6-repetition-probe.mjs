@@ -125,6 +125,14 @@ const nav = await puppeteer.launch({
 
 const rapport = { am: new Date().toISOString(), rolle: MAIL, erreurs_console: [] };
 
+// 03.09.2026 (Wortlaut 188 — LE DOSSIER SE DECOUPE). Six reprises de ce dossier
+// sont mortes au timeout : quatre actes, un seul navigateur, 75 min. A6_BIS dit
+// jusqu'ou jouer. A6_BIS=1 joue le SEUL acte 1 (le meme nom deux fois le meme
+// jour) puis rend le sol par le meme finally — une part ENTIERE, prouvee, et le
+// reste se depose en konstat autonome. Sans la variable, le probe est inchange.
+const BIS = Number(process.env.A6_BIS || 4);
+rapport.actes_joues_jusqua = BIS;
+
 async function login(page) {
   await page.goto("https://josan-cockpit.de/", { waitUntil: "domcontentloaded" });
   await warten(2500);
@@ -308,20 +316,39 @@ try {
   // ---- ACTE 1 · LE MEME NOM DEUX FOIS LE MEME JOUR ----
   // 03.09.2026 — chaque pose est VERIFIEE : une pose muette (ligne absente)
   // faisait mesurer un doublon qui n'avait jamais ete ecrit.
+  // 03.09.2026 — CE QUE « + MITARBEITER » REND VISIBLE SE MESURE, il ne se
+  // suppose pas. La version precedente jetait une exception des que la ligne
+  // manquait ; une exception n'est pas une mesure, et elle a masque six fois
+  // ce que l'ecran avait a dire. On CONSTATE : combien de lignes l'ecran
+  // montre, combien l'etat en porte, ce que la carte affiche.
   if (!await ajouterMitarbeiter(page)) throw new Error("+ Mitarbeiter (ligne 1) introuvable");
   await stabil(page);
-  if (!await taperNomLigne(page, 0, CANDIDAT)) throw new Error("pose du nom (ligne 1) impossible : ligne ou champ absent");
+  const etat1 = (await planLesen(page, NOM)).treffer[0];
+  rapport.acte1_apres_premier_add = {
+    lignes_a_l_ecran: await lireLignes(page),
+    pers_dans_l_etat: etat1 ? etat1.pers.length : null,
+    offen_sur_la_carte: await offenAufKarte(page, NOM),
+  };
+  await bild(page, "r08-a6-p0-apres-plus-mitarbeiter.jpeg");
+
+  rapport.acte1_pose_ligne1 = await taperNomLigne(page, 0, CANDIDAT);
   await stabil(page);
 
   if (!await ajouterMitarbeiter(page)) throw new Error("+ Mitarbeiter (ligne 2) introuvable");
   await stabil(page);
-  if (!await taperNomLigne(page, 1, CANDIDAT)) throw new Error("pose du nom (ligne 2) impossible : ligne ou champ absent");
+  rapport.acte1_pose_ligne2 = await taperNomLigne(page, 1, CANDIDAT);
   await stabil(page);
+  const etat2 = (await planLesen(page, NOM)).treffer[0];
+  rapport.acte1_apres_second_add = {
+    lignes_a_l_ecran: (await lireLignes(page)).length,
+    pers_dans_l_etat: etat2 ? etat2.pers.length : null,
+  };
 
   rapport.acte1_lignes = await lireLignes(page);
   rapport.acte1_state_wa = await planLesen(page, NOM);
   await bild(page, "r08-a6-p1-meme-nom-deux-fois.jpeg");
 
+  if (BIS >= 2) {
   // ---- ACTE 2 · DOUBLE-CLIC SUR « + MITARBEITER » (race d'ecriture) ----
   const avantRace = (await planLesen(page, NOM)).treffer[0];
   rapport.acte2_pers_avant = avantRace ? avantRace.pers.length : null;
@@ -398,6 +425,8 @@ try {
   await stabil(page);
   rapport.acte4_lignes_apres = (await lireLignes(page)).length;
   await bild(page, "r08-a6-p5-apres-double-suppression.jpeg");
+
+  }
 
   // ---- NETTOYAGE : cascade complete du Kasten P-R08-A6 ----
 } catch (e) {

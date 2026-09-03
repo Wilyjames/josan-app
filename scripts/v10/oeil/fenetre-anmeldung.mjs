@@ -90,8 +90,22 @@ const battement = setInterval(async () => {
   catch (e) { derniereErreur = String((e && e.message) || e).slice(0, 160); }
 }, 1000);
 
-nav.on("disconnected", () => {
+// 03.09.2026 (midi) — LE VERT SE TAISAIT MAL. La fenetre sortait a l'instant
+// ou l'utilisateur la fermait ; Chrome n'avait pas fini de mourir, et le crochet
+// de sortie de puppeteer (taskkill /T /F sur l'arbre) frappait des processus
+// deja partis : deux lignes FEHLER de Windows apres un « VERT », et Wilfrid
+// relancait un geste reussi. On attend la fin du processus, cinq secondes au
+// plus, avant de rendre la main.
+const prozessZuEnde = (ms) => new Promise((r) => {
+  const p = nav.process && nav.process();
+  if (!p || p.exitCode !== null) return r();
+  const t = setTimeout(r, ms);
+  p.once("exit", () => { clearTimeout(t); r(); });
+});
+
+nav.on("disconnected", async () => {
   clearInterval(battement);
+  await prozessZuEnde(5000);
   if (derniereLecture) {
     console.log("VERT · session née : le profil V10 porte un jeton, les sondes « sitzung » peuvent tourner.");
     process.exit(0);
