@@ -20,18 +20,24 @@
         "questions_de_regle_posees": 31
       },
       "regles_posees_par_15_agents": 31,
-      "clefs_de_campagne_fermees": 69,
-      "clefs_de_campagne_ouvertes": 4,
+      "clefs_de_campagne_fermees": 71,
+      "clefs_de_campagne_ouvertes": 2,
       "migrations_au_depot": 57,
       "preuves_encore_debout": 7
     },
     "clefs_ouvertes": [
-      { "id": "K-1462", "revier": "R08", "schluessel": "R08|agenten-spur-fermer-ou-rouvrir-un-mois-de-paie-n-atteint-jamais-le-verlauf-de-la-maison" },
-      { "id": "K-1463", "revier": "R08", "schluessel": "R08|agenten-spur-notation-schuldentscheiden-declare-un-homme-fautif-et-note-son-malus-sans-une-li" },
-      { "id": "K-1468", "revier": "R04", "schluessel": "R04|agenten-r04-la-correction-manuelle-d-un-compteur-d-urlaub-n-a-ni-humain-ni-trace" },
-      { "id": "K-1469", "revier": "R04", "schluessel": "R04|agenten-r04-l-ecran-promet-tage-zurueckgebucht-avant-de-savoir-et-l-echec-d-ecriture-ne-se-d" }
+      {
+        "id": "K-1468",
+        "revier": "R04",
+        "schluessel": "R04|agenten-r04-la-correction-manuelle-d-un-compteur-d-urlaub-n-a-ni-humain-ni-trace"
+      },
+      {
+        "id": "K-1469",
+        "revier": "R04",
+        "schluessel": "R04|agenten-r04-l-ecran-promet-tage-zurueckgebucht-avant-de-savoir-et-l-echec-d-ecriture-ne-se-d"
+      }
     ],
-    "clefs_ouvertes_famille": "les quatre sont de la MEME famille — une ecriture sans temoin — la premiere des quatre familles nommees par la nuit du 02.09. Elles ne sont pas oubliees : ce sont les dernieres, et elles demandent de toucher au Verlauf de la maison.",
+    "clefs_ouvertes_famille": "les deux restantes sont de la MEME famille — une ecriture sans temoin — la premiere des quatre familles nommees par la nuit du 02.09. K-1462 et K-1463 (R08, meme famille) fermees le 03.09 vers 11h00 (tick R08 sonnet, K-1680/K-1681) : le JUGEMENT qui les reparait avait deja eu lieu ailleurs (dette des ecritures muettes, entre 03.09 04h15 et 10h55), ce tick n'a fait que le CONSTATER et clore la clef. Les deux de R04 restent : elles demandent encore de toucher au Verlauf de la maison.",
     "suite_de_tests": {
       "fichiers": 790,
       "tests_environ": 10975,
@@ -67,11 +73,12 @@
     "empreinte_des_droits": "e1334423811b"
   },
   "produktion_402": {
+    "etat": "LEVE, re-mesure le 2026-09-03 vers 11h10 (tick K-1366, clot K-1683)",
     "seit": "2026-09-03 01:20",
-    "was": "la production rend HTTP 402 « Service for this project is restricted due to the following violations: exceed_egress_quota » sur /auth/v1/token, /auth/v1/health ET /rest/v1/app_state. Registre K-1577.",
-    "consequence_pour_les_instruments": "AUCUN verdict d ecran authentifie n est mesurable. Toute sonde SCHIRM/Oeil jouee en production aujourd hui mesure un quota, pas l app. Les 31 regles du matin sont prouvees AU BANC, jamais au navigateur, et c est dit partout ou elles sont inscrites.",
-    "les_deux_feux_verts_qui_mentent": "josan-cockpit.de rend HTTP 200 (coquille statique servie par Cloudflare, qui ne touche jamais Supabase) et /auth/v1/health SANS clef rend 401 « No API key found », reponse normale d un service en bonne sante. Le mur ne sort qu avec la clef publiable. REGLE : on sonde le service avec les MEMES en-tetes que l application, ou on ne sonde rien.",
-    "qui_peut_lever": "Wilfrid seul (plan superieur ou retrait du plafond de depense). Le jour ou c est leve : node scripts/v10/oeil/rollen-konten.mjs, puis les sondes d ecran."
+    "leve_constate_le": "2026-09-03 ~11h10",
+    "was_avant": "la production rend HTTP 402 « Service for this project is restricted due to the following violations: exceed_egress_quota » sur /auth/v1/token, /auth/v1/health ET /rest/v1/app_state. Registre K-1577.",
+    "was_maintenant": "les TROIS portes que K-1577 nommait repondent normalement, sondees avec la clef publiable et les memes en-tetes que l'application : /auth/v1/health 200 (GoTrue v2.196.0), /auth/v1/token 400 invalid_credentials sur un compte inexistant (GoTrue evalue vraiment), /rest/v1/app_state 400 avec un code Postgres 42703 (PostgREST atteint la base). Les ecrans AUTHENTIFIES sont de nouveau mesurables ; le geste de suite reste node scripts/v10/oeil/rollen-konten.mjs, puis les sondes d'ecran.",
+    "les_deux_feux_verts_qui_mentent": "josan-cockpit.de rend HTTP 200 (coquille statique servie par Cloudflare, qui ne touche jamais Supabase) et /auth/v1/health SANS clef rend 401 « No API key found », reponse normale d un service en bonne sante. Le mur ne sort qu avec la clef publiable. REGLE : on sonde le service avec les MEMES en-tetes que l application, ou on ne sonde rien. CETTE REGLE A RESSERVI le 03.09 au matin : le tick K-1366 a lu le 200 de facade et a failli declarer la leve dessus. Elle reste vraie dans les deux sens, pour constater un mur comme pour constater sa chute."
   },
   "remise_a_zero": {
     "quand": "2026-08-27",
