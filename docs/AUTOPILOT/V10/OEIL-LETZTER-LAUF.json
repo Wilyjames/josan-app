@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-02T18:08:17.899Z",
+  "joue_le": "2026-09-03T01:00:48.357Z",
   "base": "http://localhost:4173",
   "cellules": [
     {
@@ -30,6 +30,7 @@
       "details": {
         "L2_fautifs": [],
         "L2_nombre": 0,
+        "L2_nombre_roh": 0,
         "L3_fautifs": [],
         "L4_erreurs": [],
         "L5_hors_palette": [],
@@ -68,6 +69,7 @@
       "details": {
         "L2_fautifs": [],
         "L2_nombre": 0,
+        "L2_nombre_roh": 0,
         "L3_fautifs": [],
         "L4_erreurs": [],
         "L5_hors_palette": [],
@@ -106,6 +108,7 @@
       "details": {
         "L2_fautifs": [],
         "L2_nombre": 0,
+        "L2_nombre_roh": 0,
         "L3_fautifs": [],
         "L4_erreurs": [],
         "L5_hors_palette": [],

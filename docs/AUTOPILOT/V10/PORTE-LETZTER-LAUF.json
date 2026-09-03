@@ -1,41 +1,41 @@
 {
-  "joue_le": "2026-09-03T00:32:23.747Z",
+  "joue_le": "2026-09-03T00:46:47.756Z",
   "mode": "DEPLOY",
   "etapes": [
     {
       "nom": "P1 eslint (371 fichier(s) — liste trop longue pour le shell, repli INTEGRAL)",
       "ok": true,
       "exit": 0,
-      "duree_s": 69,
+      "duree_s": 124,
       "queue": "[BABEL] Note: The code generator has deoptimised the styling of C:\\Users\\wilfr\\josan-app\\src\\legacy\\App.jsx as it exceeds the max of 500KB."
     },
     {
       "nom": "P2 vitest (suite complète)",
       "ok": true,
       "exit": 0,
-      "duree_s": 128,
-      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  772 passed (772)\n      Tests  10623 passed | 98 expected fail (10721)\n   Start at  02:33:37\n   Duration  123.35s (transform 28.08s, setup 0ms, import 237.59s, tests 63.67s, environment 124ms)",
-      "bilanz": "Tests 10623 passed | 98 expected fail (10721)"
+      "duree_s": 283,
+      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  772 passed (772)\n      Tests  10626 passed | 98 expected fail (10724)\n   Start at  02:55:53\n   Duration  274.65s (transform 91.60s, setup 0ms, import 589.53s, tests 147.97s, environment 190ms)",
+      "bilanz": "Tests 10626 passed | 98 expected fail (10724)"
     },
     {
       "nom": "P3 build",
       "ok": true,
       "exit": 0,
-      "duree_s": 8,
-      "queue": "\u001b[33m\u001b[33m[PLUGIN_TIMINGS] \u001b[0mYour build spent significant time in plugins. Here is a breakdown:\n  - rolldown:vite-resolve (22%)\n  - vite:terser (17%)\n  - vite:build-import-analysis (17%)\n  - vite:css-post (14%)\n  - vite:asset (13%)\nSee https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.\n\u001b[39m"
+      "duree_s": 12,
+      "queue": "\u001b[33m\u001b[33m[PLUGIN_TIMINGS] \u001b[0mYour build spent significant time in plugins. Here is a breakdown:\n  - vite:asset (20%)\n  - vite:worker (20%)\n  - vite:css-post (16%)\n  - rolldown:vite-resolve (16%)\n  - vite:build-import-analysis (14%)\nSee https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.\n\u001b[39m"
     },
     {
       "nom": "P4 l'Œil (matrice vs référentiel)",
       "ok": true,
       "exit": 0,
-      "duree_s": 12,
+      "duree_s": 31,
       "queue": "  vert  anmeldung.handy.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.tablette.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\nOEIL: VERT. Rapport: docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json"
     },
     {
       "nom": "P5 SCHIRM (ticket local)",
       "ok": false,
       "exit": 1,
-      "duree_s": 18,
+      "duree_s": 25,
       "queue": "        NON: app_state refuse la lecture anonyme au GRANT (lu: HTTP 402, code null)\n        NON: app_state refuse aussi la modification et la suppression anonymes (lu: 402, 402)\n        NON: la route RPC ne rend aucune identité à un anonyme (lu: 402 {\"message\":\"Service for this project is )\n        NON: la connexion ANONYME (compte sans courriel) est refusée (lu: 402 )\n        NON: aucun fournisseur externe n'ouvre un second chemin de compte (lu: indeterminé)\n        NON: app_state refuse aussi l'INSERT anonyme au GRANT (lu: indetermine)\n        NON: 174 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 402 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/agg_kosten_baustelle?select=*&limit=1\nSCHIRM: ROUGE (LOKAL). Rapport: docs/AUTOPILOT/V10/SCHIRM-PORTE-P5.json"
     }
   ],
@@ -50,7 +50,7 @@
       "attribution": "SUR",
       "rapport": "SCHIRM-PORTE-P5.json",
       "mode": "LOKAL",
-      "joue_le": "2026-09-03T00:36:01.424Z",
+      "joue_le": "2026-09-03T01:01:12.258Z",
       "gespielt": 4,
       "uebersprungen": [
         {

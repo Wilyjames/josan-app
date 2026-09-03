@@ -295,3 +295,58 @@ describe("R23 · A5 — le bord d'un profil inconnu à l'entrée de l'app", () =
     expect(DISPO_ALLOW[KEIN_PROFIL], "le profil vide n'ouvre aucune vue").toBeUndefined();
   });
 });
+
+// ------------------------------------------------------------
+//  ⑤ LE JOUR OÙ LE SERVICE EST COUPÉ, TOUTE LA MAISON EST ACCUSÉE.
+//
+//  MESURÉ À L'ÉCRAN le 03.09.2026 (tick R12/A1, production
+//  josan-cockpit.de). Les trois comptes de rôle ne pouvaient plus se
+//  connecter. Le réseau dit la cause, sans ambiguïté :
+//      POST /auth/v1/token?grant_type=password → 402
+//      {"message":"Service for this project is restricted due to the
+//       following violations: exceed_egress_quota. The project owner
+//       must upgrade their plan or remove spend caps to restore
+//       service."}
+//  et l'écran, lui, répondait : « E-Mail oder Passwort falsch. »
+//
+//  C'est EXACTEMENT la famille des n°57 et n°165, et la réparation du
+//  02.09 l'a manquée : `anmeldeFehlerText` a appris le câble (statut 0),
+//  le rate-limit (429) et le compte non activé, puis retombe sur
+//  l'accusation pour TOUT le reste. Or 402 n'est pas « le reste » : c'est
+//  une panne de service, elle frappe les 69 en même temps, et le message
+//  envoie chacun retaper un mot de passe qui n'a jamais été faux. Pire
+//  que le n°57 : personne ne signale la vraie panne, puisque l'écran a
+//  déjà donné une explication — fausse, mais affirmative.
+//
+//  Un refus exige son motif, et le motif doit être VRAI.
+//
+//  La phrase est en allemand SANS tt(), comme les deux voisines : le banc
+//  interdit de créer une clef i18n, la demande part au module i18n.
+// ------------------------------------------------------------
+describe("R23 · A7 — une panne de service n'est pas un mot de passe faux", () => {
+  const bloc = () => GATE.slice(
+    GATE.indexOf("const anmeldeFehlerText"),
+    GATE.indexOf("const login = async"),
+  );
+
+  it("la branche du service restreint existe, et lit le fait", () => {
+    expect(bloc(), "402 / « restricted » / quota doit être reconnu avant le repli")
+      .toMatch(/402|restricted|quota|exceed_egress/i);
+  });
+
+  it("⑤ DÉFAUT — 402 ne doit pas retomber sur « E-Mail oder Passwort falsch. »", () => {
+    const b = bloc();
+    const iService = b.search(/402|restricted|quota|exceed_egress/i);
+    const iRepli = b.indexOf('return tt("E-Mail oder Passwort falsch.");');
+    expect(iService, "la cause « service coupé » doit être nommée").toBeGreaterThan(-1);
+    expect(iRepli, "le repli doit toujours exister").toBeGreaterThan(-1);
+    expect(iService, "elle doit être jugée AVANT le repli qui accuse la personne")
+      .toBeLessThan(iRepli);
+  });
+
+  it("et le repli qui accuse reste le DERNIER mot, jamais le premier", () => {
+    const b = bloc();
+    expect(b.lastIndexOf('return tt("E-Mail oder Passwort falsch.");'))
+      .toBe(b.indexOf('return tt("E-Mail oder Passwort falsch.");'));
+  });
+});

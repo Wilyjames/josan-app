@@ -1,25 +1,32 @@
 {
-  "joue_le": "2026-09-02T18:55:15.858Z",
+  "joue_le": "2026-09-03T00:53:53.833Z",
   "lois": {
     "M1": {
       "verdict": true,
       "supporte": true,
       "actif": true,
       "build": {
-        "sw": "CNc5s9fX",
+        "sw": "COoG-Sk1",
         "cache": "josan-cockpit-v2"
       }
     },
     "M2": {
       "verdict": true,
+      "wurzel": true,
+      "boot_weg": true,
+      "kinder": 1,
       "titre": "JOSAN Cockpit — Einsatzplanung"
     },
     "M3": {
-      "verdict": true
+      "verdict": true,
+      "wurzel": true,
+      "boot_weg": true,
+      "kinder": 1,
+      "titre": "JOSAN Cockpit — Einsatzplanung"
     },
     "M4": {
       "verdict": true,
-      "total_mo": 10.9,
+      "total_mo": 11,
       "code_mo": 8.9,
       "medien_mo": 2.1
     }

@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-03T00:36:01.424Z",
+  "joue_le": "2026-09-03T01:01:12.258Z",
   "rapport": "SCHIRM-PORTE-P5.json",
   "aufruf": "--serveur",
   "base": "http://localhost:4173",
@@ -53,14 +53,14 @@
         }
       ],
       "mesures": {
-        "navigation_ms": 309,
+        "navigation_ms": 455,
         "navigation_plafond_franchi_ms": null,
-        "rendu_du_formulaire_ms": 136,
+        "rendu_du_formulaire_ms": 270,
         "formulaires": 1,
         "colle_mail_signes": 24,
         "colle_pw_signes": 14,
         "onglet_cible_trouvee": true,
-        "onglet_bascule_ms": 2,
+        "onglet_bascule_ms": 9,
         "onglet_bascule_plafond_franchi_ms": null,
         "apres_rerendu_mail_signes": 24,
         "apres_rerendu_pw_signes": 14,
@@ -163,7 +163,7 @@
         },
         {
           "ok": true,
-          "phrase": "l'ecran a bien ete veille en continu depuis sa creation (echantillons: 3)"
+          "phrase": "l'ecran a bien ete veille en continu depuis sa creation (echantillons: 6)"
         },
         {
           "ok": true,
@@ -171,9 +171,9 @@
         }
       ],
       "mesures": {
-        "navigation_ms": 307,
+        "navigation_ms": 498,
         "navigation_plafond_franchi_ms": null,
-        "rendu_du_choix_ms": 114,
+        "rendu_du_choix_ms": 133,
         "select_vise": "select.jg-lang",
         "options_langue": [
           "Deutsch",
@@ -183,11 +183,11 @@
           "Polski",
           "Română"
         ],
-        "langue_Français_ms": 26,
+        "langue_Français_ms": 22,
         "langue_Français_plafond_franchi": false,
-        "langue_Türkçe_ms": 13,
+        "langue_Türkçe_ms": 65,
         "langue_Türkçe_plafond_franchi": false,
-        "langue_Română_ms": 20,
+        "langue_Română_ms": 34,
         "langue_Română_plafond_franchi": false,
         "longueurs": {
           "de": 262,
@@ -206,9 +206,9 @@
             "Passwort vergessen?"
           ]
         },
-        "langue_Deutsch_ms": 53,
+        "langue_Deutsch_ms": 9,
         "langue_Deutsch_plafond_franchi": false,
-        "veille_echantillons": 3,
+        "veille_echantillons": 6,
         "veille_langues_max": 6,
         "veille_cle_brute_vue": null,
         "veille_arret": "veille encore vivante"
@@ -431,7 +431,7 @@
         },
         {
           "ok": true,
-          "phrase": "l'ecran a bien ete veille en continu depuis sa creation (echantillons: 2)"
+          "phrase": "l'ecran a bien ete veille en continu depuis sa creation (echantillons: 3)"
         },
         {
           "ok": true,
@@ -495,16 +495,16 @@
         }
       ],
       "mesures": {
-        "navigation_ms": 299,
+        "navigation_ms": 406,
         "navigation_plafond_franchi_ms": null,
-        "rendu_du_formulaire_ms": 112,
+        "rendu_du_formulaire_ms": 119,
         "chemin_servi": "/lohn",
         "montants_a_l_ecran": 0,
-        "veille_echantillons": 2,
+        "veille_echantillons": 3,
         "veille_borne_atteinte": false,
         "veille_fehler": null,
         "veille_montants_max": 0,
-        "bundle": "index-Hr-IUnYb.js",
+        "bundle": "index-COoG-Sk1.js",
         "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
         "bundle_motif": null,
         "cles_de_l_argent_interrogees": 9,
@@ -634,7 +634,7 @@
         },
         {
           "ok": true,
-          "phrase": "le code servi ne porte aucun secret hors la clé publiable — sur 5009473 octets réellement lus (trouvé: aucun ; morceaux illisibles: aucun)"
+          "phrase": "le code servi ne porte aucun secret hors la clé publiable — sur 5009676 octets réellement lus (trouvé: aucun ; morceaux illisibles: aucun)"
         },
         {
           "ok": true,
@@ -710,7 +710,7 @@
         },
         {
           "ok": true,
-          "phrase": "l'ecran racine a bien ete veille en continu depuis sa creation (echantillons: 70)"
+          "phrase": "l'ecran racine a bien ete veille en continu depuis sa creation (echantillons: 104)"
         },
         {
           "ok": true,
@@ -725,14 +725,14 @@
         "depot_tables_lues": 62,
         "depot_tables_sans_filet": "leistungsnachweise,planungs_faelle",
         "depot_surface_depuis_le_27_08": 0,
-        "navigation_ms": 356,
+        "navigation_ms": 271,
         "navigation_plafond_franchi_ms": null,
-        "rendu_de_la_balise_ms": 122,
-        "bundle": "index-Hr-IUnYb.js",
+        "rendu_de_la_balise_ms": 89,
+        "bundle": "index-COoG-Sk1.js",
         "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
         "statik_chunks": 57,
         "statik_chunks_illisibles": "aucun",
-        "statik_octets": 5009473,
+        "statik_octets": 5009676,
         "statik_carte_des_sources": "200 pas une carte",
         "statik_secrets_dans_le_bundle": "aucun",
         "tables_interrogees": 62,
@@ -776,7 +776,7 @@
         "n366_ecriture_executee_au_GRANT": "aucune",
         "n366_insert_passe_le_GRANT": "agg_kosten_baustelle,agg_kraftstoff,agg_ma_stunden,ansprechpartner,app_config,app_state,baustellen,checkins,dateien,dokument_typen,erinnerungen,event_idempotenz,event_log,fahrzeug_anfragen,fahrzeug_dokumente,fahrzeug_ereignisse,fahrzeug_kosten,fahrzeug_protokolle,fahrzeug_zuordnungen,fahrzeuge,fuehrerscheine,geo_cache,konversation_teilnehmer,konversationen,kosten_positionen,kosten_zuordnungen,kraftstoff_anfragen,kraftstoff_transaktionen,kraftstoff_umwege,ln_ablehnungen,ln_ablehnungsgruende,ln_baustellen,ln_schichten,ma_bewertung_ereignisse,ma_dokumente,ma_konten,ma_konto_bewegungen,material_bestand,material_bewegungen,material_katalog,mitarbeiter,nachrichten,notifications,plan_spalten_rechte,presence,profiles,push_subscriptions,rechnung_zuordnungen,rechnungen,role_permissions,schichten,schulungen,sonstige_antraege,stellungnahme_verursacher,stellungnahmen,tankbelege,todos,urlaub_konto,whatsapp_rueckmeldungen,zuweisungen",
         "n366_etat": "OUVERT — anon garde SELECT sur 0 tables, UPDATE/DELETE s execute sur 0, et INSERT franchit le GRANT sur 60",
-        "veille_echantillons": 70,
+        "veille_echantillons": 104,
         "veille_montants_max": 0
       },
       "console_erreurs": [

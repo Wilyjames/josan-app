@@ -262,6 +262,15 @@ export default function AuthGate() {
       return "Zu viele Versuche — bitte einen Moment warten und erneut versuchen.";
     if (/not confirmed|nicht bestätigt/i.test(wortlaut))
       return "Dieses Konto ist noch nicht aktiviert — bitte den Einladungslink öffnen.";
+    //  03.09.2026, tick R12/A1 — mesuré à l'écran en production : le service
+    //  était coupé (402, « Service for this project is restricted …
+    //  exceed_egress_quota ») et l'écran répondait « E-Mail oder Passwort
+    //  falsch. » à TOUT LE MONDE en même temps. Une panne de service n'est pas
+    //  un mot de passe faux : elle frappe les 69 d'un coup, et l'accusation
+    //  envoie chacun retaper ce qui n'a jamais été faux — pendant que la vraie
+    //  panne n'est signalée par personne. Même famille que les n°57 et n°165.
+    if (st === 402 || /restricted|quota|exceed_egress|spend cap/i.test(wortlaut))
+      return "Der Dienst ist vorübergehend gesperrt — das liegt NICHT an deinem Passwort. Erneutes Eingeben hilft nicht; bitte den Betreiber informieren.";
     return tt("E-Mail oder Passwort falsch.");
   };
   const login = async (e) => {
