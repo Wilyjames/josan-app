@@ -1,0 +1,57 @@
+{
+  "am": "2026-09-03T09:48:44.779Z",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil",
+  "console": [
+    "[realtime] app_state_rt : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz heartbeat timeout"
+  ],
+  "reseau_echecs": [],
+  "tuiles": [
+    "👑 Administrator",
+    "📊 Statistiker Rentabilität je Baustelle · Kosten-Zuordnung (Vorschläge) · Kostenmodell · Defizit-Analyse · Gewinn-Cockpit",
+    "📦 Materialwirtschaft nur Material je Woche",
+    "✅ LN-Management Leistungsnachweise prüfen & verwalten",
+    "🚐 Fuhrpark Fahrzeugliste · Zuordnung Auto↔MA · TÜV & Wartung · Ereignisse · Fahrten je Fahrzeug · Kfz-Kosten · Wochenplan (Lesen)",
+    "⛽ Kraftstoff Kraftstoff-Anfragen · Belege & Konten · Bericht · Wochenplan (nur Lesen, Spalte „mit Auto“)",
+    "💶 Lohnbuchhaltung Lohnabrechnungen & Stundenlöhne",
+    "💼 Geschäftsführung voller Zugriff (wie Master)",
+    "🎯 Teamleiter Koordination · Aufgaben zuweisen & überwachen · Eskalationen · Sakra-Kanal · Verlauf global",
+    "🧭 Einsatzleitung Cockpit · Planung · Bilanz · Unterkunft & Fahrgemeinschaft · WhatsApp · Mitteilungen · Anträge (nur Urlaub/Krank/Tausch)",
+    "🏠 Unterkunft Unterkünfte · Belegung & Kapazität · Verträge & Zahlungen · Leerstand · Wochenplan (Lesen) · Abwesenheiten",
+    "🚗 Fahrgemeinschaft Fahrgemeinschaften vorschlagen & bestätigen · Startpunkt Unterkunft · Fahrzeugliste (Lesen) · Wochenplan (Lesen)",
+    "📐 Projektmanager Projekte je Kunde/Projekt-Nr · Budget & Soll einstellen · Soll/Ist je KW/Monat/Jahr · Nachträge erkennen, einreichen, exportieren",
+    "🪪 Verwaltung Mitarbeiter-Dossiers (inkl. medizinisch) · Schulungen · Urlaub-Verwaltung · Kosten · PSA & Kleidung"
+  ],
+  "chemin": "porte du profil traversee",
+  "dernier_ecran": "Profil wählen Wähle dein Profil, um fortzufahren. 👑 Administrator 📊 Statistike",
+  "tuile_choisie": "👑 Administrator",
+  "role_visible": "? Hallo 👋 JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik ",
+  "avant_cartes": [
+    "P-K28-OK-WEG × 07:00-15:00 LN RE LO 0/0"
+  ],
+  "avant_lohn": {
+    "da": true,
+    "version": 32,
+    "octets": 2
+  },
+  "boite": "🗑 Baustelle wirklich vollständig löschen? × P-K28-OK-WEG 1 Baustellenkasten · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen Diese Löschung betrifft die ganze Anwendung und kann nur über ein B",
+  "mot_pose": "LÖSCHEN",
+  "clique": "OK, löschen",
+  "toasts": [
+    {
+      "cls": "toasts",
+      "txt": "⏳ P-K28-OK-WEG wird gelöscht …"
+    },
+    {
+      "cls": "toasts",
+      "txt": "✓ P-K28-OK-WEG · 1 Kasten vollständig gelöscht"
+    }
+  ],
+  "apres_lohn": {
+    "da": true,
+    "version": 33,
+    "octets": 2
+  },
+  "apres_cartes_sans_recharger": [],
+  "apres_rechargement": [],
+  "sol_rendu": true
+}

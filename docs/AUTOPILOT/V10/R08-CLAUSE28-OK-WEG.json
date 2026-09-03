@@ -1,0 +1,81 @@
+{
+  "am": "2026-09-03T09:27:34.864Z",
+  "nom": "P-K28-OK-WEG",
+  "jour_a": "Di",
+  "jour_b": "Mi",
+  "erreurs_console": [],
+  "etape1_detail": {
+    "id": "kasten-4-2",
+    "chips_actifs": [
+      "Di",
+      "Mi"
+    ],
+    "panneaux_de_jour": 2
+  },
+  "etatA_cartes": [
+    {
+      "jour": "Di",
+      "texte": "⇥ DI–MI · DURCHGEHEND P-K28-OK-WEG × 07:00-15:00 LN RE LO 0/0",
+      "croix_presente": true,
+      "marque_kaskade": false,
+      "croix_titre": "Schicht löschen"
+    },
+    {
+      "jour": "Mi",
+      "texte": "⇥ DI–MI · DURCHGEHEND P-K28-OK-WEG × 07:00-15:00 LN RE LO 0/0",
+      "croix_presente": true,
+      "marque_kaskade": false,
+      "croix_titre": "Schicht löschen"
+    }
+  ],
+  "etape3_croix_cliquee": true,
+  "etape3_boite": {
+    "texte": "🗑 Diese Schicht wirklich löschen? × Mittwoch · P-K28-OK-WEG · 07:00-15:00 Niemand ist an diesem Tag eingeplant. · Kein Material an diesem Tag · Die Baustelle selbst bleibt bestehen — nur dieser Tag wird geleert. Abbrechen OK, Schicht löschen",
+    "boutons": [
+      {
+        "label": "×",
+        "desactive": false
+      },
+      {
+        "label": "Abbrechen",
+        "desactive": false
+      },
+      {
+        "label": "OK, Schicht löschen",
+        "desactive": false
+      }
+    ],
+    "champ_de_mot": false
+  },
+  "etape4_ok_clique": "OK, Schicht löschen",
+  "etatB_cartes": [
+    {
+      "jour": "Di",
+      "texte": "P-K28-OK-WEG × 07:00-15:00 LN RE LO 0/0",
+      "croix_presente": true,
+      "marque_kaskade": true,
+      "croix_titre": "Letzte Schicht dieses Kastens — löscht die Baustelle in der ganzen Anwendung"
+    }
+  ],
+  "etatB_boite_restante": null,
+  "verdict": {
+    "A_deux_cartes": true,
+    "A_aucune_marque_kaskade": true,
+    "boite_est_celle_de_lentree_28": true,
+    "ok_clique": true,
+    "B_une_seule_carte": true,
+    "B_jour_survivant": "Di",
+    "B_survivant_est_le_jour_A": true,
+    "B_survivant_porte_la_marque_kaskade": true
+  },
+  "etatAprime_reste": [
+    {
+      "jour": "Di",
+      "texte": "P-K28-OK-WEG × 07:00-15:00 LN RE LO 0/0",
+      "croix_presente": true,
+      "marque_kaskade": true,
+      "croix_titre": "Letzte Schicht dieses Kastens — löscht die Baustelle in der ganzen Anwendung"
+    }
+  ],
+  "sol_rendu": false
+}
