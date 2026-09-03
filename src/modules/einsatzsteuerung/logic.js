@@ -1462,6 +1462,27 @@ export function bascheVergleich(kandidaten, { alteNoten = {} } = {}) {
 export const leereZelle = () => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "", maId: "", abMaId: "" });
 export const leereZeile = () => ({ perDay: Array(7).fill(null).map(() => leereZelle()) });
 
+// ------------------------------------------------------------
+//  R08/A6 (03.09.2026) — QUAND UNE LIGNE DE PERSONNEL PARAIT-ELLE ?
+//
+//  `b.pers` est COMMUN aux sept jours : chaque ligne porte sept cellules.
+//  L'ecran d'un jour ne doit donc montrer que les lignes qui ont quelque
+//  chose CE jour-la, sinon lundi afficherait l'equipe de toute la semaine.
+//  C'est ce filtre qui vivait inline dans App.jsx.
+//
+//  CE QU'IL LUI MANQUAIT : le poste que le planificateur VIENT d'ouvrir.
+//  Depuis Q25 (le poste ouvert n'herite plus de « 100 SI »), la cellule neuve
+//  est entierement vide — le filtre la rejetait, et « + Mitarbeiter » ne
+//  produisait plus rien a l'ecran : aucun champ ou taper un nom, la porte du
+//  planning close. Mesure en production, R08-A6-REPETITION.json du 03.09.
+//
+//  Un poste ouvert est un fait de l'ECRAN, pas une donnee de plus : il ne
+//  s'ecrit pas dans la semaine (rien ne doit ressusciter les lignes fantomes
+//  comptees par K-0079), il vit tant que l'ecran le montre.
+export const zeileSichtbarAmTag = (zelle, frischGeoeffnet = false) =>
+  !!(frischGeoeffnet
+    || (zelle && (clean(zelle.gemeldet) || clean(zelle.abgerechnet) || clean(zelle.funktion))));
+
 // ============================================================
 //  E3 · U3.1 — LE FALL, ET SA CLÉ QUI NE SE DÉDOUBLE PAS.
 //

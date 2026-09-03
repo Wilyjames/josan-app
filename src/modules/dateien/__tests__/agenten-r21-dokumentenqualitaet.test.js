@@ -133,14 +133,37 @@ describe("R21 · A11 · les doublons de justificatifs", () => {
   //  aucune donnee de production ne porte les entrees.
   // ------------------------------------------------------------
 
-  // Quand l'octet est CONNU des deux cotes, c'est lui qui tranche : deux
-  // empreintes differentes sont deux fichiers, meme sous le meme fournisseur.
-  it("SAIN · deux empreintes connues et differentes restent deux fichiers, jamais un doublon suppose", () => {
+  // 03.09.2026 — REJEU DES REFUTES (R21, ordre de Wilfrid : « tout ce qui a ete
+  // mis en faux positif doit etre REJOUE et RE-EVALUE »). Cette mesure fixait
+  // `toEqual([])` — deux empreintes differentes = deux fichiers, point final.
+  // Rejouee par le producteur reel (banc agenten-nachspiel-dublette-zweimal-
+  // gescannt.test.js), la regle produisait le prejudice meme que le grave R21
+  // denoncait : le Tankbeleg Shell R-1, 62,40 EUR, photographie PUIS scanne,
+  // porte deux `dateiId` donc deux empreintes, et n'etait jamais signale. Le
+  // `else if` contredisait l'en-tete du module (qualitaet.js l.8-12 : « jamais
+  // le meme octet, toujours le meme argent — d'ou DEUX niveaux »). Repare :
+  // l'empreinte AJOUTE au lieu d'exclure. Ce qui est conserve de la decision du
+  // 02.09 : l'empreinte ne se laisse pas contredire SUR SON PROPRE terrain —
+  // deux octets differents ne sont jamais dits « identisch », seulement
+  // « sehr wahrscheinlich » ; le module rapproche, il ne supprime rien.
+  it("DEFAUT REPARE · meme Lieferant et meme Belegnummer sous deux empreintes : le doublon EST signale", () => {
     const d = dubletten([
       { id: "foto", name: "IMG_2291.jpg", hash: "a1b2", lieferant: "Shell", referenz: "R-1", betragCt: 6240, datum: "2027-08-10" },
       { id: "scan", name: "Shell_R-1.pdf", hash: "c3d4", lieferant: "Shell", referenz: "R-1", betragCt: 6240, datum: "2027-08-10" },
     ]);
-    expect(d, "l'empreinte est le fait le plus sur : elle ne se laisse pas contredire").toEqual([]);
+    expect(d, "un seul argent, deux papiers : le controle doit le voir").toHaveLength(1);
+    expect(d[0].art, "deux octets differents ne sont jamais dits identiques").toBe(DUBLETTE_WAHRSCHEINLICH);
+    expect(d[0].grund).toBe("gleicher Lieferant und gleiche Belegnummer");
+    expect(d[0].dateien.map((x) => x.id)).toEqual(["foto", "scan"]);
+  });
+
+  // Le garde de l'autre bord : deux Belegnummern DIFFERENTES du meme
+  // fournisseur, meme sous des empreintes differentes, restent deux pieces.
+  it("SAIN · deux empreintes differentes ET deux Belegnummern differentes restent deux fichiers", () => {
+    expect(dubletten([
+      { id: "foto", name: "IMG_2291.jpg", hash: "a1b2", lieferant: "Shell", referenz: "R-1", betragCt: 6240, datum: "2027-08-10" },
+      { id: "scan", name: "Shell_R-2.pdf", hash: "c3d4", lieferant: "Shell", referenz: "R-2", betragCt: 6240, datum: "2027-08-10" },
+    ])).toEqual([]);
   });
 
   // Et la promesse de l'en-tete (l.8-12) tient LA OU elle s'applique : sur les

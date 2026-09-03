@@ -564,7 +564,11 @@ export const SCHIRM_RESERVE_MIN = 5;          // lancement de Chrome, page de ga
  *  est bloque. `sondenZahl` se compte sur proben/ chez l'appelant ; un
  *  compte illisible retombe sur les 34 sondes du 03.09 plutot que sur zero
  *  (un plafond de 25 min rendrait exactement la collision qu'on repare). */
+// 03.09.2026 (K-1713) : la page de garde attend jusqu a 150 s quand le jeton
+// vit (gemeinsam.mjs SITZUNG_SCHIRM_SEKUNDEN.mitJeton) — le plafond suit la
+// patience, sinon la serie abat un SCHIRM qui attendait legitimement.
+export const SCHIRM_GARDE_MIN = 3;
 export function schirmPlafondMin(sondenZahl) {
   const n = Number.isFinite(+sondenZahl) && +sondenZahl > 0 ? Math.ceil(+sondenZahl) : 34;
-  return SCHIRM_ECLUSE_WARTEN_MIN + n * SCHIRM_SONDE_MAX_MIN + SCHIRM_RESERVE_MIN;
+  return SCHIRM_ECLUSE_WARTEN_MIN + SCHIRM_GARDE_MIN + n * SCHIRM_SONDE_MAX_MIN + SCHIRM_RESERVE_MIN;
 }

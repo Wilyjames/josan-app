@@ -707,12 +707,30 @@ const kv = {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const offen = { ...(S.urlaubFreigaben || {}) };
     if (offen[antragId] && offen[antragId].status !== "offen") return offen[antragId];
+    // 03.09.2026 — REJEU n°158 : on retient l'état d'AVANT pour ne pas
+    // raconter deux fois la même saisine.
+    const schonOffen = !!offen[antragId];
     offen[antragId] = {
       antragId, maId: maId || null, maName: maName || null, von: von || null, bis: bis || null,
       schichten, status: "offen", angefordertAm: new Date().toISOString(),
       entschiedenVon: null, entschiedenAm: null, grund: null,
     };
     await sSet(VERWALTUNG_KEY, { ...S, urlaubFreigaben: offen });
+    // 03.09.2026 — ÉCRITURE MUETTE RÉPARÉE (dette n°158, rejeu fonctionnel).
+    // La DÉCISION (`einsatzFreigabeEntscheiden`, juste dessous) écrivait sa
+    // ligne ; la DEMANDE, non. Le Verlauf montrait donc
+    // « einsatz_freigabe_freigegeben » sans antécédent : impossible de relire
+    // QUAND la Verwaltung a saisi l'Einsatzleitung ni combien de Schichten
+    // étaient en jeu à ce moment-là. Une demande qui immobilise un congé DÉJÀ
+    // approuvé est une opération au sens du cahier §1 — elle se dit, avec son
+    // avant → après. Une re-saisine d'une demande encore ouverte ne change
+    // rien pour le lecteur : elle n'écrit pas de seconde ligne (doctrine A6).
+    if (!schonOffen) {
+      await spure({ aktion: "einsatz_freigabe_angefordert",
+        vorher: null, nachher: "offen",
+        ref: { antragId, maName: offen[antragId].maName, von: offen[antragId].von, bis: offen[antragId].bis },
+        details: { schichten: (schichten || []).length, maId: maId || null } });
+    }
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
     return offen[antragId];
   },
@@ -786,7 +804,39 @@ const kv = {
     const konto = { ...((S.urlaubKonto || {})[maId] || {}) };
     const gebucht = { ...(konto.gebuchteAntraege || {}) };
     const eintrag = antragId && gebucht[antragId];
-    if (!eintrag) return { tage: 0, konto };
+    // 03.09.2026, agents (REJEU de R04 ④) — LA FILE DE L'EINSATZLEITUNG AVAIT
+    // ENCORE SA POCHE D'ORPHELINS. La réparation du 02.09 retire la demande de
+    // libération (« hinfaellig ») dans le corps du bas — c'est-à-dire SEULEMENT
+    // quand le congé avait laissé une entrée au registre. Or l'écran demande la
+    // libération INDÉPENDAMMENT du décompte (App.jsx l.5671 puis l.5686 : deux
+    // appels séparés, le second ne lit pas le résultat du premier). Deux
+    // chemins réels laissent donc une demande « offen » que plus rien ne peut
+    // fermer : un congé posé sur un week-end (`urlaubstage` = 0, aucune entrée
+    // écrite — mais des Schichten du samedi, donc une Freigabe demandée), et un
+    // décompte tombé hors ligne / sur un 401 (App.jsx l.5680 : l'échec n'est
+    // que toasté, la Freigabe part quand même). L'Einsatzleitung gardait alors
+    // dans sa file une décision à prendre sur un congé qui n'existe plus. On
+    // retire la demande AVANT de sortir, jamais en l'effaçant (n°158) : même
+    // statut, même motif et même ligne au Verlauf que le chemin nominal.
+    if (!eintrag) {
+      const offen0 = antragId ? (S.urlaubFreigaben || {})[antragId] : null;
+      if (offen0 && offen0.status === "offen") {
+        const weg = { ...offen0, status: "hinfaellig",
+          grund: "Urlaub storniert — keine Freigabe mehr nötig",
+          entschiedenVon: akteur || null, entschiedenAm: new Date().toISOString() };
+        await sSet(VERWALTUNG_KEY, { ...S,
+          urlaubFreigaben: { ...(S.urlaubFreigaben || {}), [antragId]: weg } });
+        await spure({ aktion: "urlaub_storniert", akteur: akteur || null,
+          ref: { mitarbeiterId: maId, antragId, von: offen0.von, bis: offen0.bis },
+          vorher: String(+konto.genommen || 0), nachher: String(+konto.genommen || 0),
+          // Pas de prose ici : un DRAPEAU, que l'écran traduira s'il le
+          // montre. (0 Werktage, ou décompte tombé hors ligne / sur un 401.)
+          details: { mitarbeiterId: maId, antragId, tage: 0, freigabe: "hinfaellig",
+            ohneVerbuchung: true } });
+        try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+      }
+      return { tage: 0, konto };
+    }
     const plan = urlaubStornoPlan(gebucht, antragId);
     delete gebucht[antragId];
     for (const [zuId, tage] of Object.entries(plan.umbuchung)) {

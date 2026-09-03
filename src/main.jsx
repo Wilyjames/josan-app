@@ -58,7 +58,9 @@ createRoot(document.getElementById("root")).render(
 // Uniquement en production — évite d'interférer avec le HMR en développement.
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/sw.js").catch(() => {});
+    // 03.09.2026 — un echec d enregistrement s avalait sans un mot (rejeu de la
+    // vague, R24) : la coquille hors ligne manquait en silence. Il se dit.
+    navigator.serviceWorker.register("/sw.js").catch((e) => console.warn("[pwa] Service Worker nicht registriert:", e));
   });
 }
 

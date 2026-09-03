@@ -22,8 +22,10 @@
 //      totaux — et elle la porte aux MÊMES règles (Q49 pour le brut, n°240
 //      pour retenues/versé, Q11 pour la ligne sans Einsatz) ;
 //   ② l'écran la lit, et ne la lit que si le mois est VRAIMENT clos ;
-//   ③ ce qu'on ne fabrique pas : aucun recalcul, aucune photo pour la
-//      colonne Büro (le verrou du bureau ne fige aucun montant) ;
+//   ③ ce qu'on ne fabrique pas : aucun recalcul, et la photo du CHANTIER ne
+//      fabrique aucune colonne bureau (03.09, K-1675 : le verrou du bureau
+//      prend désormais SA photo — deux verrous, deux photos, jamais l'une
+//      pour l'autre ; banc `agenten-buero-foto-k1675.test.js`) ;
 //   ④ le commentaire des l.99-102 ne dit plus `lohn.select` là où c'est
 //      `lohnsatz.select` — la faute que Q23 avait rendue fausse.
 // ============================================================
@@ -147,15 +149,28 @@ describe("③ ce qu'on ne fabrique pas", () => {
     expect(VUE).toContain("NUR_NACH_ABSCHLUSS");
     // En clair dans le panneau, pas seulement en infobulle (doctrine n°392 :
     // une infobulle ne se survole pas au doigt).
-    expect(VUE).toMatch(/hint">\{foto \?/);
+    // 03.09.2026 (K-1675) : DEUX photos nourrissent ce tableau depuis que le
+    // verrou du bureau prend la sienne — la ligne « 📷 » s'affiche dès que
+    // l'une des deux existe, et « ℹ Erst nach Monatsabschluss » tant qu'aucune.
+    expect(VUE).toMatch(/hint">\{\(foto \|\| bFoto\) \?/);
   });
 
-  it("la colonne Büro n'a pas de photo, et le tiret le dit au lieu d'en inventer une", () => {
-    expect(VUE).toContain("BUERO_OHNE_FOTO");
-    // La photo du Monatsabschluss est celle du CHANTIER (`lohnRes`) : le
-    // verrou du bureau (buero.js#monatSchliessen) ne fige aucun montant.
+  // 03.09.2026 (K-1675) — CETTE ATTENTE EST RETOURNÉE, ET C'EST UNE
+  // RÉPARATION, PAS UN RENONCEMENT. Elle disait : « la colonne Büro n'a pas
+  // de photo, et le tiret le dit au lieu d'en inventer une », et elle gelait
+  // la MOITIÉ du défaut de Q15 — un mois de bureau définitivement clos
+  // restait sans un euro pour l'Einsatzleitung. `buero.js#monatSchliessen`
+  // prend désormais SA photo. Ce qui ne bouge pas : la photo du
+  // Monatsabschluss reste celle du CHANTIER seul — elle ne fabrique aucune
+  // colonne « buero », les deux calculs ne se mélangent jamais (cahier §6).
+  it("la photo du CHANTIER n'invente aucune colonne bureau — deux calculs, deux photos", () => {
     const foto = schnappschuss({ monat: "2026-08", lohnRes: LOHN_RES });
     expect(foto.lohn.jeMitarbeiter.some((z) => "buero" in z)).toBe(false);
+    // Et l'écran ne va JAMAIS chercher l'euro du bureau dans la photo du
+    // chantier : chaque colonne lit sa propre source.
+    expect(VUE).toContain("bueroFotoBetrag");
+    expect(VUE).toMatch(/const bueroFoto = bueroOk \? null : bueroFotoBetrag\(z\);/);
+    expect(VUE).toMatch(/bFotoJe\s*=\s*useMemo/);
   });
 
   it("le garde du n°392 survit intact — un euro NUL sans droit reste « — »", () => {

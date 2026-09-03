@@ -29,6 +29,8 @@ import { downloadText } from "../../../lib/files.js";
 import { konsequenzen, mitKorrekturen, korrekturEintrag, istKorrektur,
   verlaufSuchen, bezugText } from "../../../lib/konsequenzen.js";
 import { logEreignis, verlaufAkteur } from "../../../lib/verlauf.js";
+// 03.09.2026 · K-1676 — le nom lisible d'une action (table + familles).
+import { aktionLabel as aktionText } from "../aktionen.js";
 
 // Le nom lisible d'un domaine — le reste s'affiche tel quel (aucun
 // domaine ne peut donc « disparaître » faute d'étiquette).
@@ -48,9 +50,13 @@ const DOMAENE_IC = {
 };
 const dLabel = (d) => tt(DOMAENE_LABEL[d] || d || "—");
 const dIc = (d) => DOMAENE_IC[d] || "•";
-// « schicht_status_geaendert » → « schicht status geaendert » : lisible sans
-// dictionnaire, et aucune action ne peut manquer à l'appel.
-const aktionLabel = (a) => String(a || "").replace(/_/g, " ");
+// 03.09.2026 · K-1676 — L'ACTION SE DISAIT EN ALLEMAND BRICOLÉ, HORS tt().
+// L'écran écrivait `String(a).replace(/_/g," ")` : « lohnabzug bestaetigt ».
+// Lisible pour un germanophone, intraduisible pour les cinq autres langues,
+// puisque la chaîne ne passait par aucun dictionnaire. Le libellé vient
+// désormais d'une table tenue par un BALAYAGE du dépôt (aktionen.js), et il
+// passe par tt(). Un code inconnu garde le repli d'avant, mot pour mot.
+const aktionLabel = (a) => aktionText(a, tt);
 
 // ============================================================
 //  TEST 3 (13.08) — DÉFAUT n°128, SECONDE MOITIÉ : L'ÉCRAN D'AUDIT NE DOIT

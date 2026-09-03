@@ -10,8 +10,34 @@
 //  rouge est ce sans quoi l'argent ou la paie serait faux.
 // ============================================================
 import { clean } from "../../lib/format.js";
+import { isoDay } from "../../lib/dates.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
+
+// 03.09.2026 — REJEU DES « SAINS » (R10 · ist-zeiten). LA MÊME DÉCISION,
+// L'AUTRE SURFACE. Q27 (ENTSCHEIDUNGEN-31-2026-09-03.md) a fermé l'Ampel du
+// Wochenplan avec une date de bascule ET une exigence nommée : « il faut une
+// Ist-Zeit […] de CHAQUE personne de la Schicht — deux hommes dehors dont un
+// seul a déclaré ses heures, c'est une Schicht dont le réel est incomplet et
+// dont la paie du second vaudrait 0 » (legacy/App.jsx l.2294, l.3829-3835).
+// Ici, la même question se contentait de `mitZeit > 0` : UNE saisie sur trois
+// rendait la journée entière verte et clôturable. Famille (iii) — la règle est
+// écrite, elle est juste, et cette porte-ci ne l'appelait pas.
+// La date de bascule est reprise, et pour la même raison qu'au Wochenplan :
+// rendre l'exigence rétroactive repeindrait en rouge des mois dont l'Ist-Zeit
+// n'est plus saisissable et dont la paie est déjà payée. Avant elle, le
+// comportement d'hier survit à la virgule près.
+// OUVERT, hors de ce fichier : `legacy/App.jsx` l.2294 déclare la MÊME date de
+// son côté ; le jour où quelqu'un peut y toucher, elle doit s'importer d'ici.
+export const ISTZEIT_PFLICHT_AB = "2026-09-01";
+
+/** Le jour d'une ligne de Durchführung, en ISO — "" si elle n'en porte pas
+ *  (les appelants qui ne passent pas par `arbeitsliste` n'en ont pas). */
+const zeilenTag = (z) => {
+  const d = z && z.datum;
+  if (!d) return "";
+  return isoDay(d instanceof Date ? d : new Date(d));
+};
 
 export const AMPEL_WORT = { gruen: "Vollständig", gelb: "Punkte offen", rot: "Nicht abschließbar" };
 export const AMPEL_FARBE = { gruen: "#3E7A4C", gelb: "#B06A22", rot: "#A2332F" };
@@ -234,11 +260,16 @@ export function abschlussDatenJeSchicht(liste, statusVon = () => "", istZeiten =
   }
   return [...je.entries()].map(([k, { z0, personen, mitZeit }]) => {
     const st = String(statusVon(z0.block, z0.tag) || "").trim();
+    // 03.09.2026 (rejeu des « sains ») — Q27 : à partir de la bascule, le réel
+    // se réclame de CHAQUE personne constatée, pas d'une seule. Avant elle,
+    // l'ancienne question (« au moins un relevé ») survit mot pour mot.
+    const tag = zeilenTag(z0);
+    const pflicht = !!tag && tag >= ISTZEIT_PFLICHT_AB;
     return { schluessel: k, z0,
       durchgefuehrt: (offen.get(k) || 0) === 0,
       statusGesetzt: !!st,
       teamErfasst: personen > 0,
-      zeitenErfasst: mitZeit > 0,
+      zeitenErfasst: pflicht ? (personen > 0 && mitZeit === personen) : mitZeit > 0,
       // LN et matériel ne sont pas connus d'ici : on ne les invente pas.
       lnNoetig: false };
   });

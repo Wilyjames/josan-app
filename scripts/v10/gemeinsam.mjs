@@ -292,16 +292,42 @@ export function schirmUrteil(zustand) {
   }
 }
 
+// ============================================================
+//  03.09.2026 — K-1713 · COMBIEN DE TEMPS ON ATTEND L'ÉCRAN, ET POURQUOI
+//  CE N'EST PAS LE MÊME CHIFFRE DANS LES DEUX CAS.
+//
+//  40 s suffisaient tant que l'app se posait en 8 s (ba52ea6c le mesure).
+//  Le 03.09 en production, la page de garde de SCHIRM lisait encore
+//  « JOSAN · COCKPIT · WIRD GELADEN » à 40,4 s, jeton VALIDE en poche
+//  (K-1714) : le garde rendait « aucune session » sur une session vivante,
+//  et trente sondes sautaient sur ce mensonge.
+//
+//  Le chiffre ne se relève donc pas à l'aveugle pour tout le monde — un
+//  profil SANS jeton n'a rien à attendre, il n'y a rien qui puisse
+//  arriver, et le faire poireauter deux minutes coûte deux minutes par
+//  lauf pour rien. C'est le JETON qui décide de la patience : s'il vit,
+//  l'écran a le droit de mettre du temps ; s'il est absent, 40 s restent
+//  un plafond honnête.
+// ============================================================
+export const SITZUNG_SCHIRM_SEKUNDEN = { ohneJeton: 40, mitJeton: 150 };
+
 /** LE GARDE. Interroge l'ÉCRAN jusqu'à ce qu'il soit POSÉ, et rend le
  *  constat avec ce qu'il a vu et le temps qu'il a mis.
  *  @param page             la page DÉJÀ portée sur l'app
- *  @param opts.sekunden    combien de temps au plus (l'app décide en ~15 s)
+ *  @param opts.sekunden    combien de temps au plus (défaut : voir
+ *                          SITZUNG_SCHIRM_SEKUNDEN — le jeton décide)
+ *  @param opts.jetonLebt   ce que le DISQUE porte (sitzungBefund.lebt) :
+ *                          il ne décide pas de la session (n°379), il
+ *                          décide de la PATIENCE et du droit de conclure
+ *  @param opts.jetonMotif  la phrase du constat de jeton, recopiée dans le
+ *                          motif du saut pour qu'il soit relisible
  *  @param opts.haltenMs    combien de temps le formulaire doit TENIR
  *  @param opts.aufProfilwahl (facultatif) traverser la porte du profil —
  *                          A5 : une porte se traverse, elle ne se contourne pas
  */
 export async function sitzungAmSchirm(page, opts = {}) {
-  const sekunden = opts.sekunden || 40;
+  const jetonLebt = !!opts.jetonLebt;
+  const sekunden = opts.sekunden || (jetonLebt ? SITZUNG_SCHIRM_SEKUNDEN.mitJeton : SITZUNG_SCHIRM_SEKUNDEN.ohneJeton);
   const haltenMs = opts.haltenMs === undefined ? 8000 : opts.haltenMs;
   const takt = opts.takt || 1000;
   const aufProfilwahl = typeof opts.aufProfilwahl === "function" ? opts.aufProfilwahl : null;
@@ -343,18 +369,54 @@ export async function sitzungAmSchirm(page, opts = {}) {
       formularSeit = null;
     }
     const urteil = schirmUrteil(zustand);
-    if (urteil.gesetzt) return { ...urteil, zustand, sekunden: seit(), gesehen: vue, profilwahlDurchschritten, lesefehler };
+    if (urteil.gesetzt) {
+      return {
+        ...urteil, zustand, sekunden: seit(), gesehen: vue, profilwahlDurchschritten, lesefehler,
+        jetonLebt, geplant_sekunden: sekunden, ohneMessung: false,
+        // L'écran a TRANCHÉ. Un saut qui s'appuie là-dessus dit ce que
+        // l'écran a dit — jamais « aucune session » par défaut.
+        sprungGrund: urteil.lebt ? null
+          : `sonde d'ecran authentifie SAUTEE : ${urteil.grund} (etat « ${zustand} » apres ${seit()} s ;`
+            + ` le jeton du disque dit « ${jetonLebt ? "vivant" : "absent"} », il ne decide rien — n°379)`,
+      };
+    }
     await warten(takt);
   }
 
   // Toutes les lectures ont échoué : le verdict porte sur l'instrument.
   const nieGelesen = leseVersuche > 0 && leseFehlschlaege === leseVersuche;
+  // ============================================================
+  //  03.09.2026 — K-1713 · UN ÉCRAN INDÉCIS AVEC UN JETON VIVANT N'EST
+  //  PAS UNE ABSENCE DE SESSION : C'EST UNE ABSENCE DE MESURE.
+  //
+  //  Le 03.09 à 12h15, ce chemin-ci rendait `lebt: false` avec un motif
+  //  qui parlait de l'écran, mais l'appelant (schirm.mjs) le traduisait
+  //  en « le profil ne porte AUCUNE session » (n°364), sautait 30 sondes
+  //  sur 34 et sortait VERT, code 0. Trois mensonges emboîtés : un motif
+  //  faux, un verdict vert, et une Porte qui déployait derrière.
+  //
+  //  On distingue donc les deux morts de l'attente :
+  //   · jeton ABSENT et écran indécis → il n'y avait rien à attendre, le
+  //     saut est légitime et son motif nomme les deux faits ;
+  //   · jeton VIVANT et écran indécis → l'instrument n'a PAS PU MESURER.
+  //     `ohneMessung` le dit, et personne n'a le droit d'en tirer un vert.
+  //  Le n°379 tient toujours : le jeton ne prouve JAMAIS une session. Il
+  //  interdit seulement d'en conclure l'absence.
+  // ============================================================
+  const ohneMessung = jetonLebt;
   return {
     gesetzt: false, lebt: false, zustand, sekunden: seit(), gesehen: vue, profilwahlDurchschritten, lesefehler,
+    jetonLebt, geplant_sekunden: sekunden, ohneMessung,
     grund: nieGelesen
       ? `l'ecran n'a JAMAIS pu etre lu en ${sekunden} s (${leseFehlschlaege}/${leseVersuche} lectures en erreur) — derniere erreur : ${lesefehler}`
       : `l'ecran n'a pas fini de se poser en ${sekunden} s (dernier etat lu : ${zustand}`
         + `${lesefehler ? `, derniere lecture en erreur : ${lesefehler}` : ""})`,
+    sprungGrund: ohneMessung
+      ? `SANS MESURE : ecran INDECIS apres ${seit()} s (etat « ${zustand} »), JETON VALIDE dans le profil`
+        + `${opts.jetonMotif ? ` (${opts.jetonMotif})` : ""} — l'app n'a pas fini de se poser, la session n'est PAS`
+        + " declaree absente et aucun vert ne se rend sur ce lauf (K-1713)"
+      : `sonde d'ecran authentifie SAUTEE : ecran indecis apres ${seit()} s (etat « ${zustand} ») ET aucun jeton`
+        + ` vivant dans le profil${opts.jetonMotif ? ` (${opts.jetonMotif})` : ""} — le geste d'anmeldung reste a faire`,
   };
 }
 

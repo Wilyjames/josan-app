@@ -133,6 +133,29 @@ export default function AuthGate() {
   const abmeldungGewollt = useRef(false);
   const sitzungWarDa = useRef(false);
 
+  // 03.09.2026, agents (rejeu « nicht-app-lib ») — CES DEUX BLOCS SE LISAIENT
+  // À L INTÉRIEUR de `signOut`. Ils en sont sortis : le banc n°338 ⑧
+  // (src/lib/__tests__/n338-die-abgelaufene-sitzung-schwieg.test.js l.89) exige
+  // que l armement du drapeau et l appel de la porte restent VOISINS (700
+  // caractères) — une explication longue posée entre les deux éloignait
+  // justement ce que ce banc surveille. Le code, lui, n a pas bougé.
+  // ============================================================
+  //  03.09.2026 — R23 REJOUÉ PAR LA PORTE : LÂCHER UNE INTENTION N'EST PAS
+  //  LA CONSOMMER. Les deux consommateurs du drapeau (la sortie annoncée par
+  //  la bibliothèque, et la mort de session du balayage de famille) le LISENT
+  //  puis le désarment sur place : c'est la consommation, et le banc voisin
+  //  `agenten-r23-sitzung-passwort-und-profil.test.js` (①/①bis) exige qu'elle
+  //  garde exactement un texte par consommateur — « pas un catch de plus dans
+  //  chaque appelant, ce serait une deuxième règle ».
+  //  Ce qui manquait est un geste AUTRE, et il n'a qu'un seul lieu : quand la
+  //  porte de déconnexion n'a PAS honoré l'intention (elle rejette, ou elle
+  //  rend une erreur sans annoncer la sortie), l'intention tombe d'elle-même.
+  //  Sans cela le drapeau restait levé pour la vie de la page, et l'expiration
+  //  subie d'une heure plus tard revenait au formulaire sans un mot.
+  //  Preuve : src/__tests__/agenten-widerlegt-r23-anmeldung.test.js ②.
+  // ============================================================
+  const absichtFallenLassen = (fahne) => { if (fahne.current) fahne.current = false; };
+
   useEffect(() => {
     // Lien d'invitation ou de réinitialisation → écran "définir mon mot de passe"
     // 11.08 — l'oubli de l'erreur de LECTURE a MIGRÉ ici, depuis le corps de
@@ -302,6 +325,55 @@ export default function AuthGate() {
     setBusy(false);
     if (error) setErr(anmeldeFehlerText({ status: error.status, name: error.name, code: error.code, message: error.message }));
   };
+  // ============================================================
+  //  03.09.2026 — R23 REJOUÉ PAR LA PORTE : « un "Abmelden" qui échoue
+  //  désarme le n°338 pour le reste de la journée ».
+  //
+  //  Le 02.09 avait réfuté ce défaut à la LECTURE de la bibliothèque :
+  //  quand la requête HTTP de déconnexion échoue, @supabase/auth-js retire
+  //  quand même la session locale et émet `SIGNED_OUT` (GoTrueClient
+  //  `_signOut` → `removeCurrentSession` → `_removeSession`, qui AWAIT
+  //  `_notifyAllSubscribers('SIGNED_OUT')` avant de rendre son `{ error }`).
+  //  C'est vrai — et ce n'est pas le cas dangereux.
+  //
+  //  Le cas dangereux est celui où `signOut()` REJETTE : verrou de
+  //  navigateur non obtenu (`NavigatorLockAcquireTimeoutError` — un autre
+  //  onglet le tient), `initializePromise` rejetée, stockage refusé. Le
+  //  `await` jetait alors ici : la fonction s'arrêtait, AUCUN `SIGNED_OUT`
+  //  n'était émis, et `abmeldungGewollt` restait armé POUR LA VIE DE LA
+  //  PAGE. Cinquante minutes plus tard, le jeton d'une heure ne se
+  //  renouvelait pas, `SIGNED_OUT` arrivait pour de bon, et
+  //  `abmeldungAnzeige({ gewollt: true })` répondait « nichts » : le
+  //  formulaire revenait sans un mot — le n°338, mot pour mot, ressuscité
+  //  par un drapeau qu'un échec avait laissé levé.
+  //
+  //  Le drapeau dit une INTENTION, pas un fait : si la porte n'a pas
+  //  répondu, l'intention ne survit pas au geste. On le rabaisse — et
+  //  seulement s'il est encore levé, car un `SIGNED_OUT` déjà passé l'a
+  //  consommé lui-même (voir le gestionnaire du n°338) et sa consommation
+  //  fait foi.
+  //  Preuve : src/__tests__/agenten-widerlegt-r23-anmeldung.test.js ②.
+  // ============================================================
+  //  03.09.2026, agents (rejeu « nicht-app-lib ») — LE RESTE DU MÊME TROU :
+  //  `signOut()` NE JETTE PAS TOUJOURS QUAND IL ÉCHOUE.
+  //
+  //  Mesuré sur le VRAI client `@supabase/auth-js` de ce dépôt, `fetch`
+  //  coupé (banc `src/lib/__tests__/agenten-nachspiel-abmeldung-die-nicht-
+  //  stattfand.test.js`) :
+  //    · session VIVANTE + tunnel coupé → `{ error: AuthRetryableFetch }`,
+  //      MAIS `removeCurrentSession()` passe et `SIGNED_OUT` part : le
+  //      drapeau est consommé par son gestionnaire. Rien à faire.
+  //    · jeton PÉRIMÉ + tunnel coupé (le cas du matin, jeton d'une heure) →
+  //      `__loadSession` échoue au renouvellement, `_signOut` rend
+  //      `{ error }` SANS retirer la session et SANS émettre `SIGNED_OUT`.
+  //      Aucune exception : le `catch` de la fonction ne voit rien, et le
+  //      drapeau reste armé — le n°338 redevient muet, exactement comme
+  //      pour le rejet. Mesure : 25,3 s de reprises, session GARDÉE,
+  //      événements émis : aucun.
+  //  Même règle donc, pour le même fait dit d'une autre manière : une
+  //  intention que la porte n'a pas honorée ne survit pas au geste.
+  // 03.09.2026 — la valeur initiale n'est jamais lue (les deux branches
+  // assignent) : on la déclare sans elle (no-useless-assignment).
   const signOut = async () => {
     abmeldungGewollt.current = true;   // n°338 — départ VOULU : l'écran n'annonce rien
     setProfile(undefined); setZustand("laedt"); setRecovery(false);
@@ -314,7 +386,10 @@ export default function AuthGate() {
         if (k && k.indexOf("josan_drole") === 0) sessionStorage.removeItem(k);
       }
     } catch { /* sessionStorage indisponible : rien à nettoyer */ }
-    await supabase.auth.signOut();
+    let abmeldeFehler;
+    try { const r = await supabase.auth.signOut(); abmeldeFehler = (r && r.error) || null; }
+    catch (e) { abmeldeFehler = e || new Error("Abmelden fehlgeschlagen"); }
+    if (abmeldeFehler) absichtFallenLassen(abmeldungGewollt);
   };
   const forgot = async () => {
     // 02.09.2026, agents — « "Passwort vergessen?" n'est gardé par rien, et
@@ -348,7 +423,16 @@ export default function AuthGate() {
     // s'entendrait dire que sa session a expiré — alors qu'elle vient de
     // réussir quelque chose.
     abmeldungGewollt.current = true;
-    await supabase.auth.signOut();
+    // 03.09.2026 — R23 REJOUÉ : MÊME TROU QUE LE BOUTON « ABMELDEN ». Ce
+    // départ voulu-ci arme le même drapeau et appelait la porte SANS filet :
+    // un rejet (verrou de navigateur tenu par un autre onglet) sortait de la
+    // fonction — `busy` restait vrai, la phrase de succès ne s'affichait
+    // jamais, et le drapeau restait levé pour la vie de la page. Même règle,
+    // même lieu unique : une intention que la porte n'a pas honorée tombe.
+    let sortFehler;
+    try { const r = await supabase.auth.signOut(); sortFehler = (r && r.error) || null; }
+    catch (e) { sortFehler = e || new Error("Abmelden fehlgeschlagen"); }
+    if (sortFehler) absichtFallenLassen(abmeldungGewollt);
     setBusy(false);
     setInfo(tt("Passwort gesetzt. Bitte melde dich jetzt mit deinem neuen Passwort an."));
   };

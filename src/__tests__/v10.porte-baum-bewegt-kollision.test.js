@@ -206,8 +206,24 @@ describe("baumbewegung KETTE — la Porte s'en sert, et la doctrine tient", () =
   });
 
   it("un arbre qui a bouge est un motif de reprise, au meme titre que le texte", () => {
+    // 03.09 — le rejeu de n436/n437 a ajoute DEUX faits a cette condition
+    // (le sol de P4 emprunte, le banc rouge qui lance un processus) et la
+    // distance a d'abord grandi au-dela des 400 que ce banc et le ㊻ de
+    // v10.moteur lisent. On n'a PAS elargi la borne : le calcul du motif
+    // est sorti dans `signatur`, et le declencheur reste voisin de son
+    // geste. Une reprise dont la cause s'eloigne du second lancer est une
+    // reprise qu'on ne relit plus.
     expect(P).toMatch(/KOLLISION\.test[\s\S]{0,400}spawnSync/);
     expect(P, "le mouvement du sol declenche aussi").toMatch(/KOLLISION\.test\([^)]*\)\s*\|\|\s*bewegt/);
+  });
+
+  it("03.09 — les deux faits du rejeu (n436, n437) entrent dans la MEME condition", () => {
+    // Ils ne sont pas des motifs de texte : le sol emprunte est un port qui
+    // REPONDAIT, le banc a processus est une source qu'on a LUE. Les trois
+    // faits partagent l'unique reprise de `etape` — la doctrine ne bouge pas.
+    const corps = P.slice(P.indexOf("function etape("), P.indexOf("console.log(`PORTE V10"));
+    expect(corps, "n437 : le banc rouge lance un processus").toMatch(/prozess\.mit\.length/);
+    expect(corps, "n436 : le sol de P4 etait emprunte").toMatch(/zusatzSignatur/);
   });
 
   it("la reprise NOMME les fichiers qui ont bouge — une garde muette redevient un soupcon", () => {

@@ -3067,7 +3067,19 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     if(refus)toast(refus,"warn");
     // Les fils de chat portent l'index du bloc : l'insertion décale bi+1…
     // (audit 23.07 — sinon une équipe voit les messages d'une autre Baustelle).
-    chatRepository.bloeckeVerschieben(week.tag,bi+1).catch(e=>console.warn("[plan] chat-verschub",e));};
+    chatRepository.bloeckeVerschieben(week.tag,bi+1).catch(e=>console.warn("[plan] chat-verschub",e));
+    // 03.09.2026, agents (rejeu R08) — ET LES BESTÄTIGUNGEN AUSSI. La loi du
+    // lieu est écrite trois cents lignes plus bas, dans `delP` : « JAMAIS de
+    // splice au milieu : les Bestätigungen (conf2) sont clées par POSITION de
+    // ligne … décaler les lignes suivantes ferait passer un MA vert à
+    // "offen" ». `dupB` faisait ce splice au niveau des KASTEN et ne déplaçait
+    // que les fils de chat. Rejoué avec la MÊME personne dans le Kasten source
+    // et dans son voisin (le cas ordinaire — une équipe revient sur deux
+    // Baustellen la même semaine), la vraie `wochenStatus` rendait deux
+    // mensonges d'un seul geste : le clone que personne n'a confirmé passait
+    // BESTÄTIGT, et le voisin réellement confirmé retombait à « offen ».
+    // Même remède que le chat, au même endroit, tracé de la même façon.
+    bestaetigungRepository.bloeckeVerschieben(week.tag,bi+1).catch(e=>console.warn("[plan] conf2-verschub",e));};
   const delB=async(bi)=>{
     if(nurLesen)return;
     const block=week.blocks[bi];if(!block)return;

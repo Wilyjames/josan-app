@@ -539,12 +539,48 @@ export function zuschlagNamen(sd) {
 export function abzuegeJeMitarbeiter({ antraege = [], kraftstoff = [], monat } = {}) {
   const m = String(monat || "").slice(0, 7);
   const out = new Map();
+  // 03.09.2026, rejeu des cas ecartes sans avoir ete joues (banc
+  // agenten-nachspiel-abzug-negativ-und-namenlos) — L'IDENTIFIANT VOYAGE
+  // DESORMAIS AVEC L'EURO. La note detaillee est au-dessus de `mitAbzuegen` :
+  // la coupe ne portait que son NOM, et un nom absent a la source la faisait
+  // atterrir a cote de l'homme. On garde ici un SECOND index : maId ecrit a la
+  // porte de la coupe -> le nom sous lequel son euro a ete range. `out` reste
+  // EXACTEMENT le `Map<nom, euros>` promis par le contrat (la propriete est
+  // non enumerable et ne change aucune entree) : aucun lecteur ne bouge.
+  const nachId = new Map();
+  Object.defineProperty(out, "nachId", { value: nachId, enumerable: false });
   if (!m) return out;
-  const zu = (name, betrag) => {
-    const n = String(name || "").trim();
+  // 03.09.2026, 2e tour du rejeu (banc
+  // agenten-nachspiel-abzug-leerer-name-und-negative-quellen) — LE NOM BLANC.
+  // La reparation du matin faisait voyager l'identifiant avec l'euro, mais
+  // seulement quand un NOM l'accompagnait : `if (!n || !b) return` sortait
+  // AVANT de remplir `nachId`. Or entre « absent » et « rempli » il y a le nom
+  // BLANC (« " " »), que la porte du Kraftstoff accepte telle quelle
+  // (`maName: maName || null`, kraftstoff/repository.js l.850 — un espace est
+  // truthy). Mesure : compte carburant solde a zero, ligne de Max coupee de
+  // 0,00 EUR, versement entier, pas meme une ligne fantome pour le montrer.
+  // Les 300,00 EUR disparaissaient entre les deux modules.
+  // ON NE DEVINE AUCUN NOM : a defaut de nom, l'IDENTIFIANT sert de clef —
+  // c'est deja le repli de `saldenListe` (kraftstoff/logic.js : `name:
+  // namen.get(maId) || maId`), aucune convention nouvelle. L'index par ID fait
+  // ensuite rejoindre l'euro a sa ligne dans `mitAbzuegen`, sous le VRAI nom.
+  // Sans identifiant non plus, il n'y a personne a couper : on sort comme avant.
+  //
+  // PORTEE EXACTE DE CE REPLI — il ne vaut que pour un nom FOURNI mais blanc.
+  // Un nom ABSENT (`maName: null`) reste traite comme avant : c'est un autre
+  // etat, epingle par un banc qui n'appartient pas a cet agent
+  // (agenten-widerlegt-r01-r03.test.js l.219, « la carte est vide ») ; le
+  // relever demande d'inverser cette assertion-la, et c'est dit en `offen`.
+  // Ici la source a CRU donner un nom : on ne perd pas son euro pour un espace.
+  const zu = (name, betrag, maId) => {
     const b = +betrag || 0;
-    if (!n || !b) return;
+    if (!b) return;
+    const id = String(maId == null ? "" : maId).trim();
+    const geliefert = String(name == null ? "" : name).trim();
+    const n = geliefert || (name != null ? id : "");
+    if (!n) return;
     out.set(n, rund2((out.get(n) || 0) + b));
+    if (id && !nachId.has(id)) nachId.set(id, n);
   };
   for (const a of antraege || []) {
     if (!a || a.typ !== "vorschuss") continue;
@@ -558,13 +594,13 @@ export function abzuegeJeMitarbeiter({ antraege = [], kraftstoff = [], monat } =
         : []);
     for (const z of liste) {
       if (String((z && z.monat) || "").slice(0, 7) !== m) continue;
-      zu(a.name, z.betrag);
+      zu(a.name, z.betrag, a.mitarbeiterId);
     }
   }
   for (const l of kraftstoff || []) {
     if (!l || l.status !== "bestaetigt") continue;
     if (String(l.monat || "").slice(0, 7) !== m) continue;
-    zu(l.maName, l.betrag);
+    zu(l.maName, l.betrag, l.maId);
   }
   return out;
 }
@@ -626,7 +662,54 @@ export function mitAbzuegen(res, jeMa) {
     jeSchluessel.set(k, rund2((jeSchluessel.get(k) || 0) + (+betrag || 0)));
     if (!namensRoh.has(k)) namensRoh.set(k, String(n == null ? "" : n).trim());
   }
-  const abzugFuer = (A) => rund2(jeSchluessel.get(namensSchluessel(A && A.name)) || 0);
+  // ============================================================
+  //  03.09.2026, REJEU DES CAS ECARTES SANS AVOIR ETE JOUES — LA COUPE
+  //  RETROUVE SON HOMME PAR L'IDENTIFIANT QUAND LE NOM A MANQUE A LA SOURCE.
+  //
+  //  Le cas « la retenue confirmee sans nom s'evapore » avait ete ecarte le
+  //  02.09 comme SCENARIO INEXISTANT, a la lecture : `saldenListe`
+  //  (kraftstoff/logic.js) ecrit `name: namen.get(maId) || maId`, donc « a
+  //  defaut de nom, l'ID sert de repli, jamais le vide ». C'est exact — et
+  //  c'est precisement le trou. REJOUE aux portes reelles (banc
+  //  agenten-nachspiel-abzug-negativ-und-namenlos, cas B), sur le magasin en
+  //  memoire :
+  //    · `kraftstoffRepository.einreichen({ maId: "u-77" })` est ACCEPTE — sa
+  //      garde (kraftstoff/repository.js l.270) se contente de
+  //      `maId || maName || name` ;
+  //    · `saldenListe` replie donc sur l'identifiant, et le Leitstand propose
+  //      la coupe sous `maName: "u-77"` ;
+  //    · `lohnabzugBestaetigen` remet le compte carburant a ZERO et ecrit au
+  //      Mitarbeiter « Dein Kraftstoff-Konto ist wieder ausgeglichen » ;
+  //    · ici, la ligne « Max Mustermann » (maId u-77) sortait a Abzuege
+  //      0,00 EUR et Auszahlung 1 000,00 EUR, pendant qu'une ligne FANTOME
+  //      « u-77 » s'ouvrait a cote a -300,00 EUR.
+  //  Dette effacee, homme paye en entier : les 300,00 EUR sont perdus, et le
+  //  Steuerberater recoit un « u-77 » qui n'est aucun des Mitarbeiter — le
+  //  n°137 (« un identifiant presente comme un nom, sur la paie »), une
+  //  marche plus bas.
+  //
+  //  LA REPARATION NE DEVINE RIEN ET N'INVENTE AUCUN NOM. Le maId est ecrit
+  //  a la porte de la coupe (`lohnabzuege[].maId`, `antraege[].mitarbeiterId`)
+  //  et il est deja sur la ligne du mois (`maId`, l.245, du registre) : on
+  //  fait se rencontrer les deux. Le NOM reste la premiere autorite — rien ne
+  //  change pour les mois ou il concorde ; l'identifiant n'est qu'un SECOND
+  //  chemin, essaye quand le nom n'a rien trouve. Une coupe atteinte par l'un
+  //  ou par l'autre est consommee UNE fois (`verbraucht`), et elle n'ouvre
+  //  donc plus de ligne fantome derriere elle.
+  // ============================================================
+  const nachId = (jeMa instanceof Map && jeMa.nachId instanceof Map) ? jeMa.nachId : new Map();
+  const verbraucht = new Set();
+  const abzugFuer = (A) => {
+    const treffer = new Set();
+    const k = namensSchluessel(A && A.name);
+    if (jeSchluessel.has(k)) treffer.add(k);
+    const id = String((A && A.maId) == null ? "" : A.maId).trim();
+    const perId = id ? namensSchluessel(nachId.get(id)) : "";
+    if (perId && jeSchluessel.has(perId)) treffer.add(perId);
+    let s = 0;
+    for (const t of treffer) { s += jeSchluessel.get(t) || 0; verbraucht.add(t); }
+    return rund2(s);
+  };
   const rows = res.rows.map((A) => ({ ...A, ...zeile(A, abzugFuer(A)) }));
   // ============================================================
   //  03.09.2026 — WILFRID TRANCHE (Q11) : LE MOIS SANS HEURES MAIS AVEC UNE
@@ -660,7 +743,10 @@ export function mitAbzuegen(res, jeMa) {
   const bekannt = new Set(res.rows.map((A) => namensSchluessel(A && A.name)));
   let neueZeilen = 0;
   for (const [k, betrag] of jeSchluessel) {
-    if (bekannt.has(k) || !betrag) continue;
+    // `verbraucht` (03.09.2026) : la coupe deja posee sur une ligne PAR SON
+    // IDENTIFIANT n'ouvre pas en plus une ligne a son nom d'origine — sinon
+    // le meme euro sortirait deux fois du fichier.
+    if (bekannt.has(k) || verbraucht.has(k) || !betrag) continue;
     // La ligne a EXACTEMENT la forme d'une ligne de `berechneLohnMonat` : tout
     // lecteur (écran, PDF, Excel, CSV, DATEV) la traverse sans savoir qu'elle
     // n'a pas d'Einsatz. `maId` reste null — le registre n'est pas ici ; les

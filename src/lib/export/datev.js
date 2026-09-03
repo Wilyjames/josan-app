@@ -16,10 +16,37 @@
 
 const two = (n) => String(n).padStart(2, "0");
 
-/** Date ISO/Date → JJMMAAAA (format DATEV). Vide si invalide. */
+// 03.09.2026, agents (rejeu du refus R01) — UN BELEGDATUM ALLEMAND PARTAIT
+// AU MAUVAIS JOUR, OU NULLE PART.
+//
+// Le refus du 02.09 disait « aucune des quatre sources ne produit une chaîne
+// allemande » — lu dans le code, jamais joué. Rejoué : la porte d'écriture des
+// coûts (`statistik/repository.js`, `datum: k.datum || isoDay(new Date())`) ne
+// juge AUCUNE forme, et l'export relit ce qu'elle a rangé. Mesure faite avant
+// cette ligne, par `datevBuchungenCsv(kostenZuBuchungen(...))` :
+//     "03.09.2026" -> "09032026"  (le 3 septembre remis au Steuerberater
+//                                  comme un 9 mars — `new Date` lit MM.JJ)
+//     "13.09.2026" -> ""          (ligne comptable SANS Belegdatum)
+// Un chiffre mal daté dans un Buchungsstapel n'est pas un durcissement de
+// contrat : c'est de l'argent rangé dans le mauvais mois, en silence.
+//
+// On reconnaît donc JJ.MM.AAAA AVANT `new Date`, sans rien changer d'autre :
+// l'ISO, les `Date` et le « vide si invalide » suivent exactement le même
+// chemin qu'avant. Aucune autre forme n'est devinée — une date ambiguë de plus
+// (JJ/MM contre MM/JJ avec des barres) resterait un choix à trancher, pas une
+// réparation.
+const DE_DATUM = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/;
+
+/** Date ISO/Date/JJ.MM.AAAA → JJMMAAAA (format DATEV). Vide si invalide. */
 export function datevDatum(d) {
-  const dt = d instanceof Date ? d : (d ? new Date(d) : null);
+  const de = typeof d === "string" ? DE_DATUM.exec(d.trim()) : null;
+  const dt = d instanceof Date ? d
+    : de ? new Date(+de[3], +de[2] - 1, +de[1])
+      : (d ? new Date(d) : null);
   if (!dt || Number.isNaN(dt.getTime())) return "";
+  // Une date allemande hors calendrier (32.01.2026) roule sur le mois suivant
+  // chez `Date` : on refuse, plutôt que de rendre un AUTRE jour.
+  if (de && (dt.getDate() !== +de[1] || dt.getMonth() !== +de[2] - 1)) return "";
   return two(dt.getDate()) + two(dt.getMonth() + 1) + dt.getFullYear();
 }
 

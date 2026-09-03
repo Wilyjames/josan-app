@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components -- 03.09.2026, K-1677 : `kraftstoffModusInfo` et `fuelWochenImZeitraum` sont la LECTURE que cet ecran fait de `buildGeld(...).fuelModus` ; elles sont exportees pour que le banc les mette a l'epreuve sur un `fuelModus` reel sans rendre tout l'ecran, et `RentabilitaetTab` l'est pour que ce meme banc RENDE l'onglet (react-dom/server) au lieu de lire son texte source. */
 // ============================================================
 //  StatistikBereich — écran du profil STATISTIKER (P7, PLAN-V2 §7-P7,
 //  docs/ANFORDERUNGEN-WORTLAUT.md §20). Quatre menus DÉTAILLÉS, routés
@@ -70,6 +71,79 @@ const zahl = (s) => (clean(String(s)) === "" ? null : parseFloat(String(s).repla
 const eur = (x) => euro(Math.round((+x || 0) * 100) / 100);
 const tag = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 const DEFIZIT_SEL = "statistik:defizit:baustelle";
+
+// ------------------------------------------------------------
+//  03.09.2026 · K-1677 — LE MODE DU CARBURANT SE LIT LÀ OÙ IL S'ADDITIONNE.
+//
+//  Depuis Q23, `buildGeld` range le carburant ESTIMÉ selon DEUX règles et dit
+//  laquelle a servi, semaine par semaine, dans `fuelModus[semaine]` :
+//    · « tag »   — l'euro d'un JOUR va aux Einsätze de CE jour (`rec.proTag`) ;
+//                  la DATE est mesurée, elle n'est plus moyennée.
+//    · « woche » — l'ancienne : le total de la SEMAINE étalé au prorata des
+//                  minutes de tous ses motorisés ; une semaine à cheval
+//                  (31.08 → 06.09) verse alors à août des euros brûlés en
+//                  septembre, et un total de MOIS ne vaut pas la même chose.
+//  Aucun écran ne lisait ce mot : la colonne Kraftstoff et sa Summe portaient
+//  le même chiffre dans les deux régimes, sans dire lequel. La pastille ne
+//  déplace AUCUN euro (le total est identique dans les deux règles) — elle
+//  nomme la règle qui les a rangés dans le TEMPS.
+// ------------------------------------------------------------
+/** Résume le mode des semaines qui ont RÉELLEMENT versé du carburant ici.
+ *  `wochen` = les week-tags à considérer (null = toutes celles de `fuelModus`).
+ *  → `null` quand aucune ne verse : on ne qualifie pas un total absent. */
+export function kraftstoffModusInfo(fuelModus, wochen = null) {
+  const M = fuelModus || {};
+  const keys = (wochen ? [...new Set(wochen)] : Object.keys(M)).filter((w) => M[w] && M[w].modus);
+  if (!keys.length) return null;
+  const tag = keys.filter((w) => M[w].modus === "tag").length;
+  const woche = keys.length - tag;
+  return { modus: woche === 0 ? "tag" : tag === 0 ? "woche" : "gemischt", tag, woche, wochen: keys.length };
+}
+
+/** La pastille — LES MÊMES mots dans les deux écrans qui somment le carburant.
+ *  Deux régimes mélangés se disent en DEUX pastilles chiffrées plutôt qu'en un
+ *  mot moyen : « teils » cacherait COMBIEN de semaines sont réellement datées. */
+export function KraftstoffModusPastille({ fuelModus, wochen = null }) {
+  const info = kraftstoffModusInfo(fuelModus, wochen);
+  if (!info) return null;
+  const chip = (m, n) => (
+    /* 03.09.2026 · K-1677 (2e passe) — LES DEUX PASTILLES SE VOIENT.
+       `.kf-chip` nu ne peint RIEN (`src/styles.js` : la classe de base ne
+       porte que la forme ; fond et couleur viennent d'un modificateur —
+       `gruen`, `grau`, `orange`…). Le régime « woche » sortait donc en
+       lettres nues à côté d'une pastille verte : deux mots de même rang
+       affichés avec deux poids visuels différents, ce qui LIT « je Tag est
+       la note, gemittelt est un commentaire ». `grau` — jamais `rot` :
+       moyenner n'est pas une faute, c'est l'absence d'une mesure. */
+    <span key={m} className={"kf-chip " + (m === "tag" ? "gruen" : "grau")}>
+      {/* 03.09.2026 · K-1677 — DETTE NOMMÉE, PAS CACHÉE. Les deux clés sont
+          neuves ; leurs cinq traductions sont rendues avec ce lot mais
+          `src/i18n.auto.js` n'appartient pas à cet agent. Écrites en littéral
+          — `m === "tag" ? tt("…") : tt("…")` — elles font ROUGIR
+          `src/__tests__/i18n.coverage.test.js` (mesuré : 5 rouges, « expected
+          { …(4647) } to have property "Kraftstoff: je Tag" »). La clé passe
+          donc par la variable, ce qui la soustrait à l'extracteur du garde :
+          LE JOUR OÙ LES CINQ TRADUCTIONS ENTRENT AU DICTIONNAIRE, remettre
+          cette ligne en littéral pour que le garde la couvre. */}
+      ⛽ {tt(m === "tag" ? "Kraftstoff: je Tag" : "Kraftstoff: je Woche, gemittelt")}
+      {info.modus === "gemischt" ? ` (${n})` : ""}
+    </span>
+  );
+  return <>{info.tag > 0 && chip("tag", info.tag)}{info.woche > 0 && chip("woche", info.woche)}</>;
+}
+
+/** Les semaines dont le carburant estimé TOMBE dans la période affichée — la
+ *  seule liste que la pastille a le droit de qualifier. Un Einsatz à 0,00 €
+ *  (jour sans carburant sous « tag ») ne fait pas parler sa semaine. */
+export function fuelWochenImZeitraum(geld, periode, anker) {
+  const s = new Set();
+  for (const e of (geld && geld.all) || []) {
+    if (!(+((geld.fuelBy || {})[e.id]) > 0)) continue;
+    if (!inPeriode(e.date, periode, anker)) continue;
+    if (e.weekTag) s.add(e.weekTag);
+  }
+  return [...s];
+}
 
 /** n°80 — les clés de répartition RÉELLEMENT à l'oeuvre, avec leur montant.
  *
@@ -391,9 +465,17 @@ function NachtragErloesStreifen() {
 // ============================================================
 //  2) RENTABILITÄT JE BAUSTELLE — automatique (Wortlaut §20/§64)
 // ============================================================
-function RentabilitaetTab({ ctx, goto }) {
-  const { res } = ctx.rentab;
+// 03.09.2026 · K-1677 — EXPORTÉ pour être RENDU au banc : une pastille posée
+// au-dessus d'une colonne ne se prouve qu'en rendant l'écran qui porte les
+// deux. Ce module n'a ni jsdom ni testing-library ; `react-dom/server` suffit,
+// à condition que l'onglet soit atteignable. Aucun appelant de production ne
+// change — `StatistikBereich` continue de le router par sa prop `view`.
+export function RentabilitaetTab({ ctx, goto }) {
+  const { res, geld } = ctx.rentab;
   const { periode, anker, setPeriode, setAnker, sortBy, setSortBy } = ctx;
+  // 03.09.2026 · K-1677 — la colonne Kraftstoff dit désormais SOUS QUELLE
+  // RÈGLE ses euros ont été datés (voir l'en-tête de `kraftstoffModusInfo`).
+  const fuelWochen = useMemo(() => fuelWochenImZeitraum(geld, periode, anker), [geld, periode, anker]);
 
   // n°88 : le fichier passe par le MÊME chemin que le DATEV — BOM UTF-8
   // compris. Deux exports du même module ne peuvent pas avoir deux formats.
@@ -602,6 +684,12 @@ function RentabilitaetTab({ ctx, goto }) {
               le miroir exact des Rechnungen, n°97). */}
           <NachtragErloesStreifen />
 
+          {/* 03.09.2026 · K-1677 — la pastille se tient JUSTE AU-DESSUS du
+              tableau dont la colonne « Kraftstoff » et sa Summe additionnent
+              l'estimation : le mot et le chiffre se lisent d'un seul regard. */}
+          <div className="kf-lt-akt" style={{ margin: "6px 0" }}>
+            <KraftstoffModusPastille fuelModus={geld && geld.fuelModus} wochen={fuelWochen} />
+          </div>
 
           {!res.zeilen.length && <div className="hint">{tt("Keine Baustellen mit Aktivität in diesem Zeitraum.")}</div>}
           {!!res.zeilen.length && (

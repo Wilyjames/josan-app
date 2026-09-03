@@ -69,11 +69,32 @@ export function dubletten(dateien = []) {
     gruppen.get(k).dateien.push(d);
   };
 
+  // 03.09.2026 — REJEU DES RÉFUTÉS (R21, ordre de Wilfrid : « tout ce qui a
+  // été mis en faux positif doit être REJOUÉ et RE-ÉVALUÉ »). Le verdict du
+  // 02.09 (« le hash n'empêche rien, le niveau ② n'est pas alimenté ») était
+  // rendu à la LECTURE. Rejoué par la porte réelle — le `map` de
+  // DokumentPruefung.jsx, qui passe `hash: d.dateiId || ""` — l'état dénoncé SE
+  // PRODUIT : la même facture photographiée puis scannée porte DEUX dateiId,
+  // donc deux empreintes ; chacune ouvrait son propre groupe ① de taille 1 et
+  // le `else if` interdisait au couple d'atteindre le niveau ④ (même nom, même
+  // dossier, même jour) — le seul que la porte alimente. Deux dépôts du même
+  // document n'étaient jamais signalés, et le contrôle ne pouvait pas voir le
+  // double paiement.
+  //   RÈGLE POSÉE : l'empreinte n'EXCLUT plus, elle AJOUTE. Un fichier entre
+  // dans tous les rapprochements qu'il peut nourrir — le certain (①) ET, à
+  // côté, le probable qu'il alimente. Les niveaux ②③④ gardent entre eux leur
+  // ordre de préférence (identité économique avant repli sur le nom) : c'est
+  // la hiérarchie, pas l'exclusion, qui portait le sens.
+  //   CE QUI EST PRÉSERVÉ : la décision du 02.09 (« deux empreintes connues et
+  // différentes = deux FICHIERS ») reste vraie — le groupe rendu est
+  // « sehr wahrscheinlich », jamais « identisch » : le module rapproche, il ne
+  // tranche pas, et rien n'est supprimé. Et un couple déjà certain n'est pas
+  // annoncé deux fois (voir le filtre `schonSicher` plus bas).
   for (const d of liste) {
     // ① le même octet : aucun doute
     if (clean(d.hash)) merken(clean(d.hash), DUBLETTE_SICHER, "identische Datei (Prüfsumme)", d);
     // ② la même identité économique : fournisseur + référence
-    else if (clean(d.lieferant) && clean(d.referenz))
+    if (clean(d.lieferant) && clean(d.referenz))
       merken(`${norm(d.lieferant)}#${norm(d.referenz)}`, DUBLETTE_WAHRSCHEINLICH,
         "gleicher Lieferant und gleiche Belegnummer", d);
     // ③ à défaut de référence : fournisseur + montant + date
@@ -89,8 +110,20 @@ export function dubletten(dateien = []) {
         "gleicher Name, gleiche Zuordnung, gleicher Tag", d);
   }
 
-  return [...gruppen.values()]
-    .filter((g) => g.dateien.length > 1)
+  const echte = [...gruppen.values()].filter((g) => g.dateien.length > 1);
+  // 03.09.2026 (R21, suite du rejeu) — UN COUPLE N'EST ANNONCÉ QU'UNE FOIS.
+  // Depuis que ① n'exclut plus, deux copies du MÊME octet portant aussi le même
+  // nom, le même dossier et le même jour ouvriraient deux groupes : le certain
+  // et le probable. Le contrôle verrait deux alertes pour un seul fait. On ne
+  // garde donc un groupe « probable » que s'il apporte quelque chose que le
+  // certain ne dit pas déjà — c'est-à-dire s'il n'est pas entièrement contenu
+  // dans un groupe « identisch ». Le certain gagne toujours : il en dit plus.
+  const sichereMengen = echte.filter((g) => g.art === DUBLETTE_SICHER)
+    .map((g) => new Set(g.dateien.map((d) => d && d.id)));
+  const schonSicher = (g) => g.art !== DUBLETTE_SICHER
+    && sichereMengen.some((s) => g.dateien.every((d) => s.has(d && d.id)));
+  return echte
+    .filter((g) => !schonSicher(g))
     .map((g) => ({ ...g, anzahl: g.dateien.length,
       betragCt: +((g.dateien[0] || {}).betragCt) || 0,
       text: `${g.dateien.length}× ${clean(g.dateien[0].name) || "Dokument"}`

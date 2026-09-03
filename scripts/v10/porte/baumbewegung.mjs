@@ -74,7 +74,8 @@
 //     tient toujours, et n'a toujours pas ete payee par un fantome.
 // ============================================================
 import { spawnSync } from "node:child_process";
-import { statSync } from "node:fs";
+import { statSync, readFileSync } from "node:fs";
+import { createServer } from "node:net";
 import { join } from "node:path";
 
 /** Le perimetre : ce que les marches LISENT, jamais ce qu'elles ECRIVENT.
@@ -252,4 +253,201 @@ export function gewandert(repo, vorher) {
   if (!nachher || !vorher) return null;
   const namen = new Set([...vorher.keys(), ...nachher.keys()]);
   return [...namen].filter((n) => vorher.get(n) !== nachher.get(n)).sort();
+}
+
+// ============================================================
+//  03.09 — CE FICHIER PORTE UNE FAMILLE, PAS UN SEUL GESTE.
+//
+//  Son nom dit « le mouvement de l'arbre », et c'etait son unique contenu
+//  le 02.09. Mais la doctrine qu'il incarne est plus large que son nom :
+//  une reprise ne s'autorise QUE sur un FAIT verifiable, jamais sur la
+//  ressemblance d'un texte d'erreur. Le mouvement de l'arbre en est un.
+//  Le REJEU des deux fantomes deposes le 02.09 en a etabli deux autres,
+//  et ils vivent ici pour la meme raison — pour rester mesurables un par
+//  un, hors d'une Porte qu'aucun banc ne peut importer (porte.mjs prend
+//  la fenetre MESS des sa premiere ligne executee) :
+//
+//   · n436 (K-1405) — LE SOL DE P4 EST-IL A NOUS ? L'Œil sert son
+//     `vite preview` sur 4173 et, si le port repond deja, il REUTILISE le
+//     serveur d'autrui (oeil.mjs, « serveur deja a l'ecoute, il est
+//     reutilise ») alors que chaque proprietaire tue le sien en `finally`.
+//     Six mesureurs tournent : le serveur emprunte meurt sous la marche et
+//     les `goto` suivants tombent. « Le port repondait-il AVANT que la
+//     Porte commence ? » est un fait, pas une ressemblance.
+//
+//   · n437 (K-1406) — LE BANC ROUGE LANCE-T-IL UN PROCESSUS EXTERNE ?
+//     n398 ne recopie pas la regle, il l'EXECUTE : un `powershell.exe`
+//     NEUF par cas de test. Sous des centaines de fichiers en workers
+//     paralleles et une ronde qui marche a cote, la creation de processus
+//     se refuse, et le banc rougit une fois puis passe seul et en suite
+//     calme. Ici encore, on ne demande pas a quoi l'erreur RESSEMBLE : on
+//     lit la SOURCE du banc rouge et on constate qu'il lance un processus.
+//
+//  RIEN N'EST DESSERRE. La reprise reste UNE, un vrai defaut echoue
+//  toujours deux fois, et chaque signature s'ECRIT au rapport avec son
+//  motif. Un banc a processus qui rougit DEUX fois est un vrai rouge.
+// ============================================================
+
+/** L'extrait que la Porte garde d'une marche ROUGE. n436 : elle gardait
+ *  `slice(-8)`, les HUIT DERNIERES lignes — or sur un echec node comme sur
+ *  un echec vitest, le MESSAGE est en TETE et le bruit en QUEUE. Deux
+ *  mesures du 02.09 l'ont paye : le P4 mort dans `page.goto` dont le
+ *  rapport ne garde que la pile, et le P6b qui commence AU MILIEU d'une
+ *  phrase de wrangler (« Common causes: ... fetch failed »).
+ *
+ *  On garde les DEUX bouts, et on dit ce qu'on jette : jamais un extrait
+ *  plus court qu'avant, jamais une coupure muette. Quand la sortie tient
+ *  dans le budget, elle passe ENTIERE. (03.09) */
+export const KOPF_ZEILEN = 12;
+export const SCHWANZ_ZEILEN = 12;
+export function kopfUndSchwanz(ausgabe, kopf = KOPF_ZEILEN, schwanz = SCHWANZ_ZEILEN) {
+  const zeilen = String(ausgabe || "").split("\n").filter(Boolean);
+  if (zeilen.length <= kopf + schwanz) return zeilen.join("\n");
+  const weg = zeilen.length - kopf - schwanz;
+  return [...zeilen.slice(0, kopf),
+    `  … ${weg} ligne(s) omise(s) au milieu (la Porte garde la TETE, qui nomme la cause, et la QUEUE — n436) …`,
+    ...zeilen.slice(-schwanz)].join("\n");
+}
+
+/** Le sol de P4 repond-il DEJA ? Vrai = un serveur d'autrui tient le port,
+ *  l'Œil le REUTILISERA, et son proprietaire peut le tuer sous la marche.
+ *  Une erreur reseau (ECONNREFUSED) vaut « libre » : c'est la reponse
+ *  normale d'un port que personne ne tient. On ne devine rien, on frappe.
+ *  (03.09, n436) */
+export async function bodenBesetzt(url, msFrist = 1500) {
+  try { await fetch(url, { signal: AbortSignal.timeout(msFrist) }); return true; }
+  catch { return false; }
+}
+
+// ============================================================
+//  n436, REJEU DU 03.09 (13 h) — « PROPRE A LA PORTE » ETAIT UNE
+//  DECLARATION, PAS UN FAIT.
+//
+//  Le geste pose ce matin prenait le sol ainsi : `bodenBesetzt` dit-il
+//  libre ? alors on lance `vite preview --port 4173 --strictPort`, puis on
+//  frappe jusqu'a ce que QUELQU'UN reponde, et on annonce « sol PROPRE a
+//  la Porte ». Deux trous, rejoues a la commande et MESURES :
+//
+//   ① « LIBRE » ETAIT UNE REPONSE HTTP, PAS UN PORT LIBRE. Un socket qui
+//      accepte la connexion et se TAIT (un serveur qui monte encore, un
+//      vite d'autrui juste ne, un tunnel) fait jeter `fetch` : la Porte
+//      lisait « libre ». Mesure du 03.09 : sur un `net.createServer` muet,
+//      `bodenBesetzt` rend false en 1,5 s — et un bind sur le meme port
+//      rend EADDRINUSE. Le port etait PRIS.
+//
+//   ② UN SERVEUR MORT-NE PASSAIT POUR LE NOTRE. `--strictPort` fait sortir
+//      vite AUSSITOT quand le port est deja tenu. La boucle d'attente ne
+//      regardait QUE le port : elle voyait repondre le serveur D'AUTRUI et
+//      la Porte annoncait `eigen: true`, pid a l'appui. Le fantome du
+//      02.09 revenait alors ENTIER — le proprietaire tue son serveur sous
+//      P4 — et, pire que le 02.09, SANS signature de reprise, puisque la
+//      Porte croyait tenir le sol.
+//
+//  LE REMEDE TIENT DANS LA MEME DOCTRINE QUE TOUT CE FICHIER : on ne
+//  demande pas « a quoi cela ressemble », on etablit un FAIT.
+//   · le port se choisit LIBRE en le PRENANT : un bind reussi est un fait,
+//     EADDRINUSE en est un autre, et l'erreur inconnue se DIT (`null`) ;
+//   · le sol n'est PROPRE que si NOTRE processus est encore VIVANT quand
+//     le port repond. Mort = sol emprunte, avec le motif, donc reprise UNE
+//     comme pour l'arbre qui bouge.
+//
+//  CE QUE CELA NE FERME PAS, et c'est dit pour ne pas le redecouvrir : le
+//  bind de controle est relache avant que vite prenne le port. Un tiers
+//  peut se glisser dans cet intervalle — mais ce cas-la tombe desormais
+//  dans ② et se DIT, au lieu de se faire passer pour un sol propre.
+// ============================================================
+
+/** Le port est-il LIBRE ? On ne frappe pas, on PREND : un bind qui reussit
+ *  est un fait, `EADDRINUSE`/`EACCES` en sont d'autres. Toute autre erreur
+ *  rend `null` — ne pas savoir se DIT. (03.09, n436) */
+export function portFrei(port, host = "127.0.0.1", msFrist = 3000) {
+  return new Promise((res) => {
+    const s = createServer();
+    let fertig = false;
+    const fin = (v) => { if (fertig) return; fertig = true; clearTimeout(uhr); try { s.close(); } catch { /* deja ferme */ } res(v); };
+    const uhr = setTimeout(() => fin(null), msFrist);
+    s.once("error", (e) => fin(e.code === "EADDRINUSE" || e.code === "EACCES" ? false : null));
+    s.listen(port, host, () => { s.close(() => fin(true)); });
+  });
+}
+
+/** Un enfant lance est-il ENCORE VIVANT ? `exitCode`/`signalCode` sont des
+ *  faits que node pose sur l'objet des qu'il a recolte la sortie. */
+export const lebtNoch = (proc) => !!proc && proc.exitCode === null && proc.signalCode === null && proc.killed !== true;
+
+/** PRENDRE LE SOL DE P4. Rend `{ eigen: true, proc, pid }` seulement si le
+ *  port a ete prouve libre, que NOTRE serveur a ete lance, qu'il est
+ *  ENCORE VIVANT et que le sol repond. Sinon `{ eigen: false, grund }` — et
+ *  un `grund` vaut signature de reprise chez l'appelant.
+ *
+ *  `starten` est injecte : c'est la seule maniere pour un banc de mesurer
+ *  ce geste sans monter un vite. Tout le reste (le port, le bind, la
+ *  reponse HTTP) est REEL dans le banc comme dans la Porte. (03.09, n436) */
+const totGrund = (proc, port) => `le serveur de la Porte est MORT aussitot (sortie ${proc.exitCode ?? proc.signalCode}) — le port ${port} a ete pris entre le bind de controle et le lancement ; le sol est a autrui (n436 ②)`;
+
+export async function solNehmen({ port, url, host = "127.0.0.1", starten,
+  versuche = 40, takt = 250, frist = 500, besetzt = bodenBesetzt, frei = portFrei } = {}) {
+  if (await besetzt(url)) {
+    return { eigen: false, grund: `un serveur repondait deja sur ${url} AVANT P4 : l'Œil va le REUTILISER (oeil.mjs) et son proprietaire peut le tuer sous la marche` };
+  }
+  const libre = await frei(port, host);
+  if (libre === false)
+    return { eigen: false, grund: `le port ${port} est PRIS (bind refuse) alors que rien ne repond en HTTP sur ${url} — un serveur d'autrui y monte ou s'y tait ; la Porte ne peut pas prendre ce sol (n436 ①)` };
+  if (libre === null)
+    return { eigen: false, grund: `la Porte n'a PAS PU savoir si le port ${port} etait libre (bind sans reponse) — sol tenu pour emprunte, on ne devine pas` };
+  let proc = null;
+  try { proc = starten(); }
+  catch (e) { return { eigen: false, grund: `le serveur de la Porte n'a pas pu etre lance (${String(e && e.message).slice(0, 90)}) — l'Œil montera le sien` }; }
+  if (!proc) return { eigen: false, grund: "le serveur de la Porte n'a pas pu etre lance — l'Œil montera le sien" };
+  for (let i = 0; i < versuche; i++) {
+    // ② L'ORDRE COMPTE : on demande D'ABORD si NOTRE serveur vit. Repondre
+    // n'est un titre de propriete que si le repondeur est le notre.
+    if (!lebtNoch(proc)) return { eigen: false, proc, grund: totGrund(proc, port) };
+    // Et VIVANT APRES la reponse, aussi : un enfant meurt en quelques
+    // dizaines de millisecondes, une reponse HTTP en prend autant. Sans ce
+    // second regard, un `vite` mort-ne pendant la frappe rendrait le
+    // serveur d'autrui pour le notre — le defaut ② remis a l'endroit.
+    if (await besetzt(url, frist)) {
+      if (!lebtNoch(proc)) return { eigen: false, proc, grund: totGrund(proc, port) };
+      return { eigen: true, proc, pid: proc.pid };
+    }
+    await new Promise((res) => setTimeout(res, takt));
+  }
+  return { eigen: false, proc, tot: true,
+    grund: `le serveur de la Porte n'a pas repondu sur ${url} en ${Math.round((versuche * (takt + frist)) / 1000)} s — l'Œil montera le sien` };
+}
+
+/** Les bancs que vitest a declares ROUGES, tels que son rapporteur les
+ *  ecrit. Deux formes dans la MEME sortie (relevee le 03.09 sur une sonde
+ *  jetable, `npx vitest run` — le banc rejoue la mesure) :
+ *    « ❯ scripts/v10/tmp/x.test.js (1 test | 1 failed) 9ms »
+ *    « FAIL  scripts/v10/tmp/x.test.js > sonde jetable > echoue expres »
+ *  La seconde suffirait ; on lit les deux, parce qu'un rapporteur qui
+ *  change de forme ne doit pas rendre la Porte muette sur QUI a rougi.
+ *  Les chemins sont rendus en barres avant, comme vitest les ecrit.
+ *  (03.09, n437 : « le rouge dit lequel ») */
+export function roteBancs(ausgabe) {
+  const texte = String(ausgabe || "").replace(FARBEN, "");
+  const trouves = new Set();
+  for (const m of texte.matchAll(FAIL_ZEILE)) trouves.add(m[1].replace(/\\/g, "/"));
+  for (const m of texte.matchAll(PFEIL_ZEILE)) trouves.add(m[1].replace(/\\/g, "/"));
+  return [...trouves].sort();
+}
+const FARBEN = new RegExp(String.fromCharCode(27) + "\\[[0-9;]*m", "g");
+const DATEI = "([\\w./\\\\@+-]+\\.(?:test|spec)\\.[jt]sx?)";
+const FAIL_ZEILE = new RegExp("(?:^|\\s)FAIL\\s+" + DATEI, "gm");
+const PFEIL_ZEILE = new RegExp("^\\s*(?:❯|>)\\s+" + DATEI + "\\s+\\([^)]*\\d+ failed[^)]*\\)", "gm");
+
+/** Ce banc lance-t-il un PROCESSUS EXTERNE ? On LIT sa source — c'est un
+ *  fait sur le fichier, pas une ressemblance sur un message. Rend `null`
+ *  quand on ne PEUT PAS savoir (banc illisible, chemin hors du depot) :
+ *  ne pas savoir se DIT, l'appelant l'ecrit au rapport. (03.09, n437) */
+const PROZESS = /\b(?:spawnSync|execSync|execFileSync|spawn|exec)\s*\(|child_process|powershell(?:\.exe)?\b|taskkill/i;
+export function startetProzess(repo, datei) {
+  // Un chemin qui sort du depot ne se lit pas : la sortie de vitest est du
+  // TEXTE, et un texte n'a pas le droit de designer un fichier ailleurs.
+  const rel = String(datei || "").replace(/\\/g, "/");
+  if (!rel || rel.startsWith("/") || rel.includes("..") || /^[a-zA-Z]:/.test(rel)) return null;
+  try { return PROZESS.test(readFileSync(join(repo, rel), "utf8")); }
+  catch { return null; }
 }

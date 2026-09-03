@@ -46,22 +46,46 @@ function porte4Bloc() {
   return lignes.slice(i0, i1).join("\n");
 }
 
-/** Joue la porte 4 sur des fixtures et rend la liste des refusees. */
-function refusees(fixtures) {
-  const bac = mkdtempSync(join(tmpdir(), "josan-n398-"));
-  for (const [nom, sql] of Object.entries(fixtures)) writeFileSync(join(bac, nom), sql);
-  // Les fixtures d'abord : le bloc reel LIT $enAttente, il ne le construit pas.
-  const complet = [
-    "function Note { param([string]$m) }",
-    "$enAttente = Get-Item (Join-Path '" + bac.replace(/'/g, "''") + "' '*.sql')",
-    porte4Bloc(),
-    'Write-Output ($dangereuses -join ",")',
-  ].join("\n");
+/** Joue la porte 4 sur PLUSIEURS jeux de fixtures dans UN SEUL PowerShell et
+ *  rend, par jeu, la liste des refusees.
+ *  03.09.2026 (K-1406, n437) : quatre cas lancaient quatre PowerShell — sous
+ *  charge (la Porte P2 joue la suite entiere), c'etait la cause mesuree du
+ *  rouge du 02.09, vert au rejeu arbre immobile. Un seul processus ; chaque
+ *  jeu dans sa propre portee (& { … }) pour que $dangereuses reparte a vide. */
+function refuseesAlle(jeux) {
+  const morceaux = ["function Note { param([string]$m) }"];
+  for (const [cle, fixtures] of Object.entries(jeux)) {
+    const bac = mkdtempSync(join(tmpdir(), "josan-n398-"));
+    for (const [nom, sql] of Object.entries(fixtures)) writeFileSync(join(bac, nom), sql);
+    // Les fixtures d'abord : le bloc reel LIT $enAttente, il ne le construit pas.
+    morceaux.push("& {",
+      "$enAttente = Get-Item (Join-Path '" + bac.replace(/'/g, "''") + "' '*.sql')",
+      porte4Bloc(),
+      "Write-Output ('" + cle + "=' + ($dangereuses -join ','))",
+      "}");
+  }
   const r = spawnSync("powershell.exe",
-    ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", complet],
+    ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", morceaux.join("\n")],
     { encoding: "utf8" });
   if (r.status !== 0) throw new Error(`powershell a echoue : ${r.stderr || r.stdout}`);
-  return r.stdout.trim().split(",").filter(Boolean);
+  const erg = {};
+  for (const l of r.stdout.split(/\r?\n/)) { const m = l.match(/^(\w+)=(.*)$/); if (m) erg[m[1]] = m[2].trim().split(",").filter(Boolean); }
+  for (const cle of Object.keys(jeux)) if (!erg[cle]) throw new Error(`le jeu ${cle} n'a rien rendu : ${r.stdout}`);
+  return erg;
+}
+let ERG = null;
+/** Le cache : UN PowerShell pour les quatre cas ; l'assertion de chaque cas ne bouge pas. */
+function refusees(fixtures) {
+  const JEUX = {
+    a: { "a_marquee.sql": MARQUEE },
+    b: { "b_nue.sql": DESTRUCTIVE },
+    c: { "c_inoffensive.sql": INOFFENSIVE_BAVARDE },
+    abc: { "a_marquee.sql": MARQUEE, "b_nue.sql": DESTRUCTIVE, "c_inoffensive.sql": INOFFENSIVE_BAVARDE },
+  };
+  if (!ERG) ERG = refuseesAlle(JEUX);
+  const cle = Object.keys(JEUX).find((k) => JSON.stringify(JEUX[k]) === JSON.stringify(fixtures));
+  if (!cle) throw new Error("jeu de fixtures inconnu du cache n398");
+  return ERG[cle];
 }
 
 const DESTRUCTIVE = "drop table public.alte_tabelle;\n";

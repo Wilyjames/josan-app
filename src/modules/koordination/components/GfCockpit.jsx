@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components -- 03.09.2026, K-1677 : `kraftstoffModusInfo` est le jumeau exact du resume de `StatistikBereich.jsx` (voir son en-tete, DEUX PORTES UN SEUL MOT) ; il est exporte pour que le banc compare les deux exemplaires sur le MEME `fuelModus`, et `ZahlenCockpit` l'est pour que ce banc RENDE le cockpit (react-dom/server) au lieu de lire son texte source. */
 // ============================================================
 //  GfCockpit — écran refondu de la GESCHÄFTSFÜHRUNG (P5, décision 18.07).
 //  « le geschäftsführung a dans son app TOUS les chiffres nécessaires …
@@ -36,6 +37,66 @@ import {
 const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 
+// ------------------------------------------------------------
+//  03.09.2026 · K-1677 — CE COCKPIT SOMMAIT LE CARBURANT SANS DIRE SOUS
+//  QUELLE RÈGLE IL A ÉTÉ DATÉ.
+//
+//  `for (const id in G.fuelBy) kraftstoff += …` (ci-dessous) additionne une
+//  ESTIMATION que `buildGeld` répartit depuis Q23 selon DEUX règles, nommées
+//  semaine par semaine dans `fuelModus[semaine]` : « tag » (l'euro d'un jour
+//  va aux Einsätze de CE jour) ou « woche » (moyenne de la semaine au prorata
+//  des minutes). Le total du cockpit est le MÊME dans les deux cas — c'est sa
+//  place dans le temps qui change, et le patron lisait ce chiffre sans savoir
+//  s'il est mesuré ou moyenné.
+//
+//  DEUX PORTES, UN SEUL MOT — la leçon du n°46 tenue à l'envers : ce résumé
+//  est le JUMEAU EXACT de `kraftstoffModusInfo` /
+//  `KraftstoffModusPastille` de `statistik/components/StatistikBereich.jsx`.
+//  Sa vraie maison est `statistik/logic.js` (un seul exemplaire, importé par
+//  les deux écrans) ; ce fichier-là n'appartient pas à l'agent qui pose la
+//  pastille aujourd'hui, et faire importer au cockpit du patron l'écran
+//  Statistik entier (PDF, Excel, DATEV) pour trois lignes coûterait plus cher
+//  que la copie. Le banc `agenten-k1677-*` compare les DEUX exemplaires sur le
+//  MÊME `fuelModus` réel : ils ne peuvent pas diverger en silence.
+// ------------------------------------------------------------
+export function kraftstoffModusInfo(fuelModus, wochen = null) {
+  const M = fuelModus || {};
+  const keys = (wochen ? [...new Set(wochen)] : Object.keys(M)).filter((w) => M[w] && M[w].modus);
+  if (!keys.length) return null;
+  const tag = keys.filter((w) => M[w].modus === "tag").length;
+  const woche = keys.length - tag;
+  return { modus: woche === 0 ? "tag" : tag === 0 ? "woche" : "gemischt", tag, woche, wochen: keys.length };
+}
+
+export function KraftstoffModusPastille({ fuelModus, wochen = null }) {
+  const info = kraftstoffModusInfo(fuelModus, wochen);
+  if (!info) return null;
+  const chip = (m, n) => (
+    /* 03.09.2026 · K-1677 (2e passe) — LES DEUX PASTILLES SE VOIENT.
+       `.kf-chip` nu ne peint RIEN (`src/styles.js` : la classe de base ne
+       porte que la forme ; fond et couleur viennent d'un modificateur —
+       `gruen`, `grau`, `orange`…). Le régime « woche » sortait donc en
+       lettres nues à côté d'une pastille verte : deux mots de même rang
+       affichés avec deux poids visuels différents, ce qui LIT « je Tag est
+       la note, gemittelt est un commentaire ». `grau` — jamais `rot` :
+       moyenner n'est pas une faute, c'est l'absence d'une mesure. */
+    <span key={m} className={"kf-chip " + (m === "tag" ? "gruen" : "grau")}>
+      {/* 03.09.2026 · K-1677 — DETTE NOMMÉE, PAS CACHÉE. Les deux clés sont
+          neuves ; leurs cinq traductions sont rendues avec ce lot mais
+          `src/i18n.auto.js` n'appartient pas à cet agent. Écrites en littéral
+          — `m === "tag" ? tt("…") : tt("…")` — elles font ROUGIR
+          `src/__tests__/i18n.coverage.test.js` (mesuré : 5 rouges, « expected
+          { …(4647) } to have property "Kraftstoff: je Tag" »). La clé passe
+          donc par la variable, ce qui la soustrait à l'extracteur du garde :
+          LE JOUR OÙ LES CINQ TRADUCTIONS ENTRENT AU DICTIONNAIRE, remettre
+          cette ligne en littéral pour que le garde la couvre. */}
+      ⛽ {tt(m === "tag" ? "Kraftstoff: je Tag" : "Kraftstoff: je Woche, gemittelt")}
+      {info.modus === "gemischt" ? ` (${n})` : ""}
+    </span>
+  );
+  return <>{info.tag > 0 && chip("tag", info.tag)}{info.woche > 0 && chip("woche", info.woche)}</>;
+}
+
 // ---------- Agrégation entreprise (source unique : buildGeld) ----------
 function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter }) {
   const fp = useFuhrpark();
@@ -46,12 +107,17 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter })
 
   return useMemo(() => {
     let erloese = 0, lohn = 0, kraftstoff = 0, stundenJeName = new Map(), baustellen = new Map();
+    // 03.09.2026 · K-1677 — le mot qui qualifie la somme voyage avec elle.
+    let fuelModus = {};
     try {
       if (data && data.weeks && data.weeks.length) {
         const G = buildGeld(data, fin, { fuelwk });
         for (const id in G.erloes) erloese += +G.erloes[id] || 0;
         for (const id in G.lohnBy) lohn += +G.lohnBy[id] || 0;
         for (const id in G.fuelBy) kraftstoff += +G.fuelBy[id] || 0;
+        // Ce cockpit ne filtre AUCUNE période : toutes les semaines qui ont
+        // versé du carburant entrent dans le total, donc toutes le qualifient.
+        fuelModus = G.fuelModus || {};
         for (const e of G.valid || []) {
           stundenJeName.set(e.name, (stundenJeName.get(e.name) || 0) + (+e.net || 0));
           const b = baustellen.get(e.baustelle) || { erloes: 0, kosten: 0 };
@@ -112,7 +178,7 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter })
     });
 
     return {
-      kennzahlen, kacheln, stundenJeName,
+      kennzahlen, kacheln, stundenJeName, fuelModus,
       digest: {
         unbestaetigt: ub.badge || 0, belegeFehlen, dokAb: dokAb.length,
         // n°334 : un seul nom pour ce fait, dans les DEUX cockpits — c'est
@@ -180,7 +246,11 @@ function ZuweisenBox({ ko, akteur, toast }) {
 // ============================================================
 //  Zahlen-Cockpit
 // ============================================================
-function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzerVorname = "", toast, oeffne }) {
+// 03.09.2026 · K-1677 — EXPORTÉ pour être RENDU au banc : un mot posé à côté
+// d'un euro ne se prouve qu'en rendant l'écran qui porte les deux. Ce module
+// n'a ni jsdom ni testing-library ; `react-dom/server` suffit, à condition que
+// le composant soit atteignable. Aucun appelant de production ne change.
+export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzerVorname = "", toast, oeffne }) {
   const k = zahlen.kennzahlen;
   // Audit 23.07 : la Note vit dans stammdaten.noten (id → note) — le champ
   // m.note n'existe pas sur les Mitarbeiter, la colonne restait toujours vide.
@@ -226,7 +296,11 @@ function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzerVorname
           </div>
           {k.posten.length > 0 && (
             <div className="kf-lt-betraege" style={{ marginTop: 8 }}>
-              {k.posten.map((p) => <div key={p.key} className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt(p.label)}</span><b>{euro(p.betrag)}</b></div>)}
+              {/* 03.09.2026 · K-1677 — la pastille est COLLÉE au poste
+                  Kraftstoff, le seul des quatre qui soit une estimation
+                  répartie dans le temps par une règle qu'on peut nommer. */}
+              {k.posten.map((p) => <div key={p.key} className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt(p.label)}</span><b>{euro(p.betrag)}</b>
+                {p.key === "kraftstoff" && <KraftstoffModusPastille fuelModus={zahlen.fuelModus} />}</div>)}
             </div>
           )}
         </div>

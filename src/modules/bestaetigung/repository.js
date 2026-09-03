@@ -282,6 +282,61 @@ const _bestaetigungRepositoryRoh = {
     await spure({ aktion: "bestaetigung_zurueckgenommen", vorher: "bestaetigt",
       nachher: "offen", ref: { tag, name } });
   },
+
+  // ============================================================
+  //  03.09.2026, agents (REJEU du refus R08) — LE SIDECAR POSITIONNEL DOIT
+  //  SUIVRE LE SPLICE, COMME LES FILS DE CHAT LE FONT DEPUIS LE 23.07.
+  //
+  //  La loi du lieu est écrite dans `App.jsx#delP` : « JAMAIS de splice au
+  //  milieu : les Bestätigungen (conf2) sont clées par POSITION de ligne …
+  //  décaler les lignes suivantes ferait passer un MA vert à "offen" ».
+  //  `dupB` fait exactement ce splice, un cran au-dessus (les KASTEN), et
+  //  ne déplaçait QUE `chatRepository.bloeckeVerschieben`.
+  //
+  //  Le 02.09 avait réfuté la sortie annoncée en jouant un scénario où la
+  //  personne confirmée n'est PAS dans le Kasten dupliqué — alors la clé
+  //  rangée sous son nom n'atteint effectivement aucun clone. REJOUÉ avec
+  //  la même personne des deux côtés (le cas ordinaire : une équipe revient
+  //  sur deux Baustellen dans la semaine), la sortie se produit, mesurée
+  //  par la VRAIE `wochenStatus` :
+  //    · le clone, que personne n'a jamais confirmé, s'affiche BESTÄTIGT ;
+  //    · et le Kasten voisin, réellement confirmé, retombe à « offen ».
+  //  Deux mensonges d'un seul splice, dans les deux sens.
+  //
+  //  On ne change pas la forme des clés (elles portent la position depuis
+  //  l'origine, et les migrer serait un autre chantier) : on fait ce que le
+  //  chat fait déjà — décaler ce qui suit. Trace n°158 comme toute écriture
+  //  de décision.
+  // ============================================================
+  /** Décale d'un cran les Bestätigungen des blocs ≥ `abBi` de la semaine
+   *  `tag` (insertion d'un Kasten). Rend le nombre d'entrées déplacées. */
+  async bloeckeVerschieben(tag, abBi) {
+    const ab = Number(abBi);
+    if (!tag || !Number.isFinite(ab)) return 0;
+    const conf2 = await sGet(CONF2_KEY, {});
+    let verschoben = 0;
+    const neu = {};
+    for (const wk of Object.keys(conf2 || {})) {
+      const eintrag = conf2[wk];
+      if (!wk.startsWith(tag + "_") || !eintrag || !eintrag.schichten) { neu[wk] = eintrag; continue; }
+      const schichten = {};
+      for (const sk of Object.keys(eintrag.schichten)) {
+        const m = /^b(\d+)(:.*)$/.exec(sk);
+        // Un bloc décalé ne peut jamais retomber sur un bloc resté en place :
+        // les mouvants partent de `ab`, les immobiles s'arrêtent à `ab - 1`.
+        if (!m || Number(m[1]) < ab) { schichten[sk] = eintrag.schichten[sk]; continue; }
+        schichten[`b${Number(m[1]) + 1}${m[2]}`] = eintrag.schichten[sk];
+        verschoben++;
+      }
+      neu[wk] = { ...eintrag, schichten };
+    }
+    if (!verschoben) return 0;
+    await sSet(CONF2_KEY, neu);
+    await spure({ aktion: "bestaetigungen_verschoben", ref: tag,
+      vorher: `b>=${ab}`, nachher: `b>=${ab + 1}`,
+      details: { tag, abBlock: ab, verschoben } });
+    return verschoben;
+  },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.

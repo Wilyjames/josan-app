@@ -15,7 +15,8 @@
 //  Usage : node scripts/v10/oeil/fenetre-anmeldung.mjs
 // ============================================================
 import puppeteer from "puppeteer-core";
-import { isAbsolute } from "node:path";
+import { isAbsolute, join } from "node:path";
+import { homedir } from "node:os";
 import { mkdirSync } from "node:fs";
 import { chromePfad, profilPfad, sitzungImSpeicher, speicherSchluessel } from "../gemeinsam.mjs";
 import { nimmWennFrei, gib } from "../moteur/schleuse.mjs";
@@ -47,6 +48,26 @@ if (!isAbsolute(PROFIL)) {
     + "JOSAN_V10_PROFIL doit porter un chemin ABSOLU, sous ~/JosanV10/couloirs.");
 }
 mkdirSync(PROFIL, { recursive: true });
+
+// ============================================================
+//  03.09.2026 — K-1715 §4 · UNE SESSION NÉE DANS UN COULOIR EST PERDUE
+//  D'AVANCE. `profilPfad()` rend JOSAN_V10_PROFIL dès que la série l'a
+//  posée : le geste unique de Wilfrid tombait alors dans un couloir du
+//  pool — un dossier que `profil-couloir.mjs` REFAIT À NEUF au lancement
+//  suivant. Wilfrid se connectait, et le maître restait sans session.
+//  C'est l'un des chemins par lesquels « se reconnecter deux fois par
+//  jour » est devenu la routine.
+//  On ne touche PAS au choix du profil — la leçon du matin est qu'il n'y
+//  a qu'UN chemin, celui de profilPfad. On le DIT, avec le geste qui
+//  remet la session au bon endroit.
+// ============================================================
+const MAITRE = join(homedir(), "JosanV10", "profil");
+if (PROFIL !== MAITRE) {
+  console.log("ATTENTION (K-1715) : ce n'est PAS le profil maître, c'est un COULOIR — " + PROFIL);
+  console.log("        Un couloir est refait à neuf au prochain profil-couloir.mjs : la session née ici sera perdue,");
+  console.log("        et le profil maître (" + MAITRE + ") restera sans session.");
+  console.log("        Pour le geste de Wilfrid : relance SANS JOSAN_V10_PROFIL dans l'environnement.");
+}
 
 console.log("FENÊTRE V10 : connecte-toi une fois, puis ferme la fenêtre.");
 console.log("Profil : " + PROFIL);

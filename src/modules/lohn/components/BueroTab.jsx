@@ -167,7 +167,25 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   // ============================================================
   const NUR_NACH_ABSCHLUSS = tt("Erst nach Monatsabschluss sichtbar");
   const AUS_DER_FOTO = tt("Festgehaltener Betrag aus dem Monatsabschluss — beim Schließen eingefroren, hier nicht neu gerechnet.");
-  const BUERO_OHNE_FOTO = tt("Der Büro-Abschluss hält keine Beträge fest — für diese Spalte gibt es keine Foto.");
+  // ------------------------------------------------------------
+  //  03.09.2026 — K-1675. LA COLONNE BÜRO A SA PROPRE PHOTO.
+  //
+  //  Ce commentaire disait, ce matin encore : « le verrou du bureau ne fige
+  //  aucun montant, on ne fabrique pas la photo qui n'existe pas ». C'était
+  //  vrai et c'était la MOITIÉ du défaut : la colonne Baustelle lisait la
+  //  photo du Monatsabschluss, la colonne Büro restait à « — » même sur un
+  //  mois définitivement clos. Depuis K-1675, `buero.js#monatSchliessen`
+  //  prend sa photo à lui (`bueroSchnappschuss`, par personne : stunden,
+  //  betrag, brutto) au moment de fermer. On la LIT — on ne la recalcule pas,
+  //  et on n'en fabrique toujours pas là où il n'y en a pas.
+  //
+  //  DEUX PHOTOS, DEUX SOURCES, JAMAIS MÉLANGÉES : la colonne Baustelle lit
+  //  `abschluss` (le mois de paie du chantier), la colonne Büro lit
+  //  `bueroabschluss` (le verrou du bureau). Les deux verrous se posent
+  //  séparément — le cahier §6 : « deux calculs qui ne se mélangent jamais ».
+  //  Un mois dont le chantier est clos et le bureau ouvert affiche donc un
+  //  euro à gauche et un tiret à droite : c'est l'état réel, pas une panne.
+  // ------------------------------------------------------------
   const qAbschluss = useQuery({
     // Même clé que l'écran de clôture (MonatsAbschluss.jsx) : une seule
     // lecture pour les deux écrans, et le cache se vide au même moment.
@@ -222,6 +240,32 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   // et seul `status: "geschlossen"` ferme, comme au verrou du mois.
   const bAbschluss = ((q.data && q.data.abschluesse) || {})[monat] || null;
   const geschlossen = !!bAbschluss && bAbschluss.status !== "offen";
+  // K-1675 : la photo du BUREAU. Même règle de lecture que celle du chantier
+  // — seul un mois VRAIMENT clos porte une vérité figée ; un mois rouvert la
+  // garde en mémoire (la clé survit) mais ne l'affiche plus.
+  const bFoto = useMemo(
+    () => (bAbschluss && bAbschluss.status === "geschlossen" && bAbschluss.schnappschuss
+      ? bAbschluss.schnappschuss : null),
+    [bAbschluss]
+  );
+  // Les écritures du bureau portent un `maId` et rien d'autre : pas de ligne
+  // sans identifiant ici (le cas Q11 est propre au chantier). On garde
+  // néanmoins le repli par le nom, pour la même raison qu'à côté — un
+  // Mitarbeiter renommé ne doit pas perdre son euro.
+  const bFotoJe = useMemo(() => {
+    const m = new Map();
+    for (const z of (bFoto && bFoto.lohn && bFoto.lohn.jeMitarbeiter) || []) {
+      if (z && z.maId) m.set("id:" + String(z.maId), z);
+      const n = String((z && z.name) || "").trim().toLowerCase();
+      if (n && !m.has("na:" + n)) m.set("na:" + n, z);
+    }
+    return m;
+  }, [bFoto]);
+  const bueroFotoBetrag = (z) => {
+    const t = bFotoJe.get("id:" + String((z && z.maId) || ""))
+      || bFotoJe.get("na:" + String((z && z.name) || "").trim().toLowerCase());
+    return t && t.betrag != null ? t.betrag : null;
+  };
 
   const eintraege = useMemo(() => liste.filter((e) => String(e.datum || "").slice(0, 7) === monat)
     .sort((a, b) => String(a.datum).localeCompare(String(b.datum))), [liste, monat]);
@@ -516,8 +560,12 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
             {/* Q15 (03.09, la moitié qui restait) : le motif s'écrit EN CLAIR,
                 comme au n°392 — une infobulle ne se survole pas au doigt. Deux
                 phrases, deux états : le mois est clos et ses euros viennent de
-                la photo ; il ne l'est pas et ils ne viennent de nulle part. */}
-            {!saetzeLesbar && <div className="hint">{foto ? `📷 ${AUS_DER_FOTO}` : `ℹ ${NUR_NACH_ABSCHLUSS}`}</div>}
+                la photo ; il ne l'est pas et ils ne viennent de nulle part.
+                K-1675 : DEUX verrous nourrissent ce tableau (chantier et
+                bureau). Il suffit de l'un pour que la ligne « 📷 » soit vraie —
+                elle explique le pictogramme, colonne par colonne c'est la
+                cellule qui le porte. */}
+            {!saetzeLesbar && <div className="hint">{(foto || bFoto) ? `📷 ${AUS_DER_FOTO}` : `ℹ ${NUR_NACH_ABSCHLUSS}`}</div>}
             {/* Q4 (03.09) : les heures de la colonne sont ARRONDIES, l'euro ne
                 l'est pas. Sans cette ligne, l'écart de quelques centimes passe
                 pour une erreur de calcul. */}
@@ -536,6 +584,13 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                   // du mois clos ; à défaut, « — » qui dit pourquoi.
                   const bstOk = betragZeigen(z.v.baustelle.betrag, z.v.baustelle.stunden);
                   const bstFoto = bstOk ? null : fotoBetrag(z);
+                  // K-1675 : la même cascade pour la colonne du bureau, sur la
+                  // photo du bureau. On ne relit la photo que si le calcul
+                  // d'aujourd'hui ne donne rien — jamais l'inverse. Même forme
+                  // qu'au-dessus, à dessein : le banc du n°392 compte UN garde
+                  // par colonne € et refuse qu'un `euro()` en échappe.
+                  const bueroOk = betragZeigen(z.v.buero.betrag, z.v.buero.stunden);
+                  const bueroFoto = bueroOk ? null : bueroFotoBetrag(z);
                   return (<tr key={z.maId || z.name}>
                     <td className="b">{z.unbekannt
                       ? <span className="wchip warn" title={tt("Nicht mehr in den Stammdaten — die erfassten Stunden bleiben, der Name fehlt.")}>
@@ -553,14 +608,19 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                     <td className="r">{z.v.buero.stunden ? fh(z.v.buero.stunden) : "—"}
                       {z.erfasst > (z.v.buero.stunden || 0) &&
                         <span className="wchip red" style={{ marginLeft: 4 }} title={tt("erfasst, aber noch nicht validiert")}>+{fh(z.erfasst - (z.v.buero.stunden || 0))}</span>}</td>
-                    {/* Q15 : la colonne Büro n'a PAS de photo à lire. Le
-                        Monatsabschluss photographie la paie du CHANTIER
-                        (`lohnRes`) ; le verrou du bureau (buero.js#
-                        monatSchliessen) ne fige aucun montant. On ne fabrique
-                        pas la photo qui n'existe pas — le tiret le dit. */}
-                    <td className="r">{betragZeigen(z.v.buero.betrag, z.v.buero.stunden)
+                    {/* K-1675 (03.09) : la colonne Büro a désormais SA photo —
+                        celle que `monatSchliessen` prend sur le verrou du
+                        bureau. Même cascade qu'à gauche : le calculable
+                        d'abord, la valeur figée ensuite, le tiret qui DIT
+                        pourquoi en dernier. Photo du bureau ≠ photo du
+                        chantier : deux verrous, deux clés, jamais mélangés.
+                        Le garde de cette cellule est `bueroOk` (= betragZeigen)
+                        — le même qu'à la colonne d'à côté, n°392. */}
+                    <td className="r">{bueroOk
                       ? (z.v.buero.betrag ? euro(z.v.buero.betrag) : "—")
-                      : <span className="fns" title={`${BETRAG_UNBEKANNT} — ${BUERO_OHNE_FOTO}`}>—</span>}</td>
+                      : bueroFoto != null
+                        ? <span title={AUS_DER_FOTO}>{euro(bueroFoto)} <span className="fns">📷</span></span>
+                        : <span className="fns" title={`${BETRAG_UNBEKANNT} — ${NUR_NACH_ABSCHLUSS}`}>—</span>}</td>
                     <td className="r fns">{soll.monat ? fh(soll.monat) : "—"}</td>
                   </tr>);
                 })}

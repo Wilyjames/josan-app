@@ -25,7 +25,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
 import {
   SCHIRM_ECLUSE_WARTEN_MIN, SCHIRM_SONDE_MAX_MIN, SCHIRM_RESERVE_MIN,
-  schirmPlafondMin, MESSUNGEN_JE_TAG_MAX,
+  schirmPlafondMin, MESSUNGEN_JE_TAG_MAX, SCHIRM_GARDE_MIN,
 } from "../../scripts/v10/moteur/logik.mjs";
 
 const lies = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
@@ -41,7 +41,9 @@ describe("v10 · la collision de temps entre la ronde et SCHIRM", () => {
     // Le point de la reparation : strictement au-dessus de l'attente. Sans
     // cela, obtenir l'ecluse et mourir sont le meme instant.
     expect(plafond).toBeGreaterThan(SCHIRM_ECLUSE_WARTEN_MIN);
-    expect(plafond).toBe(SCHIRM_ECLUSE_WARTEN_MIN + SONDEN * SCHIRM_SONDE_MAX_MIN + SCHIRM_RESERVE_MIN);
+    // 03.09 (K-1713) : la page de garde attend jusqu'a 150 s quand le jeton vit ;
+    // le plafond porte cette patience (SCHIRM_GARDE_MIN) en plus du tour.
+    expect(plafond).toBe(SCHIRM_ECLUSE_WARTEN_MIN + SCHIRM_GARDE_MIN + SONDEN * SCHIRM_SONDE_MAX_MIN + SCHIRM_RESERVE_MIN);
     // Et il laisse la place au tour REEL, sonde par sonde.
     expect(plafond - SCHIRM_ECLUSE_WARTEN_MIN).toBeGreaterThanOrEqual(SONDEN * SCHIRM_SONDE_MAX_MIN);
   });

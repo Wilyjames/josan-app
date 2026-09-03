@@ -83,11 +83,19 @@ describe("R01 · DATEV — le Belegdatum", () => {
   // nombre. Le code ne change donc pas ; les trois preuves deviennent des
   // bancs SAINS qui FIXENT le comportement hors contrat, pour que le jour ou
   // une source en produira, le banc le voie bouger.
-  it("② hors contrat — une date ecrite a l'allemande n'est PAS une entree admise", () => {
-    // V8 lit "10.08.2026" comme mois/jour : la fonction rend le 8 octobre.
-    // Ce n'est pas un defaut du fichier livre, c'est une entree que le
-    // contrat n'admet pas — et qu'aucun appelant ne fabrique.
-    expect(datevDatum("10.08.2026")).toBe("08102026");
+  it("② REJOUE — une date ecrite a l'allemande sort au BON jour (elle partait ailleurs)", () => {
+    // 03.09.2026, agents (rejeu « nicht-app-lib ») — CE BANC EPINGLAIT LA
+    // SORTIE FAUSSE. Le 02.09 avait ecarte le cas a la LECTURE (« aucune des
+    // quatre sources ne produit une chaine allemande ») et fige ici le
+    // resultat de V8 : "10.08.2026" -> "08102026", le 10 aout remis au
+    // Steuerberater comme un 8 octobre. Rejoue par la PORTE : l ecriture des
+    // couts (statistik/repository.js, `datum: k.datum || isoDay(new Date())`)
+    // ne juge AUCUNE forme et l export relit ce qu elle a range — la sortie
+    // se produit, et un jour > 12 rendait meme un Belegdatum VIDE.
+    // `datevDatum` reconnait desormais JJ.MM.AAAA (datev.js). L assertion
+    // suit le fait : preuve de bout en bout dans
+    // src/lib/__tests__/agenten-nachspiel-speicher-sicherung-datev.test.js.
+    expect(datevDatum("10.08.2026")).toBe("10082026");
   });
 
   it("② bis · hors contrat — un nombre n'est pas une date ISO", () => {

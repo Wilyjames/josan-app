@@ -412,6 +412,20 @@ export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erlo
   // Ce que cette fonction NE PEUT PAS dire : laquelle des deux règles a nourri
   // les euros qu'elle agrège — `fuelModus` ne lui est pas passé, il voyage avec
   // `buildGeld`. Un écran qui veut affirmer « pro Tag » doit le lire là-bas.
+  //
+  // 03.09.2026 · K-1677 — ET DEPUIS AUJOURD'HUI, DEUX ÉCRANS LE LISENT. La
+  // signature ne bouge pas d'un paramètre (rien ici ne dépend du régime : la
+  // garde du réel se tait par BAUSTELLE, pas par semaine) ; ce sont les écrans
+  // qui vont chercher le mot à sa source, à côté du chiffre qu'ils somment :
+  //   · `StatistikBereich.jsx` — pastille au-dessus de la colonne Kraftstoff,
+  //     restreinte aux semaines qui versent DANS LA PÉRIODE affichée
+  //     (`fuelWochenImZeitraum`) ; un mois qui n'agrège que des semaines
+  //     « woche » ne doit pas se parer d'un « je Tag » gagné ailleurs.
+  //   · `GfCockpit.jsx` — pastille collée au poste Kraftstoff ; ce cockpit ne
+  //     filtre aucune période, donc TOUTES les semaines qui versent le
+  //     qualifient.
+  // Les deux régimes mêlés se disent en DEUX pastilles chiffrées : « teils »
+  // cacherait combien de semaines sont réellement datées.
   const echt = echterKraftstoff instanceof Set ? echterKraftstoff : null;
   const bs = new Map();
   const get = (name) => {

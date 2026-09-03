@@ -10,7 +10,11 @@
 //  La source du Büro est donc une SAISIE — jamais une déduction du plan.
 //  Chaque écriture passe par la trace universelle (cahier §1).
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+// 03.09.2026 (rejeu buero-foto) : `DEMO` et `istTeamModus` disent SI la
+// lecture a pu tomber en silence — le garde du verrou ne vaut que là.
+// `DEMO` est un `export let` : le lien ESM est vivant, la bascule de
+// `setDemo()` se voit ici sans relire le module.
+import { sGet, sSet, seriellesRepository, DEMO, istTeamModus } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { netMinutes } from "../../lib/lohn.js";
@@ -24,6 +28,13 @@ import { VERMERK_SPALTEN, vermerkFelder } from "../abschluss/logic.js";
 // fermeture du mois de paie : Geschäftsführung, Lohnbuchhaltung, Administrator.
 // C'est exactement le domaine « abschluss » de lib/roles.js.
 import { darfSchreiben, schreibRollen, DROLE_LABEL } from "../../lib/roles.js";
+// 03.09.2026 (K-1675) : la clôture du Büro photographie ses montants, donc
+// elle lit le barème. On lit les DEUX clés à la main plutôt qu'avec
+// `stammdatenLesen()` : cette porte-là mémorise ce que « CETTE PAGE » a lu
+// (garde anti-écho n°429) et une lecture de dépôt empoisonnerait la mémoire
+// d'un écran qui n'a rien demandé. `verschmelzen` reste l'autorité de la
+// fusion — la clé de paie fait foi, le blob est le repli (garde-fou ③).
+import { verschmelzen, STAMMDATEN_KEY, LOHNSAETZE_KEY } from "../../lib/lohnsaetze.js";
 
 export const BUERO_KEY = "state:buero"; // [{id, maId, datum, von, bis, stunden, notiz, akteur, ts, geprueft?}]
 export const BUERO_QK = ["lohn", "buero"];
@@ -188,6 +199,51 @@ const _roh = {
     const alt = await _roh.abschluesse();
     const vorher = alt[monat];
     if (vorher && vorher.status !== "offen") throw new Error(`Büro-Monat ${monat} ist bereits geschlossen.`);
+    // 03.09.2026 (rejeu buero-foto) — ON NE FIGE PAS CE QU'ON N'A PAS LU.
+    //
+    // Depuis K-1675 cette porte GRAVE ce qu'elle lit. Or une lecture tombée
+    // (401, hors ligne) ne remonte aucune erreur : `sGet` rend le repli
+    // (storage.js:162-169), donc `liste()` rend `[]` en silence sur une page
+    // fraîche. La photo se prenait alors sur un vide et le figeait en
+    // `{mitarbeiter: 0, betrag: 0, unlesbar: 0}` — un zéro AFFIRMATIF, gravé
+    // dans un mois clos, avec sa ligne de Verlauf. La règle n°240/n°392 ne
+    // pouvait pas l'attraper : elle juge un BARÈME illisible, pas une liste
+    // d'heures qui n'est jamais arrivée (vide et absente sont le même objet).
+    //
+    // LA RÈGLE N'EST PAS NEUVE — elle était dans l'ÉCRAN. BueroTab.jsx:522
+    // n'offre « Monat schließen » que sous `!!eintraege.length`. C'est la même
+    // famille que Q14 et R05/A1, déjà corrigée deux fois au-dessus pour le
+    // DROIT de ce verrou : la règle existait, elle était juste, et la porte ne
+    // la portait pas. On la descend ici. L'usage réel ne perd rien (le bouton
+    // n'était pas offert), et une source non lue ne fige plus rien.
+    //
+    // ON JUGE LA SOURCE, PAS LA FOI : un mois dont aucune heure n'est validée
+    // se ferme à 0,00 € — c'est le Bloc 15 — tant qu'il a des écritures.
+    //
+    // ET LE GARDE NE VAUT QUE LÀ OÙ LE DANGER EXISTE : en mode TEAM hors
+    // démo. C'est le seul chemin où `sGet` peut substituer un vide à une
+    // lecture qui n'a pas eu lieu (storage.js:162-169). En local comme en
+    // démo, la lecture ne passe par aucun réseau (storage.js:154, :170) : une
+    // liste vide y est une liste vraiment vide, et refuser de fermer un mois
+    // sans écriture n'y protégerait de rien tout en cassant un contrat déjà
+    // posé — les bancs du verrou (R05/A1, R05/A3) ferment des mois nus pour
+    // éprouver la pose, la levée et le droit, et ils ont raison de le faire.
+    const eintraege = await _roh.liste();
+    if (!DEMO && istTeamModus()
+      && !eintraege.some((e) => String(e.datum || "").slice(0, 7) === monat)) {
+      throw new Error(`Büro-Monat ${monat} hat keine Einträge — nichts zu schließen.`);
+    }
+    // 03.09.2026 (K-1675) : LE VERROU FIGE UNE VALEUR, PAS UN DRAPEAU. La
+    // photo se prend ICI, au moment de fermer, avec le calcul FOI du bureau
+    // (`bueroLohnMonat` — heures validées, Fixgehalt le cas échéant). Elle est
+    // prise avant l'écriture de la clé : si la lecture du barème échoue, rien
+    // n'est fermé, et on ne fige pas un mois à moitié.
+    const sd = verschmelzen(await sGet(STAMMDATEN_KEY, null),
+      await sGet(LOHNSAETZE_KEY, null)) || {};
+    // La liste lue au-dessus sert AUSSI à la photo : une seule lecture, donc
+    // aucune fenêtre entre ce qu'on a vérifié et ce qu'on grave.
+    const foto = bueroSchnappschuss(
+      bueroLohnMonat(eintraege, sd, monat, await _roh.konfigListe()), sd, monat);
     const jetzt = new Date().toISOString();
     const rec = {
       // La clé garde son histoire d'une pose à l'autre : rouvrir n'efface pas
@@ -195,11 +251,20 @@ const _roh = {
       ...(vorher || {}),
       monat, status: "geschlossen",
       von: akteur || "Lohnbüro", ts: jetzt,
+      // La photo de CETTE pose remplace celle d'avant : un mois rouvert puis
+      // refermé se photographie à nouveau, sinon la « valeur figée » serait
+      // celle d'un mois qu'on a justement rouvert pour le corriger.
+      schnappschuss: foto,
       verlauf: [...((vorher && vorher.verlauf) || []),
         { aktion: "geschlossen", akteur: akteur || "Lohnbüro", ts: jetzt }],
     };
     await sSet(BUERO_ABSCHLUSS_KEY, { ...alt, [monat]: rec });
-    await logEreignis({ domaene: "lohn", aktion: "buero_monat_geschlossen", akteur: rec.von, ref: monat });
+    // n°158 : la décision part au Verlauf AVEC ce qu'elle fige — un montant
+    // gelé sans trace de sa valeur n'est pas vérifiable six mois plus tard.
+    await logEreignis({ domaene: "lohn", aktion: "buero_monat_geschlossen", akteur: rec.von, ref: monat,
+      nachher: JSON.stringify({ personen: foto.lohn.mitarbeiter, stunden: foto.lohn.stunden, betrag: foto.lohn.betrag }),
+      details: { personen: foto.lohn.mitarbeiter, stunden: foto.lohn.stunden,
+        betrag: foto.lohn.betrag, unlesbar: foto.lohn.unlesbar } });
     try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
     return rec;
   },
@@ -303,6 +368,98 @@ export function bueroLohnMonat(eintraege, sd, monat, konfig = {}) {
     je[maId].fix = true;
   }
   return je;
+}
+
+// ============================================================
+//  03.09.2026 — K-1675. LE VERROU DU BUREAU NE FIGEAIT AUCUN MONTANT.
+//
+//  LE FAIT MESURÉ. `monatSchliessen` écrivait `{monat, status, von, ts,
+//  verlauf}` — un drapeau, pas une photo. Or depuis Q15 (migration
+//  20260903091000, permission neuve `lohnsatz.select`), l'Einsatzleitung ne
+//  reçoit plus une ligne de `state:lohnsaetze` : les deux colonnes € de la
+//  ventilation, qui se DÉRIVENT du barème dans le navigateur, tombent à
+//  « — ». Le chantier s'en sort — `abschluss/logic.js#schnappschuss` porte
+//  depuis ce matin la ligne de chaque homme, et le Büro-Tab la lit. La
+//  colonne BÜRO, elle, n'avait rien à lire : son verrou ne photographiait
+//  rien. Un mois clos, définitivement figé, restait sans un euro pour qui le
+//  suit.
+//
+//  CE QU'ON NE FAIT PAS : un second moteur de paie. L'argent n'a qu'une
+//  autorité pour le bureau — `bueroLohnMonat`, juste au-dessus. Cette photo
+//  ne calcule rien de neuf : elle APPELLE ce calcul-là, une fois, à l'instant
+//  de fermer, et garde le résultat. Relire la photo n'est jamais un recalcul.
+//
+//  DEUX RÈGLES REPRISES, PAS RÉINVENTÉES :
+//   · n°240 / n°392 — UN MONTANT QU'ON NE SAIT PAS LIRE EST INCONNU, PAS
+//     ZÉRO. Des heures VALIDÉES sans un euro veulent dire que le Grundlohn
+//     n'a pas été lu (barème vide, ou fermé au profil qui ferme) : `betrag`
+//     reste `null`. Figer « 0,00 € » sur des heures travaillées serait le
+//     mensonge exact que le n°392 a retiré de l'écran — et un mensonge FIGÉ
+//     est pire qu'un mensonge calculé, puisqu'il ne se corrige plus.
+//   · n°137 — un Mitarbeiter absent des Stammdaten ne voit pas son ID passer
+//     pour un nom : `name` reste vide, `maId` porte le doute.
+//
+//  `brutto` PORTE LE MÊME CHIFFRE QUE `betrag`, et ce n'est pas un doublon
+//  paresseux : le Bürolohn EST un brut (`bueroLohnMonat` ne retranche rien —
+//  ni Abzug, ni Zuschlag, ni Funktionszusatz). Les deux noms disent deux
+//  choses qui coïncident aujourd'hui : `betrag`, ce que la colonne affiche ;
+//  `brutto`, le brut du mois — le jour où une retenue de bureau existera,
+//  `betrag` descendra sans toucher au brut, et les photos d'avant resteront
+//  lisibles. C'est aussi le nom que lit la photo du CHANTIER : un lecteur qui
+//  parcourt les deux ne change pas de vocabulaire d'une colonne à l'autre.
+// ============================================================
+
+/** Un euro de la photo : arrondi À L'ÉCART DE ZÉRO (comme `toFixed`, étalon
+ *  n°231/n°230), `null` sur un montant illisible — jamais un zéro inventé. */
+const fr2 = (x) => {
+  if (x == null || x === "") return 0;
+  const n = +x;
+  if (!Number.isFinite(n)) return null;
+  const b = Math.round(Math.abs(n) * 100) / 100;
+  return n < 0 ? -b : b;
+};
+
+/** LA PHOTO DU MOIS DE BUREAU — par personne : stunden, betrag, brutto.
+ *  `lohn` = sortie de `bueroLohnMonat()` ; on ne recalcule rien ici. */
+export function bueroSchnappschuss(lohn, sd, monat) {
+  const mas = (sd && sd.mitarbeiter) || [];
+  const je = [];
+  let stundenSum = 0, betragSum = 0, unlesbar = 0;
+  for (const [maId, k] of Object.entries(lohn || {})) {
+    const ma = mas.find((m) => m.id === maId) || null;
+    const fix = !!(k && k.fix);
+    const stunden = fr2(k && k.stunden) || 0;
+    // Heures validées, aucun euro, et pas de Fixgehalt : le taux n'a pas été
+    // lu. On fige l'inconnu, pas un zéro (n°240/n°392).
+    const lesbar = fix || !(stunden > 0) || +(k && k.betrag) > 0;
+    const betrag = lesbar ? fr2(k && k.betrag) : null;
+    if (betrag == null) unlesbar++;
+    else betragSum = fr2(betragSum + betrag);
+    stundenSum = fr2(stundenSum + stunden);
+    je.push({
+      maId,
+      // n°137 : pas d'ID déguisé en nom — un nom manquant reste manquant.
+      name: (ma && ma.name) || "",
+      stunden,
+      betrag,
+      brutto: betrag,
+      fix,
+    });
+  }
+  je.sort((a, b) => String(a.name || a.maId).localeCompare(String(b.name || b.maId), "de"));
+  return {
+    monat,
+    erstelltAm: new Date().toISOString(),
+    lohn: {
+      mitarbeiter: je.length,
+      stunden: stundenSum,
+      // Un total dont une ligne est inconnue n'est pas un total : il manque
+      // quelque chose dedans, et le dire vaut mieux que l'additionner.
+      betrag: unlesbar ? null : betragSum,
+      unlesbar,
+      jeMitarbeiter: je,
+    },
+  };
 }
 
 /** Bloc 15 : les heures PRÉVUES (Soll) du Büro — Tag / Woche / Monat,

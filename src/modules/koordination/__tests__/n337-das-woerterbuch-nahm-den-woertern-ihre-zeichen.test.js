@@ -969,7 +969,12 @@ const PORTEURS_L209 = [
 // 03.09 (midi) : le polonais passe de 5 a 6 — les cloches neuves de la vague
 // « corrige tout » (compte desactive, rapports) portent une valeur polonaise
 // JUSTE sans signe propre a la langue, comme « Tekrar dene » en turc ce matin.
-const PLAFOND = { fr: 7, tr: 17, pl: 6, ro: 3 };
+// 03.09 (14 h) : le turc REDESCEND de 17 a 16 — les 268 libelles du Verlauf
+// (K-1676) portent des valeurs turques a signes ou « kontrol » / « edilmeli »
+// apparaissent en minuscules : le detecteur les tient desormais pour
+// LEGITIMES (nuLegitime), et « Kontrol edilmeli » (Zu prüfen) cesse d etre un
+// candidat sans que sa valeur ait bouge (㉓ la pinne toujours).
+const PLAFOND = { fr: 7, tr: 16, pl: 6, ro: 3 };
 
 const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");
 const GF_SOURCE = fs.readFileSync(GF, "utf8");
@@ -1235,7 +1240,12 @@ describe("n°337 · LOT L209 — les 100 valeurs vues dans les boites et les for
     for (const l of ["fr", "tr", "pl", "ro"]) {
       for (const c of candidatsSansSignes(l)) encore.add(l + "\u0000" + c.cle);
     }
+    // 03.09 (14 h) : « Kontrol edilmeli » n est plus un candidat — ses mots
+    // sont devenus legitimes par les libelles turcs du Verlauf (voir PLAFOND).
+    // Sa valeur reste pinnee ci-dessus ; seule la candidature est levee.
+    const PLUS_CANDIDAT = new Set(["tr" + "\u0000" + "Zu prüfen"]);
     for (const [langue, cle] of INTACTS_L209) {
+      if (PLUS_CANDIDAT.has(langue + "\u0000" + cle)) continue;
       expect(encore.has(langue + "\u0000" + cle), `${langue} · ${cle} doit rester un candidat`).toBe(true);
     }
   });

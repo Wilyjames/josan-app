@@ -22,7 +22,9 @@ import { setAusfallBezahltZuschlaege } from "../../lib/lohn.js";
 // (02.09.2026, agents) : doctrine n°158, une écriture sans logEreignis est une
 // faute. Le témoin du n°226 vivait dans UN écran ; il vit maintenant à la
 // PORTE, celle que tout appelant traverse.
-import { logEreignis } from "../../lib/verlauf.js";
+// 03.09.2026 — REJEU (nicht-tests-b) : `verlaufAkteur` entre ici pour que la
+// PERSONNE de la session passe avant le nom de la porte (voir konfigSetzen).
+import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
 import { monthKey } from "../../lib/dates.js";
 import { LOHN_KONFIG_DEF, normLohnKonfig } from "./logic.js";
@@ -97,8 +99,25 @@ const _lohnRepositoryRoh = {
     if (geaendert.length) {
       const je = (o) => JSON.stringify(Object.fromEntries(geaendert.map((k) => [k, o[k]])));
       try {
+        // 03.09.2026 — REJEU (nicht-tests-b), DÉFAUT MESURÉ PUIS RÉPARÉ.
+        // Rejoué par le GESTE (LohnBereich.setKonfig → hooks.js:27 →
+        // cette porte, qui ne passe AUCUN `akteur`), session ouverte au nom
+        // d'une personne : la ligne disait « akteur: Lohnbüro, rolle:
+        // Administrator » — un SERVICE dans la colonne « qui », le rôle de la
+        // personne dans l'autre. La ligne se contredisait elle-même, et le
+        // n°159 (« la personne d'abord ; un rôle passé par l'appelant ne la
+        // remplace pas ») est déjà écrit dans `logEreignis` : ce repli-ci le
+        // COURT-CIRCUITAIT, puisqu'un texte non vide gagne avant que le
+        // journal n'ait pu regarder la session.
+        // RÉPARATION MINIMALE, qui ne tranche RIEN à la place de Wilfrid :
+        // l'ordre seul change — la personne de la session passe devant le nom
+        // de la porte, qui reste le dernier recours. Le banc voisin
+        // `agenten-lohnkern-konfig-spur.test.js` (« sans acteur nommé, le
+        // témoin nomme quand même la porte ») joue SANS session : il lit
+        // toujours « Lohnbüro », il reste vert et n'a pas été touché.
+        // Preuve : agenten-nachspiel-lohn-konfig-akteur.test.js ①②③.
         await logEreignis({ domaene: "lohn", aktion: "lohn_konfig_geaendert",
-          akteur: akteur || "Lohnbüro", ref: LOHN_KONFIG_KEY,
+          akteur: akteur || (verlaufAkteur() || {}).name || "Lohnbüro", ref: LOHN_KONFIG_KEY,
           vorher: je(alt), nachher: je(neu), details: { regeln: geaendert } });
       } catch { /* la trace ne défait pas une écriture déjà vraie */ }
     }

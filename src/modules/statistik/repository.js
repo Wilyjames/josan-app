@@ -31,7 +31,7 @@ import { clean, euro } from "../../lib/format.js";
 // chacune de ses écritures avec vorher/nachher — cette porte le fait désormais
 // aussi (doctrine n°158 : une écriture sans logEreignis est une faute).
 import { logEreignis } from "../../lib/verlauf.js";
-import { eigeneKostenFehler, kostenmodell, ZUORDNUNG_STATUS, KOSTEN_WIRKUNG } from "./logic.js";
+import { eigeneKostenFehler, kostenmodell, wirkungFuer, ZUORDNUNG_STATUS, KOSTEN_WIRKUNG } from "./logic.js";
 
 export const STATISTIK_KEY = "state:statistik";
 
@@ -142,8 +142,25 @@ const kv = {
     // quand la règle vient du modèle » : la porte de saisie juge maintenant sur
     // la règle EFFECTIVE (position > modèle de la catégorie > standard), la même
     // que celle du moteur. Le modèle réglé se lit donc AVANT de valider.
-    const fehler = eigeneKostenFehler(k, kostenmodell(S.einstellungen));
+    const modell = kostenmodell(S.einstellungen);
+    const fehler = eigeneKostenFehler(k, modell);
     if (fehler) throw new Error(fehler);
+    // 03.09.2026, agents (NACHSPIEL statistik) — LA PORTE EXIGEAIT LES
+    // POURCENTAGES, L'ECRITURE LES JETAIT. Mesure, banc
+    // `agenten-nachspiel-aufteilen-modell` : categorie « material » reglee sur
+    // « aufteilen » dans le Kosten-Inventar, position sans Baustelle. La porte
+    // (`eigeneKostenFehler`, ligne au-dessus) juge sur la regle EFFECTIVE et
+    // REFUSE tant qu'il n'y a pas de ventilation ; ces deux champs-ci lisaient
+    // le champ BRUT `verteilungsregel` et ecrivaient `aufteilung: null` —
+    // 70/30 saisis, rien de garde. Relue, la position ne passait meme plus sa
+    // propre porte, et son montant tombait dans le pool des Einsatztage
+    // pendant que la ligne de trace annoncait « aufteilen » (logic.js l.613).
+    // On NE TOUCHE PAS a la porte du moteur (logic.js l.537, champ BRUT,
+    // decision de Wilfrid du 02.09) : on tient l'invariant sur lequel elle
+    // repose — « les pourcentages n'existent JAMAIS sans lui » — en NOMMANT la
+    // regle que l'humain a reglee au lieu de la contredire en silence.
+    const regelEffektiv = wirkungFuer(k, modell) === "aufteilen"
+      ? "aufteilen" : (k.verteilungsregel || "direkt");
     const felder = {
       kategorie: k.kategorie,
       kategorieFrei: k.kategorie === "frei" ? clean(k.kategorieFrei) : null,
@@ -151,7 +168,7 @@ const kv = {
       betrag: +k.betrag,
       datum: k.datum || isoDay(new Date()),
       baustelle: clean(k.baustelle) || null,
-      verteilungsregel: k.verteilungsregel || "direkt",
+      verteilungsregel: regelEffektiv,
       // Coûts récurrents (Wortlaut 19.07) : un loyer/leasing se répète — plus
       // besoin de le re-saisir chaque période. rhythmus + fin de validité optionnelle.
       rhythmus: k.rhythmus || "einmalig",
@@ -164,7 +181,7 @@ const kv = {
       satz: k.satzModus === "satz" ? (+k.satz || 0) : null,
       einheit: k.satzModus === "satz" ? (k.einheit || "einsatztag") : null,
       // Répartition multi-Baustellen (Wortlaut 19.07) : [{ baustelle, prozent }].
-      aufteilung: k.verteilungsregel === "aufteilen" && Array.isArray(k.aufteilung)
+      aufteilung: regelEffektiv === "aufteilen" && Array.isArray(k.aufteilung)
         ? k.aufteilung.filter((a) => a && clean(a.baustelle)).map((a) => ({ baustelle: clean(a.baustelle), prozent: +a.prozent || 0 }))
         : null,
       erstelltRolle: "statistiker",

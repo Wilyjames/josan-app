@@ -298,7 +298,19 @@ try {
   //  Le constat du JETON reste au rapport — le n°368 exige un sujet et
   //  une date — mais il ne décide plus rien.
   // ============================================================
+  // ============================================================
+  //  03.09.2026 — K-1713 · CE QUE LA PAGE DE GARDE LAISSE AU LAUF.
+  //  Le motif du saut vient desormais de la GARDE elle-meme
+  //  (sitzungAmSchirm.sprungGrund) : il etait redige ici, en dur, et
+  //  disait « le profil ne porte AUCUNE session » alors que la garde
+  //  venait de lire un jeton VALIDE et un ecran encore indecis. Deux
+  //  phrases pour un meme fait : c'est toujours la seconde qui ment.
+  //  `ohneMessung` porte l'autre moitie : un lauf qui n'a PAS PU mesurer
+  //  ne rend pas un vert, il rend SANS MESURE (exit 2).
+  // ============================================================
   let sitzungLebt = false;
+  let sprungGrund = null;
+  let ohneMessung = false;
   if (PROFIL) {
     let schirm = { lebt: false, zustand: "unlesbar", grund: "profil illisible (la page n'a pas repondu)", sekunden: 0 };
     let befund = { lebt: false, motif: "jeton non relu (la page n'a pas repondu)" };
@@ -314,22 +326,32 @@ try {
       // disparaitre du rapport la contradiction meme que le n°379 nomme.
       await new Promise((r) => setTimeout(r, 1200));
       befund = sitzungBefund(await speicherSchluessel(sonde));
-      schirm = await sitzungAmSchirm(sonde);
+      // K-1713 : le jeton ne decide pas de la session (n°379) — il decide
+      // de la PATIENCE (l'app met > 40 s a se poser en production, K-1714)
+      // et du droit de conclure a une absence.
+      schirm = await sitzungAmSchirm(sonde, { jetonLebt: !!befund.lebt, jetonMotif: befund.motif });
     } catch (e) {
       schirm = { lebt: false, zustand: "unlesbar", grund: `profil illisible : ${String(e).slice(0, 120)}`, sekunden: 0 };
     }
     await sonde.close();
     sitzungLebt = !!schirm.lebt;
-    rapport.sitzung = sitzungLebt ? "VIVANTE" : "ABSENTE";
+    ohneMessung = !!schirm.ohneMessung;
+    sprungGrund = schirm.sprungGrund || null;
+    rapport.sitzung = sitzungLebt ? "VIVANTE" : (ohneMessung ? "UNBEKANNT" : "ABSENTE");
     rapport.profil = PROFIL;
     rapport.sitzung_schirm = schirm;
     rapport.sitzung_befund = befund;   // le JETON : nommé, jamais décisif (n°379)
     console.log(`  profil : ${PROFIL}`);
-    console.log(`  profil : session ${sitzungLebt ? "VIVANTE" : "ABSENTE"} a l'ECRAN`
-      + ` (etat « ${schirm.zustand} » apres ${schirm.sekunden} s) — ${schirm.grund}`);
+    console.log(`  profil : session ${rapport.sitzung} a l'ECRAN`
+      + ` (etat « ${schirm.zustand} » apres ${schirm.sekunden} s`
+      + `${schirm.geplant_sekunden ? ` sur ${schirm.geplant_sekunden} s accordees` : ""}) — ${schirm.grund}`);
     console.log(`  profil : le jeton du disque dit « ${befund.lebt ? "vivant" : "absent"} »`
       + (befund.echeance ? ` (jusqu'au ${befund.echeance})` : "")
       + ` — ${befund.motif} [n°379 : il ne decide rien]`);
+    if (ohneMessung) {
+      console.log("  profil : SANS MESURE — l'ecran est reste INDECIS alors que le jeton VIT."
+        + " Les sondes « sitzung » sont sautees, et ce lauf ne rendra PAS un vert (K-1713).");
+    }
   }
 
   // ============================================================
@@ -395,9 +417,16 @@ try {
 
     if (probe.braucht === "sitzung" && (!PROFIL || !sitzungLebt)) {
       ligne.verdict = "UEBERSPRUNGEN";
+      // 03.09 — K-1713 : LE MOTIF DU SAUT DIT LA VERITE, OU IL NE DIT RIEN.
+      // Il affirmait « le profil ne porte AUCUNE session (n°364) » dans TOUS
+      // les cas ou l'ecran n'avait pas conclu — y compris quand la garde
+      // venait de lire un jeton valide et un ecran encore en chargement. Le
+      // motif vient donc de la GARDE, qui seule a vu les deux faits ; la
+      // phrase du n°364 ne survit que la ou elle est vraie (aucun profil).
       ligne.motif = PROFIL
-        ? "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire"
+        ? (sprungGrund || "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire")
         : "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)";
+      if (ohneMessung) ligne.ohne_messung = true;
       rapport.sondes.push(ligne);
       console.log(`  saut  ${ligne.nom}  (${ligne.motif})`);
       continue;
@@ -557,6 +586,34 @@ try {
 //  `gemessen_ueber` nomme ce qui est compte : sans lui, un lecteur prend
 //  ce chiffre pour des octets, et le quota se discute sur un malentendu.
 // ============================================================
+// ============================================================
+//  03.09.2026 — K-1713 · UN LAUF QUI N'A PAS PU MESURER NE REND PAS UN
+//  VERT. Le 03.09 a 12h15, SCHIRM --produktion --profil a saute 30 sondes
+//  sur 34 (ecran indecis, jeton VALIDE), n'a joue que 4 sondes publiques,
+//  et a rendu « VERT », exit 0 : la Porte (P5/P7) et la ronde du couloir A
+//  ont lu ce vert comme une preuve de production. Un organe de mesure qui
+//  n'a pas mesure DOIT le dire, et son code de sortie doit l'empecher
+//  d'etre confondu avec un succes.
+//
+//  TROIS ETATS, TROIS CODES : VERT (0) ; ROUGE (1) — quelque chose a ete
+//  mesure et c'etait faux ; SANS MESURE (2) — l'instrument n'a pas pu
+//  regarder, et personne ne sait rien. Le ROUGE l'emporte : un fait mesure
+//  et faux vaut plus qu'une absence de mesure, et il porte une reparation.
+//  Le 2 est deja le code du refus de cadre (--profil relatif, aucune sonde
+//  a jouer) : c'est le meme genre de fait, un instrument hors d'etat.
+// ============================================================
+if (ohneMessung && rapport.verdict === "VERT") rapport.verdict = "OHNE MESSUNG";
+if (ohneMessung) {
+  const sautes = rapport.sondes.filter((s) => s.verdict === "UEBERSPRUNGEN");
+  rapport.ohne_messung = {
+    warum: sprungGrund || "ecran indecis alors que le jeton du profil vit (K-1713)",
+    uebersprungen: sautes.length,
+    gespielt: rapport.sondes.length - sautes.length,
+    geplant: rapport.geplant,
+    fuer_den_leser: "SANS MESURE n'est ni un vert ni un rouge de l'app : c'est un ROUGE D'INSTRUMENT."
+      + " La Porte (P5/P7) et la ronde du couloir A ne deploient rien sur ce lauf et ne concluent rien de la production.",
+  };
+}
 rapport.takt_couloir_a_min = RONDE_A_TAKT_MIN;
 // Une sonde SAUTEE ou REFUSEE n'a rien charge : la compter au denominateur
 // ferait baisser le cout moyen a mesure que le lauf mesure MOINS.
@@ -581,4 +638,10 @@ console.log(`SCHIRM: quota de sortie — ${ladungenApp} chargement(s) de l'app p
   + ` (${zahlende} sonde(s) ont charge, ${gardeZaehler.ladungen} pour la page de garde`
   + `${ladungenFremd ? `, ${ladungenFremd} document(s) d'une autre origine` : ""}) —`
   + ` soit ~${rapport.ladungen.hochrechnung_je_tag}/jour au battement de ${RONDE_A_TAKT_MIN} min du couloir A, plus un tour par build neuf.`);
-process.exitCode = rapport.verdict === "VERT" ? 0 : 1;
+if (rapport.verdict === "OHNE MESSUNG") {
+  console.log(`SCHIRM: SANS MESURE — ${rapport.ohne_messung.uebersprungen} sonde(s) sautee(s) sur ${rapport.geplant},`
+    + ` ${rapport.ohne_messung.gespielt} jouee(s). ${rapport.ohne_messung.warum}`);
+  console.log("SCHIRM: ce lauf ne prouve RIEN de la production — ni en bien ni en mal (K-1713, exit 2).");
+}
+// K-1713 : trois etats, trois codes. VERT 0, ROUGE 1, SANS MESURE 2.
+process.exitCode = rapport.verdict === "VERT" ? 0 : (rapport.verdict === "OHNE MESSUNG" ? 2 : 1);

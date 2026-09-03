@@ -1,0 +1,365 @@
+// ============================================================
+//  03.09.2026 — REJEU FONCTIONNEL DE DEUX « REFUTES A LA MESURE » (R08).
+//
+//  LES CAS REJOUES (bilan du 02.09, « les 39 graves refutes ») :
+//    ⓐ « R08 — La copie de semaine ne pose pas une seule question a la porte
+//        (Wortlaut 171 et 33). »  REFUS : « ni sortie fausse determinee, ni
+//        contournement — la copie est un brouillon. »
+//    ⓑ « R08 — Dupliquer un Kasten decale tous les index et n'en previent que
+//        le chat : une Bestaetigung verte glisse sur le Kasten voisin. »
+//        REFUS : « la sortie annoncee ne se produit pas. »
+//  Les deux verdicts ont ete rendus en LISANT `src/legacy/App.jsx`, et le
+//  banc qui a suivi (agenten-r08-wochenkopie-und-kasten.test.js) epingle du
+//  TEXTE : `expect(copyWeek).toContain('pd.gemeldet="";pd.maId="";')`. Un
+//  banc de texte ne dit pas si la porte REFUSE vraiment quelqu'un — il dit
+//  que la ligne existe.
+//
+//  CE QUE CE BANC FAIT DE PLUS. `copyWeek` et `dupB` vivent dans des
+//  fermetures React : elles ne s'importent pas. On ne les RECOPIE pas non
+//  plus (une copie a la main ment le jour ou la source change) — on
+//  EXTRAIT leur source telle quelle et on l'EXECUTE, avec les vraies
+//  dependances de la maison : la vraie porte (`darfEingeplantWerden` +
+//  `sperrText`), les vraies dates (`revDate` / `weekTagFor` / `dayDate`),
+//  le vrai journal (`logEreignis`, garde n158) et le vrai repository de
+//  chat. Ce qui est mesure ci-dessous est donc le comportement du code de
+//  production, sur un magasin en memoire.
+//
+//  SCENARIO. Semaine du lundi 24.08.26, un Kasten P-R08-BAUSTELLE, le
+//  mercredi 26.08 : P-R08-MA-A (« 100 SI ») et P-R08-MA-OK. P-R08-MA-A a un
+//  Urlaub GENEHMIGT du 31.08 au 04.09 — il couvre le mercredi 02.09, jour
+//  ou la copie retombe, et PAS le 26.08, jour de la source. C'est donc bien
+//  la DATE CIBLE qui doit decider.
+//
+//  VERDICT RENDU ICI : SAIN (defaut deja repare le 02-03.09, les 245) — et
+//  la reparation TIENT, mesuree sur le comportement. Le banc reste comme
+//  garde-fou : il rougira le jour ou la copie ou la duplication cesseront
+//  d'interroger la porte, meme si la ligne de code reste ecrite.
+// ============================================================
+import { describe, it, expect, beforeEach } from "vitest";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import process from "node:process";
+import { MEM, setDemo } from "../../../lib/storage.js";
+import { setVerlaufAkteur, logEreignis, verlaufListe } from "../../../lib/verlauf.js";
+import { clean } from "../../../lib/format.js";
+import { revDate, weekTagFor, dateLabel, dayDate } from "../../../lib/dates.js";
+import { emptyBlock, weekEinsaetze } from "../../../lib/woche.js";
+import { darfEingeplantWerden, sperrText } from "../logic.js";
+import { chatRepository } from "../../chat/repository.js";
+// 03.09.2026 (rejeu des « refutes ») — le magasin des Bestaetigungen est
+// desormais une dependance de `dupB` : il entre au banc comme les autres.
+import { bestaetigungRepository } from "../../bestaetigung/repository.js";
+
+const APP = readFileSync(path.join(process.cwd(), "src", "legacy", "App.jsx"), "utf8");
+
+/** La source d'une fonction du plan, prise VERBATIM entre deux ancres. */
+function quelltext(debut, fin) {
+  const a = APP.indexOf(debut);
+  expect(a, `ancre introuvable : ${debut}`).toBeGreaterThan(-1);
+  const b = APP.indexOf(fin, a);
+  expect(b, `ancre de fin introuvable : ${fin}`).toBeGreaterThan(a);
+  return APP.slice(a + debut.length, b).trim().replace(/;$/, "");
+}
+
+/** La fonction de production, RENDUE APPELABLE : sa source est evaluee avec
+ *  les dependances nommees. Rien n'est reecrit — si App.jsx change, c'est le
+ *  nouveau code qui tourne ici. */
+function ausApp(debut, fin, deps) {
+  const noms = Object.keys(deps);
+  const fabrik = new Function(...noms, `"use strict"; return (${quelltext(debut, fin)});`);
+  return fabrik(...noms.map((n) => deps[n]));
+}
+
+const MA_GESPERRT = "P-R08-MA-A";
+const MA_OK = "P-R08-MA-OK";
+
+/** L'effectif, les conges : le contexte que l'ecran donne a la porte. */
+const KONTEXT = {
+  stammdaten: { mitarbeiter: [
+    { id: "p-r08-a", name: MA_GESPERRT }, { id: "p-r08-ok", name: MA_OK }] },
+  // Urlaub GENEHMIGE du 31.08 au 04.09 : il couvre le mercredi 02.09 (la
+  // cible de la copie) et PAS le mercredi 26.08 (la source).
+  antraege: [{ id: "p-r08-u1", mitarbeiterId: "p-r08-a", name: MA_GESPERRT,
+    typ: "urlaub", status: "genehmigt", von: "2026-08-31", bis: "2026-09-04" }],
+  maDokumente: [], dokumentTypen: [], verfuegbarkeit: {}, maFunktionen: {},
+};
+/** La porte de l'ecran (`tuerFuerName`), telle que PlanEdit la fabrique. */
+const tuerFuerName = (name, datum, funktion) => darfEingeplantWerden(
+  ((KONTEXT.stammdaten.mitarbeiter || []).find((m) => clean(m.name) === clean(name)) || null),
+  { datum, funktion, name }, KONTEXT);
+
+/** Semaine du lundi 24.08.26 : UN Kasten, le mercredi, deux personnes. */
+function KW35() {
+  const b = emptyBlock();
+  b.titles[2] = "P-R08-BAUSTELLE";
+  b.rechnr = "26010";
+  b.days[2] = { ...b.days[2], uhrzeit: "07:00-15:00", kunde: "P-R08-KUNDE",
+    anr: "A-4711", status: "Durchgeführt", kritisch: "JA", shareId: "SH-2026-0001" };
+  for (const nm of [MA_GESPERRT, MA_OK]) {
+    const row = { perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) };
+    row.perDay[2] = { funktion: "100 SI", gemeldet: nm, abgerechnet: "", auto: "", maId: "" };
+    b.pers.push(row);
+  }
+  return { tag: weekTagFor(new Date(2026, 7, 24).toISOString()),
+    monday: new Date(2026, 7, 24).toISOString(), blocks: [b] };
+}
+
+/** `logEreignis` part sans `await` dans App.jsx (`.catch(()=>{})`) : on
+ *  laisse la boucle rendre la main avant de relire le journal. */
+const spurenAbwarten = () => new Promise((r) => setTimeout(r, 0));
+/** 03.09.2026 (rejeu des « refutes ») — `dupB` lance DEUX decalages sans les
+ *  attendre (chat, puis conf2, chacun `.catch(...)`), et le magasin des
+ *  Bestaetigungen serialise ses ecritures : un seul tour de boucle ne suffit
+ *  pas pour relire ce qu'il vient d'ecrire. */
+const magasinAbwarten = async () => { for (let i = 0; i < 12; i++) await new Promise((r) => setTimeout(r, 1)); };
+/** Un SECOND Kasten le meme mercredi, avec la meme personne : le cas ordinaire
+ *  d'une equipe qui revient sur deux Baustellen la meme semaine. */
+function zweiterKasten() {
+  const b = emptyBlock();
+  b.titles[2] = "P-R08-BAUSTELLE-2";
+  b.days[2] = { ...b.days[2], uhrzeit: "16:00-20:00", kunde: "P-R08-KUNDE-2" };
+  const row = { perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) };
+  row.perDay[2] = { funktion: "100 SI", gemeldet: MA_OK, abgerechnet: "", auto: "", maId: "" };
+  b.pers.push(row);
+  return b;
+}
+const namen = (block) => (block.pers || []).map((p) => clean(p.perDay[2].gemeldet)).filter(Boolean);
+
+beforeEach(() => {
+  for (const k of Object.keys(MEM)) delete MEM[k];
+  setDemo(true);
+  setVerlaufAkteur(null);
+});
+
+// ============================================================
+//  ⓐ LA COPIE DE SEMAINE
+// ============================================================
+describe("R08 rejoue · copyWeek, EXECUTE avec la vraie porte", () => {
+  /** Monte `copyWeek` depuis App.jsx et le fait tourner sur un etat reel. */
+  function bank() {
+    let d = { weeks: [KW35()] };
+    const toasts = []; const persiste = []; let wi = -1;
+    const copyWeek = ausApp("const copyWeek=", "const loadFile=(f)=>{", {
+      setData: (fn) => { d = fn(d); },
+      revDate, weekTagFor, dateLabel, clean, sperrText, logEreignis,
+      JAHR_MIN: 2000, JAHR_MAX: 2099,
+      tt: (x) => x,
+      toast: (msg, art) => toasts.push({ msg, art }),
+      persistAll: (nd) => persiste.push(nd),
+      setWi: (i) => { wi = i; },
+    });
+    return { copyWeek, etat: () => d, toasts, persiste, wi: () => wi };
+  }
+
+  it("LE FAIT — la porte REFUSE bien P-R08-MA-A le 02.09 (cible) et l'accepte le 26.08 (source)", () => {
+    expect(tuerFuerName(MA_GESPERRT, new Date(2026, 7, 26), "100 SI").erlaubt,
+      "le 26.08 il n'est pas en conge").toBe(true);
+    const u = tuerFuerName(MA_GESPERRT, new Date(2026, 8, 2), "100 SI");
+    expect(u.erlaubt, "le 02.09 il l'est").toBe(false);
+    expect(sperrText(u.gruende, (x) => x, dateLabel)).toContain("Urlaub genehmigt");
+  });
+
+  it("SAIN — la copie VIDE le nom que la porte refuse, et garde le poste ouvert", () => {
+    const b = bank();
+    b.copyWeek(0, tuerFuerName);
+    const ziel = b.etat().weeks.find((w) => w.tag !== KW35().tag);
+    expect(ziel, "la semaine cible a bien ete creee").toBeTruthy();
+    // L'ETAT DENONCE : P-R08-MA-A pose le 02.09 alors qu'il est en conge.
+    expect(namen(ziel.blocks[0]), "le nom refuse est parti, l'autre est reste")
+      .toEqual([MA_OK]);
+    // Le POSTE, lui, reste : la fonction et la Schicht sont toujours la.
+    expect(ziel.blocks[0].pers[0].perDay[2].funktion, "le travail a faire reste").toBe("100 SI");
+    expect(ziel.blocks[0].days[2].uhrzeit).toBe("07:00-15:00");
+  });
+
+  it("SAIN — l'ecarte est NOMME a l'ecran, avec le motif de la porte (n189)", () => {
+    const b = bank();
+    b.copyWeek(0, tuerFuerName);
+    const t = b.toasts.map((x) => x.msg).join(" | ");
+    expect(t).toContain(MA_GESPERRT);
+    expect(t, "le motif vient de la porte, pas d'un texte d'ici").toContain("Urlaub genehmigt");
+    expect(t, "et l'autre n'est pas denonce").not.toContain(MA_OK);
+  });
+
+  it("n158 SAIN — la copie ecrit au Verlauf, et la trace dit qui n'est pas venu", async () => {
+    const b = bank();
+    b.copyWeek(0, tuerFuerName);
+    await spurenAbwarten();
+    const spuren = await verlaufListe("plan");
+    const ligne = spuren.find((s) => s && s.aktion === "woche_kopiert");
+    expect(ligne, "aucun acte sans trace").toBeTruthy();
+    expect((ligne.details.abgewiesen || []).map((a) => a.name)).toEqual([MA_GESPERRT]);
+    expect(ligne.details.abgewiesen[0].gruende[0].text).toContain("Urlaub genehmigt");
+  });
+
+  it("SAIN — sans aucun refus, la copie reporte tout le monde (la porte n'est pas un tamis aveugle)", () => {
+    const b = bank();
+    // Meme geste, porte ouverte : la contre-preuve du test precedent.
+    b.copyWeek(0, () => ({ erlaubt: true, gruende: [] }));
+    const ziel = b.etat().weeks.find((w) => w.tag !== KW35().tag);
+    expect(namen(ziel.blocks[0])).toEqual([MA_GESPERRT, MA_OK]);
+  });
+
+  it("SAIN — l'argent ne suit pas la copie : ni rechnr, ni shareId, ni statut du jour (A11)", () => {
+    const b = bank();
+    b.copyWeek(0, tuerFuerName);
+    const ziel = b.etat().weeks.find((w) => w.tag !== KW35().tag);
+    expect(ziel.blocks[0].rechnr, "le numero de facture reste a la semaine vecue").toBe("");
+    expect(ziel.blocks[0].days[2].shareId).toBe("");
+    expect(ziel.blocks[0].days[2].status).toBe("");
+    expect(ziel.blocks[0].days[2].kritisch).toBe("");
+  });
+
+  it("SAIN — une semaine cible qui existe deja n'est PAS ecrasee (A6)", () => {
+    const b = bank();
+    b.copyWeek(0, tuerFuerName);
+    const avant = b.etat().weeks.length;
+    b.copyWeek(0, tuerFuerName);
+    expect(b.etat().weeks.length, "le second clic n'ajoute rien").toBe(avant);
+    expect(b.toasts.map((x) => x.msg).join(" | ")).toContain("Zielwoche existiert bereits");
+  });
+});
+
+// ============================================================
+//  ⓑ LA DUPLICATION D'UN KASTEN
+// ============================================================
+describe("R08 rejoue · dupB, EXECUTE avec la vraie porte", () => {
+  /** Le conge couvre CETTE fois le mercredi 26.08 : le clone retombe sur le
+   *  MEME jour que sa source, c'est donc ce jour-la qui doit decider. */
+  const KONTEXT_TAG = { ...KONTEXT,
+    antraege: [{ id: "p-r08-u2", mitarbeiterId: "p-r08-a", name: MA_GESPERRT,
+      typ: "krank", status: "genehmigt", von: "2026-08-25", bis: "2026-08-28" }] };
+  const tuerAmTag = (name, datum, funktion) => darfEingeplantWerden(
+    ((KONTEXT_TAG.stammdaten.mitarbeiter || []).find((m) => clean(m.name) === clean(name)) || null),
+    { datum, funktion, name }, KONTEXT_TAG);
+
+  function bank(tuer) {
+    const week = KW35();
+    const toasts = [];
+    const dup = ausApp("const dupB=", "const delB=async(bi)=>{", {
+      mut: (fn) => { fn(week); },
+      // 03.09.2026 (rejeu des « refutes ») — `dupB` a gagne un DEUXIEME
+      // decalage : les Bestaetigungen (conf2) suivent desormais les fils de
+      // chat. Sans cette dependance, la source de production levait
+      // « bestaetigungRepository is not defined » et les quatre cas de ce
+      // describe etaient ROUGES : le banc mesurait un code qu'il ne pouvait
+      // plus executer. La vraie porte du magasin est injectee telle quelle.
+      week, clean, dayDate, dateLabel, sperrText, logEreignis, chatRepository, console,
+      bestaetigungRepository,
+      tuerFuerName: tuer,
+      tt: (x) => x,
+      toast: (msg, art) => toasts.push({ msg, art }),
+    });
+    return { dup, week, toasts };
+  }
+
+  it("LE FAIT — la porte refuse P-R08-MA-A le 26.08 (Krank), le jour ou le clone retombe", () => {
+    const u = tuerAmTag(MA_GESPERRT, new Date(2026, 7, 26), "100 SI");
+    expect(u.erlaubt).toBe(false);
+    expect(sperrText(u.gruende, (x) => x, dateLabel)).toContain("Krank");
+  });
+
+  it("SAIN — le clone n'emporte pas le nom que la porte refuse", () => {
+    const b = bank(tuerAmTag);
+    b.dup(0);
+    expect(b.week.blocks, "le Kasten est bien duplique, juste apres sa source").toHaveLength(2);
+    expect(namen(b.week.blocks[0]), "la source n'est PAS touchee")
+      .toEqual([MA_GESPERRT, MA_OK]);
+    expect(namen(b.week.blocks[1]), "le clone, si").toEqual([MA_OK]);
+    expect(b.week.blocks[1].pers[0].perDay[2].funktion, "et le poste reste ouvert").toBe("100 SI");
+  });
+
+  it("SAIN — l'ecarte est nomme, avec le motif de la porte", () => {
+    const b = bank(tuerAmTag);
+    b.dup(0);
+    const t = b.toasts.map((x) => x.msg).join(" | ");
+    expect(t).toContain(MA_GESPERRT);
+    expect(t).toContain("Krank");
+  });
+
+  it("n158 SAIN — la duplication ecrit au Verlauf (A13)", async () => {
+    const b = bank(tuerAmTag);
+    b.dup(0);
+    await spurenAbwarten();
+    const ligne = (await verlaufListe("plan")).find((s) => s && s.aktion === "kasten_dupliziert");
+    expect(ligne, "aucun acte sans trace").toBeTruthy();
+    expect(ligne.details.zielBlock).toBe(1);
+    expect((ligne.details.abgewiesen || []).map((a) => a.name)).toEqual([MA_GESPERRT]);
+  });
+
+  it("SAIN — LA SORTIE ANNONCEE REJOUEE : aucun vert ne glisse sur le clone", async () => {
+    // Le grief d'origine : « une Bestaetigung verte glisse sur le Kasten
+    // voisin ». On le joue jusqu'au bout avec la vraie fonction de lecture.
+    // 03.09.2026 (rejeu des « refutes ») — et desormais par le MAGASIN REEL :
+    // la confirmation est posee par `bestaetigungRepository.antwort` (la porte
+    // que la cloche du Mitarbeiter appelle), relue par
+    // `bestaetigungRepository.list`. L'ancienne version fabriquait un objet
+    // `conf2` a la main : elle ne pouvait pas voir le decalage que `dupB`
+    // ecrit maintenant dans state:conf2.
+    const { wochenStatus, sKey, schnappschuss } = await import("../../bestaetigung/logic.js");
+    const b = bank(() => ({ erlaubt: true, gruende: [] }));
+    // P-R08-MA-OK a confirme SA Schicht du mercredi sur le Kasten 0.
+    const einsatzVorher = weekEinsaetze(b.week).find((e) => e.name === MA_OK);
+    await bestaetigungRepository.antwort({ tag: b.week.tag, name: MA_OK,
+      schichtKey: sKey(einsatzVorher), status: "bestaetigt", quelle: "app",
+      snap: schnappschuss(einsatzVorher, b.week.monday) });
+    b.dup(0);
+    await magasinAbwarten();
+    const d = await bestaetigungRepository.list(b.week.tag);
+    const status = wochenStatus(b.week, d.conf, d.conf2);
+    const verts = weekEinsaetze(b.week).filter((e) => (status.get(e.id) || {}).st === "bestaetigt");
+    expect(verts, "un seul vert, celui qui a ete signe").toHaveLength(1);
+    expect(verts[0].block, "et il est reste sur le Kasten d'origine").toBe(0);
+    expect(verts[0].name).toBe(MA_OK);
+  });
+
+  // ------------------------------------------------------------
+  //  03.09.2026 (rejeu des « refutes ») — LE CAS ORDINAIRE, celui que la
+  //  refutation du 02.09 n'avait PAS joue : la MEME personne dans le Kasten
+  //  duplique ET dans son VOISIN. C'est la que le splice mordait des deux
+  //  cotes — le clone passait vert, le voisin reellement signe retombait
+  //  « offen ». Ce banc-ci le rejoue de bout en bout, magasin compris.
+  // ------------------------------------------------------------
+  it("SAIN — le vert du Kasten VOISIN suit son Kasten quand on duplique celui d'avant", async () => {
+    const { wochenStatus, sKey, schnappschuss } = await import("../../bestaetigung/logic.js");
+    const b = bank(() => ({ erlaubt: true, gruende: [] }));
+    // Un second Kasten, le meme mercredi, avec la meme personne : le cas
+    // ordinaire d'une equipe qui revient sur deux Baustellen la meme semaine.
+    b.week.blocks.push(zweiterKasten());
+    const voisin = weekEinsaetze(b.week).find((e) => e.name === MA_OK && e.block === 1);
+    expect(voisin, "le Kasten voisin porte bien une Schicht de P-R08-MA-OK").toBeTruthy();
+    await bestaetigungRepository.antwort({ tag: b.week.tag, name: MA_OK,
+      schichtKey: sKey(voisin), status: "bestaetigt", quelle: "app",
+      snap: schnappschuss(voisin, b.week.monday) });
+    b.dup(0);                       // le clone s'insere en 1, le voisin passe en 2
+    await magasinAbwarten();
+    const d = await bestaetigungRepository.list(b.week.tag);
+    const status = wochenStatus(b.week, d.conf, d.conf2);
+    const verts = weekEinsaetze(b.week).filter((e) => (status.get(e.id) || {}).st === "bestaetigt");
+    expect(verts, "un seul vert — celui qui a ete signe, et lui seul").toHaveLength(1);
+    expect(verts[0].block, "il a SUIVI son Kasten (1 → 2), il n'est pas reste sur le clone").toBe(2);
+    expect(verts[0].name).toBe(MA_OK);
+    // Et le clone, que personne n'a jamais confirme, reste « offen ».
+    const clone = weekEinsaetze(b.week).filter((e) => e.block === 1);
+    expect(clone.length, "le clone porte bien des Schichten").toBeGreaterThan(0);
+    for (const e of clone)
+      expect((status.get(e.id) || { st: "offen" }).st, "aucun vert sur le clone").toBe("offen");
+  });
+
+  it("n158 SAIN — le decalage des Bestaetigungen laisse sa trace au Verlauf", async () => {
+    const { sKey, schnappschuss } = await import("../../bestaetigung/logic.js");
+    const b = bank(() => ({ erlaubt: true, gruende: [] }));
+    b.week.blocks.push(zweiterKasten());
+    const voisin = weekEinsaetze(b.week).find((e) => e.name === MA_OK && e.block === 1);
+    await bestaetigungRepository.antwort({ tag: b.week.tag, name: MA_OK,
+      schichtKey: sKey(voisin), status: "bestaetigt", quelle: "app",
+      snap: schnappschuss(voisin, b.week.monday) });
+    b.dup(0);
+    await magasinAbwarten();
+    const ligne = (await verlaufListe("bestaetigung"))
+      .find((s) => s && s.aktion === "bestaetigungen_verschoben");
+    expect(ligne, "aucune ecriture de decision sans trace (n158)").toBeTruthy();
+    expect(ligne.details.abBlock).toBe(1);
+    expect(ligne.details.verschoben).toBeGreaterThan(0);
+  });
+});

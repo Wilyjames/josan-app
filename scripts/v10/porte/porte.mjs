@@ -175,7 +175,7 @@
 //  Aucune de ces gardes ne s'appelle d'ici : elles vivent dans la suite,
 //  et P2 les joue toutes.
 // ============================================================
-import { spawnSync } from "node:child_process";
+import { spawnSync, spawn } from "node:child_process";
 import { writeFileSync, readFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -247,7 +247,9 @@ const KOLLISION = /ENOENT|no such file or directory|EBUSY|EPERM.*open|UNKNOWN.*o
 //  la reprise reste UNE, un vrai defaut echoue toujours deux fois, et
 //  elle s'ECRIT au rapport en nommant les fichiers qui ont bouge.
 // ============================================================
-const { abdruck, gewandert } = await import("./baumbewegung.mjs");
+// 03.09 (13 h, n436) : `solNehmen`/`lebtNoch` remplacent l'appel direct a
+// `bodenBesetzt` — repondre en HTTP n'est pas un titre de propriete.
+const { abdruck, gewandert, solNehmen, lebtNoch, roteBancs, startetProzess, kopfUndSchwanz } = await import("./baumbewegung.mjs");
 const OHNE_GIT = "git n'a pas repondu : impossible de dire si l'arbre a bouge — on rejoue plutot que de bloquer";
 
 // ============================================================
@@ -340,7 +342,77 @@ function erwarteteFehler(bilanz) {
   return m ? Number(m[1]) : null;
 }
 
-function etape(nom, commande, args, options = {}) {
+// ============================================================
+//  n436 (K-1405, DEPOSE LE 02.09, REJOUE ET REPARE LE 03.09) — LE
+//  RAPPORT DE LA PORTE GARDAIT LA PILE ET PERDAIT LA CAUSE.
+//
+//  L'extrait etait `slice(-8)` : les HUIT DERNIERES lignes. Or sur un
+//  echec node comme sur un echec vitest, le MESSAGE est en TETE et le
+//  bruit en QUEUE. Deux mesures independantes l'ont paye le 02.09 : le
+//  P4 rouge de 14:17:33Z (mort dans `page.goto`) dont le rapport ne
+//  garde que la pile ; et le P6b rouge de 14:38:23Z, qui commence AU
+//  MILIEU d'une phrase de wrangler (« Common causes: ... fetch failed »),
+//  l'en-tete qui nomme l'operation ayant disparu.
+//
+//  Le REJEU du 03.09 le refait a la commande, hors de toute Porte : une
+//  sortie vitest reelle (`npx vitest run` sur une sonde jetable) finit
+//  par le source du test, les compteurs et « Duration ... » — huit
+//  lignes ou « AssertionError: expected 1 to be 2 » ne figure PAS. Le
+//  defaut se produit donc encore : il est REPARE, pas classe.
+//
+//  LE REMEDE GARDE LES DEUX BOUTS et dit ce qu'il jette. Jamais un
+//  extrait plus court qu'avant : quand la sortie tient dans le budget,
+//  elle passe ENTIERE. La coupure elle-meme est ecrite en clair, pour
+//  qu'un lecteur sache qu'il lui manque quelque chose et combien —
+//  meme famille que la faute du BAUJOURNAL (« un garde-fou lit le
+//  bilan, jamais un extrait »), prise par l'autre bout.
+// ============================================================
+//  Le geste lui-meme vit dans baumbewegung.mjs, avec les deux autres
+//  pieces que la Porte ne peut pas mesurer sur elle-meme : porte.mjs
+//  prend la fenetre MESS des sa premiere ligne executee, aucun banc ne
+//  l'importe, et une reparation sans banc n'est pas une reparation.
+// ============================================================
+//  n437 (K-1406, DEPOSE LE 02.09, REJOUE ET REPARE LE 03.09) — UN BANC
+//  QUI LANCE UN PROCESSUS EXTERNE ROUGISSAIT SANS RECOURS.
+//
+//  Mesure du 02.09 : P2 ROUGE sur n398-marqueur-destructif.test.js,
+//  rejoue seul 5/5 VERT, rejoue en suite complete 662/662 VERT, arbre
+//  IMMOBILE (la garde d'arbre est restee muette, a juste titre). Ce
+//  banc n'ecrit pas la regle, il l'EXECUTE : un `powershell.exe` NEUF
+//  par cas. Sous des centaines de fichiers en workers paralleles et une
+//  ronde qui marche a cote, la creation de processus se refuse.
+//
+//  LA SIGNATURE EST UN FAIT, PAS UNE RESSEMBLANCE, comme le mouvement
+//  de l'arbre : on ne demande pas a quoi le message ressemble — on
+//  demande QUELS bancs vitest a declares rouges, puis on LIT leur
+//  source. Un banc qui lance un processus se rejoue UNE fois. Un vrai
+//  defaut echoue deux fois, et rien ici ne change cela : la reprise
+//  reste UNE pour toute la marche, toutes signatures confondues.
+//
+//  ET LE ROUGE DIT LEQUEL, rejoue ou pas : les bancs rouges entrent au
+//  rapport (`rote_bancs`) et a l'ecran. C'est la moitie qui manquait le
+//  02.09 — le rapport ne portait que « [2/2] » et le source du test.
+// ============================================================
+function prozessBancs(texte) {
+  const bancs = roteBancs(texte);
+  const mit = bancs.filter((b) => startetProzess(repo, b) === true);
+  return { bancs, mit };
+}
+
+/** Le MOTIF de la reprise, en un mot lisible. Il vit hors de `etape` pour
+ *  que la condition de reprise et le second lancer restent voisins : le
+ *  banc ㊻ de v10.moteur lit cette distance (« KOLLISION.test ... spawnSync »),
+ *  et il a raison de le faire — une reprise dont le declencheur s'eloigne
+ *  de son geste est une reprise qu'on ne relit plus. (03.09) */
+function signatur(texte, bewegt, prozess, zusatz) {
+  return (texte.match(KOLLISION) || [""])[0]
+    || (bewegt === null ? OHNE_GIT
+      : bewegt.length ? `l'arbre a bouge pendant la mesure (${bewegt.length} fichier(s))`
+        : prozess.mit.length ? `banc(s) a processus externe : ${prozess.mit.join(", ")} (n437)`
+          : zusatz);
+}
+
+function etape(nom, commande, args, options = {}, zusatzSignatur = null) {
   const debut = Date.now();
   process.stdout.write(`  ${nom} ... `);
   const vorher = abdruck(repo);
@@ -361,9 +433,11 @@ function etape(nom, commande, args, options = {}) {
   let waisen = ueberzogen ? waisenFaellen(r.pid) : null;
   const texte = (r.stdout || "") + (r.stderr || "");
   const bewegt = r.status === 0 || ueberzogen ? [] : gewandert(repo, vorher);
-  if (r.status !== 0 && !ueberzogen && (KOLLISION.test(texte) || bewegt === null || bewegt.length)) {
-    const signe = (texte.match(KOLLISION) || [""])[0]
-      || (bewegt === null ? OHNE_GIT : `l'arbre a bouge pendant la mesure (${bewegt.length} fichier(s))`);
+  // n437 : les bancs rouges, et ceux d'entre eux qui lancent un processus.
+  const prozess = r.status === 0 || ueberzogen ? { bancs: [], mit: [] } : prozessBancs(texte);
+  if (r.status !== 0 && !ueberzogen
+      && (KOLLISION.test(texte) || bewegt === null || bewegt.length || prozess.mit.length || zusatzSignatur)) {
+    const signe = signatur(texte, bewegt, prozess, zusatzSignatur);
     process.stdout.write(`(collision « ${signe} » — on rejoue une fois) `);
     r = spawnSync(commande, args, lauf);
     ueberzogen = ohneAntwort(r);
@@ -375,10 +449,16 @@ function etape(nom, commande, args, options = {}) {
   const duree = Math.round((Date.now() - debut) / 1000);
   const ok = r.status === 0;
   const ausgabe = (r.stdout || "") + (r.stderr || "");
-  const queue = ausgabe.split("\n").filter(Boolean).slice(-8).join("\n");
+  // n436 : la TETE nomme la cause, la queue porte le bruit — on garde les deux.
+  const queue = kopfUndSchwanz(ausgabe);
   const bilanz = vitestBilanz(ausgabe);
   const offeneBeweise = erwarteteFehler(bilanz);
-  rapport.etapes.push({ nom, ok, exit: r.status, duree_s: duree, queue: queue.slice(0, 2000),
+  // n437 : le rouge DIT lequel. Releve sur la sortie FINALE (apres reprise),
+  // celle qui a decide du verdict.
+  const rote = ok ? { bancs: [], mit: [] } : prozessBancs(ausgabe);
+  rapport.etapes.push({ nom, ok, exit: r.status, duree_s: duree, queue: queue.slice(0, 6000),
+    ...(rote.bancs.length ? { rote_bancs: rote.bancs.slice(0, 20),
+      ...(rote.mit.length ? { rote_bancs_mit_prozess: rote.mit.slice(0, 20) } : {}) } : {}),
     ...(ueberzogen ? { zeit_ueberzogen: true, budget_min: ZEITBUDGET_MIN, coupure, waisen } : {}),
     ...(bilanz ? { bilanz } : {}),
     ...(offeneBeweise === null ? {} : { erwartete_fehler: offeneBeweise,
@@ -395,7 +475,14 @@ function etape(nom, commande, args, options = {}) {
       : `ROUGE (exit ${r.status}, ${duree}s)`);
   if (!ok) {
     rapport.verdict = "ROUGE";
-    console.log("  --- dernières lignes ---");
+    // n437 : nommer les bancs AVANT l'extrait. Le 02.09, le rapport de P2
+    // ne portait que « [2/2] » et le source du test : personne n'a pu dire
+    // QUEL banc avait rougi sans rejouer la suite entiere.
+    if (rote.bancs.length) {
+      console.log(`  --- banc(s) rouge(s) : ${rote.bancs.join(", ")} ---`);
+      if (rote.mit.length) console.log(`      dont a processus externe (n437) : ${rote.mit.join(", ")}`);
+    }
+    console.log("  --- tête et queue de la sortie (n436) ---");
     console.log(queue.split("\n").map((l) => "  | " + l).join("\n"));
   }
   return ok;
@@ -550,6 +637,21 @@ function schirmBefund(marche, fichier, modeErwartet) {
   const saut = (r.sondes || []).filter((s) => s.verdict === "UEBERSPRUNGEN");
   const joue = (r.sondes || []).length - saut.length;
   const compte = { marche, attribution: "SUR", rapport: fichier, mode: r.mode, joue_le: r.joue_le, gespielt: joue, uebersprungen: saut.map((s) => ({ sonde: s.nom, motif: s.motif })) };
+  // ============================================================
+  //  03.09.2026 — K-1713 · UN « SANS MESURE » SE LIT COMME UN ROUGE
+  //  D'INSTRUMENT, JAMAIS COMME UN VERT NI COMME UN DEFAUT DE L'APP.
+  //  Le code de sortie 2 de SCHIRM fait deja tomber la marche (`etape` ne
+  //  passe que sur 0) ; ce qui manquait, c'est le MOT. Sans lui, P7
+  //  rougissait et le lecteur cherchait un defaut de production la ou il
+  //  n'y avait qu'un ecran qui n'avait pas fini de se poser — et P7 se
+  //  serait fait « reparer » en relachant une garde saine.
+  // ============================================================
+  if (r.verdict === "OHNE MESSUNG") {
+    compte.instrument = "SANS MESURE";
+    compte.instrument_motif = (r.ohne_messung && r.ohne_messung.warum) || "ecran indecis alors que le jeton du profil vit (K-1713)";
+    console.log(`     ↳ ${marche} : SANS MESURE — ${compte.instrument_motif}`);
+    console.log("        Ni un vert ni un defaut de l'app : l'ecran n'a pas fini de se poser, RIEN n'a pu etre mesure.");
+  }
   rapport.schirm_befund = [...(rapport.schirm_befund || []), compte];
   if (saut.length) {
     console.log(`     ↳ ${joue} sonde(s) jouee(s), ${saut.length} SAUTEE(S) — cette marche ne mesure PAS :`);
@@ -664,6 +766,96 @@ const lintbar = geaendert.alles ? null
 // un rendu. On saute peu, mais on ne saute jamais à tort.
 const uiBeruehrt = geaendert.alles || geaendert.dateien.some((f) => f.startsWith("src/"));
 
+// ============================================================
+//  n436 (K-1405), SECONDE MOITIE — LE SOL DE P4 ETAIT CELUI DE TOUT LE
+//  MONDE, ET IL MOURAIT SOUS LA MARCHE.
+//
+//  MESURE DU 02.09 : Porte --deploy de 14:17:33Z, P1/P2/P3 verts, P4
+//  l'Œil ROUGE exit 1 en 57 s, mort dans `page.goto`. Rejoue seul avec
+//  la commande IDENTIQUE, sans qu'une ligne de code bouge : VERT, exit 0.
+//  Un deploiement sain est reste bloque une seconde fois.
+//
+//  LE MECANISME, RELU A LA SOURCE LE 03.09 : l'Œil sert
+//  `vite preview --port 4173 --strictPort` et, si le port repond DEJA,
+//  il REUTILISE le serveur d'autrui (oeil.mjs, « serveur deja a
+//  l'ecoute, il est reutilise ») — alors que chaque proprietaire tue le
+//  sien en `finally`. Six mesureurs tournent : le serveur emprunte meurt
+//  sous P4 et les `goto` suivants tombent.
+//
+//  CE QUE LA PORTE PEUT FAIRE SEULE, ET QU'ELLE FAIT ICI : PRENDRE LE
+//  SOL ELLE-MEME. Si 4173 ne repond pas, la Porte y monte SON `vite
+//  preview` avant P4 et le tue apres — l'Œil le trouve debout, le
+//  reutilise, et PERSONNE d'autre ne peut le tuer, puisque son
+//  proprietaire est la Porte, qui ne rend la main qu'apres P4. Le
+//  fantome n'a plus de producteur dans ce cas-la.
+//
+//  ET SI 4173 REPOND DEJA, la Porte ne peut pas le prendre : elle le
+//  DIT au rapport, et un P4 rouge sur un sol EMPRUNTE devient une
+//  signature de collision — une reprise, UNE, comme pour l'arbre qui
+//  bouge. Un vrai defaut de rendu echouera deux fois.
+//
+//  LE PORT SE CHOISIT LIBRE — ET « LIBRE » EST UN BIND, PAS UNE REPONSE
+//  (03.09, 13 h). La Porte ne prend le sol qu'apres avoir PRIS le port
+//  elle-meme (bind, puis relache aussitot) : un socket qui accepte et se
+//  tait faisait jeter `fetch`, et 4173 PRIS passait pour libre.
+//
+//  CE QUE LA PORTE NE PEUT PAS FAIRE SEULE, dit ici pour ne pas le
+//  redecouvrir : DEMENAGER sur un autre port quand 4173 est pris. Le sol PROPRE de l'Œil est
+//  cloue a http://localhost:4173 (oeil.mjs l.76) et tout autre sol le
+//  fait ecrire sous un AUTRE nom de rapport (l.96-97,
+//  « OEIL-LETZTER-LAUF.<hote>.json ») que la ronde, le greffier et
+//  l'instruction ne lisent pas (ronde.mjs l.345, greffier.mjs l.289,
+//  instruktion.mjs l.415) : la Porte perdrait la trace de P4 dans
+//  l'organe pour gagner un port. C'est la regle K-0086, et elle vaut
+//  plus que ce gain. Le vrai remede du port libre est DANS oeil.mjs et
+//  il est demande la-bas.
+// ============================================================
+//  03.09 (13 h), REJEU DU REJEU — « PROPRE A LA PORTE » N'ETAIT PAS
+//  ETABLI. Le geste pose ce matin annoncait le sol propre des que
+//  QUELQU'UN repondait sur 4173 apres le lancer. Deux etats mesures a la
+//  commande le rendaient faux, et ils vivent maintenant dans
+//  `solNehmen` (baumbewegung.mjs), ou un banc les atteint :
+//   ① un port PRIS par un socket muet passait pour libre (`fetch` jette,
+//      la Porte lisait « libre ») — le port se choisit donc en le PRENANT,
+//      par un bind, jamais par une reponse HTTP ;
+//   ② un `vite --strictPort` mort-ne (port pris entre-temps) laissait la
+//      Porte annoncer `eigen: true` sur le serveur d'AUTRUI — le fantome
+//      du 02.09 entier, et sans meme la reprise. Le sol n'est propre que
+//      si NOTRE processus vit encore quand le port repond.
+const P4_BODEN = "http://localhost:4173";
+const P4_PORT = 4173;
+async function bodenNehmen() {
+  const vite = join(repo, "node_modules", "vite", "bin", "vite.js");
+  if (!existsSync(vite) || !existsSync(join(repo, "dist", "index.html"))) {
+    const grund = `la Porte n'a pas pu monter son propre serveur (${!existsSync(vite) ? "vite absent" : "dist/ absent"}) — l'Œil montera le sien`;
+    console.log(`  (sol de P4 : ${grund})`);
+    return { eigen: false, grund };
+  }
+  const boden = await solNehmen({ port: P4_PORT, url: P4_BODEN,
+    starten: () => spawn(process.execPath, [vite, "preview", "--port", String(P4_PORT), "--strictPort"], { cwd: repo, stdio: "ignore" }) });
+  if (boden.eigen) console.log(`  (sol de P4 : PROPRE a la Porte — vite preview ${boden.pid} sur ${P4_BODEN}, tue apres P4)`);
+  else {
+    console.log(`  (sol de P4 : EMPRUNTE — ${boden.grund})`);
+    // Un lancer qui n'a pas abouti laisse quand meme un processus : on
+    // l'abat ici, sinon la Porte devient elle-meme le producteur du
+    // fantome qu'elle instruit (un vite orphelin sur 4173).
+    bodenLoslassen(boden);
+  }
+  return boden;
+}
+/** Sous Windows, tuer le node de vite laisse vivre ce qu'il a lance : on
+ *  abat l'arbre par le pid, comme `waisenFaellen` le fait pour le budget.
+ *  03.09 : on abat DES QU'un processus a ete lance — propre ou pas. Le
+ *  `eigen` disait « le sol est a nous », jamais « personne n'a ete lance ». */
+function bodenLoslassen(boden) {
+  if (!boden || !boden.proc || !lebtNoch(boden.proc)) return;
+  try {
+    if (process.platform === "win32")
+      spawnSync("taskkill", ["/PID", String(boden.proc.pid), "/T", "/F"], { encoding: "utf8", shell: false, timeout: 30000 });
+    else boden.proc.kill("SIGTERM");
+  } catch (e) { console.log(`  (le serveur de P4 n'a pas pu etre abattu : ${String(e.message).slice(0, 90)})`); }
+}
+
 const suite = [
   () => {
     if (lintbar && lintbar.length === 0)
@@ -686,15 +878,31 @@ const suite = [
   },
   () => etape("P2 vitest (suite complète)", "npx", ["vitest", "run"]),
   () => etape("P3 build", "npm", ["run", "build"]),
-  () => {
+  async () => {
     if (!uiBeruehrt)
       return sautMitGrund("P4 l'Œil", "aucun fichier de src/ n'a change depuis le dernier lauf vert : le build est identique, la matrice visuelle ne peut rien apprendre");
-    return etape("P4 l'Œil (matrice vs référentiel)", "node", ["scripts/v10/oeil/oeil.mjs", "--serveur"]);
+    // n436 : le sol de P4 est PRIS par la Porte quand il est libre, et
+    // l'emprunt vaut signature de collision quand il ne l'est pas.
+    const boden = await bodenNehmen();
+    rapport.p4_boden = boden.eigen ? { eigen: true, port: P4_PORT, pid: boden.pid } : { eigen: false, grund: boden.grund };
+    // 03.09 (13 h) : le `finally` ne joue PAS quand la Porte meurt sur un
+    // Ctrl+C. Sans ce filet, un vite preview survit sur 4173 et la Porte
+    // devient elle-meme le producteur du fantome n436 pour la marche
+    // suivante. `abgang` passe par `process.exit`, donc par `exit`.
+    const raeumen = () => bodenLoslassen(boden);
+    process.on("exit", raeumen);
+    try {
+      return etape("P4 l'Œil (matrice vs référentiel)", "node", ["scripts/v10/oeil/oeil.mjs", "--serveur"], {},
+        boden.eigen ? null : `sol de P4 EMPRUNTE — ${boden.grund} (n436)`);
+    } finally { bodenLoslassen(boden); process.off("exit", raeumen); }
   },
   () => { const ok = etape("P5 SCHIRM (ticket local)", "node", ["scripts/v10/schirm/schirm.mjs", "--serveur"], mitSchirmRapport(SCHIRM_P5)); schirmBefund("P5", SCHIRM_P5, "LOKAL"); return ok; },
 ];
 let vert = true;
-for (const s of suite) { if (!s()) { vert = false; break; } }
+// 03.09 (n436) : P4 prend son sol avant de mesurer, donc la marche est
+// asynchrone. La boucle reste SERIELLE — c'est toute la doctrine de la
+// Porte : on s'arrete au premier rouge.
+for (const s of suite) { if (!(await s())) { vert = false; break; } }
 
 if (vert && DEPLOY) {
   vert = etape("P6a deploy-guard", "node", ["scripts/deploy-guard.mjs", "produktion"])
