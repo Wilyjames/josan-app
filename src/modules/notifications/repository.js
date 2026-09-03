@@ -286,6 +286,18 @@ export const KV_STATUS_KEY = "state:notifstatus";
 // — jamais dans state:hinweise, qui reste la clé v1 intouchée.
 export const KV_NOTIF_V2_KEY = "state:notifv2";
 
+// 03.09.2026 — banc SPUR (A10, « une suppression sans procès verbal ») :
+// `zurueckziehen` / `zurueckziehenAlle` retiraient des cloches sans une ligne
+// au Verlauf. Import DYNAMIQUE : ce repository est chargé par presque tous les
+// autres (fuhrpark, ln, material…), on ne lui ajoute pas d'arête statique.
+/** Trace best-effort : un journal muet ne fait jamais échouer l'action. */
+async function spure(e) {
+  try {
+    const { logEreignis } = await import("../../lib/verlauf.js");
+    await logEreignis({ domaene: "notifications", ...e });
+  } catch (err) { console.warn("[notifications] Verlauf", err); }
+}
+
 // Statut lu/accusé PAR DESTINATAIRE (mode Team : window.storage est partagé —
 // sans namespace, le « lu » d'un profil effacerait le badge de tous les autres).
 // state:notifstatus = { "ma:<id>"|"dispo:<drole>": { notifId: {g,b} }, …ancien format global toléré }.
@@ -342,6 +354,12 @@ const kv = {
   // badge de la cloche restait faux, une notification déjà lue revenait.
   // sSeriell sérialise sur LA clé du statut : chaque écriture relit ce que la
   // précédente a posé.
+  // 03.09.2026 : variante qui ÉCRASE toujours. Depuis que `markGelesen` est
+  // passé à `_setStatusErstmals` (A6/A13), plus aucun geste du backend KV ne
+  // l'appelle — elle reste comme le patch générique du même journal, et parce
+  // que la garde n158 la nomme (BEKANNT.notifications) : la trace, si elle
+  // manque, se pose chez l'appelant, pas ici. Un geste qui doit RÉÉCRIRE une
+  // date déjà posée est ici — un geste qui la POSE va chez Erstmals.
   async _setStatus(who, id, patch) {
     return sSeriell(KV_STATUS_KEY, async () => {
       const raw = await sGet(KV_STATUS_KEY, {});
@@ -351,7 +369,16 @@ const kv = {
       await sSet(KV_STATUS_KEY, { ...raw, [ns]: eigen });
     });
   },
-  async markGelesen(who, id) { await this._setStatus(who, id, { g: new Date().toISOString() }); },
+  // A6 / A13 — 03.09.2026 (banc r17-schlummern-und-quittung) : mesuré, deux
+  // `markGelesen` à 13 ms d'écart posaient DEUX dates de lecture, la seconde
+  // écrasant la première (…043Z → …056Z). Le double-clic sur la cloche part
+  // avant que `refresh()` ait reposé `gelesen_am` — la garde de l'écran
+  // (NotificationBell l.54/67, `!n.gelesen_am`) laisse donc passer le rejeu.
+  // Même helper que `bestaetigen` : la date appartient au geste qui l'a posée,
+  // comme la démo (`!n.gelesen_am`) et les tables (`.is("gelesen_am", null)`)
+  // le font depuis toujours. Après « Erinnerung » le journal porte `g: null` —
+  // falsy, donc la relecture se date de nouveau : c'est tout le sens du snooze.
+  async markGelesen(who, id) { await this._setStatusErstmals(who, id, { g: new Date().toISOString() }); },
   async markAlleGelesen(who) {
     const liste = await this.list(who);
     const jetzt = new Date().toISOString();
@@ -368,8 +395,13 @@ const kv = {
   // RIEN N'EST ÉCRIT : une date déjà posée appartient au geste qui l'a posée.
   // Les deux autres backends le font depuis toujours (démo : `n.gelesen_am ||
   // jetzt` ; tables : `.is("bestaetigt_am", null)`) — le KV, celui qui tourne
-  // en production, écrasait. `erinnern` reste seul à pouvoir REMETTRE `g` à
-  // null : il passe par `_setStatus`, qui écrase toujours.
+  // en production, écrasait.
+  // 03.09.2026 — `markGelesen` a rejoint le même helper : mesuré, deux clics
+  // à 13 ms d'écart posaient deux dates de lecture, la seconde écrasant la
+  // première. `erinnern` reste seul à pouvoir REMETTRE `g` à null : il écrit
+  // le journal EN DIRECT, hors des deux helpers. « Première fois » se mesure
+  // sur une valeur posée (`!neu[k]`) et non sur la présence de la clef — le
+  // `g: null` du snooze est donc bien re-datable par la relecture suivante.
   async _setStatusErstmals(who, id, patch) {
     return sSeriell(KV_STATUS_KEY, async () => {
       const raw = await sGet(KV_STATUS_KEY, {});
@@ -436,13 +468,22 @@ const kv = {
   async zurueckziehen(id) {
     if (!id) return { entfernt: 0 };
     let entfernt = 0;
+    let weg = null;
     kvSendeKette = kvSendeKette.then(async () => {
       const alt = await sGet(KV_NOTIF_V2_KEY, []);
       const bleibt = (alt || []).filter((n) => n.id !== id);
       entfernt = (alt || []).length - bleibt.length;
+      weg = (alt || []).find((n) => n && n.id === id) || null;
       if (entfernt) await sSet(KV_NOTIF_V2_KEY, bleibt);
     }, () => {});
     await kvSendeKette;
+    // 03.09.2026 — banc SPUR (A10). Un retrait de cloche dit « le problème est
+    // RÉSOLU » : c'est une affirmation, pas un ménage. Elle s'écrit au Verlauf
+    // — et seulement quand elle retire vraiment, sinon le journal se remplit
+    // des passages à vide des sentinelles (elles appellent à chaque page).
+    if (entfernt) await spure({ aktion: "notification_zurueckgezogen", ref: id,
+      vorher: weg ? (weg.typ || weg.titel || null) : null, nachher: null,
+      details: { typ: (weg && weg.typ) || null, titel: (weg && weg.titel) || null, entfernt } });
     return { entfernt };
   },
   // KV v1 : pas de table push_subscriptions — le serveur ne pousse pas encore.
@@ -557,11 +598,19 @@ const kv = {
     const weg = new Set((Array.isArray(ids) ? ids : []).filter(Boolean).map(String));
     if (!weg.size) return { entfernt: 0 };
     let entfernt = 0;
+    let typen = [];
     const schreiben = async () => {
       const alt = (await sGet(KV_NOTIF_V2_KEY, [])) || [];
       const bleibt = alt.filter((n) => !(n && weg.has(String(n.id))));
       entfernt = alt.length - bleibt.length;
+      typen = alt.filter((n) => n && weg.has(String(n.id))).map((n) => n.typ || "?");
       if (entfernt) await sSet(KV_NOTIF_V2_KEY, bleibt);
+      // 03.09.2026 — banc SPUR (A10) : même règle qu'au retrait unitaire, une
+      // seule ligne pour le LOT (le lot existe justement pour n'écrire qu'une
+      // fois ; vingt lignes de Verlauf annuleraient ce gain).
+      if (entfernt) await spure({ aktion: "notifications_zurueckgezogen",
+        ref: [...weg][0] || null, vorher: String(alt.length), nachher: String(bleibt.length),
+        details: { entfernt, ids: [...weg].slice(0, 20), typen: [...new Set(typen)] } });
       return { entfernt };
     };
     kvSendeKette = kvSendeKette.then(schreiben, schreiben);

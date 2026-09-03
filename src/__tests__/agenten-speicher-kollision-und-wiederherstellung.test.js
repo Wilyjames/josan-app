@@ -34,6 +34,23 @@
 //  upsert sinon). Les tests de CHAINE epinglent le TEXTE des sources ; les
 //  tests de LOGIQUE exercent les fonctions avec des bords reels : le tunnel,
 //  le 403, la cle jamais ecrite, deux declencheurs au meme instant.
+//
+//  03.09.2026 — LES DEUX DERNIERES PREUVES SE SONT RETOURNEES ; CE BANC NE
+//  PORTE PLUS AUCUN `it.fails`. Les deux defauts qui restaient debout ici ont
+//  ete repares dans `backup.js` le 02.09 — « SPEICHER ⑯ / R26 ⒣ » (l.396-398)
+//  et « Q04 / R26 ⒭ » (l.368-372) — mais leurs preuves etaient restees en
+//  `it.fails`, donc comptees comme des defauts vivants. Elles epinglent
+//  desormais la verite REMESUREE ce soir, sur le meme scenario :
+//   · ⑯ le binaire part AVANT son index (`schreibOrdnung`) : quand il tombe,
+//     0 cle sur 4 est ecrite et `plan:index` n'est jamais parti — plus jamais
+//     la carte de document sans fichier derriere du n°416 ; et la coupure au
+//     MILIEU (403 sur `state:antraege`) laisse 1 cle posee, nommee, avec ce
+//     qui reste (`geschrieben`/`fehlgeschlagen`/`verbleibend`/`keys`) ;
+//   · ⑱ la porte RELIT `obj.version` : une photo sans version, ou d'un autre
+//     format (1 comme 3), est refusee avec son motif, et le KV ne bouge pas
+//     d'une seule cle.
+//  Le harnais `welt()` a gagne pour cela un troisieme fait de chantier :
+//  `verweigertAuf` — le serveur qui dit NON sur UNE cle et pas sur les autres.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
@@ -44,13 +61,15 @@ const BACKUP_SRC = readFileSync(new URL("../lib/backup.js", import.meta.url), "u
 const WA = "state:wa";
 const LOHN = "state:lohn";
 
-/** LE MAGASIN, tel que `supabase.js` le sert. `zustand` porte les trois
+/** LE MAGASIN, tel que `supabase.js` le sert. `zustand` porte les quatre
  *  faits qu'un chantier produit vraiment : le tunnel, le refus definitif du
- *  serveur, et l'echec propre aux binaires. */
+ *  serveur (partout, ou — depuis le 03.09 — sur UNE seule cle : `verweigertAuf`,
+ *  qui sert a couper une restauration au MILIEU), et l'echec propre aux
+ *  binaires. */
 function welt() {
   const tisch = new Map();
   const lager = new Map();
-  const zustand = { offline: false, abgewiesen: null, nurDateien: false };
+  const zustand = { offline: false, abgewiesen: null, nurDateien: false, verweigertAuf: null };
   const gesehen = [];
   vi.stubGlobal("localStorage", {
     getItem: (k) => (lager.has(k) ? lager.get(k) : null),
@@ -60,6 +79,12 @@ function welt() {
   const pruefen = (key) => {
     if (zustand.offline) throw new Error("Failed to fetch");
     if (zustand.nurDateien && key.startsWith("file:")) throw new Error("Failed to fetch");
+    // 03.09 : le refus definitif porte sur UNE cle — la RLS refuse ce magasin-ci
+    // et pas ses voisins. C'est ce qui coupe une restauration en son milieu.
+    if (zustand.verweigertAuf && zustand.verweigertAuf.has(key)) {
+      const v = new Error("permission denied for table app_state");
+      v.status = 403; v.code = "42501"; throw v;
+    }
     if (zustand.abgewiesen) {
       const e = new Error(zustand.abgewiesen.message);
       e.status = zustand.abgewiesen.status;
@@ -315,7 +340,17 @@ describe("SPEICHER · la photo du KV et ce qu'elle rend vraiment", () => {
       .toBeNull();
   });
 
-  it.fails("⑯ une restauration coupee en deux laisse un KV mixte et ne dit pas ou elle s'est arretee", async () => {
+  // 03.09.2026 — LA PREUVE SE RETOURNE. Ce qui etait mesure le 02.09 : la
+  // boucle de restauration ecrivait dans l'ordre de `Object.entries`, donc
+  // `plan:index` et `state:fileindex` etaient DEJA en base quand `file:F1`
+  // tombait — une carte de document sans fichier derriere, l'orphelin du
+  // n°416 — et l'appelant ne recevait qu'un « Failed to fetch », sans pouvoir
+  // dire ou la coupure avait eu lieu ni combien de magasins avaient change.
+  // Ce qui est REPARE (backup.js l.379-398, « SPEICHER ⑯ / R26 ⒣ ») :
+  // `schreibOrdnung` met les blobs en tete et les index en queue, et
+  // l'interruption jette une erreur qui porte `geschrieben`, `fehlgeschlagen`,
+  // `verbleibend` et `keys`. Remesure de ce soir, ci-dessous.
+  it("⑯ REPARE — une restauration coupee dit ou elle s'est arretee, et le blob passe avant son index", async () => {
     await laden();                      // le vrai chemin d'ecriture, sur le magasin stubbe
     const B = await ladenBackup();
     const foto = {
@@ -333,27 +368,66 @@ describe("SPEICHER · la photo du KV et ce qu'elle rend vraiment", () => {
     let e = null;
     try { await B.backupWiederherstellen(foto); } catch (x) { e = x; }
     expect(e, "la restauration s'est bien interrompue").toBeInstanceOf(Error);
-    // Mesure : l'index des semaines et l'index des fichiers sont DEJA en base,
-    // le fichier lui-meme n'y est pas — une carte de document sans fichier
-    // derriere, exactement l'orphelin que le n°416 nommait.
-    expect(U.lies("plan:index"), "l'index est deja ecrit").toEqual(["2026-08-31"]);
-    expect(U.lies("file:F1"), "le fichier, lui, manque").toBeNull();
-    // L'appelant ne recoit qu'un « Failed to fetch ». Il ne peut ni reprendre
-    // ou il s'est arrete, ni revenir en arriere, ni meme dire a l'ecran
-    // combien de magasins ont deja change.
-    expect(typeof e.geschrieben,
-      "⑰ une restauration interrompue dit combien de cles sont deja en place")
-      .toBe("number");
+    // ⒜ AUCUN ORPHELIN. Le binaire part le PREMIER, donc il tombe le premier :
+    // ni son index, ni celui des semaines n'ont bouge. L'app n'affiche aucune
+    // carte de document — au lieu d'une carte dont le fichier n'existe pas.
+    expect(U.lies("file:F1"), "le fichier n'est pas passe").toBeNull();
+    expect(U.lies("state:fileindex"), "et son index n'est pas parti devant lui").toBeNull();
+    expect(U.lies("plan:index"), "l'index des semaines non plus").toBeNull();
+    // ⒝ ET ELLE DIT OU. L'appelant peut reprendre, revenir, ou l'afficher.
+    expect(e.geschrieben,
+      "⑰ une restauration interrompue dit combien de cles sont deja en place").toBe(0);
+    expect(e.fehlgeschlagen, "elle nomme la cle qui a casse").toBe("file:F1");
+    expect(e.verbleibend, "et ce qui reste a poser : les 4 cles de la photo").toBe(4);
+    expect(e.keys, "la liste de ce qui est deja en place — vide ici").toEqual([]);
+    expect(e.message, "et le message le dit en allemand, avec les memes chiffres")
+      .toMatch(/file:F1.*0 von 4/);
+    // ⒞ LE SECOND BORD — LA COUPURE AU MILIEU. Le reseau est la, mais la RLS
+    // refuse `state:antraege` (403) : le blob, lui, est deja pose. Ce qui reste
+    // en base est un fichier SANS sa carte — invisible, rattrapable — jamais
+    // l'inverse ; et le compte, la cle et le reste sont nommes.
+    U.zustand.nurDateien = false;
+    U.zustand.verweigertAuf = new Set(["state:antraege"]);
+    let e2 = null;
+    try { await B.backupWiederherstellen(foto); } catch (x) { e2 = x; }
+    expect(e2, "la coupure du milieu s'annonce aussi").toBeInstanceOf(Error);
+    expect(e2.geschrieben, "une cle est passee avant la coupure").toBe(1);
+    expect(e2.keys, "et elle est nommee").toEqual(["file:F1"]);
+    expect(e2.fehlgeschlagen, "la cle qui a casse").toBe("state:antraege");
+    expect(e2.verbleibend, "trois cles restent a poser").toBe(3);
+    expect(U.lies("file:F1"), "le fichier est en place")
+      .toEqual({ name: "Sicherheitsplan.pdf", data: "..." });
+    expect(U.lies("state:fileindex"), "sa carte, elle, n'est pas encore la").toBeNull();
   });
 
-  it.fails("⑱ `BACKUP_VERSION` est ecrit dans chaque fichier et jamais relu au retour", async () => {
+  // 03.09.2026 — LA PREUVE SE RETOURNE. Ce qui etait mesure le 02.09 :
+  // `BACKUP_VERSION` etait ecrit dans chaque fichier et jamais relu — une photo
+  // sans version (celle d'une v1, celle qu'un editeur de texte a amputee) ou
+  // d'un format futur passait la porte et partait ecrire dans le KV.
+  // Ce qui est REPARE (backup.js l.368-372, « Q04 / R26 ⒭ ») : la porte relit
+  // `obj.version`, refuse l'absence et refuse l'ecart, chacun avec son motif.
+  it("⑱ REPARE — `BACKUP_VERSION` est relu a la porte, et une photo d'un autre format n'ecrit rien", async () => {
+    await laden();
     const B = await ladenBackup();
     expect(B.BACKUP_VERSION, "la version existe, et elle vaut 2").toBe(2);
-    expect(BACKUP_SRC.includes("obj.version"), "et `backupPruefen` ne la regarde jamais").toBe(false);
-    // Un fichier sans aucune version — celui d'une v1, ou celui qu'un editeur
-    // de texte a ampute — passe la porte et part ecrire dans le KV.
-    expect(B.backupPruefen({ app: "josan-cockpit", typ: "backup", keys: { "state:wa": {} } }),
-      "⑲ une photo sans version connue est refusee, avec son motif").toBeTruthy();
+    expect(BACKUP_SRC.includes("obj.version"), "et `backupPruefen` la regarde").toBe(true);
+    const ohne = { app: "josan-cockpit", typ: "backup",
+      keys: { "state:wa": { "2026-08-31": { B1: ["P-R01"] } } } };
+    expect(B.backupPruefen(ohne),
+      "⑲ une photo sans version connue est refusee, avec son motif").toMatch(/Versionsnummer/);
+    expect(B.backupPruefen({ ...ohne, version: 1 }), "un format d'AVANT est nomme")
+      .toMatch(/Backup-Version 1, erwartet 2/);
+    expect(B.backupPruefen({ ...ohne, version: 3 }), "un format d'APRES aussi")
+      .toMatch(/Backup-Version 3, erwartet 2/);
+    expect(B.backupPruefen({ ...ohne, version: 2 }), "et la photo de CE format entre").toBeNull();
+    // Et le refus ARRETE la restauration avant la premiere ecriture : le KV ne
+    // bouge pas d'une cle. C'est le fait qui compte — un motif qui n'empeche
+    // rien ne vaut pas mieux qu'un silence.
+    let e = null;
+    try { await B.backupWiederherstellen(ohne); } catch (x) { e = x; }
+    expect(e, "la restauration refuse d'ouvrir").toBeInstanceOf(Error);
+    expect(e.message, "avec le motif de la porte").toMatch(/Versionsnummer/);
+    expect(U.lies(WA), "et rien n'est parti dans le magasin").toBeNull();
   });
 });
 

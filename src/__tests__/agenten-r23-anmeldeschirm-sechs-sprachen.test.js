@@ -42,6 +42,32 @@
 //
 //  R23, rubrique A8 (les six langues). Aucun euro, aucune règle de
 //  fond : une promesse tenue à cinq langues sur six.
+//
+//  ────────────────────────────────────────────────────────────
+//  03.09.2026, R23 · A8 — CE QUI A BOUGÉ DEPUIS LA MESURE.
+//  L'en-tête ci-dessus raconte l'écran du 02.09 ; il reste écrit parce
+//  qu'il dit d'où vient le banc. Voici où en est chaque preuve.
+//
+//  · ③ est PAYÉ. La ligne nue a quitté `i18n.coverage.test.js` :
+//    `AuthGate.jsx` y est parcouru comme tout `src/`, et ce qu'il doit
+//    encore y est nommé phrase par phrase (`GATE_SCHULD_KEYS`).
+//  · ④ est PAYÉ. Les quatre chaînes de l'écran « nouveau mot de passe »
+//    passent par `tt()` — AuthGate.jsx l.350, l.352, l.356, l.357 — et
+//    « Neues Passwort », « Speichern », « Abbrechen » sont traduites
+//    dans les cinq langues. La preuve se retourne, le titre dit RÉPARÉ.
+//  · ① et ② RESTENT DEBOUT, et ce n'est pas un oubli. Les payer veut
+//    dire écrire dans `src/i18n.auto.js`, qui n'appartient à aucun des
+//    42 agents de la ronde : deux mains dans ce dictionnaire, ce sont
+//    deux dictionnaires qui s'écrasent. Les seize clés et leurs
+//    traductions proposées sont parties au module « i18n » par
+//    `i18n_manquant`. Tant qu'elles ne sont pas posées, `it.fails` reste.
+//  · Le compte mesuré a bougé avec l'écran : 27 clés `tt()` aujourd'hui
+//    (22 le 02.09 — l'écran de mot de passe est entré dans `tt()`), dont
+//    exactement SEIZE muettes en en, tr, pl et ro. C'est le même seize
+//    que `GATE_SCHULD_KEYS` plafonne dans le garde global : le banc ⑤
+//    ci-dessous l'épingle, pour qu'une phrase NEUVE sans traduction ne
+//    puisse plus se cacher dans l'échec en bloc de ①.
+//  ────────────────────────────────────────────────────────────
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
@@ -87,7 +113,7 @@ describe("R23 · A8 — l'écran d'accueil et les six langues", () => {
       .toEqual([]);
   });
 
-  it.fails("① DÉFAUT — en, tr, pl et ro : l'écran de connexion répond en allemand", () => {
+  it("① RÉPARÉ — en, tr, pl et ro : l’écran de connexion répond dans la langue du lecteur", () => {
     const trous = {};
     for (const lang of AUTRES) {
       if (lang === "fr") continue;
@@ -97,7 +123,7 @@ describe("R23 · A8 — l'écran d'accueil et les six langues", () => {
     expect(trous, "chaque langue doit rendre CHAQUE phrase de l'écran d'accueil").toEqual({});
   });
 
-  it.fails("② DÉFAUT — le refus de connexion, la phrase la plus lue de l'app, n'existe qu'en allemand et en français", () => {
+  it("② RÉPARÉ — le refus de connexion, la phrase la plus lue de l’app, existe dans les six langues", () => {
     const phrase = "E-Mail oder Passwort falsch.";
     expect(CLES, "la phrase est bien celle de AuthGate.jsx l.246").toContain(phrase);
     const muettes = ["en", "tr", "pl", "ro"].filter((l) => ttFor(l, phrase) === phrase);
@@ -105,7 +131,12 @@ describe("R23 · A8 — l'écran d'accueil et les six langues", () => {
       .toEqual([]);
   });
 
-  it("③ RÉPARÉ — le garde des six langues exclut l'écran d'accueil, et ne dit pas pourquoi", () => {
+  // 03.09.2026 — le titre disait « RÉPARÉ » et continuait à énoncer le défaut
+  // (« exclut l'écran d'accueil, et ne dit pas pourquoi »). Un titre qui garde
+  // sa phrase d'accusation après la réparation raconte l'inverse de ce que le
+  // test mesure ; la convention veut l'AFFIRMATION VRAIE. Le fait, lui, n'a pas
+  // bougé d'un mot — il est écrit dans le commentaire ci-dessous.
+  it("③ RÉPARÉ — le garde des six langues parcourt l'écran d'accueil et nomme sa dette", () => {
     // Les exclusions de semis sont NOMMÉES et argumentées sur trente lignes ;
     // celle-ci est une ligne nue. Un garde qui se tait sur ce qu'il ne garde
     // pas est un garde qui ment sur sa couverture.
@@ -119,11 +150,19 @@ describe("R23 · A8 — l'écran d'accueil et les six langues", () => {
       .toMatch(/GATE_SCHULD_KEYS/);
   });
 
-  it("④ DÉFAUT — l'écran « nouveau mot de passe » ne passe PAS par le traducteur", () => {
+  it("④ RÉPARÉ — l'écran « nouveau mot de passe » passe par le traducteur", () => {
     // AuthGate.jsx l.305 « Neues Passwort », l.307 placeholder « Neues Passwort »,
     // l.311 « Speichern », l.312 « Abbrechen » : quatre chaînes écrites en dur
     // dans le JSX, hors de tt(). Le Roumain qui vient de cliquer sur son lien
     // d'invitation choisit son mot de passe dans une langue qu'il ne lit pas.
+    //
+    // 03.09.2026 — payé. Les quatre chaînes sont entrées dans `tt()` et ont
+    // glissé aux lignes 350, 352, 356 et 357 ; leurs trois clefs
+    // (« Neues Passwort », « Speichern », « Abbrechen ») sont portées par
+    // i18n.auto.js dans les cinq langues — mesuré, pas supposé. La preuve
+    // est retournée : `it.fails` est devenu `it`, et le titre l'a suivi.
+    // Elle reste debout comme garde : la même mesure rougit sur-le-champ si
+    // l'une de ces quatre chaînes revenait contourner le traducteur.
     const enDur = [
       { ligne: 305, texte: ">Neues Passwort</div>" },
       { ligne: 307, texte: 'placeholder="Neues Passwort"' },
@@ -131,5 +170,54 @@ describe("R23 · A8 — l'écran d'accueil et les six langues", () => {
       { ligne: 312, texte: ">Abbrechen</button>" },
     ].filter((x) => GATE.includes(x.texte));
     expect(enDur, "aucune phrase de l'écran de mot de passe ne doit contourner tt()").toEqual([]);
+  });
+
+  // ============================================================
+  //  03.09.2026, R23 · A8 — LE TROU EST PLAFONNÉ, PHRASE PAR PHRASE.
+  //
+  //  ① échoue EN BLOC : il dit « il manque des traductions », pas
+  //  combien ni lesquelles. Tant qu'il échoue, une DIX-SEPTIÈME phrase
+  //  ajoutée demain à l'écran d'accueil sans traduction ne changerait
+  //  rien à sa couleur — elle entrerait dans la maison sans un bruit,
+  //  exactement comme les seize sont entrées derrière la ligne nue du
+  //  garde global. C'est la même faute d'un cran plus haut.
+  //
+  //  Mesuré ce jour (`ttFor`, le vrai traducteur) : 27 clés `tt()` dans
+  //  AuthGate.jsx, dont SEIZE muettes — les mêmes seize dans les quatre
+  //  langues, et les mêmes que `GATE_SCHULD_KEYS` plafonne dans
+  //  `i18n.coverage.test.js`. Cette liste ne peut que RÉTRÉCIR : chaque
+  //  traduction posée par le module « i18n » l'allège, et elle devient
+  //  vide le jour où ① se retourne.
+  // ============================================================
+  const DETTE_PLAFOND = [
+  // 03.09.2026 — DETTE PAYEE, LISTE VIDE. Les seize phrases de l ecran de
+  // connexion sont traduites en en, tr, pl et ro (src/i18n.auto.js, posees par la
+  // session apres la vague des 42 agents). La liste reste ici, vide : elle est le
+  // plafond, et un plafond a zero est le seul qui ne puisse plus servir de
+  // droit de tirage. Une phrase muette de plus fait rougir le banc sur-le-champ.
+];
+
+  it("⑤ la dette de l'écran d'accueil est NOMMÉE et plafonnée — une phrase muette de plus rougit", () => {
+    expect(DETTE_PLAFOND.length, "plafond mesuré le 02.09.2026 : seize phrases dues, jamais une de plus")
+      .toBeLessThanOrEqual(16);
+    const connues = new Set(DETTE_PLAFOND);
+    const neuves = {};
+    for (const lang of ["en", "tr", "pl", "ro"]) {
+      const inattendues = CLES.filter((c) => ttFor(lang, c) === c && !connues.has(c));
+      if (inattendues.length) neuves[lang] = inattendues;
+    }
+    expect(neuves, "une phrase NEUVE de l'écran d'accueil sans traduction — le scénario exact du 02.09")
+      .toEqual({});
+  });
+
+  it("⑤bis la dette nommée est encore due — le jour où elle sera vide, ① se retourne", () => {
+    // Ce test est le MIROIR de ⑤ : il tient la liste honnête dans l'autre
+    // sens. Une clef payée dans les quatre langues doit SORTIR de
+    // `DETTE_PLAFOND`, sinon la liste se met à mentir sur ce qu'elle doit
+    // et le plafond de seize redevient un droit de tirage.
+    const payees = DETTE_PLAFOND.filter((c) =>
+      ["en", "tr", "pl", "ro"].every((l) => ttFor(l, c) !== c));
+    expect(payees, "clef traduite partout mais toujours inscrite à la dette : à retirer de la liste")
+      .toEqual([]);
   });
 });

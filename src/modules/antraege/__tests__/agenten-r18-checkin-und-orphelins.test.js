@@ -13,13 +13,23 @@
 //  Le check-in vit dans ce module (repository.js, `checkinBuchen`) et le
 //  code dit lui-même ce qu'il pèse : « un check-in écrit une PRÉSENCE, et
 //  la présence est die Grundlage der LN-Prüfung (n°95) : elle entre dans
-//  la chaîne qui finit en euros » (repository.js l.~435). C'est donc un
+//  la chaîne qui finit en euros » (repository.js l.~499). C'est donc un
 //  geste d'argent, mesuré comme tel.
 //
 //  CE QUI EST MESURÉ ICI : le magasin réel, joué deux fois, puis le
-//  Verlauf central et les cloches — jamais l'écran. Chaque `it.fails`
-//  PASSE aujourd'hui parce que son assertion échoue ; il rougira le jour
-//  où la règle sera tenue, et ce jour-là il se retourne en `it(...)`.
+//  Verlauf central et les cloches — jamais l'écran.
+//
+//  ÉTAT AU 03.09.2026 — LES PREUVES SONT TOUTES RETOURNÉES.
+//  Le 02.09 ce banc portait des `it.fails` : ils PASSAIENT parce que leur
+//  assertion échouait. Il n'en reste aucun. Trois défauts ont été réparés
+//  dans `repository.js` (A6 la double présence, A13 la présence sans
+//  trace, A4/A10 les cloches orphelines), et un quatrième — la « porte »
+//  rejouée au bout du circuit — s'est révélé SAIN : sa prémisse était
+//  fausse, ses deux preuves ont été retournées en assertions inversées
+//  qui épinglent la vérité mesurée, sans une ligne de code changée
+//  (le détail est dans l'en-tête de ce describe-là).
+//  Les en-têtes ci-dessous gardent la mesure d'origine — c'est elle qui a
+//  fait naître le code — et disent, sous elle, ce qui la referme.
 // ============================================================
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
@@ -52,21 +62,25 @@ beforeEach(() => {
 });
 
 // ------------------------------------------------------------
-//  A6 — LE POINTAGE JOUÉ DEUX FOIS.
+//  A6 — LE POINTAGE JOUÉ DEUX FOIS.  [MESURÉ 02.09 · RÉPARÉ]
 //
-//  `schonEingecheckt(checkins, ref)` existe dans logic.js (l.237) et
-//  répond exactement à la question « a-t-on déjà pointé pour cette
-//  Zuweisung ? ». `checkinBuchen` (repository.js l.433-457) ne l'appelle
-//  jamais : il relit le magasin, construit un `neu` avec un `uid()` frais
-//  et l'ajoute. Un double clic sur « 📍 Ich bin vor Ort », ou un rejeu de
-//  la file hors-ligne, écrit DEUX présences pour la même Schicht.
-//
-//  La chaîne aval double avec elles : `notationRepository
+//  CE QUI A ÉTÉ MESURÉ (02.09.2026) : `schonEingecheckt(checkins, ref)`
+//  existait dans logic.js et répondait exactement à la question « a-t-on
+//  déjà pointé pour cette Zuweisung ? ». `checkinBuchen` ne l'appelait
+//  jamais : il relisait le magasin, construisait un `neu` avec un `uid()`
+//  frais et l'ajoutait. Un double clic sur « 📍 Ich bin vor Ort », ou un
+//  rejeu de la file hors-ligne, écrivait DEUX présences pour la même
+//  Schicht. La chaîne aval doublait avec elles : `notationRepository
 //  .puenktlichkeitBuchen` est appelé une fois par présence, donc la note
-//  objective du Mitarbeiter reçoit deux fois le même delta pour un seul
-//  pointage. C'est la leçon de S050, écrite six lignes plus haut dans le
-//  même fichier pour un autre geste : « le bouton peut se cacher, le
+//  objective du Mitarbeiter recevait deux fois le même delta pour un seul
+//  pointage. C'est la leçon de S050, écrite quinze lignes plus haut dans
+//  le même fichier pour un autre geste : « le bouton peut se cacher, le
 //  magasin doit refuser ».
+//
+//  CE QUI LA REFERME : `checkinBuchen` (repository.js, l.~514) consulte
+//  désormais `schonEingecheckt` (logic.js l.296) et REND le pointage déjà
+//  écrit au lieu d'en ajouter un second — le rejeu est donc idempotent, et
+//  la note ne reçoit qu'un delta. Les trois preuves sont retournées.
 // ------------------------------------------------------------
 describe("R18 · A6 — deux fois le même pointage", () => {
   const start = () => new Date(Date.now() + 5 * 60000).toISOString();
@@ -104,16 +118,24 @@ describe("R18 · A6 — deux fois le même pointage", () => {
 });
 
 // ------------------------------------------------------------
-//  A13 — LA TRACE : UNE ÉCRITURE SILENCIEUSE.
+//  A13 — LA TRACE : UNE ÉCRITURE SILENCIEUSE.  [MESURÉ 02.09 · RÉPARÉ]
 //
-//  Tous les gestes du magasin passent par `spure()` : `antragStellen`,
-//  `tauschKollegeAntwort`, `antragBearbeiten`, `tauschUmsetzen`,
-//  `vorschussAbziehen`, `antragLoeschen`. `checkinBuchen` — le seul qui
-//  écrive une PRÉSENCE, c'est-à-dire « die Grundlage der LN-Prüfung » —
-//  n'écrit rien au Verlauf central. Qui a pointé, quand, sur quelle
-//  Schicht, avec quel retard : la note en garde le delta, le Verlauf ne
-//  garde rien. Un pointage effacé ou dupliqué ne laisse donc aucun
-//  ancien→nouveau à relire.
+//  CE QUI A ÉTÉ MESURÉ (02.09.2026) : tous les gestes du magasin passent
+//  par `spure()` — `antragStellen`, `tauschKollegeAntwort`,
+//  `antragBearbeiten`, `tauschUmsetzen`, `vorschussAbziehen`,
+//  `antragLoeschen`. `checkinBuchen` — le SEUL qui écrive une PRÉSENCE,
+//  c'est-à-dire « die Grundlage der LN-Prüfung » — n'écrivait rien au
+//  Verlauf central. Qui a pointé, quand, sur quelle Schicht, avec quel
+//  retard : la note en gardait le delta, le Verlauf ne gardait rien, donc
+//  un pointage effacé ou contesté ne laissait aucun ancien→nouveau à
+//  relire. Doctrine n°158 : une écriture sans logEreignis est une faute.
+//
+//  CE QUI LA REFERME : `checkinBuchen` (repository.js, l.~532) écrit
+//  `spure({ aktion: "checkin_gebucht", akteur, ref: { checkinId,
+//  zuweisungRef, baustelle }, details: { am, startIso, minuten } })` juste
+//  après l'écriture du magasin. Les deux preuves sont retournées, et la
+//  mesure de contrôle (« les six autres tracent tous ») reste en place :
+//  c'est elle qui prouvait que l'absence était une exception.
 // ------------------------------------------------------------
 describe("R18 · A13 — le pointage et le Verlauf", () => {
   it("un pointage laisse sa trace au Verlauf, comme tout geste du magasin", async () => {
@@ -145,19 +167,31 @@ describe("R18 · A13 — le pointage et le Verlauf", () => {
 
 // ------------------------------------------------------------
 //  A4/A10 — LA DEMANDE SUPPRIMÉE, ET SES CLOCHES QUI SURVIVENT.
+//  [MESURÉ 02.09 · RÉPARÉ — Q33, tranchée par Wilfrid : « bug franc »]
 //
-//  `antragLoeschen` (repository.js l.419-428) retire la ligne et écrit sa
-//  trace. Il ne retire AUCUNE des notifications que le dépôt a semées :
+//  CE QUI A ÉTÉ MESURÉ (02.09.2026) : `antragLoeschen` retirait la ligne
+//  et écrivait sa trace. Il ne retirait AUCUNE des notifications que le
+//  dépôt avait semées :
 //  `antrag:<id>` chez la Verwaltung, `antrag:<id>:lohn` chez le Lohn,
 //  `tausch-anfrage:<id>` chez le collègue nommé, et plus loin dans le
 //  cycle `antrag-lohn:<id>` et `tausch-umsetzen:<id>`.
-//  Le module SAIT faire : `tauschUmsetzen` (l.307) et `vorschussAbziehen`
-//  (l.413) appellent `notificationsRepository.zurueckziehen` dès que leur
-//  fait est réglé, en citant §11.1 : « le fait est réglé — la laisser
-//  sonner ferait chercher un travail déjà fait ». Une demande supprimée
-//  est un fait réglé de la façon la plus définitive qui soit, et ses
-//  cloches restent. Le collègue nommé continue de recevoir « deine Zusage
-//  fehlt » pour un Antrag qui n'existe plus ; le clic ouvre un écran vide.
+//  Le module SAVAIT faire : `tauschUmsetzen` et `vorschussAbziehen`
+//  appellent `notificationsRepository.zurueckziehen` dès que leur fait est
+//  réglé, en citant §11.1 : « le fait est réglé — la laisser sonner ferait
+//  chercher un travail déjà fait ». Une demande supprimée est un fait
+//  réglé de la façon la plus définitive qui soit, et ses cloches
+//  restaient : le collègue nommé continuait de recevoir « deine Zusage
+//  fehlt » pour un Antrag qui n'existe plus, et son clic ouvrait un écran
+//  vide. Le demandeur, lui, n'apprenait rien du tout.
+//
+//  CE QUI LA REFERME : `antragLoeschen` (repository.js, l.~475-491) retire
+//  les NEUF cloches que le cycle a pu semer — `antrag:`, `antrag::lohn`,
+//  `tausch-anfrage:`, `tausch-kollege:`, `tausch-entscheiden:`,
+//  `tausch-umsetzen:`, `antrag-lohn:`, `antrag-rueckfrage:`,
+//  `antrag-entscheid:` — puis prévient le demandeur (`ma:<id>`, typ
+//  `antrag_geloescht`, ziel `{ tab: "antr" }`) : rien ne meurt en silence
+//  (la famille du n°220). Les quatre preuves sont retournées ; la première
+//  (« le dépôt sème bien les cloches ») était et reste la mesure d'entrée.
 // ------------------------------------------------------------
 describe("R18 · A10 — l'orphelin qui survit à son parent", () => {
   const tausch = () => repo.antragStellen({ mitarbeiterId: "m1", name: "Anna Muster",
@@ -192,6 +226,7 @@ describe("R18 · A10 — l'orphelin qui survit à son parent", () => {
 // ------------------------------------------------------------
 //  A10 — LA SCHICHT ANNULÉE PENDANT L'EXAMEN DU TAUSCH :
 //        OÙ LA PORTE EST TENUE, ET POURQUOI PAS AU BOUT DU CIRCUIT.
+//        [MESURÉ 02.09 · SAIN — scénario inexistant, code inchangé]
 //
 //  CE QUI A ÉTÉ MESURÉ (02.09) : la décision n°245 a posé la porte au
 //  magasin — `schichtTorFehler`, « cette Schicht a-t-elle encore lieu ? ».
@@ -200,7 +235,7 @@ describe("R18 · A10 — l'orphelin qui survit à son parent", () => {
 //  des jours : le collègue répond, l'Einsatzleitung examine, accorde,
 //  puis clique « im Plan eintragen ». Si la Schicht est stornierte dans
 //  cet intervalle, rien ne le relit : `antragBearbeiten` ne consulte pas
-//  la porte, `tauschUmsetzbarFehler` (timeline.js l.105-114) ne juge que
+//  la porte, `tauschUmsetzbarFehler` (timeline.js l.~114) ne juge que
 //  la FORME de la référence (`weekTag`, `block`, `tag`,
 //  `zielMitarbeiterId`), et `tauschUmsetzen` applique `anwenden` sans
 //  autre question. Ce manque mécanique-là est RÉEL, et deux `it.fails` le
@@ -209,9 +244,9 @@ describe("R18 · A10 — l'orphelin qui survit à son parent", () => {
 //  CE QUI A ÉTÉ MESURÉ ENSUITE, et qui retourne ces deux tests : la
 //  SORTIE FAUSSE annoncée — « le plan est faux, et la paie lit le plan »
 //  — ne se produit pas. Un jour `Storniert` sort de la chaîne par son
-//  propre statut, avant tout lecteur : `statusWirkung` (lohn.js l.10) lui
+//  propre statut, avant tout lecteur : `statusWirkung` (lohn.js l.~9) lui
 //  donne `zaehlt:false, lohn:false, zuschl:false, fuel:false`,
-//  `geplanteSchicht` (woche.js l.559) le retire du plan, `computeWeek`
+//  `geplanteSchicht` (woche.js l.~559) le retire du plan, `computeWeek`
 //  l'exclut de `schichten`/`net`/`perMA`, le Lohn filtre sur
 //  `wirk.zaehlt`, l'ICS le sort en `STATUS:CANCELLED` et §508/509 le
 //  dispense de tout Nachweis. Écrire `zelle.gemeldet` sur cette case ne

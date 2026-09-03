@@ -407,7 +407,20 @@ const kv = {
    *  / tankbelegAufheben). */
   async tankbelegDirektLoeschen({ belegId }) {
     const S = norm(await sGet(FUELREQ_KEY, null));
+    // 03.09.2026 — banc SPUR (A10) : un Tankbeleg est une pièce comptable.
+    // Il partait sans une ligne au Verlauf ; on relit son montant AVANT de
+    // l'effacer (n°129 : la suppression nomme son objet).
+    const alt = (S.belege || []).find((b) => b.id === belegId && b.direkt) || null;
     await sSet(FUELREQ_KEY, { ...S, belege: S.belege.filter((b) => !(b.id === belegId && b.direkt)) });
+    try {
+      await logEreignis({ domaene: "kraftstoff", aktion: "tankbeleg_geloescht", ref: belegId,
+        vorher: alt ? (alt.betrag != null ? String(alt.betrag) : (alt.dateiName || null)) : null,
+        nachher: null,
+        dateien: alt && alt.dateiId ? [alt.dateiId] : undefined,
+        details: alt ? { betrag: alt.betrag ?? null, liter: alt.liter ?? null,
+          datum: alt.datum || null, quelle: alt.quelle || "postfach",
+          fahrzeugId: alt.fahrzeugId || null } : { unbekannt: true } });
+    } catch (err) { console.warn("[kraftstoff] Verlauf", err); }
     return { ok: true };
   },
 

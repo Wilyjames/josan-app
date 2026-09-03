@@ -1,61 +1,76 @@
 // ============================================================
-//  ROLLEN · LA BILANZ NE CONNAÎT QUE CINQ PROFILS, ET DONNE TOUT AUX NEUF
-//  AUTRES.
+//  ROLLEN · LA BILANZ NE CONNAISSAIT QUE CINQ PROFILS, ET DONNAIT TOUT AUX
+//  NEUF AUTRES. — RÉPARÉ LE 03.09.2026.
 //
-//  CE QUI L'A FAIT NAÎTRE. `BILANZ_SECS` (src/lib/roles.js l.482) est une
-//  vraie case de la matrice : elle découpe les neuf blocs de la Wochenbilanz
-//  profil par profil. Elle nomme cinq profils, et elle les nomme
-//  différemment — l'Einsatzleitung n'a pas le bloc « 04 », la
-//  Lohnbuchhaltung n'en a que cinq (01, 02, 03, 05, 09). Quelqu'un a donc
+//  CE QUI L'A FAIT NAÎTRE (mesure du 02.09). `BILANZ_SECS` (src/lib/roles.js)
+//  est une vraie case de la matrice : elle découpe les neuf blocs de la
+//  Wochenbilanz profil par profil. Elle nommait cinq profils, et elle les
+//  nommait différemment — l'Einsatzleitung n'a pas le bloc « 04 », la
+//  Lohnbuchhaltung n'en a que cinq (01, 02, 03, 05, 09). Quelqu'un avait donc
 //  décidé, bloc par bloc, ce que chacun a le droit de lire.
 //
-//  L'ÉCRAN, lui, lit ceci (src/legacy/App.jsx l.4708) :
+//  L'ÉCRAN, lui, lisait ceci (src/legacy/App.jsx, `Bilanz`) :
 //
 //      const showSec=(id)=>(BILANZ_SECS[drole]||BILANZ_SECS.master).includes(id);
 //
-//  Le repli d'un profil ABSENT de la table n'est pas « rien », ni « le
-//  socle commun » : c'est la liste du MASTER, les neuf blocs. Or `bilanz`
+//  Le repli d'un profil ABSENT de la table n'était ni « rien », ni « le socle
+//  commun » : c'était la liste du MASTER, les neuf blocs. Or `bilanz`
 //  appartient à `STATS_BASE`, le socle de lecture commun à TOUS les profils
-//  Dispo (Wortlaut §8/§21). Neuf profils voient donc l'écran Bilanz sans
-//  figurer dans la table qui le découpe.
+//  Dispo (Wortlaut §8/§21). Neuf profils voyaient donc l'écran Bilanz sans
+//  figurer dans la table qui le découpe : teamleiter, unterkunft,
+//  fahrgemeinschaft, kraftstoff, fuhrpark, verwaltung, material, lnb,
+//  projektmanager. La Materialwirtschaft ouvrait le Wochenplan → Bilanz,
+//  `BILANZ_SECS.material` valait `undefined`, `showSec("04")` rendait `true` :
+//  elle lisait le bloc « 04 · AUTO · KRAFTSTOFF » — le seul qui porte des
+//  euros (km × l/100 × €/l) — celui que la matrice REFUSE explicitement au
+//  profil qui planifie. Même chemin pour le Fuhrpark, le LN-Management,
+//  l'Unterkunft.
 //
-//  CE QUI EST MESURÉ ICI — les deux constantes de src/lib/roles.js et la
-//  ligne réelle d'App.jsx, jamais une supposition sur l'écran. Les neuf
-//  profils sans découpe, tels que la table les laisse aujourd'hui :
-//  teamleiter, unterkunft, fahrgemeinschaft, kraftstoff, fuhrpark,
-//  verwaltung, material, lnb, projektmanager.
+//  CE QUI A ÉTÉ FAIT LE 03.09, et rien de plus :
+//   ① les neuf profils oubliés sont NOMMÉS dans la table, au `BILANZ_SOCKEL`
+//     — le plus petit découpage DÉJÀ écrit par la matrice (celui de la
+//     Lohnbuchhaltung : 01, 02, 03, 05, 09). Pas un euro, pas les listes de
+//     manque (06/07/08). Aucun droit nouveau n'est inventé.
+//   ② le repli d'un nom inconnu n'est plus le Master : `bilanzAbschnitte`
+//     rend [] — même doctrine que Q06/Q41 du 02.09 (un profil que la matrice
+//     ignore ne retombe jamais sur le plus puissant).
 //
-//  LE SCÉNARIO. La Materialwirtschaft ouvre le Wochenplan → Bilanz.
-//  `BILANZ_SECS.material` est `undefined` → repli `BILANZ_SECS.master` →
-//  `showSec("04")` rend `true`. Elle lit le bloc 04, celui que la matrice
-//  REFUSE explicitement à l'Einsatzleitung — le profil qui planifie. Même
-//  chemin pour le Fuhrpark, le LN-Management, l'Unterkunft. Personne ne l'a
-//  voulu : la table n'a simplement pas été relue quand `bilanz` est entré
-//  dans le socle commun, puis quand les profils du 08.08 et le
-//  Projektmanager sont arrivés.
+//  CE QUI RESTE À WILFRID, et que ce banc n'invente pas : ÉLARGIR un profil
+//  bloc par bloc (le Material lit-il « 06 · Material im Einsatz » ? le
+//  LN-Management lit-il « 07 · ohne LN » et « 08 · ohne RE » ? le Kraftstoff
+//  lit-il les euros du « 04 » dans la Bilanz, alors qu'il a déjà sa vue
+//  `fuel` ?). A11 : « les portes d'argent n'obéissent qu'aux profils
+//  autorisés » — un profil non tranché n'est pas un profil autorisé.
+//  Aucun profil ne perd sa VUE métier : material garde `material` et
+//  `matverfolgung`, lnb garde `ln`, kraftstoff garde `fuel`.
 //
-//  RÈGLE MÉTIER — ce banc ne décide PAS quels blocs revenir à qui : c'est
-//  la matrice de Wilfrid (A11, « les portes d'argent n'obéissent qu'aux
-//  profils autorisés »). Il mesure une seule chose, qui n'est pas une
-//  opinion : un profil qui voit l'écran doit être NOMMÉ dans la table qui
-//  le découpe, et le repli d'un profil inconnu ne peut pas être le plus
-//  large des droits.
+//  CE QUI EST MESURÉ ICI — les constantes de src/lib/roles.js et la ligne
+//  réelle d'App.jsx, jamais une supposition sur l'écran.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { BILANZ_SECS, DISPO_ALLOW, STATS_BASE } from "../lib/roles.js";
+import { BILANZ_SECS, BILANZ_SOCKEL, bilanzAbschnitte, DISPO_ALLOW, STATS_BASE } from "../lib/roles.js";
 
 const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
 
-/** Ce que l'écran calcule vraiment, recopié de la l.4708 mesurée. */
-const showSec = (drole, id) => (BILANZ_SECS[drole] || BILANZ_SECS.master).includes(id);
+/** Ce que l'écran calcule vraiment — la fonction même que `Bilanz` appelle. */
+const showSec = (drole, id) => bilanzAbschnitte(drole).includes(id);
 
 /** Les profils qui voient l'écran Bilanz (socle commun compris). */
 const SIEHT_BILANZ = Object.keys(DISPO_ALLOW).filter((d) => DISPO_ALLOW[d].includes("bilanz"));
 
 describe("ROLLEN · garde-fou du banc — l'écran calcule bien comme on le dit", () => {
-  it("la ligne mesurée existe encore telle quelle dans App.jsx", () => {
-    expect(APP).toContain("(BILANZ_SECS[drole]||BILANZ_SECS.master).includes(id)");
+  it("la ligne mesurée est celle d'aujourd'hui : App.jsx demande le découpage à roles.js", () => {
+    expect(APP).toContain("const showSec=(id)=>bilanzAbschnitte(drole).includes(id);");
+  });
+
+  it("le repli mesuré le 02.09 (`||BILANZ_SECS.master`) a disparu d'App.jsx", () => {
+    expect(APP).not.toContain("BILANZ_SECS[drole]||BILANZ_SECS.master");
+    // La table elle-même n'est plus lue par l'écran : ce qu'il en reste ne
+    // vit que dans le commentaire qui raconte l'état disparu.
+    const codeZeilen = APP.split("\n")
+      .filter((z) => z.includes("BILANZ_SECS") && !z.trim().startsWith("//"));
+    expect(codeZeilen).toEqual([]);
   });
 
   it("SAIN — `bilanz` est bien dans le socle commun : tout le monde voit l'écran", () => {
@@ -70,22 +85,35 @@ describe("ROLLEN · garde-fou du banc — l'écran calcule bien comme on le dit"
 });
 
 describe("ROLLEN · la Bilanz, bloc par bloc", () => {
-  it.fails("① tout profil qui voit l'écran est nommé dans la table qui le découpe", () => {
+  it("① RÉPARÉ — tout profil qui voit l'écran est nommé dans la table qui le découpe", () => {
     const ohneZeile = SIEHT_BILANZ.filter((d) => !BILANZ_SECS[d]);
     expect(ohneZeile).toEqual([]);
   });
 
-  it.fails("② le bloc 04, refusé à l'Einsatzleitung, ne s'offre pas au voisin", () => {
-    // Le profil qui PLANIFIE ne l'a pas ; ceux qui ne planifient pas l'ont.
-    expect(showSec("einsatzleiter", "04")).toBe(false); // tenu aujourd'hui
+  it("② RÉPARÉ — le bloc 04, refusé à l'Einsatzleitung, ne s'offre pas au voisin", () => {
+    // Le profil qui PLANIFIE ne l'a pas ; ceux qui ne planifient pas ne l'ont plus.
+    expect(showSec("einsatzleiter", "04")).toBe(false); // tenu depuis toujours
     expect(showSec("material", "04")).toBe(false);
     expect(showSec("lnb", "04")).toBe(false);
     expect(showSec("unterkunft", "04")).toBe(false);
   });
 
-  it.fails("③ un profil inconnu ne reçoit pas les droits du Master", () => {
+  it("③ RÉPARÉ — un profil inconnu ne reçoit pas les droits du Master", () => {
     const inconnu = "profil_qui_nexiste_pas";
     const alles = BILANZ_SECS.master;
     expect(alles.filter((id) => showSec(inconnu, id))).toEqual([]);
+    // R06 : un héritage d'Object n'est pas un profil — et ne lit rien non plus.
+    expect(bilanzAbschnitte("toString")).toEqual([]);
+    expect(bilanzAbschnitte("unterkunft ")).toEqual([]); // l'espace collée d'un tableau
+  });
+
+  it("③ bis — le socle donné aux neuf oubliés ne porte AUCUNE porte d'argent", () => {
+    // Le 04 est le seul bloc de la Bilanz qui affiche des euros (FuelSec).
+    expect(BILANZ_SOCKEL).not.toContain("04");
+    // Personne n'a reçu, au passage, un bloc que la matrice refuse déjà au
+    // profil qui planifie.
+    const neuBenannt = ["teamleiter", "unterkunft", "fahrgemeinschaft", "kraftstoff",
+      "fuhrpark", "verwaltung", "material", "lnb", "projektmanager"];
+    for (const d of neuBenannt) expect(BILANZ_SECS[d]).toEqual(BILANZ_SOCKEL);
   });
 });

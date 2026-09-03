@@ -21,6 +21,25 @@
 //
 //  Le meme banc mesure ce que `kanalstatus.js` dit — et ne dit pas — quand
 //  Phoenix rejoue son cycle de reconnexion.
+//
+//  ------------------------------------------------------------
+//  03.09.2026, agents — CE QUI A ETE REPARE, ET CE QUE LE BANC EPINGLE MAINTENANT.
+//  Les sept preuves de ce banc sont retournees ; l'etat decrit plus haut est
+//  celui d'AVANT, il reste ecrit parce qu'il explique les tests.
+//    · le rejeu (`ausstandSenden`) ne passe plus `true` mais l'attente de
+//      version que la saisie portait depuis la coupure (`o[key].erw`, pose par
+//      `ausstandMerken`). Une collision au rejeu RETIENT la saisie avec son
+//      motif (`grund:"kollision"`, deja dans HALTEGRUENDE depuis le n°404) au
+//      lieu d'ecraser l'ecriture de l'autre : elle attend `ausstandBestaetigen`.
+//    · une ecriture REFUSEE ne reste plus dans `MEM` (`memZurueck`) : la
+//      lecture tombee retombe sur le miroir, jamais sur la valeur rejetee.
+//    · une file que le quota a empechee d'atteindre le disque le DIT
+//      (`nurImSpeicher`) et l'appelant recoit l'erreur ; en mode local, une
+//      `setItem` refusee n'est plus avalee.
+//    · `kanalstatus.js` ne dit plus chaque FAIT qu'une fois par trou (et non
+//      plus « a chaque changement de statut », qu'un cycle rejoue sans fin), et
+//      le drapeau du demontage ne vaut plus que pour le `CLOSED` qui suit.
+//  ------------------------------------------------------------
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
@@ -94,13 +113,24 @@ afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); });
 //  SOURCE — les deux phrases fautives, lues a la source.
 // ------------------------------------------------------------
 describe("SPEICHER · SOURCE — ce que les deux fichiers disent vraiment", () => {
-  it("① la file rejoue avec `true` la ou `supabase.js` attend un objet", () => {
+  // 03.09.2026 — REPARE. Le rejeu ne passe plus `true` : il passe l'attente de
+  // version que la saisie portait depuis la coupure (`o[key].erw`). La regle de
+  // `supabase.js`, elle, n'a pas bouge d'une lettre — c'est l'appelant qui la
+  // satisfait desormais.
+  it("① REPARE — le rejeu porte l'attente de version que `supabase.js` exige", () => {
     // La phrase exacte du rejeu (storage.js, `ausstandSenden`).
-    expect(SPEICHER_SRC).toMatch(/await window\.storage\.set\(key,\s*o\[key\]\.json,\s*true\)/);
-    // Et la regle que ce `true` ne peut pas satisfaire (supabase.js).
+    expect(SPEICHER_SRC).toMatch(/await window\.storage\.set\(key,\s*o\[key\]\.json,\s*o\[key\]\.erw\)/);
+    expect(SPEICHER_SRC, "et le `true` qui n'opposait rien a disparu")
+      .not.toMatch(/await window\.storage\.set\(key,\s*o\[key\]\.json,\s*true\)/);
+    // La regle, inchangee (supabase.js) : un objet, jamais un booleen.
     expect(SUPA_SRC).toMatch(/const kannCas\s*=\s*versionSpalteDa === true && erwartung && erwartung\.v != null && erwartung\.da/);
-    // Donc : ni CAS, ni insert conditionnel — l'upsert qui n'oppose rien.
+    // L'upsert inconditionnel existe toujours — il ne sert plus qu'aux entrees
+    // sans version lue (cle neuve, ou file d'avant le 03.09).
     expect(SUPA_SRC).toMatch(/\.upsert\(\{ key, value, updated_at: jetzt \}\)/);
+    // Et la version lue voyage bien AVEC la saisie mise en attente.
+    expect(SPEICHER_SRC).toMatch(/erw:\{da:!!erwartung\.da,v:erwartung\.v==null\?null:erwartung\.v\}/);
+    expect(SPEICHER_SRC, "posee au moment de la mise en file, jamais relue apres")
+      .toMatch(/const gemerkt=ausstandErwartungMerken\(key,versionen\.get\(key\)\)/);
   });
 
   it("② la file PROMET pourtant le tunnel, le rechargement et la fermeture de l'app", () => {
@@ -114,7 +144,7 @@ describe("SPEICHER · SOURCE — ce que les deux fichiers disent vraiment", () =
 describe("SPEICHER · la file hors ligne face a ce qu'un autre a enregistre", () => {
   beforeEach(() => { U = welt(); vi.resetModules(); });
 
-  it.fails("③ le rejeu de la file efface, sans un mot, le taux enregistre pendant la coupure", async () => {
+  it("③ REPARE — le rejeu n'efface plus le taux enregistre pendant la coupure : il s'arrete et le dit", async () => {
     const S = await laden();
     U.saeen(LOHN_KEY, { loehne: { "P-R01": 18 } }, 1);
     // 08h12 — le planificateur ouvre l'ecran des taux : version 1 lue.
@@ -130,15 +160,26 @@ describe("SPEICHER · la file hors ligne face a ce qu'un autre a enregistre", ()
     // 09h05 — le camion ressort du tunnel, la file repart toute seule.
     U.zustand.offline = false;
     const r = await S.ausstandSenden();
-    expect(r.gesendet, "la file s'est videe").toBe(1);
     // Le 19 du bureau a ete accorde APRES la coupure : il ne peut pas
     // disparaitre sous une saisie plus vieille que lui, et surtout pas en
     // silence. C'est exactement ce que le compare-and-swap existe pour
-    // empecher — la file ne le porte pas.
+    // empecher — la file le porte desormais (03.09 : `o[key].erw`).
+    expect(r.gesendet, "rien n'est parti par-dessus l'ecriture du bureau").toBe(0);
+    expect(r.zurueckgehalten, "la saisie du tunnel est RETENUE, pas jetee").toBe(1);
+    const reste = S.ausstehendeSchreibungen()[0];
+    expect(reste.key, "elle est toujours la, nommement").toBe(LOHN_KEY);
+    expect(reste.grund, "et elle porte SA cause : une collision, pas un reseau").toBe("kollision");
+    expect(reste.wartetAufBestaetigung, "elle attend un geste, comme au n°404").toBe(true);
     expect(U.lies(LOHN_KEY), "④ le taux du bureau survit").toEqual({ loehne: { "P-R01": 19 } });
+    // Et le geste, lui, passe : la personne relit sa saisie, la reconfirme,
+    // et c'est ALORS seulement que son 20 recouvre le 19.
+    expect(S.ausstandBestaetigen(LOHN_KEY), "la reconfirmation est un geste explicite").toBe(true);
+    const r2 = await S.ausstandSenden();
+    expect(r2.gesendet, "reconfirmee, elle part").toBe(1);
+    expect(U.lies(LOHN_KEY), "et c'est un humain qui l'a voulu").toEqual({ loehne: { "P-R01": 20 } });
   });
 
-  it.fails("⑤ le rejeu ne porte AUCUNE attente de version — il envoie un booleen", async () => {
+  it("⑤ REPARE — le rejeu porte l'attente de version lue avant la coupure", async () => {
     const S = await laden();
     U.saeen(LOHN_KEY, { loehne: { "P-R01": 18 } }, 1);
     await S.sGet(LOHN_KEY, null);
@@ -151,13 +192,19 @@ describe("SPEICHER · la file hors ligne face a ce qu'un autre a enregistre", ()
     expect(envoi, "le rejeu a bien parle au serveur").toBeTruthy();
     expect(typeof envoi.erwartung, "⑥ une attente de version est un objet, pas `true`")
       .toBe("object");
+    // Et c'est bien la version LUE a 08h12, celle d'avant le tunnel.
+    expect(envoi.erwartung, "la version d'avant la coupure, pas une fraiche")
+      .toEqual({ da: true, v: 1 });
+    // Personne n'a rien ecrit entre-temps : le CAS passe, la version monte d'un pas.
+    expect(U.tisch.get(LOHN_KEY).version, "1 → 2").toBe(2);
+    expect(U.lies(LOHN_KEY)).toEqual({ loehne: { "P-R01": 20 } });
   });
 });
 
 describe("SPEICHER · une valeur REFUSEE ne doit pas devenir la verite de l'ecran", () => {
   beforeEach(() => { U = welt(); vi.resetModules(); });
 
-  it.fails("⑦ apres une collision, la premiere lecture tombee ressert la valeur que le serveur a rejetee", async () => {
+  it("⑦ REPARE — apres une collision, la lecture tombee ne ressert plus la valeur rejetee", async () => {
     const S = await laden();
     U.saeen(LOHN_KEY, { loehne: { "P-R01": 18 } }, 1);
     await S.sGet(LOHN_KEY, null);                    // version 1
@@ -167,12 +214,19 @@ describe("SPEICHER · une valeur REFUSEE ne doit pas devenir la verite de l'ecra
     try { await S.sSet(LOHN_KEY, { loehne: { "P-R01": 20 } }); } catch (e) { refus = e; }
     expect(S.istKollision(refus), "le refus est bien une collision").toBe(true);
     // Le miroir, lui, n'a PAS ete touche par le refus (storage.js le fait
-    // expres). Mais `MEM[key]` a ete pose AVANT le reseau (l.252) et n'a
-    // jamais ete defait — et `sGet` le sert avant le miroir (l.135).
+    // expres). Mais `MEM[key]` etait pose AVANT le reseau et n'etait jamais
+    // defait — et `sGet` sert `MEM` avant le miroir des que la lecture tombe.
+    // 03.09 : le refus REND `MEM` a ce qu'il etait (`memZurueck`), et la
+    // lecture tombee retombe sur le miroir — le dernier etat que le SERVEUR
+    // nous a servi, 18. Le 19 du bureau n'est lisible qu'a la premiere lecture
+    // qui repasse : hors ligne, personne au monde ne peut le connaitre, et le
+    // banc ne demande pas a l'app de le deviner.
     U.zustand.offline = true;                        // le reseau tombe
     const gelesen = await S.sGet(LOHN_KEY, null);
     expect(gelesen, "⑧ l'ecran ne montre jamais un taux que le serveur a rejete")
-      .toEqual({ loehne: { "P-R01": 19 } });
+      .not.toEqual({ loehne: { "P-R01": 20 } });
+    expect(gelesen, "il montre le dernier taux que le serveur lui a servi")
+      .toEqual({ loehne: { "P-R01": 18 } });
   });
 });
 
@@ -183,14 +237,17 @@ describe("SPEICHER · mode LOKAL — une ecriture qui n'ecrit rien doit le dire"
     vi.resetModules();
   });
 
-  it.fails("⑨ localStorage plein : `sSet` se termine sans erreur, et la saisie n'existe nulle part", async () => {
+  it("⑨ REPARE — localStorage plein : `sSet` l'ANNONCE, au lieu de se terminer comme si de rien n'etait", async () => {
     const S = await laden();
     let gemeldet = null;
     try { await S.sSet("state:lohn", [{ id: "L1", betrag: 1234.5 }]); }
     catch (e) { gemeldet = e; }
-    // Mesure du second fait, pour le proces-verbal : la relecture rend le
-    // fallback — `sGet` en mode local ne consulte jamais `MEM` quand
-    // `localStorage.getItem` repond (l.137).
+    // Mesure du second fait, pour le proces-verbal, INCHANGEE au 03.09 : la
+    // relecture rend le fallback — `sGet` en mode local ne consulte jamais
+    // `MEM` quand `localStorage.getItem` repond. C'est la verite du disque, et
+    // c'est justement pourquoi l'ecriture doit se plaindre : personne d'autre
+    // ne le dira. (Servir `MEM` ici afficherait un chiffre qui n'existe nulle
+    // part — le mensonge que ce fichier combat depuis le P8.)
     const gelesen = await S.sGet("state:lohn", null);
     expect(gelesen, "la relecture ne rend rien").toBeNull();
     expect(gemeldet, "⑩ l'ecriture perdue est ANNONCEE a l'appelant").toBeInstanceOf(Error);
@@ -200,17 +257,21 @@ describe("SPEICHER · mode LOKAL — une ecriture qui n'ecrit rien doit le dire"
 describe("SPEICHER · la file promise au rechargement", () => {
   beforeEach(() => { U = welt({ quotaVoll: true }); vi.resetModules(); });
 
-  it.fails("⑪ quota plein : la file annonce « en attente » ce qu'aucun rechargement ne retrouvera", async () => {
+  it("⑪ REPARE — quota plein : ce qu'aucun rechargement ne retrouvera est DIT, a la file comme a l'appelant", async () => {
     const S = await laden();
     U.zustand.offline = true;
-    await S.sSet("state:tankbelegzuordnung", { B1: "F1" });
+    let gemeldet = null;
+    try { await S.sSet("state:tankbelegzuordnung", { B1: "F1" }); } catch (e) { gemeldet = e; }
     const offen = S.ausstehendeSchreibungen();
     expect(offen.length, "la file annonce une saisie en attente").toBe(1);
-    // Or `ausstandSchreiben` avale l'echec du quota (l.323-324) : rien n'est
-    // sur le disque. Au rechargement, la saisie n'existe plus — et personne
-    // ne l'a jamais dit.
-    expect(U.lager.get("ausstand:schreiben"), "⑫ ce qui est annonce en attente est sur le disque")
-      .toBeTruthy();
+    // `ausstandSchreiben` avalait l'echec du quota : rien sur le disque, et le
+    // bandeau comptait quand meme. Le disque, lui, reste plein — aucun code ne
+    // peut y ecrire (chaque `setItem` jette ici) ; ce qui change au 03.09,
+    // c'est que plus personne ne fait semblant.
+    expect(U.lager.get("ausstand:schreiben"), "le disque n'a rien pris, et n'a rien a prendre")
+      .toBeFalsy();
+    expect(offen[0].nurImSpeicher, "⑫ la file dit qu'aucun rechargement ne la retrouvera").toBe(true);
+    expect(gemeldet, "et l'appelant l'apprend, comme pour un binaire (n°416)").toBeInstanceOf(Error);
   });
 });
 
@@ -264,7 +325,7 @@ describe("SPEICHER · le canal temps reel, dans le cycle reel de Phoenix", () =>
   const melder = (stufe, text, detail) => zeilen.push({ stufe, text, detail });
   beforeEach(() => { zeilen = []; kanalRegisterLeeren(); });
 
-  it.fails("⑬ « dit une fois » ne tient pas : un cycle de reconnexion parle a chaque tour", () => {
+  it("⑬ REPARE — « dit une fois » tient : un cycle de reconnexion ne parle plus a chaque tour", () => {
     const lesen = kanalStatusLeser("app_state_rt", melder);
     lesen("SUBSCRIBED");
     // Phoenix rejoue son join toutes les dix a vingt secondes ; le serveur le
@@ -273,18 +334,31 @@ describe("SPEICHER · le canal temps reel, dans le cycle reel de Phoenix", () =>
     for (let i = 0; i < 3; i++) { lesen("CHANNEL_ERROR"); lesen("CLOSED"); }
     expect(kanalZustand("app_state_rt").status, "l'etat est bien suivi").toBe("CLOSED");
     // La regle ecrite l.116-121 : « une ligne par tour noierait la console —
-    // le meme defaut que les 232 deconnexions du n°339 ».
+    // le meme defaut que les 232 deconnexions du n°339 ». Mesure d'origine :
+    // trois tours = six lignes. 03.09 : le refus se dit une fois, la fermeture
+    // une fois, les tours suivants se comptent sans parler.
     expect(zeilen.length, "⑭ un seul fait, une seule ligne").toBeLessThanOrEqual(2);
+    expect(zeilen.map((z) => z.stufe), "le refus d'abord, la fermeture ensuite")
+      .toEqual(["fehler", "warnung"]);
+    // Et le trou refermé rouvre le carnet : le tour suivant se redit.
+    lesen("SUBSCRIBED");
+    zeilen.length = 0;
+    lesen("CHANNEL_ERROR");
+    expect(zeilen.length, "un NOUVEAU trou se dit, lui").toBe(1);
   });
 
-  it.fails("⑮ un demontage suivi d'un refus rend MUETTE la fermeture qui suit, meme non voulue", () => {
+  it("⑮ REPARE — un demontage suivi d'un refus ne rend plus muette la fermeture qui suit", () => {
     const lesen = kanalStatusLeser("app_state_rt", melder);
     lesen("SUBSCRIBED");
     kanalAbsichtlichSchliessen("app_state_rt");   // demontage React : le CLOSED attendu
     lesen("CHANNEL_ERROR");                       // ...mais c'est un REFUS qui arrive d'abord
+    // 03.09 : ce qu'on avait demande, c'est une FERMETURE. Tout autre fait
+    // annule l'attente — le drapeau ne se reporte plus sur le tour d'apres.
+    expect(kanalZustand("app_state_rt").absichtlich, "le refus consomme l'attente").toBe(false);
     zeilen.length = 0;
     lesen("CLOSED");                              // fermeture reelle, que personne n'a demandee
     expect(zeilen.length, "⑯ une fermeture non voulue se dit toujours").toBe(1);
+    expect(zeilen[0].stufe).toBe("warnung");
   });
 
   it("⒟ SAIN — hors de ce croisement, une fermeture voulue est muette et la suivante parle", () => {

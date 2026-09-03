@@ -18,10 +18,36 @@ import { clean, euro } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
 
 const norm = (s) => clean(s).toLowerCase().replace(/\s+/g, " ");
-const tag = (d) => String(d || "").slice(0, 10);
 // Le jour d'une date, en heure LOCALE. `toISOString()` rendait le jour UTC :
 // entre 00:00 et 02:00 en Allemagne, c'est encore la VEILLE.
-const tagLokal = (d) => (d instanceof Date ? isoDay(d) : tag(d));
+//   · un objet Date         → `isoDay`, heure locale (n°252)
+//   · « 2027-08-10 »        → tel quel : un JOUR n'est pas un instant, le
+//     reparser le décalerait d'un fuseau (lib/dates.js, 11.08)
+//   · « 2027-08-09T22:00Z » → le jour LOCAL de cet instant
+//   · illisible             → les 10 premiers caractères, comme avant : une
+//     date qu'on n'arrive pas à lire ne fait rien disparaître en silence.
+//
+// 03.09.2026, R21 A11/A12 — SUITE de la réparation du 02.09 : `heute` lisait
+// déjà l'heure locale, mais `datum` et `gueltigBis` restaient sur la coupe
+// brute des 10 premiers caractères, c'est-à-dire le jour UTC. Or le Datencenter
+// livre des HORODATAGES : `dok()` (datencenter/logic.js l.112-123) passe tout
+// `datum` par `toISOString()`, et un LN sans `ts` naît de `dayDate()` à minuit
+// LOCAL — soit « 2027-08-09T22:00:00.000Z » pour le mardi 10.08 (CEST).
+// MESURÉ sur `dubletten` : ce LN du mardi était rangé au jour « 2027-08-09 »,
+// donc (a) JAMAIS rapproché de sa propre copie horodatée le 10.08 en journée,
+// et (b) rapproché À TORT du LN du lundi 09.08 — même nom, même chantier,
+// « même jour ». Comparer un jour local à un jour UTC, c'est le défaut n°252
+// lui-même : les deux moitiés de la comparaison se lisent maintenant pareil.
+const tagLokal = (d) => {
+  if (d instanceof Date) return isoDay(d);
+  const s = String(d == null ? "" : d).trim();
+  if (!s) return "";
+  if (/^\d{4}-\d{2}-\d{2}[T ]/.test(s)) {              // un INSTANT : jour local
+    const x = new Date(s);
+    return isNaN(x.getTime()) ? s.slice(0, 10) : isoDay(x);
+  }
+  return s.slice(0, 10);                                // un JOUR : tel quel
+};
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
 // ---------- §12.1 les doublons ----------
@@ -51,13 +77,15 @@ export function dubletten(dateien = []) {
       merken(`${norm(d.lieferant)}#${norm(d.referenz)}`, DUBLETTE_WAHRSCHEINLICH,
         "gleicher Lieferant und gleiche Belegnummer", d);
     // ③ à défaut de référence : fournisseur + montant + date
-    else if (clean(d.lieferant) && +d.betragCt > 0 && tag(d.datum))
-      merken(`${norm(d.lieferant)}#${d.betragCt}#${tag(d.datum)}`, DUBLETTE_WAHRSCHEINLICH,
+    //   (03.09.2026, R21 A11 — « gleicher Tag » est le jour LOCAL, cf. `tagLokal`)
+    else if (clean(d.lieferant) && +d.betragCt > 0 && tagLokal(d.datum))
+      merken(`${norm(d.lieferant)}#${d.betragCt}#${tagLokal(d.datum)}`, DUBLETTE_WAHRSCHEINLICH,
         "gleicher Lieferant, gleicher Betrag, gleicher Tag", d);
     // ④ un document sans fournisseur ni montant — le cas ordinaire du
     //   Datencenter : le même nom, sur le même dossier, le même jour.
-    else if (clean(d.name) && clean(d.referenz) && tag(d.datum))
-      merken(`${norm(d.name)}#${norm(d.referenz)}#${tag(d.datum)}`, DUBLETTE_WAHRSCHEINLICH,
+    //   (03.09.2026, R21 A11 — c'est ICI que le LN horodaté dérivait d'un jour.)
+    else if (clean(d.name) && clean(d.referenz) && tagLokal(d.datum))
+      merken(`${norm(d.name)}#${norm(d.referenz)}#${tagLokal(d.datum)}`, DUBLETTE_WAHRSCHEINLICH,
         "gleicher Name, gleiche Zuordnung, gleicher Tag", d);
   }
 
@@ -165,7 +193,13 @@ export function vollstaendigkeit({ baustelle, erwartet = [], vorhanden = [],
     const zustaende = treffer.map((v) => {
       if (clean(v.status) === "abgelehnt") return "abgelehnt";
       if (clean(v.status) === "pruefung") return "pruefung";
-      if (tag(v.gueltigBis) && tag(v.gueltigBis) < h) return "abgelaufen";
+      // 03.09.2026, R21 A12 — `h` lisait le jour LOCAL depuis le 02.09, mais la
+      // date du document restait coupée à 10 caractères : un `gueltigBis`
+      // HORODATÉ (restauration de backup, import — la famille déjà payée en
+      // R16 A12, anschlaege/logic.js `gueltigBisTag`) rendait le jour UTC, et un
+      // objet Date rendait « Mon Mar 0 », plus grand que tout jour ISO, donc
+      // JAMAIS échu. Les deux côtés lisent maintenant la même autorité.
+      if (tagLokal(v.gueltigBis) && tagLokal(v.gueltigBis) < h) return "abgelaufen";
       return "vorhanden";
     }).sort((a, b) => rang[a] - rang[b]);
     return { typ: e.typ, zustand: zustaende[0] };

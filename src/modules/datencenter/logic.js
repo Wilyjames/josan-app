@@ -266,11 +266,34 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
   }
 
   // (8) Dokumente & Scheine — state:qualis.
+  // R22 · « le retrait d'un homme est LA cascade de la maison » (03.09.2026,
+  // agents). Depuis le 02.09, `mitarbeiterEntfernt` archive AUSSI les Nachweise
+  // (`deletedAt` + `archiviertGrund:"mitarbeiter_entfernt"` —
+  // verwaltung/repository.js, `nachweiseArchivieren`) ; le centre, lui, ne
+  // lisait pas ce drapeau : la pièce d'un homme retiré restait affichée dans
+  // « Mitarbeiter-Dokumente » alors que ZertPflege, seul écran capable de
+  // l'effacer, ne montre plus jamais cet homme — l'angle mort du n°168,
+  // « invisible et indélébile par l'écran ». Même geste qu'au § (6) pour les
+  // maDokumente : archivé chez la Verwaltung = hors du centre. Rien n'est
+  // détruit, tout se relit au Verlauf. Les deux écrivains d'écran (ZertPflege
+  // App.jsx l. 8357, MaProfil l. 10329) suppriment par `filter` et ne posent
+  // JAMAIS `deletedAt` : ce drapeau ne vient que de la cascade.
   for (const q of Array.isArray(qualis) ? qualis : []) {
-    if (!q || !q.fileId) continue;
+    if (!q || !q.fileId || q.deletedAt) continue;
     out.push(dok({
       id: "quali:" + q.id, dateiId: q.fileId, name: q.fname || q.name || "Dokument",
-      kategorie: "ma_dokument", bezug: q.name || "",
+      kategorie: "ma_dokument",
+      // R22 · « maId perdu à l'agrégation » (03.09.2026, agents). `maId` est la
+      // SEULE trace de l'homme dans un Nachweis, et le document du centre ne la
+      // reprenait nulle part : ni bezug (qui portait la Bezeichnung seule), ni
+      // wer (l'auteur, « Disposition »), ni herkunft. Mesuré : chercher
+      // « Hans Müller » ne ramenait pas son G25 — `filtereDokumente` ne lit que
+      // name/bezug/wer/label — et la Zuordnung annonçait « Sehtest G25 » comme
+      // s'il s'agissait du porteur. On résout la clé en nom comme `maName` le
+      // fait déjà au § (6) : l'homme d'abord, sa pièce ensuite. La clé nue, elle,
+      // reste portée par `herkunft` (plus bas) — l'écran qui ouvre la source la
+      // retrouve même quand les Stammdaten ne nomment plus personne.
+      bezug: [maName(q.maId), q.name].filter(Boolean).join(" · "),
       // Q40 · « Le champ date d'un Nachweis lit une propriété qui n'existe
       // nulle part » (02.09.2026, agents). Aucun des deux écrivains de
       // state:qualis (ZertPflege, MaProfil) ne pose `erstellt` : `iso()`
@@ -284,7 +307,9 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
       // (« Sehtest G25 ») ; l'auteur réel est `q.von`, celui-là même que
       // ZertPflege affiche dans sa propre ligne. `dok()` documente `wer` comme
       // la personne du document, et l'écran lui donne sa colonne.
-      wer: q.von || "", herkunft: { view: "dokumente", id: q.id },
+      // `maId` (R22, 03.09.2026) : la provenance porte le porteur, pas seulement
+      // la pièce — c'est par elle que l'écran d'origine sait de QUI parler.
+      wer: q.von || "", herkunft: { view: "dokumente", id: q.id, maId: q.maId || "" },
     }));
   }
 

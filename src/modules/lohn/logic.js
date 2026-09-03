@@ -226,12 +226,27 @@ export const lohnZeitraum = (e, L) =>
 export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat, statusMap = null, kategorienJeMa = null } = {}) {
   const K = normLohnKonfig(konfig);
   const map = {};
-  const neuA = (name) => ({
-    name, maId: (maByName(sd || {}, name) || {}).id || null,
-    count: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0,
-    ohneSatz: 0, ausfallMin: 0, istCount: 0, zuschlaege: {}, rows: [],
-    katStunden: 0, katBetrag: 0, katJe: {}, einsatzStd: 0,
-  });
+  // 03.09.2026, agents (banc « LOHNKERN · le nom qui porte l'argent ») —
+  // LA LIGNE DE PAIE PORTAIT LA CLÉ, PAS L'HOMME. Le n°321 a fait passer la
+  // CLÉ de cette carte par `namensSchluessel` aux DEUX portes ; mais la
+  // seconde crée la ligne avec le nom qu'elle a REÇU — et ce que l'écran lui
+  // donne EST déjà la clé (`LohnBereich.jsx:190` :
+  // `map.set(namensSchluessel(ma.name), kats)`). Mesuré : un Mitarbeiter sans
+  // Einsatz du mois mais avec des heures payées (le cas que le n°224 promet
+  // de servir) recevait sa ligne — et sa ligne du CSV remis au Steuerberater —
+  // sous « max mustermann ». La clé INDEXE, elle ne NOMME pas : dès que le
+  // registre connaît l'homme, c'est le nom des Stammdaten qui est écrit, quelle
+  // que soit la porte qui a ouvert la ligne. Un seul `maByName` pour les deux
+  // champs qu'il alimente — ils ne peuvent plus désigner deux personnes.
+  const neuA = (name) => {
+    const ma = maByName(sd || {}, name);
+    return {
+      name: (ma && ma.name) || name, maId: (ma && ma.id) || null,
+      count: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0,
+      ohneSatz: 0, ausfallMin: 0, istCount: 0, zuschlaege: {}, rows: [],
+      katStunden: 0, katBetrag: 0, katJe: {}, einsatzStd: 0,
+    };
+  };
   for (const e of einsaetze) {
     if (!e || !e.date) continue;
     if (monat && monthKey(e.date) !== monat) continue;
@@ -336,9 +351,13 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
  *  `abzuegeJeKey` est FOURNI par l'appelant (les Vorschüsse coupés vivent dans
  *  le module Anträge, les coupures carburant dans le Kraftstoff) : cette
  *  fonction reste pure et n'invente rien. Rien de fourni → aucune retenue, et
- *  `auszahlung` vaut le Brutto. */
+ *  `auszahlung` vaut le Brutto.
+ *
+ *  `abzugMonate` (03.09.2026) dit SEULEMENT dans quels mois (« YYYY-MM ») de
+ *  l'argent a été coupé à cet homme : l'ENDROIT, jamais le montant — celui-ci
+ *  reste l'affaire de `abzuegeJeKey`, une seule autorité par centime. */
 export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode = "monat",
-  statusMap = null, abzuegeJeKey = null, kategorien = null } = {}) {
+  statusMap = null, abzuegeJeKey = null, kategorien = null, abzugMonate = null } = {}) {
   const K = normLohnKonfig(konfig);
   const groups = {};
   for (const e of einsaetze) {
@@ -391,6 +410,37 @@ export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode 
         zuschlaege: {},
       });
       g.katStunden = kl.stunden; g.katBetrag = kl.betrag; g.katJe = kl.je;
+    }
+  }
+  // « La retenue d'un mois sans travail n'a pas de ligne où se poser »
+  // (03.09.2026, agents lohnkern). `groups` n'avait que deux portes — les
+  // Einsätze zählenden et les catégories payées. Un mois qui ne porte QUE de
+  // l'argent retenu (arrêt long, fin de contrat, entrée en cours d'année,
+  // pendant qu'une tranche du Vorschuss continue de se couper : §7 Anträge,
+  // « une coupe partielle ne solde pas l'engagement ») n'existait donc pas,
+  // et personne ne demandait sa retenue. Mesuré : le MOIS répondait
+  // 0,00 € retenu / 160,00 € à verser pendant que l'ANNÉE — même fonction,
+  // même homme, mêmes données — répondait 300,00 € retenu / −140,00 €.
+  // Le n°113 l'a pourtant tranché : ce qui a été coupé du mois doit se
+  // retrouver DANS le mois, « le seul chiffre qui compte le jour de la paie »,
+  // et une Auszahlung négative « doit se voir, en rouge, plutôt que se cacher
+  // derrière un zéro rassurant » (mitAbzuegen).
+  // La liste ne dit QUE l'endroit ; le montant reste demandé à `abzuegeJeKey`
+  // douze lignes plus bas — aucune seconde source d'argent. Une période
+  // Tag/Woche n'en reçoit aucune : une retenue MENSUELLE ne s'y découpe pas
+  // (même règle que la porte de LohnBereich, qui rend 0 pour ces clés).
+  if (abzuegeJeKey && (periode === "monat" || periode === "jahr")) {
+    for (const m of abzugMonate || []) {
+      const key = periode === "monat" ? String(m || "").slice(0, 7) : String(m || "").slice(0, 4);
+      const gueltig = periode === "monat" ? /^[0-9]{4}-[0-9]{2}$/.test(key) : /^[0-9]{4}$/.test(key);
+      if (!gueltig || groups[key]) continue;
+      // 0,00 € n'ouvre pas de ligne : on ne montre pas un mois vide qui
+      // affirmerait « rien retenu, rien versé ».
+      if (!(+abzuegeJeKey(key, name) || 0)) continue;
+      groups[key] = {
+        key, titel: periodenTitel(key, periode), n: 0, netMin: 0, grund: 0,
+        zuschlagSum: 0, brutto: 0, einsatzStd: 0, zuschlaege: {},
+      };
     }
   }
   // n°282 : le Verlauf non plus n'ajoute plus de ligne ÜZ. Le n°229 en avait
@@ -552,7 +602,26 @@ export function mitAbzuegen(res, jeMa) {
     const aus = rundeBetrag(netto, modus);
     return { abzuege: abz, auszahlung: aus, rundung: rund2(aus - netto) };
   };
-  const rows = res.rows.map((A) => ({ ...A, ...zeile(A, rund2(map.get(A.name) || 0)) }));
+  // 03.09.2026, agents (banc « LOHNKERN · le nom qui porte l'argent ») —
+  // LA PORTE QUI RETIRE L'ARGENT DEMANDAIT PAR UNE ÉGALITÉ DE CHAÎNE NUE.
+  // Le n°321 a donné à la maison UNE autorité pour indexer un nom
+  // (`namensSchluessel`, parce qu'un `Map` ne pardonne ni une espace ni une
+  // casse) et l'a posée sur les deux portes de la carte du mois ; la porte qui
+  // vient APRÈS — celle-ci — faisait encore `map.get(A.name)`. Mesuré : un
+  // Vorschuss de 150 € saisi « MAX MUSTERMANN », statut `abgezogen` sur août,
+  // ne touchait pas la ligne « Max Mustermann » — `abzuege` 0,00 € et
+  // `auszahlung` 1000,00 € au lieu de 850,00 €, l'avance restant marquée
+  // RECOUVRÉE côté Antrag : versée deux fois. Les retenues sont donc repliées
+  // sous la clé AVANT d'être demandées. Deux écritures du même homme
+  // s'ADDITIONNENT au repli (deux Anträge, ou une avance + un carburant) —
+  // aucun euro ne se perd et aucun ne se compte deux fois.
+  const jeSchluessel = new Map();
+  for (const [n, betrag] of map) {
+    const k = namensSchluessel(n);
+    jeSchluessel.set(k, rund2((jeSchluessel.get(k) || 0) + (+betrag || 0)));
+  }
+  const abzugFuer = (A) => rund2(jeSchluessel.get(namensSchluessel(A && A.name)) || 0);
+  const rows = res.rows.map((A) => ({ ...A, ...zeile(A, abzugFuer(A)) }));
   const summeAbz = rund2(rows.reduce((s, A) => s + A.abzuege, 0));
   // Une seule autorité par centime : le total à virer est la SOMME des
   // virements, jamais un second arrondi du total.
@@ -650,8 +719,22 @@ export function datevZeilen(res, sd) {
     const pnr = ma.personalnr || ma.id || A.name;
     // n°102 : la Steuerklasse accompagne chaque ligne du Mitarbeiter.
     const stkl = ma.steuerklasse || "";
-    zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat, lohnart: 1000,
-      bezeichnung: "Grundlohn", stunden: +h2(A.netMin), betrag: rund2(A.grund) });
+    // « Un mois sans Einsatz écrit tout de même sa ligne Grundlohn à 0,00 € »
+    // (03.09.2026, agents · banc lohnkern-datev-summe). La règle du n°224 est
+    // écrite quatre lignes plus bas — « Pas de ligne à 0 € — un fichier relu
+    // ne porte pas de bruit » — et la ligne 1000, elle, s'en dispensait :
+    // mesuré sur un mois de pures absences payées (Urlaub 8 h · 160,00 €), le
+    // fichier remis au Steuerberater ouvrait par « 1000;Grundlohn;0.00;0.00 »
+    // devant la seule ligne qui portait de l'argent.
+    // On ne retire QUE le vide complet : dès qu'il y a un Einsatz, une heure
+    // ou un euro, la ligne reste — des heures sans Stundensatz (stunden > 0,
+    // betrag 0,00 €) sont un taux manquant qui doit se voir, pas du bruit.
+    const grundStd = +h2(A.netMin);
+    const grundEur = rund2(A.grund);
+    if (A.count || grundStd || grundEur) {
+      zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat, lohnart: 1000,
+        bezeichnung: "Grundlohn", stunden: grundStd, betrag: grundEur });
+    }
     // n°224 : les catégories PAYÉES sortent par la même porte, chacune sous
     // sa Lohnart. Pas de ligne à 0 € — un fichier relu ne porte pas de bruit.
     for (const [id, k] of Object.entries(A.katJe || {})) {

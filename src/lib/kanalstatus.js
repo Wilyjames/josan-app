@@ -71,6 +71,23 @@ const ZU = "CLOSED";
 // campagne qui veut savoir si le troisième chemin de données est vivant.
 const zustand = new Map();
 
+// 03.09.2026, agents — CE QUI A DEJA ETE DIT DE CE TROU-CI. « Dit une fois »
+// se jugeait sur le STATUT : or un cycle de reconnexion Phoenix ALTERNE
+// (CHANNEL_ERROR → CLOSED → CHANNEL_ERROR → …), donc le statut change a chaque
+// tour et la console reparlait a chaque tour — mesure : trois tours, six
+// lignes, exactement le bruit que la regle l.116-121 disait eviter. On retient
+// donc le FAIT dit (« abgewiesen », « geschlossen », « unbekannt:… »), pas le
+// statut : chaque fait se dit UNE fois par trou, et le retour (`SUBSCRIBED`)
+// rouvre le carnet. Le registre, lui, continue de tout compter.
+const gesagt = new Map();
+const fakt = (name, was) => {
+  let s = gesagt.get(name);
+  if (!s) { s = new Set(); gesagt.set(name, s); }
+  if (s.has(was)) return false;
+  s.add(was);
+  return true;
+};
+
 /** L'état connu d'un canal, ou de tous si `name` est omis. Sans effet de bord.
  *  Forme : { status, seit, wiederholungen, grund, jemalsVerbunden }. */
 export function kanalZustand(name) {
@@ -94,7 +111,7 @@ export function kanalAbsichtlichSchliessen(name) {
 }
 
 /** Remise à zéro — pour les bancs et la sortie d'usine, jamais pour l'app. */
-export function kanalRegisterLeeren() { zustand.clear(); }
+export function kanalRegisterLeeren() { zustand.clear(); gesagt.clear(); }
 
 /** Le rapporteur par défaut : la console, et rien d'autre.
  *  `fehler` va bien à `console.error` — c'est le canal de preuve que la
@@ -117,8 +134,13 @@ function konsolenMelder(stufe, text, detail) {
  * toutes les dix à vingt secondes, indéfiniment, et le serveur le refuse
  * autant de fois. Une ligne par tour noierait la console — le même défaut que
  * les 232 déconnexions du n°339, dans l'autre sens. Le registre compte les
- * répétitions (`wiederholungen`) pour qui veut les lire ; la console ne
- * reparle que lorsque le statut CHANGE.
+ * répétitions (`wiederholungen`) pour qui veut les lire ; la console, elle, ne
+ * dit chaque FAIT qu'une fois par trou.
+ *
+ * 03.09.2026, agents — la phrase disait « la console ne reparle que lorsque le
+ * statut CHANGE », et un cycle de reconnexion change de statut à chaque tour :
+ * trois tours mesurés, six lignes. Ce n'est donc plus le statut qui décide de
+ * parler, c'est le fait (`gesagt`, plus haut) ; le retour rouvre le carnet.
  *
  * @param name   le topic, tel que l'application le nomme
  * @param melder rapporteur (stufe, text, detail) — injectable pour les bancs
@@ -144,7 +166,12 @@ export function kanalStatusLeser(name, melder) {
       wiederholungen: 0,
       grund,
       jemalsVerbunden: vorher.jemalsVerbunden || st === VIVANT,
-      absichtlich: vorher.absichtlich,
+      // 03.09.2026, agents — LE DEMONTAGE N'EXCUSE QUE LE `CLOSED` QUI SUIT.
+      // Le drapeau se reportait sur n'importe quel statut : un demontage React
+      // suivi d'un REFUS laissait le drapeau arme, et la fermeture d'apres —
+      // que personne n'avait demandee — passait muette. Ce qu'on a demande,
+      // c'est une fermeture ; tout autre fait annule l'attente.
+      absichtlich: vorher.absichtlich && st === ZU,
     };
     zustand.set(name, neu);
 
@@ -153,23 +180,26 @@ export function kanalStatusLeser(name, melder) {
       // Un RETOUR après un refus en est un — c'est la fin d'un trou, et le
       // trou, lui, a été dit.
       if (vorher.status && vorher.status !== VIVANT) sagen("info", `${name} : wieder verbunden`, null);
-      neu.absichtlich = false;
+      gesagt.delete(name);        // le trou est refermé : le carnet rouvre
       return neu;
     }
 
     if (REFUS.includes(st)) {
-      sagen("fehler", `${name} : Kanal abgewiesen (${st}) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz`, grund);
+      if (fakt(name, "abgewiesen"))
+        sagen("fehler", `${name} : Kanal abgewiesen (${st}) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz`, grund);
       return neu;
     }
 
     if (st === ZU) {
       // Fermeture demandée par l'application : attendue, donc muette.
       if (neu.absichtlich) { neu.absichtlich = false; return neu; }
-      sagen("warnung", `${name} : Kanal geschlossen — Wiederverbindung läuft`, grund);
+      if (fakt(name, "geschlossen"))
+        sagen("warnung", `${name} : Kanal geschlossen — Wiederverbindung läuft`, grund);
       return neu;
     }
 
-    sagen("warnung", `${name} : unbekannter Kanalstatus (${st})`, grund);
+    if (fakt(name, "unbekannt:" + st))
+      sagen("warnung", `${name} : unbekannter Kanalstatus (${st})`, grund);
     return neu;
   };
 }

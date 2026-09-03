@@ -215,6 +215,23 @@ export function richtigstellungenZu(log, bezug, auchArchiv = null) {
     .sort((a, b) => String(b.ts).localeCompare(String(a.ts)));
 }
 
+/** 03.09.2026, agents (banc spur-verlauf-kern) — L'ARCHIVE RÉDUITE À CE QUI
+ *  PEUT PORTER UNE MARQUE : les rectifications, et les entrées qu'une
+ *  rectification vise. Le reste des archives — des milliers d'écritures
+ *  mortes, et plus aucune borne depuis que `ARCHIV_MAX` est devenu un seuil
+ *  d'alerte — n'a rien à faire dans la jointure. L'écran du plan la calcule
+ *  UNE fois et la partage entre ses quinze panneaux de jour. Aucune paire ne
+ *  peut s'y perdre : la cible est cherchée parmi les rectifications des DEUX
+ *  sources, quelle que soit celle où dort l'entrée d'origine.
+ *  Rend un tableau, jamais null. */
+export function richtigstellungsArchiv(archiv, vive = []) {
+  const arch = Array.isArray(archiv) ? archiv : [];
+  const ist = (e) => !!e && e.aktion === "eintrag_richtiggestellt";
+  const ziele = new Set([...(Array.isArray(vive) ? vive : []), ...arch]
+    .filter(ist).map((e) => e.ref && e.ref.korrigiert).filter(Boolean));
+  return arch.filter((e) => ist(e) || (e && ziele.has(e.id)));
+}
+
 /** 02.09.2026, agents — LA MÉMOIRE LONGUE DE LA RECTIFICATION.
  *  La marque d'écran (`RichtigstellungMarke.jsx`) ne lisait que la fenêtre
  *  vive : quinze jours d'exploitation suffisaient à faire disparaître une

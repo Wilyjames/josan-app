@@ -42,6 +42,19 @@
 //  SINGLE_SOURCE (deux réponses dans un même fichier à la question « cette
 //  Schicht existe-t-elle ? ») · LIFECYCLE (un storno laisse une trace qui
 //  gouverne encore).
+//
+//  ------------------------------------------------------------
+//  RÉPARÉ LE 03.09.2026 (K-1465). La question « cette Schicht existe-t-elle ? »
+//  a pris un nom — `zaehltAlsEinsatz` (nachweis.js) — et la répartition la lit
+//  comme les lignes du document la lisaient déjà. `nurBuero` vaut de nouveau
+//  true : UN seul document, le Nachweis Büro, portant les 16 h de bureau ET le
+//  jour d'Urlaub ; AZK immobile ; UNE page de PDF. Les quatre preuves ci-dessous
+//  se sont retournées (`it.fails` → `it`), et la MESURE d'origine — qui
+//  épinglait `hatBeides === true` — dit maintenant la vérité mesurée après la
+//  réparation. Les chiffres de l'état disparu (Soll 168 · Ist 8 · Abbau 160 ·
+//  AZK NEU −160, deux pages) restent écrits ci-dessus : c'est ce qui a été
+//  mesuré le 02.09, et une des preuves les garde sous les yeux pour montrer
+//  QUEL document a cessé d'être fabriqué.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { normSd, statusWirkung } from "../../../lib/lohn.js";
@@ -74,50 +87,59 @@ describe("R02 · une Schicht STORNIERTE décide encore de quel document le Mitar
   const mit = aufteilungMit([STORNIERT]);
   const ohne = aufteilungMit([]);
 
-  it("MESURE — les autres portes du fichier, elles, la tiennent pour inexistante", () => {
-    // La ligne : le Nachweis ne l'imprime pas (nachweis.js:211).
+  it("MESURE — toutes les portes du fichier la tiennent pour inexistante", () => {
+    // La ligne : le Nachweis ne l'imprime pas (nachweis.js#nachweisMonat).
     const n = nachweisMonat({ monat: MONAT, name: "P-R02-STORNO", sd: SD,
       einsaetze: [STORNIERT], kategorien: [] });
     expect(n.zeilen, "storniert : aucune ligne").toHaveLength(0);
-    // Le calendrier des fériés : elle ne vaut pas « travaillé » (nachweis.js:719).
+    // Le calendrier des fériés : elle ne vaut pas « travaillé » (einsatzTageVon).
     expect(einsatzTageVon([STORNIERT], "P-R02-STORNO", MONAT).size).toBe(0);
-    // …et la répartition, elle, la compte : c'est là que les deux réponses divergent.
+    // …et la répartition, DEPUIS LE 03.09 (K-1465), répond comme elles : la
+    // Schicht annulée ne fait plus diverger le document. Jusque-là cette même
+    // ligne épinglait `mit.hatBeides === true` — l'écran ouvrait deux onglets.
     expect(ohne.nurBuero, "sans la Schicht annulée : UN seul document").toBe(true);
-    expect(mit.hatBeides, "avec elle : l'écran ouvre deux onglets").toBe(true);
+    expect(mit.hatBeides, "avec elle : toujours UN seul document").toBe(false);
+    expect(mit.nurBuero).toBe(true);
   });
 
-  it.fails("DÉFAUT — une Schicht annulée fabrique un Nachweis Baustelle", () => {
+  it("RÉPARÉ — une Schicht annulée ne fabrique plus de Nachweis Baustelle", () => {
     // Entrée (55) : seul storniert est exclu. Il ne peut pas, en même temps,
     // décider de la structure du document officiel.
     expect(mit.nurBuero).toBe(ohne.nurBuero);
   });
 
-  it.fails("DÉFAUT — le jour d'Urlaub quitte le document que l'homme reçoit", () => {
-    // Sans la Schicht annulée, l'Urlaub voyage AVEC les jours Büro (nachweis.js:486).
+  it("RÉPARÉ — le jour d'Urlaub reste sur le document que l'homme reçoit", () => {
+    // Sans la Schicht annulée, l'Urlaub voyage AVEC les jours Büro
+    // (nachweis.js#nachweisAufteilung, la règle du `nurBuero`).
     expect(ohne.bueroKategorien.map((k) => k.kuerzel).sort())
       .toEqual(["Büro", "Büro", "Urlaub"]);
-    // Avec elle, il est arraché au document Büro et posé sur un Nachweis
-    // Baustelle qui ne porte aucune heure de chantier.
+    // Avec elle, il ne lui est plus arraché : le 02.09 il partait sur un
+    // Nachweis Baustelle qui ne portait aucune heure de chantier.
     expect(mit.bueroKategorien.map((k) => k.kuerzel).sort())
       .toEqual(ohne.bueroKategorien.map((k) => k.kuerzel).sort());
   });
 
-  it.fails("DÉFAUT (l'argent du temps) — 160 h de compte-temps nées d'un storno", () => {
-    // Le document fabriqué : Ist 8 h (le seul Urlaub) contre Soll 168 h.
+  it("RÉPARÉ (l'argent du temps) — plus aucun compte-temps ne naît d'un storno", () => {
+    // Le document que l'homme reçoit désormais : Büro seul, sans Soll propre.
+    // On le construit comme la série le construit (`nachweisReihe` : le compte
+    // du bureau ne connaît aucun Einsatz).
+    const nBuero = nachweisMonat({ monat: MONAT, name: "P-R02-STORNO", sd: SD,
+      einsaetze: [], kategorien: mit.bueroKategorien, sollStunden: null,
+      ohneEigenenSoll: ohneEigenenSollFuer("buero", null) });
+    expect(nBuero.azk.neu, "le compte ne bouge pas").toBe(0);
+    expect(nBuero.azk.abbau).toBe(0);
+    // Ce que valait le document FABRIQUÉ par la répartition d'avant — Ist 8 h
+    // (le seul Urlaub) contre les 168 h du contrat de CHANTIER. Le calcul n'a
+    // pas changé : c'est le document lui-même qui n'est plus construit.
     const nBaustelle = nachweisMonat({ monat: MONAT, name: "P-R02-STORNO", sd: SD,
       einsaetze: [STORNIERT], kategorien: mit.baustelleKategorien });
-    // Le document juste : Büro seul, sans Soll propre → le compte ne bouge pas.
-    const nBuero = nachweisMonat({ monat: MONAT, name: "P-R02-STORNO", sd: SD,
-      einsaetze: [], kategorien: ohne.bueroKategorien, sollStunden: null,
-      ohneEigenenSoll: ohneEigenenSollFuer("buero", null) });
-    expect(nBaustelle.azk.abbau, "la mesure : 168 − 8").toBe(160);
+    expect(nBaustelle.azk.abbau, "la mesure du 02.09 : 168 − 8").toBe(160);
     expect(nBaustelle.azk.neu).toBe(-160);
-    expect(nBuero.azk.neu, "le compte juste ne bouge pas").toBe(0);
-    // Le compte-temps du chantier ne doit rien à une Schicht annulée.
-    expect(nBaustelle.azk.neu).toBe(nBuero.azk.neu);
+    // …et c'est là tout le sujet : ce document n'existe plus.
+    expect(mit.nurBuero, "aucun Nachweis Baustelle à ouvrir").toBe(true);
   });
 
-  it.fails("DÉFAUT (la série PDF) — deux pages au lieu d'une, pour le même mois", () => {
+  it("RÉPARÉ (la série PDF) — une seule page pour le même mois", () => {
     const reihe = nachweisReihe({ name: "P-R02-STORNO", sd: SD, einsaetze: [STORNIERT],
       kategorienVon: (m) => (m === MONAT ? KATEGORIEN : []), merk: {}, maId: "m1",
       monate: [MONAT] });

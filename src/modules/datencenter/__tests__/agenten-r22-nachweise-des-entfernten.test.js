@@ -70,6 +70,9 @@ describe("R22 · garde-fou du banc — la forme lue est bien celle qui est écri
 //  comme s'il s'agissait d'une personne, et une recherche par auteur
 //  (« Disposition ») ne ramène jamais la pièce. Le champ ne se trompe pas
 //  d'homme : il n'en met aucun.
+//
+//  ÉTAT DEPUIS LE 02.09.2026 — RÉPARÉ (logic.js § 8) : `wer: q.von || ""`.
+//  Les deux tests ci-dessous ne dénoncent plus, ils épinglent.
 // ------------------------------------------------------------
 describe("R22 · A9 — la colonne « Wer » nomme quelqu'un", () => {
   it("l'auteur existe bien dans la source (état constaté)", () => {
@@ -100,6 +103,9 @@ describe("R22 · A9 — la colonne « Wer » nomme quelqu'un", () => {
 //  derrière des pièces de 2024, et l'aperçu affiche une date vide. Le
 //  Nachweis porte pourtant une date utile — son `ablauf`, celle qui décide
 //  s'il est encore valable.
+//
+//  ÉTAT DEPUIS LE 02.09.2026 — RÉPARÉ (logic.js § 8) :
+//  `datum: q.erstellt || q.ablauf` (Q40, décision de Wilfrid « bug franc »).
 // ------------------------------------------------------------
 describe("R22 · A12 — un document du centre porte une date", () => {
   it("le Nachweis a une date", () => {
@@ -135,6 +141,17 @@ describe("R22 · A12 — un document du centre porte une date", () => {
 //  plus personne, et l'écran qui pourrait l'effacer n'affiche plus jamais
 //  cette personne dans son sélecteur. Invisible à l'endroit où on
 //  l'effacerait, visible à l'endroit où on ne peut rien en faire.
+//
+//  CE QUI A CHANGÉ, EN DEUX GESTES ET DEUX DATES.
+//  · 02.09.2026, chez la Verwaltung : `mitarbeiterEntfernt` archive aussi les
+//    Nachweise (`nachweiseArchivieren` — `deletedAt` + `archiviertGrund`, une
+//    ligne de Verlauf par pièce). La cascade nomme enfin `state:qualis`.
+//  · 03.09.2026, ICI, dans le centre (logic.js § 8) : le drapeau posé par cette
+//    cascade était ÉCRIT mais pas LU — la pièce archivée restait affichée dans
+//    « Mitarbeiter-Dokumente ». Le § 8 saute désormais un `deletedAt`, comme le
+//    § 6 le fait des maDokumente depuis le n°430. Et tant qu'un Nachweis reste,
+//    il porte son homme : `bezug` le nomme quand les Stammdaten le connaissent,
+//    `herkunft.maId` garde la clé dans tous les cas.
 // ------------------------------------------------------------
 describe("R22 · A10 — le retrait atteint TOUTES les tables qui portent l'homme", () => {
   it("le geste de retrait ne touche aujourd'hui qu'une table (état constaté)", () => {
@@ -158,11 +175,39 @@ describe("R22 · A10 — le retrait atteint TOUTES les tables qui portent l'homm
       .toMatch(/mitarbeiterEntfernt[\s\S]{0,1200}qualis/);
   });
 
-  it.fails("… et tant qu'ils restent, ils nomment au moins leur porteur", () => {
+  // 03.09.2026 — RÉPARÉ dans ce module (datencenter/logic.js § 8) : `maId` était
+  // la seule trace de l'homme dans un Nachweis, et le document du centre ne la
+  // reprenait nulle part — ni bezug, ni wer, ni herkunft. Elle vit maintenant
+  // dans `herkunft.maId`, quoi que disent les Stammdaten.
+  it("… et tant qu'ils restent, ils nomment au moins leur porteur", () => {
     const d = sammleDokumente(einNachweis());
-    // `maId` est la seule trace de l'homme dans le Nachweis, et le document
-    // du centre ne la reprend nulle part : ni bezug, ni wer, ni herkunft.
+    // Stammdaten absents : la Zuordnung retombe sur la désignation de la pièce
+    // — mais la clé de l'homme, elle, n'est plus perdue à l'agrégation.
     expect(d[0].bezug).toBe("Sehtest G25");
     expect(JSON.stringify(d[0]), "maId perdu à l'agrégation").toContain("fv4sfx5");
+    expect(d[0].herkunft.maId).toBe("fv4sfx5");
+  });
+
+  it("avec les Stammdaten, la Zuordnung nomme l'homme — et le chercher ramène son G25", () => {
+    const d = sammleDokumente({
+      ...einNachweis(),
+      mitarbeiter: [{ id: "fv4sfx5", name: "Hans Müller" }],
+    });
+    expect(d[0].bezug).toBe("Hans Müller · Sehtest G25");
+    // `filtereDokumente` ne lit que name/bezug/wer/label : sans le nom dans
+    // `bezug`, chercher l'homme ne ramenait jamais son Nachweis.
+    expect(filtereDokumente(d, { suche: "Hans Müller" })).toHaveLength(1);
+    expect(filtereDokumente(d, { suche: "Sehtest" })).toHaveLength(1);
+  });
+
+  it("un Nachweis archivé par le retrait quitte le centre, comme un maDokument", () => {
+    // La forme EXACTE que pose la cascade — verbatim verwaltung/repository.js.
+    expect(VERWALTUNG_REPO)
+      .toContain('{ ...q, deletedAt: jetzt, archiviertGrund: "mitarbeiter_entfernt" }');
+    const q = einNachweis().qualis[0];
+    const d = sammleDokumente({
+      qualis: [{ ...q, deletedAt: "2026-09-02T22:10:00Z", archiviertGrund: "mitarbeiter_entfernt" }],
+    });
+    expect(d, "archivé chez la Verwaltung, encore affiché au centre").toHaveLength(0);
   });
 });

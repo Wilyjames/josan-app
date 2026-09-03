@@ -10,29 +10,50 @@
 //  d'écriture (`urlaubSpeichern`, `urlaubVerbuchen`, `urlaubStornieren`) et on
 //  demande au journal ce qu'il en sait.
 //
-//  CE QUI EST MESURÉ ICI, jamais supposé :
-//   ① la correction MANUELLE du compteur (Anspruch / Genommen / Übertrag) —
-//     l'écran ne passe aucun `akteur` (VerwaltungBereich.jsx l.717-726) et le
-//     repository n'écrit ni `herkunftFelder` ni ligne au Verlauf
-//     (repository.js l.492-500). Des jours de congé — donc de l'argent —
-//     changent de valeur sans un nom et sans un retour possible.
-//   ② l'approbation et le storno déplacent `genommen` sans une ligne au
-//     journal, alors que la Vorlage d'à côté (`urlaubVorlageSetzen`, l.588)
-//     en écrit une pour un simple fichier.
+//  CE QUI ÉTAIT MESURÉ ICI, jamais supposé — ET CE QU'IL EN EST AUJOURD'HUI.
+//  03.09.2026, agent de réparation R04 : les sept mesures ont été relues UNE À
+//  UNE contre les sources. Six sont RÉPARÉES (le code porte la correction, la
+//  preuve est retournée) ; la septième a été TRANCHÉE PAR WILFRID et posée,
+//  mais elle laisse une poche que personne n'ouvre — voir ⑦bis.
+//   ① la correction MANUELLE du compteur (Anspruch / Genommen / Übertrag)
+//     n'avait ni nom ni retour : l'écran ne passait aucun `akteur` et le
+//     repository n'écrivait ni `herkunftFelder` ni ligne au Verlauf.
+//     RÉPARÉ — VerwaltungBereich.jsx l.723-733 lit `verlaufAkteur()` et le
+//     passe en 3ᵉ argument ; repository.js l.528-568 pose `herkunftFelder(wer)`
+//     et une `spure({ aktion: "urlaubkonto_korrigiert" })` avec vorher/nachher.
+//   ② l'approbation et le storno déplaçaient `genommen` sans une ligne au
+//     journal, alors que la Vorlage d'à côté (`urlaubVorlageSetzen`, l.671)
+//     en écrit une pour un simple fichier. RÉPARÉ — repository.js l.612
+//     (`urlaub_verbucht`) et l.769 (`urlaub_storniert`).
 //   ③ le Verfall du 30.03 (Wortlaut 144) — MESURE RETIRÉE le 02.09.2026
 //     (décision de Wilfrid, les 245) : les deux bords annoncés ici (un compte
 //     sans `jahr` dont le report ne périrait jamais ; un compte resté sur
 //     l'année d'avant dont le report mourrait au 1er janvier) n'ont pas de
 //     porte dans le code. Le bloc ③ ci-dessous les rejoue en bancs SAINS qui
 //     fixent le comportement juste — il n'y a rien à corriger.
-//   ④ la demande de libération à l'Einsatzleitung (Wortlaut 33) survit au
-//     storno du congé qui l'a fait naître : personne ne l'efface jamais.
-//   ⑤ le message de l'écran promet « Tage zurückgebucht » avant que le storno
-//     ait rendu quoi que ce soit, et l'échec d'écriture ne va qu'à la console.
-//   ⑥ `urlaubFehler` répond « ne doivent pas être négatives » à une saisie qui
-//     n'est pas un nombre — « 12,5 », la virgule allemande.
-//   ⑦ un congé à cheval sur le 31.12 se décompte ENTIÈREMENT sur le compte de
-//     l'année en cours (A5/A12 : « absence à cheval sur l'année »).
+//   ④ la demande de libération à l'Einsatzleitung (Wortlaut 33) survivait au
+//     storno du congé qui l'a fait naître. RÉPARÉ — repository.js l.756-763 :
+//     elle n'est pas EFFACÉE (n°158 : rien ne disparaît en silence), elle passe
+//     à « hinfaellig », sort des « offen », et le Verlauf dit pourquoi.
+//   ⑤ le message de l'écran promettait « Tage zurückgebucht » avant que le
+//     storno ait rendu quoi que ce soit, et l'échec d'écriture n'allait qu'à la
+//     console. RÉPARÉ — App.jsx l.5524-5528 : le storno part d'abord, la phrase
+//     ne dit que ce qui a été rendu ; l.5372 et l.5526 toastent l'échec.
+//   ⑥ `urlaubFehler` répondait « ne doivent pas être négatives » à une saisie
+//     qui n'est pas un nombre — « 12,5 », la virgule allemande. RÉPARÉ —
+//     logic.js l.720 nomme le vrai empêchement AVANT de parler de signe.
+//   ⑦ un congé à cheval sur le 31.12 se décomptait ENTIÈREMENT sur le compte
+//     de l'année en cours (A5/A12). RÈGLE TRANCHÉE PAR WILFRID (02.09, les
+//     245) : on COUPE AU 31.12. RÉPARÉ — repository.js l.588-608.
+//   ⑦bis — CE QUE LA COUPE A LAISSÉ OUVERT, mesuré le 03.09.2026 : les jours
+//     de l'autre année sont mis de côté dans `konto.genommenJahre` « prêts à
+//     être repris quand le compte passera à cette année-là » (repository.js
+//     l.593-595). Or RIEN ne les reprend : `genommenJahre` n'est écrit qu'en
+//     l.606 et l.745, et AUCUNE lecture n'existe dans tout `src/` — ni
+//     `urlaubRest` (logic.js l.440-451), ni un passage d'année. Six jours de
+//     congé pris restent donc invisibles au solde. C'est de l'argent et c'est
+//     une règle de passage d'année que personne n'a tranchée : la preuve reste
+//     en `it.fails` et la question part à Wilfrid avec ses chiffres.
 //
 //  Les `it.fails` PASSENT tant que le défaut vit ; ils rougiront le jour de la
 //  réparation, et ce jour-là on les retourne en `it`.
@@ -69,29 +90,33 @@ describe("R04 · A13 — la correction manuelle du compteur d'Urlaub", () => {
     expect(k.uebertrag).toBe(2);
   });
 
-  it("n227 — le compte bouge SANS un humain : aucun nom n'est écrit sur le dossier", async () => {
+  it("RÉPARÉ n227 — le compte ne bouge plus sans un humain : la correction est signée", async () => {
     // Scénario : la Verwaltung ouvre la fiche de P-R04-KORR et ramène
     // « Genommen » de 3 à 0 (trois jours de congé rendus à la main).
     await verwaltungRepository.urlaubSpeichern("P-R04-KORR", { anspruch: 24, genommen: 3, uebertrag: 0, jahr: 2026 });
     const k = await verwaltungRepository.urlaubSpeichern("P-R04-KORR", { anspruch: 24, genommen: 0, uebertrag: 0, jahr: 2026 });
-    // `urlaubVerbuchen` et `urlaubStornieren` posent `herkunftFelder(akteur)`.
-    // `urlaubSpeichern` — la seule porte VRAIMENT manuelle — n'en pose aucun.
+    // `urlaubVerbuchen` et `urlaubStornieren` posaient déjà `herkunftFelder(akteur)` ;
+    // 02.09.2026 — `urlaubSpeichern`, la seule porte VRAIMENT manuelle, en pose
+    // un à son tour (repository.js l.552-559), avec repli sur `verlaufAkteur()`
+    // puis « Verwaltung » : aucune écriture ne peut plus rester anonyme.
     const nom = k.akteur || k.wer || k.zugeordnetVon || null;
-    expect(nom, "n227 : trois jours rendus à la main, et personne ne les signe").toBeTruthy();
+    expect(nom, "n227 : trois jours rendus à la main, et quelqu'un les signe").toBeTruthy();
   });
 
-  it("n210/n228 — et le Verlauf n'en sait rien : la correction n'a pas de chemin de retour", async () => {
+  it("RÉPARÉ n210/n228 — le Verlauf le sait : la correction a son chemin de retour", async () => {
     await verwaltungRepository.urlaubSpeichern("P-R04-SPUR", { anspruch: 24, genommen: 12, uebertrag: 0, jahr: 2026 });
     await verwaltungRepository.urlaubSpeichern("P-R04-SPUR", { anspruch: 24, genommen: 0, uebertrag: 0, jahr: 2026 });
     const spuren = await spurenFuer("P-R04-SPUR");
-    expect(spuren.length, "n210 : douze jours de congé effacés, zéro ligne au journal").toBeGreaterThan(0);
+    expect(spuren.length, "n210 : douze jours de congé effacés, et le journal le dit").toBeGreaterThan(0);
   });
 
-  it("KETTE — l'écran n'a même pas de quoi nommer l'humain : il n'envoie pas d'akteur", () => {
-    // VerwaltungBereich.jsx l.717-726 : `vw.urlaubSpeichern(maId, { anspruch,
-    // genommen, uebertrag, jahr })` — quatre chiffres, pas un nom. Le module
-    // sait pourtant le lire (`verlaufAkteur()` est utilisé trois lignes plus
-    // haut pour le Verfall).
+  it("KETTE RÉPARÉ — l'écran nomme l'humain : il envoie un akteur", () => {
+    // AVANT (mesure du 02.09) — VerwaltungBereich.jsx : `vw.urlaubSpeichern(maId,
+    // { anspruch, genommen, uebertrag, jahr })` — quatre chiffres, pas un nom,
+    // alors que le module savait déjà le lire (`verlaufAkteur()` sert au Verfall
+    // quelques lignes plus haut).
+    // MAINTENANT — l.723-733 : `const akteur = (verlaufAkteur() && …name) || null`
+    // puis `vw.urlaubSpeichern(maId, {…}, akteur)`.
     const bloc = JSX.slice(JSX.indexOf("const speichern = async (maId)"), JSX.indexOf("const speichern = async (maId)") + 500);
     expect(bloc, "l'appel de sauvegarde ne porte aucun akteur").toMatch(/akteur/);
   });
@@ -112,13 +137,13 @@ describe("R04 · A13 — l'approbation et le storno face au Verlauf", () => {
     expect(s.konto.genommen).toBe(0);
   });
 
-  it("n210 — cinq jours débités puis rendus, et le Verlauf n'a pas une ligne", async () => {
+  it("RÉPARÉ n210 — cinq jours débités puis rendus, et le Verlauf porte les deux lignes", async () => {
     await verwaltungRepository.urlaubVerbuchen({
       maId: "P-R04-VERB2", antragId: "A-R04-2", von: "2026-06-01", bis: "2026-06-05", akteur: "Verwaltung",
     });
     await verwaltungRepository.urlaubStornieren({ maId: "P-R04-VERB2", antragId: "A-R04-2", akteur: "Verwaltung" });
     const spuren = await spurenFuer("P-R04-VERB2");
-    expect(spuren.length, "deux mouvements de compteur, zéro ligne — la Vorlage d'à côté en écrit une pour un fichier")
+    expect(spuren.length, "deux mouvements de compteur, deux lignes — comme la Vorlage d'à côté pour un simple fichier")
       .toBeGreaterThanOrEqual(2);
   });
 
@@ -216,10 +241,12 @@ describe("R04 · A10 — orphelins et cascades autour du congé", () => {
     expect(offen[0].status).toBe("offen");
   });
 
-  it("le congé est annulé, et l'Einsatzleitung continue de devoir libérer un congé qui n'existe plus", async () => {
+  it("RÉPARÉ — le congé annulé retire sa demande de la file de l'Einsatzleitung", async () => {
     // Scénario complet : Urlaub approuvé 01–05.06, deux Schichten touchées →
     // demande de libération « offen ». Le Mitarbeiter annule, la Verwaltung
     // storne : les jours reviennent au compte…
+    // 02.09.2026 — …et la file l'apprend enfin (repository.js l.756-763) : la
+    // demande passe à « hinfaellig », elle n'est PAS effacée (n°158).
     await verwaltungRepository.urlaubVerbuchen({
       maId: "P-R04-ORPH2", antragId: "A-R04-ORPH2", von: "2026-06-01", bis: "2026-06-05", akteur: "Verwaltung",
     });
@@ -231,13 +258,20 @@ describe("R04 · A10 — orphelins et cascades autour du congé", () => {
       maId: "P-R04-ORPH2", antragId: "A-R04-ORPH2", akteur: "Verwaltung",
     });
     expect(zurueck.tage).toBe(5);   // le compte, lui, est juste
-    // …mais la file de l'Einsatzleitung, elle, ne l'apprend jamais.
     const nachher = (await verwaltungRepository.einsatzFreigaben())
       .filter((f) => f.antragId === "A-R04-ORPH2" && f.status === "offen");
-    expect(nachher, "une décision réclamée sur un congé annulé — la file ne peut que grandir").toHaveLength(0);
+    expect(nachher, "plus aucune décision réclamée sur un congé qui n'existe plus").toHaveLength(0);
+    // n°158 — et elle est toujours LÀ, avec son motif : sortie de la file,
+    // pas effacée de l'histoire.
+    const alle = (await verwaltungRepository.einsatzFreigaben()).filter((f) => f.antragId === "A-R04-ORPH2");
+    expect(alle, "la demande reste consultable").toHaveLength(1);
+    expect(alle[0].status).toBe("hinfaellig");
+    expect(alle[0].grund, "et elle dit pourquoi elle est tombée").toBeTruthy();
   });
 
-  it("mesure de contrôle : rien, nulle part, n'efface une entrée de `urlaubFreigaben`", () => {
+  it("mesure de contrôle : la sortie de file n'est pas un effacement — rien ne `delete` une entrée", () => {
+    // n°158 : la réparation du 02.09 change le STATUT, elle ne supprime pas la
+    // ligne. Ce contrôle garde cette porte fermée.
     expect(REPO).toMatch(/urlaubFreigaben/);
     expect(REPO, "aucun delete sur la file des libérations").not.toMatch(/delete\s+[^\n]*urlaubFreigaben/);
   });
@@ -247,11 +281,13 @@ describe("R04 · A10 — orphelins et cascades autour du congé", () => {
 //  ⑤ LE MESSAGE QUI PROMET AVANT DE SAVOIR
 // ============================================================
 describe("R04 · A7 — le refus d'écriture doit se dire", () => {
-  it("KETTE — l'écran annonce « Tage zurückgebucht » AVANT que le storno ait rendu un jour", () => {
-    // App.jsx l.5307 : le toast est émis dans `setStatus`, juste après
-    // `setAntraege`, alors que `urlaubStornieren` n'est appelé QUE vingt lignes
-    // plus bas (l.5329) et qu'il rend `{ tage: 0 }` quand aucune entrée n'a
-    // jamais été décomptée (repository.js l.628).
+  it("KETTE RÉPARÉ — l'écran n'annonce « Tage zurückgebucht » qu'APRÈS le verdict du storno", () => {
+    // AVANT (mesure du 02.09) — App.jsx : le toast était émis dans `setStatus`
+    // juste après `setAntraege`, alors que `urlaubStornieren` n'était appelé que
+    // vingt lignes plus bas et qu'il rend `{ tage: 0 }` quand aucune entrée n'a
+    // jamais été décomptée (repository.js l.717-718).
+    // MAINTENANT — l.5524-5528 : le storno part D'ABORD, on attend son verdict,
+    // et la phrase distingue trois cas (n jours rendus / 0 rendu / rien changé).
     // 02.09.2026, agents — assertion ajustée à la réparation : on cherche
     // désormais l'APPEL (`verwaltungRepository.urlaubStornieren`) et non le
     // simple mot, car un COMMENTAIRE plus bas dans l'écran nomme encore la
@@ -265,10 +301,12 @@ describe("R04 · A7 — le refus d'écriture doit se dire", () => {
     expect(j, "la promesse est faite APRÈS que le retour soit connu").toBe(-1);
   });
 
-  it("KETTE — l'échec d'écriture du compteur ne va qu'à la console : l'écran n'en dit rien", () => {
-    // App.jsx l.5172 et l.5330 : `.catch(e=>console.warn("[urlaub] …", e))`.
-    // Hors ligne, ou sur un 401, le congé est approuvé à l'écran et le compte
-    // n'a pas bougé — sans un mot. A7 : « le refus d'écriture se dit ».
+  it("KETTE RÉPARÉ — l'échec d'écriture du compteur atteint l'humain, pas seulement la console", () => {
+    // AVANT (mesure du 02.09) — App.jsx : `.catch(e=>console.warn("[urlaub] …", e))`
+    // et rien d'autre. Hors ligne, ou sur un 401, le congé était approuvé à
+    // l'écran et le compte n'avait pas bougé — sans un mot.
+    // MAINTENANT — l.5372 et l.5526 : le `console.warn` est doublé d'un
+    // `toast(…, "err")` qui NOMME ce qui n'a pas eu lieu. A7 tenu.
     for (const m of ["[urlaub] Verbuchung", "[urlaub] Storno"]) {
       const i = APP.indexOf(m);
       const zeile = APP.slice(APP.lastIndexOf("\n", i) + 1, APP.indexOf("\n", i));
@@ -287,17 +325,24 @@ describe("R04 · A5 — ce que `urlaubFehler` répond aux bords", () => {
     expect(urlaubFehler({ anspruch: 0, genommen: 0, uebertrag: 0 })).toBeNull();
   });
 
-  it("« 12,5 » — la virgule allemande — se fait refuser pour une raison FAUSSE", () => {
-    // logic.js l.667 : `!(+v >= 0)` — `+"12,5"` vaut NaN, et NaN >= 0 est faux.
-    // La saisie n'est pas négative : elle n'est pas un nombre. On dit à la
-    // Verwaltung de retirer un signe moins qu'elle n'a jamais tapé.
+  it("RÉPARÉ — « 12,5 », la virgule allemande, se fait refuser pour la VRAIE raison", () => {
+    // AVANT (mesure du 02.09) — logic.js : `!(+v >= 0)` seul. `+"12,5"` vaut NaN
+    // et `NaN >= 0` est faux : on demandait à la Verwaltung de retirer un signe
+    // moins qu'elle n'avait jamais tapé, et le mensonge partait dans les six
+    // langues. MAINTENANT — l.720 : `Number.isFinite(+v)` passe en premier et
+    // nomme l'empêchement ; l.721 ne parle de signe que pour un vrai négatif.
     const f = urlaubFehler({ genommen: "12,5" });
     expect(f, "un message d'erreur qui nomme le vrai empêchement").not.toBe("Werte dürfen nicht negativ sein");
+    expect(f, "et qui refuse tout de même la saisie").toBeTruthy();
+    expect(f, "en disant quoi faire : un point, pas une virgule").toMatch(/Komma|Zahl/);
   });
 });
 
 // ============================================================
-//  ⑦ LE CONGÉ À CHEVAL SUR L'ANNÉE — RÈGLE MÉTIER, WILFRID TRANCHE
+//  ⑦ LE CONGÉ À CHEVAL SUR L'ANNÉE — RÈGLE TRANCHÉE PAR WILFRID : ON COUPE
+//    AU 31.12. Le droit de l'année du compte ne porte que SES jours ; les
+//    autres partent dans `konto.genommenJahre` (repository.js l.588-608).
+//    ⑦bis mesure ce que cette poche est devenue.
 // ============================================================
 describe("R04 · A12 — une absence à cheval sur le 31.12", () => {
   it("mesure de contrôle : les jours ouvrés des deux années sont bien comptés", async () => {
@@ -308,15 +353,47 @@ describe("R04 · A12 — une absence à cheval sur le 31.12", () => {
     expect(r.tage).toBe(10);
   });
 
-  it("RÈGLE MÉTIER — les six jours de janvier sont débités du droit de 2026", async () => {
+  it("RÉPARÉ (règle de Wilfrid) — le droit 2026 ne porte que ses quatre jours de décembre", async () => {
     // `urlaubKonto[maId]` est UN seul enregistrement : `jahr` n'est qu'une
-    // étiquette, jamais une clé. Un congé du 28.12.2026 au 08.01.2027 retire
-    // ses dix jours du droit 2026, dont six qui appartiennent à 2027.
-    // Qui décide (droit de l'année de la demande, ou de l'année du jour) est
-    // une question de RÈGLE : elle est notée, pas tranchée ici.
+    // étiquette, jamais une clé. Un congé du 28.12.2026 au 08.01.2027 retirait
+    // ses DIX jours du droit 2026, dont six qui appartiennent à 2027.
+    // 02.09.2026 — RÈGLE TRANCHÉE : on coupe au 31.12. Les six jours de
+    // janvier quittent le droit du compte et attendent dans `genommenJahre`.
     const r = await verwaltungRepository.urlaubVerbuchen({
       maId: "P-R04-JAHR2", antragId: "A-R04-JAHR2", von: "2026-12-28", bis: "2027-01-08", akteur: "Verwaltung",
     });
-    expect(r.konto.genommen, "le droit 2026 ne doit porter que ses quatre jours de décembre").toBe(4);
+    expect(r.konto.genommen, "le droit 2026 ne porte que ses quatre jours de décembre").toBe(4);
+    expect(r.konto.genommenJahre, "et les six de janvier sont mis de côté, pas perdus").toEqual({ 2027: 6 });
+    // et le storno rend chaque jour à SON année.
+    const s = await verwaltungRepository.urlaubStornieren({
+      maId: "P-R04-JAHR2", antragId: "A-R04-JAHR2", akteur: "Verwaltung",
+    });
+    expect(s.konto.genommen, "les quatre de décembre reviennent au droit 2026").toBe(0);
+    expect(s.konto.genommenJahre, "et la poche 2027 se vide d'autant").toEqual({ 2027: 0 });
+  });
+
+  // ⑦bis — 03.09.2026, agent R04. LA POCHE QUE PERSONNE N'OUVRE.
+  // La coupe au 31.12 est juste, mais elle déplace six jours PRIS dans un
+  // champ que rien ne lit : `genommenJahre` n'apparaît qu'en écriture
+  // (repository.js l.599/606 et l.735/745) et AUCUNE lecture n'existe dans
+  // tout `src/` — ni `urlaubRest` (logic.js l.440-451), ni un passage
+  // d'année, ni un écran. Le Mitarbeiter a pris 10 jours ; son solde affiché
+  // en dit 20 sur 24 en 2026, puis 24 sur 24 en 2027. C'est de l'argent, et
+  // la règle du passage d'année n'est pas tranchée : la preuve reste debout
+  // et la question part à Wilfrid avec ses chiffres. NE PAS retourner ce
+  // `it.fails` sans sa réponse.
+  it.fails("DÉFAUT — les six jours mis de côté n'atteignent jamais le solde de 2027", async () => {
+    const r = await verwaltungRepository.urlaubVerbuchen({
+      maId: "P-R04-JAHR3", antragId: "A-R04-JAHR3", von: "2026-12-28", bis: "2027-01-08", akteur: "Verwaltung",
+    });
+    expect(r.tage, "dix jours ouvrés réellement pris").toBe(10);
+    expect(r.konto.genommenJahre).toEqual({ 2027: 6 });
+    // La Verwaltung fait passer la fiche à 2027 — la seule porte manuelle.
+    const k2027 = await verwaltungRepository.urlaubSpeichern("P-R04-JAHR3",
+      { anspruch: 24, genommen: 0, uebertrag: 0, jahr: 2027 }, "Verwaltung");
+    expect(k2027.genommenJahre, "la poche a survécu à la bascule d'année").toEqual({ 2027: 6 });
+    // …et voilà ce qui manque : personne ne la reprend.
+    expect(urlaubRest(k2027, new Date("2027-02-02T09:00:00")),
+      "six jours de janvier déjà pris : le solde 2027 devrait être 18, pas 24").toBe(18);
   });
 });

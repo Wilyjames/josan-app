@@ -221,6 +221,18 @@ const kv = {
       !(e.mitarbeiterId === mitarbeiterId && e.refId === refId && (!quelle || e.quelle === quelle)));
     const entfernt = S.bewertungEreignisse.length - bleibt.length;
     if (entfernt) await sSet(NOTATION_KEY, { ...S, bewertungEreignisse: bleibt });
+    // 03.09.2026 — banc SPUR (A10). Reprendre un malus REMONTE une note. Sans
+    // trace, la note change sans que personne puisse dire pourquoi — le tort
+    // même que `schuldEntscheiden` a déjà réparé (§1 : ancien → nouveau).
+    // Rien n'a bougé ⇒ rien à écrire : une trace pour zéro suppression serait
+    // du bruit dans le journal que l'écran Verlauf relit.
+    if (entfernt) {
+      const weg = S.bewertungEreignisse.filter((e) => !bleibt.includes(e));
+      const punkte = weg.reduce((s, e) => s + (+e.delta || 0), 0);
+      await spure({ aktion: "bewertung_zurueckgenommen", ref: refId,
+        vorher: String(S.bewertungEreignisse.length), nachher: String(bleibt.length),
+        details: { mitarbeiterId, quelle: quelle || null, entfernt, punkte } });
+    }
     return { entfernt };
   },
 
@@ -417,6 +429,15 @@ const kv = {
     // « explique-toi » sur un dossier qui n'existe plus — impossible à
     // classer, impossible à comprendre.
     for (const maId of ((alt && alt.verursacher) || [])) await zieheMeldungenZurueck(id, maId);
+    // 03.09.2026 — banc SPUR (A10). Ce geste efface une AFFAIRE et le malus
+    // qu'elle portait : deux notes bougent d'un coup. C'est l'acte qu'on relit
+    // le plus tard, quand plus personne ne se souvient — il se nomme (n°129).
+    await spure({ aktion: "stellungnahme_geloescht", ref: id,
+      vorher: alt ? (alt.status || alt.titel || null) : null, nachher: null,
+      details: alt ? { titel: alt.titel || null, status: alt.status || null,
+        verursacher: alt.verursacher || [],
+        malusEntfernt: S.bewertungEreignisse.filter((e) =>
+          e.quelle === "stellungnahme" && e.refId === id).length } : { unbekannt: true } });
     return { id };
   },
 };

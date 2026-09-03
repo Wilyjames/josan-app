@@ -22,7 +22,17 @@ import { isSakraFn } from "../../lib/lohn.js";
 import { slug } from "../../lib/format.js";
 import { demoPreviewDataUrl } from "../../lib/files.js";
 import { notificationsRepository } from "../notifications/repository.js";
+// 03.09.2026 — banc SPUR (A10) : `entfernen` retirait un Leistungsnachweis
+// déposé sans une ligne au journal universel. Le module n'appelait pas encore
+// lib/verlauf.js ; il le fait maintenant, comme koordination et material.
+import { logEreignis } from "../../lib/verlauf.js";
 import { sakraSchichten } from "./logic.js";
+
+/** Trace best-effort : un journal muet ne fait jamais échouer l'action. */
+async function spure(e) {
+  try { await logEreignis({ domaene: "ln", ...e }); }
+  catch (err) { console.warn("[ln] Verlauf", err); }
+}
 
 export const LN_KEY = "state:ln"; // clé v1 — lue/écrite à l'identique
 
@@ -109,6 +119,13 @@ const kv = {
     const neu = { ...ln };
     delete neu[key];
     await sSet(LN_KEY, neu);
+    // 03.09.2026 — banc SPUR (A10). Retirer un LN déposé, c'est retirer la
+    // preuve d'une journée de travail : la clé `tag|bi|d`, l'état d'où il
+    // venait et le fichier joint sont nommés (n°129).
+    await spure({ aktion: "ln_entfernt", ref: key,
+      vorher: (rec && rec.st) || null, nachher: null,
+      dateien: rec && rec.fileId ? [rec.fileId] : undefined,
+      details: { key, st: (rec && rec.st) || null, fileId: (rec && rec.fileId) || null } });
     return { ln: neu };
   },
 };

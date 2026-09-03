@@ -25,8 +25,19 @@
 //
 //  CE QUE CE BANC NE TRANCHE PAS : le libellé exact de l'entrée de
 //  Verlauf ni son domaine (« stammdaten », « personal » ?), ni l'écran où
-//  la liste des salaires orphelins doit s'afficher. Il mesure qu'il n'y a
-//  aujourd'hui NI l'un NI l'autre.
+//  la liste des salaires orphelins doit s'afficher.
+//
+//  ÉTAT — le 02.09.2026 il n'y avait NI l'un NI l'autre. Les deux ont été
+//  posés depuis, et ce banc les SUIT au lieu de les figer :
+//    · ① le 02.09 — `upd`, `add` et `del` écrivent au Verlauf
+//      (`mitarbeiter_geaendert` / `_angelegt` / `_entfernt`, domaine
+//      « stammdaten »), le retrait de la PERSONNE indépendamment de ses
+//      papiers ;
+//    · ② le 03.09 — l'écran des Stundenlöhne (`LohnSaetze`) appelle
+//      `verwaisteLohnsaetze`, montre les salaires sans porteur et donne le
+//      bouton qui les efface, sous mot à taper et avec sa ligne au Verlauf.
+//  Les deux blocs ci-dessous gardent la mesure d'origine mot pour mot :
+//  une preuve ne s'efface pas parce qu'elle a été payée.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
@@ -84,6 +95,15 @@ describe("R22 · garde-fou du banc — on lit bien les trois gestes de l'écran"
 //  ni qui, ni quand, ni quel taux est parti. Six mois plus tard, personne
 //  ne peut dire si l'homme a été retiré ou n'a jamais existé.
 //  C'est le n°158 mot pour mot : l'acte est joué, le journal est muet.
+//
+//  RÉPARÉ LE 02.09.2026 (agents) — App.jsx écrit désormais les trois bornes
+//  de la vie d'une fiche, domaine « stammdaten » : `mitarbeiter_angelegt`
+//  (`neuerMitarbeiterMitSpur`), `mitarbeiter_geaendert` (dans `upd`, avec
+//  `feld`, `vorher`, `nachher`), `mitarbeiter_entfernt` (dans `del`, avec le
+//  `stundenlohn` qui s'en va). La ligne du retrait ne dépend plus des
+//  documents de la personne : elle est écrite par l'ÉCRAN, pas par le
+//  repository de verwaltung. Les quatre `it` ci-dessous sont les preuves
+//  retournées ; le récit du défaut reste au-dessus.
 // ------------------------------------------------------------
 describe("R22 · A13/A11 — le retrait d'un homme laisse une trace", () => {
   it("le retrait emporte bien de l'argent (rappel du n°168, état sain)", () => {
@@ -138,9 +158,9 @@ describe("R22 · A13/A11 — le retrait d'un homme laisse une trace", () => {
 //       *  déjà. */
 //      export function verwaisteLohnsaetze(sd) { … }
 //
-//  La fonction est juste. Elle n'est appelée par AUCUN fichier de
-//  l'application : ses seuls appelants sont son propre banc
-//  (src/__tests__/n168-was-ein-abgang-mitnimmt.test.js).
+//  ÉTAT MESURÉ LE 02.09.2026 — la fonction est juste, et elle n'est appelée
+//  par AUCUN fichier de l'application : ses seuls appelants sont son propre
+//  banc (src/__tests__/n168-was-ein-abgang-mitnimmt.test.js).
 //
 //  SCÉNARIO, celui décrit par le n°168 lui-même : le magasin de production
 //  portait déjà `{std: 18}` sous un id sans porteur au moment de la
@@ -149,6 +169,23 @@ describe("R22 · A13/A11 — le retrait d'un homme laisse une trace", () => {
 //  (la table des salaires se dessine en parcourant les Mitarbeiter),
 //  aucun bouton ne les efface — et ils repartent dans chaque export et
 //  chaque sauvegarde, exactement ce que le défaut décrivait.
+//
+//  RÉPARÉ LE 03.09.2026 (agents). L'écran des Stundenlöhne — `LohnSaetze`,
+//  celui-là même dont la table ne peut pas les montrer — appelle désormais
+//  `verwaisteLohnsaetze` et rend, SEULEMENT s'il y a quelque chose à
+//  montrer, une section « STUNDENLÖHNE OHNE MITARBEITER (n) » : une ligne
+//  par id sans porteur, son Grundlohn, ses taux fixes, ses Zusätze, et le
+//  bouton qui manquait. Le retrait est de l'ARGENT : il passe par la boîte
+//  à mot (LÖSCHEN, comme le retrait d'un Mitarbeiter) et écrit sa ligne au
+//  Verlauf — `domaene:"lohn"`, `aktion:"verwaister stundenlohn entfernt"`,
+//  avec le taux qui s'en va (n°158). L'import de `verwaisteLohnsaetze` est
+//  une ligne SÉPARÉE dans App.jsx : le banc n°168 ⑨ mesure mot pour mot
+//  celle de `mitarbeiterEntfernen`.
+//
+//  CE QUI N'EST TOUJOURS PAS TRANCHÉ : le titre et le sous-titre de la
+//  section passent par `Sec` (tt() au rendu) et ne sont pas encore dans
+//  i18n.auto.js — comme les seize autres titres de `Sec` de cet écran.
+//  Nommés à la session dans `i18n_manquant` ; aucun banc ne les mesure.
 // ------------------------------------------------------------
 describe("R22 · A10 — l'orphelin qui a survécu à son parent est NOMMÉ", () => {
   it("la fonction qui les nomme existe et dit juste (état sain)", () => {
@@ -166,11 +203,28 @@ describe("R22 · A10 — l'orphelin qui a survécu à son parent est NOMMÉ", ()
     expect(verwaisteLohnsaetze(neu)).toEqual(["alt9"]);   // toujours là, sans porteur
   });
 
-  it.fails("… et un écran de l'application appelle cette fonction", () => {
+  it("RÉPARÉ — un écran de l'application appelle cette fonction", () => {
     // Le seul appelant hors banc serait dans App.jsx ou un module.
     const module = readFileSync(new URL("../modules/lohn/logic.js", import.meta.url), "utf8");
     const alles = APP + module;
     expect(alles, "verwaisteLohnsaetze n'est appelée par aucun écran")
       .toContain("verwaisteLohnsaetze");
+  });
+
+  it("RÉPARÉ — l'écran les MONTRE, et le geste qui les efface entre au journal", () => {
+    // 03.09.2026, agents. Appeler la fonction ne suffit pas : le défaut était
+    // « INVISIBLE et INDÉLÉBILE ». On mesure donc les deux moitiés, dans le
+    // corps réel de `LohnSaetze` — la vue dont la table ne peut pas les
+    // montrer, puisqu'elle parcourt `sd.mitarbeiter`.
+    const ecran = korpus("const waisen=verwaisteLohnsaetze(sd);", "function LohnSaetzeView");
+    expect(ecran, "le corps de LohnSaetze n'est pas trouvé").not.toBe("");
+    expect(ecran, "la liste n'est pas rendue").toContain("waisen.map(id=>");
+    expect(ecran, "un magasin propre ne doit pas gagner un bloc vide").toContain("waisen.length>0&&");
+    expect(ecran, "aucun geste pour les retirer").toContain("waiseEntfernen");
+    // De l'argent qui part se signe : le mot à taper, puis la ligne au Verlauf.
+    expect(ecran, "un retrait d'argent sans mot à taper").toContain('wort:tt("LÖSCHEN")');
+    expect(ecran, "l'effacement d'un taux ne laisse aucune trace (n°158)")
+      .toContain('aktion:"verwaister stundenlohn entfernt"');
+    expect(ecran, "la trace doit dire le taux qui s'en va").toContain("vorher:satz");
   });
 });

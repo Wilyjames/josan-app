@@ -11,13 +11,41 @@
 //
 //  CE QUI EST MESURE. Rien n'est suppose : chaque cas exerce la fonction
 //  exportee ou le depot reel sur le magasin memoire, ou lit le TEXTE de la
-//  source. Les `it.fails` sont des defauts constates aujourd'hui — ils
-//  rougiront le jour ou quelqu'un repare, et ce jour-la on les retourne en
-//  `it`. Les `it` ordinaires sont des mesures qui PROTEGENT ce qui va bien.
+//  source. Les `it` ordinaires sont des mesures qui PROTEGENT ce qui va bien.
+//
+//  OU EN EST CE BANC (mise a jour du 03.09.2026 — l'en-tete ci-dessus decrivait
+//  un etat qui n'existe plus). A sa naissance, ce fichier portait SEIZE
+//  `it.fails` : des defauts constates, qui devaient rougir le jour ou quelqu'un
+//  reparerait, et se retourner en `it` ce jour-la. Ce jour a eu lieu. Les seize
+//  sont retournes, et AUCUN n'a ete retourne a vide — chacun est adosse a un
+//  changement dans les deux fichiers du verrou :
+//    · `istMonat` (logic.js) — le treizieme mois et le mois 00 ne se posent
+//      plus, ni par `abschlussFehler`, ni par le depot (3 preuves) ;
+//    · `zukunftFehler` (repository.js) — un mois FUTUR est refuse, le mois
+//      COURANT reste fermable : la regle Q15, tranchee par Wilfrid (1) ;
+//    · `logEreignis` (repository.js) — poser et lever un verrou ecrivent enfin
+//      au Verlauf universel, comme le voisin Buero le faisait deja (1) ;
+//    · l'heritage de la photo (repository.js) — refermer sans photo n'efface
+//      plus les 709,29 EUR arretes, et l'export NOMME les 50,62 d'ecart (2) ;
+//    · le brut INCONNU (logic.js) — une photo sans calcul de paie rend `null`
+//      et non zero, et l'ecart refuse de se calculer contre elle (2) ;
+//    · `r2` (logic.js) — arrondi symetrique (une perte s'arrondit comme un
+//      gain, l'etalon n231), et un montant illisible rend `null` (3) ;
+//    · `anzahl` + `bereit: every` (logic.js) — un compte negatif n'efface plus
+//      les points ouverts des autres (1) ;
+//    · `monatOk` (logic.js) — un controle sans mois nomme ne conclut rien (1) ;
+//    · `geschlossenVon: null` (repository.js) — un mois rouvert n'a plus de
+//      fermeur, et le `verlauf` garde qui avait ferme (1).
+//  La seizieme n'a PAS ete reparee, et c'est voulu : « un verrou pose sans
+//  photo est refuse » n'avait aucun producteur (le seul appelant applicatif,
+//  MonatsAbschluss.jsx:74-77, passe TOUJOURS sa photo). Son assertion a ete
+//  INVERSEE et le cas epingle la verite mesuree — voir son commentaire.
 //
 //  Ce fichier ne repete pas abschluss.test.js (double fermeture, motif
 //  obligatoire, photo qui survit a la reouverture, deux clotures simultanees)
-//  ni n232/n240 (le mot de la cloture, le verse dans la photo).
+//  ni n232/n240 (le mot de la cloture, le verse dans la photo). La garde du
+//  depot rendue OBLIGATOIRE (question 17, non tranchee) n'est pas d'ici : elle
+//  se mesure dans agenten-r06-monatsabschluss-uebergeht-die-uebersteuerung.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";

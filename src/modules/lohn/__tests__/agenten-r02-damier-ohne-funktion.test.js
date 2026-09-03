@@ -3,32 +3,48 @@
 //  A9 (l'écran : le damier du gabarit) et le contrôle n° 1 du décodage
 //  (docs/VORLAGE-NACHWEIS.md : « somme des lignes = somme du damier »).
 //
-//  CE QUI L'A FAIT NAÎTRE. Le damier du template compte PAR CODE :
+//  CE QUI L'A FAIT NAÎTRE (mesure du 02.09.2026). Le damier du template
+//  comptait PAR CODE :
 //    nachweis.js:261  if (z.art === "einsatz" && z.code) zaehler.funktionen[z.code] += z.std
-//  tandis que le tableau journalier, le Grundlohn et l'AZK-Ist comptent
+//  tandis que le tableau journalier, le Grundlohn et l'AZK-Ist comptaient
 //  TOUTES les lignes d'Einsatz, code ou pas :
 //    nachweis.js:271  einsatzStd = R2(zeilen.filter(z => z.art === "einsatz")…)
 //    nachweis.js:376  summeZeilen = R2(zeilen.reduce((s, z) => s + z.std, 0))
 //
 //  `funktionsCode` rend `null` dès que la cellule du plan ne porte pas de
 //  code connu (funktionen.js:137-148 : chaîne vide, code hors catalogue,
-//  libellé inconnu). Une Schicht planifiée sans fonction — un cas ordinaire
-//  du plan hebdomadaire, pas un cas limite inventé — produit donc une ligne
-//  dont les heures existent partout SAUF au damier.
+//  libellé inconnu). Une Schicht planifiée sans fonction — un cas ORDINAIRE
+//  depuis Q25 (« + Mitarbeiter » ne pré-choisit plus de fonction, la carte
+//  dit « (offen) ») — produisait donc une ligne dont les heures existaient
+//  partout SAUF au damier.
 //
-//  CE QUI EST MESURÉ ICI. Une journée 06:45–15:20, 485 min nettes, sans
+//  CE QUI A ÉTÉ MESURÉ. Une journée 06:45–15:20, 485 min nettes, sans
 //  fonction, août 2026 :
-//    · tableau journalier : « … 8,08 » — la ligne est là ;
-//    · Grundlohn : 8,08 h × 18,00 € = 145,44 € — l'argent est là ;
-//    · damier : toutes les colonnes à zéro — les heures ont disparu du
+//    · tableau journalier : « … 8,08 » — la ligne était là ;
+//    · Grundlohn : 8,08 h × 18,00 €/h — l'argent était là (le TOTAL de cette
+//      ligne, 145,44 € le 02.09, appartient au banc voisin
+//      `agenten-r02-grundlohn-rundung` : ce banc-ci ne l'épingle pas) ;
+//    · damier : toutes les colonnes à zéro — les heures avaient disparu du
 //      compteur que le gabarit officiel imprime en tête ;
 //    · kontrollen.zeilenGleichZaehler = false, et l'écran (NachweisTab.jsx:427)
-//      affiche « Selbstkontrolle fehlgeschlagen — bitte melden
-//      (Zeilen/Zähler oder AZK-Kette) » — un message qui ne nomme ni le
+//      affichait « Selbstkontrolle fehlgeschlagen — bitte melden
+//      (Zeilen/Zähler oder AZK-Kette) » — un message qui ne nommait ni le
 //      jour, ni la cause, sur un document qu'on est en train d'imprimer.
 //
+//  RÉPARÉ LE 03.09.2026 (agent R02). Deux gestes, aucun euro déplacé :
+//   ① nachweis.js — les heures d'un Einsatz SANS code ont leur propre
+//     compteur, `zaehler.ohneFunktion`. Elles ne sont rangées ni dans un code
+//     (ce serait inventer une fonction, et un Zusatz avec) ni dans UP (ce
+//     serait déclarer improductif un chantier travaillé). `summeZaehler` le
+//     compte : le contrôle n° 1 tient. Le damier imprimé garde ses treize
+//     colonnes tant que chaque Schicht porte son code — la case « (offen) »
+//     n'apparaît que lorsqu'elle porte des heures (NachweisTab.jsx).
+//   ② NachweisTab.jsx — l'alerte de la Selbstkontrolle est coupée en DEUX
+//     messages, un par cause, chacun avec ses chiffres (sommes comparées,
+//     arithmétique de la chaîne AZK) et les jours concernés quand il y en a.
+//
 //  INVARIANT : la structure du gabarit (contrôle n° 1), et un message
-//  d'erreur qui ne dit pas ce qu'il faut réparer.
+//  d'erreur qui dit ce qu'il faut réparer.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
@@ -49,40 +65,74 @@ const OHNE_FUNKTION = {
   date: new Date("2026-08-10T00:00:00.000Z"),
 };
 
-describe("R02 · une Schicht sans fonction perd ses heures au damier du gabarit", () => {
+describe("R02 · une Schicht sans fonction garde ses heures au damier du gabarit", () => {
   const n = nachweisMonat({ monat: "2026-08", name: "P-R02-OHNE", sd: SD,
     einsaetze: [OHNE_FUNKTION], kategorien: [] });
-  const damier = Object.values(n.zaehler.funktionen).reduce((a, b) => a + b, 0)
+  // Les treize codes officiels + les catégories : le damier IMPRIMÉ du gabarit.
+  const damierKodiert = Object.values(n.zaehler.funktionen).reduce((a, b) => a + b, 0)
     + Object.values(n.zaehler.kategorien).reduce((a, b) => a + b, 0);
+  // …plus la case « (offen) » : le damier ENTIER, celui que le contrôle compte.
+  const damier = damierKodiert + n.zaehler.ohneFunktion;
 
-  it("MESURE — la ligne, l'argent et l'AZK comptent les heures ; le damier, non", () => {
+  it("MESURE — la ligne, l'argent, l'AZK et le damier comptent les mêmes heures", () => {
     expect(funktionsCode(""), "aucun code : la cellule du plan est vide").toBe(null);
     expect(n.zeilen).toHaveLength(1);
     expect(n.zeilen[0].std, "le tableau journalier les imprime").toBe(8.08);
     expect(n.zeilen[0].code).toBe(null);
     expect(n.lohnkosten.grundlohn.stunden, "le Grundlohn les paie").toBe(8.08);
     expect(n.azk.ist, "l'AZK-Ist les compte").toBe(8.08);
-    expect(damier, "le damier du gabarit : rien").toBe(0);
+    expect(damier, "et le damier du gabarit aussi").toBe(8.08);
   });
 
-  it.fails("DÉFAUT — le damier du gabarit officiel ne totalise pas la journée", () => {
+  it("RÉPARÉ — le damier du gabarit officiel totalise la journée", () => {
     expect(damier).toBe(n.zeilen[0].std);
   });
 
-  it.fails("DÉFAUT — le contrôle n° 1 du décodage tombe sur une saisie ordinaire", () => {
+  it("RÉPARÉ — le contrôle n° 1 du décodage tient sur une saisie ordinaire", () => {
     expect(n.kontrollen.zeilenGleichZaehler).toBe(true);
+    expect(n.kontrollen.summeZeilen, "les deux sommes du contrôle voyagent avec le verdict").toBe(8.08);
+    expect(n.kontrollen.summeZaehler).toBe(8.08);
+    expect(n.kontrollen.ohneZaehler, "aucune heure sans compteur").toEqual([]);
   });
 
-  it.fails("DÉFAUT — l'écran alerte sans distinguer la cause ni nommer le jour", () => {
-    // A13 : une alerte doit dire QUOI réparer. Ici un seul message couvre
-    // DEUX causes sans rapport (« Zeilen/Zähler oder AZK-Kette ») et ne cite
-    // aucune date — sur un document qu'on est en train d'imprimer.
-    expect(VUE).toContain("Selbstkontrolle fehlgeschlagen");
-    const i = VUE.indexOf("!(n.kontrollen.zeilenGleichZaehler && n.kontrollen.azkKette)");
-    expect(i, "la condition unique des deux causes").toBeGreaterThan(0);
-    const bloc = VUE.slice(i, i + 320);
-    expect(bloc, "le message doit nommer la cause et la ligne fautive")
-      .toMatch(/n\.kontrollen\.zeilenGleichZaehler \?|\{z\.datum|betroffen/);
+  it("RÉPARÉ — aucune fonction inventée, aucun UP inventé : la case dit « (offen) »", () => {
+    // Le prix de la réparation : zéro. Ces heures n'ont pris ni code ni
+    // catégorie — donc ni Funktionszusatz, ni « improductif » sur un jour
+    // de chantier travaillé.
+    expect(n.zaehler.ohneFunktion, "leur propre compteur, nommé").toBe(8.08);
+    expect(damierKodiert, "les treize codes et les catégories restent à zéro").toBe(0);
+    expect(n.zaehler.kategorien.up, "un chantier travaillé n'est pas de l'improductif").toBe(0);
+    expect(Object.values(n.lohnkosten.funktionen).some((f) => f.stunden > 0),
+      "aucune ligne de Zusatz n'a été ouverte").toBe(false);
+  });
+
+  it("RÉPARÉ — l'écran sépare les deux causes et chiffre l'écart", () => {
+    // A13 : une alerte doit dire QUOI réparer. Un seul message couvrait
+    // DEUX causes sans rapport (« Zeilen/Zähler oder AZK-Kette ») et ne
+    // citait aucun chiffre — sur un document qu'on est en train d'imprimer.
+    expect(VUE, "la condition unique des deux causes a disparu")
+      .not.toContain("!(n.kontrollen.zeilenGleichZaehler && n.kontrollen.azkKette)");
+    expect(VUE, "le message fourre-tout aussi")
+      .not.toContain("Selbstkontrolle fehlgeschlagen — bitte melden (Zeilen/Zähler oder AZK-Kette).");
+
+    const i = VUE.indexOf("{!n.kontrollen.zeilenGleichZaehler &&");
+    expect(i, "la cause « Zeilen/Zähler » a son propre message").toBeGreaterThan(0);
+    const bloc = VUE.slice(i, i + 500);
+    expect(bloc, "il compare les deux sommes").toContain("n.kontrollen.summeZeilen");
+    expect(bloc, "…l'une contre l'autre").toContain("n.kontrollen.summeZaehler");
+    expect(bloc, "…et nomme les jours sans compteur").toContain("n.kontrollen.ohneZaehler");
+
+    const j = VUE.indexOf("{!n.kontrollen.azkKette &&");
+    expect(j, "la cause « AZK-Kette » a le sien").toBeGreaterThan(0);
+    expect(VUE.slice(j, j + 400), "avec l'arithmétique de la chaîne, chiffrée")
+      .toContain("n.azk.vormonat");
+  });
+
+  it("RÉPARÉ — la colonne « (offen) » n'apparaît que si elle porte des heures", () => {
+    // Le gabarit officiel n'a pas cette colonne : elle ne s'imprime que le
+    // jour où des heures n'ont pas de code, et disparaît sitôt le code posé.
+    expect(VUE).toContain('{n.zaehler.ohneFunktion > 0 && <th className="r">{tt("(offen)")}</th>}');
+    expect(VUE).toContain('{n.zaehler.ohneFunktion > 0 && <td className="r">{fh(n.zaehler.ohneFunktion)}</td>}');
   });
 });
 
@@ -91,6 +141,7 @@ describe("R02 · SAIN — le damier quand le code est là", () => {
     const n = nachweisMonat({ monat: "2026-08", name: "P-R02-OHNE", sd: SD,
       einsaetze: [{ ...OHNE_FUNKTION, funktion: "100 SI" }], kategorien: [] });
     expect(n.zaehler.funktionen["100"]).toBe(8.08);
+    expect(n.zaehler.ohneFunktion, "la case « (offen) » reste vide, donc invisible").toBe(0);
     expect(n.kontrollen.zeilenGleichZaehler).toBe(true);
   });
 
@@ -98,6 +149,7 @@ describe("R02 · SAIN — le damier quand le code est là", () => {
     const n = nachweisMonat({ monat: "2026-08", name: "P-R02-OHNE", sd: SD,
       einsaetze: [], kategorien: [{ datum: "2026-08-11", kuerzel: "Urlaub", stunden: 8 }] });
     expect(n.zaehler.kategorien.urlaub).toBe(8);
+    expect(n.zaehler.ohneFunktion).toBe(0);
     expect(n.kontrollen.zeilenGleichZaehler).toBe(true);
   });
 });

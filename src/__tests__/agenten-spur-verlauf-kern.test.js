@@ -9,16 +9,25 @@
 //  borne — MAIS rien n'est jete »). Personne n'avait pousse jusqu'au SECOND
 //  seuil, celui des archives : ARCHIV_MAX = 4000, ligne 30 de verlauf.js.
 //
-//  CE QUI EST MESURE ICI, jamais suppose :
-//   ① le debordement des ARCHIVES : la doyenne sort du fichier sans un mot,
+//  CE QUI FUT MESURE ICI, jamais suppose — et ce qu'il en reste :
+//   ① le debordement des ARCHIVES : la doyenne sortait du fichier sans un mot,
 //     alors que le commentaire de la ligne 30 promet « ce qui sort de la
 //     fenetre vive part aux archives — rien n'est jete en douce ».
+//     REPARE le 02.09.2026 (lib/verlauf.js) : ARCHIV_MAX est devenu un SEUIL
+//     D'ALERTE, et son franchissement laisse sa propre entree.
 //   ② la rectification (n°160) dont l'entree d'origine a bascule aux
-//     archives : la marque a l'ecran disparait, et l'ecran metier reaffiche
-//     la valeur DEMENTIE, exactement comme avant le 15.08.
+//     archives : la marque a l'ecran disparaissait, et l'ecran metier
+//     reaffichait la valeur DEMENTIE, exactement comme avant le 15.08.
+//     REPARE en DEUX temps — la jointure a pris sa 3e source le 02.09
+//     (`richtigstellungenZu(log, bezug, auchArchiv)`), et l'ECRAN a ouvert
+//     l'archive le 03.09.2026 (components/RichtigstellungMarke.jsx), seul
+//     geste qui ferme le defaut : une jointure que personne n'appelle ne
+//     remet aucune marque sur aucun Wochenplan.
 //   ③ l'acteur deja transforme en texte par l'appelant : la garde du n°159
-//     regarde les objets et laisse passer « [object Object] » — la chaine
-//     meme qui fut mesuree DEUX FOIS en production (en-tete de verlauf.js).
+//     ne regardait que les objets et laissait passer « [object Object] » — la
+//     chaine meme qui fut mesuree DEUX FOIS en production (en-tete de
+//     verlauf.js) — ainsi qu'un identifiant brut (0c5fz6o).
+//     REPARE le 02.09.2026 (`akteurPerson`, Q10 tranchee par Wilfrid).
 //
 //  Ce banc n'ecrit rien en production : KV en memoire (setDemo), aucun reseau.
 // ============================================================
@@ -27,6 +36,7 @@ import { readFileSync } from "node:fs";
 import { MEM, setDemo, sSet, sGet } from "../lib/storage.js";
 import {
   logEreignis, verlaufListe, verlaufArchiv, richtigstellungenZu, akteurPerson,
+  richtigstellungenMitArchiv, richtigstellungsArchiv,
   setVerlaufAkteur, EVENTLOG_KEY, EVENTLOG_ARCHIV_KEY,
 } from "../lib/verlauf.js";
 
@@ -109,7 +119,12 @@ describe("SPUR · A13 — la rectification et l'age du journal", () => {
     expect(treffer[0].nachher).toBe("Ausfallschicht unbezahlt");
   });
 
-  it.fails("DEFAUT — l'origine passee aux ARCHIVES, la rectification redevient invisible et l'ecran reaffiche la valeur dementie", async () => {
+  // 03.09.2026 — REPARE. Ce que cela remplace : `RichtigstellungMarke.jsx`
+  // n'ouvrait QUE la fenetre vive (`LOG_CACHE = verlaufListe()`), alors que
+  // lib/verlauf.js portait deja les deux sources depuis le 02.09
+  // (`richtigstellungenZu(log, bezug, auchArchiv)`). L'ecran charge desormais
+  // l'archive aussi — une lecture partagee par tous les panneaux du jour.
+  it("REPARE — l'origine passee aux ARCHIVES, la rectification reste visible et l'ecran ne reaffiche plus la valeur dementie", async () => {
     const bezug = { weekTag: "KW33", bi: 0, tag: 1 };
     const quelle = eintrag(1, { id: "q1", aktion: "status_gesetzt", ref: { ...bezug, baustelle: "P-Bank" },
       vorher: "Erfolgreich", nachher: "Ausfallschicht unbezahlt" });
@@ -119,19 +134,73 @@ describe("SPUR · A13 — la rectification et l'age du journal", () => {
     // vit aux archives. La rectification, plus recente, y est encore.
     await sSet(EVENTLOG_ARCHIV_KEY, [quelle]);
     await sSet(EVENTLOG_KEY, [richtig]);
-    // RichtigstellungMarke.jsx lit EXACTEMENT ceci — verlaufListe(), rien d'autre.
+    // La fenetre vive SEULE ne peut pas refaire la paire : c'est l'etat
+    // mesure, et il n'a pas bouge — la reparation n'est pas la, elle est dans
+    // ce que l'ecran va CHERCHER.
+    expect(richtigstellungenZu(await verlaufListe(), bezug).length,
+      "la fenetre vive seule ne porte plus l'origine").toBe(0);
+    // RichtigstellungMarke.jsx lit EXACTEMENT ceci depuis le 03.09.2026 :
+    // les deux sources, jointes par le meme helper pur.
     const log = await verlaufListe();
-    const treffer = richtigstellungenZu(log, bezug);
-    // SORTIE FAUSSE : 0. Le Wochenplan reaffiche AUSFALL · UNBEZAHLT sans un
-    // mot — le defaut n°160 revient de lui-meme avec l'age du journal.
+    const archiv = await verlaufArchiv();
+    const treffer = richtigstellungenZu(log, bezug, archiv);
     expect(treffer.length, "la rectification a disparu de l'ecran metier").toBe(1);
+    expect(treffer[0].grund).toBe("die Schicht war NICHT ausgefallen");
+    expect(treffer[0].nachher, "l'ecart dementi est nomme").toBe("Ausfallschicht unbezahlt");
+    // et le raccourci de lib/verlauf.js dit la meme chose.
+    expect((await richtigstellungenMitArchiv(bezug)).length).toBe(1);
   });
 
-  it.fails("DEFAUT (KETTE) — la marque de rectification ne lit jamais les archives", () => {
+  it("REPARE (KETTE) — la marque de rectification ouvre AUSSI les archives", () => {
     const SRC = NETT("../components/RichtigstellungMarke.jsx");
-    expect(SRC, "RichtigstellungMarke lit verlaufListe seule").toContain("verlaufListe");
-    expect(SRC, "elle n'interroge jamais verlaufArchiv — la memoire longue lui est fermee")
-      .toContain("verlaufArchiv");
+    // On lit le CODE, pas les commentaires : l'import nomme les deux sources…
+    expect(SRC, "RichtigstellungMarke n'importe pas les deux sources")
+      .toMatch(/import\s*\{[^}]*\bverlaufListe\b[^}]*\bverlaufArchiv\b[^}]*\}\s*from\s*"\.\.\/lib\/verlauf\.js"/);
+    // …l'archive est bien lue…
+    expect(SRC, "verlaufArchiv() n'est jamais appele").toMatch(/verlaufArchiv\(\)/);
+    // …et elle arrive jusqu'a la jointure, en 3e argument.
+    expect(SRC, "l'archive n'atteint pas richtigstellungenZu")
+      .toMatch(/richtigstellungenZu\(log,[^;]*archiv\)/);
+    // La marque ne devient pas une requete par panneau pour autant : une
+    // lecture partagee, jetee a la premiere ecriture (bus aufSchreiben).
+    expect(SRC).toMatch(/ARCHIV_CACHE\s*=\s*Promise\.all\(/);
+    expect(SRC).toMatch(/aufSchreiben\(\(\)\s*=>\s*\{\s*ARCHIV_CACHE\s*=\s*null;?\s*\}\)/);
+    // …et la regle de reduction reste PURE, au module, eprouvee ci-dessous.
+    expect(SRC).toMatch(/richtigstellungsArchiv\(arch, log\)/);
+  });
+
+  // 03.09.2026 — la reduction que l'ecran applique a l'archive avant la
+  // jointure. Elle existe pour le POIDS (A14 : plus de borne aux archives) ;
+  // elle ne vaut que si elle ne perd JAMAIS une paire.
+  it("REPARE — l'archive reduite garde la paire, quel que soit le cote ou dort l'origine", () => {
+    const q = eintrag(1, { id: "q1", aktion: "status_gesetzt" });
+    const r = eintrag(2, { id: "r1", aktion: "eintrag_richtiggestellt", ref: { korrigiert: "q1" } });
+    const bruit = Array.from({ length: 300 }, (_, i) => eintrag(i, { id: "x" + i, aktion: "zelle_gesetzt" }));
+    // ① origine ET rectification aux archives
+    expect(richtigstellungsArchiv([...bruit, q, r], []).map((e) => e.id).sort())
+      .toEqual(["q1", "r1"]);
+    // ② origine aux archives, rectification encore vive (le cas mesure)
+    expect(richtigstellungsArchiv([...bruit, q], [r]).map((e) => e.id)).toEqual(["q1"]);
+    // ③ rectification aux archives, origine encore vive
+    expect(richtigstellungsArchiv([...bruit, r], [q]).map((e) => e.id)).toEqual(["r1"]);
+    // ④ rien a rectifier : les 300 ecritures mortes ne franchissent pas le seuil
+    expect(richtigstellungsArchiv(bruit, [])).toEqual([]);
+    // ⑤ l'appelant qui n'a rien (KV vide, hors ligne) n'obtient pas une levee
+    expect(richtigstellungsArchiv(null)).toEqual([]);
+    expect(richtigstellungsArchiv(undefined, null)).toEqual([]);
+  });
+
+  it("REPARE — reduite ou entiere, la jointure rend exactement la meme marque", async () => {
+    const bezug = { weekTag: "KW33", bi: 0, tag: 1 };
+    const q = eintrag(1, { id: "q1", aktion: "status_gesetzt", ref: { ...bezug, baustelle: "P-Bank" },
+      vorher: "Erfolgreich", nachher: "Ausfallschicht unbezahlt" });
+    const r = eintrag(2, { id: "r1", aktion: "eintrag_richtiggestellt",
+      ref: { korrigiert: "q1" }, grund: "die Schicht war NICHT ausgefallen" });
+    const bruit = Array.from({ length: 300 }, (_, i) => eintrag(i, { id: "x" + i }));
+    const vive = [r];
+    const archiv = [...bruit, q];
+    expect(richtigstellungenZu(vive, bezug, richtigstellungsArchiv(archiv, vive)))
+      .toEqual(richtigstellungenZu(vive, bezug, archiv));
   });
 
   it("SAIN — l'ecran du Verlauf, lui, sait deplier ses archives", () => {
@@ -152,7 +221,10 @@ describe("SPUR · A13 — qui a agi, et ce qui se fait passer pour quelqu'un", (
     expect(akteurPerson(null)).toBeNull();
   });
 
-  it("DEFAUT — « [object Object] » deja transforme en texte franchit la garde et s'inscrit comme une personne", async () => {
+  // 02.09.2026 — REPARE dans lib/verlauf.js (garde `akteurPerson`, regle
+  // `/^\[object [A-Za-z]+\]$/`). Le titre disait encore « DEFAUT » alors que
+  // la preuve etait deja retournee : mis a jour le 03.09.
+  it("REPARE — « [object Object] » deja transforme en texte ne passe plus pour une personne", async () => {
     // ENTREE : un appelant qui interpole (`${akteur}`) au lieu de passer
     // l'objet. C'est la chaine mesuree DEUX FOIS en production, citee dans
     // l'en-tete de verlauf.js. La garde akteurPerson ne regarde que les
@@ -165,7 +237,9 @@ describe("SPUR · A13 — qui a agi, et ce qui se fait passer pour quelqu'un", (
     expect(ev.akteur, "un objet mort passe pour quelqu'un").toBe("System");
   });
 
-  it("DEFAUT — un identifiant brut passe pour une personne (0c5fz6o, mesure au n°159)", async () => {
+  // 02.09.2026 — REPARE dans lib/verlauf.js (Q10, tranchee par Wilfrid :
+  // « bug franc »). Titre mis a jour le 03.09, la preuve etait deja retournee.
+  it("REPARE — un identifiant brut ne passe plus pour une personne (0c5fz6o, mesure au n°159)", async () => {
     setVerlaufAkteur(null);
     const ev = await logEreignis({ domaene: "plan", aktion: "zelle_gesetzt", akteur: "0c5fz6o" });
     // Le n°159 nomme cet identifiant parmi ce qui n'est PAS une personne.

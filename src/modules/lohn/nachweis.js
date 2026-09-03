@@ -138,7 +138,12 @@ const vertragStand = (v) => {
  *  L'arrondi n'a rien à faire dans la donnée : il appartient à l'AFFICHAGE.
  *  On rend donc les heures EXACTES — `fh()` (écran) et le gabarit PDF
  *  arrondissent chacun au moment de peindre, et l'argent, lui, se calcule
- *  une seule fois, sur la vraie durée. */
+ *  une seule fois, sur la vraie durée.
+ *
+ *  R02 (03.09.2026) : la phrase ci-dessus ne valait QUE pour les Zuschläge.
+ *  La ligne du Grundlohn multipliait encore l'heure AFFICHÉE — 145,44 € contre
+ *  145,50 € à la paie, sur 485 min nettes. Elle suit la même règle depuis :
+ *  voir `grundStundenExakt` dans `nachweisMonat`. */
 function zuschlagStunden(sd, e, date) {
   const zu = zuschlaegeFuer(sd, e, date, 1);
   const out = { nz: 0, sz: 0, fz: 0 };
@@ -208,7 +213,9 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     if (!gleicherName(e.name, name) || !e.monday) continue;
     const d = dayDate(e.monday, e.tag);
     if (!d || isoDay(d).slice(0, 7) !== monat) continue;
-    if (!e.wirk || !e.wirk.zaehlt) continue; // storniert / gelöscht / non confirmé : dehors
+    // K-1465 (03.09) : la même question, sous le même nom que la répartition —
+    // storniert / gelöscht / non confirmé : dehors. (Prédicat inchangé.)
+    if (!zaehltAlsEinsatz(e)) continue;
     // n°275 : à partir d'ici, `eff` — le réel constaté quand il est tranché,
     // le plan sinon. Toute la ligne (plage, pause, heures, Zuschläge, VMA) se
     // bâtit sur LUI : une heure qui n'a pas été travaillée ne s'imprime pas,
@@ -226,7 +233,10 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
       art: "einsatz", datum: isoDay(d), tagKurz: TAGE_KURZ[d.getDay() === 0 ? 6 : d.getDay() - 1],
       als: code ? funktionsLabel(code) : "", code,
       von: eff.von || "", bis: eff.bis || "", pause: eff.net && eff.von && eff.bis ? R2(H((parseHMdiff(eff.von, eff.bis)) - eff.net)) : 0,
-      std, uez: 0, ...zs,
+      // R02 (03.09.2026) : `std` est l'heure de l'ÉCRAN (2 décimales) ; les
+      // MINUTES exactes voyagent à côté d'elle, parce que l'argent du
+      // Grundlohn se calcule sur la vraie durée (n°65) et non sur l'affichage.
+      std, netMin: +eff.net || 0, uez: 0, ...zs,
       baustelle: e.baustelle || "", anr: e.anr || "",
       vma: std >= vma.abStunden ? vma.satz : 0,
       ausfall: /Ausfall/.test(e.wirk.label || ""), // documentée comme telle, jamais comme prestation
@@ -254,12 +264,32 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   zeilen.sort((a, b) => a.datum.localeCompare(b.datum));
 
   // ---------- 2. Le damier des compteurs ----------
-  const zaehler = { funktionen: {}, kategorien: {} };
+  // 03.09.2026 (R02 · A9, contrôle n° 1 du décodage) — LA CASE « (offen) ».
+  // Une Schicht planifiée SANS fonction est une saisie ordinaire depuis Q25
+  // (« + Mitarbeiter » ne pré-choisit plus de fonction, la carte dit
+  // « (offen) ») : `funktionsCode` rend alors `null`. Mesure du 02.09 sur une
+  // journée 06:45–15:20, 485 min nettes : la ligne imprimait 8,08 h, le
+  // Grundlohn payait 8,08 h × 18,00 €/h, l'AZK-Ist comptait 8,08 h —
+  // et le damier restait à ZÉRO, donc `zeilenGleichZaehler` = false sur un
+  // document qu'on est en train d'imprimer.
+  // Ces heures ne se rangent ni de force dans un code (ce serait inventer une
+  // fonction) ni dans UP (ce serait déclarer improductif un chantier
+  // travaillé) : elles ont leur PROPRE compteur, nommé, qui ne s'imprime
+  // qu'à condition de porter des heures — le gabarit officiel garde ses
+  // treize colonnes tant que chaque Schicht porte son code.
+  const zaehler = { funktionen: {}, kategorien: {}, ohneFunktion: 0 };
   for (const f of FUNKTIONS_KATALOG) zaehler.funktionen[f.code] = 0;
   for (const z of ZEIT_KATEGORIEN) zaehler.kategorien[z.id] = 0;
+  // Le filet du contrôle n° 1 : les jours dont les heures ne tombent dans
+  // AUCUN compteur. Il reste vide aujourd'hui — mais le jour où une catégorie
+  // vivra sans case au damier, l'écran pourra dire LEQUEL, au lieu d'un NaN
+  // muet (03.09.2026, R02 · A13).
+  const ohneZaehler = [];
   for (const z of zeilen) {
     if (z.art === "einsatz" && z.code) zaehler.funktionen[z.code] = R2(zaehler.funktionen[z.code] + z.std);
-    else if (z.art === "kategorie") zaehler.kategorien[z.kategorie] = R2(zaehler.kategorien[z.kategorie] + z.std);
+    else if (z.art === "einsatz") zaehler.ohneFunktion = R2(zaehler.ohneFunktion + z.std);
+    else if (z.art === "kategorie" && z.kategorie in zaehler.kategorien) zaehler.kategorien[z.kategorie] = R2(zaehler.kategorien[z.kategorie] + z.std);
+    else if (z.std) ohneZaehler.push(z.datum);
   }
 
   // ---------- 3. Le panneau Lohnkosten ----------
@@ -281,6 +311,21 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
 
   // Grundlohn : TOUTES les heures payées (Einsätze + catégories payées) au taux nu.
   const grundStunden = R2(einsatzStd + kategorieBezahlt);
+  // R02 (03.09.2026) — L'EURO DU GRUNDLOHN SE CALCULAIT SUR L'AFFICHAGE.
+  // Mesuré : 06:45–15:20 moins 30 min de pause = 485 min nettes, 18,00 €/h.
+  //   Stundenzettel : R2(485/60) = 8,08 h × 18,00 € .......... 145,44 €
+  //   Porte de la paie (lib/lohn.js#lohnVoll, `eff.net/60*rate`)  145,50 €
+  // Six centimes par journée entre les DEUX documents officiels qui doivent
+  // s'accorder au centime (A11, frontière R1) — et invisibles, puisque les
+  // deux surfaces impriment « 8,08 » dans la colonne des heures.
+  // Le n°65 avait déjà tranché dans ce fichier même, pour les heures de
+  // majoration : « L'arrondi n'a rien à faire dans la donnée : il appartient
+  // à l'AFFICHAGE … l'argent se calcule une seule fois, sur la vraie durée. »
+  // La ligne du Grundlohn suit enfin la même règle : `grundStunden` reste
+  // l'heure IMPRIMÉE (et celle de l'AZK) ; `grundStundenExakt` porte l'euro.
+  const grundStundenExakt = zeilen
+    .filter((z) => z.art === "einsatz")
+    .reduce((s, z) => s + (z.netMin || 0), 0) / 60 + kategorieBezahlt;
   // AUDIT 06.08 (JOSAN-P1-014) — L'AZK-IST COMPTE LES HEURES, PAS LES EUROS.
   // n°104, mot pour mot : « Une catégorie non payée reste DOCUMENTÉE (lignes,
   // damier, AZK-Ist) — seul l'argent ne suit pas. » L'écran le répète
@@ -303,7 +348,10 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   // d'arrondi — mais la garantie n'est plus une coïncidence : si la règle
   // change, les deux documents bougent ensemble.
   const lohnkosten = {
-    grundlohn: { stunden: grundStunden, satz: grundsatz, summe: geldLinie(grundStunden * grundsatz) },
+    // R02 (03.09.2026) : `stunden` = ce qui s'imprime, `summe` = l'euro de la
+    // vraie durée (voir `grundStundenExakt` ci-dessus). L'arrondi reste UNIQUE
+    // et vit toujours dans `geldLinie`, l'autorité que lit aussi la paie.
+    grundlohn: { stunden: grundStunden, satz: grundsatz, summe: geldLinie(grundStundenExakt * grundsatz) },
     funktionen: {},   // par code : la ligne ne porte que le ZUSATZ (le Grundlohn est déjà compté)
     kategorien: {},   // UP/Krank/Urlaub/Feiertag : mémo des heures (déjà dans grundlohn)
     zuschlaege: {},   // ÜZ/NZ/SZ/FZ : heures × (Grundlohn+Zusatz moyen) × %
@@ -375,9 +423,17 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   };
   const summeZeilen = R2(zeilen.reduce((s, z) => s + z.std, 0));
   const summeZaehler = R2(Object.values(zaehler.funktionen).reduce((a, b) => a + b, 0)
-    + Object.values(zaehler.kategorien).reduce((a, b) => a + b, 0));
+    + Object.values(zaehler.kategorien).reduce((a, b) => a + b, 0)
+    // 03.09.2026 (R02 · A9) : la case « (offen) » compte comme les autres —
+    // sinon le contrôle n° 1 retomberait sur la Schicht sans fonction.
+    + zaehler.ohneFunktion);
   const kontrollen = {
     zeilenGleichZaehler: summeZeilen === summeZaehler,   // contrôle n° 1 du décodage
+    // 03.09.2026 (R02 · A13) — un verdict qui ne dit pas QUOI réparer ne se
+    // répare pas. Les deux sommes comparées et les jours sans compteur
+    // voyagent avec le booléen : l'écran les nomme au lieu d'un « bitte
+    // melden » qui couvrait deux causes sans rapport.
+    summeZeilen, summeZaehler, ohneZaehler,
     azkKette: azk.neu === R2(azk.vormonat + azk.aufbau - azk.abbau), // n° 3
     keinZusatzAufKategorien: !Object.values(lohnkosten.kategorien).some((k) => k.zusatz), // n° 4
   };
@@ -468,6 +524,28 @@ export const ohneEigenenSollFuer = (bereich, sollStunden) =>
  *  seule autorité, lue par l'écran ET par la série. */
 export const istBueroKategorie = (k) => !!k && (k.kuerzel === "Büro" || k.buero === true);
 
+/** K-1465 (03.09) — « CETTE SCHICHT EXISTE-T-ELLE ? » N'AVAIT PAS DE NOM,
+ *  ET LE FICHIER Y RÉPONDAIT DEUX FOIS.
+ *
+ *  Les lignes du document (l. 211) et le calendrier des jours travaillés
+ *  (`einsatzTageVon`) écartaient déjà tout ce qui ne compte pas ; la
+ *  répartition du n°277, elle, comptait TOUT — nom et mois, rien d'autre.
+ *  Mesuré le 02.09 sur P-R02-STORNO, août 2026 (deux jours Büro validés, un
+ *  jour d'Urlaub, UNE Schicht de chantier STORNIERTE) : `nurBuero` valait
+ *  false, l'écran ouvrait deux onglets et s'ouvrait sur un « Nachweis
+ *  Baustelle » sans une seule ligne d'Einsatz — l'Urlaub arraché au document
+ *  Büro, et le compte-temps jugé contre les 168 h du contrat de CHANTIER :
+ *  Soll 168 · Ist 8 · Abbau 160 · AZK NEU −160. Cent soixante heures de
+ *  compte-temps nées d'une Schicht annulée, et deux pages de PDF au lieu
+ *  d'une. L'écran promet pourtant le contraire mot pour mot
+ *  (NachweisTab.jsx : « Storniert, gelöscht oder nicht bestätigt: erscheint
+ *  hier nie. ») et le Wortlaut (55) aussi : seul storniert est exclu du LN.
+ *
+ *  La question prend donc un nom, au même rang que `istBueroKategorie` — et
+ *  c'est la réponse des LIGNES, puisque c'est le document qu'elles
+ *  remplissent que la répartition décide d'ouvrir ou non. */
+export const zaehltAlsEinsatz = (e) => !!(e && e.wirk && e.wirk.zaehlt);
+
 /** Le mois d'un Einsatz — `date` côté application, `monday`+`tag` côté
  *  fixtures et générateur. Même lecture que le journal AZK. */
 const einsatzMonat = (e) => {
@@ -485,10 +563,14 @@ const einsatzMonat = (e) => {
  *  Les absences restent au document Baustelle — « ein Urlaubstag ist EIN Tag,
  *  er darf nicht in beiden Dokumenten zählen ». Pour qui ne fait QUE du
  *  bureau ce mois-là il n'y a pas de document Baustelle du tout, et ses
- *  absences reviennent alors au document Büro (`nurBuero`). */
+ *  absences reviennent alors au document Büro (`nurBuero`).
+ *
+ *  K-1465 (03.09) : « a-t-il un Einsatz ce mois-ci ? » se lit désormais sous
+ *  `zaehltAlsEinsatz` — une Schicht annulée, effacée ou non confirmée ne
+ *  décide plus de quel document le Mitarbeiter reçoit. */
 export function nachweisAufteilung({ monat, name, kategorien = [], einsaetze = [] } = {}) {
   const bueroTage = (kategorien || []).filter(istBueroKategorie);
-  const eigene = (einsaetze || []).filter((e) => e && gleicherName(e.name, name) && einsatzMonat(e) === monat);
+  const eigene = (einsaetze || []).filter((e) => zaehltAlsEinsatz(e) && gleicherName(e.name, name) && einsatzMonat(e) === monat);
   const nurBuero = bueroTage.length > 0 && eigene.length === 0;
   return {
     nurBuero, hatBuero: bueroTage.length > 0, hatBeides: bueroTage.length > 0 && eigene.length > 0,
@@ -529,8 +611,70 @@ export function azkMerkSchreiben({ merk = {}, key, eingabe, autoWert = null,
     ereignis: { vorher: davor, nachher: String(wert) } };
 }
 
+/*  R02 (03.09) — LES DEUX LECTEURS DU MÊME COMPTE NE LISAIENT PAS LA MÊME
+ *  FENÊTRE. Mesuré : un Vollzeit 168 h qui travaille une journée de 8 h par
+ *  mois de janvier 2025 à août 2026 — vingt mois, Abbau 160 h chacun — lu en
+ *  août 2026 sur UN SEUL écran. Le journal AZK annonçait « Saldo davor
+ *  −3040 h » (vingt mouvements depuis zéro) ; le panneau « AZK Vormonat »,
+ *  dix centimètres plus haut, « −1920 h ». Onze cent vingt heures d'écart
+ *  sur le document que le Mitarbeiter reçoit, et le mois suivant héritait du
+ *  faux puisque le NEU nourrit le Vormonat.
+ *  LA CAUSE : `tiefe = 12` bornait la chaîne à douze mois et `rest <= 0` la
+ *  faisait REPARTIR DE ZÉRO au treizième, sans le moindre drapeau ; le
+ *  journal, lui, remontait jusqu'au premier Einsatz du Mitarbeiter. Pire
+ *  qu'un décalage : une fenêtre GLISSANTE de douze mois FIGE le solde à
+ *  −1920 h pour toujours, quelle que soit l'ancienneté. Un compte-temps ne
+ *  se remet pas à zéro parce que l'app ne remonte que douze mois.
+ *  DEPUIS : un seul endroit dit où le compte commence, et les deux lecteurs
+ *  le lui demandent. `tiefe` n'est plus un plafond mais un PLANCHER. */
+const AZK_FENSTER_MAX = 360; // trente ans : une date aberrante ne remonte pas sans fond
+
+/** Le PREMIER mois que le compte doit remonter depuis `bis` : le plus ancien
+ *  mois qui porte quelque chose pour CE compte — un Einsatz du Mitarbeiter,
+ *  ou un Vormonat mémorisé (`merk`) — et au minimum `plancher` mois avant
+ *  `bis`. Appelée par la chaîne (`azkVormonatAuto`) ET par son journal
+ *  (`azkJournalFuer`) : c'est ce partage qui les empêche de diverger. */
+function azkStartMonat({ bis, name, einsaetze = [], merk = {}, maId = null,
+  bereich = null, plancher = 12 } = {}) {
+  let start = String(bis);
+  for (let i = 0; i < plancher; i++) start = monatDavor(start);
+  let boden = String(bis);
+  for (let i = 0; i < AZK_FENSTER_MAX; i++) boden = monatDavor(boden);
+  const beachte = (m) => { if (m && m < start && m >= boden) start = m; };
+  for (const e of einsaetze || []) {
+    if (!e || !gleicherName(e.name, name)) continue;
+    // Même lecture de la date que le journal : `date` côté app (LohnBereich),
+    // monday+tag côté fixtures.
+    const d = e.date || dayDate(e.monday, e.tag);
+    if (!d) continue;
+    const iso = d instanceof Date ? (isNaN(d) ? null : isoDay(d)) : String(d);
+    if (iso) beachte(iso.slice(0, 7));
+  }
+  for (const k of Object.keys(merk || {})) {
+    const t = k.split("|");
+    const istBueroKey = t.length === 3 && t[1] === "buero";
+    if (t[0] !== String(maId)) continue;
+    if (istBueroKey !== (bereich === "buero")) continue; // chaque compte sa mémoire
+    beachte(istBueroKey ? t[2] : t[1]);
+  }
+  return start;
+}
+
+/** Le nombre de mois qui séparent `von` de `bis` — la profondeur de remontée. */
+const monatsAbstand = (von, bis) => {
+  const [ja, ma] = String(von).split("-").map(Number);
+  const [jb, mb] = String(bis).split("-").map(Number);
+  if (![ja, ma, jb, mb].every(Number.isFinite)) return 0;
+  return Math.max(0, (jb - ja) * 12 + (mb - ma));
+};
+
 export function azkVormonatAuto({ monat, name, sd, einsaetze = [], kategorienVon = () => [],
   merk = {}, maId = null, tiefe = 12, bereich = null, sollStunden = null, ist = {} } = {}) {
+  // R02 (03.09) : la chaîne descend jusqu'au premier mois qui porte quelque
+  // chose — `tiefe` n'en est que le plancher. Le compte du bureau ne connaît
+  // aucun Einsatz : sa fenêtre ne se règle que sur sa propre mémoire.
+  const spanne = monatsAbstand(azkStartMonat({ bis: monat, name, merk, maId, bereich,
+    plancher: tiefe, einsaetze: bereich === "buero" ? [] : einsaetze }), monat);
   const vormonatVon = (m, rest) => {
     const gespeichert = merk[azkMerkKey(maId, m, bereich)];
     if (gespeichert && gespeichert.azkVormonat != null) return +gespeichert.azkVormonat || 0;
@@ -552,7 +696,7 @@ export function azkVormonatAuto({ monat, name, sd, einsaetze = [], kategorienVon
     // alors neu = vormonat (n°227), il n'y a rien à re-trier ici.
     return n.azk.neu;
   };
-  return vormonatVon(monat, tiefe);
+  return vormonatVon(monat, spanne);
 }
 
 // ============================================================
@@ -606,9 +750,17 @@ export function azkJournalFuer({ name, sd, einsaetze = [], kategorienVon = () =>
   // à Einsätze. Sans cela, un mois porté par ses seules catégories (Krank
   // saisi, …) bougeait le compte au panneau et manquait au journal. Le tri
   // « gefuehrt » ci-dessous laisse traverser les mois vides sans mouvement.
+  // R02 (03.09) : « les MÊMES mois » n'était vrai que la première année — le
+  // journal remontait au premier Einsatz, la chaîne s'arrêtait à douze mois.
+  // Les deux demandent maintenant leur premier mois à `azkStartMonat`, et le
+  // journal remplit la fenêtre SANS TROU : un mois porté par ses seules
+  // catégories, même vieux de trois ans, ne peut plus bouger le panneau en
+  // manquant au journal. Le tri « gefuehrt » plus bas laisse traverser les
+  // mois vides sans mouvement.
   if (bisMonat) {
     let m = String(bisMonat);
-    for (let i = 0; i <= 12; i++) { set.add(m); m = monatDavor(m); }
+    const start = azkStartMonat({ bis: m, name, einsaetze: eig, merk, maId, bereich });
+    for (let i = 0; i <= AZK_FENSTER_MAX && m >= start; i++) { set.add(m); m = monatDavor(m); }
   }
   const monate = [...set].sort().filter((m) => !bisMonat || m <= bisMonat);
   const out = [];

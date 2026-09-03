@@ -23,7 +23,7 @@ import { VERMERK_SPALTEN, vermerkFelder } from "../abschluss/logic.js";
 // du mois : la paie d'un mois. Wilfrid a tranché — mêmes droits que la
 // fermeture du mois de paie : Geschäftsführung, Lohnbuchhaltung, Administrator.
 // C'est exactement le domaine « abschluss » de lib/roles.js.
-import { darfSchreiben } from "../../lib/roles.js";
+import { darfSchreiben, schreibRollen, DROLE_LABEL } from "../../lib/roles.js";
 
 export const BUERO_KEY = "state:buero"; // [{id, maId, datum, von, bis, stunden, notiz, akteur, ts, geprueft?}]
 export const BUERO_QK = ["lohn", "buero"];
@@ -54,8 +54,18 @@ const monatFehler = (monat) => {
 // Q14 (02.09.2026, agents) : règle retenue par Wilfrid — mêmes droits que la
 // clôture du mois de paie. La rolle reste FACULTATIVE (comme au verrou du
 // mois, audit G17) : seul un appelant qui la fournit se fait juger.
-const rolleFehler = (rolle) => (rolle && !darfSchreiben("abschluss", rolle)
-  ? "Nur Geschaeftsfuehrung, Lohnbuchhaltung und Administrator schliessen einen Monat" : null);
+//
+// 03.09.2026, R05/A1 — « le droit était écrit, jamais lu ». Le verrou du mois
+// juge contre la SURCHARGE de la matrice (`stammdaten.schreibrechte`, §14.2 ;
+// abschluss/repository.js:38) : la GF retire la Lohnbuchhaltung du domaine
+// « abschluss » et le mois ne se ferme plus. Le verrou du Büro fige la MÊME
+// matière et lisait la liste standard seule : le même profil, refusé d'un côté,
+// figeait la paie du bureau de l'autre. Il lit désormais la même surcharge, et
+// son refus NOMME la liste effective au lieu de réciter trois noms en dur —
+// un refus qui ment sur les profils autorisés envoie chercher le mauvais.
+const rolleFehler = (rolle, schreibRechte) => (rolle && !darfSchreiben("abschluss", rolle, schreibRechte)
+  ? "Nur " + schreibRollen("abschluss", schreibRechte).map((r) => DROLE_LABEL[r] || r).join(", ")
+    + " schliessen einen Monat" : null);
 
 // Bloc 15 : un mois clôturé n'accepte plus AUCUNE écriture Büro.
 // Depuis la réouverture (A3), la clé SURVIT à la levée du verrou — elle porte
@@ -165,8 +175,8 @@ const _roh = {
     return a && typeof a === "object" ? a : {};
   },
 
-  async monatSchliessen(monat, akteur, rolle = null) {
-    const rf = rolleFehler(rolle);
+  async monatSchliessen(monat, akteur, rolle = null, schreibRechte = null) {
+    const rf = rolleFehler(rolle, schreibRechte);
     if (rf) throw new Error(rf);
     const mf = monatFehler(monat);
     if (mf) throw new Error(mf);
@@ -196,8 +206,8 @@ const _roh = {
   // bureau du mois étaient perdues pour la paie. Comme au verrou du mois
   // (abschluss/repository.js#oeffnen), rouvrir n'est JAMAIS silencieux : un
   // motif est exigé, et la ligne part au Verlauf (doctrine n°158).
-  async monatOeffnen(monat, grund, akteur, rolle = null) {
-    const rf = rolleFehler(rolle);
+  async monatOeffnen(monat, grund, akteur, rolle = null, schreibRechte = null) {
+    const rf = rolleFehler(rolle, schreibRechte);
     if (rf) throw new Error(rf);
     const mf = monatFehler(monat);
     if (mf) throw new Error(mf);

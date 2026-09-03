@@ -10,7 +10,11 @@
 //  sources que le coin todo / cockpit Teamleiter) — on n'en recalcule aucun.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
-import { tt, activeLocale } from "../../../i18n.js";
+import { tt } from "../../../i18n.js";
+// 03.09.2026, agents — l'horodatage de la trace vient désormais du formateur
+// de la maison (dates.js l.141-144 : « jamais un jour/mois sans année, jamais
+// l'heure du navigateur d'un Mitarbeiter en déplacement »).
+import { tsLabel } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
 import { C } from "../../../styles.js";
 import { MEM, DEMO, modus, dualSchreiben } from "../../../lib/storage.js";
@@ -43,11 +47,18 @@ const AMPEL = {
 };
 const ampel = (s) => AMPEL[s] || AMPEL.ok;
 
-function tsLabel(iso) {
-  if (!iso) return "—";
-  const d = new Date(iso);
-  return isNaN(d) ? "—" : d.toLocaleString(activeLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
-}
+// 03.09.2026, agents — « DEUX AUTORITÉS POUR UN SEUL FAIT », la faute du n°319
+// à l'identique. Ce fichier déclarait ici une `tsLabel` PRIVÉE qui masquait
+// celle de la maison dans tout le fichier : même nom, contrat divergent, et
+// surtout {day,month,hour,minute} sans `year` ni `timeZone` — les deux choses
+// que la loi de dates.js l.141-144 interdit à un horodatage de trace. Mesuré
+// sur les quatre surfaces qu'elle servait (Fehler-Journal, letzte Messung,
+// letztes Ereignis, Protokoll der Zurücksetzungen) : un reset du 15.01.2025 et
+// un du 15.01.2027 s'écrivaient tous deux « 15.01. 08:30 », et l'heure était
+// celle du téléphone, où qu'il fût. La maison rend "" quand il n'y a rien ;
+// l'écran, lui, veut son tiret : c'est tout ce que garde ce helper, qui ne
+// porte plus le nom d'un formateur.
+const tsOderStrich = (iso) => tsLabel(iso) || "—";
 
 // Snapshot { clé: valeurSérialisée } du stockage effectif (démo → MEM, sinon localStorage).
 function speicherSnapshot() {
@@ -541,7 +552,7 @@ export default function DiagnoseView(props) {
               <span className="dg-err-ic">{e.kategorie === "promise" ? "⛓️" : "🐛"}</span>
               <div className="dg-err-b">
                 <div className="dg-err-m">{e.message}</div>
-                <div className="dg-err-meta fns">{e.quelle || e.kategorie} · {tsLabel(e.ts)}</div>
+                <div className="dg-err-meta fns">{e.quelle || e.kategorie} · {tsOderStrich(e.ts)}</div>
               </div>
             </div>
           ))}
@@ -579,7 +590,7 @@ export default function DiagnoseView(props) {
           <div className="dg-kv"><span>{tt("Modus")}</span><b>{modus() === "team" ? tt("Team") : tt("Lokal")}</b></div>
           <div className="dg-kv"><span>{tt("Datenquelle")}</span><b>{sync.backendLabel}</b></div>
           <div className="dg-kv"><span>{tt("Demo aktiv")}</span><b>{sync.demo ? tt("ja") : tt("nein")}</b></div>
-          <div className="dg-kv"><span>{tt("Letzte Messung")}</span><b>{tsLabel(sync.letzteMessung)}</b></div>
+          <div className="dg-kv"><span>{tt("Letzte Messung")}</span><b>{tsOderStrich(sync.letzteMessung)}</b></div>
           {/* Bascule tables (23.07) : backfill KV → tables (Phase 1 — Mitarbeiter,
               Baustellen, Schichten, Zuweisungen + Bestätigungs-Status). */}
           <div className="kf-lt-akt no-print" style={{ marginTop: 8, flexWrap: "wrap", gap: 6 }}>
@@ -656,7 +667,7 @@ export default function DiagnoseView(props) {
           <Kpi l="Einträge gesamt" v={zus.gesamt} c={C.ink} />
           <Kpi l="Fehler" v={zus.fehler} c={zus.fehler > 0 ? C.red : C.green} />
           <Kpi l="Warnungen" v={zus.warnungen} c={zus.warnungen > 0 ? C.amber : C.green} />
-          <Kpi l="Letztes Ereignis" v={tsLabel(zus.letzterTs)} c={C.slate} />
+          <Kpi l="Letztes Ereignis" v={tsOderStrich(zus.letzterTs)} c={C.slate} />
         </div>
         {Object.keys(zus.nachKategorie).length > 0 && (
           <div className="dg-kats">
@@ -693,7 +704,7 @@ export default function DiagnoseView(props) {
             <span className="fns">{tt("Der Administrator kann alle operativen Inhalte löschen und den vorherigen Stand aus dem automatischen Backup wiederherstellen.")}</span>
           </div>
           {resetAudit.length>0&&<details className="hint" style={{marginTop:9}}><summary>{tt("Protokoll der Zurücksetzungen")} ({resetAudit.length})</summary>
-            {resetAudit.slice().reverse().map((a)=><div className="fns" key={a.id}>{tsLabel(a.ts)} · <b>{a.wer}</b> · {a.grund} · {a.bereiche} {tt("Bereiche")}</div>)}</details>}
+            {resetAudit.slice().reverse().map((a)=><div className="fns" key={a.id}>{tsOderStrich(a.ts)} · <b>{a.wer}</b> · {a.grund} · {a.bereiche} {tt("Bereiche")}</div>)}</details>}
         </div>
       </Sec>
     </div>

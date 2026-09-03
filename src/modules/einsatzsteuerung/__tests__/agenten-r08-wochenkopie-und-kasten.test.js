@@ -201,7 +201,12 @@ describe("R08 · ce que la copie emporte avec elle (A11 · l'argent, A3 · le cy
   });
 });
 
-describe("R08 · dupliquer un Kasten decale les index et n'en previent qu'un seul module", () => {
+// 03.09.2026, agents R08 — le titre de ce groupe disait « … et n'en previent
+// qu'un seul module » : c'etait vrai le 02.09 au matin, quand `dupB` ne
+// prevenait que le chat. Il previent depuis le Verlauf (A13) et, ce jour, la
+// PORTE. Ce qui reste vrai du titre — le decalage d'index — est garde ; ce qui
+// ne l'est plus est corrige, pas efface.
+describe("R08 · dupliquer un Kasten decale les index — qui en est prevenu, et par ou passent les noms", () => {
   it("SAIN — dupB sait que les index bougent : il deplace les fils de chat", () => {
     expect(dupB).toContain("chatRepository.bloeckeVerschieben(week.tag,bi+1)");
   });
@@ -268,13 +273,35 @@ describe("R08 · dupliquer un Kasten decale les index et n'en previent qu'un seu
     expect(verts.map((e) => e.name)).not.toContain("P-R08-MA-A");
   });
 
-  it.fails("DEFAUT — la duplication d'un Kasten ne passe pas davantage par la porte", () => {
-    // Meme famille que copyWeek : `dupB` recopie les `pers[].perDay` du
-    // Kasten source tels quels. Les noms sont reposes sur les MEMES jours,
-    // donc les memes conges et les memes documents s'appliquent — et
-    // pourtant aucune question n'est posee. Une equipe complete peut
-    // ainsi etre dupliquee sur une seconde Baustelle le meme jour.
-    expect(dupB).toMatch(/zellenEntscheidung|darfEingeplantWerden|tuer\(/);
+  // REPARE le 03.09.2026, agents R08 — MEME DECISION QUE copyWeek (les 245,
+  // 02.09 : « la copie pose la question a la porte, pour chaque personne
+  // reportee »). Le fait mesure etait exact : `dupB` recopiait les
+  // `pers[].perDay` du Kasten source tels quels. Les noms sont reposes sur les
+  // MEMES jours — donc les memes conges approuves, les memes formations et les
+  // memes documents expires s'appliquent — et pourtant aucune question n'etait
+  // posee. Une equipe complete pouvait ainsi etre dupliquee sur une seconde
+  // Baustelle le meme jour, alors que la meme pose faite A LA MAIN dans la
+  // cellule aurait ete REFUSEE avec motif par `zellenEntscheidung`.
+  // `dupB` etait le dernier des gestes qui ecrivent des cellules en masse —
+  // `setP`, `teamVomVortag`, `copyWeek` avaient deja la leur — a ne pas
+  // consulter la porte. Wortlaut 171 et 33 valent a l'ECRITURE.
+  it("REPARE — la duplication d'un Kasten passe desormais par la porte, elle aussi", () => {
+    // 1) la porte est appelee, nom par nom, sur le jour ou la copie retombe
+    //    (ici le MEME jour que la source : c'est ce jour-la qui decide) ;
+    expect(dupB).toMatch(/tuerFuerName\(nm,dayDate\(week\.monday,dd\)/);
+    // 2) ce que la porte refuse est VIDE : le poste reste, la personne part ;
+    expect(dupB).toContain('pd.gemeldet="";pd.maId="";');
+    // 3) l'ecarte est nomme avec le motif DE LA PORTE, jamais un motif d'ici ;
+    expect(dupB).toContain("sperrText(a.gruende,tt,dateLabel)");
+    expect(dupB).toContain('tt("kann nicht eingeplant werden")');
+    // 4) et la trace le dit (A13), du meme geste que `woche_kopiert`.
+    expect(dupB).toContain("abgewiesen:abgewiesen.map(");
+    // La porte est celle de l'ECRAN : `dupB` vit dans le meme PlanEdit que
+    // `tuerFuerName`, qui seul tient le contexte memoise (U0.2 / garde G1).
+    // Aucune seconde regle n'est recopiee dans `dupB` — sinon deux portes
+    // pourraient donner deux reponses au meme fait.
+    expect(APP).toContain("const tuerFuerName=(name,dd,funktion)=>");
+    expect(dupB).not.toMatch(/darfEingeplantWerden\(/);
   });
 
   it("REPARE — la duplication ecrit desormais au Verlauf (A13)", () => {

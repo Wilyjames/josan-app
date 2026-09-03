@@ -19,6 +19,15 @@
 //  Les `it.fails` prouvent un défaut : ils PASSENT tant que le défaut vit,
 //  et rougiront le jour de la réparation — ce jour-là on les retourne en
 //  `it(...)`. Les `it(...)` ordinaires tiennent ce qui est SAIN.
+//
+//  03.09.2026 — CE JOUR EST ARRIVÉ. Les six portes sans serrure ont été
+//  fermées dans `src/lib/dates.js` : `revDate` teste `isNaN` des DEUX côtés,
+//  `isoDay` ne fait plus de clé d'une date illisible, `dayDate` convertit son
+//  index de jour et refuse ce qui n'est pas un nombre, `monthKey` a une
+//  serrure ET lit la chaîne ISO comme le reste du module, `monthLabel` se tait
+//  au lieu d'écrire « Invalid Date », `weekTagFor` accepte le `monday` que la
+//  maison stocke. Les neuf `it.fails` sont retournés ; les tests « la mesure »
+//  racontent désormais l'état RÉPARÉ, avec ce qu'ils mesuraient la veille.
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
@@ -36,42 +45,50 @@ const KAPUTT = new Date("pas une date");  // Invalid Date : `isNaN(d)` vaut true
 afterEach(() => { vi.useRealTimers(); });
 
 // ------------------------------------------------------------
-//  DÉFAUT ① — `revDate` GARDE LA CHAÎNE ET LAISSE PASSER LA DATE INVALIDE.
+//  RÉPARÉ ① (03.09) — `revDate` GARDE MAINTENANT SES DEUX BRANCHES.
 //
-//  dates.js l.37 :
+//  CE QUI ÉTAIT MESURÉ LA VEILLE — dates.js l.37 :
 //    export function revDate(x){if(x instanceof Date)return x;
 //      if(typeof x==="string"){const d=new Date(x);return isNaN(d)?null:d;}
 //      return null;}
 //
-//  La branche CHAÎNE teste `isNaN`. La branche DATE ne teste RIEN : elle rend
-//  l'objet tel quel. Le contrat annoncé par tous ses appelants — « rend une
-//  Date valide ou null » — n'est donc tenu qu'à moitié, et la moitié qui
-//  cède est celle qui alimente `dayDate`, `weekLabel`, `tageBis`,
-//  `berlinDatum` et `berlinZeit`. `dateLabel`, sa voisine de deux lignes,
-//  teste bien `!isNaN` : la maison connaît la garde, elle ne l'a pas posée là.
+//  La branche CHAÎNE testait `isNaN`. La branche DATE ne testait RIEN : elle
+//  rendait l'objet tel quel. Le contrat annoncé par tous ses appelants — « rend
+//  une Date valide ou null » — n'était donc tenu qu'à moitié, et la moitié qui
+//  cédait alimentait `dayDate`, `weekLabel`, `tageBis`, `berlinDatum` et
+//  `berlinZeit`. `dateLabel`, sa voisine de deux lignes, testait bien `!isNaN` :
+//  la maison connaissait la garde, elle ne l'avait pas posée là.
+//
+//  GESTE : `return isNaN(x)?null:x;` dans la branche Date. Une seule expression,
+//  et `tageBis`, `dayDate`, `weekLabel`, les deux formateurs Berlin retrouvent
+//  d'un coup le contrat qu'ils annonçaient.
 // ------------------------------------------------------------
-describe("① revDate — la garde de la maison ne couvre pas la Date invalide", () => {
-  it.fails("revDate(new Date('x')) devrait rendre null, comme pour une chaîne illisible", () => {
+describe("① revDate — la garde de la maison couvre la Date invalide", () => {
+  it("revDate(new Date('x')) rend null, comme pour une chaîne illisible", () => {
     expect(revDate("pas une date")).toBeNull();   // la branche chaîne tient
-    expect(revDate(KAPUTT)).toBeNull();           // ← la branche Date cède
+    expect(revDate(KAPUTT)).toBeNull();           // la branche Date tient aussi
+    expect(revDate(MONTAG), "une Date valide passe intacte").toBe(MONTAG);
   });
 
-  it("la preuve du texte : `isNaN` n'apparaît que dans la branche chaîne", () => {
+  it("la preuve du texte : `isNaN` garde désormais les DEUX branches", () => {
     const ligne = SRC.split("\n").find((l) => l.startsWith("export function revDate"));
     expect(ligne, "revDate est bien sur une ligne").toBeTruthy();
-    expect(ligne).toContain("if(x instanceof Date)return x;");
-    expect(ligne.slice(0, ligne.indexOf("typeof")), "aucune garde avant la branche chaîne")
-      .not.toContain("isNaN");
+    expect(ligne).toContain("if(x instanceof Date)return isNaN(x)?null:x;");
+    expect(ligne.slice(0, ligne.indexOf("typeof")), "la garde est posée AVANT la branche chaîne")
+      .toContain("isNaN");
   });
 
-  it.fails("la conséquence chez tageBis : une entrée illisible doit rendre null, pas NaN", () => {
+  it("la conséquence chez tageBis : une entrée illisible rend null, pas NaN", () => {
     expect(tageBis("pas une date", MONTAG)).toBeNull();  // tenu
-    expect(tageBis(KAPUTT, MONTAG)).toBeNull();          // ← rend NaN
+    expect(tageBis(KAPUTT, MONTAG)).toBeNull();          // tenu depuis le 03.09
+    expect(tageBis(D(2026, 8, 13), MONTAG), "et le nominal ne bouge pas").toBe(3);
   });
 });
 
 // ------------------------------------------------------------
-//  DÉFAUT ② — `isoDay` ÉCRIT « NaN-NaN-NaN » ET PERSONNE NE LE RELIT.
+//  RÉPARÉ ② (03.09) — `isoDay` N'ÉCRIT PLUS « NaN-NaN-NaN ».
+//
+//  CE QUI ÉTAIT MESURÉ LA VEILLE :
 //
 //  dates.js l.10 :
 //    export function isoDay(d){return d instanceof Date
@@ -85,169 +102,231 @@ describe("① revDate — la garde de la maison ne couvre pas la Date invalide",
 //  `dateLabel` (l.9), elle, teste `!isNaN` et rend "" — deux fonctions
 //  jumelles, deux contrats.
 //
-//  SCÉNARIO : une semaine dont `monday` est une Date déjà invalide (import
+//  SCÉNARIO : une semaine dont `monday` était une Date déjà invalide (import
 //  Excel, restauration de sauvegarde, clé de plan égarée du n°412) →
-//  `dayDate` rend une Date invalide (défaut ③) → `isoDay` la date
-//  « NaN-NaN-NaN » → la ligne part au repository avec un jour qui n'existe
+//  `dayDate` rendait une Date invalide (défaut ③) → `isoDay` la datait
+//  « NaN-NaN-NaN » → la ligne partait au repository avec un jour qui n'existe
 //  pas, sans une exception, sans une trace.
+//
+//  GESTE : `d instanceof Date&&!isNaN(d)`, mot pour mot la garde de `dateLabel`
+//  deux lignes plus haut. Les deux jumelles ont enfin le même contrat.
 // ------------------------------------------------------------
-describe("② isoDay — une Date invalide devient une clé de jour", () => {
-  it.fails("isoDay(Date invalide) devrait rendre \"\", comme dateLabel", () => {
+describe("② isoDay — une Date invalide ne devient plus une clé de jour", () => {
+  it("isoDay(Date invalide) rend \"\", comme dateLabel", () => {
     expect(dateLabel(KAPUTT), "dateLabel tient son contrat").toBe("");
-    expect(isoDay(KAPUTT)).toBe("");   // ← rend "NaN-NaN-NaN"
+    expect(isoDay(KAPUTT)).toBe("");   // tenu depuis le 03.09
   });
 
   it("la mesure exacte de ce qui est écrit aujourd'hui", () => {
-    expect(isoDay(KAPUTT)).toBe("NaN-NaN-NaN");
+    // La veille du 03.09 cette même ligne mesurait « NaN-NaN-NaN » — une clé de
+    // jour qui partait au repository. Aujourd'hui la chaîne est vide, donc
+    // FAUSSE : `tag=d?isoDay(d):null` et planung.js l.155 n'écrivent plus rien.
+    expect(isoDay(KAPUTT)).toBe("");
+    expect(isoDay(null), "ni null").toBe("");
+    expect(isoDay(dayDate(KAPUTT, 2)), "ni la Date issue d'un lundi illisible").toBe("");
+    expect(Boolean(isoDay(KAPUTT)), "une clé vide est FALSY, elle se voit").toBe(false);
+    expect(isoDay(MONTAG), "et le nominal ne bouge pas").toBe("2026-08-10");
   });
 });
 
 // ------------------------------------------------------------
-//  DÉFAUT ③ — `dayDate` ADDITIONNE UNE CHAÎNE AU LIEU D'UN JOUR.
+//  RÉPARÉ ③ (03.09) — `dayDate` ADDITIONNE UN JOUR, PLUS UNE CHAÎNE.
 //
-//  dates.js l.36 :
+//  CE QUI ÉTAIT MESURÉ LA VEILLE — dates.js l.36 :
 //    export function dayDate(mon,tag){const m=revDate(mon);if(!m)return null;
 //      const d=new Date(m);d.setDate(d.getDate()+tag);return d;}
 //
-//  `tag` n'est ni validé ni converti. Si `tag` est la CHAÎNE "3",
-//  `d.getDate()+tag` n'additionne pas : il CONCATÈNE. Pour un lundi 10.08,
-//  10 + "3" vaut "103", et `setDate("103")` porte la date au 21.11.2026 —
+//  `tag` n'était ni validé ni converti. Si `tag` était la CHAÎNE "3",
+//  `d.getDate()+tag` n'additionnait pas : il CONCATÉNAIT. Pour un lundi 10.08,
+//  10 + "3" valait "103", et `setDate("103")` portait la date au 21.11.2026 —
 //  trois mois et onze jours plus loin, en silence, sans exception.
 //
-//  L'entrée est plausible : les index de jour circulent en chaîne dans cette
+//  L'entrée était plausible : les index de jour circulent en chaîne dans cette
 //  maison. Les clés du plan s'écrivent `${tag}_${nom}` et se redécoupent par
 //  `k.slice(0,i)` (format.js l.105, `schluesselKarteNormalisieren`) ; un
 //  `<select>` de jour rend une chaîne — App.jsx l.6414 écrit d'ailleurs
 //  `dayDate(week.monday,+md)`, avec un `+` de rattrapage POSÉ CHEZ
 //  L'APPELANT. Leçon 21 de la maison : quand l'appelant doit compenser, la
 //  faute n'est pas chez lui.
+//
+//  GESTE : `const t=Number(tag);if(!Number.isFinite(t))return null;` avant
+//  l'addition. La chaîne "3" redevient jeudi ; un tag illisible (undefined, un
+//  nom de jour) rend null au lieu d'une Date invalide qui franchissait tous les
+//  `if(e.date)` de l'application. Le `+` de l'appelant reste — il ne coûte rien
+//  et il n'est plus le seul rempart.
 // ------------------------------------------------------------
-describe("③ dayDate — un index de jour en chaîne déplace la Schicht de trois mois", () => {
+describe("③ dayDate — l'index de jour en chaîne retrouve son jour", () => {
   it("le contrat, quand le tag est un nombre : lundi + 3 = jeudi", () => {
     expect(isoDay(dayDate(MONTAG, 3))).toBe("2026-08-13");
     expect(isoDay(dayDate(MONTAG, 0))).toBe("2026-08-10");
     expect(isoDay(dayDate(MONTAG, 6))).toBe("2026-08-16");
   });
 
-  it.fails("le même jour demandé en chaîne devrait donner le même jour", () => {
-    expect(isoDay(dayDate(MONTAG, "3"))).toBe("2026-08-13");   // ← rend 2026-11-11
+  it("le même jour demandé en chaîne donne le même jour", () => {
+    expect(isoDay(dayDate(MONTAG, "3"))).toBe("2026-08-13");   // tenu depuis le 03.09
   });
 
-  it("la mesure : « 3 » envoie la Schicht au 11.11.2026, « 0 » au 08.11.2026", () => {
-    expect(isoDay(dayDate(MONTAG, "3"))).toBe("2026-11-11");
-    expect(isoDay(dayDate(MONTAG, "0"))).toBe("2026-11-08");
+  it("la mesure : « 3 » est jeudi, « 0 » est le lundi lui-même", () => {
+    // La veille du 03.09 cette même ligne mesurait 2026-11-11 et 2026-11-08 :
+    // trois mois d'écart, en silence. Les sept jours de la semaine, en chaîne,
+    // valent maintenant exactement ce qu'ils valent en nombre.
+    expect(isoDay(dayDate(MONTAG, "3"))).toBe("2026-08-13");
+    expect(isoDay(dayDate(MONTAG, "0"))).toBe("2026-08-10");
+    for (let d = 0; d < 7; d++) expect(isoDay(dayDate(MONTAG, String(d)))).toBe(isoDay(dayDate(MONTAG, d)));
   });
 
-  it("l'appelant qui compense existe bel et bien dans le code du plan", () => {
+  it("un tag qui n'est pas un jour rend null, plutôt qu'une Date invalide", () => {
+    expect(dayDate(MONTAG, undefined), "un tag absent").toBeNull();
+    expect(dayDate(MONTAG, "Donnerstag"), "un nom de jour n'est pas un index").toBeNull();
+    expect(dayDate(MONTAG, null), "null vaut 0, comme avant").not.toBeNull();
+    expect(isoDay(dayDate(MONTAG, null))).toBe("2026-08-10");
+  });
+
+  it("l'appelant qui compensait existe toujours dans le code du plan", () => {
+    // Le `+` de App.jsx l.6414 n'est plus un rattrapage mais une ceinture : la
+    // maison des dates tient désormais le contrat toute seule.
     const app = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
     expect(app, "App.jsx l.6414 pose un + de rattrapage").toContain("dayDate(week.monday,+md)");
   });
 
-  it.fails("dayDate d'un lundi invalide devrait rendre null, pas une Date invalide", () => {
+  it("dayDate d'un lundi invalide rend null, pas une Date invalide", () => {
     expect(dayDate(null, 2), "null tenu").toBeNull();
-    expect(dayDate(KAPUTT, 2)).toBeNull();   // ← rend Invalid Date, truthy
+    expect(dayDate(KAPUTT, 2)).toBeNull();   // tenu depuis le 03.09 (via revDate ①)
   });
 });
 
 // ------------------------------------------------------------
-//  DÉFAUT ④ — `monthKey` N'A AUCUNE GARDE : « NaN-NaN » DEVIENT UN MOIS.
+//  RÉPARÉ ④ (03.09) — `monthKey` A UNE SERRURE, ET ELLE LIT LA CHAÎNE.
 //
-//  dates.js l.128 :
+//  CE QUI ÉTAIT MESURÉ LA VEILLE — dates.js l.128 :
 //    export const monthKey=(d)=>`${d.getFullYear()}-${String(
 //      d.getMonth()+1).padStart(2,"0")}`;
 //
 //  Deux entrées plausibles, deux façons de mentir :
 //   · une Date INVALIDE (produite par le défaut ③, et TRUTHY, donc elle
-//     franchit tous les `if(e.date)` de l'application) rend la chaîne
+//     franchissait tous les `if(e.date)` de l'application) rendait la chaîne
 //     « NaN-NaN ». C'est un mois de paie et de statistique : App.jsx l.4906
 //     `[...new Set(monatsQuelle.map(e=>monthKey(e.date)))]` en fait une
 //     ENTRÉE DE MENU, l.7663 et l.9683 en font un seau d'agrégation
 //     d'heures et d'euros. Rubrique A11 : de l'argent rangé sous un mois
 //     qui n'existe pas.
 //   · une CHAÎNE ISO — la forme sous laquelle `monday` dort réellement dans
-//     state:wa — fait lever un TypeError non attrapé (`d.getFullYear is not
+//     state:wa — faisait lever un TypeError non attrapé (`d.getFullYear is not
 //     a function`). Tout le reste du module (`revDate`, `tageBis`,
-//     `tagStart`, `berlinZeit`) accepte la chaîne ; `monthKey` seul plante.
+//     `tagStart`, `berlinZeit`) accepte la chaîne ; `monthKey` seul plantait.
+//
+//  GESTE : une résolution unique avant le gabarit — Date valide, sinon un jour
+//  seul `AAAA-MM-JJ` lu en LOCAL comme chez `tagStart` (sinon un `monday` du
+//  1ᵉʳ tomberait dans le mois précédent), sinon `revDate` pour l'horodatage
+//  complet ; rien de lisible → "". Le seau « NaN-NaN » n'a plus de source, et
+//  le mois vide est FALSY : un `if` le voit, une somme ne s'y range pas.
 // ------------------------------------------------------------
-describe("④ monthKey — la clé du mois n'a pas de serrure", () => {
+describe("④ monthKey — la clé du mois a sa serrure", () => {
   it("le contrat nominal", () => {
     expect(monthKey(D(2026, 8, 10))).toBe("2026-08");
   });
 
-  it.fails("une Date invalide ne devrait jamais devenir un mois", () => {
-    expect(monthKey(KAPUTT)).toBe("");   // ← rend "NaN-NaN"
+  it("une Date invalide ne devient jamais un mois", () => {
+    expect(monthKey(KAPUTT)).toBe("");   // tenu depuis le 03.09
   });
 
-  it("la mesure : le seau de mois « NaN-NaN » existe, et il est TRUTHY", () => {
-    expect(monthKey(KAPUTT)).toBe("NaN-NaN");
+  it("la mesure : le seau de mois « NaN-NaN » n'a plus de source", () => {
+    // La veille du 03.09 : monthKey(KAPUTT) valait « NaN-NaN », et dayDate(KAPUTT,2)
+    // rendait une Date invalide TRUTHY qui franchissait tous les if(e.date).
+    expect(monthKey(KAPUTT)).toBe("");
     const faux = dayDate(KAPUTT, 2);
-    expect(Boolean(faux), "il franchit tous les if(e.date)").toBe(true);
-    expect(monthKey(faux)).toBe("NaN-NaN");
+    expect(faux, "la source elle-même a disparu (③)").toBeNull();
+    expect(monthKey(faux), "et null ne se range plus sous un mois").toBe("");
+    expect(Boolean(monthKey(KAPUTT)), "un mois vide est FALSY, il se filtre").toBe(false);
   });
 
-  it.fails("monthKey devrait accepter la chaîne ISO comme tout le module, pas planter", () => {
+  it("monthKey accepte la chaîne ISO comme tout le module, sans planter", () => {
     expect(tagStart("2026-08-10"), "tagStart accepte la chaîne").toBeInstanceOf(Date);
-    expect(monthKey("2026-08-10")).toBe("2026-08");   // ← TypeError
+    expect(monthKey("2026-08-10")).toBe("2026-08");   // tenu depuis le 03.09
+    expect(monthKey(D(2026, 9, 1).toISOString()), "le monday de state:wa, horodatage complet")
+      .toBe("2026-09");
+    expect(monthKey("2026-09-01"), "un jour seul se lit LOCAL, pas UTC").toBe("2026-09");
+    expect(monthKey("pas une date")).toBe("");
+    expect(monthKey(null)).toBe("");
   });
 });
 
 // ------------------------------------------------------------
-//  DÉFAUT ⑤ — `monthLabel` AFFICHE « Invalid Date » À L'ÉCRAN.
+//  RÉPARÉ ⑤ (03.09) — LE MOIS QUI N'EXISTE PAS N'A PLUS DE NOM.
 //
-//  dates.js l.129 :
+//  CE QUI ÉTAIT MESURÉ LA VEILLE — dates.js l.129 :
 //    export const monthLabel=(mk)=>{const[y,m]=mk.split("-").map(Number);
 //      return new Date(y,m-1,1).toLocaleDateString(activeLocale(),…);};
 //
 //  Aucun garde-fou. Nourri du « NaN-NaN » du défaut ④ — ou d'un monthKey
-//  vide, l'état initial de plus d'un `useState` — il rend littéralement la
+//  vide, l'état initial de plus d'un `useState` — il rendait littéralement la
 //  chaîne « Invalid Date », en dur, non traduite, dans les six langues.
-//  Rubrique A8 : un texte d'écran qui échappe à l'i18n. Et « 2026-13 » rend
+//  Rubrique A8 : un texte d'écran qui échappe à l'i18n. Et « 2026-13 » rendait
 //  « Januar 2027 » : un mois inventé au lieu d'un refus.
+//
+//  GESTE : la forme est reconnue avant d'être crue — `^(\d{4})-(\d{1,2})$` et
+//  un mois entre 1 et 12, sinon "". Rien de neuf à traduire : la fonction se
+//  tait, et les 25 écrans qui l'affichent (titres de Sec, options de <select>,
+//  en-têtes d'impression Lohn) n'écrivent plus rien plutôt qu'un mot anglais.
 // ------------------------------------------------------------
-describe("⑤ monthLabel — le mois qui n'existe pas a quand même un nom", () => {
+describe("⑤ monthLabel — le mois qui n'existe pas n'a plus de nom", () => {
   it("le contrat nominal", () => {
     expect(monthLabel("2026-08")).toMatch(/2026/);
   });
 
-  it.fails("un monthKey vide ou impossible ne devrait pas produire de texte d'écran", () => {
-    expect(monthLabel("")).toBe("");           // ← rend "Invalid Date"
+  it("un monthKey vide ou impossible ne produit plus de texte d'écran", () => {
+    expect(monthLabel("")).toBe("");           // tenu depuis le 03.09
   });
 
-  it("la mesure : « Invalid Date » en dur, et un 13ᵉ mois accepté sans un mot", () => {
-    expect(monthLabel("")).toBe("Invalid Date");
-    expect(monthLabel("NaN-NaN")).toBe("Invalid Date");
-    expect(monthLabel("2026-13")).toMatch(/2027/);
+  it("la mesure : plus de « Invalid Date » en dur, et le 13ᵉ mois est refusé", () => {
+    // La veille du 03.09 : "" et "NaN-NaN" rendaient tous deux le texte
+    // « Invalid Date », et "2026-13" inventait « Januar 2027 ».
+    expect(monthLabel("")).toBe("");
+    expect(monthLabel("NaN-NaN")).toBe("");
+    expect(monthLabel("2026-13")).toBe("");
+    expect(monthLabel("2026-00")).toBe("");
+    expect(monthLabel(null), "un état initial nul non plus").toBe("");
+    expect(monthLabel(monthKey(KAPUTT)), "la chaîne du défaut ④ ne fait plus d'écran").toBe("");
+    expect(monthLabel("2026-09"), "et le nominal ne bouge pas").toMatch(/2026/);
   });
 });
 
 // ------------------------------------------------------------
-//  DÉFAUT ⑥ — `weekTagFor` EST LA SEULE À REFUSER LE `monday` DE state:wa.
+//  RÉPARÉ ⑥ (03.09) — UN SEUL CONTRAT POUR LE CHAMP `monday`.
 //
-//  dates.js l.11 :
+//  CE QUI ÉTAIT MESURÉ LA VEILLE — dates.js l.11 :
 //    export function weekTagFor(mon){const e=new Date(mon.getTime()+…);…}
 //
 //  `mon.getTime()` sans `revDate`. Or `week.monday` est stocké en CHAÎNE ISO
 //  (`monday: new Date(2026,6,13).toISOString()`, cf. woche.test.js) et
 //  `weekLabel`, sa voisine immédiate, commence justement par
 //  `const m=revDate(w.monday)`. Deux fonctions du même module, deux contrats
-//  pour le même champ : celle-ci lève un TypeError « mon.getTime is not a
+//  pour le même champ : celle-ci levait un TypeError « mon.getTime is not a
 //  function » — une exception non attrapée sur une entrée que la maison
 //  produit elle-même.
+//
+//  GESTE : `const m=revDate(mon);if(!m)return"";` puis tout le calcul sur `m`.
+//  La chaîne du stockage passe, la Date passe, l'illisible rend "" au lieu du
+//  « - » que la concaténation fabriquait.
 // ------------------------------------------------------------
-describe("⑥ weekTagFor — deux contrats pour un seul champ `monday`", () => {
+describe("⑥ weekTagFor — un seul contrat pour le champ `monday`", () => {
   it("weekLabel, sa voisine, accepte la chaîne ISO du stockage", () => {
     const iso = D(2026, 8, 10).toISOString();
     expect(weekLabel({ monday: iso, tag: "10.08-16.08.26" })).toContain("KW 33");
   });
 
-  it.fails("weekTagFor devrait accepter la même chaîne, pas lever une exception", () => {
+  it("weekTagFor accepte la même chaîne, sans lever d'exception", () => {
     expect(weekTagFor(D(2026, 8, 10).toISOString())).toBe("10.08-16.08.26");
   });
 
-  it("la mesure : l'exception exacte, et la ligne fautive", () => {
-    expect(() => weekTagFor(D(2026, 8, 10).toISOString())).toThrow(TypeError);
-    expect(SRC).toContain("export function weekTagFor(mon){const e=new Date(mon.getTime()");
-    expect(SRC, "weekLabel, elle, passe par revDate").toContain("export function weekLabel(w){const m=revDate(w.monday)");
+  it("la mesure : plus d'exception, et la ligne réparée", () => {
+    // La veille du 03.09 cette même entrée levait un TypeError.
+    expect(() => weekTagFor(D(2026, 8, 10).toISOString())).not.toThrow();
+    expect(weekTagFor(D(2026, 8, 10)), "la Date et sa chaîne donnent le même tag")
+      .toBe(weekTagFor(D(2026, 8, 10).toISOString()));
+    expect(weekTagFor(KAPUTT), "et l'illisible rend \"\", plus un « - » orphelin").toBe("");
+    expect(SRC).toContain("export function weekTagFor(mon){const m=revDate(mon);if(!m)return\"\";");
+    expect(SRC, "weekLabel, elle, passait déjà par revDate").toContain("export function weekLabel(w){const m=revDate(w.monday)");
   });
 });
 

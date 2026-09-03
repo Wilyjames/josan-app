@@ -56,6 +56,18 @@
 //  (:140) réécrit ALORS le magasin entier — les corrections AZK de tous les
 //  autres Mitarbeiter avec.
 //
+//  03.09.2026 — LES TROIS PREUVES DE ② SONT RETOURNÉES, le code de l'écran est
+//  corrigé (`components/NachweisTab.jsx`) :
+//   · `onChange` ne fait plus que retenir la frappe (`setVormTipp`) ;
+//   · `onBlur` appelle `vormonatUebernehmen`, qui décide des DEUX sens — poser
+//     la valeur ET la retirer (`""`) — donc UN geste = UN mouvement, et le
+//     journal AZK ne reçoit plus « -1 » et « -12 » en route vers « -12,5 » ;
+//   · avant de réécrire `state:nachweis` en entier, l'écran vérifie que la
+//     relecture n'a pas PERDU ce que sa dernière lecture réussie portait
+//     (`quellen.merk`) ; sinon il n'écrit rien, le dit, et relit ses sources.
+//     Garde nommée dans la source, avec ce qu'elle ne couvre pas : une toute
+//     première lecture déjà tombée ne laisse aucun témoin à comparer.
+//
 //  INVARIANTS : IDEMPOTENCE (un geste = un mouvement) · TRACE (le journal
 //  AZK doit porter des décisions, pas des frappes) · PANNE (une source
 //  illisible ne se remplace pas par du vide en silence).
@@ -124,37 +136,64 @@ describe("R02 · la correction AZK, geste ou frappe", () => {
       .toMatch(/Le retrait de la correction se[\s\S]{0,12}décide au BLUR, le geste/);
   });
 
-  it.fails("DÉFAUT — chaque frappe écrit le magasin et émet une ligne de journal", () => {
+  // 03.09.2026 — la frappe n'écrit plus. `onChange` ne fait que retenir ce qui
+  // est tapé ; la porte d'écriture (`setVormonat`) n'est plus atteignable que
+  // par le geste complet.
+  it("RÉPARÉ — la frappe n'écrit plus le magasin et n'émet plus de ligne de journal", () => {
     expect(VUE, "onChange ne doit pas appeler la porte d'écriture")
       .not.toContain('onChange={(e) => { const v = e.target.value; setVormTipp(v); if (v !== "") setVormonat(v); }}');
+    expect(VUE, "onChange ne retient que la frappe")
+      .toContain("onChange={(e) => setVormTipp(e.target.value)}");
+    // Un seul appelant de la porte d'écriture, et c'est le geste complet.
+    expect((VUE.match(/setVormonat\(/g) || []).length,
+      "setVormonat n'est appelé que par vormonatUebernehmen").toBe(1);
   });
 
-  it.fails("DÉFAUT — la pose de la correction n'attend pas le geste complet (blur)", () => {
-    // `onBlur` ne traite QUE le champ vidé ; la valeur POSÉE, elle, part en
-    // cours de frappe. Le blur devrait décider des deux sens.
-    expect(VUE).toContain('onBlur={() => { if (vormTipp === "") setVormonat(""); setVormTipp(null); }}');
-    const blur = VUE.slice(VUE.indexOf("onBlur={"), VUE.indexOf("onBlur={") + 160);
-    expect(blur, "le blur doit poser la valeur, pas seulement la retirer")
-      .toMatch(/setVormonat\(vormTipp\)|else setVormonat/);
+  it("RÉPARÉ — la pose de la correction attend le geste complet (blur)", () => {
+    // Le blur décide désormais des DEUX sens : `vormonatUebernehmen` passe la
+    // saisie telle quelle, et `azkMerkSchreiben` traite "" comme le retrait.
+    expect(VUE).toContain("onBlur={vormonatUebernehmen}");
+    expect(VUE).toContain("const vormonatUebernehmen = async () => {");
+    const von = VUE.indexOf("const vormonatUebernehmen = async () => {");
+    const geste = VUE.slice(von, von + 420);
+    expect(geste, "le geste pose la valeur, il ne fait pas que la retirer")
+      .toMatch(/await setVormonat\(v\)/);
+    expect(geste, "un champ jamais touché n'est pas un geste")
+      .toMatch(/if \(v == null\) return/);
   });
 
-  it.fails("DÉFAUT — lecture-modification-écriture du magasin entier, sans garde", () => {
-    // `sGet(…, {})` rend {} quand la lecture échoue ; `sSet` réécrit alors
-    // tout `state:nachweis`, effaçant les corrections des autres Mitarbeiter.
+  it("RÉPARÉ — la lecture-modification-écriture du magasin entier porte sa garde", () => {
+    // `sGet(…, {})` rend {} quand la lecture échoue ; sans garde, `sSet`
+    // réécrivait tout `state:nachweis` et effaçait les corrections des autres.
     expect(VUE).toContain("const alt = await sGet(NACHWEIS_KEY, {})");
     const von = VUE.indexOf("const alt = await sGet(NACHWEIS_KEY, {})");
     const bis = VUE.indexOf("await sSet(NACHWEIS_KEY, r.merk)");
     expect(bis, "l'écriture suit la lecture").toBeGreaterThan(von);
     const bloc = VUE.slice(von, bis);
-    expect(bloc, "aucune vérification que la lecture a réussi avant de réécrire tout le magasin")
+    expect(bloc, "la lecture est vérifiée avant de réécrire tout le magasin")
       .toMatch(/if \(!alt\)|alt == null|Object\.keys\(alt\)|q\.isError/);
+    // Et la garde ne se contente pas de constater : elle N'ÉCRIT PAS, elle le
+    // dit, et elle relit les sources pour que le geste suivant parte sur du frais.
+    expect(bloc).toContain("const verloren = Object.keys(quellen.merk || {}).filter((k) => !gelesen.has(k));");
+    expect(bloc).toMatch(/if \(verloren\.length\) \{[\s\S]{0,200}return;/);
+    expect(bloc, "l'échec de lecture se dit à la personne")
+      .toContain('toast && toast(tt("Speichern fehlgeschlagen"), "err");');
   });
 });
 
 describe("R02 · SAIN — ce que l'écran tient déjà", () => {
+  // 03.09.2026 — la règle du n°228 n'a pas bougé, sa mise en œuvre si : le
+  // blur ne traite plus le seul champ vidé, il passe la saisie TELLE QUELLE à
+  // `setVormonat`, et c'est `azkMerkSchreiben` (nachweis.js) qui reconnaît ""
+  // comme le retrait. L'écran ne tranche pas à sa place — il l'applique.
   it("le champ vidé rend la main à la chaîne automatique (n°228), au blur", () => {
-    expect(VUE).toContain('if (vormTipp === "") setVormonat("")');
+    expect(VUE).toContain("onBlur={vormonatUebernehmen}");
+    expect(VUE).toContain("try { await setVormonat(v); } finally { setVormTipp(null); }");
     expect(VUE).toContain("const [vormTipp, setVormTipp] = useState(null)");
+    // La décision « "" = retour à la chaîne » vit bien dans le moteur.
+    const MOTEUR = readFileSync(new URL("../nachweis.js", import.meta.url), "utf8");
+    expect(MOTEUR).toContain('if (String(eingabe ?? "") === "") {');
+    expect(MOTEUR).toContain("return { merk: rest, zurueck: true,");
   });
 
   it("le PDF porte la marque de son document — Baustelle ou Büro (n°143/n°277)", () => {

@@ -529,17 +529,90 @@ export const DISPO_PLAN_SCHREIBT=["master","chefin","teamleiter","einsatzleiter"
 // Material-Manager édite SA mosaïque matériel même si le reste du plan lui est
 // en lecture seule (comme Kraftstoff pour la colonne « mit Auto »).
 export const MATERIAL_SCHREIBT=["master","chefin","teamleiter","einsatzleiter","material"];
+// ------------------------------------------------------------
+//  03.09.2026 — LA BILANZ NE CONNAISSAIT QUE CINQ PROFILS, ET DONNAIT LES
+//  NEUF BLOCS AUX NEUF AUTRES.
+//  (banc src/__tests__/agenten-rollen-bilanz-abschnitte.test.js)
+//
+//  CE QUI ÉTAIT MESURÉ : `bilanz` appartient à STATS_BASE (socle commun,
+//  Wortlaut §8/§21) — les 14 profils voient donc l'écran. Cette table n'en
+//  nommait que CINQ. L'écran repliait tous les autres sur
+//  `BILANZ_SECS.master` (App.jsx, `showSec`) : teamleiter, unterkunft,
+//  fahrgemeinschaft, kraftstoff, fuhrpark, verwaltung, material, lnb,
+//  projektmanager lisaient les NEUF blocs — dont « 04 · AUTO · KRAFTSTOFF »,
+//  le seul qui porte des euros (km × l/100 × €/l), celui que la matrice
+//  REFUSE explicitement à l'Einsatzleitung, le profil qui planifie. Personne
+//  ne l'avait voulu : la table n'a pas été relue quand `bilanz` est entré
+//  dans le socle commun, ni à l'arrivée des profils du 08.08, ni au n°108
+//  (Projektmanager).
+//
+//  LA DÉCISION, la plus étroite possible — ce fichier ne tranche PAS la
+//  matrice de Wilfrid (A11 : « les portes d'argent n'obéissent qu'aux
+//  profils autorisés ») : un profil que personne n'a découpé reçoit le PLUS
+//  PETIT découpage DÉJÀ écrit ici, celui de la Lohnbuchhaltung — cinq blocs,
+//  pas un euro. Les blocs 04 (argent), 06, 07 et 08 (les listes de manque)
+//  restent aux profils nommément servis. Aucun droit nouveau n'est inventé,
+//  et aucun profil ne perd sa VUE métier : material garde `material` et
+//  `matverfolgung`, lnb garde `ln`, kraftstoff garde `fuel` — seul l'écran
+//  Bilanz se resserre. Élargir un profil bloc par bloc reste une phrase de
+//  Wilfrid, pas une décision de ce fichier.
+//
+//  ET LE REPLI : même doctrine que Q06/Q41 du 02.09 — un nom que la matrice
+//  ignore ne retombe JAMAIS sur le Master. Il ne lit RIEN, au lieu de tout
+//  lire (`bilanzAbschnitte`).
+// ------------------------------------------------------------
+/** Le plus petit découpage déjà écrit par la matrice (celui de la
+ *  Lohnbuchhaltung) : la semaine, les heures, les gens, les Einsätze, les
+ *  doubles — pas un euro (04), pas les listes de manque (06/07/08). */
+export const BILANZ_SOCKEL=["01","02","03","05","09"];
 export const BILANZ_SECS={
  master:["01","02","03","04","05","06","07","08","09"],
  chefin:["01","02","03","04","05","06","07","08","09"],
  statistiker:["01","02","03","04","05","06","07","08","09"],
  einsatzleiter:["01","02","03","05","06","07","08","09"],
- lohn:["01","02","03","05","09"]};
+ lohn:["01","02","03","05","09"],
+ // 03.09 : les neuf profils que la table oubliait — au socle, jusqu'à ce que
+ // Wilfrid les élargisse bloc par bloc.
+ teamleiter:[...BILANZ_SOCKEL],
+ unterkunft:[...BILANZ_SOCKEL],
+ fahrgemeinschaft:[...BILANZ_SOCKEL],
+ kraftstoff:[...BILANZ_SOCKEL],
+ fuhrpark:[...BILANZ_SOCKEL],
+ verwaltung:[...BILANZ_SOCKEL],
+ material:[...BILANZ_SOCKEL],
+ lnb:[...BILANZ_SOCKEL],
+ projektmanager:[...BILANZ_SOCKEL]};
+/** Les blocs de la Wochenbilanz qu'un profil a le droit de lire. Un nom que
+ *  la matrice ne connaît pas (profil vidé, espace collée depuis un tableau,
+ *  `toString` — R06) ne reçoit RIEN : le repli n'est plus le plus large des
+ *  droits. */
+export function bilanzAbschnitte(drole){
+  return istProfil(drole)&&BILANZ_SECS[drole]?BILANZ_SECS[drole]:[];}
 // ---------- Mitteilungs-Themen je Rolle (V10.1) ----------
 export const TOPICS={allgemein:"Allgemein",problem:"Problem",lohn:"Lohn",kraftstoff:"Kraftstoff",material:"Material",ln:"LN"};
 export const TOPIC_C={allgemein:"#31598A",problem:"#8B1E1E",lohn:"#8F7434",kraftstoff:"#B45A1B",material:"#5B3E7A",ln:"#2F6B33"};
+// MESURÉ LE 03.09 (banc agenten-rollen-mitteilungs-themen) — DEUX PROFILS RÉELS
+// TOMBAIENT DANS LE REPLI. Les quatorze profils de `DISPO_ALLOW` portent tous
+// « msgs » ; douze seulement étaient NOMMÉS ici. `unterkunft` et
+// `fahrgemeinschaft` — que la DÉCISION 08.08 a fait passer d'ÉCRANS partagés à
+// MÉTIERS à part entière — n'ont jamais été ajoutés au catalogue. L'écran fait
+// `ROLE_TOPICS[drole]||Object.keys(TOPICS)` (App.jsx l.1463 pour la cloche,
+// MsgsView pour le fil) : `undefined` → LES SIX SUJETS, `lohn` compris. Mesure :
+// la personne qui tient les logements lisait 6/6 sujets, dont le fil de PAIE de
+// chaque salarié, et sa cloche les décomptait ; les onze autres profils hors
+// direction en ont 0, 1 ou 2.
+// Le repli lui-même ne bouge PAS : il ne vaut que pour un rôle INCONNU du
+// catalogue (n°51 / audit.themen-leer ④). Ce qui manquait, c'était le nom des
+// deux profils connus.
+// Ils reçoivent les deux sujets de l'EINSATZLEITUNG, dont le commentaire du
+// 08.08 (au-dessus de DROLE_ORDER) dit qu'ils sont « ses deux satellites
+// d'exploitation » : ils parlent aux salariés (un lit cassé, un covoiturage
+// manqué = allgemein/problem) et ne touchent ni la paie, ni le carburant, ni le
+// matériel, ni les LN. Zéro sujet (comme le Statistiker) reste possible — c'est
+// la seule part que le banc laisse à Wilfrid, et elle se change ici, en un mot.
 export const ROLE_TOPICS={master:Object.keys(TOPICS),chefin:Object.keys(TOPICS),teamleiter:Object.keys(TOPICS),
- einsatzleiter:["allgemein","problem"],lohn:["lohn"],kraftstoff:["kraftstoff"],fuhrpark:["allgemein","problem"],verwaltung:["allgemein","problem"],material:["material"],statistiker:[],lnb:["ln"],projektmanager:["allgemein","problem"]};
+ einsatzleiter:["allgemein","problem"],unterkunft:["allgemein","problem"],fahrgemeinschaft:["allgemein","problem"],
+ lohn:["lohn"],kraftstoff:["kraftstoff"],fuhrpark:["allgemein","problem"],verwaltung:["allgemein","problem"],material:["material"],statistiker:[],lnb:["ln"],projektmanager:["allgemein","problem"]};
 export const msgTopic=(m)=>(m&&m.topic)||"allgemein";
 
 // ------------------------------------------------------------
@@ -627,10 +700,23 @@ export function darfSchreiben(bereich, drole, overrides) {
   return schreibRollen(bereich, overrides).includes(drole);
 }
 
-/** Une surcharge est-elle acceptable ? (message d'erreur, ou null si OK) */
+/** Une surcharge est-elle acceptable ? (message d'erreur, ou null si OK)
+ *
+ *  03.09.2026, agents (banc rollen-schreibrechte-ohne-schirm, défaut ⑤) —
+ *  LE VALIDATEUR DISAIT « aucune erreur » À UNE SAISIE SANS EFFET.
+ *  Mesuré : `schreibRechteFehler("bestaetigung", [])` rendait `null`, donc
+ *  « enregistre » ; mais `schreibRollen` traite la liste vide comme surcharge
+ *  inexploitable et retombe sur le STANDARD. Le Teamleiter qui retire tout le
+ *  monde d'un domaine voyait sa saisie acceptée et l'ancien détenteur garder
+ *  la main, sans un mot. Le garde-fou de l'appliqueur — « une surcharge vide
+ *  retombe sur le standard, jamais sur personne » — est juste et ne bouge pas :
+ *  c'est ici que le mensonge se répare. Les trois refus couvrent désormais
+ *  EXACTEMENT les trois cas où `schreibRollen` ignore la saisie : pas un
+ *  tableau, tableau vide, aucun profil connu dedans. */
 export function schreibRechteFehler(bereich, rollen) {
   if (!SCHREIB_BEREICHE[bereich]) return "Unbekannter Bereich";
   if (!Array.isArray(rollen)) return "Rollenliste fehlt";
+  if (!rollen.length) return "Mindestens eine Rolle wählen — eine leere Liste ändert nichts (Standard bleibt).";
   const unbekannt = rollen.filter((r) => !istProfil(r));
   if (unbekannt.length) return "Unbekannte Rolle: " + unbekannt.join(", ");
   return null;

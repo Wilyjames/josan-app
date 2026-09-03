@@ -44,11 +44,18 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 // et la PORTE y est un argument obligatoire — deux ecrans ne peuvent plus
 // ecrire le meme fichier pour le meme mois.
 import { lohnDateiname } from "../lib/export/brand.js";
-import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin } from "../lib/roles.js";
+import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin } from "../lib/roles.js";
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, netMinutes, maByName, rateFor, zusatzFuer, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS } from "../lib/lohn.js";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
 import { mitarbeiterEntfernen } from "../lib/stammdaten.js";
+// 03.09.2026, agents — R22 · A10, second volet du n°168 : `verwaisteLohnsaetze`
+// (lib/stammdaten.js:80) savait déjà NOMMER les salaires sans porteur, et son
+// propre commentaire disait servir « à DIRE ce qu'un magasin traîne déjà » —
+// mais AUCUN écran ne l'appelait, seulement son banc. L'écran des Stundenlöhne
+// les montre désormais (LohnSaetze). Import SÉPARÉ à dessein : le banc n°168 ⑨
+// mesure la ligne du dessus mot pour mot ; l'allonger l'aurait fait rougir.
+import { verwaisteLohnsaetze } from "../lib/stammdaten.js";
 // n°173 — « durchgehend » ne se dit que si les jours se suivent vraiment.
 import { tagesSpanne } from "../lib/spanne.js";
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFor, safeFor } from "../lib/psa.js";
@@ -2852,15 +2859,64 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         matDesTages.length?`${matDesTages.length} Material-Position(en) dieses Tages werden mit dem Tag gelöscht`:"Kein Material an diesem Tag",
         tt("Die Baustelle selbst bleibt bestehen — nur dieser Tag wird geleert."),
       ].join(" · ")});};
+  // ============================================================
+  //  03.09.2026, agents R08 — LA DUPLICATION D'UN KASTEN PASSE ELLE AUSSI
+  //  PAR LA PORTE.
+  //
+  //  MESURÉ : `dupB` recopiait `pers[].perDay` tel quel. Les noms retombent
+  //  sur les MÊMES jours — donc les mêmes congés approuvés, les mêmes
+  //  formations et les mêmes documents expirés s'appliquent — et aucune
+  //  question n'était posée. Une équipe entière se reposait sur une seconde
+  //  Baustelle le même jour, alors que la même pose faite à la main dans la
+  //  cellule aurait été REFUSÉE avec motif par `zellenEntscheidung`.
+  //
+  //  MÊME DÉCISION QUE `copyWeek` (les 245, 02.09 : « la copie pose la
+  //  question à la porte, pour chaque personne reportée ») : Wortlaut 171 et
+  //  33 valent à l'ÉCRITURE, pas seulement à l'affichage. `dupB` était le
+  //  dernier des gestes qui écrivent des cellules en masse — `setP`,
+  //  `teamVomVortag`, `copyWeek` avaient déjà la leur — à ne pas la consulter.
+  //
+  //  La porte arrive de l'écran (`tuerFuerName`, seul détenteur du contexte
+  //  mémoïsé : documents, formations, disponibilités — U0.2 / garde G1) ; le
+  //  POSTE reste ouvert pour que l'Einsatzleiter voie ce qui est à repourvoir,
+  //  l'écarté est nommé avec le motif DE LA PORTE (`sperrText`, comme les six
+  //  autres écrans qui écrivent une cellule) et il entre au Verlauf
+  //  (A13 : « qui a posé, qui a retiré, QUI A COPIÉ »).
+  // ============================================================
   const dupB=(bi)=>{
+    let abgewiesen=[];
     mut(w=>{const cp=JSON.parse(JSON.stringify(w.blocks[bi]));
-    cp.days.forEach(D=>{D.status="";D.kritisch="";D.ln="";D.lo="";D.re="";});w.blocks.splice(bi+1,0,cp);});
+    cp.days.forEach(D=>{D.status="";D.kritisch="";D.ln="";D.lo="";D.re="";});
+    // La porte, nom par nom, sur le jour où la copie retombe — ici le MÊME
+    // jour que la source : c'est ce jour-là qui décide, comme partout.
+    // (Liste locale puis affectation : `mut` passe par un updater React qui
+    // peut être rejoué — on ne veut pas d'un écarté compté deux fois.)
+    const raus=[];
+    (cp.pers||[]).forEach(p=>(p.perDay||[]).forEach((pd,dd)=>{
+      const nm=clean(pd&&pd.gemeldet);if(!nm)return;
+      const urteil=tuerFuerName(nm,dayDate(week.monday,dd),clean(pd.funktion))||{};
+      if(urteil.erlaubt!==false)return;
+      raus.push({name:nm,tag:dd,gruende:urteil.gruende||[]});
+      // Le poste reste ouvert, la personne s'en va : la duplication ne doit
+      // pas effacer le travail à faire, seulement le nom que la porte refuse.
+      pd.gemeldet="";pd.maId="";pd.auto="";}));
+    abgewiesen=raus;
+    w.blocks.splice(bi+1,0,cp);});
+    const refus=[...new Map(abgewiesen.map(a=>[a.name+"|"+(sperrText(a.gruende,tt,dateLabel)||""),a])).values()]
+      .map(a=>{const gr=sperrText(a.gruende,tt,dateLabel);
+        return "⛔ "+a.name+" "+tt("kann nicht eingeplant werden")+(gr?" — "+gr:"");}).join(" · ");
     // 02.09.2026, agents — A13 « qui a posé, qui a retiré, QUI A COPIÉ » :
     // la duplication d'un Kasten ne laissait rien non plus. Même ligne que
     // `woche_kopiert`, à l'échelle du Kasten.
+    // 03.09.2026 — et, comme `woche_kopiert`, la trace dit AUSSI qui n'est
+    // pas venu avec le clone, et pourquoi.
     logEreignis({domaene:"plan",aktion:"kasten_dupliziert",ref:week.tag,
       vorher:null,nachher:clean((week.blocks[bi]&&week.blocks[bi].titles||[]).find(Boolean))||null,
-      details:{woche:week.tag,quelleBlock:bi,zielBlock:bi+1}}).catch(()=>{});
+      details:{woche:week.tag,quelleBlock:bi,zielBlock:bi+1,
+        abgewiesen:abgewiesen.map(a=>({name:a.name,block:bi+1,tag:a.tag,gruende:a.gruende}))}}).catch(()=>{});
+    // n°189 : un écarté se NOMME. Aucun libellé neuf — c'est la phrase des
+    // cinq autres écrans (`kann nicht eingeplant werden` + `sperrText`).
+    if(refus)toast(refus,"warn");
     // Les fils de chat portent l'index du bloc : l'insertion décale bi+1…
     // (audit 23.07 — sinon une équipe voit les messages d'une autre Baustelle).
     chatRepository.bloeckeVerschieben(week.tag,bi+1).catch(e=>console.warn("[plan] chat-verschub",e));};
@@ -3290,6 +3346,26 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     gueltigBis:(s&&s.gueltigBis)||isoDay(new Date(Date.now()+7*86400000)),
     wer:(s&&s.wer)||drole||"",
   }));
+  // 03.09.2026, agents R8/A6 — LES DEUX REGISTRES DE DÉDOUBLONNAGE SE VIDENT.
+  // Mesuré à l'écran : Anna posée lundi sur la cellule (notif « Neue Schicht
+  // zugewiesen »), retirée par l'Einsatzleiter (notif « Aus Schicht
+  // entfernt »), puis REPOSÉE le même jour sur la même cellule. La clef
+  // d'affectation était encore dans `zuweisNotifiziert` — les deux Sets se
+  // remplissaient (`.add`) et s'interrogeaient (`.has`) sans JAMAIS se vider —
+  // donc aucune notification ne repartait : Anna savait qu'elle était retirée,
+  // jamais qu'elle était de nouveau attendue, alors que le Verlauf, lui,
+  // enregistrait bien les trois gestes. Retirer un nom REND sa clef de pose.
+  //
+  // La clef de pose ignore la ligne (`weekTag:bi:d:maId`, cf. le registre) :
+  // elle n'est donc rendue que si le nom ne tient plus AUCUNE autre ligne du
+  // même Kasten ce jour-là — sans quoi la double pose du même nom (A6)
+  // rouvrirait la notification de quelqu'un qui reste planifié.
+  const zuweisNotifFreigeben=(bi,pi,d,altName)=>{
+    const n=clean(altName);if(!n)return;
+    const id=maByName(data.stammdaten,n)?.id;if(!id)return;
+    const pers=week.blocks[bi]?.pers||[];
+    if(pers.some((r,j)=>j!==pi&&clean(r?.perDay?.[d]?.gemeldet)===n))return;
+    zuweisNotifiziert.current.delete(`${week.tag}:${bi}:${d}:${id}`);};
   const setP=(bi,pi,d,f,v)=>{
     const zelle=week.blocks[bi]?.pers[pi]?.perDay[d]||{};
     // SEULES l'affectation et la fonction se simulent : ce sont les deux
@@ -3331,6 +3407,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // (la trace) l'exige : qui a mis qui, où, quel jour.
     const spurBaustelle=()=>{const b=week.blocks[bi];return (b&&(b.titles[d]||b.titles.find(Boolean)))||"—";};
     if(e.entfernt){meldeEntfernt(bi,pi,d,e.entfernt);
+      // 03.09.2026, agents R8/A6 — vider la cellule rend la clef de pose
+      // (voir `zuweisNotifFreigeben`) : reposer le même nom le même jour
+      // prévient de nouveau, au lieu de se taire.
+      zuweisNotifFreigeben(bi,pi,d,e.entfernt);
       logEreignis({domaene:"plan",aktion:"schicht_entfernt",ref:week.tag,vorher:e.entfernt,nachher:null,
         details:{woche:week.tag,block:bi,tag:d,baustelle:spurBaustelle(),funktion:zelle.funktion||null}}).catch(()=>{});}
     if(e.zugewiesen){const key=`${week.tag}:${bi}:${d}:${e.zugewiesen}`;
@@ -3344,12 +3424,38 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       // l'homonymie sans changer la monnaie de la ligne.
       logEreignis({domaene:"plan",aktion:"schicht_zugewiesen",ref:week.tag,vorher:zelle.gemeldet||null,nachher:e.name||e.zugewiesen,
         details:{woche:week.tag,block:bi,tag:d,baustelle:spurBaustelle(),funktion:zelle.funktion||null,maId:e.zugewiesen}}).catch(()=>{});
+      // 03.09.2026, agents R8/A6 — SYMÉTRIQUE DU RETRAIT. Le registre des
+      // retraits (`weekTag:bi:d:pi:maId`) ne se libérait pas davantage : une
+      // personne retirée, reposée, puis RETIRÉE une seconde fois ne recevait
+      // plus le « Aus Schicht entfernt » — `meldeEntfernt` sortait sur son
+      // `.has(key)` et elle se présentait au chantier. Reposer un nom rend sa
+      // clef de retrait, sur CETTE ligne (la clef porte `pi`).
+      entferntNotifiziert.current.delete(`${week.tag}:${bi}:${d}:${pi}:${e.zugewiesen}`);
       if(!zuweisNotifiziert.current.has(key)){zuweisNotifiziert.current.add(key);
         const baustelle=spurBaustelle();
         melde(schichtZuweisungNotif(e.zugewiesen,baustelle,{wi,weekTag:week.tag,block:bi,tag:d}));}}
     (f==="auto"?mutAuto:mut)(w=>{Object.assign(w.blocks[bi].pers[pi].perDay[d],e.patch);});};
+  // 03.09.2026, agents R8/A13 — LA CORBEILLE DE LA CELLULE LAISSE UNE TRACE.
+  // Mesuré : `delP` effaçait le nom, la fonction et l'identifiant sans écrire
+  // UNE SEULE ligne de Verlauf. `meldeEntfernt` n'en écrit une
+  // (`aus_schicht_entfernt`) que si la Bestätigung valait « bestaetigt » ou
+  // « geaendert » — sinon elle sort avant. Une cellule posée le matin, pas
+  // encore confirmée, jetée l'après-midi : le nom disparaissait du plan et RIEN
+  // nulle part ne disait qui l'avait retiré ni quand. Vider le MÊME champ à la
+  // main (setP, valeur vide) laissait, lui, sa ligne `schicht_entfernt` — deux
+  // gestes pour un seul effet, une seule trace. La corbeille écrit désormais
+  // la même ligne ; `details.quelle` dit lequel des deux gestes l'a produite.
   const delP=(bi,pi,d)=>{
-    meldeEntfernt(bi,pi,d,week.blocks[bi]?.pers[pi]?.perDay[d]?.gemeldet);
+    const zelle=week.blocks[bi]?.pers[pi]?.perDay[d]||{};
+    const altName=clean(zelle.gemeldet);
+    meldeEntfernt(bi,pi,d,zelle.gemeldet);
+    // `mut` refuse d'écrire en lecture seule : la trace suit la donnée.
+    if(altName&&!nurLesen){
+      zuweisNotifFreigeben(bi,pi,d,altName);
+      const bk=week.blocks[bi];const baustelle=(bk&&(bk.titles[d]||bk.titles.find(Boolean)))||"—";
+      logEreignis({domaene:"plan",aktion:"schicht_entfernt",ref:week.tag,vorher:altName,nachher:null,
+        details:{woche:week.tag,block:bi,tag:d,baustelle,funktion:zelle.funktion||null,quelle:"zelle_geleert"}}).catch(()=>{});
+    }
     mut(w=>{const b=w.blocks[bi];Object.assign(b.pers[pi].perDay[d],leereZelle());
     // JAMAIS de splice au milieu : les Bestätigungen (conf2) sont clées par
     // POSITION de ligne (b{bi}:t{d}:p{pi}) — décaler les lignes suivantes
@@ -4901,7 +5007,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
 
 // ---------- BILANZ (9 Blöcke) ----------
 function Bilanz({week,sd,drole}){
-  const showSec=(id)=>(BILANZ_SECS[drole]||BILANZ_SECS.master).includes(id);
+  // 03.09 : le repli d'un profil absent de la table était `BILANZ_SECS.master`
+  // — les neuf blocs, dont l'argent du 04. Le découpage se demande maintenant
+  // à roles.js, qui ne donne RIEN à un nom que la matrice ignore (Q06/Q41).
+  const showSec=(id)=>bilanzAbschnitte(drole).includes(id);
   // Wochenbilanz-Konvention: Name = "Abgerechnet als" (leer = wie gemeldet) · Ausnahme Doppelschicht = "Gemeldet als"
   // n°190 : la Wochenbilanz est un rapport de PLANIFICATION, pas une paie.
   // Elle annoncait « 0 Schichten · 0:00 · 0 Mitarbeiter » sur une semaine
@@ -5948,6 +6057,42 @@ function LohnSaetze({data,setStammdaten}){
     setStammdaten({...sd,vertragStunden:V});};
   const volumenVon=(v)=>{const e=+((sd.vertragStunden||{})[v.id]);
     return Number.isFinite(e)&&e>0?e:null;};
+  // ============================================================
+  //  03.09.2026, agents — R22 · A10 : LE SALAIRE ORPHELIN QUE PERSONNE
+  //  NE REGARDAIT.
+  //
+  //  Second volet du n°168. La règle disait déjà tout — `verwaisteLohnsaetze`
+  //  (lib/stammdaten.js:80) nomme les entrées de `loehne` qui n'appartiennent
+  //  plus à aucun Mitarbeiter, et son commentaire annonce servir « au retrait,
+  //  ET À DIRE ce qu'un magasin traîne déjà ». Elle n'avait pourtant AUCUN
+  //  appelant hors de son banc : le magasin de production portait `{std: 18}`
+  //  sous un id sans porteur, la table du dessous se dessine en parcourant
+  //  `sd.mitarbeiter` — donc rien ne le montrait, rien ne pouvait l'effacer,
+  //  et il repartait dans chaque export et chaque sauvegarde.
+  //
+  //  La section n'existe QUE s'il y a quelque chose à montrer : un magasin
+  //  propre ne gagne pas un bloc vide.
+  // ============================================================
+  const waisen=verwaisteLohnsaetze(sd);
+  const waiseZeile=(id)=>{const L=(sd.loehne||{})[id]||{};
+    return{L,satz:L.std!=null&&L.std!==""?`${eurKurz(L.std)} €/h`:"—",
+      feste:Object.keys(L).filter(k=>k!=="std"&&k!=="zusaetze"&&L[k]!==""&&L[k]!=null).length,
+      zus:Object.keys(L.zusaetze||{}).length};};
+  // Ce qui part est de l'ARGENT : le geste passe par la boîte à MOT, comme le
+  // retrait d'un Mitarbeiter (n°168), et laisse sa ligne au Verlauf avec le
+  // taux qui s'en va — n°158, « dix actes joués, cinq entrées au journal ».
+  // `journal` se tait quand vorher===nachher ; un orphelin vide (`{}`, mesuré
+  // dans le magasin du 16.08) doit malgré tout laisser sa trace, d'où l'appel
+  // direct à `logEreignis`.
+  const waiseEntfernen=async(id)=>{const{L,satz,feste,zus}=waiseZeile(id);
+    if(!await frage({titel:tt("Wirklich löschen?"),text:id,
+      details:`${satz}${feste?` · ${feste}× €/h`:""}${zus?` · ±${zus}`:""}`,
+      wort:tt("LÖSCHEN")}))return;
+    const Lo={...(sd.loehne||{})};delete Lo[id];
+    setStammdaten({...sd,loehne:Lo});
+    logEreignis({domaene:"lohn",aktion:"verwaister stundenlohn entfernt",ref:{id},
+      vorher:satz,nachher:null,
+      details:{id,std:L.std??null,feste,zusaetze:zus}}).catch(()=>{});};
   return(<>
     <Sec n="+€" t="FUNKTIONSZUSATZ (€/H) — AUSGANGSWERT, KEIN ALLGEMEINER FALL"
       sub="Der Zusatz hängt am MITARBEITER, nicht an der Funktion allein: er wird für jeden einzeln eingestellt (unten, Spalte ± je Mitarbeiter). Was hier steht, ist nur der AUSGANGSWERT für die, bei denen nichts Eigenes hinterlegt ist. UP, Krank, Urlaub und Feiertag erhalten NIE einen Zusatz — nackter Grundlohn.">
@@ -6042,7 +6187,25 @@ function LohnSaetze({data,setStammdaten}){
                 {...spur(`zu|${m.id}|${code}`,"funktions-zusatz geaendert",{mitarbeiter:m.name,funktion:f,einheit:"EUR/h"})}
                 onChange={e=>setMaZusatz(m.id,code,e.target.value)}/></td>);})}
           </tr>}
-          </React.Fragment>);})}</tbody></table></div></Sec></>);}
+          </React.Fragment>);})}</tbody></table></div></Sec>
+    {/* R22 · A10 (03.09.2026) — la table du dessus se dessine en parcourant
+        `sd.mitarbeiter` : ce qui n'a plus de porteur n'y a JAMAIS de ligne.
+        Voici les lignes qu'elle ne peut pas montrer, et le bouton qui manquait. */}
+    {/* Le compte va dans le badge `n`, pas dans le titre : un titre bâti par
+        interpolation ne se retrouve jamais dans le dictionnaire (I6). */}
+    {waisen.length>0&&<Sec n={String(waisen.length)} t="STUNDENLÖHNE OHNE MITARBEITER"
+      sub="Diese Stundensätze gehören zu keinem Eintrag der Stammdaten mehr — ein früherer Abgang hat sie zurückgelassen. Sie stehen in keiner Zeile oben und wirken auf keine Berechnung, gehen aber in jeden Export und jede Sicherung mit. Das Entfernen wird im Verlauf festgehalten.">
+      <div className="table-scroll"><table className="tbl loehne">
+        <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Std.")}</th>
+          <th className="r">{tt("Funktionen")}</th><th className="r">{tt("Zusätze")}</th>
+          <th className="r no-print" /></tr></thead>
+        <tbody>{waisen.map(id=>{const{satz,feste,zus}=waiseZeile(id);
+          return(<tr key={id}><td className="b">{tt("Unbekannt")}<span className="wchip red" title={id}>{id}</span></td>
+            <td className="r fns">{satz}</td>
+            <td className="r fns">{feste?`${feste}× €/h`:"—"}</td>
+            <td className="r fns">{zus?`±${zus}`:"—"}</td>
+            <td className="r no-print"><button className="edp-del" onClick={()=>waiseEntfernen(id)}>{tt("Entfernen")}</button></td></tr>);})}
+        </tbody></table></div></Sec>}</>);}
 function LohnSaetzeView(props){return(<div>
   <LohnSaetze data={props.data} setStammdaten={props.setStammdaten}/>
   <div className="hint">{tt("Änderungen wirken sofort auf alle Verdienst-Schätzungen (Monat & Statistik). Der Mitarbeiter sieht nur seine Netto-Arbeitsstunden — nie Geldbeträge.")}</div></div>);}
@@ -8728,6 +8891,42 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
   // Seuls Administrator, GF et Teamleiter changent les règles d'exploitation
   // (Wortlaut) : une bascule ici bloque ou débloque toute la planification.
   const darfRegelnAendern=DARF_RECHTE_AENDERN.includes(drole);
+  // ------------------------------------------------------------
+  //  03.09.2026, agents (banc rollen-schreibrechte-ohne-schirm, A4 · ①③) —
+  //  LA CLAUSE DU WORTLAUT N'AVAIT PAS DE MÉCANISME.
+  //  Mesuré à la source : `SCHREIB_BEREICHE` (treize domaines étiquetés) n'était
+  //  rendue par aucun écran, `schreibRechteFehler` n'était appelée nulle part, et
+  //  `stammdaten.schreibrechte` n'était JAMAIS écrite — App.jsx et
+  //  FuhrparkBereich.jsx ne faisaient que la lire. La règle « peut être changée
+  //  par l'administrateur, le geschäftsführer ou le chef d'équipe » était lisible
+  //  dans le code, exécutable par la fonction, et inatteignable par la personne à
+  //  qui elle est adressée. Voici sa porte, sous la même garde
+  //  (`darfRegelnAendern`) que les autres règles d'exploitation.
+  //  Le validateur parle AVANT d'enregistrer : rien n'entre dans les Stammdaten
+  //  sans être passé par `schreibRechteFehler` — décocher la dernière rôle d'un
+  //  domaine est refusé et DIT, au lieu de retomber en silence sur le standard.
+  // ------------------------------------------------------------
+  const schreibRechte=(sd&&sd.schreibrechte)||null;
+  const rechteSpur=(bereich,vorher,nachher)=>{
+    if(vorher===nachher)return;                       // le journal ne dit pas le rien
+    logEreignis({domaene:"stammdaten",aktion:"schreibrechte_geaendert",ref:bereich,
+      vorher,nachher,details:{bereich,label:(SCHREIB_BEREICHE[bereich]||{}).label||bereich}})
+      .catch(()=>{});};                               // le journal ne bloque jamais une saisie
+  const rechteSetzen=(bereich,liste)=>{
+    const fehler=schreibRechteFehler(bereich,liste);
+    if(fehler){toast(fehler,"warn");return;}          // dit AVANT d'enregistrer
+    const vorher=schreibRollen(bereich,schreibRechte).join(", ");
+    setStammdaten({...sd,schreibrechte:{...(sd.schreibrechte||{}),[bereich]:liste}});
+    rechteSpur(bereich,vorher,schreibRollen(bereich,{[bereich]:liste}).join(", "));};
+  const rechtUmschalten=(bereich,rolle,an)=>{
+    const jetzt=schreibRollen(bereich,schreibRechte);
+    rechteSetzen(bereich,an?[...jetzt,rolle]:jetzt.filter(r=>r!==rolle));};
+  const rechteStandard=(bereich)=>{
+    const rest={...(sd.schreibrechte||{})};
+    const vorher=schreibRollen(bereich,schreibRechte).join(", ");
+    delete rest[bereich];
+    setStammdaten({...sd,schreibrechte:rest});
+    rechteSpur(bereich,vorher,schreibRollen(bereich,null).join(", "));};
   // n°226 : la Pausenregel décide des NETTO-Stunden de toute la paie — même
   // trace que LohnSaetze (n°134) : sujet dans `ref`, a===b muet, jamais bloquant.
   const pauseVorherRef=React.useRef({});
@@ -8928,6 +9127,28 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
               : tt("Standard: eine unvollständige Akte hält den Betrieb nicht an; nur ein abgelaufener Nachweis sperrt.")}</span></span>
         </label>))}
       <div className="hint" style={{marginTop:6}}>{tt("Ein erneuerter Nachweis hebt die Sperre sofort auf — der alte, abgelaufene bleibt im Verlauf, bestraft aber nicht mehr.")}</div></Sec>}
+    {/* 03.09.2026 — LA PORTE DE LA CLAUSE DU WORTLAUT (§14.2 ; voir
+        `rechteSetzen` en tête de ce composant). Treize domaines, la même
+        garde que les autres règles d'exploitation. Un haken remplace la liste
+        standard du domaine ; l'Administrator n'est jamais décochable
+        (garde-fou de `schreibRollen`, qui le remet toujours) ; « Standard »
+        efface la surcharge et rend la règle du Wortlaut. */}
+    {darfRegelnAendern&&<Sec n="🔑" t="SCHREIBRECHTE — WER DARF IN WELCHEM BEREICH SCHREIBEN"
+      sub={'Standard = Regel des Wortlauts. Ein Haken ersetzt die Standard-Liste dieses Bereichs; der Administrator bleibt immer dabei. Die letzte Rolle lässt sich nicht abwählen — eine leere Liste würde nichts ändern, der Standard bliebe stehen.'}>
+      <div className="table-scroll"><table className="tbl">
+        <thead><tr><th>{tt("Bereich")}</th><th>{tt("Rollen")}</th><th/></tr></thead>
+        <tbody>{Object.keys(SCHREIB_BEREICHE).map(b=>{
+          const eigen=Array.isArray((sd.schreibrechte||{})[b])&&(sd.schreibrechte||{})[b].length>0;
+          const aktiv=schreibRollen(b,schreibRechte);
+          return(<tr key={b}>
+            <td><b>{SCHREIB_BEREICHE[b].label}</b></td>
+            <td><div style={{display:"flex",flexWrap:"wrap",gap:8}}>{["master",...DROLE_ORDER].map(r=>(
+              <label key={r} className="lbl" style={{display:"flex",gap:4,alignItems:"center",margin:0}}>
+                <input type="checkbox" disabled={r==="master"} checked={aktiv.includes(r)}
+                  onChange={e=>rechtUmschalten(b,r,e.target.checked)}/>
+                <span>{DROLE_LABEL[r]||r}</span></label>))}</div></td>
+            <td>{eigen&&<button className="linkbtn" onClick={()=>rechteStandard(b)}>{tt("Standard")}</button>}</td></tr>);})}
+        </tbody></table></div></Sec>}
     <Sec n="MA" t={`MITARBEITER (${sd.mitarbeiter.length})`}>
       <div className="table-scroll"><table className="tbl">
         <thead><tr><th>{tt("Name")}</th><th>{tt("Startpunkt")}</th><th>{tt("Telefon")}</th><th>{tt("Geburtstag")}</th><th>E-Mail</th><th>{tt("Urlaub/J.")}</th>{isAdmin&&<th>{tt("Konto")}</th>}<th/></tr></thead>

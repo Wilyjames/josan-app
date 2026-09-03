@@ -23,10 +23,26 @@
 //  du KV après un appel réel, ou l'ORDRE réel des écritures capté par
 //  `setzeSchreibBeobachter` (le témoin d'écriture de `lib/storage.js`).
 //
-//  Les `it.fails` PASSENT aujourd'hui : leur assertion échoue, donc le
-//  défaut existe. Le jour où quelqu'un répare, ils rougissent — et on
-//  les retourne en `it(...)`. Les `it(...)` ordinaires sont des mesures
+//  LA CONVENTION. Un défaut se prouve par `it.fails` : le test PASSE tant
+//  que le défaut existe, et rougit le jour où quelqu'un répare — on le
+//  retourne alors en `it(...)`. Les `it(...)` ordinaires sont des mesures
 //  saines : elles protègent ce qui tient déjà.
+//
+//  03.09.2026 — LE BANC EST RETOURNÉ, il ne porte plus un seul `it.fails` :
+//  toutes ses preuves sont debout et VERTES, aucune ne décrit plus un
+//  défaut ouvert. Les
+//  titres qui racontaient l'état d'avant portent leur verdict — « RÉPARÉ »
+//  quand le code a changé, « SAIN » quand la relecture a montré que le
+//  scénario n'existe pas. Ce qui a bougé dans le code ce jour-là :
+//   · ⒜⒝⒞ « la plus pleine reste » se mesurait sur le NOMBRE de clés non
+//     nulles ; un reset écrit des formes vides, jamais `null` — la photo du
+//     vide comptait 72 clés contre 16 à la pleine et gagnait. La comparaison
+//     pèse maintenant le CONTENU (`lib/backup.js`, `inhaltsGewicht`) ;
+//   · ⒬ l'effacement des protocoles traçait sur l'écran d'AUDIT et laissait
+//     l'écran du JOURNAL vide et innocent — il y écrit son acte fondateur ;
+//   · ⒣ n'était plus un défaut : `schreibOrdnung` range déjà les blobs avant
+//     leurs index, la coupure ne peut plus laisser de référence morte. La
+//     preuve est devenue une mesure SAINE qui rejoue l'ordre RÉEL.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import fs from "node:fs";
@@ -38,7 +54,7 @@ import {
   STATE_KEYS, BACKUP_KEYS, sammleBackup, backupPruefen, backupWiederherstellen,
   dashboardsZuruecksetzen, dashboardResetAudit, letztesResetBackup,
   letztesResetBackupWiederherstellen, adminProtokolleLoeschen,
-  AUTO_RESET_BACKUP_KEY, ADMIN_RESET_AUDIT_KEY, BACKUP_VERSION,
+  AUTO_RESET_BACKUP_KEY, ADMIN_RESET_AUDIT_KEY, BACKUP_VERSION, backupGewicht,
 } from "../lib/backup.js";
 
 const RACINE = path.resolve(process.cwd(), "src");
@@ -94,75 +110,123 @@ afterEach(() => { setzeSchreibBeobachter(null); });
 // ============================================================
 //  A6 · LA RÉPÉTITION — le geste joué deux fois.
 //  Le double-clic, le F5 pendant l'attente, le second administrateur qui
-//  « refait pour être sûr ». Aucune des deux remises à zéro ne demande
-//  s'il existe déjà une photo : elle écrase, toujours.
+//  « refait pour être sûr ». Aucune des deux remises à zéro ne demandait
+//  s'il existait déjà une photo : elle écrasait, toujours.
+//
+//  03.09.2026 — CE QUE LE 02.09 AVAIT MANQUÉ. La règle « une photo du VIDE
+//  n'écrase jamais une photo pleine » était écrite et cablée (`sicherungAblegen`),
+//  mais sa MESURE comptait `schluessel`, « les clés non nulles ». Or aucune
+//  remise à zéro n'écrit `null` : elle écrit la forme vide (`[]`, `{}`,
+//  `{ inventar: [], … }`), qui compte comme une clé pleine. Mesuré sur ce jeu
+//  de données : 16 clés avant le Werksreset, **72 après** ; 16 avant la remise
+//  à zéro des tableaux, **55 après**. La photo du vide gagnait donc toujours,
+//  et le filet du second clic était aussi troué qu'avant la décision. La
+//  comparaison pèse désormais les FEUILLES (`inhaltsGewicht`) : un magasin
+//  vide pèse 0, quelle que soit sa forme.
 // ============================================================
-describe("R26 · le geste rejoué détruit son propre filet", () => {
-  it.fails("⒜ deux Werksreset de suite : la seule sauvegarde devient la photo du VIDE", async () => {
+describe("R26 · le geste rejoué ne détruit plus son propre filet", () => {
+  it("⒜ RÉPARÉ — deux Werksreset de suite : la photo reste celle d'AVANT le premier", async () => {
     await werksReset("Administrator", "master");
     // Le second geste — même écran, même bouton, l'app est déjà vide.
     await werksReset("Administrator", "master");
     const bk = await sGet(WERKSRESET_BACKUP_KEY, null);
     expect(bk.keys["state:projekte"],
-      "la photo doit encore porter le projet d'AVANT le premier reset ; "
-      + "`global.js:187` refait `sammleBackup()` sur l'app vidée et l'écrit "
-      + "sur la même clé — le retour en arrière n'existe plus")
+      "la photo doit encore porter le projet d'AVANT le premier reset : la "
+      + "seconde `sammleBackup()` est prise sur l'app vidée, elle pèse moins, "
+      + "elle n'écrase pas — le retour en arrière existe encore")
       .toEqual([{ id: "pr1", name: "Kaiserslautern Hbf" }]);
   });
 
-  it.fails("⒝ deux `dashboardsZuruecksetzen` de suite : le backup automatique devient la photo du VIDE", async () => {
+  it("⒝ RÉPARÉ — deux `dashboardsZuruecksetzen` de suite : le backup automatique tient", async () => {
     await dashboardsZuruecksetzen({ wer: "Admin", grund: "fin de recette" });
     await dashboardsZuruecksetzen({ wer: "Admin", grund: "je refais pour être sûr" });
     const bk = await letztesResetBackup();
     expect(bk.keys["state:wa"],
       "l'écran promet « le backup automatique est enregistré pour la "
-      + "restauration » ; `backup.js:194-195` l'écrase sans regarder s'il en "
-      + "existe déjà un — le second clic efface le seul état récupérable")
+      + "restauration » : le second clic ne l'écrase plus avec la photo de "
+      + "l'app qu'il vient lui-même de vider")
       .toEqual({ "KW33|0|0": { gemeldet: "Anna" } });
   });
 
-  it.fails("⒞ …et la restauration du filet écrasé rend une app vide sans le dire", async () => {
+  it("⒞ RÉPARÉ — et la restauration rend vraiment l'état d'avant, comme elle l'annonce", async () => {
     await dashboardsZuruecksetzen({ wer: "Admin", grund: "un" });
     await dashboardsZuruecksetzen({ wer: "Admin", grund: "deux" });
     await letztesResetBackupWiederherstellen();
     expect(await sGet("state:wa", null),
-      "« Stand vor der Zurücksetzung wiederhergestellt ✓ » s'affiche, et "
-      + "le plan est vide : le succès annoncé est faux")
+      "« Stand vor der Zurücksetzung wiederhergestellt ✓ » s'affiche, et le "
+      + "plan revient : le succès annoncé est vrai")
       .toEqual({ "KW33|0|0": { gemeldet: "Anna" } });
+  });
+
+  // 03.09.2026 — LA MESURE QUI DÉCIDE, épinglée. `schluessel` compte les
+  //  BOÎTES (clés non nulles) et MONTE quand on vide l'app ; `backupGewicht`
+  //  compte les FEUILLES et descend. Sans cette différence, ⒜⒝⒞ rouvrent.
+  it("SAIN · une app vidée pèse MOINS, même quand elle compte PLUS de clés", async () => {
+    const avant = await sammleBackup();
+    await werksReset("Administrator", "master");
+    const apres = await sammleBackup();
+    expect(apres.schluessel, "le piège : vider l'app AUGMENTE le nombre de clés "
+      + "non nulles (les formes vides `[]`, `{}` en sont), ici 16 → 72")
+      .toBeGreaterThan(avant.schluessel);
+    expect(backupGewicht(apres), "…et pourtant la photo porte moins : 41 → 37 "
+      + "feuilles. C'est CE poids-là que `sicherungAblegen` compare")
+      .toBeLessThan(backupGewicht(avant));
+    expect(backupGewicht({ keys: {} }), "une photo sans rien pèse 0").toBe(0);
+    expect(backupGewicht({ keys: { "state:wa": {}, "state:projekte": [], "state:material": { inventar: [], audit: [] } } }),
+      "…et une photo qui ne porte que des formes VIDES aussi").toBe(0);
+    expect(backupGewicht(null), "ce qui n'est pas une photo ne pèse rien du tout").toBe(-1);
+  });
+
+  it("SAIN · la trace DIT quand la photo en place a été gardée", async () => {
+    const e1 = await dashboardsZuruecksetzen({ wer: "Admin", grund: "un" });
+    expect(e1.backupBehalten, "le premier clic pose la photo").toBeUndefined();
+    const e2 = await dashboardsZuruecksetzen({ wer: "Admin", grund: "deux" });
+    expect(e2.backupBehalten,
+      "l'admin doit pouvoir lire, dans l'audit, que sa seconde photo n'a PAS "
+      + "remplacé la première — sinon `backupAm` le trompe sur ce qu'il "
+      + "récupérerait").toBe(true);
+    expect(e2.backupAm, "…et la date affichée est celle de la photo qui fait foi")
+      .toBe(e1.backupAm);
   });
 });
 
 // ============================================================
-//  A10 / A13 · LE FILET DU WERKSRESET N'A AUCUNE PORTE DE SORTIE.
+//  A10 / A13 · LE FILET DU WERKSRESET N'AVAIT AUCUNE PORTE DE SORTIE.
 //  L'écran dit, en six langues (`i18n.auto.js:2144`) : « Der Werksreset
 //  ist über das Backup umkehrbar ». La seule fonction de retour arrière
-//  de la maison ne lit que l'AUTRE clé.
+//  de la maison ne lisait que l'AUTRE clé.
+//  02.09 : `WERKSRESET_BACKUP_KEY` a déménagé dans `lib/backup.js`, là où
+//  vivent les chemins de retour, et `letztesResetBackup()` lit les DEUX
+//  photos — la plus récente fait foi et dit sa source (`quelle`).
 // ============================================================
-describe("R26 · la sauvegarde du Werksreset n'a pas de chemin de retour", () => {
-  it("⒟ après un Werksreset, `letztesResetBackup()` ne trouve rien — la photo existe pourtant", async () => {
+describe("R26 · la sauvegarde du Werksreset a désormais un chemin de retour", () => {
+  it("⒟ RÉPARÉ — après un Werksreset, `letztesResetBackup()` trouve la photo", async () => {
     await werksReset("Administrator", "master");
     expect(await sGet(WERKSRESET_BACKUP_KEY, null), "la photo a bien été écrite").toBeTruthy();
-    expect(await letztesResetBackup(),
-      "`backup.js:241` ne lit que `backup:admin_reset:latest` ; la photo du "
-      + "Werksreset vit sur `backup:werksreset:latest` et personne ne la relit")
+    const bk = await letztesResetBackup();
+    expect(bk,
+      "la photo du Werksreset vit sur `backup:werksreset:latest` ; le chemin "
+      + "de retour la relit, à égalité avec `backup:admin_reset:latest`")
       .toBeTruthy();
+    expect(bk.quelle, "…et il DIT laquelle des deux fait foi").toBe(WERKSRESET_BACKUP_KEY);
   });
 
-  it("⒠ le message de refus MENT : « aucune sauvegarde » alors qu'elle est en base", async () => {
+  it("⒠ RÉPARÉ — le refus ne ment plus : plus de « aucune sauvegarde » quand elle est en base", async () => {
     await werksReset("Administrator", "master");
     let motif = "";
     try { await letztesResetBackupWiederherstellen(); } catch (e) { motif = e.message; }
-    expect(motif, "le motif doit nommer la clé où la photo se trouve vraiment, "
-      + "pas affirmer qu'il n'y en a aucune")
+    expect(motif, "il n'y a plus de refus du tout : la photo est là et se restaure")
       .not.toMatch(/Kein automatisches Reset-Backup vorhanden/);
+    expect(await sGet("state:projekte", null), "…et la restauration rend le projet d'avant")
+      .toEqual([{ id: "pr1", name: "Kaiserslautern Hbf" }]);
   });
 
-  it("⒡ KETTE · aucune fonction de restauration ne cite `backup:werksreset:latest`", () => {
+  it("⒡ KETTE · un chemin de LECTURE cite `backup:werksreset:latest`", () => {
     const src = lire("lib/backup.js") + lire("modules/diagnose/components/DiagnoseView.jsx");
     expect(src.includes("backup:werksreset:latest") || src.includes("WERKSRESET_BACKUP_KEY)"),
-      "la clé du Werksreset n'apparaît dans aucun chemin de LECTURE : "
-      + "`DiagnoseView.jsx:502` l'affiche comme texte, `DiagnoseView.jsx:402` "
-      + "restaure l'autre. La chaîne est rompue entre les deux modules")
+      "la clé du Werksreset n'apparaissait dans aucun chemin de LECTURE : "
+      + "`DiagnoseView.jsx` l'affichait comme texte et restaurait l'autre. La "
+      + "chaîne était rompue entre les deux modules ; elle est refermée")
       .toBe(true);
   });
 });
@@ -182,71 +246,87 @@ describe("R26 · l'ordre des écritures : les blobs et leurs index", () => {
     expect(ordre.indexOf("chat:konv:k1")).toBeLessThan(ordre.indexOf("state:chatindex"));
   });
 
-  it("⒢ à la RESTAURATION, l'index est écrit AVANT son blob — l'inverse de la règle", async () => {
+  it("⒢ RÉPARÉ — à la RESTAURATION, le blob est écrit AVANT l'index qui le désigne", async () => {
     const photo = await sammleBackup();
     for (const k of Object.keys(MEM)) delete MEM[k];
     const ordre = temoinDesEcritures();
     await backupWiederherstellen(photo);
     expect(ordre.indexOf("file:f1"), "le blob doit précéder l'index qui le désigne : "
-      + "`backup.js:279-283` écrit `plan:index` d'abord puis parcourt les clés "
-      + "dans l'ordre de `sammleBackup` — `state:fileindex` y arrive AVANT "
-      + "`file:f1`. Une restauration interrompue (coupure, quota, 401) laisse "
-      + "un index qui désigne des pièces jointes absentes")
+      + "la restauration écrivait `plan:index` d'abord puis parcourait les clés "
+      + "dans l'ordre de `sammleBackup` — `state:fileindex` y arrivait AVANT "
+      + "`file:f1`. `schreibOrdnung` (`lib/backup.js`) trie désormais le plan "
+      + "d'écriture : blobs (0), magasins (1), index (2), semaines (3), "
+      + "`plan:index` (4)")
       .toBeLessThan(ordre.indexOf("state:fileindex"));
+    expect(ordre.indexOf("chat:konv:k1")).toBeLessThan(ordre.indexOf("state:chatindex"));
   });
 
-  it.fails("⒣ une restauration interrompue après les index laisse des références mortes", async () => {
+  // 03.09.2026, agents — SAIN : LE SCÉNARIO N'EXISTE PLUS.
+  //  La preuve d'origine s'arrêtait au milieu de `Object.keys(photo.keys)`,
+  //  l'ordre de `sammleBackup` — qui n'est plus celui des ÉCRITURES depuis
+  //  que `backupWiederherstellen` trie son plan (`schreibOrdnung`,
+  //  `lib/backup.js`, appelé par `plan.sort` juste avant la boucle). Mesuré
+  //  sur ce jeu : `chat:konv:k1` au rang 0, `file:f1` au rang 1,
+  //  `state:chatindex` au rang 82, `state:fileindex` au rang 83 — 81 rangs
+  //  d'écart. Aucune coupure ne peut donc poser un index avant son blob.
+  //  On ne touche pas au code : on rejoue l'ordre RÉEL et on coupe dessus.
+  it("SAIN · une restauration coupée à l'index ne laisse AUCUNE référence morte", async () => {
     const photo = await sammleBackup();
     for (const k of Object.keys(MEM)) delete MEM[k];
-    // La coupure : on rejoue exactement l'ordre de `backupWiederherstellen`
-    // et on s'arrête au moment où les index viennent d'être posés.
-    const cles = Object.keys(photo.keys);
-    for (const k of cles) {
-      if (photo.keys[k] == null) continue;
+    const ordre = temoinDesEcritures();
+    await backupWiederherstellen(photo);
+    setzeSchreibBeobachter(null);
+
+    // La coupure (réseau, quota, 401) : on rejoue l'ordre RÉEL des écritures
+    // sur une base vide et on s'arrête net dès que l'index vient d'être posé.
+    for (const k of Object.keys(MEM)) delete MEM[k];
+    for (const k of ordre) {
+      if (!(k in photo.keys)) continue;
       await sSet(k, photo.keys[k]);
       if (k === "state:fileindex") break;
     }
     const idx = await sGet("state:fileindex", []);
-    expect(idx, "l'index est bien posé, lui").toEqual(["f1"]);
+    expect(idx, "l'index est bien posé").toEqual(["f1"]);
     expect(await sGet("file:" + idx[0], null),
-      "l'index annonce un fichier ; le blob n'est pas encore là. L'écran des "
-      + "Dateien montre une pièce jointe qui ne s'ouvrira jamais, et le "
-      + "prochain Werksreset la comptera comme inexistante")
+      "l'index annonce un fichier : le blob est déjà là. L'écran des Dateien "
+      + "ne montre jamais une pièce jointe qui ne s'ouvrira pas, et le "
+      + "prochain Werksreset la comptera comme existante")
       .toBeTruthy();
   });
 });
 
 // ============================================================
-//  A10 · ORPHELINS — la restauration SUPERPOSE, elle ne REMET PAS.
-//  `backup.js:282` : `if (v == null) continue; // ne pas écraser avec du
-//  vide`. Le commentaire de tête du même fichier condamne pourtant
-//  l'« état MIXTE — les semaines d'hier, les projets d'aujourd'hui —
-//  pire qu'une perte franche : indétectable ».
+//  A10 · ORPHELINS — la restauration SUPERPOSAIT, elle ne REMETTAIT PAS.
+//  `if (v == null) continue; // ne pas écraser avec du vide` : le commentaire
+//  de tête du même fichier condamnait pourtant l'« état MIXTE — les semaines
+//  d'hier, les projets d'aujourd'hui — pire qu'une perte franche :
+//  indétectable ». Depuis le 02.09, une clé du périmètre vide dans la photo
+//  est REMISE à vide, et une semaine absente de l'index restauré est retirée.
 // ============================================================
-describe("R26 · la restauration superpose au lieu de remettre", () => {
-  it("⒤ une semaine née APRÈS la photo survit à la restauration, hors de l'index", async () => {
+describe("R26 · la restauration REND l'état de la photo", () => {
+  it("⒤ RÉPARÉ — une semaine née APRÈS la photo ne survit pas à la restauration", async () => {
     const photo = await sammleBackup();               // l'index ne connaît que KW33
     await sSet("plan:index", ["KW33", "KW40"]);        // la vie continue
     await sSet("plan:week:KW40", { tag: "KW40", monday: "2026-09-28", blocks: [{ titles: ["Trier"] }] });
     await backupWiederherstellen(photo);
     expect(await sGet("plan:index", []), "l'index revient à la photo").toEqual(["KW33"]);
     expect(await sGet("plan:week:KW40", null),
-      "la semaine KW40 n'est plus dans l'index et reste en base : une "
-      + "orpheline qui survit à son parent, invisible à l'écran, emportée "
-      + "par aucun reset et par aucune sauvegarde future")
+      "la semaine KW40 quittait l'index et restait en base : une orpheline "
+      + "qui survivait à son parent, invisible à l'écran, emportée par aucun "
+      + "reset et par aucune sauvegarde future. Elle part avec l'index")
       .toBeNull();
   });
 
-  it("⒥ un magasin absent de la photo garde les données d'AUJOURD'HUI — l'état mixte", async () => {
+  it("⒥ RÉPARÉ — un magasin absent de la photo ne garde plus les données d'AUJOURD'HUI", async () => {
     await sSet("state:nachtraege", null);              // ce module n'existait pas
     const photo = await sammleBackup();
     await sSet("state:nachtraege", [{ id: "n1", betrag: 1200 }]);
     await backupWiederherstellen(photo);
     expect(await sGet("state:nachtraege", null),
       "restaurer une photo doit RENDRE un état, pas le mélanger au présent : "
-      + "`backup.js:282` saute les clés nulles, donc l'avenant d'aujourd'hui "
-      + "cohabite avec les semaines d'hier — le mensonge indétectable que le "
-      + "commentaire de tête du fichier dit vouloir éviter")
+      + "sauter les clés nulles faisait cohabiter l'avenant d'aujourd'hui avec "
+      + "les semaines d'hier — le mensonge indétectable que le commentaire de "
+      + "tête du fichier dit vouloir éviter")
       .toBeNull();
   });
 });
@@ -257,10 +337,12 @@ describe("R26 · la restauration superpose au lieu de remettre", () => {
 //    « RÈGLE DE PARTAGE, la même partout : ce qui se PARAMÈTRE reste
 //      (`*_regeln`, `*konfig`, `kundenkataloge`, `dispoprofiles`,
 //      `qualis`, `lohnkonfig`), ce qui se SAISIT part. »
-//  `lib/backup.js` ne connaît que deux exceptions : `dispoprofiles` et
-//  `lohnkonfig`. Les autres paramètres nommés y passent à la benne.
+//  `lib/backup.js` ne connaissait que deux exceptions : `dispoprofiles` et
+//  `lohnkonfig`. Les autres paramètres nommés y passaient à la benne.
+//  02.09 — Wilfrid tranche (Q45/Q46/Q47) : la règle du lieu l'emporte. Les
+//  deux boutons de l'écran Diagnose disent maintenant la même chose.
 // ============================================================
-describe("R26 · deux resets, deux verdicts sur le même paramètre", () => {
+describe("R26 · deux resets, un seul verdict sur le même paramètre", () => {
   it("SAIN · le Werksreset garde bien les qualifications et le droit à congé", async () => {
     await werksReset("Administrator", "master");
     expect(await sGet("state:qualis", null), "le catalogue des qualifications").toHaveLength(1);
@@ -276,7 +358,7 @@ describe("R26 · deux resets, deux verdicts sur le même paramètre", () => {
   // « ce qu'un reset détruit reste décidé par STATE_KEYS ». La règle du lieu
   // (global.js:140) l'emporte : ce qui se PARAMÈTRE reste, comme pour le
   // droit à congé et les papiers (Q46, Q47).
-  it("⒦ `dashboardsZuruecksetzen` GARDE le catalogue des QUALIFICATIONS", async () => {
+  it("⒦ RÉPARÉ — `dashboardsZuruecksetzen` GARDE le catalogue des QUALIFICATIONS", async () => {
     await dashboardsZuruecksetzen({ wer: "Admin", grund: "fin de recette" });
     expect(await sGet("state:qualis", null),
       "`qualis` est nommé PARAMÈTRE par `global.js` et le Werksreset le garde ; "
@@ -286,36 +368,36 @@ describe("R26 · deux resets, deux verdicts sur le même paramètre", () => {
       .toHaveLength(1);
   });
 
-  it("⒧ `dashboardsZuruecksetzen` efface le DROIT à congé — un paramètre, pas une saisie", async () => {
+  it("⒧ RÉPARÉ — `dashboardsZuruecksetzen` GARDE le DROIT à congé : un paramètre, pas une saisie", async () => {
     await dashboardsZuruecksetzen({ wer: "Admin", grund: "fin de recette" });
     const k = (await sGet("state:verwaltung", {})).urlaubKonto?.m1;
     expect(k?.anspruch,
-      "`backup.js:214-216` réécrit `urlaubKonto: {}` : le droit annuel (30 jours) "
-      + "et le report (5) disparaissent. Le Werksreset, lui, ne remet que "
-      + "`genommen` à zéro. Après ce bouton, chaque salarié a 0 jour de droit "
-      + "et rien ne dit pourquoi")
+      "la remise à zéro réécrivait `urlaubKonto: {}` : le droit annuel (30 jours) "
+      + "et le report (5) disparaissaient, et chaque salarié se retrouvait à 0 "
+      + "jour de droit sans que rien ne dise pourquoi. Elle fait maintenant ce "
+      + "que fait le Werksreset : seul `genommen` repart à zéro")
       .toBe(30);
   });
 
-  it("⒨ `dashboardsZuruecksetzen` efface les PAPIERS des Mitarbeiter", async () => {
+  it("⒨ RÉPARÉ — `dashboardsZuruecksetzen` GARDE les PAPIERS des Mitarbeiter", async () => {
     await dashboardsZuruecksetzen({ wer: "Admin", grund: "fin de recette" });
     expect((await sGet("state:verwaltung", {})).maDokumente,
-      "`backup.js:214` remet `maDokumente: []`. Ce sont les Bahnarzt, "
+      "la remise à zéro remettait `maDokumente: []`. Ce sont les Bahnarzt, "
       + "Arbeitserlaubnis et Prüfungsscheine — la référence que "
       + "RESET-SEPTEMBER.md range parmi ce qui SURVIT, et sans lesquels la "
-      + "Planungs-Tür bloque les 69 hommes le lendemain matin")
+      + "Planungs-Tür bloquerait les 69 hommes le lendemain matin")
       .toHaveLength(1);
   });
 
-  it("⒩ `dashboardsZuruecksetzen` jette les champs INCONNUS des magasins mixtes", async () => {
+  it("⒩ RÉPARÉ — `dashboardsZuruecksetzen` garde les champs INCONNUS des magasins mixtes", async () => {
     await sSet("state:material", { inventar: [{ id: "mat1" }], qrEinzelKategorien: { atws: true },
       lagerorte: [{ id: "L1", name: "Halle Nord" }], bewegungen: [{ id: "b1" }] });
     await dashboardsZuruecksetzen({ wer: "Admin", grund: "fin de recette" });
     expect((await sGet("state:material", {})).lagerorte,
-      "`backup.js:204-207` RECONSTRUIT l'objet champ par champ au lieu de "
-      + "l'étendre (`...m`) comme le fait le Werksreset : tout champ ajouté "
-      + "au magasin par un module futur est détruit en silence, alors même "
-      + "qu'il est dans la sauvegarde")
+      "la remise à zéro RECONSTRUISAIT l'objet champ par champ au lieu de "
+      + "l'étendre (`...m`) comme le fait le Werksreset : tout champ ajouté au "
+      + "magasin par un module futur était détruit en silence, alors même "
+      + "qu'il était dans la sauvegarde. Le `...s` le garde")
       .toEqual([{ id: "L1", name: "Halle Nord" }]);
   });
 });
@@ -323,17 +405,25 @@ describe("R26 · deux resets, deux verdicts sur le même paramètre", () => {
 // ============================================================
 //  A13 · LA TRACE. « Un journal qu'on efface ne prouve plus rien »
 //  (RESET-SEPTEMBER.md). Le bouton « Alle System- und Materialprotokolle
-//  endgültig leeren » (`DiagnoseView.jsx:412`) appelle une fonction qui
-//  ne demande ni motif, ni mot, ne prend aucune photo, n'écrit aucune
-  // 02.09.2026 — décision de Wilfrid, les 245 : la trace de QUI a remis
-  // l'app à zéro et POURQUOI survit à l'effacement des protocoles. Ce que
-  // cela remplace : le Wortlaut n°41 (« même les Protokolle » du jeu de
-  // test), qui justifiait `sSet(ADMIN_RESET_AUDIT_KEY, [])`. Les journaux
-  // d'exploitation partent ; l'audit des remises à zéro reste.
-//  trace — et GARDE l'audit des remises à zéro.
+//  endgültig leeren » (`DiagnoseView.jsx`) appelait une fonction qui ne
+//  demandait ni motif, ni mot, ne prenait aucune photo, n'écrivait aucune
+//  trace — et emportait l'audit des remises à zéro avec le reste.
+//
+//  02.09.2026 — décision de Wilfrid, les 245 : la trace de QUI a remis
+//  l'app à zéro et POURQUOI survit à l'effacement des protocoles. Ce que
+//  cela remplace : le Wortlaut n°41 (« même les Protokolle » du jeu de
+//  test), qui justifiait `sSet(ADMIN_RESET_AUDIT_KEY, [])`. Les journaux
+//  d'exploitation partent ; l'audit des remises à zéro reste. La photo
+//  préalable est prise ici aussi, avec le même filet (⒫).
+//
+//  03.09.2026, agents — IL RESTAIT UN MUET. L'audit vit sur l'écran
+//  « Zurücksetzungen » ; celui qui ouvre le VERLAUF, lui, le trouvait vide
+//  et innocent — aucune ligne n'y disait que quelqu'un venait de l'effacer.
+//  Le Werksreset écrit son acte fondateur juste après son ménage
+//  (`modules/demo/global.js`) ; l'effacement des protocoles écrit le sien (⒬).
 // ============================================================
-describe("R26 · l'effacement des protocoles ne laisse rien derrière lui", () => {
-  it("⒪ `adminProtokolleLoeschen` emporte l'audit des remises à zéro", async () => {
+describe("R26 · l'effacement des protocoles laisse ce qu'il faut derrière lui", () => {
+  it("⒪ RÉPARÉ — `adminProtokolleLoeschen` LAISSE l'audit des remises à zéro", async () => {
     await dashboardsZuruecksetzen({ wer: "Admin", grund: "fin de recette" });
     expect(await dashboardResetAudit(), "l'audit existe avant").toHaveLength(1);
     await adminProtokolleLoeschen();
@@ -342,24 +432,28 @@ describe("R26 · l'effacement des protocoles ne laisse rien derrière lui", () =
       .toEqual(["dashboards_zurueckgesetzt", "protokolle_geloescht"]);
   });
 
-  it("⒫ …sans aucune sauvegarde préalable, contre son propre commentaire", async () => {
+  it("⒫ RÉPARÉ — …et prend bien la sauvegarde préalable que son commentaire promet", async () => {
     await adminProtokolleLoeschen();
     expect(await sGet(AUTO_RESET_BACKUP_KEY, null),
-      "`backup.js:256` dit « le backup préalable les garde (Bloc 2) » en "
-      + "effaçant `state:eventlog_archiv` : cette fonction ne fait AUCUN "
-      + "backup. Le commentaire décrit la sauvegarde d'une AUTRE fonction, "
-      + "qui n'a pas forcément été appelée")
+      "le commentaire disait « le backup préalable les garde » en effaçant "
+      + "`state:eventlog_archiv`, mais décrivait la sauvegarde d'une AUTRE "
+      + "fonction, qui n'avait pas forcément été appelée. Cette fonction-ci "
+      + "photographie maintenant elle-même, avant d'effacer")
       .toBeTruthy();
   });
 
-  it.fails("⒬ …et n'écrit rien nulle part : l'effacement du journal est muet", async () => {
-    await adminProtokolleLoeschen();
+  it("⒬ RÉPARÉ — l'effacement du journal ouvre le journal neuf par son propre acte", async () => {
+    await adminProtokolleLoeschen({ wer: "Wilfrid", grund: "fin de recette" });
     const journal = await sGet("state:eventlog", []);
     expect(journal,
-      "le Werksreset écrit son acte fondateur (`global.js:258`). Ici, après "
-      + "l'effacement, aucun acte ne dit que le journal a été effacé : "
-      + "l'écran d'historique est vide et innocent")
+      "le Werksreset écrit son acte fondateur (`modules/demo/global.js`). Ici, "
+      + "après l'effacement, aucun acte ne disait que le journal avait été "
+      + "effacé : l'écran d'historique s'ouvrait vide et innocent")
       .toHaveLength(1);
+    expect(journal[0].aktion, "…et cet acte se nomme").toBe("protokolle_geloescht");
+    expect(journal[0].akteur, "…il nomme la personne, pas un rôle (n°159)").toBe("Wilfrid");
+    expect(journal[0].grund, "…et il porte le motif").toBe("fin de recette");
+    expect(journal[0].ts, "…daté, comme l'exige le cahier §1").toMatch(/^\d{4}-\d{2}-\d{2}T/);
   });
 
   it("SAIN · un motif vide est refusé par la remise à zéro, blancs compris", async () => {
@@ -374,8 +468,11 @@ describe("R26 · l'effacement des protocoles ne laisse rien derrière lui", () =
 
 // ============================================================
 //  A7 · LA PANNE ET LE FICHIER ÉTRANGER. La porte d'entrée d'une
-//  restauration est `backupPruefen`. Elle regarde l'app, le type, les
-//  clés — jamais la VERSION, que le même fichier exporte pourtant.
+//  restauration est `backupPruefen`. Elle regardait l'app, le type, les
+//  clés — jamais la VERSION, que le même fichier exporte pourtant, et
+//  jamais la FORME de `keys` (`typeof [] === "object"`). Q04 (02.09) :
+//  elle relit la version, refuse un `keys` qui n'est pas un objet, et une
+//  photo de la DÉMO ne rentre plus dans le réel (Q43).
 // ============================================================
 describe("R26 · la porte de la restauration", () => {
   it("SAIN · la porte rejette le non-objet, l'étranger et le vide, avec un motif", () => {
@@ -386,27 +483,32 @@ describe("R26 · la porte de la restauration", () => {
     expect(backupPruefen({ app: "josan-cockpit", typ: "backup", version: 2, keys: {} })).toBeNull();
   });
 
-  it("⒭ la porte ne regarde JAMAIS la version du fichier", () => {
+  it("⒭ RÉPARÉ — la porte regarde la version du fichier et refuse un autre format", () => {
     expect(BACKUP_VERSION, "la maison versionne pourtant ses photos").toBe(2);
     const vieux = { app: "josan-cockpit", typ: "backup", version: 1, keys: { "app:stammdaten": { mitarbeiter: [] } } };
     expect(backupPruefen(vieux),
       "un fichier de version 1 (antérieur au n°370, quand les taux horaires "
-      + "vivaient encore dans `app:stammdaten`) passe la porte sans un mot. "
-      + "Restauré, il rend une entreprise SANS AUCUN TAUX HORAIRE — la panne "
-      + "exacte que le n°370 refusait")
+      + "vivaient encore dans `app:stammdaten`) passait la porte sans un mot. "
+      + "Restauré, il rendait une entreprise SANS AUCUN TAUX HORAIRE — la "
+      + "panne exacte que le n°370 refusait")
       .not.toBeNull();
+    expect(backupPruefen(vieux), "…et le motif DIT quelle version il porte")
+      .toMatch(/Backup-Version 1, erwartet 2/);
   });
 
-  it.fails("⒮ un `keys` qui est un TABLEAU passe la porte et la restauration ne rend rien", async () => {
+  it("⒮ RÉPARÉ — un `keys` qui est un TABLEAU est refusé, et la restauration ne s'ouvre pas", async () => {
     const faux = { app: "josan-cockpit", typ: "backup", version: 2, keys: [] };
-    const r = await backupWiederherstellen(faux);
-    expect(r.geschrieben, "la restauration n'écrit rien du tout").toBe(0);
     expect(backupPruefen(faux),
       "`typeof [] === \"object\"` : un JSON abîmé (un tableau au lieu d'un "
-      + "objet) est accepté. `backupWiederherstellen` écrit alors 0 clé et "
-      + "l'écran annonce « Wiederhergestellt ✓ (0 Einträge) » — un succès "
-      + "pour une restauration qui n'a rien rendu")
-      .toBeTruthy();
+      + "objet) était accepté. `backupWiederherstellen` écrivait alors 0 clé "
+      + "et l'écran annonçait « Wiederhergestellt ✓ (0 Einträge) » — un succès "
+      + "pour une restauration qui n'avait rien rendu")
+      .toMatch(/keys fehlt oder hat die falsche Form/);
+    await expect(backupWiederherstellen(faux),
+      "la porte refuse AVANT d'écrire : plus aucun succès annoncé pour rien")
+      .rejects.toThrow(/keys fehlt oder hat die falsche Form/);
+    expect(await sGet("state:wa", null), "…et rien n'a bougé en base")
+      .toEqual({ "KW33|0|0": { gemeldet: "Anna" } });
   });
 });
 

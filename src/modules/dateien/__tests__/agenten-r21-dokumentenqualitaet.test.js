@@ -15,6 +15,18 @@
 //  02.09.2026 (les 245) : les bancs sont tous verts — les `it.fails` ont ete
 //  soit reparees dans la source, soit, pour A11, retournees en bancs SAINS
 //  parce que le scenario ne pouvait pas naitre (voir le pave section II).
+//
+//  03.09.2026 (nuit, agent de reparation R21) : aucun `it.fails` ne restait
+//  debout ici. Deux choses ont ete faites a la place.
+//   (1) Les titres qui racontaient encore l'etat DISPARU (« … est declare
+//       vorhanden », « … passe pour gut ») disaient le contraire de ce que
+//       leur `expect` verifie depuis la reparation du 02.09 : ils portent
+//       maintenant l'affirmation VRAIE, et le pave de mesure au-dessus garde
+//       le recit du defaut.
+//   (2) La reparation n°252 du 02.09 n'avait ete faite qu'A MOITIE : seul
+//       `heute` lisait le jour en heure locale. `datum` et `gueltigBis`
+//       restaient sur une coupe a 10 caracteres = le jour UTC, alors que le
+//       Datencenter livre des HORODATAGES. Mesure et reparation en section IV.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
@@ -42,7 +54,7 @@ describe("R21 · A12 · la validite d'un document et le jour de Berlin", () => {
   // SCENARIO MESURE : la Disposition ouvre le Postfach a 00:30, heure de
   // Berlin, le mardi 02.03.27 (hiver, UTC+1). Le Sicherheitsplan du chantier
   // etait valable jusqu'au 01.03.27 — il est PERIME depuis une demi-heure.
-  //   `vollstaendigkeit` (qualitaet.js l.134) fait
+  //   `vollstaendigkeit` faisait alors
   //       tag(heute instanceof Date ? heute.toISOString() : heute)
   //   soit "2027-03-01T23:30:00.000Z" -> h = "2027-03-01" : le jour UTC, la
   //   VEILLE. La comparaison "2027-03-01" < "2027-03-01" est fausse
@@ -50,7 +62,7 @@ describe("R21 · A12 · la validite d'un document et le jour de Berlin", () => {
   //   L'ecran declare le chantier en regle avec un plan de securite perime.
   // La maison a DEJA paye cette famille : lib/dates.js, n°252 — « QUEL JOUR
   // SOMMES-NOUS ? NE SE DEMANDE PAS A UTC ».
-  it("A12 · a 00:30 a Berlin, un document perime la veille est declare « vorhanden »", () => {
+  it("A12 · REPARE — a 00:30 a Berlin, un document perime la veille est « abgelaufen »", () => {
     const v = vollstaendigkeit({
       baustelle: "P-KL",
       erwartet: [{ typ: "Sicherheitsplan" }],
@@ -60,7 +72,7 @@ describe("R21 · A12 · la validite d'un document et le jour de Berlin", () => {
     expect(v.zeilen[0].zustand, "il est le 02.03 a Berlin : le plan est echu").toBe("abgelaufen");
   });
 
-  it("A12 · et le verdict de completude ment avec lui : 100 %, « vollstaendig »", () => {
+  it("A12 · REPARE — et le verdict de completude ne ment plus avec lui : pas « vollstaendig »", () => {
     const v = vollstaendigkeit({
       baustelle: "P-KL",
       erwartet: [{ typ: "Sicherheitsplan" }],
@@ -70,8 +82,11 @@ describe("R21 · A12 · la validite d'un document et le jour de Berlin", () => {
     expect(v.vollstaendig, "un plan perime n'est pas un dossier complet").toBe(false);
   });
 
-  // La chaine : la regle payee vit dans lib/dates.js, et ce module ne la lit pas.
-  it("KETTE · la regle n°252 est ecrite dans lib/dates.js, qualitaet.js demande quand meme le jour a UTC", () => {
+  // REPARE le 02.09 : `heute` passe par `tagLokal`, qui delegue a `isoDay`.
+  // 03.09 : la MOITIE qui manquait — la date du DOCUMENT — est en section IV.
+
+  // La chaine : la regle payee vit dans lib/dates.js, et ce module la lit.
+  it("KETTE · REPARE — la regle n°252 est ecrite dans lib/dates.js, et qualitaet.js la lit", () => {
     expect(DATES_SRC, "la maison a paye la regle").toMatch(/NE SE DEMANDE PAS À UTC/);
     expect(QUAL_SRC, "le jour se lit en heure locale, pas en toISOString()")
       .not.toMatch(/heute instanceof Date \? heute\.toISOString\(\)/);
@@ -102,11 +117,17 @@ describe("R21 · A11 · les doublons de justificatifs", () => {
   //  se produire : le SEUL appelant de `dubletten` dans toute l'app est
   //  src/modules/datencenter/components/DokumentPruefung.jsx (l.31-33), et il
   //  passe { id, name, hash: d.dateiId || "", referenz: d.bezug, datum } —
-  //  ni `lieferant`, ni `betragCt`. Aucun producteur de documents ne porte ces
-  //  champs (grep `lieferant|betragCt` sur src hors __tests__ : seul
-  //  qualitaet.js les nomme). Un document ne peut donc jamais arriver avec une
-  //  empreinte ET une identite economique : les niveaux ② et ③ ne sont pas
-  //  « rendus inatteignables » par la chaine, ils ne sont pas encore alimentes.
+  //  ni `lieferant`, ni `betragCt`. Un document ne peut donc jamais arriver
+  //  avec une empreinte ET une identite economique : les niveaux ② et ③ ne
+  //  sont pas « rendus inatteignables » par la chaine, ils ne sont pas encore
+  //  alimentes.
+  //  03.09.2026 — la phrase disait alors « seul qualitaet.js nomme
+  //  lieferant|betragCt hors __tests__ » : c'est FAUX aujourd'hui (kraftstoff,
+  //  verwaltung, projekte, statistik, lib/aktionen, lib/diagnose les nomment).
+  //  Le fait qui porte la refutation n'est pas celui-la, il est plus court :
+  //  le `map` de DokumentPruefung l.31-33 ne recopie que cinq champs, donc
+  //  AUCUN producteur, present ou futur, ne peut faire entrer `lieferant` ou
+  //  `betragCt` dans `dubletten` sans qu'on touche d'abord a ces trois lignes.
   //  Les trois `it` qui suivent fixent le comportement JUSTE — celui que
   //  l'ecran obtient reellement — au lieu de reclamer un rapprochement dont
   //  aucune donnee de production ne porte les entrees.
@@ -166,14 +187,116 @@ describe("R21 · A5 · le document vide passe le controle de qualite", () => {
   //   -> { maengel: [], stufe: "gut", text: "in Ordnung", brauchbar: true }
   //   L'ecran de controle affiche « in Ordnung » sur un document de zero page,
   //   et le §12.2 le compte comme « vorhanden ».
-  it("A5 · zero page sur trois attendues : le document est declare « in Ordnung »", () => {
+  //   REPARE le 02.09 : `seitenGemessen` remplace les deux `+d.seiten > 0`. Un
+  //   compte de pages MESURE est un fait meme quand il vaut 0 ou qu'il est
+  //   negatif ; seul un `seiten` absent (ou "") reste « non mesure ».
+  it("A5 · REPARE — zero page sur trois attendues n'est plus « in Ordnung » : « seite_fehlt »", () => {
     const q = qualitaet({ lesbar: true, seiten: 0, seitenErwartet: 3 });
     expect(q.maengel.map((m) => m.art), "0 von 3 Seiten est le manque le plus grand")
       .toContain("seite_fehlt");
   });
 
-  it("A5 · et un nombre de pages NEGATIF (import errone) passe aussi pour « gut »", () => {
+  it("A5 · REPARE — et un nombre de pages NEGATIF (import errone) ne passe plus pour « gut »", () => {
     const q = qualitaet({ lesbar: true, seiten: -2, seitenErwartet: 3 });
     expect(q.stufe, "un compte de pages negatif n'est pas un bon document").not.toBe("gut");
+  });
+});
+
+// ============================================================
+//  IV. A11/A12 · LE JOUR D'UN DOCUMENT — LA MOITIE DE n°252 QUI MANQUAIT
+//      (mesure et reparation du 03.09.2026, nuit)
+//
+//  CE QUI A FAIT NAITRE CETTE SECTION : la reparation du 02.09 avait mis
+//  `heute` en heure locale (section I) mais avait laisse `datum` et
+//  `gueltigBis` sur `String(d).slice(0, 10)` — le jour UTC. Comparer un jour
+//  local a un jour UTC, c'est le defaut n°252 lui-meme, a l'envers.
+//
+//  ET LE SCENARIO EXISTE, lui : le Datencenter ne livre pas des jours nus, il
+//  livre des HORODATAGES. `dok()` (datencenter/logic.js l.112-123) passe tout
+//  `datum` par `toISOString()`, et un Leistungsnachweis sans `ts` naît de
+//  `dayDate(w.monday, d)` (logic.js l.155) = MINUIT LOCAL. Pour le mardi
+//  10.08.2027, en heure d'ete, cela s'ecrit "2027-08-09T22:00:00.000Z".
+//
+//  MESURE avant reparation, sur `dubletten` :
+//    · le LN du mardi 10.08 sans `ts`      -> clef de jour "2027-08-09"
+//    · sa copie horodatee le 10.08 a midi  -> clef de jour "2027-08-10"
+//      => deux clefs, AUCUN rapprochement : le meme LN depose deux fois
+//         passait sous le radar de l'ecran §12.1.
+//    · le LN du LUNDI 09.08 a midi         -> clef de jour "2027-08-09"
+//      => meme clef que le LN du mardi : l'ecran annoncait « 2x LN … —
+//         gleicher Name, gleiche Zuordnung, gleicher Tag » sur DEUX jours de
+//         travail differents. Un faux doublon sur un justificatif de chantier.
+//
+//  Les instants sont construits ici comme la production les construit
+//  (minuit LOCAL puis toISOString) : la mesure vaut donc sous n'importe quel
+//  fuseau, et pas seulement sur une machine reglee sur Berlin.
+// ============================================================
+/** Ce que `dayDate()` + `dok()` produisent : minuit LOCAL, ecrit en UTC. */
+const mitternachtLokal = (j, m, t) => new Date(j, m - 1, t).toISOString();
+/** Un `ts` pris en pleine journee de travail. */
+const mittagsLokal = (j, m, t) => new Date(j, m - 1, t, 12, 0, 0).toISOString();
+
+describe("R21 · A11/A12 · le jour d'un document se lit en heure locale, des deux cotes", () => {
+  const LN = { name: "LN Kaiserslautern.pdf", referenz: "Kaiserslautern Bf" };
+
+  it("A11 · REPARE — le LN du mardi sans `ts` et sa copie horodatee du mardi sont un seul doublon", () => {
+    const d = dubletten([
+      { id: "ln-ohne-ts", ...LN, datum: mitternachtLokal(2027, 8, 10) },
+      { id: "ln-mit-ts", ...LN, datum: mittagsLokal(2027, 8, 10) },
+    ]);
+    expect(d, "minuit local et midi local sont le MEME mardi 10.08").toHaveLength(1);
+    expect(d[0].anzahl).toBe(2);
+    expect(d[0].art).toBe(DUBLETTE_WAHRSCHEINLICH);
+  });
+
+  it("A11 · REPARE — le LN du lundi et celui du mardi ne sont plus un faux doublon", () => {
+    const d = dubletten([
+      { id: "ln-montag", ...LN, datum: mittagsLokal(2027, 8, 9) },
+      { id: "ln-dienstag", ...LN, datum: mitternachtLokal(2027, 8, 10) },
+    ]);
+    expect(d, "deux journees de travail ne sont pas « gleicher Tag »").toEqual([]);
+  });
+
+  it("A11 · SAIN · un jour NU reste lu tel quel — un jour n'est pas un instant, on ne le reparse pas", () => {
+    const d = dubletten([
+      { id: "a", ...LN, datum: "2027-08-10" },
+      { id: "b", ...LN, datum: "2027-08-10" },
+    ]);
+    expect(d, "lib/dates.js, 11.08 : reparser « 2027-08-10 » le decalerait d'un fuseau")
+      .toHaveLength(1);
+    expect(dubletten([
+      { id: "a", ...LN, datum: "2027-08-09" },
+      { id: "b", ...LN, datum: "2027-08-10" },
+    ])).toEqual([]);
+  });
+
+  it("A12 · REPARE — un `gueltigBis` horodate a minuit local n'est plus echu le jour meme", () => {
+    const v = vollstaendigkeit({
+      baustelle: "P-KL",
+      erwartet: [{ typ: "Sicherheitsplan" }],
+      vorhanden: [{ typ: "Sicherheitsplan", gueltigBis: mitternachtLokal(2027, 3, 2) }],
+      heute: new Date(2027, 2, 2, 12, 0, 0),
+    });
+    expect(v.zeilen[0].zustand, "valable JUSQU'AU 02.03 : le 02.03 il est encore valable")
+      .toBe("vorhanden");
+  });
+
+  it("A12 · REPARE — un `gueltigBis` porte par un objet Date s'echoit, au lieu de ne jamais expirer", () => {
+    const v = vollstaendigkeit({
+      baustelle: "P-KL",
+      erwartet: [{ typ: "Sicherheitsplan" }],
+      vorhanden: [{ typ: "Sicherheitsplan", gueltigBis: new Date(2027, 2, 1) }],
+      heute: new Date(2027, 2, 2, 12, 0, 0),
+    });
+    expect(v.zeilen[0].zustand, "la coupe a 10 caracteres rendait « Mon Mar 0 », plus grand que tout jour ISO")
+      .toBe("abgelaufen");
+    expect(v.vollstaendig).toBe(false);
+  });
+
+  it("KETTE · aucune lecture de jour ne passe plus par une coupe brute a 10 caracteres", () => {
+    expect(QUAL_SRC, "le jour se demande a `tagLokal`, jamais a String(x).slice(0, 10)")
+      .not.toMatch(/const tag = \(d\) => String/);
+    expect(QUAL_SRC, "`tagLokal` delegue a l'autorite isoDay de lib/dates.js")
+      .toMatch(/tagLokal[\s\S]{0,400}isoDay/);
   });
 });

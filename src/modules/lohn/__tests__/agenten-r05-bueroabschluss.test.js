@@ -13,6 +13,16 @@
 //  CE QUI EST MESURE. Le depot reel, sur le magasin memoire, et le TEXTE de
 //  la source pour ce qui n'existe pas (on ne prouve pas une absence en
 //  l'appelant : on la lit). Les `it.fails` sont les defauts constates.
+//
+//  03.09.2026 — ETAT. Plus aucun `it.fails` ici : les quatre defauts du 02.09
+//  sont retournes. Mais deux d'entre eux n'etaient reparees qu'a MOITIE, et ce
+//  banc les avait laisses passer parce qu'il ne lisait que le depot :
+//    · A3 — `monatOeffnen` existait, aucun ecran ne l'appelait ;
+//    · A1 — `rolleFehler` existait, personne ne lui passait de rolle, et il
+//      lisait la liste standard sans la surcharge de la matrice (§14.2).
+//  Le banc lit desormais AUSSI la surface (BueroTab.jsx) et juge le droit sur
+//  le comportement, plus sur la presence d'un mot dans la source : un import
+//  decoratif satisfaisait l'ancienne preuve.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
@@ -21,6 +31,10 @@ import { MEM, setDemo, sGet } from "../../../lib/storage.js";
 import { bueroRepository, BUERO_ABSCHLUSS_KEY } from "../buero.js";
 
 const SRC = () => readFileSync(process.cwd() + "/src/modules/lohn/buero.js", "utf8");
+// 03.09.2026 : le dépôt n'est que la moitié du verrou. R05/A1 demande « qui
+// ferme, qui rouvre » et A3 « pose, teste, ROUVERT, repose » — les deux se
+// jouent dans l'ÉCRAN. On lit donc aussi la seule surface qui appelle ce dépôt.
+const PRODUKT = () => readFileSync(process.cwd() + "/src/modules/lohn/components/BueroTab.jsx", "utf8");
 const MONAT = "2026-08";
 
 beforeEach(() => {
@@ -69,6 +83,20 @@ describe("R05 A3 — le verrou du Buero se pose et ne se leve JAMAIS", () => {
     })).rejects.toThrow(/geschlossen/);
   });
 
+  // 03.09.2026, reparation : le CONSTAT du 02.09 disait « aucune fonction du
+  // PRODUIT ne peut defaire la pose ». Le depot avait recu son `monatOeffnen`,
+  // mais aucun ecran ne l'appelait : du fauteuil de Wilfrid le defaut tenait
+  // entier — la chip verte « Monat geschlossen », et rien d'autre. La porte du
+  // retour existe maintenant la ou le verrou se pose, avec les mots du
+  // Monatsabschluss (motif exige, Verlauf montre).
+  it("le chemin du retour a une PORTE dans l'ecran, pas seulement dans le depot", () => {
+    const p = PRODUKT();
+    expect(p, "aucun appel a monatOeffnen dans l'ecran du Buero")
+      .toMatch(/bueroRepository\.monatOeffnen\(monat, grund, wer/);
+    expect(p, "on ne rouvre pas en silence : le motif est saisi").toMatch(/Warum wird der Monat wieder geöffnet\?/);
+    expect(p, "et le bouton du retour se voit").toMatch(/Monat wieder öffnen/);
+  });
+
   it("la double pose, elle, est bien refusee — et le dit", async () => {
     await bueroRepository.monatSchliessen(MONAT, "Lohnbüro");
     await expect(bueroRepository.monatSchliessen(MONAT, "Lohnbüro"))
@@ -76,15 +104,52 @@ describe("R05 A3 — le verrou du Buero se pose et ne se leve JAMAIS", () => {
   });
 });
 
-describe("R05 A1 — le verrou du Buero se pose sans droit et sans trace de role", () => {
-  // Le verrou du mois (abschluss/repository.js:23) juge l'appelant :
-  // `darfSchreiben("abschluss", rolle)`. Le verrou du Buero fige la MEME
-  // matiere — la paie d'un mois — et n'accepte aucun role, donc n'en refuse
-  // aucun. C'est une question de REGLE : qui a le droit de figer la paie du
-  // bureau ? (regle_metier — Wilfrid tranche.)
-  it("monatSchliessen juge l'appelant, comme le verrou du mois", () => {
-    expect(SRC(), "aucun darfSchreiben / rolle dans le depot Buero")
-      .toMatch(/darfSchreiben|rolleFehler/);
+describe("R05 A1 — qui ferme la paie du Buero, et qui se voit refuser", () => {
+  // Le verrou du mois (abschluss/repository.js:38) juge l'appelant :
+  // `darfSchreiben("abschluss", rolle, schreibRechte)`. Le verrou du Buero fige
+  // la MEME matiere — la paie d'un mois. Question de REGLE tranchee par Wilfrid
+  // le 02.09 (Q14) : memes droits que la cloture du mois de paie.
+  //
+  // 03.09.2026 : le CONSTAT ne lisait que le TEXTE de la source (`toMatch(
+  // /darfSchreiben|rolleFehler/)`) — un import decoratif l'aurait satisfait, et
+  // c'est exactement ce qui se passait : `rolleFehler` existait, personne ne lui
+  // passait de role. La preuve se joue desormais sur le COMPORTEMENT.
+  it("monatSchliessen refuse un profil non autorise, comme le verrou du mois", async () => {
+    await expect(bueroRepository.monatSchliessen(MONAT, "Material", "material"))
+      .rejects.toThrow(/schliessen einen Monat/);
+    expect(Object.keys(await sGet(BUERO_ABSCHLUSS_KEY, {})),
+      "rien ne reste derriere le refus").toEqual([]);
+    const ok = await bueroRepository.monatSchliessen(MONAT, "Lohnbüro", "lohn");
+    expect(ok.status).toBe("geschlossen");
+  });
+
+  // 03.09.2026, reparation : le verrou du Buero lisait la liste STANDARD seule.
+  // La GF regle la matrice (§14.2, `stammdaten.schreibrechte`) ; le verrou du
+  // mois obeissait, celui du Buero l'ignorait — le meme profil, refuse d'un
+  // cote, figeait la paie du bureau de l'autre. Les deux etages lisent la meme
+  // surcharge, et le refus NOMME la liste effective au lieu de trois noms en dur.
+  it("la surcharge de la matrice vaut pour le Buero comme pour le mois", async () => {
+    const ohneLohn = { abschluss: ["master", "chefin"] };
+    await expect(bueroRepository.monatSchliessen(MONAT, "Lohnbüro", "lohn", ohneLohn))
+      .rejects.toThrow(/Administrator, Geschäftsführung schliessen einen Monat/);
+    const mitVerwaltung = { abschluss: ["master", "chefin", "verwaltung"] };
+    const zu = await bueroRepository.monatSchliessen(MONAT, "Verwaltung", "verwaltung", mitVerwaltung);
+    expect(zu.status).toBe("geschlossen");
+    // Et la reouverture juge la meme table : on ne rouvre pas plus large qu'on ne ferme.
+    await expect(bueroRepository.monatOeffnen(MONAT, "Irrtum", "Lohnbüro", "lohn", mitVerwaltung))
+      .rejects.toThrow(/schliessen einen Monat/);
+  });
+
+  // 03.09.2026 : le droit juge dans le depot ET s'affiche dans l'ecran. Le
+  // bouton vivait derriere une liste RECOPIEE (`["master","chefin","lohn"]`) —
+  // le defaut que le n°392 a corrige six lignes plus haut pour les taux, et le
+  // MonatsAbschluss le 02.09 pour ce meme domaine.
+  it("l'ecran lit la matrice, il ne la recopie pas — et passe la rolle au depot", () => {
+    const p = PRODUKT();
+    expect(p, "l'ecran juge le droit de fermer a la source")
+      .toMatch(/rechteDienst\.darf\("abschluss"/);
+    expect(p, "la rolle et la surcharge partent au depot")
+      .toMatch(/monatSchliessen\(monat, wer, drole \|\| null, schreibRechte\)/);
   });
 
   it("MESURE VOISINE — le verrou du mois, lui, refuse un profil non autorise", async () => {

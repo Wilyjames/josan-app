@@ -1,5 +1,6 @@
 // ============================================================
-//  ROLLEN · LA TRADUCTION drole → rolle A PERDU TROIS PROFILS EN ROUTE.
+//  ROLLEN · LA TRADUCTION drole → rolle AVAIT PERDU TROIS PROFILS EN ROUTE.
+//  RÉPARÉ LE 03.09.2026 — la fin de l'en-tête dit comment.
 //
 //  CE QUI L'A FAIT NAÎTRE. Le 09.08.2026 deux migrations, écrites l'une
 //  après l'autre, ont fait entrer trois profils dans la base :
@@ -21,58 +22,119 @@
 //  nommée une fois pour que le déclencheur et le rattrapage disent
 //  exactement la même chose. »
 //
-//  CE QUI EST MESURÉ ICI, et rien d'autre : le texte de cette fonction, à
-//  la source, contre `DROLE_ORDER` de src/lib/roles.js. La fonction porte
-//  onze branches `when p_drole = …` (master, teamleiter, einsatzleiter,
-//  statistiker, kraftstoff, fuhrpark, verwaltung, lohn, material, lnb,
-//  chefin). Les trois profils du 09.08 — `unterkunft`,
-//  `fahrgemeinschaft`, `projektmanager` — n'y sont pas. Le fichier du
-//  09.08 ne les rattrape plus : il a déjà joué, et il ne touchait que les
-//  lignes d'alors.
+//  CE QUI ÉTAIT MESURÉ ICI, et rien d'autre : le texte de cette fonction, à
+//  la source, contre `DROLE_ORDER` de src/lib/roles.js. Telle que le n°389
+//  l'avait écrite, elle portait onze branches `when p_drole = …` (master,
+//  teamleiter, einsatzleiter, statistiker, kraftstoff, fuhrpark, verwaltung,
+//  lohn, material, lnb, chefin). Les trois profils du 09.08 — `unterkunft`,
+//  `fahrgemeinschaft`, `projektmanager` — n'y étaient pas. Le fichier du
+//  09.08 ne les rattrapait plus : il avait déjà joué, et il ne touchait que
+//  les lignes d'alors.
 //
-//  LE SCÉNARIO. Wilfrid crée aujourd'hui un accès pour la personne qui
-//  tient les logements : profiles.role='disposition', drole='unterkunft'.
-//  Le déclencheur appelle `rolle_aus_drole('disposition','unterkunft')` →
-//  aucune branche ne répond → `null`. `profiles.rolle` reste NULL, le hook
-//  de jeton ne pose pas `user_role`, `jwt_rolle()` rend null, `authorize()`
-//  rend faux partout. Le profil ouvre son écran Unterkunft et la base ne
-//  le connaît pas — exactement le n°389, pour trois profils sur quatorze.
+//  LE SCÉNARIO, tel qu'il se jouait encore le 02.09. Wilfrid crée un accès
+//  pour la personne qui tient les logements : profiles.role='disposition',
+//  drole='unterkunft'. Le déclencheur appelle
+//  `rolle_aus_drole('disposition','unterkunft')` → aucune branche ne répond →
+//  `null`. `profiles.rolle` reste NULL, le hook du jeton ne pose pas
+//  `user_role`, `jwt_rolle()` rend null, `authorize()` rend faux partout. Le
+//  profil ouvre son écran Unterkunft et la base ne le connaît pas —
+//  exactement le n°389, pour trois profils sur quatorze.
 //
-//  CE QUE CE BANC NE TRANCHE PAS : QUELS droits serveur méritent ces trois
-//  rôles. Il mesure seulement qu'un profil que l'app propose doit exister
-//  pour la base — l'invariant que le commentaire de l'enum pose lui-même :
-//  « Doit rester aligné sur DROLE_ORDER / DISPO_ALLOW (src/lib/roles.js). »
+//  ------------------------------------------------------------
+//  LA RÉPARATION — 03.09.2026,
+//  supabase/migrations/20260903031700_rolle_aus_drole_drei_profile.sql
+//  ------------------------------------------------------------
+//  D'OÙ VENAIT LE TROU, et personne n'a menti en chemin : le n°389 dit
+//  « la correspondance est recopiée VERBATIM de la migration du 24.07 », et
+//  c'est vrai — mais le 24.07 est ANTÉRIEUR au 09.08. En recopiant
+//  fidèlement la source d'avant, le n°389 a rendu continue une règle amputée
+//  de trois profils.
+//
+//  La migration du 03.09 fait un `create or replace` de la MÊME fonction :
+//  les onze branches du n°389 sortent caractère pour caractère telles
+//  qu'elles étaient, et les trois manquantes sont recopiées VERBATIM du
+//  rattrapage du 09.08 (le même mot des deux côtés — `unterkunft →
+//  unterkunft`, pas de renommage comme `lnb → ln_manager`). Aucune règle de
+//  fond n'est tranchée ici : la correspondance était déjà écrite le 09.08,
+//  seule sa CONTINUITÉ manquait. Le déclencheur n'est pas retouché — il
+//  appelle la fonction par son nom, donc il dit la version complète dès
+//  l'instant où elle existe. Le rattrapage est rejoué, avec la même garde
+//  qu'au n°389 : `where rolle is null`, on n'écrase jamais un rôle posé à la
+//  main.
+//
+//  POURQUOI LE BANC NE LIT PLUS LE FICHIER DU 28.08. Le n°389 a déjà été
+//  appliqué : retoucher son texte n'aurait réparé que la lecture, pas la
+//  base vivante. L'autorité est donc désormais la DERNIÈRE migration qui
+//  redéfinit `rolle_aus_drole` — c'est celle-là que Postgres garde, et c'est
+//  celle-là que ce banc mesure (voir `QUELLE` plus bas). Le n°389 reste lu
+//  pour son déclencheur, qui, lui, n'a pas bougé.
+//
+//  CE QUE CE BANC NE TRANCHE TOUJOURS PAS : QUELS droits serveur méritent
+//  ces trois rôles. `public.role_permissions` leur compte ZÉRO ligne au
+//  03.09 (contre 22 pour `verwaltung`, 23 pour `einsatzleiter`, 12 pour
+//  `statistiker` — seed 20260718990000). Un rôle nommé sans permission est
+//  un compte qui EXISTE et ne peut encore rien : c'est strictement mieux
+//  qu'un compte que la base ne nomme pas, et ce n'est pas encore le but. La
+//  question est posée à Wilfrid, elle n'est pas tranchée ici. Ce banc mesure
+//  seulement qu'un profil que l'app propose doit exister pour la base —
+//  l'invariant que le commentaire de l'enum pose lui-même : « Doit rester
+//  aligné sur DROLE_ORDER / DISPO_ALLOW (src/lib/roles.js). »
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { DROLE_ORDER, DISPO_ALLOW } from "../lib/roles.js";
 
-const N389 = readFileSync(
-  new URL("../../supabase/migrations/20260828100000_n389_rolle_folgt_drole.sql", import.meta.url),
-  "utf8"
-);
-const ENUM_0908 = readFileSync(
-  new URL("../../supabase/migrations/20260809000000_rolle_unterkunft_fg_pm.sql", import.meta.url),
-  "utf8"
-);
+const MIGRATIONEN = new URL("../../supabase/migrations/", import.meta.url);
+const lies = (datei) => readFileSync(new URL(datei, MIGRATIONEN), "utf8");
+const DATEIEN = readdirSync(MIGRATIONEN).filter((f) => f.endsWith(".sql")).sort();
 
-/** Le corps de `rolle_aus_drole` — la seule autorité depuis le n°389. */
-const KORPUS = (() => {
-  const i = N389.indexOf("create or replace function public.rolle_aus_drole");
-  const j = N389.indexOf("comment on function public.rolle_aus_drole", i);
-  return i < 0 ? "" : N389.slice(i, j > i ? j : N389.length);
+const N389 = lies("20260828100000_n389_rolle_folgt_drole.sql");
+const ENUM_0908 = lies("20260809000000_rolle_unterkunft_fg_pm.sql");
+
+/**
+ * 03.09.2026 — L'AUTORITÉ, C'EST LA DERNIÈRE PAROLE, PAS LA PREMIÈRE.
+ * `create or replace` : quand plusieurs migrations définissent
+ * `rolle_aus_drole`, Postgres ne garde que la définition la plus tardive.
+ * On lit donc les fichiers dans l'ordre d'application (leur horodatage) et
+ * on retient la DERNIÈRE — sinon le banc mesurerait un corps que la base
+ * a déjà remplacé.
+ */
+const QUELLE = (() => {
+  const marke = "create or replace function public.rolle_aus_drole";
+  for (let k = DATEIEN.length - 1; k >= 0; k--) {
+    const text = lies(DATEIEN[k]);
+    const i = text.indexOf(marke);
+    if (i < 0) continue;
+    const j = text.indexOf("comment on function public.rolle_aus_drole", i);
+    return { datei: DATEIEN[k], korpus: text.slice(i, j > i ? j : text.length) };
+  }
+  return { datei: null, korpus: "" };
 })();
+
+/** Le corps de `rolle_aus_drole` que la base porte réellement. */
+const KORPUS = QUELLE.korpus;
 
 /** Le profil est-il traduit par la fonction canonique ? */
 const uebersetzt = (drole) =>
   new RegExp("when\\s+p_drole\\s*=\\s*'" + drole + "'").test(KORPUS);
 
 describe("ROLLEN · garde-fou du banc — on mesure bien la bonne source", () => {
-  it("la fonction canonique du n°389 est là, et elle traduit déjà des profils", () => {
+  it("la fonction canonique est là, et elle traduit déjà des profils", () => {
     expect(KORPUS).toContain("returns public.rolle");
     expect(uebersetzt("master")).toBe(true);
     expect(uebersetzt("chefin")).toBe(true);
     expect(uebersetzt("lohn")).toBe(true);
+  });
+
+  // 03.09 : le corps mesuré est la DERNIÈRE parole — celle que Postgres garde
+  // après `create or replace` — et cette dernière parole est postérieure au
+  // n°389, sans quoi la réparation du 03.09 n'aurait pas été appliquée.
+  it("le corps mesuré est la dernière définition appliquée, et elle suit le n°389", () => {
+    const definieren = DATEIEN.filter((f) =>
+      lies(f).includes("create or replace function public.rolle_aus_drole"));
+    expect(definieren.length, "aucune migration ne définit rolle_aus_drole").toBeGreaterThan(0);
+    expect(QUELLE.datei).toBe(definieren[definieren.length - 1]);
+    expect(QUELLE.datei > "20260828100000_n389_rolle_folgt_drole.sql", QUELLE.datei).toBe(true);
   });
 
   it("le déclencheur du 28.08 s'appuie bien sur elle à chaque insert et update", () => {
@@ -88,19 +150,52 @@ describe("ROLLEN · garde-fou du banc — on mesure bien la bonne source", () =>
 });
 
 describe("ROLLEN · KETTE — un profil que l'app propose, la base doit le nommer", () => {
-  it.fails("① les quatorze profils de DISPO_ALLOW sont traduits en rôle serveur", () => {
+  // 03.09.2026 — les trois preuves ci-dessous ont tenu du 28.08 au 02.09.
+  // La migration 20260903031700 les retourne : elle rend à la fonction les
+  // trois branches que le n°389 avait recopiées d'une source trop ancienne.
+  it("RÉPARÉ — ① les quatorze profils de DISPO_ALLOW sont traduits en rôle serveur", () => {
     const orphelins = Object.keys(DISPO_ALLOW).filter((d) => !uebersetzt(d));
     expect(orphelins).toEqual([]);
   });
 
-  it.fails("② DROLE_ORDER, l'ordre officiel des profils, n'a aucun trou côté base", () => {
+  it("RÉPARÉ — ② DROLE_ORDER, l'ordre officiel des profils, n'a aucun trou côté base", () => {
     const orphelins = DROLE_ORDER.filter((d) => !uebersetzt(d));
     expect(orphelins).toEqual([]);
   });
 
-  it.fails("③ nommément : les trois profils du 09.08 survivent au n°389", () => {
+  it("RÉPARÉ — ③ nommément : les trois profils du 09.08 survivent au n°389", () => {
     expect(uebersetzt("unterkunft")).toBe(true);
     expect(uebersetzt("fahrgemeinschaft")).toBe(true);
     expect(uebersetzt("projektmanager")).toBe(true);
+  });
+
+  // 03.09 — une correspondance neuve ne suffit pas : les comptes déjà nés
+  // avec l'un des trois portent `rolle = null` depuis le 09.08. Le
+  // déclencheur ne les reverra qu'à leur prochain update. La migration
+  // rejoue donc le rattrapage, avec la garde du n°389 (`rolle is null`) :
+  // on remplit le vide, on n'écrase pas une décision prise à la main.
+  it("RÉPARÉ — ④ le rattrapage est rejoué pour les comptes restés sans rôle", () => {
+    const REP = lies(QUELLE.datei);
+    expect(REP).toMatch(/update public\.profiles p\s+set rolle = public\.rolle_aus_drole\(p\.role, p\.drole\)/);
+    expect(REP).toMatch(/where p\.rolle is null/);
+  });
+
+  // Le corps du n°389 sort intact : la réparation AJOUTE trois branches, elle
+  // ne rejuge aucune des onze. Si l'une d'elles changeait ici sans passer par
+  // une décision, ce test le dirait.
+  it("RÉPARÉ — ⑤ les onze correspondances du n°389 sortent inchangées", () => {
+    const paare = [
+      ["master", "administrator"], ["chefin", "geschaeftsfuehrung"],
+      ["teamleiter", "teamleiter"], ["einsatzleiter", "einsatzleiter"],
+      ["statistiker", "statistiker"], ["kraftstoff", "kraftstoff"],
+      ["fuhrpark", "fuhrpark"], ["verwaltung", "verwaltung"],
+      ["lohn", "lohn"], ["material", "materialwirtschaft"], ["lnb", "ln_manager"],
+    ];
+    for (const [drole, rolle] of paare) {
+      expect(KORPUS, drole).toMatch(
+        new RegExp("when\\s+p_drole\\s*=\\s*'" + drole + "'\\s+then\\s+'" + rolle + "'::public\\.rolle")
+      );
+    }
+    expect(KORPUS).toMatch(/when\s+p_role\s*=\s*'mitarbeiter'\s+then\s+'mitarbeiter'::public\.rolle/);
   });
 });

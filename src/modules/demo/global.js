@@ -14,7 +14,10 @@
 //     personnes connectées ». Sauvegarde COMPLÈTE d'abord, puis :
 //     la CONFIGURATION reste, les SAISIES d'exploitation partent.
 // ============================================================
-import { sGet, sSet, setGlobalDemo } from "../../lib/storage.js";
+import { sGet, sSet, setGlobalDemo, istGlobalDemo } from "../../lib/storage.js";
+// R25 (03.09) : la clé photo d'un accès Disposition — la règle vit dans
+// roles.js, on ne la ré-écrit pas ici.
+import { dpAvatarId } from "../../lib/roles.js";
 import { BACKUP_KEYS, sammleBackup, sicherungAblegen, WERKSRESET_BACKUP_KEY } from "../../lib/backup.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -38,6 +41,38 @@ export async function globalDemoStatus() {
  *  levé. Tout le monde bascule (boot + temps réel). Master seul. */
 export async function globalDemoAktivieren(akteur, rolle) {
   nurMaster(rolle);
+  // ============================================================
+  //  R25 (03.09.2026, agents) — RALLUMER DEUX FOIS ÉCRIVAIT DANS LA COPIE.
+  //  MESURE : le master clique « Demo einschalten », l'écran ne répond pas
+  //  assez vite (DiagnoseView n'a qu'un `busy` local, pas de verrou partagé),
+  //  il reclique. Au second clic le drapeau LOCAL vaut déjà `true` à l'entrée,
+  //  et deux choses partaient du mauvais côté du mur :
+  //   · `logEreignis` atterrissait dans `demo:state:eventlog` — le journal
+  //     RÉEL ne portait qu'un branchement sur deux, alors qu'allumer la démo
+  //     est une décision réelle (banc szenario.27c, A8) ;
+  //   · la photographie se lisait ELLE-MÊME — `sGet("state:msgs")` rendait
+  //     `demo:state:msgs`, que `demoRaumLeeren` venait de vider : le second
+  //     clic EFFAÇAIT le monde parallèle au lieu de le refaire.
+  //  La promesse écrite juste en dessous (« photographier AVANT de lever le
+  //  drapeau, les clés sont encore réelles ») est donc tenue même quand le
+  //  drapeau est déjà levé : on le baisse d'abord. Et si la photographie
+  //  échoue, il retrouve sa valeur d'avant — jamais une page qui se croit
+  //  réelle pendant que le drapeau SERVEUR dit « démo » (c'est le défaut A7,
+  //  refermé plus bas dans `globalDemoDeaktivieren`).
+  // ============================================================
+  const warSchonDemo = istGlobalDemo();
+  setGlobalDemo(false);
+  try {
+    return await demoWeltFotografieren(akteur);
+  } catch (e) {
+    setGlobalDemo(warSchonDemo);
+    throw e;
+  }
+}
+
+/** La photographie elle-même, drapeau LOCAL baissé : tout `sGet` ci-dessous
+ *  lit donc le monde RÉEL, tout `sSet("demo:"+k)` écrit la copie. */
+async function demoWeltFotografieren(akteur) {
   // Photographier AVANT de lever le drapeau (les clés sont encore réelles).
   // AUDIT 06.08 (JOSAN-P1-019) — c'était `STATE_KEYS`, la portée du RESET, pas
   // celle d'une photographie complète. Quinze magasins n'étaient donc jamais
@@ -83,6 +118,23 @@ export async function globalDemoAktivieren(akteur, rolle) {
     const v = await sGet("foto:" + m.id, null);
     if (v != null) { await sSet("demo:foto:" + m.id, v); kopierteDateien++; }
   }
+  // R25 (03.09.2026, agents) — LA MOITIÉ DES AVATARS RESTAIENT DEHORS.
+  //  Deux familles vivent sous `foto:` : celle des Mitarbeiter (`foto:<ma.id>`,
+  //  au-dessus) et celle des accès Disposition (`foto:` + `dpAvatarId(email)`,
+  //  qui rend `d:<email>` — App.jsx, KontoView). Seule la première était
+  //  photographiée : le master allumait la démo pour montrer l'app, et TOUTE la
+  //  Disposition perdait sa vignette (messagerie, Showroom, Schwarzes Brett),
+  //  alors que le n°68 exige que la démo tourne « comme en conditions
+  //  NORMALES ». L'index de ces accès est `state:dispoprofiles` : l'écran
+  //  Disposition y inscrit chaque accès dès l'entrée (roles.js
+  //  `dispoEintragFaellig`, « l'ABSENCE de fiche s'écrit dans tous les cas »),
+  //  et la photo ne se téléverse que depuis KontoView, donc après cette
+  //  inscription — il n'existe pas d'avatar Dispo hors de cet index.
+  for (const em of Object.keys((await sGet("state:dispoprofiles", {})) || {})) {
+    const k = "foto:" + dpAvatarId(em);
+    const v = await sGet(k, null);
+    if (v != null) { await sSet("demo:" + k, v); kopierteDateien++; }
+  }
   await logEreignis({ domaene: "system", aktion: "demo_global_an", akteur,
     details: { kopiert: kopien.length, dateien: kopierteDateien } });
   await sSet(GLOBAL_DEMO_KEY, { aktiv: true, von: akteur, ts: new Date().toISOString() });
@@ -95,8 +147,25 @@ export async function globalDemoAktivieren(akteur, rolle) {
  *  demo: reste en place (le prochain branchement le re-photographie). */
 export async function globalDemoDeaktivieren(akteur, rolle) {
   nurMaster(rolle);
-  setGlobalDemo(false); // d'abord local — l'écriture du drapeau vise le RÉEL
+  // ============================================================
+  //  R25 A7 (03.09.2026, agents) — L'ORDRE ÉTAIT L'INVERSE, ET L'ASYMÉTRIE
+  //  ÉTAIT LE DÉFAUT. `setGlobalDemo(false)` passait AVANT l'écriture durable,
+  //  sans `try`/`catch`. Si cette écriture jette — hors ligne, session morte
+  //  (n°339), collision (n°428) — la page repassait dans le monde RÉEL alors
+  //  que le drapeau SERVEUR disait encore « démo » : ce navigateur écrivait en
+  //  production ce que tous les autres écrivaient dans la copie. L'activation,
+  //  elle, échouait déjà dans le bon sens (le drapeau local ne se lève qu'après
+  //  l'écriture).
+  //  L'ancien commentaire (« d'abord local — l'écriture du drapeau vise le
+  //  RÉEL ») visait juste mais n'était pas nécessaire : `app:demoglobal` ne
+  //  fait partie d'AUCUN préfixe basculé (storage.js, `inDemoWelt`) — le
+  //  drapeau vit dans le réel quel que soit l'état de la page, et le banc
+  //  R25 le mesure (« le drapeau ne prend pas le préfixe »). L'écriture
+  //  durable passe donc d'abord : tant qu'elle n'a pas abouti, cette page
+  //  reste du même côté du mur que ce que le serveur raconte aux autres.
+  // ============================================================
   await sSet(GLOBAL_DEMO_KEY, { aktiv: false, von: akteur, ts: new Date().toISOString() });
+  setGlobalDemo(false);
   await logEreignis({ domaene: "system", aktion: "demo_global_aus", akteur });
   try { queryClient.invalidateQueries(); } catch { /* hors app */ }
   return true;
@@ -189,6 +258,11 @@ export async function demoRaumLeeren() {
   for (const fileId of (await sGet("demo:state:fileindex", [])) || []) await leer("file:" + fileId);
   const sd = await sGet("demo:app:stammdaten", null);
   for (const m of ((sd && sd.mitarbeiter) || [])) await leer("foto:" + m.id);
+  // R25 (03.09) : les avatars des accès Disposition partent par le même
+  // chemin que celui qui les a copiés — sinon la photo d'hier survivrait à la
+  // remise à zéro de l'espace démo (et à la sortie d'usine, qui appelle ici).
+  for (const em of Object.keys((await sGet("demo:state:dispoprofiles", {})) || {}))
+    await leer("foto:" + dpAvatarId(em));
   const idx = await sGet("demo:plan:index", []);
   for (const tag of Array.isArray(idx) ? idx : []) await leer("plan:week:" + tag);
   for (const k of BACKUP_KEYS) await leer(k);

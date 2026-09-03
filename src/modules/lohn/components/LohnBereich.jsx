@@ -591,7 +591,15 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
   const vq = useQuery({ queryKey: ["sonstige_antraege", "verlauf"],
     queryFn: () => sonstigeAntraegeRepository.uebersicht() });
   const kfz = useLohnabzuege({ monat: null, bearbeiter: null });
-  const abzuegeJeKey = useMemo(() => {
+  // « La retenue d'un mois sans travail n'a pas de ligne où se poser »
+  // (03.09.2026, agents lohnkern). La carte des mois coupés SORT de la porte :
+  // le Verlauf a besoin des deux moitiés — le montant, que la porte seule sait
+  // dire, et l'ENDROIT (`abzugMonate`), sans lequel un mois qui ne porte QUE
+  // de la retenue n'avait aucune ligne où se poser. Mesuré sur un homme absent
+  // tout septembre pendant qu'une tranche de Vorschuss se coupait : 0,00 €
+  // retenu au MOIS contre 300,00 € à l'ANNÉE, le même écran répondant deux
+  // fois, différemment.
+  const abzugProMonat = useMemo(() => {
     const proMonat = new Map();
     const zu = (monat, betrag) => {
       const m = String(monat || "").slice(0, 7);
@@ -622,8 +630,13 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
       if (!gleicherName(l.maName, name)) continue;
       zu(l.monat, l.betrag);
     }
-    // `key` est la clé de période : "2026-08" au mois, "2026" à l'année,
-    // "2026-08-11" au jour, "2026-W33" à la semaine.
+    return proMonat;
+  }, [vq.data, kfz.liste, name]);
+
+  // `key` est la clé de période : "2026-08" au mois, "2026" à l'année,
+  // "2026-08-11" au jour, "2026-W33" à la semaine.
+  const abzuegeJeKey = useMemo(() => {
+    const proMonat = abzugProMonat;
     return (key) => {
       const k = String(key || "");
       if (/^\d{4}-\d{2}$/.test(k)) return proMonat.get(k) || 0;
@@ -634,7 +647,12 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
       }
       return 0; // jour / semaine : une retenue mensuelle ne s'y découpe pas
     };
-  }, [vq.data, kfz.liste, name]);
+  }, [abzugProMonat]);
+
+  // Les mois où de l'argent a été coupé à cet homme — l'endroit, jamais le
+  // montant : le Verlauf y ouvre une ligne même quand le mois n'a pas une
+  // seule Schicht, et redemande la somme à la porte ci-dessus.
+  const abzugMonate = useMemo(() => [...abzugProMonat.keys()], [abzugProMonat]);
 
   // n°225 : les catégories du Mitarbeiter — MÊMES sources que le Lohn-Monat
   // (kategorienAusDaten, via kategorienVerlauf qui découvre les mois), Büro
@@ -652,8 +670,8 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
   }, [antraegeQ.data, vwQ.data, sd, name, einsaetze]);
 
   const verlauf = useMemo(
-    () => maVerlauf({ einsaetze, sd, konfig, ist, name, periode, statusMap, abzuegeJeKey, kategorien }),
-    [einsaetze, sd, konfig, ist, name, periode, statusMap, abzuegeJeKey, kategorien]
+    () => maVerlauf({ einsaetze, sd, konfig, ist, name, periode, statusMap, abzuegeJeKey, kategorien, abzugMonate }),
+    [einsaetze, sd, konfig, ist, name, periode, statusMap, abzuegeJeKey, kategorien, abzugMonate]
   );
   const detail = useMemo(
     () => maMonatDetail({ einsaetze, sd, konfig, ist, name, monat: monthKey(anker), statusMap }),

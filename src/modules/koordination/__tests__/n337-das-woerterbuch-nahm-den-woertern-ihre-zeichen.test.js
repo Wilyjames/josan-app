@@ -961,7 +961,12 @@ const PORTEURS_L209 = [
 // mais elle fait payer un examen a chaque ajout honnete. Pinner la LISTE
 // plutot que le COMPTE dirait lesquelles ont bouge sans rien deviner ; ce
 // n'est pas fait ici, c'est deposE au registre.
-const PLAFOND = { fr: 7, tr: 16, pl: 5, ro: 3 };
+// 03.09.2026 — le turc passe de 16 a 17 : « Tekrar dene » (Erneut versuchen,
+// ecran de connexion) est une traduction JUSTE qui ne porte aucun signe turc —
+// la langue n en met pas dans ces deux mots. La digue compte les valeurs sans
+// signes parce qu une valeur sans signe est SOUVENT de l allemand recopie ; ici
+// elle ne l est pas, et le plafond monte d une place en le disant.
+const PLAFOND = { fr: 7, tr: 17, pl: 5, ro: 3 };
 
 const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");
 const GF_SOURCE = fs.readFileSync(GF, "utf8");

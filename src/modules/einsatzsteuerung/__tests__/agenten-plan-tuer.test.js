@@ -7,9 +7,20 @@
 //  explicite (logic.js, planungsKontext) : « l'index ne remplace pas la
 //  regle, il remplace le balayage. Le banc F3 verifie que les deux disent la
 //  meme chose — un index qui peut repondre autrement que le balayage est une
-//  deuxieme regle qui s'ignore. » CE BANC F3 N'EXISTE PAS dans __tests__ :
-//  aucun fichier n'exerce `__index` ni `abwName`. On l'a donc ecrit, et il
-//  rougit.
+//  deuxieme regle qui s'ignore. » CE BANC F3 N'EXISTAIT PAS dans __tests__ :
+//  aucun fichier n'exercait `__index` ni `abwName`. On l'a donc ecrit, et il
+//  a rougi sur les quatre points ci-dessous.
+//
+//  03.09.2026 — LES QUATRE SONT REPARES, et ce banc est desormais la garde
+//  F3 que le module se declarait a lui-meme :
+//   ① l'index unit la liste par identifiant ET la liste par nom
+//     (logic.js, `abwesenheitAm` : le `||` court-circuitait sur une LISTE) ;
+//   ② consequence fermee : la porte refuse l'homme en arret maladie ;
+//   ③ une date illisible ne fait plus dire OUI en silence — sixieme verrou
+//     `SPERRE.KEIN_DATUM`, motif « Bitte Datum wählen. » (chaine deja
+//     traduite dans les cinq langues, aucun libelle neuf) ;
+//   ④ un nom COMPLET enregistre n'est plus pris pour une frappe en cours
+//     (`istNamensPraefix`), meme quand il est le prefixe strict d'un autre.
 //
 //  CE QUI EST MESURE, jamais suppose : on appelle `abwesenheitAm` et
 //  `darfEingeplantWerden` DEUX fois avec les MEMES Antraege — une fois par
@@ -52,25 +63,29 @@ describe("PLAN · la porte et son index", () => {
     expect(u.gruende.map((g) => g.code)).toContain(SPERRE.ABWESEND);
   });
 
-  // ---- LE DEFAUT ------------------------------------------------------
-  // `abwesenheitAm` (logic.js:302) lit l'index ainsi :
+  // ---- LE DEFAUT, ET SA REPARATION ------------------------------------
+  // CE QU'IL Y AVAIT (`abwesenheitAm`, logic.js) :
   //     quelle.__index.abw.get(ma.id) || quelle.__index.abwName.get(...)
   // Le `||` court-circuite sur une LISTE NON VIDE, pas sur une reponse.
-  // Des que la personne porte UN SEUL Antrag avec identifiant, la liste par
-  // nom n'est PLUS JAMAIS consultee — quelle que soit la date demandee.
+  // Des que la personne portait UN SEUL Antrag avec identifiant, la liste par
+  // nom n'etait PLUS JAMAIS consultee — quelle que soit la date demandee.
   // Le balayage, lui, examine les deux (`aid ? aid === ma.id : norm(a.name)`).
-  it.fails("DEFAUT — l'index et le balayage ne disent pas la meme chose : l'arret maladie disparait", () => {
+  // 03.09.2026 : l'index UNIT desormais les deux listes et departage par
+  // l'ordre de `antraege`, exactement comme le `.find` du balayage.
+  it("REPARE — l'index et le balayage disent la meme chose : l'arret maladie tient", () => {
     const ktx = planungsKontext(ROH);
     const parIndex = abwesenheitAm(ktx, MA, JOUR_MALADE);
     const parBalayage = abwesenheitAm(ROH, MA, JOUR_MALADE);
     // La garde declaree du module : les deux chemins disent la MEME chose.
     expect(parIndex && parIndex.typ).toBe(parBalayage && parBalayage.typ);
+    expect(parIndex && parIndex.typ).toBe("krank");
   });
 
-  it.fails("DEFAUT — consequence : la porte du plan laisse planifier un homme en arret maladie", () => {
+  it("REPARE — consequence : la porte du plan refuse un homme en arret maladie", () => {
     const ktx = planungsKontext(ROH);
     const u = darfEingeplantWerden(MA, { datum: JOUR_MALADE, name: "Anna Müller" }, ktx);
     expect(u.erlaubt).toBe(false);
+    expect(u.gruende.map((g) => g.code)).toContain(SPERRE.ABWESEND);
   });
 
   it("SAIN — l'index reste juste quand l'Antrag porte l'identifiant", () => {
@@ -90,29 +105,48 @@ describe("PLAN · la porte et la date de la Schicht", () => {
     expect(dehors.erlaubt).toBe(true);
   });
 
-  // `isoVon` (logic.js:267) rend "" pour toute chaine qui n'est pas ISO.
-  // La porte continue alors : `abwesenheitAm(k, ma, "")` rend null,
-  // `schulungAm` rend null, la disponibilite lit la clef "" — et le verdict
-  // sort `erlaubt: true` SANS AUCUN MOTIF. C'est la lecon du n°343 a
-  // l'envers : la porte sait qu'elle ne sait pas, et elle laisse passer.
-  it.fails("DEFAUT — une date illisible fait dire OUI a la porte, en silence", () => {
+  // `isoVon` rend "" pour toute chaine qui n'est pas ISO — et pour `null`,
+  // que `dayDate(week.monday, d)` rend des que le lundi de la semaine ne se
+  // lit pas (lib/dates.js:36), l'alimentation reelle de la porte
+  // (App.jsx:3326). La porte continuait alors : `abwesenheitAm(k, ma, "")`
+  // rend null, `schulungAm` rend null, la disponibilite lit la clef "" — et
+  // le verdict sortait `erlaubt: true` SANS AUCUN MOTIF. C'etait la lecon du
+  // n°343 a l'envers : la porte savait qu'elle ne savait pas, et elle
+  // laissait passer.
+  // 03.09.2026 : sixieme verrou, `SPERRE.KEIN_DATUM`. Elle refuse ET se
+  // nomme.
+  it("REPARE — une date illisible ne fait plus dire OUI : la porte dit qu'elle ne peut pas juger", () => {
     const ktx = planungsKontext(ROH);
     // Le meme jour d'arret maladie, ecrit a l'allemande.
     const u = darfEingeplantWerden(MA, { datum: "02.03.2026", name: "Anna Müller" }, ktx);
     // Soit elle refuse, soit elle dit qu'elle ne peut pas juger. Jamais un
     // OUI muet.
     expect(u.erlaubt === false || (u.gruende || []).length > 0).toBe(true);
+    expect(u.gruende.map((g) => g.code)).toContain(SPERRE.KEIN_DATUM);
+  });
+
+  // Et le chemin qui l'a fait naitre : `dayDate` rend NULL, pas une chaine.
+  it("REPARE — une date ABSENTE (dayDate a rendu null) se refuse aussi, et se nomme", () => {
+    const ktx = planungsKontext(ROH);
+    const u = darfEingeplantWerden(MA, { datum: null, name: "Anna Müller" }, ktx);
+    expect(u.erlaubt).toBe(false);
+    expect(u.gruende.map((g) => g.code)).toContain(SPERRE.KEIN_DATUM);
+    // Le motif porte un libelle deja traduit — pas un code nu a l'ecran.
+    expect(sperrText(u.gruende)).toContain("Datum");
   });
 });
 
 describe("PLAN · le nom qui est le debut d'un autre nom", () => {
   // n°423 a ferme un vrai defaut : un nom TAPE lettre par lettre etait
   // refuse a chaque touche. Le remede (`istNamensPraefix`) est branche dans
-  // `setP` en RETOUR SEC — App.jsx:3125 :
+  // `setP` en RETOUR SEC — App.jsx:3324 :
   //     if(f==="gemeldet"&&clean(v)&&istNamensPraefix(data.stammdaten,v))return;
-  // Sans toast, sans trace. Le remede suppose qu'un nom COMPLET n'est jamais
-  // le prefixe strict d'un autre nom. Deux fiches « Müller » et
-  // « Müller-Schmidt » suffisent a le prendre en defaut.
+  // Sans toast, sans trace. Le remede supposait qu'un nom COMPLET n'est
+  // jamais le prefixe strict d'un autre nom. Deux fiches « Müller » et
+  // « Müller-Schmidt » suffisaient a le prendre en defaut : la cellule ne
+  // recevait jamais « Anna Müller ».
+  // 03.09.2026 : un texte qui DESIGNE deja quelqu'un n'est plus une frappe
+  // en cours — le prefixe ne vaut que pour ce qui ne designe encore personne.
   const SD2 = {
     mitarbeiter: [
       { id: "A1", name: "Anna Müller" },
@@ -125,7 +159,12 @@ describe("PLAN · le nom qui est le debut d'un autre nom", () => {
     expect(istNamensPraefix(SD2, "Anna Müller-Schmidt")).toBe(false);
   });
 
-  it.fails("DEFAUT — « Anna Müller » est un salarie enregistre, et pourtant elle est traitee comme une frappe en cours", () => {
+  it("REPARE — « Anna Müller » est un salarie enregistre : la porte la juge, elle n'attend plus", () => {
     expect(istNamensPraefix(SD2, "Anna Müller")).toBe(false);
+    // Et la frappe qui continue vers l'autre nom reste bien une frappe.
+    expect(istNamensPraefix(SD2, "Anna Müller-")).toBe(true);
+    // n°423 tient toujours : ce qui ne designe personne attend.
+    expect(istNamensPraefix(SD2, "Anna Mül")).toBe(true);
+    expect(istNamensPraefix(SD2, "Zoe")).toBe(false);
   });
 });

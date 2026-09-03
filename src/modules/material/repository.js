@@ -321,6 +321,15 @@ const kv = {
     const audit = [...S.audit, { id: uid(), aktion: "bewegung_geloescht", zielId: id,
       wer: clean(wer) || "Administrator", grund: clean(grund) || null, ts: new Date().toISOString(), daten: alt }];
     await sSet(MATERIAL_KEY, { ...S, bewegungen: S.bewegungen.filter((b) => b.id !== id), audit });
+    // 03.09.2026 — banc SPUR (A10). Le journal Material (audit) est PROPRE au
+    // module : l'écran Verlauf, dont le titre annonce « Jede Entscheidung der
+    // App steht hier », ne le lisait pas. Les deux histoires coexistent —
+    // la locale sert le module, l'universelle est celle que la maison relit.
+    await logEreignis({ domaene: "material", aktion: "bewegung_geloescht", ref: id,
+      akteur: clean(wer) || "Administrator", grund: clean(grund) || null,
+      vorher: alt.artikelName || alt.artikelId || null, nachher: null,
+      details: { artikelId: alt.artikelId || null, artikelName: alt.artikelName || null,
+        menge: alt.menge ?? null, art: alt.art || null, ziel: alt.ziel || alt.baustelle || null } });
     return { id };
   },
 
@@ -329,6 +338,14 @@ const kv = {
     const audit = [...S.audit, { id: uid(), aktion: "material_dashboard_zurueckgesetzt",
       wer: clean(wer) || "Administrator", grund: clean(grund) || null, ts: new Date().toISOString(), anzahl: S.bewegungen.length }];
     await sSet(MATERIAL_KEY, { ...S, bewegungen: [], rueckgaben: [], vorschlagEntscheidungen: {}, audit });
+    // 03.09.2026 — banc SPUR (A10). C'est la suppression la plus large du
+    // module : TOUTES les Bewegungen, TOUTES les Rückgaben, toutes les
+    // décisions de proposition. Elle ne laissait qu'une ligne d'audit privée.
+    await logEreignis({ domaene: "material", aktion: "material_dashboard_zurueckgesetzt",
+      akteur: clean(wer) || "Administrator", grund: clean(grund) || null,
+      vorher: String(S.bewegungen.length), nachher: "0",
+      details: { bewegungen: S.bewegungen.length, rueckgaben: (S.rueckgaben || []).length,
+        vorschlagEntscheidungen: Object.keys(S.vorschlagEntscheidungen || {}).length } });
     return { anzahl: S.bewegungen.length };
   },
 

@@ -46,6 +46,33 @@
 //  RÈGLE MÉTIER : non. Ce que la matrice réglable doit contenir appartient
 //  à Wilfrid ; qu'une clause du Wortlaut ait un MÉCANISME est la rubrique
 //  A4, et c'est ce que ce banc mesure.
+//
+//  ———————————————————————————————————————————————————————————
+//  RÉPARÉ LE 03.09.2026 (agents). Ce qui est décrit au-dessus était l'état
+//  mesuré le 02.09 ; il n'existe plus. Deux gestes, aucune règle inventée :
+//
+//   · L'ÉCRAN. `Stammdaten` (src/legacy/App.jsx) porte une section
+//     « SCHREIBRECHTE », sous la MÊME garde `darfRegelnAendern`
+//     (= `DARF_RECHTE_AENDERN`) que les autres règles d'exploitation : les
+//     treize `label` de `SCHREIB_BEREICHE` en lignes, un haken par profil,
+//     un bouton qui rend le standard. Chaque haken passe par
+//     `schreibRechteFehler` AVANT `setStammdaten` — l'erreur est dite, pas
+//     avalée — puis écrit `stammdaten.schreibrechte` et laisse un
+//     `logEreignis({domaene:"stammdaten",aktion:"schreibrechte_geaendert"})`.
+//     L'Administrator y est coché et désactivé : le garde-fou du module se
+//     voit à l'écran au lieu de corriger l'utilisateur dans son dos.
+//
+//   · LE VALIDATEUR (src/lib/roles.js, `schreibRechteFehler`). Il refuse
+//     maintenant la liste VIDE, avec le motif. Ses trois refus couvrent
+//     exactement les trois cas où `schreibRollen` ignore la saisie et retombe
+//     sur le standard : pas un tableau, tableau vide, aucun profil connu.
+//     Le garde-fou de l'appliqueur — « une surcharge vide retombe sur le
+//     standard, jamais sur personne » — n'a pas bougé : le banc l'avait jugé
+//     juste, c'est le validateur qui mentait.
+//
+//  CE QUI RESTE HORS DE CE BANC : le CONTENU de la matrice (qui doit écrire
+//  où) reste la décision de Wilfrid ; ce banc ne mesure que l'existence du
+//  mécanisme et l'accord entre le validateur et l'appliqueur.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -92,33 +119,57 @@ describe("ROLLEN · garde-fou du banc — on lit bien de vraies sources", () => 
   });
 });
 
-describe("ROLLEN · A4 — la clause du Wortlaut a-t-elle son mécanisme ?", () => {
-  it.fails("① le validateur de la saisie est appelé par quelqu'un", () => {
-    expect(benutztVon("schreibRechteFehler")).not.toEqual([]);
+describe("ROLLEN · A4 — la clause du Wortlaut a son mécanisme", () => {
+  // 03.09.2026 : `schreibRechteFehler` n'avait, hors bancs, qu'une seule
+  // occurrence — sa propre définition. « L'erreur dite avant d'enregistrer »
+  // n'était dite à personne. L'écran des Stammdaten l'appelle maintenant
+  // avant chaque `setStammdaten`.
+  it("① RÉPARÉ — le validateur de la saisie est appelé par l'écran", () => {
+    const rufer = benutztVon("schreibRechteFehler");
+    expect(rufer).not.toEqual([]);
+    expect(rufer.some((p) => p.endsWith(path.join("legacy", "App.jsx"))),
+      "l'écran des Stammdaten doit valider AVANT d'enregistrer").toBe(true);
   });
 
+  // 03.09.2026 : la preuve exige désormais un ÉCRAN (.jsx). Avant, une simple
+  // mention du symbole en COMMENTAIRE dans un repository suffisait à la faire
+  // passer — les treize `label` restaient invisibles pour tout le monde.
   it("② un écran rend les domaines réglables et leurs étiquettes", () => {
-    expect(benutztVon("SCHREIB_BEREICHE")).not.toEqual([]);
+    expect(benutztVon("SCHREIB_BEREICHE").filter((p) => p.endsWith(".jsx"))).not.toEqual([]);
   });
 
-  it.fails("③ un geste humain peut ÉCRIRE la surcharge, pas seulement la lire", () => {
+  it("③ RÉPARÉ — un geste humain peut ÉCRIRE la surcharge, pas seulement la lire", () => {
     const schreibt = DATEIEN.filter((p) => {
       const t = readFileSync(p, "utf8");
       return /schreibrechte\s*[:=]/.test(t) || /schreibrechte["']?\s*\]?\s*=/.test(t);
     });
     expect(schreibt).not.toEqual([]);
+    expect(schreibt.some((p) => p.endsWith(path.join("legacy", "App.jsx"))),
+      "le chemin du geste humain vers stammdaten.schreibrechte") .toBe(true);
   });
 });
 
-describe("ROLLEN · le validateur et l'appliqueur ne disent pas la même chose", () => {
-  it.fails("④ une liste vide acceptée à la saisie doit produire l'effet demandé", () => {
-    // Le Teamleiter retire TOUT LE MONDE du domaine `bestaetigung`.
-    expect(schreibRechteFehler("bestaetigung", [])).toBe(null); // tenu : « aucune erreur »
-    // Mesuré : la saisie acceptée ne change rien, l'Einsatzleitung garde la main.
-    expect(darfSchreiben("bestaetigung", "einsatzleiter", { bestaetigung: [] })).toBe(false);
+describe("ROLLEN · le validateur et l'appliqueur disent la même chose", () => {
+  it("④ RÉPARÉ — une saisie sans effet est refusée à la saisie, le garde-fou reste", () => {
+    // Le Teamleiter retire TOUT LE MONDE du domaine `bestaetigung` : la saisie
+    // n'est plus « acceptée puis ignorée », elle est refusée avec son motif.
+    expect(schreibRechteFehler("bestaetigung", [])).toBeTruthy();
+    expect(schreibRechteFehler("bestaetigung", [])).toMatch(/Rolle/);
+    // Et si une surcharge vide entrait tout de même par une donnée ancienne,
+    // l'appliqueur tient sa règle : le STANDARD, jamais « personne ».
+    expect(darfSchreiben("bestaetigung", "einsatzleiter", { bestaetigung: [] })).toBe(true);
+    expect(darfSchreiben("bestaetigung", "lohn", { bestaetigung: [] })).toBe(false);
   });
 
-  it.fails("⑤ ou alors le validateur le DIT — une saisie sans effet n'est pas « aucune erreur »", () => {
-    expect(schreibRechteFehler("bestaetigung", [])).toBeTruthy();
+  it("⑤ RÉPARÉ — le validateur refuse EXACTEMENT ce que l'appliqueur ignore", () => {
+    const standard = SCHREIB_BEREICHE.bestaetigung.standard;
+    for (const eingabe of [[], null, ["gibtsnicht"]]) {
+      expect(schreibRechteFehler("bestaetigung", eingabe), String(eingabe)).toBeTruthy();
+      expect(schreibRollen("bestaetigung", { bestaetigung: eingabe }), String(eingabe)).toEqual([...standard]);
+    }
+    // et ce qu'il accepte a bien l'effet demandé
+    expect(schreibRechteFehler("bestaetigung", ["chefin"])).toBe(null);
+    expect(schreibRollen("bestaetigung", { bestaetigung: ["chefin"] })).toEqual(["master", "chefin"]);
+    expect(darfSchreiben("bestaetigung", "einsatzleiter", { bestaetigung: ["chefin"] })).toBe(false);
   });
 });

@@ -41,6 +41,29 @@
 //     recule sur la date d'accusé, et un second clic sur « Zur Kenntnis
 //     genommen » (A6 : F5, double-clic, rejeu) redate encore l'accusé.
 //
+//     03.09.2026 — ② EST RÉPARÉ (repository.js l.383-420). Le patch de
+//     `bestaetigen` / `ablehnen` ne passe plus par `_setStatus` (qui écrase
+//     toujours) mais par `_setStatusErstmals`, qui ne pose une clef que là où
+//     RIEN n'est écrit ; et `_schonGelesen(id)` regarde en plus la date de
+//     lecture PORTÉE PAR LA NOTIFICATION dans le sidecar v2 (le seed en est
+//     plein) : quand elle existe, l'accusé n'écrit plus de `g` du tout, car
+//     `wendeStatusAn` fait gagner `s.g` sur `n.gelesen_am` et un `g` posé ici
+//     reculerait la vraie heure. Le KV rejoint ainsi la démo (`n.gelesen_am ||
+//     jetzt`) et les tables (`.is("bestaetigt_am", null)`).
+//     `markGelesen` (l.369) était resté le dernier écraseur du trio, et le banc
+//     l'a mesuré ce soir : deux appels à 13 ms d'écart posaient DEUX dates de
+//     lecture (…043Z puis …056Z), alors que la démo (`!n.gelesen_am`) et les
+//     tables (`.is("gelesen_am", null)`) gardent la première depuis toujours.
+//     Le double-clic sur la cloche part avant que `refresh()` ait reposé
+//     `gelesen_am` : la garde de l'écran (NotificationBell l.54/67) ne suffit
+//     pas. Même helper, donc, pour ce geste aussi.
+//     `erinnern` reste seul à pouvoir REMETTRE `g` à null : il écrit le journal
+//     en direct, hors des deux helpers — et « première fois » se mesurant sur
+//     une VALEUR posée (`!neu[k]`) et non sur la présence de la clef, la
+//     relecture qui suit un snooze se date bien de nouveau.
+//     Les quatre témoins d'A13/A6 ci-dessous sont RÉPARÉS et fixent désormais
+//     la règle : une date posée appartient au geste qui l'a posée.
+//
 //  CE QUI EST MESURÉ : la fonction pure `wendeStatusAn` sur le journal que
 //  `erinnern` écrit réellement, puis le backend KV réel (`_kvBackend`,
 //  exporté « pour le banc : c'est CE chemin qui tourne en production »)
@@ -136,7 +159,7 @@ describe("R17 · A13 — la trace d'un accusé : son lecteur et SA date", () => 
     expect(istOffen(n), "accusée, elle quitte « Zu erledigen »").toBe(false);
   });
 
-  it("DÉFAUT — accuser réception RECULE la date de lecture déjà posée", async () => {
+  it("RÉPARÉ — accuser réception ne recule pas la date de lecture déjà posée", async () => {
     await _kvBackend.sende({ id: "k2", an: "ma:daniel-hebinger", typ: "t",
       prioritaet: "kritisch", titel: "Schicht geändert" });
     await _kvBackend.markGelesen(WHO, "k2");
@@ -152,7 +175,7 @@ describe("R17 · A13 — la trace d'un accusé : son lecteur et SA date", () => 
       .toBe(gelesenAm);
   });
 
-  it("DÉFAUT — rejouer l'accusé (double-clic, F5) redate l'accusé au lieu de ne rien faire",
+  it("RÉPARÉ — rejouer l'accusé (double-clic, F5) ne redate plus l'accusé",
     async () => {
       await _kvBackend.sende({ id: "k3", an: "ma:daniel-hebinger", typ: "t",
         prioritaet: "kritisch", titel: "Schicht geändert" });
@@ -167,6 +190,62 @@ describe("R17 · A13 — la trace d'un accusé : son lecteur et SA date", () => 
         "A6 : deux appels identiques laissent le même état — la démo et la table le font")
         .toBe(erste);
     });
+
+  // 03.09.2026 — la branche que les deux témoins ci-dessus ne touchent jamais :
+  // la date de lecture n'est pas dans le JOURNAL, elle est PORTÉE PAR LA
+  // NOTIFICATION (le seed `seedeDemoNotifications` en pose sur dn09, dn10,
+  // mn05). `wendeStatusAn` fait gagner `s.g` sur `n.gelesen_am` : il ne suffit
+  // pas de ne pas écraser le journal, il faut n'y RIEN écrire. C'est ce que
+  // `_schonGelesen` (repository.js l.389-393) va vérifier dans le sidecar v2.
+  it("RÉPARÉ — l'accusé ne recule pas la lecture PORTÉE par la notification", async () => {
+    const gelesenAm = "2026-09-01T08:00:00.000Z";
+    await _kvBackend.sende({ id: "k4", an: "ma:daniel-hebinger", typ: "t",
+      prioritaet: "kritisch", titel: "Schicht geändert", gelesen_am: gelesenAm });
+
+    await _kvBackend.bestaetigen(WHO, "k4");
+
+    const nach = (await _kvBackend.list(WHO)).find((x) => x.id === "k4");
+    expect(nach.bestaetigt_am, "l'accusé, lui, est bien daté").toBeTruthy();
+    expect(nach.gelesen_am,
+      "la lecture d'hier reste celle d'hier — l'accusé ne la ramène pas à maintenant")
+      .toBe(gelesenAm);
+    // Et la cause : rien du tout n'est posé dans le journal, puisque `s.g`
+    // gagnerait sur `n.gelesen_am`.
+    expect(MEM[KV_STATUS_KEY]["ma:daniel-hebinger"].k4.g,
+      "aucun `g` dans le journal : il reculerait la vraie heure").toBeUndefined();
+  });
+
+  it("RÉPARÉ — rejouer « lu » (double-clic avant le refresh) ne redate pas la lecture", async () => {
+    await _kvBackend.sende({ id: "k5", an: "ma:daniel-hebinger", typ: "t",
+      prioritaet: "wichtig", titel: "Tankbeleg fehlt" });
+    await _kvBackend.markGelesen(WHO, "k5");
+    const erste = MEM[KV_STATUS_KEY]["ma:daniel-hebinger"].k5.g;
+    expect(erste, "la lecture a bien été datée").toBeTruthy();
+
+    await new Promise((r) => setTimeout(r, 5)); // le second clic part avant le refresh
+    await _kvBackend.markGelesen(WHO, "k5");
+
+    expect(MEM[KV_STATUS_KEY]["ma:daniel-hebinger"].k5.g,
+      "A6 : deux appels identiques laissent le même état — la démo (`!n.gelesen_am`) "
+      + "et les tables (`.is(\"gelesen_am\", null)`) le font depuis toujours")
+      .toBe(erste);
+  });
+
+  it("SAIN — après « Erinnerung », « lu » peut de nouveau se poser (le snooze remet `g` à null)", async () => {
+    await _kvBackend.sende({ id: "k6", an: "ma:daniel-hebinger", typ: "t",
+      prioritaet: "wichtig", titel: "Tankbeleg fehlt" });
+    await _kvBackend.markGelesen(WHO, "k6");
+    await _kvBackend.erinnern(WHO, "k6", 3);
+    expect(MEM[KV_STATUS_KEY]["ma:daniel-hebinger"].k6.g,
+      "le snooze est le seul geste qui RETIRE la lecture").toBe(null);
+
+    await _kvBackend.markGelesen(WHO, "k6");
+    const n = (await _kvBackend.list(WHO)).find((x) => x.id === "k6");
+    expect(n.gelesen_am,
+      "« première fois » se mesure sur une valeur POSÉE, pas sur la présence de la clef")
+      .toBeTruthy();
+    expect(istOffen(n), "relue, elle quitte de nouveau « Zu erledigen »").toBe(false);
+  });
 
   it("SAIN — les notifications émises vivent bien dans le sidecar v2, jamais dans les clés v1", async () => {
     await _kvBackend.sende({ id: "s1", an: "ma:daniel-hebinger", typ: "t", titel: "X" });

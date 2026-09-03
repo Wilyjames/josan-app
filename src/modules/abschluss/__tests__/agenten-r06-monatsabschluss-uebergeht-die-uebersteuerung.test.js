@@ -50,9 +50,26 @@
 //  RÈGLE MÉTIER — oui pour ④ (une garde facultative est une décision).
 //  Non pour ①-③ : la table dit qu'elle est réglable, et deux étages sur
 //  trois ne lisent pas le réglage.
+//
+//  03.09.2026, nuit — CE QUI A ÉTÉ REMESURÉ ICI. ①-⑤ étaient déjà réparés
+//  (les deux étages passent la surcharge). Restait ④/⑥, la garde
+//  facultative. Comptage de TOUS les appels aux deux portes du mois dans
+//  `src` : 114 appels, 15 nomment leur rôle, 99 ne le nomment pas — et les
+//  99 sont TOUS dans des bancs (14 fichiers de test). En PRODUCTION il y a
+//  exactement 2 appels, MonatsAbschluss.jsx l.74 (`schliessen`) et l.88
+//  (`oeffnen`), et les deux passent `rolle: drole`. Deux conséquences :
+//   · un garde-fou SAIN épingle ce fait — le jour où une source de l'app
+//     ferme un mois sans se nommer, ce banc rougit ;
+//   · ⑥ reste à Wilfrid, mais il ne mesure plus le TEXTE du dépôt
+//     (`/rolle = null/`, qui pinçait l'écriture et non la porte : une garde
+//     rendue obligatoire peut très bien garder ce défaut de paramètre). Il
+//     mesure désormais LA PORTE, exercée : un appelant nu ferme le mois, et
+//     un appelant nu ROUVRE un mois figé — c'est la seconde qui manquait.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { join, sep } from "node:path";
 import { darfSchreiben, SCHREIB_BEREICHE } from "../../../lib/roles.js";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { abschlussRepository } from "../repository.js";
@@ -60,6 +77,28 @@ import { abschlussRepository } from "../repository.js";
 const REPO = readFileSync(new URL("../repository.js", import.meta.url), "utf8");
 const SCHIRM = readFileSync(new URL("../components/MonatsAbschluss.jsx", import.meta.url), "utf8");
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+
+const SRC = fileURLToPath(new URL("../../../", import.meta.url));
+/** Les sources de PRODUCTION : un banc n'est pas l'app. */
+const produktionsDateien = (wurzel = SRC, acc = []) => {
+  for (const e of readdirSync(wurzel, { withFileTypes: true })) {
+    if (e.name === "__tests__" || e.name === "node_modules") continue;
+    const p = join(wurzel, e.name);
+    if (e.isDirectory()) produktionsDateien(p, acc);
+    else if (/\.jsx?$/.test(e.name) && !/\.test\.jsx?$/.test(e.name)) acc.push(p);
+  }
+  return acc;
+};
+/** L'objet passé à un appel — on lit jusqu'à l'accolade qui referme. */
+const argument = (text, ab) => {
+  let tiefe = 0;
+  for (let j = ab; j < text.length; j++) {
+    const c = text[j];
+    if (c === "{") tiefe++;
+    else if (c === "}" && --tiefe === 0) return text.slice(ab, j + 1);
+  }
+  return text.slice(ab);
+};
 
 /** La surcharge qu'un Administrator a le droit d'enregistrer (Wortlaut §14.2). */
 const OHNE_LOHN = { abschluss: ["master", "chefin"] };
@@ -97,6 +136,32 @@ describe("R06 · garde-fou du banc — les deux étages sont bien ceux-là", () 
   it("SAIN — la surcharge fonctionne, elle : la fonction sait la lire", () => {
     expect(darfSchreiben("abschluss", "lohn")).toBe(true);
     expect(darfSchreiben("abschluss", "lohn", OHNE_LOHN)).toBe(false);
+  });
+
+  // 03.09.2026, nuit — LE FAIT QUI DÉSAMORCE ⑥ DANS L'APP D'AUJOURD'HUI.
+  // La garde du dépôt est facultative (« rolle && … », repository.js l.38) :
+  // qui n'annonce pas son rôle n'est pas jugé. Mesuré : 114 appels aux deux
+  // portes dans `src`, 99 sans rôle — tous dans des bancs. En production il
+  // n'y a QUE MonatsAbschluss.jsx, l.74 et l.88, et les deux se nomment. Le
+  // trou existe donc dans le dépôt, mais aucune source de l'app ne le
+  // traverse. Ce garde-fou tient ce fait : le jour où une porte de l'app
+  // ferme ou rouvre un mois de paie sans se nommer, il rougit ici, avant
+  // que Wilfrid ait tranché la question 17.
+  it("SAIN — aucune source de l'app ne ferme ni ne rouvre un mois sans se nommer", () => {
+    const nackt = [];
+    for (const datei of produktionsDateien()) {
+      const t = readFileSync(datei, "utf8");
+      const re = /abschlussRepository\.(schliessen|oeffnen)\(\s*\{/g;
+      let m;
+      while ((m = re.exec(t))) {
+        const arg = argument(t, re.lastIndex - 1);
+        const zeile = t.slice(0, m.index).split("\n").length;
+        if (!/\brolle\s*:/.test(arg)) {
+          nackt.push(`${datei.slice(SRC.length).split(sep).join("/")}:${zeile} · ${m[1]}`);
+        }
+      }
+    }
+    expect(nackt, "une porte de l'app fige (ou lève) un mois de paie sans se nommer").toEqual([]);
   });
 });
 
@@ -147,11 +212,40 @@ describe("R06 · le Monatsabschluss et la matrice réglable", () => {
     })).rejects.toThrow(/Geschäftsführung/);
   });
 
-  // ⑥ RESTE UN DÉFAUT CONSTATÉ. Rendre la garde obligatoire est une RÈGLE
-  // MÉTIER (question 17) que la consigne du 02.09 ne tranche pas : elle dit
-  // « la porte du mois lit le réglage de la matrice », rien de plus. Tant que
-  // Wilfrid n'a pas tranché, `rolle = null` demeure et cette mesure attend.
-  it.fails("⑥ la garde du dépôt n'est pas facultative — un appelant sans rôle est jugé aussi", () => {
-    expect(REPO).not.toMatch(/rolle\s*=\s*null/);
+  // ⑥ RESTE UN DÉFAUT CONSTATÉ, ET IL EST À WILFRID. Rendre la garde
+  // obligatoire est une RÈGLE MÉTIER (question 17) que la consigne du 02.09
+  // ne tranche pas : elle dit « la porte du mois lit le réglage de la
+  // matrice », rien de plus. Le dépôt le dit lui-même (repository.js l.36) :
+  // « la rolle reste FACULTATIVE […] elle n'est pas prise ici ».
+  //
+  // 03.09.2026, nuit — LA MESURE A CHANGÉ DE NATURE. L'ancienne règle,
+  // `expect(REPO).not.toMatch(/rolle = null/)`, pinçait l'ÉCRITURE du dépôt
+  // et non sa porte : une garde rendue obligatoire garderait très bien ce
+  // défaut de paramètre (`rolle = null` puis refus quand il manque), et
+  // cette mesure serait restée rouge sur une réparation juste. On exerce
+  // maintenant les DEUX portes, avec des chiffres :
+  //   entrée   schliessen({ monat: <mois courant>, akteur: "Skript" }) — pas
+  //            de `rolle` ;
+  //   sortie   aujourd'hui : { status: "geschlossen" } — le mois de paie est
+  //            figé par un appelant que personne n'a jugé, et le même
+  //            appelant nu ROUVRE ensuite un mois figé (`oeffnen`) ;
+  //   attendu  si la garde devient obligatoire : le refus que reçoit déjà un
+  //            profil non autorisé (« Nur … schliessen einen Monat »), et le
+  //            mois reste dans l'état où il était.
+  // Le jour où Wilfrid tranche « oui », ce `it.fails` devient un `it` et le
+  // titre passe à « RÉPARÉ ». S'il tranche « non », il devient un test SAIN
+  // qui épingle la porte volontairement ouverte.
+  it.fails("⑥ la garde du dépôt n'est pas facultative — un appelant qui ne se nomme pas est jugé aussi", async () => {
+    await expect(abschlussRepository.schliessen({
+      monat: MONAT, akteur: "Skript",
+    })).rejects.toThrow(/schliessen einen Monat/);
+    expect(await abschlussRepository.istGeschlossen(MONAT), "le mois est resté ouvert").toBe(false);
+    // L'autre porte lève le verrou d'un mois déjà figé : elle porte la même
+    // garde facultative, et personne ne l'avait mesurée.
+    await abschlussRepository.schliessen({ monat: MONAT, akteur: "GF", rolle: "master" });
+    await expect(abschlussRepository.oeffnen({
+      monat: MONAT, akteur: "Skript", grund: "Korrektur",
+    })).rejects.toThrow(/schliessen einen Monat/);
+    expect(await abschlussRepository.istGeschlossen(MONAT), "le mois est resté fermé").toBe(true);
   });
 });

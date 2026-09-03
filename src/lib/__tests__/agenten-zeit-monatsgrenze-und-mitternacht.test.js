@@ -21,6 +21,16 @@
 //  Les `it.fails` prouvent un défaut : ils PASSENT tant que le défaut vit,
 //  et rougiront le jour de la réparation — ce jour-là on les retourne en
 //  `it(...)`. Les `it(...)` ordinaires tiennent ce qui est SAIN.
+//
+//  OÙ EN SONT LES DEUX DÉFAUTS, au 03.09.2026 :
+//  ② LA NUIT DE 25 HEURES EST RÉPARÉE (02.09, décision de Wilfrid) — son
+//    describe ne porte plus d'`it.fails` : `ruheVerstoesse` pose l'heure du
+//    poste sur le jour et prend le lendemain à `dayDate`. L'en-tête du ②
+//    raconte l'état disparu, il ne le prétend plus présent.
+//  ① LE MOIS D'UNE SEMAINE À CHEVAL EST DEBOUT, ET IL Y RESTE : c'est de
+//    l'ARGENT (des euros de carburant rangés sous un mois, un pourcentage de
+//    budget, un rapport à la chefin). La question est partie à Wilfrid avec
+//    ses chiffres ; l'`it.fails` l'attend.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
@@ -43,23 +53,23 @@ const MONTAG_31_08 = new Date(2026, 7, 31);
 //  DÉFAUT ① — LE MOIS D'UNE SEMAINE EST CELUI DE SON LUNDI : SIX JOURS DE
 //  SEPTEMBRE PAYÉS EN CARBURANT SUR LE BUDGET D'AOÛT.
 //
-//  App.jsx l.6279 (KraftstoffView) :
+//  App.jsx l.6526 (KraftstoffView ; l.6279 le 02.09, le fichier a grandi) :
 //    const monthRows=(mk)=>rowsAll.filter(r=>r.monday&&monthKey(r.monday)===mk);
-//  et sa liste de mois, l.6264 :
+//  et sa liste de mois, l.6645 :
 //    data.weeks.map(w=>{const m=revDate(w.monday);return m?monthKey(m):null;})
 //
-//  `monthKey` est l'autorité du mois (dates.js l.128) et elle est correcte :
+//  `monthKey` est l'autorité du mois (dates.js l.162) et elle est correcte :
 //  elle rend le mois de la DATE qu'on lui donne. Ce qui est faux, c'est la
 //  date qu'on lui donne ICI — le LUNDI, pris pour la semaine entière. Le
-//  relevé mensuel de Kraftstoff, son budget (`sd.fuelBudget`, l.6280) et le
-//  rapport WhatsApp qu'il produit (`moBericht`, l.6296) rangent donc les km,
+//  relevé mensuel de Kraftstoff, son budget (`sd.fuelBudget`, l.6662) et le
+//  rapport WhatsApp qu'il produit (`moBericht`, l.6677) rangent donc les km,
 //  les litres et les euros d'une semaine ENTIÈRE sous le mois de son premier
 //  jour.
 //
 //  ET LA MAISON CONNAÎT L'AUTRE RÈGLE, dans le même fichier : la paie et les
-//  statistiques comptent par JOUR — App.jsx l.6942
+//  statistiques comptent par JOUR — App.jsx l.7323 (l.6942 le 02.09)
 //  `.map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(…monthKey(e.date)===mk)`,
-//  l.7355 `if(dd&&monthKey(dd)===mk…)`, l.7663 `const k=monthKey(e.date)`.
+//  l.7736 `if(dd&&monthKey(dd)===mk…)`, l.8044 `const k=monthKey(e.date)`.
 //  Deux réponses à « de quel mois est ce jour de travail ? », sur la même
 //  donnée, dans le même écran de gestion.
 //
@@ -72,6 +82,29 @@ const MONTAG_31_08 = new Date(2026, 7, 31);
 //  RÈGLE MÉTIER : quelle est la bonne réponse — la semaine appartient au
 //  mois de son lundi, ou chaque jour à son mois ? — ne se tranche pas ici.
 //  Ce banc prouve seulement que la maison en donne DEUX.
+//
+//  03.09.2026, agent de réparation — POURQUOI L'`it.fails` RESTE DEBOUT.
+//  Ce défaut est de l'ARGENT : ce qui change, c'est le nombre d'euros rangés
+//  sous un mois, le pourcentage de budget (`Budget X € : n % verbraucht`,
+//  App.jsx l.6684) et le rapport WhatsApp mensuel à la chefin. La doctrine
+//  de la maison est que l'argent ne se tranche pas par un agent — la question
+//  part à Wilfrid AVEC SES CHIFFRES, et la preuve reste en place jusqu'à sa
+//  réponse. Un `it.fails` retourné sans réparation serait le seul mensonge
+//  possible ici.
+//
+//  CE QUI EST MESURÉ POUR CETTE QUESTION (test « les chiffres… » ci-dessous) :
+//  2026 porte ONZE semaines à cheval, pas cinq ; deux d'entre elles ne posent
+//  qu'UN jour dans le mois de leur lundi et six dehors (31.08-06.09 et
+//  30.11-06.12) ; et les treize mois touchés couvrent toute l'année.
+//
+//  ET LE PRÉCÉDENT QUE WILFRID A DÉJÀ POSÉ, sur la question jumelle : Q13
+//  (02.09.2026, R04) — « un congé à cheval sur le 31.12 se COUPE, les jours
+//  de janvier vont sur le droit de l'année suivante »
+//  (modules/verwaltung/logic.js `jahreVonTagen`, repository.js l.589). La
+//  réponse « chaque jour à son mois » aurait donc un frère aîné ; ce qu'elle
+//  coûte est nommé dans la question — le relevé Kraftstoff est HEBDOMADAIRE
+//  (`fuelwk[tag] = {km,l,eur,n}`, lib/geld.js `calcFuelWeek`), il faudrait
+//  qu'il porte le jour pour partager sans inventer.
 // ------------------------------------------------------------
 describe("① le mois d'une semaine à cheval — deux réponses pour un seul fait", () => {
   it("le calendrier : la semaine du 31.08.2026 n'a qu'UN jour d'août", () => {
@@ -82,8 +115,8 @@ describe("① le mois d'une semaine à cheval — deux réponses pour un seul fa
   });
 
   it.fails("la règle du lundi et la règle du jour devraient désigner le même mois", () => {
-    const parLundi = monthKey(revDate(MONTAG_31_08));            // App.jsx l.6279, Kraftstoff
-    const parTag = monthKey(dayDate(MONTAG_31_08, 4));           // App.jsx l.6942/7355/7663, Lohn
+    const parLundi = monthKey(revDate(MONTAG_31_08));            // App.jsx l.6526, Kraftstoff
+    const parTag = monthKey(dayDate(MONTAG_31_08, 4));           // App.jsx l.7323/7736/8044, Lohn
     expect(parTag, "vendredi 04.09.2026").toBe("2026-09");
     expect(parLundi).toBe(parTag);                               // ← rend "2026-08"
   });
@@ -96,11 +129,11 @@ describe("① le mois d'une semaine à cheval — deux réponses pour un seul fa
   });
 
   it("les deux règles existent bien, l'une en face de l'autre, dans App.jsx", () => {
-    expect(APP_SRC, "l.6279 — Kraftstoff range la semaine par son lundi")
+    expect(APP_SRC, "l.6526 — Kraftstoff range la semaine par son lundi")
       .toContain("const monthRows=(mk)=>rowsAll.filter(r=>r.monday&&monthKey(r.monday)===mk);");
-    expect(APP_SRC, "l.7355 — le Lohn range par le JOUR de l'Einsatz")
+    expect(APP_SRC, "l.7736 — le Lohn range par le JOUR de l'Einsatz")
       .toContain("if(dd&&monthKey(dd)===mk");
-    expect(APP_SRC, "l.7663 — l'agrégat mensuel aussi").toContain("const k=monthKey(e.date);");
+    expect(APP_SRC, "l.8044 — l'agrégat mensuel aussi").toContain("const k=monthKey(e.date);");
     expect(APP_SRC, "…et c'est bien un budget mensuel qui lit la première")
       .toContain("const budget=+sd.fuelBudget||0;");
   });
@@ -113,24 +146,56 @@ describe("① le mois d'une semaine à cheval — deux réponses pour un seul fa
     }
     expect(acheval.length, `semaines à cheval en 2026 : ${acheval.join(", ")}`).toBeGreaterThanOrEqual(5);
   });
+
+  // 03.09.2026 — LES CHIFFRES DE LA QUESTION POSÉE À WILFRID (voir l'en-tête
+  // de ce défaut). Le partage exact de chaque semaine à cheval de 2026, mesuré
+  // par l'autorité elle-même : c'est la part du relevé Kraftstoff hebdomadaire
+  // qui tombe aujourd'hui sous le mois du lundi alors que ses jours sont
+  // ailleurs. Ce test ne dénonce rien — il tient les chiffres immobiles pour
+  // que la réponse puisse se chiffrer.
+  it("les chiffres de la question : 2026 porte ONZE semaines à cheval, dont deux à 1j/6j", () => {
+    const parts = [];
+    for (let i = 0; i < 53; i++) {
+      const mo = new Date(2026, 0, 5 + i * 7);
+      const mois = [0, 1, 2, 3, 4, 5, 6].map((t) => monthKey(dayDate(mo, t)));
+      const dedans = mois.filter((m) => m === mois[0]).length;
+      if (dedans < 7) parts.push({ tag: weekTagFor(mo), lundi: mois[0], dedans, suivant: mois[6], dehors: 7 - dedans });
+    }
+    expect(parts.length, parts.map((p) => `${p.tag} ${p.lundi}:${p.dedans}j/${p.suivant}:${p.dehors}j`).join(" · ")).toBe(11);
+    // La pire de l'année, et celle que ce banc mesure depuis le début.
+    const pire = parts.filter((p) => p.dedans === 1).map((p) => p.tag);
+    expect(pire, "un seul jour dans le mois du lundi, six dehors").toEqual(["31.08-06.09.26", "30.11-06.12.26"]);
+    // Aucun mois de 2026 n'y échappe : chacun donne ou reçoit au moins un jour.
+    const touches = new Set(parts.flatMap((p) => [p.lundi, p.suivant]));
+    expect(touches.size, [...touches].sort().join(", ")).toBe(13);
+  });
 });
 
 // ------------------------------------------------------------
-//  DÉFAUT ② — LE RADAR DE REPOS AJOUTE 24 HEURES À UNE NUIT QUI EN DURE 25 :
-//  LA FIN DU POSTE DE NUIT RECULE D'UNE HEURE, ET UNE VRAIE VIOLATION ARBZG
-//  SE TAIT.
+//  ② RÉPARÉ (02.09.2026, décision de Wilfrid, les 245) — LE RADAR DE REPOS
+//  AJOUTAIT 24 HEURES À UNE NUIT QUI EN DURE 25 : LA FIN DU POSTE DE NUIT
+//  RECULAIT D'UNE HEURE, ET UNE VRAIE VIOLATION ARBZG SE TAISAIT.
 //
-//  woche.js l.594-595 (`ruheVerstoesse`, le Ruhezeit-Radar) :
+//  CE QUI EST ÉCRIT AUJOURD'HUI — woche.js l.604-607 (`ruheVerstoesse`) :
+//    const uhr=(basis,min)=>{const x=new Date(basis);x.setHours(0,0,0,0);x.setMinutes(min);return x;};
+//    const s=uhr(d,a);let en=uhr(d,b);
+//    if(en<=s){const dNach=dayDate(e.monday,e.tag+1); en=dNach?uhr(dNach,b):…}
+//  L'heure du poste est une heure D'HORLOGE : elle se POSE sur le jour, et le
+//  jour suivant vient de `dayDate`, l'autorité. Les deux `it(...)` de ce
+//  describe tiennent désormais la réparation ; ce qui suit raconte l'état
+//  disparu, parce qu'il explique pourquoi la ligne est écrite ainsi.
+//
+//  CE QUI ÉTAIT ÉCRIT — woche.js l.594-595, jusqu'au 02.09.2026 :
 //    const s=new Date(d.getTime()+a*60000);let en=new Date(d.getTime()+b*60000);
 //    if(en<=s)en=new Date(en.getTime()+86400000);
 //
-//  Le « jour suivant » est écrit en MILLISECONDES FIXES. Or l'autorité de la
-//  maison, dans dates.js, ne fait jamais cela : `dayDate` (l.36) écrit
-//  `d.setDate(d.getDate()+tag)` — le calendrier, pas l'arithmétique — et
-//  `tageBis` porte le commentaire qui dit pourquoi (l.109-111) : « Math.round
+//  Le « jour suivant » y était écrit en MILLISECONDES FIXES. Or l'autorité de
+//  la maison, dans dates.js, ne fait jamais cela : `dayDate` (l.53) écrit
+//  `d.setDate(d.getDate()+t)` — le calendrier, pas l'arithmétique — et
+//  `tageBis` porte le commentaire qui dit pourquoi (l.131-133) : « Math.round
 //  absorbe les journées de 23 ou 25 heures des changements d'heure : sans
 //  lui, la nuit du passage à l'heure d'été décalerait tout d'un jour. » La
-//  leçon est écrite ; ce site ne la lit pas.
+//  leçon était écrite ; ce site-là ne la lisait pas.
 //
 //  SCÉNARIO CHIFFRÉ, nuit du samedi 24 au dimanche 25.10.2026 (l'Allemagne
 //  recule ses horloges à 03:00) — un poste de nuit 22:00–06:00, c'est le
@@ -193,8 +258,18 @@ describe("② le radar de repos et la nuit de 25 heures", () => {
       .toContain("const dNach=dayDate(e.monday,e.tag+1);");
     expect(WOCHE_SRC, "…et non plus par une addition de millisecondes fixes")
       .not.toContain("if(en<=s)en=new Date(en.getTime()+86400000);");
-    expect(DATES_SRC, "dayDate, l'autorité, passe par le calendrier")
-      .toContain("d.setDate(d.getDate()+tag)");
+    // 03.09.2026 — cette assertion lisait `d.setDate(d.getDate()+tag)` MOT POUR
+    // MOT. Le banc `zeit-datumsautoritaet ③` a depuis donné à `dayDate` une
+    // garde `const t=Number(tag)` (un index de jour circule en chaîne dans la
+    // maison, et `getDate()+"3"` concatène) : le paramètre s'appelle `t`, la
+    // ligne est la même, et ce banc-ci rougissait pour un RENOMMAGE. Ce qui
+    // porte le sens, et qu'on épingle désormais, c'est `setDate(getDate()+…)` —
+    // le calendrier — par opposition à une addition de millisecondes.
+    const dayDateZeile = DATES_SRC.split("\n").find((l) => l.startsWith("export function dayDate("));
+    expect(dayDateZeile, "dayDate, l'autorité, passe par le calendrier")
+      .toMatch(/d\.setDate\(d\.getDate\(\)\+\w+\)/);
+    expect(dayDateZeile, "…et jamais par une addition de millisecondes fixes")
+      .not.toContain("86400000");
     expect(DATES_SRC, "…et la maison a déjà écrit pourquoi, l.109-111")
       .toContain("absorbe les journées de 23 ou 25 heures des changements d'heure");
   });

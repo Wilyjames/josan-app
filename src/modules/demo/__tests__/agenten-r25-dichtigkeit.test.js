@@ -20,8 +20,19 @@
 //  d'une lecture de code seule : les deux tests de CHAINE le disent dans
 //  leur en-tete et epinglent le texte de la source.
 //
-//  Les `it.fails` PASSENT aujourd'hui parce que leur assertion echoue ; le
-//  jour ou quelqu'un repare, ils rougissent et on les retourne en `it`.
+//  ETAT AU 03.09.2026 — LES SIX DEFAUTS SONT REFERMES, LE BANC N'A PLUS UN
+//  SEUL `it.fails`. Trois l'ont ete cette nuit par cet agent (la trace du
+//  second branchement + la photographie qui se lisait elle-meme ; les avatars
+//  des acces Disposition, en demo comme en sauvegarde ; l'ordre des deux
+//  drapeaux au debranchement), trois la veille par d'autres (`demoRaumLeeren`
+//  a l'ouverture et au Werksreset — Q44 ; le champ `welt` d'une sauvegarde et
+//  la porte qui le lit — Q43/K-1525). Chaque preuve retournee garde le recit
+//  de la mesure d'origine : ce qui a ete vu, et ce qui a change.
+//
+//  DEUX TESTS LISENT LE TEXTE DE LA SOURCE (les « CHAINE ») : ils enlevent
+//  d'abord les commentaires. Une reparation raconte l'ancien etat juste
+//  au-dessus du nouveau — un `indexOf` nu retrouverait l'ancien ordre dans le
+//  recit et croirait le defaut encore la.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -33,7 +44,8 @@ import {
   globalDemoAktivieren, globalDemoDeaktivieren, globalDemoStatus,
   werksReset, GLOBAL_DEMO_KEY, WERKSRESET_BACKUP_KEY,
 } from "../global.js";
-import { sammleBackup } from "../../../lib/backup.js";
+import { sammleBackup, backupPruefen } from "../../../lib/backup.js";
+import { dpAvatarId } from "../../../lib/roles.js";
 
 const ADMIN = "Administrator";
 const GLOBAL_JS = fileURLToPath(new URL("../global.js", import.meta.url));
@@ -118,18 +130,26 @@ describe("R25 · le drapeau LOCAL et le drapeau SERVEUR peuvent diverger", () =>
       "⑤ et le bouton du Werksreset est ferme par ce meme drapeau").toBe(true);
   });
 
-  it.fails("rallumer la demo DEUX FOIS ecrit la seconde trace dans le journal de la demo — le Verlauf reel ne sait pas qu'on a rebranche", async () => {
+  it("REPARE — rallumer la demo DEUX FOIS trace les DEUX branchements dans le journal REEL, et la seconde photographie part encore du reel", async () => {
     // NAISSANCE DU FAIT. Allumer la demo est une decision REELLE : le banc
     // szenario.27c (A8) l'exige et le prouve pour le premier clic.
-    // `globalDemoAktivieren` (global.js:81) appelle `logEreignis` AVANT
-    // `setGlobalDemo(true)` — juste pour cela. Mais quand la demo est DEJA
-    // allumee (double-clic, F5 puis re-clic, deuxieme onglet du master), le
-    // drapeau local vaut deja `true` a l'entree de la fonction : le
-    // `logEreignis` part alors dans `demo:state:eventlog`.
+    // `globalDemoAktivieren` appelait `logEreignis` AVANT `setGlobalDemo(true)`
+    // — juste pour cela. Mais quand la demo est DEJA allumee (double-clic, F5
+    // puis re-clic, deuxieme onglet du master), le drapeau local valait deja
+    // `true` a l'entree de la fonction : le `logEreignis` partait alors dans
+    // `demo:state:eventlog`. Et la mesure a montre PIRE que la trace perdue :
+    // la photographie se lisait ELLE-MEME (`sGet("state:msgs")` rendait
+    // `demo:state:msgs`, vide depuis `demoRaumLeeren`) — le second clic
+    // effacait le monde parallele au lieu de le refaire.
     //
     // SCENARIO CONCRET : le master clique « Demo einschalten », l'ecran ne
-    // repond pas assez vite (DiagnoseView:457 n'a qu'un `busy6` local, pas
-    // de verrou partage), il reclique. Deux branchements, une seule trace.
+    // repond pas assez vite (DiagnoseView n'a qu'un `busy6` local, pas de
+    // verrou partage), il reclique. Deux branchements, une seule trace.
+    //
+    // REPARE le 03.09.2026 (agents) : `globalDemoAktivieren` BAISSE le drapeau
+    // local avant de photographier, et le remet a sa valeur d'avant si la
+    // photographie echoue (global.js). Tout `sGet` de la photographie lit donc
+    // le reel, et le `logEreignis` y atterrit aussi.
     await echteWeltAufbauen();
     await globalDemoAktivieren(ADMIN, "master");
     expect((MEM["state:eventlog"] || []).filter((e) => e.aktion === "demo_global_an"),
@@ -138,9 +158,15 @@ describe("R25 · le drapeau LOCAL et le drapeau SERVEUR peuvent diverger", () =>
     await globalDemoAktivieren(ADMIN, "master");    // le second clic
     const echt = (MEM["state:eventlog"] || []).filter((e) => e.aktion === "demo_global_an");
     const inDerDemo = (MEM["demo:state:eventlog"] || []).filter((e) => e.aktion === "demo_global_an");
-    expect(inDerDemo.length, "② la seconde trace existe — dans le monde demo").toBeGreaterThan(1);
-    expect(echt, "③ CE QUI EST FAUX : le journal REEL doit porter les DEUX branchements")
-      .toHaveLength(2);
+    expect(echt, "② le journal REEL porte les DEUX branchements").toHaveLength(2);
+    expect(inDerDemo.length,
+      "③ et le journal du monde demo ne porte que la COPIE du reel — pas une trace de plus")
+      .toBe(1);
+    // ④ la preuve que la seconde photographie a bien lu le REEL : le monde
+    // parallele rouvre avec les saisies de l'entreprise, pas vide.
+    expect(MEM["demo:state:msgs"], "④ le second clic REFAIT la copie au lieu de la vider")
+      .toEqual([{ id: "echt-1", text: "echte Nachricht" }]);
+    expect(istGlobalDemo(), "⑤ et la page est bien restee en demo").toBe(true);
   });
 });
 
@@ -148,14 +174,17 @@ describe("R25 · le drapeau LOCAL et le drapeau SERVEUR peuvent diverger", () =>
 //  A6 / A10 — CE QUE LE MONDE PARALLELE GARDE ENTRE DEUX BRANCHEMENTS
 // ============================================================
 describe("R25 · la photographie ne remplace que ce qui existe dans le reel", () => {
-  it("un magasin absent du reel garde les donnees de la demo PRECEDENTE — le nouveau monde parallele s'ouvre avec les tests d'hier", async () => {
-    // NAISSANCE DU FAIT. global.js:89-90 promet : « L'espace demo: reste en
+  it("REPARE — un magasin absent du reel s'ouvre VIDE en demo : le monde parallele repart de zero avant d'etre re-photographie", async () => {
+    // NAISSANCE DU FAIT. global.js promettait : « L'espace demo: reste en
     // place (le prochain branchement le re-photographie) ». La copie, elle,
-    // est conditionnelle : `if (v != null) { await sSet("demo:" + k, v); }`
-    // (global.js:53). Une cle qui n'existe PAS dans le reel n'est donc pas
-    // re-photographiee : elle est SAUTEE, et la valeur laissee par la demo
-    // precedente survit. Le banc szenario.27c (B10) ne mesure que le cas
-    // inverse — une cle qui existe des deux cotes.
+    // etait conditionnelle : `if (v != null) { await sSet("demo:" + k, v); }`.
+    // Une cle qui n'existe PAS dans le reel n'etait donc pas re-photographiee :
+    // elle etait SAUTEE, et la valeur laissee par la demo precedente survivait.
+    // Le banc szenario.27c (B10) ne mesure que le cas inverse — une cle qui
+    // existe des deux cotes.
+    //
+    // REPARE le 02.09.2026 (agents) : `demoRaumLeeren()` ouvre desormais
+    // `globalDemoAktivieren`, et la copie n'est plus conditionnelle.
     //
     // SCENARIO CONCRET : `state:projekte` n'a jamais servi en production.
     // Pendant la demo de lundi, un testeur cree deux projets bidons. Mardi,
@@ -170,21 +199,30 @@ describe("R25 · la photographie ne remplace que ce qui existe dans le reel", ()
 
     await globalDemoAktivieren(ADMIN, "master");   // mardi : on rebranche
     expect(await sGet("state:projekte", []),
-      "② CE QUI EST FAUX : la demo doit repartir du reel, donc vide").toEqual([]);
+      "② la demo repart du reel, donc vide").toEqual([]);
   });
 
-  it.fails("une semaine creee en demo survit au rebranchement en ORPHELINE — hors de l'index, mais toujours dans le magasin", async () => {
-    // NAISSANCE DU FAIT. La photographie du plan (global.js:57-62) parcourt
-    // `plan:index` du REEL et n'ecrit que les semaines de cet index. Une
-    // semaine nee dans la demo n'est dans aucun index reel : au
-    // rebranchement, `demo:plan:index` est ecrase par l'index reel, et
-    // `demo:plan:week:<tag>` reste, plus reference par rien, jusqu'a la fin
-    // des temps. A10 : « rien ne survit a son parent sans le dire ».
+  it("REPARE — une semaine creee en demo ne survit pas au rebranchement : l'espace demo est vide AVANT d'etre re-photographie", async () => {
+    // NAISSANCE DU FAIT. La photographie du plan parcourt `plan:index` du REEL
+    // et n'ecrit que les semaines de cet index. Une semaine nee dans la demo
+    // n'est dans aucun index reel : au rebranchement, `demo:plan:index` etait
+    // ecrase par l'index reel, et `demo:plan:week:<tag>` restait, plus
+    // reference par rien, jusqu'a la fin des temps. A10 : « rien ne survit a
+    // son parent sans le dire ».
     //
     // SCENARIO CONCRET : pendant une demo, on planifie la semaine
     // « 99.99-99.99 ». Deux branchements plus tard, elle est toujours en
     // base, invisible a l'ecran, et repart dans chaque sauvegarde du monde
     // demo comme si elle etait de la donnee.
+    //
+    // REPARE le 02.09.2026 (agents) : `demoRaumLeeren()` suit `demo:plan:index`
+    // — donc l'index de la demo PRECEDENTE, orphelines comprises — avant que la
+    // nouvelle photographie n'ecrase cet index.
+    //
+    // COMMENT L'ABSENCE S'ECRIT ICI : le magasin n'a pas d'API de suppression,
+    // `sSet(k, null)` EST l'effacement (storage.js), et `sGet` rend alors le
+    // defaut de l'appelant. La preuve regarde donc les deux : la valeur brute
+    // du magasin (`null`, plus l'objet d'hier) et ce que l'app en lit.
     await echteWeltAufbauen();
     await globalDemoAktivieren(ADMIN, "master");
     await sSet("plan:index", ["03.08-09.08", "99.99-99.99"]);
@@ -195,22 +233,27 @@ describe("R25 · la photographie ne remplace que ce qui existe dans le reel", ()
     expect(await sGet("plan:index", []), "① l'index demo est bien re-photographie")
       .toEqual(["03.08-09.08"]);
     expect(MEM["demo:plan:week:99.99-99.99"],
-      "② CE QUI EST FAUX : la semaine sans index ne doit pas survivre").toBeUndefined();
+      "② la semaine sans index n'a pas survecu — le magasin ne porte plus que l'effacement").toBeNull();
+    expect(await sGet("plan:week:99.99-99.99", null),
+      "③ et l'app ne lit plus rien a cette semaine").toBeNull();
   });
 
-  it.fails("la SORTIE D'USINE laisse le monde demo intact — les donnees de test survivent dans demo: (Wortlaut 41)", async () => {
+  it("REPARE — la SORTIE D'USINE emporte AUSSI le monde demo : rien de la recette ne survit sous demo: (Wortlaut 41)", async () => {
     // NAISSANCE DU FAIT. Wortlaut 41 : « tout est neuf, aucune entree… tout
     // ce que j'ai mis fictivement pour tester doit être geloscht ».
-    // `werksReset` (global.js:181-263) vide 60 magasins, les blobs, le plan
-    // — tous dans le REEL. Aucune de ses lignes ne touche l'espace `demo:`.
-    // Et comme la re-photographie saute les cles nulles (test precedent),
-    // ce qui y dort n'est pas non plus nettoye au prochain branchement.
+    // `werksReset` vidait 60 magasins, les blobs, le plan — tous dans le REEL.
+    // Aucune de ses lignes ne touchait l'espace `demo:`. Et comme la
+    // re-photographie sautait les cles nulles (test precedent), ce qui y
+    // dormait n'etait pas non plus nettoye au prochain branchement.
     //
     // SCENARIO CONCRET : la recette se fait en demo globale (c'est le but de
     // la demo). Le master eteint la demo, lance la sortie d'usine, livre
     // l'app « comme sortie d'usine ». Les messages, chats et pieces jointes
     // de la recette sont toujours en base sous `demo:`, et reapparaissent
     // entiers a la premiere demo suivante.
+    //
+    // REPARE le 02.09.2026 (agents, Q44) : `werksReset` appelle
+    // `demoRaumLeeren()` et compte ce qu'il a vide dans sa trace (`demo: n`).
     await echteWeltAufbauen();
     await globalDemoAktivieren(ADMIN, "master");
     await sSet("state:msgs", [{ id: "demo-recette", text: "Testnachricht" }]);
@@ -221,7 +264,10 @@ describe("R25 · la photographie ne remplace que ce qui existe dans le reel", ()
     await werksReset(ADMIN, "master");
     expect(MEM["state:msgs"], "① le reel est bien vide").toEqual([]);
     expect(MEM["demo:file:f-recette"],
-      "② CE QUI EST FAUX : la piece jointe de recette survit dans le monde demo").toBeUndefined();
+      "② la piece jointe de recette ne survit plus dans le monde demo").toBeNull();
+    expect(MEM["demo:state:msgs"], "③ ni les messages de la recette").toBeNull();
+    expect(await sGet("demo:file:f-recette", null),
+      "④ et plus rien ne se lit a cette clef").toBeNull();
   });
 });
 
@@ -229,40 +275,66 @@ describe("R25 · la photographie ne remplace que ce qui existe dans le reel", ()
 //  A1 / A15 — LA FIDELITE DE LA PHOTOGRAPHIE
 // ============================================================
 describe("R25 · ce que la photographie oublie", () => {
-  it.fails("les photos de profil des DISPO disparaissent en demo — seuls les avatars des Mitarbeiter sont photographies", async () => {
+  it("REPARE — les photos de profil des DISPO partent aussi en demo, et dans la sauvegarde", async () => {
     // NAISSANCE DU FAIT. Deux familles d'avatars vivent sous `foto:` :
-    // celle des Mitarbeiter (`foto:<ma.id>`, App.jsx:9964) et celle des
-    // comptes Dispo (`foto:` + `dpAvatarId(email)`, App.jsx:8183, qui rend
-    // un identifiant « d:… »). La photographie de la demo (global.js:77-80)
-    // ne parcourt que `sd.mitarbeiter` : les avatars « d:… » ne sont jamais
-    // copies. Meme trou dans `sammleBackup` (backup.js:146-148).
+    // celle des Mitarbeiter (`foto:<ma.id>`) et celle des comptes Dispo
+    // (`foto:` + `dpAvatarId(email)`, App.jsx KontoView, qui rend un
+    // identifiant « d:… »). La photographie de la demo ne parcourait que
+    // `sd.mitarbeiter` : les avatars « d:… » n'etaient jamais copies. Meme
+    // trou dans `sammleBackup`.
     //
     // SCENARIO CONCRET : le master allume la demo pour montrer l'app a un
     // client. Les vignettes de toute la Disposition sont vides — alors que
     // le n°68 exige que la demo tourne « comme en conditions NORMALES ».
+    //
+    // REPARE le 03.09.2026 (agents) : les deux chemins parcourent desormais
+    // `state:dispoprofiles` — l'INDEX de ces comptes. C'est le seul qui
+    // existe (aucune API de listage de cles) et il est complet : l'ecran
+    // Disposition y inscrit chaque acces des l'entree (roles.js
+    // `dispoEintragFaellig` : « l'ABSENCE de fiche s'ecrit dans tous les
+    // cas »), et la photo ne se televerse que depuis KontoView — donc apres
+    // cette inscription. Le test monte donc le monde par ce chemin-la.
+    const EM = "anna@josan.de";
     await echteWeltAufbauen();
-    await sSet("foto:d:anna", "avatar-dispo-echt");
+    await sSet("state:dispoprofiles", { [EM]: { email: EM, drole: "einsatzleiter", name: "Anna" } });
+    await sSet("foto:" + dpAvatarId(EM), "avatar-dispo-echt");
+    const bkEcht = await sammleBackup();
     await globalDemoAktivieren(ADMIN, "master");
 
     expect(await sGet("foto:ma-anna", null), "① l'avatar du Mitarbeiter est la").toBe("avatar-echt");
-    expect(await sGet("foto:d:anna", null),
-      "② CE QUI EST FAUX : l'avatar du compte Dispo aussi").toBe("avatar-dispo-echt");
+    expect(await sGet("foto:" + dpAvatarId(EM), null),
+      "② l'avatar du compte Dispo aussi").toBe("avatar-dispo-echt");
+    expect(MEM["demo:foto:d:anna@josan.de"],
+      "③ et il a bien atterri dans le monde parallele, pas lu a travers le mur")
+      .toBe("avatar-dispo-echt");
+    expect(bkEcht.keys["foto:" + dpAvatarId(EM)],
+      "④ la sauvegarde l'emporte aussi — sinon une restauration rendrait la Dispo sans vignettes")
+      .toBe("avatar-dispo-echt");
   });
 
-  it.fails("une sauvegarde prise PENDANT la demo ne se distingue en rien d'une vraie — restauree, elle injecte le monde de test en production", async () => {
+  it("REPARE — une sauvegarde prise PENDANT la demo DIT d'ou elle vient, et la porte du reel la refuse", async () => {
     // NAISSANCE DU FAIT. `backup:` fait partie des prefixes bascules
-    // (storage.js:59) : pendant la demo, une sauvegarde se LIT dans le monde
-    // parallele et s'ECRIT dans le monde parallele — l'isolement est bon. Ce
-    // qui manque, c'est le NOM du monde d'origine. `sammleBackup`
-    // (backup.js:152-158) rend `{ app, typ, version, erstelltAm, wochen,
-    // schluessel, keys }` : aucun champ ne dit d'ou vient la photo, et
-    // `backupPruefen` (backup.js:265) ne regarde que `app` et `typ`.
+    // (storage.js) : pendant la demo, une sauvegarde se LIT dans le monde
+    // parallele et s'ECRIT dans le monde parallele — l'isolement etait bon.
+    // Ce qui manquait, c'etait le NOM du monde d'origine : `sammleBackup`
+    // rendait `{ app, typ, version, erstelltAm, wochen, schluessel, keys }`,
+    // aucun champ ne disait d'ou venait la photo, et `backupPruefen` ne
+    // regardait que `app` et `typ`.
     //
     // SCENARIO CONCRET : le master telecharge une sauvegarde pendant une
     // demo (le bouton du cockpit Diagnose ne se desactive pas). Trois
     // semaines plus tard, incident en production, il restaure « la
-    // sauvegarde du 2 septembre » : `backupWiederherstellen` l'accepte, et
-    // ecrit les donnees de test par-dessus l'exploitation.
+    // sauvegarde du 2 septembre » : `backupWiederherstellen` l'acceptait, et
+    // ecrivait les donnees de test par-dessus l'exploitation.
+    //
+    // REPARE le 02.09.2026 (agents, Q43 / K-1525) : la photo porte `welt`, et
+    // `backupPruefen` refuse une photo `welt:"demo"` quand le monde courant
+    // n'est pas la demo. CE QUE CE BANC PEUT MESURER, ET CE QU'IL NE PEUT
+    // PAS : il tourne tout entier en `setDemo(true)` (le monde memoire, aucun
+    // reseau), donc `aktuelleWelt()` y vaut « demo » de toute facon — la
+    // VALEUR du champ ne discrimine rien ici. Ce qui discrimine, c'est la
+    // GARDE : on la joue drapeaux baisses (elle ne touche pas au magasin), sur
+    // la vraie photo puis sur la meme photo dite « reelle ».
     await echteWeltAufbauen();
     await globalDemoAktivieren(ADMIN, "master");
     await sSet("state:msgs", [{ id: "demo-only", text: "nur in der Demo" }]);
@@ -270,8 +342,15 @@ describe("R25 · ce que la photographie oublie", () => {
     const bk = await sammleBackup();
     expect(bk.keys["state:msgs"], "① la sauvegarde porte bien le contenu de la DEMO")
       .toEqual([{ id: "demo-only", text: "nur in der Demo" }]);
-    expect(bk.demo,
-      "② CE QUI EST FAUX : rien dans le fichier ne dit qu'il vient du monde demo").toBe(true);
+    expect(bk.welt, "② et le fichier DIT qu'il vient du monde demo").toBe("demo");
+
+    setGlobalDemo(false); setDemo(false);      // la production, trois semaines plus tard
+    try {
+      expect(backupPruefen(bk), "③ la porte du reel refuse la photo de la demo")
+        .toMatch(/DEMO/);
+      expect(backupPruefen({ ...bk, welt: "real" }),
+        "④ et c'est bien ce champ qu'elle lit — une photo du reel passe").toBeNull();
+    } finally { setDemo(true); }
   });
 });
 
@@ -279,7 +358,7 @@ describe("R25 · ce que la photographie oublie", () => {
 //  A7 — LA PANNE : DEBRANCHER QUAND L'ECRITURE NE PASSE PAS (CHAINE)
 // ============================================================
 describe("R25 · debrancher est un acte en deux temps (test de CHAINE — le texte de la source)", () => {
-  it.fails("globalDemoDeaktivieren baisse le drapeau LOCAL avant l'ecriture durable et ne le releve jamais si elle echoue", () => {
+  it("REPARE — globalDemoDeaktivieren ecrit le drapeau DURABLE avant de baisser le drapeau local", () => {
     // POURQUOI UN TEST DE CHAINE ICI, et non un test de logique : la panne a
     // prouver est l'ECHEC de `sSet` sur le drapeau. `global.js` importe
     // `sSet` directement depuis `storage.js` ; le faire echouer demanderait
@@ -287,28 +366,59 @@ describe("R25 · debrancher est un acte en deux temps (test de CHAINE — le tex
     // fabriquerait un monde qui n'existe pas. Le fait se lit donc dans
     // l'ordre des lignes, et c'est cet ORDRE qui est epingle.
     //
-    // CE QUI EST MESURE : le corps de `globalDemoDeaktivieren`
-    // (global.js:91-98) fait `setGlobalDemo(false)` (ligne 93) PUIS
-    // `await sSet(GLOBAL_DEMO_KEY, …)` (ligne 94), sans `try`/`catch`. Si
-    // l'ecriture jette — hors ligne, session morte (n°339), collision
-    // n°428 — la page repasse dans le monde REEL alors que le drapeau
-    // serveur dit encore « demo » : ce navigateur ecrit en production ce
-    // que tous les autres ecrivent dans la copie. L'activation, elle, echoue
-    // dans le bon sens (le drapeau local ne se leve qu'apres l'ecriture,
-    // global.js:83-84) : l'asymetrie est le defaut.
+    // CE QUI ETAIT MESURE : le corps de `globalDemoDeaktivieren` faisait
+    // `setGlobalDemo(false)` PUIS `await sSet(GLOBAL_DEMO_KEY, …)`, sans
+    // `try`/`catch`. Si l'ecriture jette — hors ligne, session morte (n°339),
+    // collision n°428 — la page repassait dans le monde REEL alors que le
+    // drapeau serveur disait encore « demo » : ce navigateur ecrivait en
+    // production ce que tous les autres ecrivaient dans la copie.
+    // L'activation, elle, echouait deja dans le bon sens (le drapeau local ne
+    // se leve qu'apres l'ecriture) : l'asymetrie etait le defaut.
+    //
+    // REPARE le 03.09.2026 (agents) : les deux lignes sont echangees. C'etait
+    // sans danger — `app:demoglobal` ne fait partie d'aucun prefixe bascule
+    // (storage.js `inDemoWelt`), et le banc le mesure plus bas (« le drapeau
+    // ne prend pas le prefixe ») : l'ecriture vise le REEL dans les deux sens.
+    //
+    // LES COMMENTAIRES NE COMPTENT PAS. Ce test lit du TEXTE : la reparation
+    // raconte l'ancien ordre juste au-dessus du nouveau, et un `indexOf` nu
+    // trouverait l'ancien nom dans le recit. On lit donc le CODE seul.
+    const ohneKommentare = (s) => s
+      .replace(/\/\*[\s\S]*?\*\//g, " ")
+      .replace(/(^|\n)\s*\/\/[^\n]*/g, "$1");
     const src = readFileSync(GLOBAL_JS, "utf8");
     const i = src.indexOf("export async function globalDemoDeaktivieren");
     expect(i, "la fonction doit exister").toBeGreaterThan(-1);
-    const corps = src.slice(i, src.indexOf("\n}", i));
+    const corps = ohneKommentare(src.slice(i, src.indexOf("\n}", i)));
     const posLocal = corps.indexOf("setGlobalDemo(false)");
     const posDurable = corps.indexOf("sSet(GLOBAL_DEMO_KEY");
     expect(posLocal, "① le drapeau local est bien baisse ici").toBeGreaterThan(-1);
     expect(posDurable, "② l'ecriture durable est bien la").toBeGreaterThan(-1);
-    // Le seul `catch` du corps couvre `queryClient.invalidateQueries()`, pas
-    // le drapeau : on exige donc nommement l'un des deux remedes.
-    expect(posLocal > posDurable || /setGlobalDemo\(true\)/.test(corps),
-      "③ CE QUI EST FAUX : soit l'ecriture durable passe d'abord, soit un rattrapage releve le drapeau")
-      .toBe(true);
+    expect(posDurable, "③ et elle passe AVANT : tant qu'elle n'a pas abouti, la page "
+      + "reste du meme cote du mur que ce que le serveur raconte aux autres")
+      .toBeLessThan(posLocal);
+  });
+
+  it("REPARE — l'activation ne laisse jamais la page en REEL si la photographie echoue (CHAINE)", () => {
+    // L'AUTRE MOITIE DE LA MEME LOI. Pour tenir sa promesse (« photographier
+    // AVANT de lever le drapeau »), `globalDemoAktivieren` BAISSE desormais le
+    // drapeau local a l'entree — sinon un second clic photographiait la copie
+    // elle-meme (premier test de ce banc). Baisser un drapeau, c'est prendre
+    // le risque de l'autre sens : si la photographie jette, la page se
+    // croirait REELLE pendant que le serveur dit « demo ». Le rattrapage est
+    // donc exige nommement — meme raison que le test precedent, meme lecture
+    // du code seul (les commentaires ne comptent pas).
+    const ohneKommentare = (s) => s
+      .replace(/\/\*[\s\S]*?\*\//g, " ")
+      .replace(/(^|\n)\s*\/\/[^\n]*/g, "$1");
+    const src = readFileSync(GLOBAL_JS, "utf8");
+    const i = src.indexOf("export async function globalDemoAktivieren");
+    expect(i, "la fonction doit exister").toBeGreaterThan(-1);
+    const corps = ohneKommentare(src.slice(i, src.indexOf("\n}", i)));
+    expect(/setGlobalDemo\(false\)/.test(corps),
+      "① le drapeau local est baisse avant la photographie").toBe(true);
+    expect(/catch\s*\([^)]*\)\s*\{[\s\S]*setGlobalDemo\(\s*\w+\s*\)[\s\S]*throw/.test(corps),
+      "② et un echec le remet a sa valeur d'avant, puis remonte le refus").toBe(true);
   });
 });
 

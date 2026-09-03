@@ -134,6 +134,30 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche }) {
   const setVormonat = async (v) => {
     if (!merkKey) return;
     const alt = await sGet(NACHWEIS_KEY, {});
+    // 03.09.2026, agents (R02 ③) — LA RELECTURE TOMBÉE RÉÉCRIVAIT TOUT LE MAGASIN.
+    // `state:nachweis` porte les corrections AZK de TOUS les Mitarbeiter, et ces
+    // trois lignes sont une lecture-modification-écriture du magasin ENTIER.
+    // Or la porte de lecture ne rejette JAMAIS (storage.js:146-171 — c'est ce que
+    // les deux SAIN de ce banc épinglent) : hors ligne et sans miroir, elle rend
+    // son REPLI `{}`. Le `sSet` d'en dessous réécrivait alors `state:nachweis`
+    // avec la seule correction du moment, et les corrections des autres
+    // disparaissaient sans un mot — la file d'attente (P8) les emportant jusqu'au
+    // serveur au retour du réseau.
+    // GARDE : ce que la dernière lecture RÉUSSIE portait (`quellen.merk`, servi
+    // par la requête de l'écran) ne doit pas s'être évaporé de la relecture. Un
+    // effacement légitime venu d'un autre navigateur passe ici aussi — d'où la
+    // relecture des sources : le geste refait juste après part sur du frais.
+    // CE QU'ELLE NE COUVRE PAS, et il faut le savoir en la lisant : si la TOUTE
+    // PREMIÈRE lecture de la page est déjà tombée, `quellen.merk` vaut `{}` lui
+    // aussi et la garde n'a plus de témoin — ce cas-là attend que la porte de
+    // lecture sache dire « je n'ai pas lu », ce qu'elle ne dit pas aujourd'hui.
+    const gelesen = new Set(Object.keys(alt));
+    const verloren = Object.keys(quellen.merk || {}).filter((k) => !gelesen.has(k));
+    if (verloren.length) {
+      toast && toast(tt("Speichern fehlgeschlagen"), "err");
+      queryClient.invalidateQueries({ queryKey: ["nachweis"] });
+      return;
+    }
     const wer = (verlaufAkteur() && verlaufAkteur().name) || "Lohnbüro";
     const r = azkMerkSchreiben({ merk: alt, key: merkKey, eingabe: v,
       autoWert, akteur: wer, datum: isoDay(new Date()) });
@@ -150,7 +174,24 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche }) {
   // n°228 : pendant la frappe, un champ momentanément vide ne doit RIEN
   // effacer (taper « − » passe par ""). Le retrait de la correction se
   // décide au BLUR, le geste complet — même règle que la spur du n°226.
+  // 03.09.2026 : la POSE aussi, désormais (voir `vormonatUebernehmen`).
   const [vormTipp, setVormTipp] = useState(null);
+  // 03.09.2026, agents (R02 ①②) — LE JOURNAL AZK PORTAIT DES FRAPPES.
+  // `onChange` appelait `setVormonat` à CHAQUE touche. Or `setVormonat` n'est
+  // pas un état local : il relit tout `state:nachweis`, le réécrit, et pose un
+  // `azk_korrektur` au Verlauf. Saisir « -12,5 » émettait donc trois écritures
+  // et trois lignes de journal (« -1 », « -12 », « -12,5 ») — deux soldes que
+  // personne n'a voulus, sur le compte-temps qui nourrit la paie. Le fichier
+  // connaissait déjà le bon niveau (le commentaire ci-dessus : « le geste
+  // complet ») mais ne l'appliquait qu'au RETRAIT ; la POSE suit maintenant la
+  // même règle, et le blur décide des DEUX sens. Un geste = un mouvement.
+  const vormonatUebernehmen = async () => {
+    const v = vormTipp;
+    if (v == null) return;                       // le champ n'a pas été touché
+    // `v === ""` reste le retrait du n°228 : `azkMerkSchreiben` rend la main à
+    // la chaîne automatique (nachweis.js) — l'écran ne tranche pas à sa place.
+    try { await setVormonat(v); } finally { setVormTipp(null); }
+  };
 
   const nBaustelle = useMemo(() => {
     if (!ma || nurBuero) return null;
@@ -235,8 +276,8 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche }) {
               {tt("AZK Vormonat (h)")}{" "}
               <input className="inp" style={{ width: 90 }} type="number" step="0.5"
                 value={vormTipp != null ? vormTipp : azkVormonat}
-                onChange={(e) => { const v = e.target.value; setVormTipp(v); if (v !== "") setVormonat(v); }}
-                onBlur={() => { if (vormTipp === "") setVormonat(""); setVormTipp(null); }}
+                onChange={(e) => setVormTipp(e.target.value)}
+                onBlur={vormonatUebernehmen}
                 disabled={!ma} />
               {handWert == null && ma && <span className="wchip blue" style={{ marginLeft: 4 }}>{tt("automatisch")}</span>}</label>
             {/* n°143 : deux Nachweise indépendants. Le choix n'apparaît que
@@ -279,10 +320,16 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche }) {
             <div className="table-scroll" style={{ marginTop: 10 }}>
               <table className="tbl"><thead><tr>
                 {FUNKTIONS_KATALOG.map((f) => <th key={f.code} className="r" title={f.name}>{f.code}<small> {f.kuerzel}</small></th>)}
+                {/* 03.09.2026 (R02 · A9) : les heures d'une Schicht sans fonction
+                    (Q25, la carte dit « (offen) ») n'avaient AUCUNE case ici —
+                    8,08 h payées, damier à zéro. Leur colonne n'apparaît que
+                    lorsqu'elles existent : le gabarit officiel reste intact. */}
+                {n.zaehler.ohneFunktion > 0 && <th className="r">{tt("(offen)")}</th>}
                 {ZEIT_KATEGORIEN.filter((z) => z.id !== "azk_auf" && z.id !== "azk_ab")
                   .map((z) => <th key={z.id} className="r" title={z.name}>{z.kuerzel}</th>)}
               </tr></thead><tbody><tr>
                 {FUNKTIONS_KATALOG.map((f) => <td key={f.code} className="r">{fh(n.zaehler.funktionen[f.code])}</td>)}
+                {n.zaehler.ohneFunktion > 0 && <td className="r">{fh(n.zaehler.ohneFunktion)}</td>}
                 {ZEIT_KATEGORIEN.filter((z) => z.id !== "azk_auf" && z.id !== "azk_ab")
                   .map((z) => <td key={z.id} className="r">{fh(n.zaehler.kategorien[z.id])}</td>)}
               </tr></tbody></table>
@@ -424,9 +471,24 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche }) {
                       </tr>))}
                   </tbody></table></div>}
             </div>
-            {!(n.kontrollen.zeilenGleichZaehler && n.kontrollen.azkKette) &&
+            {/* 03.09.2026 (R02 · A13) — UNE ALERTE DOIT DIRE QUOI RÉPARER. Un
+                 seul message couvrait DEUX causes sans rapport (« Zeilen/Zähler
+                 oder AZK-Kette »), sans un chiffre ni une date, sur un document
+                 qu'on est en train d'imprimer. Chaque cause parle désormais pour
+                 elle, avec les deux sommes comparées — et les jours dont les
+                 heures ne trouvent aucun compteur, quand il y en a. */}
+            {!n.kontrollen.zeilenGleichZaehler &&
               <div className="hint" style={{ marginTop: 8, color: "#C0392B" }}>
-                {tt("Selbstkontrolle fehlgeschlagen — bitte melden (Zeilen/Zähler oder AZK-Kette).")}</div>}
+                {tt("Selbstkontrolle: Zeilensumme und Zähler weichen ab — bitte melden.")}{" "}
+                {fh(n.kontrollen.summeZeilen)} / {fh(n.kontrollen.summeZaehler)} {tt("Std.")}
+                {n.kontrollen.ohneZaehler.length > 0 &&
+                  <> · {tt("Betroffen")}: {n.kontrollen.ohneZaehler.join(", ")}</>}
+              </div>}
+            {!n.kontrollen.azkKette &&
+              <div className="hint" style={{ marginTop: 8, color: "#C0392B" }}>
+                {tt("Selbstkontrolle: AZK-Kette unterbrochen — bitte melden.")}{" "}
+                {fs(n.azk.vormonat)} + {fs(n.azk.aufbau)} − {fs(n.azk.abbau)} ≠ {fs(n.azk.neu)} {tt("Std.")}
+              </div>}
           </>}
           {q.isError && toast ? null : null}
         </div>

@@ -62,7 +62,21 @@ export function maSuchen(sd, name) {
 export function istNamensPraefix(sd, text) {
   const n = norm(text);
   if (!n) return false;
-  return ((sd && sd.mitarbeiter) || []).some((m) => {
+  const liste = (sd && sd.mitarbeiter) || [];
+  // 03.09.2026 · banc PLAN — DEUX FICHES SUFFISAIENT A RETOURNER LE REMEDE.
+  // « Anna Müller » et « Anna Müller-Schmidt » : le nom COMPLET de la
+  // premiere est le prefixe STRICT du nom de la seconde. Le test ne regardait
+  // que `name !== n && name.startsWith(n)` — donc une salariee bel et bien
+  // enregistree etait declaree « frappe en cours », et `setP` repartait en
+  // RETOUR SEC (App.jsx:3324, sans toast, sans trace) : la cellule ne
+  // recevait JAMAIS son nom. n°423 fermait un refus injuste ; il ouvrait une
+  // ecriture impossible.
+  // La regle exacte, celle que n°423 voulait dire : un texte qui DESIGNE
+  // deja quelqu'un n'est pas quelqu'un qu'on est en train d'ecrire — c'est
+  // quelqu'un, et la porte le juge. Le prefixe ne vaut que pour ce qui ne
+  // designe encore personne.
+  if (liste.some((m) => m && norm(m.name) === n)) return false;
+  return liste.some((m) => {
     const name = m && norm(m.name);
     return !!name && name !== n && name.startsWith(n);
   });
@@ -254,12 +268,25 @@ export const SPERRE = {
   // NE PASSE PLUS la porte du planning ». Cinquieme verrou, et le seul qui ne
   // juge pas la personne : il juge le fait qu'il n'y en ait pas.
   UNBEKANNT: "unbekannt",
+  // 03.09.2026 · banc PLAN « la porte et la date de la Schicht » : une date
+  // illisible faisait dire OUI a la porte, EN SILENCE — `isoVon` rend "",
+  // tous les verrous lisent alors la clef vide et ne trouvent rien. Sixieme
+  // verrou, et lui non plus ne juge pas la personne : il juge le fait que la
+  // question ne soit pas posable. C'est le n°343 a l'envers — la porte SAIT
+  // qu'elle ne sait pas, et elle le DIT au lieu de laisser passer.
+  KEIN_DATUM: "kein_datum",
 };
 
 // Le motif du cinquieme verrou. La chaine EXISTE DEJA — `personDerZelle` la
 // rend depuis U0.1 et les cinq langues la traduisent (i18n.auto.js) : aucun
 // libelle neuf n'entre par cette correction.
 export const UNBEKANNT_TEXT = "Kein Mitarbeiter mit diesem Namen";
+
+// 03.09.2026 — le motif du sixieme verrou. La chaine EXISTE DEJA et les cinq
+// langues la portent (i18n.js pour fr/en, i18n.auto.js pour les cinq) :
+// aucun libelle neuf n'entre par cette correction. Elle dit exactement ce
+// que la porte demande — une date qu'elle puisse lire.
+export const KEIN_DATUM_TEXT = "Bitte Datum wählen.";
 
 const imZeitraum = (iso, von, bis) => !!iso && !!von && iso >= String(von).slice(0, 10)
   && iso <= String(bis || von).slice(0, 10);
@@ -299,8 +326,32 @@ export function abwesenheitAm(quelle, ma, iso) {
   // balayage disent exactement la même chose, sinon les deux divergeraient
   // un jour et personne ne saurait laquelle fait foi.
   if (quelle && quelle.__index) {
-    const l = quelle.__index.abw.get(ma.id) || quelle.__index.abwName.get(norm(ma.name)) || [];
-    return l.find((a) => imZeitraum(iso, a.von, a.bis)) || null;
+    // 03.09.2026 — LE BANC F3, ecrit enfin, a trouve exactement ce que le
+    // commentaire de `planungsKontext` redoutait : l'index repondait AUTREMENT
+    // que le balayage. Ce qu'il y avait ici :
+    //     abw.get(ma.id) || abwName.get(norm(ma.name)) || []
+    // Le `||` court-circuite sur une LISTE NON VIDE, pas sur une reponse. Des
+    // qu'une personne portait UN SEUL Antrag avec identifiant, la liste par
+    // NOM n'etait PLUS JAMAIS consultee — quelle que soit la date demandee.
+    // MESURE : Anna Müller, un Urlaub par identifiant (05.–06.01) et un Krank
+    // par nom (02.–03.03, fiche ancienne / saisie par telephone). Le balayage
+    // rendait `krank` le 02.03 ; l'index rendait `null`, et la porte laissait
+    // planifier un homme en arret maladie.
+    // Le balayage examine les DEUX (`aid ? aid === ma.id : norm(a.name)`) :
+    // l'index les unit donc, et departage comme le balayage le ferait — par
+    // l'ordre de la source, jamais par l'ordre des deux Map.
+    const parId = (quelle.__index.abw.get(ma.id) || [])
+      .find((a) => imZeitraum(iso, a.von, a.bis)) || null;
+    const parName = (quelle.__index.abwName.get(norm(ma.name)) || [])
+      .find((a) => imZeitraum(iso, a.von, a.bis)) || null;
+    if (parId && parName) {
+      // Les deux couvrent le meme jour : le `.find` du balayage aurait rendu
+      // le PREMIER des deux dans `antraege`. Chemin rare, prix rare.
+      const src = quelle.antraege || [];
+      const iN = src.indexOf(parName), iI = src.indexOf(parId);
+      return iN >= 0 && (iI < 0 || iN < iI) ? parName : parId;
+    }
+    return parId || parName;
   }
   const antraege = Array.isArray(quelle) ? quelle : (quelle && quelle.antraege);
   const n = norm(ma.name);
@@ -363,6 +414,27 @@ export function darfEingeplantWerden(ma, schicht, kontext) {
   const nameRoh = clean(name);
   const unbekannt = !!nameRoh && roster.length > 0 && !maSuchen(k.stammdaten, nameRoh).length;
   if (unbekannt) gruende.push({ code: SPERRE.UNBEKANNT, text: UNBEKANNT_TEXT });
+
+  // ------------------------------------------------------------
+  //  03.09.2026 · banc PLAN — LA DATE ILLISIBLE FAISAIT DIRE OUI, EN SILENCE.
+  //
+  //  MESURE : `isoVon` rend "" pour toute chaine qui n'est pas ISO
+  //  (« 02.03.2026 » a l'allemande) ET pour `null` — or `dayDate(week.monday,
+  //  d)` rend precisement NULL quand le lundi de la semaine ne se lit pas
+  //  (lib/dates.js:36), et c'est lui qui alimente la porte depuis
+  //  App.jsx:3326. La porte continuait alors sur la clef vide :
+  //  `abwesenheitAm(k, ma, "")` rend null, `schulungAm` rend null, la
+  //  disponibilite lit la clef "" — et le verdict sortait `erlaubt: true`
+  //  SANS AUCUN MOTIF. Un homme en arret maladie passait, et rien ne le
+  //  disait.
+  //
+  //  DECISION, et c'est celle de n°343 exactement : entre un OUI muet et un
+  //  refus qui se nomme, la maison prend le refus qui se nomme. La porte ne
+  //  peut pas juger sans savoir QUAND ; elle le dit, elle ne le devine pas.
+  //  Le motif est pousse APRES `UNBEKANNT` : `gruende[0]` reste ce que les
+  //  lecteurs du cinquieme verrou y trouvent depuis n°343.
+  // ------------------------------------------------------------
+  if (!iso) gruende.push({ code: SPERRE.KEIN_DATUM, text: KEIN_DATUM_TEXT });
 
   // Sans personne résolue, la porte ne peut RIEN vérifier d'autre — ni
   // documents, ni congés. Elle rend ce qu'elle a, et garde le drapeau que le
@@ -689,6 +761,13 @@ export function befund(kontext, entwurf) {
     // nguemnang|5 », et ne trouvait donc jamais rien. L'homonymie, elle, est
     // toujours tenue par le garde-fou ci-dessous.
     //
+    // MISE A JOUR 03.09.2026 : pour `qualis`, ce n'est plus tout a fait vrai.
+    // Depuis n155 les Scheine s'ecrivent avec l'IDENTIFIANT et `expiredCerts`
+    // lit l'identifiant D'ABORD, le slug ensuite. Ce qui manquait ici, c'est
+    // que le Befund ne lui passait AUCUN identifiant utilisable — voir le
+    // commentaire de l'appel, quelques lignes plus bas. Il lui passe desormais
+    // celui de la personne resolue. `arbzg`, lui, reste cle par NOM.
+    //
     // En attendant, on ne PRETE a personne ce qu'on ne sait pas lui
     // attribuer : quand le nom est porte par plusieurs personnes, ces deux
     // avertissements sont tus et la Datenlage dit pourquoi. Afficher
@@ -703,7 +782,19 @@ export function befund(kontext, entwurf) {
         const ruhe = String(w).toLowerCase().includes("ruhe");
         b.push(item(EBENE.B, ruhe ? HINWEIS.RUHEZEIT : HINWEIS.ARBZG, wer, w));
       }
-      for (const z of expiredCerts(k.qualis, wer, e.datum, zellenMaId(e) || (e && e.maId) || "")) {
+      // 03.09.2026 · banc `agenten-plan-befund-zertifikat` — l'identifiant se
+      // perdait en route. On lisait `zellenMaId(e)` : l'ENTWURF partait en
+      // place des Stammdaten et la CELLULE n'etait pas passee du tout, donc
+      // `personDerZelle(entwurf, undefined)` rendait la cellule vide et
+      // `zellenMaId(e)` rendait "" A TOUS LES COUPS ; l'entwurf ne porte pas
+      // non plus de `maId`. Mesure : `expiredCerts(QUALIS, "Anna Müller",
+      // "2026-05-05", "7f3a91")` rend ["SKT-Schein"], le meme Schein vu par
+      // `befund` rendait []. Un certificat cle par IDENTIFIANT — le format de
+      // toute fiche recente (n155 ci-dessus) — n'atteignait donc jamais la
+      // couche B. La personne du poste est deja resolue plus haut par U0.1 :
+      // c'est SON identifiant qu'`expiredCerts` attend, et le slug du nom
+      // reste le second chemin, a l'interieur d'`expiredCerts`.
+      for (const z of expiredCerts(k.qualis, wer, e.datum, ma.id || "")) {
         b.push(item(EBENE.B, HINWEIS.ZERTIFIKAT, wer, z));
       }
     }

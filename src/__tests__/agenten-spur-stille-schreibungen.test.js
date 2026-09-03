@@ -22,6 +22,21 @@
 //  clause ⑦ du n°158 ouvre desormais le dossier modules/ et nomme la dette
 //  des VINGT-TROIS repositories ; le dernier banc de ce fichier ne mesure
 //  plus un defaut, il monte la garde sur ce perimetre elargi.
+//
+//  03.09.2026 — DEUX etats disparus, un qui reste.
+//  · A10, les SUPPRESSIONS : REPARE. Quinze suppressions muettes (fuhrpark ×5,
+//    koordination ×2, kraftstoff, ln, material ×2, notation ×2, notifications
+//    ×2) relisent maintenant leur objet AVANT de l'effacer et le nomment au
+//    journal universel. Trois modules ont recu leur helper `spure` : ln,
+//    notifications, fuhrpark. La cascade `fuhrpark.loeschen` etait deja
+//    reparee — le banc lisait la FACADE au lieu de l'implementation kv.
+//  · LE DETECTEUR : corrige. Il coupait chaque corps a la methode suivante,
+//    donc la DERNIERE methode de chaque fichier avalait toute la queue du
+//    fichier et heritait d'un `sSet(` qui n'etait pas le sien — neuf faux
+//    positifs, dont verwaltung.psaBestellungLoeschen qui tracait deja.
+//  · A13, les DECISIONS : DEBOUT. Dix-huit, nommees dans le banc ; quatre
+//    touchent a une retenue sur salaire et deux sont des helpers prives —
+//    question posee a Wilfrid.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
@@ -31,15 +46,34 @@ const MODULE_DIR = fileURLToPath(new URL("../modules/", import.meta.url));
 const NETT = (txt) => txt.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
 
 /** Les methodes du backend kv qui ECRIVENT (sSet) sans laisser de trace.
- *  Detecteur identique a celui du banc n°158, clause ⑦. */
+ *
+ *  03.09.2026 — LE DETECTEUR SE TROMPAIT SUR LA DERNIERE METHODE DE CHAQUE
+ *  FICHIER. Il coupait chaque corps a la methode SUIVANTE ; la derniere
+ *  n'avait pas de suivante et avalait donc TOUTE LA QUEUE DU FICHIER — helpers
+ *  de module, miroir tables, seed. Mesure : `verwaltung.psaBestellungLoeschen`
+ *  (une facade d'une ligne, `return kv.psaBestellungLoeschen(id)`) heritait
+ *  d'un corps de 10 439 caracteres et d'un `sSet(` qui n'etait pas le sien —
+ *  alors que le VRAI corps trace deja par `spure(...)`. Meme illusion pour
+ *  antraege.tauschUmsetzen, statistik.kostenmodellZuruecksetzen et les
+ *  facades de koordination, ln, notation, material, fuhrpark, kraftstoff.
+ *  Une accusation fausse est aussi grave qu'un defaut manque : on coupe
+ *  desormais chaque methode a SA propre fermeture (`  },` seul sur sa ligne,
+ *  ou la ligne elle-meme quand la methode tient sur une ligne).
+ *
+ *  Le n°158 clause ⑦ garde son detecteur large : il ne fait qu'INTERDIRE
+ *  d'ajouter, et sa liste BEKANNT couvre deja ces noms — un faux positif n'y
+ *  rougit rien. Ici on COMPTE la dette, donc on la compte juste. */
 function schreibtOhneSpur(src) {
-  const re = /^ {2}async ([A-Za-z0-9_]+)\(/gm;
-  const marks = []; let m;
-  while ((m = re.exec(src))) marks.push({ name: m[1], start: m.index });
+  const L = src.split("\n");
   const out = [];
-  for (let i = 0; i < marks.length; i++) {
-    const body = src.slice(marks[i].start, i + 1 < marks.length ? marks[i + 1].start : src.length);
-    if (/\bsSet\(/.test(body) && !/logEreignis\(|spure\(/.test(body)) out.push(marks[i].name);
+  for (let i = 0; i < L.length; i++) {
+    const m = /^ {2}async ([A-Za-z0-9_]+)\(/.exec(L[i]);
+    if (!m) continue;
+    let j = i;
+    if (!/\},\s*$/.test(L[i]))
+      for (j = i + 1; j < L.length && !/^ {2}\},?\s*$/.test(L[j]); j++);
+    const body = L.slice(i, Math.min(j, L.length - 1) + 1).join("\n");
+    if (/\bsSet\(/.test(body) && !/logEreignis\(|spure\(/.test(body)) out.push(m[1]);
   }
   return [...new Set(out)];
 }
@@ -99,25 +133,52 @@ describe("SPUR · le balayage lui-meme", () => {
 //  A10 · ORPHELINS ET CASCADES — ce qui DETRUIT sans temoin.
 // ------------------------------------------------------------
 describe("SPUR · A10 — une suppression sans proces verbal", () => {
-  it.fails("DEFAUT — des SUPPRESSIONS effacent des donnees sans une ligne au Verlauf", () => {
+  // 03.09.2026 — REPARE. Mesure d'origine (02.09) : QUINZE suppressions
+  // effacaient des donnees sans une ligne au Verlauf —
+  //   fuhrpark.zuordnungPeriodeLoeschen / ereignisLoeschen / kfzKostenLoeschen
+  //   / versicherungLoeschen / fahrzeugDokumentLoeschen,
+  //   koordination.zielLoeschen / berichtLoeschen,
+  //   kraftstoff.tankbelegDirektLoeschen, ln.entfernen,
+  //   material.bewegungLoeschen / bewegungenLeeren,
+  //   notation.bewertungZuruecknehmen / stellungnahmeLoeschen,
+  //   notifications.zurueckziehen / zurueckziehenAlle.
+  // Chacune relit desormais l'objet AVANT de l'effacer et le nomme au journal
+  // universel (n°129 : « la suppression nomme son objet » ; n°158 : une
+  // ecriture qui ne laisse rien derriere elle n'a pas eu lieu). Trois modules
+  // muets — ln, notifications, fuhrpark — ont recu leur helper `spure`.
+  // Le seizieme nom de la liste du 02.09, verwaltung.psaBestellungLoeschen,
+  // n'etait PAS un defaut : sa trace existait, c'est le detecteur qui lisait
+  // la queue du fichier (voir schreibtOhneSpur ci-dessus).
+  it("REPARE — aucune SUPPRESSION n'efface plus de donnees sans une ligne au Verlauf", () => {
     const detruit = platt().filter((n) =>
       /(loeschen|entfernen|leeren|zuruecknehmen|zurueckziehen|storn)/i.test(n.split(".")[1]));
     // Le cahier §1 : « chaque operation doit apparaitre dans un Verlauf
     // clair ». Une suppression est l'operation qu'on relit le plus tard,
-    // quand plus personne ne se souvient. Elles sont muettes.
+    // quand plus personne ne se souvient.
     expect(detruit, `suppressions muettes : ${detruit.join(", ")}`).toEqual([]);
   });
 
-  it.fails("DEFAUT — fuhrpark.loeschen detruit SEPT collections liees au vehicule sans trace ni inventaire", () => {
+  // 03.09.2026 — SAIN, et la mesure est corrigee. Le scenario denonce le
+  // 02.09 n'existe plus : `fuhrpark.loeschen` relit le vehicule, COMPTE ce que
+  // la cascade emporte (`geloescht`) et l'ecrit au Verlauf sous
+  // `fahrzeug_geloescht`. Le banc, lui, lisait la mauvaise fonction : il
+  // cherchait « async loeschen(id) { » et tombait sur la FACADE
+  // (`return kv.loeschen(id)`), la vraie signature etant `loeschen(id, akteur)`.
+  // On vise desormais l'implementation kv, celle qui ecrit.
+  it("SAIN — fuhrpark.loeschen inventorie les SEPT collections qu'il emporte et le dit au Verlauf", () => {
     const SRC = NETT(readFileSync(`${MODULE_DIR}fuhrpark/repository.js`, "utf8"));
-    const corps = SRC.slice(SRC.indexOf("  async loeschen(id) {"));
+    const start = SRC.search(/^ {2}async loeschen\(id, akteur\) \{/m);
+    expect(start, "l'implementation kv de fuhrpark.loeschen est introuvable").toBeGreaterThan(-1);
+    const corps = SRC.slice(start);
     const bis = corps.slice(0, corps.indexOf("\n  },") + 4);
     // Ce que la fonction emporte : zuordnungen, ereignisse, kfzKosten,
     // versicherungen, dokumente, protokolle — et le vehicule.
     for (const feld of ["zuordnungen", "ereignisse", "kfzKosten", "versicherungen", "dokumente", "protokolle"])
       expect(bis, `la cascade emporte ${feld}`).toContain(feld);
-    // n°129 : « la suppression nomme son objet ». Ici, rien n'est nomme.
+    // n°129 : « la suppression nomme son objet » — l'inventaire est compte
+    // AVANT l'ecriture, puis passe au journal.
     expect(bis, "fuhrpark.loeschen n'ecrit aucune entree de Verlauf").toContain("logEreignis");
+    expect(bis, "…et l'inventaire de la cascade n'est pas joint").toContain("details: { geloescht }");
   });
 });
 
@@ -125,6 +186,27 @@ describe("SPUR · A10 — une suppression sans proces verbal", () => {
 //  A13 · LA TRACE — ce qui DECIDE sans temoin.
 // ------------------------------------------------------------
 describe("SPUR · A13 — une decision sans temoin", () => {
+  // 03.09.2026 — DETTE ENCORE DEBOUT, et desormais NOMMEE au lieu d'etre
+  // comptee. Apres correction du detecteur (antraege.tauschUmsetzen et
+  // statistik.kostenmodellZuruecksetzen etaient des faux positifs de queue de
+  // fichier), il reste DIX-HUIT decisions muettes, toutes verifiees sur la
+  // source, dans leur propre corps :
+  //   dateien.statusSetzen · fuhrpark.fuehrerscheinSetzen ·
+  //   fuhrpark.panneStatusSetzen · koordination.todoStatus ·
+  //   koordination.zielStatus · kraftstoff.belegPruefen ·
+  //   kraftstoff.lohnabzugBestaetigen · kraftstoff.lohnabzugAblehnen ·
+  //   kraftstoff.aufrechnungFreischalten · lohn.konfigSetzen ·
+  //   material.vorschlagEntscheiden · material.qrEinzelKategorieSetzen ·
+  //   material.rueckgabeEntscheiden · notation.stellungnahmeStatus ·
+  //   notifications._setStatus · notifications._setStatusErstmals ·
+  //   verwaltung.medizinischOeffnen · verwaltung.funktionenSetzen.
+  // QUATRE d'entre elles touchent a l'ARGENT (belegPruefen, lohnabzug-
+  // Bestaetigen, lohnabzugAblehnen, aufrechnungFreischalten : une retenue sur
+  // salaire) et DEUX sont les helpers PRIVES du statut lu/accuse d'une
+  // notification (`_setStatus`, `_setStatusErstmals`) — le n°158 tranche pour
+  // eux que la trace se pose chez leurs appelants, pas chez eux ; les tracer
+  // ici ecrirait une ligne de Verlauf par cloche LUE. Question posee a
+  // Wilfrid le 03.09 ; tant qu'elle n'est pas tranchee, la preuve reste.
   it.fails("DEFAUT — des DECISIONS (fermer un mois, trancher une faute, arreter un modele de couts) sont muettes", () => {
     const entscheidet = platt().filter((n) =>
       /(entscheiden|schliessen|oeffnen|pruefen|freigeb|freischalt|ablehn|bestaetig|status|setzen|Setzen)/i

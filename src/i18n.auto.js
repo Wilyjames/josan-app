@@ -1,6 +1,27 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Selbstkontrolle: AZK-Kette unterbrochen — bitte melden.": "Autocontrôle : la chaîne AZK est rompue — merci de le signaler.",
+    // 03.09.2026 — deuxieme passe : le francais de l ecran de connexion rejoint
+    // le dictionnaire genere (la garde y lit depuis que la dette nommee est payee),
+    // et les phrases neuves ecrites cette nuit par les agents.
+    "Dein Konto ist in Ordnung — nur die Verbindung fehlt. Bitte Internet prüfen und erneut versuchen.": "Ton compte est en ordre — seule la connexion manque. Vérifie Internet et réessaie.",
+    "E-Mail oder Passwort falsch.": "E-mail ou mot de passe incorrect.",
+    "Bitte zuerst deine E-Mail eingeben.": "Saisissez d'abord votre e-mail.",
+    "Falls ein Konto existiert, wurde eine E-Mail zum Zurücksetzen gesendet.": "Si un compte existe, un e-mail de réinitialisation a été envoyé.",
+    "Passwort: mindestens 6 Zeichen.": "Mot de passe : 6 caractères au minimum.",
+    "Passwort gesetzt. Bitte melde dich jetzt mit deinem neuen Passwort an.": "Mot de passe enregistré. Connectez-vous avec le nouveau mot de passe.",
+    "Passwort verbergen": "Masquer le mot de passe",
+    "Profil wird geladen …": "Chargement du profil …",
+    "Keine Verbindung zum Server": "Pas de connexion au serveur",
+    "Erneut versuchen": "Réessayer",
+    "Konto noch nicht freigeschaltet": "Compte pas encore activé",
+    "Dieses Konto ist noch keiner Rolle zugeordnet. Bitte wende dich an die Disposition.": "Ce compte n'est rattaché à aucun rôle. Adressez-vous à l'exploitation.",
+    "Willkommen zurück.": "Bienvenue.",
+    "Planung · Sicherheit · Team — alles im Blick.": "Planification · Sécurité · Équipe — tout d'un coup d'œil.",
+    "Passwort vergessen?": "Mot de passe oublié ?",
+    "Anmeldung mit E-Mail und Passwort.": "Connexion par e-mail et mot de passe.",
+    "Selbstkontrolle: Zeilensumme und Zähler weichen ab — bitte melden.": "Autocontrôle : la somme de la ligne et le compteur divergent — merci de le signaler.",
     // n°408, le reste (03.09) — le refus de « Neue Periode » nomme la période
     // quand le permis meurt PENDANT elle, et non avant qu'elle commence.
     "innerhalb der Periode": "pendant la période",
@@ -4598,6 +4619,30 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Selbstkontrolle: AZK-Kette unterbrochen — bitte melden.": "Self-check: the AZK chain is broken — please report.",
+    // 03.09.2026 — deuxieme passe : le francais de l ecran de connexion rejoint
+    // le dictionnaire genere (la garde y lit depuis que la dette nommee est payee),
+    // et les phrases neuves ecrites cette nuit par les agents.
+    "Selbstkontrolle: Zeilensumme und Zähler weichen ab — bitte melden.": "Self-check: row total and counter disagree — please report.",
+    // 03.09.2026 — les 16 phrases de l ecran de connexion (AuthGate) que le fr
+    // portait seul depuis le 02.09 : la seule surface vue AVANT d ouvrir l app
+    // parlait allemand a cinq des six langues de la maison.
+    "E-Mail oder Passwort falsch.": "Wrong e-mail or password.",
+    "Dein Konto ist in Ordnung — nur die Verbindung fehlt. Bitte Internet prüfen und erneut versuchen.": "Your account is fine — only the connection is missing. Please check your internet and try again.",
+    "Bitte zuerst deine E-Mail eingeben.": "Please enter your e-mail first.",
+    "Falls ein Konto existiert, wurde eine E-Mail zum Zurücksetzen gesendet.": "If an account exists, a reset e-mail has been sent.",
+    "Passwort: mindestens 6 Zeichen.": "Password: at least 6 characters.",
+    "Passwort gesetzt. Bitte melde dich jetzt mit deinem neuen Passwort an.": "Password set. Please sign in now with your new password.",
+    "Passwort verbergen": "Hide password",
+    "Profil wird geladen …": "Loading profile …",
+    "Keine Verbindung zum Server": "No connection to the server",
+    "Erneut versuchen": "Try again",
+    "Konto noch nicht freigeschaltet": "Account not activated yet",
+    "Dieses Konto ist noch keiner Rolle zugeordnet. Bitte wende dich an die Disposition.": "This account has not been assigned a role yet. Please contact Dispatch.",
+    "Willkommen zurück.": "Welcome back.",
+    "Planung · Sicherheit · Team — alles im Blick.": "Planning · Safety · Team — all at a glance.",
+    "Passwort vergessen?": "Forgot password?",
+    "Anmeldung mit E-Mail und Passwort.": "Sign in with e-mail and password.",
     // n°408, le reste (03.09) — le refus de « Neue Periode » nomme la période
     // quand le permis meurt PENDANT elle, et non avant qu'elle commence.
     "innerhalb der Periode": "within the period",
@@ -9194,6 +9239,30 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Selbstkontrolle: AZK-Kette unterbrochen — bitte melden.": "Öz denetim: AZK zinciri kopmuş — lütfen bildir.",
+    // 03.09.2026 — deuxieme passe : le francais de l ecran de connexion rejoint
+    // le dictionnaire genere (la garde y lit depuis que la dette nommee est payee),
+    // et les phrases neuves ecrites cette nuit par les agents.
+    "Selbstkontrolle: Zeilensumme und Zähler weichen ab — bitte melden.": "Öz denetim: satır toplamı ile sayaç uyuşmuyor — lütfen bildir.",
+    // 03.09.2026 — les 16 phrases de l ecran de connexion (AuthGate) que le fr
+    // portait seul depuis le 02.09 : la seule surface vue AVANT d ouvrir l app
+    // parlait allemand a cinq des six langues de la maison.
+    "E-Mail oder Passwort falsch.": "E-posta veya şifre yanlış.",
+    "Dein Konto ist in Ordnung — nur die Verbindung fehlt. Bitte Internet prüfen und erneut versuchen.": "Hesabın yolunda — sadece bağlantı yok. Lütfen internetini kontrol edip tekrar dene.",
+    "Bitte zuerst deine E-Mail eingeben.": "Lütfen önce e-posta adresini gir.",
+    "Falls ein Konto existiert, wurde eine E-Mail zum Zurücksetzen gesendet.": "Bir hesap varsa, sıfırlama e-postası gönderildi.",
+    "Passwort: mindestens 6 Zeichen.": "Şifre: en az 6 karakter.",
+    "Passwort gesetzt. Bitte melde dich jetzt mit deinem neuen Passwort an.": "Şifre belirlendi. Lütfen şimdi yeni şifrenle giriş yap.",
+    "Passwort verbergen": "Şifreyi gizle",
+    "Profil wird geladen …": "Profil yükleniyor …",
+    "Keine Verbindung zum Server": "Sunucuya bağlantı yok",
+    "Erneut versuchen": "Tekrar dene",
+    "Konto noch nicht freigeschaltet": "Hesap henüz etkinleştirilmedi",
+    "Dieses Konto ist noch keiner Rolle zugeordnet. Bitte wende dich an die Disposition.": "Bu hesaba henüz bir rol atanmadı. Lütfen Sevkiyat ile iletişime geç.",
+    "Willkommen zurück.": "Tekrar hoş geldin.",
+    "Planung · Sicherheit · Team — alles im Blick.": "Planlama · Güvenlik · Ekip — hepsi tek bakışta.",
+    "Passwort vergessen?": "Şifreni mi unuttun?",
+    "Anmeldung mit E-Mail und Passwort.": "E-posta ve şifre ile giriş.",
     // n°408, le reste (03.09) — le refus de « Neue Periode » nomme la période
     // quand le permis meurt PENDANT elle, et non avant qu'elle commence.
     "innerhalb der Periode": "dönem içinde",
@@ -13790,6 +13859,30 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Selbstkontrolle: AZK-Kette unterbrochen — bitte melden.": "Samokontrola: łańcuch AZK jest przerwany — zgłoś to.",
+    // 03.09.2026 — deuxieme passe : le francais de l ecran de connexion rejoint
+    // le dictionnaire genere (la garde y lit depuis que la dette nommee est payee),
+    // et les phrases neuves ecrites cette nuit par les agents.
+    "Selbstkontrolle: Zeilensumme und Zähler weichen ab — bitte melden.": "Samokontrola: suma wiersza i licznik są rozbieżne — zgłoś to.",
+    // 03.09.2026 — les 16 phrases de l ecran de connexion (AuthGate) que le fr
+    // portait seul depuis le 02.09 : la seule surface vue AVANT d ouvrir l app
+    // parlait allemand a cinq des six langues de la maison.
+    "E-Mail oder Passwort falsch.": "Nieprawidłowy e-mail lub hasło.",
+    "Dein Konto ist in Ordnung — nur die Verbindung fehlt. Bitte Internet prüfen und erneut versuchen.": "Twoje konto jest w porządku — brakuje tylko połączenia. Sprawdź internet i spróbuj ponownie.",
+    "Bitte zuerst deine E-Mail eingeben.": "Najpierw podaj swój e-mail.",
+    "Falls ein Konto existiert, wurde eine E-Mail zum Zurücksetzen gesendet.": "Jeśli konto istnieje, wysłaliśmy e-mail do zresetowania hasła.",
+    "Passwort: mindestens 6 Zeichen.": "Hasło: co najmniej 6 znaków.",
+    "Passwort gesetzt. Bitte melde dich jetzt mit deinem neuen Passwort an.": "Hasło ustawione. Zaloguj się teraz nowym hasłem.",
+    "Passwort verbergen": "Ukryj hasło",
+    "Profil wird geladen …": "Ładowanie profilu …",
+    "Keine Verbindung zum Server": "Brak połączenia z serwerem",
+    "Erneut versuchen": "Spróbuj ponownie",
+    "Konto noch nicht freigeschaltet": "Konto jeszcze nieaktywowane",
+    "Dieses Konto ist noch keiner Rolle zugeordnet. Bitte wende dich an die Disposition.": "To konto nie ma jeszcze przypisanej roli. Skontaktuj się z Dyspozycją.",
+    "Willkommen zurück.": "Witaj ponownie.",
+    "Planung · Sicherheit · Team — alles im Blick.": "Planowanie · Bezpieczeństwo · Zespół — wszystko na widoku.",
+    "Passwort vergessen?": "Nie pamiętasz hasła?",
+    "Anmeldung mit E-Mail und Passwort.": "Logowanie za pomocą e-maila i hasła.",
     // n°408, le reste (03.09) — le refus de « Neue Periode » nomme la période
     // quand le permis meurt PENDANT elle, et non avant qu'elle commence.
     "innerhalb der Periode": "w okresie",
@@ -18386,6 +18479,30 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Selbstkontrolle: AZK-Kette unterbrochen — bitte melden.": "Autocontrol: lanțul AZK este întrerupt — te rugăm să raportezi.",
+    // 03.09.2026 — deuxieme passe : le francais de l ecran de connexion rejoint
+    // le dictionnaire genere (la garde y lit depuis que la dette nommee est payee),
+    // et les phrases neuves ecrites cette nuit par les agents.
+    "Selbstkontrolle: Zeilensumme und Zähler weichen ab — bitte melden.": "Autocontrol: suma rândului și contorul diferă — te rugăm să raportezi.",
+    // 03.09.2026 — les 16 phrases de l ecran de connexion (AuthGate) que le fr
+    // portait seul depuis le 02.09 : la seule surface vue AVANT d ouvrir l app
+    // parlait allemand a cinq des six langues de la maison.
+    "E-Mail oder Passwort falsch.": "E-mail sau parolă greșită.",
+    "Dein Konto ist in Ordnung — nur die Verbindung fehlt. Bitte Internet prüfen und erneut versuchen.": "Contul tău este în regulă — lipsește doar conexiunea. Verifică internetul și încearcă din nou.",
+    "Bitte zuerst deine E-Mail eingeben.": "Te rugăm să introduci mai întâi e-mailul.",
+    "Falls ein Konto existiert, wurde eine E-Mail zum Zurücksetzen gesendet.": "Dacă există un cont, a fost trimis un e-mail de resetare.",
+    "Passwort: mindestens 6 Zeichen.": "Parolă: cel puțin 6 caractere.",
+    "Passwort gesetzt. Bitte melde dich jetzt mit deinem neuen Passwort an.": "Parolă setată. Te rugăm să te conectezi acum cu noua parolă.",
+    "Passwort verbergen": "Ascunde parola",
+    "Profil wird geladen …": "Se încarcă profilul …",
+    "Keine Verbindung zum Server": "Fără conexiune la server",
+    "Erneut versuchen": "Încearcă din nou",
+    "Konto noch nicht freigeschaltet": "Cont încă neactivat",
+    "Dieses Konto ist noch keiner Rolle zugeordnet. Bitte wende dich an die Disposition.": "Acest cont nu are încă un rol atribuit. Te rugăm să contactezi Dispeceratul.",
+    "Willkommen zurück.": "Bine ai revenit.",
+    "Planung · Sicherheit · Team — alles im Blick.": "Planificare · Siguranță · Echipă — totul la vedere.",
+    "Passwort vergessen?": "Ai uitat parola?",
+    "Anmeldung mit E-Mail und Passwort.": "Autentificare cu e-mail și parolă.",
     // n°408, le reste (03.09) — le refus de « Neue Periode » nomme la période
     // quand le permis meurt PENDANT elle, et non avant qu'elle commence.
     "innerhalb der Periode": "în cadrul perioadei",

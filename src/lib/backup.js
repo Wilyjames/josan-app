@@ -25,9 +25,20 @@
 //   · la restauration REND l'état de la photo : ce qui est né après part,
 //     les blobs s'écrivent avant leurs index, et une restauration coupée dit
 //     où elle s'est arrêtée (SPEICHER ⑭⑯, R26 ⒢⒣⒤⒥).
+//
+//  03.09.2026 — LE BANC R26 REJOUÉ : DEUX DES DIX N'ÉTAIENT PAS REFERMÉS.
+//   · « la plus pleine reste » se mesurait sur le NOMBRE de clés non nulles —
+//     or un reset écrit des formes VIDES, jamais `null` : la photo du vide
+//     comptait plus de clés que la pleine (16 → 72) et gagnait quand même.
+//     La comparaison pèse désormais le CONTENU (R26 ⒜⒝⒞) ;
+//   · l'effacement des protocoles laissait sa trace sur l'écran d'AUDIT et
+//     rien sur l'écran du JOURNAL qu'il venait de vider (R26 ⒬).
 // ============================================================
 import { sGet, sSet, DEMO, istGlobalDemo } from "./storage.js";
 import { logEreignis } from "./verlauf.js";
+// R25 (03.09) : la clé photo d'un accès Disposition — la règle vit dans
+// roles.js, on ne la ré-écrit pas ici.
+import { dpAvatarId } from "./roles.js";
 
 // Sidecars state:* connus (miroir des *_KEY des modules). Un state:* inconnu
 // (nouveau module) n'est pas perdu : sammleBackup complète avec plan:* + app:*.
@@ -174,6 +185,20 @@ export async function sammleBackup() {
     const v = await sGet("foto:" + m.id, null);
     if (v != null) keys["foto:" + m.id] = v;
   }
+  // R25 (03.09.2026, agents) — MÊME TROU QUE DANS LA PHOTOGRAPHIE DE LA DÉMO :
+  //  sous `foto:` vivent DEUX familles, les Mitarbeiter (`foto:<ma.id>`,
+  //  ci-dessus) et les accès Disposition (`foto:` + `dpAvatarId(email)`, qui
+  //  rend `d:<email>`). Seule la première était emportée : une restauration
+  //  rendait toute la Disposition sans vignette, sans qu'aucun message ne le
+  //  dise. `state:dispoprofiles` (déjà dans `keys`, via STATE_KEYS) est leur
+  //  index — l'écran Disposition y inscrit chaque accès dès l'entrée
+  //  (roles.js `dispoEintragFaellig`), et la photo ne se téléverse que depuis
+  //  KontoView, donc après cette inscription.
+  for (const em of Object.keys(keys["state:dispoprofiles"] || {})) {
+    const k = "foto:" + dpAvatarId(em);
+    const v = await sGet(k, null);
+    if (v != null) keys[k] = v;
+  }
 
   const nichtLeer = Object.entries(keys).filter(([, v]) => v != null);
   return {
@@ -217,15 +242,43 @@ export async function backupHerunterladen() {
 //  Le geste rejoué (le navigateur rame, l'admin reclique) photographiait
 //  l'app DÉJÀ VIDÉE par-dessus la seule photo récupérable, et la
 //  restauration rendait ensuite une app vide en affichant un succès. On
-//  compare ce que la photo neuve PORTE (`schluessel`, les clés non vides) à
-//  ce que la photo en place porte : la plus pleine reste. Rend la photo qui
-//  fait foi, et dit si elle est neuve.
+//  compare ce que la photo neuve PORTE à ce que la photo en place porte :
+//  la plus pleine reste. Rend la photo qui fait foi, et dit si elle est neuve.
+//
+//  03.09.2026, agents (R26 ⒜⒝⒞) — LA MESURE COMPTAIT LES BOÎTES, PAS LEUR
+//  CONTENU. Ce qui est remplacé : la comparaison sur `schluessel`, « les clés
+//  non nulles » — écrite le 02.09 dans ce même bloc. Or une remise à zéro
+//  n'écrit JAMAIS `null` : elle écrit la FORME VIDE (`[]`, `{}`,
+//  `{ inventar: [], qrEinzelKategorien: {}, … }`, cf. RESET_DEFAULTS et
+//  LEER_WERT), et ces formes-là comptent comme des clés pleines. Mesuré sur
+//  le jeu du banc R26 : `schluessel` passe de **16 avant à 72 après un
+//  Werksreset** et de **16 à 55 après `dashboardsZuruecksetzen`** — la photo
+//  du vide gagnait donc TOUJOURS, et le filet du second clic était exactement
+//  aussi troué qu'avant la décision. On pèse désormais les FEUILLES : un
+//  magasin vide pèse 0 quelle que soit sa forme.
 // ============================================================
+/** Le poids réel d'une valeur : le nombre de feuilles qu'elle porte.
+ *  `[]`, `{}`, `null` et `{ a: [], b: {} }` pèsent 0 ; un blob (une longue
+ *  chaîne base64) pèse 1 comme n'importe quelle autre feuille — on compare
+ *  des photos entre elles, pas des octets. */
+function inhaltsGewicht(v, tiefe = 0) {
+  if (v == null) return 0;
+  if (tiefe > 12) return 1;                       // garde-fou de profondeur
+  if (Array.isArray(v)) { let n = 0; for (const x of v) n += inhaltsGewicht(x, tiefe + 1); return n; }
+  if (typeof v === "object") { let n = 0; for (const x of Object.values(v)) n += inhaltsGewicht(x, tiefe + 1); return n; }
+  return 1;
+}
+
+/** Ce qu'une photo porte vraiment. `-1` pour ce qui n'est pas une photo. */
+export function backupGewicht(bk) {
+  return (bk && typeof bk === "object" && !Array.isArray(bk)) ? inhaltsGewicht(bk.keys, 1) : -1;
+}
+
 export async function sicherungAblegen(key, neu) {
   const alt = await sGet(key, null);
-  const altN = alt && typeof alt === "object" ? (+alt.schluessel || 0) : -1;
-  const neuN = +neu.schluessel || 0;
-  if (alt && altN > neuN) return { backup: alt, neu: false, behalten: true };
+  const altG = backupGewicht(alt);
+  const neuG = backupGewicht(neu);
+  if (alt && altG > neuG) return { backup: alt, neu: false, behalten: true };
   await sSet(key, neu);
   return { backup: neu, neu: true, behalten: false };
 }
@@ -337,7 +390,9 @@ export async function letztesResetBackupWiederherstellen() {
  * commentaire décrivait celle d'une autre fonction — et n'écrivait rien
  * nulle part. Elle photographie d'abord (même filet que la remise à zéro,
  * même règle : une photo du vide n'écrase pas une photo pleine), et laisse
- * une entrée d'audit, la seule qui reste après le vidage. */
+ * une entrée d'audit, la seule qui reste après le vidage.
+ * R26 ⒬ (03.09) : …et l'acte d'effacement OUVRE le journal neuf, comme le
+ * Werksreset ouvre le sien (modules/demo/global.js, « l'acte fondateur »). */
 export async function adminProtokolleLoeschen({ wer, grund } = {}) {
   const { backup, behalten } = await sicherungAblegen(AUTO_RESET_BACKUP_KEY, await sammleBackup());
   // Q48 · 02.09.2026 — décision de Wilfrid, les 245 : l'AUDIT DES REMISES À
@@ -357,6 +412,20 @@ export async function adminProtokolleLoeschen({ wer, grund } = {}) {
     grund: String(grund || "").trim() || null, ts: new Date().toISOString(), backupAm: backup.erstelltAm,
     ...(behalten ? { backupBehalten: true } : {}) };
   await sSet(ADMIN_RESET_AUDIT_KEY, [...auditVorher, eintrag]);
+  // R26 ⒬ · 03.09.2026, agents — L'EFFACEMENT DU JOURNAL ÉTAIT MUET.
+  //  Mesuré : après `adminProtokolleLoeschen()`, `state:eventlog` vaut `[]` et
+  //  l'écran d'historique s'ouvre VIDE ET INNOCENT — rien n'y dit que
+  //  quelqu'un vient de l'effacer, ni qui, ni quand. L'audit ci-dessus vit sur
+  //  un AUTRE écran (`state:admin_reset_audit`) : celui qui ouvre le Verlauf
+  //  ne le voit pas. Le Werksreset, lui, écrit son acte fondateur juste après
+  //  son ménage. Même geste ici : la PREMIÈRE entrée du journal neuf est celle
+  //  de son effacement. RESET-SEPTEMBER.md : « un journal qu'on efface ne
+  //  prouve plus rien ». Écrit APRÈS le vidage, sinon il partirait avec.
+  try {
+    await logEreignis({ domaene: "system", aktion: "protokolle_geloescht", akteur: wer,
+      grund: eintrag.grund, ref: ADMIN_RESET_AUDIT_KEY,
+      details: { backup: AUTO_RESET_BACKUP_KEY, backupAm: backup.erstelltAm, backupBehalten: !!behalten } });
+  } catch { /* best effort — l'entrée d'audit ci-dessus reste la preuve */ }
   return { geloescht: true, eintrag };
 }
 

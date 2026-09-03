@@ -41,6 +41,13 @@ export const istTeamModus=()=>typeof window!=="undefined"&&!!window.storage;
 /** "team" | "lokal" — à appeler, jamais à capturer dans une constante. */
 export const modus=()=>istTeamModus()?"team":"lokal";
 export const MEM={};
+// 03.09.2026, agents — « apres une collision, la premiere lecture tombee
+// ressert la valeur que le serveur a REFUSEE » (banc speicher-warteschlange).
+// `MEM[key]` est pose AVANT le reseau, et `sGet` le sert avant le miroir des
+// que la lecture tombe : un taux que le serveur avait rejete devenait le taux
+// affiche, et celui sur lequel on decide. Ce que le serveur a dit non ne reste
+// donc pas en memoire : on remet exactement ce qui y etait avant la tentative.
+function memZurueck(key,gabEs,vorher){if(gabEs)MEM[key]=vorher;else delete MEM[key];}
 // Mode DÉMO : tout se passe en mémoire — aucune lecture/écriture vers Supabase.
 export let DEMO=false;
 // 02.09.2026, agents — « ce qui est saisi en mode DEMO ressort d'une lecture
@@ -287,6 +294,7 @@ export async function sSet(rohKey,val){const key=echteKey(rohKey);
     // l'écriture de l'autre onglet.
     ausstandMerken(key,JSON.stringify(val),"kollision");
     const k=new Error("Kollision (veraltet): "+key);k.kollision=true;throw k;}
+  const memGab=Object.prototype.hasOwnProperty.call(MEM,key),memVorher=MEM[key];
   MEM[key]=val;
   if(DEMO)DEMO_GESCHRIEBEN.add(key);   // Wortlaut 68 : la démo s'oublie à sa sortie
   try{ if(schreibBeobachter) schreibBeobachter(rohKey); }catch{ /* témoin */ }
@@ -305,6 +313,10 @@ export async function sSet(rohKey,val){const key=echteKey(rohKey);
       // écriture : surtout ne pas mettre en file (on réécrirait l'état périmé).
       // On oublie la version et on remonte — sSeriell rejoue la mutation
       // entière sur l'état frais.
+      // 03.09.2026, agents — la valeur REFUSEE sort de `MEM` (voir `memZurueck`).
+      // Ligne separee a dessein : la phrase suivante est epinglee mot pour mot
+      // par un banc voisin (agenten-speicher-kollision, ⑥ SOURCE).
+      if(istKollision(e))memZurueck(key,memGab,memVorher);
       if(istKollision(e)){versionen.delete(key);nachKollision.add(key);throw e;}
       // n°339 — SESSION MORTE ≠ TUNNEL. La file d'attente ci-dessous promet
       // « rien n'est perdu, ils sont envoyés automatiquement » : c'est vrai
@@ -343,14 +355,38 @@ export async function sSet(rohKey,val){const key=echteKey(rohKey);
       // document sans fichier derrière. Ce qui ne peut pas attendre ne fait
       // pas semblant : l'appelant reçoit l'erreur, et n'écrit pas la suite.
       if(SPIEGEL_AUS(key)){console.warn("[storage] Datei nicht gesendet — kann nicht warten:",key);throw e;}
+      // 03.09.2026, agents — LA SAISIE PART EN FILE AVEC LA VERSION QU'ELLE A
+      // LUE. Sans elle, le rejeu ecrasait sans condition ce qu'un AUTRE avait
+      // fait enregistrer pendant la coupure (banc speicher-warteschlange ③).
+      // C'est la version d'AVANT la coupure qui compte, pas celle qu'une
+      // lecture d'apres aurait rafraichie : elle voyage donc avec l'entree.
       ausstandMerken(key,json,tot?"sitzung":verweigert?"verweigert":"netz");
+      const gemerkt=ausstandErwartungMerken(key,versionen.get(key));
       spiegel(key,json);   // l'écran garde ce que l'utilisateur vient de saisir
       // Le refus définitif est ANNONCÉ, après la mise en file : rien n'est
       // perdu, mais l'écran ne dira pas « enregistré » pour un « non » ferme.
       if(verweigert){meldeSchreiben(key);throw e;}
+      // 03.09.2026, agents — « la file annonce “en attente” ce qu'aucun
+      // rechargement ne retrouvera » (banc speicher-warteschlange ⑪). Quand le
+      // localStorage est plein, `ausstandSchreiben` gardait la copie memoire et
+      // se taisait : le bandeau comptait une saisie que la fermeture de l'app
+      // emportait. La promesse du P8 (« survivre au rechargement ») n'est plus
+      // tenue : on le dit a l'appelant, comme pour un binaire (n°416).
+      if(!gemerkt){console.warn("[storage] Warteschlange nicht auf der Platte — nur im Speicher:",key);meldeSchreiben(key);throw e;}
     }
     meldeSchreiben(key);return;}
-  try{localStorage.setItem(key,JSON.stringify(val));}catch{}
+  // 03.09.2026, agents — MODE LOKAL, DISQUE PLEIN : `sSet` se terminait sans
+  // erreur et la saisie n'existait NULLE PART (banc speicher-warteschlange ⑨) —
+  // `MEM` la garde, mais `sGet` en mode local ne le consulte jamais quand
+  // `localStorage.getItem` repond. Une ecriture qui n'ecrit rien le dit.
+  // Nuance mesuree le meme jour, et elle compte : SANS localStorage du tout
+  // (rendu serveur, banc sans DOM), `sGet` retombe deja sur `MEM` — la valeur
+  // est relisible, rien n'est perdu, il n'y a donc rien a annoncer. Ce qui se
+  // dit, c'est le disque qui EXISTE et qui REFUSE : la relecture rend alors le
+  // fallback, et personne d'autre ne le dirait.
+  if(typeof localStorage==="undefined"){meldeSchreiben(key);return;}
+  try{localStorage.setItem(key,JSON.stringify(val));}
+  catch(e){meldeSchreiben(key);throw e;}
   meldeSchreiben(key);}
 
 // ---------- FILE D'ATTENTE HORS LIGNE (P8) ----------
@@ -371,19 +407,41 @@ function ausstandLesen(){
   catch{ausstandCache={};}
   return ausstandCache;
 }
+// 03.09.2026, agents — LE DISQUE A-T-IL PRIS LA FILE ? Le quota plein etait
+// avale ici en silence, et `ausstehendeSchreibungen()` annoncait quand meme
+// « en attente » : la copie memoire ne survit ni au rechargement ni a la
+// fermeture, c'est-a-dire exactement les deux promesses du P8 ci-dessus.
+let ausstandAufPlatte=true;
 function ausstandSchreiben(o){
   ausstandCache=o;
-  try{localStorage.setItem(AUSSTAND_KEY,JSON.stringify(o));}
-  catch{/* quota : on garde au moins la copie mémoire */}
+  try{localStorage.setItem(AUSSTAND_KEY,JSON.stringify(o));ausstandAufPlatte=true;return true;}
+  catch{ausstandAufPlatte=false;return false;/* quota : on garde au moins la copie mémoire */}
 }
 function ausstandMerken(key,json,grund="netz"){
   // Les binaires ne passent pas par la file : un PDF de 4 Mo la ferait tomber
   // entière, et avec elle tout ce qui attendait.
-  if(SPIEGEL_AUS(key))return;
+  if(SPIEGEL_AUS(key))return true;
   const o={...ausstandLesen()};
   // n°404 : UNE entrée par clé, et la cause de la DERNIÈRE écriture fait foi.
   o[key]={json,ts:Date.now(),grund:HALTEGRUENDE.has(grund)?grund:"netz"};
-  ausstandSchreiben(o);
+  return ausstandSchreiben(o);
+}
+// 03.09.2026, agents — LA VERSION LUE VOYAGE AVEC LA SAISIE (`erw`), et le
+// rejeu l'oppose au serveur au lieu d'ecraser sans condition. Geste separe de
+// `ausstandMerken` a dessein : l'appel ci-dessus est epingle mot pour mot par
+// un banc voisin (n°404 ⑥ KETTE). Une entree d'avant ce jour n'a pas d'`erw` :
+// elle repart comme avant.
+function ausstandErwartungMerken(key,erwartung){
+  const o=ausstandLesen();
+  if(!o[key]||!erwartung||typeof erwartung!=="object")return ausstandAufPlatte;
+  return ausstandSchreiben({...o,[key]:{...o[key],
+    erw:{da:!!erwartung.da,v:erwartung.v==null?null:erwartung.v}}});
+}
+/** n°404/03.09 — changer la CAUSE d'une entrée sans toucher à sa valeur. */
+function ausstandGrundSetzen(key,grund){
+  const o=ausstandLesen();
+  if(!o[key])return;
+  ausstandSchreiben({...o,[key]:{...o[key],grund}});
 }
 /** n°404 — la reconfirmation est un GESTE, jamais un effet de bord : seule
  *  une entrée retenue pour session morte se libère, et c'est l'appelant
@@ -391,7 +449,12 @@ function ausstandMerken(key,json,grund="netz"){
 export function ausstandBestaetigen(key){
   const o=ausstandLesen();
   if(!o[key]||!HALTEGRUENDE.has(o[key].grund))return false;
-  ausstandSchreiben({...o,[key]:{...o[key],grund:"bestaetigt"}});
+  // 03.09.2026, agents — la reconfirmation EST le geste qui tranche. La version
+  // lue avant la coupure a fait son travail : elle a ARRETE le rejeu aveugle et
+  // fait revenir la personne sur sa saisie. La garder maintenant ferait refuser
+  // l'envoi en boucle, pour un geste que quelqu'un vient d'assumer.
+  const{erw,...ohneErwartung}=o[key];void erw;
+  ausstandSchreiben({...o,[key]:{...ohneErwartung,grund:"bestaetigt"}});
   return true;
 }
 function ausstandErledigt(key){
@@ -406,7 +469,10 @@ export function ausstehendeSchreibungen(){
   const o=ausstandLesen();
   // n°404 : une entrée sans `grund` vient d'avant — un tunnel, elle repart seule.
   return Object.entries(o).map(([key,v])=>({key,ts:v&&v.ts||null,
-    grund:(v&&v.grund)||"netz",wartetAufBestaetigung:!!(v&&HALTEGRUENDE.has(v.grund))}));
+    grund:(v&&v.grund)||"netz",wartetAufBestaetigung:!!(v&&HALTEGRUENDE.has(v.grund)),
+    // 03.09.2026, agents — ce qui n'a pas pu etre depose sur le disque ne
+    // survivra pas au rechargement : la file le dit au lieu de le taire.
+    nurImSpeicher:!ausstandAufPlatte}));
 }
 
 // 02.09.2026, agents — « ausstandSenden n'est pas réentrant : la même saisie
@@ -444,7 +510,14 @@ async function ausstandSendenIntern(){
     // part au premier `ausstandSenden` qui suit `ausstandBestaetigen(key)`.
     if(o[key]&&HALTEGRUENDE.has(o[key].grund)){zurueckgehalten++;continue;}
     try{
-      await window.storage.set(key,o[key].json,true);
+      // 03.09.2026, agents — LE REJEU PORTE LA VERSION LUE, PLUS UN BOOLEEN.
+      // `true` ne satisfaisait ni `erwartung.v != null` ni `erwartung.da`
+      // (supabase.js l.113) : l'envoi retombait sur l'`upsert` INCONDITIONNEL
+      // et effacait, sans un mot, le taux qu'un autre avait fait enregistrer
+      // pendant la coupure. Mesure : 18 lu, 20 saisi dans le tunnel, 19 accorde
+      // au bureau — au retour du reseau, le 19 disparaissait sous le 20.
+      // Une entree d'avant ce jour n'a pas d'`erw` : elle repart comme avant.
+      await window.storage.set(key,o[key].json,o[key].erw);
       sitzungWiederDa();       // ce chemin ne passe PAS par sSet : sans ceci, une
                                // file repartie laissait le garde armé, et la mort
                                // SUIVANTE ne se serait plus dite (trouvé au banc).
@@ -456,6 +529,13 @@ async function ausstandSendenIntern(){
       // signale UNE fois et on s'arrête ; la file reste entière et repartira
       // après reconnexion.
       if(istSitzungTot(e)){sitzungTotMelden();break;}
+      // 03.09.2026, agents — QUELQU'UN A ECRIT PENDANT LA COUPURE. Le serveur
+      // refuse notre saisie : la rejouer sans condition serait le defaut n°428
+      // en differe. Elle reste dans la file (rien n'est perdu), elle porte
+      // desormais son motif, et — comme au n°404 — elle attend un geste
+      // (`ausstandBestaetigen`) au lieu de repartir seule par-dessus l'autre.
+      if(istKollision(e)){ausstandGrundSetzen(key,"kollision");zurueckgehalten++;
+        console.warn("[storage] Kollision beim Nachsenden — wartet auf Bestaetigung:",key);continue;}
       /* toujours hors ligne : on garde, on réessaiera */
     }
   }

@@ -27,6 +27,15 @@
 //  heure SAISIE est la règle déjà écrite du module voisin (ln/klaerung.js
 //  l.186, colonne « mit Ist-Zeit ») : `von` ET `bis` présents.
 //
+//  03.09.2026 — RELECTURE R10, LA CHAÎNE REPRISE DE BOUT EN BOUT. Sur l'écran
+//  Durchführung elle est entière : `abschluss.js` l.232 lit `istZeiten[z.id]`,
+//  `DurchfuehrungBoard.jsx` l.180 lui passe la table `ist` que l'écran tient
+//  déjà en main, et `legacy/App.jsx` l.1734 la lui donne (`ist={props.ist}`).
+//  Les preuves ci-dessous sont vertes, aucune n'est restée `it.fails`.
+//  Reste UNE surface, mesurée ce soir : le Wochenplan porte SA propre Ampel
+//  §5.2 (App.jsx l.3529-3553) et celle-là juge encore le réel sur l'horaire du
+//  PLAN. Hors propriété de cet agent — la preuve reste DEBOUT, plus bas.
+//
 //  R10 · A2 (un chiffre suivi de bout en bout), A11 (l'argent), A15 (entrée 109).
 // ============================================================
 import { describe, it, expect } from "vitest";
@@ -72,6 +81,39 @@ describe("R10 · A2 — KETTE : d'où vient l'heure que l'Ampel regarde", () => 
     expect(src, "l'ancienne lecture du plan a bien disparu du calcul")
       .not.toContain('if (String(z.von || "").trim() && String(z.bis || "").trim()) g.mitZeit += 1;');
     expect(src).toContain("Ist-Zeiten fehlen");
+  });
+
+  // ------------------------------------------------------------
+  //  DÉFAUT — 03.09.2026, R10 · A2 : LA MÊME QUESTION, UNE SECONDE SURFACE.
+  //  La réparation du 02.09 s'arrête à l'écran Durchführung. Le Kasten du
+  //  Wochenplan porte SA propre Abschluss-Ampel §5.2 (« ✔ Vollständig »,
+  //  legacy/App.jsx l.3529-3553), et celle-là pose encore la question du RÉEL
+  //  à l'horaire du PLAN :
+  //      l.3535  const zeitOk=/…\d{1,2}[:.]\d{2}-\d{1,2}[:.]\d{2}…/.test(D.uhrzeit||"")
+  //      l.3540  zeitenErfasst:zeitOk
+  //  MESURÉ. Entrée : un jour PASSÉ, `D.uhrzeit = "07:00-15:00"`, des gens
+  //  `gemeldet`, et PAS UNE seule Ist-Zeit saisie (table `ist` vide).
+  //  Sortie actuelle : zeitOk = true ⇒ zeitenErfasst = true ⇒ Ampel VERTE,
+  //  « Schicht ist vollständig ». Sortie attendue (Q21, décision de Wilfrid
+  //  des 245) : le point ROUGE « Ist-Zeiten fehlen — die Schicht zählt sonst
+  //  0 Stunden ». La donnée manquante est à portée de main : `PlanEdit`
+  //  (l.2153) reçoit déjà la prop `ist`, et la clé est celle que la paie
+  //  emploie — `${week.tag}_${bi}_${d}_${pi}` (lib/woche.js l.335).
+  //  HORS PROPRIÉTÉ de cet agent (src/legacy/App.jsx n'est pas dénoncé par ce
+  //  banc et 41 agents y passent la même nuit) : la preuve reste DEBOUT et se
+  //  retournera le jour où ce chip ira lire le réel.
+  // ------------------------------------------------------------
+  it.fails("DÉFAUT — le chip §5.2 du Wochenplan juge encore le réel sur l'horaire du PLAN", () => {
+    const app = lies("../../../legacy/App.jsx");
+    expect(app, "le Kasten répond « Ist-Zeiten erfasst ? » avec le format de D.uhrzeit")
+      .not.toContain("zeitenErfasst:zeitOk");
+  });
+
+  it("…et pourtant le dossier RÉEL est déjà en main dans ce composant (SAIN)", () => {
+    const app = lies("../../../legacy/App.jsx");
+    // `PlanEdit` reçoit la table `ist` en prop — celle-là même que la paie relit.
+    expect(app).toMatch(/function PlanEdit\(\{[^}]*\bist\b/);
+    expect(app).toContain("lohnVoll(sd,e,e.date,ist&&ist[e.id])");
   });
 
   it("le constat sans heures réelles produit bien une ligne, avec les heures du plan (SAIN)", () => {

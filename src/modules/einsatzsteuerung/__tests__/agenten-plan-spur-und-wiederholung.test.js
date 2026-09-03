@@ -13,6 +13,17 @@
 //  la regle — c'est un test de CHAINE. Aucune phrase n'est paraphrasee : les
 //  bornes de decoupe sont des chaines litterales du fichier, et l'echec dit
 //  quel fragment manque.
+//
+//  OU EN EST CE BANC (03.09.2026). Il portait TROIS preuves debout, toutes
+//  retournees ce jour-la, dans App.jsx :
+//   · A13 — la corbeille de cellule (`delP`) ecrit desormais sa ligne
+//     `schicht_entfernt`, la meme que `setP` a vide, marquee
+//     `quelle:"zelle_geleert"` ;
+//   · A6 — retirer un nom relache sa clef de POSE (`zuweisNotifFreigeben`),
+//     reposer un nom relache sa clef de RETRAIT. Les deux registres
+//     `useRef(new Set())` ne sont plus des culs-de-sac.
+//  Les commentaires de chaque preuve gardent la mesure d'origine : c'est elle
+//  qui explique pourquoi le code a la forme qu'il a.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
@@ -44,21 +55,35 @@ describe("PLAN · A13 — la trace de ce qui est retire", () => {
     expect(m).toContain("folgen:imp.folgen");
   });
 
-  // ---- LE DEFAUT ------------------------------------------------------
-  // `delP` (App.jsx:3177) — la corbeille de la cellule :
+  // ---- LE DEFAUT, ET SA REPARATION -------------------------------------
+  // MESURE D'ORIGINE (02.09). `delP` (App.jsx:3177 d'alors) — la corbeille
+  // de la cellule :
   //     const delP=(bi,pi,d)=>{
   //       meldeEntfernt(bi,pi,d,week.blocks[bi]?.pers[pi]?.perDay[d]?.gemeldet);
   //       mut(w=>{ ... Object.assign(b.pers[pi].perDay[d],leereZelle()); ... });};
-  // Elle efface le nom, la fonction et l'identifiant. Elle n'ecrit AUCUNE
-  // ligne de Verlauf. `meldeEntfernt` n'en ecrit une que si la Bestaetigung
-  // etait « bestaetigt » ou « geaendert » — elle sort avant, sinon.
-  // Scenario : une cellule posee ce matin, pas encore confirmee, effacee par
-  // la corbeille l'apres-midi. Le nom disparait du plan et RIEN nulle part ne
-  // dit qui l'a retire, ni quand. Vider le meme champ a la main (setP avec
-  // une valeur vide) laisse, lui, sa ligne `schicht_entfernt`.
-  it.fails("DEFAUT — la corbeille de cellule (delP) efface un nom sans laisser de trace au Verlauf", () => {
+  // Elle effacait le nom, la fonction et l'identifiant. Elle n'ecrivait AUCUNE
+  // ligne de Verlauf. `meldeEntfernt` n'en ecrit une (`aus_schicht_entfernt`)
+  // que si la Bestaetigung valait « bestaetigt » ou « geaendert » — elle sort
+  // avant, sinon.
+  // Scenario mesure : une cellule posee ce matin, pas encore confirmee,
+  // effacee par la corbeille l'apres-midi. Le nom disparaissait du plan et
+  // RIEN nulle part ne disait qui l'avait retire, ni quand. Vider le meme
+  // champ a la main (setP avec une valeur vide) laissait, lui, sa ligne
+  // `schicht_entfernt`.
+  //
+  // REPARE le 03.09.2026 : `delP` ecrit la MEME ligne que `setP` — meme
+  // domaine, meme aktion, le nom retire en `vorher` — et `details.quelle`
+  // ("zelle_geleert") dit lequel des deux gestes l'a produite. Elle est
+  // ecrite sous la meme condition que la donnee (`!nurLesen`, comme `mut`),
+  // et detachee : le journal ne bloque jamais la corbeille.
+  it("REPARE — la corbeille de cellule (delP) ecrit son schicht_entfernt au Verlauf", () => {
     const del = corps("const delP=(bi,pi,d)=>{", "const addMat=(bi,d)=>");
     expect(del).toContain("logEreignis");
+    expect(del).toContain('aktion:"schicht_entfernt"');
+    expect(del, "le nom retire est la monnaie de la ligne (A13)").toContain("vorher:altName");
+    expect(del, "la corbeille se distingue du champ vide a la main").toContain('quelle:"zelle_geleert"');
+    expect(del, "le journal ne bloque pas le geste").toContain(".catch(()=>{})");
+    expect(del, "en lecture seule, ni donnee ni trace").toContain("!nurLesen");
   });
 });
 
@@ -68,30 +93,53 @@ describe("PLAN · A6 — la pose repetee et le registre qui ne s'efface jamais",
     expect(SRC).toContain("const entferntNotifiziert=useRef(new Set())");
   });
 
-  // ---- LE DEFAUT ------------------------------------------------------
-  // Les deux Sets sont remplis (`.add`) et interroges (`.has`) — jamais
-  // vides. Leur clef ne porte ni compteur ni horodatage :
+  // ---- LE DEFAUT, ET SA REPARATION -------------------------------------
+  // MESURE D'ORIGINE (02.09). Les deux Sets etaient remplis (`.add`) et
+  // interroges (`.has`) — jamais vides. Leur clef ne porte ni compteur ni
+  // horodatage :
   //     zuweis  : `${week.tag}:${bi}:${d}:${maId}`
   //     entfernt: `${week.tag}:${bi}:${d}:${pi}:${id}`
   // Scenario mesurable a l'ecran : Anna est posee lundi sur la cellule
   // (elle recoit « Neue Schicht zugewiesen »), l'Einsatzleiter la retire
   // (elle recoit « Aus Schicht entfernt »), puis la REPOSE sur la meme
-  // cellule le meme jour. La clef d'affectation est deja dans le registre :
-  // AUCUNE notification ne repart. Anna a ete prevenue qu'elle etait retiree,
-  // et jamais qu'elle etait de nouveau attendue — le Verlauf, lui, enregistre
-  // bien les trois gestes. La meme mecanique tait la deuxieme notification de
-  // retrait.
-  it.fails("DEFAUT — aucun des deux registres n'est jamais vide : une repose apres retrait ne previent plus personne", () => {
+  // cellule le meme jour. La clef d'affectation etait deja dans le registre :
+  // AUCUNE notification ne repartait. Anna avait ete prevenue qu'elle etait
+  // retiree, et jamais qu'elle etait de nouveau attendue — le Verlauf, lui,
+  // enregistrait bien les trois gestes. La meme mecanique taisait la deuxieme
+  // notification de retrait.
+  //
+  // REPARE le 03.09.2026, dans les deux sens :
+  //  · retirer un nom (setP a vide, ET la corbeille delP) RELACHE sa clef de
+  //    pose, via `zuweisNotifFreigeben`. Cette clef ignorant la ligne, elle
+  //    n'est rendue que si le nom ne tient plus aucune AUTRE ligne du meme
+  //    Kasten ce jour-la — la double pose de A6 ne rouvre pas la notification
+  //    de quelqu'un qui reste planifie ;
+  //  · reposer un nom RELACHE sa clef de retrait sur cette ligne (la clef
+  //    porte `pi`), pour que le deuxieme retrait parle.
+  // Le dedoublonnage subsiste — il protege toujours de la double frappe sur
+  // une cellule inchangee ; c'est la SORTIE de l'etat qui le remet a zero.
+  it("REPARE — retirer un nom rend sa clef de pose : la repose previent de nouveau", () => {
     expect(
       SRC.includes("zuweisNotifiziert.current.delete(")
       || SRC.includes("zuweisNotifiziert.current.clear()"),
     ).toBe(true);
+    // la liberation est branchee sur les DEUX chemins de retrait
+    const setP = corps("const setP=(bi,pi,d,f,v)=>{", "const delP=(bi,pi,d)=>{");
+    expect(setP, "setP a vide ne rend pas la clef").toContain("zuweisNotifFreigeben(bi,pi,d,e.entfernt)");
+    const del = corps("const delP=(bi,pi,d)=>{", "const addMat=(bi,d)=>");
+    expect(del, "la corbeille ne rend pas la clef").toContain("zuweisNotifFreigeben(bi,pi,d,altName)");
+    // …et elle ne se rend PAS tant que le nom tient une autre ligne du Kasten
+    const frei = corps("const zuweisNotifFreigeben=(bi,pi,d,altName)=>{", "const setP=(bi,pi,d,f,v)=>{");
+    expect(frei).toContain("pers.some((r,j)=>j!==pi");
   });
 
-  it.fails("DEFAUT — le registre des retraits ne se libere pas non plus : un deuxieme retrait est muet", () => {
+  it("REPARE — reposer un nom rend sa clef de retrait : un deuxieme retrait parle", () => {
     expect(
       SRC.includes("entferntNotifiziert.current.delete(")
       || SRC.includes("entferntNotifiziert.current.clear()"),
     ).toBe(true);
+    const setP = corps("const setP=(bi,pi,d,f,v)=>{", "const delP=(bi,pi,d)=>{");
+    // la clef de retrait porte la LIGNE (pi) — celle que `meldeEntfernt` bâtit
+    expect(setP).toContain("entferntNotifiziert.current.delete(`${week.tag}:${bi}:${d}:${pi}:${e.zugewiesen}`)");
   });
 });

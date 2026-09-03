@@ -205,7 +205,14 @@ describe("n241 KETTE — du calcul de paie jusqu'au dossier du Steuerberater", (
     // l'accident d'un nom.
     expect(hatLohnart(d.get("DATEV-Buero-2026-08.csv"), 1010)).toBe(true);
     expect(hatLohnart(d.get("DATEV-Buero-2026-08.csv"), 1000)).toBe(false);
-    expect(hatLohnart(d.get("Josan_DATEV_Lohn_2026-08.csv"), 1000)).toBe(true);
+    // 03.09.2026 (vague des 42) — la ligne « 1000;Grundlohn;0.00;0.00 » ne
+    // s ecrit plus quand le mois n a NI Einsatz, NI heure, NI euro de base.
+    // Ce sol est exactement ce cas : aucun Einsatz, un seul conge paye. Le fait
+    // du chantier n a pas disparu — il sort sous la Lohnart de sa categorie
+    // payee — et il reste etranger au bureau, ce que ce banc mesure.
+    expect(hatLohnart(d.get("Josan_DATEV_Lohn_2026-08.csv"), 1000)).toBe(false);
+    expect(d.get("Josan_DATEV_Lohn_2026-08.csv")).toContain("PN-E1");
+    expect(hatLohnart(d.get("Josan_DATEV_Lohn_2026-08.csv"), 1010)).toBe(false);
   });
 
   it("un autre mois ne se mélange pas non plus : le mois reste dans le nom", () => {

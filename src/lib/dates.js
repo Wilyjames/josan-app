@@ -7,8 +7,17 @@ export function isoWeek(d){const t=new Date(d);t.setHours(0,0,0,0);t.setDate(t.g
 export function excelDate(n){return new Date(Math.round((n-25569)*86400*1000));}
 const dateTagLabel=(d)=>d instanceof Date&&!isNaN(d)?`${String(d.getDate()).padStart(2,"0")}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getFullYear()).slice(2)}`:"";
 export function dateLabel(d){return d instanceof Date&&!isNaN(d)?d.toLocaleDateString(activeLocale(),{day:"2-digit",month:"2-digit",year:"2-digit"}):"";}
-export function isoDay(d){return d instanceof Date?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`:"";}
-export function weekTagFor(mon){const e=new Date(mon.getTime()+6*86400000);return `${dateTagLabel(mon).slice(0,5)}-${dateTagLabel(e)}`;}
+// 03.09 (banc zeit-datumsautoritaet ②) — `instanceof Date` est vrai pour une Date
+// INVALIDE : `NaN` traversait les gabarits et `padStart`, et `isoDay` rendait la
+// CLÉ « NaN-NaN-NaN ». Ce n'est pas un formateur d'écran, c'est ce qui DATE ce que
+// la maison écrit (planung.js l.155, App.jsx l.6220) : même contrat que sa jumelle
+// `dateLabel` — une date illisible ne fait pas un jour.
+export function isoDay(d){return d instanceof Date&&!isNaN(d)?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`:"";}
+// 03.09 (banc zeit-datumsautoritaet ⑥) — `mon.getTime()` sans garde levait un
+// TypeError sur le `monday` que la maison stocke elle-même en CHAÎNE ISO
+// (`monday: …toISOString()`, cf. woche.test.js). `weekLabel`, sa voisine immédiate,
+// passait déjà par `revDate` : un seul champ ne peut pas avoir deux contrats.
+export function weekTagFor(mon){const m=revDate(mon);if(!m)return"";const e=new Date(m.getTime()+6*86400000);return `${dateTagLabel(m).slice(0,5)}-${dateTagLabel(e)}`;}
 // ------------------------------------------------------------
 //  n°191 — L'INVERSE DE `weekTagFor`, ET LE PIÈGE QU'IL PORTE.
 //
@@ -33,8 +42,21 @@ export function montagVonWeekTag(tag){
 export function weekLabel(w){const m=revDate(w.monday),e=m?new Date(m.getTime()+6*86400000):null;
   const range=m&&e?`${m.toLocaleDateString(activeLocale(),{day:"2-digit",month:"2-digit"}).replace(/\.$/,"")}-${e.toLocaleDateString(activeLocale(),{day:"2-digit",month:"2-digit",year:"2-digit"})}`:w.tag;
   return `${tt("KW")} ${m?String(isoWeek(m)).padStart(2,"0"):"?"} · ${range}`;}
-export function dayDate(mon,tag){const m=revDate(mon);if(!m)return null;const d=new Date(m);d.setDate(d.getDate()+tag);return d;}
-export function revDate(x){if(x instanceof Date)return x;if(typeof x==="string"){const d=new Date(x);return isNaN(d)?null:d;}return null;}
+// 03.09 (banc zeit-datumsautoritaet ③) — `tag` n'était ni validé ni converti :
+// `d.getDate()+"3"` ne s'additionne pas, il CONCATÈNE (10+"3" → "103"), et
+// `setDate("103")` portait la Schicht du jeudi 13.08 au samedi 21.11 — trois mois
+// plus loin, sans une exception. L'entrée est celle de la maison : les index de
+// jour circulent en chaîne (clés `${tag}_${nom}` de format.js, `<select>` de jour),
+// et App.jsx l.6414 posait un `+` de rattrapage CHEZ L'APPELANT (leçon 21 : quand
+// l'appelant doit compenser, la faute n'est pas chez lui). Un tag illisible
+// (undefined, "lundi") ne fabrique plus une Date invalide qui franchit `if(e.date)`.
+export function dayDate(mon,tag){const m=revDate(mon);if(!m)return null;const t=Number(tag);if(!Number.isFinite(t))return null;const d=new Date(m);d.setDate(d.getDate()+t);return d;}
+// 03.09 (banc zeit-datumsautoritaet ①) — la branche CHAÎNE testait `isNaN`, la
+// branche DATE ne testait RIEN : elle rendait l'objet tel quel. Le contrat que tous
+// ses appelants annoncent — « une Date valide ou null » — n'était donc tenu qu'à
+// moitié, et la moitié qui cédait alimentait `dayDate`, `weekLabel`, `tageBis` (NaN
+// au lieu de null), `berlinDatum` et `berlinZeit`.
+export function revDate(x){if(x instanceof Date)return isNaN(x)?null:x;if(typeof x==="string"){const d=new Date(x);return isNaN(d)?null:d;}return null;}
 export const today0=()=>{const t=new Date();t.setHours(0,0,0,0);return t;};
 
 // ------------------------------------------------------------
@@ -125,8 +147,29 @@ export function berlinDatum(iso){const d=revDate(iso);
   return d?d.toLocaleDateString("de-DE",{timeZone:BERLIN_TZ,day:"2-digit",month:"2-digit",year:"numeric"}):"—";}
 export function berlinZeit(iso){const d=revDate(iso);
   return d?d.toLocaleString("de-DE",{timeZone:BERLIN_TZ,day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}):"—";}
-export const monthKey=(d)=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;
-export const monthLabel=(mk)=>{const[y,m]=mk.split("-").map(Number);return new Date(y,m-1,1).toLocaleDateString(activeLocale(),{month:"long",year:"numeric"});};
+// 03.09 (banc zeit-datumsautoritaet ④) — la clé du mois n'avait aucune serrure. Une
+// Date invalide rendait « NaN-NaN » : App.jsx l.4906 en fait une ENTRÉE DE MENU,
+// l.7663 et l.9683 un seau d'agrégation d'heures et d'euros — de l'argent rangé
+// sous un mois qui n'existe pas (rubrique A11). Et la CHAÎNE ISO, la forme sous
+// laquelle `monday` dort réellement dans state:wa, faisait lever un TypeError alors
+// que tout le reste du module (`revDate`, `tageBis`, `tagStart`) l'accepte.
+// Un jour seul (`AAAA-MM-JJ`) se lit LOCAL comme chez `tagStart` ; un horodatage
+// complet garde son instant, donc son fuseau.
+const monatDatum=(x)=>{
+  if(x instanceof Date)return isNaN(x)?null:x;
+  const s=String(x==null?"":x).trim();
+  return /^\d{4}-\d{2}-\d{2}$/.test(s)?zuDatum(s):revDate(s);};
+export const monthKey=(d)=>{const x=monatDatum(d);
+  return x?`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}`:"";};
+// 03.09 (banc zeit-datumsautoritaet ⑤) — aucun garde-fou : nourri du « NaN-NaN »
+// ci-dessus, ou d'un monthKey vide (l'état initial de plus d'un `useState`), il
+// rendait littéralement le texte « Invalid Date » à l'écran, en dur, non traduit,
+// dans les six langues (rubrique A8) ; et « 2026-13 » inventait « Januar 2027 ».
+// Un mois qui n'existe pas n'a pas de nom : la fonction rend "" et l'écran se tait.
+export const monthLabel=(mk)=>{const m=/^(\d{4})-(\d{1,2})$/.exec(String(mk==null?"":mk).trim());
+  if(!m)return"";
+  const mo=Number(m[2]);if(mo<1||mo>12)return"";
+  return new Date(Number(m[1]),mo-1,1).toLocaleDateString(activeLocale(),{month:"long",year:"numeric"});};
 export function quartalLabel(data){if(!data?.weeks?.length)return"";
   const set=new Set();
   data.weeks.forEach(w=>{const m=revDate(w.monday);if(!m)return;

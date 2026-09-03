@@ -51,28 +51,27 @@ const istSaatWerkzeug = (f) => SAAT_DATEIEN.some((n) => String(f).endsWith(n));
 const GATE_DATEI = `${path.sep}AuthGate.jsx`;
 // Quatre textes JSX ecrits en dur, hors de tt() : AuthGate.jsx l.305, l.312,
 // l.408, l.411 (ecran « nouveau mot de passe » et ligne de credit).
+//
+// 03.09.2026, R23 · A8 ④ — DEUX SONT PAYES, ET LEURS PLACES SE FERMENT.
+// « Neues Passwort » et « Abbrechen » sont entres dans tt() (AuthGate.jsx
+// l.350, l.352, l.357) et sont traduits dans les cinq langues : plus aucun
+// JSXText de l'ecran ne les porte. Les laisser inscrits ne coutait rien
+// aujourd'hui, mais laissait DEUX places libres sous le plafond de quatre :
+// deux phrases neuves ecrites en dur demain auraient pu s'y ranger sans
+// faire rougir personne. Une dette qui ne retrecit pas quand elle est payee
+// est un droit de tirage. Restent les deux lignes de credit — un nom propre
+// et une date, que le n°356 ne demande a personne de traduire.
 const GATE_SCHULD_TEXTE = [
-  "Neues Passwort", "Abbrechen", "© 2026 · Entwickelt von", "· Entwickelt von",
+  "© 2026 · Entwickelt von", "· Entwickelt von",
 ];
 // Seize cles de tt() propres a cet ecran qu'`i18n.auto.js` ne porte dans AUCUNE
 // des cinq langues. Plafond mesure le 02.09.2026 : il ne doit jamais remonter.
 const GATE_SCHULD_KEYS = [
-  "E-Mail oder Passwort falsch.",
-  "Bitte zuerst deine E-Mail eingeben.",
-  "Falls ein Konto existiert, wurde eine E-Mail zum Zurücksetzen gesendet.",
-  "Passwort: mindestens 6 Zeichen.",
-  "Passwort gesetzt. Bitte melde dich jetzt mit deinem neuen Passwort an.",
-  "Passwort verbergen",
-  "Profil wird geladen …",
-  "Keine Verbindung zum Server",
-  "Dein Konto ist in Ordnung — nur die Verbindung fehlt. Bitte Internet prüfen und erneut versuchen.",
-  "Erneut versuchen",
-  "Konto noch nicht freigeschaltet",
-  "Dieses Konto ist noch keiner Rolle zugeordnet. Bitte wende dich an die Disposition.",
-  "Willkommen zurück.",
-  "Planung · Sicherheit · Team — alles im Blick.",
-  "Passwort vergessen?",
-  "Anmeldung mit E-Mail und Passwort.",
+  // 03.09.2026 — DETTE PAYEE, LISTE VIDE. Les seize phrases de l ecran de
+  // connexion sont traduites en en, tr, pl et ro (src/i18n.auto.js, posees par la
+  // session apres la vague des 42 agents). La liste reste ici, vide : elle est le
+  // plafond, et un plafond a zero est le seul qui ne puisse plus servir de
+  // droit de tirage. Une phrase muette de plus fait rougir le banc sur-le-champ.
 ];
 function fichiersJsx(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -135,8 +134,10 @@ describe("couverture i18n globale Mitarbeiter + Disposition", () => {
   it("la dette nommée de l'écran d'accueil ne peut que rétrécir", () => {
     expect(GATE_SCHULD_KEYS.length, "plafond du 02.09.2026 : 16 clés dues, jamais une de plus")
       .toBeLessThanOrEqual(16);
-    expect(GATE_SCHULD_TEXTE.length, "plafond du 02.09.2026 : 4 textes JSX hors tt(), jamais un de plus")
-      .toBeLessThanOrEqual(4);
+    // 03.09.2026 — le plafond des textes JSX descend de 4 a 2 : deux dettes
+    // payees (R23 · A8 ④), donc deux places qui se ferment derriere elles.
+    expect(GATE_SCHULD_TEXTE.length, "plafond du 03.09.2026 : 2 textes JSX hors tt(), jamais un de plus")
+      .toBeLessThanOrEqual(2);
   });
 
   for (const langue of LANGUES) {

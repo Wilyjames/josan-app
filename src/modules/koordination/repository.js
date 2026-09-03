@@ -272,7 +272,14 @@ const kv = {
 
   async zielLoeschen(id) {
     const S = norm(await sGet(KOORD_KEY, null));
+    // 03.09.2026 — banc SPUR (A10) : un objectif d'Abteilung s'efface avec son
+    // titre et son état, sinon le trimestre suivant ne sait plus ce qui fut visé.
+    const z = S.ziele.find((x) => x.id === id) || null;
     await sSet(KOORD_KEY, { ...S, ziele: S.ziele.filter((x) => x.id !== id) });
+    await spure({ aktion: "ziel_geloescht", ref: id,
+      vorher: z ? (z.titel || null) : null, nachher: null,
+      details: z ? { titel: z.titel || null, abteilung: z.abteilung || null,
+        status: z.status || null, frist: z.frist || null } : { unbekannt: true } });
     return { id };
   },
 
@@ -298,7 +305,15 @@ const kv = {
 
   async berichtLoeschen(id) {
     const S = norm(await sGet(KOORD_KEY, null));
+    // 03.09.2026 — banc SPUR (A10) : un rapport de semaine retiré emporte ses
+    // Kennzahlen ; sans trace, la série statistique a un trou que rien n'explique.
+    const b = S.berichte.find((x) => x.id === id) || null;
     await sSet(KOORD_KEY, { ...S, berichte: S.berichte.filter((x) => x.id !== id) });
+    await spure({ aktion: "bericht_geloescht", ref: id,
+      akteur: b ? (b.autor || null) : null,
+      vorher: b ? (b.titel || null) : null, nachher: null,
+      details: b ? { titel: b.titel || null, abteilung: b.abteilung || null,
+        periode: b.periode || null, datum: b.datum || null } : { unbekannt: true } });
     return { id };
   },
 };

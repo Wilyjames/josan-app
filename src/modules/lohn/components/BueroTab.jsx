@@ -17,6 +17,9 @@ import { lohnDateiname } from "../../../lib/export/brand.js";
 import { berechneLohnMonat } from "../logic.js";
 // n°392 : qui peut LIRE les taux se lit à la source, jamais recopié ici.
 import { darfLohnsaetze } from "../../../lib/lohnsaetze.js";
+// R05/A1 (03.09.2026) : qui FERME le mois se lit dans la matrice, comme au
+// Monatsabschluss — même service, même domaine « abschluss ».
+import { rechteDienst } from "../../../lib/dienste.js";
 import { bueroRepository, bueroMonat, bueroLohnMonat, bueroSoll, ventilation, bueroCsvDatev, BUERO_QK } from "../buero.js";
 // n°238 : l'état du mois vient de son autorité, jamais d'un second calcul.
 import { abschlussRepository, abschlussVermerk } from "../../abschluss/index.js";
@@ -28,10 +31,33 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   const [form, setForm] = useState({ maId: "", datum: "", von: "", bis: "", stunden: "", notiz: "" });
   // Bloc 15 : les Konditionen d'un MA de bureau (fixe, Soll Tag/Woche/Monat).
   const [kForm, setKForm] = useState({ maId: "", modus: "stunden", fixgehalt: "", stundenTag: "", stundenWoche: "", stundenMonat: "", notiz: "" });
+  // R05/A3 (03.09.2026) : le chemin du retour — un motif, jamais un silence.
+  const [oeffnenOffen, setOeffnenOffen] = useState(false);
+  const [grund, setGrund] = useState("");
 
   // Bloc 15 : l'Einsatzleitung SUIT (lecture) — saisir/valider/clôturer
   // reste au Lohnmanager (GF/Admin compris).
   const darfBuchen = !drole || ["master", "chefin", "lohn"].includes(drole);
+  // ============================================================
+  //  R05/A1 (03.09.2026) — FERMER LA PAIE DU BUREAU N'EST PAS SAISIR.
+  //
+  //  Le bouton « Monat schließen » vivait derrière `darfBuchen`, une liste
+  //  RECOPIÉE dans l'écran — le défaut que le n°392 a déjà corrigé six lignes
+  //  plus haut pour les taux, et que le Monatsabschluss a corrigé le 02.09
+  //  pour ce même domaine : la GF ajoutait la Verwaltung au domaine
+  //  « abschluss », l'écran gardait le bouton caché ; elle retirait la
+  //  Lohnbuchhaltung, le bouton restait affiché ET le dépôt acceptait, la
+  //  `rolle` n'étant jamais passée. Deux verrous sur la MÊME matière — la paie
+  //  d'un mois — répondaient deux choses.
+  //
+  //  Les deux étages lisent maintenant la même surcharge : l'écran ici, le
+  //  dépôt dans `monatSchliessen(..., drole, schreibRechte)`. La SAISIE, elle,
+  //  garde `darfBuchen` : Bloc 15 la donne au Lohnmanager, ce n'est pas la
+  //  même décision et elle n'est pas tranchée ici.
+  // ============================================================
+  const schreibRechte = (sd && sd.schreibrechte) || null;
+  const darfSchliessen = darfBuchen
+    && (!drole || rechteDienst.darf("abschluss", drole, schreibRechte));
   // ============================================================
   //  n°392 (28.08) — UN ZÉRO QUI ÉTAIT UN REFUS DE DROIT.
   //
@@ -280,6 +306,50 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
               </tbody></table>
             </div>}
 
+          {/* ============================================================
+              R05/A3 (03.09.2026) — LE CHEMIN DU RETOUR N'AVAIT PAS DE PORTE.
+
+              « On visait juillet, on a frappé le mois courant » : le verrou du
+              Büro se posait, et les heures de bureau du mois étaient perdues
+              pour la paie. Le 02.09 a donné au dépôt son `monatOeffnen` (motif
+              exigé, ligne au Verlauf) — mais AUCUN écran ne l'appelait. Du
+              fauteuil de Wilfrid, le défaut mesuré tenait entier : la chip
+              verte « Monat geschlossen » et rien d'autre.
+
+              Même geste qu'au Monatsabschluss (MonatsAbschluss.jsx#oeffnen),
+              mêmes mots : on ne rouvre pas la paie d'un mois autrement dans
+              deux écrans. Le motif part au Verlauf avec la ligne du dépôt.
+              ============================================================ */}
+          {geschlossen && bAbschluss &&
+            <div className="uk-karte no-print" style={{ marginTop: 10 }}>
+              <div className="uk-kopf">
+                <b className="uk-name">🔒 {tt("Monat geschlossen")} · {bAbschluss.von || "—"}
+                  {bAbschluss.ts ? " · " + berlinZeit(bAbschluss.ts) : ""}</b>
+              </div>
+              {darfSchliessen && !oeffnenOffen &&
+                <button className="linkbtn" onClick={() => setOeffnenOffen(true)}>
+                  {tt("Monat wieder öffnen")}</button>}
+              {darfSchliessen && oeffnenOffen &&
+                <div className="rowbtns" style={{ marginTop: 8, gap: 8 }}>
+                  <input className="inp" value={grund}
+                    placeholder={tt("Warum wird der Monat wieder geöffnet?")}
+                    onChange={(e) => setGrund(e.target.value)} />
+                  <button className="btn-mini" disabled={!grund.trim()} onClick={async () => {
+                    try {
+                      await bueroRepository.monatOeffnen(monat, grund, wer, drole || null, schreibRechte);
+                      setOeffnenOffen(false); setGrund("");
+                      toast && toast(tt("Monat wieder geöffnet"));
+                    } catch (err) { toast && toast(err.message, "err"); }
+                  }}>{tt("Öffnen")}</button>
+                </div>}
+              {Array.isArray(bAbschluss.verlauf) && bAbschluss.verlauf.length > 1 &&
+                <div className="fns" style={{ marginTop: 6 }}>
+                  {bAbschluss.verlauf.length} {tt("Einträge im Verlauf")}
+                  {bAbschluss.wiedergeoeffnetGrund
+                    ? ` · ${tt("zuletzt geöffnet")}: „${bAbschluss.wiedergeoeffnetGrund}“` : ""}
+                </div>}
+            </div>}
+
           {/* ---------- Bloc 15 : Monat prüfen & schließen ---------- */}
           {darfBuchen && !geschlossen && !!eintraege.length &&
             <div className="rowbtns no-print" style={{ marginTop: 8, gap: 8 }}>
@@ -288,16 +358,22 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                   toast && toast(tt("Validiert") + `: ${n}`); }
                 catch (err) { toast && toast(err.message, "err"); }
               }}>✓ {tt("Alle Einträge des Monats validieren")}</button>
+              {darfSchliessen &&
               <button className="btn-mini" onClick={async () => {
-                // Une clôture de mois ne se rouvre pas : le mot est exigé.
+                // 03.09.2026, R05/A3 : l'en-tête disait « une clôture de mois ne
+                // se rouvre pas ». Elle se rouvre depuis le 02.09 — avec un
+                // motif, et la porte est juste au-dessus. Le mot reste exigé :
+                // ce qui se rouvre à la main se ferme aussi à la main.
                 if (!await frage({
                   titel: tt("Büro-Monat schließen?"), text: monthLabel(monat),
                   details: tt("Danach sind keine Änderungen mehr möglich."),
                   wort: tt("SCHLIESSEN"), okLabel: tt("Monat schließen"),
                 })) return;
-                try { await bueroRepository.monatSchliessen(monat, wer); toast && toast(tt("Monat geschlossen ✓")); }
+                // R05/A1 : la `rolle` et la surcharge partent au dépôt — sans
+                // elles, `rolleFehler` ne jugeait personne (Q14, 02.09).
+                try { await bueroRepository.monatSchliessen(monat, wer, drole || null, schreibRechte); toast && toast(tt("Monat geschlossen ✓")); }
                 catch (err) { toast && toast(err.message, "err"); }
-              }}>🔒 {tt("Monat schließen")}</button>
+              }}>🔒 {tt("Monat schließen")}</button>}
             </div>}
 
           {/* ---------- LA VENTILATION : Baustelle | Büro | Gesamt ---------- */}

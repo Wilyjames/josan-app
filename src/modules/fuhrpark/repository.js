@@ -41,6 +41,22 @@ import { notificationsRepository } from "../notifications/repository.js";
 const fpMelden = (n) => notificationsRepository.sende(n)
   .catch((e) => console.warn("[fuhrpark] notification", e));
 
+// 03.09.2026 — banc SPUR (A10, « une suppression sans procès verbal ») :
+// mesuré sur la source, CINQ suppressions du Fuhrpark effaçaient une période
+// de Zuordnung, un événement, une ligne de KFZ-Kosten, une assurance ou une
+// pièce du Fahrzeugpostfach sans une ligne au Verlauf. Doctrine n°158 : une
+// écriture qui ne laisse rien derrière elle n'a pas eu lieu ; n°129 : la
+// suppression NOMME son objet. `loeschen` importait déjà le journal à la
+// volée — le geste est nommé une seule fois ici, en import dynamique comme
+// lui (le Fuhrpark est chargé très tôt, on ne lui ajoute pas de cycle).
+/** Trace best-effort : un journal muet ne fait jamais échouer l'action. */
+async function spure(e) {
+  try {
+    const { logEreignis } = await import("../../lib/verlauf.js");
+    await logEreignis({ domaene: "fuhrpark", ...e });
+  } catch (err) { console.warn("[fuhrpark] Verlauf", err); }
+}
+
 export const FUHRPARK_KEY = "state:fuhrpark";
 
 export function fuhrparkBackend() {
@@ -297,6 +313,12 @@ const kv = {
     if (alt && !alt.bis)
       fahrzeuge = S.fahrzeuge.map((x) => x.id === alt.fahrzeugId && x.mitarbeiterId === alt.mitarbeiterId ? { ...x, mitarbeiterId: null } : x);
     await sSet(FUHRPARK_KEY, { ...S, fahrzeuge, zuordnungen });
+    // 03.09.2026 — banc SPUR (A10). Effacer une période, c'est effacer QUI
+    // roulait du … au … : sans cette ligne le passé du véhicule s'évapore.
+    await spure({ aktion: "zuordnung_periode_geloescht", ref: id,
+      vorher: alt ? `${alt.fahrzeugId} → ${alt.mitarbeiterId || "—"}` : null, nachher: null,
+      details: alt ? { fahrzeugId: alt.fahrzeugId, mitarbeiterId: alt.mitarbeiterId || null,
+        von: alt.von || null, bis: alt.bis || null, warLaufend: !alt.bis } : { unbekannt: true } });
     return { id };
   },
 
@@ -344,7 +366,14 @@ const kv = {
 
   async ereignisLoeschen(id) {
     const S = norm(await sGet(FUHRPARK_KEY, null));
+    // 03.09.2026 — banc SPUR (A10) : on relit l'événement AVANT de l'effacer,
+    // sinon la trace n'aurait qu'un id à montrer (n°129, la suppression nomme).
+    const alt = (S.ereignisse || []).find((e) => e.id === id) || null;
     await sSet(FUHRPARK_KEY, { ...S, ereignisse: S.ereignisse.filter((e) => e.id !== id) });
+    await spure({ aktion: "fahrzeug_ereignis_geloescht", ref: id,
+      vorher: alt ? (alt.art || alt.typ || alt.titel || null) : null, nachher: null,
+      details: alt ? { fahrzeugId: alt.fahrzeugId || null, art: alt.art || alt.typ || null,
+        datum: alt.datum || alt.ts || null, notiz: alt.notiz || alt.text || null } : { unbekannt: true } });
     return { id };
   },
 
@@ -377,7 +406,14 @@ const kv = {
 
   async kfzKostenLoeschen(id) {
     const S = norm(await sGet(FUHRPARK_KEY, null));
+    // 03.09.2026 — banc SPUR (A10) : une ligne de coût qui disparaît change le
+    // récap du véhicule. Le montant effacé est nommé, jamais recalculé après coup.
+    const alt = (S.kfzKosten || []).find((x) => x.id === id) || null;
     await sSet(FUHRPARK_KEY, { ...S, kfzKosten: S.kfzKosten.filter((x) => x.id !== id) });
+    await spure({ aktion: "kfz_kosten_geloescht", ref: id,
+      vorher: alt ? (alt.art || alt.titel || null) : null, nachher: null,
+      details: alt ? { fahrzeugId: alt.fahrzeugId || null, art: alt.art || null,
+        betrag: alt.betrag ?? null, datum: alt.datum || null } : { unbekannt: true } });
     return { id };
   },
 
@@ -440,7 +476,14 @@ const kv = {
 
   async versicherungLoeschen(id) {
     const S=norm(await sGet(FUHRPARK_KEY,null));
+    // 03.09.2026 — banc SPUR (A10) : effacer une assurance, c'est laisser une
+    // voiture rouler sans couverture au dossier. Qui l'a retirée doit se lire.
+    const alt = (S.versicherungen || []).find((x) => x.id === id) || null;
     await sSet(FUHRPARK_KEY,{...S,versicherungen:(S.versicherungen||[]).filter((x)=>x.id!==id)});
+    await spure({ aktion: "versicherung_geloescht", ref: id,
+      vorher: alt ? (alt.gesellschaft || alt.nummer || null) : null, nachher: null,
+      details: alt ? { fahrzeugId: alt.fahrzeugId || null, gesellschaft: alt.gesellschaft || null,
+        nummer: alt.nummer || null, gueltigBis: alt.gueltigBis || null } : { unbekannt: true } });
     return {id};
   },
 
@@ -473,7 +516,15 @@ const kv = {
   },
   async fahrzeugDokumentLoeschen(id) {
     const S = norm(await sGet(FUHRPARK_KEY, null));
+    // 03.09.2026 — banc SPUR (A10) : une pièce du Fahrzeugpostfach (TÜV,
+    // Fahrzeugschein, Übergabeprotokoll scanné) part avec son nom et sa datei.
+    const alt = (S.dokumente || []).find((d) => d.id === id) || null;
     await sSet(FUHRPARK_KEY, { ...S, dokumente: (S.dokumente || []).filter((d) => d.id !== id) });
+    await spure({ aktion: "fahrzeug_dokument_geloescht", ref: id,
+      vorher: alt ? (alt.titel || alt.dateiName || null) : null, nachher: null,
+      dateien: alt && alt.dateiId ? [alt.dateiId] : undefined,
+      details: alt ? { fahrzeugId: alt.fahrzeugId || null, art: alt.art || null,
+        titel: alt.titel || null, dateiName: alt.dateiName || null } : { unbekannt: true } });
     return { id };
   },
 
