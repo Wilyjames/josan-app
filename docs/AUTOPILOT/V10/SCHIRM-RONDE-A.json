@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-03T08:40:22.890Z",
+  "joue_le": "2026-09-03T08:50:35.765Z",
   "rapport": "SCHIRM-RONDE-A.json",
   "aufruf": "--produktion --profil C:\\Users\\wilfr\\JosanV10\\profil",
   "base": "https://josan-cockpit.de",
@@ -9,57 +9,68 @@
     {
       "nom": "anmeldung-formular",
       "origine": "P0 du lot L209 (22.08) re-mesuré le 27.08 · n°364",
-      "verdict": "ROUGE",
+      "verdict": "VERT",
       "assertions": [
         {
-          "ok": false,
-          "phrase": "le formulaire de connexion ne s'est JAMAIS rendu en 150 s — dernier ecran lu : « JOSAN COCKPIT WIRD GELADEN ». Ce n'est pas une lenteur, c'est un ecran qui ne vient pas."
+          "ok": true,
+          "phrase": "un seul formulaire de connexion, non ambigu (lu: 1)"
         },
         {
-          "ok": false,
-          "phrase": "un seul formulaire de connexion, non ambigu (lu: 0)"
-        },
-        {
-          "ok": false,
+          "ok": true,
           "phrase": "un champ E-Mail et un champ Passwort"
         },
         {
-          "ok": false,
-          "phrase": "le formulaire porte son bouton de soumission (lu: null)"
+          "ok": true,
+          "phrase": "le formulaire porte son bouton de soumission (lu: Anmelden)"
         },
         {
-          "ok": false,
+          "ok": true,
           "phrase": "le bouton de soumission n'est pas désactivé à l'arrivée"
         },
         {
-          "ok": false,
-          "phrase": "les onglets Mitarbeiter/Disposition sont là (lu: 0)"
+          "ok": true,
+          "phrase": "les onglets Mitarbeiter/Disposition sont là (lu: 2)"
         },
         {
-          "ok": false,
-          "phrase": "le collage et le re-rendu ne sont pas joues : sans champ a l'ecran, il n'y a rien a coller et rien a re-rendre. Ce n'est pas un verdict sur l'etat React, c'est l'absence de son sujet — le defaut est au-dessus, sur l'ecran qui n'est pas venu."
+          "ok": true,
+          "phrase": "le collage remplit les deux champs (lu: 24 et 14 signes)"
+        },
+        {
+          "ok": true,
+          "phrase": "le clic a bien change l'onglet ACTIF, donc React a re-rendu (lu: rang 0 → 1, cible trouvee : true)"
+        },
+        {
+          "ok": true,
+          "phrase": "la valeur collée SURVIT au re-rendu : l'état React la porte (lu: 24 et 14 signes)"
+        },
+        {
+          "ok": true,
+          "phrase": "le formulaire est valide au sens HTML : rien ne retiendra la soumission"
         },
         {
           "ok": true,
           "phrase": "la sonde n'a soumis AUCUNE authentification (lu: 0)"
-        },
-        {
-          "ok": false,
-          "phrase": "3 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: net::ERR_TIMED_OUT @ https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
         }
       ],
       "mesures": {
-        "navigation_ms": null,
-        "navigation_plafond_franchi_ms": 60192,
-        "rendu_du_formulaire_ms": null,
-        "formulaires": 0,
+        "navigation_ms": 2131,
+        "navigation_plafond_franchi_ms": null,
+        "rendu_du_formulaire_ms": 562,
+        "formulaires": 1,
+        "colle_mail_signes": 24,
+        "colle_pw_signes": 14,
+        "onglet_cible_trouvee": true,
+        "onglet_bascule_ms": 16,
+        "onglet_bascule_plafond_franchi_ms": null,
+        "apres_rerendu_mail_signes": 24,
+        "apres_rerendu_pw_signes": 14,
+        "onglet_avant_clic": "Mitarbeiter",
+        "onglet_avant_rang": 0,
+        "onglet_apres_clic": "Disposition",
+        "onglet_apres_rang": 1,
         "appels_auth": 0
       },
-      "console_erreurs": [
-        "Failed to load resource: net::ERR_TIMED_OUT @ https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap",
-        "Failed to load resource: net::ERR_QUIC_PROTOCOL_ERROR @ https://josan-cockpit.de/assets/kanalstatus-BKidPGae.js",
-        "Failed to load resource: net::ERR_QUIC_PROTOCOL_ERROR @ https://josan-cockpit.de/assets/styles--dQfxP_j.js"
-      ],
+      "console_erreurs": [],
       "ladungen": 1
     },
     {
@@ -169,7 +180,7 @@
         },
         {
           "ok": true,
-          "phrase": "l'ecran a bien ete veille en continu depuis sa creation (echantillons: 10)"
+          "phrase": "l'ecran a bien ete veille en continu depuis sa creation (echantillons: 9)"
         },
         {
           "ok": true,
@@ -177,9 +188,9 @@
         }
       ],
       "mesures": {
-        "navigation_ms": 1522,
+        "navigation_ms": 911,
         "navigation_plafond_franchi_ms": null,
-        "rendu_du_choix_ms": 1731,
+        "rendu_du_choix_ms": 655,
         "select_vise": "select.jg-lang",
         "options_langue": [
           "Deutsch",
@@ -189,11 +200,11 @@
           "Polski",
           "Română"
         ],
-        "langue_Français_ms": 249,
+        "langue_Français_ms": 40,
         "langue_Français_plafond_franchi": false,
-        "langue_Türkçe_ms": 47,
+        "langue_Türkçe_ms": 136,
         "langue_Türkçe_plafond_franchi": false,
-        "langue_Română_ms": 20,
+        "langue_Română_ms": 22,
         "langue_Română_plafond_franchi": false,
         "longueurs": {
           "de": 262,
@@ -210,9 +221,9 @@
           "exemples_tr": [],
           "exemples_ro": []
         },
-        "langue_Deutsch_ms": 12,
+        "langue_Deutsch_ms": 31,
         "langue_Deutsch_plafond_franchi": false,
-        "veille_echantillons": 10,
+        "veille_echantillons": 9,
         "veille_langues_max": 6,
         "veille_cle_brute_vue": null,
         "veille_arret": "veille encore vivante"
@@ -436,7 +447,7 @@
         },
         {
           "ok": true,
-          "phrase": "l'ecran a bien ete veille en continu depuis sa creation (echantillons: 12)"
+          "phrase": "l'ecran a bien ete veille en continu depuis sa creation (echantillons: 5)"
         },
         {
           "ok": true,
@@ -496,12 +507,12 @@
         }
       ],
       "mesures": {
-        "navigation_ms": 2384,
+        "navigation_ms": 935,
         "navigation_plafond_franchi_ms": null,
-        "rendu_du_formulaire_ms": 313,
+        "rendu_du_formulaire_ms": 27,
         "chemin_servi": "/lohn",
         "montants_a_l_ecran": 0,
-        "veille_echantillons": 12,
+        "veille_echantillons": 5,
         "veille_borne_atteinte": false,
         "veille_fehler": null,
         "veille_montants_max": 0,
@@ -754,7 +765,7 @@
         },
         {
           "ok": true,
-          "phrase": "l'ecran racine a bien ete veille en continu depuis sa creation (echantillons: 179)"
+          "phrase": "l'ecran racine a bien ete veille en continu depuis sa creation (echantillons: 157)"
         },
         {
           "ok": true,
@@ -765,9 +776,9 @@
         "depot_tables_lues": 62,
         "depot_tables_sans_filet": "leistungsnachweise,planungs_faelle",
         "depot_surface_depuis_le_27_08": 0,
-        "navigation_ms": 20329,
+        "navigation_ms": 3844,
         "navigation_plafond_franchi_ms": null,
-        "rendu_de_la_balise_ms": 1889,
+        "rendu_de_la_balise_ms": 207,
         "bundle": "index-ByRwc3E-.js",
         "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
         "statik_chunks": 57,
@@ -818,7 +829,7 @@
         "n366_ecriture_executee_au_GRANT": "aucune",
         "n366_insert_passe_le_GRANT": "aucune",
         "n366_etat": "CLOS — anon n'a plus aucun privilege de table",
-        "veille_echantillons": 179,
+        "veille_echantillons": 157,
         "veille_montants_max": 0
       },
       "console_erreurs": [],
@@ -1503,7 +1514,7 @@
       ]
     }
   ],
-  "verdict": "ROUGE",
+  "verdict": "VERT",
   "sitzung": "ABSENTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil",
   "sitzung_schirm": {
@@ -1511,7 +1522,7 @@
     "lebt": false,
     "grund": "le formulaire de connexion TIENT : l'app n'a aucune session, quoi que porte le jeton du disque",
     "zustand": "anmeldeformular",
-    "sekunden": 10.4,
+    "sekunden": 8.3,
     "gesehen": {
       "seitenleiste": false,
       "profilwahl": false,

@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-03T08:02:14.549Z",
+  "joue_le": "2026-09-03T08:48:13.549Z",
   "lois": {
     "M1": {
       "verdict": true,
@@ -18,11 +18,8 @@
       "titre": "JOSAN Cockpit — Einsatzplanung"
     },
     "M3": {
-      "verdict": true,
-      "wurzel": true,
-      "boot_weg": true,
-      "kinder": 1,
-      "titre": "JOSAN Cockpit — Einsatzplanung"
+      "verdict": false,
+      "fehler": "TimeoutError: Navigation timeout of 30000 ms exceeded"
     },
     "M4": {
       "verdict": true,
@@ -31,7 +28,7 @@
       "medien_mo": 2.1
     }
   },
-  "verdict": "VERT",
+  "verdict": "ROUGE",
   "portees": {
     "gestes_vitaux": "EN ATTENTE de la session du profil v10 (pointer, scanner, confirmer, chat)",
     "clavier_virtuel_et_camera": "APPAREIL REEL seulement (jalon)"
