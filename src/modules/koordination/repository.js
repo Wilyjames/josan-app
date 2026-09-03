@@ -14,6 +14,14 @@
 //  'vorgeschlagen' + deadline) → le demandeur (zugewiesenVon) est
 //  « notifié » (log) → il peut passer 'akzeptiert' ; à la clôture,
 //  retour au demandeur (überwachung de l'avancée).
+//
+//  03.09.2026 — WILFRID TRANCHE (« toutes les corrections », banc SPUR A13) :
+//  les DEUX décisions muettes du module écrivent au journal universel.
+//  `todoStatus` gardait son histoire dans l'objet (`statusVerlauf`),
+//  `zielStatus` n'en gardait aucune ; les deux nomment désormais ancien →
+//  nouveau, la personne et l'horodatage — sans rien perdre de l'histoire
+//  locale, qui sert le module. La règle n°158 s'applique ici comme ailleurs :
+//  une écriture qui ne laisse rien derrière elle n'a pas eu lieu.
 // ============================================================
 import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -146,6 +154,23 @@ const kv = {
       erledigtAm: status === "erledigt" ? jetzt() : (status === "offen" || status === "in_arbeit" ? null : t.erledigtAm),
       ...(status === "geprueft" ? { geprueftVon: wer || null, geprueftAm: jetzt() } : {}) };
     await sSet(KOORD_KEY, { ...S, todos: S.todos.map((x) => x.id === id ? neu : x) });
+    // 03.09.2026 — WILFRID TRANCHE (« toutes les corrections », A13) : une
+    // DECISION ne s'écrit plus en silence. `statusVerlauf` est l'histoire
+    // PRIVÉE de la tâche — l'écran Verlauf, dont le titre annonce « Jede
+    // Entscheidung der App steht hier », ne la lisait pas ; les deux
+    // coexistent désormais, comme chez abschluss. Mesuré : les sept statuts
+    // de la mission, « geprüft » (la validation finale) compris, changeaient
+    // sans une ligne au journal universel.
+    // Cahier §1 : ancien → nouveau statut, la personne, l'horodatage.
+    // n°159 : `besitzerRolle` est l'Abteilung QUI PORTE la tâche, pas le rôle
+    // de qui décide — elle reste dans `details` et ne prend jamais la colonne
+    // « rôle », que `logEreignis` remplit avec le rôle de la SESSION.
+    await spure({ aktion: "aufgabe_status_geaendert", akteur: wer || null, ref: id,
+      vorher: t.status || "offen", nachher: status,
+      details: { titel: t.titel || null, quelle: t.quelle || null,
+        besitzerRolle: t.besitzerRolle || null,
+        zugewiesenVon: t.zugewiesenVon || null, deadline: t.deadline || null,
+        ...(status === "geprueft" ? { geprueftVon: wer || null } : {}) } });
     return neu;
   },
 
@@ -256,7 +281,13 @@ const kv = {
     return neu;
   },
 
-  async zielStatus({ id, status }) {
+  // 03.09.2026 — WILFRID TRANCHE (« toutes les corrections », A13) : `wer` est
+  // ACCEPTÉ ici, jamais exigé. Aucun appelant ne le passe encore
+  // (components/TeamleiterBereich.jsx l.500 appelle `ko.zielStatus({ id,
+  // status })`) ; quand il manque, `logEreignis` reprend l'acteur de session
+  // déclaré au login (n°159). Lecture la plus prudente : on n'invente pas
+  // d'auteur et on ne casse aucun appel existant.
+  async zielStatus({ id, status, wer }) {
     // « `zielStatus` accepte n'importe quel statut » (02.09.2026, agents).
     // `todoStatus` refuse un statut hors catalogue depuis toujours ; ici un
     // état inventé s'écrivait, `zielFortschritt` le comptait « offen » et le
@@ -267,6 +298,20 @@ const kv = {
     if (!z) throw new Error("Ziel nicht gefunden");
     const neu = { ...z, status };
     await sSet(KOORD_KEY, { ...S, ziele: S.ziele.map((x) => x.id === id ? neu : x) });
+    // 03.09.2026 — WILFRID TRANCHE (« toutes les corrections », A13) :
+    // DÉCISION MUETTE réparée. `zielLoeschen` nommait déjà son objet ; le
+    // passage « offen → erreicht / verfehlt » — celui que la GF relit au
+    // trimestre pour juger une Abteilung — ne laissait RIEN. Un objectif
+    // déclaré atteint sans que personne ne sache qui l'a déclaré, ni quand,
+    // n'est pas un objectif : c'est une affirmation.
+    // Cahier §1 : ancien → nouveau statut, la personne, l'horodatage.
+    // n°159 : `z.rolle` est l'ABTEILUNG visée par l'objectif, pas le rôle de
+    // qui tranche — elle reste dans `details` ; la colonne « rôle » revient
+    // au rôle de la SESSION, que `logEreignis` pose lui-même.
+    await spure({ aktion: "ziel_status_geaendert", akteur: wer || null, ref: id,
+      vorher: z.status || "offen", nachher: status,
+      details: { titel: z.titel || null, rolle: z.rolle || null,
+        periode: z.periode || null, datum: z.datum || null } });
     return neu;
   },
 
@@ -276,10 +321,17 @@ const kv = {
     // titre et son état, sinon le trimestre suivant ne sait plus ce qui fut visé.
     const z = S.ziele.find((x) => x.id === id) || null;
     await sSet(KOORD_KEY, { ...S, ziele: S.ziele.filter((x) => x.id !== id) });
+    // 03.09.2026 — WILFRID TRANCHE (« toutes les corrections ») : la trace
+    // nomme les champs QUE LE ZIEL PORTE. Elle citait `abteilung` et `frist`,
+    // deux noms que `zielSpeichern` n'écrit nulle part (les champs réels sont
+    // periode / datum / rolle) : la ligne du Verlauf affichait donc deux
+    // « null » constants et taisait la période visée. Une trace qui nomme un
+    // champ inexistant ment aussi sûrement qu'une trace absente.
     await spure({ aktion: "ziel_geloescht", ref: id,
       vorher: z ? (z.titel || null) : null, nachher: null,
-      details: z ? { titel: z.titel || null, abteilung: z.abteilung || null,
-        status: z.status || null, frist: z.frist || null } : { unbekannt: true } });
+      details: z ? { titel: z.titel || null, rolle: z.rolle || null,
+        status: z.status || null, periode: z.periode || null,
+        datum: z.datum || null } : { unbekannt: true } });
     return { id };
   },
 

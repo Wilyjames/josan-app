@@ -56,8 +56,19 @@ const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
 
 describe("ROLLEN · garde-fou du banc — la porte est bien celle-là", () => {
   it("les deux lignes mesurées existent encore telles quelles dans App.jsx", () => {
-    expect(APP).toContain('let start=account.drole||droleList[0]||"master";');
-    expect(APP).toContain('if(!droleList.includes(start))start=droleList[0]||"master";');
+    // 03.09.2026 — WILFRID TRANCHE (renvoi (a) de la vague 3) : LES REPLIS
+    // LITTERAUX « master » DE LA PORTE D'ENTREE SONT PARTIS. Ce banc epinglait
+    // l'ETAT D'AVANT, pour que la question reste mesurable ; la question est
+    // tranchee, et un banc n'a pas le droit d'interdire ce qui l'a ete. La
+    // regle qu'il protege ne change pas d'un mot — un profil inconnu ne recoit
+    // pas le trousseau de l'Administrator — seul le FOND DU FILET change :
+    // KEIN_PROFIL (0 vue) au lieu de "master" (le trousseau le plus large,
+    // `diagnose` comprise). Les lignes d'avant sont citees en negatif : elles
+    // ne doivent pas revenir par megarde.
+    expect(APP).toContain("let start=account.drole||droleList[0]||KEIN_PROFIL;");
+    expect(APP).toContain("if(!droleList.includes(start))start=droleList[0]||KEIN_PROFIL;");
+    expect(APP).not.toContain('let start=account.drole||droleList[0]||"master";');
+    expect(APP).not.toContain('if(!droleList.includes(start))start=droleList[0]||"master";');
     expect(APP).toContain('setSession({role:"dispo",drole:start});');
   });
 

@@ -100,10 +100,42 @@
 //      ressuscite pas un droit retiré) : ils sont le PLANCHER sur lequel
 //      la réparation de demain s'appuiera, et ils rougiront le jour où
 //      quelqu'un les défera par mégarde.
+//
+//  ------------------------------------------------------------
+//  03.09.2026, MATIN — WILFRID A TRANCHE (Q20), ET LE BANC CHANGE DE ROLE.
+//  Rien de ce qui precede n'est efface : c'est ce recit-la qui a porte la
+//  question jusqu'a la decision. Voici la decision, et ce qu'elle a coute.
+//
+//  LA DECISION, mot pour mot : « un droit retire devient retire AU PROCHAIN
+//  CHANGEMENT D'ECRAN de la personne visee : avant chaque ecriture (et a
+//  chaque goto), l'app RELIT les droits du compte ». Ni la coupure de session
+//  (personne ne perd son travail en cours), ni l'attente de la prochaine
+//  ouverture (ce que la phrase du panneau promettait).
+//
+//  CE QUI EST POSE dans src/legacy/App.jsx :
+//    (1) un SECOND effet, a cote du routage : quand le profil que l'onglet
+//        tient ne figure plus dans `droleList` (la liste relue par AuthGate a
+//        chaque changement d'objet session, jeton rafraichi compris), il est
+//        lache sur-le-champ — repli sur le profil restant, ou KEIN_PROFIL.
+//        Le routage INITIAL garde sa garde `routedRef` (sinon les bascules de
+//        la demo seraient ecrasees) : ce n'est pas elle qu'on defait, c'est
+//        son monopole.
+//    (2) `go(v)`, le point d'etranglement de TOUTE la navigation Disposition,
+//        consulte la liste fraiche AVANT de changer d'ecran, et refuse avec
+//        son motif quand les deux se contredisent.
+//    (3) la phrase du panneau suit le fait : « Wer die App gerade offen hat,
+//        sieht die Aenderung beim naechsten Wechsel des Bildschirms. »
+//
+//  CE QUI RESTE DEBOUT, et pourquoi. La preuve ③ (prevenir l'interesse) tient
+//  toujours : il n'existe pas d'adresse par COMPTE dans `passtZuWho`
+//  ('dispo', 'dispo:<drole>', 'ma:*', 'ma:<id>'), et l'agent « notifications »
+//  n'exporte pas `rechtEntzogenNotif`. Q20 le dit : « sinon tu le nommes dans
+//  offen ». C'est fait ; le it.fails reste.
+//  ------------------------------------------------------------
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { SCHREIB_BEREICHE, darfSchreiben, DISPO_ALLOW } from "../lib/roles.js";
+import { SCHREIB_BEREICHE, darfSchreiben, DISPO_ALLOW, KEIN_PROFIL, ansichtenVon, startAnsicht } from "../lib/roles.js";
 
 const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
 // 03.09.2026 — le portail d'entrée : c'est LUI qui relit les droits, et sa
@@ -170,22 +202,35 @@ describe("R06 · A12 — ce qui est DÉJÀ acquis, et qu'il ne faut pas défaire
     // droit retiré est bel et bien retiré — ce que la phrase du panneau
     // promet, et qu'elle tient.
     expect(APP).toContain("if(rem&&droleList.includes(rem))start=rem;");
-    expect(APP).toContain('if(!droleList.includes(start))start=droleList[0]||"master";');
+    // 03.09.2026 — WILFRID TRANCHE (renvoi (a)) : le repli n'est plus
+    // `"master"` mais KEIN_PROFIL. Le banc epinglait l'ETAT D'AVANT ; il
+    // epingle desormais la decision. La regle qu'il protege est INCHANGEE —
+    // le repli reste borne a la liste du compte, donc un droit retire ne
+    // ressuscite pas — mais le fond du filet est passe du trousseau le plus
+    // LARGE (60 vues, `diagnose` comprise) au plus ETROIT (0 vue).
+    expect(APP).toContain("if(!droleList.includes(start))start=droleList[0]||KEIN_PROFIL;");
+    expect(APP).not.toContain('start=droleList[0]||"master";');
     expect(APP).toContain("if(droleList.length>1&&!(rem&&droleList.includes(rem))){");
     // Et la déconnexion efface le choix mémorisé — sinon il sauterait le
     // sélecteur au re-login avec un profil devenu faux.
     expect(GATE).toContain('if (k && k.indexOf("josan_drole") === 0) sessionStorage.removeItem(k);');
   });
 
-  it("le coût de la question est CHIFFRÉ — 19 vues et 2 domaines d'écriture restent ouverts", () => {
+  it("le coût de la question est CHIFFRÉ — 19 vues et 3 domaines d'écriture restent ouverts", () => {
     // Ce que garde, jusqu'à la fermeture de l'onglet, quelqu'un dont on
     // vient de retirer `lohn`. Ces nombres sont ceux portés à Wilfrid.
     expect(DISPO_ALLOW.lohn).toHaveLength(19);
     expect(DISPO_ALLOW.lohn).toContain("loehne");
     expect(DISPO_ALLOW.lohn).toContain("lohnmonat");
     expect(DISPO_ALLOW.lohn).toContain("lohnauto");
+    // 03.09.2026 — WILFRID TRANCHE (Q25). Le compte passe de DEUX à TROIS :
+    // `buero` (la saisie des heures de bureau) était jusqu'ici une liste
+    // recopiée dans BueroTab.jsx — invisible de cette mesure alors qu'elle
+    // valait exactement le même droit. Le chiffre porté à Wilfrid ne monte
+    // pas parce qu'un droit a été donné : il monte parce qu'un droit qui
+    // existait déjà entre enfin dans le tableau où on le compte.
     const schreibt = Object.keys(SCHREIB_BEREICHE).filter((b) => darfSchreiben(b, "lohn"));
-    expect(schreibt).toEqual(["durchfuehrung", "abschluss"]);
+    expect(schreibt).toEqual(["durchfuehrung", "abschluss", "buero"]);
   });
 });
 
@@ -196,20 +241,61 @@ describe("R06 · A12 — l'effet d'un retrait de droit", () => {
   // gênante mais exacte en silence trompeur — la personne qui règle ne
   // saurait plus que le retrait attend. Elle ne peut donc partir qu'AVEC
   // la décision de Wilfrid (question A du rapport de ce tick).
-  it.fails("① l'écran ne promet pas que le retrait attend la prochaine ouverture", () => {
+  // 03.09.2026 — RETOURNEE EN it(). La phrase disait la verite tant que
+  // `routedRef` figeait `session.drole` pour la vie de l'onglet ; Q20 a defait
+  // ce monopole, donc la phrase est devenue FAUSSE et devait partir avec lui.
+  // L'ancienne redaction est citee ici, en negatif, pour qu'elle ne revienne
+  // pas par megarde le jour ou quelqu'un « restaurerait » l'ecran.
+  it("① l'écran ne promet plus que le retrait attend la prochaine ouverture", () => {
     expect(APP).not.toContain("Die Person sieht die neue Rolle beim nächsten Öffnen der App.");
+    expect(APP).toContain("Die Rolle wird sofort gespeichert. Wer die App gerade offen hat, sieht die Änderung beim nächsten Wechsel des Bildschirms.");
   });
 
-  it.fails("② retirer un rôle touche la session vivante de la personne visée", () => {
-    // Un seul de ces mots suffirait : couper la session, la marquer périmée,
-    // ou invalider ce que son navigateur tient. Aucun n'est là.
-    //
-    // 03.09.2026 — et aucun canal ne pourrait le pousser non plus : la
-    // carte du temps réel n'abonne pas `profiles` (voir l'assertion de
-    // contexte juste dessous). Le seul chemin ouvert reste la relecture
-    // horaire du jeton, que `routedRef` jette. Trois lectures possibles,
-    // chiffrées, sont portées à Wilfrid (question A).
-    expect(SAVE_ROLLEN).toMatch(/signOut|abmelden|revoke|sitzung|invalidate/i);
+  // ------------------------------------------------------------
+  //  03.09.2026 — ② A CHANGE DE QUESTION, PARCE QUE WILFRID A TRANCHE.
+  //
+  //  L'ancienne redaction exigeait un mot de COUPURE dans `saveRollen`
+  //  (`signOut|abmelden|revoke|sitzung|invalidate`) : c'etait UNE des trois
+  //  lectures possibles portees a Wilfrid, pas la regle. La regle rendue est
+  //  la deuxieme : on ne coupe pas la session — on RELIT les droits. Un banc
+  //  n'a pas le droit d'interdire ce qui a ete tranche : il mesure desormais
+  //  la relecture, et il rougira si elle disparait.
+  //
+  //  Ce qui est mesure, dans le texte reel de src/legacy/App.jsx :
+  //   · le second effet existe et compare le profil de l'onglet a la liste
+  //     fraiche du compte ;
+  //   · son repli est KEIN_PROFIL, jamais "master" ;
+  //   · `go()` relit AVANT de changer d'ecran ;
+  //   · et le routage INITIAL garde sa garde `routedRef` — le monopole tombe,
+  //     pas la garde (sinon les bascules de la demo seraient ecrasees).
+  // ------------------------------------------------------------
+  it("② un rôle retiré est relu par la session vivante — au prochain écran", () => {
+    // (1) l'effet de relecture, et sa comparaison
+    expect(APP).toContain("if(!jetzt||droleList.includes(jetzt))return;");
+    expect(APP).toContain("const neu=droleList[0]||KEIN_PROFIL;");
+    expect(APP).toContain('setSession({role:"dispo",drole:neu});');
+    // (2) le choix memorise de l'onglet ne ressuscite pas le droit retire
+    expect(APP).toContain("if(sessionStorage.getItem(droleKey)===jetzt)sessionStorage.removeItem(droleKey);");
+    // (3) `go()` relit AVANT le changement d'ecran
+    expect(APP).toContain("const droleFrisch=props.droleList;");
+    expect(APP).toContain("const rechtNochDa=()=>!Array.isArray(droleFrisch)||!droleFrisch.length||droleFrisch.includes(drole);");
+    expect(APP).toContain("const go=(v)=>{if(rechtNochDa()&&allow.includes(v)){setView(v);return true;}");
+    // (4) et le refus n'est pas muet — decision du 11.08, « plus de clic en silence »
+    expect(APP).toContain("Deine Rolle wurde geändert. Diese Ansicht ist für dein Profil nicht mehr freigegeben.");
+  });
+
+  it("② — la porte d'entrée ne replie plus sur le trousseau du Master", () => {
+    // Les TROIS replis « master » de la porte d'entree sont partis.
+    expect(APP).not.toContain('let start=account.drole||droleList[0]||"master";');
+    expect(APP).not.toContain('drole={session?.drole||"master"}');
+    expect(APP).toContain("let start=account.drole||droleList[0]||KEIN_PROFIL;");
+    expect(APP).toContain("drole={session?.drole||KEIN_PROFIL}");
+    // Et le compte sans profil connu LE LIT, au lieu d'un menu vide muet.
+    expect(APP).toContain("{drole===KEIN_PROFIL&&");
+    expect(APP).toContain("tt(KEIN_PROFIL_TEXT)");
+    // Le chiffre de la decision : 0 vue contre 19 (le profil `lohn` du recit).
+    expect(ansichtenVon(KEIN_PROFIL)).toEqual([]);
+    expect(startAnsicht(KEIN_PROFIL)).toBe("konto");
   });
 
   it("le contexte de ② est mesuré, pas supposé — `profiles` n'est pas dans la carte du temps réel", () => {

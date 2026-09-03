@@ -326,3 +326,42 @@ export function mitAuNachgereicht(antraege, id, { fileId, fname, akteur, jetzt }
     ? { ...a, fileId, fname: txt(fname) || "AU-Bescheinigung", auNachgereicht: stempel }
     : a));
 }
+
+// ============================================================
+//  03.09.2026 — WILFRID TRANCHE (renvoi n°14) : LE VOCABULAIRE DE LA FILE
+//  DES LIBÉRATIONS. « hinfällig » n'est pas « abgelehnt ».
+//
+//  CE QUI ÉTAIT MESURÉ. `urlaubFreigaben` porte TROIS issues depuis le 02.09 :
+//  `urlaubStornieren` (verwaltung/repository.js l.827-833) fait passer à
+//  `hinfaellig` la demande dont le congé a été annulé — la question a cessé de
+//  se poser, PERSONNE n'a refusé. L'écran, lui, tenait un ternaire à deux
+//  issues (AbwesenheitenView.jsx l.154) : tout ce qui n'était pas
+//  `freigegeben` sortait sous la croix et le mot `abgelehnt`. Le congé
+//  d'Anna Meier storné s'affichait « ✕ … — abgelehnt · <qui a stornié> » : un
+//  refus de l'Einsatzleitung qui n'a jamais eu lieu, attribué à quelqu'un qui
+//  n'a rien refusé — et lisible par le Mitarbeiter concerné.
+//
+//  La règle vit ICI, pas dans le JSX : un mot d'état est une règle métier, et
+//  le banc doit pouvoir l'épingler sans rendre l'écran. Le jour où le dépôt
+//  posera un quatrième état, il n'aura qu'UN endroit où se déclarer.
+//
+//  L'ABSENCE est volontaire pour un état inconnu : l'écran retombe alors sur
+//  le mot brut du statut, jamais sur « abgelehnt ». Ne rien savoir dire vaut
+//  mieux que dire un refus qui n'a pas eu lieu.
+//
+//  `hinfällig` est une chaîne d'écran NEUVE : elle passe par tt() et ses cinq
+//  traductions sont dues aux dictionnaires (rendues par l'agent à la session).
+// ============================================================
+export const FREIGABE_WORT = {
+  freigegeben: "freigegeben",
+  abgelehnt: "abgelehnt",
+  hinfaellig: "hinfällig",
+};
+
+/** Le signe qui précède le mot. La croix EST la marque du refus : une
+ *  question devenue caduque ne la porte pas. */
+export const FREIGABE_ZEICHEN = {
+  freigegeben: "✓",
+  abgelehnt: "✕",
+  hinfaellig: "⊘",
+};

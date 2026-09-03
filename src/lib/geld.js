@@ -1,5 +1,8 @@
 import { clean, euro } from "./format.js";
-import { revDate, dayDate, tagStart, tagEnde } from "./dates.js";
+// 03.09.2026 (Q23) — `dayDate` + `isoDay` : la SEULE façon de donner un jour de
+// calendrier à un Einsatz, qui ne porte qu'un INDEX de jour (0..6) et le lundi de
+// sa semaine. Deux fabricants d'une même date finissent toujours par diverger.
+import { revDate, dayDate, isoDay, tagStart, tagEnde } from "./dates.js";
 import { lohnVoll, maByName } from "./lohn.js";
 import { allEinsaetze, weekEinsaetze } from "./woche.js";
 import { distanceKm } from "./geo.js";
@@ -273,11 +276,79 @@ export function buildGeld(data,fin,opts){
   const doppelt=doppelteZuordnung(data,O.rechnreg);
   return{all,valid,erloes,lohnBy,zuBy,netBy,fuelBy,unmatched,forderungen,anrOffen,F,rnOf,doppelt};}
 
+// ------------------------------------------------------------
+//  03.09.2026 — WILFRID TRANCHE (Q23) : LE CARBURANT DE LA SEMAINE
+//  SE LIT AUSSI JOUR PAR JOUR.
+//
+//  MESURE D'AVANT. `calcFuelWeek` ne rendait qu'un TOTAL DE SEMAINE
+//  (`{km,l,eur,n}`) écrit dans `state:fuelwk`. Tout écran qui veut un JOUR —
+//  ou un MOIS, quand la semaine coupe le mois en deux comme 31.08→06.09 —
+//  n'avait que deux issues, toutes deux fausses : diviser le total par sept
+//  (des euros de carburant apparaissent les jours où personne n'a roulé,
+//  et le mois d'août reçoit six jours de septembre), ou renoncer et ne rien
+//  montrer. La répartition se construit donc AU MOMENT DU CALCUL, le seul
+//  endroit où chaque Einsatz porte encore son jour : la distance d'un
+//  aller-retour, ses litres et ses euros se rangent au jour DE L'EINSATZ.
+//
+//  CONTRAT posé ici, lu par l'écran (agent « app-jsx ») :
+//      rec.proTag = { "YYYY-MM-DD": { km, l, eur, n } }
+//      somme(proTag) === { rec.km, rec.l, rec.eur, rec.n }, au centime près.
+//
+//  L'ARRONDI EST LE PIÈGE, et c'est lui qui coûte. Les totaux s'arrondissent
+//  au dixième de km, au dixième de litre et au centime ; sept jours arrondis
+//  chacun de leur côté ne retombent PAS sur le total arrondi (jusqu'à une
+//  demi-unité par jour, donc ±0,03 € sur sept jours — un écart qui, une fois
+//  affiché à côté du total, fait douter des deux). On calcule donc en unités
+//  ENTIÈRES (dixièmes, centimes) et le résidu — au plus une unité — est
+//  recollé sur le plus gros jour. Aucun euro n'est inventé : le total reste
+//  exactement celui de la semaine, et il n'existe qu'une seule addition.
+//
+//  DEUX CHOIX SECONDAIRES, pris au plus PRUDENT et écrits ici plutôt que tus :
+//   · un Einsatz SANS ROUTE (adresse manquante, géocodeur muet — déjà compté
+//     dans `fails`) compte quand même dans le `n` de son jour, avec 0 km.
+//     Sinon le jour tairait qu'une voiture y a roulé sans qu'on sache la
+//     mesurer, et somme(n) cesserait de valoir `rec.n`.
+//   · un Einsatz que la semaine ne sait pas DATER (`monday` absent ou illisible
+//     sur de vieilles semaines) n'est posé dans AUCUN jour : il est compté à
+//     part dans `rec.undatiert`, `rec.proTagVollstaendig` passe à false et le
+//     résidu n'est PAS recollé. Mieux vaut dire « il manque ceci » que poser
+//     des kilomètres sur un jour au hasard.
+// ------------------------------------------------------------
+/** Répartition jour par jour, exacte à l'unité près.
+ *  @param roh    {"YYYY-MM-DD":{km,n}} — kilomètres BRUTS (non arrondis) du jour.
+ *  @param ziel   {km,l,eur} totaux de la semaine en unités ENTIÈRES
+ *                (dixièmes de km, dixièmes de litre, centimes).
+ *  @param recoller  false quand la semaine porte des Einsätze non datés :
+ *                on ne force alors aucune somme, on la laisse incomplète.
+ *  @returns {"YYYY-MM-DD":{km,l,eur,n}} */
+export function fuelProTag(roh,ziel,verbrauch,preis,recoller){
+  const tage=Object.keys(roh||{}).sort();          // ISO : l'ordre du texte EST l'ordre du temps
+  const kmVon=(t)=>+((roh[t]||{}).km)||0;
+  const ganz={};const summe={km:0,l:0,eur:0};
+  tage.forEach(t=>{const km=kmVon(t);const l=km*verbrauch/100;
+    const z={km:Math.round(km*10),l:Math.round(l*10),eur:Math.round(l*preis*100)};
+    ganz[t]=z;summe.km+=z.km;summe.l+=z.l;summe.eur+=z.eur;});
+  if(recoller&&tage.length){
+    // Le plus gros jour porte le résidu ; à égalité, le plus ancien (le tri
+    // ci-dessus rend le choix reproductible d'un calcul à l'autre).
+    let gross=tage[0];tage.forEach(t=>{if(kmVon(t)>kmVon(gross))gross=t;});
+    ["km","l","eur"].forEach(k=>{const soll=ziel&&Number.isFinite(ziel[k])?ziel[k]:summe[k];
+      const d=soll-summe[k];if(Number.isFinite(d)&&d)ganz[gross][k]+=d;});}
+  const out={};
+  tage.forEach(t=>{out[t]={km:ganz[t].km/10,l:ganz[t].l/10,eur:ganz[t].eur/100,n:((roh[t]||{}).n)|0};});
+  return out;}
+
 export async function calcFuelWeek(data,sd,wt,fuelwk,setFuelwk,toast){
   const week=data.weeks.find(x=>x.tag===wt);if(!week)return null;
   const autos=weekEinsaetze(week).filter(e=>e.auto&&e.wirk.fuel);
   let km2=0,fails=0;
+  // Q23 : les kilomètres bruts, rangés sous le jour de l'Einsatz.
+  const roh={};let undatiert=0;
   for(const e of autos){const st=maByName(sd,e.name)?.start||"";
+    // Q23 : le jour se lit AVANT les deux sorties `continue` — un Einsatz sans
+    // route compte dans le `n` de son jour avec 0 km, il ne disparaît pas.
+    const iso=isoDay(dayDate(week.monday,e.tag));
+    if(iso)(roh[iso]=roh[iso]||{km:0,n:0}).n++;else undatiert++;
     // R08 (02.09.2026, agents) — « le NOM du chantier repartait au géocodeur
     // dans le calcul du carburant ». Le repli sur le NOM du chantier envoyait
     // « FINALTEST-BAU-002 » à un géocodeur qui rend presque toujours quelque
@@ -290,9 +361,16 @@ export async function calcFuelWeek(data,sd,wt,fuelwk,setFuelwk,toast){
     if(!st||!zl){fails++;continue;}
     const km=await distanceKm(st,zl);
     if(km==null){fails++;continue;}
-    km2+=km*2;}
+    km2+=km*2;
+    if(iso)roh[iso].km+=km*2;}
   const l=km2*sd.verbrauch/100;
-  const rec={km:Math.round(km2*10)/10,l:Math.round(l*10)/10,eur:Math.round(l*sd.preis*100)/100,n:autos.length,fails,ts:new Date().toISOString()};
+  // Q23 : les totaux d'abord en unités ENTIÈRES — ce sont EUX que la
+  // répartition doit retrouver, pas une seconde version arrondie autrement.
+  const zKm=Math.round(km2*10),zL=Math.round(l*10),zEur=Math.round(l*sd.preis*100);
+  const rec={km:zKm/10,l:zL/10,eur:zEur/100,n:autos.length,fails,
+    proTag:fuelProTag(roh,{km:zKm,l:zL,eur:zEur},sd.verbrauch,sd.preis,!undatiert),
+    proTagVollstaendig:!undatiert,undatiert,
+    ts:new Date().toISOString()};
   setFuelwk({...fuelwk,[wt]:rec});
   toast&&toast(`Kraftstoff ${wt}: ${rec.km} km · ${euro(rec.eur)}${fails?` · ${fails} ohne Route`:""}`);
   return rec;}

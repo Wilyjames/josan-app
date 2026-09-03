@@ -11,10 +11,16 @@
 //  catégorie, donc aucun classement manuel à tenir à jour, et rien ne peut
 //  diverger de la pièce d'origine.
 //
+//  03.09.2026 — WILFRID TRANCHE (Q28) : un document porte aussi sa DATE DE
+//  VALIDITÉ (`gueltigBis`) quand sa source en connaît une — `ablaufAm` d'un
+//  Mitarbeiter-Dokument, `ablauf` d'un Nachweis, `tuevBis` du véhicule pour un
+//  rapport TÜV. C'est le §12.2 (dateien/qualitaet.js `vollstaendigkeit`) qui
+//  juge, pas le centre : ici on transporte le fait, on ne l'invente pas.
+//
 //  Logique pure (aucun React, aucune écriture) — testable directement.
 // ============================================================
 import { clean, euro } from "../../lib/format.js";
-import { dayDate } from "../../lib/dates.js";
+import { dayDate, isoDay } from "../../lib/dates.js";
 import { herkunftText } from "../../lib/herkunft.js";
 
 /** Catégories automatiques. `ord` = ordre d'affichage par défaut, que
@@ -115,12 +121,37 @@ const iso = (x) => {
   return isNaN(d.getTime()) ? null : d.toISOString();
 };
 
+// 03.09.2026 — WILFRID TRANCHE (Q28) : UNE PIÈCE QUI EXPIRE LE DIT.
+//  Le jour jusqu'auquel un document vaut — `ablaufAm` d'un Mitarbeiter-Dokument,
+//  `ablauf` d'un Nachweis, `tuevBis` du véhicule dont on garde le rapport HU.
+//  Ce n'est PAS `iso()` : un JOUR n'est pas un instant, et le reparser en
+//  horodatage le décalerait d'un fuseau (lib/dates.js, 11.08 ; même règle que
+//  `tagLokal` dans dateien/qualitaet.js, qui lira cette valeur). Un objet Date
+//  ou un instant se ramène au jour LOCAL, jamais au jour UTC (règle n°252) —
+//  sinon le Sicherheitsplan « valable jusqu'au 01.03 » serait encore valable le
+//  02.03 à 00 h 30 à Berlin, exactement le défaut déjà payé côté §12.2.
+//  Rien de lisible → `null` : on n'invente aucune péremption.
+const gueltigTag = (x) => {
+  if (!x) return null;
+  if (x instanceof Date) return isoDay(x) || null;
+  const s = String(x).trim();
+  if (!s) return null;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;          // un JOUR : tel quel
+  const d = new Date(s);                                  // un INSTANT : jour LOCAL
+  return isNaN(d.getTime()) ? null : (isoDay(d) || null);
+};
+
 /** Un document du centre : forme unique quelle que soit son origine. */
-const dok = ({ id, dateiId, name, kategorie, bezug, datum, wer, herkunft, startStatus }) => ({
+const dok = ({ id, dateiId, name, kategorie, bezug, datum, wer, herkunft, startStatus,
+  gueltigBis }) => ({
   id, dateiId: dateiId || null,
   name: clean(name) || "Dokument",
   kategorie, bezug: clean(bezug) || "",
   datum: iso(datum), wer: clean(wer) || "",
+  // 03.09.2026 — WILFRID TRANCHE (Q28) : la DATE DE VALIDITÉ de la pièce,
+  // quand la pièce en porte une. `null` sinon — et un document sans date reste
+  // « vorhanden » au §12.2 : ne rien savoir n'est pas une raison de périmer.
+  gueltigBis: gueltigTag(gueltigBis),
   herkunft, // écran d'origine — sert au clic « ouvrir la source »
   // Statut de DÉPART déduit de la source (concept Eingang) : une pièce déjà
   // traitée en amont n'arrive pas « neu » dans la corbeille de quelqu'un.
@@ -205,12 +236,27 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
     const f = (Array.isArray(fp.fahrzeuge) ? fp.fahrzeuge : []).find((x) => x.id === id);
     return f ? `${f.kennzeichen}${f.name ? " · " + f.name : ""}` : "";
   };
+  // 03.09.2026 — WILFRID TRANCHE (Q28), lecture PRUDENTE du cas TÜV. Une pièce
+  // du Fahrzeugpostfach ne porte AUCUNE date à elle (`fahrzeugDokumentAnlegen`
+  // écrit id/fahrzeugId/art/titel/dateiId/dateiName/wer/ts, fuhrpark/repository
+  // l.510-514) ; la seule échéance connue de la maison est `fahrzeug.tuevBis`,
+  // celle-là même qui BLOQUE le véhicule (fuhrpark/logic.js
+  // `fahrzeugNutzungssperre`). On ne la reprend que sur les pièces déclarées
+  // « tuev » (DOK_ARTEN, FuhrparkBereich l.645) : le sens y est le même.
+  // Pourquoi c'est le côté prudent : sans date, la pièce comptait « vorhanden »
+  // de toute façon. Reprendre `tuevBis` ne peut donc QUE faire apparaître un
+  // « abgelaufen » — jamais en faire disparaître un.
+  const fzTuevBis = (id) => {
+    const f = (Array.isArray(fp.fahrzeuge) ? fp.fahrzeuge : []).find((x) => x.id === id);
+    return (f && f.tuevBis) || null;
+  };
   for (const d of Array.isArray(fp.dokumente) ? fp.dokumente : []) {
     if (!d || !d.dateiId) continue;
     out.push(dok({
       id: "fz:" + d.id, dateiId: d.dateiId, name: d.titel || d.dateiName,
       kategorie: "fahrzeug", bezug: fzName(d.fahrzeugId),
       datum: d.ts, wer: d.wer, herkunft: { view: "fzpostfach", id: d.fahrzeugId },
+      gueltigBis: d.gueltigBis || (d.art === "tuev" ? fzTuevBis(d.fahrzeugId) : null),
     }));
   }
   for (const p of Array.isArray(fp.protokolle) ? fp.protokolle : []) {
@@ -249,6 +295,12 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
       kategorie: "ma_dokument", bezug: maName(d.mitarbeiterId) || d.mitarbeiterId || "",
       datum: d.ausgestelltAm || d.createdAt, wer: "",
       herkunft: { view: "stamm", id: d.mitarbeiterId },
+      // 03.09.2026 — WILFRID TRANCHE (Q28) : `ablaufAm` est LA date qui décide
+      // si le Schein vaut encore — c'est déjà elle qui bloque la planification
+      // à J-30/J-7 (verwaltung/repository.js `dokumentSpeichern`). Le centre la
+      // portait nulle part : un BÜP échu s'affichait comme un contrat à durée
+      // indéterminée. Un `ablaufAm` null (Arbeitsvertrag) reste « vorhanden ».
+      gueltigBis: d.ablaufAm || null,
     }));
   }
 
@@ -310,6 +362,12 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
       // `maId` (R22, 03.09.2026) : la provenance porte le porteur, pas seulement
       // la pièce — c'est par elle que l'écran d'origine sait de QUI parler.
       wer: q.von || "", herkunft: { view: "dokumente", id: q.id, maId: q.maId || "" },
+      // 03.09.2026 — WILFRID TRANCHE (Q28) : `ablauf` est la date de validité
+      // du Nachweis (ZertPflege, App.jsx l.8501 : `ablauf:abl||""`). Elle
+      // servait déjà de `datum` de repli quelques lignes plus haut (Q40) ; elle
+      // dit maintenant ce qu'elle est vraiment. `ablauf:""` (saisi sans date)
+      // → null : un Nachweis sans échéance ne périme pas.
+      gueltigBis: q.ablauf || null,
     }));
   }
 

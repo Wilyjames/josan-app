@@ -16,6 +16,10 @@
 //       des semaines trop tard) ;
 //   S3  la paie au centime : la somme des lignes DATEV d'un homme
 //       diverge de son Brutto (doctrine du n°230 et du TEST 48).
+//       03.09.2026 — WILFRID TRANCHE (Q6) : l'étalon de cette porte est
+//       le BRUTTO, donc S3 ne somme que les Lohnarten BRUTES et laisse
+//       dehors les deux Lohnarten de retenue (2000 Abzüge, 2001
+//       Rundung) — voir `ABZUG_LOHNARTEN` plus bas.
 //
 //  DISCIPLINE DU TÉMOIN : jamais une exception qui remonte (chaque
 //  geste est sous try/catch total) ; jamais deux constats du même fait
@@ -119,16 +123,62 @@ export function meldePlanbarkeit({ gesperrt, gesamt, quelle = "" }) {
 }
 
 // ---- S3 : la paie au centime ----
-export function pruefeLohnCent({ brutto, summeZeilen }) {
-  return Math.abs((+brutto || 0) - (+summeZeilen || 0)) >= 0.005;
+// 03.09.2026 — WILFRID TRANCHE (Q6) : l'étalon de la porte DATEV reste le
+// BRUTTO, donc S3 ne compare que ce qui FAIT le Brutto. Les deux Lohnarten
+// de retenue sortent de la somme : 2000 « Abzuege (Vorschuss/Kraftstoff) »
+// et 2001 « Rundung (Auszahlung) » — elles ne montent pas le brut, elles
+// descendent l'Auszahlung (Q49 du 02.09.2026).
+// LE FAIT MESURÉ : un homme en Urlaub 10 h = 200,00 € de brut avec une
+// avance de 6,98 € sortait 1003=200,00 et 2000=−6,98 ; S3 mesurait
+// |200,00 − 193,02| = 6,98 et inscrivait un constat `lohn_cent` à CHAQUE
+// export DATEV de CHAQUE homme qui a une avance. Après : 200,00 = 200,00,
+// silence — et une vraie divergence du brut se voit de nouveau.
+//
+// SOURCE DES NUMÉROS : `src/modules/lohn/logic.js` — `datevZeilen()` écrit
+// 1000 (Grundlohn), `KATEGORIE_LOHNART` 1001..1004 (up/krank/urlaub/
+// feiertag), les Zuschläge sous leur numéro de règle (`lohnartFuerRegel`,
+// base 8100, SAISISSABLE par le Steuerberater), puis 2000 et 2001. Seuls
+// 2000/2001 y sont des littéraux non exportés : ils sont recopiés ici
+// (nommé dans `offen`), le reste n'a PAS besoin d'être recopié.
+// LECTURE LA PLUS PRUDENTE (choix secondaire non tranché) : on nomme ce
+// qu'on RETIRE, jamais ce qu'on garde. Une liste blanche de numéros bruts
+// aurait rendu muette toute Lohnart neuve — un Zuschlag renuméroté 8200,
+// la ligne Büro 1010/1011 du n°143 — c'est-à-dire caché de l'argent. Ici
+// tout numéro inconnu, et tout numéro illisible, COMPTE dans le brut :
+// au pire la sentinelle parle, jamais elle ne se tait.
+export const ABZUG_LOHNARTEN = Object.freeze([2000, 2001]);
+const ABZUG_SET = new Set(ABZUG_LOHNARTEN);
+export function istBruttoLohnart(lohnart) {
+  const n = Math.trunc(+lohnart);
+  if (!Number.isFinite(n)) return true;   // un numéro illisible reste compté
+  return !ABZUG_SET.has(n);
 }
-export function meldeLohnDivergenz({ name, monat, brutto, summeZeilen, quelle = "" }) {
+/** La somme des lignes DATEV d'un homme, retenues exclues — l'étalon du
+ *  Brutto. Rendue au centime : la comparaison se fait sur des euros. */
+export function summeBruttoZeilen(zeilen) {
+  if (!Array.isArray(zeilen)) return 0;
+  let s = 0;
+  for (const z of zeilen) {
+    if (!z || !istBruttoLohnart(z.lohnart)) continue;
+    s += +z.betrag || 0;
+  }
+  return Math.round(s * 100) / 100;
+}
+/** L'appelant donne ses LIGNES (`zeilen`) et la sentinelle somme elle-même ;
+ *  `summeZeilen` reste accepté pour l'appelant qui somme encore lui-même —
+ *  il est alors pris tel quel, la sentinelle ne peut plus rien en retirer. */
+export function pruefeLohnCent({ brutto, summeZeilen, zeilen }) {
+  const summe = Array.isArray(zeilen) ? summeBruttoZeilen(zeilen) : (+summeZeilen || 0);
+  return Math.abs((+brutto || 0) - summe) >= 0.005;
+}
+export function meldeLohnDivergenz({ name, monat, brutto, summeZeilen, zeilen, quelle = "" }) {
   try {
-    if (!pruefeLohnCent({ brutto, summeZeilen })) return;
+    const summe = Array.isArray(zeilen) ? summeBruttoZeilen(zeilen) : (+summeZeilen || 0);
+    if (!pruefeLohnCent({ brutto, summeZeilen: summe })) return;
     konstatiere("lohn_cent", `${monat}|${String(name).toLowerCase()}`, {
-      was: "la somme des lignes DATEV diverge du Brutto — le centime du n°230",
-      name: String(name), monat, brutto: +brutto, summeZeilen: +summeZeilen,
-      diff: Math.round(((+brutto || 0) - (+summeZeilen || 0)) * 100) / 100, quelle,
+      was: "la somme des Lohnarten BRUTES diverge du Brutto — le centime du n°230 (Q6 : 2000/2001 hors somme)",
+      name: String(name), monat, brutto: +brutto, summeZeilen: summe,
+      diff: Math.round(((+brutto || 0) - summe) * 100) / 100, quelle,
     });
   } catch { /* témoin */ }
 }

@@ -34,6 +34,38 @@
 //  applique la MÊME loi (K-1414 : choisir son mois AVANT de lire) avec le
 //  geste de cet écran-là — ce n'est pas un helper dupliqué.
 //
+//  ------------------------------------------------------------
+//  03.09.2026 — CE QUE LA NUIT DU 02 AU 03.09 A CHANGÉ SOUS CETTE SONDE
+//  (32 mesureurs, 45 répareurs, puis 42 agents ; registre K-1452..K-1524,
+//  69 clefs fermées, 4 ouvertes ; suite 772 fichiers / 10 789 verts /
+//  11 « expected fail »). On met à jour, on n'efface pas.
+//
+//  · LE « 0,00 € » DU MOIS VIDE N'EST PAS LA QUESTION OUVERTE Q11. La nuit
+//    laisse debout, chez Wilfrid, `lohnkern-abzug-ohne-zeile` : « un homme
+//    sans AUCUNE heure dans le mois mais qu'une retenue vise — faut-il
+//    ouvrir une ligne (Brutto 0,00 €, Abzüge 300,00 €, Auszahlung
+//    −300,00 €) ou publier 0,00 € ? » Cet écran-ci n'est PAS concerné, et
+//    la sonde le dit au lieu de le deviner : src/modules/lohn/nachweis.js
+//    ne connaît AUCUNE retenue (zéro occurrence de `abzug` dans le
+//    fichier) — le panneau Lohnkosten du Stundenzettel additionne des
+//    heures et des catégories, jamais des coupes. Le Lohn-Monat, lui,
+//    est l'écran d'à côté (mitAbzuegen, logic.js), et c'est LUI que la
+//    décision de Wilfrid déplacera. Tant qu'il n'a pas répondu, aucune
+//    sonde ne mesure ce point en rouge : ici il n'est même pas mesuré.
+//
+//  · monthKey REFUSE DÉSORMAIS UNE DATE ILLISIBLE et rend "" au lieu de
+//    « NaN-NaN » (src/lib/dates.js l.162, banc zeit-datumsautoritaet ④/⑤).
+//    Conséquence DIRECTE sur cet écran : NachweisTab l.239-243 sème sa
+//    liste de mois avec `monthKey(e.date)` — un Einsatz à date illisible
+//    y pose donc une option de VALEUR VIDE (monthLabel rend "" aussi, l.273
+//    : l'option est muette). Le repérage du <select> de mois exigeait que
+//    TOUTES les options soient des clés `AAAA-MM` : depuis la garde, il ne
+//    trouvait plus AUCUN sélecteur et la sonde rougissait sur la
+//    RÉPARATION du 03.09. Il tolère maintenant l'option vide, exige au
+//    moins une vraie clé, et MESURE les vides — leur sort est la question
+//    `zeit-datumsautoritaet`, également ouverte chez Wilfrid.
+//  ------------------------------------------------------------
+//
 //  RÉ-EXÉCUTION (Wortlaut 174+175, doctrine TEST 43) : le semis du taux à
 //  zéro RESTE d'un lauf à l'autre — la sonde LIT l'état avant de poser
 //  (comme TEST 43/46), jamais ne suppose un champ vierge. Rien n'est donc
@@ -104,16 +136,23 @@ async function waehleMitarbeiter(page, name) {
 // des champs de la barre d'actions ; un champ inséré devant faisait lire le
 // mauvais élément en silence. On reconnaît le sélecteur de mois à ce qu'il
 // EST : celui dont toutes les options portent une clé `AAAA-MM`
-// (NachweisTab.jsx : `value={m}`, libellé traduit par monthLabel — donc on
-// lit la VALEUR, jamais le libellé, qui change avec la langue).
+// (NachweisTab.jsx l.272-274 : `value={m}`, libellé traduit par monthLabel —
+// donc on lit la VALEUR, jamais le libellé, qui change avec la langue).
 // Le geste tient en trois lignes et vit DEUX fois dans ce fichier (lecture et
 // pose) : le passer au navigateur comme une chaîne à `eval` serait pire — la
 // page peut interdire eval, et l'outil de style le refuse.
+// 03.09.2026 — `every` NE PEUT PLUS ÊTRE LA LOI. Depuis la garde de
+// monthKey (dates.js l.162, banc zeit-datumsautoritaet ④), un Einsatz à date
+// illisible pose une option de valeur VIDE dans cette liste (NachweisTab
+// l.241, `s.add(monthKey(e.date))`). Le `every` faisait alors dire « aucun
+// <select> de mois » et la sonde rougissait sur la réparation. On exige donc
+// au moins UNE vraie clé, et l'on tolère les vides — que l'on MESURE.
 const lireEtatMois = (page) => page.evaluate(() => {
   const moisSelect = (s) => [...s.querySelectorAll(".kf-lt-akt select")]
     .find((el) => {
       const v = [...el.querySelectorAll("option")].map((o) => o.value);
-      return v.length > 0 && v.every((x) => /^\d{4}-\d{2}$/.test(x));
+      return v.some((x) => /^\d{4}-\d{2}$/.test(x))
+        && v.every((x) => x === "" || /^\d{4}-\d{2}$/.test(x));
     });
   const s = [...document.querySelectorAll("section.sec")]
     .find((x) => /STUNDENZETTEL/.test((x.querySelector(".sec-t") || {}).innerText || ""));
@@ -136,11 +175,14 @@ const lireEtatMois = (page) => page.evaluate(() => {
 // elle CONSTATE d'abord (c'est l'assertion K-1417), puis POSE le mois courant.
 // Sans ce geste, un atterrissage sur un mois porteur de données faisait rougir
 // « Lohnkosten-Gesamt = 0,00 € » pour un mois qui n'est pas celui du bord.
+// (03.09.2026 : même tolérance à l'option vide que `lireEtatMois` — voir le
+// commentaire au-dessus ; les deux gestes doivent reconnaître LE MÊME select.)
 const monatWaehlen = (page, monat) => page.evaluate((monat) => {
   const moisSelect = (s) => [...s.querySelectorAll(".kf-lt-akt select")]
     .find((el) => {
       const v = [...el.querySelectorAll("option")].map((o) => o.value);
-      return v.length > 0 && v.every((x) => /^\d{4}-\d{2}$/.test(x));
+      return v.some((x) => /^\d{4}-\d{2}$/.test(x))
+        && v.every((x) => x === "" || /^\d{4}-\d{2}$/.test(x));
     });
   const s = [...document.querySelectorAll("section.sec")]
     .find((x) => /STUNDENZETTEL/.test((x.querySelector(".sec-t") || {}).innerText || ""));
@@ -247,11 +289,31 @@ export const probe = {
 
         const etat = await lireEtatMois(page);
         o.mesure("mois_vide_etat", etat);
+        // 03.09.2026 — UNE OPTION VIDE SE NOMME, ELLE NE SE JUGE PAS. Depuis
+        // la garde de monthKey (dates.js l.162), un Einsatz à date illisible
+        // entre dans cette liste avec une valeur "" (NachweisTab l.241). Le
+        // sort de ces Einsätze — invisibles, ou nommés « Datum unlesbar » dans
+        // Lohn ▸ Klärung — est la question `zeit-datumsautoritaet` POSÉE À
+        // WILFRID le 03.09 : tant qu'il n'a pas répondu, la sonde compte, elle
+        // n'accuse pas.
+        const optionsVides = ((etat && etat.options) || []).filter((x) => x === "").length;
+        o.mesure("mois_vide_options_sans_cle", {
+          nombre: optionsVides,
+          statut: optionsVides
+            ? "attente de decision (zeit-datumsautoritaet, 03.09) — un Einsatz a date illisible pose une option muette ; ce n'est PAS mesure en rouge"
+            : "aucune",
+        });
         o.ok(!!etat && etat.panneau, "le panneau Lohnkosten se rend sur un mois vide (pas d'écran blanc)");
         o.ok(!!etat && etat.monatCourant === monatLokal,
           `la lecture porte bien sur ${monatLokal} (lu: ${etat && etat.monatCourant})`);
+        // 03.09.2026 — CE 0,00 € RESTE UNE LOI, PAS UNE QUESTION OUVERTE : le
+        // Stundenzettel ne connaît aucune retenue (nachweis.js n'a pas une
+        // seule occurrence de `abzug`). La question laissée à Wilfrid
+        // (`lohnkern-abzug-ohne-zeile` : un mois sans heures MAIS avec une
+        // coupe) porte sur le Lohn-Monat / le DATEV, pas sur ce panneau.
         o.ok(!!etat && etat.gesamt === "0,00 €",
-          `${MOIS_VIDE_MA}, mois vide : Lohnkosten-Gesamt = 0,00 € — lu ${JSON.stringify(etat && etat.gesamt)}`);
+          `${MOIS_VIDE_MA}, mois vide : Lohnkosten-Gesamt = 0,00 € — lu ${JSON.stringify(etat && etat.gesamt)}`
+          + " (le Stundenzettel ignore les retenues : la question ouverte lohnkern-abzug-ohne-zeile ne touche pas cet écran)");
         o.ok(!!etat && !(etat.lignes || []).some((l) => /NaN|undefined/.test(l)),
           "aucune ligne du panneau Lohnkosten ne porte NaN ni undefined");
         await page.screenshot({ path: "v10-r01-a5-mois-vide.jpeg", type: "jpeg", quality: 70 });

@@ -33,9 +33,18 @@
 //     La comparaison pèse désormais le CONTENU (R26 ⒜⒝⒞) ;
 //   · l'effacement des protocoles laissait sa trace sur l'écran d'AUDIT et
 //     rien sur l'écran du JOURNAL qu'il venait de vider (R26 ⒬).
+//
+//  03.09.2026 — WILFRID TRANCHE (Q3) : LES DEUX BOUTONS DE LA CARTE
+//  « Zurücksetzen » EXIGENT LA MÊME CHOSE. « Alle System- und
+//  Materialprotokolle endgültig leeren » demande désormais un MOTIF
+//  obligatoire (blancs compris refusés, comme la remise à zéro globale) et
+//  son audit nomme la PERSONNE — plus jamais « Administrator » par défaut,
+//  qui est un rôle et non quelqu'un (n°159). Voir `adminProtokolleLoeschen`.
 // ============================================================
 import { sGet, sSet, DEMO, istGlobalDemo } from "./storage.js";
-import { logEreignis } from "./verlauf.js";
+// 03.09.2026 — WILFRID TRANCHE (Q3) : le « qui » de l'audit se mesure avec la
+// règle de la maison (n°159, verlauf.js l.91) — un RÔLE n'est jamais un auteur.
+import { logEreignis, akteurPerson, verlaufAkteur } from "./verlauf.js";
 // R25 (03.09) : la clé photo d'un accès Disposition — la règle vit dans
 // roles.js, on ne la ré-écrit pas ici.
 import { dpAvatarId } from "./roles.js";
@@ -394,6 +403,30 @@ export async function letztesResetBackupWiederherstellen() {
  * R26 ⒬ (03.09) : …et l'acte d'effacement OUVRE le journal neuf, comme le
  * Werksreset ouvre le sien (modules/demo/global.js, « l'acte fondateur »). */
 export async function adminProtokolleLoeschen({ wer, grund } = {}) {
+  // 03.09.2026 — WILFRID TRANCHE (Q3) : LE MOTIF EST OBLIGATOIRE, BLANCS
+  // COMPRIS, comme chez le voisin `dashboardsZuruecksetzen` (l.288-289).
+  // Ce qui est remplacé : `grund: String(grund || "").trim() || null` — le
+  // motif était FACULTATIF et l'écran ne le demandait même pas. Mesuré sur le
+  // banc : après un clic, l'audit portait `grund: null` et personne ne pouvait
+  // dire POURQUOI les journaux avaient disparu. Les deux boutons de la même
+  // carte effacent la même mémoire ; ils exigent désormais la même phrase.
+  // Le refus est jeté AVANT la photo : un geste refusé ne bouge rien.
+  const g = String(grund || "").trim();
+  if (!g) throw new Error("Grund ist Pflicht");
+  // 03.09.2026 — WILFRID TRANCHE (Q3) : L'AUDIT NOMME LA PERSONNE, JAMAIS
+  // « Administrator » PAR DÉFAUT. Ce qui est remplacé : `String(wer ||
+  // "Administrator")`. « Administrator » est un RÔLE — le n°159 l'a compté
+  // 100 fois dans la case « qui » d'un journal de 310 entrées où 64 seulement
+  // nommaient quelqu'un. La garde existe déjà dans la maison : `akteurPerson`
+  // efface ce qui n'est pas une personne (rôle, objet, identifiant brut) et
+  // `verlaufAkteur()` porte l'acteur de session. On l'emploie ici pour que
+  // l'écran d'AUDIT et l'écran du VERLAUF nomment le même être humain.
+  // CHOIX SECONDAIRE, le plus prudent (non tranché) : quand aucun nom n'est
+  // connu, on écrit « System » — le mot que la maison emploie déjà pour dire
+  // « personne ne s'est nommé » (verlauf.js l.122). On ne refuse pas le geste
+  // à un compte sans nom (ce serait retirer un droit en silence) et on
+  // n'invente aucun être humain : la case dit franchement qu'elle est vide.
+  const person = akteurPerson(wer) || akteurPerson(verlaufAkteur()) || null;
   const { backup, behalten } = await sicherungAblegen(AUTO_RESET_BACKUP_KEY, await sammleBackup());
   // Q48 · 02.09.2026 — décision de Wilfrid, les 245 : l'AUDIT DES REMISES À
   // ZÉRO survit à l'effacement des protocoles. Ce qui est remplacé : le
@@ -408,8 +441,8 @@ export async function adminProtokolleLoeschen({ wer, grund } = {}) {
   await sSet("state:eventlog_archiv", []);
   const m = await sGet("state:material", {});
   await sSet("state:material", { ...(m || {}), audit: [] });
-  const eintrag = { id: "admin-protokolle-" + Date.now(), aktion: "protokolle_geloescht", wer: String(wer || "Administrator"),
-    grund: String(grund || "").trim() || null, ts: new Date().toISOString(), backupAm: backup.erstelltAm,
+  const eintrag = { id: "admin-protokolle-" + Date.now(), aktion: "protokolle_geloescht", wer: person || "System",
+    grund: g, ts: new Date().toISOString(), backupAm: backup.erstelltAm,
     ...(behalten ? { backupBehalten: true } : {}) };
   await sSet(ADMIN_RESET_AUDIT_KEY, [...auditVorher, eintrag]);
   // R26 ⒬ · 03.09.2026, agents — L'EFFACEMENT DU JOURNAL ÉTAIT MUET.

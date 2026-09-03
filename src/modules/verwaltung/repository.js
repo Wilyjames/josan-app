@@ -65,7 +65,10 @@ import {
   DOKUMENT_KATEGORIEN,
   dokumentFehler, dokumentTypFehler, schulungFehler, urlaubFehler, kostenFehler,
   psaArtikelFehler, psaBestellungFehler, urlaubstage,
-  neueUrlaubstage, wirksameUrlaubstage, urlaubStornoPlan, jahreVonTagen } from "./logic.js";
+  neueUrlaubstage, wirksameUrlaubstage, urlaubStornoPlan, jahreVonTagen,
+  // Q22 (03.09.2026) — la poche `genommenJahre` est enfin LUE : le passage
+  // d'année la replie dans `genommen`. Voir logic.js `jahresUebergang`.
+  jahresUebergang } from "./logic.js";
 
 /** Une catégorie que le catalogue ne connaît pas ne condamne pas sa fiche :
  *  elle vaut « sonstiges ». Le catalogue est le miroir exact de l'enum
@@ -463,6 +466,21 @@ const kv = {
     const A = (await akteLesen()) || LEERE_AKTE();
     const s = A.dokumente[dokumentId] || {};
     await sSet(PERSONALAKTE_KEY, { ...A, medizinischZugriffe: [zugriff, ...A.medizinischZugriffe] });
+    // 03.09.2026 — WILFRID TRANCHE : LA TRACE MUETTE SE POSE. Ce chemin
+    // écrivait durablement (le journal DSGVO des accès) sans une ligne au
+    // Verlauf : le module tenait un historique PRIVÉ et l'écran « Jede
+    // Entscheidung der App steht hier » n'en savait rien — exactement le tort
+    // reproché à abschluss (n°158, agenten-spur-stille-schreibungen).
+    // CHOIX PRUDENT sur le CONTENU : la ligne dit QUI a ouvert, QUAND et SUR
+    // QUI, jamais QUOI — ni nom de fichier, ni nom du type (Art. 9 DSGVO :
+    // « Attest du Dr X » dans un Verlauf que d'autres rôles relisent
+    // recréerait la fuite que le n°403 vient de fermer). `vorher/nachher` =
+    // le compteur d'accès du dossier, pour que deux ouvertures se distinguent.
+    const vorherN = A.medizinischZugriffe.filter((z) => z && z.dokumentId === dokumentId).length;
+    await spure({ aktion: "medizinisch_geoeffnet", akteur: zugriff.akteur,
+      ref: { dokumentId, mitarbeiterId: d.mitarbeiterId },
+      vorher: String(vorherN), nachher: String(vorherN + 1),
+      details: { dokumentId, mitarbeiterId: d.mitarbeiterId, kategorie: "medizinisch" } });
     return { dokumentId, mitarbeiterId: d.mitarbeiterId, dateiId: s.dateiId ?? d.dateiId ?? null, fname: s.fname ?? d.fname ?? null };
   },
 
@@ -549,12 +567,29 @@ const kv = {
     // congé rendus à la main sont de l'argent, et le Verlauf n'en savait rien
     // alors que le téléversement d'un modèle, six lignes plus bas, s'y écrit.
     const wer = clean(akteur) || (verlaufAkteur() && verlaufAkteur().name) || "Verwaltung";
+    // 03.09.2026 — WILFRID TRANCHE (Q22) : LA POCHE `genommenJahre` EST ENFIN
+    // LUE. La coupe au 31.12 (Q13) mettait de côté les jours de l'AUTRE année
+    // « prêts à être repris quand le compte passera à cette année-là » — et
+    // rien ne les reprenait : six jours pris restaient invisibles au solde.
+    // Cette porte-ci EST le passage d'année (c'est elle qui change `jahr`) :
+    // elle replie la poche de l'année qui s'ouvre dans `genommen`, et range le
+    // `genommen` de l'année qu'on quitte dans SA poche (rien ne disparaît).
+    // Mesure : Anspruch 24, congé 28.12.2026→08.01.2027 = 10 jours ouvrés ;
+    // compte 2026 genommen 4 + poche {2027:6} ; à l'ouverture de 2027 le
+    // compte porte genommen 6, solde 18, et la poche 2026 garde ses 4.
+    const zielJahr = konto.jahr || new Date().getFullYear();
+    const ueb = jahresUebergang(bisher, zielJahr);
     const k = {
       ...bisher,
+      ...(ueb.uebernommen ? { genommenJahre: ueb.konto.genommenJahre } : {}),
       anspruch: konto.anspruch == null || konto.anspruch === "" ? 0 : +konto.anspruch,
-      genommen: konto.genommen == null || konto.genommen === "" ? 0 : +konto.genommen,
+      // Le compteur repris prime sur la saisie : ces jours-là ONT été pris, la
+      // fiche du nouvel an ne peut pas les remettre à zéro sans mentir.
+      genommen: ueb.uebernommen
+        ? ueb.konto.genommen
+        : (konto.genommen == null || konto.genommen === "" ? 0 : +konto.genommen),
       uebertrag: konto.uebertrag == null || konto.uebertrag === "" ? 0 : +konto.uebertrag,
-      jahr: konto.jahr || new Date().getFullYear(),
+      jahr: zielJahr,
       ...herkunftFelder(wer),
     };
     await sSet(VERWALTUNG_KEY, { ...S, urlaubKonto: { ...S.urlaubKonto, [maId]: k } });
@@ -564,7 +599,43 @@ const kv = {
       nachher: `${k.anspruch}/${k.genommen}/${k.uebertrag}`,
       details: { mitarbeiterId: maId, jahr: k.jahr,
         anspruch: k.anspruch, genommen: k.genommen, uebertrag: k.uebertrag } });
+    // n°158 : le passage d'année DÉPLACE des jours de congé — c'est un fait
+    // distinct de la correction manuelle, il a sa propre ligne.
+    if (ueb.uebernommen) await spure({ aktion: "urlaub_jahreswechsel", akteur: wer,
+      ref: { mitarbeiterId: maId, jahr: k.jahr },
+      vorher: `${ueb.vonJahr || "?"}: genommen ${+bisher.genommen || 0}`,
+      nachher: `${k.jahr}: genommen ${k.genommen}`,
+      details: { mitarbeiterId: maId, vonJahr: ueb.vonJahr, jahr: k.jahr,
+        uebernommen: ueb.uebernommen, genommenJahre: k.genommenJahre } });
     return k;
+  },
+
+  /** Q22 (03.09.2026) — LA MÊME BASCULE, SANS PASSER PAR LE FORMULAIRE.
+   *  `urlaubSpeichern` est la porte MANUELLE ; celle-ci est la porte de la
+   *  PREMIÈRE LECTURE : un compte resté sur l'année d'avant qu'on ouvre en
+   *  janvier doit porter ses jours déjà pris AVANT que l'écran n'affiche un
+   *  solde. Elle ne touche RIEN quand il n'y a pas de poche pour l'année visée
+   *  — appelée cent fois, elle n'écrit qu'une fois (et donc ne trace qu'une
+   *  fois : pas de Verlauf qui grossit à chaque ouverture d'écran). */
+  async urlaubJahrUebernehmen(maId, jahr, akteur) {
+    if (!maId) throw new Error("Mitarbeiter wählen");
+    const ziel = +jahr || new Date().getFullYear();
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const bisher = (S.urlaubKonto || {})[maId] || null;
+    if (!bisher) return { uebernommen: 0, konto: null };
+    const ueb = jahresUebergang(bisher, ziel);
+    if (!ueb.uebernommen) return { uebernommen: 0, konto: bisher };
+    const wer = clean(akteur) || (verlaufAkteur() && verlaufAkteur().name) || "System";
+    const k = { ...ueb.konto, ...herkunftFelder(wer) };
+    await sSet(VERWALTUNG_KEY, { ...S, urlaubKonto: { ...S.urlaubKonto, [maId]: k } });
+    await spure({ aktion: "urlaub_jahreswechsel", akteur: wer,
+      ref: { mitarbeiterId: maId, jahr: k.jahr },
+      vorher: `${ueb.vonJahr || "?"}: genommen ${+bisher.genommen || 0}`,
+      nachher: `${k.jahr}: genommen ${k.genommen}`,
+      details: { mitarbeiterId: maId, vonJahr: ueb.vonJahr, jahr: k.jahr,
+        uebernommen: ueb.uebernommen, genommenJahre: k.genommenJahre } });
+    try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+    return { uebernommen: ueb.uebernommen, konto: k };
   },
 
   // ---------- Kosten ----------
@@ -825,13 +896,25 @@ const kv = {
   },
 
   // ---------- Funktionen d'un MA (pilotent le blocage planbar) ----------
-  async funktionenSetzen(maId, funktionen) {
+  async funktionenSetzen(maId, funktionen, akteur) {
     if (!maId) throw new Error("Mitarbeiter wählen");
     const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const alt = Array.isArray(S.maFunktionen[maId]) ? S.maFunktionen[maId] : [];
+    const neu = Array.isArray(funktionen) ? funktionen : [];
     await sSet(VERWALTUNG_KEY, {
       ...S,
-      maFunktionen: { ...S.maFunktionen, [maId]: Array.isArray(funktionen) ? funktionen : [] },
+      maFunktionen: { ...S.maFunktionen, [maId]: neu },
     });
+    // 03.09.2026 — WILFRID TRANCHE : LA TRACE MUETTE SE POSE. Les Funktionen
+    // PILOTENT le blocage `planbar` : retirer « 150 SA » à un homme le sort de
+    // ses Schichten et de la vue de l'Einsatzleitung. C'est une décision, elle
+    // se faisait sans témoin. `akteur` est un 3ᵉ argument FACULTATIF — les
+    // appelants d'aujourd'hui n'en passent pas, et `logEreignis` retombe alors
+    // sur l'acteur de session : la trace a toujours un nom.
+    await spure({ aktion: "funktionen_gesetzt", akteur: akteur || null,
+      ref: { mitarbeiterId: maId },
+      vorher: alt.join(", ") || "—", nachher: neu.join(", ") || "—",
+      details: { mitarbeiterId: maId, vorher: alt, nachher: neu } });
     return funktionen;
   },
 
@@ -1037,6 +1120,9 @@ const _verwaltungRepositoryRoh = {
   async schulungLoeschen(id) { return kv.schulungLoeschen(id); },
 
   async urlaubSpeichern(maId, konto, akteur) { return kv.urlaubSpeichern(maId, konto, akteur); },
+  // Q22 (03.09.2026) — le passage d'année sans le formulaire : la poche
+  // `genommenJahre` de l'année qui s'ouvre se replie dans `genommen`.
+  async urlaubJahrUebernehmen(maId, jahr, akteur) { return kv.urlaubJahrUebernehmen(maId, jahr, akteur); },
   // Décompte automatique d'un congé approuvé (correction 25.07).
   async urlaubVerbuchen(args) { return kv.urlaubVerbuchen(args); },
   async urlaubStornieren(args) { return kv.urlaubStornieren(args); },
@@ -1059,7 +1145,7 @@ const _verwaltungRepositoryRoh = {
   },
   async kostenLoeschen(id) { return kv.kostenLoeschen(id); },
 
-  async funktionenSetzen(maId, funktionen) { return kv.funktionenSetzen(maId, funktionen); },
+  async funktionenSetzen(maId, funktionen, akteur) { return kv.funktionenSetzen(maId, funktionen, akteur); },
 
   // ---------- PSA & Kleidung (stock EPI + Bestellungen → kosten psa_kleidung) ----------
   async psaArtikelSpeichern(a) { return kv.psaArtikelSpeichern(a); },

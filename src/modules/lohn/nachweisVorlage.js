@@ -15,6 +15,9 @@
 //      compteurs Grundlohn / Zus. Lohnk. / Ges. Lohn (Stunden).
 //   2. Le damier : 100…425, puis Krank/Urlaub/Feiertag/UP (couleurs du
 //      template), puis AZK Aufbau (−) / Abbau (+) / Vormonat / NEU.
+//      03.09.2026 (Q10) : entre les codes et Krank, la case « (offen) »
+//      apparaît le jour où des heures n'ont pas de code — et ce jour-là
+//      seulement, pour que le damier reste la somme des lignes.
 //   3. Le tableau journalier : Tag Datum als von bis Pause Std. ÜZ NZ SZ
 //      FZ Baustelle VMA — dernière ligne Gesamt.
 //   4. Le panneau Lohnkosten : Funktion | Total | Menge | Summe —
@@ -52,6 +55,24 @@ export function nachweisVorlageDaten(n) {
   // ---------- 2. Le damier ----------
   const damier = [
     ...FUNKTIONS_KATALOG.map((f) => ({ label: f.code, wert: R2(n.zaehler.funktionen[f.code]) })),
+    // 03.09.2026 — WILFRID TRANCHE (Q10) : LE GABARIT IMPRIMÉ PORTE AUSSI
+    // LA CASE « (offen) ».
+    //  Mesure du 02.09, une Schicht 06:45–15:20, 485 min nettes, SANS code de
+    //  fonction : le tableau journalier imprimait « Gesamt 8,08 » et le damier,
+    //  dix lignes plus haut sur LE MÊME feuillet, affichait 0,00 h partout.
+    //  Deux chiffres qui se contredisent sur un document remis à un salarié.
+    //  `nachweis.js` compte déjà ces heures dans `zaehler.ohneFunktion` (R02,
+    //  ce matin) et l'écran leur donne une colonne — seul le PAPIER les perdait.
+    //  Après : case « (offen) » = 8,08 h, damier = Gesamt, le contrôle n° 1 de
+    //  docs/VORLAGE-NACHWEIS.md §2 (« le damier est la somme des lignes »)
+    //  redevient LISIBLE sur le document lui-même, pas seulement dans le code.
+    //  Elle ne s'ouvre QUE si elle porte des heures : aucune fonction inventée,
+    //  aucun UP inventé, et le gabarit de Wilfrid reste intact dans le cas
+    //  normal (13 codes · Krank/Urlaub/Feiertag/UP · Büro · bloc AZK).
+    //  Ni couleur ni Zusatz : le template officiel n'en donne aucune à cette
+    //  case, et lui en peindre une serait décider à la place de Wilfrid.
+    ...(R2(n.zaehler.ohneFunktion) > 0
+      ? [{ label: "(offen)", wert: R2(n.zaehler.ohneFunktion) }] : []),
     { label: "Krank", wert: R2(n.zaehler.kategorien.krank), farbe: VORLAGE_FARBEN.krank },
     { label: "Urlaub", wert: R2(n.zaehler.kategorien.urlaub), farbe: VORLAGE_FARBEN.urlaub },
     { label: "Feiertag", wert: R2(n.zaehler.kategorien.feiertag), farbe: VORLAGE_FARBEN.feiertag },

@@ -6,8 +6,9 @@
 //  production) devient physiquement impossible.
 //
 //  Les étapes, sérielles :
-//   P1  eslint, propre (98 s sur 80 fichiers le 02.09 ; jusqu'à 9 min
-//       sur un gros diff) ;
+//   P1  eslint, propre (98 s sur 80 fichiers le 02.09 ; 124 s en repli
+//       INTÉGRAL sur 371 fichiers le 03.09 à 00:46Z ; jusqu'à 9 min sur
+//       un gros diff) ;
 //   P2  la suite vitest COMPLÈTE (bancs de campagne + banc génératif ;
 //       depuis le 02.09 aussi les bancs des agents,
 //       src/**/__tests__/agenten-<territoire>-*.test.js) ;
@@ -27,35 +28,82 @@
 //    node scripts/v10/porte/porte.mjs --deploy    (contrôle puis envoi)
 //
 //  DEPUIS LE 02.09 (SOIR), CE QUE LA SUITE EST DEVENUE (32 agents de
-//  mesure, 45 de réparation — AGENTEN-BILAN-2026-09-02.md) : 245 défauts
-//  rapportés, 112 jugés graves, 73 CONFIRMÉS par un réfutateur (registre
-//  K-1452..K-1524), puis réparés dans la nuit ; le dossier des règles
-//  K-1525 est clos par K-1542, Wilfrid ayant retenu toutes les
-//  recommandations. Compté le 03.09 sur l'arbre : 769 fichiers de test,
-//  dont 97 bancs d'agents (src/**/__tests__/agenten-<territoire>-*.test.js),
-//  ~10 700 tests, 6 à 10 minutes pour P2. Les bancs des agents
-//  prouvent un défaut par `it.fails(...)` : le test PASSE tant que le
-//  défaut existe et se retourne en `it(...)` à la réparation. Le bilan
-//  de vitest compte donc des « expected fail » qui ne sont PAS des
+//  mesure, 45 de réparation — AGENTEN-BILAN-2026-09-02.md,
+//  AGENTEN-REPARATION-2026-09-02.md) : 245 défauts rapportés, 112 jugés
+//  graves — 73 CONFIRMÉS par un réfutateur (registre K-1452..K-1524),
+//  39 RÉFUTÉS —, 133 moyens ou bas ; 194 réparés, 37 refusés (scénario
+//  sans producteur : leurs preuves sont devenues des tests SAINS), 32
+//  renvoyés. Le dossier de règles K-1525 était clos par K-1542, Wilfrid
+//  ayant retenu toutes les recommandations de CETTE vague-là.
+//
+//  ET LA NUIT DU 02 AU 03.09 A REMIS UNE COUCHE (42 agents, un par banc
+//  — AGENTEN-98-PREUVES-2026-09-03.md, AGENTEN-V10-NACHT-2026-09-03.md) :
+//  146 preuves de plus réparées, 39 rendues SAINES, 13 laissées debout,
+//  et 31 RÈGLES POSÉES À WILFRID, encore sans réponse. Registre : 69 des
+//  73 clefs de campagne sont FERMÉES ; 4 restent ouvertes — K-1462,
+//  K-1463, K-1468, K-1469. UNE QUESTION OUVERTE N'EST PAS UN DÉFAUT :
+//  tant que Wilfrid n'a pas répondu, ces 31 points se nomment « en
+//  attente de décision », jamais en rouge — ni ici, ni dans une sonde.
+//
+//  COMPTÉ LE 03.09 SUR L'ARBRE : 772 fichiers de test, dont 100 bancs
+//  d'agents (src/**/__tests__/agenten-<territoire>-*.test.js), 10 789
+//  tests VERTS et 11 seulement « expected fail » (ils étaient 98 la nuit
+//  même, mesurés à 00:46Z, et 469 le 02.09 : la vague les a retournés).
+//  P2 : 283 s mesurées le 03.09 à 00:46Z ; 2 à 3 min machine libre, 6 à
+//  10 min sous charge. Les bancs des agents prouvent un défaut par
+//  `it.fails(...)` : le test PASSE tant que le défaut existe et se
+//  retourne en `it(...)` à la réparation. Le bilan de vitest les compte
+//  À PART, dans un seau « expected fail » qui n'est PAS un seau de
 //  rouges. P2 ne lit que le CODE DE SORTIE de vitest, jamais son texte
 //  — c'est ce qui la garde juste : un lecteur qui compterait les mots
 //  « fail » du bilan prendrait ces attendus pour des échecs. La ligne
-//  « Tests … » entre au rapport (`bilanz`) pour DÉCRIRE, pas pour juger.
+//  « Tests … » entre au rapport (`bilanz`) pour DÉCRIRE, pas pour juger,
+//  et depuis le 03.09 elle porte son propre démenti (`erwartete_fehler`,
+//  plus bas : le nombre relevé, dit comme des preuves ouvertes).
 //
 //  CE QUE P2 PORTE DEPUIS CETTE NUIT, et que la Porte n'a pas à savoir
 //  autrement que par le code de sortie de vitest — écrit ici pour que
 //  personne ne cherche ailleurs pourquoi la suite a grossi : la garde
 //  n158 (aucune écriture sans Verlauf) couvre désormais TOUS les
 //  repositories avec une liste BEKANNT ; la garde des migrations est
-//  passée à 53 (deux posées le 02.09 : 20260902180000, droit d'écrire
-//  state:verwaltung ; 20260902190000, l'Einsatzleitung lit la paie —
+//  passée à 53 le 02.09 (20260902180000, droit d'écrire state:verwaltung ;
+//  20260902190000, l'Einsatzleitung lit la paie) puis à 54 le 03.09
+//  (20260903031700_rolle_aus_drole_drei_profile, APPLIQUÉE en production
+//  à 04h, empreinte des droits 6e27776a48da : unterkunft,
+//  fahrgemeinschaft et projektmanager rentrent dans
+//  public.rolle_aus_drole et obtiennent enfin leur claim user_role —
 //  scripts/v10/balayage/migration-anwenden.mjs en applique une par son
 //  nom) ; et les décisions Q22..Q30 ont leurs bancs (Q22 : la loi du
 //  pouce se mesure sur le label qui ACTIVE ; Q25 : « + Mitarbeiter » ne
 //  pré-choisit plus 100 SI, la carte dit « (offen) » ; Q27 : les
 //  <select> de Kfz-Kosten/Versicherung/Ereignisse portent
-//  « — ⚠ TÜV abgelaufen »). Aucune de ces gardes ne s'appelle d'ici :
-//  elles vivent dans la suite, et P2 les joue toutes.
+//  « — ⚠ TÜV abgelaufen »).
+//
+//  ET DEPUIS LA NUIT DU 03.09, LA SUITE CÂBLE AUSSI CECI — écrit ici
+//  pour qu'aucune sonde n'accuse un écran qui obéit désormais à la
+//  règle : Q06/Q41, un profil inconnu ouvre « konto » et la cloche ne
+//  lui ouvre RIEN (roles.js#startAnsicht et notifications/logic.js ne
+//  replient plus sur DISPO_ALLOW.master) ; Q21, les heures du PLAN ne
+//  comptent plus comme réel (abschlussDatenJeSchicht prend un 3e
+//  argument istZeiten) ; Q49, le total du fichier DATEV vaut
+//  l'AUSZAHLUNG et non le brut (lignes 2000 Abzuege et 2001 Rundung), et
+//  « 1000;Grundlohn;0.00;0.00 » ne s'écrit plus pour un mois sans
+//  Einsatz, sans heure et sans euro ; un TÜV déjà expiré ne lève plus
+//  que le plancher 7 ; un nom de chantier n'est jamais une adresse
+//  (lib/baustellen-adresse.js rend "") ; todoLoeschen refuse une cible
+//  absente ; revDate/isoDay/dayDate/monthKey/monthLabel/weekTagFor
+//  refusent une date illisible et rendent null ou "" — jamais NaN ni
+//  « Invalid Date » ; markGelesen ne redate pas une lecture déjà posée ;
+//  l'écran de connexion parle les SIX langues (16 phrases traduites,
+//  les deux listes de dette VIDES, leur plafond à zéro) ; la garde n337
+//  tolère 17 valeurs turques sans signes (« Tekrar dene ») ; un
+//  Stundenlohn orphelin se retire à la main depuis l'écran
+//  Stundenlöhne, sous mot à taper. Une seule de ces lignes reste
+//  SUSPENDUE, et ce n'est pas un défaut : les trois profils rendus par
+//  la migration ont un rôle et ZÉRO permission (role_permissions ne les
+//  connaît pas), donc authorize() leur rend encore faux — c'est la
+//  question Q13, posée à Wilfrid. Aucune de ces gardes ne s'appelle
+//  d'ici : elles vivent dans la suite, et P2 les joue toutes.
 // ============================================================
 import { spawnSync } from "node:child_process";
 import { writeFileSync, readFileSync, mkdirSync, existsSync } from "node:fs";
@@ -146,6 +194,14 @@ const OHNE_GIT = "git n'a pas repondu : impossible de dire si l'arbre a bouge �
 //  Le DOUBLE du pire mesure — pas le budget d'une suite de 2 minutes,
 //  qui declarerait ROUGE une suite saine.
 //
+//  03.09 — LA SUITE A ENCORE GROSSI (772 fichiers, 10 789 verts, 11
+//  « expected fail ») ET LE BUDGET NE BOUGE PAS. Mesure de la nuit :
+//  P2 283 s a 00:46Z, machine libre ; 2 a 3 min libre, 6 a 10 min sous
+//  charge — le pire mesure reste 10 min, le double reste 20. Baisser le
+//  budget a la mesure du jour LIBRE (3 min) rendrait ROUGE, sous charge,
+//  une suite parfaitement saine : c'est le piege que cet en-tete
+//  interdit depuis le 02.09, et il vaut aussi dans ce sens-la.
+//
 //  Un budget depasse est ROUGE, il s'ECRIT (« SANS REPONSE »), et il ne
 //  se rejoue PAS : rejouer doublerait un temps deja hors mesure, et la
 //  collision n'y est pour rien. Sous Windows, terminer le shell laisse
@@ -183,12 +239,33 @@ function ohneAntwort(r) {
 }
 
 /** La ligne « Tests  N passed | … » de vitest, debarrassee de ses couleurs.
- *  Elle DECRIT ce que P2 a joue (les `it.fails` des agents y comptent
- *  comme passes) ; le verdict reste le code de sortie. */
+ *  Elle DECRIT ce que P2 a joue ; le verdict reste le code de sortie.
+ *
+ *  03.09 — CE COMMENTAIRE DISAIT UNE CHOSE FAUSSE SUR L'APP QU'IL MESURE.
+ *  Il affirmait que « les `it.fails` des agents y comptent comme passes ».
+ *  Ils ne le font PAS : vitest les compte A PART, dans son propre seau.
+ *  Releve du 03.09 a 00:46Z, dans PORTE-LETZTER-LAUF.json :
+ *    « Tests 10626 passed | 98 expected fail (10724) »
+ *  — et la marche etait VERTE (exit 0). Depuis la vague de cette nuit, la
+ *  meme ligne se lit « 10 789 passed | 11 expected fail (10 800) ». Le
+ *  chiffre qui suit « passed » n'est donc pas le total, et un lecteur qui
+ *  additionnerait mal — ou qui verrait le mot « fail » — croirait la Porte
+ *  rouge sur une suite saine. */
 const FARBEN = new RegExp(String.fromCharCode(27) + "\\[[0-9;]*m", "g");
 function vitestBilanz(ausgabe) {
   const m = ausgabe.replace(FARBEN, "").match(/^\s*Tests\s+\d.*$/m);
   return m ? m[0].trim().replace(/\s+/g, " ") : null;
+}
+
+/** Le seau « expected fail » du bilan, releve pour etre DIT — jamais pour
+ *  juger. (03.09) Une preuve d'agent encore ouverte (`it.fails`) sort dans
+ *  ce seau : elle est un defaut CONNU, pas un rouge de la Porte, et elle
+ *  n'a jamais touche le code de sortie. On le nomme au rapport et a
+ *  l'ecran pour que la phrase de l'instrument dise ce que le chiffre veut
+ *  dire : 11 preuves ouvertes le 03.09, 98 la nuit meme, 469 le 02.09. */
+function erwarteteFehler(bilanz) {
+  const m = bilanz && bilanz.match(/(\d+)\s+expected fail/);
+  return m ? Number(m[1]) : null;
 }
 
 function etape(nom, commande, args, options = {}) {
@@ -228,12 +305,19 @@ function etape(nom, commande, args, options = {}) {
   const ausgabe = (r.stdout || "") + (r.stderr || "");
   const queue = ausgabe.split("\n").filter(Boolean).slice(-8).join("\n");
   const bilanz = vitestBilanz(ausgabe);
+  const offeneBeweise = erwarteteFehler(bilanz);
   rapport.etapes.push({ nom, ok, exit: r.status, duree_s: duree, queue: queue.slice(0, 2000),
     ...(ueberzogen ? { zeit_ueberzogen: true, budget_min: ZEITBUDGET_MIN, coupure, waisen } : {}),
     ...(bilanz ? { bilanz } : {}),
+    ...(offeneBeweise === null ? {} : { erwartete_fehler: offeneBeweise,
+      erwartete_fehler_hinweis: "preuves d'agents encore ouvertes (`it.fails`) — comptees a part par vitest, JAMAIS des rouges : le verdict est le code de sortie" }),
     ...(reprise ? { reprise } : {}) });
   if (reprise) console.log(`     ↳ rejouee apres collision (« ${reprise.motif} ») — ${reprise.verdict_apres}`);
   if (bilanz) console.log(`     ↳ ${bilanz}`);
+  // 03.09 : la ligne ci-dessus porte le mot « fail ». On dit tout de suite
+  // ce qu'il vaut, sinon un lecteur presse ferme un deploiement sain.
+  if (offeneBeweise !== null)
+    console.log(`     ↳ dont ${offeneBeweise} preuve(s) d'agent encore ouverte(s) (« expected fail ») — pas un rouge : 11 le 03.09, 98 la nuit meme, 469 le 02.09`);
   console.log(ok ? `vert (${duree}s)`
     : ueberzogen ? `SANS REPONSE apres ${duree}s — marche coupee (${coupure}, budget de ${ZEITBUDGET_MIN} min), abattue (${waisen}) : ROUGE`
       : `ROUGE (exit ${r.status}, ${duree}s)`);
@@ -421,9 +505,17 @@ function schirmBefund(marche, fichier, modeErwartet) {
 //  qui bronche, un doute quelconque → on relit TOUT. Une optimisation
 //  qui échoue doit coûter du temps, jamais de la couverture.
 //
-//  02.09 (soir), les chiffres d'aujourd'hui : P1 sur 80 fichiers touchés
+//  02.09 (soir), les chiffres de ce jour-là : P1 sur 80 fichiers touchés
 //  = 98 s (jusqu'à 9 min sur un gros diff), P2 = 330 s pour ~10 700
 //  tests, P3 = 6 s, P4 = 15 s, P5 = 38 s — 8 min de Porte (18:00Z).
+//
+//  03.09, 00:46Z, LA MESURE D'AUJOURD'HUI (PORTE-LETZTER-LAUF.json) :
+//  P1 = 124 s — et le périmètre valait 371 fichiers, donc trop long pour
+//  le shell, donc REPLI INTÉGRAL (voir P1 plus bas) ; P2 = 283 s ;
+//  P3 = 12 s ; P4 = 31 s ; P5 = 25 s. Une nuit de 42 agents fait un
+//  périmètre de plusieurs centaines de fichiers : le repli intégral de
+//  P1 est devenu l'ordinaire, pas l'exception, et il coûte du temps —
+//  jamais de la couverture.
 // ============================================================
 function seitLetztemGruen() {
   // 03.09 — LE CATCH AVALAIT LE MOTIF. Un rapport ILLISIBLE et un rapport

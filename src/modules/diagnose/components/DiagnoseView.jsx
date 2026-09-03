@@ -8,6 +8,13 @@
 //    (e) Zusammenfassung des Fehler-Journals (event_log).
 //  Réutilise les compteurs d'anomalies DÉJÀ calculés ailleurs (mêmes
 //  sources que le coin todo / cockpit Teamleiter) — on n'en recalcule aucun.
+//
+//  03.09.2026 — WILFRID TRANCHE (Q3) : les DEUX boutons rouges de la carte
+//  « Zurücksetzen » demandent la même chose. « Nur Protokolle leeren »
+//  n'ouvrait qu'une boîte à un mot et appelait `adminProtokolleLoeschen()`
+//  sans un seul argument ; il exige désormais un MOTIF (le champ du voisin,
+//  même composant, chaîne déjà traduite) et transmet le nom RÉEL de la
+//  personne — `adminName()`, une seule source pour les trois boutons.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
@@ -345,6 +352,16 @@ export default function DiagnoseView(props) {
   };
 
   // ---- Datensicherung (Backup / Wiederherstellung) — Wortlaut « restauration » ----
+  // 03.09.2026 — WILFRID TRANCHE (Q3) : LE NOM RÉEL, EN UN SEUL ENDROIT.
+  // La même chaîne `meta.full_name || meta.name || email` était recopiée à
+  // chaque bouton d'administration ; le troisième bouton, lui, ne la copiait
+  // pas du tout et n'envoyait RIEN. Elle vit maintenant ici. Elle rend "" —
+  // jamais « Administrator » : ce mot est un RÔLE, pas quelqu'un (n°159), et
+  // c'est à l'appelant de dire ce qu'il fait d'un nom manquant.
+  const adminName = () => {
+    const meta = props.account?.user_metadata || {};
+    return String(meta.full_name || meta.name || props.account?.email || "").trim();
+  };
   const [bkBusy, setBkBusy] = useState(false);
   const backupSpeichern = async () => {
     setBkBusy(true);
@@ -392,8 +409,9 @@ export default function DiagnoseView(props) {
     const grund = a.text;
     setBkBusy(true);
     try {
-      const meta = props.account?.user_metadata || {};
-      const wer = meta.full_name || meta.name || props.account?.email || "Administrator";
+      // Q3 (03.09) : même source de nom que les deux autres boutons — la
+      // repli « Administrator » de CE bouton-ci n'est pas tranchée, elle reste.
+      const wer = adminName() || "Administrator";
       await dashboardsZuruecksetzen({ wer, grund });
       setResetAudit([]);
       setResetBackup(await letztesResetBackup());
@@ -418,10 +436,37 @@ export default function DiagnoseView(props) {
   };
 
   const protokolleLeeren = async () => {
-    if (!await frage({ titel: tt("Alle System- und Materialprotokolle endgültig leeren?"),
-      wort: tt("LÖSCHEN") })) return;
-    await adminProtokolleLoeschen();
-    clearFehler(); setResetAudit([]); setBump((b)=>b+1);
+    // 03.09.2026 — WILFRID TRANCHE (Q3) : CE BOUTON DEMANDE CE QUE SON VOISIN
+    // DEMANDE. Ce qui est remplacé : une boîte à un seul mot (« LÖSCHEN »),
+    // sans champ motif, suivie de `adminProtokolleLoeschen()` — appelée SANS
+    // aucun argument. Mesuré : l'audit portait alors `grund: null` et
+    // `wer: "Administrator"`, c'est-à-dire ni pourquoi ni qui, pour le geste
+    // qui efface justement la mémoire de l'app. Le champ est celui du voisin
+    // (`frage` avec `eingabe`, même composant `Bestaetigen.jsx`) et sa chaîne,
+    // « Grund (Pflicht) », est déjà traduite dans les cinq langues.
+    const a = await frage({
+      titel: tt("Alle System- und Materialprotokolle endgültig leeren?"),
+      details: tt("Vorher wird automatisch ein Backup erstellt."),
+      eingabe: { label: "Grund (Pflicht)", pflicht: true, mehrzeilig: true },
+      // n145 : la boite nomme l acte qu elle confirme — ce bouton VIDE, il ne supprime pas un enregistrement.
+      okLabel: tt("Endgültig leeren"),
+      wort: tt("LÖSCHEN"),
+    });
+    if (!a.ok) return;
+    try {
+      // …et le nom RÉEL de la personne fait le voyage, comme pour la remise à
+      // zéro globale (l.395-396) : sans lui, `backup.js` écrirait « System ».
+      await adminProtokolleLoeschen({ wer: adminName(), grund: a.text });
+    } catch (e) { toast && toast(tt(e.message), "err"); return; }
+    // CHOIX SECONDAIRE, le plus prudent (Q3, non tranché) : l'écran ne VIDE
+    // plus la liste des remises à zéro, il la RELIT. `setResetAudit([])`
+    // effaçait de l'affichage l'audit que Q48 fait justement survivre — et
+    // avec lui la ligne « qui a effacé les protocoles, et pourquoi » qu'on
+    // vient d'écrire. Cet écran-ci ne recharge pas la page (à la différence
+    // du bouton voisin) : la liste serait restée vide sous les yeux de
+    // l'administrateur. Ce qu'on efface vraiment, on le dit ; on ne le cache
+    // pas à l'affichage.
+    clearFehler(); setResetAudit(await dashboardResetAudit()); setBump((b)=>b+1);
     toast && toast(tt("Alle Protokolle wurden geleert"));
   };
 
@@ -444,8 +489,9 @@ export default function DiagnoseView(props) {
       wort: tt("LÖSCHEN") })) return;
     setBkBusy(true);
     try {
-      const meta = props.account?.user_metadata || {};
-      const wer = meta.full_name || meta.name || props.account?.email || "Administrator";
+      // Q3 (03.09) : même source de nom (voir `adminName`) ; la repli de CE
+      // bouton-ci n'est pas tranchée, elle reste telle quelle.
+      const wer = adminName() || "Administrator";
       const r = await verwaisteBaustellendatenBereinigen(props.data?.weeks || [], { wer });
       if (!r.namen.length) { toast && toast(tt("Keine verwaisten Baustellendaten gefunden")); return; }
       toast && toast(`✓ ${r.namen.length} ${tt("verwaiste Baustellen vollständig bereinigt")} · ${r.kaesten} ${tt("Planungskästen")}`);

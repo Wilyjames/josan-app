@@ -8,7 +8,9 @@
 //   · mini-tableau Stunden en haut à DROITE (Grundlohn/Zus. Lohnk./
 //     Ges. Lohn),
 //   · le DAMIER en grille 4 lignes (codes 100…425 | Krank/Urlaub/
-//     Feiertag/UP colorés | bloc AZK vert),
+//     Feiertag/UP colorés | bloc AZK vert) — plus, depuis le 03.09.2026
+//     (Q10), la case « (offen) » les jours où des heures n'ont pas de code,
+//     pour que le damier imprimé reste la somme des lignes imprimées,
 //   · le tableau journalier À GAUCHE (Tag Datum | Funktion: als von bis
 //     Pause | Arbeitstunden: Std. ÜZ NZ SZ FZ | Baustelle | VMA, pied
 //     Gesamt) et le panneau LOHNKOSTEN À DROITE, côte à côte,
@@ -45,6 +47,44 @@ const monatLang = (m) => {
   return nom ? `${nom} ${t[1]}` : String(m);
 };
 
+// ---------- LE DAMIER IMPRIMÉ : la grille 4 × 6 du gabarit ----------
+//  colonnes : 4 paires de codes | Krank/Urlaub/Feiertag/UP (couleurs) |
+//  bloc AZK (vert). n°98 : STRICTEMENT les cellules du template.
+//
+//  09.08 : `Büro` n'était sur AUCUNE case de cette grille. La grille est
+//  écrite à la main ; la donnée, elle, était bien produite —
+//  nachweisVorlage.js la calcule et son commentaire l'annonce (« n°71 : les
+//  heures Büro validées ont leur compteur au damier »), et l'écran l'affiche.
+//  Seul le PDF la perdait, alors que trois cases restaient VIDES juste à côté.
+//  Conséquence mesurée : le damier du document officiel totalisait 70 h quand
+//  le tableau journalier, dix lignes plus bas, affichait « Gesamt 77,5 ».
+//  Deux chiffres qui se contredisent sur la même page.
+//
+//  03.09.2026 — WILFRID TRANCHE (Q10) : LA CASE « (offen) » S'IMPRIME AUSSI.
+//  Même panne, même page, autre case. Une Schicht 06:45–15:20, 485 min
+//  nettes, SANS code de fonction (une saisie ordinaire depuis Q25) :
+//  « Gesamt 8,08 » dans le tableau journalier, 0,00 h partout au damier du
+//  MÊME feuillet. `nachweis.js` compte ces heures (`zaehler.ohneFunktion`) et
+//  l'écran leur donne une colonne ; le papier, lui, les perdait. « (offen) »
+//  prend la case libre sous Büro — et seulement quand elle porte des heures :
+//  `nachweisVorlageDaten` ne la produit pas à zéro, et `damierGitter` rend
+//  alors la case VIDE, exactement comme avant. Le gabarit de Wilfrid reste
+//  intact dans le cas normal.
+const GRID = [
+  ["100", "225", "325", "425", "Krank", "AZK Aufbau (-)"],
+  ["150", "250", "350", "Büro", "Urlaub", "AZK Abbau (+)"],
+  ["175", "275", "375", "(offen)", "Feiertag", "AZK Vormonat"],
+  ["200", "300", "400", "", "UP", "AZK NEU"],
+];
+const OFFEN = "(offen)";
+
+/** La grille RÉELLEMENT peinte : GRID, moins la case « (offen) » quand la
+ *  Vorlage ne l'a pas produite (donc quand elle vaudrait zéro). */
+export function damierGitter(damier) {
+  const produziert = new Set((damier || []).map((c) => c && c.label));
+  return GRID.map((row) => row.map((l) => (l === OFFEN && !produziert.has(OFFEN) ? "" : l)));
+}
+
 /** Dessine UN mois sur le gabarit — la page courante du document. */
 function zeichneSeite(doc, autoTable, d) {
   const W = doc.internal.pageSize.getWidth();
@@ -75,26 +115,12 @@ function zeichneSeite(doc, autoTable, d) {
   });
 
   // ---------- 2b. Le DAMIER — la grille 4 lignes du gabarit ----------
-  //  colonnes : 4 paires de codes | Krank/Urlaub/Feiertag/UP (couleurs) |
-  //  bloc AZK (vert). n°98 : STRICTEMENT les cellules du template —
-  //  le compteur Büro ne s'imprime pas (ses heures vivent dans les lignes
-  //  journalières et le Grundlohn, n°71).
+  //  Sa carte (GRID) et sa règle d'affichage (damierGitter) sont en tête de
+  //  module, avec leurs deux mesures : la case Büro perdue (09.08) et la case
+  //  « (offen) » posée le 03.09.2026 (Q10).
   const von = (label) => d.damier.find((c) => c.label === label) || { wert: "" };
-  // 09.08 : `Büro` n'était sur AUCUNE case de cette grille.
-  //  La grille est écrite à la main ; la donnée, elle, était bien produite —
-  //  nachweisVorlage.js la calcule et son commentaire l'annonce (« n°71 : les
-  //  heures Büro validées ont leur compteur au damier »), et l'écran l'affiche.
-  //  Seul le PDF la perdait, alors que trois cases restaient VIDES juste à côté.
-  //  Conséquence mesurée : le damier du document officiel totalisait 70 h quand
-  //  le tableau journalier, dix lignes plus bas, affichait « Gesamt 77,5 ».
-  //  Deux chiffres qui se contredisent sur la même page.
-  const GRID = [
-    ["100", "225", "325", "425", "Krank", "AZK Aufbau (-)"],
-    ["150", "250", "350", "Büro", "Urlaub", "AZK Abbau (+)"],
-    ["175", "275", "375", "", "Feiertag", "AZK Vormonat"],
-    ["200", "300", "400", "", "UP", "AZK NEU"],
-  ];
-  const damierBody = GRID.map((row) => row.flatMap((label) =>
+  const gitter = damierGitter(d.damier);
+  const damierBody = gitter.map((row) => row.flatMap((label) =>
     label ? [label, fh(von(label).wert)] : ["", ""]));
   const damierW = contentW - miniW - 14;
   autoTable(doc, {
@@ -105,7 +131,9 @@ function zeichneSeite(doc, autoTable, d) {
     styles: { ...S, fontSize: 6.6, cellPadding: { top: 2.2, right: 2, bottom: 2.2, left: 2 } },
     theme: "grid",
     didParseCell: (h) => {
-      const label = GRID[h.row.index][Math.floor(h.column.index / 2)];
+      // La grille PEINTE, pas la carte : une case « (offen) » masquée ne doit
+      // pas ramener une couleur ni un gras sur une cellule vide (Q10).
+      const label = gitter[h.row.index][Math.floor(h.column.index / 2)];
       const c = label ? d.damier.find((x) => x.label === label) : null;
       if (c && c.farbe) h.cell.styles.fillColor = hex(c.farbe);
       if (h.column.index % 2 === 0) h.cell.styles.fontStyle = "bold";

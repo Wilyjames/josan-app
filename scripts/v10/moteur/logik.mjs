@@ -17,11 +17,19 @@
 
 // ---- CE QUE LA NUIT DES AGENTS A CHANGE POUR LE MOTEUR (03.09) ----
 //  Le 02.09 au soir, HORS du moteur : 32 agents de mesure ont depose 245
-//  defauts (73 graves, registre K-1452..K-1524 ; le dossier des regles
-//  K-1525 est clos par K-1542, Wilfrid ayant retenu toutes les
-//  recommandations), puis 45 agents de reparation en ont repare la quasi-
-//  totalite (docs/AUTOPILOT/V10/AGENTEN-BILAN-2026-09-02.md).
-//  Rien de tout cela ne juge a la place du moteur — mais DEUX faits
+//  defauts (112 graves : 73 CONFIRMES par refutateur, 39 refutes ; 133
+//  moyens/bas), registre K-1452..K-1524 ; le dossier des 59 regles K-1525
+//  est clos par K-1542, Wilfrid ayant retenu toutes les recommandations.
+//  Puis 45 agents de reparation : 194 reparees, 37 REFUSEES (scenario sans
+//  producteur — la preuve devient un test SAIN), 32 renvoyees. Puis, dans la
+//  nuit du 02 au 03, 42 agents, un par banc : 146 preuves de plus reparees,
+//  39 rendues SAINES, 13 laissees debout, 31 questions posees a Wilfrid.
+//  Au registre, 69 des 73 clefs de campagne sont FERMEES ; quatre restent
+//  ouvertes : K-1462, K-1463, K-1468, K-1469.
+//  (docs/AUTOPILOT/V10/AGENTEN-BILAN-2026-09-02.md,
+//   AGENTEN-REPARATION-2026-09-02.md, AGENTEN-98-PREUVES-2026-09-03.md,
+//   AGENTEN-V10-NACHT-2026-09-03.md.)
+//  Rien de tout cela ne juge a la place du moteur — mais TROIS faits
 //  changent ce que le moteur lit et combien de temps il attend :
 //   · un defaut se prouve par `it.fails(...)` dans
 //     src/**/__tests__/agenten-<territoire>-*.test.js : le test PASSE tant
@@ -30,9 +38,25 @@
 //     rouges. Ici, personne ne lit un bilan vitest : la classe d'un worker
 //     sort de SA ligne de statut et de son code de sortie (le seul lecteur
 //     de bilan est porte.mjs, qui ne lit que le code de sortie de vitest).
-//   · la suite fait ~770 fichiers / ~10 700 tests, 6 a 10 minutes — ce qui
-//     a rendu la fenetre MESS de 15 min plus courte que la Porte qu'elle
-//     protege (voir SCHLEUSE_MESS_MAX_MIN plus bas).
+//   · MISE A JOUR DU 03.09 (apres la vague des 42) : la suite fait 772
+//     fichiers / 10 789 tests verts, et il ne reste que 11 « expected fail »
+//     (98 avant cette vague, 469 le 02.09). Sa duree n'a plus une valeur mais
+//     deux : 2 a 3 minutes machine libre, 6 a 10 minutes SOUS CHARGE — et le
+//     moteur ne connait que le second regime, puisqu'il fait tourner six
+//     mesureurs pendant ce temps. C'est ce chiffre-la qui a rendu la fenetre
+//     MESS de 15 min plus courte que la Porte qu'elle protege (voir
+//     SCHLEUSE_MESS_MAX_MIN plus bas).
+//   · LES TRENTE ET UNE REGLES DU 03.09 SONT TRANCHEES ET POSEES (matin du
+//     03.09 : « toutes ont comme reponse ta recommandation », quinze agents
+//     d implementation, docs/AUTOPILOT/V10/ENTSCHEIDUNGEN-31-2026-09-03.md).
+//     Les trois profils rendus par la migration 20260903031700 ont leurs
+//     permissions depuis 20260903090000 (Q13) ; la paie a deux etages depuis
+//     20260903091000 (Q15) ; la garde des migrations est a 57. Une sonde
+//     mesure donc la regle NOUVELLE, jamais l ancienne. Le moteur ne classe
+//     pas des mesures d app, il classe des sorties de worker : un dossier qui
+//     bute sur une regle NON tranchee revient en BLOCKED avec son motif, pas
+//     en FEHLER — et c est au worker de le dire dans sa ligne de statut
+//     (deuteStatusZeile), jamais a klassifiziereSortie de le deviner.
 //
 // ---- Le calibrage (Wortlaut 178, decision du 27.08 au soir) ----
 //  Le MODELE suit la NATURE du travail, la CHARGE suit la DIFFICULTE

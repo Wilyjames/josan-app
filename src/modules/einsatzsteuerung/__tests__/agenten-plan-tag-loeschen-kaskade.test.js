@@ -53,7 +53,13 @@ describe("PLAN · A10 — ce que la suppression d'un jour emporte, et ce qu'elle
 
   it("SAIN — la suppression d'un jour previent les personnes confirmees", () => {
     const del = DEL_AUSFUEHREN();
-    expect(del).toContain("meldeEntfernt(bi,pi,d,nm)");
+    // 03.09.2026 — WILFRID TRANCHE (renvoi (b) de la vague 3) : ON PREVIENT
+    // PAR IDENTIFIANT, PLUS PAR NOM. `meldeEntfernt` prend un 5e argument
+    // (`altId`) et `maByName` n'est plus qu'un repli pour les cellules
+    // historiques sans `maId`. Le banc epinglait la forme d'AVANT ; il
+    // epingle la forme d'APRES, et la regle qu'il protege — le geste PREVIENT
+    // la personne confirmee — n'a pas bouge d'un mot.
+    expect(del).toContain("meldeEntfernt(bi,pi,d,nm,clean(p.perDay[d]&&(p.perDay[d].maId||p.perDay[d].abMaId)))");
   });
 
   it("SAIN — elle vide bien le jour, son titre et toutes ses cellules", () => {

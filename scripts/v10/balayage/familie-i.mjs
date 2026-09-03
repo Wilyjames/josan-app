@@ -13,9 +13,14 @@
 //  Le parseur est un marcheur de parenthèses qui saute chaînes et
 //  commentaires ; un code inhabituel peut lui échapper.
 //
-//  ÉTAT MESURÉ LE 03.09.2026 (relevé de cette nuit, pas une promesse) :
-//  293 fichiers de production, 117 blocs useEffect/setInterval lus,
-//  0 bloc perdu par le marcheur. L'ancien jeu de marqueurs ne voyait
+//  ÉTAT MESURÉ, RELEVÉ APRÈS LA NUIT DES AGENTS (03.09.2026, matin ;
+//  l'en-tête se met à jour, il ne s'efface pas) : 293 fichiers de
+//  production, 117 blocs useEffect/setInterval lus, 0 perdu par le
+//  marcheur, 6 candidats — 1 en toutes lettres et 5 au bout d'un appel,
+//  les six dans src/legacy/App.jsx. La vague de réparation du 02→03.09
+//  (194 puis 146 preuves reprises) n'a donc NI retiré NI ajouté une
+//  ligne à cette liste : le chiffre n'a pas bougé, et c'est une mesure
+//  refaite, pas une mesure recopiée. L'ancien jeu de marqueurs ne voyait
 //  qu'UN candidat sur ces 117 blocs — chiffre trop propre pour être
 //  vrai : il ne regardait que l'écriture ÉCRITE EN TOUTES LETTRES dans
 //  le bloc. Deux cécités corrigées ce soir :
@@ -36,6 +41,27 @@
 //      0 bloc — l'instrument ne trouve rien AUJOURD'HUI, il est posé
 //      pour ne pas devenir aveugle DEMAIN.
 //
+//   2 bis) 03.09.2026, MATIN — LE MARQUEUR DE VEILLE ÉTAIT MYOPE, ET
+//      SON « 0 » N'EN DISAIT RIEN. Sept verbes seulement (speichern,
+//      loeschen, anlegen, entfernen, aendern, setzen, schreiben) alors
+//      que la production appelle 245 méthodes de repository distinctes.
+//      Compté ce matin sur src/ hors bancs : l'ancienne liste reconnaît
+//      117 appels d'écriture durable, la nouvelle en reconnaît 287 —
+//      elle en laissait donc passer 170, six sur dix. Les muettes
+//      étaient les verbes MÉTIER : senden, erstellen, einreichen,
+//      buchen, melden, entscheiden, bestaetigen, stornieren, verwerfen,
+//      wiederherstellen, uebernehmen, erfassen, freigeben, zuordnen,
+//      markGelesen… — c'est-à-dire précisément le vocabulaire des
+//      modules dont la dette d'écritures muettes est nommée dans la
+//      liste BEKANNT de n158 (fuhrpark, kraftstoff, koordination,
+//      notifications, material). Un « 0 bloc » rendu par une liste qui
+//      ne connaît pas les mots de l'application n'est pas une bonne
+//      nouvelle, c'est une mesure qui n'a pas eu lieu. Après
+//      élargissement, le compte de blocs candidats reste 6 : aucun de
+//      ces 287 appels ne vit sous un useEffect ni un setInterval. CE
+//      zéro-là, lui, est mesuré. Les verbes de LECTURE (lesen, list,
+//      liste, pruefen, uebersicht…) restent volontairement dehors.
+//
 //  CE QUE LE BALAYAGE NE LIT PAS, ET POURQUOI : les fichiers
 //  src/**/__tests__/**, *.test.js et i18n.auto.js sont écartés. Ce n'est
 //  pas de la pudeur : depuis les 32 agents de mesure (registre
@@ -43,6 +69,16 @@
 //  agenten-<territoire>-*.test.js PROUVENT un défaut par `it.fails(...)`
 //  — ils écrivent exprès ce que ce balayage dénonce. Les compter serait
 //  compter la preuve pour le crime.
+//
+//  ÉTAT DE CETTE CAMPAGNE AU MATIN DU 03.09 (l'en-tête ci-dessus dit son
+//  ouverture, ceci dit sa suite) : 69 des 73 clefs K-1452..K-1524 sont
+//  FERMÉES ; quatre restent ouvertes, K-1462, K-1463, K-1468, K-1469.
+//  Les bancs d'agents n'ont pas disparu pour autant — 100 fichiers
+//  agenten-*.test.js vivent toujours sous src/ — mais leurs `it.fails`
+//  se sont retournés en `it()` à mesure des réparations : la suite ne
+//  porte plus que 11 « expected fail » (469 le 02.09, 98 avant la
+//  dernière vague). Un « expected fail » n'est PAS un rouge. Ils
+//  restent écartés du balayage tant qu'il en reste un seul.
 //
 //  Usage : node scripts/v10/balayage/familie-i.mjs
 //  Sortie : docs/AUTOPILOT/V10/BALAYAGE-FAMILIE-I.md
@@ -65,8 +101,16 @@ const RE_DELETE_DB = /\.delete\(\s*\)/;
 // durable s'appelle maintenant materialRepository.inventarSpeichern(…),
 // verwaltungRepository.…Loeschen(…). Aucun des marqueurs ci-dessus ne la
 // voit. Mesuré ce soir : 0 bloc concerné — marqueur de veille.
+//
+// 03.09.2026, matin · LES VERBES MÉTIER MANQUAIENT. Les sept verbes
+// d'origine ne reconnaissaient que 117 des 287 appels d'écriture durable
+// de src/ (245 méthodes de repository distinctes en production) : tout
+// ce qui s'appelle senden, erstellen, einreichen, buchen, melden,
+// entscheiden… passait muet — le vocabulaire même des modules dont
+// n158 nomme la dette. Liste étendue ci-dessous, verbes de LECTURE
+// (lesen, list, liste, pruefen, uebersicht) laissés dehors exprès.
 const RE_REPO_ECRIT =
-  /\b[A-Za-z0-9_$]*[Rr]epository\.[A-Za-z0-9_$]*(?:[Ss]peichern|[Ll]oeschen|[Aa]nlegen|[Ee]ntfernen|[Aa]endern|[Ss]etzen|[Ss]chreiben)\s*\(/;
+  /\b[A-Za-z0-9_$]*[Rr]epository\.[A-Za-z0-9_$]*(?:[Ss]peichern|[Ll]oeschen|[Aa]nlegen|[Ee]ntfernen|[Aa]endern|[Ss]etzen|[Ss]chreiben|[Ee]rstellen|[Ee]inreichen|[Bb]uchen|[Ss]end(?:en|e)|[Mm]elden|[Ss]tornieren|[Vv]erbuchen|[Hh]inzufuegen|[Ww]echseln|[Uu]msetzen|[Zz]uordnen|[Bb]estaetigen|[Zz]uruecknehmen|[Zz]urueckziehen|[Vv]erwerfen|[Ww]iederherstellen|[Uu]ebernehmen|[Ee]rfassen|[Ff]reigeben|[Aa]kzeptieren|[Aa]blehnen|[Ee]ntscheiden|[Vv]orschlagen|[Ee]rzeugen|[Tt]rennen|[Pp]innen|[Pp]lanen|[Aa]ufheben|[Ee]rledigen|[Aa]nfordern|[Ll]iefern|[Ss]icherstellen|[Zz]uruecksetzen|[Ss]tatus|[Gg]elesen|[Oo]effnen|[Ss]chliessen)\s*\(/;
 const DECLENCHEURS = ["useEffect(", "setInterval("];
 
 // 03.09.2026 · le marcheur ne descend pas dans un node_modules imbriqué

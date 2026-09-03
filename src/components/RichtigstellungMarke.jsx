@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components -- 03.09.2026, renvoi n°7 : `markenHolen` est la lecture PARTAGÉE de ce composant (une requête pour quinze panneaux de jour, voir l’en-tête) ; le banc doit pouvoir l’appeler sans rendre l’écran, et elle ne peut pas déménager en dehors du fichier qui porte ses caches. */
 // ============================================================
 //  RichtigstellungMarke — n°160 (15.08).
 //
@@ -13,11 +14,14 @@
 //  Le composant charge le journal lui-même (comme VerlaufView) : l'écran du
 //  plan n'a pas à porter cette donnée, et le monolithe ne reçoit qu'une ligne.
 //  Depuis le 03.09.2026 il en charge DEUX — la fenêtre vive ET les archives :
-//  voir « LA MÉMOIRE LONGUE DE LA MARQUE » plus bas.
+//  voir « LA MÉMOIRE LONGUE DE LA MARQUE » plus bas. Et depuis le renvoi n°7
+//  du même jour, la jointure a UN point d'entrée nommé, `markenHolen`, qui
+//  retombe sur `richtigstellungenMitArchiv` quand la lecture partagée échoue.
 // ============================================================
 import { useEffect, useState } from "react";
 import { tt } from "../i18n.js";
-import { verlaufListe, verlaufArchiv, richtigstellungsArchiv, richtigstellungenZu } from "../lib/verlauf.js";
+import { verlaufListe, verlaufArchiv, richtigstellungsArchiv, richtigstellungenZu,
+  richtigstellungenMitArchiv } from "../lib/verlauf.js";
 import { aufSchreiben } from "../lib/storage.js";
 import { berlinZeit } from "../lib/dates.js";
 
@@ -35,7 +39,13 @@ let ARCHIV_CACHE = null;
 let HORCHT = false;
 function logHolen() {
   if (!LOG_CACHE) {
-    LOG_CACHE = verlaufListe().catch(() => []);
+    // 03.09.2026 — WILFRID TRANCHE (renvoi n°7) : plus de `.catch(() => [])`
+    // ici. Une lecture ratée rendait un tableau VIDE indistinguable d'un
+    // journal sans rectification — la marque disparaissait en silence, et
+    // l'écran réaffichait la valeur démentie : le n°160 sous un troisième
+    // visage. L'échec remonte maintenant jusqu'à `markenHolen`, qui jette les
+    // caches et redemande la paire à la porte du module.
+    LOG_CACHE = verlaufListe();
     // 03.09.2026 : les DEUX caches tombent à la première écriture — une marque
     // qui daterait est exactement le défaut n°160 sous un autre visage.
     if (!HORCHT) { HORCHT = true; try { aufSchreiben(() => { LOG_CACHE = null; }); aufSchreiben(() => { ARCHIV_CACHE = null; }); } catch { /* hors app */ } }
@@ -66,10 +76,41 @@ function logHolen() {
 function archivHolen() {
   if (!ARCHIV_CACHE) {
     ARCHIV_CACHE = Promise.all([logHolen(), verlaufArchiv()])
-      .then(([log, arch]) => richtigstellungsArchiv(arch, log))
-      .catch(() => []);
+      .then(([log, arch]) => richtigstellungsArchiv(arch, log));
   }
   return ARCHIV_CACHE;
+}
+
+// ------------------------------------------------------------
+//  03.09.2026 — WILFRID TRANCHE (renvoi n°7) : LA MARQUE PASSE PAR LA PORTE
+//  DU MODULE, `richtigstellungenMitArchiv(bezug)`.
+//
+//  Le renvoi disait : la marque appelle la version SANS archives, donc une
+//  rectification meurt avec l'âge du journal. Le fond est acquis — les deux
+//  sources sont lues depuis ce matin — mais le chemin restait local, et un
+//  chemin local peut re-diverger sans que rien ne rougisse.
+//
+//  Ce qui est posé ici, et pourquoi ce n'est pas un appel nu par panneau :
+//  `richtigstellungenMitArchiv` rouvre SES DEUX lectures à chaque appel
+//  (lib/verlauf.js l.241-245). Une semaine affiche dix à quinze panneaux de
+//  jour : ce serait vingt à trente requêtes KV pour deux listes identiques —
+//  exactement la dépense que l'en-tête de ce fichier interdit. Le chemin
+//  partagé reste donc le chemin NORMAL, et il rend le MÊME résultat : les
+//  deux passent par `richtigstellungenZu(vive, bezug, archives)`, la
+//  réduction `richtigstellungsArchiv` ne retirant que des écritures qu'aucune
+//  rectification ne vise. Le banc épingle cette égalité.
+//
+//  La porte du module devient l'issue de SECOURS, et c'est un gain réel : une
+//  lecture ratée rendait `[]` — la marque disparaissait sans un mot. Elle
+//  redemande maintenant la paire, seule, aux deux sources.
+// ------------------------------------------------------------
+export function markenHolen(bezug) {
+  return Promise.all([logHolen(), archivHolen()])
+    .then(([log, archiv]) => richtigstellungenZu(log, bezug, archiv))
+    .catch(() => {
+      LOG_CACHE = null; ARCHIV_CACHE = null;
+      return richtigstellungenMitArchiv(bezug).catch(() => []);
+    });
 }
 
 export default function RichtigstellungMarke({ bezug }) {
@@ -77,10 +118,8 @@ export default function RichtigstellungMarke({ bezug }) {
   const schluessel = JSON.stringify(bezug || {});
   useEffect(() => {
     let aktiv = true;
-    Promise.all([logHolen(), archivHolen()])
-      .then(([log, archiv]) => {
-        if (aktiv) setTreffer(richtigstellungenZu(log, JSON.parse(schluessel), archiv));
-      })
+    markenHolen(JSON.parse(schluessel))
+      .then((r) => { if (aktiv) setTreffer(r); })
       .catch(() => { if (aktiv) setTreffer([]); });
     return () => { aktiv = false; };
   }, [schluessel]);

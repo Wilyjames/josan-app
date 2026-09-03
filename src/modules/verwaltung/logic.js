@@ -696,6 +696,58 @@ export function jahreVonTagen(tage) {
   return out;
 }
 
+/** Q22 — 03.09.2026, WILFRID TRANCHE : LE PASSAGE D'ANNÉE OUVRE LA POCHE.
+ *
+ *  CE QUE LA COUPE AU 31.12 AVAIT LAISSÉ OUVERT. `jahreVonTagen` ci-dessus
+ *  coupe un congé à cheval sur le Nouvel An ; les jours de l'autre année
+ *  partent dans `konto.genommenJahre` « prêts à être repris quand le compte
+ *  passera à cette année-là ». Mesuré le 03.09 : RIEN ne les reprenait —
+ *  aucune lecture de `genommenJahre` n'existait dans tout `src/`. Anspruch 24,
+ *  congé du 28.12.2026 au 08.01.2027 (10 jours ouvrés) : le compte 2026 disait
+ *  genommen 4 (juste), et le compte 2027 disait 24 sur 24 alors que six jours
+ *  étaient DÉJÀ pris. Six jours de congé invisibles, c'est de l'argent.
+ *
+ *  LA RÈGLE POSÉE. Quand la fiche passe à `jahr`, les jours mis de côté POUR
+ *  cette année-là deviennent le `genommen` de l'année qui s'ouvre, et la poche
+ *  de cette année se vide. Ils ne s'AJOUTENT pas au `genommen` de l'année
+ *  qu'on quitte : ces quatre jours-là appartiennent à 2026, et la coupe au
+ *  31.12 serait défaite si 2027 les portait aussi. Mesure : le compte 2027
+ *  ouvre à genommen 6, le solde affiché vaut 18 sur 24.
+ *
+ *  CHOIX SECONDAIRE, pris au plus PRUDENT (rien ne se cache) : le `genommen`
+ *  de l'année qu'on QUITTE n'est pas jeté, il rentre dans SA propre poche
+ *  (`genommenJahre[annéeQuittée]`). Le compte garde donc par écrit que 2026 a
+ *  porté ses quatre jours, le passage est RÉVERSIBLE au jour près (revenir à
+ *  2026 rend exactement 4), et la reprise reste idempotente : une poche vidée
+ *  ne se replie pas deux fois.
+ *
+ *  Un compte SANS poche pour l'année visée n'est pas touché : on n'écrase
+ *  jamais un `genommen` saisi à la main par un zéro que personne n'a demandé.
+ *
+ *  Fonction PURE — rend `{ konto, uebernommen, vonJahr }` ; `uebernommen === 0`
+ *  signifie « rien à reprendre », et `konto` est alors l'objet reçu, inchangé.
+ *  L'`uebertrag` n'est pas touché ici : sa mort au 30.03 est une autre règle
+ *  (`uebertragGueltig`), et le recalculer ici inventerait des jours. */
+export function jahresUebergang(konto, jahr) {
+  const k = konto || {};
+  const ziel = +jahr || +k.jahr || new Date().getFullYear();
+  const vonJahr = +k.jahr || null;
+  const poche = { ...(k.genommenJahre || {}) };
+  const uebernommen = +poche[String(ziel)] || 0;
+  if (!(uebernommen > 0)) return { konto: k, uebernommen: 0, vonJahr };
+  poche[String(ziel)] = 0;
+  // Même année : la poche se replie SUR le compteur (cas rare — des jours de
+  // l'année en cours mis de côté par un autre chemin).
+  let genommen = (+k.genommen || 0) + uebernommen;
+  if (vonJahr && vonJahr !== ziel) {
+    // Vraie bascule : l'année qui s'ouvre ne porte QUE ses jours, et l'année
+    // qu'on quitte range les siens dans sa poche — rien ne disparaît.
+    poche[String(vonJahr)] = (+poche[String(vonJahr)] || 0) + (+k.genommen || 0);
+    genommen = uebernommen;
+  }
+  return { konto: { ...k, jahr: ziel, genommen, genommenJahre: poche }, uebernommen, vonJahr };
+}
+
 /** Date de remise à zéro du Übertrag pour un Jahr donné : LE 30 MARS.
  *  « Remis à zéro le 30 mars » = le 30, c'est déjà zéro — le report se
  *  prend jusqu'au 29 inclus. */

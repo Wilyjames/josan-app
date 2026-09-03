@@ -64,8 +64,21 @@ const allowVon = (drole) => ansichtenVon(drole);
 const VERALTET = "controlling";
 
 describe("R06 · garde-fou du banc — les lignes mesurées sont bien là", () => {
-  it("la Disposition monte avec un repli littéral sur « master »", () => {
-    expect(APP).toContain('drole={session?.drole||"master"}');
+  it("la Disposition ne monte plus avec un repli littéral sur « master »", () => {
+    // 03.09.2026 — WILFRID TRANCHE (renvoi (a) de la vague 3) : LES REPLIS
+    // LITTERAUX « master » DE LA PORTE D'ENTREE SONT PARTIS. Ce banc epinglait
+    // l'ETAT D'AVANT, pour que la question reste mesurable ; la question est
+    // tranchee, et un banc n'a pas le droit d'interdire ce qui l'a ete. La
+    // regle qu'il protege ne change pas d'un mot — un profil inconnu ne recoit
+    // pas le trousseau de l'Administrator — seul le FOND DU FILET change :
+    // KEIN_PROFIL (0 vue) au lieu de "master" (le trousseau le plus large,
+    // `diagnose` comprise). Les lignes d'avant sont citees en negatif : elles
+    // ne doivent pas revenir par megarde.
+    // C'etait ICI le TROISIEME repli, celui que le renvoi (a) ne nommait pas
+    // et que la relecture a trouve : sans session, cet ecran servait le
+    // trousseau de l'Administrator.
+    expect(APP).not.toContain('drole={session?.drole||"master"}');
+    expect(APP).toContain("drole={session?.drole||KEIN_PROFIL}");
   });
   // 02.09.2026 — décision de Wilfrid, les 245 : « un profil inconnu ne reçoit
   // pas le trousseau de l'Administrator ». La Disposition repliait son menu

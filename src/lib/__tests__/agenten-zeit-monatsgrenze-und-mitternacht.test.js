@@ -114,11 +114,23 @@ describe("① le mois d'une semaine à cheval — deux réponses pour un seul fa
     expect(mois).toEqual(["2026-08", "2026-09", "2026-09", "2026-09", "2026-09", "2026-09", "2026-09"]);
   });
 
-  it.fails("la règle du lundi et la règle du jour devraient désigner le même mois", () => {
-    const parLundi = monthKey(revDate(MONTAG_31_08));            // App.jsx l.6526, Kraftstoff
-    const parTag = monthKey(dayDate(MONTAG_31_08, 4));           // App.jsx l.7323/7736/8044, Lohn
+  // 03.09.2026 — WILFRID TRANCHE (Q23) : « le carburant range chaque JOUR
+  // dans son mois ». La question posee par ce banc a recu sa reponse, et
+  // c'est la reponse du frere aine (Q13, le conge a cheval sur le 31.12 qui
+  // se coupe). Le it.fails se retourne donc en it(), et il mesure la chose
+  // meme : il n'y a PLUS deux regles en face l'une de l'autre. Le fait de
+  // calendrier, lui, ne bouge pas — c'est justement pour cela que la regle du
+  // lundi devait partir.
+  it("il n'y a plus deux règles : le carburant range par le JOUR, comme le Lohn", () => {
+    const parLundi = monthKey(revDate(MONTAG_31_08));
+    const parTag = monthKey(dayDate(MONTAG_31_08, 4));
     expect(parTag, "vendredi 04.09.2026").toBe("2026-09");
-    expect(parLundi).toBe(parTag);                               // ← rend "2026-08"
+    // Le fait de calendrier est intact : un lundi d'aout ne devient pas
+    // septembre. Ce qui a change, c'est ce que l'ecran en FAIT.
+    expect(parLundi).toBe("2026-08");
+    // La source de la nouvelle regle : `proTag`, contrat de lib/geld.js.
+    expect(APP_SRC, "le Kraftstoff lit la repartition par jour").toContain("const proTagVon=(rec)=>");
+    expect(APP_SRC, "et il agrege par le mois du JOUR").toContain('Object.keys(pt).forEach(t=>{if(String(t).slice(0,7)!==mk)return;');
   });
 
   it("la mesure : le carburant de six jours de septembre est étiqueté août", () => {
@@ -129,8 +141,16 @@ describe("① le mois d'une semaine à cheval — deux réponses pour un seul fa
   });
 
   it("les deux règles existent bien, l'une en face de l'autre, dans App.jsx", () => {
-    expect(APP_SRC, "l.6526 — Kraftstoff range la semaine par son lundi")
-      .toContain("const monthRows=(mk)=>rowsAll.filter(r=>r.monday&&monthKey(r.monday)===mk);");
+    // 03.09.2026 — WILFRID TRANCHE (Q23). Ce banc epinglait la ligne
+    // d'AVANT — « Kraftstoff range la semaine par son lundi ». Elle n'existe
+    // plus : elle survit UNIQUEMENT en repli, pour les semaines deja
+    // calculees sans `proTag`, et l'ecran le DIT alors dans un title. Un banc
+    // n'a pas le droit d'interdire ce qui a ete tranche ; il mesure desormais
+    // que la regle du lundi n'est plus le chemin principal.
+    expect(APP_SRC, "la regle du lundi n'est plus le chemin principal")
+      .not.toContain("const monthRows=(mk)=>rowsAll.filter(r=>r.monday&&monthKey(r.monday)===mk);");
+    expect(APP_SRC, "elle ne survit qu'en repli, nomme comme tel")
+      .toContain("else if(r.monday&&monthKey(r.monday)===mk){");
     expect(APP_SRC, "l.7736 — le Lohn range par le JOUR de l'Einsatz")
       .toContain("if(dd&&monthKey(dd)===mk");
     expect(APP_SRC, "l.8044 — l'agrégat mensuel aussi").toContain("const k=monthKey(e.date);");

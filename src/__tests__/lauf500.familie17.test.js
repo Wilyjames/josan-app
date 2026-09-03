@@ -14,7 +14,7 @@ import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { MEM, setDemo, sSet, setGlobalDemo, istGlobalDemo } from "../lib/storage.js";
 import { DISPO_ALLOW, DROLE_ORDER, DROLE_LABEL, SCHREIB_BEREICHE, schreibRollen,
   darfSchreiben, schreibRechteFehler, DARF_RECHTE_AENDERN, STATS_BASE,
-  ROLE_TOPICS, TOPICS } from "../lib/roles.js";
+  ROLE_TOPICS, TOPICS, unentziehbar } from "../lib/roles.js";
 import { rechteDienst } from "../lib/dienste.js";
 import { kategorienFuer, ALLES_ROLLEN } from "../modules/datencenter/logic.js";
 import { sicheresZiel, wirdGeliefert } from "../modules/notifications/logic.js";
@@ -73,11 +73,11 @@ describe("S412 · Teamleiter et le MÉDICAL · S403 · note interne", () => {
 });
 
 describe("S404→S411 · chaque profil hors de son domaine", () => {
-  it("les treize domaines d'écriture sont NOMMÉS — rien n'est laissé au hasard", () => {
+  // 03.09.2026 (Q25, Wilfrid) : la saisie des heures de bureau a son propre
+  // domaine « buero » — quatorze domaines, tous nommes.
+  it("les quatorze domaines d'écriture sont NOMMÉS — rien n'est laissé au hasard", () => {
     const b = Object.keys(SCHREIB_BEREICHE);
-    expect(b).toEqual(["plan", "material", "fuhrpark", "bestaetigung", "durchfuehrung",
-      "nachtrag", "nachtrag_entscheiden", "abschluss", "kraftstoff", "unterkunft",
-      "fahrgemeinschaft", "kosten", "entscheidung"]);
+    expect(b).toEqual(["plan","material","fuhrpark","bestaetigung","durchfuehrung","nachtrag","nachtrag_entscheiden","abschluss","buero","kraftstoff","unterkunft","fahrgemeinschaft","kosten","entscheidung"]);
     for (const k of b) {
       expect(SCHREIB_BEREICHE[k].label, k).toBeTruthy();
       expect(Array.isArray(SCHREIB_BEREICHE[k].standard), k).toBe(true);
@@ -175,7 +175,8 @@ describe("S417 · modification du rôle CÔTÉ CLIENT · S422 · policy trop lar
     expect(schreibRollen("erfunden")).toEqual([]);
   });
   it("une surcharge de droits ne peut contenir que des rôles CONNUS", () => {
-    expect(schreibRechteFehler("plan", ["einsatzleiter"])).toBeNull();
+    // Q9 (03.09) : la liste garde les profils unentziehbar du domaine.
+    expect(schreibRechteFehler("plan", [...unentziehbar("plan"), "einsatzleiter"])).toBeNull();
     expect(schreibRechteFehler("plan", ["superadmin"])).toMatch(/Unbekannte Rolle/);
     expect(schreibRechteFehler("erfunden", ["einsatzleiter"])).toBe("Unbekannter Bereich");
     expect(schreibRechteFehler("plan", "einsatzleiter")).toBe("Rollenliste fehlt");

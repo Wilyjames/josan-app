@@ -1,6 +1,27 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Endgültig leeren": "Vider définitivement",
+    "Büro-Stunden": "Heures de bureau",
+    // 03.09.2026 — titres et mots que l ecran traduit au rendu (tt(n.titel), tt(k.grund)).
+    "Schicht nicht bestätigt — zählt noch nicht": "Vacation non confirmée — ne compte pas encore",
+    "Grund ist Pflicht": "Le motif est obligatoire",
+    "Kein Profil hinterlegt — bitte bei der Disposition melden.": "Aucun profil enregistré — merci de le signaler à la Disposition.",
+    "Recht geändert": "Droit modifié",
+    "Aufgabe gelöscht": "Tâche supprimée",
+    "hinfällig": "sans objet",
+    // 03.09.2026 — les 31 decisions de Wilfrid : chaines neuves rendues par les
+    // agents d implementation, posees par la session.
+    "Stunden gerundet angezeigt — der Lohn rechnet mit der exakten Dauer.": "Heures affichées arrondies — la paie calcule sur la durée exacte.",
+    "Stundensätze bleiben der Lohnbuchhaltung vorbehalten — die Euro-Spalten der Verfolgung bleiben lesbar.": "Les taux horaires restent réservés à la comptabilité de paie — les colonnes en euros du suivi restent lisibles.",
+    "Kein Betrag berechenbar — die Stunden stehen, der Stundensatz ist für dieses Profil nicht lesbar.": "Montant non calculable — les heures sont là, le taux horaire n'est pas lisible pour ce profil.",
+    "Die Rolle wird sofort gespeichert. Wer die App gerade offen hat, sieht die Änderung beim nächsten Wechsel des Bildschirms.": "Le rôle est enregistré immédiatement. Qui a l'app ouverte voit le changement au prochain changement d'écran.",
+    "Deine Rolle wurde geändert. Diese Ansicht ist für dein Profil nicht mehr freigegeben.": "Ton rôle a été modifié. Cette vue n'est plus autorisée pour ton profil.",
+    "Woche(n) noch nach der alten Regel gezählt (ganze Woche im Monat des Montags) — neu berechnen verteilt sie auf die Tage.": "semaine(s) encore comptée(s) selon l'ancienne règle (semaine entière dans le mois de son lundi) — recalculer les répartit sur les jours.",
+    "Zu viele Versuche — bitte einen Moment warten und erneut versuchen.": "Trop de tentatives — merci de patienter un instant et de réessayer.",
+    "Dieses Konto ist noch nicht aktiviert — bitte den Einladungslink öffnen.": "Ce compte n'est pas encore activé — merci d'ouvrir le lien d'invitation.",
+    "Der Dienst ist vorübergehend gesperrt — das liegt NICHT an deinem Passwort. Erneutes Eingeben hilft nicht; bitte den Betreiber informieren.": "Le service est temporairement bloqué — cela ne vient PAS de ton mot de passe. Le retaper ne sert à rien ; merci d'informer l'exploitant.",
+    "Ein Dokument, dessen Gültigkeitstag vorbei ist. Ohne Gültigkeitsdatum bleibt ein Dokument vorhanden — es wird keine Frist erfunden.": "Un document dont le jour de validité est passé. Sans date de validité, un document reste présent — aucune échéance n'est inventée.",
     "Selbstkontrolle: AZK-Kette unterbrochen — bitte melden.": "Autocontrôle : la chaîne AZK est rompue — merci de le signaler.",
     // 03.09.2026 — deuxieme passe : le francais de l ecran de connexion rejoint
     // le dictionnaire genere (la garde y lit depuis que la dette nommee est payee),
@@ -4619,6 +4640,27 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Endgültig leeren": "Empty permanently",
+    "Büro-Stunden": "Office hours",
+    // 03.09.2026 — titres et mots que l ecran traduit au rendu (tt(n.titel), tt(k.grund)).
+    "Schicht nicht bestätigt — zählt noch nicht": "Shift not confirmed — does not count yet",
+    "Grund ist Pflicht": "A reason is required",
+    "Kein Profil hinterlegt — bitte bei der Disposition melden.": "No profile assigned — please contact Disposition.",
+    "Recht geändert": "Permission changed",
+    "Aufgabe gelöscht": "Task deleted",
+    "hinfällig": "no longer applicable",
+    // 03.09.2026 — les 31 decisions de Wilfrid : chaines neuves rendues par les
+    // agents d implementation, posees par la session.
+    "Stunden gerundet angezeigt — der Lohn rechnet mit der exakten Dauer.": "Hours shown rounded — pay is calculated on the exact duration.",
+    "Stundensätze bleiben der Lohnbuchhaltung vorbehalten — die Euro-Spalten der Verfolgung bleiben lesbar.": "Hourly rates remain reserved for payroll — the euro columns of the tracking view stay readable.",
+    "Kein Betrag berechenbar — die Stunden stehen, der Stundensatz ist für dieses Profil nicht lesbar.": "No amount can be calculated — the hours are there, the hourly rate is not readable for this profile.",
+    "Die Rolle wird sofort gespeichert. Wer die App gerade offen hat, sieht die Änderung beim nächsten Wechsel des Bildschirms.": "The role is saved immediately. Anyone who has the app open sees the change at their next screen change.",
+    "Deine Rolle wurde geändert. Diese Ansicht ist für dein Profil nicht mehr freigegeben.": "Your role has been changed. This view is no longer available for your profile.",
+    "Woche(n) noch nach der alten Regel gezählt (ganze Woche im Monat des Montags) — neu berechnen verteilt sie auf die Tage.": "week(s) still counted by the old rule (whole week in the month of its Monday) — recalculating spreads them over the days.",
+    "Zu viele Versuche — bitte einen Moment warten und erneut versuchen.": "Too many attempts — please wait a moment and try again.",
+    "Dieses Konto ist noch nicht aktiviert — bitte den Einladungslink öffnen.": "This account is not activated yet — please open the invitation link.",
+    "Der Dienst ist vorübergehend gesperrt — das liegt NICHT an deinem Passwort. Erneutes Eingeben hilft nicht; bitte den Betreiber informieren.": "The service is temporarily blocked — this is NOT because of your password. Re-entering it will not help; please inform the operator.",
+    "Ein Dokument, dessen Gültigkeitstag vorbei ist. Ohne Gültigkeitsdatum bleibt ein Dokument vorhanden — es wird keine Frist erfunden.": "A document whose validity date has passed. Without a validity date a document stays present — no deadline is invented.",
     "Selbstkontrolle: AZK-Kette unterbrochen — bitte melden.": "Self-check: the AZK chain is broken — please report.",
     // 03.09.2026 — deuxieme passe : le francais de l ecran de connexion rejoint
     // le dictionnaire genere (la garde y lit depuis que la dette nommee est payee),
@@ -9239,6 +9281,27 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Endgültig leeren": "Kalıcı olarak boşalt",
+    "Büro-Stunden": "Ofis saatleri",
+    // 03.09.2026 — titres et mots que l ecran traduit au rendu (tt(n.titel), tt(k.grund)).
+    "Schicht nicht bestätigt — zählt noch nicht": "Vardiya onaylanmadı — henüz sayılmıyor",
+    "Grund ist Pflicht": "Gerekçe zorunludur",
+    "Kein Profil hinterlegt — bitte bei der Disposition melden.": "Kayıtlı profil yok — lütfen Disposition'a bildirin.",
+    "Recht geändert": "Yetki değiştirildi",
+    "Aufgabe gelöscht": "Görev silindi",
+    "hinfällig": "geçersiz",
+    // 03.09.2026 — les 31 decisions de Wilfrid : chaines neuves rendues par les
+    // agents d implementation, posees par la session.
+    "Stunden gerundet angezeigt — der Lohn rechnet mit der exakten Dauer.": "Saatler yuvarlanmış gösterilir — ücret tam süre üzerinden hesaplanır.",
+    "Stundensätze bleiben der Lohnbuchhaltung vorbehalten — die Euro-Spalten der Verfolgung bleiben lesbar.": "Saat ücretleri bordro muhasebesine ayrılmıştır — takip ekranının euro sütunları okunabilir kalır.",
+    "Kein Betrag berechenbar — die Stunden stehen, der Stundensatz ist für dieses Profil nicht lesbar.": "Tutar hesaplanamıyor — saatler mevcut, saat ücreti bu profil için okunabilir değil.",
+    "Die Rolle wird sofort gespeichert. Wer die App gerade offen hat, sieht die Änderung beim nächsten Wechsel des Bildschirms.": "Rol hemen kaydedilir. Uygulamayı açık tutan kişi değişikliği bir sonraki ekran değişiminde görür.",
+    "Deine Rolle wurde geändert. Diese Ansicht ist für dein Profil nicht mehr freigegeben.": "Rolün değiştirildi. Bu görünüm artık profilin için açık değil.",
+    "Woche(n) noch nach der alten Regel gezählt (ganze Woche im Monat des Montags) — neu berechnen verteilt sie auf die Tage.": "hafta hâlâ eski kurala göre sayılıyor (tüm hafta, pazartesinin ayında) — yeniden hesaplamak günlere dağıtır.",
+    "Zu viele Versuche — bitte einen Moment warten und erneut versuchen.": "Çok fazla deneme — lütfen biraz bekleyip tekrar deneyin.",
+    "Dieses Konto ist noch nicht aktiviert — bitte den Einladungslink öffnen.": "Bu hesap henüz etkinleştirilmedi — lütfen davet bağlantısını açın.",
+    "Der Dienst ist vorübergehend gesperrt — das liegt NICHT an deinem Passwort. Erneutes Eingeben hilft nicht; bitte den Betreiber informieren.": "Hizmet geçici olarak engellendi — bunun nedeni şifren DEĞİL. Yeniden girmek fayda etmez; lütfen işletmeciye haber ver.",
+    "Ein Dokument, dessen Gültigkeitstag vorbei ist. Ohne Gültigkeitsdatum bleibt ein Dokument vorhanden — es wird keine Frist erfunden.": "Geçerlilik günü geçmiş bir belge. Geçerlilik tarihi olmayan bir belge mevcut sayılır — hiçbir süre uydurulmaz.",
     "Selbstkontrolle: AZK-Kette unterbrochen — bitte melden.": "Öz denetim: AZK zinciri kopmuş — lütfen bildir.",
     // 03.09.2026 — deuxieme passe : le francais de l ecran de connexion rejoint
     // le dictionnaire genere (la garde y lit depuis que la dette nommee est payee),
@@ -13859,6 +13922,27 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Endgültig leeren": "Opróżnij trwale",
+    "Büro-Stunden": "Godziny biurowe",
+    // 03.09.2026 — titres et mots que l ecran traduit au rendu (tt(n.titel), tt(k.grund)).
+    "Schicht nicht bestätigt — zählt noch nicht": "Zmiana niepotwierdzona — jeszcze się nie liczy",
+    "Grund ist Pflicht": "Powód jest wymagany",
+    "Kein Profil hinterlegt — bitte bei der Disposition melden.": "Brak przypisanego profilu — zgłoś to do Dyspozycji.",
+    "Recht geändert": "Zmieniono uprawnienia",
+    "Aufgabe gelöscht": "Zadanie usunięte",
+    "hinfällig": "bezprzedmiotowe",
+    // 03.09.2026 — les 31 decisions de Wilfrid : chaines neuves rendues par les
+    // agents d implementation, posees par la session.
+    "Stunden gerundet angezeigt — der Lohn rechnet mit der exakten Dauer.": "Godziny pokazane w zaokrągleniu — wynagrodzenie liczone jest z dokładnego czasu.",
+    "Stundensätze bleiben der Lohnbuchhaltung vorbehalten — die Euro-Spalten der Verfolgung bleiben lesbar.": "Stawki godzinowe pozostają zastrzeżone dla księgowości płac — kolumny w euro w widoku śledzenia pozostają czytelne.",
+    "Kein Betrag berechenbar — die Stunden stehen, der Stundensatz ist für dieses Profil nicht lesbar.": "Nie można obliczyć kwoty — godziny są, stawka godzinowa jest nieczytelna dla tego profilu.",
+    "Die Rolle wird sofort gespeichert. Wer die App gerade offen hat, sieht die Änderung beim nächsten Wechsel des Bildschirms.": "Rola jest zapisywana natychmiast. Kto ma otwartą aplikację, zobaczy zmianę przy następnej zmianie ekranu.",
+    "Deine Rolle wurde geändert. Diese Ansicht ist für dein Profil nicht mehr freigegeben.": "Twoja rola została zmieniona. Ten widok nie jest już dostępny dla Twojego profilu.",
+    "Woche(n) noch nach der alten Regel gezählt (ganze Woche im Monat des Montags) — neu berechnen verteilt sie auf die Tage.": "tydzień/tygodnie nadal liczone według starej reguły (cały tydzień w miesiącu poniedziałku) — ponowne przeliczenie rozdziela je na dni.",
+    "Zu viele Versuche — bitte einen Moment warten und erneut versuchen.": "Zbyt wiele prób — poczekaj chwilę i spróbuj ponownie.",
+    "Dieses Konto ist noch nicht aktiviert — bitte den Einladungslink öffnen.": "To konto nie zostało jeszcze aktywowane — otwórz link z zaproszenia.",
+    "Der Dienst ist vorübergehend gesperrt — das liegt NICHT an deinem Passwort. Erneutes Eingeben hilft nicht; bitte den Betreiber informieren.": "Usługa jest tymczasowo zablokowana — to NIE wina Twojego hasła. Ponowne wpisanie nie pomoże; poinformuj operatora.",
+    "Ein Dokument, dessen Gültigkeitstag vorbei ist. Ohne Gültigkeitsdatum bleibt ein Dokument vorhanden — es wird keine Frist erfunden.": "Dokument, którego dzień ważności już minął. Bez daty ważności dokument pozostaje obecny — żaden termin nie jest wymyślany.",
     "Selbstkontrolle: AZK-Kette unterbrochen — bitte melden.": "Samokontrola: łańcuch AZK jest przerwany — zgłoś to.",
     // 03.09.2026 — deuxieme passe : le francais de l ecran de connexion rejoint
     // le dictionnaire genere (la garde y lit depuis que la dette nommee est payee),
@@ -18479,6 +18563,27 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Endgültig leeren": "Golește definitiv",
+    "Büro-Stunden": "Ore de birou",
+    // 03.09.2026 — titres et mots que l ecran traduit au rendu (tt(n.titel), tt(k.grund)).
+    "Schicht nicht bestätigt — zählt noch nicht": "Tură neconfirmată — încă nu se contabilizează",
+    "Grund ist Pflicht": "Motivul este obligatoriu",
+    "Kein Profil hinterlegt — bitte bei der Disposition melden.": "Niciun profil înregistrat — te rugăm să anunți Dispoziția.",
+    "Recht geändert": "Drept modificat",
+    "Aufgabe gelöscht": "Sarcină ștearsă",
+    "hinfällig": "fără obiect",
+    // 03.09.2026 — les 31 decisions de Wilfrid : chaines neuves rendues par les
+    // agents d implementation, posees par la session.
+    "Stunden gerundet angezeigt — der Lohn rechnet mit der exakten Dauer.": "Orele sunt afișate rotunjit — salariul se calculează cu durata exactă.",
+    "Stundensätze bleiben der Lohnbuchhaltung vorbehalten — die Euro-Spalten der Verfolgung bleiben lesbar.": "Tarifele orare rămân rezervate contabilității salariale — coloanele în euro ale urmăririi rămân lizibile.",
+    "Kein Betrag berechenbar — die Stunden stehen, der Stundensatz ist für dieses Profil nicht lesbar.": "Suma nu poate fi calculată — orele sunt acolo, tariful orar nu este lizibil pentru acest profil.",
+    "Die Rolle wird sofort gespeichert. Wer die App gerade offen hat, sieht die Änderung beim nächsten Wechsel des Bildschirms.": "Rolul este salvat imediat. Cine are aplicația deschisă vede schimbarea la următoarea schimbare de ecran.",
+    "Deine Rolle wurde geändert. Diese Ansicht ist für dein Profil nicht mehr freigegeben.": "Rolul tău a fost modificat. Această vizualizare nu mai este permisă pentru profilul tău.",
+    "Woche(n) noch nach der alten Regel gezählt (ganze Woche im Monat des Montags) — neu berechnen verteilt sie auf die Tage.": "săptămână/săptămâni încă numărate după regula veche (săptămâna întreagă în luna zilei de luni) — recalcularea le distribuie pe zile.",
+    "Zu viele Versuche — bitte einen Moment warten und erneut versuchen.": "Prea multe încercări — te rugăm să aștepți un moment și să încerci din nou.",
+    "Dieses Konto ist noch nicht aktiviert — bitte den Einladungslink öffnen.": "Acest cont nu este încă activat — te rugăm să deschizi linkul de invitație.",
+    "Der Dienst ist vorübergehend gesperrt — das liegt NICHT an deinem Passwort. Erneutes Eingeben hilft nicht; bitte den Betreiber informieren.": "Serviciul este blocat temporar — NU este din cauza parolei tale. Reintroducerea nu ajută; te rugăm să informezi operatorul.",
+    "Ein Dokument, dessen Gültigkeitstag vorbei ist. Ohne Gültigkeitsdatum bleibt ein Dokument vorhanden — es wird keine Frist erfunden.": "Un document a cărui zi de valabilitate a trecut. Fără dată de valabilitate, documentul rămâne prezent — nu se inventează niciun termen.",
     "Selbstkontrolle: AZK-Kette unterbrochen — bitte melden.": "Autocontrol: lanțul AZK este întrerupt — te rugăm să raportezi.",
     // 03.09.2026 — deuxieme passe : le francais de l ecran de connexion rejoint
     // le dictionnaire genere (la garde y lit depuis que la dette nommee est payee),

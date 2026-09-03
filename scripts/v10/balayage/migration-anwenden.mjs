@@ -7,16 +7,32 @@
 //  Faute de cet outil, chaque application passait par un script jetable
 //  réécrit à la main — c'est-à-dire par du code que personne ne relit.
 //
-//  CE QU'IL A DÉJÀ POSÉ (mise à jour du 03.09.2026 : l'en-tête racontait un
-//  outil qui n'avait encore rien appliqué ; il en a appliqué deux) —
-//  le 02.09 en production, par Wilfrid, comptes de rôle réels :
-//    · 18h · 20260902180000_n403_suite_schreibrecht (K-1423) : le droit
+//  CE QU'IL A DÉJÀ POSÉ (l'en-tête d'hier s'arrêtait à deux migrations et au
+//  nombre 53 ; il en a posé une TROISIÈME dans la nuit — un en-tête qui
+//  raconte un état disparu se met à jour, jamais ne s'efface) —
+//  en production, par Wilfrid, comptes de rôle réels :
+//    · 02.09 18h · 20260902180000_n403_suite_schreibrecht (K-1423) : le droit
 //      d'écrire state:verwaltung, neuf rôles sur seize le perdent ;
-//    · 19h · 20260902190000_q23_lohn_lesen_einsatzleitung (K-1427) :
+//    · 02.09 19h · 20260902190000_q23_lohn_lesen_einsatzleitung (K-1427) :
 //      l'Einsatzleitung LIT la paie sans l'écrire — permissions 242 → 246,
-//      migrations 52 → 53.
-//  La garde des migrations se tient donc à 53 : tout écart mesuré par
-//  migrations-wache.mjs se lit contre ce nombre.
+//      migrations 52 → 53 ;
+//    · 03.09 04h · 20260903031700_rolle_aus_drole_drei_profile : la
+//      traduction drole → rolle avait perdu trois profils (unterkunft,
+//      fahrgemeinschaft, projektmanager) ; ils obtiennent enfin leur claim
+//      user_role — migrations 53 → 54.
+//  La garde des migrations se tient donc à 54 (c'étaient 53 le 02.09 au
+//  soir) : tout écart mesuré par migrations-wache.mjs se lit contre ce
+//  nombre, empreinte des droits 6e27776a48da….
+//
+//  CE QUE LA TROISIÈME A APPRIS AUX NOMBRES QUE CET OUTIL IMPRIME (03.09) :
+//  une migration peut être vraie sans bouger un seul compte de l'état
+//  ci-dessous. Celle-ci ne remplace qu'un corps de fonction et ne remplit
+//  que des `profiles.rolle` nulles : clefs, permissions et policies
+//  app_state sortent IDENTIQUES, seul `migrations` monte de un. AVANT et
+//  APRÈS égaux sur trois colonnes ne veulent donc pas dire « rien n'a été
+//  fait » — et les trois profils rendus au serveur ont un rôle et ZÉRO
+//  permission (role_permissions ne les connaît pas) : c'est la question Q13
+//  posée à Wilfrid, pas un défaut de cet outil ni de la migration.
 //
 //  CE QU'IL FAIT, ET RIEN D'AUTRE :
 //    1. il refuse toute version qui n'est pas un FICHIER de supabase/migrations

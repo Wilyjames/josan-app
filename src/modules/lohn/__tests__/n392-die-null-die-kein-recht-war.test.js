@@ -71,23 +71,42 @@ describe("n°392 · la ventilation ne rend pas 0,00 € quand elle n'a pas le dr
     expect(VUE).toMatch(/saetzeLesbar\s*=\s*!drole\s*\|\|\s*darfLohnsaetze\(drole\)/);
   });
 
-  it("③ AUCUNE colonne en euros n'est rendue sans ce droit", () => {
-    // Les deux cellules € de la ventilation passent par le garde.
-    const cellules = VUE.match(/\{saetzeLesbar\s*\?/g) || [];
-    expect(cellules.length, "les deux colonnes € (Baustelle et Büro) sont gardées").toBe(2);
-    // Et plus aucun `euro(` de la ventilation n'échappe au garde : tout
-    // appel à `euro(` sur un montant de ligne est précédé du drapeau.
+  // ============================================================
+  //  03.09.2026 — WILFRID TRANCHE (Q15 / Q16). CE BANC ÉPINGLAIT L'ÉTAT
+  //  D'AVANT LA DÉCISION, et il le disait lui-même : « CE QUE CE CORRECTIF
+  //  NE TRANCHE PAS, et qui remonte à Wilfrid (FRAGEN) : l'Einsatzleitung
+  //  DOIT-ELLE voir ces euros ? » (en-tête ci-dessus, inchangé).
+  //
+  //  LA RÉPONSE : la paie se lit à DEUX étages. Les TAUX NOMINATIFS restent
+  //  aux trois profils du Lohnbüro (permission neuve `lohnsatz.select`) ;
+  //  les EUROS DU SUIVI sont lisibles à l'Einsatzleitung, à qui le Bloc 15
+  //  donne le suivi. ③ et ④ suivent la décision — ce que le n°392 défendait
+  //  vraiment, « jamais un faux zéro », reste debout et se mesure en ③.
+  // ============================================================
+  it("③ un euro NUL sur des heures réelles ne s'affiche jamais sans le droit de lire le taux", () => {
+    // Q16 : le garde de RÔLE a quitté les deux cellules € — le suivi
+    // s'affiche. Ce qui reste gardé, c'est le ZÉRO du n°392 : un montant nul
+    // sur des heures travaillées, sans droit sur le taux, reste « — ».
+    expect(VUE).toContain("const betragZeigen");
+    expect(VUE).toMatch(/betragZeigen\s*=\s*\(betrag,\s*stunden\)\s*=>\s*saetzeLesbar/);
+    // Les deux colonnes € (Baustelle et Büro) passent par ce garde-là.
+    const cellules = VUE.match(/betragZeigen\(z\.v\.[a-z]+\.betrag/g) || [];
+    expect(cellules.length, "les deux colonnes € passent par betragZeigen").toBe(2);
+    // Et aucun `euro(` de ligne n'échappe au garde.
     for (const m of VUE.matchAll(/euro\(z\.v\.[a-z]+\.betrag\)/g)) {
-      const avant = VUE.slice(Math.max(0, m.index - 120), m.index);
-      expect(avant, `euro() non gardé à l'offset ${m.index}`).toContain("saetzeLesbar");
+      const avant = VUE.slice(Math.max(0, m.index - 200), m.index);
+      expect(avant, `euro() non gardé à l'offset ${m.index}`).toContain("betragZeigen");
     }
   });
 
   it("④ le motif nomme le DROIT, jamais un taux manquant (sinon second mensonge)", () => {
-    const i = VUE.indexOf("N392_HINWEIS");
+    const i = VUE.indexOf("const N392_HINWEIS");
     expect(i, "le motif existe et porte son numéro").toBeGreaterThan(-1);
     const bloc = VUE.slice(i, i + 400);
-    expect(bloc).toMatch(/Lohn-Sperre|lohn\.select|Recht/);
+    // Q16 : le bandeau ne cite plus `lohn.select` — ce n'est plus lui qui
+    // coupe. Il nomme ce qui reste réservé : les Stundensätze.
+    expect(bloc).toContain("Stundensätze bleiben der Lohnbuchhaltung vorbehalten");
+    expect(bloc).not.toContain("lohn.select");
     // Le motif du n°138 dit « pas de taux réglé » : ce serait faux ici.
     expect(bloc).not.toContain("Kein Stundensatz hinterlegt");
   });

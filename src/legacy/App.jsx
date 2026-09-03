@@ -44,7 +44,7 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 // et la PORTE y est un argument obligatoire — deux ecrans ne peuvent plus
 // ecrire le meme fichier pour le meme mois.
 import { lohnDateiname } from "../lib/export/brand.js";
-import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, unentziehbar } from "../lib/roles.js";
+import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT } from "../lib/roles.js";
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, netMinutes, maByName, rateFor, zusatzFuer, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS } from "../lib/lohn.js";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
@@ -459,9 +459,20 @@ export default function App({account,onSignOut}={}){
       if(droleList.length>1&&!(rem&&droleList.includes(rem))){
         setScreen("profilwahl");routedRef.current=true;return;
       }
-      let start=account.drole||droleList[0]||"master";
+      // 03.09.2026 — WILFRID TRANCHE (renvoi (a) de la vague 3) : LES DEUX
+      // REPLIS « master » S'EN VONT. `droleListe` ne rend JAMAIS une liste
+      // vide — elle rend `[KEIN_PROFIL]` quand le compte ne porte aucun
+      // profil connu (roles.js l.512). Les deux `||"master"` ne pouvaient
+      // donc se déclencher qu'au jour où quelqu'un changerait `droleListe` ;
+      // ce jour-là, un compte au `drole` inconnu se serait ouvert sur le
+      // TROUSSEAU DE L'ADMINISTRATOR. C'est exactement ce que Q06/Q41 a
+      // interdit le 02.09 (`ansichtenVon`, `startAnsicht`) — la porte
+      // d'entrée gardait la vieille règle. Mesure : `startAnsicht(KEIN_PROFIL)`
+      // rend "konto", `ansichtenVon(KEIN_PROFIL)` rend [] — 0 vue, contre les
+      // 60 du Master.
+      let start=account.drole||droleList[0]||KEIN_PROFIL;
       if(rem&&droleList.includes(rem))start=rem;
-      if(!droleList.includes(start))start=droleList[0]||"master";
+      if(!droleList.includes(start))start=droleList[0]||KEIN_PROFIL;
       setSession({role:"dispo",drole:start});
       setScreen("dispo");routedRef.current=true;
     }else if(account.role==="mitarbeiter"){
@@ -472,6 +483,55 @@ export default function App({account,onSignOut}={}){
       if(m){setSession({role:"ma",name:m.name});setScreen("ma");routedRef.current=true;}
     }
   },[account,data]);
+
+  // ============================================================
+  //  03.09.2026 — WILFRID TRANCHE (Q20) : UN DROIT RETIRÉ DEVIENT RETIRÉ AU
+  //  PROCHAIN CHANGEMENT D'ÉCRAN DE LA PERSONNE VISÉE.
+  //
+  //  CE QUE CELA REMPLACE. Le banc R06/A12 (agenten-r06-das-entzogene-recht-
+  //  wartet-auf-morgen.test.js) a mesuré, texte à l'appui, que la vérité
+  //  fraîche ARRIVAIT DÉJÀ et était jetée : `AuthGate.jsx` relit
+  //  `profiles(role, drole, droles)` à chaque changement d'objet session, et
+  //  `onAuthStateChange` pose `setSession(s)` sur TOUS les événements,
+  //  `TOKEN_REFRESHED` compris — soit au moins une relecture par heure (JWT
+  //  Supabase 3 600 s). En face, l'effet de routage ci-dessus sort sur
+  //  `if(routedRef.current||!account)return;` : le compte frais repassait, et
+  //  trois mots le jetaient. `session={role:"dispo",drole:"lohn"}` restait
+  //  figé pour la vie de l'onglet — avec ses 19 vues et ses deux domaines
+  //  d'écriture, dont `abschluss`, la clôture du mois.
+  //
+  //  CE QUI EST POSÉ ICI, et rien de plus. Le routage INITIAL garde sa garde
+  //  (`routedRef`) — sinon les bascules de la démo seraient écrasées. Ce
+  //  second effet ne route pas : il RELIT. Quand le profil que l'onglet tient
+  //  ne figure plus dans la liste fraîche du compte, il le retire tout de
+  //  suite ; le repli est le profil restant, ou KEIN_PROFIL (0 vue) quand il
+  //  n'en reste aucun. Lecture la plus PRUDENTE des choix laissés ouverts :
+  //  on ne coupe PAS la session (personne ne perd son travail en cours) et on
+  //  ne cache rien — un toast nomme le profil retiré, à l'écran, au moment où
+  //  il tombe.
+  //
+  //  MESURE. Retirer `lohn` à un onglet ouvert : au plus tard au prochain
+  //  rafraîchissement de jeton (≤ 1 h) et au plus tôt au prochain passage du
+  //  compte, `drole` cesse d'être "lohn" → `ansichtenVon` retombe de 19 vues
+  //  à celles du profil restant, et `go()` (ci-dessous, Dispo) refuse la vue
+  //  avec son motif au prochain changement d'écran.
+  // ============================================================
+  const rechteToastRef=useRef("");
+  useEffect(()=>{
+    if(!account||account.role!=="disposition")return;
+    if(!session||session.role!=="dispo")return;
+    const jetzt=session.drole;
+    if(!jetzt||droleList.includes(jetzt))return;
+    // Le profil que l'onglet tenait n'est plus au compte : on le lâche.
+    const neu=droleList[0]||KEIN_PROFIL;
+    // Le choix mémorisé de l'onglet nommait le profil retiré — il partirait
+    // sinon ressusciter le droit au prochain montage.
+    try{if(sessionStorage.getItem(droleKey)===jetzt)sessionStorage.removeItem(droleKey);}catch{/* noop */}
+    setViewAsMa(null);
+    setSession({role:"dispo",drole:neu});
+    if(rechteToastRef.current!==jetzt){rechteToastRef.current=jetzt;
+      toast(`${DROLE_LABEL[jetzt]||jetzt} — ${tt("Deine Rolle wurde geändert. Diese Ansicht ist für dein Profil nicht mehr freigegeben.")}`,"warn");}
+  },[droleList.join("|"),session&&session.drole,account&&account.id]);
 
   // Bloc 2 (mission 48, Wortlaut 52) : CHAQUE trace porte l'utilisateur ET son
   // rôle, quel que soit le module (Statistiker, Unterkunft, Chat…). La session
@@ -1140,7 +1200,11 @@ export default function App({account,onSignOut}={}){
       onHome={()=>setViewAsMa(null)}/>}
     {screen==="profilwahl"&&<ProfilWahl account={account} droleList={droleList} onPick={chooseDrole}
       onHome={()=>{if(onSignOut)onSignOut();else{setScreen("landing");setSession(null);}}}/>}
-    {screen==="dispo"&&!viewAsMa&&data&&<Dispo {...shared} drole={session?.drole||"master"} account={account}
+    {/* 03.09.2026 — WILFRID TRANCHE (renvoi (a), même famille que l.~470) :
+        le TROISIÈME repli « master » de la porte d'entrée. Sans session, cet
+        écran servait le trousseau de l'Administrator ; il sert désormais
+        KEIN_PROFIL — 0 vue, l'écran « Mein Konto » et KEIN_PROFIL_TEXT. */}
+    {screen==="dispo"&&!viewAsMa&&data&&<Dispo {...shared} drole={session?.drole||KEIN_PROFIL} account={account}
       droleList={droleList} onProfilwahl={droleList.length>1?zurProfilwahl:null}
       dispoProfiles={dispoProfiles} setDispoProfiles={setDispoProfiles} dpEintragRef={dpEintragRef}
       dispoMsgs={dispoMsgs} setDispoMsgs={setDispoMsgs} showroom={showroom} setShowroom={setShowroom}
@@ -1509,7 +1573,23 @@ function Dispo(props){
 //  PUIS la vue) : inutile de poser un deep-link vers un écran qui ne s'est
 //  pas ouvert.
   // ============================================================
-  const go=(v)=>{if(allow.includes(v)){setView(v);return true;}
+  // 03.09.2026 — WILFRID TRANCHE (Q20) : ON RELIT LES DROITS AVANT CHAQUE
+  // CHANGEMENT D'ÉCRAN. `allow` est calculé à partir du `drole` que l'onglet
+  // tient ; `props.droleList` est la liste FRAÎCHE du compte, relue par
+  // AuthGate à chaque changement d'objet session (jeton rafraîchi compris,
+  // ≥ 1×/h). Quand les deux se contredisent, c'est la liste fraîche qui a
+  // raison : le profil a été retiré pendant que l'onglet était ouvert. On ne
+  // navigue pas, et on DIT pourquoi — un refus muet ferait croire l'app
+  // cassée (décision du 11.08, « plus de clic en silence »). L'effet de
+  // relecture d'App (Q20) reposera `session.drole` juste après ; ce garde-ci
+  // est le filet du geste lui-même, pour le cas où l'écran change AVANT que
+  // React n'ait rejoué l'effet.
+  const droleFrisch=props.droleList;
+  const rechtNochDa=()=>!Array.isArray(droleFrisch)||!droleFrisch.length||droleFrisch.includes(drole);
+  const go=(v)=>{if(rechtNochDa()&&allow.includes(v)){setView(v);return true;}
+    if(!rechtNochDa()){props.toast&&props.toast(
+      `${tt(DROLE_LABEL[drole]||drole)} — ${tt("Deine Rolle wurde geändert. Diese Ansicht ist für dein Profil nicht mehr freigegeben.")}`,"warn");
+      return false;}
     // On NOMME la vue refusée : « nicht freigegeben » sans dire laquelle est
     // un demi-refus. Le libellé vient du menu (NAVG), pas d'une table à part.
     const nom=NAVG.flatMap(g=>g[1]).find(n=>n[0]===v)?.[1]||v;
@@ -2157,6 +2237,34 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
 // comparatif de strategie (U7.1) : deux 10 recopies auraient diverge au
 // premier reglage, et la puce aurait juge un ecran qui n'existe plus.
 const VU_KANDIDATEN=10;
+// ============================================================
+//  03.09.2026 — WILFRID TRANCHE (Q27) : LA DATE DE BASCULE DE L'IST-ZEIT.
+//
+//  Q21 a tranché que LES HEURES DU PLAN NE COMPTENT PAS COMME RÉEL. Le chip
+//  « Abschluss-Ampel » du Wochenplan (Kasten) faisait pourtant l'inverse : son
+//  `zeitenErfasst` valait le SEUL contrôle de FORMAT de la case `uhrzeit`
+//  (`/^\d{1,2}[:.]\d{2}\s*-\s*\d{1,2}[:.]\d{2}$/`) — c'est-à-dire l'heure
+//  PLANIFIÉE, saisie avant la Schicht. Un « 07:00-15:00 » tapé le lundi
+//  rendait donc l'Ampel verte le samedi, sans qu'une seule heure réelle ait
+//  jamais été déclarée. Le point rouge « Ist-Zeiten fehlen — die Schicht
+//  zählt sonst 0 Stunden » d'`abschlussAmpel` ne pouvait littéralement pas
+//  se déclencher depuis cet écran.
+//
+//  POURQUOI UNE DATE, et pas un basculement sec. Rendre l'exigence
+//  rétroactive repeindrait en ROUGE toutes les semaines déjà closes de
+//  l'historique — des mois de Schichten dont personne ne peut plus saisir
+//  l'Ist-Zeit, et dont la paie est déjà payée. Une Ampel rouge sur du passé
+//  irréparable ne dit rien à personne : elle apprend seulement à ignorer la
+//  couleur. La règle nouvelle ne vaut donc QUE pour les jours à partir du
+//  01.09.2026 — le premier jour du mois en cours au moment de la décision,
+//  donc le premier mois entier que la maison peut encore tenir. Avant :
+//  l'ancien contrôle de format, inchangé, mot pour mot.
+//
+//  MESURE. Semaine du 31.08 au 06.09.2026 : le lundi 31.08 garde l'ancienne
+//  règle (format seul) ; les six jours du 01.09 au 06.09 exigent une Ist-Zeit
+//  en table `ist` — 1 jour à l'ancienne, 6 à la neuve.
+// ============================================================
+export const ISTZEIT_PFLICHT_AB="2026-09-01";
 function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise,conf,antraege,toast,fin,fuelwk,drole,verf,ist,qualis,lnState,setLnState,rechnreg,planZiel,setStammdaten,setIst,setQualis}){
   const[newMon,setNewMon]=useState("");
   const[freiOpen,setFreiOpen]=useState({});
@@ -2800,7 +2908,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // Un MA confirmé retiré par la suppression du jour doit être prévenu —
     // même trou de synchro que delP/setP (audit 23.07, « Aus Schicht entfernt »).
     const namen=b.pers.map(p=>clean(p.perDay[d]&&p.perDay[d].gemeldet)).filter(Boolean);
-    b.pers.forEach((p,pi)=>{const nm=clean(p.perDay[d]&&p.perDay[d].gemeldet);if(nm)meldeEntfernt(bi,pi,d,nm);});
+    b.pers.forEach((p,pi)=>{const nm=clean(p.perDay[d]&&p.perDay[d].gemeldet);
+      // 03.09.2026 (renvoi (b)) : par ID, jamais par le premier homonyme.
+      if(nm)meldeEntfernt(bi,pi,d,nm,clean(p.perDay[d]&&(p.perDay[d].maId||p.perDay[d].abMaId)));});
     // 02.09.2026, agents — « Supprimer une Schicht entière n'écrit aucun
     // procès verbal au Verlauf ». Wortlaut (40) : « la suppression est une
     // cascade automatique, DOCUMENTÉE » ; A13 : « la suppression cascade
@@ -3016,7 +3126,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     if(aktiv&&!nurLesen){
       // Désactiver un jour où des personnes sont posées = les retirer :
       // garde-fou + notif « Aus Schicht entfernt » aux confirmés (audit 23.07).
-      const betroffen=b0.pers.map((p,pi)=>({pi,nm:clean(p.perDay[d]&&p.perDay[d].gemeldet)})).filter(x=>x.nm);
+      // 03.09.2026 (renvoi (b)) : l'identifiant de la cellule part avec le nom
+      // — c'est LUI qui désigne la personne à prévenir, pas l'homonyme.
+      const betroffen=b0.pers.map((p,pi)=>({pi,nm:clean(p.perDay[d]&&p.perDay[d].gemeldet),
+        id:clean(p.perDay[d]&&(p.perDay[d].maId||p.perDay[d].abMaId))})).filter(x=>x.nm);
       // 02.09.2026 — décision de Wilfrid, les 245 : DÉSACTIVER UN JOUR EMPORTE
       // SON MATÉRIEL, exactement comme le supprimer. Deux chemins produisaient
       // le même orphelin ; une règle sans autorité unique finit toujours par se
@@ -3036,7 +3149,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
           details:[betroffen.map(x=>x.nm).join(", "),
             matDesTages.length?`${matDesTages.length} Material-Position(en) dieses Tages werden mit dem Tag gelöscht`:"",
           ].filter(Boolean).join(" · ")}))return;
-        betroffen.forEach(x=>meldeEntfernt(bi,x.pi,d,x.nm));}
+        betroffen.forEach(x=>meldeEntfernt(bi,x.pi,d,x.nm,x.id));}
       logEreignis({domaene:"plan",aktion:"tag_deaktiviert",ref:week.tag,
         vorher:betroffen.map(x=>x.nm).join(", ")||null,nachher:null,
         details:{woche:week.tag,block:bi,tag:d,
@@ -3258,11 +3371,22 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     row.perDay[d]=leereZelle();w.blocks[bi].pers.push(row);});
   // Un MA CONFIRMÉ retiré/remplacé doit être PRÉVENU — sinon il se présente au
   // chantier (trou synchro plan↔Bestätigung). Dédup par semaine/jour/ligne/MA.
-  const meldeEntfernt=(bi,pi,d,altName)=>{
+  // 03.09.2026 — WILFRID TRANCHE (renvoi (b) de la vague 3) : ON PRÉVIENT PAR
+  // IDENTIFIANT, PLUS PAR NOM. `maByName` rend le PREMIER homonyme de la
+  // liste : chez deux « Müller », l'homme réellement retiré de la Schicht ne
+  // recevait rien, et son homonyme recevait un « du bist für diesen Einsatz
+  // NICHT mehr eingeplant » qui ne le concernait pas — la notification la plus
+  // grave de l'app (`prioritaet:"kritisch"`), envoyée à côté. La clé de
+  // déduplication (`weekTag:bi:d:pi:id`) portait le même mauvais id, donc le
+  // vrai destinataire restait muet même à la seconde tentative.
+  // `zellenEntscheidung` rend déjà `entferntId` (logic.js l.3268-3273) ; on le
+  // fait voyager. Repli sur `maByName` UNIQUEMENT quand l'appelant n'a pas
+  // d'id — une cellule historique écrite avant que `maId` n'existe.
+  const meldeEntfernt=(bi,pi,d,altName,altId)=>{
     if(nurLesen||!clean(altName))return;
     const bs=best.statusMap&&best.statusMap.get(`${week.tag}_${bi}_${d}_${pi}`);
     if(!bs||(bs.st!=="bestaetigt"&&bs.st!=="geaendert"))return; // jamais confirmé → rien à annuler
-    const id=maByName(data.stammdaten,clean(altName))?.id;if(!id)return;
+    const id=clean(altId)||maByName(data.stammdaten,clean(altName))?.id;if(!id)return;
     const key=`${week.tag}:${bi}:${d}:${pi}:${id}`;
     if(entferntNotifiziert.current.has(key))return;
     entferntNotifiziert.current.add(key);
@@ -3406,7 +3530,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // — et son retrait — n'écrivaient AUCUNE ligne au Verlauf. La rubrique A13
     // (la trace) l'exige : qui a mis qui, où, quel jour.
     const spurBaustelle=()=>{const b=week.blocks[bi];return (b&&(b.titles[d]||b.titles.find(Boolean)))||"—";};
-    if(e.entfernt){meldeEntfernt(bi,pi,d,e.entfernt);
+    if(e.entfernt){
+      // 03.09.2026 (renvoi (b)) : `zellenEntscheidung` rend `entferntId` a cote
+      // du nom — il designe la personne, la ou le nom peut en designer deux.
+      meldeEntfernt(bi,pi,d,e.entfernt,e.entferntId);
       // 03.09.2026, agents R8/A6 — vider la cellule rend la clef de pose
       // (voir `zuweisNotifFreigeben`) : reposer le même nom le même jour
       // prévient de nouveau, au lieu de se taire.
@@ -3448,7 +3575,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const delP=(bi,pi,d)=>{
     const zelle=week.blocks[bi]?.pers[pi]?.perDay[d]||{};
     const altName=clean(zelle.gemeldet);
-    meldeEntfernt(bi,pi,d,zelle.gemeldet);
+    // 03.09.2026 (renvoi (b)) : l'id de la cellule vide part avec elle.
+    meldeEntfernt(bi,pi,d,zelle.gemeldet,clean(zelle.maId)||clean(zelle.abMaId));
     // `mut` refuse d'écrire en lecture seule : la trace suit la donnée.
     if(altName&&!nurLesen){
       zuweisNotifFreigeben(bi,pi,d,altName);
@@ -3638,7 +3766,24 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               const leute=b.pers.map(pp=>pp.perDay[d])
                 .filter(pd=>pd&&clean(pd.gemeldet||pd.abgerechnet));
               if(!leute.length)return null;
-              const zeitOk=/^\s*\d{1,2}[:.]\d{2}\s*-\s*\d{1,2}[:.]\d{2}\s*$/.test(D.uhrzeit||"");
+              // 03.09.2026 — WILFRID TRANCHE (Q27) : voir ISTZEIT_PFLICHT_AB,
+              // au-dessus de PlanEdit. Le format de la case `uhrzeit` reste
+              // l'ancien contrôle ; à partir de la date de bascule il ne
+              // SUFFIT plus — il faut une Ist-Zeit déclarée dans la table
+              // `ist`, clé `${week.tag}_${bi}_${d}_${pi}` (lib/woche.js).
+              // CHOIX SECONDAIRE, lecture la plus prudente (celle qui ne
+              // cache rien) : l'Ist-Zeit est exigée de CHAQUE personne de la
+              // Schicht, pas d'une seule. Deux hommes dehors dont un seul a
+              // déclaré ses heures, c'est une Schicht dont les heures réelles
+              // sont incomplètes — la paie du second vaudrait 0.
+              const formatOk=/^\s*\d{1,2}[:.]\d{2}\s*-\s*\d{1,2}[:.]\d{2}\s*$/.test(D.uhrzeit||"");
+              const istPflicht=!!dd&&isoDay(dd)>=ISTZEIT_PFLICHT_AB;
+              const istAlleErfasst=b.pers.every((pp,pi)=>{
+                const pd=pp.perDay[d];
+                if(!pd||!clean(pd.gemeldet||pd.abgerechnet))return true; // personne sur cette ligne ce jour-là
+                const r=ist&&ist[`${week.tag}_${bi}_${d}_${pi}`];
+                return !!(r&&clean(r.von)&&clean(r.bis));});
+              const zeitOk=istPflicht?(formatOk&&istAlleErfasst):formatOk;
               const am=abschlussAmpel({
                 durchgefuehrt:!!clean(D.status),
                 statusGesetzt:!!clean(D.status),
@@ -6659,8 +6804,48 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
     return{tag:w.tag,monday:revDate(w.monday),n:E.length,rec:fuelwk[w.tag]};});
   const known=rowsAll.filter(r=>r.rec&&r.rec.km>0);
   const avg=known.length?known.reduce((s,r)=>s+r.rec.km,0)/known.length:0;
-  const monthRows=(mk)=>rowsAll.filter(r=>r.monday&&monthKey(r.monday)===mk);
-  const monthSum=(mk)=>monthRows(mk).reduce((s,r)=>r.rec?{km:s.km+r.rec.km,l:s.l+r.rec.l,eur:s.eur+r.rec.eur,n:s.n+1}:s,{km:0,l:0,eur:0,n:0});
+  // ============================================================
+  //  03.09.2026 — WILFRID TRANCHE (Q23, partie écran) : LE CARBURANT SE RANGE
+  //  PAR JOUR DANS SON MOIS, PLUS PAR LE LUNDI DE SA SEMAINE.
+  //
+  //  CE QUE CELA REMPLACE, mot pour mot : `rowsAll.filter(r => r.monday &&
+  //  monthKey(r.monday) === mk)` — le mois d'une semaine ENTIÈRE valait le
+  //  mois de son LUNDI. Une semaine à cheval versait donc ses sept jours au
+  //  mois du lundi : la semaine du 31.08 au 06.09.2026 mettait SIX jours de
+  //  septembre dans le total d'AOÛT, budget et comparaison au mois précédent
+  //  compris — et le rapport WhatsApp du mois partait au chef avec.
+  //
+  //  LA SOURCE. `lib/geld.js#calcFuelWeek` rend désormais `proTag` :
+  //  `{ "YYYY-MM-DD": { km, l, eur } }`, dont la somme vaut les totaux de la
+  //  semaine (contrat de l'agent « geld »). L'écran l'agrège par mois.
+  //
+  //  LES SEMAINES DÉJÀ CALCULÉES. Un enregistrement écrit AVANT ce contrat
+  //  n'a pas de `proTag` : rien ne permet de savoir quel jour a roulé. On
+  //  retombe alors sur l'ancienne règle du lundi — et ON LE DIT, dans le
+  //  `title` du total et dans le rapport, au lieu de laisser croire à une
+  //  répartition qui n'a pas eu lieu. Recalculer la semaine la fait passer à
+  //  la règle neuve.
+  //
+  //  MESURE. Semaine 31.08–06.09.2026 : 1 jour rangé en août, 6 en septembre.
+  // ============================================================
+  const proTagVon=(rec)=>(rec&&rec.proTag&&typeof rec.proTag==="object"&&!Array.isArray(rec.proTag))?rec.proTag:null;
+  // Les semaines qui TOUCHENT ce mois — une semaine à cheval figure dans les deux.
+  const monthRows=(mk)=>rowsAll.filter(r=>{const pt=proTagVon(r.rec);
+    return pt?Object.keys(pt).some(t=>String(t).slice(0,7)===mk)
+             :!!(r.monday&&monthKey(r.monday)===mk);});
+  const monthSum=(mk)=>{let km=0,l=0,eur=0,n=0,altRegel=0;
+    rowsAll.forEach(r=>{if(!r.rec)return;const pt=proTagVon(r.rec);
+      if(pt){let treffer=false;
+        Object.keys(pt).forEach(t=>{if(String(t).slice(0,7)!==mk)return;
+          const v=pt[t]||{};km+=+v.km||0;l+=+v.l||0;eur+=+v.eur||0;treffer=true;});
+        if(treffer)n++;}
+      else if(r.monday&&monthKey(r.monday)===mk){
+        km+=+r.rec.km||0;l+=+r.rec.l||0;eur+=+r.rec.eur||0;n++;altRegel++;}});
+    return{km:Math.round(km*10)/10,l:Math.round(l*10)/10,eur:Math.round(eur*100)/100,n,altRegel};};
+  // Le mot qui accompagne un total encore rangé à l'ancienne — jamais muet.
+  const altRegelHinweis=(s)=>s&&s.altRegel
+    ?`${s.altRegel} ${tt("Woche(n) noch nach der alten Regel gezählt (ganze Woche im Monat des Montags) — neu berechnen verteilt sie auf die Tage.")}`
+    :"";
   const budget=+sd.fuelBudget||0;
   const copy=async(msg)=>{try{await navigator.clipboard.writeText(msg);}catch{
     const ta=document.createElement("textarea");ta.value=msg;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();}
@@ -6681,8 +6866,21 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
     const idx=months.indexOf(mk);const pm=idx>0?monthSum(months[idx-1]):null;
     const cmp=pm&&pm.eur>0?Math.round((s.eur-pm.eur)/pm.eur*100):null;
     let t=`*JOSAN-BAHNBETRIEB · Kraftstoff-Bericht ${monthLabel(mk)}*\n\n`;
-    rs.forEach(r=>{t+=r.rec?`KW ${r.monday?String(isoWeek(r.monday)).padStart(2,"0"):"?"} · ${r.rec.km.toFixed(0)} km · ${euro(r.rec.eur)}\n`:`KW ${r.monday?String(isoWeek(r.monday)).padStart(2,"0"):"?"} · noch nicht berechnet\n`;});
+    // 03.09.2026 — WILFRID TRANCHE (Q23) : LA LIGNE DE LA SEMAINE DIT LA PART
+    // QUI TOMBE DANS CE MOIS, pas le total de la semaine. Sinon les lignes du
+    // rapport ne s'additionnaient plus à la « Summe » juste dessous — un
+    // rapport qui se contredit lui-même sous les yeux du chef.
+    rs.forEach(r=>{const kw=r.monday?String(isoWeek(r.monday)).padStart(2,"0"):"?";
+      if(!r.rec){t+=`KW ${kw} · noch nicht berechnet\n`;return;}
+      const pt=proTagVon(r.rec);
+      if(!pt){t+=`KW ${kw} · ${(+r.rec.km||0).toFixed(0)} km · ${euro(r.rec.eur)} (ganze Woche — alte Regel)\n`;return;}
+      let km=0,eur=0,tage=0,tageGesamt=0;
+      Object.keys(pt).forEach(tg=>{const v=pt[tg]||{};tageGesamt++;
+        if(String(tg).slice(0,7)!==mk)return;km+=+v.km||0;eur+=+v.eur||0;tage++;});
+      t+=`KW ${kw} · ${km.toFixed(0)} km · ${euro(Math.round(eur*100)/100)}`
+        +(tage<tageGesamt?` (${tage}/${tageGesamt} Tage in diesem Monat)`:"")+`\n`;});
     t+=`\n*Summe: ${s.km.toFixed(1)} km · ${s.l.toFixed(1)} l · ${euro(s.eur)}*`;
+    if(s.altRegel)t+=`\n⚠ ${s.altRegel} Woche(n) noch nach der alten Regel gezählt (ganze Woche im Monat des Montags) — neu berechnen verteilt sie auf die Tage.`;
     if(budget)t+=`\nBudget ${euro(budget)}: ${Math.round(s.eur/budget*100)} % verbraucht`;
     if(cmp!=null)t+=`\nVergleich Vormonat: ${cmp>0?"▲":cmp<0?"▼":"·"} ${Math.abs(cmp)} %`;
     t+=`\n\nJosan-Bahnbetrieb · Kraftstoff`;return t;};
@@ -6738,7 +6936,10 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
         <button className="btn-ghost sm" onClick={()=>{const b=moBericht(selM);b?copy(b):toast(tt("Erst Wochen berechnen"),"warn");}}>{tt("Kopieren")}</button>
       </div>
       {(()=>{const s=monthSum(selM);
-        return s.n?<div className="kpis">
+        // 03.09.2026 — WILFRID TRANCHE (Q23) : un total encore rangé à
+        // l'ancienne (semaine sans `proTag`) le DIT dans son title, au lieu de
+        // se faire passer pour une répartition par jour.
+        return s.n?<div className="kpis" title={altRegelHinweis(s)||undefined}>
           <Kpi l={"km "+monthLabel(selM)} v={s.km.toFixed(0)}/>
           <Kpi l="Liter" v={s.l.toFixed(1)}/>
           <Kpi l="Kosten" v={euro(s.eur)} c={C.prim}/>
@@ -7117,7 +7318,22 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
               magasinier croit à une erreur de comptage. */}
           <td className="r mono" style={{color:a.defekt?C.red:undefined}}
             title={a.defekt?tt("Als defekt zurückgegeben — im Lager, aber nicht einsatzbereit"):""}>{a.defekt||"–"}</td>
-          <td className="r mono b" style={{color:a.unterMindest?C.red:(a.verfuegbar<0?C.amber:undefined)}}>{a.verfuegbar}</td>
+          {/* 03.09.2026 — WILFRID TRANCHE (renvoi (d) de la vague 3) : LA
+              BRANCHE AMBRE EST MORTE, ELLE S'EN VA. Elle disait
+              `a.verfuegbar<0 ? C.amber : undefined` — un disponible NEGATIF
+              peint en ambre pour signaler « il y en a plus dehors que
+              possede ». Le 02.09, Wilfrid a tranche l'inverse dans
+              `modules/material/logic.js` : « un depot n'a pas de stock
+              negatif ». Mesure, les deux chemins de cette fonction :
+              `verfuegbar = st ? st.imLager : Math.round(Math.max(0, bestand −
+              d − defekt)*100)/100`, et `imLager` vaut lui-meme
+              `Math.round(Math.max(0, bestand − draussen − defekt)*100)/100`
+              (logic.js l.781). Le plancher est 0 des DEUX cotes :
+              `a.verfuegbar<0` ne peut plus etre vrai. Une condition qui ne
+              peut pas se declencher n'avertit personne — elle fait seulement
+              croire que le cas est couvert. Le cas, lui, est desormais dit
+              ailleurs : `unterMindest` (rouge) et le Nachbestell-Radar. */}
+          <td className="r mono b" style={{color:a.unterMindest?C.red:undefined}}>{a.verfuegbar}</td>
           <td className="r mono">{a.mindest??"–"}</td>
           <td className="r mono">{a.preis?euro(a.preis):"–"}</td>
           <td className="fns">{a.standort||"–"}</td>
@@ -8681,6 +8897,14 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
     catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
 
   return(<div>
+    {/* 03.09.2026 — WILFRID TRANCHE (renvoi (a) · Q06/Q41) : LE COMPTE SANS
+        PROFIL CONNU LE LIT ICI. `startAnsicht(KEIN_PROFIL)` l'amène sur
+        « Mein Konto » — le seul écran qui ne montre les affaires de
+        personne — et `ansichtenVon(KEIN_PROFIL)` lui rend 0 vue. Sans cette
+        ligne il arrivait sur un menu vide, sans un mot : le silence exact
+        que le repli « master » cachait auparavant derrière 60 vues. */}
+    {drole===KEIN_PROFIL&&<div className="warnrow" style={{borderLeftColor:C.amber,marginBottom:12}} role="alert">
+      🔑 {tt(KEIN_PROFIL_TEXT)}</div>}
     <Sec n={DROLE_IC[drole]||"🔑"} t={tt("Mein Zugang")}
       sub="Deine Infos sehen deine Kolleginnen und Kollegen der Disposition im Showroom und in Nachrichten. Die Rolle wird von Administrator/Geschäftsführung vergeben.">
       <div style={{display:"flex",gap:18,flexWrap:"wrap",alignItems:"flex-start"}}>
@@ -8750,7 +8974,16 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
               {!mine(p)&&<button className="linkbtn del" style={{color:C.red,marginLeft:10}} disabled={busyK===p.id} onClick={()=>deleteAcc(p)}>{tt("Löschen")}</button>}
             </td></tr>)):
             <tr><td colSpan={4} className="hint">{tt("Noch keine Rollen-Zugänge.")}</td></tr>}</tbody></table></div>}
-      <div className="hint" style={{marginTop:8}}>{tt("Die Rolle wird sofort gespeichert. Die Person sieht die neue Rolle beim nächsten Öffnen der App.")}</div>
+      {/* 03.09.2026 — WILFRID TRANCHE (Q20). L'ANCIENNE PHRASE disait
+          « … sieht die neue Rolle beim nächsten Öffnen der App. » : elle
+          était EXACTE tant que `routedRef` figeait `session.drole` pour la
+          vie de l'onglet (banc R06/A12, preuve ①). Elle ne l'est plus. La
+          relecture des droits est posée (App, effet Q20) et `go()` la
+          consulte avant chaque changement d'écran : le retrait prend effet
+          au prochain écran, pas à la prochaine ouverture. La phrase suit le
+          fait — sinon l'app promettrait de nouveau l'inverse de ce qu'elle
+          fait, dans l'autre sens. */}
+      <div className="hint" style={{marginTop:8}}>{tt("Die Rolle wird sofort gespeichert. Wer die App gerade offen hat, sieht die Änderung beim nächsten Wechsel des Bildschirms.")}</div>
     </Sec>}
 
     {pwOpen&&<PasswordModal onClose={()=>setPwOpen(false)} toast={toast} demo={demoOn}/>}
@@ -9007,7 +9240,19 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
           stundenlohn:(m&&m.id&&sd.loehne&&sd.loehne[m.id])?sd.loehne[m.id].std??null:null}}).catch(()=>{});
       // n°430 : ses Dokumente partent avec lui — archivés (deletedAt) et tracés,
       // jamais orphelins (l'alarme redescend, le Dokumenttyp redevient supprimable).
-      if(m&&m.id)verwaltungRepository.mitarbeiterEntfernt(m.id,verlaufAkteur()).catch((e)=>console.warn("[verwaltung] Dokumente des entfernten Mitarbeiters:",e&&e.message));}};
+      // 03.09.2026 — WILFRID TRANCHE (renvoi (c) de la vague 3) : ON RELIT
+      // `state:qualis` APRES L'ARCHIVAGE. `mitarbeiterEntfernt` archive AUSSI
+      // les Nachweise (repository.js, `nachweiseArchivieren`) — il ecrit
+      // `state:qualis` DIRECTEMENT sur le magasin. L'ecran, lui, tenait
+      // toujours l'ancienne liste en memoire ; et le premier geste suivant
+      // dans ZertPflege (`setQualis([...qualis, …])`, `filter`) reecrivait
+      // cette liste perimee par-dessus le magasin — l'archivage etait DEFAIT
+      // en silence, et les Nachweise de l'homme retire ressuscitaient avec un
+      // `maId` qui ne designe plus personne. On relit la source apres elle.
+      if(m&&m.id)verwaltungRepository.mitarbeiterEntfernt(m.id,verlaufAkteur())
+        .then(()=>sGet("state:qualis",[]))
+        .then((frisch)=>{if(Array.isArray(frisch)&&setQualis)setQualis(frisch);})
+        .catch((e)=>console.warn("[verwaltung] Dokumente des entfernten Mitarbeiters:",e&&e.message));}};
 
   // ---- Gestion des comptes (Master/Chefin) via l'Edge Function "admin-accounts" ----
   const isAdmin=istAdmin(drole);

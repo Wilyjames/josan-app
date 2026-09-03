@@ -46,7 +46,9 @@ export function prioNorm(p) {
  *  Lohn→lohn, …) porte `an:'dispo:<drole>'` et n'est délivrée QU'À
  *  ce profil — jamais en diffusion générale à tous les Dispo.
  *  `an:'dispo'` reste réservé au tronc commun (planning, urgences).
- *  Côté MA : 'ma:*' = tous les Mitarbeiter, 'ma:<id>' = ciblé. */
+ *  Côté MA : 'ma:*' = tous les Mitarbeiter, 'ma:<id>' = ciblé.
+ *  03.09.2026 (Q21) : cinquième forme, 'konto:<id>' — UN compte nommé, ni un
+ *  service ni un salarié ; voir le bloc Q21 plus bas. */
 // ------------------------------------------------------------
 //  n°59 (11.08) — L'ADMINISTRATOR AVAIT UNE CLOCHE QUI NE POUVAIT PAS SONNER.
 //
@@ -82,8 +84,52 @@ export function istDispoZiel(an) {
   return Object.prototype.hasOwnProperty.call(DISPO_ALLOW, a.slice(6));
 }
 
+// ------------------------------------------------------------
+//  03.09.2026 — WILFRID TRANCHE (Q21) : LA CLOCHE SAIT VISER UN COMPTE.
+//
+//  LE FAIT MESURÉ, épinglé le 03.09 par le banc R06/A12 (preuve ③) :
+//  « `passtZuWho` ne connaît que 'dispo', 'dispo:<drole>', 'ma:*' et
+//  'ma:<id>' ; un compte Dispo n'a pas d'adresse à lui ». Conséquence
+//  chiffrée par le même banc : prévenir la personne à qui l'on vient de
+//  retirer le profil `lohn` par `an:'dispo:lohn'` préviendrait les 1..n
+//  AUTRES porteurs du profil, plus l'Administrator (SIEHT_ALLE_DISPO) —
+//  et la seule intéressée ne serait qu'une destinataire parmi d'autres.
+//
+//  LA CINQUIÈME FORME : `konto:<id>`, où `<id>` est l'identifiant du
+//  COMPTE — celui que `saveRollen` manipule (`profiles.id`). Elle vit à
+//  côté des quatre autres et n'en change aucune.
+//
+//  DEUX LECTURES PRUDENTES, écrites ici parce qu'elles n'étaient pas
+//  tranchées mot pour mot :
+//   (a) L'ADMINISTRATOR NE LA REÇOIT PAS. La règle du n°59 — « l'Admin
+//       voit tout » — porte sur les adresses de la DISPOSITION
+//       (istDispoZiel). `konto:<id>` est personnelle comme `ma:<id>`, que
+//       sa cloche ne reçoit déjà pas (« ils appartiennent aux personnes,
+//       pas à la Disposition »). On étend la règle de la personne, pas
+//       celle du service : rien n'entre chez lui, donc rien n'en sort —
+//       aucun profil ne perd un avis qu'il recevait hier.
+//   (b) LE DESTINATAIRE SE RECONNAÎT PAR `who.kontoId`, champ NOUVEAU et
+//       OPTIONNEL. Sans lui, `konto:<id>` n'atteint personne — jamais un
+//       « à peu près ». Aucun `who` d'aujourd'hui ne le porte : aucune
+//       cloche existante ne bouge d'un iota.
+// ------------------------------------------------------------
+export const KONTO_PRAEFIX = "konto:";
+
+/** Vrai si `an` vise UN compte nommé (`konto:<id>`, identifiant non vide). */
+export function istKontoZiel(an) {
+  const a = String(an || "");
+  return a.startsWith(KONTO_PRAEFIX) && a.length > KONTO_PRAEFIX.length;
+}
+
+/** L'adresse de cloche d'un compte — une seule autorité pour la fabriquer. */
+export const kontoAdresse = (kontoId) => KONTO_PRAEFIX + String(kontoId || "");
+
 export function passtZuWho(n, who) {
   if (!n || !who) return false;
+  // Q21 — l'adresse personnelle passe AVANT les deux régimes de service : elle
+  // ne se lit ni comme un profil Dispo ni comme un Mitarbeiter, et seul le
+  // compte NOMMÉ la reçoit (lecture (a) ci-dessus).
+  if (istKontoZiel(n.an)) return !!who.kontoId && n.an === kontoAdresse(who.kontoId);
   if (who.art === "dispo") {
     if (who.drole === SIEHT_ALLE_DISPO) return istDispoZiel(n.an);
     return n.an === "dispo" || n.an === "dispo:" + (who.drole || "");
@@ -105,6 +151,16 @@ export function zielErreichbar(n, who) {
   if (who.art !== "dispo") return true;
   const z = n.ziel;
   if (!z || !z.view) return true;
+  // Q21 (03.09) — L'ÉCRAN DE SON PROPRE COMPTE EST TOUJOURS OUVRABLE. Un avis
+  // adressé `konto:<id>` et pointant sur `konto` va chez la personne, sur SA
+  // page : personne n'est jamais enfermé dehors de son propre compte. C'est
+  // déjà le repli déclaré de la maison (`startAnsicht` rend "konto" quand le
+  // profil est inconnu) ; on le dit ici plutôt que de le laisser au hasard des
+  // listes — sans cette ligne, un compte dont le profil ne figure pas dans la
+  // matrice (Q06/Q41 : allow = []) verrait sa page jugée « inatteignable ».
+  // Bornée à la vue `konto` : une adresse personnelle n'ouvre pas pour autant
+  // les écrans que le profil n'a pas.
+  if (istKontoZiel(n.an) && z.view === "konto") return true;
   // Q06/Q41 (03.09) : un profil que la matrice ignore n hérite plus du menu du
   // Master — sans droits déclarés, la cloche ne lui ouvre rien.
   return (DISPO_ALLOW[who.drole] || []).includes(z.view);
@@ -119,9 +175,15 @@ export function zielErreichbar(n, who) {
  *   - DOMAINE CIBLÉ (an:'dispo:<drole>') : ciblage explicite → toujours livré,
  *     même si l'écran naturel n'est pas le sien (ex. Kraftstoff-Freigabe
  *     überwacht par le Statistiker). Le clic est alors routé par sicheresZiel
- *     vers un écran autorisé — jamais de no-op. */
+ *     vers un écran autorisé — jamais de no-op.
+ *   - COMPTE NOMMÉ (an:'konto:<id>', Q21) : troisième régime, le plus étroit —
+ *     ciblage explicite d'UNE personne, donc toujours livré. La fenêtre de
+ *     livraison ne peut pas être ce qui fait taire un avis qu'on a pris la
+ *     peine d'adresser à quelqu'un en propre. */
 export function wirdGeliefert(n, who) {
   if (!passtZuWho(n, who)) return false;
+  // Q21 (03.09) : ciblage par compte = livraison garantie, comme dispo:<drole>.
+  if (istKontoZiel(n && n.an)) return true;
   if (who && who.art === "dispo" && n && n.an === "dispo") return zielErreichbar(n, who);
   return true;
 }
@@ -133,6 +195,12 @@ export function sicheresZiel(n, who) {
   const z = (n && n.ziel) || null;
   if (!z || !who || who.art !== "dispo") return z;
   if (!z.view) return z;
+  // Q21 (03.09) : un avis personnel qui envoie chez soi ne se replie JAMAIS
+  // ailleurs. Sans cette ligne, un compte au profil inconnu (allow = []) verrait
+  // « Recht geändert » le renvoyer sur un écran sans rapport — l'app lui cacherait
+  // la page même où le changement se lit. Même borne qu'à `zielErreichbar` :
+  // seule la vue `konto` est concernée.
+  if (istKontoZiel(n && n.an) && z.view === "konto") return z;
   // Q06/Q41 (03.09) : plus de repli sur le menu du Master pour un profil inconnu.
   const allow = DISPO_ALLOW[who.drole] || [];
   if (allow.includes(z.view)) return z;

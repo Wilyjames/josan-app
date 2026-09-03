@@ -168,7 +168,10 @@ describe("ROLLEN · le validateur et l'appliqueur disent la même chose", () => 
       expect(schreibRollen("bestaetigung", { bestaetigung: eingabe }), String(eingabe)).toEqual([...standard]);
     }
     // et ce qu'il accepte a bien l'effet demandé
-    expect(schreibRechteFehler("bestaetigung", ["chefin"])).toBe(null);
+    // Q9 (03.09) : master et chefin sont unentziehbar sur ce domaine — une liste
+    // correcte les garde. Une liste qui les lache est refusee, en le disant.
+    expect(schreibRechteFehler("bestaetigung", ["master", "chefin"])).toBe(null);
+    expect(schreibRechteFehler("bestaetigung", ["chefin"])).toMatch(/behalten ihr Schreibrecht/);
     expect(schreibRollen("bestaetigung", { bestaetigung: ["chefin"] })).toEqual(["master", "chefin"]);
     expect(darfSchreiben("bestaetigung", "einsatzleiter", { bestaetigung: ["chefin"] })).toBe(false);
   });

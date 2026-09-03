@@ -8,6 +8,13 @@
 //  pas : deux entrées qui pointent le même fichier peuvent être deux
 //  rattachements volontaires. C'est à celui qui connaît le dossier de
 //  décider — ici on lui montre.
+//
+//  03.09.2026 — WILFRID TRANCHE (Q28) : et la VALIDITÉ. Un document qui
+//  expire (Sicherheitsplan, Bescheinigung, Schein, rapport TÜV) porte
+//  désormais son `gueltigBis` depuis `dok()` ; l'écran le passe au §12.2 et
+//  distingue enfin « abgelaufen » de « vorhanden ». Ce qui n'a pas de date
+//  ne devient PAS suspect — comme la qualité, ce qui n'est pas mesuré n'est
+//  pas reproché.
 // ============================================================
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
@@ -46,7 +53,13 @@ export default function DokumentPruefung({ dokumente = [], baustellen = [], onOe
       if (!b || !gueltig.has(b.toLowerCase())) continue;
       if (!BAUSTELLEN_KATEGORIEN.has(d.kategorie)) continue;
       if (!orte.has(b)) orte.set(b, []);
-      orte.get(b).push({ typ: d.kategorie });
+      // 03.09.2026 — WILFRID TRANCHE (Q28) : la ligne ne portait QUE le type,
+      // donc `vollstaendigkeit` — qui sait juger un `gueltigBis` depuis le
+      // 02.09 — n'avait jamais rien à juger : toute pièce présente comptait
+      // « vorhanden », périmée ou non. MESURÉ : Sicherheitsplan valable
+      // jusqu'au 01.03.2027, écran ouvert le 02.03.2027 → « vorhanden », 4/4,
+      // vollständig. Il lit désormais « abgelaufen », 3/4, incomplet.
+      orte.get(b).push({ typ: d.kategorie, gueltigBis: d.gueltigBis || null });
     }
     return [...orte.entries()]
       .map(([b, vorhanden]) => vollstaendigkeit({ baustelle: b,
@@ -67,8 +80,28 @@ export default function DokumentPruefung({ dokumente = [], baustellen = [], onOe
     drehung: d.drehung,
   }) })).filter((x) => x.q.maengel.length), [dokumente]);
 
+  // 03.09.2026 — WILFRID TRANCHE (Q28), suite NÉCESSAIRE de la décision.
+  // Le §12.2 ne juge que ce qui est rattaché à une Baustelle
+  // (BAUSTELLEN_KATEGORIEN) — or les catégories qui EXPIRENT vraiment dans
+  // cette maison (Mitarbeiter-Dokumente : BÜP, SiPO, G25, Erste-Hilfe ;
+  // Fahrzeug-Dokumente : rapport TÜV) sont rattachées à un HOMME ou à une
+  // VOITURE, jamais à un chantier : sans cette liste-ci, la décision serait
+  // restée sans effet sur le seul terrain où elle sert.
+  // Le verdict n'est PAS recalculé ici : c'est `vollstaendigkeit` qui tranche,
+  // la même autorité, la même règle de jour local — une seule règle de date
+  // dans la maison (n°252).
+  const abgelaufen = useMemo(() => dokumente
+    .filter((d) => d && d.gueltigBis)
+    .map((d) => ({ d, v: vollstaendigkeit({ baustelle: d.name,
+      erwartet: [{ typ: d.kategorie }],
+      vorhanden: [{ typ: d.kategorie, gueltigBis: d.gueltigBis }] }) }))
+    .filter((x) => x.v.abgelaufen > 0)
+    .map((x) => x.d)
+    // le plus anciennement échu d'abord — c'est celui qui coûte le plus cher.
+    .sort((a, b) => String(a.gueltigBis).localeCompare(String(b.gueltigBis))), [dokumente]);
+
   const unvollstaendig = jeBaustelle.filter((v) => !v.vollstaendig);
-  if (!doppelt.length && !unvollstaendig.length && !maengel.length) return null;
+  if (!doppelt.length && !unvollstaendig.length && !maengel.length && !abgelaufen.length) return null;
 
   return (
     <section className="sec">
@@ -90,7 +123,33 @@ export default function DokumentPruefung({ dokumente = [], baustellen = [], onOe
             onClick={() => setOffen(offen === "qualitaet" ? null : "qualitaet")}>
             ⚠ {maengel.length} {tt("Qualität")}</button>
         )}
+        {abgelaufen.length > 0 && (
+          <button className={"btn-ghost sm" + (offen === "abgelaufen" ? " on" : "")}
+            onClick={() => setOffen(offen === "abgelaufen" ? null : "abgelaufen")}>
+            ⏳ {abgelaufen.length} {tt("abgelaufen")}</button>
+        )}
       </div>
+      {offen === "abgelaufen" && (
+        <div className="sec-b">
+          <div className="hint">{tt("Ein Dokument, dessen Gültigkeitstag vorbei ist. Ohne Gültigkeitsdatum bleibt ein Dokument vorhanden — es wird keine Frist erfunden.")}</div>
+          <div className="kf-liste" style={{ marginTop: 10 }}>
+            {abgelaufen.map((d) => (
+              <div key={d.id} className="kf-item rot">
+                <div className="kf-item-h">
+                  <b className="kf-item-t">{katMeta(d.kategorie).ic} {clean(d.name)}</b>
+                  <span className="grow" />
+                  <span className="kf-chip rot">{tt("abgelaufen")}</span>
+                </div>
+                <div className="kf-item-z">
+                  <span className="fns">{tt("gültig bis")} {d.gueltigBis}{clean(d.bezug) ? " · " + clean(d.bezug) : ""}</span>
+                </div>
+                {onOeffnen && <div className="kf-lt-akt no-print">
+                  <button className="linkbtn" onClick={() => onOeffnen(d.id)}>{tt("ansehen")}</button>
+                </div>}
+              </div>))}
+          </div>
+        </div>
+      )}
       {offen === "qualitaet" && (
         <div className="sec-b">
           <div className="hint">{tt("Was am Dokument selbst nicht stimmt. Ein gedrehtes Blatt oder eine unsichere Texterkennung bleibt brauchbar — eine fehlende Seite nicht.")}</div>
@@ -150,8 +209,12 @@ export default function DokumentPruefung({ dokumente = [], baustellen = [], onOe
                   <span className="kf-chip grau">{v.vorhanden}/{v.zeilen.length}</span>
                 </div>
                 <div className="kf-item-z" style={{ flexWrap: "wrap", gap: 5 }}>
+                  {/* 03.09.2026 — WILFRID TRANCHE (Q28) : « périmé » n'est pas
+                      « absent ». Une pièce échue est là, elle a l'air en règle
+                      et elle ne l'est plus — c'est le cas le plus cher des
+                      cinq états, il se peint en rouge, pas en orange. */}
                   {v.offen.map((z) => (
-                    <span key={z.typ} className="kf-chip orange">
+                    <span key={z.typ} className={"kf-chip " + (z.zustand === "abgelaufen" || z.zustand === "abgelehnt" ? "rot" : "orange")}>
                       {katMeta(z.typ).ic} {tt(katMeta(z.typ).label)}: {tt(z.wort)}</span>
                   ))}
                 </div>

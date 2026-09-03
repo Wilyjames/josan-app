@@ -7,8 +7,7 @@
 import { describe, it, expect } from "vitest";
 import {
   schreibRollen, darfSchreiben, schreibRechteFehler, darfFuhrparkSchreiben,
-  SCHREIB_BEREICHE, DARF_RECHTE_AENDERN, DISPO_PLAN_SCHREIBT, MATERIAL_SCHREIBT,
-} from "../roles.js";
+  SCHREIB_BEREICHE, DARF_RECHTE_AENDERN, DISPO_PLAN_SCHREIBT, MATERIAL_SCHREIBT, unentziehbar } from "../roles.js";
 
 describe("sans surcharge : la règle standard s'applique", () => {
   it("chaque domaine garde sa liste d'origine", () => {
@@ -72,7 +71,10 @@ describe("garde-fous : on ne doit jamais pouvoir verrouiller l'application", () 
 
 describe("validation à la saisie — l'erreur est dite AVANT d'enregistrer", () => {
   it("une liste correcte passe", () => {
-    expect(schreibRechteFehler("plan", ["einsatzleiter", "kraftstoff"])).toBeNull();
+    // Q9 (03.09, Wilfrid) : les profils qui changent les droits restent dans la
+    // liste la ou le standard les porte — une liste correcte les garde.
+    expect(schreibRechteFehler("plan", [...unentziehbar("plan"), "einsatzleiter", "kraftstoff"])).toBeNull();
+    expect(schreibRechteFehler("plan", ["einsatzleiter", "kraftstoff"])).toMatch(/behalten ihr Schreibrecht/);
   });
 
   it("un rôle inexistant est refusé avec son nom", () => {

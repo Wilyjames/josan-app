@@ -8,9 +8,22 @@
 //         SEUL profil Materialwirtschaft (an:'dispo:material').
 //  Aucune I/O : renvoie des payloads que notificationsRepository.sende émet.
 //  Testable sans React.
+//
+//  03.09.2026 — deux familles s'ajoutent en bas de fichier, l'en-tête ne
+//  s'efface pas :
+//    Q21 (Wilfrid tranche) — `rechtEntzogenNotif` : « Recht geändert » à
+//         l'adresse d'un COMPTE (an:'konto:<id>', la cinquième forme posée
+//         dans logic.js). Appelée par saveRollen (agent app-jsx).
+//    Renvoi #13 — `aufgabeGeloeschtNotif` : la suppression d'une Aufgabe
+//         déléguée prévient enfin son `zugewiesenVon`. À appeler par
+//         koordination/repository.js (todoLoeschen).
 // ============================================================
 import { statusWirkung } from "../../lib/lohn.js";
 import { clean } from "../../lib/format.js";
+// Q21 (03.09.2026) — l'adresse d'un COMPTE se fabrique en UN seul endroit
+// (logic.js), sinon la cloche et son émetteur finiraient par ne plus écrire
+// le même préfixe : une notification adressée à personne, sans un bruit.
+import { kontoAdresse } from "./logic.js";
 
 // A1 — statuts « la Baustelle n'a plus lieu » (Wortlaut §3 : storniert +
 // les trois variantes Ausfallschicht). Le Mitarbeiter planifié est prévenu.
@@ -806,5 +819,115 @@ export function organisationAkzeptiertNotif(besitzerRolle, { titel } = {}) {
     titel: "Organisation akzeptiert",
     text: `${titel || "Aufgabe"} — deine Organisation wurde akzeptiert. Bitte fristgerecht erledigen.`,
     ziel: { view: "todos" },
+  };
+}
+
+// ============================================================
+//  03.09.2026 — RENVOI #13 : UNE SUPPRESSION DÉTRUISAIT UNE DÉLÉGATION
+//  SANS PRÉVENIR CELUI QUI L'AVAIT DONNÉE.
+//
+//  LE FAIT. Le trio de la délégation parle dans les deux sens : on
+//  ASSIGNE (aufgabeZugewiesenNotif → le porteur), le porteur PROPOSE
+//  (organisationVorgeschlagenNotif → le zugewiesenVon), l'Auftraggeber:in
+//  ACCEPTE (organisationAkzeptiertNotif → le porteur). Il manquait le
+//  quatrième geste, et c'est le seul irréversible : la SUPPRESSION.
+//  `koordination/repository.js` porte `todoLoeschen` — nommée dans la
+//  dette connue de la garde n158 (BEKANNT.koordination) — et rien ne
+//  part vers le `zugewiesenVon`. Celui qui a délégué un travail et
+//  attend un rendu voyait sa ligne disparaître de l'écran
+//  « Überwachung » sans un mot : ni « c'est fait », ni « c'est annulé ».
+//  Le silence se lit comme un oubli, et la relance part chez quelqu'un
+//  qui n'a plus rien à rendre.
+//
+//  CE QUI EST POSÉ ICI, ET SEULEMENT ÇA. Le payload. `koordination/` ne
+//  m'appartient pas : c'est son agent qui appellera cette fonction depuis
+//  `todoLoeschen` (voir `offen`). Une fonction exportée que personne
+//  n'appelle encore est visible, testée, et ne ment sur rien — l'inverse
+//  d'une notification bricolée à la va-vite dans le module voisin.
+//
+//  LECTURE PRUDENTE (non tranchée mot pour mot) : priorité `wichtig`,
+//  pas `kritisch`. La suppression est un FAIT ACCOMPLI — demander un
+//  accusé de réception à celui qui la subit ne lui rend rien et
+//  encombrerait « Zu erledigen » d'une case à cocher sans objet.
+//  `wichtig` suffit à ce que l'avis reste ouvert TANT QU'IL N'EST PAS LU
+//  (logic.istOffen) : il ne peut pas passer inaperçu. Et pas d'`id`
+//  déterministe : chaque suppression est un fait distinct, aucune n'en
+//  remplace une autre dans la cloche.
+// ============================================================
+
+/** Renvoi #13 — une Aufgabe déléguée vient d'être SUPPRIMÉE : celui qui
+ *  l'avait confiée (`zugewiesenVon`, un profil Dispo) l'apprend, avec le
+ *  titre, l'Abteilung qui la portait et l'auteur de la suppression.
+ *  `wer` reste optionnel : on ne nomme jamais quelqu'un que l'appelant
+ *  n'a pas nommé — mieux vaut un avis sans auteur qu'un auteur inventé. */
+export function aufgabeGeloeschtNotif(zugewiesenVon, { titel, besitzerRolle = null, wer = null, deadline = null } = {}) {
+  const fristTxt = deadline ? ` Frist war: ${String(deadline).slice(0, 10)}.` : "";
+  return {
+    an: "dispo:" + zugewiesenVon,
+    typ: "aufgabe_geloescht",
+    prioritaet: "wichtig",
+    titel: "Aufgabe gelöscht",
+    text: `${besitzerRolle ? besitzerRolle + ": " : ""}${titel || "Aufgabe"} — diese Aufgabe wurde gelöscht${wer ? " von " + wer : ""}. Sie wird nicht mehr bearbeitet.${fristTxt}`,
+    ziel: { view: "ueberwachung" },
+  };
+}
+
+// ============================================================
+//  03.09.2026 — WILFRID TRANCHE (Q21) : LE RETRAIT D'UN DROIT SE DIT À
+//  L'INTÉRESSÉ, ET À LUI SEUL.
+//
+//  LE FAIT MESURÉ (banc R06/A12, preuve ③, 03.09) : `saveRollen` écrit la
+//  base (`setDroles`), écrit le Verlauf (`rollen_geaendert`, n°169),
+//  affiche un toast À CELUI QUI RÈGLE et recharge SA liste de comptes —
+//  quatre gestes, aucun vers la personne réglée. Elle découvre au hasard,
+//  à la prochaine ouverture, qu'un écran a disparu de son menu.
+//
+//  POURQUOI IL FALLAIT UNE ADRESSE NEUVE : le même banc l'a chiffré —
+//  passer par `dispo:lohn` préviendrait les 1..n autres porteurs du profil
+//  PLUS l'Administrator, et pas spécialement l'intéressée. D'où
+//  `konto:<id>` (Q21, logic.js) : le seul destinataire est le compte.
+//
+//  LECTURES PRUDENTES écrites ici :
+//   · PRIORITÉ `kritisch`. Une notification `wichtig` sort de « Zu
+//     erledigen » dès qu'elle est LUE, c'est-à-dire dès que la cloche est
+//     ouverte une fois. `kritisch` y reste jusqu'à un « Zur Kenntnis
+//     genommen » explicite (§5, logic.istOffen + aktionenFuer) : le
+//     changement de ce qu'on a le droit de faire ne se perd pas dans un
+//     défilement. C'est la lecture qui ne cache rien.
+//   · PAS D'`id` DÉTERMINISTE. Deux changements successifs sont deux
+//     faits ; un id par compte ferait que le second EFFACE le premier
+//     (repository.sende remplace par id, et statusVergessen jetterait
+//     l'accusé déjà donné). On garde donc l'histoire entière.
+//   · LE TITRE EST NEUTRE — « Recht geändert ». La fonction sert le cas
+//     du RETRAIT, mais le même geste peut ajouter : annoncer « entzogen »
+//     là où quelqu'un vient de recevoir un droit serait faux. Le corps du
+//     texte, lui, nomme ce qui a bougé et renvoie à la page du compte.
+//   · `bereich` et `drole` sont TOUS DEUX optionnels et n'apparaissent
+//     que s'ils sont fournis : on n'invente pas un domaine que
+//     l'appelant n'a pas nommé.
+// ============================================================
+
+/** Q21 — « Recht geändert » à l'adresse personnelle `konto:<id>`.
+ *  `kontoId` : l'identifiant du COMPTE (profiles.id) ; `name` : la personne
+ *  (pour le texte) ; `drole` : le profil concerné ; `bereich` : le domaine
+ *  d'écriture concerné ; `wer` : qui a fait le changement.
+ *  Appelée par `saveRollen` (agent app-jsx) après l'écriture des rôles.
+ *  ⚠ Sans `kontoId`, l'adresse ne désigne personne — on rend `null` plutôt
+ *  qu'une cloche adressée à `konto:` qui n'atteindrait jamais quiconque et
+ *  ferait croire à l'émetteur que la personne a été prévenue. */
+export function rechtEntzogenNotif({ kontoId, name, drole, bereich, wer } = {}) {
+  const id = clean(kontoId);
+  if (!id) return null;
+  const teile = [];
+  if (clean(drole)) teile.push("Profil: " + clean(drole));
+  if (clean(bereich)) teile.push("Bereich: " + clean(bereich));
+  const was = teile.length ? " · " + teile.join(" · ") : "";
+  return {
+    an: kontoAdresse(id),
+    typ: "recht_geaendert",
+    prioritaet: "kritisch",
+    titel: "Recht geändert",
+    text: `${clean(name) || "Dein Konto"}${was} — deine Rechte wurden geändert${clean(wer) ? " von " + clean(wer) : ""}. Bitte prüfe unter „Mein Konto“, was du jetzt sehen und schreiben darfst.`,
+    ziel: { view: "konto" },
   };
 }

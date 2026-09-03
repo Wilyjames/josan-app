@@ -17,6 +17,17 @@
 //            exerçant EXACTEMENT le code de prod.
 //    (Pas de miroir 'tables' tant que la migration d'inventaire n'existe
 //     pas ; la lecture reste le sidecar KV, comme fuhrpark/kraftstoff.)
+//
+//  DEUX HISTOIRES, pas une. Le module tient un journal PROPRE (`audit`, le
+//  Journal Material) — utile au module, invisible à l'écran Verlauf dont le
+//  titre annonce « Jede Entscheidung der App steht hier ». Les deux
+//  coexistent : `audit` sert le module, `logEreignis` sert la maison.
+//  03.09.2026 — WILFRID TRANCHE (« toutes les corrections », banc SPUR A13) :
+//  les TROIS décisions muettes du module rejoignent le journal universel —
+//  `vorschlagEntscheiden` (ce que le radar propose et qui l'a tranché),
+//  `qrEinzelKategorieSetzen` (une catégorie suivie pièce par pièce ou en
+//  vrac) et `rueckgabeEntscheiden` (la seule porte qui décharge un homme du
+//  matériel qu'il porte).
 // ============================================================
 import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -301,6 +312,7 @@ const kv = {
       // nachbestellen : pas de mouvement de stock — la décision suffit (tracée).
     }
     const S = norm(await sGet(MATERIAL_KEY, null));
+    const frueher = (S.vorschlagEntscheidungen || {})[vorschlag.key] || null;
     await sSet(MATERIAL_KEY, {
       ...S,
       vorschlagEntscheidungen: {
@@ -308,6 +320,23 @@ const kv = {
         [vorschlag.key]: { status, wer: clean(wer) || null, notiz: clean(notiz) || null, ts: new Date().toISOString() },
       },
     });
+    // 03.09.2026 — WILFRID TRANCHE (« toutes les corrections », A13) :
+    // DÉCISION MUETTE réparée. Le radar propose, quelqu'un tranche — et rien
+    // n'en restait au journal universel : ni QUI a accepté une sortie de
+    // matériel, ni POURQUOI une proposition a été refusée. Le module ne
+    // gardait que la décision dans son propre sidecar
+    // (`vorschlagEntscheidungen`), qu'aucun écran Verlauf ne lit.
+    // Cahier §1 : ancien → nouveau statut (une re-décision est visible),
+    // motif, personne. L'action exécutée trace déjà son mouvement de son
+    // côté (`bewegungBuchen`) : ici on trace la DÉCISION, pas le stock.
+    await logEreignis({ domaene: "material", aktion: "vorschlag_entschieden",
+      akteur: clean(wer) || null, ref: vorschlag.key,
+      vorher: frueher ? (frueher.status || null) : "offen", nachher: status,
+      grund: clean(notiz) || null,
+      details: { titel: vorschlag.titel || null, typ: a.typ || null,
+        artikelId: a.artikelId || null, baustelle: a.baustelle || null,
+        menge: a.menge ?? null, bereitsGebucht: !!bereitsGebucht,
+        empfaenger: clean(empfaenger) || null, empfaengerId: empfaengerId || null } });
     // L'Einsatzplanung est informée de la décision (accepté OU refusé+motif).
     materialMelden(materialVorschlagEntschiedenNotif({ titel: vorschlag.titel || vorschlag.key, status, wer, notiz }));
     return { key: vorschlag.key, status };
@@ -641,10 +670,21 @@ const kv = {
 
   async qrEinzelKategorieSetzen(kategorie, aktiv, wer) {
     const S = norm(await sGet(MATERIAL_KEY, null));
+    const vorher = !!(S.qrEinzelKategorien || {})[kategorie];
     const qrEinzelKategorien = { ...S.qrEinzelKategorien, [kategorie]: !!aktiv };
     const audit = [...S.audit, { id: uid(), aktion: "qr_einzel_kategorie", kategorie, aktiv: !!aktiv,
       wer: clean(wer) || null, ts: new Date().toISOString() }];
     await sSet(MATERIAL_KEY, { ...S, qrEinzelKategorien, audit });
+    // 03.09.2026 — WILFRID TRANCHE (« toutes les corrections », A13) :
+    // DÉCISION MUETTE réparée. Ce réglage décide si une catégorie entière
+    // est suivie PIÈCE PAR PIÈCE (QR par unité) ou en vrac : l'éteindre
+    // change la façon dont tout un pan du Lager est compté, et le module ne
+    // le rangeait que dans son journal PRIVÉ (`audit`), invisible à l'écran
+    // Verlauf. Cahier §1 : ancien → nouveau, la personne, l'horodatage.
+    await logEreignis({ domaene: "material", aktion: "qr_einzel_kategorie_gesetzt",
+      akteur: clean(wer) || null, ref: kategorie,
+      vorher: vorher ? "aktiv" : "inaktiv", nachher: aktiv ? "aktiv" : "inaktiv",
+      details: { kategorie, aktiv: !!aktiv, unveraendert: vorher === !!aktiv } });
     return qrEinzelKategorien;
   },
 
@@ -742,6 +782,23 @@ const kv = {
     }];
     await sSet(MATERIAL_KEY, { ...S, bewegungen,
       rueckgaben: S.rueckgaben.map((r) => r.id === id ? entschieden : r), audit });
+    // 03.09.2026 — WILFRID TRANCHE (« toutes les corrections », A13) :
+    // DÉCISION MUETTE réparée. C'est la seule porte qui DÉCHARGE un homme du
+    // matériel qu'il porte encore (acceptée) ou le lui LAISSE au dos
+    // (refusée) : la trace la plus relue du module, et elle n'existait que
+    // dans le journal PRIVÉ `audit`. n°296 disait déjà « le registre tait la
+    // décharge » ; le journal universel la tait aussi.
+    // Cahier §1 : ancien → nouveau statut, motif du contrôleur, personne.
+    await logEreignis({ domaene: "material",
+      aktion: status === "akzeptiert" ? "rueckgabe_freigegeben" : "rueckgabe_abgelehnt",
+      akteur: pruefer, ref: id,
+      vorher: "pruefung", nachher: status, grund: pruefNotiz,
+      dateien: alt.fotoId ? [alt.fotoId] : null,
+      details: { artikelId: alt.artikelId || null, artikel: (artikel && artikel.name) || null,
+        menge: alt.menge ?? null, baustelle: alt.baustelle || null,
+        maId: alt.maId || null, maName: alt.maName || null,
+        einheitNr: alt.einheitNr ?? null, zustand: alt.zustand || "einsatzbereit",
+        bewegungId: rueckBewegung ? rueckBewegung.id : null } });
     if (alt.maId) materialMelden(materialRueckgabeEntschiedenNotif(alt.maId, {
       artikel: artikel && artikel.name, status, notiz: clean(notiz) || null,
     }));

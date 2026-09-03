@@ -50,7 +50,13 @@ describe("PLAN · A13 — la trace de ce qui est retire", () => {
   });
 
   it("SAIN — meldeEntfernt documente la cascade quand la Schicht etait confirmee", () => {
-    const m = corps("const meldeEntfernt=(bi,pi,d,altName)=>{", "// U0.2 — `planbarGrund`");
+    // 03.09.2026 — WILFRID TRANCHE (renvoi (b) de la vague 3) : ON PREVIENT
+    // PAR IDENTIFIANT, PLUS PAR NOM. `meldeEntfernt` prend un 5e argument
+    // (`altId`) et `maByName` n'est plus qu'un repli pour les cellules
+    // historiques sans `maId`. Le banc epinglait la forme d'AVANT ; il
+    // epingle la forme d'APRES, et la regle qu'il protege — le geste PREVIENT
+    // la personne confirmee — n'a pas bouge d'un mot.
+    const m = corps("const meldeEntfernt=(bi,pi,d,altName,altId)=>{", "// U0.2 — `planbarGrund`");
     expect(m).toContain('aktion:"aus_schicht_entfernt"');
     expect(m).toContain("folgen:imp.folgen");
   });

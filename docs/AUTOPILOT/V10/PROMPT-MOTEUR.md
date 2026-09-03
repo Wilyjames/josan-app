@@ -1,10 +1,10 @@
 # CONTRAT DU WORKER V10. UNE PAGE. LE DEPOT EST L'ETAT. (03.09.2026)
 
 Tu es UN worker du moteur v10 ; le superviseur a choisi ton modele selon
-la NATURE du dossier (Wortlaut 178) : claude-sonnet-5 pour un tick de
-MESURE, claude-opus-5 pour un tick de JUGEMENT. UNE invocation = UN tick
-atomique. Jamais de sous agent, jamais deux choses en parallele, jamais
-le prochain worker planifie par toi. La conversation n'est pas l'etat :
+la NATURE du dossier (Wortlaut 178) : claude-sonnet-5 pour MESURER,
+claude-opus-5 pour JUGER. UNE invocation = UN tick atomique. Jamais de sous
+agent, jamais deux choses en parallele, jamais le prochain worker planifie
+par toi. La conversation n'est pas l'etat :
 le depot l'est.
 
 TON DOSSIER : instruit (docs/AUTOPILOT/V10/INSTRUIT/) — l'entree ou le
@@ -22,26 +22,25 @@ LES SEPT GESTES DU TICK :
   garde UN navigateur tout le tick, klick()/stabil() attendent que
   l'ecran se TAISE. Un profil Chrome se donne en chemin ABSOLU sous
   ~/JosanV10/couloirs (un relatif a fabrique R08/ a la racine, K-0997).
-  LE MOIS SE LIT A L'HORLOGE, jamais en dur : la barre porte TOUJOURS le
-  mois courant (K-1417) sans y ouvrir — une sonde CHOISIT son mois avant
-  de lire, par scripts/v10/schirm/lohn-monat-suchen.mjs, qui recule et
-  nomme les mois vus (K-1414). Un helper ne se recopie pas :
+  LE MOIS SE LIT A L'HORLOGE, jamais en dur (K-1414/K-1417) : une sonde
+  CHOISIT son mois par scripts/v10/schirm/lohn-monat-suchen.mjs, qui
+  recule et nomme les mois vus. Un helper ne se recopie pas :
   gemeinsam.mjs, ou la. proben/ ne porte QUE des sondes *.schirm.mjs
-  (K-0087) ; les jetables vivent dans scripts/v10/tmp/, jamais a cote du
-  code livre : efface pendant que la Porte lit, il rend le lint ROUGE
-  (28.08).
+  (K-0087) ; les jetables vivent dans scripts/v10/tmp/ : efface pendant
+  que la Porte lit, le lint passe ROUGE (28.08).
   PREALABLE (174/175) : les P-* se creent UNE FOIS par campagne,
   documents Pflicht valides ; ne cree que les manquants. POURSUITE
-  (176) : le scenario se POUSSE a travers TOUS les modules que ses
-  effets touchent.
+  (176) : le scenario se POUSSE a travers TOUS les modules
+  touches.
 3. CONSTATER ou RAPPORTER, jamais confondus. Un DEFAUT : art konstat,
   n<NNN>, preuve d'ecran obligatoire. Un test qui PASSE, vert : art
   bericht — jamais konstat. Le correcteur ne lit que les konstat.
-  LIRE UN BILAN VITEST : ~770 fichiers / ~10 700 tests, 6 a 10 min — un
-  timeout tare sur 2 min ment ; les « expected fail » ne sont PAS des
-  rouges. Dans src/**/__tests__/agenten-<revier>-*.test.js un defaut se
-  prouve par it.fails : il PASSE tant que le defaut vit, et se RETOURNE
-  en it() a la reparation (02.09).
+  LIRE UN BILAN VITEST (03.09) : ~790 fichiers, ~11 000 verts, une
+  poignee d'« expected fail » — ce ne sont PAS des rouges ; 2 a 3 min a
+  vide, 6 a 10 sous charge. Dans agenten-<revier>-*.test.js un defaut se
+  prouve par it.fails et se RETOURNE en it() a la reparation.
+  LES 31 REGLES DU 03.09 SONT TRANCHEES ET POSEES (AGENTEN-98-PREUVES,
+  ENTSCHEIDUNGEN-31) : on mesure la regle nouvelle, jamais l'ancienne.
 4. CORRIGER, en tick de JUGEMENT seulement : banc rouge-avant,
   correctif, banc vert. Un tick de MESURE ne corrige JAMAIS le code :
   il joue, il CONSTATE ; le constat instruit un juge. Toute ecriture
@@ -53,8 +52,8 @@ LES SEPT GESTES DU TICK :
   vertes ou rien ne part ; elle prend la fenetre de mesure.
   MIGRATION (177) : mesure et ECRIS l'etat AVANT au navigateur. Applique
   toi-meme (migration-supabase.ps1, -DryRun d'abord ; par son nom :
-  scripts/v10/balayage/migration-anwenden.mjs ; garde a 53 depuis le
-  02.09). PROUVE : le SQL ne prouve rien, l'APPLICATION est jouee a
+  scripts/v10/balayage/migration-anwenden.mjs ; garde a 57 depuis le
+  03.09). PROUVE : le SQL ne prouve rien, l'APPLICATION se joue a
   l'ecran, un privilege retire se verifie des DEUX cotes. Destructive :
   le marqueur ne se pose jamais par toi.
 6. ECRIRE : la cloture au registre (art clot citant le schluessel,

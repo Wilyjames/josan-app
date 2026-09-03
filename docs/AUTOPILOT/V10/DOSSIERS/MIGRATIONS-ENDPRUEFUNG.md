@@ -13,10 +13,13 @@ les comparaisons possible. »
 ## Le protocole, migration par migration
 
 L'inventaire : TOUS les fichiers de supabase/migrations/ au moment où
-la phase se joue (46 au 27.08 ; 53 comptées le 03.09.2026, la garde
-migrations-wache.mjs porte le même 53). Le nombre ci-dessus n'est pas
-une borne : il se RECOMPTE au moment de jouer, il ne se recopie pas.
-Aucun échantillon, aucun « les plus importantes » : toutes.
+la phase se joue (46 au 27.08 ; 53 comptées le 03.09.2026 au matin,
+54 après 20260903031700, **57 après les trois décisions du 03.09** —
+la garde migrations-wache.mjs compare dépôt ↔ base, elle ne fige aucun
+nombre : ses commentaires, eux, en citent encore 54). Le nombre
+ci-dessus n'est pas une borne : il se RECOMPTE au moment de jouer, il
+ne se recopie pas. Aucun échantillon, aucun « les plus importantes » :
+toutes.
 
 <!-- 03.09.2026 · le compte disait 46 quand la base en porte 53 : trois
      nées depuis, dont deux le 02.09 (20260902180000, le droit d'écrire
@@ -26,12 +29,44 @@ Aucun échantillon, aucun « les plus importantes » : toutes.
      droit NEUF se prouve des deux côtés (Wortlaut 177) exactement
      comme un droit retiré. -->
 
-Les deux dernières nées (02.09) sont les plus jeunes et donc les moins
-éprouvées : elles OUVRENT un droit au lieu d'en fermer un, et un droit
-ouvert par erreur ne se voit pas au refus — il se voit à ce qu'un
-profil lit et ne devrait pas. Pour celles-là, la mesure 3 se joue
-d'abord par le côté NÉGATIF : un profil voisin, qui n'a pas reçu le
-droit, reste refusé.
+<!-- 03.09.2026, matin · WILFRID TRANCHE (« toutes les questions ont
+     comme réponse ta recommandation … et tu implémentes tout ») :
+     QUATRE migrations de plus, 53 → 57. La 4e du lot (20260903031700,
+     posée avant les trois ci-dessous) rend leur rôle serveur à
+     unterkunft / fahrgemeinschaft / projektmanager.
+       · 20260903090000_q13_drei_profile_rechte.sql — Q13 : ces trois
+         profils reçoivent dans role_permissions le MIROIR EXACT de
+         leurs écrans (3, 4 et 3 lignes ; zéro ligne avant). Jamais
+         lohn.*, jamais lohnsatz.*, jamais verwaltung.write.
+       · 20260903091000_q15_lohnsatz_select.sql — Q15 : la paie se
+         coupe en deux étages. Permission NEUVE `lohnsatz.select`
+         (administrator, geschaeftsfuehrung, lohn) pour la seule clé
+         state:lohnsaetze ; l'Einsatzleitung GARDE lohn.select (les
+         euros du suivi, Bloc 15) et perd les barèmes qu'elle n'avait
+         que depuis la veille.
+       · 20260903092000_renvoi26_kosten_zuordnung_manuell_text.sql —
+         renvoi #26 : la RPC prenait (uuid, uuid, text) quand le module
+         Statistik lui envoie une clef de KV (« kp-1 ») et un NOM de
+         chantier (« Karlsruhe Gbf »). Signature TEXTE unique, l'uuid
+         reste accepté ; ambigu ou introuvable → REFUS, jamais un
+         tirage au sort.
+     Les trois sont éprouvées en double application sous PGlite :
+     scripts/db-test.mjs, section Y (687 assertions vertes le 03.09),
+     et lues à la source par
+     src/__tests__/agenten-migrationen-drei-entscheidungen.test.js. -->
+
+Les cinq dernières nées (02.09 et 03.09) sont les plus jeunes et donc
+les moins éprouvées : elles OUVRENT un droit au lieu d'en fermer un
+(sauf Q15, qui en referme un d'un jour), et un droit ouvert par erreur
+ne se voit pas au refus — il se voit à ce qu'un profil lit et ne
+devrait pas. Pour celles-là, la mesure 3 se joue d'abord par le côté
+NÉGATIF : un profil voisin, qui n'a pas reçu le droit, reste refusé.
+Pour Q13 nommément : unterkunft, fahrgemeinschaft et projektmanager
+ouvrent leur Wochenplan ET échouent sur toute clé de paie. Pour Q15 :
+l'Einsatzleitung ouvre le suivi Büro/Baustelle et reste dehors des
+Stundenlöhne. Pour le renvoi #26 : une Zuordnung manuelle par le nom du
+chantier atterrit sur CE chantier, et un nom porté par deux chantiers
+vivants se solde par un refus visible, pas par un euro déplacé.
 
 Pour CHAQUE migration, cinq mesures, dans cet ordre :
 

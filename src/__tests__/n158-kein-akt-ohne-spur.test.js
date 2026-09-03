@@ -159,8 +159,23 @@ function balayeAlleRepositories() {
 //    koordination, décisions de kraftstoff, cascades de fuhrpark…
 // Les agents de chaque module vident leur ligne ; la garde, elle, interdit
 // d'en AJOUTER une nouvelle sans la déclarer ici.
-const BEKANNT_MATERIAL = ["uebersicht", "bewegungBuchen", "vorschlagEntscheiden",
-  "bewegungLoeschen", "bewegungenLeeren", "qrEinzelKategorieSetzen",
+// 03.09.2026 — WILFRID TRANCHE (« toutes les corrections », banc SPUR A13) :
+// SIX noms SORTENT de la dette connue, parce qu'ils ne sont plus muets —
+// material.vorschlagEntscheiden / qrEinzelKategorieSetzen /
+// rueckgabeEntscheiden, koordination.todoStatus / zielStatus,
+// notation.stellungnahmeStatus. Une liste de dette qui garde le nom d'un acte
+// réparé n'interdit plus rien pour lui : elle l'autoriserait à redevenir muet
+// sans que la clause ⑦ ne rougisse.
+// UN NOM RESTE, et ce n'est PAS une dette : `rueckgabeEntscheiden` est la
+// DERNIÈRE méthode de la façade du module. Le détecteur de ce banc-ci coupe
+// chaque corps à la méthode SUIVANTE — la dernière n'en a pas et avale toute
+// la queue du fichier (helpers, seed démo), donc un `sSet(` qui n'est pas le
+// sien. La clause ⑦ garde volontairement ce détecteur large : il ne fait
+// qu'INTERDIRE d'ajouter, et un faux positif déclaré n'y coûte rien. Le banc
+// SPUR (agenten-spur-stille-schreibungen.test.js) compte la dette avec le
+// détecteur CORRIGÉ et confirme que l'implémentation kv trace bien.
+const BEKANNT_MATERIAL = ["uebersicht", "bewegungBuchen",
+  "bewegungLoeschen", "bewegungenLeeren",
   "rueckgabeEinreichen", "rueckgabeEntscheiden"];
 const BEKANNT_VERWALTUNG = ["dokumentTypSpeichern", "standardTypenSicherstellen",
   "medizinischOeffnen", "urlaubSpeichern", "urlaubVerbuchen", "einsatzFreigabeAnfordern",
@@ -183,9 +198,9 @@ const BEKANNT = {
     "loeschen", "versicherungLoeschen", "fuehrerscheinSetzen", "fahrzeugDokumentAnlegen",
     "fahrzeugDokumentLoeschen", "fahrzeugAnfrageStellen", "fahrzeugAnfrageErledigen",
     "protokollAnlegen", "panneMelden", "panneStatusSetzen"],
-  koordination: ["todoSpeichern", "todoStatus", "todoOrganisation",
+  koordination: ["todoSpeichern", "todoOrganisation",
     "todoOrganisationAkzeptieren", "todoNachricht", "todoLoeschen", "zielSpeichern",
-    "zielStatus", "zielLoeschen", "berichtSpeichern", "berichtLoeschen"],
+    "zielLoeschen", "berichtSpeichern", "berichtLoeschen"],
   kraftstoff: ["einreichen", "belegEinreichen", "tankbelegDirektAnlegen",
     "tankbelegDirektLoeschen", "belegPruefen", "lohnabzugVorschlagen",
     "lohnabzugBestaetigen", "lohnabzugAblehnen", "aufrechnungFreischalten", "erinnern",
@@ -193,7 +208,7 @@ const BEKANNT = {
   ln: ["einreichen", "entfernen"],
   lohn: ["konfigSetzen"],
   notation: ["bewertungHinzufuegen", "bewertungZuruecknehmen", "stellungnahmeSpeichern",
-    "stellungnahmeStatus", "stellungnahmeLoeschen"],
+    "stellungnahmeLoeschen"],
   // `_setStatus` et `_setStatusErstmals` sont les deux helpers PRIVÉS du même
   // statut-de-lecture par destinataire (souligné en tête = hors surface) ; la
   // trace, si elle manque, se pose chez leurs appelants (bestaetigen, ablehnen).

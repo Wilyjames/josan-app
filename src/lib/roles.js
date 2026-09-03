@@ -670,6 +670,25 @@ export const SCHREIB_BEREICHE = {
   nachtrag_entscheiden: { label: "Nachträge entscheiden", standard: ["master", "chefin"] },
   // fermer / rouvrir un mois — la photo qui arrete les chiffres
   abschluss: { label: "Monatsabschluss", standard: ["master", "chefin", "lohn"] },
+  // ------------------------------------------------------------
+  //  03.09.2026 — WILFRID TRANCHE (Q25). LA SAISIE DES HEURES DE BUREAU A
+  //  SON PROPRE DOMAINE.
+  //
+  //  CE QUI ETAIT MESURE : `BueroTab.jsx#darfBuchen` portait la liste
+  //  `["master","chefin","lohn"]` RECOPIEE au milieu de l ecran (l.40). Deux
+  //  correctifs avaient deja retire cette meme faute au meme fichier — le
+  //  n°392 pour les taux, R05/A1 pour la cloture, qui lisent tous deux la
+  //  matrice. Restait la SAISIE : la Geschaeftsfuehrung ne pouvait ni ouvrir
+  //  ni fermer ce droit, et personne ne pouvait lire, au tableau des droits,
+  //  qui inscrit les heures de bureau.
+  //
+  //  LA DECISION, la plus etroite possible : le domaine existe, avec
+  //  EXACTEMENT les profils que l ecran nommait en dur — pas un de plus.
+  //  Personne ne gagne ni ne perd un droit ce matin ; ce qui change, c est
+  //  que le droit devient LISIBLE et REGLABLE, comme les treize autres.
+  //  `unentziehbar("buero")` protege du coup master + chefin (Q9).
+  // ------------------------------------------------------------
+  buero: { label: "Büro-Stunden", standard: ["master", "chefin", "lohn"] },
   // DÉCISION 08.08 : la Geschäftsführung n'était PAS dans ce domaine — seule
   // porte de la matrice qui l'excluait. Elle décide partout ailleurs (clôture
   // du mois, Nachträge, coûts) ; elle ne pouvait pas répondre à une demande de

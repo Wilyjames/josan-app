@@ -17,18 +17,31 @@
 #  Ce script ne s'installe pas lui-meme : install-moteur.ps1 est le
 #  geste de Wilfrid.
 #
-#  OU EN EST LA MAISON, NUIT DU 02 AU 03.09.2026 (l'en-tete se met a jour,
-#  il ne s'efface pas). Hors du moteur : 32 agents de mesure ont depose
-#  245 defauts, 73 graves confirmes (registre K-1452..K-1524 ; le dossier
-#  des regles K-1525 est clos par K-1542, Wilfrid a retenu toutes les
-#  recommandations), puis 45 agents de reparation en ont repare la
-#  quasi-totalite (docs/AUTOPILOT/V10/AGENTEN-BILAN-2026-09-02.md).
+#  OU EN EST LA MAISON, AU MATIN DU 03.09.2026 (l'en-tete se met a jour,
+#  il ne s'efface pas ; l'etat du 02.09 est garde entre parentheses).
+#  Hors du moteur : 32 agents de mesure ont depose 245 defauts, dont 112
+#  graves — 73 CONFIRMES par refutateur, 39 refutes — et 133 moyens/bas ;
+#  45 agents de reparation en ont repare 194, refuse 37 (scenario sans
+#  producteur : devenus des tests SAINS) et renvoye 32 ; puis 42 agents,
+#  un par banc, ont repare 146 preuves de plus, rendu 39 SAINES, laisse
+#  13 debout et pose 31 QUESTIONS a Wilfrid. Registre : 69 des 73 clefs
+#  de campagne sont FERMEES (K-1452..K-1524) ; quatre restent OUVERTES
+#  (K-1462, K-1463, K-1468, K-1469), et le dossier des regles K-1525 est
+#  clos par K-1542. Rapports, sous docs/AUTOPILOT/V10/ :
+#  AGENTEN-BILAN-2026-09-02.md, AGENTEN-REPARATION-2026-09-02.md,
+#  AGENTEN-98-PREUVES-2026-09-03.md, AGENTEN-V10-NACHT-2026-09-03.md.
 #  CE QUE LA SERIE DOIT EN SAVOIR, ET RIEN DE PLUS : la suite qu'un worker
-#  lance dans son tick pese ~770 fichiers / ~10 700 tests et dure 6 a 10
-#  minutes ; un defaut s'y prouve par it.fails, donc le bilan compte des
-#  « expected fail » qui ne sont PAS des rouges — la serie passe le tail au
+#  lance dans son tick pese 772 fichiers / 10 789 tests verts et dure 2 a 3
+#  minutes machine libre, 6 a 10 minutes sous charge (elle en pesait ~770 /
+#  ~10 700 la nuit derniere) ; un defaut s'y prouve par it.fails, donc le
+#  bilan compte encore ONZE « expected fail » — 98 avant la vague du 03.09,
+#  469 le 02.09 — qui ne sont PAS des rouges : la serie passe le tail au
 #  classement SANS jamais chercher un motif « fail » (voir plus bas).
 #  Les modeles ne bougent pas : opus juge, sonnet mesure.
+#  Enfin, 31 regles ATTENDENT LA DECISION de Wilfrid : un tick qui les
+#  rencontre les nomme « en attente », jamais en rouge — et un worker qui
+#  s'y arrete sort en BLOCKED, ce que la serie met de cote (Wortlaut 186),
+#  jamais en ECHEC.
 # ============================================================
 param([string]$Repo = "C:\Users\wilfr\josan-app")
 
@@ -512,15 +525,18 @@ while ($true) {
     # (le STOP couche TOUT, y compris ce qui tourne, pas seulement la
     # prochaine iteration). Le timeout dur de 75 min reste la borne.
     #
-    # CE QUE 75 MIN VALENT DEPUIS LA NUIT DU 02 AU 03.09. La suite n'est plus
-    # celle d'aout : ~770 fichiers, ~10 700 tests, 6 a 10 MINUTES par course
-    # (les tests des agents, src/**/__tests__/agenten-<territoire>-*.test.js,
-    # ou un defaut se prouve par it.fails). Un worker qui mesure avant ET
-    # apres depense donc 12 a 20 min de ses 75 en pur vitest : la borne reste
-    # tenable, mais elle n'est plus large, et le compte par dossier
+    # CE QUE 75 MIN VALENT DEPUIS LE MATIN DU 03.09. La suite n'est plus celle
+    # d'aout : 772 fichiers, 10 789 tests verts, et sa duree DEPEND DE LA
+    # MACHINE — 2 a 3 minutes quand elle est libre, 6 a 10 sous charge (les
+    # tests des agents, src/**/__tests__/agenten-<territoire>-*.test.js, ou un
+    # defaut se prouve par it.fails). Un worker qui mesure avant ET apres
+    # depense donc 4 a 20 min de ses 75 en pur vitest, et c'est le HAUT de la
+    # fourchette qu'il faut tarer : sous charge — cinq mesureurs du pool plus
+    # une Porte — deux courses coutent 20 min, le quart du tick. La borne reste
+    # tenable, elle n'est plus large, et le compte par dossier
     # (TICK-TIMEOUTS.json, plus bas) est ce qui empeche un gros dossier de la
-    # rejouer sans fin. Toute borne PLUS COURTE posee ici serait taree sur
-    # l'ancienne suite de deux minutes et abattrait des ticks qui travaillent.
+    # rejouer sans fin. Toute borne PLUS COURTE posee ici serait taree sur la
+    # machine libre (2 min) et abattrait, sous charge, des ticks qui travaillent.
     $limite = (Get-Date).AddMinutes(75)
     $stopVu = $false
     $poolUhr = Get-Date
@@ -587,13 +603,18 @@ while ($true) {
     # Le contrat impose au worker EXACTEMENT une ligne MOTEUR_STATUS a la fin
     # (PROMPT-MOTEUR.md), et deuteStatusZeile garde la DERNIERE : la fenetre
     # de 60 lignes la tient. Mais le tail porte aussi, maintenant, des bilans
-    # vitest de la nuit des agents (~770 fichiers, ~10 700 tests, 6 a 10 min)
-    # ou un defaut se PROUVE par it.fails : la suite compte des « expected
-    # fail » qui ne sont PAS des rouges. La classification (logik.mjs) ne lit
-    # ici que LIMIT / MOTEUR_STATUS / jeton / reseau — elle ne cherche aucun
-    # motif « fail », et elle ne doit jamais en recevoir un : un /fail/ naif
-    # classerait FEHLER des ticks parfaitement verts, dossier mis de cote a
-    # la deuxieme fois par la 186 etendue.
+    # vitest de la nuit des agents (772 fichiers, 10 789 verts, 2 a 10 min selon
+    # la charge) ou un defaut se PROUVE par it.fails : la suite compte ONZE
+    # « expected fail » qui ne sont PAS des rouges, et vitest les imprime dans
+    # ce meme tail sous les mots « expected to fail » — le mot y est, le rouge
+    # n'y est pas. 03.09 : leur nombre a fondu (469 le 02.09, 98 dans la nuit,
+    # 11 ce matin) mais AUCUNE borne ne s'appuie dessus, precisement pour que
+    # ce chiffre puisse remonter demain sans rien casser ici. La classification
+    # (logik.mjs) ne lit que LIMIT / MOTEUR_STATUS / jeton / reseau — elle ne
+    # cherche aucun motif « fail », et elle ne doit jamais en recevoir un : un
+    # /fail/ naif classerait FEHLER des ticks parfaitement verts, dossier mis de
+    # cote a la deuxieme fois par la 186 etendue. Meme garde plus bas pour le
+    # motif de session : le tail parle desormais de l'ecran de connexion.
     $tail = ""
     if (Test-Path $ausLog) { $tail = ((Get-Content $ausLog -Tail 60 -ErrorAction SilentlyContinue) -join "`n") }
     # 124 : le code des morts par timeout, jamais un 0 par defaut (voir plus haut).
@@ -642,7 +663,25 @@ while ($true) {
         # ARRANGE L'ERREUR quand elle le peut. Un blocage de session se
         # repare par le coffre (Wortlaut 181) ; ce qui ne se repare pas
         # seul garde le comportement d'avant, inchange.
-        if ($motif -match "session|authentifi|connexion|anmeld|profil V10") {
+        # 03.09 — LES MOTS DE L'ECRAN DE CONNEXION NE SONT PLUS DES MOTS DE
+        # SESSION. Ce motif attrapait « authentifi », « connexion » et
+        # « anmeld » TOUT NUS. C'est exactement la faute que logik.mjs a
+        # corrigee cette nuit sur JETON_MARKEN, et elle vivait encore ici :
+        # depuis que l'ecran d'Anmeldung est une rubrique MESUREE (ses 16
+        # phrases traduites dans les SIX langues, les deux listes de dette
+        # vides, la garde n337 et ses 17 valeurs turques), un worker bloque
+        # sur tout autre chose mais qui NOMME cet ecran dans son motif faisait
+        # ouvrir Chrome au coffre pour rien — et le coffre prend l'ecluse
+        # CHROME, donc il fait attendre la ronde et les cinq mesureurs.
+        # Les trois mots ne comptent plus que RATTACHES au moteur, a son
+        # profil ou a son CLI. « session » et « profil V10 » restent nus : ce
+        # sont les mots que le contrat met dans la bouche du worker
+        # (PROMPT-MOTEUR.md, « reparable par toi (session, semis, sol sale) »)
+        # et ceux du motif reel deja epingle par le banc n379.
+        $motifDeSession = 'session|sitzung|profil V10|' +
+          '(?:authentifi\w*|connexion|anmeld\w*)[^\r\n]{0,60}(?:profil|moteur|V10|CLI|Chrome|coffre)|' +
+          '(?:profil|moteur|V10|CLI|Chrome|coffre)[^\r\n]{0,60}(?:authentifi\w*|connexion|anmeld\w*)'
+        if ($motif -match $motifDeSession) {
           Log "BLOQUE (motif de session) : tentative du coffre avant d'attendre."
           $sit = SitzungSichern
           if ($sit.reparee) {
@@ -686,6 +725,13 @@ while ($true) {
         # mis 292 dossiers de cote avec le motif faux « trop gros pour 75 min ».
         # Un worker qui n'a rien ecrit (< 1 Ko) et n'a pas tourne (< 2 min)
         # n'a pas ECHOUE sur le dossier : il n'a pas commence.
+        # 03.09 : ces 120 s tiennent toujours, et voici POURQUOI on peut les
+        # laisser. Le contrat fait mesurer le worker, et la suite ne descend
+        # plus sous 2 a 3 minutes (772 fichiers) : un tick qui a REELLEMENT
+        # travaille depasse donc ce seuil par construction, le refus n'a rien
+        # a lui voler. Le seuil ne doit pas MONTER pour autant — a 5 min il
+        # avalerait un vrai echec rapide (un dossier qui casse a la premiere
+        # commande) et le dossier ne serait jamais mis de cote.
         $lauf = 9999; if ($script:TickStart) { $lauf = ((Get-Date) - $script:TickStart).TotalSeconds }
         $taille = 0; if (Test-Path $ausLog) { try { $taille = (Get-Item $ausLog).Length } catch { } }
         $refus = ($taille -lt 1024 -and $lauf -lt 120)

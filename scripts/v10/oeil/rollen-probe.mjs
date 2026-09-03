@@ -6,7 +6,7 @@
 //  vrai, en production, chacun dans son contexte isolé (aucun cookie
 //  partagé, la leçon n°376), et lit CE QUE CHAQUE RÔLE VOIT.
 //
-//  Ce qu'elle prouve : le déblocage d'A1 est réel — les cinq rôles
+//  Ce qu'elle prouve : le déblocage d'A1 est réel — les SEPT rôles
 //  ouvrent des menus DIFFÉRENTS, et la paie n'est offerte qu'à ceux à
 //  qui DISPO_ALLOW la promet. Ce qu'elle NE fait pas : la matrice
 //  complète d'A1 (qui écrit, qui clôture, la Lohn-Freigabe) — c'est le
@@ -14,18 +14,38 @@
 //
 //  Le mot de passe vient du coffre DPAPI, en mémoire, jamais imprimé.
 //
-//  03.09.2026 — CE QUE LA NUIT DES AGENTS A CHANGÉ ICI. 32 mesureurs ont
-//  rapporté 245 défauts (73 graves, K-1452..K-1524 ; règles K-1525 close
-//  par K-1542), 45 réparateurs en ont refait la quasi-totalité. Trois
-//  faits touchent CET instrument :
+//  03.09.2026 — CE QUE LA NUIT DES AGENTS A CHANGÉ ICI. La campagne s'est
+//  refermée : 245 défauts rapportés (112 graves — 73 confirmés, 39
+//  réfutés), 194 réparés, puis 146 preuves de plus retournées banc par
+//  banc (39 devenues SAINES, 13 debout, 31 questions posées à Wilfrid).
+//  Registre : 69 des 73 clefs de campagne sont FERMÉES (K-1452..K-1524) ;
+//  quatre restent OUVERTES — K-1462, K-1463, K-1468, K-1469. La suite
+//  tient désormais 772 fichiers et 10 789 tests verts, avec 11
+//  « expected fail » (98 avant cette vague, 469 le 02.09) — et un
+//  « expected fail » n'est PAS un rouge. Quatre faits touchent CET
+//  instrument :
 //   · l'écran de connexion passe toutes ses chaînes par `tt` (six
 //     langues) et distingue depuis le 02.09 le câble, le rate-limit et
 //     le compte non activé — plus aucun motif allemand en dur ici ;
 //   · deux écrans de l'app portent un `input[type=password]` sans être
-//     l'AuthGate (les PIN Mitarbeiter/Disposition) : la naissance de la
-//     session se lit par `schirmDeutung`, jamais par l'absence d'un
-//     champ ;
-//   · le groupe TEAM du menu a glissé de la l.1231 à la l.1306.
+//     l'AuthGate (les PIN Mitarbeiter/Disposition, App.jsx l.1222 et
+//     l.1233) : la naissance de la session se lit par `schirmDeutung`,
+//     jamais par l'absence d'un champ ;
+//   · le groupe TEAM du menu a glissé de la l.1231 (28.08) à la l.1306
+//     (02.09) puis à la l.1316 (03.09) — App.jsx grandit, le FAIT
+//     attendu ne bouge pas ;
+//   · Q06/Q41 EST CÂBLÉ. `startAnsicht` (roles.js l.307-321) rend
+//     « konto » à tout profil que la matrice ignore, et la cloche ne lui
+//     ouvre plus rien (`zielErreichbar`/`sicheresZiel`,
+//     src/modules/notifications/logic.js l.110 et l.137). Un tel compte
+//     rend une barre latérale VIDE : ni « Mein Konto », ni « Showroom »,
+//     JAMAIS. Attendre l'ancre du groupe TEAM y brûlait 60 s puis criait
+//     « le MENU ne s'est jamais rendu » — une DÉCISION d'application lue
+//     comme un défaut de rendu. On passe donc par `menueBefund`
+//     (gemeinsam.mjs), qui s'arrête dès que la barre vide TIENT et NOMME
+//     l'état ; ce cas-là ne compte plus comme un écart de DROITS, mais
+//     comme une précondition manquante — le compte a perdu son `drole`,
+//     l'app n'a rien perdu.
 //
 //  Usage : node scripts/v10/oeil/rollen-probe.mjs
 // ============================================================

@@ -2436,6 +2436,11 @@ const ZUb = await wert(`select id from public.kosten_zuordnungen where kosten_po
 await erwarte("coût global → Vorschlag = Pauschal (vorschlag_baustelle null)",
   `select vorschlag_baustelle_id is null from public.kosten_zuordnungen where id = $1`, [ZUb], "true");
 await als("statistiker", U.stat);
+// 03.09.2026 — WILFRID TRANCHE (renvoi #26) : la RPC prend désormais du TEXTE
+// (migration 20260903092000_renvoi26_kosten_zuordnung_manuell_text.sql). L'appel
+// ci-dessous est INCHANGÉ, et c'est là la mesure : les deux uuid partent d'ici
+// en paramètres non typés — donc en texte — et la fonction les reconnaît puis
+// les caste. Ce que l'ancienne signature acceptait, la neuve l'accepte encore.
 await db.query(`select public.kosten_zuordnung_manuell($1, $2, 'req-zu-b')`, [ZUb, BP7b]);
 await alsServer();
 await erwarte("manuell → ziel = Baustelle choisie + sonstige sur CETTE Baustelle",
@@ -2602,6 +2607,229 @@ await erwarte("… et la valeur est intacte",
   `select value::text like '%salaires%' from public.app_state where key = 'state:lohn'`, [], "true");
 await als("mitarbeiter", U.ma1);
 await alsServer();
+
+
+// ===========================================================================
+// Y. LES TROIS MIGRATIONS DU 03.09.2026 — Q13, Q15, RENVOI #26.
+//
+// 03.09.2026 — WILFRID TRANCHE : « toutes les questions ont comme réponse ta
+// recommandation … et tu implémentes tout ». Trois fichiers sont nés :
+//   · 20260903090000_q13_drei_profile_rechte.sql
+//   · 20260903091000_q15_lohnsatz_select.sql
+//   · 20260903092000_renvoi26_kosten_zuordnung_manuell_text.sql
+//
+// Cette section les éprouve des DEUX côtés (Wortlaut 177) : ce qui est donné
+// est donné, ce qui reste fermé reste fermé — puis elle les REJOUE, fichier
+// par fichier, pour prouver qu'une seconde application ne change rien. Une
+// migration qui n'est pas idempotente ne se découvre pas au premier passage :
+// elle se découvre le jour où quelqu'un la rejoue.
+// ===========================================================================
+abschnitt("Y. 03.09.2026 — Q13 (trois profils), Q15 (taux horaires), renvoi #26 (RPC texte)");
+
+await alsServer();
+
+// --- L'INVENTAIRE, NOMMÉ (jamais recopié) --------------------------------
+// La leçon des n°53/109/120/121 tient : un nombre ne dit pas CE QUI a bougé.
+// On nomme donc les trois fichiers ; le COMPTE, lui, est le contrat de la
+// garde (scripts/v10/balayage/migrations-wache.mjs, dépôt ↔ base) : il passe
+// de 54 à 57 ce matin, et cette ligne est l'endroit où il se relit.
+{
+  const alle = (await readdir(MIGRATIONS)).filter((f) => f.endsWith(".sql")).sort();
+  for (const f of ["20260903090000_q13_drei_profile_rechte.sql",
+                   "20260903091000_q15_lohnsatz_select.sql",
+                   "20260903092000_renvoi26_kosten_zuordnung_manuell_text.sql"]) {
+    if (alle.includes(f)) ok(`migration présente au dépôt : ${f}`);
+    else ko(`migration ABSENTE du dépôt : ${f}`);
+  }
+  if (alle.length === 57) ok(`le dépôt porte 57 migrations (54 → 57, les trois du 03.09)`);
+  else ko(`le dépôt porte ${alle.length} migrations — la garde en attend 57 (54 + les trois du 03.09)`);
+}
+
+// --- Q13 : LE MIROIR EXACT DE CE QUE L'APP MONTRE DÉJÀ --------------------
+// Les trois profils comptaient ZÉRO ligne (dit en clair par la migration
+// 20260903031700). Ils en comptent désormais 3, 4 et 3 — nommées.
+await erwarte("Q13 — unterkunft : ses permissions, nommées",
+  `select coalesce(string_agg(permission, ',' order by permission), '')
+     from public.role_permissions where rolle = 'unterkunft'`, [],
+  "mitarbeiter.select,plan.select,presence.select");
+await erwarte("Q13 — fahrgemeinschaft : ses permissions, nommées (+ la flotte en lecture)",
+  `select coalesce(string_agg(permission, ',' order by permission), '')
+     from public.role_permissions where rolle = 'fahrgemeinschaft'`, [],
+  "fuhrpark.select,mitarbeiter.select,plan.select,presence.select");
+await erwarte("Q13 — projektmanager : ses permissions, nommées (+ la rentabilité)",
+  `select coalesce(string_agg(permission, ',' order by permission), '')
+     from public.role_permissions where rolle = 'projektmanager'`, [],
+  "mitarbeiter.select,plan.select,rentabilitaet.select");
+
+// L'AUTRE CÔTÉ — ce que Q13 ne donne JAMAIS. C'est la moitié qu'on oublie
+// quand on ouvre une porte : nommer ce qui reste fermé.
+await erwarte("Q13 — aucun des trois n'approche la paie (lohn/lohnsatz/verwaltung/personal)",
+  `select count(*) from public.role_permissions
+    where rolle in ('unterkunft','fahrgemeinschaft','projektmanager')
+      and (permission like 'lohn%' or permission = 'verwaltung.write'
+           or permission = 'personal.select')`, [], "0");
+await erwarte("Q13 — aucun des trois n'ÉCRIT le planning ni les chantiers",
+  `select count(*) from public.role_permissions
+    where rolle in ('unterkunft','fahrgemeinschaft','projektmanager')
+      and permission in ('plan.write','plan.anlegen','baustellen.write',
+                         'presence.write','mitarbeiter.write','kosten.zuordnen')`, [], "0");
+// Et les trois lisent bien le planning sous leur propre JWT (le droit sert).
+for (const r of ["unterkunft", "fahrgemeinschaft", "projektmanager"]) {
+  await als(r, U.ma1);
+  await erwarte(`Q13 — ${r} lit le planning (authorize plan.select)`,
+    `select public.authorize('plan.select')`, [], "true");
+  await erwarte(`Q13 — ${r} ne lit PAS la paie (authorize lohn.select)`,
+    `select public.authorize('lohn.select')`, [], "false");
+}
+await alsServer();
+
+// --- Q15 : LA PAIE À DEUX ÉTAGES -----------------------------------------
+// `state:lohnsaetze` (les taux horaires, nés du n°370 le 28.08) tombe dans le
+// LIKE `state:lohn%` : il était donc servi par `lohn.select`, que Q23 a donné
+// à l'Einsatzleitung le 02.09 pour le SUIVI. Q15 pose l'étage manquant.
+await db.query(`insert into public.app_state (key, value) values
+   ('state:lohnsaetze', '{"stundensatz":{"m1":18.50}}')
+ on conflict (key) do update set value = excluded.value`);
+
+await erwarte("Q15 — lohnsatz.select : les trois rôles d'hier, nommés",
+  `select coalesce(string_agg(rolle::text, ',' order by rolle::text), '')
+     from public.role_permissions where permission = 'lohnsatz.select'`, [],
+  "administrator,geschaeftsfuehrung,lohn");
+
+await als("einsatzleiter", U.ma1);
+await erwarte("Q15 — l'Einsatzleitung GARDE le suivi (state:lohn lisible, Q23 intacte)",
+  `select count(*) from public.app_state where key = 'state:lohn'`, [], "1");
+await erwarte("Q15 — … et le nachweis (les euros du suivi, Bloc 15)",
+  `select public.app_state_lesbar('state:nachweis')`, [], "true");
+await erwarte("Q15 — mais elle ne lit PAS les taux horaires",
+  `select public.app_state_lesbar('state:lohnsaetze')`, [], "false");
+await erwarte("Q15 — … et la ligne ne lui parvient pas (RLS, 0 ligne, pas une erreur)",
+  `select count(*) from public.app_state where key = 'state:lohnsaetze'`, [], "0");
+await erwarte("Q15 — elle ne les écrit pas davantage (inchangé depuis Q23)",
+  `select public.app_state_schreibbar('state:lohnsaetze')`, [], "false");
+await alsServer();
+
+for (const r of ["lohn", "geschaeftsfuehrung", "administrator"]) {
+  await als(r, U.ma1);
+  await erwarte(`Q15 — ${r} lit les taux horaires (rien ne lui est retiré)`,
+    `select count(*) from public.app_state where key = 'state:lohnsaetze'`, [], "1");
+  await erwarte(`Q15 — ${r} les écrit toujours (lohn.write, inchangé)`,
+    `select public.app_state_schreibbar('state:lohnsaetze')`, [], "true");
+}
+await alsServer();
+for (const r of ["teamleiter", "statistiker", "verwaltung", "mitarbeiter",
+                 "unterkunft", "fahrgemeinschaft", "projektmanager"]) {
+  await als(r, U.ma1);
+  await erwarte(`Q15 — ${r} ne lit pas les taux horaires`,
+    `select public.app_state_lesbar('state:lohnsaetze')`, [], "false");
+}
+await alsServer();
+// Ce qui reste ouvert doit rester ouvert : le KV hors paie, hors Personalakte.
+await als("unterkunft", U.ma1);
+await erwarte("Q15 — … et le reste du KV reste lisible (on n'a fermé que les taux)",
+  `select public.app_state_lesbar('state:material')`, [], "true");
+await alsServer();
+
+// --- RENVOI #26 : LA RPC ACCEPTE CE QUE L'APPLICATION ENVOIE --------------
+// L'appelant (src/modules/statistik/repository.js:250) envoie une clef de KV
+// (« kp-1 ») et un NOM de chantier (« Karlsruhe Gbf »). L'ancienne signature
+// attendait deux uuid : elle ne pouvait que refuser, avant même son corps.
+// On lit les TYPES seuls (pg_get_function_identity_arguments imprime aussi les
+// noms des paramètres selon la version) : c'est le type qui décide qui peut
+// appeler, et c'est lui seul qu'on assertit.
+const SIG26 = `select coalesce(string_agg(s.sig, ' | ' order by s.sig), '') from (
+    select (select string_agg(format_type(u.t, null), ', ' order by u.ord)
+              from unnest(p.proargtypes) with ordinality as u(t, ord)) as sig
+      from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+     where n.nspname = 'public' and p.proname = 'kosten_zuordnung_manuell') s`;
+await erwarte("#26 — une seule signature, en texte (l'ancienne (uuid, uuid, text) est déposée ;\n"
+  + "        pas de surcharge non plus : PostgREST doit pouvoir choisir sa fonction)",
+  SIG26, [], "text, text, text");
+
+const BS26 = await wert(`insert into public.baustellen (name, source_key) values ('Karlsruhe Gbf', 'bs-26') returning id`);
+const KP26 = await wert(`insert into public.kosten_positionen (kategorie, betrag, datum, verteilungsregel, source_key)
+   values ('steuern', 120.00, date '${T7}', 'direkt', 'kp-1') returning id`);
+await als("statistiker", U.stat);
+await db.query(`select public.kosten_zuordnung_manuell('kp-1', 'Karlsruhe Gbf', 'req-26-a')`);
+await alsServer();
+await erwarte("#26 — « kp-1 » + « Karlsruhe Gbf » (texte) → Zuordnung manuelle posée",
+  `select status::text from public.kosten_zuordnungen where kosten_position_id = $1`, [KP26], "manuell");
+await erwarte("#26 — … sur LE chantier nommé, pas un autre",
+  `select ziel_baustelle_id = $2 from public.kosten_zuordnungen where kosten_position_id = $1`,
+  [KP26, BS26], "true");
+await erwarte("#26 — … et les 120 € atterrissent sur CE chantier (agg.sonstige)",
+  `select sonstige from public.agg_kosten_baustelle where baustelle_id = $1 and tag = date '${T7}'`,
+  [BS26], "120.00");
+await erwarte("#26 — la trace existe (event_log : qui a déplacé quel euro, et vers où)",
+  `select count(*) from public.event_log where typ = 'kosten.zuordnung_manuell'
+     and ref_id = (select id from public.kosten_zuordnungen where kosten_position_id = $1)`,
+  [KP26], "1");
+
+// ELLE REFUSE PLUTÔT QUE DE DEVINER — la moitié prudente du renvoi.
+const KP26b = await wert(`insert into public.kosten_positionen (kategorie, betrag, datum, verteilungsregel, source_key)
+   values ('leasing', 40.00, date '${T7}', 'direkt', 'kp-2') returning id`);
+await als("statistiker", U.stat);
+await erwarteFehler("#26 — un nom de chantier inconnu est REFUSÉ (rien n'est inventé)",
+  `select public.kosten_zuordnung_manuell('kp-2', 'Chantier qui n''existe pas', 'req-26-b')`,
+  [], "nicht gefunden");
+await erwarteFehler("#26 — une clef de KV inconnue est REFUSÉE",
+  `select public.kosten_zuordnung_manuell('kp-999', 'Karlsruhe Gbf', 'req-26-c')`,
+  [], "nicht gefunden");
+await alsServer();
+await db.query(`insert into public.baustellen (name, source_key) values ('Karlsruhe Gbf', 'bs-26-zwilling')`);
+await als("statistiker", U.stat);
+await erwarteFehler("#26 — deux chantiers vivants du même nom → REFUS, jamais un tirage au sort",
+  `select public.kosten_zuordnung_manuell('kp-2', 'Karlsruhe Gbf', 'req-26-d')`,
+  [], "nicht eindeutig");
+await alsServer();
+await erwarte("#26 — … et kp-2 est resté au Vorschlag (aucune écriture au passage)",
+  `select status::text from public.kosten_zuordnungen where kosten_position_id = $1`, [KP26b], "vorschlag");
+// La garde de rôle n'a pas bougé avec la signature.
+await als("kraftstoff", U.kraft);
+await erwarteFehler("#26 — un rôle sans kosten.zuordnen reste refusé (42501)",
+  `select public.kosten_zuordnung_manuell('kp-2', 'Karlsruhe Gbf', 'req-26-e')`, [], "kosten.zuordnen");
+await alsServer();
+
+// --- LA DOUBLE APPLICATION ------------------------------------------------
+// On rejoue les trois fichiers tels quels. Une migration idempotente ne dit
+// rien de neuf au second passage : ni erreur, ni ligne en double, ni verdict
+// changé. On remesure donc APRÈS, sur les mêmes questions.
+{
+  let rejeuFehler = 0;
+  for (const f of ["20260903090000_q13_drei_profile_rechte.sql",
+                   "20260903091000_q15_lohnsatz_select.sql",
+                   "20260903092000_renvoi26_kosten_zuordnung_manuell_text.sql"]) {
+    try {
+      await db.exec(await readFile(path.join(MIGRATIONS, f), "utf8"));
+    } catch (e) {
+      rejeuFehler++;
+      ko(`seconde application de ${f}`, e);
+    }
+  }
+  if (!rejeuFehler) ok("les trois migrations du 03.09 se rejouent sans une erreur");
+}
+await erwarte("double application — Q13 : toujours 3 + 4 + 3 lignes, pas 6 + 8 + 6",
+  `select count(*) from public.role_permissions
+    where rolle in ('unterkunft','fahrgemeinschaft','projektmanager')`, [], "10");
+await erwarte("double application — Q15 : toujours 3 porteurs de lohnsatz.select",
+  `select count(*) from public.role_permissions where permission = 'lohnsatz.select'`, [], "3");
+await erwarte("double application — #26 : toujours UNE seule signature, en texte",
+  `select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+    where n.nspname = 'public' and p.proname = 'kosten_zuordnung_manuell'`, [], "1");
+await als("einsatzleiter", U.ma1);
+await erwarte("double application — l'Einsatzleitung ne lit toujours pas les taux",
+  `select public.app_state_lesbar('state:lohnsaetze')`, [], "false");
+await erwarte("double application — … et garde toujours le suivi",
+  `select public.app_state_lesbar('state:lohn')`, [], "true");
+await alsServer();
+await erwarte("double application — la Zuordnung de kp-1 n'a pas bougé",
+  `select ziel_baustelle_id = $2 from public.kosten_zuordnungen where kosten_position_id = $1`,
+  [KP26, BS26], "true");
+await erwarte("double application — et les 120 € ne sont pas comptés deux fois",
+  `select sonstige from public.agg_kosten_baustelle where baustelle_id = $1 and tag = date '${T7}'`,
+  [BS26], "120.00");
+
+
 // ---------------------------------------------------------------------------
 // Bilan
 // ---------------------------------------------------------------------------

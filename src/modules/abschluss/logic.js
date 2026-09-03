@@ -12,6 +12,10 @@
 //
 //  Le point 2 est le vrai sujet. Un drapeau « clôturé » sans photo ne protège
 //  rien : les chiffres continuent de bouger sous le drapeau.
+//
+//  03.09.2026 — WILFRID TRANCHE (Q49) : le brut de la photo est le brut
+//  EXACT (`summe.brutto`), jamais `summe.bruttoGerundet`. Une seule autorité
+//  pour l'argent du mois, la même que l'Auszahlung, le CSV et le DATEV.
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { lnKey } from "../ln/logic.js";
@@ -180,8 +184,23 @@ export function schnappschuss({ monat, lohnRes = null, rentabilitaet = null, pru
       // « MonatAbschlussBrutto 0.00 ». Même règle que `abzuege` et
       // `auszahlung` juste en dessous (n°240) : on distingue « rien » de
       // « on n'a pas regardé ».
-      brutto: summe.bruttoGerundet != null ? r2(summe.bruttoGerundet)
-        : (summe.brutto != null ? r2(summe.brutto) : null),
+      // 03.09.2026 — WILFRID TRANCHE (Q49, renvoi n°10) : LA PHOTO PREND LE
+      // BRUT EXACT. `bruttoGerundet` est un chiffre d'AFFICHAGE des
+      // Konditionen ; il ne décide plus d'un euro depuis que `mitAbzuegen`
+      // fait descendre l'Auszahlung de `summe.brutto` (lohn/logic.js l.596) et
+      // que `csvMonat`/`datevZeilen` publient ce même brut au centime
+      // (lohn/logic.js l.758, l.878). La photo était la dernière porte à lire
+      // l'arrondi : en mode `rundung: "euro"`, un mois à 202,51 € se
+      // photographiait à 203,00 € et `abweichungZumSchnappschuss` annonçait
+      // -0,49 € d'écart sur un mois où PERSONNE n'avait touché à rien — un
+      // faux mouvement, et le DATEV du Steuerberater qui ne s'additionnait
+      // plus avec la colonne `MonatAbschlussBrutto`. MESURÉ : brutto 202,51 /
+      // bruttoGerundet 203 donnait `lohn.brutto === 203` ; il vaut 202,51.
+      // Le repli sur `bruttoGerundet` reste — lecture prudente : un appelant
+      // qui n'apporterait QUE l'arrondi garde une photo chiffrée plutôt qu'un
+      // `null` qui effacerait le mois ; on ne lit l'arrondi qu'à défaut d'exact.
+      brutto: summe.brutto != null ? r2(summe.brutto)
+        : (summe.bruttoGerundet != null ? r2(summe.bruttoGerundet) : null),
       // n°240 : ce qui est RETENU et ce qui est VERSÉ. `null` — et non zéro —
       // quand l'appelant fournit un calcul sans retenues : on distingue « rien
       // n'a été retenu » de « on n'a pas regardé ».
@@ -226,8 +245,16 @@ const r2 = (x) => {
  *  faut-il la voir. */
 export function abweichungZumSchnappschuss(snap, lohnRes) {
   if (!snap || !snap.lohn || !lohnRes || !lohnRes.summe) return null;
-  const jetzt = r2(lohnRes.summe.bruttoGerundet != null
-    ? lohnRes.summe.bruttoGerundet : lohnRes.summe.brutto);
+  // 03.09.2026 — WILFRID TRANCHE (Q49, renvoi n°10) : LE MÊME BRUT DES DEUX
+  // CÔTÉS DE LA COMPARAISON. La photo prend `summe.brutto` (voir
+  // `schnappschuss` ci-dessus) ; « aujourd'hui » le prenait arrondi. Deux
+  // autorités pour un seul centime, c'est-à-dire un écart PERMANENT sur tout
+  // mois en `rundung: "euro"` : 202,51 photographié, 203,00 relu, -0,49 €
+  // annoncés à l'écran et au DATEV chaque fois qu'on ouvre le mois. On
+  // compare désormais l'exact à l'exact ; le repli sur l'arrondi est le même
+  // qu'à la photo, et pour la même raison.
+  const jetzt = r2(lohnRes.summe.brutto != null
+    ? lohnRes.summe.brutto : lohnRes.summe.bruttoGerundet);
   // 02.09.2026, les 245 : UNE PHOTO SANS BRUT NE SE COMPARE PAS. `r2(null)`
   // rendait 0, et l'écart annonçait tout le brut d'aujourd'hui comme un
   // mouvement du mois. On ne compare pas ce qu'on ne sait pas — c'est déjà la

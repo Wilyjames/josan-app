@@ -66,6 +66,23 @@
 import { klickText } from "../../gemeinsam.mjs";
 
 const MA = "P-R01-TZ80-OHNE-Z";
+
+// 03.09.2026 — LE 2ᵉ <select> N'EST PAS UNE LOI (règle déjà tenue par la sonde
+// voisine lohn-bord-mois-vide-taux-null, jamais reportée ici). `sels[1]`
+// supposait l'ordre de la barre `.kf-lt-akt` : NachweisTab y pose le
+// Mitarbeiter (l.265), le mois (l.272), puis un champ AZK Vormonat et deux
+// boutons de Bereich (l.275-291) — un champ glissé devant ferait lire le
+// mauvais élément EN SILENCE. On reconnaît le sélecteur de mois à ce qu'il EST :
+// celui dont les options portent des clés `AAAA-MM`.
+// Et l'on TOLÈRE l'option de valeur vide : depuis la garde de monthKey
+// (src/lib/dates.js l.162, banc zeit-datumsautoritaet ④ du 03.09), un Einsatz à
+// date illisible rend "" au lieu de « NaN-NaN », et NachweisTab l.241
+// (`s.add(monthKey(e.date))`) le sème dans cette liste. Un `every` strict
+// ferait rougir la sonde sur la RÉPARATION de l'application.
+// Le geste tient en quatre lignes et se RECOPIE dans chaque `evaluate` : une
+// fonction du module ne franchit pas la frontière du navigateur, et la passer
+// comme une chaîne à `eval` serait pire (la page peut l'interdire) — même
+// raison, mot pour mot, que dans la sonde voisine.
 // 03.09.2026 — BORNE : la liste des mois vient de l'application (un mois par
 // Einsatz). Une boucle sans borne sur des données qui grossissent ferait
 // dépasser le budget de la sonde ; douze mois suffisent à prouver le bord.
@@ -124,8 +141,13 @@ async function waehleMonat(page, monat) {
     const s = [...document.querySelectorAll("section.sec")]
       .find((x) => /STUNDENZETTEL/.test((x.querySelector(".sec-t") || {}).innerText || ""));
     if (!s) return { pose: false, grund: "section STUNDENZETTEL absente", options: null };
-    const monatSel = s.querySelectorAll(".kf-lt-akt select")[1];
-    if (!monatSel) return { pose: false, grund: "aucun <select> de mois", options: null };
+    const monatSel = [...s.querySelectorAll(".kf-lt-akt select")]
+      .find((el) => {
+        const v = [...el.querySelectorAll("option")].map((o) => o.value);
+        return v.some((x) => /^\d{4}-\d{2}$/.test(x))
+          && v.every((x) => x === "" || /^\d{4}-\d{2}$/.test(x));
+      });
+    if (!monatSel) return { pose: false, grund: "aucun <select> de mois (options AAAA-MM)", options: null };
     const options = [...monatSel.querySelectorAll("option")].map((o) => o.value);
     if (!options.includes(m)) return { pose: false, grund: `option ${m} absente`, options };
     const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
@@ -139,9 +161,15 @@ const lireEtatMois = (page) => page.evaluate(() => {
   const s = [...document.querySelectorAll("section.sec")]
     .find((x) => /STUNDENZETTEL/.test((x.querySelector(".sec-t") || {}).innerText || ""));
   if (!s) return null;
-  const sels = s.querySelectorAll(".kf-lt-akt select");
+  const sels = [...s.querySelectorAll(".kf-lt-akt select")];
   const maSel = sels[0];
-  const monatSel = sels[1];
+  // 03.09.2026 — le mois se reconnaît à ses clés `AAAA-MM`, pas à son rang
+  // (voir le commentaire en tête de fichier) ; l'option vide est tolérée.
+  const monatSel = sels.find((el) => {
+    const v = [...el.querySelectorAll("option")].map((o) => o.value);
+    return v.some((x) => /^\d{4}-\d{2}$/.test(x))
+      && v.every((x) => x === "" || /^\d{4}-\d{2}$/.test(x));
+  });
   const options = monatSel ? [...monatSel.querySelectorAll("option")].map((o) => o.value) : null;
   const panel = [...s.querySelectorAll(".ln-panel")].find((p) => /^Lohnkosten$/.test((p.querySelector(".ln-panel-t") || {}).innerText || ""));
   const tr = panel ? [...panel.querySelectorAll("tbody tr")].find((r) => ((r.querySelector("td") || {}).innerText || "").trim() === "Lohnkosten-Gesamt") : null;

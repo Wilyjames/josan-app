@@ -37,6 +37,21 @@
 //  · A13, les DECISIONS : DEBOUT. Dix-huit, nommees dans le banc ; quatre
 //    touchent a une retenue sur salaire et deux sont des helpers prives —
 //    question posee a Wilfrid.
+//
+//  03.09.2026, MATIN — WILFRID TRANCHE : « toutes les corrections », et Q8
+//  pour les deux helpers prives. A13 se retourne : la preuve `it.fails` des
+//  decisions muettes devient une GARDE verte.
+//    · SIX decisions du territoire nomment desormais leur ancien et leur
+//      nouveau statut au journal universel : koordination.todoStatus,
+//      koordination.zielStatus, material.vorschlagEntscheiden,
+//      material.qrEinzelKategorieSetzen, material.rueckgabeEntscheiden,
+//      notation.stellungnahmeStatus.
+//    · Q8 — notifications._setStatus / _setStatusErstmals NE TRACENT PAS :
+//      ce sont deux helpers prives du statut lu/accuse d'une cloche ; la
+//      trace se pose chez leurs appelants publics (bestaetigen, ablehnen).
+//      Les tracer ici ecrirait une ligne de Verlauf par cloche LUE.
+//    · Ce qui reste muet appartient a d'autres agents (dateien, fuhrpark,
+//      lohn, verwaltung) : NOMME dans le banc, jamais arrondi.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
@@ -186,32 +201,81 @@ describe("SPUR · A10 — une suppression sans proces verbal", () => {
 //  A13 · LA TRACE — ce qui DECIDE sans temoin.
 // ------------------------------------------------------------
 describe("SPUR · A13 — une decision sans temoin", () => {
-  // 03.09.2026 — DETTE ENCORE DEBOUT, et desormais NOMMEE au lieu d'etre
-  // comptee. Apres correction du detecteur (antraege.tauschUmsetzen et
-  // statistik.kostenmodellZuruecksetzen etaient des faux positifs de queue de
-  // fichier), il reste DIX-HUIT decisions muettes, toutes verifiees sur la
-  // source, dans leur propre corps :
-  //   dateien.statusSetzen · fuhrpark.fuehrerscheinSetzen ·
-  //   fuhrpark.panneStatusSetzen · koordination.todoStatus ·
-  //   koordination.zielStatus · kraftstoff.belegPruefen ·
-  //   kraftstoff.lohnabzugBestaetigen · kraftstoff.lohnabzugAblehnen ·
-  //   kraftstoff.aufrechnungFreischalten · lohn.konfigSetzen ·
-  //   material.vorschlagEntscheiden · material.qrEinzelKategorieSetzen ·
-  //   material.rueckgabeEntscheiden · notation.stellungnahmeStatus ·
-  //   notifications._setStatus · notifications._setStatusErstmals ·
-  //   verwaltung.medizinischOeffnen · verwaltung.funktionenSetzen.
-  // QUATRE d'entre elles touchent a l'ARGENT (belegPruefen, lohnabzug-
-  // Bestaetigen, lohnabzugAblehnen, aufrechnungFreischalten : une retenue sur
-  // salaire) et DEUX sont les helpers PRIVES du statut lu/accuse d'une
-  // notification (`_setStatus`, `_setStatusErstmals`) — le n°158 tranche pour
-  // eux que la trace se pose chez leurs appelants, pas chez eux ; les tracer
-  // ici ecrirait une ligne de Verlauf par cloche LUE. Question posee a
-  // Wilfrid le 03.09 ; tant qu'elle n'est pas tranchee, la preuve reste.
-  it.fails("DEFAUT — des DECISIONS (fermer un mois, trancher une faute, arreter un modele de couts) sont muettes", () => {
-    const entscheidet = platt().filter((n) =>
-      /(entscheiden|schliessen|oeffnen|pruefen|freigeb|freischalt|ablehn|bestaetig|status|setzen|Setzen)/i
-        .test(n.split(".")[1]));
-    expect(entscheidet, `decisions muettes : ${entscheidet.join(", ")}`).toEqual([]);
+  // 03.09.2026 — WILFRID TRANCHE : « toutes les questions ont comme reponse ta
+  // recommandation », et Q8 pour les deux helpers prives. La dette du 02.09
+  // etait de DIX-HUIT decisions muettes, toutes verifiees sur la source, dans
+  // leur propre corps. Ce qui en reste et pourquoi :
+  //
+  //  · REPARE ce matin par l'agent « spur-entscheidungen » — SIX decisions
+  //    nomment desormais leur ancien et leur nouveau statut au journal
+  //    UNIVERSEL : koordination.todoStatus · koordination.zielStatus ·
+  //    material.vorschlagEntscheiden · material.qrEinzelKategorieSetzen ·
+  //    material.rueckgabeEntscheiden · notation.stellungnahmeStatus.
+  //  · REPARE le meme matin par l'agent « kraftstoff » — les QUATRE decisions
+  //    d'ARGENT (belegPruefen, lohnabzugBestaetigen, lohnabzugAblehnen,
+  //    aufrechnungFreischalten : une retenue sur salaire) ; l'agent
+  //    « abschluss » a rendu schliessen/oeffnen.
+  //  · EXCLUS PAR Q8, et pour toujours — notifications._setStatus et
+  //    notifications._setStatusErstmals sont les deux helpers PRIVES du
+  //    statut lu/accuse d'une cloche (souligne en tete = hors surface).
+  //    Wilfrid tranche : ILS NE TRACENT PAS ; la trace se pose chez leurs
+  //    appelants (bestaetigen, ablehnen). Les tracer ici ecrirait une ligne
+  //    de Verlauf par cloche LUE — le journal deviendrait illisible, donc
+  //    inutile, exactement le contraire de ce que le n°158 protege.
+  //  · HORS TERRITOIRE, encore muets au passage de cet agent et NOMMES ici
+  //    plutot que caches (I12) : dateien.statusSetzen ·
+  //    fuhrpark.fuehrerscheinSetzen · fuhrpark.panneStatusSetzen ·
+  //    lohn.konfigSetzen · verwaltung.medizinischOeffnen ·
+  //    verwaltung.funktionenSetzen. Chacun appartient a l'agent de son
+  //    module, qui vide sa ligne ; la garde ci-dessous rougit des qu'une
+  //    decision muette apparait AILLEURS que dans cette liste.
+  const Q8_PRIVATE_HELFER = ["notifications._setStatus", "notifications._setStatusErstmals"];
+  const NOCH_OFFEN_ANDERE_AGENTEN = ["dateien.statusSetzen",
+    "fuhrpark.fuehrerscheinSetzen", "fuhrpark.panneStatusSetzen",
+    "lohn.konfigSetzen", "verwaltung.medizinischOeffnen", "verwaltung.funktionenSetzen"];
+  const entscheidungen = () => platt().filter((n) =>
+    /(entscheiden|schliessen|oeffnen|pruefen|freigeb|freischalt|ablehn|bestaetig|status|setzen|Setzen)/i
+      .test(n.split(".")[1]));
+
+  it("REPARE — les SIX decisions de koordination, material et notation nomment leur ancien et leur nouveau statut", () => {
+    const meine = entscheidungen().filter((n) =>
+      ["koordination", "material", "notation"].includes(n.split(".")[0]));
+    expect(meine, `decisions muettes dans le territoire : ${meine.join(", ")}`).toEqual([]);
+  });
+
+  it("GARDE — aucune decision muette hors la liste NOMMEE (Q8 + les modules des autres agents)", () => {
+    const ausnahmen = new Set([...Q8_PRIVATE_HELFER, ...NOCH_OFFEN_ANDERE_AGENTEN]);
+    const uebrig = entscheidungen().filter((n) => !ausnahmen.has(n));
+    expect(uebrig, `decisions muettes non declarees : ${uebrig.join(", ")}`).toEqual([]);
+  });
+
+  // Q8 se PROUVE, elle ne se declare pas. L'exclusion ne tient que si les deux
+  // noms sont VRAIMENT des helpers prives — sinon on aurait exempte une porte
+  // publique de la regle n°158, ce qui serait cacher une decision au lieu de
+  // la tracer. Mesure : ils existent sous ce nom, ils ne sont PAS sur la
+  // facade exportee, et les portes publiques qui decident a leur place
+  // (bestaetigen, ablehnen) existent bien.
+  //
+  // Ce banc ne dit PAS que la trace est deja posee chez ces appelants — au
+  // passage de cet agent (03.09, matin) elle ne l'est pas encore, et
+  // notifications/ n'est pas son territoire. Q8 dit OU elle doit aller ;
+  // l'agent « notifications » la pose. C'est ecrit ici pour que personne ne
+  // lise ce vert comme une quittance.
+  it("Q8 — _setStatus et _setStatusErstmals sont bien PRIVES : hors surface, donc hors regle", () => {
+    const SRC = NETT(readFileSync(`${MODULE_DIR}notifications/repository.js`, "utf8"));
+    for (const h of ["_setStatus", "_setStatusErstmals"]) {
+      expect(SRC, `${h} n'existe plus sous ce nom`).toContain(`async ${h}(`);
+      // La facade exportee est la SURFACE du module : ce qui n'y figure pas
+      // n'est appelable par aucun ecran.
+      const facade = SRC.slice(SRC.indexOf("export const notificationsRepository = {"));
+      expect(facade, `${h} est expose par la facade — ce n'est plus un helper prive`)
+        .not.toContain(`${h}(`);
+    }
+    // Les deux portes PUBLIQUES qui decident a leur place existent : c'est
+    // chez elles, dit Q8, que la trace se pose.
+    for (const oeffentlich of ["bestaetigen", "ablehnen"])
+      expect(SRC, `notifications.${oeffentlich} a disparu`)
+        .toMatch(new RegExp(`^ {2}async ${oeffentlich}\\(`, "m"));
   });
 
   // 02.09.2026 — decision de Wilfrid, les 245 : REPARE. Le module tenait un

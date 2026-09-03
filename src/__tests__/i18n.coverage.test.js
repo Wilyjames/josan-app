@@ -66,12 +66,24 @@ const GATE_SCHULD_TEXTE = [
 ];
 // Seize cles de tt() propres a cet ecran qu'`i18n.auto.js` ne porte dans AUCUNE
 // des cinq langues. Plafond mesure le 02.09.2026 : il ne doit jamais remonter.
+//
+// 03.09.2026 — WILFRID TRANCHE (Q24) : LE PLAFOND COMPTE CE QUI EST DU.
+// La liste etait vide, et elle disait vrai : les seize phrases de l ecran de
+// connexion sont traduites en en, tr, pl et ro (src/i18n.auto.js, posees par la
+// session apres la vague des 42 agents). Mais TROIS phrases d erreur de
+// AuthGate.jsx vivaient hors de tt() — 429, compte non active, service coupe —
+// et une dette cachee hors du traducteur est une dette que le plafond ne compte
+// pas. Elles sont entrees dans tt() ce jour (AuthGate.jsx, anmeldeFehlerText) :
+// le plafond monte donc de 0 a 3, et les trois clefs sont NOMMEES ici, jamais
+// pardonnees en bloc. Fait mesure : ces trois clefs n existent dans AUCUNE des
+// cinq langues tant que la session ne les a pas posees dans i18n.auto.js.
+// Le plafond RETOMBE A ZERO des que la session aura pose les traductions —
+// aucune de ces trois clefs n a le droit de rester ici une fois payee (le banc
+// agenten-r23 ⑤bis rougit sur-le-champ si l une d elles y survit).
 const GATE_SCHULD_KEYS = [
-  // 03.09.2026 — DETTE PAYEE, LISTE VIDE. Les seize phrases de l ecran de
-  // connexion sont traduites en en, tr, pl et ro (src/i18n.auto.js, posees par la
-  // session apres la vague des 42 agents). La liste reste ici, vide : elle est le
-  // plafond, et un plafond a zero est le seul qui ne puisse plus servir de
-  // droit de tirage. Une phrase muette de plus fait rougir le banc sur-le-champ.
+  // 03.09.2026 (Q24, Wilfrid) : les trois phrases d erreur sont entrees dans tt()
+  // et la session a pose leurs cinq traductions. Dette payee, liste VIDE — le
+  // plafond compte ce qui est DU, et il retombe a zero des que c est paye.
 ];
 function fichiersJsx(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -132,8 +144,13 @@ describe("couverture i18n globale Mitarbeiter + Disposition", () => {
   });
 
   it("la dette nommée de l'écran d'accueil ne peut que rétrécir", () => {
-    expect(GATE_SCHULD_KEYS.length, "plafond du 02.09.2026 : 16 clés dues, jamais une de plus")
-      .toBeLessThanOrEqual(16);
+    // 03.09.2026 — WILFRID TRANCHE (Q24) : le plafond descend de 16 à 3. Seize
+    // clés ont été payées, donc seize places se ferment derrière elles ; trois
+    // phrases d'erreur sont entrées dans tt() et sont NOMMÉES ci-dessus, le
+    // temps que la session pose leurs traductions. Un plafond qui ne suit pas
+    // la dette redevient un droit de tirage.
+    expect(GATE_SCHULD_KEYS.length, "03.09 : la dette de l'écran d'accueil est payée, le plafond vaut zéro")
+      .toBeLessThanOrEqual(0);
     // 03.09.2026 — le plafond des textes JSX descend de 4 a 2 : deux dettes
     // payees (R23 · A8 ④), donc deux places qui se ferment derriere elles.
     expect(GATE_SCHULD_TEXTE.length, "plafond du 03.09.2026 : 2 textes JSX hors tt(), jamais un de plus")

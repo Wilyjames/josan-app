@@ -1,13 +1,13 @@
 {
-  "joue_le": "2026-09-03T02:00:23.899Z",
-  "verdikt": "ROT",
+  "joue_le": "2026-09-03T06:13:56.400Z",
+  "verdikt": "REFERENZ_EVOLUTION",
   "gruende": [
-    "1 migration(s) du depot JAMAIS appliquee(s) en base : 20260903031700"
+    "empreinte changee, expliquee par 4 migration(s) nouvelle(s) du depot : 20260903031700, 20260903090000, 20260903091000, 20260903092000"
   ],
-  "migrationen_depot": 54,
-  "migrationen_basis": 53,
+  "migrationen_depot": 57,
+  "migrationen_basis": 57,
   "dateien_missgestaltet": [],
-  "abdruck": "6e27776a48da270dcdb5829d24adde5862cc4fc6fae780dfda283190dc65321a",
+  "abdruck": "e1334423811b0fb8b7cb1d3cf8212f6fc14ba7626b1f15336733c9329544e085",
   "grants": 552,
   "rls": 74,
   "policies": 128

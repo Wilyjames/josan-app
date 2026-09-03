@@ -24,24 +24,53 @@
 //  moteur, c'est un fantome.
 //
 //  03.09 (nuit) — CE QUE LA CAMPAGNE DES AGENTS CHANGE ICI. 32 agents de
-//  mesure ont depose 245 defauts (73 graves, registre K-1452..K-1524 ;
-//  dossier des regles K-1525 clos par K-1542, toutes recommandations
-//  retenues), 45 agents de reparation en ont repare la quasi-totalite
-//  (docs/AUTOPILOT/V10/AGENTEN-BILAN-2026-09-02.md). Trois consequences
-//  pour la ronde :
+//  mesure ont depose 245 defauts (112 graves : 73 CONFIRMES par refutateur,
+//  39 refutes ; 133 moyens/bas), registre K-1452..K-1524 ; dossier des 59
+//  regles K-1525 clos par K-1542, toutes recommandations retenues. Puis 45
+//  agents de reparation : 194 reparees, 37 REFUSEES (scenario sans
+//  producteur — la preuve devient un test SAIN), 32 renvoyees. Puis 42
+//  agents, un par banc : 146 preuves de plus reparees, 39 rendues SAINES,
+//  13 laissees debout, 31 questions posees a Wilfrid. Au registre, 69 des 73
+//  clefs de campagne sont FERMEES ; QUATRE restent ouvertes — K-1462, K-1463
+//  (Verlauf absent : cloture/reouverture d'un mois de paie, notation), K-1468,
+//  K-1469 (Urlaub corrige sans humain ni trace, ecran qui promet avant de
+//  savoir). Sources : docs/AUTOPILOT/V10/AGENTEN-BILAN-2026-09-02.md,
+//  AGENTEN-REPARATION-2026-09-02.md, AGENTEN-98-PREUVES-2026-09-03.md,
+//  AGENTEN-V10-NACHT-2026-09-03.md. Quatre consequences pour la ronde :
 //   · un defaut d'agent se prouve par `it.fails(...)` — le banc PASSE tant
 //     que le defaut vit et se RETOURNE en `it(...)` a la reparation. Les
 //     « expected fail » d'une suite NE SONT PAS des rouges. La ronde ne lit
 //     aucun bilan vitest (c'est la Porte qui le fait, porte.mjs/vitestBilanz)
 //     et elle ne doit jamais se mettre a en lire un sans compter ces
 //     passes-la comme des passes ;
-//   · la suite pese ~770 fichiers / ~10 700 tests, 6 a 10 minutes : tout
-//     filet pose au-dessus de la Porte se tare sur CE temps, jamais sur une
-//     suite de deux minutes (voir PORTE_FILET_MIN plus bas) ;
-//   · la garde des migrations (couloir C) compte 53 migrations depuis les
-//     deux posees le 02.09 (droit d'ecrire state:verwaltung, Einsatzleitung
-//     lit la paie) : un ecart n'est pas une panne de l'outil, c'est un
-//     constat, et il se depose comme tel.
+//   · LA SUITE A CHANGE DE TAILLE ET DE FORME (mesure du 03.09, apres la
+//     vague des 42) : 772 fichiers, 10 789 tests verts, et seulement 11
+//     « expected fail » — c'etaient 98 avant cette vague, 469 le 02.09. La
+//     duree n'a plus une valeur mais deux : 2 a 3 minutes machine libre, 6 a
+//     10 minutes sous charge. Tout filet pose au-dessus de la Porte se tare
+//     sur le PIRE des deux, jamais sur le meilleur — c'est sous charge que la
+//     ronde tourne (voir PORTE_FILET_MIN plus bas) ;
+//   · LA BASE A BOUGE (03.09, 04h) : la garde des migrations (couloir C) est
+//     VERTE a 54 migrations — c'etaient 53 apres les deux du 02.09 (droit
+//     d'ecrire state:verwaltung, Einsatzleitung lit la paie). La 54e est
+//     20260903031700_rolle_aus_drole_drei_profile.sql, APPLIQUEE en
+//     production : elle rend a public.rolle_aus_drole les trois profils
+//     perdus (unterkunft, fahrgemeinschaft, projektmanager), qui obtiennent
+//     enfin leur claim user_role. Empreinte des droits : 6e27776a48da. Un
+//     ecart n'est pas une panne de l'outil, c'est un constat, et il se depose
+//     comme tel ;
+//   · CE QUI N'EST PAS UN ROUGE (03.09) — LA CLASSIFICATION AVANT L'ACCUSATION.
+//     TRENTE ET UNE regles sont OUVERTES et attendent Wilfrid
+//     (AGENTEN-98-PREUVES-2026-09-03.md, section « Ce qui attend une
+//     decision »), et les trois profils rendus par la 54e migration ont un
+//     role mais ZERO permission — role_permissions ne les connait pas,
+//     authorize() leur rend encore faux : c'est la question Q13, pas un
+//     defaut a mesurer. Or le couloir A depose au registre TOUT verdict de
+//     sonde qui n'est ni VERT ni UEBERSPRUNGEN, et schirm.mjs n'en connait
+//     pas d'autre : le tri « en attente de decision » ne peut donc se faire
+//     que CHEZ LA SONDE, en amont, jamais ici. Une sonde qui mesure un de ces
+//     31 points sans le dire fait naitre ici un constat rouge sur une app
+//     saine — et une clef ouverte a tort coute un tick de jugement par nuit.
 // ============================================================
 
 import { spawn } from "node:child_process";
@@ -300,9 +329,20 @@ async function couloirC() {
     } else {
       log("C: pas d'instantane (schnappschuss.json) — Vigile et Confronteur sautes, avec motif");
     }
+    // 03.09 (adaptation) : LE DOCKET SE JOUAIT DEUX FOIS PAR TOUR. Il est dans
+    // la liste ci-dessus (budget 15 min) ET relance juste apres pour etre LU
+    // (budget par defaut, 20 min) : deux lectures du Wortlaut et du registre
+    // des jugements toutes les 30 min, et surtout DEUX VERITES possibles —
+    // la clef `outil|docket` se fermait sur la premiere course pendant que la
+    // seconde, seule lue, pouvait dire autre chose. Une seule course, sa
+    // sortie gardee, lue plus bas. Sous STOP la boucle rompt : `docketLauf`
+    // reste nul et le depouillement est saute avec son motif, plutot que de
+    // lancer un outil de plus sur une ronde qui s'eteint.
+    let docketLauf = null;
     for (const [nom, args] of outils) {
       if (stopGesetzt()) break;
       const r = await werkzeug(nom, args, 15);
+      if (nom === "docket") docketLauf = r;
       if (!r.ok) {
         log(`C: ${nom} ROUGE (exit ${r.code})`);
         try { lege("C", { schluessel: `outil|${nom}`, was: `l'outil ${nom} sort rouge (exit ${r.code})`, queue: r.ausgabe.slice(-600) }); }
@@ -315,9 +355,10 @@ async function couloirC() {
         } catch (e) { log(`C: cloture impossible — ${e.message}`); }
       }
     }
-    // Le docket du Juge : chaque prediction echue devient un constat.
-    const richter = await werkzeug("docket", ["scripts/v10/richter/richter.mjs"]);
-    for (const ligne of richter.ausgabe.split("\n").filter((l) => l.includes("a juger :"))) {
+    // Le docket du Juge : chaque prediction echue devient un constat. Sa
+    // sortie est celle de la course unique faite dans la boucle ci-dessus.
+    if (!docketLauf) log("C: docket non depouille — la course n'a pas eu lieu (STOP pendant le tour)");
+    for (const ligne of (docketLauf ? docketLauf.ausgabe : "").split("\n").filter((l) => l.includes("a juger :"))) {
       const m = ligne.match(/\((\d+)\).*echue le (\d{4}-\d{2}-\d{2})/);
       // 03.09 : le catch etait MUET (« deja depose ») — il avalait aussi bien
       // un doublon qu'un registre en panne. Un depot rate se dit.
@@ -358,7 +399,9 @@ async function couloirD() {
 // ---------- La Porte, toutes les deux heures ----------
 // 03.09 : LE FILET ETAIT PLUS COURT QUE LA MARCHE. La ronde abattait la Porte
 // a 30 min. Or porte.mjs se tare sur la suite telle qu'elle est ce soir
-// (~770 fichiers / ~10 700 tests, 6 a 10 min mesurees) : ZEITBUDGET_MIN = 20
+// (772 fichiers / 10 789 tests ; 2 a 3 min machine libre, mais 6 a 10 min
+// SOUS CHARGE — et une Porte de cadence tourne pendant que quatre couloirs
+// mesurent, donc c'est le second chiffre qui commande) : ZEITBUDGET_MIN = 20
 // PAR MARCHE, et son propre en-tete le dit — « P1 + P2 au pire font deja
 // 19 min, une reprise de P2 passe la borne de 30 min de la ronde ». Le filet
 // abattait donc une Porte SAINE au milieu d'un deploiement, en laissant MESS

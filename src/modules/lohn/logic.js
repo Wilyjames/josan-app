@@ -616,19 +616,81 @@ export function mitAbzuegen(res, jeMa) {
   // s'ADDITIONNENT au repli (deux Anträge, ou une avance + un carburant) —
   // aucun euro ne se perd et aucun ne se compte deux fois.
   const jeSchluessel = new Map();
+  // Le nom TEL QU'IL A ÉTÉ ÉCRIT à la porte de la coupe (Antrag / Kraftstoff) :
+  // la clé INDEXE, elle ne NOMME pas (n°321). Le registre `sd` n'est pas ici —
+  // on n'invente donc aucun nom, on répète celui qui a signé la retenue.
+  const namensRoh = new Map();
   for (const [n, betrag] of map) {
     const k = namensSchluessel(n);
     jeSchluessel.set(k, rund2((jeSchluessel.get(k) || 0) + (+betrag || 0)));
+    if (!namensRoh.has(k)) namensRoh.set(k, String(n == null ? "" : n).trim());
   }
   const abzugFuer = (A) => rund2(jeSchluessel.get(namensSchluessel(A && A.name)) || 0);
   const rows = res.rows.map((A) => ({ ...A, ...zeile(A, abzugFuer(A)) }));
+  // ============================================================
+  //  03.09.2026 — WILFRID TRANCHE (Q11) : LE MOIS SANS HEURES MAIS AVEC UNE
+  //  COUPE OUVRE SA LIGNE — BRUTTO 0,00 € ET AUSZAHLUNG NÉGATIVE.
+  //
+  //  `berechneLohnMonat` n'ouvre une ligne que pour qui a un Einsatz zählend
+  //  ou une catégorie payée. Un homme qui ne travaille pas du mois — arrêt
+  //  long, fin de contrat, entrée en cours d'année — n'a donc AUCUNE ligne, et
+  //  cette fonction ne faisait que `res.rows.map(...)` : la tranche de
+  //  Vorschuss coupée ce mois-là (§7 du module Anträge — « une coupe partielle
+  //  ne solde pas l'engagement », la dette s'étale sur les mois SUIVANTS)
+  //  n'avait aucune ligne où se poser. Elle disparaissait de l'écran, du CSV du
+  //  mois ET du fichier DATEV — pendant que l'Antrag, lui, la comptait comme
+  //  RECOUVRÉE. De l'argent retiré à un homme, absent du fichier comptable.
+  //
+  //  Le Mitarbeiter-Verlauf a reçu la même réparation ce matin (banc
+  //  lohnkern-abzug-ohne-zeile : `maVerlauf` + `abzugMonate`). Voici la MÊME
+  //  règle pour le Lohn-Monat — la porte que lit le Steuerberater.
+  //
+  //  MESURE (banc agenten-lohnkern-monat-ohne-stunden) : Max Mustermann,
+  //  aucun Einsatz en septembre, 300,00 € coupés — la ligne sort à
+  //  Brutto 0,00 € · Abzüge 300,00 € · Auszahlung −300,00 €, et le DATEV écrit
+  //  sa Lohnart 2000 à −300,00 €.
+  //
+  //  CE QUI NE CHANGE PAS : la ligne 1000 (Grundlohn) à zéro ne s'écrit
+  //  toujours pas — `datevZeilen` ne l'ouvre que si `A.count || Stunden ||
+  //  Betrag`, « un fichier relu ne porte pas de bruit ». Ce sont la ligne 2000
+  //  et la ligne de synthèse qui portent la coupe. Et une retenue de 0,00 €
+  //  n'ouvre rien : on n'invente pas un homme pour un montant qui n'existe pas.
+  // ============================================================
+  const bekannt = new Set(res.rows.map((A) => namensSchluessel(A && A.name)));
+  let neueZeilen = 0;
+  for (const [k, betrag] of jeSchluessel) {
+    if (bekannt.has(k) || !betrag) continue;
+    // La ligne a EXACTEMENT la forme d'une ligne de `berechneLohnMonat` : tout
+    // lecteur (écran, PDF, Excel, CSV, DATEV) la traverse sans savoir qu'elle
+    // n'a pas d'Einsatz. `maId` reste null — le registre n'est pas ici ; les
+    // portes d'export retrouvent Personalnummer et Steuerklasse par le nom.
+    const leer = {
+      name: namensRoh.get(k) || k, maId: null,
+      count: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0,
+      ohneSatz: 0, ausfallMin: 0, istCount: 0, zuschlaege: {}, rows: [],
+      katStunden: 0, katBetrag: 0, katJe: {}, einsatzStd: 0,
+      bruttoGerundet: rundeBetrag(0, modus),
+      // Dit POURQUOI ce Brutto vaut zéro : la ligne n'existe que parce qu'on a
+      // coupé de l'argent — pas parce que l'homme aurait travaillé zéro heure.
+      ohneEinsatz: true,
+    };
+    rows.push({ ...leer, ...zeile(leer, rund2(betrag)) });
+    neueZeilen += 1;
+  }
+  // Même ordre que `berechneLohnMonat` : la ligne ouverte ici se range PARMI
+  // les autres, elle ne se pose pas en annexe à la fin du fichier.
+  if (neueZeilen) rows.sort((a, b) => String(a.name).localeCompare(String(b.name), "de"));
   const summeAbz = rund2(rows.reduce((s, A) => s + A.abzuege, 0));
   // Une seule autorité par centime : le total à virer est la SOMME des
   // virements, jamais un second arrondi du total.
   const summeAus = rund2(rows.reduce((s, A) => s + A.auszahlung, 0));
   return {
     ...res, rows,
+    // Q11 : la somme décrit les lignes qu'elle résume — un homme entré par la
+    // seule porte de la retenue compte dans `mitarbeiter`, sinon le pied du
+    // tableau annoncerait moins de personnes que le fichier n'en porte.
     summe: { ...res.summe, abzuege: summeAbz, auszahlung: summeAus,
+      mitarbeiter: (+(res.summe && res.summe.mitarbeiter) || 0) + neueZeilen,
       rundung: rund2(rows.reduce((s, A) => s + A.rundung, 0)) },
   };
 }

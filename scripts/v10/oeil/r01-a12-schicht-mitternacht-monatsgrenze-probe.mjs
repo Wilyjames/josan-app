@@ -39,6 +39,45 @@
 //  de role (coffre DPAPI) — memes mecanismes deja prouves fiables par
 //  K-0155-K-0158/K-0168-K-0169 (A7, le sous-bord 401).
 //
+//  ---- ADAPTATION DU 03.09.2026 (tick oeil-zeit), APRES LA NUIT ----
+//  Trois faits de l'app d'aujourd'hui que cet instrument ignorait :
+//
+//  (A) GRAVE — LA SONDE LISAIT LA MAUVAISE COLONNE, ET RENDAIT DONC
+//      TOUJOURS « rien au bord du mois ». Le tableau journalier du
+//      Nachweis (src/modules/lohn/components/NachweisTab.jsx l.340-348)
+//      commence par `z.tagKurz` (« Mo », « Di ») ; LA DATE est la
+//      colonne SUIVANTE, ecrite « 31.08. ». Chercher « 31. » dans
+//      `l[0]` ne peut jamais correspondre :
+//      `ligne_du_bord_dans_le_mois_du_semis` valait null quoi que porte
+//      l'ecran, et `mois_suivant_porte_une_ligne_le_01` valait false
+//      meme si le 01 y etait. Un VERT faux, exactement sur le fait que
+//      ce tick existe pour mesurer. La date se lit desormais dans la
+//      colonne DATUM (index 1), et la sonde DIT quelle colonne elle a
+//      lue (`colonne_date_lue`) au lieu de le supposer.
+//
+//  (B) LE MOIS SANS DATE LISIBLE N'EST PLUS « NaN-NaN ». Depuis cette
+//      nuit `monthKey` rend "" (et non « NaN-NaN ») et `monthLabel`
+//      rend "" (et non « Invalid Date ») quand la date est illisible
+//      (src/lib/dates.js, banc zeit-datumsautoritaet ④/⑤). Or la barre
+//      des mois du Stundenzettel se fabrique par
+//      `s.add(monthKey(e.date))` (NachweisTab.jsx l.240-242) : un
+//      Einsatz a la date cassee y pose maintenant une entree VIDE, sans
+//      nom, au lieu d'un « Invalid Date » voyant. La sonde la NOMME
+//      (`mois_sans_date_lisible`) — elle ne la juge pas : « un Einsatz
+//      dont la date est illisible doit-il rester INVISIBLE ou
+//      apparaitre dans Lohn ▸ Klaerung avec la mention Datum unlesbar ? »
+//      est une des 31 questions OUVERTES posees a Wilfrid
+//      (zeit-datumsautoritaet). Le vieux test /NaN|undefined/ reste, en
+//      SENTINELLE de regression : s'il repond vrai, la garde de cette
+//      nuit a saute.
+//
+//  (C) LA SEMAINE SE CHOISISSAIT PAR UN MORCEAU DE TEXTE FLOTTANT.
+//      `weekLabel` s'ecrit « KW 36 · 31.08-06.09.26 » (dates.js) : le
+//      libelle « 31.08 » du lundi vise apparait AUSSI comme FIN de la
+//      semaine precedente (« 25.08-31.08.26 »). Selon l'ordre des
+//      options, la sonde pouvait semer dans la semaine d'AVANT. Le
+//      lundi s'ancre desormais au DEBUT de la plage (« · 31.08- »).
+//
 //  Usage : node scripts/v10/oeil/r01-a12-schicht-mitternacht-monatsgrenze-probe.mjs [capture.jpeg]
 // ============================================================
 import puppeteer from "puppeteer-core";
@@ -161,11 +200,19 @@ async function verlauf(page) {
     // 03.09.2026 — le libellé cherché descend de l'horloge (WOCHE_LABEL), il
     // n'est plus écrit en dur ; et l'échec NOMME les semaines vues au lieu de
     // rendre un `false` muet (leçon du mois : une sonde aveugle accuse l'app).
+    //
+    // 03.09.2026 (tick oeil-zeit, point C) — L'ANCRE, PAS LE MORCEAU. Une
+    // option porte `weekLabel` = « KW 36 · 31.08-06.09.26 » : chercher
+    // « 31.08 » n'importe où dans ce texte attrape AUSSI la semaine
+    // PRÉCÉDENTE, qui FINIT le 31.08 (« KW 35 · 25.08-31.08.26 »). Le lundi
+    // est le DÉBUT de la plage : on l'ancre sur « · JJ.MM- ».
     const semaine = await page.evaluate((label) => {
       const sel = document.querySelector(".wp select");
       if (!sel) return { ok: false, motif: "aucun sélecteur de semaine (.wp select)", vues: [] };
       const vues = [...sel.options].map((o) => o.textContent.trim());
-      const opt = [...sel.options].find((o) => o.textContent.includes(label));
+      const debutDePlage = new RegExp("·\\s*" + label.replace(".", "\\.") + "-");
+      const opt = [...sel.options].find((o) => debutDePlage.test(o.textContent))
+        || [...sel.options].find((o) => o.textContent.includes(label));
       if (!opt) return { ok: false, motif: "semaine absente de la barre", vues };
       const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
       setter.call(sel, opt.value);
@@ -371,17 +418,31 @@ async function verlauf(page) {
     const lireJournalier = (monatCible) => page.evaluate((monatCible) => {
       const s = [...document.querySelectorAll("section.sec")].find((x) => /STUNDENZETTEL/.test((x.querySelector(".sec-t") || {}).innerText || ""));
       if (!s) return { options: [], gesetzt: false, affiche: null, motif: "section STUNDENZETTEL absente" };
+      // sels[0] = Mitarbeiter, sels[1] = Monat (NachweisTab.jsx l.265/271).
       const sels = s.querySelectorAll(".kf-lt-akt select");
       const monatSel = sels[1];
       const options = monatSel ? [...monatSel.querySelectorAll("option")].map((o) => o.value) : [];
-      if (!monatSel) return { options, gesetzt: false, affiche: null, motif: "sélecteur de mois absent" };
+      // 03.09.2026 (tick oeil-zeit, point B) — L'ENTRÉE SANS NOM. La barre des
+      // mois se fabrique par `s.add(monthKey(e.date))` (NachweisTab.jsx
+      // l.240-242). Depuis cette nuit `monthKey` rend "" pour une date
+      // illisible (avant : « NaN-NaN ») et `monthLabel("")` rend "" (avant :
+      // « Invalid Date ») : le seau des Einsätze sans date lisible est
+      // toujours là, mais il est devenu MUET — une option vide, sans
+      // étiquette. On la NOMME, on ne la juge pas (question ouverte
+      // `zeit-datumsautoritaet` : invisible, ou visible dans Lohn ▸ Klärung ?).
+      const sansDate = monatSel
+        ? [...monatSel.querySelectorAll("option")]
+          .filter((o) => !/^\d{4}-\d{2}$/.test(String(o.value || "").trim()))
+          .map((o) => ({ value: o.value, texte: (o.textContent || "").trim() }))
+        : [];
+      if (!monatSel) return { options, sansDate, gesetzt: false, affiche: null, motif: "sélecteur de mois absent" };
       if (!options.includes(monatCible)) {
-        return { options, gesetzt: false, affiche: monatSel.value, motif: "mois absent du sélecteur" };
+        return { options, sansDate, gesetzt: false, affiche: monatSel.value, motif: "mois absent du sélecteur" };
       }
       const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
       setter.call(monatSel, monatCible);
       monatSel.dispatchEvent(new Event("change", { bubbles: true }));
-      return { options, gesetzt: monatSel.value === monatCible, affiche: monatSel.value, motif: null };
+      return { options, sansDate, gesetzt: monatSel.value === monatCible, affiche: monatSel.value, motif: null };
     }, monatCible);
 
     const aoutInfo = await lireJournalier(MONAT_A);
@@ -400,8 +461,18 @@ async function verlauf(page) {
         const th = t.querySelector("thead th");
         return th && th.innerText.trim().toUpperCase() === "TAG";
       });
+      // 03.09.2026 (tick oeil-zeit, point A) — LA COLONNE DE LA DATE SE
+      // CHERCHE PAR SON EN-TÊTE, jamais par un index deviné. L'en-tête du
+      // tableau journalier (NachweisTab.jsx l.341) est
+      // « Tag | Datum | als | von | bis | … » : la première colonne porte
+      // `z.tagKurz` (« Mo », « Di »), la DATE (« 31.08. ») est la deuxième.
+      // La sonde cherchait « 31. » dans la première — elle ne pouvait jamais
+      // trouver, et rendait un faux « rien au bord du mois ».
+      const entetes = journalier ? [...journalier.querySelectorAll("thead th")].map((th) => th.innerText.trim()) : [];
+      let colDate = entetes.findIndex((h) => /^datum$/i.test(h));
+      if (colDate < 0) colDate = entetes.length > 1 ? 1 : 0;
       const lignes = journalier ? [...journalier.querySelectorAll("tbody tr")].map((r) => [...r.querySelectorAll("td")].map((td) => td.innerText.trim())) : null;
-      return { gesamt, lignes };
+      return { gesamt, lignes, entetes, colDate };
     });
 
     const aoutTableau = await lireTableauEtGesamt();

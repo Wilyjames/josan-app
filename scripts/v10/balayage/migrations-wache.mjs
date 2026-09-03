@@ -25,28 +25,51 @@
 //  DÉRIVE (un réglage changé à la console, un droit rouvert à la main) :
 //  sortie rouge, la ronde dépose le constat, la série juge. La leçon
 //  n371 en mécanisme : plus jamais neuf jours d'angle mort.
+//  TROISIÈME CAS, appris le 03.09 d'une migration réelle : une migration
+//  peut être appliquée SANS bouger l'empreinte (elle ne touche qu'un corps
+//  de fonction et des lignes). La liste de la référence prend alors du
+//  retard en silence — verdict REFERENZ_NACHTRAG : elle se rattrape, sans
+//  rouge, pour qu'aucune migration déjà posée ne reste disponible demain
+//  comme excuse à une vraie dérive.
 //
-//  OÙ EN EST LA GARDE (mise à jour du 03.09.2026 — l'en-tête ne disait
-//  encore aucun chiffre, et un en-tête qui raconte un état disparu se
-//  met à jour, jamais ne s'efface) :
-//   · le dépôt porte 53 migrations. Les deux dernières ont été posées le
-//     02.09 par le frère de cette garde, scripts/v10/balayage/
-//     migration-anwenden.mjs (l'outil qui APPLIQUE une migration nommée,
-//     né le 02.09 pour que plus aucun script jetable ne touche la base) :
-//     20260902180000_n403_suite_schreibrecht (droit d'écrire
-//     state:verwaltung) et 20260902190000_q23_lohn_lesen_einsatzleitung
-//     (l'Einsatzleitung LIT la paie sans l'écrire) ;
-//   · la référence a donc été RE-POSÉE le 02.09 à 17:12 UTC avec le motif
-//     REFERENZ_EVOLUTION — 53 migrations, 552 GRANTs, 74 tables sous RLS,
-//     128 policies — et le dernier tour, 02.09 à 23:35 UTC, est VERT.
-//   · la nuit du 02→03.09, 45 agents de réparation ont travaillé HORS de
-//     cette garde et n'ont RIEN écrit sous supabase/ : si l'empreinte des
-//     droits bouge sans migration nouvelle, ce n'est donc pas eux — c'est
-//     bien la console, et c'est exactement ce que cette garde existe pour
-//     nommer.
+//  OÙ EN EST LA GARDE (état du 03.09.2026 au matin ; l'en-tête d'hier
+//  disait 53 et deux dernières migrations — un en-tête qui raconte un état
+//  disparu se met à jour, jamais ne s'efface) :
+//   · le dépôt porte 54 migrations (c'étaient 53 le 02.09 au soir). Les
+//     TROIS dernières ont été posées par le frère de cette garde,
+//     scripts/v10/balayage/migration-anwenden.mjs (l'outil qui APPLIQUE une
+//     migration nommée, né le 02.09 pour que plus aucun script jetable ne
+//     touche la base) : le 02.09, 20260902180000_n403_suite_schreibrecht
+//     (droit d'écrire state:verwaltung) et
+//     20260902190000_q23_lohn_lesen_einsatzleitung (l'Einsatzleitung LIT la
+//     paie sans l'écrire) ; puis, la nuit du 02→03.09,
+//     20260903031700_rolle_aus_drole_drei_profile — la traduction
+//     drole → rolle rend enfin leur claim user_role aux trois profils que
+//     le n°389 avait perdus (unterkunft, fahrgemeinschaft, projektmanager).
+//   · la référence versionnée a été RE-POSÉE le 02.09 à 17:12 UTC avec le
+//     motif REFERENZ_EVOLUTION — 552 GRANTs, 74 tables sous RLS, 128
+//     policies, empreinte 6e27776a48da… — et le dernier tour, 03.09 à
+//     02:05 UTC (04:05 à la maison), est VERT : 54 au dépôt, 54 en base.
+//   · CE QUE LA MIGRATION DU 03.09 APPREND À CETTE GARDE. Elle a changé la
+//     base sans changer l'empreinte : elle ne touche ni GRANT, ni RLS, ni
+//     policy, ni droit d'exécution — seulement le CORPS d'une fonction et
+//     des lignes de profiles. L'empreinte est donc restée 6e27776a48da…,
+//     le verdict GRUEN n'a rien re-posé, et la LISTE de la référence est
+//     restée à 53 pendant que le dépôt en portait 54. Angle mort : la
+//     prochaine dérive de console aurait été EXCUSÉE en « évolution
+//     légitime » par cette migration-là, jamais inscrite à la référence.
+//     D'où le verdict REFERENZ_NACHTRAG ci-dessous (03.09) : empreinte
+//     stable + migrations manquantes à la liste = la référence se rattrape,
+//     sans rougir, et le dit. La leçon n371 tient par là aussi.
+//   · la nuit du 02→03.09, 45 puis 42 agents de réparation ont travaillé
+//     HORS de cette garde ; le SEUL écrit sous supabase/ est la migration
+//     ci-dessus. Si l'empreinte des droits bouge sans migration nouvelle,
+//     ce n'est donc toujours pas eux — c'est bien la console, et c'est
+//     exactement ce que cette garde existe pour nommer.
 //
 //  Sortie : docs/AUTOPILOT/V10/MIGRATIONS-WACHE-LETZTER-LAUF.json
-//  Exit 0 = rien à signaler (ou référence née / re-posée avec motif) ;
+//  Exit 0 = rien à signaler (ou référence née / re-posée / rattrapée avec
+//  son motif) ;
 //  exit 1 = dérive, liste trouée, accès perdu, référence illisible ou
 //  rapport non écrit — TOUT état où la garde ne garde pas est un fait à
 //  juger, jamais un saut silencieux.
@@ -90,7 +113,27 @@ export function wacheVerdikt({ referenz, listen, abdruck, depotListe }) {
     gruende.push("la reference versionnee est ILLISIBLE (abdruck ou migrationen manquant) : elle renait, ce tour ne garde rien");
     return { verdikt: "REFERENZ_NEU", gruende };
   }
-  if (referenz.abdruck === abdruck) return { verdikt: gruende.length ? "ROT" : "GRUEN", gruende };
+  if (referenz.abdruck === abdruck) {
+    if (gruende.length) return { verdikt: "ROT", gruende };
+    // 03.09.2026 — MESURÉ SUR LA MIGRATION DE CETTE NUIT. 20260903031700
+    // (rolle_aus_drole, les trois profils perdus) a été appliquée en
+    // production à 04h : elle ne touche ni GRANT, ni RLS, ni policy, ni droit
+    // d'exécution — l'empreinte n'a donc PAS bougé, le tour est sorti GRUEN et
+    // la référence n'a rien re-posé. Sa LISTE est restée à 53 quand le dépôt
+    // en portait 54. Conséquence : la prochaine empreinte qui change se serait
+    // vue EXCUSER en « évolution légitime » par cette migration-là (elle est
+    // « nouvelle » pour une liste périmée) — la dérive de console que cette
+    // garde existe pour nommer serait passée pour un progrès. Une liste en
+    // retard se rattrape donc tout de suite, et le dit ; ce n'est pas rouge :
+    // rien n'a dérivé, seule la mémoire de la garde retardait.
+    const nachzutragen = depotListe.filter((v) => !referenz.migrationen.includes(v));
+    if (nachzutragen.length)
+      return {
+        verdikt: "REFERENZ_NACHTRAG",
+        gruende: [`empreinte des droits INCHANGEE, mais ${nachzutragen.length} migration(s) appliquee(s) manquent a la LISTE de la reference : ${nachzutragen.join(", ")} — elle se rattrape, sinon la prochaine derive se ferait excuser par elles`],
+      };
+    return { verdikt: "GRUEN", gruende };
+  }
   // L'empreinte a changé. Des migrations nouvelles depuis la référence ?
   const neue = depotListe.filter((v) => !referenz.migrationen.includes(v));
   if (neue.length && !gruende.length)
@@ -251,7 +294,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (v.verdikt === "GRUEN") v.verdikt = "ROT";
   }
 
-  if (v.verdikt === "REFERENZ_NEU" || v.verdikt === "REFERENZ_EVOLUTION") {
+  // 03.09.2026 — REFERENZ_NACHTRAG rejoint les deux motifs qui RE-POSENT la
+  // référence : sans cette ligne, le rattrapage se serait annoncé à chaque
+  // tour sans jamais s'écrire (la liste périmée le rejouant sans fin).
+  if (v.verdikt === "REFERENZ_NEU" || v.verdikt === "REFERENZ_EVOLUTION" || v.verdikt === "REFERENZ_NACHTRAG") {
     // Une re-pose qui échoue et se tait ferait revivre la MÊME « évolution
     // légitime » à chaque tour, sans que rien ne bouge : rouge, et nommé.
     try {
@@ -265,7 +311,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       console.log("  sans elle, le meme verdict renaitra a chaque tour sans que rien n'ait bouge.");
       process.exit(1);
     }
-    console.log(`GARDE MIGRATIONS: ${v.verdikt === "REFERENZ_NEU" ? "reference NEE" : "reference RE-POSEE (evolution legitime)"} — ${depotListe.length} migrations, empreinte ${abdruck.slice(0, 12)}…`);
+    const WORT = {
+      REFERENZ_NEU: "reference NEE",
+      REFERENZ_EVOLUTION: "reference RE-POSEE (evolution legitime)",
+      REFERENZ_NACHTRAG: "reference RATTRAPEE (empreinte stable, liste en retard)",
+    };
+    console.log(`GARDE MIGRATIONS: ${WORT[v.verdikt]} — ${depotListe.length} migrations, empreinte ${abdruck.slice(0, 12)}…`);
     for (const g of v.gruende) console.log("  " + g);
     process.exit((v.verdikt === "REFERENZ_NEU" && v.gruende.length) || rotNachtrag ? 1 : 0);
   }

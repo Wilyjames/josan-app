@@ -421,19 +421,31 @@ describe("R26 · deux resets, un seul verdict sur le même paramètre", () => {
 //  et innocent — aucune ligne n'y disait que quelqu'un venait de l'effacer.
 //  Le Werksreset écrit son acte fondateur juste après son ménage
 //  (`modules/demo/global.js`) ; l'effacement des protocoles écrit le sien (⒬).
+//
+//  03.09.2026 — WILFRID TRANCHE (Q3) : IL RESTAIT LE MOTIF ET LE NOM. Le
+//  bouton demandait un mot magique et rien d'autre ; l'audit portait donc
+//  `grund: null` et `wer: "Administrator"` — ni pourquoi, ni qui, pour le
+//  geste qui efface la mémoire de l'app. Le motif devient obligatoire,
+//  blancs compris, comme chez le voisin ; le nom RÉEL de la personne
+//  voyage depuis l'écran ; et « Administrator », qui est un rôle, ne
+//  s'inscrit plus à la place de quelqu'un (⒭).
 // ============================================================
 describe("R26 · l'effacement des protocoles laisse ce qu'il faut derrière lui", () => {
   it("⒪ RÉPARÉ — `adminProtokolleLoeschen` LAISSE l'audit des remises à zéro", async () => {
     await dashboardsZuruecksetzen({ wer: "Admin", grund: "fin de recette" });
     expect(await dashboardResetAudit(), "l'audit existe avant").toHaveLength(1);
-    await adminProtokolleLoeschen();
+    // 03.09.2026 — WILFRID TRANCHE (Q3) : l'appel nu n'existe plus, le motif
+    // est obligatoire. Cette preuve-ci mesure la SURVIE de l'audit, pas la
+    // porte ; elle passe donc le motif que la décision impose.
+    await adminProtokolleLoeschen({ wer: "Wilfrid", grund: "fin de recette" });
     expect((await dashboardResetAudit()).map((e) => e.aktion),
       "la remise à zéro reste nommée, et l'effacement des protocoles s'ajoute")
       .toEqual(["dashboards_zurueckgesetzt", "protokolle_geloescht"]);
   });
 
   it("⒫ RÉPARÉ — …et prend bien la sauvegarde préalable que son commentaire promet", async () => {
-    await adminProtokolleLoeschen();
+    // Q3 (03.09) : motif obligatoire — voir la preuve ⒭ plus bas.
+    await adminProtokolleLoeschen({ wer: "Wilfrid", grund: "fin de recette" });
     expect(await sGet(AUTO_RESET_BACKUP_KEY, null),
       "le commentaire disait « le backup préalable les garde » en effaçant "
       + "`state:eventlog_archiv`, mais décrivait la sauvegarde d'une AUTRE "
@@ -463,6 +475,68 @@ describe("R26 · l'effacement des protocoles laisse ce qu'il faut derrière lui"
     expect(await sGet("state:wa", null), "aucune écriture avant le refus")
       .toEqual({ "KW33|0|0": { gemeldet: "Anna" } });
     expect(await sGet(ADMIN_RESET_AUDIT_KEY, []), "et aucune trace mensongère").toEqual([]);
+  });
+
+  // --------------------------------------------------------
+  //  03.09.2026 — WILFRID TRANCHE (Q3). Les deux boutons rouges de la carte
+  //  « Zurücksetzen » effacent la même mémoire ; ils exigeaient deux choses
+  //  différentes. Le voisin (`dashboardsZuruecksetzen`) refuse un motif vide
+  //  depuis toujours ; « Alle System- und Materialprotokolle endgültig
+  //  leeren » se contentait d'un mot magique, écrivait `grund: null` et
+  //  signait « Administrator » — un RÔLE, que le n°159 a compté cent fois
+  //  dans la case « qui » d'un journal où soixante-quatre entrées seulement
+  //  nommaient quelqu'un. Le motif devient obligatoire (blancs compris) et
+  //  l'audit nomme la PERSONNE.
+  // --------------------------------------------------------
+  it("⒭ Q3 — le motif est obligatoire, blancs compris, et un refus n'écrit RIEN", async () => {
+    await expect(adminProtokolleLoeschen({ wer: "Wilfrid", grund: "" })).rejects.toThrow(/Grund/);
+    await expect(adminProtokolleLoeschen({ wer: "Wilfrid", grund: "   " })).rejects.toThrow(/Grund/);
+    await expect(adminProtokolleLoeschen({ wer: "Wilfrid" })).rejects.toThrow(/Grund/);
+    await expect(adminProtokolleLoeschen()).rejects.toThrow(/Grund/);
+    expect(await sGet("state:eventlog", null),
+      "le refus est jeté AVANT la photo et avant le vidage : le journal est intact")
+      .toEqual([{ id: "ev1", aktion: "essai" }]);
+    expect(await sGet(AUTO_RESET_BACKUP_KEY, null),
+      "…et aucune photo n'a été prise pour un geste refusé").toBeNull();
+    expect(await dashboardResetAudit(), "…ni aucune trace d'un acte qui n'a pas eu lieu").toEqual([]);
+  });
+
+  it("⒭ Q3 — l'audit nomme la PERSONNE, jamais « Administrator » par défaut", async () => {
+    const r = await adminProtokolleLoeschen({ wer: "Romuald Wilfrid Nya", grund: "fin de recette" });
+    expect(r.eintrag.wer, "le nom réel voyage jusqu'à l'audit").toBe("Romuald Wilfrid Nya");
+    expect(r.eintrag.grund, "…avec le motif exigé, débarrassé de ses blancs").toBe("fin de recette");
+    const audit = await dashboardResetAudit();
+    expect(audit.at(-1).wer, "…et c'est ce que l'écran d'audit lira").toBe("Romuald Wilfrid Nya");
+    const journal = await sGet("state:eventlog", []);
+    expect(journal[0].akteur, "…le Verlauf nomme le même être humain").toBe("Romuald Wilfrid Nya");
+  });
+
+  it("⒭ Q3 — un RÔLE passé dans la case « qui » ne devient pas quelqu'un", async () => {
+    const r = await adminProtokolleLoeschen({ wer: "Administrator", grund: "fin de recette" });
+    expect(r.eintrag.wer,
+      "« Administrator » est un rôle (n°159) : il ne s'inscrit pas comme une "
+      + "personne. Faute de nom, la case dit franchement qu'elle est vide")
+      .not.toBe("Administrator");
+    expect(r.eintrag.wer, "…et c'est le mot que la maison emploie déjà").toBe("System");
+  });
+
+  it("⒭ Q3 KETTE — l'écran demande le motif et transmet le nom réel", () => {
+    const src = lire("modules/diagnose/components/DiagnoseView.jsx");
+    const corps = src.slice(src.indexOf("const protokolleLeeren"),
+      src.indexOf("const baustellenWaisenLeeren"));
+    expect(corps, "le bouton ouvrait une boîte à un seul mot, sans champ motif")
+      .toMatch(/eingabe:\s*\{[^}]*pflicht:\s*true/);
+    expect(corps, "…et appelait la fonction SANS le moindre argument")
+      .toMatch(/adminProtokolleLoeschen\(\s*\{[^}]*grund:/);
+    expect(corps, "…le nom réel de la personne fait le voyage")
+      .toMatch(/adminProtokolleLoeschen\(\s*\{[^}]*wer:\s*adminName\(\)/);
+    expect(corps, "…et le refus de la fonction se dit à l'écran, il ne meurt pas")
+      .toMatch(/catch[\s\S]{0,80}toast/);
+    expect(corps,
+      "l'écran VIDAIT la liste des remises à zéro (`setResetAudit([])`) juste "
+      + "après avoir écrit dedans : il cachait la ligne « qui a effacé, et "
+      + "pourquoi » que Q48 fait survivre. Il la RELIT")
+      .toMatch(/setResetAudit\(await dashboardResetAudit\(\)\)/);
   });
 });
 

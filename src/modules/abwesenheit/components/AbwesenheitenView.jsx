@@ -12,7 +12,8 @@ import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { abwesenheitsListe, heuteAbwesend, krankOhneAU,
-  auNachreichenFehler, mitAuNachgereicht, AU_ABSCHLUSS_GRUND } from "../logic.js";
+  auNachreichenFehler, mitAuNachgereicht, AU_ABSCHLUSS_GRUND,
+  FREIGABE_WORT, FREIGABE_ZEICHEN } from "../logic.js";
 import { verwaltungRepository } from "../../verwaltung/repository.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
@@ -147,12 +148,27 @@ function EinsatzFreigaben({ darfEntscheiden, akteur }) {
                 ⏳ {tt("Entscheidung: Einsatzleitung")}</div>
             )}
           </div>))}
+        {/* 03.09.2026 — WILFRID TRANCHE (renvoi n°14) : « HINFÄLLIG » N'EST
+            PAS « ABGELEHNT ». Cette ligne posait un ternaire à deux issues :
+            tout ce qui n'était pas `freigegeben` sortait sous le mot
+            `abgelehnt`, avec la croix du refus. Or la file porte un TROISIÈME
+            état depuis le 02.09 : `urlaubStornieren` (verwaltung/repository.js
+            l.827-833) fait passer à `hinfaellig` la demande dont le congé a
+            été annulé — personne n'a refusé quoi que ce soit, la question a
+            cessé de se poser. MESURÉ : un congé approuvé puis storné laissait
+            à l'écran « ✕ Anna Meier · 12.08. — abgelehnt · Urlaub storniert —
+            keine Freigabe mehr nötig », c'est-à-dire un refus de
+            l'Einsatzleitung qui n'a jamais eu lieu, attribué à qui a annulé le
+            congé. Chaque état porte donc son mot et son signe : ✓ freigegeben,
+            ✕ abgelehnt, ⊘ hinfällig. Lecture prudente pour un état futur
+            inconnu — on retombe sur le mot brut du statut plutôt que sur
+            « abgelehnt » : ne rien savoir dire vaut mieux que dire un refus. */}
         {!!entschieden.length && (
           <div className="hint" style={{ marginTop: 10 }}>
             {entschieden.map((f) => (
               <div key={f.antragId}>
-                {f.status === "freigegeben" ? "✓" : "✕"} <b>{f.maName}</b> · {tagLabel(f.von)} —
-                {" "}{tt(f.status === "freigegeben" ? "freigegeben" : "abgelehnt")}
+                {FREIGABE_ZEICHEN[f.status] || "·"} <b>{f.maName}</b> · {tagLabel(f.von)} —
+                {" "}{tt(FREIGABE_WORT[f.status] || f.status || "")}
                 {f.entschiedenVon ? ` · ${f.entschiedenVon}` : ""}
                 {f.grund ? ` · „${f.grund}“` : ""}
               </div>))}

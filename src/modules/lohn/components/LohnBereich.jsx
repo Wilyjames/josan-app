@@ -427,6 +427,27 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
             {/* n°224 : le Brutto porte aussi les absences payées — l'écran le dit. */}
             {" "}{tt("Bezahlte Abwesenheiten (Urlaub, Krank, UP, Feiertag) zählen im Brutto — nackter Grundlohn, ohne Zuschläge.")}
           </div>
+          {/* ============================================================
+              03.09.2026 — WILFRID TRANCHE (Q4). LE CHIFFRE NE SE VÉRIFIE PAS
+              À LA CALCULETTE, ET IL DOIT LE DIRE.
+
+              MESURE (R02, ce matin, modules/lohn/nachweis.js l.313) :
+              06:45–15:20 moins 30 min de pause = 485 min nettes, 18,00 €/h.
+                heures IMPRIMÉES   R2(485/60) = 8,08 h × 18,00 € = 145,44 €
+                euro de la PAIE    485/60 × 18,00 €              = 145,50 €
+              Six centimes, et invisibles : les deux surfaces impriment
+              « 8,08 » dans la colonne des heures, et le PDF/Excel de CE
+              panneau sort les heures en décimal (`exStundenDez`, l.351/357 ;
+              `toFixed(2)`, l.385) juste à côté des euros. Qui multiplie ce
+              qu'il lit trouve six centimes de moins et croit à une erreur.
+
+              LE CHIFFRE NE BOUGE PAS — c'est le bon, il vient de la vraie
+              durée (n°65 : « l'arrondi n'a rien à faire dans la donnée : il
+              appartient à l'AFFICHAGE … l'argent se calcule une seule fois,
+              sur la vraie durée »). Seule la raison de l'écart devient
+              visible, au lieu de laisser croire à une paie fausse.
+              ============================================================ */}
+          <div className="hint">ℹ {tt("Stunden gerundet angezeigt — der Lohn rechnet mit der exakten Dauer.")}</div>
           {lohnSperren.size > 0 &&
             <div className="hint" style={{ color: "#C0392B", fontWeight: 600 }}>
               🔒 {tt("Lohn-Freigabe gesperrt (Dokumente fehlen/abgelaufen/nicht kontrolliert):")}{" "}

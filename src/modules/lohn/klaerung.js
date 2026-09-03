@@ -12,6 +12,10 @@
 //  (geklärt) puis libère pour le Lohn. Chaque pas se trace au Verlauf —
 //  distinct du fil LN (modules/ln/klaerung.js) : autre domaine, autre
 //  circuit, autres statuts.
+//
+//  03.09.2026 (Q1) — cette liste est aussi le FILET des Schichten que les
+//  portes de la paie refusent en silence : une date illisible n'est plus un
+//  `continue` muet, elle remonte ici. Voir le bloc « Datum unlesbar » plus bas.
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { clean } from "../../lib/format.js";
@@ -61,27 +65,94 @@ export const offeneFaelle = (liste) => (liste || []).filter((f) => f.status !== 
 export const offeneFaelleImMonat = (liste, monat) =>
   offeneFaelle(liste).filter((f) => !monat || f.monat === monat);
 
+// ============================================================
+//  03.09.2026 — WILFRID TRANCHE (Q1) : UN EINSATZ DONT LA DATE EST
+//  ILLISIBLE N'EST PLUS INVISIBLE.
+//
+//  LA GARDE DES DATES NE BOUGE PAS. `lib/dates.js#dayDate` rend `null`
+//  quand le lundi de la semaine est cassé ou que le `tag` n'est pas un
+//  nombre — c'est juste : mieux vaut aucune date qu'une fausse. Mais ce
+//  `null` était jusqu'ici un `continue` MUET, ici comme partout ailleurs :
+//  `berechneLohnMonat` refuse la ligne (`if (!e || !e.date) continue`),
+//  `LohnBereich.jsx` la retire même de la liste (`.filter((e) => e.date)`),
+//  et la seule liste dont le métier est de RAMASSER ce que les portes
+//  refusent — celle-ci — la refusait aussi. Une Schicht avec ses heures et
+//  ses euros pouvait donc exister dans les données et n'être vue par
+//  PERSONNE : ni payée, ni signalée, ni comptée nulle part.
+//
+//  LA KLÄRUNG RAMASSE CE QUE LA GARDE REFUSE. Un Einsatz dont la date ne
+//  se lit pas remonte comme candidat, avec la mention « Datum unlesbar ».
+//  Trois lectures secondaires, prises au plus PRUDENT (rien caché) :
+//   · il n'appartient à AUCUN mois — il ne peut donc pas être filtré par
+//     le sélecteur de mois : il apparaît quel que soit le mois choisi,
+//     sinon il resterait invisible douze fois sur douze ;
+//   · il remonte quel que soit son statut (pas seulement Ausfall offen /
+//     nicht bestätigt) : avec une date illisible on ne peut même pas
+//     affirmer dans quel mois ce statut s'applique ;
+//   · une ligne par Einsatz, sans regroupement : deux Schichten cassées
+//     sont deux faits à corriger, pas un.
+//  Un Einsatz SANS nom ne remonte pas — `anlegen` refuse un cas sans
+//  Mitarbeiter (« Mitarbeiter ist Pflicht ») : la liste ne propose pas un
+//  bouton qui ne peut qu'échouer.
+//
+//  MESURE (banc agenten-lohnkern-datum-unlesbar) : une Schicht
+//  `{ monday: "kaputt", tag: 0 }` de 8 h à 20 €/h — 160,00 € — sortait
+//  de `klaerungsKandidaten` à 0 candidat ; elle en sort à 1, avec
+//  `grund` = « Datum unlesbar … » et `datumUnlesbar: true`.
+// ============================================================
+export const GRUND_DATUM_UNLESBAR =
+  "Datum unlesbar — Schicht ohne lesbares Datum: Stunden und Euro zählen nirgends mit";
+
+// La date d'un Einsatz telle que cette liste la lit : « YYYY-MM-DD » ou
+// `null`. Une CHAÎNE est acceptée seulement si elle a la forme d'un jour —
+// « kaputt » n'est pas une date, et se laisser filtrer par `slice(0, 7)`
+// revenait à la jeter en silence.
+const isoTag = (e) => {
+  const d = (e && e.date) || dayDate(e && e.monday, e && e.tag);
+  if (!d) return null;
+  if (d instanceof Date) return isNaN(d) ? null : isoDay(d);
+  const s = String(d);
+  return /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(0, 10) : null;
+};
+
 /** La LISTE se nourrit d'elle-même : les cas où le Lohn ne peut pas
  *  trancher seul — Ausfall « Entscheidung offen » (wirk.pending) et
- *  Schichten non confirmées — remontent comme candidats du mois.
+ *  Schichten non confirmées — remontent comme candidats du mois. Q1 y
+ *  ajoute les Schichten dont la DATE ne se lit pas, tous mois confondus.
  *  Pure : rien ne s'écrit tant que le Lohnmanager n'ouvre pas le cas. */
 export function klaerungsKandidaten(einsaetze = [], monat = null) {
   const out = [];
-  for (const e of einsaetze) {
+  const unlesbar = [];
+  for (const e of einsaetze || []) {
+    if (!e || !clean(e.name)) continue;
+    const iso = isoTag(e);
+    if (!iso) {
+      // Q1 — le mois n'est pas connu : ni filtre de mois, ni date affichable.
+      // « — » dit « aucune date » dans les cinq langues sans être une date.
+      unlesbar.push({
+        name: e.name, datum: "—", baustelle: e.baustelle || "",
+        grund: GRUND_DATUM_UNLESBAR, datumUnlesbar: true,
+      });
+      continue;
+    }
     const offen = e.wirk && e.wirk.pending;
     if (!offen && !e.unbestaetigt) continue;
-    const d = e.date || dayDate(e.monday, e.tag);
-    if (!d) continue;
-    const iso = d instanceof Date ? (isNaN(d) ? null : isoDay(d)) : String(d);
-    if (!iso || (monat && iso.slice(0, 7) !== monat)) continue;
+    if (monat && iso.slice(0, 7) !== monat) continue;
     out.push({
       name: e.name, datum: iso, baustelle: e.baustelle || "",
       grund: offen
         ? "Ausfallschicht — Entscheidung bezahlt/unbezahlt offen"
         : "Schicht nicht bestätigt — zählt noch nicht",
+      datumUnlesbar: false,
     });
   }
-  return out.sort((a, b) => a.datum.localeCompare(b.datum) || a.name.localeCompare(b.name));
+  out.sort((a, b) => a.datum.localeCompare(b.datum) || a.name.localeCompare(b.name));
+  unlesbar.sort((a, b) =>
+    String(a.name).localeCompare(String(b.name)) ||
+    String(a.baustelle).localeCompare(String(b.baustelle)));
+  // Les illisibles EN TÊTE : ils ne se placent dans aucun ordre de dates, et
+  // c'est le défaut le plus urgent de la liste — l'écran n'en montre que 20.
+  return [...unlesbar, ...out];
 }
 
 const rid = () =>

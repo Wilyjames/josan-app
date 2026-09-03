@@ -4,6 +4,13 @@
 //  la prod). Le miroir 'tables' arrivera avec la bascule, comme les autres
 //  modules P5. Ajouter un Verursacher crée AUTOMATIQUEMENT un événement négatif
 //  (miroir du trigger stellungnahme_verursacher_bewertung).
+//
+//  03.09.2026 — WILFRID TRANCHE (« toutes les corrections », banc SPUR A13) :
+//  `stellungnahmeStatus` — le bouton « erledigt » — écrit désormais ancien →
+//  nouveau au journal universel, comme `schuldEntscheiden` le fait déjà.
+//  Clore une Stellungnahme, c'est arrêter de réclamer leur version des faits
+//  à des hommes nommés dans une affaire qui pèse sur leur note ; le chiffre
+//  de la note, lui, ne sort pas d'ici (Wortlaut 32 : la note reste interne).
 // ============================================================
 import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -301,13 +308,33 @@ const kv = {
   },
 
 
-  async stellungnahmeStatus({ id, status }) {
+  // 03.09.2026 — WILFRID TRANCHE (« toutes les corrections », A13) : `wer` est
+  // ACCEPTÉ, jamais exigé. Aucun appelant ne le passe encore
+  // (components/StellungnahmeBereich.jsx l.319 appelle `no.stellungnahmeStatus
+  // ({ id, status: "erledigt" })`) ; quand il manque, `logEreignis` reprend
+  // l'acteur de session déclaré au login (n°159). Lecture la plus prudente :
+  // on n'invente aucun auteur et aucun appel existant ne casse.
+  async stellungnahmeStatus({ id, status, wer }) {
     const S = norm(await sGet(NOTATION_KEY, null));
     const s = S.stellungnahmen.find((x) => x.id === id);
     if (!s) throw new Error("Stellungnahme nicht gefunden");
     const neu = { ...s, status, updatedAt: jetzt(),
       erledigtAm: status === "erledigt" ? jetzt() : null };
     await sSet(NOTATION_KEY, { ...S, stellungnahmen: S.stellungnahmen.map((x) => x.id === id ? neu : x) });
+    // 03.09.2026 — WILFRID TRANCHE (« toutes les corrections », A13) :
+    // DÉCISION MUETTE réparée. Clore une Stellungnahme, c'est arrêter de
+    // réclamer sa version des faits à des hommes NOMMÉS dans une affaire qui
+    // pèse sur leur note (`verursacher`). `schuldEntscheiden`, deux méthodes
+    // plus bas, trace déjà son ancien → nouveau ; cette porte-ci — celle du
+    // bouton « erledigt » — ne laissait rien du tout.
+    // Cahier §1 : ancien → nouveau statut, la personne, l'horodatage. Le
+    // CHIFFRE de la note ne sort pas d'ici (Wortlaut 32 : la note reste
+    // interne) — on nomme le dossier, pas le barème.
+    await spure({ aktion: "stellungnahme_status_geaendert", akteur: wer || null,
+      ref: id, vorher: s.status || null, nachher: status,
+      details: { betreff: s.betreff || null, baustelle: s.baustelle || null,
+        verursacher: (s.verursacher || []).length,
+        datum: s.datum || null } });
     return neu;
   },
 

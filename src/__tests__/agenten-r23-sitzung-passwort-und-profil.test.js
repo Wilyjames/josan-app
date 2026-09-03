@@ -280,8 +280,18 @@ describe("R23 · A5 — le bord d'un profil inconnu à l'entrée de l'app", () =
   });
 
   it("le routage d'entrée consomme bien ce repli — la chaîne est réelle", () => {
-    expect(APP).toMatch(/let start=account\.drole\|\|droleList\[0\]\|\|"master";/);
-    expect(APP).toMatch(/if\(!droleList\.includes\(start\)\)start=droleList\[0\]\|\|"master";/);
+    // 03.09.2026 — WILFRID TRANCHE (renvoi (a) de la vague 3) : LES REPLIS
+    // LITTERAUX « master » DE LA PORTE D'ENTREE SONT PARTIS. Ce banc epinglait
+    // l'ETAT D'AVANT, pour que la question reste mesurable ; la question est
+    // tranchee, et un banc n'a pas le droit d'interdire ce qui l'a ete. La
+    // regle qu'il protege ne change pas d'un mot — un profil inconnu ne recoit
+    // pas le trousseau de l'Administrator — seul le FOND DU FILET change :
+    // KEIN_PROFIL (0 vue) au lieu de "master" (le trousseau le plus large,
+    // `diagnose` comprise). Les lignes d'avant sont citees en negatif : elles
+    // ne doivent pas revenir par megarde.
+    expect(APP).toMatch(/let start=account\.drole\|\|droleList\[0\]\|\|KEIN_PROFIL;/);
+    expect(APP).toMatch(/if\(!droleList\.includes\(start\)\)start=droleList\[0\]\|\|KEIN_PROFIL;/);
+    expect(APP).not.toMatch(/droleList\[0\]\|\|"master"/);
     expect(APP).toMatch(/setSession\(\{role:"dispo",drole:start\}\)/);
   });
 

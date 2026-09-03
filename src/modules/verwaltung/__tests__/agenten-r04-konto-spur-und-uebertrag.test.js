@@ -14,7 +14,8 @@
 //  03.09.2026, agent de réparation R04 : les sept mesures ont été relues UNE À
 //  UNE contre les sources. Six sont RÉPARÉES (le code porte la correction, la
 //  preuve est retournée) ; la septième a été TRANCHÉE PAR WILFRID et posée,
-//  mais elle laisse une poche que personne n'ouvre — voir ⑦bis.
+//  mais elle laissait une poche que personne n'ouvrait — voir ⑦bis, tranché à
+//  son tour le 03.09 (Q22) et refermé.
 //   ① la correction MANUELLE du compteur (Anspruch / Genommen / Übertrag)
 //     n'avait ni nom ni retour : l'écran ne passait aucun `akteur` et le
 //     repository n'écrivait ni `herkunftFelder` ni ligne au Verlauf.
@@ -45,18 +46,28 @@
 //   ⑦ un congé à cheval sur le 31.12 se décomptait ENTIÈREMENT sur le compte
 //     de l'année en cours (A5/A12). RÈGLE TRANCHÉE PAR WILFRID (02.09, les
 //     245) : on COUPE AU 31.12. RÉPARÉ — repository.js l.588-608.
-//   ⑦bis — CE QUE LA COUPE A LAISSÉ OUVERT, mesuré le 03.09.2026 : les jours
-//     de l'autre année sont mis de côté dans `konto.genommenJahre` « prêts à
-//     être repris quand le compte passera à cette année-là » (repository.js
-//     l.593-595). Or RIEN ne les reprend : `genommenJahre` n'est écrit qu'en
-//     l.606 et l.745, et AUCUNE lecture n'existe dans tout `src/` — ni
-//     `urlaubRest` (logic.js l.440-451), ni un passage d'année. Six jours de
-//     congé pris restent donc invisibles au solde. C'est de l'argent et c'est
-//     une règle de passage d'année que personne n'a tranchée : la preuve reste
-//     en `it.fails` et la question part à Wilfrid avec ses chiffres.
+//   ⑦bis — CE QUE LA COUPE AVAIT LAISSÉ OUVERT, mesuré le 03.09.2026 au
+//     matin : les jours de l'autre année étaient mis de côté dans
+//     `konto.genommenJahre` « prêts à être repris quand le compte passera à
+//     cette année-là », et RIEN ne les reprenait — aucune lecture de ce champ
+//     n'existait dans tout `src/`, ni `urlaubRest`, ni un passage d'année. Six
+//     jours de congé PRIS restaient invisibles au solde : de l'argent.
+//     03.09.2026 — WILFRID TRANCHE (Q22) : le passage d'année OUVRE la poche.
+//     RÉPARÉ — logic.js `jahresUebergang` (pure) ; repository.js
+//     `urlaubSpeichern` (la porte du formulaire) et `urlaubJahrUebernehmen`
+//     (la porte de première lecture), chacune avec sa ligne
+//     « urlaub_jahreswechsel » au Verlauf. La preuve est retournée en `it`.
+//   ⑧ — 03.09.2026, DEUX ÉCRITURES MUETTES du module, nommées par
+//     `src/__tests__/agenten-spur-stille-schreibungen.test.js` :
+//     `medizinischOeffnen` (journal DSGVO des accès) et `funktionenSetzen`
+//     (pilote le blocage `planbar`) écrivaient durablement sans logEreignis.
+//     WILFRID TRANCHE : la trace se pose (vorher/nachher). RÉPARÉ —
+//     repository.js ; le bloc ⑧ ci-dessous monte la garde, et vérifie que la
+//     trace médicale ne fait PAS fuiter le contenu (Art. 9 DSGVO, n°403).
 //
 //  Les `it.fails` PASSENT tant que le défaut vit ; ils rougiront le jour de la
-//  réparation, et ce jour-là on les retourne en `it`.
+//  réparation, et ce jour-là on les retourne en `it`. Au 03.09.2026 il n'en
+//  reste AUCUN dans ce banc : les sept mesures sont réparées et prouvées.
 // ------------------------------------------------------------
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
@@ -372,28 +383,129 @@ describe("R04 · A12 — une absence à cheval sur le 31.12", () => {
     expect(s.konto.genommenJahre, "et la poche 2027 se vide d'autant").toEqual({ 2027: 0 });
   });
 
-  // ⑦bis — 03.09.2026, agent R04. LA POCHE QUE PERSONNE N'OUVRE.
-  // La coupe au 31.12 est juste, mais elle déplace six jours PRIS dans un
-  // champ que rien ne lit : `genommenJahre` n'apparaît qu'en écriture
-  // (repository.js l.599/606 et l.735/745) et AUCUNE lecture n'existe dans
-  // tout `src/` — ni `urlaubRest` (logic.js l.440-451), ni un passage
-  // d'année, ni un écran. Le Mitarbeiter a pris 10 jours ; son solde affiché
-  // en dit 20 sur 24 en 2026, puis 24 sur 24 en 2027. C'est de l'argent, et
-  // la règle du passage d'année n'est pas tranchée : la preuve reste debout
-  // et la question part à Wilfrid avec ses chiffres. NE PAS retourner ce
-  // `it.fails` sans sa réponse.
-  it.fails("DÉFAUT — les six jours mis de côté n'atteignent jamais le solde de 2027", async () => {
+  // ⑦bis — 03.09.2026. LA POCHE QUE PERSONNE N'OUVRAIT — RÉPARÉE.
+  // Le défaut, mesuré ce matin : la coupe au 31.12 déplaçait six jours PRIS
+  // dans un champ que rien ne lisait (`genommenJahre` n'apparaissait qu'en
+  // écriture, et AUCUNE lecture n'existait dans tout `src/`). Le Mitarbeiter
+  // avait pris 10 jours ; son solde disait 20 sur 24 en 2026, puis 24 sur 24
+  // en 2027. C'était de l'argent, et la règle du passage d'année n'était pas
+  // tranchée. 03.09.2026 — WILFRID TRANCHE (Q22) : la poche se replie au
+  // passage d'année. La preuve se retourne en `it`.
+  it("RÉPARÉ (Q22) — les six jours mis de côté ouvrent le compte 2027 à genommen 6", async () => {
     const r = await verwaltungRepository.urlaubVerbuchen({
       maId: "P-R04-JAHR3", antragId: "A-R04-JAHR3", von: "2026-12-28", bis: "2027-01-08", akteur: "Verwaltung",
     });
     expect(r.tage, "dix jours ouvrés réellement pris").toBe(10);
+    expect(r.konto.genommen, "le droit 2026 ne porte que ses quatre jours").toBe(4);
     expect(r.konto.genommenJahre).toEqual({ 2027: 6 });
-    // La Verwaltung fait passer la fiche à 2027 — la seule porte manuelle.
+    // La Verwaltung fait passer la fiche à 2027 — la porte manuelle.
     const k2027 = await verwaltungRepository.urlaubSpeichern("P-R04-JAHR3",
       { anspruch: 24, genommen: 0, uebertrag: 0, jahr: 2027 }, "Verwaltung");
-    expect(k2027.genommenJahre, "la poche a survécu à la bascule d'année").toEqual({ 2027: 6 });
-    // …et voilà ce qui manque : personne ne la reprend.
+    expect(k2027.jahr).toBe(2027);
+    expect(k2027.genommen, "le compte 2027 ouvre AVEC les six jours de janvier").toBe(6);
+    expect(k2027.genommenJahre["2027"], "et la poche 2027 est vidée — elle ne se replie pas deux fois").toBe(0);
+    expect(k2027.genommenJahre["2026"], "les quatre jours de 2026 restent écrits : la coupe au 31.12 tient").toBe(4);
     expect(urlaubRest(k2027, new Date("2027-02-02T09:00:00")),
-      "six jours de janvier déjà pris : le solde 2027 devrait être 18, pas 24").toBe(18);
+      "six jours de janvier déjà pris : le solde 2027 vaut 18 sur 24").toBe(18);
+  });
+
+  it("Q22 — le passage d'année laisse SA ligne au Verlauf, distincte de la correction manuelle", async () => {
+    await verwaltungRepository.urlaubVerbuchen({
+      maId: "P-R04-JAHR4", antragId: "A-R04-JAHR4", von: "2026-12-28", bis: "2027-01-08", akteur: "Verwaltung",
+    });
+    await verwaltungRepository.urlaubSpeichern("P-R04-JAHR4",
+      { anspruch: 24, genommen: 0, uebertrag: 0, jahr: 2027 }, "Chefin");
+    const spuren = await spurenFuer("P-R04-JAHR4");
+    const w = spuren.find((e) => e.aktion === "urlaub_jahreswechsel");
+    expect(w, "le passage d'année déplace des jours de congé sans témoin").toBeTruthy();
+    // n°159 : « Chefin » est un MOT DE RÔLE — il rejoint sa vraie colonne,
+    // il n'usurpe pas la place d'une personne. La trace porte donc un qui.
+    expect(w.rolle).toBe("Chefin");
+    expect(w.vorher, "l'année quittée et son compteur").toContain("2026");
+    expect(w.nachher, "l'année ouverte et son compteur").toContain("2027");
+    expect(w.details.uebernommen, "combien de jours ont changé d'année").toBe(6);
+  });
+
+  it("Q22 — la reprise est IDEMPOTENTE : réenregistrer 2027 ne recompte pas les six jours", async () => {
+    await verwaltungRepository.urlaubVerbuchen({
+      maId: "P-R04-JAHR5", antragId: "A-R04-JAHR5", von: "2026-12-28", bis: "2027-01-08", akteur: "Verwaltung",
+    });
+    await verwaltungRepository.urlaubSpeichern("P-R04-JAHR5",
+      { anspruch: 24, genommen: 0, uebertrag: 0, jahr: 2027 }, "Verwaltung");
+    // la Verwaltung rouvre la fiche et corrige l'Anspruch, rien d'autre.
+    const k = await verwaltungRepository.urlaubSpeichern("P-R04-JAHR5",
+      { anspruch: 26, genommen: 6, uebertrag: 0, jahr: 2027 }, "Verwaltung");
+    expect(k.genommen, "pas 12 : la poche vidée ne se replie pas une seconde fois").toBe(6);
+    expect(urlaubRest(k, new Date("2027-02-02T09:00:00"))).toBe(20);
+  });
+
+  it("Q22 — la porte de PREMIÈRE LECTURE ouvre la poche sans passer par le formulaire", async () => {
+    await verwaltungRepository.urlaubVerbuchen({
+      maId: "P-R04-JAHR6", antragId: "A-R04-JAHR6", von: "2026-12-28", bis: "2027-01-08", akteur: "Verwaltung",
+    });
+    const u = await verwaltungRepository.urlaubJahrUebernehmen("P-R04-JAHR6", 2027, "System");
+    expect(u.uebernommen, "six jours repris à l'ouverture de 2027").toBe(6);
+    expect(u.konto.jahr).toBe(2027);
+    expect(u.konto.genommen).toBe(6);
+    expect(u.konto.genommenJahre["2026"], "l'année quittée garde ses quatre jours par écrit").toBe(4);
+    // appelée cent fois, elle n'écrit qu'une fois — pas un Verlauf par ouverture d'écran.
+    const encore = await verwaltungRepository.urlaubJahrUebernehmen("P-R04-JAHR6", 2027, "System");
+    expect(encore.uebernommen).toBe(0);
+    const w = (await spurenFuer("P-R04-JAHR6")).filter((e) => e.aktion === "urlaub_jahreswechsel");
+    expect(w.length, "une seule ligne de passage d'année").toBe(1);
+  });
+
+  it("Q22 — un compte SANS poche n'est pas touché : aucun genommen saisi n'est écrasé", async () => {
+    await verwaltungRepository.urlaubSpeichern("P-R04-JAHR7",
+      { anspruch: 24, genommen: 5, uebertrag: 0, jahr: 2026 }, "Verwaltung");
+    const k = await verwaltungRepository.urlaubSpeichern("P-R04-JAHR7",
+      { anspruch: 24, genommen: 2, uebertrag: 0, jahr: 2027 }, "Verwaltung");
+    expect(k.genommen, "la saisie fait foi quand il n'y a rien à reprendre").toBe(2);
+    const u = await verwaltungRepository.urlaubJahrUebernehmen("P-R04-JAHR7", 2028, "System");
+    expect(u.uebernommen).toBe(0);
+    expect(u.konto.jahr, "sans poche, la porte de lecture n'écrit rien du tout").toBe(2027);
+  });
+});
+
+// ============================================================
+//  ⑧ 03.09.2026 — LES DEUX ÉCRITURES MUETTES QUI RESTAIENT.
+//  `agenten-spur-stille-schreibungen` nommait dix-huit décisions sans témoin ;
+//  deux appartiennent à ce module — `medizinischOeffnen` (qui écrit le journal
+//  DSGVO des accès) et `funktionenSetzen` (qui pilote le blocage `planbar`).
+//  WILFRID TRANCHE : la trace se pose. Ces bancs montent la garde.
+// ============================================================
+describe("R04 · A13 — les deux écritures muettes de la Verwaltung", () => {
+  it("Q-muet — `funktionenSetzen` dit ce qu'il retire, et à qui", async () => {
+    await verwaltungRepository.funktionenSetzen("P-R04-FKT", ["150 SA", "200 ARB"], "Verwaltung");
+    await verwaltungRepository.funktionenSetzen("P-R04-FKT", ["200 ARB"], "Verwaltung");
+    const spuren = (await spurenFuer("P-R04-FKT")).filter((e) => e.aktion === "funktionen_gesetzt");
+    expect(spuren.length, "retirer « 150 SA » sort un homme de ses Schichten : sans témoin").toBe(2);
+    const zweite = spuren[0];   // le lecteur du Verlauf rend le plus récent d'abord
+    expect(zweite.vorher, "l'avant manque").toContain("150 SA");
+    expect(zweite.nachher, "l'après manque").toBe("200 ARB");
+    expect(zweite.details.mitarbeiterId).toBe("P-R04-FKT");
+  });
+
+  it("Q-muet — `medizinischOeffnen` trace QUI a ouvert et SUR QUI, jamais QUOI", async () => {
+    const typ = await verwaltungRepository.dokumentTypSpeichern({
+      name: "P-R04 Attest", kategorie: "medizinisch", voraussetzungFuerFunktionen: [],
+    });
+    const dok = await verwaltungRepository.dokumentSpeichern({
+      mitarbeiterId: "P-R04-MED", typId: typ.id, ausstellungsdatum: "2026-01-05",
+      fname: "attest-dr-mueller.pdf",
+    });
+    await verwaltungRepository.medizinischOeffnen({ dokumentId: dok.id, akteur: "Verwaltung" });
+    const spuren = (await spurenFuer("P-R04-MED")).filter((e) => e.aktion === "medizinisch_geoeffnet");
+    expect(spuren.length, "une lecture médicale sans une ligne au Verlauf").toBe(1);
+    // n°159 : « Verwaltung » est un mot de RÔLE, il va dans sa colonne.
+    expect(spuren[0].rolle).toBe("Verwaltung");
+    expect(spuren[0].ref.dokumentId).toBe(dok.id);
+    expect(spuren[0].vorher, "le compteur d'accès avant").toBe("0");
+    expect(spuren[0].nachher, "et après").toBe("1");
+    // n°403 / Art. 9 DSGVO : le Verlauf est relu par d'autres rôles — le
+    // CONTENU n'y entre pas. Ni le nom du fichier, ni le nom du type.
+    const texte = JSON.stringify(spuren[0]);
+    expect(texte, "le nom du fichier médical a fui dans le Verlauf").not.toContain("attest-dr-mueller");
+    expect(texte, "le nom du type médical a fui dans le Verlauf").not.toContain("P-R04 Attest");
   });
 });

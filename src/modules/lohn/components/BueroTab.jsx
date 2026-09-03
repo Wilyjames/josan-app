@@ -20,6 +20,9 @@ import { darfLohnsaetze } from "../../../lib/lohnsaetze.js";
 // R05/A1 (03.09.2026) : qui FERME le mois se lit dans la matrice, comme au
 // Monatsabschluss — même service, même domaine « abschluss ».
 import { rechteDienst } from "../../../lib/dienste.js";
+// Q25 (03.09.2026) : qui SAISIT les heures de bureau se lit dans la même
+// matrice — domaine « buero », posé dans roles.js le même matin.
+import { darfSchreiben } from "../../../lib/roles.js";
 import { bueroRepository, bueroMonat, bueroLohnMonat, bueroSoll, ventilation, bueroCsvDatev, BUERO_QK } from "../buero.js";
 // n°238 : l'état du mois vient de son autorité, jamais d'un second calcul.
 import { abschlussRepository, abschlussVermerk } from "../../abschluss/index.js";
@@ -35,9 +38,27 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   const [oeffnenOffen, setOeffnenOffen] = useState(false);
   const [grund, setGrund] = useState("");
 
-  // Bloc 15 : l'Einsatzleitung SUIT (lecture) — saisir/valider/clôturer
-  // reste au Lohnmanager (GF/Admin compris).
-  const darfBuchen = !drole || ["master", "chefin", "lohn"].includes(drole);
+  const schreibRechte = (sd && sd.schreibrechte) || null;
+  // ============================================================
+  //  03.09.2026 — WILFRID TRANCHE (Q25). SAISIR LES HEURES DE BUREAU EST UN
+  //  DOMAINE, PAS UNE LISTE RECOPIÉE DANS L'ÉCRAN.
+  //
+  //  CE QUI EST REMPLACÉ, mot pour mot :
+  //    const darfBuchen = !drole || ["master","chefin","lohn"].includes(drole);
+  //  La même faute que le n°392 a retirée aux taux et R05/A1 à la clôture,
+  //  dans ce fichier même : trois verrous sur la MÊME matière — la paie du
+  //  bureau — dont deux lisaient la matrice et le troisième une copie. La GF
+  //  pouvait ouvrir le domaine « abschluss » à la Verwaltung sans jamais
+  //  pouvoir lui ouvrir la SAISIE qui le précède.
+  //
+  //  MESURE : le domaine `buero` naît avec EXACTEMENT les trois profils que
+  //  cette ligne nommait (roles.js#SCHREIB_BEREICHE.buero, standard
+  //  ["master","chefin","lohn"]). Personne ne gagne ni ne perd un droit ce
+  //  matin — Bloc 15 tient toujours : l'Einsatzleitung SUIT, elle ne saisit
+  //  pas. Ce qui change : le droit se lit et se règle au tableau des droits.
+  //  `!drole` (montage sans profil, bancs & vue Master) reste le repli.
+  // ============================================================
+  const darfBuchen = !drole || darfSchreiben("buero", drole, schreibRechte);
   // ============================================================
   //  R05/A1 (03.09.2026) — FERMER LA PAIE DU BUREAU N'EST PAS SAISIR.
   //
@@ -55,7 +76,6 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   //  garde `darfBuchen` : Bloc 15 la donne au Lohnmanager, ce n'est pas la
   //  même décision et elle n'est pas tranchée ici.
   // ============================================================
-  const schreibRechte = (sd && sd.schreibrechte) || null;
   const darfSchliessen = darfBuchen
     && (!drole || rechteDienst.darf("abschluss", drole, schreibRechte));
   // ============================================================
@@ -82,8 +102,47 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   //  divergent, ce garde se ferme de trop et non de trop peu : il montre
   //  « inconnu » là où la donnée serait lisible — jamais un faux montant.
   // ============================================================
+  //  ------------------------------------------------------------
+  //  03.09.2026 — WILFRID TRANCHE (Q15 / Q16). LA PAIE SE LIT À DEUX ÉTAGES.
+  //
+  //  La question que le n°392 laissait ouverte en toutes lettres —
+  //  « l'Einsatzleitung DOIT-ELLE voir ces euros ? » — est tranchée :
+  //   ① les TAUX NOMINATIFS (le €/h de CHACUN, écran Stundenlöhne) restent
+  //      aux trois profils d'hier, derrière la permission neuve
+  //      `lohnsatz.select` (posée par la migration du même matin) ;
+  //   ② les EUROS DU SUIVI (Verdienst, Lohnkosten) restent LISIBLES à
+  //      l'Einsatzleitung : le Bloc 15 lui donne le suivi, un suivi sans
+  //      euros n'en est pas un.
+  //
+  //  `saetzeLesbar` garde donc son nom et sa source — c'est l'étage ① —, et
+  //  `darfLohnsaetze("einsatzleiter")` reste FAUX. Ce qui change ici : les
+  //  deux colonnes € de la ventilation ne sont plus gardées par lui.
+  //  ------------------------------------------------------------
   const saetzeLesbar = !drole || darfLohnsaetze(drole);
-  const N392_HINWEIS = tt("Beträge nicht sichtbar — die Stundensätze stehen hinter der Lohn-Sperre. Die Stunden stimmen; für die Euro-Spalten fehlt diesem Profil das Recht (lohn.select).");
+  // Le bandeau ne cite plus `lohn.select` : ce n'est plus lui qui coupe.
+  const N392_HINWEIS = tt("Stundensätze bleiben der Lohnbuchhaltung vorbehalten — die Euro-Spalten der Verfolgung bleiben lesbar.");
+  // CHOIX SECONDAIRE, LECTURE LA PLUS PRUDENTE (non tranché par Q16) : tant
+  // que la migration n'a pas ouvert la lecture des montants à ce profil,
+  // `rateFor` ne trouve aucun Grundlohn et rend 0. Écrire « 0,00 € » sur des
+  // heures travaillées serait le mensonge exact que le n°392 a retiré — un
+  // euro INVENTÉ. Un montant nul, sur des heures réelles, sans droit de lire
+  // le taux, reste donc « — » et le dit. Dès que le montant existe, il
+  // s'affiche : la décision n'attend rien.
+  const BETRAG_UNBEKANNT = tt("Kein Betrag berechenbar — die Stunden stehen, der Stundensatz ist für dieses Profil nicht lesbar.");
+  const betragZeigen = (betrag, stunden) => saetzeLesbar || +betrag > 0 || !(+stunden > 0);
+  // ------------------------------------------------------------
+  //  03.09.2026 — WILFRID TRANCHE (Q4). LE BULLETIN NE SE VÉRIFIE PAS À LA
+  //  CALCULETTE, ET IL DOIT LE DIRE.
+  //
+  //  MESURE (R02, ce matin, nachweis.js) : 06:45–15:20 moins 30 min de pause
+  //  = 485 min nettes, 18,00 €/h. La colonne des heures imprime R2(485/60) =
+  //  8,08 h ; la paie, elle, compte 485/60 × 18,00 = 145,50 €. Qui multiplie
+  //  ce qu'il LIT trouve 145,44 € et croit à une erreur de six centimes.
+  //  L'euro NE CHANGE PAS — c'est le bon, il vient de la vraie durée. Seule
+  //  la raison de l'écart devient visible. Même règle ici : `fh()` arrondit
+  //  les heures à deux décimales, les euros viennent de `bueroLohnMonat`.
+  // ------------------------------------------------------------
+  const RUNDUNG_HINWEIS = tt("Stunden gerundet angezeigt — der Lohn rechnet mit der exakten Dauer.");
   const wer = drole === "master" ? tt("Admin") : drole === "chefin" ? tt("Geschäftsführung") : tt("Lohnbüro");
 
   const q = useQuery({ queryKey: BUERO_QK, queryFn: async () => ({
@@ -385,8 +444,14 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
             <div className="ln-panel-t">{tt("Ventilation — Baustelle und Büro getrennt (Büro: nur validierte Stunden)")}</div>
             {/* n°392 : le motif s'écrit EN CLAIR dans le panneau. Une infobulle
                 ne se survole pas au doigt, et un lecteur qui ne survole rien
-                verrait six tirets sans jamais apprendre pourquoi. */}
+                verrait six tirets sans jamais apprendre pourquoi.
+                Q16 (03.09) : le motif ne parle plus des euros du suivi — ils
+                s'affichent — mais des TAUX, qui restent au Lohnbüro. */}
             {!saetzeLesbar && <div className="hint">🔒 {N392_HINWEIS}</div>}
+            {/* Q4 (03.09) : les heures de la colonne sont ARRONDIES, l'euro ne
+                l'est pas. Sans cette ligne, l'écart de quelques centimes passe
+                pour une erreur de calcul. */}
+            <div className="hint">ℹ {RUNDUNG_HINWEIS}</div>
             <div className="table-scroll">
               <table className="tbl"><thead><tr>
                 <th>{tt("Mitarbeiter")}</th>
@@ -403,13 +468,17 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                           ⚠ {tt("Unbekannt")} · {z.maId}</span>
                       : z.name}{z.fix && <span className="wchip blue" style={{ marginLeft: 4 }} title={tt("Fixgehalt / Monat")}>{tt("fix")}</span>}</td>
                     <td className="r">{fh(z.v.baustelle.stunden)}</td>
-                    <td className="r">{saetzeLesbar ? euro(z.v.baustelle.betrag)
-                      : <span className="fns" title={N392_HINWEIS}>—</span>}</td>
+                    {/* Q16 : l'euro du SUIVI s'affiche pour tout profil qui
+                        atteint cet onglet — plus de garde de rôle ici. */}
+                    <td className="r">{betragZeigen(z.v.baustelle.betrag, z.v.baustelle.stunden)
+                      ? euro(z.v.baustelle.betrag)
+                      : <span className="fns" title={BETRAG_UNBEKANNT}>—</span>}</td>
                     <td className="r">{z.v.buero.stunden ? fh(z.v.buero.stunden) : "—"}
                       {z.erfasst > (z.v.buero.stunden || 0) &&
                         <span className="wchip red" style={{ marginLeft: 4 }} title={tt("erfasst, aber noch nicht validiert")}>+{fh(z.erfasst - (z.v.buero.stunden || 0))}</span>}</td>
-                    <td className="r">{saetzeLesbar ? (z.v.buero.betrag ? euro(z.v.buero.betrag) : "—")
-                      : <span className="fns" title={N392_HINWEIS}>—</span>}</td>
+                    <td className="r">{betragZeigen(z.v.buero.betrag, z.v.buero.stunden)
+                      ? (z.v.buero.betrag ? euro(z.v.buero.betrag) : "—")
+                      : <span className="fns" title={BETRAG_UNBEKANNT}>—</span>}</td>
                     <td className="r fns">{soll.monat ? fh(soll.monat) : "—"}</td>
                   </tr>);
                 })}

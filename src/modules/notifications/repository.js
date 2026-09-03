@@ -7,6 +7,8 @@
 //  `who` identifie le destinataire côté client :
 //    { art:'dispo', drole }  — un accès Disposition (cloche du Cockpit)
 //    { art:'ma', id }        — un Mitarbeiter (cloche de la barre MA)
+//    …+ `kontoId` OPTIONNEL sur l'un ou l'autre (Q21, 03.09.2026) : l'id du
+//      COMPTE, seul à recevoir les avis adressés `an:'konto:<id>'`.
 //
 //  Backends :
 //    'demo'   → in-memory seedé (le banc de recette : cloche vivante).
@@ -21,7 +23,7 @@ import { sGet, sSet, sSeriell, DEMO, dualSchreiben } from "../../lib/storage.js"
 import { backendFuer } from "../../data/backendFlag.js";
 import { DISPO_ALLOW } from "../../lib/roles.js";
 import { queryClient } from "../../data/queryClient.js";
-import { hinweiseZuNotifications, wendeStatusAn, wirdGeliefert } from "./logic.js";
+import { hinweiseZuNotifications, wendeStatusAn, wirdGeliefert, istKontoZiel } from "./logic.js";
 import { hinfaelligeMeldungIds } from "./ereignisse.js";
 
 export function notificationsBackend() {
@@ -30,9 +32,19 @@ export function notificationsBackend() {
 }
 
 /** Clé de cache TanStack Query pour un destinataire — par PROFIL côté
- *  Dispo (routage strict Wortlaut 17.07 : chaque drole a SA liste). */
-export const notifKey = (who) =>
-  who && who.art === "ma" ? "ma:" + (who.id || "?") : "dispo:" + ((who && who.drole) || "master");
+ *  Dispo (routage strict Wortlaut 17.07 : chaque drole a SA liste).
+ *
+ *  Q21 (03.09.2026) — le compte, quand il est connu, entre dans la clé. Deux
+ *  personnes peuvent porter le MÊME profil `lohn` : sans ce suffixe, la liste
+ *  mise en cache pour l'une servirait à l'autre, et l'avis personnel
+ *  « Recht geändert » de l'une s'afficherait chez l'autre — exactement la
+ *  diffusion que l'adresse `konto:<id>` existe pour éviter. Le suffixe
+ *  n'apparaît QUE si `kontoId` est fourni : les clés d'aujourd'hui
+ *  (`dispo:master`, `ma:daniel-hebinger`) ne changent pas d'un caractère. */
+export const notifKey = (who) => {
+  const basis = who && who.art === "ma" ? "ma:" + (who.id || "?") : "dispo:" + ((who && who.drole) || "master");
+  return who && who.kontoId ? basis + "|konto:" + who.kontoId : basis;
+};
 
 // ============================================================
 //  Backend DÉMO — seed réaliste, muté en mémoire (banc de recette).
@@ -402,16 +414,25 @@ const kv = {
   // le journal EN DIRECT, hors des deux helpers. « Première fois » se mesure
   // sur une valeur posée (`!neu[k]`) et non sur la présence de la clef — le
   // `g: null` du snooze est donc bien re-datable par la relecture suivante.
+  // 03.09.2026 — WILFRID TRANCHE (Q8) : ce helper ne TRACE pas, et il rend
+  // désormais ce que ses appelants doivent savoir pour tracer JUSTE — `true`
+  // quand il a réellement posé quelque chose, `false` quand tout était déjà
+  // écrit. Sans ce retour, un double-clic sur « Zur Kenntnis genommen »
+  // écrirait DEUX lignes de Verlauf pour un seul geste, ce que la clause ③ de
+  // la garde n158 interdit (« aucune action n'est écrite DEUX fois »). Le
+  // comportement d'écriture, lui, ne change pas d'une virgule.
   async _setStatusErstmals(who, id, patch) {
-    return sSeriell(KV_STATUS_KEY, async () => {
+    let gesetzt = false;
+    await sSeriell(KV_STATUS_KEY, async () => {
       const raw = await sGet(KV_STATUS_KEY, {});
       const ns = nsVon(who);
       const eigen = { ...((raw || {})[ns] || {}) };
       const neu = { ...(eigen[id] || {}) };
-      for (const [k, v] of Object.entries(patch)) if (!neu[k]) neu[k] = v;
+      for (const [k, v] of Object.entries(patch)) if (!neu[k]) { neu[k] = v; gesetzt = true; }
       eigen[id] = neu;
       await sSet(KV_STATUS_KEY, { ...raw, [ns]: eigen });
     });
+    return gesetzt;
   },
   /** La date de lecture peut vivre à DEUX endroits : le journal de statut
    *  (markGelesen) et la notification elle-même (le sidecar v2 en est plein —
@@ -423,16 +444,49 @@ const kv = {
     const eigen = posee.find((n) => n && n.id === id);
     return !!(eigen && eigen.gelesen_am);
   },
+  // ------------------------------------------------------------
+  //  03.09.2026 — WILFRID TRANCHE (Q8) : LA TRACE VIT ICI, PAS DANS LES
+  //  DEUX HELPERS.
+  //
+  //  La garde n158 nomme `_setStatus` et `_setStatusErstmals` dans la dette
+  //  connue (BEKANNT.notifications) avec cette phrase exacte : « la trace, si
+  //  elle manque, se pose chez leurs appelants (bestaetigen, ablehnen) ».
+  //  VÉRIFIÉ le 03.09 : elle manquait. Les deux appelants écrivaient un accusé
+  //  — « Zur Kenntnis genommen » (§5, l'accusé de lecture OBLIGATOIRE d'une
+  //  notification kritisch) et un REFUS (Schicht ablehnen) — et le Verlauf
+  //  n'en portait pas une ligne. Deux décisions durables, muettes.
+  //
+  //  Ce qui est tracé, et rien de plus :
+  //   · `markGelesen` NE trace pas. Lire n'est pas décider ; tracer chaque
+  //     ouverture de cloche noierait le journal sous des non-actes.
+  //   · seule la PREMIÈRE pose écrit (le retour de `_setStatusErstmals`) :
+  //     un rejeu n'ajoute pas une ligne (clause ③ du n158).
+  //   · trace best-effort (`spure`) : un journal muet ne doit jamais empêcher
+  //     quelqu'un d'accuser réception de ce qu'on lui demande d'accuser.
+  //   · le destinataire est nommé par SON espace (`nsVon`) — c'est lui qui
+  //     répond, et le cahier §1 exige de savoir QUI a agi.
+  //  Les backends `demo` et `tables` ne tracent pas, même précédent que
+  //  `zurueckziehen` : la démo est un banc de recette, et la table P2 tiendra
+  //  son journal côté serveur à la bascule.
+  // ------------------------------------------------------------
   async bestaetigen(who, id) {
     const jetzt = new Date().toISOString();
     const gelesen = await this._schonGelesen(id);
-    await this._setStatusErstmals(who, id, gelesen ? { b: jetzt } : { b: jetzt, g: jetzt });
+    const neu = await this._setStatusErstmals(who, id, gelesen ? { b: jetzt } : { b: jetzt, g: jetzt });
+    if (neu) await spure({ aktion: "notification_bestaetigt", ref: id,
+      vorher: null, nachher: jetzt, details: { empfaenger: nsVon(who) } });
   },
   // REFINEMENT #11 — refus : marqué erledigt via le sidecar de statut (lu + accusé).
-  async ablehnen(who, id) {
+  async ablehnen(who, id, grund) {
     const jetzt = new Date().toISOString();
     const gelesen = await this._schonGelesen(id);
-    await this._setStatusErstmals(who, id, gelesen ? { b: jetzt } : { b: jetzt, g: jetzt });
+    const neu = await this._setStatusErstmals(who, id, gelesen ? { b: jetzt } : { b: jetzt, g: jetzt });
+    // Q8 — un refus porte un MOTIF quand l'appelant en a un : le cahier §1
+    // demande « motif lorsqu'il est obligatoire », et le jeter ici le perdrait
+    // définitivement (le sidecar de statut ne garde que deux dates).
+    if (neu) await spure({ aktion: "notification_abgelehnt", ref: id,
+      vorher: null, nachher: jetzt, grund: grund || null,
+      details: { empfaenger: nsVon(who) } });
   },
   // REFINEMENT #11 — snooze : repousse la Frist ET remet la notif en NON-LUE
   // (sinon elle resterait dans « Infos » et ne réémergerait jamais).
@@ -759,6 +813,12 @@ function pruefeEmpfaenger(n) {
   const an = n && n.an;
   if (!an) { console.warn("[notif] ohne Empfänger:", n && n.typ); return; }
   if (an === "dispo" || an === "ma:*" || String(an).startsWith("ma:")) return;
+  // Q21 (03.09.2026) — la cinquième forme d'adresse. Sans cette ligne, TOUT
+  // avis « konto:<id> » partait avec le cri « unbekanntes Adressformat » dans
+  // la console, alors qu'il est parfaitement livré : un faux signalement finit
+  // par apprendre à ne plus lire les vrais. `konto:` NU (sans identifiant)
+  // reste, lui, une faute d'émetteur — et tombe donc dans le warn du bas.
+  if (istKontoZiel(an)) return;
   if (String(an).startsWith("dispo:")) {
     const drole = String(an).slice(6);
     if (!DISPO_ALLOW[drole])
@@ -846,6 +906,17 @@ export const notificationsRepository = {
   },
 };
 
+// 03.09.2026 (Q21) — LA LIMITE CONNUE, NOMMÉE PLUTÔT QUE CACHÉE. L'Edge
+// Function `notify` (supabase/functions/notify/index.ts l.60-69) ne route que
+// 'ma:<id>', 'ma:*', 'dispo' et 'dispo:<drole>' ; tout le reste repart en
+// `400 an: unbekanntes Format`. Un avis « konto:<id> » n'est donc PAS encore
+// miroité dans la table : le `catch` ci-dessous le dira dans la console, et le
+// sidecar KV — toujours écrit (Doppelschreiben 24.07) — garde la cloche. Tant
+// que la maison lit en KV, personne ne perd rien ; le jour où `v2:read_from`
+// passe à `tables`, il faut d'abord apprendre `konto:` à cette fonction.
+// Aucune rustine ici : elle survivrait au correctif et il faudrait y penser
+// deux fois. La ligne exacte part dans `offen` (fonction Edge = hors propriété,
+// et une migration ne s'APPLIQUE jamais depuis un banc).
 function spiegleNotifTabelle(n) {
   (async () => {
     const supabase = await sb();

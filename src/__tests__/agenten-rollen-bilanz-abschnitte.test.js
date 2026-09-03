@@ -112,8 +112,19 @@ describe("ROLLEN · la Bilanz, bloc par bloc", () => {
     expect(BILANZ_SOCKEL).not.toContain("04");
     // Personne n'a reçu, au passage, un bloc que la matrice refuse déjà au
     // profil qui planifie.
-    const neuBenannt = ["teamleiter", "unterkunft", "fahrgemeinschaft", "kraftstoff",
-      "fuhrpark", "verwaltung", "material", "lnb", "projektmanager"];
-    for (const d of neuBenannt) expect(BILANZ_SECS[d]).toEqual(BILANZ_SOCKEL);
+    // 03.09.2026 — WILFRID TRANCHE (Q17, Q18, Q19) : chacun lit le bloc de son
+    // propre metier. Le 04 (les euros) va au carburant et au parc, dont c est la
+    // matiere ; le materiel lit le 06, le LN les 07 et 08 ; le Teamleiter monte a
+    // huit blocs sans le 04. Les profils non tranches restent au socle.
+    for (const d of ["unterkunft", "fahrgemeinschaft", "verwaltung", "projektmanager"])
+      expect(BILANZ_SECS[d], d).toEqual(BILANZ_SOCKEL);
+    expect(BILANZ_SECS.kraftstoff).toEqual([...BILANZ_SOCKEL, "04"].sort());
+    expect(BILANZ_SECS.fuhrpark).toEqual([...BILANZ_SOCKEL, "04"].sort());
+    expect(BILANZ_SECS.material).toEqual([...BILANZ_SOCKEL, "06"].sort());
+    expect(BILANZ_SECS.lnb).toEqual([...BILANZ_SOCKEL, "07", "08"].sort());
+    expect(BILANZ_SECS.teamleiter).toEqual(["01", "02", "03", "05", "06", "07", "08", "09"]);
+    // et personne d autre que les trois profils de tete ne voit l argent, hors metier
+    for (const d of ["teamleiter", "unterkunft", "fahrgemeinschaft", "verwaltung", "material", "lnb", "projektmanager"])
+      expect(BILANZ_SECS[d], d + " ne lit pas les euros").not.toContain("04");
   });
 });

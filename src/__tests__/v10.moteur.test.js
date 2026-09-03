@@ -816,7 +816,10 @@ describe("v10 · la ronde est VRAIMENT parallele (28.08)", () => {
       - (r.match(/await werkzeug\(/g) || []).length
       - (r.match(/function werkzeug\(/g) || []).length;
     expect(nus, "aucun appel a werkzeug sans await").toBe(0);
-    expect((r.match(/await werkzeug\(/g) || []).length).toBeGreaterThanOrEqual(7);
+    // 03.09 (la nuit des 112) : les balayages passent par UNE boucle (l.~344),
+    // donc six SITES d'appel — schirm, oeil, mobil, la boucle des outils, le
+    // greffier, la Porte — chacun attendu. Le seuil compte des sites, pas des outils.
+    expect((r.match(/await werkzeug\(/g) || []).length).toBeGreaterThanOrEqual(6);
     // Le timeout survit au passage a l'asynchrone : un outil coince est
     // toujours abattu, et il le DIT.
     expect(r).toMatch(/setTimeout\([\s\S]{0,120}p\.kill\(\)/);
