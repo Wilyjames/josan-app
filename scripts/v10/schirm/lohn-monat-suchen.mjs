@@ -34,6 +34,29 @@
 //  Il vit HORS de `proben/` : ce dossier ne contient que des sondes
 //  (`*.schirm.mjs`), et un fichier qui n'en est pas une y tuait la volée
 //  entière (K-0087).
+//
+//  ÉTAT AU 03.09.2026, MATIN (l'en-tête se met à jour, il ne s'efface pas) —
+//  RELU SUR LES 34 SONDES, pas déduit :
+//   · AUCUNE sonde ne compare son mois courant à une date écrite en dur. Les
+//     « 2026-08 » qui restent (lohn-absenzen-kategorien, lohn-ausfallschicht,
+//     lohn-buerolohn-doppelzugehoerigkeit, lohn-nachweis-pdf-vorlage,
+//     lohn-zuschlaege-kumul, lohn-etalon-sechs-flaechen) sont des ÉTALONS —
+//     le mois du semis — et ils ont le droit d'être datés : c'est
+//     exactement ce que garde l'assertion ③ du banc
+//     v10.keine-sonde-friert-ein-datum-ein.
+//   · SIX sondes gardent encore une copie locale de la ligne d'horloge
+//     (`new Date().toISOString().slice(0, 7)`) au lieu d'appeler
+//     `monatJetzt()`. Deux d'entre elles y sont ÉPINGLÉES par l'assertion ②
+//     du même banc : les rassembler ici est une réparation qui se paie aussi
+//     dans le banc, donc elle appartient à un tick qui possède les deux.
+//     Une copie ne ment pas — c'est le même geste — mais la prochaine ne le
+//     saura pas.
+//   · LE QUOTA DE SORTIE (Supabase coupé à 402 le 03.09) NE VIENT PAS D'ICI :
+//     une recherche de mois CLIQUE, elle ne renavigue pas — l'app n'est pas
+//     rechargée, et `schirm.mjs` ne comptera donc aucun chargement pour ce
+//     parcours. Ce qu'il coûte est en requêtes de données, un mois visité à
+//     la fois, et c'est `BUDGET_MS` qui le borne. Ne pas relever ce budget
+//     pour « voir plus de mois » sans regarder ce que la barre tire.
 // ============================================================
 
 //  03.09.2026 (tick schirm-monat) — LE MOIS COURANT SE LIT À L'HORLOGE, ICI.

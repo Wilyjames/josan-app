@@ -31,10 +31,36 @@
 //  rapport appartient a l'APPELANT (JOSAN_V10_SCHIRM_RAPPORT), jamais a
 //  SCHIRM : voir la garde plus bas (K-0087).
 //
-//  ETAT AU 03.09.2026 (l'en-tete se met a jour, il ne s'efface pas) :
+//  ETAT AU 03.09.2026, MATIN (l'en-tete se met a jour, il ne s'efface pas) :
 //    · 34 sondes vivent dans proben/ ; le compte du 29.08 (« 35 ») reste
 //      ecrit plus bas parce qu'il DATE une mesure, pas parce qu'il vaut
 //      encore.
+//    · LE COULOIR A NE LANCE PLUS SCHIRM TOUTES LES DIX MINUTES. Supabase
+//      a coupe le projet a 402 (exceed_egress_quota) parce que la ronde
+//      rejouait ces 34 sondes tous les quarts d'heure ou presque : ~4 900
+//      chargements de l'app, ~7 Go PAR JOUR. Depuis le 03.09,
+//      RONDE_A_TAKT_MIN vaut 180 (logik.mjs) — huit tours par jour, plus
+//      UN par build neuf, la seule urgence qui existe (entre deux
+//      deploiements la production ne change pas, la remesurer ne prouve
+//      rien). SCHIRM NE PORTE AUCUNE CADENCE A LUI : il ne dort pas, il
+//      ne boucle pas, il est LANCE. Il LIT celle du couloir pour la rendre
+//      au rapport, jamais pour la decider — un chiffre recopie ici serait
+//      une seconde cadence, donc un second defaut, exactement comme un
+//      second mois (ci-dessous).
+//    · CE QU'UN TOUR COUTE SE COMPTE ET SE DIT. Le rapport porte
+//      `ladungen` : les chargements de l'app (requetes de DOCUMENT vers
+//      `base`), par sonde et au total, avec la projection a la cadence du
+//      couloir. Un quota qu'on ne mesure pas se depasse une seconde fois,
+//      et c'est SCHIRM — pas le couloir — qui ouvre les pages.
+//    · LA CAMPAGNE DES AGENTS EST FINIE : 245 defauts mesures le 02.09,
+//      194 puis 146 preuves reparees, 37 puis 39 devenues SAINES, 31
+//      regles tranchees par Wilfrid (docs/AUTOPILOT/V10/
+//      ENTSCHEIDUNGEN-31-2026-09-03.md, AGENTEN-V10-NACHT-2026-09-03.md).
+//      Base a 57 migrations, garde VERTE. Suite : 790 fichiers, ~10 990
+//      verts et 7 « expected fail » QUI NE SONT PAS DES ROUGES (un defaut
+//      se prouve par `it.fails` et se retourne en `it()` a la reparation).
+//      Porte VERTE et deployee a 09h28 (8d0b9aa3). SCHIRM n'appelle aucun
+//      modele et n'en nomme aucun : il mesure a l'ecran, a zero token.
 //    · LE MOIS NE SE DEVINE PAS. La barre des mois ne porte que les mois
 //      qui comptent une Schicht, et le mois COURANT y entre toujours
 //      (K-1417) : une sonde du Lohn CHOISIT son mois avant de lire, par
@@ -56,6 +82,11 @@ import { join, dirname, isAbsolute } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import puppeteer from "puppeteer-core";
 import { nimmWennFrei, gib } from "../moteur/schleuse.mjs";
+// 03.09.2026 — LA CADENCE SE LIT, ELLE NE SE RECOPIE PAS. Le rapport dit a
+// quel battement le couloir A rejoue ces sondes ; ce chiffre a UN proprietaire
+// (logik.mjs, RONDE_A_TAKT_MIN) et le jour ou il bougera, il bougera ici aussi.
+// Un « 180 » ecrit en dur ici serait une seconde cadence, donc un second defaut.
+import { RONDE_A_TAKT_MIN } from "../moteur/logik.mjs";
 import { chromePfad, serveurLocal, sitzungAmSchirm, sitzungBefund, speicherSchluessel, konsoleSortieren, RAHMEN_KONSOLE_ERWARTET } from "../gemeinsam.mjs";
 
 // K-0395 : 90 s — au-dessus des 46-50 s mesures sous charge, sous le timeout de 20 min du couloir.
@@ -122,7 +153,9 @@ if (PROFIL && !isAbsolute(PROFIL)) {
 // ============================================================
 //  K-0087 (29.08) — UN RAPPORT NOMME « LETZTER-LAUF » N'APPARTIENT A
 //  PERSONNE. Trois appelants ecrivaient dans le MEME fichier : la ronde
-//  (couloir A, production, toutes les 10 min), la Porte en P5 (ticket
+//  (couloir A, production, toutes les 10 min A L'EPOQUE — c'est ce
+//  battement-la qui a fait sauter le quota de sortie le 03.09 ; il vaut
+//  180 min depuis, voir l'en-tete), la Porte en P5 (ticket
 //  local) et la Porte en P7 (production). Le dernier ecrivain effacait
 //  la preuve du precedent — et un verdict qu'on ne peut plus relire
 //  n'est pas une preuve.
@@ -173,6 +206,32 @@ let serveur = null;
 // fichier qui le contient (K-0087).
 const rapport = { joue_le: new Date().toISOString(), rapport: NOM_RAPPORT, aufruf: args.join(" "), base: BASE, mode: PROD ? "PRODUKTION" : "LOKAL", geplant: choisis.length, sondes: [], verdict: "VERT" };
 
+// ============================================================
+//  03.09.2026 — CE QU'UN TOUR COUTE, EN CHARGEMENTS DE L'APP.
+//  Supabase a coupe le projet a 402 (exceed_egress_quota) et personne ne
+//  pouvait dire de combien : le couloir savait a quelle CADENCE il lancait
+//  SCHIRM, jamais ce qu'UN lauf consommait. Or c'est ici, et nulle part
+//  ailleurs, qu'on ouvre les pages — le compte se prend a la source.
+//  On compte la requete de DOCUMENT, celle qui tire l'app entiere : ni les
+//  images ni les appels de donnees, qui ne disent pas « un ecran de plus ».
+//  Ce qui part vers une AUTRE origine se compte a part au lieu de se
+//  fondre dans le total : un document etranger n'est pas un chargement de
+//  l'app, et un total qui melange les deux ment dans les deux sens.
+//  Le compte est RENDU, jamais decisif : SCHIRM mesure son cout, il ne
+//  refuse pas de mesurer a cause de lui.
+// ============================================================
+let ladungenApp = 0;
+let ladungenFremd = 0;
+const gardeZaehler = { ladungen: 0 };
+const ladungenZaehlen = (page, compte) => {
+  page.on("request", (r) => {
+    if (r.resourceType() !== "document") return;
+    if (!String(r.url()).startsWith(BASE)) { ladungenFremd++; return; }
+    ladungenApp++;
+    if (compte) compte.ladungen = (compte.ladungen || 0) + 1;
+  });
+};
+
 // Declare hors du try : la fermeture du navigateur et la reddition du jeton
 // appartiennent au `finally`, sinon un lauf qui jette laisse un Chrome
 // orphelin ET l'ecluse tenue jusqu'a la sortie du processus (03.09).
@@ -186,11 +245,24 @@ try {
   // en P7, la ronde, les laufs). Le cabler ailleurs et pas ici laisserait
   // l'ecluse percee par sa plus grande porte : six mesureurs se relaieraient
   // proprement pendant qu'un SCHIRM ouvrirait un onzieme Chrome par-dessus.
-  const jetonSchirm = await nimmWennFrei("CHROME", MOI_SCHIRM, { pollMs: 10000, maxWartenMs: 20 * 60000 });
+  // 03.09 — LE CHIFFRE DE L'ATTENTE N'EXISTE QU'UNE FOIS. Il vivait DEUX
+  // fois : dans `maxWartenMs` et, ecrit a la main, dans la phrase du refus.
+  // Deux chiffres qui disent la meme chose derivent — et c'est la PHRASE que
+  // le couloir recopie dans son constat, donc c'est elle qui aurait menti.
+  //
+  // ET IL TOUCHE CELUI DE L'APPELANT : la ronde lance SCHIRM avec un timeout
+  // de 20 min (ronde.mjs, `werkzeug("schirm", args, 20, …)`). Attendre 20 min
+  // l'ecluse, c'est donc etre tue a la seconde ou on l'obtient — et tue par
+  // SIGTERM, sans que la garde `abbruch` plus bas puisse ecrire le rapport
+  // rouge qui NOMME l'ecluse. Le fait est ici ; l'aligner (attendre moins que
+  // l'appelant, ou lui faire dire son plafond) appartient a un tick qui
+  // possede les deux fichiers.
+  const ECLUSE_WARTEN_MIN = 20;
+  const jetonSchirm = await nimmWennFrei("CHROME", MOI_SCHIRM, { pollMs: 10000, maxWartenMs: ECLUSE_WARTEN_MIN * 60000 });
   if (!jetonSchirm.genommen) {
     throw new Error("PAS PU MESURER A L'ECRAN : l'ecluse du navigateur est tenue depuis "
       + `${jetonSchirm.alterMin ?? "?"} min par ${jetonSchirm.wer ?? "un autre mesureur"}, `
-      + "et 20 min d'attente n'ont pas suffi. Aucun verdict n'est rendu plutot qu'un verdict faux.");
+      + `et ${ECLUSE_WARTEN_MIN} min d'attente n'ont pas suffi. Aucun verdict n'est rendu plutot qu'un verdict faux.`);
   }
   navigateur = await puppeteer.launch({
     executablePath: chromePfad(), headless: "new",
@@ -226,6 +298,9 @@ try {
     let befund = { lebt: false, motif: "jeton non relu (la page n'a pas repondu)" };
     const sonde = await navigateur.newPage();
     sonde.setDefaultNavigationTimeout(NAVIGATION_PLAFOND_MS);   // K-0395
+    // 03.09 — LA PAGE DE GARDE CHARGE L'APP, ELLE AUSSI. L'oublier ferait
+    // dire au rapport un chargement de moins que ce que le quota a paye.
+    ladungenZaehlen(sonde, gardeZaehler);
     try {
       await sonde.goto(BASE, { waitUntil: "domcontentloaded" });
       // Le JETON se lit d'abord, a la seconde ou l'ancien garde le lisait :
@@ -344,6 +419,9 @@ try {
     // les attentes de chaque sonde restent les siennes (rendre une sonde
     // patiente peut la rendre aveugle : ce n'est pas le meme geste).
     page.setDefaultNavigationTimeout(NAVIGATION_PLAFOND_MS);
+    // 03.09 — le cout de CETTE sonde, sur SA ligne : un tour cher se lit
+    // alors par sonde, et non comme un total qu'on ne sait pas repartir.
+    ladungenZaehlen(page, ligne);
     // n°384 : une ligne de console qui ne dit pas DE QUOI elle parle ne se
     // trie pas. « Failed to load resource: net::ERR_INTERNET_DISCONNECTED »
     // est le MÊME texte pour un morceau de l'app et pour un appel à la table
@@ -463,8 +541,38 @@ try {
   if (serveur) serveur.kill();
 }
 
+// ============================================================
+//  03.09.2026 — LE QUOTA DE SORTIE, AU RAPPORT.
+//  Le compte se pose ICI, hors du try comme du finally : un lauf
+//  INTERROMPU a deja coute ce qu'il a coute, et son cout est meme le
+//  chiffre le plus utile du jour ou le quota se referme. La projection
+//  vaut pour un couloir A qui ne serait reveille par AUCUN build — c'est
+//  un PLANCHER, et elle le dit, parce qu'un build neuf ajoute un tour.
+//  `gemessen_ueber` nomme ce qui est compte : sans lui, un lecteur prend
+//  ce chiffre pour des octets, et le quota se discute sur un malentendu.
+// ============================================================
+rapport.takt_couloir_a_min = RONDE_A_TAKT_MIN;
+// Une sonde SAUTEE ou REFUSEE n'a rien charge : la compter au denominateur
+// ferait baisser le cout moyen a mesure que le lauf mesure MOINS.
+const zahlende = rapport.sondes.filter((s) => s.ladungen > 0).length;
+rapport.ladungen = {
+  app: ladungenApp,
+  garde: gardeZaehler.ladungen,
+  fremd: ladungenFremd,
+  sondes_die_luden: zahlende,
+  je_sonde: zahlende ? +((ladungenApp - gardeZaehler.ladungen) / zahlende).toFixed(2) : 0,
+  hochrechnung_je_tag: Math.round(ladungenApp * (1440 / RONDE_A_TAKT_MIN)),
+  hochrechnung_grund: `plancher : ${Math.round(1440 / RONDE_A_TAKT_MIN)} tours/jour au battement de ${RONDE_A_TAKT_MIN} min du couloir A,`
+    + " plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+  gemessen_ueber: "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees",
+};
+
 const sortie = join(repo, "docs", "AUTOPILOT", "V10");
 mkdirSync(sortie, { recursive: true });
 writeFileSync(join(sortie, NOM_RAPPORT), JSON.stringify(rapport, null, 2));
 console.log(`\nSCHIRM: ${rapport.verdict} (${rapport.mode}). Rapport: docs/AUTOPILOT/V10/${NOM_RAPPORT}`);
+console.log(`SCHIRM: quota de sortie — ${ladungenApp} chargement(s) de l'app pour ce tour`
+  + ` (${zahlende} sonde(s) ont charge, ${gardeZaehler.ladungen} pour la page de garde`
+  + `${ladungenFremd ? `, ${ladungenFremd} document(s) d'une autre origine` : ""}) —`
+  + ` soit ~${rapport.ladungen.hochrechnung_je_tag}/jour au battement de ${RONDE_A_TAKT_MIN} min du couloir A, plus un tour par build neuf.`);
 process.exitCode = rapport.verdict === "VERT" ? 0 : 1;

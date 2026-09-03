@@ -58,6 +58,18 @@
 //     une heure avant que le verrou ne soit reprenable. Le defaut se
 //     lit maintenant sur l'ecluse demandee (son plafond d'age + une
 //     marge), jamais sur un nombre unique.
+//
+//  03.09 (adaptation du soir) — ④ LE RENDU POUVAIT LEVER. `nimm` avait
+//   deja appris que la depouille d'un orphelin « ne doit JAMAIS faire
+//   echouer la pose » ; le meme geste, pris par l'autre bout, ne l'avait
+//   pas appris. Un rmSync refuse par Windows (antivirus, poignee encore
+//   ouverte) partait du `finally` de mitSchleuse, ou une exception
+//   REMPLACE le resultat du travail deja fait — et l'ecluse restait posee
+//   jusqu'a son plafond : 45 min de famine sur MESS (SCHLEUSE_MESS_MAX_MIN),
+//   90 sur D. Le rendu ecarte par RENAME, dit ce qu'il n'a pas pu faire,
+//   et ne leve plus. Et la MARQUE traverse desormais le pont CLI
+//   (`schleuse-gib <art> <wer> [marke]`, moteur-cli) : le chemin de la
+//   serie — le seul qui compte en production — n'est plus juge au nom seul.
 // ============================================================
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync, renameSync, statSync } from "node:fs";
@@ -218,7 +230,30 @@ export function gib(art, wer, marke = MEINE_MARKEN.get(art)) {
   if (!inhalt) { MEINE_MARKEN.delete(art); return true; }
   if (inhalt.wer !== wer) return false;
   if (marke && inhalt.seit && inhalt.seit !== marke) return false;
-  rmSync(chemin(art), { force: true });
+  // 03.09 (adaptation du soir) · UN RENDU NE LEVE JAMAIS. Meme famille que
+  //  la depouille de l'orphelin dans `nimm` (« sa suppression ne doit JAMAIS
+  //  faire echouer la pose ») — prise par l'autre bout, et jamais traitee.
+  //  Windows refuse parfois un rmSync (antivirus, poignee encore ouverte) :
+  //  l'exception partait alors du `finally` de mitSchleuse, ou elle REMPLACE
+  //  le resultat — ou l'exception — du travail deja fait, et l'ecluse restait
+  //  posee jusqu'a son plafond : 45 min de famine sur MESS, 90 sur D, pour un
+  //  fichier qu'on avait le droit d'effacer. On ecarte donc d'abord par un
+  //  RENAME (l'ecluse est libre a l'instant meme, c'est cela qui compte), on
+  //  efface la depouille si on peut, et on rend `false` plutot que de lever.
+  try { rmSync(chemin(art), { force: true }); }
+  catch (e) {
+    const beiseite = `${chemin(art)}.${process.pid}.gegeben`;
+    try {
+      renameSync(chemin(art), beiseite);
+      try { rmSync(beiseite, { force: true }); } catch { /* depouille : le plafond d'age n'en juge plus, elle n'est plus un verrou */ }
+    } catch (e2) {
+      if (!e2 || e2.code !== "ENOENT") {
+        console.error(`schleuse: ${art} NON RENDUE (${(e && e.code) || e}) — le verrou reste au sol jusqu'a son plafond `
+          + `(${REGELN[art].maxMin} min), ou il sera repris comme orphelin. Rien n'est leve : le travail garde son resultat.`);
+        return false;
+      }
+    }
+  }
   MEINE_MARKEN.delete(art);
   return true;
 }

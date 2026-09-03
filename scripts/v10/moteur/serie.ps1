@@ -383,7 +383,7 @@ function PoolPflegen {
   $liste = @()
   foreach ($v in $vivants) { $liste += @{ typ = "revier"; revier = $v.revier; pid = $v.pid } }
   if ($script:ImTick) { $liste += @{ typ = "urteil"; pid = $PID } }
-  $plan = MoteurCli "pool-plan" @($freiMB, $browser) ((ConvertTo-Json $liste -Compress -Depth 4))
+  $plan = MoteurCli "pool-plan" @($freiMB, $browser, $lancesHeute) ((ConvertTo-Json $liste -Compress -Depth 4))
   # 03.09 : un plan illisible se DIT. Ce retour muet pouvait durer des heures
   # (pool vide, aucune mesure, aucune ligne au journal pour l'expliquer).
   $p = $null; try { $p = $plan.out | ConvertFrom-Json } catch { Log "POOL: plan illisible ($($plan.out)) - aucun lancement ce tour."; return }

@@ -41,6 +41,10 @@
 //  EN PREMIER, et la tolerance de la cloture ne couvre plus que le motif
 //  qu'elle vise (« Rien a clore ») : tout autre refus repart a l'ecart avec
 //  sa cause, jamais dans un compte muet.
+//  Et le meme soir : `lege` promettait « sinon c'est un constat, et il le
+//  porte ecrit » par un simple defaut d'etalement — qu'un appelant nommant
+//  `art` avec du vide (`art: e.art` d'une entree qui n'en avait pas)
+//  ecrasait sans un mot. La promesse se tient maintenant sur la VALEUR.
 // ============================================================
 
 import { readFileSync, appendFileSync, existsSync, mkdirSync, renameSync, rmSync } from "node:fs";
@@ -74,6 +78,13 @@ export function lege(couloir, konstat = {}) {
   // qu'on pouvait LIRE du moteur. Un couloir qui veut deposer autre chose
   // qu'un constat le dit ; sinon c'est un constat, et il le porte ecrit.
   const avecArt = { couloir, am: new Date().toISOString(), art: "konstat", ...konstat };
+  // 03.09 (adaptation du soir) : LE DEFAUT DE 29.08 REVENAIT PAR LA PORTE DE
+  // DERRIERE. Le defaut par etalement ne tient que si l'appelant ne NOMME pas
+  // `art` — un couloir qui relaie ce qu'il a lu (`art: e.art`, `art: undefined`,
+  // `art: ""`) ecrasait « konstat » par du vide, et le fait repartait sans art,
+  // exactement comme les 23 du 29.08. On ne juge donc plus sur la presence de
+  // la clef mais sur sa VALEUR : un art vide n'est pas un art.
+  if (typeof avecArt.art !== "string" || !avecArt.art.trim()) avecArt.art = "konstat";
   appendFileSync(boite(couloir), JSON.stringify(avecArt) + "\n", "utf8");
 }
 

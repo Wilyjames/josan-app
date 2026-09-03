@@ -3,12 +3,17 @@
 //  PowerShell. La serie (serie.ps1) ne recopie AUCUNE logique : elle
 //  appelle ce CLI, et la verite vit dans logik.mjs, testee au banc.
 //
-//  Gestes (03.09 : l'en-tete n'en listait que sept sur douze — cinq
+//  Gestes (03.09 : l'en-tete n'en listait que six sur ONZE — cinq
 //  gestes nes entre le 28.08 et le 02.09 n'etaient nommes NULLE PART,
 //  ni ici ni dans le message d'erreur du bas ; un en-tete qui raconte
-//  un etat disparu se met a jour, il ne s'efface pas) :
-//    schleuse-nimm <D|MESS|CHROME> <wer> [pid]  exit 0 = prise (JSON)
-//    schleuse-gib  <D|MESS|CHROME> <wer>        exit 0 = rendue
+//  un etat disparu se met a jour, il ne s'efface pas.
+//  03.09 (adaptation du soir) : la liste, elle, en portait bien ONZE —
+//  mais le compte disait « sept sur douze » ici et « six sur douze » en
+//  bas. Un en-tete a moitie corrige ment encore : ONZE gestes, et le
+//  compte se lit sur la liste, jamais de memoire) :
+//    schleuse-nimm <D|MESS|CHROME> <wer> [pid]  exit 0 = prise (le JSON
+//                                     porte la MARQUE de la pose)
+//    schleuse-gib  <D|MESS|CHROME> <wer> [marke]  exit 0 = rendue
 //    schleuse-pruefe <D|MESS|CHROME>  LIT une ecluse sans la prendre
 //                                     (Wortlaut 187, voie a)
 //    klassifiziere <code>             lit la sortie du worker sur stdin,
@@ -17,8 +22,10 @@
 //    fehler-warte-ms <n>              ms d'attente apres n echecs de suite
 //    worker-wahl <typ> <dossier> <n>  modele + charge pour ce travail
 //                                     (Wortlaut 178), en JSON
-//    pool-plan <freiMB> <browser>     lit les workers VIVANTS sur stdin,
-//                                     rend ce qu'il faut lancer (187)
+//    pool-plan <freiMB> <browser> [mesureursDuJour]
+//                                     lit les workers VIVANTS sur stdin,
+//                                     rend ce qu'il faut lancer (187) et
+//                                     le QUOTA DU JOUR (03.09, egress)
 //    wiederaufnahmen                  rend leur chance aux mises de cote
 //                                     mures, sous l'ecluse D
 //    beiseite <id> <motif…>           sort un dossier de la file AVEC son
@@ -60,20 +67,48 @@ async function stdinLesen() {
   return Buffer.concat(morceaux).toString("utf8").replace(/^﻿/, "");
 }
 
+// 03.09 (adaptation du soir) · UNE ECLUSE MAL NOMMEE SORTAIT EN PILE NUE.
+//  `chemin()` leve « Ecluse inconnue : X » ; les trois gestes d'ecluse la
+//  laissaient remonter : node ecrivait une pile sur stderr et RIEN sur
+//  stdout. Cote serie, `($m.out | ConvertFrom-Json).frei` levait a son
+//  tour et tombait dans son catch — qui traite le doute comme « fenetre
+//  PRISE ». La conduite etait donc juste PAR ACCIDENT, et le journal ne
+//  nommait pas la cause. Le refus se DIT maintenant, en JSON parsable, et
+//  toujours du cote sur : frei:false, genommen:false.
+const ecluseFehler = (e, zusatz) => {
+  const motif = String((e && e.message) || e).split("\n")[0];
+  console.error(`${geste}: ${motif} — refus rendu en JSON, jamais une pile nue ; le doute se range du cote de l'ecluse PRISE.`);
+  console.log(JSON.stringify({ frei: false, wer: "?", alterMin: 0, fehler: motif, ...zusatz }));
+  process.exit(1);
+};
+
 if (geste === "schleuse-pruefe") {
   // LIRE une ecluse sans la prendre — le pool doit savoir si une Porte
   // mesure, sans lui voler sa fenetre au passage (Wortlaut 187, voie a).
   const { pruefe } = await import("./schleuse.mjs");
-  console.log(JSON.stringify(pruefe(rest[0] || "MESS")));
+  try { console.log(JSON.stringify(pruefe(rest[0] || "MESS"))); }
+  catch (e) { ecluseFehler(e); }
 } else if (geste === "schleuse-nimm") {
   // 02.09 (n°433, suite) : le porteur REEL de l'ecluse est le processus qui
   // la demande (la serie, $PID), pas ce node ephemere qui meurt aussitot —
   // sinon le verrou etait juge orphelin des sa pose.
-  const r = nimm(rest[0], rest[1] || "serie", rest[2] ? +rest[2] : undefined);
+  let r;
+  try { r = nimm(rest[0], rest[1] || "serie", rest[2] ? +rest[2] : undefined); }
+  catch (e) { ecluseFehler(e, { genommen: false }); }
   console.log(JSON.stringify(r));
   process.exit(r.genommen ? 0 : 1);
 } else if (geste === "schleuse-gib") {
-  process.exit(gib(rest[0], rest[1] || "serie") ? 0 : 1);
+  // 03.09 (adaptation du soir) · LA MARQUE TRAVERSE LE PONT. schleuse.mjs
+  // ne rend que le verrou qu'on a pose (la marque = le `seit` ecrit), mais
+  // par ce CLI `nimm` et `gib` sont DEUX node : la marque en memoire est
+  // perdue entre les deux et le NOM redevenait seul juge. Or la serie prend
+  // D sous le nom fixe « serie » a chaque tick — le defaut ① de l'ecluse
+  // (un tick devenu orphelin efface, en finissant, le verrou du tick qui
+  // l'a repris) restait donc entier sur le seul chemin qui compte en
+  // production. Le JSON de `schleuse-nimm` porte deja `marke` : l'appelant
+  // n'a qu'a la rendre ici. Absente, le nom reste juge, comme avant.
+  try { process.exit(gib(rest[0], rest[1] || "serie", rest[2] || undefined) ? 0 : 1); }
+  catch (e) { ecluseFehler(e, { gegeben: false }); }
 } else if (geste === "klassifiziere") {
   const ausgabe = await stdinLesen();
   // 03.09 : un code d'echec ILLISIBLE ne doit jamais passer pour un succes.
@@ -108,7 +143,7 @@ if (geste === "schleuse-pruefe") {
   // Wortlaut 187 : le PowerShell mesure le monde (qui vit) et demande ICI
   // ce qu'il lance. Toute la decision vit dans logik.mjs, testee a froid.
   // Entree sur stdin : [{ typ, revier?, pid }] — les workers vivants.
-  const { poolPlan } = await import("./logik.mjs");
+  const { poolPlan, MESSUNGEN_JE_TAG_MAX } = await import("./logik.mjs");
   const { offeneEintraege } = await import("../greffier/register.mjs");
   let laufende = [];
   // UN CATCH MUET EST CE QUI A RENDU LE BOM INVISIBLE (29.08). Ce
@@ -181,7 +216,29 @@ if (geste === "schleuse-pruefe") {
     freiMB: zahl(rest[0]),
     browser: zahl(rest[1]),
   });
-  console.log(JSON.stringify(plan));
+  // 03.09.2026 (adaptation du soir) · LE QUOTA DE SORTIE A UN MOT A DIRE ICI.
+  //  Supabase a coupe le projet a 402 (exceed_egress_quota) : 143 mesureurs
+  //  dans la seule nuit du 02 au 03, chacun chargeant l'app en production.
+  //  Le frein existe — mais il vit dans serie.ps1, avec le nombre 48 ECRIT EN
+  //  DUR a cote d'un commentaire qui renvoie a MESSUNGEN_JE_TAG_MAX : deux
+  //  verites pour un seul plafond, et la logique (« la verite vit dans
+  //  logik.mjs ») du mauvais cote du pont. Le plan REND donc toujours le
+  //  quota et ce qu'il en sait, et il freine lui-meme des qu'on lui donne le
+  //  compte du jour en 3e argument — un compte absent ne freine rien (le
+  //  garde de la serie reste, aucun appelant ne change de comportement).
+  //  Seuls les MESUREURS tombent : le quota nomme les mesureurs, et le
+  //  correcteur (un seul, seriel) vide la dette sans rejouer la production.
+  const heuteSchon = zahl(rest[2]);
+  const gebremstTag = heuteSchon !== null && heuteSchon >= MESSUNGEN_JE_TAG_MAX;
+  if (gebremstTag) {
+    const grund = `budget du jour atteint (${heuteSchon}/${MESSUNGEN_JE_TAG_MAX} mesureurs lances aujourd'hui) `
+      + "— quota de sortie Supabase (03.09) : plus aucun mesureur avant minuit, le correcteur passe.";
+    console.error(`pool-plan: ${grund}`);
+    console.log(JSON.stringify({ ...plan, starten: plan.starten.filter((s) => s.typ !== "revier"),
+      platz: 0, tagesQuota: MESSUNGEN_JE_TAG_MAX, heuteSchon, gebremstTag: true, grund }));
+    process.exit(0);
+  }
+  console.log(JSON.stringify({ ...plan, tagesQuota: MESSUNGEN_JE_TAG_MAX, heuteSchon, gebremstTag: false }));
 } else if (geste === "wiederaufnahmen") {
   // AUCUNE MESURE NE S'IGNORE (29.08). Toute mise de cote est TEMPORAIRE :
   // arrivee a maturite, elle revient d'elle-meme dans la file. On ne lit
@@ -265,14 +322,16 @@ if (geste === "schleuse-pruefe") {
     console.log(JSON.stringify(r));
   } finally { gib("D", "serie-einlesen"); }
 } else {
-  // 03.09 : ce message n'avait pas suivi. Il nommait six gestes sur douze —
+  // 03.09 : ce message n'avait pas suivi. Il nommait six gestes sur ONZE —
   // schleuse-pruefe, pool-plan, wiederaufnahmen, beiseite, einlesen y
   // manquaient depuis leur naissance (28.08 au 02.09). Une faute de frappe
   // sur « pool-plan » rendait donc un message qui ne le citait pas : on
   // cherchait un geste disparu qui n'avait jamais ete retire. La liste
-  // vit ici, en un seul endroit, avec celle de l'en-tete.
+  // vit ici, en un seul endroit, avec celle de l'en-tete — et le compte
+  // se lit SUR elle (`GESTEN.length`), pour qu'aucun des deux ne puisse
+  // plus annoncer « douze » quand la maison en porte onze.
   const GESTEN = ["schleuse-nimm", "schleuse-gib", "schleuse-pruefe", "klassifiziere", "warte-ms",
     "fehler-warte-ms", "worker-wahl", "pool-plan", "wiederaufnahmen", "beiseite", "einlesen"];
-  console.error(`moteur-cli: geste inconnu (${JSON.stringify(geste ?? null)}) — ${GESTEN.join("|")}`);
+  console.error(`moteur-cli: geste inconnu (${JSON.stringify(geste ?? null)}) — ${GESTEN.length} gestes : ${GESTEN.join("|")}`);
   process.exit(2);
 }
