@@ -98,18 +98,35 @@ describe("R13 · la bannière Unterkunft-Fälle et le lit d'un autre chantier", 
     expect(APP).toContain('stufe==="andere_baustelle"');
   });
 
-  // ---- LE DÉFAUT ----
-  it("KETTE · le bloc des Fälle ne connaît que `fehlt` et `pruefung`", () => {
+  // ---- LE DÉFAUT, ET SA RÉPARATION ----
+  // 03.09 (18 h) : la règle est portée par `dispoSitzung` / `HAUS_STUFEN`, le
+  // banc lit la forme d'aujourd'hui. À 17 h, R13 · A4 a supprimé la RECOPIE :
+  // les deux branches répétaient l'énumération de `maHausStatus` (`st==="fehlt"`,
+  // `st==="pruefung"`) et c'est cette recopie qui avait laissé tomber
+  // `andere_baustelle`. Le tri passe maintenant par l'autorité unique
+  // `hausStufeSeau`, confrontée à `HAUS_STUFEN` (les cinq verdicts). La règle
+  // gardée ne change pas d'un mot : le bloc des Fälle voit TOUS les verdicts,
+  // « un lit chez le voisin » compris.
+  it("KETTE · le bloc des Fälle trie par `hausStufeSeau` — les cinq verdicts, sans trou", () => {
     const debut = APP.indexOf("const st=hausStufeVon(m.name,maUnterkunftAm(unterkuenfte,m.id,dd2)");
     expect(debut, "le bloc des Unterkunft-Fälle est bien à sa place").toBeGreaterThan(0);
     const fin = APP.indexOf("if(!ohne.length)continue;", debut);
     expect(fin, "et il se referme sur ohne.length").toBeGreaterThan(debut);
-    const bloc = APP.slice(debut, fin);
-    expect(bloc, "le verdict `fehlt` est bien lu").toContain('st==="fehlt"');
-    expect(bloc, "le verdict `pruefung` est bien lu").toContain('st==="pruefung"');
+    // commentaires retirés : on mesure le CODE, jamais l'histoire écrite autour.
+    const bloc = APP.slice(debut, fin).replace(/^\s*\/\/.*$/gm, "");
+    expect(bloc, "le seau « fall » ouvre bien un Unterkunft-Fall")
+      .toContain('hausStufeSeau(st)==="fall"');
+    expect(bloc, "le seau « unklar » garde le doute à l'écran (G2)")
+      .toContain('hausStufeSeau(st)==="unklar"');
     expect(bloc,
-      "`andere_baustelle` tombe entre les branches et disparaît du compteur")
-      .toContain("andere_baustelle");
+      "le tri recopie de nouveau l'énumération de maHausStatus — c'est PAR LÀ que `andere_baustelle` avait disparu")
+      .not.toMatch(/st==="(fehlt|pruefung|andere_baustelle|vorhanden|nicht_notwendig)"/);
+    // Et l'autorité, en tête de fichier, couvre les cinq — `andere_baustelle`
+    // est un CAS (il n'a pas de lit POUR CE JOUR-LÀ), pas un simple avertissement.
+    expect(APP, "les cinq verdicts de `maHausStatus` ne sont plus énumérés qu'ici")
+      .toContain('export const HAUS_STUFEN=["vorhanden","andere_baustelle","fehlt","pruefung","nicht_notwendig"];');
+    expect(APP, "`andere_baustelle` doit tomber dans le seau « fall »")
+      .toContain('export const hausStufeSeau=(stufe)=>(stufe==="fehlt"||stufe==="andere_baustelle")?"fall"');
   });
 
   it("KETTE · deux autres lecteurs ne passent pas le chantier — le fait ne peut PAS naître", () => {

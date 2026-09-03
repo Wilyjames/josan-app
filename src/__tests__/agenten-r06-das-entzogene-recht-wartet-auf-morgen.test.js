@@ -230,7 +230,7 @@ describe("R06 · A12 — ce qui est DÉJÀ acquis, et qu'il ne faut pas défaire
     expect(GATE).toContain('if (k && k.indexOf("josan_drole") === 0) sessionStorage.removeItem(k);');
   });
 
-  it("le coût de la question est CHIFFRÉ — 19 vues et 3 domaines d'écriture restent ouverts", () => {
+  it("le coût de la question est CHIFFRÉ — 19 vues et 4 domaines d'écriture restent ouverts", () => {
     // Ce que garde, jusqu'à la fermeture de l'onglet, quelqu'un dont on
     // vient de retirer `lohn`. Ces nombres sont ceux portés à Wilfrid.
     expect(DISPO_ALLOW.lohn).toHaveLength(19);
@@ -243,8 +243,53 @@ describe("R06 · A12 — ce qui est DÉJÀ acquis, et qu'il ne faut pas défaire
     // valait exactement le même droit. Le chiffre porté à Wilfrid ne monte
     // pas parce qu'un droit a été donné : il monte parce qu'un droit qui
     // existait déjà entre enfin dans le tableau où on le compte.
+    // 03.09.2026, R21 (defaut ④) — DE TROIS A QUATRE, meme raison exactement.
+    // Le domaine `dateien` (fichiers et Baustellen-Postfach) n'existait pas :
+    // la Lohnbuchhaltung posait DEJA des statuts sur les Lohnabrechnungen du
+    // Datencenter (`datencenter/logic.js`, categorie `lohn`), par une liste
+    // recopiee au milieu de l'ecran — invisible de cette mesure alors qu'elle
+    // valait le meme droit. Le chiffre porte a Wilfrid monte parce qu'un
+    // droit deja exerce entre dans le tableau, pas parce qu'on l'a donne.
     const schreibt = Object.keys(SCHREIB_BEREICHE).filter((b) => darfSchreiben(b, "lohn"));
-    expect(schreibt).toEqual(["durchfuehrung", "abschluss", "buero"]);
+    expect(schreibt).toEqual(["durchfuehrung", "abschluss", "buero", "dateien"]);
+  });
+
+  // ------------------------------------------------------------
+  //  03.09.2026 (17 h) — CE QUI RESTAIT APRÈS Q20, ET QUI EST FERMÉ.
+  //
+  //  Q20 avait posé la relecture (l'effet qui lâche un profil disparu du
+  //  compte, et `go()` qui consulte la liste fraîche). Re-mesuré ce soir : la
+  //  session vivante gardait encore TROIS choses, toutes du côté de
+  //  `abschluss`, le domaine qui fige la photo de la paie.
+  //   (1) LE MENU LATÉRAL appelait `setView(id)` NU : la surface de
+  //       navigation la plus empruntée de l'app contournait le point
+  //       d'étranglement de Q20 — la garde existait, le chemin réel ne la
+  //       traversait pas.
+  //   (2) LE MENU SE CALCULAIT SUR `ansichtenVon(drole)` SEUL, sans la liste
+  //       fraîche du compte : dans le rendu qui précède l'effet, les 19 vues
+  //       du profil retiré étaient encore listées, et cliquables.
+  //   (3) L'ÉCRAN DÉJÀ OUVERT SURVIVAIT AU RETRAIT : `view` était un
+  //       `useState` reposé par un effet, donc APRÈS le rendu. Quelqu'un
+  //       ASSIS sur `lohnmonat` gardait l'écran et ses boutons d'écriture —
+  //       « au prochain écran » ne dit rien à qui ne change pas d'écran.
+  //
+  //  La règle est extraite en fonction PURE (`dispoSitzung`) et jouée une
+  //  branche après l'autre par le banc voisin
+  //  `src/__tests__/agenten-reparatur-app-die-schale-der-drei-loecher.test.js`.
+  //  Ici on épingle le BRANCHEMENT, pour qu'il ne se défasse pas en silence.
+  // ------------------------------------------------------------
+  it("SAIN — menu, écran RENDU et domaines d'écriture viennent d'UNE seule dérivation", () => {
+    expect(APP).toContain("export const dispoSitzung=({drole,droleList=null,ansicht=null,schreibRechte=null}={})=>{");
+    expect(APP).toContain("const sitzung=dispoSitzung({drole,droleList:props.droleList,ansicht:gewaehlteAnsicht});");
+    expect(APP).toContain("const allow=sitzung.menu;");
+    expect(APP).toContain("const view=sitzung.ansicht;");
+    // (1) le menu latéral traverse enfin `go()`.
+    expect(APP).toContain("onClick={()=>{if(go(id))setMenuOpen(false);}}");
+    expect(APP).not.toContain("onClick={()=>{setView(id);setMenuOpen(false);}}");
+    // (3) l'état ne porte plus que le CHOIX de l'onglet.
+    expect(APP).toContain("const[gewaehlteAnsicht,setView]=useState(()=>startAnsicht(drole));");
+    // …et l'effet de rangement écoute AUSSI la liste fraîche du compte.
+    expect(APP).toContain('},[drole,(props.droleList||[]).join("|")]);');
   });
 });
 

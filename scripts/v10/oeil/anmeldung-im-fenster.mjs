@@ -25,11 +25,45 @@
 // ============================================================
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { homedir } from "node:os";
+import { existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { sitzungAmSchirm, schirmLesen, schirmDeutung, warten } from "../gemeinsam.mjs";
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const COFFRE_SCRIPT = join(ici, "..", "..", "marathon", "josan-secret-clipboard.ps1");
+
+// ============================================================
+//  03.09.2026 (soir) — K-1715 §2 · « LE COFFRE EXISTE-T-IL ? » SE
+//  DEMANDE SANS L'OUVRIR.
+//
+//  SCHIRM doit decider AVANT d'agir s'il peut se connecter dans la
+//  fenetre ; sans cette question, il n'avait que deux facons de le
+//  savoir — supposer (et rendre « connexion echouee » sur un poste ou
+//  le coffre n'a jamais ete pose), ou APPELER le coffre pour voir (et
+//  sortir un secret pour une simple question). On lit donc la seule
+//  chose qui reponde : la PRESENCE du fichier d'identifiants, la ou le
+//  script v6 la lit lui-meme (josan-secret-clipboard.ps1, parametre
+//  -CredentialPath). Rien n'est ouvert, rien n'est desechiffre, rien
+//  n'est rendu du contenu : `da`, le chemin, et un motif.
+// ============================================================
+export const COFFRE_DATEI = join(
+  process.env.LOCALAPPDATA || join(homedir(), "AppData", "Local"),
+  "JosanMarathon", "josan-login.credential.xml",
+);
+
+/** Le coffre DPAPI est-il pose sur ce poste ? PRESENCE seule — ce module
+ *  ne lit JAMAIS le fichier ici, et ne rend jamais rien de son contenu. */
+export function coffreVorhanden(datei = COFFRE_DATEI) {
+  let da = false;
+  try { da = existsSync(datei); } catch { da = false; }
+  return {
+    da, datei,
+    grund: da
+      ? `le coffre DPAPI est pose (${datei}) — son contenu n'est pas lu ici`
+      : `aucun coffre DPAPI sur ce poste (${datei} absent) : scripts\\marathon\\setup-josan-credentials.ps1 le pose`,
+  };
+}
 
 /** Pose le champ demandé au presse-papiers. N'imprime et ne rend JAMAIS
  *  le secret — seul JOSAN_CLIPBOARD_READY sort du process, le même

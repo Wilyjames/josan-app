@@ -10,7 +10,9 @@
 import { useState, useCallback, useEffect, useRef, useMemo } from "react";
 import { useMaBaustellen, useKonversation, useSchichtUnread } from "../hooks.js";
 import { chatRepository } from "../repository.js";
-import { partnerAus } from "../logic.js";
+// 03.09.2026 — R16, vague de rejeu : la clé d'envoi (garde morte de Q31) et
+// la lecture du verdict rendu par le repository (Q30) vivent en PUR, l.264 sq.
+import { partnerAus, neuerSendeSchluessel, sendeGelungen } from "../logic.js";
 import ContactActions from "../../../components/ContactActions.jsx";
 // n°310 (famille (ii), Wortlaut 162) : une seule autorite pour le mot
 // du verrou — roles.js l. 400-402.
@@ -52,10 +54,19 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s, nurLese
   const oeffneDirekt = useCallback(async (s, partnerName) => {
     if (nurLesen) return;
     const partner = partnerAus(data, partnerName);
-    const konvId = await chatRepository.direktOeffnen({
-      schichtId: s.id, michName: name, partnerName,
-      partnerProfilId: partner.id,
-    });
+    // 03.09.2026 — R16 : en mode `tables`, `direktOeffnen` est un RPC serveur
+    // qui LEVE (repository.js l.309-311). L'appel partait sans filet depuis un
+    // onClick : hors ligne ou en 401, le rejet n'etait capture par personne et
+    // le fil ne s'ouvrait pas, sans un mot. On absorbe et on le dit au journal
+    // technique, comme l'effet de lecture voisin (l.139).
+    let konvId;
+    try {
+      konvId = await chatRepository.direktOeffnen({
+        schichtId: s.id, michName: name, partnerName,
+        partnerProfilId: partner.id,
+      });
+    } catch (e) { console.warn("[chat] direktOeffnen", e); return; }
+    if (!konvId) return;
     setAktiv({ art: "direkt", konvId, schicht: s, partner, archiviert: s.archiviert });
   }, [data, name, nurLesen]);
 
@@ -128,6 +139,14 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen 
   const [anhang, setAnhang] = useState(null);   // File en attente d'envoi
   const [busy, setBusy] = useState(false);
   const [vorschau, setVorschau] = useState(null); // pièce jointe ouverte (DateiVorschau)
+  // 03.09.2026 — R16 ② : le motif d'un envoi refusé ('nurLesen' | 'archiviert'),
+  // jamais une phrase : l'écran choisit le mot qu'il porte DÉJÀ pour ce motif.
+  const [hinweis, setHinweis] = useState(null);
+  // 03.09.2026 — R16 ① : la clé d'envoi de la rédaction en cours (voir senden).
+  const schluesselRef = useRef(null);
+  // 03.09.2026 — R16 ① (second bord) : la piece jointe deja enregistree pour
+  // CETTE redaction — un rejeu ne la re-enregistre pas sous un id neuf.
+  const anhangRef = useRef(null);
   const dateiRef = useRef(null);
   const endRef = useRef(null);
   const anzahl = konv.list.length;
@@ -143,19 +162,44 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen 
     const t = txt.trim();
     if (nurLesen || (!t && !anhang) || archiviert || busy) return;
     setBusy(true);
+    // 03.09.2026 — R16 ① : la clé d'envoi de Q31 était une GARDE MORTE, aucun
+    // appelant n'en fabriquait. Elle naît ici, une fois par RÉDACTION, et elle
+    // survit à l'échec : rappuyer après une coupure rejoue la MÊME clé, donc
+    // retombe sur le message déjà posé au lieu d'en écrire un second.
+    if (!schluesselRef.current) schluesselRef.current = neuerSendeSchluessel(aktiv.konvId, michId);
     try {
       let dateiId = null, dateiName = null;
       if (anhang) {
         // Photo d'accès, LN, défaut matériel … — même pipeline que le reste de l'app.
-        const pf = await prepFile(anhang, 1600);
-        dateiId = (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : "chat-" + Date.now();
-        await saveFile(dateiId, pf);
-        dateiName = pf.name;
+        // 03.09.2026 — R16 ① (second bord) : la pièce jointe était RE-ENREGISTRÉE
+        // à chaque tentative, sous un id neuf. Un envoi rejoué après coupure
+        // laissait donc autant de fichiers orphelins que d'appuis, sans un mot.
+        // Elle suit désormais la clé d'envoi : une rédaction, un fichier.
+        if (!anhangRef.current) {
+          const pf = await prepFile(anhang, 1600);
+          const neuId = (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : "chat-" + Date.now();
+          await saveFile(neuId, pf);
+          anhangRef.current = { dateiId: neuId, dateiName: pf.name };
+        }
+        dateiId = anhangRef.current.dateiId;
+        dateiName = anhangRef.current.dateiName;
       }
       // Q30 (02.09.2026, agents) : la même règle est portée par le repository ;
       // on la lui redit, pour que la vue empruntée reste refusée des deux côtés.
-      await konv.senden({ text: t, dateiId, dateiName }, { nurLesen });
-      setTxt(""); setAnhang(null);
+      const r = await konv.senden({ text: t, dateiId, dateiName, sendeSchluessel: schluesselRef.current }, { nurLesen });
+      // 03.09.2026 — R16 ② : ce retour n'était lu par PERSONNE. Un envoi REFUSÉ
+      // par le repository (`{ verboten }`) ou jugé vide effaçait quand même le
+      // texte et la pièce jointe — la perte était silencieuse. Le brouillon ne
+      // se vide plus que sur un envoi RÉELLEMENT posé, et un refus se DIT, avec
+      // le mot que l'écran porte déjà pour ce motif.
+      const verdikt = sendeGelungen(r);
+      if (verdikt.gesendet) {
+        setTxt(""); setAnhang(null); setHinweis(null);
+        schluesselRef.current = null; anhangRef.current = null;
+      } else {
+        setHinweis(verdikt.grund === "archiviert" ? "archiviert" : "nurLesen");
+        console.warn("[chat] senden abgelehnt", verdikt.grund);
+      }
     } catch (e) { console.warn("[chat] senden", e); }
     setBusy(false);
   };
@@ -243,6 +287,15 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen 
         <div className="chat-note">{tt(MA_ANSICHT_SPERRWORT)}</div>
       ) : (
         <div className="chat-input big">
+          {/* 03.09.2026 — R16 ② : un envoi refusé se DIT, et le brouillon reste.
+              Les deux mots existent déjà à l'écran (l.243, l.247) : aucun texte
+              neuf n'entre ici, donc aucune phrase allemande sans ses cinq
+              traductions. */}
+          {hinweis && <div className="chat-note" role="alert">
+            {hinweis === "archiviert"
+              ? tt("Diese Baustelle ist abgeschlossen — der Chat ist archiviert (nur lesen).")
+              : tt(MA_ANSICHT_SPERRWORT)}
+          </div>}
           <textarea className="inp chat-ta" rows={3}
             placeholder={art === "direkt"
               ? tt("Privatnachricht schreiben …")
@@ -251,7 +304,7 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen 
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); senden(); } }} />
           {anhang && <div className="chat-anhang-chip">
             📎 <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{anhang.name}</span>
-            <button className="linkbtn" onClick={() => setAnhang(null)} aria-label={tt("Anhang entfernen")}>{tt("×")}</button>
+            <button className="linkbtn" onClick={() => { setAnhang(null); anhangRef.current = null; }} aria-label={tt("Anhang entfernen")}>{tt("×")}</button>
           </div>}
           <div className="chat-send-row">
             {/* Photo d'accès, LN, défaut matériel … directement depuis le chantier. */}

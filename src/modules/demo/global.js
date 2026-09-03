@@ -21,6 +21,13 @@ import { dpAvatarId } from "../../lib/roles.js";
 import { BACKUP_KEYS, sammleBackup, sicherungAblegen, WERKSRESET_BACKUP_KEY } from "../../lib/backup.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
+// 03.09 (17 h 30) — LES DEUX REFUS VISIBLES DE CE TERRITOIRE PARLENT SIX
+// LANGUES. Mesure R25/A8 : ce sont les seules chaines visibles du Revier, et
+// `DiagnoseView.jsx` les affiche par `toast(e.message)` SANS `tt()` — la
+// phrase doit donc etre traduite AU MOMENT DU THROW. La premiere est une
+// phrase entiere (une seule clef) ; la seconde porte le pli « A — B » que
+// `tt()` sait couper, donc deux clefs courtes et reutilisables.
+import { tt } from "../../i18n.js";
 
 export const GLOBAL_DEMO_KEY = "app:demoglobal"; // hors préfixe — le drapeau vit dans le réel
 // R26 ⒟⒡ (02.09) : la clef vit désormais dans lib/backup.js, où vivent les
@@ -28,7 +35,7 @@ export const GLOBAL_DEMO_KEY = "app:demoglobal"; // hors préfixe — le drapeau
 export { WERKSRESET_BACKUP_KEY };
 
 const nurMaster = (rolle) => {
-  if (rolle !== "master") throw new Error("Nur der Administrator (Master) darf das.");
+  if (rolle !== "master") throw new Error(tt("Nur der Administrator (Master) darf das."));
 };
 
 /** L'état du drapeau — lu par App au boot et par le temps réel. */
@@ -80,6 +87,25 @@ export async function globalDemoAktivieren(akteur, rolle) {
 
 /** La photographie elle-même, drapeau LOCAL baissé : tout `sGet` ci-dessous
  *  lit donc le monde RÉEL, tout `sSet("demo:"+k)` écrit la copie. */
+// ============================================================
+//  R25 TRANSVERSAL-INTEGRITE (03.09.2026, batterie) — LES DEUX MONDES
+//  PARTAGEAIENT LEURS OBJETS. La photographie ecrivait la valeur LUE telle
+//  quelle : `sSet("demo:"+k, v)` posait dans la copie la MEME reference
+//  d'objet que celle du monde reel (`MEM[k] === MEM["demo:"+k]`). Les deux
+//  mondes n'etaient alors disjoints que par leur ECRITURE durable, pas en
+//  memoire : un lecteur servi par `MEM` (le cas des que la lecture reseau
+//  tombe, storage.js) qui modifie SUR PLACE — `sd.mitarbeiter[0].sprache =
+//  "ro"` puis `sSet` — changeait aussi ce que la page montre du monde reel,
+//  et le montrait encore apres l'extinction. MESURE : une langue changee en
+//  demo se retrouvait sur la fiche reelle relue apres `globalDemoDeaktivieren`.
+//  La copie est donc PROFONDE des la photographie : c'est le seul endroit ou
+//  les deux mondes se touchent, et c'est la qu'on les separe.
+//  (`structuredClone` n'est pas garanti dans tous les moteurs de la maison ;
+//  les valeurs sont deja du JSON — ce qui traverse `window.storage` l'est par
+//  construction.)
+// ============================================================
+const tief = (v) => (v == null || typeof v !== "object" ? v : JSON.parse(JSON.stringify(v)));
+
 async function demoWeltFotografieren(akteur) {
   // Photographier AVANT de lever le drapeau (les clés sont encore réelles).
   // AUDIT 06.08 (JOSAN-P1-019) — c'était `STATE_KEYS`, la portée du RESET, pas
@@ -99,15 +125,15 @@ async function demoWeltFotografieren(akteur) {
   const kopien = [];
   for (const k of BACKUP_KEYS) {
     const v = await sGet(k, null);
-    await sSet("demo:" + k, v);
+    await sSet("demo:" + k, tief(v));
     if (v != null) kopien.push(k);
   }
   const sd = await sGet("app:stammdaten", null);
-  await sSet("demo:app:stammdaten", sd);
+  await sSet("demo:app:stammdaten", tief(sd));
   const idx = await sGet("plan:index", null);
-  await sSet("demo:plan:index", idx);
+  await sSet("demo:plan:index", tief(idx));
   for (const tag of Array.isArray(idx) ? idx : [])
-    await sSet("demo:plan:week:" + tag, await sGet("plan:week:" + tag, null));
+    await sSet("demo:plan:week:" + tag, tief(await sGet("plan:week:" + tag, null)));
   // Bloc 27c (audit 06.08) : « le site doit fonctionner comme si c'était
   // normal ». Sans ces trois familles, la démo globale s'ouvrait AMPUTÉE —
   // conversations vides, pièces jointes (LN, Tankbelege, photos de chantier)
@@ -116,15 +142,15 @@ async function demoWeltFotografieren(akteur) {
   let kopierteDateien = 0;
   for (const konvId of (await sGet("state:chatindex", [])) || []) {
     const v = await sGet("chat:konv:" + konvId, null);
-    if (v != null) { await sSet("demo:chat:konv:" + konvId, v); kopierteDateien++; }
+    if (v != null) { await sSet("demo:chat:konv:" + konvId, tief(v)); kopierteDateien++; }
   }
   for (const fileId of (await sGet("state:fileindex", [])) || []) {
     const v = await sGet("file:" + fileId, null);
-    if (v != null) { await sSet("demo:file:" + fileId, v); kopierteDateien++; }
+    if (v != null) { await sSet("demo:file:" + fileId, tief(v)); kopierteDateien++; }
   }
   for (const m of ((sd && sd.mitarbeiter) || [])) {
     const v = await sGet("foto:" + m.id, null);
-    if (v != null) { await sSet("demo:foto:" + m.id, v); kopierteDateien++; }
+    if (v != null) { await sSet("demo:foto:" + m.id, tief(v)); kopierteDateien++; }
   }
   // R25 (03.09.2026, agents) — LA MOITIÉ DES AVATARS RESTAIENT DEHORS.
   //  Deux familles vivent sous `foto:` : celle des Mitarbeiter (`foto:<ma.id>`,
@@ -141,7 +167,7 @@ async function demoWeltFotografieren(akteur) {
   for (const em of Object.keys((await sGet("state:dispoprofiles", {})) || {})) {
     const k = "foto:" + dpAvatarId(em);
     const v = await sGet(k, null);
-    if (v != null) { await sSet("demo:" + k, v); kopierteDateien++; }
+    if (v != null) { await sSet("demo:" + k, tief(v)); kopierteDateien++; }
   }
   await logEreignis({ domaene: "system", aktion: "demo_global_an", akteur,
     details: { kopiert: kopien.length, dateien: kopierteDateien } });
@@ -155,6 +181,25 @@ async function demoWeltFotografieren(akteur) {
  *  demo: reste en place (le prochain branchement le re-photographie). */
 export async function globalDemoDeaktivieren(akteur, rolle) {
   nurMaster(rolle);
+  // ============================================================
+  //  R25 A6/A13 (03.09.2026, batterie) — ÉTEINDRE DEUX FOIS ÉCRIVAIT DEUX
+  //  FOIS DANS LE VERLAUF RÉEL. L'allumage est idempotent depuis Q2 (Wilfrid,
+  //  03.09) ; l'extinction ne l'était pas. Deux masters qui éteignent en même
+  //  temps, ou un seul qui reclique sur un écran lent, posaient DEUX lignes
+  //  `demo_global_aus` pour une seule extinction, et le `von`/`ts` du drapeau
+  //  passait au second — le journal disait que quelqu'un avait éteint une démo
+  //  qui ne tournait plus, et nommait la mauvaise personne.
+  //  CE QUI NE CHANGE PAS, et c'est la raison de l'ordre des lignes : le
+  //  drapeau LOCAL retombe dans TOUS les cas, y compris ici. Une page dont le
+  //  local est resté levé (écho manqué, `demoWeltFotografieren` interrompue)
+  //  doit pouvoir revenir au monde réel par cette porte, même quand le drapeau
+  //  durable dit déjà « éteint ». Un retour anticipé qui sauterait
+  //  `setGlobalDemo(false)` rouvrirait exactement le défaut A7 refermé plus
+  //  bas : une page qui écrit en production ce que les autres écrivent dans la
+  //  copie, ou l'inverse.
+  // ============================================================
+  const durable = await globalDemoStatus();
+  if (!durable.aktiv) { setGlobalDemo(false); return { schonAus: true }; }
   // ============================================================
   //  R25 A7 (03.09.2026, agents) — L'ORDRE ÉTAIT L'INVERSE, ET L'ASYMÉTRIE
   //  ÉTAIT LE DÉFAUT. `setGlobalDemo(false)` passait AVANT l'écriture durable,
@@ -225,6 +270,45 @@ export const KOMPLETT_LEEREN = [
   // ============================================================
   "state:projekte", "state:nachtraege",          // les catalogues clients RESTENT
   "state:sonstige_antraege", "state:lohnklaerung", "state:verf",
+  // ============================================================
+  //  03.09.2026 — LES DEUX DOCTRINES DE `state:monatsabschluss`, ÉCRITES
+  //  AU MÊME ENDROIT, ET TRANCHÉES.
+  //
+  //  Le 03.09, la batterie R26 a MESURÉ deux comportements opposés pour la
+  //  même clé, offerts par la même carte de l'écran Diagnose, sans qu'un
+  //  seul mot ne dise pourquoi :
+  //   · bouton « TABLEAUX » (`dashboardsZuruecksetzen`, lib/backup.js) —
+  //     il GARDE le mois clôturé : la clé n'est pas dans `STATE_KEYS`, donc
+  //     ce bouton ne la regarde même pas ;
+  //   · bouton « SORTIE D'USINE » (`werksReset`, plus bas) — il l'EMPORTE :
+  //     la clé est dans la liste ci-dessous.
+  //
+  //  CE N'EST PAS UNE CONTRADICTION, C'EST LA RÈGLE DU LIEU APPLIQUÉE DEUX
+  //  FOIS. La règle est celle du n°41bis / TEST 100, celle qui décide déjà
+  //  de `qualis`, `dispoprofiles`, `lohnkonfig` et du droit à congé : CE QUI
+  //  SE PARAMÈTRE RESTE, CE QUI SE SAISIT PART.
+  //   ① Une clôture de mois est une SAISIE : elle ne règle rien pour
+  //      l'avenir, elle PORTE sur des données saisies (les heures et les
+  //      euros d'un mois donné) et elle en fige la photo. Une base qui
+  //      repart d'usine n'a plus ces heures ni ces euros — un verrou qui
+  //      leur survivrait fermerait un mois vide, et l'écran de paie
+  //      refuserait des saisies neuves au nom d'un mois de recette.
+  //      DONC : la sortie d'usine l'emporte. Elle reste réversible — la clé
+  //      est dans `ZUSATZ_BACKUP_KEYS`, le filet du Werksreset la rend.
+  //   ② Le bouton « tableaux » n'est PAS un reset : il vide les tableaux
+  //      opérationnels et laisse debout ce qu'il ne touche pas. Il ne touche
+  //      à aucun mois — ni aux heures, ni aux Einsätze d'un mois clos, ni à
+  //      la photo. Effacer le verrou pendant que la matière du mois reste
+  //      ROUVRIRAIT un mois clos sans qu'un homme l'ait décidé, et la
+  //      réouverture est un acte tracé, motivé, réservé à trois profils
+  //      (R05). DONC : il le GARDE.
+  //  Même clé, deux gestes, une seule règle : le verrou suit la matière
+  //  qu'il ferme. `state:bueroabschluss` (entrée 143 : le Nachweis du bureau
+  //  est INDÉPENDANT de celui du chantier) suit exactement la même loi.
+  //  Preuves : `src/modules/demo/__tests__/agenten-reparatur-r26-die-zwei-
+  //  doktrinen-des-monatsabschlusses.test.js` (les deux gestes, les deux
+  //  clés) et `src/lib/__tests__/agenten-axe-r26-a1a15-*` ㉗.
+  // ============================================================
   "state:lnanfragen", "state:monatsabschluss", "state:bueroabschluss",
   "state:unterkunft_zuordnungen", "state:unterkunft_vertraege",
   "state:unterkunft_zahlungen",                  // `unterkunft_regeln` RESTE
@@ -257,22 +341,65 @@ const LEER_FORM = {
 const LEER_WERT = (k) => (LEER_FORM[k] ? JSON.parse(JSON.stringify(LEER_FORM[k]))
   : LEER_LISTE.has(k) ? [] : {});
 
+// ============================================================
+//  R25 A10 (03.09.2026, batterie) — LE MENAGE SUIVAIT L'INDEX DE LA DEMO,
+//  DONC IL RATAIT CE QUE LA DEMO AVAIT DESINDEXE.
+//  MESURE : le reel a une piece jointe `f-echt` (state:fileindex=["f-echt"]).
+//  Le master branche la demo : `demo:file:f-echt` est copie, `demo:state:
+//  fileindex` vaut ["f-echt"]. Pendant la visite, le testeur supprime cette
+//  piece jointe DANS la demo — l'index demo devient ["f-recette"], le blob
+//  `demo:file:f-echt` reste (le module Dateien efface l'entree d'index, le
+//  blob part par son propre chemin). Au menage, `demoRaumLeeren` relisait le
+//  SEUL index demo : il ne voyait plus `f-echt` et le laissait en base. Apres
+//  la SORTIE D'USINE — qui promet « tout ce qui a ete mis fictivement pour
+//  tester doit etre geloscht » (Wortlaut 41) — ce blob de recette survivait,
+//  invisible, et repartait dans chaque `sammleBackup` du monde demo.
+//  LA REPARATION : les trois index se lisent des DEUX cotes du mur et se
+//  reunissent. Tout ce que la photographie a PU copier (l'index reel) et tout
+//  ce que la visite a PU creer (l'index demo) est donc atteint, meme quand la
+//  visite a desindexe l'un ou l'autre. Le chemin est le meme qu'avant, il est
+//  seulement complet.
+//  CE QU'ELLE NE COUVRE PAS, et il faut le savoir en la lisant : un blob NE
+//  DANS la demo puis desindexe DANS la meme visite n'est dans aucun des deux
+//  index — aucune API ne liste les cles, il n'y a pas de chemin vers lui.
+//  Ce reste est nomme, pas cache.
+//  (Les deux appelants baissent le drapeau LOCAL avant d'appeler — la
+//  photographie explicitement, le Werksreset par sa porte fermee en demo :
+//  `sGet(k)` lit donc bien le monde reel. Si le drapeau etait leve, l'union
+//  se replierait sur l'index demo, c'est-a-dire sur le comportement d'avant :
+//  jamais moins.)
+// ============================================================
+/** L'union d'un index des DEUX mondes — sans doublon, l'ordre du reel d'abord. */
+async function beideIndizes(schluessel) {
+  const demo = await sGet("demo:" + schluessel, []);
+  const echt = await sGet(schluessel, []);
+  return [...new Set([...(Array.isArray(echt) ? echt : []),
+    ...(Array.isArray(demo) ? demo : [])])];
+}
+
 /** Vide tout l'espace demo: atteignable — les mêmes chemins que la
  *  photographie (il n'existe pas d'API de listage de clés). Rend le compte. */
 export async function demoRaumLeeren() {
   let n = 0;
-  const leer = async (k) => { await sSet("demo:" + k, null); n++; };
-  for (const konvId of (await sGet("demo:state:chatindex", [])) || []) await leer("chat:konv:" + konvId);
-  for (const fileId of (await sGet("demo:state:fileindex", [])) || []) await leer("file:" + fileId);
-  const sd = await sGet("demo:app:stammdaten", null);
-  for (const m of ((sd && sd.mitarbeiter) || [])) await leer("foto:" + m.id);
+  const getan = new Set();
+  const leer = async (k) => {
+    if (getan.has(k)) return;      // le compte reste honnête : une clé, une fois
+    getan.add(k);
+    await sSet("demo:" + k, null); n++;
+  };
+  for (const konvId of await beideIndizes("state:chatindex")) await leer("chat:konv:" + konvId);
+  for (const fileId of await beideIndizes("state:fileindex")) await leer("file:" + fileId);
+  const sdDemo = await sGet("demo:app:stammdaten", null);
+  const sdEcht = await sGet("app:stammdaten", null);
+  for (const m of [...((sdEcht && sdEcht.mitarbeiter) || []),
+    ...((sdDemo && sdDemo.mitarbeiter) || [])]) await leer("foto:" + m.id);
   // R25 (03.09) : les avatars des accès Disposition partent par le même
   // chemin que celui qui les a copiés — sinon la photo d'hier survivrait à la
   // remise à zéro de l'espace démo (et à la sortie d'usine, qui appelle ici).
-  for (const em of Object.keys((await sGet("demo:state:dispoprofiles", {})) || {}))
+  for (const em of [...Object.keys((await sGet("demo:state:dispoprofiles", {})) || {}),
+    ...Object.keys((await sGet("state:dispoprofiles", {})) || {})])
     await leer("foto:" + dpAvatarId(em));
-  const idx = await sGet("demo:plan:index", []);
-  for (const tag of Array.isArray(idx) ? idx : []) await leer("plan:week:" + tag);
+  for (const tag of await beideIndizes("plan:index")) await leer("plan:week:" + tag);
   for (const k of BACKUP_KEYS) await leer(k);
   await leer("app:stammdaten"); await leer("plan:index");
   return n;
@@ -284,12 +411,26 @@ export async function demoRaumLeeren() {
 export async function werksReset(akteur, rolle) {
   nurMaster(rolle);
   const flag = await globalDemoStatus();
-  if (flag.aktiv) throw new Error("Erst die globale Demo ausschalten — der Reset gilt der echten Welt.");
+  if (flag.aktiv) throw new Error(`${tt("Erst die globale Demo ausschalten")} — ${tt("der Reset gilt der echten Welt.")}`);
 
   // 1) La sauvegarde COMPLÈTE — l'acte est réversible.
   // R26 ⒜ (02.09) : un second clic photographiait l'app DÉJÀ VIDÉE par-dessus
   // la seule photo récupérable. La plus pleine reste (lib/backup.js).
   const { backup, behalten: backupBehalten } = await sicherungAblegen(WERKSRESET_BACKUP_KEY, await sammleBackup());
+
+  // 1bis) Q44 (Wilfrid, 02.09) : « tout ce que j'ai mis fictivement pour tester
+  //  doit être effacé » (Wortlaut 41) — le monde démo part avec.
+  //  R25 A10 (03.09.2026, batterie) — CE MÉNAGE ÉTAIT LE DERNIER, IL DOIT ÊTRE
+  //  LE PREMIER. `demoRaumLeeren` atteint les blobs `demo:file:*`,
+  //  `demo:chat:konv:*` et `demo:plan:week:*` par les index — désormais ceux des
+  //  DEUX mondes. Appelé en fin de course, il lisait des index RÉELS que
+  //  l'étape 2 venait de vider (`state:fileindex` est dans KOMPLETT_LEEREN) :
+  //  l'union se repliait sur le seul index démo, et une pièce jointe que la
+  //  visite avait désindexée restait en base pour toujours. Mesuré :
+  //  `demo:file:f-echt` survivait à la sortie d'usine. Le ménage passe donc
+  //  AVANT que le monde réel ne perde ses index — après la sauvegarde, qui
+  //  reste la toute première chose (l'acte demeure réversible).
+  const demoGeleert = await demoRaumLeeren();
 
   // 2bis) LES PIÈCES JOINTES ET LES CONVERSATIONS — avant de vider les index.
   //  Il n'existe pas d'API de listage de clés : `state:chatindex` et
@@ -357,10 +498,6 @@ export async function werksReset(akteur, rolle) {
   const idx = await sGet("plan:index", []);
   for (const tag of Array.isArray(idx) ? idx : []) await sSet("plan:week:" + tag, null);
   await sSet("plan:index", []);
-
-  // 4bis) Q44 (Wilfrid, 02.09) : « tout ce que j'ai mis fictivement pour tester
-  //  doit être effacé » (Wortlaut 41) — le monde démo part avec.
-  const demoGeleert = await demoRaumLeeren();
 
   // 5) L'acte fondateur du nouveau journal — la seule entrée qui reste.
   await logEreignis({ domaene: "system", aktion: "werksreset", akteur,

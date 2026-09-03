@@ -315,7 +315,14 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
         stundenWoche: kForm.stundenWoche === "" ? null : +kForm.stundenWoche,
         stundenMonat: kForm.stundenMonat === "" ? null : +kForm.stundenMonat,
         notiz: kForm.notiz,
-      }, wer);
+        // 03.09.2026 (R05 A1) — LE MOIS AFFICHÉ, PAS LE MOIS COURANT. La
+        // garde `wennOffen` posée le même jour dans `buero.js` retombe sur
+        // `laufenderMonat()` quand l'appelant se tait : cet écran, ouvert sur
+        // un JUILLET CLOS, laissait donc encore poser un Fixgehalt de 2 400 €
+        // qui déplace la ventilation du mois clos (`bueroLohnMonat` écrase le
+        // calcul horaire par le Fixgehalt). Ce panneau a son sélecteur de
+        // mois : il le nomme, et le verrou protège ce qu'on regarde.
+      }, wer, monat);
       toast && toast(tt("Büro-Konditionen gespeichert ✓"));
     } catch (e) { toast && toast(e.message, "err"); }
   };

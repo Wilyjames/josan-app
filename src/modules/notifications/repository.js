@@ -23,6 +23,7 @@ import { sGet, sSet, sSeriell, DEMO, dualSchreiben } from "../../lib/storage.js"
 import { backendFuer } from "../../data/backendFlag.js";
 import { DISPO_ALLOW } from "../../lib/roles.js";
 import { queryClient } from "../../data/queryClient.js";
+import { tt } from "../../i18n.js";
 import { hinweiseZuNotifications, wendeStatusAn, wirdGeliefert, istKontoZiel } from "./logic.js";
 import { hinfaelligeMeldungIds } from "./ereignisse.js";
 
@@ -971,6 +972,54 @@ export const notificationsRepository = {
     return r;
   },
 };
+
+// ============================================================
+//  03.09.2026, R21 (défaut ⑤) — « CE QUI ENTRE NOTIFIE QUI DOIT LIRE ».
+//
+//  CE QUI ÉTAIT MESURÉ (banc A4 · l'osmose de l'entrée 36) : une pièce qui
+//  entre au Baustellen-Postfach invalidait bien la clé `["dateien","fotos"]`
+//  — l'écran DÉJÀ OUVERT se rafraîchissait. Mais un rafraîchissement n'est
+//  pas un avis : personne qui ne regardait pas cet écran-là n'apprenait
+//  jamais qu'une pièce était arrivée. L'osmose s'arrêtait au cache.
+//
+//  L'AVIS VA À L'EINSATZLEITUNG — celle du chantier, c'est elle qui tient le
+//  dossier (datencenter/logic.js déclare la catégorie « Baustellen-Fotos »
+//  `rollen: ["einsatzleiter"]`, et le seed du module attribue le suivi à
+//  « Einsatzleitung »). `dispo:einsatzleiter` est l'adresse que
+//  `pruefeEmpfaenger` reconnaît, et `ziel` mène au Postfach, jamais au
+//  Wochenplan : on ne réclame pas une lecture à quelqu'un qui n'a nulle part
+//  où la faire (n°33).
+//
+//  UNE CLOCHE PAR PIÈCE, JAMAIS DEUX : l'id est DÉRIVÉ de la pièce
+//  (`postfach-eingang:<baustelleKey>:<fileId>`), jamais tiré au sort — la
+//  garde de répétition de `sende` (« réémettre à l'identique n'est pas
+//  émettre », 08.08) rend alors l'entrée d'origine AVEC SA DATE DE NAISSANCE.
+//  Le double dépôt de l'A6 ne fait donc pas sonner deux fois.
+//
+//  LES TEXTES PASSENT PAR tt() et n'utilisent QUE des clés déjà traduites
+//  dans les cinq langues (« Baustellen-Postfach », « Foto hinzugefügt »,
+//  « Baustelle ») : `src/i18n*.js` est hors propriété aujourd'hui, et une
+//  clé neuve serait une phrase allemande de plus à l'écran d'un Polonais.
+// ============================================================
+export const POSTFACH_EINGANG_PRAEFIX = "postfach-eingang:";
+/** L'avis « une pièce est entrée au Postfach », ou `null` si rien à annoncer. */
+export function postfachEingangNotif({ baustelleKey, fileId, name = "", von = "" } = {}) {
+  const key = String(baustelleKey || "");
+  const datei = String(fileId || "");
+  if (!key || !datei) return null;
+  const [weekTag, biRoh] = key.split("|");
+  const bi = Number(biRoh);
+  const stueck = [String(name || "").trim(), String(von || "").trim()].filter(Boolean).join(" · ");
+  return {
+    an: "dispo:einsatzleiter",
+    typ: "postfach_eingang",
+    prioritaet: "info",
+    id: POSTFACH_EINGANG_PRAEFIX + key + ":" + datei,
+    titel: `${tt("Baustellen-Postfach")} — ${tt("Foto hinzugefügt")}`,
+    text: `${tt("Baustelle")} ${weekTag || key}${Number.isFinite(bi) ? ` · ${bi + 1}` : ""}${stueck ? ` · ${stueck}` : ""}`,
+    ziel: { view: "postfach", weekTag: weekTag || null, ...(Number.isFinite(bi) ? { bi } : {}) },
+  };
+}
 
 // 03.09.2026 (Q21) — LA LIMITE CONNUE, NOMMÉE PLUTÔT QUE CACHÉE. L'Edge
 // Function `notify` (supabase/functions/notify/index.ts l.60-69) ne route que

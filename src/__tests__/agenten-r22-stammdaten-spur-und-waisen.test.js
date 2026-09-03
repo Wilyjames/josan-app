@@ -177,7 +177,7 @@ describe("R22 · A13/A11 — le retrait d'un homme laisse une trace", () => {
 //  par id sans porteur, son Grundlohn, ses taux fixes, ses Zusätze, et le
 //  bouton qui manquait. Le retrait est de l'ARGENT : il passe par la boîte
 //  à mot (LÖSCHEN, comme le retrait d'un Mitarbeiter) et écrit sa ligne au
-//  Verlauf — `domaene:"lohn"`, `aktion:"verwaister stundenlohn entfernt"`,
+//  Verlauf — `domaene:"lohn"`, `aktion:"verwaister_stundenlohn_entfernt"`,
 //  avec le taux qui s'en va (n°158). L'import de `verwaisteLohnsaetze` est
 //  une ligne SÉPARÉE dans App.jsx : le banc n°168 ⑨ mesure mot pour mot
 //  celle de `mitarbeiterEntfernen`.
@@ -223,8 +223,12 @@ describe("R22 · A10 — l'orphelin qui a survécu à son parent est NOMMÉ", ()
     expect(ecran, "aucun geste pour les retirer").toContain("waiseEntfernen");
     // De l'argent qui part se signe : le mot à taper, puis la ligne au Verlauf.
     expect(ecran, "un retrait d'argent sans mot à taper").toContain('wort:tt("LÖSCHEN")');
+    // 03.09 (15 h 30) : codes en souligné (finition), le banc lit la forme
+    // d'aujourd'hui. Ce qui est gardé ne change pas — l'argent qui part écrit
+    // sa ligne ; seule l'ORTHOGRAPHE du code passe de l'espace au souligné
+    // ASCII (l'ancienne forme reste lisible via AKTION_HISTORISCH).
     expect(ecran, "l'effacement d'un taux ne laisse aucune trace (n°158)")
-      .toContain('aktion:"verwaister stundenlohn entfernt"');
+      .toContain('aktion:"verwaister_stundenlohn_entfernt"');
     expect(ecran, "la trace doit dire le taux qui s'en va").toContain("vorher:satz");
   });
 });

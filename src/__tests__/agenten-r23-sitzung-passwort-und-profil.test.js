@@ -34,6 +34,18 @@ import { droleListe, DISPO_ALLOW, KEIN_PROFIL } from "../lib/roles.js";
 const RACINE = process.cwd();
 const GATE = fs.readFileSync(path.join(RACINE, "src", "AuthGate.jsx"), "utf8");
 const APP = fs.readFileSync(path.join(RACINE, "src", "legacy", "App.jsx"), "utf8");
+// 03.09.2026, R23 · batterie jouee en machine — LA REGLE DES MOTIFS DE REFUS
+// A DEMENAGE, elle n'a pas disparu. `anmeldeFehlerText` vivait dans le corps
+// du composant : elle ne lisait aucun etat de React et etait pourtant
+// INJOUABLE la ou elle etait (ce depot n'a ni jsdom ni testing-library, donc
+// personne ne pouvait lui donner un vrai objet d'erreur — d'ou les mesures
+// PAR LECTURE ci-dessous). Elle est desormais dans `src/lib/sessionMeldungen.js`,
+// aupres de `profil-laden.js` et `sitzung-tot.js`, et le banc
+// `agenten-axe-r23-a7-die-panne-beschuldigt-niemanden.test.js` la JOUE sur les
+// cinq erreurs reelles de @supabase/auth-js. Les mesures par lecture qui
+// suivent restent utiles (elles tiennent l'ORDRE des causes, qu'un appel ne
+// montre pas) : on leur donne le texte de l'ecran ET celui de sa regle.
+const REGEL = fs.readFileSync(path.join(RACINE, "src", "lib", "sessionMeldungen.js"), "utf8");
 
 // ------------------------------------------------------------
 //  ① LE DRAPEAU « DÉPART VOULU » S'ARME AVANT UN AWAIT QUI PEUT ÉCHOUER.
@@ -133,6 +145,23 @@ describe("R23 · le drapeau « départ voulu » survit à l'échec de sa propre 
     // se désarme QUE là où il est lu : deux consommateurs, pas un de plus.
     expect(GATE.match(/abmeldungGewollt\.current = true/g)).toHaveLength(2);
     expect(GATE.match(/abmeldungGewollt\.current = false/g)).toHaveLength(2);
+    // 03.09.2026, R23 — VAGUE DE REJEU : LE COMPTE CI-DESSUS NE SUFFIT PLUS À
+    // DIRE LA RÈGLE. Le rejeu du 03.09 (« un "Abmelden" que la porte n'honore
+    // pas ») a ajouté un TROISIÈME chemin de désarmement — et il vaut pour les
+    // DEUX départs voulus, y compris celui de « Neues Passwort ». Il ne s'écrit
+    // pas `abmeldungGewollt.current = false` : il passe par un point UNIQUE,
+    // `absichtFallenLassen` (AuthGate l.157), ce qui est exactement ce que ①bis
+    // exige — « pas un catch de plus dans chaque appelant ». Les deux comptes
+    // ci-dessus restent donc justes, mais ils ne disent qu'une moitié : on
+    // épingle ici l'autre, sinon un départ voulu pourrait perdre son filet sans
+    // qu'aucun banc ne bouge. La RÈGLE, elle, n'a pas changé d'un mot : chaque
+    // départ voulu finit désarmé, consommé par son événement ou lâché par la
+    // porte qui ne l'a pas honoré.
+    expect(GATE.match(/absichtFallenLassen\(abmeldungGewollt\)/g),
+      "chaque départ voulu a son filet : le bouton « Abmelden » ET « Neues Passwort »").toHaveLength(2);
+    const nachPasswort = GATE.slice(GATE.indexOf("const setNewPassword = async"));
+    expect(nachPasswort, "le départ voulu de « Neues Passwort » passe par le filet")
+      .toMatch(/absichtFallenLassen\(abmeldungGewollt\)/);
   });
 });
 
@@ -169,7 +198,12 @@ describe("R23 · A7 — la panne accuse la personne", () => {
     // « E-Mail oder Passwort falsch. » existe toujours, mais elle est
     // desormais le DERNIER recours de `anmeldeFehlerText`, et non plus la
     // reponse unique de la branche d echec. On l epingle la ou elle vit.
-    expect(GATE).toMatch(/return tt\("E-Mail oder Passwort falsch\."\);/);
+    // 03.09.2026 — et « la ou elle vit » a change de fichier : la regle est
+    // dans `src/lib/sessionMeldungen.js` (voir l en-tete). L ecran, lui, doit
+    // toujours l APPELER — les deux moities sont epinglees ensemble.
+    expect(REGEL).toMatch(/return tt\("E-Mail oder Passwort falsch\."\);/);
+    expect(GATE, "l ecran appelle bien la regle sur la branche d echec")
+      .toMatch(/if \(error\) setErr\(anmeldeFehlerText\(/);
   });
 
   it("② DÉFAUT — la connexion ne regarde jamais POURQUOI elle a échoué", () => {
@@ -334,10 +368,9 @@ describe("R23 · A5 — le bord d'un profil inconnu à l'entrée de l'app", () =
 //  interdit de créer une clef i18n, la demande part au module i18n.
 // ------------------------------------------------------------
 describe("R23 · A7 — une panne de service n'est pas un mot de passe faux", () => {
-  const bloc = () => GATE.slice(
-    GATE.indexOf("const anmeldeFehlerText"),
-    GATE.indexOf("const login = async"),
-  );
+  // 03.09.2026 — la regle a demenage dans `lib/sessionMeldungen.js` (voir
+  // l'en-tete du fichier). Le bloc mesure est desormais celui du module.
+  const bloc = () => REGEL.slice(REGEL.indexOf("export const anmeldeFehlerText"));
 
   it("la branche du service restreint existe, et lit le fait", () => {
     expect(bloc(), "402 / « restricted » / quota doit être reconnu avant le repli")

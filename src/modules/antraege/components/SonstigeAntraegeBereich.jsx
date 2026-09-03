@@ -66,6 +66,10 @@ function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }) {
         <span>📅 {tagLbl(a.createdAt)}</span>
       </div>
       {a.grund && <div className="kf-item-g">{a.grund}</div>}
+      {/* 03.09.2026 — le décideur voit POURQUOI une ligne est tombée sans lui :
+          Schicht annulée, case déjà échangée, ou Mitarbeiter retiré. Sans ce
+          mot, il chercherait une décision qu'il n'a jamais prise. */}
+      {a.entfallenGrund && <div className="kf-item-g">⚠️ {tt(a.entfallenGrund)}</div>}
       {a.dateiId && <div className="antrag-upload-pruefung">
         <button className="linkbtn" onClick={dateiOeffnen}>📎 {a.fname || tt("Hochgeladenes Dokument ansehen")}</button>
         {!dateiGeprueft && <span className="fns">{tt("Vor der Entscheidung öffnen")}</span>}

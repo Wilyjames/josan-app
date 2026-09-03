@@ -74,6 +74,10 @@ import AbwesenheitWaechter from "../modules/abwesenheit/components/AbwesenheitWa
 import { stornoNotifikationen, materialGeplantNotif, stornoMeldungFaellig, stornoAufgehoben, hinfaelligeStornoNotifs, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif, veralteteSchichtNotifs, DISPO_BOXEN_BEI_STORNO, rechtEntzogenNotif } from "../modules/notifications/ereignisse.js";
 import { sicheresZiel } from "../modules/notifications/logic.js";
 import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository, sKey as bstKey, wKey, schnappschuss as bstSchnappschuss, alleSchichtenVon as bstAlleSchichten, selbstAntwortErlaubt, wochenBilanz } from "../modules/bestaetigung/index.js";
+// 03.09.2026 (14 h) — le §3.4 relu du SNAPSHOT, pour la garde de `tauschAnwenden`.
+// `index.js` n'en réexporte pas encore la variante « ausSnap » (renvoi « offen ») :
+// on lit la logique à sa source, sans en écrire une seconde.
+import { selbstAntwortErlaubtAusSnap } from "../modules/bestaetigung/logic.js";
 import { rueckRepository } from "../modules/bestaetigung/repository.js";
 import { MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, wocheDynamisch, besondereFahrten, schichtTag, FUELREQ_KEY, kraftstoffProBaustelle, baustellenkaesten, pauschalKraftstoff, fuelPrognose, KraftstoffWaechter, belegFehlt, schichtKoordinaten } from "../modules/kraftstoff/index.js";
 // n°110 : le gros Warnung du Mitarbeiters — SES LN manquants (Sakra/BÜP).
@@ -97,7 +101,7 @@ import { unterkunftRepository, UNTERKUNFT_QK, maUnterkunftAm, maHausStatus,
 import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, maFgStatusAm, kraftstoffKonflikte, FG_PROBLEM_EMPFAENGER } from "../modules/fahrgemeinschaft/index.js";
 import { schichtBereitschaft, BEREITSCHAFT_FARBE, BEREITSCHAFT_WORT } from "../lib/bereitschaft.js";
 // §5.2 : ce qui est PRÊT avant la Schicht, ce qui est COMPLET après.
-import { abschlussAmpel, AMPEL_FARBE, AMPEL_WORT } from "../modules/durchfuehrung/abschluss.js";
+import { abschlussAmpel, AMPEL_FARBE, AMPEL_WORT, ISTZEIT_PFLICHT_AB } from "../modules/durchfuehrung/abschluss.js";
 import { abwesenheitsImpakt, schichtAenderungsImpakt } from "../lib/impakt.js";
 // n°92 : la démo respecte TOUTES les fonctionnalités — seeds des modules
 // qui restaient vides au banc (Unterkunft, Fahrgemeinschaft, Büro, LN-Klärung).
@@ -364,6 +368,63 @@ function WelcomeSplash({name,id,onDone}){
     <span className="wtoast-t"><b>{greet}{vor?", "+vor:""}</b> <span className="wtoast-wave">👋</span></span>
   </div>);
 }
+
+// ============================================================
+//  03.09.2026 (17 h) — R16 · A14 : « LE MÊME CONTENU », DIT UNE FOIS.
+//
+//  Sert la garde du n°307 (zéro ré-écriture au repos). Comparer des objets
+//  d'état par identité ne sert à rien — les setters de l'app en fabriquent un
+//  neuf à chaque appel (`{...ancien, [clé]: valeur}`) — et `JSON.stringify`
+//  nu dépend de l'ORDRE d'insertion des clés : deux annuaires identiques
+//  écrits dans un ordre différent passeraient pour un changement, et
+//  l'écriture partirait quand même. On sérialise donc avec les clés TRIÉES,
+//  récursivement. Fonction pure et exportée : un banc la joue sans React.
+// ============================================================
+// ============================================================
+//  03.09.2026 (17 h) — R13 · A4 : LA BANNIÈRE « UNTERKUNFT-FÄLLE » VOIT TOUT
+//  CE QUE LE MODULE SAIT PRODUIRE, ET C'EST MAINTENANT PROUVABLE.
+//
+//  `maHausStatus` (unterkunft/logic.js §7) rend CINQ verdicts. Le tri en
+//  seaux vivait en clair, recopié dans DEUX lecteurs de l'Einsatztabelle (le
+//  compteur de l'en-tête de Schicht et la bannière des Fälle) : deux copies
+//  d'une énumération, c'est exactement la façon dont le sixième verdict de
+//  demain disparaîtra d'un seul des deux. C'est déjà arrivé une fois — le
+//  02.09, `andere_baustelle` (« il a un lit, mais pas pour CE chantier », le
+//  fait créé par le n°149) ne tombait dans aucun seau et la bannière écrivait
+//  « Unterkunft-Fälle 0 » sur le même écran où la cellule passait en ambre.
+//
+//  La règle est donc extraite en fonction pure et exportée, avec la LISTE des
+//  verdicts qu'elle doit couvrir : un banc confronte les deux, et un verdict
+//  ajouté au module sans être trié ici fait rougir le banc au lieu de
+//  disparaître de l'écran en silence.
+//
+//  LES TROIS SEAUX, et pourquoi. « fall » : il n'a pas de lit POUR CE JOUR-LÀ
+//  — pas de lit du tout (`fehlt`) ou un lit qui appartient à un autre
+//  chantier (`andere_baustelle`) ; dans les deux cas quelqu'un doit agir.
+//  « unklar » : `pruefung` — il MANQUE une adresse (celle du salarié ou celle
+//  de la Baustelle), donc on ne sait pas s'il a besoin d'un lit ; inventer un
+//  Fall sur une inconnue serait le défaut inverse, mais le taire ferait lire
+//  « 0 Fall » comme « tout le monde est logé » (G2). « kein » : `vorhanden`
+//  (il dort ici) et `nicht_notwendig` (il habite à côté) — rien à dire.
+// ============================================================
+/** Les cinq verdicts de `maHausStatus` — l'énumération que le tri doit couvrir. */
+// eslint-disable-next-line react-refresh/only-export-components
+export const HAUS_STUFEN=["vorhanden","andere_baustelle","fehlt","pruefung","nicht_notwendig"];
+/** Un verdict 🏠 → son seau dans l'Einsatztabelle : "fall" | "unklar" | "kein". */
+// eslint-disable-next-line react-refresh/only-export-components
+export const hausStufeSeau=(stufe)=>(stufe==="fehlt"||stufe==="andere_baustelle")?"fall"
+  :stufe==="pruefung"?"unklar":"kein";
+
+// eslint-disable-next-line react-refresh/only-export-components
+export const stableJson=(v)=>{
+  const norm=(x)=>{
+    if(Array.isArray(x))return x.map(norm);
+    if(x&&typeof x==="object")return Object.keys(x).sort()
+      .reduce((o,k)=>{o[k]=norm(x[k]);return o;},{});
+    return x;
+  };
+  try{return JSON.stringify(norm(v));}catch{return String(v);}
+};
 
 // ================================================================
 // ROOT
@@ -901,7 +962,31 @@ export default function App({account,onSignOut}={}){
   const setBrettAck=(v)=>{setBrettAckS(v);spiegelSchreiben("state:brettack",v);};
   const setPsaq=(v)=>{setPsaqS(v);spiegelSchreiben("state:psaq",v);};
   const setAnwesen=(v)=>{setAnwesenS(v);spiegelSchreiben("state:anwesen",v);};
-  const setDispoProfiles=(v)=>{setDispoProfilesS(v);spiegelSchreiben("state:dispoprofiles",v);};
+  // ============================================================
+  //  03.09.2026 (17 h) — R16 · A14, GARDE DU n°307 : « ZÉRO RÉ-ÉCRITURE AU
+  //  REPOS, MESURABLE AU RÉSEAU ».
+  //
+  //  Le n°307 avait coupé la BOUCLE (l'auto-inscription se rejouait sans fin
+  //  entre deux sessions du même accès : la règle vit dans
+  //  `roles.js#dispoEintragFaellig`, la mémoire de la session dans
+  //  `dpEintragRef`). Il restait l'écriture À VIDE : ce setter-ci partait vers
+  //  le magasin partagé À CHAQUE appel, même quand la valeur était identique
+  //  au contenu déjà en place. « Mein Konto → Speichern » sans avoir rien
+  //  changé faisait monter la version de `state:dispoprofiles` d'un cran, ce
+  //  qui réveille le temps réel de TOUS les onglets ouverts (storage.subscribe
+  //  → `refresh` → `invalidateQueries`) pour un octet inchangé — et, sur un
+  //  compare-and-swap, expose les autres à une collision gratuite.
+  //
+  //  On compare le CONTENU, pas la référence : `setDispoProfiles` reçoit
+  //  toujours un objet neuf (`{...(dispoProfiles||{}), [clé]: …}`), donc une
+  //  égalité par identité ne verrait jamais rien. L'état React est posé quand
+  //  même — il est déjà égal, React ne re-rendra pas —, seule l'écriture
+  //  RÉSEAU est coupée. `stableJson` trie les clés : deux objets identiques
+  //  écrits dans un ordre différent ne sont pas un changement.
+  // ============================================================
+  const setDispoProfiles=(v)=>{setDispoProfilesS(v);
+    if(stableJson(v)===stableJson(dispoProfiles))return false;
+    return spiegelSchreiben("state:dispoprofiles",v);};
   const setDispoMsgs=(v)=>{setDispoMsgsS(v);spiegelSchreiben("state:dispomsgs",v);};
   const setShowroom=(v)=>{setShowroomS(v);spiegelSchreiben("state:showroom",v);};
   const setUi=(v)=>{setUiS(v);applyUi(v);spiegelSchreiben("app:ui",v);};
@@ -1202,10 +1287,22 @@ export default function App({account,onSignOut}={}){
     <FrageHost/>
     {demoOn&&<div className="demo-bar no-print">
       <span className="demo-badge">{tt("🎭 Demo")}</span>
+      {/* 03.09.2026 (14 h) — LE DERNIER REPLI « master » DE App.jsx S'EN VA.
+            Q (commit 2de37825, le 03.09 au matin) a tranché : le repli d'un
+            profil absent est KEIN_PROFIL, jamais « master ». Ces trois lignes
+            étaient restées derrière — le sélecteur de la barre Demo montrait
+            « 👑 Administrator » à une session SANS drole, et le `value`
+            « d:master » qu'il rendait à `applyDemoRole` reposait le trousseau
+            le plus large. C'est le rejeu R06 mot pour mot (« un profil que la
+            matrice ne connaît plus hérite du Master »), réparé côté lib/roles
+            et oublié ici. KEIN_PROFIL n'est ni dans DROLE_LABEL ni dans
+            DROLE_IC — c'est voulu : ce n'est pas un métier. On le nomme donc
+            par son texte de maison (KEIN_PROFIL_TEXT) et par un jeton neutre. */}
       <DemoRolePicker
-        value={session?.role==="ma"?("m:"+session.name):("d:"+(session?.drole||"master"))}
-        label={session?.role==="ma"?(session.name||"Mitarbeiter"):tt(DROLE_LABEL[session?.drole||"master"])}
-        icon={session?.role==="ma"?"👤":DROLE_IC[session?.drole||"master"]}
+        value={session?.role==="ma"?("m:"+session.name):("d:"+(session?.drole||KEIN_PROFIL))}
+        label={session?.role==="ma"?(session.name||"Mitarbeiter")
+          :tt(DROLE_LABEL[session?.drole||KEIN_PROFIL]||KEIN_PROFIL_TEXT)}
+        icon={session?.role==="ma"?"👤":(DROLE_IC[session?.drole||KEIN_PROFIL]||"🚫")}
         mitarbeiter={data?.stammdaten?.mitarbeiter}
         onPick={applyDemoRole}/>
       <button className="demo-exit" onClick={()=>setDemoMode(false)} title={tt("Demo-Modus beenden")}>✕</button>
@@ -1478,6 +1575,118 @@ function MaViewSwitch({list,onPick}){
       {list.map(m=><button key={m.id} onClick={()=>onPick(m.name)}><Avatar id={m.id} name={m.name} size={22}/><span>{m.name}</span></button>)}</div>
   </div>);
 }
+// ============================================================
+//  03.09.2026 (14 h) — LA GARDE §3.4, POSÉE SUR LE SEUL APPELANT DIRECT
+//  DU MAGASIN `state:conf2` QUI NE L'AVAIT PAS.
+//
+//  CONSTAT. `bestaetigungRepository.antwort(…)` a TROIS appelants de
+//  production. Deux passent par la porte du module — `schichtBestaetigen`
+//  (modules/bestaetigung/befehle.js l.61-78 : ① le droit d'écrire pour
+//  quelqu'un d'autre, ② le §3.4 « après la fin de la Schicht, le
+//  Mitarbeiter ne répond plus lui-même — seule l'Einsatzleitung inscrit,
+//  par le chemin stellvertretend, qui exige motif et source ») et
+//  `wocheBestaetigen` (l.122, le même §3.4 relu du snapshot). Le
+//  troisième — `tauschAnwenden`, ici — appelait le magasin NU : aucun
+//  droit vérifié, aucun motif exigé, aucune source exigée. Son commentaire
+//  du 11.08 dit « on ne contourne donc RIEN » ; c'était vrai de l'intention
+//  et faux du code, qui n'avait simplement pas de porte.
+//
+//  CE QUE ÇA CHANGE. La règle est recopiée ICI dans les mêmes termes, mais
+//  comme FONCTION PURE et exportée : un banc peut la jouer sans monter
+//  React, et les deux branches du §3.4 (le Mitarbeiter lui-même / la
+//  stellvertretend) se prouvent séparément. Elle ne remplace pas la porte
+//  du module — elle l'applique là où l'écran ne peut pas encore y passer
+//  (l'hôte legacy est le seul à tenir `updateWeek`, et `befehlDefinieren`
+//  n'est pas monté dans App.jsx).
+//
+//  Rend `null` quand l'écriture est permise, sinon LE MOTIF — un refus sans
+//  motif est ce que la maison a déjà refusé trois fois (n°214, 09.08).
+// ============================================================
+//  L'EXPORT ET SA DÉROGATION, dite plutôt que subie. `react-refresh` veut
+//  qu'un fichier d'écran n'exporte que des composants (les constantes sont
+//  tolérées : c'est ainsi que passe ISTZEIT_PFLICHT_AB). Une RÈGLE MÉTIER
+//  n'est ni l'un ni l'autre, et sa place propre serait `modules/bestaetigung`
+//  — hors de la propriété de cet agent aujourd'hui (renvoi « offen » :
+//  déplacer `tauschAntwortFehler` dans `modules/bestaetigung/befehle.js` et
+//  ne garder ici que l'appel). En attendant, la garde vit à côté de son seul
+//  appelant et reste JOUABLE par un banc : une règle qu'on ne peut pas jouer
+//  n'est pas prouvée. Le coût est un rechargement à chaud de plus en
+//  développement ; le refus, une porte non testée en production.
+// eslint-disable-next-line react-refresh/only-export-components
+export const tauschAntwortFehler=({drole,grund,quelle,snap,stellvertretend=true,jetzt}={})=>{
+  if(stellvertretend){
+    // ① befehle.js l.61-63 : qui inscrit à la place d'un autre doit en avoir
+    //    le droit. Sans cette ligne, n'importe quel profil monté sur l'écran
+    //    des Anträge signait une Bestätigung au nom du repreneur.
+    if(!darfSchreiben("bestaetigung",drole))
+      return "Nachträglich bestätigt nur die Einsatzleitung — diesem Profil fehlt das Schreibrecht für Bestätigungen.";
+    // ② le chemin stellvertretend « exige motif et source » (befehle.js
+    //    l.74-78). Sans eux, la ligne du Verlauf porte une signature anonyme.
+    if(!clean(grund))return "Eine stellvertretende Bestätigung braucht einen Grund.";
+    if(!clean(quelle))return "Eine stellvertretende Bestätigung braucht eine Quelle.";
+    return null;
+  }
+  // ③ §3.4 mot pour mot, relu du SNAPSHOT (même arithmétique que la porte
+  //    de la semaine : un seul juge, jamais deux).
+  if(snap&&!selbstAntwortErlaubtAusSnap(snap,jetzt||new Date()))
+    return "Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung.";
+  return null;
+};
+
+// ============================================================
+//  03.09.2026 (17 h) — R06 · A12 : CE QUE Q20 N'AVAIT PAS ENCORE FERMÉ.
+//
+//  Q20 a posé la relecture (l'effet qui lâche un profil disparu du compte, et
+//  `go()` qui consulte la liste fraîche avant de changer d'écran). Re-mesuré
+//  ce soir, TROIS trous restaient — et ils portaient tous le même mot,
+//  `abschluss`, la clôture qui fige la paie :
+//
+//   (1) LE MENU NE PASSAIT PAS PAR `go()`. Les boutons de la barre latérale
+//       — la surface de navigation que TOUT LE MONDE utilise — appelaient
+//       `setView(id)` NU. Le point d'étranglement de Q20 était donc contourné
+//       par le chemin le plus emprunté de l'app : la relecture existait et la
+//       navigation réelle ne la traversait pas.
+//   (2) LE MENU SE CALCULAIT SUR LE PROFIL PÉRIMÉ SEUL. `ansichtenVon(drole)`
+//       ne connaissait que ce que l'onglet TIENT, jamais ce que le compte DIT
+//       aujourd'hui : dans le rendu qui précède l'effet, les 19 vues du profil
+//       retiré étaient encore listées, et cliquables.
+//   (3) L'ÉCRAN DÉJÀ OUVERT SURVIVAIT AU RETRAIT. `view` est un `useState` ;
+//       l'effet qui le repose est branché sur `[drole]` et tourne APRÈS le
+//       rendu. Quelqu'un ASSIS sur `lohnmonat` gardait donc l'écran — et ses
+//       boutons d'écriture — pendant tout le rendu où le droit venait de
+//       tomber. Le domaine d'écriture ne se retire pas « au prochain écran »
+//       pour qui ne change pas d'écran.
+//
+//  LA RÈGLE EST DONC EXTRAITE ICI, en FONCTION PURE et exportée : un banc la
+//  joue sans monter React, et les trois dérivations (menu · écran · domaines
+//  d'écriture) viennent d'UN SEUL calcul au lieu de trois lectures qui
+//  divergent. Elle ne décide rien de neuf — elle applique `roles.js`
+//  (`ansichtenVon`, `startAnsicht`, `darfSchreiben`) au COUPLE
+//  « ce que l'onglet tient » / « ce que le compte dit », et donne raison au
+//  second. Pas de coupure de session (personne ne perd son travail en cours),
+//  conformément à Q20.
+//
+//  `droleList` vide ou absente = on ne sait pas (démo, Mitarbeiter-Ansicht,
+//  premier rendu) : dans le doute on ne retire RIEN, comme `rechtNochDa()`.
+// ============================================================
+// eslint-disable-next-line react-refresh/only-export-components
+export const dispoSitzung=({drole,droleList=null,ansicht=null,schreibRechte=null}={})=>{
+  const frisch=Array.isArray(droleList)&&droleList.length?droleList:null;
+  const gueltig=!frisch||frisch.includes(drole);
+  // Le repli est celui de l'effet Q20, au mot près : le profil restant, ou
+  // KEIN_PROFIL (0 vue) — jamais le trousseau du Master (n°155, n°156).
+  const wirksam=gueltig?drole:(frisch[0]||KEIN_PROFIL);
+  const menu=ansichtenVon(wirksam);
+  const start=startAnsicht(wirksam);
+  return{
+    drole:wirksam,entzogen:!gueltig,menu,start,
+    // L'écran RENDU, pas l'écran choisi : une vue hors du menu retombe sur
+    // l'accueil du profil, dans le rendu MÊME où le droit tombe.
+    ansicht:ansicht&&menu.includes(ansicht)?ansicht:start,
+    schreibt:Object.keys(SCHREIB_BEREICHE).filter(b=>darfSchreiben(b,wirksam,schreibRechte)),
+  };
+};
+
 function Dispo(props){
   const{data,wi,setWi,antraege,msgs,onHome,drole,ui,setUi,onViewAsMa}=props;
   const[pwModal,setPwModal]=useState(false);
@@ -1514,10 +1723,16 @@ function Dispo(props){
   // compte au rôle disparu (« controlling », renommé « statistiker ») voit
   // donc un menu vide au lieu des soixante vues du Master, et la Disposition
   // le dit au lieu de le servir.
-  const allow=ansichtenVon(drole);
-  const NAV=NAVG.map(([grp,items])=>[grp,items.filter(it=>allow.includes(it[0]))]).filter(g=>g[1].length);
   // n°156 : l'accueil est DÉCLARÉ (DROLE_START), plus le premier élément d'une liste.
-  const[view,setView]=useState(()=>startAnsicht(drole));
+  // 03.09.2026 (17 h) — R06 · A12 : l'état garde LE CHOIX de l'onglet ; ce qui
+  // est RENDU passe par `dispoSitzung`, qui confronte ce choix à la liste
+  // fraîche du compte. Un droit retiré n'attend donc plus un tour de rendu :
+  // le menu et l'écran tombent dans la même passe (trous (2) et (3) ci-dessus).
+  const[gewaehlteAnsicht,setView]=useState(()=>startAnsicht(drole));
+  const sitzung=dispoSitzung({drole,droleList:props.droleList,ansicht:gewaehlteAnsicht});
+  const allow=sitzung.menu;
+  const view=sitzung.ansicht;
+  const NAV=NAVG.map(([grp,items])=>[grp,items.filter(it=>allow.includes(it[0]))]).filter(g=>g[1].length);
   const[menuOpen,setMenuOpen]=useState(false);
   const[planZiel,setPlanZiel]=useState(null); // deep-link cloche → ouvrir un Kasten « en grand » (Wortlaut 18.07)
   // Test final 10.08 · S-082 : deep-link cloche → LE Leistungsnachweis, pas la liste.
@@ -1547,9 +1762,16 @@ function Dispo(props){
   // P5 : au changement de rôle (démo DemoRolePicker), la vue courante peut ne
   // plus être autorisée — on la ramène sur la 1re vue du rôle (pas de contenu
   // d'un autre profil, ex. Zahlen-Cockpit GF chez le Teamleiter).
-  useEffect(()=>{if(!allow.includes(view)){const d=startAnsicht(drole);setView(d);
+  // 03.09.2026 (17 h) — R06 · A12 : la comparaison porte sur le CHOIX de
+  // l'onglet (`gewaehlteAnsicht`), plus sur la vue rendue — celle-là est déjà
+  // corrigée par `dispoSitzung`, donc le test « !allow.includes(view) » ne
+  // pouvait plus jamais être vrai et l'état restait sale (retour arrière du
+  // navigateur, réapparition du droit). Cet effet range l'ÉTAT et le groupe de
+  // menu ouvert ; le rendu, lui, n'attend rien. Il écoute aussi la liste
+  // fraîche du compte : c'est elle qui porte le retrait.
+  useEffect(()=>{if(!allow.includes(gewaehlteAnsicht)){const d=sitzung.start;setView(d);
     setOpenGrp((NAVG.find(g=>g[1].some(it=>it[0]===d))||NAVG[0]||["",[]])[0]);}
-  },[drole]);
+  },[drole,(props.droleList||[]).join("|")]);
   const week=data.weeks[wi];
   // Badge « Anträge » : Tausch/Vorschuss ont leur propre section (P5) ; Lohn ne
   // traite que celle-ci → son badge legacy (Urlaub/Krank) reste à 0.
@@ -1742,10 +1964,20 @@ function Dispo(props){
     //  motif, et la source `tausch` dit d'où vient cette confirmation.
     // ------------------------------------------------------------
     const zusage=a.kollegeAm?` (Zusage ${dateLabel(new Date(a.kollegeAm))})`:"";
+    const tauschGrund=`Schichttausch: übernommen von ${a.name||"—"}${zusage}`;
+    // 03.09.2026 (14 h) — LA PORTE, ENFIN FRANCHIE. C'était le seul des trois
+    // appelants de `bestaetigungRepository.antwort` sans garde §3.4 en amont.
+    // Voir `tauschAntwortFehler` ci-dessus : droit d'écrire pour un autre,
+    // motif, source. On lève AVANT le magasin — `tauschUmsetzen` marque
+    // l'Antrag après cette fonction, donc un refus laisse l'Antrag
+    // « genehmigt » et le travail à faire, jamais un fait annoncé faux.
+    const torFehler=tauschAntwortFehler({drole,grund:tauschGrund,quelle:"tausch",
+      snap:verdikt.snap,stellvertretend:true});
+    if(torFehler)throw new Error(torFehler);
     await bestaetigungRepository.antwort({
       tag:r.weekTag, name:ma.name, schichtKey:bstKey({block:r.block,tag:r.tag,pi:r.pi}),
       status:"bestaetigt", snap:verdikt.snap, quelle:"tausch",
-      grund:`Schichttausch: übernommen von ${a.name||"—"}${zusage}`,
+      grund:tauschGrund,
     });};
   return(<div className="shell">
     <aside className={"side no-print"+(menuOpen?" open":"")}>
@@ -1755,7 +1987,14 @@ function Dispo(props){
       <nav className="side-nav">
       {NAV.map(([grp,items])=>{const gopen=openGrp===grp;const gb=items.reduce((s,it)=>s+badge(it[0]),0);return(<div key={grp} className={"side-grp"+(gopen?" gopen":"")}>
         <button className="side-grp-h" onClick={()=>setOpenGrp(gopen?null:grp)}><span>{tt(grp)}</span>{gb>0&&<i className="grp-alert">{gb}</i>}<i className="grp-caret">›</i></button>
-        <div className="side-grp-items">{items.map(([id,lbl,ic])=>(<button key={id} className={view===id?"on":""} onClick={()=>{setView(id);setMenuOpen(false);}}>
+        {/* 03.09.2026 (17 h) — R06 · A12, trou (1) : LE MENU PASSE PAR `go()`.
+            Ces boutons appelaient `setView(id)` NU. C'est la surface de
+            navigation la plus empruntée de l'app, et elle contournait la
+            relecture des droits de Q20 (`rechtNochDa`) : la garde existait, le
+            chemin réel ne la traversait pas. `go()` refuse ET dit pourquoi
+            (décision du 11.08, « plus de clic en silence ») ; le panneau ne se
+            referme que si l'écran s'est vraiment ouvert. */}
+        <div className="side-grp-items">{items.map(([id,lbl,ic])=>(<button key={id} className={view===id?"on":""} onClick={()=>{if(go(id))setMenuOpen(false);}}>
           {ic}<span>{tt(lbl)}</span>{badge(id)>0&&<i className="badge">{badge(id)}</i>}</button>))}</div>
       </div>);})}
       {onViewAsMa&&istAdmin(drole)&&(data?.stammdaten?.mitarbeiter?.length>0)&&
@@ -2291,7 +2530,19 @@ const VU_KANDIDATEN=10;
 //  règle (format seul) ; les six jours du 01.09 au 06.09 exigent une Ist-Zeit
 //  en table `ist` — 1 jour à l'ancienne, 6 à la neuve.
 // ============================================================
-export const ISTZEIT_PFLICHT_AB="2026-09-01";
+// ============================================================
+//  03.09.2026 (14 h) — LA CONSTANTE N'A PLUS DE JUMEAU.
+//
+//  Elle était écrite DEUX fois, mot pour mot : ici, et
+//  `modules/durchfuehrung/abschluss.js` l.32. Deux littéraux pour une seule
+//  décision, c'est une divergence en attente : le jour où la maison recule
+//  la bascule, l'un des deux écrans garde l'ancienne date et l'Ampel du plan
+//  contredit l'Ampel de la Durchführung — le défaut R10, mot pour mot, dans
+//  l'autre sens. La VÉRITÉ vit dans le module (c'est lui qui juge l'Ist-Zeit
+//  au fond) ; App.jsx la LIT et la ré-exporte, pour que les appelants du
+//  legacy n'aient rien à changer.
+// ============================================================
+export { ISTZEIT_PFLICHT_AB };
 function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise,conf,antraege,toast,fin,fuelwk,drole,verf,ist,qualis,lnState,setLnState,rechnreg,planZiel,setStammdaten,setIst,setQualis}){
   // 03.09.2026 (R08/A6) — LES POSTES OUVERTS A L'INSTANT, PAR CLE
   // `${week.tag}:${bi}:${pi}:${d}`. Depuis Q25 la ligne neuve est entierement
@@ -3776,7 +4027,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                   // AUTRE Baustelle (n°149). Le nom du chantier du jour part
                   // avec la question.
                   const st_=hausStufeVon(pp.name,maUnterkunftAm(unterkuenfte,pp.name,dd),b.addr,clean(b.titles&&b.titles[d]));
-                  if(st_==="fehlt"||st_==="andere_baustelle")fehlt++;else if(st_==="pruefung")pruefen++;}
+                  // 03.09.2026 (17 h) — R13 · A4 : UN SEUL TRI POUR LES TROIS
+                  // LECTEURS (`hausStufeSeau`, en tête de fichier). Cette ligne
+                  // recopiait l'énumération de `maHausStatus` — c'est par cette
+                  // recopie que `andere_baustelle` avait disparu d'un compteur.
+                  const s_=hausStufeSeau(st_);if(s_==="fall")fehlt++;else if(s_==="unklar")pruefen++;}
                 return{fehlt,pruefen};})();
               const stunden=(()=>{if(!dd||!zeitOk||!clean(D.uhrzeit))return null;
                 const m=String(D.uhrzeit).match(/^\s*(\d{1,2})[:.](\d{2})/);if(!m)return null;
@@ -4246,7 +4501,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 // un lit qui appartient à une AUTRE Baustelle n'est pas un lit
                 // ici (n°149), il compte donc dans le même chiffre.
                 const st_=hausStufeVon(nmw,dd?maUnterkunftAm(unterkuenfte,nmw,dd):null,b.addr,clean(b.titles&&b.titles[d]));
-                return st_==="fehlt"||st_==="andere_baustelle";}).length;
+                // 03.09.2026 (17 h) — R13 · A4 : le seau, pas la liste recopiée.
+                return hausStufeSeau(st_)==="fall";}).length;
               return fehlt?<span className="wchip red" title={tt("ohne Unterkunft, wohnen weit")} style={{marginLeft:3}}>{fehlt}</span>:null;})()}</th><th className="c">🚗{(()=>{
               // Konzept FG §20 : le compteur par Schicht — combien de planifiés
               // ne sont encore DANS aucune Fahrgemeinschaft (ni Vorschlag).
@@ -4933,7 +5189,14 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             // écrivait « Unterkunft-Fälle 0 » sur le MÊME écran où la cellule
             // passait en ambre. A4 : « la bannière voit tous ses cas ».
             // Il n'a pas de lit POUR CE JOUR-LÀ : c'est un cas, pas un doute.
-            if(st==="fehlt"||st==="andere_baustelle")ohne.push(m.id);
+            // 03.09.2026 (17 h) — R13 · A4 : LE TRI NE SE RECOPIE PLUS. Les
+            // deux branches ci-dessous répétaient l'énumération de
+            // `maHausStatus` ; c'est cette recopie qui avait laissé tomber
+            // `andere_baustelle` le 02.09. Elles appellent maintenant
+            // `hausStufeSeau` (en tête de fichier), et un banc confronte cette
+            // fonction à la LISTE des cinq verdicts que le module sait rendre :
+            // un sixième verdict fera rougir le banc au lieu de disparaître.
+            if(hausStufeSeau(st)==="fall")ohne.push(m.id);
             // « pruefung » = `maBedarfStufe` a rendu "pruefen" : il MANQUE une
             // adresse (celle du salarie ou celle de la Baustelle), donc on ne
             // sait pas si cette personne a besoin d'un lit. Ce n'est PAS un cas
@@ -4941,7 +5204,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             // Mais ca ne peut pas non plus disparaitre de l'ecran : sans ca,
             // « 0 Fall » se lirait « tout le monde est loge », alors que la
             // phrase vraie est « je ne sais pas pour quatre personnes ». G2.
-            else if(st==="pruefung")unklar.add(m.id);});
+            else if(hausStufeSeau(st)==="unklar")unklar.add(m.id);});
           if(!ohne.length)continue;
           faelle=fallEinordnen(faelle,{art:FALL_ART.UNTERKUNFT,
             baustelle:clean(b.titles&&b.titles[d])||clean(D.kunde)||`#${bi+1}`,
@@ -5680,33 +5943,52 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
   const urlaubGenehmigtWirkung=(a)=>{
     const m=maByName(data&&data.stammdaten,a.name);
     if(!m)return;
+    // ============================================================
+    //  03.09.2026 (14 h) — LA LIBÉRATION NE PART PLUS AVANT SA CAUSE.
+    //
+    //  CONSTAT. Les deux effets étaient posés CÔTE À CÔTE, jamais l'un après
+    //  l'autre : `urlaubVerbuchen(...)` lançait sa promesse, et la suite —
+    //  `einsatzFreigabeAnfordern`, la Meldung à l'Einsatzleitung, le toast
+    //  « Einsatzleitung muss freigeben » — s'exécutait SYNCHRONEMENT, sans
+    //  jamais regarder si la réservation avait abouti. Magasin froid, session
+    //  morte, refus d'écriture : le compte d'Urlaub ne bougeait pas (l'écran
+    //  le disait, depuis A7), et l'Einsatzleitung recevait quand même l'ordre
+    //  de libérer des Schichten pour un congé qui n'était décompté nulle
+    //  part. Le second effet affirmait un fait que le premier venait de rater.
+    //
+    //  RÈGLE. Un effet qui NOMME un autre fait attend ce fait. La libération
+    //  est donc CHAÎNÉE au succès de la réservation ; sur échec, on ne
+    //  réclame rien à personne, et le message d'erreur reste le seul mot dit.
+    // ============================================================
+    // Wortlaut (33) : le congé ne retire personne du plan tout seul. Si des
+    // Schichten sont touchées, l'EINSATZLEITUNG doit libérer d'abord —
+    // c'est elle qui sait si le chantier tient sans lui. Déclaré ici, JOUÉ
+    // seulement après une réservation réussie (voir ci-dessous).
+    const freigabeAnfordern=()=>{
+    const betroffen=einsaetzeImZeitraum(data,a.name,a.von,a.bis);
+    if(!betroffen.length)return;
+    verwaltungRepository.einsatzFreigabeAnfordern({antragId:a.id,maId:m.id,maName:a.name,
+      von:a.von,bis:a.bis,schichten:betroffen}).catch(e=>console.warn("[urlaub] Freigabe",e));
+    notificationsRepository.sende({an:"dispo:einsatzleiter",typ:"urlaub_freigabe",
+      prioritaet:"wichtig",id:"urlaub-frei:"+a.id,
+      titel:tt("Urlaub genehmigt — Einsatz freigeben?"),
+      text:`${a.name}: ${betroffen.length} ${tt("geplante Schicht(en) betroffen")} (${a.von} – ${a.bis||a.von}).`,
+      // La cible menait au Wochenplan, ou RIEN ne montrait la demande : on
+      // reclamait une decision a quelqu'un qui n'avait nulle part ou la
+      // prendre. Elle mene desormais a l'ecran qui porte l'arbitrage (n°33).
+      ziel:{view:"abwesenheiten"}}).catch(()=>{});
+    toast(`⚠ ${betroffen.length} ${tt("geplante Schicht(en) — Einsatzleitung muss freigeben")}`,"warn");};
     verwaltungRepository.urlaubVerbuchen({maId:m.id,antragId:a.id,von:a.von,bis:a.bis,
       akteur:DROLE_LABEL[drole]||"Verwaltung"})
       .then(r=>{if(r.tage>0)toast(`🏖 ${r.tage} ${tt("Urlaubstag(e) vom Konto abgezogen")}`);
         // n°217 : deux Anträge chevauchants — les jours déjà comptés ne se
         // recomptent pas, et l'écran le DIT au lieu de se taire.
-        else if(r.schonGedeckt)toast(`🏖 ${tt("Tage schon durch anderen Urlaub gezählt — 0 abgezogen")}`,"warn");})
+        else if(r.schonGedeckt)toast(`🏖 ${tt("Tage schon durch anderen Urlaub gezählt — 0 abgezogen")}`,"warn");
+        freigabeAnfordern();})
       // 02.09.2026, agents — A7 « le refus d'écriture se dit » : hors ligne
       // ou sur un 401, le congé était approuvé à l'écran et le compte n'avait
       // pas bougé, sans un mot — l'échec n'allait qu'à la CONSOLE.
       .catch(e=>{console.warn("[urlaub] Verbuchung",e);toast("Urlaubstage konnten NICHT vom Konto abgezogen werden","err");});
-    // Wortlaut (33) : le congé ne retire personne du plan tout seul. Si des
-    // Schichten sont touchées, l'EINSATZLEITUNG doit libérer d'abord —
-    // c'est elle qui sait si le chantier tient sans lui.
-    const betroffen=einsaetzeImZeitraum(data,a.name,a.von,a.bis);
-    if(betroffen.length){
-      verwaltungRepository.einsatzFreigabeAnfordern({antragId:a.id,maId:m.id,maName:a.name,
-        von:a.von,bis:a.bis,schichten:betroffen}).catch(e=>console.warn("[urlaub] Freigabe",e));
-      notificationsRepository.sende({an:"dispo:einsatzleiter",typ:"urlaub_freigabe",
-        prioritaet:"wichtig",id:"urlaub-frei:"+a.id,
-        titel:tt("Urlaub genehmigt — Einsatz freigeben?"),
-        text:`${a.name}: ${betroffen.length} ${tt("geplante Schicht(en) betroffen")} (${a.von} – ${a.bis||a.von}).`,
-        // La cible menait au Wochenplan, où RIEN ne montrait la demande : on
-        // réclamait une décision à quelqu'un qui n'avait nulle part où la
-        // prendre. Elle mène désormais à l'écran qui porte l'arbitrage (n°33).
-        ziel:{view:"abwesenheiten"}}).catch(()=>{});
-      toast(`⚠ ${betroffen.length} ${tt("geplante Schicht(en) — Einsatzleitung muss freigeben")}`,"warn");
-    }
   };
   // ============================================================
   //  12.08 · DÉFAUT n°111, SECONDE MOITIÉ — LE COMPTE ET LE NACHWEIS NE
@@ -6235,6 +6517,12 @@ function LohnSaetze({data,setStammdaten}){
   //  que l'afficheur rend en « clé: valeur » (`refText`, VerlaufView:326).
   //  Rangé dans `details`, il aurait été stocké et jamais montré — la faute
   //  exacte du n°129, une semaine plus tôt, sur la suppression de Baustelle.
+  // 03.09.2026 (14 h) — TOUS les codes émis ici passent au SOULIGNÉ ASCII
+  // (`feiertag_entfernt`, `zuschlag_regel_geaendert`, `steuerklasse_geaendert`…).
+  // Ils étaient les seuls du dépôt à porter un ESPACE : un code de journal est
+  // une CLÉ, et `aktionRepli` (repli append-only de K-1676) déplie déjà `_` en
+  // espace — les deux formes désignaient le même acte. Le libellé lisible est
+  // dans AKTION_LABEL ; l'ancienne clé y reste, marquée « historique ».
   const vorherRef=React.useRef({});
   const journal=(aktion,ref,vorher,nachher)=>{
     const a=vorher==null||vorher===""?"—":String(vorher);
@@ -6301,7 +6589,14 @@ function LohnSaetze({data,setStammdaten}){
       wort:tt("LÖSCHEN")}))return;
     const Lo={...(sd.loehne||{})};delete Lo[id];
     setStammdaten({...sd,loehne:Lo});
-    logEreignis({domaene:"lohn",aktion:"verwaister stundenlohn entfernt",ref:{id},
+    // 03.09.2026 (14 h) — le code passe au SOULIGNÉ. Il portait des ESPACES
+    // (« verwaister stundenlohn entfernt »), seul de son espèce parmi les 296
+    // autres codes du dépôt : un code de journal est une CLÉ (filtre d'écran,
+    // export, `aktionRepli` qui déplie `_` en espace), pas une phrase. Le
+    // libellé lisible vit désormais dans AKTION_LABEL (verlauf/aktionen.js),
+    // l'ancienne clé y reste marquée « historique » pour les lignes déjà
+    // écrites en production.
+    logEreignis({domaene:"lohn",aktion:"verwaister_stundenlohn_entfernt",ref:{id},
       vorher:satz,nachher:null,
       details:{id,std:L.std??null,feste,zusaetze:zus}}).catch(()=>{});};
   return(<>
@@ -6310,9 +6605,10 @@ function LohnSaetze({data,setStammdaten}){
       <div className="table-scroll"><table className="tbl loehne">
         <thead><tr>{FUNKTIONEN.map(f=><th key={f} className="r" title={f}>{f.split(" ")[0]}<small>{f.split(" ").slice(1).join(" ")}</small></th>)}</tr></thead>
         <tbody><tr>{FUNKTIONEN.map(f=>{const code=f.split(" ")[0];
+          // 03.09 (16 h) : code en souligné — le balayage lit `spur`/`pauseSpur`.
           return(<td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5"
             value={(sd.funktionsZusaetze||{})[code]??""} placeholder="0"
-            {...spur(`gz|${code}`,"funktions-zusatz (ausgangswert) geaendert",{funktion:f,einheit:"EUR/h"})}
+            {...spur(`gz|${code}`,"funktions_zusatz_ausgangswert_geaendert",{funktion:f,einheit:"EUR/h"})}
             onChange={e=>setZusatz(code,e.target.value)}/></td>);})}</tr>
         {/* Combien de Mitarbeiter ont leur PROPRE valeur pour ce code : le
             chiffre dit tout de suite si la ligne du dessus décide encore de
@@ -6326,9 +6622,10 @@ function LohnSaetze({data,setStammdaten}){
       sub="Bloc 12: Geringfügig 36 h (SAKRA) / 40 h · Teilzeit 80/100 h (mit oder ohne Zuschläge) · Werkstudent 80 h · Vollzeit 168 h sind die Ausgangswerte — alle Volumen bleiben einstellbar. Leeres Feld = Katalogwert; das AZK-Soll aller Nachweise folgt sofort.">
       <div className="table-scroll"><table className="tbl loehne">
         <thead><tr>{VERTRAGSARTEN.map(v=><th key={v.id} className="r" title={v.label}>{v.label.split(" ")[0]}<small>{v.label.split(" ").slice(1).join(" ")}</small></th>)}</tr></thead>
+        {/* 03.09 (16 h) : code en souligné — le balayage lit `spur`/`pauseSpur`. */}
         <tbody><tr>{VERTRAGSARTEN.map(v=>(<td key={v.id} className="r"><input className="inp cell lohn" type="number" step="1" min="1"
           value={(sd.vertragStunden||{})[v.id]??""} placeholder={String(v.stunden)}
-          {...spur(`vol|${v.id}`,"vertragsvolumen geaendert",{vertragsart:v.label,einheit:"h/Monat"})}
+          {...spur(`vol|${v.id}`,"vertragsvolumen_geaendert",{vertragsart:v.label,einheit:"h/Monat"})}
           onChange={e=>setVolumen(v.id,e.target.value)}/></td>))}</tr></tbody>
       </table></div></Sec>
     <Sec n="€/h" t="STUNDENLÖHNE (BRUTTO €/H) — JE MITARBEITER & FUNKTION"
@@ -6356,7 +6653,7 @@ function LohnSaetze({data,setStammdaten}){
             {L.zusaetze&&Object.keys(L.zusaetze).length>0&&<span className="wchip blue" title={tt("hat eigene Zusätze")}>±{Object.keys(L.zusaetze).length}</span>}
           </td>
             <td><select className="inp cell" style={{minWidth:150}} value={m.vertrag||""}
-              onChange={e=>{journal("vertragsart geaendert",{mitarbeiter:m.name},m.vertrag,e.target.value);
+              onChange={e=>{journal("vertragsart_geaendert",{mitarbeiter:m.name},m.vertrag,e.target.value);
                 setMa(m.id,{vertrag:e.target.value||undefined});}}>
               <option value="">{tt("— kein Vertrag —")}</option>
               {VERTRAGSARTEN.map(v=><option key={v.id} value={v.id}>{v.label}{volumenVon(v)?` → ${volumenVon(v)} h`:""}</option>)}</select></td>
@@ -6364,15 +6661,16 @@ function LohnSaetze({data,setStammdaten}){
                 la largeur est BORNÉE (classe stkl), le libellé complet vit
                 dans le title et le menu déroulant. */}
             <td className="r"><select className="inp cell stkl" title={steuerklasseLabel(m.steuerklasse)||tt("Lohnsteuerklasse 1–6 (§38b EStG)")} value={m.steuerklasse||""}
-              onChange={e=>{journal("steuerklasse geaendert",{mitarbeiter:m.name},
+              onChange={e=>{journal("steuerklasse_geaendert",{mitarbeiter:m.name},
                 m.steuerklasse,e.target.value);
                 setMa(m.id,{steuerklasse:e.target.value?+e.target.value:undefined});}}>
               <option value="">{tt("—")}</option>
               {STEUERKLASSEN.map(k=><option key={k} value={k}>{steuerklasseLabel(k)}</option>)}</select></td>
             {/* n282 : la colonne UZ est retiree — il n y a plus qu un regime,
                 et il ne se regle plus (Wortlaut 154). */}
+            {/* 03.09 (16 h) : code en souligné — le balayage lit `spur`/`pauseSpur`. */}
             <td className="r"><input className="inp cell lohn" type="number" step="0.5" value={L.std??""}
-              placeholder="—" {...spur(`std|${m.id}`,"grundlohn geaendert",{mitarbeiter:m.name,einheit:"EUR/h"})}
+              placeholder="—" {...spur(`std|${m.id}`,"grundlohn_geaendert",{mitarbeiter:m.name,einheit:"EUR/h"})}
               onChange={e=>setLohnSatz(m.id,"std",e.target.value)}/></td>
             {/* n°133 : un champ vide HÉRITE (Grundlohn + Funktions-Zusatz) — et
                 jusqu'ici il ne disait pas de quoi. `rateFor` calcule déjà, pour
@@ -6384,18 +6682,20 @@ function LohnSaetze({data,setStammdaten}){
             {FUNKTIONEN.map(f=>{const gesetzt=L[f]!=null&&L[f]!=="";
               const erbt=(!gesetzt&&Number(L.std||0))?rateFor(sd,m.id,f):null;
               const zu=erbt!=null?zusatzFuer(f,L,sd):0;
+              // 03.09 (16 h) : code en souligné — le balayage lit `spur`/`pauseSpur`.
               return(<td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5"
                 value={L[f]??""} placeholder={erbt!=null?eurKurz(erbt):"·"}
                 title={erbt!=null?`${eurKurz(Number(L.std))} € ${zu<0?"−":"+"} ${eurKurz(Math.abs(zu))} € = ${eurKurz(erbt)} €/h`:f}
-                {...spur(`fn|${m.id}|${f}`,"fester stundensatz geaendert",{mitarbeiter:m.name,funktion:f,einheit:"EUR/h"})}
+                {...spur(`fn|${m.id}|${f}`,"fester_stundensatz_geaendert",{mitarbeiter:m.name,funktion:f,einheit:"EUR/h"})}
                 onChange={e=>setLohnSatz(m.id,f,e.target.value)}/></td>);})}
           </tr>
           {(alleZ||zOffen===m.id)&&<tr className="lm-det"><td colSpan={5} className="fns" style={{textAlign:"right"}}>
               ± {tt("Zusätze dieses Mitarbeiters (€/h) — leer = Ausgangswert oben")}:</td>
             {FUNKTIONEN.map(f=>{const code=f.split(" ")[0];
+              // 03.09 (16 h) : code en souligné — le balayage lit `spur`/`pauseSpur`.
               return(<td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5"
                 value={(L.zusaetze||{})[code]??""} placeholder={String((sd.funktionsZusaetze||{})[code]??"·")}
-                {...spur(`zu|${m.id}|${code}`,"funktions-zusatz geaendert",{mitarbeiter:m.name,funktion:f,einheit:"EUR/h"})}
+                {...spur(`zu|${m.id}|${code}`,"funktions_zusatz_geaendert",{mitarbeiter:m.name,funktion:f,einheit:"EUR/h"})}
                 onChange={e=>setMaZusatz(m.id,code,e.target.value)}/></td>);})}
           </tr>}
           </React.Fragment>);})}</tbody></table></div></Sec>
@@ -7551,6 +7851,12 @@ function ZuschlagConfig({sd,setStammdaten}){
   // n°226 : ces Regeln et cette liste de Feiertage SONT la paie (NZ/SZ/FZ et
   // la Feiertagsvergütung n°104/n°223) — même trace que LohnSaetze (n°134) :
   // `ref` porte le sujet, a===b n'écrit rien, le journal ne bloque jamais.
+  // 03.09.2026 (14 h) — TOUS les codes émis ici passent au SOULIGNÉ ASCII
+  // (`feiertag_entfernt`, `zuschlag_regel_geaendert`, `steuerklasse_geaendert`…).
+  // Ils étaient les seuls du dépôt à porter un ESPACE : un code de journal est
+  // une CLÉ, et `aktionRepli` (repli append-only de K-1676) déplie déjà `_` en
+  // espace — les deux formes désignaient le même acte. Le libellé lisible est
+  // dans AKTION_LABEL ; l'ancienne clé y reste, marquée « historique ».
   const vorherRef=React.useRef({});
   const journal=(aktion,ref,vorher,nachher)=>{
     const a=vorher==null||vorher===""?"—":String(vorher);
@@ -7571,47 +7877,50 @@ function ZuschlagConfig({sd,setStammdaten}){
   const kollidiert=(r,i)=>kollisionen.some(k=>k.lohnart===lohnartFuerRegel(r,i));
   const updTage=(i,wd)=>{const r=Z.regeln[i];const t=new Set(r.tage||[]);
     const hatte=t.has(wd);
-    journal("zuschlag-regel geaendert",{regel:r.name||"—",feld:"tag "+DAYS_S[wd]},hatte?"an":"aus",hatte?"aus":"an");
+    journal("zuschlag_regel_geaendert",{regel:r.name||"—",feld:"tag "+DAYS_S[wd]},hatte?"an":"aus",hatte?"aus":"an");
     t.has(wd)?t.delete(wd):t.add(wd);upd(i,"tage",[...t].sort());};
   const add=()=>{const la=naechsteFreieLohnart(Z.regeln);
     // Wortlaut 159 ② : le defaut se pose UNE fois, ici, au rang de la regle.
-    journal("zuschlag-regel hinzugefuegt",{regel:"Neuer Zuschlag"},"—",`10% nacht (inaktiv) · Lohnart ${la}`);
+    journal("zuschlag_regel_hinzugefuegt",{regel:"Neuer Zuschlag"},"—",`10% nacht (inaktiv) · Lohnart ${la}`);
     setStammdaten({...sd,zuschlaege:{...Z,regeln:[...mitFestenLohnarten(Z.regeln),{id:uid(),name:"Neuer Zuschlag",proz:10,typ:"nacht",von:"22:00",bis:"06:00",tage:[],aktiv:false,lohnart:la}]}});};
   const del=async(i)=>{if(await frage({titel:tt("Zuschlag-Regel löschen?"),text:(Z.regeln[i]||{}).name||undefined})){
     const r=Z.regeln[i]||{};
-    journal("zuschlag-regel geloescht",{regel:r.name||"—"},`${r.proz??"?"}% ${r.typ||"?"} · Lohnart ${lohnartFuerRegel(r,i)}`,"—");
+    journal("zuschlag_regel_geloescht",{regel:r.name||"—"},`${r.proz??"?"}% ${r.typ||"?"} · Lohnart ${lohnartFuerRegel(r,i)}`,"—");
     // Geler AVANT de retirer : les survivantes gardent leur numero.
     setStammdaten({...sd,zuschlaege:{...Z,regeln:mitFestenLohnarten(Z.regeln).filter((_,x)=>x!==i)}});}};
   const[fTxt,setFTxt]=useState("");
   const addF=()=>{const d=clean(fTxt);if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return;
     if(!(Z.feiertage||[]).includes(d)){
-      journal("feiertag hinzugefuegt",{datum:d},"—",d);
+      journal("feiertag_hinzugefuegt",{datum:d},"—",d);
       setStammdaten({...sd,zuschlaege:{...Z,feiertage:[...(Z.feiertage||[]),d].sort()}});}
     setFTxt("");};
-  const delF=(d)=>{journal("feiertag entfernt",{datum:d},d,"—");
+  const delF=(d)=>{journal("feiertag_entfernt",{datum:d},d,"—");
     setStammdaten({...sd,zuschlaege:{...Z,feiertage:(Z.feiertage||[]).filter(x=>x!==d)}});};
   return(<div>
     <Sec n="%" t="ZUSCHLAG-REGELN — BEGINN, ENDE, PROZENT: ALLES EINSTELLBAR"
       sub="Jede Regel: Prozentsatz aufs Grundgehalt der Funktion, minutengenau. Nacht = Zeitfenster (auch über Mitternacht, Beginn/Ende frei) · Wochentag(e) = z. B. Sonntag, optional mit Zeitfenster · Feiertage = Datumsliste unten · Regeln addieren sich (Nacht + Sonntag möglich). Ausfall (bezahlt) = Grundlohn ohne Zuschläge.">
       <div className="table-scroll"><table className="tbl">
         <thead><tr><th>{tt("Aktiv")}</th><th>{tt("Name")}</th><th className="r">%</th><th>{tt("Art")}</th><th>{tt("von")}</th><th>{tt("bis")}</th><th>{tt("Tage")}</th><th className="r">{tt("Lohnart")}</th><th/></tr></thead>
+        {/* 03.09 (16 h) : les cinq `spur(…)` de cette ligne portaient encore
+            « zuschlag-regel geaendert » — la clé souligné existait déjà côté
+            `journal(…)`. Un acte, une clé ; le balayage lit `spur`/`pauseSpur`. */}
         <tbody>{Z.regeln.map((r,i)=>(<tr key={r.id||i}>
           <td><input type="checkbox" checked={!!r.aktiv} onChange={e=>{
-            journal("zuschlag-regel geaendert",{regel:r.name||"—",feld:"aktiv"},r.aktiv?"an":"aus",e.target.checked?"an":"aus");
+            journal("zuschlag_regel_geaendert",{regel:r.name||"—",feld:"aktiv"},r.aktiv?"an":"aus",e.target.checked?"an":"aus");
             upd(i,"aktiv",e.target.checked);}}/></td>
-          <td><input className="inp cell" value={r.name} {...spur(`zr|${r.id||i}|name`,"zuschlag-regel geaendert",{regel:r.name||"—",feld:"name"})} onChange={e=>upd(i,"name",e.target.value)}/></td>
-          <td className="r"><input className="inp cell lohn" type="number" value={r.proz} {...spur(`zr|${r.id||i}|proz`,"zuschlag-regel geaendert",{regel:r.name||"—",feld:"prozent"})} onChange={e=>upd(i,"proz",e.target.value===""?"":+e.target.value)}/></td>
+          <td><input className="inp cell" value={r.name} {...spur(`zr|${r.id||i}|name`,"zuschlag_regel_geaendert",{regel:r.name||"—",feld:"name"})} onChange={e=>upd(i,"name",e.target.value)}/></td>
+          <td className="r"><input className="inp cell lohn" type="number" value={r.proz} {...spur(`zr|${r.id||i}|proz`,"zuschlag_regel_geaendert",{regel:r.name||"—",feld:"prozent"})} onChange={e=>upd(i,"proz",e.target.value===""?"":+e.target.value)}/></td>
           <td><select className="inp cell" value={r.typ} onChange={e=>{
-            journal("zuschlag-regel geaendert",{regel:r.name||"—",feld:"art"},ZUSCHLAG_TYP[r.typ]||r.typ,ZUSCHLAG_TYP[e.target.value]||e.target.value);
+            journal("zuschlag_regel_geaendert",{regel:r.name||"—",feld:"art"},ZUSCHLAG_TYP[r.typ]||r.typ,ZUSCHLAG_TYP[e.target.value]||e.target.value);
             upd(i,"typ",e.target.value);}}>
             {Object.entries(ZUSCHLAG_TYP).map(([k,l])=><option key={k} value={k}>{l}</option>)}</select></td>
-          <td><input className="inp cell" style={{width:74}} placeholder={tt("––:––")} value={r.von||""} {...spur(`zr|${r.id||i}|von`,"zuschlag-regel geaendert",{regel:r.name||"—",feld:"von"})} onChange={e=>upd(i,"von",e.target.value)}/></td>
-          <td><input className="inp cell" style={{width:74}} placeholder={tt("––:––")} value={r.bis||""} {...spur(`zr|${r.id||i}|bis`,"zuschlag-regel geaendert",{regel:r.name||"—",feld:"bis"})} onChange={e=>upd(i,"bis",e.target.value)}/></td>
+          <td><input className="inp cell" style={{width:74}} placeholder={tt("––:––")} value={r.von||""} {...spur(`zr|${r.id||i}|von`,"zuschlag_regel_geaendert",{regel:r.name||"—",feld:"von"})} onChange={e=>upd(i,"von",e.target.value)}/></td>
+          <td><input className="inp cell" style={{width:74}} placeholder={tt("––:––")} value={r.bis||""} {...spur(`zr|${r.id||i}|bis`,"zuschlag_regel_geaendert",{regel:r.name||"—",feld:"bis"})} onChange={e=>upd(i,"bis",e.target.value)}/></td>
           <td style={{whiteSpace:"nowrap"}}>{r.typ==="tag"?DAYS_S.map((d,wd)=>(
             <label key={wd} className="chk" style={{display:"inline-flex",marginRight:4}}>
               <input type="checkbox" checked={(r.tage||[]).includes(wd)} onChange={()=>updTage(i,wd)}/>{d}</label>))
             :<span className="fns">—</span>}</td>
-          <td className="r"><input className="inp cell lohn" type="number" step="1" value={lohnartFuerRegel(r,i)} {...spur(`zr|${r.id||i}|lohnart`,"zuschlag-regel geaendert",{regel:r.name||"—",feld:"DATEV-Lohnart"})} onChange={e=>upd(i,"lohnart",e.target.value===""?"":+e.target.value)}/>
+          <td className="r"><input className="inp cell lohn" type="number" step="1" value={lohnartFuerRegel(r,i)} {...spur(`zr|${r.id||i}|lohnart`,"zuschlag_regel_geaendert",{regel:r.name||"—",feld:"DATEV-Lohnart"})} onChange={e=>upd(i,"lohnart",e.target.value===""?"":+e.target.value)}/>
             {kollidiert(r,i)&&<span className="wchip amber" style={{marginLeft:6}}>{tt("Nummer doppelt vergeben")}</span>}</td>
           <td><button className="edp-del" onClick={()=>del(i)}>{tt("×")}</button></td></tr>))}
         </tbody></table></div>
@@ -9400,6 +9709,12 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
     rechteSpur(bereich,vorher,schreibRollen(bereich,null).join(", "));};
   // n°226 : la Pausenregel décide des NETTO-Stunden de toute la paie — même
   // trace que LohnSaetze (n°134) : sujet dans `ref`, a===b muet, jamais bloquant.
+  // 03.09.2026 (14 h) — TOUS les codes émis ici passent au SOULIGNÉ ASCII
+  // (`feiertag_entfernt`, `zuschlag_regel_geaendert`, `steuerklasse_geaendert`…).
+  // Ils étaient les seuls du dépôt à porter un ESPACE : un code de journal est
+  // une CLÉ, et `aktionRepli` (repli append-only de K-1676) déplie déjà `_` en
+  // espace — les deux formes désignaient le même acte. Le libellé lisible est
+  // dans AKTION_LABEL ; l'ancienne clé y reste, marquée « historique ».
   const pauseVorherRef=React.useRef({});
   const pauseJournal=(aktion,ref,vorher,nachher)=>{
     const a=vorher==null||vorher===""?"—":String(vorher);
@@ -9587,16 +9902,19 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
         <label className="lbl">TikTok<input className="inp" value={sd.social?.tiktok||""} placeholder="https://tiktok.com/@…"
           onChange={e=>setStammdaten({...sd,social:{...(sd.social||{}),tiktok:e.target.value}})}/></label></div></Sec>
     <Sec n="⏸" t="PAUSENREGEL — FREI WÄHLBAR" sub={'Eigene Stufen: „ab X Std Arbeit → Y Min Pause". Wirkt direkt auf die NETTO-Stunden (Brutto − Pause) in allen Bilanzen und der Lohnberechnung. Standard: ab 5h→30, ab 9h→45, ab 10h→60.'}>
+      {/* 03.09 (16 h) : les deux `pauseSpur(…)` portaient « pausenregel
+          geaendert » ; la clé souligné existait déjà (module Konditionen).
+          Le balayage lit désormais `spur`/`pauseSpur`. */}
       {(sd.pausenregel&&sd.pausenregel.length?sd.pausenregel:[{h:5,min:30},{h:9,min:45},{h:10,min:60}]).map((r,i,arr)=>(<div key={i} className="pause-row">
         <span className="pause-lbl">{tt("ab")}</span>
-        <input className="inp pause-in" type="number" step="0.5" min="0" value={r.h} {...pauseSpur(`p|${i}|h`,"pausenregel geaendert",{stufe:String(i+1),feld:"ab Std."})} onChange={e=>{const nr=arr.map((x,j)=>j===i?{...x,h:+e.target.value||0}:x);setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}/>
+        <input className="inp pause-in" type="number" step="0.5" min="0" value={r.h} {...pauseSpur(`p|${i}|h`,"pausenregel_geaendert",{stufe:String(i+1),feld:"ab Std."})} onChange={e=>{const nr=arr.map((x,j)=>j===i?{...x,h:+e.target.value||0}:x);setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}/>
         <span className="pause-lbl">{tt("Std →")}</span>
-        <input className="inp pause-in" type="number" step="5" min="0" value={r.min} {...pauseSpur(`p|${i}|min`,"pausenregel geaendert",{stufe:String(i+1),feld:"Pause (Min.)"})} onChange={e=>{const nr=arr.map((x,j)=>j===i?{...x,min:+e.target.value||0}:x);setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}/>
+        <input className="inp pause-in" type="number" step="5" min="0" value={r.min} {...pauseSpur(`p|${i}|min`,"pausenregel_geaendert",{stufe:String(i+1),feld:"Pause (Min.)"})} onChange={e=>{const nr=arr.map((x,j)=>j===i?{...x,min:+e.target.value||0}:x);setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}/>
         <span className="pause-lbl">{tt("Min")} {tt("Pause")}</span>
-        <button className="edp-del" title={tt("Stufe entfernen")} onClick={()=>{pauseJournal("pausenregel stufe entfernt",{stufe:String(i+1)},`${r.h}h → ${r.min}min`,"—");const nr=arr.filter((_,j)=>j!==i);setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}>{tt("×")}</button></div>))}
+        <button className="edp-del" title={tt("Stufe entfernen")} onClick={()=>{pauseJournal("pausenregel_stufe_entfernt",{stufe:String(i+1)},`${r.h}h → ${r.min}min`,"—");const nr=arr.filter((_,j)=>j!==i);setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}>{tt("×")}</button></div>))}
       <div className="rowbtns" style={{marginTop:8}}>
-        <button className="btn-ghost" onClick={()=>{const cur=(sd.pausenregel&&sd.pausenregel.length?sd.pausenregel:[{h:5,min:30},{h:9,min:45},{h:10,min:60}]);pauseJournal("pausenregel stufe hinzugefuegt",{stufe:String(cur.length+1)},"—","0h → 0min");const nr=[...cur,{h:0,min:0}];setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}>＋ {tt("Stufe hinzufügen")}</button>
-        <button className="btn-ghost" onClick={()=>{const cur=(sd.pausenregel&&sd.pausenregel.length?sd.pausenregel:[]);pauseJournal("pausenregel standard",{},cur.map(p=>`${p.h}h→${p.min}`).join(" · ")||"—","5h→30 · 9h→45 · 10h→60");const nr=[{h:5,min:30},{h:9,min:45},{h:10,min:60}];setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}>{tt("Standard")}</button></div>
+        <button className="btn-ghost" onClick={()=>{const cur=(sd.pausenregel&&sd.pausenregel.length?sd.pausenregel:[{h:5,min:30},{h:9,min:45},{h:10,min:60}]);pauseJournal("pausenregel_stufe_hinzugefuegt",{stufe:String(cur.length+1)},"—","0h → 0min");const nr=[...cur,{h:0,min:0}];setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}>＋ {tt("Stufe hinzufügen")}</button>
+        <button className="btn-ghost" onClick={()=>{const cur=(sd.pausenregel&&sd.pausenregel.length?sd.pausenregel:[]);pauseJournal("pausenregel_standard",{},cur.map(p=>`${p.h}h→${p.min}`).join(" · ")||"—","5h→30 · 9h→45 · 10h→60");const nr=[{h:5,min:30},{h:9,min:45},{h:10,min:60}];setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}>{tt("Standard")}</button></div>
       <div className="hint" style={{marginTop:6}}>{tt("Beispiel: Schicht 07:00–19:00 = 12h brutto → bei „ab 10h→60\" = 11:00 Netto. Änderungen wirken sofort.")}</div></Sec>
     {/* Décision 24.07 (Wortlaut) : « on doit pouvoir einstellen la regle par
         rapport au document .. dans les reglages ». Le régime strict bloque

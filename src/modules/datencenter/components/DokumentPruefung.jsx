@@ -35,8 +35,27 @@ export default function DokumentPruefung({ dokumente = [], baustellen = [], onOe
 
   // §12.1 — le même fichier (dateiId) est un doublon CERTAIN ; le même
   // nom sur le même dossier le même jour est très probable.
+  //
+  // 03.09.2026 — R22, vague de rejeu (A6/A11). Ce `map` ne recopiait que CINQ
+  // champs (id, name, hash, referenz, datum) : ni partie, ni numéro de pièce,
+  // ni montant. Les niveaux ② (même partie + même Belegnummer) et ③ (même
+  // partie + même montant + même jour) de `dubletten` — le rapprochement
+  // ÉCONOMIQUE, celui qui montre un double paiement — étaient donc
+  // inatteignables depuis le centre, quoi qu'écrivent les sources. La porte
+  // passe désormais tout ce que la pièce sait d'elle-même ; `sammleDokumente`
+  // le lui donne (`lieferant`/`belegNr`/`betragCt`, logic.js `dok()`).
+  //   `referenz` porte DEUX sens dans §12.1 : le numéro de la pièce au niveau
+  // ②, sa Zuordnung au niveau ④. On ne lui donne donc jamais la Zuordnung
+  // quand la pièce nomme une partie — sinon le groupe s'annoncerait « gleiche
+  // Belegnummer » pour une facture qui n'a pas de numéro : un doublon vrai
+  // annoncé sur un motif faux, ce qui est pire que pas d'alerte. Une pièce qui
+  // a une partie descend l'échelle économique (②, à défaut ③) ; une pièce sans
+  // partie — un LN, une photo, un Tankbeleg — garde le niveau ④.
   const doppelt = useMemo(() => dubletten(dokumente.map((d) => ({
-    id: d.id, name: d.name, hash: d.dateiId || "", referenz: d.bezug, datum: d.datum,
+    id: d.id, name: d.name, hash: d.dateiId || "",
+    lieferant: d.lieferant || "",
+    referenz: d.belegNr || (d.lieferant ? "" : d.bezug),
+    betragCt: d.betragCt || 0, datum: d.datum,
   }))), [dokumente]);
 
   // §12.2 — par Baustelle : ce qui est là, ce qui manque. Le champ `bezug`

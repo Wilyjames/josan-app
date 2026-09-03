@@ -356,6 +356,14 @@ export const FREIGABE_WORT = {
   freigegeben: "freigegeben",
   abgelehnt: "abgelehnt",
   hinfaellig: "hinfällig",
+  // 03.09.2026 — LE QUATRIÈME ÉTAT. La cascade du retrait d'un Mitarbeiter
+  // ferme désormais ses demandes de libération encore ouvertes (défaut R04/A10 :
+  // elles restaient « offen » pour quelqu'un qui n'existe plus). « entfallen »
+  // n'est ni « abgelehnt » (personne n'a tranché) ni « hinfällig » (aucun
+  // storno) : le congé n'a pas été refusé, son destinataire est parti. Même
+  // discipline que le renvoi n°14 — chaque état porte SON mot et SON signe,
+  // plutôt que d'être rangé sous le refus de quelqu'un.
+  entfallen: "entfallen",
 };
 
 /** Le signe qui précède le mot. La croix EST la marque du refus : une
@@ -364,4 +372,7 @@ export const FREIGABE_ZEICHEN = {
   freigegeben: "✓",
   abgelehnt: "✕",
   hinfaellig: "⊘",
+  // « entfallen » partage le signe de « hinfällig » : la question a cessé de
+  // se poser. Ce n'est pas la croix du refus.
+  entfallen: "⊘",
 };

@@ -382,10 +382,22 @@ describe("R25 · debrancher est un acte en deux temps (test de CHAINE — le tex
     const i = src.indexOf("export async function globalDemoDeaktivieren");
     expect(i, "la fonction doit exister").toBeGreaterThan(-1);
     const corps = ohneKommentare(src.slice(i, src.indexOf("\n}", i)));
-    const posLocal = corps.indexOf("setGlobalDemo(false)");
+    // 03.09.2026 (batterie R25) — LA FONCTION A DEUX CHEMINS DEPUIS QUE
+    // L'EXTINCTION EST IDEMPOTENTE (A6). Le chemin court — le drapeau durable
+    // dit deja « eteint » — baisse le drapeau LOCAL et rend la main sans rien
+    // ecrire : il n'y a la aucune ecriture qui puisse echouer, et ce
+    // `setGlobalDemo(false)`-la est justement le filet qui ramene au monde reel
+    // une page restee du mauvais cote. Ce qui est epingle reste ce qu'il etait :
+    // dans le chemin qui ECRIT, l'ecriture durable passe avant le drapeau local.
     const posDurable = corps.indexOf("sSet(GLOBAL_DEMO_KEY");
-    expect(posLocal, "① le drapeau local est bien baisse ici").toBeGreaterThan(-1);
     expect(posDurable, "② l'ecriture durable est bien la").toBeGreaterThan(-1);
+    const posLocal = corps.indexOf("setGlobalDemo(false)", posDurable);
+    expect(posLocal, "① le drapeau local est bien baisse apres elle").toBeGreaterThan(-1);
+    // ④ LE CHEMIN COURT, epingle lui aussi : il ne doit JAMAIS rendre la main
+    // sans avoir baisse le drapeau local (ce serait le defaut A7 rouvert).
+    const kurz = corps.slice(0, posDurable);
+    expect(kurz.includes("schonAus") && kurz.includes("setGlobalDemo(false)"),
+      "④ le retour anticipe ramene la page au monde reel avant de rendre la main").toBe(true);
     expect(posDurable, "③ et elle passe AVANT : tant qu'elle n'a pas abouti, la page "
       + "reste du meme cote du mur que ce que le serveur raconte aux autres")
       .toBeLessThan(posLocal);

@@ -44,6 +44,13 @@ export const AKTION_LABEL = {
   annahme_voll: "Vollständig angenommen",
   antrag_eingereicht: "Antrag eingereicht",
   antrag_geloescht: "Antrag gelöscht",
+  // 03.09.2026 (16 h) — la cascade du retrait (R22) écrit trois codes de plus :
+  // `antrag_archiviert` et `einsatz_freigabe_entfallen`
+  // (`verwaltung/repository.js` l.121 et 84), `antrag_entfallen`
+  // (`antraege/repository.js` l.153). Le balayage les voyait, la table non :
+  // sans libellé, ils sortaient en allemand brut, hors tt().
+  antrag_archiviert: "Antrag archiviert",
+  antrag_entfallen: "Antrag entfallen",
   antrag_gestellt: "Antrag gestellt",
   antrag_telefonisch: "Antrag telefonisch aufgenommen",
   artikel_angelegt: "Artikel angelegt",
@@ -114,6 +121,7 @@ export const AKTION_LABEL = {
   eigene_kosten_geaendert: "Eigene Kosten geändert",
   eigene_kosten_geloescht: "Eigene Kosten gelöscht",
   einsatz_freigabe_angefordert: "Einsatzfreigabe angefordert",
+  einsatz_freigabe_entfallen: "Einsatzfreigabe entfallen", // 03.09 (16 h)
   eingestiegen: "In die Fahrgemeinschaft eingestiegen",
   eintrag_richtiggestellt: "Eintrag richtiggestellt",
   empfang_bestaetigt: "Empfang bestätigt",
@@ -134,6 +142,13 @@ export const AKTION_LABEL = {
   fahrzeug_ereignis_geaendert: "Fahrzeugereignis geändert",
   fahrzeug_ereignis_geloescht: "Fahrzeugereignis gelöscht",
   fahrzeug_geaendert: "Fahrzeug geändert",
+  // 03.09.2026 — R22 (A10, la cascade du retrait). Ces deux codes naissent de
+  // `mitarbeiterEntfernt` côté Fuhrpark (repository.js l.580-583) : ce sont les
+  // deux lignes que le journal écrit quand un homme part et rend ses clés.
+  // Sans libellé, l'écran du Verlauf les affichait en allemand brut aux cinq
+  // autres langues (clef ouverte K-1676).
+  fahrzeug_freigegeben: "Fahrzeug freigegeben",
+  fahrzeug_zuordnungen_beendet: "Fahrzeugzuordnungen beendet",
   fahrzeug_geloescht: "Fahrzeug gelöscht",
   fahrzeug_uebernommen: "Fahrzeug übernommen",
   fahrzeug_zurueckgegeben: "Fahrzeug zurückgegeben",
@@ -327,7 +342,158 @@ export const AKTION_LABEL = {
   "zuschlag-regel geaendert": "Zuschlagsregel geändert",
   "zuschlag-regel geloescht": "Zuschlagsregel gelöscht",
   "zuschlag-regel hinzugefuegt": "Zuschlagsregel hinzugefügt",
+
+  // ----------------------------------------------------------
+  //  03.09.2026 (14 h) — LES CODES À ESPACES DE App.jsx PASSENT AU SOULIGNÉ.
+  //
+  //  Sur les 297 codes émis par le dépôt, ONZE portaient un ESPACE, et tous
+  //  venaient des écrans de paie du legacy (`aktion:` d'un logEreignis, et
+  //  les `journal(…)` / `pauseJournal(…)` de LOHN & ZUSCHLÄGE). Un espace
+  //  dans un code de journal n'est pas un détail : le code est une CLÉ —
+  //  filtre d'écran, comparaison, export CSV, et `aktionRepli` (le repli
+  //  append-only) suppose `_` → espace. « feiertag entfernt » et
+  //  « feiertag_entfernt » désignaient donc le même acte sous deux formes,
+  //  l'une des deux impossible à distinguer d'un libellé déjà déplié.
+  //
+  //  LES ANCIENNES CLÉS RESTENT (marquées « historique ») : le Verlauf est
+  //  append-only et la production porte déjà des lignes écrites avec elles.
+  //  Les effacer rendrait ces lignes-là illisibles — exactement le défaut
+  //  que K-1676 vient de réparer. Elles ne sont plus ÉMISES ; elles sont
+  //  encore LUES.
+  // ----------------------------------------------------------
+  feiertag_entfernt: "Feiertag entfernt",
+  feiertag_hinzugefuegt: "Feiertag hinzugefügt",
+  pausenregel_standard: "Pausenregel zurückgesetzt",
+  pausenregel_stufe_entfernt: "Pausenstufe entfernt",
+  pausenregel_stufe_hinzugefuegt: "Pausenstufe hinzugefügt",
+  steuerklasse_geaendert: "Steuerklasse geändert",
+  vertragsart_geaendert: "Vertragsart geändert",
+  verwaister_stundenlohn_entfernt: "Verwaister Stundenlohn entfernt",
+  zuschlag_regel_geaendert: "Zuschlagsregel geändert",
+  zuschlag_regel_geloescht: "Zuschlagsregel gelöscht",
+  zuschlag_regel_hinzugefuegt: "Zuschlagsregel hinzugefügt",
+
+  // ----------------------------------------------------------
+  //  03.09.2026 (15 h 30) — L'ONGLET KONDITIONEN DU MODULE SUIT.
+  //
+  //  La finition de 14 h n'avait repris que `legacy/App.jsx`. Mais l'onglet
+  //  Konditionen (`lohn/components/LohnBereich.jsx`, n°226) écrivait les
+  //  MÊMES actes sous l'ORTHOGRAPHE À ESPACE : cocher une Zuschlag-Regel y
+  //  donnait « zuschlag-regel geaendert » quand le même geste, côté legacy,
+  //  donne déjà `zuschlag_regel_geaendert`. Un acte, deux clés — donc deux
+  //  lignes qu'aucun filtre d'écran ne rassemble.
+  //
+  //  Les cinq codes ci-dessous sont ceux que le souligné fait NAÎTRE (les
+  //  trois autres — zuschlag_regel_geaendert, pausenregel_stufe_entfernt,
+  //  pausenregel_stufe_hinzugefuegt — existaient déjà : le module les
+  //  RÉUTILISE, il n'en crée pas de doublons). Les formes à espace restent
+  //  au-dessus, marquées historiques : le Verlauf de production en porte
+  //  depuis le 17.08.
+  // ----------------------------------------------------------
+  absenz_regel_geaendert: "Abwesenheitsregel geändert",
+  absenz_regeln_standard: "Abwesenheitsregeln zurückgesetzt",
+  lohn_regel_geaendert: "Lohnregel geändert",
+  nachweis_satz_geaendert: "Nachweissatz geändert",
+  pausenregel_geaendert: "Pausenregel geändert",
+  // La forme à espace du Nachweissatz n'avait aucun libellé : elle n'est émise
+  // que par un `spur(…)`, porte que le balayage ne voit pas. Elle en a un.
+  "nachweis-satz geaendert": "Nachweissatz geändert",
+
+  // ----------------------------------------------------------
+  //  03.09.2026 (16 h) — LA PORTE QUE LE BALAYAGE NE LISAIT PAS.
+  //
+  //  `spur(clé, "code", ref)` et `pauseSpur(…)` — le couple focus/blur des
+  //  champs à frappe libre — n'étaient PAS scannés. Sept codes de `App.jsx`
+  //  passaient donc sous le banc, tous à espaces, et SIX n'avaient aucun
+  //  libellé : à l'écran Verlauf, les portes de paie les plus fréquentes
+  //  (Grundlohn, fester Stundensatz, Funktions-Zusatz, Vertragsvolumen)
+  //  retombaient sur le repli brut, hors tt(). C'est le défaut K-1676 lui-même,
+  //  resté vivant là où il coûtait le plus cher.
+  //
+  //  Les cinq clés soulignées sont les nouvelles ; les formes à espace
+  //  restent, marquées historiques (le journal de production en porte).
+  //
+  //  03.09.2026 (17 h) — L'EXCEPTION EST LEVÉE. « grundlohn geaendert » et
+  //  « fester stundensatz geaendert » étaient encore ÉMIS par l'onglet
+  //  Konditionen (`lohn/components/LohnBereich.jsx` l.1154 / 1157), hors de la
+  //  main de l'agent de 16 h : LE MÊME ACTE PARTAIT SOUS DEUX CLÉS selon
+  //  l'écran, et le filtre du Verlauf le coupait en deux. L'onglet est passé au
+  //  souligné ; les deux formes à espace rejoignent donc AKTION_HISTORISCH,
+  //  comme la clause ⑨ de K-1676 l'exige (un mort déclaré, un historique qui
+  //  ne ressuscite pas).
+  // ----------------------------------------------------------
+  fester_stundensatz_geaendert: "Fester Stundensatz geändert",
+  funktions_zusatz_ausgangswert_geaendert: "Funktions-Zusatz (Ausgangswert) geändert",
+  funktions_zusatz_geaendert: "Funktions-Zusatz geändert",
+  grundlohn_geaendert: "Grundlohn geändert",
+  vertragsvolumen_geaendert: "Vertragsvolumen geändert",
+  // Les formes à espace de ces mêmes actes (encore lues, plus toutes émises).
+  "fester stundensatz geaendert": "Fester Stundensatz geändert",
+  "funktions-zusatz (ausgangswert) geaendert": "Funktions-Zusatz (Ausgangswert) geändert",
+  "funktions-zusatz geaendert": "Funktions-Zusatz geändert",
+  "grundlohn geaendert": "Grundlohn geändert",
+  "pausenregel geaendert": "Pausenregel geändert",
+  "vertragsvolumen geaendert": "Vertragsvolumen geändert",
+
+  // ----------------------------------------------------------
+  //  03.09.2026 (17 h) — LE JOURNAL QUI S'ÉCRIT LUI-MÊME N'AVAIT PAS DE NOM.
+  //
+  //  `src/lib/verlauf.js` l.151-154 pose une entrée SANS passer par
+  //  `logEreignis` — et c'est voulu : `logEreignis` s'exécute déjà dans
+  //  `sSeriell`, un appel récursif se bloquerait sur son propre verrou. Le
+  //  franchissement du seuil d'archive est donc écrit à la main, dans la même
+  //  passe. Conséquence : ce code échappait au balayage de K-1676 (qui lit
+  //  `logEreignis` / `spure` / `journal` / `spur`), il n'avait AUCUN libellé,
+  //  et l'écran Verlauf le rendait par le repli brut — « verlauf archiv
+  //  grenze ueberschritten », hors tt(), pour les six langues. Le seul acte
+  //  dont l'auteur est la maison elle-même était le seul illisible.
+  // ----------------------------------------------------------
+  verlauf_archiv_grenze_ueberschritten: "Archivgrenze des Verlaufs überschritten",
 };
+
+/** 03.09.2026 (14 h) — les clés HISTORIQUES : plus aucun écran ne les émet,
+ *  le journal de production en porte. `aktionLabel` doit les rendre lisibles
+ *  aussi longtemps que ces lignes existent, c.-à-d. toujours.
+ *
+ *  03.09.2026 (16 h) — cette liste n'est plus un simple pense-bête : la clause
+ *  ⑨ de K-1676 la compare à l'IDENTIQUE à l'ensemble des codes morts rendus
+ *  par le balayage. Plus de plafond en dur (« au plus dix ») : un code qui
+ *  meurt sans être déclaré ici fait rougir le banc, et un historique qui
+ *  revit aussi. La dette est nommée, pas comptée. */
+export const AKTION_HISTORISCH = [
+  // 03.09.2026 (15 h 30) — les six de l'onglet Konditionen (LohnBereich.jsx).
+  // Plus émises depuis le passage au souligné ; le journal du 17.08 en porte.
+  "absenz-regel geaendert",
+  "absenz-regeln standard",
+  "lohn-regel geaendert",
+  "nachweis-satz geaendert",
+  "pausenregel stufe entfernt",
+  "pausenregel stufe hinzugefuegt",
+  "feiertag entfernt",
+  "feiertag hinzugefuegt",
+  "pausenregel standard",
+  "steuerklasse geaendert",
+  "vertragsart geaendert",
+  "verwaister stundenlohn entfernt",
+  "zuschlag-regel geloescht",
+  "zuschlag-regel hinzugefuegt",
+
+  // 03.09.2026 (16 h) — les formes à espace que `spur(…)` / `pauseSpur(…)`
+  // de `legacy/App.jsx` émettaient encore, invisibles au balayage jusqu'ici.
+  //
+  // 03.09.2026 (17 h) — les DEUX DERNIÈRES entrent : l'onglet Konditionen
+  // (`lohn/components/LohnBereich.jsx`) était le seul écran à garder
+  // l'orthographe à espace de ces deux actes de paie, et il écrivait donc le
+  // MÊME acte que les Stammdaten sous une autre clé. Il est passé au
+  // souligné ; ces deux formes ne sont plus émises nulle part.
+  "fester stundensatz geaendert",
+  "grundlohn geaendert",
+  "funktions-zusatz (ausgangswert) geaendert",
+  "funktions-zusatz geaendert",
+  "pausenregel geaendert",
+  "vertragsvolumen geaendert",
+  "zuschlag-regel geaendert",
+];
 
 /** Les familles DYNAMIQUES : le code est `préfixe + donnée`. On nomme le
  *  préfixe ; le suffixe, lui, vient du magasin et se lit tel quel.
@@ -340,6 +506,9 @@ export const AKTION_PRAEFIX = {
   durchfuehrung_: "Durchführung",
   einsatz_freigabe_: "Einsatz-Freigabe",
   "export ": "Export",
+  // 03.09.2026 — R22 : la famille `export_<art>` (LohnBereich l.131) n'avait
+  // que la forme à espace ; `export_pdf` retombait donc sur le repli brut.
+  export_: "Export",
   kontrolle_: "Kontrolle",
   korrektur_: "Korrektur",
   nachtrag_: "Nachtrag",

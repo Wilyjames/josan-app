@@ -35,6 +35,18 @@ import { darfSchreiben, schreibRollen, DROLE_LABEL } from "../../lib/roles.js";
 // d'un écran qui n'a rien demandé. `verschmelzen` reste l'autorité de la
 // fusion — la clé de paie fait foi, le blob est le repli (garde-fou ③).
 import { verschmelzen, STAMMDATEN_KEY, LOHNSAETZE_KEY } from "../../lib/lohnsaetze.js";
+// 03.09 (17 h 30) — LES REFUS DU VERROU BÜRO PARLENT SIX LANGUES. Mesuré par
+// R05/A8 : le motif du verrou INTERPOLAIT son mois au milieu d'une phrase
+// allemande, donc aucune de ses douze formes n'existait comme littéral et le
+// catalogue ne pouvait rien poser ; et le refus de droit ASSEMBLAIT la liste
+// des profils entre deux fragments — une clef ne se pose pas sur un fragment.
+// Ce commentaire ne recopie AUCUNE des anciennes chaînes : les bancs A8 lisent
+// le TEXTE de ce fichier, et une citation en commentaire les ferait mentir.
+// `BueroTab.jsx` affiche ces motifs par `toast(e.message)` SANS `tt()` : la
+// phrase doit donc être traduite AU MOMENT DU THROW, comme le fait déjà
+// `verwaltung/repository.js` pour ses cloches. Chaque partie FIXE est une clef,
+// le mois et la liste de profils restent des DONNÉES à côté.
+import { tt } from "../../i18n.js";
 
 export const BUERO_KEY = "state:buero"; // [{id, maId, datum, von, bis, stunden, notiz, akteur, ts, geprueft?}]
 export const BUERO_QK = ["lohn", "buero"];
@@ -78,10 +90,18 @@ const monatFehler = (monat) => {
 // coup. Le mois du bureau fige la meme matiere que celui du chantier ; un
 // appelant sans profil ne le fige plus.
 const rolleFehler = (rolle, schreibRechte) => (!rolle
-  ? "Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt"
+  ? tt("Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt")
   : !darfSchreiben("abschluss", rolle, schreibRechte)
-  ? "Nur " + schreibRollen("abschluss", schreibRechte).map((r) => DROLE_LABEL[r] || r).join(", ")
-    + " schliessen einen Monat" : null);
+  ? `${tt("Nur")} ${schreibRollen("abschluss", schreibRechte).map((r) => DROLE_LABEL[r] || r).join(", ")} ${tt("schliessen einen Monat")}`
+  : null);
+
+// 03.09.2026 (R05) : le mois où l'on est — le mois par défaut d'une condition
+// de Bürolohn posée sans mois nommé. Même définition qu'`abschluss/
+// repository.js#laufenderMonat` : une seule façon de dire « maintenant ».
+const laufenderMonat = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+};
 
 // Bloc 15 : un mois clôturé n'accepte plus AUCUNE écriture Büro.
 // Depuis la réouverture (A3), la clé SURVIT à la levée du verrou — elle porte
@@ -89,7 +109,7 @@ const rolleFehler = (rolle, schreibRechte) => (!rolle
 const wennOffen = async (monat) => {
   const ab = await sGet(BUERO_ABSCHLUSS_KEY, {});
   const rec = ab && ab[monat];
-  if (rec && rec.status !== "offen") throw new Error(`Büro-Monat ${monat} ist geschlossen.`);
+  if (rec && rec.status !== "offen") throw new Error(`${tt("Büro-Monat")} ${monat} ${tt("ist geschlossen.")}`);
 };
 
 const _roh = {
@@ -171,8 +191,25 @@ const _roh = {
 
   /** Fixgehalt, Soll-Stunden (Tag/Woche/Monat), Modus — par Mitarbeiter,
    *  saisi par le Lohnmanager, tracé. */
-  async konditionSetzen(maId, patch, akteur) {
+  // 03.09.2026 (R05, vague de rejeu) — LA SEULE PORTE DU BÜRO QUI PASSAIT
+  // PAR-DESSUS LE VERROU. Les cinq autres écritures de ce dépôt demandent
+  // `wennOffen` avant d'écrire (`eintragen` l.105, `loeschen` l.123,
+  // `pruefen` l.137, `monatPruefen` l.148) ; `konditionSetzen` — qui pose le
+  // FIXGEHALT, c'est-à-dire le montant même du Bürolohn — n'a jamais demandé
+  // à personne. Or `bueroLohnMonat` fait ÉCRASER le calcul horaire par le
+  // Fixgehalt (l.363-369) : poser `{modus:"fix", fixgehalt: 2400}` sur un mois
+  // clos change la ventilation que l'écran du mois clos présente, sans qu'une
+  // seule ligne de refus existe. Le dossier R5 (IV) l'écrit : « aucune porte
+  // ne passe par dessus » le verrou.
+  // QUEL MOIS ? Celui où la condition prend effet. L'appelant qui sait le
+  // nommer le nomme (l'écran a son sélecteur) ; à défaut, c'est le mois
+  // COURANT — une condition posée aujourd'hui vaut pour aujourd'hui. On ne
+  // ferme rien de plus : les mois passés déjà clos gardent leur PHOTO
+  // (K-1675), c'est le mois vivant qu'on protège.
+  async konditionSetzen(maId, patch, akteur, monat = null) {
     if (!maId) throw new Error("Mitarbeiter ist Pflicht");
+    const m = String(monat || "").trim() || laufenderMonat();
+    await wennOffen(m);
     const alt = await _roh.konfigListe();
     const vorher = alt[maId] || null;
     const neu = { ...(vorher || {}), ...patch, von: akteur || "Lohnbüro", ts: new Date().toISOString() };
@@ -198,7 +235,7 @@ const _roh = {
     if (mf) throw new Error(mf);
     const alt = await _roh.abschluesse();
     const vorher = alt[monat];
-    if (vorher && vorher.status !== "offen") throw new Error(`Büro-Monat ${monat} ist bereits geschlossen.`);
+    if (vorher && vorher.status !== "offen") throw new Error(`${tt("Büro-Monat")} ${monat} ${tt("ist bereits geschlossen.")}`);
     // 03.09.2026 (rejeu buero-foto) — ON NE FIGE PAS CE QU'ON N'A PAS LU.
     //
     // Depuis K-1675 cette porte GRAVE ce qu'elle lit. Or une lecture tombée
@@ -231,7 +268,7 @@ const _roh = {
     const eintraege = await _roh.liste();
     if (!DEMO && istTeamModus()
       && !eintraege.some((e) => String(e.datum || "").slice(0, 7) === monat)) {
-      throw new Error(`Büro-Monat ${monat} hat keine Einträge — nichts zu schließen.`);
+      throw new Error(`${tt("Büro-Monat")} ${monat} ${tt("hat keine Einträge — nichts zu schließen.")}`);
     }
     // 03.09.2026 (K-1675) : LE VERROU FIGE UNE VALEUR, PAS UN DRAPEAU. La
     // photo se prend ICI, au moment de fermer, avec le calcul FOI du bureau
@@ -283,7 +320,7 @@ const _roh = {
     if (mf) throw new Error(mf);
     const alt = await _roh.abschluesse();
     const vorher = alt[monat];
-    if (!vorher || vorher.status === "offen") throw new Error(`Büro-Monat ${monat} ist nicht geschlossen.`);
+    if (!vorher || vorher.status === "offen") throw new Error(`${tt("Büro-Monat")} ${monat} ${tt("ist nicht geschlossen.")}`);
     if (!grund || !String(grund).trim()) throw new Error("Grund ist Pflicht");
     const jetzt = new Date().toISOString();
     const rec = {

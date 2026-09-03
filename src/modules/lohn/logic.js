@@ -108,9 +108,22 @@ export function periodenTitel(key, periode) {
 }
 
 /** Mois (YYYY-MM) présents dans les Einsätze zählenden — pour le sélecteur. */
+// 03.09.2026 · R01/A12 — LA BARRE DES MOIS ET LE CALCUL NE POSAIENT PAS LA
+// MEME QUESTION. `zaehltMit` (plus bas) demande `(e.wirk) || statusWirkung(
+// e.status)` : le jugement PRE-CALCULE s'il existe, le statut sinon. Ici, le
+// repli manquait — un Einsatz sans `wirk` disparaissait de la barre des mois
+// pendant que le moteur, lui, le payait. Aucun producteur aujourd'hui
+// (`lib/woche.js#weekEinsaetze` pose toujours `wirk`), donc rien ne change
+// pour l'app : ce qui change, c'est qu'une SECONDE porte ne pourra plus vider
+// la barre des mois en silence. Une seule question, une seule autorite.
+// Preuve : agenten-axe-r01-a2-a11-a12-kette-des-euros.test.js ⑧.
 export function monateVerfuegbar(einsaetze) {
   const s = new Set();
-  for (const e of einsaetze || []) if (e && e.wirk && e.wirk.zaehlt && e.date) s.add(monthKey(e.date));
+  for (const e of einsaetze || []) {
+    if (!e || !e.date) continue;
+    const w = e.wirk || statusWirkung(e.status);
+    if (w && w.zaehlt) s.add(monthKey(e.date));
+  }
   return [...s].sort();
 }
 

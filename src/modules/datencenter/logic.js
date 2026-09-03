@@ -143,11 +143,29 @@ const gueltigTag = (x) => {
 
 /** Un document du centre : forme unique quelle que soit son origine. */
 const dok = ({ id, dateiId, name, kategorie, bezug, datum, wer, herkunft, startStatus,
-  gueltigBis }) => ({
+  gueltigBis, lieferant, belegNr, betragCt }) => ({
   id, dateiId: dateiId || null,
   name: clean(name) || "Dokument",
   kategorie, bezug: clean(bezug) || "",
   datum: iso(datum), wer: clean(wer) || "",
+  // 03.09.2026 — R22, vague de rejeu (A11 « l'argent », A6 « la répétition ») :
+  // L'IDENTITÉ ÉCONOMIQUE DE LA PIÈCE. §12.1 (`dubletten`, dateien/qualitaet.js)
+  // rapproche à quatre niveaux ; les DEUX DU MILIEU — ② même partie + même
+  // numéro de pièce, ③ même partie + même montant + même jour — ne recevaient
+  // JAMAIS rien depuis le centre : `DokumentPruefung` ne recopiait que cinq
+  // champs (id, name, hash, referenz, datum) et le document agrégé ne portait
+  // de toute façon ni partie, ni numéro, ni montant. Seuls ① (le même octet) et
+  // ④ (le même nom, le même dossier, le même jour) étaient atteignables — la
+  // MÊME facture attachée à deux Kästen, déposée en deux fichiers distincts et
+  // renommée en route, passait sous les quatre radars. C'est le double paiement
+  // que le §12.1 est écrit pour montrer.
+  //   `lieferant` : la PARTIE que la pièce nomme — §12.1 la COMPARE, il ne la
+  //   qualifie pas ; `belegNr` : le numéro propre de la pièce (≠ `bezug`, qui
+  //   reste la Zuordnung du niveau ④) ; `betragCt` : le montant en CENTIMES,
+  //   jamais un flottant (règle de la maison sur l'argent).
+  lieferant: clean(lieferant) || "",
+  belegNr: clean(belegNr) || "",
+  betragCt: Number.isFinite(+betragCt) ? Math.round(+betragCt) : 0,
   // 03.09.2026 — WILFRID TRANCHE (Q28) : la DATE DE VALIDITÉ de la pièce,
   // quand la pièce en porte une. `null` sinon — et un document sans date reste
   // « vorhanden » au §12.2 : ne rien savoir n'est pas une raison de périmer.
@@ -201,6 +219,14 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
       name: b.fname || `Tankbeleg ${b.belegBetrag != null ? euro(b.belegBetrag) : ""}`,
       kategorie: "tankbeleg", bezug: b.note || "",
       datum: b.createdAt, wer: b.erfasstVon, herkunft: { view: "fuel", id: b.id },
+      // 03.09.2026 — R22 : le montant du Beleg (`belegBetrag`, en euros chez la
+      // source) voyage désormais en centimes. Il ne suffit pas à lui seul à
+      // atteindre le niveau ③ (il y faut aussi une PARTIE, et aucune source de
+      // la maison ne capte la Tankstelle — noté pour Wilfrid), mais c'est lui
+      // qui donne son ordre à la liste des doublons (« le plus gros montant
+      // d'abord ») et son euro au libellé du groupe : sans lui, `dubletten`
+      // annonçait 0,00 € sur des pièces comptables.
+      betragCt: b.belegBetrag == null ? 0 : Math.round(+b.belegBetrag * 100),
       startStatus: (b.status === "geprueft" || b.status === "abgeschlossen") ? "bearbeitet" : "neu",
     }));
   }
@@ -227,6 +253,16 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
       kategorie: "rechnung", bezug: wochenTitel(tag, bi) || tag,
       datum: rec.ts, wer: rec.von || rec.akteur || "",
       herkunft: { view: "ln", key }, startStatus: "bearbeitet",
+      // 03.09.2026 — R22 : la Rechnung est la seule pièce du centre qui porte
+      // une identité économique COMPLÈTE — un numéro (`nr`, repris de
+      // l'Ausgangstabelle) et un montant (`betrag`), tous deux écrits par
+      // `rechnungRepository.bestaetigen` (l.41-46). La partie qu'elle nomme est
+      // le chantier facturé. Conséquence directe : la même facture posée sur
+      // deux Kästen — deux fichiers, deux noms, deux jours — se rapproche enfin
+      // au niveau ②, et à défaut de numéro au niveau ③.
+      lieferant: wochenTitel(tag, bi) || tag,
+      belegNr: rec.nr || "",
+      betragCt: rec.betrag == null ? 0 : Math.round(+rec.betrag * 100),
     }));
   }
 

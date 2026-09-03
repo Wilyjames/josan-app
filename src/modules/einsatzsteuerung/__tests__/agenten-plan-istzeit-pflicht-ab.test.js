@@ -33,19 +33,27 @@
 // ============================================================
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { abschlussAmpel } from "../../durchfuehrung/abschluss.js";
+import { abschlussAmpel, ISTZEIT_PFLICHT_AB } from "../../durchfuehrung/abschluss.js";
 
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
-// App.jsx ne s'IMPORTE pas dans un banc (src/supabase.js touche `window` des
-// le chargement) : la constante se lit dans le texte reel du fichier, comme le
-// reste des bancs qui mesurent cet ecran. Une valeur inventee ici ne prouverait
-// rien — celle-ci vient de la ligne que l'ecran execute.
-const ISTZEIT_PFLICHT_AB = (APP.match(/export const ISTZEIT_PFLICHT_AB="([^"]+)";/) || [])[1];
+// 03.09.2026 — LA CONSTANTE A DEMENAGE, ET CE BANC LA SUIT. Elle etait
+// ecrite DEUX fois, mot pour mot (App.jsx et durchfuehrung/abschluss.js) ;
+// la double declaration a ete refermee dans la vague de rejeu : la VERITE vit
+// desormais dans le module qui juge l'Ist-Zeit, App.jsx la LIT et la
+// re-exporte. Ce banc lisait le LITTERAL disparu d'App.jsx par regex — il
+// mesurait donc `undefined` et rougissait sur une reparation. Il importe la
+// constante a sa source unique, et verifie que l'ecran la re-exporte bien
+// (c'est cela, desormais, qui prouve que les deux cotes disent la meme date).
 
 describe("Q27 · la date de bascule de l'Ist-Zeit est DECLAREE", () => {
   it("① ISTZEIT_PFLICHT_AB vaut le 01.09.2026, et elle est nommee", () => {
     expect(ISTZEIT_PFLICHT_AB).toBe("2026-09-01");
-    expect(APP).toContain('export const ISTZEIT_PFLICHT_AB="2026-09-01";');
+    // UNE seule autorite, et l'ecran la re-exporte au lieu de la re-declarer :
+    // deux litteraux pour une decision, c'est une divergence en attente.
+    expect(APP).toContain("export { ISTZEIT_PFLICHT_AB };");
+    expect(APP).toContain('import { abschlussAmpel, AMPEL_FARBE, AMPEL_WORT, ISTZEIT_PFLICHT_AB } from "../modules/durchfuehrung/abschluss.js";');
+    expect(/export const ISTZEIT_PFLICHT_AB\s*=/.test(APP),
+      "l'ecran ne redeclare plus la date de son cote").toBe(false);
     // La decision se lit AU-DESSUS de la constante : un chiffre nu se change
     // sans que personne ne sache ce qu'il tenait.
     expect(APP).toContain("WILFRID TRANCHE (Q27) : LA DATE DE BASCULE DE L'IST-ZEIT");

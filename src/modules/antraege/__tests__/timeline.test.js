@@ -16,8 +16,9 @@ import { ANTRAG_STATUS } from "../logic.js";
 describe("§7 — la timeline d'un Antrag", () => {
   it("les six étapes du concept existent dans LA liste du module", () => {
     // n°68 : `umgesetzt` — la fin du Schichttausch — figure enfin au catalogue.
+    // 03.09.2026 : `entfallen` — la fin non decidee, voir logic.js.
     expect(ANTRAG_STATUS).toEqual(["beantragt", "kollege", "pruefung", "rueckfrage",
-      "genehmigt", "abgelehnt", "abgezogen", "umgesetzt"]);
+      "genehmigt", "abgelehnt", "abgezogen", "umgesetzt", "entfallen"]);
     expect(ANTRAG_TIMELINE_WORT.beantragt).toBe("Eingereicht");
     expect(ANTRAG_TIMELINE_WORT.abgezogen).toBe("Umgesetzt");
   });

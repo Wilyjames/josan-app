@@ -159,11 +159,20 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
       const neuF = await fahrgemeinschaftRepository.anlegen({ ...form, datum,
         fahrerName: maName(form.fahrerId) || form.fahrerId, fahrzeuge,
         fuehrerscheine: fpk.fuehrerscheine || {} }, akteur);
-      // n°151, seconde face : un permis PÉRIMÉ est refusé par le repository ;
-      // un permis ABSENT du dossier ne peut pas l'être — on ne sait rien, et
-      // bloquer sur une lacune de saisie fermerait la fonction entière. Mais
-      // le silence était justement le défaut : on le dit, ici, au moment du
-      // geste, et on renvoie l'utilisateur là où la donnée se saisit.
+      // n°151, seconde face — DOCTRINE CORRIGÉE le 03.09.2026 (R14, batterie
+      // A15/clause 170). Ce commentaire disait : « un permis ABSENT du dossier
+      // ne peut pas l'être [refusé] — on ne sait rien, et bloquer sur une
+      // lacune de saisie fermerait la fonction entière. » Le Wortlaut 170
+      // (réponse de Wilfrid à Q16 du 26.08, appliquée par le n°347) a tranché
+      // l'inverse : « personne ne conduit pour l'entreprise sans permis au
+      // dossier », et « La Fahrgemeinschaft, seule exception mesurée,
+      // s'ALIGNE ». `fuehrerscheinPruefen` REFUSE donc l'absent comme le
+      // périmé, en nommant l'endroit où compléter — mesuré par
+      // `agenten-axe-r14-a1-a4-a10-a12-a14-a15.test.js` (« CLAUSE 170 ·
+      // JOUEE »). Ce qui reste ici n'est plus le rattrapage d'une lacune
+      // tolérée, mais le cas résiduel du dossier INCOMPLET : une entrée de
+      // permis existe et laisse conduire, sans porter de NUMÉRO. On le dit au
+      // moment du geste, et on renvoie là où la donnée se saisit.
       if (neuF && neuF.fahrerId && !((fpk.fuehrerscheine || {})[neuF.fahrerId] || {}).nummer)
         toast && toast(`${tt("Achtung: für diesen Fahrer ist kein Führerschein hinterlegt")} — ${tt("im Fuhrpark unter Führerscheine nachtragen")}`, "warn");
       setForm({ baustelle: "", abfahrtOrt: "", abfahrtZeit: "", zielOrt: "", fahrerId: "", fahrzeugId: "", plaetze: "", mehrfahrzeugGrund: "" });

@@ -27,6 +27,16 @@ import { notationRepository } from "../notation/repository.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { korrekturPruefen } from "./abschluss.js";
+// 03.09 (17 h 30) — LA CLOCHE DU CONSTAT NEGATIF PARLE SIX LANGUES. R10/A8
+// avait nomme la dette : le texte etait ASSEMBLE en allemand hors `tt()` — la
+// date et la Baustelle tombaient au MILIEU de la phrase, donc aucune de ses
+// formes n existait comme litteral et le catalogue ne pouvait rien poser (ce
+// commentaire ne recopie pas l ancienne chaine : les bancs A8 lisent le TEXTE
+// de ce fichier). Les parties FIXES sont maintenant des clefs ; la date,
+// la Baustelle et le motif restent des DONNEES entre elles. La cloche est
+// ECRITE une fois et relue longtemps : on traduit A L ECRITURE, comme
+// `verwaltung/repository.js` le fait pour ses cloches de documents.
+import { tt } from "../../i18n.js";
 import { DURCH_KEY, DURCH_QK, dwKey, DURCH_STATUS, grundLabel, ausfallGrundFehler } from "./logic.js";
 
 /** Best-effort : une cloche muette ne doit jamais annuler le constat. */
@@ -224,10 +234,17 @@ const _durchfuehrungRepositoryRoh = {
         // id déterministe : re-constater le MÊME fait remplace la cloche au
         // lieu d'en empiler une nouvelle à chaque correction.
         id: glockenId(tag, schichtKey),
-        titel: "Schicht als NICHT durchgeführt erfasst",
-        text: `Deine Schicht${wann}${wo} wurde von der Einsatzplanung als nicht durchgeführt erfasst.`
+        titel: tt("Schicht als NICHT durchgeführt erfasst"),
+        text: `${tt("Deine Schicht")}${wann}${wo} ${tt("wurde von der Einsatzplanung als nicht durchgeführt erfasst.")}`
+          // « Grund » RESTE hors `tt()`, et c'est une dette assumée, pas un
+          // oubli : la clef « Grund » est DÉJÀ prise au catalogue par un autre
+          // sens (« Grund » → « Base », i18n.js) et la poser à nouveau
+          // traduirait « Grund: Krank gemeldet » par « Base : … ». Le mot
+          // demande une clef désambiguïsée, donc un geste du catalogue —
+          // rendu dans `i18n_manquant` sous `offen`. Le rendu allemand, lui,
+          // est figé par deux bancs hors propriété (n234, n183).
           + (warum ? ` Grund: ${warum}.` : "")
-          + " Sie wird nicht vergütet — melde dich bitte, wenn das nicht stimmt.",
+          + ` ${tt("Sie wird nicht vergütet")} — ${tt("melde dich bitte, wenn das nicht stimmt.")}`,
         // AUDIT 06.08 (JOSAN-P1-015) — c'était `{ tab: "unbest" }`. « unbest »
         // est un identifiant de vue DISPOSITION ; l'app Mitarbeiter n'a que
         // plan · stunden · chat · antr · material · profil. Le bouton
@@ -273,14 +290,46 @@ const _durchfuehrungRepositoryRoh = {
     // Schichten d'un mois CLOS en sortent, et on DIT lesquelles. Les laisser
     // passer en silence rendrait la clôture décorative ; les compter dans le
     // total ferait croire qu'elles ont été traitées.
+    //
+    // 03.09.2026, vague de rejeu · LA GARDE NE JUGEAIT QUE CE QU'ELLE SAVAIT
+    // DATER. Le filtre portait sur `tagIso(e.datum).slice(0, 7)` : une ligne
+    // SANS date exploitable (`datum` absent, vide, `new Date("x")`, ou une
+    // chaîne qui n'est pas une date) rendait "" — un mois qui n'est dans aucun
+    // ensemble, donc une ligne qui TRAVERSE la garde et se fait écrire
+    // « durchgeführt » dans un mois fermé et payé, sans profil, sans motif,
+    // sans correction nommée. Or ce geste de masse est celui qui ne PEUT pas
+    // porter de motif par Schicht — c'est toute la raison de la garde.
+    // Wortlaut (136), §5.2, VERBATIM : « et “Alle als durchgeführt” saute ces
+    // Schichten EN LE DISANT — son compteur annonce ce qu'il fera vraiment,
+    // pas ce qu'il aimerait faire. »
+    // Ce qu'on ne sait pas dater ne se prouve donc pas hors d'un mois clos.
+    // Mais l'absence de donnée n'est pas non plus une preuve de faute
+    // (`korrekturKontext` l.86-89) : tant qu'AUCUN mois n'est fermé, il n'y a
+    // rien à protéger et le geste de tous les jours ne change pas d'un pouce.
+    // La ligne indatable n'est écartée que s'il existe au moins une clôture —
+    // et elle est NOMMÉE dans `uebersprungen`, jamais perdue en silence :
+    // `setzen`, ligne à ligne, reste la porte qui sait demander un motif.
+    const monatVon = (e) => {
+      const m = tagIso(e && e.datum).slice(0, 7);
+      return /^\d{4}-\d{2}$/.test(m) ? m : "";
+    };
     const geschlossen = new Set();
-    for (const m of new Set(eintraege.map((e) => tagIso(e.datum).slice(0, 7))
-      .filter((m) => /^\d{4}-\d{2}$/.test(m)))) {
+    for (const m of new Set(eintraege.map(monatVon).filter(Boolean))) {
       try { if (await abschlussRepository.istGeschlossen(m)) geschlossen.add(m); }
       catch { /* magasin illisible : on ne bloque pas */ }
     }
-    const uebersprungen = eintraege
-      .filter((e) => geschlossen.has(tagIso(e.datum).slice(0, 7)));
+    let irgendeinerZu = false;
+    if (eintraege.some((e) => !monatVon(e))) {
+      try {
+        const alle = await abschlussRepository.list();
+        irgendeinerZu = Object.values(alle || {})
+          .some((a) => a && a.status === "geschlossen");
+      } catch { /* magasin illisible : on ne bloque pas */ }
+    }
+    const uebersprungen = eintraege.filter((e) => {
+      const m = monatVon(e);
+      return m ? geschlossen.has(m) : irgendeinerZu;
+    });
     const zuSetzen = eintraege.filter((e) => !uebersprungen.includes(e));
     if (!zuSetzen.length) return { anzahl: 0, uebersprungen };
     const S = await sGet(DURCH_KEY, {});

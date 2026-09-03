@@ -85,7 +85,14 @@ describe("n218 · KETTE — les huit sites disent « nicht mehr vorhanden »", (
   it("l'affichage baldAb ET la notification d'expiration consomment maFehlt", () => {
     const src = ohneKommentare("src/modules/verwaltung/components/VerwaltungBereich.jsx");
     expect(src).toMatch(/d\.maFehlt\s*\?\s*" · "\s*\+\s*tt\("nicht mehr vorhanden"\)/);
-    expect(src, "la cloche aussi — pas seulement l'écran")
+    // 03.09.2026 — LA CLOCHE A CHANGÉ DE MAISON, PAS DE LANGUE. L'émission
+    // d'échéance vivait dans un `useEffect` de cet écran : elle ne partait donc
+    // que si quelqu'un ouvrait l'onglet « Dokumente & Scheine » (défaut mesuré
+    // par R07). Elle est descendue au magasin —
+    // `verwaltungRepository.dokumentAblaufMelden` — et le mot du n°218 la suit :
+    // c'est là qu'il se lit maintenant. Le site est adapté, l'exigence non.
+    const rep = ohneKommentare("src/modules/verwaltung/repository.js");
+    expect(rep, "la cloche aussi — pas seulement l'écran")
       .toMatch(/d\.maFehlt\s*\?\s*" \("\s*\+\s*tt\("nicht mehr vorhanden"\)/);
   });
 

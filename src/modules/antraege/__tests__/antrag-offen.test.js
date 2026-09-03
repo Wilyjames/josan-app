@@ -24,8 +24,13 @@ import { ANTRAG_STATUS, ANTRAG_ERLEDIGT, antragOffen } from "../logic.js";
 import { ANTRAG_UEBERGANG } from "../timeline.js";
 
 describe("n°69 · ce qui attend encore un geste", () => {
-  it("les trois états CLOS, et rien d'autre", () => {
-    expect(ANTRAG_ERLEDIGT).toEqual(["abgelehnt", "abgezogen", "umgesetzt"]);
+  it("les QUATRE états CLOS, et rien d'autre", () => {
+    // 03.09.2026 — `entfallen` est le quatrième : une demande tombée sur un
+    // fait extérieur (Schicht annulée, case déjà échangée, Mitarbeiter parti)
+    // n'attend plus personne. Si elle restait OUVERTE, le badge du décideur
+    // continuerait de réclamer un geste impossible — c'est exactement le
+    // défaut n°69 que ce banc garde.
+    expect(ANTRAG_ERLEDIGT).toEqual(["abgelehnt", "abgezogen", "umgesetzt", "entfallen"]);
   });
 
   it("`genehmigt` n'est PAS la fin — c'était le cœur du défaut", () => {

@@ -16,8 +16,10 @@ describe("enums & infos", () => {
     // circuit — sans elles, personne ne savait si un Antrag avançait.
     // n°68 : `umgesetzt` rejoint la liste — l'échange inscrit au plan est un
     // état à part entière, pas un `default`.
+    // 03.09.2026 : `entfallen` rejoint la liste — la fin que PERSONNE ne
+    // decide (Schicht annulee, case deja echangee, Mitarbeiter parti).
     expect(ANTRAG_STATUS).toEqual(["beantragt", "kollege", "pruefung", "rueckfrage",
-      "genehmigt", "abgelehnt", "abgezogen", "umgesetzt"]);
+      "genehmigt", "abgelehnt", "abgezogen", "umgesetzt", "entfallen"]);
     expect(statusInfo("abgezogen").farbe).toBe("blau");
     expect(statusInfo("umgesetzt").farbe).toBe("gruen");
     expect(typInfo("vorschuss").ic).toBe("💶");

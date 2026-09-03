@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components -- 03.09.2026, K-1677 (vague de rejeu, R19) : `kraftstoffModusWort` compose les DEUX mots du regime — ceux de `logic.js#KRAFTSTOFF_MODUS_WORT` — pour la phrase du §B.2 ; elle est exportee pour que le banc `agenten-axe-r19-a9-k1677-*` la mette a l epreuve sur un `fuelModus` reel, sans monter tout le cockpit (useQuery, notifications, PDF). */
 // ============================================================
 //  WIRTSCHAFT-COCKPIT — Konzept 07.08 §M : le tableau de pilotage.
 //  Rouges d'abord, puis orange, puis données incomplètes, puis vertes.
@@ -18,7 +19,9 @@ import { pilotUebersicht, wirtschaftsAlarme, ursachenAusVergleich, simulation,
   verwaltungsPauschale, doppelVerdacht, WIRTSCHAFT_REGELN_STANDARD,
   // n°92 : le rattachement projet → Baustellen, testable hors du composant.
   projektZeitraeume } from "../wirtschaft.js";
-import { defizitAnalyse } from "../logic.js";
+// 03.09.2026 · K-1677 — le mot du régime vient du DOMICILE UNIQUE (logic.js),
+// pas d'une troisième copie recopiée d'un écran voisin.
+import { defizitAnalyse, kraftstoffModusInfo, KRAFTSTOFF_MODUS_WORT } from "../logic.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
@@ -27,6 +30,25 @@ import { frage } from "../../../lib/frage.js";
 const STATUS_FARBE = { rot: "#A2332F", orange: "#B06A22", unvollstaendig: "#6b7280", gruen: "#3E7A4C" };
 const STATUS_WORT = { rot: "Rot", orange: "Orange", unvollstaendig: "Unvollständig", gruen: "Grün" };
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
+
+/*  03.09.2026 · K-1677 (vague de rejeu, R19) — LES MÊMES DEUX MOTS QUE LA
+ *  PASTILLE, dans la phrase d'un reproche. Ce cockpit-ci n'affiche pas de
+ *  pastille (ses « Fehlend » sont des PHRASES, ordonnées par poids : un
+ *  élément coloré au milieu d'une liste de reproches se lirait comme un
+ *  reproche de plus). Il compose donc la même clé, prise au même domicile —
+ *  `KRAFTSTOFF_MODUS_WORT` de `logic.js`. Deux régimes mêlés se disent en
+ *  DEUX comptes chiffrés, jamais en un mot moyen : « teils » cacherait
+ *  COMBIEN de semaines sont réellement datées.
+ *  La clé passe par la variable (dette nommée du 03.09) : ses cinq
+ *  traductions ne sont pas encore au dictionnaire, et `src/i18n.auto.js`
+ *  n'appartient pas à cet agent. Le jour où elles y entrent, ce détour n'a
+ *  plus lieu d'être. */
+export function kraftstoffModusWort(info) {
+  if (!info) return "";
+  if (info.modus === "gemischt")
+    return `${tt(KRAFTSTOFF_MODUS_WORT.tag)} (${info.tag}) · ${tt(KRAFTSTOFF_MODUS_WORT.woche)} (${info.woche})`;
+  return tt(KRAFTSTOFF_MODUS_WORT[info.modus]);
+}
 
 export default function WirtschaftCockpit({ ctx }) {
   const { rentab, toast, drole } = ctx;   // drole : le profil, pour les droits (§14.2)
@@ -115,6 +137,11 @@ export default function WirtschaftCockpit({ ctx }) {
      
   }, [geld.all]);
 
+  // §B.2 · K-1677 — sous quelle règle le carburant estimé a-t-il été DATÉ.
+  // Ce cockpit ne filtre aucune période : toutes les semaines qui versent le
+  // qualifient (`wochen = null`).
+  const kraftstoffModus = useMemo(() => kraftstoffModusInfo(geld && geld.fuelModus), [geld]);
+
   const fehlendBy = useMemo(() => {
     const by = Object.create(null);
     const echt = ctx.st.echterKraftstoff instanceof Set ? ctx.st.echterKraftstoff : new Set();
@@ -130,13 +157,28 @@ export default function WirtschaftCockpit({ ctx }) {
         f.push({ text: `${unbestBy[k]} ${tt("Schichten nicht bestätigt — Lohn vorläufig")}`,
           gewicht: Math.min(6, unbestBy[k]) });
       // §B.2 : le carburant estimé n'est pas un coût prouvé.
+      //
+      // 03.09.2026 · K-1677 (vague de rejeu, R19) — CE COCKPIT ÉTAIT LE
+      // TROISIÈME ÉCRAN, ET LE SEUL QUI JUGEAIT SANS DIRE LA RÈGLE. Il
+      // JUGE le carburant estimé (« pas de justificatif ») alors que depuis
+      // Q23 « estimé » ne veut plus dire la même chose selon le régime :
+      // sous « tag » la DATE est mesurée (l'euro d'un jour va aux Einsätze
+      // de CE jour), sous « woche » elle est moyennée sur toute la semaine.
+      // Le reproche reste vrai dans les deux cas — c'est le litre et son
+      // prix qui sont devinés, pas la date — mais un patron qui lit
+      // « geschätzt » sans le régime ne peut pas savoir s'il doit se méfier
+      // aussi du MOIS auquel ces euros sont tombés. Le mot vient du domicile
+      // unique (`logic.js#kraftstoffModusInfo`), jamais d'une quatrième
+      // copie ; le régime qualifie ici TOUTES les semaines qui versent, ce
+      // cockpit ne filtrant aucune période (comme le cockpit du patron).
       if (z.kraftstoff > 0 && !echt.has(z.baustelle))
-        f.push({ text: tt("Kraftstoff geschätzt — keine echten Belege"), gewicht: 1 });
+        f.push({ text: tt("Kraftstoff geschätzt — keine echten Belege")
+          + (kraftstoffModus ? " · " + kraftstoffModusWort(kraftstoffModus) : ""), gewicht: 1 });
       if (f.length) by[k] = f;
     }
     return by;
-     
-  }, [zeilenMitVerwaltung, erloesOffenBy, unbestBy, ctx.st.echterKraftstoff]);
+
+  }, [zeilenMitVerwaltung, erloesOffenBy, unbestBy, ctx.st.echterKraftstoff, kraftstoffModus]);
 
   const pilot = useMemo(() => pilotUebersicht({ zeilen: zeilenMitVerwaltung,
     entscheidungen, regeln, erloesOffenBy, fehlendBy, zeitraumBy }),

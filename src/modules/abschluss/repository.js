@@ -12,6 +12,16 @@ import { queryClient } from "../../data/queryClient.js";
 import { abschlussFehler } from "./logic.js";
 import { darfSchreiben, schreibRollen, DROLE_LABEL } from "../../lib/roles.js";
 import { logEreignis } from "../../lib/verlauf.js";
+// 03.09 (17 h 30) — LE MOTIF DU VERROU PARLE SIX LANGUES. R05/A8 avait nomme
+// la derniere dette du territoire : le refus de droit ASSEMBLAIT la liste des
+// profils entre deux fragments allemands, et une clef de dictionnaire ne se
+// pose pas sur un fragment de concatenation. Ce commentaire ne recopie AUCUNE
+// ancienne chaine : les bancs A8 lisent le TEXTE de ce fichier, une citation
+// les ferait mentir.
+// Les DEUX parties fixes sont desormais des clefs ; la liste de profils reste
+// une DONNEE au milieu. `MonatsAbschluss.jsx` affiche le motif par
+// `toast(e.message)` : la phrase est traduite AU MOMENT DU THROW.
+import { tt } from "../../i18n.js";
 
 // AUDIT G17 — L ECRAN CACHE LE BOUTON, LE DEPOT NE VERIFIAIT RIEN.
 // Fermer un mois fige la photo de la paie : trois profils seulement en ont
@@ -42,10 +52,10 @@ import { logEreignis } from "../../lib/verlauf.js";
 // profil ; le seul appelant nu etait la porte de service, et une porte de
 // service qui fige la paie est une porte tout court.
 const rolleFehler = (rolle, schreibRechte) => (!rolle
-  ? "Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt"
+  ? tt("Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt")
   : !darfSchreiben("abschluss", rolle, schreibRechte)
-  ? "Nur " + schreibRollen("abschluss", schreibRechte).map((r) => DROLE_LABEL[r] || r).join(", ")
-    + " schliessen einen Monat" : null);
+  ? `${tt("Nur")} ${schreibRollen("abschluss", schreibRechte).map((r) => DROLE_LABEL[r] || r).join(", ")} ${tt("schliessen einen Monat")}`
+  : null);
 
 export const ABSCHLUSS_KEY = "state:monatsabschluss";
 

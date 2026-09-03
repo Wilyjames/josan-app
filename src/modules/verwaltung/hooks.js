@@ -54,6 +54,11 @@ export function useVerwaltung() {
       standardTypenSicherstellen: aktion(() => verwaltungRepository.standardTypenSicherstellen()),
       medizinischOeffnen: aktion((a) => verwaltungRepository.medizinischOeffnen(a)),
       personalakteTrennen: aktion(() => verwaltungRepository.personalakteTrennen()),
+      // 03.09.2026 — LE DÉCLENCHEUR D'ÉCHÉANCE, sorti du `useEffect` de
+      // l'onglet « Dokumente & Scheine » : il partait seulement si quelqu'un
+      // ouvrait cet écran-là. Il est appelé au chargement de la Verwaltung,
+      // et il est idempotent par jour (voir `dokumentAblaufMelden`).
+      dokumentAblaufMelden: aktion((a) => verwaltungRepository.dokumentAblaufMelden(a)),
       schulungSpeichern: aktion((a) => verwaltungRepository.schulungSpeichern(a)),
       schulungLoeschen: aktion((a) => verwaltungRepository.schulungLoeschen(a)),
       // 02.09.2026, agents (R04, n°227) : la correction manuelle porte le nom

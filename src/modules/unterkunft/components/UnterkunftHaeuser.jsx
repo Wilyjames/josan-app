@@ -11,6 +11,9 @@ import { euro, gleicherName } from "../../../lib/format.js";
 import { monthKey, heuteIso as heute } from "../../../lib/dates.js";
 import { unterkunftRepository } from "../repository.js";
 import { unterkunftZuordnen } from "../../../lib/befehle.metier.js";
+// 03.09.2026, agents (R13 · batterie V10, axe A1) — LA MATRICE D'ECRITURE,
+// lue par l'ECRAN et non plus seulement par UNE commande sur six.
+import { darfSchreiben } from "../../../lib/roles.js";
 // ============================================================
 //  13.08 · DÉFAUT n°124 — LES FENÊTRES SYSTÈME ÉTAIENT REVENUES.
 //
@@ -124,6 +127,34 @@ const STATUS_FARBE = { Aktiv: "green", Voll: "blue", "Nicht verfügbar": "amber"
 export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
   zahlungen = [], vertraege = [], mitarbeiter = [], baustellen = [], baustellenAdr = {}, toast,
   akteur = "Verwaltung", drole = "verwaltung" }) {
+  // ============================================================
+  //  03.09.2026, agents (R13 · batterie V10, axe A1) — UN MENU OUVERT ET
+  //  UNE MAIN LIBRE : L'INVERSE DU DEFAUT HABITUEL, AUSSI GRAVE.
+  //
+  //  DEUX MATRICES, DEUX REPONSES. `DISPO_ALLOW` (roles.js l.152 et l.176)
+  //  laisse `teamleiter` ET `fahrgemeinschaft` OUVRIR cet ecran ;
+  //  `SCHREIB_BEREICHE.unterkunft` (l.702) ne donne le droit d'ECRIRE qu'a
+  //  master · chefin · einsatzleiter · verwaltung · unterkunft. Une SEULE
+  //  des six portes de cet ecran consultait la seconde matrice : le Befehl
+  //  `unterkunftZuordnen` (befehle.metier.js l.168, « rechte.fehler
+  //  ("unterkunft", drole) »), pour le seul « einquartieren ». Les cinq
+  //  autres — ✏️ Aendern, 💶 Zahlung erfassen, le statut, la creation, et
+  //  surtout 🗑 Loeschen — appelaient le repository EN DIRECT.
+  //
+  //  MESURE (banc A1 ②, ecran RENDU) : le meme HTML sort pour `verwaltung`
+  //  et pour un profil sans droit d'ecriture — bouton « 🗑 Loeschen »
+  //  compris. Un Teamleiter pouvait donc supprimer une maison (cascade des
+  //  Zuordnungen, cloches retirees) et encaisser un loyer, alors que la
+  //  matrice du domaine le lui refuse. Le commentaire de roles.js l.699 dit
+  //  le defaut symetrique — « un menu ouvert, une main liee » ; ici la main
+  //  etait libre.
+  //
+  //  LE DROIT EST UNE REGLE, PAS UNE LISTE DE PROFILS RECOPIEE : il vient de
+  //  la matrice, une seule fois, et les gestes d'ecriture s'effacent quand
+  //  elle dit non. LA LECTURE NE CHANGE PAS — la maison, ses occupants et
+  //  son etat de paiement restent lisibles pour qui a le menu.
+  // ============================================================
+  const darfIchSchreiben = darfSchreiben("unterkunft", drole);
   // Wortlaut 47.6 : la distance se CALCULE (géocodage + route) — le champ
   // reste éditable, le calcul est une offre, pas une vérité imposée.
   // ============================================================
@@ -347,8 +378,8 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                       }}>{tt("×")}</button></span>))}
                 </div>}
 
-              {/* ---- Actions ---- */}
-              <div className="uk-akt no-print">
+              {/* ---- Actions ---- (A1, 03.09.2026 : seulement pour qui a le droit) ---- */}
+              {darfIchSchreiben && <div className="uk-akt no-print">
                 {/* n°176 : ce qu'on peut saisir, on doit pouvoir le corriger. */}
                 <button className="btn-ghost sm" title={tt("Adresse, Baustelle, Plätze, Miete … korrigieren")}
                   onClick={() => setAendern(aendern && aendern.id === u.id ? null : { id: u.id, ...felderVon(u) })}>
@@ -399,7 +430,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                     toast && toast(tt("Gelöscht — Akt im Verlauf dokumentiert."));
                   } catch (err) { toast && toast(err.message, "err"); }
                 }}>🗑 {tt("Löschen")}</button>
-              </div>
+              </div>}
               {/* n°176 — les mêmes champs qu'à la création, pré-remplis. */}
               {aendern && aendern.id === u.id &&
                 <div className="fgrid no-print" style={{ marginTop: 8 }}>
@@ -441,8 +472,9 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
         })}
         {!unterkuenfte.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Noch keine Unterkunft angelegt.")}</div>}
 
-        {/* ---------- Neue Unterkunft : la grille étiquetée ---------- */}
-        <div className="uk-karte no-print" style={{ marginTop: 14 }}>
+        {/* ---------- Neue Unterkunft : la grille étiquetée ----------
+             A1 (03.09.2026) : creer une maison est une ECRITURE. */}
+        {darfIchSchreiben && <div className="uk-karte no-print" style={{ marginTop: 14 }}>
           <div className="uk-kopf"><b className="uk-name">+ {tt("Neue Unterkunft")}</b></div>
           <div className="fgrid" style={{ marginTop: 8 }}>
             <UkFelder werte={form} setzen={setForm} baustellen={baustellen}
@@ -451,7 +483,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
               <button className="btn-prim" style={{ width: "auto" }} onClick={anlegen}>{tt("Anlegen")}</button>
             </div>
           </div>
-        </div>
+        </div>}
       </div>
     </section>
   );

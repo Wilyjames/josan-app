@@ -20,7 +20,6 @@ import { useFuhrpark } from "../../fuhrpark/hooks.js";
 import { useVerwaltung } from "../hooks.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { urlaubsAnspruchStandard } from "../../../lib/vertrag.js";
-import { notificationsRepository } from "../../notifications/repository.js";
 import {
   DOKUMENT_KATEGORIEN, KOSTEN_KATEGORIEN, KOSTEN_VERTEILUNG,
   kategorieLabel, kostenKategorieLabel, verteilungLabel, statusInfo,
@@ -60,30 +59,16 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen }) {
   // Personalakte — idempotent, joué par les rôles qui ouvrent cet écran.
   useEffect(() => { vw.personalakteTrennen && vw.personalakteTrennen().catch(() => {}); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   // Bloc 9 : « Ajoute des alertes avant expiration » — cloche dédupliquée
-  // (id déterministe par document+échéance) vers le canal Verwaltung dès
-  // qu'un document entre dans sa fenêtre d'avertissement (warnungTage).
-  useEffect(() => {
-    // AUDIT 06.08 (JOSAN-P1-013) — il y avait ici `.filter(d => d.status === "warnung")`.
-    // `dokumentStatus` ne rend JAMAIS "warnung" : ses quatre valeurs sont
-    // gueltig · laeuft_ab · abgelaufen · unbefristet. Le forEach ne s'exécutait
-    // donc jamais et AUCUNE notification n'est jamais partie — ni à J-30, ni à
-    // J-7, ni le jour de l'expiration. La Verwaltung n'était prévenue que si
-    // elle ouvrait l'onglet d'elle-même, et le Mitarbeiter devenait « nicht
-    // planbar » sans avertissement. Une liste vide ne lève pas d'erreur.
-    // `laeuftAbListe` ne rend DÉJÀ que laeuft_ab + abgelaufen : le filtre était
-    // non seulement faux, il était superflu.
-    laeuftAbListe(vw.maDokumente, vw.dokumentTypen, mitarbeiter, new Date())
-      .forEach((d) => {
-        const weg = d.status === "abgelaufen";
-        notificationsRepository.sende({ an: "dispo:verwaltung", typ: "dokument_ablauf",
-          prioritaet: weg ? "hoch" : "wichtig", id: `dok-ablauf:${d.id}:${d.ablaufAm || ""}`,
-          titel: weg ? tt("Dokument ABGELAUFEN") : tt("Dokument läuft ab"),
-          text: weg
-            ? `${d.maName || ""}${d.maFehlt ? " (" + tt("nicht mehr vorhanden") + ")" : ""} · ${d.typName || ""} — ${tt("seit")} ${d.ablaufAm || "?"} ${tt("abgelaufen")} — ${tt("nicht mehr planbar")}`
-            : `${d.maName || ""}${d.maFehlt ? " (" + tt("nicht mehr vorhanden") + ")" : ""} · ${d.typName || ""} — ${tt("bis")} ${d.ablaufAm || "?"} (${d.tage} ${tt("Tage")})`,
-          ziel: { view: "dokumente" } }).catch(() => {});
-      });
-  }, [vw.maDokumente, vw.dokumentTypen, mitarbeiter]);
+  // (id déterministe par document + échéance + palier) vers le canal
+  // Verwaltung dès qu'un document franchit un palier de `warnungTage`.
+  //
+  // 03.09.2026 — L'ÉMISSION N'EST PLUS ICI. Elle vivait dans ce `useEffect`,
+  // c'est-à-dire dans le rendu d'UN onglet : si personne n'ouvrait
+  // « Dokumente & Scheine », aucune alerte d'échéance ne partait jamais
+  // (mesure R07, « ce qui reste » ⑤). Elle est descendue au magasin —
+  // `verwaltungRepository.dokumentAblaufMelden`, idempotente par jour — et
+  // elle est appelée au chargement de la Verwaltung (`VerwaltungBereich`,
+  // les six écrans). Le rendu d'un tableau n'est plus un déclencheur.
   const now = new Date();
   const [maId, setMaId] = useState((mitarbeiter[0] && mitarbeiter[0].id) || "");
   const gesperrt = nichtPlanbar(mitarbeiter, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, now, einstellungen);
@@ -699,7 +684,15 @@ function UrlaubTab({ vw, mitarbeiter, toast }) {
   // (marque anti-double dans le magasin).
   useEffect(() => {
     const jahr = now.getFullYear();
-    if (isoDay(now) <= `${jahr}-03-30`) return;
+    // 03.09.2026 — LE DÉCLENCHEUR SAUTAIT LE 30.03 LUI-MÊME (mesure R04/A4 ②).
+    // Le garde était `<= "<jahr>-03-30"` : le 30.03 à 00:00 le report est DÉJÀ
+    // mort (`uebertragGueltig` compare `now < <jahr>-03-30T00:00:00`), le solde
+    // affiché a déjà perdu ses jours — et rien ne l'écrivait. La ligne
+    // `urlaub_uebertrag_verfallen` n'arrivait qu'à partir du 31 : un jour entier
+    // où l'app retirait des jours de congé sans dire pourquoi. Le fait et sa
+    // trace se produisent désormais le MÊME jour (marque anti-double : une
+    // seule ligne par année, `uebertragVerfallBuchen`).
+    if (isoDay(now) < `${jahr}-03-30`) return;
     const betroffene = mitarbeiter
       .filter((m) => { const k = vw.urlaubKonto[m.id]; return k && +k.uebertrag > 0 && !uebertragGueltig(k, now); })
       .map((m) => `${m.name} (${vw.urlaubKonto[m.id].uebertrag})`);
@@ -744,7 +737,14 @@ function UrlaubTab({ vw, mitarbeiter, toast }) {
     // prérempli quand aucun Anspruch n'a été saisi ; la main garde le dernier mot.
     const std = urlaubsAnspruchStandard(m);
     setEntwurf({ anspruch: (k.anspruch ?? "") === "" && std != null ? std : (k.anspruch ?? ""),
-      genommen: k.genommen ?? "", uebertrag: k.uebertrag ?? "", jahr: k.jahr || now.getFullYear() });
+      genommen: k.genommen ?? "", uebertrag: k.uebertrag ?? "", jahr: k.jahr || now.getFullYear(),
+      // 03.09.2026 — CE QUE L'ÉCRAN AVAIT SOUS LES YEUX EN OUVRANT LA FICHE.
+      // Le formulaire envoyait ses quatre chiffres tels quels : une approbation
+      // de congé passée pendant la saisie était écrasée par le `genommen` lu à
+      // l'OUVERTURE. On envoie désormais aussi la base — le repository écrit la
+      // DIFFÉRENCE, si bien qu'un champ auquel personne n'a touché n'écrase
+      // rien (voir `urlaubSpeichern`).
+      basis: { anspruch: k.anspruch ?? "", genommen: k.genommen ?? "", uebertrag: k.uebertrag ?? "" } });
     setEdit(m.id);
   };
   // 02.09.2026, agents (R04) — n°227 : le compte ne bouge jamais sans un humain.
@@ -756,6 +756,9 @@ function UrlaubTab({ vw, mitarbeiter, toast }) {
       await vw.urlaubSpeichern(maId, {
         anspruch: zahl(entwurf.anspruch) ?? 0, genommen: zahl(entwurf.genommen) ?? 0,
         uebertrag: zahl(entwurf.uebertrag) ?? 0, jahr: +entwurf.jahr || now.getFullYear(),
+        // ce que la fiche affichait à l'ouverture — le repository en tire la
+        // différence, et n'écrase donc pas ce qui a bougé entre-temps.
+        basis: entwurf.basis || null,
       }, akteur);
       toast && toast("✓ " + tt("Urlaubskonto gespeichert"));
       setEdit(null);
@@ -1443,6 +1446,16 @@ function PsaKleidungTab({ vw, toast }) {
 export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, baustellen = [], einstellungen = null }) {
   const vw = useVerwaltung();
   const ma = mitarbeiter || [];
+  // 03.09.2026 — LE DÉCLENCHEUR D'ÉCHÉANCE AU CHARGEMENT DE LA VERWALTUNG.
+  // Il ne dépend plus de l'ouverture de l'onglet « Dokumente & Scheine » :
+  // les six écrans de la Verwaltung le déclenchent, et la porte du magasin
+  // n'émet qu'UNE fois par cloche et par jour (marque `dokumentAblaufGemeldet`)
+  // — pas une par rendu. OFFEN : le vrai déclencheur est au boot (App.jsx).
+  useEffect(() => {
+    if (vw.laedt || !vw.dokumentAblaufMelden) return;
+    vw.dokumentAblaufMelden({ mitarbeiter: ma, now: new Date() }).catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [vw.laedt, vw.maDokumente, vw.dokumentTypen]);
   if (vw.laedt) return <div className="hint">{tt("Wird geladen …")}</div>;
 
   switch (view) {

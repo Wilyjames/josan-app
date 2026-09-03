@@ -56,6 +56,33 @@ export function dokumentStatus(ablaufAm, warnungTage = WARNUNG_STANDARD, now = n
   return "gueltig";
 }
 
+/** 03.09.2026 — LE PALIER ATTEINT, ET NON PLUS SEULEMENT « LE PLUS LARGE ».
+ *
+ *  Défaut mesuré le 03.09 (R07 · A4) : `dokumentStatus` replie `warnungTage`
+ *  sur son MAXIMUM. Un type réglé `[60, 30, 7]` passe à `laeuft_ab` à J-60 et
+ *  ne change plus rien jusqu'à l'expiration : une SEULE alerte part, à J-59
+ *  comme à J-8 c'est le même fait, la cloche ne re-sonne ni à J-30 ni à J-7.
+ *  Le réglage promet trois rappels, l'app en donne un.
+ *
+ *  Le STATUT ne bouge pas (c'est lui que lisent la porte du planning, les
+ *  chips et `laeuftAbListe` — le changer déplacerait la frontière R8). Ce qui
+ *  manquait, c'est le PALIER : le seuil le plus serré que l'échéance ait déjà
+ *  franchi. Rend le nombre (30, 7 …) — ou `"abgelaufen"` une fois la date
+ *  passée, `null` quand rien n'est franchi. C'est lui qui distingue les
+ *  alertes entre elles : une par palier, une seule fois (l'identifiant de la
+ *  cloche le porte). */
+export function warnStufe(ablaufAm, warnungTage = WARNUNG_STANDARD, now = new Date()) {
+  if (!ablaufAm) return null;
+  const tage = tageBis(ablaufAm, now);
+  if (tage == null) return null;
+  if (tage < 0) return "abgelaufen";
+  const stufen = (warnungTage && warnungTage.length ? warnungTage : WARNUNG_STANDARD)
+    .map(Number).filter((n) => Number.isFinite(n) && n >= 0)
+    .sort((a, b) => a - b);
+  const s = stufen.find((n) => tage <= n);
+  return s == null ? null : s;
+}
+
 /** Chip couleur (classes .kf-chip.*) + libellé DE (clé tt) d'un statut. */
 export function statusInfo(status) {
   switch (status) {
@@ -256,6 +283,11 @@ export function laeuftAbListe(maDokumente, dokumentTypen, mitarbeiter, now = new
         typName: (t && t.name) || "?",
         kategorie: t && t.kategorie,
         status: dokumentStatus(d.ablaufAm, t && t.warnungTage, now),
+        // 03.09.2026 — le palier franchi voyage AVEC la ligne : c'est lui qui
+        // fait qu'une échéance à J-30 puis à J-7 sonne deux fois (voir
+        // `warnStufe`), et il ne se recalcule pas chez l'appelant — sinon il y
+        // aurait deux règles de paliers, et elles finiraient par diverger.
+        stufe: warnStufe(d.ablaufAm, t && t.warnungTage, now),
         tage: tageBis(d.ablaufAm, now),
         maName: (maById.get(d.mitarbeiterId) || {}).name || d.mitarbeiterId,
         // n°218 : le repli `|| mitarbeiterId` imprimait un id technique à un

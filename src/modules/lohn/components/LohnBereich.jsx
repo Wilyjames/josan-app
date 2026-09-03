@@ -116,8 +116,19 @@ function ladeCsv(name, text) {
 //  que l'afficheur rend) : le mois ou la periode, le fichier, et ce qui
 //  est parti — sans quoi la ligne dirait « un export » sans dire lequel.
 // ============================================================
+// 03.09.2026 · R01/A13 — LE CODE D'ACTION PORTAIT UN ESPACE.
+// `export ${art}` ecrivait « export pdf » dans le journal, la ou TOUT le
+// depot separe par un souligne (`lohn_konfig_geaendert`,
+// `lohnklaerung_freigegeben`, `einsatz_freigabe_…`). Consequence mesurable :
+// `aktionRepli` (modules/verlauf/aktionen.js) ne sait defaire QUE le
+// souligne — un code a espace ne peut ni se replier ni se relire comme les
+// autres, et un filtre par code doit connaitre deux conventions au lieu
+// d'une. On ecrit desormais `export_pdf`. La table des libelles garde son
+// prefixe historique « export  » (le journal est append-only : les lignes
+// deja ecrites ne changent pas) ; le prefixe `export_` lui manque encore —
+// c'est chez R-verlauf, et c'est porte en `offen`.
 function exportSpur(art, ref) {
-  try { logEreignis({ domaene: "lohn", aktion: `export ${art}`, ref }); }
+  try { logEreignis({ domaene: "lohn", aktion: `export_${art}`, ref }); }
   catch { /* le journal ne retient jamais un fichier deja parti */ }
 }
 
@@ -988,7 +999,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
       throw e;
     }
     for (const [k, v] of Object.entries(patch || {}))
-      if (KONFIG_LABEL[k]) journal("lohn-regel geaendert", { regel: KONFIG_LABEL[k] }, konfigWert(konfig[k]), konfigWert(v));
+      if (KONFIG_LABEL[k]) journal("lohn_regel_geaendert", { regel: KONFIG_LABEL[k] }, konfigWert(konfig[k]), konfigWert(v));
     toast && toast(tt("Konditionen gespeichert"));
   };
 
@@ -1048,7 +1059,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
               <label key={k}>{tt(l)}
                 <input className="inp" type="number" step="5" min="0"
                   value={satzWert(k)} placeholder={String(k === "fz" ? 125 : NACHWEIS_SAETZE_STANDARD[k])}
-                  {...spur(`ns|${k}`, "nachweis-satz geaendert", { satz: l, einheit: "%" })}
+                  {...spur(`ns|${k}`, "nachweis_satz_geaendert", { satz: l, einheit: "%" })}
                   onChange={(e) => setNachweisSatz(k, e.target.value)} /> %
               </label>))}
           </div>
@@ -1079,7 +1090,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
                         onChange={(e) => {
                           // n°226 : la case qui décide si l'Urlaub d'un contrat
                           // est payé écrit d'abord son témoin, puis la règle.
-                          journal("absenz-regel geaendert", { vertragsart: v.label, kategorie: z.name },
+                          journal("absenz_regel_geaendert", { vertragsart: v.label, kategorie: z.name },
                             absenzBezahlt(sd, { vertrag: v.id }, z.id) ? "bezahlt" : "unbezahlt",
                             e.target.checked ? "bezahlt" : "unbezahlt");
                           setAbsenzRegel(v.id, z.id, e.target.checked);
@@ -1087,7 +1098,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
                     </td>))}
                   <td className="no-print">{abweichend &&
                     <button className="linkbtn" onClick={() => {
-                      journal("absenz-regeln standard", { vertragsart: v.label }, "abweichend", "Standard");
+                      journal("absenz_regeln_standard", { vertragsart: v.label }, "abweichend", "Standard");
                       absenzStandard(v.id);
                     }}>{tt("Standard")}</button>}</td>
                 </tr>);
@@ -1118,7 +1129,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
             </label>
             <label>{tt("Ziel-Wochenstunden")}
               <input className="inp" type="number" step="1" value={konfig.zielStundenWoche}
-                {...spur("kz", "lohn-regel geaendert", { regel: "Ziel-Wochenstunden" })}
+                {...spur("kz", "lohn_regel_geaendert", { regel: "Ziel-Wochenstunden" })}
                 onChange={(e) => setKonfig({ zielStundenWoche: +e.target.value })} />
             </label>
           </div>
@@ -1136,14 +1147,23 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
             <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Std.")}</th>
               {FUNKTIONEN.map((f) => <th key={f} className="r" title={f}>{f.split(" ")[0]}<small>{f.split(" ").slice(1).join(" ")}</small></th>)}
             </tr></thead>
+            {/* 03.09.2026 (17 h) — LE MÊME ACTE SOUS DEUX CLÉS, C'EST FINI.
+                `legacy/App.jsx` (l.6506 / l.6522, l'écran jumeau des Stammdaten)
+                écrit `grundlohn_geaendert` / `fester_stundensatz_geaendert` depuis
+                16 h ; cet onglet-ci gardait l'orthographe à ESPACE du 17.08. Un
+                code de journal est une CLÉ (filtre d'écran, export, `aktionRepli`
+                qui déplie `_` en espace), pas une phrase : deux clés pour un acte
+                coupaient le filtre du Verlauf en deux. Les formes à espace
+                rejoignent AKTION_HISTORISCH (verlauf/aktionen.js) — le journal de
+                production en porte, elles restent lisibles pour toujours. */}
             <tbody>{sd.mitarbeiter.map((m) => {
               const L = (sd.loehne || {})[m.id] || {};
               return (<tr key={m.id}><td className="b">{m.name}</td>
                 <td className="r"><input className="inp cell lohn" type="number" step="0.5" value={L.std ?? ""}
-                  placeholder="—" {...spur(`std|${m.id}`, "grundlohn geaendert", { mitarbeiter: m.name, einheit: "EUR/h" })}
+                  placeholder="—" {...spur(`std|${m.id}`, "grundlohn_geaendert", { mitarbeiter: m.name, einheit: "EUR/h" })}
                   onChange={(e) => setLohnSatz(m.id, "std", e.target.value)} /></td>
                 {FUNKTIONEN.map((f) => <td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5"
-                  value={L[f] ?? ""} placeholder="·" {...spur(`fn|${m.id}|${f}`, "fester stundensatz geaendert", { mitarbeiter: m.name, funktion: f })}
+                  value={L[f] ?? ""} placeholder="·" {...spur(`fn|${m.id}|${f}`, "fester_stundensatz_geaendert", { mitarbeiter: m.name, funktion: f })}
                   onChange={(e) => setLohnSatz(m.id, f, e.target.value)} /></td>)}
               </tr>);
             })}</tbody></table></div>
@@ -1164,29 +1184,29 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
             <tbody>{regeln.map((r, i) => (
               <tr key={r.id || i}>
                 <td><input type="checkbox" checked={!!r.aktiv} onChange={(e) => {
-                  journal("zuschlag-regel geaendert", { regel: r.name || "—", feld: "aktiv" },
+                  journal("zuschlag_regel_geaendert", { regel: r.name || "—", feld: "aktiv" },
                     r.aktiv ? "an" : "aus", e.target.checked ? "an" : "aus");
                   setRegel(i, { aktiv: e.target.checked });
                 }} /></td>
                 <td><input className="inp cell" style={{ width: 160 }} value={r.name || ""}
-                  {...spur(`zr|${r.id || i}|name`, "zuschlag-regel geaendert", { regel: r.name || "—", feld: "name" })}
+                  {...spur(`zr|${r.id || i}|name`, "zuschlag_regel_geaendert", { regel: r.name || "—", feld: "name" })}
                   onChange={(e) => setRegel(i, { name: e.target.value })} /></td>
                 <td className="r"><input className="inp cell" style={{ width: 64 }} type="number" value={r.proz ?? ""}
-                  {...spur(`zr|${r.id || i}|proz`, "zuschlag-regel geaendert", { regel: r.name || "—", feld: "prozent" })}
+                  {...spur(`zr|${r.id || i}|proz`, "zuschlag_regel_geaendert", { regel: r.name || "—", feld: "prozent" })}
                   onChange={(e) => setRegel(i, { proz: +e.target.value })} /> %</td>
                 <td>{r.typ === "nacht" ? tt("Nacht (Zeitfenster)") : r.typ === "feiertag" ? tt("Feiertage") : r.typ === "tag" ? tt("Wochentag(e)") : tt("Immer")}</td>
                 <td className="r">{r.typ === "nacht" ? <input className="inp cell" style={{ width: 64 }} value={r.von || ""}
-                  {...spur(`zr|${r.id || i}|von`, "zuschlag-regel geaendert", { regel: r.name || "—", feld: "von" })}
+                  {...spur(`zr|${r.id || i}|von`, "zuschlag_regel_geaendert", { regel: r.name || "—", feld: "von" })}
                   onChange={(e) => setRegel(i, { von: e.target.value })} /> : "—"}</td>
                 <td className="r">{r.typ === "nacht" ? <input className="inp cell" style={{ width: 64 }} value={r.bis || ""}
-                  {...spur(`zr|${r.id || i}|bis`, "zuschlag-regel geaendert", { regel: r.name || "—", feld: "bis" })}
+                  {...spur(`zr|${r.id || i}|bis`, "zuschlag_regel_geaendert", { regel: r.name || "—", feld: "bis" })}
                   onChange={(e) => setRegel(i, { bis: e.target.value })} /> : "—"}</td>
                 {/* Wortlaut 159 ③ : SAISISSABLE — le Steuerberater posera ses
                     propres numéros. La saisie n'est jamais refusée ; si deux
                     règles portent le même numéro, l'écran le NOMME (n°287). */}
                 <td className="r"><input className="inp cell" style={{ width: 78 }} type="number" step="1"
                   value={lohnartFuerRegel(r, i)}
-                  {...spur(`zr|${r.id || i}|lohnart`, "zuschlag-regel geaendert", { regel: r.name || "—", feld: "DATEV-Lohnart" })}
+                  {...spur(`zr|${r.id || i}|lohnart`, "zuschlag_regel_geaendert", { regel: r.name || "—", feld: "DATEV-Lohnart" })}
                   onChange={(e) => setRegel(i, { lohnart: e.target.value === "" ? "" : +e.target.value })} />
                   {kollidiert(r, i) && <span className="wchip amber" style={{ marginLeft: 6 }}>{tt("Nummer doppelt vergeben")}</span>}</td>
               </tr>
@@ -1207,19 +1227,19 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
             <tbody>{pausen.map((p, i) => (
               <tr key={i}>
                 <td className="r"><input className="inp cell" style={{ width: 72 }} type="number" step="0.5" value={p.h ?? ""}
-                  {...spur(`p|${i}|h`, "pausenregel geaendert", { stufe: String(i + 1), feld: "ab Std." })}
+                  {...spur(`p|${i}|h`, "pausenregel_geaendert", { stufe: String(i + 1), feld: "ab Std." })}
                   onChange={(e) => setPause(i, "h", e.target.value)} /></td>
                 <td className="r"><input className="inp cell" style={{ width: 72 }} type="number" value={p.min ?? ""}
-                  {...spur(`p|${i}|min`, "pausenregel geaendert", { stufe: String(i + 1), feld: "Pause (Min.)" })}
+                  {...spur(`p|${i}|min`, "pausenregel_geaendert", { stufe: String(i + 1), feld: "Pause (Min.)" })}
                   onChange={(e) => setPause(i, "min", e.target.value)} /></td>
                 <td className="r"><button className="btn ghost sm" onClick={() => {
-                  journal("pausenregel stufe entfernt", { stufe: String(i + 1) }, `${p.h}h → ${p.min}min`, "—");
+                  journal("pausenregel_stufe_entfernt", { stufe: String(i + 1) }, `${p.h}h → ${p.min}min`, "—");
                   delPause(i);
                 }}>✕</button></td>
               </tr>
             ))}</tbody></table></div>
           <button className="btn" onClick={() => {
-            journal("pausenregel stufe hinzugefuegt", { stufe: String(pausen.length + 1) }, "—", "0h → 0min");
+            journal("pausenregel_stufe_hinzugefuegt", { stufe: String(pausen.length + 1) }, "—", "0h → 0min");
             addPause();
           }}>{tt("+ Stufe hinzufügen")}</button>
         </div>

@@ -40,7 +40,12 @@ export function useFuhrpark() {
       versicherungen: daten.versicherungen || [],
       refresh,
       speichern: aktion((a) => fuhrparkRepository.speichern(a)),
-      loeschen: aktion((a) => fuhrparkRepository.loeschen(a)),
+      // 03.09.2026, R12/A13 — le hook n'avait qu'un id a offrir et la trace de
+      // suppression restait anonyme. Il accepte desormais { id, akteur } sans
+      // casser l'appel court `loeschen(id)`.
+      loeschen: aktion((a) => (a && typeof a === "object")
+        ? fuhrparkRepository.loeschen(a.id, a.akteur)
+        : fuhrparkRepository.loeschen(a)),
       zuordnen: aktion((a) => fuhrparkRepository.zuordnen(a)),
       zuordnenPeriode: aktion((a) => fuhrparkRepository.zuordnungPeriodeSpeichern(a)),
       periodeBearbeiten: aktion((a) => fuhrparkRepository.zuordnungPeriodeBearbeiten(a)),

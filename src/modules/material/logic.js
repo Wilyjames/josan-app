@@ -23,7 +23,7 @@
 //  profil Kraftstoff. Et la Bestellung/gestion des PSA/Kleidung/Warnwesten
 //  relève de la VERWALTUNG, pas d'ici. Material = matériel de chantier + Lager.
 // ============================================================
-import { revDate, dayDate, isoDay } from "../../lib/dates.js";
+import { revDate, dayDate, isoDay, BERLIN_TZ } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
 import { MAT_STATUS, niemandVorOrt } from "../../lib/woche.js";
 import { statusWirkung } from "../../lib/lohn.js";
@@ -34,6 +34,88 @@ export { MAT_STATUS };
 // Statuts où le matériel est « draußen » (pas rentré) → listes de retour.
 export const DRAUSSEN_STATUS = ["auf Baustelle", "bei Mitarbeiter"];
 export const RADAR_TAGE = 7;
+
+// ============================================================
+//  R11 · A12 (03.09.2026) — LE TEMPS DU MAGASIN EST CELUI DE BERLIN,
+//  ET UN JOUR N'EST PAS 86 400 000 MILLISECONDES.
+//
+//  MESURÉ le 03.09 (dossier R11, VII, A12) et NON RÉPARÉ ce tick-là : deux
+//  défauts jumeaux, tous deux dans ce fichier.
+//   ① `baustelleEnde` posait la fin du dernier jour d'Einsatz à 23:59:59
+//      avec `setHours` — c'est-à-dire dans le fuseau du RUNTIME. Un
+//      navigateur (ou un serveur de rendu) hors d'Europe/Berlin déclarait
+//      l'Einsatz fini plusieurs heures trop tôt ou trop tard, et le
+//      matériel passait « überfällig » — donc le Mitarbeiter notifié
+//      « Rückgabe fällig » — pendant que l'équipe travaillait encore.
+//      Étalon n°252 : Berlin, jamais UTC, jamais le fuseau du lecteur.
+//   ② les 7 jours de l'union (Wortlaut 160 ①) se comptaient en
+//      `RADAR_TAGE * 86400000`. Or les deux nuits de bascule d'heure font
+//      des journées de 23 h et de 25 h : un cône sorti le 22.10 à 08:00 et
+//      regardé le 29.10 à 08:00 (heure de Berlin) est dehors depuis SEPT
+//      jours calendaires, mais depuis 169 heures — le radar tirait un jour
+//      trop tôt, chaque automne, sur tout le matériel de la maison.
+//
+//  `src/lib/dates.js` est L'AUTORITÉ DES JOURS : `BERLIN_TZ` en vient et
+//  n'est pas recopié ici. Ce que dates.js n'expose pas encore, c'est
+//  l'ARITHMÉTIQUE de jours DANS ce fuseau (rendu dans `offen` avec sa
+//  signature) ; en attendant, les trois lecteurs ci-dessous vivent ici et
+//  NULLE PART AILLEURS dans le module — un seul juge du temps.
+//
+//  « älter als 7 Tage » garde exactement la frontière que la maison mesure
+//  déjà (n°305 ⑤ : sept jours pile ne sont pas « plus vieux que sept
+//  jours », une milliseconde plus tôt oui) : on ne compare pas des numéros
+//  de jour, on avance l'horodatage de sortie de N jours CALENDAIRES à
+//  Berlin — même heure au mur — et on regarde s'il est déjà passé.
+// ============================================================
+const BERLIN_TEILE_FMT = new Intl.DateTimeFormat("en-CA", {
+  timeZone: BERLIN_TZ, hourCycle: "h23",
+  year: "numeric", month: "2-digit", day: "2-digit",
+  hour: "2-digit", minute: "2-digit", second: "2-digit",
+});
+/** Les six nombres de l'heure murale de Berlin pour un instant donné. */
+const berlinTeile = (d) => {
+  const p = {};
+  for (const t of BERLIN_TEILE_FMT.formatToParts(d)) if (t.type !== "literal") p[t.type] = t.value;
+  return { jahr: +p.year, monat: +p.month, tag: +p.day,
+    stunde: +p.hour % 24, minute: +p.minute, sekunde: +p.second };
+};
+/** Décalage Berlin↔UTC (ms) à un instant donné. */
+const berlinOffsetMs = (d) => {
+  const t = berlinTeile(d);
+  return Date.UTC(t.jahr, t.monat - 1, t.tag, t.stunde, t.minute, t.sekunde)
+    - Math.floor(d.getTime() / 1000) * 1000;
+};
+/** L'instant qu'une heure MURALE de Berlin désigne. Deux passes : la
+ *  première suppose le décalage d'aujourd'hui, la seconde le corrige quand
+ *  l'heure visée tombe de l'autre côté d'une bascule. */
+const berlinInstant = (jahr, monat, tag, stunde, minute, sekunde, ms = 0) => {
+  const naiv = Date.UTC(jahr, monat - 1, tag, stunde, minute, sekunde, ms);
+  const eins = naiv - berlinOffsetMs(new Date(naiv));
+  return new Date(naiv - berlinOffsetMs(new Date(eins)));
+};
+/** `x` avancé de `n` jours CALENDAIRES de Berlin, à la même heure murale.
+ *  C'est la différence avec `+ n * 86400000` : la nuit de bascule compte
+ *  pour un jour, qu'elle dure 23 h ou 25 h. */
+export function berlinPlusTage(x, n) {
+  const d = revDate(x);
+  if (!d || isNaN(d)) return null;
+  const t = berlinTeile(d);
+  return berlinInstant(t.jahr, t.monat, t.tag + n, t.stunde, t.minute, t.sekunde,
+    d.getTime() - Math.floor(d.getTime() / 1000) * 1000);
+}
+/** Dernier instant (23:59:59) du jour de Berlin auquel `x` appartient. */
+export function berlinTagEnde(x) {
+  const d = revDate(x);
+  if (!d || isNaN(d)) return null;
+  const t = berlinTeile(d);
+  return berlinInstant(t.jahr, t.monat, t.tag, 23, 59, 59);
+}
+/** « plus vieux que `tage` jours » — la question exacte du Wortlaut 160 ①. */
+export function aelterAlsTage(seit, now, tage) {
+  const grenze = berlinPlusTage(seit, tage);
+  const jetzt = revDate(now);
+  return !!(grenze && jetzt && !isNaN(jetzt) && grenze.getTime() < jetzt.getTime());
+}
 
 /** Nombre en tête d'une quantité libre (« 2 Rollen » → 2 ; « » → null). */
 export function mengeZahl(menge) {
@@ -331,9 +413,10 @@ export function materialBestand(verlauf) {
  *  Le libellé rendu à l'écran vit chez son afficheur
  *  (`koordination/logic.js`), pas ici : ce module calcule, il ne nomme pas. */
 export function planDraussenVorwochen(bestand, now = new Date(), tage = RADAR_TAGE) {
-  const grenze = new Date(now.getTime() - tage * 86400000);
+  // 03.09.2026 (R11 A12) — même règle des jours que le radar QR : jours
+  // CALENDAIRES de Berlin, pas `tage * 86400000` (bloc `aelterAlsTage`).
   return (bestand || []).filter((v) =>
-    DRAUSSEN_STATUS.includes(v.status) && v.monday && v.monday < grenze);
+    DRAUSSEN_STATUS.includes(v.status) && v.monday && aelterAlsTage(v.monday, now, tage));
 }
 
 // `radarWert` (valeur € de cette liste-là) est RETIRÉ — Wortlaut 164 ④,
@@ -1085,9 +1168,11 @@ export function uebergabeNochUnterwegs(bewegung, bewegungen = []) {
 //  matériel, elle ne doit voir que celui qui est encore dehors.
 // ============================================================
 export function fehlgeschlageneKandidaten(bewegungen = [], now = new Date(), tage = 14) {
-  const limite = now.getTime() - tage * 86400000;
+  // 03.09.2026 (R11 A12) — un seul juge du temps dans le module : les jours
+  // de la veille se comptent comme ceux du radar, en jours CALENDAIRES de
+  // Berlin (bloc `aelterAlsTage`), jamais en millisecondes fixes.
   return (bewegungen || []).filter((b) => uebergabeUnbeantwortet(b)
-    && b.ts && new Date(b.ts).getTime() < limite
+    && b.ts && aelterAlsTage(b.ts, now, tage)
     && uebergabeNochUnterwegs(b, bewegungen));
 }
 
@@ -1439,10 +1524,11 @@ export function baustelleEnde(weeks, baustelleName) {
   // sinon le matériel passait « überfällig » (et le MA était notifié
   // « Rückgabe fällig ») dès le matin du dernier jour d'Einsatz, pendant que
   // l'équipe travaille encore ; et « ausgeben geplant » se coupait ce jour-là.
+  // 03.09.2026 (R11 A12) — ce 23:59:59 était celui du fuseau du RUNTIME
+  // (`setHours`). L'Einsatz d'une entreprise de Berlin finit à l'heure de
+  // Berlin : voir le bloc `berlinTagEnde` en tête de fichier (étalon n°252).
   if (!ende) return null;
-  const fin = new Date(ende);
-  fin.setHours(23, 59, 59, 0);
-  return fin;
+  return berlinTagEnde(ende);
 }
 
 // ------------------------------------------------------------------
@@ -1553,8 +1639,6 @@ export function ueberfaelligGrundLabel(grund) {
  *  « bitte zurückbringen ») continuent de le lire seul — voir leur commentaire. */
 export function offeneRueckgaben(inventar = [], bewegungen = [], weeks = [], now = new Date(), rueckgaben = []) {
   const out = [];
-  const jetzt = now instanceof Date ? now.getTime() : new Date(now).getTime();
-  const grenze = jetzt - RADAR_TAGE * 86400000;
   for (const a of inventar || []) {
     const st = artikelStand(a, bewegungen);
     for (const [baustelle, menge] of Object.entries(st.jeBaustelle)) {
@@ -1566,8 +1650,11 @@ export function offeneRueckgaben(inventar = [], bewegungen = [], weeks = [], now
       const inPruefung = Math.min(menge, offeneRueckgabeMenge(rueckgaben, { artikelId: a.id, baustelle }));
       const seit = seitFuerMenge(ausg, menge);
       const einsatzVorbei = !!(ende && ende < now);
-      const seitMs = seit ? new Date(seit).getTime() : NaN;
-      const zuLangeDraussen = Number.isFinite(seitMs) && seitMs < grenze;
+      // 03.09.2026 (R11 A12) — les 7 jours étaient `RADAR_TAGE * 86400000`.
+      // Une nuit de bascule d'heure dure 23 h ou 25 h : le radar tirait un
+      // jour trop tôt chaque automne. Jours CALENDAIRES de Berlin, frontière
+      // inchangée (n°305 ⑤) — voir `aelterAlsTage` en tête de fichier.
+      const zuLangeDraussen = !!seit && aelterAlsTage(seit, now, RADAR_TAGE);
       out.push({ artikelId: a.id, name: a.name, code: matArtikelCode(a),
         baustelle, menge, inPruefung, seit, ende: ende ? ende.toISOString() : null,
         einsatzVorbei, zuLangeDraussen,

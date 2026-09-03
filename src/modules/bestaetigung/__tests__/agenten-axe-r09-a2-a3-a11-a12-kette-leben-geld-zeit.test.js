@@ -1,0 +1,294 @@
+// ============================================================
+//  R09 · BATTERIE V10 JOUEE EN MACHINE (03.09.2026)
+//  A2 · UN CHIFFRE SUIVI DE BOUT EN BOUT — A3 · LE CYCLE DE VIE
+//  A11 · L ARGENT — A12 · LE TEMPS
+//
+//  CE QUE LE DOSSIER DEMANDE, mot pour mot :
+//   · A2  — « Une confirmation suivie : le clic du salarie, l etat de la
+//            cellule, le tableau des non confirmes, la relance eteinte, la
+//            Bilanz. »
+//   · A3  — « Une demande de confirmation : nait avec la pose, se confirme ou
+//            se refuse (avec motif), expire, se relance ; ce qu une Schicht
+//            annulee en fait (frontiere R10 : l etalon n184, plus d actions
+//            sur une annulee). »
+//   · A11 — « La confirmation ne paie pas, mais elle date : ce que la tardive
+//            change aux heures comptees (frontiere R1, R10). »
+//   · A12 — « La tardive ; la fenetre de relance ; ganze Woche et demain
+//            (134) ; la presence reelle a l heure reelle. »
+//
+//  LE CHIFFRE SUIVI est UNE Schicht de 07:00 a 15:00 avec 30 min de pause :
+//  450 minutes nettes. On le suit sans jamais le supposer : il vaut 0 tant
+//  que rien n est confirme (« rien ne se calcule a son nom », l.167 (2)), il
+//  vaut 450 au vert, il retombe a 0 au retrait, et il ne vaut JAMAIS 900
+//  parce que le nom est ecrit deux fois.
+// ============================================================
+import { describe, it, expect, beforeEach } from "vitest";
+import { MEM, setDemo, sGet } from "../../../lib/storage.js";
+import { verlaufListe, setVerlaufAkteur } from "../../../lib/verlauf.js";
+import { emptyBlock, weekEinsaetze } from "../../../lib/woche.js";
+import { bestaetigungRepository, rueckRepository, CONF2_KEY, ERINNER_KEY } from "../repository.js";
+import { schichtBestaetigen } from "../befehle.js";
+import {
+  wochenStatus, wochenBilanz, legacyProjektion, sKey, wKey,
+  schichtEnde, selbstAntwortErlaubt, faelligeVon, offeneVon,
+  nichtBestaetigbareTage, rueckwirkendeFaellige, schichtEndeAusSnap,
+} from "../logic.js";
+import { unbestaetigteZeilen, stufeFuer } from "../rueck.js";
+import { relanceStufe, RELANCE_REGELN_STANDARD } from "../versionierung.js";
+
+const MA = "Bertan Bogazkaya";
+const MONTAG = new Date(2026, 9, 5);          // lundi 05.10.2026 (semaine A VENIR)
+const TAG = "05.10-11.10.26";
+
+function woche({ tage = [[1, "Kaiserslautern Hbf", "07:00-15:00", MA, ""]] } = {}) {
+  const blocks = tage.map(([d, titel, uhr, wer, status]) => {
+    const b = emptyBlock();
+    b.titles[d] = titel;
+    b.days[d] = { ...b.days[d], uhrzeit: uhr, kunde: "InfraGo", status: status || "" };
+    const row = { perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) };
+    row.perDay[d] = { funktion: "100 SI", gemeldet: wer, abgerechnet: "", auto: "" };
+    b.pers.push(row);
+    return b;
+  });
+  return { tag: TAG, monday: MONTAG.toISOString(), blocks };
+}
+const karte = async (w) => {
+  const d = await bestaetigungRepository.list(w.tag);
+  return wochenStatus(w, d.conf, d.conf2);
+};
+
+beforeEach(() => {
+  for (const k of Object.keys(MEM)) delete MEM[k];
+  setDemo(true);
+  setVerlaufAkteur(null);
+});
+
+// ------------------------------------------------------------
+//  A2 — LE CHIFFRE, DE BOUT EN BOUT
+// ------------------------------------------------------------
+describe("R09 · A2 — 450 minutes suivies du clic a la Bilanz", () => {
+  it("① au depart : cellule rouge, une ligne au board, relance armee, ZERO minute", async () => {
+    const w = woche();
+    const e = weekEinsaetze(w)[0];
+    expect(e.net).toBe(450);                       // le chiffre que l'on suit
+    const map = await karte(w);
+    expect(map.get(e.id).st).toBe("offen");
+    const zeilen = unbestaetigteZeilen(w, map, { jetzt: MONTAG });
+    expect(zeilen).toHaveLength(1);
+    expect(zeilen[0].wartend).toBe(1);
+    expect(wochenBilanz(w, map)).toEqual({ gruen: 0, gesamt: 1, minuten: 0 });
+    expect(legacyProjektion(w, MA, map)).toBe(false);
+  });
+
+  it("② le clic du salarie : la cellule verte, le board VIDE, 450 minutes, la semaine verte", async () => {
+    const w = woche();
+    const e = weekEinsaetze(w)[0];
+    await schichtBestaetigen({ week: w, einsatz: e, name: MA, status: "bestaetigt",
+      drole: "mitarbeiter" });
+    const map = await karte(w);
+    expect(map.get(e.id).st).toBe("bestaetigt");
+    expect(unbestaetigteZeilen(w, map, { jetzt: MONTAG })).toHaveLength(0);
+    expect(wochenBilanz(w, map)).toEqual({ gruen: 1, gesamt: 1, minuten: 450 });
+    expect(legacyProjektion(w, MA, map)).toBe(true);
+  });
+
+  it("③ la relance s'eteint sur un vert — meme a quatre heures du depart", async () => {
+    const w = woche();
+    const e = weekEinsaetze(w)[0];
+    await schichtBestaetigen({ week: w, einsatz: e, name: MA, status: "bestaetigt",
+      drole: "mitarbeiter" });
+    const map = await karte(w);
+    expect(relanceStufe({ stundenBisStart: 4, bestaetigt: map.get(e.id).st === "bestaetigt" }).stufe)
+      .toBe("keine");
+  });
+
+  it("④ le retrait rend le chiffre : 450 → 0, et la ligne revient au board", async () => {
+    const w = woche();
+    const e = weekEinsaetze(w)[0];
+    await schichtBestaetigen({ week: w, einsatz: e, name: MA, status: "bestaetigt",
+      drole: "mitarbeiter" });
+    await bestaetigungRepository.zuruecknehmen(w.tag, MA);
+    const map = await karte(w);
+    expect(wochenBilanz(w, map).minuten).toBe(0);
+    expect(unbestaetigteZeilen(w, map, { jetzt: MONTAG })).toHaveLength(1);
+  });
+
+  it("⑤ le meme homme ecrit sous deux casses ne fait ni deux lignes ni deux fois 450", async () => {
+    const w = woche({ tage: [[1, "Kaiserslautern Hbf", "07:00-15:00", "Hans Müller", ""],
+      [3, "Mannheim Rbf", "07:00-15:00", "hans müller", ""]] });
+    const map = await karte(w);
+    expect(unbestaetigteZeilen(w, map, { jetzt: MONTAG })).toHaveLength(1);
+    expect(wochenBilanz(w, map).gesamt).toBe(1);
+    expect(wKey(TAG, "Hans Müller")).toBe(wKey(TAG, "hans müller"));
+  });
+});
+
+// ------------------------------------------------------------
+//  A3 — LE CYCLE DE VIE D UNE DEMANDE
+// ------------------------------------------------------------
+describe("R09 · A3 — naitre, repondre, refuser, se relancer, s'eteindre", () => {
+  it("elle NAIT avec la pose : une Schicht posee, une demande ouverte, sans rien ecrire", async () => {
+    const w = woche();
+    // Aucun magasin n'a ete touche : la demande existe par la seule presence
+    // de la Schicht au plan.
+    expect(await sGet(CONF2_KEY, {})).toEqual({});
+    expect(offeneVon(w, MA, await karte(w))).toHaveLength(1);
+  });
+
+  it("elle se REFUSE avec motif — et un refus sans motif n'est pas un refus", async () => {
+    const w = woche();
+    const e = weekEinsaetze(w)[0];
+    await expect(schichtBestaetigen({ week: w, einsatz: e, name: MA, status: "abgelehnt",
+      drole: "mitarbeiter" })).rejects.toThrow(/Ablehnungsgrund ist Pflicht/);
+    await schichtBestaetigen({ week: w, einsatz: e, name: MA, status: "abgelehnt",
+      grund: "Privater Termin.", drole: "mitarbeiter" });
+    const map = await karte(w);
+    expect(map.get(e.id).st).toBe("abgelehnt");
+    expect(map.get(e.id).grund).toBe("Privater Termin.");
+  });
+
+  it("un refus reste au board — c'est le cas le PLUS urgent, pas un dossier clos", async () => {
+    const w = woche();
+    const e = weekEinsaetze(w)[0];
+    await schichtBestaetigen({ week: w, einsatz: e, name: MA, status: "abgelehnt",
+      grund: "krank", drole: "mitarbeiter" });
+    const zeilen = unbestaetigteZeilen(w, await karte(w), { jetzt: MONTAG });
+    expect(zeilen).toHaveLength(1);
+    expect(zeilen[0].abgelehnt).toHaveLength(1);
+    expect(relanceStufe({ stundenBisStart: 200, abgelehnt: true }).stufe).toBe("ersatz");
+  });
+
+  it("elle se RELANCE, et l'escalade monte d'un cran par geste — jamais par cellule", async () => {
+    const w = woche();
+    await rueckRepository.erinnern(w.tag, [MA], new Date(2026, 9, 5, 9, 0));
+    await rueckRepository.erinnern(w.tag, [MA], new Date(2026, 9, 5, 15, 0));
+    const erinner = await sGet(ERINNER_KEY, {});
+    expect(erinner[wKey(TAG, MA)]).toHaveLength(2);
+    expect(stufeFuer(erinner[wKey(TAG, MA)])).toBe(3);
+  });
+
+  it("frontiere R10 · une Schicht STORNIERT sort du cycle : plus de demande, plus de ligne", async () => {
+    const w = woche({ tage: [[1, "Kaiserslautern Hbf", "07:00-15:00", MA, "Storniert"]] });
+    const e = weekEinsaetze(w)[0];
+    expect(e.wirk.zaehlt).toBe(false);
+    expect(e.unbestaetigt).toBeFalsy();
+    const map = await karte(w);
+    expect(map.has(e.id)).toBe(false);
+    expect(unbestaetigteZeilen(w, map, { jetzt: MONTAG })).toHaveLength(0);
+    expect(offeneVon(w, MA, map)).toHaveLength(0);
+    // …et le jour est NOMME comme inconfirmable, motif « zaehlt_nicht » (n192).
+    expect(nichtBestaetigbareTage(w, MA, map, { now: MONTAG, tagName: () => "Dienstag" }))
+      .toEqual([{ tag: 1, name: "Dienstag", grund: "zaehlt_nicht" }]);
+  });
+});
+
+// ------------------------------------------------------------
+//  A11 — L ARGENT : elle ne paie pas, elle DATE
+// ------------------------------------------------------------
+describe("R09 · A11 — les minutes que la confirmation ouvre", () => {
+  it("« rien ne se calcule a son nom » : zero minute tant que c'est rouge (l.167 (2))", async () => {
+    const w = woche();
+    expect(wochenBilanz(w, await karte(w)).minuten).toBe(0);
+  });
+
+  it("seul le VERT compte : pendeln et abgelehnt ne paient pas une minute", async () => {
+    const w = woche();
+    const e = weekEinsaetze(w)[0];
+    await schichtBestaetigen({ week: w, einsatz: e, name: MA, status: "pendeln",
+      drole: "mitarbeiter" });
+    expect(wochenBilanz(w, await karte(w)).minuten).toBe(0);
+    await schichtBestaetigen({ week: w, einsatz: e, name: MA, status: "abgelehnt",
+      grund: "krank", drole: "mitarbeiter" });
+    expect(wochenBilanz(w, await karte(w)).minuten).toBe(0);
+  });
+
+  it("la confirmation DATE : l'entree porte son horodatage, et il ouvre la porte", async () => {
+    const w = woche();
+    const e = weekEinsaetze(w)[0];
+    const avant = new Date().toISOString();
+    await schichtBestaetigen({ week: w, einsatz: e, name: MA, status: "bestaetigt",
+      drole: "mitarbeiter" });
+    const conf2 = await sGet(CONF2_KEY, {});
+    const eintrag = conf2[wKey(TAG, MA)].schichten[sKey(e)];
+    expect(eintrag.ts >= avant).toBe(true);
+    expect(eintrag.v).toBeTruthy();               // l'empreinte de la version confirmee
+    expect(eintrag.snap.u).toBe("07:00-15:00");
+  });
+
+  it("la TARDIVE (frontiere R1/R10) ne rattrape rien toute seule : la Schicht deplacee repasse orange", async () => {
+    const w = woche();
+    const e = weekEinsaetze(w)[0];
+    await schichtBestaetigen({ week: w, einsatz: e, name: MA, status: "bestaetigt",
+      drole: "mitarbeiter" });
+    expect(wochenBilanz(w, await karte(w)).minuten).toBe(450);
+    // La Disposition deplace l'horaire APRES la confirmation.
+    const w2 = woche({ tage: [[1, "Kaiserslautern Hbf", "09:00-17:00", MA, ""]] });
+    const map2 = await karte(w2);
+    expect(map2.get(weekEinsaetze(w2)[0].id).st).toBe("geaendert");
+    // …et les minutes ne comptent plus : le vert vaut a la VERSION confirmee.
+    expect(wochenBilanz(w2, map2).minuten).toBe(0);
+  });
+});
+
+// ------------------------------------------------------------
+//  A12 — LE TEMPS
+// ------------------------------------------------------------
+describe("R09 · A12 — la fin de Schicht, la fenetre de relance, la tardive", () => {
+  it("la fin de Schicht est l'heure REELLE, minuit franchi compris", () => {
+    const e = { tag: 1, von: "07:00", bis: "15:00" };
+    expect(schichtEnde(e, MONTAG.toISOString()).getHours()).toBe(15);
+    const nuit = { tag: 1, von: "22:00", bis: "06:00" };
+    const fin = schichtEnde(nuit, MONTAG.toISOString());
+    expect(fin.getDate()).toBe(7);                 // mercredi 07.10, pas mardi
+    expect(fin.getHours()).toBe(6);
+  });
+
+  it("le salarie repond lui-meme JUSQU'A la fin, pas apres — a la minute", () => {
+    const e = { tag: 1, von: "07:00", bis: "15:00" };
+    expect(selbstAntwortErlaubt(e, MONTAG.toISOString(), new Date(2026, 9, 6, 14, 59))).toBe(true);
+    expect(selbstAntwortErlaubt(e, MONTAG.toISOString(), new Date(2026, 9, 6, 15, 0))).toBe(true);
+    expect(selbstAntwortErlaubt(e, MONTAG.toISOString(), new Date(2026, 9, 6, 15, 1))).toBe(false);
+  });
+
+  it("la porte de la SEMAINE lit la meme heure depuis le SNAPSHOT — un seul juge", () => {
+    const snap = { d: "2026-10-06", u: "07:00-15:00", b: "Kaiserslautern Hbf" };
+    expect(schichtEndeAusSnap(snap).getHours()).toBe(15);
+    expect(rueckwirkendeFaellige([{ schichtKey: "b0:t1:p0", snap }],
+      new Date(2026, 9, 6, 14, 0))).toHaveLength(0);
+    expect(rueckwirkendeFaellige([{ schichtKey: "b0:t1:p0", snap }],
+      new Date(2026, 9, 6, 18, 0))).toHaveLength(1);
+  });
+
+  it("le compteur du bouton et l'acte ont le MEME juge : `faellige` tombe a zero apres l'heure", async () => {
+    const w = woche();
+    const map = await karte(w);
+    expect(faelligeVon(w, MA, map, new Date(2026, 9, 6, 9, 0))).toHaveLength(1);
+    expect(faelligeVon(w, MA, map, new Date(2026, 9, 6, 18, 0))).toHaveLength(0);
+    // …et le jour est NOMME, motif « vorbei » — le bouton ne dit plus (1) en silence.
+    expect(nichtBestaetigbareTage(w, MA, map,
+      { now: new Date(2026, 9, 6, 18, 0), tagName: () => "Dienstag" }))
+      .toEqual([{ tag: 1, name: "Dienstag", grund: "vorbei" }]);
+  });
+
+  it("la fenetre de relance a ses quatre bornes exactes, et un NaN ne dit pas « noch früh genug »", () => {
+    expect(RELANCE_REGELN_STANDARD).toEqual({ einfachAb: 96, prioritaerAb: 48, elAlarmAb: 24, ersatzAb: 8 });
+    expect(relanceStufe({ stundenBisStart: 120 }).stufe).toBe("keine");
+    expect(relanceStufe({ stundenBisStart: 96 }).stufe).toBe("einfach");
+    expect(relanceStufe({ stundenBisStart: 48 }).stufe).toBe("prioritaer");
+    expect(relanceStufe({ stundenBisStart: 24 }).stufe).toBe("el_alarm");
+    expect(relanceStufe({ stundenBisStart: 8 }).stufe).toBe("ersatz");
+    expect(relanceStufe({ stundenBisStart: NaN }).stufe).toBe("einfach");
+    expect(relanceStufe({ stundenBisStart: -1 }).text).toMatch(/Vergangenheit/);
+  });
+
+  it("la tardive laisse sa ligne au journal comme toute autre reponse", async () => {
+    const w = woche();
+    const e = weekEinsaetze(w)[0];
+    await schichtBestaetigen({ week: w, einsatz: e, name: MA, status: "bestaetigt",
+      stellvertretend: true, drole: "einsatzleiter", erfasstVon: "Sandra Keller",
+      grund: "nachtraeglich per Telefon", quelle: "telefon" });
+    const log = await verlaufListe("bestaetigung");
+    expect(log.some((l) => l.aktion === "schicht_bestaetigt" && l.details.quelle === "telefon"))
+      .toBe(true);
+  });
+});

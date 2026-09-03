@@ -118,27 +118,49 @@ describe("NACHSPIEL R18/A10 — la porte au bout du circuit, jouée et non lue",
     // `anwenden` est ce que fait VRAIMENT l'écran (SonstigeAntraegeBereich
     // l.37-44) : il tient la semaine et écrit le nom du collègue à la place
     // du demandeur, puis rend la main au magasin.
-    const u = await repo.tauschUmsetzen({ id: g.id, umgesetztVon: "Einsatzleitung",
-      anwenden: async (x) => {
-        const w = await planungRepository.readWeek(x.schichtRef.weekTag);
-        w.blocks[x.schichtRef.block].pers[0].perDay[x.schichtRef.tag].gemeldet = "BODO BEISPIEL";
-        await planungRepository.writeWeek(x.schichtRef.weekTag, w);
-      } });
-    return { antrag: u, week: await planungRepository.readWeek(TAG) };
+    // 03.09.2026 — la porte n°245 se rejoue ICI (vague de rejeu, R18/A10) :
+    // sur un jour annulé le geste est REFUSÉ, et `anwenden` n'est jamais
+    // appelé. On rend donc l'erreur au lieu de la laisser casser le circuit.
+    let fehler = null;
+    let u = null;
+    try {
+      u = await repo.tauschUmsetzen({ id: g.id, umgesetztVon: "Einsatzleitung",
+        anwenden: async (x) => {
+          const w = await planungRepository.readWeek(x.schichtRef.weekTag);
+          w.blocks[x.schichtRef.block].pers[0].perDay[x.schichtRef.tag].gemeldet = "BODO BEISPIEL";
+          await planungRepository.writeWeek(x.schichtRef.weekTag, w);
+        } });
+    } catch (e) { fehler = e; }
+    return { antrag: u, fehler, week: await planungRepository.readWeek(TAG) };
   }
 
-  it("① le circuit VA jusqu'au bout sur une Schicht annulée — aucune porte ne l'arrête", async () => {
-    // Le manque mécanique dénoncé est RÉEL et se joue : ni la décision ni
-    // l'inscription au plan ne relisent le statut du jour. On le fixe, parce
-    // que c'est la prémisse de tout ce qui suit.
-    const { antrag, week } = await circuitKomplett({ stornoVorEntscheid: true });
-    expect(antrag.status).toBe("umgesetzt");
+  // 03.09.2026 — ce `it` fixait la PRÉMISSE du refus du 02.09 : « aucune porte
+  // ne l'arrête ». La vague de rejeu a posé la porte au bout du circuit ; le
+  // même scénario, mot pour mot, s'arrête maintenant avec son motif.
+  it("① le circuit s'ARRÊTE sur une Schicht annulée — la porte est rejouée au bout", async () => {
+    const { antrag, fehler, week } = await circuitKomplett({ stornoVorEntscheid: true });
+    expect(antrag, "rien n'est rendu : le geste n'a pas eu lieu").toBe(null);
+    expect(String(fehler && fehler.message), "et le refus porte son motif")
+      .toMatch(/findet nicht statt/);
     expect(week.blocks[0].days[MI].status).toBe("Storniert");
-    expect(week.blocks[0].pers[0].perDay[MI].gemeldet).toBe("BODO BEISPIEL");
+    // `anwenden` n'a pas tourné : la case reste telle que la semaine l'a écrite.
+    expect(week.blocks[0].pers[0].perDay[MI].gemeldet).not.toBe("BODO BEISPIEL");
+    // 03.09.2026 (réparation R18 ①) — et l'Antrag ne DORT plus en
+    // « genehmigt » : le fait extérieur le fait tomber, avec son motif.
+    const nach = (await repo.uebersicht()).antraege[0];
+    expect(nach.status).toBe("entfallen");
+    expect(nach.entfallenGrund).toMatch(/findet nicht mehr statt/);
   });
 
-  it("① …mais la SORTIE dénoncée ne se produit pas : ni euro, ni minute, ni plan pour personne", async () => {
-    const { week } = await circuitKomplett({ stornoVorEntscheid: true });
+  it("① …et même écrite de force, la SORTIE dénoncée ne se produit pas : ni euro, ni minute, ni plan", async () => {
+    // La ceinture ET les bretelles : on écrit la case À LA MAIN sur le jour
+    // annulé — ce que le circuit refuse désormais de faire — et on demande à
+    // la chaîne de l'argent ce qu'elle en fait. La racine tient toujours.
+    await planungRepository.writeWeek(TAG, woche("Storniert"));
+    const roh = await planungRepository.readWeek(TAG);
+    roh.blocks[0].pers[0].perDay[MI].gemeldet = "BODO BEISPIEL";
+    await planungRepository.writeWeek(TAG, roh);
+    const week = await planungRepository.readWeek(TAG);
     // a) la paie : `computeWeek` (base zählend) est ce que lisent le Lohn et
     //    le Zahlen-Cockpit. Le mercredi n'y est pour personne.
     const C = computeWeek(week);

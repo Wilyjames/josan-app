@@ -1,0 +1,354 @@
+// ============================================================
+//  03.09.2026 · R06 — LA BATTERIE JOUEE EN MACHINE.
+//  A1 (les droits du lieu) · A4 (les declencheurs) · A10 (orphelins et
+//  cascades) · A14 (le poids) · A15 (les clauses du Wortlaut).
+//
+//  A1 EST LE TERRITOIRE. Le dossier le dit : « la matrice complete profils
+//  fois verbes fois modules, et pour chaque case VU, CLIQUABLE, PASSE AU
+//  RESEAU ». Les QUATRE VERBES de ce lieu, tels que la maison les a ecrits :
+//    VOIR    → `ansichtenVon(profil)`      (le menu)
+//    ECRIRE  → `darfSchreiben(domaine, profil)` (les 14 domaines reglables)
+//    LIRE LES CHIFFRES → `bilanzAbschnitte(profil)` (les 9 blocs)
+//    PARLER  → `ROLE_TOPICS[profil]`       (les 6 sujets de la messagerie)
+//  Les quatre se jouent ici pour LES QUATORZE PROFILS, plus les faux noms.
+//
+//  LE SENS DE LA MESURE (etalon n155) : ce que l ecran cache mais que la
+//  porte accepte est un defaut de securite. Le test qui compte est donc le
+//  NEGATIF — un profil que personne n a coche ne doit rien recevoir, nulle
+//  part, et surtout pas « par la bande » d un repli sur le Master.
+//
+//  Q06/Q41 (02-03.09) est la loi de ce banc : un profil INCONNU ouvre
+//  « konto » et n herite JAMAIS du menu master. La mesure se prouve DES DEUX
+//  COTES : l inconnu n a pas le menu master, ET le master l a toujours.
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import {
+  DISPO_ALLOW, DROLE_ORDER, DROLE_LABEL, DROLE_IC, DROLE_DESC, DROLE_START,
+  STATS_BASE, SCHREIB_BEREICHE, DARF_RECHTE_AENDERN, BILANZ_SECS, ROLE_TOPICS, TOPICS,
+  KEIN_PROFIL, KEIN_PROFIL_TEXT,
+  istProfil, ansichtenVon, startAnsicht, droleListe, bilanzAbschnitte,
+  schreibRollen, darfSchreiben, schreibRechteFehler, unentziehbar, istAdmin, themenVon,
+} from "../roles.js";
+
+const PROFILE = Object.keys(DISPO_ALLOW);
+const BEREICHE = Object.keys(SCHREIB_BEREICHE);
+/** Ce qui N EST PAS un profil, et que la vie apporte quand meme : un role
+ *  renomme (« controlling »), une espace collee depuis un tableau, un
+ *  heritage d Object, le repli de Q06/Q41, le vide. */
+const KEINE_PROFILE = [KEIN_PROFIL, "controlling", " unterkunft", "toString", "constructor",
+  "valueOf", "hasOwnProperty", "__proto__", "", null, undefined, 0, {}];
+
+// ------------------------------------------------------------
+//  A1 · LES DROITS DU LIEU — LA MATRICE ENTIERE, LES QUATRE VERBES
+// ------------------------------------------------------------
+describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () => {
+  it("aucune table du lieu n oublie un profil — un profil oublie tombe dans un repli que personne n a voulu", () => {
+    for (const p of PROFILE) {
+      expect(DROLE_LABEL[p], `label ${p}`).toBeTruthy();
+      expect(DROLE_IC[p], `icone ${p}`).toBeTruthy();
+      expect(DROLE_START[p], `accueil ${p}`).toBeTruthy();
+      expect(Array.isArray(BILANZ_SECS[p]), `bilanz ${p}`).toBe(true);
+      expect(Array.isArray(ROLE_TOPICS[p]), `themes ${p}`).toBe(true);
+      expect(ansichtenVon(p).length, `vues ${p}`).toBeGreaterThan(0);
+    }
+    // la fiche qu on lit AVANT de choisir : les treize metiers, pas l Administrator
+    expect(DROLE_ORDER.slice().sort()).toEqual(PROFILE.filter((p) => p !== "master").sort());
+    for (const p of DROLE_ORDER) expect(DROLE_DESC[p], `fiche ${p}`).toBeTruthy();
+  });
+
+  it("chaque icone est unique — l icone dit le metier, elle ne se partage pas", () => {
+    const ic = PROFILE.map((p) => DROLE_IC[p]);
+    expect(new Set(ic).size).toBe(ic.length);
+  });
+
+  it("l accueil de chaque profil est un ecran qu il a le DROIT de voir (n156)", () => {
+    for (const p of PROFILE) {
+      expect(ansichtenVon(p), `accueil ${p}`).toContain(startAnsicht(p));
+    }
+  });
+
+  it("le socle commun est chez TOUS (Wortlaut §8/§21) et `diagnose` n est QUE chez l Administrator (161)", () => {
+    for (const p of PROFILE) {
+      for (const v of STATS_BASE) expect(ansichtenVon(p), `${p} / ${v}`).toContain(v);
+      expect(ansichtenVon(p)).toContain("konto");
+    }
+    const sehenDiagnose = PROFILE.filter((p) => ansichtenVon(p).includes("diagnose"));
+    expect(sehenDiagnose).toEqual(["master"]);
+    expect(istAdmin("chefin")).toBe(true);           // 161 : voller Zugriff wie Master…
+    expect(ansichtenVon("chefin")).not.toContain("diagnose"); // …sauf la limite nommee
+  });
+
+  it("VERBE « ECRIRE » : les 14 domaines fois les 14 profils, case par case, sans une seule surprise", () => {
+    for (const b of BEREICHE) {
+      const erlaubt = SCHREIB_BEREICHE[b].standard;
+      expect(erlaubt, `${b} : l Administrator n est jamais absent`).toContain("master");
+      for (const p of PROFILE) {
+        expect(darfSchreiben(b, p), `${b} / ${p}`).toBe(erlaubt.includes(p));
+      }
+    }
+  });
+
+  it("Q06/Q41, des DEUX cotes : rien pour l inconnu, tout pour le master", () => {
+    for (const x of KEINE_PROFILE) {
+      expect(istProfil(x), `istProfil(${String(x)})`).toBe(false);
+      expect(ansichtenVon(x), `vues(${String(x)})`).toEqual([]);
+      expect(bilanzAbschnitte(x), `bilanz(${String(x)})`).toEqual([]);
+      expect(startAnsicht(x), `accueil(${String(x)})`).toBe("konto");
+      expect(istAdmin(x)).toBe(false);
+      for (const b of BEREICHE) expect(darfSchreiben(b, x), `${b}/${String(x)}`).toBe(false);
+    }
+    // l autre cote, au meme instant : le master a toujours son menu entier
+    expect(ansichtenVon("master")).toContain("diagnose");
+    expect(startAnsicht("master")).toBe("datencenter");
+    expect(bilanzAbschnitte("master")).toHaveLength(9);
+    expect(droleListe({ drole: "master" })).toEqual(["master"]);
+  });
+
+  it("ce que la porte accepte, l ecran le montre : nul ne peut ECRIRE un domaine sans en VOIR l ecran (n155, a l envers)", () => {
+    // Chaque domaine, avec les ecrans depuis lesquels son ecriture a lieu.
+    const TUER = {
+      plan: ["plan"], material: ["material", "plan"], fuhrpark: ["fzliste"],
+      bestaetigung: ["unbest"], durchfuehrung: ["durchfuehrung"],
+      nachtrag: ["projekte"], nachtrag_entscheiden: ["projekte"],
+      abschluss: ["monat"], buero: ["lohnmonat", "lohnauto"], kraftstoff: ["fuel"],
+      unterkunft: ["unterkunft"], fahrgemeinschaft: ["fahrgemeinschaft"],
+      kosten: ["statzuord", "kosten"], entscheidung: ["koord", "ueberwachung", "gfcockpit", "datencenter"],
+      // 03.09.2026, R21 (defaut ④) — LE QUINZIEME DOMAINE. `SCHREIB_BEREICHE`
+      // n'avait aucun domaine fichiers/Postfach : `darfSchreiben("dateien", …)`
+      // rendait `false` pour tous, master compris, et le seul garde du retrait
+      // a l'ecran etait `typeof updateWeek === "function"` — un mode
+      // d'affichage, pas un droit. Le domaine `dateien` existe depuis ce jour,
+      // avec EXACTEMENT les profils qui ecrivaient deja de fait (les listes
+      // DARF_LN/DARF_RECH/DARF_TANK/DARF_FOTO de BaustellenPostfach.jsx et les
+      // categories de datencenter/logic.js). Ses deux ecrans d'ecriture :
+      dateien: ["postfach", "datencenter"],
+    };
+    expect(Object.keys(TUER).sort()).toEqual(BEREICHE.slice().sort());
+    for (const b of BEREICHE) {
+      for (const p of SCHREIB_BEREICHE[b].standard) {
+        const vues = ansichtenVon(p);
+        expect(TUER[b].some((v) => vues.includes(v)), `${p} ecrit « ${b} » sans voir ${TUER[b].join("/")}`).toBe(true);
+      }
+    }
+  });
+
+  it("VERBE « PARLER » : aucun profil ne tombe dans le repli des six sujets, et le fil de PAIE reste a la paie", () => {
+    for (const p of PROFILE) {
+      for (const t of ROLE_TOPICS[p]) expect(Object.keys(TOPICS), `${p} / ${t}`).toContain(t);
+    }
+    const lesenLohn = PROFILE.filter((p) => ROLE_TOPICS[p].includes("lohn"));
+    expect(lesenLohn.sort()).toEqual(["chefin", "lohn", "master", "teamleiter"]);
+    expect(ROLE_TOPICS.unterkunft).not.toContain("lohn");
+    expect(ROLE_TOPICS.fahrgemeinschaft).not.toContain("lohn");
+  });
+
+  it("REPARE (03.09, R06/A1) — un nom que la matrice ignore ne recoit plus LES SIX SUJETS, fil de paie compris", () => {
+    // Avant : `ROLE_TOPICS[drole] || Object.keys(TOPICS)` (App.jsx l.1624)
+    // rendait les six sujets a un profil vide, renomme ou colle avec une
+    // espace — et une FONCTION d Object pour « toString ». La porte gardee
+    // `themenVon` pose la meme question que `ansichtenVon` et
+    // `bilanzAbschnitte` : un nom qui n est pas un profil ne recoit rien.
+    for (const x of KEINE_PROFILE) {
+      expect(themenVon(x), `themenVon(${String(x)})`).toEqual([]);
+      expect(Array.isArray(themenVon(x))).toBe(true);   // jamais une fonction d Object
+    }
+    expect(themenVon("toString")).toEqual([]);
+    expect(ROLE_TOPICS.toString, "le prototype repond encore : c est bien la porte qui garde").toBeTypeOf("function");
+    // les quatorze vrais profils gardent EXACTEMENT ce que le catalogue leur donne
+    for (const p of PROFILE) expect(themenVon(p), p).toEqual(ROLE_TOPICS[p]);
+    expect(themenVon("statistiker")).toEqual([]);       // zero sujet reste zero sujet
+  });
+});
+
+// ------------------------------------------------------------
+//  A4 · LES DECLENCHEURS — CHAQUE PROMESSE A SON MECANISME
+// ------------------------------------------------------------
+describe("A4 · les declencheurs de l ecran des roles", () => {
+  it("chaque domaine reglable porte son LIBELLE d ecran et sa liste standard : rien ne se regle a l aveugle", () => {
+    for (const b of BEREICHE) {
+      expect(SCHREIB_BEREICHE[b].label, `libelle ${b}`).toBeTruthy();
+      expect(Array.isArray(SCHREIB_BEREICHE[b].standard), `standard ${b}`).toBe(true);
+      expect(SCHREIB_BEREICHE[b].standard.every(istProfil), `standard ${b} : que de vrais profils`).toBe(true);
+    }
+  });
+
+  it("les trois profils qui CHANGENT les droits gardent le leur — mais seulement la ou le standard les porte deja (Q9)", () => {
+    expect(DARF_RECHTE_AENDERN).toEqual(["master", "chefin", "teamleiter"]);
+    for (const b of BEREICHE) {
+      const u = unentziehbar(b);
+      expect(u.every((r) => SCHREIB_BEREICHE[b].standard.includes(r)), b).toBe(true);
+      expect(u).toContain("master");
+      // proteger n est pas elargir : le teamleiter n est indecochable que la ou il ecrit deja
+      expect(u.includes("teamleiter")).toBe(SCHREIB_BEREICHE[b].standard.includes("teamleiter"));
+    }
+  });
+
+  it("le validateur refuse EXACTEMENT les trois saisies que l appliqueur ignorerait — pas une de plus", () => {
+    expect(schreibRechteFehler("gibtsnicht", ["master"])).toBe("Unbekannter Bereich");
+    expect(schreibRechteFehler("plan", null)).toBe("Rollenliste fehlt");
+    expect(schreibRechteFehler("plan", [])).toMatch(/Standard bleibt/);
+    expect(schreibRechteFehler("plan", ["controlling", "toString"])).toMatch(/Unbekannte Rolle/);
+    // une saisie valable passe
+    expect(schreibRechteFehler("plan", ["master", "chefin", "teamleiter", "material"])).toBeNull();
+  });
+
+  it("l ecran des roles APPELLE bien le validateur et la liste effective (le mecanisme n est pas orphelin)", () => {
+    const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+    for (const nom of ["schreibRechteFehler", "schreibRollen", "SCHREIB_BEREICHE", "DARF_RECHTE_AENDERN", "unentziehbar", "KEIN_PROFIL_TEXT"]) {
+      expect(APP, `${nom} n est appele nulle part`).toContain(nom);
+    }
+  });
+});
+
+// ------------------------------------------------------------
+//  A10 · ORPHELINS ET CASCADES
+// ------------------------------------------------------------
+describe("A10 · orphelins et cascades : le compte orphelin est NOMME, jamais silencieux", () => {
+  it("un compte qui porte un profil disparu ne se tait pas : il a un nom et un texte a montrer", () => {
+    const verwaist = droleListe({ drole: "controlling" });
+    expect(verwaist).toEqual([KEIN_PROFIL]);
+    expect(KEIN_PROFIL_TEXT.trim().length).toBeGreaterThan(10);
+    expect(startAnsicht(verwaist[0])).toBe("konto");   // l ecran qui ne montre les affaires de personne
+    expect(ansichtenVon(verwaist[0])).toEqual([]);
+  });
+
+  it("une surcharge qui nomme un profil disparu est REFUSEE en le NOMMANT — elle n est pas avalee en silence", () => {
+    const f = schreibRechteFehler("plan", ["master", "chefin", "teamleiter", "controlling"]);
+    expect(f).toMatch(/controlling/);
+    // et si elle etait deja en base (ecrite avant la disparition), l appliqueur ne
+    // donne pas le droit au fantome, et ne ferme la porte a personne
+    const eff = schreibRollen("plan", { plan: ["controlling"] });
+    expect(eff).toEqual(SCHREIB_BEREICHE.plan.standard);   // repli sur le standard, jamais « personne »
+    expect(darfSchreiben("plan", "controlling", { plan: ["controlling"] })).toBe(false);
+  });
+
+  it("retirer un droit dans un domaine ne cascade pas dans les autres — un domaine, une decision", () => {
+    const ov = { abschluss: ["master", "chefin"] };
+    expect(darfSchreiben("abschluss", "lohn", ov)).toBe(false);
+    expect(darfSchreiben("buero", "lohn", ov)).toBe(true);        // l autre domaine de la paie n a pas bouge
+    expect(darfSchreiben("durchfuehrung", "lohn", ov)).toBe(true);
+    expect(ansichtenVon("lohn")).toContain("loehne");             // ni le menu
+  });
+
+  it("un compte multi-profils qui perd UN profil garde les autres, sans passer par le repli", () => {
+    expect(droleListe({ droles: ["lohn", "controlling", "verwaltung"] })).toEqual(["lohn", "verwaltung"]);
+    expect(droleListe({ droles: ["controlling", "toString"] })).toEqual([KEIN_PROFIL]);
+    expect(droleListe({ droles: ["lohn", "lohn"] })).toEqual(["lohn"]);   // dedoublonne
+  });
+});
+
+// ------------------------------------------------------------
+//  A14 · LE POIDS — TREIZE PROFILS, SOIXANTE-NEUF COMPTES
+// ------------------------------------------------------------
+describe("A14 · le poids : la matrice s ouvre vite", () => {
+  it("soixante-neuf comptes fois quatorze profils fois quatorze domaines : la matrice entiere se calcule d un trait", () => {
+    const konten = Array.from({ length: 69 }, (_, i) => ({
+      email: `p${i}@josan.de`,
+      droles: [PROFILE[i % PROFILE.length], PROFILE[(i + 5) % PROFILE.length]],
+    }));
+    const t0 = Date.now();
+    let cases = 0;
+    for (const k of konten) {
+      for (const d of droleListe(k)) {
+        ansichtenVon(d); bilanzAbschnitte(d); startAnsicht(d);
+        for (const b of BEREICHE) { darfSchreiben(b, d); cases++; }
+      }
+    }
+    const ms = Date.now() - t0;
+    expect(cases).toBeGreaterThan(1900);
+    expect(ms, `la matrice entiere a pris ${ms} ms`).toBeLessThan(1000);
+  });
+
+  it("la liste standard sort en COPIE : mille lectures ne deforment pas la matrice de la maison", () => {
+    const a = schreibRollen("plan", null);
+    expect(a).not.toBe(SCHREIB_BEREICHE.plan.standard);
+    a.push("controlling"); a.sort();
+    for (let i = 0; i < 1000; i++) schreibRollen("plan", null).pop();
+    expect(schreibRollen("plan", null)).toEqual(["master", "chefin", "teamleiter", "einsatzleiter"]);
+    expect(darfSchreiben("plan", "controlling")).toBe(false);
+  });
+});
+
+// ------------------------------------------------------------
+//  A15 · SES CLAUSES DU WORTLAUT, UNE PAR UNE, VERBATIM A LA SOURCE
+// ------------------------------------------------------------
+describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
+  const WORTLAUT = readFileSync(new URL("../../../docs/ANFORDERUNGEN-WORTLAUT.md", import.meta.url), "utf8");
+  /** Le texte d une entree, lu VERBATIM a la source (loi 1bis : jamais resume). */
+  const eintrag = (n) => {
+    const i = WORTLAUT.indexOf(`[→ (${n})`);
+    expect(i, `entree ${n} introuvable`).toBeGreaterThan(-1);
+    return WORTLAUT.slice(i, WORTLAUT.indexOf("]", i) + 1);
+  };
+
+  it("(52) TOUS LES MODULES, TOUS LES ROLES — les onze roles cites y sont, et les trois que l entree ajoute aussi", () => {
+    const t = eintrag(52);
+    expect(t).toContain("TOUS LES MODULES, TOUS LES RÔLES DE L'APP");
+    for (const r of ["master", "chefin", "teamleiter", "einsatzleiter", "statistiker", "lohn", "kraftstoff", "fuhrpark", "verwaltung", "material", "lnb"]) {
+      expect(t, `(52) nomme ${r}`).toContain(r);
+      expect(istProfil(r), `${r} est un profil vivant`).toBe(true);
+    }
+    // « Statistiker, Unterkunft, Fahrgemeinschaft … Datencenter, Todos, Diagnose »
+    for (const m of ["Unterkunft", "Fahrgemeinschaft", "Datencenter", "Diagnose"]) expect(t).toContain(m);
+    expect(istProfil("unterkunft") && istProfil("fahrgemeinschaft") && istProfil("projektmanager")).toBe(true);
+    expect(PROFILE).toHaveLength(14);
+  });
+
+  it("(139) §14.2 — LA MATRICE TENAIT EN TROIS DOMAINES ; elle en porte quinze, tous reglables", () => {
+    const t = eintrag(139);
+    expect(t).toMatch(/TROIS DOMAINES/);
+    // 03.09.2026, R21 (defaut ④) : quatorze + `dateien`. La clause du Wortlaut
+    // ne compte pas les domaines, elle refuse qu'un droit vive en liste ecrite
+    // en dur au milieu d'un ecran — c'est exactement la dette que le
+    // quinzieme solde (BaustellenPostfach.jsx, datencenter/logic.js).
+    expect(BEREICHE.length).toBe(15);
+    for (const b of ["plan", "material", "fuhrpark"]) expect(BEREICHE).toContain(b);   // les trois d hier
+    // et les douze qui vivaient en listes ecrites en dur au milieu des ecrans
+    for (const b of ["bestaetigung", "durchfuehrung", "nachtrag", "nachtrag_entscheiden", "abschluss", "buero", "kraftstoff", "unterkunft", "fahrgemeinschaft", "kosten", "entscheidung", "dateien"]) {
+      expect(BEREICHE).toContain(b);
+    }
+  });
+
+  it("(161) LA GESCHAEFTSFUEHRUNG A VRAIMENT « VOLLER ZUGRIFF (WIE MASTER) » — et la limite nommee tient", () => {
+    const t = eintrag(161);
+    // le texte source se lit VERBATIM — la phrase y est coupee par le retour
+    // a la ligne de l entree ; on la lit telle qu elle est ecrite.
+    expect(t).toContain("voller Zugriff (wie\n   Master)");
+    expect(t).toContain("`diagnose` reste réservé à l'Administrator");
+    expect(DROLE_DESC.chefin).toBe("voller Zugriff (wie Master)");
+    expect(istAdmin("chefin")).toBe(true);
+    // la promesse mesuree : la GF a tout le menu du master, sauf `diagnose`
+    const fehlt = DISPO_ALLOW.master.filter((v) => !DISPO_ALLOW.chefin.includes(v));
+    expect(fehlt).toEqual(["diagnose"]);
+    // et rien de plus que le master
+    expect(DISPO_ALLOW.chefin.filter((v) => !DISPO_ALLOW.master.includes(v))).toEqual([]);
+  });
+
+  it("(162) LA MITARBEITER-ANSICHT REGARDE — la regle est ecrite, et le mot qui dit pourquoi existe", async () => {
+    const t = eintrag(162);
+    expect(t).toContain("la vue empruntée est une vue de LECTURE");
+    expect(t).toContain("Aucun contrôle\n   n'y écrit un fait au nom du salarié");
+    const R = await import("../roles.js");
+    expect(R.maAnsichtSchreibrecht(true).darfSchreiben).toBe(false);
+    expect(R.MA_ANSICHT_SPERRWORT.trim().length).toBeGreaterThan(10);
+    expect(R.maAnsichtAustritt(true).art).toBe("zurueck");     // n297 : la sortie dit son acte
+    expect(R.maAnsichtAustritt(false).art).toBe("abmelden");
+  });
+
+  it("(83) L AUDIT SE FAIT PAR PROFIL — les quatorze profils sont auditables un par un, chacun avec sa reponse", () => {
+    const t = eintrag(83);
+    expect(t).toContain("L'AUDIT SE FAIT PAR PROFIL");
+    const audit = PROFILE.map((p) => ({
+      profil: p, vues: ansichtenVon(p).length,
+      schreibt: BEREICHE.filter((b) => darfSchreiben(b, p)).length,
+      bilanz: bilanzAbschnitte(p).length, themen: ROLE_TOPICS[p].length,
+    }));
+    expect(audit).toHaveLength(14);
+    for (const a of audit) expect(a.vues, a.profil).toBeGreaterThan(0);
+    // l Administrator ecrit partout ; personne d autre
+    // (03.09.2026, R21 : quinze domaines depuis l entree de `dateien`.)
+    expect(audit.find((a) => a.profil === "master").schreibt).toBe(15);
+    expect(audit.filter((a) => a.schreibt === 15).map((a) => a.profil)).toEqual(["master", "chefin"]);
+  });
+});

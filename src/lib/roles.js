@@ -620,6 +620,29 @@ export const TOPIC_C={allgemein:"#31598A",problem:"#8B1E1E",lohn:"#8F7434",kraft
 export const ROLE_TOPICS={master:Object.keys(TOPICS),chefin:Object.keys(TOPICS),teamleiter:Object.keys(TOPICS),
  einsatzleiter:["allgemein","problem"],unterkunft:["allgemein","problem"],fahrgemeinschaft:["allgemein","problem"],
  lohn:["lohn"],kraftstoff:["kraftstoff"],fuhrpark:["allgemein","problem"],verwaltung:["allgemein","problem"],material:["material"],statistiker:[],lnb:["ln"],projektmanager:["allgemein","problem"]};
+// ------------------------------------------------------------
+//  03.09.2026 · R06/A1 — LE DERNIER REPLI QUI DONNAIT TOUT A UN INCONNU.
+//
+//  Les deux autres tables du lieu ont recu leur porte gardee : `ansichtenVon`
+//  (Q06/Q41, le menu) et `bilanzAbschnitte` (03.09, les neuf blocs). Toutes
+//  deux posent la MEME question — `istProfil(drole)` — et rendent RIEN a un
+//  nom que la matrice ignore. Le catalogue des sujets, lui, se lisait encore
+//  a nu : `ROLE_TOPICS[drole] || Object.keys(TOPICS)` (App.jsx l.1624), donc
+//   · un profil vide, renomme (« controlling »), ou porteur d une espace
+//     collee depuis un tableau recevait LES SIX SUJETS — dont `lohn`, le fil
+//     de PAIE de chaque salarie, que onze profils sur quatorze n ont pas ;
+//   · `ROLE_TOPICS["toString"]` rendait une FONCTION d Object (le meme
+//     heritage que le grave du 02.09) : `topics.map(...)` cassait l ecran.
+//  Le repli des six sujets garde son sens la ou il est ne (n°51 : un role
+//  connu mais sans ligne au catalogue) ; ce qui change, c est qu un nom qui
+//  N EST PAS un profil n atteint plus ce repli. Meme doctrine, meme forme,
+//  meme phrase : un nom que la matrice ignore ne recoit jamais le plus large
+//  des droits.
+// ------------------------------------------------------------
+/** Les sujets de messagerie d un profil — [] pour tout ce qui n en est pas
+ *  un (profil vide, renomme, espace collee, heritage d Object). */
+export function themenVon(drole){
+  return istProfil(drole)&&Array.isArray(ROLE_TOPICS[drole])?ROLE_TOPICS[drole]:[];}
 export const msgTopic=(m)=>(m&&m.topic)||"allgemein";
 
 // ------------------------------------------------------------
@@ -701,6 +724,34 @@ export const SCHREIB_BEREICHE = {
   // tient les contrats, le Fuhrpark connaît les voitures.
   unterkunft: { label: "Unterkunft", standard: ["master", "chefin", "einsatzleiter", "verwaltung", "unterkunft"] },
   fahrgemeinschaft: { label: "Fahrgemeinschaften", standard: ["master", "chefin", "einsatzleiter", "fuhrpark", "fahrgemeinschaft"] },
+  // ------------------------------------------------------------
+  //  03.09.2026, R21 (défaut ④) — LES FICHIERS ET LE POSTFACH ENTRENT DANS
+  //  LA MATRICE.
+  //
+  //  CE QUI ÉTAIT MESURÉ (banc A1 · « le Postfach n'a AUCUN domaine ») :
+  //  quatorze domaines, aucun ne couvrait les fichiers ni le
+  //  Baustellen-Postfach — alors que c'est la porte par laquelle une photo de
+  //  chantier SE SUPPRIME. `darfSchreiben("dateien", …)` rendait donc `false`
+  //  pour tout le monde, master compris : le droit n'était pas seulement mal
+  //  réglé, il était INEXPRIMABLE. Le seul garde de l'écran était
+  //  `typeof updateWeek === "function"` — un mode d'affichage, pas un droit.
+  //
+  //  LA LISTE EST UNE MESURE, PAS UN ARBITRAGE. Elle réunit EXACTEMENT les
+  //  profils qui écrivent aujourd'hui de fait, relevés à la source :
+  //   · BaustellenPostfach.jsx — DARF_LN / DARF_RECH (master, chefin,
+  //     teamleiter, lnb), DARF_TANK (+ kraftstoff), DARF_FOTO (+ einsatzleiter) ;
+  //   · datencenter/logic.js — les catégories qui posent un statut par
+  //     `dateienRepository.statusSetzen` : lnb, kraftstoff, fuhrpark,
+  //     verwaltung, lohn, einsatzleiter.
+  //  Personne ne gagne ni ne perd un droit ce jour ; ce qui change, c'est que
+  //  le droit devient LISIBLE et RÉGLABLE — comme les quatorze autres.
+  //  `unentziehbar("dateien")` protège du coup master + chefin + teamleiter (Q9).
+  //  Les cinq profils qui VOIENT le Postfach sans y écrire aujourd'hui
+  //  (statistiker, material, projektmanager, unterkunft, fahrgemeinschaft)
+  //  n'y entrent pas : la Geschäftsführung peut les ajouter d'un clic.
+  // ------------------------------------------------------------
+  dateien: { label: "Dateien & Postfach",
+    standard: ["master", "chefin", "teamleiter", "einsatzleiter", "lnb", "kraftstoff", "fuhrpark", "verwaltung", "lohn"] },
   kosten: { label: "Kosten-Zuordnung", standard: ["master", "chefin", "statistiker"] },
   entscheidung: { label: "Entscheidungen umsetzen", standard: ["master", "chefin", "teamleiter"] },
 };

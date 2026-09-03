@@ -373,12 +373,31 @@ const kv = {
     const fehler = zielFehler(z);
     if (fehler) throw new Error(fehler);
     const S = norm(await sGet(KOORD_KEY, null));
+    const alt = z.id && S.ziele.find((x) => x.id === z.id);
+    // 03.09.2026 — VAGUE DE REJEU (R20, A2/A12) : `zielSpeichern` n'avait pas
+    // le repli que `todoSpeichern` a reçu. `status: z.status || "offen"` et
+    // `rolle: z.rolle || null` ÉCRASAIENT l'existant : un objectif ATTEINT
+    // redevenait « offen » — et perdait son rôle — dès qu'on corrigeait son
+    // titre. Le passé se réécrivait sans qu'aucun homme ait dit que
+    // l'objectif était manqué, et `zielFortschritt` reculait tout seul.
+    // Même règle que pour les Aufgaben : ce que l'appelant ne NOMME pas
+    // (undefined) est conservé ; ce qu'il met explicitement à null/"" est
+    // bien effacé. Un statut hors catalogue est refusé ici comme au geste
+    // `zielStatus` — la porte d'écriture ne doit pas être plus permissive
+    // que la porte de jugement.
+    if (z.status !== undefined && z.status !== null && z.status !== ""
+        && !ZIEL_STATUS.includes(z.status)) throw new Error("Unbekannter Status");
+    const uebernehmen = (feld, standard) =>
+      (z[feld] !== undefined
+        ? (z[feld] || standard)
+        : (alt && alt[feld] != null ? alt[feld] : standard));
     const felder = {
       periode: z.periode, datum: z.datum, titel: clean(z.titel),
-      beschreibung: clean(z.beschreibung) || null,
-      rolle: z.rolle || null, status: z.status || "offen",
+      beschreibung: z.beschreibung !== undefined
+        ? (clean(z.beschreibung) || null)
+        : ((alt && alt.beschreibung) || null),
+      rolle: uebernehmen("rolle", null), status: uebernehmen("status", "offen"),
     };
-    const alt = z.id && S.ziele.find((x) => x.id === z.id);
     const neu = alt ? { ...alt, ...felder } : { id: z.id || uid(), ...felder, createdAt: jetzt() };
     await sSet(KOORD_KEY, {
       ...S,

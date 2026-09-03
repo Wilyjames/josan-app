@@ -176,6 +176,28 @@ export async function sammleBackup() {
   for (const tag of (index || [])) {
     keys["plan:week:" + tag] = await sGet("plan:week:" + tag, null);
   }
+  // 03.09.2026, agents (R26 · transversal CONCURRENCE) — LA PHOTO PROMETTAIT
+  //  DES SEMAINES QU'ELLE NE PORTAIT PAS. L'index est lu d'abord, les semaines
+  //  ensuite : entre les deux, un AUTRE écrivain peut supprimer une semaine
+  //  (`plan:week:KW40` → null) sans que cette lecture-ci relise l'index. La
+  //  photo partait alors avec `plan:index = ["KW33","KW40"]` et
+  //  `keys["plan:week:KW40"] = null` — et la restauration écrivait l'index
+  //  SANS écrire la semaine (une valeur nulle hors de BACKUP_KEYS n'est pas
+  //  écrite) : le monde rendu portait une référence morte, exactement ce que
+  //  la loi du territoire interdit (« les blobs avant les index »). Le même
+  //  soin existait déjà pour `file:` et `chat:konv:` (l'index y garde ses
+  //  entrées mortes mais les blobs ne sont pas inventés) ; ici l'index EST
+  //  restauré, donc il doit être vrai. Mesuré : banc
+  //  `agenten-axe-r26-a1a15-die-batterie-des-reviers.test.js` ㉓.
+  //  Ce que la garde ne fait PAS : deviner. Une semaine absente au moment de
+  //  la photo n'est pas dans la photo — l'index dit la même chose.
+  if (Array.isArray(index)) {
+    const echt = index.filter((tag) => keys["plan:week:" + tag] != null);
+    if (echt.length !== index.length) {
+      keys["plan:index"] = echt;
+      for (const tag of index) if (keys["plan:week:" + tag] == null) delete keys["plan:week:" + tag];
+    }
+  }
   // Tous les sidecars — BACKUP_KEYS, pas STATE_KEYS : la portée d'une
   // sauvegarde est plus large que celle d'un reset (voir ZUSATZ_BACKUP_KEYS).
   for (const k of BACKUP_KEYS) keys[k] = await sGet(k, null);
@@ -219,7 +241,8 @@ export async function sammleBackup() {
     // et le reset de septembre aurait pu être défait par un fichier de test.
     welt: aktuelleWelt(),
     erstelltAm: new Date().toISOString(),
-    wochen: (index || []).length,
+    // le compte annoncé est celui des semaines RÉELLEMENT emportées (ci-dessus)
+    wochen: (keys["plan:index"] || []).length,
     schluessel: nichtLeer.length,
     keys,
   };
@@ -462,6 +485,73 @@ export async function adminProtokolleLoeschen({ wer, grund } = {}) {
   return { geloescht: true, eintrag };
 }
 
+const istKlarObjekt = (v) => v != null && typeof v === "object" && !Array.isArray(v);
+
+// ============================================================
+//  03.09.2026, agents (R26 · A5 « les bords » / transversal INTÉGRITÉ) —
+//  LA PORTE NE REGARDAIT QUE L'ENVELOPPE, JAMAIS LA FORME DU CONTENU.
+//
+//  Ce qui est complété : `backupPruefen` vérifiait `app`, `typ`, `version`,
+//  `welt` et que `keys` soit un objet — puis `backupWiederherstellen`
+//  écrivait CHAQUE valeur de `keys` VERBATIM dans le KV. Une photo fabriquée
+//  à la main, portant le bon numéro de version, installait donc n'importe
+//  quoi sous n'importe quelle clé : `state:verwaltung = "kaputt"`,
+//  `state:verwaltung.urlaubKonto = []`, `plan:index = {}`.
+//
+//  MESURÉ sur le banc (`agenten-axe-r26-a5-form-der-photo.test.js`) : après
+//  une telle restauration, `sGet("state:verwaltung")` rendait la chaîne, et
+//  le premier lecteur de l'app (`s.maDokumente.filter(...)`,
+//  `Object.entries(s.urlaubKonto)`) casse au boot suivant — écran blanc,
+//  et le toast avait déjà dit « ✓ Wiederhergestellt ».
+//
+//  LA GARDE : la maison connaît déjà la FORME VIDE de chacune de ses clés
+//  (`RESET_DEFAULTS`, écrit pour la même raison : « ne jamais enregistrer
+//  `null` — plusieurs vues font .filter/.map »). On s'en sert comme d'un
+//  gabarit : là où la maison attend une LISTE, la photo doit porter une
+//  liste ; là où elle attend un OBJET, un objet — au premier niveau et au
+//  second (les magasins mixtes : `urlaubKonto`, `maDokumente`, `fahrzeuge`…).
+//  Ce que la garde NE fait PAS : juger les VALEURS. Un `anspruch: 9999` est
+//  une donnée d'entreprise, pas une forme — le refuser serait retirer à
+//  l'administrateur le droit de restaurer sa propre photo.
+//  Les clés hors gabarit (blobs `file:`/`chat:konv:`/`foto:`, les
+//  `ZUSATZ_BACKUP_KEYS` dont la maison n'écrit pas de forme vide) passent :
+//  on ne refuse jamais sur une forme qu'on n'a pas écrite quelque part.
+// ============================================================
+/** La forme attendue d'une clé du KV, d'après le gabarit des formes vides.
+ *  Rend "liste", "objekt" ou null (forme inconnue de la maison). */
+export function erwarteteForm(k) {
+  if (k === "plan:index" || k === "state:chatindex" || k === "state:fileindex") return "liste";
+  if (k === "app:stammdaten" || k === "app:ui" || k.startsWith("plan:week:")) return "objekt";
+  if (Object.prototype.hasOwnProperty.call(RESET_DEFAULTS, k))
+    return Array.isArray(RESET_DEFAULTS[k]) ? "liste" : "objekt";
+  return null;
+}
+
+/** Le premier défaut de FORME d'une photo, dit en clair — ou null. */
+export function backupFormFehler(keys) {
+  const nenn = (f) => (f === "liste" ? "Liste" : "Objekt");
+  for (const [k, v] of Object.entries(keys || {})) {
+    if (v == null) continue;                       // absent de la photo : traité ailleurs
+    const form = erwarteteForm(k);
+    if (!form) continue;
+    const ok = form === "liste" ? Array.isArray(v) : istKlarObjekt(v);
+    if (!ok) return `Backup beschädigt: „${k}“ hat die falsche Form (erwartet: ${nenn(form)}).`;
+    // Second niveau — les magasins mixtes, ceux dont un champ porte une
+    // liste ou un objet que les écrans parcourent directement.
+    const gabarit = RESET_DEFAULTS[k];
+    if (form !== "objekt" || !istKlarObjekt(gabarit)) continue;
+    for (const [feld, leer] of Object.entries(gabarit)) {
+      const soll = Array.isArray(leer) ? "liste" : (istKlarObjekt(leer) ? "objekt" : null);
+      if (!soll) continue;                         // champ scalaire du gabarit : pas de forme à tenir
+      const w = v[feld];
+      if (w == null) continue;                     // champ absent : la vue retombe sur sa forme vide
+      const okF = soll === "liste" ? Array.isArray(w) : istKlarObjekt(w);
+      if (!okF) return `Backup beschädigt: „${k}.${feld}“ hat die falsche Form (erwartet: ${nenn(soll)}).`;
+    }
+  }
+  return null;
+}
+
 /** Valide qu'un objet est bien un backup Josan exploitable. */
 export function backupPruefen(obj) {
   if (!obj || typeof obj !== "object") return "Ungültige Datei (kein JSON-Objekt).";
@@ -475,6 +565,9 @@ export function backupPruefen(obj) {
   // Q43 (02.09) : une photo de la DÉMO ne rentre pas dans le réel.
   if (obj.welt === "demo" && aktuelleWelt() !== "demo")
     return "Diese Sicherung stammt aus der DEMO — sie darf nicht in die echte Welt zurück.";
+  // 03.09.2026, agents (R26 · A5) : …et la FORME de ce que la photo porte.
+  const formFehler = backupFormFehler(obj.keys);
+  if (formFehler) return formFehler;
   return null;
 }
 

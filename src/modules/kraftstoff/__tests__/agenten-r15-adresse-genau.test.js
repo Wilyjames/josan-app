@@ -55,8 +55,17 @@ describe("R15 · le socle de la mesure (la clause et sa serrure)", () => {
     const src = lies("src", "modules", "kraftstoff", "logic.js");
     expect(src, "le test avec virgule, tel qu il est ecrit")
       .toMatch(/teile\.length >= 2 && \/\[A-Za-z[^/]*\]\/\.test\(teile\[0\]\)/);
-    expect(src, "et le message qui promet Strasse + Ort")
-      .toMatch(/Startadresse muss genau sein: Stra[ßs]{1,2}e \+ Ort/);
+    // 03.09 (17 h 30) : chaine refondue en parties fixes traduisibles. Le
+    // message ne vit plus comme un bloc allemand : il s ASSEMBLE de deux clefs
+    // de `tt()` avec le meme resultat, au caractere. On mesure donc les deux
+    // clefs dans la source ET la phrase rendue par le GESTE.
+    expect(src, "la partie fixe de tete est une clef")
+      .toMatch(/tt\("Startadresse muss genau sein"\)/);
+    expect(src, "et « Strasse + Ort » en est une autre, reutilisable")
+      .toMatch(/tt\("Stra[ßs]{1,2}e \+ Ort"\)/);
+    expect(schrittFehler(2, { startAdresse: "Mannheim, Deutschland" }),
+      "et le message qui promet Strasse + Ort, rendu au caractere")
+      .toMatch(/^Startadresse muss genau sein: Stra[ßs]{1,2}e \+ Ort/);
   });
 });
 

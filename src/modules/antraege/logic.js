@@ -33,8 +33,17 @@ export const ANTRAG_TYP = ["tausch", "vorschuss"];
 // l'échange dans le plan. `ANTRAG_UEBERGANG` le connaît (`genehmigt →
 // umgesetzt`), `repository.tauschUmsetzen` l'ÉCRIT, la timeline le nomme —
 // seul ce catalogue l'ignorait.
+// 03.09.2026 — `entfallen` : LA FIN QUI N'EST NI UN OUI NI UN NON.
+// « La Schicht annulée pendant l'examen BLOQUE le Tausch au lieu de le METTRE
+// À JOUR » (R18/A10, mesuré le 03.09). Le refus au bout du circuit laissait la
+// demande dormir en « genehmigt » : personne n'était prévenu, et le badge du
+// décideur la comptait encore comme un travail à faire. Un fait extérieur
+// (la Schicht n'a plus lieu, la case a déjà été échangée, le Mitarbeiter est
+// parti) n'est ni une décision de refus — `abgelehnt` mentirait sur QUI a
+// tranché — ni un statut ouvert. Il lui fallait son mot : `entfallen`,
+// terminal, toujours porteur d'un motif.
 export const ANTRAG_STATUS = ["beantragt", "kollege", "pruefung", "rueckfrage",
-  "genehmigt", "abgelehnt", "abgezogen", "umgesetzt"];
+  "genehmigt", "abgelehnt", "abgezogen", "umgesetzt", "entfallen"];
 
 // ------------------------------------------------------------
 //  n°69 (11.08) — « OFFEN » VOULAIT DIRE « PAS ENCORE DÉCIDÉ ».
@@ -61,6 +70,10 @@ export const ANTRAG_ERLEDIGT = [
   "abgelehnt",   // décidé — non
   "abgezogen",   // le Vorschuss est retenu sur le salaire
   "umgesetzt",   // le Tausch est inscrit dans le plan
+  // 03.09.2026 — la demande est tombée d'elle-même : la Schicht n'a plus lieu,
+  // la case a déjà été échangée, ou le Mitarbeiter est parti. Personne
+  // n'attend plus un geste : elle est CLOSE, et son motif est écrit.
+  "entfallen",
 ];
 
 /** Une demande attend-elle encore un geste ? */
@@ -177,6 +190,14 @@ export function statusInfo(status) {
     // donc qu'une chose FAITE restait à faire. Le mot est celui de la timeline,
     // pour qu'un seul état ne porte jamais deux noms selon l'écran.
     case "umgesetzt": return { label: "Im Plan getauscht", farbe: "gruen" };
+    // 03.09.2026 : la fin qui n'a été décidée par personne. Elle porte son
+    // motif (`entfallenGrund`) partout où elle s'affiche — sans lui, le
+    // Mitarbeiter lirait « entfallen » sans savoir pourquoi.
+    // Le mot est celui de la timeline (`ANTRAG_TIMELINE_WORT.entfallen`), pour
+    // qu'un seul état ne porte jamais deux noms selon l'écran — et parce que
+    // « Entfallen » a DÉJÀ ses cinq traductions dans la maison : le Mitarbeiter
+    // ne lit pas un statut allemand dans sa langue.
+    case "entfallen": return { label: "Entfallen", farbe: "grau" };
     case "beantragt":
     default:          return { label: "beantragt", farbe: "orange" };
   }

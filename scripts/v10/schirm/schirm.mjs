@@ -91,7 +91,11 @@ import { nimmWennFrei, gib } from "../moteur/schleuse.mjs";
 // donne sont le MEME fait vu de deux cotes ; ils se disent une fois, dans
 // logik.mjs, et la ronde derive le sien du nombre de sondes de proben/.
 import { RONDE_A_TAKT_MIN, SCHIRM_ECLUSE_WARTEN_MIN } from "../moteur/logik.mjs";
-import { chromePfad, serveurLocal, sitzungAmSchirm, sitzungBefund, speicherSchluessel, konsoleSortieren, RAHMEN_KONSOLE_ERWARTET } from "../gemeinsam.mjs";
+import { chromePfad, serveurLocal, sitzungAmSchirm, sitzungBefund, speicherSchluessel, konsoleSortieren, RAHMEN_KONSOLE_ERWARTET, couloirKarteLesen, anmeldungImFensterErlaubt } from "../gemeinsam.mjs";
+// K-1715 §2 : le geste de connexion et la question « le coffre est-il
+// pose ? » vivent dans le module du coffre, jamais ici (le secret ne
+// traverse aucun autre fichier — n°379, Wortlaut 181).
+import { anmeldenImFenster, coffreVorhanden } from "../oeil/anmeldung-im-fenster.mjs";
 
 // K-0395 : 90 s — au-dessus des 46-50 s mesures sous charge, et tres en dessous
 // du plafond que l'appelant nous donne (schirmPlafondMin, logik.mjs : il compte
@@ -243,6 +247,22 @@ const ladungenZaehlen = (page, compte) => {
 // orphelin ET l'ecluse tenue jusqu'a la sortie du processus (03.09).
 let navigateur = null;
 
+// ============================================================
+//  03.09.2026 (soir) — CES TROIS-LA VIVAIENT DANS LE `try`, ET LE
+//  VERDICT LES LISAIT DEHORS.
+//  `let sitzungLebt / sprungGrund / ohneMessung` etaient declares au
+//  corps du try (bloc), et relus a la fin du fichier, HORS du bloc :
+//  `if (ohneMessung && rapport.verdict === "VERT")` levait donc une
+//  ReferenceError apres le `finally` — le rapport n'etait plus ecrit, le
+//  verdict SANS MESURE de K-1713 n'atteignait jamais le disque, et
+//  l'appelant relisait le rapport du lauf PRECEDENT (K-0087, encore).
+//  Une variable que deux etages lisent se declare a l'etage qui les
+//  contient tous les deux.
+// ============================================================
+let sitzungLebt = false;
+let sprungGrund = null;
+let ohneMessung = false;
+
 try {
   if (drapeau("--serveur") && !PROD) serveur = await serveurLocal(repo, BASE);
 
@@ -308,12 +328,14 @@ try {
   //  `ohneMessung` porte l'autre moitie : un lauf qui n'a PAS PU mesurer
   //  ne rend pas un vert, il rend SANS MESURE (exit 2).
   // ============================================================
-  let sitzungLebt = false;
-  let sprungGrund = null;
-  let ohneMessung = false;
   if (PROFIL) {
     let schirm = { lebt: false, zustand: "unlesbar", grund: "profil illisible (la page n'a pas repondu)", sekunden: 0 };
     let befund = { lebt: false, motif: "jeton non relu (la page n'a pas repondu)" };
+    // K-1715 §2 : ce que ce profil EST (couloir ou maitre), et ce que
+    // l'instrument s'est autorise a faire. Declares ici pour que le
+    // rapport les porte meme quand la page de garde a jete.
+    let karte = { karte: null, befund: "carte de couloir non lue (la page n'a pas repondu)" };
+    let anmeldung = { ja: false, versucht: false, grund: "la page de garde n'a pas pu etre lue : rien n'a ete tente" };
     const sonde = await navigateur.newPage();
     sonde.setDefaultNavigationTimeout(NAVIGATION_PLAFOND_MS);   // K-0395
     // 03.09 — LA PAGE DE GARDE CHARGE L'APP, ELLE AUSSI. L'oublier ferait
@@ -330,6 +352,76 @@ try {
       // de la PATIENCE (l'app met > 40 s a se poser en production, K-1714)
       // et du droit de conclure a une absence.
       schirm = await sitzungAmSchirm(sonde, { jetonLebt: !!befund.lebt, jetonMotif: befund.motif });
+
+      // ============================================================
+      //  03.09.2026 (soir) — K-1715 §2 · UN COULOIR SE FAIT SA PROPRE
+      //  SESSION, DANS LA FENETRE OU IL MESURE.
+      //
+      //  Depuis §1, la serie fabrique les couloirs du pool avec
+      //  --ohne-sitzung : le maitre de Wilfrid n'est plus copie, donc
+      //  plus jamais deconnecte par la rotation du refresh token. Le
+      //  mesureur arrive alors DEVANT LE FORMULAIRE — un fait honnete,
+      //  mais qui ferait sauter toutes les sondes « sitzung » et
+      //  rendrait SANS MESURE a chaque tour.
+      //
+      //  Il se connecte donc lui-meme, ici, par le coffre DPAPI (n°379,
+      //  Wortlaut 181 / Q19b) : dans CETTE fenetre, sur CE profil. La
+      //  session qui nait ainsi a sa PROPRE famille de refresh token —
+      //  elle ne fait tourner ni celle du maitre ni celle d'un autre
+      //  mesureur.
+      //
+      //  QUI Y A DROIT est tranche par une fonction PURE et testee
+      //  (gemeinsam.mjs, anmeldungImFensterErlaubt) : jamais le profil
+      //  MAITRE (il ne porte pas de carte de couloir : sa connexion
+      //  reste le geste de Wilfrid), jamais un couloir qui porte deja
+      //  une copie de session, jamais sans coffre. Et un echec ne
+      //  devient PAS un vert : il devient SANS MESURE, avec le motif que
+      //  le geste a rendu.
+      // ============================================================
+      karte = couloirKarteLesen(PROFIL);
+      const coffre = coffreVorhanden();
+      anmeldung = anmeldungImFensterErlaubt({
+        profil: PROFIL, zustand: schirm.zustand, karte: karte.karte,
+        coffre: coffre.da, coffrePfad: coffre.datei,
+      });
+      anmeldung.karte = karte.befund;
+      if (anmeldung.ja) {
+        console.log(`  profil : connexion DANS LA FENETRE (coffre) — ${anmeldung.grund}`);
+        const geste = await anmeldenImFenster(sonde, { sekunden: 20 });
+        anmeldung.versucht = true;
+        anmeldung.geste = geste.geste;
+        anmeldung.ergebnis = { lebt: geste.lebt, zustand: geste.zustand, grund: geste.grund, sekunden: geste.sekunden };
+        if (geste.lebt) {
+          // On RELIT la page de garde : c'est l'ecran, jamais le retour du
+          // geste, qui dit ce que les sondes vont rencontrer (n°379).
+          schirm = await sitzungAmSchirm(sonde, {
+            jetonLebt: true,
+            jetonMotif: "session nee dans la fenetre par le coffre (K-1715 §2)",
+          });
+          console.log(`  profil : apres connexion, l'ecran dit « ${schirm.zustand} » — ${schirm.grund || ""}`);
+        } else {
+          schirm = {
+            ...schirm, lebt: false, ohneMessung: true,
+            sprungGrund: "SANS MESURE : le couloir part sans session (K-1715 §1) et la connexion dans la fenetre "
+              + `par le coffre n'a PAS abouti — ${geste.grund}. Aucun vert ne se rend sur ce lauf.`,
+          };
+        }
+      } else if (anmeldung.code === "kein_coffre") {
+        // 03.09 (soir) — K-1715 §2 · LE CAS QUE §1 VIENT DE CREER, ET QUI
+        // AURAIT RENDU UN VERT SILENCIEUX. Depuis --ohne-sitzung, le
+        // couloir du pool arrive VOLONTAIREMENT sans session. Si le coffre
+        // n'est pas pose sur ce poste, personne ne peut la lui faire : les
+        // sondes « sitzung » sauteront TOUTES, chaque tour, et l'ancien
+        // chemin (formulaire tenu = absence MESUREE) aurait rendu VERT,
+        // exit 0. Ce n'est pas une absence de session, c'est une absence
+        // de MOYEN — donc SANS MESURE, avec le geste qui la repare.
+        schirm = { ...schirm, ohneMessung: true, sprungGrund: `SANS MESURE : ${anmeldung.grund}` };
+        console.log(`  profil : SANS MESURE — ${anmeldung.grund}`);
+      } else if (!schirm.lebt && schirm.zustand === "anmeldeformular") {
+        // Le formulaire tient et personne ne se connectera : le motif du
+        // refus vaut mieux qu'un saut muet.
+        console.log(`  profil : PAS de connexion automatique — ${anmeldung.grund}`);
+      }
     } catch (e) {
       schirm = { lebt: false, zustand: "unlesbar", grund: `profil illisible : ${String(e).slice(0, 120)}`, sekunden: 0 };
     }
@@ -341,6 +433,7 @@ try {
     rapport.profil = PROFIL;
     rapport.sitzung_schirm = schirm;
     rapport.sitzung_befund = befund;   // le JETON : nommé, jamais décisif (n°379)
+    rapport.anmeldung_im_fenster = anmeldung;   // K-1715 §2 : ce qui a été permis, tenté, obtenu — et pourquoi
     console.log(`  profil : ${PROFIL}`);
     console.log(`  profil : session ${rapport.sitzung} a l'ECRAN`
       + ` (etat « ${schirm.zustand} » apres ${schirm.sekunden} s`

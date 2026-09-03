@@ -13,7 +13,27 @@ import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
 import { demoPreviewDataUrl } from "../../lib/files.js";
+import { darfSchreiben, DROLE_LABEL } from "../../lib/roles.js";
+import { notificationsRepository, postfachEingangNotif } from "../notifications/repository.js";
 import { queryClient } from "../../data/queryClient.js";
+
+export const DATEIEN_BEREICH = "dateien";
+// ------------------------------------------------------------
+//  03.09.2026, R21 (défaut ④) — LA PORTE D'ÉCRITURE LIT ENFIN LA MATRICE.
+//
+//  Le domaine `dateien` existe depuis ce matin dans `lib/roles.js` ; sans
+//  lecteur, il ne serait qu'une ligne de tableau. Les trois portes qui
+//  écrivent ce magasin le consultent donc — quand l'appelant DIT son profil.
+//
+//  POURQUOI « quand il le dit » : `bearbStatusSetzen` (Datencenter) et les
+//  hooks n'ont jamais porté de `drole`, et refuser un appelant muet fermerait
+//  aujourd'hui des écrans qui marchent — c'est-à-dire remplacer un défaut de
+//  droit par une panne. L'appelant qui NOMME son profil est jugé ; celui qui
+//  se tait passe, exactement comme hier. Le refus est SILENCIEUX et n'écrit
+//  rien, comme les deux refus voisins de ce fichier (n°250 ⑥).
+// ------------------------------------------------------------
+const darfDateien = (drole, overrides) =>
+  !clean(drole) || darfSchreiben(DATEIEN_BEREICH, clean(drole), overrides);
 
 export const DATEIEN_STATUS_KEY = "state:dateien_status";
 export const BAUSTELLENFOTOS_KEY = "state:baustellenfotos";
@@ -42,8 +62,9 @@ const _dateienRepositoryRoh = {
   /** Fixe le statut de suivi d'un fichier (neu/in_bearbeitung/bearbeitet/
    *  archiviert/geloescht). Idempotent, borné à l'overlay — ne touche PAS le
    *  binaire ni la source (« löschen » = soft-delete réversible). */
-  async statusSetzen(dateiId, status, bearbeiter = "") {
+  async statusSetzen(dateiId, status, bearbeiter = "", drole = "") {
     if (!dateiId || !status) return;
+    if (!darfDateien(drole)) return;   // R21 ④ — la matrice, pas un mode d'affichage
     const S = await sGet(DATEIEN_STATUS_KEY, {});
     const vorher = (S[dateiId] && S[dateiId].status) || null;
     const neu = { ...S, [dateiId]: { status, ts: new Date().toISOString(), bearbeiter } };
@@ -69,15 +90,16 @@ const _dateienRepositoryRoh = {
   },
 
   /** Restaure un fichier soft-deleted / archivé → « neu ». */
-  async wiederherstellen(dateiId, bearbeiter = "") {
-    return this.statusSetzen(dateiId, "neu", bearbeiter);
+  async wiederherstellen(dateiId, bearbeiter = "", drole = "") {
+    return this.statusSetzen(dateiId, "neu", bearbeiter, drole);
   },
 
   // ---- Photos de chantier ----
   async fotosList() { return sGet(BAUSTELLENFOTOS_KEY, {}); },
 
-  async fotoHinzufuegen(baustelleKey, foto) {
+  async fotoHinzufuegen(baustelleKey, foto, drole = "") {
     if (!baustelleKey || !foto || !foto.fileId) return;
+    if (!darfDateien(drole)) return;   // R21 ④ — la matrice, pas un mode d'affichage
     const S = await sGet(BAUSTELLENFOTOS_KEY, {});
     const alte = S[baustelleKey] || [];
     // « Le double clic dépose DEUX fois la même photo » (A6, 02.09.2026,
@@ -126,12 +148,32 @@ const _dateienRepositoryRoh = {
             note: eintrag.note, anzahl: liste.length } });
       } catch { /* la trace ne défait pas une écriture déjà vraie */ }
     }
+    // ------------------------------------------------------------
+    //  03.09.2026, R21 (défaut ⑤) — L'OSMOSE DE L'ENTRÉE 36 DÉPASSE ENFIN
+    //  LE CACHE. `invalidateFotos()` ci-dessus rafraîchit l'écran DÉJÀ
+    //  OUVERT ; il ne prévient personne. La pièce qui ENTRE fait désormais
+    //  sonner la cloche de l'Einsatzleitung du chantier.
+    //  UNE CLOCHE PAR PIÈCE, JAMAIS DEUX, sur deux garde-fous :
+    //   · seul un DÉPÔT NEUF sonne (`!alt`) — la seconde version nommée de
+    //     l'A6 est un fait du dossier, pas une arrivée ;
+    //   · l'id est dérivé de la pièce, donc un rejeu strictement identique
+    //     retrouve la cloche d'origine avec sa date (garde de `sende`).
+    //  Best-effort, comme la trace : une cloche muette ne défait pas un
+    //  dépôt déjà vrai.
+    // ------------------------------------------------------------
+    if (!alt) {
+      try {
+        const meldung = postfachEingangNotif({ baustelleKey, fileId: eintrag.fileId,
+          name: eintrag.name, von: eintrag.von || DROLE_LABEL[clean(drole)] || "" });
+        if (meldung) await notificationsRepository.sende(meldung);
+      } catch (e) { console.warn("[dateien] Postfach-Eingang Benachrichtigung", e); }
+    }
     return neu;
   },
 
   /** Retire UNE photo du dossier d'un Kasten. `wer` = qui retire (R21 A13 :
    *  « qui a déposé, qui a classé, QUI A SUPPRIMÉ »). */
-  async fotoLoeschen(baustelleKey, fotoId, wer = "") {
+  async fotoLoeschen(baustelleKey, fotoId, wer = "", drole = "") {
     // « Retirer une photo ÉCRIT une clé fantôme dans state:baustellenfotos »
     // (02.09.2026, agents). Sans Kasten choisi, l'écran appelle
     // `fotoLoeschen(undefined, id)` (BaustellenPostfach.jsx:584) et le magasin
@@ -141,6 +183,7 @@ const _dateienRepositoryRoh = {
     // SILENCIEUX et n'écrivent rien ») : les deux portes du magasin disent
     // maintenant la même chose.
     if (!baustelleKey || !fotoId) return;
+    if (!darfDateien(drole)) return;   // R21 ④ — la matrice, pas un mode d'affichage
     const S = await sGet(BAUSTELLENFOTOS_KEY, {});
     const alte = S[baustelleKey] || [];
     const weg = alte.find((f) => f && f.id === fotoId) || null;

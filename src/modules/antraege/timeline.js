@@ -27,6 +27,8 @@ export const ANTRAG_TIMELINE_WORT = {
   beantragt: "Eingereicht", kollege: "Wartet auf Kollegen", pruefung: "In Prüfung",
   rueckfrage: "Rückfrage", genehmigt: "Genehmigt", abgelehnt: "Abgelehnt",
   abgezogen: "Umgesetzt", umgesetzt: "Im Plan getauscht",
+  // 03.09.2026 — le mot de la fin non décidée (voir ANTRAG_STATUS, logic.js).
+  entfallen: "Entfallen",
 };
 
 /** Le chemin autorisé. « Rückfrage » revient toujours au demandeur, et
@@ -53,15 +55,25 @@ export const ANTRAG_TIMELINE_WORT = {
  *
  *  `abgezogen` reste le terminus du Vorschuss (la coupe au salaire) :
  *  deux fins différentes pour deux objets différents, chacune nommée. */
+//
+//  03.09.2026 — `entfallen`, LA SORTIE QUE PERSONNE NE DÉCIDE.
+//
+//  Elle est atteignable depuis TOUT état encore ouvert, parce que le fait qui
+//  la produit (la Schicht annulée, la case déjà échangée, le Mitarbeiter
+//  parti) ne demande la permission de personne. Elle n'a AUCUNE sortie : une
+//  Schicht qui n'a plus lieu ne se rétablit pas dans le dos du demandeur — il
+//  redépose, et le circuit recommence proprement, avec sa trace.
 export const ANTRAG_UEBERGANG = {
-  beantragt: ["kollege", "pruefung", "genehmigt", "abgelehnt"],
-  kollege: ["beantragt", "pruefung", "genehmigt", "abgelehnt"],
-  pruefung: ["kollege", "rueckfrage", "genehmigt", "abgelehnt"],
-  rueckfrage: ["pruefung", "abgelehnt"],   // le demandeur répond → retour en Prüfung
-  genehmigt: ["abgezogen", "umgesetzt"],
+  beantragt: ["kollege", "pruefung", "genehmigt", "abgelehnt", "entfallen"],
+  kollege: ["beantragt", "pruefung", "genehmigt", "abgelehnt", "entfallen"],
+  pruefung: ["kollege", "rueckfrage", "genehmigt", "abgelehnt", "entfallen"],
+  // le demandeur répond → retour en Prüfung
+  rueckfrage: ["pruefung", "abgelehnt", "entfallen"],
+  genehmigt: ["abgezogen", "umgesetzt", "entfallen"],
   abgelehnt: ["pruefung"],                 // une décision se rouvre, elle ne s'efface pas
   abgezogen: [],
   umgesetzt: [],
+  entfallen: [],
 };
 
 /** null = le pas est permis, sinon le motif du refus. */
@@ -114,6 +126,12 @@ export function tauschKollegeFehler(antrag, nach) {
 export function tauschUmsetzbarFehler(antrag) {
   const a = antrag || {};
   if (a.typ !== "tausch") return "nur ein Schichttausch wird im Plan getauscht";
+  // 03.09.2026 — une demande TOMBÉE ne se réveille pas par un second clic sur
+  // « im Plan eintragen ». Sans ce mot, elle recevait « erst genehmigen, dann
+  // im Plan tauschen » : un motif qui invite à un geste impossible (rien ne
+  // ramène `entfallen` vers `genehmigt`) au lieu de dire ce qui s'est passé.
+  if (a.status === "entfallen")
+    return "Dieser Antrag ist entfallen — er lässt sich nicht mehr eintragen";
   if (a.status !== "genehmigt") return "erst genehmigen, dann im Plan tauschen";
   const r = a.schichtRef;
   if (!r || !r.weekTag || r.block == null || r.tag == null)

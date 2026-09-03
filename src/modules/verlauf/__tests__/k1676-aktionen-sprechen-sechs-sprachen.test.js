@@ -15,7 +15,8 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, it, expect } from "vitest";
-import { AKTION_LABEL, AKTION_PRAEFIX, aktionLabel, aktionRepli } from "../aktionen.js";
+import { AKTION_LABEL, AKTION_PRAEFIX, AKTION_HISTORISCH, aktionLabel, aktionRepli }
+  from "../aktionen.js";
 import { aktionenBalayen } from "./aktionen-balayage.js";
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
@@ -94,11 +95,23 @@ describe("K-1676 · chaque action du journal a un libellé, et il est traduisibl
       .toBe("artikel angelegt");
   });
 
-  it("⑨ la table ne porte pas de code MORT — elle se lit contre le dépôt", () => {
-    // Un libellé pour un code que plus personne n'émet est de la dette : on
-    // l'accepte (append-only), mais on veut la voir. Plafond : la table ne
-    // dépasse pas le dépôt de plus de dix entrées.
-    const tot = Object.keys(AKTION_LABEL).filter((c) => !BALAYAGE.codes.includes(c));
-    expect(tot.length, `codes de la table absents du dépôt : ${tot.join(", ")}`).toBeLessThanOrEqual(10);
+  it("⑨ les codes MORTS de la table sont EXACTEMENT les codes historiques", () => {
+    // 03.09 (16 h) : codes en souligné, le balayage lit spur/pauseSpur.
+    // Un plafond en dur (« au plus dix ») ne disait rien de juste : il montait
+    // avec la dette et masquait le fait qu'un code puisse mourir sans que
+    // personne le déclare. La règle exacte : un code de la table que le dépôt
+    // n'émet plus EST un code historique, et un code historique n'est plus
+    // émis. Les deux sens rougissent — le mort non déclaré ET l'historique
+    // ressuscité.
+    const tot = Object.keys(AKTION_LABEL).filter((c) => !BALAYAGE.codes.includes(c)).sort();
+    const nichtErklaert = tot.filter((c) => !AKTION_HISTORISCH.includes(c));
+    expect(nichtErklaert,
+      `codes morts non déclarés historiques : ${nichtErklaert.join(", ")}`).toEqual([]);
+    const wiederbelebt = AKTION_HISTORISCH.filter((c) => BALAYAGE.codes.includes(c));
+    expect(wiederbelebt,
+      `codes « historiques » encore émis : ${wiederbelebt.join(", ")}`).toEqual([]);
+    // …et chaque historique a bien un libellé (une ligne de production sans
+    // libellé, c'est le défaut K-1676 lui-même).
+    expect([...AKTION_HISTORISCH].sort()).toEqual(tot);
   });
 });

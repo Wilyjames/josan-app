@@ -2718,7 +2718,12 @@ function tt(str){
   if(d[s0]!=null)return d[s0];
   const m=s0.match(/^(.*?)(\s*[(（].+[)）])$/);           // "TITEL (3)" → "TITEL" übersetzen, Zusatz behalten
   if(m&&d[m[1]]!=null)return d[m[1]]+m[2];
-  for(const sep of [" · "," — "," – "]){                    // "TITEL · ZUSATZ"
+  // 03.09.2026 (17 h 30) — le pli apprend « : ». Mesure des axes (R06, R05) :
+  // « Unbekannte Rolle: controlling » sortait en allemand alors que
+  // « Unbekannte Rolle » est au dictionnaire — la valeur suit le deux-points.
+  // La clef ENTIERE est cherchee d abord (l.2718) : une clef qui porte
+  // elle-meme « : » (« Kraftstoff: je Tag ») n est jamais coupee.
+  for(const sep of [" · "," — "," – ",": "]){                // "TITEL · ZUSATZ", "TITEL: WERT"
     const i=s0.indexOf(sep);
     if(i>0){const a=s0.slice(0,i),b=s0.slice(i+sep.length);
       if(d[a]!=null)return d[a]+sep+(d[b]!=null?d[b]:b);}}

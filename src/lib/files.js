@@ -1,4 +1,5 @@
-import { sGet, sSet } from "./storage.js";
+import { sGet, sSet, sSeriell } from "./storage.js";
+import { FILEINDEX_KEY, fileindexIds } from "./fileindex.js";
 
 export function downloadText(fn,text,type="text/plain"){const b=new Blob([text],{type});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500);}
 // ---------- Dateien (Fotos, AU, Lohnabrechnungen) ----------
@@ -21,9 +22,53 @@ export async function saveFile(id,f){
   const gespeichert=await sGet("file:"+id,null);
   if(!gespeichert||!gespeichert.data)throw new Error("Datei konnte nicht gespeichert werden");
   // Index incrémental pour le BACKUP (audit 23.07 : les file:* étaient perdus
-  // à la restauration — pas d'API de listage de clés). Best-effort.
-  try{const idx=await sGet("state:fileindex",[]);
-    if(!idx.includes(id))await sSet("state:fileindex",[...idx,id]);}catch{/* noop */}
+  // à la restauration — pas d'API de listage de clés).
+  // 03.09.2026, R21 (défauts ① et ②) — CE N'EST PLUS « best-effort ».
+  // L'index est la SEULE porte vers les binaires à la restauration
+  // (lib/backup.js l.189, modules/demo/global.js l.313) : un dépôt dont la
+  // ligne n'est pas écrite est un fichier DÉJÀ PERDU. Il ne s'annonce donc
+  // plus « réussi ».
+  await dateiIndexieren(id);
+}
+
+// ------------------------------------------------------------
+//  03.09.2026, R21 — L'ÉCRITURE DE L'INDEX, SÉRIALISÉE ET PARLANTE.
+//
+//  ① MESURÉ (banc A5, « cent fichiers d'un coup ») : le lire-modifier-écrire
+//    d'ici n'avait NI file NI version. Cent dépôts simultanés lisaient tous le
+//    même index vide, puis chacun écrivait le sien : le dernier gagnait, et
+//    99 binaires restaient sans ligne — l'invariant du lieu (§IV, « aucun
+//    fichier sans ligne ») rompu par un simple import multiple.
+//    LA DISCIPLINE DU VOISIN, reprise telle quelle : `sSeriell` (storage.js)
+//    est la porte que `seriellesRepository` pose déjà sur chaque magasin —
+//    elle sérialise sur la CLÉ et rejoue la mutation entière (lecture
+//    comprise) sur collision de version, dix fois. Les cent dépôts passent
+//    donc l'un après l'autre sur `state:fileindex`, et à deux écrans le
+//    compare-and-swap du serveur fait le reste.
+//
+//  ② MESURÉ (banc A7, « un index corrompu ») : le `try/catch` muet avalait
+//    tout. Après une restauration qui a reposé `state:fileindex` sous une
+//    autre forme (un objet au lieu d'une liste), `idx.includes` jetait, le
+//    catch se taisait, et le dépôt rendait « réussi ». Un index illisible SE
+//    DIT désormais — et on ne le « répare » pas en écrasant : ce que porte un
+//    index qu'on ne sait pas lire n'est pas à nous de le jeter.
+// ------------------------------------------------------------
+export async function dateiIndexieren(id){
+  const dateiId=String(id||"");
+  if(!dateiId)throw new Error("Datei ist leer");
+  return sSeriell(FILEINDEX_KEY,async()=>{
+    const roh=await sGet(FILEINDEX_KEY,[]);
+    if(roh!=null&&!Array.isArray(roh))
+      throw new Error("Dateiindex unlesbar — Datei nicht indexiert: "+dateiId);
+    const idx=Array.isArray(roh)?roh:[];
+    // L'index a porté des chaînes ET des objets `{id,name}` selon les époques
+    // (cf. fileindex.js) : la comparaison passe par la même lecture, sinon un
+    // fichier déjà indexé sous forme d'objet prendrait une SECONDE ligne.
+    if(fileindexIds(idx).includes(dateiId))return idx;
+    const neu=[...idx,dateiId];
+    await sSet(FILEINDEX_KEY,neu);
+    return neu;
+  });
 }
 export async function getFile(id){return await sGet("file:"+id,null);}
 export function downloadDataUrl(name,dataUrl){const a=document.createElement("a");a.href=dataUrl;a.download=name||"datei";document.body.appendChild(a);a.click();a.remove();}

@@ -128,16 +128,29 @@ describe("n°156 · KETTE — la déclaration voyage jusqu'à l'écran", () => {
     expect(menuIds.size).toBeGreaterThan(30);
   });
 
+  // 03.09 (18 h) : la règle est portée par `dispoSitzung` / `HAUS_STUFEN`, le
+  // banc lit la forme d'aujourd'hui. R06 · A12 (17 h) a fait passer l'écran
+  // RENDU par la fonction pure `dispoSitzung` : l'effet ne range plus que
+  // l'ÉTAT, et il compare le CHOIX de l'onglet (`gewaehlteAnsicht`) au menu.
+  // La règle gardée est intacte — l'accueil vient de `startAnsicht`, jamais du
+  // hasard d'une liste : `dispoSitzung` le calcule une fois (`start`), et les
+  // trois entrées (état initial, repli, groupe de menu) le lisent de là.
   it("⑤ appelant → module : App.jsx prend son accueil de startAnsicht, plus d'une liste", () => {
     expect(APP).toMatch(/import\s*\{[^}]*\bstartAnsicht\b[^}]*\}\s*from\s*"\.\.\/lib\/roles\.js"/);
     // l'état initial de la vue
     expect(APP).toMatch(/useState\(\(\)\s*=>\s*startAnsicht\(drole\)\)/);
-    // le repli quand le profil change et que la vue courante n'est plus permise
-    expect(APP).toMatch(/if\(!allow\.includes\(view\)\)\{const d=startAnsicht\(drole\)/);
+    // l'accueil de la session : UN seul calcul, tenu par `startAnsicht`
+    expect(APP).toMatch(/const start=startAnsicht\(wirksam\)/);
+    // le repli quand le profil change et que la vue choisie n'est plus permise
+    expect(APP).toMatch(/if\(!allow\.includes\(gewaehlteAnsicht\)\)\{const d=sitzung\.start;setView\(d\)/);
+    // le menu contre lequel on compare vient de la même session
+    expect(APP).toMatch(/const allow=sitzung\.menu/);
     // le groupe de menu ouvert au démarrage suit le même écran
     expect(APP).toMatch(/const v=startAnsicht\(drole\)/);
-    // et plus aucune initialisation par le hasard de la liste
+    // et plus aucune vue prise au hasard de la liste — ni à l'initialisation,
+    // ni au repli.
     expect(APP, "App.jsx initialise encore une vue avec allow[0]").not.toMatch(/useState\([^)]*allow\[0\]/);
+    expect(APP, "App.jsx replie encore une vue sur allow[0]").not.toMatch(/const d=allow\[0\]/);
   });
 
   it("⑥ module → écran : l'accueil de chaque profil est un écran RENDU et un point de MENU", () => {

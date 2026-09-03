@@ -863,7 +863,8 @@ const PORTEURS_L209 = [
   ["src/modules/notifications/components/NotificationCenter.jsx", "Als Nächstes"],
   ["src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx", "Die Löschung wird im Verlauf protokolliert."],
   ["src/modules/lohn/components/BueroTab.jsx", "Zahlungskonditionen / Notiz"],
-  ["src/modules/verwaltung/components/VerwaltungBereich.jsx", "nicht mehr planbar"],
+    // 03.09 (17 h 45) : l emetteur des echeances est descendu au magasin (R07 ⑥, dokumentAblaufMelden).
+  ["src/modules/verwaltung/repository.js", "nicht mehr planbar"],
   ["src/modules/lohn/components/KlaerungTab.jsx", "auch freigegebene zeigen"],
   ["src/modules/notation/components/StellungnahmeBereich.jsx", "Startwert"],
   ["src/modules/material/components/MaterialLage.jsx", "BESTANDSLAGE"],
@@ -974,7 +975,14 @@ const PORTEURS_L209 = [
 // apparaissent en minuscules : le detecteur les tient desormais pour
 // LEGITIMES (nuLegitime), et « Kontrol edilmeli » (Zu prüfen) cesse d etre un
 // candidat sans que sa valeur ait bouge (㉓ la pinne toujours).
-const PLAFOND = { fr: 7, tr: 16, pl: 6, ro: 3 };
+// 03.09 (15 h 30) : le roumain passe de 3 a 4 — « Doar colegul solicitat poate
+// accepta sau refuza » (R18, refus du Tausch) : « accepta » / « refuza » sont
+// les infinitifs justes, sans signe ; « acceptă » / « refuză » ailleurs sont
+// des formes conjuguees. Valeur juste, admise en le disant.
+// 03.09 (18 h) : le francais passe de 7 a 8 — « signale-toi si ce n'est pas
+// exact. » (cloche du constat negatif, R10) : « signale » est l'imperatif,
+// juste sans accent ; « signalé » ailleurs est le participe. Admis en le disant.
+const PLAFOND = { fr: 8, tr: 16, pl: 6, ro: 4 };
 
 const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");
 const GF_SOURCE = fs.readFileSync(GF, "utf8");

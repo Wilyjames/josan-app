@@ -64,7 +64,12 @@ describe("NACHSPIEL koordination · la porte du REPOSITORY, tentee pour de vrai"
     expect(erste.rolle).toBe("teamleiter");
   });
 
-  it("ETAT ACTUEL — mais la porte elle-meme, appelee avec l'id, REND le Ziel a offen", async () => {
+  // 03.09.2026 — LE BANC SE RETOURNE. La porte est reparee (repository.js,
+  // `zielSpeichern` reprend desormais l'existant comme `todoSpeichern`) : ce
+  // qui etait ecrit « ETAT ACTUEL » est devenu l'ETAT ATTENDU, en sens
+  // inverse. Un titre corrige ne rend plus un objectif ATTEINT a « offen »,
+  // et ne perd plus son role.
+  it("REPARE — la porte, appelee avec l'id, GARDE le Ziel atteint et son role", async () => {
     await neuesZiel();
     const id = zieleAus()[0].id;
     await koordinationRepository.zielStatus({ id, status: "erreicht" });
@@ -77,11 +82,17 @@ describe("NACHSPIEL koordination · la porte du REPOSITORY, tentee pour de vrai"
     });
     const z = zieleAus().find((x) => x.id === id);
     expect(z.titel, "le titre a bien ete corrige").toBe("Umsatz 125k");
-    // ETAT ACTUEL, mesure et non suppose : `status: z.status || "offen"` et
-    // `rolle: z.rolle || null` ecrasent l'existant — il n'y a pas de reprise
-    // (`uebernehmen`) comme dans `todoSpeichern`.
-    expect(z.status, "ETAT ACTUEL — l'atteint est perdu par la porte").toBe("offen");
-    expect(z.rolle, "ETAT ACTUEL — le role est perdu par la porte").toBe(null);
+    // ETAT ATTENDU, mesure et non suppose : ce que l'appelant ne NOMME pas
+    // est conserve. Le jugement (« atteint ») n'appartient pas au formulaire
+    // de titre.
+    expect(z.status, "l'atteint survit a la correction du titre").toBe("erreicht");
+    expect(z.rolle, "le role survit a la correction du titre").toBe("teamleiter");
+    // … et ce qu'on efface EXPLICITEMENT s'efface bien.
+    await koordinationRepository.zielSpeichern({
+      id, periode: "woche", datum: "2026-09-01", titel: "Umsatz 125k", rolle: null,
+    });
+    expect(zieleAus().find((x) => x.id === id).rolle,
+      "un null explicite efface, lui").toBe(null);
   });
 
   it("… et personne ne l'appelle ainsi aujourd'hui : c'est un scenario SANS APPELANT, pas un scenario impossible", async () => {

@@ -289,6 +289,11 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
                     <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span></div>
                   {a.grund && <div className="kf-item-g">{a.grund}</div>}
                   {a.bearbeitungNotiz && <div className="kf-item-g">📝 {a.bearbeitungNotiz}</div>}
+                  {/* 03.09.2026 — « entfallen » SANS SON MOTIF ne dirait rien :
+                      le Mitarbeiter lirait une fin sans savoir si on l'a
+                      refusé. Le motif vient du magasin (donc traduit par
+                      tt(), comme les messages d'erreur du formulaire). */}
+                  {a.entfallenGrund && <div className="kf-item-g">⚠️ {tt(a.entfallenGrund)}</div>}
                 </div>
               );
             })}

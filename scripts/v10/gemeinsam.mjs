@@ -21,7 +21,7 @@
 //     (`ansichtenVon` rend [] → `NAV` vide, App.jsx l.1416-1417) : voir
 //     `menueBefund`, qui cesse d'attendre un menu qui ne viendra pas.
 // ============================================================
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { isAbsolute, join } from "node:path";
 import { homedir } from "node:os";
 import { spawn } from "node:child_process";
@@ -290,6 +290,108 @@ export function schirmUrteil(zustand) {
     default:
       return { gesetzt: false, lebt: false, grund: "l'ecran n'a pas fini de se poser" };
   }
+}
+
+// ============================================================
+//  03.09.2026 (soir) — K-1715 §2 · LE POOL CESSE DE DERIVER LE MAITRE,
+//  ET C'EST ICI QUE SE DECIDE QUI SE CONNECTE TOUT SEUL.
+//
+//  LE FAIT (K-1715, mesure du 03.09 a 12h45) : chaque mesureur du pool
+//  recevait un couloir COPIE du profil maitre, session vivante comprise.
+//  Supabase fait TOURNER le refresh token avec detection de
+//  reutilisation : la premiere copie qui releve le jeton invalide celui
+//  du MAITRE et de toutes les autres copies. §1 est pose (profil-couloir
+//  sait partir --ohne-sitzung, et le dit). §2 est ceci : un couloir qui
+//  part sans session doit pouvoir s'en faire une PROPRE — nee dans la
+//  fenetre meme ou l'on mesure, par le coffre DPAPI (n°379, Wortlaut
+//  181) — donc sa propre famille de refresh token, qui ne fait tourner
+//  celle de personne.
+//
+//  LA LIGNE A NE PAS FRANCHIR : le profil MAITRE, celui de Wilfrid, ne
+//  se connecte JAMAIS par le coffre automatiquement. C'est SON geste
+//  (oeil/fenetre-anmeldung.mjs). Un instrument qui se connecterait dans
+//  le maitre ferait exactement ce qu'on repare : naitre une session
+//  neuve dans le profil de quelqu'un et jeter la sienne.
+//
+//  LA DECISION EST PURE, ET SEPAREE DU GESTE. Elle ne lit ni disque ni
+//  ecran : on lui DONNE les quatre faits, elle rend oui/non AVEC son
+//  motif — un refus sans motif est un silence, et c'est le silence qui a
+//  coute six jours a K-1715.
+// ============================================================
+
+/** Lit la carte d'identite qu'un couloir porte (JOSAN-COULOIR.json,
+ *  ecrite par oeil/profil-couloir.mjs). Elle ne juge rien : elle
+ *  constate. Une carte absente ou illisible rend `karte: null` — et le
+ *  jugement, lui, traite « pas de carte » comme « pas un couloir ». */
+export function couloirKarteLesen(profil) {
+  if (!profil) return { karte: null, befund: "aucun profil donne : rien a lire" };
+  const chemin = join(profil, "JOSAN-COULOIR.json");
+  if (!existsSync(chemin)) return { karte: null, befund: `aucune carte de couloir (${chemin} absent)` };
+  try {
+    const karte = JSON.parse(readFileSync(chemin, "utf8"));
+    return {
+      karte,
+      befund: `carte de couloir « ${karte.couloir || "?"} » derivee de ${karte.maitre || "?"} le ${karte.abgeleitet_am || "?"}`
+        + ` (session copiee : ${karte.sitzung_kopiert ? "OUI" : "non"})`,
+    };
+  } catch (e) {
+    return { karte: null, befund: `carte de couloir illisible (${(e && e.code) || e}) — traitee comme absente` };
+  }
+}
+
+/** PURE — un mesureur a-t-il le droit de se connecter LUI-MEME dans la
+ *  fenetre par le coffre ?
+ *  @param o.profil   le userDataDir du navigateur (null : navigateur jetable)
+ *  @param o.zustand  ce que la page de garde a lu (schirmDeutung)
+ *  @param o.karte    la carte du couloir (couloirKarteLesen().karte), ou null
+ *  @param o.coffre   le coffre DPAPI existe-t-il (coffreVorhanden().da)
+ *  Rend { ja, grund } — le motif est ecrit pour le rapport, pas pour un log. */
+export function anmeldungImFensterErlaubt({ profil = null, zustand = null, karte = null, coffre = false, coffrePfad = "" } = {}) {
+  if (!profil) {
+    return { ja: false, code: "kein_profil", grund: "aucun profil : le navigateur est jetable, une session y naitrait pour rien" };
+  }
+  if (!karte) {
+    return {
+      ja: false, code: "kein_couloir",
+      grund: "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE "
+        + "ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), "
+        + "jamais celui du coffre en automatique (K-1715 §2)",
+    };
+  }
+  if (karte.maitre && karte.maitre === profil) {
+    return {
+      ja: false, code: "meister",
+      grund: `la carte trouvee designe ce chemin comme le MAITRE (${profil}) : aucun instrument ne se connecte a sa place (K-1715 §2)`,
+    };
+  }
+  if (karte.sitzung_kopiert === true) {
+    return {
+      ja: false, code: "sitzung_kopiert",
+      grund: "ce couloir porte une COPIE de la session du maitre : s'y connecter ferait naitre une seconde "
+        + "famille de jetons dans un profil qui en porte deja une, et la rotation Supabase deconnecterait le "
+        + "maitre. Ce couloir se refait avec --ohne-sitzung (K-1715 §1)",
+    };
+  }
+  if (zustand !== "anmeldeformular") {
+    return {
+      ja: false, code: "kein_formular",
+      grund: `l'ecran ne montre pas le formulaire de connexion (etat « ${zustand || "inconnu"} ») : il n'y a rien a connecter`,
+    };
+  }
+  if (!coffre) {
+    return {
+      ja: false, code: "kein_coffre",
+      grund: "le couloir attend une connexion, mais AUCUN coffre DPAPI n'est pose sur ce poste"
+        + `${coffrePfad ? ` (${coffrePfad})` : ""} : rien a coller. `
+        + "scripts\\marathon\\setup-josan-credentials.ps1 le pose ; sans lui, ce lauf ne peut pas mesurer",
+    };
+  }
+  return {
+    ja: true, code: "ja",
+    grund: `couloir « ${karte.couloir || "?"} » sans session copiee, formulaire de connexion tenu, coffre pose : `
+      + "la session naitra DANS cette fenetre, avec sa propre famille de refresh token — "
+      + "le maitre de Wilfrid n'est pas touche (K-1715 §2)",
+  };
 }
 
 // ============================================================

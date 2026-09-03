@@ -35,7 +35,8 @@ const lies = (p) => readFileSync(`${process.cwd()}/${p}`, "utf8");
 const REPO = lies("src/modules/lohn/repository.js");
 const SCREEN = lies("src/modules/lohn/components/LohnBereich.jsx");
 const SCREEN_Z = SCREEN.split("\n");
-const iJournal = SCREEN_Z.findIndex((z) => z.includes('journal("lohn-regel geaendert"'));
+// 03.09 (16 h) : codes en souligné, le balayage lit spur/pauseSpur.
+const iJournal = SCREEN_Z.findIndex((z) => z.includes('journal("lohn_regel_geaendert"'));
 const iSchreiben = SCREEN_Z.findIndex((z) => z.includes("await kf.konfigSetzen(patch)"));
 
 /** Un dimanche de nuit, Schicht ANNULÉE mais payée : le seul cas que la case

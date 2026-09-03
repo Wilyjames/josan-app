@@ -63,12 +63,30 @@ const kv = {
    *  Wortlaut 57 (04.08) : « le sakra doit pouvoir upload plusieus pdf pour un
    *  leistungsnachweise » — `dateien` porte TOUS les fichiers ; fileId/fname
    *  restent le premier (rétrocompat v1 : tous les anciens lecteurs vivent). */
-  async einreichen({ key, fileId, fname, wer, quelle, dateien = null, zeitraum = null }) {
+  async einreichen({ key, fileId, fname, wer, quelle, dateien = null, zeitraum = null, baustelle = "" }) {
     const ln = await sGet(LN_KEY, {});
     const alt = ln[key] || null;
     const alle = Array.isArray(dateien) && dateien.length
       ? dateien.filter((d) => d && d.fileId).map((d) => ({ fileId: d.fileId, fname: d.fname || "" }))
       : (fileId ? [{ fileId, fname: fname || "" }] : []);
+    // ------------------------------------------------------------
+    // 03.09.2026 — BATTERIE V10 R02, axe A5 (les bords) · Wortlaut (61)
+    // « LN : PAS DE VORSCHLAG SANS UPLOAD ».
+    //
+    // MESURÉ AU BANC : `einreichen` acceptait un dépôt SANS AUCUN fichier
+    // (`dateien: []`, `fileId: null`). Il écrivait alors un rec
+    // `st:'hochgeladen'` avec `fileId: null` — donc `mapStatus` → `eingereicht`
+    // des DEUX côtés : la journée cessait d'être réclamée au Sakra, la cloche
+    // partait au LN-Management, et le contrôleur recevait un Nachweis qu'il
+    // n'a rien pour ouvrir. Un Leistungsnachweis EST son justificatif : sans
+    // binaire il n'existe pas (entrée 110, le gros Warnung).
+    //
+    // L'écran garde déjà la porte (`SakraLnBereich.jsx` : `if (!fs.length)
+    // return`), mais la garde était à l'écran SEUL — la porte du magasin, elle,
+    // disait oui. Elle dit non maintenant, et sans rien écraser : un dépôt vide
+    // ne détruit pas le Nachweis déjà en place.
+    // ------------------------------------------------------------
+    if (!alle.length) return { rec: alt, ln, verweigert: true };
     const rec = {
       // ------------------------------------------------------------
       //  Test final 10.08 · S-085 — LA CORRECTION EFFAÇAIT LE COMPTE DES
@@ -100,6 +118,13 @@ const kv = {
       // couverte par CE Nachweis ; à l'acceptation, le haken couvre tout.
       ...(zeitraum && zeitraum.von && zeitraum.bis
         ? { zeitraum: { von: String(zeitraum.von), bis: String(zeitraum.bis) } } : {}),
+      // 03.09.2026 — A10 : le Nachweis nomme le chantier POUR LEQUEL il a été
+      // déposé. La clé v1 est positionnelle (`semaine|bloc|jour`) : si un autre
+      // chantier reprend le même index de bloc, ce nom est le seul témoin que
+      // le justificatif ne parle pas de lui. `lnManagementListe` lève alors le
+      // drapeau `verdachtFalschZugeordnet` (déjà à l'écran depuis le 12.08).
+      // Optionnel : un dépôt sans nom se comporte exactement comme avant.
+      ...(String(baustelle || "").trim() ? { baustelle: String(baustelle).trim() } : {}),
       wer: wer || "",
       ts: new Date().toISOString(),
     };
@@ -226,6 +251,11 @@ const _lnRepositoryRoh = {
    *  en mode équipe, la RPC serveur est exécutée — l'uuid du LN est résolu
    *  depuis la clé v1 (backfill ou trigger de planification). */
   async einreichen(args) {
+    // 03.09.2026 — A5/(61) : un dépôt sans fichier est refusé AVANT tout effet
+    // de bord (RPC serveur, miroir v2kv, cloche du LN-Management).
+    const ohneDatei = !(args && (args.fileId
+      || (Array.isArray(args.dateien) && args.dateien.some((d) => d && d.fileId))));
+    if (ohneDatei) return kv.einreichen(args);
     if (dualSchreiben())
       await (async () => {
         const lnId = args.lnId || await lnIdFinden(args.key);

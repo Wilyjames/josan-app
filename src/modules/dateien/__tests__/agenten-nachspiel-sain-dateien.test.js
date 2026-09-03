@@ -201,11 +201,18 @@ describe("NACHSPIEL R21 — le glissement des clés, joué par la vraie cascade"
 //  niveau ② (Lieferant + Belegnummer) et un niveau ③ (Lieferant + Betrag +
 //  jour) pour exactement cela.
 //
-//  LE VERDICT DU 03.09 a été rendu en lisant le `map` de DokumentPrüfung.jsx
-//  (« il ne recopie que cinq champs »). ICI ON PRODUIT LES DOCUMENTS PAR LE
-//  PRODUCTEUR RÉEL du Datencenter, `sammleDokumente`, et on regarde ce que
-//  `dubletten` en fait — d'abord tels quels, ensuite avec la projection de
-//  l'écran. Aucune source n'est lue.
+//  LE VERDICT DU 03.09 (14 h) a été rendu en lisant le `map` de
+//  DokumentPrüfung.jsx (« il ne recopie que cinq champs »). ICI ON PRODUIT LES
+//  DOCUMENTS PAR LE PRODUCTEUR RÉEL du Datencenter, `sammleDokumente`, et on
+//  regarde ce que `dubletten` en fait — d'abord tels quels, ensuite avec la
+//  projection de l'écran. Aucune source n'est lue.
+//
+//  03.09 (15 h 30) : R22 a réparé la porte, le banc mesure la règle
+//  d'aujourd'hui. `dok()` pose `lieferant`/`belegNr`/`betragCt` et l'écran les
+//  passe. La mesure « le producteur ne porte NI l'un NI l'autre » est donc
+//  RETOURNÉE — mais elle ne l'est qu'à MOITIÉ pour le Tankbeleg, et c'est
+//  exactement le cas que ce bloc ④ nomme : le montant passe, la Tankstelle
+//  n'existe dans aucune source. Voir le `it` « OFFEN » et le verdict en bas.
 // ------------------------------------------------------------
 describe("NACHSPIEL R21/A11 — les doublons, depuis le producteur réel du Datencenter", () => {
   /** Les deux exemplaires du MÊME Beleg dans le sidecar state:fuelreq, tels
@@ -221,31 +228,82 @@ describe("NACHSPIEL R21/A11 — les doublons, depuis le producteur réel du Date
     ],
   });
   /** La projection que l'écran §12.1 applique avant d'appeler `dubletten`
-   *  (DokumentPrüfung.jsx l.38-40) : cinq champs, `hash` = `dateiId`. */
+   *  (DokumentPrüfung.jsx l.54-59, après la réparation R22) : sept champs,
+   *  `hash` = `dateiId`, et `referenz` = le NUMÉRO de pièce dès qu'une partie
+   *  est nommée — la Zuordnung ne sert plus qu'au niveau ④. */
   const wieDerBildschirm = (docs) => docs.map((d) => ({
-    id: d.id, name: d.name, hash: d.dateiId || "", referenz: d.bezug, datum: d.datum }));
+    id: d.id, name: d.name, hash: d.dateiId || "",
+    lieferant: d.lieferant || "",
+    referenz: d.belegNr || (d.lieferant ? "" : d.bezug),
+    betragCt: d.betragCt || 0, datum: d.datum }));
 
-  it("④ le producteur réel ne porte NI `lieferant` NI `betragCt` — les niveaux ② et ③ dorment", () => {
+  // 03.09 (15 h 30) : R22 a réparé la porte, le banc mesure la règle
+  // d'aujourd'hui. Cette mesure fixait `lieferant === undefined` ET
+  // `betragCt === undefined` sur le producteur réel. La moitié « montant » est
+  // morte : `sammleDokumente` § (2) écrit désormais les centimes du Beleg
+  // (datencenter/logic.js l.229). La moitié « fournisseur » tient encore, mais
+  // pour une raison qui n'est plus celle du titre — voir le `it` OFFEN.
+  it("④ RETOURNÉ — le producteur réel porte désormais le MONTANT du Beleg, en centimes", () => {
     const docs = sammleDokumente({ weeks: [], fuelreq: fuelreq("IMG_2231.jpg", "Scan_Shell_R1.pdf") })
       .filter((d) => d.kategorie === "tankbeleg");
     expect(docs).toHaveLength(2);
-    // Ce n'est pas la projection de l'écran qui perd ces champs : le
-    // document du Datencenter ne les a JAMAIS portés.
-    expect(docs.every((d) => d.lieferant === undefined)).toBe(true);
-    expect(docs.every((d) => d.betragCt === undefined)).toBe(true);
-    // Donc même en donnant à `dubletten` le document ENTIER, non projeté,
-    // aucun rapprochement économique ne se forme.
+    // Les trois champs de l'identité économique EXISTENT sur le document agrégé.
+    expect(docs.every((d) => typeof d.lieferant === "string")).toBe(true);
+    expect(docs.every((d) => typeof d.belegNr === "string")).toBe(true);
+    // …et le montant est REMPLI — 62,40 € en centimes, jamais un flottant.
+    expect(docs.map((d) => d.betragCt)).toEqual([6240, 6240]);
+    // Le document ENTIER, non projeté, ne se rapproche toujours pas : il porte
+    // `bezug` et `dateiId`, pas `referenz` ni `hash` — c'est l'écran qui traduit.
     expect(dubletten(docs)).toEqual([]);
   });
 
-  it("④ deux fichiers de noms différents pour le MÊME Beleg ne sont pas rapprochés", () => {
+  // C'EST ICI QUE LA RÉPARATION R22 EST INCOMPLÈTE, et le banc ne se désarme
+  // pas pour autant : il NOMME le manque au lieu de l'appeler une règle.
+  //   Le niveau ③ (partie + montant + jour) exige une PARTIE. Le Tankbeleg n'en
+  // a pas : `sammleDokumente` § (2) — datencenter/logic.js l.215-231 — n'écrit
+  // que `betragCt` (l.229) et laisse `lieferant` au défaut "" de `dok()`
+  // (l.166), parce qu'aucune source de la maison ne capte la Tankstelle :
+  // kraftstoff/repository.js `belegEinreichen` (l.332) et
+  // `tankbelegDirektAnlegen` (l.428) n'écrivent aucun champ de station.
+  // Conséquence exacte : le cas que le grave R21 nommait — le même Beleg Shell
+  // R-1 à 62,40 € photographié puis scanné sous DEUX noms — reste invisible.
+  it("④ OFFEN — sans Tankstelle, deux noms différents pour le MÊME Beleg ne se rapprochent toujours pas", () => {
     const docs = sammleDokumente({ weeks: [], fuelreq: fuelreq("IMG_2231.jpg", "Scan_Shell_R1.pdf") })
       .filter((d) => d.kategorie === "tankbeleg");
+    expect(docs.map((d) => d.lieferant),
+      "la partie n'est nommée par aucune source — c'est le `offen` du jour").toEqual(["", ""]);
+    expect(docs.map((d) => d.belegNr)).toEqual(["", ""]);
+    // Le montant passe, mais seul il ne fait pas une clé : le niveau ③ dort.
     expect(dubletten(wieDerBildschirm(docs))).toEqual([]);
-    // …mais RIEN DE FAUX n'est écrit pour autant : `dubletten` ne supprime
-    // rien et ne décide rien, il rapproche. Un rapprochement qui ne se forme
-    // pas laisse les deux pièces telles quelles, chacune avec son fichier.
+    // …et RIEN DE FAUX n'est écrit pour autant : `dubletten` ne supprime rien
+    // et ne décide rien, il rapproche. Un rapprochement qui ne se forme pas
+    // laisse les deux pièces telles quelles, chacune avec son fichier.
     expect(docs.map((d) => d.dateiId)).toEqual(["f-foto-9911", "f-scan-9912"]);
+  });
+
+  // LA PREUVE QUE LA PORTE EST BIEN OUVERTE — sur la seule pièce du centre qui
+  // porte une identité économique COMPLÈTE. La même facture posée sur deux
+  // Kästen du même chantier : deux fichiers, deux noms, DEUX JOURS. Aucun
+  // niveau atteignable à 14 h ne savait la rapprocher ; le niveau ② le fait.
+  it("④ RETOURNÉ — la même facture scannée deux fois EST signalée au niveau ÉCONOMIQUE", () => {
+    const TAG = "17.08-23.08.26";
+    const w = { tag: TAG, monday: "2026-08-17",
+      blocks: [0, 1].map(() => ({ titles: Array(7).fill("Karlsruhe Gbf"), days: [], pers: [] })) };
+    const docs = sammleDokumente({ weeks: [w], rechnungZuordnung: {
+      [`${TAG}|0`]: { nr: "4711", betrag: 1240.5, dateiId: "f-foto", fname: "IMG_2231.jpg",
+        ts: "2026-08-18T09:00:00.000Z", von: "Anna" },
+      [`${TAG}|1`]: { nr: "4711", betrag: 1240.5, dateiId: "f-scan", fname: "Scan_4711.pdf",
+        ts: "2026-08-24T16:00:00.000Z", von: "Büro" },
+    } }).filter((d) => d.kategorie === "rechnung");
+    expect(docs).toHaveLength(2);
+    expect(docs.map((d) => d.lieferant)).toEqual(["Karlsruhe Gbf", "Karlsruhe Gbf"]);
+    expect(docs.map((d) => d.belegNr)).toEqual(["4711", "4711"]);
+    expect(docs.map((d) => d.betragCt)).toEqual([124050, 124050]);
+    const g = dubletten(wieDerBildschirm(docs));
+    expect(g, "le contrôle voit enfin les deux dépôts de la même facture").toHaveLength(1);
+    expect(g[0].art, "on rapproche, on ne tranche pas").toBe(DUBLETTE_WAHRSCHEINLICH);
+    expect(g[0].grund).toBe("gleicher Lieferant und gleiche Belegnummer");
+    expect(g[0].betragCt).toBe(124050);
   });
 
   it("④ DÉFAUT RÉPARÉ (03.09) : l'empreinte n'exclut plus — les deux exemplaires sont rapprochés", () => {
@@ -293,15 +351,18 @@ describe("NACHSPIEL R21/A11 — les doublons, depuis le producteur réel du Date
     expect(ohneDatei[0].art).toBe(DUBLETTE_WAHRSCHEINLICH);
   });
 
-  // VERDICT ④ — SAIN au sens strict : aucun ÉTAT FAUX ne se produit. La
-  // mesure confirme le manque mécanique (les niveaux ② et ③ n'ont pas de
-  // producteur — et la cause n'est pas la projection de l'écran, c'est
-  // `dok()` qui ne porte ni fournisseur ni montant), mais `dubletten` ne
-  // supprime rien, ne rembourse rien et ne décide rien : un rapprochement
-  // qui ne se forme pas ne fait entrer aucune valeur fausse nulle part.
-  // CE QUI RESTE OUVERT est noté hors de ce banc : alimenter `lieferant` et
-  // `betragCt` demande de toucher `datencenter/logic.js` (`dok()`) et
-  // `DokumentPrüfung.jsx` — deux fichiers hors de la propriété de cet agent.
+  // VERDICT ④ — 03.09 (15 h 30), APRÈS LA RÉPARATION R22. Ce qui était noté
+  // « reste ouvert, hors de la propriété de l'agent » a été fait : `dok()`
+  // (datencenter/logic.js l.145-177) pose `lieferant`/`belegNr`/`betragCt` et
+  // `DokumentPrüfung.jsx` (l.54-59) les passe. Le niveau ② se joue désormais de
+  // bout en bout depuis le producteur réel, sur la Rechnung, à deux jours
+  // d'écart — c'est le double paiement que le §12.1 est écrit pour montrer.
+  // OFFEN, mesuré et non supposé : la moitié Tankbeleg. Le montant traverse, la
+  // Tankstelle n'existe dans aucune source (kraftstoff/repository.js l.332 et
+  // l.428), donc `lieferant` reste "" (datencenter/logic.js l.215-231, l.229
+  // n'écrit que `betragCt`) et le niveau ③ n'a pas de clé. Le cas nommé par le
+  // grave R21 — le Beleg photographié puis scanné sous deux noms — reste
+  // invisible tant que la Tankstelle n'est pas captée à la saisie.
 });
 
 // ------------------------------------------------------------

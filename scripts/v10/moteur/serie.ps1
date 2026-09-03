@@ -423,8 +423,18 @@ function PoolPflegen {
     & node "scripts/v10/greffier/greffier.mjs" "--dossier" $r 2>$null | Out-Null
     $doss = Join-Path $Repo ("docs\AUTOPILOT\V10\INSTRUIT\{0}.md" -f $r)
     if (-not (Test-Path $doss)) { Log "POOL: pas de dossier instruit pour $r - saute (motif ecrit, jamais un silence)."; continue }
-    # 2. son couloir de profil, refait a neuf (session fraiche du maitre)
-    $couloir = (& node "scripts/v10/oeil/profil-couloir.mjs" $r 2>$null | Select-Object -Last 1)
+    # 2. son couloir de profil, refait a neuf — SANS LA SESSION DU MAITRE.
+    # 03.09 (soir) — K-1715 §2 : LE POOL NE DERIVE PLUS LE MAITRE. Chaque
+    # couloir etait une COPIE du profil Chrome de Wilfrid, session vivante
+    # comprise ; Supabase fait TOURNER le refresh token (rotation avec
+    # detection de reutilisation), donc la premiere copie qui relevait le
+    # jeton deconnectait le maitre ET toutes les autres copies. C'est la
+    # cause des « session perdue » a repetition et de la fenetre
+    # d'anmeldung rejouee deux fois par jour. --ohne-sitzung laisse les
+    # porteurs de session chez le maitre : le mesureur arrive devant le
+    # formulaire, et SCHIRM s'y connecte lui-meme par le coffre (session
+    # PROPRE, sa propre famille de jetons — schirm.mjs, K-1715 §2).
+    $couloir = (& node "scripts/v10/oeil/profil-couloir.mjs" $r "--ohne-sitzung" 2>$null | Select-Object -Last 1)
     if (-not $couloir) { Log "POOL: couloir de profil impossible pour $r - saute."; continue }
     # K-0997 : UN PROFIL CHROME SE DONNE TOUJOURS EN CHEMIN ABSOLU. Un chemin
     # relatif parti d'ici a fabrique un dossier `R08/` et un

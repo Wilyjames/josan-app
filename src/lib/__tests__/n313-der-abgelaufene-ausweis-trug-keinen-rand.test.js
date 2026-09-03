@@ -66,7 +66,9 @@ import { TODO_PRIO } from "../../modules/koordination/logic.js";
 const src = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
 const STYLES = src("../../styles.js");
 const CENTER = src("../../modules/notifications/components/NotificationCenter.jsx");
-const VERWALTUNG = src("../../modules/verwaltung/components/VerwaltungBereich.jsx");
+// 03.09 (17 h 30) : le bloc d emission des echeances est descendu au magasin
+// (dokumentAblaufMelden, reparation R07 ⑥) — le banc lit la source d aujourd hui.
+const VERWALTUNG = src("../../modules/verwaltung/repository.js");
 const FZ_WAECHTER = src("../../modules/fuhrpark/components/FuhrparkWaechter.jsx");
 const FG_KONFLIKT = src("../../modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx");
 const UK_REPO = src("../../modules/unterkunft/repository.js");

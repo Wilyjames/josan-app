@@ -102,14 +102,17 @@ describe("R20 · la porte d'ecriture ne garde que la moitie de ce qu'on lui conf
     const wieder = ziele.find((x) => x.id === z.id);
     expect(wieder.status).toBe("erreicht");
     expect(wieder.rolle).toBe("einsatzleiter");
-    // Assertion inversee : appele a la main avec un id — geste d'aucun
-    // ecran — `zielSpeichern` re-declare le Ziel tel qu'on le lui donne.
+    // 03.09.2026 — L'ASSERTION INVERSEE EST RETOURNEE. La porte est reparee
+    // (`zielSpeichern` reprend l'existant comme `todoSpeichern`) : appelee a
+    // la main avec un id, elle CORRIGE le titre et ne re-declare plus ni le
+    // statut ni le role. Le garde-fou annonce ci-dessus est pose.
     const neuDeklariert = await koordinationRepository.zielSpeichern({
       id: z.id, periode: "tag", datum: "2026-06-15",
       titel: "Alle Schicht-Bestaetigungen bis 12 Uhr (korrigiert)",
     });
-    expect(neuDeklariert.status).toBe("offen");
-    expect(neuDeklariert.rolle).toBe(null);
+    expect(neuDeklariert.titel).toBe("Alle Schicht-Bestaetigungen bis 12 Uhr (korrigiert)");
+    expect(neuDeklariert.status).toBe("erreicht");
+    expect(neuDeklariert.rolle).toBe("einsatzleiter");
   });
 
   it("un statut de Ziel inconnu doit etre refuse comme l'est celui d'une Aufgabe", async () => {

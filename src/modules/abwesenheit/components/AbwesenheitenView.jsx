@@ -259,8 +259,15 @@ function AuFehlt({ antraege, setAntraege, toast, akteur }) {
                 disparaît pas), la porte du n°213 reste ouverte — on cesse
                 seulement de réclamer. 03.09 : le libellé passe par tt() — la garde
                 i18n.coverage ne laisse plus d allemand nu dans le JSX. */}
+            {/* 03.09.2026, R04 · A8 — MESURÉ : le mot que porte un dossier clos
+                (« AU nie erhalten ») sortait NU, seul allemand de cet écran à
+                ne pas passer par tt(). Le garde i18n.coverage ne le voyait pas
+                — ce n'est pas un littéral du JSX, c'est une CONSTANTE importée,
+                et le parcours d'arbre ne suit pas les imports. Un Roumain lisait
+                donc « 🗄 AU nie erhalten · Somație încheiată » : la moitié de la
+                puce dans sa langue, l'autre en allemand. */}
             {f.abgeschlossen && <span className="wchip" style={{ marginLeft: 6 }}>
-              🗄 {AU_ABSCHLUSS_GRUND} · {tt("Mahnung beendet")}</span>}
+              🗄 {tt(AU_ABSCHLUSS_GRUND)} · {tt("Mahnung beendet")}</span>}
             {setAntraege && <div className="kf-item-z no-print" style={{ marginTop: 6 }}>
               <label className={"btn-ghost sm filebtn" + (busy === f.id ? " disabled" : "")}>
                 📎 <span>{busy === f.id ? tt("Wird hochgeladen …") : tt("AU nachreichen")}</span>

@@ -134,7 +134,15 @@ describe("n°171 · KETTE — l'écran interroge la porte, plus une liste à la 
 
   it("⑧ la porte unique tient bien l'index — c'est elle qui rend le compte possible", () => {
     expect(FILES).toMatch(/export async function saveFile\(/);
-    expect(FILES).toMatch(/state:fileindex/);
+    // 03.09.2026, R21 (defauts ① et ②) : la clef n'est plus une chaine ecrite
+    // en dur ici — elle vient de l'organe de l'invariant (`lib/fileindex.js`,
+    // `FILEINDEX_KEY`), et l'ecriture passe par la porte serialisee
+    // `sSeriell` au lieu d'un lire-modifier-ecrire dans un try/catch muet.
+    // Ce que ce banc garde est INTACT : c'est bien `saveFile` qui tient
+    // l'index, et un depot dont la ligne manque ne se dit plus « reussi ».
+    expect(FILES).toMatch(/FILEINDEX_KEY/);
+    expect(FILES).toMatch(/from "\.\/fileindex\.js"/);
+    expect(FILES).toMatch(/sSeriell\(FILEINDEX_KEY/);
   });
 
   it("⑨ la nouvelle étiquette part avec ses cinq traductions (I6)", async () => {

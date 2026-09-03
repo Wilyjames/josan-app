@@ -150,6 +150,12 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
       // récursif à logEreignis, qui se bloquerait sur `sSeriell`).
       const marke = (vorher.length <= ARCHIV_MAX && zusammen.length > ARCHIV_MAX)
         ? [{
+            // 03.09.2026 (17 h) — CE CODE A UN NOM, MAINTENANT. Écrit hors de
+            // `logEreignis`, il échappait au balayage de K-1676 : aucun
+            // libellé, l'écran Verlauf le rendait par le repli brut (« verlauf
+            // archiv grenze ueberschritten ») hors tt(). Le libellé vit dans
+            // `verlauf/aktionen.js#AKTION_LABEL`, et le balayage lit désormais
+            // CE fichier nommément.
             id: rid(), ts: new Date().toISOString(), domaene: "system",
             aktion: "verlauf_archiv_grenze_ueberschritten",
             akteur: "System", rolle: null, ref: null,

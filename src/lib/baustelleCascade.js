@@ -3,7 +3,8 @@
 // ses occurrences hebdomadaires. Les index de Kasten restants sont reindexes,
 // afin que LN, fichiers, factures et notifications continuent de viser la bonne
 // carte. Un audit minimal est conserve, sans conserver les donnees supprimees.
-import { sGet, sSet } from "./storage.js";
+import { sGet, sSet, sSeriell } from "./storage.js";
+import { FILEINDEX_KEY } from "./fileindex.js";
 import { logEreignis } from "./verlauf.js";
 import { clean, slug } from "./format.js";
 import { queryClient } from "../data/queryClient.js";
@@ -167,8 +168,44 @@ function collectFileIds(value, out = new Set()) {
   return out;
 }
 
+// ------------------------------------------------------------
+//  03.09.2026, R21 (défaut ③) — LA CASCADE LAISSAIT SA LIGNE D'INDEX.
+//
+//  MESURÉ (banc A10, « la cascade laisse les binaires et leurs lignes ») : la
+//  cascade mettait bien `file:<id>` à null pour les fichiers du chantier
+//  supprimé, mais ne touchait JAMAIS `state:fileindex`. Les lignes restaient —
+//  « ligne sans fichier », l'autre moitié de l'invariant §IV. Elles partaient
+//  à chaque Backup et faisaient échouer la restauration, qui ne passe QUE par
+//  l'index (lib/backup.js l.189).
+//
+//  LA DÉCISION (recommandation R21, alignée sur les photos) : les lignes du
+//  chantier supprimé PARTENT avec leurs binaires, et le nombre retiré est
+//  TRACÉ — à l'audit (`indexzeilen`) et au Verlauf. Une suppression muette
+//  d'index serait exactement la faute qu'on répare.
+//  L'écriture passe par la MÊME porte sérialisée que `lib/files.js` : une
+//  cascade et un dépôt simultanés ne se marchent plus dessus.
+//  Un index illisible (non-liste, après restauration) n'est pas RÉÉCRIT ici :
+//  on ne jette pas ce qu'on ne sait pas lire — le fait est dit, pas dissimulé.
+// ------------------------------------------------------------
+const indexZeileId = (x) => (x && typeof x === "object" ? String(x.id || "") : String(x == null ? "" : x));
+async function fileindexZeilenEntfernen(fileIds) {
+  const weg = new Set([...(fileIds || [])].map((x) => String(x || "")).filter(Boolean));
+  if (!weg.size) return [];
+  return sSeriell(FILEINDEX_KEY, async () => {
+    const roh = await sGet(FILEINDEX_KEY, []);
+    if (!Array.isArray(roh)) {
+      console.warn("[cascade] Dateiindex unlesbar — Zeilen bleiben:", weg.size);
+      return [];
+    }
+    const bleibt = roh.filter((z) => !weg.has(indexZeileId(z)));
+    if (bleibt.length === roh.length) return [];
+    await sSet(FILEINDEX_KEY, bleibt);
+    return roh.filter((z) => weg.has(indexZeileId(z))).map(indexZeileId);
+  });
+}
+
 export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", grund = "Baustelle geloescht" } = {}) {
-  if (!plan || (!((plan.refs || []).length) && !planNamen(plan).length)) return { bereiche: 0, dateien: 0 };
+  if (!plan || (!((plan.refs || []).length) && !planNamen(plan).length)) return { bereiche: 0, dateien: 0, indexzeilen: 0 };
   const removed = [];
   // Compteur d'audit HONNÊTE : chaque store réellement écrit compte pour 1.
   let bereiche = 0;
@@ -535,12 +572,16 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
 
   const fileIds = collectFileIds(removed);
   await Promise.all([...fileIds].map((id) => sSet("file:" + id, null)));
+  // R21 (03.09.2026) : le binaire ET sa ligne — voir l'en-tête ci-dessus.
+  const indexZeilen = await fileindexZeilenEntfernen(fileIds);
 
   await Promise.all(ausstehend.map(([k, v]) => sSet(k, v))); // n°77 : tout part d'un coup
   const altAudit = lese(BAUSTELLE_DELETE_AUDIT_KEY, []);
   const eintrag = { id: `bst-audit-${Date.now()}`, baustelle: plan.baustelle || null,
     baustellen: planNamen(plan), wer, grund,
-    ts: new Date().toISOString(), kaesten: (plan.refs || []).length, bereiche, dateien: fileIds.size };
+    ts: new Date().toISOString(), kaesten: (plan.refs || []).length, bereiche, dateien: fileIds.size,
+    // R21 (03.09.2026) : combien de LIGNES d'index sont parties avec eux.
+    indexzeilen: indexZeilen.length };
   await sSet(BAUSTELLE_DELETE_AUDIT_KEY, [...(Array.isArray(altAudit) ? altAudit : []), eintrag]);
   // La trace universelle (cahier §1) reçoit l'acte de suppression. Le champ
   // s'appelle `geloescht`, PAS `baustelle(n)` : une cascade ULTÉRIEURE d'un
@@ -550,7 +591,8 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
     await logEreignis({ domaene: "planung", aktion: "baustelle_geloescht", akteur: wer, grund,
       details: { geloescht: [...new Set([...(plan.refs || []).map((r) => clean(r.titel)),
         ...((plan.baustellen || []).map(clean))])].filter(Boolean),
-        kaesten: eintrag.kaesten, bereiche, dateien: fileIds.size } });
+        kaesten: eintrag.kaesten, bereiche, dateien: fileIds.size,
+        indexzeilen: indexZeilen.length } });
   } catch { /* la cloche ne fait jamais échouer l'acte */ }
   queryClient.invalidateQueries();
   return eintrag;

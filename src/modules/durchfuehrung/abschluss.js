@@ -27,8 +27,12 @@ const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 // rendre l'exigence rétroactive repeindrait en rouge des mois dont l'Ist-Zeit
 // n'est plus saisissable et dont la paie est déjà payée. Avant elle, le
 // comportement d'hier survit à la virgule près.
-// OUVERT, hors de ce fichier : `legacy/App.jsx` l.2294 déclare la MÊME date de
-// son côté ; le jour où quelqu'un peut y toucher, elle doit s'importer d'ici.
+// 03.09.2026, vague de rejeu — LA FIN OUVERTE EST FERMÉE. Cette ligne disait :
+// « OUVERT, hors de ce fichier : legacy/App.jsx l.2294 déclare la MÊME date de
+// son côté ; le jour où quelqu'un peut y toucher, elle doit s'importer d'ici. »
+// C'est fait, par le propriétaire d'App.jsx : il importe désormais la constante
+// de ce fichier et se contente de la ré-exporter. Une seule autorité — ICI.
+// Le banc `agenten-r10-ist-zeiten-ampel` le mesure des deux côtés.
 export const ISTZEIT_PFLICHT_AB = "2026-09-01";
 
 /** Le jour d'une ligne de Durchführung, en ISO — "" si elle n'en porte pas

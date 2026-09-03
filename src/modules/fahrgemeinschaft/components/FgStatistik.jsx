@@ -9,10 +9,24 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { fgRegelnRepository } from "../repository.js";
-import { fgStatistik } from "../logic.js";
+import { fgStatistik, fgRegelnMitStandard } from "../logic.js";
 
-export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [], regeln = {}, toast, akteur }) {
+// 03.09.2026 · R14, batterie A9 (« l'écran ») — mesuré par
+// `agenten-axe-r14-a8-a9-sprachen-und-schirm.test.js` : rendu avec un objet
+// de règles INCOMPLET (le défaut `regeln = {}` de cette signature, ou le
+// premier rendu avant que la requête `["fahrgemeinschaft","regeln"]` ne
+// réponde), l'écran affichait « Zeit-Toleranz: undefined min · Umweg-Grenze:
+// undefined km · Verbrauch: undefined L/100 » — et, pire qu'un trou, deux
+// affirmations FAUSSES : « Dienstwagen zuerst: nein · Privatautos erlaubt:
+// nein », alors que le standard du module dit ja pour les deux (§23,
+// FG_REGELN_STANDARD). Le bouton « Regeln ändern » ouvrait ensuite un
+// formulaire dont chaque `value` valait `undefined`.
+// `fgRegelnMitStandard` existe exactement pour ça — le repository l'applique
+// déjà à la lecture ; l'écran, qui peut recevoir moins, doit l'appliquer
+// aussi. Un seuil non réglé se lit à sa valeur STANDARD, jamais « undefined ».
+export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [], regeln: regelnRoh = {}, toast, akteur }) {
   const st = useMemo(() => fgStatistik(fahrgemeinschaften, vorschlaege), [fahrgemeinschaften, vorschlaege]);
+  const regeln = useMemo(() => fgRegelnMitStandard(regelnRoh), [regelnRoh]);
   const [form, setForm] = useState(null);
 
   const speichern = async () => {

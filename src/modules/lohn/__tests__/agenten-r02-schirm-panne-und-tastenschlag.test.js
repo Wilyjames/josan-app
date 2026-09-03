@@ -114,8 +114,11 @@ describe("R02 · l'écran du Stundenzettel et la panne de ses sources", () => {
     // Et `sGet` attrape tout : le rejet n'atteint jamais la requête.
     expect(SPEICHER, "hors ligne : dernier état connu, pas une erreur")
       .toContain("catch(e){ // hors ligne / réseau : dernier état connu");
+    // 03.09 (15 h 30) : le repli n'est plus PARTAGÉ (finition) — `repliKopie(fb)`
+    // rend une copie, deux lectures ne se passent plus le même objet. Ce que
+    // ce banc garde est inchangé : ce `catch` rend un repli, jamais un rejet.
     expect(SPEICHER, "en local : le repli, pas une erreur")
-      .toContain("catch{return MEM[key]??fb;}");
+      .toContain("catch{return MEM[key]??repliKopie(fb);}");
   });
 
   it("SAIN — la session morte est arrêtée en amont (n°339), pas devant le document", () => {

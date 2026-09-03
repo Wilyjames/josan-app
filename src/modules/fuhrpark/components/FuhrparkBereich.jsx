@@ -231,14 +231,17 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
   );
 }
 
-function FahrzeuglisteTab({ fp, mitarbeiter, toast }) {
+function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
   const [form, setForm] = useState(null);
   const loeschen=async(f)=>{
     // Cascade : le véhicule emporte ses affectations, ses événements, ses coûts.
     if(!await frage({titel:tt("Fahrzeug wirklich löschen?"),text:f.kennzeichen,
       details:tt("Zuordnungen, Ereignisse, Kosten und Versicherungen werden ebenfalls gelöscht."),
       wort:tt("LÖSCHEN")}))return;
-    await fp.loeschen(f.id);toast&&toast(tt("Fahrzeug gelöscht"));};
+    // 03.09.2026, R12/A13 — la corbeille signait « System » : l'akteur du
+    // profil courant part avec le geste (n°129, la suppression NOMME son objet
+    // ET son auteur ; la facade repository.loeschen(id, akteur) le porte).
+    await fp.loeschen({ id: f.id, akteur });toast&&toast(tt("Fahrzeug gelöscht"));};
 
   // Konzept Optimierung 08.08 §4.1 — ce qui coûte pour rien dans le parc.
   // Les chiffres viennent des sources OFFICIELLES du Fuhrpark : Ereignisse
@@ -1534,7 +1537,7 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole 
     case "fzversicherung": return <VersicherungTab fp={fp} toast={toast} />;
     case "fzkosten":   return <KfzKostenTab fp={fp} toast={toast} />;
     case "fzliste":
-    default:           return <FahrzeuglisteTab fp={fp} mitarbeiter={ma} toast={toast} />;
+    default:           return <FahrzeuglisteTab fp={fp} mitarbeiter={ma} toast={toast} akteur={akteur} />;
     }
   })();
 

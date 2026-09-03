@@ -17,6 +17,10 @@ import { notificationsRepository } from "../notifications/repository.js";
 export const UNTERKUNFT_KEY = "state:unterkunft";
 export const UNTERKUNFT_QK = ["unterkunft"];
 
+/** 03.09.2026, agents (R13) — la borne de debut d'une Belegung, lue comme
+ *  partout ailleurs dans le module (jour ISO, sans l'heure). */
+const tagVon = (b) => String((b && b.von) || "").slice(0, 10);
+
 const rid = () =>
   (typeof crypto !== "undefined" && crypto.randomUUID)
     ? crypto.randomUUID()
@@ -338,6 +342,15 @@ const _roh = {
     const b = u && (u.belegungen || []).find((x) => x.id === belegungId);
     if (!b) throw new Error("Belegung nicht gefunden.");
     const ende = bis || heuteIso();
+    // 03.09.2026, agents (R13 · batterie V10, axes A5 / T-integrite) — LA
+    // PORTE DE SORTIE NE REPASSAIT PAS PAR LE GARDE DE LA PORTE D'ENTREE.
+    // `belegungAendern` (l.237) refuse « Ende liegt vor dem Beginn » ;
+    // `freigeben` ecrivait `bis` sans rien verifier. Une fin ANTERIEURE au
+    // debut fabrique une occupation qui n'a jamais eu lieu et que `deckt`
+    // ne couvre plus nulle part : la nuit disparait du compte des tetes,
+    // donc de la vacance, donc des euros repartis a la Statistik. Meme
+    // question, meme message, meme autorite que l'autre porte.
+    if (ende < tagVon(b)) throw new Error("Ende liegt vor dem Beginn.");
     const neu = { ...u, belegungen: u.belegungen.map((x) => (x.id === belegungId ? { ...x, bis: ende } : x)) };
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((x) => (x.id === u.id ? neu : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "freigegeben", akteur, ref: id,
@@ -584,6 +597,15 @@ const _zuordnungen = {
     const z = alt.find((x) => x.id === id);
     if (!z) throw new Error("Zuordnung nicht gefunden.");
     const ende = bis || heuteIso();
+    // 03.09.2026, agents (R13 · A5 / T-integrite) — meme asymetrie que
+    // `freigeben` : `zuordnungFehler` refuse une fin avant le debut a
+    // `anlegen` et a `aendern`, et `beenden` ecrivait `bis` en direct. Une
+    // Zuordnung a l'envers ne compte plus AUCUNE nuit (`naechteImMonat` rend
+    // 0) : sa part du loyer s'evapore et la maison passe en Leerstand total
+    // sans qu'aucun geste ne l'ait dit. Le garde du module tranche, une
+    // seule fois ecrit.
+    const zFehler = zuordnungFehler({ ...z, bis: ende });
+    if (zFehler) throw new Error(zFehler);
     const nz = { ...z, beendet: true, bis: ende };
     const neu = alt.map((x) => (x.id === id ? nz : x));
     await sSet(UNTERKUNFT_ZUORDNUNG_KEY, { zuordnungen: neu });
@@ -654,6 +676,14 @@ const _vertraege = {
     const v = alt.find((x) => x.id === id);
     if (!v) throw new Error("Vertrag nicht gefunden.");
     const ende = bis || heuteIso();
+    // 03.09.2026, agents (R13 · A5 / T-integrite) — la troisieme porte de la
+    // meme famille. `vertragFehler` refuse une fin avant le debut ; `beenden`
+    // ne le demandait pas. Or le TERME fait autorite sur le MONTANT depuis le
+    // n°253 : un contrat termine AVANT son propre debut rend `monatsKostenAm`
+    // a 0 pour tous ses mois, et la dette deja planifiee cesse d'etre
+    // reclamee. Un loyer ne s'efface pas parce qu'on ferme mal un contrat.
+    const vFehler = vertragFehler({ ...v, bis: ende });
+    if (vFehler) throw new Error(vFehler);
     const nv = { ...v, status: "Beendet", bis: ende };
     await sSet(UNTERKUNFT_VERTRAG_KEY, { vertraege: alt.map((x) => (x.id === id ? nv : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "vertrag_beendet", akteur,

@@ -544,6 +544,49 @@ const kv = {
     return { id, geloescht };
   },
 
+  // 03.09.2026, R12/A10 — LA SECONDE MOITIE DE LA CASCADE : « le conducteur
+  // supprime et sa Zuordnung » (DOSSIER R12 §III A10). La premiere moitie —
+  // le vehicule supprime et ses papiers — est tenue par `loeschen` (n°390).
+  // L'autre ne l'etait PAS : le tick du 02.09 l'avait laissee « a instruire »
+  // (INSTRUIT/AGENTEN/R12.md §III.1). Mesure du 03.09 : `verwaltung/
+  // repository.js:353 mitarbeiterEntfernt` archive les Dokumente et les
+  // Nachweise, et ne connait PAS le Fuhrpark. Un Mitarbeiter retire laissait
+  // donc une periode OUVERTE sur une voiture, et cette voiture restait
+  // `mitarbeiterId: <un homme qui n'existe plus>` — c'est-a-dire NON
+  // DISPONIBLE, au nom de personne, sans que rien ne le dise.
+  //
+  // DOCTRINE APPLIQUEE, celle du n°168/n°430 : on n'EFFACE pas les faits, on
+  // les FERME et on les NOMME. La periode est close a l'instant du retrait
+  // avec son motif (l'historique « qui conduisait quand » reste lisible pour
+  // les Fahrten et les amendes) ; la voiture redevient libre ; chaque geste
+  // laisse sa ligne (n°158). Le Fuehrerschein n'est PAS touche : c'est un
+  // document, et `fuehrerscheinBestand` le NOMME deja comme verwaist
+  // (invariant IDENTITY, n°333) plutot que de le detruire en silence.
+  async mitarbeiterEntfernt(mitarbeiterId, akteur) {
+    if (!mitarbeiterId) return { perioden: 0, fahrzeuge: 0 };
+    const S = norm(await sGet(FUHRPARK_KEY, null));
+    const jetzt = new Date().toISOString();
+    const offene = (S.zuordnungen || []).filter((z) => z && z.mitarbeiterId === mitarbeiterId && !z.bis);
+    const wagen = (S.fahrzeuge || []).filter((f) => f && f.mitarbeiterId === mitarbeiterId);
+    if (!offene.length && !wagen.length) return { perioden: 0, fahrzeuge: 0 };
+    await sSet(FUHRPARK_KEY, { ...S,
+      fahrzeuge: S.fahrzeuge.map((f) => f.mitarbeiterId === mitarbeiterId ? { ...f, mitarbeiterId: null } : f),
+      zuordnungen: (S.zuordnungen || []).map((z) => (z && z.mitarbeiterId === mitarbeiterId && !z.bis)
+        ? { ...z, bis: (!z.von || jetzt >= String(z.von)) ? jetzt : z.von,
+            beendetVon: (typeof akteur === "string" ? akteur : "") || "",
+            beendetAm: jetzt, beendetGrund: "Mitarbeiter entfernt" }
+        : z) });
+    for (const f of wagen)
+      await spure({ aktion: "fahrzeug_freigegeben", ref: f.id, akteur: akteur || null,
+        vorher: mitarbeiterId, nachher: null, grund: "Mitarbeiter entfernt",
+        details: { kennzeichen: f.kennzeichen || null, mitarbeiterId } });
+    await spure({ aktion: "fahrzeug_zuordnungen_beendet", ref: mitarbeiterId, akteur: akteur || null,
+      vorher: String(offene.length), nachher: "0", grund: "Mitarbeiter entfernt",
+      details: { mitarbeiterId, perioden: offene.length, fahrzeuge: wagen.length,
+        kennzeichen: wagen.map((f) => f.kennzeichen || f.id) } });
+    return { perioden: offene.length, fahrzeuge: wagen.length };
+  },
+
   async versicherungLoeschen(id) {
     const S=norm(await sGet(FUHRPARK_KEY,null));
     // 03.09.2026 — banc SPUR (A10) : effacer une assurance, c'est laisser une
@@ -888,7 +931,16 @@ const _fuhrparkRepositoryRoh = {
       await tSpeichern(neu).catch((e) => console.error("[fuhrpark] tables", e));
     return neu;
   },
-  async loeschen(id) { return kv.loeschen(id); },
+  // 03.09.2026, R12/A13 — la facade PERDAIT l'akteur que `kv.loeschen(id, akteur)`
+  // attend (implementation l.524) : le proces-verbal de la suppression signait
+  // « System » ou l'acteur de session, jamais celui que l'appelant nomme. Un
+  // vehicule, son assurance et un constat a 1 200 EUR partaient sous une
+  // signature qui n'etait pas celle du geste (n°129 : la suppression NOMME).
+  async loeschen(id, akteur) { return kv.loeschen(id, akteur); },
+  // 03.09.2026, R12/A10 — l'organe existe ici ; son point d'appel (le retrait
+  // d'un Mitarbeiter, src/legacy/App.jsx l.9527) est HORS de ce Revier et
+  // reste a cabler : voir `offen`.
+  async mitarbeiterEntfernt(maId, akteur) { return kv.mitarbeiterEntfernt(maId, akteur); },
 
   async zuordnen(args) {
     // Miroir serveur = trigger sur fahrzeuge.aktueller_mitarbeiter_id —

@@ -22,7 +22,7 @@ import {
   rueckwirkendeFaellige, RUECKWIRKEND_TEXT,
 } from "./logic.js";
 import { istRueckwirkend } from "./rueck.js";
-import { ablehnungGrundFehler } from "./versionierung.js";
+import { ablehnungGrundFehler, rueckwirkendFehler } from "./versionierung.js";
 
 const STATI = ["bestaetigt", "abgelehnt", "pendeln"];
 
@@ -65,13 +65,38 @@ export const schichtBestaetigen = befehlDefinieren("schichtBestaetigen", {
   },
 
   // ② Ce que le métier interdit, quel que soit le profil.
-  pruefen: ({ einsatz, week, status, grund, stellvertretend }) => {
+  pruefen: ({ einsatz, week, status, grund, quelle, stellvertretend, erfasstVon }) => {
     if (!week || !einsatz) return "Schicht oder Woche fehlt";
     if (!STATI.includes(status)) return "Unbekannte Antwort";
     // Un refus fait passer la relance au niveau `ersatz` : l'Einsatzleitung
     // doit remplacer quelqu'un, et sans motif elle ne sait pas quoi chercher.
     const gFehler = ablehnungGrundFehler({ status, grund });
     if (gFehler) return gFehler;
+    // ------------------------------------------------------------
+    //  03.09.2026 · R09/A13 · A1 — LA PROCURATION EST NOMMÉE, MOTIVÉE ET
+    //  SOURCÉE, ICI COMME AUX DEUX AUTRES PORTES.
+    //
+    //  Ce que cela remplace : le commentaire de la porte de la SEMAINE
+    //  (l.123) désigne déjà ce chemin — « l'Einsatzleitung inscrit, Schicht
+    //  par Schicht, par `schichtBestaetigen` en stellvertretend (motif et
+    //  source exigés) » — mais RIEN ne les exigeait ici. `erfassen` et
+    //  `validieren` (repository.js l.376, l.460) appellent tous deux
+    //  `rueckwirkendFehler` ; la troisième porte, elle, laissait passer une
+    //  inscription rétroactive sans motif, sans canal, et sans le nom de qui
+    //  écrit. L'entrée (135) du Wortlaut est pourtant sans réserve : « Motif
+    //  obligatoire et canal enregistré, vérifiés là où le retour prend effet,
+    //  pas seulement à l'écran. » Le même juge, donc, pour les trois portes.
+    //
+    //  `erfasstVon` : la l.167 dit « le einsatzplanner peut néanmoins
+    //  confirmer à sa place » — à SA place, sous SON nom. Une procuration
+    //  anonyme n'est pas une procuration : c'est un automate.
+    // ------------------------------------------------------------
+    if (stellvertretend) {
+      if (!clean(erfasstVon))
+        return "Wer trägt nach? Eine stellvertretende Bestätigung braucht den Namen der Einsatzleitung";
+      const rFehler = rueckwirkendFehler({ istEinsatzleiter: true, grund, quelle });
+      if (rFehler) return rFehler;
+    }
     // §3.4 : après la fin de la Schicht, le Mitarbeiter ne répond plus
     // lui-même — seule l'Einsatzleitung inscrit, et elle passe par le
     // chemin « stellvertretend », qui exige motif et source.
@@ -80,11 +105,17 @@ export const schichtBestaetigen = befehlDefinieren("schichtBestaetigen", {
     return null;
   },
 
-  schreiben: ({ week, einsatz, status, grund, quelle }) =>
+  schreiben: ({ week, einsatz, status, grund, quelle, stellvertretend, erfasstVon }) =>
     bestaetigungRepository.antwort({
       tag: week.tag, name: einsatz.name, monday: week.monday,
       schichtKey: sKey(einsatz), status, grund: grund || null,
       quelle: quelle || "app",
+      // 03.09.2026 · R09/A13 — QUI signe, quand ce n'est pas le salarié.
+      // Sans ces deux champs le repository n'avait qu'un nom à écrire, celui
+      // du Mitarbeiter : la ligne de Verlauf d'une inscription par procuration
+      // était indistinguable de celle d'une confirmation donnée en personne.
+      stellvertretend: !!stellvertretend,
+      erfasstVon: stellvertretend ? clean(erfasstVon) : null,
       snap: schnappschuss(einsatz, week.monday),
       alleSchichten: alleSchichtenVon(week, einsatz.name),
       zuweisungId: einsatz.zuweisungId || null,

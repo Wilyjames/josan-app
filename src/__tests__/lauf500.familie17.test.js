@@ -75,9 +75,18 @@ describe("S412 · Teamleiter et le MÉDICAL · S403 · note interne", () => {
 describe("S404→S411 · chaque profil hors de son domaine", () => {
   // 03.09.2026 (Q25, Wilfrid) : la saisie des heures de bureau a son propre
   // domaine « buero » — quatorze domaines, tous nommes.
-  it("les quatorze domaines d'écriture sont NOMMÉS — rien n'est laissé au hasard", () => {
+  // 03.09.2026, R21 (defaut ④) — LE QUINZIEME : `dateien`. `SCHREIB_BEREICHE`
+  // n'avait aucun domaine fichiers/Postfach : `darfSchreiben("dateien", …)`
+  // rendait `false` pour tous, master compris, et le seul garde du retrait
+  // d'une photo de chantier etait `typeof updateWeek === "function"` — un
+  // mode d'affichage, pas un droit. Comme pour `buero` (Q25) ce matin, le
+  // chiffre monte parce qu'un droit qui existait DEJA de fait (les listes
+  // DARF_LN/DARF_RECH/DARF_TANK/DARF_FOTO de BaustellenPostfach.jsx et les
+  // categories de datencenter/logic.js) entre enfin dans le tableau ou on le
+  // compte — personne ne gagne ni ne perd rien.
+  it("les quinze domaines d'écriture sont NOMMÉS — rien n'est laissé au hasard", () => {
     const b = Object.keys(SCHREIB_BEREICHE);
-    expect(b).toEqual(["plan","material","fuhrpark","bestaetigung","durchfuehrung","nachtrag","nachtrag_entscheiden","abschluss","buero","kraftstoff","unterkunft","fahrgemeinschaft","kosten","entscheidung"]);
+    expect(b).toEqual(["plan","material","fuhrpark","bestaetigung","durchfuehrung","nachtrag","nachtrag_entscheiden","abschluss","buero","kraftstoff","unterkunft","fahrgemeinschaft","dateien","kosten","entscheidung"]);
     for (const k of b) {
       expect(SCHREIB_BEREICHE[k].label, k).toBeTruthy();
       expect(Array.isArray(SCHREIB_BEREICHE[k].standard), k).toBe(true);

@@ -369,13 +369,37 @@ export function abwesenheitAm(quelle, ma, iso) {
  *  gère les périodes (`von`..`bis`) — la variante Map ne voyait qu'un jour. */
 export function schulungAm(quelle, ma, iso) {
   if (!ma || !iso) return null;
+  // ------------------------------------------------------------
+  //  03.09.2026 — LA GRUPPENSCHULUNG VERROUILLAIT D'UN CÔTÉ ET LAISSAIT
+  //  PASSER DE L'AUTRE (mesure R07, `agenten-axe-r07-t-quer-…`, dernier it()).
+  //
+  //  Décision n°425 (Wilfrid, 02.09) : le formulaire offre « Mitarbeiter
+  //  (leer = alle) / Gruppenschulung » — « alle » veut dire TOUT LE MONDE.
+  //  La Verwaltung l'applique (`schulungsSperren` pose la clef `*|<jour>`,
+  //  `inSchulung` la lit après la clef nominative). ICI, le filtre exigeait
+  //  `s.mitarbeiterId === ma.id` : une Schulung sans Mitarbeiter nommé ne
+  //  verrouillait PERSONNE à la porte du planning, si bien que la Verwaltung
+  //  disait l'homme en formation pendant que `darfEingeplantWerden` le
+  //  laissait entrer. Même famille que K-0274, prise à l'autre bord.
+  //
+  //  La porte lit désormais la règle EXACTEMENT comme la Verwaltung : la
+  //  sienne d'abord (elle NOMME son thème), la Gruppenschulung ensuite —
+  //  l'ordre de `inSchulung`, pour que le motif affiché soit le même des deux
+  //  côtés de la frontière.
+  // ------------------------------------------------------------
+  const deckt = (s) => !!s && imZeitraum(iso, s.von || s.datum,
+    s.bis || s.bisDatum || s.von || s.datum);
+  const rohe = Array.isArray(quelle) ? quelle : (quelle && quelle.schulungen) || [];
+  // « alle » = pas de Mitarbeiter nommé. Cherchée dans la liste BRUTE, que le
+  //  contexte garde à côté de son index (`planungsKontext` n'indexe que les
+  //  Schulungen nominatives — OFFEN : les grouper sous une clef `*` y ferait
+  //  disparaître ce balayage, qui reste petit : une Gruppenschulung est rare).
+  const gruppe = () => (rohe.find((s) => s && !clean(s.mitarbeiterId) && deckt(s))) || null;
   if (quelle && quelle.__index) {
     const l = quelle.__index.sch.get(ma.id) || [];
-    return l.find((s) => imZeitraum(iso, s.von || s.datum, s.bis || s.von || s.datum)) || null;
+    return l.find(deckt) || gruppe();
   }
-  const schulungen = Array.isArray(quelle) ? quelle : (quelle && quelle.schulungen);
-  return ((schulungen || []).find((s) => s && s.mitarbeiterId === ma.id
-    && imZeitraum(iso, s.von || s.datum, s.bis || s.von || s.datum))) || null;
+  return (rohe.find((s) => s && clean(s.mitarbeiterId) === ma.id && deckt(s))) || gruppe();
 }
 
 /** LA PORTE. Rend `{erlaubt, gruende[]}` — et jamais un refus sans motif :

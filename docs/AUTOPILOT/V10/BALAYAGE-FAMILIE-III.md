@@ -85,27 +85,27 @@ déclencheur manquant.
 | src/i18n.js | 2218 | Automatisch |
 | src/i18n.js | 2291 | Leert alle operativen Tabellen, Protokolle, Verläufe und Benachrichtigungen. Einsatzplanung, Stammdaten, Einst |
 | src/legacy/App.jsx | 1368 | Lohn (automatisch) |
-| src/legacy/App.jsx | 2040 | 🎂 Heute hat ${m.name} Geburtstag (${age}) — die App gratuliert automatisch in seiner Sprache. |
-| src/legacy/App.jsx | 2083 | Automatisch geprüft: Plan gesendet · von allen bestätigt · LN & RE vollständig. Manuell: abgerechnet. |
-| src/legacy/App.jsx | 4347 | Automatisch |
-| src/legacy/App.jsx | 5310 | Strecke(n) nicht automatisch ermittelbar — Baustellen-Adresse prüfen oder km manuell eintragen (Automatik benö |
-| src/legacy/App.jsx | 5486 | Wochen älter als 8 Wochen — automatisch archiviert, vollständig konsultierbar, nichts geht verloren |
-| src/legacy/App.jsx | 5908 | Bestätigte Krankmeldungen und genehmigte Urlaube fließen automatisch in die Planung ein: Abwesende werden bei  |
-| src/legacy/App.jsx | 6530 | Upload durch den Sakra der Schicht (ohne Sakra: das ganze Team). „Geprüft“ setzt automatisch den LN-Haken des  |
-| src/legacy/App.jsx | 7271 | Automatisch |
-| src/legacy/App.jsx | 8519 | Alles beginnt bei der Baustelle — je Baustelle laufen ⬇ Einnahmen und ⬆ Ausgaben (Stundenlohn der Beteiligten  |
-| src/legacy/App.jsx | 8607 | 1 · Automatisch: |
-| src/legacy/App.jsx | 8691 | Vorjahresdaten erscheinen automatisch, wenn das Register 2025-Rechnungen enthält. |
-| src/legacy/App.jsx | 8707 | Selbstkosten €/h = (Lohn + Kraftstoff + Pauschalen + Ausgaben) ÷ Stunden — automatisch. Ziel = Selbstkosten +  |
-| src/legacy/App.jsx | 8726 | Automatisch formuliert aus den Zahlen — kopieren, drucken oder an die Chefin senden. |
-| src/legacy/App.jsx | 8736 | Nur eine Hilfe, keine Ansicht: Diese Datenbank zeigt nichts von selbst an. Sie antwortet ausschließlich, wenn  |
-| src/legacy/App.jsx | 8740 | Die Beträge werden dann nicht mehr automatisch geliefert. |
-| src/legacy/App.jsx | 8744 | Ausbildung, PSA/Kleidung, Verpflegung, Fahrzeug (Leasing/Versicherung/Steuer), … als Pauschale. Umlage automat |
-| src/legacy/App.jsx | 9600 | Sehtest, Tauglichkeit, ärztliche Atteste / Krankenhaus-Zertifikate, Schulungen … Mit Ablaufdatum pflegen — 30  |
-| src/legacy/App.jsx | 10154 | Ist-Zeit gespeichert (automatisch bestätigt) |
-| src/legacy/App.jsx | 10532 | Der LN gilt für alle deine Einsatztage auf dieser Baustelle im Zeitraum. Nach Prüfung durch das LN-Management  |
-| src/legacy/App.jsx | 10997 | Mit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt. |
-| src/legacy/App.jsx | 11190 | Geht direkt an die Disposition. Nach Bestätigung wirst du im Plan automatisch als abwesend geführt. Die AU kan |
+| src/legacy/App.jsx | 2049 | 🎂 Heute hat ${m.name} Geburtstag (${age}) — die App gratuliert automatisch in seiner Sprache. |
+| src/legacy/App.jsx | 2092 | Automatisch geprüft: Plan gesendet · von allen bestätigt · LN & RE vollständig. Manuell: abgerechnet. |
+| src/legacy/App.jsx | 4367 | Automatisch |
+| src/legacy/App.jsx | 5330 | Strecke(n) nicht automatisch ermittelbar — Baustellen-Adresse prüfen oder km manuell eintragen (Automatik benö |
+| src/legacy/App.jsx | 5506 | Wochen älter als 8 Wochen — automatisch archiviert, vollständig konsultierbar, nichts geht verloren |
+| src/legacy/App.jsx | 5928 | Bestätigte Krankmeldungen und genehmigte Urlaube fließen automatisch in die Planung ein: Abwesende werden bei  |
+| src/legacy/App.jsx | 6550 | Upload durch den Sakra der Schicht (ohne Sakra: das ganze Team). „Geprüft“ setzt automatisch den LN-Haken des  |
+| src/legacy/App.jsx | 7291 | Automatisch |
+| src/legacy/App.jsx | 8539 | Alles beginnt bei der Baustelle — je Baustelle laufen ⬇ Einnahmen und ⬆ Ausgaben (Stundenlohn der Beteiligten  |
+| src/legacy/App.jsx | 8627 | 1 · Automatisch: |
+| src/legacy/App.jsx | 8711 | Vorjahresdaten erscheinen automatisch, wenn das Register 2025-Rechnungen enthält. |
+| src/legacy/App.jsx | 8727 | Selbstkosten €/h = (Lohn + Kraftstoff + Pauschalen + Ausgaben) ÷ Stunden — automatisch. Ziel = Selbstkosten +  |
+| src/legacy/App.jsx | 8746 | Automatisch formuliert aus den Zahlen — kopieren, drucken oder an die Chefin senden. |
+| src/legacy/App.jsx | 8756 | Nur eine Hilfe, keine Ansicht: Diese Datenbank zeigt nichts von selbst an. Sie antwortet ausschließlich, wenn  |
+| src/legacy/App.jsx | 8760 | Die Beträge werden dann nicht mehr automatisch geliefert. |
+| src/legacy/App.jsx | 8764 | Ausbildung, PSA/Kleidung, Verpflegung, Fahrzeug (Leasing/Versicherung/Steuer), … als Pauschale. Umlage automat |
+| src/legacy/App.jsx | 9620 | Sehtest, Tauglichkeit, ärztliche Atteste / Krankenhaus-Zertifikate, Schulungen … Mit Ablaufdatum pflegen — 30  |
+| src/legacy/App.jsx | 10174 | Ist-Zeit gespeichert (automatisch bestätigt) |
+| src/legacy/App.jsx | 10552 | Der LN gilt für alle deine Einsatztage auf dieser Baustelle im Zeitraum. Nach Prüfung durch das LN-Management  |
+| src/legacy/App.jsx | 11017 | Mit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt. |
+| src/legacy/App.jsx | 11210 | Geht direkt an die Disposition. Nach Bestätigung wirst du im Plan automatisch als abwesend geführt. Die AU kan |
 | src/lib/backup.js | 392 | Keine automatische Sicherung vorhanden — weder von einer Zurücksetzung noch vom Werksreset. |
 | src/lib/diagnose.js | 140 | prüfen und bewusst entfernen — nie automatisch löschen |
 | src/lib/export/brand.js | 58 | Josan-Bahnbetrieb · Einsatzplanung — automatisch erzeugt aus dem Josan-Cockpit |
@@ -123,8 +123,8 @@ déclencheur manquant.
 | src/modules/diagnose/components/DiagnoseView.jsx | 772 | Der Administrator kann alle operativen Inhalte löschen und den vorherigen Stand aus dem automatischen Backup w |
 | src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx | 321 | Diese Angaben können nicht gleichzeitig stimmen — bitte prüfen. Nichts wird automatisch korrigiert. |
 | src/modules/durchfuehrung/components/PraesenzKontrolle.jsx | 170 | Der Plan ist NICHT automatisch die Realität — hier steht, wer wirklich da war, wer ersetzt hat, und die echten |
-| src/modules/einsatzsteuerung/logic.js | 4254 | Probleme automatisch lösen |
-| src/modules/einsatzsteuerung/logic.js | 4255 | Automatisch anwenden |
+| src/modules/einsatzsteuerung/logic.js | 4275 | Probleme automatisch lösen |
+| src/modules/einsatzsteuerung/logic.js | 4276 | Automatisch anwenden |
 | src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx | 226 | niemand aus dieser Fahrt ist noch für diese Baustelle eingeplant. Fahrt prüfen — automatisch entfernt wird nic |
 | src/modules/fuhrpark/components/FuhrparkBereich.jsx | 275 | Vorschläge aus den eigenen Zahlen des Fuhrparks — entschieden wird hier, nicht automatisch. |
 | src/modules/kraftstoff/components/LeitstandAnfragen.jsx | 118 | Die Anfrage ist gegenstandslos geworden und braucht eine Entscheidung — sie wird nicht automatisch entfernt. |

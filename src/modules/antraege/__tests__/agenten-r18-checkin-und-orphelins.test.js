@@ -272,11 +272,16 @@ describe("R18 · A10 — la porte de la Schicht : là où elle est tenue", () =>
     expect(bloc("async checkinBuchen", "const _sonstigeAntraegeRepositoryRoh")).toMatch(/schichtTorFehler/);
   });
 
-  it("le bout du circuit ne rejoue pas la porte — il ne juge que la FORME", () => {
-    // L'assertion inversée du 02.09 : on fixe l'état mesuré, il n'y a pas
-    // de seconde serrure ni à la décision ni à l'écriture au plan.
+  // 03.09.2026 — L'EN-TÊTE EST ROUVERT, comme il le demandait lui-même.
+  // La vague de rejeu a nommé la ligne (repository.js `tauschUmsetzen`) : la
+  // porte n°245 se rejoue au BOUT du circuit, parce que des jours passent
+  // entre le dépôt et l'inscription au plan et que « storniert = storniert
+  // partout » (Wortlaut du 06.08). Ce `it` fixe donc l'état NEUF : la porte
+  // est tenue à l'écriture au plan, et la décision, elle, reste sans serrure
+  // de Schicht (accorder n'écrit rien nulle part).
+  it("le bout du circuit REJOUE la porte — la forme ET le statut du jour", () => {
     expect(bloc("async tauschUmsetzen", "async vorschussAbziehen"))
-      .not.toMatch(/schichtTorFehler/);
+      .toMatch(/schichtTorFehler/);
     expect(bloc("async antragBearbeiten", "async tauschUmsetzen"))
       .not.toMatch(/schichtTorFehler/);
     // Ce qu'il juge, en revanche, il le juge : sans Schicht nommée ni

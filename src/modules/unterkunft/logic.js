@@ -432,7 +432,37 @@ export function zahlungsStand(u, bisMonat, zahlungen = null, vertraege = null) {
     if (!z.monat || neueMonate.has(z.monat)) continue;
     je.set(z.monat, Math.round(((je.get(z.monat) || 0) + (+z.betrag || 0)) * 100) / 100);
   }
-  const zeilen = monateVon(u, bisMonat, vertraege)
+  // ============================================================
+  //  03.09.2026, agents (R13 · batterie V10, axe A2) — UNE ÉCHÉANCE POSÉE
+  //  N'ÉTAIT PAS UN MOIS DE VIE.
+  //
+  //  Les lignes ne venaient QUE de `monateVon`, c'est-à-dire d'`aktivAb` :
+  //  la FICHE (`vertragsBeginn`, Belegungen legacy, zahlungen legacy). Or
+  //  depuis le n°100 le loyer se saisit par un VERTRAG, et `vertragsBeginn`
+  //  est un champ FACULTATIF du formulaire de création (UnterkunftHaeuser
+  //  l.90 ; `unterkunftFehler` ne l'exige pas). Une maison créée sans lui,
+  //  dont le contrat court et dont le PLAN D'ÉCHÉANCES a été généré par son
+  //  bouton, n'avait donc aucun mois de vie.
+  //
+  //  MESURÉ AU BANC, par les vraies portes — `anlegen` sans vertragsBeginn,
+  //  contrat 900,00 + 100,25 au 2026-09-01, `planErzeugen` (l'ACTE), puis
+  //  400,10 € encaissés : `zahlungsStand` rendait `{ zeilen: [], summeOffen:
+  //  0 }`. La carte de la maison (UnterkunftHaeuser l.238) et le panneau des
+  //  impayés (UnterkunftUebersicht l.129) annonçaient « rien d'ouvert » sur
+  //  600,15 € dus — pendant que la Statistik comptait, elle, le loyer entier
+  //  (sammler.js l.294-296 unit les mois du contrat pour son propre compte).
+  //  Un fait, deux autorités : la famille du n°100, du n°253 et du n°327.
+  //
+  //  CE QUI NE CHANGE PAS, ET C'EST LE n°100 ⑤bis : on n'invente AUCUNE
+  //  dette que personne n'a décidée. Sans échéance dans la clé sœur et sans
+  //  date de vie legacy, il n'y a toujours aucune ligne. Ce qui entre ici,
+  //  c'est le mois d'une échéance QUI EXISTE — un acte, tracé, avec son
+  //  `betragSoll`. Et le mois reste filtré par son Soll : un mois hors
+  //  contrat vaut 0 et ne se réclame pas.
+  // ============================================================
+  const geplanteMonate = [...neueMonate].filter((m) => m <= bisMonat);
+  const alleMonate = [...new Set([...monateVon(u, bisMonat, vertraege), ...geplanteMonate])].sort();
+  const zeilen = alleMonate
     .map((monat) => ({ monat, soll: sollKostenMonat(u, vertraege, monat) }))
     .filter((z) => z.soll > 0)                 // un mois sans loyer ne se réclame pas
     .map(({ monat, soll }) => {

@@ -61,6 +61,70 @@ async function nachweiseArchivieren(mitarbeiterId, akteur, jetzt) {
   }
   return betroffen.length;
 }
+
+/** 03.09.2026 — LA FILE DE L'EINSATZLEITUNG SUIT LE RETRAIT (R04/A10).
+ *  Les demandes de libération encore `offen` d'un Mitarbeiter retiré passent à
+ *  `entfallen` : elles ne se décident plus (il n'y a plus personne à libérer),
+ *  et elles ne se déguisent pas en refus. Trace n°158 : une ligne par demande,
+ *  avec son avant → après et son motif. Rend le nombre de demandes fermées. */
+async function freigabenEntfallen(mitarbeiterId, akteur, jetzt) {
+  const S = norm(await sGet(VERWALTUNG_KEY, null));
+  const alle = S.urlaubFreigaben || {};
+  const betroffen = Object.values(alle)
+    .filter((f) => f && f.maId === mitarbeiterId && f.status === "offen");
+  if (!betroffen.length) return 0;
+  const neu = { ...alle };
+  for (const f of betroffen) {
+    neu[f.antragId] = { ...f, status: "entfallen",
+      grund: "Mitarbeiter entfernt — keine Freigabe mehr möglich",
+      entschiedenVon: akteur || null, entschiedenAm: jetzt };
+  }
+  await sSet(VERWALTUNG_KEY, { ...S, urlaubFreigaben: neu });
+  for (const f of betroffen) {
+    await spure({ aktion: "einsatz_freigabe_entfallen", akteur: akteur || null,
+      vorher: "offen", nachher: "entfallen", grund: "Mitarbeiter entfernt",
+      ref: { antragId: f.antragId, maName: f.maName, von: f.von, bis: f.bis },
+      details: { mitarbeiterId, schichten: (f.schichten || []).length } });
+  }
+  return betroffen.length;
+}
+
+/** Les Urlaub/Krank vivent dans `state:antraege`, qui n'a pas de repository
+ *  (App.jsx l.873 le dit lui-même : `setAntraege` en est le SEUL écrivain). */
+export const ANTRAEGE_KEY = "state:antraege";
+
+/** 03.09.2026 — LES ANTRÄGE DU PARTANT (R18, même cascade).
+ *  Mesuré : « aucune cascade Mitarbeiter supprimé → ses Anträge » — les
+ *  demandes du demandeur parti survivaient entières, y compris celles encore
+ *  en attente de décision. Doctrine n°430 : ARCHIVER (`deletedAt` +
+ *  `archiviertGrund`), jamais détruire — le fait reste relisible, la file se
+ *  vide. Best-effort comme `state:qualis` : cette clef n'appartient pas à ce
+ *  module, son indisponibilité ne doit pas faire échouer le retrait.
+ *  OFFEN : la porte propre est `antraegeRepository.mitarbeiterEntfernt(maId,
+ *  akteur)` — elle n'existe pas, `src/modules/antraege/repository.js` ne
+ *  couvre que `state:sonstige_antraege`. Tant qu'elle manque, on écrit ici,
+ *  exactement comme le n°430 écrit dans `state:qualis`. */
+async function antraegeArchivieren(mitarbeiterId, akteur, jetzt) {
+  let alle;
+  try { alle = await sGet(ANTRAEGE_KEY, []); }
+  catch (err) { console.warn("[verwaltung] Anträge des entfernten Mitarbeiters", err); return 0; }
+  if (!Array.isArray(alle)) return 0;
+  // Doctrine U0.1 : l'identifiant d'abord — un Antrag qui SAIT de qui il parle
+  // ne se laisse pas rapprocher par le nom (l'homonyme partirait avec lui).
+  const betroffen = alle.filter((a) => a && !a.deletedAt
+    && (a.mitarbeiterId === mitarbeiterId || a.maId === mitarbeiterId));
+  if (!betroffen.length) return 0;
+  const ids = new Set(betroffen.map((a) => a.id));
+  await sSet(ANTRAEGE_KEY, alle.map((a) => (a && ids.has(a.id)
+    ? { ...a, deletedAt: jetzt, archiviertGrund: "mitarbeiter_entfernt" } : a)));
+  for (const a of betroffen) {
+    await spure({ aktion: "antrag_archiviert", akteur: akteur || null, ref: a.id,
+      vorher: a.status || "—", nachher: null, grund: "Mitarbeiter entfernt",
+      details: { mitarbeiterId, typ: a.typ || null, von: a.von || null, bis: a.bis || null } });
+  }
+  return betroffen.length;
+}
+
 import {
   DOKUMENT_KATEGORIEN,
   dokumentFehler, dokumentTypFehler, schulungFehler, urlaubFehler, kostenFehler,
@@ -68,7 +132,15 @@ import {
   neueUrlaubstage, wirksameUrlaubstage, urlaubStornoPlan, jahreVonTagen,
   // Q22 (03.09.2026) — la poche `genommenJahre` est enfin LUE : le passage
   // d'année la replie dans `genommen`. Voir logic.js `jahresUebergang`.
+  // 03.09.2026 — le déclencheur d'échéance vit désormais au magasin, plus dans
+  // un `useEffect` d'onglet : il lui faut la liste et la règle des paliers.
+  laeuftAbListe,
   jahresUebergang } from "./logic.js";
+import { notificationsRepository } from "../notifications/repository.js";
+// 03.09.2026 — la cascade du retrait appelle la porte du voisin, elle ne
+// recopie pas sa règle : `state:sonstige_antraege` est le magasin de R18.
+import { sonstigeAntraegeRepository } from "../antraege/repository.js";
+import { tt } from "../../i18n.js";
 
 /** Une catégorie que le catalogue ne connaît pas ne condamne pas sa fiche :
  *  elle vaut « sonstiges ». Le catalogue est le miroir exact de l'enum
@@ -351,7 +423,7 @@ const kv = {
    *  Verlauf par document ; rien n'est détruit, tout se relit. Même famille
    *  que n°168 (le taux horaire part avec lui), sur l'autre magasin. */
   async mitarbeiterEntfernt(mitarbeiterId, akteur) {
-    if (!mitarbeiterId) return { archiviert: 0, nachweise: 0 };
+    if (!mitarbeiterId) return { archiviert: 0, nachweise: 0, freigaben: 0, antraege: 0, sonstige: 0 };
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const jetzt = new Date().toISOString();
     const betroffen = (S.maDokumente || []).filter((d) => d.mitarbeiterId === mitarbeiterId && !d.deletedAt);
@@ -382,7 +454,33 @@ const kv = {
     // où on ne peut rien en faire. Archiver, comme au n°430 : rien n'est
     // détruit, tout se relit au Verlauf.
     const nachweise = await nachweiseArchivieren(mitarbeiterId, akteur, jetzt);
-    return { archiviert: betroffen.length, nachweise };
+    // 03.09.2026 — LA CASCADE VA AUSSI JUSQU'À LA FILE DE L'EINSATZLEITUNG ET
+    // JUSQU'AUX ANTRÄGE DU PARTANT (défauts mesurés le 03.09, R04/A10 et R18).
+    // Mesuré : `mitarbeiterEntfernt` touchait `maDokumente` et `state:qualis`,
+    // JAMAIS `urlaubFreigaben` — le retrait d'un homme laissait une demande de
+    // libération « offen » dans la file de l'Einsatzleitung, pour quelqu'un qui
+    // n'existe plus : la maladie du n°213 (« une liste que personne ne peut
+    // vider ») par la dernière porte que la réparation du 02-03.09 avait
+    // laissée ouverte ; et ses Anträge (Urlaub/Krank, `state:antraege`)
+    // survivaient entiers. Doctrine n°430 : on ARCHIVE, on ne détruit pas —
+    // « entfallen » n'est ni « abgelehnt » (personne n'a tranché) ni
+    // « hinfaellig » (aucun storno) : le congé n'a pas été refusé, son
+    // destinataire a quitté la maison. Une ligne au Verlauf par pièce (n°158).
+    const freigaben = await freigabenEntfallen(mitarbeiterId, akteur, jetzt);
+    const antraege = await antraegeArchivieren(mitarbeiterId, akteur, jetzt);
+    // Les Tausch/Vorschuss vivent chez R18 et ont, depuis le 03.09, LEUR porte
+    // nommée (`antraegeRepository.mitarbeiterEntfernt`, écrite pour que cette
+    // cascade-ci ait « une seule adresse à appeler »). On l'appelle : la règle
+    // de leur magasin reste chez eux. Best-effort — un voisin injoignable ne
+    // fait pas échouer le retrait, exactement comme pour `state:qualis`.
+    let sonstige = 0;
+    try {
+      if (sonstigeAntraegeRepository && sonstigeAntraegeRepository.mitarbeiterEntfernt) {
+        const r = await sonstigeAntraegeRepository.mitarbeiterEntfernt(mitarbeiterId, akteur);
+        sonstige = Array.isArray(r) ? r.length : 0;
+      }
+    } catch (err) { console.warn("[verwaltung] Anträge (R18) des entfernten Mitarbeiters", err); }
+    return { archiviert: betroffen.length, nachweise, freigaben, antraege, sonstige };
   },
 
   /** Bloc 9 (mission 48) : le CONTRÔLE d'un document — « personne ayant
@@ -579,16 +677,48 @@ const kv = {
     // compte porte genommen 6, solde 18, et la poche 2026 garde ses 4.
     const zielJahr = konto.jahr || new Date().getFullYear();
     const ueb = jahresUebergang(bisher, zielJahr);
+    // ------------------------------------------------------------
+    //  03.09.2026 — LE FORMULAIRE ÉCRIT DÉSORMAIS SA DIFFÉRENCE, PAS SON
+    //  CHIFFRE (défaut mesuré le 03.09, R04 · transversal/concurrence).
+    //
+    //  Mesuré : cette porte prenait les quatre chiffres du formulaire tels
+    //  quels. Une fiche OUVERTE à 9 h (genommen 5), une approbation de congé
+    //  passée à 9 h 02 par `urlaubVerbuchen` (genommen 10), un « Speichern » à
+    //  9 h 05 : le compteur repartait à 5. Aucun argent n'était perdu (le
+    //  registre `gebuchteAntraege` survit et le storno rend juste), mais le
+    //  chiffre AFFICHÉ redevenait celui d'avant — et personne ne pouvait le
+    //  savoir. `seriellesRepository` sérialise les appels : la course n'est pas
+    //  entre deux écritures, elle est entre la LECTURE de l'écran et son
+    //  écriture — relire ne suffisait donc pas, il fallait écrire l'INTENTION.
+    //
+    //  L'écran envoie `basis` : les trois chiffres tels qu'il les a LUS en
+    //  ouvrant la fiche. On applique la différence saisie − basis à la valeur
+    //  FRAÎCHE. Un champ auquel personne n'a touché (saisie === basis) laisse
+    //  donc passer ce qui a été écrit entre-temps, au lieu de l'écraser.
+    //  Sans `basis` (appelant ancien, banc, import), on retombe sur l'ancien
+    //  comportement : la saisie fait foi — c'est le seul sens possible quand
+    //  on ne sait pas ce que l'appelant avait sous les yeux.
+    // ------------------------------------------------------------
+    const basis = konto.basis || null;
+    const zahlOderNull = (v) => (v == null || v === "" ? null : +v);
+    const feld = (name, frisch) => {
+      const saisie = zahlOderNull(konto[name]);
+      if (saisie == null) return 0;
+      if (!basis) return saisie;
+      const b = zahlOderNull(basis[name]);
+      if (b == null) return saisie;
+      return Math.max(0, (+frisch || 0) + (saisie - b));
+    };
     const k = {
       ...bisher,
       ...(ueb.uebernommen ? { genommenJahre: ueb.konto.genommenJahre } : {}),
-      anspruch: konto.anspruch == null || konto.anspruch === "" ? 0 : +konto.anspruch,
+      anspruch: feld("anspruch", bisher.anspruch),
       // Le compteur repris prime sur la saisie : ces jours-là ONT été pris, la
       // fiche du nouvel an ne peut pas les remettre à zéro sans mentir.
       genommen: ueb.uebernommen
         ? ueb.konto.genommen
-        : (konto.genommen == null || konto.genommen === "" ? 0 : +konto.genommen),
-      uebertrag: konto.uebertrag == null || konto.uebertrag === "" ? 0 : +konto.uebertrag,
+        : feld("genommen", bisher.genommen),
+      uebertrag: feld("uebertrag", bisher.uebertrag),
       jahr: zielJahr,
       ...herkunftFelder(wer),
     };
@@ -785,6 +915,74 @@ const kv = {
       details: { jahr: j, betroffene } });
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
     return { schonGebucht: false, jahr: j };
+  },
+
+  // ------------------------------------------------------------
+  //  03.09.2026 — LE DÉCLENCHEUR D'ÉCHÉANCE N'EXISTAIT QUE L'ONGLET OUVERT.
+  //
+  //  Mesuré le 03.09 (R07, « ce qui reste » ⑤) : l'émission vivait dans un
+  //  `useEffect` de `DokumenteTab` (`VerwaltungBereich.jsx`). Si personne
+  //  n'ouvrait « Dokumente & Scheine », AUCUNE alerte d'échéance ne partait —
+  //  jamais. Un Bahnarzt expirait, l'homme devenait « nicht planbar », et la
+  //  cloche restait muette parce qu'un écran n'avait pas été visité. Bloc 9
+  //  promet pourtant « des alertes AVANT expiration » : une alerte qui dépend
+  //  du regard de celui qu'elle doit prévenir n'est pas une alerte.
+  //
+  //  L'émission descend donc ICI, dans une porte du magasin, appelée à
+  //  l'ouverture de la Verwaltung (les SIX écrans, plus seulement l'onglet des
+  //  documents). OFFEN : le vrai déclencheur est au boot (`App.jsx`), qui ne
+  //  m'appartient pas — la porte est prête, il suffit de l'appeler.
+  //
+  //  IDEMPOTENTE POUR DE BON, ET SANS RIEN ÉCRIRE : la cloche déjà posée est
+  //  sa propre marque (son identifiant est déterministe). Appelée cent fois,
+  //  elle n'émet qu'une fois par palier — ni notification réémise, ni
+  //  `created_at` rajeuni (le défaut que `meldungUnveraendert` documente chez
+  //  les notifications), et pas une écriture muette de plus dans le magasin.
+  //
+  //  ET CHAQUE PALIER SONNE (défaut R07 · A4, réparé) : l'identifiant porte
+  //  la STUFE (`warnStufe`) — un type réglé [60, 30, 7] émet à J-60, puis à
+  //  J-30, puis à J-7, une fois chacun, au lieu d'une seule alerte à J-60.
+  //  L'échéance reste dans l'identifiant : la renouveler change la cloche.
+  // ------------------------------------------------------------
+  async dokumentAblaufMelden({ mitarbeiter = [], now = new Date() } = {}) {
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const liste = laeuftAbListe(S.maDokumente, S.dokumentTypen, mitarbeiter, now);
+    // L'IDEMPOTENCE SE LIT CHEZ LE DESTINATAIRE, ELLE NE S'ÉCRIT PAS ICI.
+    // Une marque dans `state:verwaltung` aurait fait de l'OUVERTURE d'un écran
+    // une écriture — et une écriture muette, que le garde n°158 refuse à juste
+    // titre : il n'y a rien à raconter au Verlauf quand rien ne change. La
+    // cloche déjà posée EST la marque : son identifiant est déterministe
+    // (document + échéance + palier), donc il se relit. Conséquence : un
+    // palier ne sonne qu'UNE fois — pas une par rendu, pas une par jour.
+    let schonDa = new Set();
+    try {
+      const alt = await notificationsRepository.list({ art: "dispo", drole: "verwaltung" });
+      schonDa = new Set((alt || []).map((m) => String(m.id || "")));
+    } catch (e) { console.warn("[verwaltung] Ablauf-Meldungen lesen", e); }
+    const gesendet = [];
+    for (const d of liste) {
+      const weg = d.status === "abgelaufen";
+      const stufe = d.stufe == null ? (weg ? "abgelaufen" : "0") : String(d.stufe);
+      const id = `dok-ablauf:${d.id}:${d.ablaufAm || ""}:${stufe}`;
+      if (schonDa.has(id)) continue;           // ce palier a déjà parlé
+      gesendet.push({ id, dokumentId: d.id, stufe });
+      // Le texte dit la DATE, jamais un compte à rebours : un nombre qui
+      // change chaque jour rajeunirait l'alerte (réparation du 03.09, R07/A12).
+      const wer = `${d.maName || ""}${d.maFehlt ? " (" + tt("nicht mehr vorhanden") + ")" : ""}`;
+      try {
+        await notificationsRepository.sende({ an: "dispo:verwaltung", typ: "dokument_ablauf",
+          prioritaet: weg ? "hoch" : "wichtig", id,
+          titel: weg ? tt("Dokument ABGELAUFEN") : tt("Dokument läuft ab"),
+          text: weg
+            ? `${wer} · ${d.typName || ""} — ${tt("seit")} ${d.ablaufAm || "?"} ${tt("abgelaufen")} — ${tt("nicht mehr planbar")}`
+            : `${wer} · ${d.typName || ""} — ${tt("bis")} ${d.ablaufAm || "?"}`,
+          ziel: { view: "dokumente" } });
+      } catch (e) { console.warn("[verwaltung] Ablauf-Meldung", e); }
+    }
+    // Cette porte ne touche PAS `state:verwaltung` : elle lit, elle sonne.
+    // C'est ce qui la rend appelable au chargement d'un écran sans qu'un
+    // simple regard devienne une écriture.
+    return { geprueft: liste.length, gesendet: gesendet.length, meldungen: gesendet };
   },
 
   /** Les libérations en attente — la file de l'Einsatzleitung. */
@@ -1180,6 +1378,9 @@ const _verwaltungRepositoryRoh = {
   async einsatzFreigabeAnfordern(args) { return kv.einsatzFreigabeAnfordern(args); },
   async einsatzFreigabeEntscheiden(args) { return kv.einsatzFreigabeEntscheiden(args); },
   async einsatzFreigaben() { return kv.einsatzFreigaben(); },
+  // 03.09.2026 — le déclencheur d'échéance des documents, appelé au chargement
+  // de la Verwaltung (et non plus au rendu d'un seul onglet).
+  async dokumentAblaufMelden(args) { return kv.dokumentAblaufMelden(args); },
   async urlaubVorlageSetzen(a) { return kv.urlaubVorlageSetzen(a); },
   async uebertragVerfallBuchen(a) { return kv.uebertragVerfallBuchen(a); },
 

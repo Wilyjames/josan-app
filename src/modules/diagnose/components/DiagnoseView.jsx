@@ -31,7 +31,10 @@ import { tt } from "../../../i18n.js";
 import { tsLabel } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
 import { C } from "../../../styles.js";
-import { MEM, DEMO, modus, dualSchreiben } from "../../../lib/storage.js";
+import { MEM, DEMO, modus, dualSchreiben, sGet } from "../../../lib/storage.js";
+// 03.09.2026, agents (R26 · A7/A13) : la ligne du toast du Werksreset — logique
+// pure, hors de l'écran (Wortlaut 44), bancée dans src/lib/__tests__.
+import { werksresetToastZeile } from "../../../lib/resetMeldung.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
 import { istGlobalDemo } from "../../../lib/storage.js";
@@ -554,8 +557,16 @@ export default function DiagnoseView(props) {
       // boutons d'administration (voir `adminName`, l.361). Un Werksreset
       // est l'acte le moins réversible de l'app : sa ligne de journal doit
       // pouvoir dire QUI, pas seulement « Administrator ».
+      // 03.09.2026, agents (R26 · A7/A13) — LE TOAST NOMME LA PHOTO, PAS LA
+      // CLÉ. `r.backup` est le NOM D'UNE CLÉ, constant : il disait « Backup »
+      // même quand la photo d'aujourd'hui n'avait pas été prise (la règle
+      // R26 ⒜ garde la plus pleine) ou quand rien n'avait pu être écrit. On
+      // relit ce que la clé porte VRAIMENT, et la ligne nomme sa date.
+      const seit = new Date().toISOString();
       const r = await werksReset(adminName() || "Administrator", "master");
-      toast && toast(tt("Werksreset ausgeführt ✓ — Backup:") + " " + r.backup);
+      const photo = await sGet(r.backup || WERKSRESET_BACKUP_KEY, null);
+      const zeile = werksresetToastZeile(photo, seit);
+      toast && toast(zeile.text, zeile.art);
       setBump((b) => b + 1);
     } catch (e) { toast && toast(e.message, "err"); }
     setBusy6(false);

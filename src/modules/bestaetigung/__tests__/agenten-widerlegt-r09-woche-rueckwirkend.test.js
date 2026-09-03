@@ -128,7 +128,9 @@ describe("R09 rejoue · tenter de signer une Schicht deja finie, par toutes les 
     const e = weekEinsaetze(w)[0];
     await schichtBestaetigen({ week: w, einsatz: e, name: MA, status: "bestaetigt",
       grund: "P-R09-GRUND — telefonisch bestaetigt", quelle: "telefon",
-      stellvertretend: true, drole: "einsatzleiter" });
+      // 03.09.2026 · R09/A13 — la procuration est NOMMEE (Wortlaut l.167) :
+      // depuis la reparation du jour, la porte exige le nom de qui inscrit.
+      stellvertretend: true, drole: "einsatzleiter", erfasstVon: "Sandra Keller" });
     const eintrag = gezeichnet(w, e);
     expect(eintrag, "la Schicht est signee").toBeTruthy();
     expect(eintrag.st).toBe("bestaetigt");
@@ -141,7 +143,9 @@ describe("R09 rejoue · tenter de signer une Schicht deja finie, par toutes les 
     const e = weekEinsaetze(w)[0];
     await schichtBestaetigen({ week: w, einsatz: e, name: MA, status: "bestaetigt",
       grund: "P-R09-GRUND — telefonisch bestaetigt", quelle: "telefon",
-      stellvertretend: true, drole: "einsatzleiter" });
+      // 03.09.2026 · R09/A13 — la procuration est NOMMEE (Wortlaut l.167) :
+      // depuis la reparation du jour, la porte exige le nom de qui inscrit.
+      stellvertretend: true, drole: "einsatzleiter", erfasstVon: "Sandra Keller" });
     const { verlaufListe } = await import("../../../lib/verlauf.js");
     const spuren = await verlaufListe("bestaetigung");
     const ligne = spuren.find((s) => s && s.aktion === "schicht_bestaetigt"

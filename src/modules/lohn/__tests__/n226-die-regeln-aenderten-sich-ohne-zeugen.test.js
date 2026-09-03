@@ -56,21 +56,37 @@ describe("n°226 · UNIT — le journal est branché sur l'écran Konditionen", 
   });
 
   it("③ la grille n°104 : chaque case dit contrat, catégorie, avant → après", () => {
-    expect(KOND).toContain('"absenz-regel geaendert"');
+    // 03.09 (15 h 30) : codes en souligné (finition), le banc lit la forme
+    // d'aujourd'hui — l'onglet Konditionen émettait encore l'orthographe à
+    // espace du 17.08. La RÈGLE tenue par ③④⑤ ne bouge pas : chaque case de
+    // la grille, chaque taux, chaque Zuschlag-Regel et chaque stufe de la
+    // Pausenregel écrit sa ligne. Seule l'orthographe du code change.
+    expect(KOND).toContain('"absenz_regel_geaendert"');
     expect(KOND).toMatch(/vertragsart: v\.label, kategorie: z\.name/);
     expect(KOND).toMatch(/"bezahlt" : "unbezahlt"/);
   });
 
   it("④ « Standard » se journalise aussi — effacer une déviation EST une décision", () => {
-    expect(KOND).toContain('"absenz-regeln standard"');
+    expect(KOND).toContain('"absenz_regeln_standard"');
     expect(KOND).toMatch(/"abweichend", "Standard"/);
   });
 
   it("⑤ toutes les autres portes de l'onglet sont couvertes", () => {
-    for (const aktion of ["nachweis-satz geaendert", "zuschlag-regel geaendert",
-      "pausenregel geaendert", "pausenregel stufe entfernt", "pausenregel stufe hinzugefuegt",
-      "lohn-regel geaendert", "grundlohn geaendert", "fester stundensatz geaendert"])
+    // 03.09 (16 h) : codes en souligné, le balayage lit spur/pauseSpur.
+    // 03.09 (17 h) — LA DETTE EST PAYÉE, LE COMMENTAIRE PART AVEC ELLE. Les
+    // deux dernières portes à ESPACE de cet onglet (`grundlohn geaendert`,
+    // `fester stundensatz geaendert`, l.1154 / 1157) écrivaient le MÊME acte
+    // que l'écran jumeau des Stammdaten sous une AUTRE clé — un filtre de
+    // Verlauf coupé en deux. Elles sont passées au souligné ; les formes à
+    // espace ont rejoint AKTION_HISTORISCH (verlauf/aktionen.js), et la
+    // clause ⑨ de K-1676 le garde dans les deux sens.
+    for (const aktion of ["nachweis_satz_geaendert", "zuschlag_regel_geaendert",
+      "pausenregel_geaendert", "pausenregel_stufe_entfernt", "pausenregel_stufe_hinzugefuegt",
+      "lohn_regel_geaendert", "grundlohn_geaendert", "fester_stundensatz_geaendert"])
       expect(KOND, `porte « ${aktion} »`).toContain(`"${aktion}"`);
+    // …et l'orthographe à espace ne peut pas revenir par mégarde.
+    expect(KOND).not.toContain('"grundlohn geaendert"');
+    expect(KOND).not.toContain('"fester stundensatz geaendert"');
   });
 
   it("⑥ le sujet part dans `ref` — le seul champ que l'afficheur rend (leçon n°129)", () => {
@@ -82,22 +98,30 @@ describe("n°226 · UNIT — le journal est branché sur l'écran Konditionen", 
 
 // ---------- UNIT — les deux écrans legacy de la même famille ----------
 describe("n°226 · UNIT — la famille legacy est balayée", () => {
+  // 03.09 (15 h 30) : codes en souligné (finition), le banc lit la forme
+  // d'aujourd'hui. La RÈGLE gardée par ⑦⑧⑨ ne bouge pas — chaque changement
+  // de paie tracé, un férié qui entre ou sort NOMME SA DATE, la Pausenregel
+  // stufe par stufe. Seule l'orthographe du code passe au souligné ASCII ;
+  // les anciennes formes restent lisibles (AKTION_HISTORISCH).
   it("⑦ ZuschlagConfig : Regeln (aktiv/name/prozent/art/von/bis/tage) et FEIERTAGE tracent", () => {
-    for (const aktion of ["zuschlag-regel geaendert", "zuschlag-regel hinzugefuegt",
-      "zuschlag-regel geloescht", "feiertag hinzugefuegt", "feiertag entfernt"])
+    for (const aktion of ["zuschlag_regel_geaendert", "zuschlag_regel_hinzugefuegt",
+      "zuschlag_regel_geloescht", "feiertag_hinzugefuegt", "feiertag_entfernt"])
       expect(ZUS, `porte « ${aktion} »`).toContain(`"${aktion}"`);
     expect(ZUS).toMatch(/domaene:"lohn"/);
     expect(ZUS).toMatch(/if\(a===b\)return/);
   });
 
   it("⑧ un férié qui entre ou sort nomme sa date — c'est lui qui paie le 🎌 (n°223)", () => {
-    expect(ZUS).toMatch(/journal\("feiertag hinzugefuegt",\{datum:d\},"—",d\)/);
-    expect(ZUS).toMatch(/journal\("feiertag entfernt",\{datum:d\},d,"—"\)/);
+    expect(ZUS).toMatch(/journal\("feiertag_hinzugefuegt",\{datum:d\},"—",d\)/);
+    expect(ZUS).toMatch(/journal\("feiertag_entfernt",\{datum:d\},d,"—"\)/);
   });
 
   it("⑨ la Pausenregel des Stammdaten trace stufe par stufe, et « Standard » aussi", () => {
-    for (const aktion of ["pausenregel geaendert", "pausenregel stufe entfernt",
-      "pausenregel stufe hinzugefuegt", "pausenregel standard"])
+    // 03.09 (16 h) : codes en souligné, le balayage lit spur/pauseSpur — la
+    // porte `pauseSpur(…)` était la dernière à garder l'espace, faute d'être
+    // vue. La règle ne bouge pas : chaque stufe écrit encore sa ligne.
+    for (const aktion of ["pausenregel_geaendert", "pausenregel_stufe_entfernt",
+      "pausenregel_stufe_hinzugefuegt", "pausenregel_standard"])
       expect(STAMM, `porte « ${aktion} »`).toContain(`"${aktion}"`);
     expect(STAMM).toMatch(/pauseJournal/);
     expect(STAMM).toMatch(/if\(a===b\)return/);
@@ -120,11 +144,11 @@ describe("n°226 · KETTE — de la case cochée à l'écran du journal", () => 
     // L'état mesuré le 17.08 : un journal SANS la moindre entrée absenz.
     expect(((await verlaufListe("lohn")) || []).filter((e) => /absenz/.test(e.aktion || "")).length).toBe(0);
     // Le geste du défaut réel : décocher Urlaub pour Teilzeit 80 h.
-    await logEreignis({ domaene: "lohn", aktion: "absenz-regel geaendert",
+    await logEreignis({ domaene: "lohn", aktion: "absenz_regel_geaendert",
       ref: { vertragsart: "Teilzeit 80 h", kategorie: "Urlaub" },
       vorher: "bezahlt", nachher: "unbezahlt" });
     const lohn = await verlaufListe("lohn");
-    const e = lohn.find((x) => x.aktion === "absenz-regel geaendert");
+    const e = lohn.find((x) => x.aktion === "absenz_regel_geaendert");
     expect(e, "l'entrée existe dans le domaine lohn").toBeTruthy();
     expect(e.ts, "QUAND — jamais un nom seul (cahier §1)").toBeTruthy();
     expect(e.akteur, "QUI — même sans session : « System », pas le néant").toBeTruthy();
@@ -133,21 +157,21 @@ describe("n°226 · KETTE — de la case cochée à l'écran du journal", () => 
   });
 
   it("⑪ AVAL : le lecteur de l'écran rend le SUJET — contrat et catégorie, pas un id", async () => {
-    await logEreignis({ domaene: "lohn", aktion: "absenz-regel geaendert",
+    await logEreignis({ domaene: "lohn", aktion: "absenz_regel_geaendert",
       ref: { vertragsart: "Werkstudent 80 h", kategorie: "Urlaub" },
       vorher: "bezahlt", nachher: "unbezahlt" });
-    const e = (await verlaufListe("lohn")).find((x) => x.aktion === "absenz-regel geaendert");
+    const e = (await verlaufListe("lohn")).find((x) => x.aktion === "absenz_regel_geaendert");
     expect(e.ref.vertragsart).toBe("Werkstudent 80 h");
     expect(e.ref.kategorie).toBe("Urlaub");
     // Et l'entrée reste dans SON canal : le domaine Material ne la voit pas.
     const fremd = (await verlaufListe("material")) || [];
-    expect(fremd.find((x) => x.aktion === "absenz-regel geaendert")).toBeUndefined();
+    expect(fremd.find((x) => x.aktion === "absenz_regel_geaendert")).toBeUndefined();
   });
 
   it("⑫ AVAL : « Standard » redevient lisible — la fin d'une déviation a un témoin", async () => {
-    await logEreignis({ domaene: "lohn", aktion: "absenz-regeln standard",
+    await logEreignis({ domaene: "lohn", aktion: "absenz_regeln_standard",
       ref: { vertragsart: "Teilzeit 80 h" }, vorher: "abweichend", nachher: "Standard" });
-    const e = (await verlaufListe("lohn")).find((x) => x.aktion === "absenz-regeln standard");
+    const e = (await verlaufListe("lohn")).find((x) => x.aktion === "absenz_regeln_standard");
     expect(e.nachher).toBe("Standard");
     expect(e.ref.vertragsart).toBe("Teilzeit 80 h");
   });

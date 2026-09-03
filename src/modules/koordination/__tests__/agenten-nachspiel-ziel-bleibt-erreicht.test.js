@@ -72,16 +72,19 @@ describe("NACHSPIEL koordination — on essaie de faire RECULER un objectif atte
   // forme du code. Si un écran d'édition de Ziel naît un jour, CE TÉMOIN
   // rougira : il faudra alors reprendre l'existant comme `todoSpeichern`, jamais
   // lever le garde-fou.
-  it("état du jour — appelée AVEC un id, la porte re-déclare : c'est ce qu'il faudra reprendre", async () => {
+  // 03.09.2026 — CE QU'IL FALLAIT REPRENDRE EST REPRIS. `zielSpeichern` a
+  // reçu le repli `uebernehmen` de `todoSpeichern` : ce que l'appelant ne
+  // NOMME pas est conservé. Le test dit maintenant l'état RÉPARÉ.
+  it("réparé — appelée AVEC un id, la porte corrige le titre et garde le jugement", async () => {
     const z = await erreichtesZiel();
     const neu = await koordinationRepository.zielSpeichern({
       id: z.id, periode: "woche", datum: "2026-09-03", titel: "Null Pannen (korrigiert)",
     });
     expect(neu.titel).toBe("Null Pannen (korrigiert)");
     expect(neu.status,
-      "porte de CRÉATION : le statut retombe à « offen » — aucun écran n'y mène")
-      .toBe("offen");
-    expect(neu.rolle, "et l'Abteilung est re-déclarée à null").toBe(null);
+      "l'objectif ATTEINT le reste : corriger un titre n'est pas juger")
+      .toBe("erreicht");
+    expect(neu.rolle, "et l'Abteilung n'est pas re-déclarée à null").toBe("einsatzleiter");
   });
 
   it("n°158 — chaque geste laisse sa ligne : rien ne bouge en silence", async () => {

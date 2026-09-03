@@ -65,7 +65,22 @@ const uid = () =>
 
 const LEER = { anfragen: [], transaktionen: [], belege: [], bewegungen: [], konten: {}, chats: [],
   rueckzahlungen: [], lohnabzuege: [], belegverluste: [] };
-const norm = (s) => ({ ...LEER, ...(s || {}) });
+// 03.09.2026 · R15/A7 — UN MAGASIN ABÎMÉ FAISAIT EXPLOSER TOUTES LES PORTES.
+// L'étalement `{...LEER, ...(s||{})}` ne remplaçait une collection que si elle
+// était ABSENTE : un `state:fuelreq` dont `transaktionen` n'est pas un tableau
+// (écriture interrompue, forme ancienne, valeur venue d'ailleurs) traversait la
+// normalisation et faisait lever `.map is not a function` à `uebersicht`,
+// `leitstand`, `einreichen` — l'écran du Mitarbeiter tombait en blanc au lieu
+// de montrer une liste vide. La panne doit se LIRE, pas exploser.
+const ALS_LISTE = (x) => (Array.isArray(x) ? x : []);
+const LISTEN = ["anfragen", "transaktionen", "belege", "bewegungen", "chats",
+  "rueckzahlungen", "lohnabzuege", "belegverluste"];
+const norm = (s) => {
+  const o = { ...LEER, ...(s && typeof s === "object" && !Array.isArray(s) ? s : {}) };
+  for (const k of LISTEN) o[k] = ALS_LISTE(o[k]);
+  o.konten = (o.konten && typeof o.konten === "object" && !Array.isArray(o.konten)) ? o.konten : {};
+  return o;
+};
 
 // ------------------------------------------------------------
 //  COUPURE SUR SALAIRE (Wortlaut 25.07, point 24)
@@ -492,6 +507,16 @@ const kv = {
     if (!a) throw new Error("Anfrage nicht gefunden");
     if (a.status !== "eingereicht") throw new Error("Anfrage bereits bearbeitet (Status " + a.status + ")");
     if (!clean(notiz)) throw new Error("Bearbeitungs-Notiz ist Pflicht (Dokumentation der Annahme)");
+    // 03.09.2026 · R15/A7 — « FEHLT » NE TOMBAIT PAS DANS SA PROPRE GARDE.
+    // `rund2(null)` vaut 0 et `0 >= 0` passe : un montant ABSENT (formulaire
+    // coupé, rejeu d'outbox tronqué, appel hors écran) devenait une Freigabe
+    // de 0,00 € — transaction à 0 €, Tankbeleg « fehlt » et ses Mahnungen
+    // 3/7/14 pour un plein jamais payé, et une cloche « freigegeben: 0,00 € »
+    // au Mitarbeiter. Le zéro VOULU reste permis (n°108, Fahrgemeinschaft) ;
+    // l'absence, non — un montant qu'on n'a pas reçu ne s'invente pas.
+    if (betragFreigegeben == null || String(betragFreigegeben).trim() === ""
+        || !Number.isFinite(+betragFreigegeben))
+      throw new Error("Freigegebener Betrag fehlt oder ist negativ");
     const betrag = rund2(betragFreigegeben);
     if (!(betrag >= 0)) throw new Error("Freigegebener Betrag fehlt oder ist negativ");
 

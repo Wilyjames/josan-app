@@ -13,7 +13,13 @@ import { herkunftText } from "../../lib/herkunft.js";
 import { weekEinsaetze, niemandVorOrt } from "../../lib/woche.js";
 import { belegverlustPruefung } from "./plausibilitaet.js";
 
-import { activeLocale } from "../../i18n.js";
+// 03.09 (17 h 30) : les refus de l'entrée 76 portaient leur ADRESSE D'EXEMPLE
+// et leur « Straße + Ort » DANS la chaîne — un littéral d'un seul bloc que le
+// catalogue devait recopier cinq fois, exemple allemand compris. Les parties
+// FIXES passent maintenant par `tt()` une par une ; l'exemple, lui, reste
+// allemand (c'est une adresse allemande). Le rendu allemand est INCHANGÉ, au
+// caractère : `tt()` rend l'allemand tel quel quand la langue est « de ».
+import { activeLocale, tt } from "../../i18n.js";
 
 // Audit 23.07 : la Zuordnung d'un Tankbeleg peut être MULTI-cibles
 // ({ ziele:[{baustelleKey,baustelle}…] }, écrite par le LN-Management —
@@ -324,25 +330,31 @@ export function adresseGenau(s) {
     && /\b\d{5}\b\s+[A-Za-zÄÖÜäöüß]/.test(t);
 }
 
+// n°76 — l'adresse d'EXEMPLE du refus. C'est une DONNÉE, pas une phrase : une
+// adresse allemande reste allemande dans les six langues, donc elle vit à côté
+// de la phrase traduite et non dedans.
+export const ADRESS_BEISPIEL = "Bahnhofstr. 5, 67346 Speyer";
+
 export function schrittFehler(schritt, e) {
   const x = e || {};
   if (schritt === 1) {
-    if (x.besonderheit) return clean(x.besonderheitGrund) ? null : "Besonderheit: Grund ist Pflicht";
-    return x.schichtId ? null : "Bitte Schicht wählen.";
+    if (x.besonderheit) return clean(x.besonderheitGrund) ? null : tt("Besonderheit: Grund ist Pflicht");
+    return x.schichtId ? null : tt("Bitte Schicht wählen.");
   }
   if (schritt === 2) {
     // n°76 : Straße + Ort — au DÉPART comme à l'ARRIVÉE.
-    if (!clean(x.startAdresse)) return "Startadresse angeben";
-    if (!adresseGenau(x.startAdresse)) return "Startadresse muss genau sein: Straße + Ort (z. B. Bahnhofstr. 5, 67346 Speyer)";
-    if (!clean(x.zielAdresse)) return "Ziel-Adresse angeben (Straße + Ort)";
-    if (!adresseGenau(x.zielAdresse)) return "Ziel-Adresse muss genau sein: Straße + Ort";
+    if (!clean(x.startAdresse)) return tt("Startadresse angeben");
+    if (!adresseGenau(x.startAdresse))
+      return `${tt("Startadresse muss genau sein")}: ${tt("Straße + Ort")} (${tt("z. B.")} ${ADRESS_BEISPIEL})`;
+    if (!clean(x.zielAdresse)) return `${tt("Ziel-Adresse angeben")} (${tt("Straße + Ort")})`;
+    if (!adresseGenau(x.zielAdresse)) return `${tt("Ziel-Adresse muss genau sein")}: ${tt("Straße + Ort")}`;
     return null;
   }
   if (schritt === 3) {
     const alle = x.umwege || [];
-    return alle.every(umwegGueltig) ? null : "Jeder Umweg braucht Adresse und Grund";
+    return alle.every(umwegGueltig) ? null : tt("Jeder Umweg braucht Adresse und Grund");
   }
-  if (schritt === 4) return (x.fahrzeugTyp === "auto" || x.fahrzeugTyp === "bus") ? null : "Fahrzeugtyp wählen";
+  if (schritt === 4) return (x.fahrzeugTyp === "auto" || x.fahrzeugTyp === "bus") ? null : tt("Fahrzeugtyp wählen");
   return null; // ⑤ récap : l'envoi revalide 1–4
 }
 

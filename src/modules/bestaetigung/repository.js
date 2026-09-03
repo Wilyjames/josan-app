@@ -103,7 +103,8 @@ const kv = {
     return { conf: nurWoche(conf, tag), conf2: nurWoche(conf2, tag) };
   },
 
-  async antwort({ tag, name, schichtKey, status, grund, snap, quelle, alleSchichten }) {
+  async antwort({ tag, name, schichtKey, status, grund, snap, quelle, alleSchichten,
+    stellvertretend = false, erfasstVon = null }) {
     // Le magasin est le point de passage unique — donc le dernier verrou.
     // La cloche du Mitarbeiter appelle ce repository DIRECTEMENT, sans
     // passer par la commande : c'est exactement par là que le verrou
@@ -119,6 +120,16 @@ const kv = {
     const eintrag = { st: status, ts, quelle: quelle || "app" };
     if (status === "bestaetigt") { eintrag.v = fingerprint(snap); eintrag.snap = snap; }
     if (status === "abgelehnt" && grund) eintrag.grund = grund;
+    // 03.09.2026 · R09/A13 — LA PROCURATION PORTE LE NOM DE QUI ÉCRIT.
+    // l.167 du Wortlaut : « le einsatzplanner peut néanmoins confirmer à sa
+    // place ». À SA place, donc sous SON nom — et l'entrée elle-même doit le
+    // dire, pas seulement le journal : six mois plus tard, c'est l'entrée que
+    // relit l'écran de la Schicht.
+    if (stellvertretend) {
+      eintrag.stellvertretend = true;
+      eintrag.erfasst_von = erfasstVon || "";
+      if (grund) eintrag.grund = grund;
+    }
     schichten[schichtKey] = eintrag;
     // §3.4 : répondre à UNE Schicht, c'est aussi l'avoir vue. Sans cette
     // ligne, une Schicht ajoutée après la confirmation groupée resterait
@@ -127,9 +138,20 @@ const kv = {
       ? { ...alt.gedeckt, schluessel: [...new Set([...(alt.gedeckt.schluessel || []), schichtKey])] }
       : alt.gedeckt;
     await sSet(CONF2_KEY, { ...conf2, [k]: { ...alt, ts, schichten, gedeckt } });
-    await spure({ aktion: "schicht_" + status, akteur: name, vorher, nachher: status,
+    // 03.09.2026 · R09/A13 — L'AUTEUR RÉEL, ET LUI SEUL, DANS LA CASE « QUI ».
+    // Ce que cela remplace : `akteur: name` — le nom du SALARIÉ, quel que soit
+    // le chemin. Une inscription faite par l'Einsatzleitung en procuration se
+    // relisait donc comme une confirmation donnée par l'homme lui-même : le
+    // n°159 (« un rôle n'est jamais un auteur ») avait nettoyé la colonne,
+    // mais ici c'est une PERSONNE qui en remplaçait une autre — la garde de
+    // `akteurPerson` ne pouvait rien voir. Le salarié POUR QUI on signe reste
+    // nommé dans `ref.name`, comme il l'était déjà.
+    await spure({ aktion: "schicht_" + status,
+      akteur: (stellvertretend && erfasstVon) ? erfasstVon : name,
+      vorher, nachher: status,
       grund: grund || null, ref: { tag, schichtKey, name },
-      details: { quelle: eintrag.quelle, baustelle: (snap && snap.b) || null } });
+      details: { quelle: eintrag.quelle, baustelle: (snap && snap.b) || null,
+        ...(stellvertretend ? { stellvertretend: true, fuer: name } : {}) } });
     return eintrag;
   },
 

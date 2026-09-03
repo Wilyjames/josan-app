@@ -24,7 +24,7 @@ import { getFile, prepFile, saveFile } from "../../../lib/files.js";
 import { sGet } from "../../../lib/storage.js";
 import { herkunftFuerRechnung } from "../../../lib/herkunft.js";
 import { doppelteZuordnung, doppeltMitFuer, manuelleRechnungenFuer } from "../../../lib/geld.js";
-import { DROLE_LABEL } from "../../../lib/roles.js";
+import { DROLE_LABEL, darfSchreiben } from "../../../lib/roles.js";
 import ContactActions from "../../../components/ContactActions.jsx";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { NOTATION_KEY } from "../../notation/repository.js";
@@ -268,9 +268,11 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
       const pf = await prepFile(file, 1600);
       const fileId = uid();
       await saveFile(fileId, pf);
+      // R21 ④ (03.09.2026) : l'écran DIT son profil — la porte du magasin
+      // consulte alors la matrice, et pas seulement le mode d'affichage.
       await dateienRepository.fotoHinzufuegen(kasten.key, {
         fileId, name: pf.name || tt("Foto"), note: clean(note), von: akteur,
-      });
+      }, drole);
       qc.invalidateQueries({ queryKey: FOTOS_QK });
       setNote("");
       toast && toast(tt("Foto hinzugefügt"));
@@ -432,7 +434,13 @@ export default function BaustellenPostfach(props) {
   const akteur = DROLE_LABEL[drole] || tt("LN-Management");
   // « Ajouter » n'est possible que si le montage fournit les setters d'état
   // (vue autonome + modal Kasten) — sinon le Postfach reste en LECTURE (§3.3).
-  const kannSchreiben = typeof updateWeek === "function";
+  // 03.09.2026, R21 (défaut ④) — ET LE DROIT, MAINTENANT QU'IL EXISTE.
+  // Mesuré le 03.09 à 15 h : ce garde valait `typeof updateWeek === "function"`
+  // TOUT SEUL — un mode d'affichage, pas un droit. Le Mitarbeiter qui ouvrait
+  // le dossier en mode édition retirait la photo d'un autre. Le domaine
+  // `dateien` de `SCHREIB_BEREICHE` n'existait pas : la matrice ne pouvait
+  // même pas exprimer la règle. Il existe (lib/roles.js) — le garde le lit.
+  const kannSchreiben = typeof updateWeek === "function" && darfSchreiben("dateien", drole);
 
   const baustellen = useMemo(() => postfachBaustellen(weeks), [weeks]);
   const [suche, setSuche] = useState("");
@@ -583,7 +591,7 @@ export default function BaustellenPostfach(props) {
     try {
       // R21 A13 (Q37, 02.09.2026) : le retrait dit désormais QUI — même
       // `akteur` que les trois autres suppressions de ce panneau.
-      await dateienRepository.fotoLoeschen(kasten.key, f.id, akteur);
+      await dateienRepository.fotoLoeschen(kasten.key, f.id, akteur, drole);
       qc.invalidateQueries({ queryKey: FOTOS_QK });
       toast && toast(tt("Foto entfernt"));
     } catch (e) { toast && toast(tt("Löschen fehlgeschlagen") + (e && e.message ? `: ${e.message}` : ""), "err"); }

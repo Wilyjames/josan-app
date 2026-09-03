@@ -270,6 +270,62 @@ export function nachrichtLeer(msg) {
 }
 
 // ------------------------------------------------------------
+//  03.09.2026 — R16, vague de rejeu · les DEUX graves restés ouverts autour
+//  de MaChatSchichten.jsx l.144
+//  (`if (nurLesen || (!t && !anhang) || archiviert || busy) return;`).
+// ------------------------------------------------------------
+/** ① LA CLÉ D'ENVOI ÉTAIT UNE GARDE MORTE.
+ *
+ *  Q31 (02.09.2026, tranchée par Wilfrid : bug franc) a donné au chat une
+ *  mémoire du rejeu : `sendeSchluessel` → `schonGesendet` (repository.js
+ *  l.49-53, l.70, l.243). Mais AUCUN appelant de la maison n'en fabriquait :
+ *  `grep sendeSchluessel src/` ne trouvait que le module lui-même. L'unique
+ *  écran d'envoi, `MaChatSchichten.jsx`, appelait `konv.senden({ text,
+ *  dateiId, dateiName })` sans clé — la garde ne pouvait donc JAMAIS se
+ *  déclencher sur le chemin réel, exactement la forme du défaut D6 (« la
+ *  garde annonce vide du repository est morte »). Le scénario A7 du dossier
+ *  restait donc entier : l'insert passe côté serveur, la réponse se perd dans
+ *  le tunnel, l'homme rappuie — le fil porte deux fois le même message.
+ *
+ *  Aucune fenêtre de temps n'est inventée ici (le dossier la laissait en
+ *  arbitrage) : la clé nomme UNE RÉDACTION, pas un texte. L'écran la fabrique
+ *  au premier appui et la GARDE tant que le brouillon n'est pas parti ; un
+ *  second « ok » réellement retapé est une rédaction neuve, donc une clé
+ *  neuve. Le rejeu retombe sur le même message, la répétition volontaire
+ *  reste possible.
+ *
+ *  `crypto.randomUUID` quand il existe (navigateur, Node ≥ 19), repli sinon. */
+export function neuerSendeSchluessel(konvId, vonId) {
+  const zufall = (typeof crypto !== "undefined" && crypto.randomUUID)
+    ? crypto.randomUUID()
+    : Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+  return ["s", slug(String(konvId || "ohne-faden")), slug(String(vonId || "ohne-mich")), zufall].join("_");
+}
+
+/** ② LE VERDICT DU REPOSITORY N'ÉTAIT LU PAR PERSONNE.
+ *
+ *  Depuis Q30, `chatRepository.senden` peut RENDRE un refus au lieu d'écrire :
+ *  `{ verboten: 'nurLesen' | 'archiviert' }` (repository.js l.332), et les
+ *  deux backends rendent `{ leer: true }` sur un message vide. L'écran
+ *  ignorait ce retour et faisait `setTxt(""); setAnhang(null);` dans tous les
+ *  cas : un envoi REFUSÉ effaçait le texte et la pièce jointe de l'homme sans
+ *  un mot — la règle « écran ET réseau » (A1) rendue au prix d'une perte
+ *  silencieuse (A5, A7). Rien ne le refusait visiblement, rien ne le signalait.
+ *
+ *  Cette fonction lit le retour des deux backends et de la façade, en pur :
+ *  seul un envoi RÉELLEMENT posé vide le brouillon. `{ doppelt: true }` (le
+ *  rejeu reconnu par ① ) compte comme posé : le message EST dans le fil.
+ *  Rend { gesendet, grund } ; `grund` est le motif ('nurLesen' | 'archiviert'
+ *  | 'leer' | 'ohneAntwort'), jamais une phrase. */
+export function sendeGelungen(r) {
+  if (!r || typeof r !== "object") return { gesendet: false, grund: "ohneAntwort" };
+  if (r.verboten) return { gesendet: false, grund: String(r.verboten) };
+  if (r.leer) return { gesendet: false, grund: "leer" };
+  if (r.msg || r.ok || r.doppelt) return { gesendet: true, grund: null };
+  return { gesendet: false, grund: "ohneAntwort" };
+}
+
+// ------------------------------------------------------------
 //  Résolution d'un partenaire de conversation privée
 // ------------------------------------------------------------
 /** Depuis la fiche équipe d'un Schicht : infos du collègue à écrire en privé. */

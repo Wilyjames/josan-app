@@ -17,11 +17,15 @@
 //     qu'un fichier étranger peut vraiment porter.
 //
 //  CE QUI EN EST SORTI : les quatre tiennent. Un cinquième fait, jamais mesuré
-//  jusqu'ici, est épinglé au bloc ⑯c et signalé au rapport (offen) : la façade
-//  `fuhrpark.loeschen(id)` PERD le second argument `akteur` de l'implémentation
-//  `kv.loeschen(id, akteur)`. Sans conséquence aujourd'hui (le seul appelant
-//  n'en passe pas, et `logEreignis` retombe sur l'acteur de session), mais le
-//  jour où quelqu'un le passera il sera jeté en silence.
+//  jusqu'ici, a été épinglé au bloc ⑯c : la façade `fuhrpark.loeschen(id)`
+//  PERDAIT le second argument `akteur` de l'implémentation `kv.loeschen(id,
+//  akteur)` — le procès-verbal de la suppression signait « System » alors que
+//  l'appelant nommait quelqu'un.
+//
+//  03.09 (15 h 30) : R12 a réparé la façade (fuhrpark/repository.js l.939,
+//  `async loeschen(id, akteur) { return kv.loeschen(id, akteur); }`). Le banc
+//  mesure la règle d'aujourd'hui : l'acteur passé à la façade ARRIVE au Verlauf,
+//  et le repli « System » ne joue plus que quand personne n'est nommé.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 
@@ -92,23 +96,42 @@ describe("SPUR · rejeu FONCTIONNEL — les suppressions écrivent-elles vraimen
     expect((S.dokumente || []).some((d) => d.fahrzeugId === fz.id)).toBe(false);
   });
 
-  // ⑯c — LE FAIT NEUF, mesuré et non lu : la façade perd l'acteur.
-  it("MESURE — la façade `loeschen(id)` laisse tomber l'`akteur` de `kv.loeschen(id, akteur)`", async () => {
+  // ⑯c — LE FAIT NEUF, mesuré et non lu, PUIS RÉPARÉ.
+  // 03.09 (15 h 30) : R12 a réparé la façade, le banc mesure la règle
+  // d'aujourd'hui. La mesure d'origine fixait `toBe("System")` : le second
+  // argument n'atteignait jamais `kv.loeschen(id, akteur)`, et le procès-verbal
+  // d'une suppression qui emporte un véhicule, son assurance et ses constats
+  // signait « System » quel que soit le nom donné (n°129 : la suppression NOMME).
+  // La façade transmet désormais (fuhrpark/repository.js l.939).
+  it("RÉPARÉ — la façade `loeschen(id, akteur)` transmet l'acteur jusqu'à la trace", async () => {
     const { fuhrparkRepository } = await import("../modules/fuhrpark/repository.js");
     const { setVerlaufAkteur } = await import("../lib/verlauf.js");
     const fz = await fuhrparkRepository.speichern({ kennzeichen: "HH-JO-999", typ: "auto" });
+    // Aucun acteur de SESSION : ce qui arrive dans la case ne peut venir que du
+    // second argument — sans quoi la mesure prouverait le repli, pas la façade.
     setVerlaufAkteur(null);
     try {
-      // On PASSE un acteur, comme un futur appelant le ferait.
       await fuhrparkRepository.loeschen(fz.id, "Wilfrid");
       const ligne = (await sGet(EVENTLOG_KEY, []))
         .find((e) => e && e.aktion === "fahrzeug_geloescht" && e.ref === fz.id);
       expect(ligne, "la trace existe").toBeTruthy();
-      // Le second argument n'atteint jamais l'implémentation : la case retombe
-      // sur le repli « System ». Sans conséquence aujourd'hui (aucun appelant
-      // ne le passe, et l'acteur de session remplit la case en production),
-      // mais c'est une porte qui jette en silence ce qu'on lui donne.
-      expect(ligne.akteur, "l'acteur passé à la façade n'arrive pas").toBe("System");
+      expect(ligne.akteur, "l'acteur passé à la façade arrive au Verlauf").toBe("Wilfrid");
+    } finally { setVerlaufAkteur(null); }
+  });
+
+  // …et le repli n'a pas été perdu au passage : personne de nommé, personne en
+  // session → « System », jamais un nom inventé (verlauf.js l.122).
+  it("RÉPARÉ — sans acteur nommé ni acteur de session, la trace signe « System »", async () => {
+    const { fuhrparkRepository } = await import("../modules/fuhrpark/repository.js");
+    const { setVerlaufAkteur } = await import("../lib/verlauf.js");
+    const fz = await fuhrparkRepository.speichern({ kennzeichen: "HH-JO-888", typ: "auto" });
+    setVerlaufAkteur(null);
+    try {
+      await fuhrparkRepository.loeschen(fz.id);
+      const ligne = (await sGet(EVENTLOG_KEY, []))
+        .find((e) => e && e.aktion === "fahrzeug_geloescht" && e.ref === fz.id);
+      expect(ligne, "la trace existe aussi sans nom").toBeTruthy();
+      expect(ligne.akteur).toBe("System");
     } finally { setVerlaufAkteur(null); }
   });
 

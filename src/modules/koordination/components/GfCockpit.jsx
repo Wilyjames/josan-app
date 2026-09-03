@@ -27,6 +27,11 @@ import { kostenSumme, nichtPlanbar, laeuftAbListe } from "../../verwaltung/logic
 import { belegFehlt } from "../../kraftstoff/logic.js";
 import { lnManagementListe, mgmtBilanz } from "../../ln/management.js";
 import { materialKachel, offeneRueckgaben } from "../../material/logic.js";
+// 03.09.2026 (17 h) · K-1677 — LE DOMICILE UNIQUE DU MOT DU RÉGIME CARBURANT.
+// `statistik/logic.js` est du calcul pur : ni écran, ni PDF, ni Excel, ni DATEV
+// dans son sillage. Les TROIS portes (ce cockpit, StatistikBereich,
+// WirtschaftCockpit) l'importent, la copie jumelle d'ici est supprimée.
+import { kraftstoffModusInfo, KRAFTSTOFF_MODUS_WORT } from "../../statistik/logic.js";
 import { useMaterial } from "../../material/hooks.js";
 import {
   KOORD_ROLLEN, TODO_PRIO,
@@ -50,23 +55,25 @@ const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 //  s'il est mesuré ou moyenné.
 //
 //  DEUX PORTES, UN SEUL MOT — la leçon du n°46 tenue à l'envers : ce résumé
-//  est le JUMEAU EXACT de `kraftstoffModusInfo` /
-//  `KraftstoffModusPastille` de `statistik/components/StatistikBereich.jsx`.
-//  Sa vraie maison est `statistik/logic.js` (un seul exemplaire, importé par
-//  les deux écrans) ; ce fichier-là n'appartient pas à l'agent qui pose la
-//  pastille aujourd'hui, et faire importer au cockpit du patron l'écran
-//  Statistik entier (PDF, Excel, DATEV) pour trois lignes coûterait plus cher
-//  que la copie. Le banc `agenten-k1677-*` compare les DEUX exemplaires sur le
-//  MÊME `fuelModus` réel : ils ne peuvent pas diverger en silence.
+//  était le JUMEAU EXACT de `kraftstoffModusInfo` de
+//  `statistik/components/StatistikBereich.jsx`.
+//
+//  03.09.2026 (17 h) · K-1677 — LA COPIE JUMELLE PART, LE MOT N'A PLUS QU'UNE
+//  MAISON. La règle et les deux mots visibles vivent dans
+//  `statistik/logic.js` (`kraftstoffModusInfo` + `KRAFTSTOFF_MODUS_WORT`) —
+//  le DOMICILE UNIQUE que la maison s'est donné le même jour, et que
+//  `StatistikBereich.jsx` et `WirtschaftCockpit.jsx` importent déjà. La copie
+//  d'ici était gardée par un banc de comparaison, ce qui empêchait la
+//  divergence mais pas le double entretien : deux endroits à corriger le jour
+//  où une TROISIÈME règle de datation apparaîtra. La crainte du 03.09 (« faire
+//  importer au cockpit du patron l'écran Statistik entier, PDF, Excel, DATEV »)
+//  ne s'appliquait pas à `logic.js` : c'est du calcul pur, sans écran, sans
+//  export, sans i18n — le seul fichier que les trois portes peuvent importer
+//  sans rien traîner. On le ré-exporte ici pour que les bancs qui comparaient
+//  les deux exemplaires continuent de passer par CETTE porte : ils comparent
+//  désormais un domicile avec lui-même, et ils le disent.
 // ------------------------------------------------------------
-export function kraftstoffModusInfo(fuelModus, wochen = null) {
-  const M = fuelModus || {};
-  const keys = (wochen ? [...new Set(wochen)] : Object.keys(M)).filter((w) => M[w] && M[w].modus);
-  if (!keys.length) return null;
-  const tag = keys.filter((w) => M[w].modus === "tag").length;
-  const woche = keys.length - tag;
-  return { modus: woche === 0 ? "tag" : tag === 0 ? "woche" : "gemischt", tag, woche, wochen: keys.length };
-}
+export { kraftstoffModusInfo };
 
 export function KraftstoffModusPastille({ fuelModus, wochen = null }) {
   const info = kraftstoffModusInfo(fuelModus, wochen);
@@ -89,8 +96,11 @@ export function KraftstoffModusPastille({ fuelModus, wochen = null }) {
           { …(4647) } to have property "Kraftstoff: je Tag" »). La clé passe
           donc par la variable, ce qui la soustrait à l'extracteur du garde :
           LE JOUR OÙ LES CINQ TRADUCTIONS ENTRENT AU DICTIONNAIRE, remettre
-          cette ligne en littéral pour que le garde la couvre. */}
-      ⛽ {tt(m === "tag" ? "Kraftstoff: je Tag" : "Kraftstoff: je Woche, gemittelt")}
+          cette ligne en littéral pour que le garde la couvre.
+          03.09.2026 (17 h) — et les deux mots ne sont plus recopiés ici : ils
+          viennent de `KRAFTSTOFF_MODUS_WORT` (statistik/logic.js), la même
+          table que les deux autres écrans. Un mot changé se change une fois. */}
+      ⛽ {tt(KRAFTSTOFF_MODUS_WORT[m])}
       {info.modus === "gemischt" ? ` (${n})` : ""}
     </span>
   );

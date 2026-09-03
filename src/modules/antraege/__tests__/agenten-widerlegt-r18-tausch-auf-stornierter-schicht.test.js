@@ -32,7 +32,7 @@ import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { setDemo, MEM } from "../../../lib/storage.js";
 import { sonstigeAntraegeRepository } from "../repository.js";
 import { planungRepository } from "../../../data/repositories/planung.js";
-import { schichtTorFehler } from "../../../data/schichtTor.js";
+import { schichtTorFehler, SCHICHT_FINDET_NICHT_STATT } from "../../../data/schichtTor.js";
 import { weekEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
 import { statusWirkung } from "../../../lib/lohn.js";
 
@@ -68,7 +68,11 @@ describe("R18 rejoue · un Tausch et une Schicht annulee", () => {
     })).rejects.toThrow();
   });
 
-  it("MESURE — le bout du circuit ne rejoue PAS la porte : l'echange s'ecrit sur le jour annule", async () => {
+  // 03.09.2026 — REPARE (vague de rejeu, R18/A10). Ce `it` epinglait le manque :
+  // il mesurait que l'echange S'ECRIVAIT sur le jour annule. `tauschUmsetzen`
+  // rejoue desormais la porte n°245 AVANT `anwenden` : le meme scenario, mot
+  // pour mot, doit maintenant refuser avec son motif et ne rien ecrire.
+  it("REPARE — le bout du circuit rejoue la porte : l'echange est REFUSE sur le jour annule", async () => {
     const a = await sonstigeAntraegeRepository.antragStellen({
       mitarbeiterId: "m1", name: "Anna Muster", typ: "tausch",
       schichtRef: REF, zielMitarbeiterId: "m2", grund: "Arzttermin",
@@ -82,7 +86,7 @@ describe("R18 rejoue · un Tausch et une Schicht annulee", () => {
     await schreibeWoche("Storniert");
 
     let geschrieben = false;
-    const nach = await sonstigeAntraegeRepository.tauschUmsetzen({
+    await expect(sonstigeAntraegeRepository.tauschUmsetzen({
       id: a.id, umgesetztVon: "Einsatzleitung",
       // Exactement ce que l'ecran du Wochenplan fait : il ecrit la case.
       anwenden: async () => {
@@ -91,9 +95,17 @@ describe("R18 rejoue · un Tausch et une Schicht annulee", () => {
         await planungRepository.writeWeek(TAG, w);
         geschrieben = true;
       },
-    });
-    expect(geschrieben, "aucune serrure au bout du circuit : le fait est mesure, pas suppose").toBe(true);
-    expect(nach.status).toBe("umgesetzt");
+    }), "le refus porte son MOTIF, pas un echec muet")
+      .rejects.toThrow(SCHICHT_FINDET_NICHT_STATT);
+    expect(geschrieben, "le refus tombe AVANT `anwenden` : le plan n'est pas touche").toBe(false);
+    const nach = (await sonstigeAntraegeRepository.uebersicht()).antraege.find((x) => x.id === a.id);
+    // 03.09.2026 (reparation R18 ①) — L'ANTRAG NE RESTE PLUS « genehmigt ».
+    // Ce banc epinglait le comportement de la vague de rejeu : le refus
+    // BLOQUAIT, et la demande dormait dans un etat qui reclamait encore un
+    // geste. Le dossier disait « la demande se met a JOUR » : elle tombe
+    // desormais en `entfallen`, avec son motif — et les deux cloches partent.
+    expect(nach.status, "la demande TOMBE, elle ne dort plus").toBe("entfallen");
+    expect(nach.entfallenGrund, "et elle porte son motif").toBeTruthy();
   });
 
   it("SAIN — ce qui est ecrit sur ce jour ne deplace NI le plan, NI un euro, NI un litre", async () => {

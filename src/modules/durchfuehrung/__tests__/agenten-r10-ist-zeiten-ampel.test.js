@@ -53,7 +53,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import process from "node:process";
 import { arbeitsliste } from "../logic.js";
-import { abschlussDatenJeSchicht, abschlussAmpel } from "../abschluss.js";
+import { abschlussDatenJeSchicht, abschlussAmpel, ISTZEIT_PFLICHT_AB } from "../abschluss.js";
 
 const MONTAG = new Date("2026-07-20T00:00:00.000Z").toISOString();
 const APRES = new Date("2026-07-20T23:30:00");
@@ -124,7 +124,19 @@ describe("R10 · A2 — KETTE : d'où vient l'heure que l'Ampel regarde", () => 
     const app = lies("../../../legacy/App.jsx");
     // La bascule est NOMMÉE et exportée : un seuil de date ne se devine pas
     // dans une comparaison en ligne, il se cite.
-    expect(app).toContain('export const ISTZEIT_PFLICHT_AB="2026-09-01";');
+    //
+    // 03.09.2026, vague de rejeu — LE DOUBLON EST TOMBÉ. La date vivait en DEUX
+    // exemplaires : `export const ISTZEIT_PFLICHT_AB="2026-09-01"` dans
+    // legacy/App.jsx ET dans durchfuehrung/abschluss.js. Le propriétaire
+    // d'App.jsx a fermé la fin ouverte que ce fichier nommait lui-même
+    // (abschluss.js l.30-31) : App.jsx IMPORTE désormais la nôtre et se
+    // contente de la ré-exporter. Une seule autorité, ici — donc c'est ici que
+    // le banc la lit, et là-bas qu'il vérifie qu'elle est bien importée.
+    expect(ISTZEIT_PFLICHT_AB, "l'autorité unique de la bascule").toBe("2026-09-01");
+    expect(app, "App.jsx ne re-déclare plus la date, il la prend chez nous")
+      .not.toContain('export const ISTZEIT_PFLICHT_AB="2026-09-01";');
+    expect(app).toMatch(/import \{[^}]*ISTZEIT_PFLICHT_AB[^}]*\} from "\.\.\/modules\/durchfuehrung\/abschluss\.js";/);
+    expect(app).toContain("export { ISTZEIT_PFLICHT_AB };");
     expect(app).toContain("const istPflicht=!!dd&&isoDay(dd)>=ISTZEIT_PFLICHT_AB;");
     // L'ancien contrôle survit — sous son vrai nom, et il ne SUFFIT plus.
     expect(app).toContain('const formatOk=/^\\s*\\d{1,2}[:.]\\d{2}\\s*-\\s*\\d{1,2}[:.]\\d{2}\\s*$/.test(D.uhrzeit||"");');
@@ -141,11 +153,12 @@ describe("R10 · A2 — KETTE : d'où vient l'heure que l'Ampel regarde", () => 
 
   it("RÉPARÉ — la mesure du dossier, retournée : sans Ist-Zeit, le 03.09 rougit et le 31.08 non", () => {
     const app = lies("../../../legacy/App.jsx");
-    // La date vient de la ligne que l'écran exécute, pas d'un chiffre recopié
-    // ici : App.jsx ne s'importe pas dans un banc (src/supabase.js touche
-    // `window` dès le chargement), on lit donc son texte réel.
-    const AB = (app.match(/export const ISTZEIT_PFLICHT_AB="([^"]+)";/) || [])[1];
+    // La date vient de l'autorité UNIQUE — le module. App.jsx ne s'importe pas
+    // dans un banc (src/supabase.js touche `window` dès le chargement) : on
+    // vérifie donc dans son TEXTE qu'il la reçoit d'ici, et on la lit ici.
+    const AB = ISTZEIT_PFLICHT_AB;
     expect(AB).toBe("2026-09-01");
+    expect(app).toMatch(/import \{[^}]*ISTZEIT_PFLICHT_AB[^}]*\} from "\.\.\/modules\/durchfuehrung\/abschluss\.js";/);
     // La règle du chip, isolée de React — mot pour mot la ligne `zeitOk`.
     const zeitOk = (tag, formatOk, istAlleErfasst) =>
       (tag >= AB ? (formatOk && istAlleErfasst) : formatOk);

@@ -12,18 +12,44 @@
 // Il ne suffit pas de chercher `logEreignis(` : neuf repositories passent par
 // une enveloppe `spure({aktion})`, et le legacy par `journal("code", …)` /
 // `pauseJournal("code", …)` — trois portes, un seul journal.
+//
+// 03.09.2026 (16 h) — LA PORTE QUI MANQUAIT : `spur(…)` / `pauseSpur(…)`.
+// Mesuré : les champs à frappe libre des écrans de paie (Grundlohn, fester
+// Stundensatz, Funktions-Zusatz, Vertragsvolumen, Zuschlag-Regeln, Pausen)
+// n'appellent PAS `journal(…)` directement — ils étalent un couple
+// focus/blur, `{...spur(clé, "code", ref)}`, qui appelle `journal` seulement
+// si la valeur a bougé. Le balayage ne lisait pas cette porte : ces codes-là
+// étaient donc invisibles au banc, et six des sept n'avaient AUCUN libellé —
+// exactement le défaut K-1676, et sur les portes de paie les plus fréquentes.
+// Pire : le balayage les déclarait « codes morts » quand ils étaient vivants.
+//
+// Ces deux portes portent le code en DEUXIÈME argument (le premier est la clé
+// du champ) : d'où une table nom → rang, et non plus une simple liste.
 import fs from "node:fs";
 import path from "node:path";
 
 const EMETTEUR_OBJEKT = ["logEreignis", "spure"];   // aktion: "…" dans l'objet
-const EMETTEUR_POSITION = ["journal", "pauseJournal"]; // le code en 1er argument
+/** Nom de la porte → rang (0-based) de l'argument qui porte le code. */
+const EMETTEUR_POSITION = {
+  journal: 0,
+  pauseJournal: 0,
+  spur: 1,        // spur(clé, aktion, ref)
+  pauseSpur: 1,   // pauseSpur(clé, aktion, ref)
+};
 
 /** Les commentaires portent des mots comme « journal (`grund`) » : on les
- *  retire, sinon le balayage récolte de la prose française. */
+ *  retire, sinon le balayage récolte de la prose française.
+ *
+ *  03.09.2026 (16 h) — MESURÉ : `.*$` ne franchissait PAS le `\r` (en regex JS,
+ *  `.` exclut les fins de ligne, `\r` compris). Sur un dépôt en CRLF — le
+ *  nôtre — AUCUNE ligne `//` n'était donc réellement coupée : la prose
+ *  française passait entière au balayage, et un commentaire qui cite un appel
+ *  y injectait un faux code (un « code » de plus, récolté dans ce fichier-ci).
+ *  `[\s\S]*$` avale le retour chariot avec le reste. */
 function ohneKommentare(src) {
   return src
     .replace(/\/\*[\s\S]*?\*\//g, " ")
-    .split("\n").map((l) => l.replace(/(^|[^:"'`\\])\/\/.*$/, "$1")).join("\n");
+    .split("\n").map((l) => l.replace(/(^|[^:"'`\\])\/\/[\s\S]*$/, "$1")).join("\n");
 }
 
 /** La tranche entre la parenthèse ouvrante et sa fermante, chaînes comprises. */
@@ -51,6 +77,18 @@ function bisKomma(rest) {
     else if (c === "," && tiefe === 0) return rest.slice(0, k);
   }
   return rest;
+}
+
+/** 03.09.2026 (16 h) — le n-ième argument d'un appel, les parenthèses ôtées.
+ *  `spur(\`std|${m.id}\`,"code",{…})` : le code est au rang 1, pas au rang 0. */
+function argument(korpus, rang) {
+  let rest = korpus;
+  for (let n = 0; n < rang; n++) {
+    const arg = bisKomma(rest);
+    if (arg.length >= rest.length) return "";   // pas d'argument suivant
+    rest = rest.slice(arg.length + 1);
+  }
+  return bisKomma(rest);
 }
 
 export function dateienSammeln(wurzel) {
@@ -95,12 +133,28 @@ export function aktionenBalayen(wurzel) {
         if (am) ernten(bisKomma(am[1]), f);
       }
     }
-    for (const nom of EMETTEUR_POSITION) {
-      const re = new RegExp("(?<![A-Za-z0-9_$.])" + nom + "\\(", "g");
+    // 03.09.2026 (17 h) — LA QUATRIÈME PORTE : LE JOURNAL QUI S'ÉCRIT LUI-MÊME.
+    // `src/lib/verlauf.js` pose l'entrée du seuil d'archive SANS passer par
+    // `logEreignis` — et c'est voulu : `logEreignis` tourne déjà dans
+    // `sSeriell`, un appel récursif se bloquerait sur son propre verrou.
+    // L'entrée est donc écrite à la main, dans la même passe. Le balayage ne
+    // la voyait pas : le code était vivant en production et déclaré mort par
+    // le banc, sans libellé, rendu par le repli brut hors tt(). UN SEUL
+    // fichier est concerné et il est nommé EN DUR — comme les deux fichiers de
+    // semis du garde des six langues : une exception large et muette est ce
+    // qu'il faut éviter, une exception nommée saute aux yeux.
+    if (/(?:^|\/)lib\/verlauf\.js$/.test(rel(f))) {
+      for (const m of src.match(/aktion\s*:\s*["'][^"']+["']/g) || []) ernten(m, f);
+    }
+    for (const [nom, rang] of Object.entries(EMETTEUR_POSITION)) {
+      // `{...spur(…)}` : l'étalement colle TROIS points devant le nom. Le
+      // garde-fou doit encore écarter le membre `x.journal(` — donc « pas
+      // précédé d'un point qui ne soit pas lui-même précédé d'un point ».
+      const re = new RegExp("(?<![A-Za-z0-9_$])(?<!(?<!\\.)\\.)" + nom + "\\(", "g");
       let m;
       while ((m = re.exec(src))) {
         const korpus = klammerTranche(src, m.index + m[0].length - 1).slice(1);
-        ernten(bisKomma(korpus), f);
+        ernten(argument(korpus, rang), f);
       }
     }
   }

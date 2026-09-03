@@ -50,6 +50,12 @@ import { DISPO_ALLOW, DROLE_START, startAnsicht, droleListe, STATS_BASE, ansicht
 import { zielErreichbar } from "../modules/notifications/logic.js";
 
 const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
+/** 03.09 (18 h) : la règle est portée par `dispoSitzung` / `HAUS_STUFEN`, le
+ *  banc lit la forme d'aujourd'hui. Les vieilles lignes sont citées en négatif
+ *  dans les COMMENTAIRES d'App.jsx (elles y racontent la réparation) : on
+ *  mesure donc le CODE, commentaires retirés — un banc ne punit jamais le fait
+ *  de documenter (convention du n°156). */
+const APP_CODE = APP.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
 const NOTIF = readFileSync(new URL("../modules/notifications/logic.js", import.meta.url), "utf8");
 const LOHNS = readFileSync(new URL("../lib/lohnsaetze.js", import.meta.url), "utf8");
 const ROLES = readFileSync(new URL("../lib/roles.js", import.meta.url), "utf8");
@@ -88,9 +94,26 @@ describe("R06 · garde-fou du banc — les lignes mesurées sont bien là", () =
   // `notifications/logic.js` appartient à un autre module : le banc continue
   // de la mesurer telle qu'elle est.
   // 03.09 : le repli sur le menu du Master est SUPPRIME jusque dans la cloche.
+  // 03.09 (18 h) : la règle est portée par `dispoSitzung` / `HAUS_STUFEN`, le
+  // banc lit la forme d'aujourd'hui. À 17 h, R06 · A12 a sorti le calcul du
+  // fil du rendu : le menu ne se lit plus ligne à ligne (`const
+  // allow=ansichtenVon(drole)`), il est rendu par la fonction PURE exportée
+  // `dispoSitzung`, qui confronte le profil de l'onglet à la liste fraîche du
+  // compte. La règle gardée ne bouge pas d'un mot — le menu ne se replie
+  // JAMAIS sur la liste du Master : le repli est `KEIN_PROFIL` (0 vue), et
+  // l'autorité reste `roles.js#ansichtenVon`, appelée une seule fois.
   it("le menu ne se replie plus sur la liste du Master, nulle part", () => {
     expect(APP).not.toContain("const allow=DISPO_ALLOW[drole]||DISPO_ALLOW.master;");
-    expect(APP).toContain("const allow=ansichtenVon(drole);");
+    // plus AUCUN repli sur le trousseau le plus large dans le code vivant —
+    // il ne subsiste que dans les commentaires, qui racontent la réparation.
+    expect(APP_CODE, "un repli sur DISPO_ALLOW.master est revenu dans App.jsx")
+      .not.toContain("DISPO_ALLOW.master");
+    // le menu vient de l'autorité unique, par la session…
+    expect(APP).toContain("const menu=ansichtenVon(wirksam);");
+    // …et l'écran de la Disposition se branche sur elle, sans recalculer.
+    expect(APP).toContain("const allow=sitzung.menu;");
+    // le fond du filet, au mot près : le profil restant, sinon KEIN_PROFIL.
+    expect(APP).toContain("const wirksam=gueltig?drole:(frisch[0]||KEIN_PROFIL);");
     expect(NOTIF).not.toContain("DISPO_ALLOW.master");
     expect(NOTIF).toContain("DISPO_ALLOW[who.drole] || []");
   });

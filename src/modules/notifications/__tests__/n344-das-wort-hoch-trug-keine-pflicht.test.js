@@ -135,7 +135,8 @@ describe("n°344 KETTE AMONT — verwaltung et fuhrpark écrivent `hoch`, la clo
 
     // le producteur — VerwaltungBereich l.74-77 — donne `hoch` au périmé et
     // `wichtig` à celui qui va expirer, sur la MÊME ligne de code.
-    const prod = src("src/modules/verwaltung/components/VerwaltungBereich.jsx");
+    // 03.09 (17 h 30) : le producteur vit au magasin (dokumentAblaufMelden, R07 ⑥).
+    const prod = src("src/modules/verwaltung/repository.js");
     expect(prod).toMatch(/const weg = d\.status === "abgelaufen"/);
     expect(prod).toMatch(/prioritaet: weg \? "hoch" : "wichtig"/);
 

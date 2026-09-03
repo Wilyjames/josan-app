@@ -174,42 +174,72 @@ function balayeAlleRepositories() {
 // qu'INTERDIRE d'ajouter, et un faux positif déclaré n'y coûte rien. Le banc
 // SPUR (agenten-spur-stille-schreibungen.test.js) compte la dette avec le
 // détecteur CORRIGÉ et confirme que l'implémentation kv trace bien.
+// 03.09.2026 (14 h), renvoi de nicht-tests-b — LA DETTE PÉRIMÉE S'EN VA.
+// TREIZE noms restaient ici alors que le détecteur ne les voit PLUS muets :
+// material.bewegungLoeschen / bewegungenLeeren, et onze de verwaltung
+// (dokumentTypSpeichern, medizinischOeffnen, urlaubSpeichern, urlaubVerbuchen,
+// einsatzFreigabeAnfordern, urlaubStornieren, funktionenSetzen,
+// psaArtikelSpeichern, psaArtikelLoeschen, psaBestellungSpeichern,
+// psaBestellungLiefern). Chacun trace désormais.
+//
+// POURQUOI CE N'EST PAS COSMÉTIQUE. Une liste de dette qui garde le nom d'un
+// acte RÉPARÉ n'interdit plus rien pour lui : le jour où quelqu'un retire son
+// `spure()`, la clause ⑦ reste verte et la trace repart sans un mot. C'est
+// exactement le raisonnement déjà écrit ici le 03.09 au matin pour les six
+// premiers noms sortis ; on l'applique aux treize suivants.
+//
+// La clause ⑩ (plus bas) empêche désormais cette liste de re-vieillir : elle
+// rougit sur toute entrée BEKANNT dont la méthode trace de nouveau.
 const BEKANNT_MATERIAL = ["uebersicht", "bewegungBuchen",
-  "bewegungLoeschen", "bewegungenLeeren",
   "rueckgabeEinreichen", "rueckgabeEntscheiden"];
-const BEKANNT_VERWALTUNG = ["dokumentTypSpeichern", "standardTypenSicherstellen",
-  "medizinischOeffnen", "urlaubSpeichern", "urlaubVerbuchen", "einsatzFreigabeAnfordern",
-  "urlaubStornieren", "funktionenSetzen", "psaArtikelSpeichern", "psaArtikelLoeschen",
-  "psaBestellungSpeichern", "psaBestellungLiefern", "psaBestellungLoeschen"];
+const BEKANNT_VERWALTUNG = ["standardTypenSicherstellen", "psaBestellungLoeschen"];
 const BEKANNT = {
   material: BEKANNT_MATERIAL,
   verwaltung: BEKANNT_VERWALTUNG,
   abschluss: [],
   anschlaege: ["alsGelesen"],
-  // 03.09 (midi) : tauschUmsetzen — tracee(s) via le helper spure ou a la porte du depot,
-  // verifie par l agent du module ; le detecteur de ⑦ ne lit que le corps, il ne les voit pas.
+  // 03.09 (14 h) : tauschUmsetzen — PROUVE PAR EXECUTION, pas par lecture. Le banc
+  // agenten-n158-die-sechs-die-spure-tragen.test.js appelle la methode par la
+  // porte REELLE du depot et relit la ligne ecrite au Verlauf ; la trace part
+  // du helper `spure` (ou de la porte du magasin), que le detecteur de ⑦ ne
+  // voit pas parce qu'il ne lit que le CORPS de la methode.
   antraege: ["tauschUmsetzen"],
   bestaetigung: [],
   chat: ["alsGelesen"],
   dateien: [],
   datencenter: [],
   durchfuehrung: [],
-  // 03.09 (midi) : panneStatusSetzen — tracee(s) via le helper spure ou a la porte du depot,
-  // verifie par l agent du module ; le detecteur de ⑦ ne lit que le corps, il ne les voit pas.
+  // 03.09 (14 h) : panneStatusSetzen — PROUVE PAR EXECUTION, pas par lecture. Le banc
+  // agenten-n158-die-sechs-die-spure-tragen.test.js appelle la methode par la
+  // porte REELLE du depot et relit la ligne ecrite au Verlauf ; la trace part
+  // du helper `spure` (ou de la porte du magasin), que le detecteur de ⑦ ne
+  // voit pas parce qu'il ne lit que le CORPS de la methode.
   fuhrpark: ["panneStatusSetzen"],
-  // 03.09 (midi) : berichtLoeschen — tracee(s) via le helper spure ou a la porte du depot,
-  // verifie par l agent du module ; le detecteur de ⑦ ne lit que le corps, il ne les voit pas.
+  // 03.09 (14 h) : berichtLoeschen — PROUVE PAR EXECUTION, pas par lecture. Le banc
+  // agenten-n158-die-sechs-die-spure-tragen.test.js appelle la methode par la
+  // porte REELLE du depot et relit la ligne ecrite au Verlauf ; la trace part
+  // du helper `spure` (ou de la porte du magasin), que le detecteur de ⑦ ne
+  // voit pas parce qu'il ne lit que le CORPS de la methode.
   koordination: ["berichtLoeschen"],
   kraftstoff: ["lohnabzuege"],
     // lohnabzuege : PURE LECTURE — `async lohnabzuege(monat = null)` (repository.js:1001 cote kv) ne fait que filtrer et trier S.l
-  // 03.09 (midi) : entfernen — tracee(s) via le helper spure ou a la porte du depot,
-  // verifie par l agent du module ; le detecteur de ⑦ ne lit que le corps, il ne les voit pas.
+  // 03.09 (14 h) : entfernen — PROUVE PAR EXECUTION, pas par lecture. Le banc
+  // agenten-n158-die-sechs-die-spure-tragen.test.js appelle la methode par la
+  // porte REELLE du depot et relit la ligne ecrite au Verlauf ; la trace part
+  // du helper `spure` (ou de la porte du magasin), que le detecteur de ⑦ ne
+  // voit pas parce qu'il ne lit que le CORPS de la methode.
   ln: ["entfernen"],
-  // 03.09 (midi) : konfigSetzen — tracee(s) via le helper spure ou a la porte du depot,
-  // verifie par l agent du module ; le detecteur de ⑦ ne lit que le corps, il ne les voit pas.
+  // 03.09 (14 h) : konfigSetzen — PROUVE PAR EXECUTION, pas par lecture. Le banc
+  // agenten-n158-die-sechs-die-spure-tragen.test.js appelle la methode par la
+  // porte REELLE du depot et relit la ligne ecrite au Verlauf ; la trace part
+  // du helper `spure` (ou de la porte du magasin), que le detecteur de ⑦ ne
+  // voit pas parce qu'il ne lit que le CORPS de la methode.
   lohn: ["konfigSetzen"],
-  // 03.09 (midi) : stellungnahmeLoeschen — tracee(s) via le helper spure ou a la porte du depot,
-  // verifie par l agent du module ; le detecteur de ⑦ ne lit que le corps, il ne les voit pas.
+  // 03.09 (14 h) : stellungnahmeLoeschen — PROUVE PAR EXECUTION, pas par lecture. Le banc
+  // agenten-n158-die-sechs-die-spure-tragen.test.js appelle la methode par la
+  // porte REELLE du depot et relit la ligne ecrite au Verlauf ; la trace part
+  // du helper `spure` (ou de la porte du magasin), que le detecteur de ⑦ ne
+  // voit pas parce qu'il ne lit que le CORPS de la methode.
   notation: ["stellungnahmeLoeschen"],
   // `_setStatus` et `_setStatusErstmals` sont les deux helpers PRIVÉS du même
   // statut-de-lecture par destinataire (souligné en tête = hors surface) ; la
@@ -260,5 +290,29 @@ describe("n°158 · KETTE — la trace voyage jusqu'au lecteur du Verlauf", () =
     for (const [mod, fns] of Object.entries(stumm))
       for (const f of fns) if (!(BEKANNT[mod] || []).includes(f)) neu.push(`${mod}.${f}`);
     expect(neu, `écriture muette non déclarée — ${neu.join(", ")}`).toEqual([]);
+  });
+
+  // ------------------------------------------------------------
+  //  03.09.2026 (14 h), renvoi de l'agent nicht-tests-b — LA DETTE NE
+  //  VIEILLIT PLUS EN SILENCE.
+  //
+  //  La clause ⑦ ne regarde que dans UN sens : elle interdit d'AJOUTER une
+  //  écriture muette non déclarée. Elle est parfaitement verte sur une liste
+  //  BEKANNT pleine de noms qui tracent depuis longtemps — et c'est là le
+  //  danger : ces noms-là sont des DISPENSES ENCORE VALIDES. Retirer le
+  //  `spure()` de `verwaltung.urlaubVerbuchen` ne faisait rougir personne,
+  //  puisque son nom figurait dans la liste.
+  //
+  //  Cette clause-ci regarde dans l'AUTRE sens : chaque nom déclaré doit
+  //  encore être vu muet par le détecteur. Sinon la dispense est périmée et
+  //  s'en va. C'est un it() qui ROUGIT si l'on remet un nom réparé dans
+  //  BEKANNT — la garde que la liste n'avait pas.
+  // ------------------------------------------------------------
+  it("⑩ aucune dette PÉRIMÉE — un nom déclaré qui trace de nouveau sort de la liste", () => {
+    const { stumm } = balayeAlleRepositories();
+    const perimee = [];
+    for (const [mod, fns] of Object.entries(BEKANNT))
+      for (const f of fns) if (!(stumm[mod] || []).includes(f)) perimee.push(`${mod}.${f}`);
+    expect(perimee, `dispense inutile — ces méthodes tracent, leur nom doit sortir de BEKANNT : ${perimee.join(", ")}`).toEqual([]);
   });
 });

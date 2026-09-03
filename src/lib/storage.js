@@ -64,14 +64,44 @@ const DEMO_GESCHRIEBEN=new Set();
 export function setDemo(v){
   if(!!v!==!!DEMO){for(const k of DEMO_GESCHRIEBEN)delete MEM[k];DEMO_GESCHRIEBEN.clear();}
   DEMO=v;}
-const withFallback=(value,fb)=>value==null?fb:value;
+// ============================================================
+//  03.09.2026 (14 h) — LE REPLI PARTAGÉ, CAUSE RACINE D'UNE FAMILLE.
+//
+//  CONSTAT, mesuré par banc (agenten-finition-speicher-repli-nicht-geteilt) :
+//  `sGet("a", fb)` et `sGet("b", fb)` — deux clés ABSENTES, un même objet de
+//  repli — rendaient LE MÊME OBJET, `fb` lui-même. L'appelant qui mute son
+//  résultat (`r.x = 1`, `r.liste.push(…)` — le geste normal quand on croit
+//  tenir « son » objet) mutait alors son PROPRE repli, et la lecture
+//  suivante partait déjà salie. Deux causes distinctes tombaient dans le
+//  même trou : « clé absente » (l.161) et « lecture échouée » (l.169) —
+//  d'où la famille de défauts revue au rejeu (buero-foto, où l'objet de
+//  repli d'un module se remplissait des photos d'un autre).
+//
+//  RÉPARATION AU PLUS JUSTE. On copie le REPLI, et lui seul, quand c'est un
+//  objet ou un tableau. Jamais une valeur LUE : celle-là vient du magasin,
+//  l'appelant est censé en recevoir l'identité (les bancs de MEM et le
+//  miroir en dépendent), et la cloner coûterait à chaque lecture. Un repli
+//  scalaire (null, "", 0, false — l'immense majorité) traverse tel quel :
+//  rien à partager, rien à copier.
+//
+//  structuredClone d'abord (Date, Map, Set, cycles), JSON en secours pour un
+//  environnement qui ne l'a pas ; si les deux échouent (fonction, Symbol,
+//  DOM), on rend `fb` — l'ancien comportement, jamais une exception : un
+//  magasin ne tombe pas sur un repli exotique.
+// ============================================================
+export const repliKopie=(fb)=>{
+  if(fb==null||typeof fb!=="object")return fb;
+  try{if(typeof structuredClone==="function")return structuredClone(fb);}catch{/* non clonable */}
+  try{return JSON.parse(JSON.stringify(fb));}catch{return fb;}
+};
+const withFallback=(value,fb)=>value==null?repliKopie(fb):value;
 // P8 OFFLINE : miroir localStorage du DERNIER état lu/écrit (mode team).
 // Hors ligne, l'app relit ce miroir au lieu d'afficher du vide. Les binaires
 // (file:/foto:) et backups sont exclus (quota localStorage ~5 Mo).
 const SPIEGEL_AUS=(k)=>k.startsWith("file:")||k.startsWith("foto:")||k.startsWith("backup:");
 const spiegel=(k,json)=>{if(SPIEGEL_AUS(k))return;try{localStorage.setItem("spiegel:"+k,json);}catch{/* quota plein → tant pis */}};
-const spiegelLesen=(k,fb)=>{if(SPIEGEL_AUS(k))return fb;
-  try{const v=localStorage.getItem("spiegel:"+k);return v!=null?withFallback(JSON.parse(v),fb):fb;}catch{return fb;}};
+const spiegelLesen=(k,fb)=>{if(SPIEGEL_AUS(k))return repliKopie(fb);
+  try{const v=localStorage.getItem("spiegel:"+k);return v!=null?withFallback(JSON.parse(v),fb):repliKopie(fb);}catch{return repliKopie(fb);}};
 // ============================================================
 //  DÉMO GLOBALE (Wortlaut 42, Bloc 6.2) : « quand le master la branche,
 //  tout ceux qui se connectent sont automatiquement dans une version démo
@@ -158,7 +188,7 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);
       versionen.set(key,{da:!!r,v:r&&r.version!=null?r.version:null});
       nachKollision.delete(key);   // n°428 : l'état est frais, l'écriture rouvre
       if(r&&r.value!=null){spiegel(key,r.value);return withFallback(JSON.parse(r.value),fb);}
-      return fb;
+      return repliKopie(fb);   // 03.09 (14 h) : « clé absente » — un repli par appelant
     }catch(e){ // hors ligne / réseau : dernier état connu
       // n°339 — SAUF quand ce n'est pas le réseau. Un 401 arrivait ici et
       // repartait sans avoir été lu : l'app servait alors son MIROIR périmé
@@ -167,7 +197,7 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);
       versionen.delete(key);   // version inconnue → pas de CAS au prochain write
       if(MEM[key]!=null)return MEM[key];
       return spiegelLesen(key,fb);}}
-  try{const v=localStorage.getItem(key);return v!=null?withFallback(JSON.parse(v),fb):fb;}catch{return MEM[key]??fb;}}
+  try{const v=localStorage.getItem(key);return v!=null?withFallback(JSON.parse(v),fb):repliKopie(fb);}catch{return MEM[key]??repliKopie(fb);}}
 // ---------- Bus d'écritures LOCALES (24.07) ----------
 // Wortlaut : « le datencenter devrait être DYNAMIQUE et SYNCHRONE avec toute
 // l'application ». Les écritures d'un AUTRE navigateur arrivent déjà par le
@@ -417,13 +447,113 @@ function ausstandSchreiben(o){
   try{localStorage.setItem(AUSSTAND_KEY,JSON.stringify(o));ausstandAufPlatte=true;return true;}
   catch{ausstandAufPlatte=false;return false;/* quota : on garde au moins la copie mémoire */}
 }
+// ============================================================
+//  03.09.2026, agents — LA FILE PORTE LE COMPTE QUI L'A PRODUITE (R24 · A10⑧).
+//
+//  MESURE (banc agenten-axe-r24-a2, A10⑧) : `AUSSTAND_KEY` est une clef
+//  GLOBALE du téléphone, et `sitzungBeenden()` ne la touche pas. Sur un
+//  téléphone de chantier qui passe de main en main, la saisie hors ligne de
+//  l'homme d'AVANT repartait au démarrage suivant SOUS LA SESSION de celui
+//  d'APRÈS — signée par quelqu'un qui ne l'a jamais tapée.
+//
+//  LA RÈGLE POSÉE. Chaque entrée porte l'identifiant du compte connecté à
+//  l'instant de l'écriture (`konto`). Au rejeu, SEULES les entrées du compte
+//  connecté partent. Celles d'un autre compte ne sont ni envoyées ni jetées :
+//  elles sont GARÉES (`ausstand:fremd`, une case par compte), restent
+//  visibles (`ausstehendeFremdeKonten()` → compte + nombre), et reviennent
+//  dans la file active dès que CE compte revient. Un changement de compte ne
+//  perd rien et ne mélange rien.
+//
+//  CE QUI NE CHANGE PAS. Sans compte connu (mode local, banc sans auth, page
+//  d'avant ce jour), aucune entrée n'est marquée : la file se comporte
+//  exactement comme avant. L'identité vient de `window.storage.kontoId()` —
+//  ce module n'importe JAMAIS le client Supabase (défaut n°98).
+// ============================================================
+const AUSSTAND_FREMD_KEY="ausstand:fremd";
+let fremdCache=null;
+let letztesKonto=null;
+/** Le compte connecté MAINTENANT, ou null si personne / si l'hôte ne sait pas. */
+function kontoJetzt(){
+  try{
+    if(typeof window==="undefined"||!window.storage)return null;
+    const f=window.storage.kontoId;
+    if(typeof f!=="function")return null;
+    const id=f.call(window.storage);
+    return typeof id==="string"&&id?id:null;
+  }catch{return null;/* un hôte qui jette ne fait pas tomber une écriture */}
+}
+function fremdLesen(){
+  if(fremdCache)return fremdCache;
+  try{const v=localStorage.getItem(AUSSTAND_FREMD_KEY);fremdCache=v?JSON.parse(v):{};}
+  catch{fremdCache={};}
+  return fremdCache;
+}
+// Le dépôt ne vit QUE sur le disque : la copie mémoire n'est prise qu'une fois
+// l'écriture acceptée. Sinon l'entrée serait comptée deux fois — garée ici et
+// toujours dans la file active, qu'on n'a alors pas le droit de vider.
+function fremdSchreiben(o){
+  try{localStorage.setItem(AUSSTAND_FREMD_KEY,JSON.stringify(o));fremdCache=o;return true;}
+  catch{return false;/* quota : on ne GARE rien, donc on ne retire rien */}
+}
+/** Remet la file active en face du compte connecté : ce qui est à un autre
+ *  sort, ce qui est à lui revient. Rendu : l'identifiant du compte, ou null. */
+function kontoAngleichen(){
+  const id=kontoJetzt();
+  if(!id||id===letztesKonto)return id;
+  const aktiv={...ausstandLesen()};
+  const fremd={...fremdLesen()};
+  let fremdGeaendert=false,aktivGeaendert=false;
+  for(const k of Object.keys(aktiv)){
+    const kt=aktiv[k]&&aktiv[k].konto;
+    if(!kt||kt===id)continue;      // sans marque = d'avant ce jour : elle repart comme avant
+    fremd[kt]={...(fremd[kt]||{}),[k]:aktiv[k]};fremdGeaendert=true;
+  }
+  const meins=fremd[id];
+  if(meins&&Object.keys(meins).length){
+    for(const [k,e] of Object.entries(meins)){
+      const da=aktiv[k];
+      // UNE entrée par clé (n°404) : la plus RÉCENTE fait foi, comme partout ici.
+      if(!da||((e&&e.ts)||0)>=((da&&da.ts)||0)){aktiv[k]=e;aktivGeaendert=true;}
+    }
+    delete fremd[id];fremdGeaendert=true;
+  }
+  // Le dépôt est écrit AVANT le retrait : si le disque refuse, rien ne sort de
+  // la file active — donc rien n'est perdu, et le garde du rejeu suffit.
+  if(fremdGeaendert&&!fremdSchreiben(fremd))return id;
+  if(fremdGeaendert)for(const k of Object.keys(aktiv)){
+    const kt=aktiv[k]&&aktiv[k].konto;
+    if(kt&&kt!==id){delete aktiv[k];aktivGeaendert=true;}
+  }
+  if(aktivGeaendert)ausstandSchreiben(aktiv);
+  letztesKonto=id;
+  return id;
+}
+/** Ce qui attend pour un AUTRE compte — pour le DIRE, sans jamais l'envoyer.
+ *  Rendu : [{ konto, anzahl }]. */
+export function ausstehendeFremdeKonten(){
+  const id=kontoAngleichen();
+  const zaehler={};
+  for(const [kt,eintraege] of Object.entries(fremdLesen())){
+    const n=eintraege?Object.keys(eintraege).length:0;
+    if(n&&kt!==id)zaehler[kt]=(zaehler[kt]||0)+n;
+  }
+  // Ce que le disque n'a pas pu garer reste visible là où il est.
+  for(const e of Object.values(ausstandLesen())){
+    const kt=e&&e.konto;
+    if(kt&&kt!==id)zaehler[kt]=(zaehler[kt]||0)+1;
+  }
+  return Object.entries(zaehler).map(([konto,anzahl])=>({konto,anzahl}));
+}
 function ausstandMerken(key,json,grund="netz"){
   // Les binaires ne passent pas par la file : un PDF de 4 Mo la ferait tomber
   // entière, et avec elle tout ce qui attendait.
   if(SPIEGEL_AUS(key))return true;
+  const konto=kontoAngleichen();
   const o={...ausstandLesen()};
   // n°404 : UNE entrée par clé, et la cause de la DERNIÈRE écriture fait foi.
   o[key]={json,ts:Date.now(),grund:HALTEGRUENDE.has(grund)?grund:"netz"};
+  // R24/A10⑧ : la signature du compte, seulement quand elle est CONNUE.
+  if(konto)o[key].konto=konto;
   return ausstandSchreiben(o);
 }
 // 03.09.2026, agents — LA VERSION LUE VOYAGE AVEC LA SAISIE (`erw`), et le
@@ -466,6 +596,9 @@ function ausstandErledigt(key){
 
 /** Ce qui attend encore d'être envoyé — pour le dire à l'utilisateur. */
 export function ausstehendeSchreibungen(){
+  // R24/A10⑧ : le bandeau compte ce qui attend POUR LE COMPTE CONNECTÉ. Ce qui
+  // est à un autre est garé et se dit ailleurs (`ausstehendeFremdeKonten`).
+  kontoAngleichen();
   const o=ausstandLesen();
   // n°404 : une entrée sans `grund` vient d'avant — un tunnel, elle repart seule.
   return Object.entries(o).map(([key,v])=>({key,ts:v&&v.ts||null,
@@ -493,18 +626,24 @@ export async function ausstandSenden(){
   if(versandLaeuft){
     const r=await versandLaeuft.catch(()=>null);
     return{gesendet:0,offen:r?r.offen:ausstehendeSchreibungen().length,
-      zurueckgehalten:r?r.zurueckgehalten:0,schonUnterwegs:true};
+      zurueckgehalten:r?r.zurueckgehalten:0,fremd:r?r.fremd||0:0,schonUnterwegs:true};
   }
   versandLaeuft=ausstandSendenIntern();
   try{return await versandLaeuft;}finally{versandLaeuft=null;}
 }
 async function ausstandSendenIntern(){
   if(DEMO||!istTeamModus())return{gesendet:0,offen:0};
+  const konto=kontoAngleichen();
   const o=ausstandLesen();
   const keys=Object.keys(o);
   if(!keys.length)return{gesendet:0,offen:0};
-  let gesendet=0,zurueckgehalten=0;
+  let gesendet=0,zurueckgehalten=0,fremd=0;
   for(const key of keys){
+    // 03.09.2026, agents — RIEN NE PART SOUS LE MAUVAIS COMPTE (R24 · A10⑧).
+    // `kontoAngleichen` a normalement déjà garé ces entrées ; ce garde tient le
+    // cas où il n'a pas pu (disque plein) ou ne sait pas qui est là (personne
+    // n'est connecté). Elles restent entières et repartiront pour LEUR compte.
+    if(o[key]&&o[key].konto&&o[key].konto!==konto){fremd++;continue;}
     // n°404 : ce qu'une session morte a refusé ne repart pas seul. Il reste
     // dans la file (rien n'est perdu), visible (`wartetAufBestaetigung`), et
     // part au premier `ausstandSenden` qui suit `ausstandBestaetigen(key)`.
@@ -539,7 +678,7 @@ async function ausstandSendenIntern(){
       /* toujours hors ligne : on garde, on réessaiera */
     }
   }
-  return{gesendet,offen:Object.keys(ausstandLesen()).length,zurueckgehalten};
+  return{gesendet,offen:Object.keys(ausstandLesen()).length,zurueckgehalten,fremd};
 }
 
 // Le retour du réseau vide la file tout seul — personne n'a à y penser.

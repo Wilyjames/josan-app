@@ -10,7 +10,7 @@ import { notificationsRepository } from "../notifications/repository.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean, euro } from "../../lib/format.js";
 import { antragFehler, puenktlichkeit, abzugFaelligkeit, naechsteFaelligkeit,
-  schonEingecheckt } from "./logic.js";
+  schonEingecheckt, antragOffen } from "./logic.js";
 // §7 — les quatre interdits du Vorschuss, et le chemin autorisé des statuts.
 import { vorschussAbzugFehler, antragUebergangFehler, vorschussRest,
   tauschKollegeFehler, tauschUmsetzbarFehler, abzugKappung } from "./timeline.js";
@@ -19,7 +19,7 @@ import { logEreignis } from "../../lib/verlauf.js";
 // DÉCISION n°245 : une règle qui filtre une Schicht vit AU MAGASIN — l'écran
 // garde le refus motivé, il n'est plus la seule serrure. Voir schichtTor.js
 // pour la décision, son motif et ce qu'elle ne dit volontairement pas.
-import { schichtTorFehler } from "../../data/schichtTor.js";
+import { schichtTorFehler, schichtOrt } from "../../data/schichtTor.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 /** §7 — les coupes d'UN Vorschuss, y compris celles enregistrées avant que
@@ -49,6 +49,39 @@ async function melde(n) {
 
 export const SONSTIGE_KEY = "state:sonstige_antraege";
 
+// ============================================================
+//  03.09.2026 — « ENTFALLEN » : CE QUI TOMBE SANS QUE PERSONNE NE DÉCIDE.
+//
+//  Trois faits extérieurs faisaient dormir une demande dans un état qui
+//  mentait sur ce qui l'attendait :
+//   ① la Schicht annulée pendant l'examen (R18/A10) — le bout du circuit
+//     REFUSAIT, l'Antrag restait « genehmigt », le badge du décideur le
+//     comptait encore, et NI le demandeur NI le décideur n'apprenaient rien.
+//     Le dossier disait pourtant « la demande se met à JOUR ».
+//   ② la case déjà échangée par une AUTRE demande accordée (R18/A5) — deux
+//     demandes croisées vivaient côte à côte jusqu'à écrire l'une sur l'autre.
+//   ③ le Mitarbeiter retiré (R18/A10, frontière verwaltung) — ses demandes
+//     ouvertes survivaient à leur objet.
+//
+//  Chacun de ces faits produit la MÊME fin : `entfallen`, avec son motif, sa
+//  trace (n°158) et UNE cloche pour le demandeur et UNE pour le décideur. Le
+//  travail qui n'a plus d'objet cesse de sonner (§11.1). Un seul écrivain
+//  pour les trois : trois copies auraient donné trois fins légèrement
+//  différentes, et c'est ainsi que naissent les demandes qui dorment.
+// ============================================================
+/** Les motifs — visibles par le Mitarbeiter, donc rendus par `tt()` à
+ *  l'écran (`MaSonstigeAntraege.jsx` traduit `e.message` et `statusInfo`).
+ *  Leurs cinq traductions vivent dans `src/i18n.auto.js` (hors propriété du
+ *  03.09) : elles sont rendues en `i18n_manquant`. */
+export const ENTFALLEN_SCHICHT_STORNIERT =
+  "Die Schicht findet nicht mehr statt — der Antrag ist entfallen";
+export const ENTFALLEN_SCHON_GETAUSCHT = "Schicht bereits getauscht";
+export const ENTFALLEN_MITARBEITER_WEG =
+  "Der Mitarbeiter wurde entfernt — der Antrag ist entfallen";
+export const ENTFALLEN_KOLLEGE_WEG =
+  "Der angefragte Kollege wurde entfernt — der Antrag ist entfallen";
+export const SCHICHT_HAT_SCHON_ANTRAG = "Für diese Schicht läuft schon ein Antrag";
+
 export function sonstigeBackend() {
   if (DEMO) return "kv";
   try {
@@ -66,6 +99,81 @@ const uid = () =>
 const LEER = { antraege: [], checkins: [] };
 const norm = (s) => ({ ...LEER, ...(s || {}) });
 const jetzt = () => new Date().toISOString();
+
+/** L'adresse d'une case du plan, sous la forme comparable — deux demandes
+ *  « sur la même Schicht » sont deux demandes qui rendent la même clé.
+ *  `schichtOrt` (n°245) traduit les TROIS formes de référence qui circulent :
+ *  on ne compare donc jamais des objets bruts, qui diffèrent par leur label. */
+const schichtSchluessel = (ref) => {
+  const o = schichtOrt(ref);
+  return o ? `${o.weekTag}|${o.block}|${o.tag}` : null;
+};
+
+/** À qui l'on rend compte d'une demande tombée : celui qui l'aurait tranchée
+ *  (n°96 — Tausch → Einsatzleitung, Vorschuss → Verwaltung/GF). */
+const entscheiderAdresse = (typ) =>
+  typ === "vorschuss" ? "dispo:verwaltung" : "dispo:einsatzleiter";
+
+/** LES CLOCHES SEMÉES PAR LE CYCLE D'UNE DEMANDE — la liste du n°Q33
+ *  (`antragLoeschen`), réutilisée telle quelle : une demande tombée est un
+ *  fait réglé, exactement comme une demande supprimée. */
+const zyklusMeldungen = (id) => ["antrag:" + id, "antrag:" + id + ":lohn",
+  "tausch-anfrage:" + id, "tausch-kollege:" + id, "tausch-entscheiden:" + id,
+  "tausch-umsetzen:" + id, "antrag-lohn:" + id, "antrag-rueckfrage:" + id];
+
+/** L'ÉCRIVAIN UNIQUE DE `entfallen` (voir l'en-tête ci-dessus).
+ *
+ *  `trifft` désigne les demandes concernées ; seules les demandes OUVERTES
+ *  tombent — une décision prise, une coupe faite ou un plan déjà écrit sont
+ *  des faits, et un fait ne s'annule pas rétroactivement.
+ *
+ *  Il relit le magasin lui-même (`sGet`) : ses appelants ont déjà écrit avant
+ *  lui, et il ne doit pas réécrire un état périmé. Tous ses appels vivent
+ *  DANS la file d'écriture du dépôt (`seriellesRepository`), donc cette
+ *  relecture voit toujours la dernière vérité.
+ *
+ *  Rend les lignes fermées — le voisin qui appelle la cascade sait ainsi ce
+ *  qu'elle a coûté, au lieu de deviner. */
+async function antraegeEntfallenLassen({ trifft, grund, akteur = null,
+  ausser = null, demandeurMelden = true }) {
+  const S = norm(await sGet(SONSTIGE_KEY, null));
+  const treffer = S.antraege.filter((a) => a && antragOffen(a.status)
+    && (!ausser || a.id !== ausser) && trifft(a));
+  if (!treffer.length) return [];
+  const jetztIso = jetzt();
+  const ids = new Set(treffer.map((a) => a.id));
+  const neue = S.antraege.map((a) => (ids.has(a.id)
+    ? { ...a, status: "entfallen", entfallenAm: jetztIso, entfallenGrund: grund,
+      entfallenVon: akteur || null, updatedAt: jetztIso }
+    : a));
+  await sSet(SONSTIGE_KEY, { ...S, antraege: neue });
+  for (const alt of treffer) {
+    // n°158 — l'ancien ET le nouveau, l'auteur, et le MOTIF : une demande
+    // tombée sans motif serait exactement le défaut n°221 déplacé d'un cran.
+    await spure({ aktion: "antrag_entfallen", akteur: akteur || null,
+      vorher: alt.status, nachher: "entfallen", grund,
+      ref: { antragId: alt.id, typ: alt.typ, name: alt.name } });
+    // §11.1 — le travail qui n'a plus d'objet cesse de sonner.
+    for (const mId of zyklusMeldungen(alt.id)) {
+      try { await notificationsRepository.zurueckziehen(mId); }
+      catch (e) { console.warn("[antraege] Meldung zurückziehen", e); }
+    }
+    const was = alt.typ === "vorschuss" ? "Vorschuss-Antrag" : "Schichttausch-Antrag";
+    // UNE cloche au demandeur (sauf s'il est justement celui qui est parti :
+    // on ne sonne pas chez quelqu'un que l'application vient de retirer)…
+    if (demandeurMelden && alt.mitarbeiterId)
+      await melde({ an: "ma:" + alt.mitarbeiterId, typ: "antrag_entfallen",
+        prioritaet: "wichtig", id: "antrag-entfallen:" + alt.id,
+        titel: `${was} entfallen`, text: grund, ziel: { tab: "antr" } });
+    // …et UNE au décideur : sa liste vient de perdre une ligne, il doit
+    // savoir pourquoi plutôt que de la chercher.
+    await melde({ an: entscheiderAdresse(alt.typ), typ: "antrag_entfallen",
+      prioritaet: "info", id: "antrag-entfallen:" + alt.id + ":dispo",
+      titel: `${was} entfallen`,
+      text: `${alt.name || "Mitarbeiter"} · ${grund}`, ziel: { view: "antr" } });
+  }
+  return neue.filter((a) => ids.has(a.id));
+}
 
 const kv = {
   async uebersicht() {
@@ -97,6 +205,28 @@ const kv = {
       const schon = S.antraege.find((x) => x.id === a.id);
       if (schon) return schon;
     }
+    // ------------------------------------------------------------
+    //  03.09.2026 — DEUX DEMANDES CROISÉES SUR LA MÊME SCHICHT.
+    //
+    //  Mesuré le 03.09 (R18/A5) : elles coexistaient jusqu'au bout, les deux
+    //  allaient jusqu'à l'accord, et les deux s'écrivaient au plan l'une sur
+    //  l'autre — la case revenait au DERNIER qui cliquait. Le dossier nommait
+    //  le bord sans donner la règle ; Wilfrid a tranché sur recommandation.
+    //
+    //  LA RÈGLE : une Schicht ne porte qu'UN échange en cours. Au dépôt, la
+    //  seconde demande est REFUSÉE avec son motif — c'est le moment le moins
+    //  coûteux pour le dire, et le demandeur peut encore choisir un autre
+    //  jour. (À l'accord, le balayage de `antragBearbeiten` ferme ce qu'une
+    //  base plus ancienne ou une course auraient laissé passer.)
+    //
+    //  Un « — egal — » sans `schichtRef` ne vise aucune case : il n'entre pas
+    //  dans cette règle, et le doute ne refuse jamais (n°245) — une référence
+    //  illisible rend une clé nulle, donc laisse passer.
+    // ------------------------------------------------------------
+    const schluessel = a.typ === "tausch" ? schichtSchluessel(a.schichtRef) : null;
+    if (schluessel && S.antraege.some((x) => x && x.typ === "tausch"
+      && antragOffen(x.status) && schichtSchluessel(x.schichtRef) === schluessel))
+      throw new Error(SCHICHT_HAT_SCHON_ANTRAG);
     const neu = {
       id: a.id || uid(), mitarbeiterId: a.mitarbeiterId || null,
       name: clean(a.name) || null, typ: a.typ,
@@ -290,6 +420,16 @@ const kv = {
         ziel: r.weekTag
           ? { view: "plan", weekTag: r.weekTag, bi: r.block, tag: r.tag }
           : { view: "antr" } });
+      // 03.09.2026 — LA PREMIÈRE ACCEPTÉE GAGNE LA CASE. Toute AUTRE demande
+      // encore ouverte sur la même Schicht tombe ici, avec son motif et sa
+      // cloche : sans ce balayage, son demandeur attendrait une décision sur
+      // une case qui ne lui reviendra jamais (règle tranchée le 03.09, voir
+      // le refus au dépôt dans `antragStellen`).
+      const schluessel = schichtSchluessel(neu.schichtRef);
+      if (schluessel)
+        await antraegeEntfallenLassen({
+          trifft: (x) => x.typ === "tausch" && schichtSchluessel(x.schichtRef) === schluessel,
+          grund: ENTFALLEN_SCHON_GETAUSCHT, akteur: bearbeitetVon || null, ausser: id });
     }
     // n°114 : un Vorschuss GENEHMIGT re-sonne chez le Lohn — à déduire.
     if (neu.typ === "vorschuss" && status === "genehmigt")
@@ -319,11 +459,70 @@ const kv = {
     if (!a) throw new Error("Antrag nicht gefunden");
     const fehler = tauschUmsetzbarFehler(a);
     if (fehler) throw new Error(fehler);
-    if (anwenden) await anwenden(a);
+    // « La porte de la Schicht n'est plus consultée après le dépôt » —
+    // 03.09.2026, vague de rejeu (R18/A10, frontières R8 et R10). `antragStellen`
+    // et `checkinBuchen` appellent la porte n°245 ; le BOUT du circuit ne la
+    // rejouait pas. Or entre le dépôt et l'inscription au plan il se passe des
+    // jours : le collègue répond, l'Einsatzleitung examine, accorde, puis clique
+    // « im Plan eintragen ». Si la Schicht est stornierte dans cet intervalle —
+    // le cas nommé mot pour mot par R18/A10 — l'échange s'écrivait sur un jour
+    // que personne ne travaille. Wortlaut du 06.08 : « lorsque un schicht est
+    // storniert … tout ce qui concerne le schicht doit etre storniert ou
+    // geloscht dans toute l application ». Le doute ne refuse jamais
+    // (schichtTor.js) : un plan illisible laisse passer, seul un jour LU et
+    // annulé arrête le geste — avant `anwenden`, donc sans rien écrire au plan.
+    const torFehler = await schichtTorFehler(a.schichtRef);
+    if (torFehler) {
+      // 03.09.2026 — LA DEMANDE NE DORT PLUS EN « GENEHMIGT ».
+      //
+      // Le refus était juste (rien ne s'écrit sur un jour que personne ne
+      // travaille) mais il ne faisait que BLOQUER : l'Antrag restait
+      // « genehmigt », le badge du décideur le comptait, et personne n'était
+      // prévenu tant que l'Einsatzleitung ne re-cliquait pas. Le dossier
+      // R18/A10 dit « la demande se MET À JOUR » — elle tombe donc ici, avec
+      // son motif, sa trace et ses deux cloches. Le refus, lui, RESTE : le
+      // geste demandé n'a pas eu lieu, et l'appelant doit l'apprendre par une
+      // erreur, pas par un retour silencieux.
+      await antraegeEntfallenLassen({ trifft: (x) => x.id === id,
+        grund: ENTFALLEN_SCHICHT_STORNIERT, akteur: umgesetztVon || null });
+      throw new Error(torFehler);
+    }
+    // ------------------------------------------------------------
+    //  03.09.2026 — LE REJEU N'APPLIQUE PLUS DEUX FOIS.
+    //
+    //  Mesuré (R18/A7) : `anwenden` réussissait, l'écriture du statut tombait
+    //  en panne, et le rejeu RAPPELAIT `anwenden`. Ici c'était sans dommage —
+    //  l'écriture mesurée est idempotente — mais le magasin ne savait pas, en
+    //  se relisant, qu'un plan avait DÉJÀ été écrit pour lui : un `anwenden`
+    //  non idempotent écrit par un autre Revier n'avait aucun garde-fou.
+    //
+    //  La marque s'écrit AVANT `anwenden`, dans sa propre écriture : après
+    //  une panne, le rejeu la trouve et n'applique plus. Et si `anwenden`
+    //  REFUSE (semaine verrouillée), la marque est retirée aussitôt — sans
+    //  quoi un rejeu poserait « umgesetzt » sur un plan jamais touché, c'est-
+    //  à-dire le mensonge que ce circuit entier existe pour éviter.
+    //
+    //  Le statut, lui, ne bouge pas encore : `umgesetzt` ne se dit qu'après.
+    // ------------------------------------------------------------
+    if (!a.planGeschrieben && anwenden) {
+      await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => (x.id === id
+        ? { ...x, planGeschrieben: true, planGeschriebenAm: jetzt() } : x)) });
+      try { await anwenden(a); }
+      catch (e) {
+        const Sz = norm(await sGet(SONSTIGE_KEY, null));
+        await sSet(SONSTIGE_KEY, { ...Sz, antraege: Sz.antraege.map((x) => (x.id === id
+          ? { ...x, planGeschrieben: false, planGeschriebenAm: null } : x)) });
+        throw e;
+      }
+    }
+    // On relit : la marque (et rien d'autre) vient d'être posée par-dessus
+    // l'état lu au début — écrire `S` tel quel l'effacerait.
+    const Sn = norm(await sGet(SONSTIGE_KEY, null));
+    const aktuell = Sn.antraege.find((x) => x.id === id) || a;
     const jetztIso = jetzt();
-    const neu = { ...a, status: "umgesetzt", umgesetztVon: umgesetztVon || null,
+    const neu = { ...aktuell, status: "umgesetzt", umgesetztVon: umgesetztVon || null,
       umgesetztAm: jetztIso, updatedAt: jetztIso };
-    await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => x.id === id ? neu : x) });
+    await sSet(SONSTIGE_KEY, { ...Sn, antraege: Sn.antraege.map((x) => x.id === id ? neu : x) });
     await spure({ aktion: "tausch_umgesetzt", akteur: umgesetztVon || null,
       vorher: "genehmigt", nachher: "umgesetzt",
       ref: { antragId: id, typ: "tausch", name: a.name } });
@@ -492,6 +691,71 @@ const kv = {
     return { id };
   },
 
+  // ------------------------------------------------------------
+  //  03.09.2026 — LA PORTE DE LA CASCADE DU STORNO (frontière R10/PLAN).
+  //
+  //  Wortlaut du 06.08 : « lorsque un schicht est storniert ou manuellement
+  //  gelöscht.. tout ce qui concerne le schicht doit etre storniert ou
+  //  geloscht dans toute l application..MEME CHEZ LES MITARBEITER ».
+  //  R18 tenait déjà les trois portes d'ENTRÉE (dépôt, pointage, écriture au
+  //  plan) : elles REFUSENT. Il manquait le sens inverse — que le jour annulé
+  //  vienne lui-même fermer ce qui le portait, sans attendre qu'un décideur
+  //  re-clique. C'est cette porte-ci, et elle appartient au voisin qui annule.
+  //
+  //  ELLE NE DÉTRUIT RIEN : elle ferme les demandes OUVERTES portant la case,
+  //  avec motif, trace et cloches. Une demande déjà décidée, coupée ou
+  //  inscrite au plan reste telle quelle — c'est un fait, pas une attente.
+  //  Et le doute ne refuse jamais, donc ne détruit jamais : une référence
+  //  illisible rend une clé nulle et la cascade ne touche à rien.
+  //
+  //  `{ tag, schichtKey }` est la forme que le plan a sous la main :
+  //  `tag` = la semaine (le `tag` de `planungRepository`), `schichtKey` =
+  //  l'adresse de la case, dans l'une des trois formes que `schichtOrt`
+  //  connaît, complète ou relative à la semaine. `schichtRef` (l'objet
+  //  { weekTag, block, tag } du Tausch) est accepté tel quel.
+  // ------------------------------------------------------------
+  async schichtStorniert({ tag = null, schichtKey = null, schichtRef = null,
+    akteur = null, grund = null } = {}) {
+    const schluessel = schichtSchluessel(schichtRef || schichtKey)
+      || (tag && schichtKey ? schichtSchluessel(`${tag}_${schichtKey}`) : null)
+      || (tag ? schichtSchluessel(tag) : null);
+    if (!schluessel) return [];
+    return antraegeEntfallenLassen({
+      trifft: (x) => schichtSchluessel(x.schichtRef) === schluessel,
+      grund: clean(grund) || ENTFALLEN_SCHICHT_STORNIERT, akteur });
+  },
+
+  // ------------------------------------------------------------
+  //  03.09.2026 — LA PORTE DE LA CASCADE DU MITARBEITER RETIRÉ.
+  //
+  //  Mesuré le 03.09 (R18/A10) : « le magasin n'expose AUCUN geste "ce
+  //  Mitarbeiter est parti" ». `antragLoeschen(id)` existait, une ligne à la
+  //  fois, et l'appelant devait connaître les ids — donc personne n'appelait.
+  //  La voici, nommée, pour que la cascade de `verwaltung` ait une seule
+  //  adresse à appeler : `mitarbeiterEntfernt(maId, akteur)`.
+  //
+  //  ON FERME, ON NE SUPPRIME PAS. Le Verlauf survit à l'Antrag (Bloc 2), et
+  //  une demande d'un homme parti reste lisible dans son état FINAL — c'est
+  //  ce qui permet de savoir, six mois plus tard, qu'elle n'a pas été refusée.
+  //
+  //  DEUX RÔLES tombent, et pas avec le même mot : ses propres demandes, et
+  //  les Tausch qui l'attendaient LUI comme collègue (leur demandeur, lui,
+  //  est encore là et doit l'apprendre — famille du n°220).
+  // ------------------------------------------------------------
+  async mitarbeiterEntfernt(maId, akteur = null) {
+    const objekt = maId && typeof maId === "object" ? maId : null;
+    const id = objekt ? (objekt.mitarbeiterId || objekt.id || null) : maId;
+    const wer = (objekt && objekt.akteur) || akteur || null;
+    if (!id) return [];
+    // Le parti ne reçoit pas de cloche : l'application vient de le retirer.
+    const seine = await antraegeEntfallenLassen({
+      trifft: (x) => x.mitarbeiterId === id, grund: ENTFALLEN_MITARBEITER_WEG,
+      akteur: wer, demandeurMelden: false });
+    const alsKollege = await antraegeEntfallenLassen({
+      trifft: (x) => x.zielMitarbeiterId === id, grund: ENTFALLEN_KOLLEGE_WEG, akteur: wer });
+    return [...seine, ...alsKollege];
+  },
+
   // ---------- Check-ins ----------
   /** MA « ich bin vor Ort » : am = maintenant (jamais antidaté, comme le
    *  serveur) ; l'écart au début planifié alimente la note (Pünktlichkeit). */
@@ -561,6 +825,17 @@ const _sonstigeAntraegeRepositoryRoh = {
   // Le banc du Schichttausch a levé `tauschKollegeAntwort is not a function`
   // avant que l'écran n'existe : la délégation doit nommer chaque geste.
   async tauschKollegeAntwort(a) { return kv.tauschKollegeAntwort(a); },
+  // 03.09.2026 — LES DEUX PORTES DE CASCADE, nommées ici comme les autres
+  // (même piège qu'au 06.08 : une méthode absente de cette délégation
+  // n'existe pas pour l'appelant). Elles sont SÉRIALISÉES comme le reste :
+  // un storno et une décision lancés ensemble ne se chevauchent pas.
+  async schichtStorniert(a) { return kv.schichtStorniert(a); },
+  async mitarbeiterEntfernt(maId, akteur) { return kv.mitarbeiterEntfernt(maId, akteur); },
+  // `tauschUmsetzen` reste la DERNIÈRE ligne de cette façade : le détecteur
+  // de la clause ⑦ (n158-kein-akt-ohne-spur) coupe chaque corps à la méthode
+  // suivante, la dernière avale la queue du fichier, et la dette connue du
+  // module la nomme pour cette raison précise. Insérer après elle ferait
+  // rougir ⑩ sans qu'un seul acte ait cessé de tracer.
   async tauschUmsetzen(a) { return kv.tauschUmsetzen(a); },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin

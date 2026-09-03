@@ -182,7 +182,27 @@ export function lnManagementListe(week, lnState = {}, sd = null) {
         note: (rec && rec.note) || "",
         grundId: (rec && rec.grundId) || "",
         anzahlAblehnungen: (rec && rec.anzahlAblehnungen) || 0,
-        verdachtFalschZugeordnet: !!(rec && rec.verdachtFalschZugeordnet),
+        // 03.09.2026 — BATTERIE V10 R02, axe A10 (orphelins et cascades).
+        //
+        // MESURÉ AU BANC : la clé d'un Nachweis est POSITIONNELLE
+        // (`semaine|bloc|jour`, format v1). Supprimer la Baustelle d'un LN
+        // vivant ne retire pas son enregistrement : il survit dans `state:ln`,
+        // invisible. Le jour où un AUTRE chantier reprend le même index de
+        // bloc dans la même semaine — ce que fait la Disposition tous les
+        // jours — l'ancien Nachweis se rattachait silencieusement au nouveau,
+        // qui s'affichait « ⏳ EINGEREICHT » sans que personne n'ait rien
+        // déposé pour lui. Le LN-Management contrôlait alors le justificatif
+        // d'un chantier pour un autre.
+        //
+        // Le dépôt nomme désormais SON chantier (`rec.baustelle`), et la
+        // divergence lève le drapeau qui existe déjà ici depuis le 12.08 —
+        // `verdachtFalschZugeordnet`, que `LnManagementView.jsx:343` affiche
+        // en toutes lettres et que `neuZuordnen` sait résoudre. Les recs
+        // d'avant ce matin n'ont pas de `baustelle` : ils se comportent
+        // exactement comme avant (aucune migration, aucun faux drapeau).
+        verdachtFalschZugeordnet: !!(rec && (rec.verdachtFalschZugeordnet
+          || (clean(rec.baustelle) && clean(rec.baustelle).toLowerCase()
+            !== clean((b.titles && b.titles[d]) || fallback).toLowerCase()))),
         nachweisPflichtig,
         needsLn: nachweisPflichtig && lnStatus !== "akzeptiert",
         needsRe: nachweisPflichtig && !reFlag,

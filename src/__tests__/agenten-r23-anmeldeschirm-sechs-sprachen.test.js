@@ -108,7 +108,23 @@ function ttSchluessel(quelle) {
   return [...out];
 }
 
-const CLES = ttSchluessel(GATE);
+// 03.09.2026, R23 · batterie jouee en machine — L ECRAN D ACCUEIL A DEUX
+// FICHIERS DEPUIS AUJOURD HUI, et cette mesure doit les lire tous les deux.
+// `anmeldeFehlerText` (les cinq motifs de refus, dont les trois phrases de
+// Q24) a quitte le corps du composant pour `src/lib/sessionMeldungen.js` :
+// elle ne lisait aucun etat de React, elle etait seulement INJOUABLE la ou
+// elle etait (ce depot n'a ni jsdom ni testing-library, donc personne ne
+// pouvait lui donner un vrai objet d'erreur). Le deplacement ne retire pas
+// une phrase de l'ecran : il la rend mesurable AUTREMENT QU'EN LISANT LE
+// FICHIER — banc `agenten-axe-r23-a7-die-panne-beschuldigt-niemanden`.
+// Si cette mesure-ci ne lisait que `AuthGate.jsx`, cinq phrases que l'homme
+// LIT sortiraient du compte sans que rien ne rougisse : c'est exactement le
+// defaut D2 du 02.09 (« un garde qui se tait sur ce qu'il ne garde pas ment
+// sur sa couverture »), et il ne se rejoue pas ici.
+const REGEL_PFAD = path.join(RACINE, "src", "lib", "sessionMeldungen.js");
+const REGEL = fs.readFileSync(REGEL_PFAD, "utf8");
+const SCHIRM = GATE + "\n" + REGEL;
+const CLES = ttSchluessel(SCHIRM);
 const AUTRES = LANGS.map(([k]) => k).filter((k) => k !== "de");
 
 describe("R23 · A8 — l'écran d'accueil et les six langues", () => {
@@ -286,7 +302,7 @@ describe("R23 · A8 — l'écran d'accueil et les six langues", () => {
     const enDur = Q24_PHRASEN.filter((p) => GATE.includes(`return "${p}"`));
     expect(enDur, "une phrase d'erreur écrite en dur est une dette que le plafond ne compte pas")
       .toEqual([]);
-    const horsTt = Q24_PHRASEN.filter((p) => !GATE.includes(`tt("${p}")`));
+    const horsTt = Q24_PHRASEN.filter((p) => !SCHIRM.includes(`tt("${p}")`));
     expect(horsTt, "AuthGate.jsx doit rendre ces phrases via tt(), sans exception").toEqual([]);
     const horsMesure = Q24_PHRASEN.filter((p) => !CLES.includes(p));
     expect(horsMesure, "si la mesure ne les voit pas, le plafond ne les garde pas").toEqual([]);

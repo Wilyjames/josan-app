@@ -42,6 +42,10 @@ import {
   // le même chemin que le DATEV (BOM UTF-8).
   rentabilitaetCsv,
   kostenQuelleLabel,
+  // 03.09.2026 · K-1677 (vague de rejeu) — le mot du régime a UN domicile :
+  // le moteur. Cet écran ne le recopie plus, il le lit (et le re-exporte
+  // ci-dessous pour les bancs qui l'interrogent par cette porte-ci).
+  kraftstoffModusInfo, KRAFTSTOFF_MODUS_WORT,
 } from "../logic.js";
 import { ausgangNummern } from "../../ln/rechnung.js";
 // Le panneau où l'on règle comment chaque coût agit (Wortlaut 25.07, 26-27).
@@ -88,17 +92,15 @@ const DEFIZIT_SEL = "statistik:defizit:baustelle";
 //  déplace AUCUN euro (le total est identique dans les deux règles) — elle
 //  nomme la règle qui les a rangés dans le TEMPS.
 // ------------------------------------------------------------
-/** Résume le mode des semaines qui ont RÉELLEMENT versé du carburant ici.
- *  `wochen` = les week-tags à considérer (null = toutes celles de `fuelModus`).
- *  → `null` quand aucune ne verse : on ne qualifie pas un total absent. */
-export function kraftstoffModusInfo(fuelModus, wochen = null) {
-  const M = fuelModus || {};
-  const keys = (wochen ? [...new Set(wochen)] : Object.keys(M)).filter((w) => M[w] && M[w].modus);
-  if (!keys.length) return null;
-  const tag = keys.filter((w) => M[w].modus === "tag").length;
-  const woche = keys.length - tag;
-  return { modus: woche === 0 ? "tag" : tag === 0 ? "woche" : "gemischt", tag, woche, wochen: keys.length };
-}
+/*  03.09.2026 · K-1677 (vague de rejeu, R19) — CE RÉSUMÉ A DÉMÉNAGÉ.
+ *  Il vivait ici en toutes lettres, et son JUMEAU EXACT vivait dans
+ *  `koordination/components/GfCockpit.jsx` ; un TROISIÈME écran
+ *  (`WirtschaftCockpit.jsx`) jugeait le carburant estimé sans le mot. Deux
+ *  copies et un muet : la maison du mot est le moteur. `kraftstoffModusInfo`
+ *  est désormais dans `../logic.js`, importée ci-dessus — et RE-EXPORTÉE ici
+ *  parce que les bancs du 03.09 l'interrogent par cette porte-ci, et qu'un
+ *  écran qui rend la pastille doit pouvoir rendre le mot avec elle. */
+export { kraftstoffModusInfo };
 
 /** La pastille — LES MÊMES mots dans les deux écrans qui somment le carburant.
  *  Deux régimes mélangés se disent en DEUX pastilles chiffrées plutôt qu'en un
@@ -125,7 +127,7 @@ export function KraftstoffModusPastille({ fuelModus, wochen = null }) {
           donc par la variable, ce qui la soustrait à l'extracteur du garde :
           LE JOUR OÙ LES CINQ TRADUCTIONS ENTRENT AU DICTIONNAIRE, remettre
           cette ligne en littéral pour que le garde la couvre. */}
-      ⛽ {tt(m === "tag" ? "Kraftstoff: je Tag" : "Kraftstoff: je Woche, gemittelt")}
+      ⛽ {tt(KRAFTSTOFF_MODUS_WORT[m])}
       {info.modus === "gemischt" ? ` (${n})` : ""}
     </span>
   );

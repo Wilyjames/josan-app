@@ -86,7 +86,48 @@ const mitStatus = (error, status) => {
   return error;
 };
 
+// ============================================================
+//  03.09.2026, agents — QUI EST CONNECTÉ, EN UN MOT ET SANS ATTENDRE.
+//  (R24 · A10⑧ : « rien ne se rejoue au mauvais compte ».)
+//
+//  La file d'attente hors ligne de `storage.js` doit SIGNER chaque saisie du
+//  compte qui l'a produite — sinon un téléphone de chantier qui change de
+//  main renvoie la saisie de l'homme d'AVANT sous la session de celui
+//  d'APRÈS. `storage.js` n'a pas le droit d'importer ce client (défaut n°98,
+//  ordre d'évaluation des chunks) et l'écriture ne peut pas attendre un
+//  `await getSession()` : le lien passe donc par où passe déjà tout le reste,
+//  l'objet installé sur `window`, et la réponse est SYNCHRONE.
+//
+//  `onAuthStateChange` est la source : il parle à l'ouverture de session, à
+//  la fermeture, au rafraîchissement du jeton, et il émet `INITIAL_SESSION`
+//  au démarrage. `getSession()` ne sert que de premier remplissage, et
+//  seulement s'il arrive AVANT lui — jamais après, pour ne pas ressusciter
+//  un compte que `SIGNED_OUT` vient d'éteindre.
+// ============================================================
+let aktuellesKonto = null;
+let kontoGemeldet = false;
+try {
+  supabase.auth.onAuthStateChange((_ereignis, s) => {
+    kontoGemeldet = true;
+    aktuellesKonto = (s && s.user && s.user.id) || null;
+  });
+  supabase.auth.getSession()
+    .then(({ data }) => {
+      if (kontoGemeldet) return;
+      aktuellesKonto = (data && data.session && data.session.user && data.session.user.id) || null;
+    })
+    .catch((e) => { console.warn("[auth] Sitzung beim Start nicht lesbar", e); });
+} catch (e) {
+  // Sans identité, la file retombe sur son comportement d'avant (rien n'est
+  // marqué, rien n'est garé) : elle ne doit surtout pas cesser de fonctionner.
+  console.warn("[auth] Kontobindung der Warteschlange nicht verfügbar", e);
+}
+
 window.storage = {
+  /** Le compte connecté MAINTENANT (id de session), ou null. Lu par la file
+   *  hors ligne de `storage.js` pour signer chaque saisie. Synchrone : une
+   *  écriture ne peut pas attendre un aller-retour d'authentification. */
+  kontoId() { return aktuellesKonto; },
   // Lire une clé -> { value, version, da } ou null
   async get(key) {
     if (versionSpalteDa !== false) {
@@ -174,6 +215,11 @@ window.storage = {
   //  `SIGNED_OUT`. C'est le déclencheur qui manquait — la règle de ce que
   //  l'écran doit alors dire reste celle du n°338, inchangée.
   async sitzungBeenden() {
+    // 03.09.2026, agents (R24 · A10⑧) — plus personne n'est là, et on le dit
+    // AVANT le `signOut` : ci-dessus, `_signOut` sort parfois sans émettre
+    // `SIGNED_OUT` (session déjà morte). Sans cette ligne, une saisie faite
+    // entre-temps serait signée d'un compte qui vient de partir.
+    aktuellesKonto = null; kontoGemeldet = true;
     try { await supabase.auth.signOut({ scope: "local" }); }
     catch (e) { console.warn("[auth] Sitzung konnte nicht beendet werden", e); }
     try { window.dispatchEvent(new CustomEvent("josan:sitzung-tot")); }

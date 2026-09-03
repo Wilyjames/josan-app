@@ -380,6 +380,51 @@ export function offeneVorschlaege(kostenPositionen, decisions) {
 //     par Baustelle sur la période choisie).
 // ============================================================
 
+// ------------------------------------------------------------
+//  03.09.2026 · K-1677 (vague de rejeu, R19) — LE DOMICILE UNIQUE DU MOT
+//  QUI QUALIFIE LE CARBURANT ESTIMÉ.
+//
+//  `buildGeld` range le carburant estimé selon DEUX règles depuis Q23 et dit
+//  laquelle a servi, semaine par semaine, dans `fuelModus[semaine]` :
+//    · « tag »   — l'euro d'un JOUR va aux Einsätze de CE jour (`rec.proTag`) :
+//                  la DATE est mesurée, elle n'est plus moyennée ;
+//    · « woche » — l'ancienne : le total de la SEMAINE étalé au prorata des
+//                  minutes de tous ses motorisés. Une semaine à cheval
+//                  (31.08 → 06.09) verse alors à août des euros brûlés en
+//                  septembre. Le TOTAL est le même dans les deux régimes —
+//                  c'est sa place dans le TEMPS qui change.
+//
+//  POURQUOI ICI, ET PLUS DANS UN ÉCRAN. Le 03.09 au matin ce résumé existait
+//  en DEUX exemplaires jumeaux (`StatistikBereich.jsx`, `GfCockpit.jsx`), et
+//  un TROISIÈME écran — `WirtschaftCockpit.jsx` — JUGEAIT le carburant estimé
+//  (« Kraftstoff geschätzt — keine echten Belege », §B.2) sans dire sous
+//  quelle règle il avait été daté. Trois portes, un seul mot : la maison de ce
+//  mot est le moteur, pas un écran. `logic.js` est le seul fichier que les
+//  trois peuvent importer sans traîner ni PDF, ni Excel, ni DATEV.
+//  La fonction ne déplace AUCUN euro : elle NOMME la règle qui les a rangés.
+// ------------------------------------------------------------
+/** Résume le mode des semaines qui ont RÉELLEMENT versé du carburant estimé.
+ *  `wochen` = les week-tags à considérer (null = toutes celles de `fuelModus`).
+ *  → `null` quand aucune ne verse : on ne qualifie pas un total absent. */
+export function kraftstoffModusInfo(fuelModus, wochen = null) {
+  const M = fuelModus || {};
+  const keys = (wochen ? [...new Set(wochen)] : Object.keys(M)).filter((w) => M[w] && M[w].modus);
+  if (!keys.length) return null;
+  const tag = keys.filter((w) => M[w].modus === "tag").length;
+  const woche = keys.length - tag;
+  return { modus: woche === 0 ? "tag" : tag === 0 ? "woche" : "gemischt", tag, woche, wochen: keys.length };
+}
+
+/** Les DEUX seules clés visibles du régime — le même mot dans les trois
+ *  écrans. Rendues par cette fonction (et non écrites en littéral au JSX)
+ *  tant que `src/i18n.auto.js` ne porte pas leurs cinq traductions : la dette
+ *  est NOMMÉE ici, une seule fois, au lieu d'être recopiée en commentaire
+ *  dans chaque écran. */
+export const KRAFTSTOFF_MODUS_WORT = {
+  tag: "Kraftstoff: je Tag",
+  woche: "Kraftstoff: je Woche, gemittelt",
+};
+
 /** Agrège les Einsätze d'une période par Baustelle : Lohn, Kraftstoff
  *  (Schicht), Erlös + méta (kunde, anzahl, tage). `maps` = buildGeld
  *  ({ lohnBy, fuelBy, erloes }) keyed par einsatz.id. */

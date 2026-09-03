@@ -91,14 +91,18 @@ describe("n°134 · une entrée par changement réel, pas une par caractère", (
 // Une porte qui n'existe plus ne peut plus laisser de trace ; ce banc vérifie
 // donc aussi qu'elle a bien disparu, sinon elle rouvrirait sans journal.
 describe("n°134 · les sept portes de la paie sont couvertes", () => {
+  // 03.09 (16 h) : codes en souligné, le balayage lit spur/pauseSpur. Les SEPT
+  // portes restent les sept portes — seule l'orthographe change. Les cinq
+  // dernières passaient par `spur(…)`, porte que le balayage ignorait : elles
+  // gardaient l'espace faute d'être vues. Elles sont vues, donc soulignées.
   const attendus = [
-    ["steuerklasse geaendert", "la donnée légale §38b, celle du TEST 26"],
-    ["grundlohn geaendert", "le salaire lui-même"],
-    ["fester stundensatz geaendert", "le taux qui écrase tout"],
-    ["funktions-zusatz geaendert", "le barème propre du Mitarbeiter"],
-    ["funktions-zusatz (ausgangswert) geaendert", "la valeur de départ, pour tous les autres"],
-    ["vertragsart geaendert", "elle fixe le Soll mensuel"],
-    ["vertragsvolumen geaendert", "36/40/80/100/168 h"],
+    ["steuerklasse_geaendert", "la donnée légale §38b, celle du TEST 26"],
+    ["grundlohn_geaendert", "le salaire lui-même"],
+    ["fester_stundensatz_geaendert", "le taux qui écrase tout"],
+    ["funktions_zusatz_geaendert", "le barème propre du Mitarbeiter"],
+    ["funktions_zusatz_ausgangswert_geaendert", "la valeur de départ, pour tous les autres"],
+    ["vertragsart_geaendert", "elle fixe le Soll mensuel"],
+    ["vertragsvolumen_geaendert", "36/40/80/100/168 h"],
   ];
   for (const [aktion, pourquoi] of attendus)
     it(`⑧ « ${aktion} » — ${pourquoi}`, () => {
