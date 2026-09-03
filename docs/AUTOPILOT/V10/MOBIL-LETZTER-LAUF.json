@@ -1,12 +1,12 @@
 {
-  "joue_le": "2026-09-03T08:48:13.549Z",
+  "joue_le": "2026-09-03T09:07:21.554Z",
   "lois": {
     "M1": {
       "verdict": true,
       "supporte": true,
       "actif": true,
       "build": {
-        "sw": "ByRwc3E-",
+        "sw": "BvVjb8jX",
         "cache": "josan-cockpit-v2"
       }
     },
@@ -18,17 +18,20 @@
       "titre": "JOSAN Cockpit — Einsatzplanung"
     },
     "M3": {
-      "verdict": false,
-      "fehler": "TimeoutError: Navigation timeout of 30000 ms exceeded"
+      "verdict": true,
+      "wurzel": true,
+      "boot_weg": true,
+      "kinder": 1,
+      "titre": "JOSAN Cockpit — Einsatzplanung"
     },
     "M4": {
       "verdict": true,
-      "total_mo": 11,
+      "total_mo": 11.1,
       "code_mo": 9,
       "medien_mo": 2.1
     }
   },
-  "verdict": "ROUGE",
+  "verdict": "VERT",
   "portees": {
     "gestes_vitaux": "EN ATTENTE de la session du profil v10 (pointer, scanner, confirmer, chat)",
     "clavier_virtuel_et_camera": "APPAREIL REEL seulement (jalon)"

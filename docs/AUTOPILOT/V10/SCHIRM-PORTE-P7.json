@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-03T07:28:11.656Z",
+  "joue_le": "2026-09-03T09:06:29.796Z",
   "rapport": "SCHIRM-PORTE-P7.json",
   "aufruf": "--produktion --profil C:\\Users\\wilfr\\JosanV10\\profil",
   "base": "https://josan-cockpit.de",
@@ -53,14 +53,14 @@
         }
       ],
       "mesures": {
-        "navigation_ms": 1022,
+        "navigation_ms": 783,
         "navigation_plafond_franchi_ms": null,
-        "rendu_du_formulaire_ms": 113,
+        "rendu_du_formulaire_ms": 93,
         "formulaires": 1,
         "colle_mail_signes": 24,
         "colle_pw_signes": 14,
         "onglet_cible_trouvee": true,
-        "onglet_bascule_ms": 16,
+        "onglet_bascule_ms": 3,
         "onglet_bascule_plafond_franchi_ms": null,
         "apres_rerendu_mail_signes": 24,
         "apres_rerendu_pw_signes": 14,
@@ -70,7 +70,8 @@
         "onglet_apres_rang": 1,
         "appels_auth": 0
       },
-      "console_erreurs": []
+      "console_erreurs": [],
+      "ladungen": 1
     },
     {
       "nom": "anmeldung-sprachen",
@@ -179,7 +180,7 @@
         },
         {
           "ok": true,
-          "phrase": "l'ecran a bien ete veille en continu depuis sa creation (echantillons: 7)"
+          "phrase": "l'ecran a bien ete veille en continu depuis sa creation (echantillons: 6)"
         },
         {
           "ok": true,
@@ -187,9 +188,9 @@
         }
       ],
       "mesures": {
-        "navigation_ms": 1007,
+        "navigation_ms": 873,
         "navigation_plafond_franchi_ms": null,
-        "rendu_du_choix_ms": 92,
+        "rendu_du_choix_ms": 70,
         "select_vise": "select.jg-lang",
         "options_langue": [
           "Deutsch",
@@ -199,11 +200,11 @@
           "Polski",
           "Română"
         ],
-        "langue_Français_ms": 16,
+        "langue_Français_ms": 10,
         "langue_Français_plafond_franchi": false,
-        "langue_Türkçe_ms": 53,
+        "langue_Türkçe_ms": 32,
         "langue_Türkçe_plafond_franchi": false,
-        "langue_Română_ms": 20,
+        "langue_Română_ms": 50,
         "langue_Română_plafond_franchi": false,
         "longueurs": {
           "de": 262,
@@ -220,14 +221,15 @@
           "exemples_tr": [],
           "exemples_ro": []
         },
-        "langue_Deutsch_ms": 9,
+        "langue_Deutsch_ms": 10,
         "langue_Deutsch_plafond_franchi": false,
-        "veille_echantillons": 7,
+        "veille_echantillons": 6,
         "veille_langues_max": 6,
         "veille_cle_brute_vue": null,
         "veille_arret": "veille encore vivante"
       },
-      "console_erreurs": []
+      "console_erreurs": [],
+      "ladungen": 1
     },
     {
       "nom": "chrome-handy-daumen",
@@ -445,7 +447,7 @@
         },
         {
           "ok": true,
-          "phrase": "l'ecran a bien ete veille en continu depuis sa creation (echantillons: 9)"
+          "phrase": "l'ecran a bien ete veille en continu depuis sa creation (echantillons: 4)"
         },
         {
           "ok": true,
@@ -505,16 +507,16 @@
         }
       ],
       "mesures": {
-        "navigation_ms": 1430,
+        "navigation_ms": 750,
         "navigation_plafond_franchi_ms": null,
-        "rendu_du_formulaire_ms": 70,
+        "rendu_du_formulaire_ms": 68,
         "chemin_servi": "/lohn",
         "montants_a_l_ecran": 0,
-        "veille_echantillons": 9,
+        "veille_echantillons": 4,
         "veille_borne_atteinte": false,
         "veille_fehler": null,
         "veille_montants_max": 0,
-        "bundle": "index-ByRwc3E-.js",
+        "bundle": "index-BvVjb8jX.js",
         "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
         "bundle_motif": null,
         "cles_de_l_argent_interrogees": 9,
@@ -531,6 +533,7 @@
         "suppression_anonyme": 401
       },
       "console_erreurs": [],
+      "ladungen": 1,
       "console_absorbiert": [
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.state%3Alohn",
@@ -678,7 +681,7 @@
         },
         {
           "ok": true,
-          "phrase": "le code servi ne porte aucun secret hors la clé publiable — sur 5058538 octets réellement lus (trouvé: aucun ; morceaux illisibles: aucun)"
+          "phrase": "le code servi ne porte aucun secret hors la clé publiable — sur 5111060 octets réellement lus (trouvé: aucun ; morceaux illisibles: aucun)"
         },
         {
           "ok": true,
@@ -762,7 +765,7 @@
         },
         {
           "ok": true,
-          "phrase": "l'ecran racine a bien ete veille en continu depuis sa creation (echantillons: 138)"
+          "phrase": "l'ecran racine a bien ete veille en continu depuis sa creation (echantillons: 113)"
         },
         {
           "ok": true,
@@ -773,14 +776,14 @@
         "depot_tables_lues": 62,
         "depot_tables_sans_filet": "leistungsnachweise,planungs_faelle",
         "depot_surface_depuis_le_27_08": 0,
-        "navigation_ms": 870,
+        "navigation_ms": 754,
         "navigation_plafond_franchi_ms": null,
-        "rendu_de_la_balise_ms": 95,
-        "bundle": "index-ByRwc3E-.js",
+        "rendu_de_la_balise_ms": 90,
+        "bundle": "index-BvVjb8jX.js",
         "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
-        "statik_chunks": 57,
+        "statik_chunks": 59,
         "statik_chunks_illisibles": "aucun",
-        "statik_octets": 5058538,
+        "statik_octets": 5111060,
         "statik_carte_des_sources": "200 pas une carte",
         "statik_secrets_dans_le_bundle": "aucun",
         "tables_interrogees": 62,
@@ -826,10 +829,11 @@
         "n366_ecriture_executee_au_GRANT": "aucune",
         "n366_insert_passe_le_GRANT": "aucune",
         "n366_etat": "CLOS — anon n'a plus aucun privilege de table",
-        "veille_echantillons": 138,
+        "veille_echantillons": 113,
         "veille_montants_max": 0
       },
       "console_erreurs": [],
+      "ladungen": 1,
       "console_absorbiert": [
         {
           "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/agg_kosten_baustelle?select=*&limit=1",
@@ -1538,5 +1542,16 @@
     "perime": false,
     "relevable": false,
     "motif": "aucune cle sb-<ref>-auth-token portant un access_token non vide"
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 5,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 4,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 40,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }
 }

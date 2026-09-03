@@ -1,36 +1,34 @@
 {
-  "joue_le": "2026-09-03T07:22:40.244Z",
+  "joue_le": "2026-09-03T08:58:34.242Z",
   "mode": "DEPLOY",
   "etapes": [
     {
-      "nom": "P1 eslint (422 fichier(s) — liste trop longue pour le shell, repli INTEGRAL)",
+      "nom": "P1 eslint (75 fichier(s) touche(s))",
       "ok": true,
       "exit": 0,
-      "duree_s": 71,
+      "duree_s": 63,
       "queue": "[BABEL] Note: The code generator has deoptimised the styling of C:\\Users\\wilfr\\josan-app\\src\\legacy\\App.jsx as it exceeds the max of 500KB."
     },
     {
       "nom": "P2 vitest (suite complète)",
       "ok": true,
       "exit": 0,
-      "duree_s": 162,
-      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  790 passed (790)\n      Tests  10990 passed | 7 expected fail (10997)\n   Start at  09:23:54\n   Duration  158.81s (transform 32.98s, setup 0ms, import 287.68s, tests 85.75s, environment 150ms)",
-      "bilanz": "Tests 10990 passed | 7 expected fail (10997)",
-      "erwartete_fehler": 7,
-      "erwartete_fehler_hinweis": "preuves d'agents encore ouvertes (`it.fails`) — comptees a part par vitest, JAMAIS des rouges : le verdict est le code de sortie"
+      "duree_s": 306,
+      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  814 passed (814)\n      Tests  11270 passed (11270)\n   Start at  10:59:44\n   Duration  298.10s (transform 76.57s, setup 0ms, import 646.45s, tests 253.98s, environment 138ms)",
+      "bilanz": "Tests 11270 passed (11270)"
     },
     {
       "nom": "P3 build",
       "ok": true,
       "exit": 0,
-      "duree_s": 6,
-      "queue": "\u001b[33m\u001b[33m[PLUGIN_TIMINGS] \u001b[0mYour build spent significant time in plugins. Here is a breakdown:\n  - vite:asset (20%)\n  - vite:build-import-analysis (18%)\n  - vite:css-post (17%)\n  - vite:terser (15%)\n  - vite:worker (15%)\nSee https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.\n\u001b[39m"
+      "duree_s": 7,
+      "queue": "\u001b[33m\u001b[33m[PLUGIN_TIMINGS] \u001b[0mYour build spent significant time in plugins. Here is a breakdown:\n  - rolldown:vite-resolve (24%)\n  - vite:worker (17%)\n  - vite:asset (16%)\n  - vite:css-post (14%)\n  - vite:build-import-analysis (13%)\nSee https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.\n\u001b[39m"
     },
     {
       "nom": "P4 l'Œil (matrice vs référentiel)",
       "ok": true,
       "exit": 0,
-      "duree_s": 13,
+      "duree_s": 22,
       "queue": "  vert  anmeldung.handy.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.tablette.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\nOEIL: VERT. Rapport: docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json"
     },
     {
@@ -38,34 +36,34 @@
       "ok": true,
       "exit": 0,
       "duree_s": 34,
-      "queue": "  saut  lohn-transversal-konkurrenz  (sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne))\n  saut  lohn-verlauf-temoin  (sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne))\n  saut  lohn-vertragsart-steuerklasse  (sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne))\n  saut  lohn-vorschuss-uebersicht  (sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne))\n  saut  lohn-wortlaut35-psa-code  (sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne))\n  saut  lohn-zuschlaege-kumul  (sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne))\n  vert  netzwerk-ohne-sitzung  26/26 assertions · 169 refus attendus absorbes\nSCHIRM: VERT (LOKAL). Rapport: docs/AUTOPILOT/V10/SCHIRM-PORTE-P5.json"
+      "queue": "  saut  lohn-verlauf-temoin  (sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne))\n  saut  lohn-vertragsart-steuerklasse  (sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne))\n  saut  lohn-vorschuss-uebersicht  (sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne))\n  saut  lohn-wortlaut35-psa-code  (sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne))\n  saut  lohn-zuschlaege-kumul  (sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne))\n  vert  netzwerk-ohne-sitzung  26/26 assertions · 169 refus attendus absorbes\nSCHIRM: VERT (LOKAL). Rapport: docs/AUTOPILOT/V10/SCHIRM-PORTE-P5.json\nSCHIRM: quota de sortie — 4 chargement(s) de l'app pour ce tour (4 sonde(s) ont charge, 0 pour la page de garde) — soit ~32/jour au battement de 180 min du couloir A, plus un tour par build neuf."
     },
     {
       "nom": "P6a deploy-guard",
       "ok": true,
       "exit": 0,
-      "duree_s": 0,
+      "duree_s": 1,
       "queue": "✓ Build vérifié : il parle à uvtruhrykxkvjutbzkup.supabase.co — cohérent avec « produktion » (josan-app)."
     },
     {
       "nom": "P6b wrangler deploy",
       "ok": true,
       "exit": 0,
-      "duree_s": 44,
-      "queue": "Uploaded 62 of 62 assets\n✨ Success! Uploaded 62 files (31 already uploaded) (8.18 sec)\nTotal Upload: 0.35 KiB / gzip: 0.26 KiB\nUploaded josan-app (17.51 sec)\nDeployed josan-app triggers (6.60 sec)\n  josan-cockpit.de (custom domain)\n  www.josan-cockpit.de (custom domain)\nCurrent Version ID: 821dc6c3-efd6-4780-b2c4-9781ec8d88fd"
+      "duree_s": 42,
+      "queue": "Uploaded 57 of 57 assets\n✨ Success! Uploaded 57 files (37 already uploaded) (5.56 sec)\nTotal Upload: 0.35 KiB / gzip: 0.26 KiB\nUploaded josan-app (14.57 sec)\nDeployed josan-app triggers (6.47 sec)\n  josan-cockpit.de (custom domain)\n  www.josan-cockpit.de (custom domain)\nCurrent Version ID: 17807a30-0fde-42c2-98d8-3e37691605b7"
     },
     {
       "nom": "P7 SCHIRM (production, ecrans authentifies compris — voir le detail)",
       "ok": true,
       "exit": 0,
-      "duree_s": 44,
-      "queue": "  saut  lohn-transversal-konkurrenz  (sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire)\n  saut  lohn-verlauf-temoin  (sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire)\n  saut  lohn-vertragsart-steuerklasse  (sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire)\n  saut  lohn-vorschuss-uebersicht  (sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire)\n  saut  lohn-wortlaut35-psa-code  (sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire)\n  saut  lohn-zuschlaege-kumul  (sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire)\n  vert  netzwerk-ohne-sitzung  26/26 assertions · 169 refus attendus absorbes\nSCHIRM: VERT (PRODUKTION). Rapport: docs/AUTOPILOT/V10/SCHIRM-PORTE-P7.json"
+      "duree_s": 36,
+      "queue": "  saut  lohn-verlauf-temoin  (sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire)\n  saut  lohn-vertragsart-steuerklasse  (sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire)\n  saut  lohn-vorschuss-uebersicht  (sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire)\n  saut  lohn-wortlaut35-psa-code  (sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire)\n  saut  lohn-zuschlaege-kumul  (sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire)\n  vert  netzwerk-ohne-sitzung  26/26 assertions · 169 refus attendus absorbes\nSCHIRM: VERT (PRODUKTION). Rapport: docs/AUTOPILOT/V10/SCHIRM-PORTE-P7.json\nSCHIRM: quota de sortie — 5 chargement(s) de l'app pour ce tour (4 sonde(s) ont charge, 1 pour la page de garde) — soit ~40/jour au battement de 180 min du couloir A, plus un tour par build neuf."
     }
   ],
   "verdict": "VERTE",
   "perimeter": {
-    "anker": "0a2f085fddaee12b5e971c5f0e4f25c6e48dcbae",
-    "dateien": 530
+    "anker": "8d0b9aa3377d7528b8c985a456b80857d5c8180f",
+    "dateien": 94
   },
   "schirm_befund": [
     {
@@ -73,7 +71,7 @@
       "attribution": "SUR",
       "rapport": "SCHIRM-PORTE-P5.json",
       "mode": "LOKAL",
-      "joue_le": "2026-09-03T07:26:53.394Z",
+      "joue_le": "2026-09-03T09:05:13.849Z",
       "gespielt": 4,
       "uebersprungen": [
         {
@@ -203,7 +201,7 @@
       "attribution": "SUR",
       "rapport": "SCHIRM-PORTE-P7.json",
       "mode": "PRODUKTION",
-      "joue_le": "2026-09-03T07:28:11.656Z",
+      "joue_le": "2026-09-03T09:06:29.796Z",
       "gespielt": 4,
       "uebersprungen": [
         {
@@ -329,5 +327,5 @@
       ]
     }
   ],
-  "commit_gruen": "8d0b9aa3377d7528b8c985a456b80857d5c8180f"
+  "commit_gruen": "6c87e67dfd22801db88163f4200403a7036134e2"
 }
