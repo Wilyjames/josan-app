@@ -167,7 +167,8 @@ export const rueckmeldungErfassen = befehlDefinieren("rueckmeldungErfassen", {
       week, istEinsatzleiter: ["master", "chefin", "einsatzleiter"].includes(drole) }),
 
   auswirkungen: OHNE("rien n'est appliqué à l'erfassen — c'est tout le sens de la file de validation"),
-  verlauf: OHNE("la trace est portée par la validation, qui est la décision"),
+  // 03.09 (midi) : le repository ecrit desormais la ligne whatsapp_rueckmeldung_erfasst.
+  verlauf: OHNE("écrit par le repository (aktion whatsapp_rueckmeldung_erfasst) — la validation, elle, écrit la décision"),
   meldungen: OHNE("aucune : le retour attend l'Einsatzleitung, il n'annonce rien encore"),
   invalidieren: ({ week }) => clefs(week && week.tag),
 });

@@ -230,7 +230,8 @@ describe("SPUR · A13 — une decision sans temoin", () => {
   //    module, qui vide sa ligne ; la garde ci-dessous rougit des qu'une
   //    decision muette apparait AILLEURS que dans cette liste.
   const Q8_PRIVATE_HELFER = ["notifications._setStatus", "notifications._setStatusErstmals"];
-  const NOCH_OFFEN_ANDERE_AGENTEN = ["dateien.statusSetzen",
+  // 03.09 (midi) : dateien.statusSetzen est tracee — elle sort de la liste.
+  const NOCH_OFFEN_ANDERE_AGENTEN = [
     "fuhrpark.fuehrerscheinSetzen", "fuhrpark.panneStatusSetzen",
     "lohn.konfigSetzen", "verwaltung.medizinischOeffnen", "verwaltung.funktionenSetzen"];
   const entscheidungen = () => platt().filter((n) =>

@@ -35,6 +35,7 @@ import {
 import { todosKalender, monatVerschieben } from "../../todo/logic.js";
 import DateiLink from "../../kraftstoff/components/DateiLink.jsx";
 import Kalender from "../../todo/components/Kalender.jsx";
+import { aufgabeLoeschenMitFrage } from "../../todo/components/TodoEcke.jsx";
 
 const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
@@ -304,7 +305,12 @@ function AufgabeZeile({ t, ko, toast, akteur }) {
                 await ko.todoSpeichern({ ...t, dateien: [...(t.dateien || []), { dateiId: id, name: file.name }] });
               } catch (err) { toast && toast(tt(err.message), "err"); }
             }} /></label>
-        <button className="linkbtn" onClick={() => ko.todoLoeschen(t.id)}>🗑</button>
+        {/* 03.09 (midi) : meme corbeille que TodoEcke — la tache est nommee, le
+            delegant est annonce, et l erreur d un second clic se dit au lieu de
+            remonter nue. */}
+        <button className="linkbtn" onClick={async () => {
+          try { await aufgabeLoeschenMitFrage(t, () => ko.todoLoeschen(t.id)); }
+          catch (err) { toast && toast(tt(err.message), "err"); } }}>🗑</button>
       </div>
       {msgOpen &&
         <div className="td-thread">

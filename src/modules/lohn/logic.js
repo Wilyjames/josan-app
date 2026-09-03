@@ -30,6 +30,7 @@ import { wochenStatus } from "../bestaetigung/logic.js";
 // n°231 : les portes d'export ne recalculent pas la clôture, elles la LISENT
 // là où l'écran la lit. Une seule autorité pour un fait critique.
 import { abschlussVermerk, VERMERK_SPALTEN, vermerkFelder } from "../abschluss/logic.js";
+import { ABZUG_LOHNARTEN } from "../../lib/lohnarten.js";
 
 // ---------- Arrondi ----------
 export const rund2 = (x) => Math.round((+x || 0) * 100) / 100;
@@ -779,7 +780,8 @@ export const KATEGORIE_LOHNART = { up: 1001, krank: 1002, urlaub: 1003, feiertag
 // Les numéros restent en TOUTES LETTRES dans `datevZeilen` : ce sont les
 // numéros qui partent chez le Steuerberater, et le banc ⑦ de
 // `agenten-sentinelle-brutto-tuer` les y épingle — un renumérotage se voit.
-export const ABZUG_LOHNARTEN = Object.freeze([2000, 2001]);
+// 03.09 (midi) : la constante vit dans src/lib/lohnarten.js — re-exportee ici pour les lecteurs du module.
+export { ABZUG_LOHNARTEN };
 
 // n°292 (Wortlaut 159) : `let laNext = 8100` A DISPARU. Il donnait le numéro
 // à l'ORDRE D'APPARITION DANS CET EXPORT — mesuré le 20.08 : désactiver le

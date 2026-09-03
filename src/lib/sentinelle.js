@@ -29,7 +29,8 @@
 import { sGet, sSet } from "./storage.js";
 // 03.09.2026 — les deux Lohnarten de retenue viennent de la porte qui les
 // ÉCRIT, elles ne sont plus recopiées ici (voir `ABZUG_LOHNARTEN` plus bas).
-import { ABZUG_LOHNARTEN } from "../modules/lohn/logic.js";
+// 03.09 (midi) : la constante vit dans lib — plus d inversion de couche.
+import { ABZUG_LOHNARTEN } from "./lohnarten.js";
 
 export const SENTINELLE_KEY = "state:sentinelle";
 const JOURNAL_MAX = 200;

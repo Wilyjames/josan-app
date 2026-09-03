@@ -424,7 +424,7 @@ const kv = {
     await spure({ aktion: "fahrzeug_ereignis_geloescht", ref: id,
       vorher: alt ? (alt.art || alt.typ || alt.titel || null) : null, nachher: null,
       details: alt ? { fahrzeugId: alt.fahrzeugId || null, art: alt.art || alt.typ || null,
-        datum: alt.datum || alt.ts || null, notiz: alt.notiz || alt.text || null } : { unbekannt: true } });
+        datum: alt.datum || alt.ts || null, notiz: alt.beschreibung || alt.notiz || alt.text || null } /* 03.09 : l evenement s ecrit `beschreibung` */ : { unbekannt: true } });
     return { id };
   },
 

@@ -160,8 +160,12 @@ describe("agents · Sentinelle Q6 — KETTE : la porte DATEV donne-t-elle ses li
       .replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
     expect(sen, "sentinelle.js recopie de nouveau les numéros de retenue")
       .not.toMatch(/\[\s*2000\s*,\s*2001\s*\]/);
-    expect(sen, "…et ne les tient plus de la porte qui les écrit")
-      .toMatch(/import \{ ABZUG_LOHNARTEN \} from "\.\.\/modules\/lohn\/logic\.js"/);
+    // 03.09 (midi) : la constante a déménagé dans src/lib/lohnarten.js — une
+    // bibliothèque n'importe plus un module (inversion de couche). La porte
+    // DATEV (logic.js) et la sentinelle lisent le MÊME objet au même endroit ;
+    // `toBe` juste au-dessus le prouve, le chemin d'import le dit.
+    expect(sen, "…et ne les tient plus de la porte qui les écrit, mais de lib/lohnarten.js")
+      .toMatch(/import \{ ABZUG_LOHNARTEN \} from "\.\/lohnarten\.js"/);
     // Et la liste reste ce qu'elle doit être, vue depuis la porte.
     expect([...ABZUG_AUS_LOGIC].sort()).toEqual([2000, 2001]);
     expect(Object.isFrozen(ABZUG_AUS_LOGIC), "une liste qu'un appelant peut modifier").toBe(true);
