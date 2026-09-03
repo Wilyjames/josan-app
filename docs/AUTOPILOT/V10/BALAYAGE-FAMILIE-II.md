@@ -1,10 +1,10 @@
 # BALAYAGE FAMILLE (ii) : LES EXPORTS SANS LECTEUR DE PRODUCTION
 
 Généré le 2026-09-03 par scripts/v10/balayage/familie-ii.mjs (V10, l'organe des
-balayages). 2057 exports examinés dans 293
+balayages). 2059 exports examinés dans 293
 fichiers de production ; 405 candidats sans aucun lecteur de
 production hors de leur propre fichier, dont 95 que pas même un
-banc ne nomme. Bancs lus : 674, plus 122 bancs d'agents
+banc ne nomme. Bancs lus : 675, plus 139 bancs d'agents
 (agenten-*.test.js), comptés à part — voir la note sur les colonnes.
 
 AVERTISSEMENT, à relire avant toute action : ceci est une liste de
@@ -94,7 +94,7 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | fusszeile | src/lib/export/excel.js | 0 | 0 |
 | kopfband | src/lib/export/excel.js | 0 | 0 |
 | readDataUrl | src/lib/files.js | 0 | 0 |
-| _frageZuruecksetzen | src/lib/frage.js | 1 | 0 |
+| _frageZuruecksetzen | src/lib/frage.js | 1 | 1 |
 | _warteschlangeLaenge | src/lib/frage.js | 1 | 0 |
 | katalogMitZusatz | src/lib/funktionen.js | 1 | 0 |
 | nurGrundlohn | src/lib/funktionen.js | 2 | 0 |
@@ -125,7 +125,6 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | tuerLage | src/lib/planungsAssistent.js | 2 | 0 |
 | BILANZ_SOCKEL | src/lib/roles.js | 0 | 1 |
 | MATERIAL_SCHREIBT | src/lib/roles.js | 3 | 0 |
-| ABZUG_LOHNARTEN | src/lib/sentinelle.js | 0 | 1 |
 | istBruttoLohnart | src/lib/sentinelle.js | 0 | 1 |
 | istLadeSchreiben | src/lib/sentinelle.js | 1 | 0 |
 | konstatiere | src/lib/sentinelle.js | 1 | 0 |
@@ -167,7 +166,7 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | selbstAntwortErlaubtAusSnap | src/modules/bestaetigung/logic.js | 0 | 0 |
 | vergleicheSchnappschuss | src/modules/bestaetigung/logic.js | 2 | 0 |
 | ERINNER_KEY | src/modules/bestaetigung/repository.js | 1 | 1 |
-| RUECK_KEY | src/modules/bestaetigung/repository.js | 1 | 0 |
+| RUECK_KEY | src/modules/bestaetigung/repository.js | 1 | 1 |
 | BESTAETIGUNG_FRIST_H | src/modules/bestaetigung/rueck.js | 1 | 0 |
 | FELD_WORT | src/modules/bestaetigung/versionierung.js | 0 | 0 |
 | RELANCE_REGELN_STANDARD | src/modules/bestaetigung/versionierung.js | 0 | 1 |
@@ -202,7 +201,7 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | KONTROLLE_QK | src/modules/durchfuehrung/kontrolle.js | 0 | 0 |
 | dsKey | src/modules/durchfuehrung/logic.js | 2 | 0 |
 | DURCH_META | src/modules/durchfuehrung/logic.js | 0 | 0 |
-| eintragVon | src/modules/durchfuehrung/logic.js | 3 | 0 |
+| eintragVon | src/modules/durchfuehrung/logic.js | 3 | 1 |
 | istAbgesagt | src/modules/durchfuehrung/logic.js | 2 | 0 |
 | istFaellig | src/modules/durchfuehrung/logic.js | 1 | 0 |
 | ABDECKUNG_AUS_TEXT | src/modules/einsatzsteuerung/logic.js | 0 | 0 |
@@ -389,10 +388,10 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | DEMO_ENDPOINT | src/modules/notifications/push.js | 1 | 0 |
 | pushUrgency | src/modules/notifications/push.js | 3 | 0 |
 | urlBase64ToUint8Array | src/modules/notifications/push.js | 2 | 0 |
-| _kvBackend | src/modules/notifications/repository.js | 1 | 2 |
-| _resetDemo | src/modules/notifications/repository.js | 110 | 7 |
+| _kvBackend | src/modules/notifications/repository.js | 1 | 3 |
+| _resetDemo | src/modules/notifications/repository.js | 110 | 9 |
 | demoSeed | src/modules/notifications/repository.js | 2 | 0 |
-| KV_NOTIF_V2_KEY | src/modules/notifications/repository.js | 6 | 2 |
+| KV_NOTIF_V2_KEY | src/modules/notifications/repository.js | 6 | 3 |
 | KV_STATUS_KEY | src/modules/notifications/repository.js | 5 | 1 |
 | meldungUnveraendert | src/modules/notifications/repository.js | 1 | 0 |
 | gehoertZuProjekt | src/modules/projekte/logic.js | 2 | 0 |
@@ -423,6 +422,7 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | kostenAusUnterkunft | src/modules/statistik/sammler.js | 10 | 0 |
 | prognoseRechnen | src/modules/statistik/wirtschaft.js | 5 | 0 |
 | ursachenAnalyse | src/modules/statistik/wirtschaft.js | 5 | 0 |
+| aufgabeLoeschenMitFrage | src/modules/todo/components/TodoEcke.jsx | 0 | 1 |
 | fristAusEreignis | src/modules/todo/logic.js | 1 | 0 |
 | belegtIstGeplant | src/modules/unterkunft/logic.js | 1 | 0 |
 | VERTRAG_WARNUNG_TAGE | src/modules/unterkunft/logic.js | 4 | 0 |

@@ -29,9 +29,9 @@ aveugle quelque part et ce chiffre le dit.
 | src/legacy/App.jsx | 601 | useEffect | sSet | directe | 4990 |
 | src/legacy/App.jsx | 684 | useEffect | sSet | via conf2Geladen() | 7483 |
 | src/legacy/App.jsx | 5946 | useEffect | spiegelSchreiben | via setMsgs() | 191 |
-| src/legacy/App.jsx | 9183 | useEffect | spiegelSchreiben | via setDispoMsgs() | 338 |
-| src/legacy/App.jsx | 9687 | useEffect | spiegelSchreiben | via setMsgs() | 462 |
-| src/legacy/App.jsx | 10646 | useEffect | spiegelSchreiben | via setMsgs() | 221 |
+| src/legacy/App.jsx | 9239 | useEffect | spiegelSchreiben | via setDispoMsgs() | 338 |
+| src/legacy/App.jsx | 9747 | useEffect | spiegelSchreiben | via setMsgs() | 462 |
+| src/legacy/App.jsx | 10732 | useEffect | spiegelSchreiben | via setMsgs() | 221 |
 | src/modules/chat/components/MaChatSchichten.jsx | 139 | useEffect | repository.<écrit> | directe | 175 |
 | src/modules/statistik/components/WirtschaftCockpit.jsx | 180 | useEffect | repository.<écrit> | directe | 982 |
 | src/modules/verwaltung/components/VerwaltungBereich.jsx | 65 | useEffect | repository.<écrit> | directe | 1617 |
