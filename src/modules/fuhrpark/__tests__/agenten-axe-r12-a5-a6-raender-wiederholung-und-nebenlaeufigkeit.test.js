@@ -28,8 +28,29 @@ import {
   fuehrerscheinSperre, fuehrerscheinStatus, fahrzeugNutzungssperre,
 } from "../logic.js";
 import { fuehrerscheinPruefen } from "../../fahrgemeinschaft/logic.js";
+import { isoDay } from "../../../lib/dates.js";
 
-const tag = (t) => new Date(Date.now() + t * 86400000).toISOString().slice(0, 10);
+// 04.09.2026, SUPERVISEUR — CE BANC ROUGISSAIT CHAQUE NUIT, DE MINUIT A 02 H.
+// `toISOString()` rend la date en UTC ; l'application, elle, juge en heure
+// LOCALE : `fuehrerscheinStatus` construit `new Date(gueltigBis+"T23:59:59")`
+// (logic.js l.605), une date locale, et la compare a `new Date()` local. En
+// CEST (UTC+2), entre 00 h et 02 h, `tag(0)` rendait donc LA VEILLE — et le
+// banc accusait l'app d'avoir laisse expirer un permis encore valable, a
+// l'heure meme ou les rondes tournent. Mesure du 04.09 a 00:20 : « ③ un
+// permis qui expire LE JOUR de la Schicht vaut encore ce jour-la » ROUGE,
+// seul rouge de 14 018 tests. La date se calcule desormais en LOCAL, comme
+// l'app. Le meme motif UTC vit dans 13 autres bancs (voir le konstat
+// outil|quatorze-bancs-datent-en-utc...) : ils ne rougissent pas encore.
+//
+// 04.09.2026, CORRECTEUR D'INSTRUMENT (K-1884) — LA REPARATION PREND
+// L'AUTORITE AU LIEU DE LA RECOPIER. Le calcul local pose ci-dessus etait
+// JUSTE mais il etait une SECONDE VERITE : `isoDay` (src/lib/dates.js,
+// l'autorite des dates de l'app, ou vit aussi BERLIN_TZ) fait exactement
+// cela — `${getFullYear()}-${getMonth()+1}-${getDate()}`, en LOCAL — et
+// c'est cette fonction que l'app elle-meme emploie. Un banc qui recopie
+// une regle de date finit par la voir vieillir sans lui ; celui-ci la
+// LIT. Le jour ou l'autorite bougera, le banc bougera avec elle.
+const tag = (t) => isoDay(new Date(Date.now() + t * 86400000));
 
 const basis = () => ({
   fahrzeuge: [{ id: "F1", kennzeichen: "P-R12 20", name: "P-Bank-Auto", typ: "auto",

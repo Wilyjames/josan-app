@@ -34,9 +34,29 @@ const ECRIRE = /(Speichern|Löschen|Senden|Hinzufügen|Anlegen|Bestätigen|Ableh
 
 const MESURE_SERRURE = `(() => {
   const txt = (e) => (e.innerText || e.textContent || "").replace(/\\s+/g, " ").trim();
-  const sorties = [...document.querySelectorAll(".side-out")]
+  // 03.09.2026 (ronde 4) — LA SORTIE DE LA VUE EMPRUNTEE N'EST PAS DANS LA
+  // BARRE. Cette lecture ne regardait que « .side-out » (le pied du tiroir de
+  // la Disposition) et rendait « lu : [] » sur un ecran ou la sortie EXISTE :
+  // dans la vue Mitarbeiter, elle est rendue en tete comme un
+  // « button.iconbtn » dont le titre est tt("Zurück zur Disposition")
+  // (App.jsx l.10285-10286, nom donne par roles.js#maAnsichtAustritt).
+  // ATTENTION : ce commentaire vit DANS un template literal — pas de
+  // backtick ici, il fermerait la chaine. Le nom d'un
+  // bouton-icone vit dans son title/aria-label — c'est LUI le nom
+  // accessible ; ne lire que le texte visible faisait declarer absent ce que
+  // la mesure voisine (titres_distincts) lisait a la ligne d'apres.
+  // On lit donc les DEUX portes, et chaque sortie dit d'ou elle vient.
+  const nomDe = (b) => txt(b) || b.getAttribute("aria-label") || b.getAttribute("title") || "";
+  const sortiesBarre = [...document.querySelectorAll(".side-out")]
     .filter((b) => !b.classList.contains("side-wechsel"))
-    .map((b) => txt(b));
+    .map((b) => nomDe(b));
+  const SORTIE_MOT = /(Zur[üu]ck zur Disposition|Abmelden)/i;
+  const sortiesTete = [...document.querySelectorAll("button")]
+    .filter((b) => !b.closest(".side-nav"))
+    .filter((b) => { const r = b.getBoundingClientRect(); return r.width > 0 && r.height > 0; })
+    .map((b) => nomDe(b))
+    .filter((n) => SORTIE_MOT.test(n));
+  const sorties = [...sortiesBarre, ...sortiesTete];
   const titres = [...document.querySelectorAll("[title]")].map((e) => e.getAttribute("title"));
   const boutons = [...document.querySelectorAll("button")].filter((b) => {
     const r = b.getBoundingClientRect();
@@ -46,6 +66,8 @@ const MESURE_SERRURE = `(() => {
     titre: b.getAttribute("title") || null }));
   return {
     sorties,
+    sorties_barre: sortiesBarre,
+    sorties_tete: sortiesTete,
     boutons_visibles: boutons.length,
     titres_avec_serrure: titres.filter((t) => t === ${JSON.stringify(SPERRWORT)}).length,
     titres_distincts: [...new Set(titres)].slice(0, 12),

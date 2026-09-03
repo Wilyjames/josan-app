@@ -217,10 +217,25 @@ describe("le cablage de porte.mjs (lecture — porte.mjs ne s'importe pas)", () 
     expect(PORTE).toMatch(/const queue = kopfUndSchwanz\(ausgabe\)/);
   });
 
-  it("n436 : P4 prend son sol quand il est libre, et le rend apres — dans un `finally`", () => {
-    expect(PORTE).toMatch(/const boden = await bodenNehmen\(\)/);
-    expect(PORTE).toMatch(/finally \{ bodenLoslassen\(boden\);/);
-    expect(PORTE, "et un sol EMPRUNTE vaut signature de reprise").toMatch(/sol de P4 EMPRUNTE/);
+  // 04.09 (K-1803) — CE BANC EST ADAPTE, PAS DESARME. Il exigeait que P4
+  // prenne son sol (`bodenNehmen`, `bodenLoslassen`, « sol de P4 EMPRUNTE »).
+  // Ce geste a ete RETIRE : sa premisse — « l'Œil le trouve debout, LE
+  // REUTILISE » — est morte avec K-1741, et la Porte payait un vite preview
+  // servi a personne tout en chassant l'Œil de son port habituel. La LECON
+  // de n436 n'est pas desarmee pour autant : elle vit, mesuree et tenue par
+  // un banc, dans solNehmen/portFrei/lebtNoch (baumbewegung.mjs), et c'est
+  // l'Œil qui les emploie desormais. On l'affirme ici, a l'endroit meme ou
+  // l'ancien geste etait exige.
+  it("n436 : la lecon du sol vit toujours — mais chez l'Œil, qui prend son propre port ; P4 n'en prend plus (K-1803)", () => {
+    expect(PORTE, "la Porte ne monte plus rien").not.toMatch(/const boden = await bodenNehmen\(\)/);
+    expect(PORTE).not.toMatch(/solNehmen\s*\(/);
+    // Et le rapport dit ce qu'il en est du sol, au lieu de se taire.
+    expect(PORTE).toMatch(/rapport\.p4_boden = \{ eigen: false, grund: P4_BODEN_GRUND \}/);
+    const OEIL = readFileSync(join(RACINE, "scripts", "v10", "oeil", "oeil.mjs"), "utf8");
+    expect(OEIL, "les trois faits de n436 sont importes, jamais recopies")
+      .toMatch(/import \{ portFrei, bodenBesetzt, lebtNoch \} from "\.\.\/porte\/baumbewegung\.mjs";/);
+    expect(OEIL, "un port qui repond est a autrui : on demenage").toMatch(/il est a autrui, et son proprietaire le tue dans son finally \(n436\)/);
+    expect(OEIL, "et notre vite mort-ne ne passe pas pour notre sol (n436 ②)").toMatch(/n436 ②/);
   });
 
   it("n437 : les bancs rouges entrent au rapport, et ceux a processus valent reprise", () => {
@@ -423,21 +438,29 @@ describe("n437, rejoue : la signature « banc a processus » reste ETROITE sur l
 describe("le cablage du sol de P4 (lecture)", () => {
   const PORTE2 = readFileSync(join(RACINE, "scripts", "v10", "porte", "porte.mjs"), "utf8");
 
-  it("la Porte ne prend plus le sol a la frappe HTTP : elle passe par solNehmen", () => {
-    expect(PORTE2).toMatch(/await solNehmen\(\{ port: P4_PORT, url: P4_BODEN/);
-    expect(PORTE2, "et la vieille boucle « quelqu'un repond ? » a disparu")
-      .not.toMatch(/for \(let i = 0; i < 40; i\+\+\) \{\s*if \(await bodenBesetzt/);
+  // 04.09 (K-1803) — LES TROIS EXIGENCES DE CE BLOC PORTAIENT SUR UN GESTE
+  // RETIRE (prendre le sol par solNehmen, abattre le lancer rate, tendre le
+  // filet du Ctrl+C). Elles n'ont plus d'objet DANS LA PORTE — et c'est
+  // exactement ce qu'on affirme : rien a prendre, donc rien a abattre, donc
+  // rien a rattraper sur un signal. Les trois faits qu'elles gardaient sont
+  // reportes chez leur nouveau porteur, l'Œil, ou ils sont ARMES.
+  it("la Porte n'a plus rien a prendre, donc plus rien a abattre ni a rattraper sur un Ctrl+C", () => {
+    expect(PORTE2).not.toMatch(/await solNehmen\(/);
+    expect(PORTE2, "aucun abatteur de sol").not.toMatch(/function bodenLoslassen\(/);
+    expect(PORTE2, "aucun filet de sortie pour un serveur").not.toMatch(/process\.on\("exit", raeumen\)/);
+    expect(PORTE2, "et aucun vite preview lance").not.toMatch(/["']preview["']/);
+    // La vieille boucle « quelqu'un repond ? » n'est pas revenue non plus.
+    expect(PORTE2).not.toMatch(/for \(let i = 0; i < 40; i\+\+\) \{\s*if \(await bodenBesetzt/);
   });
 
-  it("un lancer qui n'aboutit pas est ABATTU — sinon la Porte fabrique le fantome suivant", () => {
-    expect(PORTE2).toMatch(/if \(!boden \|\| !boden\.proc \|\| !lebtNoch\(boden\.proc\)\) return;/);
-  });
-
-  it("et un Ctrl+C n'abandonne pas un vite preview sur 4173 : le sol se rend AUSSI a la sortie", () => {
-    // Le `finally` ne joue pas sur un signal ; `abgang` passe par
-    // `process.exit`, donc par `exit`. Le filet y est accroche, et retire
-    // des que P4 a rendu le sol par la voie normale.
-    expect(PORTE2).toMatch(/process\.on\("exit", raeumen\)/);
-    expect(PORTE2).toMatch(/finally \{ bodenLoslassen\(boden\); process\.off\("exit", raeumen\); \}/);
+  it("les trois gardes du sol sont ARMEES chez l'Œil, qui est desormais le seul a prendre un port pour la matrice", () => {
+    const OEIL = readFileSync(join(RACINE, "scripts", "v10", "oeil", "oeil.mjs"), "utf8");
+    // ① le port se choisit en le PRENANT (bind), jamais a la frappe HTTP.
+    expect(OEIL).toMatch(/const libre = await portFrei\(port\);/);
+    // ② un vite mort-ne ne passe pas pour notre sol.
+    expect(OEIL).toMatch(/if \(!lebtNoch\(proc\)\)/);
+    // ③ ce qu'on lance, on l'abat — arbre compris, sous Windows.
+    expect(OEIL).toMatch(/function tuerLeServeur\(proc\)/);
+    expect(OEIL).toMatch(/taskkill", \["\/PID", String\(proc\.pid\), "\/T", "\/F"\]/);
   });
 });

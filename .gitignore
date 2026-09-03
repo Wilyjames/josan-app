@@ -52,3 +52,18 @@ scripts/v10/couloirs/
 # (meme accident que scripts/v10/couloirs/, K-0997). Jamais dans le depot.
 /R08/
 /UserswilfrJosanV10profil/
+
+# 04.09 (K-1883) : LES PREUVES D'ECRAN NE VONT PAS AU DEPOT.
+# 750 .jpeg (83 Mo) vivaient a la racine parce que `bild()` (scripts/v10/fahrer.mjs)
+# prenait un nom NU et le resolvait sur le cwd ; des dizaines etaient reecrits a
+# chaque ronde et noyaient `git status` sous des « M » binaires. Le pilote range
+# desormais les noms nus sous docs/AUTOPILOT/V10/BILDER/<AAAA-MM-JJ>/.
+# Ce que le depot garde d'une preuve d'ecran, c'est le SCRIPT rejouable qui la
+# refabrique (KONZEPT-V10 §4.1) et le rapport JSON qui la cite — pas l'image.
+# Aucune doctrine ne demande le contraire (cherche « jpeg » dans REVIERE.md et
+# KONZEPT-V10.md : rien n'exige de commiter les captures).
+# La racine d'abord (les 750 fichiers deja la ; leur DEPLACEMENT appartient a la session) :
+/*.jpeg
+/*.png
+# puis le dossier ou elles naissent maintenant :
+docs/AUTOPILOT/V10/BILDER/

@@ -4,7 +4,7 @@ Généré le 2026-09-03 par scripts/v10/balayage/familie-ii.mjs (V10, l'organe d
 balayages). 2112 exports examinés dans 298
 fichiers de production ; 431 candidats sans aucun lecteur de
 production hors de leur propre fichier, dont 84 que pas même un
-banc ne nomme. Bancs lus : 699, plus 372 bancs d'agents
+banc ne nomme. Bancs lus : 700, plus 373 bancs d'agents
 (agenten-*.test.js), comptés à part — voir la note sur les colonnes.
 
 AVERTISSEMENT, à relire avant toute action : ceci est une liste de

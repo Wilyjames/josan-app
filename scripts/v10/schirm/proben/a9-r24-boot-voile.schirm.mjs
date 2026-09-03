@@ -117,7 +117,36 @@ export const probe = {
     } catch (e) {
       o.mesure("reseau_bride_impossible", String(e).slice(0, 120));
     }
+    // 03.09.2026 (ronde 4) — BRIDER LE TUYAU NE SUFFISAIT PAS : 0 VOILE SUR 4.
+    // Le lauf de 21h41 a rendu ce ROUGE (« le voile a ete attrape au moins une
+    // fois »), et la cause n'est pas dans l'app : sur un preview local, les
+    // bundles sortent du disque de la machine et
+    // Network.emulateNetworkConditions ne freine pas assez pour que la lecture
+    // arrive avant que React ait remplace #boot0. Ce que le voile attend
+    // vraiment, c'est un SCRIPT QUI TARDE — pas des octets lents. On retient
+    // donc chaque module de l'app 2,5 s au seuil du reseau (interception de
+    // requetes), le temps de lire le voile REEL, celui qu'index.html sert.
+    // Le document HTML, lui, passe sans retard : c'est bien le voile servi qui
+    // est mesure, jamais un decor fabrique par la sonde.
+    const RETARD_MODULE_MS = 2500;
+    let interception = false;
+    const retenir = (req) => {
+      const u = req.url();
+      const differable = u.startsWith(o.base) && /\.(js|mjs|css)(\?|$)/.test(u);
+      if (!differable) { req.continue().catch(() => { /* course de navigation */ }); return; }
+      setTimeout(() => { req.continue().catch(() => { /* onglet deja reparti */ }); }, RETARD_MODULE_MS);
+    };
+    try {
+      await page.setRequestInterception(true);
+      page.on("request", retenir);
+      interception = true;
+      o.mesure("modules_retenus_ms", RETARD_MODULE_MS);
+    } catch (e) {
+      o.mesure("retard_module_impossible", String(e).slice(0, 120));
+    }
+
     let vu = 0;
+    try {
     for (const th of THEMES) {
       await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: th }]);
       for (const t of TAILLES) {
@@ -127,8 +156,24 @@ export const probe = {
         // a chaque cellule (about:blank), sans quoi la seconde mesure lit un
         // voile deja remplace par un bundle chaud.
         await page.goto("about:blank");
-        await page.goto(o.base + "/", { waitUntil: "domcontentloaded", timeout: 60000 });
-        const m = await page.evaluate(MESURE_VOILE);
+        // 03.09.2026 (ronde 4, seconde cause) — ATTENDRE `domcontentloaded`,
+        // C'ETAIT ATTENDRE LA FIN DU VOILE. Un `<script type="module">` est
+        // DIFFERE : DOMContentLoaded ne se declenche qu'une fois le module
+        // charge ET execute — c'est-a-dire une fois React monte et #boot0
+        // remplace. Retenir les modules 2,5 s ne changeait donc rien : le
+        // `goto` attendait sagement la fin du retard. On ne l'attend plus :
+        // la navigation part, et le voile se LIT pendant qu'elle dure. La
+        // lecture peut tomber pendant un echange de contexte (« Execution
+        // context was destroyed ») — c'est normal, on retente.
+        const navigation = page.goto(o.base + "/", { waitUntil: "domcontentloaded", timeout: 60000 })
+          .catch((e) => { o.mesure(`boot_${cle}_navigation`, String(e).slice(0, 100)); });
+        let m = { voile: false };
+        for (let essai = 0; essai < 60; essai++) {
+          m = await page.evaluate(MESURE_VOILE).catch(() => ({ voile: false, contexte_perdu: true }));
+          if (m.voile) break;
+          await o.attendre(80);
+        }
+        await navigation;
         o.mesure(`boot_${cle}`, m);
         if (!m.voile) {
           // Pas un rouge : le voile a fait son travail plus vite que la lecture.
@@ -149,6 +194,15 @@ export const probe = {
           o.ok(lu.kontrast !== null && lu.kontrast >= 4.5,
             `voile #boot0 @ ${cle} — L4 : la ${nom} « ${lu.texte} » est lisible, contraste ${lu.kontrast}:1 >= 4,5:1`);
         }
+      }
+    }
+    } finally {
+      // LE SEUIL SE REND, TOUJOURS : une interception laissee posee ferait
+      // trainer de 2,5 s CHAQUE module des sondes suivantes, qui partagent cet
+      // onglet — la lecon du viewport et du theme, appliquee au reseau.
+      if (interception) {
+        page.off("request", retenir);
+        try { await page.setRequestInterception(false); } catch { /* onglet deja clos */ }
       }
     }
     o.mesure("cellules_ou_le_voile_a_ete_attrape", vu);

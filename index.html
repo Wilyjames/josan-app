@@ -34,19 +34,24 @@
   --fs-3xs:9px;--fs-xxs:10px;--fs-xs:11px;--fs-sm:12px;--fs-md:13px;--fs-lg:15px;--fs-xl:17px;--fs-2xl:19px;--fs-3xl:22px;--fs-4xl:26px;--fs-5xl:30px;
 }
 html,body{margin:0;font-family:var(--jf)}
+/* 04.09.2026 (00 h 30), R24 A9 mesuré par sonde : le voile n'avait qu'un dégradé (fond
+   « jamais peint » pour un lecteur de contraste) et son sous-titre gris tombait à 4,25:1 ;
+   à 360 px la marque débordait à gauche. Fond plein sous le dégradé, encre relevée, marque
+   qui tient dans la fenêtre. */
 #boot0{display:flex;min-height:100vh;min-height:100dvh;align-items:center;justify-content:center;
-  background:radial-gradient(1100px 560px at 50% -12%,#17253C 0%,#0C1826 56%,#070E17 100%);color:#8894A2}
-#boot0 .b0c{display:flex;flex-direction:column;align-items:center;gap:18px;animation:b0in .6s ease}
+  background-color:#0C1826;
+  background-image:radial-gradient(1100px 560px at 50% -12%,#17253C 0%,#0C1826 56%,#070E17 100%);color:#9AA6B5}
+#boot0 .b0c{display:flex;flex-direction:column;align-items:center;gap:18px;animation:b0in .6s ease;max-width:100%;padding:0 12px;box-sizing:border-box}
 #boot0 .b0logo{height:64px;width:auto;background:#fff;padding:14px 22px;border-radius:20px;
   box-shadow:0 24px 56px -18px rgba(0,0,0,.6),inset 0 0 0 1px rgba(194,154,75,.32);
   animation:b0float 2.8s ease-in-out infinite}
 #boot0 .b0mark{display:flex;flex-direction:column;align-items:center;gap:4px}
-#boot0 .b0mark b{color:#EFE6CE;font-weight:900;font-size:23px;letter-spacing:8px}
+#boot0 .b0mark b{color:#EFE6CE;font-weight:900;font-size:23px;letter-spacing:6px;padding-left:6px}
 #boot0 .b0mark i{color:#C29A4B;font-style:normal;font-weight:800;font-size:11px;letter-spacing:9px}
 #boot0 .b0bar{width:158px;height:3px;border-radius:3px;background:rgba(194,154,75,.16);overflow:hidden}
 #boot0 .b0bar span{display:block;height:100%;width:42%;border-radius:3px;
   background:linear-gradient(90deg,transparent,#C29A4B,#EAD9AE,transparent);animation:b0slide 1.25s ease-in-out infinite}
-#boot0 .b0sub{font-size:12px;letter-spacing:2.5px;color:#6E7C8E;text-transform:uppercase}
+#boot0 .b0sub{font-size:12px;letter-spacing:2.5px;color:#9AA6B5;text-transform:uppercase}
 @keyframes b0in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes b0float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @keyframes b0slide{0%{transform:translateX(-170%)}100%{transform:translateX(430%)}}

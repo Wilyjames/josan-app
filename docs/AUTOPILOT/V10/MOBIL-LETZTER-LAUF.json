@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-03T19:32:58.894Z",
+  "joue_le": "2026-09-03T21:06:39.177Z",
   "base": "http://localhost:4173",
   "lois": {
     "M1": {
@@ -7,7 +7,7 @@
       "supporte": true,
       "actif": true,
       "build": {
-        "sw": "DOEoMgku",
+        "sw": "Va5BLOxS",
         "cache": "josan-cockpit-v2"
       }
     },

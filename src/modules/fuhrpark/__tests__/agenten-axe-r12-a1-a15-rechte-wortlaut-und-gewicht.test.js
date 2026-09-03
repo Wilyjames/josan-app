@@ -29,13 +29,26 @@ import { MEM, setDemo, sSet, sGet } from "../../../lib/storage.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { fuhrparkRepository, FUHRPARK_KEY } from "../repository.js";
 import { FUHRPARK_SCHREIBT, darfFuhrparkSchreiben, DISPO_ALLOW } from "../../../lib/roles.js";
+import { isoDay } from "../../../lib/dates.js";
 import {
   fuehrerscheinStatus, fuehrerscheinBestand, FS_KLASSEN,
   tuevMeldungStufen, wartungFaellig, tuevWartungInfo, WARTUNG_WARNUNG,
   fahrzeugeSortiert, listeFuerAnfrage, kfzKostenNachFahrzeug, historieVon,
 } from "../logic.js";
 
-const tag = (t) => new Date(Date.now() + t * 86400000).toISOString().slice(0, 10);
+// 04.09.2026, CORRECTEUR D'INSTRUMENT (K-1884) — LE DEUXIEME DES QUATORZE
+// BANCS EN UTC A ATTEINT SON BORD, ET IL A ROUGI. `toISOString()` rend la
+// date en UTC ; l'application, elle, juge en heure LOCALE. En CEST (UTC+2),
+// entre 00 h et 02 h, `tag(61)` rendait le jour de la VEILLE — donc J+60 —
+// et le banc ⑮ exigeait « aucun echelon » d'une voiture que l'app voyait a
+// exactement 60 jours du TUEV : « expected [ { stufe: 60, tage: 60 } ] to
+// deeply equal [] », mesure a 01:00 locale ce matin. L'app avait raison, le
+// banc avait tort, et il accusait l'app a l'heure exacte ou les rondes
+// tournent. La date se lit desormais chez l'AUTORITE — `isoDay`
+// (src/lib/dates.js), qui calcule en local, et que l'app emploie elle-meme —
+// au lieu d'etre recopiee ici. Meme geste que dans le banc a5-a6, qui avait
+// rougi une heure plus tot pour la meme raison.
+const tag = (t) => isoDay(new Date(Date.now() + t * 86400000));
 const WORTLAUT = readFileSync("docs/ANFORDERUNGEN-WORTLAUT.md", "utf8");
 /** La clause VERBATIM : on la retrouve a la source, on ne la recopie pas. */
 const klausel = (marke) => {

@@ -82,6 +82,10 @@
 //  `*.schirm.mjs` (K-0087).
 // ============================================================
 import { klickText } from "../../gemeinsam.mjs";
+// 03.09.2026 (ronde 4) : le geste « ouvrir le groupe, puis l'entree » et le
+// choix du role ont UN proprietaire — _a9-navi. Deux copies deriveraient.
+import { assurerAdministrator, naviZu } from "./_a9-navi.mjs";
+import { jugeKatalogTemoin } from "./_lohn-urteil.mjs";
 
 const MA_TEMOIN = "P-R01-VOLLZEIT";
 const MA_SANS_BAREME = "P-R01-GERING36";
@@ -135,8 +139,24 @@ export const probe = {
       // 03.09.2026 : plus de clic sur « Lohn » — klickText prend le plus COURT
       // libellé contenant le texte, c'est-à-dire « Lohn-Monat ». L'entrée du
       // menu se clique exactement, le groupe VERWALTUNG étant déplié au bureau.
+      // 03.09.2026 (ronde 4) — LE GROUPE D'ABORD, L'ENTREE ENSUITE. Cette
+      // sonde rendait ROUGE sur sa DEUXIEME assertion (« la section … est
+      // rendue »), deux laufs de suite, sans jamais atteindre l'ecran : elle
+      // cliquait l'entree « Stundenlöhne » sans avoir ouvert son groupe
+      // VERWALTUNG. Un seul groupe du menu est deplie a la fois (App.jsx :
+      // setOpenGrp(gopen?null:grp)), et la sonde precedente de la volee en
+      // laisse un autre ouvert : l'entree visee n'etait pas rendue, donc pas
+      // cliquable. Le geste juste vit deja dans _a9-navi#naviZu (groupe, puis
+      // entree, verdict lu sur .on) — on l'appelle au lieu d'en refaire un.
+      // Et le role se pose AVANT : sans lui, l'ecran peut etre la porte
+      // « Profil wählen », ou aucun menu n'existe.
+      const aAdmin = await assurerAdministrator(page, o);
+      o.ok(aAdmin, "le rôle Administrator est actif (les Stundenlöhne lui sont offerts)");
+      if (!aAdmin) return;
       const versStundenloehne = async () => {
-        await klickText(page, "Stundenlöhne", { genau: true });
+        const nav = await naviZu(page, o, "VERWALTUNG", "Stundenlöhne");
+        o.mesure("navigation_stundenloehne", nav);
+        if (!nav.ok) await klickText(page, "Stundenlöhne", { genau: true });
         let pret = false;
         for (let i = 0; i < 12 && !pret; i++) {
           await o.attendre(800);
@@ -225,25 +245,38 @@ export const probe = {
         const grundlohnLisible = Number.isFinite(grundlohn) && grundlohn > 0;
         o.ok(grundlohnLisible,
           `${MA_SANS_BAREME} : le Grundlohn (colonne Std.) est posé et lisible — sans lui l'app n'affiche aucun héritage, et la décomposition n'est pas jugeable (lu: "${releve.std}")`);
-        const toutesSansOverride = treize.every((c) => c.valeur === "");
-        o.ok(toutesSansOverride,
-          `${MA_SANS_BAREME} : aucun taux explicite sur aucun des 13 codes (témoin d'héritage pur, lu: ${JSON.stringify(treize.map((c) => c.valeur))})`);
+        // 03.09.2026 (soir · correcteur R01, K-1569) — LES DEUX ROUGES DE
+        // CETTE SONDE N'EN FAISAIENT QU'UN, ET AUCUN N'ÉTAIT DE L'APP.
+        // (a) le témoin porte « 1 » sur le 2e des 13 codes (150 SA) : une
+        //     SALISSURE laissée sur une cellule réelle par une sonde voisine
+        //     qui écrit là (lohn-bord-taux-virgule, même témoin, même code) ;
+        // (b) « title illisible : "150 SA" » en est la CONSÉQUENCE MÉCANIQUE :
+        //     src/legacy/App.jsx l.6744-6749 ne rend la décomposition
+        //     `X € ± Y € = Z €/h` que pour une cellule HÉRITÉE (`erbt != null`,
+        //     donc `L[f]` vide) ; une cellule REMPLIE est le taux final
+        //     (« es IST der Endsatz ») et son title vaut le libellé de la
+        //     fonction. La sonde exigeait donc une décomposition sur une
+        //     cellule qu'elle venait elle-même de lire non-vide.
+        // Le jugement est sorti du navigateur (../_lohn-urteil.mjs) pour être
+        // prouvé en banc : la cohérence se juge sur les cellules HÉRITÉES,
+        // les cellules explicites sont NOMMÉES comme salissures de témoin.
+        const verdictKatalog = jugeKatalogTemoin(
+          treize, grundlohn, FUNKTIONS_KATALOG.map((f) => `${f.code} ${f.kuerzel}`),
+        );
+        o.mesure("katalog_verdict_temoin", verdictKatalog);
+        o.ok(verdictKatalog.temoinPur,
+          `${MA_SANS_BAREME} : aucun taux explicite sur aucun des 13 codes (témoin d'héritage pur ; toute valeur ici est une SALISSURE d'instrument à rendre au sol, jamais un défaut de l'app — salies: ${JSON.stringify(verdictKatalog.salies)})`);
         if (grundlohnLisible) {
-          const coherent = treize.map((c) => {
-            const m = String(c.title || "").match(/([\d,]+)\s*€\s*([+−])\s*([\d,]+)\s*€\s*=\s*([\d,]+)\s*€\/h/);
-            if (!m) return { code: c.code, ok: false, motif: `title illisible: "${c.title}"` };
-            const base = Number(m[1].replace(",", "."));
-            const signe = m[2] === "−" ? -1 : 1;
-            const zu = Number(m[3].replace(",", "."));
-            const total = Number(m[4].replace(",", "."));
-            const attendu = Math.round((base + signe * zu) * 100) / 100;
-            const placeholderNum = Number(String(c.placeholder).replace(",", "."));
-            const ok = base === grundlohn && attendu === total && placeholderNum === total;
-            return { code: c.code, ok, base, zu: signe * zu, total, placeholder: c.placeholder };
-          });
-          o.mesure("coherence_calcul_13_codes", coherent);
-          o.ok(coherent.every((c) => c.ok),
-            `SON EFFET SUR LA PAIE, pour les 13 codes : Grundlohn ± Zusatz = placeholder, cohérent partout (échecs: ${JSON.stringify(coherent.filter((c) => !c.ok))})`);
+          o.mesure("coherence_calcul_13_codes", verdictKatalog.juges);
+          o.ok(verdictKatalog.arithmetiqueOk,
+            `SON EFFET SUR LA PAIE, sur les codes HÉRITÉS : Grundlohn ± Zusatz = placeholder, cohérent partout (échecs: ${JSON.stringify(verdictKatalog.echecs)})`);
+          // L'app tient sa parole aussi sur les cellules explicites : le title
+          // y vaut le libellé de la fonction. On le vérifie au lieu de crier.
+          const titresExplicites = verdictKatalog.juges.filter((j) => j.genre === "explicite");
+          if (titresExplicites.length) {
+            o.ok(titresExplicites.every((j) => j.titleConforme),
+              `sur une cellule REMPLIE, l'app rend le libellé de la fonction dans le title, comme promis (lu: ${JSON.stringify(titresExplicites)})`);
+          }
         }
       }
 

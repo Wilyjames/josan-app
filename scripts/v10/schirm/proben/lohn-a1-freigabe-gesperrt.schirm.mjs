@@ -104,6 +104,7 @@
 // ============================================================
 import { klickText, menueBereit } from "../../gemeinsam.mjs";
 import { monatMitZeileSuchen, monatFehlschlagSatz } from "../lohn-monat-suchen.mjs";
+import { planFreigabeProbe, jugeRefusFreigabe } from "./_lohn-urteil.mjs";
 
 const CANDIDAT = "P-R01-WERKSTUDENT";
 const TYP_CIBLE = "Arbeitserlaubnis";
@@ -542,26 +543,49 @@ export const probe = {
         o.ok(etatDepart !== null,
           `la ligne de ${CANDIDAT} existe et sa case « abgerechnet » est LISIBLE avant le clic (lu: ${JSON.stringify(ligneAvant)})`);
 
-        if (etatDepart !== null) {
+        // 03.09.2026 (soir · correcteur R01, K-1545) — LE VERROU A UN SENS,
+        // ET LA SONDE LE JOUAIT À L'ENVERS. Le blocage documentaire interdit
+        // d'ACCORDER la Freigabe (décoché → coché) ; il n'a jamais prétendu
+        // interdire de la RETIRER — un mois déjà réglé se révoque toujours.
+        // Trouvée COCHÉE (dirt d'une volée antérieure, prouvé par le banc
+        // messung-r01-k1545), la case était donc DÉCOCHÉE par le clic, et
+        // l'app avait raison de laisser passer : pas de toast, pas de refus.
+        // Les trois rouges du lauf de 23h07 sont cette erreur de sens.
+        // On ramène donc la case au sol AVANT de mesurer, et on mesure le
+        // refus dans le seul sens qui soit verrouillé. Jugement : ../_lohn-urteil.mjs.
+        const plan = planFreigabeProbe(etatDepart);
+        o.mesure("plan_freigabe", plan);
+        if (plan.lisible) {
+          if (plan.normaliserAvantBlocage) {
+            await cliquerCase(page, CANDIDAT);
+            await o.attendre(500);
+            const remis = await lireLigneEtCase(page, CANDIDAT);
+            o.mesure("case_abgerechnet_normalisee", remis);
+            o.ok(!!remis && remis.checked === false,
+              "RETIRER la Freigabe reste permis, verrou ou pas — la case est ramenée au sol (décochée)"
+              + ` avant que le refus ne soit mesuré (lu: ${JSON.stringify(remis)})`);
+          }
+          const avantClic = plan.sensMesure.depuis; // toujours false : le sens verrouillé
           const cliqueOk = await cliquerCase(page, CANDIDAT);
           o.ok(cliqueOk, "la case « abgerechnet » est cliquée pendant que le document est bloqué");
           await o.attendre(500);
           const ligneApres = await lireLigneEtCase(page, CANDIDAT);
           o.mesure("case_abgerechnet_apres_clic_bloque", ligneApres);
-          // LE REFUS SE JUGE CONTRE L'ÉTAT LU JUSTE AVANT, jamais contre une
-          // valeur espérée : un document bloqué n'a pas à CHANGER la case,
-          // quelle que soit la case où on la trouve.
-          o.ok(!!ligneApres && ligneApres.checked === etatDepart,
-            `LA CASE NE BOUGE PAS — LE REFUS EST RÉEL, PAS SEULEMENT UN TEXTE ROUGE`
-            + ` (état de départ: ${etatDepart}, lu après le clic: ${JSON.stringify(ligneApres)})`);
           const toast = await dernierToast(page);
           o.mesure("toast_refus", toast);
+          const verdict = jugeRefusFreigabe({
+            avantClic,
+            apresClic: ligneApres ? ligneApres.checked : null,
+            toast, aufDeutsch, candidat: CANDIDAT, typDok: TYP_CIBLE,
+          });
+          o.mesure("verdict_refus", verdict);
+          o.ok(verdict.refusReel,
+            `LA CASE NE BOUGE PAS — LE REFUS EST RÉEL, PAS SEULEMENT UN TEXTE ROUGE`
+            + ` (sens mesuré: ${avantClic} → ${plan.sensMesure.vers}, lu après le clic: ${JSON.stringify(ligneApres)})`);
           // Ce qui vaut dans les six langues : la classe d'erreur, le NOM de
           // l'homme et le NOM du document (une donnée, jamais traduite). Le mot
           // allemand « gesperrt » n'est exigé que sur un écran allemand.
-          o.ok(!!toast && /err/.test(toast.classe)
-            && toast.texte.includes(CANDIDAT) && toast.texte.includes(TYP_CIBLE)
-            && (!aufDeutsch || toast.texte.includes("gesperrt")),
+          o.ok(verdict.refusNomme,
             `LE TOAST DE REFUS NOMME ${CANDIDAT} ET ${TYP_CIBLE} (langue de l'écran: ${JSON.stringify(sprache)}, lu: ${JSON.stringify(toast)})`);
         }
         await page.screenshot({ path: "v10-r01-a1-freigabe-03-refus-abgerechnet.jpeg", type: "jpeg", quality: 70 });
@@ -621,14 +645,25 @@ export const probe = {
         // la case CHANGE d'état une fois le document valide ; ce n'est pas
         // qu'elle atterrisse sur `true`, ce qui ne serait vrai que si on avait
         // le droit de présumer d'où elle part.
-        const attendu = etatDepart === null ? null : !etatDepart;
+        // 03.09.2026 (soir · K-1545) — LE POINT DE DÉPART DE CE CLIC N'EST
+        // PLUS `etatDepart` MAIS LE SOL. Depuis la réparation ci-dessus, la
+        // case est laissée DÉCOCHÉE par la mesure du refus (normalisée si
+        // elle avait été trouvée cochée, puis non bougée par le refus). Le
+        // clic qui suit accorde donc la Freigabe : false → true, le sens
+        // même que le verrou interdisait il y a un instant. Juger contre
+        // `!etatDepart` faisait attendre `false` d'une case déjà à `false`,
+        // et rendait ROUGE le geste qui réussissait.
+        const avantDeblocage = await lireLigneEtCase(page, CANDIDAT);
+        o.mesure("case_abgerechnet_avant_deblocage", avantDeblocage);
+        const attendu = avantDeblocage && typeof avantDeblocage.checked === "boolean"
+          ? !avantDeblocage.checked : null;
         await cliquerCase(page, CANDIDAT);
         await o.attendre(500);
         try {
           const bascule = await lireLigneEtCase(page, CANDIDAT);
           o.mesure("case_abgerechnet_apres_deblocage", bascule);
           o.ok(!!bascule && (attendu === null || bascule.checked === attendu),
-            `UNE FOIS LE DOCUMENT VALIDE, LE CLIC PASSE : la case bascule de ${etatDepart} à ${attendu}`
+            `UNE FOIS LE DOCUMENT VALIDE, LE CLIC PASSE : la case bascule de ${avantDeblocage && avantDeblocage.checked} à ${attendu}`
             + ` (lu: ${JSON.stringify(bascule)})`);
         } finally {
           // SOL RENDU À L'ÉTAT TROUVÉ, par clics COMPTÉS et non par un toggle

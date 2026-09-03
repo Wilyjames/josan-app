@@ -99,6 +99,9 @@ import { anmeldenImFenster, coffreVorhanden } from "../oeil/anmeldung-im-fenster
 // K-1761 §3 : le verdict d'un lauf qui n'a pas tout mesure — fonction pure,
 // donc JOUABLE par un banc (schirm.mjs, lui, ouvre Chrome a l'import).
 import { laufVerdikt } from "./verdikt.mjs";
+// K-1883 : la resolution des captures est CELLE du pilote, jamais une
+// copie — voir le bloc « K-1883 » dans la boucle des sondes.
+import { bildPfad } from "../fahrer.mjs";
 
 // K-0395 : 90 s — au-dessus des 46-50 s mesures sous charge, et tres en dessous
 // du plafond que l'appelant nous donne (schirmPlafondMin, logik.mjs : il compte
@@ -657,6 +660,34 @@ try {
     });
     page.on("pageerror", (e) => ligne.console_erreurs.push(String(e).slice(0, 200)));
     await page.setViewport({ width: 1280, height: 900 });
+    // ============================================================
+    //  04.09.2026 — K-1883 · LES CAPTURES DES SONDES NE TOMBENT PLUS A LA
+    //  RACINE DU DEPOT, ET AUCUNE SONDE N'A ETE TOUCHEE POUR CELA.
+    //
+    //  Le konstat nommait `bild()` (fahrer.mjs) comme cause ; c'en etait
+    //  UNE. L'autre est ici : vingt-quatre sondes SCHIRM appellent
+    //  `page.screenshot({ path: "v10-r01-…jpeg" })` en DIRECT, avec un nom
+    //  NU — qui se resout sur le repertoire courant, donc la racine.
+    //  Mesure de ce matin : un lauf P5 complet (45 sondes) a REECRIT une
+    //  trentaine de .jpeg a la racine.
+    //
+    //  On ne reecrit pas vingt-quatre sondes a 01 h — ce serait le
+    //  changement en aveugle que la ronde 4 a paye trois fois. Le CADRE,
+    //  qui fabrique la page, pose la resolution UNE fois, pour toutes :
+    //  un `path` NU part sous docs/AUTOPILOT/V10/BILDER/<AAAA-MM-JJ>/, un
+    //  `path` deja construit (absolu, ou portant un separateur) est rendu
+    //  intact. La regle est CELLE DE `bildPfad` (scripts/v10/fahrer.mjs),
+    //  importee et non recopiee : une regle ecrite deux fois finit par
+    //  diverger, et c'est le meme fait pour les deux producteurs.
+    // ============================================================
+    const schuss = page.screenshot.bind(page);
+    page.screenshot = (opts, ...rest) => (opts && typeof opts.path === "string" && opts.path)
+      ? (() => {
+        const ziel = bildPfad(opts.path);
+        try { mkdirSync(dirname(ziel), { recursive: true }); } catch { /* deja la, ou le disque parlera */ }
+        return schuss({ ...opts, path: ziel }, ...rest);
+      })()
+      : schuss(opts, ...rest);
 
     const o = {
       base: BASE,

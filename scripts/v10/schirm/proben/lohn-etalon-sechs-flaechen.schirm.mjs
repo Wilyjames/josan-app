@@ -101,6 +101,7 @@ import { klickText } from "../../gemeinsam.mjs";
 // ligne au caractère près : elle reste seule sur son import.
 import { monatSuchenNachLabel } from "../lohn-monat-suchen.mjs";
 import { monatFehlschlagSatz } from "../lohn-monat-suchen.mjs";
+import { jugeEtalonZeile } from "./_lohn-urteil.mjs";
 
 // 03.09.2026 — LE MOIS DE L'ÉTALON, UN SEUL GESTE POUR LES QUATRE SURFACES QUI
 // LISENT SOUS UNE BARRE DE MOIS. Il vit ici et non dans l'outil partagé : c'est
@@ -506,8 +507,23 @@ export const probe = {
         if (!aufExport.trouve) {
           o.mesure("t14ma_b_non_mesure", "mois de l'étalon non atteint — la ligne T14-MA-B n'a pas été relue (elle n'existe que dans le mois où TEST 48 a travaillé)");
         } else {
-          o.ok(Array.isArray(etatRestaure) && etatRestaure[3] === "0,00 €",
-            `T14-MA-B, sans Grundlohn actif (« sol rendu » par TEST 48), porte Grundlohn 0,00 € en ${aufExport.mois} — aucune Lohnart n'est donc recalculée ici ; la preuve d'écran de n°230 reste celle, déjà tenue, de TEST 48 — lu ${JSON.stringify(etatRestaure)}`);
+          // 03.09.2026 (soir · correcteur R01, K-1393) — ON NE GRAVE PLUS UN
+          // EURO SUR UN HOMME VIVANT. Cette assertion exigeait
+          // `Grundlohn === "0,00 €"`, phrase héritée du 27.08 quand TEST 48
+          // venait d'effacer le taux de T14-MA-B. Le 03.09 l'écran lit
+          // 270,00 € : un taux a été reposé sur ce Mitarbeiter RÉEL entre
+          // deux ticks, et 18 €/h × 15 h = 270,00 € est le calcul JUSTE
+          // (banc messung-r01-k1393, it ①). L'app n'a pas bronché ; c'est la
+          // sonde qui avait figé une donnée. Ce qui reste vrai pour toujours
+          // et se mesure à la place : l'IDENTITÉ des surfaces
+          // (Brutto = Grundlohn + Zuschläge + Abwesenheiten bezahlt,
+          // logic.js l.335 ; Auszahlung = Brutto − Abzüge) et la RÈGLE du
+          // trou (un Grundlohn à 0,00 € est licite mais jamais MUET —
+          // `ohneSatz` le nomme). Jugement : ../_lohn-urteil.mjs.
+          const etalonT14 = jugeEtalonZeile(etatRestaure);
+          o.mesure("t14ma_b_identite", etalonT14);
+          o.ok(etalonT14.ok,
+            `T14-MA-B en ${aufExport.mois} : l'IDENTITÉ des six surfaces tient, et un Grundlohn à zéro y serait NOMMÉ (« ohne Satz ») au lieu d'être muet — ${etalonT14.motif}`);
         }
       } finally {
         await chercheSuche(page, "");

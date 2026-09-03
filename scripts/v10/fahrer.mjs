@@ -43,7 +43,9 @@
 //    en chemin relatif (K-0997).
 // ============================================================
 import puppeteer from "puppeteer-core";
-import { isAbsolute, join } from "node:path";
+import { isAbsolute, join, dirname } from "node:path";
+import { mkdirSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
 import { chromePfad, profilPfad, menueBereit } from "./gemeinsam.mjs";
 import { nimmWennFrei, gib } from "./moteur/schleuse.mjs";
@@ -290,7 +292,59 @@ export async function klick(txt, { genau = false, p = page } = {}) {
  *  pour vide, et la sonde criait une regression inexistante). */
 export const text = (p = page) => dieSeite(p, "text").evaluate(() => document.body.innerText);
 
-export const bild = (datei, p = page) => dieSeite(p, "bild").screenshot({ path: datei, type: "jpeg", quality: 70 });
+// ============================================================
+//  04.09.2026 — K-1883 · LES PREUVES D'ECRAN TOMBAIENT A LA RACINE DU
+//  DEPOT, ET LE PILOTE EN ETAIT LA CAUSE, PAS L'INDISCIPLINE DES SONDES.
+//
+//  LE FAIT MESURE : 750 fichiers .jpeg (83 Mo) a la racine de
+//  C:/Users/wilfr/josan-app, dont des dizaines REECRITS a chaque ronde —
+//  autant de « M » binaires dans `git status`, qui noient les vrais
+//  fichiers touches. LA CAUSE : cette ligne prenait `datei` TEL QUEL, et
+//  une trentaine de sondes lui passent un nom NU (« v10-r01-a13-trace.jpeg »).
+//  Un nom nu se resout sur le repertoire courant : la racine.
+//
+//  LA REPARATION, QUI NE CASSE AUCUNE SONDE. Le nom NU — et lui seul —
+//  se resout desormais sous docs/AUTOPILOT/V10/BILDER/<AAAA-MM-JJ>/. Un
+//  appelant qui donne DEJA un chemin (absolu, ou portant un separateur —
+//  les sondes qui ecrivent sous PREUVES/<date>/ le font a la main) garde
+//  exactement ce qu'il a demande : on ne deplace pas ce qui etait deja
+//  range. Le dossier du jour se cree a la volee ; sans lui, puppeteer
+//  jetterait ENOENT et une sonde saine rougirait pour un dossier absent.
+//
+//  ET LA DATE EST CELLE DU JOUR, EN HEURE LOCALE. `toISOString()` rend
+//  l'UTC : entre 00 h et 02 h en CEST, les preuves d'une ronde de nuit
+//  seraient rangees sous la VEILLE, dans un dossier different de celui du
+//  reste de la meme ronde. C'est exactement la faute que K-1884 vient de
+//  payer sur les dates des bancs ; on ne la refait pas ici.
+//
+//  LE DOSSIER N'EST PAS SUIVI PAR GIT (.gitignore) : une preuve d'ecran
+//  est un artefact de mesure, pas du patrimoine. Ce que le depot garde,
+//  c'est le SCRIPT rejouable qui la refabrique (KONZEPT-V10 §4.1), et le
+//  rapport JSON qui la cite.
+// ============================================================
+// La racine du depot se calcule depuis CE fichier (scripts/v10/fahrer.mjs),
+// jamais depuis le cwd — c'est le cwd qui a fabrique le defaut.
+const REPO = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const BILDER = join(REPO, "docs", "AUTOPILOT", "V10", "BILDER");
+const heuteOrdner = () => {
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+};
+/** Ou la capture doit vraiment s'ecrire. Pure, et exportee pour qu'un banc
+ *  l'atteigne sans lancer ni navigateur ni ecran. */
+export function bildPfad(datei, heute = heuteOrdner()) {
+  const nom = String(datei || "");
+  if (!nom) return nom;
+  if (isAbsolute(nom) || /[\\/]/.test(nom)) return nom;
+  return join(BILDER, heute, nom);
+}
+export const bild = (datei, p = page) => {
+  const ziel = bildPfad(datei);
+  try { mkdirSync(dirname(ziel), { recursive: true }); }
+  catch { /* le dossier existe deja, ou le disque parlera au screenshot */ }
+  return dieSeite(p, "bild").screenshot({ path: ziel, type: "jpeg", quality: 70 });
+};
 
 /** Le sol rendu du navigateur : a appeler a la fin du tick.
  *

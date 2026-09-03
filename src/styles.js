@@ -8,7 +8,7 @@ export const C={
   prim:"#B0893C", primSoft:"#D4BC85", primPale:"#F4EBD6", primDeep:"#8F7434",
   sky:"#E4D3A6", skyPale:"#F7F1E3",
   paper:"#FAF8F4", card:"#FFFFFF", line:"#EAE5DB", lineSoft:"#F1ECE2",
-  slate:"#72767E", slate2:"#9AA0A8", muted:"#72767E",
+  slate:"#5F656F", slate2:"#9AA0A8", muted:"#5F656F", /* 04.09 : 4,05:1 sur crème (R01 Lohn-Monat, sonde a9) -> ≥5:1 */
   green:"#3E7A4C", greenSoft:"#EAF2EB", red:"#A2332F", redSoft:"#F7E9E7",
   amber:"#B06A22", amberSoft:"#F8EFE3", blue:"#3C6598", lilac:"#5B3E7A", lilacSoft:"#F0EBF7"
 };
@@ -116,7 +116,7 @@ textarea.inp{resize:vertical}
 .lg-form{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 22px;background:${C.paper}}
 .lg-card{background:#fff;border:1px solid ${C.line};border-radius:22px;box-shadow:var(--sh2);padding:26px;width:100%;max-width:420px}
 .seg{display:flex;flex-wrap:wrap;gap:2px;background:${C.lineSoft};border-radius:12px;padding:4px;margin-bottom:16px}
-.seg button{flex:1 1 auto;min-width:max-content;border:none;background:transparent;padding:11px 10px;border-radius:9px;font-weight:800;font-size:var(--fs-md);color:${C.slate};white-space:nowrap}
+.seg button{flex:1 1 auto;min-width:max-content;min-height:44px;border:none;background:transparent;padding:11px 10px;border-radius:9px;font-weight:800;font-size:var(--fs-md);color:${C.slate};white-space:nowrap}
 .seg button.on{background:${C.shell};color:#fff;box-shadow:var(--sh)}
 .lg-div{height:1px;background:${C.line};margin:18px 0 14px}
 .lg-src{display:flex;gap:10px}
@@ -1683,7 +1683,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .sec-n{background:transparent;color:#8F6E2C;font-weight:700;font-size:var(--fs-xl);box-shadow:none;border-radius:0}
 .sec-t{color:#1A2738;text-transform:none;letter-spacing:.01em;font-size:var(--fs-lg);font-weight:600;text-shadow:none}
 .sec-act .linkbtn{color:#8F6E2C}
-.sec-sub{color:#72767E}
+.sec-sub{color:#5F656F}
 [data-theme=dark] .sec-h{background:linear-gradient(180deg,#1E2836,#18212D);border-bottom:1px solid #2A3543}
 [data-theme=dark] .sec-h:after{background:#D8B978;opacity:.9}
 [data-theme=dark] .sec-n{color:#E4C98D}
@@ -1703,7 +1703,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 
 /* ===== V24 · Wochenplan « Atelier » — cartes calmes à liseré + équipe en pastilles ===== */
 .wm-kw{font-weight:600;font-size:var(--fs-2xl);color:#1A2738;letter-spacing:0}
-.wm-range{color:#72767E}
+.wm-range{color:#5F656F}
 .wm-scroll{border-radius:0}
 .wm-grid{gap:14px}
 .wm-col{background:transparent;border:none;border-radius:0;padding:0;gap:12px;min-height:0}
@@ -1752,12 +1752,12 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .wm-ci b{font-size:var(--fs-xs);font-weight:600;color:#1A2738;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wm-ci em{font-size:var(--fs-3xs);font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#9AA0A8;font-style:normal}
 .wm-car{margin-left:auto;font-size:var(--fs-sm);flex:0 0 auto}
-.wm-more{font-size:var(--fs-xxs);font-weight:700;color:#72767E;padding-left:2px}
+.wm-more{font-size:var(--fs-xxs);font-weight:700;color:#5F656F;padding-left:2px}
 .wm-foot{display:flex;align-items:center;gap:9px;margin-top:auto;padding-top:9px;border-top:1px solid #F0EBE0;flex-shrink:0}
 .wm-ticks{display:flex;gap:4px}
 .wm-tick{font-size:var(--fs-3xs);font-weight:800;letter-spacing:.05em;color:#9AA0A8;border:1px solid #EAE5DB;border-radius:5px;padding:2px 5px;background:#FCFAF6}
 .wm-tick.on{color:#3E7A4C;border-color:#BBD8BD;background:#EAF2EB}
-.wm-conf{margin-left:auto;font-size:var(--fs-xxs);font-weight:700;color:#72767E}
+.wm-conf{margin-left:auto;font-size:var(--fs-xxs);font-weight:700;color:#5F656F}
 .wm-conf.done{color:#3E7A4C}
 .wm-warn{color:#B06A22;font-size:var(--fs-sm);flex:0 0 auto;margin-left:1px}
 /* Emplacement vide raffiné */
@@ -2612,7 +2612,7 @@ td.red,td.red b{color:${C.red}}
 .stk .st-period .seg{margin-bottom:0;flex:0 1 auto}
 .stk .st-nav{display:flex;align-items:center;gap:8px}
 .stk .st-nav>b{min-width:118px;text-align:center;font-size:var(--fs-md);font-variant-numeric:tabular-nums}
-.stk .st-nav button{border:1.5px solid ${C.line};background:#fff;color:${C.ink};width:34px;height:34px;border-radius:10px;font-weight:900;font-size:var(--fs-xl)}
+.stk .st-nav button{border:1.5px solid ${C.line};background:#fff;color:${C.ink};width:44px;height:44px;border-radius:10px;font-weight:900;font-size:var(--fs-xl)}
 .stk .st-nav button:hover{border-color:${C.prim};color:${C.prim}}
 .stk .st-nav .st-heute{width:auto;padding:0 12px;font-size:var(--fs-sm)}
 .stk .st-sortl{font-size:var(--fs-xs);color:${C.slate};font-weight:700;display:flex;flex-direction:column;gap:3px}
@@ -2862,11 +2862,11 @@ td.red,td.red b{color:${C.red}}
 /* -- 6. Barre supérieure Dispo : padding mobile réel (récupère ~52px sur 360px) -- */
 @media(max-width:820px){.mainbar{padding:12px 14px}}
 
-/* ---- Cibles tactiles ≥40px sur téléphone (actions fréquentes au doigt) ---- */
+/* ---- Cibles tactiles ≥44px sur téléphone (loi du pouce ; 40 -> 44 le 04.09.2026, K-1844 mesuré par sonde) ---- */
 
 /* 7. MaPlan : présence + actions LN / Ist / Route */
 @media(max-width:900px){
- .anw{min-height:40px;display:inline-flex;align-items:center;justify-content:center;padding:8px 12px}
+ .anw{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:8px 12px}
  .mc-actions .linkbtn,.mc-ln .linkbtn{min-height:40px;display:inline-flex;align-items:center;padding:8px 6px}
 }
 
@@ -2885,7 +2885,7 @@ td.red,td.red b{color:${C.red}}
  .pkx-row{grid-template-columns:1fr;gap:8px;padding:12px 2px}
  .pkx-zeit{white-space:normal}
  .pkx-ist{width:100%;justify-content:flex-start}
- .pkx-ist .inp.mini{flex:1 1 0;max-width:110px;min-height:40px}
+ .pkx-ist .inp.mini{flex:1 1 0;max-width:110px;min-height:44px}
  .pkx-actions{justify-content:stretch}
  .pkx-actions .btn-ghost{flex:1 1 auto;min-height:42px}
  .pkx-bilanz{gap:4px 10px;font-size:var(--fs-sm)}
@@ -3846,4 +3846,13 @@ td.red,td.red b{color:${C.red}}
      question de doctrine, posée en Q22 (Q21 porte le tableau, celle-ci
      porte la case), et non un min-height à poser au jugé. */
 }
+
+/* 04.09.2026 (00 h 30), session — loi du pouce sur les boutons d'envoi du Lohn (R01, sonde lohn-ecran-oeil : 28 px de haut) */
+@media(max-width:820px){ .off-btn{min-height:44px;display:inline-flex;align-items:center;padding:10px 14px} }
+
+/* 04.09.2026 (00 h 40), session — R07 (K-1843) : la colonne des noms de la matrice des documents reste lisible quand la grille est poussee (sticky, fond opaque, les deux themes). */
+.table-scroll .tbl td.b:first-child,.table-scroll .tbl th:first-child{position:sticky;left:0;z-index:1;background:#fff}
+[data-theme=dark] .table-scroll .tbl td.b:first-child,[data-theme=dark] .table-scroll .tbl th:first-child{background:#1B222D}
+/* 04.09.2026 (00 h 40), session — R01 (sonde a9-r01-lohn-monat-themen) : les surfaces creme (skyPale) gardaient leur creme en theme sombre ; chacune recoit son pendant sombre. */
+[data-theme=dark] .nc-item:hover,.nc-item:focus-visible{background:#1B222D}
 `;

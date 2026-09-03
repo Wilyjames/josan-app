@@ -299,10 +299,26 @@ export const probe = {
       //  le sol seulement quand tout s'était bien passé — c'est-à-dire
       //  exactement quand ce n'était pas nécessaire.
       // ============================================================
+      //  b) 03.09.2026 (soir · correcteur R01) — LE SOL SE REND, PUIS SE
+      //  RELIT, PUIS SE REPREND. Le résidu « 1 » trouvé ce soir sur
+      //  P-R01-GERING36 / code 150 (le témoin ET la cellule de cette sonde)
+      //  a fait rougir lohn-funktionen-katalog DEUX FOIS — K-1569 (a) « taux
+      //  explicite sur le 2e des 13 codes » et (b) « title illisible :
+      //  "150 SA" », qui n'est que la conséquence du premier. Un seul essai
+      //  de vidage ne suffit pas : sur ce champ contrôlé React, le re-rendu
+      //  peut reposer la valeur entre le Delete et le blur, et la sonde
+      //  repartait alors en laissant sa saisie derrière elle. On relit, et
+      //  on reprend UNE fois — puis, quoi qu'il arrive, l'assertion dit la
+      //  vérité sous son nom.
       let apresRestauration = { valeur: null, badInput: null, manque: "restauration non jouée" };
       try {
         await tippen(page, o, selecteur, "");
         apresRestauration = await lireCellule(page, MA, CODE, SEC_MUSTER);
+        if (apresRestauration.valeur !== SOL) {
+          o.mesure("restauration_second_essai_depuis", apresRestauration.valeur);
+          await tippen(page, o, selecteur, "");
+          apresRestauration = await lireCellule(page, MA, CODE, SEC_MUSTER);
+        }
       } catch (e) {
         // Un catch qui AVALE serait pire que le défaut : l'échec du sol
         // rendu est le fait le plus grave que cette sonde puisse mesurer.

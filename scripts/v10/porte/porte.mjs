@@ -175,16 +175,24 @@
 //  Aucune de ces gardes ne s'appelle d'ici : elles vivent dans la suite,
 //  et P2 les joue toutes.
 // ============================================================
-import { spawnSync, spawn } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import { writeFileSync, readFileSync, mkdirSync, existsSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { join, dirname, isAbsolute } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
 const DEPLOY = process.argv.includes("--deploy");
 
-const rapport = { joue_le: new Date().toISOString(), mode: DEPLOY ? "DEPLOY" : "CONTROLE", etapes: [], verdict: "VERTE" };
+// 04.09 (K-1874/K-1877) — BOUCLE FERMEE CASSEE ICI. `p4_boden` n'avait qu'un
+// seul site d'ecriture, DANS la marche P4 : une Porte morte en P2 ecrivait un
+// rapport sans la clef, un banc du tronc lisait ce rapport, rougissait, tuait
+// P2 au lauf suivant — donc P4 n'etait plus jamais atteinte, donc la clef
+// n'etait plus jamais ecrite. La Porte ne pouvait plus redevenir verte par
+// elle-meme, sans une ligne d'application en cause. Le rapport DIT desormais
+// toujours l'etat de son sol : « pas atteinte » est un fait, pas un trou.
+const rapport = { joue_le: new Date().toISOString(), mode: DEPLOY ? "DEPLOY" : "CONTROLE", etapes: [], verdict: "VERTE",
+  p4_boden: { eigen: false, grund: "P4 pas atteinte a ce lauf (marche anterieure rouge, ou marche sautee) — aucun sol n'a ete pris" } };
 
 /** Une marche SAUTEE porte son motif au rapport et a l'ecran, comme un
  *  refus (regle du 09.08). Sauter en silence, ce serait retirer une
@@ -247,9 +255,14 @@ const KOLLISION = /ENOENT|no such file or directory|EBUSY|EPERM.*open|UNKNOWN.*o
 //  la reprise reste UNE, un vrai defaut echoue toujours deux fois, et
 //  elle s'ECRIT au rapport en nommant les fichiers qui ont bouge.
 // ============================================================
-// 03.09 (13 h, n436) : `solNehmen`/`lebtNoch` remplacent l'appel direct a
-// `bodenBesetzt` — repondre en HTTP n'est pas un titre de propriete.
-const { abdruck, gewandert, solNehmen, lebtNoch, roteBancs, startetProzess, kopfUndSchwanz } = await import("./baumbewegung.mjs");
+// 03.09 (13 h, n436) : `solNehmen`/`lebtNoch` remplacaient ici l'appel
+// direct a `bodenBesetzt` — repondre en HTTP n'est pas un titre de
+// propriete. 04.09 (K-1803) : la Porte ne prend plus de sol du tout et
+// n'importe donc plus ces deux faits ; ils vivent toujours dans
+// baumbewegung.mjs, mesures et tenus par un banc, et c'est l'Œil qui les
+// importe maintenant (oeil.mjs, `prendreLeSol`). Une importation qu'on
+// n'utilise plus se retire : elle ferait croire a un geste qui n'existe pas.
+const { abdruck, gewandert, roteBancs, startetProzess, kopfUndSchwanz } = await import("./baumbewegung.mjs");
 const OHNE_GIT = "git n'a pas repondu : impossible de dire si l'arbre a bouge — on rejoue plutot que de bloquer";
 
 // ============================================================
@@ -807,6 +820,14 @@ const uiBeruehrt = geaendert.alles || geaendert.dateien.some((f) => f.startsWith
 //  n436 (K-1405), SECONDE MOITIE — LE SOL DE P4 ETAIT CELUI DE TOUT LE
 //  MONDE, ET IL MOURAIT SOUS LA MARCHE.
 //
+//  >>> CE BLOC EST DE L'HISTOIRE DEPUIS K-1803 (04.09). Le geste qu'il
+//  >>> decrit — la Porte prend le sol de P4 — A ETE RETIRE ; la raison,
+//  >>> mesuree, est au bloc « K-1803 » quelques lignes plus bas. On garde
+//  >>> le recit parce qu'il porte la lecon de n436, qui reste vraie ; on
+//  >>> ne garde plus le geste, parce que sa premisse (« l'Œil le trouve
+//  >>> debout, le reutilise ») est morte avec K-1741. Lire ce qui suit
+//  >>> comme ce qui a ete, jamais comme ce que la Porte fait.
+//
 //  MESURE DU 02.09 : Porte --deploy de 14:17:33Z, P1/P2/P3 verts, P4
 //  l'Œil ROUGE exit 1 en 57 s, mort dans `page.goto`. Rejoue seul avec
 //  la commande IDENTIQUE, sans qu'une ligne de code bouge : VERT, exit 0.
@@ -859,38 +880,109 @@ const uiBeruehrt = geaendert.alles || geaendert.dateien.some((f) => f.startsWith
 //      Porte annoncer `eigen: true` sur le serveur d'AUTRUI — le fantome
 //      du 02.09 entier, et sans meme la reprise. Le sol n'est propre que
 //      si NOTRE processus vit encore quand le port repond.
-const P4_BODEN = "http://localhost:4173";
-const P4_PORT = 4173;
-async function bodenNehmen() {
-  const vite = join(repo, "node_modules", "vite", "bin", "vite.js");
-  if (!existsSync(vite) || !existsSync(join(repo, "dist", "index.html"))) {
-    const grund = `la Porte n'a pas pu monter son propre serveur (${!existsSync(vite) ? "vite absent" : "dist/ absent"}) — l'Œil montera le sien`;
-    console.log(`  (sol de P4 : ${grund})`);
-    return { eigen: false, grund };
-  }
-  const boden = await solNehmen({ port: P4_PORT, url: P4_BODEN,
-    starten: () => spawn(process.execPath, [vite, "preview", "--port", String(P4_PORT), "--strictPort"], { cwd: repo, stdio: "ignore" }) });
-  if (boden.eigen) console.log(`  (sol de P4 : PROPRE a la Porte — vite preview ${boden.pid} sur ${P4_BODEN}, tue apres P4)`);
-  else {
-    console.log(`  (sol de P4 : EMPRUNTE — ${boden.grund})`);
-    // Un lancer qui n'a pas abouti laisse quand meme un processus : on
-    // l'abat ici, sinon la Porte devient elle-meme le producteur du
-    // fantome qu'elle instruit (un vite orphelin sur 4173).
-    bodenLoslassen(boden);
-  }
-  return boden;
-}
-/** Sous Windows, tuer le node de vite laisse vivre ce qu'il a lance : on
- *  abat l'arbre par le pid, comme `waisenFaellen` le fait pour le budget.
- *  03.09 : on abat DES QU'un processus a ete lance — propre ou pas. Le
- *  `eigen` disait « le sol est a nous », jamais « personne n'a ete lance ». */
-function bodenLoslassen(boden) {
-  if (!boden || !boden.proc || !lebtNoch(boden.proc)) return;
+// ============================================================
+//  04.09.2026 — K-1803 · LA PORTE PAYAIT UN SERVEUR QUE PERSONNE NE
+//  PRENAIT PLUS. TOUT LE GESTE CI-DESSUS EST RETIRE, ET VOICI POURQUOI.
+//
+//  Tout ce qui precede a ete ecrit pour UN comportement de l'Œil : « il
+//  le trouve debout, LE REUTILISE ». Ce comportement n'existe PLUS depuis
+//  K-1741 (03.09, 18 h 39). Relu a la source ce matin, oeil.mjs
+//  `prendreLeSol` : `if (await bodenBesetzt(url, 1500)) return { eigen:
+//  false, grund: "un serveur repond deja sur … : il est a autrui …" }` —
+//  et la boucle passe au port SUIVANT (PORTS_CANDIDATS : 4173, puis vingt
+//  ports propres au pid). Un port pris n'est plus une aubaine pour l'Œil,
+//  c'est un port de moins.
+//
+//  CONSEQUENCE MESUREE AU RAPPORT DU 03.09 A 18:54:59Z, deux lignes du
+//  MEME lauf : `p4_boden: { eigen: true, port: 4173, pid: 12896 }` d'un
+//  cote, et la queue de P4 de l'autre : « OEIL: sol PROPRE — vite preview
+//  20148 sur http://localhost:4316 (le port habituel 4173 etait pris) ».
+//  DEUX `vite preview` pour UNE marche : celui de la Porte, servi a
+//  personne, et celui de l'Œil, qui portait toute la mesure. La Porte
+//  payait un spawn, jusqu'a 10 s d'attente HTTP et un taskkill /T /F —
+//  et, pire que le prix, elle CHASSAIT l'Œil de son port habituel.
+//
+//  LA FORME LA MOINS COUTEUSE, CHOISIE ET DITE : P4 NE PREND PLUS DE SOL
+//  DU TOUT. L'Œil monte le sien, comme il le fait deja, et il le fait
+//  MIEUX que la Porte ne le ferait pour lui (il choisit un port libre, il
+//  verifie que NOTRE processus vit encore quand le port repond, il l'abat
+//  dans son propre finally). L'autre forme envisagee — un seul serveur
+//  monte pour P4 ET P7 — ne vaut rien ici : P7 mesure la PRODUCTION
+//  (`schirm.mjs --produktion`, base https://josan-cockpit.de), elle n'a
+//  aucun usage d'un sol local ; et P5, le seul autre consommateur local,
+//  monte deja le sien (gemeinsam.mjs `serveurLocal`, qui reutilise un
+//  serveur debout s'il en trouve un). Un sol partage ne servirait donc
+//  qu'a une seule marche : ce serait le meme gaspillage sous un autre nom.
+//
+//  CE QUI N'EST PAS PERDU : la lecon de n436 ② (« repondre n'est un titre
+//  de propriete que si le repondeur est le notre ») vit toujours, mesuree
+//  et tenue par un banc, dans `solNehmen`/`portFrei`/`lebtNoch`
+//  (baumbewegung.mjs) — et l'Œil les IMPORTE. La Porte cesse d'en avoir
+//  un second usage, elle ne les efface pas.
+//
+//  LE CHAMP `p4_boden` RESTE AU RAPPORT : il dit desormais que la Porte
+//  n'a pris aucun sol et pourquoi. Un lecteur qui cherche le sol de la
+//  mesure le trouve dans le rapport de l'Œil (OEIL-LETZTER-LAUF.json,
+//  champ `base`), la ou il a toujours ete vrai.
+// ============================================================
+const P4_BODEN_GRUND = "P4 ne prend plus de sol (K-1803) : l'Œil monte le sien sur un port libre "
+  + "et l'abat dans son finally — le serveur que la Porte montait sur 4173 n'etait plus repris par personne depuis K-1741";
+
+// ============================================================
+//  04.09.2026 — K-1802 · P5 PARTAIT SANS PROFIL, DONC LA PORTE NE
+//  POUVAIT PLUS S'OUVRIR, QUEL QUE SOIT L'ETAT DU CODE.
+//
+//  LE FAIT, MESURE TROIS FOIS (K-1802 le 03.09 a 19 h, K-1834 a 21 h 40,
+//  K-1863 a 23 h 10, et vu au lauf reel K-1856) : `node
+//  scripts/v10/schirm/schirm.mjs --serveur` — sans `--profil`. schirm
+//  saute alors TOUTE sonde `braucht: "sitzung"` (30 sur 35) avec le motif
+//  « aucun --profil fourni » ; K-1761 §3 fait de tout lauf a sondes
+//  sautees un « OHNE MESSUNG » (exit 2) ; `etape` ne passe que sur 0.
+//  P5 etait donc ROUGE A CHAQUE LAUF DE CONTROLE, structurellement, et le
+//  --deploy de Wilfrid est tombe dessus.
+//
+//  LA REPARATION, ET POURQUOI ELLE NE PREND PAS LA SESSION DU MAITRE.
+//  P5 fabrique son couloir comme le couloir A (K-1787) :
+//  `profil-couloir.mjs PORTE-P5 --ohne-sitzung` rend un dossier de profil
+//  Chrome NEUF, sans porteur de session — donc le refresh_token du maitre
+//  de Wilfrid reste intact (K-1715 : une copie de session le tue par
+//  rotation Supabase). La session ne se copie pas, elle NAIT dans la
+//  fenetre : schirm voit un couloir dont la carte dit `sitzung_kopiert:
+//  false` et un coffre pose, ouvre alors une fenetre REELLE (K-1787 :
+//  headless ne lit pas le presse-papiers de Windows) et colle le coffre.
+//  P7 garde le profil MAITRE, lui : elle mesure la PRODUCTION, ou le
+//  coffre local n'a rien a coller.
+//
+//  ET SI LE COULOIR NE PEUT PAS SE FAIRE : on le DIT, on lance P5 quand
+//  meme sans profil, et P5 rendra « SANS MESURE » — nomme, jamais VERT,
+//  jamais un rouge anonyme. C'est la doctrine K-1713 : un instrument qui
+//  n'a rien regarde le dit ; il ne se tait pas, et il n'accuse pas l'app.
+// ============================================================
+const P5_COULOIR = "PORTE-P5";
+function p5Couloir() {
+  const outil = join(repo, "scripts", "v10", "oeil", "profil-couloir.mjs");
+  if (!existsSync(outil)) return { chemin: null, grund: `profil-couloir.mjs introuvable (${outil})` };
+  let r;
   try {
-    if (process.platform === "win32")
-      spawnSync("taskkill", ["/PID", String(boden.proc.pid), "/T", "/F"], { encoding: "utf8", shell: false, timeout: 30000 });
-    else boden.proc.kill("SIGTERM");
-  } catch (e) { console.log(`  (le serveur de P4 n'a pas pu etre abattu : ${String(e.message).slice(0, 90)})`); }
+    r = spawnSync(process.execPath, [outil, P5_COULOIR, "--ohne-sitzung"],
+      { cwd: repo, encoding: "utf8", shell: false, timeout: 180000 });
+  } catch (e) { return { chemin: null, grund: `profil-couloir.mjs n'a pas pu etre lance (${String(e.message).slice(0, 90)})` }; }
+  // stdout ne porte QUE le chemin (profil-couloir.mjs le promet en tete) ;
+  // avis, refus et motifs partent sur stderr. On prend la DERNIERE ligne
+  // non vide, jamais la premiere : une ligne de bruit en tete ne doit pas
+  // devenir un chemin de profil.
+  const lignes = String((r && r.stdout) || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  const chemin = lignes[lignes.length - 1] || "";
+  const fehler = String((r && r.stderr) || "").split(/\r?\n/).filter(Boolean).pop() || "";
+  if (r && r.status !== 0)
+    return { chemin: null, grund: `profil-couloir.mjs a rendu ${r.status}${fehler ? ` — ${fehler.slice(0, 160)}` : ""}` };
+  // K-0997 : un profil se donne en chemin ABSOLU, sinon Chrome le CREE
+  // sous le cwd et toutes les sondes « sitzung » sautent en silence.
+  if (!chemin || !isAbsolute(chemin))
+    return { chemin: null, grund: `profil-couloir.mjs n'a pas rendu de chemin absolu (« ${chemin.slice(0, 80)} »)` };
+  if (!existsSync(chemin))
+    return { chemin: null, grund: `le couloir annonce n'existe pas au disque (${chemin})` };
+  return { chemin };
 }
 
 const suite = [
@@ -918,22 +1010,31 @@ const suite = [
   async () => {
     if (!uiBeruehrt)
       return sautMitGrund("P4 l'Œil", "aucun fichier de src/ n'a change depuis le dernier lauf vert : le build est identique, la matrice visuelle ne peut rien apprendre");
-    // n436 : le sol de P4 est PRIS par la Porte quand il est libre, et
-    // l'emprunt vaut signature de collision quand il ne l'est pas.
-    const boden = await bodenNehmen();
-    rapport.p4_boden = boden.eigen ? { eigen: true, port: P4_PORT, pid: boden.pid } : { eigen: false, grund: boden.grund };
-    // 03.09 (13 h) : le `finally` ne joue PAS quand la Porte meurt sur un
-    // Ctrl+C. Sans ce filet, un vite preview survit sur 4173 et la Porte
-    // devient elle-meme le producteur du fantome n436 pour la marche
-    // suivante. `abgang` passe par `process.exit`, donc par `exit`.
-    const raeumen = () => bodenLoslassen(boden);
-    process.on("exit", raeumen);
-    try {
-      return etape("P4 l'Œil (matrice vs référentiel)", "node", ["scripts/v10/oeil/oeil.mjs", "--serveur"], {},
-        boden.eigen ? null : `sol de P4 EMPRUNTE — ${boden.grund} (n436)`);
-    } finally { bodenLoslassen(boden); process.off("exit", raeumen); }
+    // K-1803 : la Porte ne monte plus rien. L'Œil prend son sol, le
+    // nomme dans son propre rapport, et l'abat lui-meme.
+    rapport.p4_boden = { eigen: false, grund: P4_BODEN_GRUND };
+    console.log(`  (sol de P4 : AUCUN — ${P4_BODEN_GRUND})`);
+    return etape("P4 l'Œil (matrice vs référentiel)", "node", ["scripts/v10/oeil/oeil.mjs", "--serveur"]);
   },
-  () => { const ok = etape("P5 SCHIRM (ticket local)", "node", ["scripts/v10/schirm/schirm.mjs", "--serveur"], mitSchirmRapport(SCHIRM_P5)); schirmBefund("P5", SCHIRM_P5, "LOKAL"); return ok; },
+  () => {
+    // K-1802 : P5 partait SANS --profil. Voir `p5Couloir` ci-dessus.
+    const couloir = p5Couloir();
+    rapport.p5_profil = couloir.chemin
+      ? { couloir: P5_COULOIR, chemin: couloir.chemin, ohne_sitzung: true }
+      : { couloir: P5_COULOIR, chemin: null, grund: couloir.grund };
+    const args = ["scripts/v10/schirm/schirm.mjs", "--serveur"];
+    if (couloir.chemin) {
+      args.push("--profil", couloir.chemin);
+      console.log(`  (profil de P5 : couloir ${P5_COULOIR} SANS session copiee — ${couloir.chemin} ; le coffre connectera dans la fenetre, K-1787)`);
+    } else {
+      console.log(`  (profil de P5 : AUCUN — ${couloir.grund})`);
+      console.log("     Les 30 sondes d'ecran authentifie seront SAUTEES et P5 rendra SANS MESURE (exit 2) : "
+        + "ni un vert, ni un rouge anonyme — l'instrument dira qu'il n'a pas regarde, et pourquoi.");
+    }
+    const ok = etape("P5 SCHIRM (ticket local)", "node", args, mitSchirmRapport(SCHIRM_P5));
+    schirmBefund("P5", SCHIRM_P5, "LOKAL");
+    return ok;
+  },
 ];
 let vert = true;
 // 03.09 (n436) : P4 prend son sol avant de mesurer, donc la marche est
