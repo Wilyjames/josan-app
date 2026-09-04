@@ -95,11 +95,22 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
   const entscheiden = async (f, status) => {
     setBusy(f.antragId);
     try {
+      // 04.09.2026, ronde ABC — LE RÔLE VOYAGE AUSSI SUR LA DÉCISION. Le
+      // retour (`zuruecknehmen`, juste dessous) portait `drole` et
+      // `schreibRechte` depuis la ronde 7 ; le geste qui TRANCHE, non — la
+      // porte ne pouvait donc pas lire la matrice pour le seul geste qui sort
+      // un homme de ses Schichten. Même couple, même autorité.
       await verwaltungRepository.einsatzFreigabeEntscheiden({
         antragId: f.antragId, status, grund: grund[f.antragId] || null, akteur,
+        drole, schreibRechte,
       });
       queryClient.invalidateQueries({ queryKey: ["verwaltung"] });
-    } catch (e) { console.warn("[freigabe]", e); }
+    } catch (e) {
+      // Le message de la porte, mot pour mot — « Monat 2026-08 ist
+      // abgeschlossen … » nomme LE mois, et un refus muet ferait croire au clic.
+      console.warn("[freigabe]", e);
+      toast && toast(tt((e && e.message) || "Entscheidung fehlgeschlagen"), "err");
+    }
     setBusy(null);
   };
 

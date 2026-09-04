@@ -365,6 +365,47 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
       );
     })}
 
+    {/* ---------- 04.09.2026 — LE PAPIERKORB DES TANKBELEGE ----------
+         `tankbelegDirektLoeschen` détruisait la ligne d'un simple clic dans le
+         Baustellen-Postfach. Un Tankbeleg porte un MONTANT et la photo qui le
+         prouve : la règle de la maison veut une corbeille, pas un `filter`.
+         La pièce est ici, lisible, et elle revient — avec un motif, comme
+         partout ailleurs. */}
+    {(lt.tankbelegPapierkorb || []).length > 0 && (
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">🗑</span>
+          <span className="sec-t">{tt("PAPIERKORB — TANKBELEGE")} ({(lt.tankbelegPapierkorb || []).length})</span></div>
+        <div className="sec-b">
+          <div className="hint">{tt("Entfernte Tankbelege werden nicht vernichtet — Betrag, Notiz und Datei bleiben lesbar und lassen sich wiederherstellen.")}</div>
+          <div className="kf-liste" style={{ marginTop: 8 }}>
+            {(lt.tankbelegPapierkorb || []).map((b) => (
+              <div key={b.id} className="kf-item grau kf-papierkorb">
+                <div className="kf-item-h">
+                  <b className="kf-item-t">🧾 {b.belegBetrag != null ? euro(b.belegBetrag) : tt("Betrag offen")}</b>
+                  <span className="kf-item-g" style={{ margin: 0 }}>{b.note || tt("Tankbeleg aus dem Postfach")}</span>
+                  <span className="kf-item-d">{b.deletedAt ? tsLabel(b.deletedAt) : ""}</span>
+                </div>
+                <div className="kf-item-z">
+                  {b.dateiId && <DateiLink dateiId={b.dateiId} name={tt("Beleg")} />}
+                  {b.geloeschtVon && <span className="fns">{tt("entfernt von")} {b.geloeschtVon}</span>}
+                  {b.loeschGrund && <span className="fns">— {b.loeschGrund}</span>}
+                </div>
+                <div className="kf-lt-akt no-print">
+                  <RevisionKnopf darf={darfSchreiben("kraftstoff", drole)} toast={toast}
+                    label="Tankbeleg wiederherstellen"
+                    bestaetigen="Wiederherstellen"
+                    titel={tt("Die Belegzeile kommt zurück in die Prüfung — Betrag und Datei unverändert.")}
+                    platzhalter="z. B. war kein Doppel — der Beleg gehört zur Baustelle 100 SI …"
+                    erfolg={tt("Tankbeleg wiederhergestellt")}
+                    tun={(grund) => lt.tankbelegWiederherstellen({ belegId: b.id, grund })} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
     {/* ---------- Consommation RÉELLE (le km-Stand enfin lu, 25.07) ---------- */}
     {(() => {
       const zeilen = echterVerbrauch(lt, { preisEurL: preisEurL || null, fahrzeuge: fahrzeuge || [] });

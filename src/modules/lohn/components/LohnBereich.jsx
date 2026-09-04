@@ -54,6 +54,12 @@ import BueroTab from "./BueroTab.jsx";
 import KlaerungTab from "./KlaerungTab.jsx";
 // n°236 : le mot « für Lohn freigegeben » doit se lire du côté de la paie.
 import { lohnKlaerungRepository, LOHN_KLAERUNG_QK, offeneFaelleImMonat } from "../klaerung.js";
+// 04.09.2026 — LA FREIGABE PAR SALARIÉ (S24/S40) : la porte et sa lecture pure.
+import { lohnRepository, LOHN_FREIGABE_QK, istFreigegeben } from "../repository.js";
+// 04.09.2026 (décision C5) — les domaines de droit de la paie : `lohn` pour la
+// Freigabe, `lohn_export` pour les quatre fichiers qui sortent d'ici.
+import { darfLohn } from "../rechte.js";
+import { frage } from "../../../lib/frage.js";
 // §8.2 — le Prüfassistent : les dix anomalies, la simulation avant clôture.
 import PruefassistentPanel from "./PruefassistentPanel.jsx";
 import { sonstigeAntraegeRepository } from "../../antraege/repository.js";
@@ -320,6 +326,49 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // Abzüge et l'AUSZAHLUNG). Le nom produit est celui d'avant — c'est le
   // fichier de référence du Steuerberater ; c'est l'écran du BRUT qui a pris
   // un nom à lui, pas celui-ci.
+  // ============================================================
+  //  04.09.2026 — LA FREIGABE PAR SALARIÉ, LIGNE PAR LIGNE (S24, S40).
+  //
+  //  L'écran du mois est le seul endroit où l'on VOIT ce qu'un homme touche :
+  //  c'est donc là que la paie s'arrête pour lui, une ligne à la fois. Le
+  //  bouton n'apparaît que pour les profils du domaine « lohn » ; la reprise
+  //  passe par `frage()` avec motif obligatoire (jamais un `window.prompt`),
+  //  et la porte refuse toute seule si le mois est clos — l'écran le montre
+  //  par `toast`, il ne double pas la garde.
+  // ============================================================
+  const schreibRechte = (sd && sd.schreibrechte) || null;
+  const darfFreigeben = darfLohn("lohn", drole || "", schreibRechte);
+  const darfExport = darfLohn("lohn_export", drole || "", schreibRechte);
+  const freigabenQ = useQuery({ queryKey: LOHN_FREIGABE_QK,
+    queryFn: () => lohnRepository.freigaben() });
+  const freigaben = freigabenQ.data || {};
+  // L'IDENTITÉ de l'homme, pas son nom affiché : deux « Müller » ne partagent
+  // pas une Freigabe. À défaut d'un id au Stammdaten, la clé de nom sert —
+  // c'est déjà l'identité que ce tableau utilise pour les catégories.
+  const maIdVon = (name) => {
+    const m = (sd.mitarbeiter || []).find((x) => gleicherName(x.name, name));
+    return (m && (m.id || m.maId)) || namensSchluessel(name);
+  };
+  const freigeben = async (name) => {
+    try {
+      await lohnRepository.freigeben({ monat: mk, mitarbeiterId: maIdVon(name), name,
+        akteur: tt("Lohnbuchhaltung"), drole, schreibRechte });
+      toast && toast(tt("Lohn freigegeben"));
+    } catch (e) { toast && toast((e && e.message) || tt("Freigabe fehlgeschlagen"), "err"); }
+  };
+  const freigabeZurueck = async (name) => {
+    const a = await frage({ titel: tt("Lohn-Freigabe zurücknehmen"), text: name,
+      details: tt("Die Stunden und Sätze dieses Monats werden wieder änderbar. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf, und der Mitarbeiter wird benachrichtigt."),
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
+      okLabel: tt("Zurücknehmen") });
+    if (!a || !a.ok) return;
+    try {
+      await lohnRepository.freigabeZuruecknehmen({ monat: mk, mitarbeiterId: maIdVon(name),
+        grund: (a.text || "").trim(), akteur: tt("Lohnbuchhaltung"), drole, schreibRechte });
+      toast && toast(tt("Lohn-Freigabe zurückgenommen"));
+    } catch (e) { toast && toast((e && e.message) || tt("Freigabe fehlgeschlagen"), "err"); }
+  };
+
   const csv = () => {
     const datei = lohnDateiname("Lohn", "monat", mk);
     ladeCsv(datei, csvMonat(resA, sd, abschlussSatz));
@@ -431,10 +480,18 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
               <span className="mp-l">{monthLabel(mk)}</span>
               <button onClick={() => setMk(monate[Math.min(monate.length - 1, mi + 1)])} disabled={mi < 0 || mi >= monate.length - 1}>›</button>
             </div>
-            <button className="btn" onClick={pdf} title={tt("Premium-PDF (Navy/Gold, Kopf & Logo)")}>{tt("PDF")}</button>
-            <button className="btn" onClick={excel} title={tt("Premium-Excel mit Summenformeln")}>{tt("Excel")}</button>
-            <button className="btn" onClick={csv}>{tt("CSV")}</button>
-            <button className="btn" onClick={datev} title={tt("Eine Zeile je Mitarbeiter und Lohnart — für DATEV/Steuerberater")}>{tt("DATEV")}</button>
+            {/* 04.09.2026 (décision C5) — QUATRE FICHIERS QUI SORTENT DE LA
+                MAISON. Un export de paie nomme chaque homme, son Brutto, sa
+                Steuerklasse et son IBAN de fait : il appartient au domaine
+                « lohn_export », pas à quiconque atteint l'écran. Le refus se
+                LIT (le bouton dit pourquoi il est absent), il ne se devine
+                pas — même règle que la sonde a9-r04. */}
+            {darfExport ? <>
+              <button className="btn" onClick={pdf} title={tt("Premium-PDF (Navy/Gold, Kopf & Logo)")}>{tt("PDF")}</button>
+              <button className="btn" onClick={excel} title={tt("Premium-Excel mit Summenformeln")}>{tt("Excel")}</button>
+              <button className="btn" onClick={csv}>{tt("CSV")}</button>
+              <button className="btn" onClick={datev} title={tt("Eine Zeile je Mitarbeiter und Lohnart — für DATEV/Steuerberater")}>{tt("DATEV")}</button>
+            </> : <span className="hint">{tt("Export nur für die Lohnbuchhaltung")}</span>}
           </div>
         </div>
         <div className="sec-b">
@@ -503,6 +560,10 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                 <tbody>
                   {resA.rows.filter((A) => sucheTrifft(suche, A.name)).map((A) => (
                     <FragmentRow key={A.name} A={A} offen={!!open[A.name]} kats={katsJeMa.get(namensSchluessel(A.name))}
+                      frei={istFreigegeben(freigaben, mk, maIdVon(A.name))}
+                      darfFreigeben={darfFreigeben}
+                      onFreigeben={() => freigeben(A.name)}
+                      onFreigabeZurueck={() => freigabeZurueck(A.name)}
                       onToggle={() => setOpen({ ...open, [A.name]: !open[A.name] })} />
                   ))}
                   <tr className="st-sum">
@@ -541,7 +602,8 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   );
 }
 
-function FragmentRow({ A, offen, onToggle, kats }) {
+function FragmentRow({ A, offen, onToggle, kats, frei = false, darfFreigeben = false,
+  onFreigeben = null, onFreigabeZurueck = null }) {
   return (
     <>
       <tr className="lm-row" style={{ cursor: "pointer" }} onClick={onToggle}>
@@ -570,7 +632,19 @@ function FragmentRow({ A, offen, onToggle, kats }) {
         <td className={"r tnum b" + (A.auszahlung < 0 ? " red" : "")}
           title={A.auszahlung < 0 ? tt("Die Abzüge übersteigen den Lohn dieses Monats") : ""}>
           {minus(eur(A.auszahlung))}</td>
-        <td className="r">{offen ? "▴" : "▾"}</td>
+        {/* 04.09.2026 — LA FREIGABE DE CET HOMME, SUR CE MOIS (S24/S40).
+            Le clic ne doit pas replier la ligne : `stopPropagation` — la
+            rangée entière est un bouton d'ouverture. */}
+        <td className="r no-print" onClick={(e) => e.stopPropagation()}>
+          {frei && <span className="wchip green" title={tt("Der Lohn ist freigegeben")}>🔒 {tt("freigegeben")}</span>}
+          {darfFreigeben && !frei &&
+            <button className="btn-prim sm no-print" onClick={onFreigeben}>
+              💶 {tt("Lohn freigeben")}</button>}
+          {darfFreigeben && frei &&
+            <button className="btn-ghost sm no-print" onClick={onFreigabeZurueck}>
+              ↩ {tt("Freigabe zurücknehmen")}</button>}
+          {" "}{offen ? "▴" : "▾"}
+        </td>
       </tr>
       {offen && A.rows.map((r, i) => (
         <tr key={i} className="lm-det">

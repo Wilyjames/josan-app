@@ -59,6 +59,12 @@ export const AKTION_LABEL = {
   backup_wiederherstellung_rueckgaengig: "Wiederherstellung rückgängig gemacht",
   notification_status_korrigiert: "Status der Benachrichtigung korrigiert",
   vorschuss_abzug_storniert: "Vorschuss-Abzug storniert",
+  // 04.09.2026 (13 h), session — quatre codes de la ronde ABC sans libelle (superviseur) : la paie d un homme
+  // et les refus de cascade ne sortent pas en snake_case brut au Verlauf.
+  lohn_freigegeben: "Lohn freigegeben",
+  lohn_freigabe_zurueckgenommen: "Lohn-Freigabe zurückgenommen",
+  baustelle_loeschen_verweigert: "Löschen der Baustelle verweigert",
+  verwaiste_baustellen_bereinigen_verweigert: "Bereinigung verwaister Baustellen verweigert",
   antrag_gestellt: "Antrag gestellt",
   antrag_telefonisch: "Antrag telefonisch aufgenommen",
   artikel_angelegt: "Artikel angelegt",
@@ -535,6 +541,37 @@ export const AKTION_LABEL = {
   vertrag_wieder_geoeffnet: "Vertrag wieder geöffnet",
   wirtschaftregeln_zurueckgesetzt: "Wirtschaftsregeln zurückgesetzt",
   zahlung_korrigiert: "Zahlung korrigiert",
+  // ------------------------------------------------------------
+  //  04.09.2026, RONDE ABC — les portes bâties ce jour émettent dix-huit codes
+  //  de plus. Le balayage (clause ② de K-1676) les voit dès qu'ils sont écrits ;
+  //  sans libellé, ils sortiraient en allemand bricolé (« bewegung menge
+  //  korrigiert ») et HORS tt(), donc illisibles dans les cinq autres langues.
+  //  L'écran qui prouve « qui a fait quoi » doit dire le QUOI dans la langue
+  //  de celui qui lit. Ordre alphabétique, comme le reste de la table.
+  // ------------------------------------------------------------
+  annahme_korrigiert: "Annahme korrigiert",
+  ausgabe_storno_aufgehoben: "Storno der Ausgabe aufgehoben",
+  ausstand_nachsenden_abgebrochen: "Nachsenden der Warteschlange abgebrochen",
+  backup_erstellt: "Sicherung erstellt",
+  // C1 (décision du 04.09) : le lit doublement occupé est un AVERTISSEMENT
+  // journalisé, jamais un blocage — la règle 15 tient.
+  bett_doppelt_belegt: "Bett doppelt belegt (Hinweis)",
+  bewegung_menge_korrigiert: "Menge der Bewegung korrigiert",
+  checkin_korrigiert: "Check-in korrigiert",
+  dokumenttyp_wiederhergestellt: "Dokumenttyp wiederhergestellt",
+  // « Ich komme » n'est plus terminal : la reprise porte son motif.
+  empfang_zurueckgezogen: "Zusage zur Fahrgemeinschaft zurückgezogen",
+  fahrt_wiederhergestellt: "Fahrt wiederhergestellt",
+  fahrzeug_protokoll_widerrufen: "Fahrzeug-Protokoll widerrufen",
+  kosten_zuordnungen_entschieden: "Kosten-Zuordnungen entschieden",
+  ln_entkoppelt: "Leistungsnachweis entkoppelt",
+  material_schaden: "Material beschädigt gemeldet",
+  material_verlust: "Material als verloren gemeldet",
+  psa_artikel_wiederhergestellt: "PSA-Artikel wiederhergestellt",
+  psa_bestellung_wiederhergestellt: "PSA-Bestellung wiederhergestellt",
+  puenktlichkeit_storniert: "Pünktlichkeitsnote storniert",
+  tankbeleg_wiederhergestellt: "Tankbeleg wiederhergestellt",
+  zuordnung_wieder_geoeffnet: "Zuordnung wieder geöffnet",
 };
 
 /** 03.09.2026 (14 h) — les clés HISTORIQUES : plus aucun écran ne les émet,

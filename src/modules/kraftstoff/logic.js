@@ -931,7 +931,11 @@ export function kraftstoffProBaustelle(fuelreq, {
   const S = fuelreq || {};
   const anfragen = Array.isArray(S.anfragen) ? S.anfragen : [];
   const txById = new Map((S.transaktionen || []).map((t) => [t.id, t]));
-  const belegById = new Map((S.belege || []).map((b) => [b.id, b]));
+  // 04.09.2026 — la corbeille du Tankbeleg. Une pièce retirée ne compte plus
+  // dans la somme d'un chantier, même si sa Zuordnung a survécu au geste : un
+  // justificatif au Papierkorb n'est pas une dépense (voir
+  // `repository.js#tankbelegDirektLoeschen`).
+  const belegById = new Map((S.belege || []).filter((b) => !b.geloescht).map((b) => [b.id, b]));
   const anfById = new Map(anfragen.map((a) => [a.id, a]));
 
   const kastenKey = (weekTag != null && bi != null) ? `${weekTag}|${bi}` : null;

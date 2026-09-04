@@ -265,6 +265,81 @@ const kv = {
     return { zurueck, gesperrt, ohneEntscheidung: offen };
   },
 
+  /** 04.09.2026, ronde ABC — LA DÉCISION EN MASSE DANS L'AUTRE SENS, ET SUR
+   *  UNE PARTIE SEULEMENT.
+   *
+   *  CE QUI MANQUAIT (liste B du 04.09, bloc « Argent ») : l'écran savait
+   *  accepter TOUS les Vorschläge d'un clic (`alleAnnehmen`) et TOUT défaire
+   *  (`zuordnungenZuruecksetzen`) — mais REFUSER en masse n'existait pas, et
+   *  aucun des deux gestes ne portait sur une SÉLECTION. Or refuser, c'est
+   *  sortir l'argent d'un chantier nommé pour l'envoyer à la Pauschal-Umlage :
+   *  cinquante positions se refusaient donc une par une, ou pas du tout. « Pas
+   *  du tout » est la réponse que produit une asymétrie de ce genre.
+   *
+   *  LES RÈGLES DE LA MAISON, UNE PAR UNE, comme chez son jumeau du dessus :
+   *   · le rôle est demandé UNE fois — le geste est un geste (`rollenWache`) ;
+   *   · le mois clos refuse POSITION PAR POSITION : les bloquées sont NOMMÉES
+   *     dans `gesperrt`, jamais avalées ;
+   *   · le MOTIF est obligatoire pour `abgelehnt` — l'argent quitte un
+   *     chantier, c'est une décision, pas un rattrapage. Pour `bestaetigt`
+   *     (l'app propose, l'homme confirme) il reste facultatif : rien ne
+   *     change de main que ce que le Vorschlag disait déjà ;
+   *   · chaque position garde SA ligne de Verlauf (vorher/nachher), plus une
+   *     ligne de récapitulatif qui dit le geste d'ensemble et son motif ;
+   *   · la cloche part au bureau qui tient la rentabilité.
+   *
+   *  Ce que cette porte NE fait PAS : `manuell` (chaque position voudrait SA
+   *  Baustelle — ce n'est pas un geste de masse) ni `vorschlag` (son jumeau
+   *  `zuordnungenZuruecksetzen` existe et son banc est vert). */
+  async zuordnungenEntscheiden({ kostenIds, status, akteur, drole, grund, daten = {} }) {
+    rollenWache(drole);
+    if (status !== "bestaetigt" && status !== "abgelehnt")
+      throw new Error("Massen-Entscheidung nur für „annehmen“ oder „ablehnen → pauschal“.");
+    if (status === "abgelehnt" && !clean(grund))
+      throw new Error("Ablehnen braucht einen Grund — das Geld verlässt die Baustelle und bleibt im Verlauf.");
+    const ids = [...new Set((kostenIds || []).map((x) => clean(String(x))).filter(Boolean))];
+    if (!ids.length) throw new Error("Keine Kostenposition ausgewählt.");
+    const S = norm(await sGet(STATISTIK_KEY, null));
+    const zuordnungen = { ...S.zuordnungen };
+    const zustand = (z) => (z ? z.status + (z.baustelle ? " → " + z.baustelle : "") : "vorschlag");
+    const entschieden = []; const gesperrt = []; const unveraendert = [];
+    for (const id of ids) {
+      const alt = zuordnungen[id] || null;
+      // Déjà dans cet état : aucune ligne de journal pour un geste sans effet.
+      if (alt && alt.status === status) { unveraendert.push(id); continue; }
+      try { await monatsWache(daten[id] || null); }
+      catch (e) { gesperrt.push({ kostenId: id, grund: String(e.message || e) }); continue; }
+      zuordnungen[id] = { status, baustelle: null, ts: new Date().toISOString(), ...herkunftFelder(akteur) };
+      entschieden.push({ kostenId: id, vorher: zustand(alt) });
+    }
+    if (entschieden.length) await sSet(STATISTIK_KEY, { ...S, zuordnungen });
+    for (const z of entschieden) {
+      await logEreignis({ domaene: "statistik", aktion: "kosten_zuordnung", akteur,
+        ref: z.kostenId, grund: clean(grund) || null, vorher: z.vorher, nachher: status,
+        details: { kostenId: z.kostenId, status, baustelle: null, massenaktion: true } });
+    }
+    await logEreignis({ domaene: "statistik", aktion: "kosten_zuordnungen_entschieden", akteur,
+      grund: clean(grund) || null,
+      vorher: ids.length + " ausgewählt",
+      nachher: entschieden.length + " × " + status
+        + (gesperrt.length ? " · " + gesperrt.length + " gesperrt (Monat abgeschlossen)" : ""),
+      details: { status, entschieden: entschieden.map((z) => z.kostenId),
+        gesperrt: gesperrt.map((g) => g.kostenId), unveraendert } });
+    try { queryClient.invalidateQueries({ queryKey: ["statistik"] }); } catch { /* hors React */ }
+    if (entschieden.length) {
+      try {
+        const { notificationsRepository } = await import("../notifications/repository.js");
+        await notificationsRepository.sende({
+          an: "dispo:statistiker", typ: "statistik_zuordnungen_entschieden", prioritaet: "info",
+          titel: status === "abgelehnt" ? "Kosten abgelehnt → Pauschal-Umlage" : "Zuordnungen übernommen",
+          text: `${entschieden.length} ×${clean(grund) ? " — " + clean(grund) : ""}`,
+          ziel: { view: "statzuord" },
+        });
+      } catch (e) { console.warn("[statistik] notification", e); }
+    }
+    return { entschieden, gesperrt, unveraendert };
+  },
+
   // ---------- Rechnungen — le Leistungszeitraum (Wortlaut 18.07) ----------
   /** 04.09.2026, ronde 7 (ronde-6-offen, rang 3) — LE GESTE QUI REDISTRIBUAIT
    *  L'ERLÖS SANS RIEN DIRE. Accepter ou changer le Leistungszeitraum d'une
@@ -647,6 +722,23 @@ const _statistikRepositoryRoh = {
       for (const z of r.zurueck) {
         const ok = await rpcVersuch("kosten_zuordnung_zuruecksetzen",
           { p_zuordnung: z.kostenId, p_client_request_id: uid() });
+        if (!ok) offen.push(z.kostenId);
+      }
+      if (offen.length) return { ...r, serverOffen: offen };
+    }
+    return r;
+  },
+
+  /** La DÉCISION en masse (annehmen / ablehnen → pauschal), sur tout ou sur
+   *  une sélection. Même règle que sa voisine : le KV d'abord, le serveur
+   *  position par position, et ce qu'il n'a pas suivi remonte NOMMÉ. */
+  async zuordnungenEntscheiden(args) {
+    const r = await kv.zuordnungenEntscheiden(args);
+    if (dualSchreiben() && r.entschieden.length) {
+      const rpcName = args.status === "abgelehnt" ? "kosten_zuordnung_ablehnen" : "kosten_zuordnung_bestaetigen";
+      const offen = [];
+      for (const z of r.entschieden) {
+        const ok = await rpcVersuch(rpcName, { p_zuordnung: z.kostenId, p_client_request_id: uid() });
         if (!ok) offen.push(z.kostenId);
       }
       if (offen.length) return { ...r, serverOffen: offen };

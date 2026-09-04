@@ -251,7 +251,10 @@ describe("R06 · A12 — ce qui est DÉJÀ acquis, et qu'il ne faut pas défaire
     // valait le meme droit. Le chiffre porte a Wilfrid monte parce qu'un
     // droit deja exerce entre dans le tableau, pas parce qu'on l'a donne.
     const schreibt = Object.keys(SCHREIB_BEREICHE).filter((b) => darfSchreiben(b, "lohn"));
-    expect(schreibt).toEqual(["durchfuehrung", "abschluss", "buero", "dateien"]);
+    // 04.09 (ronde ABC, decision C5 sur recommandation) : lohn_abzuege et lohn_export — des droits que la
+    // Lohnbuchhaltung exercait DEJA a l ecran (LohnabzuegeTab, les quatre exports) entrent dans la matrice.
+    // + « lohn » (13 h) : la Freigabe du salaire entre dans la matrice (superviseur ABC).
+    expect(schreibt).toEqual(["durchfuehrung", "abschluss", "buero", "dateien", "lohn", "lohn_abzuege", "lohn_export"]);
   });
 
   // ------------------------------------------------------------

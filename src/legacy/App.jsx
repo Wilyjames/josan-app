@@ -173,6 +173,8 @@ const DatencenterView=faul(()=>import("../modules/datencenter/components/Datence
 const SakraLnBereich=faul(()=>import("../modules/ln/components/SakraLnBereich.jsx"));
 const LnManagementView=faul(()=>import("../modules/ln/components/LnManagementView.jsx"));
 const MaChatSchichten=faul(()=>import("../modules/chat/components/MaChatSchichten.jsx"));
+// 04.09.2026, ronde ABC (A ①, S61) — l'autre côté du même fil de chantier.
+const DispoChatFaeden=faul(()=>import("../modules/chat/components/DispoChatFaeden.jsx"));
 const BaustellenPostfach=faul(()=>import("../modules/dateien/components/BaustellenPostfach.jsx"));
 const FuhrparkBereich=faul(()=>import("../modules/fuhrpark/components/FuhrparkBereich.jsx"));
 const VerwaltungBereich=faul(()=>import("../modules/verwaltung/components/VerwaltungBereich.jsx"));
@@ -1533,7 +1535,7 @@ const NAVG=[
  ["FUHRPARK",[["fzliste","Fahrzeugliste",I.grid],["fzzuord","Auto ↔ Mitarbeiter",I.users],["fzprotokoll","Übergabe-Protokolle",I.doc],["fzpostfach","Fahrzeugpostfach",I.inbox],["fzfuehrerschein","Führerscheine",I.user],["fzadac","ADAC",I.check],["fzwartung","TÜV & Wartung",I.clock],["fzereignis","Ereignisse",I.alert],["fzfahrten","Fahrten je Fahrzeug",I.chart],["fzversicherung","Versicherung",I.doc],["fzkosten","Kfz-Kosten",I.euro]]],
  // P5 : profil Verwaltung — cinq menus détaillés (Dokumente pilote le blocage
  // planbar J-30/J-7 ; les Kosten remontent au Statistiker ; medizinisch = DSGVO).
- ["PERSONAL & KOSTEN",[["dokumente","Dokumente & Scheine",I.doc],["schulungen","Schulungen",I.check],["urlaubverw","Urlaub",I.calc],["kosten","Kosten",I.euro],["psakleidung","PSA & Kleidung",I.box],["medizinisch","Medizin. Unterlagen",I.users]]],
+ ["PERSONAL & KOSTEN",[["dokumente","Dokumente & Scheine",I.doc],["schulungen","Schulungen",I.check],["urlaubverw","Urlaub",I.calc],["bestaetigungen","Bestätigungen",I.check],["kosten","Kosten",I.euro],["psakleidung","PSA & Kleidung",I.box],["medizinisch","Medizin. Unterlagen",I.users]]],
  // n°60 (04.08) : « restaure tout..meme les menu lohn d avant..tout les 3 menu
  // lohn d avant » — la ligne d'AVANT le commit 12f0ef4, à l'identique.
  ["VERWALTUNG",[["lohnauto","Lohn (automatisch)",I.calc],["lohn","Lohnabrechnungen",I.doc],["lohnmonat","Lohn-Monat",I.calc],["loehne","Stundenlöhne",I.wallet],["speicher","Speicher",I.grid],["stamm","Stammdaten",I.users]]],
@@ -1974,6 +1976,20 @@ function Dispo(props){
     if(drole==="lohn")return false;
     return drole==="einsatzleiter"?(a.typ==="urlaub"||a.typ==="krank"):true;
   };
+  // 04.09.2026, ronde ABC — `ROLE_TOPICS[drole]` LU BRUT : NON CHANGÉ, ET
+  //  VOICI POURQUOI C'EST ÉCRIT ICI plutôt que corrigé en silence.
+  //  Le remplacement demandé est `const topics=themenVon(drole);` :
+  //  `themenVon` (lib/roles.js:667) rend [] pour tout ce qui n'est PAS un
+  //  profil — chaîne vide, profil renommé, espace collée depuis un tableau,
+  //  `"toString"` (qui rend ici une fonction héritée d'Object et casse
+  //  `topics.includes`). Le repli `Object.keys(TOPICS)` donne aujourd'hui à un
+  //  nom inconnu LES SIX SUJETS, dont `lohn`, le fil de paie de chaque salarié.
+  //  MAIS le banc `__tests__/agenten-rollen-mitteilungs-themen.test.js`
+  //  (garde-fou l.63 et cas ⑤ l.116) ancre ce correctif sur le TEXTE EXACT de
+  //  cette ligne, et ce banc n'appartient pas à ce territoire. Changer la ligne
+  //  sans changer son ancre ferait rougir un banc voisin, et le désarmer serait
+  //  pire que le trou. La ligne à poser et les deux ancres à déplacer sont
+  //  nommées dans « offen » de cette ronde.
   const topics=ROLE_TOPICS[drole]||Object.keys(TOPICS);
   const openA=antraege.filter(a=>(a.status==="eingereicht"||a.status==="in_pruefung")&&seesAntrag(a)).length;
   const unread=msgs.filter(m=>m.from==="ma"&&!m.rd&&topics.includes(msgTopic(m))).length;
@@ -2298,6 +2314,25 @@ function Dispo(props){
             Bestätigung (promesse AVANT). */}
         {view==="durchfuehrung"&&(week?<DurchfuehrungBoard week={week} data={data} drole={drole} toast={props.toast}
           ist={props.ist} anwesen={props.anwesen} setIst={props.setIst} setAnwesen={props.setAnwesen}/>:<KeineWoche go={go}/>)}
+        {/* ============================================================
+            04.09.2026, ronde ABC (liste A ①, S61) — LE FIL DE CHANTIER AVAIT
+            UN SEUL CÔTÉ. Le Mitarbeiter ouvrait le fil de sa Schicht
+            (MaChatSchichten) et personne au bureau ne pouvait lui répondre :
+            einsatzleiter, material et teamleiter n'avaient AUCUN écran pour
+            écrire dessus. Une question posée depuis le chantier — « la Zufahrt
+            est fermée, on fait quoi ? » — attendait un coup de téléphone que
+            rien ne trace, ou restait sans réponse.
+            L'écran neuf (`DispoChatFaeden`) se monte DANS la vue des
+            Mitteilungen, au-dessus des fils individuels : c'est le même
+            endroit, dans la tête de celui qui répond, et cela n'invente aucune
+            entrée de menu que la matrice des vues ne connaîtrait pas.
+            La clé de fil est celle du Mitarbeiter (`baustelleKonvId`) — sinon
+            la Disposition parlerait toute seule dans un fil parallèle, en
+            croyant avoir répondu. Le droit est tenu deux fois : par le
+            composant et par la porte. ============================================================ */}
+        {view==="msgs"&&<DispoChatFaeden data={data} week={week} drole={drole}
+          schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
+          me={null} tt={tt} toast={props.toast}/>}
         {view==="msgs"&&<MsgsView {...props} topics={topics}/>}
         {view==="antr"&&<>
           {/* n°96 (06.08) : « tout doit être visible par ces Abteilungen
@@ -2390,8 +2425,8 @@ function Dispo(props){
           akteur={DROLE_LABEL[drole]||"Einsatzplanung"} drole={drole}/>}
         {/* P5 : profil Verwaltung — cinq menus détaillés (un seul composant routé
             par `view` : Dokumente/planbar, Schulungen, Urlaub, Kosten, medizinisch DSGVO). */}
-        {["dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch"].includes(view)&&
-          <VerwaltungBereich view={view} mitarbeiter={data.stammdaten.mitarbeiter} toast={props.toast}
+        {["dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch"].includes(view)&&
+          <VerwaltungBereich view={view} drole={drole} mitarbeiter={data.stammdaten.mitarbeiter} toast={props.toast}
             baustellen={aktiveBaustellenNamen(data.weeks)} einstellungen={data.stammdaten}
             akteur={DROLE_LABEL[drole]||"Verwaltung"}/>}
         {/* P5 : profil TEAMLEITER — coordination (todos aller Abteilungen +
@@ -3449,7 +3484,59 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // en lecture (statistiker/lohn/material/lnb) elle est gelée comme le reste.
   const mut=(fn)=>{if(nurLesen)return;updateWeek(wi,fn);};
   const mutAuto=(fn)=>{if(nurLesen&&!kannAuto)return;updateWeek(wi,fn);};
-  const mutMat=(fn)=>{if(!kannMaterial)return;updateWeek(wi,fn);};
+  // ============================================================
+  //  04.09.2026 — RONDE ABC, DÉCISION C6 (tranchée sur recommandation) :
+  //  « QUE ENGAGE `mat[mi].tag` VIS-À-VIS DU MOIS CLOS ? »
+  //
+  //  LA QUESTION. La colonne Material d'un Kasten porte un `tag`. Dans le
+  //  plan importé c'est un INDICE DE JOUR (0…6, la colonne de la semaine) ;
+  //  dans un Kasten saisi à la main, ou venu d'un Excel plus vieux, on trouve
+  //  aussi une DATE écrite (`14.09.`, `14.09.2026`, `2026-09-14`). Et il
+  //  arrive qu'il ne porte RIEN : du matériel posé sur un chantier sans
+  //  Schicht ce jour-là.
+  //
+  //  CE QUI EST TRANCHÉ. Le matériel sur un jour SANS Schicht reste un état
+  //  NORMAL — on ne le refuse pas, on ne l'appelle pas anomalie. Le verrou du
+  //  mois clos ne mord QUE si `tag` se LIT comme une date (indice de jour de
+  //  la semaine affichée, `JJ.MM.`, `JJ.MM.AAAA` ou ISO) ET que ce mois est
+  //  clôturé. Un `tag` vide, un texte, un indice hors 0…6 : la lecture rend
+  //  `null` et le geste passe — on ne refuse JAMAIS sur une ignorance
+  //  (même doctrine que `tagGesperrt`, qui est faux tant qu'on ne sait pas).
+  //
+  //  POURQUOI ÇA COMPTE. Une Ausgabe de matériel est une PIÈCE : elle nourrit
+  //  la Statistik des coûts du chantier, donc un mois déjà facturé. Jusqu'ici
+  //  `mutMat` ne consultait pas `abschlussRepository.istGeschlossen` — on
+  //  ajoutait, corrigeait et SUPPRIMAIT une ligne de matériel d'un mois clos
+  //  en silence, pendant que la ligne d'heures juste à côté était protégée
+  //  depuis la ronde 7.
+  //
+  //  L'année manquante (`14.09.`) est celle du lundi de la semaine affichée :
+  //  c'est la seule qu'on connaisse, et elle ne s'invente pas ailleurs.
+  // ============================================================
+  /** La clé de mois que `mat.tag` engage — `null` quand il ne se lit pas. */
+  const matTagMonat=(v)=>{
+    if(v==null)return null;
+    const s=String(v).trim();
+    if(!s)return null;
+    if(/^[0-6]$/.test(s))return monatVonTag(Number(s));
+    if(/^\d{4}-\d{2}-\d{2}$/.test(s))return monthKey(s);
+    const m=/^(\d{1,2})\.(\d{1,2})\.(\d{4})?$/.exec(s);
+    if(m){
+      const jahr=m[3]?Number(m[3]):(()=>{const mo=week&&week.monday?revDate(week.monday):null;return mo?mo.getFullYear():null;})();
+      const mon=Number(m[2]);
+      if(!jahr||mon<1||mon>12)return null;
+      return `${jahr}-${String(mon).padStart(2,"0")}`;
+    }
+    return null;};
+  /** Le refus qui NOMME le mois. Faux — donc passant — sur tout `tag` illisible. */
+  const matSperrt=(v)=>{
+    const m=matTagMonat(v);
+    if(!m||!monatZu[m])return false;
+    toast(`${monthLabel(m)} — ${tt("Monat abgeschlossen: keine Änderung mehr möglich.")}`,"err");
+    return true;};
+  const mutMat=(fn,tagWert)=>{if(!kannMaterial)return;
+    if(tagWert!==undefined&&matSperrt(tagWert))return;
+    updateWeek(wi,fn);};
   const scrollDetail=()=>setTimeout(()=>{const el=typeof document!=="undefined"&&document.getElementById("k2-detail");el&&el.scrollIntoView({behavior:"smooth",block:"start"});},70);
   const openKasten=(bi)=>{setOpenBi(bi);scrollDetail();};
   // Une carte existante n'est jamais supprimee implicitement en fermant le
@@ -4259,13 +4346,19 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // On ne retire que les DERNIÈRES lignes entièrement vides (aucun décalage).
     while(b.pers.length&&!b.pers[b.pers.length-1].perDay.some(x=>x.gemeldet||x.abgerechnet||x.funktion))b.pers.pop();});};
   // Material je Tag — dieselben Daten wie MaterialView (b.mat, tag = der Tag).
-  const addMat=(bi,d)=>mutMat(w=>{w.blocks[bi].mat.push({tag:d,artikelId:"",name:"",menge:"",status:"",standort:""});});
+  // C6 — le `tag` de la ligne voyage AVEC le geste : c'est lui, et lui seul,
+  // qui décide si le mois clos refuse (voir `matSperrt` plus haut).
+  const matTagVon=(bi,mi)=>{const m=week&&week.blocks[bi]&&week.blocks[bi].mat[mi];return m?m.tag:undefined;};
+  const addMat=(bi,d)=>mutMat(w=>{w.blocks[bi].mat.push({tag:d,artikelId:"",name:"",menge:"",status:"",standort:""});},d);
   const setMat=(bi,mi,f,v)=>{
+    // La garde AVANT la cloche : un mois clos ne doit pas non plus faire
+    // sonner « Material gemeldet » pour une écriture qui n'aura pas lieu.
+    if(matSperrt(matTagVon(bi,mi)))return;
     if(kannMaterial&&f==="name"&&clean(v)){const m=week.blocks[bi]&&week.blocks[bi].mat[mi];meldeMaterial(bi,m?(+(m.tag??0)):0);}
     mutMat(w=>{const m=w.blocks[bi].mat[mi];m[f]=v;
       if(f==="name"){const a=(planMat.inventar||[]).find(x=>clean(x.name).toLowerCase()===clean(v).toLowerCase());m.artikelId=a?a.id:"";}
     });};
-  const delMat=(bi,mi)=>mutMat(w=>{w.blocks[bi].mat.splice(mi,1);});
+  const delMat=(bi,mi)=>mutMat(w=>{w.blocks[bi].mat.splice(mi,1);},matTagVon(bi,mi));
   const renderKasten=(b,bi)=>{
     const hk=`${wi}_${bi}`;const title=b.titles.find(Boolean)||"";
     const act=[];for(let d=0;d<7;d++){const D=b.days[d];if(D.uhrzeit||D.kunde||D.anr)act.push(d);}
@@ -5222,8 +5315,20 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     {(()=>{
       const adressen=[...new Set(((data.weeks)||[]).flatMap(w=>((w&&w.blocks)||[])
         .map(b=>clean(b&&b.addr))).filter(Boolean))];
+      // 04.09.2026, ronde ABC — LA CORRECTION DU KM NE SE MONTAIT POUR
+      //  PERSONNE. `GeoLauf` porte sa propre garde depuis la ronde 7 :
+      //  `darfKorrigieren = !!drole && darfSchreiben("plan", drole,
+      //  schreibRechte)` (GeoLauf.jsx:74) — « sans drole fourni par l'hôte,
+      //  rien ne se monte : on ne devine pas un droit ». Or l'unique hôte, ce
+      //  bloc, ne passait NI `drole` NI `schreibRechte` : la garde était donc
+      //  toujours fausse, et le bouton de correction d'une distance — un km
+      //  qui devient un euro de trajet — n'existait pour aucun profil. Le
+      //  droit était réglable dans la matrice et inatteignable à l'écran.
+      //  `akteur` part avec, pour que la trace nomme quelqu'un.
       return<GeoLauf matrix={distanzMatrix} mitarbeiter={data.stammdaten.mitarbeiter||[]}
         baustellen={adressen} tt={tt} toast={toast}
+        drole={drole} schreibRechte={schreibRechte}
+        akteur={(()=>{const a=verlaufAkteur();return (a&&a.name)||DROLE_LABEL[drole]||null;})()}
         onErfassen={nurLesen?null:()=>setAdrOffen(true)}/>;
     })()}
     {/* LA SAISIE GROUPEE. Les chantiers listes viennent de la SEMAINE
@@ -7200,6 +7305,18 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
     if(add.length){setMsgs([...(msgs||[]),...add]);toast(`Nachricht an ${sakName||add.length+" Teammitglieder"} gesendet`);}
     else toast(tt("Kein Mitarbeiter gefunden"),"warn");};
   const sakraMsg=(r)=>sakraAn(r.title,r.dd,r.team,r.sak);
+  // ============================================================
+  //  04.09.2026, ronde ABC — `lnEntscheider` ÉCRIT EN DUR DANS L'ÉCRAN.
+  //  Le domaine `ln` est entré dans `SCHREIB_BEREICHE` à la ronde 7 : la
+  //  Geschäftsführung peut désormais RÉGLER qui décide d'un Leistungsnachweis.
+  //  Cet écran-ci lisait encore une liste gravée `["master","chefin","lnb"]` —
+  //  la surcharge cochée dans les Stammdaten n'y arrivait pas : on cochait
+  //  une case qui ne changeait rien, ce qui est pire qu'une case absente.
+  //  La liste standard du domaine est EXACTEMENT la même : personne ne gagne
+  //  ni ne perd un droit ici ; ce qui change, c'est que le réglage compte.
+  // ============================================================
+  const lnRechte=(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null;
+  const lnDarf=darfSchreiben("ln",drole,lnRechte);
   const lnMustRead=(r)=>r.rec&&r.rec.fileId&&!seen.has(lnKey(week.tag,r.bi,r.d));
   const lnAblehnungZaehlen=(r,motiv)=>{
     const anzahl=((r.rec&&r.rec.anzahlAblehnungen)||0)+1;
@@ -7366,11 +7483,11 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
           <td className="fns">{r.rec?`${r.rec.wer||""} · ${r.rec.ts?new Date(r.rec.ts).toLocaleDateString(activeLocale()):""}`:"—"}</td>
           <td className="r" style={{whiteSpace:"nowrap"}}>
             {r.rec&&r.rec.fileId&&<button className="linkbtn" onClick={()=>download(r)}>⬇ {lnName(r.title,r.dd,r.rec.fname)}</button>}
-            {["master","chefin","lnb"].includes(drole||"")&&
+            {lnDarf&&
               <select className="inp cell ln-st" style={{width:"auto",marginRight:6}} value={r.rec&&r.rec.st!=="excel"?r.rec.st:(r.rec?"whatsapp":"")}
                 onChange={e=>setStatus(r,e.target.value)} title={tt("Status wählen")}>
                 {LN_STATI.map(([v,l])=><option key={v} value={v}>{tt(l)}</option>)}</select>}
-            {(!r.rec||["hochgeladen","digital","abgelehnt"].includes(r.rec.st))&&["master","chefin","lnb"].includes(drole||"")&&
+            {(!r.rec||["hochgeladen","digital","abgelehnt"].includes(r.rec.st))&&lnDarf&&
               <button className="linkbtn" style={{marginLeft:4,color:C.green}} onClick={()=>waErhalten(r)}>{tt("📱 per WhatsApp erhalten ✓")}</button>}
             {/* n°209 : UN VERROU MUET N EST PAS UN VERROU JUSTE.
                 `pruefen` et `ablehnen` portent tous deux la garde
@@ -7937,8 +8054,17 @@ function MatTeamMsg({week,bi,title,data,msgs,setMsgs,toast}){
 function MatVerfolgungStandalone({data,toast,account,dispoProfiles,drole,matDeepId,matDeepUnit,onMatDeepConsumed,updateWeek}){
   const mat=useMaterial();
   const werName=(account&&dispoProfiles)?dispoName(account.email,dispoProfiles,null):(DROLE_LABEL[drole]||"Lager");
+  // 04.09.2026, ronde ABC — LE STORNO N'EST PAS UN OUTIL D'ADMINISTRATEUR.
+  //  Annuler une Ausgabe est un geste de MAGASIN : c'est le Material-Manager
+  //  qui voit revenir la caisse, et jusqu'ici il ne pouvait pas le poser —
+  //  seul `admin` (Administrator/GF) le pouvait, donc en pratique personne au
+  //  moment où ça arrive. Le domaine `material` de la matrice dit déjà QUI :
+  //  `MATERIAL_SCHREIBT` + toute surcharge enregistrée. `admin` garde ce qui
+  //  est vraiment administratif (audit, suppression de ligne de journal,
+  //  interrupteurs QR) : deux droits différents ne partagent plus un mot.
   return <MaterialVerfolgung mat={mat} weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter}
     wer={werName} toast={toast} openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={onMatDeepConsumed} admin={istAdmin(drole)}
+    drole={drole} darfStorno={darfSchreiben("material",drole,(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null)}
     onPlanMengeAendern={(v,menge)=>{if(!updateWeek||v?.wi==null)return;updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;});}}/>;
 }
 function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoProfiles,drole,matDeepId,matDeepUnit,onMatDeepConsumed}){
@@ -8161,6 +8287,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
     </Sec></>}
     {seg==="verfolgung"&&<MaterialVerfolgung mat={mat} weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter} wer={werName} toast={toast}
       openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={onMatDeepConsumed} admin={istAdmin(drole)}
+      drole={drole} darfStorno={darfSchreiben("material",drole,(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null)}
       onPlanMengeAendern={(v,menge)=>{if(v?.wi==null)return;updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;});}}/>}
     {/* §6 — les positions qui sont DEHORS (Verlauf) + le stock du Lager.
         Le prix et l'ancienneté viennent de l'inventaire : sans eux,
@@ -10367,7 +10494,19 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
       <div className="rowbtns"><button className="btn-dark" onClick={onExport}>{I.excel}<span>{tt("Excel exportieren")}</span></button>
         <button className="btn-ghost" onClick={onImport}>{tt("Excel importieren")}</button>
         {importSharePoint&&<button className="btn-ghost" onClick={importSharePoint}>{tt("☁ SharePoint importieren")}</button>}
-        {data.weeks.length>0&&<button className="btn-ghost" style={{color:C.red}} onClick={clearWeeks}>{tt("🗑 Einsatzplanung entfernen")}</button>}
+        {/* 04.09.2026, ronde ABC — LE GESTE LE PLUS DESTRUCTEUR DE LA MAISON
+            N'AVAIT AUCUNE GARDE DE RÔLE. `clearWeeks` efface TOUTES les
+            semaines et toute la cascade des chantiers (Material/QR, Rückgaben,
+            Prüfungen, Verpflegung, Dateien, Benachrichtigungen). Il vivait dans
+            les Stammdaten, que la Verwaltung ouvre — un profil qui n'a jamais
+            eu le droit d'écrire une seule ligne du plan pouvait le vider en
+            entier. Le mot à saisir (« LÖSCHEN ») rend le geste volontaire ; il
+            ne dit pas s'il est PERMIS. La matrice le dit : domaine `plan`.
+            Le bouton disparaît pour qui n'a pas le droit, et la phrase dit
+            pourquoi — un vide muet se lit comme une panne. */}
+        {data.weeks.length>0&&darfSchreiben("plan",drole,schreibRechte)&&<button className="btn-ghost" style={{color:C.red}} onClick={clearWeeks}>{tt("🗑 Einsatzplanung entfernen")}</button>}
+        {data.weeks.length>0&&!darfSchreiben("plan",drole,schreibRechte)&&
+          <span className="fns" style={{color:C.amber,alignSelf:"center"}}>· {tt("Einsatzplanung entfernen: nur mit Schreibrecht für die Einsatztabelle.")}</span>}
         {istAdmin(drole)&&<button className="btn-ghost" onClick={()=>exportSeedApp(data,hinweise,toast)}>{tt("📲 App-Datei mit Daten (für Mitarbeiter)")}</button>}</div>
       {(sd.imports||[]).length>0&&<div className="import-log">
         <div className="lbl" style={{marginBottom:6}}>📥 {tt("Importierte Dateien")} ({(sd.imports||[]).length}) — {data.weeks.length} {tt("Wochen")} {tt("insgesamt")}:</div>
@@ -10440,7 +10579,12 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
           const eigen=Array.isArray((sd.schreibrechte||{})[b])&&(sd.schreibrechte||{})[b].length>0;
           const aktiv=schreibRollen(b,schreibRechte);
           return(<tr key={b}>
-            <td><b>{SCHREIB_BEREICHE[b].label}</b></td>
+            {/* 04.09.2026, ronde ABC — les dix-sept domaines sortaient EN
+                ALLEMAND BRUT (« Einsatztabelle », « Lohn-Abzüge »…) sur le
+                seul écran qui distribue les droits d'écriture. Celui qui règle
+                les droits est aussi celui qui peut ne pas lire l'allemand :
+                sans tt(), il cochait des cases dont il ne savait pas le nom. */}
+            <td><b>{tt(SCHREIB_BEREICHE[b].label)}</b></td>
             <td><div style={{display:"flex",flexWrap:"wrap",gap:8}}>{["master",...DROLE_ORDER].map(r=>(
               <label key={r} className="lbl" style={{display:"flex",gap:4,alignItems:"center",margin:0}}>
                 {/* Q9 (03.09, Wilfrid) : les profils qui changent les droits gardent
@@ -10901,6 +11045,35 @@ function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false}){
               try{await fahrgemeinschaftenRepository.empfangBestaetigen(f.id,{maId:me?.id,name},name);
                 toast&&toast("✓ "+tt("Bestätigt — gute Fahrt!"));}
               catch(e){toast&&toast(tt(e.message),"err");}}}>✓ {tt("Ich komme")}</button>}
+          {/* ============================================================
+              04.09.2026, ronde ABC — « ICH KOMME » ÉTAIT TERMINAL PAR PERSONNE.
+              `empfangBestaetigen` écrit `empfangen[maId]` et RIEN dans tout le
+              dépôt ne le lève : le bouton disparaissait, et avec lui toute
+              possibilité de dire « finalement je ne peux pas ». L'homme qui
+              s'était engagé la veille, et à qui un enfant tombe malade le
+              matin, n'avait plus que le bouton « Problem melden » — qui met la
+              Fahrgemeinschaft entière en « Problem » et accuse le trajet au
+              lieu de dire un fait simple. Un engagement qui ne se reprend pas
+              n'est pas un engagement, c'est un piège.
+              LE MOTIF EST OBLIGATOIRE : le conducteur doit savoir s'il attend
+              ou s'il part. La porte `empfangZurueckziehen` appartient au
+              territoire `fahrgemeinschaft` ; tant qu'elle n'est pas posée, le
+              bouton ne se monte pas (le `typeof` ci-dessous) — un bouton qui
+              promet une écriture qui n'aura pas lieu est pire que pas de
+              bouton. ============================================================ */}
+          {!!(f.empfangen||{})[me?.id||clean(name)]&&f.status==="Bestätigt"&&
+            typeof fahrgemeinschaftenRepository.empfangZurueckziehen==="function"&&
+            <button className="btn-ghost sm" {...gesperrt} onClick={async()=>{
+              if(nurLesen)return toast&&toast(tt(MA_ANSICHT_SPERRWORT),"warn");
+              const a=await frage({titel:tt("Zusage zurückziehen?"),gefahr:false,
+                text:`${f.baustelle||"—"} · ${f.datum||""}`,
+                details:tt("Der Fahrer erfährt sofort, dass er nicht mehr auf dich wartet. Deine Schicht bleibt davon unberührt."),
+                eingabe:{label:tt("Warum kannst du doch nicht mitfahren? (Pflicht)"),pflicht:true,mehrzeilig:true},
+                okLabel:tt("Zurückziehen")});
+              if(!a||!a.ok)return;
+              try{await fahrgemeinschaftenRepository.empfangZurueckziehen(f.id,{maId:me?.id,name},a.text,name);
+                toast&&toast("✓ "+tt("Zusage zurückgezogen — der Fahrer ist informiert."));}
+              catch(e){toast&&toast(tt(e&&e.message||"Fehler"),"err");}}}>↩ {tt("Doch nicht mitfahren")}</button>}
           <button className="btn-ghost sm" {...gesperrt} onClick={()=>melden(f,"sonstiges",
             tt("Was ist das Problem? (Verspätung, Treffpunkt, Fahrzeug …)"))}>⚠ {tt("Problem melden")}</button>
           {!binFahrer&&<button className="btn-ghost sm" {...gesperrt} onClick={async()=>{

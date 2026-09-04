@@ -25,7 +25,7 @@ import { ttFor } from "../../i18n.js";
 // 04.09.2026 — reprendre une décision LN : le profil qui l'a le droit, et le
 // mois qui refuse. `abschluss/repository.js` n'importe rien de `ln/` : pas de
 // cycle (il ne connaît que `abschluss/logic.js`, qui lit `ln/logic.js` seul).
-import { DROLE_LABEL } from "../../lib/roles.js";
+import { DROLE_LABEL, schreibRollen, SCHREIB_BEREICHE } from "../../lib/roles.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 
 export { EVENTLOG_KEY }; // Verlauf global (§2.9 → lib/verlauf.js, Bloc 1.2)
@@ -101,19 +101,31 @@ async function rpcZeitraumManuell({ lnId, baustelleId, von, bis }) {
 }
 
 // ============================================================
-//  04.09.2026 — LE RÔLE ET LE MOIS D'UNE REPRISE DE DÉCISION LN.
-//  Voir le bloc de `akzeptanzZuruecknehmen` ci-dessous : le domaine « ln »
-//  n'existe pas encore dans `SCHREIB_BEREICHE` et `src/lib/roles.js` n'est pas
-//  de cette session. La liste STANDARD est celle que l'audit nomme, et la
-//  surcharge `schreibRechte.ln` est déjà lue — master n'en sort jamais
-//  (garde-fou de `roles.js` : « l'Administrator n'est JAMAIS retirable »).
+//  04.09.2026, ronde ABC — LE DOMAINE « ln » EST ENTRÉ DANS LA MATRICE :
+//  CETTE PORTE Y RETOURNE.
+//
+//  CE QUI ÉTAIT MESURÉ (ronde 6, point 11) : le domaine n'existait pas dans
+//  `SCHREIB_BEREICHE`, alors ce module portait SA PROPRE liste et sa propre
+//  lecture de la surcharge — une matrice de droits recopiée à côté de la
+//  matrice de droits. La ronde 7 a posé `ln: { standard: ["master","chefin",
+//  "lnb"] }` dans `roles.js` : la liste vit donc à UN seul endroit, et c'est
+//  `schreibRollen("ln", …)` qui la rend — surcharge, garde-fou « master n'est
+//  jamais retirable » et copie défensive compris.
+//
+//  Les deux noms restent EXPORTÉS et rendent exactement ce qu'ils rendaient
+//  (bancs `agenten-bau-ln-akzeptanz-zuruecknehmen`, `agenten-bau7-ln-schirm-
+//  rendu`) : ce qui change, c'est la SOURCE. Le repli sur la liste écrite ici
+//  ne sert plus qu'au cas où la table perdrait le domaine — un domaine ABSENT
+//  rendrait `[]`, donc « personne ne décide », master compris.
 // ============================================================
-export const LN_ENTSCHEIDER_STANDARD = ["master", "chefin", "lnb"];
+const LN_STANDARD_REPLI = ["master", "chefin", "lnb"];
+export const LN_ENTSCHEIDER_STANDARD = (SCHREIB_BEREICHE.ln
+  && Array.isArray(SCHREIB_BEREICHE.ln.standard) && SCHREIB_BEREICHE.ln.standard.length)
+  ? [...SCHREIB_BEREICHE.ln.standard]
+  : [...LN_STANDARD_REPLI];
 export const lnEntscheider = (schreibRechte) => {
-  const roh = schreibRechte && schreibRechte.ln;
-  return Array.isArray(roh) && roh.length
-    ? [...new Set(["master", ...roh.filter((r) => typeof r === "string" && r)])]
-    : [...LN_ENTSCHEIDER_STANDARD];
+  const r = schreibRollen("ln", schreibRechte);
+  return r.length ? r : [...LN_ENTSCHEIDER_STANDARD];
 };
 const lnRolleFehler = (rolle, schreibRechte) => (!rolle
   ? ttFor("de", "Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt")
@@ -214,6 +226,72 @@ const _lnManagementRepositoryRoh = {
       });
     } catch (e) { console.warn("[ln-mgmt] notification", e); }
     return { ln: neuLn, rec: neuRec };
+  },
+
+  // ============================================================
+  //  04.09.2026 — S77 : LE CHANTIER A DISPARU, LE NACHWEIS RESTE JUSTE.
+  //
+  //  CE QUI ÉTAIT MESURÉ : quand une Baustelle sort du plan — annulée par le
+  //  client, replanifiée ailleurs, effacée d'un Wochenplan — le LN ACCEPTÉ qui
+  //  la couvrait restait coché sur un jour qui n'existe plus. Les deux seules
+  //  portes de retour ACCUSENT quelqu'un : `ablehnen` somme le Sakra de
+  //  corriger (cloche « abgelehnt », compteur d'escalade), `akzeptanzZurueck-
+  //  nehmen` remet le document « à prüfen » et prévient le Sakra que sa pièce
+  //  est réexaminée. Ici PERSONNE N'EST EN FAUTE : le document est bon, le
+  //  Prüfer avait raison, c'est le chantier qui est parti.
+  //
+  //  DÉCOUPLER N'EST NI REFUSER NI REPRENDRE. Le rec garde son fichier, son
+  //  Prüfer et son heure d'acceptation (`warPruefer` / `warPruefTs`), et
+  //  reçoit `entkoppelt` : qui, quand, pourquoi, et quelle Baustelle a disparu.
+  //  Le statut retombe sur `hochgeladen` — « déposé, à réattribuer » — parce
+  //  que c'est le seul état que les lecteurs v1 savent lire (`mapStatus`), et
+  //  parce que la suite est une RÉATTRIBUTION (`neuZuordnen`), pas un examen à
+  //  refaire. Le compteur `anzahlAblehnungen` n'est pas touché : un chantier
+  //  disparu n'est pas un rejet, et il ne doit jamais nourrir l'escalade.
+  //
+  //  Même trilogie que les autres reprises LN : rôle du domaine « ln », motif
+  //  obligatoire, verrou du mois clos (une facture s'est peut-être appuyée sur
+  //  ce jour) — plus la cloche au Sakra QUAND ON LE CONNAÎT, avec des mots qui
+  //  ne l'accusent pas.
+  // ============================================================
+  async entkoppeln({ key, rec, grund, akteur, rolle = null, schreibRechte = null,
+    monat = null, baustelle, wer, maId = null, sprache = "de" }) {
+    const rf = lnRolleFehler(rolle, schreibRechte);
+    if (rf) throw new Error(rf);
+    if (!grund || !String(grund).trim()) throw new Error(ttFor("de", "Grund ist Pflicht"));
+    if (!key) throw new Error("LN nicht gefunden");
+    const ln0 = await sGet(LN_KEY, {});
+    const alt = rec || ln0[key] || null;
+    if (!alt || alt.st !== "geprueft") throw new Error(ttFor("de", "Dieser LN ist nicht akzeptiert"));
+    const mv = await lnMonatVerriegelt(monat);
+    if (mv) throw new Error(mv);
+    const jetzt = new Date().toISOString();
+    const neuRec = {
+      ...alt,
+      st: "hochgeladen",
+      pruefer: undefined, pruefTs: undefined,
+      entkoppelt: { von: akteur || "LN-Management", ts: jetzt, grund: String(grund).trim(),
+        warPruefer: alt.pruefer || null, warPruefTs: alt.pruefTs || null,
+        warBaustelle: baustelle || "" },
+    };
+    const ln = await setRec(key, neuRec);
+    await logEreignis({ aktion: "ln_entkoppelt", akteur, ref: key,
+      vorher: "akzeptiert", nachher: "entkoppelt", grund: String(grund).trim(),
+      details: { baustelle, wer, warPruefer: neuRec.entkoppelt.warPruefer } });
+    // La cloche NE REPROCHE RIEN : elle informe celui qui a déposé la pièce
+    // que son chantier a disparu du plan et que son Nachweis attend une
+    // nouvelle affectation. `id` déterministe — découpler deux fois le même LN
+    // ne sonne qu'une fois.
+    try {
+      if (maId) await notificationsRepository.sende({
+        an: "ma:" + maId, typ: "ln_entkoppelt", prioritaet: "normal",
+        id: `ln-entkoppelt:${key}`,
+        titel: ttFor(sprache || "de", "Baustelle entfallen — Nachweis wird neu zugeordnet"),
+        text: `${baustelle || ""} — ${String(grund).trim()}`,
+        ziel: { tab: "antr", bereich: "ln" },
+      });
+    } catch (e) { console.warn("[ln-mgmt] notification", e); }
+    return { ln, rec: neuRec };
   },
 
   /** Ablehnen avec motif standardisé + note libre → le Sakra est sommé de

@@ -756,8 +756,26 @@ function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose }) {
 }
 
 // ---- Wortlaut 23.07 (2)+(5) : Protokolle Übernahme/Rückgabe signés ----
-function ProtokollListe({ fp, toast }) {
+function ProtokollListe({ fp, toast, drole = "", schreibRechte = null, akteur = "" }) {
   const [vorschau, setVorschau] = useState(null);
+  // 04.09.2026, constructeur B — DIGNITÉ. Le procès-verbal SIGNÉ attribue ou
+  // libère un véhicule, grave un kilométrage et porte une clause
+  // « Schäden/Strafen ». Le QR le laisse poser sans le Fuhrpark-Manager, et
+  // aucun écran ne pouvait le retirer : un homme gardait au dossier une
+  // voiture qu'il n'avait jamais prise. Le bouton NE SUPPRIME PAS — il
+  // marque, avec motif Pflicht, et remet le véhicule dans la main d'avant.
+  const darfWiderrufen = darfFuhrparkSchreiben(drole, schreibRechte);
+  const widerrufen = async (p) => {
+    const a = await frage({
+      titel: tt("Protokoll widerrufen — warum? (Pflicht)"),
+      text: `${p.kennzeichen} · ${p.maName} · ${p.km} km`,
+      details: tt("Das Protokoll bleibt stehen, als widerrufen markiert. Das Fahrzeug kehrt in die Zuordnung von vorher zurück. Der Mitarbeiter wird benachrichtigt."),
+      eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Protokoll widerrufen") });
+    if (!a || !a.ok || !clean(a.text)) return;
+    try { await fp.protokollWiderrufen(p.id, a.text, akteur, { rolle: drole, schreibRechte });
+      toast && toast("✓ " + tt("Protokoll widerrufen — die Zuordnung ist zurückgesetzt")); }
+    catch (e) { toast && toast(tt(e.message), "err"); }
+  };
   const oeffnen = async (p) => {
     const f = await getFile(p.unterschriftId);
     if (f && f.data) setVorschau({ ...f, name: `Unterschrift · ${p.kennzeichen} · ${p.maName}` });
@@ -775,8 +793,14 @@ function ProtokollListe({ fp, toast }) {
           <td className="b">{p.kennzeichen}</td>
           <td>{p.art === "uebernahme" ? "➡ " + tt("Übernahme") : "↩ " + tt("Rückgabe")}{p.selbstAbholung && <span className="kf-chip orange" style={{ marginLeft: 5 }}>{tt("QR")}</span>}</td>
           <td>{p.maName}</td><td className="r mono">{p.km}</td><td className="fns">{p.tank || "—"}</td><td className="fns">{tt("Betrieb")}</td>
-          <td className="fns">{p.schaedenUebernahme ? "✔ " + tt("Schäden/Strafen übernommen") : ""}</td>
-          <td className="no-print"><button className="linkbtn" onClick={() => oeffnen(p)}>✍ {tt("Unterschrift")}</button></td>
+          <td className="fns">{p.schaedenUebernahme ? "✔ " + tt("Schäden/Strafen übernommen") : ""}
+            {p.widerrufen && <span className="kf-chip rot" style={{ marginLeft: 5 }}
+              title={(p.widerrufGrund || "") + (p.widerrufVon ? ` · ${p.widerrufVon}` : "")}>
+              {tt("widerrufen")}</span>}</td>
+          <td className="no-print"><button className="linkbtn" onClick={() => oeffnen(p)}>✍ {tt("Unterschrift")}</button>
+            {darfWiderrufen && !p.widerrufen && <button className="linkbtn"
+              title={tt("Dieses Protokoll war ein Irrtum — es bleibt stehen, die Zuordnung wird zurückgesetzt")}
+              onClick={() => widerrufen(p)}>↩ {tt("Widerrufen")}</button>}</td>
         </tr>))}</tbody></table></div>
         {vorschau && <DateiVorschau file={vorschau} onClose={() => setVorschau(null)} />}
       </div>
@@ -786,7 +810,7 @@ function ProtokollListe({ fp, toast }) {
 
 // ---- Wortlaut 23.07 (9) : MENUS PRINCIPAUX — Übergabe-Protokolle,
 //      Fahrzeugpostfach et Führerscheine sont des vues à part entière. ----
-function ProtokollTab({ fp, mitarbeiter, toast }) {
+function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null, akteur = "" }) {
   const [protFz, setProtFz] = useState(null);
   const [postfach, setPostfach] = useState(null);
   const maVon = (id) => (mitarbeiter || []).find((m) => m.id === id) || null;
@@ -860,7 +884,7 @@ function ProtokollTab({ fp, mitarbeiter, toast }) {
         </div>
       </div>
     </section>
-    <ProtokollListe fp={fp} toast={toast} />
+    <ProtokollListe fp={fp} toast={toast} drole={drole} schreibRechte={schreibRechte} akteur={akteur} />
     {/* Q58 (02.09.2026) : la Rückgabe ne se signe plus par n'importe qui. Cet
         écran EST celui du Fuhrpark (il porte déjà wer="Fuhrpark-Manager") — il
         nomme donc son rôle, et le flux QR self-service, lui, ne le nomme pas :
@@ -954,7 +978,7 @@ function AdacTab({ fp, toast }) {
   </>);
 }
 
-function ZuordnungTab({ fp, mitarbeiter, toast, akteur }) {
+function ZuordnungTab({ fp, mitarbeiter, toast, akteur, drole = "", schreibRechte = null }) {
   const [protFz, setProtFz] = useState(null);
   const [postfach, setPostfach] = useState(null); // {f, artStart}
   return (<>
@@ -991,7 +1015,7 @@ function ZuordnungTab({ fp, mitarbeiter, toast, akteur }) {
         </div>
       </div>
     </section>
-    <ProtokollListe fp={fp} toast={toast} />
+    <ProtokollListe fp={fp} toast={toast} drole={drole} schreibRechte={schreibRechte} akteur={akteur} />
     {/* Q58 (02.09.2026) : la Rückgabe ne se signe plus par n'importe qui. Cet
         écran EST celui du Fuhrpark (il porte déjà wer="Fuhrpark-Manager") — il
         nomme donc son rôle, et le flux QR self-service, lui, ne le nomme pas :
@@ -1525,9 +1549,9 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole 
   const akteur = DROLE_LABEL[drole] || tt("Fuhrpark");
   const inhalt = (() => {
     switch (view) {
-    case "fzzuord":    return <ZuordnungTab fp={fp} mitarbeiter={ma} toast={toast} akteur={akteur} />;
+    case "fzzuord":    return <ZuordnungTab fp={fp} mitarbeiter={ma} toast={toast} akteur={akteur} drole={drole} schreibRechte={schreibRechte} />;
     // Wortlaut 23.07 (9) : le paquet Fuhrpark en MENUS PRINCIPAUX.
-    case "fzprotokoll": return <ProtokollTab fp={fp} mitarbeiter={ma} toast={toast} />;
+    case "fzprotokoll": return <ProtokollTab fp={fp} mitarbeiter={ma} toast={toast} drole={drole} schreibRechte={schreibRechte} akteur={akteur} />;
     case "fzpostfach":  return <PostfachTab fp={fp} toast={toast} />;
     case "fzfuehrerschein": return <FuehrerscheinPanel fp={fp} mitarbeiter={ma} toast={toast} />;
     case "fzadac":     return <AdacTab fp={fp} toast={toast} />;

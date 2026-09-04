@@ -168,7 +168,9 @@ describe("Q3 bis · les trois gestes du master ne signent plus un ROLE", () => {
     for (const geste of ["globalDemoAktivieren", "globalDemoDeaktivieren", "werksReset"]) {
       // `adminName()` porte ses propres parentheses : le motif tolere UN
       // niveau d'imbrication, sinon il n'epingle que les appels les plus nus.
-      const re = new RegExp(`${geste}\\((?:[^()]|\\([^()]*\\))*,\\s*"master"\\)`);
+      // 04.09 (ronde ABC, liste B) : werksReset porte un MOTIF apres le role — « master » reste le role,
+      // le motif suit ; le motif tolere donc un argument de plus derriere "master".
+      const re = new RegExp(`${geste}\\((?:[^()]|\\([^()]*\\))*,\\s*"master"(?:,\\s*[^()]+)?\\)`);
       expect(DIAGNOSE, `${geste} a perdu son role master`).toMatch(re);
     }
   });

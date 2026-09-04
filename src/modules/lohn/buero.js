@@ -25,6 +25,8 @@ import { isoDay } from "../../lib/dates.js";
 // n°238 : la porte du Büro écrit le vermerk de l'AUTORITÉ, elle n'en fabrique
 // aucun — mêmes colonnes, même source que les quatre portes du n°231.
 import { VERMERK_SPALTEN, vermerkFelder } from "../abschluss/logic.js";
+// 04.09.2026 — le verrou de la Freigabe par salarié : voir `eintragen`.
+import { lohnRepository } from "./repository.js";
 // Q14 — « Le verrou du Büro se pose sans aucun contrôle de droit »
 // (02.09.2026, agents). Le verrou du Büro fige la MÊME matière que le verrou
 // du mois : la paie d'un mois. Wilfrid a tranché — mêmes droits que la
@@ -157,6 +159,14 @@ const _roh = {
   async eintragen({ maId, datum, von = "", bis = "", stunden = null, notiz = "", akteur }) {
     if (!maId || !datum) throw new Error("Mitarbeiter und Datum sind Pflicht.");
     await wennOffen(String(datum).slice(0, 7));
+    // 04.09.2026 — CE QUE LA FREIGABE VERROUILLE (S24/S40). Une fois la paie
+    // de cet homme libérée sur ce mois, ses heures ne se complètent plus « en
+    // passant » : le chiffre libéré ne correspondrait plus à ce qui a été dit.
+    // Le verrou se lève par une REPRISE MOTIVÉE, jamais en silence — et la
+    // question est posée à l'UNIQUE autorité (`freigabeSperre`), pas rejouée ici.
+    const sperre = await lohnRepository.freigabeSperre({
+      monat: String(datum).slice(0, 7), mitarbeiterId: maId });
+    if (sperre) throw new Error(sperre);
     const net = stunden != null && stunden !== ""
       ? Math.max(0, +stunden || 0)
       : Math.round((netMinutes(von, bis) / 60) * 100) / 100;
@@ -249,6 +259,13 @@ const _roh = {
     await wennOffen(String(e.datum).slice(0, 7));
     if (String(neuDatum).slice(0, 7) !== String(e.datum).slice(0, 7))
       await wennOffen(String(neuDatum).slice(0, 7));
+    // 04.09.2026 — MÊME VERROU, LES DEUX MOIS (S24/S40) : corriger une heure
+    // déjà libérée, ou en faire atterrir une dans un mois libéré, revient au
+    // même — le chiffre annoncé au salarié cesserait d'être vrai.
+    for (const m of new Set([String(e.datum).slice(0, 7), String(neuDatum).slice(0, 7)])) {
+      const sperre = await lohnRepository.freigabeSperre({ monat: m, mitarbeiterId: e.maId });
+      if (sperre) throw new Error(sperre);
+    }
     const neuVon = von != null ? von : e.von;
     const neuBis = bis != null ? bis : e.bis;
     const net = stunden != null && stunden !== ""

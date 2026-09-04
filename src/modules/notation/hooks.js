@@ -37,6 +37,10 @@ export function useNotation() {
       bewertungHinzufuegen: aktion((a) => notationRepository.bewertungHinzufuegen(a)),
       bewertungEinmalig: aktion((a) => notationRepository.bewertungEinmalig(a)),
       puenktlichkeitBuchen: aktion((a) => notationRepository.puenktlichkeitBuchen(a)),
+      // 04.09.2026 — reprendre le point de note qu'un check-in avait posé.
+      // Le chemin normal passe par `antraege#checkinKorrigieren` (motif, rôle,
+      // mois clos, cloche) ; l'écran Notation y accède pour le point isolé.
+      puenktlichkeitStornieren: aktion((refId) => notationRepository.puenktlichkeitStornieren(refId)),
       stellungnahmeSpeichern: aktion((a) => notationRepository.stellungnahmeSpeichern(a)),
       stellungnahmeStatus: aktion((a) => notationRepository.stellungnahmeStatus(a)),
       schuldEntscheiden: aktion((a) => notationRepository.schuldEntscheiden(a)),

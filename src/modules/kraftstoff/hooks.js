@@ -159,6 +159,13 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null } = {}) 
       // Coupure sur salaire (Wortlaut 25.07, 24) : le gestionnaire PROPOSE.
       lohnabzuege: daten.lohnabzuege || [],
       lohnabzugVorschlagen: aktion((a) => kraftstoffRepository.lohnabzugVorschlagen(a)),
+      // 04.09.2026 — LA CORBEILLE DU TANKBELEG. Une pièce comptable retirée
+      // depuis le Baustellen-Postfach n'est plus détruite : elle attend ici, et
+      // elle revient avec un motif. La liste voyage dans le modèle de lecture
+      // du Leitstand — une corbeille qu'il faut aller chercher ailleurs n'est
+      // pas une corbeille.
+      tankbelegPapierkorb: daten.tankbelegPapierkorb || [],
+      tankbelegWiederherstellen: revision((a) => kraftstoffRepository.tankbelegWiederherstellen(a)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q.data, q.isLoading, bearbeiter, rolle]);

@@ -145,7 +145,9 @@ describe("n304 · SOURCE — une seule autorité, huit sites, une exception nomm
       expect([nom, VERFOLGUNG.includes(marke)]).toEqual([nom, true]);
     }
     // Chacun est gardé par `admin &&` — un seul drapeau, cinq pouvoirs.
-    expect(zaehl(VERFOLGUNG, "{admin &&")).toBeGreaterThanOrEqual(4);
+    // 04.09 (liste B) : trois de ces pouvoirs (Storno, Storno historique, 🗑 du journal) s ouvrent aussi a
+    // MATERIAL_SCHREIBT par la prop darfStorno — le drapeau reste `admin`, elargi d un OU.
+    expect(zaehl(VERFOLGUNG, "{admin &&") + zaehl(VERFOLGUNG, "{(admin || darfStorno) &&")).toBeGreaterThanOrEqual(4);
     expect(VERFOLGUNG).toContain('admin = false');
   });
 });

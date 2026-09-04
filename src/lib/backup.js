@@ -129,6 +129,19 @@ export const ZUSATZ_BACKUP_KEYS = [
   //  SAUVEGARDE et PAS dans `STATE_KEYS` — comme les autres mémoires de
   //  rattrapage : ce qu'un reset détruit ne change pas ici.
   "state:baustellenfotos_papierkorb",
+  // 04.09.2026, ronde ABC — DEUX MAGASINS NÉS CE MATIN, VUS PAR LE BANC
+  //  D'ÉTANCHÉITÉ AVANT D'AVOIR SERVI (`agenten-r25-dichtigkeit` : « magasin
+  //  jamais photographié → module vide en démo globale »). Même raison, mot
+  //  pour mot, que la corbeille des photos de chantier juste au-dessus :
+  //   · `state:fahrgemeinschaft_papierkorb` (fahrgemeinschaft/repository.js) —
+  //     une corbeille absente de la photo, c'est un `wiederherstellen` qui n'a
+  //     plus rien à rendre après le premier import ;
+  //   · `state:lohnfreigabe` (lohn/repository.js) — la Freigabe par salarié :
+  //     QUI a libéré quelle paie, et quand. Une restauration sans elle rendrait
+  //     des bulletins dont plus personne ne pourrait dire s'ils sont libérés.
+  //  Toutes deux entrent dans la SAUVEGARDE et PAS dans `STATE_KEYS` : ce
+  //  qu'un reset détruit ne change pas ici.
+  "state:fahrgemeinschaft_papierkorb", "state:lohnfreigabe",
 ];
 
 /** Tout ce qu'une photo du KV doit emporter. */
@@ -180,8 +193,64 @@ const RESET_DEFAULTS = {
 
 const resetDefault = (key) => JSON.parse(JSON.stringify(RESET_DEFAULTS[key] ?? {}));
 
-/** Rassemble une photo complète du KV : Stammdaten + index/semaines + sidecars. */
-export async function sammleBackup() {
+// ============================================================
+//  04.09.2026, ronde ABC — LA PHOTO QUI PARTAIT SANS UN MOT (liste B, bloc
+//  « Argent » : « sammleBackup / backupHerunterladen sans Verlauf ni cloche »).
+//
+//  CE QUI ÉTAIT MESURÉ. `backupHerunterladen` copie l'INTÉGRALITÉ du KV —
+//  la paie, les Personalakten, les accès médicaux, les photos, les Konten —
+//  dans un fichier qui quitte l'application par le disque de celui qui a
+//  cliqué. Aucune ligne de Verlauf, aucune cloche : rien, nulle part, ne
+//  disait qu'une copie complète de l'entreprise était sortie, ni qui l'avait
+//  prise, ni quand. Les trois gestes VOISINS de la même carte (remise à zéro,
+//  effacement des protocoles, Werksreset) écrivent tous leur ligne — celui qui
+//  EMPORTE la donnée était le seul muet, et c'est le seul dont la trace ne
+//  peut pas se reconstituer après coup : les autres laissent l'app changée,
+//  celui-ci ne laisse rien du tout.
+//
+//  CE QUE ÇA FAIT, ET CE QUE ÇA NE FAIT PAS. La trace ne REFUSE rien : elle
+//  n'est pas une garde, l'administrateur a le droit de sauvegarder sa maison.
+//  Elle nomme le geste (`backup_erstellt`, domaine `system`), son poids et son
+//  monde, et elle sonne à la chefin — c'est elle qui répond de la donnée qui
+//  sort. Best-effort des deux côtés : une cloche cassée ne fait pas rater une
+//  sauvegarde, sinon la trace deviendrait la panne.
+//
+//  LA PHOTO ELLE-MÊME reste muette par défaut : `sammleBackup()` est aussi
+//  l'outil des filets automatiques (avant un reset, avant un Werksreset, avant
+//  une restauration). Tracer là ferait quatre lignes pour un geste et mettrait
+//  la ligne DANS la photo suivante. La trace se DEMANDE (`spur: true`), et
+//  seul le geste humain la demande.
+// ============================================================
+/** La trace du geste : une ligne de Verlauf et la cloche à la chefin.
+ *  PRIVÉE À CE FICHIER, exprès : ce n'est pas une porte (elle n'écrit aucune
+ *  donnée de la maison, elle raconte le geste d'à côté) et la garde G8 compte
+ *  les portes exportées. La porte, celle qui a un écran, est
+ *  `backupHerunterladen`. */
+async function backupSpur({ bk, wer, quelle = "download" } = {}) {
+  const person = akteurPerson(wer) || akteurPerson(verlaufAkteur()) || null;
+  const gewicht = backupGewicht(bk);
+  try {
+    await logEreignis({ domaene: "system", aktion: "backup_erstellt", akteur: person,
+      vorher: null, nachher: (bk && bk.schluessel) + " Schlüssel",
+      details: { schluessel: (bk && bk.schluessel) || 0, wochen: (bk && bk.wochen) || 0,
+        gewicht, welt: (bk && bk.welt) || null, erstelltAm: (bk && bk.erstelltAm) || null, quelle } });
+  } catch { /* best effort — la sauvegarde a déjà eu lieu */ }
+  try {
+    const { notificationsRepository } = await import("../modules/notifications/repository.js");
+    await notificationsRepository.sende({
+      an: "dispo:chefin", typ: "backup_erstellt", prioritaet: "info",
+      titel: "Vollbackup erstellt",
+      text: `${(bk && bk.schluessel) || 0} Schlüssel · ${(bk && bk.wochen) || 0} Wochen`
+        + (person ? ` — ${person}` : ""),
+      ziel: { view: "verlauf" } });
+  } catch (e) { console.warn("[backup] Glocke", e); }
+  return { akteur: person, gewicht };
+}
+
+/** Rassemble une photo complète du KV : Stammdaten + index/semaines + sidecars.
+ *  `spur: true` — le geste HUMAIN : il laisse sa ligne et sonne à la chefin.
+ *  Sans lui (les filets automatiques), la photo reste muette. */
+export async function sammleBackup({ spur = false, wer = null, quelle = "sammeln" } = {}) {
   const keys = {};
   // Données de planification (per-week) + Stammdaten.
   const index = await sGet("plan:index", null);
@@ -247,7 +316,7 @@ export async function sammleBackup() {
   }
 
   const nichtLeer = Object.entries(keys).filter(([, v]) => v != null);
-  return {
+  const bk = {
     app: "josan-cockpit",
     typ: "backup",
     version: BACKUP_VERSION,
@@ -261,6 +330,10 @@ export async function sammleBackup() {
     schluessel: nichtLeer.length,
     keys,
   };
+  // La ligne est écrite APRÈS la photo — sinon elle serait DANS la photo, et
+  // chaque sauvegarde emporterait la trace de la précédente.
+  if (spur) await backupSpur({ bk, wer, quelle });
+  return bk;
 }
 
 /** Nom de fichier horodaté pour le téléchargement. */
@@ -270,9 +343,11 @@ export function backupDateiname(erstelltAm) {
   return `josan-backup_${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}.json`;
 }
 
-/** Déclenche le téléchargement du backup dans le navigateur (donnée locale). */
-export async function backupHerunterladen() {
-  const bk = await sammleBackup();
+/** Déclenche le téléchargement du backup dans le navigateur (donnée locale).
+ *  C'est LE geste humain : il laisse sa ligne de Verlauf et sonne à la chefin
+ *  (voir `backupSpur`) — une copie complète de l'entreprise quitte l'app. */
+export async function backupHerunterladen({ wer = null } = {}) {
+  const bk = await sammleBackup({ spur: true, wer, quelle: "download" });
   const txt = JSON.stringify(bk, null, 2);
   if (typeof document === "undefined") return bk; // hors navigateur (tests)
   const blob = new Blob([txt], { type: "application/json" });
@@ -624,7 +699,7 @@ export function backupFormFehler(keys) {
 }
 
 /** Valide qu'un objet est bien un backup Josan exploitable. */
-export function backupPruefen(obj) {
+export function backupPruefen(obj, { leerVerbieten = false } = {}) {
   if (!obj || typeof obj !== "object") return "Ungültige Datei (kein JSON-Objekt).";
   if (obj.app !== "josan-cockpit" || obj.typ !== "backup") return "Keine Josan-Backup-Datei.";
   if (!obj.keys || typeof obj.keys !== "object" || Array.isArray(obj.keys)) return "Backup ohne Daten (keys fehlt oder hat die falsche Form).";
@@ -639,6 +714,43 @@ export function backupPruefen(obj) {
   // 03.09.2026, agents (R26 · A5) : …et la FORME de ce que la photo porte.
   const formFehler = backupFormFehler(obj.keys);
   if (formFehler) return formFehler;
+  // ============================================================
+  //  04.09.2026, ronde ABC — UNE PHOTO DU VIDE NE SE RESTAURE PAS (liste B,
+  //  bloc « Argent » : « Aus Datei wiederherstellen ne refuse pas une photo
+  //  vide — backupPruefen ne pèse rien »).
+  //
+  //  CE QUI ÉTAIT MESURÉ. La maison sait DÉJÀ peser une photo : `backupGewicht`
+  //  existe depuis le 03.09 et sert au filet du second clic (« la plus pleine
+  //  reste », R26 ⒜⒝⒞). Mais la porte d'entrée manuelle, elle, ne pesait rien :
+  //  un fichier bien formé et parfaitement VIDE — la sauvegarde prise juste
+  //  après un Werksreset, celle d'une session de démo qu'on vient de vider,
+  //  celle d'un onglet qui n'avait rien chargé — passait toutes les
+  //  vérifications, et `backupWiederherstellen` REMETTAIT À VIDE tous les
+  //  magasins du périmètre (la règle SPEICHER ⑭ : « ce qui est vide dans la
+  //  photo est remis à vide »). Le toast disait alors « ✓ Wiederhergestellt »
+  //  et l'entreprise avait disparu. C'est exactement l'accident contre lequel
+  //  le filet automatique protège d'un côté, et que la porte manuelle laissait
+  //  entrer de l'autre.
+  //
+  //  LE REFUS EST NOMMÉ : il dit que le fichier est vide, pas « invalide » —
+  //  celui qui l'a sous les yeux doit pouvoir aller chercher le bon. Et il ne
+  //  juge QUE le zéro absolu : une petite entreprise, une photo maigre, une
+  //  restauration partielle voulue restent le droit de l'administrateur.
+  //
+  //  IL NE VAUT QUE POUR LA PORTE MANUELLE (`leerVerbieten`), ET C'EST VOULU.
+  //  Trois chemins de retour de la maison restaurent une photo que l'app a
+  //  prise ELLE-MÊME : le filet du reset, celui du Werksreset, et surtout
+  //  l'ANNULATION d'une restauration — dont la doctrine dit en toutes lettres
+  //  « l'annulation doit ramener l'instant d'AVANT, fût-il plus maigre »
+  //  (l.679 ci-dessus). Un monde légitimement vide — une entreprise qui vient
+  //  de sortir d'usine, une démo qu'on remet à zéro — est un état comme un
+  //  autre ; refuser d'y revenir enlèverait à l'administrateur son chemin de
+  //  retour au nom de sa protection. Le danger n'est pas le vide : c'est le
+  //  FICHIER INCONNU que quelqu'un ouvre depuis son disque en croyant y
+  //  retrouver son entreprise. C'est là, et là seulement, que la porte pèse.
+  // ============================================================
+  if (leerVerbieten && backupGewicht(obj) === 0)
+    return "Diese Sicherung ist LEER (kein einziger Datensatz) — sie würde alle Bereiche leeren. Bitte die richtige Datei wählen.";
   return null;
 }
 

@@ -88,7 +88,8 @@ function schreibtOhneSpur(src) {
     if (!/\},\s*$/.test(L[i]))
       for (j = i + 1; j < L.length && !/^ {2}\},?\s*$/.test(L[j]); j++);
     const body = L.slice(i, Math.min(j, L.length - 1) + 1).join("\n");
-    if (/\bsSet\(/.test(body) && !/logEreignis\(|spure\(/.test(body)) out.push(m[1]);
+    // 04.09 (ronde ABC) : un helper nomme <x>Spur( trace aussi — freigabeSpur du Lohn appelle logEreignis (lohn/repository.js ~141).
+    if (/\bsSet\(/.test(body) && !/logEreignis\(|spure\(|[a-zA-Z]+Spur\(/.test(body)) out.push(m[1]);
   }
   return [...new Set(out)];
 }

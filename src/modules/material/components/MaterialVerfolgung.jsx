@@ -74,7 +74,7 @@ function PruefFoto({ fileId, name, onLoaded, onOpen }) {
 }
 
 export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], wer, toast, openId, openEinheit=null, onOpenConsumed,
-  admin = false, onPlanMengeAendern,
+  admin = false, darfStorno = false, onPlanMengeAendern, // 04.09 (13 h) : darfStorno = darfSchreiben("material", drole) — le storno n est plus reserve a admin
   // 04.09.2026, R7 — le rôle, pour les gestes NEUFS de cet écran (la révision
   // d'une décision de Rückgabe). Le défaut « material » garde le
   // comportement d'aujourd'hui pour les appelants qui ne le passent pas
@@ -281,7 +281,16 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
     .sort((x, y) => (y.st.draussen - x.st.draussen) || String(x.a.name).localeCompare(String(y.a.name))),
     [inventar, bewegungen, q, lager, gescannt]);
 
-  const journal = useMemo(() => [...bewegungen].sort((a, b) => String(b.ts).localeCompare(String(a.ts))).slice(0, 300), [bewegungen]);
+  // 04.09.2026, constructeur B — LE FILTRE DES AUSGABEN PLANIFIÉES.
+  // Le Lager prépare le matériel d'un chantier qui commence lundi
+  // (`geplantFuer`). Sans filtre, ces pièces se noient dans les trois cents
+  // lignes du journal et personne ne sait ce qui est PRÊT mais pas parti.
+  const [nurGeplant, setNurGeplant] = useState(false);
+  const journal = useMemo(() => {
+    const alle = [...bewegungen].sort((a, b) => String(b.ts).localeCompare(String(a.ts)));
+    return (nurGeplant ? alle.filter((b) => !!b.geplantFuer) : alle).slice(0, 300);
+  }, [bewegungen, nurGeplant]);
+  const geplanteAnzahl = useMemo(() => bewegungen.filter((b) => !!b.geplantFuer).length, [bewegungen]);
   const bericht = useMemo(() => materialWochenBericht(inventar, bewegungen), [inventar, bewegungen]);
 
   const kategorien = useMemo(() => [...new Set(inventar.map((a) => a.kategorie).filter(Boolean))].sort(), [inventar]);
@@ -523,6 +532,98 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
         : tt("Freigabe zurückgenommen — das Material bleibt zugeordnet"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
     setBusyId(null);
+  };
+  // ============================================================
+  //  04.09.2026, constructeur B — LES QUATRE GESTES DE L'ARGENT.
+  //
+  //  Chacun passe par la boîte de la maison (`frage`, jamais un prompt), NOMME
+  //  l'article qu'il engage (n°314 / n°148), et porte un motif Pflicht. La
+  //  porte rejuge tout derrière l'écran : le droit (`rolle`), le mois clos, le
+  //  plafond du stock. L'écran ne fait qu'annoncer — il ne décide pas.
+  // ============================================================
+  const artName = (b) => (artById.get(b.artikelId) || {}).name || b.artikelId;
+  /** La quantité encore dehors sur la Baustelle de cette écriture. */
+  const nochDraussen = (b) => {
+    const stand = artikelStand(artById.get(b.artikelId), bewegungen);
+    const k = Object.keys(stand.jeBaustelle).find((x) => normName(x) === normName(b.baustelle));
+    return k ? stand.jeBaustelle[k] : 0;
+  };
+  /** Deux boîtes : le NOMBRE, puis le MOTIF. `frage` n'en porte qu'un champ —
+   *  on ne mélange donc pas un chiffre et une phrase dans la même ligne. */
+  const zahlUndGrund = async ({ titel, text, details, wert, grundLabel, okLabel = tt("Übernehmen") }) => { // 04.09, n145 : la boite nomme toujours son acte
+    const m = await frage({ titel, text, details,
+      eingabe: { label: tt("Menge"), pflicht: true, platzhalter: String(wert ?? "") },
+      okLabel: tt("Weiter") });
+    if (!m || !m.ok || !clean(m.text)) return null;
+    const g = await frage({ titel, text: `${text} · ${clean(m.text)}`,
+      eingabe: { label: grundLabel, pflicht: true }, okLabel: okLabel });
+    if (!g || !g.ok || !clean(g.text)) return null;
+    return { menge: clean(m.text), grund: clean(g.text) };
+  };
+  const mengeKorrigieren = async (b) => {
+    const a = await zahlUndGrund({
+      titel: tt("Menge dieser Buchung korrigieren"),
+      text: `${artName(b)} · ${b.baustelle || "—"}`,
+      details: tt("Die Buchung bleibt stehen — die alte Menge bleibt auf der Zeile lesbar, mit Name und Grund."),
+      wert: b.menge, grundLabel: tt("Grund der Korrektur (Pflicht)"),
+      okLabel: tt("Menge korrigieren") });
+    if (!a) return;
+    try { await mat.bewegungMengeKorrigieren(b.id, a.menge, a.grund, wer, { rolle: drole });
+      toast && toast(tt("Menge korrigiert — der Bestand ist aktualisiert ✓")); }
+    catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+  const annahmeKorrigieren = async (b, annahme) => {
+    if (annahme === "teilweise") {
+      const a = await zahlUndGrund({
+        titel: tt("Teilannahme korrigieren"),
+        text: `${artName(b)} · ${b.baustelle || "—"}`,
+        details: tt("Wie viel wurde wirklich angenommen? Der Rest kehrt ins Lager zurück."),
+        wert: b.mengeErhalten ?? b.menge, grundLabel: tt("Grund der Korrektur (Pflicht)"),
+        okLabel: tt("Annahme korrigieren") });
+      if (!a) return;
+      try { await mat.annahmeKorrigieren(b.id, { annahme, mengeErhalten: a.menge, grund: a.grund }, wer, { rolle: drole });
+        toast && toast(tt("Annahme korrigiert ✓")); }
+      catch (e) { toast && toast(tt(e.message), "err"); }
+      return;
+    }
+    const g = await frage({ titel: tt("Annahme korrigieren"),
+      text: `${artName(b)} · ${b.baustelle || "—"}`,
+      details: annahme === "voll"
+        ? tt("Die Übergabe gilt als vollständig angenommen — eine offene Rückbuchung wird entfernt.")
+        : tt("Die Übergabe gilt als abgelehnt — das Material kehrt ins Lager zurück."),
+      eingabe: { label: tt("Grund der Korrektur (Pflicht)"), pflicht: true },
+      okLabel: tt("Annahme korrigieren") });
+    if (!g || !g.ok || !clean(g.text)) return;
+    try { await mat.annahmeKorrigieren(b.id, { annahme, grund: g.text }, wer, { rolle: drole });
+      toast && toast(tt("Annahme korrigiert ✓")); }
+    catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+  const stornoAufheben = async (b) => {
+    const g = await frage({ titel: tt("Storno aufheben — warum?"),
+      text: `${artName(b)} · ${b.baustelle || "—"}`,
+      details: tt("Die Gegenbuchung wird zurückgenommen: das Material gilt wieder als auf der Baustelle. Beide Schritte bleiben im Verlauf."),
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true }, okLabel: tt("Storno aufheben") });
+    if (!g || !g.ok || !clean(g.text)) return;
+    try { await mat.stornoAufheben(b.id, g.text, wer, { rolle: drole });
+      toast && toast(tt("Storno aufgehoben — die Ausgabe gilt wieder ✓")); }
+    catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+  const verlustMelden = async (b, art) => {
+    const draussen = nochDraussen(b);
+    if (!(draussen > 0)) return toast && toast(tt("Nichts mehr draußen — bereits zurückgebucht"), "warn");
+    const a = await zahlUndGrund({
+      titel: art === "verlust" ? tt("Material als verloren melden") : tt("Material als beschädigt melden"),
+      text: `${artName(b)} · ${b.baustelle || "—"} · ${draussen} ${tt("draußen")}`,
+      details: tt("Das Material verlässt die Baustelle UND den Lagerbestand — es kommt nicht zurück. Der Wert wird abgeschrieben."),
+      wert: draussen,
+      grundLabel: art === "verlust" ? tt("Grund des Verlusts (Pflicht)") : tt("Beschreibung des Schadens (Pflicht)"),
+      okLabel: art === "verlust" ? tt("Verlust buchen") : tt("Schaden buchen") });
+    if (!a) return;
+    try { await mat.verlustBuchen({ artikelId: b.artikelId, art, baustelle: b.baustelle,
+      menge: a.menge, grund: a.grund, wer, rolle: drole });
+      toast && toast(art === "verlust"
+        ? tt("Verlust gebucht — Bestand abgeschrieben ✓") : tt("Schaden gebucht — Bestand abgeschrieben ✓")); }
+    catch (e) { toast && toast(tt(e.message), "err"); }
   };
   // Aperçu intégré (DateiVorschau) : les data:-URLs ne peuvent PAS être ouvertes
   // dans un nouvel onglet (bloquées par Chrome/Safari) — on affiche dans l'app.
@@ -908,7 +1009,14 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
       {tab === "journal" &&
         <section className="sec">
           <div className="sec-h"><span className="sec-n">🕓</span>
-            <span className="sec-t">{tt("JOURNAL — MATERIALBEWEGUNGEN")} ({journal.length})</span></div>
+            <span className="sec-t">{tt("JOURNAL — MATERIALBEWEGUNGEN")} ({journal.length})</span>
+            <span className="grow" />
+            {/* 04.09.2026, constructeur B — l'écran des Ausgaben PLANIFIÉES.
+                Le bouton ne se montre que s'il y a quelque chose à montrer :
+                un filtre qui ne filtre rien est un bouton mort. */}
+            {geplanteAnzahl > 0 && <button className={"btn-mini no-print" + (nurGeplant ? " on" : "")}
+              onClick={() => setNurGeplant((v) => !v)}>
+              📅 {tt("Nur geplante Ausgaben")} ({geplanteAnzahl})</button>}</div>
           <div className="sec-b">
             {admin && <div className="mat-admin-danger no-print" style={{marginBottom:10}}><div className="mat-audit-row"><b>🔐 {tt("Administrator-Werkzeuge")}</b><span className="grow"/>
               <button className="btn-mini red" onClick={journalLeeren}>{tt("Material-Dashboard zurücksetzen")}</button></div>
@@ -921,7 +1029,13 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                   <tbody>{journal.map((b) => (
                     <tr key={b.id}>
                       <td className="fns" style={{ whiteSpace: "nowrap" }}>{zeitLang(b.ts)}</td>
-                      <td>{b.typ === "rueckgabe" ? "↩ " + tt("Rückgabe") : "➡ " + tt("Ausgabe")}</td>
+                      {/* 04.09.2026, constructeur B — les deux types NOMMÉS de
+                          la perte portent leur nom dans la colonne Aktion :
+                          un Verlust n'est pas une Rückgabe, et le journal ne
+                          doit jamais les confondre à l'œil. */}
+                      <td>{b.typ === "verlust" ? "✖ " + tt("Verlust")
+                        : b.typ === "schaden" ? "💥 " + tt("Schaden")
+                        : b.typ === "rueckgabe" ? "↩ " + tt("Rückgabe") : "➡ " + tt("Ausgabe")}</td>
                       <td className="b">{(artById.get(b.artikelId) || {}).name || b.artikelId}</td>
                       <td className="r">{b.menge}</td>
                       <td className="fns">{b.baustelle || "—"}</td>
@@ -960,6 +1074,21 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                           {b.pruefTs && <span>{zeitLang(b.pruefTs)}</span>}
                           {b.pruefNotiz && <span>{b.pruefNotiz}</span>}
                         </div>}
+                        {/* 04.09.2026, constructeur B — CE QUI A ÉTÉ CORRIGÉ SE
+                            VOIT. Une pièce corrigée qui ressemble à une pièce
+                            de première main, c'est une pièce qui ment : la
+                            Menge d'avant, la réponse d'avant et le Storno levé
+                            restent lisibles sur la ligne, avec leur motif. */}
+                        {b.mengeVorher != null && <span className="wchip amber" style={{marginLeft:4}}
+                          title={(b.mengeKorrigiertGrund||"")+(b.mengeKorrigiertVon?` · ${b.mengeKorrigiertVon}`:"")}>
+                          ✎ {tt("Menge korrigiert")} ({b.mengeVorher} → {b.menge})</span>}
+                        {b.ersteAnnahme && <span className="wchip amber" style={{marginLeft:4}}
+                          title={(b.annahmeKorrigiertGrund||"")+(b.annahmeKorrigiertVon?` · ${b.annahmeKorrigiertVon}`:"")}>
+                          ✎ {tt("Annahme korrigiert")} ({tt(b.ersteAnnahme)} → {tt(b.annahme)})</span>}
+                        {b.stornoAufgehobenTs && <span className="wchip blue" style={{marginLeft:4}}
+                          title={(b.stornoAufgehobenGrund||"")+(b.stornoAufgehobenVon?` · ${b.stornoAufgehobenVon}`:"")}>
+                          ↺ {tt("Storno aufgehoben")}</span>}
+                        {b.geplantFuer && <span className="wchip blue" style={{marginLeft:4}}>📅 {tt("geplant für")} {b.geplantFuer}</span>}
                         {b.fotoId && <button className="linkbtn no-print" onClick={()=>dokumentOeffnen(b.fotoId, b.fotoName)}>📎 {tt("Foto öffnen")}</button>}
                       </td>
                       {/* n°148 : cette colonne n'est plus réservée aux outils
@@ -1062,7 +1191,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                             en dessous : c'est la même famille (défaire une
                             écriture comptable), donc le même rôle.
                             ============================================================ */}
-                        {admin && b.typ === "ausgabe" && b.fehlgeschlagen && !b.storniert &&
+                        {(admin || darfStorno) && b.typ === "ausgabe" && b.fehlgeschlagen && !b.storniert &&
                           <button className="linkbtn no-print" title={tt("Der Fehlschlag war ein Irrtum — die Übergabe gilt wieder als unterwegs")}
                             onClick={async()=>{
                               // n°314 / n°148 : la boîte NOMME l'objet qu'elle
@@ -1084,7 +1213,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                             POSITION, pas la part de cette remise). L'annonce lit
                             donc exactement la même autorité que la porte, calcul
                             pour calcul — une seule règle, deux lecteurs. */}
-                        {admin && b.typ === "ausgabe" && !b.storniert &&
+                        {(admin || darfStorno) && b.typ === "ausgabe" && !b.storniert &&
                           <button className="linkbtn no-print" title={tt("Ausgabe stornieren — Menge kehrt ins Lager zurück, die Buchung bleibt dokumentiert")}
                             onClick={async()=>{
                               const stand=artikelStand(artById.get(b.artikelId), bewegungen);
@@ -1125,7 +1254,40 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                               if(!a||!a.ok||!String(a.text).trim())return;const grund=a.text;
                               try{await mat.ausgabeStornieren(b.id, wer, grund);toast&&toast(tt("Storniert — Menge zurück im Lager ✓"));}
                               catch(err){toast&&toast(err.message,"err");}}}>↩ {tt("Storno")}</button>}
-                        {admin && <>{" "}<button className="linkbtn del" onClick={()=>journalLoeschen(b)}>🗑</button></>}</td>
+                        {/* ============================================================
+                            04.09.2026, constructeur B — LES QUATRE PORTES DE
+                            L'ARGENT, sur la ligne qu'elles engagent.
+
+                            Le DROIT décide de l'affichage (`darfIchSchreiben`,
+                            domaine `material`) et la porte le rejuge : un
+                            bouton caché n'est pas une garde, c'est une
+                            politesse. Le mois clos, lui, ne se lit qu'à la
+                            porte — un mois se ferme entre le rendu et le clic.
+                            ============================================================ */}
+                        {darfIchSchreiben && !b.storniert && !b.fehlgeschlagen && b.einheitNr == null &&
+                          <button className="linkbtn no-print" title={tt("Die gebuchte Menge war falsch — sie lässt sich korrigieren, die Buchung bleibt stehen")}
+                            onClick={()=>mengeKorrigieren(b)}>✎ {tt("Menge")}</button>}
+                        {darfIchSchreiben && b.typ === "ausgabe" && b.storniert &&
+                          <button className="linkbtn no-print" title={tt("Der Storno war ein Irrtum — die Ausgabe gilt wieder")}
+                            onClick={()=>stornoAufheben(b)}>↺ {tt("Storno aufheben")}</button>}
+                        {darfIchSchreiben && b.typ === "ausgabe" && b.annahme && !b.storniert && <>
+                          {b.annahme !== "voll" && <button className="linkbtn no-print"
+                            title={tt("Die Antwort des Mitarbeiters war falsch erfasst — doch vollständig angenommen")}
+                            onClick={()=>annahmeKorrigieren(b, "voll")}>✎ {tt("Doch voll erhalten")}</button>}
+                          {b.annahme !== "abgelehnt" && <button className="linkbtn no-print"
+                            title={tt("Die Antwort des Mitarbeiters war falsch erfasst — doch abgelehnt")}
+                            onClick={()=>annahmeKorrigieren(b, "abgelehnt")}>✎ {tt("Doch abgelehnt")}</button>}
+                          <button className="linkbtn no-print"
+                            title={tt("Nur ein Teil wurde angenommen — die erhaltene Menge korrigieren")}
+                            onClick={()=>annahmeKorrigieren(b, "teilweise")}>✎ {tt("Teilannahme")}</button>
+                        </>}
+                        {darfIchSchreiben && b.typ === "ausgabe" && !b.storniert && !b.fehlgeschlagen && <>
+                          <button className="linkbtn no-print" title={tt("Das Material ist verschwunden — Bestand abschreiben, der Mitarbeiter ist entlastet")}
+                            onClick={()=>verlustMelden(b, "verlust")}>✖ {tt("Verlust")}</button>
+                          <button className="linkbtn no-print" title={tt("Das Material ist auf der Baustelle zerstört worden — Bestand abschreiben")}
+                            onClick={()=>verlustMelden(b, "schaden")}>💥 {tt("Schaden")}</button>
+                        </>}
+                        {(admin || darfStorno) && <>{" "}<button className="linkbtn del" onClick={()=>journalLoeschen(b)}>🗑</button></>}</td>
                     </tr>))}</tbody>
                 </table></div>}
             {admin && mat.audit?.length>0 && <details className="hint" style={{marginTop:10}}><summary>{tt("Audit der administrativen Aktionen")} ({mat.audit.length})</summary>

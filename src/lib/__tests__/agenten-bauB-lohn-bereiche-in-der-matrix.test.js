@@ -1,0 +1,191 @@
+// ============================================================
+//  04.09.2026, ronde ABC — BANC DE CONSTRUCTION · DECISION C5 :
+//  « lohn_abzuege » ET « lohn_export » ENTRENT DANS LA MATRICE.
+//
+//  CE QUI ETAIT MESURE (liste C, point 5 — « la liste standard serait un
+//  arbitrage, pas une mesure »). Deux gestes de la paie n'avaient AUCUN
+//  domaine d'ecriture, donc aucun droit exprimable :
+//   · `LohnabzuegeTab` — la RETENUE sur salaire (Kraftstoff-Abzuege,
+//     Vorschuesse) : de l'argent retire a un homme sur sa fiche de paie ;
+//   · les QUATRE boutons d'export de `LohnBereich/MonatTab` (CSV, DATEV, PDF,
+//     Excel) — la paie du mois qui SORT de la maison.
+//  `darfSchreiben("lohn_abzuege", "master")` rendait `false` : le droit
+//  n'etait pas mal regle, il etait INEXPRIMABLE. Le seul garde etait le MENU.
+//
+//  LA CLAUSE DE LA RONDE, jouee ici : « aucun role ne perd un droit qu'il
+//  exercait a l'ecran ». Le releve du jour : `LohnBereich` ne se monte que
+//  sur la vue `lohnauto` ; quatre profils la portent (master, chefin,
+//  einsatzleiter, lohn) et l'Einsatzleitung n'atteint NI « Abzuege » NI
+//  « Lohn-Monat » — les deux groupes d'onglets vivent sous `{!nurSuivi && …}`
+//  (`nurSuivi = drole === "einsatzleiter"`), elle n'a que le suivi Buero du
+//  Bloc 15. Restent EXACTEMENT master, chefin, lohn : la liste standard.
+//
+//  Rien n'est lu dans le texte des sources : on interroge les FONCTIONS de la
+//  maison (`schreibRollen`, `darfSchreiben`, `unentziehbar`, `ansichtenVon`).
+// ============================================================
+import { describe, it, expect } from "vitest";
+import {
+  SCHREIB_BEREICHE, DISPO_ALLOW, DROLE_START,
+  schreibRollen, darfSchreiben, unentziehbar, schreibRechteFehler,
+  istProfil, ansichtenVon, startAnsicht,
+} from "../roles.js";
+
+const PROFILE = Object.keys(DISPO_ALLOW);
+const NEU = ["lohn_abzuege", "lohn_export", "lohn"]; // 13 h : + lohn (Freigabe du salaire), superviseur ABC
+/** L'ecran — et le seul — qui monte `LohnBereich` (App.jsx : `view==="lohnauto"`). */
+const LOHN_SCHIRM = "lohnauto";
+/** Le releve d'AVANT, recopie a la main : qui atteignait ces deux gestes. */
+const VORHER_ABZUEGE = ["master", "chefin", "lohn"];
+const VORHER_EXPORT = ["master", "chefin", "lohn"];
+
+describe("① les deux domaines existent, et ils portent leur geste dans leur nom", () => {
+  it("« lohn_abzuege » et « lohn_export » sont dans la table, etiquetes", () => {
+    expect(SCHREIB_BEREICHE.lohn_abzuege, "aucun domaine « lohn_abzuege »").toBeTruthy();
+    expect(SCHREIB_BEREICHE.lohn_abzuege.label).toBe("Lohnabzüge");
+    expect(SCHREIB_BEREICHE.lohn_export, "aucun domaine « lohn_export »").toBeTruthy();
+    expect(SCHREIB_BEREICHE.lohn_export.label).toBe("Lohn-Export");
+  });
+
+  it("DEUX domaines et non un : la direction peut ouvrir l'un sans l'autre", () => {
+    // Retenir sur la paie d'UN homme et exporter la paie de TOUS ne sont pas
+    // le meme acte. Un seul domaine interdirait pour toujours de les separer.
+    expect(SCHREIB_BEREICHE.lohn_abzuege).not.toBe(SCHREIB_BEREICHE.lohn_export);
+    const nurAbzug = { lohn_abzuege: ["lohn"], lohn_export: ["chefin"] };
+    expect(darfSchreiben("lohn_abzuege", "lohn", nurAbzug)).toBe(true);
+    expect(darfSchreiben("lohn_export", "lohn", nurAbzug),
+      "la surcharge REMPLACE : la paie ne sort plus par lui").toBe(false);
+  });
+
+  it("chaque domaine tient le contrat de la table (label, standard, vrais profils)", () => {
+    for (const b of NEU) {
+      const def = SCHREIB_BEREICHE[b];
+      expect(typeof def.label, `${b} sans etiquette lisible`).toBe("string");
+      expect(def.label.length).toBeGreaterThan(2);
+      expect(Array.isArray(def.standard), `standard ${b}`).toBe(true);
+      for (const r of def.standard)
+        expect(istProfil(r), `${b} : « ${r} » n'est pas un profil de la matrice`).toBe(true);
+      expect(def.standard, `${b} : l'Administrator n'est jamais absent`).toContain("master");
+    }
+  });
+});
+
+describe("② LA MESURE, PAS L'ARBITRAGE — qui gagne, qui perd", () => {
+  it("la liste est EXACTEMENT ceux qui atteignaient le geste ce matin", () => {
+    expect([...schreibRollen("lohn_abzuege")].sort()).toEqual([...VORHER_ABZUEGE].sort());
+    expect([...schreibRollen("lohn_export")].sort()).toEqual([...VORHER_EXPORT].sort());
+  });
+
+  it("PERSONNE NE GAGNE : les onze autres profils restent dehors, case par case", () => {
+    for (const b of NEU)
+      for (const p of PROFILE.filter((x) => !VORHER_ABZUEGE.includes(x)))
+        expect(darfSchreiben(b, p), `${p} ne touchait pas « ${b} »`).toBe(false);
+  });
+
+  it("PERSONNE NE PERD : les trois habilites passent les deux portes", () => {
+    for (const b of NEU)
+      for (const p of VORHER_ABZUEGE)
+        expect(darfSchreiben(b, p), `${p} ecrivait deja « ${b} »`).toBe(true);
+  });
+
+  it("l'Einsatzleitung ne perd rien : elle n'a jamais eu ni Abzuege ni Export", () => {
+    // Bloc 15 : elle recoit `lohnauto` en LECTURE, et l'ecran ne lui rend que
+    // le suivi Buero (`nurSuivi`). Elle garde sa vue, elle n'entre pas dans
+    // les deux domaines — c'est le releve, pas une decision de ce jour.
+    expect(ansichtenVon("einsatzleiter"), "sa vue de suivi reste").toContain(LOHN_SCHIRM);
+    for (const b of NEU) expect(darfSchreiben(b, "einsatzleiter"), b).toBe(false);
+  });
+
+  it("nul ne peut ECRIRE ces domaines sans en VOIR l'ecran (n155, a l'envers)", () => {
+    for (const b of NEU)
+      for (const p of SCHREIB_BEREICHE[b].standard)
+        expect(ansichtenVon(p), `${p} ecrit « ${b} » sans voir ${LOHN_SCHIRM}`).toContain(LOHN_SCHIRM);
+  });
+
+  it("et personne d'AUTRE que ces quatre-la n'a l'ecran : la porte de derriere est fermee", () => {
+    const sehen = PROFILE.filter((p) => ansichtenVon(p).includes(LOHN_SCHIRM));
+    expect(sehen.sort()).toEqual(["chefin", "einsatzleiter", "lohn", "master"]);
+  });
+});
+
+describe("③ les garde-fous de la table valent aussi pour les deux nouveaux", () => {
+  it("master et chefin ne se laissent pas decocher (Q9)", () => {
+    for (const b of NEU) {
+      expect(unentziehbar(b).sort(), b).toEqual(["chefin", "master"]);
+      expect(schreibRechteFehler(b, ["lohn"]),
+        "retirer la GF d'un domaine ou le standard la porte doit etre REFUSE et DIT")
+        .toMatch(/behalten ihr Schreibrecht/);
+    }
+  });
+
+  it("le teamleiter n'est indecochable que la ou il ecrit deja — il n'ecrit pas la paie", () => {
+    for (const b of NEU) expect(unentziehbar(b)).not.toContain("teamleiter");
+  });
+
+  it("une surcharge vide ou illisible retombe sur le standard, jamais sur « personne »", () => {
+    for (const b of NEU) {
+      expect(schreibRollen(b, { [b]: [] }), b).toEqual(SCHREIB_BEREICHE[b].standard);
+      expect(schreibRollen(b, { [b]: ["nicht-ein-profil"] }), b).toEqual(SCHREIB_BEREICHE[b].standard);
+      expect(schreibRollen(b, { [b]: "kaputt" }), b).toEqual(SCHREIB_BEREICHE[b].standard);
+    }
+  });
+
+  it("une surcharge valable remplace la liste et garde l'Administrator", () => {
+    const r = schreibRollen("lohn_export", { lohn_export: ["statistiker"] });
+    expect(r, "l'Administrator n'est JAMAIS retirable").toContain("master");
+    expect(r).toContain("statistiker");
+    expect(darfSchreiben("lohn_export", "lohn", { lohn_export: ["statistiker"] }),
+      "une surcharge REMPLACE, elle ne s'ajoute pas").toBe(false);
+  });
+
+  it("la liste standard sort en COPIE — la matrice ne se mute pas depuis l'appelant (R06)", () => {
+    for (const b of NEU) {
+      const a = schreibRollen(b);
+      a.push("material");
+      expect(schreibRollen(b), `la matrice « ${b} » a ete mutee par un appelant`)
+        .not.toContain("material");
+    }
+  });
+
+  it("un nom que la matrice ignore ne recoit rien — des deux cotes (Q06/Q41)", () => {
+    for (const x of [null, undefined, "", "toString", "constructor", " lohn", "kein_profil"])
+      for (const b of NEU)
+        expect(darfSchreiben(b, x), `${b}/${String(x)}`).toBe(false);
+  });
+});
+
+describe("④ AUCUN domaine preexistant n'a bouge d'un profil", () => {
+  it("les dix-sept d'hier, liste exacte", () => {
+    const AVANT = {
+      plan: ["master", "chefin", "teamleiter", "einsatzleiter"],
+      material: ["master", "chefin", "teamleiter", "einsatzleiter", "material"],
+      fuhrpark: ["master", "chefin", "fuhrpark"],
+      bestaetigung: ["master", "chefin", "einsatzleiter"],
+      durchfuehrung: ["master", "chefin", "einsatzleiter", "teamleiter", "lohn"],
+      nachtrag: ["master", "chefin", "teamleiter", "projektmanager"],
+      nachtrag_entscheiden: ["master", "chefin"],
+      abschluss: ["master", "chefin", "lohn"],
+      ln: ["master", "chefin", "lnb"],
+      einsatz_freigabe: ["master", "chefin", "einsatzleiter"],
+      buero: ["master", "chefin", "lohn"],
+      kraftstoff: ["master", "chefin", "kraftstoff"],
+      unterkunft: ["master", "chefin", "einsatzleiter", "verwaltung", "unterkunft"],
+      fahrgemeinschaft: ["master", "chefin", "einsatzleiter", "fuhrpark", "fahrgemeinschaft"],
+      dateien: ["master", "chefin", "teamleiter", "einsatzleiter", "lnb", "kraftstoff",
+        "fuhrpark", "verwaltung", "lohn"],
+      kosten: ["master", "chefin", "statistiker"],
+      entscheidung: ["master", "chefin", "teamleiter"],
+    };
+    for (const [b, liste] of Object.entries(AVANT))
+      expect(schreibRollen(b), `« ${b} » a change en passant`).toEqual(liste);
+    expect(Object.keys(SCHREIB_BEREICHE).length,
+      "dix-sept d'hier + les deux de C5").toBe(Object.keys(AVANT).length + NEU.length);
+  });
+
+  it("et rien du reste de la matrice n'a bouge : accueils et vues intacts", () => {
+    for (const p of PROFILE) {
+      expect(ansichtenVon(p), `accueil ${p}`).toContain(startAnsicht(p));
+      if (DROLE_START[p]) expect(startAnsicht(p), p).toBe(DROLE_START[p]);
+    }
+    expect(startAnsicht("lohn"), "la paie ouvre toujours sur Lohn (automatisch)").toBe("lohnauto");
+  });
+});

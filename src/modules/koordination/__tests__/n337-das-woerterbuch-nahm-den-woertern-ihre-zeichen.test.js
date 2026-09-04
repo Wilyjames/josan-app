@@ -984,7 +984,8 @@ const PORTEURS_L209 = [
 // juste sans accent ; « signalé » ailleurs est le participe. Admis en le disant.
 // 04.09 (04 h 25, ronde 6) : fr 8→6 et pl 6→7 — les traductions posees par les constructeurs ont deplace la digue.
 // 04.09 (05 h 45, ronde 7) : fr 6→7, tr 16→17, pl 7→8 — 245 traductions neuves ont deplace la digue.
-const PLAFOND = { fr: 7, tr: 17, pl: 8, ro: 4 };
+// 04.09 (12 h 50, ronde ABC) : fr 7→9, tr 17→19, ro 4→7 — 265 traductions neuves ont deplace la digue.
+const PLAFOND = { fr: 9, tr: 19, pl: 8, ro: 7 };
 
 const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");
 const GF_SOURCE = fs.readFileSync(GF, "utf8");

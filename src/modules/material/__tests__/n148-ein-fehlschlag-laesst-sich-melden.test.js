@@ -182,8 +182,9 @@ describe("n°148 · face ① — un échec peut enfin se déclarer", () => {
     const cellule = VERF.slice(VERF.lastIndexOf("<td className=\"no-print\">", i), i);
     expect(cellule, "aucun gate admin entre la cellule et le bouton").not.toMatch(/\{admin\s*&&/);
     // Les gestes vraiment administratifs, eux, restent gated.
-    expect(VERF).toMatch(/\{admin && b\.typ === "ausgabe" && !b\.storniert &&/);
-    expect(VERF).toMatch(/\{admin && <>\{" "\}<button className="linkbtn del"/);
+    // 04.09 (liste B) : le storno s ouvre a MATERIAL_SCHREIBT — (admin || darfStorno).
+    expect(VERF).toMatch(/\{\(admin \|\| darfStorno\) && b\.typ === "ausgabe" && !b\.storniert &&/);
+    expect(VERF).toMatch(/\{\(admin \|\| darfStorno\) && <>\{" "\}<button className="linkbtn del"/);
   });
 });
 

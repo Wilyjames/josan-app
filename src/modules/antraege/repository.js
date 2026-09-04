@@ -1133,6 +1133,95 @@ const kv = {
     }
     return neu;
   },
+
+  // ============================================================
+  //  04.09.2026 — LA DIGNITÉ : LE POINTAGE FAUX SE CORRIGE.
+  //
+  //  `checkinBuchen` horodate au serveur (« jamais antidaté »), calcule l'écart
+  //  au début planifié et fait descendre ce retard dans la NOTE du Mitarbeiter
+  //  (`notation#puenktlichkeitBuchen`). Tout cela est juste — tant que l'heure
+  //  du clic est l'heure d'arrivée.
+  //
+  //  Elle ne l'est pas toujours : pas de réseau sur le chantier à 6 h et le
+  //  clic part à 6 h 25 ; la Schicht a été décalée après coup ; l'homme a
+  //  pointé de la voiture, garé devant, cinq minutes après être entré. Le
+  //  pointage était GRAVÉ : aucune porte du dépôt ne le touchait, et le malus
+  //  restait sur sa note pour un retard qui n'a pas eu lieu. Il n'avait aucun
+  //  moyen de le faire corriger — la définition même d'une décision sans
+  //  chemin de retour.
+  //
+  //  RÈGLE DU 04.09, appliquée mot pour mot : rôle habilité (`durchfuehrung` —
+  //  le constat d'après la Schicht, celui qui commande la paie), MOTIF
+  //  obligatoire, verrou du mois de paie, ligne de Verlauf avant/après avec
+  //  l'auteur, et la cloche au MITARBEITER : c'est SA note qui bouge, il
+  //  l'apprend. Rien n'est effacé — l'heure d'origine descend dans
+  //  `korrekturen`, le pointage reste le sien.
+  //
+  //  L'ancien point de note est RETIRÉ (`puenktlichkeitStornieren`) et le
+  //  nouveau posé : sans le retrait, les deux s'additionneraient et la
+  //  correction PUNIRAIT au lieu de réparer (leçon R18/A6, le check-in doublé).
+  // ============================================================
+  async checkinKorrigieren({ checkinId, amNeu, grund, akteur, rolle, schreibRechte = null }) {
+    if (!darfSchreiben("durchfuehrung", rolle, schreibRechte))
+      throw new Error("Nur die Einsatzleitung korrigiert einen Check-in");
+    if (!clean(grund))
+      throw new Error("Eine Korrektur braucht einen Grund — bitte die Notiz ausfüllen");
+    const neuIso = String(amNeu || "").trim();
+    if (!neuIso || Number.isNaN(new Date(neuIso).getTime()))
+      throw new Error("Neue Uhrzeit fehlt oder ist unlesbar");
+    const S = norm(await sGet(SONSTIGE_KEY, null));
+    const c = S.checkins.find((x) => x.id === checkinId);
+    if (!c) throw new Error("Check-in nicht gefunden");
+    // Le verrou du mois de PAIE, des DEUX côtés : on ne déplace pas une
+    // présence hors d'un mois arrêté, et on ne la fait pas entrer dans un
+    // autre mois arrêté. Le doute (mois illisible) ne fabrique pas un refus.
+    for (const monat of new Set([String(c.am || "").slice(0, 7), neuIso.slice(0, 7)])) {
+      if (!/^\d{4}-\d{2}$/.test(monat)) continue;
+      let zu;
+      try { zu = await abschlussRepository.istGeschlossen(monat); }
+      catch { zu = false; }
+      if (zu) throw new Error(`Monat ${monat} ist abgeschlossen — zuerst den Monat wieder öffnen`);
+    }
+    const p = c.startIso ? puenktlichkeit(neuIso, c.startIso) : { minuten: 0, stufe: "puenktlich" };
+    // Un no-op ne se journalise pas et ne sonne pas (doctrine `durchfuehrung`) :
+    // la même heure re-signée n'est pas une décision.
+    if (neuIso === c.am) return c;
+    const jetztIso = jetzt();
+    const korrektur = { amAlt: c.am, amNeu: neuIso, minutenAlt: c.minuten,
+      minutenNeu: p.minuten, stufeAlt: c.stufe, stufeNeu: p.stufe,
+      grund: clean(grund), akteur: akteur || null, rolle: rolle || null, ts: jetztIso };
+    const neu = { ...c, am: neuIso, minuten: p.minuten, stufe: p.stufe,
+      korrigiert: true, korrekturen: [...(c.korrekturen || []), korrektur],
+      updatedAt: jetztIso };
+    await sSet(SONSTIGE_KEY, { ...S,
+      checkins: S.checkins.map((x) => (x.id === checkinId ? neu : x)) });
+    // La NOTE suit le fait : l'ancien point tombe, le nouveau se pose. Le
+    // module notation trace les deux mouvements de son côté (n°158).
+    let punkteZurueck = 0;
+    if (c.mitarbeiterId) {
+      try {
+        const r = await notationRepository.puenktlichkeitStornieren(checkinId);
+        punkteZurueck = (r && r.punkte) || 0;
+        await notationRepository.puenktlichkeitBuchen({
+          mitarbeiterId: c.mitarbeiterId, minutenVerspaetung: p.minuten, refId: checkinId,
+        });
+      } catch (e) { console.warn("[antraege] puenktlichkeit", e); }
+    }
+    await spure({ aktion: "checkin_korrigiert", akteur: akteur || null, rolle: rolle || null,
+      vorher: c.stufe, nachher: neu.stufe, grund: clean(grund),
+      ref: { checkinId, zuweisungRef: c.zuweisungRef, baustelle: c.baustelle },
+      details: { mitarbeiterId: c.mitarbeiterId, amAlt: c.am, amNeu: neuIso,
+        minutenAlt: c.minuten, minutenNeu: p.minuten, punkteZurueck } });
+    // C'est SA note : il apprend que le pointage a bougé, et pourquoi.
+    if (c.mitarbeiterId)
+      await melde({ an: "ma:" + c.mitarbeiterId, typ: "checkin_korrigiert", prioritaet: "wichtig",
+        id: "checkin-korrektur:" + checkinId,
+        titel: "Dein Check-in wurde korrigiert",
+        text: `${c.baustelle || "Schicht"}: ${c.minuten > 0 ? `+${c.minuten}′` : "pünktlich"}`
+          + ` → ${p.minuten > 0 ? `+${p.minuten}′` : "pünktlich"} — ${clean(grund)}.`,
+        ziel: { tab: "antr" } });
+    return neu;
+  },
 };
 
 const _sonstigeAntraegeRepositoryRoh = {
@@ -1165,6 +1254,10 @@ const _sonstigeAntraegeRepositoryRoh = {
   async genehmigungZuruecknehmen(a) { return kv.genehmigungZuruecknehmen(a); },
   async abzugStornieren(a) { return kv.abzugStornieren(a); },
   async checkinBuchen(a) { return kv.checkinBuchen(a); },
+  // 04.09.2026 — la correction d'un pointage (motif, rôle, mois clos, cloche).
+  // Sérialisée comme le reste : une correction et un pointage lancés ensemble
+  // ne se chevauchent pas.
+  async checkinKorrigieren(a) { return kv.checkinKorrigieren(a); },
   // AUDIT 06.08 (JOSAN-P0-003) — cette ligne MANQUAIT. `kv.vorschussAbziehen`
   // existait, mais la délégation ne la reprenait pas : `seriellesRepository`
   // ne réexpose que les clés de CET objet, donc le bouton « am 15. abgezogen »

@@ -250,12 +250,26 @@ const BEKANNT = {
   // du helper `spure` (ou de la porte du magasin), que le detecteur de ⑦ ne
   // voit pas parce qu'il ne lit que le CORPS de la methode.
   ln: ["entfernen"],
-  // 03.09 (14 h) : konfigSetzen — PROUVE PAR EXECUTION, pas par lecture. Le banc
-  // agenten-n158-die-sechs-die-spure-tragen.test.js appelle la methode par la
-  // porte REELLE du depot et relit la ligne ecrite au Verlauf ; la trace part
-  // du helper `spure` (ou de la porte du magasin), que le detecteur de ⑦ ne
-  // voit pas parce qu'il ne lit que le CORPS de la methode.
-  lohn: ["konfigSetzen"],
+  // 04.09.2026, ronde ABC (constructeur « app-jsx », propriétaire de cette
+  // liste) — `lohn.konfigSetzen` SORT. La dispense datait du 03.09 : la trace
+  // partait alors d'un helper que le détecteur de ⑦ ne voit pas, parce qu'il
+  // ne lit que le CORPS de la méthode. Ce n'est plus vrai — la clause ⑩ le dit,
+  // et elle a raison : garder ici le nom d'un acte qui trace, c'est
+  // l'autoriser à redevenir muet sans qu'aucun banc ne rougisse.
+  //
+  //  · `freigeben` et `freigabeZuruecknehmen` ENTRENT, et ce sont DEUX FAUX
+  //    POSITIFS DÉCLARÉS, de la famille exacte de `material.rueckgabeEntscheiden`
+  //    ci-dessus : la Freigabe du salaire (portes neuves du 04.09,
+  //    lohn/repository.js:186 et :222) trace par le helper `freigabeSpur`
+  //    (l.140), qui appelle `logEreignis({domaene:"lohn", …})` avec `vorher`,
+  //    `nachher`, `grund` et l'acteur. Le détecteur de ⑦ ne lit que le CORPS
+  //    de la méthode : il ne voit pas un helper. La trace n'est donc pas
+  //    supposée ici, elle est PROUVÉE PAR EXÉCUTION — le banc
+  //    `agenten-bauB-app-material-monatsschloss-und-rollen.test.js` joue
+  //    `lohnRepository.freigeben` sur le magasin en mémoire et RELIT la ligne
+  //    du Verlauf. Ce sont des portes d'ARGENT : une dispense qui ne serait
+  //    pas prouvée n'aurait rien à faire ici.
+  lohn: ["freigeben", "freigabeZuruecknehmen"],
   // 03.09 (14 h) : stellungnahmeLoeschen — PROUVE PAR EXECUTION, pas par lecture. Le banc
   // agenten-n158-die-sechs-die-spure-tragen.test.js appelle la methode par la
   // porte REELLE du depot et relit la ligne ecrite au Verlauf ; la trace part

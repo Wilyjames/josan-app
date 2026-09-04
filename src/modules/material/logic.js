@@ -816,6 +816,13 @@ export function geplanteAusgabe(artikel, weeks = [], bewegungen = [], now = new 
 
 /** État courant d'un article d'après ses bewegungen : combien au Lager, dehors,
  *  et la répartition par Baustelle (jamais négatif par chantier). */
+/** 04.09.2026, constructeur B — les trois types qui SOLDENT une sortie.
+ *  Une seule autorité, lue par les deux comptes de ce fichier : le jour où
+ *  un quatrième type naîtra, il n'y aura pas deux endroits à corriger. */
+export const MAT_ABGANG = new Set(["rueckgabe", "verlust", "schaden"]);
+/** Les deux types NOMMÉS de la perte — libellés à l'écran, pas des chaînes
+ *  libres : `verlust` (disparu) et `schaden` (détruit sur place). */
+export const MAT_VERLUST_ARTEN = ["verlust", "schaden"];
 export function artikelStand(artikel, bewegungen = []) {
   const id = artikel && artikel.id;
   const bestand = mengeZahl(artikel && artikel.bestand) || 0;
@@ -823,7 +830,13 @@ export function artikelStand(artikel, bewegungen = []) {
   for (const b of bewegungen || []) {
     if (!b || b.artikelId !== id) continue;
     const k = clean(b.baustelle) || "—";
-    je[k] = (je[k] || 0) + (b.typ === "rueckgabe" ? -1 : 1) * (mengeZahl(b.menge) || 0);
+    // 04.09.2026, constructeur B — VERLUST et SCHADEN sont deux types de
+    // mouvement NOMMÉS. Comme une Rückgabe ils SOLDENT ce qui est dehors
+    // (l'homme n'en est plus comptable) ; contrairement à elle la marchandise
+    // ne revient pas au Lager — c'est pourquoi la porte `verlustBuchen`
+    // diminue AUSSI le `bestand` de l'article. Sans cette ligne, un outil
+    // perdu resterait « draußen » pour l'éternité.
+    je[k] = (je[k] || 0) + (MAT_ABGANG.has(b.typ) ? -1 : 1) * (mengeZahl(b.menge) || 0);
   }
   const jeBaustelle = {}; let draussen = 0;
   for (const [k, v] of Object.entries(je)) {
@@ -2174,7 +2187,7 @@ export function meinMaterial(inventar, bewegungen, maName) {
       if (b.ts) (ausgJe[k] || (ausgJe[k] = [])).push(b);
       continue;
     }
-    je[k] = (je[k] || 0) + (b.typ === "rueckgabe" ? -1 : 1) * (mengeZahl(b.menge) || 0);
+    je[k] = (je[k] || 0) + (MAT_ABGANG.has(b.typ) ? -1 : 1) * (mengeZahl(b.menge) || 0);
     if (b.typ === "ausgabe" && b.ts) (ausgJe[k] || (ausgJe[k] = [])).push(b);
   }
   const out = [];

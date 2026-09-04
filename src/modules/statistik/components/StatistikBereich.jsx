@@ -242,12 +242,20 @@ function baustellenNamen(data) {
 /* Exporté pour le banc de rendu de la ronde 7 (même raison que
    `RechnungZeitraumVorschlag` ci-dessous) : le bouton de masse « ↩ Alle
    Zuordnungen zurücksetzen » se prouve RENDU, pour le bon profil. */
-export function ZuordnungTab({ st, data, toast, drole }) {
+export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
   const namen = useMemo(() => baustellenNamen(data), [data]);
   // S59 (audit SZENARIEN) — « StatistikBereich.jsx n'appelle jamais
   // darfSchreiben : les boutons l.346-364 restent armés ». Winter cliquait
   // `Vorschlagen`, le bouton était là, et rien ne le refusait.
-  const darf = darfSchreiben("kosten", drole);
+  // 04.09.2026, ronde ABC — …et la matrice RÉGLÉE ne voyageait pas jusqu'ici :
+  // `darfSchreiben("kosten", drole)` sans troisième argument lit la liste PAR
+  // DÉFAUT du domaine. Le tableau des droits (`state:stammdaten.schreibrechte`)
+  // pouvait donc ouvrir « kosten » à un profil de plus — le repository, lui,
+  // le laissait écrire — et cet écran continuait de lui cacher les boutons ;
+  // ou l'inverse, il les montrait à qui la chefin venait de retirer le droit,
+  // et le refus n'arrivait qu'après le clic. Une seule autorité des deux côtés.
+  const darfKosten = darfSchreiben("kosten", drole, schreibRechte);
+  const darf = darfKosten;
   // La file DÉCOULE du modèle réglé — « ensuite on a le vorschlag » (Wortlaut 27).
   const baustellen = useMemo(
     () => [...new Set(allEinsaetze(data).map((e) => `${clean(e.baustelle)}|${clean(e.anr)}`))]
@@ -263,6 +271,17 @@ export function ZuordnungTab({ st, data, toast, drole }) {
   const erledigt = liste.filter((x) => x.status !== "vorschlag");
 
   const [busy, setBusy] = useState(false);
+  /* 04.09.2026, ronde ABC — LA SÉLECTION PARTIELLE (liste B, bloc « Argent »).
+     Les deux gestes de masse étaient des gestes du TOUT : « tous les
+     Vorschläge » ou rien. Sur une file de cinquante lignes dont douze sont
+     évidentes et trente-huit demandent un œil, « tout ou rien » veut dire
+     « une par une » — donc, en pratique, jamais. Les cases à cocher n'ouvrent
+     AUCUN droit neuf : elles rétrécissent le lot. Toutes les gardes tiennent
+     ligne par ligne dans la porte (rôle, mois clos, motif, Verlauf). */
+  const [auswahl, setAuswahl] = useState(() => new Set());
+  const umschalten = (id) => setAuswahl((a) => {
+    const n = new Set(a); if (n.has(id)) n.delete(id); else n.add(id); return n;
+  });
   const entscheide = async (kp, status, baustelle) => {
     try {
       // §14.1 : la commande dit AUSSI ce que l'affectation fait bouger.
@@ -272,8 +291,15 @@ export function ZuordnungTab({ st, data, toast, drole }) {
       // EXACTEMENT la même question que le repository (`monatsWache`), et une
       // seule autorité : `abschlussRepository.istGeschlossen`.
       await monatsWache(kp.datum);
+      // 04.09.2026, ronde ABC — LA DATE VOYAGE AVEC LA COMMANDE. La commande
+      // §14.1 transporte `datum` et `drole` jusqu'à la porte depuis la ronde 7
+      // (befehle.metier.js, ⑧) ; cet écran, lui, ne les donnait qu'à moitié :
+      // sans `datum`, les deux gardes du repository (`rollenWache`,
+      // `monatsWache`) tournaient à vide côté porte et la seule barrière du
+      // mois clos était le `monatsWache(kp.datum)` posé une ligne plus haut.
+      // Même fonction, même autorité — mais elle vit désormais des DEUX côtés.
       const { auswirkungen, ergebnis } = await kostenZuordnen({
-        kostenId: kp.id, status, baustelle, akteur: akteurName(drole), drole });
+        kostenId: kp.id, status, baustelle, akteur: akteurName(drole), drole, datum: kp.datum });
       const r = auswirkungen.find((a) => a.was === "rentabilitaet");
       // Le `Zurücksetzen` n'a pas de RPC serveur : sous bascule tables, le
       // serveur garde la décision que l'app vient de défaire. On le DIT à
@@ -301,7 +327,7 @@ export function ZuordnungTab({ st, data, toast, drole }) {
         try { await monatsWache(kp.datum); }
         catch { gesperrt.push(kp); continue; }
         await kostenZuordnen({ kostenId: kp.id, status: "bestaetigt",
-          akteur: akteurName(drole), drole });
+          akteur: akteurName(drole), drole, datum: kp.datum });
         uebernommen++;
       }
       toast && toast(tt("Alle Vorschläge übernommen") + ` (${uebernommen})`
@@ -344,6 +370,42 @@ export function ZuordnungTab({ st, data, toast, drole }) {
     setBusy(false);
   };
 
+  /* 04.09.2026, ronde ABC — REFUSER EN MASSE, ET SUR UNE SÉLECTION.
+     « Vorschlag annehmen » avait son geste d'ensemble depuis le 19.07 ;
+     « Ablehnen → pauschal », qui SORT l'argent d'un chantier nommé pour
+     l'envoyer à la Pauschal-Umlage, n'en avait aucun. Le motif est
+     obligatoire dans ce sens-là (la porte le redemande de toute façon), et
+     le mois clos refuse position par position — les bloquées sont nommées. */
+  const massenEntscheid = async (lot, status) => {
+    if (!lot.length) return;
+    const ablehnen = status === "abgelehnt";
+    const a = await frage({
+      titel: ablehnen ? tt("Ausgewählte Kosten ablehnen → Pauschal-Umlage?") : tt("Ausgewählte Vorschläge übernehmen?"),
+      gefahr: ablehnen,
+      text: `${lot.length} ${tt("Kostenposition(en)")}`,
+      details: ablehnen ? tt("Der Betrag verlässt die vorgeschlagene Baustelle und wird pauschal umgelegt.") : undefined,
+      eingabe: ablehnen ? { label: tt("Grund (Pflicht)"), pflicht: true } : undefined,
+      okLabel: ablehnen ? tt("Ablehnen → pauschal") : tt("Übernehmen"),
+    });
+    if (!a || (ablehnen && !a.ok)) return;
+    setBusy(true);
+    try {
+      const daten = {}; for (const kp of lot) daten[kp.id] = kp.datum || null;
+      const r = await statistikRepository.zuordnungenEntscheiden({
+        kostenIds: lot.map((kp) => kp.id), status, akteur: akteurName(drole), drole,
+        grund: ablehnen ? a.text : "", daten });
+      const gesperrt = (r.gesperrt || []).length;
+      toast && toast((ablehnen ? tt("Kosten abgelehnt → Pauschal-Umlage") : tt("Zuordnungen übernommen"))
+        + ` (${(r.entschieden || []).length})`
+        + (gesperrt ? ` · ⚠ ${gesperrt} ${tt("im abgeschlossenen Monat übersprungen")}` : "")
+        + (r.serverOffen ? ` · ⚠ ${tt("Server noch nicht zurückgesetzt — bitte melden")}` : ""),
+      gesperrt || r.serverOffen ? "err" : undefined);
+      setAuswahl(new Set());
+    } catch (e) { toast && toast(String(e.message || e), "err"); }
+    setBusy(false);
+  };
+  const gewaehlt = offen.filter((kp) => auswahl.has(kp.id));
+
   return (
     <div className="kf-lt stk">
       <section className="sec">
@@ -351,14 +413,31 @@ export function ZuordnungTab({ st, data, toast, drole }) {
           <span className="sec-t">{tt("KOSTEN-ZUORDNUNG — VORSCHLÄGE")} ({offen.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Alle Kosten mit Bezug zu einer Baustelle steigen mit einem Zuordnungs-Vorschlag hier auf. Vorschlag annehmen, oder ablehnen und manuell zuordnen.")}</div>
-          {offen.length > 0 && darf &&
-            <button className="btn ok" style={{ marginBottom: 8 }} disabled={busy} onClick={alleAnnehmen}>
+          {offen.length > 0 && darfKosten && <div className="st-massen">
+            <button className="btn ok" disabled={busy} onClick={alleAnnehmen}>
               ⚡ {busy ? tt("…") : tt("Alle Vorschläge annehmen")} ({offen.length})
-            </button>}
+            </button>
+            <button className="btn warn" disabled={busy} onClick={() => massenEntscheid(offen, "abgelehnt")}>
+              🚫 {busy ? tt("…") : tt("Alle ablehnen → pauschal")} ({offen.length})
+            </button>
+            {gewaehlt.length > 0 && <>
+              <button className="btn ok" disabled={busy} onClick={() => massenEntscheid(gewaehlt, "bestaetigt")}>
+                ✅ {tt("Auswahl übernehmen")} ({gewaehlt.length})
+              </button>
+              <button className="btn warn" disabled={busy} onClick={() => massenEntscheid(gewaehlt, "abgelehnt")}>
+                🚫 {tt("Auswahl ablehnen → pauschal")} ({gewaehlt.length})
+              </button>
+              <button className="btn ghost" disabled={busy} onClick={() => setAuswahl(new Set())}>
+                {tt("Auswahl aufheben")}
+              </button>
+            </>}
+            {!gewaehlt.length && <span className="fns">{tt("Einzelne Positionen ankreuzen, um nur diese zu entscheiden.")}</span>}
+          </div>}
           {!offen.length && <div className="hint">{tt("Keine offenen Vorschläge — alle Kosten sind zugeordnet.")}</div>}
           <div className="kf-liste">
             {offen.map((kp) => (
-              <ZuordnungItem key={kp.id} kp={kp} namen={namen} onEntscheide={entscheide} darf={darf} />
+              <ZuordnungItem key={kp.id} kp={kp} namen={namen} onEntscheide={entscheide} darf={darf}
+                gewaehlt={auswahl.has(kp.id)} onWaehlen={() => umschalten(kp.id)} />
             ))}
           </div>
         </div>
@@ -384,7 +463,7 @@ export function ZuordnungTab({ st, data, toast, drole }) {
   );
 }
 
-function ZuordnungItem({ kp, namen, onEntscheide, erledigt, darf = true }) {
+function ZuordnungItem({ kp, namen, onEntscheide, erledigt, darf = true, gewaehlt = null, onWaehlen = null }) {
   const [manuell, setManuell] = useState(false);
   const [bs, setBs] = useState(kp.zielBaustelle || (namen[0] || ""));
   const chip = zuordnungStatusInfo(kp.status);
@@ -396,6 +475,14 @@ function ZuordnungItem({ kp, namen, onEntscheide, erledigt, darf = true }) {
   return (
     <div className={"kf-item " + chip.farbe}>
       <div className="kf-item-h">
+        {/* La case n'est offerte qu'à qui a le droit d'écrire : cocher une
+            ligne qu'on ne peut pas décider serait une promesse en l'air. */}
+        {onWaehlen && darf && (
+          <label className="st-wahl" title={tt("Für die Auswahl markieren")}>
+            <input type="checkbox" checked={!!gewaehlt} onChange={onWaehlen}
+              aria-label={tt("Für die Auswahl markieren")} />
+          </label>
+        )}
         <b className="kf-item-t">💶 {kostenPositionLabel(kp)}</b>
         <span className={"kf-chip " + chip.farbe}>{tt(chip.label)}</span>
       </div>
@@ -452,7 +539,7 @@ const isoTag = (d) => { if (!d) return ""; const x = d instanceof Date ? d : new
    seule façon de prouver que le bouton ↩ est là pour le Statistiker et absent
    pour le Kraftstoff-Profil. */
 export function RechnungZeitraumVorschlag({ fin, setFin, rechnreg, toast, drole = "statistiker",
-  offenVorgabe = false }) {
+  schreibRechte = null, offenVorgabe = false }) {
   // `offenVorgabe` : le panneau est REPLIÉ pour l'homme (il l'était déjà) et se
   // rend DÉPLIÉ pour le banc — sans quoi un rendu statique ne verrait jamais
   // que l'en-tête, et le bouton ↩ ne pourrait pas être prouvé présent pour le
@@ -464,7 +551,8 @@ export function RechnungZeitraumVorschlag({ fin, setFin, rechnreg, toast, drole 
   // redistribue l'Erlös d'une facture sur d'autres Baustellen
   // (`lib/geld.js:216`) : c'est le domaine « kosten », comme la Zuordnung.
   // Le tableau restait éditable pour tous les profils qui voyaient l'écran.
-  const darf = darfSchreiben("kosten", drole);
+  // 04.09.2026, ronde ABC : …et la matrice RÉGLÉE voyage avec (voir ZuordnungTab).
+  const darf = darfSchreiben("kosten", drole, schreibRechte);
   if (!setFin || !rows.length) return null;
   const regZeit = F.regZeit || {};
   const setZ = (nr, patch) => setFin({ ...F, regZeit: { ...regZeit, [nr]: { ...(regZeit[nr] || {}), ...patch } } });
@@ -770,7 +858,7 @@ export function RentabilitaetTab({ ctx, goto }) {
 
   return (
     <div className="kf-lt stk">
-      <RechnungZeitraumVorschlag fin={ctx.fin} setFin={ctx.setFin} rechnreg={ctx.rechnreg} toast={ctx.toast} drole={ctx.drole} />
+      <RechnungZeitraumVorschlag fin={ctx.fin} setFin={ctx.setFin} rechnreg={ctx.rechnreg} toast={ctx.toast} drole={ctx.drole} schreibRechte={ctx.schreibRechte} />
       <section className="sec">
         <div className="sec-h"><span className="sec-n">📈</span>
           <span className="sec-t">{tt("RENTABILITÄT JE BAUSTELLE")}</span>
@@ -919,13 +1007,14 @@ function sortLabel(f) {
 // ============================================================
 //  3) KOSTENMODELL — Kosten propres (flexible) + remontées (lecture)
 // ============================================================
-function KostenTab({ st, data, toast, drole = "statistiker" }) {
+function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = null }) {
   const leer = { id: null, kategorie: "frei", kategorieFrei: "", bezeichnung: "", betrag: "", datum: isoDay(new Date()), baustelle: "", verteilungsregel: "direkt", rhythmus: "einmalig", guelltigBis: "", satzModus: "betrag", satz: "", einheit: "einsatztag", aufteilung: [], von: "", bis: "" };
   const [form, setForm] = useState(leer);
   // 04.09.2026 — le droit d'écrire se DEMANDE (roles.js:755, domaine « kosten »).
   // Cet écran ne le demandait jamais : les boutons restaient armés pour tout
   // profil qui atteignait la vue, et la porte ne posait pas la question non plus.
-  const darf = darfSchreiben("kosten", drole);
+  // 04.09.2026, ronde ABC : …avec la matrice RÉGLÉE (voir ZuordnungTab).
+  const darf = darfSchreiben("kosten", drole, schreibRechte);
   const namen = useMemo(() => baustellenNamen(data), [data]);
   // n°84 : la règle affichée est celle qui S'APPLIQUE — donc le modèle réglé
   // fait partie de la lecture, pas seulement le champ de la position.
@@ -1412,7 +1501,11 @@ function DefizitTab({ ctx }) {
 // ============================================================
 //  Écran — routage par `view`
 // ============================================================
-export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rechnreg, ist, toast, goto, drole = "statistiker" }) {
+export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rechnreg, ist, toast, goto, drole = "statistiker",
+  // 04.09.2026, ronde ABC — la matrice RÉGLÉE des droits d'écriture
+  // (`state:stammdaten.schreibrechte`). Absente, `darfSchreiben` retombe sur la
+  // liste par défaut du domaine : le comportement d'hier, mot pour mot.
+  schreibRechte = null }) {
   const st = useStatistik();
   const ks = useLeitstand();
   const [periode, setPeriode] = useState("jahr");
@@ -1423,7 +1516,7 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
     data, fin, fuelwk, rechnreg, ist, st, ksAnfragen: ks.anfragen,
     periode, anker, sortBy,
   });
-  const ctx = { rentab, periode, setPeriode, anker, setAnker, sortBy, setSortBy, toast, fin, setFin, rechnreg, ist, drole, data, fuelwk, st };
+  const ctx = { rentab, periode, setPeriode, anker, setAnker, sortBy, setSortBy, toast, fin, setFin, rechnreg, ist, drole, schreibRechte, data, fuelwk, st };
 
   if (st.laedt) return <div className="kf-lt stk"><section className="sec"><div className="sec-b"><div className="hint">{tt("Lädt …")}</div></div></section></div>;
 
@@ -1437,7 +1530,7 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
         ligne de Verlauf partait avec `akteur: undefined`. Il reçoit les deux. */}
     <KostenInventar st={st} toast={toast} drole={drole} akteur={akteurName(drole)}
       periode={periode} ankerIso={anker} satzBasis={rentab.res.basis} />
-    <ZuordnungTab st={st} data={data} toast={toast} drole={drole} />
+    <ZuordnungTab st={st} data={data} toast={toast} drole={drole} schreibRechte={schreibRechte} />
   </>);
   // Konzept 07.08 §M : le tableau de pilotage COIFFE la rentabilité —
   // rouges d'abord, Ursachen/Entscheidungen/Simulation par Baustelle.
@@ -1445,7 +1538,7 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
     <WirtschaftCockpit ctx={ctx} />
     <RentabilitaetTab ctx={ctx} goto={goto} />
   </>);
-  if (view === "statkosten") return <KostenTab st={st} data={data} toast={toast} drole={drole} />;
+  if (view === "statkosten") return <KostenTab st={st} data={data} toast={toast} drole={drole} schreibRechte={schreibRechte} />;
   if (view === "defizit")   return <DefizitTab ctx={ctx} />;
   return <RentabilitaetTab ctx={ctx} goto={goto} />;
 }

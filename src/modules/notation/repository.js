@@ -264,6 +264,47 @@ const kv = {
     return { entfernt };
   },
 
+  // ============================================================
+  //  04.09.2026 — LA NOTE POSÉE PAR UN CHECK-IN SE REPREND.
+  //
+  //  `puenktlichkeitBuchen` écrit un point de note à chaque pointage : un
+  //  retard de vingt minutes coûte au Mitarbeiter, au barème de l'entreprise.
+  //  Le pointage, lui, peut être FAUX — le téléphone n'avait pas de réseau à
+  //  6 h et le clic est parti à 6 h 25, la Schicht avait été décalée, le
+  //  collègue a pointé sur le mauvais chantier. La note restait punie pour un
+  //  retard qui n'a pas eu lieu, et RIEN dans le dépôt ne la relevait :
+  //  `bewertungZuruecknehmen` exige le `mitarbeiterId`, que la correction du
+  //  check-in n'a pas à deviner ; `bewertungLoeschen` s'adresse à un point
+  //  posé à la main. La porte manquait pour celui posé par la MACHINE.
+  //
+  //  Elle prend le `refId` du check-in et RIEN d'autre : c'est une cascade
+  //  appelée par `antraege#checkinKorrigieren`, qui porte le rôle, le motif,
+  //  le verrou du mois et la cloche. Elle ne juge pas — elle retire ce qu'un
+  //  fait annulé avait posé, et elle le dit au Verlauf (n°158).
+  // ============================================================
+  async puenktlichkeitStornieren(refId) {
+    const ref = typeof refId === "object" && refId ? (refId.refId || refId.checkinId) : refId;
+    if (!ref) return { entfernt: 0, punkte: 0 };
+    const S = norm(await sGet(NOTATION_KEY, null));
+    const weg = S.bewertungEreignisse.filter(
+      (e) => e && e.quelle === "puenktlichkeit" && e.refId === ref);
+    if (!weg.length) return { entfernt: 0, punkte: 0 };
+    const bleibt = S.bewertungEreignisse.filter((e) => !weg.includes(e));
+    await sSet(NOTATION_KEY, { ...S, bewertungEreignisse: bleibt });
+    // §1 : ancien → nouveau. Ce qui change, c'est le TOTAL de points de cet
+    // homme — l'état qu'on relira dans six mois pour expliquer sa note.
+    const maId = weg[0].mitarbeiterId;
+    const total = (liste) => liste
+      .filter((x) => x.mitarbeiterId === maId)
+      .reduce((s, x) => s + (+x.delta || 0), 0);
+    const punkte = weg.reduce((s, e) => s + (+e.delta || 0), 0);
+    await spure({ aktion: "puenktlichkeit_storniert", ref,
+      vorher: String(total(S.bewertungEreignisse)), nachher: String(total(bleibt)),
+      details: { mitarbeiterId: maId, entfernt: weg.length, punkte,
+        notiz: weg[0].notiz || null } });
+    return { entfernt: weg.length, punkte, mitarbeiterId: maId };
+  },
+
   /** Événement de ponctualité déduit d'un check-in (retard en minutes),
    *  au barème réglé par l'entreprise. */
   async puenktlichkeitBuchen({ mitarbeiterId, minutenVerspaetung, refId }) {
@@ -583,6 +624,10 @@ const _notationRepositoryRoh = {
   async bewertungEinmalig(a) { return kv.bewertungEinmalig(a); },
   async bewertungZuruecknehmen(a) { return kv.bewertungZuruecknehmen(a); },
   async puenktlichkeitBuchen(a) { return kv.puenktlichkeitBuchen(a); },
+  // 04.09.2026 — la reprise du point posé par un check-in (cascade de
+  // `antraege#checkinKorrigieren`, exposée aussi au hook de l'écran Notation :
+  // une porte sans appelant d'écran est un travail mort).
+  async puenktlichkeitStornieren(refId) { return kv.puenktlichkeitStornieren(refId); },
   async stellungnahmeSpeichern(a) { return kv.stellungnahmeSpeichern(a); },
   async stellungnahmeStatus(a) { return kv.stellungnahmeStatus(a); },
   async schuldEntscheiden(a) { return kv.schuldEntscheiden(a); },

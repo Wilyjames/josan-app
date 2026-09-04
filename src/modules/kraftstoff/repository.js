@@ -317,7 +317,10 @@ const kv = {
   async uebersicht(maId) {
     const S = norm(await sGet(FUELREQ_KEY, null));
     const txVon = new Map(S.transaktionen.map((t) => [t.anfrageId, t]));
-    const belegVon = new Map(S.belege.map((b) => [b.transaktionId, b]));
+    // 04.09.2026 — la corbeille du Tankbeleg : une pièce retirée sort des
+    // listes vivantes, elle n'est plus détruite. Sans ce filtre, elle
+    // reviendrait par la porte de lecture (voir `tankbelegDirektLoeschen`).
+    const belegVon = new Map(S.belege.filter((b) => !b.geloescht).map((b) => [b.transaktionId, b]));
     const anfragen = S.anfragen
       .filter((a) => a.maId === maId)
       .map((a) => {
@@ -541,23 +544,98 @@ const kv = {
    *  Anfrage MA) : on ne supprime que ce qui a été ajouté depuis le Postfach.
    *  Le fichier + la Zuordnung se suppriment séparément (tankbelegDateiLoeschen
    *  / tankbelegAufheben). */
-  async tankbelegDirektLoeschen({ belegId }) {
+  // ==========================================================
+  //  04.09.2026 — LA CORBEILLE DU TANKBELEG, À LA PLACE DU `filter` SEC.
+  //
+  //  Règle de la maison (Wilfrid, 04.09) : « une suppression = corbeille
+  //  (geloescht:true / deletedAt) + Papierkorb + wiederherstellen, jamais un
+  //  filter sec sur une pièce qui porte de l'argent ou une preuve ».
+  //
+  //  Un Tankbeleg EST les deux à la fois : un montant (`belegBetrag`) et le
+  //  justificatif photographié qui le prouve. Il partait pour de bon d'un
+  //  simple clic dans le Baustellen-Postfach — la ligne du Verlauf disait
+  //  qu'une pièce comptable avait disparu, et plus personne ne pouvait dire
+  //  ce qu'elle portait, ni la ramener. Un doublon supprimé qui n'était pas
+  //  un doublon était perdu.
+  //
+  //  Ce qui NE change pas : la trace, le fichier détaché, la sortie de toutes
+  //  les listes (`leitstand`, `uebersicht` filtrent `geloescht`). Ce qui
+  //  change : la pièce est MARQUÉE, elle vit au Papierkorb, et
+  //  `tankbelegWiederherstellen` la rend telle quelle, avec un motif.
+  // ==========================================================
+  async tankbelegDirektLoeschen({ belegId, grund = "", akteur = "" }) {
     const S = norm(await sGet(FUELREQ_KEY, null));
     // 03.09.2026 — banc SPUR (A10) : un Tankbeleg est une pièce comptable.
     // Il partait sans une ligne au Verlauf ; on relit son montant AVANT de
-    // l'effacer (n°129 : la suppression nomme son objet).
-    const alt = (S.belege || []).find((b) => b.id === belegId && b.direkt) || null;
-    await sSet(FUELREQ_KEY, { ...S, belege: S.belege.filter((b) => !(b.id === belegId && b.direkt)) });
+    // le retirer (n°129 : la suppression nomme son objet).
+    const alt = (S.belege || []).find((b) => b.id === belegId && b.direkt && !b.geloescht) || null;
+    const jetzt = new Date().toISOString();
+    await sSet(FUELREQ_KEY, { ...S,
+      belege: S.belege.map((b) => (b.id === belegId && b.direkt && !b.geloescht
+        ? { ...b, geloescht: true, deletedAt: jetzt,
+            geloeschtVon: clean(akteur) || null, loeschGrund: clean(grund) || null }
+        : b)) });
     try {
       await logEreignis({ domaene: "kraftstoff", aktion: "tankbeleg_geloescht", ref: belegId,
         vorher: alt ? (alt.betrag != null ? String(alt.betrag) : (alt.dateiName || null)) : null,
         nachher: null,
+        grund: clean(grund) || undefined,
         dateien: alt && alt.dateiId ? [alt.dateiId] : undefined,
         details: alt ? { betrag: alt.betrag ?? null, liter: alt.liter ?? null,
           datum: alt.datum || null, quelle: alt.quelle || "postfach",
-          fahrzeugId: alt.fahrzeugId || null } : { unbekannt: true } });
+          fahrzeugId: alt.fahrzeugId || null,
+          // La pièce n'est pas détruite : le journal dit OÙ la retrouver.
+          papierkorb: true } : { unbekannt: true } });
     } catch (err) { console.warn("[kraftstoff] Verlauf", err); }
-    return { ok: true };
+    return { ok: true, papierkorb: true };
+  },
+
+  /** Le Papierkorb des Tankbelege — pure LECTURE : ce qui a été retiré, avec
+   *  son montant, sa date de retrait et qui l'a retiré. */
+  async tankbelegPapierkorb() {
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    return (S.belege || [])
+      .filter((b) => b.geloescht)
+      .sort((a, b) => String(b.deletedAt || "").localeCompare(String(a.deletedAt || "")));
+  },
+
+  /** La porte de RETOUR de la corbeille : rôle habilité, motif obligatoire,
+   *  mois clos refusé, ligne de Verlauf avant/après, et la cloche au
+   *  gestionnaire — celui dont la file de contrôle regagne une pièce. */
+  async tankbelegWiederherstellen({ belegId, grund, bearbeiter, rolle, schreibRechte = null }) {
+    const rf = revisionRechtFehler(rolle, schreibRechte);
+    if (rf) throw new Error(rf);
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    const alt = (S.belege || []).find((b) => b.id === belegId) || null;
+    if (!alt) throw new Error("Tankbeleg nicht gefunden");
+    if (!alt.geloescht) throw new Error("Dieser Tankbeleg liegt nicht im Papierkorb");
+    // Le mois de la pièce : celui de sa date, sinon celui de son dépôt. Une
+    // pièce comptable qui rentre change une somme — pas dans un mois arrêté.
+    await monatsTor(String(alt.datum || alt.von || alt.createdAt || "").slice(0, 7));
+    const jetzt = new Date().toISOString();
+    const revision = { id: uid(), aktion: "wiederhergestellt", vorher: "geloescht",
+      nachher: alt.status || "eingereicht", grund: clean(grund),
+      akteur: bearbeiter || null, ts: jetzt };
+    const neu = { ...alt, geloescht: false, deletedAt: null,
+      wiederhergestelltAm: jetzt, wiederhergestelltVon: bearbeiter || null,
+      revisionen: [...(alt.revisionen || []), revision], updatedAt: jetzt };
+    await sSet(FUELREQ_KEY, { ...S,
+      belege: S.belege.map((b) => (b.id === belegId ? neu : b)) });
+    await logEreignis({ domaene: "kraftstoff", aktion: "tankbeleg_wiederhergestellt",
+      akteur: bearbeiter || "Kraftstoff", rolle: rolle || null, ref: belegId,
+      vorher: "geloescht", nachher: neu.status || "eingereicht", grund: clean(grund),
+      dateien: neu.dateiId ? [neu.dateiId] : undefined,
+      details: { betrag: neu.belegBetrag == null ? null : euro(neu.belegBetrag),
+        quelle: neu.quelle || "postfach", note: neu.note || null,
+        geloeschtVon: alt.geloeschtVon || null, geloeschtAm: alt.deletedAt || null } });
+    // La cloche à celui dont la file regagne une pièce à contrôler.
+    await melde({ an: "dispo:kraftstoff", typ: "tankbeleg_wiederhergestellt", prioritaet: "wichtig",
+      id: "ks-tankbeleg-zurueck:" + belegId,
+      titel: "Tankbeleg wiederhergestellt",
+      text: `${neu.belegBetrag == null ? "—" : euro(neu.belegBetrag)} — ${clean(grund)}`,
+      ziel: { view: "fuel" } });
+    return neu;
   },
 
   // ==========================================================
@@ -569,7 +647,9 @@ const kv = {
   async leitstand() {
     const S = norm(await sGet(FUELREQ_KEY, null));
     const txVon = new Map(S.transaktionen.map((t) => [t.anfrageId, t]));
-    const belegVon = new Map(S.belege.map((b) => [b.transaktionId, b]));
+    // 04.09.2026 — la corbeille du Tankbeleg (voir `uebersicht`) : le Leitstand
+    // ne montre pas ce qui a été retiré. Le Papierkorb a sa propre porte.
+    const belegVon = new Map(S.belege.filter((b) => !b.geloescht).map((b) => [b.transaktionId, b]));
     const anfragen = S.anfragen.map((a) => {
       const transaktion = txVon.get(a.id) || null;
       return { ...a, transaktion, beleg: transaktion ? belegVon.get(transaktion.id) || null : null };
@@ -580,7 +660,14 @@ const kv = {
     // autre chose que le drapeau booleen pose sur l'Anfrage.
     return { anfragen, bewegungen: S.bewegungen, konten: S.konten || {}, chats: S.chats || [],
       rueckzahlungen: S.rueckzahlungen || [], lohnabzuege: S.lohnabzuege || [],
-      belegverluste: S.belegverluste || [] };
+      belegverluste: S.belegverluste || [],
+      // 04.09.2026 — le Papierkorb voyage AVEC le modèle de lecture du
+      // gestionnaire : une corbeille qu'il faut aller chercher ailleurs n'est
+      // pas une corbeille, c'est un tiroir fermé (leçon de la ronde 7 sur les
+      // portes sans écran).
+      tankbelegPapierkorb: (S.belege || [])
+        .filter((b) => b.geloescht)
+        .sort((a, b) => String(b.deletedAt || "").localeCompare(String(a.deletedAt || ""))) };
   },
 
   /** Miroir de la RPC anfrage_annehmen : notiz OBLIGATOIRE, betrag fixé par
@@ -604,6 +691,23 @@ const kv = {
       throw new Error("Freigegebener Betrag fehlt oder ist negativ");
     const betrag = rund2(betragFreigegeben);
     if (!(betrag >= 0)) throw new Error("Freigegebener Betrag fehlt oder ist negativ");
+    // ============================================================
+    //  04.09.2026 — LE VERROU DU MOIS CLOS SUR LES PORTES ANCIENNES.
+    //
+    //  Les SEPT portes de retour de ce module appellent `monatsTor` depuis la
+    //  ronde 6 ; les CINQ portes qui décident en premier — celle-ci, `ablehnen`,
+    //  `belegPruefen`, `lohnabzugVorschlagen`, `lohnabzugBestaetigen` — ne le
+    //  faisaient pas. Le résultat était à l'envers de la règle : on ne pouvait
+    //  plus CORRIGER une erreur dans un mois arrêté, mais on pouvait encore y
+    //  libérer de l'argent neuf. Une Freigabe est une écriture de paie (elle
+    //  fabrique un versement, une Aufrechnung, une dette au compte) : elle ne se
+    //  glisse pas derrière une clôture.
+    //
+    //  Le mois est celui de la SCHICHT (sinon du dépôt) — même lecture que les
+    //  portes de retour, `monatDerAnfrage`. Le doute ne refuse jamais : date
+    //  illisible ou magasin muet laissent passer (`monatsTor`).
+    // ============================================================
+    await monatsTor(monatDerAnfrage(a));
 
     // Aufrechnung (cahier §15) : saldo négatif défalqué UNIQUEMENT si freigeschaltet.
     const konto = (S.konten || {})[a.maId] || {};
@@ -861,6 +965,12 @@ const kv = {
     if (!a) throw new Error("Anfrage nicht gefunden");
     if (a.status !== "eingereicht") throw new Error("Anfrage bereits bearbeitet (Status " + a.status + ")");
     if (!clean(grund)) throw new Error("Ablehnungsgrund ist Pflicht");
+    // 04.09.2026 — le verrou du mois clos (voir `annehmen`). Un REFUS aussi est
+    // une écriture de paie : il ferme définitivement un remboursement de frais
+    // réels, et sa porte de retour (`anfrageWiederOeffnen`) refuse déjà sur un
+    // mois arrêté. Refuser d'un côté ce qu'on laisse entrer de l'autre ne
+    // protège rien.
+    await monatsTor(monatDerAnfrage(a));
     await sSet(FUELREQ_KEY, {
       ...S,
       anfragen: S.anfragen.map((x) => x.id === anfrageId
@@ -1026,6 +1136,11 @@ const kv = {
     const tx = S.transaktionen.find((t) => t.id === b.transaktionId);
     const a = tx && S.anfragen.find((x) => x.id === tx.anfrageId);
     if (!a) throw new Error("Anfrage zum Tankbeleg nicht gefunden");
+    // 04.09.2026 — le verrou du mois clos (voir `annehmen`). La Prüfung FIXE le
+    // montant qui compte et rebooke la différence au compte du Mitarbeiter :
+    // c'est l'écriture d'argent la plus lourde du module. `pruefungWiederOeffnen`
+    // la protégeait déjà ; la décision première, non.
+    await monatsTor(monatDerAnfrage(a));
 
     const final = ocrUebernommen ? rund2(b.ocrBetrag)
       : betragFinal != null ? rund2(betragFinal)
@@ -1085,6 +1200,11 @@ const kv = {
     if (!(schuld > 0)) throw new Error("Keine offene Differenz — nichts abzuziehen");
     if ((S.lohnabzuege || []).some((l) => l.maId === maId && l.status === "vorgeschlagen"))
       throw new Error("Lohnabzug bereits vorgeschlagen");
+    // 04.09.2026 — le verrou du mois clos (voir `annehmen`). Une retenue se
+    // PROPOSE pour un mois de paie précis : la proposer sur un mois déjà arrêté
+    // fabrique un travail que la Lohnbuchhaltung ne peut plus exécuter — la
+    // confirmation, elle, refusera. Le refus arrive donc là où il se comprend.
+    await monatsTor(String(monat || monatKey()).slice(0, 7));
     const jetzt = new Date().toISOString();
     const neu = {
       id: uid(), maId, maName: maName || null,
@@ -1129,6 +1249,12 @@ const kv = {
     const alt = (S.lohnabzuege || []).find((l) => l.id === id);
     if (!alt) throw new Error("Lohnabzug nicht gefunden");
     if (alt.status !== "vorgeschlagen") throw new Error("Lohnabzug bereits bearbeitet");
+    // 04.09.2026 — le verrou du mois clos (voir `annehmen`). Ici l'argent SORT
+    // de la fiche de paie : c'est la seule écriture du module qui coupe un
+    // salaire. `lohnabzugStornieren` refusait déjà sur un mois arrêté — donc,
+    // sans cette ligne, une retenue pouvait tomber dans un mois qu'on ne pouvait
+    // plus défaire. Le mois visé prime sur celui de la proposition.
+    await monatsTor(String(monat || alt.monat || "").slice(0, 7));
     const jetzt = new Date().toISOString();
     const schuld = schuldVon(S.bewegungen, alt.maId);
     const betrag = rund2(Math.min(alt.betrag, schuld));
@@ -1807,6 +1933,11 @@ const _kraftstoffRepositoryRoh = {
    *  seulement (pas de RPC : aucun transaktion/schicht à mapper). */
   async tankbelegDirektAnlegen(args) { return kv.tankbelegDirektAnlegen(args); },
   async tankbelegDirektLoeschen(args) { return kv.tankbelegDirektLoeschen(args); },
+  // 04.09.2026 — la corbeille du Tankbeleg et sa porte de retour. Même régime
+  // que les sept portes de révision : sidecar KV, file sérialisée, motif
+  // obligatoire. `tankbelegPapierkorb` est une pure LECTURE (déclarée plus bas).
+  async tankbelegPapierkorb() { return kv.tankbelegPapierkorb(); },
+  async tankbelegWiederherstellen(args) { return kv.tankbelegWiederherstellen(args); },
 
   async fahrzeuge() {
     if (kraftstoffBackend() === "tables") {
@@ -1948,7 +2079,7 @@ const _kraftstoffRepositoryRoh = {
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const kraftstoffRepository = seriellesRepository(FUELREQ_KEY, _kraftstoffRepositoryRoh, { nurLesen: ["uebersicht", "liste", "offeneAnfragen"] });
+export const kraftstoffRepository = seriellesRepository(FUELREQ_KEY, _kraftstoffRepositoryRoh, { nurLesen: ["uebersicht", "liste", "offeneAnfragen", "tankbelegPapierkorb"] });
 
 // ============================================================
 //  Seed DÉMO — recette réaliste, DEUX perspectives :

@@ -3923,6 +3923,24 @@ td.red,td.red b{color:${C.red}}
 /* K-1927 la croix du panneau de la cloche (26 px) ; K-1926 ✎ et × des Mitteilungen (41 / 25 px) ; K-1924 le « · » de la matrice Dokumente (32 px) : la HAUTEUR etait tenue par la loi globale, la LARGEUR non. */
 .ma-punkt.amber{color:${C.amber}}.ma-punkt.green{color:${C.green}}[data-theme=dark] .ma-punkt.amber{color:#D9A05B}[data-theme=dark] .ma-punkt.green{color:#8FD19E} /* K-1946 : les glyphes • ✓ du Monatsabschluss */
 [data-theme=dark] .kf-chip.orange{color:#D9A05B!important} /* K-1946 : ANSEHEN gardait l encre claire posee en ligne */
+/* ---- 04.09.2026 (12 h 40), session — classes rendues par les constructeurs de la ronde ABC (css_manquant) ---- */
+.kf-papierkorb{border-left-style:dashed;opacity:.86}
+.chat-tage-liste{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.dispo-chat .chat-schichtliste{margin-top:8px}
+.dispo-chat .bubbles{max-height:52vh;overflow-y:auto;padding:8px 0}
+.dispo-chat .cfh-titel{display:flex;flex-direction:column;line-height:1.3}
+.vw-korb{margin-top:12px;border:1px solid ${C.line};border-radius:8px;background:${C.card};padding:8px 10px}
+.vw-korb>summary{cursor:pointer;font-weight:600;color:${C.slate};list-style:none;padding:2px 0}
+.vw-korb[open]>summary{margin-bottom:6px;color:${C.ink}}
+.vw-korb>summary::-webkit-details-marker{display:none}
+.uk-beendete{margin-top:14px;border:1px solid ${C.line};border-radius:8px;background:${C.card};padding:8px 10px}
+.uk-beendete>summary{cursor:pointer;font-weight:600;color:${C.slate};list-style:none;padding:2px 0}
+.uk-beendete>summary::-webkit-details-marker{display:none}
+.uk-beendete[open]>summary{margin-bottom:6px;color:${C.ink}}
+.stk .st-massen{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.stk .st-massen .fns{color:${C.muted}}
+.stk .st-wahl{display:inline-flex;align-items:center;margin-right:6px;flex:0 0 auto}
+.stk .st-wahl input{width:16px;height:16px;accent-color:var(--gold);cursor:pointer;margin:0}
 @media(max-width:820px){.nc-close{width:44px;height:44px}.edp-del{min-width:44px;min-height:44px} /* K-1947 : la croix × des Mitteilungen est un .edp-del hors .pause-row */.bub-akt .linkbtn,.chat-anhang-chip .linkbtn{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}.btn-ghost.sm{min-width:44px}}
 .abw-fg-entschieden{display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 3px 0;}
 .kf-item.st-papierkorb .kf-item-t{text-decoration:line-through;text-decoration-thickness:1px}

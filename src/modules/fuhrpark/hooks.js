@@ -68,6 +68,9 @@ export function useFuhrpark() {
       fahrzeugDokumentLoeschen: aktion((a) => fuhrparkRepository.fahrzeugDokumentLoeschen(a)),
       fuehrerscheinSetzen: aktion(({ maId, ...d }) => fuhrparkRepository.fuehrerscheinSetzen(maId, d)),
       protokollAnlegen: aktion((a) => fuhrparkRepository.protokollAnlegen(a)),
+      // 04.09.2026, constructeur B — DIGNITÉ : le PV signé se révoque.
+      protokollWiderrufen: aktion((id, grund, wer, opt) =>
+        fuhrparkRepository.protokollWiderrufen(id, grund, wer, opt)),
       panneMelden: aktion((a) => fuhrparkRepository.panneMelden(a)),
       panneStatusSetzen: aktion(({ id, ...p }) => fuhrparkRepository.panneStatusSetzen(id, p)),
     };

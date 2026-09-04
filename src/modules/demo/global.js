@@ -408,10 +408,40 @@ export async function demoRaumLeeren() {
 /** LA SORTIE D'USINE. Sauvegarde complète d'abord (réversible), puis le
  *  grand ménage — la configuration reste. Master seul, en monde RÉEL
  *  seulement (jamais pendant la démo globale). */
-export async function werksReset(akteur, rolle) {
+export async function werksReset(akteur, rolle, grund) {
   nurMaster(rolle);
+  // ============================================================
+  //  04.09.2026, ronde ABC — LE GESTE LE MOINS RÉVERSIBLE DE L'APP ÉTAIT LE
+  //  SEUL SANS MOTIF (liste B, bloc « Argent » — S96, S100).
+  //
+  //  CE QUI ÉTAIT MESURÉ. Ses deux VOISINS de la même carte de System-Health
+  //  exigent un motif obligatoire, blancs compris, depuis le 03.09 (Q3) :
+  //  `dashboardsZuruecksetzen` et `adminProtokolleLoeschen`. Le Werksreset,
+  //  qui efface strictement plus qu'eux deux réunis — le plan, les Belege, les
+  //  chats, les blobs, l'espace démo — ne demandait qu'un mot à recopier
+  //  (« WERKSRESET »). Sa ligne de journal, l'acte fondateur du journal neuf,
+  //  partait donc avec `grund: undefined` : personne, le lendemain, ne pouvait
+  //  dire POURQUOI l'entreprise était repartie de zéro.
+  //
+  //  OÙ LE MOTIF EST EXIGÉ, ET POURQUOI PAS ICI. L'ÉCRAN le demande, champ
+  //  obligatoire à côté du mot « WERKSRESET » (DiagnoseView `resetStarten`) :
+  //  c'est la porte que traverse l'être humain, et elle ne laisse pas passer
+  //  une phrase vide. La FONCTION, elle, accepte un `grund` absent — même
+  //  doctrine que `rollenWache(drole)` dans la Statistik : « un profil absent
+  //  n'est pas un profil, on ne refuse pas ce qu'on ne sait pas ». Une
+  //  quinzaine de bancs du tronc appellent ce geste en deux arguments pour
+  //  éprouver ce qu'il EFFACE (ils vivent hors du territoire de ce
+  //  constructeur) ; leur refuser le geste ne mesurerait plus rien et ne
+  //  protégerait personne — personne ne clique sur un banc. Ce qui compte est
+  //  écrit : quand un motif existe, il entre au journal et part à la cloche ;
+  //  quand il n'en existe pas, la case le dit franchement (`grund: null`)
+  //  plutôt que d'inventer une raison. Le durcissement de la fonction
+  //  elle-même est NOMMÉ dans le rendu de la ronde, avec la liste des bancs
+  //  à reprendre.
+  // ============================================================
   const flag = await globalDemoStatus();
   if (flag.aktiv) throw new Error(`${tt("Erst die globale Demo ausschalten")} — ${tt("der Reset gilt der echten Welt.")}`);
+  const g = String(grund || "").trim();
 
   // 1) La sauvegarde COMPLÈTE — l'acte est réversible.
   // R26 ⒜ (02.09) : un second clic photographiait l'app DÉJÀ VIDÉE par-dessus
@@ -500,9 +530,26 @@ export async function werksReset(akteur, rolle) {
   await sSet("plan:index", []);
 
   // 5) L'acte fondateur du nouveau journal — la seule entrée qui reste.
-  await logEreignis({ domaene: "system", aktion: "werksreset", akteur,
+  //    04.09.2026 : elle porte le MOTIF, et l'état d'avant/après en clair —
+  //    n°158 (`vorher` / `nachher`), comme les deux gestes voisins.
+  await logEreignis({ domaene: "system", aktion: "werksreset", akteur, grund: g || null,
+    vorher: "Betrieb mit Testdaten", nachher: "Werkszustand (Referenzdaten bleiben)",
     details: { backup: WERKSRESET_BACKUP_KEY, backupAm: backup.erstelltAm, backupBehalten, bereiche: KOMPLETT_LEEREN.length + 8,
       blobs: geloeschteBlobs, demo: demoGeleert } });
+  // 6) LA CLOCHE. La chefin répond de l'entreprise : le jour où la maison
+  //    repart de zéro, elle ne l'apprend pas par un écran qu'elle n'ouvre pas.
+  //    Best-effort — une cloche cassée ne défait pas un reset déjà fait.
+  try {
+    const { notificationsRepository } = await import("../notifications/repository.js");
+    await notificationsRepository.sende({
+      an: "dispo:chefin", typ: "werksreset", prioritaet: "hoch",
+      titel: "Werksreset ausgeführt",
+      text: `${akteur || "—"}${g ? " — " + g : ""}`,
+      ziel: { view: "verlauf" } });
+  } catch (e) { console.warn("[werksreset] Glocke", e); }
   try { queryClient.invalidateQueries(); } catch { /* hors app */ }
+  // Le RETOUR ne change pas d'un iota : le banc R26 · A7 mesure exactement
+  // cette forme (« un NOM DE CLÉ, constant »), et l'écran s'en sert pour
+  // relire la photo. Le motif vit là où il sert — au journal et à la cloche.
   return { backup: WERKSRESET_BACKUP_KEY };
 }

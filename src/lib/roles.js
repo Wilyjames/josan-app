@@ -141,8 +141,8 @@ export const DISPO_ALLOW={
  // CORRECTION 3 : « diagnose » (Cockpit System-Health) = EXCLUSIF Administrator
  // (Wortlaut : « Accessible uniquement à l'Administrator »). Absent de chefin
  // & de tous les autres profils → n'apparaît que dans le menu du master.
- master:["datencenter","unterkunft","fahrgemeinschaft","cockpit","gfcockpit","berichte","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","projekte","diagnose","stamm","dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch","notation","todos","konto","showroom"],
- chefin:["datencenter","unterkunft","fahrgemeinschaft","gfcockpit","berichte","cockpit","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","projekte","stamm","dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch","notation","todos","konto","showroom"],
+ master:["datencenter","unterkunft","fahrgemeinschaft","cockpit","gfcockpit","berichte","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","projekte","diagnose","stamm","dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch","notation","todos","konto","showroom"],
+ chefin:["datencenter","unterkunft","fahrgemeinschaft","gfcockpit","berichte","cockpit","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","projekte","stamm","dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch","notation","todos","konto","showroom"],
  // Décision 18.07 : le Teamleiter coordonne et überwacht TOUT (objectifs
  // jour/semaine, s'assure que tous les Anfragen sont répondus, tâches
  // bidirectionnelles avec la GF, escalades LN/Bestätigungen, canal Sakras,
@@ -241,7 +241,7 @@ export const DISPO_ALLOW={
  // métier — elle tient déjà les Kosten, les assurances et taxes véhicules en
  // font partie ; elles ne remontaient qu'au Kraftstoff et au Fuhrpark.
  // (« Abwesenheiten » y était déjà : rien à ajouter de ce côté.)
- verwaltung:["unterkunft",...STATS_BASE,"dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch","fzversicherung","fzkosten","stamm","antr","abwesenheiten","msgs","todos","konto","showroom"],
+ verwaltung:["unterkunft",...STATS_BASE,"dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch","fzversicherung","fzkosten","stamm","antr","abwesenheiten","msgs","todos","konto","showroom"],
  // 11.08 (Wilfrid) : « durchfuhrung doit aussi etre vue et bearbeitet par le
  // lohn manager », puis « oui le lohn doit voir tout ça ».
  //
@@ -812,6 +812,40 @@ export const SCHREIB_BEREICHE = {
     standard: ["master", "chefin", "teamleiter", "einsatzleiter", "lnb", "kraftstoff", "fuhrpark", "verwaltung", "lohn"] },
   kosten: { label: "Kosten-Zuordnung", standard: ["master", "chefin", "statistiker"] },
   entscheidung: { label: "Entscheidungen umsetzen", standard: ["master", "chefin", "teamleiter"] },
+  // ------------------------------------------------------------
+  //  04.09.2026, ronde ABC — DECISION C5, TRANCHEE SUR RECOMMANDATION DE LA
+  //  SESSION : LES DEUX DERNIERES PORTES D'ARGENT DE LA PAIE ENTRENT DANS LA
+  //  MATRICE.
+  //
+  //  CE QUI ETAIT MESURE. Deux gestes de la Lohnbuchhaltung n'avaient AUCUN
+  //  domaine, donc aucun droit exprimable — `darfSchreiben("lohn_abzuege", …)`
+  //  rendait `false` pour tout le monde, master compris :
+  //   · `LohnabzuegeTab` — la RETENUE sur salaire (Kraftstoff-Abzuege,
+  //     Vorschuesse) : de l'argent retire a un homme sur sa fiche de paie ;
+  //   · les QUATRE boutons d'export de `LohnBereich/MonatTab` (CSV, DATEV,
+  //     PDF, Excel) — la paie du mois qui SORT de la maison vers le cabinet.
+  //  Le seul garde etait le MENU : la vue `lohnauto` (DISPO_ALLOW) plus
+  //  `nurSuivi = drole === "einsatzleiter"` recopie au milieu de l'ecran
+  //  (LohnBereich.jsx l.1262) — un mode d'affichage, pas un droit.
+  //
+  //  LA LISTE EST UNE MESURE, PAS UN ARBITRAGE — releve a la source ce jour :
+  //  `LohnBereich` ne se monte que sur la vue `lohnauto`, que quatre profils
+  //  portent (master, chefin, einsatzleiter, lohn) ; et l'Einsatzleitung n'y
+  //  atteint NI l'onglet « Abzuege » NI l'onglet « Lohn-Monat » — les deux
+  //  groupes de boutons sont sous `{!nurSuivi && …}` (l.1345-1356). Restent
+  //  EXACTEMENT master, chefin, lohn. Personne ne gagne ni ne perd un droit ;
+  //  ce qui change, c'est que le droit devient LISIBLE et REGLABLE, et que
+  //  `unentziehbar` protege du coup master + chefin (Q9).
+  //
+  //  DEUX DOMAINES ET NON UN : lire une retenue et l'inscrire, c'est le
+  //  dossier d'UN homme ; exporter le mois, c'est la paie de TOUS et elle
+  //  quitte la maison. La Geschaeftsfuehrung doit pouvoir ouvrir l'un sans
+  //  l'autre — un seul domaine le lui interdirait pour toujours.
+  // ------------------------------------------------------------
+  // 04.09 (13 h), superviseur ABC : la Freigabe du salaire (liste A n°2) se garde par la MATRICE, pas par une liste gravee.
+  lohn: { label: "Lohn-Freigabe", standard: ["master", "chefin", "lohn"] },
+  lohn_abzuege: { label: "Lohnabzüge", standard: ["master", "chefin", "lohn"] },
+  lohn_export: { label: "Lohn-Export", standard: ["master", "chefin", "lohn"] },
 };
 /** Profils autorisés à MODIFIER les droits d'écriture (Wortlaut). */
 export const DARF_RECHTE_AENDERN = ["master", "chefin", "teamleiter"];

@@ -22,6 +22,7 @@ import { useVerwaltung } from "../hooks.js";
 // des rôles qui l'obtiennent, LUE à côté de la porte qu'elle garde plutôt que
 // recopiée ici (modèle `EINSATZ_FREIGABE_ROLLEN` de la ronde 6).
 import RueckwegKnopf from "./RueckwegKnopf.jsx";
+import BestaetigungenTab from "./BestaetigungenTab.jsx";
 import { VERWALTUNG_RUECKWEG_ROLLEN } from "../repository.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { urlaubsAnspruchStandard } from "../../../lib/vertrag.js";
@@ -127,7 +128,8 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
         maId={maId} setMaId={setMaId} />
 
       {/* --- Dokumenttypen : registre par fonction (Scheine requis) --- */}
-      <DokumentTypen vw={vw} toast={toast} einstellungen={einstellungen} />
+      <DokumentTypen vw={vw} toast={toast} einstellungen={einstellungen}
+        akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} />
 
       {/* --- n°70 : l'UNTERLAGENKASTEN du Mitarbeiter choisi — tout est
            rangé, documenté, avec l'Ablaufdatum. --- */}
@@ -247,9 +249,10 @@ function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId }) {
 //
 //  Le texte dit désormais le régime EN VIGUEUR, et dit qu'il se règle.
 // ============================================================
-function DokumentTypen({ vw, toast, einstellungen = null }) {
+function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle = "", darfRueckweg = false }) {
   const regel = dokumentRegel(einstellungen);
   const [form, setForm] = useState(null); // null | {id?,name,kategorie,pflicht}
+  const korb = vw.dokumentTypenPapierkorb || [];
 
   const speichern = async () => {
     try {
@@ -267,11 +270,22 @@ function DokumentTypen({ vw, toast, einstellungen = null }) {
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
 
+  // 04.09.2026, ronde ABC — LA QUESTION DEMANDE UN MOTIF, ET LA PIÈCE VA À LA
+  // CORBEILLE. Un Dokumenttyp `Pflicht` est la règle qui bloque un homme pour
+  // TOUTES ses fonctions quand son Schein a expiré (n°75) : le retirer lève ce
+  // blocage pour toute la maison, et la question ne demandait rien.
   const loeschen = async (t) => {
-    if (!await frage({ titel: tt("Dokumenttyp löschen?"), text: t.name })) return;
+    const a = await frage({ titel: tt("Dokumenttyp löschen — warum? (Pflicht)"),
+      text: [t.name, tt(kategorieLabel(t.kategorie)), istVoraussetzungTyp(t) ? tt("Pflicht") : ""]
+        .filter(Boolean).join(" · "),
+      gefahr: istVoraussetzungTyp(t),
+      details: tt("Der Typ wandert in den Papierkorb — er behält seine Kennung, kann mit Grund zurückgeholt werden, und die bereits erfassten Dokumente finden ihn dann wieder."),
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
+      okLabel: tt("In den Papierkorb") });
+    if (!a || !a.ok || !String(a.text || "").trim()) return;
     try {
-      await vw.dokumentTypLoeschen(t.id, tt("Verwaltung"));
-      toast && toast("🗑 " + tt("Dokumenttyp gelöscht"));
+      await vw.dokumentTypLoeschen(t.id, akteur || tt("Verwaltung"), String(a.text).trim());
+      toast && toast("🗑 " + tt("Dokumenttyp entfernt — im Papierkorb"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
 
@@ -331,6 +345,38 @@ function DokumentTypen({ vw, toast, einstellungen = null }) {
             {!vw.dokumentTypen.length && <tr><td colSpan={4} className="fns">{tt("Noch kein Dokumenttyp — mit ＋ Typ anlegen.")}</td></tr>}
           </tbody></table>
         </div>
+        {/* 04.09.2026, ronde ABC — LA CORBEILLE SE VOIT. Une pièce en corbeille
+            qu'aucun écran ne liste est une perte avec une cérémonie en plus
+            (modèle des Schulungen et des Kostenpositionen, ronde 7). */}
+        {!!korb.length && (
+          <details className="vw-korb" style={{ marginTop: 12 }}>
+            <summary>🗑 {tt("Papierkorb — entfernte Dokumenttypen")} ({korb.length})</summary>
+            <div className="table-scroll" style={{ marginTop: 8 }}>
+              <table className="tbl"><thead><tr>
+                <th>{tt("Dokumenttyp")}</th><th>{tt("Kategorie")}</th>
+                <th>{tt("entfernt")}</th><th>{tt("Grund")}</th><th className="no-print" />
+              </tr></thead><tbody>
+                {korb.map((t) => (
+                  <tr key={t.id}>
+                    <td className="b">📄 {t.name}{t.pflicht ? " ⚠" : ""}</td>
+                    <td><span className="kf-chip grau">{tt(kategorieLabel(t.kategorie))}</span></td>
+                    <td>{tag(t.deletedAt)}{t.geloeschtVon ? ` · ${t.geloeschtVon}` : ""}</td>
+                    <td>{t.geloeschtGrund || "—"}</td>
+                    <td className="no-print">
+                      <RueckwegKnopf darf={darfRueckweg} testId={"dokumenttyp-zurueck-" + t.id}
+                        label="↩ Wiederherstellen"
+                        titel="Dokumenttyp wiederherstellen — Grund ist Pflicht"
+                        text={t.name}
+                        details="Der Typ kehrt mit seiner Kennung zurück: bereits erfasste Dokumente finden ihn wieder, und eine Pflicht-Regel sperrt wieder wie zuvor."
+                        okLabel="Wiederherstellen"
+                        erfolg="Dokumenttyp wiederhergestellt — im Verlauf dokumentiert"
+                        toast={toast}
+                        onGrund={(g) => vw.dokumentTypWiederherstellen({ id: t.id, grund: g, akteur, drole: rolle })} />
+                    </td>
+                  </tr>))}
+              </tbody></table>
+            </div>
+          </details>)}
       </div>
     </section>
   );
@@ -1442,11 +1488,20 @@ function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = false })
   };
   const artLoeschen = async (id) => {
     // n°360 : la cible est nommée (article · taille · stock restant).
+    // 04.09.2026, ronde ABC : le motif est Pflicht et l'article part à la
+    // corbeille — il emporte sinon son stock ET son seuil de réappro.
     const art = (artikel || []).find((x) => x.id === id) || {};
-    if (!await frage({ titel: tt("PSA-Artikel wirklich entfernen?"),
+    const a = await frage({ titel: tt("PSA-Artikel entfernen — warum? (Pflicht)"),
       text: [art.name, art.groesse, art.bestand != null ? `${art.bestand} ${art.einheit || ""}`.trim() : ""]
-        .filter(Boolean).join(" · ") })) return;
-    await vw.psaArtikelLoeschen(id); toast && toast(tt("PSA-Artikel entfernt"));
+        .filter(Boolean).join(" · "),
+      details: tt("Der Artikel wandert in den Papierkorb — Bestand und Mindestbestand bleiben lesbar und kommen beim Wiederherstellen zurück."),
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
+      okLabel: tt("In den Papierkorb") });
+    if (!a || !a.ok || !String(a.text || "").trim()) return;
+    try {
+      await vw.psaArtikelLoeschen(id, { grund: String(a.text).trim(), akteur });
+      toast && toast(tt("PSA-Artikel entfernt — im Papierkorb"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const bestSpeichern = async () => {
     try { await vw.psaBestellungSpeichern({ ...bestForm, betrag: zahl(bestForm.betrag) }); toast && toast("✓ " + tt("Bestellung gespeichert")); setBestForm(null); }
@@ -1461,11 +1516,21 @@ function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = false })
   };
   const bestLoeschen = async (id) => {
     // n°360 : la cible est nommée (article · quantité · fournisseur).
+    // 04.09.2026, ronde ABC : une commande porte un montant et une date — une
+    // pièce comptable. Motif Pflicht, corbeille, retour possible.
     const bst = (bestellungen || []).find((x) => x.id === id) || {};
-    if (!await frage({ titel: tt("Bestellung wirklich entfernen?"),
-      text: [bst.artikelName, bst.menge ? "×" + bst.menge : "", bst.lieferant]
-        .filter(Boolean).join(" · ") })) return;
-    await vw.psaBestellungLoeschen(id); toast && toast(tt("Bestellung entfernt"));
+    const a = await frage({ titel: tt("Bestellung entfernen — warum? (Pflicht)"),
+      text: [bst.artikelName, bst.menge ? "×" + bst.menge : "", bst.lieferant, euro(+bst.betrag || 0)]
+        .filter(Boolean).join(" · "),
+      gefahr: bst.status === "geliefert",
+      details: tt("Die Bestellung wandert in den Papierkorb. War sie geliefert, gehen Bestand und Kostenposition zurück — beim Wiederherstellen kommen beide genau so zurück."),
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
+      okLabel: tt("In den Papierkorb") });
+    if (!a || !a.ok || !String(a.text || "").trim()) return;
+    try {
+      await vw.psaBestellungLoeschen(id, { grund: String(a.text).trim(), akteur });
+      toast && toast(tt("Bestellung entfernt — im Papierkorb"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
   };
 
   const bestRows = [...bestellungen].sort((a, b) => String(b.datum || "").localeCompare(String(a.datum || "")));
@@ -1630,6 +1695,55 @@ function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = false })
               </tbody>
             </table>
           </div>
+          {/* 04.09.2026, ronde ABC — LES DEUX CORBEILLES DU VOLET PSA. */}
+          {!!(vw.psaArtikelPapierkorb || []).length && (
+            <details className="vw-korb" style={{ marginTop: 12 }}>
+              <summary>🗑 {tt("Papierkorb — entfernte PSA-Artikel")} ({(vw.psaArtikelPapierkorb || []).length})</summary>
+              <div className="kf-liste" style={{ marginTop: 8 }}>
+                {(vw.psaArtikelPapierkorb || []).map((a) => (
+                  <div key={a.id} className="kf-item">
+                    <div className="kf-item-h"><b className="kf-item-t">🦺 {a.name}</b>
+                      <span className="kf-chip grau">{tt("Bestand")} {a.bestand ?? 0}</span>
+                      <span className="grow" />
+                      <RueckwegKnopf darf={darfRueckweg} testId={"psa-artikel-zurueck-" + a.id}
+                        label="↩ Wiederherstellen"
+                        titel="PSA-Artikel wiederherstellen — Grund ist Pflicht"
+                        text={[a.name, a.groesse].filter(Boolean).join(" · ")}
+                        details="Der Artikel kehrt mit seiner Kennung und seinem Bestand zurück; die Bestellungen, die ihn nennen, finden ihn wieder."
+                        okLabel="Wiederherstellen"
+                        erfolg="PSA-Artikel wiederhergestellt — im Verlauf dokumentiert"
+                        toast={toast}
+                        onGrund={(g) => vw.psaArtikelWiederherstellen({ id: a.id, grund: g, akteur, drole: rolle })} />
+                    </div>
+                    <div className="hint">{tag(a.deletedAt)}{a.geloeschtVon ? ` · ${a.geloeschtVon}` : ""}
+                      {a.geloeschtGrund ? ` · „${a.geloeschtGrund}“` : ""}</div>
+                  </div>))}
+              </div>
+            </details>)}
+          {!!(vw.psaBestellungenPapierkorb || []).length && (
+            <details className="vw-korb" style={{ marginTop: 12 }}>
+              <summary>🗑 {tt("Papierkorb — entfernte Bestellungen")} ({(vw.psaBestellungenPapierkorb || []).length})</summary>
+              <div className="kf-liste" style={{ marginTop: 8 }}>
+                {(vw.psaBestellungenPapierkorb || []).map((b) => (
+                  <div key={b.id} className="kf-item">
+                    <div className="kf-item-h"><b className="kf-item-t">🛒 {b.artikelName || "—"}</b>
+                      <span className="kf-chip grau">{b.menge ? "×" + b.menge : ""} {euro(+b.betrag || 0)}</span>
+                      <span className="grow" />
+                      <RueckwegKnopf darf={darfRueckweg} testId={"psa-bestellung-zurueck-" + b.id}
+                        label="↩ Wiederherstellen"
+                        titel="Bestellung wiederherstellen — Grund ist Pflicht"
+                        text={[b.artikelName, b.lieferant, euro(+b.betrag || 0)].filter(Boolean).join(" · ")}
+                        details="Die Bestellung kehrt mit Lieferant, Betrag und Datum zurück. War sie geliefert, kommen Bestand und Kostenposition genauso zurück — auf einem abgeschlossenen Monat verweigert die Tür."
+                        okLabel="Wiederherstellen"
+                        erfolg="Bestellung wiederhergestellt — im Verlauf dokumentiert"
+                        toast={toast}
+                        onGrund={(g) => vw.psaBestellungWiederherstellen({ id: b.id, grund: g, akteur, drole: rolle })} />
+                    </div>
+                    <div className="hint">{tag(b.deletedAt)}{b.geloeschtVon ? ` · ${b.geloeschtVon}` : ""}
+                      {b.geloeschtGrund ? ` · „${b.geloeschtGrund}“` : ""}</div>
+                  </div>))}
+              </div>
+            </details>)}
         </div>
       </section>
     </div>
@@ -1652,6 +1766,8 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
   // pour les bancs de rendu.
   const rolle = clean(drole) || clean((verlaufAkteur() || {}).rolle) || "";
   const darfRueckweg = VERWALTUNG_RUECKWEG_ROLLEN.includes(rolle);
+  // 04.09.2026 — le Mitarbeiter ouvert de l'onglet « Bestätigungen ».
+  const [akteMaId, setAkteMaId] = useState("");
   // 03.09.2026 — LE DÉCLENCHEUR D'ÉCHÉANCE AU CHARGEMENT DE LA VERWALTUNG.
   // Il ne dépend plus de l'ouverture de l'onglet « Dokumente & Scheine » :
   // les six écrans de la Verwaltung le déclenchent, et la porte du magasin
@@ -1670,6 +1786,10 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
     case "kosten":       return <KostenTab vw={vw} mitarbeiter={ma} toast={toast} baustellen={baustellen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} />;
     case "psakleidung":  return <PsaKleidungTab vw={vw} toast={toast} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} />;
     case "medizinisch":  return <MedizinischTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} />;
+    // 04.09.2026, ronde ABC (liste A n°4) — la confirmation par procuration
+    // dans la Personalakte. Lecture seule : aucune porte, donc aucune garde
+    // ici ; c'est le menu qui décide qui atteint la Personalakte.
+    case "bestaetigungen": return <BestaetigungenTab mitarbeiter={ma} maId={akteMaId} setMaId={setAkteMaId} />;
     case "dokumente":
     default:             return <DokumenteTab vw={vw} mitarbeiter={ma} toast={toast} einstellungen={einstellungen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} />;
   }

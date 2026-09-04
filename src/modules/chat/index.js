@@ -4,10 +4,15 @@
 //  pure et le seed de démonstration.
 // ============================================================
 export { default as MaChatSchichten } from "./components/MaChatSchichten.jsx";
-export { useMaSchichten, useKonversation, useSchichtUnread } from "./hooks.js";
+// 04.09.2026 — ronde ABC : l'écran Dispo du fil de chantier (liste A ①, S61).
+export { default as DispoChatFaeden } from "./components/DispoChatFaeden.jsx";
+export { useMaSchichten, useMaBaustellen, useKonversation, useSchichtUnread } from "./hooks.js";
 export { chatRepository, chatBackend, seedeDemoChat, CHAT_KONV_KEY, chatQK } from "./repository.js";
 export {
   maSchichten, schichtTeam, schichtKonvId, direktKonvId,
+  // 04.09.2026 — ronde ABC : les fils d'une semaine et qui a le droit d'y
+  // écrire depuis la Disposition.
+  wochenFaeden, darfDispoChatSchreiben, DISPO_CHAT_BEREICHE, baustelleKonvId,
   baueChatNachricht, sortNachrichten, chatBilanz, partnerAus,
   // 04.09.2026 — R6 : la fenetre des 30 minutes, en pur.
   darfBearbeiten, nachrichtAlterMin, BEARBEITEN_FENSTER_MIN,

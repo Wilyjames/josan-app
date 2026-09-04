@@ -117,6 +117,11 @@ export default function LnManagementView(props) {
   // 04.09.2026 — reprendre une acceptation : la carte ciblée et son motif.
   const [zurueckZiel, setZurueckZiel] = useState(null);
   const [zurueckGrund, setZurueckGrund] = useState("");
+  // 04.09.2026 (S77) — découpler un LN dont la Baustelle a disparu : la carte
+  // ciblée et son motif. Deux états SÉPARÉS de la reprise ci-dessus : ce sont
+  // deux décisions différentes, elles ne partagent pas un champ de motif.
+  const [entkZiel, setEntkZiel] = useState(null);
+  const [entkGrund, setEntkGrund] = useState("");
   // 04.09.2026 — retirer un Leistungszeitraum confirmé : la box ciblée, son motif.
   const [zrZurueckZiel, setZrZurueckZiel] = useState(null);
   const [zrZurueckGrund, setZrZurueckGrund] = useState("");
@@ -421,6 +426,16 @@ export default function LnManagementView(props) {
           {e.lnStatus === "akzeptiert" && darfEntscheidungZurueck && zurueckZiel !== e.key &&
             <button className="linkbtn" onClick={() => { setZurueckZiel(e.key); setZurueckGrund(""); }}>
               ↩ {tt("Entscheidung zurücknehmen")}</button>}
+          {/* ============================================================
+              04.09.2026 — S77 : LA BAUSTELLE A DISPARU, PAS LE NACHWEIS.
+              Le bouton voisin ACCUSE (le document est réexaminé, le Sakra
+              prévenu) ; celui-ci constate. Deux gestes, deux boutons : les
+              confondre reviendrait à faire porter à un homme la faute d'un
+              chantier annulé.
+              ============================================================ */}
+          {e.lnStatus === "akzeptiert" && darfEntscheidungZurueck && entkZiel !== e.key &&
+            <button className="linkbtn" onClick={() => { setEntkZiel(e.key); setEntkGrund(""); }}>
+              ⛓ {tt("Baustelle entfallen — entkoppeln")}</button>}
           {e.needsRe &&
             <button className="linkbtn" style={{ color: C.green }} onClick={() => mgmt.reSetzen(e, true)}>€ {tt("RE setzen ✓")}</button>}
           <button className="linkbtn" title={tt("Frage an die Einsatzleitung — Antwort und Entscheidung bleiben an dieser Schicht")}
@@ -442,6 +457,25 @@ export default function LnManagementView(props) {
                 } catch (err) { toast && toast(err.message, "err"); }
               }}>{tt("Zurücknehmen")}</button>
               <button className="linkbtn" onClick={() => setZurueckZiel(null)}>{tt("Abbrechen")}</button>
+            </div>
+          </div>}
+
+        {/* Panneau : découpler (S77) — motif obligatoire, comme partout */}
+        {entkZiel === e.key &&
+          <div className="ln-panel">
+            <div className="ln-panel-t">⛓ {tt("Baustelle entfallen — entkoppeln")}</div>
+            <div className="fns">{tt("Der Nachweis bleibt gültig und behält seinen Prüfer. Der Haken fällt, damit der Plan keinen Tag mehr abdeckt, den es nicht gibt.")}</div>
+            <input className="inp" value={entkGrund} placeholder={tt("Grund (Pflicht)")}
+              onChange={(ev) => setEntkGrund(ev.target.value)} />
+            <div className="rowbtns">
+              <button className="btn-mini" disabled={!entkGrund.trim()} onClick={async () => {
+                try {
+                  await mgmt.entkoppeln(e, entkGrund, drole || null,
+                    (data.stammdaten && data.stammdaten.schreibrechte) || null);
+                  setEntkZiel(null); setEntkGrund("");
+                } catch (err) { toast && toast(err.message, "err"); }
+              }}>{tt("Entkoppeln")}</button>
+              <button className="linkbtn" onClick={() => setEntkZiel(null)}>{tt("Abbrechen")}</button>
             </div>
           </div>}
 

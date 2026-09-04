@@ -30,6 +30,8 @@ import { queryClient } from "../../../data/queryClient.js";
 // 04.09.2026 — qui REPREND une retenue se lit dans la matrice (domaine
 // « abschluss »), comme au Monatsabschluss et à la Klärung : même service.
 import { rechteDienst } from "../../../lib/dienste.js";
+// 04.09.2026 (décision C5) — le domaine « lohn_abzuege » : qui tranche une coupe.
+import { darfLohn } from "../rechte.js";
 
 const STATUS_CHIP = {
   vorgeschlagen: { klasse: "amber", ic: "⏳", label: "Wartet auf Entscheidung" },
@@ -42,7 +44,7 @@ const STATUS_CHIP = {
   storniert: { klasse: "blau", ic: "↩", label: "Zurückgenommen" },
 };
 
-function AbzugZeile({ l, bestaetigen, ablehnen, stornieren, darfZurueck, toast }) {
+function AbzugZeile({ l, bestaetigen, ablehnen, stornieren, darfZurueck, darfAbzug = true, toast }) {
   const [busy, setBusy] = useState(false);
   const [ablOffen, setAblOffen] = useState(false);
   const [grund, setGrund] = useState("");
@@ -97,12 +99,18 @@ function AbzugZeile({ l, bestaetigen, ablehnen, stornieren, darfZurueck, toast }
       <span className="fns">{l.grund}</span>
       <span className={"kf-chip " + chip.klasse}>{chip.ic} {tt(chip.label)}</span>
 
-      {l.status === "vorgeschlagen" && <>
+      {/* 04.09.2026 (décision C5) — COUPER UN SALAIRE EST UN DROIT NOMMÉ.
+          Les deux boutons étaient armés pour quiconque atteignait l'onglet ;
+          ils lisent désormais le domaine « lohn_abzuege ». Le refus se LIT :
+          un bouton absent sans un mot oblige à deviner ce qu'il fallait être. */}
+      {l.status === "vorgeschlagen" && darfAbzug && <>
         <button className="btn-prim sm no-print" disabled={busy} onClick={ok}>
           💶 {tt("Abzug bestätigen")}</button>
         <button className="btn-ghost sm no-print" disabled={busy}
           onClick={() => setAblOffen((v) => !v)}>{tt("Ablehnen")}</button>
       </>}
+      {l.status === "vorgeschlagen" && !darfAbzug &&
+        <span className="kf-bew-n">{tt("Nur die Lohnbuchhaltung entscheidet über einen Abzug")}</span>}
 
       {/* Ce que le Kraftstoff a écrit en proposant — qui, quand. */}
       <span className="kf-bew-d">
@@ -153,6 +161,11 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
   // lit la MÊME matrice, jamais une liste recopiée.
   const schreibRechte = (sd && sd.schreibrechte) || null;
   const darfZurueck = rechteDienst.darf("abschluss", drole || "", schreibRechte);
+  // 04.09.2026 (décision C5) — DÉCIDER d'une coupe est son propre domaine :
+  // `lohn_abzuege`. `darfLohn` lit la matrice quand elle connaît le domaine,
+  // et la liste de la maison [master, chefin, lohn] tant qu'elle ne le connaît
+  // pas — un domaine ABSENT rendrait `false` pour tout le monde, master compris.
+  const darfAbzug = darfLohn("lohn_abzuege", drole || "", schreibRechte);
   const az = useLohnabzuege({ monat, bearbeiter, rolle: drole || null });
   const summeOffen = az.offen.reduce((s, l) => s + (+l.betrag || 0), 0);
   // n°114/115 : les Vorschüsse — l'Übersicht ET la coupe au 15.
@@ -412,7 +425,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
         {az.liste.filter((l) => !suche || String(l.maName || l.name || "").toLowerCase().includes(String(suche).toLowerCase())).map((l) => (
           <AbzugZeile key={l.id} l={l} bestaetigen={az.bestaetigen} ablehnen={az.ablehnen}
             stornieren={(args) => az.stornieren({ ...args, schreibRechte })}
-            darfZurueck={darfZurueck} toast={toast} />
+            darfZurueck={darfZurueck} darfAbzug={darfAbzug} toast={toast} />
         ))}
       </div>
     </section>

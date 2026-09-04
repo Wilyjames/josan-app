@@ -30,6 +30,75 @@ export function belegungAm(u, datum) {
 }
 
 // ------------------------------------------------------------
+//  04.09.2026, ronde ABC — DÉCISION C1 DE WILFRID : LES LITS SE NOMMENT,
+//  ET L'OCCUPATION SE COMPTE PAR LIT ET PAR NUIT — MAIS ELLE N'INTERDIT
+//  JAMAIS RIEN.
+//
+//  Le module comptait des PLACES (`plaetze`, un nombre) : « six places »
+//  ne dit pas QUI dort où, et deux hommes se retrouvaient au même lit sans
+//  que personne ne puisse le lire. La maison nomme donc ses lits — B1…Bn
+//  par défaut, ou les noms que la maison porte elle-même (`betten`, pour
+//  « Zimmer 2 links » ou « Container A ») — et une Belegung peut dire sur
+//  lequel elle dort.
+//
+//  LA RÈGLE 15 TIENT (« alerte, jamais blocage »), et Wilfrid l'a
+//  confirmée : un lit déjà pris n'est PAS un refus. Le chantier tourne la
+//  nuit, un homme arrive à 23 h, et une porte qui dit « non » à 23 h
+//  n'aide personne — elle fait saisir le séjour ailleurs, ou pas du tout.
+//  Ce qui manquait n'était pas un verrou : c'était la PHRASE, écrite au
+//  Verlauf et sonnée au profil Unterkunft, « B3 belegt 14.–18.09 ».
+// ------------------------------------------------------------
+
+/** Les lits d'une maison, nommés. Sans champ `betten`, ce sont B1…B{plaetze}
+ *  — la lecture rétrocompatible de tout le parc déjà saisi. */
+export function bettenListe(u) {
+  const roh = (u && u.betten) || null;
+  if (Array.isArray(roh) && roh.length)
+    return roh.map((b, i) => clean(typeof b === "string" ? b : (b && b.name)) || `B${i + 1}`);
+  const n = Math.max(0, +((u && u.plaetze) || 0));
+  return Array.from({ length: n }, (_, i) => `B${i + 1}`);
+}
+
+/** Deux SÉJOURS se chevauchent-ils ? Une seule autorité du chevauchement dans
+ *  ce module : `zeitraumUeberlappt` (plus bas, elle prend quatre bornes) — on
+ *  ne réécrit pas la comparaison, on lui donne les bornes de deux objets. */
+export const belegungenUeberlappen = (a, b) =>
+  zeitraumUeberlappt(a && a.von, a && a.bis, b && b.von, b && b.bis);
+
+/** Les nuits communes de deux périodes, en texte lisible « 14.09.–18.09. » —
+ *  la phrase que l'AVERTISSEMENT porte. Rendue en ISO : la mise en forme
+ *  appartient à l'écran, la trace garde la date brute. */
+export function ueberlappungZeitraum(a, b) {
+  if (!belegungenUeberlappen(a, b)) return null;
+  const von = [tag(a && a.von), tag(b && b.von)].sort().pop();
+  const enden = [tag(a && a.bis) || null, tag(b && b.bis) || null].filter(Boolean).sort();
+  return { von, bis: enden.length ? enden[0] : "" };
+}
+
+/** LES OCCUPATIONS QUI PARTAGENT LE MÊME LIT SUR LES MÊMES NUITS.
+ *  Rend une liste (jamais une exception) : c'est un AVERTISSEMENT, pas un
+ *  refus. Une Belegung sans lit nommé ne heurte personne — on ne devine pas
+ *  où dort quelqu'un qui ne l'a pas dit. */
+export function bettKonflikte(u, kandidat, { ausser = null } = {}) {
+  const bett = clean(kandidat && kandidat.bett);
+  if (!bett) return [];
+  return ((u && u.belegungen) || [])
+    .filter((b) => b && b.id !== ausser && clean(b.bett) === bett && belegungenUeberlappen(b, kandidat))
+    .map((b) => ({ belegungId: b.id, wer: b.name || b.maId || "—",
+      ...(ueberlappungZeitraum(b, kandidat) || { von: b.von, bis: b.bis || "" }) }));
+}
+
+/** La phrase de l'avertissement, une seule fois écrite : « B3 belegt
+ *  2026-09-14–2026-09-18 · Max Mustermann ». Elle NOMME le lit, les nuits et
+ *  la personne déjà là — un avertissement qui ne nomme rien ne sert à rien. */
+export function bettWarnungText(bett, konflikte = []) {
+  if (!konflikte.length) return "";
+  return konflikte
+    .map((k) => `${bett} belegt ${k.von}${k.bis ? "–" + k.bis : "–offen"} · ${k.wer}`)
+    .join(" · ");
+}
+
+// ------------------------------------------------------------
 //  AUDIT G05 — COMBIEN DE TÊTES DORMENT ICI CE SOIR : UNE SEULE RÉPONSE.
 //
 //  Deux modèles cohabitent : l'ancien (`u.belegungen`, une ligne par

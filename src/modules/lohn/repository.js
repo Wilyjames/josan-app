@@ -27,8 +27,14 @@ import { setAusfallBezahltZuschlaege } from "../../lib/lohn.js";
 import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
 import { monthKey } from "../../lib/dates.js";
+import { clean } from "../../lib/format.js";
+import { tt } from "../../i18n.js";
 import { LOHN_KONFIG_DEF, normLohnKonfig } from "./logic.js";
 import { LOHN_KLAERUNG_KEY, LOHN_KLAERUNG_QK } from "./klaerung.js";
+// 04.09.2026 — LA FREIGABE PAR SALARIÉ (S24/S40) : voir le bloc de `freigeben`.
+import { lohnRolleFehler } from "./rechte.js";
+import { notificationsRepository } from "../notifications/repository.js";
+import { abschlussRepository } from "../abschluss/repository.js";
 
 export const LOHN_KONFIG_KEY = "state:lohnkonfig";
 
@@ -86,8 +92,158 @@ const anwenden = (k) => {
   return k;
 };
 
+// ============================================================
+//  04.09.2026 — LA FREIGABE DU LOHN, PAR SALARIÉ ET PAR MOIS (S24, S40).
+//
+//  CE QUI ÉTAIT MESURÉ : `freigegebenVon` / `freigabeTs` n'étaient écrits que
+//  par la GRAINE DE DÉMO (seedeDemoLohn, plus bas) et par la Klärung, qui parle
+//  d'un CAS, pas d'un homme. Le mot « Lohn-Freigabe » vivait à l'écran (« Lohn-
+//  Freigabe gesperrt », « Lohn-Freigabe wartet auf Klärung ») sans qu'aucune
+//  porte ne puisse la DONNER : personne ne pouvait dire « la paie d'août de cet
+//  homme est arrêtée », et donc personne ne pouvait dire non plus qu'elle ne
+//  l'était pas. Le mois se fermait en bloc ou pas du tout.
+//
+//  CE QUE LA FREIGABE VERROUILLE. Une fois la ligne libérée, les heures et le
+//  taux de CET homme sur CE mois ne se modifient plus « en passant » :
+//  `freigabeSperre({monat, mitarbeiterId})` rend la phrase du refus, et les
+//  portes de la paie la posent avant d'écrire. Le verrou se lève par une
+//  REPRISE MOTIVÉE — jamais en silence, jamais par effacement.
+//
+//  LA RÈGLE DE LA MAISON, mot pour mot (Wilfrid, 04.09) :
+//   · un rôle habilité — domaine « lohn » (`rechte.js`, surcharge comprise) ;
+//   · un MOTIF obligatoire à la reprise ;
+//   · une ligne de Verlauf avant/après avec le motif (doctrine n°158) ;
+//   · la CLOCHE au Mitarbeiter — c'est SON salaire ;
+//   · le VERROU DU MOIS CLOS : libérer ou reprendre après la photo du mois
+//     rouvrirait les chiffres par la bande. On refuse en NOMMANT la sortie.
+//
+//  RIEN N'EST EFFACÉ : une Freigabe reprise garde qui l'avait donnée et quand
+//  (`freigegebenVon`, `freigabeTs`), et nomme la reprise à côté.
+// ============================================================
+export const LOHN_FREIGABE_KEY = "state:lohnfreigabe";
+export const LOHN_FREIGABE_QK = ["lohn", "freigabe"];
+export const FREIGEGEBEN = "freigegeben";
+export const ZURUECKGENOMMEN = "zurückgenommen";
+
+/** La clé d'une ligne : un homme, un mois. Deux Freigaben du même homme sur
+ *  deux mois sont deux faits ; deux clics sur le même mois, un seul. */
+export const freigabeSchluessel = (monat, mitarbeiterId) =>
+  `${clean(monat)}|${clean(mitarbeiterId)}`;
+
+/** Lecture PURE (l'écran l'utilise sur la liste qu'il a déjà) : cet homme
+ *  est-il libéré sur ce mois ? */
+export const istFreigegeben = (liste, monat, mitarbeiterId) => {
+  const f = (liste || {})[freigabeSchluessel(monat, mitarbeiterId)];
+  return !!(f && f.status === FREIGEGEBEN);
+};
+
+const freigabeSpur = (aktion, rec, extra = {}) =>
+  logEreignis({ domaene: "lohn", aktion, akteur: extra.akteur,
+    ref: freigabeSchluessel(rec.monat, rec.mitarbeiterId),
+    vorher: extra.vorher, nachher: rec.status, grund: extra.grund,
+    details: { monat: rec.monat, mitarbeiterId: rec.mitarbeiterId, name: rec.name || null,
+      ...extra.details } });
+
+const freigabeMelde = async (n) => {
+  try { await notificationsRepository.sende(n); }
+  catch (e) { console.warn("[lohn-freigabe]", e); }
+};
+
+const freigabeInvalidiere = () => {
+  try { queryClient.invalidateQueries({ queryKey: LOHN_FREIGABE_QK }); }
+  catch { /* hors React */ }
+};
+
+const monatZu = async (monat) => {
+  if (!clean(monat)) return null;
+  const zu = await abschlussRepository.istGeschlossen(clean(monat));
+  return zu
+    ? `${tt("Der Monat")} ${clean(monat)} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}`
+    : null;
+};
+
 const _lohnRepositoryRoh = {
   async konfig() { return anwenden(await kv.konfig()); },
+
+  /** Toutes les lignes de Freigabe (objet clé → rec). */
+  async freigaben() {
+    const l = await sGet(LOHN_FREIGABE_KEY, {});
+    return l && typeof l === "object" && !Array.isArray(l) ? l : {};
+  },
+
+  /** LE VERROU, tel que les portes de la paie le posent : la phrase du refus,
+   *  ou `null` quand rien ne s'y oppose. C'est la SEULE autorité — un second
+   *  test écrit ailleurs finirait par dire autre chose (`buero.js#eintragen`
+   *  et `#bearbeiten` la posent avant d'écrire une heure). */
+  async freigabeSperre({ monat, mitarbeiterId }) {
+    const alle = await _lohnRepositoryRoh.freigaben();
+    const f = alle[freigabeSchluessel(monat, mitarbeiterId)] || null;
+    if (!f || f.status !== FREIGEGEBEN) return null;
+    return `${tt("Der Lohn ist freigegeben")} (${clean(monat)}) — ${tt("erst Freigabe zurücknehmen (mit Grund)")}`;
+  },
+
+  /** LIBÉRER la paie d'un homme sur un mois. */
+  async freigeben({ monat, mitarbeiterId, name = null, akteur, drole = null, schreibRechte = null }) {
+    const rf = lohnRolleFehler("lohn", drole, schreibRechte);
+    if (rf) throw new Error(rf);
+    if (!clean(monat)) throw new Error(tt("Monat ist Pflicht"));
+    if (!clean(mitarbeiterId)) throw new Error(tt("Mitarbeiter ist Pflicht"));
+    const mz = await monatZu(monat);
+    if (mz) throw new Error(mz);
+    const alle = await _lohnRepositoryRoh.freigaben();
+    const k = freigabeSchluessel(monat, mitarbeiterId);
+    const alt = alle[k] || null;
+    if (alt && alt.status === FREIGEGEBEN) throw new Error(tt("Der Lohn ist bereits freigegeben"));
+    const rec = {
+      monat: clean(monat), mitarbeiterId: clean(mitarbeiterId),
+      name: clean(name) || (alt && alt.name) || "",
+      status: FREIGEGEBEN,
+      freigegebenVon: clean(akteur) || tt("Lohnbuchhaltung"),
+      freigabeTs: new Date().toISOString(),
+      // Une reprise PASSÉE reste au dossier : la ligne raconte son histoire.
+      freigabeZurueckVon: (alt && alt.freigabeZurueckVon) || null,
+      freigabeZurueckTs: (alt && alt.freigabeZurueckTs) || null,
+      freigabeZurueckGrund: (alt && alt.freigabeZurueckGrund) || null,
+    };
+    await sSet(LOHN_FREIGABE_KEY, { ...alle, [k]: rec });
+    await freigabeSpur("lohn_freigegeben", rec,
+      { akteur: rec.freigegebenVon, vorher: (alt && alt.status) || "offen" });
+    // La cloche part au MITARBEITER : c'est son salaire qu'on arrête.
+    // `id` déterministe — libérer deux fois le même mois ne sonne pas deux fois.
+    await freigabeMelde({ an: "ma:" + rec.mitarbeiterId, typ: "lohn_freigabe",
+      prioritaet: "wichtig", id: `lohn-freigabe:${k}`,
+      titel: tt("Lohn freigegeben"), text: `${rec.monat} — ${rec.freigegebenVon}`,
+      ziel: { tab: "stunden" } });
+    freigabeInvalidiere();
+    return rec;
+  },
+
+  /** REPRENDRE une Freigabe — motif obligatoire, le verrou tombe. */
+  async freigabeZuruecknehmen({ monat, mitarbeiterId, grund, akteur, drole = null, schreibRechte = null }) {
+    const rf = lohnRolleFehler("lohn", drole, schreibRechte);
+    if (rf) throw new Error(rf);
+    if (!clean(grund)) throw new Error(tt("Grund ist Pflicht"));
+    const alle = await _lohnRepositoryRoh.freigaben();
+    const k = freigabeSchluessel(monat, mitarbeiterId);
+    const alt = alle[k] || null;
+    if (!alt || alt.status !== FREIGEGEBEN) throw new Error(tt("Dieser Lohn ist nicht freigegeben"));
+    const mz = await monatZu(monat);
+    if (mz) throw new Error(mz);
+    const rec = { ...alt, status: ZURUECKGENOMMEN,
+      freigabeZurueckVon: clean(akteur) || tt("Lohnbuchhaltung"),
+      freigabeZurueckTs: new Date().toISOString(),
+      freigabeZurueckGrund: clean(grund) };
+    await sSet(LOHN_FREIGABE_KEY, { ...alle, [k]: rec });
+    await freigabeSpur("lohn_freigabe_zurueckgenommen", rec,
+      { akteur: rec.freigabeZurueckVon, vorher: FREIGEGEBEN, grund: rec.freigabeZurueckGrund,
+        details: { freigegebenVon: alt.freigegebenVon || null, freigabeTs: alt.freigabeTs || null } });
+    await freigabeMelde({ an: "ma:" + rec.mitarbeiterId, typ: "lohn_freigabe",
+      prioritaet: "wichtig", id: `lohn-freigabe-zurueck:${k}`,
+      titel: tt("Lohn-Freigabe zurückgenommen"), text: `${rec.monat} — ${rec.freigabeZurueckGrund}`,
+      ziel: { tab: "stunden" } });
+    freigabeInvalidiere();
+    return rec;
+  },
   // La ligne de Verlauf part APRÈS l'écriture, jamais avant : un témoin ne
   // parle pas d'un fait qui n'a pas eu lieu (hors ligne, quota plein, 401 au
   // miroir app_config). Et elle ne défait pas une écriture déjà vraie.

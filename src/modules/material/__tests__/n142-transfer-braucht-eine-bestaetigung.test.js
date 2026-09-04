@@ -87,9 +87,30 @@ describe("n°142 · seconde face — le receveur est prévenu", () => {
   });
 
   it("⑨ c'est la MÊME notification que la sortie de Lager — une seule règle", () => {
-    // Deux appels : celui de `bewegungBuchen`, celui de `transferBuchen`.
-    const n = (REPO.match(/materialMelden\(materialAusgegebenNotif\(/g) || []).length;
-    expect(n, "sortie du Lager + transfert").toBe(2);
+    // 04.09.2026, constructeur B — CE QUE CE BANC VEUT DIRE, ET CE QU'IL
+    // COMPTAIT. L'assertion est juste : le transfert ne s'invente PAS sa
+    // propre cloche, il appelle celle de la sortie de Lager
+    // (`materialAusgegebenNotif`). Elle le prouvait par un nombre exact — 2 —
+    // et ce nombre disait « bewegungBuchen + transferBuchen ».
+    //
+    // La ronde ABC a ouvert deux portes de plus qui changent la CHARGE d'un
+    // homme (`bewegungMengeKorrigieren` corrige la Menge qu'il porte,
+    // `stornoAufheben` la lui remet sur le dos). Toutes deux appellent la
+    // MÊME cloche — c'est exactement ce que le banc défend. Un compte figé
+    // aurait donc rougi sur la preuve que la règle est RESPECTÉE.
+    //
+    // Le banc garde sa mesure et la formule autrement : la cloche du
+    // destinataire existe en UN SEUL exemplaire dans le module (une seule
+    // fonction, jamais recopiée), et chacun de ses appels est monté sur un
+    // `empfaengerId`. C'est la règle, pas son arithmétique du jour.
+    const appels = (REPO.match(/materialMelden\(materialAusgegebenNotif\(/g) || []).length;
+    expect(appels, "au moins la sortie du Lager et le transfert").toBeGreaterThanOrEqual(2);
+    // Une seule autorité : personne ne fabrique un second avis « ausgegeben ».
+    expect((REPO.match(/materialAusgegebenNotif\s*\(/g) || []).length,
+      "chaque appel passe par la fonction importée, jamais par une copie").toBe(appels);
+    // Et chaque appel est adressé — jamais un avis sans destinataire.
+    for (const m of REPO.matchAll(/materialMelden\(materialAusgegebenNotif\(([^,]+),/g))
+      expect(m[1].trim(), "l'avis nomme la personne qu'il concerne").toMatch(/empfaengerId|\.maId/);
   });
 
   it("⑩ la trace au Verlauf demeure — la notification ne la remplace pas", () => {

@@ -136,6 +136,16 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
       // Les deux listes sont EXACTEMENT celles que le code portait en dur :
       // personne n a gagne ni perdu un droit ce jour-la.
       ln: ["ln"], einsatz_freigabe: ["abwesenheiten"],
+      // 04.09.2026, ronde ABC — DECISION C5. Les deux derniers gestes d argent
+      // de la paie n avaient AUCUN domaine : la RETENUE sur salaire
+      // (`LohnabzuegeTab`) et les QUATRE exports du mois (CSV/DATEV/PDF/Excel,
+      // `LohnBereich/MonatTab`). Leur seul ecran d ecriture est `lohnauto` —
+      // le seul ou `LohnBereich` se monte. Les listes sont EXACTEMENT les
+      // profils qui les atteignaient ce matin (master, chefin, lohn) :
+      // l Einsatzleitung a bien la vue, mais l ecran ne lui rend ni l onglet
+      // « Abzuege » ni l onglet « Lohn-Monat » (`nurSuivi`, Bloc 15).
+      lohn_abzuege: ["lohnauto"], lohn_export: ["lohnauto"],
+      lohn: ["lohnmonat"], // 04.09 (13 h) : la Freigabe du salaire, depuis le Lohn-Monat
     };
     expect(Object.keys(TUER).sort()).toEqual(BEREICHE.slice().sort());
     for (const b of BEREICHE) {
@@ -320,10 +330,16 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // au milieu d un ecran ou a cote d une porte ». Les deux nouveaux soldent
     // `LN_ENTSCHEIDER_STANDARD` et `EINSATZ_FREIGABE_ROLLEN`, avec EXACTEMENT
     // les memes profils : le compte monte, les droits ne bougent pas.
-    expect(BEREICHE.length).toBe(17);
+    // 04.09.2026, ronde ABC (decision C5) : dix-sept + `lohn_abzuege` +
+    // `lohn_export`. Meme clause, meme retenue — deux droits qui vivaient
+    // derriere un MENU (la vue `lohnauto` et un `nurSuivi` recopie au milieu
+    // de l ecran) entrent la ou on les compte, avec EXACTEMENT les profils qui
+    // les exercaient : le compte monte, les droits ne bougent pas.
+    // 13 h (superviseur ABC) : + `lohn`, la Freigabe du salaire par la matrice — vingt.
+    expect(BEREICHE.length).toBe(20);
     for (const b of ["plan", "material", "fuhrpark"]) expect(BEREICHE).toContain(b);   // les trois d hier
     // et les quatorze qui vivaient en listes ecrites en dur au milieu des ecrans
-    for (const b of ["bestaetigung", "durchfuehrung", "nachtrag", "nachtrag_entscheiden", "abschluss", "buero", "kraftstoff", "unterkunft", "fahrgemeinschaft", "kosten", "entscheidung", "dateien", "ln", "einsatz_freigabe"]) {
+    for (const b of ["bestaetigung", "durchfuehrung", "nachtrag", "nachtrag_entscheiden", "abschluss", "buero", "kraftstoff", "unterkunft", "fahrgemeinschaft", "kosten", "entscheidung", "dateien", "ln", "einsatz_freigabe", "lohn_abzuege", "lohn_export"]) {
       expect(BEREICHE).toContain(b);
     }
   });
@@ -366,8 +382,13 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     for (const a of audit) expect(a.vues, a.profil).toBeGreaterThan(0);
     // l Administrator ecrit partout ; personne d autre
     // (03.09.2026, R21 : quinze domaines depuis l entree de `dateien` ;
-    //  04.09.2026, ronde 7 : dix-sept depuis `ln` et `einsatz_freigabe`.)
-    expect(audit.find((a) => a.profil === "master").schreibt).toBe(17);
-    expect(audit.filter((a) => a.schreibt === 17).map((a) => a.profil)).toEqual(["master", "chefin"]);
+    //  04.09.2026, ronde 7 : dix-sept depuis `ln` et `einsatz_freigabe` ;
+    //  04.09.2026, ronde ABC (C5) : dix-neuf depuis `lohn_abzuege` et
+    //  `lohn_export` — les deux gestes d argent de la paie que seul le MENU
+    //  gardait. La clause qu on lit ici ne change pas d un mot : l Administrator
+    //  ecrit partout, la Geschaeftsfuehrung avec lui, et personne d autre.)
+    // 13 h : vingt depuis `lohn` (Freigabe du salaire, superviseur ABC) — meme clause.
+    expect(audit.find((a) => a.profil === "master").schreibt).toBe(20);
+    expect(audit.filter((a) => a.schreibt === 20).map((a) => a.profil)).toEqual(["master", "chefin"]);
   });
 });

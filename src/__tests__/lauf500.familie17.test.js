@@ -88,9 +88,20 @@ describe("S404→S411 · chaque profil hors de son domaine", () => {
   // ln/managementRepository lisait deja schreibRechte.ln) et einsatz_freigabe (reprendre une Einsatz-Freigabe ;
   // la liste EINSATZ_FREIGABE_ROLLEN posee en dur a cote de la porte entre dans la matrice). Comme pour dateien
   // hier : des droits qui existaient DEJA de fait entrent la ou on les compte — personne ne gagne ni ne perd rien.
-  it("les dix-sept domaines d'écriture sont NOMMÉS — rien n'est laissé au hasard", () => {
+  // 04.09.2026, ronde ABC — DIX-NEUF : DECISION C5, tranchee sur recommandation
+  // de la session. `lohn_abzuege` (la RETENUE sur salaire — LohnabzuegeTab) et
+  // `lohn_export` (les QUATRE exports du mois — CSV/DATEV/PDF/Excel de
+  // LohnBereich/MonatTab) n'avaient AUCUN domaine : `darfSchreiben` rendait
+  // `false` pour tous, master compris. Leur seul garde etait le MENU (la vue
+  // `lohnauto`, plus un `nurSuivi === "einsatzleiter"` recopie au milieu de
+  // l'ecran). Les deux listes standard sont EXACTEMENT les profils qui les
+  // atteignaient — master, chefin, lohn : le compte monte, les droits ne
+  // bougent pas. Deux domaines et non un, parce que retenir sur la paie d'UN
+  // homme et faire sortir la paie de TOUS ne sont pas le meme acte.
+  it("les dix-neuf domaines d'écriture sont NOMMÉS — rien n'est laissé au hasard", () => {
     const b = Object.keys(SCHREIB_BEREICHE);
-    expect(b).toEqual(["plan","material","fuhrpark","bestaetigung","durchfuehrung","nachtrag","nachtrag_entscheiden","abschluss","ln","einsatz_freigabe","buero","kraftstoff","unterkunft","fahrgemeinschaft","dateien","kosten","entscheidung"]);
+    // 13 h (superviseur ABC) : + lohn — la Freigabe du salaire, 20 domaines.
+    expect(b).toEqual(["plan","material","fuhrpark","bestaetigung","durchfuehrung","nachtrag","nachtrag_entscheiden","abschluss","ln","einsatz_freigabe","buero","kraftstoff","unterkunft","fahrgemeinschaft","dateien","kosten","entscheidung","lohn","lohn_abzuege","lohn_export"]);
     for (const k of b) {
       expect(SCHREIB_BEREICHE[k].label, k).toBeTruthy();
       expect(Array.isArray(SCHREIB_BEREICHE[k].standard), k).toBe(true);

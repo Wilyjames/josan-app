@@ -34,7 +34,9 @@ import { frage } from "../../../lib/frage.js";
 import { baustellenAdresse } from "../../../lib/baustellen-adresse.js";
 import { belegungAm, auslastungAm, kostenJeKopf, koepfeAm, zahlungsStand,
   unterkunftStatus, UNTERKUNFT_STATUS, UNTERKUNFT_TYPEN, kapazitaetsBilanz,
-  belegungsAnzeige, monatsKostenAm, vertragsZeitraum } from "../logic.js";
+  belegungsAnzeige, monatsKostenAm, vertragsZeitraum,
+  // 04.09.2026, ronde ABC — décision C1 : les lits nommés (B1…Bn par défaut).
+  bettenListe } from "../logic.js";
 
 const FORM_LEER = { name: "", typ: "", adresse: "", baustelle: "", entfernungKm: "", plaetze: "",
   kostenMonat: "", vertragsBeginn: "", vertragsEnde: "", kontakt: "", eigentuemer: "", notiz: "" };
@@ -213,7 +215,10 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
       const ma = mitarbeiter.find((m) => gleicherName(m.name, beleg.wer));
       const { auswirkungen } = await unterkunftZuordnen({
         unterkunftId: beleg.unterkunftId, akteur, drole,
-        belegung: { maId: (ma && ma.id) || null, name: beleg.wer, von: beleg.von, bis: beleg.bis || "" } });
+        // C1 : le lit voyage avec le séjour. `unterkunftZuordnen` (befehle.metier)
+        // transmet la Belegung telle quelle — rien à changer côté lib.
+        belegung: { maId: (ma && ma.id) || null, name: beleg.wer, von: beleg.von,
+          bis: beleg.bis || "", bett: beleg.bett || "" } });
       setBeleg(null);
       const k = auswirkungen.find((a) => a.was === "kosten");
       toast && toast(tt("Belegt ✓") + (k ? " · " + tt(k.text) : ""));
@@ -428,7 +433,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                 <button className="btn-ghost sm" title={tt("Adresse, Baustelle, Plätze, Miete … korrigieren")}
                   onClick={() => setAendern(aendern && aendern.id === u.id ? null : { id: u.id, ...felderVon(u) })}>
                   ✏️ {tt("Ändern")}</button>
-                <button className="btn-ghost sm" onClick={() => setBeleg({ unterkunftId: u.id, wer: "", von: heute(), bis: "" })}>
+                <button className="btn-ghost sm" onClick={() => setBeleg({ unterkunftId: u.id, wer: "", von: heute(), bis: "", bett: "" })}>
                   + {tt("einquartieren")}</button>
                 <button className="btn-ghost sm" onClick={() => setZahlung({ unterkunftId: u.id, monat: monthKey(new Date()), betrag: u.kostenMonat || "" })}>
                   💶 {tt("Zahlung erfassen")}</button>
@@ -495,6 +500,18 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                     <input className="inp" type="date" value={beleg.von} onChange={(e) => setBeleg({ ...beleg, von: e.target.value })} /></label>
                   <label>{tt("bis")}
                     <input className="inp" type="date" value={beleg.bis} onChange={(e) => setBeleg({ ...beleg, bis: e.target.value })} /></label>
+                  {/* 04.09.2026, ronde ABC — DÉCISION C1 : LE LIT SE NOMME.
+                      « Six places » ne dit pas qui dort où. Le champ reste
+                      FACULTATIF : un séjour sans lit nommé s'écrit comme
+                      avant. Un lit déjà pris sur les mêmes nuits ne refuse
+                      rien (règle 15) — la porte AVERTIT, le Verlauf le garde
+                      et la cloche part au profil Unterkunft. */}
+                  <label>{tt("Bett (optional)")}
+                    <select className="inp" data-testid={"uk-bett-" + u.id} value={beleg.bett || ""}
+                      onChange={(e) => setBeleg({ ...beleg, bett: e.target.value })}>
+                      <option value="">{tt("— kein bestimmtes Bett —")}</option>
+                      {bettenListe(u).map((b) => <option key={b} value={b}>🛏 {b}</option>)}
+                    </select></label>
                   <div className="fakt">
                     <button className="btn-ghost sm" onClick={() => setBeleg(null)}>{tt("Abbrechen")}</button>
                     <button className="btn-prim" style={{ width: "auto" }} onClick={belegen}>{tt("Einquartieren")}</button>

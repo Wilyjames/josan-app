@@ -11,7 +11,9 @@ import { logEreignis } from "../../lib/verlauf.js";
 import { isoDay, heuteIso, monthKey } from "../../lib/dates.js";
 import { unterkunftFehler, deckt, tagVorher, kapazitaetsBilanz,
   zuordnungFehler, anteilSummeFehler, vertragFehler, zahlungFehler, regelnMitStandard, monateVon,
-  vertragBezeichnung } from "./logic.js";
+  vertragBezeichnung,
+  // 04.09.2026, ronde ABC — décision C1 : les lits nommés et leur avertissement.
+  bettKonflikte, bettWarnungText } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
 // 04.09.2026, constructeur R6 — le verrou du mois clos. L'audit
 // ENTSCHEIDUNGEN-OHNE-RUECKWEG (§« LE MOIS CLOS ») a compté « unterkunft »
@@ -77,6 +79,10 @@ const _roh = {
       typ: daten.typ || "", telefon: daten.telefon || "", email: daten.email || "",
       verfuegbarVon: daten.verfuegbarVon || "", verfuegbarBis: daten.verfuegbarBis || "",
       status: daten.status || "Aktiv",
+      // 04.09.2026, ronde ABC — DÉCISION C1 : LES LITS SE NOMMENT. Sans
+      // saisie, la maison garde ses B1…B{plaetze} (dérivés à la lecture par
+      // `bettenListe`) : rien à migrer, tout le parc déjà saisi se lit.
+      betten: Array.isArray(daten.betten) ? daten.betten.map((b) => clean(b)).filter(Boolean) : [],
       belegungen: [], zahlungen: [], ts: new Date().toISOString() };
     const alt = await _roh.liste();
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: [...alt, u] });
@@ -192,17 +198,44 @@ const _roh = {
     return true;
   },
 
-  /** Loger un Mitarbeiter sur une période. */
-  async belegen(id, { maId, name, von, bis = "" }, akteur) {
+  /** Loger un Mitarbeiter sur une période — et, depuis le 04.09, SUR UN LIT. */
+  async belegen(id, { maId, name, von, bis = "", bett = "" }, akteur) {
     if (!von) throw new Error("Beginn (von) ist Pflicht.");
     const alt = await _roh.liste();
     const u = alt.find((x) => x.id === id);
     if (!u) throw new Error("Unterkunft nicht gefunden.");
-    const b = { id: rid(), maId: maId || null, name: name || "", von, bis };
+    const b = { id: rid(), maId: maId || null, name: name || "", von, bis, bett: clean(bett) || "" };
+    // ============================================================
+    //  04.09.2026, ronde ABC — DÉCISION C1 DE WILFRID, ET LA RÈGLE 15.
+    //  L'occupation se compte désormais PAR LIT ET PAR NUIT. Un lit déjà pris
+    //  sur les mêmes nuits ne REFUSE PAS le séjour — « alerte, jamais
+    //  blocage » : le chantier tourne, l'homme est là ce soir, et une porte
+    //  qui dit non à 23 h fait saisir le séjour nulle part. Ce qui manquait
+    //  était la PHRASE : « B3 belegt 2026-09-14–2026-09-18 · Max Mustermann »,
+    //  écrite au Verlauf sur SA propre ligne (elle doit se relire même quand
+    //  la ligne « belegt » a été lue et oubliée) et sonnée au profil
+    //  Unterkunft, qui est le seul à pouvoir déplacer quelqu'un.
+    // ============================================================
+    const konflikte = bettKonflikte(u, b);
+    const warnung = bettWarnungText(b.bett, konflikte);
     const neu = { ...u, belegungen: [...(u.belegungen || []), b] };
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "belegt", akteur, ref: id,
-      details: { wer: name || maId, von, bis: bis || "offen" } });
+      details: { wer: name || maId, von, bis: bis || "offen", bett: b.bett || null,
+        bettKonflikt: konflikte.length || 0 } });
+    if (warnung) {
+      await logEreignis({ domaene: "unterkunft", aktion: "bett_doppelt_belegt", akteur, ref: id,
+        vorher: null, nachher: warnung,
+        grund: "Warnung, keine Sperre — Regel 15: melden statt blockieren",
+        details: { bett: b.bett, haus: u.name, wer: name || maId,
+          von, bis: bis || "offen", konflikte } });
+      // Id déterministe (règle 19) : rejouer le geste remplace l'avis.
+      await melde({ id: `uk-bett-doppelt:${id}:${b.id}`, an: "dispo:unterkunft",
+        typ: "unterkunft_bett_doppelt", prioritaet: "wichtig",
+        titel: `Bett doppelt belegt: ${u.name}`,
+        text: `${warnung} — ${name || maId || "—"} ist trotzdem eingetragen (Regel 15: melden, nicht sperren).`,
+        ziel: { view: "unterkunft" } });
+    }
     // ============================================================
     //  12.08 · DÉFAUT n°102 — LE DEVOIR DÉCLARÉ QUE PERSONNE N'ACCOMPLISSAIT.
     //
@@ -261,8 +294,27 @@ const _roh = {
     const neu = { ...u, belegungen: u.belegungen.map((x) => (x.id === belegungId ? nb : x)) };
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((x) => (x.id === u.id ? neu : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "belegung_geaendert", akteur, ref: id,
-      vorher: `${b.von}→${b.bis || "offen"}`, nachher: `${nb.von}→${nb.bis || "offen"}`,
-      details: { wer: nb.name || nb.maId } });
+      vorher: `${b.von}→${b.bis || "offen"}${b.bett ? " · " + b.bett : ""}`,
+      nachher: `${nb.von}→${nb.bis || "offen"}${nb.bett ? " · " + nb.bett : ""}`,
+      details: { wer: nb.name || nb.maId, bett: clean(nb.bett) || null } });
+    // 04.09.2026, décision C1 : déplacer un séjour (dates OU lit) peut créer
+    // le même chevauchement que la saisie initiale. Même avertissement, même
+    // absence de refus — sinon le contrôle ne tiendrait que sur `belegen` et
+    // un simple ✎ suffirait à le contourner en silence.
+    const konflikte = bettKonflikte(neu, nb, { ausser: nb.id });
+    const warnung = bettWarnungText(clean(nb.bett), konflikte);
+    if (warnung) {
+      await logEreignis({ domaene: "unterkunft", aktion: "bett_doppelt_belegt", akteur, ref: id,
+        vorher: null, nachher: warnung,
+        grund: "Warnung, keine Sperre — Regel 15: melden statt blockieren",
+        details: { bett: clean(nb.bett), haus: u.name, wer: nb.name || nb.maId,
+          von: nb.von, bis: nb.bis || "offen", konflikte } });
+      await melde({ id: `uk-bett-doppelt:${id}:${nb.id}`, an: "dispo:unterkunft",
+        typ: "unterkunft_bett_doppelt", prioritaet: "wichtig",
+        titel: `Bett doppelt belegt: ${u.name}`,
+        text: `${warnung} — ${nb.name || nb.maId || "—"} bleibt eingetragen (Regel 15: melden, nicht sperren).`,
+        ziel: { view: "unterkunft" } });
+    }
     invalidiere();
     return nb;
   },
@@ -665,7 +717,10 @@ const _zuordnungen = {
     // seule fois ecrit.
     const zFehler = zuordnungFehler({ ...z, bis: ende });
     if (zFehler) throw new Error(zFehler);
-    const nz = { ...z, beendet: true, bis: ende };
+    // 04.09.2026, ronde ABC : le terme d'AVANT est gardé sur la pièce — sans
+    // lui, `wiederOeffnen` devrait deviner ce que la clôture a écrasé
+    // (modèle `_vertraege.beenden`, ronde 7).
+    const nz = { ...z, beendet: true, bis: ende, beendetVorherBis: z.bis || "" };
     const neu = alt.map((x) => (x.id === id ? nz : x));
     await sSet(UNTERKUNFT_ZUORDNUNG_KEY, { zuordnungen: neu });
     await logEreignis({ domaene: "unterkunft", aktion: "zuordnung_beendet", akteur,
@@ -677,6 +732,65 @@ const _zuordnungen = {
     // ne pose jamais d'avis neuf, il n'en retire que. C'est ici que le fait
     // se règle le plus souvent, et c'est ici qu'on n'appelait rien.
     await pruefeKapazitaet(z.unterkunftId, neu);
+    return nz;
+  },
+
+  /** ============================================================
+   *  04.09.2026, ronde ABC (liste A n°7) — `beenden` POSAIT `beendet:true`
+   *  ET PERSONNE NE LE LEVAIT.
+   *
+   *  C'EST DE L'ARGENT. Une Zuordnung bornée sort des actives : sa part du
+   *  loyer cesse d'être imputée au chantier (`kapazitaetsBilanz`,
+   *  `naechteImMonat`), la maison bascule en Leerstand sur les nuits
+   *  suivantes, et le coût retombe sur le compte général. Un ⏹ cliqué sur la
+   *  mauvaise carte transférait donc silencieusement des euros d'un chantier
+   *  à l'autre, sans aucun retour dans tout le dépôt.
+   *
+   *  LES CINQ CONDITIONS DU 04.09 : ① un rôle habilité (l'écran ne montre le
+   *  bouton qu'à `darfSchreiben("unterkunft", …)`) ② un MOTIF Pflicht ③ une
+   *  ligne de Verlauf avant → après ④ la cloche aux mêmes profils que la
+   *  clôture avait prévenus ⑤ le verrou du mois CLOS — le mois retenu est
+   *  celui du terme effacé (`bis`), celui dont le loyer a déjà été réparti.
+   *
+   *  ELLE NE RÉÉCRIT PAS L'HISTOIRE : la Zuordnung retrouve le `bis` qu'elle
+   *  avait AVANT la clôture (`beendetVorherBis`, posé par `beenden`), et
+   *  l'ancien terme reste lisible au Verlauf. La somme des parts manuelles
+   *  est revalidée (Q24) : rouvrir ne peut pas faire passer une maison à
+   *  120 % de son loyer en silence. */
+  async wiederOeffnen(id, grund, akteur) {
+    const alt = await _zuordnungen.liste();
+    const z = alt.find((x) => x.id === id);
+    if (!z) throw new Error("Zuordnung nicht gefunden.");
+    if (!z.beendet) return z; // non-geste : aucune trace, aucune cloche
+    if (!clean(grund))
+      throw new Error("Grund der Wiedereröffnung ist Pflicht — eine Zuordnung entscheidet über die Miete der Baustelle.");
+    await monatSperrePruefen(String(z.bis || "").slice(0, 7), "Zuordnung wieder öffnen");
+    const nz = { ...z, beendet: false,
+      bis: z.beendetVorherBis != null ? z.beendetVorherBis : "",
+      wiederGeoeffnetVon: akteur || null, wiederGeoeffnetGrund: clean(grund),
+      wiederGeoeffnetTs: new Date().toISOString() };
+    delete nz.beendetVorherBis;
+    const fehler = zuordnungFehler(nz);
+    if (fehler) throw new Error(fehler);
+    // Q24 : la maison ne dépasse pas 100 % parce qu'on rouvre une part.
+    const anteilFehler = anteilSummeFehler(alt, nz);
+    if (anteilFehler) throw new Error(anteilFehler);
+    const neu = alt.map((x) => (x.id === id ? nz : x));
+    await sSet(UNTERKUNFT_ZUORDNUNG_KEY, { zuordnungen: neu });
+    await logEreignis({ domaene: "unterkunft", aktion: "zuordnung_wieder_geoeffnet", akteur,
+      grund: clean(grund), ref: id,
+      vorher: `beendet · ${z.bis || "offen"}`, nachher: `aktiv · ${nz.bis || "offen"}`,
+      details: { baustelle: nz.baustelle, geplant: nz.geplant,
+        anteilProzent: nz.anteilProzent != null ? nz.anteilProzent : null } });
+    invalidiere();
+    // Rouvrir REMET des têtes dans la maison : le débordement peut renaître,
+    // et c'est le seul chemin qui le crée sans passer par `anlegen`/`aendern`.
+    await pruefeKapazitaet(nz.unterkunftId, neu);
+    for (const drole of UNTERKUNFT_ZUORDNUNG_EMPFAENGER)
+      await melde({ an: "dispo:" + drole, typ: "unterkunft_zuordnung_wieder_geoeffnet",
+        prioritaet: "wichtig", titel: `Unterkunft-Zuordnung wieder offen: ${nz.baustelle}`,
+        text: `${nz.von} → ${nz.bis || "offen"} — ${clean(grund)}.`,
+        ziel: { view: "unterkunft" } });
     return nz;
   },
 };

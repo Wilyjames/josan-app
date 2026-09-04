@@ -83,7 +83,9 @@ describe("n°181 · KETTE — le texte affiché suit le régime", () => {
   });
 
   it("⑧ le composant REÇOIT le réglage — sans quoi il lirait toujours le défaut", () => {
-    expect(SRC.includes("<DokumentTypen vw={vw} toast={toast} einstellungen={einstellungen} />"))
+    // 04.09 (ronde ABC) : l appel porte aussi akteur / rolle / darfRueckweg (portes de retour de la Verwaltung),
+    // sur plusieurs lignes — le reglage voyage toujours en tete.
+    expect(/<DokumentTypen vw=\{vw\} toast=\{toast\} einstellungen=\{einstellungen\}[\s\S]{0,300}?\/>/.test(SRC))
       .toBe(true);
   });
 

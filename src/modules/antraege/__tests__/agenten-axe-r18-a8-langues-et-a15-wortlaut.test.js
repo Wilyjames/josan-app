@@ -130,6 +130,20 @@ describe("R18 · A8 — les motifs de refus, dans les six langues", () => {
   // et un motif NEUF non déclaré fait rougir ce banc sur-le-champ.
   // 04.09.2026 (05 h 55) : la dette de la ronde 7 (six motifs de la corbeille et du Tausch) est PAYEE elle aussi —
   // la liste reste, vide : tout motif NEUF sans traduction rougit ici.
+  // 04.09.2026 (ronde ABC, liste B — DIGNITÉ) — QUATRE MOTIFS NEUFS, ET LEUR
+  // DETTE NOMMÉE, par le mécanisme que ce banc a lui-même établi le 03.09.
+  // `checkinKorrigieren` est la porte que le pointage n'avait pas : l'heure
+  // du clic n'est pas toujours l'heure d'arrivée, et son écart descendait
+  // dans la NOTE du Mitarbeiter sans aucun chemin de retour. Elle applique la
+  // règle posée par Wilfrid le 04.09 — rôle habilité, MOTIF obligatoire,
+  // verrou du mois clos, Verlauf avant/après, cloche — et chacune de ces
+  // quatre serrures parle : ses refus sont VISIBLES par l'Einsatzleitung.
+  // Leur traduction vit dans `src/i18n.auto.js`, HORS de la propriété du
+  // constructeur : les quatre × cinq traductions sont rendues à la session
+  // (i18n_manquant). Même régime que les dettes du 04.09, toutes payées
+  // depuis : la liste ne peut que RÉTRÉCIR, et un motif NEUF non déclaré
+  // fait rougir ce banc sur-le-champ.
+  // 04.09.2026 (12 h 55) : la dette de la ronde ABC (quatre motifs du check-in corrige) est PAYEE — la liste reste, vide.
   const OHNE_UEBERSETZUNG = [];
 
   it("LA LOI DU REFUS EN SIX LANGUES : les motifs du magasin sont traduits — sauf la dette NOMMÉE, ni une phrase de plus", () => {

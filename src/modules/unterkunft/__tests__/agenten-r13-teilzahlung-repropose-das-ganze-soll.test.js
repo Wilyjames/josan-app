@@ -74,7 +74,17 @@ describe("R13 · la boîte d'encaissement et le reste", () => {
     expect(VERTRAEGE_VUE, "le `||` qui confondait 0 et « pas de valeur » a disparu")
       .not.toContain("zahlungDifferenz(z) || z.betragSoll");
     // Et le bouton n'apparaît plus que s'il RESTE quelque chose à encaisser.
-    expect(VERTRAEGE_VUE).toContain('{status !== "Bezahlt" && zahlungVorgabe(z) > 0 && <button');
+    // 04.09.2026, ronde ABC — LA CONDITION A GAGNÉ UN PREMIER TERME, ELLE N'EN
+    // A PERDU AUCUN. La liste B du 04.09 (« les gestes ANCIENS de cet écran
+    // sans garde de rôle ») a préfixé `darfIchSchreiben &&` : encaisser un
+    // loyer est un geste d'argent, et il s'efface pour qui n'a pas le droit
+    // d'écrire dans le domaine `unterkunft`. Ce que ce banc protège — « il ne
+    // reste plus rien à encaisser, donc plus de bouton » — est intact et
+    // toujours exigé mot pour mot ; on épingle la ligne telle qu'elle est
+    // aujourd'hui, sans relâcher le `zahlungVorgabe(z) > 0`.
+    expect(VERTRAEGE_VUE).toContain('status !== "Bezahlt" && zahlungVorgabe(z) > 0 && <button');
+    expect(VERTRAEGE_VUE, "et le geste d'argent consulte la matrice d'écriture")
+      .toContain('{darfIchSchreiben && status !== "Bezahlt" && zahlungVorgabe(z) > 0 && <button');
   });
 
   it("SAIN — après un versement PARTIEL, la boîte propose bien le RESTE", () => {

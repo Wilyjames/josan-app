@@ -227,10 +227,19 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                                   « Bezahlt ». Or « In Klärung » est une DÉCISION qui prime sur
                                   les montants : un mois soldé au centime gardait sa boîte
                                   d'encaissement. C'est le RESTE qui décide, pas le seul mot. */}
-                              {status !== "Bezahlt" && zahlungVorgabe(z) > 0 && <button className="linkbtn" onClick={() => erfassen(z)}>💶 {tt("erfassen")}</button>}
-                              {status === "In Klärung"
+                              {/* 04.09.2026, ronde ABC (liste B) — LES GESTES ANCIENS
+                                  LISENT LA MÊME MATRICE QUE LES NEUFS. Mesuré : ✎, 🗑
+                                  et ↺ (ronde 7) s'effaçaient sans droit ; 💶 erfassen,
+                                  ❓ klären, 📅 Zahlungsplan, ⏹ beenden, ＋ Anlegen et
+                                  ✏ Regeln restaient offerts À TOUT LE MONDE sur le même
+                                  écran. Encaisser un loyer, clore un contrat ou changer
+                                  les seuils du module sont des gestes d'argent : une
+                                  moitié d'écran gardée est un écran qui ment sur ce
+                                  qu'il offre. */}
+                              {darfIchSchreiben && status !== "Bezahlt" && zahlungVorgabe(z) > 0 && <button className="linkbtn" onClick={() => erfassen(z)}>💶 {tt("erfassen")}</button>}
+                              {darfIchSchreiben && (status === "In Klärung"
                                 ? <button className="linkbtn" onClick={() => klaerung(z, false)}>✓ {tt("geklärt")}</button>
-                                : <button className="linkbtn" onClick={() => klaerung(z, true)}>❓ {tt("klären")}</button>}
+                                : <button className="linkbtn" onClick={() => klaerung(z, true)}>❓ {tt("klären")}</button>)}
                               {/* R7 ① — le montant VERSÉ se corrige : `erfassen` ajoute,
                                   il ne reprend pas. Visible dès qu'un euro est entré. */}
                               {darfIchSchreiben && +z.betragIst > 0 &&
@@ -248,10 +257,12 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                   </div>}
 
                 <div className="uk-akt no-print">
-                  {!beendet && <button className="btn-ghost sm" onClick={() => planErzeugen(v)}
+                  {darfIchSchreiben && !beendet && <button className="btn-ghost sm" onClick={() => planErzeugen(v)}
                     title={tt("Fällige Monate als Zahlungsplan anlegen — bereits vorhandene bleiben unangetastet")}>
                     📅 {tt("Zahlungsplan bis heute")}</button>}
-                  {!beendet && <button className="btn-ghost sm" onClick={() => beenden(v)}>⏹ {tt("Vertrag beenden")}</button>}
+                  {darfIchSchreiben && !beendet && <button className="btn-ghost sm" onClick={() => beenden(v)}>⏹ {tt("Vertrag beenden")}</button>}
+                  {!darfIchSchreiben && !beendet && <span className="hint">
+                    {tt("Nur lesen — Verträge und Zahlungen ändert die Unterkunftsverwaltung.")}</span>}
                   {/* R7 ③ — le retour du contrat terminé par erreur. Le loyer
                       dû reprend là où la clôture l'avait mis à zéro. */}
                   {beendet && darfIchSchreiben &&
@@ -263,7 +274,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
           {!vertraege.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Noch kein Vertrag hinterlegt.")}</div>}
 
           {/* ---- Neuer Vertrag ---- */}
-          <div className="uk-karte no-print" style={{ marginTop: 14 }}>
+          {darfIchSchreiben && <div className="uk-karte no-print" style={{ marginTop: 14 }}>
             <div className="uk-kopf"><b className="uk-name">+ {tt("Neuer Vertrag")}</b></div>
             <div className="fgrid" style={{ marginTop: 8 }}>
               <label>{tt("Unterkunft")}
@@ -295,7 +306,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                 <button className="btn-prim" style={{ width: "auto" }} onClick={anlegen}>{tt("Anlegen")}</button>
               </div>
             </div>
-          </div>
+          </div>}
         </div>
       </section>
 
@@ -310,7 +321,10 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                 <span>📏 {tt("Bedarf ab Entfernung")}: <b>{regeln.bedarfAbStufe === "mittel" ? tt("mittel (schon Nachbarort)") : tt("fern (andere Region)")}</b></span>
                 <span>📉 {tt("Warnung unterbelegt unter")}: <b>{Math.round((regeln.warnAuslastung || 0.5) * 100)} %</b></span>
                 <span>⏰ {tt("Vertragswarnung Tage vorher")}: <b>{regeln.vertragWarnTage || 60}</b></span>
-                <button className="btn-ghost sm no-print" onClick={() => setRegelForm({ ...regeln })}>✏ {tt("Regeln ändern")}</button>
+                {/* Les seuils du module décident quand la maison est dite
+                    sous-occupée et quand le contrat alerte : les changer
+                    change ce que toute la maison lit. Même matrice. */}
+                {darfIchSchreiben && <button className="btn-ghost sm no-print" onClick={() => setRegelForm({ ...regeln })}>✏ {tt("Regeln ändern")}</button>}
               </div>
             : <div className="fgrid no-print" style={{ marginTop: 8 }}>
                 <label>{tt("Bedarf ab Entfernung")}

@@ -19,6 +19,9 @@ import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate, isoDay, DAYS_S, montagVonWeekTag } from "../../lib/dates.js";
 import { slug, clean, gleicherName } from "../../lib/format.js";
 import { maByName } from "../../lib/lohn.js";
+// 04.09.2026 — ronde ABC : le droit d'écrire sur un fil de chantier depuis la
+// Disposition (S61) vient de la MATRICE, jamais d'une liste recopiée ici.
+import { SCHREIB_BEREICHE, darfSchreiben } from "../../lib/roles.js";
 
 // ------------------------------------------------------------
 //  Identités de conversation (stables, sûres pour clé KV / topic broadcast)
@@ -169,6 +172,88 @@ export function maBaustellen(data, name, heute = todayMitternacht()) {
     if (aFut !== bFut) return aFut ? -1 : 1;
     return aFut ? ta - tb : tb - ta;
   });
+}
+
+// ------------------------------------------------------------
+//  04.09.2026 — ronde ABC · LES FILS D'UNE SEMAINE, VUS DE LA DISPOSITION.
+//
+//  (liste A ① / S61 : « einsatzleiter, material et teamleiter ne peuvent pas
+//  écrire sur le fil d'un chantier depuis leur profil ».)
+//
+//  LA CLÉ EST LA MÊME QUE CELLE DU MITARBEITER, et ce n'est pas un détail :
+//  `maBaustellen` ouvre `baustelleKonvId(weekTag, block)` (l.112) et l'écran
+//  Dispo doit tomber sur CE fil-là, pas sur un second fil parallèle où la
+//  Disposition parlerait toute seule. Un fil par (semaine, block) — la même
+//  unité que « un chat par Baustelle » (Wortlaut 19.07).
+//
+//  DIFFÉRENCE AVEC `maBaustellen` : celle-ci part d'UN salarié et ne rend que
+//  SES chantiers ; ici on part de la SEMAINE et on rend TOUS ses chantiers,
+//  avec l'équipe entière (personne n'est « moi »).
+// ------------------------------------------------------------
+export function wochenFaeden(week, heute = todayMitternacht()) {
+  if (!week || !week.tag) return [];
+  const grp = new Map();
+  for (const e of weekEinsaetze(week)) {
+    if (!e || !e.name) continue;
+    let g = grp.get(e.block);
+    if (!g) {
+      g = { block: e.block, baustelle: e.baustelle || "—", uhrzeit: e.uhrzeit || "",
+        teamMap: new Map(), tage: new Set(), daten: [] };
+      grp.set(e.block, g);
+    }
+    if (!g.teamMap.has(e.name)) g.teamMap.set(e.name, { name: e.name, funktion: e.funktion || "" });
+    if (!g.tage.has(e.tag)) {
+      g.tage.add(e.tag);
+      const d = dayDate(week.monday, e.tag);
+      if (d) g.daten.push(d);
+    }
+    if (!g.uhrzeit && e.uhrzeit) g.uhrzeit = e.uhrzeit;
+    if ((!g.baustelle || g.baustelle === "—") && e.baustelle) g.baustelle = e.baustelle;
+  }
+  const out = [];
+  for (const g of grp.values()) {
+    const daten = g.daten.slice().sort((a, b) => a - b);
+    const von = daten[0] || null, bis = daten[daten.length - 1] || null;
+    const tage = [...g.tage].sort((a, b) => a - b);
+    out.push({
+      id: baustelleKonvId(week.tag, g.block),
+      weekTag: week.tag, block: g.block, monday: week.monday,
+      baustelle: g.baustelle, uhrzeit: g.uhrzeit,
+      von, bis, vonISO: von ? isoDay(von) : "", bisISO: bis ? isoDay(bis) : "",
+      tage, wochentage: tage.map((t) => DAYS_S[t] || "").filter(Boolean),
+      anzahlTage: tage.length, zeitraumLabel: zeitraumLabelVon(von, bis),
+      team: [...g.teamMap.values()].sort((a, b) => a.name.localeCompare(b.name)),
+      // Même règle que `maBaustellen` l.149 : archivé quand TOUTES ses
+      // journées sont passées — donc lecture seule, des deux côtés du fil.
+      archiviert: bis ? bis.getTime() < heute.getTime() : false,
+    });
+  }
+  return out.sort((a, b) => a.block - b.block);
+}
+
+// ------------------------------------------------------------
+//  QUI ÉCRIT DEPUIS LA DISPOSITION — ET D'OÙ VIENT CE DROIT.
+//
+//  Wilfrid a nommé trois profils : einsatzleiter, material, teamleiter. Aucun
+//  domaine `chat` n'existe dans SCHREIB_BEREICHE, et en inventer un ICI serait
+//  la faute que la maison paie depuis le n°319 : une seconde autorité sur la
+//  même question, invisible au tableau des droits.
+//
+//  LA MESURE, PAS L'ARBITRAGE : écrire au fil d'un chantier, c'est parler à
+//  l'équipe de CE chantier. Ce droit-là existe déjà, deux fois, dans la
+//  matrice — `plan` (master, chefin, teamleiter, einsatzleiter : ceux qui
+//  posent la Schicht) et `material` (les mêmes + material : ceux qui servent
+//  le chantier). Leur union est EXACTEMENT les trois profils nommés, plus la
+//  Geschäftsführung qui les porte tous les deux. Personne ne gagne ni ne perd
+//  un droit ce jour ; et le jour où la maison POSE un domaine `chat` dans la
+//  matrice, il fait autorité seul — la ligne ci-dessous s'efface d'elle-même.
+// ------------------------------------------------------------
+export const DISPO_CHAT_BEREICHE = ["plan", "material"];
+
+export function darfDispoChatSchreiben(drole, schreibRechte) {
+  if (!drole) return false;
+  if (SCHREIB_BEREICHE.chat) return darfSchreiben("chat", drole, schreibRechte);
+  return DISPO_CHAT_BEREICHE.some((b) => darfSchreiben(b, drole, schreibRechte));
 }
 
 // ------------------------------------------------------------

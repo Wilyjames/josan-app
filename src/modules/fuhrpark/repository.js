@@ -27,7 +27,11 @@ import { isoDay, heuteIso } from "../../lib/dates.js";
 import { clean, euro } from "../../lib/format.js";
 // Q58 (02.09.2026) — la Rückgabe ne se signe pas par n'importe qui : le rôle
 // qui écrit sur le Fuhrpark est nommé une seule fois, dans roles.js.
-import { FUHRPARK_SCHREIBT } from "../../lib/roles.js";
+import { FUHRPARK_SCHREIBT, darfSchreiben } from "../../lib/roles.js";
+// 04.09.2026, constructeur B — le verrou du mois clos sur la porte NEUVE :
+// révoquer un procès-verbal déplace la responsabilité d'un véhicule et les
+// kilomètres d'un mois qui a pu être payé.
+import { abschlussRepository } from "../abschluss/repository.js";
 import {
   kennzeichenNorm, fahrzeugFehler, einstellungenFehler,
   zuordnungenAktualisiert, fahrzeugeSortiert, listeFuerAnfrage,
@@ -747,6 +751,11 @@ const kv = {
       maengel: clean(p.maengel) || null, bedingungen: clean(p.bedingungen) || null,
       bedingungenOk: !!p.bedingungenOk, schaedenUebernahme: !!p.schaedenUebernahme,
       ort: "Betrieb", selbstAbholung: !!p.selbstAbholung,
+      // 04.09.2026, constructeur B — L'ÉTAT D'AVANT, ÉCRIT SUR LA PIÈCE.
+      // `protokollWiderrufen` doit remettre le véhicule dans la main où il
+      // était : le déduire après coup, c'est deviner. Le PV le porte donc
+      // lui-même, à la seconde où il change la main.
+      mitarbeiterIdVorher: fz.mitarbeiterId || null,
       unterschriftId: p.unterschriftId, wer: clean(p.wer) || clean(p.maName),
       ts: new Date().toISOString() };
     await sSet(FUHRPARK_KEY, { ...S,
@@ -788,6 +797,87 @@ const kv = {
       titel, text: `${fz.kennzeichen} — ${"Protokoll gespeichert, unterschrieben am Telefon."}`,
       id: `fz-protokoll-ma:${neu.id}`, ziel: { tab: "profil" } });
     return neu;
+  },
+
+  /** ============================================================
+   *  04.09.2026, constructeur B — DIGNITÉ. LE PROCÈS-VERBAL SIGNÉ N'AVAIT
+   *  AUCUN RETRAIT DANS TOUT LE DÉPÔT (liste B du 04.09).
+   *
+   *  `protokollAnlegen` est l'acte le plus lourd du module : il attribue ou
+   *  libère un véhicule, il grave un kilométrage, il porte une signature et
+   *  une clause « Schäden/Strafen übernommen ». Et le QR le laisse poser
+   *  SANS le Fuhrpark-Manager (`selbstAbholung`). Un PV signé sur le mauvais
+   *  véhicule, ou par la mauvaise personne, restait donc pour toujours : un
+   *  homme gardait au dossier une voiture qu'il n'avait jamais prise, ou
+   *  perdait celle qu'il conduit encore.
+   *
+   *  ON NE SUPPRIME RIEN. Le PV reste, marqué `widerrufen` avec son motif,
+   *  son auteur et son horodatage — c'est ce que le cahier appelle « un
+   *  statut ne disparaît pas ». Ce qui se répare, c'est l'ÉTAT : le véhicule
+   *  retourne dans la main où il était (`mitarbeiterIdVorher`, écrit par le
+   *  PV lui-même ; pour une Rückgabe, la main de celui qui l'a rendu).
+   *
+   *  ET JAMAIS PAR-DESSUS UN PLUS RÉCENT : si un autre PV du même véhicule
+   *  a été signé depuis, on refuse — sinon la révocation d'une vieille pièce
+   *  écraserait l'attribution d'aujourd'hui.
+   *  ============================================================ */
+  async protokollWiderrufen(id, grund, wer, { rolle, schreibRechte } = {}) {
+    if (!darfSchreiben("fuhrpark", clean(rolle), schreibRechte))
+      throw new Error("Nur der Fuhrpark darf ein unterschriebenes Protokoll widerrufen");
+    const S = norm(await sGet(FUHRPARK_KEY, null));
+    const p = (S.protokolle || []).find((x) => x.id === id);
+    if (!p) throw new Error("Protokoll nicht gefunden");
+    if (p.widerrufen) return p; // idempotent — pas de trace pour un non-geste
+    if (!clean(grund)) throw new Error("Der Grund des Widerrufs ist Pflicht");
+    const monat = String(p.ts || "").slice(0, 7);
+    if (/^\d{4}-\d{2}$/.test(monat)) {
+      let zu; try { zu = await abschlussRepository.istGeschlossen(monat); } catch { zu = false; }
+      if (zu) throw new Error(`Monat ${monat} ist geschlossen — Protokoll-Widerruf nicht mehr möglich. Erst den Monatsabschluss öffnen.`);
+    }
+    // 04.09 (13 h), superviseur ABC — « plus recent » se lit dans l ORDRE DE CREATION (protokollAnlegen ajoute
+    // en queue, :762), jamais a l horloge : deux PV du meme vehicule nes dans la meme milliseconde etaient chacun
+    // « plus recent » que l autre, et aucun ne se revoquait plus. Un PV est plus recent s il vient APRES dans la liste.
+    const liste = S.protokolle || [];
+    const pos = liste.findIndex((x) => x.id === id);
+    const spaeter = liste.find((x, i) => i > pos && !x.widerrufen && x.fahrzeugId === p.fahrzeugId);
+    if (spaeter)
+      throw new Error("Für dieses Fahrzeug gibt es ein neueres Protokoll — dieses hier lässt sich nicht mehr widerrufen");
+    const fz = S.fahrzeuge.find((f) => f.id === p.fahrzeugId);
+    if (!fz) throw new Error("Fahrzeug nicht gefunden");
+    const ts = new Date().toISOString();
+    // La main d'AVANT : le PV la porte (n°04.09). Pour les PV anciens qui ne
+    // l'ont pas, la Rückgabe rend la voiture à celui qui l'avait rendue, et
+    // l'Übernahme la rend à personne — l'état le plus prudent des deux.
+    const zurueckAn = p.mitarbeiterIdVorher !== undefined
+      ? (p.mitarbeiterIdVorher || null)
+      : (p.art === "rueckgabe" ? (p.maId || null) : null);
+    const markiert = { ...p, widerrufen: true, widerrufGrund: clean(grund),
+      widerrufVon: clean(wer) || null, widerrufTs: ts };
+    await sSet(FUHRPARK_KEY, { ...S,
+      protokolle: (S.protokolle || []).map((x) => (x.id === id ? markiert : x)),
+      fahrzeuge: S.fahrzeuge.map((f) => (f.id === fz.id ? { ...f, mitarbeiterId: zurueckAn } : f)),
+      zuordnungen: zuordnungenAktualisiert(S.zuordnungen,
+        { id: uid(), fahrzeugId: fz.id, mitarbeiterId: zurueckAn,
+          mitarbeiterName: zurueckAn
+            ? ((S.protokolle || []).find((x) => x.maId === zurueckAn) || {}).maName || null : null,
+          ...herkunftFelder(clean(wer) || "Fuhrpark") }, ts) });
+    await spure({ aktion: "fahrzeug_protokoll_widerrufen", ref: id,
+      akteur: clean(wer) || "Fuhrpark", grund: clean(grund),
+      vorher: `${p.art === "uebernahme" ? "übernommen" : "zurückgegeben"} · ${p.maName || "—"} · ${p.km} km`,
+      nachher: zurueckAn ? `zugeordnet: ${zurueckAn}` : "niemand zugeordnet",
+      details: { fahrzeugId: fz.id, kennzeichen: fz.kennzeichen, art: p.art,
+        maId: p.maId || null, maName: p.maName || null, km: p.km,
+        selbstAbholung: !!p.selbstAbholung, zurueckAn } });
+    fpMelden({ an: "dispo:fuhrpark", typ: "fz_protokoll", prioritaet: "hoch",
+      titel: "Protokoll widerrufen",
+      text: `${fz.kennzeichen} · ${p.maName || "—"} — ${clean(grund).slice(0, 90)}`,
+      id: `fz-protokoll-widerruf:${id}`, ziel: { view: "fzprotokoll" } });
+    // L'homme dont le dossier change l'apprend — c'est le sujet même du geste.
+    if (p.maId) fpMelden({ an: "ma:" + p.maId, typ: "fz_protokoll", prioritaet: "hoch",
+      titel: "Protokoll widerrufen",
+      text: `${fz.kennzeichen} — ${clean(grund).slice(0, 90)}`,
+      id: `fz-protokoll-widerruf-ma:${id}`, ziel: { tab: "profil" } });
+    return markiert;
   },
 
   // ---------- Wortlaut 23.07 : Panne — MA documente → Manager schätzt →
@@ -991,6 +1081,8 @@ const _fuhrparkRepositoryRoh = {
   async fahrzeugAnfrageErledigen(args) { return kv.fahrzeugAnfrageErledigen(args); },
   async fahrzeugDokumentLoeschen(id) { return kv.fahrzeugDokumentLoeschen(id); },
   async protokollAnlegen(args) { return kv.protokollAnlegen(args); },
+  // 04.09.2026, constructeur B — le PV signé se révoque (marqué, jamais effacé).
+  async protokollWiderrufen(id, grund, wer, opt) { return kv.protokollWiderrufen(id, grund, wer, opt); },
   async panneMelden(args) { return kv.panneMelden(args); },
   async panneStatusSetzen(id, patch) { return kv.panneStatusSetzen(id, patch); },
 };

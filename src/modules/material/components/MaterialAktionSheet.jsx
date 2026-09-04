@@ -25,6 +25,8 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
   const [foto, setFoto] = useState(null);
   const [zustand, setZustand] = useState("einsatzbereit");
   const [notiz, setNotiz] = useState("");
+  // 04.09.2026, constructeur B — la date à laquelle cette Ausgabe est destinée.
+  const [geplantFuer, setGeplantFuer] = useState("");
   const [busy, setBusy] = useState(false);
 
   const stand = useMemo(() => artikelStand(artikel, bewegungen), [artikel, bewegungen]);
@@ -129,7 +131,9 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
       await mat.bewegungBuchen({ artikelId: artikel.id, typ, baustelle, menge, wer, einheitNr, gueltigeBaustellen: baustellen,
         empfaenger: typ === "ausgabe" ? empfaenger : "", empfaengerId: empfaengerProfil?.id || null,
         empfaengerGeplant: typ === "ausgabe" ? istGeplant : null, abweichungGrund: abwGrund,
-        uebergabeArt, fotoId, fotoName, zustand, notiz });
+        uebergabeArt, fotoId, fotoName, zustand, notiz,
+        // Seule une Ausgabe se planifie — la porte le redit et refuse le reste.
+        geplantFuer: typ === "ausgabe" ? (geplantFuer || null) : null });
       // wi/bi/mi n'existent que si la vorgabe vient du PLAN (geplanteAusgabe) —
       // celle d'un Vorschlag n'a pas de ligne de plan : ne rien réécrire (sinon
       // updateWeek(undefined) → JSON.parse(undefined) → écran blanc, audit 23.07).
@@ -245,6 +249,16 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
                   <option value="beschaedigt">{tt("Beschädigt")}</option><option value="unvollstaendig">{tt("Unvollständig")}</option>
                   <option value="defekt">{tt("Defekt")}</option>
                 </select></label>
+              {/* 04.09.2026, constructeur B — L'AUSGABE PRÉPARÉE POUR PLUS
+                  TARD. Le Lager sort le matériel d'un chantier qui commence
+                  lundi : la pièce existe dès aujourd'hui (elle réserve le
+                  stock, elle nomme son destinataire), et la date dit pour quel
+                  jour elle est prévue. Facultative — une sortie sans date est
+                  simplement une sortie d'aujourd'hui. */}
+              <label className="lbl">{tt("Geplant für (optional)")}
+                <input className="inp" type="date" value={geplantFuer}
+                  min={new Date().toISOString().slice(0, 10)}
+                  onChange={(e)=>setGeplantFuer(e.target.value)} /></label>
               <label className="lbl">{tt("Dokumentation / Notiz")}
                 <input className="inp" value={notiz} onChange={(e)=>setNotiz(e.target.value)} placeholder={tt("Zustand, Zubehör, Besonderheiten")}/></label>
               {uebergabeArt === "depot" && <label className="lbl" style={{gridColumn:"1 / -1"}}>{tt("Foto des Ablageorts")} *

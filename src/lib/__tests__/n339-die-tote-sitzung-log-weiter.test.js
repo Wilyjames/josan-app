@@ -70,14 +70,20 @@ const FLAG = readFileSync(new URL("../../data/backendFlag.js", import.meta.url),
 function stubWelt() {
   const lager = new Map();
   const appels = { get: 0, set: 0, beendet: 0 };
+  // 04.09.2026, ronde ABC — on retient DESORMAIS *quelles* clefs sont tentees,
+  // pas seulement combien. Depuis que la coupure du rejeu laisse sa ligne de
+  // Verlauf, un compte global melerait la saisie rejouee et le journal qui la
+  // raconte : le banc ⑬ ci-dessous distingue les deux, et devient plus precis
+  // qu'avant — il nomme la clef sur laquelle on ne martele pas.
+  const setKeys = [];
   let wirft = null;
   const teamSpeicher = {
     async get(k) { appels.get++; if (wirft) throw wirft; return lager.has(k) ? { value: lager.get(k), version: 1, da: true } : null; },
-    async set(k, v) { appels.set++; if (wirft) throw wirft; lager.set(k, v); return { version: 2 }; },
+    async set(k, v) { appels.set++; setKeys.push(k); if (wirft) throw wirft; lager.set(k, v); return { version: 2 }; },
     sitzungBeenden() { appels.beendet++; },
     subscribe() { return () => {}; },
   };
-  return { lager, appels, teamSpeicher, wirf: (e) => { wirft = e; }, heile: () => { wirft = null; } };
+  return { lager, appels, setKeys, teamSpeicher, wirf: (e) => { wirft = e; }, heile: () => { wirft = null; } };
 }
 
 function stubLocalStorage() {
@@ -244,13 +250,24 @@ describe("n°339 — KETTE (sens 1) : storage.js LIT le fait, sur ses trois chem
     expect(S.ausstehendeSchreibungen()).toHaveLength(2);
 
     welt.appels.set = 0;
+    welt.setKeys.length = 0;
     welt.wirf(ERR_ABGELAUFEN);
     const r = await S.ausstandSenden();
 
-    expect(welt.appels.set, "on s'arrête au premier refus, on ne boucle pas").toBe(1);
+    // La clause tient, et elle porte maintenant le NOM des clefs : sur les DEUX
+    // saisies de la file, une seule est tentée — on s'arrête au premier refus.
+    expect(welt.setKeys.filter((k) => k === "state:a" || k === "state:b"),
+      "on s'arrête au premier refus, on ne boucle pas").toHaveLength(1);
     expect(welt.appels.beendet).toBe(1);
     expect(r.gesendet).toBe(0);
     expect(r.offen, "la file reste ENTIÈRE — la saisie repartira après reconnexion").toBe(2);
+    // 04.09.2026, ronde ABC — LA COUPURE LAISSE SA LIGNE, ET CETTE LIGNE NE
+    // NOURRIT PAS LA FILE. Le journal est tenté UNE fois, après la boucle ; il
+    // n'entre pas dans la file qu'on vide, sinon chaque rejeu la ferait grossir.
+    expect(welt.setKeys.filter((k) => k === "state:eventlog"),
+      "la ligne de la coupure est écrite une fois — jamais en boucle").toHaveLength(1);
+    expect(S.ausstehendeSchreibungen().map((x) => x.key),
+      "le journal de la coupure ne rejoint JAMAIS la file").not.toContain("state:eventlog");
   });
 
   it("⑭ la session revenue, la file repart — SAUF ce qu'une session morte a refusé, qui attend une confirmation (n°404)", async () => {

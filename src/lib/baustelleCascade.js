@@ -13,8 +13,64 @@ import { BACKUP_KEYS, sammleBackup, AUTO_RESET_BACKUP_KEY } from "./backup.js";
 import { planungRepository } from "../data/repositories/planung.js";
 // n°370 : la porte du blob ne laisse plus passer les champs de paie.
 import { ohneLohnTeil } from "./lohnsaetze.js";
+// Ronde ABC (04.09.2026) — LA CASCADE DEMANDE ENFIN QUI PARLE. Voir `darfKaskade`.
+import { istAdmin } from "./roles.js";
 
 export const BAUSTELLE_DELETE_AUDIT_KEY = "state:baustelle_delete_audit";
+
+// ============================================================
+//  04.09.2026, ronde ABC — LA PLUS GROSSE SUPPRESSION DE LA MAISON N'AVAIT
+//  PAS DE GARDE DE ROLE (liste B, [lib] : « baustelleCascade sans role —
+//  garde = le menu »).
+//
+//  CE QUI ETAIT MESURE. Les deux portes de ce fichier ne recevaient QUE
+//  `{wer, grund}` — un NOM, jamais un DROIT. Le seul garde etait l'ecran
+//  d'ou l'on part : `DISPO_ALLOW` pour l'Einsatzplanung, `diagnose` pour le
+//  nettoyage des orphelins. Un menu n'est pas un droit : la fonction, elle,
+//  supprime dans ~50 magasins, detruit les binaires et leurs lignes d'index,
+//  et — pour `verwaisteBaustellendatenBereinigen` — l'a deja fait sur 215
+//  chantiers REELS d'une seule pression (n°122, en-tete plus bas).
+//
+//  LA REGLE POSEE, et sa limite dite en toutes lettres :
+//   ① un `drole` DECLARE qui n'est pas l'administration (istAdmin : master
+//     ou chefin, n°304) est REFUSE, et le refus laisse une ligne de Verlauf
+//     (akteur, vorher, nachher, grund) — un « non » muet est un mensonge.
+//   ② un `drole` NON DECLARE n'invente pas un droit qu'on n'a pas demande :
+//     l'appelant se comporte comme avant, et l'audit porte
+//     `rolleGeprueft:false` — l'etat est NOMME, jamais dissimule.
+//  ② est une etape, pas un repos : tant qu'un ecran ne declare pas son role,
+//  son garde reste son menu. Les lignes exactes a poser dans les trois
+//  appelants (App.jsx, SaatPanel.jsx, DiagnoseView.jsx) sont rendues dans
+//  `offen` — dont la seule qui change un droit reel : l'Einsatzleitung
+//  supprime aujourd'hui un chantier depuis l'Einsatzplanung, et lui passer
+//  son `drole` le lui retirerait. Ce fichier ne tranche pas cela dans le dos
+//  de Wilfrid : il pose la porte, l'ecran declare quand la decision est prise.
+// ============================================================
+/** Ce role a-t-il le droit de declencher une cascade ? Rendu :
+ *  `{ok, geprueft, grund}` — `geprueft:false` quand l'appelant n'a rien
+ *  declare (l'etat d'avant, nomme au lieu d'etre tu). */
+export function darfKaskade(drole) {
+  if (drole === null || drole === undefined || drole === "")
+    return { ok: true, geprueft: false, grund: "rolle_nicht_erklaert" };
+  return istAdmin(drole)
+    ? { ok: true, geprueft: true, grund: null }
+    : { ok: false, geprueft: true, grund: "keine_verwaltungsrolle" };
+}
+/** Le mot que l'ecran montre — un seul, pour qu'il ne vieillisse pas ailleurs. */
+export const KASKADE_SPERRWORT = "Nur die Administration darf Baustellendaten vollständig löschen.";
+/** Le refus, trace puis jete. La trace passe AVANT le jet : un refus qu'on
+ *  n'a pas pu dire reste un refus, mais il ne disparait pas du journal. */
+async function kaskadeVerweigern(aktion, { wer, drole, ziel, grund }) {
+  try {
+    await logEreignis({ domaene: "planung", aktion, akteur: wer, rolle: drole || null,
+      grund: grund || KASKADE_SPERRWORT,
+      vorher: "steht", nachher: "steht",
+      details: { drole: drole || null, ziel: ziel || null, verweigert: true } });
+  } catch { /* la cloche ne rend pas le refus moins vrai */ }
+  const e = new Error(KASKADE_SPERRWORT);
+  e.verweigert = true; e.drole = drole || null;
+  throw e;
+}
 const norm = (v) => clean(v).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const blockTitel = (b) => clean((b && b.titles || []).find(Boolean));
 
@@ -238,7 +294,14 @@ async function lotSchreiben(paare) {
       kollision: !!(r.reason && r.reason.kollision) }));
 }
 
-export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", grund = "Baustelle geloescht" } = {}) {
+export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", grund = "Baustelle geloescht", drole = null } = {}) {
+  // Ronde ABC — LE DROIT AVANT LE GESTE. Le refus part AVANT la moindre
+  // lecture : on ne commence pas une suppression qu'on n'a pas le droit de
+  // finir. Un role non declare passe comme avant, et l'audit le dit.
+  const recht = darfKaskade(drole);
+  if (!recht.ok)
+    await kaskadeVerweigern("baustelle_loeschen_verweigert",
+      { wer, drole, ziel: (plan && (plan.baustelle || (plan.baustellen || []).join(" · "))) || null });
   if (!plan || (!((plan.refs || []).length) && !planNamen(plan).length)) return { bereiche: 0, dateien: 0, indexzeilen: 0 };
   const removed = [];
   // Compteur d'audit HONNÊTE : chaque store réellement écrit compte pour 1.
@@ -674,6 +737,10 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
   const altAudit = lese(BAUSTELLE_DELETE_AUDIT_KEY, []);
   const eintrag = { id: `bst-audit-${Date.now()}`, baustelle: plan.baustelle || null,
     baustellen: planNamen(plan), wer, grund,
+    // Ronde ABC : QUI, avec QUEL droit — et si ce droit a seulement ete
+    // DEMANDE. `rolleGeprueft:false` = l'appelant n'a pas declare son role ;
+    // l'audit le dit au lieu de laisser croire a un controle qui n'a pas eu lieu.
+    drole: drole || null, rolleGeprueft: recht.geprueft,
     ts: new Date().toISOString(), kaesten: (plan.refs || []).length, bereiche, dateien: fileIds.size,
     // R21 (03.09.2026) : combien de LIGNES d'index sont parties avec eux.
     indexzeilen: indexZeilen.length,
@@ -698,7 +765,7 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
       // R08 (03.09.2026) : une suppression partielle n'est PAS une suppression.
       // Le journal ne peut pas dire « geloescht » d'un chantier encore debout.
       aktion: gescheitert.length ? "baustelle_teilweise_geloescht" : "baustelle_geloescht",
-      akteur: wer, grund,
+      akteur: wer, rolle: drole || null, grund,
       details: { geloescht: [...new Set([...(plan.refs || []).map((r) => clean(r.titel)),
         ...((plan.baustellen || []).map(clean))])].filter(Boolean),
         kaesten: eintrag.kaesten, bereiche, dateien: fileIds.size,
@@ -785,7 +852,15 @@ export async function verwaisteBaustellenFinden(weeks = []) {
   return [...kandidaten].filter(Boolean).sort((a, b) => a.localeCompare(b));
 }
 
-export async function verwaisteBaustellendatenBereinigen(weeks = [], { wer = "Administrator" } = {}) {
+export async function verwaisteBaustellendatenBereinigen(weeks = [], { wer = "Administrator", drole = null } = {}) {
+  // Ronde ABC — C'EST ICI QUE LE GARDE COMPTE LE PLUS. L'en-tete ci-dessus le
+  // mesure : ce geste aurait efface les donnees de 215 chantiers REELS d'une
+  // seule pression. Le refus part avant le balayage, avant le backup, avant
+  // la moindre lecture.
+  const recht = darfKaskade(drole);
+  if (!recht.ok)
+    await kaskadeVerweigern("verwaiste_baustellen_bereinigen_verweigert",
+      { wer, drole, ziel: "verwaiste Baustellendaten" });
   const aktiv = new Set(aktiveBaustellenNamen(weeks).map(norm));
   const kandidaten = new Set();
   for (const w of weeks || []) for (const b of w.blocks || []) {
@@ -811,7 +886,8 @@ export async function verwaisteBaustellendatenBereinigen(weeks = [], { wer = "Ad
   const backup = await sammleBackup();
   await sSet(AUTO_RESET_BACKUP_KEY, backup);
   const plan = baustellenLoeschplan(weeks, { baustellen: namen });
-  const ergebnis = await baustelleSidecarsLoeschen(plan, { wer, grund: "Verwaiste Baustellendaten manuell bereinigt" });
+  const ergebnis = await baustelleSidecarsLoeschen(plan,
+    { wer, drole, grund: "Verwaiste Baustellendaten manuell bereinigt" });
   await Promise.all(plan.weeks
     .filter((w) => (plan.maps.get(w.tag) || { entfernen: new Set() }).entfernen.size)
     .map((w) => planungRepository.writeWeek(w.tag, w)));

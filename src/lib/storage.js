@@ -544,10 +544,55 @@ export function ausstehendeFremdeKonten(){
   }
   return Object.entries(zaehler).map(([konto,anzahl])=>({konto,anzahl}));
 }
+// ============================================================
+//  04.09.2026, ronde ABC — LA COUPURE DU REJEU SE DIT, SANS SE REMETTRE
+//  DANS LA FILE QU'ELLE VIENT DE VIDER (liste B, [lib]).
+//
+//  CE QUI ETAIT MESURE. `ausstandSendenIntern` s'ARRETE sur une session
+//  morte (`break`, n°339) et RETIENT sur une collision — deux coupures qui
+//  laissent des saisies non parties. Aucune n'ecrivait une ligne de Verlauf :
+//  le seul temoin etait un `console.warn` que personne ne relit, et le
+//  bandeau « n Aenderungen warten », qui ne dit ni QUAND ni POURQUOI le rejeu
+//  s'est arrete.
+//
+//  ET LE PIEGE QUI EXPLIQUE POURQUOI ELLE N'Y ETAIT PAS. `logEreignis` ecrit
+//  `state:eventlog` par `sSet` — c'est-a-dire par le MEME chemin qui, hors
+//  ligne ou sur une session morte, met en file. Tracer la coupure DANS la
+//  boucle remettrait donc un evenement dans la file qu'on est en train de
+//  vider : au rejeu suivant, `state:eventlog` echoue, on trace, on remet —
+//  une file qui ne peut plus jamais se vider, et qui GROSSIT d'un cran a
+//  chaque tentative. Une trace qui fabrique la panne qu'elle raconte.
+//
+//  LES DEUX REGLES, et le banc les joue toutes les deux :
+//   ① la ligne s'ecrit APRES la boucle, quand la file est deja dans son etat
+//     final : elle raconte un fait accompli, elle n'y participe pas ;
+//   ② pendant cette ecriture-la, `state:eventlog` N'ENTRE PAS dans la file
+//     (`spurOhneWarteschlange`). Elle reste ecrite en memoire et au miroir —
+//     donc RELISIBLE a l'ecran Verlauf — mais elle ne partira pas au serveur,
+//     et elle ne fera pas naitre le cycle. Le fait est DIT (`console.warn`),
+//     jamais avale.
+//  LE COUT, NOMME : une ecriture de `state:eventlog` venue d'ailleurs et
+//  tombee EXACTEMENT dans cette fenetre (le temps d'un `import()` et d'un
+//  `sSeriell`) ne serait pas mise en file non plus. C'est etroit, c'est dit
+//  ici, et c'est infiniment moins grave qu'une file qui ne se vide plus.
+// ============================================================
+let spurOhneWarteschlange=0;
+/** Le journal de la maison, nomme ici EN CLAIR : `storage.js` est la primitive
+ *  la plus basse et n'importe jamais `verlauf.js` en statique (cycle, cf.
+ *  l'en-tete de `ausstandSpur`). La clef voyage donc comme les autres `state:`
+ *  de ce fichier ; `echteKey` peut la prefixer (monde demo), d'ou `endsWith`. */
+const VERLAUF_KEY="state:eventlog";
+const istVerlaufKey=(key)=>String(key||"").endsWith(VERLAUF_KEY);
 function ausstandMerken(key,json,grund="netz"){
   // Les binaires ne passent pas par la file : un PDF de 4 Mo la ferait tomber
   // entière, et avec elle tout ce qui attendait.
   if(SPIEGEL_AUS(key))return true;
+  // Ronde ABC ② — la ligne qui RACONTE la coupure n'entre pas dans la file
+  // qu'elle raconte. Dit, jamais avalé.
+  if(spurOhneWarteschlange>0&&istVerlaufKey(key)){
+    console.warn("[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange:",key);
+    return true;
+  }
   const konto=kontoAngleichen();
   const o={...ausstandLesen()};
   // n°404 : UNE entrée par clé, et la cause de la DERNIÈRE écriture fait foi.
@@ -771,6 +816,25 @@ export async function ausstandSenden(){
   versandLaeuft=ausstandSendenIntern();
   try{return await versandLaeuft;}finally{versandLaeuft=null;}
 }
+/** Ronde ABC — la ligne de la COUPURE. Ecrite APRES la boucle (regle ①) et
+ *  hors file (regle ②) : voir l'en-tete au-dessus de `ausstandMerken`.
+ *  Elle ne jette JAMAIS : un journal indisponible ne doit pas transformer un
+ *  rejeu partiel en echec — ce qui est parti est parti. */
+async function ausstandAbbruchSpur(abbruch,ergebnis){
+  spurOhneWarteschlange+=1;
+  try{
+    const{logEreignis}=await import("./verlauf.js");
+    await logEreignis({domaene:"system",aktion:"ausstand_nachsenden_abgebrochen",
+      akteur:null,ref:abbruch.key||null,grund:abbruch.grund,
+      vorher:"nachsenden",nachher:"abgebrochen",
+      details:{key:abbruch.key||null,grund:abbruch.grund,
+        gesendet:ergebnis.gesendet,offen:ergebnis.offen,
+        zurueckgehalten:ergebnis.zurueckgehalten,fremd:ergebnis.fremd}});
+  }catch(e){
+    console.warn("[storage] Abbruch des Nachsendens konnte nicht protokolliert werden:",
+      String(e&&e.message||e));
+  }finally{spurOhneWarteschlange-=1;}
+}
 async function ausstandSendenIntern(){
   if(DEMO||!istTeamModus())return{gesendet:0,offen:0};
   const konto=kontoAngleichen();
@@ -778,6 +842,8 @@ async function ausstandSendenIntern(){
   const keys=Object.keys(o);
   if(!keys.length)return{gesendet:0,offen:0};
   let gesendet=0,zurueckgehalten=0,fremd=0;
+  // Ronde ABC — CE QUI A COUPE LE REJEU, retenu ici et dit APRES la boucle.
+  let abbruch=null;
   for(const key of keys){
     // 03.09.2026, agents — RIEN NE PART SOUS LE MAUVAIS COMPTE (R24 · A10⑧).
     // `kontoAngleichen` a normalement déjà garé ces entrées ; ce garde tient le
@@ -807,18 +873,28 @@ async function ausstandSendenIntern(){
       // repartait en 401, en boucle, sans que personne ne le sache. On la
       // signale UNE fois et on s'arrête ; la file reste entière et repartira
       // après reconnexion.
-      if(istSitzungTot(e)){sitzungTotMelden();break;}
+      // Ronde ABC : l'arret est RETENU, pas trace ici — tracer dans la boucle
+      // remettrait `state:eventlog` dans la file qu'on vide (en-tete plus haut).
+      if(istSitzungTot(e)){sitzungTotMelden();abbruch={grund:"sitzung_tot",key};break;}
       // 03.09.2026, agents — QUELQU'UN A ECRIT PENDANT LA COUPURE. Le serveur
       // refuse notre saisie : la rejouer sans condition serait le defaut n°428
       // en differe. Elle reste dans la file (rien n'est perdu), elle porte
       // desormais son motif, et — comme au n°404 — elle attend un geste
       // (`ausstandBestaetigen`) au lieu de repartir seule par-dessus l'autre.
       if(istKollision(e)){ausstandGrundSetzen(key,"kollision");zurueckgehalten++;
+        // La collision RETIENT une saisie qui ne repartira plus seule : c'est
+        // une coupure, même si la boucle continue. La PREMIÈRE fait foi — la
+        // ligne raconte l'arrêt, elle ne compte pas les clés une à une.
+        if(!abbruch)abbruch={grund:"kollision",key};
         console.warn("[storage] Kollision beim Nachsenden — wartet auf Bestaetigung:",key);continue;}
       /* toujours hors ligne : on garde, on réessaiera */
     }
   }
-  return{gesendet,offen:Object.keys(ausstandLesen()).length,zurueckgehalten,fremd};
+  const ergebnis={gesendet,offen:Object.keys(ausstandLesen()).length,zurueckgehalten,fremd};
+  // Ronde ABC, règle ① : la file est DÉJÀ dans son état final quand la ligne
+  // s'écrit. Elle raconte un fait accompli, elle n'y participe pas.
+  if(abbruch)await ausstandAbbruchSpur(abbruch,ergebnis);
+  return ergebnis;
 }
 
 // Le retour du réseau vide la file tout seul — personne n'a à y penser.

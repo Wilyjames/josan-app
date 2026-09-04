@@ -56,6 +56,9 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
   // Les cinq clés du module + l'Unterkunft (point de départ §5C) + le
   // Kraftstoff (§16) — invalidées par le préfixe "fahrgemeinschaft".
   const q = useQuery({ queryKey: FAHRG_QK, queryFn: () => fahrgemeinschaftRepository.liste() });
+  // 04.09.2026, constructeur B — la corbeille des Fahrten supprimées.
+  const qK = useQuery({ queryKey: ["fahrgemeinschaft", "papierkorb"],
+    queryFn: () => fahrgemeinschaftRepository.papierkorb() });
   const qV = useQuery({ queryKey: ["fahrgemeinschaft", "vorschlaege"], queryFn: () => fgVorschlagRepository.liste() });
   const qF = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });
   const qR = useQuery({ queryKey: ["fahrgemeinschaft", "regeln"], queryFn: () => fgRegelnRepository.lesen() });
@@ -65,6 +68,23 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
     queryFn: async () => ((await sGet("state:fuelreq", {})) || {}).anfragen || [] });
 
   const alle = useMemo(() => q.data || [], [q.data]);
+  const papierkorb = useMemo(() => qK.data || [], [qK.data]);
+  /** 04.09.2026, constructeur B — le retour de la Fahrt supprimée. Motif
+   *  Pflicht : ressusciter une pièce est un acte, comme la supprimer. */
+  const fahrtWiederherstellen = async (f) => {
+    const a = await frage({
+      titel: tt("Fahrt wiederherstellen — warum?"),
+      text: `${f.datum} · ${f.baustelle} · ${f.fahrerName || "—"}`,
+      details: tt("Die Fahrt kehrt genau so zurück, wie sie war — mit Fahrer und Mitfahrern. Der Vorgang steht im Verlauf."),
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
+      okLabel: tt("Wiederherstellen") });
+    if (!a || !a.ok || !String(a.text || "").trim()) return;
+    try {
+      await fahrgemeinschaftRepository.wiederherstellen(f.id, akteur, a.text);
+      q.refetch(); qK.refetch();
+      toast && toast(tt("Fahrt wiederhergestellt ✓"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
   const vorschlaege = useMemo(() => qV.data || [], [qV.data]);
   const fahrgemeinschaften = useMemo(() => qF.data || [], [qF.data]);
   const regeln = qR.data || FG_REGELN_STANDARD;
@@ -381,6 +401,30 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
                 </div>}
             </div>))}
           {!fahrten.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Keine Fahrt an diesem Tag.")}</div>}
+
+          {/* ============================================================
+              04.09.2026, constructeur B — LE PAPIERKORB DE LA FAHRT.
+
+              Règle du 04.09 (Wilfrid) : « une suppression = corbeille +
+              Papierkorb + wiederherstellen, jamais un filter sec sur une
+              pièce qui porte de l'argent ou une preuve ». Une Fahrt EST une
+              preuve : elle dit qui était dans quelle voiture, quel jour, avec
+              quel conducteur — et elle justifie l'économie que la Statistik
+              compte. La corbeille se montre seulement si elle contient
+              quelque chose : une corbeille vide est du bruit.
+              ============================================================ */}
+          {papierkorb.length > 0 && <details className="hint no-print" style={{ marginTop: 12 }}>
+            <summary>🗑 {tt("Papierkorb — gelöschte Fahrten")} ({papierkorb.length})</summary>
+            {papierkorb.map((f) => (
+              <div key={f.id} className="uk-fakten" style={{ marginTop: 6 }}>
+                <span><b>{f.datum}</b> · {f.baustelle} · {f.fahrerName || "—"}</span>
+                <span>🧑‍🤝‍🧑 {(f.mitfahrer || []).length}</span>
+                <span>{tt("gelöscht von")} {f.geloeschtVon || "—"}{f.geloeschtGrund ? ` · ${f.geloeschtGrund}` : ""}</span>
+                {darfIchSchreiben && <button className="linkbtn"
+                  title={tt("Die Fahrt kehrt genau so zurück, wie sie war — mit Fahrer und Mitfahrern")}
+                  onClick={() => fahrtWiederherstellen(f)}>↩ {tt("Wiederherstellen")}</button>}
+              </div>))}
+          </details>}
 
           {/* ---------- Neue Fahrt ---------- */}
           <div className="uk-karte no-print" style={{ marginTop: 14 }}>

@@ -17,12 +17,27 @@ import { baustellenAdresse } from "../../../lib/baustellen-adresse.js";
 import { heuteIso as heute } from "../../../lib/dates.js";
 import { bedarfJeBaustelle, kapazitaetsBilanz,
   zuordnungLage, zuordnungenJeUnterkunft, zuordnungBezeichnung } from "../logic.js";
+// 04.09.2026, ronde ABC — la matrice d'écriture : rouvrir une Zuordnung
+// ramène une part de loyer sur un chantier. Le bouton s'efface pour qui n'a
+// pas le droit d'écrire dans le domaine `unterkunft` — il ne se grise pas.
+import { darfSchreiben } from "../../../lib/roles.js";
 
 const FORM_LEER = { unterkunftId: "", baustelle: "", von: "", bis: "", geplant: "", tatsaechlich: "" };
 
 export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen = [],
-  baustellen = [], baustellenAdr = {}, planEintraege = {}, regeln = {}, toast, akteur = "Verwaltung" }) {
+  baustellen = [], baustellenAdr = {}, planEintraege = {}, regeln = {}, toast, akteur = "Verwaltung",
+  drole = "verwaltung", schreibRechte = null }) {
   const [form, setForm] = useState({ ...FORM_LEER, von: heute() });
+  const darfIchSchreiben = darfSchreiben("unterkunft", drole, schreibRechte);
+  // 04.09.2026, ronde ABC (liste A n°7) — LA VUE « BEENDETE ». `beenden`
+  // posait `beendet:true` et la Zuordnung sortait de TOUTES les listes de cet
+  // écran : plus personne ne la voyait, donc plus personne ne pouvait dire
+  // qu'un ⏹ était tombé sur la mauvaise carte — pendant que la part du loyer
+  // qu'elle portait retombait sur le compte général.
+  const beendete = useMemo(
+    () => zuordnungen.filter((z) => z && z.beendet)
+      .sort((a, b) => String(b.bis || "").localeCompare(String(a.bis || ""))),
+    [zuordnungen]);
 
   // §6 — le besoin par Baustelle active : qui vient de loin, qui est couvert.
   const bedarf = useMemo(() => baustellen.map((b) => bedarfJeBaustelle({
@@ -58,6 +73,21 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
       await unterkunftZuordnungRepository.beenden(z.id, heute(), akteur, grund || null);
       toast && toast(tt("Zuordnung beendet ✓"));
     } catch (e) { toast && toast(e.message, "err"); }
+  };
+
+  /** 04.09.2026, ronde ABC — LE RETOUR. Motif Pflicht (règle du 04.09), et le
+   *  message de la porte revient TEL QUEL : « Monat 2026-08 ist geschlossen …»
+   *  nomme LE mois, une paraphrase le perdrait. */
+  const wiederOeffnen = async (z) => {
+    const a = await frage({ titel: tt("Zuordnung wieder öffnen — warum? (Pflicht)"),
+      text: zuordnungBezeichnung(z, unterkuenfte.find((u) => u.id === z.unterkunftId)),
+      details: tt("Eine beendete Zuordnung trägt keinen Anteil der Miete mehr — die Baustelle zahlt nichts, das Haus steht in der Statistik leer. Beim Wiederöffnen gilt wieder das Ende, das vor der Beendigung eingetragen war."),
+      eingabe: { label: tt("Grund"), pflicht: true, mehrzeilig: true }, okLabel: tt("Wieder öffnen") });
+    if (!a || !a.ok || !String(a.text || "").trim()) return;
+    try {
+      await unterkunftZuordnungRepository.wiederOeffnen(z.id, String(a.text).trim(), akteur);
+      toast && toast(tt("Zuordnung wieder geöffnet — die Baustelle trägt ihren Anteil wieder"));
+    } catch (e) { toast && toast(tt((e && e.message) || "Wieder öffnen fehlgeschlagen"), "err"); }
   };
 
   return (
@@ -165,6 +195,43 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
                 </div>
               </div>);
           })}
+
+          {/* ---------- 04.09.2026, ronde ABC : LES BEENDETE ----------
+              Une pièce close qu'aucun écran ne montre est une décision qu'on
+              ne peut plus démentir. Elles sont listées, nommées, datées — et
+              le retour est là pour qui a le droit d'écrire. */}
+          {!!beendete.length && (
+            <details className="uk-beendete" style={{ marginTop: 14 }}>
+              <summary data-testid="zuordnungen-beendete">
+                ⏹ {tt("Beendete Zuordnungen")} ({beendete.length})</summary>
+              <div className="hint" style={{ marginTop: 6 }}>{tt("Eine beendete Zuordnung trägt keinen Anteil der Miete mehr. Wurde sie versehentlich beendet, holt sie der Rückweg mit Grund zurück — auf einem abgeschlossenen Monat verweigert die Tür.")}</div>
+              <div className="table-scroll" style={{ marginTop: 8 }}>
+                <table className="tbl"><thead><tr>
+                  <th>{tt("Unterkunft")}</th><th>{tt("Baustelle")}</th><th>{tt("von")}</th>
+                  <th>{tt("beendet zum")}</th><th className="r">{tt("geplant")}</th><th className="no-print" />
+                </tr></thead><tbody>
+                  {beendete.map((z) => {
+                    const haus = unterkuenfte.find((u) => u.id === z.unterkunftId);
+                    return (
+                      <tr key={z.id}>
+                        <td className="b">🏠 {(haus && haus.name) || "—"}</td>
+                        <td>{z.baustelle}</td>
+                        <td className="tnum">{z.von}</td>
+                        <td className="tnum">{z.bis || "—"}</td>
+                        <td className="r tnum">{z.geplant}</td>
+                        <td className="no-print">
+                          {darfIchSchreiben && (
+                            <button className="linkbtn" data-testid={"zuordnung-wieder-" + z.id}
+                              title={tt("Die Zuordnung wurde irrtümlich beendet — der Anteil der Miete läuft weiter")}
+                              onClick={() => wiederOeffnen(z)}>↺ {tt("wieder öffnen")}</button>)}
+                          {z.wiederGeoeffnetGrund && <span className="wchip" style={{ marginLeft: 6 }}>
+                            ↺ {tt("zuletzt wieder geöffnet")} · {z.wiederGeoeffnetVon || "—"}</span>}
+                        </td>
+                      </tr>);
+                  })}
+                </tbody></table>
+              </div>
+            </details>)}
 
           {/* ---- Neue Zuordnung ---- */}
           <div className="uk-karte no-print" style={{ marginTop: 14 }}>

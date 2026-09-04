@@ -10,7 +10,7 @@ import { dateLabel } from "../../../lib/dates.js";
 import { euro, clean } from "../../../lib/format.js";
 import { getFile } from "../../../lib/files.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
-import { DROLE_LABEL } from "../../../lib/roles.js";
+import { DROLE_LABEL, darfSchreiben } from "../../../lib/roles.js";
 import { useSonstigeAntraege } from "../hooks.js";
 import {
   ANTRAG_TYP, typInfo, statusInfo, zustaendigFuer, antraegeFuer, kannBearbeiten, sichtbarTyp, puenktlichkeitInfo,
@@ -248,6 +248,70 @@ export function PapierkorbKarte({ a, sa, drole, toast, mitarbeiter = [] }) {
   );
 }
 
+// ============================================================
+//  04.09.2026 — CORRIGER UN CHECK-IN (dignité).
+//
+//  Le pointage horodate le CLIC. Sans réseau sur le chantier, après un
+//  décalage de Schicht, ou pointé de la voiture garée devant, l'heure est
+//  fausse — et son écart au début planifié est descendu dans la NOTE du
+//  Mitarbeiter. Rien ne la relevait.
+//
+//  Le formulaire demande les DEUX choses que le magasin exige : l'heure
+//  réelle et le MOTIF. Le bouton reste inactif tant qu'il manque l'un des
+//  deux, et il dit lequel. Le magasin refuse de toute façon sans droit, sans
+//  motif et sur mois clos (leçon S050 — « le bouton peut se cacher, le
+//  magasin doit refuser ») : l'écran n'est pas la serrure.
+// ============================================================
+function CheckinKorrektur({ c, sa, drole, toast }) {
+  const [offen, setOffen] = useState(false);
+  const [am, setAm] = useState("");
+  const [grund, setGrund] = useState("");
+  const [busy, setBusy] = useState(false);
+  if (!darfSchreiben("durchfuehrung", drole)) return null;
+
+  const los = async () => {
+    setBusy(true);
+    try {
+      await sa.checkinKorrigieren({ checkinId: c.id, amNeu: new Date(am).toISOString(),
+        grund, akteur: drole, rolle: drole });
+      toast && toast("↩ " + tt("Check-in korrigiert"));
+      setOffen(false); setAm(""); setGrund("");
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+    setBusy(false);
+  };
+
+  if (!offen)
+    return (
+      <div className="kf-lt-akt no-print">
+        <button className="btn-ghost sm" onClick={() => setOffen(true)}
+          title={tt("Die Uhrzeit des Klicks ist nicht immer die Uhrzeit der Ankunft — die Note folgt der Korrektur.")}>
+          ↩ {tt("Check-in korrigieren")}
+        </button>
+      </div>
+    );
+
+  return (
+    <div className="kf-lt-form kf-revision">
+      <label className="lbl">{tt("Tatsächliche Ankunft")}</label>
+      <input className="inp" type="datetime-local" value={am}
+        onChange={(e) => setAm(e.target.value)} />
+      <label className="lbl">{tt("Grund (Pflicht)")}</label>
+      <textarea className="inp ta" rows={2} value={grund}
+        placeholder={tt("z. B. kein Netz auf der Baustelle — Ankunft war 06:00")}
+        onChange={(e) => setGrund(e.target.value)} />
+      <div className="kf-lt-akt">
+        <button className="bst-ok" disabled={busy || !am || !clean(grund)}
+          title={!am ? tt("Tatsächliche Ankunft angeben")
+            : clean(grund) ? "" : tt("Grund ist Pflicht")}
+          onClick={los}>↩ {tt("Korrigieren")}</button>
+        <button className="btn-ghost sm" disabled={busy}
+          onClick={() => { setOffen(false); setAm(""); setGrund(""); }}>{tt("Abbrechen")}</button>
+      </div>
+      <div className="hint">{tt("Der alte Punkt der Pünktlichkeitsnote wird zurückgenommen, der neue gesetzt. Der Mitarbeiter wird benachrichtigt.")}</div>
+    </div>
+  );
+}
+
 export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast, mitarbeiter = [], tauschAnwenden = null }) {
   const sa = useSonstigeAntraege();
   const meine = useMemo(() => antraegeFuer(sa.antraege, drole), [sa.antraege, drole]);
@@ -331,7 +395,18 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
                   <div className="kf-item-h"><b className="kf-item-t">{pi.ic} {maName(mitarbeiter, c.mitarbeiterId)}</b>
                     <span className="grow" /><span className="kf-chip grau">{c.baustelle || "—"}</span>
                     <span className={"kf-chip " + pi.farbe}>{tt(pi.label)}{c.minuten > 0 ? ` +${c.minuten}′` : ""}</span></div>
-                  <div className="kf-item-z"><span>🕒 {tagLbl(c.am)}</span></div>
+                  <div className="kf-item-z"><span>🕒 {tagLbl(c.am)}</span>
+                    {/* Rien n'est effacé : l'heure d'origine reste lisible. */}
+                    {(c.korrekturen || []).length > 0 &&
+                      <span className="kf-chip grau" title={tt("Die ursprüngliche Uhrzeit bleibt im Verlauf lesbar.")}>
+                        ↩ {tt("korrigiert")}</span>}
+                  </div>
+                  {(c.korrekturen || []).map((k, i) => (
+                    <div key={i} className="hint">
+                      ↩ {tagLbl(k.amAlt)} → {tagLbl(k.amNeu)} — {k.grund}
+                      {k.akteur ? " · " + k.akteur : ""}
+                    </div>))}
+                  <CheckinKorrektur c={c} sa={sa} drole={drole} toast={toast} />
                 </div>
               );
             })}

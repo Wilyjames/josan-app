@@ -251,6 +251,12 @@ const LEER = {
   // 04.09.2026, ronde 7 — LES CORBEILLES. Une pièce qui porte de l'argent ne
   // part pas par un `filter` sec : elle change d'étagère, et elle revient.
   schulungenPapierkorb: [], kostenPapierkorb: [],
+  // 04.09.2026, ronde ABC (liste B) — LES TROIS DERNIERS `filter` SECS DE CE
+  // MODULE. Un Dokumenttyp emporte la règle qui bloque la planification
+  // (n°75) ; un PSA-Artikel emporte son stock ; une PSA-Bestellung emporte un
+  // fournisseur, un montant et une date — de l'argent et une preuve. Les
+  // trois déménagent maintenant d'étagère au lieu de disparaître.
+  dokumentTypenPapierkorb: [], psaArtikelPapierkorb: [], psaBestellungenPapierkorb: [],
 };
 const norm = (s) => ({ ...LEER, ...(s || {}) });
 
@@ -398,19 +404,71 @@ const kv = {
   /** n°70 : le registre est FREI programmierbar — löschen inclus. Un typ
    *  encore porté par des Dokumente ne part pas en silence : on refuse,
    *  l'humain retire d'abord les documents (rien ne s'orphelinise). */
-  async dokumentTypLoeschen(id, akteur) {
+  async dokumentTypLoeschen(id, akteur, grund) {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const typ = S.dokumentTypen.find((t) => t.id === id);
     if (!typ) throw new Error("Dokumenttyp nicht gefunden");
     const traeger = (S.maDokumente || []).filter((d) => d.typId === id && !d.deletedAt).length;
     if (traeger > 0)
       throw new Error(`Noch ${traeger} Dokument(e) dieses Typs — erst entfernen, dann löschen.`);
-    await sSet(VERWALTUNG_KEY, { ...S, dokumentTypen: S.dokumentTypen.filter((t) => t.id !== id) });
+    // 04.09.2026, ronde ABC — LA CORBEILLE, PAS UN `filter` SEC. Un
+    // Dokumenttyp `pflicht` est la RÈGLE qui bloque un homme pour toutes ses
+    // fonctions quand son Schein a expiré (n°75) : le supprimer LÈVE ce
+    // blocage pour toute la maison. Le recréer « à l'identique » lui donne un
+    // id neuf — les documents déjà saisis ne le retrouvent pas. La pièce
+    // déménage donc dans `dokumentTypenPapierkorb` (même magasin, autre
+    // étagère : `dokumentTypen` reste la seule liste que lisent les quatre
+    // lecteurs de règles) et elle revient par `dokumentTypWiederherstellen`.
+    const korb = Array.isArray(S.dokumentTypenPapierkorb) ? S.dokumentTypenPapierkorb : [];
+    const g = clean(grund) || null;
+    await sSet(VERWALTUNG_KEY, { ...S,
+      dokumentTypen: S.dokumentTypen.filter((t) => t.id !== id),
+      dokumentTypenPapierkorb: [...korb.filter((x) => x && x.id !== id),
+        { ...typ, geloescht: true, deletedAt: new Date().toISOString(),
+          geloeschtVon: akteur || null, geloeschtGrund: g }] });
     await logEreignis({ domaene: "verwaltung", aktion: "dokumenttyp_geloescht",
       akteur: akteur || "Verwaltung", ref: id,
-      vorher: typ.name, nachher: null,
-      details: { kategorie: typ.kategorie, funktionen: typ.voraussetzungFuerFunktionen } });
+      vorher: typ.name, nachher: null, grund: g,
+      details: { kategorie: typ.kategorie, funktionen: typ.voraussetzungFuerFunktionen,
+        pflicht: !!typ.pflicht, papierkorb: true } });
     return true;
+  },
+
+  /** 04.09.2026, ronde ABC — LE RETOUR DU DOKUMENTTYP.
+   *  ① rôle habilité ② motif obligatoire ③ Verlauf avant → après ④ cloche à la
+   *  Verwaltung — le type revient avec SON id, donc les documents déjà saisis
+   *  le retrouvent, et la règle `pflicht` qu'il portait reprend son effet sur
+   *  la planification de tout le monde. ⑤ pas de mois : un catalogue de règles
+   *  n'a pas de date d'argent — le mois clos ne dit rien ici, et inventer un
+   *  refus sur le mois du CLIC ferait mentir la garde. */
+  async dokumentTypWiederherstellen({ id, grund, akteur, drole } = {}) {
+    rueckwegRolleWache(drole);
+    const g = rueckwegGrundWache(grund);
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const korb = Array.isArray(S.dokumentTypenPapierkorb) ? S.dokumentTypenPapierkorb : [];
+    const alt = korb.find((x) => x && x.id === id) || null;
+    if (!alt) throw new Error("Dokumenttyp nicht im Papierkorb");
+    if (S.dokumentTypen.some((t) => t.id === id)) throw new Error("Dokumenttyp ist bereits wiederhergestellt");
+    const { geloescht, deletedAt, geloeschtVon, geloeschtGrund, ...rein } = alt;
+    void geloescht; void geloeschtVon; void geloeschtGrund;
+    const neu = { ...rein, wiederhergestelltVon: akteur || null,
+      wiederhergestelltAm: new Date().toISOString(), wiederhergestelltGrund: g };
+    await sSet(VERWALTUNG_KEY, { ...S,
+      dokumentTypen: [...S.dokumentTypen, neu],
+      dokumentTypenPapierkorb: korb.filter((x) => x && x.id !== id) });
+    await spure({ aktion: "dokumenttyp_wiederhergestellt", akteur: akteur || null, ref: id,
+      vorher: "gelöscht", nachher: neu.name || "—", grund: g,
+      details: { name: neu.name, kategorie: neu.kategorie, pflicht: !!neu.pflicht,
+        entferntAm: deletedAt || null, rolle: clean(drole) } });
+    try {
+      await notificationsRepository.sende({ an: "dispo:verwaltung",
+        typ: "dokumenttyp_wiederhergestellt", prioritaet: "normal",
+        id: "dokumenttyp-zurueck-" + id,
+        titel: "Dokumenttyp wiederhergestellt",
+        text: (neu.name || "") + " · " + g, ziel: { view: "dokumente" } });
+    } catch (err) { console.warn("[verwaltung] Glocke Dokumenttyp-Rückweg", err); }
+    try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+    return neu;
   },
 
   // ---------- Documents d'un MA (status dérivé par la logic) ----------
@@ -1082,19 +1140,46 @@ const kv = {
 
   /** L'Einsatzleitung tranche : « freigegeben » (le MA sort de ses Schichten)
    *  ou « abgelehnt » (le congé ne touche pas au plan — à discuter entre eux). */
-  async einsatzFreigabeEntscheiden({ antragId, status, grund, akteur }) {
+  // ------------------------------------------------------------
+  //  04.09.2026, ronde ABC (liste B, « Gardes et cohérence ») — LA DÉCISION
+  //  ELLE-MÊME N'AVAIT NI RÔLE NI MOIS. Mesuré : seule la porte de RETOUR
+  //  (`einsatzFreigabeZurueckziehen`, plus bas) portait les deux gardes ; la
+  //  porte qui TRANCHE — celle qui sort un homme de ses Schichten, donc qui
+  //  décide des jours payés — n'en portait aucune. Un profil sans droit
+  //  atteignait `verwaltungRepository.einsatzFreigabeEntscheiden` par la
+  //  console ou par un écran futur, et un mois DÉJÀ CLOS se laissait rouvrir
+  //  par la bande : la Freigabe retire l'homme du plan après que la paie du
+  //  mois a été arrêtée.
+  //
+  //  ① LA GARDE DE RÔLE lit `darfEinsatzFreigabe` — c'est-à-dire
+  //     `darfSchreiben("einsatz_freigabe", …)` depuis que la ronde 7 a posé la
+  //     ligne dans `SCHREIB_BEREICHE` : la Geschäftsführung règle qui tranche,
+  //     et la porte de la décision lit EXACTEMENT la même autorité que la
+  //     porte du retour. Un appelant qui ne NOMME pas de rôle (`drole`
+  //     absent : les bancs du tronc, les graines de démo) n'est pas refusé —
+  //     ce serait fabriquer un « non » avec un silence, et la maison ne le
+  //     fait nulle part ailleurs (`monatsWache`, `darfEinsatzFreigabe`). Le
+  //     jour où les derniers appelants du tronc nomment leur rôle, le `!= null`
+  //     tombe : la ligne est nommée dans le rendu de cette ronde.
+  //  ⑤ LE VERROU DU MOIS porte sur le mois du CONGÉ (`alt.von`), pas sur le
+  //     jour du clic — c'est ce mois-là qui est payé.
+  // ------------------------------------------------------------
+  async einsatzFreigabeEntscheiden({ antragId, status, grund, akteur, drole = null, schreibRechte = null }) {
     if (status !== "freigegeben" && status !== "abgelehnt") throw new Error("Ungültige Entscheidung");
+    if (drole != null && !darfEinsatzFreigabe(drole, schreibRechte))
+      throw new Error("Keine Berechtigung — die Einsatzleitung entscheidet über die Freigabe");
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const alt = (S.urlaubFreigaben || {})[antragId];
     if (!alt) throw new Error("Freigabe nicht gefunden");
     if (alt.status !== "offen") throw new Error("Bereits entschieden");
+    await monatsWache(alt.von);
     const neu = { ...alt, status, grund: clean(grund) || null,
       entschiedenVon: akteur || null, entschiedenAm: new Date().toISOString() };
     await sSet(VERWALTUNG_KEY, { ...S, urlaubFreigaben: { ...(S.urlaubFreigaben || {}), [antragId]: neu } });
     await spure({ aktion: "einsatz_freigabe_" + status, akteur: akteur || null,
       vorher: "offen", nachher: status, grund: neu.grund,
       ref: { antragId, maName: alt.maName, von: alt.von, bis: alt.bis },
-      details: { schichten: (alt.schichten || []).length } });
+      details: { schichten: (alt.schichten || []).length, rolle: clean(drole) || null } });
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
     return neu;
   },
@@ -1600,13 +1685,60 @@ const kv = {
     return neu;
   },
 
-  async psaArtikelLoeschen(id) {
+  /** 04.09.2026, ronde ABC — LE STOCK NE S'ÉVAPORE PLUS. Un PSA-Artikel porte
+   *  un `bestand` (de la marchandise payée) et un `mindest` (le seuil qui fait
+   *  sonner « unter Mindestbestand »). Le `filter` sec effaçait les deux : le
+   *  radar cessait de réclamer des gants que personne n'avait plus, et la
+   *  quantité en magasin disparaissait des comptes sans qu'une seule ligne
+   *  d'inventaire ne le dise. La pièce déménage, motif à l'appui. */
+  async psaArtikelLoeschen(id, { grund = "", akteur = null } = {}) {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const alt = S.psaArtikel.find((x) => x.id === id) || null;
-    await sSet(VERWALTUNG_KEY, { ...S, psaArtikel: S.psaArtikel.filter((x) => x.id !== id) });
-    await spure({ aktion: "psa_artikel_geloescht", ref: id, vorher: alt ? alt.name : null, nachher: null,
-      details: alt ? { name: alt.name, bestand: alt.bestand } : null });
+    const korb = Array.isArray(S.psaArtikelPapierkorb) ? S.psaArtikelPapierkorb : [];
+    const g = clean(grund) || null;
+    await sSet(VERWALTUNG_KEY, { ...S,
+      psaArtikel: S.psaArtikel.filter((x) => x.id !== id),
+      psaArtikelPapierkorb: alt
+        ? [...korb.filter((x) => x && x.id !== id),
+          { ...alt, geloescht: true, deletedAt: new Date().toISOString(),
+            geloeschtVon: akteur || null, geloeschtGrund: g }]
+        : korb });
+    await spure({ aktion: "psa_artikel_geloescht", akteur: akteur || null, ref: id,
+      vorher: alt ? alt.name : null, nachher: null, grund: g,
+      details: alt ? { name: alt.name, bestand: alt.bestand, papierkorb: true } : null });
     return { id };
+  },
+
+  /** Le retour de l'article — avec SON id : les Bestellungen qui le citent par
+   *  `artikelId` le retrouvent, et le stock revient au chiffre qu'il avait. */
+  async psaArtikelWiederherstellen({ id, grund, akteur, drole } = {}) {
+    rueckwegRolleWache(drole);
+    const g = rueckwegGrundWache(grund);
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const korb = Array.isArray(S.psaArtikelPapierkorb) ? S.psaArtikelPapierkorb : [];
+    const alt = korb.find((x) => x && x.id === id) || null;
+    if (!alt) throw new Error("PSA-Artikel nicht im Papierkorb");
+    if (S.psaArtikel.some((x) => x.id === id)) throw new Error("PSA-Artikel ist bereits wiederhergestellt");
+    const { geloescht, deletedAt, geloeschtVon, geloeschtGrund, ...rein } = alt;
+    void geloescht; void geloeschtVon; void geloeschtGrund;
+    const neu = { ...rein, wiederhergestelltVon: akteur || null,
+      wiederhergestelltAm: new Date().toISOString(), wiederhergestelltGrund: g };
+    await sSet(VERWALTUNG_KEY, { ...S,
+      psaArtikel: [...S.psaArtikel, neu],
+      psaArtikelPapierkorb: korb.filter((x) => x && x.id !== id) });
+    await spure({ aktion: "psa_artikel_wiederhergestellt", akteur: akteur || null, ref: id,
+      vorher: "gelöscht", nachher: neu.name || "—", grund: g,
+      details: { name: neu.name, bestand: neu.bestand, mindest: neu.mindest,
+        entferntAm: deletedAt || null, rolle: clean(drole) } });
+    try {
+      await notificationsRepository.sende({ an: "dispo:verwaltung",
+        typ: "psa_artikel_wiederhergestellt", prioritaet: "normal",
+        id: "psa-artikel-zurueck-" + id,
+        titel: "PSA-Artikel wiederhergestellt",
+        text: (neu.name || "") + " · " + g, ziel: { view: "psakleidung" } });
+    } catch (err) { console.warn("[verwaltung] Glocke PSA-Artikel-Rückweg", err); }
+    try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+    return neu;
   },
 
   // ---------- PSA & Kleidung : Bestellungen (commandes) ----------
@@ -1721,7 +1853,7 @@ const kv = {
     return psaBestellungen.find((x) => x.id === id);
   },
 
-  async psaBestellungLoeschen(id) {
+  async psaBestellungLoeschen(id, { grund = "", akteur = null } = {}) {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const b = S.psaBestellungen.find((x) => x.id === id);
     // Supprime aussi la Kostenposition liée (évite un coût orphelin dans le récap).
@@ -1740,14 +1872,83 @@ const kv = {
       ? S.psaArtikel.map((a) => (a.id === b.artikelId
         ? { ...a, bestand: Math.max(0, (+a.bestand || 0) - (+b.menge || 0)) } : a))
       : S.psaArtikel;
+    // 04.09.2026, ronde ABC — LA COMMANDE EST UNE PIÈCE COMPTABLE. Elle porte
+    // un fournisseur, un montant, une date et — quand elle était livrée — la
+    // `kostenPosition` que le Statistiker a déjà répartie. Le `filter` sec
+    // emportait tout cela sans retour possible : une commande effacée d'un
+    // clic sur la mauvaise ligne, et il ne restait que la ligne de Verlauf
+    // pour la ressaisir à la main (avec un id neuf, donc sans son histoire).
+    // La corbeille garde la commande ET la Kostenposition retirée
+    // (`kostenVorher`), pour que le retour puisse remettre EXACTEMENT les deux
+    // gestes que la suppression a défaits.
+    const korb = Array.isArray(S.psaBestellungenPapierkorb) ? S.psaBestellungenPapierkorb : [];
+    const g = clean(grund) || null;
+    const kostenVorher = b && b.kostenId
+      ? (S.kostenPositionen.find((k) => k.id === b.kostenId) || null) : null;
     await sSet(VERWALTUNG_KEY, {
       ...S, kostenPositionen, psaArtikel,
       psaBestellungen: S.psaBestellungen.filter((x) => x.id !== id),
+      psaBestellungenPapierkorb: b
+        ? [...korb.filter((x) => x && x.id !== id),
+          { ...b, geloescht: true, deletedAt: new Date().toISOString(),
+            geloeschtVon: akteur || null, geloeschtGrund: g,
+            bestandZurueckgenommen: geliefert ? (+b.menge || 0) : 0,
+            kostenVorher }]
+        : korb,
     });
-    await spure({ aktion: "psa_bestellung_geloescht", ref: id, vorher: b ? b.artikelName : null, nachher: null,
+    await spure({ aktion: "psa_bestellung_geloescht", akteur: akteur || null, ref: id,
+      vorher: b ? b.artikelName : null, nachher: null, grund: g,
       details: b ? { artikelName: b.artikelName, menge: b.menge, betrag: b.betrag, status: b.status,
-        kostenId: b.kostenId || null, bestandZurueck: geliefert ? (+b.menge || 0) : 0 } : null });
+        kostenId: b.kostenId || null, bestandZurueck: geliefert ? (+b.menge || 0) : 0,
+        papierkorb: true } : null });
     return { id };
+  },
+
+  /** 04.09.2026, ronde ABC — LE RETOUR DE LA BESTELLUNG. Elle revient telle
+   *  qu'elle est partie : même id, même statut, et — si elle était livrée —
+   *  sa Kostenposition remise dans la statistique et son stock re-crédité.
+   *  ⑤ le verrou du mois porte sur le mois de la Kostenposition (l'argent),
+   *  à défaut sur le `datum` de la commande : remettre un coût dans un mois
+   *  déjà arrêté changerait une rentabilité signée. */
+  async psaBestellungWiederherstellen({ id, grund, akteur, drole } = {}) {
+    rueckwegRolleWache(drole);
+    const g = rueckwegGrundWache(grund);
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const korb = Array.isArray(S.psaBestellungenPapierkorb) ? S.psaBestellungenPapierkorb : [];
+    const alt = korb.find((x) => x && x.id === id) || null;
+    if (!alt) throw new Error("Bestellung nicht im Papierkorb");
+    if (S.psaBestellungen.some((x) => x.id === id)) throw new Error("Bestellung ist bereits wiederhergestellt");
+    await monatsWache((alt.kostenVorher && alt.kostenVorher.datum) || alt.datum || alt.deletedAt);
+    const { geloescht, deletedAt, geloeschtVon, geloeschtGrund,
+      bestandZurueckgenommen, kostenVorher, ...rein } = alt;
+    void geloescht; void geloeschtVon; void geloeschtGrund;
+    const neu = { ...rein, wiederhergestelltVon: akteur || null,
+      wiederhergestelltAm: new Date().toISOString(), wiederhergestelltGrund: g };
+    const menge = +bestandZurueckgenommen || 0;
+    const psaArtikel = menge && neu.artikelId
+      ? S.psaArtikel.map((a) => (a.id === neu.artikelId
+        ? { ...a, bestand: (+a.bestand || 0) + menge } : a))
+      : S.psaArtikel;
+    const kostenPositionen = kostenVorher && !S.kostenPositionen.some((k) => k.id === kostenVorher.id)
+      ? [...S.kostenPositionen, kostenVorher] : S.kostenPositionen;
+    await sSet(VERWALTUNG_KEY, { ...S, psaArtikel, kostenPositionen,
+      psaBestellungen: [...S.psaBestellungen, neu],
+      psaBestellungenPapierkorb: korb.filter((x) => x && x.id !== id) });
+    await spure({ aktion: "psa_bestellung_wiederhergestellt", akteur: akteur || null, ref: id,
+      vorher: "gelöscht", nachher: neu.artikelName || "—", grund: g,
+      details: { artikelName: neu.artikelName, menge: neu.menge, betrag: neu.betrag,
+        status: neu.status, bestandZurueck: menge,
+        kostenId: (kostenVorher && kostenVorher.id) || null,
+        entferntAm: deletedAt || null, rolle: clean(drole) } });
+    try {
+      await notificationsRepository.sende({ an: "dispo:verwaltung",
+        typ: "psa_bestellung_wiederhergestellt", prioritaet: "normal",
+        id: "psa-bestellung-zurueck-" + id,
+        titel: "PSA-Bestellung wiederhergestellt",
+        text: (neu.artikelName || "") + " · " + g, ziel: { view: "psakleidung" } });
+    } catch (err) { console.warn("[verwaltung] Glocke PSA-Bestellung-Rückweg", err); }
+    try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+    return neu;
   },
 };
 
@@ -1783,7 +1984,8 @@ const _verwaltungRepositoryRoh = {
     return neu;
   },
   // n°70 : le registre est frei programmierbar — löschen inclus.
-  async dokumentTypLoeschen(id, akteur) { return kv.dokumentTypLoeschen(id, akteur); },
+  async dokumentTypLoeschen(id, akteur, grund) { return kv.dokumentTypLoeschen(id, akteur, grund); },
+  async dokumentTypWiederherstellen(a) { return kv.dokumentTypWiederherstellen(a); },
   // n°402 : la bascule Pflicht se calcule sur l'état écrit, jamais sur l'écran.
   async dokumentTypPflichtUmschalten(id, akteur) {
     const neu = await kv.dokumentTypPflichtUmschalten(id, akteur);
@@ -1864,7 +2066,8 @@ const _verwaltungRepositoryRoh = {
 
   // ---------- PSA & Kleidung (stock EPI + Bestellungen → kosten psa_kleidung) ----------
   async psaArtikelSpeichern(a) { return kv.psaArtikelSpeichern(a); },
-  async psaArtikelLoeschen(id) { return kv.psaArtikelLoeschen(id); },
+  async psaArtikelLoeschen(id, opts) { return kv.psaArtikelLoeschen(id, opts); },
+  async psaArtikelWiederherstellen(a) { return kv.psaArtikelWiederherstellen(a); },
   async psaBestellungSpeichern(b) { return kv.psaBestellungSpeichern(b); },
   async psaBestellungLiefern(id) {
     const neu = await kv.psaBestellungLiefern(id);
@@ -1877,7 +2080,8 @@ const _verwaltungRepositoryRoh = {
       });
     return neu;
   },
-  async psaBestellungLoeschen(id) { return kv.psaBestellungLoeschen(id); },
+  async psaBestellungLoeschen(id, opts) { return kv.psaBestellungLoeschen(id, opts); },
+  async psaBestellungWiederherstellen(a) { return kv.psaBestellungWiederherstellen(a); },
   // 04.09.2026, ronde 7 — « geliefert » coché par erreur : les DEUX gestes se défont.
   async psaLieferungStornieren(args) { return kv.psaLieferungStornieren(args); },
 };

@@ -58,6 +58,10 @@ import {
 // technique / métier.
 import { diagnose, reparaturPlan } from "../../../lib/diagnose.js";
 import { diagnoseDaten } from "../sammler.js";
+// 04.09.2026, ronde ABC — les trois lectures qui n'avaient pas d'écran :
+// Sentinelle (les constats, dont le centime de la paie), Datei-Integrität
+// (l'invariant du R21) et la Warteschlange (ce qui n'est pas parti).
+import SystemLupe from "./SystemLupe.jsx";
 
 const AMPEL = {
   ok: { farbe: C.green, soft: C.greenSoft, ic: "🟢", label: "OK" },
@@ -381,7 +385,10 @@ export default function DiagnoseView(props) {
   const [bkBusy, setBkBusy] = useState(false);
   const backupSpeichern = async () => {
     setBkBusy(true);
-    try { const bk = await backupHerunterladen(); toast && toast("✓ " + tt("Backup erstellt") + " (" + bk.schluessel + " " + tt("Einträge") + ")"); }
+    // 04.09.2026, ronde ABC — le geste NOMME celui qui l'a fait : une copie
+    // complète de l'entreprise sort de l'app, sa ligne de Verlauf et la cloche
+    // de la chefin ont besoin d'un être humain (lib/backup.js `backupSpur`).
+    try { const bk = await backupHerunterladen({ wer: adminName() }); toast && toast("✓ " + tt("Backup erstellt") + " (" + bk.schluessel + " " + tt("Einträge") + ")"); }
     catch (e) { toast && toast(tt("Backup fehlgeschlagen") + ": " + e.message, "err"); }
     finally { setBkBusy(false); }
   };
@@ -393,7 +400,14 @@ export default function DiagnoseView(props) {
     reader.onload = async () => {
       let obj;
       try { obj = JSON.parse(reader.result); } catch { toast && toast(tt("Datei ist kein gültiges JSON."), "err"); return; }
-      const fehler = backupPruefen(obj);
+      // 04.09.2026, ronde ABC — LA PORTE MANUELLE PÈSE CE QU'ON LUI DONNE.
+      // C'est ICI, et ici seulement, qu'un fichier INCONNU entre dans l'app :
+      // une photo bien formée et parfaitement vide passait toutes les
+      // vérifications, et la restauration remettait à vide tous les magasins
+      // du périmètre — sous un « ✓ Wiederhergestellt ». Les chemins de retour
+      // internes (filet du reset, annulation d'une restauration) ne pèsent
+      // pas : leur devoir est de rendre l'instant d'avant, fût-il maigre.
+      const fehler = backupPruefen(obj, { leerVerbieten: true });
       if (fehler) { toast && toast(tt(fehler), "err"); return; }
       if (!await frage({ titel: tt("Backup wiederherstellen?"),
         text: tt("Backup vom") + " " + (obj.erstelltAm ? new Date(obj.erstelltAm).toLocaleString() : "?"),
@@ -572,14 +586,22 @@ export default function DiagnoseView(props) {
     // Deux confirmations d'affilée — « Fortfahren? » puis « Wirklich sicher? » —
     // c'est l'aveu que la première ne protège rien. Une seule boîte, et un mot
     // à taper : demander deux fois n'a jamais empêché un pouce distrait.
-    if (!await frage({
+    // 04.09.2026, ronde ABC (S96, S100) — LE MOT NE SUFFIT PLUS, IL FAUT LA
+    // PHRASE. Les deux boutons rouges voisins demandent un motif obligatoire
+    // depuis le 03.09 (Q3) ; celui-ci, qui efface plus qu'eux deux réunis, ne
+    // demandait qu'un mot à recopier. Le champ s'ajoute AU mot — la porte
+    // (`werksReset`) le redemande de toute façon, et refuse avant de bouger
+    // quoi que ce soit. La réponse devient `{ ok, text }` (lib/frage.js).
+    const a = await frage({
       titel: tt("Werksreset ausführen?"),
       text: tt("Alle Test-Eingaben werden gelöscht (Plan, Bestätigungen, LN, Belege, Chats, Protokolle)."),
       details: tt("Stammdaten, Fuhrpark, Lager, Unterkünfte und Konten BLEIBEN.")
         + "\n" + tt("Vorher wird ein vollständiges Backup angelegt — der Reset ist darüber umkehrbar.")
         + "\n" + tt("Die App startet danach leer."),
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
       wort: tt("WERKSRESET"), okLabel: tt("Werksreset ausführen"),
-    })) return;
+    });
+    if (!a || !a.ok || !String(a.text || "").trim()) return;
     setBusy6(true);
     try {
       // 03.09.2026 — Q3 bis : même source de nom que les quatre autres
@@ -592,7 +614,7 @@ export default function DiagnoseView(props) {
       // R26 ⒜ garde la plus pleine) ou quand rien n'avait pu être écrit. On
       // relit ce que la clé porte VRAIMENT, et la ligne nomme sa date.
       const seit = new Date().toISOString();
-      const r = await werksReset(adminName() || "Administrator", "master");
+      const r = await werksReset(adminName() || "Administrator", "master", a.text);
       const photo = await sGet(r.backup || WERKSRESET_BACKUP_KEY, null);
       const zeile = werksresetToastZeile(photo, seit);
       toast && toast(zeile.text, zeile.art);
@@ -785,6 +807,14 @@ export default function DiagnoseView(props) {
           </div>
         )}
       </Sec>
+
+      {/* 04.09.2026, ronde ABC — LES TROIS LECTURES SANS APPELANT (liste A, 6).
+          Elles se rendent ICI, sous le menu Diagnose que seul le master ouvre :
+          elles n'écrivent rien, elles ne demandent donc aucun droit de plus que
+          celui d'être sur cet écran. Le snapshot du Speicher, déjà pris plus
+          haut pour la carte Quota, sert à la seconde (l'autre sens de
+          l'invariant R21 : un binaire que plus aucun magasin ne nomme). */}
+      <SystemLupe schnappschuss={speicherSnapshot()} />
 
       {/* (f) Datensicherung — Backup herunterladen / Wiederherstellen (nur Admin) */}
       <Sec n="💾" t="DATENSICHERUNG & WIEDERHERSTELLUNG"

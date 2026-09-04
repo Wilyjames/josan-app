@@ -67,6 +67,7 @@ const { lohnKlaerungRepository } = await import("../modules/lohn/klaerung.js");
 const { sonstigeAntraegeRepository } = await import("../modules/antraege/repository.js");
 const { antragOffen } = await import("../modules/antraege/logic.js");
 const { AKTION_LABEL } = await import("../modules/verlauf/aktionen.js");
+const { SCHREIB_BEREICHE, darfSchreiben } = await import("../lib/roles.js");
 const OfflineLeiste = (await import("../components/OfflineLeiste.jsx")).default;
 
 const MONAT_ZU = "2026-08";
@@ -181,12 +182,27 @@ describe("③ LNView — le chemin muet du <select> est fermé", () => {
     expect(APP).toMatch(/akteur:lnAkteur\(\),rolle:drole,\s*\n?\s*schreibRechte:\(data&&data\.stammdaten&&data\.stammdaten\.schreibrechte\)\|\|null/);
   });
 
+  // 04.09.2026, ronde ABC — L'ANCRE A ÉTÉ DÉPLACÉE, PAS DÉSARMÉE. Ce cas
+  // demande que le <select> soit GARDÉ PAR LE RÔLE ; il l'ancrait sur la liste
+  // gravée `["master","chefin","lnb"]`, la seule qui existait alors. Le domaine
+  // `ln` est depuis entré dans `SCHREIB_BEREICHE` avec EXACTEMENT cette liste
+  // en standard : l'écran lit maintenant la matrice (`lnDarf`), donc aussi la
+  // surcharge que la Geschäftsführung peut cocher. La question posée ici ne
+  // change pas — le select est-il gardé ? — et elle est posée deux fois : sur
+  // le texte de l'écran, et sur la liste standard du domaine, qui doit rester
+  // celle-là.
   it("le <select> lui-même reste réservé — master, chefin, lnb — et les autres profils ne le voient pas", () => {
     const zeile = APP.split("\n").find((l) => l.includes('className="inp cell ln-st"'));
     expect(zeile, "le select a disparu").toBeTruthy();
     const vor = APP.slice(APP.indexOf(zeile) - 160, APP.indexOf(zeile));
-    expect(vor, "le select n'est plus gardé par le rôle")
-      .toMatch(/\["master","chefin","lnb"\]\.includes\(drole\|\|""\)/);
+    expect(vor, "le select n'est plus gardé par le rôle").toMatch(/lnDarf&&/);
+    expect(APP, "la garde ne lit plus la matrice des droits")
+      .toMatch(/const lnDarf=darfSchreiben\("ln",drole,lnRechte\)/);
+    expect(SCHREIB_BEREICHE.ln.standard).toEqual(["master", "chefin", "lnb"]);
+    for (const r of ["material", "verwaltung", "statistiker", "lohn", ""])
+      expect(darfSchreiben("ln", r, null), `${r} ne décide pas d'un LN`).toBe(false);
+    for (const r of ["master", "chefin", "lnb"])
+      expect(darfSchreiben("ln", r, null), `${r} décide d'un LN`).toBe(true);
   });
 
   it("la porte REFUSE un rôle sans droit, et le refus le NOMME", async () => {

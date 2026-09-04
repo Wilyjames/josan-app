@@ -18,6 +18,8 @@ import { queryClient } from "../../data/queryClient.js";
 import { backendFuer } from "../../data/backendFlag.js";
 import { baueChatNachricht, sortNachrichten, chatBilanz, maBaustellen, direktKonvId,
   darfSenden, konvArchiviert, nachrichtLeer,
+  // 04.09.2026 — ronde ABC : l'écran Dispo du fil de Schicht (S61).
+  darfDispoChatSchreiben,
   // 04.09.2026 - R6 : la fenetre des 30 minutes que l'ecran PROMET.
   darfBearbeiten, BEARBEITEN_FENSTER_MIN } from "./logic.js";
 import { slug, clean, gleicherName } from "../../lib/format.js";
@@ -94,9 +96,15 @@ const kv = {
       // un tiret n'est pas quelqu'un (n°159). On rend la main à l'acteur de
       // session plutôt que d'inscrire un tiret dans la colonne « qui ».
       akteur: (neu && neu.vonName && neu.vonName !== "—") ? neu.vonName : null,
+      // 04.09.2026 (ronde ABC) : le RÔLE de qui parle. Depuis que la
+      // Disposition écrit sur le fil (S61), « qui a dit ça » n'est plus une
+      // seule question de nom : une consigne du bureau et un mot d'un
+      // collègue ne pèsent pas pareil sur un chantier.
+      rolle: (neu && neu.vonRolle) || null,
       ref: konvId, nachher: neu.id,
       details: { konvId, nachrichtId: neu.id, zeichen: String((neu && neu.text) || "").length,
-        datei: !!(neu && neu.dateiName), fadenLaenge: messages.length },
+        datei: !!(neu && neu.dateiName), fadenLaenge: messages.length,
+        vonRolle: (neu && neu.vonRolle) || null },
     });
     invalidate(konvId);
     return { msg: neu };
@@ -423,6 +431,23 @@ const tables = {
 // ============================================================
 const backends = { kv, tables };
 
+/** Q30 (« La lecture seule (vue empruntée R6, fil archivé) n'existe qu'à
+ *  l'écran », 02.09.2026, agents — Wilfrid a tranché : bug franc). La garde
+ *  de MaChatSchichten.jsx vit AUSSI ici, donc pour les deux backends et pour
+ *  tout appelant (autre écran, rejeu, vue empruntée qui oublie `nurLesen`).
+ *  `konvArchiviert` ne rend `true` que sur un id à semaine datable : on ne
+ *  refuse que ce qu'on SAIT fermé.
+ *  04.09.2026 (ronde ABC) : extraite de `senden` pour que `dispoSenden`
+ *  passe par LA MÊME porte — sans se re-mettre dans la file d'écritures
+ *  sérialisées, qui l'attendrait lui-même. */
+async function fassadeSenden(konvId, msg, optionen) {
+  const verdikt = darfSenden(
+    { archiviert: konvArchiviert(konvId) === true },
+    { nurLesen: !!(optionen && optionen.nurLesen) });
+  if (!verdikt.ok) return { verboten: verdikt.grund };
+  return backends[chatBackend()].senden(konvId, msg);
+}
+
 const _chatRepositoryRoh = {
   async nachrichten(konvId) { return backends[chatBackend()].nachrichten(konvId); },
   /** Q30 (« La lecture seule (vue empruntée R6, fil archivé) n'existe qu'à
@@ -431,12 +456,54 @@ const _chatRepositoryRoh = {
    *  tout appelant (autre écran, rejeu, vue empruntée qui oublie `nurLesen`).
    *  `konvArchiviert` ne rend `true` que sur un id à semaine datable : on ne
    *  refuse que ce qu'on SAIT fermé. */
-  async senden(konvId, msg, optionen) {
-    const verdikt = darfSenden(
-      { archiviert: konvArchiviert(konvId) === true },
-      { nurLesen: !!(optionen && optionen.nurLesen) });
-    if (!verdikt.ok) return { verboten: verdikt.grund };
-    return backends[chatBackend()].senden(konvId, msg);
+  async senden(konvId, msg, optionen) { return fassadeSenden(konvId, msg, optionen); },
+
+  // ------------------------------------------------------------
+  //  04.09.2026 — ronde ABC · LA DISPOSITION ÉCRIT SUR LE FIL DU CHANTIER.
+  //  (liste A ① / S61.) La porte est ICI et pas seulement à l'écran : un
+  //  garde-fou que l'écran est seul à tenir n'en est pas un (Q30, A1).
+  //
+  //  TROIS VERROUS, dans cet ordre :
+  //   ① le DROIT — `darfDispoChatSchreiben` lit la matrice (logic.js), donc
+  //     la Geschäftsführung peut l'ouvrir ou le fermer sans toucher au code ;
+  //   ② le fil ARCHIVÉ et la vue empruntée — portés par `fassadeSenden`,
+  //     inchangés : la Dispo n'a aucun privilège sur un chantier terminé ;
+  //   ③ LE MOIS CLOS — il n'a RIEN à verrouiller de plus ici, et ça se
+  //     déclare au lieu de se deviner : un fil dont la dernière journée est
+  //     passée est DÉJÀ refusé par ②, et une journée d'un mois clos est
+  //     forcément passée. Le verrou du mois clos serait donc, sur ce fil, une
+  //     seconde porte plus LARGE que celle qui tient déjà. Et un message de
+  //     chat ne porte ni argent ni preuve : il ne rouvre aucun chiffre payé.
+  //
+  //  LA CLOCHE : l'équipe planifiée est prévenue, une notification par
+  //  personne et par fil, d'id DÉTERMINISTE — un second message REMPLACE
+  //  l'avis au lieu d'empiler dix lignes (même règle que `erinnern` du Brett).
+  //  Best-effort : un message écrit ne se dé-écrit pas parce qu'une cloche
+  //  est tombée.
+  //  LE VERLAUF : `kv.senden` écrit DÉJÀ `nachricht_gesendet` avec l'auteur,
+  //  le fil, l'id du message et — depuis aujourd'hui — le RÔLE de qui parle.
+  //  Une seconde ligne ici donnerait deux entrées pour un seul fait.
+  // ------------------------------------------------------------
+  async dispoSenden(konvId, msg, { drole, schreibRechte, nurLesen, empfaenger } = {}) {
+    if (!darfDispoChatSchreiben(drole, schreibRechte)) return { verboten: "keinRecht" };
+    const r = await fassadeSenden(konvId, { ...(msg || {}), vonRolle: drole || null },
+      { nurLesen: !!nurLesen });
+    if (!r || r.verboten || r.leer) return r;
+    try {
+      const ziele = (empfaenger || []).map((p) => p && p.id).filter(Boolean);
+      if (ziele.length) {
+        const { notificationsRepository } = await import("../notifications/repository.js");
+        await notificationsRepository.sendeAlle(ziele.map((id) => ({
+          an: "ma:" + id, typ: "chat_dispo",
+          id: "chat_dispo:" + konvId + ":ma:" + id,
+          prioritaet: "normal",
+          titel: "Neue Nachricht von der Disposition",
+          text: (msg && msg.baustelle) || "",
+          ziel: { tab: "chat" },
+        })));
+      }
+    } catch (e) { console.warn("[chat] Dispo-Benachrichtigung", e); }
+    return r;
   },
   async alsGelesen(konvId, michId) { return backends[chatBackend()].alsGelesen(konvId, michId); },
   /** 04.09.2026 — R6. Les trois portes de correction du fil. La garde de fil

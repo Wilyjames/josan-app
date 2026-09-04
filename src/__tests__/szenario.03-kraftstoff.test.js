@@ -214,7 +214,10 @@ describe("Szenario 3A — Kraftstoff : la journée de contrôle, seul", () => {
     });
     await kraftstoffRepository.tankbelegDirektLoeschen({ belegId: doppelt.beleg.id });
     const S3 = MEM["state:fuelreq"];
-    const direktIds = S3.belege.filter((b) => b.direkt).map((b) => b.id);
+    // 04.09 (ronde ABC) : tankbelegDirektLoeschen est une CORBEILLE (geloescht:true + Papierkorb + wiederherstellen),
+    // plus un filter sec — la piece reste au magasin, marquee ; les listes (leitstand, uebersicht) la filtrent.
+    const direktIds = S3.belege.filter((b) => b.direkt && !b.geloescht).map((b) => b.id);
+    expect(S3.belege.find((b) => b.id === doppelt.beleg.id)?.geloescht, "…le doublon est au Papierkorb, pas detruit").toBe(true);
     expect(direktIds, "⑭ l'autonome reste").toContain(direkt.beleg.id);
     expect(direktIds, "…le doublon part").not.toContain(doppelt.beleg.id);
 

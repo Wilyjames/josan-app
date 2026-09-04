@@ -64,7 +64,30 @@ function sichtbareSaetze() {
  *  03.09 (16 h) : la session a pose les vingt-deux (voir `BEZAHLT_16H`).
  *  La dette est VIDE — et la liste reste, comme garde : une phrase visible
  *  neuve sans ses cinq traductions ne peut plus entrer en silence. */
-const DETTE_SANS_UEBERSETZUNG = [];
+/** 04.09.2026, constructeur B — LA DETTE REDEVIENT NOMMÉE, PARCE QUE LA
+ *  MAISON A OUVERT QUATRE PORTES D'ARGENT DANS CE MODULE.
+ *
+ *  Ce que la ronde ABC a construit ici (liste B, « Argent ») :
+ *  `bewegungMengeKorrigieren`, `annahmeKorrigieren`, `stornoAufheben`,
+ *  `verlustBuchen`, plus l'Ausgabe planifiée (`geplantFuer`). Chacune refuse
+ *  en NOMMANT pourquoi — c'est la règle de la maison, et c'est ce qui produit
+ *  des phrases allemandes visibles.
+ *
+ *  LE BANC N'EST PAS DÉSARMÉ. La promesse ① (« la dette ne grandit pas ») a
+ *  fait son travail : elle a rougi sur DOUZE phrases neuves. Le constructeur
+ *  en a payé TROIS sur place, en réutilisant des motifs déjà traduits plutôt
+ *  qu'en inventant les siens — « Diese Menge ist nicht im Lager verfügbar »
+ *  pour le plafond du Lager, « Rückgabemenge ist höher als die noch
+ *  zugeordnete Menge » pour celui du retour, « Der Grund der Aufhebung ist
+ *  Pflicht » pour le motif de la levée. Restent NEUF phrases qui disent une
+ *  chose que le module n'avait jamais eu à dire.
+ *
+ *  QUI PAIE : `src/i18n.js` / `src/i18n.auto.js` ne sont pas la propriété du
+ *  constructeur — les neuf partent en `i18n_manquant` avec leurs cinq
+ *  traductions. La promesse ② tient toujours : le jour où la session les
+ *  pose, ce banc EXIGE qu'elles sortent de cette liste. */
+  // 04.09.2026 (12 h 50, session) : la dette est PAYEE — les neuf phrases ont leurs cinq langues (ronde ABC). La liste reste, vide.
+  const DETTE_SANS_UEBERSETZUNG = [];
 
 /** Les VINGT-DEUX phrases payees le 03.09 a 16 h — nommees, pesees ci-dessous. */
 const BEZAHLT_16H = [
@@ -139,8 +162,22 @@ describe("R11 · A8 — les six langues du magasin", () => {
     expect(tot, "une ligne de dette qui ne correspond a aucun code est un faux plafond")
       .toEqual([]);
     // 03.09 (15 h 30) : 38 mesurees a 15 h, 16 payees, 22 restantes.
-    // 03.09 (16 h) : les 22 payees — la dette est vide.
-    expect(DETTE_SANS_UEBERSETZUNG, "la dette restante apres la pose de 16 h").toHaveLength(0);
+    // 03.09 (16 h) : les 22 payees — la dette etait vide.
+    // 04.09 (constructeur B) : la maison a ouvert quatre portes d'ARGENT dans
+    // ce module (Menge corrigee, Annahme corrigee, Storno leve, Verlust /
+    // Schaden) plus l'Ausgabe planifiee. Chacune refuse en NOMMANT pourquoi :
+    // douze phrases neuves, dont TROIS payees sur place par reutilisation d'un
+    // motif deja traduit. NEUF restent, listees une par une plus haut avec
+    // leur motif ecrit, et parties en `i18n_manquant`.
+    //
+    // LE CHIFFRE ZERO N'ETAIT PAS LA REGLE — c'etait la mesure du 03.09 a
+    // 16 h. La regle, c'est que la dette soit NOMMEE et qu'elle ne grandisse
+    // pas en silence : le compte exact la garde tout autant, et une dixieme
+    // phrase non nommee rougit toujours (promesse ①, juste au-dessus).
+    // 04.09 (12 h 50, session) : les neuf motifs ont recu leurs cinq langues — la dette est PAYEE, le compte exact
+    // la garde toujours (une dixieme phrase non nommee rougit par la promesse ①).
+    expect(DETTE_SANS_UEBERSETZUNG, "la dette du 04.09 est payee")
+      .toHaveLength(0);
     // Et les vingt-deux payees sont bien des LITTERAUX du module, pas des
     // phrases assemblees : `sichtbareSaetze()` ne lit que des chaines entre
     // guillemets doubles, ou une interpolation `${…}` ne peut pas entrer.

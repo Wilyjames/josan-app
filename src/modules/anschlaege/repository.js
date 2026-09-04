@@ -103,7 +103,14 @@ const _anschlaegeRepositoryRoh = {
     const alte = (store && store.items) || [];
     const alt = alte.find((a) => a && a.id === id) || null;
     if (!alt) throw new Error("Anschlag nicht gefunden");
-    if (!clean(titel) && !clean(text)) throw new Error("Bitte Titel oder Text eingeben");
+    // 04.09.2026 — ronde ABC : « NE PAS VIDER » n'est pas « NE PAS TOUCHER ».
+    // Cette garde tirait aussi quand titre et texte n'étaient pas FOURNIS :
+    // corriger la seule Zielgruppe — le geste que l'écran ✎ ouvre depuis
+    // aujourd'hui — était donc refusé par « Bitte Titel oder Text eingeben »,
+    // un message qui ne parlait de rien. Elle ne juge plus que ce que
+    // l'appelant a réellement posé sur la table.
+    const beruehrt = titel !== undefined || text !== undefined;
+    if (beruehrt && !clean(titel) && !clean(text)) throw new Error("Bitte Titel oder Text eingeben");
     const neu = {
       ...alt,
       titel: titel === undefined ? alt.titel : clean(titel) || alt.titel,

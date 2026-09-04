@@ -16,6 +16,7 @@ const LEER = {
   urlaubKonto: {}, maFunktionen: {}, medizinischZugriffe: [],
   psaArtikel: [], psaBestellungen: [],
   schulungenPapierkorb: [], kostenPapierkorb: [],
+  dokumentTypenPapierkorb: [], psaArtikelPapierkorb: [], psaBestellungenPapierkorb: [],
 };
 
 export function useVerwaltung() {
@@ -48,13 +49,20 @@ export function useVerwaltung() {
       // cérémonie en plus : les deux listes sortent du magasin comme les autres.
       schulungenPapierkorb: daten.schulungenPapierkorb || [],
       kostenPapierkorb: daten.kostenPapierkorb || [],
+      // 04.09.2026, ronde ABC — les trois corbeilles neuves (Dokumenttyp,
+      // PSA-Artikel, PSA-Bestellung). Même leçon qu'au-dessus : une corbeille
+      // qu'aucun écran ne lit est une perte avec une cérémonie en plus.
+      dokumentTypenPapierkorb: daten.dokumentTypenPapierkorb || [],
+      psaArtikelPapierkorb: daten.psaArtikelPapierkorb || [],
+      psaBestellungenPapierkorb: daten.psaBestellungenPapierkorb || [],
       // 04.09.2026, ronde 7 — la marque « le report de l'année N a été
       // déclaré perdu ». L'écran ne pouvait pas la lire, donc pas la démentir.
       uebertragVerfallGebucht: daten.uebertragVerfallGebucht || {},
       urlaubVorlage: daten.urlaubVorlage || null,
       refresh,
       dokumentTypSpeichern: aktion((a) => verwaltungRepository.dokumentTypSpeichern(a)),
-      dokumentTypLoeschen: aktion((a, b) => verwaltungRepository.dokumentTypLoeschen(a, b)),
+      dokumentTypLoeschen: aktion((a, b, g) => verwaltungRepository.dokumentTypLoeschen(a, b, g)),
+      dokumentTypWiederherstellen: aktion((a) => verwaltungRepository.dokumentTypWiederherstellen(a)),
       // 04.09.2026 — LE BOUTON EXISTAIT, LA PORTE EXISTAIT, LE HOOK NE LES
       // PRÉSENTAIT PAS L'UN À L'AUTRE (audit SZENARIEN, « fonctions sans
       // écran » n°176, verdict PARTIEL).
@@ -107,10 +115,12 @@ export function useVerwaltung() {
       kostenWiederherstellen: aktion((a) => verwaltungRepository.kostenWiederherstellen(a)),
       funktionenSetzen: aktion((maId, fn) => verwaltungRepository.funktionenSetzen(maId, fn)),
       psaArtikelSpeichern: aktion((a) => verwaltungRepository.psaArtikelSpeichern(a)),
-      psaArtikelLoeschen: aktion((a) => verwaltungRepository.psaArtikelLoeschen(a)),
+      psaArtikelLoeschen: aktion((a, opts) => verwaltungRepository.psaArtikelLoeschen(a, opts)),
+      psaArtikelWiederherstellen: aktion((a) => verwaltungRepository.psaArtikelWiederherstellen(a)),
       psaBestellungSpeichern: aktion((b) => verwaltungRepository.psaBestellungSpeichern(b)),
       psaBestellungLiefern: aktion((id) => verwaltungRepository.psaBestellungLiefern(id)),
-      psaBestellungLoeschen: aktion((id) => verwaltungRepository.psaBestellungLoeschen(id)),
+      psaBestellungLoeschen: aktion((id, opts) => verwaltungRepository.psaBestellungLoeschen(id, opts)),
+      psaBestellungWiederherstellen: aktion((a) => verwaltungRepository.psaBestellungWiederherstellen(a)),
       psaLieferungStornieren: aktion((a) => verwaltungRepository.psaLieferungStornieren(a)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps

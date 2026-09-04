@@ -58,6 +58,18 @@ export function useMaterial() {
       vorschlagEntscheiden: aktion((a) => materialRepository.vorschlagEntscheiden(a)),
       rueckgabeEinreichen: aktion((a) => materialRepository.rueckgabeEinreichen(a)),
       rueckgabeEntscheiden: aktion((a) => materialRepository.rueckgabeEntscheiden(a)),
+      // 04.09.2026, R7 — la révision de la décision de Rückgabe. Elle vivait
+      // au repository et à l'écran, jamais dans le hook : le bouton
+      // « Entscheidung ändern » appelait donc `undefined` en vrai.
+      rueckgabeNeuEntscheiden: aktion((a) => materialRepository.rueckgabeNeuEntscheiden(a)),
+      // 04.09.2026, constructeur B — les quatre portes de l'ARGENT.
+      bewegungMengeKorrigieren: aktion((id, menge, grund, wer, opt) =>
+        materialRepository.bewegungMengeKorrigieren(id, menge, grund, wer, opt)),
+      annahmeKorrigieren: aktion((bewegungId, daten, wer, opt) =>
+        materialRepository.annahmeKorrigieren(bewegungId, daten, wer, opt)),
+      stornoAufheben: aktion((id, grund, wer, opt) =>
+        materialRepository.stornoAufheben(id, grund, wer, opt)),
+      verlustBuchen: aktion((a) => materialRepository.verlustBuchen(a)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q.data, q.isLoading]);

@@ -35,6 +35,8 @@ const EMETTEUR_POSITION = {
   pauseJournal: 0,
   spur: 1,        // spur(clé, aktion, ref)
   pauseSpur: 1,   // pauseSpur(clé, aktion, ref)
+  kaskadeVerweigern: 0, // 04.09 (ronde ABC) : baustelleCascade.js — kaskadeVerweigern(aktion, …)
+  freigabeSpur: 0,      // 04.09 (ronde ABC) : lohn/repository.js — freigabeSpur(aktion, rec, extra)
 };
 
 /** Les commentaires portent des mots comme « journal (`grund`) » : on les

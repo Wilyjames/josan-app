@@ -44,6 +44,11 @@ export function useSonstigeAntraege() {
       antragBearbeiten: aktion((a) => sonstigeAntraegeRepository.antragBearbeiten(a)),
       antragLoeschen: aktion((a) => sonstigeAntraegeRepository.antragLoeschen(a)),
       checkinBuchen: aktion((a) => sonstigeAntraegeRepository.checkinBuchen(a)),
+      // 04.09.2026 — LA CORRECTION D'UN POINTAGE. L'heure du clic n'est pas
+      // toujours l'heure d'arrivée, et le retard descendait dans la NOTE du
+      // Mitarbeiter sans aucun chemin de retour. Motif obligatoire, rôle et
+      // mois clos jugés au magasin — l'écran ne fait que porter le geste.
+      checkinKorrigieren: aktion((a) => sonstigeAntraegeRepository.checkinKorrigieren(a)),
       // 11.08 — les deux gestes du Schichttausch : la zusage du collègue, et
       // l'inscription au plan par l'Einsatzleitung.
       tauschKollegeAntwort: aktion((a) => sonstigeAntraegeRepository.tauschKollegeAntwort(a)),

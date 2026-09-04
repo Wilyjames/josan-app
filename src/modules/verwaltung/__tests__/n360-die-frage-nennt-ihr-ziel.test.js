@@ -24,13 +24,25 @@ import { readFileSync } from "node:fs";
 
 const SRC = readFileSync(new URL("../components/VerwaltungBereich.jsx", import.meta.url), "utf8");
 
+//  04.09.2026, ronde ABC — TROIS TITRES ONT CHANGÉ, LA RÈGLE N'A PAS BOUGÉ.
+//  La doctrine du 04.09 (« une suppression = corbeille + MOTIF ») a réécrit
+//  les libellés de trois boîtes de ce fichier : le PSA-Artikel, la Bestellung
+//  et le Dokumenttyp demandent désormais leur motif dans le titre même
+//  (« … entfernen — warum? (Pflicht) »). L'invariant n°360, lui, est
+//  inchangé et reste exigé mot pour mot : chaque boîte destructive porte un
+//  `text:` construit sur SA cible. Les nouveaux titres entrent donc dans la
+//  liste, et le filet de famille les compte — on ne relâche rien, on suit le
+//  libellé. Le Dokumenttyp, qui nommait déjà sa cible, est nommé ici à son
+//  tour : il a maintenant un motif, il mérite sa ligne.
+
 // [titre de la boîte, morceau du text qui prouve que la cible est nommée]
 const BOITES = [
   ["Dokument wirklich entfernen?", "d.typName, ma.name"],
   ["Schulung wirklich entfernen?", "sch.thema, sch.maName"],
   ["Kostenposition wirklich entfernen?", "kp.bezeichnung"],
-  ["PSA-Artikel wirklich entfernen?", "art.name, art.groesse"],
-  ["Bestellung wirklich entfernen?", "bst.artikelName"],
+  ["PSA-Artikel entfernen — warum? (Pflicht)", "art.name, art.groesse"],
+  ["Bestellung entfernen — warum? (Pflicht)", "bst.artikelName"],
+  ["Dokumenttyp löschen — warum? (Pflicht)", "t.name"],
 ];
 
 describe("n°360 · chaque boîte destructive dit sur quoi elle porte", () => {
@@ -45,9 +57,12 @@ describe("n°360 · chaque boîte destructive dit sur quoi elle porte", () => {
   }
 
   it("aucune frage destructive de ce fichier ne reste muette (le filet de la famille)", () => {
-    // Toute frage dont le titre contient « wirklich entfernen? » ou
-    // « löschen? » doit porter un text: dans les 400 caractères suivants.
-    const motif = /titel: tt\("[^"]*(wirklich entfernen\?|löschen\?)"\)/g;
+    // Toute frage dont le titre PARLE de retirer ou de supprimer doit porter
+    // un text: dans les 400 caractères suivants. 04.09.2026 : le motif ne
+    // s'arrête plus au point d'interrogation final — les titres du 04.09
+    // continuent après (« … entfernen — warum? (Pflicht) »), et un filet qui
+    // ne les voit pas laisserait passer exactement les boîtes neuves.
+    const motif = /titel: tt\("[^"]*(entfernen|löschen)[^"]*"\)/g;
     let m, n = 0;
     while ((m = motif.exec(SRC))) {
       n += 1;

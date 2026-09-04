@@ -275,6 +275,27 @@ export function useLnManagement(data, week, wi, opts = {}) {
       return r;
     };
 
+    // ============================================================
+    //  04.09.2026 — S77 : DÉCOUPLER, quand la Baustelle a disparu.
+    //  Comme la reprise ci-dessus, le haken tombe (`setHaken(e,"ln",false)`) —
+    //  sinon le plan continuerait d'affirmer qu'un Nachweis couvre un jour qui
+    //  n'existe plus. Ce qui change, c'est le TON : personne n'est en faute,
+    //  le Sakra est informé, pas sommé.
+    // ============================================================
+    const entkoppeln = async (e, grund, rolle = null, schreibRechte = null) => {
+      const ziel = e.sakra || (e.rec && e.rec.wer) || e.team[0];
+      const r = await lnManagementRepository.entkoppeln({
+        key: e.key, rec: e.rec, grund, akteur: ref.current.akteur, rolle, schreibRechte,
+        monat: e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null,
+        baustelle: e.title, wer: ziel, maId: sakraId(ziel), sprache: sakraSprache(ziel),
+      });
+      setHaken(e, "ln", false);
+      sync(r.ln);
+      verlaufQ.refetch();
+      toast && toast(tt("Baustelle entfallen — Nachweis wird neu zugeordnet"));
+      return r;
+    };
+
     const ablehnen = async (e, grundId, note) => {
       // Émission centralisée dans le repository (refus + escalade) : un seul
       // endroit émet, sinon un même refus produit deux cloches. La langue et
@@ -827,7 +848,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       tankbelegZuordnen, tankbelegAufheben, tankbelegZeitraumZuordnen, tankbelegAnrZuordnen,
       verlauf: verlaufQ.data || [],
       laedt: verlaufQ.isLoading,
-      akzeptieren, akzeptanzZurueck, ablehnen, neuZuordnen, alsErhalten, reSetzen,
+      akzeptieren, akzeptanzZurueck, entkoppeln, ablehnen, neuZuordnen, alsErhalten, reSetzen,
       sakraAnschreiben, anmahnen, dateiLoeschen, dateiWiederherstellen, tankbelegDateiLoeschen,
       // Rechnung
       rechnung: abgleich,

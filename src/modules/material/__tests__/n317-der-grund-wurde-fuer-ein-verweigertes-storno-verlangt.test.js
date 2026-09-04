@@ -270,8 +270,8 @@ describe("n°317 · ÉCRAN — le refus est écrit AVANT la boîte, et le bouton
     // La branche (b) de la l.178 a été écartée : si elle avait été prise, on
     // trouverait `rueck`/`stand` dans la condition de rendu. La condition
     // reste celle des droits et de l'état de la ligne — rien de quantitatif.
-    expect(VERFOLGUNG).toContain('{admin && b.typ === "ausgabe" && !b.storniert &&');
-    expect(VERFOLGUNG).not.toMatch(/admin && b\.typ === "ausgabe" && !b\.storniert && [^\n]*jeBaustelle/);
+    expect(VERFOLGUNG).toContain('{(admin || darfStorno) && b.typ === "ausgabe" && !b.storniert &&');
+    expect(VERFOLGUNG).not.toMatch(/\(admin \|\| darfStorno\) && b\.typ === "ausgabe" && !b\.storniert && [^\n]*jeBaustelle/);
     // Et le Fehlschlag garde le masque que le n°311 lui a donné : le garde
     // neuf s'AJOUTE, il ne remplace pas.
     expect(VERFOLGUNG).toContain("{uebergabeNochUnterwegs(b, bewegungen) &&");

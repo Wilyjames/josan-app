@@ -99,7 +99,9 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
       {seg === "zuordnungen" &&
         <UnterkunftZuordnungen unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}
           baustellen={baustellen} baustellenAdr={baustellenAdr} planEintraege={planEintraege}
-          regeln={regeln} toast={toast} akteur={akteur} />}
+          /* 04.09.2026, ronde ABC : la vue « beendete » et sa réouverture
+             lisent la même matrice que les deux autres écrans. */
+          regeln={regeln} toast={toast} akteur={akteur} drole={drole} />}
       {seg === "vertraege" &&
         <UnterkunftVertraege unterkuenfte={unterkuenfte} vertraege={vertraege}
           zahlungen={zahlungen} regeln={regeln} toast={toast} akteur={akteur}

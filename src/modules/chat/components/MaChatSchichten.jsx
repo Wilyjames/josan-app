@@ -8,7 +8,7 @@
 //  clôturé (passé) est archivé → lecture seule.
 // ============================================================
 import { useState, useCallback, useEffect, useRef, useMemo } from "react";
-import { useMaBaustellen, useKonversation, useSchichtUnread } from "../hooks.js";
+import { useMaBaustellen, useMaSchichten, useKonversation, useSchichtUnread } from "../hooks.js";
 import { chatRepository } from "../repository.js";
 // 03.09.2026 — R16, vague de rejeu : la clé d'envoi (garde morte de Q31) et
 // la lecture du verdict rendu par le repository (Q30) vivent en PUR, l.264 sq.
@@ -43,6 +43,30 @@ function Initialen({ name, size = 24 }) {
 //  Ouvrir un fil PRIVÉ écrivait pire : `direktOeffnen` CRÉE la conversation.
 export default function MaChatSchichten({ data, name, me, tt = (s) => s, nurLesen = false }) {
   const schichten = useMaBaustellen(data, name);
+  // ============================================================
+  //  04.09.2026 — ronde ABC · `useMaSchichten` AVAIT UNE PORTE ET AUCUN
+  //  APPELANT (liste B : « brancher ou retirer — décide et prouve »).
+  //
+  //  DÉCISION : ON LA BRANCHE. Le fil est groupé PAR BAUSTELLE depuis le
+  //  19.07 (« un chat par Baustelle », toutes les journées ensemble) et la
+  //  carte ne disait plus QUELS JOURS il couvre : « 07.09. – 11.09. · 3 Tage »
+  //  laisse deviner lesquels des cinq — et c'est précisément la question d'un
+  //  homme qui regarde son téléphone la veille. `maSchichten` rend exactement
+  //  cette liste plate (un objet par semaine × block × jour, avec son
+  //  Wochentag, son horaire et sa fonction) ; la retirer aurait coûté cette
+  //  information, la brancher ne coûte rien — c'est un `useMemo` sur `data`,
+  //  déjà calculé, et elle n'ouvre AUCUNE porte d'écriture.
+  // ============================================================
+  const alleSchichten = useMaSchichten(data, name);
+  const tageJeFaden = useMemo(() => {
+    const m = new Map();
+    for (const s of alleSchichten) {
+      const k = `${s.weekTag}|${s.block}`;
+      if (!m.has(k)) m.set(k, []);
+      m.get(k).push(s);
+    }
+    return m;
+  }, [alleSchichten]);
   const michId = (me && me.id) || null;
   const konvIds = useMemo(() => schichten.map((s) => s.id), [schichten]);
   const unread = useSchichtUnread(konvIds, michId);
@@ -137,6 +161,15 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s, nurLese
                   </div>
                   <div className="csk-meta">
                     {s.zeitraumLabel}{s.anzahlTage > 1 ? " · " + s.anzahlTage + " " + tt("Tage") : ""}{s.uhrzeit ? " · " + s.uhrzeit : ""}
+                  </div>
+                  {/* 04.09.2026 — ronde ABC : QUELS jours, nommément
+                      (`useMaSchichten`, branchée plus haut). */}
+                  <div className="chat-tage-liste">
+                    {(tageJeFaden.get(`${s.weekTag}|${s.block}`) || []).map((t) => (
+                      <span key={t.id} className="wchip" title={t.funktion || ""}>
+                        {t.wochentag}{t.uhrzeit ? " · " + t.uhrzeit : ""}
+                      </span>
+                    ))}
                   </div>
                   <div className="csk-team">
                     {s.teamOhneMich.length

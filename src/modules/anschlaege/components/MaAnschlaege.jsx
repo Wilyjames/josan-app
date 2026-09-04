@@ -10,6 +10,13 @@ import { frage } from "../../../lib/frage.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { useAnschlaege } from "../hooks.js";
 
+//  Même écriture de date que côté Disposition (SchwarzesBrett.jsx l.23) —
+//  une seule façon de lire un jour dans la maison.
+function revDatum(iso) {
+  const [y, m, d] = String(iso || "").split("-");
+  return d && m ? `${d}.${m}.${y}` : iso;
+}
+
 //  `quittiert` (n°302) — « gelesen & verstanden ✓ » est une SIGNATURE :
 //  elle dit que cette personne a lu et compris. Dans la vue empruntée elle
 //  serait signée par quelqu'un d'autre ; le bouton ne se monte donc pas, et
@@ -47,10 +54,39 @@ export default function MaAnschlaege({ me, istSakra = false, toast, quittiert = 
       <div className="ma-an-head">📌 {tt("Schwarzes Brett")}{an.ungelesen > 0 && <span className="wchip red">{an.ungelesen} {tt("neu")}</span>}</div>
       {an.liste.map((a) => {
         const gelesen = an.hatGelesen(a.id);
+        // La date de MA signature, pour ne dire « après ta confirmation » que
+        // quand c'est vrai (deux ISO se comparent comme deux chaînes).
+        const signiertAm = ((an.lesungen || {})[a.id] || {})[an.leserId] || null;
+        const nachSignatur = !!(signiertAm && a.geaendertAm
+          && String(a.geaendertAm) > String(signiertAm));
         return (
           <div key={a.id} className={"ma-an-item" + (gelesen ? "" : " ungelesen")}>
             <div className="ma-an-titel">{a.titel}</div>
             <div className="ma-an-text">{a.text}</div>
+            {/* ============================================================
+                04.09.2026 — ronde ABC · « ✎ GEÄNDERT AM … » CÔTÉ MITARBEITER
+                (liste B).
+                La marque existait DEPUIS LE 04.09 côté Disposition
+                (SchwarzesBrett.jsx ~l.202) et manquait exactement là où elle
+                compte : chez celui qui a signé. Un homme qui a coché
+                « gelesen & verstanden » sur « Betriebsversammlung am
+                Freitag » lisait « … am Samstag » sans qu'une ligne lui dise
+                que le texte avait bougé APRÈS sa signature — et sa signature,
+                elle, était toujours là. Le motif est affiché : c'est lui qui
+                répond à la seule question qui vaille, « qu'est-ce qui a
+                changé, et pourquoi ».
+                ============================================================ */}
+            {a.geaendertAm && (
+              <div className="fns an-geaendert">✎ {tt("Geändert am")} {revDatum(String(a.geaendertAm).slice(0, 10))}
+                {a.geaendertVon ? " · " + a.geaendertVon : ""}
+                {a.geaendertGrund ? " · " + a.geaendertGrund : ""}
+                {/* Le texte a-t-il bougé APRÈS ma signature ? La marque le dit
+                    sans une phrase neuve (qui serait sans ses cinq traductions,
+                    banc A8) : l'avis redevient « ungelesen » à l'œil, comme
+                    tout ce qu'on n'a pas encore lu. */}
+                {nachSignatur && <span className="wchip red">✎</span>}
+              </div>
+            )}
             {a.dateiName && <button className="linkbtn" onClick={() => oeffnen(a)}>📎 {a.dateiName}</button>}
             <div className="ma-an-f">
               <span className="fns">{a.von}</span>

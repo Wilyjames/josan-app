@@ -90,14 +90,26 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
   //  l'annonce `geaendertAm` : personne ne croira avoir signé le texte
   //  d'après. Le motif est Pflicht — même verrou que partout depuis le 04.09.
   // ============================================================
-  const [bearb, setBearb] = useState(null);   // { id, titel, text, gueltigBis, grund }
+  //  04.09.2026 — ronde ABC · ✎ CHANGE AUSSI LA ZIELGRUPPE (liste B).
+  //  Le panneau corrigeait le titre, le texte et la date, et laissait la
+  //  CIBLE gravée : un avis parti à « alle » au lieu de « sakra » ne pouvait
+  //  se restreindre que par ✕ + republication — c'est-à-dire en jetant les
+  //  accusés de lecture déjà donnés, exactement le tort que ✎ répare.
+  //  LES SIGNATURES DE CEUX QUI SORTENT DE LA CIBLE SONT GARDÉES : la porte
+  //  ne touche pas d'un octet à `state:anschlag_lesungen` (repository.js), et
+  //  la marque `geaendertAm` dit à tous que le texte a bougé. Une signature
+  //  DATE UN FAIT — cet homme a lu cet avis ce jour-là ; le retirer parce que
+  //  la cible a changé effacerait une preuve vraie.
+  const [bearb, setBearb] = useState(null);   // { id, titel, text, zielgruppe, gueltigBis, grund }
   const bearbeitenStarten = (a) => setBearb({ id: a.id, titel: a.titel || "", text: a.text || "",
+    zielgruppe: Array.isArray(a.zielgruppe) ? (a.zielgruppe[0] || "alle") : (a.zielgruppe || "alle"),
     gueltigBis: a.gueltigBis || "", grund: "" });
   const bearbeitenSpeichern = async () => {
     if (!bearb || !bearb.grund.trim()) { toast && toast(tt("Grund ist Pflicht"), "warn"); return; }
     try {
       await an.aendern(bearb.id,
-        { titel: bearb.titel, text: bearb.text, gueltigBis: bearb.gueltigBis || null },
+        { titel: bearb.titel, text: bearb.text, zielgruppe: bearb.zielgruppe,
+          gueltigBis: bearb.gueltigBis || null },
         bearb.grund);
       setBearb(null);
       toast && toast("✎ " + tt("Anschlag geändert — Unterschriften bleiben"));
@@ -211,6 +223,14 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                         <textarea className="inp" rows={3} value={bearb.text} placeholder={tt("Text der Ankündigung …")}
                           onChange={(e) => setBearb({ ...bearb, text: e.target.value })} />
                         <div className="an-form-row">
+                          {/* Le MÊME <select> que la création (l.97) : une
+                              seule liste de Zielgruppen, jamais deux. */}
+                          <label className="an-lbl">{tt("Zielgruppe")}
+                            <select className="inp" value={bearb.zielgruppe}
+                              onChange={(e) => setBearb({ ...bearb, zielgruppe: e.target.value })}>
+                              {ZIELGRUPPEN.map((z) => <option key={z.id} value={z.id}>{tt(z.label)}</option>)}
+                            </select>
+                          </label>
                           <label className="an-lbl">{tt("Gültig bis")}
                             <input className="inp" type="date" value={bearb.gueltigBis || ""}
                               onChange={(e) => setBearb({ ...bearb, gueltigBis: e.target.value })} />
@@ -223,6 +243,11 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                             title={bearb.grund.trim() ? "" : tt("Grund ist Pflicht")}
                             onClick={bearbeitenSpeichern}>{tt("Änderung speichern")}</button>
                         </div>
+                        {/* Le mot existe DÉJÀ à l'écran et il couvre exactement
+                            le cas neuf : changer la Zielgruppe ne retire aucune
+                            signature — une signature date un fait. Aucune phrase
+                            allemande neuve n'entre ici (elle serait sans ses cinq
+                            traductions ; banc A8). */}
                         <div className="fns">{tt("Die Lesebestätigungen bleiben erhalten.")}</div>
                       </div>
                     )}

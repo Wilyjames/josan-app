@@ -19,6 +19,9 @@ import { fahrzeugNutzungssperre } from "../fuhrpark/logic.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 
 export const FAHRG_KEY = "state:fahrgemeinschaft";
+// 04.09.2026, constructeur B — la CORBEILLE de la Fahrt supprimée (règle du
+// 04.09 : jamais un filter sec sur une pièce qui porte une preuve).
+export const FAHRG_PAPIERKORB_KEY = "state:fahrgemeinschaft_papierkorb";
 export const FAHRG_QK = ["fahrgemeinschaft"];
 
 const rid = () =>
@@ -158,6 +161,28 @@ const _roh = {
     const alt = await _roh.liste();
     const f = alt.find((x) => x.id === id);
     if (!f) return false;
+    // ============================================================
+    //  04.09.2026, constructeur B — LA CORBEILLE DE LA FAHRT (liste B).
+    //
+    //  RÈGLE DU 04.09 (Wilfrid) : « une suppression = corbeille
+    //  (geloescht:true / deletedAt) + Papierkorb + wiederherstellen, jamais
+    //  un filter sec sur une pièce qui porte de l'argent ou une preuve ».
+    //  Une Fahrt EST une preuve : elle nomme un conducteur, des passagers,
+    //  un véhicule et un jour — c'est elle qui justifie l'économie comptée
+    //  par la Statistik et qui dit qui était dans quelle voiture le jour
+    //  d'un accident. Elle partait dans un `filter` sec.
+    //
+    //  Modèle : `dateien/repository.js` (FOTOS_PAPIERKORB_KEY) — la pièce
+    //  garde son contenu, plus `geloescht`, `deletedAt`, l'auteur et le motif.
+    // ============================================================
+    try {
+      const korb = await sGet(FAHRG_PAPIERKORB_KEY, []);
+      await sSet(FAHRG_PAPIERKORB_KEY, [
+        ...(Array.isArray(korb) ? korb.filter((x) => x && x.id !== id) : []),
+        { ...f, geloescht: true, deletedAt: new Date().toISOString(),
+          geloeschtVon: akteur || null, geloeschtGrund: grund || null },
+      ]);
+    } catch (e) { console.warn("[fahrgemeinschaft] Papierkorb", e); }
     await sSet(FAHRG_KEY, { fahrten: alt.filter((x) => x.id !== id) });
     // « La suppression est la seule action du module dont la trace n'ancre
     // aucune Fahrt (`ref` absent) » — 02.09.2026, agents. `ref` est l'ancre
@@ -217,9 +242,51 @@ const _roh = {
     invalidiere();
     return neu;
   },
+
+  /** La corbeille — lecture pure, le plus récent d'abord. */
+  async papierkorb() {
+    const korb = await sGet(FAHRG_PAPIERKORB_KEY, []);
+    return (Array.isArray(korb) ? korb : [])
+      .slice().sort((a, b) => String(b.deletedAt || "").localeCompare(String(a.deletedAt || "")));
+  },
+
+  /** 04.09.2026, constructeur B — LE RETOUR DE LA FAHRT SUPPRIMÉE.
+   *
+   *  La Fahrt revient TELLE QU'ELLE ÉTAIT — conducteur, passagers, véhicule
+   *  et jour compris : c'est une pièce, pas un brouillon. Les marques de la
+   *  corbeille (`geloescht`, `deletedAt`, l'auteur, le motif) restent DANS
+   *  la corbeille et ne remontent pas sur la Fahrt.
+   *
+   *  Un jour dont le mois est CLOS ne se ressuscite pas en silence : la
+   *  Statistik a compté ce mois-là sans cette Fahrt, la remettre changerait
+   *  l'économie d'un mois payé. */
+  async wiederherstellen(id, akteur, grund) {
+    const korb = await sGet(FAHRG_PAPIERKORB_KEY, []);
+    const weg = (Array.isArray(korb) ? korb : []).find((x) => x && x.id === id);
+    if (!weg) throw new Error("Diese Fahrt ist nicht im Papierkorb.");
+    const alt = await _roh.liste();
+    if (alt.some((x) => x.id === id)) throw new Error("Diese Fahrt existiert schon wieder.");
+    await monatSperrePruefen(weg.datum, "Fahrt wiederherstellen");
+    const { geloescht, deletedAt, geloeschtVon, geloeschtGrund, ...rein } = weg;
+    void geloescht; void deletedAt; void geloeschtVon; void geloeschtGrund;
+    const f = { ...rein,
+      wiederhergestelltVon: akteur || null, wiederhergestelltGrund: clean(grund) || null,
+      wiederhergestelltTs: new Date().toISOString() };
+    await sSet(FAHRG_KEY, { fahrten: [...alt, f] });
+    await sSet(FAHRG_PAPIERKORB_KEY, (Array.isArray(korb) ? korb : []).filter((x) => x && x.id !== id));
+    await logEreignis({ domaene: "fahrgemeinschaft", aktion: "fahrt_wiederhergestellt",
+      akteur, ref: id, grund: clean(grund) || null,
+      vorher: "gelöscht", nachher: "aktiv",
+      details: { datum: f.datum, ziel: f.zielOrt || f.baustelle, fahrer: f.fahrerName,
+        mitfahrer: (f.mitfahrer || []).length,
+        geloeschtVon: weg.geloeschtVon || null, geloeschtAm: weg.deletedAt || null } });
+    invalidiere();
+    return f;
+  },
 };
 
-export const fahrgemeinschaftRepository = seriellesRepository(FAHRG_KEY, _roh, { nurLesen: ["liste"] });
+export const fahrgemeinschaftRepository = seriellesRepository(FAHRG_KEY, _roh,
+  { nurLesen: ["liste", "papierkorb"] });
 
 // ============================================================
 //  Seed DÉMO (n°92 : la démo respecte TOUTES les fonctionnalités) —
@@ -636,6 +703,52 @@ const _fahrgemeinschaften = {
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "empfang_bestaetigt", akteur,
       ref: id, details: { wer: name || maId } });
     invalidiereAlles();
+    return neu;
+  },
+
+  /** ============================================================
+   *  04.09.2026, constructeur B — DIGNITÉ. « ICH KOMME » ÉTAIT TERMINAL
+   *  PAR PERSONNE (liste B du 04.09).
+   *
+   *  `empfangBestaetigen` écrit un horodatage par personne dans `empfangen`
+   *  et RIEN, nulle part, ne pouvait le retirer : un homme qui clique sur la
+   *  mauvaise carte — ou qui apprend le soir même qu'il ne peut pas venir —
+   *  restait annoncé comme présent dans la voiture d'un autre. L'Einsatz-
+   *  leitung comptait sur lui, le conducteur l'attendait au point de départ,
+   *  et personne n'avait un bouton pour dire le contraire.
+   *
+   *  ON N'EFFACE PAS L'HISTOIRE : la confirmation retirée est rangée dans
+   *  `empfangZurueckgezogen` (avec son horodatage d'origine, son motif et
+   *  son auteur) — la ligne dit qu'il avait dit oui, et pourquoi il s'est
+   *  repris. La règle du 04.09 : motif Pflicht, Verlauf avant → après,
+   *  cloche à l'équipage, verrou du mois clos.
+   *  ============================================================ */
+  async empfangZurueckziehen(id, { maId, name } = {}, grund, akteur) {
+    if (!clean(grund)) throw new Error("Grund ist Pflicht — eine Zusage wird nie stumm zurückgezogen.");
+    const alt = await _fahrgemeinschaften.liste();
+    const fg = alt.find((x) => x.id === id);
+    if (!fg) throw new Error("Fahrgemeinschaft nicht gefunden.");
+    const wer = maId || norm2(name);
+    if (!wer) throw new Error("Wer zieht zurück?");
+    const bisher = (fg.empfangen || {})[wer];
+    if (!bisher) throw new Error("Für diese Person liegt keine Zusage vor.");
+    await monatSperrePruefen(fg.datum, "Zusage zurückziehen");
+    const empfangen = { ...(fg.empfangen || {}) };
+    delete empfangen[wer];
+    const neu = { ...fg, empfangen,
+      empfangZurueckgezogen: { ...(fg.empfangZurueckgezogen || {}),
+        [wer]: { bestaetigtAm: bisher, ts: new Date().toISOString(),
+          grund: clean(grund), von: akteur || null, name: clean(name) || null } } };
+    await sSet(FAHRGN_KEY, { fahrgemeinschaften: alt.map((x) => (x.id === id ? neu : x)) });
+    await logEreignis({ domaene: "fahrgemeinschaft", aktion: "empfang_zurueckgezogen",
+      akteur, grund: clean(grund), ref: id,
+      vorher: `zugesagt am ${String(bisher).slice(0, 16).replace("T", " ")}`,
+      nachher: "keine Zusage",
+      details: { wer: name || maId, datum: fg.datum, baustelle: fg.baustelle } });
+    invalidiereAlles();
+    // L'équipage l'apprend : le conducteur n'attend plus quelqu'un qui ne vient pas.
+    await meldeTeilnehmer(neu, "fahrgemeinschaft_geaendert", "Zusage zurückgezogen",
+      `${clean(name) || wer} — ${clean(grund)}`);
     return neu;
   },
 

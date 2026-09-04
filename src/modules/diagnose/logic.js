@@ -140,3 +140,73 @@ export function synchroStatus({ mode = "lokal", demo = false, backend = "kv", le
       : backend === "dual" ? "KV + Tabellen (Doppelschreiben)" : "KV (app_state)",
   };
 }
+
+// ============================================================
+//  04.09.2026, ronde ABC — LES TROIS LECTURES SANS APPELANT (liste A, point 6).
+//
+//  Trois organes de la maison SAVENT dire ce qui ne va pas, et aucun ecran ne
+//  les interrogeait : `lib/sentinelle.js` (le journal des constats, dont la
+//  divergence au centime sur la paie), `lib/fileindex.js` (l'invariant du R21 :
+//  aucune ligne sans fichier, aucun fichier sans ligne) et la file d'attente
+//  de `lib/storage.js` (ce qui n'est pas parti, ce qui attend une confirmation,
+//  ce qui a ete jete au Papierkorb). Ce sont des LECTURES : elles ne corrigent
+//  rien, elles ne suppriment rien, elles n'ecrivent rien — le temoin n'est pas
+//  un acteur (sentinelle.js, en-tete). D'ou : aucune garde de role au-dela de
+//  l'ecran lui-meme (Diagnose = master), aucune ligne de Verlauf, aucune cloche.
+//  Ce qui suit est la part PURE de ces trois lectures, testable sans DOM.
+// ============================================================
+
+/** Les constats de la Sentinelle, ranges par nature, le plus recent d'abord.
+ *  `lohn_cent` (la divergence au centime sur la paie) est le seul qui compte
+ *  comme CRITIQUE : c'est de l'argent qui ne se recolle pas. `alle_gesperrt`
+ *  (plus personne de planifiable) est un avertissement — un etat d'exploitation
+ *  peut le produire ; `schreiben_beim_laden` en est un aussi (famille i). */
+export const KONSTAT_STUFE = { lohn_cent: STUFE.KRITISCH, alle_gesperrt: STUFE.WARN, schreiben_beim_laden: STUFE.WARN };
+
+export function konstateUebersicht(konstate) {
+  const liste = (Array.isArray(konstate) ? konstate : []).filter((k) => k && k.art);
+  const nachArt = {};
+  for (const k of liste) nachArt[k.art] = (nachArt[k.art] || 0) + 1;
+  const neueste = liste.slice().sort((a, b) => String(b.am || "").localeCompare(String(a.am || "")));
+  const stufe = schlimmsteStufe(liste.map((k) => KONSTAT_STUFE[k.art] || STUFE.WARN));
+  // La somme des ecarts de paie — le chiffre que Wilfrid demande en premier.
+  const centSumme = Math.round(liste.filter((k) => k.art === "lohn_cent")
+    .reduce((s, k) => s + Math.abs(+k.diff || 0), 0) * 100) / 100;
+  return { gesamt: liste.length, nachArt, neueste, stufe, centSumme,
+    lohnCent: liste.filter((k) => k.art === "lohn_cent").length };
+}
+
+/** L'AUTRE SENS de l'invariant R21, mesurable depuis un ecran : un binaire
+ *  `file:<id>` que PLUS AUCUN magasin ne nomme. `schnappschuss` = { cle → JSON
+ *  brut } (celui que la Diagnose prend deja pour le Speicher). On ne regarde
+ *  ni le blob lui-meme, ni l'index — sinon tout id serait « revendique » par
+ *  la ligne qui le porte. Aucune suppression : un orphelin se CONSTATE
+ *  (fileindex.js `verwaisteDateien`), il se purge sur decision. */
+export function verwaisteAusSchnappschuss(indexIds, schnappschuss) {
+  const ids = [...new Set((indexIds || []).map((x) => String(x || "")).filter(Boolean))];
+  const texte = Object.entries(schnappschuss || {})
+    .filter(([k]) => !String(k).startsWith("file:") && !String(k).endsWith("state:fileindex"))
+    .map(([, v]) => String(v == null ? "" : v));
+  const verwaist = ids.filter((id) => !texte.some((t) => t.includes(id)));
+  return { alle: ids.length, verwaist,
+    text: verwaist.length ? `${verwaist.length} verwaiste Datei(en)` : "keine verwaisten Dateien",
+    stufe: verwaist.length ? STUFE.WARN : STUFE.OK };
+}
+
+/** L'etat de la file d'attente, dit en une carte. `wartend` = ce qui attend
+ *  d'etre envoye, `fremd` = ce qui appartient a un AUTRE compte (garé, jamais
+ *  envoye), `verworfen` = le Papierkorb de la file. Ce qui attend une
+ *  CONFIRMATION (`wartetAufBestaetigung`) ne repart pas tout seul : c'est le
+ *  seul etat qui merite le rouge, parce qu'il attend quelqu'un. */
+export function warteschlangeUebersicht({ wartend = [], fremd = [], verworfen = [] } = {}) {
+  const w = Array.isArray(wartend) ? wartend : [];
+  const bestaetigung = w.filter((e) => e && e.wartetAufBestaetigung);
+  const nurSpeicher = w.filter((e) => e && e.nurImSpeicher);
+  const fremdAnzahl = (Array.isArray(fremd) ? fremd : []).reduce((s, f) => s + (+(f && f.anzahl) || 0), 0);
+  const stufe = bestaetigung.length ? STUFE.KRITISCH
+    : (w.length || nurSpeicher.length) ? STUFE.WARN : STUFE.OK;
+  return { wartend: w.length, bestaetigung: bestaetigung.length, nurImSpeicher: nurSpeicher.length,
+    fremdKonten: (Array.isArray(fremd) ? fremd : []).length, fremdAnzahl,
+    verworfen: (Array.isArray(verworfen) ? verworfen : []).length, stufe,
+    text: w.length ? `${w.length} Schreibung(en) warten` : "Warteschlange leer" };
+}
