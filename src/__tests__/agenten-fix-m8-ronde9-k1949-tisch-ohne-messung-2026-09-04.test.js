@@ -108,7 +108,10 @@ describe("K-1949 · m8-k1541 : une table non lue ne condamne plus l'application"
 
   it("⑤ LE CABLAGE — la sonde n'ecrit plus aucun `o.ok` sur la lecture de la table, et ses trois attentes lisent la constante", () => {
     expect(CODE, "l'assertion d'ouverture passe par le troisieme etat").toMatch(/o\.gemessen\(tischBefund\(\{ noms: avant/);
-    expect(CODE, "le FAIT CENTRAL aussi").toMatch(/o\.gemessen\(tischBefund\(\{ noms: apres/);
+    // 04.09 (09 h), session — K-1541 CLOSE : en MEM/DEMO le reload franc ne discrimine pas l elision ; le releve
+    // apres reload est CONSIGNE (o.mesure), plus juge — le verdict vit au banc n429 ⑧ et au scenario S21.
+    expect(CODE, "le FAIT CENTRAL est consigne, plus juge (K-1541 close)").toMatch(/o\.mesure\("k1541_reload_befund_nicht_diskriminierend", tischBefund\(\{ noms: apres/);
+    expect(CODE, "et il n est plus un verdict").not.toMatch(/o\.gemessen\(tischBefund\(\{ noms: apres/);
     expect(CODE, "et le rendu du sol aussi").toMatch(/o\.gemessen\(\{[\s\S]{0,400}le sol est rendu/);
     expect(CODE, "plus une seule attente en dur").not.toMatch(/\}\), 8, 250\)/);
     expect((CODE.match(/TISCH_GEDULD_S, 250\)/g) || []).length, "les trois attentes de rendu lisent la meme patience").toBe(3);
