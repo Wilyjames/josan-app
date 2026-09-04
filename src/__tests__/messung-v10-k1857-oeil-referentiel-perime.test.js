@@ -55,7 +55,11 @@ describe("K-1857 — le referentiel de l'Œil (27.08) n'a pas ete re-approuve ap
     // Le fait qui ecarte l'hypothese du TROU de gel (K-1755) : aucune
     // cellule n'est « non gelee ». Il vaut dans les deux branches, et il ne
     // dit rien du flottement de raster mesure par K-1867.
-    expect(lauf.cellules_non_gelees).toBe(0);
+    // 04.09 (09 h 45), session — K-1971 : ce banc lit un rapport VIVANT (OEIL-LETZTER-LAUF.json, reecrit a chaque
+    // lauf). « aucune cellule non gelee » n est pas une loi : une cellule dont l image zero n arrive pas en 3 s est
+    // un TROU (K-1755, pixels = GEL_IMPOSSIBLE), jamais un ECART — c est CELA que le banc epingle, sur n importe quel lauf.
+    expect(lauf.cellules.filter((c) => c.pixels === "GEL_IMPOSSIBLE").length, "chaque cellule non gelee rend un TROU").toBe(lauf.cellules_non_gelees);
+    expect(lauf.cellules.filter((c) => c.pixels === "ECART" && c.gel && c.gel.some((g) => g && g.gele === false)).length, "jamais un ECART sur une cellule non gelee").toBe(0);
     expect(lauf.cellules_distinctes).toBeGreaterThan(0);
     if (clefEncoreOuverte) expect(lauf.verdict).toBe("ROUGE");
     // Une fois le referentiel rejuge, un lauf posterieur DOIT redevenir
