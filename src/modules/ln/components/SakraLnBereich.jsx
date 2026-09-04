@@ -17,6 +17,7 @@ import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { LN_STATUS_META } from "../logic.js";
 import { useSakraLn } from "../hooks.js";
 import SakraKanal from "./SakraKanal.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx";
 
 //  `nurLesen` (n°303 · Wortlaut 162) — le bilan, les réclamations et les
 //  Nachweise déjà déposés restent LUS et ouvrables ; déposer, remplacer ou
@@ -143,11 +144,11 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
               {["angefordert", "abgelehnt", "eingereicht"].includes(e.status) &&
                 <div className="kf-item-z no-print">
                   <span className="fns">{tt("Zeitraum des Nachweises")}:</span>
-                  <input className="inp mini" type="date" readOnly={nurLesen} disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
+                  <DatumFeld className="inp mini" readOnly={nurLesen} disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
                     value={(zr[e.key] && zr[e.key].von) || (e.dd ? isoDay(e.dd) : "")}
                     onChange={(ev) => setZr((s2) => ({ ...s2, [e.key]: { ...(s2[e.key] || {}), von: ev.target.value } }))}/>
                   <span className="fns">→</span>
-                  <input className="inp mini" type="date" readOnly={nurLesen} disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
+                  <DatumFeld className="inp mini" readOnly={nurLesen} disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
                     value={(zr[e.key] && zr[e.key].bis) || (e.dd ? isoDay(e.dd) : "")}
                     onChange={(ev) => setZr((s2) => ({ ...s2, [e.key]: { ...(s2[e.key] || {}), bis: ev.target.value } }))}/>
                   {e.rec && e.rec.zeitraum && <span className="fns">({tt("eingereicht")}: {e.rec.zeitraum.von} → {e.rec.zeitraum.bis})</span>}

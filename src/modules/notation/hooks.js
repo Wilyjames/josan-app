@@ -44,7 +44,10 @@ export function useNotation() {
       stellungnahmeSpeichern: aktion((a) => notationRepository.stellungnahmeSpeichern(a)),
       stellungnahmeStatus: aktion((a) => notationRepository.stellungnahmeStatus(a)),
       schuldEntscheiden: aktion((a) => notationRepository.schuldEntscheiden(a)),
-      stellungnahmeLoeschen: aktion((a) => notationRepository.stellungnahmeLoeschen(a)),
+      // 04.09.2026 — RÈGLE (1) : la boîte demande désormais un MOTIF obligatoire
+      // avant d'effacer une affaire. Le motif ne sert à rien s'il s'arrête à
+      // l'écran : il traverse la porte et devient la colonne `grund` du Verlauf.
+      stellungnahmeLoeschen: aktion((a, grund) => notationRepository.stellungnahmeLoeschen(a, grund)),
       // 04.09.2026 — R6 : reprendre un point de note posé à la main.
       bewertungLoeschen: aktion((a) => notationRepository.bewertungLoeschen(a)),
     };

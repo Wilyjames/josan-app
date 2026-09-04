@@ -32,6 +32,10 @@ import { queryClient } from "../../../data/queryClient.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 // 04.09.2026 (décision C5) — le domaine « lohn_abzuege » : qui tranche une coupe.
 import { darfLohn } from "../rechte.js";
+// 04.09.2026 — RÈGLE (1) DE WILFRID : couper un salaire est l'acte le plus
+// direct de tout l'écran, et il partait au premier clic — `frage` n'était même
+// pas importé dans ce fichier (audit A1-4 et A1-5).
+import { frage } from "../../../lib/frage.js";
 
 const STATUS_CHIP = {
   vorgeschlagen: { klasse: "amber", ic: "⏳", label: "Wartet auf Entscheidung" },
@@ -54,7 +58,33 @@ function AbzugZeile({ l, bestaetigen, ablehnen, stornieren, darfZurueck, darfAbz
   const [stoGrund, setStoGrund] = useState("");
   const chip = STATUS_CHIP[l.status] || STATUS_CHIP.vorgeschlagen;
 
+  // ============================================================
+  //  04.09.2026 — RÈGLE (1) : ON DEMANDE AVANT DE COUPER UN SALAIRE (A1-4).
+  //
+  //  « Erst deine Bestätigung zieht den Betrag ab » : ce bouton prend de
+  //  l'argent sur la fiche de paie d'un homme et remet son compte carburant à
+  //  zéro. Il n'y avait RIEN. On nomme l'homme et le montant, et on demande
+  //  le motif dans la boîte — la reprise (`stornieren`) en exige déjà un,
+  //  la pose n'en exigeait aucun.
+  //
+  //  Pas de mot d'irréversibilité : `stornieren` rejoue la contre-écriture
+  //  (commentaire ci-dessous). La question, elle, est obligatoire.
+  //
+  //  PAS d'`eingabe` non plus, et c'est un choix motivé : la porte
+  //  `kraftstoff#lohnabzugBestaetigen` ne prend que `{id, bearbeiter, monat}`
+  //  et écrit le motif de la DETTE (`alt.grund`) dans sa trace. Un champ dont
+  //  le texte serait jeté par la porte serait pire qu'aucun champ. Sans
+  //  `eingabe`, `frage()` rend un BOOLÉEN — d'où `if (!ja)`.
+  // ============================================================
   const ok = async () => {
+    const ja = await frage({
+      titel: tt("Abzug vom Lohn bestätigen?"),
+      text: `${l.maName || l.maId} · ${euro(l.betrag)} · ${l.grund || "—"}`,
+      details: tt("Der Betrag wird vom nächsten Lohn abgezogen und das Kraftstoff-Konto des Mitarbeiters auf null gesetzt. Der Mitarbeiter wird benachrichtigt."),
+      gefahr: true,
+      okLabel: tt("Abzug bestätigen"),
+    });
+    if (!ja) return;
     setBusy(true);
     try {
       const r = await bestaetigen({ id: l.id });
@@ -128,8 +158,10 @@ function AbzugZeile({ l, bestaetigen, ablehnen, stornieren, darfZurueck, darfAbz
           ↩ {tt("Entscheidung zurücknehmen")}</button>}
       {l.status === "bestaetigt" && stoOffen && (
         <div className="kf-beleg-row" style={{ width: "100%" }}>
-          <input className="inp" value={stoGrund} placeholder={tt("Grund (Pflicht)")}
-            onChange={(e) => setStoGrund(e.target.value)} />
+          {/* 04.09 — RÈGLE (3) : étiquette visible + trois lignes pour un motif. */}
+          <label className="lbl grow" style={{ minWidth: 0 }}>{tt("Grund (Pflicht)")}
+            <textarea className="inp ta" rows={3} value={stoGrund}
+              onChange={(e) => setStoGrund(e.target.value)} /></label>
           <button className="btn-ghost sm" disabled={busy || !clean(stoGrund)}
             title={clean(stoGrund) ? "" : tt("Grund ist Pflicht")}
             onClick={storno}>{tt("Zurücknehmen")}</button>
@@ -143,8 +175,10 @@ function AbzugZeile({ l, bestaetigen, ablehnen, stornieren, darfZurueck, darfAbz
 
       {ablOffen && l.status === "vorgeschlagen" && (
         <div className="kf-beleg-row" style={{ width: "100%" }}>
-          <input className="inp" value={grund} placeholder={tt("Warum wird nicht abgezogen?")}
-            onChange={(e) => setGrund(e.target.value)} />
+          {/* 04.09 — RÈGLE (3) : idem, le refus se motive dans un vrai champ. */}
+          <label className="lbl grow" style={{ minWidth: 0 }}>{tt("Warum wird nicht abgezogen?")}
+            <textarea className="inp ta" rows={3} value={grund}
+              onChange={(e) => setGrund(e.target.value)} /></label>
           <button className="btn-ghost sm" disabled={busy || !clean(grund)} onClick={nein}>
             {tt("Ablehnung senden")}</button>
         </div>
@@ -248,7 +282,32 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
     return Math.max(0, Math.round((brutto - schon) * 100) / 100);
   };
 
+  // ============================================================
+  //  04.09.2026 — RÈGLE (1) : LA COUPE DU 15 SE DEMANDE AUSSI (A1-5).
+  //
+  //  Deux boutons partaient au premier clic : « am 15. abgezogen » (le
+  //  Vorschuss entier) et « abziehen » (un Teilbetrag). Le second a déjà son
+  //  montant et son motif dans la ligne — la boîte les NOMME, elle ne les
+  //  redemande pas : redemander deux fois la même chose est ce qui apprend à
+  //  cliquer sans lire. Le montant affiché est celui qui va réellement partir.
+  //
+  //  Pas de mot d'irréversibilité : chaque coupe écrite porte son bouton de
+  //  retour (↩ juste en dessous). Sans `eingabe`, `frage()` rend un BOOLÉEN.
+  // ============================================================
   const abziehen = async (a, extra = {}) => {
+    const teil = extra.betrag === "" || extra.betrag == null ? null : +extra.betrag;
+    const ja = await frage({
+      titel: tt("Vom Lohn abziehen?"),
+      text: `${a.name || a.maId || "—"} · ${euro(teil == null ? a.betrag : teil)}`,
+      details: [
+        tt("Der Betrag wird beim Gehalt am 15. einbehalten. Der Mitarbeiter wird benachrichtigt."),
+        teil == null ? "" : `${tt("Teilbetrag von")} ${euro(a.betrag)} — ${tt("der Rest bleibt offen.")}`,
+        extra.aenderungsGrund ? `${tt("Grund der Abweichung")}: „${extra.aenderungsGrund}“` : "",
+      ].filter(Boolean).join("\n"),
+      gefahr: true,
+      okLabel: tt("Abziehen"),
+    });
+    if (!ja) return;
     setBusyId(a.id);
     try {
       await sonstigeAntraegeRepository.vorschussAbziehen({ id: a.id, abgezogenVon: bearbeiter,
@@ -361,12 +420,17 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
                         </span>}
                       {a.status === "genehmigt" && teilFuer === a.id &&
                         <span style={{ display: "flex", gap: 4, flexWrap: "wrap", alignItems: "center" }}>
-                          <input className="inp sm" type="number" min="0" max={st.rest != null ? st.rest : a.betrag}
-                            style={{ maxWidth: 90 }} placeholder={tt("Betrag")}
-                            value={teilBetrag} onChange={(e) => setTeilBetrag(e.target.value)} />
-                          <input className="inp sm" style={{ minWidth: 150 }}
-                            placeholder={tt("Grund der Abweichung (Pflicht)")}
-                            value={teilGrund} onChange={(e) => setTeilGrund(e.target.value)} />
+                          {/* 04.09 — RÈGLE (3) : la classe des montants de la
+                              maison (`kf-betrag`) au lieu d'un maxWidth de 90,
+                              et une étiquette qui ne s'efface pas. */}
+                          <label className="lbl">{tt("Betrag")}
+                            <input className="inp sm kf-betrag" type="number" min="0"
+                              max={st.rest != null ? st.rest : a.betrag}
+                              value={teilBetrag} onChange={(e) => setTeilBetrag(e.target.value)} /></label>
+                          <label className="lbl grow" style={{ minWidth: 0 }}>
+                            {tt("Grund der Abweichung (Pflicht)")}
+                            <textarea className="inp ta" rows={3}
+                              value={teilGrund} onChange={(e) => setTeilGrund(e.target.value)} /></label>
                           <button className="btn-prim sm" disabled={busyId === a.id}
                             onClick={() => abziehen(a, { betrag: teilBetrag, aenderungsGrund: teilGrund })}>
                             ✂ {tt("abziehen")}</button>
@@ -388,9 +452,11 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
                                 onClick={() => { setStoFuer(a.id); setStoIndex(i); setStoGrund(""); }}>
                                 ↩ {euro(z.betrag)}{z.monat ? " · " + z.monat : ""}</button>
                             : <span style={{ display: "flex", gap: 4, flexWrap: "wrap", alignItems: "center" }}>
-                                <input className="inp sm" style={{ minWidth: 150 }} value={stoGrund}
-                                  placeholder={tt("Grund (Pflicht)")}
-                                  onChange={(e) => setStoGrund(e.target.value)} />
+                                {/* 04.09 — RÈGLE (3) : label + trois lignes. */}
+                                <label className="lbl grow" style={{ minWidth: 0 }}>
+                                  {tt("Grund (Pflicht)")}
+                                  <textarea className="inp ta" rows={3} value={stoGrund}
+                                    onChange={(e) => setStoGrund(e.target.value)} /></label>
                                 <button className="btn-ghost sm" disabled={busyId === a.id || !clean(stoGrund)}
                                   title={clean(stoGrund) ? "" : tt("Grund ist Pflicht")}
                                   onClick={() => stornieren(a, i)}>{tt("Zurücknehmen")}</button>

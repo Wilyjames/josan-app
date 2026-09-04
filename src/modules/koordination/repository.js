@@ -45,7 +45,10 @@ import { clean } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
 import { todoFehler, zielFehler, berichtFehler, TODO_STATUS, ZIEL_STATUS,
   // 04.09.2026 - R6 : qui defait quoi (« le decideur ou plus haut »).
-  darfOrganisationZuruecknehmen, darfPruefungAufheben } from "./logic.js";
+  darfOrganisationZuruecknehmen, darfPruefungAufheben,
+  // 04.09.2026 (14 h 25 / 14 h 32) - la cloche des trois lecteurs, et
+  // l archive d un rapport (qui a le droit, et ce que l archive change).
+  berichtGemeldetNotifs, darfBerichtArchivieren } from "./logic.js";
 // 03.09.2026 — Renvoi #13 : `verlaufAkteur()` rejoint les imports. C'est la
 // MÊME source de personne que `logEreignis` consulte en dernier recours
 // (n°159) : la cloche et le journal nomment donc le même auteur, ou personne.
@@ -611,6 +614,60 @@ const kv = {
       details: { titel: neu.titel || null, abteilung: neu.abteilung || null,
         periode: neu.periode || null, datum: neu.datum || null,
         autor: neu.autor || null, kennzahlen: kz } });
+    // 04.09.2026 (14 h 25) — WILFRID : un Bericht remonte « au Teamleiter, a
+    // la Geschaeftsfuehrung ou a l Admin ». La trace disait au JOURNAL qu un
+    // rapport etait arrive ; personne n en etait AVERTI. Les trois cloches
+    // partent apres l ecriture reussie, best-effort (`melde` n echoue jamais
+    // le depot), et leur id deterministe fait qu une correction remplace sa
+    // propre cloche au lieu d en empiler une seconde.
+    for (const n of berichtGemeldetNotifs(neu)) await melde(n);
+    return neu;
+  },
+
+  // ---------- ARCHIV (04.09.2026, 14 h 32 — Wilfrid : « le Bericht doit
+  //  aussi etre ARCHIVABLE ») ----------
+  //  Archiver n EFFACE rien : le rapport garde son texte, ses Kennzahlen, sa
+  //  date et son autrice ; il quitte seulement les listes courantes
+  //  (`berichteVon` / `letzteBerichte`, logic.js) pour le bloc « Archiv ».
+  //  C est le geste REVERSIBLE que la suppression n est pas — d ou l absence
+  //  de question de danger a l ecran, et la porte de retour ci-dessous.
+  async berichtArchivieren({ id, akteur = null, rolle = null } = {}) {
+    if (!darfBerichtArchivieren(rolle)) throw new Error("Keine Berechtigung");
+    const S = norm(await sGet(KOORD_KEY, null));
+    const b = S.berichte.find((x) => x.id === id);
+    if (!b) throw new Error("Bericht nicht gefunden");
+    if (b.archiviert) return b;
+    const neu = { ...b, archiviert: true, archiviertAm: jetzt(),
+      archiviertVon: clean(akteur) || clean(rolle) || null };
+    await sSet(KOORD_KEY, { ...S, berichte: S.berichte.map((x) => x.id === id ? neu : x) });
+    // n°159 : la PERSONNE dans « qui », le PROFIL dans sa propre colonne —
+    // jamais le role a la place du nom.
+    await spure({ aktion: "bericht_archiviert", ref: id,
+      akteur: clean(akteur) || null, rolle: rolle || null,
+      vorher: "aktiv", nachher: "archiviert",
+      details: { titel: neu.titel || null, abteilung: neu.abteilung || null,
+        periode: neu.periode || null, datum: neu.datum || null } });
+    return neu;
+  },
+
+  //  Le retour. Le MOTIF est obligatoire : une decision qui se defait doit
+  //  dire pourquoi, sinon le journal montre un aller-retour que rien
+  //  n explique (meme doctrine que `todoOrganisationZurueckziehen`).
+  async berichtWiederherstellen({ id, grund = "", akteur = null, rolle = null } = {}) {
+    if (!darfBerichtArchivieren(rolle)) throw new Error("Keine Berechtigung");
+    const g = clean(grund);
+    if (!g) throw new Error("Grund ist Pflicht");
+    const S = norm(await sGet(KOORD_KEY, null));
+    const b = S.berichte.find((x) => x.id === id);
+    if (!b) throw new Error("Bericht nicht gefunden");
+    const neu = { ...b, archiviert: false, archiviertAm: null, archiviertVon: null,
+      wiederhergestelltAm: jetzt(), wiederhergestelltGrund: g };
+    await sSet(KOORD_KEY, { ...S, berichte: S.berichte.map((x) => x.id === id ? neu : x) });
+    await spure({ aktion: "bericht_wiederhergestellt", ref: id,
+      akteur: clean(akteur) || null, rolle: rolle || null,
+      vorher: "archiviert", nachher: "aktiv", grund: g,
+      details: { titel: neu.titel || null, abteilung: neu.abteilung || null,
+        grund: g } });
     return neu;
   },
 
@@ -647,6 +704,9 @@ const _koordinationRepositoryRoh = {
   async zielStatus(a) { return kv.zielStatus(a); },
   async zielLoeschen(id) { return kv.zielLoeschen(id); },
   async berichtSpeichern(a) { return kv.berichtSpeichern(a); },
+  // 04.09.2026 (14 h 32) — l archive d un rapport, et son retour.
+  async berichtArchivieren(a) { return kv.berichtArchivieren(a); },
+  async berichtWiederherstellen(a) { return kv.berichtWiederherstellen(a); },
   async berichtLoeschen(id) { return kv.berichtLoeschen(id); },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin

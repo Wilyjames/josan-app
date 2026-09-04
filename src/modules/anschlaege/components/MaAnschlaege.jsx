@@ -31,9 +31,15 @@ export default function MaAnschlaege({ me, istSakra = false, toast, quittiert = 
 
   if (an.liste.length === 0) return null;
 
+  // 04.09.2026 — RÈGLE (1) DE WILFRID (audit A2-36 : « motif via `eingabe`,
+  // pas de phrase ; efface une signature déjà posée »). Le titre n'était même
+  // pas une QUESTION, et rien ne disait ce qu'on retire : « gelesen &
+  // verstanden ✓ » est une signature (n°302), pas une case à cocher.
   const zurueckziehen = async (a) => {
-    const r = await frage({ titel: tt("Lesebestätigung zurücknehmen"), text: a && a.titel,
-      eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Zurücknehmen") });
+    const r = await frage({ titel: tt("Lesebestätigung zurücknehmen?"), text: a && a.titel,
+      details: tt("Die bereits gegebene Unterschrift „gelesen & verstanden“ wird endgültig entfernt. Sie kann nur durch ein erneutes Bestätigen wieder entstehen — mit dem heutigen Datum, nicht mit dem alten."),
+      gefahr: true,
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true }, okLabel: tt("Ja, Bestätigung zurücknehmen") });
     if (!r || !r.ok) return;
     try {
       await an.lesungZuruecknehmen(a.id, null, r.text);

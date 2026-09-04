@@ -10,12 +10,12 @@ orphelin : la complétude se conquiert, elle ne s'affirme pas.
 | G4 · entrées du Wortlaut | 169 | 169 | 0 | VERT |
 | G6 · défauts n155..n<NNN> | 189 | 189 | 0 | VERT |
 | G7 · fins ouvertes (RESERVE) | 30 | 30 | 0 | VERT |
-| G8 · portes d'écriture avec écran | 302 | 302 | 0 | VERT |
+| G8 · portes d'écriture avec écran | 304 | 304 | 0 | VERT |
 
 G2 et G3 se vérifient dossier par dossier (formulaire) ; G5 par les
 balayages, quand la répartition aura commencé.
 
-**G8 · un écran par porte** — 302 portes d'écriture, 0 sans écran, 140 sans garde de rôle chez l'appelant, 7 tolérées (docs/AUTOPILOT/V10/G8-BEKANNT.json).
+**G8 · un écran par porte** — 304 portes d'écriture, 0 sans écran, 142 sans garde de rôle chez l'appelant, 7 tolérées (docs/AUTOPILOT/V10/G8-BEKANNT.json).
 
 
 <!-- 03.09.2026 ~21h, COULOIR C (le calcul pur) : QUATRIEME effacement de

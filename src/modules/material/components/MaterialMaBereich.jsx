@@ -184,10 +184,15 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
             <select className="inp" value={uebergabeDetails[b.id]?.zustand||"einsatzbereit"} onChange={(e)=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),zustand:e.target.value}}))}>
               <option value="einsatzbereit">{tt("Einsatzbereit")}</option><option value="gebraucht">{tt("Gebraucht")}</option><option value="beschaedigt">{tt("Beschädigt")}</option><option value="unvollstaendig">{tt("Unvollständig")}</option><option value="defekt">{tt("Defekt")}</option>
             </select>
-            <input className="inp" value={uebergabeDetails[b.id]?.notiz||""} placeholder={tt("Zustand / Besonderheiten")} onChange={(e)=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),notiz:e.target.value}}))}/>
+            {/* 04.09.2026, audit des champs (B, territoire 3, l.187/190) : le
+                placeholder servait d'étiquette et disparaissait à la frappe ;
+                et on décrit un DÉFAUT — pas un mot — dans une `.inp.ta`. */}
+            <label className="lbl">{tt("Zustand / Besonderheiten")}
+              <input className="inp" value={uebergabeDetails[b.id]?.notiz||""} placeholder={tt("Zustand / Besonderheiten")} onChange={(e)=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),notiz:e.target.value}}))}/></label>
             {/* Bloc 21 : défauts (Pflicht si defekt/beschädigt) + photo éventuelle. */}
             {["defekt","beschaedigt"].includes(uebergabeDetails[b.id]?.zustand)&&
-              <input className="inp" value={uebergabeDetails[b.id]?.maengel||""} placeholder={tt("Mängel beschreiben (Pflicht)")} onChange={(e)=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),maengel:e.target.value}}))}/>}
+              <label className="lbl">{tt("Mängel beschreiben (Pflicht)")}
+                <textarea className="inp ta" rows={3} value={uebergabeDetails[b.id]?.maengel||""} placeholder={tt("Mängel beschreiben (Pflicht)")} onChange={(e)=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),maengel:e.target.value}}))}/></label>}
             <input type="file" accept="image/*,application/pdf" className="no-print" onChange={async(e)=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
               try{const pf=await prepFile(f,1600);setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),foto:pf}}));toast&&toast(tt("Foto/Dokument angehängt ✓"));}catch(err){toast&&toast(err.message,"err");}}}/>
             {/* Bloc 21 : les TROIS issues du destinataire — tout, partie, rien. */}
@@ -197,7 +202,11 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                   plafond du repository (l. 345) et celui-ci sont le MÊME
                   nombre ; `menge−1` reste la borne du registre (une
                   Teilannahme n'est pas une acceptation totale). */}
-              <span>{tt("Angenommen")}: <input className="inp" style={{width:70,display:"inline-block"}} type="number" min="1" max={Math.min(draussen,Number(b.menge)-1)}
+              {/* 04.09.2026, audit des champs (l.200) : `.r` (styles.js:1147)
+                  aligne à droite en chiffres tabulaires, `w-menge` (R8) donne
+                  la largeur d'une quantité — 70 px en dur ne disaient ni l'un
+                  ni l'autre. */}
+              <span>{tt("Angenommen")}: <input className="inp cell r w-menge" type="number" min="1" max={Math.min(draussen,Number(b.menge)-1)}
                 value={uebergabeDetails[b.id]?.mengeErhalten||""} onChange={(e)=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),mengeErhalten:e.target.value}}))}/></span>
               <span>{tt("Abgelehnt (geht zurück)")}: <strong>{Math.max(0,draussen-(Number(uebergabeDetails[b.id]?.mengeErhalten)||0))}</strong></span>
             </div>}

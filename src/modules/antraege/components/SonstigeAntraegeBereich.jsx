@@ -11,6 +11,9 @@ import { euro, clean } from "../../../lib/format.js";
 import { getFile } from "../../../lib/files.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { DROLE_LABEL, darfSchreiben } from "../../../lib/roles.js";
+// 04.09.2026 — décision de la session (audit § F) : Genehmigen / Ablehnen d'un
+// Antrag est une décision prise pour quelqu'un d'autre. Elle se demande.
+import { frage } from "../../../lib/frage.js";
 import { useSonstigeAntraege } from "../hooks.js";
 import {
   ANTRAG_TYP, typInfo, statusInfo, zustaendigFuer, antraegeFuer, kannBearbeiten, sichtbarTyp, puenktlichkeitInfo,
@@ -29,8 +32,47 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
   const [datei, setDatei] = useState(null);
   const [dateiGeprueft, setDateiGeprueft] = useState(!a.dateiId);
   const ti = typInfo(a.typ), st = statusInfo(a.status);
+  // ============================================================
+  //  04.09.2026 — DÉCISION DE LA SESSION (audit § F) : « BIST DU SICHER ? »
+  //  AUSSI SUR LES DÉCISIONS QUI SE PRENNENT D'UN CLIC DIRECT.
+  //
+  //  Genehmigen / Ablehnen d'un Antrag Tausch, Vorschuss ou Urlaub ne détruit
+  //  rien — mais c'est une DÉCISION, prise pour quelqu'un d'autre, d'un seul
+  //  clic, au milieu d'une liste où toutes les cartes se ressemblent. La
+  //  session a tranché : elles reçoivent la question, SANS le mot
+  //  d'irréversibilité (elles restent révisables — la porte de retour est
+  //  soixante lignes plus bas, `zuruecknehmen`).
+  //
+  //  Les deux étapes du MILIEU — « In Prüfung nehmen », « Rückfrage stellen »
+  //  — n'en reçoivent pas : elles ne tranchent rien, elles disent où en est le
+  //  dossier. Demander « es-tu sûr ? » pour un geste sans conséquence est ce
+  //  qui apprend à répondre oui sans lire.
+  //
+  //  Le motif (`notiz`) est déjà exigé par le bouton pour un refus : la boîte
+  //  le NOMME au lieu de le redemander. Sans `eingabe`, `frage()` rend un
+  //  BOOLÉEN — d'où `if (!ja) return;`.
+  // ============================================================
   const wrap = async (status) => {
     if (a.dateiId && !dateiGeprueft) return toast && toast(tt("Bitte zuerst das hochgeladene Dokument öffnen"), "warn");
+    if (status === "genehmigt" || status === "abgelehnt") {
+      const wer = maName(mitarbeiter, a.mitarbeiterId, a.name);
+      const betrag = a.typ === "vorschuss" && a.betrag != null ? " · " + euro(a.betrag) : "";
+      const ja = await frage({
+        titel: status === "genehmigt"
+          ? tt("Diesen Antrag genehmigen?") : tt("Diesen Antrag ablehnen?"),
+        text: `${tt(ti.label)} — ${wer}${betrag}`,
+        details: [
+          status === "genehmigt"
+            ? tt("Der Mitarbeiter wird benachrichtigt. Die Entscheidung steht mit deinem Namen im Verlauf.")
+            : tt("Der Mitarbeiter wird mit deinem Grund benachrichtigt. Die Entscheidung steht mit deinem Namen im Verlauf."),
+          clean(notiz) ? `${tt("Notiz")}: „${clean(notiz)}“` : "",
+          tt("Die Entscheidung kann später mit einem Grund zurückgenommen werden."),
+        ].filter(Boolean).join("\n"),
+        gefahr: true,
+        okLabel: status === "genehmigt" ? tt("Genehmigen") : tt("Ablehnen"),
+      });
+      if (!ja) return;
+    }
     try { await sa.antragBearbeiten({ id: a.id, status, notiz, bearbeitetVon: drole }); toast && toast("✓ " + tt("Antrag bearbeitet")); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
@@ -126,8 +168,12 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
       </div>
       {["beantragt", "pruefung", "rueckfrage"].includes(a.status) && (kannBearbeiten(drole, a.typ)
         ? <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap" }}>
-            <input className="inp" style={{ flex: 1, minWidth: 160 }} placeholder={tt("Notiz (Dokumentation) …")}
-              value={notiz} onChange={(e) => setNotiz(e.target.value)} />
+            {/* 04.09 — RÈGLE (3), audit-felder B (l.216) : étiquette VISIBLE
+                (un placeholder disparaît à la frappe et n'est plus une
+                étiquette) et trois lignes — c'est un motif, pas un mot. */}
+            <label className="lbl grow" style={{ minWidth: 0 }}>{tt("Notiz (Dokumentation)")}
+              <textarea className="inp ta" rows={3}
+                value={notiz} onChange={(e) => setNotiz(e.target.value)} /></label>
             {/* §7 : les deux étapes du milieu. « In Prüfung » dit que
                 quelqu'un s'en occupe ; « Rückfrage » rend la balle au
                 demandeur au lieu de le laisser attendre un refus. */}
@@ -156,8 +202,10 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
           propre porte. */}
       {zurueckziehbar &&
         <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap" }}>
-          <input className="inp" style={{ flex: 1, minWidth: 160 }} placeholder={tt("Grund (Pflicht)")}
-            value={notiz} onChange={(e) => setNotiz(e.target.value)} />
+          {/* 04.09 — RÈGLE (3) : label + trois lignes (audit-felder l.217). */}
+          <label className="lbl grow" style={{ minWidth: 0 }}>{tt("Grund (Pflicht)")}
+            <textarea className="inp ta" rows={3}
+              value={notiz} onChange={(e) => setNotiz(e.target.value)} /></label>
           <button className="btn-ghost sm" disabled={!clean(notiz)}
             title={clean(notiz) ? "" : tt("Grund ist Pflicht")}
             onClick={zuruecknehmen}>↩ {tt("Entscheidung zurücknehmen")}</button>
@@ -180,8 +228,10 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
           </div>
           {kannBearbeiten(drole, a.typ) &&
             <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap" }}>
-              <input className="inp" style={{ flex: 1, minWidth: 160 }} placeholder={tt("Grund (Pflicht)")}
-                value={notiz} onChange={(e) => setNotiz(e.target.value)} />
+              {/* 04.09 — RÈGLE (3) : label + trois lignes. */}
+              <label className="lbl grow" style={{ minWidth: 0 }}>{tt("Grund (Pflicht)")}
+                <textarea className="inp ta" rows={3}
+                  value={notiz} onChange={(e) => setNotiz(e.target.value)} /></label>
               <button className="btn-ghost sm" disabled={!clean(notiz)}
                 title={clean(notiz) ? "" : tt("Grund ist Pflicht")}
                 onClick={kollegeAntwortZurueck}>
@@ -238,8 +288,10 @@ export function PapierkorbKarte({ a, sa, drole, toast, mitarbeiter = [] }) {
       {a.grund && <div className="kf-item-g">{a.grund}</div>}
       {kannBearbeiten(drole, a.typ) &&
         <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap" }}>
-          <input className="inp" style={{ flex: 1, minWidth: 160 }} placeholder={tt("Grund (Pflicht)")}
-            value={grund} onChange={(e) => setGrund(e.target.value)} />
+          {/* 04.09 — RÈGLE (3) : label + trois lignes. */}
+          <label className="lbl grow" style={{ minWidth: 0 }}>{tt("Grund (Pflicht)")}
+            <textarea className="inp ta" rows={3}
+              value={grund} onChange={(e) => setGrund(e.target.value)} /></label>
           <button className="btn-ghost sm" disabled={!clean(grund)}
             title={clean(grund) ? "" : tt("Grund ist Pflicht")}
             onClick={zurueck}>↩ {tt("Wiederherstellen")}</button>

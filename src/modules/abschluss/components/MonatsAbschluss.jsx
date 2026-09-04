@@ -13,6 +13,12 @@ import { queryClient } from "../../../data/queryClient.js";
 import { tt } from "../../../i18n.js";
 import { euro, euroOderStrich } from "../../../lib/format.js";
 import { C } from "../../../styles.js";
+// 04.09.2026 — RÈGLE (1) DE WILFRID (13 h 30) : « avant un acte qui peut être
+// très important, on doit demander si elle est sûre ET dire que c'est
+// irréversible ». Fermer un mois de paie est l'exemple que la règle cite mot
+// pour mot, et le module `abschluss` n'importait même pas `frage` (audit
+// bestaetigung-kacheln A1-2, § E point 2). Il l'importe maintenant.
+import { frage } from "../../../lib/frage.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { abschlussRepository } from "../repository.js";
@@ -76,7 +82,36 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
   const abweichung = ab && ab.schnappschuss
     ? abweichungZumSchnappschuss(ab.schnappschuss, lohnRes) : null;
 
+  // ============================================================
+  //  04.09.2026 — RÈGLE (1) : ON DEMANDE, ET ON DIT QUE C'EST ENDGÜLTIG.
+  //
+  //  Le bouton fermait le mois de paie AU PREMIER CLIC. Rien n'était demandé,
+  //  rien n'était dit : ni que les heures et les taux se verrouillent, ni que
+  //  seule la Geschäftsführung peut rouvrir. `wort:"SCHLIESSEN"` parce que
+  //  l'acte emporte le mois ENTIER de tous les hommes — le mot à taper est
+  //  réservé, dit la doctrine, aux gestes qui emportent beaucoup.
+  //
+  //  « Trotzdem schließen » porte en plus le compte de points restés ouverts :
+  //  fermer sur des points ouverts est un choix, il doit être fait les yeux
+  //  ouverts. Sans `eingabe`, `frage()` rend un BOOLÉEN — d'où `if (!ja)`.
+  // ============================================================
   const schliessen = async (erzwungen) => {
+    const offen = (pruefung && pruefung.offenGesamt) || 0;
+    const ja = await frage({
+      titel: `${tt("Monat")} ${monatLabel} ${tt("endgültig schließen?")}`,
+      text: tt("Ein Schnappschuss des Lohnstands wird festgehalten."),
+      details: [
+        tt("Danach sind Stunden, Sätze und Zuschläge dieses Monats gesperrt."),
+        erzwungen && offen
+          ? `${tt("Es sind noch")} ${offen} ${tt("Punkte offen — sie werden im Abschluss vermerkt.")}`
+          : "",
+        tt("Dieser Schritt ist endgültig — nur die Geschäftsführung kann den Monat wieder öffnen."),
+      ].filter(Boolean).join("\n"),
+      gefahr: true,
+      wort: "SCHLIESSEN",
+      okLabel: tt("Monat schließen"),
+    });
+    if (!ja) return;
     setBusy(true);
     try {
       await abschlussRepository.schliessen({
@@ -248,8 +283,14 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
                 {tt("Monat wieder öffnen")}</button>}
             {darfSchliessen && oeffnenOffen && (
               <div className="kf-beleg-row" style={{ marginTop: 8 }}>
-                <input className="inp" value={grund} placeholder={tt("Warum wird der Monat wieder geöffnet?")}
-                  onChange={(e) => setGrund(e.target.value)} />
+                {/* 04.09.2026 — RÈGLE (3), audit-felder B/territoire 2 (l.238) :
+                    un motif qui rouvre un mois de paie mérite un vrai champ,
+                    et une étiquette qui ne disparaît pas à la frappe. */}
+                <label className="lbl grow" style={{ minWidth: 0 }}>
+                  {tt("Warum wird der Monat wieder geöffnet?")}
+                  <textarea className="inp ta" rows={3} value={grund}
+                    onChange={(e) => setGrund(e.target.value)} />
+                </label>
                 <button className="btn-ghost sm" disabled={busy || !grund.trim()} onClick={oeffnen}>
                   {tt("Öffnen")}</button>
               </div>

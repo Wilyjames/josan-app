@@ -1,0 +1,417 @@
+{
+  "joue_le": "2026-09-04T11:56:46.806Z",
+  "rapport": "MESUREUR-LN-LOHN-2026-09-04.json",
+  "aufruf": "--serveur --profil C:/Users/wilfr/JosanV10/couloirs/profil-MESLNLOHN --filtre e-ln-lohn",
+  "base": "http://localhost:4173",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "e-ln-lohn-ecrans",
+      "origine": "Mesureur ln+lohn, 04.09.2026 — vérification à l'écran des 6 éléments de gebaut-abc.json (t=ln+lohn)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecté"
+        },
+        {
+          "ok": true,
+          "phrase": "le rôle master (Administrator) est actif au départ"
+        },
+        {
+          "ok": true,
+          "phrase": "« Lohn (automatisch) » se rend pour master (groupe VERWALTUNG)"
+        },
+        {
+          "ok": true,
+          "phrase": "le tableau du mois porte au moins une ligne (lues : 1)"
+        },
+        {
+          "ok": true,
+          "phrase": "au moins une ligne porte « 💶 Lohn freigeben » (rôle master, domaine « lohn ») — lu : [[\"💶 Lohn freigeben\"]]"
+        },
+        {
+          "ok": true,
+          "phrase": "la Démo globale est ACTIVE avant tout geste d'écriture (Diagnose → Globale Demo)"
+        },
+        {
+          "ok": true,
+          "phrase": "LA VALEUR CHANGE À L'ÉCRAN : T4-MA-STORNO porte maintenant « 🔒 freigegeben » et le bouton « ↩ Freigabe zurücknehmen » (lu: {\"nom\":\"T4-MA-STORNO\",\"boutons\":[\"↩ Freigabe zurücknehmen\"],\"freigegeben_chip\":true,\"action_cell_absente\":false})"
+        },
+        {
+          "ok": true,
+          "phrase": "frage() s'ouvre avec un champ de motif et le bouton OK FERMÉ tant qu'il est vide (lu: {\"da\":true,\"titre\":\"Lohn-Freigabe zurücknehmen\",\"a_un_champ\":true,\"ok_disabled\":true,\"ok_texte\":\"Zurücknehmen\"})"
+        },
+        {
+          "ok": true,
+          "phrase": "une fois le motif saisi, le bouton OK se DÉBLOQUE"
+        },
+        {
+          "ok": true,
+          "phrase": "LA VALEUR REVIENT À L'ÉCRAN : T4-MA-STORNO n'est plus « freigegeben », le bouton redevient « 💶 Lohn freigeben » (lu: {\"nom\":\"T4-MA-STORNO\",\"boutons\":[\"💶 Lohn freigeben\"],\"freigegeben_chip\":false,\"action_cell_absente\":false})"
+        },
+        {
+          "ok": true,
+          "phrase": "LA LIGNE DE VERLAUF « lohn_freigegeben » apparaît pour T4-MA-STORNO (lu : [{\"aktion\":\"Lohn-Freigabe zurückgenommen\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\nfreigegeben → zurückgenommen\",\"ref\":\"2027-02|74mhuf0\"},{\"aktion\":\"Lohn freigegeben\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\noffen → freigegeben\",\"ref\":\"2027-02|74mhuf0\"}])"
+        },
+        {
+          "ok": true,
+          "phrase": "LA LIGNE DE VERLAUF « lohn_freigabe_zurueckgenommen » apparaît, motif visible (lu : [{\"aktion\":\"Lohn-Freigabe zurückgenommen\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\nfreigegeben → zurückgenommen\",\"ref\":\"2027-02|74mhuf0\"},{\"aktion\":\"Lohn freigegeben\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\noffen → freigegeben\",\"ref\":\"2027-02|74mhuf0\"}])"
+        },
+        {
+          "ok": true,
+          "phrase": "LA CLOCHE ARRIVE CHEZ LE DESTINATAIRE (an: \"ma:74mhuf0\") — notification(s) typ « lohn_freigab* » lue(s) : [{\"id\":\"lohn-freigabe:2027-02|74mhuf0\",\"created_at\":\"2026-09-04T11:58:12.111Z\",\"prioritaet\":\"wichtig\",\"an\":\"ma:74mhuf0\",\"typ\":\"lohn_freigabe\",\"titel\":\"Lohn freigegeben\",\"text\":\"2027-02 — Lohnbuchhaltung\",\"ziel\":{\"tab\":\"stunden\"}},{\"id\":\"lohn-freigabe-zurueck:2027-02|74mhuf0\",\"created_at\":\"2026-09-04T11:58:20.480Z\",\"prioritaet\":\"wichtig\",\"an\":\"ma:74mhuf0\",\"typ\":\"lohn_freigabe\",\"titel\":\"Lohn-Freigabe zurückgenommen\",\"text\":\"2027-02 — Sonde mesureur ln+lohn — vérification écran 04.09.2026\",\"ziel\":{\"tab\":\"stunden\"}}]"
+        },
+        {
+          "ok": true,
+          "phrase": "les 4 boutons d'export (PDF/Excel/CSV/DATEV) sont PRÉSENTS pour master (domaine « lohn_export ») (lu: {\"pdf\":true,\"excel\":true,\"csv\":true,\"datev\":true,\"hint\":false})"
+        },
+        {
+          "ok": true,
+          "phrase": "l'onglet « Abzüge » (LohnabzuegeTab, domaine « lohn_abzuege ») est accessible pour master"
+        },
+        {
+          "ok": true,
+          "phrase": "« Leistungsnachweise » se rend pour master (groupe PLANUNG)"
+        },
+        {
+          "ok": true,
+          "phrase": "4 carte(s) LN lue(s) dans la semaine ouverte ; 0 porte(nt) « ⛓ Baustelle entfallen — entkoppeln »"
+        }
+      ],
+      "mesures": {
+        "lohn_navigation_master": {
+          "ok": true,
+          "aktiv": "Lohn (automatisch)",
+          "gewollt": "Lohn (automatisch)"
+        },
+        "lohn_mois_ouvert": "Februar 2027",
+        "lohn_lignes_master": [
+          {
+            "nom": "T4-MA-STORNO",
+            "boutons": [
+              "💶 Lohn freigeben"
+            ],
+            "freigegeben_chip": false,
+            "action_cell_absente": false
+          }
+        ],
+        "lohn_role_sans_droit_offre": {
+          "ok": false,
+          "grund": "« Einsatzleit » n'est pas offert",
+          "offerts": [
+            "👑 Administrator",
+            "Abmelden"
+          ]
+        },
+        "lohn_role_sans_droit_absent": "« Einsatzleitung » n'est pas offert à ce compte (offerts: [\"👑 Administrator\",\"Abmelden\"]) — vérification du rôle sans droit SANS_MESURE",
+        "diagnose_navigation": {
+          "ok": true,
+          "aktiv": "System-Health",
+          "gewollt": "System-Health"
+        },
+        "demo_etat_avant": {
+          "demo_ein": false,
+          "demo_aus": true
+        },
+        "demo_bascule_on": {
+          "ok": true,
+          "modal_rencontre": true,
+          "modal": {
+            "da": true,
+            "titre": "Globale Demo EINSCHALTEN?",
+            "a_un_champ": false,
+            "ok_disabled": false,
+            "ok_texte": "Einschalten"
+          },
+          "clicOk": {
+            "fait": true,
+            "boutons": [
+              {
+                "t": "×",
+                "c": "m-x",
+                "d": false
+              },
+              {
+                "t": "Abbrechen",
+                "c": "btn-ghost",
+                "d": false
+              },
+              {
+                "t": "Einschalten",
+                "c": "btn-prim",
+                "d": false
+              }
+            ]
+          },
+          "toast": {
+            "classe": "toast ok",
+            "texte": "Globale Demo AN — Momentaufnahme erstellt (78)"
+          }
+        },
+        "demo_etat_apres_on": {
+          "demo_ein": true,
+          "demo_aus": false
+        },
+        "lohn_clic_freigeben": {
+          "ok": true
+        },
+        "lohn_ligne_apres_freigeben": {
+          "nom": "T4-MA-STORNO",
+          "boutons": [
+            "↩ Freigabe zurücknehmen"
+          ],
+          "freigegeben_chip": true,
+          "action_cell_absente": false
+        },
+        "lohn_etat_apres_freigeben": {
+          "maId": "74mhuf0",
+          "cloches_total": 44,
+          "cloches_lohn_freigabe": [
+            {
+              "id": "lohn-freigabe:2027-02|74mhuf0",
+              "created_at": "2026-09-04T11:58:12.111Z",
+              "prioritaet": "wichtig",
+              "an": "ma:74mhuf0",
+              "typ": "lohn_freigabe",
+              "titel": "Lohn freigegeben",
+              "text": "2027-02 — Lohnbuchhaltung",
+              "ziel": {
+                "tab": "stunden"
+              }
+            }
+          ]
+        },
+        "lohn_mois_iso": "2027-02",
+        "lohn_tentative_buero_verrouille": {
+          "ok": false,
+          "grund": "carte « Büro-Tag erfassen » introuvable — droit d'écriture absent, ou mois clos"
+        },
+        "lohn_toast_buero_verrouille": null,
+        "lohn_verrou_sans_mesure": "le verrou de la Freigabe N'A PAS PU ÊTRE ISOLÉ : la carte de saisie Büro est déjà masquée par le VERROU BÜRO PROPRE à 2027-02 pour ce fixture (bAbschluss.status ≠ \"offen\", indépendant de freigabeSperre) — chercher un mois/employé où seule la Freigabe verrouille est un scénario de données, hors périmètre écrans/boutons de cette ronde (tentative: {\"ok\":false,\"grund\":\"carte « Büro-Tag erfassen » introuvable — droit d'écriture absent, ou mois clos\"})",
+        "lohn_clic_zurueck": {
+          "ok": true
+        },
+        "lohn_modal_zurueck": {
+          "da": true,
+          "titre": "Lohn-Freigabe zurücknehmen",
+          "a_un_champ": true,
+          "ok_disabled": true,
+          "ok_texte": "Zurücknehmen"
+        },
+        "lohn_modal_rempli": {
+          "da": true,
+          "titre": "Lohn-Freigabe zurücknehmen",
+          "a_un_champ": true,
+          "ok_disabled": false,
+          "ok_texte": "Zurücknehmen"
+        },
+        "lohn_ligne_apres_zurueck": {
+          "nom": "T4-MA-STORNO",
+          "boutons": [
+            "💶 Lohn freigeben"
+          ],
+          "freigegeben_chip": false,
+          "action_cell_absente": false
+        },
+        "verlauf_navigation": {
+          "ok": true,
+          "aktiv": "Verlauf (wer hat was getan)",
+          "gewollt": "Verlauf (wer hat was getan)"
+        },
+        "verlauf_entrees": [
+          {
+            "aktion": "Lohn-Freigabe zurückgenommen",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\nfreigegeben → zurückgenommen",
+            "ref": "2027-02|74mhuf0"
+          },
+          {
+            "aktion": "Lohn freigegeben",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\noffen → freigegeben",
+            "ref": "2027-02|74mhuf0"
+          }
+        ],
+        "lohn_cloche_finale": {
+          "maId": "74mhuf0",
+          "cloches_total": 45,
+          "cloches_lohn_freigabe": [
+            {
+              "id": "lohn-freigabe:2027-02|74mhuf0",
+              "created_at": "2026-09-04T11:58:12.111Z",
+              "prioritaet": "wichtig",
+              "an": "ma:74mhuf0",
+              "typ": "lohn_freigabe",
+              "titel": "Lohn freigegeben",
+              "text": "2027-02 — Lohnbuchhaltung",
+              "ziel": {
+                "tab": "stunden"
+              }
+            },
+            {
+              "id": "lohn-freigabe-zurueck:2027-02|74mhuf0",
+              "created_at": "2026-09-04T11:58:20.480Z",
+              "prioritaet": "wichtig",
+              "an": "ma:74mhuf0",
+              "typ": "lohn_freigabe",
+              "titel": "Lohn-Freigabe zurückgenommen",
+              "text": "2027-02 — Sonde mesureur ln+lohn — vérification écran 04.09.2026",
+              "ziel": {
+                "tab": "stunden"
+              }
+            }
+          ]
+        },
+        "abschluss_etat_avant": {
+          "section_trouvee": true,
+          "boutons": [
+            "1 offen →",
+            "2 offen →",
+            "🔒 Trotzdem schließen"
+          ],
+          "ferme": false
+        },
+        "abschluss_ferme_clic": true,
+        "abschluss_toast_fermeture": {
+          "classe": "toast err",
+          "texte": "Ein Monat in der Zukunft wird nicht geschlossen"
+        },
+        "abschluss_etat_apres_fermeture": {
+          "section_trouvee": true,
+          "boutons": [
+            "1 offen →",
+            "2 offen →",
+            "🔒 Trotzdem schließen"
+          ],
+          "ferme": false
+        },
+        "abschluss_mois_clos_sans_mesure": "« mois clos refuse » NON MESURÉ : le seul mois porteur d'une ligne (Februar 2027) est un mois FUTUR que MonatsAbschluss refuse lui-même de fermer (toast lu: {\"classe\":\"toast err\",\"texte\":\"Ein Monat in der Zukunft wird nicht geschlossen\"}) — fermer un mois PASSÉ porteur d'une ligne réelle est un scénario de données, hors périmètre écrans/boutons",
+        "demo_bascule_off": {
+          "ok": true,
+          "modal_rencontre": false,
+          "modal": {
+            "da": false
+          },
+          "clicOk": null,
+          "toast": null
+        },
+        "c5_export_boutons_master": {
+          "pdf": true,
+          "excel": true,
+          "csv": true,
+          "datev": true,
+          "hint": false
+        },
+        "c5_segments_master": [
+          "Lohn-Monat",
+          "Mitarbeiter-Verlauf",
+          "Nachweis",
+          "Büro",
+          "Abzüge",
+          "Klärung",
+          "Konditionen"
+        ],
+        "c5_role_sans_droit_absent": "« Einsatzleitung » non offert — vérification du rôle sans droit SANS_MESURE (offerts: [\"👑 Administrator\",\"Abmelden\"])",
+        "ln_navigation_master": {
+          "ok": true,
+          "aktiv": "Leistungsnachweise 4",
+          "gewollt": "Leistungsnachweise"
+        },
+        "ln_cartes_master": [
+          {
+            "texte": "🗓 31.08.26 🛠 P-R01-A12-MITTERNACHT 📄 ANGEFORDERT OHNE LN OHNE RE 23:00-07:00 Kein Sakra — ganzes Team: P-R01-VOLLZEIT MO LN? ⏳ Wartet auf",
+            "a_entkoppeln": false,
+            "a_zurueck": false,
+            "a_akzeptieren": false
+          },
+          {
+            "texte": "🗓 31.08.26 🛠 P-R07-A12-KASTEN 📄 ANGEFORDERT OHNE LN OHNE RE 07:00-15:00 Kein Sakra — ganzes Team: — MO LN? ⏳ Wartet auf den Leistungsnach",
+            "a_entkoppeln": false,
+            "a_zurueck": false,
+            "a_akzeptieren": false
+          },
+          {
+            "texte": "🗓 31.08.26 🛠 P-R08-A6 📄 ANGEFORDERT OHNE LN OHNE RE 07:00-15:00 Kein Sakra — ganzes Team: — MO LN? ⏳ Wartet auf den Leistungsnachweis des",
+            "a_entkoppeln": false,
+            "a_zurueck": false,
+            "a_akzeptieren": false
+          },
+          {
+            "texte": "🗓 31.08.26 🛠 P-R08-A6 📄 ANGEFORDERT OHNE LN OHNE RE 07:00-15:00 Kein Sakra — ganzes Team: — MO LN? ⏳ Wartet auf den Leistungsnachweis des",
+            "a_entkoppeln": false,
+            "a_zurueck": false,
+            "a_akzeptieren": false
+          }
+        ],
+        "ln_role_sans_droit_offre": {
+          "ok": false,
+          "grund": "« Lohnbuchhaltung » n'est pas offert",
+          "offerts": [
+            "👑 Administrator",
+            "Abmelden"
+          ]
+        },
+        "ln_role_sans_droit_absent": "« Lohnbuchhaltung » non offert — vérification du rôle sans droit SANS_MESURE (offerts: [\"👑 Administrator\",\"Abmelden\"])",
+        "ln_geste_sans_mesure": "aucune carte LN « akzeptiert » dans la semaine ouverte du couloir de mesure — le geste ⑤ (entkoppeln) et la ligne de Verlauf qui en dépend sont SANS_MESURE (construire un LN accepté est un scénario, hors du périmètre « écrans et boutons » de cette ronde) ; l'écran, le menu et le rôle gardé (⑥, via l'absence de l'entrée pour Lohnbuchhaltung ci-dessus) restent mesurés"
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-MESLNLOHN",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 4.5,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-04T12:30:21.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « MESLNLOHN » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-04T11:24:03.368Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

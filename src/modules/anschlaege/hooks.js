@@ -98,9 +98,13 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
       // écrit au Verlauf. Un journal qui dit « System » ne répond pas à la
       // question pour laquelle il existe ; on lui passe donc la personne qui
       // a cliqué, comme `erstellen` le fait déjà pour l'auteur.
-      loeschen: async (id) => {
+      // 04.09.2026 — RÈGLE (1) : la boîte demande maintenant un MOTIF avant
+      // d'effacer. Un motif qui s'arrête à l'écran n'est pas une trace : il
+      // traverse la porte et devient la colonne `grund` du Verlauf (n°158).
+      loeschen: async (id, grund) => {
         const { leser: L } = ref.current;
-        await anschlaegeRepository.loeschen({ id, von: (L && L.name) || null, vonRolle: (L && L.drole) || null });
+        await anschlaegeRepository.loeschen({ id, grund: grund || null,
+          von: (L && L.name) || null, vonRolle: (L && L.drole) || null });
         refetch();
       },
       alsGelesen: async (id) => {

@@ -167,13 +167,27 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
     return (
       <div className="kf-lt-akt no-print" style={{ marginTop: 6, gap: 6, flexWrap: "wrap" }}>
         <span className="fns b">⇄ {transfer.artikel} · {transfer.von} →</span>
-        <input className="inp" list="mat-transfer-ziele" style={{ minWidth: 160 }}
-          placeholder={tt("Ziel-Baustelle")} value={transfer.nach}
-          onChange={(e) => setTransfer({ ...transfer, nach: e.target.value, empfaenger: "" })} />
+        {/* ============================================================
+            04.09.2026, audit des champs (B, territoire 3, l.170-193) — LA BARRE
+            DE TRANSFERT. Six champs sans étiquette, six largeurs en px
+            réinventées (160/80/180/130/180/200) : le placeholder servait de nom
+            et disparaissait à la frappe. Chaque champ porte maintenant son
+            `<label class="lbl">` et une largeur NOMMÉE de la maison (R8).
+            Le `<select>` d'état prend `w-kurz` (20ch) plutôt que le `w-text`
+            de l'audit des champs : un select natif ne fait pas d'ellipse, et
+            20ch tient « gata de utilizare » (ro, 17) — c'est la réponse au
+            point 3 de l'audit des cadres, sans largeur en px.
+            ============================================================ */}
+        <label className="lbl">{tt("Ziel-Baustelle")}
+          <input className="inp w-kurz" list="mat-transfer-ziele"
+            placeholder={tt("Ziel-Baustelle")} value={transfer.nach}
+            onChange={(e) => setTransfer({ ...transfer, nach: e.target.value, empfaenger: "" })} /></label>
         <datalist id="mat-transfer-ziele">{baustellen.map((b) => <option key={b} value={b} />)}</datalist>
-        <input className="inp" style={{ width: 80 }} type="number" min="1" max={transfer.max}
-          value={transfer.menge} onChange={(e) => setTransfer({ ...transfer, menge: e.target.value })} />
-        <select className="inp" style={{ minWidth: 180 }} value={transfer.empfaenger}
+        <label className="lbl">{tt("Menge")}
+          <input className="inp w-menge" type="number" min="1" max={transfer.max}
+            value={transfer.menge} onChange={(e) => setTransfer({ ...transfer, menge: e.target.value })} /></label>
+        <label className="lbl">{tt("Empfänger")}
+        <select className="inp w-kurz" value={transfer.empfaenger}
           onChange={(e) => setTransfer({ ...transfer, empfaenger: e.target.value })}>
           <option value="">{tt("— Empfänger (Pflicht) —")}</option>
           {geplant.length > 0 && <optgroup label={tt("Auf der Ziel-Baustelle eingeplant")}>
@@ -181,18 +195,21 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
           <optgroup label={tt("Andere (Grund Pflicht)")}>
             {mitarbeiter.filter((m) => !geplant.some((n) => normName(n) === normName(m.name)))
               .map((m) => <option key={m.id} value={m.name}>{m.name}</option>)}</optgroup>
-        </select>
-        <select className="inp" style={{ width: 130 }} value={transfer.zustand}
+        </select></label>
+        <label className="lbl">{tt("Zustand")}
+        <select className="inp w-kurz" value={transfer.zustand}
           onChange={(e) => setTransfer({ ...transfer, zustand: e.target.value })}>
           <option value="einsatzbereit">{tt("einsatzbereit")}</option>
           <option value="defekt">{tt("defekt")}</option>
-        </select>
-        <input className="inp" style={{ minWidth: 180 }} placeholder={tt("Grund (Pflicht)")}
-          value={transfer.grund} onChange={(e) => setTransfer({ ...transfer, grund: e.target.value })} />
+        </select></label>
+        <label className="lbl">{tt("Grund (Pflicht)")}
+          <input className="inp w-text" placeholder={tt("Grund (Pflicht)")}
+            value={transfer.grund} onChange={(e) => setTransfer({ ...transfer, grund: e.target.value })} /></label>
         {transfer.empfaenger && !istGeplant &&
-          <input className="inp" style={{ minWidth: 200 }}
-            placeholder={tt("Warum NICHT ein Eingeplanter? (Pflicht)")}
-            value={transfer.abwGrund} onChange={(e) => setTransfer({ ...transfer, abwGrund: e.target.value })} />}
+          <label className="lbl">{tt("Warum NICHT ein Eingeplanter? (Pflicht)")}
+            <input className="inp w-text"
+              placeholder={tt("Warum NICHT ein Eingeplanter? (Pflicht)")}
+              value={transfer.abwGrund} onChange={(e) => setTransfer({ ...transfer, abwGrund: e.target.value })} /></label>}
         <input type="file" accept="image/*,application/pdf" style={{ maxWidth: 190 }}
           onChange={async (e) => { const f = e.target.files && e.target.files[0]; e.target.value = "";
             if (!f) return;
@@ -355,6 +372,12 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
         + `\n${reich.ausgaben.length}× ${tt("Ausgabe")}:\n`
         + reich.ausgaben.map((b) => `• ${zeitLang(b.ts)} · ${b.menge || 0} · ${b.empfaenger || "—"}`).join("\n")
         + "\n→ " + tt("zurück ins Lager (sofort, ohne Prüfung)"),
+      // 04.09.2026 (règle 1) — audit A2-33 : la portée était écrite, mais rien
+      // n'exigeait un geste VOLONTAIRE pour un Storno qui ferme plusieurs
+      // remises d'un coup. `wort` le demande. Pas de mot d'irréversible : le
+      // Storno se relève (« ↺ Storno aufheben », ronde 7).
+      gefahr: true,
+      wort: tt("STORNIEREN"),
       eingabe: { label: "Grund (Pflicht — z. B. Baustelle storniert, nicht abgeholt)", pflicht: true },
       okLabel: tt("Stornieren"),
     });
@@ -395,6 +418,12 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
     const a = await frage({
       titel: tt("Diese Verlaufszeile wirklich löschen?"),
       text: `${(artById.get(b.artikelId) || {}).name || b.artikelId} · ${b.menge} · ${b.baustelle || "—"}`,
+      // 04.09.2026 (règle 1) — audit A2-31 : le motif était obligatoire, mais
+      // AUCUNE phrase ne disait ce qu'on perd. Une ligne du Journal est la
+      // preuve d'un mouvement de stock : elle ne revient pas.
+      details: tt("Die Bewegung verschwindet aus dem Verlauf; der Bestand bleibt, wie er jetzt ist.")
+        + " " + tt("Dieser Schritt ist unwiderruflich."),
+      gefahr: true, okLabel: tt("Ja, Verlaufszeile löschen"),
       eingabe: { label: "Grund der Löschung (wird mit Ihrem Namen protokolliert)", pflicht: true },
     });
     if (!a.ok) return;
@@ -404,7 +433,13 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
     // Remise à zéro d'un tableau de bord entier : motif obligatoire ET mot.
     const a = await frage({
       titel: tt("Material-Dashboard wirklich vollständig zurücksetzen?"),
-      details: tt("Inventar und QR-Einstellungen bleiben erhalten."),
+      // 04.09.2026 (règle 1) — audit A2-32 : le `details` ne disait que ce qui
+      // RESTE. Ce qui PART — tout l'historique des mouvements, la preuve de
+      // chaque sortie et de chaque retour — n'était nommé nulle part.
+      details: tt("Der gesamte Bewegungsverlauf (Ausgaben, Rückgaben, Verluste) wird gelöscht.")
+        + " " + tt("Inventar und QR-Einstellungen bleiben erhalten.")
+        + " " + tt("Dieser Schritt ist unwiderruflich."),
+      gefahr: true,
       eingabe: { label: "Grund für das Zurücksetzen (Pflicht)", pflicht: true },
       wort: tt("ZURÜCKSETZEN"), okLabel: tt("Zurücksetzen"),
     });
@@ -741,10 +776,17 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                         {AUSNAHME_ARTEN.map((k) => (
                           <option key={k} value={k}>{tt(AUSNAHME_WORT[k])}</option>))}
                       </select>
+                      {/* 04.09.2026, audit des champs (B, territoire 3, l.745-777) :
+                          la Sammel-Rückgabe est le MÊME formulaire que la barre
+                          de transfert plus haut, écrit une deuxième fois. Il
+                          reçoit les mêmes étiquettes et les mêmes largeurs
+                          nommées (R8), corrigés ensemble comme l'audit le
+                          demande — pas l'un après l'autre. */}
                       {a.art && (
-                        <input className="inp sm" type="number" min="1" max={z.gesamt} style={{ maxWidth: 80 }}
-                          placeholder={tt("alle")} value={a.menge ?? ""}
-                          onChange={(e) => setSammelAus((x) => ({ ...x, [z.id]: { ...a, menge: e.target.value } }))} />
+                        <label className="lbl">{tt("Menge")}
+                          <input className="inp sm w-menge" type="number" min="1" max={z.gesamt}
+                            placeholder={tt("alle")} value={a.menge ?? ""}
+                            onChange={(e) => setSammelAus((x) => ({ ...x, [z.id]: { ...a, menge: e.target.value } }))} /></label>
                       )}
                       {/* §6.4 — un transfert n'est pas un retour : il faut dire
                           OÙ et À QUI, sinon le matériel disparaîtrait des radars. */}
@@ -753,13 +795,15 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                         const istDortGeplant = geplantDort.some((n) => normName(n) === normName(a.empfaenger || ""));
                         return (
                           <span style={{ display: "flex", gap: 6, flexWrap: "wrap", width: "100%", marginTop: 4 }}>
-                            <input className="inp sm" list="mat-sammel-ziele" style={{ minWidth: 150 }}
-                              placeholder={tt("Ziel-Baustelle (Pflicht)")} value={a.ziel || ""}
-                              onChange={(e) => setSammelAus((x) => ({ ...x, [z.id]: { ...a, ziel: e.target.value, empfaenger: "" } }))} />
+                            <label className="lbl">{tt("Ziel-Baustelle (Pflicht)")}
+                              <input className="inp sm w-kurz" list="mat-sammel-ziele"
+                                placeholder={tt("Ziel-Baustelle (Pflicht)")} value={a.ziel || ""}
+                                onChange={(e) => setSammelAus((x) => ({ ...x, [z.id]: { ...a, ziel: e.target.value, empfaenger: "" } }))} /></label>
                             <datalist id="mat-sammel-ziele">
                               {baustellen.filter((b) => normName(b) !== normName(z.baustelle))
                                 .map((b) => <option key={b} value={b} />)}</datalist>
-                            <select className="inp sm" style={{ minWidth: 170 }} value={a.empfaenger || ""}
+                            <label className="lbl">{tt("Empfänger")}
+                            <select className="inp sm w-kurz" value={a.empfaenger || ""}
                               onChange={(e) => setSammelAus((x) => ({ ...x, [z.id]: { ...a, empfaenger: e.target.value } }))}>
                               <option value="">{tt("— Empfänger (Pflicht) —")}</option>
                               {geplantDort.length > 0 && <optgroup label={tt("Auf der Ziel-Baustelle eingeplant")}>
@@ -767,16 +811,18 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                               <optgroup label={tt("Andere (Grund Pflicht)")}>
                                 {mitarbeiter.filter((m) => !geplantDort.some((n) => normName(n) === normName(m.name)))
                                   .map((m) => <option key={m.id} value={m.name}>{m.name}</option>)}</optgroup>
-                            </select>
+                            </select></label>
                             {a.empfaenger && !istDortGeplant && (
-                              <input className="inp sm" style={{ minWidth: 180 }}
-                                placeholder={tt("Warum NICHT ein Eingeplanter? (Pflicht)")}
-                                value={a.abwGrund || ""}
-                                onChange={(e) => setSammelAus((x) => ({ ...x, [z.id]: { ...a, abwGrund: e.target.value } }))} />
+                              <label className="lbl">{tt("Warum NICHT ein Eingeplanter? (Pflicht)")}
+                                <input className="inp sm w-text"
+                                  placeholder={tt("Warum NICHT ein Eingeplanter? (Pflicht)")}
+                                  value={a.abwGrund || ""}
+                                  onChange={(e) => setSammelAus((x) => ({ ...x, [z.id]: { ...a, abwGrund: e.target.value } }))} /></label>
                             )}
-                            <input className="inp sm" style={{ minWidth: 160 }} placeholder={tt("Grund des Transfers")}
-                              value={a.grund || ""}
-                              onChange={(e) => setSammelAus((x) => ({ ...x, [z.id]: { ...a, grund: e.target.value } }))} />
+                            <label className="lbl">{tt("Grund des Transfers")}
+                              <input className="inp sm w-text" placeholder={tt("Grund des Transfers")}
+                                value={a.grund || ""}
+                                onChange={(e) => setSammelAus((x) => ({ ...x, [z.id]: { ...a, grund: e.target.value } }))} /></label>
                           </span>
                         );
                       })()}
@@ -918,9 +964,13 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                   </div>
                   {ablOffen === r.id &&
                     <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6 }}>
-                      <input className="inp" style={{ flex: "1 1 220px" }} value={ablGrund}
-                        onChange={(e) => setAblGrund(e.target.value)}
-                        placeholder={tt("Warum wird die Rückgabe abgelehnt?")} />
+                      {/* 04.09.2026, audit des champs (l.921) : l'étiquette
+                          manquait ; la largeur (`flex:1 1 220px`) est juste et
+                          ne bouge pas. */}
+                      <label className="lbl" style={{ flex: "1 1 220px" }}>{tt("Warum wird die Rückgabe abgelehnt?")}
+                        <input className="inp" value={ablGrund}
+                          onChange={(e) => setAblGrund(e.target.value)}
+                          placeholder={tt("Warum wird die Rückgabe abgelehnt?")} /></label>
                       <button className="btn-mini red" disabled={busyId === r.id || !clean(ablGrund)}
                         onClick={() => pruefen(r, "abgelehnt", ablGrund)}>{tt("Ablehnung senden")}</button>
                       <button className="btn-ghost sm" disabled={busyId === r.id}
@@ -1240,7 +1290,13 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                               // Le site de POSITION (l. ~305, n°261) tranche déjà
                               // ainsi, mot pour mot.
                               if(!(rueck>0))return toast&&toast(tt("Nichts mehr draußen — bereits zurückgebucht"),"warn");
-                              const a=await frage({titel:tt("Grund des Stornos?"),
+                              // 04.09.2026 (règle 1 de Wilfrid) — audit A2-34 :
+                              // « Grund des Stornos? » ne POSAIT PAS de
+                              // question de confirmation ; on demandait un
+                              // motif pour un geste jamais annoncé. Le titre
+                              // demande maintenant si l'on est sûr, et nomme
+                              // l'acte ; le motif reste obligatoire.
+                              const a=await frage({titel:tt("Diese Ausgabe wirklich stornieren?"),
                               // Même défaut, trouvé au balayage : ce bouton
                               // n'a JAMAIS nommé son article non plus.
                               text:`${(artById.get(b.artikelId)||{}).name||b.artikelId} · ${rueck}${rueck<gesamt?`/${gesamt}`:""} · ${b.baustelle||"—"}`,
@@ -1249,7 +1305,13 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                               // seulement est encore dehors » — le nombre disait
                               // vrai, la phrase sur-promettait. Elle ne sort
                               // donc que lorsqu'il RESTE quelque chose.
-                              details:rueck>0&&rueck<gesamt?`⚠ ${tt("Nur ein Teil ist noch draußen — nur diese Menge kehrt ins Lager zurück.")}`:null,
+                              details:(rueck>0&&rueck<gesamt?`⚠ ${tt("Nur ein Teil ist noch draußen — nur diese Menge kehrt ins Lager zurück.")}\n`:"")
+                              // 04.09.2026 : la gravité se dit HONNÊTEMENT. Le
+                              // Storno n'est pas irréversible — « ↺ Storno
+                              // aufheben » vit deux boutons plus loin (ronde 7)
+                              // — donc pas un mot d'irréversible ici.
+                              +tt("Die Menge wird sofort ins Lager zurückgebucht. Beide Schritte bleiben im Verlauf."),
+                              gefahr:true,
                               eingabe:{label:tt("Grund"),pflicht:true},okLabel:tt("Stornieren")});
                               if(!a||!a.ok||!String(a.text).trim())return;const grund=a.text;
                               try{await mat.ausgabeStornieren(b.id, wer, grund);toast&&toast(tt("Storniert — Menge zurück im Lager ✓"));}

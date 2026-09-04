@@ -18,6 +18,7 @@ import { zahlungStatus, zahlungDifferenz, zahlungVorgabe, kuendigungsDeadline,
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
+import DatumFeld from "../../../components/DatumFeld.jsx";
 // 04.09.2026, constructeur R7 — LA MATRICE D'ÉCRITURE, comme à l'écran des
 // maisons (UnterkunftHaeuser.jsx l.130-156, axe A1 de la ronde 13). Les
 // gestes NEUFS de cet écran touchent des euros : ils s'effacent quand
@@ -286,9 +287,9 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
               <label>{tt("Vertragspartner")}
                 <input className="inp" value={form.partner} onChange={(e) => setForm({ ...form, partner: e.target.value })} /></label>
               <label>{tt("von")}
-                <input className="inp" type="date" value={form.von} onChange={(e) => setForm({ ...form, von: e.target.value })} /></label>
+                <DatumFeld className="inp" value={form.von} onChange={(e) => setForm({ ...form, von: e.target.value })} /></label>
               <label>{tt("bis (leer = offen)")}
-                <input className="inp" type="date" value={form.bis} onChange={(e) => setForm({ ...form, bis: e.target.value })} /></label>
+                <DatumFeld className="inp" value={form.bis} onChange={(e) => setForm({ ...form, bis: e.target.value })} /></label>
               <label>{tt("Miete €/Monat")}
                 <input className="inp" type="number" step="0.01" value={form.betrag} onChange={(e) => setForm({ ...form, betrag: e.target.value })} /></label>
               <label>{tt("Nebenkosten €")}

@@ -94,9 +94,15 @@ export default function AdressenErfassen({ mitarbeiter, baustellen, tt,
             {`${tt("Baustellen ohne Adresse")} (${ohneBau.length})`}
           </div>
           {ohneBau.map((b) => (
+            /* Audit « les textes qui ne tiennent pas dans leur cadre »,
+               04.09.2026 — 190 px FIXES sur un nom de chantier libre, dans une
+               ligne flex sans repli : un mot composé allemand débordait le span
+               et poussait l'`<input>` voisin hors du cadre. La largeur devient
+               un plafond (`0 1 190px`), le mot peut se couper, la ligne peut
+               passer à la ligne. */
             <label key={b.bi} className="fns"
-              style={{ display: "flex", gap: 6, alignItems: "center", marginTop: 3 }}>
-              <span style={{ width: 190, color: "#555" }}>{b.titel}</span>
+              style={{ display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center", marginTop: 3 }}>
+              <span style={{ flex: "0 1 190px", minWidth: 0, overflowWrap: "anywhere", color: "#555" }}>{b.titel}</span>
               <input className="inp" type="text" style={{ flexGrow: 1 }}
                 value={bauWerte[b.bi] || ""}
                 onChange={(e) => setBauWerte({ ...bauWerte, [b.bi]: e.target.value })}/>
@@ -111,9 +117,11 @@ export default function AdressenErfassen({ mitarbeiter, baustellen, tt,
             {`${tt("Mitarbeiter ohne Startadresse")} (${ohneMa.length})`}
           </div>
           {ohneMa.map((m) => (
+            /* Même faute, même geste : un nom de personne dans un cadre de
+               190 px fixes, ligne flex sans repli. */
             <label key={m.id} className="fns"
-              style={{ display: "flex", gap: 6, alignItems: "center", marginTop: 3 }}>
-              <span style={{ width: 190, color: "#555" }}>{m.name}</span>
+              style={{ display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center", marginTop: 3 }}>
+              <span style={{ flex: "0 1 190px", minWidth: 0, overflowWrap: "anywhere", color: "#555" }}>{m.name}</span>
               <input className="inp" type="text" style={{ flexGrow: 1 }}
                 value={maWerte[m.id] || ""}
                 onChange={(e) => setMaWerte({ ...maWerte, [m.id]: e.target.value })}/>

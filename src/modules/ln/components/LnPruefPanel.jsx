@@ -15,6 +15,10 @@ import { euro, clean } from "../../../lib/format.js";
 // Mehrerlöspotenzial comparaient donc des jours décalés d'un cran.
 import { isoDay } from "../../../lib/dates.js";
 import { lnPriorisieren, mehrerloesPotenzial, lnPruefscore, LN_STUFE_WORT } from "../pruefscore.js";
+// 04.09.2026 — RÈGLE (2) DE WILFRID : la forme UNIQUE d'une tuile ouvrable de
+// la maison (role="button" + tabIndex + Enter/Espace). Une seule définition,
+// pour que le clavier ne soit jamais oublié dans un coin de l'app.
+import { klickbar } from "../../koordination/logic.js";
 
 const STUFE_FARBE = { sauber: "gruen", kleine_abweichung: "grau",
   pruefen: "orange", kritisch: "rot", ungeprueft: "grau" };
@@ -79,13 +83,19 @@ export default function LnPruefPanel({ liste = [], alleWochen = [], stundensatz 
 
         {prioritaet.length > 0 &&
           <div className="kf-liste" style={{ marginTop: 10 }}>
+            {/* 04.09 — RÈGLE (2) : la tuile ENTIÈRE s'ouvre, pas seulement son
+                petit lien. Le bouton interne reste (il NOMME le geste) et coupe
+                la propagation, comme l'exige la règle. */}
             {prioritaet.map((f, i) => (
-              <div key={f.lnId} className={"kf-item " + (i === 0 ? "rot" : "orange")}>
+              <div key={f.lnId}
+                className={"kf-item " + (i === 0 ? "rot" : "orange") + (onOeffnen ? " klickbar" : "")}
+                title={onOeffnen ? tt("Leistungsnachweis öffnen") : undefined}
+                {...(onOeffnen ? klickbar(() => onOeffnen(f.e)) : {})}>
                 <div className="kf-item-h">
                   <b className="kf-item-t">{i === 0 ? "① " : `${i + 1}. `}{clean(f.baustelle)}</b>
                   <span className="grow" />
                   {onOeffnen && <button className="linkbtn no-print"
-                    onClick={() => onOeffnen(f.e)}>{tt("öffnen")}</button>}
+                    onClick={(ev) => { ev.stopPropagation(); onOeffnen(f.e); }}>{tt("öffnen")}</button>}
                 </div>
                 <div className="kf-item-z"><span className="fns">{f.gruende.join(" · ")}</span></div>
               </div>))}
@@ -95,8 +105,25 @@ export default function LnPruefPanel({ liste = [], alleWochen = [], stundensatz 
         {scores.length > 0 && <>
           <div className="lbl" style={{ marginTop: 12 }}>{tt("Eingereichte LN — nur die Unterschiede")}</div>
           <div className="kf-liste">
+            {/* ============================================================
+                04.09.2026 — RÈGLE (2) DE WILFRID : « si c'est cliquable,
+                ouvrable » (audit-kacheln C-3). Ces cartes résument un LN DÉPOSÉ
+                et ses différences, et n'avaient AUCUNE porte : il fallait
+                retrouver de mémoire la ligne correspondante dans le
+                LN-Management. Le geste d'ouverture existait déjà dans ce
+                fichier, vingt lignes plus haut, sur le bloc « prioritaet » —
+                c'est le même `onOeffnen`, recopié sur la tuile.
+
+                `klickbar()` (koordination/logic.js) est la forme unique de la
+                maison : role="button", tabIndex, Enter ET Espace. Une tuile qui
+                ne s'ouvre qu'à la souris n'est ouverte que pour la moitié des
+                gens.
+                ============================================================ */}
             {scores.map(({ e, s }) => (
-              <div key={e.key} className={"kf-item " + (STUFE_FARBE[s.stufe] || "grau")}>
+              <div key={e.key}
+                className={"kf-item " + (STUFE_FARBE[s.stufe] || "grau") + (onOeffnen ? " klickbar" : "")}
+                title={onOeffnen ? tt("Leistungsnachweis öffnen") : undefined}
+                {...(onOeffnen ? klickbar(() => onOeffnen(e)) : {})}>
                 <div className="kf-item-h">
                   <b className="kf-item-t">{clean(e.title)}</b>
                   <span className="grow" />

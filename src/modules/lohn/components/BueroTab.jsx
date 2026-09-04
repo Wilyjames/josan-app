@@ -23,6 +23,7 @@ import { rechteDienst } from "../../../lib/dienste.js";
 // Q25 (03.09.2026) : qui SAISIT les heures de bureau se lit dans la même
 // matrice — domaine « buero », posé dans roles.js le même matin.
 import { darfSchreiben } from "../../../lib/roles.js";
+import DatumFeld from "../../../components/DatumFeld.jsx";
 import { bueroRepository, bueroMonat, bueroLohnMonat, bueroSoll, ventilation, bueroCsvDatev, BUERO_QK } from "../buero.js";
 // n°238 : l'état du mois vient de son autorité, jamais d'un second calcul.
 import { abschlussRepository, abschlussVermerk } from "../../abschluss/index.js";
@@ -437,7 +438,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                     {(sd.mitarbeiter || []).map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
                   </select></label>
                 <label>{tt("Datum")}
-                  <input className="inp" type="date" value={form.datum} onChange={(e) => setForm({ ...form, datum: e.target.value })} /></label>
+                  <DatumFeld className="inp" value={form.datum} onChange={(e) => setForm({ ...form, datum: e.target.value })} /></label>
                 <label>{tt("von")}
                   <input className="inp" placeholder="09:00" value={form.von}
                     onChange={(e) => setForm({ ...form, von: e.target.value })} /></label>
@@ -495,9 +496,11 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                                 onClick={() => { setAufhebenFuer(e.id); setAufhebenGrund(""); }}>
                                 ↩ {tt("Entscheidung zurücknehmen")}</button>
                             : <span className="rowbtns" style={{ gap: 6, marginTop: 4 }}>
-                                <input className="inp" value={aufhebenGrund}
-                                  placeholder={tt("Grund (Pflicht)")}
-                                  onChange={(ev) => setAufhebenGrund(ev.target.value)} />
+                                {/* 04.09 — RÈGLE (3) : label visible + 3 lignes. */}
+                                <label className="lbl grow" style={{ minWidth: 0 }}>
+                                  {tt("Grund (Pflicht)")}
+                                  <textarea className="inp ta" rows={3} value={aufhebenGrund}
+                                    onChange={(ev) => setAufhebenGrund(ev.target.value)} /></label>
                                 <button className="btn-mini" disabled={!aufhebenGrund.trim()} onClick={async () => {
                                   try {
                                     await bueroRepository.pruefungAufheben(e.id, aufhebenGrund, wer, drole || null, schreibRechte);
@@ -557,7 +560,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                         <div className="uk-kopf"><b className="uk-name">✎ {tt("Büro-Stunden korrigieren")}</b></div>
                         <div className="fgrid" style={{ marginTop: 8 }}>
                           <label>{tt("Datum")}
-                            <input className="inp" type="date" value={korrForm.datum}
+                            <DatumFeld className="inp" value={korrForm.datum}
                               onChange={(ev) => setKorrForm({ ...korrForm, datum: ev.target.value })} /></label>
                           <label>{tt("von")}
                             <input className="inp" placeholder="09:00" value={korrForm.von}
@@ -571,8 +574,10 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                           <label className="f2">{tt("Notiz")}
                             <input className="inp" value={korrForm.notiz}
                               onChange={(ev) => setKorrForm({ ...korrForm, notiz: ev.target.value })} /></label>
+                          {/* 04.09 — RÈGLE (3) : le label était déjà juste ;
+                              il manquait la hauteur d'un vrai motif. */}
                           <label className="f2">{tt("Grund der Korrektur (Pflicht)")}
-                            <input className="inp" value={korrGrund}
+                            <textarea className="inp ta" rows={3} value={korrGrund}
                               onChange={(ev) => setKorrGrund(ev.target.value)} /></label>
                           <div className="fakt">
                             <button className="btn-mini" disabled={!korrGrund.trim()}
@@ -651,9 +656,12 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                   {tt("Monat wieder öffnen")}</button>}
               {darfSchliessen && oeffnenOffen &&
                 <div className="rowbtns" style={{ marginTop: 8, gap: 8 }}>
-                  <input className="inp" value={grund}
-                    placeholder={tt("Warum wird der Monat wieder geöffnet?")}
-                    onChange={(e) => setGrund(e.target.value)} />
+                  {/* 04.09 — RÈGLE (3) : rouvrir un mois de paie est grave, le
+                      champ qui le motive doit être à sa mesure. */}
+                  <label className="lbl grow" style={{ minWidth: 0 }}>
+                    {tt("Warum wird der Monat wieder geöffnet?")}
+                    <textarea className="inp ta" rows={3} value={grund}
+                      onChange={(e) => setGrund(e.target.value)} /></label>
                   <button className="btn-mini" disabled={!grund.trim()} onClick={async () => {
                     try {
                       await bueroRepository.monatOeffnen(monat, grund, wer, drole || null, schreibRechte);
@@ -685,8 +693,17 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                 // motif, et la porte est juste au-dessus. Le mot reste exigé :
                 // ce qui se rouvre à la main se ferme aussi à la main.
                 if (!await frage({
+                  // 04.09.2026 — RÈGLE (1), 2ᵉ moitié (audit A2-9). La boîte
+                  // était là, avec son mot à taper ; il n'y manquait QUE la
+                  // phrase. « Keine Änderungen mehr möglich » décrit l'état,
+                  // pas la portée du geste : la doctrine du 04.09 exige l'un
+                  // des trois mots — unwiderruflich / kann nicht rückgängig
+                  // gemacht werden / endgültig. Le mois se rouvre à la main,
+                  // par la porte juste au-dessus : « endgültig », avec sa
+                  // suite, dit exactement cela et rien de plus.
                   titel: tt("Büro-Monat schließen?"), text: monthLabel(monat),
-                  details: tt("Danach sind keine Änderungen mehr möglich."),
+                  details: tt("Danach sind keine Änderungen mehr möglich. Dieser Schritt ist endgültig — nur wer das Recht dazu hat, kann den Monat mit einem Grund wieder öffnen."),
+                  gefahr: true,
                   wort: tt("SCHLIESSEN"), okLabel: tt("Monat schließen"),
                 })) return;
                 // R05/A1 : la `rolle` et la surcharge partent au dépôt — sans

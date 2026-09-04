@@ -1,140 +1,414 @@
 {
-  "joue_le": "2026-09-04T05:38:22.038Z",
+  "joue_le": "2026-09-04T12:52:10.004Z",
   "rapport": "SCHIRM-LETZTER-LAUF.json",
-  "aufruf": "--serveur --url http://localhost:4192 --profil C:/Users/wilfr/JosanV10/couloirs/profil-M9r9k1541 --filtre m9-k0336",
-  "base": "http://localhost:4192",
+  "aufruf": "--serveur --profil C:\\Users\\wilfr\\JosanV10\\couloirs\\profil-mesureurKA --filtre e-kraftstoff-antraege-ecrans",
+  "base": "http://localhost:4173",
   "mode": "LOKAL",
   "geplant": 1,
   "sondes": [
     {
-      "nom": "m9-k0336-convergence-ecriture-echouee",
-      "origine": "K-1678/K-0336 (R08) — convergence apres ecriture de cellule ECHOUEE, mode equipe reel, reseau neutralise",
+      "nom": "e-kraftstoff-antraege-ecrans",
+      "origine": "Mesureur kraftstoff+antraege, 04.09.2026 — vérification à l'écran des 4 éléments de gebaut-abc.json (t=kraftstoff+antraege)",
       "verdict": "ROUGE",
       "assertions": [
         {
           "ok": true,
-          "phrase": "le profil arrive connecte, MODE EQUIPE (aucune activation de la demo)"
+          "phrase": "le profil V10 arrive connecté"
         },
         {
           "ok": true,
-          "phrase": "le magasin MEM/DEMO n'est PAS active — on est bien en mode equipe reel (le mecanisme sous mesure n'existe qu'ici)"
+          "phrase": "le rôle master (Administrator) est actif au départ"
         },
         {
           "ok": true,
-          "phrase": "le role Administrator est actif"
+          "phrase": "« Kraftstoff » se rend pour master (groupe PLANUNG, domaine « fuel »)"
         },
         {
           "ok": true,
-          "phrase": "l'intercepteur reseau est pose : toute ecriture (POST/PATCH/PUT) hors localhost sera comptee PUIS ABORTEE avant de quitter la machine"
+          "phrase": "l'onglet « Belege & Konten » s'atteint depuis Kraftstoff"
         },
         {
           "ok": true,
-          "phrase": "window.storage.set est enveloppe (compteur d'appels)"
+          "phrase": "Verwaltung (sans le domaine « fuel ») N'ATTEINT PAS « Kraftstoff » — groupe « PLANUNG » absent du menu"
         },
         {
           "ok": true,
-          "phrase": "l'ecran « Wochenplan » se rend en mode equipe"
+          "phrase": "« Anträge » se rend pour master"
         },
         {
           "ok": true,
-          "phrase": "un Kasten s'ouvre (« P-R01-A12-MITTERNACHT\n×\n23:00-07:00\nP-\nP-R01-VOLLZEIT\n100 SI »)"
+          "phrase": "le bouton « ↩ Check-in korrigieren » est PRÉSENT pour master sur au moins une carte (1/1) : [{\"idx\":0,\"texte\":\"🟢 T4-MA-STORNO P-TEST17-STORNO PÜNKTLICH 🕒 18.08.26 ↩ Check-in korrigieren\",\"a_bouton_korrigieren\":true,\"a_chip_korrigiert\":false,\"nb_korrekturen_affichees\":0}]"
         },
         {
           "ok": true,
-          "phrase": "le champ « Kunde » se trouve dans le Kasten ouvert (valeur d'origine : «  »)"
+          "phrase": "DÉCISION C2 CONFIRMÉE À L'ÉCRAN : aucun bouton 🗑 de suppression n'apparaît sur « Anträge » (entfallen + la corbeille de la ronde 7 suffisent, comme tranché)"
         },
         {
           "ok": true,
-          "phrase": "le semis « P-M9-CONV-mtmiwlzg » se pose dans le champ (evenements input+change+blur reels)"
+          "phrase": "la Démo globale est ACTIVE avant tout geste d'écriture (Diagnose → Globale Demo)"
         },
         {
           "ok": true,
-          "phrase": "POSE OPTIMISTE SYNCHRONE : l'ecran affiche deja le semis avant tout aller-retour reseau (lu : « P-M9-CONV-mtmiwlzg »)"
+          "phrase": "LE MOTIF EST PFLICHT : le bouton « ↩ Korrigieren » est FERMÉ tant que le motif est vide, et s'OUVRE une fois rempli (lu: {\"avantGrund\":{\"ok_disabled\":true},\"apresGrund\":{\"ok_disabled\":false}})"
         },
         {
           "ok": true,
-          "phrase": "LE GESTE A DECLENCHE UNE ECRITURE : window.storage.set a ete appele 1 fois (400 ms apres la frappe)"
+          "phrase": "LA VALEUR CHANGE À L'ÉCRAN : la carte porte désormais le chip « korrigiert » et la ligne ↩ ancienne→nouvelle heure (RIEN N'EST EFFACÉ) — lu: {\"idx\":0,\"texte\":\"🟢 T4-MA-STORNO P-TEST17-STORNO PÜNKTLICH 🕒 18.08.26 ↩ KORRIGIERT ↩ 18.08.26 → 18.08.26 — Sonde mesureur kraftstoff+antraege — pas de réseau sur le chantier, arrivée réelle plus tardive (04.09.2026) · master TATSÄCHLICH\",\"a_bouton_korrigieren\":false,\"a_chip_korrigiert\":true,\"nb_korrekturen_affichees\":1}"
         },
         {
           "ok": true,
-          "phrase": "LA TENTATIVE D'ECRITURE A ETE COMPTEE PUIS AVORTEE avant de quitter la machine : 1 requete(s) POST/PATCH/PUT vers supabase.co interceptees et abandonnees (jamais envoyees) — [\"PATCH https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?key=eq.plan%3Aweek%3A31.08-06.09.26&version=eq.40&select=version\"]"
+          "phrase": "LA LIGNE DE VERLAUF « checkin_korrigiert » apparaît (lu : [{\"aktion\":\"Check-in korrigiert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\npuenktlich → puenktlich\",\"ref\":\"checkinId: a281fd73-9aa9-4a8d-986b-5b53bb1bd18c · zuweisungRef: 17.08-23.08.26:2:3:74mhuf0 · baustelle: P-TEST17-STORNO\"},{\"aktion\":\"Bewertung hinzugefügt\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n-5 → -4\",\"ref\":\"mitarbeiterId: 74mhuf0 · quelle: puenktlichkeit · delta: 1 · refTabelle: checkins · refId: a281fd73-9aa9-4a8d-986b-5b53bb1bd18c · notiz: Check-in: pünktlich · #9aaa0204\"},{\"aktion\":\"Pünktlichkeitsnote storniert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n-4 → -5\",\"ref\":\"mitarbeiterId: 74mhuf0 · entfernt: 1 · punkte: 1 · notiz: Check-in: pünktlich · #a281fd73\"},{\"aktion\":\"Demo-Modus ausgeschaltet\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\",\"ref\":\"\"},{\"aktion\":\"Demo-Modus eingeschaltet\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\",\"ref\":\"\"},{\"aktion\":\"Demo-Modus ausgeschaltet\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\",\"ref\":\"\"}])"
         },
         {
           "ok": true,
-          "phrase": "AUCUNE AUTRE ECRITURE EXTERNE n'a ete tentee par un chemin different (compte : 0)"
+          "phrase": "LA CLOCHE ARRIVE CHEZ LE DESTINATAIRE (an: \"ma:74mhuf0\", typ « checkin_korrigiert ») — lu : [{\"id\":\"checkin-korrektur:a281fd73-9aa9-4a8d-986b-5b53bb1bd18c\",\"created_at\":\"2026-09-04T12:54:04.353Z\",\"prioritaet\":\"wichtig\",\"an\":\"ma:74mhuf0\",\"typ\":\"checkin_korrigiert\",\"titel\":\"Dein Check-in wurde korrigiert\",\"text\":\"P-TEST17-STORNO: pünktlich → pünktlich — Sonde mesureur kraftstoff+antraege — pas de réseau sur le chantier, arrivée réelle plus tardive (04.09.2026).\",\"ziel\":{\"tab\":\"antr\"}}]"
         },
         {
           "ok": true,
-          "phrase": "PAS DE CONVERGENCE INSTANTANEE : ~3 s apres l'echec, l'ecran montre TOUJOURS le semis errone (lu : « P-M9-CONV-mtmiwlzg ») — l'echec ne se corrige pas tout seul au premier tick"
+          "phrase": "SEPTEMBRE 2026 EST FERMÉ (première fermeture, n'existait pas encore au sol) — bouton devenu « wieder öffnen » (lu: {\"section_trouvee\":true,\"boutons\":[\"Monat wieder öffnen\"],\"ferme\":true})"
         },
         {
           "ok": true,
-          "phrase": "A ~18 s (au-dela de l'ancien SOLL « 15 s » du Wortlaut), l'ecran montre ENCORE le semis errone (lu : « P-M9-CONV-mtmiwlzg ») — si le filet valait vraiment 15 s comme le dit K-0379, la convergence serait DEJA arrivee ici ; elle ne l'est pas"
-        },
-        {
-          "ok": true,
-          "phrase": "LE FAIT CENTRAL DE K-0336 : ~130 s apres la pose, l'ecran a CONVERGE vers la valeur REELLE du serveur («  »), jamais retenue sur le semis errone — lu : «  ». Le mecanisme est bien le FILET (setInterval 120000 ms, App.jsx), PAS les 15 s du Wortlaut de K-0379 : la convergence n'etait PAS encore arrivee a 18 s (assertion precedente) et EST arrivee apres le cycle de 120 s."
+          "phrase": "LE MOIS CLOS REFUSE VRAIMENT « lohnabzugVorschlagen » pour daniel-hebinger — AUCUN chip « vorgeschlagen » n'apparaît, le toast NOMME le mois/l'état (toast: {\"classe\":\"toast err\",\"texte\":\"Monat 2026-09 ist abgeschlossen — zuerst den Monat wieder öffnen\"}, ligne avant/après: {\"texte\":\"daniel-hebinger -28,48 € Verlauf (1) ▾ Aufrechnung 💶 Vom Lohn abziehen\",\"a_bouton_abziehen\":true,\"a_chip_vorgeschlagen\":false} → {\"texte\":\"daniel-hebinger -28,48 € Verlauf (1) ▾ Aufrechnung 💶 Vom Lohn abziehen\",\"a_bouton_abziehen\":true,\"a_chip_vorgeschlagen\":false})"
         },
         {
           "ok": false,
-          "phrase": "1 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: net::ERR_FAILED @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?key=eq.plan%3Aweek%3A31.08-06.09.26&version=eq.40&select=version"
+          "phrase": "AOÛT 2026 EST FERMÉ (mois déjà inscrit, état « offen » avant cette sonde) — bouton devenu « wieder öffnen » (lu: {\"section_trouvee\":true,\"boutons\":[\"13 offen →\",\"17 offen →\",\"🔒 Trotzdem schließen\"],\"ferme\":false})"
         }
       ],
       "mesures": {
-        "k0336_monkeypatch": {
+        "k_navigation_master": {
+          "ok": true,
+          "aktiv": "Kraftstoff 1",
+          "gewollt": "Kraftstoff"
+        },
+        "k_saldi_master": [
+          {
+            "texte": "daniel-hebinger -28,48 € Verlauf (1) ▾ Aufrechnung 💶 Vom Lohn abziehen",
+            "a_bouton_abziehen": true,
+            "a_chip_vorgeschlagen": false
+          },
+          {
+            "texte": "22zxqsj -0,59 € Verlauf (4) ▾ Aufrechnung 💶 Vom Lohn abziehen",
+            "a_bouton_abziehen": true,
+            "a_chip_vorgeschlagen": false
+          },
+          {
+            "texte": "T14-MA-B 0,00 € Verlauf (0) ▾ Aufrechnung",
+            "a_bouton_abziehen": false,
+            "a_chip_vorgeschlagen": false
+          },
+          {
+            "texte": "T4-MA-STORNO 0,00 € Verlauf (2) ▾ Aufrechnung",
+            "a_bouton_abziehen": false,
+            "a_chip_vorgeschlagen": false
+          }
+        ],
+        "k_papierkorb_ecran_avant": {
+          "section_presente": false,
+          "texte": null
+        },
+        "k_papierkorb_sans_mesure": "aucune section « PAPIERKORB — TANKBELEGE » à l'écran : ÉTAT ATTENDU (aucun Tankbeleg n'est actuellement retiré) — la section est CONDITIONNELLE (LeitstandBelege.jsx, ne se rend que si la liste n'est pas vide), ce n'est pas un défaut ; le GESTE (retirer un Tankbeleg « direkt » puis le restaurer) exige d'abord un tel justificatif dans le Baustellen-Postfach, ce qui suppose l'UPLOAD D'UN FICHIER — un scénario de données, hors périmètre « écrans et boutons manquants » de cette ronde (ordre de Wilfrid, 04.09 10h20). SANS_MESURE, nommé.",
+        "k_role_verwaltung_offre": {
+          "ok": true,
+          "offerts": [
+            "👑 Administrator",
+            "📊 Statistiker Rentabilität je Baustelle · Kosten-Zuordnung (Vorschläge) · Kostenmodell · Defizit-Analyse · Gewinn-Cockpit",
+            "📦 Materialwirtschaft nur Material je Woche",
+            "✅ LN-Management Leistungsnachweise prüfen & verwalten",
+            "🚐 Fuhrpark Fahrzeugliste · Zuordnung Auto↔MA · TÜV & Wartung · Ereignisse · Fahrten je Fahrzeug · Kfz-Kosten · Wochenplan (Lesen)",
+            "⛽ Kraftstoff Kraftstoff-Anfragen · Belege & Konten · Bericht · Wochenplan (nur Lesen, Spalte „mit Auto“)",
+            "💶 Lohnbuchhaltung Lohnabrechnungen & Stundenlöhne",
+            "💼 Geschäftsführung voller Zugriff (wie Master)",
+            "🎯 Teamleiter Koordination · Aufgaben zuweisen & überwachen · Eskalationen · Sakra-Kanal · Verlauf global",
+            "🧭 Einsatzleitung Cockpit · Planung · Bilanz · Unterkunft & Fahrgemeinschaft · WhatsApp · Mitteilungen · Anträge (nur Urlaub/Krank/Tausch)",
+            "🏠 Unterkunft Unterkünfte · Belegung & Kapazität · Verträge & Zahlungen · Leerstand · Wochenplan (Lesen) · Abwesenheiten",
+            "🚗 Fahrgemeinschaft Fahrgemeinschaften vorschlagen & bestätigen · Startpunkt Unterkunft · Fahrzeugliste (Lesen) · Wochenplan (Lesen)",
+            "📐 Projektmanager Projekte je Kunde/Projekt-Nr · Budget & Soll einstellen · Soll/Ist je KW/Monat/Jahr · Nachträge erkennen, einreichen, exportieren",
+            "🪪 Verwaltung Mitarbeiter-Dossiers (inkl. medizinisch) · Schulungen · Urlaub-Verwaltung · Kosten · PSA & Kleidung",
+            "Abmelden"
+          ],
+          "groupes_apres_bascule": []
+        },
+        "k_navigation_verwaltung": {
+          "ok": false,
+          "grund": "groupe « PLANUNG » absent du menu",
+          "groupes": []
+        },
+        "a_navigation_verwaltung": {
+          "ok": false,
+          "grund": "groupe « KOMMUNIKATION » absent du menu",
+          "groupes": []
+        },
+        "a_role_sans_droit_sans_mesure": "écran « Anträge » inatteignable pour Verwaltung dans ce lauf (groupe « KOMMUNIKATION » absent du menu) — vérification SANS_MESURE",
+        "a_navigation_master": {
+          "ok": true,
+          "aktiv": "Anträge 1",
+          "gewollt": "Anträge"
+        },
+        "a_checkins_master_avant": [
+          {
+            "idx": 0,
+            "texte": "🟢 T4-MA-STORNO P-TEST17-STORNO PÜNKTLICH 🕒 18.08.26 ↩ Check-in korrigieren",
+            "a_bouton_korrigieren": true,
+            "a_chip_korrigiert": false,
+            "nb_korrekturen_affichees": 0
+          }
+        ],
+        "c2_aucun_bouton_suppression": true,
+        "c2_papierkorb_antraege_ecran": {
+          "section_presente": false
+        },
+        "c2_papierkorb_sans_mesure": "aucune section PAPIERKORB à l'écran (ÉTAT ATTENDU : aucun Antrag n'est actuellement à la corbeille — section conditionnelle, SonstigeAntraegeBereich.jsx) — le mécanisme lui-même reste prouvé par le banc existant agenten-bau7-papierkorb-und-kollege.test.js (vert, rejoué dans la course du territoire) : ce qu'un banc vert prouve déjà ne se réécrit pas à l'écran (C2)",
+        "diagnose_navigation": {
+          "ok": true,
+          "aktiv": "System-Health",
+          "gewollt": "System-Health"
+        },
+        "demo_etat_avant": {
+          "demo_ein": false,
+          "demo_aus": true
+        },
+        "demo_bascule_on": {
+          "ok": true,
+          "modal_rencontre": true
+        },
+        "a_retour_avant_geste": {
+          "ok": true,
+          "aktiv": "Anträge 1",
+          "gewollt": "Anträge"
+        },
+        "a_ouverture_correction": {
           "ok": true
         },
-        "k0336_navigation": {
-          "ok": true,
-          "aktiv": "Wochenplan",
-          "gewollt": "Wochenplan"
+        "a_remplissage_correction": {
+          "avantGrund": {
+            "ok_disabled": true
+          },
+          "apresGrund": {
+            "ok_disabled": false
+          }
         },
-        "k0336_ouverture": {
-          "ok": true,
-          "texte": "P-R01-A12-MITTERNACHT\n×\n23:00-07:00\nP-\nP-R01-VOLLZEIT\n100 SI"
-        },
-        "k0336_champ_kunde_avant": {
-          "ok": true,
-          "original": ""
-        },
-        "k0336_pose": {
-          "semis": "P-M9-CONV-mtmiwlzg",
-          "ok": true
-        },
-        "k0336_valeur_immediate": "P-M9-CONV-mtmiwlzg",
-        "k0336_appels_storage_set": 1,
-        "k0336_compteur_reseau": {
-          "supabaseEcriture": 1,
-          "autreEcritureExterne": 0,
-          "lectures": 101,
-          "urlsEcriture": [
-            "PATCH https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?key=eq.plan%3Aweek%3A31.08-06.09.26&version=eq.40&select=version"
+        "a_correction_validee": true,
+        "a_toast_correction": null,
+        "a_checkins_apres_correction": [
+          {
+            "idx": 0,
+            "texte": "🟢 T4-MA-STORNO P-TEST17-STORNO PÜNKTLICH 🕒 18.08.26 ↩ KORRIGIERT ↩ 18.08.26 → 18.08.26 — Sonde mesureur kraftstoff+antraege — pas de réseau sur le chantier, arrivée réelle plus tardive (04.09.2026) · master TATSÄCHLICH",
+            "a_bouton_korrigieren": false,
+            "a_chip_korrigiert": true,
+            "nb_korrekturen_affichees": 1
+          }
+        ],
+        "a_verlauf_entrees": [
+          {
+            "aktion": "Check-in korrigiert",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\npuenktlich → puenktlich",
+            "ref": "checkinId: a281fd73-9aa9-4a8d-986b-5b53bb1bd18c · zuweisungRef: 17.08-23.08.26:2:3:74mhuf0 · baustelle: P-TEST17-STORNO"
+          },
+          {
+            "aktion": "Bewertung hinzugefügt",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n-5 → -4",
+            "ref": "mitarbeiterId: 74mhuf0 · quelle: puenktlichkeit · delta: 1 · refTabelle: checkins · refId: a281fd73-9aa9-4a8d-986b-5b53bb1bd18c · notiz: Check-in: pünktlich · #9aaa0204"
+          },
+          {
+            "aktion": "Pünktlichkeitsnote storniert",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n-4 → -5",
+            "ref": "mitarbeiterId: 74mhuf0 · entfernt: 1 · punkte: 1 · notiz: Check-in: pünktlich · #a281fd73"
+          },
+          {
+            "aktion": "Demo-Modus ausgeschaltet",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "ref": ""
+          },
+          {
+            "aktion": "Demo-Modus eingeschaltet",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "ref": ""
+          },
+          {
+            "aktion": "Demo-Modus ausgeschaltet",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "ref": ""
+          }
+        ],
+        "a_cloche_checkin": {
+          "total": 44,
+          "ciblees": [
+            {
+              "id": "checkin-korrektur:a281fd73-9aa9-4a8d-986b-5b53bb1bd18c",
+              "created_at": "2026-09-04T12:54:04.353Z",
+              "prioritaet": "wichtig",
+              "an": "ma:74mhuf0",
+              "typ": "checkin_korrigiert",
+              "titel": "Dein Check-in wurde korrigiert",
+              "text": "P-TEST17-STORNO: pünktlich → pünktlich — Sonde mesureur kraftstoff+antraege — pas de réseau sur le chantier, arrivée réelle plus tardive (04.09.2026).",
+              "ziel": {
+                "tab": "antr"
+              }
+            }
           ]
         },
-        "k0336_valeur_a_3s": "P-M9-CONV-mtmiwlzg",
-        "k0336_valeur_a_18s": "P-M9-CONV-mtmiwlzg",
-        "k0336_valeur_apres_filet_130s": "",
-        "k0336_verdict_delai_wortlaut_15s": {
-          "annonce_par_k0379": "15 s",
-          "lu_dans_app_jsx": "120000 ms (120 s)",
-          "ecart": "le Wortlaut est perime, corrige au 03.09.2026 (App.jsx, commentaire au-dessus du setInterval)"
+        "mois_sept_navigation": {
+          "ok": true,
+          "aktiv": "Lohn (automatisch)",
+          "gewollt": "Lohn (automatisch)"
+        },
+        "mois_sept_atteint": {
+          "ok": true,
+          "grund": null,
+          "liste": [
+            "August 2026",
+            "September 2026",
+            "Dezember 2026",
+            "Januar 2027",
+            "Februar 2027"
+          ]
+        },
+        "mois_sept_etat_avant": {
+          "section_trouvee": true,
+          "boutons": [
+            "🔒 Monat schließen"
+          ],
+          "ferme": false
+        },
+        "mois_sept_fermeture": {
+          "clic": true,
+          "modal": {
+            "da": true,
+            "titre": "Monat September 2026 endgültig schließen?",
+            "a_un_champ": true,
+            "ok_disabled": true,
+            "ok_texte": "Monat schließen"
+          }
+        },
+        "mois_sept_toast_fermeture": {
+          "classe": "toast ok",
+          "texte": "🔒 September 2026 geschlossen"
+        },
+        "mois_sept_etat_apres": {
+          "section_trouvee": true,
+          "boutons": [
+            "Monat wieder öffnen"
+          ],
+          "ferme": true
+        },
+        "k_saldi_avant_clic_ferme": [
+          {
+            "texte": "daniel-hebinger -28,48 € Verlauf (1) ▾ Aufrechnung 💶 Vom Lohn abziehen",
+            "a_bouton_abziehen": true,
+            "a_chip_vorgeschlagen": false
+          },
+          {
+            "texte": "22zxqsj -0,59 € Verlauf (4) ▾ Aufrechnung 💶 Vom Lohn abziehen",
+            "a_bouton_abziehen": true,
+            "a_chip_vorgeschlagen": false
+          },
+          {
+            "texte": "T14-MA-B 0,00 € Verlauf (0) ▾ Aufrechnung",
+            "a_bouton_abziehen": false,
+            "a_chip_vorgeschlagen": false
+          },
+          {
+            "texte": "T4-MA-STORNO 0,00 € Verlauf (2) ▾ Aufrechnung",
+            "a_bouton_abziehen": false,
+            "a_chip_vorgeschlagen": false
+          }
+        ],
+        "k_clic_vom_lohn_abziehen_mois_ferme": {
+          "ok": true
+        },
+        "k_toast_lohnabzug_refuse": {
+          "classe": "toast err",
+          "texte": "Monat 2026-09 ist abgeschlossen — zuerst den Monat wieder öffnen"
+        },
+        "k_saldi_apres_clic_ferme": [
+          {
+            "texte": "daniel-hebinger -28,48 € Verlauf (1) ▾ Aufrechnung 💶 Vom Lohn abziehen",
+            "a_bouton_abziehen": true,
+            "a_chip_vorgeschlagen": false
+          },
+          {
+            "texte": "22zxqsj -0,59 € Verlauf (4) ▾ Aufrechnung 💶 Vom Lohn abziehen",
+            "a_bouton_abziehen": true,
+            "a_chip_vorgeschlagen": false
+          },
+          {
+            "texte": "T14-MA-B 0,00 € Verlauf (0) ▾ Aufrechnung",
+            "a_bouton_abziehen": false,
+            "a_chip_vorgeschlagen": false
+          },
+          {
+            "texte": "T4-MA-STORNO 0,00 € Verlauf (2) ▾ Aufrechnung",
+            "a_bouton_abziehen": false,
+            "a_chip_vorgeschlagen": false
+          }
+        ],
+        "mois_sept_reouvert": {
+          "ok": false,
+          "grund": "bouton « wieder öffnen » introuvable"
+        },
+        "mois_aout_atteint": {
+          "ok": true,
+          "grund": null,
+          "liste": [
+            "August 2026",
+            "September 2026",
+            "Dezember 2026",
+            "Januar 2027",
+            "Februar 2027"
+          ]
+        },
+        "mois_aout_etat_avant": {
+          "section_trouvee": true,
+          "boutons": [
+            "13 offen →",
+            "17 offen →",
+            "🔒 Trotzdem schließen"
+          ],
+          "ferme": false
+        },
+        "mois_aout_fermeture": {
+          "clic": true,
+          "modal": {
+            "da": true,
+            "titre": "Monat August 2026 endgültig schließen?",
+            "a_un_champ": true,
+            "ok_disabled": true,
+            "ok_texte": "Monat schließen"
+          }
+        },
+        "mois_aout_etat_apres": {
+          "section_trouvee": true,
+          "boutons": [
+            "13 offen →",
+            "17 offen →",
+            "🔒 Trotzdem schließen"
+          ],
+          "ferme": false
+        },
+        "mois_aout_reouvert": {
+          "ok": false,
+          "grund": "bouton « wieder öffnen » introuvable"
+        },
+        "demo_bascule_off": {
+          "ok": true,
+          "modal_rencontre": false
         }
       },
-      "console_erreurs": [
-        "Failed to load resource: net::ERR_FAILED @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?key=eq.plan%3Aweek%3A31.08-06.09.26&version=eq.40&select=version"
-      ],
+      "console_erreurs": [],
       "ladungen": 1
     }
   ],
   "verdict": "ROUGE",
   "sitzung": "VIVANTE",
-  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-M9r9k1541",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\couloirs\\profil-mesureurKA",
   "sitzung_schirm": {
     "gesetzt": true,
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 3.4,
+    "sekunden": 4.5,
     "gesehen": {
       "seitenleiste": true,
       "profilwahl": false,
@@ -154,7 +428,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
-    "echeance": "2026-09-04T06:28:04.000Z",
+    "echeance": "2026-09-04T13:10:37.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -163,7 +437,7 @@
     "ja": false,
     "code": "kein_formular",
     "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
-    "karte": "carte de couloir « M9r9k1541 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-04T05:15:15.010Z (session copiee : non)"
+    "karte": "carte de couloir « mesureurKA » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-04T12:08:59.963Z (session copiee : non)"
   },
   "profilwahl": {
     "name": "Administrator",

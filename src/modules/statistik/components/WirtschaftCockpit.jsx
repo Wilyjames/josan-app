@@ -27,6 +27,7 @@ import { notificationsRepository } from "../../notifications/repository.js";
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
 import { darfSchreiben } from "../../../lib/roles.js";
+import DatumFeld from "../../../components/DatumFeld.jsx";
 
 const STATUS_FARBE = { rot: "#A2332F", orange: "#B06A22", unvollstaendig: "#6b7280", gruen: "#3E7A4C" };
 const STATUS_WORT = { rot: "Rot", orange: "Orange", unvollstaendig: "Unvollständig", gruen: "Grün" };
@@ -255,9 +256,17 @@ export default function WirtschaftCockpit({ ctx }) {
   const regelnZuruecksetzen = async () => {
     const a = await frage({
       titel: tt("Wirtschafts-Regeln auf Standard zurücksetzen?"), gefahr: true,
-      text: tt("Alle Schwellen kehren auf den Haus-Standard zurück. Der alte Stand bleibt im Verlauf."),
+      text: `${tt("Grün ab Marge")}: ${prozent(regeln.margeGruen)} · ${tt("Orange ab Marge")}: ${prozent(regeln.margeOrange)} · `
+        + `${tt("Qualitäts-Schwelle")}: ${regeln.qualitaetMin} %`,
+      /* 04.09.2026, audit A2-20 — CE QUI PART, ET QU'AUCUN ÉCRAN NE REMONTRE.
+         Les quatre seuils décident quelle Baustelle est ROUGE, donc laquelle
+         exige une décision. Le Verlauf les garde, mais ce panneau ne les
+         réaffiche jamais : l'écrasement lui-même ne se défait pas d'un
+         bouton — il faudrait retaper les anciens chiffres de mémoire. La
+         boîte les montre AVANT, et le dit. */
+      details: tt("Die vier Schwellen werden mit dem Haus-Standard überschrieben. Das Überschreiben ist endgültig: der alte Stand steht nur noch im Verlauf und müsste von Hand neu eingegeben werden."),
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
-      okLabel: tt("Zurücksetzen"),
+      okLabel: tt("Auf Standard zurücksetzen"),
     });
     if (!a || !a.ok) return;
     try {
@@ -267,6 +276,22 @@ export default function WirtschaftCockpit({ ctx }) {
     } catch (e) { toast && toast(e.message, "err"); }
   };
 
+  /* 04.09.2026, règle 2 de Wilfrid (13 h 30) · audit C-19 — UNE ALERTE QUI
+     NOMME UNE BAUSTELLE S'OUVRE SUR ELLE. Les lignes de WIRTSCHAFTS-ALARME
+     désignaient un chantier en rouge et laissaient le lecteur le chercher à
+     la main dans le tableau juste en dessous ; le geste d'ouverture existait
+     déjà à deux blocs de là (la ligne du Pilotage, `setOffenRow`). C'est le
+     MÊME geste, recopié — pas une invention. Le nom vient du tableau, jamais
+     de l'alerte : `schluessel()` réconcilie les casses, et une alerte
+     globale (« gesamt ») ou orpheline reste un texte, sans faux bouton. */
+  const alarmZiel = (name) => {
+    const n = schluessel(name || "");
+    if (!n) return null;
+    const r = pilot.rows.find((x) => schluessel(x.baustelle) === n);
+    return r ? r.baustelle : null;
+  };
+  const alarmOeffnen = (name) => { const b = alarmZiel(name); if (b) setOffenRow(b); };
+
   return (
     <div className="kf-lt stk">
       {/* ---------- §P : les alertes, d'abord ---------- */}
@@ -275,12 +300,24 @@ export default function WirtschaftCockpit({ ctx }) {
           <div className="sec-h"><span className="sec-n">🚨</span>
             <span className="sec-t">{tt("WIRTSCHAFTS-ALARME")} ({alarme.length + doppel.length})</span></div>
           <div className="sec-b">
-            {alarme.map((a, i) => (
-              <div key={i} className="drow">
-                <span className={"wchip " + (a.prio === "wichtig" ? "red" : "amber")}>
-                  {a.baustelle || tt("gesamt")}</span>
-                <span className="grow">{a.text}</span>
-              </div>))}
+            {alarme.map((a, i) => {
+              const ziel = alarmZiel(a.baustelle);
+              return (
+                <div key={i} className={"drow" + (ziel ? " klickbar" : "")}
+                  {...(ziel ? {
+                    role: "button", tabIndex: 0,
+                    title: `${tt("Öffnen")}: ${ziel}`,
+                    onClick: () => alarmOeffnen(a.baustelle),
+                    onKeyDown: (ev) => {
+                      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); alarmOeffnen(a.baustelle); }
+                    },
+                  } : {})}>
+                  <span className={"wchip " + (a.prio === "wichtig" ? "red" : "amber")}>
+                    {a.baustelle || tt("gesamt")}</span>
+                  <span className="grow">{a.text}</span>
+                  {ziel && <span className="fns no-print">▸ {tt("Öffnen")}</span>}
+                </div>);
+            })}
             {doppel.map((d, i) => (
               <div key={"dp" + i} className="drow">
                 <span className="wchip red">{tt("doppelt?")}</span>
@@ -449,11 +486,25 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
     try {
       let notiz = null;
       if (status === "Abgelehnt" || rueckweg) {
+        /* 04.09.2026, audit A2-21 + décision de session (§F) — UNE DÉCISION
+           QUI SE TRANCHE D'UN CLIC DEMANDE « BIST DU SICHER ? ». La boîte ne
+           demandait qu'un motif, sans jamais nommer CE QU'ON refuse ni ce que
+           ça coûte : refuser une mesure, c'est refuser son potentiel. Elle
+           nomme donc la Maßnahme, la Baustelle et le potentiel mensuel.
+           Pas de mot d'irréversibilité : « ↩ Ablehnung aufheben » existe
+           deux boutons plus loin, et la doctrine du 04.09 réserve la phrase
+           à ce qui ne se répare pas — la promettre ici serait un mensonge. */
+        const potenzial = (+e.potenzialKosten || 0) + (+e.potenzialErloes || 0);
         const a = await frage({
-          titel: rueckweg ? tt("Grund der Aufhebung? (Pflicht)") : tt("Grund der Ablehnung? (Pflicht)"),
-          text: rueckweg ? tt("Die Ablehnung wird aufgehoben — der alte Stand bleibt im Verlauf.") : undefined,
-          eingabe: { label: tt("Grund"), pflicht: true },
-          okLabel: rueckweg ? tt("Aufheben") : tt("Ablehnen") });
+          titel: rueckweg ? tt("Ablehnung wirklich aufheben?") : tt("Entscheidung wirklich ablehnen?"),
+          gefahr: true,
+          text: `${e.massnahme || e.problem || tt("Entscheidung")} · ${e.baustelle || tt("gesamt")}`
+            + (potenzial > 0 ? ` · ${tt("Potenzial")} ${euro(potenzial)}/${tt("Monat")}` : ""),
+          details: rueckweg
+            ? tt("Die Ablehnung wird aufgehoben — der alte Stand bleibt im Verlauf.")
+            : tt("Das Potenzial dieser Maßnahme zählt danach nicht mehr. Die Ablehnung lässt sich später mit « Ablehnung aufheben » wieder zurücknehmen."),
+          eingabe: { label: rueckweg ? tt("Grund der Aufhebung (Pflicht)") : tt("Grund der Ablehnung (Pflicht)"), pflicht: true },
+          okLabel: rueckweg ? tt("Ablehnung aufheben") : tt("Ablehnen") });
         if (!a || !a.ok) return;
         notiz = a.text;
       }
@@ -671,7 +722,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                     <input className="inp" value={korrForm.verantwortlich}
                       onChange={(ev) => setKorrForm({ ...korrForm, verantwortlich: ev.target.value })} /></label>
                   <label>{tt("Frist")}
-                    <input className="inp" type="date" value={korrForm.frist || ""}
+                    <DatumFeld className="inp" value={korrForm.frist || ""}
                       onChange={(ev) => setKorrForm({ ...korrForm, frist: ev.target.value })} /></label>
                   <div className="fakt">
                     <button className="btn-ghost sm" onClick={() => setKorrForm(null)}>{tt("Abbrechen")}</button>
@@ -713,7 +764,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                   <option value="niedrig">{tt("niedrig")}</option>
                 </select></label>
               <label>{tt("Frist")}
-                <input className="inp" type="date" value={neuForm.frist}
+                <DatumFeld className="inp" value={neuForm.frist}
                   onChange={(e) => setNeuForm({ ...neuForm, frist: e.target.value })} /></label>
               <div className="fakt">
                 <button className="btn-ghost sm" onClick={() => setNeuForm(null)}>{tt("Abbrechen")}</button>
@@ -729,10 +780,18 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
           <span className="sec-t">{tt("SIMULATION")} — {tt("ändert NIE die echten Daten")}</span></div>
         <div className="sec-b">
           <div className="uk-akt no-print" style={{ flexWrap: "wrap" }}>
-            <input className="inp" style={{ width: 220 }} placeholder={tt("Maßnahme (z. B. ein Fahrzeug weniger)")}
-              value={simForm.label} onChange={(e) => setSimForm({ ...simForm, label: e.target.value })} />
-            <input className="inp" style={{ width: 110 }} type="number" placeholder="€"
-              value={simForm.betrag} onChange={(e) => setSimForm({ ...simForm, betrag: e.target.value })} />
+            {/* 04.09.2026, audit des champs (R8 + faute e) — DEUX LARGEURS EN
+                PIXELS ET AUCUNE ÉTIQUETTE. Le placeholder faisait office de
+                titre : dès la première frappe, plus personne ne savait ce que
+                le champ portait. Étiquette nommée (`.lbl`) et largeurs de la
+                maison en `ch`, qui suivent la traduction au lieu de la
+                rogner. */}
+            <label className="lbl">{tt("Maßnahme")}
+              <input className="inp w-kurz" placeholder={tt("Maßnahme (z. B. ein Fahrzeug weniger)")}
+                value={simForm.label} onChange={(e) => setSimForm({ ...simForm, label: e.target.value })} /></label>
+            <label className="lbl">{tt("Betrag")} (€)
+              <input className="inp w-betrag" type="number" placeholder="€"
+                value={simForm.betrag} onChange={(e) => setSimForm({ ...simForm, betrag: e.target.value })} /></label>
             <select className="inp" style={{ width: "auto" }} value={simForm.art}
               onChange={(e) => setSimForm({ ...simForm, art: e.target.value })}>
               <option value="kosten">{tt("Ersparnis (Kosten −)")}</option>

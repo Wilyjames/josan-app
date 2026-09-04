@@ -9,7 +9,11 @@ import { useEffect, useMemo, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { prepFile, saveFile } from "../../lib/files.js";
-import { uid, clean } from "../../lib/format.js";
+import { uid, clean, euro } from "../../lib/format.js";
+// 04.09.2026 — RÈGLE (1) DE WILFRID : les deux portes partagées de ce fichier
+// (`tankbelegAufheben`, `rechnungAufheben`) sont exposées par cinq écrans sans
+// une seule question. La garde vit ici : § E point 1 de l'audit du 04.09.
+import { frage } from "../../lib/frage.js";
 import { sGet } from "../../lib/storage.js";
 import { maByName } from "../../lib/lohn.js";
 import { dateLabel, DAYS, dayDate, isoDay } from "../../lib/dates.js";
@@ -657,7 +661,29 @@ export function useLnManagement(data, week, wi, opts = {}) {
       verlaufQ.refetch();
       toast && toast(`${tt("Tankbeleg zugeordnet")} → ${baustelle}`);
     };
+    // ============================================================
+    //  04.09.2026 — RÈGLE (1) : LA GARDE EST DANS LA PORTE, PAS DANS L'ÉCRAN.
+    //
+    //  Audit bestaetigung-kacheln § E, point 1 : la MÊME porte est exposée par
+    //  TROIS écrans (`LnManagementView:1234/1273`, `LeitstandZuordnung:151`,
+    //  `BaustellenPostfach:673`) — A1-32, A1-33, A2-13. Poser la question dans
+    //  chaque composant, c'est trois occasions d'en oublier un ; la poser ici,
+    //  c'est les couvrir tous, aujourd'hui et au prochain écran.
+    //
+    //  Pas de mot d'irréversibilité : le Tankbeleg lui-même n'est pas détruit,
+    //  seule sa Zuordnung est défaite, et il se réattribue. Sans `eingabe`,
+    //  `frage()` rend un BOOLÉEN — d'où `if (!ja) return;`.
+    // ============================================================
     const tankbelegAufheben = async (b) => {
+      const ja = await frage({
+        titel: tt("Zuordnung des Tankbelegs aufheben?"),
+        text: [b.baustelle || "—", b.betrag == null ? "" : euro(b.betrag)]
+          .filter(Boolean).join(" · "),
+        details: tt("Der Tankbeleg zählt danach nicht mehr zu dieser Baustelle. Die Kosten verschwinden aus ihrer Auswertung. Der Beleg selbst bleibt erhalten und kann neu zugeordnet werden."),
+        gefahr: true,
+        okLabel: tt("Zuordnung aufheben"),
+      });
+      if (!ja) return;
       await lnManagementRepository.tankbelegAufheben({ belegId: b.belegId, akteur: ref.current.akteur, baustelle: b.baustelle });
       tbZuordnungQ.refetch();
       verlaufQ.refetch();
@@ -757,7 +783,21 @@ export function useLnManagement(data, week, wi, opts = {}) {
         : `${tt("Rechnung manuell zugeordnet")} ${nr} ✓`);
     };
     // Retirer une Zuordnung (rechnr + RE) — corrige un rapprochement erroné.
+    // 04.09.2026 — MÊME RAISON, MÊME PLACE (§ E point 1 : A1-31 + A2-12).
+    // `RechnungAbgleich:361/392` et `BaustellenPostfach:663` partagent cette
+    // porte ; la question vit donc dans la porte. La Zuordnung d'une facture
+    // à une Baustelle est nommée par la doctrine — et le geste efface aussi
+    // les coches RE des jours (`setRechnung(e,"",false)`, juste en dessous).
     const rechnungAufheben = async (e) => {
+      const ja = await frage({
+        titel: tt("Rechnungs-Zuordnung aufheben?"),
+        text: [e.title || "—", e.rechnr ? tt("Rechnung") + " " + e.rechnr : ""]
+          .filter(Boolean).join(" · "),
+        details: tt("Die Rechnungsnummer und die RE-Häkchen dieser Baustelle werden entfernt. Der Erlös zählt danach nicht mehr zu dieser Baustelle. Die Rechnung selbst bleibt im Ausgang und kann neu zugeordnet werden."),
+        gefahr: true,
+        okLabel: tt("Zuordnung aufheben"),
+      });
+      if (!ja) return;
       setRechnung(e, "", false);
       await rechnungRepository.aufheben({ key: e.key, akteur: ref.current.akteur, baustelle: e.title });
       zuordnungQ.refetch();

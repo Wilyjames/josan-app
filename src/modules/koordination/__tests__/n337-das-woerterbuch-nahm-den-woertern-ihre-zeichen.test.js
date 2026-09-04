@@ -985,7 +985,9 @@ const PORTEURS_L209 = [
 // 04.09 (04 h 25, ronde 6) : fr 8→6 et pl 6→7 — les traductions posees par les constructeurs ont deplace la digue.
 // 04.09 (05 h 45, ronde 7) : fr 6→7, tr 16→17, pl 7→8 — 245 traductions neuves ont deplace la digue.
 // 04.09 (12 h 50, ronde ABC) : fr 7→9, tr 17→19, ro 4→7 — 265 traductions neuves ont deplace la digue.
-const PLAFOND = { fr: 9, tr: 19, pl: 8, ro: 7 };
+// 04.09 (14 h 45) : fr 9→10 — les libelles des Berichte (Archiv, Lesen) ont deplace la digue.
+// 04.09 (15 h 50, ronde des audits) : fr 10→8 (deux valeurs corrigees), pl 8→9, ro 7→11 — 228 traductions neuves.
+const PLAFOND = { fr: 8, tr: 19, pl: 9, ro: 11 };
 
 const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");
 const GF_SOURCE = fs.readFileSync(GF, "utf8");

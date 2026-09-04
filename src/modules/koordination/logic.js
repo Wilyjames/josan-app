@@ -338,18 +338,139 @@ export function berichtFehler(b) {
   return null;
 }
 
-/** Rapports d'une Abteilung (ou tous), plus récents d'abord. */
+// ------------------------------------------------------------
+//  04.09.2026 (14 h 32) · WILFRID — « le Bericht doit aussi être ARCHIVABLE ».
+//
+//  Un rapport rendu ne se supprime pas pour faire de la place : la série
+//  statistique d'une Abteilung est faite de ses rapports, et `berichtLoeschen`
+//  ouvre un trou que rien n'explique (c'est le mot du 03.09, au-dessus de sa
+//  trace). L'ARCHIVE est l'autre geste : le rapport sort des listes courantes
+//  et ne perd RIEN — ni son texte, ni ses Kennzahlen, ni sa date. Et parce
+//  que « toute décision reste révisable » (règle du 04.09), il revient, avec
+//  un motif.
+//
+//  Conséquence ici, et c'est tout ce que la logique tranche : les deux
+//  lecteurs de l'écran — la liste et les tuiles « dernier rapport par
+//  Abteilung » — ne montrent QUE le courant. Un rapport archivé qui resterait
+//  la « dernière » nouvelle d'une Abteilung ferait mentir la tuile.
+// ------------------------------------------------------------
+/** Un rapport est-il archivé ? (le drapeau, lu à UN seul endroit) */
+export const istArchiviert = (b) => !!(b && b.archiviert);
+
+/** Rapports COURANTS d'une Abteilung (ou tous), plus récents d'abord.
+ *  Les archivés n'y sont pas — ils vivent dans `archivierteBerichte`. */
 export function berichteVon(berichte, abteilung = null) {
   return (berichte || [])
+    .filter((b) => !istArchiviert(b))
     .filter((b) => !abteilung || b.abteilung === abteilung)
     .sort((a, b) => String(b.datum || b.createdAt || "").localeCompare(String(a.datum || a.createdAt || "")));
 }
 
-/** Dernier rapport reçu par Abteilung (pour le cockpit GF). */
+/** Les rapports ARCHIVÉS (d'une Abteilung ou tous), plus récents d'abord. */
+export function archivierteBerichte(berichte, abteilung = null) {
+  return (berichte || [])
+    .filter((b) => istArchiviert(b))
+    .filter((b) => !abteilung || b.abteilung === abteilung)
+    .sort((a, b) => String(b.archiviertAm || b.datum || b.createdAt || "")
+      .localeCompare(String(a.archiviertAm || a.datum || a.createdAt || "")));
+}
+
+/** Dernier rapport COURANT reçu par Abteilung (pour le cockpit GF). */
 export function letzteBerichte(berichte) {
   const map = new Map();
   for (const b of berichteVon(berichte)) if (!map.has(b.abteilung)) map.set(b.abteilung, b);
   return map; // rolle -> bericht
+}
+
+// ------------------------------------------------------------
+//  QUI ARCHIVE, ET QUI EFFACE — deux questions, deux réponses.
+//
+//  Le rapport monte « au Teamleiter, à la Geschäftsführung ou à l'Admin »
+//  (Wilfrid, 04.09, 14 h 25). Ces trois-là le LISENT ; ranger ce qu'on a lu
+//  fait partie de le lire, et le geste est réversible — donc l'archive leur
+//  appartient à tous les trois.
+//
+//  La SUPPRESSION, elle, ne bouge pas d'un pouce : elle est irréversible et
+//  reste où elle était, à la GF et à l'Administrator (l'écran `berichte` n'est
+//  dans `DISPO_ALLOW` que pour eux — roles.js). Le Teamleiter LIT et RANGE ;
+//  il n'efface pas la série statistique d'une Abteilung.
+//
+//  L'AUTEUR d'une Abteilung n'archive pas non plus son propre rapport : il
+//  l'a remonté, il ne décide pas de ce que la Leitung garde sous les yeux.
+// ------------------------------------------------------------
+/** Les profils qui LISENT les rapports remontés — et donc les rangent. */
+export const BERICHT_LESER = ["chefin", "master", "teamleiter"];
+/** Ce profil peut-il archiver / restaurer un rapport ? */
+export function darfBerichtArchivieren(wer) {
+  return BERICHT_LESER.includes(String(wer || ""));
+}
+
+// ------------------------------------------------------------
+//  04.09.2026 (14 h 25) · WILFRID — À QUI LE RAPPORT EST-IL REMONTÉ ?
+//  « au Teamleiter, à la Geschäftsführung ou à l'Admin ».
+//
+//  `berichtSpeichern` traçait (n°158) et se taisait : le rapport entrait dans
+//  la liste, et personne n'apprenait qu'il était là. Une Abteilung qui remonte
+//  sa Lage attend qu'on la lise ; sans cloche, elle attend un lecteur qui ne
+//  sait pas qu'il a du courrier — c'est la famille du DÉCLENCHEUR MANQUANT.
+//
+//  TROIS destinataires, une cloche chacun, à l'adresse de domaine
+//  `dispo:<rolle>` (la même que `aufgabeZugewiesenNotif`).
+//
+//  L'`id` est DÉTERMINISTE — `bericht:<id>:<rolle>` : un rapport CORRIGÉ
+//  (même id, titre réécrit après la clôture de la semaine) remplace sa propre
+//  cloche au lieu d'en ajouter une seconde. C'est le même fait, pas un fait
+//  neuf ; et `sende` rend l'entrée d'origine intacte si rien n'a bougé.
+//
+//  `ziel` : la GF et l'Admin ont l'écran `berichte` ; le Teamleiter ne l'a pas
+//  (roles.js) — il lit les rapports dans SON cockpit `koord`. On envoie donc
+//  chacun là où il le lit VRAIMENT, sinon le clic de la cloche ne mène nulle
+//  part (`go()` filtre sur `allow` et ignore en silence ce qui n'y est pas).
+// ------------------------------------------------------------
+/** L'écran où CE profil lit les rapports remontés. */
+export const BERICHT_ZIEL = { chefin: "berichte", master: "berichte", teamleiter: "koord" };
+// ------------------------------------------------------------
+//  04.09.2026 (14 h 30) · WILFRID — « le Bericht doit être ouvrable et
+//  CLIQUABLE ». Un bouton « 📖 Lesen » posé dans un coin de la carte laisse
+//  la carte elle-même inerte : on clique le rapport, il ne se passe rien, et
+//  l'œil cherche le seul pixel qui répond. La carte ENTIÈRE devient la porte.
+//
+//  Une porte au clic doit être une porte au CLAVIER, sinon elle n'existe que
+//  pour la souris : `role="button"`, `tabIndex={0}`, Enter et Espace (avec
+//  `preventDefault`, sinon Espace fait défiler la page sous les doigts).
+//
+//  Écrit UNE fois, ici, parce que DEUX écrans portent la même liste (GfCockpit
+//  › Berichte et le cockpit du Teamleiter) : deux copies auraient divergé au
+//  premier correctif, comme KOORD_ROLLEN a divergé de la matrice.
+// ------------------------------------------------------------
+/** Les props qui rendent un conteneur OUVRABLE — au clic ET au clavier. */
+export function klickbar(oeffnen) {
+  return {
+    role: "button",
+    tabIndex: 0,
+    onClick: oeffnen,
+    onKeyDown: (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); oeffnen(); }
+    },
+  };
+}
+
+/** Les cloches d'un rapport remonté — une par lecteur (Teamleiter / GF / Admin). */
+export function berichtGemeldetNotifs(b) {
+  const x = b || {};
+  if (!x.id || !x.abteilung) return [];
+  const wann = String(x.datum || "").slice(0, 10);
+  return BERICHT_LESER.map((r) => ({
+    id: `bericht:${x.id}:${r}`,
+    an: "dispo:" + r,
+    typ: "bericht_gemeldet",
+    prioritaet: "wichtig",
+    titel: "Neuer Bericht einer Abteilung",
+    text: `${x.abteilung}: ${clean(x.titel) || "Bericht"}`
+      + (x.periode ? ` (${x.periode})` : "") + (wann ? ` — ${wann}` : "")
+      + " — bitte lesen.",
+    ziel: { view: BERICHT_ZIEL[r] || "berichte" },
+  }));
 }
 
 // ============================================================
@@ -394,6 +515,19 @@ export function abteilungIc(rolle) {
     lohn: "💶", kraftstoff: "⛽", fuhrpark: "🚐", verwaltung: "🗂️",
     material: "📦", lnb: "✅" })[rolle] || "•";
 }
+
+/** L'écran où vit chaque Abteilung — les clés du menu de `legacy/App.jsx`
+ *  (NAVG, l.1519 sq.). Une carte de dashboard mène LÀ, pas ailleurs. */
+export const ABTEILUNG_VIEW = {
+  einsatzleiter: "unbest",     // Bestätigungen — c'est l'alarme de la carte
+  kraftstoff: "fuel",
+  fuhrpark: "fzliste",
+  verwaltung: "dokumente",
+  lohn: "lohnauto",
+  lnb: "ln",
+  material: "material",
+  statistiker: "rentab",
+};
 
 /** Une Kachel par Abteilung pour le dashboard GF : chiffre principal +
  *  métriques secondaires + statut (grün/orange/rot selon les alertes).
@@ -507,7 +641,15 @@ export function abteilungsKacheln(d = {}) {
     farbe: st.gewinn < 0 ? "rot" : "gruen",
   });
 
-  return K;
+  // 04.09.2026 — RÈGLE (2) DE WILFRID, relevé C-14 : « une carte par Abteilung
+  // avec ses chiffres et ses alarmes ⚠ → l'écran complet de l'Abteilung ».
+  // La destination se décide ICI, avec la Kachel, et non dans la vue : c'est
+  // le même choix que `BERICHT_ZIEL` deux cents lignes plus haut, et la même
+  // raison — deux écrans portent ces cartes, deux copies divergeraient.
+  // La vue visée est celle où l'ALARME de la carte se traite, pas la première
+  // du menu de l'Abteilung : une tuile qui dit « Belege fehlen » et ouvre un
+  // sommaire ne rend pas le service qu'elle promet.
+  return K.map((k) => ({ ...k, view: ABTEILUNG_VIEW[k.rolle] || null }));
 }
 
 // ---------- Dashboard par Mitarbeiter (Wortlaut : « … et même des Mitarbeiter ») ----------

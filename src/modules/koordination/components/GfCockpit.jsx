@@ -14,6 +14,7 @@ import { useMemo, useState } from "react";
 import { tt, activeLocale } from "../../../i18n.js";
 import { euro, clean } from "../../../lib/format.js";
 import { dateLabel } from "../../../lib/dates.js";
+import { frage } from "../../../lib/frage.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { buildGeld, normFin } from "../../../lib/geld.js";
 import { computeWeek } from "../../../lib/woche.js";
@@ -33,10 +34,13 @@ import { materialKachel, offeneRueckgaben } from "../../material/logic.js";
 // WirtschaftCockpit) l'importent, la copie jumelle d'ici est supprimée.
 import { kraftstoffModusInfo, KRAFTSTOFF_MODUS_WORT } from "../../statistik/logic.js";
 import { useMaterial } from "../../material/hooks.js";
+import DatumFeld from "../../../components/DatumFeld.jsx";
 import {
   KOORD_ROLLEN, TODO_PRIO,
   gfKennzahlen, abteilungsKacheln, mitarbeiterDashboard,
   berichteVon, letzteBerichte, prioInfo,
+  // 04.09.2026 (14 h 32) — l'archive des rapports (Wilfrid).
+  archivierteBerichte, klickbar,
 } from "../logic.js";
 
 const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
@@ -237,7 +241,7 @@ function ZuweisenBox({ ko, akteur, toast }) {
                 {TODO_PRIO.map((p) => <option key={p} value={p}>{tt(prioInfo(p).label)}</option>)}
               </select></label>
             <label className="lbl">{tt("Deadline")}
-              <input className="inp" type="date" value={f.deadline} onChange={(e) => setF({ ...f, deadline: e.target.value })} /></label>
+              <DatumFeld className="inp" value={f.deadline} onChange={(e) => setF({ ...f, deadline: e.target.value })} /></label>
             <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Titel")} *
               <input className="inp" value={f.titel} onChange={(e) => setF({ ...f, titel: e.target.value })} /></label>
             <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Beschreibung")}
@@ -358,8 +362,17 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
           <span className="sec-t">{tt("DASHBOARDS JE ABTEILUNG")}</span></div>
         <div className="sec-b">
           <div className="gf-kacheln">
+            {/* 04.09.2026 — RÈGLE (2) DE WILFRID (audit C-14). `cursor:"default"`
+                était écrit À LA MAIN sur ces cartes : la souris annonçait qu'il
+                n'y avait rien à ouvrir, alors que le MORGEN-DIGEST juste
+                au-dessus offre un « Öffnen » pour des faits équivalents. Une
+                carte qui affiche « ⚠ Belege fehlen: 3 » et ne mène nulle part
+                oblige à retrouver l'écran de mémoire. La carte entière devient
+                la porte — au clic ET au clavier (`klickbar`, logic.js). */}
             {zahlen.kacheln.map((c) => (
-              <div key={c.rolle} className={"kf-item " + c.farbe} style={{ cursor: "default" }}>
+              <div key={c.rolle} className={"kf-item " + c.farbe + (c.view ? " klickbar" : "")}
+                {...(c.view ? klickbar(() => oeffne(c.view)) : { style: { cursor: "default" } })}
+                title={c.view ? tt("Öffnen") : undefined}>
                 <div className="kf-item-h">
                   <b className="kf-item-t">{c.ic} {tt(c.titel)}</b>
                 </div>
@@ -388,8 +401,17 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
               <table className="tbl">
                 <thead><tr><th>{tt("Mitarbeiter")}</th><th>{tt("Funktion")}</th><th className="r">{tt("Netto-Stunden")}</th><th className="r">{tt("Note")}</th></tr></thead>
                 <tbody>
+                  {/* 04.09.2026 — RÈGLE (2) DE WILFRID (audit C-17 : « ligne
+                      par Mitarbeiter : nom, fonction, heures nettes, note →
+                      le profil complet du Mitarbeiter · Aucun clic »). La
+                      ligne entière ouvre les Stammdaten, au clic et au clavier.
+                      RESTE OUVERT, ET DIT ICI : l'écran hôte n'accepte qu'un
+                      nom de vue (`go(v)`, legacy/App.jsx:2061) — le second
+                      argument est jeté. La ligne ouvre donc les Stammdaten,
+                      elle ne les positionne pas encore sur CETTE personne. */}
                   {dash.map((m) => (
-                    <tr key={m.id}>
+                    <tr key={m.id} className="klickbar" title={tt("Öffnen")}
+                      {...klickbar(() => oeffne("stamm"))}>
                       <td className="b">{m.name}</td>
                       <td className="fns">{m.funktion || "—"}</td>
                       <td className="r mono">{String(m.stunden).replace(".", ",")} h</td>
@@ -411,10 +433,93 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
 // ============================================================
 //  Berichte — rapports remontés par les Abteilungen
 // ============================================================
-function BerichteTab({ ko, toast }) {
+function BerichteTab({ ko, toast, akteur = "chefin" }) {
   const [fRolle, setFRolle] = useState("");
   const liste = useMemo(() => berichteVon(ko.berichte, fRolle || null), [ko.berichte, fRolle]);
   const letzte = useMemo(() => letzteBerichte(ko.berichte), [ko.berichte]);
+  // 04.09.2026 (14 h 32) — l'ARCHIVE : ce qui a été rangé, jamais effacé.
+  const archiv = useMemo(() => archivierteBerichte(ko.berichte, fRolle || null), [ko.berichte, fRolle]);
+  const [archivOffen, setArchivOffen] = useState(false);
+
+  // ------------------------------------------------------------
+  //  04.09.2026 (13 h 20) · CONSTAT DE WILFRID À L'ÉCRAN — « les Berichte
+  //  des Abteilungen ne sont pas lisibles, il n'y a pas de bouton pour les
+  //  lire ». La tuile ne montrait que le TITRE ; la ligne montrait le texte
+  //  en italique, coupé par la mise en page, et le seul bouton de l'écran
+  //  était le 🗑. Un rapport qu'on ne peut pas OUVRIR n'est pas un rapport.
+  //
+  //  « 📖 Lesen » ouvre le rapport ENTIER dans la boîte de la maison —
+  //  texte complet ET Kennzahlen, une ligne par clé, parce que certains
+  //  rapports n'ont QUE des chiffres. `okLabel` est obligatoire (n145) :
+  //  sans lui la boîte proposerait « OK, löschen » sur une lecture.
+  // ------------------------------------------------------------
+  const lesenText = (b) => {
+    const roh = b.text == null ? "" : String(b.text).trim();
+    const zeilen = b.kennzahlen
+      ? Object.entries(b.kennzahlen).map(([kk, vv]) => `${kk} : ${typeof vv === "number" && vv > 100 ? euro(vv) : String(vv)}`)
+      : [];
+    const kopf = roh || tt("Dieser Bericht hat keinen Text — nur Kennzahlen.");
+    return zeilen.length ? `${kopf}\n\n${zeilen.join("\n")}` : kopf;
+  };
+  const lesen = (b) => frage({
+    titel: b.titel || tt("Bericht"),
+    text: `${rolleLabel(b.abteilung)} · ${tagLbl(b.datum)}`,
+    details: lesenText(b),
+    okLabel: tt("Schließen"),
+  });
+
+  // ------------------------------------------------------------
+  //  04.09.2026 (13 h 30) · RÈGLE DE WILFRID — « avant d'effacer quelque
+  //  chose on doit pouvoir lui demander s'il est sûr, et dire que c'est
+  //  irréversible ». Le 🗑 de cette liste appelait `berichtLoeschen` au
+  //  PREMIER clic : le rapport d'une Abteilung disparaissait sans un mot,
+  //  et rien ne le ramène. Il passe désormais par la question de la maison,
+  //  en danger, qui nomme l'acte et dit qu'il ne se répare pas.
+  //
+  //  Sans `eingabe`, `frage()` répond un BOOLÉEN (voir `lib/frage.js`) —
+  //  un `a.ok` lu ici serait toujours `undefined` et n'effacerait JAMAIS.
+  // ------------------------------------------------------------
+  const loeschenFragen = async (b) => {
+    const a = await frage({
+      titel: tt("Bericht wirklich löschen?"),
+      text: b.titel,
+      details: tt("Dieser Schritt ist unwiderruflich."),
+      gefahr: true,
+      okLabel: tt("Ja, löschen"),
+    });
+    if (!a) return;
+    await ko.berichtLoeschen(b.id);
+    toast && toast(tt("Bericht entfernt"));
+  };
+
+  // ------------------------------------------------------------
+  //  04.09.2026 (14 h 32) · WILFRID — « le Bericht doit aussi être
+  //  ARCHIVABLE ». Ranger n'est PAS effacer : aucune question de danger, aucun
+  //  mot d'irréversible — le rapport garde tout et revient d'un geste. La
+  //  RESTAURATION, elle, demande un motif : c'est une décision qu'on défait,
+  //  et le journal doit pouvoir dire pourquoi (règle du 04.09).
+  // ------------------------------------------------------------
+  const archivieren = async (b) => {
+    try {
+      await ko.berichtArchivieren({ id: b.id, rolle: akteur });
+      toast && toast("✓ " + tt("Bericht archiviert"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+  const wiederherstellen = async (b) => {
+    const a = await frage({
+      titel: tt("Bericht wiederherstellen?"),
+      text: b.titel,
+      details: tt("Bitte den Grund angeben — er steht im Verlauf."),
+      eingabe: { label: tt("Grund"), pflicht: true, mehrzeilig: true },
+      okLabel: tt("Wiederherstellen"),
+    });
+    // `eingabe` → la réponse est `{ ok, text }`, jamais la chaîne nue.
+    if (!a || !a.ok || !String(a.text || "").trim()) return;
+    try {
+      await ko.berichtWiederherstellen({ id: b.id, grund: a.text, rolle: akteur });
+      toast && toast("✓ " + tt("Bericht wiederhergestellt"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
 
   return (
     <div className="kf-lt">
@@ -424,11 +529,20 @@ function BerichteTab({ ko, toast }) {
         <div className="sec-b">
           <div className="hint">{tt("Jede Abteilung meldet ihre Lage hoch — hier laufen alle Berichte zusammen.")}</div>
           <div className="gf-kacheln" style={{ marginTop: 10 }}>
+            {/* 04.09.2026 (14 h 30) — Wilfrid : « le Bericht doit être ouvrable
+                et cliquable ». La TUILE ENTIÈRE ouvre la lecture (souris et
+                clavier, `klickbar`), le bouton reste pour dire où cliquer. */}
             {[...letzte.entries()].map(([rolle, b]) => (
-              <div key={rolle} className="kf-item">
+              <div key={rolle} className="kf-item klickbar" {...klickbar(() => lesen(b))}>
                 <div className="kf-item-h"><b className="kf-item-t">{rolleLabel(rolle)}</b>
                   <span className="grow" /><span className="kf-chip grau">{tagLbl(b.datum)}</span></div>
                 <div className="kf-item-g">{b.titel}</div>
+                <div className="kf-lt-akt no-print">
+                  {/* Chaque bouton STOPPE la propagation : sinon le clic
+                      remonterait à la carte et ouvrirait une SECONDE boîte
+                      par-dessus la première (et le 🗑 ouvrirait en effaçant). */}
+                  <button className="linkbtn" onClick={(e) => { e.stopPropagation(); lesen(b); }}>📖 {tt("Lesen")}</button>
+                </div>
               </div>
             ))}
           </div>
@@ -448,7 +562,7 @@ function BerichteTab({ ko, toast }) {
           {!liste.length && <div className="hint">{tt("Keine Berichte.")}</div>}
           <div className="kf-liste">
             {liste.map((b) => (
-              <div key={b.id} className="kf-item">
+              <div key={b.id} className="kf-item klickbar" {...klickbar(() => lesen(b))}>
                 <div className="kf-item-h">
                   <b className="kf-item-t">📄 {b.titel}</b>
                   <span className="grow" />
@@ -462,12 +576,49 @@ function BerichteTab({ ko, toast }) {
                   </div>
                 )}
                 <div className="kf-lt-akt no-print">
-                  <button className="linkbtn" onClick={async () => { await ko.berichtLoeschen(b.id); toast && toast(tt("Bericht entfernt")); }}>🗑</button>
+                  <button className="linkbtn" onClick={(e) => { e.stopPropagation(); lesen(b); }}>📖 {tt("Lesen")}</button>
+                  {/* 🗂 Archivieren — REVERSIBLE, donc sans question de danger :
+                      le rapport sort de la liste et garde tout. Il vient AVANT
+                      le 🗑, qui reste le seul geste sans retour. */}
+                  <button className="linkbtn" onClick={(e) => { e.stopPropagation(); archivieren(b); }}>🗂 {tt("Archivieren")}</button>
+                  <button className="linkbtn" onClick={(e) => { e.stopPropagation(); loeschenFragen(b); }}>🗑</button>
                 </div>
               </div>
             ))}
           </div>
         </div>
+      </section>
+
+      {/* ------------------------------------------------------------
+          04.09.2026 (14 h 32) · L'ARCHIV — replié, compté, et jamais perdu.
+          Ce qui est rangé reste LISIBLE (📖) et REVIENT (↩), avec un motif.
+          ------------------------------------------------------------ */}
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">🗂</span>
+          <span className="sec-t">{tt("ARCHIV")} ({archiv.length})</span>
+          <span className="grow" />
+          <button className="btn-ghost sm no-print" onClick={() => setArchivOffen((o) => !o)}>
+            {archivOffen ? "▾ " + tt("Zuklappen") : "▸ " + tt("Aufklappen")}</button>
+        </div>
+        {archivOffen && <div className="sec-b">
+          {!archiv.length && <div className="hint">{tt("Kein archivierter Bericht.")}</div>}
+          <div className="kf-liste">
+            {archiv.map((b) => (
+              <div key={b.id} className="kf-item klickbar" {...klickbar(() => lesen(b))}>
+                <div className="kf-item-h">
+                  <b className="kf-item-t">🗂 {b.titel}</b>
+                  <span className="grow" />
+                  <span className="kf-chip grau">{rolleLabel(b.abteilung)}</span>
+                  <span className="kf-chip grau">{tagLbl(b.datum)}</span>
+                </div>
+                <div className="kf-lt-akt no-print">
+                  <button className="linkbtn" onClick={(e) => { e.stopPropagation(); lesen(b); }}>📖 {tt("Lesen")}</button>
+                  <button className="linkbtn" onClick={(e) => { e.stopPropagation(); wiederherstellen(b); }}>↩ {tt("Wiederherstellen")}</button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>}
       </section>
     </div>
   );
@@ -482,7 +633,7 @@ export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorn
   if (ko.laedt) return <div className="hint">{tt("Wird geladen …")}</div>;
 
   switch (view) {
-    case "berichte": return <BerichteTab ko={ko} toast={toast} />;
+    case "berichte": return <BerichteTab ko={ko} toast={toast} akteur={akteur} />;
     case "gfcockpit":
     default:         return <ZahlenCockpit zahlen={zahlen} mitarbeiter={mitarbeiter || []} noten={(data && data.stammdaten && data.stammdaten.noten) || {}} ko={ko} akteur={akteur} benutzerVorname={benutzerVorname} toast={toast} oeffne={goto} />;
   }

@@ -203,10 +203,53 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
     } catch (e) { toast && toast(tt(e.message || "Fehlgeschlagen"), "err"); }
   };
 
+  // La ligne que la boîte montre : QUI, QUAND, OÙ. Un « es-tu sûr ? » qui ne
+  // nomme pas son objet ne demande rien — il fait cliquer.
+  const zeileText = (z) => `${z.name} · ${tt(DAYS_S[z.tag])} ${z.datum ? dateLabel(z.datum) : ""}`
+    + ` · 🛠 ${z.baustelle || "—"}`;
+
   const ausfallSpeichern = async (z) => {
     if (!grundId) return toast && toast(tt("Bitte einen Grund wählen"), "warn");
+    // ============================================================
+    //  RÈGLE DE WILFRID, 04.09.2026 · audit A1-7.
+    //  « Nicht durchgeführt » RETIRE la paie de cette Schicht — l'étiquette
+    //  du champ le dit elle-même. C'était l'un des rares actes d'argent de
+    //  l'app à partir sur un seul clic, sans question.
+    //  La boîte NE DIT PAS « unwiderruflich » : « ↩ Feststellung
+    //  zurücknehmen » existe deux boutons plus loin. Promettre l'irréversible
+    //  là où il ne l'est pas use le mot pour les endroits où il compte.
+    // ============================================================
+    if (!await frage({
+      titel: tt("Schicht als nicht durchgeführt festhalten?"),
+      text: zeileText(z),
+      details: tt("Die Schicht wird nicht vergütet. Der Mitarbeiter wird benachrichtigt.")
+        + "\n" + tt("Grund") + ": " + tt(grundLabel(grundId)),
+      gefahr: true,
+      okLabel: tt("Nicht durchgeführt festhalten"),
+    })) return;
     await setze(z, "nicht_durchgefuehrt", { grundId, notiz });
     setAusfallFuer(null); setNotiz(""); setGrundId("");
+  };
+
+  // ============================================================
+  //  RÈGLE DE WILFRID, 04.09.2026 · audit A1-8.
+  //  « Feststellung zurücknehmen » DÉFAIT un constat déjà tranché, donc une
+  //  décision de paie déjà prise — dans les deux sens : une Schicht payée
+  //  redevient ouverte, une Schicht non payée aussi. Le motif est
+  //  obligatoire ; il part au Verlauf avec le geste (`notiz`), sans quoi le
+  //  journal montrerait un aller-retour que personne ne sait expliquer.
+  // ============================================================
+  const feststellungZuruecknehmen = async (z) => {
+    const a = await frage({
+      titel: tt("Feststellung zurücknehmen?"),
+      text: zeileText(z),
+      details: tt("Die Schicht wird wieder offen. Die bereits getroffene Entscheidung über den Lohn dieser Schicht fällt damit weg und muss neu getroffen werden."),
+      gefahr: true,
+      eingabe: { label: "Grund (Pflicht)", pflicht: true, mehrzeilig: true },
+      okLabel: tt("Feststellung zurücknehmen"),
+    });
+    if (!a.ok) return;
+    await setze(z, "offen", { notiz: a.text.trim() });
   };
 
   const alleBestaetigen = async () => {
@@ -474,7 +517,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
                         ✗ {tt("Nicht durchgeführt")}
                       </button>}
                     {z.status !== "offen" &&
-                      <button className="linkbtn" disabled={df.busy} onClick={() => setze(z, "offen")}>
+                      <button className="linkbtn" disabled={df.busy} onClick={() => feststellungZuruecknehmen(z)}>
                         ↩ {tt("Feststellung zurücknehmen")}
                       </button>}
                   </div>}
@@ -484,7 +527,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
                 {korrFuer === zeilenId(z) &&
                   <div className="kf-lt-form no-print">
                     <label className="kf-k">🔒 {tt("Korrektur in einem abgeschlossenen Monat — Grund ist Pflicht")}</label>
-                    <StabilesFeld mehrzeilig className="inp" rows={2} value={korrGrund}
+                    <StabilesFeld mehrzeilig className="inp" rows={3} value={korrGrund}
                       placeholder={tt("Warum wird das nachträglich geändert?")}
                       onChange={(e) => setKorrGrund(e.target.value)} />
                     <div className="kf-lt-akt">
@@ -504,7 +547,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
                       <option value="">{tt("— Grund wählen —")}</option>
                       {AUSFALL_GRUENDE.map((g) => <option key={g.id} value={g.id}>{tt(g.label)}</option>)}
                     </select>
-                    <StabilesFeld mehrzeilig className="inp" rows={2} value={notiz}
+                    <StabilesFeld mehrzeilig className="inp" rows={3} value={notiz}
                       placeholder={tt("Ergänzung (optional) — z. B. „telefonisch um 06:40 abgemeldet“")}
                       onChange={(e) => setNotiz(e.target.value)} />
                     <div className="kf-lt-akt">

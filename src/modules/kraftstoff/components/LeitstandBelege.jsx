@@ -277,9 +277,11 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
             🚫 {tt("Beleg verloren")}
           </button>}
         {darfVerlust && verlustAn && <>
-          <input className="inp sm" style={{ minWidth: 220 }} value={verlustGrund}
-            placeholder={tt("Grund des Verlusts (Pflicht)")}
-            onChange={(e) => setVerlustGrund(e.target.value)} />
+          {/* 04.09 — RÈGLE (3), audit-felder l.211 : perdre un justificatif se
+              motive dans un vrai champ, sous une étiquette qui reste. */}
+          <label className="lbl grow" style={{ minWidth: 0 }}>{tt("Grund des Verlusts")}
+            <textarea className="inp ta" rows={3} value={verlustGrund}
+              onChange={(e) => setVerlustGrund(e.target.value)} /></label>
           <button className="bst-ok" disabled={busy || !verlustGrund.trim()} onClick={verlustErfassen}>
             ✓ {tt("Verlust erfassen")}
           </button>

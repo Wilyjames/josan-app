@@ -18,8 +18,11 @@
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
-import { C } from "../../../styles.js";
 import { darfSchreiben } from "../../../lib/roles.js";
+// 04.09.2026 (règle 1 de Wilfrid, 13 h 30 · audit A1-9 / A1-10) — la boîte de
+// la maison, jamais la fenêtre système : ce panneau déplace des milliers
+// d'euros d'un `onChange`, et ne demandait rien à personne.
+import { frage } from "../../../lib/frage.js";
 // La table des libellés vit dans son fichier (Fast Refresh + testabilité).
 import { KAT_LABEL } from "../kostenKategorien.js";
 import {
@@ -42,8 +45,30 @@ function Zeile({ z, setzen, zuruecksetzen, toast, akteur, drole, darf = true, mo
   // contre la doctrine que la porte cite elle-même trois lignes plus haut.
   // Les deux champs voyagent maintenant avec le geste, plus le mois affiché,
   // qui laisse le verrou du Monatsabschluss refuser.
-  const aendern = async (wirkung) => {
+  /* 04.09.2026, règle 1 de Wilfrid (13 h 30) · audit A1-9 — LE SEUL `<select>`
+     DE L'APP QUI DÉPLACE DE L'ARGENT AU `onChange`, et il ne demandait rien.
+     Un doigt qui glisse sur la liste rebasculait toute une catégorie de coûts
+     d'une règle à l'autre : toutes les Baustellen du mois changeaient de
+     marge, sans un mot et sans retour visible. La boîte nomme la catégorie,
+     l'ancienne et la nouvelle règle, puis COMBIEN de positions et COMBIEN
+     d'euros suivent. Pas de mot d'irréversibilité : le geste se reprend
+     (↺ Standard, ou un autre choix) — la doctrine du 04.09 réserve la phrase
+     à ce qui ne se répare pas. */
+  const aendern = async (wirkung, feld = null) => {
     if (wirkung === z.wirkung) return;
+    const ja = await frage({
+      titel: tt("Kostenmodell ändern?"),
+      text: `${tt(katLabel(z.kategorie))}: ${tt(meta.label)} → ${tt(wirkungMeta(wirkung).label)}`,
+      details: `${z.anzahl} ${tt("Position(en)")} · ${euro(z.summe)} — `
+        + tt("werden ab sofort anders auf die Baustellen verteilt. Alle Auswertungen dieses Zeitraums ändern sich."),
+      gefahr: true,
+      okLabel: tt("Kostenmodell ändern"),
+    });
+    // UN REFUS REMET LA LISTE SUR SON MOT D'AVANT. La question est
+    // asynchrone : le navigateur a déjà peint le nouveau choix, et un « non »
+    // ne change aucune prop — donc aucun rendu ne viendrait le corriger. On
+    // repose donc la valeur du magasin sur le champ lui-même.
+    if (!ja) { if (feld) feld.value = z.wirkung; return; }
     setBusy(true);
     try {
       await setzen({ kategorie: z.kategorie, wirkung, akteur, drole, monat });
@@ -52,11 +77,41 @@ function Zeile({ z, setzen, zuruecksetzen, toast, akteur, drole, darf = true, mo
     setBusy(false);
   };
 
+  /* 04.09.2026 · audit A1-10 — LE RETOUR AU STANDARD EST UN CHANGEMENT COMME
+     UN AUTRE. Il déplace exactement les mêmes euros que `aendern`, dans
+     l'autre sens, et partait d'un clic nu. Même boîte, même chiffrage ; seul
+     l'`okLabel` change, parce qu'une promesse nomme SON acte (n°145). Le
+     geste vit hors du `onClick` pour que le banc l'atteigne. */
+  const aufStandard = async () => {
+    const standard = KOSTENMODELL_STANDARD[z.kategorie] || "pauschal_tage";
+    const ja = await frage({
+      titel: tt("Auf Standard zurücksetzen?"),
+      text: `${tt(katLabel(z.kategorie))}: ${tt(meta.label)} → ${tt(wirkungMeta(standard).label)}`,
+      details: `${z.anzahl} ${tt("Position(en)")} · ${euro(z.summe)} — `
+        + tt("werden ab sofort anders auf die Baustellen verteilt. Alle Auswertungen dieses Zeitraums ändern sich."),
+      gefahr: true,
+      okLabel: tt("Auf Standard zurücksetzen"),
+    });
+    if (!ja) return;
+    setBusy(true);
+    try {
+      await zuruecksetzen({ kategorie: z.kategorie, akteur, drole, monat });
+      toast && toast(tt("Auf Standard zurückgesetzt"));
+    } catch (e) { toast && toast(e.message, "err"); }
+    setBusy(false);
+  };
+
   return (
     <div className="ki-zeile">
       <div className="ki-kat">
         <b>{tt(katLabel(z.kategorie))}</b>
-        <span className="fns">
+        {/* 04.09.2026 — L'ÉCHELLE, PAS L'HUMEUR. La sous-ligne portait `fns`,
+            une couleur sans taille : elle héritait donc du corps et pesait
+            visuellement autant que le nom de la catégorie juste au-dessus.
+            Elle a maintenant son rôle nommé (`ki-kat-sub`) et sa place dans
+            l'échelle (--fs-sm), comme la ligne de méta d'une carte voisine
+            (`.kf-item-z`). Le chiffre y est en chiffres tabulaires. */}
+        <span className="ki-kat-sub">
           {z.anzahl
             ? `${z.anzahl} ${tt("Position(en)")} · ${euro(z.summe)}`
             : tt("noch keine Position")}
@@ -64,34 +119,40 @@ function Zeile({ z, setzen, zuruecksetzen, toast, akteur, drole, darf = true, mo
       </div>
 
       <select className="inp ki-wahl" value={z.wirkung} disabled={busy || !darf}
-        onChange={(e) => aendern(e.target.value)}>
+        onChange={(e) => aendern(e.target.value, e.target)}>
         {KOSTEN_WIRKUNG.map((w) => (
           <option key={w} value={w}>{wirkungMeta(w).ic} {tt(wirkungMeta(w).label)}</option>
         ))}
       </select>
 
+      {/* 04.09.2026 — UN SEUL OBJET PAR ÉTAT. La colonne mêlait un lien nu
+          (`linkbtn`, or, gras 800) et une pastille : deux graphies pour deux
+          informations de même rang. Les deux sont maintenant des `wchip` de
+          même hauteur et de même graisse ; le retour au standard reste un
+          BOUTON — le geste ne change pas, seul son habit s'aligne. */}
       <div className="ki-status">
         {!z.istStandard && darf && (
-          <button className="linkbtn" disabled={busy}
+          <button className="wchip ki-reset" disabled={busy}
             title={`${tt("Standard")}: ${tt(wirkungMeta(KOSTENMODELL_STANDARD[z.kategorie] || "pauschal_tage").label)}`}
-            onClick={async () => {
-              setBusy(true);
-              try { await zuruecksetzen({ kategorie: z.kategorie, akteur, drole, monat }); toast && toast(tt("Auf Standard zurückgesetzt")); }
-              catch (e) { toast && toast(e.message, "err"); }
-              setBusy(false);
-            }}>↺ {tt("Standard")}</button>
+            onClick={aufStandard}>↺ {tt("Standard")}</button>
         )}
         {/* Une position qui porte SA propre règle échappe au réglage de la
             catégorie. Le taire donnerait l'illusion d'avoir tout réglé. */}
         {z.eigeneRegel > 0 && (
-          <span className="wchip" style={{ background: C.lineSoft, color: C.amber }}
+          <span className="wchip amber"
             title={tt("Diese Positionen tragen eine eigene Regel und folgen dieser Einstellung NICHT.")}>
             {z.eigeneRegel}{tt("×")} {tt("eigene Regel")}
           </span>
         )}
       </div>
 
-      <div className="ki-wirkt fns">{meta.ic} {tt(meta.label)}</div>
+      {/* Colonne « Ergebnis » : le pictogramme relit la règle, le mot la
+          nomme. Alignée à droite avec la colonne d'en-tête, chiffres
+          tabulaires — c'est la colonne qu'on lit en descendant. */}
+      <div className="ki-wirkt">
+        <span className="ki-wirkt-ic">{meta.ic}</span>
+        <span className="ki-wirkt-t">{tt(meta.label)}</span>
+      </div>
     </div>
   );
 }
@@ -119,28 +180,38 @@ export default function KostenInventar({ st, toast, periode = null, ankerIso = n
       <div className="sec-h"><span className="sec-n">🧮</span>
         <span className="sec-t">{tt("KOSTEN-INVENTAR — WIE WIRKEN DIESE KOSTEN?")} ({inv.length})</span>
         <span className="grow" />
-        {/* Un total sans période ne se compare à rien : on écrit laquelle. */}
-        {periode && <span className="wchip" style={{ background: C.lineSoft }}>
+        {/* Un total sans période ne se compare à rien : on écrit laquelle.
+            04.09.2026 — les trois pastilles portaient leur couleur en style
+            en ligne : trois graphies possibles pour un même rang. Elles
+            prennent les variantes NOMMÉES de `.wchip` (slate / gold), donc
+            la même hauteur, la même graisse et le même thème sombre. */}
+        {periode && <span className="wchip slate">
           {periodenTitel(periodenKey(ankerIso || new Date(), periode), periode)}</span>}
-        <span className="wchip" style={{ background: C.lineSoft }}>{euro(gesamt)}</span>
+        <span className="wchip slate ki-summe">{euro(gesamt)}</span>
         {geregelt > 0 &&
-          <span className="wchip" style={{ background: C.lineSoft, color: C.prim }}>
-            {geregelt} {tt("angepasst")}</span>}
+          <span className="wchip gold">{geregelt} {tt("angepasst")}</span>}
       </div>
       <div className="sec-b">
         <div className="hint">
           {tt("Hier wird entschieden, WIE jede Art von Kosten auf die Baustellen wirkt — erst danach schlägt die App eine Zuordnung vor. Kfz-Kosten und ihre Versicherungen gehören auf ALLE Baustellen (der ganze Fuhrpark fährt für alle); Material gehört auf die Baustelle, auf die es geht. Eine Position kann jederzeit eine eigene Regel tragen — die schlägt diese Einstellung.")}
         </div>
-        <div className="ki-kopf fns no-print">
-          <span>{tt("Kostenart")}</span><span>{tt("Wirkung einstellen")}</span>
-          <span>{tt("Status")}</span><span>{tt("Ergebnis")}</span>
+        {/* 04.09.2026 — UNE TABLE, PAS UN TAS DE CARTES. Chaque ligne portait
+            sa bordure, son rayon et SON ombre : neuf cartes flottantes que
+            l'œil devait recoller pour lire une colonne. Un seul cadre, une
+            seule ombre, des lignes séparées par un filet — l'en-tête tient
+            au-dessus des mêmes gouttières. */}
+        <div className="ki-tabelle">
+          <div className="ki-kopf no-print">
+            <span>{tt("Kostenart")}</span><span>{tt("Wirkung einstellen")}</span>
+            <span>{tt("Status")}</span><span>{tt("Ergebnis")}</span>
+          </div>
+          {inv.map((z) => (
+            <Zeile key={z.kategorie} z={z} toast={toast}
+              akteur={akteur} drole={drole} darf={darf} monat={monat}
+              setzen={st.kostenmodellSetzen} zuruecksetzen={st.kostenmodellZuruecksetzen} />
+          ))}
         </div>
-        {inv.map((z) => (
-          <Zeile key={z.kategorie} z={z} toast={toast}
-            akteur={akteur} drole={drole} darf={darf} monat={monat}
-            setzen={st.kostenmodellSetzen} zuruecksetzen={st.kostenmodellZuruecksetzen} />
-        ))}
-        <div className="hint" style={{ marginTop: 10 }}>
+        <div className="hint">
           {tt("« Nicht umlegen » = Gemeinkosten: der Betrag bleibt sichtbar, belastet aber keine einzige Baustelle. « Direkt » braucht ein Ziel — A-Nr. oder Baustellenname; die A-Nr. gilt zuerst, denn sie ändert sich nicht.")}
         </div>
       </div>

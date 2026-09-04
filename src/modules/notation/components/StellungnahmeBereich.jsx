@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components -- 04.09.2026, règle (1) de Wilfrid : `stellungnahmeLoeschenMitFrage` est la GARDE de ce 🗑 (la question posée avant `stellungnahmeLoeschen`) ; elle vit ici parce qu'elle appartient à ce bouton-ci, et elle est exportée pour que le banc puisse la mettre à l'épreuve — répondre NON et vérifier que rien n'est supprimé — sans rendre l'écran. Même patron que todo/TodoEcke.jsx:210. */
 // ============================================================
 //  StellungnahmeBereich — écran « Notation & Stellungnahme » (P5 §2.6).
 //    · Stellungnahme erfassen : Baustelle + Mitarbeiter CONCERNÉ(s).
@@ -11,6 +12,7 @@
 // ============================================================
 import { useCallback, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
+import { frage } from "../../../lib/frage.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { clean } from "../../../lib/format.js";
 import { useNotation } from "../hooks.js";
@@ -169,13 +171,13 @@ function RegelnPanel({ regeln, eigen, onSave, onReset, toast, verlauf, onVerlauf
 
       <div className="fp-form" style={{ marginTop: 8 }}>
         <label className="lbl">{tt("Startwert")}
-          <input className="inp" type="number" min={1} max={100} value={r.startwert}
+          <input className="inp w-menge" type="number" min={1} max={100} value={r.startwert}
             onChange={(e) => setR((x) => ({ ...x, startwert: +e.target.value || 0 }))} /></label>
         <label className="lbl">{tt("Stufe „gut“ ab")}
-          <input className="inp" type="number" value={r.stufen.gut}
+          <input className="inp w-menge" type="number" value={r.stufen.gut}
             onChange={(e) => setzeStufe("gut", e.target.value)} /></label>
         <label className="lbl">{tt("Stufe „mittel“ ab")}
-          <input className="inp" type="number" value={r.stufen.mittel}
+          <input className="inp w-menge" type="number" value={r.stufen.mittel}
             onChange={(e) => setzeStufe("mittel", e.target.value)} /></label>
       </div>
 
@@ -184,7 +186,7 @@ function RegelnPanel({ regeln, eigen, onSave, onReset, toast, verlauf, onVerlauf
         {QUELLEN_REGELBAR.map((q) => (
           <label key={q} className="lbl">{tt(quelleLabel(q))}
             <span style={{ display: "flex", gap: 6, alignItems: "center" }}>
-              <input className="inp" type="number" max={0} value={r.deltas[q]}
+              <input className="inp w-menge" type="number" max={0} value={r.deltas[q]}
                 disabled={r.aktiv[q] === false}
                 onChange={(e) => setzeDelta(q, e.target.value)} />
               <input type="checkbox" checked={r.aktiv[q] !== false} title={tt("Aktiv")}
@@ -199,19 +201,19 @@ function RegelnPanel({ regeln, eigen, onSave, onReset, toast, verlauf, onVerlauf
           onChange={(e) => setzeAktiv("puenktlichkeit", e.target.checked)} /></div>
       <div className="fp-form">
         <label className="lbl">{tt("pünktlich = Bonus")}
-          <input className="inp" type="number" min={0} value={r.puenktlichkeit.bonus}
+          <input className="inp w-menge" type="number" min={0} value={r.puenktlichkeit.bonus}
             onChange={(e) => setzeP("bonus", e.target.value)} /></label>
         <label className="lbl">{tt("Toleranz (Min.)")}
-          <input className="inp" type="number" min={0} value={r.puenktlichkeit.toleranzMinuten}
+          <input className="inp w-menge" type="number" min={0} value={r.puenktlichkeit.toleranzMinuten}
             onChange={(e) => setzeP("toleranzMinuten", e.target.value)} /></label>
         <label className="lbl">{tt("leichte Verspätung bis (Min.)")}
-          <input className="inp" type="number" min={0} value={r.puenktlichkeit.leichtMinuten}
+          <input className="inp w-menge" type="number" min={0} value={r.puenktlichkeit.leichtMinuten}
             onChange={(e) => setzeP("leichtMinuten", e.target.value)} /></label>
         <label className="lbl">{tt("leichte Verspätung kostet")}
-          <input className="inp" type="number" max={0} value={r.puenktlichkeit.leichtDelta}
+          <input className="inp w-menge" type="number" max={0} value={r.puenktlichkeit.leichtDelta}
             onChange={(e) => setzeP("leichtDelta", e.target.value)} /></label>
         <label className="lbl">{tt("starke Verspätung kostet")}
-          <input className="inp" type="number" max={0} value={r.puenktlichkeit.starkDelta}
+          <input className="inp w-menge" type="number" max={0} value={r.puenktlichkeit.starkDelta}
             onChange={(e) => setzeP("starkDelta", e.target.value)} /></label>
       </div>
 
@@ -220,7 +222,18 @@ function RegelnPanel({ regeln, eigen, onSave, onReset, toast, verlauf, onVerlauf
           try { await onSave(r); toast && toast("✓ " + tt("Bewertungsregeln gespeichert")); setOffen(false); }
           catch (e) { toast && toast(tt(e.message), "err"); }
         }}>{tt("Speichern")}</button>
+        {/* 04.09.2026 — RÈGLE (1) DE WILFRID. Ce bouton remet le barème de
+            TOUTE LA MAISON au standard : les réglages propres de l'entreprise
+            disparaissent d'un clic. Acte « qui emporte beaucoup » → question,
+            rouge, phrase d'irréversibilité ET mot à saisir. */}
         {eigen && <button className="btn-ghost sm" onClick={async () => {
+          if (!await frage({
+            titel: tt("Bewertungsregeln auf Standard zurücksetzen?"),
+            text: tt("Das eigene Bewertungsschema des Betriebs"),
+            details: tt("Die eigenen Regeln gehen verloren — dieser Schritt ist unwiderruflich."),
+            gefahr: true, wort: tt("ZURÜCKSETZEN"),
+            okLabel: tt("Ja, auf Standard zurücksetzen"),
+          })) return;
           await onReset(); toast && toast("✓ " + tt("Standard wiederhergestellt")); setOffen(false);
         }}>↺ {tt("Standard")}</button>}
         <button className="linkbtn" onClick={() => setOffen(false)}>{tt("Abbrechen")}</button>
@@ -252,10 +265,31 @@ function SchuldZeile({ stand, name, onEntscheiden }) {
       <span className="no-print" style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
         {!offenForm && stand.status === "offen" &&
           <button className="btn-ghost sm" onClick={() => setOffenForm(true)}>⚖ {tt("Schuldfrage entscheiden")}</button>}
+        {/* 04.09.2026 — RÈGLE (1). Rouvrir la Schuldfrage DÉFAIT une décision
+            déjà tranchée sur un homme nommé (« Verschulden festgestellt » /
+            « kein Verschulden ») et rend ou reprend des points de note. Ni
+            motif ni question jusqu'ici : la sortie était plus légère que
+            l'entrée. La décision reste révisable → pas de mot d'irréversible,
+            mais la question et le motif sont obligatoires. */}
         {!offenForm && stand.status !== "offen" &&
-          <button className="linkbtn" onClick={() => onEntscheiden("offen", "")}>↺ {tt("Entscheidung zurücknehmen")}</button>}
+          <button className="linkbtn" onClick={async () => {
+            const a = await frage({
+              titel: tt("Entscheidung zur Schuldfrage zurücknehmen?"),
+              text: name + " · " + tt(stand.wort),
+              details: tt("Die Schuldfrage steht danach wieder offen. Gesetzte Notenpunkte werden zurückgegeben."),
+              gefahr: true,
+              okLabel: tt("Ja, Entscheidung zurücknehmen"),
+              eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
+            });
+            if (!a.ok) return;
+            onEntscheiden("offen", a.text);
+          }}>↺ {tt("Entscheidung zurücknehmen")}</button>}
         {offenForm && <>
-          <input className="inp sm" placeholder={tt("Begründung")} value={grund}
+          {/* 04.09.2026 — audit des champs, faute (e) : le placeholder était la
+              seule étiquette et disparaît à la frappe. La largeur, elle, est
+              déjà juste (minWidth 160) — c'est le modèle du territoire. */}
+          <input className="inp sm" aria-label={tt("Begründung")}
+            placeholder={tt("Begründung")} value={grund}
             onChange={(e) => setGrund(e.target.value)} style={{ minWidth: 160 }} />
           {/* n°203 — le motif AVANT la sanction (Wortlaut n°117 : « −5, avec
               motif, auteur et date »). Le bouton reste inactif tant qu'il
@@ -317,18 +351,66 @@ export function NotenPosten({ ereignisse, drole, onLoeschen }) {
               {e.notiz && <span className="fns">— {e.notiz}</span>}
               <span className="fns">{tagLbl(e.createdAt)}</span>
               <span className="grow" />
-              <input className="inp sm" style={{ minWidth: 140 }} placeholder={tt("Begründung")}
+              <input className="inp sm" style={{ minWidth: 140 }} aria-label={tt("Begründung")}
+                placeholder={tt("Begründung")}
                 value={grund[e.id] || ""}
                 onChange={(ev) => setGrund((g) => ({ ...g, [e.id]: ev.target.value }))} />
+              {/* 04.09.2026 — RÈGLE (1). Le motif en ligne ne remplace pas la
+                  question : ce geste efface une SANCTION posée sur la note d'un
+                  homme, et la ligne de points ne revient pas. Le point est
+                  NOMMÉ dans `text` (valeur + source). */}
               <button className="btn-ghost sm" disabled={!clean(grund[e.id])}
                 title={tt("Zurücknehmen")}
-                onClick={() => { onLoeschen(e.id, grund[e.id]); setGrund((g) => ({ ...g, [e.id]: "" })); }}>
+                onClick={async () => {
+                  if (!await frage({
+                    titel: tt("Notenpunkt zurücknehmen?"),
+                    text: ((+e.delta || 0) > 0 ? "+" + e.delta : String(e.delta))
+                      + " · " + tt(quelleLabel(e.quelle)),
+                    details: tt("Der Punkt verschwindet endgültig aus der Note. Der Grund bleibt im Verlauf."),
+                    gefahr: true,
+                    okLabel: tt("Ja, Punkt zurücknehmen"),
+                  })) return;
+                  onLoeschen(e.id, grund[e.id]);
+                  setGrund((g) => ({ ...g, [e.id]: "" }));
+                }}>
                 ↺ {tt("Zurücknehmen")}</button>
             </div>
           ))}
         </>}
     </div>
   );
+}
+
+// ============================================================
+//  04.09.2026 — RÈGLE (1) DE WILFRID · EFFACER UNE STELLUNGNAHME.
+//  (audit CONFIRMATION AVANT L'IRRÉVERSIBLE, A1-25 : « Rien du tout, et le
+//  geste efface aussi les `bewertungEreignisse` (malus de note) attachés ».)
+//
+//  Le 🗑 appelait la porte SANS RIEN DEMANDER. Il emporte l'affaire, les
+//  points de note qu'elle avait posés sur des hommes nommés, et retire les
+//  Meldungen « explique-toi » qu'elle avait envoyées : trois effets, aucune
+//  question. Acte qui emporte beaucoup → mot à saisir, phrase d'irréversible,
+//  et un MOTIF qui traverse la porte jusqu'au Verlauf (n°158).
+//
+//  Le geste vit ICI, exporté et hors du `onClick`, exactement comme
+//  `aufgabeLoeschenMitFrage` (todo/TodoEcke.jsx:210) : la règle « sans OUI,
+//  rien n'est supprimé » doit pouvoir être MISE À L'ÉPREUVE par un banc.
+// ============================================================
+export async function stellungnahmeLoeschenMitFrage(s, loeschen) {
+  const a = await frage({
+    titel: tt("Stellungnahme endgültig löschen?"),
+    // L'affaire est NOMMÉE : une boîte qui ne dit pas ce qu'elle efface ne
+    // protège rien (n°124).
+    text: (s && s.betreff) || "",
+    details: tt("Auch die damit gesetzten Notenpunkte verschwinden. Dieser Schritt ist unwiderruflich."),
+    gefahr: true,
+    wort: tt("LÖSCHEN"),
+    okLabel: tt("OK, löschen"),
+    eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
+  });
+  if (!a.ok) return false;
+  await loeschen(a.text);
+  return true;
 }
 
 // `drole` retombe sur `akteur` : App.jsx l.2247 passe DÉJÀ le rôle de session
@@ -443,7 +525,11 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
                 <div className="kf-item-z"><span>📅 {tagLbl(s.createdAt)}</span></div>
                 <div className="kf-lt-akt no-print">
                   <button className="btn-ghost sm" onClick={() => erledigen(s.id)}>✓ {tt("Erledigt")}</button>
-                  <button className="linkbtn" onClick={() => no.stellungnahmeLoeschen(s.id)}>🗑</button>
+                  <button className="linkbtn" title={tt("Löschen")}
+                    onClick={() => stellungnahmeLoeschenMitFrage(s, async (grund) => {
+                      try { await no.stellungnahmeLoeschen(s.id, grund); toast && toast("✓ " + tt("Gelöscht")); }
+                      catch (e) { toast && toast(tt(e.message), "err"); }
+                    })}>🗑</button>
                 </div>
               </div>
             ))}
@@ -506,12 +592,42 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
           <div className="sec-h"><span className="sec-n">✓</span>
             <span className="sec-t">{tt("ERLEDIGT")} ({erledigt.length})</span></div>
           <div className="sec-b"><div className="kf-liste">
+            {/* 04.09.2026 — RÈGLE (2) DE WILFRID, relevé C-18. La carte
+                « erledigt » ne montrait QUE le titre, la Baustelle et le
+                statut : le texte de l'affaire, les hommes nommés et la
+                Schuldfrage — que la MÊME Stellungnahme affichait tant qu'elle
+                était ouverte — disparaissaient à la clôture. Une affaire close
+                reste l'affaire qui a baissé une note ; elle doit pouvoir se
+                relire. Elle s'ouvre ici sur place (`<details>`, replié par
+                défaut, clavier compris) plutôt que par un `goto` : il n'existe
+                pas d'autre écran où cet objet vive. LECTURE SEULE — aucun
+                geste de décision n'est recopié ici. */}
             {erledigt.map((s) => (
-              <div key={s.id} className="kf-item gruen">
-                <div className="kf-item-h"><b className="kf-item-t">{s.betreff}</b>
-                  <span className="grow" /><span className="kf-chip grau">{s.baustelle}</span>
-                  <span className="kf-chip gruen">{tt("erledigt")}</span></div>
-              </div>
+              <details key={s.id} className="kf-item gruen st-erledigt">
+                <summary className="st-erledigt-sum">
+                  <span className="kf-item-h"><b className="kf-item-t">{s.betreff}</b>
+                    <span className="grow" /><span className="kf-chip grau">{s.baustelle}</span>
+                    <span className="kf-chip gruen">{tt("erledigt")}</span></span>
+                </summary>
+                {s.text && <div className="kf-item-g">{s.text}</div>}
+                {!(s.verursacher || []).length &&
+                  <div className="kf-item-z"><span>👤 {tt("kein Mitarbeiter genannt")}</span></div>}
+                {(s.verursacher || []).map((maId) => {
+                  const st = schuldStand(s, maId, no.bewertungEreignisse);
+                  return (
+                    <div key={maId} className="kf-item-z" style={{ flexWrap: "wrap", gap: 6, minWidth: 0 }}>
+                      <span>👤 <b>{maName(mitarbeiter, maId)}</b></span>
+                      <span className={"kf-chip " + (st.status === "verschuldet" ? "rot"
+                        : st.status === "kein_verschulden" ? "gruen" : "orange")}>{tt(st.wort)}</span>
+                      {st.delta != null && <span className="kf-chip rot">{st.delta}</span>}
+                      {st.begruendung && <span className="fns">— {st.begruendung}</span>}
+                      {st.entschiedenVon &&
+                        <span className="fns">({st.entschiedenVon}, {tagLbl(st.entschiedenAm)})</span>}
+                    </div>
+                  );
+                })}
+                <div className="kf-item-z"><span>📅 {tagLbl(s.createdAt)}</span></div>
+              </details>
             ))}
           </div></div>
         </section>}

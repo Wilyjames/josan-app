@@ -125,12 +125,20 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
               {o.baustelle}
             </label>
           ))}
-          <input className="inp" value={trajekt} onChange={(e) => setTrajekt(e.target.value)}
-            placeholder={tt("Tatsächliche Fahrtstrecke / Bemerkung (optional)")} />
+          {/* 04.09 — RÈGLE (3), audit-felder l.208 : l'étiquette reste visible ;
+              le placeholder ne garde qu'un exemple. */}
+          <label className="lbl">{tt("Fahrtstrecke / Bemerkung")}
+            <input className="inp" value={trajekt} onChange={(e) => setTrajekt(e.target.value)}
+              placeholder={tt("Tatsächliche Fahrtstrecke / Bemerkung (optional)")} /></label>
         </div>
       )}
       <div className="kf-beleg-row">
-        <input className="inp" type="number" inputMode="numeric" value={kmStand} placeholder={tt("km-Stand (Tacho)")} onChange={(e) => setKmStand(e.target.value)} style={{ maxWidth: 160 }} />
+        {/* 04.09 — RÈGLE (3), audit-felder l.209 : largeur de la maison en `ch`
+            (R8) à la place d'un maxWidth de 160 px, et un vrai label.
+            L'alignement à droite en chiffres tabulaires vient de R1. */}
+        <label className="lbl">{tt("km-Stand")}
+          <input className="inp w-menge" type="number" inputMode="numeric" value={kmStand}
+            placeholder={tt("km-Stand (Tacho)")} onChange={(e) => setKmStand(e.target.value)} /></label>
       </div>
       <div className="kf-beleg-row">
         <input className="inp kf-betrag" type="number" step="0.01" min="0" inputMode="decimal"

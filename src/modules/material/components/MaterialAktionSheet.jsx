@@ -12,6 +12,7 @@ import { clean } from "../../../lib/format.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
 import { QrCode, druckeQrEtiketten } from "../../../components/QrCode.jsx";
 import { matDeepLink } from "../../../lib/qr.js";
+import DatumFeld from "../../../components/DatumFeld.jsx";
 import { artikelStand, matEinheitCode, matKategorieLabel, matKategorieIcon, einheitFehler, rueckgabeFehler, rueckgabeStand } from "../logic.js";
 
 export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = [], mitarbeiter = [], wer, mat, onClose, toast,
@@ -186,7 +187,10 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
               <div className="fns">{tt("Aktuell auf Baustellen")}:</div>
               {draussenListe.map(([b, m]) => (
                 <div key={b} style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
-                  <span>🚧 {b}</span><b>{m}</b>
+                  {/* 04.09.2026, audit des cadres (B, point 4) : sous 720 px le
+                      modal a `overflow-x:hidden` — un nom de chantier en un
+                      seul mot y était coupé SANS un signe. */}
+                  <span style={{ minWidth: 0, overflowWrap: "anywhere" }}>🚧 {b}</span><b>{m}</b>
                 </div>
               ))}
             </div>
@@ -256,7 +260,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
                   jour elle est prévue. Facultative — une sortie sans date est
                   simplement une sortie d'aujourd'hui. */}
               <label className="lbl">{tt("Geplant für (optional)")}
-                <input className="inp" type="date" value={geplantFuer}
+                <DatumFeld className="inp" value={geplantFuer}
                   min={new Date().toISOString().slice(0, 10)}
                   onChange={(e)=>setGeplantFuer(e.target.value)} /></label>
               <label className="lbl">{tt("Dokumentation / Notiz")}

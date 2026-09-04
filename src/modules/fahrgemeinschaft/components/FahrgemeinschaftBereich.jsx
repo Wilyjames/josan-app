@@ -31,6 +31,7 @@ import FgStatistik from "./FgStatistik.jsx";
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
+import DatumFeld from "../../../components/DatumFeld.jsx";
 // 04.09.2026, R7 — la matrice d'écriture (roles.js:784), lue par l'écran.
 import { darfSchreiben } from "../../../lib/roles.js";
 
@@ -251,7 +252,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
           ⚠ {tt("Probleme")}{offeneProbleme ? ` (${offeneProbleme})` : ""}</button>
         <button className={seg === "statistik" ? "on" : ""} onClick={() => setSeg("statistik")}>📊 {tt("Statistik")}</button>
         <span className="grow" />
-        <input className="inp no-print" type="date" value={datum} onChange={(e) => setDatum(e.target.value)} />
+        <DatumFeld className="inp no-print" value={datum} onChange={(e) => setDatum(e.target.value)} />
       </div>
 
       {seg === "vorschlaege" &&
@@ -344,9 +345,27 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
                   const a = await frage({
                     titel: tt("Fahrt wirklich löschen?"),
                     text: `${f.datum || ""} · ${f.fahrer || f.id}`, gefahr: true,
+                    // ============================================================
+                    //  04.09.2026, règle (1) de Wilfrid · audit §B — LA
+                    //  CORBEILLE ÉTAIT GARDÉE PLUS SÉVÈREMENT QUE LE DÉFINITIF.
+                    //
+                    //  « Le vrai déséquilibre est l'inverse de la règle » :
+                    //  cette Fahrt part au Papierkorb et se restaure
+                    //  (`fahrgemeinschaftRepository.papierkorb` l.247 /
+                    //  `wiederherstellen` l.266) — et elle exigeait le mot
+                    //  LÖSCHEN, que des destructions définitives voisines ne
+                    //  demandent pas. Un mot à taper qu'on tape dix fois par
+                    //  semaine pour du réversible n'est plus un frein : il
+                    //  entraîne le réflexe qu'il devait empêcher.
+                    //
+                    //  Ce qui reste : le rouge, le motif obligatoire, la Fahrt
+                    //  nommée. Ce qui s'ajoute : la boîte DIT que ça se
+                    //  récupère — une corbeille tue par ce qu'elle tait.
+                    // ============================================================
                     details: `${(f.mitfahrer || []).length} ${tt("Mitfahrer")} · `
+                      + tt("Die Fahrt geht in den Papierkorb und kann wiederhergestellt werden.") + "\n"
                       + tt("Die Löschung wird im Verlauf protokolliert."),
-                    wort: tt("LÖSCHEN"), okLabel: tt("OK, löschen"),
+                    okLabel: tt("In den Papierkorb legen"),
                     eingabe: { label: tt("Grund (Pflicht)"), pflicht: true } });
                   if (!a || !a.ok) return;
                   try {

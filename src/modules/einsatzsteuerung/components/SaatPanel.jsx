@@ -38,6 +38,9 @@ import { clean } from "../../../lib/format.js";
 import { baustellenLoeschplan, baustelleSidecarsLoeschen } from "../../../lib/baustelleCascade.js";
 
 import { tt } from "../../../i18n.js";
+// Règle de Wilfrid du 04.09.2026 : avant un acte irréversible, la boîte de la
+// maison — jamais une fenêtre système, qui disparaît en WebView.
+import { frage } from "../../../lib/frage.js";
 export default function SaatPanel({ data, setStammdaten, week, wi, updateWeek,
   ist, setIst, qualis, setQualis, toast }) {
   const [laeuft, setLaeuft] = useState("");
@@ -156,7 +159,33 @@ export default function SaatPanel({ data, setStammdaten, week, wi, updateWeek,
     } finally { setLaeuft(""); }
   }
 
+  // ============================================================
+  //  RÈGLE DE WILFRID, 04.09.2026 · audit A1-30.
+  //  « Purgieren » détruit en cascade : Unterkunft, Kästen (avec photos, LN,
+  //  factures, statuts, Bestätigungen, Durchführung via
+  //  `baustelleSidecarsLoeschen`), Fahrzeuge, Führerscheine, fils de Fälle,
+  //  Strecken, Scheine, Mitarbeiter et leurs Stundensätze. AUCUNE de ces
+  //  portes n'a de corbeille (§0.3 de l'audit : `unterkunftRepository.
+  //  loeschen` et `fp.loeschen` détruisent pour de bon).
+  //  Le panneau est atténué — `?saat=1`, bordure rouge, préfixe de test —
+  //  mais il écrit dans la base de PRODUCTION, et son propre en-tête le dit.
+  //  Un acte qui emporte autant demande donc le mot tapé à la main : toucher
+  //  un bouton n'est pas toujours volontaire, taper « PURGIEREN » l'est.
+  //  Le compte des objets touchés est celui du REGISTRE, calculé avant
+  //  l'acte : une purge qu'on ne peut pas énumérer ne se confirme pas de
+  //  bonne foi (c'est la doctrine de ce fichier, en-tête).
+  // ============================================================
   async function purgieren() {
+    if (!await frage({
+      titel: tt("Alle Saat-Daten purgieren?"),
+      text: `${P} · ${reg.mitarbeiter.length} ${tt("Mitarbeiter")} · ${reg.distanzen} ${tt("Strecke(n)")}`
+        + ` · ${reg.baustelle}`,
+      details: tt("Entfernt Unterkunft, Baustellen samt Fotos, LN, Rechnungen, Bestätigungen und Durchführung, Fahrzeuge, Führerscheine, Fall-Fäden, Strecken, Scheine, Mitarbeiter und ihre Stundensätze.")
+        + "\n" + tt("Dieser Schritt ist unwiderruflich — es gibt keinen Papierkorb dafür."),
+      gefahr: true,
+      wort: "PURGIEREN",
+      okLabel: tt("Saat purgieren"),
+    })) return;
     setLaeuft("purge"); setBericht([]);
     try {
       // ORDRE INVERSE DU SEMIS. Les occupants avant la maison, le bloc avant

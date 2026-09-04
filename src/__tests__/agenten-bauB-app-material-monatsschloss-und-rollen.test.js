@@ -94,7 +94,15 @@ describe("C6 · le matériel d'un mois clos", () => {
       .toMatch(/if\(tagWert!==undefined&&matSperrt\(tagWert\)\)return;/);
     // addMat connaît le jour qu'il pose ; setMat et delMat lisent celui de la ligne.
     expect(APP).toMatch(/const addMat=\(bi,d\)=>mutMat\([\s\S]{0,160}\},d\);/);
-    expect(APP).toMatch(/const delMat=\(bi,mi\)=>mutMat\([\s\S]{0,80}\},matTagVon\(bi,mi\)\);/);
+    // 04.09.2026 — RÈGLE (1) DE WILFRID : « avant un acte irréversible ou très
+    // important, la boîte demande "Bist du sicher ?" ». `delMat` efface une
+    // ligne de matériel planifié sur un « × » de 18 px : il passe désormais par
+    // `frage()` et devient donc `async`, avec la question AVANT `mutMat`.
+    // Ce que ce banc protège n'a pas changé d'un pouce — c'est que le geste
+    // donne bien à `mutMat` le `tag` de la ligne, seule garde du mois clos.
+    expect(APP).toMatch(/const delMat=async\(bi,mi\)=>\{[\s\S]{0,700}mutMat\([\s\S]{0,80}\},matTagVon\(bi,mi\)\);\};/);
+    expect(APP, "la question précède l'écriture, jamais l'inverse")
+      .toMatch(/const delMat=async\(bi,mi\)=>\{[\s\S]{0,600}\}\)\)return;[\s\S]{0,120}mutMat\(/);
     expect(APP, "setMat pouvait faire sonner une cloche pour une écriture refusée")
       .toMatch(/const setMat=\(bi,mi,f,v\)=>\{[\s\S]{0,400}if\(matSperrt\(matTagVon\(bi,mi\)\)\)return;/);
   });

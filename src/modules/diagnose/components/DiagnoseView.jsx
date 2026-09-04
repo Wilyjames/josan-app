@@ -273,7 +273,17 @@ export default function DiagnoseView(props) {
   const gA = ampel(gesamt);
 
   const journalLeeren = async () => {
-    if (!await frage({ titel: tt("Fehler-Journal wirklich leeren?") })) return;
+    // 04.09.2026, audit A2-39 — CE JOURNAL EST LA SEULE MÉMOIRE DES PANNES.
+    // La boîte demandait « wirklich? » sans dire combien d'entrées partaient
+    // ni qu'aucune sauvegarde ne les rattrape : `clearFehler()` écrase la
+    // liste locale, et rien ne la reconstitue. Elle nomme donc le compte et
+    // le dit, et son bouton nomme son acte (n°145).
+    if (!await frage({
+      titel: tt("Fehler-Journal wirklich leeren?"),
+      text: `${fehler.length} ${tt("Einträge")}`,
+      details: tt("Das Journal ist die einzige Spur der letzten Fehler — es wird nicht gesichert. Dieser Schritt kann nicht rückgängig gemacht werden."),
+      gefahr: true, okLabel: tt("Journal leeren"),
+    })) return;
     clearFehler();
     setBump((b) => b + 1);
     toast && toast(tt("Fehler-Journal geleert"));
@@ -476,8 +486,20 @@ export default function DiagnoseView(props) {
 
   const resetBackupLaden = async () => {
     if (!resetBackup) return;
+    /* 04.09.2026, audit A2-40 — UN « RESTAURER » EFFACE AUTANT QU'UN
+       EFFACEMENT. La boîte disait « überschrieben » sans dire QUOI par QUOI :
+       ni la date de la photo qu'on remet, ni d'où elle vient, ni ce qu'il
+       advient de l'état d'aujourd'hui. Il est photographié avant (voir
+       `backupWiederherstellen`, `schnappschuss` vrai par défaut) et le
+       bouton ↩ juste au-dessus sait le rendre : on le DIT, plutôt que de
+       promettre un irréversible qui n'en est pas un — la maison ne
+       surpromet pas la gravité (modèle `fuhrpark/widerrufen`). */
     if (!await frage({ titel: tt("Stand vor der letzten Zurücksetzung wiederherstellen?"),
-      details: tt("Der aktuelle Stand wird überschrieben."),
+      gefahr: true,
+      text: tt("Stand vom") + " "
+        + (resetBackup && resetBackup.erstelltAm ? new Date(resetBackup.erstelltAm).toLocaleString() : "?"),
+      details: tt("Der gesamte aktuelle Stand wird überschrieben — er wird vorher fotografiert, der Weg zurück bleibt also offen.")
+        + "\n" + tt("Die App wird danach neu geladen."),
       wort: tt("WIEDERHERSTELLEN"), okLabel: tt("Wiederherstellen") })) return;
     setBkBusy(true);
     try {
@@ -534,12 +556,19 @@ export default function DiagnoseView(props) {
     if (!namen.length) { toast && toast(tt("Keine verwaisten Baustellendaten gefunden")); return; }
     const liste = namen.slice(0, 12).join(" · ")
       + (namen.length > 12 ? ` … (+${namen.length - 12})` : "");
+    // 04.09.2026, audit A2-26 (règle 1 de Wilfrid) — LE NETTOYAGE DE MASSE NE
+    // DISAIT PAS QU'IL EST SANS RETOUR. Il nomme déjà les chantiers (n°122) et
+    // annonce le backup ; il manquait la phrase — le backup est un filet, pas
+    // une annulation : hors de lui, rien ne revient. Et le bouton nomme son
+    // acte au lieu d'hériter d'« OK, löschen » (n°145).
     if (!await frage({ titel: `${namen.length} ${tt("Baustellen werden vollständig bereinigt")}`,
+      gefahr: true,
       details: liste
         + "\n\n" + tt("Fuhrpark, Material/QR, Kosten, Kraftstoff, Dateien und Benachrichtigungen werden bereinigt.")
         + "\n" + tt("Betroffen ist ALLES, was nicht in den geladenen Planwochen steht — auch alte, echte Baustellen.")
-        + "\n" + tt("Vorher wird automatisch ein Backup erstellt."),
-      wort: tt("LÖSCHEN") })) return;
+        + "\n" + tt("Vorher wird automatisch ein Backup erstellt.")
+        + "\n" + tt("Ohne dieses Backup ist der Schritt unwiderruflich."),
+      wort: tt("LÖSCHEN"), okLabel: tt("Baustellendaten bereinigen") })) return;
     setBkBusy(true);
     try {
       // Q3 (03.09) : même source de nom (voir `adminName`) ; la repli de CE
@@ -595,8 +624,15 @@ export default function DiagnoseView(props) {
     const a = await frage({
       titel: tt("Werksreset ausführen?"),
       text: tt("Alle Test-Eingaben werden gelöscht (Plan, Bestätigungen, LN, Belege, Chats, Protokolle)."),
+      // 04.09.2026, audit A2-25 — LE TEXTE DISAIT L'INVERSE DE LA RÈGLE.
+      // « umkehrbar » est vrai, mais SEULEMENT par le backup : si la photo
+      // manque, échoue ou est écrasée, plus rien ne revient. La phrase que
+      // Wilfrid exige (13 h 30) se pose donc là où elle est exacte, juste
+      // après celle qui promet le filet.
+      gefahr: true,
       details: tt("Stammdaten, Fuhrpark, Lager, Unterkünfte und Konten BLEIBEN.")
         + "\n" + tt("Vorher wird ein vollständiges Backup angelegt — der Reset ist darüber umkehrbar.")
+        + "\n" + tt("Ohne dieses Backup ist der Schritt unwiderruflich.")
         + "\n" + tt("Die App startet danach leer."),
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
       wort: tt("WERKSRESET"), okLabel: tt("Werksreset ausführen"),

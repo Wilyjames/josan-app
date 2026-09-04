@@ -11,6 +11,7 @@ import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { prepFile, saveFile, getFile } from "../../../lib/files.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx";
 import { uid } from "../../../lib/format.js";
 import { useAnschlaege } from "../hooks.js";
 import { ZIELGRUPPEN, anschlagEmpfaenger } from "../logic.js";
@@ -74,9 +75,32 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
     setVorschau({ ...f, name: f.name || a.dateiName || "Anhang" });
   };
 
+  // ============================================================
+  //  04.09.2026 — RÈGLE (1) DE WILFRID · EFFACER UN AUSHANG.
+  //  (audit A2-35 : « ni phrase, ni motif ».) La question existait mais
+  //  réduite au titre : elle ne disait pas que l'annonce ne revient pas.
+  //
+  //  UN POINT DE L'AUDIT EST REFUSÉ ICI, PIÈCE EN MAIN. Il écrit « l'annonce
+  //  et ses Lesebestätigungen partent ». Le dépôt dit l'inverse depuis la
+  //  décision de Wilfrid du 02.09 (les 245), et le code l'applique :
+  //  `anschlaegeRepository.loeschen` GARDE `state:anschlag_lesungen` et
+  //  compte les signatures laissées debout dans son entrée de Verlauf
+  //  (`signaturenBehalten: true`). Écrire dans la boîte que les signatures
+  //  partent aurait été un MENSONGE — exactement la faute que le n°145
+  //  poursuit. On dit donc ce qui part (l'annonce, définitivement) ET ce qui
+  //  reste (les preuves de lecture, qui datent un fait).
+  // ============================================================
   const loeschen = async (a) => {
-    if (!await frage({ titel: tt("Diesen Anschlag löschen?"), text: a && a.titel })) return;
-    await an.loeschen(a.id);
+    const r = await frage({
+      titel: tt("Diesen Anschlag löschen?"),
+      text: a && a.titel,
+      details: tt("Der Anschlag verschwindet endgültig vom Brett. Die bereits gegebenen Lesebestätigungen bleiben erhalten — sie datieren eine Tatsache. Zum Korrigieren gibt es ✎ Ändern."),
+      gefahr: true,
+      okLabel: tt("OK, löschen"),
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
+    });
+    if (!r.ok) return;
+    await an.loeschen(a.id, r.text);
     toast && toast(tt("Anschlag gelöscht"));
   };
 
@@ -146,7 +170,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                 </select>
               </label>
               <label className="an-lbl">{tt("Gültig bis")}
-                <input className="inp" type="date" value={gueltigBis} onChange={(e) => setGueltigBis(e.target.value)} />
+                <DatumFeld className="inp" value={gueltigBis} onChange={(e) => setGueltigBis(e.target.value)} />
               </label>
               <button className="btn-ghost sm" onClick={() => dateiRef.current && dateiRef.current.click()}>
                 📎 {dateiName ? dateiName : tt("Datei anhängen")}
@@ -232,7 +256,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                             </select>
                           </label>
                           <label className="an-lbl">{tt("Gültig bis")}
-                            <input className="inp" type="date" value={bearb.gueltigBis || ""}
+                            <DatumFeld className="inp" value={bearb.gueltigBis || ""}
                               onChange={(e) => setBearb({ ...bearb, gueltigBis: e.target.value })} />
                           </label>
                           <input className="inp" style={{ flex: 1, minWidth: 160 }} placeholder={tt("Grund (Pflicht)")}

@@ -93,7 +93,12 @@ export default function DistanzKorrektur({ matrix, darfKorrigieren = false, akte
                     <input className="inp dist-korr-km" inputMode="decimal"
                       value={bearb.km} placeholder="km"
                       onChange={(e) => setBearb({ ...bearb, km: e.target.value })} />
+                    {/* Audit des champs 04.09.2026 — le dimensionnement est
+                        juste (flex:1;min-width:150) ; ce qui manquait est
+                        l'étiquette : le placeholder disparaît à la frappe et
+                        le motif obligatoire n'a alors plus de nom. */}
                     <input className="inp dist-korr-g" placeholder={tt("Grund (Pflicht)")}
+                      aria-label={tt("Grund (Pflicht)")}
                       value={bearb.grund}
                       onChange={(e) => setBearb({ ...bearb, grund: e.target.value })} />
                     <button className="btn-ghost sm" onClick={() => setBearb(null)}>{tt("Abbrechen")}</button>

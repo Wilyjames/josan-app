@@ -21,6 +21,9 @@ export {
   todosSortiert, todosFiltern, todosNachRolle, todoZusammenfassung, ueberwachung,
   ZIEL_STATUS, zielStatusInfo, zielFehler, zieleDerPeriode, zielFortschritt,
   berichtFehler, berichteVon, letzteBerichte,
+  // 04.09.2026 — l'archive d'un rapport, ses lecteurs, et leurs cloches.
+  istArchiviert, archivierteBerichte, BERICHT_LESER, BERICHT_ZIEL,
+  darfBerichtArchivieren, berichtGemeldetNotifs,
   gfKennzahlen, abteilungIc, abteilungsKacheln, mitarbeiterDashboard,
   eskalationen, periodenKey, periodenLabel,
 } from "./logic.js";

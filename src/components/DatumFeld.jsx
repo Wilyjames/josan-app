@@ -1,0 +1,83 @@
+// ============================================================
+//  DatumFeld — LE CHAMP DE DATE DE LA MAISON.
+//
+//  Wortlaut 04.09.2026 : « quand on veut mettre la date dans l'app, le
+//  tt.mm.jjjj je trouve ça trop bizarre — rends ça plus premium et plus
+//  harmonieux partout où il y a des dates ».
+//
+//  « tt.mm.jjjj » n'est écrit nulle part dans la maison : c'est le gabarit
+//  que Chrome peint LUI-MÊME dans un <input type="date"> vide, et il n'est
+//  ni traduisible ni remplaçable par un placeholder. Le navigateur le rend
+//  aussi, segment par segment, quand la date EST saisie — « 04.09.2026 »
+//  sec, sans le jour de la semaine, dans la police du système.
+//
+//  LE CORRECTIF NE REMPLACE PAS L'INPUT — IL LE COUVRE.
+//  L'input natif reste EXACTEMENT ce qu'il était : même `value`, même
+//  `onChange(e)` qui rend `e.target.value` en ISO, même `min`/`max`,
+//  même sélecteur de date du téléphone, même clavier, même accessibilité.
+//  Ses caractères sont seulement rendus transparents, et un calque
+//  `aria-hidden` peint par-dessus ce que la maison veut lire :
+//    · vide      → « Datum wählen », traduit, au lieu de « tt.mm.jjjj » ;
+//    · rempli    → « Fr., 04.09.2026 » — le jour de la semaine d'abord,
+//                  parce que sur un chantier on planifie en jours, pas en
+//                  numéros ; chiffres tabulaires, donc les colonnes de
+//                  dates s'alignent au pixel.
+//  Au FOCUS le calque s'efface (`input:focus ~ .datum-anzeige{opacity:0}`)
+//  et l'input redevient visible : la frappe segment par segment n'est
+//  jamais masquée. C'est la seule façon d'être premium SANS retirer à
+//  l'ouvrier le sélecteur natif de son téléphone.
+//
+//  Aucune dépendance neuve. Aucun appelant ne change de contrat.
+// ============================================================
+import { useState } from "react";
+import { tt, activeLocale } from "../i18n.js";
+
+// Une date ISO se lit à MIDI local, pas via `new Date("2026-09-04")` :
+// cette forme est comprise comme minuit UTC et recule d'un jour à l'ouest
+// de Greenwich. Le champ afficherait alors le 03 pour un 04 stocké.
+function ausIso(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || "").trim());
+  if (!m) return null;
+  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  return isNaN(d) || d.getMonth() !== Number(m[2]) - 1 ? null : d;
+}
+
+// Non exportée À DESSEIN : un fichier de composant qui exporte aussi une
+// fonction perd le rechargement à chaud (react-refresh), et la maison le
+// refuse au lint. Le banc la juge par le rendu, comme l'œil la voit.
+function datumAnzeige(iso) {
+  const d = ausIso(iso);
+  if (!d) return tt("Datum wählen");
+  try {
+    return d.toLocaleDateString(activeLocale(), {
+      weekday: "short", day: "2-digit", month: "2-digit", year: "numeric",
+    });
+  } catch {
+    return iso;
+  }
+}
+
+export default function DatumFeld({ value, onChange, className, style, disabled, ...rest }) {
+  // Les appelants non contrôlés (`defaultValue`) n'ont pas de `value` à
+  // relire : le calque suivrait une date vide à vie. On garde donc en
+  // interne la dernière valeur VUE, sans jamais contrôler l'input.
+  const [gesehen, setGesehen] = useState(value != null ? value : (rest.defaultValue || ""));
+  const gezeigt = value != null ? String(value) : gesehen;
+
+  const klassen = ["datum-feld", className, gezeigt ? "" : "leer", disabled ? "aus" : ""]
+    .filter(Boolean).join(" ");
+
+  return (
+    <span className={klassen} style={style}>
+      <input
+        type="date"
+        {...rest}
+        {...(value != null ? { value } : {})}
+        disabled={disabled}
+        onChange={(e) => { setGesehen(e.target.value); if (onChange) onChange(e); }}
+      />
+      <span className="datum-anzeige" aria-hidden="true">{datumAnzeige(gezeigt)}</span>
+      <span className="datum-icon" aria-hidden="true">📅</span>
+    </span>
+  );
+}

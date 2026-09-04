@@ -106,7 +106,8 @@ export default function MaSearch({ data, name, antraege = [], onNavigate, onClos
         <div className="modal-h"><span className="antrag-ic" style={{ background: C.prim }}>🔎</span>
           <b>{tt("Suchen")}</b>
           <button className="m-x" onClick={onClose}>{tt("×")}</button></div>
-        <input ref={inputRef} className="inp" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={tastatur}
+        {/* 04.09.2026, règle (3) : le placeholder n'est pas une étiquette. */}
+        <input ref={inputRef} className="inp" aria-label={tt("Suchen")} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={tastatur}
           role="combobox" aria-expanded={results.length > 0} aria-activedescendant={results.length ? "mas-opt-" + aktiv : undefined}
           placeholder={tt("Baustelle, Material, Antrag …")} />
         {query.length >= 2 && !results.length &&
@@ -122,8 +123,10 @@ export default function MaSearch({ data, name, antraege = [], onNavigate, onClos
               onMouseEnter={() => setAktiv(i)} onClick={() => waehle(r)}>
               <span style={{ fontSize: "var(--fs-2xl)", marginRight: 8 }}>{r.ic}</span>
               <span style={{ flex: 1, minWidth: 0 }}>
-                <b style={{ display: "block", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.titel}</b>
-                <em className="fns" style={{ fontStyle: "normal", color: C.slate, display: "block", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.art}{r.sub ? " · " + r.sub : ""}</em>
+                {/* 04.09.2026, règle (4) : tronqué ⇒ `title`. Copie exacte du geste
+                    posé dans GlobalSearch.jsx — les deux écrans sont le même écran. */}
+                <b title={r.titel} style={{ display: "block", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.titel}</b>
+                <em className="fns" title={r.art + (r.sub ? " · " + r.sub : "")} style={{ fontStyle: "normal", color: C.slate, display: "block", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.art}{r.sub ? " · " + r.sub : ""}</em>
               </span>
               <span style={{ color: C.slate }}>→</span>
             </button>

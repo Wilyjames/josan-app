@@ -169,7 +169,11 @@ const _anschlaegeRepositoryRoh = {
   },
 
   /** Retirer une annonce du Brett — ses signatures RESTENT (voir ci-dessous). */
-  async loeschen({ id, von, vonRolle }) {
+  // 04.09.2026 — `grund` optionnel dans la signature, obligatoire à l'écran
+  // (règle 1 de Wilfrid). Il n'est pas gardé par une exception ici : refuser
+  // le geste des appelants techniques d'avant ce jour retirerait une trace au
+  // lieu d'en ajouter une.
+  async loeschen({ id, von, vonRolle, grund = null }) {
     if (!id) return;
     const store = await sGet(ANSCHLAEGE_KEY, { items: [] });
     const alte = (store && store.items) || [];
@@ -197,6 +201,7 @@ const _anschlaegeRepositoryRoh = {
     const unterschriften = Object.keys((les && les[id]) || {}).length;
     await logEreignis({
       domaene: "anschlaege", aktion: "geloescht", akteur: von || null, rolle: vonRolle || null,
+      grund: (typeof grund === "string" && grund.trim()) || null,
       ref: id, details: { titel: (weg && weg.titel) || null, unterschriften, signaturenBehalten: true },
     });
     invalidate();

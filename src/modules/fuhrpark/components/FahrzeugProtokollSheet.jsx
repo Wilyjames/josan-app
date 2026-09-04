@@ -95,13 +95,17 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
             <label className="lbl">{tt("Tankstand")}
               <select className="inp" value={tank} onChange={(e) => setTank(e.target.value)}>
                 {TANKSTAND.map((tk) => <option key={tk} value={tk}>{tk}</option>)}</select></label>
+            {/* 04.09.2026, audit des champs (B, territoire 3, lignes 99/101/104) :
+                un constat SIGNÉ tient rarement sur une ligne. Les trois champs
+                passent en `.inp.ta` — la hauteur de départ montre ce qu'on
+                approuve, au lieu de le faire défiler sous le curseur. */}
             <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Zustand des Fahrzeugs (wird zugestimmt)")} *
-              <input className="inp" value={zustand} onChange={(e) => setZustand(e.target.value)} placeholder={tt("z. B. sauber, keine neuen Kratzer, Warnweste vorhanden")} /></label>
+              <textarea className="inp ta" rows={3} value={zustand} onChange={(e) => setZustand(e.target.value)} placeholder={tt("z. B. sauber, keine neuen Kratzer, Warnweste vorhanden")} /></label>
             <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Mängel / vorhandene Schäden")}
-              <input className="inp" value={maengel} onChange={(e) => setMaengel(e.target.value)} placeholder={tt("vorhandene Kratzer, Dellen … (dokumentieren!)")} /></label>
+              <textarea className="inp ta" rows={3} value={maengel} onChange={(e) => setMaengel(e.target.value)} placeholder={tt("vorhandene Kratzer, Dellen … (dokumentieren!)")} /></label>
             {art === "uebernahme" && <>
               <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Schriftliche Bedingungen")}
-                <textarea className="inp" rows={2} value={bedingungen} onChange={(e) => setBedingungen(e.target.value)}
+                <textarea className="inp ta" rows={4} value={bedingungen} onChange={(e) => setBedingungen(e.target.value)}
                   placeholder={tt("Bedingungen der Nutzung (werden vom Mitarbeiter bestätigt)")} /></label>
               <label className="lbl fz-prot-check" style={{ gridColumn: "1 / -1" }}>
                 <input type="checkbox" checked={bedingungenOk} onChange={(e) => setBedingungenOk(e.target.checked)} />

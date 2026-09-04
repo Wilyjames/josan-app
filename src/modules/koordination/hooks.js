@@ -44,6 +44,10 @@ export function useKoordination() {
       zielStatus: aktion((a) => koordinationRepository.zielStatus(a)),
       zielLoeschen: aktion((a) => koordinationRepository.zielLoeschen(a)),
       berichtSpeichern: aktion((a) => koordinationRepository.berichtSpeichern(a)),
+      // 04.09.2026 (14 h 32) — Wilfrid : « le Bericht doit aussi être
+      // ARCHIVABLE ». Ranger n'efface rien, et le retour demande un motif.
+      berichtArchivieren: aktion((a) => koordinationRepository.berichtArchivieren(a)),
+      berichtWiederherstellen: aktion((a) => koordinationRepository.berichtWiederherstellen(a)),
       berichtLoeschen: aktion((a) => koordinationRepository.berichtLoeschen(a)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps

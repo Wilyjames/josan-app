@@ -65,6 +65,9 @@ export const AKTION_LABEL = {
   lohn_freigabe_zurueckgenommen: "Lohn-Freigabe zurückgenommen",
   baustelle_loeschen_verweigert: "Löschen der Baustelle verweigert",
   verwaiste_baustellen_bereinigen_verweigert: "Bereinigung verwaister Baustellen verweigert",
+  // 04.09 (14 h 40) : les Berichte s archivent et se restaurent (Teamleiter / GF / Admin).
+  bericht_archiviert: "Bericht archiviert",
+  bericht_wiederhergestellt: "Bericht wiederhergestellt",
   antrag_gestellt: "Antrag gestellt",
   antrag_telefonisch: "Antrag telefonisch aufgenommen",
   artikel_angelegt: "Artikel angelegt",

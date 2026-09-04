@@ -11,6 +11,7 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { clean, euro } from "../../../lib/format.js";
+import { frage } from "../../../lib/frage.js";
 import {
   MAT_LAGE, LAGE_WORT, lageVon, bestandsLage, wiederverwendung, materialAnalyse,
 } from "../bestandslage.js";
@@ -36,6 +37,36 @@ export default function MaterialLage({ positionen = [], bestand = [] }) {
   ]), [positionen, bestand]);
 
   const analyse = useMemo(() => materialAnalyse(positionen, bestand), [positionen, bestand]);
+
+  // ------------------------------------------------------------
+  //  04.09.2026 (règle 2 de Wilfrid) — audit C-6 / C-7 : les tuiles de « CE QUE
+  //  LE MATÉRIEL COÛTE POUR RIEN » nommaient une perte en euros et ne
+  //  s'ouvraient sur rien. Cet écran est monté par le legacy avec DEUX props
+  //  seulement (`positionen`, `bestand`) : aucun `goto` n'arrive ici, et le
+  //  fabriquer demanderait de toucher un fichier qui ne m'appartient pas.
+  //  La tuile ouvre donc la BOÎTE DE LECTURE de la maison : elle détaille ce
+  //  que la ligne agrège et NOMME l'écran où les mouvements se corrigent.
+  // ------------------------------------------------------------
+  const verlustLesen = (v) => frage({
+    titel: `🚧 ${v.baustelle}`,
+    text: [v.verloren > 0 ? `${v.verloren} ${tt("verloren")}` : null,
+      v.defekt > 0 ? `${v.defekt} ${tt("defekt")}` : null,
+      euro(v.wertCt / 100)].filter(Boolean).join(" · "),
+    details: tt("Jede einzelne Meldung steht im Verlauf des Material-Journals — dort wird sie auch korrigiert."),
+    gefahr: false, okLabel: tt("Schließen"),
+  });
+  const immobilLesen = (x) => frage({
+    titel: `${x.menge}× ${clean(x.name)}`,
+    text: `🚧 ${x.baustelle} · ${x.tage} ${tt("Tage")} · ${euro(x.wertCt / 100)}`,
+    details: tt("Diese Menge liegt draußen, ohne gebraucht zu werden.") + " "
+      + tt("In der Echtzeit-Übersicht des Material-Journals lässt sie sich zurückholen oder umbuchen."),
+    gefahr: false, okLabel: tt("Schließen"),
+  });
+  /** Enter/Espace = clic : ce qui s'ouvre à la souris s'ouvre au clavier. */
+  const tasteOeffnen = (fn) => (ev) => {
+    if (ev.key !== "Enter" && ev.key !== " ") return;
+    ev.preventDefault(); fn();
+  };
 
   // 6.2 — pour l'article cherché : qu'est-ce qui traîne déjà dehors ?
   const wieder = useMemo(() => {
@@ -80,8 +111,11 @@ export default function MaterialLage({ positionen = [], bestand = [] }) {
           <span className="sec-t">{tt("VOR DEM NEU-AUSGEBEN")}</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Bevor etwas Neues rausgeht: was liegt schon draußen? Beim Team, durch eine Stornierung frei geworden, in Rückgabe, ausgegeben und nachweislich unbenutzt, oder auf einer Baustelle nebenan — in dieser Reihenfolge.")}</div>
-          <input className="inp" style={{ marginTop: 8, maxWidth: 320 }} value={suche}
-            placeholder={tt("Artikel suchen …")} onChange={(e) => setSuche(e.target.value)} />
+          {/* 04.09.2026, audit des champs (R7) : la maison a déjà `.inp.search`
+              (max-width 280) — 320 px réinventait la largeur pour rien. */}
+          <label className="lbl" style={{ marginTop: 8 }}>{tt("Artikel suchen")}
+            <input className="inp search" value={suche}
+              placeholder={tt("Artikel suchen …")} onChange={(e) => setSuche(e.target.value)} /></label>
           {wieder && (
             <div className="kf-liste" style={{ marginTop: 10 }}>
               {!wieder.quellen.length && (
@@ -113,7 +147,9 @@ export default function MaterialLage({ positionen = [], bestand = [] }) {
               <div className="lbl">{tt("Verluste & Schäden je Baustelle")}</div>
               <div className="kf-liste">
                 {analyse.verlusteJeBaustelle.map((v) => (
-                  <div key={v.baustelle} className="kf-item rot">
+                  <div key={v.baustelle} className="kf-item rot klickbar"
+                    role="button" tabIndex={0} title={tt("Öffnen")}
+                    onClick={() => verlustLesen(v)} onKeyDown={tasteOeffnen(() => verlustLesen(v))}>
                     <div className="kf-item-h"><b className="kf-item-t">{v.baustelle}</b>
                       <span className="grow" />
                       {v.verloren > 0 && <span className="kf-chip rot">{v.verloren} {tt("verloren")}</span>}
@@ -130,7 +166,9 @@ export default function MaterialLage({ positionen = [], bestand = [] }) {
               <div className="lbl" style={{ marginTop: 10 }}>{tt("Liegt draußen und wird nicht gebraucht")}</div>
               <div className="kf-liste">
                 {analyse.immobil.slice(0, 8).map((x, i) => (
-                  <div key={i} className="kf-item orange">
+                  <div key={i} className="kf-item orange klickbar"
+                    role="button" tabIndex={0} title={tt("Öffnen")}
+                    onClick={() => immobilLesen(x)} onKeyDown={tasteOeffnen(() => immobilLesen(x))}>
                     <div className="kf-item-h"><b className="kf-item-t">{`${x.menge}× ${x.name}`}</b>
                       <span className="grow" />
                       <span className="kf-chip grau">{x.baustelle}</span>

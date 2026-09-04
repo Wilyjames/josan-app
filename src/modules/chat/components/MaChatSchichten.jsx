@@ -23,6 +23,7 @@ import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { prepFile, saveFile, getFile } from "../../../lib/files.js";
 
 import { activeLocale } from "../../../i18n.js";
+import { frage } from "../../../lib/frage.js";
 function Initialen({ name, size = 24 }) {
   const ini = String(name || "?").trim().split(/\s+/).map((x) => x[0]).slice(0, 2).join("").toUpperCase();
   return (
@@ -237,7 +238,19 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen 
     if (r && r.verboten) { sageRefus(r.verboten); return; }
     setBearbeite(null); setEntwurf(""); setHinweis(null);
   };
-  const zieheZurueck = async (nachrichtId) => {
+  // 04.09.2026 — RÈGLE (1) DE WILFRID (audit A1-29). Le 🗑 d'une bulle partait
+  // sans un mot. Le geste est ATTÉNUÉ — le message reste visible, marqué
+  // « Gelöscht », c'est le bon patron cité en §D de l'audit — donc pas de mot
+  // d'irréversible ici : ce serait mentir dans l'autre sens. Mais un pouce
+  // distrait sur un téléphone ne doit pas retirer la parole de quelqu'un.
+  const zieheZurueck = async (nachricht) => {
+    const nachrichtId = nachricht && nachricht.id;
+    if (!await frage({
+      titel: tt("Nachricht zurückziehen?"),
+      text: (nachricht && nachricht.text) || "",
+      details: tt("Die Nachricht bleibt für alle sichtbar, aber nur noch als „Gelöscht“ — der Text ist dann weg."),
+      okLabel: tt("Ja, zurückziehen"),
+    })) return;
     const r = await konv.zuruecknehmen(nachrichtId, null, { nurLesen });
     if (r && r.verboten) { sageRefus(r.verboten); return; }
     setBearbeite(null); setHinweis(null);
@@ -377,15 +390,23 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen 
                     <button className="linkbtn" title={tt("Bearbeiten")}
                       onClick={() => { setBearbeite(m.id); setEntwurf(m.text || ""); }}>✎</button>
                     <button className="linkbtn" title={tt("Löschen")}
-                      onClick={() => zieheZurueck(m.id)}>🗑</button>
+                      onClick={() => zieheZurueck(m)}>🗑</button>
                   </span>
                 )}
               </div>
               {korrigierbar && bearbeite === m.id && (
                 <div className="bub-edit no-print">
-                  <input className="inp sm" value={entwurf} autoFocus
+                  {/* 04.09.2026 — AUDIT DES CHAMPS, faute (d). Le message
+                      d'origine s'écrit sur trois lignes (`chat-ta`, rows=3) et
+                      accepte les retours à la ligne ; sa CORRECTION tenait sur
+                      une ligne d'`input`, où un message de trois lignes se lit
+                      par la fenêtre. `.chat-ta-ed` (styles.js:1479) existe déjà
+                      pour ce cas exact. Shift+Entrée garde le retour à la
+                      ligne, comme dans le compose. */}
+                  <textarea className="inp cell chat-ta-ed" rows={2} value={entwurf} autoFocus
+                    aria-label={tt("Nachricht bearbeiten")}
                     onChange={(e) => setEntwurf(e.target.value)}
-                    onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); speichereKorrektur(m.id); } }} />
+                    onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); speichereKorrektur(m.id); } }} />
                   <button className="btn-ghost sm" onClick={() => speichereKorrektur(m.id)}>{tt("Speichern")}</button>
                   <button className="linkbtn" onClick={() => setBearbeite(null)}>{tt("Abbrechen")}</button>
                 </div>

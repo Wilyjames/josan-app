@@ -10,6 +10,9 @@ import { euro } from "../../../lib/format.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { rueckzahlungsFaelle } from "../logic.js";
 import { darfSchreiben } from "../../../lib/roles.js";
+// 04.09.2026 — RÈGLE (1) DE WILFRID : la dette qui part en « fehlendes Geld »
+// finit en coupure de salaire, et partait au premier clic (audit A1-6).
+import { frage } from "../../../lib/frage.js";
 // 04.09.2026 (ronde 7) — la forme commune des portes de retour du module.
 import RevisionKnopf from "./RevisionKnopf.jsx";
 
@@ -26,9 +29,29 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole, 
     const a = (lt.anfragen || []).find((x) => x.id === r.anfrageId);
     const txId = a && a.transaktion && a.transaktion.id;
     if (!txId) { toast && toast(tt("Keine Transaktion zu diesem Fall gefunden"), "err"); return; }
+    // ============================================================
+    //  04.09.2026 — RÈGLE (1) : ON DEMANDE, ET LE MOTIF EST ÉCRIT (A1-6).
+    //
+    //  Ce bouton transformait une créance en DETTE au compte du Mitarbeiter —
+    //  celle-là même que le Lohn coupera ensuite au salaire — sans un mot.
+    //  La boîte nomme l'homme et le montant, et le motif saisi remplace la
+    //  phrase générique qui partait jusqu'ici en dur dans la trace : quand on
+    //  écrit une dette, on dit POURQUOI, pas « nicht erfolgt ».
+    //  AVEC `eingabe`, `frage()` rend `{ ok, text }` — d'où `q.ok`.
+    // ============================================================
+    const q = await frage({
+      titel: tt("Als fehlendes Geld festhalten?"),
+      text: `${r.maName || r.maId} · ${euro(r.betrag)}`,
+      details: tt("Der Betrag wird als offene Schuld auf dem Kraftstoff-Konto des Mitarbeiters geführt und beim nächsten Lohn abgezogen. Der Mitarbeiter wird benachrichtigt."),
+      gefahr: true,
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
+      okLabel: tt("Als fehlendes Geld buchen"),
+    });
+    if (!q || !q.ok) return;
     try {
       await lt.vorschussFehlend({ transaktionId: txId,
-        grund: tt("Rückzahlung nicht erfolgt — als fehlendes Geld gebucht"),
+        grund: (q.text || "").trim()
+          || tt("Rückzahlung nicht erfolgt — als fehlendes Geld gebucht"),
         akteur: r.bearbeiter || "Kraftstoff", rolle: drole });
       await lt.rueckzahlungErledigen({ id: r.id, art: tt("fehlendes Geld gebucht") });
       toast && toast("✗ " + tt("Als fehlendes Geld gebucht — Konto des Mitarbeiters belastet"));

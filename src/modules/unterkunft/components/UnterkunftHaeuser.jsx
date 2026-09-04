@@ -32,6 +32,7 @@ import { darfSchreiben } from "../../../lib/roles.js";
 // ============================================================
 import { frage } from "../../../lib/frage.js";
 import { baustellenAdresse } from "../../../lib/baustellen-adresse.js";
+import DatumFeld from "../../../components/DatumFeld.jsx";
 import { belegungAm, auslastungAm, kostenJeKopf, koepfeAm, zahlungsStand,
   unterkunftStatus, UNTERKUNFT_STATUS, UNTERKUNFT_TYPEN, kapazitaetsBilanz,
   belegungsAnzeige, monatsKostenAm, vertragsZeitraum,
@@ -92,15 +93,19 @@ function UkFelder({ werte, setzen, baustellen, kmBerechnen, toast, id }) {
       <label>{tt("€/Monat")}
         <input className="inp" type="number" value={werte.kostenMonat} onChange={f("kostenMonat")} /></label>
       <label>{tt("Vertrag von")}
-        <input className="inp" type="date" value={werte.vertragsBeginn} onChange={f("vertragsBeginn")} /></label>
+        <DatumFeld className="inp" value={werte.vertragsBeginn} onChange={f("vertragsBeginn")} /></label>
       <label>{tt("bis")}
-        <input className="inp" type="date" value={werte.vertragsEnde} onChange={f("vertragsEnde")} /></label>
+        <DatumFeld className="inp" value={werte.vertragsEnde} onChange={f("vertragsEnde")} /></label>
       <label>{tt("Kontakt (Tel./E-Mail)")}
         <input className="inp" value={werte.kontakt} onChange={f("kontakt")} /></label>
       <label>{tt("Eigentümer")}
         <input className="inp" value={werte.eigentuemer} onChange={f("eigentuemer")} /></label>
+      {/* 04.09.2026, règle (3) de Wilfrid · audit des champs, territoire 3 :
+          le `f2` annonce la DOUBLE largeur d'un champ où l'on écrit une
+          remarque — il lui manquait la hauteur. Une remarque de logement
+          (« Schlüssel beim Nachbarn, Heizung defekt ») n'est pas un mot. */}
       <label className="f2">{tt("Bemerkungen")}
-        <input className="inp" value={werte.notiz} onChange={f("notiz")} /></label>
+        <textarea className="inp ta" rows={3} value={werte.notiz} onChange={f("notiz")} /></label>
       <div className="fakt">
         <button className="btn-ghost sm" title={tt("Entfernung Unterkunft → Baustelle automatisch berechnen (OpenStreetMap-Route)")}
           onClick={async () => {
@@ -128,7 +133,11 @@ const STATUS_FARBE = { Aktiv: "green", Voll: "blue", "Nicht verfügbar": "amber"
 
 export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
   zahlungen = [], vertraege = [], mitarbeiter = [], baustellen = [], baustellenAdr = {}, toast,
-  akteur = "Verwaltung", drole = "verwaltung" }) {
+  akteur = "Verwaltung", drole = "verwaltung",
+  // 04.09.2026, audit C-10 — la maison qu'une alerte de l'Übersicht a
+  // désignée. C'est un FOCUS, pas un filtre de recherche : il s'annonce en
+  // toutes lettres et se lève d'un clic, sinon on croit la liste vidée.
+  fokusHaus = null, fokusLoeschen = null }) {
   // ============================================================
   //  03.09.2026, agents (R13 · batterie V10, axe A1) — UN MENU OUVERT ET
   //  UNE MAIN LIBRE : L'INVERSE DU DEFAUT HABITUEL, AUSSI GRAVE.
@@ -260,6 +269,12 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
     } catch (e) { toast && toast(e.message, "err"); }
   };
 
+  // C-10 — le focus venu de l'Übersicht. S'il ne trouve rien (maison
+  // supprimée entre-temps), la liste complète reste : un écran vide sans
+  // explication serait un pire mensonge que pas de porte du tout.
+  const fokusTreffer = fokusHaus ? unterkuenfte.filter((u) => u.id === fokusHaus) : [];
+  const gezeigt = fokusTreffer.length ? fokusTreffer : unterkuenfte;
+
   return (
     <section className="sec">
       <div className="sec-h"><span className="sec-n">🏠</span>
@@ -267,7 +282,16 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
       <div className="sec-b">
         <div className="hint">{tt("Adresse, Baustelle, Entfernung, Plätze, Kosten, Vertragszeitraum — wer wann dort schläft (Perioden frei einstellbar, Namen frei schreibbar), und der Miet-Zahlungsstand Monat für Monat. Die 🏠-Spalte der Einsatztabelle zeigt und setzt die Belegung je Tag; die Mieten steigen automatisch zu den Kosten des Statistikers auf.")}</div>
         <datalist id="uk-manames">{mitarbeiter.map((m) => <option key={m.id} value={m.name} />)}</datalist>
-        {unterkuenfte.map((u) => {
+        {/* C-10 — la ligne d'alerte a mené ICI. On le DIT, avec le nom, et
+            on laisse la porte de sortie ouverte. Une maison entre-temps
+            supprimée ne vide pas l'écran : la liste entière revient. */}
+        {!!fokusTreffer.length &&
+          <div className="drow no-print" data-testid="uk-fokus">
+            <span className="wchip blue">{tt("Aus der Übersicht geöffnet")}</span>
+            <span className="grow">🏠 {fokusTreffer[0].name}</span>
+            {fokusLoeschen && <button className="linkbtn" onClick={fokusLoeschen}>{tt("alle Unterkünfte zeigen")}</button>}
+          </div>}
+        {gezeigt.map((u) => {
           const belegt = belegungAm(u, heute());
           // AUDIT G05 : meme source de verite que la carte du dessous.
           const quote = auslastungAm(u, heute(), zuordnungen);
@@ -362,11 +386,11 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                     <tr key={b.id}>
                       <td className="b">{b.name || b.maId}</td>
                       <td>{darfIchSchreiben
-                        ? <input className="inp cell" type="date" defaultValue={b.von}
+                        ? <DatumFeld className="inp cell" defaultValue={b.von}
                           onBlur={(e) => e.target.value !== b.von && periodeSetzen(u, b, "von", e.target.value)} />
                         : <span className="tnum">{b.von || "—"}</span>}</td>
                       <td>{darfIchSchreiben
-                        ? <input className="inp cell" type="date" defaultValue={b.bis || ""}
+                        ? <DatumFeld className="inp cell" defaultValue={b.bis || ""}
                           title={b.bis ? "" : tt("offen — Ende setzen = Auszug")}
                           onBlur={(e) => (e.target.value || "") !== (b.bis || "") && periodeSetzen(u, b, "bis", e.target.value)} />
                         : <span className="tnum">{b.bis || tt("offen")}</span>}</td>
@@ -465,9 +489,17 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                     // Verträge le dit lui-même : « Ein Vertrag wird nie
                     // gelöscht ». Un dialogue qui promet une destruction qui
                     // n'a pas lieu est aussi faux que l'inverse.
+                    // 04.09.2026, règle (1) de Wilfrid · audit A2-18 : la
+                    // boîte nommait ce qui part, jamais le fait qu'on ne
+                    // peut pas revenir. `unterkunftRepository.loeschen`
+                    // n'a AUCUN Papierkorb (audit §0.3) — la maison, ses
+                    // Belegungen et ses Zuordnungen s'en vont pour de bon.
+                    // « Die Löschung wird im Verlauf protokolliert » dit
+                    // qu'on gardera la TRACE, pas qu'on gardera la chose.
                     details: `${u.plaetze || 0} ${tt("Plätze")} · `
                       + tt("Zuordnungen dieser Unterkunft gehen mit.") + "\n"
                       + tt("Verträge & Zahlungen bleiben lesbar — sie sind Buchhaltung.") + "\n\n"
+                      + tt("Dieser Schritt ist unwiderruflich: die Unterkunft kommt nicht in den Papierkorb.") + "\n"
                       + tt("Die Löschung wird im Verlauf protokolliert."),
                     wort: tt("LÖSCHEN"), okLabel: tt("OK, löschen"),
                     eingabe: { label: tt("Grund (Pflicht)"), pflicht: true,
@@ -497,9 +529,9 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                     <input className="inp" list="uk-manames" value={beleg.wer}
                       onChange={(e) => setBeleg({ ...beleg, wer: e.target.value })} /></label>
                   <label>{tt("von")}
-                    <input className="inp" type="date" value={beleg.von} onChange={(e) => setBeleg({ ...beleg, von: e.target.value })} /></label>
+                    <DatumFeld className="inp" value={beleg.von} onChange={(e) => setBeleg({ ...beleg, von: e.target.value })} /></label>
                   <label>{tt("bis")}
-                    <input className="inp" type="date" value={beleg.bis} onChange={(e) => setBeleg({ ...beleg, bis: e.target.value })} /></label>
+                    <DatumFeld className="inp" value={beleg.bis} onChange={(e) => setBeleg({ ...beleg, bis: e.target.value })} /></label>
                   {/* 04.09.2026, ronde ABC — DÉCISION C1 : LE LIT SE NOMME.
                       « Six places » ne dit pas qui dort où. Le champ reste
                       FACULTATIF : un séjour sans lit nommé s'écrit comme

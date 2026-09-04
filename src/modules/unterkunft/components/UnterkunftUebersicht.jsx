@@ -47,8 +47,44 @@ const UK_VERTRAG_TYPEN = ["unterkunft_vertrag_ablauf", "unterkunft_kuendigungsfr
 const UK_KAP_PRAEFIX = "uk-kap:";
 const UK_KAP_TYPEN = ["unterkunft_kapazitaet_unzureichend"];
 
+// ============================================================
+//  04.09.2026 · RÈGLE (2) DE WILFRID — « toute tuile qui résume un objet
+//  s'ouvre ». Audit C-10 : « Cinq alertes financières, zéro clic. »
+//
+//  Chaque `.drow` de cet écran NOMME une Unterkunft précise et un montant
+//  — « Miete offen 1 200 € », « doppelte Miete für denselben Kopf »,
+//  « Vertrag endet in 9 Tagen ». Le lecteur qui voit la perte devait
+//  ensuite retrouver la maison de mémoire, dans un autre onglet.
+//
+//  Les props d'ouverture sont écrites UNE fois ici : `role="button"`,
+//  `tabIndex`, Entrée ET Espace (avec `preventDefault`, sinon Espace fait
+//  défiler la page sous les doigts). Même patron que
+//  `koordination/logic.js:447` — recopié plutôt qu'importé pour ne pas
+//  faire dépendre le module Unterkunft du module Koordination.
+// ============================================================
+function klickbar(oeffnen) {
+  return {
+    role: "button",
+    tabIndex: 0,
+    onClick: oeffnen,
+    onKeyDown: (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); oeffnen(); }
+    },
+  };
+}
+
 export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = [],
-  vertraege = [], zahlungen = [], regeln = {}, baustellen = [], geladen = false }) {
+  vertraege = [], zahlungen = [], regeln = {}, baustellen = [], geladen = false,
+  // C-10 — la porte. L'écran ne sait pas naviguer : il rend la ligne
+  // ouvrable et laisse le cockpit (UnterkunftBereich) décider où ça mène.
+  oeffneHaus = null }) {
+  /** La ligne d'alerte devient une porte — seulement si elle porte un id
+   *  et si quelqu'un sait l'ouvrir. Sans les deux, elle reste du texte :
+   *  un `role="button"` qui ne fait rien est pire que pas de bouton. */
+  const drowProps = (hausId) => (oeffneHaus && hausId
+    ? { className: "drow klickbar", title: tt("Öffnen — die Unterkunft, ihre Belegung und ihre Zahlungen"),
+      ...klickbar(() => oeffneHaus(hausId)) }
+    : { className: "drow" });
   const monat = monthKey(new Date());
   const tag = heute();
 
@@ -418,13 +454,13 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
           <div className="sec-b">
             <div className="hint">{tt("Vorschläge, keine Entscheidungen: zusammenlegen, kündigen oder so lassen — die Verwaltung entscheidet.")}</div>
             {kuendigungen.map((k) => (
-              <div key={"k" + k.unterkunftId} className="drow">
+              <div key={"k" + k.unterkunftId} {...drowProps(k.unterkunftId)}>
                 <span className={"wchip " + (k.verpasst ? "red" : k.dringend ? "amber" : "blue")}>
                   {k.verpasst ? tt("Frist verpasst") : tt("kündigen?")}</span>
                 <span className="grow">{k.text}</span>
               </div>))}
             {zusammen.slice(0, 5).map((z, i) => (
-              <div key={"z" + i} className="drow">
+              <div key={"z" + i} {...drowProps(z.vonId)}>
                 <span className="wchip green">{tt("zusammenlegen?")}</span>
                 <span className="grow">{z.text}</span>
               </div>))}
@@ -433,7 +469,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
             {zusammen.length > 5 &&
               <div className="hint">… {zusammen.length - 5} {tt("weitere Vorschläge zum Zusammenlegen")}</div>}
             {scores.map(({ u, s }) => (
-              <div key={"s" + u.id} className="drow">
+              <div key={"s" + u.id} {...drowProps(u.id)}>
                 {/* n°106 : « überplant » est rouge comme « überbelegt » —
                     c'est un conflit de places, pas une proposition d'économie. */}
                 <span className={"wchip " + (s.stufe === "ueberbelegt" || s.stufe === "ueberplant" ? "red"
@@ -453,13 +489,13 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
             {faelligkeiten.map(({ z, status }) => {
               const haus = unterkuenfte.find((u) => u.id === z.unterkunftId);
               return (
-                <div key={"z" + z.id} className="drow">
+                <div key={"z" + z.id} {...drowProps(z.unterkunftId)}>
                   <span className={"wchip " + (status === "Überfällig" ? "red" : status === "In Klärung" ? "amber" : "blue")}>{tt(status)}</span>
                   <span className="grow">{haus ? haus.name : "—"} · {z.monat || z.faelligAm}: {euro(zahlungDifferenz(z))} {tt("offen")}</span>
                 </div>);
             })}
             {vertragsAlarm.map((a, i) => (
-              <div key={"v" + i} className="drow">
+              <div key={"v" + i} {...drowProps((a.haus && a.haus.id) || a.v.unterkunftId)}>
                 <span className={"wchip " + (a.tage <= 14 ? "red" : "amber")}>
                   {a.art === "ablauf" ? tt("Vertrag endet") : tt("Kündigungsfrist")}</span>
                 <span className="grow">{a.haus ? a.haus.name : a.v.unterkunftId}
@@ -468,20 +504,23 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
                     : ` — ${tt("kündbar bis")} ${a.deadline} (${a.tage} ${tt("Tage")})`}</span>
               </div>))}
             {rueckstaende.map(({ u, stand }) => (
-              <div key={"r" + u.id} className="drow">
+              <div key={"r" + u.id} {...drowProps(u.id)}>
                 <span className="wchip red">{tt("Miete offen")}</span>
                 <span className="grow">{u.name}: {euro(stand.summeOffen)} {tt("offen")} — {stand.zeilen.filter((z) => z.status !== "bezahlt").map((z) => z.monat).join(", ")}</span>
               </div>))}
             {funde.map((f, i) => (
-              <div key={i} className="drow">
+              <div key={i} {...drowProps(f.unterkunftId)}>
                 <span className={"wchip " + (f.typ === "leer" || f.typ === "vertrag_abgelaufen" || f.typ === "nutzlos" ? "red" : "amber")}>
                   {f.typ === "leer" ? tt("leer") : f.typ === "unterbelegt" ? tt("unterbelegt")
                     : f.typ === "unnoetig" ? tt("unnötig") : f.typ === "nutzlos" ? tt("nutzlos")
                       : f.typ === "vertrag_endet" ? tt("Vertrag endet") : tt("Vertrag abgelaufen")}</span>
                 <span className="grow">{f.text}</span>
               </div>))}
+            {/* C-10 — `doppelBelegungen` ne rend que des NOMS de maison
+                (logic.js:387) : la porte se retrouve par le nom, sur la
+                PREMIÈRE des deux, celle qu'on ouvrira pour trancher. */}
             {doppel.map((d, i) => (
-              <div key={"d" + i} className="drow">
+              <div key={"d" + i} {...drowProps((unterkuenfte.find((u) => u.name === d.orte[0]) || {}).id)}>
                 <span className="wchip red">{tt("doppelt")}</span>
                 <span className="grow">{d.ma}: {d.orte.join(" + ")} — {tt("zweimal Miete für denselben Kopf")}</span>
               </div>))}

@@ -401,7 +401,9 @@ export default function AuthGate() {
         <form onSubmit={setNewPassword} className="jg-in3" style={formStyle}>
           <div style={{ color: "#fff", fontWeight: 900, fontSize: "var(--fs-2xl)", marginBottom: 10 }}>{tt("Neues Passwort")}</div>
           <div style={{ position: "relative" }}>
-            <input className="jg-inp" type={showPw ? "text" : "password"} placeholder={tt("Neues Passwort")} value={np} onChange={(e) => setNp(e.target.value)} required autoComplete="new-password" style={{ ...inp, paddingRight: 46 }} />
+            {/* 04.09.2026, règle (3) : accessibilité seule — le champ est déjà à la
+                bonne mesure, mais son placeholder disparaît dès la première touche. */}
+            <input className="jg-inp" aria-label={tt("Neues Passwort")} type={showPw ? "text" : "password"} placeholder={tt("Neues Passwort")} value={np} onChange={(e) => setNp(e.target.value)} required autoComplete="new-password" style={{ ...inp, paddingRight: 46 }} />
             <button type="button" onClick={() => setShowPw((s) => !s)} title={showPw ? tt("Passwort verbergen") : tt("Passwort anzeigen")} style={eyeBtn}>{showPw ? "🙈" : "👁"}</button>
           </div>
           {err && <div style={errStyle}>{err}</div>}
@@ -494,9 +496,11 @@ export default function AuthGate() {
             <button type="button" className={"jg-tab" + (mode === "mitarbeiter" ? " on" : "")} onClick={() => { setMode("mitarbeiter"); setErr(""); }}>{tt("Mitarbeiter")}</button>
             <button type="button" className={"jg-tab" + (mode === "disposition" ? " on" : "")} onClick={() => { setMode("disposition"); setErr(""); }}>{tt("Disposition")}</button>
           </div>
-          <input className="jg-inp" type="email" placeholder={tt("E-Mail")} value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="username" style={inp} />
+          {/* 04.09.2026, règle (3) : les deux champs de l'écran d'accueil n'avaient
+              QUE leur placeholder pour se nommer. Aucune reprise visuelle. */}
+          <input className="jg-inp" aria-label={tt("E-Mail")} type="email" placeholder={tt("E-Mail")} value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="username" style={inp} />
           <div style={{ position: "relative" }}>
-            <input className="jg-inp" type={showPw ? "text" : "password"} placeholder={tt("Passwort")} value={pw} onChange={(e) => setPw(e.target.value)} required autoComplete="current-password" style={{ ...inp, paddingRight: 46 }} />
+            <input className="jg-inp" aria-label={tt("Passwort")} type={showPw ? "text" : "password"} placeholder={tt("Passwort")} value={pw} onChange={(e) => setPw(e.target.value)} required autoComplete="current-password" style={{ ...inp, paddingRight: 46 }} />
             <button type="button" onClick={() => setShowPw((s) => !s)} title={showPw ? tt("Passwort verbergen") : tt("Passwort anzeigen")} style={eyeBtn}>{showPw ? "🙈" : "👁"}</button>
           </div>
           {err && <div style={errStyle}>{err}</div>}

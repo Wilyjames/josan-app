@@ -38,6 +38,7 @@ import { namensListe, personDerZelle, leereZelle, leereZeile, zeileSichtbarAmTag
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
+import DatumFeld from "../components/DatumFeld.jsx";
 import RichtigstellungMarke from "../components/RichtigstellungMarke.jsx";
 import DurchfuehrungBoard from "../modules/durchfuehrung/components/DurchfuehrungBoard.jsx";
 import MaSearch from "../components/MaSearch.jsx";
@@ -341,7 +342,15 @@ function Sec({n,t,sub,children,actions}){return(<section className="sec">
   <div className="sec-h"><span className="sec-n">{n}</span><span className="sec-t">{tt(t)}</span>
     {actions&&<span className="sec-act">{actions}</span>}</div>
   {sub&&<div className="sec-sub">{tt(sub)}</div>}<div className="sec-b">{children}</div></section>);}
-function Kpi({l,v,c,ic}){return(<div className="kpi"><div className="ka" style={{background:c||C.ink}}/>
+// 04.09.2026, règle (2) de Wilfrid — C-2. Une tuile qui RÉSUME un objet doit
+// s'ouvrir. `Kpi` n'acceptait aucun clic : le chiffre « 7 offene Anträge »
+// restait un chiffre. `onOpen` est facultatif — une KPI sans destination reste
+// exactement ce qu'elle était (pas de curseur menteur, pas de rôle ARIA vide).
+function Kpi({l,v,c,ic,onOpen}){
+  const auf=onOpen?{className:"kpi klickbar",role:"button",tabIndex:0,title:tt("Öffnen"),
+    onClick:onOpen,onKeyDown:(ev)=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();onOpen();}}}
+    :{className:"kpi"};
+  return(<div {...auf}><div className="ka" style={{background:c||C.ink}}/>
   <div className="kpi-row"><div className={"kv"+(String(v??"").length>10?" long":"")} style={{color:c||C.ink}}>{v}</div>{ic&&<span className="kic" style={{color:c||C.slate}}>{ic}</span>}</div>
   <div className="kl">{tt(l)}</div></div>);}
 function Empty({children}){return<div className="empty">{typeof children==="string"?tt(children):children}</div>;}
@@ -1232,7 +1241,11 @@ export default function App({account,onSignOut}={}){
     if(!await frage({titel:tt("Gesamte Einsatzplanung entfernen?"),
       text:tt("Alle importierten Wochen und ALLE damit verbundenen Baustellen-Daten werden entfernt."),
       details:tt("Material/QR, Rückgaben, Prüfungen, Verpflegung/Kosten, Dateien und Benachrichtigungen werden ebenfalls gelöscht.")
-        +"\n"+tt("Mitarbeiter, Löhne und Einstellungen bleiben erhalten."),
+        +"\n"+tt("Mitarbeiter, Löhne und Einstellungen bleiben erhalten.")
+        // 04.09.2026, règle (1) de Wilfrid : l'acte le plus lourd de ce fichier
+        // n'avait le mot « irréversible » que dans le commentaire ci-dessus —
+        // pas dans la boîte que la personne LIT. La phrase entre dans le texte.
+        +"\n"+tt("Dieser Schritt ist unwiderruflich."),
       wort:tt("LÖSCHEN"),okLabel:tt("OK, löschen")}))return;
     const plan=baustellenLoeschplan(data.weeks,{alles:true});
     try{
@@ -2513,11 +2526,13 @@ function Cockpit({data,antraege,msgs,goto,qualis,drole,waState,fin,fuelwk,abschl
   const openA=antraege.filter(a=>a.status==="eingereicht");
   const unread=msgs.filter(m=>m.from==="ma"&&!m.rd).length;
   const warns=[];
-  if(week){S.doppel.forEach(d=>warns.push({t:`Doppelschicht (Gemeldet): ${d.name} am ${tt(DAYS[d.tag])}`,c:C.amber}));
+  // 04.09.2026, règle (2) — C-1 : ces quatre-là nomment une Schicht qui vit dans
+  // le Wochenplan. Chacune part avec son écran, comme les six familles plus bas.
+  if(week){S.doppel.forEach(d=>warns.push({t:`Doppelschicht (Gemeldet): ${d.name} am ${tt(DAYS[d.tag])}`,c:C.amber,ziel:{view:"plan"}}));
     E.forEach(e=>{const a=isAbsent(abs,e.name,dayDate(week.monday,e.tag));
-      if(a)warns.push({t:`${e.name} ist am ${tt(DAYS[e.tag])} ${a==="Krank"?"krankgemeldet":"abwesend ("+a+")"} — aber eingeplant (${e.baustelle})`,c:C.red});});
-    blockDays(week).filter(b=>b.kritisch).forEach(b=>warns.push({t:`Kritisch: ${b.name} (${tt(DAYS[b.tag])})`,c:C.red}));
-    S.pend.forEach(b=>warns.push({t:`Ausfall OHNE Entscheidung (bezahlt/unbezahlt): ${b.name} (${tt(DAYS[b.tag])}) — zählt bis dahin nirgends`,c:C.red}));
+      if(a)warns.push({t:`${e.name} ist am ${tt(DAYS[e.tag])} ${a==="Krank"?"krankgemeldet":"abwesend ("+a+")"} — aber eingeplant (${e.baustelle})`,c:C.red,ziel:{view:"plan"}});});
+    blockDays(week).filter(b=>b.kritisch).forEach(b=>warns.push({t:`Kritisch: ${b.name} (${tt(DAYS[b.tag])})`,c:C.red,ziel:{view:"plan"}}));
+    S.pend.forEach(b=>warns.push({t:`Ausfall OHNE Entscheidung (bezahlt/unbezahlt): ${b.name} (${tt(DAYS[b.tag])}) — zählt bis dahin nirgends`,c:C.red,ziel:{view:"plan"}}));
     // ============================================================
     //  SCÉNARIOS S006/S007 (campagne 150, 08.08) — LE TEMPS DE TRAVAIL NE
     //  REMONTAIT PAS.
@@ -2541,29 +2556,41 @@ function Cockpit({data,antraege,msgs,goto,qualis,drole,waState,fin,fuelwk,abschl
      for(const [cle,motifs] of Object.entries(az)){
        const i=cle.lastIndexOf("|");if(i<0)continue;
        const nm=cle.slice(0,i),d=+cle.slice(i+1);
-       for(const m of motifs)warns.push({t:`Arbeitszeit: ${nm} am ${tt(DAYS[d])} — ${m===">10h"?tt("mehr als 10 Stunden an einem Tag"):tt("weniger als 11 Stunden Ruhe zur vorherigen Schicht")}`,c:C.red});}}}
+       // 04.09.2026, règle (2) — C-1 : chaque avertissement porte SON écran.
+       for(const m of motifs)warns.push({t:`Arbeitszeit: ${nm} am ${tt(DAYS[d])} — ${m===">10h"?tt("mehr als 10 Stunden an einem Tag"):tt("weniger als 11 Stunden Ruhe zur vorherigen Schicht")}`,c:C.red,ziel:{view:"plan"}});}}}
   (qualis||[]).forEach(qq=>{if(!qq.ablauf)return;const dl=Math.floor((revDate(qq.ablauf)-today0())/86400000);
     if(dl<30){const nm=data.stammdaten.mitarbeiter.find(m=>m.id===qq.maId)?.name||"?";
-      warns.push({t:dl<0?`Nachweis ABGELAUFEN: ${qq.name} — ${nm}`:`Nachweis läuft in ${dl} Tagen ab: ${qq.name} — ${nm}`,c:dl<0?C.red:C.amber});}});
+      warns.push({t:dl<0?`Nachweis ABGELAUFEN: ${qq.name} — ${nm}`:`Nachweis läuft in ${dl} Tagen ab: ${qq.name} — ${nm}`,c:dl<0?C.red:C.amber,ziel:{view:"stamm"}});}});
   msgs.filter(m=>m.from==="ma"&&!m.rd&&msgTopic(m)==="problem").forEach(m=>
-    warns.push({t:`⚠ Problem gemeldet — ${m.name}: ${m.text.replace(/^⚠?\s*PROBLEM\s*·?\s*/i,"").slice(0,90)}`,c:C.red}));
+    warns.push({t:`⚠ Problem gemeldet — ${m.name}: ${m.text.replace(/^⚠?\s*PROBLEM\s*·?\s*/i,"").slice(0,90)}`,c:C.red,ziel:{view:"msgs"}}));
   // Test final 09.08 · S-075 : le cockpit savait nommer le problème REMONTÉ par
   // un Mitarbeiter (ligne au-dessus) et ignorait celui que l'Einsatzleitung
   // constate elle-même. Une Schicht marquée « Problem » reste sur cet écran
   // tant que le statut tient — la notification se lit une fois, le radar dure.
   problemSchichten(week).forEach(b=>
-    warns.push({t:`🚧 ${tt("Schicht auf Problem-Status")}: ${b.name} — ${tt(DAYS[b.tag])}${b.uhrzeit?` · ${b.uhrzeit}`:""} — ${tt("Ursache klären")}`,c:C.red}));
+    warns.push({t:`🚧 ${tt("Schicht auf Problem-Status")}: ${b.name} — ${tt(DAYS[b.tag])}${b.uhrzeit?` · ${b.uhrzeit}`:""} — ${tt("Ursache klären")}`,c:C.red,ziel:{view:"plan"}}));
   msgs.filter(m=>m.from==="ma"&&!m.rd&&m.text&&m.text.startsWith("✋ ABSAGE")).forEach(m=>
-    warns.push({t:`${m.text.slice(0,110)} — ${m.name}`,c:C.amber}));
+    warns.push({t:`${m.text.slice(0,110)} — ${m.name}`,c:C.amber,ziel:{view:"msgs"}}));
   if(week)E.forEach(e=>{const m=maByName(data.stammdaten,e.name);const dd=dayDate(week.monday,e.tag);
     if(m&&dd&&((verf||{})[m.id]||{})[isoDay(dd)]==="nein")
-      warns.push({t:`Verfügbarkeits-Konflikt: ${e.name} hat ${tt(DAYS[e.tag])} als „kann nicht“ gemeldet — ist aber eingeplant (${e.baustelle})`,c:C.red});});
+      warns.push({t:`Verfügbarkeits-Konflikt: ${e.name} hat ${tt(DAYS[e.tag])} als „kann nicht“ gemeldet — ist aber eingeplant (${e.baustelle})`,c:C.red,ziel:{view:"plan"}});});
   const bdays=(data.stammdaten.mitarbeiter||[]).filter(m=>{if(!m.geburtstag)return false;
     const b=new Date(m.geburtstag);return !isNaN(b)&&b.getDate()===now.getDate()&&b.getMonth()===now.getMonth();});
   const istOffen=Object.entries(ist||{}).filter(([,r])=>r&&r.st==="offen");
   bdays.forEach(m=>{const age=now.getFullYear()-new Date(m.geburtstag).getFullYear();
     warns.unshift({t:`🎂 Heute hat ${m.name} Geburtstag (${age}) — die App gratuliert automatisch in seiner Sprache.`,c:"#C29A4B"});});
   const seen=new Set();const uw=warns.filter(w=>!seen.has(w.t)&&seen.add(w.t));
+  // ============================================================
+  //  04.09.2026, règle (2) de Wilfrid — C-1. « Vérifier toutes les tuiles :
+  //  si c'est cliquable, ouvrable, etc. » Les lignes de WARNUNGEN & KONFLIKTE
+  //  nommaient une Schicht, un Nachweis ou un message PRÉCIS et ne menaient
+  //  nulle part — deux lignes plus bas, les mêmes faits avaient leur bouton.
+  //  Chaque avertissement porte désormais son `ziel` ; celui qui n'en a pas
+  //  (anniversaire) s'ouvre au moins en lecture, jamais dans le vide.
+  // ============================================================
+  const oeffneWarnung=async(w)=>{
+    if(w&&w.ziel&&w.ziel.view)return goto(w.ziel.view,w.ziel.view==="plan"?twi:undefined);
+    await frage({titel:tt("Warnung"),text:w&&w.t,gefahr:false,okLabel:tt("Schließen")});};
   return(<div>
     <div className="cock-head">
       <div><div className="cock-date">{now.toLocaleDateString(activeLocale(),{weekday:"long",day:"2-digit",month:"long",year:"numeric"})}</div>
@@ -2574,8 +2601,10 @@ function Cockpit({data,antraege,msgs,goto,qualis,drole,waState,fin,fuelwk,abschl
       <Kpi l="Einsätze heute" v={heute.length} c={C.prim} ic={I.clock}/>
       <Kpi l="Schichten Woche" v={S?S.schichten:0}/>
       <Kpi l="Netto-h Woche" v={S?fmtH(S.net):"0:00"} c={C.prim}/>
-      <Kpi l="Offene Anträge" v={openA.length} c={openA.length?C.amber:C.slate} ic={I.inbox}/>
-      <Kpi l="Neue Mitteilungen" v={unread} c={unread?C.amber:C.slate} ic={I.mail}/>
+      {/* C-2 : les deux `goto` existaient déjà quinze lignes plus bas — ce n'est
+          pas une invention, c'est le même geste posé sur la tuile qui l'annonce. */}
+      <Kpi l="Offene Anträge" v={openA.length} c={openA.length?C.amber:C.slate} ic={I.inbox} onOpen={()=>goto("antr")}/>
+      <Kpi l="Neue Mitteilungen" v={unread} c={unread?C.amber:C.slate} ic={I.mail} onOpen={()=>goto("msgs")}/>
       <Kpi l="Unbestätigt" v={week?confGesamt-confN:0} c={(week&&confGesamt-confN)?C.amber:C.slate}/>
       <Kpi l="Kritisch" v={S?S.kritisch:0} c={S&&S.kritisch?C.red:C.slate} ic={I.alert}/>
       <Kpi l="Warnungen" v={uw.length} c={uw.length?C.red:C.green}/>
@@ -2593,7 +2622,9 @@ function Cockpit({data,antraege,msgs,goto,qualis,drole,waState,fin,fuelwk,abschl
         </div>)):<Empty>{week?tt("Heute keine Einsätze."):tt("Für heute ist keine Woche angelegt.")}</Empty>}
       </Sec>
       <Sec n="⚠" t="WARNUNGEN & KONFLIKTE">
-        {uw.length?uw.map((w,i)=><div key={i} className="warnrow" style={{borderLeftColor:w.c}}>{w.t}</div>)
+        {uw.length?uw.map((w,i)=><div key={i} className="warnrow klickbar" style={{borderLeftColor:w.c}}
+            role="button" tabIndex={0} title={w.t} onClick={()=>oeffneWarnung(w)}
+            onKeyDown={(ev)=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();oeffneWarnung(w);}}}>{w.t}</div>)
           :<div className="okrow">{I.check}<span>{tt("Keine Konflikte — sauber geplant.")}</span></div>}
         {openA.length>0&&<button className="linkbtn mt" onClick={()=>goto("antr")}>{openA.length} {tt("offene Anträge ansehen →")}</button>}
         {unread>0&&<button className="linkbtn mt" onClick={()=>goto("msgs")}>{unread} {tt("neue Mitteilungen lesen →")}</button>}
@@ -2608,7 +2639,25 @@ function Cockpit({data,antraege,msgs,goto,qualis,drole,waState,fin,fuelwk,abschl
         sub="Automatisch geprüft: Plan gesendet · von allen bestätigt · LN & RE vollständig. Manuell: abgerechnet.">
         <div className="drow"><Chip on={ok.gesendet} l="Plan gesendet"/><Chip on={ok.bestaetigt} l="alle bestätigt"/>
           <Chip on={ok.ln} l="LN komplett"/><Chip on={ok.re} l="RE komplett"/><Chip on={ab} l="abgerechnet"/>
-          {["master","chefin"].includes(drole||"")&&<button className="linkbtn" onClick={()=>setAbschluss&&setAbschluss({...(abschluss||{}),[week.tag]:{...((abschluss||{})[week.tag]||{}),abgerechnet:!ab,ts:new Date().toISOString()}})}>
+          {/* 04.09.2026, règle (1) de Wilfrid — A1-15. La clôture comptable d'une
+              semaine se posait et se DÉFAISAIT d'un seul doigt, sans un mot :
+              une semaine déjà facturée redevenait ouverte en silence. La reprise
+              part maintenant avec sa raison (motif obligatoire), la pose avec sa
+              question. Les deux nomment la semaine. */}
+          {["master","chefin"].includes(drole||"")&&<button className="linkbtn" onClick={async()=>{
+            if(!setAbschluss)return;
+            const a=ab
+              ? await frage({titel:tt("Abrechnung dieser Woche zurücksetzen?"),text:weekLabel(week),
+                  details:tt("Die Woche gilt danach wieder als NICHT abgerechnet."),gefahr:true,
+                  okLabel:tt("Ja, zurücksetzen"),eingabe:{label:tt("Grund (Pflicht)"),pflicht:true}})
+              : await frage({titel:tt("Woche als abgerechnet markieren?"),text:weekLabel(week),
+                  details:tt("Die Woche gilt danach als fertig abgerechnet."),gefahr:true,
+                  okLabel:tt("Ja, markieren")});
+            // avec `eingabe`, frage() rend {ok,text} ; sans, un booléen.
+            if(!(ab?(a&&a.ok):a))return;
+            setAbschluss({...(abschluss||{}),[week.tag]:{...((abschluss||{})[week.tag]||{}),
+              abgerechnet:!ab,ts:new Date().toISOString(),
+              ...(ab?{ruecksetzGrund:String((a&&a.text)||"")}:{})}});}}>
             {ab?tt("abgerechnet zurücksetzen"):tt("als abgerechnet markieren")}</button>}</div></Sec>);})()}
     {istOffen.length>0&&["master","chefin","einsatzleiter"].includes(drole||"")&&<Sec n="🕒" t={`IST-ZEITEN BESTÄTIGEN (${istOffen.length})`}
       sub={`Abweichung größer als ±${data.stammdaten.istToleranz||15} Min — bitte prüfen. Bestätigte Ist-Zeiten fließen in den Lohn.`}>
@@ -2617,8 +2666,23 @@ function Cockpit({data,antraege,msgs,goto,qualis,drole,waState,fin,fuelwk,abschl
           <span className="fns">{e?`${e.baustelle} · ${tt(DAYS_S[e.tag])}`:""}</span>
           <span className="mono">{tt("Plan")} {e?fmtH(e.net):""} {tt("→ Ist")} {r.von}–{r.bis} ({fmtH(netMinutes(r.von,r.bis))})</span>
           <span className="grow"/>
-          <button className="linkbtn" onClick={()=>setIst({...ist,[id]:{...r,st:"ok"}})}>{tt("bestätigen ✓")}</button>
-          <button className="linkbtn" style={{color:C.red}} onClick={()=>setIst({...ist,[id]:{...r,st:"abgelehnt"}})}>{tt("ablehnen")}</button></div>);})}
+          {/* 04.09.2026, règle (1) + décision de la session (§F) — A1-16. Ces
+              deux boutons décident d'un relevé d'heures qui ENTRE DANS LE LOHN.
+              Le refus part avec sa raison ; l'acceptation nomme la personne et
+              les heures qu'elle fait payer. */}
+          <button className="linkbtn" onClick={async()=>{
+            if(!await frage({titel:tt("Ist-Zeiten bestätigen?"),
+              text:`${e?e.name:id} · ${r.von}–${r.bis} (${fmtH(netMinutes(r.von,r.bis))})`,
+              details:tt("Die bestätigten Ist-Zeiten fließen in den Lohn dieses Monats."),
+              gefahr:true,okLabel:tt("Ja, bestätigen")}))return;
+            setIst({...ist,[id]:{...r,st:"ok"}});}}>{tt("bestätigen ✓")}</button>
+          <button className="linkbtn" style={{color:C.red}} onClick={async()=>{
+            const a=await frage({titel:tt("Ist-Zeiten ablehnen?"),
+              text:`${e?e.name:id} · ${r.von}–${r.bis} (${fmtH(netMinutes(r.von,r.bis))})`,
+              details:tt("Die gemeldeten Zeiten zählen dann nicht für den Lohn. Der Mitarbeiter wird benachrichtigt."),
+              gefahr:true,okLabel:tt("Ja, ablehnen"),eingabe:{label:tt("Grund (Pflicht)"),pflicht:true}});
+            if(!a||!a.ok)return;
+            setIst({...ist,[id]:{...r,st:"abgelehnt",motiv:String(a.text||"")}});}}>{tt("ablehnen")}</button></div>);})}
     </Sec>}
     {trend.wks.length>1&&<Sec n="↗" t={`TREND — LETZTE ${trend.wks.length} WOCHEN`}>
       <div className="fns" style={{fontSize:"var(--fs-xxs)",fontWeight:900,letterSpacing:".5px",marginBottom:2}}>{tt("NETTO-STUNDEN / WOCHE")}</div>
@@ -3268,7 +3332,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   if(!week)return nurLesen?<Empty>{tt("Noch keine Woche vorhanden.")}</Empty>:(<Empty>
     <p style={{marginTop:0,fontWeight:700}}>{tt("Noch keine Woche vorhanden.")}</p>
     <div className="row2" style={{maxWidth:380,margin:"0 auto"}}>
-      <input type="date" className="inp" value={newMon} onChange={e=>setNewMon(e.target.value)}/>
+      <DatumFeld className="inp" value={newMon} onChange={e=>setNewMon(e.target.value)}/>
       {/* n°131 : `addWeek` rend désormais un CODE, pas un booléen — toute
           chaîne étant truthy, un `&&` annoncerait « angelegt » même sur un
           refus. Le premier écran de l'app dirait le contraire de ce qui
@@ -3627,6 +3691,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         team.length?`${team.length} ${tt("eingeplante Person(en) werden entfernt und benachrichtigt")}: ${team.join(", ")}`:tt("Niemand ist an diesem Tag eingeplant."),
         matDesTages.length?`${matDesTages.length} Material-Position(en) dieses Tages werden mit dem Tag gelöscht`:"Kein Material an diesem Tag",
         tt("Die Baustelle selbst bleibt bestehen — nur dieser Tag wird geleert."),
+        // 04.09.2026, règle (1) : le jour vidé ne revient pas — aucune corbeille
+        // ne le garde. La boîte le disait par omission ; elle le dit par écrit.
+        tt("Dieser Schritt ist unwiderruflich."),
       ].join(" · ")});};
   // ============================================================
   //  03.09.2026, agents R08 — LA DUPLICATION D'UN KASTEN PASSE ELLE AUSSI
@@ -3733,7 +3800,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const plan=baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,baustelle:originalTitel});
     // Cascade sur toute l'application, réparable seulement par un backup.
     if(!await frage({titel:tt("Baustelle wirklich vollständig löschen?"),text:titel,
-      details:`${plan.refs.length} ${tt("Baustellenkasten")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen\n\n${tt("Diese Löschung betrifft die ganze Anwendung und kann nur über ein Backup wiederhergestellt werden.")}`,
+      details:`${plan.refs.length} ${tt("Baustellenkasten")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen\n\n${tt("Diese Löschung betrifft die ganze Anwendung und kann nur über ein Backup wiederhergestellt werden.")}\n${tt("Dieser Schritt ist unwiderruflich.")}`,
       wort:tt("LÖSCHEN"),okLabel:tt("OK, löschen")}))return;
     const maNamen=new Set();
     plan.refs.forEach((r)=>{const w=data.weeks.find(x=>x.tag===r.weekTag);const b=w&&w.blocks[r.bi];
@@ -4358,7 +4425,14 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     mutMat(w=>{const m=w.blocks[bi].mat[mi];m[f]=v;
       if(f==="name"){const a=(planMat.inventar||[]).find(x=>clean(x.name).toLowerCase()===clean(v).toLowerCase());m.artikelId=a?a.id:"";}
     });};
-  const delMat=(bi,mi)=>mutMat(w=>{w.blocks[bi].mat.splice(mi,1);},matTagVon(bi,mi));
+  // 04.09.2026, règle (1) — A1-38. Une ligne de matériel planifié partait sur
+  // un « × » de 18 px, sans un mot. La boîte NOMME l'article et sa quantité.
+  const delMat=async(bi,mi)=>{const m=(week&&week.blocks[bi]&&week.blocks[bi].mat[mi])||{};
+    if(!await frage({titel:tt("Position löschen?"),
+      text:[clean(m.name)||tt("(ohne Namen)"),m.menge?`${m.menge} ${m.einheit||""}`.trim():""].filter(Boolean).join(" · "),
+      details:tt("Die Zeile verschwindet aus der Planung dieses Tages."),
+      gefahr:true,okLabel:tt("Ja, löschen")}))return;
+    mutMat(w=>{w.blocks[bi].mat.splice(mi,1);},matTagVon(bi,mi));};
   const renderKasten=(b,bi)=>{
     const hk=`${wi}_${bi}`;const title=b.titles.find(Boolean)||"";
     const act=[];for(let d=0;d<7;d++){const D=b.days[d];if(D.uhrzeit||D.kunde||D.anr)act.push(d);}
@@ -5187,7 +5261,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       <button className="btn-ghost" onClick={()=>printEinsatzplan(week,toast)}>📄<span>{tt("Plan als PDF")}</span></button>
       {!nurLesen&&<button className="btn-ghost" onClick={async()=>{const {exportBaukastenExcel}=await import("../lib/excel.js");exportBaukastenExcel(data,toast);}}>📊<span>{tt("Excel (Baukasten)")}</span></button>}
       <div className="conf-pill" title={tt("Nur grün bestätigte Schichten zählen in die bestätigten Stunden")}>✓ {best.bilanz.gruen}/{withE.length} {tt("bestätigt")} · {fmtH(best.bilanz.minuten)} h</div>
-      {!nurLesen&&<div className="addweek"><input type="date" className="inp" value={newMon} onChange={e=>setNewMon(e.target.value)}/>
+      {!nurLesen&&<div className="addweek"><DatumFeld className="inp" value={newMon} onChange={e=>setNewMon(e.target.value)}/>
         {/* n°131 : trois issues, trois messages. « existiert schon » était
             servi aussi quand l'année n'était pas représentable — un refus au
             motif faux envoie chercher le problème là où il n'est pas. */}
@@ -6079,7 +6153,9 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
         return(<tr key={k}><td>{tagIdx!=null?tt(DAYS_S[tagIdx]):"—"}</td>
           <td className="b">{e?e.name:(a&&a.name)||"—"}{a&&a.fahrzeugTyp==="bus"&&<span className="wchip amber" style={{marginLeft:6}}>{tt("🚐 Bus")}</span>}</td>
           <td className="fns">{a?<>{a.startAdresse}{(a.umwege||[]).length>0&&<span className="wchip amber" style={{marginLeft:6}} title={(a.umwege||[]).map(u=>`${u.adresse} — ${u.grund}`).join(" · ")}>+{a.umwege.length} {tt("Umweg(e)")}</span>}</>
-            :<input className="inp" style={{minWidth:130,fontSize:"var(--fs-xs)",padding:"5px 7px"}} value={manStart[k]??""} placeholder={startOf(e.name)||tt("Startadresse")} onChange={ev=>{setManStart({...manStart,[k]:ev.target.value});setAkm(x=>({...x,[k]:null}));}} onBlur={()=>recalcRow(k,e.name,e)}/>}</td>
+            /* 04.09.2026, règle (3) : ce style en ligne CASSAIT `.inp` — fs-xs au
+               lieu de fs-lg, 5/7 de padding au lieu de 11/12, pour une ADRESSE. */
+            :<input className="inp cell w-text" aria-label={tt("Startadresse")} value={manStart[k]??""} placeholder={startOf(e.name)||tt("Startadresse")} onChange={ev=>{setManStart({...manStart,[k]:ev.target.value});setAkm(x=>({...x,[k]:null}));}} onBlur={()=>recalcRow(k,e.name,e)}/>}</td>
           <td className="fns">{a?a.zielAdresse:endOf(e)}</td>
           <td className="r">{a?<span className="kmwrap"><b>{km!=null?String(km).replace(".",","):"–"}</b><i className="kmauto">⛽ {tt("aus Anfrage")}</i></span>
             :<span className="kmwrap">
@@ -6718,9 +6794,9 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
             <option value="urlaub">🏖 {tt("Urlaub / Abwesenheit")}</option>
           </select></label>
         <label>{tt("von")}
-          <input className="inp" type="date" value={teVon} onChange={e=>setTeVon(e.target.value)}/></label>
+          <DatumFeld className="inp" value={teVon} onChange={e=>setTeVon(e.target.value)}/></label>
         <label>{tt("bis")}
-          <input className="inp" type="date" value={teBis} min={teVon} onChange={e=>setTeBis(e.target.value)}/></label>
+          <DatumFeld className="inp" value={teBis} min={teVon} onChange={e=>setTeBis(e.target.value)}/></label>
         <label className="tel-notiz">{tt("Notiz")}
           <input className="inp" placeholder={tt("z. B. AU folgt per Foto")}
             value={teNotiz} onChange={e=>setTeNotiz(e.target.value)}/></label>
@@ -6766,10 +6842,26 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
               :<div className="antrag-btns" style={{flexDirection:"column",alignItems:"flex-end",gap:4}}>
                 <span className={"stpill "+(st==="genehmigt"?"g":"r")}>{tt(label)}</span>
                 {darfEntscheiden(a.typ)&&<span className="no-print" style={{display:"flex",gap:6}}>
-                  {st!=="genehmigt"&&st!=="storniert"&&<button className="linkbtn" onClick={()=>setStatus(a.id,"genehmigt")}>{tt("→ genehmigen")}</button>}
+                  {/* 04.09.2026, décision de la session (§F) : une décision qui
+                      se prend d'un clic direct demande d'abord « Bist du sicher ? ».
+                      Pas de mot d'irréversibilité : la ronde 6-7 laisse revenir
+                      dessus (→ offen, → stornieren). */}
+                  {st!=="genehmigt"&&st!=="storniert"&&<button className="linkbtn" onClick={async()=>{
+                    if(!await frage({titel:tt("Antrag genehmigen?"),text:`${a.name||""} · ${tt(label)||""}`,
+                      details:tt("Die beantragten Tage werden vom Urlaubskonto abgezogen. Der Mitarbeiter wird benachrichtigt."),
+                      gefahr:true,okLabel:tt("Ja, genehmigen")}))return;
+                    setStatus(a.id,"genehmigt");}}>{tt("→ genehmigen")}</button>}
                   {st!=="abgelehnt"&&st!=="storniert"&&<button className="linkbtn" style={{color:C.red}} onClick={()=>antragAblehnen(a)}>{tt("→ ablehnen")}</button>}
                   {/* Bloc 10 : storniert — un genehmigt annulé rend ses jours. */}
-                  {st==="genehmigt"&&<button className="linkbtn" style={{color:C.red}} onClick={()=>setStatus(a.id,"storniert")}>{tt("→ stornieren")}</button>}
+                  {/* 04.09.2026, règle (1) — A1-17. On défait ici une décision
+                      DÉJÀ tranchée et on recrédite des jours de congé : la
+                      question est obligatoire, la raison aussi. */}
+                  {st==="genehmigt"&&<button className="linkbtn" style={{color:C.red}} onClick={async()=>{
+                    const r=await frage({titel:tt("Genehmigten Antrag stornieren?"),text:`${a.name||""} · ${tt(label)||""}`,
+                      details:tt("Die Urlaubstage werden dem Konto wieder gutgeschrieben. Der Mitarbeiter wird benachrichtigt."),
+                      gefahr:true,okLabel:tt("Ja, stornieren"),eingabe:{label:tt("Grund (Pflicht)"),pflicht:true}});
+                    if(!r||!r.ok)return;
+                    setStatus(a.id,"storniert");}}>{tt("→ stornieren")}</button>}
                   <button className="linkbtn" onClick={()=>setStatus(a.id,"eingereicht")}>{tt("→ offen")}</button></span>}</div>}
           </div>);}):<Empty>{tt("Keine Einträge.")}</Empty>}
       </Sec>);})}
@@ -6966,7 +7058,9 @@ function LohnView({data,lohn,setLohn,toast}){
     if(!f)return toast(tt("Datei nicht gefunden"),"err");
     downloadDataUrl(f.name||`Lohn_${l.monat}.pdf`,f.data);};
   const del=async(l)=>{if(!await frage({titel:tt("Diese Lohnabrechnung löschen?"),
-    text:[l&&l.name,l&&l.monat].filter(Boolean).join(" · ")||undefined}))return;
+    text:[l&&l.name,l&&l.monat].filter(Boolean).join(" · ")||undefined,
+    // 04.09.2026, règle (1) : un bulletin de paie stocké part pour de bon.
+    details:tt("Die Datei wird endgültig gelöscht und kann nur über ein Backup zurückgeholt werden.")}))return;
     setLohn(lohn.filter(x=>x.id!==l.id));await sSet("file:"+l.fileId,null);};
   const grouped={};lohn.forEach(l=>{(grouped[l.name]=grouped[l.name]||[]).push(l);});
   // Bloc 11 (mission 48) : recherche globale par Mitarbeiter — aussi ici.
@@ -7110,7 +7204,9 @@ function LohnSaetze({data,setStammdaten}){
   // direct à `logEreignis`.
   const waiseEntfernen=async(id)=>{const{L,satz,feste,zus}=waiseZeile(id);
     if(!await frage({titel:tt("Wirklich löschen?"),text:id,
-      details:`${satz}${feste?` · ${feste}× €/h`:""}${zus?` · ±${zus}`:""}`,
+      // 04.09.2026, règle (1) : le mot exigé rendait le geste volontaire, mais
+      // la boîte ne DISAIT pas que le taux ne revient pas. Elle le dit.
+      details:`${satz}${feste?` · ${feste}× €/h`:""}${zus?` · ±${zus}`:""}\n${tt("Dieser Schritt ist unwiderruflich.")}`,
       wort:tt("LÖSCHEN")}))return;
     const Lo={...(sd.loehne||{})};delete Lo[id];
     setStammdaten({...sd,loehne:Lo});
@@ -7597,14 +7693,14 @@ function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLohn,qual
       ns[x.k]={...x.rec,fileId:null,freigegeben:true,freiTs:new Date().toISOString()};}
     setLnState(ns);toast(`Woche ${tag}: Speicher freigegeben`);};
   const freigebenAU=async()=>{if(!auAlt.length)return;
-    if(!await frage({titel:tt("AU-Dateien löschen?"),text:`${auAlt.length} ${tt("Datei(en)")}`,
-      details:tt("Anträge & Entscheidungen bleiben."),wort:tt("LÖSCHEN")}))return;
+    if(!await frage({titel:tt("AU-Dateien endgültig löschen?"),text:`${auAlt.length} ${tt("Datei(en)")}`,
+      details:tt("Anträge & Entscheidungen bleiben.")+"\n"+tt("Dieser Schritt ist unwiderruflich."),wort:tt("LÖSCHEN")}))return;
     for(const a of auAlt)await sSet("file:"+a.fileId,null);
     setAntraege(antraege.map(a=>a.fileId?{...a,fileId:null,freigegeben:true}:a));
     toast(tt("AU-Dateien freigegeben"));};
   const freigebenLohn=async()=>{if(!lohnD.length)return;
-    if(!await frage({titel:tt("Lohnabrechnungs-Dateien löschen?"),text:`${lohnD.length} ${tt("Datei(en)")}`,
-      details:tt("Einträge bleiben sichtbar."),wort:tt("LÖSCHEN")}))return;
+    if(!await frage({titel:tt("Lohnabrechnungs-Dateien endgültig löschen?"),text:`${lohnD.length} ${tt("Datei(en)")}`,
+      details:tt("Einträge bleiben sichtbar.")+"\n"+tt("Dieser Schritt ist unwiderruflich."),wort:tt("LÖSCHEN")}))return;
     for(const l of lohnD)await sSet("file:"+l.fileId,null);
     setLohn(lohn.map(l=>l.fileId?{...l,fileId:null,freigegeben:true}:l));
     toast(tt("Lohn-Dateien freigegeben"));};
@@ -7612,8 +7708,10 @@ function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLohn,qual
   const freigebenAlle=async()=>{const lnAll=Object.values(wochenLN).flat();
     const n=lnAll.length+(vollzugriff?auAlt.length+lohnD.length:0);
     if(!n)return toast(tt("Keine Dateien zum Löschen"),"warn");
-    if(!await frage({titel:tt("ALLE empfangenen Upload-Dateien löschen?"),text:`${n} ${tt("Datei(en)")}`,
-      details:tt("Status, Namen & Nachweise bleiben erhalten."),wort:tt("LÖSCHEN")}))return;
+    if(!await frage({titel:tt("ALLE empfangenen Upload-Dateien endgültig löschen?"),text:`${n} ${tt("Datei(en)")}`,
+      // 04.09.2026, règle (1) : son frère `freigebenWoche` disait « endgültig »,
+      // le geste de MASSE ne le disait pas. L'incohérence est levée.
+      details:tt("Status, Namen & Nachweise bleiben erhalten.")+"\n"+tt("Dieser Schritt ist unwiderruflich."),wort:tt("LÖSCHEN")}))return;
     const ns={...lnState};for(const x of lnAll){await sSet("file:"+x.rec.fileId,null);ns[x.k]={...x.rec,fileId:null,freigegeben:true,freiTs:new Date().toISOString()};}setLnState(ns);
     if(vollzugriff){for(const a of auAlt)await sSet("file:"+a.fileId,null);setAntraege(antraege.map(a=>a.fileId?{...a,fileId:null,freigegeben:true}:a));
       for(const l of lohnD)await sSet("file:"+l.fileId,null);setLohn(lohn.map(l=>l.fileId?{...l,fileId:null,freigegeben:true}:l));}
@@ -8155,6 +8253,9 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
       +` — ${tt("danach nicht mehr entscheidbar")}`);
     if(r.stammdatum)zeilen.push(tt("Stammdaten-Artikel — er wird auch beim nächsten Start nicht wieder angelegt."));
     zeilen.push(tt("Nur über ein Backup wiederherstellbar."));
+    // 04.09.2026, règle (1) : « Backup » n'est pas l'un des trois mots que la
+    // maison reconnaît comme irréversibilité — la phrase manquait.
+    zeilen.push(tt("Dieser Schritt ist unwiderruflich."));
     if(!await frage({titel:tt("Artikel wirklich aus dem Inventar entfernen?"),
       text:`${r.name} · ${tt("Bestand")} ${r.bestand}${r.einheit?" "+r.einheit:""}`,
       details:zeilen.join("\n"),okLabel:tt("OK, löschen")}))return;
@@ -8225,7 +8326,13 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
               <option value="">{tt("Automatisch")}: {tt(auto.status)}</option>{MAT_STATUS.filter(Boolean).map(s=><option key={s} value={s}>{tt(s)}</option>)}</select>
               {!m.status&&<span className="fns">{tt("QR ·")} {tt(auto.status)}</span>}</td>
             <td><StabilesFeld className="inp cell" value={m.standort||""} placeholder={auto.standort||tt("Standort")} onChange={e=>setPlanMaterial(bi,mi,"standort",e.target.value)}/></td>
-            <td><button className="edp-del" title={tt("Position löschen")} onClick={()=>mut(w=>{w.blocks[bi].mat.splice(mi,1);})}>{tt("×")}</button></td>
+            {/* 04.09.2026, règle (1) — A1-38, deuxième porte (Materialplanung). */}
+            <td><button className="edp-del" title={tt("Position löschen")} onClick={async()=>{
+              if(!await frage({titel:tt("Position löschen?"),
+                text:[clean(m.name)||tt("(ohne Namen)"),m.menge?`${m.menge} ${m.einheit||""}`.trim():""].filter(Boolean).join(" · "),
+                details:tt("Die Zeile verschwindet aus der Planung dieses Tages."),
+                gefahr:true,okLabel:tt("Ja, löschen")}))return;
+              mut(w=>{w.blocks[bi].mat.splice(mi,1);});}}>{tt("×")}</button></td>
           </tr>);})}</tbody></table><datalist id={`material-stammdaten-${bi}`}>{mat.inventar.map(a=><option key={a.id} value={a.name}>{a.gruppe||matKategorieLabel(a.kategorie)}</option>)}</datalist></div>:<Empty>{tt("Kein Material erfasst.")}</Empty>}
         <div className="kf-lt-akt no-print" style={{marginTop:10}}>
           <button className="btn-addp" onClick={()=>mut(w=>{w.blocks[bi].mat.push({tag:0,artikelId:"",name:"",menge:"",status:"",standort:""});})}>{tt("+ Material")}</button>
@@ -8266,7 +8373,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
     <div className="plan-toolbar no-print">
       <div className="seg2">
         {PERIODEN.map(([k,l])=><button key={k} className={vPer===k?"on":""} onClick={()=>setVPer(k)}>{tt(l)}</button>)}</div>
-      {vPer!=="alle"&&<input className="inp" type="date" style={{maxWidth:160}} value={vAnker} onChange={e=>setVAnker(e.target.value)}/>}
+      {vPer!=="alle"&&<DatumFeld className="inp" style={{maxWidth:160}} value={vAnker} onChange={e=>setVAnker(e.target.value)}/>}
       <input className="inp search" placeholder={tt("Material / Baustelle / Standort suchen …")} value={q} onChange={e=>setQ(e.target.value)}/>
       <select className="inp" style={{maxWidth:180}} value={stF} onChange={e=>setStF(e.target.value)}>
         <option value="">{tt("alle Status")}</option>{MAT_STATUS.filter(Boolean).map(s=><option key={s} value={s}>{tt(s)}</option>)}</select>
@@ -8477,7 +8584,12 @@ function ZuschlagConfig({sd,setStammdaten}){
     // Wortlaut 159 ② : le defaut se pose UNE fois, ici, au rang de la regle.
     journal("zuschlag_regel_hinzugefuegt",{regel:"Neuer Zuschlag"},"—",`10% nacht (inaktiv) · Lohnart ${la}`);
     setStammdaten({...sd,zuschlaege:{...Z,regeln:[...mitFestenLohnarten(Z.regeln),{id:uid(),name:"Neuer Zuschlag",proz:10,typ:"nacht",von:"22:00",bis:"06:00",tage:[],aktiv:false,lohnart:la}]}});};
-  const del=async(i)=>{if(await frage({titel:tt("Zuschlag-Regel löschen?"),text:(Z.regeln[i]||{}).name||undefined})){
+  // 04.09.2026, règle (1) : une règle de majoration EST du salaire (nuit,
+  // week-end). La boîte nomme ce qui part et dit que rien ne le rend.
+  const del=async(i)=>{const rr=Z.regeln[i]||{};
+    if(await frage({titel:tt("Zuschlag-Regel löschen?"),text:rr.name||undefined,
+      details:`${rr.proz??"?"}% ${rr.typ||"?"}${rr.von?` · ${rr.von}–${rr.bis||""}`:""}\n${tt("Der Zuschlag wird ab sofort nicht mehr berechnet. Dieser Schritt ist unwiderruflich.")}`,
+      okLabel:tt("Ja, löschen")})){
     const r=Z.regeln[i]||{};
     journal("zuschlag_regel_geloescht",{regel:r.name||"—"},`${r.proz??"?"}% ${r.typ||"?"} · Lohnart ${lohnartFuerRegel(r,i)}`,"—");
     // Geler AVANT de retirer : les survivantes gardent leur numero.
@@ -8508,8 +8620,10 @@ function ZuschlagConfig({sd,setStammdaten}){
             journal("zuschlag_regel_geaendert",{regel:r.name||"—",feld:"art"},ZUSCHLAG_TYP[r.typ]||r.typ,ZUSCHLAG_TYP[e.target.value]||e.target.value);
             upd(i,"typ",e.target.value);}}>
             {Object.entries(ZUSCHLAG_TYP).map(([k,l])=><option key={k} value={k}>{l}</option>)}</select></td>
-          <td><input className="inp cell" style={{width:74}} placeholder={tt("––:––")} value={r.von||""} {...spur(`zr|${r.id||i}|von`,"zuschlag_regel_geaendert",{regel:r.name||"—",feld:"von"})} onChange={e=>upd(i,"von",e.target.value)}/></td>
-          <td><input className="inp cell" style={{width:74}} placeholder={tt("––:––")} value={r.bis||""} {...spur(`zr|${r.id||i}|bis`,"zuschlag_regel_geaendert",{regel:r.name||"—",feld:"bis"})} onChange={e=>upd(i,"bis",e.target.value)}/></td>
+          {/* 04.09.2026, règle (3) : largeur nommée en `ch` (w-zeit) au lieu d'un
+              74 px inventé sur place ; `num` aligne l'heure à droite. */}
+          <td><input className="inp cell w-zeit num" aria-label={tt("von")} placeholder={tt("––:––")} value={r.von||""} {...spur(`zr|${r.id||i}|von`,"zuschlag_regel_geaendert",{regel:r.name||"—",feld:"von"})} onChange={e=>upd(i,"von",e.target.value)}/></td>
+          <td><input className="inp cell w-zeit num" aria-label={tt("bis")} placeholder={tt("––:––")} value={r.bis||""} {...spur(`zr|${r.id||i}|bis`,"zuschlag_regel_geaendert",{regel:r.name||"—",feld:"bis"})} onChange={e=>upd(i,"bis",e.target.value)}/></td>
           <td style={{whiteSpace:"nowrap"}}>{r.typ==="tag"?DAYS_S.map((d,wd)=>(
             <label key={wd} className="chk" style={{display:"inline-flex",marginRight:4}}>
               <input type="checkbox" checked={(r.tage||[]).includes(wd)} onChange={()=>updTage(i,wd)}/>{d}</label>))
@@ -8522,7 +8636,7 @@ function ZuschlagConfig({sd,setStammdaten}){
     </Sec>
     <Sec n="🎌" t={`FEIERTAGE (${(Z.feiertage||[]).length})`} sub="Grundlage des Feiertagszuschlags — Datum ergänzen oder entfernen (Format JJJJ-MM-TT).">
       <div className="fin-form">
-        <input className="inp" type="date" value={fTxt} onChange={e=>setFTxt(e.target.value)}/>
+        <DatumFeld className="inp" value={fTxt} onChange={e=>setFTxt(e.target.value)}/>
         <button className="btn-ghost sm" onClick={addF}>{tt("+ Feiertag")}</button></div>
       <div>{(Z.feiertage||[]).map(d=>(<span key={d} className="wchip" style={{background:"#F6EFDD",color:"#8F7434",margin:"0 6px 6px 0",display:"inline-flex",alignItems:"center",gap:6}}>
         {d}<button className="edp-del" style={{fontSize:"var(--fs-md)"}} onClick={()=>delF(d)}>{tt("×")}</button></span>))}</div>
@@ -9125,9 +9239,10 @@ function BstManuell({r,anrArr,F,setFin,toast,propagateNr,stornoNr,reSync,reQuell
     {!openM?<button className="linkbtn" onClick={()=>setOpenM(true)}>{tt("Betrag für Einsatzzeitraum eintragen …")}</button>
     :<span className="ist-form" style={{flexWrap:"wrap"}}>
       <input className="inp cell" style={{width:110}} placeholder={tt("Rechnungs-Nr.")} value={m.nr} onChange={e=>setM({...m,nr:e.target.value})}/>
-      <input className="inp cell" style={{width:110}} type="number" placeholder={tt("Betrag € netto")} value={m.betrag} onChange={e=>setM({...m,betrag:e.target.value})}/>
-      <input className="inp cell" type="date" value={m.von} onChange={e=>setM({...m,von:e.target.value})} title={tt("Zeitraum von")}/>
-      <input className="inp cell" type="date" value={m.bis} onChange={e=>setM({...m,bis:e.target.value})} title={tt("Zeitraum bis")}/>
+      {/* 04.09.2026, règle (3) : largeur nommée pour un montant € (w-betrag). */}
+      <input className="inp cell w-betrag" aria-label={tt("Betrag € netto")} type="number" placeholder={tt("Betrag € netto")} value={m.betrag} onChange={e=>setM({...m,betrag:e.target.value})}/>
+      <DatumFeld className="inp cell" value={m.von} onChange={e=>setM({...m,von:e.target.value})} title={tt("Zeitraum von")}/>
+      <DatumFeld className="inp cell" value={m.bis} onChange={e=>setM({...m,bis:e.target.value})} title={tt("Zeitraum bis")}/>
       <label className="chk"><input type="checkbox" checked={m.bezahlt} onChange={e=>setM({...m,bezahlt:e.target.checked})}/>{tt("bezahlt")}</label>
       <button className="linkbtn" onClick={add}>{tt("speichern ✓")}</button>
       <button className="linkbtn" style={{color:C.slate}} onClick={()=>setOpenM(false)}>{tt("abbrechen")}</button></span>}
@@ -9585,11 +9700,11 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
               {doppeltMit.length>0&&<span className="wchip red">⚠ {tt("Dieselbe Rechnung liegt auch auf:")} {doppeltMit.join(", ")} — {tt("Betrag wird pro-rata geteilt")}</span>}
               {kastenNr&&<span className="fns lz-edit" style={{display:"inline-flex",alignItems:"center",gap:6,flexWrap:"wrap"}}>
                 📅 {tt("Leistungszeitraum")}:
-                <input className="inp cell" type="date" style={{width:150}}
+                <DatumFeld className="inp cell" style={{width:150}}
                   value={((F.regZeit||{})[kastenNr]&&F.regZeit[kastenNr].von)||(reg&&reg.von?isoDay(new Date(reg.von)):isoDay(r.von))||""}
                   onChange={e=>setFin({...F,regZeit:{...(F.regZeit||{}),[kastenNr]:{...((F.regZeit||{})[kastenNr]||{}),von:e.target.value}}})}/>
                 <span>–</span>
-                <input className="inp cell" type="date" style={{width:150}}
+                <DatumFeld className="inp cell" style={{width:150}}
                   value={((F.regZeit||{})[kastenNr]&&F.regZeit[kastenNr].bis)||(reg&&reg.bis?isoDay(new Date(reg.bis)):isoDay(r.bis))||""}
                   onChange={e=>setFin({...F,regZeit:{...(F.regZeit||{}),[kastenNr]:{...((F.regZeit||{})[kastenNr]||{}),bis:e.target.value}}})}/>
                 {(F.regZeit||{})[kastenNr]&&<button className="linkbtn" style={{fontSize:"var(--fs-xxs)"}} onClick={()=>{const n={...(F.regZeit||{})};delete n[kastenNr];setFin({...F,regZeit:n});}}>{tt("zurücksetzen")}</button>}
@@ -9702,7 +9817,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
         <input type="file" accept=".xlsx" style={{display:"none"}} onChange={upReg}/></label>
       {((rechnreg&&rechnreg.rows&&rechnreg.rows.length)||(rechnreg&&rechnreg.stand))&&<button className="btn-ghost" style={{marginLeft:10,color:C.red}} onClick={async()=>{if(await frage({titel:tt("Rechnungsausgang-Datenbank entfernen?"),
         text:tt("Die Beträge werden dann nicht mehr automatisch geliefert."),
-        details:`${(rechnreg&&rechnreg.rows&&rechnreg.rows.length)||0} ${tt("Zeile(n)")}`,wort:tt("LÖSCHEN")}))setRechnreg({stand:"",rows:[]});}}>{tt("🗑 Entfernen")}</button>}
+        details:`${(rechnreg&&rechnreg.rows&&rechnreg.rows.length)||0} ${tt("Zeile(n)")}\n${tt("Dieser Schritt ist unwiderruflich — die Datenbank muss neu hochgeladen werden.")}`,wort:tt("LÖSCHEN")}))setRechnreg({stand:"",rows:[]});}}>{tt("🗑 Entfernen")}</button>}
     </Sec>
     <Sec n="Σ" t="KOSTENMODELL — PAUSCHALEN JE FUNKTION"
       sub="Ausbildung, PSA/Kleidung, Verpflegung, Fahrzeug (Leasing/Versicherung/Steuer), … als Pauschale. Umlage automatisch auf die Einsätze. Reale Ausgaben derselben Kategorie zählen NICHT doppelt — sie laufen in den Deckungs-Vergleich unten.">
@@ -9731,7 +9846,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
         <select className="inp" value={na.typ} onChange={e=>setNa({...na,typ:e.target.value})}>
           {[...new Set([...KM_KAT,...AUSGABE_TYPEN])].map(t=><option key={t}>{t}</option>)}</select>
         <input className="inp" type="number" placeholder={tt("Betrag €")} value={na.betrag} onChange={e=>setNa({...na,betrag:e.target.value})}/>
-        <input className="inp" type="date" value={na.datum} onChange={e=>setNa({...na,datum:e.target.value})}/>
+        <DatumFeld className="inp" value={na.datum} onChange={e=>setNa({...na,datum:e.target.value})}/>
         <label className="chk"><input type="checkbox" checked={na.monatlich} onChange={e=>setNa({...na,monatlich:e.target.checked})}/>{tt("monatlich")}</label>
         <select className="inp" value={na.funktion} onChange={e=>setNa({...na,funktion:e.target.value})}>
           <option value="">{tt("— Funktion —")}</option>{FUNKTIONEN.map(f=><option key={f}>{f}</option>)}</select>
@@ -9774,7 +9889,7 @@ function ZertPflege({sd,qualis,setQualis,toast}){
       <select className="inp" value={maId} onChange={e=>setMaId(e.target.value)}>
         {sd.mitarbeiter.map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</select>
       <input className="inp" placeholder={tt("Bezeichnung (z. B. Sehtest G25, ärztliches Attest …)")} value={n} onChange={e=>setN(e.target.value)}/>
-      <input className="inp" type="date" title={tt("Ablaufdatum")} value={abl} onChange={e=>setAbl(e.target.value)}/>
+      <DatumFeld className="inp" title={tt("Ablaufdatum")} value={abl} onChange={e=>setAbl(e.target.value)}/>
       <label className="btn-ghost filebtn">{I.doc}<span>{f?.name||tt("Datei (optional)")}</span>
         <input type="file" accept="image/*,application/pdf" style={{display:"none"}} onChange={e=>setF(e.target.files?.[0]||null)}/></label>{f&&<button type="button" className="linkbtn" style={{color:C.red}} onClick={()=>setF(null)}>✕</button>}
       <button className="btn-prim" style={{width:"auto"}} onClick={add}>{tt("Speichern")}</button></div>
@@ -9872,7 +9987,13 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
   const upFoto=async(e)=>{const f=e.target.files?.[0];if(!f)return;
     try{const d=await compressImage(f,256,0.85);await sSet("foto:"+dpAvatarId(em),d);FOTO[dpAvatarId(em)]=d;setBump(b=>b+1);toast&&toast(tt("Profilfoto gespeichert"));}
     catch{toast&&toast(tt("Foto konnte nicht verarbeitet werden"),"err");}e.target.value="";};
-  const delFoto=async()=>{await sSet("foto:"+dpAvatarId(em),null);delete FOTO[dpAvatarId(em)];setBump(b=>b+1);toast&&toast(tt("Profilfoto entfernt"));};
+  // 04.09.2026, règle (1) — A1-37. Le visage de quelqu'un partait d'un clic,
+  // sans corbeille (le bon modèle existe : BaustellenPostfach delFoto).
+  const delFoto=async()=>{
+    if(!await frage({titel:tt("Profilfoto entfernen?"),text:pName||account?.email||"",
+      details:tt("Das Bild wird endgültig gelöscht. Ein neues Foto kann jederzeit hochgeladen werden."),
+      gefahr:true,okLabel:tt("Ja, entfernen")}))return;
+    await sSet("foto:"+dpAvatarId(em),null);delete FOTO[dpAvatarId(em)];setBump(b=>b+1);toast&&toast(tt("Profilfoto entfernt"));};
   const[konten,setKonten]=useState(null);   // liste des comptes ; null = pas encore chargé
   const[busyK,setBusyK]=useState("");
   const[nrEmail,setNrEmail]=useState("");const[nrRole,setNrRole]=useState("einsatzleiter");
@@ -9949,6 +10070,12 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
       meldeZugangEntzug(p.id,p.name||p.email||"",verlaufAkteur()?.name||"","geloescht");
       await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
   const resetPw=async(acc)=>{if(!acc||!acc.id){toast&&toast("Noch kein Konto — zuerst einladen.","warn");return;}
+    // 04.09.2026, règle (1) — A1-39. Le geste coupe IMMÉDIATEMENT l'accès de
+    // quelqu'un : son ancien mot de passe ne vaut plus rien à la seconde même.
+    // Il ne peut pas partir d'un doigt qui glisse.
+    if(!await frage({titel:tt("Passwort zurücksetzen?"),text:acc.email||"",
+      details:tt("Das bisherige Passwort gilt sofort nicht mehr. Die Person muss das neue Passwort erhalten."),
+      gefahr:true,okLabel:tt("Ja, zurücksetzen")}))return;
     const temp="J"+Math.random().toString(36).slice(2,8)+Math.floor(10+Math.random()*89);
     setBusyK(acc.email);
     try{await callAdmin({action:"resetPassword",userId:acc.id,newPassword:temp});
@@ -10060,7 +10187,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
           <label className="lbl" style={{margin:0}}>{tt("Name")}<input className="inp" value={pName} onChange={e=>setPName(e.target.value)} placeholder={tt("Vor- und Nachname")}/></label>
           <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
             <label className="lbl" style={{flex:"1 1 130px",margin:0}}>{tt("Telefon")}<input className="inp" value={pTel} onChange={e=>setPTel(e.target.value)} placeholder="+49 …"/></label>
-            <label className="lbl" style={{flex:"1 1 130px",margin:0}}>{tt("Geburtstag")}<input className="inp" type="date" value={pGeb} onChange={e=>setPGeb(e.target.value)}/></label>
+            <label className="lbl" style={{flex:"1 1 130px",margin:0}}>{tt("Geburtstag")}<DatumFeld className="inp" value={pGeb} onChange={e=>setPGeb(e.target.value)}/></label>
           </div>
           <div style={{display:"flex",alignItems:"center",gap:12,flexWrap:"wrap"}}>
             <span className="role-chip" style={{margin:0}}>{DROLE_IC[drole]||"🔑"} {tt(DROLE_LABEL[drole]||"Master")}</span>
@@ -10397,7 +10524,9 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
   // lieu de ne parler que des Stammdaten.
   const del=async(i)=>{const m=sd.mitarbeiter[i];
     if(await frage({titel:tt("Mitarbeiter entfernen?"),text:m&&m.name,
-      details:tt("Der Eintrag, sein Stundenlohn und seine Dokumente verschwinden (Dokumente werden archiviert, im Verlauf nachlesbar). Geleistete Schichten, Nachweise und der Verlauf bleiben."),
+      details:tt("Der Eintrag, sein Stundenlohn und seine Dokumente verschwinden (Dokumente werden archiviert, im Verlauf nachlesbar). Geleistete Schichten, Nachweise und der Verlauf bleiben.")
+        // 04.09.2026, règle (1) : le taux horaire qui part ne revient pas.
+        +"\n"+tt("Dieser Schritt ist unwiderruflich."),
       wort:tt("LÖSCHEN")})){
       setStammdaten(mitarbeiterEntfernen(sd,i));
       // 02.09.2026, agents — « Retirer un Mitarbeiter n'écrit aucune ligne au
@@ -10454,6 +10583,12 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
         : "Einladung gesendet an "+m.email);
       await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
   const resetPw=async(acc)=>{if(!acc||!acc.id){toast&&toast("Noch kein Konto — zuerst einladen.","warn");return;}
+    // 04.09.2026, règle (1) — A1-39. Le geste coupe IMMÉDIATEMENT l'accès de
+    // quelqu'un : son ancien mot de passe ne vaut plus rien à la seconde même.
+    // Il ne peut pas partir d'un doigt qui glisse.
+    if(!await frage({titel:tt("Passwort zurücksetzen?"),text:acc.email||"",
+      details:tt("Das bisherige Passwort gilt sofort nicht mehr. Die Person muss das neue Passwort erhalten."),
+      gefahr:true,okLabel:tt("Ja, zurücksetzen")}))return;
     const temp="J"+Math.random().toString(36).slice(2,8)+Math.floor(10+Math.random()*89);
     setBusyK(acc.email);
     try{await callAdmin({action:"resetPassword",userId:acc.id,newPassword:temp});
@@ -10466,8 +10601,11 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
         details:tt("Bitte der Person mitteilen. Sie kann es danach im Profil unter „Passwort ändern“ selbst ändern.")});}
     catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
   const deleteAcc=async(acc)=>{if(!acc||!acc.id)return;
-    if(!await frage({titel:tt("Login-Zugang dieser Person löschen?"),text:acc&&acc.email,
-      details:tt("Der Mitarbeiter bleibt in der Liste, kann sich aber nicht mehr anmelden."),wort:tt("LÖSCHEN")}))return;
+    // 04.09.2026, règle (1) : son jumeau `deleteAcc` de la Disposition dit
+    // « endgültig ». Deux écrans, une seule porte : la même phrase des deux côtés.
+    if(!await frage({titel:tt("Login-Zugang dieser Person endgültig löschen?"),text:acc&&acc.email,
+      details:tt("Der Mitarbeiter bleibt in der Liste, kann sich aber nicht mehr anmelden.")
+        +"\n"+tt("Dieser Schritt ist unwiderruflich."),wort:tt("LÖSCHEN")}))return;
     setBusyK(acc.email);try{await callAdmin({action:"delete",userId:acc.id});
       // n°169 — l'écran des Stammdaten supprime aussi des accès : la trace
       // ne peut pas dépendre de la porte par laquelle on est passé.
@@ -10601,7 +10739,7 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
           <td><input className="inp cell" value={m.name} onChange={e=>upd(i,"name",e.target.value)}/></td>
           <td><input className="inp cell" value={m.start||""} onChange={e=>upd(i,"start",e.target.value)}/></td>
           <td><input className="inp cell" value={m.tel||""} onChange={e=>upd(i,"tel",e.target.value)}/></td>
-          <td><input className="inp cell" type="date" value={m.geburtstag||""} onChange={e=>upd(i,"geburtstag",e.target.value)}/></td>
+          <td><DatumFeld className="inp cell" value={m.geburtstag||""} onChange={e=>upd(i,"geburtstag",e.target.value)}/></td>
           <td><input className="inp cell" type="email" value={m.email||""} placeholder="—" onChange={e=>upd(i,"email",e.target.value)}/></td>
           <td><input className="inp cell" type="number" min="0" style={{width:62}} value={m.urlaubTage??""} placeholder={String(sd.urlaubTage||25)} title={tt("Urlaubsanspruch pro Jahr (leer = Standard)")} onChange={e=>upd(i,"urlaubTage",e.target.value===""?"":+e.target.value)}/></td>
           {isAdmin&&<td>{(()=>{const a=accOf(m);
@@ -11524,7 +11662,14 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                     :rec.st==="abgelehnt"?<span className="wchip red">{tt("abgelehnt")}{rec.motiv?": "+rec.motiv:""}</span>
                     :rec.st==="digital"?<span className="wchip" style={{background:"#E7EEF6",color:C.blue}}>{tt("digital erfasst")}</span>
                     :<span className="wchip amber">{tt("hochgeladen ✓")}</span>):<span className="fns">{tt("fehlt")}</span>}
-                  {rec&&(rec.st==="hochgeladen"||rec.st==="digital")&&<button className="linkbtn" style={{color:C.red}} {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();const nn={...lnState};if(rec.fileId)sSet("file:"+rec.fileId,null);delete nn[key];setLnState(nn);toast(tt("LN entfernt"));}}>{tt("entfernen")}</button>}
+                  {/* 04.09.2026, règle (1) — A1-14. Ce justificatif SERT À LA PAIE
+                      et partait sans un mot. Mot à saisir + phrase d'irréversibilité. */}
+                  {rec&&(rec.st==="hochgeladen"||rec.st==="digital")&&<button className="linkbtn" style={{color:C.red}} {...gesperrt} onClick={async()=>{if(nurLesen)return sperrHinweis();
+                    if(!await frage({titel:tt("Leistungsnachweis entfernen?"),
+                      text:`${e.baustelle||""} · ${tt(DAYS[d])}`,
+                      details:tt("Die Datei wird endgültig gelöscht und kann nur über ein Backup zurückgeholt werden."),
+                      gefahr:true,wort:tt("LÖSCHEN"),okLabel:tt("Ja, löschen")}))return;
+                    const nn={...lnState};if(rec.fileId)sSet("file:"+rec.fileId,null);delete nn[key];setLnState(nn);toast(tt("LN entfernt"));}}>{tt("entfernen")}</button>}
                   {(!rec||rec.st==="abgelehnt")&&<>
                     <button className="linkbtn" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();const anr=(week.blocks[e.block]&&week.blocks[e.block].days[d]&&week.blocks[e.block].days[d].anr)||"";const iso=dd?isoDay(dd):isoDay(new Date());setLnForm({block:e.block,baustelle:e.baustelle,anr,von:iso,bis:iso});}}>{tt("hochladen")}</button>
                     <button className="linkbtn" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();setLnState({...lnState,[key]:{st:"digital",wer:name,ts:new Date().toISOString()}});}}>{tt("digital erfasst ✓")}</button></>}
@@ -11540,8 +11685,11 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                   <button className="linkbtn" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();setIstOpen({...istOpen,[e.id]:!istOpen[e.id]});}}>{istOpen[e.id]?tt("schließen"):tt("Zeiten erfassen")}</button>
                   {istOpen[e.id]&&(()=>{let v=(rec&&rec.von)||e.von||"";let b2=(rec&&rec.bis)||e.bis||"";
                     return(<span className="ist-form">
-                      <input className="inp cell" style={{width:70}} defaultValue={v} placeholder={tt("von")} onChange={ev=>{v=ev.target.value;}}/>
-                      <input className="inp cell" style={{width:70}} defaultValue={b2} placeholder={tt("bis")} onChange={ev=>{b2=ev.target.value;}}/>
+                      {/* 04.09.2026, règle (3) : ni <label> ni en-tête de colonne ici —
+                          le placeholder était la SEULE étiquette, et il disparaît à
+                          la frappe. `aria-label` la rend permanente. */}
+                      <input className="inp cell w-zeit num" aria-label={tt("von")} defaultValue={v} placeholder={tt("von")} onChange={ev=>{v=ev.target.value;}}/>
+                      <input className="inp cell w-zeit num" aria-label={tt("bis")} defaultValue={b2} placeholder={tt("bis")} onChange={ev=>{b2=ev.target.value;}}/>
                       <button className="linkbtn" onClick={()=>{Promise.resolve(saveIst(e,dd,v,b2)).catch(err=>console.warn("[ma] Ist-Zeit",err));setIstOpen({...istOpen,[e.id]:false});}}>{tt("speichern")}</button></span>);})()}
                 </div>);})()}
               {geplanteSchicht(e)&&<button className="btn-problem" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();setProb({baustelle:e.baustelle,tag:d,date:dd});setPtxt("");}}>{tt("⚠ Problem auf dieser Baustelle melden")}</button>}
@@ -11628,9 +11776,9 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
         <label className="lbl">{tt("A-Nummer")}</label>
         <input className="inp" value={lnForm.anr||""} onChange={ev=>setLnForm({...lnForm,anr:ev.target.value})} placeholder={tt("A-Nr.")}/>
         <div className="row2"><div><label className="lbl">{tt("Leistungszeitraum von")}</label>
-          <input type="date" className="inp" value={lnForm.von} onChange={ev=>setLnForm({...lnForm,von:ev.target.value})}/></div>
+          <DatumFeld className="inp" value={lnForm.von} onChange={ev=>setLnForm({...lnForm,von:ev.target.value})}/></div>
           <div><label className="lbl">{tt("bis")}</label>
-          <input type="date" className="inp" value={lnForm.bis} onChange={ev=>setLnForm({...lnForm,bis:ev.target.value})}/></div></div>
+          <DatumFeld className="inp" value={lnForm.bis} onChange={ev=>setLnForm({...lnForm,bis:ev.target.value})}/></div></div>
         <div className="hint" style={{marginTop:8}}>{tt("Der LN gilt für alle deine Einsatztage auf dieser Baustelle im Zeitraum. Nach Prüfung durch das LN-Management wird er automatisch an der Baustelle und im Baustellen-Postfach eingetragen.")}</div>
         <div className="m-actions">
           <button className="btn-ghost" onClick={()=>setLnForm(null)}>{tt("Abbrechen")}</button>
@@ -12008,7 +12156,12 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
         <Avatar id={me.id} name={me.name} size={84}/>
         <label className={"btn-ghost filebtn"+(nurLesen?" is-gesperrt":"")} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined}>{I.camera}<span>{tt("Foto ändern")}</span>
           <input type="file" accept="image/*" style={{display:"none"}} disabled={nurLesen} onChange={upFoto}/></label>
-        {FOTO[me.id]&&<button className="btn-ghost" style={{color:C.red}} {...gesperrt} onClick={async()=>{if(nurLesen)return sperrHinweis();await sSet("foto:"+me.id,null);delete FOTO[me.id];setBump(b=>b+1);toast("Profilfoto entfernt");}}>{tt("🗑 Foto entfernen")}</button>}
+        {/* 04.09.2026, règle (1) — A1-37, troisième porte du même geste. */}
+        {FOTO[me.id]&&<button className="btn-ghost" style={{color:C.red}} {...gesperrt} onClick={async()=>{if(nurLesen)return sperrHinweis();
+          if(!await frage({titel:tt("Profilfoto entfernen?"),text:me.name||"",
+            details:tt("Das Bild wird endgültig gelöscht. Ein neues Foto kann jederzeit hochgeladen werden."),
+            gefahr:true,okLabel:tt("Ja, entfernen")}))return;
+          await sSet("foto:"+me.id,null);delete FOTO[me.id];setBump(b=>b+1);toast("Profilfoto entfernt");}}>{tt("🗑 Foto entfernen")}</button>}
       </div>
       <div className="hint">{tt("Dein Foto sehen deine Kolleginnen und Kollegen im Team-Chat sowie die Disposition.")}</div></Sec>
     {(()=>{const soc=data.stammdaten.social||{};
@@ -12107,7 +12260,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
         :<Empty>{tt("Noch keine Nachweise hinterlegt.")}</Empty>}
       <div className="fin-form" style={{marginTop:10}}>
         <input className="inp" placeholder={tt("Bezeichnung (z. B. Sehtest G25)")} value={qn} {...nurLesenFeld} onChange={e=>setQn(e.target.value)}/>
-        <input className="inp" type="date" title={nurLesen?tt(MA_ANSICHT_SPERRWORT):tt("Ablaufdatum")} value={qd} readOnly={nurLesen} disabled={nurLesen} onChange={e=>setQd(e.target.value)}/>
+        <DatumFeld className="inp" title={nurLesen?tt(MA_ANSICHT_SPERRWORT):tt("Ablaufdatum")} value={qd} readOnly={nurLesen} disabled={nurLesen} onChange={e=>setQd(e.target.value)}/>
         <label className={"btn-ghost filebtn"+(nurLesen?" is-gesperrt":"")} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined}>{I.doc}<span>{qf?.name||tt("Datei (optional)")}</span>
           <input type="file" accept="image/*,application/pdf" style={{display:"none"}} disabled={nurLesen} onChange={e=>setQf(e.target.files?.[0]||null)}/></label>{qf&&<button type="button" className="linkbtn" style={{color:C.red}} onClick={()=>setQf(null)}>✕</button>}
         <button className="btn-prim" style={{width:"auto"}} {...gesperrt} onClick={addQuali}>{tt("Speichern")}</button></div></Sec>
@@ -12116,7 +12269,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
         <select className="inp" value={me.sprache||"de"} disabled={nurLesen} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onChange={e=>{if(nurLesen)return sperrHinweis();updMe({sprache:e.target.value});toast(tt("Sprache gespeichert"));}}>
           {LANGS.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select></label>
       <label className="lbl">{tt("Geburtstag")} 🎂
-        <input className="inp" type="date" defaultValue={me.geburtstag||""} {...nurLesenFeld}
+        <DatumFeld className="inp" defaultValue={me.geburtstag||""} {...nurLesenFeld}
           onBlur={e=>{if(nurLesen)return;const v=e.target.value;if(v!==(me.geburtstag||"")){updMe({geburtstag:v});toast(tt("Geburtstag gespeichert — wir denken an dich!"));}}}/></label>
       <label className="lbl">{tt("Notfallkontakt — Name")}
         <input className="inp" defaultValue={me.notfallName||""} {...nurLesenFeld} onBlur={e=>{if(nurLesen)return;const v=clean(e.target.value);if(v!==(me.notfallName||"")){updMe({notfallName:v});toast(tt("Notfallkontakt gespeichert"));}}} placeholder={tt("z. B. Ehepartner, Eltern …")}/></label>
@@ -12178,7 +12331,7 @@ function FirstLogin({me,sd,setStammdaten,toast}){
             {{de:"🇩🇪",fr:"🇫🇷",en:"🇬🇧",tr:"🇹🇷",pl:"🇵🇱",ro:"🇷🇴"}[k]}<span>{l}</span></button>))}
         </div>
         <div className="fl-h" style={{marginTop:16}}>{tt("Dein Geburtstag")} 🎂</div>
-        <input className="inp" type="date" value={gb} onChange={e=>setGb(e.target.value)}/>
+        <DatumFeld className="inp" value={gb} onChange={e=>setGb(e.target.value)}/>
         <div className="hint">{tt("Damit das Team dir gratulieren kann — und für die Personalakte.")}</div>
       </>}
       {step===1&&<>
@@ -12270,8 +12423,8 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
         <label className="lbl">{tt("Art")}</label>
         <select className="inp" value={art} onChange={e=>setArt(e.target.value)}>
           {["Urlaub","Unbezahlt frei","Fortbildung","Sonstiges"].map(a=><option key={a} value={a}>{tt(a)}</option>)}</select>
-        <div className="row2"><div><label className="lbl">{tt("Von")}</label><input type="date" className="inp" value={von} onChange={e=>setVon(e.target.value)}/></div>
-          <div><label className="lbl">{tt("Bis")}</label><input type="date" className="inp" value={bis} onChange={e=>setBis(e.target.value)}/></div></div>
+        <div className="row2"><div><label className="lbl">{tt("Von")}</label><DatumFeld className="inp" value={von} onChange={e=>setVon(e.target.value)}/></div>
+          <div><label className="lbl">{tt("Bis")}</label><DatumFeld className="inp" value={bis} onChange={e=>setBis(e.target.value)}/></div></div>
         <label className="lbl">{tt("Anmerkung (optional)")}</label>
         <textarea className="inp ta" rows={3} value={detail} onChange={e=>setDetail(e.target.value)} placeholder={tt("z. B. Familienfeier")}/>
         <label className="lbl">{tt("Dokument (optional — z. B. Nachweis / Buchung)")}</label>
@@ -12280,8 +12433,8 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
             onChange={e=>setFname(e.target.files?.[0]?.name||"")}/></label>
         {fname&&<button type="button" className="linkbtn" style={{color:C.red}} onClick={()=>{if(fRef.current)fRef.current.value="";setFname("");}}>✕ {tt("Datei entfernen")}</button>}</>}
       {typ==="krank"&&<>
-        <div className="row2"><div><label className="lbl">{tt("Krank von")}</label><input type="date" className="inp" value={von} onChange={e=>setVon(e.target.value)}/></div>
-          <div><label className="lbl">{tt("Bis (voraussichtlich)")}</label><input type="date" className="inp" value={bis} onChange={e=>setBis(e.target.value)}/></div></div>
+        <div className="row2"><div><label className="lbl">{tt("Krank von")}</label><DatumFeld className="inp" value={von} onChange={e=>setVon(e.target.value)}/></div>
+          <div><label className="lbl">{tt("Bis (voraussichtlich)")}</label><DatumFeld className="inp" value={bis} onChange={e=>setBis(e.target.value)}/></div></div>
         <label className="lbl">{tt("AU-Bescheinigung (Foto oder PDF)")}</label>
         <label className="btn-ghost filebtn full">{I.camera}<span>{fname||tt("Foto / PDF auswählen")}</span>
           <input ref={fRef} type="file" accept="image/*,application/pdf" style={{display:"none"}}

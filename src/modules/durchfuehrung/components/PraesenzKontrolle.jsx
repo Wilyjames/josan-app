@@ -93,11 +93,27 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
         // Clôturer une Präsenz-Kontrolle : la remarque est facultative, mais elle
         // entre au Verlauf. La réponse est { ok, text } — un texte vide n'est PAS
         // une annulation, et une annulation n'écrit rien du tout.
+        // ============================================================
+        //  RÈGLE DE WILFRID, 04.09.2026 · audit A2-24.
+        //  La boîte existait, la PHRASE manquait — et c'est elle qui dit ce
+        //  qu'on perd. Le commentaire de cet écran le dit déjà de lui-même :
+        //  les Ist-Zeiten « portent l'argent », elles sont « die Grundlage
+        //  der LN-Prüfung ». La clôture les VERROUILLE (n°95) et elles
+        //  partent ainsi au Lohn.
+        //  Le mot est « endgültig », mais SOUS CONDITION : « ↩ wieder
+        //  öffnen » existe. La forme conditionnelle est celle que l'audit
+        //  retient pour le Werksreset (A2-25) — dire l'irréversible sans
+        //  mentir sur la porte de retour.
+        //  `gefahr` repasse à true : §0.1 de l'audit — un `gefahr:false`
+        //  EXPLICITE posé sur un acte qui ferme de l'argent est un vrai
+        //  manque, pas une nuance de couleur.
+        // ============================================================
         const a = await frage({
-          titel: tt("Kontrolle abschließen?"), gefahr: false,
+          titel: tt("Kontrolle abschließen?"), gefahr: true,
           text: `${g.baustelle || "—"}${wann ? " · " + wann : ""}`,
+          details: tt("Die Ist-Zeiten und die Anwesenheiten dieser Schicht werden gesperrt und gehen so in den Lohn. Ohne ausdrückliches Wiederöffnen ist dieser Schritt endgültig."),
           eingabe: { label: "Bemerkung zum Abschluss? (optional — kommt in den Verlauf)", mehrzeilig: true },
-          okLabel: tt("Abschließen"),
+          okLabel: tt("Kontrolle abschließen"),
         });
         if (!a.ok) return;
         bemerkung = a.text.trim() || null;
@@ -247,9 +263,14 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
               {p.nichtDurchgefuehrt && <span className="wchip red">{tt("nicht durchgeführt")}</span>}</span>
             <span className="pkx-zeit fns">{tt("geplant")} {p.geplant.von || "—"}–{p.geplant.bis || "—"}</span>
             {darf && !zu ? (<span className="pkx-ist">
-              <input className="inp mini" placeholder={tt("Ist von")} defaultValue={(p.real && p.real.von) || ""}
+              {/* Audit des champs 04.09.2026 — deux champs voisins que seul un
+                  texte fantôme distinguait : le placeholder disparaît à la
+                  frappe, et l'étiquette avec lui. */}
+              <input className="inp mini" placeholder={tt("Ist von")} aria-label={tt("Ist von")}
+                defaultValue={(p.real && p.real.von) || ""}
                 onBlur={(ev) => istSetzen("von", ev.target.value, ev.target)}/>
-              <input className="inp mini" placeholder={tt("Ist bis")} defaultValue={(p.real && p.real.bis) || ""}
+              <input className="inp mini" placeholder={tt("Ist bis")} aria-label={tt("Ist bis")}
+                defaultValue={(p.real && p.real.bis) || ""}
                 onBlur={(ev) => istSetzen("bis", ev.target.value, ev.target)}/>
             </span>) : (p.real && <span className="pkx-ist fns">{tt("Ist")} {p.real.von}–{p.real.bis}</span>)}
             {darf && !zu && setAnwesen ? (<span className="anw-btns">

@@ -62,6 +62,7 @@ import { erzeugePremiumExcel } from "../../../lib/export/excel.js";
 import { exEuro, dateiName, FARBEN } from "../../../lib/export/brand.js";
 import { DROLE_LABEL, darfSchreiben } from "../../../lib/roles.js";
 import { herkunftText } from "../../../lib/herkunft.js";
+import DatumFeld from "../../../components/DatumFeld.jsx";
 import { normFin, isRegStorno, registerNummern } from "../../../lib/geld.js";
 import {
   datevLohnCsv, datevBuchungenCsv, buchungsstapelSaetze, csvDownload,
@@ -351,8 +352,16 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
     const a = await frage({
       titel: tt("Alle Zuordnungen zurücksetzen?"), gefahr: true,
       text: `${erledigt.length} ${tt("Entscheidung(en) kehren in die Vorschlagsliste zurück.")}`,
+      /* 04.09.2026, audit A2-22 — LE COMPTE ÉTAIT DANS LE BOUTON, PAS DANS LA
+         BOÎTE. Un geste de masse dit COMBIEN et COMBIEN D'EUROS il défait :
+         « N Entscheidungen » ne pèse rien tant qu'on ne lit pas la somme qui
+         quitte les Baustellen. Pas de mot d'irréversibilité : les positions
+         reviennent dans la file des Vorschläge, et le motif entre au Verlauf. */
+      details: `${erledigt.length} ${tt("Position(en)")} · `
+        + euro(erledigt.reduce((s, kp) => s + (+kp.betrag || 0), 0)) + " — "
+        + tt("Diese Beträge belasten danach keine Baustelle mehr, bis sie neu entschieden werden."),
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
-      okLabel: tt("Zurücksetzen"),
+      okLabel: tt("Alle Zuordnungen zurücksetzen"),
     });
     if (!a || !a.ok) return;
     setBusy(true);
@@ -595,9 +604,17 @@ export function RechnungZeitraumVorschlag({ fin, setFin, rechnreg, toast, drole 
     } catch (e) { toast && toast(String(e.message || e), "err"); }
   };
   const reset = async (nr) => {
+    /* 04.09.2026, audit A2-23 — LA BOÎTE NE DISAIT PAS CE QUI PART. Elle
+       annonçait le retour du vorschlag automatique, jamais que la période
+       saisie À LA MAIN — celle sur laquelle un humain s'est prononcé —
+       disparaît de la Rechnung. Elle reste dans le Verlauf, mais l'écran ne
+       la rendra plus : il faut la retaper. La boîte le dit, et nomme la
+       Rechnung, parce qu'un « Zurücksetzen » nu ne dit pas laquelle. */
     const a = await frage({ titel: tt("Leistungszeitraum zurücksetzen?"), gefahr: true,
-      text: tt("Der automatische Vorschlag gilt wieder — der Erlös verteilt sich neu."),
-      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true }, okLabel: tt("Zurücksetzen") });
+      text: `${tt("Rechnung")} ${nr} — `
+        + tt("Der automatische Vorschlag gilt wieder — der Erlös verteilt sich neu."),
+      details: tt("Der von Hand gesetzte Zeitraum wird endgültig aus dieser Rechnung entfernt — er bleibt nur im Verlauf und muss sonst neu eingegeben werden."),
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true }, okLabel: tt("Leistungszeitraum zurücksetzen") });
     if (!a || !a.ok) return;
     try {
       await statistikRepository.rechnungZeitraumZuruecksetzen({
@@ -635,9 +652,9 @@ export function RechnungZeitraumVorschlag({ fin, setFin, rechnreg, toast, drole 
               <td className="r tnum">{eur(r.eingNetto != null ? r.eingNetto : r.brutto)}</td>
               <td>
                 <div className="zr-cell">
-                  <input className="inp zr-date" type="date" value={von} disabled={!darf} onChange={(e) => setZ(r.nr, { von: e.target.value })} />
+                  <DatumFeld className="inp zr-date" value={von} disabled={!darf} onChange={(e) => setZ(r.nr, { von: e.target.value })} />
                   <span className="zr-sep"> – </span>
-                  <input className="inp zr-date" type="date" value={bis} disabled={!darf} onChange={(e) => setZ(r.nr, { bis: e.target.value })} />
+                  <DatumFeld className="inp zr-date" value={bis} disabled={!darf} onChange={(e) => setZ(r.nr, { bis: e.target.value })} />
                 </div>
               </td>
               <td>{akz ? <span className="wchip green">✓ {tt("übernommen")}</span>
@@ -1118,8 +1135,13 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
               </select>
             </label>
             {form.satzModus === "satz" ? <>
+              {/* 04.09.2026, audit des champs (R1) — UN CHIFFRE S'ALIGNE À
+                  DROITE, MÊME SANS `type="number"`. Ces deux champs sont des
+                  `inputMode="decimal"` (la virgule allemande y est permise) :
+                  la règle `.inp[type=number]` ne les voit pas, `.num` est le
+                  pendant posé à la main. */}
               <label>{tt("Satz")} (€)
-                <input className="inp" inputMode="decimal" value={form.satz} onChange={(e) => setForm({ ...form, satz: e.target.value })} />
+                <input className="inp num" inputMode="decimal" value={form.satz} onChange={(e) => setForm({ ...form, satz: e.target.value })} />
               </label>
               <label>{tt("Einheit")}
                 <select className="inp" value={form.einheit} onChange={(e) => setForm({ ...form, einheit: e.target.value })}>
@@ -1128,11 +1150,11 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
               </label>
             </> : (
               <label>{tt("Betrag")} (€)
-                <input className="inp" inputMode="decimal" value={form.betrag} onChange={(e) => setForm({ ...form, betrag: e.target.value })} />
+                <input className="inp num" inputMode="decimal" value={form.betrag} onChange={(e) => setForm({ ...form, betrag: e.target.value })} />
               </label>
             )}
             <label>{tt("Datum")}
-              <input className="inp" type="date" value={form.datum} onChange={(e) => setForm({ ...form, datum: e.target.value })} />
+              <DatumFeld className="inp" value={form.datum} onChange={(e) => setForm({ ...form, datum: e.target.value })} />
             </label>
             <label>{tt("Baustelle")}
               <select className="inp" value={form.baustelle} disabled={form.satzModus === "satz"} onChange={(e) => setForm({ ...form, baustelle: e.target.value })}>
@@ -1173,7 +1195,10 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
                       <option value="">{tt("— Baustelle —")}</option>
                       {namen.map((n) => <option key={n} value={n}>{n}</option>)}
                     </select>
-                    <input className="inp" type="number" inputMode="numeric" value={a.prozent} placeholder="%" style={{ width: 80 }}
+                    {/* 04.09.2026, audit des champs (R8) — une largeur nommée
+                        en `ch` au lieu de 80 px : 1 à 3 chiffres, et sous
+                        390 px le champ ne déborde plus de sa ligne. */}
+                    <input className="inp w-menge" type="number" inputMode="numeric" value={a.prozent} placeholder="%"
                       onChange={(e) => setForm({ ...form, aufteilung: form.aufteilung.map((x, j) => j === i ? { ...x, prozent: e.target.value } : x) })} />
                     <button className="btn ghost sm" onClick={() => setForm({ ...form, aufteilung: form.aufteilung.filter((_, j) => j !== i) })}>✕</button>
                   </div>
@@ -1196,9 +1221,9 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
             )}
             {(form.verteilungsregel === "pro_kopf_tag" || form.verteilungsregel === "umsatzanteil") && <>
               <label>{tt("Leistungszeitraum von (optional)")}
-                <input className="inp" type="date" value={form.von} onChange={(e) => setForm({ ...form, von: e.target.value })} /></label>
+                <DatumFeld className="inp" value={form.von} onChange={(e) => setForm({ ...form, von: e.target.value })} /></label>
               <label>{tt("bis")}
-                <input className="inp" type="date" value={form.bis} onChange={(e) => setForm({ ...form, bis: e.target.value })} /></label>
+                <DatumFeld className="inp" value={form.bis} onChange={(e) => setForm({ ...form, bis: e.target.value })} /></label>
             </>}
             <label>{tt("Rhythmus")}
               <select className="inp" value={form.rhythmus} onChange={(e) => setForm({ ...form, rhythmus: e.target.value })}>
@@ -1207,7 +1232,7 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
             </label>
             {form.rhythmus !== "einmalig" && (
               <label>{tt("Läuft bis (optional)")}
-                <input className="inp" type="date" value={form.guelltigBis} onChange={(e) => setForm({ ...form, guelltigBis: e.target.value })} />
+                <DatumFeld className="inp" value={form.guelltigBis} onChange={(e) => setForm({ ...form, guelltigBis: e.target.value })} />
               </label>
             )}
             {darf && <button className="btn ok" onClick={speichern}>
@@ -1524,14 +1549,23 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
   // einstellen comment ces kostens wirken .. ENSUITE on a le vorschlag ».
   // L'inventaire vient donc AVANT la file, sur le même écran : on règle, puis
   // on lit ce que l'app propose — dans cet ordre.
-  if (view === "statzuord") return (<>
-    {/* 04.09.2026 — l'inventaire était rendu SANS profil : le sélecteur qui
-        déplace des milliers d'euros restait ouvert à tout le monde, et sa
-        ligne de Verlauf partait avec `akteur: undefined`. Il reçoit les deux. */}
-    <KostenInventar st={st} toast={toast} drole={drole} akteur={akteurName(drole)}
-      periode={periode} ankerIso={anker} satzBasis={rentab.res.basis} />
-    <ZuordnungTab st={st} data={data} toast={toast} drole={drole} schreibRechte={schreibRechte} />
-  </>);
+  if (view === "statzuord") return (
+    /* 04.09.2026 (harmonisation des textes) — L'INVENTAIRE VIVAIT HORS DU
+       CADRE. Les deux blocs de cet écran étaient des frères posés côte à
+       côte, mais un seul (`ZuordnungTab`) portait `kf-lt stk` : l'inventaire
+       n'héritait ni de la gouttière de 12 px entre sections, ni des règles
+       de typographie scopées `.stk` (boutons, chiffres tabulaires). Deux
+       moitiés d'un même écran ne peuvent pas parler deux langues de
+       mise en page. Un seul cadre les tient — aucun comportement ne bouge. */
+    <div className="kf-lt stk">
+      {/* 04.09.2026 — l'inventaire était rendu SANS profil : le sélecteur qui
+          déplace des milliers d'euros restait ouvert à tout le monde, et sa
+          ligne de Verlauf partait avec `akteur: undefined`. Il reçoit les deux. */}
+      <KostenInventar st={st} toast={toast} drole={drole} akteur={akteurName(drole)}
+        periode={periode} ankerIso={anker} satzBasis={rentab.res.basis} />
+      <ZuordnungTab st={st} data={data} toast={toast} drole={drole} schreibRechte={schreibRechte} />
+    </div>
+  );
   // Konzept 07.08 §M : le tableau de pilotage COIFFE la rentabilité —
   // rouges d'abord, Ursachen/Entscheidungen/Simulation par Baustelle.
   if (view === "rentab")    return (<>

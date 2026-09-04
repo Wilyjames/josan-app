@@ -46,7 +46,11 @@ export default function DokumentWaehler({
         </div>
         <div style={{ padding: "12px 18px 18px" }}>
           <div className="kf-lt-akt" style={{ flexWrap: "wrap", gap: 6 }}>
-            <input className="inp" style={{ maxWidth: 240 }} value={q}
+            {/* 04.09.2026, audit des champs (R7) — même champ que
+                DatencenterView.jsx, donc même classe : `.inp.search`. Deux
+                fichiers voisins portaient deux largeurs différentes (260/240)
+                pour une recherche identique. */}
+            <input className="inp search" value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder={tt("Suchen: Name, Zuordnung, Person …")} />
             {/* Le filtre reste disponible même quand une catégorie est imposée :

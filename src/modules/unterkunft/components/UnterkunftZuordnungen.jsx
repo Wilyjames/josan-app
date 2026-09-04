@@ -14,6 +14,7 @@ import { unterkunftZuordnungRepository } from "../repository.js";
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
 import { baustellenAdresse } from "../../../lib/baustellen-adresse.js";
+import DatumFeld from "../../../components/DatumFeld.jsx";
 import { heuteIso as heute } from "../../../lib/dates.js";
 import { bedarfJeBaustelle, kapazitaetsBilanz,
   zuordnungLage, zuordnungenJeUnterkunft, zuordnungBezeichnung } from "../logic.js";
@@ -64,11 +65,28 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
     // n°328, balayage de famille : une Zuordnung n'a pas de champ `name` non
     // plus — la boîte annonçait donc toujours un UUID. Elle nomme maintenant
     // la maison, le chantier et la période, comme la ligne du tableau.
+    // ============================================================
+    //  04.09.2026, règle (1) de Wilfrid · audit A2-19 — LA QUESTION NE
+    //  DISAIT PAS CE QU'ELLE COÛTE, ET N'EXIGEAIT RIEN.
+    //
+    //  Son voisin `wiederOeffnen` (vingt lignes plus bas) sait dire l'effet
+    //  financier AVANT le geste — « die Baustelle zahlt nichts mehr » — et
+    //  réclame un motif obligatoire. Le ⏹ qui produit CET effet-là, lui,
+    //  posait un `Grund (optional)` et aucun `details` : le chantier cessait
+    //  de porter sa part de loyer sans qu'un mot l'annonce, et sans qu'on
+    //  puisse ensuite dire pourquoi. Les deux portes sont alignées.
+    //
+    //  PAS de mot d'irréversibilité : la vue « Beendete Zuordnungen » et son
+    //  ↺ « wieder öffnen » (même fichier) ramènent la ligne. On ne promet
+    //  pas une perte définitive qui n'a pas lieu (leçon n°125).
+    // ============================================================
     const a = await frage({ titel: tt("Zuordnung beenden?"),
       text: zuordnungBezeichnung(z, unterkuenfte.find((u) => u.id === z.unterkunftId)),
-      eingabe: { label: tt("Grund (optional)"), pflicht: false }, okLabel: tt("Beenden") });
-    if (!a || !a.ok) return;
-    const grund = a.text;
+      details: tt("Eine beendete Zuordnung trägt keinen Anteil der Miete mehr — die Baustelle zahlt nichts mehr für dieses Haus, das Haus steht in der Statistik leer.") + "\n"
+        + tt("Rückgängig: über « Beendete Zuordnungen » wieder öffnen."),
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true }, okLabel: tt("Zuordnung beenden") });
+    if (!a || !a.ok || !String(a.text || "").trim()) return;
+    const grund = String(a.text).trim();
     try {
       await unterkunftZuordnungRepository.beenden(z.id, heute(), akteur, grund || null);
       toast && toast(tt("Zuordnung beendet ✓"));
@@ -183,10 +201,14 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
                           {lage(z) === "bevorstehend" && <span className="wchip blue" style={{ marginLeft: 6 }}>{tt("bevorstehend")}</span>}
                           {lage(z) === "abgelaufen" && <span className="wchip slate" style={{ marginLeft: 6 }}>{tt("abgelaufen")}</span>}</td>
                         <td className="tnum">{z.von}</td><td className="tnum">{z.bis || tt("offen")}</td>
-                        <td className="r"><input className="inp cell r" type="number" min="0" style={{ width: 64 }}
+                        {/* 04.09.2026, règle (3) · audit des champs : la
+                            largeur nommée de la maison (`w-menge`, 6 ch)
+                            remplace le 64 px réinventé ici. `.r` garde
+                            l'alignement à droite et les chiffres tabulaires. */}
+                        <td className="r"><input className="inp cell r w-menge" type="number" min="0"
                           defaultValue={z.geplant}
                           onBlur={(e) => +e.target.value !== +z.geplant && zahlSetzen(z, "geplant", e.target.value)} /></td>
-                        <td className="r"><input className="inp cell r" type="number" min="0" style={{ width: 64 }}
+                        <td className="r"><input className="inp cell r w-menge" type="number" min="0"
                           defaultValue={z.tatsaechlich}
                           onBlur={(e) => +e.target.value !== +z.tatsaechlich && zahlSetzen(z, "tatsaechlich", e.target.value)} /></td>
                         <td className="no-print"><button className="linkbtn" onClick={() => beenden(z)}>⏹ {tt("beenden")}</button></td>
@@ -248,9 +270,9 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
                   onChange={(e) => setForm({ ...form, baustelle: e.target.value })} /></label>
               <datalist id="ukz-baustellen">{baustellen.map((b) => <option key={b} value={b} />)}</datalist>
               <label>{tt("von")}
-                <input className="inp" type="date" value={form.von} onChange={(e) => setForm({ ...form, von: e.target.value })} /></label>
+                <DatumFeld className="inp" value={form.von} onChange={(e) => setForm({ ...form, von: e.target.value })} /></label>
               <label>{tt("bis (leer = offen)")}
-                <input className="inp" type="date" value={form.bis} onChange={(e) => setForm({ ...form, bis: e.target.value })} /></label>
+                <DatumFeld className="inp" value={form.bis} onChange={(e) => setForm({ ...form, bis: e.target.value })} /></label>
               <label>{tt("geplante Mitarbeiter")}
                 <input className="inp" type="number" min="0" value={form.geplant}
                   onChange={(e) => setForm({ ...form, geplant: e.target.value })} /></label>

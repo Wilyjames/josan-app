@@ -67,7 +67,8 @@ describe("K-1844 (R10) — les cibles Anwesend/Abwesend et Ist von/bis tiennent 
 
   it("PraesenzKontrolle.jsx rend bien <button className=\"anw...\"> et <input className=\"inp mini\"> sous <span className=\"pkx-ist\">, exactement les classes visees", () => {
     const jsx = lire("modules/durchfuehrung/components/PraesenzKontrolle.jsx");
-    expect(jsx).toMatch(/<span className="pkx-ist">[\s\S]{0,200}?<input className="inp mini"/);
+    // 04.09 (ronde des audits) : un commentaire JSX de trois lignes vit entre les deux — la fenetre s elargit, la classe reste.
+    expect(jsx).toMatch(/<span className="pkx-ist">[\s\S]{0,1200}?<input className="inp mini"/);
     expect(jsx).toMatch(/<button key=\{s\} className=\{"anw" \+/);
   });
 });

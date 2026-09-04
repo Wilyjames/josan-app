@@ -81,12 +81,19 @@ input,select,textarea{font-family:inherit}
 .inp:focus{outline:none;border-color:${C.prim};box-shadow:0 0 0 3px rgba(47,115,119,.12)}
 .inp.cell{padding:7px 9px;font-size:var(--fs-md);border-radius:8px}.inp.pin{width:76px}
 .inp.search{max-width:280px}
+/* 04.09.2026 (15 h), audit des champs — LES FAMILLES (R1, R3, R4, R8) : une regle pour des dizaines de champs */
+.inp[type=number],.inp.num{text-align:right;font-variant-numeric:tabular-nums}
+.inp.sm{padding:9px 13px;font-size:var(--fs-md)} /* R3 : .sm etait ecrase par .inp — 18 champs mentaient */
+.inp.mini{height:auto;padding:7px 9px;font-size:var(--fs-md);border-radius:9px;width:9ch} /* R4 : plus le .mini du bouton-icone */
+.inp.w-menge{width:6ch}.inp.w-zeit{width:8ch}.inp.w-betrag{width:10ch}.inp.w-kurz{width:20ch}.inp.w-text{width:100%;min-width:24ch} /* R8 : largeurs nommees en ch */
+@media(max-width:390px){.inp[class*="w-"]{max-width:100%}}
 .lbl{font-size:var(--fs-xxs);font-weight:900;color:${C.slate};letter-spacing:.5px;text-transform:uppercase;margin:8px 0 5px;display:block}
 .hint{font-size:var(--fs-sm);color:${C.slate};line-height:1.55;background:${C.lineSoft};padding:10px 12px;border-radius:10px;margin-top:8px}
 .errbox{background:${C.redSoft};color:${C.red};border:1px solid #F0C9C9;padding:10px;border-radius:10px;font-size:var(--fs-md);margin-top:8px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .rowbtns{display:flex;gap:10px;flex-wrap:wrap}
-textarea.inp{resize:vertical}
+textarea.inp{resize:vertical;font-size:var(--fs-sm);line-height:1.55;font-family:inherit} /* R2 : toute textarea de la maison */
+textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois lignes au moins pour un motif, une question, un message */
 
 /* ---------- Toasts ---------- */
 .toasts{position:fixed;bottom:18px;right:18px;display:flex;flex-direction:column;gap:8px;z-index:100}
@@ -317,7 +324,7 @@ td.r,th.r{white-space:nowrap}
 .drow{display:flex;align-items:center;gap:11px;padding:7px 0;font-size:var(--fs-md);flex-wrap:wrap}
 .drow.warn{background:${C.amberSoft};border-radius:9px;padding:10px;margin-bottom:6px}
 .drow.dim{opacity:.45}
-.w150{width:150px;flex-shrink:0}.grow{flex:1}
+.w150{width:150px;flex-shrink:0;overflow-wrap:anywhere}.grow{flex:1;min-width:0} /* F3 (04.09) : un nom compose ou un nom de fichier ne deborde plus la ligne */
 
 /* ---------- Plan Edit ---------- */
 .plan-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
@@ -792,7 +799,7 @@ td.r,th.r{white-space:nowrap}
 .lohn-form{display:grid;grid-template-columns:1fr 150px 1fr auto;gap:10px;align-items:center}
 .filebtn{justify-content:center;cursor:pointer}
 .filebtn.full{width:100%;margin:4px 0 10px}
-.tbl.loehne input.lohn{width:56px;padding:6px;text-align:right}
+.tbl.loehne input.lohn,.inp.lohn{width:56px;padding:6px;text-align:right;font-variant-numeric:tabular-nums} /* R5 : la classe lohn tient partout */
 .tbl.loehne th small{display:block;font-size:var(--fs-3xs);font-weight:700;opacity:.65}
 .geld-hero{background:linear-gradient(135deg,${C.primDeep},${C.prim});border-radius:18px;padding:22px;color:#fff;text-align:center;margin-bottom:14px;box-shadow:0 10px 26px rgba(0,72,144,.28)}
 .gh-l{font-size:var(--fs-xxs);font-weight:800;letter-spacing:1.3px;opacity:.85}
@@ -973,7 +980,7 @@ html{scroll-behavior:smooth}
 .modal-h{background:var(--navy);color:#fff;padding:20px 22px;border-bottom:none;position:relative;overflow:hidden;font-size:var(--fs-xl)}
 .modal-h:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-70px;top:-110px;background:radial-gradient(circle,rgba(194,154,75,.30),transparent 70%)}
 .modal-h:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.5px;background:var(--gold)}
-.modal-h b{letter-spacing:.2px;position:relative}
+.modal-h b{letter-spacing:.2px;position:relative;flex:1 1 auto;min-width:0;overflow-wrap:anywhere} /* F5 */
 .modal-h .antrag-ic{width:44px;height:44px;border-radius:14px;font-size:var(--fs-3xl);box-shadow:0 6px 16px rgba(0,0,0,.3),inset 0 0 0 2px rgba(255,255,255,.18);position:relative}
 .modal-h .m-x{color:rgba(255,255,255,.75);position:relative;font-size:var(--fs-3xl)}
 .modal-h .m-x:hover{background:rgba(255,255,255,.12);color:#fff}
@@ -2200,7 +2207,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .kf-item.rot{border-left-color:${C.red}}
 .kf-item.blau{border-left-color:${C.blue}}
 .kf-item-h{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.kf-item-t{font-size:var(--fs-md)}
+.kf-item-t{font-size:var(--fs-md);min-width:0;overflow-wrap:anywhere} /* F2 */
 .kf-item-d{margin-left:auto;font-size:var(--fs-xxs);color:${C.slate2}}
 .kf-item-g{font-size:var(--fs-sm);color:${C.slate};font-style:italic}
 .kf-item-z{display:flex;gap:12px;flex-wrap:wrap;font-size:var(--fs-sm);color:${C.body}}
@@ -2218,6 +2225,9 @@ button.kf-item-z-klick:focus-visible{outline:2px solid var(--c-gold,#C29A4B);out
 button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 .kf-frei{color:${C.green};font-weight:700}
 .kf-chip{font-size:var(--fs-xxs);font-weight:900;padding:3px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap}
+/* F1 (04.09) : .wchip a recu ce filet apres « Ausfallschicht unbezahlt » ; ses cinq soeurs gardaient le nowrap qui les fait deborder — un jeton de deux lignes reste un jeton. */
+.kf-chip,.bst-pill,.ub-chip,.tagfn,.nc-akt{max-width:100%;overflow-wrap:anywhere;white-space:normal}
+.sec-h .wchip,.sec-h .conf-pill,.sec-h .kf-chip{flex:0 0 auto;margin:0 0 6px 14px} /* F4 : un badge dans un en-tete de section ne se comprime pas */
 .kf-chip.orange{background:${C.amberSoft};color:${C.amber}}
 .kf-chip.gruen{background:${C.greenSoft};color:${C.green}}
 .kf-chip.rot{background:${C.redSoft};color:${C.red}}
@@ -2230,7 +2240,7 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 .kf-beleg{border:1.5px dashed ${C.amber};background:${C.amberSoft};border-radius:13px;padding:11px;display:flex;flex-direction:column;gap:8px}
 .kf-beleg-h{font-size:var(--fs-sm);color:#7C4713}
 .kf-beleg-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.inp.kf-betrag{width:120px;flex:0 0 auto}
+.inp.kf-betrag{width:120px;flex:0 0 auto;text-align:right;font-variant-numeric:tabular-nums} /* R9 */
 .kf-ocr{font-size:var(--fs-sm);font-weight:800;color:${C.blue};background:#E7EEF6;border-radius:9px;padding:5px 9px}
 .kf-ocr.laeuft{color:${C.slate};background:${C.lineSoft};animation:pulse 1s infinite alternate}
 /* n°242 : la classe "warn" était écrite dans le JSX depuis le premier jour et
@@ -2257,6 +2267,7 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 
 /* ---------- P4 · LN-Management (file ohne LN/RE, Prüfung, Ansprechpartner, Re-Zuordnung, Verlauf) ---------- */
 .wchip.green{background:${C.greenSoft};color:${C.green}}
+.wchip.gold{background:${C.primPale};color:${C.prim}} /* 04.09 : variante nommee, plus d encre en ligne (Kosten-Inventar) */
 .wchip.slate{background:${C.lineSoft};color:${C.slate}}
 .ln-mgmt{display:flex;flex-direction:column;gap:12px}
 .ln-card{background:#fff;border:1px solid ${C.line};border-left:4px solid ${C.slate2};border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--sh)}
@@ -2428,19 +2439,40 @@ td.red,td.red b{color:${C.red}}
 /* Inventaire des coûts (Wortlaut 25.07, 26-27) : une ligne = une catégorie,
    sa règle réglable, et ce que ça donne. Quatre colonnes sur grand écran,
    empilées sur téléphone — la colonne « Ergebnis » relit la règle en clair. */
-.ki-kopf,.ki-zeile{display:grid;grid-template-columns:minmax(180px,1.4fr) minmax(190px,1.3fr) auto minmax(150px,1fr);
-  gap:11px;align-items:center}
-.ki-kopf{padding:2px 13px 6px;color:${C.slate};font-weight:800;letter-spacing:.02em}
-.ki-zeile{background:#fff;border:1px solid ${C.line};border-radius:12px;padding:9px 13px;margin-bottom:7px;box-shadow:var(--sh)}
+/* 04.09.2026 (constat de Wilfrid, 14 h) — UNE SEULE ECHELLE DE TYPE. Ce tableau portait quatre tailles pour
+   quatre colonnes de meme rang (nom --fs-lg, sous-ligne sans taille, selecteur --fs-lg, pastilles --fs-xxs/900,
+   retour au standard en .linkbtn or/800) et neuf cartes flottantes. Etiquette --fs-xs, nom --fs-md/600,
+   tout le reste --fs-sm — et UNE carte, UNE ombre, des lignes separees par un filet. */
+.ki-tabelle{background:${C.card};border:1px solid ${C.line};border-radius:12px;box-shadow:var(--sh);overflow:hidden}
+.ki-kopf,.ki-zeile{display:grid;grid-template-columns:minmax(180px,1.4fr) minmax(190px,1.3fr) auto minmax(150px,1fr);gap:12px;align-items:center;padding:10px 14px}
+.ki-kopf{font-size:var(--fs-xs);font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:${C.slate};background:${C.lineSoft};border-bottom:1px solid ${C.line}}
+.ki-kopf>span:last-child{text-align:right}
+.ki-zeile{border-top:1px solid ${C.line}}
+.ki-zeile:first-of-type{border-top:none}
 .ki-kat{display:flex;flex-direction:column;gap:2px;min-width:0}
-.ki-kat b{font-size:var(--fs-lg)}
-.ki-wahl{max-width:100%}
-.ki-status{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.ki-wirkt{color:${C.slate};min-width:0}
+.ki-kat b{font-size:var(--fs-md);font-weight:600;line-height:1.35;color:${C.ink}}
+.ki-kat-sub{font-size:var(--fs-sm);font-weight:400;font-style:normal;font-variant-numeric:tabular-nums;color:${C.slate}}
+.ki-wahl{width:100%;max-width:100%;min-height:44px;height:44px;padding:11px 12px;border-radius:11px;font-size:var(--fs-sm)}
+.ki-status{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ki-status .wchip{display:inline-flex;align-items:center;min-height:24px;font-size:var(--fs-xs);font-weight:600;letter-spacing:.02em;text-transform:none;border:none}
+button.ki-reset{background:${C.lineSoft};color:${C.prim}}
+button.ki-reset:disabled{opacity:.45;cursor:default}
+.ki-wirkt{display:flex;align-items:baseline;justify-content:flex-end;gap:6px;min-width:0;text-align:right;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;color:${C.slate}}
+.ki-wirkt-ic{color:${C.ink}}
+.ki-wirkt-t{color:${C.slate}}
+.ki-summe{font-variant-numeric:tabular-nums}
 @media(max-width:820px){
   .ki-kopf{display:none}
-  .ki-zeile{grid-template-columns:1fr;gap:7px}
+  .ki-zeile{grid-template-columns:1fr 1fr;gap:8px;padding:12px 14px}
+  .ki-kat{grid-column:1/-1}
+  .ki-wahl{grid-column:1/-1}
+  .ki-wirkt{justify-content:flex-end}
 }
+[data-theme=dark] .ki-tabelle{background:#151B24;border-color:#232C39}
+[data-theme=dark] .ki-kopf{background:#1B222D;border-bottom-color:#232C39}
+[data-theme=dark] .ki-zeile{border-top-color:#232C39}
+[data-theme=dark] .ki-kat b,[data-theme=dark] .ki-wirkt-ic{color:#D8DFE9}
+[data-theme=dark] .wchip.gold{background:#26221A;color:#D4BC85}
 .kf-saldozeile-n{flex:1;min-width:140px}
 .kf-saldozeile .kf-bew-b{font-size:var(--fs-lg)}
 .kf-frei-tgl{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-xs);font-weight:800;color:${C.slate};border:1.5px solid ${C.line};border-radius:999px;padding:5px 11px;cursor:pointer;transition:border-color .13s,color .13s}
@@ -3534,7 +3566,7 @@ td.red,td.red b{color:${C.red}}
 .pj-fuell.ok{background:linear-gradient(90deg,${C.greenSoft},${C.green})}
 .pj-fuell.warnung{background:linear-gradient(90deg,${C.amberSoft},${C.amber})}
 .pj-fuell.ueber{background:linear-gradient(90deg,${C.redSoft},${C.red})}
-.pj-balken-t{position:relative;z-index:1;font-size:var(--fs-xs);font-weight:800;line-height:22px;padding-left:10px;color:${C.ink}}
+.pj-balken-t{position:relative;z-index:1;font-size:var(--fs-xs);font-weight:800;line-height:22px;padding:0 10px;color:${C.ink};display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} /* F6 */
 [data-theme=dark] .pj-balken{background:#1B222D}
 [data-theme=dark] .pj-balken-t{color:#E7EDF5}
 .pj-tabs{display:flex;gap:4px;padding:0 10px}
@@ -3742,6 +3774,7 @@ td.red,td.red b{color:${C.red}}
      rembourrage pour que la barre n'enfle pas de la même hauteur. */
   .fsearch-bar{padding:5px 10px}
   .fsearch-bar input{min-height:44px}
+  .inp.sm,.inp.mini,.fsearch-facets select,.fsearch-chk{min-height:44px} /* R3, R4, R6 (04.09) */
   .fsearch-fbtn{min-height:44px}                     /* ⚙ Filter, 73x33 */
   /* Le ✕ qui vide la recherche (28x28) n'apparaît qu'une fois quelque
      chose de saisi : il n'était donc PAS dans le balayage, et cette
@@ -3925,6 +3958,31 @@ td.red,td.red b{color:${C.red}}
 [data-theme=dark] .kf-chip.orange{color:#D9A05B!important} /* K-1946 : ANSEHEN gardait l encre claire posee en ligne */
 /* ---- 04.09.2026 (12 h 40), session — classes rendues par les constructeurs de la ronde ABC (css_manquant) ---- */
 .kf-papierkorb{border-left-style:dashed;opacity:.86}
+.kf-item.klickbar{cursor:pointer} /* 04.09 (14 h 30), Wilfrid : la tuile et la ligne d un Bericht s ouvrent au clic */
+.kf-item.klickbar:hover{border-color:${C.amber}}
+.kf-item.klickbar:focus-visible{outline:2px solid ${C.amber};outline-offset:2px}
+/* ---- 04.09.2026 (15 h 40), session — classes rendues par la ronde des audits (tuiles et lignes qui s ouvrent, etiquettes en ligne flex) ---- */
+.drow.klickbar{cursor:pointer;border-radius:9px}
+.drow.klickbar:hover{background:${C.amberSoft}}
+.drow.klickbar:focus-visible{outline:2px solid ${C.amber};outline-offset:2px}
+tr.klickbar{cursor:pointer}
+tr.klickbar:hover>td{background:${C.lineSoft}}
+tr.klickbar:focus-visible{outline:2px solid ${C.amber};outline-offset:-2px}
+.warnrow.klickbar{cursor:pointer}
+.warnrow.klickbar:hover{border-color:${C.amber}}
+.warnrow.klickbar:focus-visible{outline:2px solid ${C.amber};outline-offset:2px}
+.kpi.klickbar{cursor:pointer}
+.kpi.klickbar:hover{border-color:${C.amber}}
+.kpi.klickbar:focus-visible{outline:2px solid ${C.amber};outline-offset:2px}
+.uk-akt .lbl{display:flex;flex-direction:column;gap:4px;margin:0}
+.kf-lt-akt>.lbl,.kf-item-z>.lbl,.kf-item-z span>.lbl{margin:0;min-width:0}
+.kf-lt-akt>.lbl:has(.inp.w-text),.kf-item-z span>.lbl:has(.inp.w-text){flex:1 1 24ch}
+.st-erledigt>summary{cursor:pointer;list-style:none;display:block}
+.st-erledigt>summary::-webkit-details-marker{display:none}
+.st-erledigt>summary::before{content:"▸";margin-right:6px;color:${C.muted}}
+.st-erledigt[open]>summary::before{content:"▾"}
+.st-erledigt>summary:focus-visible{outline:2px solid ${C.amber};outline-offset:2px}
+.st-erledigt-sum .kf-item-h{display:flex;flex-wrap:wrap;min-width:0}
 .chat-tage-liste{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .dispo-chat .chat-schichtliste{margin-top:8px}
 .dispo-chat .bubbles{max-height:52vh;overflow-y:auto;padding:8px 0}
@@ -3941,6 +3999,27 @@ td.red,td.red b{color:${C.red}}
 .stk .st-massen .fns{color:${C.muted}}
 .stk .st-wahl{display:inline-flex;align-items:center;margin-right:6px;flex:0 0 auto}
 .stk .st-wahl input{width:16px;height:16px;accent-color:var(--gold);cursor:pointer;margin:0}
+/* 04.09 (14 h) : les sections voisines de l ecran statzuord sur la meme echelle que l inventaire */
+.stk .kf-item-t{font-weight:600}
+.stk .kf-item-g{font-style:normal}
+.stk .kf-chip{font-size:var(--fs-xs);font-weight:600;letter-spacing:.02em;text-transform:none}
+.stk .sec-h .wchip{font-size:var(--fs-xs);font-weight:600;letter-spacing:.02em}
+/* ---- 04.09.2026 (13 h 55), Wilfrid : la saisie de date, premium et harmonieuse partout (composant DatumFeld) ---- */
+.datum-feld{position:relative;display:inline-flex;align-items:center;min-height:44px;min-width:11ch;cursor:pointer}
+.datum-feld input[type=date]{color:transparent;caret-color:transparent;background:transparent;width:100%;cursor:pointer;font-variant-numeric:tabular-nums}
+.datum-feld input[type=date]{border:0;outline:none;box-shadow:none;padding:0;margin:0;font:inherit;min-height:0;appearance:none;-webkit-appearance:none} /* l input interieur : ni bordure ni hauteur propres — le wrapper .inp les porte */
+.datum-feld input[type=date]:focus{color:inherit;background:#fff}
+.datum-feld input[type=date]::-webkit-calendar-picker-indicator{opacity:0;cursor:pointer}
+.datum-feld input:focus ~ .datum-anzeige,.datum-feld input:focus ~ .datum-icon{opacity:0}
+.datum-anzeige{position:absolute;left:12px;right:40px;pointer-events:none;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:${C.ink};font-size:var(--fs-md)}
+.datum-feld.leer .datum-anzeige{color:${C.slate2};font-style:italic}
+.datum-icon{position:absolute;right:10px;pointer-events:none;opacity:.7;font-size:var(--fs-md)}
+.datum-feld.aus{opacity:.55;cursor:not-allowed}
+.datum-feld.aus input[type=date]{cursor:not-allowed}
+input[type=date],input[type=datetime-local],input[type=month],input[type=time]{font-variant-numeric:tabular-nums;min-height:44px}
+[data-theme=dark] .datum-feld input[type=date]:focus{background:#1B222D}
+[data-theme=dark] .datum-anzeige{color:#EEF1F5}
+[data-theme=dark] .datum-feld.leer .datum-anzeige{color:#7B8593}
 @media(max-width:820px){.nc-close{width:44px;height:44px}.edp-del{min-width:44px;min-height:44px} /* K-1947 : la croix × des Mitteilungen est un .edp-del hors .pause-row */.bub-akt .linkbtn,.chat-anhang-chip .linkbtn{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}.btn-ghost.sm{min-width:44px}}
 .abw-fg-entschieden{display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 3px 0;}
 .kf-item.st-papierkorb .kf-item-t{text-decoration:line-through;text-decoration-thickness:1px}

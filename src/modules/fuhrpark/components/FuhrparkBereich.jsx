@@ -62,6 +62,7 @@ import { useLeitstand } from "../../kraftstoff/hooks.js";
 import { fzDeepLink } from "../../../lib/qr.js";
 import { druckeQrEtiketten } from "../../../components/QrCode.jsx";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx";
 import FahrzeugProtokollSheet from "./FahrzeugProtokollSheet.jsx";
 
 const lKm = (v) => `${String(v).replace(".", ",")} l/100 km`;
@@ -203,7 +204,7 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
             value={f.verbrauch == null ? "" : f.verbrauch}
             onChange={(e) => patch({ verbrauch: e.target.value })} /></label>
         <label className="lbl">{tt("TÜV bis")}
-          <input className="inp" type="date" value={f.tuevBis || ""}
+          <DatumFeld className="inp" value={f.tuevBis || ""}
             onChange={(e) => patch({ tuevBis: e.target.value })} /></label>
         <label className="lbl">{tt("Status")}
           <select className="inp" value={f.status}
@@ -217,7 +218,7 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
           <label className="lbl">{tt("ADAC-Nr. (optional)")}
             <input className="inp" value={f.adacNummer || ""} onChange={(e) => patch({ adacNummer: e.target.value })} /></label>
           <label className="lbl">{tt("ADAC gültig bis (optional)")}
-            <input className="inp" type="date" value={f.adacBis || ""} onChange={(e) => patch({ adacBis: e.target.value })} /></label>
+            <DatumFeld className="inp" value={f.adacBis || ""} onChange={(e) => patch({ adacBis: e.target.value })} /></label>
         </>}
         <label className="lbl">{tt("Notiz (optional)")}
           <textarea className="inp ta" rows={2} value={f.notiz || ""}
@@ -235,8 +236,14 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
   const [form, setForm] = useState(null);
   const loeschen=async(f)=>{
     // Cascade : le véhicule emporte ses affectations, ses événements, ses coûts.
-    if(!await frage({titel:tt("Fahrzeug wirklich löschen?"),text:f.kennzeichen,
-      details:tt("Zuordnungen, Ereignisse, Kosten und Versicherungen werden ebenfalls gelöscht."),
+    // 04.09.2026 (règle 1 de Wilfrid) — la boîte disait la cascade mais jamais
+    // qu'elle est SANS RETOUR : `fp.loeschen` n'a aucune corbeille (audit A2-17,
+    // §0.3). La phrase qui vaut « irréversible » est désormais écrite, et le
+    // bouton nomme sa tâche (n°145).
+    if(!await frage({titel:tt("Fahrzeug wirklich löschen?"),text:f.kennzeichen+(f.name?" · "+f.name:""),
+      details:tt("Zuordnungen, Ereignisse, Kosten und Versicherungen werden ebenfalls gelöscht.")
+        +" "+tt("Es gibt keinen Papierkorb für Fahrzeuge.")+" "+tt("Dieser Schritt ist unwiderruflich."),
+      gefahr:true,okLabel:tt("Ja, Fahrzeug löschen"),
       wort:tt("LÖSCHEN")}))return;
     // 03.09.2026, R12/A13 — la corbeille signait « System » : l'akteur du
     // profil courant part avec le geste (n°129, la suppression NOMME son objet
@@ -491,6 +498,21 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
     setBusy(false);
   };
   const periodeEntfernen = async (z) => {
+    // 04.09.2026 (règle 1) — audit A1-35 : ce bouton effaçait SANS RIEN
+    // DEMANDER qui conduisait ce véhicule et quand, alors que le même fichier
+    // exige de taper « LÖSCHEN » pour le véhicule lui-même. La période est la
+    // preuve qui répond aux amendes, aux accidents et aux décomptes.
+    const werFuhr = z.mitarbeiterName || z.mitarbeiterId || tt("unbekannt");
+    const wann = z.bis
+      ? `${tt("von")} ${tagLbl(z.von)} ${tt("bis")} ${tagLbl(z.bis)}`
+      : `${tt("seit")} ${tagLbl(z.von)}`;
+    if (!await frage({
+      titel: tt("Zuordnung endgültig löschen?"),
+      text: `${f.kennzeichen}${f.name ? " · " + f.name : ""} · ${werFuhr} · ${wann}`,
+      details: tt("Damit verschwindet der Nachweis, wer dieses Fahrzeug in diesem Zeitraum gefahren hat.")
+        + " " + tt("Dieser Schritt ist unwiderruflich."),
+      gefahr: true, okLabel: tt("Ja, Zuordnung löschen"),
+    })) return;
     setBusy(true);
     try {
       await periodeLoeschen({ id: z.id });
@@ -534,8 +556,8 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
                 {fahrerOptionen}
               </select>
               <div className="rowbtns" style={{ marginTop: 4 }}>
-                <label className="lbl">{tt("Von")} <input className="inp" type="date" value={pVon} onChange={(e) => setPVon(e.target.value)} /></label>
-                <label className="lbl">{tt("Bis (leer = laufend)")} <input className="inp" type="date" value={pBis} onChange={(e) => setPBis(e.target.value)} /></label>
+                <label className="lbl">{tt("Von")} <DatumFeld className="inp" value={pVon} onChange={(e) => setPVon(e.target.value)} /></label>
+                <label className="lbl">{tt("Bis (leer = laufend)")} <DatumFeld className="inp" value={pBis} onChange={(e) => setPBis(e.target.value)} /></label>
               </div>
               <div className="fns" style={{ margin: "4px 0" }}>
                 {pBis ? tt("Begrenzte Periode — ändert den aktuellen Fahrer nicht.") : tt("Offene Periode = neuer aktueller Fahrer (schließt die laufende Periode).")}
@@ -554,8 +576,8 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
               {editId === z.id
                 ? <>
                     <b>{z.mitarbeiterName || (z.mitarbeiterId + " · " + tt("nicht mehr vorhanden"))}</b>
-                    <label className="lbl">{tt("Von")} <input className="inp" type="date" value={eVon} onChange={(e) => setEVon(e.target.value)} /></label>
-                    <label className="lbl">{tt("Bis")} <input className="inp" type="date" value={eBis} onChange={(e) => setEBis(e.target.value)} /></label>
+                    <label className="lbl">{tt("Von")} <DatumFeld className="inp" value={eVon} onChange={(e) => setEVon(e.target.value)} /></label>
+                    <label className="lbl">{tt("Bis")} <DatumFeld className="inp" value={eBis} onChange={(e) => setEBis(e.target.value)} /></label>
                     <button className="linkbtn" disabled={busy} onClick={() => editSpeichern(z)}>✓ {tt("Speichern")}</button>
                     <button className="linkbtn" onClick={() => setEditId(null)}>{tt("Abbrechen")}</button>
                   </>
@@ -612,7 +634,7 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast }) {
             <label className="lbl">{tt("Führerschein-Nr.")} *<input className="inp" value={edit.nummer || ""} onChange={(e) => setEdit({ ...edit, nummer: e.target.value })} /></label>
             <label className="lbl">{tt("Klasse")}<select className="inp" value={edit.klasse || "B"} onChange={(e) => setEdit({ ...edit, klasse: e.target.value })}>
               {FS_KLASSEN.map((k) => <option key={k} value={k}>{k}</option>)}</select></label>
-            <label className="lbl">{tt("Gültig bis")}<input className="inp" type="date" value={edit.gueltigBis || ""} onChange={(e) => setEdit({ ...edit, gueltigBis: e.target.value })} /></label>
+            <label className="lbl">{tt("Gültig bis")}<DatumFeld className="inp" value={edit.gueltigBis || ""} onChange={(e) => setEdit({ ...edit, gueltigBis: e.target.value })} /></label>
             <label className="lbl fz-prot-check">{/* Wortlaut 23.07 (11) : le planner doit savoir qui a une voiture privée */}
               <input type="checkbox" checked={!!edit.privatAuto} onChange={(e) => setEdit({ ...edit, privatAuto: e.target.checked })} />
               <span>🚙 {tt("Hat ein PRIVATES Auto")}</span></label>
@@ -711,7 +733,16 @@ function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose }) {
     else toast && toast(tt("Datei nicht gefunden"), "err");
   };
   const loeschen = async (d) => {
-    if (!await frage({ titel: tt("Dokument wirklich aus dem Fahrzeugpostfach entfernen?") })) return;
+    // 04.09.2026 (règle 1) — audit A2-30 : la boîte ne nommait NI le document
+    // NI ce qu'on perd. Un Fahrzeugschein, un protocole signé, une facture :
+    // rien de tout cela ne revient (§0.3, aucune corbeille côté Fuhrpark).
+    if (!await frage({
+      titel: tt("Dokument wirklich aus dem Fahrzeugpostfach entfernen?"),
+      text: `${d.titel || d.dateiName || tt("Dokument")} · ${f.kennzeichen}`,
+      details: tt("Die Datei wird endgültig gelöscht und kann nur über ein Backup zurückgeholt werden.")
+        + " " + tt("Dieser Schritt ist unwiderruflich."),
+      gefahr: true, okLabel: tt("Ja, Dokument entfernen"),
+    })) return;
     await fp.fahrzeugDokumentLoeschen(d.id);
     toast && toast(tt("Dokument entfernt"));
   };
@@ -960,7 +991,7 @@ function AdacTab({ fp, toast }) {
                     <label className="lbl">{tt("ADAC-Nr. (optional)")}
                       <input className="inp" value={edit.adacNummer || ""} onChange={(e) => setEdit({ ...edit, adacNummer: e.target.value })} /></label>
                     <label className="lbl">{tt("ADAC gültig bis (optional)")}
-                      <input className="inp" type="date" value={edit.adacBis || ""} onChange={(e) => setEdit({ ...edit, adacBis: e.target.value })} /></label>
+                      <DatumFeld className="inp" value={edit.adacBis || ""} onChange={(e) => setEdit({ ...edit, adacBis: e.target.value })} /></label>
                     <div className="kf-lt-akt" style={{ gridColumn: "1 / -1" }}>
                       <button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button>
                       <button className="btn-ghost sm" onClick={() => setEdit(null)}>{tt("Abbrechen")}</button></div>
@@ -1039,6 +1070,34 @@ function WartungTab({ fp }) {
   const wartungen = useMemo(() => ereignisseAngereichert(fp.ereignisse, fp.fahrzeuge)
     .filter((e) => e.typ === "wartung" || e.typ === "tuev").slice(0, 8), [fp.ereignisse, fp.fahrzeuge]);
 
+  // 04.09.2026 (règle 2 de Wilfrid) — audit C-8 / C-9 : ces deux listes de
+  // tuiles nommaient un problème (TÜV qui expire, entretien coûteux) et ne
+  // s'ouvraient sur RIEN. Le Fuhrpark route ses écrans par la prop `view`
+  // (voir FuhrparkBereich, en bas de fichier) : aucun `goto` n'arrive jusqu'ici.
+  // La tuile ouvre donc la BOÎTE DE LECTURE de la maison — elle dit tout ce que
+  // la carte porte et NOMME l'écran où l'objet se corrige.
+  const fahrzeugLesen = (f, tuev) => frage({
+    titel: `${f.typ === "bus" ? "🚐" : "🚗"} ${f.kennzeichen}${f.name ? " · " + f.name : ""}`,
+    text: `${tt("TÜV bis")}: ${tagLbl(f.tuevBis)} · ${tuev.stufe === "abgelaufen"
+      ? `${tt("abgelaufen")} · ${Math.abs(tuev.tage)} ${tt("Tage überfällig")}`
+      : `${tt("in")} ${tuev.tage} ${tt("Tagen")}`}`,
+    details: `${tt("Status")}: ${tt(statusInfo(f.status).label)}\n`
+      + tt("Das TÜV-Datum wird im Menü „Fahrzeugliste“ am Fahrzeug geändert."),
+    gefahr: false, okLabel: tt("Schließen"),
+  });
+  const ereignisLesen = (e) => frage({
+    titel: `${ereignisTypInfo(e.typ).ic} ${tt(ereignisTypLabel(e.typ))} · ${e.kennzeichen || ""}`,
+    text: `${tagLbl(e.datum)}${Number(e.kosten) > 0 ? " · " + euro(Number(e.kosten)) : ""}`,
+    details: (e.beschreibung ? e.beschreibung + "\n" : "")
+      + tt("Dieses Ereignis wird im Menü „Ereignisse“ bearbeitet oder entfernt."),
+    gefahr: false, okLabel: tt("Schließen"),
+  });
+  /** Enter/Espace = clic : une tuile qui s'ouvre s'ouvre aussi au clavier. */
+  const tasteOeffnen = (fn) => (ev) => {
+    if (ev.key !== "Enter" && ev.key !== " ") return;
+    ev.preventDefault(); fn();
+  };
+
   return (
     <div className="kf-lt">
       <section className="sec">
@@ -1049,7 +1108,10 @@ function WartungTab({ fp }) {
           {!faellig.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Kein Fahrzeug im Erinnerungsfenster (J-60/J-30).")}</div>}
           <div className="kf-liste" style={{ marginTop: 10 }}>
             {faellig.map(({ fahrzeug: f, tuev }) => (
-              <div key={f.id} className={"kf-item " + tuev.farbe}>
+              <div key={f.id} className={"kf-item klickbar " + tuev.farbe}
+                role="button" tabIndex={0} title={tt("Öffnen")}
+                onClick={() => fahrzeugLesen(f, tuev)}
+                onKeyDown={tasteOeffnen(() => fahrzeugLesen(f, tuev))}>
                 <div className="kf-item-h">
                   <b className="kf-item-t">{f.typ === "bus" ? "🚐" : "🚗"} {f.kennzeichen}{f.name ? " · " + f.name : ""}</b>
                   <span className={"kf-chip " + tuev.farbe}>
@@ -1106,7 +1168,10 @@ function WartungTab({ fp }) {
               const info = ereignisTypInfo(e.typ);
               const zl = ereignisZeitlage(e.datum, now);
               return (
-                <div key={e.id} className={"kf-item" + (zl && zl.kuenftig ? " orange" : "")}>
+                <div key={e.id} className={"kf-item klickbar" + (zl && zl.kuenftig ? " orange" : "")}
+                  role="button" tabIndex={0} title={tt("Öffnen")}
+                  onClick={() => ereignisLesen(e)}
+                  onKeyDown={tasteOeffnen(() => ereignisLesen(e))}>
                   <div className="kf-item-h">
                     <b className="kf-item-t">{info.ic} {tt(ereignisTypLabel(e.typ))} · {e.kennzeichen}</b>
                     {zl && zl.kuenftig &&
@@ -1145,9 +1210,21 @@ function EreignisseTab({ fp, toast }) {
       setForm(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
-  const loeschen = async (id) => {
-    if (!await frage({ titel: tt("Ereignis wirklich entfernen?") })) return;
-    await fp.ereignisLoeschen(id);
+  const loeschen = async (e) => {
+    // 04.09.2026 (règle 1) — audit A2-14 : `titel` seul, alors que l'Ereignis
+    // porte un COÛT qui compte dans les statistiques du parc. La boîte nomme
+    // maintenant l'objet, son montant, et dit que rien ne revient.
+    const kosten = Number(e && e.kosten) || 0;
+    if (!await frage({
+      titel: tt("Ereignis wirklich entfernen?"),
+      text: `${tt(ereignisTypLabel(e.typ))} · ${e.kennzeichen || ""} · ${tagLbl(e.datum)}`
+        + (kosten > 0 ? " · " + euro(kosten) : ""),
+      details: (kosten > 0
+        ? tt("Die Kosten dieses Ereignisses zählen danach nicht mehr in der Fuhrpark-Statistik.") + " "
+        : "") + tt("Dieser Schritt ist unwiderruflich."),
+      gefahr: true, okLabel: tt("Ja, Ereignis entfernen"),
+    })) return;
+    await fp.ereignisLoeschen(e.id);
     toast && toast(tt("Ereignis entfernt"));
   };
   const filePick = () => fileRef.current && fileRef.current.click();
@@ -1238,7 +1315,7 @@ function EreignisseTab({ fp, toast }) {
                   {EREIGNIS_TYPEN.map((t) => <option key={t} value={t}>{tt(ereignisTypLabel(t))}</option>)}
                 </select></label>
               <label className="lbl">{tt("Datum")} *
-                <input className="inp" type="date" value={form.datum || ""} onChange={(e) => setForm({ ...form, datum: e.target.value })} /></label>
+                <DatumFeld className="inp" value={form.datum || ""} onChange={(e) => setForm({ ...form, datum: e.target.value })} /></label>
               <label className="lbl">{tt("Kosten (€)")}
                 <input className="inp" type="number" step="0.01" min="0" inputMode="decimal" value={form.kosten} onChange={(e) => setForm({ ...form, kosten: e.target.value })} /></label>
               <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Beschreibung")} *
@@ -1271,7 +1348,7 @@ function EreignisseTab({ fp, toast }) {
                   {e.kosten > 0 && <span className="kf-chip blau">{euro(e.kosten)}</span>}
                   {e.dateiId && <button className="linkbtn no-print" onClick={() => anhangOeffnen(e)}>📎 {tt("Anhang")}</button>}
                   <button className="linkbtn no-print" onClick={() => setForm({ ...e, kosten: e.kosten })}>✎</button>
-                  <button className="linkbtn no-print" onClick={() => loeschen(e.id)}>🗑</button>
+                  <button className="linkbtn no-print" onClick={() => loeschen(e)}>🗑</button>
                 </div>
                 <div className="kf-item-g">{e.beschreibung}</div>
                 {/* Wortlaut 23.07 — cycle PANNE : MA meldet → Manager schätzt die
@@ -1282,8 +1359,13 @@ function EreignisseTab({ fp, toast }) {
                     <span className={"kf-chip " + ps.farbe}>🛠 {tt(ps.label)}</span>
                     {e.meldungVon && <span className="fns">👤 {e.meldungVon}</span>}
                     {e.panneStatus === "gemeldet" && <>
-                      <input className="inp" style={{ width: 110 }} type="number" min="0" step="0.01" placeholder={tt("Kosten €")}
-                        value={schaetzung[e.id] ?? ""} onChange={(ev) => setSchaetzung({ ...schaetzung, [e.id]: ev.target.value })} />
+                      {/* 04.09.2026, audit des champs (B, territoire 3) : une
+                          largeur de 110 px réinventée, sans étiquette. La
+                          maison a `.inp.w-betrag` (R8) et `.lbl`. */}
+                      <label className="lbl">{tt("Kosten €")}
+                        <input className="inp w-betrag" type="number" min="0" step="0.01" placeholder={tt("Kosten €")}
+                          value={schaetzung[e.id] ?? ""} onChange={(ev) => setSchaetzung({ ...schaetzung, [e.id]: ev.target.value })} />
+                      </label>
                       <button className="btn-ghost sm" onClick={() => panneAktion(e.id, { panneStatus: "geschaetzt", kosten: zahl(schaetzung[e.id]) })}>
                         💶 {tt("Kosten schätzen")}</button></>}
                     {e.panneStatus === "geschaetzt" && <>
@@ -1357,7 +1439,7 @@ function FahrtenTab({ fp, mitarbeiter, data }) {
           {periode !== "alle" && (
             <div className="kf-lt-form no-print" style={{ marginTop: 8, maxWidth: 220 }}>
               <label className="lbl">{tt("Zeitraum-Anker (Datum)")}
-                <input className="inp" type="date" value={anker} onChange={(e) => setAnker(e.target.value)} /></label>
+                <DatumFeld className="inp" value={anker} onChange={(e) => setAnker(e.target.value)} /></label>
             </div>
           )}
           <div className="kf-lt-betraege" style={{ marginTop: 10 }}>
@@ -1414,7 +1496,20 @@ function VersicherungTab({ fp, toast }) {
   const rows=useMemo(()=>[...(fp.versicherungen||[])].sort((a,b)=>String(a.kennzeichen||"").localeCompare(String(b.kennzeichen||""))),[fp.versicherungen]);
   const summe=rows.reduce((s,v)=>s+(Number(v.beitrag)||0)+(Number(v.beitragBisJanuar)||0),0);
   const speichern=async()=>{try{await fp.versicherungSpeichern({...form,beitrag:zahl(form.beitrag),beitragBisJanuar:zahl(form.beitragBisJanuar)});setForm(null);toast&&toast("✓ "+tt("Versicherung gespeichert"));}catch(e){toast&&toast(tt(e.message),"err");}};
-  const loeschen=async(id)=>{if(!await frage({titel:tt("Versicherungsvertrag wirklich löschen?")}))return;await fp.versicherungLoeschen(id);toast&&toast(tt("Versicherung gelöscht"));};
+  // 04.09.2026 (règle 1) — audit A2-15 : `titel` seul pour un CONTRAT qui porte
+  // des cotisations. La boîte nomme le véhicule, le numéro et le montant.
+  const loeschen=async(v)=>{
+    const summeV=(Number(v.beitrag)||0)+(Number(v.beitragBisJanuar)||0);
+    const fz=byId.get(v.fahrzeugId);
+    if(!await frage({
+      titel:tt("Versicherungsvertrag wirklich löschen?"),
+      text:`${fz?.kennzeichen||v.kennzeichen||"—"} · ${v.versicherungsnummer||tt("ohne Nummer")}`
+        +(summeV>0?" · "+euro(summeV):""),
+      details:tt("Der Vertrag und seine Beiträge verschwinden aus der Fuhrpark-Auswertung.")
+        +" "+tt("Dieser Schritt ist unwiderruflich."),
+      gefahr:true,okLabel:tt("Ja, Vertrag löschen"),
+    }))return;
+    await fp.versicherungLoeschen(v.id);toast&&toast(tt("Versicherung gelöscht"));};
   return <section className="sec">
     <div className="sec-h"><span className="sec-n">🛡️</span><span className="sec-t">{tt("FAHRZEUGVERSICHERUNG")} ({rows.length})</span><span className="grow"/>
       {!form&&<button className="btn-ghost sm no-print" style={{margin:"0 12px"}} onClick={()=>setForm({fahrzeugId:fp.fahrzeuge[0]?.id||"",kennzeichen:fp.fahrzeuge[0]?.kennzeichen||"",versicherungsnummer:"",von:"",bis:"",beitrag:"",status:"aktiv",beitragBisJanuar:"",statusBisJanuar:""})}>＋ {tt("Versicherung")}</button>}</div>
@@ -1424,15 +1519,15 @@ function VersicherungTab({ fp, toast }) {
       {form&&<div ref={vsRef} className="kf-item blau" style={{margin:"12px 0"}}><div className="fp-form">
         <label className="lbl">{tt("Fahrzeug")} *<select className="inp" value={form.fahrzeugId||""} onChange={(e)=>{const f=byId.get(e.target.value);setForm({...form,fahrzeugId:e.target.value,kennzeichen:f?.kennzeichen||""});}}>{fp.fahrzeuge.map((f)=><option key={f.id} value={f.id}>{fahrzeugAuswahlLabel(f)}</option>)}</select></label>
         <label className="lbl">{tt("Versicherungsnummer")} *<input className="inp" value={form.versicherungsnummer||""} onChange={(e)=>setForm({...form,versicherungsnummer:e.target.value})}/></label>
-        <label className="lbl">{tt("Von")}<input className="inp" type="date" value={form.von||""} onChange={(e)=>setForm({...form,von:e.target.value})}/></label>
-        <label className="lbl">{tt("Bis")}<input className="inp" type="date" value={form.bis||""} onChange={(e)=>setForm({...form,bis:e.target.value})}/></label>
+        <label className="lbl">{tt("Von")}<DatumFeld className="inp" value={form.von||""} onChange={(e)=>setForm({...form,von:e.target.value})}/></label>
+        <label className="lbl">{tt("Bis")}<DatumFeld className="inp" value={form.bis||""} onChange={(e)=>setForm({...form,bis:e.target.value})}/></label>
         <label className="lbl">{tt("Beitrag (€)")}<input className="inp" type="number" step="0.01" min="0" value={form.beitrag??""} onChange={(e)=>setForm({...form,beitrag:e.target.value})}/></label>
         <label className="lbl">{tt("Beitrag bis Januar (€)")}<input className="inp" type="number" step="0.01" min="0" value={form.beitragBisJanuar??""} onChange={(e)=>setForm({...form,beitragBisJanuar:e.target.value})}/></label>
         <label className="lbl">{tt("Status")}<input className="inp" value={form.status||""} onChange={(e)=>setForm({...form,status:e.target.value})}/></label>
       </div><div className="kf-lt-akt" style={{marginTop:8}}><button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button><button className="btn-ghost sm" onClick={()=>setForm(null)}>{tt("Abbrechen")}</button></div></div>}
       {!rows.length&&<div className="hint" style={{marginTop:10}}>{tt("Noch keine Versicherungsverträge.")}</div>}
       <div className="table-scroll" style={{marginTop:10}}><table className="tbl"><thead><tr><th>{tt("Fahrzeug")}</th><th>{tt("Versicherungsnummer")}</th><th>{tt("Zeitraum")}</th><th className="r">{tt("Beitrag")}</th><th className="r">{tt("Bis Januar")}</th><th>{tt("Status")}</th><th/></tr></thead><tbody>
-        {rows.map((v)=>{const f=byId.get(v.fahrzeugId);return <tr key={v.id}><td className="b">🚗 {f?.kennzeichen||v.kennzeichen||"—"}{f?.name?" · "+f.name:""}</td><td>{v.versicherungsnummer||"—"}</td><td>{v.von?tagLbl(v.von):"—"} → {v.bis?tagLbl(v.bis):"—"}</td><td className="r b">{euro(v.beitrag||0)}</td><td className="r">{euro(v.beitragBisJanuar||0)}</td><td><span className="kf-chip gruen">{tt(v.status||"aktiv")}</span></td><td className="no-print"><button className="linkbtn" onClick={()=>setForm({...v})}>✎</button> <button className="linkbtn del" onClick={()=>loeschen(v.id)}>🗑</button></td></tr>;})}
+        {rows.map((v)=>{const f=byId.get(v.fahrzeugId);return <tr key={v.id}><td className="b">🚗 {f?.kennzeichen||v.kennzeichen||"—"}{f?.name?" · "+f.name:""}</td><td>{v.versicherungsnummer||"—"}</td><td>{v.von?tagLbl(v.von):"—"} → {v.bis?tagLbl(v.bis):"—"}</td><td className="r b">{euro(v.beitrag||0)}</td><td className="r">{euro(v.beitragBisJanuar||0)}</td><td><span className="kf-chip gruen">{tt(v.status||"aktiv")}</span></td><td className="no-print"><button className="linkbtn" onClick={()=>setForm({...v})}>✎</button> <button className="linkbtn del" onClick={()=>loeschen(v)}>🗑</button></td></tr>;})}
       </tbody></table></div>
     </div>
   </section>;
@@ -1455,9 +1550,19 @@ function KfzKostenTab({ fp, toast }) {
       setForm(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
-  const loeschen = async (id) => {
-    if (!await frage({ titel: tt("Kostenposition wirklich entfernen?") })) return;
-    await fp.kfzKostenLoeschen(id);
+  // 04.09.2026 (règle 1) — audit A2-16 : une position de COÛT s'effaçait sur un
+  // titre seul. Le montant part avec elle de toutes les additions du parc.
+  const loeschen = async (p) => {
+    const fz = (fp.fahrzeuge || []).find((x) => x.id === p.fahrzeugId) || null;
+    if (!await frage({
+      titel: tt("Kostenposition wirklich entfernen?"),
+      text: `${tt(kfzKostenArtLabel(p.art))} · ${fz ? fz.kennzeichen : (p.kennzeichen || "—")}`
+        + ` · ${euro(Number(p.betrag) || 0)}` + (p.datum ? " · " + tagLbl(p.datum) : ""),
+      details: tt("Der Betrag zählt danach in keiner Kfz-Kosten-Summe mehr mit.")
+        + " " + tt("Dieser Schritt ist unwiderruflich."),
+      gefahr: true, okLabel: tt("Ja, Kostenposition entfernen"),
+    })) return;
+    await fp.kfzKostenLoeschen(p.id);
     toast && toast(tt("Kostenposition entfernt"));
   };
 
@@ -1496,7 +1601,7 @@ function KfzKostenTab({ fp, toast }) {
               <label className="lbl">{tt("Betrag (€)")} *
                 <input className="inp" type="number" step="0.01" min="0" inputMode="decimal" value={form.betrag} onChange={(e) => setForm({ ...form, betrag: e.target.value })} /></label>
               <label className="lbl">{tt("Datum")}
-                <input className="inp" type="date" value={form.datum || ""} onChange={(e) => setForm({ ...form, datum: e.target.value })} /></label>
+                <DatumFeld className="inp" value={form.datum || ""} onChange={(e) => setForm({ ...form, datum: e.target.value })} /></label>
             </div>
             <div className="kf-lt-akt" style={{ marginTop: 8 }}>
               <button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button>
@@ -1517,7 +1622,7 @@ function KfzKostenTab({ fp, toast }) {
                   <td>{p.bezeichnung || "—"}</td>
                   <td>{tagLbl(p.datum)}</td>
                   <td className="r b">{euro(p.betrag)}</td>
-                  <td className="no-print"><button className="linkbtn" onClick={() => setForm({ ...p, betrag: p.betrag })}>✎</button> <button className="linkbtn" onClick={() => loeschen(p.id)}>🗑</button></td>
+                  <td className="no-print"><button className="linkbtn" onClick={() => setForm({ ...p, betrag: p.betrag })}>✎</button> <button className="linkbtn" onClick={() => loeschen(p)}>🗑</button></td>
                 </tr>
               ))}
             </tbody>

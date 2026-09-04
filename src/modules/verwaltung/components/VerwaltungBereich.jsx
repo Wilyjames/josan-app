@@ -25,6 +25,10 @@ import RueckwegKnopf from "./RueckwegKnopf.jsx";
 import BestaetigungenTab from "./BestaetigungenTab.jsx";
 import { VERWALTUNG_RUECKWEG_ROLLEN } from "../repository.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
+import DatumFeld from "../../../components/DatumFeld.jsx";
+// 04.09.2026 (14 h 30) — les props qui rendent un conteneur ouvrable au clic ET
+// au clavier sont écrites UNE seule fois dans la maison (koordination/logic.js).
+import { klickbar } from "../../koordination/logic.js";
 import { urlaubsAnspruchStandard } from "../../../lib/vertrag.js";
 import {
   DOKUMENT_KATEGORIEN, KOSTEN_KATEGORIEN, KOSTEN_VERTEILUNG,
@@ -90,8 +94,16 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
           <div className="sec-b">
             {!gesperrt.length && <div className="hint">{tt("Alle Mitarbeiter sind planbar — kein Voraussetzungs-Dokument abgelaufen.")}</div>}
             <div className="kf-liste">
+              {/* 04.09.2026, ronde des audits · C-13 — LE GESTE EXISTAIT DÉJÀ
+                  100 LIGNES PLUS BAS, DANS LE MÊME ÉCRAN. La table ÜBERSICHT
+                  ouvre l'Unterlagenkasten d'un clic sur la ligne
+                  (`onClick={() => setMaId(ma.id)}`) ; les deux radars, qui sont
+                  justement les lignes sur lesquelles on veut agir, étaient
+                  inertes. Rien à concevoir : on recopie, avec le clavier
+                  (`klickbar` : role=button, tabIndex, Enter/Espace). */}
               {gesperrt.map((m) => (
-                <div key={m.id} className="kf-item rot">
+                <div key={m.id} className="kf-item rot klickbar" title={tt("Unterlagenkasten öffnen")}
+                  {...klickbar(() => setMaId(m.id))}>
                   <div className="kf-item-h"><b className="kf-item-t">👤 {m.name}</b>
                     <span className="kf-chip rot">{tt("gesperrt")}</span></div>
                   <div className="kf-item-g">🔒 {m.gruende.map((g) => g.typName
@@ -108,8 +120,15 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
           <div className="sec-b">
             {!baldAb.length && <div className="hint">{tt("Kein Dokument in der Warnfenster-Zone (J-30/J-7).")}</div>}
             <div className="kf-liste">
+              {/* C-13, deuxième radar : le document qui expire mène au dossier
+                  de SA personne. `maFehlt` = le Mitarbeiter n'existe plus —
+                  ouvrir un Unterlagenkasten vide serait une porte menteuse : la
+                  ligne reste alors ce qu'elle est, une alerte à lire. */}
               {baldAb.map((d) => (
-                <div key={d.id} className={"kf-item " + statusInfo(d.status).farbe}>
+                <div key={d.id} className={"kf-item " + statusInfo(d.status).farbe
+                  + (d.mitarbeiterId && !d.maFehlt ? " klickbar" : "")}
+                  title={d.mitarbeiterId && !d.maFehlt ? tt("Unterlagenkasten öffnen") : undefined}
+                  {...(d.mitarbeiterId && !d.maFehlt ? klickbar(() => setMaId(d.mitarbeiterId)) : {})}>
                   <div className="kf-item-h">
                     <b className="kf-item-t">{istMedizinisch(d.kategorie) ? "🔒 " : "📄 "}{d.typName}</b>
                     <StatusChip status={d.status} tage={d.tage} />
@@ -502,11 +521,15 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRue
                 {vw.dokumentTypen.map((t) => <option key={t.id} value={t.id}>{t.name}{istMedizinisch(t.kategorie) ? " 🔒" : ""}</option>)}
               </select></label>
             <label className="lbl">{tt("Ausgestellt am")}
-              <input className="inp" type="date" value={form.ausgestelltAm || ""} onChange={(e) => setForm({ ...form, ausgestelltAm: e.target.value })} /></label>
+              <DatumFeld className="inp" value={form.ausgestelltAm || ""} onChange={(e) => setForm({ ...form, ausgestelltAm: e.target.value })} /></label>
             <label className="lbl">{tt("Ablaufdatum (leer = unbefristet)")}
-              <input className="inp" type="date" value={form.ablaufAm || ""} onChange={(e) => setForm({ ...form, ablaufAm: e.target.value })} /></label>
+              <DatumFeld className="inp" value={form.ablaufAm || ""} onChange={(e) => setForm({ ...form, ablaufAm: e.target.value })} /></label>
+            {/* 04.09.2026, audit des champs — partout ailleurs dans la maison
+                une Notiz est une textarea : ce qu'on note sur un document ne
+                tient pas sur une ligne, et le champ doit le montrer AVANT
+                qu'on écrive. */}
             <label className="lbl">{tt("Notiz")}
-              <input className="inp" value={form.notiz || ""} onChange={(e) => setForm({ ...form, notiz: e.target.value })} /></label>
+              <textarea className="inp ta" rows={3} value={form.notiz || ""} onChange={(e) => setForm({ ...form, notiz: e.target.value })} /></label>
           </div>
           <div className="kf-lt-akt" style={{ marginTop: 8 }}>
             <button className="btn-prim fp-einst-btn" onClick={speichernDok} disabled={dokBusy}>{tt("Speichern")}</button>
@@ -666,9 +689,9 @@ function SchulungenTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckwe
                   {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
                 </select></label>
               <label className="lbl">{tt("Von")} *
-                <input className="inp" type="date" value={form.von || form.datum || ""} onChange={(e) => setForm({ ...form, von: e.target.value })} /></label>
+                <DatumFeld className="inp" value={form.von || form.datum || ""} onChange={(e) => setForm({ ...form, von: e.target.value })} /></label>
               <label className="lbl">{tt("Bis")}
-                <input className="inp" type="date" value={form.bis || ""} onChange={(e) => setForm({ ...form, bis: e.target.value })} /></label>
+                <DatumFeld className="inp" value={form.bis || ""} onChange={(e) => setForm({ ...form, bis: e.target.value })} /></label>
               <label className="lbl">{tt("Kosten (€)")}
                 <input className="inp" type="number" step="0.01" min="0" inputMode="decimal" value={form.kosten} onChange={(e) => setForm({ ...form, kosten: e.target.value })} /></label>
               <label className="lbl">{tt("Bezahlt?")}
@@ -676,8 +699,10 @@ function SchulungenTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckwe
                   <option value="offen">{tt("offen — noch nicht bezahlt")}</option>
                   <option value="bezahlt">{tt("bezahlt")}</option>
                 </select></label>
+              {/* 04.09.2026, audit des champs — même geste qu'au dossier du
+                  Mitarbeiter : une Notiz de formation est une textarea. */}
               <label className="lbl">{tt("Notiz")}
-                <input className="inp" value={form.notiz || ""} onChange={(e) => setForm({ ...form, notiz: e.target.value })} /></label>
+                <textarea className="inp ta" rows={3} value={form.notiz || ""} onChange={(e) => setForm({ ...form, notiz: e.target.value })} /></label>
             </div>
             <div className="kf-lt-akt" style={{ marginTop: 8 }}>
               <button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button>
@@ -1059,11 +1084,18 @@ function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = 
                   <tr key={m.id}>
                     <td className="b">🏖 {m.name}</td>
                     {inEdit ? <>
-                      <td className="r"><input className="inp cell" style={{ width: 60 }} type="number" min="0" value={entwurf.anspruch} onChange={(e) => setEntwurf({ ...entwurf, anspruch: e.target.value })} /></td>
-                      <td className="r"><input className="inp cell" style={{ width: 60 }} type="number" min="0" value={entwurf.genommen} onChange={(e) => setEntwurf({ ...entwurf, genommen: e.target.value })} /></td>
-                      <td className="r"><input className="inp cell" style={{ width: 60 }} type="number" min="0" value={entwurf.uebertrag} onChange={(e) => setEntwurf({ ...entwurf, uebertrag: e.target.value })} /></td>
+                      {/* 04.09.2026, audit des champs (R8) — quatre largeurs
+                          en px réinventées ici (60, 60, 60, 76) pour le même
+                          besoin : un nombre de 1 à 3 chiffres. `w-menge` est
+                          la largeur nommée de la maison (6ch) et elle se replie
+                          d'elle-même sous 390 px. Le `<td className="r">` des
+                          trois premiers alignait déjà juste ; le quatrième est
+                          dans un `<td>` nu et c'est R1 qui l'aligne enfin. */}
+                      <td className="r"><input className="inp cell w-menge" type="number" min="0" value={entwurf.anspruch} onChange={(e) => setEntwurf({ ...entwurf, anspruch: e.target.value })} /></td>
+                      <td className="r"><input className="inp cell w-menge" type="number" min="0" value={entwurf.genommen} onChange={(e) => setEntwurf({ ...entwurf, genommen: e.target.value })} /></td>
+                      <td className="r"><input className="inp cell w-menge" type="number" min="0" value={entwurf.uebertrag} onChange={(e) => setEntwurf({ ...entwurf, uebertrag: e.target.value })} /></td>
                       <td className="r">—</td>
-                      <td><input className="inp cell" style={{ width: 76 }} type="number" value={entwurf.jahr} onChange={(e) => setEntwurf({ ...entwurf, jahr: e.target.value })} /></td>
+                      <td><input className="inp cell w-menge" type="number" value={entwurf.jahr} onChange={(e) => setEntwurf({ ...entwurf, jahr: e.target.value })} /></td>
                       <td className="no-print"><button className="linkbtn" onClick={() => speichern(m.id)}>✓ {tt("Speichern")}</button> <button className="linkbtn" onClick={() => setEdit(null)}>✕</button></td>
                     </> : <>
                       <td className="r" title={anspr.ausVertrag ? tt("aus Vertrag") : ""}>{anspr.wert == null ? "—" : anspr.wert}</td>
@@ -1199,9 +1231,14 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rolle = ""
             <div className="kf-liste">
               {baustellen.map((b) => (
                 <div key={b} style={{ display: "flex", gap: 6, alignItems: "center" }}>
-                  <b style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{b}</b>
+                  {/* 04.09.2026, audit des cadres — le nom de Baustelle est
+                      déjà tronqué proprement ; ce qui manquait, c'est le texte
+                      entier au survol (modèle DateiVorschau.jsx:51). */}
+                  <b title={b} style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{b}</b>
                   {vpfSumme[b] > 0 && <span className="kf-chip gruen">{euro(vpfSumme[b])}</span>}
-                  <input className="inp" type="number" step="0.01" min="0" inputMode="decimal" style={{ width: 100 }}
+                  {/* audit des champs (R1 + R8) : un montant € s'aligne à droite
+                      en chiffres tabulaires et porte la largeur nommée. */}
+                  <input className="inp w-betrag" type="number" step="0.01" min="0" inputMode="decimal"
                     value={vpf[b] || ""} placeholder="€" onChange={(e) => setVpf((x) => ({ ...x, [b]: e.target.value }))} />
                   <button className="btn ok" onClick={() => vpfSpeichern(b)}>+</button>
                 </div>
@@ -1233,7 +1270,7 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rolle = ""
               <label className="lbl">{tt("Betrag (€)")} *
                 <input className="inp" type="number" step="0.01" min="0" inputMode="decimal" value={form.betrag} onChange={(e) => setForm({ ...form, betrag: e.target.value })} /></label>
               <label className="lbl">{tt("Datum")}
-                <input className="inp" type="date" value={form.datum || ""} onChange={(e) => setForm({ ...form, datum: e.target.value })} /></label>
+                <DatumFeld className="inp" value={form.datum || ""} onChange={(e) => setForm({ ...form, datum: e.target.value })} /></label>
               <label className="lbl">{tt("Verteilung")}
                 <select className="inp" value={form.verteilungsregel} onChange={(e) => setForm({ ...form, verteilungsregel: e.target.value })}>
                   {KOSTEN_VERTEILUNG.map((v) => <option key={v} value={v}>{tt(verteilungLabel(v))}</option>)}
@@ -1400,9 +1437,9 @@ function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
                     {medTypen.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
                   </select></label>
                 <label className="lbl">{tt("Ausgestellt am")}
-                  <input className="inp" type="date" value={form.ausgestelltAm || ""} onChange={(e) => setForm({ ...form, ausgestelltAm: e.target.value })} /></label>
+                  <DatumFeld className="inp" value={form.ausgestelltAm || ""} onChange={(e) => setForm({ ...form, ausgestelltAm: e.target.value })} /></label>
                 <label className="lbl">{tt("Ablaufdatum")}
-                  <input className="inp" type="date" value={form.ablaufAm || ""} onChange={(e) => setForm({ ...form, ablaufAm: e.target.value })} /></label>
+                  <DatumFeld className="inp" value={form.ablaufAm || ""} onChange={(e) => setForm({ ...form, ablaufAm: e.target.value })} /></label>
               </div>
               <div className="kf-lt-akt" style={{ marginTop: 8 }}>
                 <button className="btn-ghost sm" disabled={busy} onClick={filePick}>📎 {form.fname ? form.fname : tt("Datei anhängen")}</button>
@@ -1638,7 +1675,7 @@ function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = false })
                 <label className="lbl">{tt("Betrag (€)")}
                   <input className="inp" type="number" min="0" step="0.01" value={bestForm.betrag} onChange={(e) => setBestForm({ ...bestForm, betrag: e.target.value })} /></label>
                 <label className="lbl">{tt("Datum")}
-                  <input className="inp" type="date" value={bestForm.datum || ""} onChange={(e) => setBestForm({ ...bestForm, datum: e.target.value })} /></label>
+                  <DatumFeld className="inp" value={bestForm.datum || ""} onChange={(e) => setBestForm({ ...bestForm, datum: e.target.value })} /></label>
                 <label className="lbl">{tt("Status")}
                   <select className="inp" value={bestForm.status} onChange={(e) => setBestForm({ ...bestForm, status: e.target.value })}>
                     <option value="offen">{tt("offen")}</option>

@@ -90,9 +90,16 @@ export default function SchichtBestaetigung({ e, status, onAntwort, busy }) {
       </div>
       {ablehnenOffen && (
         <div className="bst-form">
-          <input className="inp" value={grund} maxLength={140}
-            placeholder={tt("Grund (Pflicht)")}
-            onChange={(ev) => setGrund(ev.target.value)} />
+          {/* Audit des champs 04.09.2026 — même champ que dans
+              `UnbestaetigtBoard`, écrit deux fois : 140 caractères ne
+              tiennent pas dans une ligne, et le placeholder qui sert
+              d'étiquette disparaît dès qu'on écrit. */}
+          <label className="lbl grow">{tt("Grund")}
+            <textarea className="inp ta" rows={2} value={grund} maxLength={140}
+              aria-label={tt("Grund (Pflicht)")}
+              placeholder={tt("Grund (Pflicht)")}
+              onChange={(ev) => setGrund(ev.target.value)} />
+          </label>
           {/* Le bouton reste visible mais inerte : un bouton qui disparaît
               laisse croire que le refus est impossible. */}
           <button className="bst-nein solid" disabled={busy || !grund.trim()}

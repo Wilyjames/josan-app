@@ -167,8 +167,12 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
   //  existait déjà. Chaque bouton demande son MOTIF (frage), le repository
   //  pose la ligne de Verlauf avant → après et prévient les intéressés.
   // ============================================================
-  const mitGrund = async (titel, okLabel, fn) => {
-    const a = await frage({ titel: tt(titel),
+  //  04.09.2026, audit A1-36 — le patron accepte désormais de NOMMER son
+  //  objet (`text`) et de dire son EFFET (`details`), sans rien changer pour
+  //  ses quatre appelants d'origine : la règle du 04.09 veut l'objet nommé
+  //  dans la boîte, et un titre seul ne le porte pas.
+  const mitGrund = async (titel, okLabel, fn, { text = "", details = "" } = {}) => {
+    const a = await frage({ titel: tt(titel), text, details,
       eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt(okLabel) });
     if (!a || !a.ok || !String(a.text).trim()) return;
     try { await fn(a.text); }
@@ -242,10 +246,18 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
               <div className="uk-akt no-print">
                 {bestForm && bestForm.vorschlagId === v.id
                   ? <>
-                    <input className="inp" style={{ width: 220 }} placeholder={tt("Treffpunkt (statt Privatadressen)")}
-                      value={bestForm.treffpunkt} onChange={(e) => setBestForm({ ...bestForm, treffpunkt: e.target.value })} />
-                    <input className="inp" style={{ width: 90 }} placeholder={tt("Abfahrt")}
-                      value={bestForm.abfahrtZeit} onChange={(e) => setBestForm({ ...bestForm, abfahrtZeit: e.target.value })} />
+                    {/* 04.09.2026, règle (3) de Wilfrid · audit des champs,
+                        territoire 3 : deux largeurs en px réinventées et un
+                        placeholder qui servait d'étiquette — il disparaît dès
+                        qu'on tape, et le champ ne dit plus ce qu'il est. Les
+                        largeurs nommées de la maison (`w-kurz` = 20 ch,
+                        `w-zeit` = 8 ch) tiennent aussi sous 390 px. */}
+                    <label className="lbl">{tt("Treffpunkt (statt Privatadressen)")}
+                      <input className="inp w-kurz" placeholder={tt("Treffpunkt (statt Privatadressen)")}
+                        value={bestForm.treffpunkt} onChange={(e) => setBestForm({ ...bestForm, treffpunkt: e.target.value })} /></label>
+                    <label className="lbl">{tt("Abfahrt")}
+                      <input className="inp w-zeit num" placeholder={tt("Abfahrt")}
+                        value={bestForm.abfahrtZeit} onChange={(e) => setBestForm({ ...bestForm, abfahrtZeit: e.target.value })} /></label>
                     <button className="btn-prim" style={{ width: "auto" }} onClick={() => bestaetigen(v)}>✓ {tt("Bestätigen")}</button>
                     <button className="btn-ghost sm" onClick={() => setBestForm(null)}>{tt("Abbrechen")}</button>
                   </>
@@ -407,12 +419,36 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                         toast && toast(tt("Problem gemeldet"));
                       } catch (e) { toast && toast(e.message, "err"); }
                     }}>⚠ {tt("Problem melden")}</button>}
+                  {/* ============================================================
+                      04.09.2026, règle (1) de Wilfrid · audit A1-36 — LE SEUL
+                      BOUTON MUET D'UNE RANGÉE OÙ TOUS LES AUTRES DEMANDENT.
+
+                      Ses quatre voisins de ce même fichier (l.170, `mitGrund`)
+                      exigent tous un motif ; celui-ci appelait `statusSetzen`
+                      EN DIRECT, avec `grund = null` écrit en toutes lettres.
+                      Il dissout un équipage : le conducteur et les passagers
+                      redeviennent libres, l'économie de km cesse de courir, et
+                      la ligne « Beendet — bleibt dokumentiert » ne dit à
+                      personne POURQUOI.
+
+                      Pas de mot d'irréversibilité : le ↺ « wieder aktivieren »
+                      (même rangée, l.344) ramène la Fahrgemeinschaft. Ce qui
+                      est dû, c'est la question, le nom de l'équipage et le
+                      motif — comme partout ailleurs dans ce fichier.
+                     ============================================================ */}
                   {(f.status === "Bestätigt" || f.status === "Problem") &&
-                    <button className="btn-ghost sm" onClick={async () => {
-                      try { await fahrgemeinschaftenRepository.statusSetzen(f.id, "Beendet", akteur, null);
-                        toast && toast(tt("Beendet — bleibt dokumentiert")); }
-                      catch (e) { toast && toast(e.message, "err"); }
-                    }}>⏹ {tt("beenden")}</button>}
+                    <button className="btn-ghost sm"
+                      title={tt("Die Fahrgemeinschaft löst sich auf — Fahrer und Mitfahrer werden wieder frei")}
+                      onClick={() => mitGrund("Fahrgemeinschaft beenden — warum? (Pflicht)", "Beenden",
+                        async (grund) => {
+                          await fahrgemeinschaftenRepository.statusSetzen(f.id, "Beendet", akteur, grund);
+                          toast && toast(tt("Beendet — bleibt dokumentiert"));
+                        },
+                        { text: `🚗 ${f.baustelle} · ${f.datum} · ${(f.fahrer && f.fahrer.name) || "—"}`
+                            + ` + ${(f.mitfahrer || []).length} 👷`,
+                        details: tt("Fahrer und Mitfahrer werden wieder frei, die Ersparnis dieser Fahrt läuft nicht weiter.") + "\n"
+                            + tt("Rückgängig: ↺ wieder aktivieren — die Regeln 9/10 werden dann neu geprüft.") })}>
+                      ⏹ {tt("beenden")}</button>}
                 </div>
               </div>))}
           </div>

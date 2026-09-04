@@ -28,6 +28,7 @@ import { rechteDienst } from "../../../lib/dienste.js";
 // n°123 : la boîte de la maison — jamais `window.confirm`, invisible en
 // WebView native et incapable de dire ce qu'on perd.
 import { frage } from "../../../lib/frage.js";
+import DatumFeld from "../../../components/DatumFeld.jsx";
 import { nachtragEinreichen } from "../../../lib/befehle.metier.js";
 
 const CODES = FUNKTIONEN.map(fnCode);
@@ -60,7 +61,12 @@ function BudgetBalken({ stand }) {
     <>
       <div className="pj-balken" title={`${euro(stand.verbraucht)} / ${euro(stand.gesamt)}${herkunft}`}>
         <div className={"pj-fuell " + stand.stufe} style={{ width: breite + "%" }} />
-        <span className="pj-balken-t">{pct} % · {tt("Rest")}: {euro(stand.rest)}</span>
+        {/* 04.09.2026, règle (4) de Wilfrid · audit des cadres, point 7 :
+            `.pj-balken` a une hauteur fixe de 22 px et `overflow:hidden`.
+            La FAMILLE 6 donne l'ellipse — une ellipse sans `title` cache
+            le chiffre au lieu de le couper proprement. Le texte entier
+            reste donc lisible au survol, comme `DateiVorschau.jsx:51`. */}
+        <span className="pj-balken-t" title={`${pct} % · ${tt("Rest")}: ${euro(stand.rest)}`}>{pct} % · {tt("Rest")}: {euro(stand.rest)}</span>
       </div>
       {!!stand.nachtrag && (
         <div className="fns">{tt("Rahmen")}: {euro(stand.gesamt)}{herkunft}</div>
@@ -202,6 +208,34 @@ export default function ProjekteBereich({ data, drole, toast }) {
     try { await projekteRepository.aendern(projekt.id, patch, akteur); }
     catch (e) { toast && toast(e.message, "err"); }
   };
+  // ============================================================
+  //  04.09.2026, règle (1) de Wilfrid · audit A1-13 — LE « × » QUI
+  //  DÉPLAÇAIT UN BUDGET SANS UN MOT.
+  //
+  //  Les deux croix de « BAUSTELLEN DES PROJEKTS » appelaient `sollSetzen`
+  //  EN DIRECT : un clic distrait sur une puce large de trois caractères
+  //  retirait une A-Nr ou une Baustelle du Projekt. Ce n'est pas un
+  //  affichage : `projektIst` et `budgetStand` lisent CETTE liste. Le
+  //  chiffre d'affaires et les coûts de la Zuordnung retirée cessent
+  //  aussitôt de compter dans le budget et dans le forecast des Nachträge —
+  //  la jauge saute, et rien ne dit pourquoi.
+  //
+  //  La doctrine du 04.09 nomme « Zuordnung » ; l'acte est très important
+  //  sans être irréversible (on ré-attache d'un clic, juste en dessous) :
+  //  la question est due, le mot d'irréversibilité ne l'est pas.
+  // ============================================================
+  const zuordnungEntfernen = async (was, name, patch) => {
+    const a = await frage({
+      titel: tt("Zuordnung aus dem Projekt entfernen?"),
+      text: `${tt(was)} ${name} — ${projekt.titel || projekt.pnr || projekt.id}`,
+      details: tt("Erlöse und Kosten dieser Zuordnung zählen danach nicht mehr zum Projekt-Budget.") + "\n"
+        + tt("Rückgängig: unten wieder zuordnen — die Baustelle selbst bleibt bestehen."),
+      gefahr: true, okLabel: tt("Zuordnung entfernen"),
+    });
+    if (!a) return;
+    await sollSetzen(patch);
+    toast && toast(tt("Zuordnung entfernt ✓"));
+  };
   /** n°123 — la porte de sortie d'une Maßnahme.
    *
    *  On NOMME le projet et ce qu'il emporte (ses Nachträge), on exige le mot
@@ -216,8 +250,14 @@ export default function ProjekteBereich({ data, drole, toast }) {
     const nomme = projekt.titel || projekt.pnr || projekt.id;
     const a = await frage({
       titel: tt("Projekt wirklich löschen?"), text: nomme, gefahr: true,
+      // 04.09.2026, règle (1) de Wilfrid · audit A2-37 : « le plus proche de
+      // la conformité de toute l'app — il manque littéralement une phrase ».
+      // `projekteRepository.loeschen` n'a pas de Papierkorb (audit §0.3) :
+      // le projet et ses Nachträge ne reviennent pas. La ligne du Verlauf
+      // dit qu'on gardera la TRACE de l'acte, pas la Maßnahme.
       details: `${projektNachtraege.length} ${tt("Nachtrag/Nachträge")} · `
         + `${(projekt.baustellen || []).length} ${tt("zugeordnete Baustelle(n) bleiben bestehen")}\n\n`
+        + tt("Dieser Schritt ist unwiderruflich: das Projekt und seine Nachträge kommen nicht in den Papierkorb.") + "\n"
         + tt("Die Löschung wird im Verlauf protokolliert."),
       wort: tt("LÖSCHEN"), okLabel: tt("OK, löschen"),
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, platzhalter: tt("z. B. Testdaten") },
@@ -243,6 +283,43 @@ export default function ProjekteBereich({ data, drole, toast }) {
     // n°115 : …et le MOTIF part avec. La commande refuse une Ablehnung sans
     // lui ; le message revient par le `catch` et s'affiche tel quel.
     const notiz = (entscheidGrund[n.id] || "").trim();
+    // ============================================================
+    //  04.09.2026 — DÉCISION DE LA SESSION (audit §F) : les décisions non
+    //  destructrices mais IMPORTANTES, prises d'un clic direct avec motif,
+    //  reçoivent aussi la question « Bist du sicher ? ».
+    //
+    //  Ici la porte est celle du Kunde : « genehmigt » fait entrer le montant
+    //  du Nachtrag dans l'Erlös du projet (§9.3 — « Erlös seulement si
+    //  genehmigt »), « abgelehnt » le retire, et « abgerechnet » ferme la
+    //  ligne. Trois boutons `.btn-ghost sm` alignés côte à côte, à la souris
+    //  comme au pouce : la voisine du bouton qu'on visait décide des milliers
+    //  d'euros. On NOMME donc le Nachtrag et son MONTANT avant le geste.
+    //
+    //  Le mot d'irréversibilité n'est dû qu'à « abgerechnet » : c'est le seul
+    //  statut d'où `NACHTRAG_UEBERGANG` (nachtrag.js:145) ne repart nulle
+    //  part. Un refus se retravaille (l.144), un accord s'abrègne encore.
+    //  Le motif n'est PAS redemandé ici — il est déjà saisi dans le champ
+    //  « Grund der Entscheidung » juste au-dessus ; la boîte le RELIT, pour
+    //  qu'on voie partir ce qu'on a écrit, et la commande refuse toujours
+    //  une Ablehnung sans lui (n°115).
+    // ============================================================
+    if (status === "genehmigt" || status === "abgelehnt" || status === "abgerechnet") {
+      const wirkung = status === "genehmigt"
+        ? tt("Der Betrag zählt danach zum Erlös des Projekts — Budget-Rahmen und Rentabilität ändern sich.")
+        : status === "abgelehnt"
+          ? tt("Der Betrag zählt nicht zum Erlös. Ein abgelehnter Nachtrag lässt sich später wieder zur Prüfung geben.")
+          : tt("Dieser Schritt ist endgültig: ein abgerechneter Nachtrag hat keinen weiteren Schritt mehr.");
+      const sicher = await frage({
+        titel: tt("Bist du sicher?"),
+        text: `${n.nr} · ${n.betreff || tt(n.typLabel || n.typ)} — ${euro(n.betrag)}`,
+        details: wirkung + "\n\n"
+          + (notiz ? `${tt("Grund der Entscheidung")}: ${notiz}`
+            : tt("Kein Grund eingetragen — bei einer Ablehnung verlangt ihn die Tür.")),
+        gefahr: status !== "genehmigt",
+        okLabel: tt(AKTION_LABEL[status] || status),
+      });
+      if (!sicher) return;
+    }
     try {
       const { auswirkungen } = await nachtragEinreichen({ nachtrag: n, status, akteur, drole, notiz });
       const erloes = auswirkungen.find((a) => a.was === "erloes");
@@ -294,9 +371,9 @@ export default function ProjekteBereich({ data, drole, toast }) {
             <label>{tt("SAP-Nr. (FWD)")}
               <input className="inp" value={form.sap} onChange={(e) => setForm({ ...form, sap: e.target.value })} /></label>
             <label>{tt("von")}
-              <input className="inp" type="date" value={form.von} onChange={(e) => setForm({ ...form, von: e.target.value })} /></label>
+              <DatumFeld className="inp" value={form.von} onChange={(e) => setForm({ ...form, von: e.target.value })} /></label>
             <label>{tt("bis")}
-              <input className="inp" type="date" value={form.bis} onChange={(e) => setForm({ ...form, bis: e.target.value })} /></label>
+              <DatumFeld className="inp" value={form.bis} onChange={(e) => setForm({ ...form, bis: e.target.value })} /></label>
             <label>{tt("Budget (€, vom Kunden)")}
               <input className="inp" type="number" value={form.budget} onChange={(e) => setForm({ ...form, budget: e.target.value })} /></label>
             <div className="fakt">
@@ -501,10 +578,12 @@ export default function ProjekteBereich({ data, drole, toast }) {
             {projekt.pnr && <span>📋 {projekt.pnr}</span>}
             {(projekt.anrs || []).map((a) => <span key={"a" + a}>{tt("A-Nr")} {a}
               {darfSchreiben && <button className="edp-del no-print" style={{ marginLeft: 4 }}
-                onClick={() => sollSetzen({ anrs: (projekt.anrs || []).filter((x) => x !== a) })}>{tt("×")}</button>}</span>)}
+                onClick={() => zuordnungEntfernen("A-Nr", a,
+                  { anrs: (projekt.anrs || []).filter((x) => x !== a) })}>{tt("×")}</button>}</span>)}
             {(projekt.baustellen || []).map((n) => <span key={"b" + n}>🛠 {n}
               {darfSchreiben && <button className="edp-del no-print" style={{ marginLeft: 4 }}
-                onClick={() => sollSetzen({ baustellen: (projekt.baustellen || []).filter((x) => x !== n) })}>{tt("×")}</button>}</span>)}
+                onClick={() => zuordnungEntfernen("Baustelle", n,
+                  { baustellen: (projekt.baustellen || []).filter((x) => x !== n) })}>{tt("×")}</button>}</span>)}
             {!(projekt.pnr || (projekt.anrs || []).length || (projekt.baustellen || []).length) &&
               <span className="fns">{tt("Noch nichts zugeordnet — unten übernehmen oder von Hand eintragen.")}</span>}
           </div>
@@ -564,10 +643,10 @@ export default function ProjekteBereich({ data, drole, toast }) {
                 juste, et inutilisable.
                ============================================================ */}
             <label>{tt("Zeitraum von")}
-              <input className="inp" type="date" defaultValue={(projekt.zeitraum || {}).von || ""} disabled={!darfSchreiben}
+              <DatumFeld className="inp" defaultValue={(projekt.zeitraum || {}).von || ""} disabled={!darfSchreiben}
                 onBlur={(e) => sollSetzen({ zeitraum: { ...(projekt.zeitraum || {}), von: e.target.value } })} /></label>
             <label>{tt("bis")}
-              <input className="inp" type="date" defaultValue={(projekt.zeitraum || {}).bis || ""} disabled={!darfSchreiben}
+              <DatumFeld className="inp" defaultValue={(projekt.zeitraum || {}).bis || ""} disabled={!darfSchreiben}
                 onBlur={(e) => sollSetzen({ zeitraum: { ...(projekt.zeitraum || {}), bis: e.target.value } })} /></label>
           </div>
           <div className="hint" style={{ marginTop: 8 }}>{tt("Je Funktion: Soll-Stunden und Verkaufspreis. Leerer Preis = Katalog des Kunden.")}</div>
@@ -773,7 +852,12 @@ export default function ProjekteBereich({ data, drole, toast }) {
                 {darfSchreiben && naechste.some((s) => s === "genehmigt" || s === "abgelehnt") && (
                   <label className="fns" style={{ display: "block", marginTop: 6 }}>
                     {tt("Grund der Entscheidung (Pflicht bei Ablehnung)")}
-                    <input type="text" value={entscheidGrund[n.id] || ""}
+                    {/* 04.09.2026, règle (3) de Wilfrid · audit des champs,
+                        territoire 5 : ce champ n'avait AUCUNE className —
+                        ni bordure, ni rayon, ni padding, ni la police de la
+                        maison, à côté de boutons `.btn-ghost`. Le motif d'un
+                        refus qui part au client se tapait dans un champ nu. */}
+                    <input type="text" className="inp" value={entscheidGrund[n.id] || ""}
                       onChange={(e) => setEntscheidGrund((g) => ({ ...g, [n.id]: e.target.value }))} />
                   </label>
                 )}

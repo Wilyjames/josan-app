@@ -92,7 +92,36 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
   const offen = (q.data || []).filter((f) => f.status === "offen");
   const entschieden = (q.data || []).filter((f) => f.status !== "offen");
 
+  // ------------------------------------------------------------
+  //  04.09.2026, ronde des audits · A1-11 / A1-12 — LA DÉCISION ÉTAIT PLUS
+  //  LÉGÈRE QUE SA REPRISE. `zuruecknehmen` (juste dessous) pose une `frage()`
+  //  complète avec motif obligatoire ; le geste qui TRANCHE — celui qui sort un
+  //  homme de ses Schichten, ou qui le laisse dedans malgré un congé accordé —
+  //  partait sur un simple clic. La décision de la session du 04.09 (audit §F)
+  //  range ce couple parmi les décisions importantes prises d'un clic direct :
+  //  « Bist du sicher ? » OUI, mot d'irréversible NON — la reprise existe et
+  //  elle est à trois centimètres. Le motif n'est pas redemandé : il est déjà
+  //  saisi dans le champ à côté (Pflicht au refus, le bouton reste verrouillé
+  //  tant qu'il est vide) — on le RELIT dans la boîte, ce qui est justement
+  //  l'occasion de voir ce qui partira au Mitarbeiter.
+  // ------------------------------------------------------------
   const entscheiden = async (f, status) => {
+    const frei = status === "freigegeben";
+    const motiv = (grund[f.antragId] || "").trim();
+    const stellen = (f.schichten || []).map((s) => s.baustelle).filter(Boolean);
+    const ja = await frage({
+      titel: frei ? tt("Einsatz wirklich freigeben?") : tt("Freigabe wirklich ablehnen?"),
+      gefahr: false,
+      text: `${f.maName || "—"} · ${tagLabel(f.von)} – ${tagLabel(f.bis || f.von)} · `
+        + `${(f.schichten || []).length} ${tt("geplante Schicht(en) betroffen")}`
+        + (stellen.length ? ` · ${stellen.join(", ")}` : ""),
+      details: (frei
+        ? tt("Der Mitarbeiter geht aus diesen Schichten heraus — die Einsatzleitung muss sie neu besetzen. Der Mitarbeiter und die Verwaltung werden benachrichtigt, und der Vorgang steht mit deinem Namen im Verlauf.")
+        : tt("Die geplanten Schichten bleiben stehen: der Mitarbeiter arbeitet trotz genehmigtem Urlaub. Der Mitarbeiter und die Verwaltung werden benachrichtigt, und der Vorgang steht mit deinem Namen im Verlauf."))
+        + (motiv ? `\n\n${tt("Grund")}: ${motiv}` : ""),
+      okLabel: frei ? tt("Ja, freigeben") : tt("Ja, ablehnen"),
+    });
+    if (!ja) return;
     setBusy(f.antragId);
     try {
       // 04.09.2026, ronde ABC — LE RÔLE VOYAGE AUSSI SUR LA DÉCISION. Le
@@ -170,9 +199,14 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
               </div>)}
             {darfEntscheiden ? (
               <div className="fgrid no-print" style={{ marginTop: 6 }}>
-                <input className="inp" placeholder={tt("Grund (bei Ablehnung Pflicht) …")}
-                  value={grund[f.antragId] || ""}
-                  onChange={(e) => setGrund((g) => ({ ...g, [f.antragId]: e.target.value }))} />
+                {/* 04.09.2026, audit des champs — SEUL enfant du `.fgrid` sans
+                    `<label>` (styles.js:3517 en attend un) : le placeholder
+                    faisait l'étiquette et disparaissait à la première frappe.
+                    Un motif de refus se raconte : textarea, trois lignes. */}
+                <label className="lbl">{tt("Grund (bei Ablehnung Pflicht)")}
+                  <textarea className="inp ta" rows={3} placeholder={tt("Warum bleibt die Schicht stehen? …")}
+                    value={grund[f.antragId] || ""}
+                    onChange={(e) => setGrund((g) => ({ ...g, [f.antragId]: e.target.value }))} /></label>
                 <button className="bst-ok" disabled={busy === f.antragId}
                   onClick={() => entscheiden(f, "freigegeben")}>
                   {tt("✓ Freigeben — er geht aus der Schicht")}</button>

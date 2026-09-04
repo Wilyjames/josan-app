@@ -349,7 +349,27 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     const m = (sd.mitarbeiter || []).find((x) => gleicherName(x.name, name));
     return (m && (m.id || m.maId)) || namensSchluessel(name);
   };
-  const freigeben = async (name) => {
+  // ============================================================
+  //  04.09.2026 — RÈGLE (1) DE WILFRID : LA FREIGABE SE DEMANDE (audit A1-1).
+  //
+  //  « Lohn freigeben » partait au premier clic : c'est le geste par lequel
+  //  l'argent d'un homme s'arrête et part en Lohnbuchhaltung. On nomme donc
+  //  l'homme, le mois et le montant AVANT de le faire.
+  //
+  //  PAS de mot d'irréversibilité, et c'est délibéré : `freigabeZuruecknehmen`
+  //  existe juste en dessous (motif obligatoire). La doctrine du 04.09 réserve
+  //  « unwiderruflich » à ce qui ne revient pas — le dire ici serait faux, et
+  //  un avertissement faux use celui qui est vrai ailleurs.
+  // ============================================================
+  const freigeben = async (name, auszahlung = null) => {
+    const ja = await frage({
+      titel: `${tt("Lohn für")} ${name} ${tt("freigeben?")}`,
+      text: `${monthLabel(mk)}${auszahlung == null ? "" : " · " + eur(auszahlung)}`,
+      details: tt("Nach der Freigabe sind Stunden und Sätze dieses Monats für diesen Mitarbeiter gesperrt. Die Freigabe ist der Schritt, mit dem das Geld in die Lohnbuchhaltung geht."),
+      gefahr: true,
+      okLabel: tt("Lohn freigeben"),
+    });
+    if (!ja) return;
     try {
       await lohnRepository.freigeben({ monat: mk, mitarbeiterId: maIdVon(name), name,
         akteur: tt("Lohnbuchhaltung"), drole, schreibRechte });
@@ -562,7 +582,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                     <FragmentRow key={A.name} A={A} offen={!!open[A.name]} kats={katsJeMa.get(namensSchluessel(A.name))}
                       frei={istFreigegeben(freigaben, mk, maIdVon(A.name))}
                       darfFreigeben={darfFreigeben}
-                      onFreigeben={() => freigeben(A.name)}
+                      onFreigeben={() => freigeben(A.name, A.auszahlung)}
                       onFreigabeZurueck={() => freigabeZurueck(A.name)}
                       onToggle={() => setOpen({ ...open, [A.name]: !open[A.name] })} />
                   ))}
@@ -1265,23 +1285,27 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
                     r.aktiv ? "an" : "aus", e.target.checked ? "an" : "aus");
                   setRegel(i, { aktiv: e.target.checked });
                 }} /></td>
-                <td><input className="inp cell" style={{ width: 160 }} value={r.name || ""}
+                {/* 04.09.2026 — RÈGLE (3) / audit-felder R8 : les largeurs de la
+                    maison, en `ch`, à la place de sept nombres en px tous
+                    différents. Sous 390 px la règle `.inp[class*="w-"]` les
+                    ramène à 100 % : plus rien ne déborde de sa cellule. */}
+                <td><input className="inp cell w-kurz" value={r.name || ""}
                   {...spur(`zr|${r.id || i}|name`, "zuschlag_regel_geaendert", { regel: r.name || "—", feld: "name" })}
                   onChange={(e) => setRegel(i, { name: e.target.value })} /></td>
-                <td className="r"><input className="inp cell" style={{ width: 64 }} type="number" value={r.proz ?? ""}
+                <td className="r"><input className="inp cell w-menge" type="number" value={r.proz ?? ""}
                   {...spur(`zr|${r.id || i}|proz`, "zuschlag_regel_geaendert", { regel: r.name || "—", feld: "prozent" })}
                   onChange={(e) => setRegel(i, { proz: +e.target.value })} /> %</td>
                 <td>{r.typ === "nacht" ? tt("Nacht (Zeitfenster)") : r.typ === "feiertag" ? tt("Feiertage") : r.typ === "tag" ? tt("Wochentag(e)") : tt("Immer")}</td>
-                <td className="r">{r.typ === "nacht" ? <input className="inp cell" style={{ width: 64 }} value={r.von || ""}
+                <td className="r">{r.typ === "nacht" ? <input className="inp cell w-zeit num" value={r.von || ""}
                   {...spur(`zr|${r.id || i}|von`, "zuschlag_regel_geaendert", { regel: r.name || "—", feld: "von" })}
                   onChange={(e) => setRegel(i, { von: e.target.value })} /> : "—"}</td>
-                <td className="r">{r.typ === "nacht" ? <input className="inp cell" style={{ width: 64 }} value={r.bis || ""}
+                <td className="r">{r.typ === "nacht" ? <input className="inp cell w-zeit num" value={r.bis || ""}
                   {...spur(`zr|${r.id || i}|bis`, "zuschlag_regel_geaendert", { regel: r.name || "—", feld: "bis" })}
                   onChange={(e) => setRegel(i, { bis: e.target.value })} /> : "—"}</td>
                 {/* Wortlaut 159 ③ : SAISISSABLE — le Steuerberater posera ses
                     propres numéros. La saisie n'est jamais refusée ; si deux
                     règles portent le même numéro, l'écran le NOMME (n°287). */}
-                <td className="r"><input className="inp cell" style={{ width: 78 }} type="number" step="1"
+                <td className="r"><input className="inp cell w-menge" type="number" step="1"
                   value={lohnartFuerRegel(r, i)}
                   {...spur(`zr|${r.id || i}|lohnart`, "zuschlag_regel_geaendert", { regel: r.name || "—", feld: "DATEV-Lohnart" })}
                   onChange={(e) => setRegel(i, { lohnart: e.target.value === "" ? "" : +e.target.value })} />
@@ -1303,10 +1327,10 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
             <thead><tr><th className="r">{tt("ab Std.")}</th><th className="r">{tt("Pause (Min.)")}</th><th /></tr></thead>
             <tbody>{pausen.map((p, i) => (
               <tr key={i}>
-                <td className="r"><input className="inp cell" style={{ width: 72 }} type="number" step="0.5" value={p.h ?? ""}
+                <td className="r"><input className="inp cell w-menge" type="number" step="0.5" value={p.h ?? ""}
                   {...spur(`p|${i}|h`, "pausenregel_geaendert", { stufe: String(i + 1), feld: "ab Std." })}
                   onChange={(e) => setPause(i, "h", e.target.value)} /></td>
-                <td className="r"><input className="inp cell" style={{ width: 72 }} type="number" value={p.min ?? ""}
+                <td className="r"><input className="inp cell w-menge" type="number" value={p.min ?? ""}
                   {...spur(`p|${i}|min`, "pausenregel_geaendert", { stufe: String(i + 1), feld: "Pause (Min.)" })}
                   onChange={(e) => setPause(i, "min", e.target.value)} /></td>
                 <td className="r"><button className="btn ghost sm" onClick={() => {

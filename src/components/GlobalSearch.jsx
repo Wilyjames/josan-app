@@ -57,7 +57,8 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin
         <div className="modal-h"><span className="antrag-ic" style={{ background: C.prim }}>🔎</span>
           <b>{tt("Suche in der ganzen App")}</b>
           <button className="m-x" onClick={onClose}>{tt("×")}</button></div>
-        <input ref={inputRef} className="inp" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={tastatur}
+        {/* 04.09.2026, règle (3) : le placeholder disparaît à la frappe — il ne peut pas être la seule étiquette. */}
+        <input ref={inputRef} className="inp" aria-label={tt("Suche in der ganzen App")} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={tastatur}
           role="combobox" aria-expanded={results.length > 0} aria-activedescendant={results.length ? "gs-opt-" + aktiv : undefined}
           placeholder={tt("Mitarbeiter, Baustelle, Material/QR, Kunde, A-Nr., Rechnung, Antrag …")} />
         {query.length >= MIN_ZEICHEN && !results.length &&
@@ -74,8 +75,10 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin
               onClick={() => waehle(r)}>
               <span style={{ fontSize: "var(--fs-2xl)", marginRight: 8 }}>{r.ic}</span>
               <span style={{ flex: 1, minWidth: 0 }}>
-                <b style={{ display: "block", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.titel}</b>
-                <em className="fns" style={{ fontStyle: "normal", color: C.slate, display: "block", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.art}{r.sub ? " · " + r.sub : ""}</em>
+                {/* 04.09.2026, règle (4) : on tronque — donc on donne le texte entier
+                    au survol et au lecteur d'écran. Le modèle est DateiVorschau.jsx:51. */}
+                <b title={r.titel} style={{ display: "block", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.titel}</b>
+                <em className="fns" title={r.art + (r.sub ? " · " + r.sub : "")} style={{ fontStyle: "normal", color: C.slate, display: "block", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.art}{r.sub ? " · " + r.sub : ""}</em>
               </span>
               {r.view && <span style={{ color: C.slate }}>→</span>}
             </button>

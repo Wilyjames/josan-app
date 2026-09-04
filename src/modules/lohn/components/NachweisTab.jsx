@@ -274,7 +274,9 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche }) {
             </select>
             <label className="fns" title={tt("Kette automatisch: das NEU des Vormonats fließt hierher; eine Hand-Eingabe hat Vorrang; Feld leeren = zurück zur automatischen Kette")}>
               {tt("AZK Vormonat (h)")}{" "}
-              <input className="inp" style={{ width: 90 }} type="number" step="0.5"
+              {/* 04.09 — RÈGLE (3) / R8 : largeur nommée en `ch` au lieu d'un
+                  90 px isolé ; l'alignement à droite vient de R1. */}
+              <input className="inp w-menge" type="number" step="0.5"
                 value={vormTipp != null ? vormTipp : azkVormonat}
                 onChange={(e) => setVormTipp(e.target.value)}
                 onBlur={vormonatUebernehmen}

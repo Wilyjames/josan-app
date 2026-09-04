@@ -150,8 +150,35 @@ describe("A9 · ce que l'ecran tient deja, mesure sur sa source (le reste va a l
     // part sur un simple clic — donc la garde compte les deux formes plutôt que
     // de s'attacher à l'une d'elles. La question de la photo, elle, est
     // vérifiée nommément juste en dessous.
-    const fragen = POSTFACH_SRC.match(/(if \(!|= )await frage\(\{ titel: tt\(/g) || [];
-    expect(fragen.length, "photo, LN, Rechnung, Tankbeleg").toBeGreaterThanOrEqual(4);
+    //
+    // 04.09.2026, RONDE DES AUDITS — TROISIÈME FORME, MÊME GARANTIE, ET ELLE
+    // EST PLUS FORTE. Règle de Wilfrid du 04.09 (13 h 30) : « avant un acte
+    // irréversible ou très important, la boîte demande "Bist du sicher ?" ET
+    // DIT que c'est irréversible ». Les trois retraits qui n'avaient que leur
+    // titre (audit A2-11, A2-12, A2-13) ont reçu texte, détail et okLabel — la
+    // question ne tient donc plus sur une seule ligne et le comptage par
+    // `frage({ titel: tt(` ne la voyait plus. Compter des lignes d'un certain
+    // FORMAT n'a jamais été la promesse : la promesse est qu'AUCUN des quatre
+    // gestes destructeurs ne part sur un simple clic. On la mesure donc
+    // directement, geste par geste, en exigeant que la question précède la
+    // porte — ce qu'un comptage de formes ne prouvait même pas.
+    const GESTE = [
+      ["delFoto", "fotoLoeschen"],
+      ["delLn", "dateiLoeschen"],
+      ["delRechnung", "rechnungRepository.aufheben"],
+      ["delTankbeleg", "tankbelegAufheben"],
+    ];
+    for (const [fn, porte] of GESTE) {
+      const i = POSTFACH_SRC.indexOf(`const ${fn} = async`);
+      expect(i, `le geste ${fn} existe toujours`).toBeGreaterThan(0);
+      const j = POSTFACH_SRC.indexOf("\n  const ", i + 10);
+      const corps = POSTFACH_SRC.slice(i, j > 0 ? j : i + 2600);
+      const q = corps.indexOf("await frage({");
+      const p = corps.indexOf(porte);
+      expect(q, `${fn} agit sans rien demander`).toBeGreaterThan(-1);
+      expect(p, `${fn} n'appelle plus sa porte ${porte}`).toBeGreaterThan(-1);
+      expect(q, `${fn} : la question doit précéder l'acte`).toBeLessThan(p);
+    }
     expect(POSTFACH_SRC).toContain('frage({ titel: tt("Dieses Foto wirklich entfernen?")');
   });
 

@@ -78,7 +78,11 @@ describe("n°124 · aucune fenêtre système dans l'app", () => {
   it("④ la suppression d'un trajet aussi", () => {
     const src = readFileSync(`${RACINE}modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx`, "utf8");
     expect(src).toMatch(/titel: tt\("Fahrt wirklich löschen\?"\)/);
-    expect(src).toMatch(/wort: tt\("LÖSCHEN"\)/);
+    // 04.09.2026 (ronde des audits, regle 1 de Wilfrid) : la Fahrt supprimee va au PAPIERKORB (repository.js
+    // papierkorb / wiederherstellen) — une corbeille demande « Bist du sicher ? » en danger, sans le mot a taper
+    // reserve au definitif (la corbeille etait gardee plus severement que le definitif : c est l inverse qui est juste).
+    expect(src).toMatch(/gefahr: true/);
+    expect(src, "le mot a taper est reserve au definitif").not.toMatch(/titel: tt\("Fahrt wirklich löschen\?"\)[\s\S]{0,600}?wort: tt\("LÖSCHEN"\)/);
   });
 
   it("⑤ le pré-remplissage survit au remplacement — sinon on dégrade", () => {
@@ -89,10 +93,12 @@ describe("n°124 · aucune fenêtre système dans l'app", () => {
     expect(fg, "le Treffpunkt actuel reste proposé").toMatch(/vorgabe: f\.treffpunkt \|\| ""/);
   });
 
-  it("⑥ un motif OPTIONNEL le reste — on ne durcit pas en passant", () => {
-    // La fin d'une Zuordnung n'exigeait pas de motif. Le remplacement ne doit
-    // pas en profiter pour ajouter une contrainte que personne n'a demandée.
+  it("⑥ un motif ne se durcit pas EN PASSANT — mais la fin d une Zuordnung est une decision revisable, et son motif est du (04.09)", () => {
+    // 04.09.2026 (ronde des audits, regle du jour) : la fin d une Zuordnung se ROUVRE (zuordnungWiederOeffnen,
+    // motif Pflicht) — une decision qu on peut defaire porte son motif dans les deux sens, sinon le retour
+    // n a rien a citer. Ce n est pas un durcissement « en passant » : il est demande, date, et cite ici.
     const src = readFileSync(`${RACINE}modules/unterkunft/components/UnterkunftZuordnungen.jsx`, "utf8");
-    expect(src).toMatch(/label: tt\("Grund \(optional\)"\), pflicht: false/);
+    expect(src).toMatch(/label: tt\("Grund \(Pflicht\)"\), pflicht: true \}, okLabel: tt\("Zuordnung beenden"\)/);
+    expect(src, "et le retour porte son motif aussi").toMatch(/okLabel: tt\("Wieder öffnen"\)/);
   });
 });

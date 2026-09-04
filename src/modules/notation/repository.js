@@ -586,7 +586,12 @@ const kv = {
     return { entfernt: 1, bewertung: b };
   },
 
-  async stellungnahmeLoeschen(id) {
+  // 04.09.2026 — `grund` est OPTIONNEL dans la signature et OBLIGATOIRE à
+  // l'écran (règle 1 de Wilfrid : la boîte exige un motif avant d'effacer une
+  // affaire). Il n'est pas gardé ici par une exception : les appelants
+  // techniques d'avant ce jour n'en passent pas, et refuser leur geste
+  // effacerait une trace au lieu d'en ajouter une.
+  async stellungnahmeLoeschen(id, grund = null) {
     const S = norm(await sGet(NOTATION_KEY, null));
     // Qui était nommé — À LIRE AVANT la suppression, sinon il ne reste
     // personne à qui reprendre la parole.
@@ -606,6 +611,7 @@ const kv = {
     // qu'elle portait : deux notes bougent d'un coup. C'est l'acte qu'on relit
     // le plus tard, quand plus personne ne se souvient — il se nomme (n°129).
     await spure({ aktion: "stellungnahme_geloescht", ref: id,
+      grund: clean(grund) || null,
       vorher: alt ? (alt.status || alt.titel || null) : null, nachher: null,
       details: alt ? { titel: alt.titel || null, status: alt.status || null,
         verursacher: alt.verursacher || [],
@@ -632,7 +638,7 @@ const _notationRepositoryRoh = {
   async stellungnahmeStatus(a) { return kv.stellungnahmeStatus(a); },
   async schuldEntscheiden(a) { return kv.schuldEntscheiden(a); },
   async bewertungLoeschen(a) { return kv.bewertungLoeschen(a); },
-  async stellungnahmeLoeschen(id) { return kv.stellungnahmeLoeschen(id); },
+  async stellungnahmeLoeschen(id, grund) { return kv.stellungnahmeLoeschen(id, grund); },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.

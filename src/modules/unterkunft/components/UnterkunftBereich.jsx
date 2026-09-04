@@ -26,6 +26,14 @@ import UnterkunftVertraege from "./UnterkunftVertraege.jsx";
 export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   baustellenAdr = {}, weeks = [], toast, akteur = "Verwaltung", drole = "verwaltung" }) {
   const [seg, setSeg] = useState("uebersicht");
+  // ============================================================
+  //  04.09.2026 · RÈGLE (2) DE WILFRID, audit C-10 — LA PORTE DES ALERTES.
+  //  L'Übersicht nomme des maisons et des montants ; le cockpit est le seul
+  //  qui sache où elles vivent. Il ouvre l'onglet « Unterkünfte » ET dit
+  //  LAQUELLE — sans le second, on retombe sur une liste à parcourir.
+  // ============================================================
+  const [fokusHaus, setFokusHaus] = useState(null);
+  const oeffneHaus = (id) => { setFokusHaus(id); setSeg("haeuser"); };
 
   // Les cinq clés du module — invalidées ensemble par le préfixe "unterkunft".
   const qU = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() });
@@ -77,7 +85,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
     <div className="kf-lt stk">
       <div className="seg2 wide no-print" style={{ marginBottom: 12 }}>
         <button className={seg === "uebersicht" ? "on" : ""} onClick={() => setSeg("uebersicht")}>📊 {tt("Übersicht")}</button>
-        <button className={seg === "haeuser" ? "on" : ""} onClick={() => setSeg("haeuser")}>🏠 {tt("Unterkünfte")}</button>
+        <button className={seg === "haeuser" ? "on" : ""} onClick={() => { setFokusHaus(null); setSeg("haeuser"); }}>🏠 {tt("Unterkünfte")}</button>
         <button className={seg === "zuordnungen" ? "on" : ""} onClick={() => setSeg("zuordnungen")}>🏗 {tt("Baustellen")}</button>
         <button className={seg === "vertraege" ? "on" : ""} onClick={() => setSeg("vertraege")}>📄 {tt("Verträge & Zahlungen")}</button>
       </div>
@@ -90,12 +98,14 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
           // requête en erreur ne charge plus non plus, et rendrait un balayage
           // sur du vide. `regeln` en fait partie — `vertragWarnTage` décide la
           // fenêtre d'alarme, donc la liste même que le retrait compare.
-          geladen={qU.isSuccess && qV.isSuccess && qZa.isSuccess && qR.isSuccess} />}
+          geladen={qU.isSuccess && qV.isSuccess && qZa.isSuccess && qR.isSuccess}
+          oeffneHaus={oeffneHaus} />}
       {seg === "haeuser" &&
         <UnterkunftHaeuser unterkuenfte={unterkuenfte} zuordnungen={zuordnungen} vertraege={vertraege}
           zahlungen={zahlungen}
           mitarbeiter={mitarbeiter} baustellen={baustellen} baustellenAdr={baustellenAdr}
-          toast={toast} akteur={akteur} drole={drole} />}
+          toast={toast} akteur={akteur} drole={drole}
+          fokusHaus={fokusHaus} fokusLoeschen={() => setFokusHaus(null)} />}
       {seg === "zuordnungen" &&
         <UnterkunftZuordnungen unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}
           baustellen={baustellen} baustellenAdr={baustellenAdr} planEintraege={planEintraege}

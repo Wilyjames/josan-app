@@ -510,17 +510,26 @@ const _rueckRepositoryRoh = {
     return { rueck: { ...rueck, st: "validiert", entschieden_am: ts }, angewendet, uebersprungen };
   },
 
-  /** Refus Einsatzleiter : le retour est rejeté, rien n'est appliqué (tracé). */
-  async verwerfen({ id, entschiedenVon }) {
+  /** Refus Einsatzleiter : le retour est rejeté, rien n'est appliqué (tracé).
+   *
+   *  04.09.2026 (règle de Wilfrid, audit A1-20) — l'écran demande désormais un
+   *  MOTIF avant de jeter la réponse d'un Mitarbeiter. Il se garde sur le
+   *  retour et part au Verlauf : sans lui, le registre dirait « verworfen »
+   *  sans que personne puisse dire pourquoi la parole du MA n'a pas été
+   *  retenue. Le paramètre est facultatif — les appels d'avant ce jour
+   *  continuent de fonctionner et écrivent simplement `null`. */
+  async verwerfen({ id, entschiedenVon, grund = null }) {
     const all = await sGet(RUECK_KEY, []);
     const alt = (all || []).find((r) => r.id === id && r.st === "offen");
     const ts = new Date().toISOString();
     await sSet(RUECK_KEY, (all || []).map((r) => r.id === id && r.st === "offen"
-      ? { ...r, st: "verworfen", entschieden_von: entschiedenVon || "", entschieden_am: ts }
+      ? { ...r, st: "verworfen", entschieden_von: entschiedenVon || "", entschieden_am: ts,
+          entscheid_grund: (grund && String(grund).trim()) || null }
       : r));
     if (alt)
       await spure({ aktion: "whatsapp_rueckmeldung_verworfen", akteur: entschiedenVon || null,
         vorher: "offen", nachher: "verworfen",
+        grund: (grund && String(grund).trim()) || null,
         ref: { tag: alt.tag, name: alt.name, rueckId: id } });
   },
 

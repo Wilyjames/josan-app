@@ -12,6 +12,9 @@ import { monthKey, monthLabel, berlinZeit } from "../../../lib/dates.js";
 // une liste recopiée : même service et même domaine qu'au Monatsabschluss, car
 // c'est ce mois-là que la Freigabe débloque.
 import { rechteDienst } from "../../../lib/dienste.js";
+// 04.09.2026 — RÈGLE (1) DE WILFRID : « für Lohn freigeben » débloque la
+// clôture du mois entier et partait au premier clic (audit A1-3, § E point 2).
+import { frage } from "../../../lib/frage.js";
 import {
   lohnKlaerungRepository, LOHN_KLAERUNG_QK, LOHN_KLAERUNG_STATUS,
   offeneFaelle, klaerungsKandidaten,
@@ -136,7 +139,9 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
               <label>{tt("Schicht/Baustelle (optional)")}
                 <input className="inp" value={fSchicht} onChange={(e) => setFSchicht(e.target.value)} /></label>
               <label className="f2">{tt("Grund — warum ist der Fall unklar?")}
-                <input className="inp" value={fGrund} onChange={(e) => setFGrund(e.target.value)} /></label>
+                {/* 04.09 — RÈGLE (3) : un motif est un texte, pas une ligne. */}
+                <textarea className="inp ta" rows={3} value={fGrund}
+                  onChange={(e) => setFGrund(e.target.value)} /></label>
               <div className="fakt">
                 <button className="btn-mini" onClick={() => anlegen({ name: fName, schicht: fSchicht, grund: fGrund })}>
                   ⚖ {tt("Fall anlegen")}</button>
@@ -209,8 +214,23 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                         </>
                       : <button className="btn-mini" onClick={() => { setEntschFuer(f.id); setEntschTxt(""); }}>
                           ✔ {tt("geklärt …")}</button>)}
+                  {/* 04.09.2026 — RÈGLE (1) : ON DEMANDE AVANT DE LIBÉRER (A1-3).
+                      Ce bouton est le dernier verrou entre un cas litigieux et
+                      la paie : tant qu'il n'est pas poussé, le mois ne se ferme
+                      pas. Il partait au premier clic. Pas de mot
+                      d'irréversibilité — la Klärung se rouvre (bouton
+                      « zurücknehmen » plus bas) — mais la question, elle, est
+                      obligatoire. Sans `eingabe`, `frage()` rend un BOOLÉEN. */}
                   {f.status === "geklärt" &&
                     <button className="btn-mini" onClick={async () => {
+                      const ja = await frage({
+                        titel: tt("Diesen Fall für den Lohn freigeben?"),
+                        text: `${f.name} · ${f.grund || "—"}`,
+                        details: tt("Der Fall zählt danach als geklärt und blockiert den Monatsabschluss nicht mehr. Die Stunden dieser Schicht gehen so in den Lohn."),
+                        gefahr: true,
+                        okLabel: tt("für Lohn freigeben"),
+                      });
+                      if (!ja) return;
                       try { await lohnKlaerungRepository.freigeben(f.id, akteur);
                         toast && toast(tt("für Lohn freigegeben ✓"));
                       } catch (e) { toast && toast(tt(e.message), "err"); }
@@ -228,9 +248,13 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                     <button className="linkbtn" onClick={() => { setVerwerfFuer(f.id); setVerwerfTxt(""); }}>
                       ✕ {tt("Fall verwerfen")}</button>}
                   {verwerfFuer === f.id && <>
-                    <input className="inp" style={{ flex: 1, minWidth: 220 }} value={verwerfTxt}
-                      placeholder={tt("Warum wird der Fall verworfen? (Pflicht)")}
-                      onChange={(e) => setVerwerfTxt(e.target.value)} />
+                    {/* 04.09 — RÈGLE (3) : étiquette VISIBLE (un placeholder
+                        disparaît à la frappe) et trois lignes pour un motif. */}
+                    <label className="lbl grow" style={{ minWidth: 0 }}>
+                      {tt("Warum wird der Fall verworfen? (Pflicht)")}
+                      <textarea className="inp ta" rows={3} value={verwerfTxt}
+                        onChange={(e) => setVerwerfTxt(e.target.value)} />
+                    </label>
                     <button className="btn-mini" disabled={!verwerfTxt.trim()} onClick={async () => {
                       try {
                         await lohnKlaerungRepository.fallVerwerfen(f.id, verwerfTxt, akteur,
@@ -271,9 +295,12 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                     ? <button className="linkbtn" onClick={() => { setZurueckFuer(f.id); setZurueckTxt(""); }}>
                         ↩ {tt("Entscheidung zurücknehmen")}</button>
                     : <>
-                        <input className="inp" style={{ flex: 1, minWidth: 220 }} value={zurueckTxt}
-                          placeholder={tt("Grund (Pflicht)")}
-                          onChange={(e) => setZurueckTxt(e.target.value)} />
+                        {/* 04.09 — RÈGLE (3) : label + trois lignes. */}
+                        <label className="lbl grow" style={{ minWidth: 0 }}>
+                          {tt("Grund (Pflicht)")}
+                          <textarea className="inp ta" rows={3} value={zurueckTxt}
+                            onChange={(e) => setZurueckTxt(e.target.value)} />
+                        </label>
                         <button className="btn-mini" disabled={!zurueckTxt.trim()} onClick={async () => {
                           try {
                             await lohnKlaerungRepository.freigabeZuruecknehmen(

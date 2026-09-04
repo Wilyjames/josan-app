@@ -13,7 +13,10 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { isoDay, dateLabel } from "../../../lib/dates.js";
-import { clean } from "../../../lib/format.js";
+import { clean, euro } from "../../../lib/format.js";
+// 04.09.2026 (14 h 25/14 h 30) — la boite de la maison : le Teamleiter LIT les
+// rapports des Abteilungen exactement comme la GF les lit.
+import { frage } from "../../../lib/frage.js";
 import { problemSchichten } from "../../../lib/woche.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 // 03.09.2026 — Q7 bis : l'acteur de session, pour NOMMER qui tranche un Ziel.
@@ -33,10 +36,15 @@ import {
   zielStatusInfo, zieleDerPeriode, zielFortschritt, eskalationen,
   // 04.09.2026 - R6 : qui defait quoi (« le decideur ou plus haut »).
   darfOrganisationZuruecknehmen,
+  // 04.09.2026 (14 h 25) - Wilfrid : un Bericht remonte « au Teamleiter, a la
+  // Geschaeftsfuehrung ou a l Admin ». Il les LIT donc ici, dans son cockpit :
+  // l ecran `berichte` n appartient qu a la GF et a l Admin (roles.js).
+  berichteVon, letzteBerichte, archivierteBerichte, klickbar,
 } from "../logic.js";
 import { todosKalender, monatVerschieben } from "../../todo/logic.js";
 import DateiLink from "../../kraftstoff/components/DateiLink.jsx";
 import Kalender from "../../todo/components/Kalender.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx";
 import { aufgabeLoeschenMitFrage } from "../../todo/components/TodoEcke.jsx";
 
 const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
@@ -79,7 +87,138 @@ function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen }) {
 // ============================================================
 //  ① Koordination-Cockpit
 // ============================================================
-function KoordCockpit({ ko, kz, istErreichbar, goto }) {
+// ============================================================
+//  04.09.2026 (14 h 25) · WILFRID — « le Bericht d'une Abteilung remonte au
+//  TEAMLEITER, à la Geschäftsführung ou à l'Admin ».
+//
+//  CE QUI ÉTAIT MESURÉ. `TodoEcke` (le coin todo de chaque profil) remonte
+//  bien la Lage — `ko.berichtSpeichern({ abteilung: drole, … })` — et un SEUL
+//  écran la relisait : `GfCockpit > Berichte`, que la matrice réserve à la GF
+//  et à l'Administrator (`DISPO_ALLOW`, roles.js : `berichte` n'est ni dans
+//  `teamleiter` ni ailleurs). Le Teamleiter — celui dont le métier ENTIER est
+//  de coordonner et de surveiller — était donc nommé destinataire et n'avait
+//  aucune porte pour lire ce qu'on lui adressait.
+//
+//  Le rapport entre ici, dans SON cockpit (`koord`), avec la même lecture que
+//  la GF : la boîte de la maison, texte entier + Kennzahlen. C'est aussi
+//  l'écran vers lequel pointe sa cloche (`BERICHT_ZIEL.teamleiter`, logic.js).
+//
+//  CE QU'IL N'A PAS, ET POURQUOI : le 🗑. La suppression est irréversible et
+//  emporte la série statistique d'une Abteilung ; elle reste à la GF et à
+//  l'Administrator, sur leur écran. Le Teamleiter LIT et RANGE (🗂 Archivieren,
+//  réversible, avec retour motivé) — `darfBerichtArchivieren` le nomme.
+// ============================================================
+function BerichteBlock({ ko, toast, akteur }) {
+  const [alle, setAlle] = useState(false);
+  const [archivOffen, setArchivOffen] = useState(false);
+  const liste = useMemo(() => berichteVon(ko.berichte), [ko.berichte]);
+  const letzte = useMemo(() => letzteBerichte(ko.berichte), [ko.berichte]);
+  const archiv = useMemo(() => archivierteBerichte(ko.berichte), [ko.berichte]);
+
+  // La MÊME boîte de lecture que `GfCockpit > Berichte` (construite ce matin,
+  // 13 h 20) : texte entier, jamais tronqué, et une ligne par Kennzahl —
+  // certains rapports n'ont QUE des chiffres. `okLabel` obligatoire (n145).
+  const lesenText = (b) => {
+    const roh = b.text == null ? "" : String(b.text).trim();
+    const zeilen = b.kennzahlen
+      ? Object.entries(b.kennzahlen).map(([kk, vv]) => `${kk} : ${typeof vv === "number" && vv > 100 ? euro(vv) : String(vv)}`)
+      : [];
+    const kopf = roh || tt("Dieser Bericht hat keinen Text — nur Kennzahlen.");
+    return zeilen.length ? `${kopf}\n\n${zeilen.join("\n")}` : kopf;
+  };
+  const lesen = (b) => frage({
+    titel: b.titel || tt("Bericht"),
+    text: `${rolleLabel(b.abteilung)} · ${tagLbl(b.datum)}`,
+    details: lesenText(b),
+    okLabel: tt("Schließen"),
+  });
+  const archivieren = async (b) => {
+    try {
+      await ko.berichtArchivieren({ id: b.id, rolle: akteur });
+      toast && toast("✓ " + tt("Bericht archiviert"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+  const wiederherstellen = async (b) => {
+    const a = await frage({
+      titel: tt("Bericht wiederherstellen?"),
+      text: b.titel,
+      details: tt("Bitte den Grund angeben — er steht im Verlauf."),
+      eingabe: { label: tt("Grund"), pflicht: true, mehrzeilig: true },
+      okLabel: tt("Wiederherstellen"),
+    });
+    if (!a || !a.ok || !String(a.text || "").trim()) return;
+    try {
+      await ko.berichtWiederherstellen({ id: b.id, grund: a.text, rolle: akteur });
+      toast && toast("✓ " + tt("Bericht wiederhergestellt"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+
+  const zeigen = alle ? liste : [...letzte.values()];
+  return (<>
+    <section className="sec">
+      <div className="sec-h"><span className="sec-n">📥</span>
+        <span className="sec-t">{tt("BERICHTE DER ABTEILUNGEN")} ({liste.length})</span>
+        <span className="grow" />
+        <button className="btn-ghost sm no-print" onClick={() => setAlle((o) => !o)}>
+          {alle ? tt("Nur die letzten") : tt("Alle Berichte")}</button>
+      </div>
+      <div className="sec-b">
+        <div className="hint">{tt("Jede Abteilung meldet ihre Lage hoch — hier laufen alle Berichte zusammen.")}</div>
+        {!zeigen.length && <div className="hint">{tt("Keine Berichte.")}</div>}
+        <div className="kf-liste" style={{ marginTop: 8 }}>
+          {/* Wilfrid, 14 h 30 : « le Bericht doit être ouvrable et cliquable » —
+              la LIGNE ENTIÈRE ouvre la lecture, souris et clavier. Chaque bouton
+              stoppe la propagation, sinon la boîte s'ouvrirait deux fois. */}
+          {zeigen.map((b) => (
+            <div key={b.id} className="kf-item klickbar" {...klickbar(() => lesen(b))}>
+              <div className="kf-item-h">
+                <b className="kf-item-t">📄 {b.titel}</b>
+                <span className="grow" />
+                <span className="kf-chip grau">{rolleLabel(b.abteilung)}</span>
+                <span className="kf-chip blau">{tagLbl(b.datum)}</span>
+              </div>
+              {b.text && <div className="kf-item-g">{b.text}</div>}
+              <div className="kf-lt-akt no-print">
+                <button className="linkbtn" onClick={(e) => { e.stopPropagation(); lesen(b); }}>📖 {tt("Lesen")}</button>
+                <button className="linkbtn" onClick={(e) => { e.stopPropagation(); archivieren(b); }}>🗂 {tt("Archivieren")}</button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section className="sec">
+      <div className="sec-h"><span className="sec-n">🗂</span>
+        <span className="sec-t">{tt("ARCHIV")} ({archiv.length})</span>
+        <span className="grow" />
+        <button className="btn-ghost sm no-print" onClick={() => setArchivOffen((o) => !o)}>
+          {archivOffen ? "▾ " + tt("Zuklappen") : "▸ " + tt("Aufklappen")}</button>
+      </div>
+      {archivOffen && <div className="sec-b">
+        {!archiv.length && <div className="hint">{tt("Kein archivierter Bericht.")}</div>}
+        <div className="kf-liste">
+          {archiv.map((b) => (
+            <div key={b.id} className="kf-item klickbar" {...klickbar(() => lesen(b))}>
+              <div className="kf-item-h">
+                <b className="kf-item-t">🗂 {b.titel}</b>
+                <span className="grow" />
+                <span className="kf-chip grau">{rolleLabel(b.abteilung)}</span>
+                <span className="kf-chip grau">{tagLbl(b.datum)}</span>
+              </div>
+              <div className="kf-lt-akt no-print">
+                <button className="linkbtn" onClick={(e) => { e.stopPropagation(); lesen(b); }}>📖 {tt("Lesen")}</button>
+                <button className="linkbtn" onClick={(e) => { e.stopPropagation(); wiederherstellen(b); }}>↩ {tt("Wiederherstellen")}</button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>}
+    </section>
+  </>);
+}
+
+function KoordCockpit({ ko, kz, istErreichbar, goto, toast, akteur }) {
   const zTag = zielFortschritt(zieleDerPeriode(ko.ziele, "tag", new Date().toISOString()));
   const zWoche = zielFortschritt(zieleDerPeriode(ko.ziele, "woche", new Date().toISOString()));
   const tz = todoZusammenfassung(ko.todos);
@@ -136,6 +275,10 @@ function KoordCockpit({ ko, kz, istErreichbar, goto }) {
           </div>
         </div>
       </section>
+
+      {/* 04.09.2026 (14 h 25) — les rapports que les Abteilungen lui
+          remontent : c'est l'écran vers lequel pointe sa cloche. */}
+      <BerichteBlock ko={ko} toast={toast} akteur={akteur} />
     </div>
   );
 }
@@ -178,7 +321,7 @@ function AufgabeFormular({ start, onSave, onClose, akteur }) {
             {TODO_PRIO.map((p) => <option key={p} value={p}>{tt(prioInfo(p).label)}</option>)}
           </select></label>
         <label className="lbl">{tt("Deadline")}
-          <input className="inp" type="date" value={f.deadline || ""} onChange={(e) => patch({ deadline: e.target.value })} /></label>
+          <DatumFeld className="inp" value={f.deadline || ""} onChange={(e) => patch({ deadline: e.target.value })} /></label>
         <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Titel")} *
           <input className="inp" value={f.titel} onChange={(e) => patch({ titel: e.target.value })} /></label>
         <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Beschreibung")}
@@ -221,7 +364,18 @@ function AufgabeZeile({ t, ko, toast, akteur }) {
   // 04.09.2026 — R6 : le motif de la levée d'Endabnahme, saisi avant le geste.
   const [pruefungOffen, setPruefungOffen] = useState(false);
   const [pruefGrund, setPruefGrund] = useState("");
+  // 04.09.2026 — RÈGLE (1) DE WILFRID (audit A1-23). Lever une Endabnahme
+  // DÉFAIT une décision déjà tranchée : le validateur avait dit « geprüft ».
+  // Le motif était devant le geste, la QUESTION manquait. Décision révisable
+  // (elle se repose) → pas de mot d'irréversible.
   const pruefungAufheben = async () => {
+    if (!await frage({
+      titel: tt("Endabnahme dieser Aufgabe aufheben?"),
+      text: t.titel || "",
+      details: tt("Die Aufgabe gilt danach wieder als nicht geprüft. Der Grund wird mit dem Schritt festgehalten."),
+      gefahr: true,
+      okLabel: tt("Ja, Prüfung aufheben"),
+    })) return;
     try {
       await ko.todoPruefungAufheben({ id: t.id, wer: akteur, grund: pruefGrund });
       setPruefungOffen(false); setPruefGrund("");
@@ -294,7 +448,20 @@ function AufgabeZeile({ t, ko, toast, akteur }) {
           <button className="btn-ghost sm" onClick={() => setStatus("offen")}>↺ {tt("Wieder öffnen")}</button>
         </>}
         {t.status !== "storniert" && t.status !== "geprueft" &&
-          <button className="btn-ghost sm" onClick={() => setStatus("storniert")}>✕ {tt("Stornieren")}</button>}
+          <button className="btn-ghost sm" onClick={async () => {
+            // 04.09.2026 — RÈGLE (1) DE WILFRID (audit A1-21). « Rien du tout,
+            // et aucun bouton de cet écran ne ramène depuis `storniert` :
+            // statut sans issue. » L'irréversible est ici une vérité D'ÉCRAN,
+            // pas de base — la boîte doit le dire tel quel, sans promettre plus.
+            if (!await frage({
+              titel: tt("Aufgabe stornieren?"),
+              text: t.titel || "",
+              details: tt("Eine stornierte Aufgabe kann auf diesem Bildschirm nicht wieder geöffnet werden."),
+              gefahr: true,
+              okLabel: tt("Ja, stornieren"),
+            })) return;
+            setStatus("storniert");
+          }}>✕ {tt("Stornieren")}</button>}
         {/* 04.09.2026 — R6 · LE VALIDATEUR RÉCUPÈRE SON GESTE DE RETOUR.
             (audit ENTSCHEIDUNGEN-OHNE-RUECKWEG l.169/l.285 : « AUCUN retour
             pour le validateur — les cinq gardes ci-dessus excluent toutes
@@ -303,7 +470,11 @@ function AufgabeZeile({ t, ko, toast, akteur }) {
             Le motif est devant le geste, comme partout où l'on défait. */}
         {t.status === "geprueft" && (pruefungOffen
           ? <>
-            <input className="inp sm" style={{ maxWidth: 180 }} placeholder={tt("Begründung")}
+            {/* 04.09.2026 — AUDIT DES CHAMPS, fautes (b) + (e). `maxWidth:180`
+                plafonnait un motif à ~15 caractères visibles ; et le
+                placeholder, seule étiquette, disparaît à la frappe. Le modèle
+                du territoire est notation/StellungnahmeBereich:258. */}
+            <input className="inp sm w-text" aria-label={tt("Begründung")} placeholder={tt("Begründung")}
               value={pruefGrund} onChange={(e) => setPruefGrund(e.target.value)} />
             <button className="btn-ghost sm" disabled={!pruefGrund.trim()}
               onClick={() => pruefungAufheben()}>↺ {tt("Prüfung")}</button>
@@ -424,10 +595,10 @@ function AlleAufgaben({ ko, toast, akteur }) {
             </select>
             <input className="inp" style={{ maxWidth: 160 }} placeholder={tt("Mitarbeiter …")}
               value={fPerson} onChange={(e) => setFPerson(e.target.value)} />
-            <label className="fns">{tt("Frist")} <input className="inp" type="date" value={fFristVon}
-              onChange={(e) => setFFristVon(e.target.value)} /> – <input className="inp" type="date"
+            <label className="fns">{tt("Frist")} <DatumFeld className="inp" value={fFristVon}
+              onChange={(e) => setFFristVon(e.target.value)} /> – <DatumFeld className="inp"
               value={fFristBis} onChange={(e) => setFFristBis(e.target.value)} /></label>
-            <label className="fns">{tt("erstellt ab")} <input className="inp" type="date" value={fVon}
+            <label className="fns">{tt("erstellt ab")} <DatumFeld className="inp" value={fVon}
               onChange={(e) => setFVon(e.target.value)} /></label>
           </div>
           {ansicht === "kalender" &&
@@ -506,7 +677,23 @@ function ZielBlock({ titel, ziele, p, setStatus, loeschen }) {
                   {z.status !== "erreicht" && <button className="btn-ghost sm" onClick={() => setStatus(z.id, "erreicht")}>✓ {tt("erreicht")}</button>}
                   {z.status !== "verfehlt" && <button className="btn-ghost sm" onClick={() => setStatus(z.id, "verfehlt")}>✗ {tt("verfehlt")}</button>}
                   {z.status !== "offen" && <button className="btn-ghost sm" onClick={() => setStatus(z.id, "offen")}>↺ {tt("offen")}</button>}
-                  <button className="linkbtn" onClick={() => loeschen(z.id)}>🗑</button>
+                  {/* 04.09.2026 — RÈGLE (1) DE WILFRID (audit A1-22 : « Rien du
+                      tout »). Un Ziel est l'objectif du jour ou de la semaine
+                      d'un service : il disparaît définitivement, et avec lui la
+                      trace de ce qui avait été visé. Le patron est celui du 🗑
+                      des Aufgaben (todo/TodoEcke.jsx:210), déjà utilisé dans ce
+                      fichier l.510 — même geste, même question. */}
+                  <button className="linkbtn" title={tt("Löschen")}
+                    onClick={async () => {
+                      if (!await frage({
+                        titel: tt("Ziel löschen?"),
+                        text: z.titel || "",
+                        details: tt("Das Ziel wird endgültig entfernt — auch das, was daran schon erreicht war."),
+                        gefahr: true,
+                        okLabel: tt("OK, löschen"),
+                      })) return;
+                      loeschen(z.id);
+                    }}>🗑</button>
                 </div>
               </div>
             );
@@ -563,7 +750,7 @@ function ZieleTab({ ko, toast }) {
                     <option value="tag">{tt("Tag")}</option><option value="woche">{tt("Woche")}</option>
                   </select></label>
                 <label className="lbl">{tt("Datum")} *
-                  <input className="inp" type="date" value={form.datum} onChange={(e) => setForm({ ...form, datum: e.target.value })} /></label>
+                  <DatumFeld className="inp" value={form.datum} onChange={(e) => setForm({ ...form, datum: e.target.value })} /></label>
                 <label className="lbl">{tt("Abteilung (optional)")}
                   <select className="inp" value={form.rolle} onChange={(e) => setForm({ ...form, rolle: e.target.value })}>
                     <option value="">{tt("— alle —")}</option>
@@ -610,10 +797,24 @@ export function OrganisationRuecknahme({ todo, akteur, onZurueck }) {
   }
   return (
     <div className="kf-lt-akt no-print">
-      <input className="inp sm" style={{ maxWidth: 200 }} placeholder={tt("Begründung")}
+      {/* 04.09.2026 — AUDIT DES CHAMPS, fautes (b) + (e) : idem l.449. */}
+      <input className="inp sm w-text" aria-label={tt("Begründung")} placeholder={tt("Begründung")}
         value={grund} onChange={(e) => setGrund(e.target.value)} />
+      {/* 04.09.2026 — RÈGLE (1) DE WILFRID (audit A1-24). Le bouton était déjà
+          verrouillé tant que le motif manquait (§D le cite en exemple), mais
+          il DÉFAIT une acceptation déjà tranchée sans rien demander. Décision
+          révisable → la question, pas le mot d'irréversible. */}
       <button className="btn-ghost sm" disabled={!grund.trim()}
-        onClick={async () => { await onZurueck(todo.id, grund); setOffen(false); setGrund(""); }}>
+        onClick={async () => {
+          if (!await frage({
+            titel: tt("Übernahme der Organisation zurücknehmen?"),
+            text: (todo && todo.titel) || "",
+            details: tt("Die Aufgabe gilt danach wieder als nicht übernommen. Der/die Auftraggeber:in wird mit dem Grund benachrichtigt."),
+            gefahr: true,
+            okLabel: tt("Ja, Übernahme zurücknehmen"),
+          })) return;
+          await onZurueck(todo.id, grund); setOffen(false); setGrund("");
+        }}>
         ↺ {tt("Zurücknehmen")}</button>
       <button className="linkbtn" onClick={() => setOffen(false)}>{tt("Abbrechen")}</button>
     </div>
@@ -733,6 +934,6 @@ export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", 
     case "ziele":        return <ZieleTab ko={ko} toast={toast} />;
     case "ueberwachung": return <UeberwachungTab ko={ko} toast={toast} akteur={akteur} />;
     case "koord":
-    default:             return <KoordCockpit ko={ko} kz={kz} istErreichbar={istErreichbar} goto={goto} />;
+    default:             return <KoordCockpit ko={ko} kz={kz} istErreichbar={istErreichbar} goto={goto} toast={toast} akteur={akteur} />;
   }
 }

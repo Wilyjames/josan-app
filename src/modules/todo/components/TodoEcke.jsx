@@ -28,6 +28,7 @@ import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
 import { belegFehlt } from "../../kraftstoff/logic.js";
 import { laeuftAbListe } from "../../verwaltung/logic.js";
 import { lnManagementListe, arbeitsliste } from "../../ln/management.js";
+import DatumFeld from "../../../components/DatumFeld.jsx";
 import {
   TODO_PRIO, statusInfo, quelleInfo, prioInfo, istUeberfaellig,
   todoZusammenfassung, todosSortiert, selbstTodo,
@@ -266,7 +267,7 @@ function AufgabeKarte({ t, td, wer, toast }) {
       {zugewiesen && t.organisationStatus !== "akzeptiert" && (t.status === "offen" || t.status === "in_arbeit") &&
         <div className="td-org no-print">
           <span className="fns">{t.organisationStatus === "vorgeschlagen" ? tt("Organisation aktualisieren") : tt("Organisation vorschlagen")}:</span>
-          <input className="inp" type="date" value={orgDeadline} onChange={(e) => setOrgDeadline(e.target.value)} />
+          <DatumFeld className="inp" value={orgDeadline} onChange={(e) => setOrgDeadline(e.target.value)} />
           <button className="btn-ghost sm" onClick={() => wrap(
             () => td.todoOrganisation({ id: t.id, organisationDeadline: orgDeadline ? new Date(orgDeadline).toISOString() : null }),
             "Organisation vorgeschlagen — Auftraggeber:in benachrichtigt")}>
@@ -316,7 +317,7 @@ function SelbstFormular({ onSave, onClose }) {
             {TODO_PRIO.map((p) => <option key={p} value={p}>{tt(prioInfo(p).label)}</option>)}
           </select></label>
         <label className="lbl">{tt("Deadline")}
-          <input className="inp" type="date" value={f.deadline} onChange={(e) => patch({ deadline: e.target.value })} /></label>
+          <DatumFeld className="inp" value={f.deadline} onChange={(e) => patch({ deadline: e.target.value })} /></label>
         <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Titel")} *
           <input className="inp" value={f.titel} onChange={(e) => patch({ titel: e.target.value })} /></label>
         <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Beschreibung")}

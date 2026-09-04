@@ -47,6 +47,20 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
         okLabel: tt("Übernehmen"),
       })) return;
     }
+    // 04.09.2026, DÉCISION DE LA SESSION (sur la règle 1 de Wilfrid) : une
+    // décision non destructrice mais IMPORTANTE, prise d'un seul clic avec son
+    // motif, reçoit aussi la question « es-tu sûr ? ». Sans le mot
+    // « irréversible » : le radar reproposera. L'objet et le motif tapé sont
+    // nommés dans la boîte — c'est ce que le refus emporte.
+    if (status === "abgelehnt") {
+      if (!await frage({
+        titel: tt("Vorschlag wirklich ablehnen?"),
+        text: v.detail || v.titel,
+        details: `${tt("Baustelle")}: ${v.baustelle || "—"}\n${tt("Grund")}: ${clean(notiz) || "—"}\n\n`
+          + tt("Der Vorschlag verschwindet aus der Liste; der Radar kann ihn später erneut vorschlagen."),
+        gefahr: true, okLabel: tt("Ja, Vorschlag ablehnen"),
+      })) return;
+    }
     setBusy(true);
     try {
       await mat.vorschlagEntscheiden({ vorschlag: v, status, wer, notiz, empfaenger: v.empfaenger });
@@ -107,7 +121,11 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
                     : <span key={t.name} className="fns">💬 {tt("Kontakt zu")} {t.name} {tt("nicht hinterlegt")}</span>))}
                   {ablehnenId === v.key
                     ? <span className="mat-vorschlag-reject">
-                        <input className="inp" placeholder={tt("Warum? Was korrigierst du? (Pflicht)")} value={motiv} onChange={(e) => setMotiv(e.target.value)} />
+                        {/* 04.09.2026, audit des champs (l.110) : le motif d'un
+                            refus mérite son étiquette ; `.mat-vorschlag-reject`
+                            gère déjà la largeur. */}
+                        <label className="lbl">{tt("Warum? Was korrigierst du? (Pflicht)")}
+                          <input className="inp" placeholder={tt("Warum? Was korrigierst du? (Pflicht)")} value={motiv} onChange={(e) => setMotiv(e.target.value)} /></label>
                         <button className="bst-nein solid" disabled={busy || !clean(motiv)} onClick={() => entscheiden(v, "abgelehnt", motiv)}>{tt("Ablehnen & korrigieren")}</button>
                         <button className="linkbtn" onClick={() => { setAblehnenId(null); setMotiv(""); }}>{tt("Abbrechen")}</button>
                       </span>

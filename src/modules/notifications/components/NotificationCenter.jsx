@@ -9,6 +9,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
+import { frage } from "../../../lib/frage.js";
 import { gruppiere, filterePeriode, ergaenzeOffene, relZeit, relFrist, istOffen, aktionenFuer,
   schichtVergangen } from "../logic.js";
 // Konzept Optimierung 08.08 §11.1 : regrouper, prioriser, dire quoi faire.
@@ -83,10 +84,26 @@ function Ruecknahme({ n, onKorrigieren }) {
           onClick={(e) => { stop(e); onKorrigieren(n, "ungelesen", grund); setOffen(false); setGrund(""); }}>
           ↩ {tt("Als ungelesen markieren")}</button>
       )}
+      {/* 04.09.2026 — RÈGLE (1) DE WILFRID (audit A1-19). Ce bouton DÉFAIT une
+          Bestätigung ou une Ablehnung DÉJÀ TRANCHÉE — l'accusé de réception
+          d'un kritisch, par exemple — et un simple champ de motif en ligne
+          suffisait à l'emporter. Le motif reste là où il était (le bouton est
+          inactif tant qu'il manque) ; ce qui manquait, c'était la question. La
+          décision reste révisable → pas de mot d'irréversible. */}
       {n.bestaetigt_am && (
         <button className="nc-akt nc-rueck-b" disabled={leer}
           title={leer ? tt("Grund ist Pflicht") : ""}
-          onClick={(e) => { stop(e); onKorrigieren(n, "quittung", grund); setOffen(false); setGrund(""); }}>
+          onClick={async (e) => {
+            stop(e);
+            if (!await frage({
+              titel: tt("Quittung zurücknehmen?"),
+              text: n.titel || "",
+              details: tt("Die bereits gegebene Quittung gilt danach als nicht gegeben. Der Schritt wird mit Grund im Verlauf festgehalten."),
+              gefahr: true,
+              okLabel: tt("Ja, Quittung zurücknehmen"),
+            })) return;
+            onKorrigieren(n, "quittung", grund); setOffen(false); setGrund("");
+          }}>
           ↩ {tt("Quittung zurücknehmen")}</button>
       )}
       {/* Le REFUS reste — c'est un fait daté. Ce qui se corrige, c'est la
@@ -292,6 +309,19 @@ export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, o
           <button className="nc-alle" disabled={raeumt} title={tt("Geprüft werden") + ": "
             + PRUEFBARE.map((p) => tt(p.wort)).join(" · ")}
             onClick={async () => {
+              // 04.09.2026 — RÈGLE (1) DE WILFRID (audit A1-18). Le commentaire
+              // ci-dessus qualifie lui-même ce 🧹 de « geste le plus destructeur
+              // du panneau » — et il partait SANS UNE QUESTION : `frage` n'était
+              // même pas importé dans ce fichier. Le compte annoncé est celui
+              // des Meldungen RÉELLEMENT examinées ; on ne promet pas un
+              // chiffre de retrait qu'on ne connaîtra qu'après le balayage.
+              if (!await frage({
+                titel: tt("Erledigte Meldungen entfernen?"),
+                text: (list || []).length + " " + tt("Meldung(en) werden geprüft"),
+                details: tt("Nur Meldungen, deren Vorgang wirklich erledigt ist, verschwinden — endgültig — aus dem Panel. Der zugehörige Vorgang selbst bleibt bestehen."),
+                gefahr: true,
+                okLabel: tt("Ja, erledigte entfernen"),
+              })) return;
               setRaeumt(true);
               try {
                 const r = await aufraeumenAusfuehren(list || []);

@@ -117,9 +117,15 @@ export default function DatencenterView({ data, toast, drole = "" }) {
     const a = await frage({
       titel: tt("Bearbeitungsstand ganz entfernen — Grund ist Pflicht"), text: d && d.name,
       gefahr: true,
-      details: tt("Der Bearbeitungsstand dieser Datei verschwindet ganz: sie zählt wieder als unberührt. Die Datei selbst und alle Daten der App bleiben unverändert. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf."),
+      // 04.09.2026, ronde des audits · A2-38 — le code se décrivait lui-même
+      // comme TERMINAL (garde G8, rouge), et la boîte ne le disait pas. La
+      // règle de Wilfrid demande les DEUX moitiés : « Bist du sicher ? » ET la
+      // phrase qui nomme l'irréversible. `statusEntfernen` n'a pas de
+      // corbeille (audit §0.3) : ni le suivi, ni QUI l'avait posé, ni QUAND ne
+      // reviennent — seule une nouvelle saisie peut les recréer.
+      details: tt("Der Bearbeitungsstand dieser Datei verschwindet ganz: sie zählt wieder als unberührt. Die Datei selbst und alle Daten der App bleiben unverändert. Dieser Schritt ist unwiderruflich — Bearbeiter und Zeitpunkt des Standes sind danach nicht mehr abrufbar. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf."),
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
-      okLabel: tt("Stand entfernen"),
+      okLabel: tt("Ja, Stand entfernen"),
     });
     if (!a || !a.ok) return;
     try {
@@ -194,7 +200,11 @@ export default function DatencenterView({ data, toast, drole = "" }) {
 
           {/* Recherche + tri */}
           <div className="kf-lt-akt no-print" style={{ marginTop: 10, flexWrap: "wrap", gap: 6 }}>
-            <input className="inp" style={{ maxWidth: 260 }} value={dz.suche}
+            {/* 04.09.2026, audit des champs (R7) — `.inp.search` existe depuis
+                toujours (styles.js:83) et n'était utilisée nulle part : trois
+                écrans réinventaient chacun leur largeur. Le champ de recherche
+                du Datencenter et celui du DokumentWaehler sont LE MÊME champ. */}
+            <input className="inp search" value={dz.suche}
               onChange={(e) => dz.setSuche(e.target.value)}
               placeholder={tt("Suchen: Name, Zuordnung, Person …")} />
             <label className="fns">{tt("Sortieren nach")}{" "}

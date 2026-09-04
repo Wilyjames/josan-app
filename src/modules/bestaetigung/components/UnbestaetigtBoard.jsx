@@ -161,8 +161,30 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
   };
 
   // ---- Validation / refus Einsatzleiter (horodaté, tracé)
+  // ============================================================
+  //  DÉCISION DE LA SESSION, 04.09.2026 (audit §F, sur recommandation).
+  //  Les décisions NON destructrices mais importantes qui se prennent d'un
+  //  clic direct reçoivent aussi la question « Bist du sicher ? » — SANS le
+  //  mot irréversible, puisqu'elles restent révisables (le Mitarbeiter peut
+  //  répondre à nouveau, et « es gilt immer die ZULETZT getroffene
+  //  Entscheidung »).
+  //  Ici l'acte écrit dans le plan À LA PLACE de quelqu'un : il applique une
+  //  réponse recueillie au téléphone ou par WhatsApp à toute une semaine de
+  //  Schichten. Son jumeau « ✕ Verwerfen » demande désormais (A1-20) ; laisser
+  //  celui-ci muet ferait exactement le déséquilibre que l'audit reproche.
+  //  `gefahr: false` est ASSUMÉ : c'est un acte positif, pas une destruction.
+  // ============================================================
   const validiere = async (r) => {
     if (busy) return;
+    if (!await frage({
+      titel: tt("Rückmeldung übernehmen?"), gefahr: false,
+      text: `${r.name} · ${r.umfang === "woche" ? tt("Ganze Woche") : tt("Schicht")} · `
+        + (r.antwort === "bestaetigt" ? tt("bestätigt") : tt("abgelehnt")),
+      details: tt("Die Antwort zählt danach wie eine Bestätigung in der App und wird auf den Plan angewendet.")
+        + (r.grund ? `\n${tt("Grund")}: „${r.grund}“` : "")
+        + `\n${tt("empfangen über")}: ${tt(QUELLE_WORT[r.quelle] || QUELLE_WORT.whatsapp)}`,
+      okLabel: tt("Validieren & übernehmen"),
+    })) return;
     setBusy(true);
     try {
       const { ergebnis: res, auswirkungen } = await rueckmeldungValidieren({
@@ -176,11 +198,30 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
       ub.refresh();
     } catch (e) { toast(e.message, "err"); } finally { setBusy(false); }
   };
+  // ============================================================
+  //  RÈGLE DE WILFRID, 04.09.2026 · audit A1-20.
+  //  « ✕ Verwerfen » jetait la réponse d'un Mitarbeiter — recueillie par
+  //  téléphone ou par WhatsApp, souvent la seule trace de ce qu'il a dit —
+  //  sur un seul clic, sans un mot. Le retour n'est PAS restaurable : le
+  //  registre le marque « verworfen » et la file ne le repropose jamais.
+  //  D'où le rouge, la phrase, et le motif obligatoire : quelqu'un devra
+  //  pouvoir dire pourquoi la parole du Mitarbeiter n'a pas été retenue.
+  // ============================================================
   const verwerfe = async (r) => {
     if (busy) return;
+    const a = await frage({
+      titel: tt("Rückmeldung verwerfen?"),
+      text: `${r.name} · ${r.umfang === "woche" ? tt("Ganze Woche") : tt("Schicht")} · `
+        + (r.antwort === "bestaetigt" ? tt("bestätigt") : tt("abgelehnt")),
+      details: tt("Die erfasste Antwort des Mitarbeiters wird nicht übernommen und verschwindet aus der Validierung. Dieser Schritt kann nicht rückgängig gemacht werden — die Antwort müsste neu erfasst werden."),
+      gefahr: true,
+      eingabe: { label: "Grund (Pflicht)", pflicht: true, mehrzeilig: true },
+      okLabel: tt("Rückmeldung verwerfen"),
+    });
+    if (!a.ok) return;
     setBusy(true);
     try {
-      await rueckRepository.verwerfen({ id: r.id, entschiedenVon: wer });
+      await rueckRepository.verwerfen({ id: r.id, entschiedenVon: wer, grund: a.text.trim() });
       toast(tt("Rückmeldung verworfen — nichts wurde geändert"));
       ub.refresh();
     } finally { setBusy(false); }
@@ -249,12 +290,20 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
                 // l'Einsatzleiter peut encore inscrire). On ne tait que le
                 // premier.
                 if (rel.stufe === "keine" && !/Vergangenheit/.test(rel.text)) return null;
-                return (
+                // Audit « les textes qui ne tiennent pas dans leur cadre »,
+                // 04.09.2026 — l'action (« verfügbar: trois noms ») partait
+                // DANS le jeton : jusqu'à ~140 caractères en majuscules dans
+                // une pastille. Un jeton porte un ÉTAT, pas une phrase. La
+                // couleur reste sur l'état ; la phrase descend en `.fns`,
+                // comme les autres textes longs de ce fichier.
+                return (<>
                   <span className={"kf-chip " + (RELANCE_FARBE[rel.stufe] || "grau")}
                     title={rel.aktion ? tt(rel.aktion) : ""}>
                     {rel.stufe === "keine" ? "⌛ " : ""}{tt(rel.text)}
-                    {rel.aktion ? ` · ${tt(rel.aktion)}` : ""}
-                  </span>);
+                  </span>
+                  {rel.aktion && <span className="fns" style={{ minWidth: 0, overflowWrap: "anywhere" }}>
+                    {tt(rel.aktion)}</span>}
+                </>);
               })()}
             </div>
           </div>
@@ -287,11 +336,18 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
                       <option key={q} value={q}>{tt(QUELLE_WORT[q])}</option>))}
                   </select>
                 </label>
-                <input className="inp" value={grund} maxLength={140}
-                  placeholder={wocheRueck
-                    ? tt("Grund — Pflicht bei nachträglicher Erfassung")
-                    : tt("Grund — Pflicht bei Ablehnung")}
-                  onChange={(ev) => setGrund(ev.target.value)} />
+                {/* Audit des champs 04.09.2026 — 140 caractères ne tiennent pas
+                    dans une ligne visible, et le placeholder était la SEULE
+                    étiquette : il disparaît à la première frappe. Un motif
+                    qu'on ne peut ni relire ni nommer n'est pas un motif. */}
+                <label className="lbl grow">{tt("Grund")}
+                  <textarea className="inp ta" rows={2} value={grund} maxLength={140}
+                    aria-label={tt("Grund")}
+                    placeholder={wocheRueck
+                      ? tt("Grund — Pflicht bei nachträglicher Erfassung")
+                      : tt("Grund — Pflicht bei Ablehnung")}
+                    onChange={(ev) => setGrund(ev.target.value)} />
+                </label>
               </div>
               {wocheRueck && fehltGrund &&
                 <div className="ub-erf-h">⚠ {tt("Die Schicht ist vorbei — der Mitarbeiter kann nicht mehr selbst antworten. Bitte Grund angeben.")}</div>}

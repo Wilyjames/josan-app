@@ -83,8 +83,12 @@ export default function BaremEditor({ basis, wer, tt, onSpeichern, onAbbrechen }
         <label key={k} className="fns"
           style={{ display: "flex", alignItems: "center", gap: 4 }}>
           <span style={{ color: "#555" }}>{tt(LABEL[k] || k)}</span>
-          <input className="inp" type="text" inputMode="decimal"
-            style={{ width: 70 }} value={werte[k]}
+          {/* Audit des champs 04.09.2026 — `num` (alignement à droite,
+              chiffres tabulaires : un « − » ne saute plus d'une ligne à
+              l'autre) et `w-menge` (largeur nommée en ch) remplacent la
+              largeur en px, qui débordait sous 390 px. */}
+          <input className="inp num w-menge" type="text" inputMode="decimal"
+            value={werte[k]}
             onChange={(e) => setWerte({ ...werte, [k]: e.target.value })}/>
         </label>
       ))}
