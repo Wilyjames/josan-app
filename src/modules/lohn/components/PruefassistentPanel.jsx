@@ -14,6 +14,9 @@ import { tt } from "../../../i18n.js";
 import { euro, clean, gleicherName } from "../../../lib/format.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { lohnAnomalien, lohnSimulation, lohnErklaerung, gemischteStunden, lohnZeilenAus } from "../pruefassistent.js";
+// 04.09 (R01 · A9) — « ANSEHEN » a ete lu a 3,74:1 par la sonde (le jeton
+// `.kf-chip.orange`) ; l'encre lisible et son calcul sont dans `../farben.js`.
+import { AMBER_LESBAR } from "../farben.js";
 
 const SCHWERE_FARBE = { hoch: "rot", mittel: "orange", niedrig: "grau" };
 
@@ -114,7 +117,8 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
                     RÈGLE (`a.ziel`) — l'écran ne devine jamais où aller. */}
                 {liste.map((a, i) => {
                   const inhalt = <>
-                    <span className={"kf-chip " + (SCHWERE_FARBE[a.schwere] || "grau")}>
+                    <span className={"kf-chip " + (SCHWERE_FARBE[a.schwere] || "grau")}
+                      style={SCHWERE_FARBE[a.schwere] === "orange" ? { color: AMBER_LESBAR } : undefined}>
                       {tt(a.schwere === "hoch" ? "prüfen" : "ansehen")}</span>
                     <span>{tt(a.text)}</span>
                   </>;

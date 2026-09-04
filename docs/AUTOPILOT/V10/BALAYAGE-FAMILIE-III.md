@@ -1,6 +1,6 @@
 # BALAYAGE FAMILLE (iii) : LES PROMESSES CHIFFRÉES SANS MÉCANISME
 
-Généré le 2026-09-03 par scripts/v10/balayage/familie-iii.mjs. 298
+Généré le 2026-09-04 par scripts/v10/balayage/familie-iii.mjs. 299
 fichiers de production (les bancs `__tests__`, ceux des agents compris, et
 `i18n.auto.js` restent hors du balayage) ; 8 promesses dont le
 nombre ne vit ni dans le code du fichier ni dans celui de son dossier
@@ -145,15 +145,15 @@ déclencheur manquant.
 | src/modules/ln/components/RechnungAbgleich.jsx | 296 | Aus dem Rechnungsausgang automatisch erkannt (A-Nr. / Kunde). Bestätigen setzt die Rechnungs-Nr. am Kasten und |
 | src/modules/ln/components/RechnungAbgleich.jsx | 348 | Kein automatisches 1:1 möglich (stornierte Rechnung, Sammelrechnung über mehrere Baustellen, Gutschrift oder m |
 | src/modules/ln/components/RechnungAbgleich.jsx | 400 | Für diese Baustellen liegt (noch) keine Rechnung im Ausgang. Sobald sie erscheint, wird sie hier automatisch v |
-| src/modules/lohn/components/LohnBereich.jsx | 370 | LOHN-MONAT — AUTOMATISCH |
-| src/modules/lohn/components/LohnBereich.jsx | 423 | LOHN-MONAT — AUTOMATISCH |
-| src/modules/lohn/components/LohnBereich.jsx | 1114 | AUTOMATISCHER LOHN — REGELN |
-| src/modules/lohn/components/LohnBereich.jsx | 1145 | Std. = Standardsatz. Leere Funktions-Felder nutzen den Standardsatz. Grundlage des automatischen Lohns. |
+| src/modules/lohn/components/LohnBereich.jsx | 373 | LOHN-MONAT — AUTOMATISCH |
+| src/modules/lohn/components/LohnBereich.jsx | 426 | LOHN-MONAT — AUTOMATISCH |
+| src/modules/lohn/components/LohnBereich.jsx | 1117 | AUTOMATISCHER LOHN — REGELN |
+| src/modules/lohn/components/LohnBereich.jsx | 1148 | Std. = Standardsatz. Leere Funktions-Felder nutzen den Standardsatz. Grundlage des automatischen Lohns. |
 | src/modules/lohn/components/NachweisTab.jsx | 169 | AZK Vormonat ${ma.name} · ${monat} wieder automatisch (Kette) |
 | src/modules/lohn/components/NachweisTab.jsx | 275 | Kette automatisch: das NEU des Vormonats fließt hierher; eine Hand-Eingabe hat Vorrang; Feld leeren = zurück z |
 | src/modules/lohn/components/NachweisTab.jsx | 282 | automatisch |
 | src/modules/lohn/components/NachweisTab.jsx | 441 | Nicht geführter Monat (nur automatische Feiertage) — das Konto bewegt sich nicht, der Saldo läuft durch. |
-| src/modules/lohn/components/PruefassistentPanel.jsx | 62 | Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den |
+| src/modules/lohn/components/PruefassistentPanel.jsx | 65 | Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den |
 | src/modules/lohn/nachweis.js | 601 | ${autoWert} (automatisch) |
 | src/modules/lohn/nachweis.js | 601 | automatisch |
 | src/modules/lohn/nachweis.js | 606 | automatisch (Kette) |

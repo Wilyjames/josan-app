@@ -2873,8 +2873,8 @@ td.red,td.red b{color:${C.red}}
 /* 7a. Verlauf : filtres pleine largeur, entrées lisibles au pouce */
 @media(max-width:760px){
  .vlf-filter{gap:6px}
- .vlf-filter .inp,.vlf-filter .vlf-such{max-width:none;flex:1 1 100%;min-height:42px}
- .vlf-filter .btn-ghost{flex:1 1 100%;min-height:42px}
+ .vlf-filter .inp,.vlf-filter .vlf-such{max-width:none;flex:1 1 100%;min-height:44px}
+ .vlf-filter .btn-ghost{flex:1 1 100%;min-height:44px}
  .vlf-e-h{gap:4px 8px}
  .vlf-zeit{width:100%;order:9}
 }
@@ -2887,7 +2887,7 @@ td.red,td.red b{color:${C.red}}
  .pkx-ist{width:100%;justify-content:flex-start}
  .pkx-ist .inp.mini{flex:1 1 0;max-width:110px;min-height:44px}
  .pkx-actions{justify-content:stretch}
- .pkx-actions .btn-ghost{flex:1 1 auto;min-height:42px}
+ .pkx-actions .btn-ghost{flex:1 1 auto;min-height:44px}
  .pkx-bilanz{gap:4px 10px;font-size:var(--fs-sm)}
 }
 
@@ -3855,4 +3855,15 @@ td.red,td.red b{color:${C.red}}
 [data-theme=dark] .table-scroll .tbl td.b:first-child,[data-theme=dark] .table-scroll .tbl th:first-child{background:#1B222D}
 /* 04.09.2026 (00 h 40), session — R01 (sonde a9-r01-lohn-monat-themen) : les surfaces creme (skyPale) gardaient leur creme en theme sombre ; chacune recoit son pendant sombre. */
 [data-theme=dark] .nc-item:hover,.nc-item:focus-visible{background:#1B222D}
+/* 04.09.2026 (03 h), session — LA LOI DU POUCE, UNE FOIS POUR TOUTES AU TELEPHONE. Le couloir A de la
+   ronde 5 a mesure huit ecrans avec des cibles de 15 a 42 px (cloche, Mitteilungen, LN, Material-QR,
+   System-Health, Abwesenheiten, Dokumente, Durchführung). Plutot que huit rustines : toute cible
+   interactive fait au moins 44 px de haut sous 820 px ; les gestes destructeurs de System-Health aussi. */
+@media(max-width:820px){
+ button,[role=button],.btn,.btn-ghost,.linkbtn,.iconbtn,.chip,.seg button,.off-btn,.anw,.nbell-panel button,.nbell-panel .linkbtn,.vlf-filter .chip{min-height:44px;box-sizing:border-box}
+ .nbell-panel .filter button,.nbell-panel .chip{padding:10px 12px}
+ label.toggle,label:has(> input[type=checkbox]){min-height:44px;display:inline-flex;align-items:center;gap:8px}
+ .diag-actions button,.sh-actions button{min-height:44px;padding:10px 14px}
+}
+
 `;

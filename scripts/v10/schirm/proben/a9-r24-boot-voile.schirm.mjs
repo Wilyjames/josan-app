@@ -46,7 +46,28 @@ const THEMES = ["light", "dark"];
 // Le contraste se calcule sur les couleurs RENDUES (WCAG 2.x, relative
 // luminance). Le fond effectif se cherche en remontant les ancetres :
 // un texte sur fond transparent herite du fond de son parent.
-const MESURE_VOILE = `(() => {
+//  04.09.2026 (correcteur R24) — L3 ACCUSAIT UN ELEMENT QUI NE SE VOIT PAS.
+//  Le lauf de la ronde 5 rendait DEUX rouges, handy360_light et handy360_dark :
+//  « fautifs : [{"classe":"","left":-12,"right":55,"fenetre":360}] ». L'element
+//  sans classe est `#boot0 .b0bar span` — la lueur de la barre de chargement.
+//  Son parent `.b0bar` fait 158 px de large et porte `overflow:hidden`
+//  (index.html l.51) ; la lueur fait 42 % de 158 = 66 px et son animation
+//  `b0slide` la promene de translateX(-170%) a translateX(430%). A 360 px, la
+//  barre est centree a gauche=101 : au premier temps de l'animation la lueur
+//  est donc a 101 - 1,7x66 = -12, et son bord droit a 55. A 390 px la meme
+//  arithmetique donne +3 — d'ou un rouge qui ne tombait QU'A 360 px et jamais
+//  a 390 : la signature d'une geometrie, pas d'un defaut d'ecran.
+//  Or `getBoundingClientRect` ignore le DECOUPAGE d'un ancetre : la lueur est
+//  entierement RABOTEE par l'overflow:hidden de `.b0bar` et n'est jamais
+//  peinte hors de la fenetre. L3 dit « rien ne DEBORDE de la fenetre » — ce
+//  qui se mesure sur ce qui est VU, pas sur une boite theorique. On intersecte
+//  donc la boite de chaque element avec celle de chacun de ses ancetres
+//  decoupants (overflow hidden/clip/auto/scroll) avant de juger ; un element
+//  dont il ne reste rien de visible ne peut plus deborder de rien.
+//  Ce qui est CONSERVE : un element reellement hors fenetre, sans ancetre
+//  decoupant, reste un rouge — le banc agenten-fix-r24-a9-voile-decoupage
+//  l'epingle dans les deux sens.
+export const MESURE_VOILE = `(() => {
   const b = document.querySelector("#boot0");
   if (!b) return { voile: false };
   const doc = document.scrollingElement || document.documentElement;
@@ -60,13 +81,34 @@ const MESURE_VOILE = `(() => {
     const bg = fondDe(el); const l1 = lum(fg), l2 = lum(bg);
     return Math.round(((Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)) * 100) / 100; };
   const rB = b.getBoundingClientRect();
+  // La boite REELLEMENT VISIBLE d'un element : sa boite, rabotee par celle de
+  // chacun de ses ancetres qui DECOUPE (overflow != visible). Rend null quand
+  // il ne reste rien — l'element est entierement cache.
+  const boiteVue = (el) => {
+    const r = el.getBoundingClientRect();
+    let g = r.left, d = r.right, h = r.top, bas = r.bottom, coupe = false;
+    for (let a = el.parentElement; a; a = a.parentElement) {
+      const s = getComputedStyle(a);
+      const ox = s.overflowX || s.overflow, oy = s.overflowY || s.overflow;
+      const coupeX = ox && ox !== "visible", coupeY = oy && oy !== "visible";
+      if (!coupeX && !coupeY) continue;
+      const ra = a.getBoundingClientRect();
+      if (coupeX) { g = Math.max(g, ra.left); d = Math.min(d, ra.right); coupe = true; }
+      if (coupeY) { h = Math.max(h, ra.top); bas = Math.min(bas, ra.bottom); coupe = true; }
+      if (d <= g || bas <= h) return null;
+    }
+    return { left: g, right: d, top: h, bottom: bas, coupe };
+  };
   const deborde = [];
   for (const e of b.querySelectorAll("*")) {
     const r = e.getBoundingClientRect();
     if (r.width <= 0 || r.height <= 0) continue;
-    if (r.right > window.innerWidth + 1 || r.left < -1) {
+    const v = boiteVue(e);
+    if (!v) continue;                       // entierement rabote : rien n'est peint
+    if (v.right > window.innerWidth + 1 || v.left < -1) {
       deborde.push({ classe: String(e.className || "").slice(0, 30),
-        left: Math.round(r.left), right: Math.round(r.right), fenetre: window.innerWidth });
+        left: Math.round(v.left), right: Math.round(v.right), fenetre: window.innerWidth,
+        ...(v.coupe ? { boite_brute: { left: Math.round(r.left), right: Math.round(r.right) } } : {}) });
     }
   }
   const bar = b.querySelector(".b0bar span");

@@ -61,9 +61,19 @@ export async function naviZu(page, o, gruppe, eintrag) {
   if (!groupeLa) return { ok: false, grund: `groupe « ${gruppe} » absent du menu`, groupes: await groupes(page) };
   await o.attendre(700);
 
+  //  04.09 — UNE ENTREE QUI COMPTE SES AFFAIRES OUVERTES PORTE SON CHIFFRE
+  //  DANS SON PROPRE TEXTE. L'egalite stricte sur `innerText` ratait quatre
+  //  entrees d'un coup au lauf de la ronde 5 : le menu rendait « Kraftstoff 1 »,
+  //  « Leistungsnachweise 4 », « Mitteilungen 1 », « Anträge 1 » — le badge
+  //  `grp-alert` du bouton (App.jsx l.2051) entre dans innerText. Quatre
+  //  sondes neuves rendaient « entree absente du groupe » sur un menu qui la
+  //  portait : un ROUGE d'INSTRUMENT, jamais un defaut de l'app. On compare
+  //  donc sur le LIBELLE, badge de compte retire — et seulement en queue de
+  //  chaine, pour ne pas manger un chiffre qui appartient au nom.
   const clique = await page.evaluate((e) => {
+    const nu = (s) => String(s || "").replace(/\s+/g, " ").trim().replace(/\s+\d+$/, "");
     const b = [...document.querySelectorAll(".side-grp-items button")]
-      .filter((x) => (x.innerText || "").replace(/\s+/g, " ").trim() === e)
+      .filter((x) => nu(x.innerText) === nu(e))
       .sort((a, b2) => (b2.getClientRects().length - a.getClientRects().length))[0];
     if (!b) return false;
     b.scrollIntoView({ block: "center" });
@@ -78,7 +88,8 @@ export async function naviZu(page, o, gruppe, eintrag) {
     const b = document.querySelector(".side-grp-items button.on");
     return b ? (b.innerText || "").replace(/\s+/g, " ").trim() : null;
   });
-  return { ok: aktiv === eintrag, aktiv, gewollt: eintrag };
+  const sansBadge = (s) => String(s || "").replace(/\s+/g, " ").trim().replace(/\s+\d+$/, "");
+  return { ok: sansBadge(aktiv) === sansBadge(eintrag), aktiv, gewollt: eintrag };
 }
 
 export const groupes = (page) => page.evaluate(() => [...document.querySelectorAll(".side-grp-h")]

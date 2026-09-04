@@ -23,6 +23,9 @@ import { useLohnabzuege } from "../../kraftstoff/hooks.js";
 import { sonstigeAntraegeRepository } from "../../antraege/repository.js";
 import { abzugStand } from "../../antraege/logic.js";
 import { berechneLohnMonat } from "../logic.js";
+// 04.09 (R01 · A9) — « 39 OFFEN » a ete lu a 3,62:1 par la sonde ; l'encre
+// lisible et son calcul sont dans `../farben.js`.
+import { AMBER_LESBAR } from "../farben.js";
 import { queryClient } from "../../../data/queryClient.js";
 
 const STATUS_CHIP = {
@@ -241,7 +244,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
                                 {euro(st.bereits)} {tt("von")} {euro(st.soll)} {tt("abgezogen")} · <b>{euro(st.rest)} {tt("offen")}</b>
                               </span>}
                           </>
-                          : <span className="kf-chip amber">⏳ {tt("wartet auf Entscheidung")}</span>}
+                          : <span className="kf-chip amber" style={{ color: AMBER_LESBAR }}>⏳ {tt("wartet auf Entscheidung")}</span>}
                     </td>
                     <td className="no-print">
                       {a.status === "genehmigt" && teilFuer !== a.id &&
@@ -282,7 +285,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
         <span className="sec-t">{tt("KRAFTSTOFF-ABZÜGE")} ({az.liste.length})</span>
         <span className="grow" />
         {az.offen.length > 0 &&
-          <span className="kf-chip amber">{az.offen.length} {tt("offen")} · {euro(summeOffen)}</span>}
+          <span className="kf-chip amber" style={{ color: AMBER_LESBAR }}>{az.offen.length} {tt("offen")} · {euro(summeOffen)}</span>}
       </div>
       <div className="sec-b">
         <div className="hint">

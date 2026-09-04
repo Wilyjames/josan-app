@@ -1,6 +1,6 @@
 # BALAYAGE FAMILLE (i) : LES ÉCRITURES NÉES D'UN MONTAGE
 
-Généré le 2026-09-03 par scripts/v10/balayage/familie-i.mjs. 298
+Généré le 2026-09-04 par scripts/v10/balayage/familie-i.mjs. 299
 fichiers de production parcourus ; 120 blocs useEffect ou setInterval
 lus, 0 perdus par le marcheur de parenthèses ; 8
 blocs contenant au moins un marqueur d'écriture (sSet, spiegelSchreiben,

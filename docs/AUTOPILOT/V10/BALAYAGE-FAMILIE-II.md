@@ -1,10 +1,10 @@
 # BALAYAGE FAMILLE (ii) : LES EXPORTS SANS LECTEUR DE PRODUCTION
 
-Généré le 2026-09-03 par scripts/v10/balayage/familie-ii.mjs (V10, l'organe des
-balayages). 2112 exports examinés dans 298
-fichiers de production ; 431 candidats sans aucun lecteur de
+Généré le 2026-09-04 par scripts/v10/balayage/familie-ii.mjs (V10, l'organe des
+balayages). 2114 exports examinés dans 299
+fichiers de production ; 432 candidats sans aucun lecteur de
 production hors de leur propre fichier, dont 84 que pas même un
-banc ne nomme. Bancs lus : 700, plus 373 bancs d'agents
+banc ne nomme. Bancs lus : 704, plus 375 bancs d'agents
 (agenten-*.test.js), comptés à part — voir la note sur les colonnes.
 
 AVERTISSEMENT, à relire avant toute action : ceci est une liste de
@@ -364,6 +364,7 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | BUERO_KEY | src/modules/lohn/buero.js | 2 | 1 |
 | BUERO_KONFIG_KEY | src/modules/lohn/buero.js | 0 | 2 |
 | bueroDatevZeilen | src/modules/lohn/buero.js | 1 | 3 |
+| FOND_JETON | src/modules/lohn/farben.js | 0 | 1 |
 | GRUND_DATUM_UNLESBAR | src/modules/lohn/klaerung.js | 0 | 1 |
 | einsatzTageVon | src/modules/lohn/nachweis.js | 1 | 2 |
 | VMA_STANDARD | src/modules/lohn/nachweis.js | 0 | 0 |

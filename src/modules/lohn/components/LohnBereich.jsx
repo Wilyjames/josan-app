@@ -26,6 +26,9 @@ import { setPausenregel, maByName, einsatzAnzeigeTotal, ZUSCHLAG_DEF, lohnartFue
 import { sGet } from "../../../lib/storage.js";
 import { logEreignis } from "../../../lib/verlauf.js";
 import { kategorienAusDaten, kategorienVerlauf, nachweisReihe } from "../nachweis.js";
+// 04.09 (R01 · A9) — l'encre des jetons ambre du Lohn ; le pourquoi est
+// dans `../farben.js`, avec les quatre contrastes mesures par la sonde.
+import { AMBER_LESBAR } from "../farben.js";
 // n°71 : les jours Büro validés nourrissent aussi le PDF du Verlaufs (Bloc 29).
 import { bueroRepository } from "../buero.js";
 import { CONF_KEY, CONF2_KEY } from "../../bestaetigung/repository.js";
@@ -543,14 +546,14 @@ function FragmentRow({ A, offen, onToggle, kats }) {
     <>
       <tr className="lm-row" style={{ cursor: "pointer" }} onClick={onToggle}>
         <td className="b">{A.name}
-          {A.ohneSatz > 0 && <span className="wchip amber" style={{ marginLeft: 8 }}>{A.ohneSatz}{tt("×")} {tt("ohne Satz")}</span>}
-          {A.ausfallMin > 0 && <span className="wchip amber" style={{ marginLeft: 6 }}>{tt("Ausfall bez.")} {fmtH(A.ausfallMin)}</span>}
+          {A.ohneSatz > 0 && <span className="wchip amber" style={{ marginLeft: 8, color: AMBER_LESBAR }}>{A.ohneSatz}{tt("×")} {tt("ohne Satz")}</span>}
+          {A.ausfallMin > 0 && <span className="wchip amber" style={{ marginLeft: 6, color: AMBER_LESBAR }}>{tt("Ausfall bez.")} {fmtH(A.ausfallMin)}</span>}
           {/* n°63 : les statuts remontent dans le Lohn — jours du mois. */}
           {kats && kats.Krank > 0 && <span className="wchip red" style={{ marginLeft: 6 }}>🤒 {kats.Krank} {tt("Krank")}</span>}
           {kats && kats.Urlaub > 0 && <span className="wchip blue" style={{ marginLeft: 6 }}>🏖 {kats.Urlaub} {tt("Urlaub")}</span>}
           {kats && kats.UP > 0 && <span className="wchip" style={{ marginLeft: 6 }}>🎓 {kats.UP} {tt("UP")}</span>}
           {/* n°223 : le férié chômé est enfin une journée — il se montre ici. */}
-          {kats && kats.Feiertag > 0 && <span className="wchip amber" style={{ marginLeft: 6 }}>🎌 {kats.Feiertag} {tt("Feiertag")}</span>}
+          {kats && kats.Feiertag > 0 && <span className="wchip amber" style={{ marginLeft: 6, color: AMBER_LESBAR }}>🎌 {kats.Feiertag} {tt("Feiertag")}</span>}
           {/* n°224 : l'argent des catégories payées, nommé à côté des jours —
               c'est lui qui explique l'écart entre Grundlohn et Brutto. */}
           {A.katBetrag > 0 && <span className="wchip" style={{ marginLeft: 6 }}>{tt("Abw. bez.")} {eur(A.katBetrag)}</span>}
@@ -892,7 +895,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
                   {detail.map((e, i) => (
                     <tr key={i}>
                       <td className="b">{tt(DAYS_S[e.tag])} {dateLabel(e.date)} · <span className="fns">{e.baustelle}</span>
-                        {e.wirk && e.wirk.label && <span className="wchip amber" style={{ marginLeft: 6 }}>{tt(e.wirk.label)}</span>}</td>
+                        {e.wirk && e.wirk.label && <span className="wchip amber" style={{ marginLeft: 6, color: AMBER_LESBAR }}>{tt(e.wirk.label)}</span>}</td>
                       <td>{e.funktion || "—"}</td>
                       {/* n°275 : même règle qu'au Lohn-Monat — la plage suit l'euro. */}
                       <td className="r mono">{lohnZeitraum(e, e.L) || "—"} · {fmtH(e.L.netMin)}</td>
@@ -1082,7 +1085,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
                 const abweichend = Object.keys(regel).length > 0;
                 return (<tr key={v.id}>
                   <td className="b">{v.label}
-                    {abweichend && <span className="wchip amber" style={{ marginLeft: 6 }}>{tt("abweichend")}</span>}</td>
+                    {abweichend && <span className="wchip amber" style={{ marginLeft: 6, color: AMBER_LESBAR }}>{tt("abweichend")}</span>}</td>
                   {ABSENZ_KATEGORIEN.map((z) => (
                     <td key={z.id} className="c">
                       <input type="checkbox" checked={absenzBezahlt(sd, { vertrag: v.id }, z.id)}
@@ -1208,7 +1211,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
                   value={lohnartFuerRegel(r, i)}
                   {...spur(`zr|${r.id || i}|lohnart`, "zuschlag_regel_geaendert", { regel: r.name || "—", feld: "DATEV-Lohnart" })}
                   onChange={(e) => setRegel(i, { lohnart: e.target.value === "" ? "" : +e.target.value })} />
-                  {kollidiert(r, i) && <span className="wchip amber" style={{ marginLeft: 6 }}>{tt("Nummer doppelt vergeben")}</span>}</td>
+                  {kollidiert(r, i) && <span className="wchip amber" style={{ marginLeft: 6, color: AMBER_LESBAR }}>{tt("Nummer doppelt vergeben")}</span>}</td>
               </tr>
             ))}</tbody></table></div>
           <div className="hint">{tt("Nacht = Zeitfenster (z. B. 22:00–06:00) · Sonntag/Samstag/Feiertag nach Wochentag bzw. Feiertagsliste.")}</div>
