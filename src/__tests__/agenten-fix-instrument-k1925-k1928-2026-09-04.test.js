@@ -90,6 +90,10 @@ describe("K-1928 · les DEUX verts de la ronde 8 tombent, mesures reelles a l'ap
     it(`« ${sonde} @ handy390 » ne rend plus OUI`, () => {
       const m = mesureDuLauf(sonde, cle);
       if (!m) return; // le rapport n'est pas au depot : rien a reprouver ici
+      // 04.09 (19 h 20, K-1971) : ce banc lit un rapport VIVANT. Des que le lauf au depot est joue par
+      // le NOUVEL instrument (il compte ses cibles : ziele_nb), il n'y a plus d'ancien vert a faire tomber
+      // — la preuve de la reparation est celle des cas ①-⑤ ci-dessus, sur des mesures figees.
+      if (m.L2 && m.L2.ziele_nb !== undefined) return;
       expect(m.L2.verdict, "l'ANCIEN instrument rendait un vert").toBe(true);
       const u = l2Urteil(m.L2, { erwartetMindestens: 1 });
       expect(u.ok, "le NOUVEL instrument refuse ce vert").toBe(false);
