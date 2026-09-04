@@ -324,7 +324,7 @@ td.r,th.r{white-space:nowrap}
 .drow{display:flex;align-items:center;gap:11px;padding:7px 0;font-size:var(--fs-md);flex-wrap:wrap}
 .drow.warn{background:${C.amberSoft};border-radius:9px;padding:10px;margin-bottom:6px}
 .drow.dim{opacity:.45}
-.w150{width:150px;flex-shrink:0;overflow-wrap:anywhere}.grow{flex:1;min-width:0} /* F3 (04.09) : un nom compose ou un nom de fichier ne deborde plus la ligne */
+.w150{width:150px;flex-shrink:0;overflow-wrap:anywhere}.grow{flex:1}.drow .grow{min-width:0} /* F3 (04.09) : un nom compose ou un nom de fichier ne deborde plus la ligne — scope .drow (16 h 10, Porte #3 a9-r18 : un .grow libre se comprimait a 29 px) */
 
 /* ---------- Plan Edit ---------- */
 .plan-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
@@ -3980,6 +3980,7 @@ tr.klickbar:focus-visible{outline:2px solid ${C.amber};outline-offset:-2px}
 .uk-akt .lbl{display:flex;flex-direction:column;gap:4px;margin:0}
 .kf-lt-akt>.lbl,.kf-item-z>.lbl,.kf-item-z span>.lbl{margin:0;min-width:0}
 .kf-lt-akt>.lbl:has(.inp.w-text),.kf-item-z span>.lbl:has(.inp.w-text){flex:1 1 24ch}
+.kf-lt-akt>.lbl:has(textarea.inp){flex:1 1 100%} /* 04.09 (16 h 10) : une Notiz de trois lignes prend sa ligne entiere, jamais 29 px a cote des boutons */
 .st-erledigt>summary{cursor:pointer;list-style:none;display:block}
 .st-erledigt>summary::-webkit-details-marker{display:none}
 .st-erledigt>summary::before{content:"▸";margin-right:6px;color:${C.muted}}
@@ -4010,7 +4011,7 @@ tr.klickbar:focus-visible{outline:2px solid ${C.amber};outline-offset:-2px}
 /* ---- 04.09.2026 (13 h 55), Wilfrid : la saisie de date, premium et harmonieuse partout (composant DatumFeld) ---- */
 .datum-feld{position:relative;display:inline-flex;align-items:center;min-height:44px;min-width:11ch;cursor:pointer}
 .datum-feld input[type=date]{color:transparent;caret-color:transparent;background:transparent;width:100%;cursor:pointer;font-variant-numeric:tabular-nums}
-.datum-feld input[type=date]{border:0;outline:none;box-shadow:none;padding:0;margin:0;font:inherit;min-height:0;appearance:none;-webkit-appearance:none} /* l input interieur : ni bordure ni hauteur propres — le wrapper .inp les porte */
+.datum-feld input[type=date]{border:0;outline:none;box-shadow:none;padding:0;margin:0;font:inherit;min-height:44px;appearance:none;-webkit-appearance:none} /* 04.09 (16 h 10, Porte #3 a9-r08) : la cible du doigt est l input, pas le wrapper — 44 px sur lui aussi */ /* l input interieur : ni bordure ni hauteur propres — le wrapper .inp les porte */
 .datum-feld input[type=date]:focus{color:inherit;background:#fff}
 .datum-feld input[type=date]::-webkit-calendar-picker-indicator{opacity:0;cursor:pointer}
 .datum-feld input:focus ~ .datum-anzeige,.datum-feld input:focus ~ .datum-icon{opacity:0}
