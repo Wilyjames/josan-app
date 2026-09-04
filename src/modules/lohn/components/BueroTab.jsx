@@ -37,6 +37,9 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   // R05/A3 (03.09.2026) : le chemin du retour — un motif, jamais un silence.
   const [oeffnenOffen, setOeffnenOffen] = useState(false);
   const [grund, setGrund] = useState("");
+  // 04.09.2026 — la reprise d'une validation d'heures : jamais sans motif.
+  const [aufhebenFuer, setAufhebenFuer] = useState(null);
+  const [aufhebenGrund, setAufhebenGrund] = useState("");
 
   const schreibRechte = (sd && sd.schreibrechte) || null;
   // ============================================================
@@ -463,8 +466,37 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                           ⚠ {tt("Unbekannt")} · {e.maId}</span>}</td>
                     <td className="r">{fh(e.stunden)}</td><td>{e.notiz || "—"}</td>
                     <td className="fns">{e.akteur}</td>
+                    {/* ============================================================
+                        04.09.2026 — LE HAKEN VERT N'ÉTAIT PLUS UN CLIC.
+                        « Seules les heures VALIDÉES font foi » (en-tête) : une
+                        validation posée sur la mauvaise ligne devenait la vérité
+                        de la paie, et l'écran n'offrait plus qu'une chip. Le seul
+                        recours était de SUPPRIMER l'écriture et de la ressaisir —
+                        l'auteur d'origine et sa note partaient avec. La porte
+                        `bueroRepository.pruefungAufheben` reprend la validation
+                        SANS toucher aux heures ; ici, son bouton.
+                        ============================================================ */}
                     <td className="fns">{e.geprueft
-                      ? <span className="wchip green" title={berlinZeit(e.geprueft.ts)}>✓ {e.geprueft.von}</span>
+                      ? <>
+                          <span className="wchip green" title={berlinZeit(e.geprueft.ts)}>✓ {e.geprueft.von}</span>
+                          {darfBuchen && !geschlossen && (aufhebenFuer !== e.id
+                            ? <button className="linkbtn" style={{ marginLeft: 6 }}
+                                onClick={() => { setAufhebenFuer(e.id); setAufhebenGrund(""); }}>
+                                ↩ {tt("Entscheidung zurücknehmen")}</button>
+                            : <span className="rowbtns" style={{ gap: 6, marginTop: 4 }}>
+                                <input className="inp" value={aufhebenGrund}
+                                  placeholder={tt("Grund (Pflicht)")}
+                                  onChange={(ev) => setAufhebenGrund(ev.target.value)} />
+                                <button className="btn-mini" disabled={!aufhebenGrund.trim()} onClick={async () => {
+                                  try {
+                                    await bueroRepository.pruefungAufheben(e.id, aufhebenGrund, wer, drole || null, schreibRechte);
+                                    setAufhebenFuer(null); setAufhebenGrund("");
+                                    toast && toast(tt("Entscheidung zurückgenommen"));
+                                  } catch (err) { toast && toast(err.message, "err"); }
+                                }}>{tt("Zurücknehmen")}</button>
+                                <button className="linkbtn" onClick={() => setAufhebenFuer(null)}>{tt("Abbrechen")}</button>
+                              </span>)}
+                        </>
                       : darfBuchen && !geschlossen
                         ? <button className="btn-mini" onClick={async () => {
                             try { await bueroRepository.pruefen(e.id, wer); toast && toast(tt("Validiert ✓")); }

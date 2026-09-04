@@ -528,6 +528,65 @@ const kv = {
     return markiert;
   },
 
+  // ============================================================
+  //  04.09.2026, constructeur R6 — LE FEHLSCHLAG QU'UN AUTOMATE POSE SEUL.
+  //
+  //  Audit ENTSCHEIDUNGEN-OHNE-RUECKWEG §3 : « **Fehlschlag "nicht
+  //  angekommen"** — posable par un AUTOMATE SEUL · aucun écran de retour ·
+  //  IRRÉVERSIBLE ». La veille des 14 jours (`MaterialVerfolgung.jsx:94`)
+  //  signe « System (automatisch) » et écrit sur la ligne d'un homme que
+  //  l'Übergabe a ÉCHOUÉ — alors qu'il l'avait peut-être reçue et
+  //  simplement pas répondue à l'écran. C'est la DIGNITÉ d'un homme, et
+  //  personne ne pouvait corriger la machine.
+  //
+  //  Le retour ne réécrit pas l'histoire : l'écriture d'origine RESTE (elle
+  //  redevient « unterwegs »), le mouvement compensatoire est retiré parce
+  //  qu'il n'a jamais eu lieu physiquement, et l'`audit` du module garde les
+  //  DEUX lignes — celle du Fehlschlag et celle de sa levée.
+  // ============================================================
+  async fehlschlagAufheben(id, wer, grund) {
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    const alt = S.bewegungen.find((b) => b.id === id);
+    if (!alt || alt.typ !== "ausgabe") throw new Error("Ausgabe nicht gefunden");
+    if (!alt.fehlgeschlagen) return alt; // idempotent — pas de trace pour un non-geste
+    if (alt.storniert)
+      throw new Error("Diese Ausgabe wurde storniert — der Fehlschlag lässt sich nicht mehr aufheben");
+    if (!clean(grund)) throw new Error("Der Grund der Aufhebung ist Pflicht");
+    // Le mouvement compensatoire doit être encore là ET intact : si le
+    // matériel a bougé depuis (rendu pour de bon, transféré), on ne le
+    // débooke pas — on refuse plutôt que de fabriquer du stock.
+    const rueck = S.bewegungen.find((b) => b.quelle === "fehlschlag" && b.fehlschlagVon === id);
+    if (!rueck)
+      throw new Error("Die Gegenbuchung dieses Fehlschlags ist nicht mehr da — bitte von Hand korrigieren");
+    const ts = new Date().toISOString();
+    const artikel = S.inventar.find((a) => a.id === alt.artikelId);
+    const befreit = { ...alt };
+    delete befreit.fehlgeschlagen; delete befreit.fehlgeschlagenGrund;
+    delete befreit.fehlgeschlagenVon; delete befreit.fehlgeschlagenTs;
+    befreit.fehlschlagAufgehobenVon = clean(wer) || null;
+    befreit.fehlschlagAufgehobenGrund = clean(grund);
+    befreit.fehlschlagAufgehobenTs = ts;
+    const audit = [...S.audit, { id: uid(), aktion: "ausgabe_fehlschlag_aufgehoben", zielId: id,
+      bewegungId: rueck.id, artikelId: alt.artikelId, baustelle: alt.baustelle,
+      menge: rueck.menge, wer: clean(wer) || null, grund: clean(grund), ts,
+      vorher: { status: "Ausgabe fehlgeschlagen", fehlgeschlagenVon: alt.fehlgeschlagenVon || null,
+        fehlgeschlagenGrund: alt.fehlgeschlagenGrund || null },
+      nachher: { status: "unterwegs" }, daten: { ...befreit } }];
+    await sSet(MATERIAL_KEY, { ...S,
+      bewegungen: S.bewegungen.filter((b) => b.id !== rueck.id)
+        .map((b) => (b.id === id ? befreit : b)), audit });
+    await logEreignis({ domaene: "material", aktion: "ausgabe_fehlschlag_aufgehoben",
+      akteur: clean(wer) || "Material", grund: clean(grund),
+      vorher: `Ausgabe fehlgeschlagen (${alt.fehlgeschlagenVon || "?"}: ${alt.fehlgeschlagenGrund || "—"})`,
+      nachher: "unterwegs", ref: id,
+      details: { artikel: artikel && artikel.name, menge: rueck.menge, baustelle: alt.baustelle } });
+    // La même équipe que pour le Fehlschlag l'apprend — best-effort.
+    materialMelden(materialUebergabeFehlgeschlagenNotif({ bewegungId: id,
+      artikel: artikel && artikel.name, menge: rueck.menge, baustelle: alt.baustelle,
+      grund: "Fehlschlag aufgehoben — " + clean(grund) }));
+    return befreit;
+  },
+
   /** TRANSFERT Baustelle → Baustelle (cahier §8, Bloc 4.1) : « avec les deux
    *  noms et le motif ». UNE opération, DEUX mouvements liés par transferId —
    *  le chantier source rend, le chantier cible reçoit, rien ne passe par un
@@ -832,6 +891,8 @@ const _materialRepositoryRoh = {
   async transferBuchen(a) { return kv.transferBuchen(a); },
   async ausgabeStornieren(id, wer, grund) { return kv.ausgabeStornieren(id, wer, grund); },
   async fehlschlagVerbuchen(id, wer, grund) { return kv.fehlschlagVerbuchen(id, wer, grund); },
+  // 04.09.2026, R6 — le retour du Fehlschlag passe par la MÊME file.
+  async fehlschlagAufheben(id, wer, grund) { return kv.fehlschlagAufheben(id, wer, grund); },
   async qrEinzelKategorieSetzen(kategorie, aktiv, wer) { return kv.qrEinzelKategorieSetzen(kategorie, aktiv, wer); },
   async vorschlagEntscheiden(a) { return kv.vorschlagEntscheiden(a); },
   async rueckgabeEinreichen(a) { return kv.rueckgabeEinreichen(a); },

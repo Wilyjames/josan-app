@@ -252,6 +252,29 @@ export function useLnManagement(data, week, wi, opts = {}) {
       toast && toast(tt("LN akzeptiert — Haken auf der Baustelle gesetzt ✓"));
     };
 
+    // ============================================================
+    //  04.09.2026 — LE RETOUR D'UNE ACCEPTATION.
+    //  `akzeptieren` pose le haken sur la Baustelle ; la reprise le RETIRE —
+    //  sinon le plan continuerait d'affirmer que le Nachweis couvre le jour,
+    //  alors que le document est redevenu « à prüfen ». Même geste que
+    //  `ablehnen` juste en dessous : `setHaken(e, "ln", false)`.
+    //  Le profil et la surcharge de la matrice viennent de l'ÉCRAN (le hook ne
+    //  connaît pas `drole`) : la porte les exige, elle ne les devine pas.
+    // ============================================================
+    const akzeptanzZurueck = async (e, grund, rolle = null, schreibRechte = null) => {
+      const ziel = e.sakra || (e.rec && e.rec.wer) || e.team[0];
+      const r = await lnManagementRepository.akzeptanzZuruecknehmen({
+        key: e.key, rec: e.rec, grund, akteur: ref.current.akteur, rolle, schreibRechte,
+        monat: e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null,
+        baustelle: e.title, wer: ziel, maId: sakraId(ziel), sprache: sakraSprache(ziel),
+      });
+      setHaken(e, "ln", false);
+      sync(r.ln);
+      verlaufQ.refetch();
+      toast && toast(tt("Entscheidung zurückgenommen"));
+      return r;
+    };
+
     const ablehnen = async (e, grundId, note) => {
       // Émission centralisée dans le repository (refus + escalade) : un seul
       // endroit émet, sinon un même refus produit deux cloches. La langue et
@@ -770,7 +793,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       tankbelegZuordnen, tankbelegAufheben, tankbelegZeitraumZuordnen, tankbelegAnrZuordnen,
       verlauf: verlaufQ.data || [],
       laedt: verlaufQ.isLoading,
-      akzeptieren, ablehnen, neuZuordnen, alsErhalten, reSetzen,
+      akzeptieren, akzeptanzZurueck, ablehnen, neuZuordnen, alsErhalten, reSetzen,
       sakraAnschreiben, anmahnen, dateiLoeschen, tankbelegDateiLoeschen,
       // Rechnung
       rechnung: abgleich,

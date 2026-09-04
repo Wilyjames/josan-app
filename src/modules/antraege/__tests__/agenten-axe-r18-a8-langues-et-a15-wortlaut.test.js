@@ -102,9 +102,26 @@ describe("R18 · A8 — les motifs de refus, dans les six langues", () => {
   // rétrécir : une phrase de PLUS fait rougir le banc sur-le-champ.
   // 03.09 (17 h 15) : les six ont été posées par la session dans les cinq
   // langues — la dette est VIDE, et la liste reste comme garde.
+  //
+  // 04.09.2026 (ronde 6, constructeur kraftstoff+antraege) — CINQ MOTIFS
+  // NEUFS, ET LEUR DETTE NOMMÉE, selon le mécanisme que ce banc a lui-même
+  // établi le 03.09 : les portes de RETOUR demandées par Wilfrid
+  // (`genehmigungZuruecknehmen`, `abzugStornieren` — audit ENTSCHEIDUNGEN-
+  // OHNE-RUECKWEG § 2, verdicts « IRRÉVERSIBLE » et « argent, montant non
+  // corrigeable après écriture ») lèvent cinq refus VISIBLES par le
+  // Mitarbeiter et par la Lohnbuchhaltung. Leur traduction vit dans
+  // `src/i18n.auto.js`, HORS de la propriété de cet agent (interdit
+  // d'écriture) : les cinq × cinq traductions sont rendues à la session
+  // (i18n_manquant). Le plafond passe donc de 0 à 5 — et il ne peut que
+  // rétrécir : une phrase de PLUS fait rougir le banc sur-le-champ, et
+  // chacune de ces cinq DOIT sortir de la liste le jour où elle est payée
+  // (c'est la clause `ohne.sort()` ci-dessous qui l'exige).
+  // 04.09.2026 (04 h 25) : la dette est PAYEE — les cinq motifs (Rücknahme, genehmigte Entscheidung,
+  // Lohn abgezogen, Lohnbuchhaltung storniert, Abzug existiert nicht) ont leurs cinq langues. La liste
+  // reste, vide : tout motif NEUF sans traduction rougit ici.
   const OHNE_UEBERSETZUNG = [];
 
-  it("LA LOI DU REFUS EN SIX LANGUES : les treize motifs du magasin sont traduits — la liste des manquants est VIDE", () => {
+  it("LA LOI DU REFUS EN SIX LANGUES : les motifs du magasin sont traduits — sauf la dette NOMMÉE, ni une phrase de plus", () => {
     const meldungen = deutscheMeldungen();
     expect(meldungen.length, "le banc doit avoir trouvé de quoi mesurer")
       .toBeGreaterThan(8);

@@ -130,9 +130,17 @@ const _entscheidungen = {
       verlauf: [...(e.verlauf || []), { status: w.urteil, ts: new Date().toISOString(),
         von: akteur || null, notiz: clean(notiz) || null }] };
     await sSet(ENTSCHEIDUNG_KEY, { entscheidungen: alt.map((x) => (x.id === id ? neu : x)) });
+    // 04.09.2026 — la MESURE peut désormais être RECTIFIÉE à l'écran
+    // (`Messung korrigieren`). Une rectification sans état d'avant serait un
+    // chiffre qui remplace un chiffre : le journal porte les deux, plus le
+    // motif que l'écran exige de la correction (garde n°158).
     await logEreignis({ domaene: "statistik", aktion: "entscheidung_wirkung", akteur,
-      ref: id, details: { geplant: (+e.potenzialKosten || 0) + (+e.potenzialErloes || 0),
-        erreicht: +erreicht, urteil: w.urteil, quote: w.quote } });
+      ref: id, grund: clean(notiz) || null,
+      vorher: e.erreicht != null ? `${euro(e.erreicht)} · ${e.status}` : null,
+      nachher: `${euro(+erreicht)} · ${w.urteil}`,
+      details: { geplant: (+e.potenzialKosten || 0) + (+e.potenzialErloes || 0),
+        erreicht: +erreicht, urteil: w.urteil, quote: w.quote,
+        korrektur: e.erreicht != null } });
     invalidiere();
     return neu;
   },

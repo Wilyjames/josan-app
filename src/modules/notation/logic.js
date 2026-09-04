@@ -423,3 +423,51 @@ export function notationFuerMa(ereignisse, mitarbeiterId, startwert = NOTE_START
     stellungnahmen: eigene.filter((e) => e.quelle === "stellungnahme").length,
   };
 }
+
+// ------------------------------------------------------------
+//  04.09.2026 — R6 · « UN POINT DE NOTE POSÉ À LA MAIN NE SE REPRENAIT PAS »
+//  (audit ENTSCHEIDUNGEN-OHNE-RUECKWEG l.163, l.453 ; verdict IRRÉVERSIBLE —
+//  « la porte existe et est inatteignable »).
+//
+//  CE QUI ÉTAIT MESURÉ : `objektivBuchen` (StellungnahmeBereich.jsx l.331)
+//  appelle `bewertungHinzufuegen` SANS `refId` ; la seule reprise du module,
+//  `bewertungZuruecknehmen` (repository.js l.240), EXIGE un `refId` (l.241) et
+//  rend `{ entfernt: 0 }` sans lui. Le −5 posé d'un clic sur la note d'un
+//  homme n'avait donc aucun retour, pour personne, jamais — et la note reste
+//  le seul chiffre de la maison qu'il ne voit pas (Wortlaut 32).
+//
+//  LA RÈGLE POSÉE PAR WILFRID (04.09.2026) : toute décision tranchée reste
+//  RÉVISABLE par un rôle habilité, avec MOTIF obligatoire, ancien → nouveau
+//  au Verlauf et refus sur mois clos. Ces deux fonctions sont la moitié PURE
+//  de cette règle (la porte les applique, l'écran les redit).
+//
+//  Le domaine « notation » n'existe pas dans `SCHREIB_BEREICHE` (roles.js
+//  n'est pas de cette main) : la liste ci-dessous est une MESURE, pas un
+//  arbitrage — EXACTEMENT les quatre profils qui portent déjà la vue
+//  `notation` (roles.js l.144, l.145, l.152, l.161), pas un de plus.
+// ------------------------------------------------------------
+export const NOTATION_KORREKTUR_ROLLEN = ["master", "chefin", "teamleiter", "einsatzleiter"];
+
+/** Ce rôle peut-il reprendre un point de note ? */
+export function darfNoteKorrigieren(drole) {
+  return NOTATION_KORREKTUR_ROLLEN.includes(String(drole || ""));
+}
+
+/** Le refus, ou null quand la reprise est recevable. Rend un MOTIF, jamais
+ *  une phrase déjà traduite : l'écran choisit le mot, la porte le lève.
+ *  Ordre : l'identité d'abord (on ne juge pas le droit sur un fantôme), puis
+ *  le droit, puis le motif — le même ordre que `schuldEntscheiden` (n°203). */
+export function bewertungKorrekturFehler({ bewertung, drole, grund } = {}) {
+  if (!bewertung) return "Bewertung nicht gefunden";
+  if (!darfNoteKorrigieren(drole)) return "Keine Berechtigung für diese Korrektur";
+  if (!clean(grund)) return "Ohne Begründung kann kein Notenpunkt zurückgenommen werden";
+  return null;
+}
+
+/** Le mois d'un événement de note — c'est lui que le verrou de clôture
+ *  interroge. Un événement sans date n'appartient à aucun mois : on ne
+ *  bloque que ce qu'on SAIT daté (même prudence que `konvArchiviert`). */
+export function bewertungMonat(bewertung) {
+  const iso = String((bewertung && bewertung.createdAt) || "");
+  return /^\d{4}-\d{2}/.test(iso) ? iso.slice(0, 7) : null;
+}

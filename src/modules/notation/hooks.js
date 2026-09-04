@@ -41,6 +41,8 @@ export function useNotation() {
       stellungnahmeStatus: aktion((a) => notationRepository.stellungnahmeStatus(a)),
       schuldEntscheiden: aktion((a) => notationRepository.schuldEntscheiden(a)),
       stellungnahmeLoeschen: aktion((a) => notationRepository.stellungnahmeLoeschen(a)),
+      // 04.09.2026 — R6 : reprendre un point de note posé à la main.
+      bewertungLoeschen: aktion((a) => notationRepository.bewertungLoeschen(a)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q.data, q.isLoading]);

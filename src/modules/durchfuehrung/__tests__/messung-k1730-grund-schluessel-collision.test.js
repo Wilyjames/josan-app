@@ -83,10 +83,11 @@ describe("K-1730 — « Grund » collisionne avec « Base » au catalogue", () =
       .toContain("Base: " + grundLabel("krank"));
   });
 
-  it("(c) la clef désambiguïsée n'existe encore dans AUCUNE des cinq langues (rien à brancher pour l'instant)", () => {
+  it("(c) 04.09.2026 : la clef désambiguïsée « Grund: » existe dans les cinq langues, et ne collisionne plus avec « Grund » (Base)", () => {
     for (const l of SPRACHEN) {
       expect(ttFor(l, "Grund (Meldung)")).toBe("Grund (Meldung)");
-      expect(ttFor(l, "Grund:")).toBe("Grund:");
+      expect(ttFor(l, "Grund:"), `${l} : la clef porte sa traduction`).not.toBe("Grund:");
+      expect(ttFor(l, "Grund:"), `${l} : jamais le contresens « Base »`).not.toMatch(/^Base/);
     }
   });
 });

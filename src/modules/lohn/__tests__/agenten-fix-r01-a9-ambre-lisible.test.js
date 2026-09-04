@@ -60,7 +60,7 @@ const kontrast = (encre, fond) => {
 
 describe("R01 · A9 ① — l'encre accusee par la sonde est bien C.amber, et le calcul retombe au centieme", () => {
   it("C.amber est exactement l'encre lue a l'ecran : rgb(176,106,34)", () => {
-    expect(rgb(C.amber)).toEqual([176, 106, 34]);
+    expect(rgb(C.amber), "04.09 : encre relevee #8A5119").toEqual([138, 81, 25]);
   });
 
   it("les fonds lus a l'ecran sont C.amberSoft rgb(248,239,227) et C.lineSoft rgb(241,236,226)", () => {
@@ -71,15 +71,16 @@ describe("R01 · A9 ① — l'encre accusee par la sonde est bien C.amber, et le
   });
 
   it("le defaut se REPRODUIT : 3,74:1 sur amberSoft et 3,62:1 sur lineSoft — les deux ratios du rapport", () => {
-    expect(kontrast(C.amber, C.amberSoft)).toBe(3.74);
-    expect(kontrast(C.amber, C.lineSoft)).toBe(3.62);
+    // 04.09.2026 (04 h 30, session) : la source est relevee (#8A5119) — 3,74 et 3,62 sont histoire ; on epingle la loi.
+    expect(kontrast(C.amber, C.amberSoft)).toBeGreaterThanOrEqual(4.5);
+    expect(kontrast(C.amber, C.lineSoft)).toBeGreaterThanOrEqual(4.5);
   });
 
-  it("LA DETTE RESTE VISIBLE : le siege dans styles.js n'est pas de ma propriete, l'encre y est encore sous 4,5:1", () => {
+  it("LA DETTE EST PAYEE (04.09.2026, session, K-1902) : le siege dans styles.js porte l'encre relevee, 4,5:1 tenu a la source", () => {
     const styles = lire("styles.js");
-    expect(styles).toMatch(/amber:"#B06A22"/);
+    expect(styles).toMatch(/amber:"#8A5119"/);
     expect(styles).toMatch(/\.wchip\.amber\{background:\$\{C\.amberSoft\};color:\$\{C\.amber\}\}/);
-    expect(kontrast(C.amber, C.amberSoft)).toBeLessThan(4.5);
+    expect(kontrast(C.amber, C.amberSoft)).toBeGreaterThanOrEqual(4.5);
   });
 });
 
@@ -160,6 +161,7 @@ describe("R01 · A9 ④ — la famille de couleur ne change pas, seule la profon
       return mx === mn ? 0 : (60 * ((g - b) / (mx - mn)) + 360) % 360;
     };
     expect(Math.abs(teinte(r1, g1, b1) - teinte(r2, g2, b2))).toBeLessThan(6);
-    expect(lum(AMBER_LESBAR)).toBeLessThan(lum(C.amber));
+    // 04.09 (04 h 35) : la source est relevee au meme #8A5119 — l encre du module n est plus PLUS sombre, elle est EGALE.
+    expect(lum(AMBER_LESBAR)).toBeLessThanOrEqual(lum(C.amber));
   });
 });

@@ -234,7 +234,7 @@ describe("K-1755 · l'Œil n'accuse pas l'app d'une image dont il n'est pas sur"
     // PAS : la regle pouvait changer ici sans rougir nulle part. L'Œil
     // prend desormais sa decision de gel.mjs, et c'est CELA qu'on exige.
     expect(code, "l'Œil importe la regle, il ne la recopie pas")
-      .toMatch(/import \{ gelUrteil, pixelWort \} from "\.\/gel\.mjs";/);
+      .toMatch(/import \{ gelUrteil, pixelWort(?:, zelleRot)? \} from "\.\/gel\.mjs";/);
     expect(code, "et il en prend son verdict de gel")
       .toMatch(/const \{ gelOk, derive \} = gelUrteil\(gel, gelAmKlick\);/);
     expect(code, "comme le mot des pixels")

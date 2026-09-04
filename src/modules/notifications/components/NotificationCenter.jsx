@@ -166,7 +166,19 @@ export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, o
             pas quand elle a été lue ». Le balayage ne touche QUE les familles
             dont il sait lire la condition de clôture ; il dit combien il en a
             laissées, pour qu'on ne croie pas la liste passée en revue. */}
-        {(list || []).length > 0 && (
+        {/* 04.09.2026 — R6 · LA FAILLE DE RÔLE, RÉPARÉE.
+            (audit ENTSCHEIDUNGEN-OHNE-RUECKWEG l.303 : « AUCUNE GARDE DE
+            RÔLE — le bouton voisin, deux lignes plus haut, porte la garde
+            n°302. En vue empruntée, un Master ne peut pas marquer une
+            notification lue, mais peut en supprimer plusieurs
+            définitivement. » ; l.437 : « poser la garde sur 🧹 ».)
+            La condition de rendu était `list.length > 0`, rien d'autre : le
+            geste le plus destructeur du panneau était le SEUL sans garde,
+            juste sous celui qui en porte une. Elle est la MÊME que sa
+            voisine — le handler manque en vue empruntée, donc le bouton ne
+            se monte pas. Partout ailleurs le handler existe : rien ne change
+            pour personne qui avait déjà le droit. */}
+        {(list || []).length > 0 && onAufgeraeumt && (
           <button className="nc-alle" disabled={raeumt} title={tt("Geprüft werden") + ": "
             + PRUEFBARE.map((p) => tt(p.wort)).join(" · ")}
             onClick={async () => {

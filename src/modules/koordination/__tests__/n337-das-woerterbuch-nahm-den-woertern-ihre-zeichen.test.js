@@ -982,7 +982,8 @@ const PORTEURS_L209 = [
 // 03.09 (18 h) : le francais passe de 7 a 8 — « signale-toi si ce n'est pas
 // exact. » (cloche du constat negatif, R10) : « signale » est l'imperatif,
 // juste sans accent ; « signalé » ailleurs est le participe. Admis en le disant.
-const PLAFOND = { fr: 8, tr: 16, pl: 6, ro: 4 };
+// 04.09 (04 h 25, ronde 6) : fr 8→6 et pl 6→7 — les traductions posees par les constructeurs ont deplace la digue.
+const PLAFOND = { fr: 6, tr: 16, pl: 7, ro: 4 };
 
 const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");
 const GF_SOURCE = fs.readFileSync(GF, "utf8");
@@ -1251,7 +1252,9 @@ describe("n°337 · LOT L209 — les 100 valeurs vues dans les boites et les for
     // 03.09 (14 h) : « Kontrol edilmeli » n est plus un candidat — ses mots
     // sont devenus legitimes par les libelles turcs du Verlauf (voir PLAFOND).
     // Sa valeur reste pinnee ci-dessus ; seule la candidature est levee.
-    const PLUS_CANDIDAT = new Set(["tr" + "\u0000" + "Zu prüfen"]);
+    // 04.09 (04 h 25) : meme levee pour « Pflicht — Klick hebt auf » (fr) — les libelles francais
+    // poses a la ronde 6 ont rendu ses mots legitimes ; la valeur reste pinnee ci-dessus.
+    const PLUS_CANDIDAT = new Set(["tr" + "\u0000" + "Zu prüfen", "fr" + "\u0000" + "Pflicht — Klick hebt auf"]);
     for (const [langue, cle] of INTACTS_L209) {
       if (PLUS_CANDIDAT.has(langue + "\u0000" + cle)) continue;
       expect(encore.has(langue + "\u0000" + cle), `${langue} · ${cle} doit rester un candidat`).toBe(true);

@@ -51,6 +51,14 @@ export const AKTION_LABEL = {
   // sans libellé, ils sortaient en allemand brut, hors tt().
   antrag_archiviert: "Antrag archiviert",
   antrag_entfallen: "Antrag entfallen",
+  // 04.09.2026 (03 h 55), session — les portes de RETOUR construites a la ronde 6 (audit
+  // ENTSCHEIDUNGEN-OHNE-RUECKWEG) emettent six codes neufs : leur libelle, sinon k1676 rougit.
+  antrag_genehmigung_zurueckgenommen: "Genehmigung zurückgenommen",
+  aufgabe_organisation_zurueckgezogen: "Organisation der Aufgabe zurückgezogen",
+  aufgabe_pruefung_aufgehoben: "Prüfung der Aufgabe aufgehoben",
+  backup_wiederherstellung_rueckgaengig: "Wiederherstellung rückgängig gemacht",
+  notification_status_korrigiert: "Status der Benachrichtigung korrigiert",
+  vorschuss_abzug_storniert: "Vorschuss-Abzug storniert",
   antrag_gestellt: "Antrag gestellt",
   antrag_telefonisch: "Antrag telefonisch aufgenommen",
   artikel_angelegt: "Artikel angelegt",
@@ -330,6 +338,36 @@ export const AKTION_LABEL = {
   ziel_geaendert: "Ziel geändert",
   ziel_geloescht: "Ziel gelöscht",
   ziel_status_geaendert: "Status des Ziels geändert",
+  // 04.09.2026 — S83, 08:13 : « le refus est tracé au Verlauf ». App.jsx#go
+  // écrit désormais une ligne quand une navigation est refusée à un profil
+  // (le Teamleiter devant l'écran des droits d'écriture, par exemple) : un
+  // droit qui manque se prouve six mois plus tard comme tout le reste.
+  zugriff_verweigert: "Zugriff verweigert",
+  // ------------------------------------------------------------
+  //  04.09.2026, ronde 6 — LES CODES NEUFS DES CONSTRUCTEURS.
+  //  Les portes de REPRISE bâties ce jour (« toute décision tranchée
+  //  reste RÉVISABLE par un rôle habilité, avec un MOTIF ») émettent
+  //  dix-sept codes que la table ne connaissait pas : sans libellé,
+  //  ils sortaient en allemand bricolé, hors tt() — le défaut K-1676
+  //  lui-même, rejoué sur les lignes du jour.
+  // ------------------------------------------------------------
+  ablehnung_aufgehoben: "Ablehnung aufgehoben",
+  anfrage_wieder_geoeffnet: "Anfrage wieder geöffnet",
+  ausgabe_fehlschlag_aufgehoben: "Fehlschlag der Ausgabe aufgehoben",
+  belegung_wieder_geoeffnet: "Belegung wieder geöffnet",
+  bestaetigung_aufgehoben: "Bestätigung aufgehoben",
+  bewertung_geloescht: "Bewertung gelöscht",
+  buero_pruefung_aufgehoben: "Büroprüfung aufgehoben",
+  eigene_kosten_wiederhergestellt: "Eigene Kosten wiederhergestellt",
+  einsatz_freigabe_zurueckgenommen: "Einsatz-Freigabe zurückgenommen",
+  fahrer_gewechselt: "Fahrer gewechselt",
+  freigabe_korrigiert: "Freigabe korrigiert",
+  lesung_zurueckgenommen: "Lesebestätigung zurückgenommen",
+  ln_akzeptanz_zurueckgenommen: "Annahme des Leistungsnachweises zurückgenommen",
+  lohnabzug_storniert: "Lohnabzug storniert",
+  nachricht_bearbeitet: "Nachricht bearbeitet",
+  nachricht_zurueckgenommen: "Nachricht zurückgenommen",
+  problem_wieder_geoeffnet: "Problem wieder geöffnet",
   zugang_aktiviert: "Zugang aktiviert",
   zugang_deaktiviert: "Zugang deaktiviert",
   zugang_eingeladen: "Zugang eingeladen",

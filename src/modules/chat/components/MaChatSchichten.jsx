@@ -12,7 +12,9 @@ import { useMaBaustellen, useKonversation, useSchichtUnread } from "../hooks.js"
 import { chatRepository } from "../repository.js";
 // 03.09.2026 — R16, vague de rejeu : la clé d'envoi (garde morte de Q31) et
 // la lecture du verdict rendu par le repository (Q30) vivent en PUR, l.264 sq.
-import { partnerAus, neuerSendeSchluessel, sendeGelungen } from "../logic.js";
+import { partnerAus, neuerSendeSchluessel, sendeGelungen,
+  // 04.09.2026 — R6 : la fenetre des 30 minutes que l ecran PROMET.
+  darfBearbeiten } from "../logic.js";
 import ContactActions from "../../../components/ContactActions.jsx";
 // n°310 (famille (ii), Wortlaut 162) : une seule autorite pour le mot
 // du verrou — roles.js l. 400-402.
@@ -142,6 +144,11 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen 
   // 03.09.2026 — R16 ② : le motif d'un envoi refusé ('nurLesen' | 'archiviert'),
   // jamais une phrase : l'écran choisit le mot qu'il porte DÉJÀ pour ce motif.
   const [hinweis, setHinweis] = useState(null);
+  // 04.09.2026 — R6 : la rédaction en cours de correction (id du message) et
+  // son brouillon. Une seule bulle à la fois : deux champs ouverts feraient
+  // deux vérités pour un même fil.
+  const [bearbeite, setBearbeite] = useState(null);
+  const [entwurf, setEntwurf] = useState("");
   // 03.09.2026 — R16 ① : la clé d'envoi de la rédaction en cours (voir senden).
   const schluesselRef = useRef(null);
   // 03.09.2026 — R16 ① (second bord) : la piece jointe deja enregistree pour
@@ -157,6 +164,27 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen 
   // il doit donc absorber le rejet plutôt que de le laisser filer.
   useEffect(() => { if (nurLesen) return; chatRepository.alsGelesen(aktiv.konvId, michId).catch((e) => console.warn("[chat] alsGelesen", e)); }, [aktiv.konvId, michId, anzahl, nurLesen]);
   useEffect(() => { endRef.current?.scrollIntoView?.({ block: "end" }); }, [anzahl]);
+
+  // 04.09.2026 — R6 · LES DEUX GESTES QUE LA PHRASE PROMETTAIT.
+  // Le verdict du repository est LU (R16 ② : « ce retour n'était lu par
+  // personne ») : un refus se DIT avec un mot que l'écran porte déjà, et le
+  // brouillon reste. La confirmation du retrait passe par `frage` quand
+  // l'écran en a une ; à défaut, la bulle retirée reste visible et se
+  // ré-écrit — le geste n'est donc pas terminal, ce que la règle du 04.09
+  // exige de toute décision.
+  const sageRefus = (grund) => setHinweis(grund === "archiviert" ? "archiviert" : "nurLesen");
+  const speichereKorrektur = async (nachrichtId) => {
+    const t = String(entwurf || "").trim();
+    if (!t) return;
+    const r = await konv.bearbeiten(nachrichtId, t, { nurLesen });
+    if (r && r.verboten) { sageRefus(r.verboten); return; }
+    setBearbeite(null); setEntwurf(""); setHinweis(null);
+  };
+  const zieheZurueck = async (nachrichtId) => {
+    const r = await konv.zuruecknehmen(nachrichtId, null, { nurLesen });
+    if (r && r.verboten) { sageRefus(r.verboten); return; }
+    setBearbeite(null); setHinweis(null);
+  };
 
   const senden = async () => {
     const t = txt.trim();
@@ -225,6 +253,13 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen 
             waMsg={tt("Hallo, kurze Frage zur Schicht:")} className="cfh-contact" />
         )}
         {archiviert && <span className="csk-tag archiv">{tt("archiviert")}</span>}
+        {/* 04.09.2026 — R6 (audit l.266) : l'ouverture du fil signe TOUS les
+            messages (l.158, effet automatique). Ce bouton rend le fil non-lu
+            pour CE lecteur, et pour lui seul — le badge repart. */}
+        {!nurLesen && michId && (
+          <button className="linkbtn no-print" title={tt("Zurücknehmen")}
+            onClick={() => konv.alsUngelesen()}>↩ {tt("gelesen")}</button>
+        )}
       </div>
 
       {/* Équipe du Schicht — chaque coéquipier peut être écrit en PRIVÉ (§4)
@@ -259,6 +294,12 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen 
           // messages « miens » quand les deux côtés étaient nuls/vides — le
           // repli par le nom n'a de sens que si le nom du lecteur existe.
           const mine = (michId && m.vonId === michId) || (!!name && m.vonName === name);
+          // 04.09.2026 — R6 : la promesse « 30 Minuten bearbeiten oder
+          // löschen » (App.jsx l.11220) était FAUSSE ici — la bulle n'avait
+          // ni ✎ ni 🗑, et le repository aucune porte. La règle pure décide,
+          // pour que l'écran et le réseau refusent la même chose (Q30/A1).
+          const korrigierbar = darfBearbeiten(m,
+            { michId, archiviert, nurLesen }).ok;
           return (
             <div key={m.id} className={"bub" + (mine ? " me" : "")}>
               {!mine && <div className="bub-n"><Initialen name={m.vonName} size={20} />{m.vonName}</div>}
@@ -266,9 +307,32 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen 
                 {m.dateiId
                   ? <ChatAnhang dateiId={m.dateiId} name={m.dateiName} tt={tt} onOpen={setVorschau} />
                   : (m.dateiName && <span className="chat-datei">📎 {m.dateiName} </span>)}
-                {m.text}
+                {/* Une bulle retirée ne DISPARAÎT pas : elle le dit. Sinon un
+                    homme se souviendrait d'une consigne que plus personne ne
+                    retrouve, et le doute retomberait sur lui. */}
+                {m.zurueckgezogen ? <em className="fns">{tt("Gelöscht")}</em> : m.text}
               </div>
-              <div className="bub-m">{fmtZeit(m.ts)}</div>
+              <div className="bub-m">
+                {fmtZeit(m.ts)}
+                {m.bearbeitetAm && <span className="bub-korr"> · {tt("bearbeitet")}</span>}
+                {korrigierbar && bearbeite !== m.id && (
+                  <span className="bub-akt no-print">
+                    <button className="linkbtn" title={tt("Bearbeiten")}
+                      onClick={() => { setBearbeite(m.id); setEntwurf(m.text || ""); }}>✎</button>
+                    <button className="linkbtn" title={tt("Löschen")}
+                      onClick={() => zieheZurueck(m.id)}>🗑</button>
+                  </span>
+                )}
+              </div>
+              {korrigierbar && bearbeite === m.id && (
+                <div className="bub-edit no-print">
+                  <input className="inp sm" value={entwurf} autoFocus
+                    onChange={(e) => setEntwurf(e.target.value)}
+                    onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); speichereKorrektur(m.id); } }} />
+                  <button className="btn-ghost sm" onClick={() => speichereKorrektur(m.id)}>{tt("Speichern")}</button>
+                  <button className="linkbtn" onClick={() => setBearbeite(null)}>{tt("Abbrechen")}</button>
+                </div>
+              )}
             </div>
           );
         }) : (

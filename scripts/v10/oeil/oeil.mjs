@@ -58,7 +58,12 @@ import { portFrei, bodenBesetzt, lebtNoch } from "../porte/baumbewegung.mjs";
 // pures etaient prouvees par agenten-fix-instrument-k1755-k1758, mais
 // l'Œil recopiait la meme regle a la main et n'importait rien — un
 // changement de la regle ICI serait passe sous un banc reste vert.
-import { gelUrteil, pixelWort } from "./gel.mjs";
+// 04.09.2026 (correcteur d'instrument, K-1857) — `zelleRot` rejoint les
+// deux autres : le verdict d'une cellule vit AUSSI en fonction pure, la
+// ou un banc le joue. Il comparait encore les pixels sous `--referenz`,
+// alors que `pixelWort` avait deja appris a ne pas le faire — deux
+// moities de la meme regle, une seule reparee (voir gel.mjs).
+import { gelUrteil, pixelWort, zelleRot } from "./gel.mjs";
 // 03.09.2026 (soir, couloir B) — L6 sur un DEGRADE. La page rend les faits
 // bruts (couleur du texte, `background-image` calcule, taille, graisse) ;
 // le jugement vit en fonctions pures, ici importees et jamais recopiees
@@ -654,18 +659,98 @@ async function jouer() {
             v.addEventListener(ev, () => fini(true), { once: true });
             setTimeout(() => fini(false), ms);
           });
+          // ============================================================
+          //  04.09.2026 (correcteur d'instrument, K-1867) — LA FRAME PEINTE
+          //  N'EST PAS `currentTime`, ET C'EST TOUT LE FLOTTEMENT.
+          //
+          //  MESURE QUI FONDE CETTE REPARATION (13 laufs consecutifs sur un
+          //  dist inchange, 04.09 02h55-03h10) : anmeldung.tablette.hell a
+          //  rendu 88c92bc75e6e1efa DOUZE fois et 67e3cef0963c7700 UNE fois.
+          //  Les deux PNG sont sur le disque et ont ete DIFFUSES pixel a
+          //  pixel : 732 369 pixels differents sur 786 432 (93,13 %), boite
+          //  PLEIN CADRE (0..767 x 0..1023), 1024 lignes sur 1024 touchees,
+          //  delta max 93 et delta moyen 8,62 — la signature d'une AUTRE
+          //  IMAGE DU FILM vue a travers les voiles semi-transparents de
+          //  l'ecran, jamais celle d'un antialiasing (localise) ni d'une
+          //  police (quelques lignes). Et dans les DEUX laufs, l'etat
+          //  declare etait rigoureusement le meme, aux deux instants :
+          //  readyState 4, currentTime 0, paused true, gele true,
+          //  derive_seit_dem_gel false. C'est la preuve directe que
+          //  `currentTime === 0` NE PROUVE PAS que la frame zero est PEINTE.
+          //
+          //  LA CAUSE : `v.currentTime = 0` quand currentTime vaut DEJA 0 ne
+          //  declenche rien — ni "seeked", ni presentation d'une nouvelle
+          //  frame au compositeur. La frame qui reste affichee est celle qui
+          //  avait ete decodee AVANT la pause, et elle depend de l'instant ou
+          //  la pause est tombee : d'un lauf a l'autre, une image differente.
+          //  Le gel arretait bien la video ; il ne repeignait pas l'ecran.
+          //
+          //  LE REMEDE, EN DEUX MOITIES QUI NE VALENT QUE PRISES ENSEMBLE :
+          //   ① un SEEK ALLER-RETOUR force (ailleurs, puis zero) : il y a
+          //     toujours une presentation, meme si on etait deja a zero ;
+          //   ② la frame REELLEMENT PRESENTEE se lit, au lieu de se
+          //     supposer — `requestVideoFrameCallback` rend le `mediaTime`
+          //     de chaque image poussee au compositeur. Le gel n'est tenu
+          //     que si la derniere image presentee est celle de zero.
+          //  Sans rVFC (navigateur qui ne l'a pas), on retombe exactement
+          //  sur l'ancien jugement : on ne transforme pas un manque de
+          //  mesure en TROU permanent.
+          // ============================================================
+          const rvfcDispo = typeof HTMLVideoElement !== "undefined"
+            && typeof HTMLVideoElement.prototype.requestVideoFrameCallback === "function";
+          // Le journal des images PRESENTEES, par video, garde sur la page :
+          // le declic (plus bas) le relit pour savoir si l'image a bouge.
+          window.__oeilFrames = new Map();
+          const suivre = (v, i) => {
+            if (!rvfcDispo) return;
+            const tour = (_maintenant, meta) => {
+              window.__oeilFrames.set(i, { mediaTime: meta ? meta.mediaTime : null });
+              try { v.requestVideoFrameCallback(tour); } catch { /* video detruite */ }
+            };
+            try { v.requestVideoFrameCallback(tour); } catch { /* aucune image a venir */ }
+          };
+          const attendreFrameZero = (i, ms) => new Promise((res) => {
+            const t0 = performance.now();
+            const voir = () => {
+              const f = window.__oeilFrames.get(i);
+              if (f && f.mediaTime !== null && Math.abs(f.mediaTime) < 0.001) return res(true);
+              if (performance.now() - t0 > ms) return res(false);
+              requestAnimationFrame(voir);
+            };
+            voir();
+          });
           const etats = [];
-          for (const v of [...document.querySelectorAll("video")]) {
+          const videos = [...document.querySelectorAll("video")];
+          for (let i = 0; i < videos.length; i++) {
+            const v = videos[i];
             try {
               // ① les donnees d'abord — sans elles, c'est le poster qui est peint.
               if (v.readyState < 2) { try { v.load(); } catch { /* pas de source */ } await attendre(v, "loadeddata", budget); }
-              // ② le gel ensuite, et seulement ensuite.
+              // ② on ecoute les images AVANT de toucher a la video : une
+              // presentation ratee ne se rattrape pas apres coup.
+              suivre(v, i);
+              // ③ le gel ensuite, et seulement ensuite.
               v.pause();
-              if (v.currentTime !== 0) { const seek = attendre(v, "seeked", budget); v.currentTime = 0; await seek; }
+              const duree = Number.isFinite(v.duration) && v.duration > 0.2 ? v.duration : 0;
+              if (duree) {
+                // L'ALLER-RETOUR : deux seeks reels, donc deux presentations.
+                const ailleurs = Math.min(0.1, duree / 2);
+                let seek = attendre(v, "seeked", budget); v.currentTime = ailleurs; await seek;
+                seek = attendre(v, "seeked", budget); v.currentTime = 0; await seek;
+              } else if (v.currentTime !== 0) {
+                const seek = attendre(v, "seeked", budget); v.currentTime = 0; await seek;
+              }
+              // ④ et l'image posee se PROUVE, elle ne se suppose pas.
+              const framePosee = rvfcDispo ? await attendreFrameZero(i, 3000) : null;
+              const f = window.__oeilFrames.get(i) || null;
               etats.push({
                 readyState: v.readyState, currentTime: v.currentTime, paused: v.paused,
                 peint: v.readyState >= 2 ? "frame" : "poster",
-                gele: v.readyState >= 2 && v.paused && v.currentTime === 0,
+                rvfc: rvfcDispo, frame_mediaTime: f ? f.mediaTime : null, frame_posee: framePosee,
+                // `framePosee === null` = pas de rVFC : l'ancien jugement,
+                // ni plus severe ni plus laxiste. `false` = on a demande
+                // l'image zero et elle n'est pas venue : le gel n'a pas tenu.
+                gele: v.readyState >= 2 && v.paused && v.currentTime === 0 && framePosee !== false,
               });
             } catch (e) { etats.push({ gele: false, erreur: String(e).slice(0, 120) }); }
           }
@@ -737,17 +822,29 @@ async function jouer() {
             setTimeout(() => fini(false), ms);
           });
           const etats = [];
-          for (const v of [...document.querySelectorAll("video")]) {
+          const videos = [...document.querySelectorAll("video")];
+          for (let i = 0; i < videos.length; i++) {
+            const v = videos[i];
             try {
-              const derive = !v.paused || v.currentTime !== 0;
+              // 04.09 (K-1867) — LA DERIVE SE LIT AUSSI SUR L'IMAGE POSEE.
+              // Le journal des presentations tenu par le gel (window.
+              // __oeilFrames) dit quelle image le compositeur a REELLEMENT
+              // poussee depuis. Une video peut etre a l'arret, a
+              // currentTime 0, et montrer une autre frame : c'est
+              // exactement le flottement mesure a 93,13 % de pixels sur
+              // anmeldung.tablette.hell, avec un etat declare irreprochable.
+              const f = (window.__oeilFrames && window.__oeilFrames.get(i)) || null;
+              const frameDerive = !!(f && f.mediaTime !== null && Math.abs(f.mediaTime) >= 0.001);
+              const derive = !v.paused || v.currentTime !== 0 || frameDerive;
               if (derive) {
                 v.pause();
                 if (v.currentTime !== 0) { const seek = attendre(v, "seeked", 3000); v.currentTime = 0; await seek; }
               }
               etats.push({
                 readyState: v.readyState, currentTime: v.currentTime, paused: v.paused,
+                frame_mediaTime: f ? f.mediaTime : null, frame_derive: frameDerive,
                 derive_seit_dem_gel: derive,
-                gele: v.readyState >= 2 && v.paused && v.currentTime === 0,
+                gele: v.readyState >= 2 && v.paused && v.currentTime === 0 && !frameDerive,
               });
             } catch (e) { etats.push({ gele: false, erreur: String(e).slice(0, 120) }); }
           }
@@ -824,8 +921,10 @@ async function jouer() {
         // n426 : le verdict ne se prononce sur les pixels que si le gel a
         // tenu. Un trou de mesure se juge, il ne se confond pas avec une
         // regression (meme doctrine que le doublon de cellules, K-0084).
-        const rouge = !verdicts.L1 || !verdicts.L2 || !verdicts.L3 || !verdicts.L4
-          || !verdicts.L5 || !verdicts.L6 || (gelOk && pixelsIdentiques === false);
+        // 04.09 (K-1857) : et une APPROBATION ne se compare pas a la
+        // reference qu'elle remplace — la regle entiere vit dans
+        // gel.mjs::zelleRot, la ou le banc la joue.
+        const rouge = zelleRot({ approuver: APPROUVER, gelOk, pixelsIdentiques, verdicts });
         if (rouge) rapport.verdict = "ROUGE";
         rapport.cellules.push({
           cle, verdicts,

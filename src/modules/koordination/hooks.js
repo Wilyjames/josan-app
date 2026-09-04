@@ -35,6 +35,9 @@ export function useKoordination() {
       todoStatus: aktion((a) => koordinationRepository.todoStatus(a)),
       todoOrganisation: aktion((a) => koordinationRepository.todoOrganisation(a)),
       todoOrganisationAkzeptieren: aktion((a) => koordinationRepository.todoOrganisationAkzeptieren(a)),
+      // 04.09.2026 — R6 : les deux retours que l'audit a nommés.
+      todoOrganisationZurueckziehen: aktion((a) => koordinationRepository.todoOrganisationZurueckziehen(a)),
+      todoPruefungAufheben: aktion((a) => koordinationRepository.todoPruefungAufheben(a)),
       todoNachricht: aktion((a) => koordinationRepository.todoNachricht(a)),
       todoLoeschen: aktion((a) => koordinationRepository.todoLoeschen(a)),
       zielSpeichern: aktion((a) => koordinationRepository.zielSpeichern(a)),

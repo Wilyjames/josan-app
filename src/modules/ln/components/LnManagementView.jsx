@@ -30,6 +30,8 @@ import {
 } from "../management.js";
 // Cahier §3/§4 (Bloc 4.3) : le fil de clarification rattaché à la Schicht.
 import { klaerungRepository, klaerungenFuer, KLAERUNG_QK } from "../klaerung.js";
+// 04.09.2026 — qui reprend une décision LN : la MÊME liste que la porte.
+import { lnEntscheider } from "../managementRepository.js";
 import { useLnManagement } from "../hooks.js";
 import RechnungAbgleich from "./RechnungAbgleich.jsx";
 import SakraKanal from "./SakraKanal.jsx";
@@ -109,6 +111,14 @@ export default function LnManagementView(props) {
   const [note, setNote] = useState("");
   const [zuordZiel, setZuordZiel] = useState(null);      // key ciblée
   const [zielKey, setZielKey] = useState("");
+  // 04.09.2026 — reprendre une acceptation : la carte ciblée et son motif.
+  const [zurueckZiel, setZurueckZiel] = useState(null);
+  const [zurueckGrund, setZurueckGrund] = useState("");
+  // Qui a le droit de revenir sur une décision LN. Le domaine « ln » n'existe
+  // pas encore dans SCHREIB_BEREICHE : l'écran lit la MÊME liste que la porte
+  // (`lnEntscheider`, managementRepository.js) — jamais une copie.
+  const darfEntscheidungZurueck = lnEntscheider(
+    (data.stammdaten && data.stammdaten.schreibrechte) || null).includes(drole || "");
   const [schreibZiel, setSchreibZiel] = useState(null);  // key ciblée
   // Klärung (Bloc 4.3) : question du LN-Managers à l'Einsatzleitung, sur LA Schicht.
   const [klaerZiel, setKlaerZiel] = useState(null);
@@ -123,6 +133,8 @@ export default function LnManagementView(props) {
   const [klaerDateien, setKlaerDateien] = useState([]);
   const [klaerDcOffen, setKlaerDcOffen] = useState(false);
   const [entschTxt, setEntschTxt] = useState("");
+  // 04.09.2026 — corriger une décision de Klärung déjà close (fil ciblé).
+  const [korrKlaer, setKorrKlaer] = useState(null);
   const klaerQ = useQuery({ queryKey: KLAERUNG_QK, queryFn: () => klaerungRepository.liste() });
   const alleKlaerungen = klaerQ.data || [];
   const [schreibTxt, setSchreibTxt] = useState("");
@@ -374,11 +386,40 @@ export default function LnManagementView(props) {
                 ⚠ {tt("Niemand ist für diese Baustelle eingeplant — es kann niemand angeschrieben werden.")}</span>}
             <button className="linkbtn" style={{ color: C.green }} onClick={() => mgmt.alsErhalten(e)}>📱 {tt("per WhatsApp erhalten ✓")}</button>
           </>}
+          {/* ============================================================
+              04.09.2026 — UN LN ACCEPTÉ REDEVIENT EXAMINABLE.
+              La carte acceptée n'avait plus un seul bouton de reprise : la
+              seule existante vivait dans l'écran legacy (`App.jsx:6960`, un
+              <select> sans motif, sans trace, sans rôle). Le document redevient
+              « à prüfen », le haken tombe, le Sakra est prévenu — et le motif
+              reste au Verlauf.
+              ============================================================ */}
+          {e.lnStatus === "akzeptiert" && darfEntscheidungZurueck && zurueckZiel !== e.key &&
+            <button className="linkbtn" onClick={() => { setZurueckZiel(e.key); setZurueckGrund(""); }}>
+              ↩ {tt("Entscheidung zurücknehmen")}</button>}
           {e.needsRe &&
             <button className="linkbtn" style={{ color: C.green }} onClick={() => mgmt.reSetzen(e, true)}>€ {tt("RE setzen ✓")}</button>}
           <button className="linkbtn" title={tt("Frage an die Einsatzleitung — Antwort und Entscheidung bleiben an dieser Schicht")}
             onClick={() => { setKlaerZiel(klaerZiel === e.key ? null : e.key); setKlaerTxt(""); }}>❓ {tt("Einsatzleitung fragen")}</button>
         </div>
+
+        {/* Panneau : reprendre l'acceptation — motif obligatoire, comme partout */}
+        {zurueckZiel === e.key &&
+          <div className="ln-panel">
+            <div className="ln-panel-t">↩ {tt("Entscheidung zurücknehmen")}</div>
+            <input className="inp" value={zurueckGrund} placeholder={tt("Grund (Pflicht)")}
+              onChange={(ev) => setZurueckGrund(ev.target.value)} />
+            <div className="rowbtns">
+              <button className="btn-mini" disabled={!zurueckGrund.trim()} onClick={async () => {
+                try {
+                  await mgmt.akzeptanzZurueck(e, zurueckGrund, drole || null,
+                    (data.stammdaten && data.stammdaten.schreibrechte) || null);
+                  setZurueckZiel(null); setZurueckGrund("");
+                } catch (err) { toast && toast(err.message, "err"); }
+              }}>{tt("Zurücknehmen")}</button>
+              <button className="linkbtn" onClick={() => setZurueckZiel(null)}>{tt("Abbrechen")}</button>
+            </div>
+          </div>}
 
         {/* Panneau : Ablehnen (motif standardisé + note) */}
         {ablehnZiel === e.key &&
@@ -422,15 +463,28 @@ export default function LnManagementView(props) {
                 <div><b>❓ {k.von}:</b> {k.frage}</div>
                 {k.antwort && <div><b>💬 {k.antwortVon}:</b> {k.antwort}</div>}
                 {k.entscheidung && <div><b>✓ {k.entschiedenVon}:</b> {k.entscheidung}</div>}
-                {k.status === "beantwortet" &&
+                {/* 04.09.2026 — LE BOUTON QUI NE COÛTAIT AUCUNE PORTE (audit
+                    ENTSCHEIDUNGEN §2) : `klaerungRepository.abschliessen` n'a
+                    JAMAIS eu de garde de statut — elle réécrit la décision et
+                    trace `vorher: "abgeschlossen"`. Seul l'écran enfermait le
+                    fil : il n'offrait le bloc que sur « beantwortet ». Une
+                    décision finale posée trop vite restait la vérité du dossier.
+                    Le rôle habilité peut désormais la corriger, ici même. */}
+                {(k.status === "beantwortet"
+                  || (k.status === "abgeschlossen" && darfEntscheidungZurueck && korrKlaer === k.id)) &&
                   <div className="rowbtns no-print" style={{ marginTop: 4 }}>
                     <input className="inp" style={{ minWidth: 200 }} placeholder={tt("Finale Entscheidung …")}
                       value={entschTxt} onChange={(ev) => setEntschTxt(ev.target.value)} />
                     <button className="btn-mini" onClick={async () => {
-                      try { await klaerungRepository.abschliessen(k.id, entschTxt, tt("LN-Management")); setEntschTxt(""); toast(tt("Klärung abgeschlossen ✓")); }
+                      try { await klaerungRepository.abschliessen(k.id, entschTxt, tt("LN-Management")); setEntschTxt(""); setKorrKlaer(null); toast(tt("Klärung abgeschlossen ✓")); }
                       catch (err) { toast(err.message, "err"); }
                     }}>{tt("Abschließen")}</button>
+                    {korrKlaer === k.id &&
+                      <button className="linkbtn" onClick={() => setKorrKlaer(null)}>{tt("Abbrechen")}</button>}
                   </div>}
+                {k.status === "abgeschlossen" && darfEntscheidungZurueck && korrKlaer !== k.id &&
+                  <button className="linkbtn no-print" onClick={() => { setKorrKlaer(k.id); setEntschTxt(k.entscheidung || ""); }}>
+                    ↩ {tt("Korrigieren")}</button>}
                 {k.status === "offen" && <span className="wchip amber">{tt("wartet auf die Einsatzleitung")}</span>}
               </div>))}
             {klaerZiel === e.key &&

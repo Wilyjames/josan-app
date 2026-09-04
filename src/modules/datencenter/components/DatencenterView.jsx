@@ -16,6 +16,7 @@ import { sGet } from "../../../lib/storage.js";
 import { BAUSTELLE_DELETE_AUDIT_KEY } from "../../../lib/baustelleCascade.js";
 import { aktiveBaustellenNamen } from "../../../lib/woche.js";
 import { useDatencenter } from "../hooks.js";
+import { dateienRepository } from "../../dateien/repository.js";
 import { KATEGORIEN, SORT_FELDER, katMeta, kategorieReihenfolge, BEARB_STATUS, bearbMeta } from "../logic.js";
 // §12.1/§12.2 — doublons et complétude par Baustelle.
 import DokumentPruefung from "./DokumentPruefung.jsx";
@@ -67,6 +68,34 @@ export default function DatencenterView({ data, toast, drole = "" }) {
   const wiederherstellen = async (d) => {
     await dz.dokumentSetzen(d.id, { geloescht: false }, akteur);
     toast && toast(tt("Wiederhergestellt"));
+  };
+  // ------------------------------------------------------------
+  //  04.09.2026 — LA PORTE ECRITE QUI N AVAIT AUCUN APPELANT.
+  //  Audit SZENARIEN, « fonctions sans ecran » : `dateienRepository.
+  //  wiederherstellen` (dateien/repository.js) — ZERO appelant dans tout
+  //  `src`. Le « ↩ Wiederherstellen » juste au-dessus est un HOMONYME : il
+  //  passe par `dz.dokumentSetzen(id,{geloescht:false})`, c est-a-dire la
+  //  couche document du centre (`state:datencenter`) — un AUTRE magasin.
+  //  L overlay de suivi (`state:dateien_status`), lui, n avait pas de retour :
+  //  une piece passee `archiviert` sortait du travail courant, et une piece
+  //  posee `geloescht` etait carrement HORS du `<select>` (BEARB_STATUS,
+  //  datencenter/logic.js, n en compte que quatre) — le statut existait, la
+  //  case pour en revenir n existait pas. C est le meme mensonge que la
+  //  Kraftstoff-Karte de Wilfrid : un etat qu on peut poser et pas defaire.
+  //  Le geste porte donc son propre bouton, la ou la piece se voit, et il
+  //  appelle la porte NOMMEE — pas l homonyme.
+  // ------------------------------------------------------------
+  const suiviWiederherstellen = async (d) => {
+    if (!await frage({
+      titel: tt("Bearbeitungsstand wieder auf „Neu“ setzen?"), text: d && d.name,
+      details: tt("Die Datei selbst wird nicht verändert — nur ihr Bearbeitungsstand kehrt in die laufende Arbeit zurück."),
+      okLabel: tt("Wieder auf „Neu“ setzen"), // 04.09 (04 h), n145 : la boite nomme l acte, jamais « OK, löschen »
+    })) return;
+    try {
+      await dateienRepository.wiederherstellen(d.id, akteur, drole);
+      dz.refresh();
+      toast && toast(tt("Bearbeitungsstand wiederhergestellt — die Datei ist wieder in Arbeit."));
+    } catch (e) { toast && toast(tt((e && e.message) || "Wiederherstellen fehlgeschlagen"), "err"); }
   };
   const bearbeitenSpeichern = async () => {
     await dz.dokumentSetzen(bearbeiten.id, { name: bearbeiten.name, kategorie: bearbeiten.kategorie }, akteur);
@@ -219,6 +248,11 @@ export default function DatencenterView({ data, toast, drole = "" }) {
                           <button className="linkbtn" onClick={() => setBearbeiten({ id: d.id, name: d.name, kategorie: d.kategorie })}>✎ {tt("Bearbeiten")}</button>
                           {" "}
                           <button className="linkbtn del" onClick={() => entfernen(d)}>🗑</button>
+                          {(d.bearbStatus === "archiviert" || d.bearbStatus === "geloescht") && <>
+                            {" "}
+                            <button className="linkbtn" onClick={() => suiviWiederherstellen(d)}>
+                              ↩ {tt("Wieder in Arbeit")}</button>
+                          </>}
                         </>}
                     </td>
                   </tr>

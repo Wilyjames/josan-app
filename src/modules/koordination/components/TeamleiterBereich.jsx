@@ -31,6 +31,8 @@ import {
   statusInfo, quelleInfo, prioInfo, istUeberfaellig,
   todosNachRolle, todosSortiert, todosFiltern, todoZusammenfassung, ueberwachung,
   zielStatusInfo, zieleDerPeriode, zielFortschritt, eskalationen,
+  // 04.09.2026 - R6 : qui defait quoi (« le decideur ou plus haut »).
+  darfOrganisationZuruecknehmen,
 } from "../logic.js";
 import { todosKalender, monatVerschieben } from "../../todo/logic.js";
 import DateiLink from "../../kraftstoff/components/DateiLink.jsx";
@@ -216,6 +218,15 @@ function AufgabeZeile({ t, ko, toast, akteur }) {
   const q = quelleInfo(t.quelle);
   const ueber = istUeberfaellig(t);
   const [neuUnter, setNeuUnter] = useState("");
+  // 04.09.2026 — R6 : le motif de la levée d'Endabnahme, saisi avant le geste.
+  const [pruefungOffen, setPruefungOffen] = useState(false);
+  const [pruefGrund, setPruefGrund] = useState("");
+  const pruefungAufheben = async () => {
+    try {
+      await ko.todoPruefungAufheben({ id: t.id, wer: akteur, grund: pruefGrund });
+      setPruefungOffen(false); setPruefGrund("");
+    } catch (err) { toast && toast(tt(err.message), "err"); }
+  };
   const [msgOpen, setMsgOpen] = useState(false);
   const [msgText, setMsgText] = useState("");
   const setStatus = async (status) => {
@@ -284,6 +295,22 @@ function AufgabeZeile({ t, ko, toast, akteur }) {
         </>}
         {t.status !== "storniert" && t.status !== "geprueft" &&
           <button className="btn-ghost sm" onClick={() => setStatus("storniert")}>✕ {tt("Stornieren")}</button>}
+        {/* 04.09.2026 — R6 · LE VALIDATEUR RÉCUPÈRE SON GESTE DE RETOUR.
+            (audit ENTSCHEIDUNGEN-OHNE-RUECKWEG l.169/l.285 : « AUCUN retour
+            pour le validateur — les cinq gardes ci-dessus excluent toutes
+            `geprueft` ; il ne reste que le 🗑 ». Une Endabnahme posée par
+            erreur ne se défaisait donc que par la SUPPRESSION de la tâche.)
+            Le motif est devant le geste, comme partout où l'on défait. */}
+        {t.status === "geprueft" && (pruefungOffen
+          ? <>
+            <input className="inp sm" style={{ maxWidth: 180 }} placeholder={tt("Begründung")}
+              value={pruefGrund} onChange={(e) => setPruefGrund(e.target.value)} />
+            <button className="btn-ghost sm" disabled={!pruefGrund.trim()}
+              onClick={() => pruefungAufheben()}>↺ {tt("Prüfung")}</button>
+            <button className="linkbtn" onClick={() => setPruefungOffen(false)}>{tt("Abbrechen")}</button>
+          </>
+          : <button className="btn-ghost sm" onClick={() => setPruefungOffen(true)}>
+              ↺ {tt("Prüfung")}</button>)}
         <input className="inp" style={{ maxWidth: 180 }} placeholder={tt("+ Unteraufgabe")} value={neuUnter}
           onChange={(e) => setNeuUnter(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter" && neuUnter.trim()) {
@@ -564,11 +591,48 @@ function ZieleTab({ ko, toast }) {
 // ============================================================
 //  ④ Überwachung — avancée des tâches ASSIGNÉES (Organisation)
 // ============================================================
-function UeberwachungTab({ ko, toast }) {
+// 04.09.2026 — R6 · LE RETRAIT D'UNE ORGANISATION ACCEPTÉE.
+//  La garde de rôle est la RÈGLE PURE (`darfOrganisationZuruecknehmen`) — la
+//  même que la porte applique, pour que l'écran et le réseau refusent la même
+//  chose (A1). Le motif est saisi AVANT le geste et part avec lui : il devient
+//  la colonne `grund` du Verlauf, et le texte de la cloche du porteur.
+export function OrganisationRuecknahme({ todo, akteur, onZurueck }) {
+  const [offen, setOffen] = useState(false);
+  const [grund, setGrund] = useState("");
+  if (!darfOrganisationZuruecknehmen(todo, akteur)) return null;
+  if (!offen) {
+    return (
+      <div className="kf-lt-akt no-print">
+        <button className="btn-ghost sm" onClick={() => setOffen(true)}>
+          ↺ {tt("Organisation")}</button>
+      </div>
+    );
+  }
+  return (
+    <div className="kf-lt-akt no-print">
+      <input className="inp sm" style={{ maxWidth: 200 }} placeholder={tt("Begründung")}
+        value={grund} onChange={(e) => setGrund(e.target.value)} />
+      <button className="btn-ghost sm" disabled={!grund.trim()}
+        onClick={async () => { await onZurueck(todo.id, grund); setOffen(false); setGrund(""); }}>
+        ↺ {tt("Zurücknehmen")}</button>
+      <button className="linkbtn" onClick={() => setOffen(false)}>{tt("Abbrechen")}</button>
+    </div>
+  );
+}
+
+function UeberwachungTab({ ko, toast, akteur = "teamleiter" }) {
   const liste = useMemo(() => ueberwachung(ko.todos), [ko.todos]);
   const akzeptieren = async (id) => {
     try { await ko.todoOrganisationAkzeptieren({ id }); toast && toast("✓ " + tt("Organisation akzeptiert")); }
     catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+  // 04.09.2026 — R6 : le geste que `repository.js:225` promettait depuis le
+  // 02.09 sans que personne l'ait construit.
+  const zurueckziehen = async (id, grund) => {
+    try {
+      await ko.todoOrganisationZurueckziehen({ id, wer: akteur, grund });
+      toast && toast("✓ " + tt("Zurücknehmen"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
   };
   return (
     <>
@@ -639,6 +703,13 @@ function UeberwachungTab({ ko, toast }) {
                   <div className="kf-lt-akt no-print">
                     <button className="btn-prim fp-einst-btn" onClick={() => akzeptieren(t.id)}>✓ {tt("Organisation akzeptieren")}</button>
                   </div>}
+                {/* 04.09.2026 — R6 · LA SECONDE MOITIÉ DE LA DOCTRINE Q34.
+                    (audit l.168/l.288 : `koordination/repository.js:225` lève
+                    « Organisation bereits akzeptiert — erst zurückziehen »
+                    alors qu'AUCUN `zurückziehen` n'existait. Le code promettait
+                    un geste que personne n'avait construit.) */}
+                {t.organisationStatus === "akzeptiert" &&
+                  <OrganisationRuecknahme todo={t} akteur={akteur} onZurueck={zurueckziehen} />}
               </div>
             );
           })}
@@ -660,7 +731,7 @@ export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", 
   switch (view) {
     case "todosall":     return <AlleAufgaben ko={ko} toast={toast} akteur={akteur} />;
     case "ziele":        return <ZieleTab ko={ko} toast={toast} />;
-    case "ueberwachung": return <UeberwachungTab ko={ko} toast={toast} />;
+    case "ueberwachung": return <UeberwachungTab ko={ko} toast={toast} akteur={akteur} />;
     case "koord":
     default:             return <KoordCockpit ko={ko} kz={kz} istErreichbar={istErreichbar} goto={goto} />;
   }

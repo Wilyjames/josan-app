@@ -960,6 +960,36 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                               if(!a||!a.ok||!String(a.text).trim())return;
                               try{await mat.fehlschlagVerbuchen(b.id, wer, a.text);toast&&toast(tt("Fehlschlag gebucht — Material zurück im Lager ✓"));}
                               catch(err){toast&&toast(err.message,"err");}}}>⚠ {tt("Nicht angekommen")}</button>}
+                        {/* ============================================================
+                            04.09.2026, constructeur R6 — LE RETOUR DU FEHLSCHLAG.
+
+                            Audit ENTSCHEIDUNGEN-OHNE-RUECKWEG §3 : ce Fehlschlag
+                            est « posable par un AUTOMATE SEUL » (la veille des 14
+                            jours, l.94, signe « System (automatisch) ») et l'audit
+                            le classe IRRÉVERSIBLE — aucun écran, aucune porte. Or
+                            il écrit sur la ligne d'un homme que la remise a
+                            ÉCHOUÉ. Un homme qui a bien reçu son matériel et n'a
+                            simplement pas répondu à l'écran restait accusé.
+
+                            Le geste est réservé à `admin` — comme le Storno juste
+                            en dessous : c'est la même famille (défaire une
+                            écriture comptable), donc le même rôle.
+                            ============================================================ */}
+                        {admin && b.typ === "ausgabe" && b.fehlgeschlagen && !b.storniert &&
+                          <button className="linkbtn no-print" title={tt("Der Fehlschlag war ein Irrtum — die Übergabe gilt wieder als unterwegs")}
+                            onClick={async()=>{
+                              // n°314 / n°148 : la boîte NOMME l'objet qu'elle
+                              // engage — même autorité que les deux boîtes
+                              // voisines, nommée ici avant l'appel pour ne pas
+                              // se faire compter comme l'une d'elles.
+                              const artName=(artById.get(b.artikelId)||{}).name||b.artikelId;
+                              const a=await frage({titel:tt("Fehlschlag aufheben — warum?"),
+                                text:`${artName} · ${b.baustelle||"—"}`,
+                                details:tt("Die Gegenbuchung wird zurückgenommen: das Material gilt wieder als unterwegs. Beide Schritte bleiben im Verlauf."),
+                                eingabe:{label:tt("Grund (Pflicht)"),pflicht:true},okLabel:tt("Fehlschlag aufheben")});
+                              if(!a||!a.ok||!String(a.text).trim())return;
+                              try{await mat.fehlschlagAufheben(b.id, wer, a.text);toast&&toast(tt("Fehlschlag aufgehoben — die Übergabe ist wieder unterwegs ✓"));}
+                              catch(err){toast&&toast(err.message,"err");}}}>↺ {tt("Fehlschlag aufheben")}</button>}
                         {/* n°314, BALAYAGE DE FAMILLE — même défaut, deux
                             lignes plus bas. `ausgabeStornieren` plafonne LUI
                             AUSSI (repository l. ~583 : `Math.min(zahl(menge),

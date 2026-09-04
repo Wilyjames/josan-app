@@ -11,7 +11,12 @@
 //       orphelin) ;
 //   G4  les entrées numérotées du Wortlaut ;
 //   G6  les défauts n155..n<NNN> de la campagne ;
-//   G7  les fins ouvertes de la v6 (lignes RESERVE de la RETEST-QUEUE).
+//   G7  les fins ouvertes de la v6 (lignes RESERVE de la RETEST-QUEUE) ;
+//   G8  (04.09.2026, ronde 6) les portes d'ÉCRITURE sans appelant d'écran —
+//       la première garde qui regarde le CODE et non une liste écrite.
+//       Sa table ne vient pas de ZUTEILUNG.json : elle se calcule, par
+//       scripts/v10/gardes/g8-bildschirm-je-tuer.mjs, et la tolérance des
+//       portes internes se déclare avec son motif dans G8-BEKANNT.json.
 //  G2 et G3 sont des lois de FORMULAIRE (vérifiées dossier par dossier
 //  quand les dossiers existeront) ; G5 s'appuiera sur les balayages.
 //
@@ -28,6 +33,9 @@ import { fileURLToPath } from "node:url";
 // Le motif du registre n'est écrit qu'à UN endroit (invariant du n°298,
 // banc ⑭) : on IMPORTE l'autorité, on ne recopie pas sa regex.
 import { pruefeRegister } from "../../wortlaut-registre.mjs";
+// G8 (04.09.2026) : le scanner est un script PUR — il lit le dépôt, il
+// n'écrit rien. On importe son verdict, on ne recopie pas sa règle.
+import { pruefeG8 } from "./g8-bildschirm-je-tuer.mjs";
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
@@ -69,11 +77,26 @@ file.forEach((l, i) => {
   if (/\| `RESERVE` \|/.test(l) || /\| `RESERVE\([a-z0-9]+\)`/.test(l)) reserven.push(`l.${i + 1}`);
 });
 
+// G8 : un écran par porte (04.09.2026, ronde 6). LA PREMIÈRE GARDE QUI
+// REGARDE LE CODE. G1/G4/G6/G7 énumèrent une dette ÉCRITE et demandent qui
+// la reprend ; aucune ne voit une fonction d'écriture que personne ne peut
+// déclencher. L'audit SZENARIEN-100-BILDSCHIRME du 04.09 en a relevé 86 —
+// « le trou n'est pas dans les vues, il est dans les portes ». G8 les
+// énumère mécaniquement : chaque méthode d'écriture d'un repository (et
+// chaque porte d'écriture de src/lib) doit avoir un appelant d'écran, ou
+// figurer dans G8-BEKANNT.json avec son motif écrit et son appelant
+// interne VÉRIFIÉ. Sa table n'est pas ZUTEILUNG.json : elle se calcule.
+const g8 = pruefeG8(repo);
+const g8Table = {};
+for (const k of g8.gruen) g8Table[k] = "écran";
+for (const z of g8.gelb) g8Table[z.schluessel] = "écran (sans garde de rôle)";
+
 const gardes = [
   { nom: "G1 · TESTs du ledger A", total: tests.map(String), table: zt("tests") },
   { nom: "G4 · entrées du Wortlaut", total: entrees.map(String), table: zt("wortlaut") },
   { nom: "G6 · défauts n155..n<NNN>", total: defekte, table: zt("defekte") },
   { nom: "G7 · fins ouvertes (RESERVE)", total: reserven, table: zt("reserven") },
+  { nom: "G8 · portes d'écriture avec écran", total: g8.rot.map((r) => r.schluessel).concat(Object.keys(g8Table)), table: g8Table },
 ];
 
 const jour = new Date().toISOString().slice(0, 10);
@@ -97,7 +120,21 @@ for (const g of gardes) {
   console.log(`  ${v === "ROUGE" ? "ROUGE" : "vert "} ${g.nom} : ${g.total.length - orphelins.length}/${g.total.length} revendiqués`);
 }
 md += `\nG2 et G3 se vérifient dossier par dossier (formulaire) ; G5 par les
-balayages, quand la répartition aura commencé.\n\n` + details.join("\n");
+balayages, quand la répartition aura commencé.\n`;
+// G8 rend deux choses de plus que son compte : la TOLÉRANCE refusée (une
+// entrée de G8-BEKANNT.json qu'on ne peut pas vérifier ne protège rien) et
+// le JAUNE (la porte a un écran, mais aucun de ses écrans ne consulte un
+// droit). Le jaune ne rougit pas la garde : il nomme la file des rondes
+// suivantes.
+md += `\n**G8 · un écran par porte** — ${g8.zahlen.porten} portes d'écriture,`
+  + ` ${g8.zahlen.rot} sans écran, ${g8.zahlen.gelb} sans garde de rôle chez l'appelant,`
+  + ` ${g8.zahlen.toleriert} tolérées (${g8.bekanntPfad}).\n`;
+if (g8.bekanntFehler.length)
+  md += `\nTOLÉRANCES REFUSÉES (G8) :\n\n- ` + g8.bekanntFehler.join("\n- ") + "\n";
+if (g8.rot.length)
+  md += "\nPortes d'écriture SANS ÉCRAN (G8) :\n\n"
+    + g8.rot.map((r) => "- `" + r.schluessel + "` — " + r.wo).join("\n") + "\n";
+md += "\n" + details.join("\n");
 // 03.09.2026 (soir, Supervision, K-1750) — LE GARDE N'EFFACE PLUS L'ANNEXE.
 // Il ecrivait le document ENTIER par un writeFileSync, sans relire ce qui
 // existait : QUATRE fois dans la seule journee du 03.09 (01h43, tick

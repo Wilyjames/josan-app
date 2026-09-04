@@ -23,6 +23,12 @@ import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
+// 04.09.2026 — LE RETOUR : voir le bloc « TOUTE DÉCISION TRANCHÉE RESTE
+// REVISABLE » plus bas. La reprise d'une Freigabe est jugée comme la clôture
+// du mois qu'elle débloque : même domaine « abschluss », même surcharge lue.
+import { darfSchreiben, schreibRollen, DROLE_LABEL } from "../../lib/roles.js";
+import { tt } from "../../i18n.js";
+import { abschlussRepository } from "../abschluss/repository.js";
 
 export const LOHN_KLAERUNG_KEY = "state:lohnklaerung";
 export const LOHN_KLAERUNG_QK = ["lohn", "klaerung"];
@@ -162,10 +168,47 @@ const rid = () =>
 
 const invalidiere = () => { try { queryClient.invalidateQueries({ queryKey: LOHN_KLAERUNG_QK }); } catch { /* hors React */ } };
 const melde = async (n) => { try { await notificationsRepository.sende(n); } catch (e) { console.warn("[lohnklaerung]", e); } };
+// 04.09.2026 — la trace porte désormais le MOTIF. `logEreignis` a toujours eu
+// son champ `grund` (lib/verlauf.js:113) ; ce module ne le remplissait jamais,
+// donc la seule décision qui EXIGE un motif — la reprise ci-dessous — l'aurait
+// écrit nulle part. Les six appels historiques passent `undefined` : rien ne
+// bouge pour eux.
 const spur = (aktion, f, extra = {}) =>
   logEreignis({ domaene: "lohn", aktion, akteur: extra.akteur,
-    ref: f.id, vorher: extra.vorher, nachher: f.status,
+    ref: f.id, vorher: extra.vorher, nachher: f.status, grund: extra.grund,
     details: { name: f.name, monat: f.monat, schicht: f.schicht, ...extra.details } });
+
+// ============================================================
+//  04.09.2026 — WILFRID TRANCHE : TOUTE DÉCISION TRANCHÉE RESTE RÉVISABLE.
+//
+//  « für Lohn freigegeben » est le dernier mot du circuit — et il ne parle pas
+//  que du cas : `offeneFaelleImMonat` (plus haut) le lit, et la clôture du mois
+//  entier attend qu'il soit posé. Posé par erreur, sur le mauvais cas, il
+//  ouvrait la porte du mois de paie SANS AUCUNE PORTE DE RETOUR : ni `fragen`
+//  (`:201`), ni `geklaert` (`:238`) ne rouvrent un cas libéré — ils refusent —
+//  et l'écran masque tout le bloc d'actions (`KlaerungTab.jsx:148`).
+//
+//  LA RÈGLE DE LA MAISON, appliquée mot pour mot :
+//   · un rôle HABILITÉ — celui qui ferme le mois ferme et rouvre ce qui le
+//     débloque : domaine « abschluss », surcharge de la matrice comprise ;
+//   · un MOTIF obligatoire — comme `abschlussRepository.oeffnen` (`:168`) ;
+//   · une ligne de Verlauf AVANT/APRÈS avec le motif (doctrine n°158) ;
+//   · la CLOCHE à qui suit le dossier ;
+//   · le VERROU DU MOIS CLOS qui refuse : reprendre la Freigabe d'un mois déjà
+//     photographié rouvrirait les chiffres par la bande. On refuse en le
+//     disant, et on nomme la sortie — rouvrir le mois d'abord.
+// ============================================================
+const rolleFehler = (rolle, schreibRechte) => (!rolle
+  ? tt("Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt")
+  : !darfSchreiben("abschluss", rolle, schreibRechte)
+  ? `${tt("Nur")} ${schreibRollen("abschluss", schreibRechte).map((r) => DROLE_LABEL[r] || r).join(", ")} ${tt("schliessen einen Monat")}`
+  : null);
+
+const monatVerriegelt = async (monat) => {
+  if (!clean(monat)) return null;
+  const zu = await abschlussRepository.istGeschlossen(monat);
+  return zu ? `${tt("Der Monat")} ${monat} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}` : null;
+};
 
 const _roh = {
   async liste() {
@@ -255,6 +298,42 @@ const _roh = {
       freigabeTs: new Date().toISOString(), status: FREI };
     await sSet(LOHN_KLAERUNG_KEY, alt.map((x) => (x.id === id ? neu : x)));
     await spur("lohnklaerung_freigegeben", neu, { akteur: neu.freigegebenVon, vorher: f.status });
+    invalidiere();
+    return neu;
+  },
+
+  /** LE RETOUR (04.09.2026) : « für Lohn freigegeben » se REPREND — le cas
+   *  redevient « geklärt », donc il retient de nouveau la clôture du mois.
+   *  Rien n'est effacé : la Freigabe reprise laisse son auteur, son heure et
+   *  son motif au dossier, et une ligne au Verlauf. */
+  async freigabeZuruecknehmen(id, grund, akteur, rolle = null, schreibRechte = null) {
+    const rf = rolleFehler(rolle, schreibRechte);
+    if (rf) throw new Error(rf);
+    if (!clean(grund)) throw new Error(tt("Grund ist Pflicht"));
+    const alt = await _roh.liste();
+    const f = alt.find((x) => x.id === id);
+    if (!f) throw new Error("Fall nicht gefunden");
+    if (f.status !== FREI) throw new Error(tt("Der Fall ist nicht für Lohn freigegeben"));
+    const mv = await monatVerriegelt(f.monat);
+    if (mv) throw new Error(mv);
+    const jetzt = new Date().toISOString();
+    const neu = { ...f, status: "geklärt",
+      // Ce qui a eu lieu ne cesse pas d'avoir eu lieu : on ne remet pas
+      // `freigegebenVon` à null en douce — on NOMME la reprise à côté.
+      freigabeZurueckVon: akteur || "Lohn", freigabeZurueckTs: jetzt,
+      freigabeZurueckGrund: clean(grund) };
+    await sSet(LOHN_KLAERUNG_KEY, alt.map((x) => (x.id === id ? neu : x)));
+    await spur("lohnklaerung_freigabe_zurueckgenommen", neu,
+      { akteur: neu.freigabeZurueckVon, vorher: FREI, grund: neu.freigabeZurueckGrund,
+        details: { freigegebenVon: f.freigegebenVon || null, freigabeTs: f.freigabeTs || null } });
+    // La cloche part au bureau de paie : c'est lui qui butera sur la clôture
+    // redevenue impossible, et il doit savoir POURQUOI avant de la chercher.
+    // `id` déterministe (notifications/repository.js:270) — reprendre deux fois
+    // le même cas ne fait pas sonner deux cloches.
+    await melde({ an: "dispo:lohn", typ: "lohn_klaerung", prioritaet: "wichtig",
+      id: `lohnklaerung-freigabe-zurueck:${f.id}`,
+      titel: tt("Entscheidung zurückgenommen") + " — " + neu.name,
+      text: neu.freigabeZurueckGrund, ziel: { view: "lohn" } });
     invalidiere();
     return neu;
   },

@@ -30,7 +30,7 @@ import { fileURLToPath } from "node:url";
 // 03.09.2026 (soir, supervision K-1778) : la regle du mot des pixels vit
 // desormais dans gel.mjs, et l'Œil l'IMPORTE au lieu de la recopier. Le
 // banc la JOUE ici, au lieu de lire un ternaire dans le texte source.
-import { pixelWort } from "../../scripts/v10/oeil/gel.mjs";
+import { pixelWort, zelleRot } from "../../scripts/v10/oeil/gel.mjs";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const OEIL = readFileSync(join(RACINE, "scripts", "v10", "oeil", "oeil.mjs"), "utf8");
@@ -74,13 +74,20 @@ describe("v10 · l'Œil et le gel de la video (n426)", () => {
     expect(pixelWort({ gelOk: false, pixelsIdentiques: true })).toBe("GEL_IMPOSSIBLE");
     // ET LE CABLAGE : l'Œil prend ce mot-la, il n'en fabrique pas un autre.
     expect(expressionPixels).toMatch(/pixelWort\(\{ approuver: APPROUVER, gelOk, pixelsIdentiques \}\)/);
-    expect(OEIL).toMatch(/import \{ gelUrteil, pixelWort \} from "\.\/gel\.mjs";/);
+    // 04.09 (K-1857) : `zelleRot` a rejoint les deux autres dans gel.mjs —
+    // ce banc suit le cablage reel, il ne fige pas la liste d'hier.
+    expect(OEIL).toMatch(/import \{ gelUrteil, pixelWort, zelleRot \} from "\.\/gel\.mjs";/);
     // Le verdict ROUGE ne se prononce sur les pixels que si le gel a tenu.
     const rDebut = lignes.findIndex((l) => l.includes("const rouge ="));
     expect(rDebut).toBeGreaterThan(-1);
     const rFin = lignes.findIndex((l, i) => i >= rDebut && l.trimEnd().endsWith(";"));
     const expressionRouge = lignes.slice(rDebut, rFin + 1).join("\n");
     expect(expressionRouge).toMatch(/gelOk/);
+    // ET LA REGLE, JOUEE : sans gel, aucune comparaison de pixels ne peut
+    // rougir une cellule dont les six lois tiennent — c'est un TROU.
+    const sixVertes = { L1: true, L2: true, L3: true, L4: true, L5: true, L6: true };
+    expect(zelleRot({ gelOk: false, pixelsIdentiques: false, verdicts: sixVertes })).toBe(false);
+    expect(zelleRot({ gelOk: true, pixelsIdentiques: false, verdicts: sixVertes })).toBe(true);
   });
 
   it("⑤ approuver une reference sur une capture non gelee est INTERDIT", () => {

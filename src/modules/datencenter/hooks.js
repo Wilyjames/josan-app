@@ -121,7 +121,10 @@ export function useDatencenter(weeks, { drole = "" } = {}) {
     // 03.09.2026 — K-1725 : l'écran connaît déjà son profil (`drole`), il le
     // NOMME désormais à la porte, qui le juge par la matrice « dateien ».
     bearbStatusSetzen: (id, st, akteur) => datencenterRepository.bearbStatusSetzen(id, st, akteur, drole),
-    dokumentSetzen: (id, patch, akteur) => datencenterRepository.dokumentSetzen(id, patch, akteur),
+    // 04.09.2026 — l'écran connaissait son profil et ne le disait qu'à UNE des
+    // deux portes (K-1725 avait réparé le voisin, pas celle-ci) : la corbeille
+    // du centre s'ouvrait à tout le monde. Il le nomme désormais aux deux.
+    dokumentSetzen: (id, patch, akteur) => datencenterRepository.dokumentSetzen(id, patch, akteur, drole),
     suche, setSuche, kategorie, setKategorie,
     einst,
     sortSetzen: (feld, richtung) => datencenterRepository.einstellungenSpeichern({ sortFeld: feld, sortRichtung: richtung }),

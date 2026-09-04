@@ -12,6 +12,11 @@ import { isoDay } from "../../lib/dates.js";
 import { fahrtFehler, freiePlaetze, fahrzeugEinsatzFehler, fuehrerscheinPruefen } from "./logic.js";
 // La règle du TÜV vit chez le Fuhrpark : on l'importe, on ne la recopie pas.
 import { fahrzeugNutzungssperre } from "../fuhrpark/logic.js";
+// 04.09.2026, constructeur R6 — le verrou du mois clos (audit
+// ENTSCHEIDUNGEN-OHNE-RUECKWEG, § « LE MOIS CLOS » : 1 domaine sur 26 le
+// consultait). Une Fahrgemeinschaft d'un mois PAYÉ ne se rejuge plus en
+// silence : son « durchgeführt » nourrit l'économie réelle de la Statistik.
+import { abschlussRepository } from "../abschluss/repository.js";
 
 export const FAHRG_KEY = "state:fahrgemeinschaft";
 export const FAHRG_QK = ["fahrgemeinschaft"];
@@ -29,6 +34,20 @@ const invalidiere = () => { try { queryClient.invalidateQueries({ queryKey: FAHR
 // véhicule ») : la règle vaut à la création ET au changement, donc son
 // critère ne peut pas vivre dans une seule des deux fonctions.
 const gleich = (x) => String(x || "").trim().toLowerCase();
+
+/** 04.09.2026, constructeur R6 — LE VERROU DU MOIS CLOS, une seule fois pour
+ *  le module. Modelé sur `korrekturKontext` (durchfuehrung/repository.js
+ *  l.99-106) : une date inconnue ou un magasin illisible ne deviennent
+ *  JAMAIS un refus — l'absence de donnée n'est pas une preuve de faute. */
+async function monatSperrePruefen(datum, was) {
+  const m = String(datum || "").slice(0, 7);
+  if (!/^\d{4}-\d{2}$/.test(m)) return;
+  let geschlossen;
+  try { geschlossen = await abschlussRepository.istGeschlossen(m); }
+  catch { return; }
+  if (geschlossen)
+    throw new Error(`Monat ${m} ist geschlossen — ${was} nicht mehr möglich. Erst den Monatsabschluss öffnen.`);
+}
 
 /** Bloc 25 — combien de véhicules roulent DÉJÀ vers ce chantier ce jour-là
  *  (la Fahrt jugée exclue). Le compte se fait pour les deux portes. */
@@ -459,6 +478,115 @@ const _fahrgemeinschaften = {
     return neu;
   },
 
+  // ============================================================
+  //  04.09.2026, constructeur R6 — LES TROIS RETOURS QUI MANQUAIENT.
+  //
+  //  Audit ENTSCHEIDUNGEN-OHNE-RUECKWEG §6.1 : trois décisions du module
+  //  étaient terminales alors que la maison ne connaît pas de décision
+  //  terminale sans doctrine écrite. Chacune revient ici avec le même
+  //  attelage : MOTIF Pflicht, verrou du mois clos, ligne de Verlauf
+  //  avant → après, et la cloche à ceux que ça concerne.
+  // ============================================================
+
+  /** ① « Vorschlag accepté » — IRRÉVERSIBLE à l'audit (`bestaetigen` l.403,
+   *  le Vorschlag source est détruit l.415, et `statusSetzen` n'admet pas
+   *  « Vorschlag »). Une confirmation posée sur le mauvais jour immobilisait
+   *  conducteur et passagers : la règle 9/10 interdit ensuite de les mettre
+   *  ailleurs, et il n'existait AUCUN chemin pour la lever.
+   *
+   *  Elle se lève vers « Änderung erforderlich » — le statut que
+   *  `statusSetzen` accepte depuis toujours (l.465) et que PERSONNE ne
+   *  posait : l'équipage redevient libre pour la règle 9/10 (qui ne compte
+   *  que les « Bestätigt »), la ligne reste lisible avec son histoire, et
+   *  la Statistik ne compte plus l'économie. On n'efface rien. */
+  async bestaetigungAufheben(id, grund, akteur) {
+    if (!clean(grund)) throw new Error("Grund ist Pflicht — eine Bestätigung wird nie stumm zurückgenommen.");
+    const alt = await _fahrgemeinschaften.liste();
+    const fg = alt.find((x) => x.id === id);
+    if (!fg) throw new Error("Fahrgemeinschaft nicht gefunden.");
+    if (fg.status !== "Bestätigt")
+      throw new Error(`Nur eine bestätigte Fahrgemeinschaft kann zurückgenommen werden (Status: ${fg.status}).`);
+    await monatSperrePruefen(fg.datum, "Bestätigung zurücknehmen");
+    const neu = { ...fg, status: "Änderung erforderlich", durchgefuehrt: false,
+      bestaetigungAufgehobenVon: akteur || null,
+      bestaetigungAufgehobenGrund: clean(grund) };
+    await sSet(FAHRGN_KEY, { fahrgemeinschaften: alt.map((x) => (x.id === id ? neu : x)) });
+    await logEreignis({ domaene: "fahrgemeinschaft", aktion: "bestaetigung_aufgehoben",
+      akteur, grund: clean(grund), ref: id,
+      vorher: `Bestätigt${fg.durchgefuehrt ? " · durchgeführt" : ""}`, nachher: "Änderung erforderlich",
+      details: { datum: fg.datum, baustelle: fg.baustelle, fahrer: fg.fahrer && fg.fahrer.name } });
+    invalidiereAlles();
+    await meldeTeilnehmer(neu, "fahrgemeinschaft_bestaetigung_aufgehoben",
+      "Fahrgemeinschaft zurückgenommen");
+    return neu;
+  },
+
+  /** ② Vorschlag REFUSÉ — « RÉVISABLE SANS ÉCRAN » à l'audit : la ligne
+   *  existe, la puce rouge lui est réservée (`FgVorschlaege.jsx:26`), et le
+   *  filtre `:158` la retirait de l'écran. Un refus posé par erreur — ou
+   *  démenti par le terrain — n'avait plus de retour.
+   *
+   *  Le retour REJOUE les règles 9/10 (`pruefeKollision`) : le monde a pu
+   *  changer depuis le refus, et personne ne se retrouve dans deux
+   *  équipages confirmés du même jour. */
+  async ablehnungAufheben(id, grund, akteur) {
+    if (!clean(grund)) throw new Error("Grund ist Pflicht — eine Ablehnung wird nie stumm gelöscht.");
+    const alt = await _fahrgemeinschaften.liste();
+    const fg = alt.find((x) => x.id === id);
+    if (!fg) throw new Error("Fahrgemeinschaft nicht gefunden.");
+    if (fg.status !== "Abgelehnt")
+      throw new Error(`Diese Fahrgemeinschaft ist nicht abgelehnt (Status: ${fg.status}).`);
+    await monatSperrePruefen(fg.datum, "Ablehnung aufheben");
+    const kandidat = { ...fg, status: "Bestätigt" };
+    pruefeKollision(alt, kandidat, id);
+    const neu = { ...kandidat, ablehnGrund: null, abgelehntVon: null,
+      ablehnungAufgehobenVon: akteur || null, ablehnungAufgehobenGrund: clean(grund),
+      durchgefuehrt: !!fg.durchgefuehrt };
+    await sSet(FAHRGN_KEY, { fahrgemeinschaften: alt.map((x) => (x.id === id ? neu : x)) });
+    await logEreignis({ domaene: "fahrgemeinschaft", aktion: "ablehnung_aufgehoben",
+      akteur, grund: clean(grund), ref: id,
+      vorher: `Abgelehnt (${fg.ablehnGrund || "ohne Grund"})`, nachher: "Bestätigt",
+      details: { datum: fg.datum, baustelle: fg.baustelle } });
+    invalidiereAlles();
+    await meldeTeilnehmer(neu, "fahrgemeinschaft_bestaetigt", "Fahrgemeinschaft doch bestätigt");
+    return neu;
+  },
+
+  /** ③ Le CONDUCTEUR d'une FG confirmée — « aucun champ Fahrer sur une Fahrt
+   *  confirmée » (audit SZENARIEN, « fonctions sans écran ») : l'écran ne
+   *  transmet que `{treffpunkt, abfahrtZeit}` (`FgVorschlaege.jsx:304`) et il
+   *  fallait DISSOUDRE puis RECRÉER l'équipage pour changer de conducteur.
+   *
+   *  Et `aendern` (l.442) — contrairement à `anlegen`/`aendern` des Fahrten
+   *  (l.51, l.101) — n'a JAMAIS appelé `fuehrerscheinPruefen`. La porte du
+   *  permis est donc posée ICI, mot pour mot pour la même raison que chez
+   *  les Fahrten : « sinon la règle ne tiendrait qu'à la création ». Wortlaut
+   *  170 / décision Q16 du 26.08 : personne ne conduit sans permis au
+   *  dossier, et la DATE qui compte est celle où la voiture roule. */
+  async fahrerWechseln(id, { fahrerId = null, fahrerName = "", fuehrerscheine = null } = {},
+    grund, akteur) {
+    if (!clean(fahrerName) && !fahrerId) throw new Error("Neuer Fahrer fehlt.");
+    if (!clean(grund)) throw new Error("Grund des Fahrerwechsels ist Pflicht.");
+    const alt = await _fahrgemeinschaften.liste();
+    const fg = alt.find((x) => x.id === id);
+    if (!fg) throw new Error("Fahrgemeinschaft nicht gefunden.");
+    await monatSperrePruefen(fg.datum, "Fahrer wechseln");
+    fuehrerscheinPruefen(fahrerId, fuehrerscheine, fg.datum);
+    const altFahrer = fg.fahrer || {};
+    const neu = { ...fg,
+      fahrer: { ...altFahrer, maId: fahrerId || null, name: clean(fahrerName) || altFahrer.name || "" } };
+    // Le nouveau conducteur ne peut pas déjà rouler ailleurs ce jour-là.
+    if (neu.status === "Bestätigt") pruefeKollision(alt, neu, id);
+    await sSet(FAHRGN_KEY, { fahrgemeinschaften: alt.map((x) => (x.id === id ? neu : x)) });
+    await logEreignis({ domaene: "fahrgemeinschaft", aktion: "fahrer_gewechselt",
+      akteur, grund: clean(grund), ref: id,
+      vorher: altFahrer.name || "—", nachher: neu.fahrer.name,
+      details: { datum: fg.datum, baustelle: fg.baustelle } });
+    invalidiereAlles();
+    await meldeTeilnehmer(neu, "fahrgemeinschaft_geaendert", "Neuer Fahrer");
+    return neu;
+  },
+
   /** §11/§15 — statut à la main : Problem (à clarifier) ou Beendet
    *  (Schicht/période passée). Beendet garde la ligne — l'histoire. */
   async statusSetzen(id, status, akteur, grund) {
@@ -697,6 +825,36 @@ const _probleme = {
       grund: grund || null, ref: p.fgId, details: { typ: p.typ } });
     invalidiereAlles();
     return true;
+  },
+
+  /** 04.09.2026, constructeur R6 — audit ENTSCHEIDUNGEN §6.1, ligne
+   *  « Problem geklärt » : IRRÉVERSIBLE, « alors que l'écran promet pourtant
+   *  *Jeder Fall bleibt offen, bis ein Mensch entscheidet* »
+   *  (`FgProbleme.jsx:38`) et que la liste des cas clarifiés (`:53`) n'avait
+   *  pas un seul bouton. Un cas clarifié trop vite — ou qui revient — se
+   *  rouvre, avec son motif, sous le nom de qui le rouvre.
+   *
+   *  Le problème REPART à `offen` : il retrouve la file de décision et la
+   *  cloche des deux profils qui en répondent (`FG_PROBLEM_EMPFAENGER`). */
+  async wiederOeffnen(id, grund, akteur) {
+    if (!clean(grund)) throw new Error("Grund der Wiedereröffnung ist Pflicht.");
+    const alt = await _probleme.liste();
+    const p = alt.find((x) => x.id === id);
+    if (!p) throw new Error("Problem nicht gefunden.");
+    if (p.status === "offen") return p; // idempotent — pas de trace pour un non-geste
+    const neu = { ...p, status: "offen", geklaertAm: null,
+      wiederGeoeffnetAm: new Date().toISOString(), wiederGeoeffnetVon: akteur || null,
+      wiederGeoeffnetGrund: clean(grund) };
+    await sSet(FAHRG_PROBLEM_KEY, { probleme: alt.map((x) => (x.id === id ? neu : x)) });
+    await logEreignis({ domaene: "fahrgemeinschaft", aktion: "problem_wieder_geoeffnet",
+      akteur, grund: clean(grund), ref: p.fgId,
+      vorher: "geklaert", nachher: "offen", details: { typ: p.typ, text: p.text } });
+    invalidiereAlles();
+    for (const drole of FG_PROBLEM_EMPFAENGER)
+      await melde({ an: "dispo:" + drole, typ: "fahrgemeinschaft_" + p.typ, prioritaet: "warnung",
+        titel: "Fahrgemeinschaft-Problem wieder offen",
+        text: `${p.text} — ${clean(grund)}`, ziel: { view: "fahrgemeinschaft" } });
+    return neu;
   },
 };
 export const fgProblemRepository =

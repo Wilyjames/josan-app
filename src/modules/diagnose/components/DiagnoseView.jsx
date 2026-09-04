@@ -46,7 +46,9 @@ import { laeuftAbListe } from "../../verwaltung/logic.js";
 import { lnManagementListe, arbeitsliste } from "../../ln/management.js";
 import { getFehler, clearFehler, DIAG_MAX } from "../errorLog.js";
 import { backupHerunterladen, backupWiederherstellen, backupPruefen, dashboardsZuruecksetzen, dashboardResetAudit,
-  letztesResetBackup, letztesResetBackupWiederherstellen, adminProtokolleLoeschen } from "../../../lib/backup.js";
+  letztesResetBackup, letztesResetBackupWiederherstellen, adminProtokolleLoeschen,
+  // 04.09.2026 — une restauration s'annule : la photo d'avant, et le retour.
+  vorWiederherstellungBackup, letzteWiederherstellungRueckgaengig } from "../../../lib/backup.js";
 import { verwaisteBaustellendatenBereinigen, verwaisteBaustellenFinden } from "../../../lib/baustelleCascade.js";
 import {
   STUFE, schlimmsteStufe, speicherStatistik, fmtBytes,
@@ -185,7 +187,11 @@ function AutoPruefung({ befunde }) {
 export default function DiagnoseView(props) {
   const [resetAudit,setResetAudit]=useState([]);
   const [resetBackup,setResetBackup]=useState(null);
-  useEffect(()=>{dashboardResetAudit().then(setResetAudit);letztesResetBackup().then(setResetBackup);},[]);
+  // L'etat d'AVANT la derniere restauration — tant qu'il existe, le retour est
+  // offert. Sans lui, `Aus Datei wiederherstellen` etait une porte a sens unique.
+  const [vorWh,setVorWh]=useState(null);
+  useEffect(()=>{dashboardResetAudit().then(setResetAudit);letztesResetBackup().then(setResetBackup);
+    vorWiederherstellungBackup().then(setVorWh);},[]);
   const { week, lnState, mitarbeiter, antraege, toast } = props;
   const [bump, setBump] = useState(0);
 
@@ -428,6 +434,29 @@ export default function DiagnoseView(props) {
       toast && toast(tt("Alle operativen Inhalte wurden zurückgesetzt. Das automatische Backup ist zur Wiederherstellung gespeichert."));
       setTimeout(()=>window.location.reload(),1200);
     } catch(e) { toast && toast(tt(e.message),"err"); }
+    finally { setBkBusy(false); }
+  };
+
+  /** ↩ — remonter a l'instant d'AVANT la derniere restauration. Motif
+   *  obligatoire (la maison l'exige de tout geste global) et mot a saisir :
+   *  ce bouton ecrase de nouveau toute l'application. */
+  const wiederherstellungRueckgaengig = async () => {
+    const a = await frage({
+      titel: tt("Letzte Wiederherstellung rückgängig machen?"), gefahr: true,
+      text: tt("Stand vor der Wiederherstellung vom") + " "
+        + (vorWh && vorWh.erstelltAm ? new Date(vorWh.erstelltAm).toLocaleString() : "?"),
+      details: tt("Der aktuell wiederhergestellte Stand wird überschrieben — er wird vorher fotografiert, der Weg zurück bleibt also offen."),
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
+      wort: tt("ZURÜCK"), okLabel: tt("Rückgängig machen"),
+    });
+    if (!a || !a.ok) return;
+    setBkBusy(true);
+    try {
+      const r = await letzteWiederherstellungRueckgaengig({ wer: adminName(), grund: a.text });
+      setVorWh(await vorWiederherstellungBackup());
+      toast && toast("✓ " + tt("Wiederherstellung rückgängig gemacht") + " (" + r.geschrieben + " " + tt("Einträge") + ") — " + tt("App wird neu geladen …"));
+      setTimeout(() => { try { window.location.reload(); } catch { /* noop */ } }, 1200);
+    } catch (e) { toast && toast(tt("Rückgängig fehlgeschlagen") + ": " + e.message, "err"); }
     finally { setBkBusy(false); }
   };
 
@@ -767,6 +796,11 @@ export default function DiagnoseView(props) {
             <input type="file" accept="application/json,.json" style={{ display: "none" }} disabled={bkBusy} onChange={backupLaden} />
           </label>
           {resetBackup && <button className="btn-ghost" disabled={bkBusy} onClick={resetBackupLaden}>↶ {tt("Stand vor letztem Reset wiederherstellen")}</button>}
+          {/* 04.09.2026 — LE RETOUR D'UNE RESTAURATION. Elle ecrasait toute
+              l'application et rechargeait la page : la mauvaise photo, le
+              mauvais jour, et il n'existait plus aucun chemin en arriere. */}
+          {vorWh && <button className="btn-ghost" disabled={bkBusy} onClick={wiederherstellungRueckgaengig}>
+            ↩ {tt("Letzte Wiederherstellung rückgängig")}</button>}
         </div>
         <div className="hint" style={{ marginTop: 8 }}>
           ⚠ {tt("Die Wiederherstellung überschreibt den aktuellen Stand. Vorher am besten ein frisches Backup herunterladen.")}

@@ -13,6 +13,7 @@
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
+import { darfSchreiben } from "../../lib/roles.js";
 // 03.09.2026 — le centre n'appelait pas encore le journal universel : sa
 // couche DOCUMENT décidait sans témoin (n°158, banc SPUR).
 import { logEreignis } from "../../lib/verlauf.js";
@@ -22,6 +23,12 @@ import { FUHRPARK_KEY } from "../fuhrpark/repository.js";
 import { verwaltungRepository } from "../verwaltung/repository.js";
 import { LN_KEY } from "../ln/repository.js";
 import { dateienRepository } from "../dateien/repository.js";
+
+/** La MEME matrice que celle du sidecar partage (`dateien`) : la couche
+ *  document du centre et l'overlay de suivi decident sur les memes pieces.
+ *  Un drole vide passe — l'appelant qui ne se nomme pas n'est pas juge. */
+const darfDatencenter = (drole, overrides) =>
+  !String(drole || "").trim() || darfSchreiben("dateien", String(drole).trim(), overrides);
 
 export const DATENCENTER_KEY = "state:datencenter";
 export const DATENCENTER_QK = ["datencenter"];
@@ -98,8 +105,19 @@ const _datencenterRepositoryRoh = {
   /** Modifier / retirer / restaurer un document — COUCHE DOCUMENT UNIQUEMENT.
    *  `patch` : { name?, kategorie?, geloescht? }. Aucune écriture métier :
    *  la pièce d'origine et son dossier ne bougent pas (Wortlaut 22). */
-  async dokumentSetzen(id, patch, akteur) {
+  //  04.09.2026 — LA CORBEILLE DU CENTRE N'AVAIT AUCUN GARDE DE ROLE.
+  //  Releve le 04.09 (ENTSCHEIDUNGEN §5, ligne « Corbeille du Datencenter » ;
+  //  « failles de role », `datencenter/hooks.js:124`) : le voisin
+  //  `bearbStatusSetzen` NOMME son profil a la porte depuis K-1725 ; celle-ci,
+  //  qui met une piece a la corbeille (`geloescht:true`), la restaure et la
+  //  RECLASSE pour tout le monde, ne le nommait pas. Un profil absent de
+  //  SCHREIB_BEREICHE.dateien pouvait donc vider le centre pour tous.
+  //  Meme discipline exactement : l'appelant MUET passe toujours
+  //  (`darfDatencenter("")` = vrai — on ne ferme aucun ecran qui marche), on
+  //  juge celui qui se nomme, et le refus est SILENCIEUX et n'ecrit rien.
+  async dokumentSetzen(id, patch, akteur, drole = "") {
     if (!id) return null;
+    if (!darfDatencenter(drole)) return null;
     const alt = await this.einstellungen();
     const vorher = (alt.dokumente || {})[id] || {};
     // Wortlaut 24.07 : « dans tout les zuordnung il doit avoir le nom et la

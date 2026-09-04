@@ -20,6 +20,10 @@ const BEWEGUNG_LABEL = {
   tankbeleg_differenz: "Tankbeleg-Differenz",
   aufrechnung: "Aufrechnung",
   lohnabzug: "Lohnabzug",
+  // 04.09.2026 — la contre-écriture d'une retenue reprise. Sans son nom, la
+  // ligne s'affichait en clé brute (`lohnabzug_storno`) sur le compte du
+  // Mitarbeiter, dans les six langues à la fois.
+  lohnabzug_storno: "Storno",
   korrektur: "Korrektur",
   auszahlung: "Auszahlung",
 };

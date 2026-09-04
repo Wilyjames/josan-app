@@ -20,7 +20,12 @@ import { logEreignis, verlaufListe } from "../../lib/verlauf.js";
 import {
   stellungnahmeFehler, verursacherEreignis, puenktlichkeitDelta, SCHULD_STATUS,
   regelnFehler, notationRegelnMitStandard, schuldEntscheidungFehler,
+  // 04.09.2026 — R6 : la reprise d'un point de note posé à la main.
+  bewertungKorrekturFehler, bewertungMonat,
 } from "./logic.js";
+// 04.09.2026 — R6 : le verrou du mois clos. Une note est DATÉE ; un mois
+// photographié ne se réécrit pas par la bande (règle posée par Wilfrid).
+import { abschlussRepository } from "../abschluss/repository.js";
 
 export const NOTATION_KEY = "state:notation";
 
@@ -489,6 +494,57 @@ const kv = {
     return neu;
   },
 
+  // ------------------------------------------------------------
+  //  04.09.2026 — R6 · LE POINT DE NOTE POSÉ À LA MAIN SE REPREND.
+  //  (audit ENTSCHEIDUNGEN-OHNE-RUECKWEG l.163 « IRRÉVERSIBLE — la porte
+  //  existe et est inatteignable » ; recommandation l.453.)
+  //
+  //  `bewertungZuruecknehmen` (plus haut) reprend un événement par son FAIT
+  //  d'origine (`refId`) : c'est la reprise d'une DÉTECTION automatique, et
+  //  elle reste telle quelle. Le −5 posé à la main par `objektivBuchen` n'a
+  //  pas de fait d'origine — aucun `refId` ne lui est passé — donc aucune
+  //  reprise ne pouvait l'atteindre. Cette porte-ci reprend un événement par
+  //  SON PROPRE id, ce qu'aucune autre ne savait faire.
+  //
+  //  LES QUATRE VERROUS DE LA MAISON, dans l'ordre où ils se posent :
+  //   ① identité   — un id qui ne désigne rien ne se corrige pas ;
+  //   ② rôle       — `darfNoteKorrigieren` (les quatre profils qui portent
+  //                  déjà la vue `notation`) ;
+  //   ③ motif      — obligatoire : on ne remonte pas une note en silence,
+  //                  exactement comme on ne la baisse pas sans motif (n°203) ;
+  //   ④ mois clos  — `abschlussRepository.istGeschlossen(mois de l'événement)`.
+  //                  La note ne paie personne, mais elle est DATÉE : un mois
+  //                  photographié ne se réécrit pas par la bande.
+  //
+  //  AUCUNE CLOCHE : la note reste interne (Wortlaut 32, et l'écran le redit
+  //  l.386 « Nur für Disposition & Leitung sichtbar — nie für den
+  //  Mitarbeiter »). Prévenir l'homme du retrait d'un malus lui apprendrait
+  //  qu'il en portait un. Il n'y a pas de demandeur ici : la trace suffit.
+  async bewertungLoeschen({ bewertungId, grund, akteur, drole }) {
+    const S = norm(await sGet(NOTATION_KEY, null));
+    const b = S.bewertungEreignisse.find((e) => e && e.id === bewertungId) || null;
+    const fehler = bewertungKorrekturFehler({ bewertung: b, drole, grund });
+    if (fehler) throw new Error(fehler);
+    const monat = bewertungMonat(b);
+    if (monat && await abschlussRepository.istGeschlossen(monat))
+      throw new Error("Monat ist abgeschlossen — Korrektur nicht möglich");
+    const bleibt = S.bewertungEreignisse.filter((e) => e.id !== bewertungId);
+    await sSet(NOTATION_KEY, { ...S, bewertungEreignisse: bleibt });
+    // §1 : ancien → nouveau, le motif, la personne. `vorher`/`nachher` = le
+    // TOTAL de points de cet homme avant et après — l'état qui change, celui
+    // qu'on relira dans six mois pour expliquer une note.
+    const total = (liste) => liste
+      .filter((x) => x.mitarbeiterId === b.mitarbeiterId)
+      .reduce((s, x) => s + (+x.delta || 0), 0);
+    await spure({ aktion: "bewertung_geloescht", akteur: akteur || null,
+      ref: bewertungId, grund: clean(grund),
+      vorher: String(total(S.bewertungEreignisse)), nachher: String(total(bleibt)),
+      details: { mitarbeiterId: b.mitarbeiterId, quelle: b.quelle, delta: b.delta,
+        notiz: b.notiz || null, monat: monat || null,
+        erstelltVon: b.erstelltVon || null, erstelltAm: b.createdAt || null } });
+    return { entfernt: 1, bewertung: b };
+  },
+
   async stellungnahmeLoeschen(id) {
     const S = norm(await sGet(NOTATION_KEY, null));
     // Qui était nommé — À LIRE AVANT la suppression, sinon il ne reste
@@ -530,6 +586,7 @@ const _notationRepositoryRoh = {
   async stellungnahmeSpeichern(a) { return kv.stellungnahmeSpeichern(a); },
   async stellungnahmeStatus(a) { return kv.stellungnahmeStatus(a); },
   async schuldEntscheiden(a) { return kv.schuldEntscheiden(a); },
+  async bewertungLoeschen(a) { return kv.bewertungLoeschen(a); },
   async stellungnahmeLoeschen(id) { return kv.stellungnahmeLoeschen(id); },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin

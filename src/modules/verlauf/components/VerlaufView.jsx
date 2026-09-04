@@ -143,7 +143,30 @@ function betroffenText(details) {
   } catch { return null; }
 }
 
-export default function VerlaufView({ toast }) {
+// ============================================================
+//  04.09.2026 — LE JOURNAL DE SON PROPRE DOMAINE (audit des écrans, §« aucun
+//  écran de Verlauf pour material, kraftstoff, fuhrpark, unterkunft,
+//  fahrgemeinschaft, statistiker, lohn, lnb, verwaltung, projektmanager,
+//  alors que les scénarios S41-S60 leur demandent d'y relire leurs propres
+//  écritures »).
+//
+//  `DISPO_ALLOW` ne donne la vue « verlauf » qu'à master / chefin /
+//  teamleiter, et c'est VOULU pour le journal GLOBAL : il montre la paie, les
+//  notes, les décisions de tout le monde. Ce que les scénarios demandent est
+//  autre chose — RELIRE SES PROPRES ÉCRITURES.
+//
+//  `nurDomaenen` est cette porte-là, et rien d'autre :
+//   · une liste de domaines : tout le reste du journal est invisible, y
+//     compris dans le filtre (on ne propose pas ce qu'on ne montre pas) ;
+//   · la CORRECTION (§12.3) est retirée : corriger une entrée est une
+//     décision de la maison, elle reste à ceux qui voient tout le journal.
+//  `null` / absent = l'écran global d'avant, au mot près.
+// ============================================================
+export default function VerlaufView({ toast, nurDomaenen = null }) {
+  // Clé STABLE — l'effet ne se rejoue pas à chaque rendu pour un tableau neuf.
+  const nurKey = Array.isArray(nurDomaenen) && nurDomaenen.length
+    ? nurDomaenen.map((d) => String(d)).join(",") : "";
+  const erlaubt = nurKey ? new Set(nurKey.split(",")) : null;
   const [alle, setAlle] = useState([]);
   const [archiv, setArchiv] = useState([]);
   const [mitArchiv, setMitArchiv] = useState(false);
@@ -164,10 +187,14 @@ export default function VerlaufView({ toast }) {
       const [live, arch] = await Promise.all([verlaufListe(), verlaufArchiv()]);
       if (!ok) return;
       setJetzt(Date.now());
-      setAlle(live || []); setArchiv(arch || []); setLaedt(false);
+      // Le filtre est posé À LA SOURCE : ni le compteur, ni le CSV, ni la
+      // recherche ne peuvent laisser fuir un domaine qu'on ne montre pas.
+      const nurSet = nurKey ? new Set(nurKey.split(",")) : null;
+      const nur = (l) => (nurSet ? (l || []).filter((e) => nurSet.has(String(e.domaene || ""))) : (l || []));
+      setAlle(nur(live)); setArchiv(nur(arch)); setLaedt(false);
     })().catch(() => setLaedt(false));
     return () => { ok = false; };
-  }, []);
+  }, [nurKey]);
 
   // §12.3 — une entrée corrigée reste lisible telle qu'elle a été écrite,
   // mais elle porte le renvoi vers sa correction. On ne réécrit rien.
@@ -179,7 +206,8 @@ export default function VerlaufView({ toast }) {
   // peuvent déjà lire le journal (Admin / GF / Teamleiter, garde `allow`).
   const [korrFuer, setKorrFuer] = useState(null);
   const [korrGrund, setKorrGrund] = useState("");
-  const darfKorrigieren = true;
+  // Un journal de domaine se LIT : la correction reste à ceux qui voient tout.
+  const darfKorrigieren = !erlaubt;
   const korrigieren = async (e) => {
     const k = korrekturEintrag({ original: e, akteur: verlaufAkteur()?.name || "", grund: korrGrund });
     if (k.fehler) { toast && toast(tt(k.fehler), "err"); return; }

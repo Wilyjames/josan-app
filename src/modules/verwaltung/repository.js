@@ -141,6 +141,21 @@ import { notificationsRepository } from "../notifications/repository.js";
 // recopie pas sa règle : `state:sonstige_antraege` est le magasin de R18.
 import { sonstigeAntraegeRepository } from "../antraege/repository.js";
 import { tt } from "../../i18n.js";
+// 04.09.2026 — LE VERROU DU MOIS CLOS ENTRE DANS LA VERWALTUNG. Relevé le
+// 04.09 (ENTSCHEIDUNGEN §« ce qui manque », transversal) :
+// `abschlussRepository.istGeschlossen` n'avait que DEUX appelants dans tout le
+// dépôt, tous deux dans `durchfuehrung`. Toute reprise écrite ici le consulte.
+import { abschlussRepository } from "../abschluss/repository.js";
+
+/** 04.09.2026 — QUI REPREND UNE EINSATZ-FREIGABE DÉJÀ TRANCHÉE.
+ *  La liste n'est pas un arbitrage : c'est EXACTEMENT celle que l'écran
+ *  portait en dur (`abwesenheit/components/AbwesenheitenView.jsx`,
+ *  `darfEntscheiden`) — « le décideur ou plus haut ». Elle vit désormais à UN
+ *  seul endroit, à côté de la porte qu'elle garde, et l'écran la lit au lieu
+ *  de la recopier. Un vrai domaine `SCHREIB_BEREICHE` (réglable par la
+ *  Geschäftsführung) demanderait `src/lib/roles.js` — hors propriété de ce
+ *  chantier ; la ligne à y poser est nommée dans le rendu. */
+export const EINSATZ_FREIGABE_ROLLEN = ["einsatzleiter", "master", "chefin"];
 
 /** Une catégorie que le catalogue ne connaît pas ne condamne pas sa fiche :
  *  elle vaut « sonstiges ». Le catalogue est le miroir exact de l'enum
@@ -884,6 +899,85 @@ const kv = {
     return neu;
   },
 
+  // ------------------------------------------------------------
+  //  04.09.2026 — WILFRID TRANCHE : « une décision tranchée reste RÉVISABLE ».
+  //  ENTSCHEIDUNGEN-OHNE-RUECKWEG §4, ligne « Einsatz-Freigabe entschieden » :
+  //  verdict IRRÉVERSIBLE. `einsatzFreigabeEntscheiden` (juste au-dessus) pose
+  //  `if (alt.status !== "offen") throw "Bereits entschieden"` — et l'écran
+  //  (`abwesenheit/components/AbwesenheitenView.jsx`, liste « entschieden »)
+  //  n'affichait plus qu'un texte figé. Une Einsatzleitung qui refuse par
+  //  erreur immobilise un congé DÉJÀ approuvé : l'homme reste dans ses
+  //  Schichten, et personne, pas même la Geschäftsführung, ne peut revenir
+  //  dessus. C'est la doctrine inverse de celle que la maison écrit ailleurs
+  //  (`projekte/nachtrag.js:143` — « un refus se retravaille, il ne s'efface
+  //  pas ») et de la rangée `→ genehmigen · → ablehnen · → stornieren · → offen`
+  //  des Anträge.
+  //
+  //  LA PORTE DE RETOUR, aux cinq conditions posées le 04.09 :
+  //   ① un rôle habilité — le décideur lui-même ou plus haut ;
+  //   ② un MOTIF obligatoire (l'écran le demande par `frage()`) ;
+  //   ③ une ligne de Verlauf avant → après (n°158) avec `akteur` et `grund` ;
+  //   ④ la cloche au demandeur — l'homme dont le congé était en jeu, et la
+  //     Verwaltung qui avait saisi l'Einsatzleitung ;
+  //   ⑤ le verrou du mois clos qui REFUSE (`abschlussRepository.istGeschlossen`)
+  //     — rouvrir la question de savoir si un homme sort de ses Schichten
+  //     change des jours DÉJÀ payés.
+  //
+  //  Ce qu'elle NE fait pas : ressusciter un `entfallen` (le Mitarbeiter est
+  //  parti, il n'y a plus personne à libérer) ni un `hinfaellig` (le congé
+  //  lui-même a été storné — la question a cessé de se poser). Rouvrir ces
+  //  deux-là serait fabriquer une décision sans objet. Seules les décisions
+  //  HUMAINES — `freigegeben` / `abgelehnt` — se reprennent.
+  // ------------------------------------------------------------
+  async einsatzFreigabeZurueckziehen({ antragId, grund, akteur, drole } = {}) {
+    if (!EINSATZ_FREIGABE_ROLLEN.includes(clean(drole)))
+      throw new Error("Keine Berechtigung — die Einsatzleitung entscheidet über die Freigabe");
+    if (!clean(grund)) throw new Error("Grund ist Pflicht — warum wird die Entscheidung zurückgenommen?");
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const alt = (S.urlaubFreigaben || {})[antragId];
+    if (!alt) throw new Error("Freigabe nicht gefunden");
+    if (alt.status === "offen") throw new Error("Noch nicht entschieden — nichts zurückzunehmen");
+    if (alt.status !== "freigegeben" && alt.status !== "abgelehnt")
+      throw new Error("Nur eine getroffene Entscheidung lässt sich zurücknehmen");
+    // ⑤ le mois de la Schicht — pas celui du clic.
+    const monat = String(alt.von || "").slice(0, 7);
+    if (/^\d{4}-\d{2}$/.test(monat)) {
+      let zu;
+      try { zu = await abschlussRepository.istGeschlossen(monat); }
+      catch { zu = false; } // magasin illisible : on ne transforme pas ça en refus
+      if (zu) throw new Error("Monat ist abgeschlossen — erst den Monat wieder öffnen");
+    }
+    const neu = { ...alt, status: "offen", grund: null,
+      entschiedenVon: null, entschiedenAm: null,
+      zurueckgenommenVon: akteur || null, zurueckgenommenAm: new Date().toISOString(),
+      zurueckgenommenGrund: clean(grund) };
+    await sSet(VERWALTUNG_KEY, { ...S, urlaubFreigaben: { ...(S.urlaubFreigaben || {}), [antragId]: neu } });
+    await spure({ aktion: "einsatz_freigabe_zurueckgenommen", akteur: akteur || null,
+      vorher: alt.status, nachher: "offen", grund: clean(grund),
+      ref: { antragId, maName: alt.maName, von: alt.von, bis: alt.bis },
+      details: { schichten: (alt.schichten || []).length, maId: alt.maId || null,
+        entschiedenVon: alt.entschiedenVon || null, rolle: clean(drole) } });
+    // ④ la cloche — `id` DÉTERMINISTE (notifications/repository.js:270-288 :
+    // sans elle la cloche sonne deux fois et `created_at` repart à zéro).
+    try {
+      if (alt.maId) {
+        // `ma:<mitarbeiterId>` — l'adresse de la maison (antraege/repository.js).
+        await notificationsRepository.sende({ an: "ma:" + alt.maId,
+          typ: "einsatz_freigabe_neu_offen", prioritaet: "normal",
+          id: "einsatzfreigabe-zurueck-" + antragId,
+          titel: "Einsatz-Freigabe wird erneut geprüft",
+          text: clean(grund), ziel: { view: "abwesenheiten" } });
+      }
+      await notificationsRepository.sende({ an: "dispo:verwaltung",
+        typ: "einsatz_freigabe_neu_offen", prioritaet: "normal",
+        id: "einsatzfreigabe-zurueck-vw-" + antragId,
+        titel: "Einsatz-Freigabe wieder offen",
+        text: (alt.maName || "") + " · " + clean(grund), ziel: { view: "abwesenheiten" } });
+    } catch (err) { console.warn("[verwaltung] Glocke Freigabe-Rücknahme", err); }
+    try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+    return neu;
+  },
+
   /** Bloc 10 (mission 48) : « La Verwaltung doit pouvoir téléverser une
    *  Urlaubsantrag-Vorlage » — LE modèle officiel que chaque Mitarbeiter
    *  télécharge, remplit et re-téléverse avec sa demande. Tracé. */
@@ -1377,6 +1471,8 @@ const _verwaltungRepositoryRoh = {
   // Libération par l'Einsatzleitung avant que le congé touche au plan (33).
   async einsatzFreigabeAnfordern(args) { return kv.einsatzFreigabeAnfordern(args); },
   async einsatzFreigabeEntscheiden(args) { return kv.einsatzFreigabeEntscheiden(args); },
+  // 04.09.2026 — la porte de RETOUR sur une Einsatz-Freigabe déjà tranchée.
+  async einsatzFreigabeZurueckziehen(args) { return kv.einsatzFreigabeZurueckziehen(args); },
   async einsatzFreigaben() { return kv.einsatzFreigaben(); },
   // 03.09.2026 — le déclencheur d'échéance des documents, appelé au chargement
   // de la Verwaltung (et non plus au rendu d'un seul onglet).

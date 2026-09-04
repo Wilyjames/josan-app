@@ -20,4 +20,5 @@ export {
   maStellungnahmeHinweise, hinweiseFuerPersonen,
   NOTATION_REGELN_STANDARD, notationRegelnMitStandard, regelnFehler,
   deltaFuer, objektivAktionen,
+  NOTATION_KORREKTUR_ROLLEN, darfNoteKorrigieren, bewertungKorrekturFehler, bewertungMonat,
 } from "./logic.js";

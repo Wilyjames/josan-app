@@ -591,3 +591,40 @@ export function eskalationen({ lnAbgelehnt2x = [], bestaetigungOffen = 0, belege
   const rang = { rot: 2, orange: 1 };
   return E.sort((a, b) => (rang[b.schwere] || 0) - (rang[a.schwere] || 0));
 }
+
+
+// ------------------------------------------------------------
+//  04.09.2026 — R6 · QUI DÉFAIT QUOI.
+//  Règle posée par Wilfrid : « toute décision tranchée reste RÉVISABLE par un
+//  rôle habilité — LE DÉCIDEUR OU PLUS HAUT ». Les deux fonctions ci-dessous
+//  disent exactement cela, en pur, pour que la porte ET l'écran refusent la
+//  même chose (A1 : « écran ET réseau »).
+//
+//  « Plus haut » n'est pas une invention : `chefin` et `master` sont les deux
+//  profils que la maison place au-dessus partout ailleurs (roles.js
+//  `unentziehbar`, SCHREIB_BEREICHE `nachtrag_entscheiden`, `abschluss`).
+//  Pas un profil de plus.
+// ------------------------------------------------------------
+export const KOORD_UEBER = ["chefin", "master"];
+
+/** L'acceptation d'une organisation se retire par CELUI QUI L'A ACCEPTÉE —
+ *  le demandeur (`zugewiesenVon`) — ou plus haut. Jamais par le porteur :
+ *  ce serait rouvrir le tort que la doctrine Q34 a fermé (une re-proposition
+ *  qui efface en silence l'acceptation d'un autre). */
+export function darfOrganisationZuruecknehmen(todo, wer) {
+  const r = String(wer || "");
+  if (!r) return false;
+  if (KOORD_UEBER.includes(r)) return true;
+  return !!(todo && todo.zugewiesenVon && todo.zugewiesenVon === r);
+}
+
+/** L'Endabnahme se défait par CELUI QUI L'A POSÉE (`geprueftVon`), ou plus
+ *  haut, ou par le Teamleiter — le profil dont c'est l'écran (Überwachung).
+ *  Le PORTEUR, lui, ne défait pas la validation d'un autre : c'est
+ *  précisément l'effet de bord que l'audit a mesuré (TodoEcke.jsx:277). */
+export function darfPruefungAufheben(todo, wer) {
+  const r = String(wer || "");
+  if (!r) return false;
+  if (KOORD_UEBER.includes(r) || r === "teamleiter") return true;
+  return !!(todo && todo.geprueftVon && todo.geprueftVon === r);
+}

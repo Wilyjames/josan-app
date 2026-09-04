@@ -48,6 +48,28 @@ export function useKonversation(konvId, michId, { michName } = {}) {
         return r;
       },
       alsGelesen: async () => { await chatRepository.alsGelesen(konvId, michId); refresh(); },
+      // 04.09.2026 — R6 : les trois retours du fil. `michId` n'est jamais
+      // deviné ici : c'est celui de la session, et `darfBearbeiten` refuse
+      // tout quand il manque (on ne devine pas une identité pour ouvrir un
+      // droit d'écriture).
+      bearbeiten: async (nachrichtId, text, optionen) => {
+        const r = await chatRepository.nachrichtBearbeiten(konvId, nachrichtId,
+          { text, michId, ...(optionen || {}) });
+        refresh();
+        return r;
+      },
+      zuruecknehmen: async (nachrichtId, grund, optionen) => {
+        const r = await chatRepository.nachrichtZuruecknehmen(konvId, nachrichtId,
+          { grund, michId, ...(optionen || {}) });
+        refresh();
+        return r;
+      },
+      alsUngelesen: async () => {
+        const r = await chatRepository.lesungZuruecknehmen(konvId, michId);
+        refresh();
+        queryClient.invalidateQueries({ queryKey: ["chat-unread"] });
+        return r;
+      },
     };
   }, [q.data, q.isLoading, q.error, konvId, michId, michName]);
 }

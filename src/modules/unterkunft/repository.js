@@ -13,6 +13,11 @@ import { unterkunftFehler, deckt, tagVorher, kapazitaetsBilanz,
   zuordnungFehler, anteilSummeFehler, vertragFehler, zahlungFehler, regelnMitStandard, monateVon,
   vertragBezeichnung } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
+// 04.09.2026, constructeur R6 — le verrou du mois clos. L'audit
+// ENTSCHEIDUNGEN-OHNE-RUECKWEG (§« LE MOIS CLOS ») a compté « unterkunft »
+// parmi les domaines qui écrivent sur un mois payé sans le savoir. Une
+// Zahlung de loyer d'un mois CLOS ne se retire plus en silence.
+import { abschlussRepository } from "../abschluss/repository.js";
 
 export const UNTERKUNFT_KEY = "state:unterkunft";
 export const UNTERKUNFT_QK = ["unterkunft"];
@@ -20,6 +25,20 @@ export const UNTERKUNFT_QK = ["unterkunft"];
 /** 03.09.2026, agents (R13) — la borne de debut d'une Belegung, lue comme
  *  partout ailleurs dans le module (jour ISO, sans l'heure). */
 const tagVon = (b) => String((b && b.von) || "").slice(0, 10);
+
+/** 04.09.2026, constructeur R6 — LE VERROU DU MOIS CLOS, une seule fois.
+ *  Modelé sur `korrekturKontext` (durchfuehrung/repository.js l.99-106) :
+ *  un magasin illisible ou une date inconnue ne se transforment JAMAIS en
+ *  refus — l'absence de donnée n'est pas une preuve de faute. */
+async function monatSperrePruefen(monat, was) {
+  const m = String(monat || "").slice(0, 7);
+  if (!/^\d{4}-\d{2}$/.test(m)) return;
+  let geschlossen;
+  try { geschlossen = await abschlussRepository.istGeschlossen(m); }
+  catch { return; }
+  if (geschlossen)
+    throw new Error(`Monat ${m} ist geschlossen — ${was} nicht mehr möglich. Erst den Monatsabschluss öffnen.`);
+}
 
 const rid = () =>
   (typeof crypto !== "undefined" && crypto.randomUUID)
@@ -318,15 +337,27 @@ const _roh = {
     return z;
   },
 
+  /** 04.09.2026, constructeur R6 (audit ENTSCHEIDUNGEN §3, ligne « Suppression
+   *  d'une Zahlung de loyer », `UnterkunftHaeuser.jsx:376` — « un simple ×,
+   *  sans motif », « IRRÉVERSIBLE + non gardé »).
+   *
+   *  C'est de l'ARGENT ENCAISSÉ qui disparaît. Deux verrous, dans l'ordre :
+   *  ① le MOTIF est Pflicht — la maison ne connaît pas d'effacement muet ;
+   *  ② le mois de la Zahlung, s'il est CLOS, refuse. Le paiement reste
+   *  lisible dans le Verlauf : `vorher` porte le montant retiré. */
   async zahlungLoeschen(id, zahlungId, akteur, grund) {
     const alt = await _roh.liste();
     const u = alt.find((x) => x.id === id);
     const z = u && (u.zahlungen || []).find((x) => x.id === zahlungId);
     if (!z) return false;
+    if (!clean(grund)) throw new Error("Grund der Löschung ist Pflicht — eine kassierte Miete verschwindet nie stumm.");
+    await monatSperrePruefen(z.monat, "Zahlung löschen");
     const neu = { ...u, zahlungen: u.zahlungen.filter((x) => x.id !== zahlungId) };
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((x) => (x.id === u.id ? neu : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "zahlung_geloescht", akteur,
-      grund: grund || null, ref: id, details: { monat: z.monat, betrag: z.betrag } });
+      grund: clean(grund), ref: id,
+      vorher: `${z.monat}: ${euro(z.betrag)} (${z.bezahltAm || "?"})`, nachher: "gelöscht",
+      details: { monat: z.monat, betrag: z.betrag } });
     invalidiere();
     return true;
   },
@@ -357,6 +388,34 @@ const _roh = {
       vorher: b.bis || "offen", nachher: ende, details: { wer: b.name || b.maId } });
     invalidiere();
     return true;
+  },
+
+  /** 04.09.2026, constructeur R6 (audit ENTSCHEIDUNGEN §3, ligne « Fin de
+   *  séjour (freigeben / Auszug) » : « vider le champ `bis` rouvre
+   *  l'occupation — porte de fait, NON NOMMÉE, NON GARDÉE »).
+   *
+   *  Rouvrir un séjour n'est pas « corriger une date » : c'est décider que
+   *  l'homme dort encore là — donc que les nuits comptent, donc que l'argent
+   *  se répartit autrement. Le geste porte désormais son NOM, son MOTIF
+   *  obligatoire, sa ligne de Verlauf avant → après, et le verrou du mois :
+   *  la fin qu'on efface appartient à un mois qui peut être payé. */
+  async belegungWiederOeffnen(id, belegungId, grund, akteur) {
+    const alt = await _roh.liste();
+    const u = alt.find((x) => x.id === id);
+    const b = u && (u.belegungen || []).find((x) => x.id === belegungId);
+    if (!b) throw new Error("Belegung nicht gefunden.");
+    if (!b.bis) return b; // déjà ouverte — idempotent, on ne trace pas un non-geste
+    if (!clean(grund)) throw new Error("Grund der Wiedereröffnung ist Pflicht.");
+    await monatSperrePruefen(String(b.bis).slice(0, 7), "Auszug zurücknehmen");
+    const nb = { ...b, bis: "" };
+    const neu = { ...u, belegungen: u.belegungen.map((x) => (x.id === belegungId ? nb : x)) };
+    await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((x) => (x.id === u.id ? neu : x)) });
+    await logEreignis({ domaene: "unterkunft", aktion: "belegung_wieder_geoeffnet", akteur,
+      grund: clean(grund), ref: id,
+      vorher: `${tagVon(b)}→${b.bis}`, nachher: `${tagVon(b)}→offen`,
+      details: { wer: b.name || b.maId, haus: u.name } });
+    invalidiere();
+    return nb;
   },
 };
 

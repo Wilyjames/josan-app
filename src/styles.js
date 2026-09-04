@@ -10,7 +10,7 @@ export const C={
   paper:"#FAF8F4", card:"#FFFFFF", line:"#EAE5DB", lineSoft:"#F1ECE2",
   slate:"#5F656F", slate2:"#9AA0A8", muted:"#5F656F", /* 04.09 : 4,05:1 sur crème (R01 Lohn-Monat, sonde a9) -> ≥5:1 */
   green:"#3E7A4C", greenSoft:"#EAF2EB", red:"#A2332F", redSoft:"#F7E9E7",
-  amber:"#B06A22", amberSoft:"#F8EFE3", blue:"#3C6598", lilac:"#5B3E7A", lilacSoft:"#F0EBF7"
+  amber:"#8A5119", /* 04.09.2026 (04 h 30), K-1902 : #B06A22 lisait 3,74:1 sur amberSoft — relevee a 5,64:1, meme teinte */ amberSoft:"#F8EFE3", blue:"#3C6598", lilac:"#5B3E7A", lilacSoft:"#F0EBF7"
 };
 
 // UNE SEULE PILE DE POLICES pour toute l'app et pour les documents qu'elle
@@ -1734,7 +1734,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .wm-state .wm-sd{width:5px;height:5px;border-radius:50%}
 .wm-state.st-g{background:#EAF2EB;color:#3E7A4C}.wm-state.st-g .wm-sd{background:#3E7A4C}
 .wm-state.st-b{background:#E9F0F7;color:#3C6598}.wm-state.st-b .wm-sd{background:#3C6598}
-.wm-state.st-a{background:#F8EFE3;color:#B06A22}.wm-state.st-a .wm-sd{background:#B06A22}
+.wm-state.st-a{background:#F8EFE3;color:#8A5119}.wm-state.st-a .wm-sd{background:#8A5119}
 .wm-state.st-r{background:#F7E9E7;color:#A2332F}.wm-state.st-r .wm-sd{background:#A2332F}
 .wm-state.st-x{background:#F1ECE2;color:#72767E}.wm-state.st-x .wm-sd{background:#9AA0A8}
 .wm-meta{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow:hidden;margin:7px 0 9px;font-size:var(--fs-xs);color:#45505F;font-weight:500;flex-shrink:0}
@@ -1759,7 +1759,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .wm-tick.on{color:#3E7A4C;border-color:#BBD8BD;background:#EAF2EB}
 .wm-conf{margin-left:auto;font-size:var(--fs-xxs);font-weight:700;color:#5F656F}
 .wm-conf.done{color:#3E7A4C}
-.wm-warn{color:#B06A22;font-size:var(--fs-sm);flex:0 0 auto;margin-left:1px}
+.wm-warn{color:#8A5119;font-size:var(--fs-sm);flex:0 0 auto;margin-left:1px}
 /* Emplacement vide raffiné */
 .wm-slot{background:transparent;border:1px dashed #E0D6C4;border-left:1px dashed #E0D6C4;border-radius:13px;height:186px;
  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px 10px;box-shadow:none;cursor:pointer;
@@ -3865,5 +3865,29 @@ td.red,td.red b{color:${C.red}}
  label.toggle,label:has(> input[type=checkbox]){min-height:44px;display:inline-flex;align-items:center;gap:8px}
  .diag-actions button,.sh-actions button{min-height:44px;padding:10px 14px}
 }
+
+/* 04.09.2026 (03 h 50), session — classes demandees par les constructeurs de la ronde 6 (ecrans de reprise, corbeilles, file hors ligne, chat corrigeable, postes d une note) ; styles.js leur est interdit. */
+.wax-tage{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.wax-tage-h{font-size:var(--fs-3xs);letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-bottom:6px}
+.wax-tagz{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--line)}
+.wax-tagz:first-of-type{border-top:0}
+.wax-tagn{min-width:44px;font-weight:600}
+.wax-tagst{font-size:var(--fs-3xs);padding:1px 7px;border-radius:999px;border:1px solid var(--line)}
+.wax-tagst.st-bestaetigt{color:var(--green);border-color:var(--green)}
+.wax-tagst.st-abgelehnt{color:var(--red);border-color:var(--red)}
+.wax-tagst.st-offen{opacity:.65}
+.fuss-warte{margin:6px 0;padding:5px 8px;border-radius:8px;font-size:var(--fs-xs);background:color-mix(in srgb,var(--amber) 18%,transparent);color:var(--amber)}
+.fuss-warte-halt{color:var(--red)}
+.fuss-fremd{margin:4px 0;padding:5px 8px;border-radius:8px;font-size:var(--fs-xs);display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:color-mix(in srgb,var(--slate) 16%,transparent);opacity:.9}
+.fuss-konto{font-family:var(--jf-mono);font-size:var(--fs-3xs);opacity:.75;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.abw-fg-entschieden{display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 3px 0;}
+.kf-item.st-papierkorb .kf-item-t{text-decoration:line-through;text-decoration-thickness:1px}
+.kf-item.st-papierkorb .kf-chip{filter:grayscale(1)}
+.noten-posten{display:flex;flex-direction:column;gap:4px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--c-line,#E3E7EC)}
+.noten-posten-z{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.bub-akt{display:inline-flex;gap:4px;margin-left:6px;opacity:.55}
+.bub-akt:hover,.bub:hover .bub-akt{opacity:1}
+.bub-korr{font-style:italic;opacity:.7}
+.bub-edit{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:4px}
 
 `;

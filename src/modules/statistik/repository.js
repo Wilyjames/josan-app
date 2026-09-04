@@ -31,9 +31,50 @@ import { clean, euro } from "../../lib/format.js";
 // chacune de ses écritures avec vorher/nachher — cette porte le fait désormais
 // aussi (doctrine n°158 : une écriture sans logEreignis est une faute).
 import { logEreignis } from "../../lib/verlauf.js";
+// 04.09.2026, agents (audit ENTSCHEIDUNGEN, §6.6 + point 8 de la liste des
+// verrous ; audit SZENARIEN S59/S60) — LES DEUX GARDES QUI MANQUAIENT ICI.
+//  ① Le rôle : `grep darfSchreiben modules/statistik/` rendait ZÉRO. Le
+//     domaine « kosten » existe pourtant dans la matrice (roles.js:755) et la
+//     commande `kostenZuordnen` s'en sert déjà — mais les quatre autres portes
+//     (modèle, saisie, suppression) partaient en direct depuis l'écran, sans
+//     que personne ne demande le profil. Un Kraftstoff-Profil pouvait poser
+//     un coût dans la rentabilité.
+//  ② Le mois clos : `grep abschluss modules/statistik/` rendait deux hits,
+//     tous deux dans un banc. Le Monatsabschluss ne figeait donc AUCUN chiffre
+//     de la Statistik — le mois payé le 01.10 se laissait réécrire le 02.10,
+//     en silence. `abschlussRepository.istGeschlossen` est la question unique
+//     de la maison ; elle se pose maintenant en tête de chaque écriture DATÉE.
+import { darfSchreiben, DROLE_LABEL } from "../../lib/roles.js";
+import { abschlussRepository } from "../abschluss/repository.js";
 import { eigeneKostenFehler, kostenmodell, wirkungFuer, ZUORDNUNG_STATUS, KOSTEN_WIRKUNG } from "./logic.js";
 
 export const STATISTIK_KEY = "state:statistik";
+
+/** Le domaine de droits dont dépendent TOUTES les écritures de ce module. */
+export const KOSTEN_BEREICH = "kosten";
+
+/** ① Garde de rôle. Un `drole` absent = appel interne (commande, seed, banc
+ *  historique) : on ne refuse pas ce qu'on ne sait pas — l'absence de profil
+ *  n'est pas un profil. L'écran, lui, passe TOUJOURS le sien. */
+export function rollenWache(drole) {
+  if (!drole) return;
+  if (!darfSchreiben(KOSTEN_BEREICH, drole))
+    throw new Error("Keine Schreibrechte für Kosten: " + (DROLE_LABEL[drole] || drole));
+}
+
+/** ② Garde du mois clos. `datum` inconnu ou illisible → la question ne se pose
+ *  pas (une date absente n'est pas une preuve de faute — même doctrine que
+ *  `durchfuehrung/repository.js:105`). Un magasin illisible ne devient jamais
+ *  un refus : on ne bloque pas l'argent sur une panne de lecture. */
+export async function monatsWache(datum) {
+  const monat = String(datum || "").slice(0, 7);
+  if (!/^\d{4}-\d{2}$/.test(monat)) return;
+  let zu;
+  try { zu = await abschlussRepository.istGeschlossen(monat); }
+  catch { return; }
+  if (zu) throw new Error("Monat " + monat + " ist abgeschlossen — dieser Betrag ist bezahlt "
+    + "und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).");
+}
 
 export function statistikBackend() {
   if (DEMO) return "kv";
@@ -53,9 +94,17 @@ const uid = () =>
 // répartition PAR CATÉGORIE, réglée par un humain au lieu d'être écrite en dur
 // à l'endroit où le coût naît. C'est un RÉGLAGE, pas une donnée métier : le
 // changer ne touche à aucun montant, il change ce que l'app PROPOSE.
-const LEER = { zuordnungen: {}, eigeneKosten: [], einstellungen: { kostenmodell: {} } };
+const LEER = { zuordnungen: {}, eigeneKosten: [], papierkorb: [], einstellungen: { kostenmodell: {} } };
 const norm = (s) => ({ ...LEER, ...(s || {}), zuordnungen: (s && s.zuordnungen) || {},
   eigeneKosten: (s && s.eigeneKosten) || [],
+  // 04.09.2026 — LA CORBEILLE DU STATISTIKER (audit §6.6, ligne
+  // `eigeneKostenLoeschen` : « IRRÉVERSIBLE — la trace ne garde que kategorie
+  // + betrag : elle ne suffit pas à re-saisir »). Le datencenter était le seul
+  // module de la maison à avoir une vraie corbeille ; celui-ci en a une aussi.
+  // La position supprimée n'est plus jetée : elle est MISE DE CÔTÉ, entière,
+  // avec le motif et l'auteur de la suppression. Elle ne compte plus dans la
+  // rentabilité (elle sort de `eigeneKosten`), et elle revient d'un bouton.
+  papierkorb: (s && s.papierkorb) || [],
   einstellungen: { kostenmodell: {}, ...((s && s.einstellungen) || {}) } });
 
 // ============================================================
@@ -69,7 +118,12 @@ const kv = {
   // ---------- Le modèle de coûts (Wortlaut 25.07, 26-27) ----------
   /** Régler comment une CATÉGORIE de coûts agit. Une catégorie à la fois : un
    *  réglage de masse silencieux serait impossible à relire ensuite. */
-  async kostenmodellSetzen({ kategorie, wirkung, akteur }) {
+  async kostenmodellSetzen({ kategorie, wirkung, akteur, drole, monat }) {
+    rollenWache(drole);
+    // Régler une catégorie déplace TOUS ses coûts, y compris ceux d'un mois
+    // déjà payé. L'écran nomme la période qu'il affiche (`monat`) : si elle
+    // est close, le réglage se refuse au lieu de rejouer la paie en douce.
+    await monatsWache(monat ? String(monat).slice(0, 7) + "-01" : null);
     if (!kategorie) throw new Error("Kategorie fehlt");
     if (!KOSTEN_WIRKUNG.includes(wirkung)) throw new Error("Unbekannte Wirkung");
     const S = norm(await sGet(STATISTIK_KEY, null));
@@ -91,7 +145,9 @@ const kv = {
   },
 
   /** Revenir au standard de la maison pour une catégorie. */
-  async kostenmodellZuruecksetzen({ kategorie, akteur }) {
+  async kostenmodellZuruecksetzen({ kategorie, akteur, drole, monat }) {
+    rollenWache(drole);
+    await monatsWache(monat ? String(monat).slice(0, 7) + "-01" : null);
     const S = norm(await sGet(STATISTIK_KEY, null));
     const vorher = (S.einstellungen.kostenmodell || {})[kategorie] || null;
     const modell = { ...(S.einstellungen.kostenmodell || {}) };
@@ -107,7 +163,11 @@ const kv = {
   // ---------- Décision de Zuordnung d'un Kosten-Item ----------
   //  status : 'bestaetigt' (accepte le Vorschlag) | 'manuell' (réaffecte +
   //  baustelle) | 'abgelehnt' (refuse → pauschal) | 'vorschlag' (réinitialise).
-  async zuordnungSetzen({ kostenId, status, baustelle, akteur }) {
+  async zuordnungSetzen({ kostenId, status, baustelle, akteur, drole, datum }) {
+    rollenWache(drole);
+    // Re-zuordnen, c'est retirer l'argent d'un chantier pour le donner à un
+    // autre : sur un mois payé, la rentabilité du bulletin ne bouge plus.
+    await monatsWache(datum);
     if (!kostenId) throw new Error("Kosten-ID fehlt");
     if (!ZUORDNUNG_STATUS.includes(status)) throw new Error("Unbekannter Zuordnungs-Status");
     if (status === "manuell" && !clean(baustelle)) throw new Error("Baustelle für manuelle Zuordnung wählen");
@@ -137,7 +197,24 @@ const kv = {
 
   // ---------- Kosten propres du Statistiker (flexible, catégories libres) ----------
   async eigeneKostenSpeichern(k) {
+    rollenWache(k && k.drole);
+    // Le mois de la position — celui qu'on s'apprête à charger.
+    await monatsWache((k && k.datum) || isoDay(new Date()));
     const S = norm(await sGet(STATISTIK_KEY, null));
+    // 04.09.2026 — « EIGENE KOSTEN » SE CORRIGE (audit §6.6 : « corriger
+    // 1 150,00 € frappé pour 1 150,50 € impose de supprimer puis re-saisir :
+    // nouvel id, createdAt perdu, deux lignes de journal »). La porte SAVAIT
+    // déjà modifier (le `alt` plus bas) — il n'y avait pas d'appelant. Il y en
+    // a un maintenant (le bouton ✏), et avec lui la règle de la maison : une
+    // décision qu'on révise porte son MOTIF. On ne l'exige qu'aux appelants
+    // qui déclarent leur profil — l'écran le fait toujours ; les commandes et
+    // les bancs d'avant ce jour n'ont pas de profil et ne changent pas.
+    if (k && k.id && k.drole && !clean(k.grund))
+      throw new Error("Korrektur eines erfassten Betrags braucht einen Grund — er bleibt im Verlauf.");
+    // Le mois de la position TELLE QU'ELLE EST : déplacer une dépense HORS
+    // d'un mois clos serait le même trou par l'autre bout.
+    const vorhanden = k && k.id ? S.eigeneKosten.find((x) => x.id === k.id) : null;
+    if (vorhanden) await monatsWache(vorhanden.datum);
     // 02.09.2026, agents — « des pourcentages faux échappent à la garde n°84
     // quand la règle vient du modèle » : la porte de saisie juge maintenant sur
     // la règle EFFECTIVE (position > modèle de la catégorie > standard), la même
@@ -194,29 +271,91 @@ const kv = {
       eigeneKosten: alt ? S.eigeneKosten.map((x) => (x.id === neu.id ? neu : x)) : [...S.eigeneKosten, neu],
     });
     await logEreignis({ domaene: "statistik", aktion: alt ? "eigene_kosten_geaendert" : "eigene_kosten_erfasst",
-      akteur: k.akteur, ref: neu.id,
+      akteur: k.akteur, ref: neu.id, grund: clean(k.grund) || null,
       vorher: alt ? `${euro(alt.betrag)} · ${alt.verteilungsregel}` : null,
       nachher: `${euro(neu.betrag)} · ${neu.verteilungsregel}`,
       details: { kategorie: neu.kategorie, betrag: neu.betrag, datum: neu.datum, baustelle: neu.baustelle } });
     return neu;
   },
 
-  async eigeneKostenLoeschen(id, akteur) {
+  async eigeneKostenLoeschen(id, akteur, { drole, grund } = {}) {
+    rollenWache(drole);
     const S = norm(await sGet(STATISTIK_KEY, null));
     const weg = S.eigeneKosten.find((x) => x.id === id) || null;
+    if (weg) await monatsWache(weg.datum);
     // Retire aussi une éventuelle décision de Zuordnung liée (pas d'orphelin).
     const zuordnungen = { ...S.zuordnungen };
+    const alteZuordnung = zuordnungen[id] || null;
     delete zuordnungen[id];
     await sSet(STATISTIK_KEY, {
       ...S, zuordnungen,
       eigeneKosten: S.eigeneKosten.filter((x) => x.id !== id),
+      // La position ENTIÈRE part à la corbeille, avec sa Zuordnung : c'est ce
+      // qui manquait pour pouvoir revenir. Le journal, lui, ne portait que
+      // `kategorie` + `betrag` — de quoi constater la baisse, jamais de quoi
+      // re-saisir la ligne (ni Bezeichnung, ni datum, ni Baustelle).
+      papierkorb: weg
+        ? [...S.papierkorb.filter((x) => x.id !== id),
+          { ...weg, geloeschtVon: akteur || null, geloeschtAm: new Date().toISOString(),
+            geloeschtGrund: clean(grund) || null, zuordnung: alteZuordnung }]
+        : S.papierkorb,
     });
     // Un coût qui disparaît change une rentabilité : il laisse son montant au
     // journal, sinon la baisse est inexplicable le lendemain.
     await logEreignis({ domaene: "statistik", aktion: "eigene_kosten_geloescht", akteur,
-      ref: id, vorher: weg ? `${euro(weg.betrag)} · ${weg.kategorie}` : null, nachher: null,
-      details: { kategorie: weg ? weg.kategorie : null, betrag: weg ? weg.betrag : null } });
-    return { id };
+      ref: id, grund: clean(grund) || null,
+      vorher: weg ? `${euro(weg.betrag)} · ${weg.kategorie}` : null, nachher: null,
+      details: weg
+        ? { kategorie: weg.kategorie, kategorieFrei: weg.kategorieFrei || null,
+          bezeichnung: weg.bezeichnung || null, betrag: weg.betrag, datum: weg.datum,
+          baustelle: weg.baustelle || null, verteilungsregel: weg.verteilungsregel || null,
+          wiederherstellbar: true }
+        : { kategorie: null, betrag: null, wiederherstellbar: false } });
+    return { id, papierkorb: true };
+  },
+
+  /** 04.09.2026 — LE RETOUR (audit §6.6 : « `eigeneKostenWiederherstellen({id,
+   *  akteur})` ; à défaut `frage({gefahr:true})` + `details` complet »). La
+   *  maison a les deux. Motif OBLIGATOIRE : remettre un montant dans la
+   *  rentabilité est une décision, pas un clic de rattrapage. */
+  async eigeneKostenWiederherstellen({ id, akteur, drole, grund }) {
+    rollenWache(drole);
+    if (!clean(grund)) throw new Error("Wiederherstellen braucht einen Grund — er bleibt im Verlauf.");
+    const S = norm(await sGet(STATISTIK_KEY, null));
+    const weg = S.papierkorb.find((x) => x.id === id);
+    if (!weg) throw new Error("Diese Position liegt nicht im Papierkorb.");
+    await monatsWache(weg.datum);
+    if (S.eigeneKosten.some((x) => x.id === id)) throw new Error("Diese Position ist bereits da.");
+    // On rend la ligne telle qu'elle était — sans les champs de la corbeille.
+    const zurueck = { ...weg };
+    const zuordnung = zurueck.zuordnung || null;
+    delete zurueck.geloeschtVon; delete zurueck.geloeschtAm;
+    delete zurueck.geloeschtGrund; delete zurueck.zuordnung;
+    const zuordnungen = { ...S.zuordnungen };
+    if (zuordnung) zuordnungen[id] = zuordnung;
+    await sSet(STATISTIK_KEY, {
+      ...S, zuordnungen,
+      eigeneKosten: [...S.eigeneKosten, zurueck],
+      papierkorb: S.papierkorb.filter((x) => x.id !== id),
+    });
+    await logEreignis({ domaene: "statistik", aktion: "eigene_kosten_wiederhergestellt", akteur,
+      ref: id, grund: clean(grund),
+      vorher: null, nachher: `${euro(zurueck.betrag)} · ${zurueck.kategorie}`,
+      details: { kategorie: zurueck.kategorie, betrag: zurueck.betrag, datum: zurueck.datum,
+        baustelle: zurueck.baustelle || null,
+        geloeschtVon: weg.geloeschtVon || null, geloeschtAm: weg.geloeschtAm || null } });
+    // La cloche à celui que ça regarde : le bureau qui tient le grand livre
+    // apprend qu'un montant est revenu dans la rentabilité, et pourquoi.
+    try {
+      const { notificationsRepository } = await import("../notifications/repository.js");
+      await notificationsRepository.sende({
+        an: "dispo:statistiker", typ: "statistik_kosten_zurueck", prioritaet: "info",
+        titel: "Eigene Kosten wiederhergestellt",
+        text: `${euro(zurueck.betrag)} · ${zurueck.bezeichnung || zurueck.kategorie} — ${clean(grund)}`,
+        ziel: { view: "statkosten" },
+      });
+    } catch (e) { console.warn("[statistik] notification", e); }
+    return zurueck;
   },
 };
 
@@ -317,9 +456,18 @@ const _statistikRepositoryRoh = {
       // `vorschlag` (remise à zéro) n'a AUCUNE RPC côté serveur : il n'y a rien à
       // appeler — mais se taire serait la même fracture par l'autre bout. On le
       // dit, plutôt que de laisser croire que les deux côtés sont d'accord.
-      else if (args.status === "vorschlag")
+      else if (args.status === "vorschlag") {
         console.warn("[statistik] Zurücksetzen auf Vorschlag: keine Server-RPC — KV und Server "
           + "laufen für " + args.kostenId + " auseinander");
+        // 04.09.2026 — LE `Zurücksetzen` MENTAIT À L'ÉCRAN (audit §6.6 :
+        // « Réserve : `Zurücksetzen` n'a aucune RPC serveur — un console.warn »).
+        // Sous `dualSchreiben`, le bouton disait « Zuordnung gespeichert » et le
+        // serveur gardait la décision défaite. La console n'est pas un écran.
+        // Tant que `kosten_zuordnung_zuruecksetzen(p_zuordnung,
+        // p_client_request_id)` n'existe pas côté SQL (migrations = interdit ici),
+        // la porte REND le fait, et l'écran le dit à l'homme.
+        return { ...r, serverOffen: true };
+      }
     }
     return r;
   },
@@ -335,7 +483,8 @@ const _statistikRepositoryRoh = {
     return neu;
   },
 
-  async eigeneKostenLoeschen(id, akteur) { return kv.eigeneKostenLoeschen(id, akteur); },
+  async eigeneKostenLoeschen(id, akteur, opt) { return kv.eigeneKostenLoeschen(id, akteur, opt); },
+  async eigeneKostenWiederherstellen(args) { return kv.eigeneKostenWiederherstellen(args); },
   // Le modèle de coûts — réglable, jamais écrit en dur (Wortlaut 25.07, 26-27).
   async kostenmodellSetzen(args) { return kv.kostenmodellSetzen(args); },
   async kostenmodellZuruecksetzen(args) { return kv.kostenmodellZuruecksetzen(args); },

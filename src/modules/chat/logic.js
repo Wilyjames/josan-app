@@ -348,3 +348,63 @@ export function todayMitternacht() {
   d.setHours(0, 0, 0, 0);
   return d;
 }
+
+// ------------------------------------------------------------
+//  04.09.2026 — R6 · LA PROMESSE DES 30 MINUTES ÉTAIT FAUSSE SUR LE FIL DE
+//  CHANTIER.
+//
+//  CE QUI ÉTAIT MESURÉ (audit ENTSCHEIDUNGEN-OHNE-RUECKWEG l.262 et l.439 ;
+//  audit SZENARIEN l.1308) : l'app AFFICHE, sous les deux fils de chat,
+//  « Eigene Nachrichten kannst du 30 Minuten lang bearbeiten oder löschen. »
+//  (App.jsx l.6466 et l.11220 — la phrase est traduite dans les cinq langues
+//  depuis toujours). Sur le fil de Schicht, elle était FAUSSE de bout en
+//  bout : `MaChatSchichten.jsx` rend les bulles sans ✎ ni 🗑 (l.256-282), et
+//  le repository ne portait AUCUN `.update()` / `.delete()` sur les messages,
+//  ni en kv ni en tables. Verdict de l'audit : IRRÉVERSIBLE.
+//
+//  WILFRID A TRANCHÉ (recommandation de la ronde 6) : on TIENT la promesse,
+//  on ne retire pas la phrase. Un homme qui écrit « Treffpunkt 05:30 » au
+//  lieu de « 06:30 » doit pouvoir se corriger — sinon l'équipe entière suit
+//  une consigne fausse, et la seule issue est un second message que personne
+//  ne lira au-dessus du premier.
+//
+//  LA FENÊTRE EST UNE MESURE, PAS UN ARBITRAGE : trente minutes, exactement
+//  ce que la phrase promet, pas une de plus.
+//
+//  QUATRE VERROUS, dans l'ordre où ils se posent :
+//   ① le message existe ; ② il est À MOI (`vonId`) — on ne corrige pas la
+//   parole d'autrui ; ③ la fenêtre n'est pas passée ; ④ le fil n'est ni
+//   archivé ni en vue empruntée — les deux motifs que `darfSenden` porte
+//   déjà, parce qu'un fil qu'on ne peut plus alimenter ne se réécrit pas non
+//   plus (Q30 : « la lecture seule n'existe qu'à l'écran » ne doit pas
+//   revenir par cette porte-ci).
+// ------------------------------------------------------------
+export const BEARBEITEN_FENSTER_MIN = 30;
+
+/** Minutes écoulées depuis l'envoi, ou null si la date est illisible. */
+export function nachrichtAlterMin(msg, jetzt = Date.now()) {
+  const t = Date.parse(String((msg && msg.ts) || ""));
+  if (!Number.isFinite(t)) return null;
+  return (jetzt - t) / 60000;
+}
+
+/** Rend { ok, grund } ; `grund` est un MOTIF ('nichtGefunden' | 'nichtMeins' |
+ *  'fensterAbgelaufen' | 'archiviert' | 'nurLesen' | 'zurueckgezogen'),
+ *  jamais une phrase : l'écran choisit le mot, la porte lève le motif. */
+export function darfBearbeiten(msg, { michId = null, jetzt = Date.now(),
+  archiviert = false, nurLesen = false } = {}) {
+  if (!msg) return { ok: false, grund: "nichtGefunden" };
+  if (nurLesen) return { ok: false, grund: "nurLesen" };
+  if (archiviert) return { ok: false, grund: "archiviert" };
+  if (msg.zurueckgezogen) return { ok: false, grund: "zurueckgezogen" };
+  // ② Le message est-il le mien ? Sans `michId` connu, la réponse est NON :
+  //   on ne devine pas une identité pour ouvrir un droit d'écriture (A13 —
+  //   le repli par le nom avait déjà rendu « miens » tous les messages).
+  if (!michId || msg.vonId !== michId) return { ok: false, grund: "nichtMeins" };
+  const alter = nachrichtAlterMin(msg, jetzt);
+  // Une date illisible ne prouve PAS que la fenêtre est ouverte : on refuse
+  // ce qu'on ne sait pas dater (même prudence que `konvArchiviert`).
+  if (alter == null || alter > BEARBEITEN_FENSTER_MIN)
+    return { ok: false, grund: "fensterAbgelaufen" };
+  return { ok: true, grund: null };
+}

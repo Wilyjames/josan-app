@@ -182,7 +182,10 @@ describe("n297 KETTE amont — `legacy/App.jsx` → `lib/roles.js`", () => {
     const restants = (APP.match(/\{I\.logout\}/g) || []).length;
     expect(restants).toBe(3);
     expect(APP).toMatch(/className="pw-out" onClick=\{onHome\}>\{I\.logout\}/);      // ProfilWahl
-    expect(APP).toMatch(/className="side-out" onClick=\{onHome\}>\{I\.logout\}/);    // tiroir Dispo
+    // 04.09.2026 (ronde 6, file hors ligne visible) : le tiroir passe par `abmelden`, qui previent
+    // si des changements attendent, puis appelle onHome — la deconnexion reste reelle (banc ci-dessous).
+    expect(APP).toMatch(/className="side-out" onClick=\{(?:onHome|abmelden)\}>\{I\.logout\}/);    // tiroir Dispo
+    expect(APP).toMatch(/const abmelden=async\(\)=>\{[\s\S]{0,900}?onHome&&onHome\(\);\s*\};/);
     expect(APP).toMatch(/className="mbt" title=\{tt\("Abmelden"\)\} onClick=\{onHome\}>\{I\.logout\}/); // en-tête Dispo
     // …et leurs deux montages n'ont qu'un seul acte possible : la déconnexion.
     expect((APP.match(/onHome=\{\(\)=>\{if\(onSignOut\)onSignOut\(\);else\{setScreen\("landing"\);setSession\(null\);\}\}\}/g) || []).length).toBe(3);

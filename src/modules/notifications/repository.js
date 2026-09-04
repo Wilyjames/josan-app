@@ -23,6 +23,8 @@ import { sGet, sSet, sSeriell, DEMO, dualSchreiben } from "../../lib/storage.js"
 import { backendFuer } from "../../data/backendFlag.js";
 import { DISPO_ALLOW } from "../../lib/roles.js";
 import { queryClient } from "../../data/queryClient.js";
+// 04.09.2026 - R6 : le motif obligatoire d une correction se nettoie comme partout.
+import { clean } from "../../lib/format.js";
 import { tt } from "../../i18n.js";
 import { hinweiseZuNotifications, wendeStatusAn, wirdGeliefert, istKontoZiel } from "./logic.js";
 import { hinfaelligeMeldungIds } from "./ereignisse.js";
@@ -417,6 +419,63 @@ const kv = {
       details: { anzahl: offen.length, empfaenger: nsVon(who), ids: offen.slice(0, 20) } });
     return r;
   },
+  // ------------------------------------------------------------
+  //  04.09.2026 — R6 · L'ENVELOPPE PUBLIQUE DE LA PORTE DE CORRECTION.
+  //  (audit ENTSCHEIDUNGEN-OHNE-RUECKWEG l.304 : « `_setStatus` — la porte de
+  //  correction DÉBRANCHÉE · aucun appelant depuis le passage à
+  //  `_setStatusErstmals` · RÉVISABLE SANS ÉCRAN — la mécanique existe,
+  //  privée et orpheline » ; la recommandation nomme exactement cette
+  //  enveloppe : « `statusKorrigieren(who, id, patch, {grund})` : celle qui
+  //  porterait `markUngelesen` ET `quittungZuruecknehmen` ».)
+  //
+  //  `_setStatusErstmals` POSE une date et ne la réécrit jamais — c'est la
+  //  doctrine « une date déjà posée appartient au geste qui l'a posée »
+  //  (l.420-425), et elle ne bouge pas. `_setStatus`, lui, ÉCRASE : c'est le
+  //  seul chemin qui puisse défaire. Il était privé et sans appelant depuis
+  //  trois jours, ce qui revient à ne pas exister.
+  //
+  //  LA RÈGLE DU 04.09 : toute décision tranchée reste révisable, avec MOTIF
+  //  et ligne de Verlauf avant → après. Le motif est ici obligatoire, parce
+  //  que défaire une quittance, c'est rouvrir une question qu'on avait
+  //  déclarée close devant quelqu'un.
+  async statusKorrigieren(who, id, patch, { grund, aktion } = {}) {
+    if (!id) throw new Error("Meldung fehlt");
+    if (!clean(grund)) throw new Error("Ohne Begründung ist keine Korrektur möglich");
+    const raw = await sGet(KV_STATUS_KEY, {});
+    const vorher = (((raw || {})[nsVon(who)] || {})[id]) || {};
+    await this._setStatus(who, id, patch);
+    // §1 : ancien → nouveau. Les DEUX états du sidecar, pas le patch seul :
+    // un lecteur doit pouvoir dire ce qui était posé avant le geste.
+    await spure({ aktion: aktion || "notification_status_korrigiert", ref: id,
+      vorher: JSON.stringify({ g: vorher.g || null, b: vorher.b || null }),
+      nachher: JSON.stringify({ g: patch.g === undefined ? (vorher.g || null) : patch.g,
+        b: patch.b === undefined ? (vorher.b || null) : patch.b }),
+      grund: clean(grund),
+      details: { empfaenger: nsVon(who), felder: Object.keys(patch || {}) } });
+    queryClient.invalidateQueries({ queryKey: ["notifications"] });
+    return { ok: true };
+  },
+  //  L'INVERSE DE `markGelesen` (audit l.297 : « RÉVISABLE SANS ÉCRAN pour
+  //  wichtig/info · `markUngelesen(who, id)` + action `{key:"unread"}` »).
+  //  ⏰ Erinnerung était le seul inverse, et sa garde (`logic.js:364`) le
+  //  fait disparaître dès qu'une `wichtig`/`info` est lue : une notification
+  //  ouverte par erreur ne pouvait plus revenir, pour personne.
+  async markUngelesen(who, id, { grund } = {}) {
+    return this.statusKorrigieren(who, id, { g: null },
+      { grund, aktion: "notification_ungelesen" });
+  },
+  //  L'INVERSE DE `bestaetigen` (audit l.299 : « À DESSEIN — une date déjà
+  //  posée appartient au geste qui l'a posée »). LA DOCTRINE EST RESPECTÉE :
+  //  la date n'est pas RÉÉCRITE par un rejeu — `bestaetigen` continue de
+  //  passer par `_setStatusErstmals`, et un second clic n'écrit toujours
+  //  rien. Ce que cette porte-ci ouvre est autre chose : le RETRAIT explicite
+  //  d'une quittance, motivé et tracé, par celui qui l'a posée. Un accusé de
+  //  réception donné à la mauvaise cloche n'était réparable par personne.
+  async quittungZuruecknehmen(who, id, { grund } = {}) {
+    return this.statusKorrigieren(who, id, { b: null },
+      { grund, aktion: "notification_quittung_zurueckgenommen" });
+  },
+
   // « L'accusé recule la date de lecture, et le rejeu redate l'accusé »
   // (A6 / A13 — 02.09.2026, agents). Le même patch, mais POSÉ SEULEMENT LÀ OÙ
   // RIEN N'EST ÉCRIT : une date déjà posée appartient au geste qui l'a posée.
@@ -831,9 +890,22 @@ const tables = {
       .update({ bestaetigt_am: jetzt, gelesen_am: jetzt }).eq("id", id);
     if (error) throw new Error("notifications (abgelehnt): " + error.message);
   },
-  // REFINEMENT #11 — snooze : pas de colonne dédiée côté table P2 → no-op propre
-  // (le repli serveur sera ajouté avec la colonne erinnerung_bis).
-  async erinnern() { return null; },
+  // ------------------------------------------------------------
+  //  04.09.2026 — R6 · LE NO-OP MUET SE MET À PARLER.
+  //  (audit ENTSCHEIDUNGEN-OHNE-RUECKWEG l.301 : « ⚠ `tables.erinnern()` est
+  //  un no-op MUET : `:836 return null` — EN MODE ÉQUIPE LE CLIC NE FAIT RIEN
+  //  ET L'ÉCRAN NE LE DIT PAS » ; l.435, urgence nommée : « faire remonter le
+  //  no-op au toast ».)
+  //
+  //  La colonne `erinnerung_bis` n'existe pas côté table P2 : il n'y a rien à
+  //  construire ici, et inventer une colonne serait une migration — hors de
+  //  cette main. Ce qui se répare, c'est le MENSONGE : l'écran croyait avoir
+  //  repoussé une échéance. Le no-op rend désormais son motif, et l'écran le
+  //  dit ; le contrat de retour est le même que celui de `senden` (`{ verboten
+  //  }`), pour que l'appelant n'ait qu'une seule forme de refus à lire.
+  //  Le jour où la colonne arrive, ce `return` disparaît et rien d'autre.
+  // ------------------------------------------------------------
+  async erinnern() { return { verboten: "nichtVerfuegbar", grund: "erinnerung_bis" }; },
   // push_subscriptions (RLS : le propriétaire seul — profile_id = auth.uid()).
   async savePushSubscription(sub, userAgent) {
     const supabase = await sb();
@@ -869,6 +941,10 @@ const backends = { demo, kv, tables };
 /** Le backend KV, exposé pour le banc : c'est CE chemin qui tourne en
  *  production (le mode démo garde ses notifications en mémoire). */
 export const _kvBackend = kv;
+// 04.09.2026 - R6 : le banc doit pouvoir interroger le CONTRAT du repli
+// `tables` (l audit l.301 : le no-op muet). Meme convention que _kvBackend,
+// et meme raison : c est ce chemin-la qui tourne en mode equipe.
+export const _tablesBackend = tables;
 
 /** AUDIT 24.07 — une notification adressée à un destinataire qui n'existe pas
  *  (« dispo:Teamleiter » au lieu de « dispo:teamleiter », un profil supprimé…)
@@ -902,6 +978,15 @@ export const notificationsRepository = {
   async bestaetigen(who, id) { return backends[notificationsBackend()].bestaetigen(who, id); },
   async ablehnen(who, id, grund) { return backends[notificationsBackend()].ablehnen(who, id, grund); },
   async erinnern(who, id, stunden) { return backends[notificationsBackend()].erinnern(who, id, stunden); },
+  /** 04.09.2026 — R6. Les trois portes de correction du sidecar de statut.
+   *  Elles travaillent TOUJOURS sur le KV — qui reste écrit même en mode
+   *  tables (Doppelschreiben 24.07), exactement comme `zurueckziehen` juste
+   *  au-dessus : router ailleurs rendrait `undefined` à un écran qui se
+   *  croirait corrigé, le tort même que le no-op de `tables.erinnern`
+   *  fabriquait. */
+  async statusKorrigieren(who, id, patch, opt) { return kv.statusKorrigieren(who, id, patch, opt); },
+  async markUngelesen(who, id, opt) { return kv.markUngelesen(who, id, opt); },
+  async quittungZuruecknehmen(who, id, opt) { return kv.quittungZuruecknehmen(who, id, opt); },
   // §11.1 — l'émetteur retire sa cloche quand le fait est réglé.
   // « Le retrait d'une cloche n'a pas de place à la table » — 02.09.2026,
   // agents. Le backend `tables` ne déclare AUCUN `zurueckziehen` : en mode

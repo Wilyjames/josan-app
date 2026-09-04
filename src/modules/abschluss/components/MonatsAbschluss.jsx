@@ -164,8 +164,27 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
           </>
         )}
 
-        {geschlossen && ab.schnappschuss && (
+        {/* ============================================================
+            04.09.2026 — UN MOIS FERMÉ SANS PHOTO N'AVAIT PLUS DE SORTIE.
+
+            CE QUI ÉTAIT MESURÉ : cette ligne exigeait `ab.schnappschuss` pour
+            rendre TOUT le bloc du mois clos — les chiffres ET le bouton
+            « Monat wieder öffnen ». Or le dépôt autorise explicitement une
+            photo nulle (`repository.js:128` : `schnappschuss || (alt && alt
+            .schnappschuss) || null`, cas décrit `:116-127` — refermé par un
+            appelant nu, reprise après panne, mois fermé sans calcul de paie).
+            Dans ce cas l'écran ne rendait RIEN : ni chiffre, ni écart, ni
+            porte. Le mois de paie restait verrouillé pour toujours, et le seul
+            geste qui le rouvre — `oeffnen`, motif obligatoire, trace n°158 —
+            était inatteignable pour master, chefin et lohn à la fois.
+
+            LA CONDITION SE COUPE EN DEUX : la photo ne commande plus que les
+            CHIFFRES. Le mois clos, lui, rend toujours sa porte de retour.
+            Aucune ligne de dépôt : la porte existait, l'écran la cachait.
+            ============================================================ */}
+        {geschlossen && (
           <>
+            {ab.schnappschuss ? <>
             <div className="kf-lt-betraege" style={{ marginBottom: 8 }}>
               <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Mitarbeiter")}</span>
                 <b>{ab.schnappschuss.lohn.mitarbeiter}</b></div>
@@ -220,6 +239,9 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
             {abweichung && abweichung.auszahlungDamals == null &&
               <div className="fns" style={{ color: C.amber }}>
                 {tt("Beim Abschluss wurde keine Auszahlung festgehalten — nur der Brutto-Vergleich ist möglich.")}</div>}
+            </> : <div className="hint" style={{ color: C.amber }}>
+              🔒 {tt("Monat geschlossen")}{ab.geschlossenVon ? " · " + ab.geschlossenVon : ""}
+            </div>}
 
             {darfSchliessen && !oeffnenOffen &&
               <button className="linkbtn" onClick={() => setOeffnenOffen(true)}>

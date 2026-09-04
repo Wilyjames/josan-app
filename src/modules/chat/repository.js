@@ -17,7 +17,9 @@ import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { backendFuer } from "../../data/backendFlag.js";
 import { baueChatNachricht, sortNachrichten, chatBilanz, maBaustellen, direktKonvId,
-  darfSenden, konvArchiviert, nachrichtLeer } from "./logic.js";
+  darfSenden, konvArchiviert, nachrichtLeer,
+  // 04.09.2026 - R6 : la fenetre des 30 minutes que l'ecran PROMET.
+  darfBearbeiten, BEARBEITEN_FENSTER_MIN } from "./logic.js";
 import { slug, clean, gleicherName } from "../../lib/format.js";
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 // 03.09.2026 — le journal universel (n°158) : envoi et déplacement de fils
@@ -119,6 +121,110 @@ const kv = {
     await sSet(CHAT_KONV_KEY(konvId), { ...store, messages });
     invalidate(konvId);
   },
+  // ------------------------------------------------------------
+  //  04.09.2026 — R6 · LA PROMESSE DES 30 MINUTES, TENUE.
+  //  (audit ENTSCHEIDUNGEN-OHNE-RUECKWEG l.262 « IRRÉVERSIBLE » ; l.439 :
+  //  « soit tenir la promesse des 30 minutes sur le fil de chantier ».
+  //  Wilfrid a tranché : on la TIENT, on ne retire pas la phrase.)
+  //
+  //  LE TEXTE NE VA PAS AU JOURNAL — même règle que `senden` plus haut : le
+  //  Verlauf est lisible par la Disposition entière, un message privé entre
+  //  collègues ne l'est pas. On trace le FAIT (fil, auteur, id du message,
+  //  longueur avant → après), jamais le contenu. `vorher`/`nachher` portent
+  //  donc le NOMBRE de signes : c'est l'état qui change, et il se relit dans
+  //  six mois sans lire par-dessus l'épaule de personne.
+  // ------------------------------------------------------------
+  async nachrichtBearbeiten(konvId, nachrichtId, { text, michId, jetzt, archiviert, nurLesen } = {}) {
+    const store = await sGet(CHAT_KONV_KEY(konvId), { messages: [] });
+    const liste = (store && store.messages) || [];
+    const alt = liste.find((m) => m && m.id === nachrichtId) || null;
+    const verdikt = darfBearbeiten(alt, { michId, jetzt: jetzt || Date.now(), archiviert, nurLesen });
+    if (!verdikt.ok) return { verboten: verdikt.grund };
+    const neuText = clean(text);
+    // Une correction VIDE est une suppression déguisée : elle passe par la
+    // porte de retrait, qui, elle, laisse une marque dans le fil. Sinon un
+    // message disparaîtrait sans que la bulle le dise.
+    if (!neuText && !alt.dateiId && !alt.dateiName) return { leer: true };
+    if (neuText === alt.text) return { msg: alt, unveraendert: true };
+    const neu = { ...alt, text: neuText,
+      bearbeitetAm: new Date(jetzt || Date.now()).toISOString() };
+    await sSet(CHAT_KONV_KEY(konvId), { ...store, messages: liste.map((m) => m.id === nachrichtId ? neu : m) });
+    await logEreignis({
+      domaene: "chat", aktion: "nachricht_bearbeitet",
+      akteur: (alt.vonName && alt.vonName !== "—") ? alt.vonName : null,
+      ref: konvId, vorher: String(String(alt.text || "").length),
+      nachher: String(neuText.length),
+      details: { konvId, nachrichtId, fensterMin: BEARBEITEN_FENSTER_MIN,
+        datei: !!(alt.dateiName || alt.dateiId) },
+    });
+    invalidate(konvId);
+    return { msg: neu };
+  },
+
+  //  LE RETRAIT NE FAIT PAS DISPARAÎTRE LA BULLE — il la marque.
+  //  Effacer la ligne laisserait un fil où un homme se souvient d'avoir lu
+  //  une consigne que plus personne ne retrouve : le doute retomberait sur
+  //  celui qui l'a lue. La bulle reste, vidée, et DIT qu'elle a été retirée —
+  //  la même doctrine que `loeschen` chez anschlaege (« les signatures
+  //  survivent : elles datent un fait »), appliquée au fil.
+  //  Le MOTIF est accepté et va au journal : la règle du 04.09 le demande
+  //  pour toute décision qu'on défait.
+  async nachrichtZuruecknehmen(konvId, nachrichtId, { michId, grund, jetzt, archiviert, nurLesen } = {}) {
+    const store = await sGet(CHAT_KONV_KEY(konvId), { messages: [] });
+    const liste = (store && store.messages) || [];
+    const alt = liste.find((m) => m && m.id === nachrichtId) || null;
+    const verdikt = darfBearbeiten(alt, { michId, jetzt: jetzt || Date.now(), archiviert, nurLesen });
+    if (!verdikt.ok) return { verboten: verdikt.grund };
+    const neu = { ...alt, text: "", dateiId: null, dateiName: null,
+      zurueckgezogen: true, zurueckgezogenAm: new Date(jetzt || Date.now()).toISOString() };
+    await sSet(CHAT_KONV_KEY(konvId), { ...store, messages: liste.map((m) => m.id === nachrichtId ? neu : m) });
+    await logEreignis({
+      domaene: "chat", aktion: "nachricht_zurueckgenommen",
+      akteur: (alt.vonName && alt.vonName !== "—") ? alt.vonName : null,
+      ref: konvId, grund: clean(grund) || null,
+      vorher: String(String(alt.text || "").length), nachher: "0",
+      details: { konvId, nachrichtId, fensterMin: BEARBEITEN_FENSTER_MIN,
+        datei: !!(alt.dateiName || alt.dateiId) },
+    });
+    invalidate(konvId);
+    return { msg: neu };
+  },
+
+  // ------------------------------------------------------------
+  //  04.09.2026 — R6 · LA QUITTANCE DE LECTURE SE RETIRE.
+  //  (audit l.266 : « `alsGelesen` (KV) · IRRÉVERSIBLE · et l'acte est
+  //  AUTOMATIQUE : MaChatSchichten.jsx l.158 signe TOUS les messages à
+  //  l'ouverture du fil » ; recommandation : `lesungZuruecknehmen` +
+  //  « ↩ Als ungelesen markieren ».)
+  //  Une quittance posée par un coup d'œil n'est pas une lecture : le fil
+  //  s'ouvre, tout est signé, et le badge ne revient jamais. Cette porte rend
+  //  le fil non-lu pour CE lecteur, et pour lui seul.
+  //  Q8 tient toujours — une LECTURE ne va pas au journal universel — mais son
+  //  RETRAIT est une décision (le badge d'une consigne repart), et une
+  //  décision se dit. UNE ligne pour le fil, jamais une par message.
+  // ------------------------------------------------------------
+  async lesungZuruecknehmen(konvId, michId) {
+    if (!michId) return { entfernt: 0 };
+    const store = await sGet(CHAT_KONV_KEY(konvId), { messages: [] });
+    const liste = (store && store.messages) || [];
+    let entfernt = 0;
+    const messages = liste.map((m) => {
+      const gel = (m && m.gelesenVon) || [];
+      if (!gel.includes(michId)) return m;
+      entfernt++;
+      return { ...m, gelesenVon: gel.filter((x) => x !== michId) };
+    });
+    if (!entfernt) return { entfernt: 0 };
+    await sSet(CHAT_KONV_KEY(konvId), { ...store, messages });
+    await logEreignis({
+      domaene: "chat", aktion: "lesung_zurueckgenommen", ref: konvId,
+      vorher: String(entfernt), nachher: "0",
+      details: { konvId, leserId: michId, nachrichten: entfernt },
+    });
+    invalidate(konvId);
+    return { entfernt };
+  },
+
   async bilanz(konvId, michId) {
     return chatBilanz(await sGet(CHAT_KONV_KEY(konvId), { messages: [] }), michId);
   },
@@ -333,6 +439,21 @@ const _chatRepositoryRoh = {
     return backends[chatBackend()].senden(konvId, msg);
   },
   async alsGelesen(konvId, michId) { return backends[chatBackend()].alsGelesen(konvId, michId); },
+  /** 04.09.2026 — R6. Les trois portes de correction du fil. La garde de fil
+   *  ARCHIVÉ vit ICI comme pour `senden` (Q30 : « écran ET réseau ») : un fil
+   *  qu'on ne peut plus alimenter ne se réécrit pas non plus. Le backend
+   *  `tables` n'a pas d'équivalent — le sidecar KV reste écrit dans les deux
+   *  modes (Doppelschreiben 24.07), on y travaille donc toujours plutôt que
+   *  de rendre `undefined` à un écran qui se croirait corrigé. */
+  async nachrichtBearbeiten(konvId, nachrichtId, opt) {
+    return kv.nachrichtBearbeiten(konvId, nachrichtId,
+      { ...(opt || {}), archiviert: konvArchiviert(konvId) === true });
+  },
+  async nachrichtZuruecknehmen(konvId, nachrichtId, opt) {
+    return kv.nachrichtZuruecknehmen(konvId, nachrichtId,
+      { ...(opt || {}), archiviert: konvArchiviert(konvId) === true });
+  },
+  async lesungZuruecknehmen(konvId, michId) { return kv.lesungZuruecknehmen(konvId, michId); },
   async bilanz(konvId, michId) { return backends[chatBackend()].bilanz(konvId, michId); },
   async schichtKonvId(schicht) { return backends[chatBackend()].schichtKonvId(schicht); },
   async direktOeffnen(args) { return backends[chatBackend()].direktOeffnen(args); },

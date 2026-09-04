@@ -77,6 +77,7 @@ describe("K-1730 réparé · le motif de la cloche passe par une clef désambigu
     // Et la preuve que la collision est bien ÉVITÉE : l'autre clef, elle,
     // est traduite — les deux ne sont plus la même entrée.
     expect(ttFor("fr", "Grund")).toBe("Base");
-    expect(ttFor("fr", "Grund:"), "la clef désambiguïsée attend ses cinq langues (i18n_manquant)").toBe("Grund:");
+    // 04.09.2026 (04 h 20) : la dette est payee — la clef desambiguisee a ses cinq langues (« Motif : »).
+    expect(ttFor("fr", "Grund:"), "la clef désambiguïsée porte désormais sa traduction").toBe("Motif :");
   });
 });

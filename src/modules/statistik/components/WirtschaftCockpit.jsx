@@ -26,6 +26,7 @@ import { notificationsRepository } from "../../notifications/repository.js";
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
+import { darfSchreiben } from "../../../lib/roles.js";
 
 const STATUS_FARBE = { rot: "#A2332F", orange: "#B06A22", unvollstaendig: "#6b7280", gruen: "#3E7A4C" };
 const STATUS_WORT = { rot: "Rot", orange: "Orange", unvollstaendig: "Unvollständig", gruen: "Grün" };
@@ -410,6 +411,9 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
       datenQualitaet: row.qualitaet && row.qualitaet.prozent, regeln })
     : null, [row, massnahmen, regeln]);
 
+  // §14.2 — le droit de bouger une décision vient de la matrice, jamais d'une
+  // liste recopiée dans un JSX (roles.js:756, domaine « entscheidung »).
+  const darfEntscheiden = darfSchreiben("entscheidung", drole);
   const vorschlagen = async () => {
     try {
       await entscheidungRepository.vorschlagen({ ...neuForm, baustelle: row.baustelle }, akteur);
@@ -417,12 +421,15 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
       toast && toast(tt("Entscheidung vorgeschlagen ✓ — der Verantwortliche ist informiert"));
     } catch (e) { toast && toast(e.message, "err"); }
   };
-  const statusWechsel = async (e, status) => {
+  const statusWechsel = async (e, status, rueckweg = false) => {
     try {
       let notiz = null;
-      if (status === "Abgelehnt") {
-        const a = await frage({ titel: tt("Grund der Ablehnung? (Pflicht)"),
-          eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Ablehnen") });
+      if (status === "Abgelehnt" || rueckweg) {
+        const a = await frage({
+          titel: rueckweg ? tt("Grund der Aufhebung? (Pflicht)") : tt("Grund der Ablehnung? (Pflicht)"),
+          text: rueckweg ? tt("Die Ablehnung wird aufgehoben — der alte Stand bleibt im Verlauf.") : undefined,
+          eingabe: { label: tt("Grund"), pflicht: true },
+          okLabel: rueckweg ? tt("Aufheben") : tt("Ablehnen") });
         if (!a || !a.ok) return;
         notiz = a.text;
       }
@@ -436,7 +443,26 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
     const t = String(s == null ? "" : s).trim().replace(/\./g, "").replace(",", ".");
     return t === "" || isNaN(+t) ? null : +t;
   };
-  const wirkung = async (e) => {
+  /** 04.09.2026 (audit §6.6, « Wirkung mesurée — le chiffre ») — UNE MESURE
+   *  FAUSSE SE RECTIFIE. La porte `wirkungErfassen` est ré-appelable depuis le
+   *  premier jour (elle ne teste jamais le statut) ; c'est CET écran qui
+   *  fermait la porte : `📏 Wirkung erfassen` n'était rendu que pour « In
+   *  Umsetzung | Umgesetzt », donc il disparaissait au moment même où la
+   *  mesure était posée. 15 000 € frappés pour 1 500 € restaient. Aucune
+   *  doctrine ne dit qu'une mesure fausse ne se rectifie pas — celle qui est
+   *  écrite (`entscheidungen.js:94-97`) dit que la Wirkung est MESURÉE et non
+   *  posée par un clic de statut : rectifier une mesure, c'est mesurer.
+   *  Le 4ᵉ argument `notiz` existait et n'était jamais renseigné : la
+   *  correction, elle, l'exige. */
+  const wirkung = async (e, korrektur = false) => {
+    let grund = null;
+    if (korrektur) {
+      const g = await frage({ titel: tt("Grund der Korrektur? (Pflicht)"),
+        text: tt("Die gemessene Wirkung wird ersetzt. Der alte Wert bleibt im Verlauf."),
+        eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Weiter") });
+      if (!g || !g.ok) return;
+      grund = g.text;
+    }
     const a1 = await frage({ titel: tt("Erreichte ERSPARNIS in € (nach Messzeitraum)?"),
       eingabe: { label: tt("Ersparnis €"), vorgabe: "0" }, okLabel: tt("Weiter") });
     if (!a1 || !a1.ok) return;
@@ -448,7 +474,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
     const er = zahlAus(a2.text);
     if (er == null) return;
     try {
-      const fertig = await entscheidungRepository.wirkungErfassen(e.id, k + er, akteur, null,
+      const fertig = await entscheidungRepository.wirkungErfassen(e.id, k + er, akteur, grund,
         { erreichtKosten: k, erreichtErloes: er });
       toast && toast(tt(fertig.status) + (fertig.wirkung.quote != null ? ` — ${fertig.wirkung.quote} % ${tt("vom Plan")}` : ""));
     } catch (err) { toast && toast(err.message, "err"); }
@@ -553,7 +579,16 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                     <span key={vi} className="fns">{vi > 0 ? "→ " : ""}{tt(v.status)}
                       {" "}{String(v.ts || "").slice(0, 10)}{v.von ? " · " + v.von : ""}</span>))}
                 </div>}
-              <div className="uk-akt no-print">
+              {/* 04.09.2026 — LA SORTIE DES TROIS ÉTATS TERMINAUX.
+                  `folge` est strictement croissant et cette barre se vidait dès
+                  « Abgelehnt | Wirkung bestätigt | Ohne Wirkung » : la carte se
+                  figeait pour toujours, alors que la PORTE
+                  (`entscheidungen.js:100-106`) n'a jamais testé le statut
+                  courant — seule l'interface fermait. Deux boutons rouvrent,
+                  chacun avec son motif obligatoire, et ils ne s'affichent que
+                  pour le profil qui a le droit (`darfSchreiben("entscheidung")`
+                  — le Statistiker VOYAIT ces boutons sans en avoir le droit). */}
+              {darfEntscheiden && <div className="uk-akt no-print">
                 {["In Prüfung", "Entschieden", "In Umsetzung", "Umgesetzt"].includes(nextStatus(e.status)) &&
                   <button className="btn-ghost sm" onClick={() => statusWechsel(e, nextStatus(e.status))}>
                     → {tt(nextStatus(e.status))}</button>}
@@ -562,7 +597,15 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                     <button className="btn-ghost sm" onClick={() => wirkung(e)}>📏 {tt("Wirkung erfassen")}</button>}
                   <button className="btn-ghost sm" onClick={() => statusWechsel(e, "Abgelehnt")}>✗ {tt("Ablehnen (mit Grund)")}</button>
                 </>}
-              </div>
+                {e.status === "Abgelehnt" &&
+                  <button className="btn-ghost sm" onClick={() => statusWechsel(e, "In Prüfung", true)}>
+                    ↩ {tt("Ablehnung aufheben (mit Grund)")}</button>}
+                {["Wirkung bestätigt", "Ohne Wirkung"].includes(e.status) &&
+                  <button className="btn-ghost sm" onClick={() => wirkung(e, true)}>
+                    ✏ {tt("Messung korrigieren")}</button>}
+              </div>}
+              {!darfEntscheiden &&
+                <div className="hint">{tt("Nur Geschäftsführung, Administrator und Teamleiter bewegen eine Entscheidung.")}</div>}
             </div>))}
           {!meine.length && <div className="hint">{tt("Noch keine Entscheidung — bei Rot ist eine Pflicht (Regel 13).")}</div>}
 

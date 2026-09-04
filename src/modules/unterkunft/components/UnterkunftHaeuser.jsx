@@ -336,19 +336,53 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                 <table className="tbl"><thead><tr>
                   <th>{tt("Wer")}</th><th>{tt("von")}</th><th>{tt("bis")}</th><th className="no-print" />
                 </tr></thead><tbody>
+                  {/* ============================================================
+                      04.09.2026, constructeur R6 — LES QUATRE ÉCRITURES QUI
+                      PASSAIENT SOUS LE GARDE.
+
+                      L'audit ENTSCHEIDUNGEN-OHNE-RUECKWEG (§3, note « ⚠ Trois
+                      gestes d'écriture Unterkunft échappent au garde de rôle »)
+                      a mesuré ici quatre portes ouvertes : les deux
+                      `<input type=date>` (von / bis), le « auszieht heute » et
+                      le « × » du loyer — tous AU-DESSUS du bloc
+                      `darfIchSchreiben` qui ne commençait qu'aux Actions.
+
+                      Le commentaire de tête de cet écran (l.130-156) déclare
+                      pourtant la règle : « les gestes d'écriture s'effacent
+                      quand la matrice dit non. LA LECTURE NE CHANGE PAS. » Les
+                      dates restent donc LISIBLES pour qui a le menu — en texte
+                      quand il n'a pas le droit d'écrire, en champ quand il l'a.
+                      ============================================================ */}
                   {u.belegungen.map((b) => (
                     <tr key={b.id}>
                       <td className="b">{b.name || b.maId}</td>
-                      <td><input className="inp cell" type="date" defaultValue={b.von}
-                        onBlur={(e) => e.target.value !== b.von && periodeSetzen(u, b, "von", e.target.value)} /></td>
-                      <td><input className="inp cell" type="date" defaultValue={b.bis || ""}
-                        title={b.bis ? "" : tt("offen — Ende setzen = Auszug")}
-                        onBlur={(e) => (e.target.value || "") !== (b.bis || "") && periodeSetzen(u, b, "bis", e.target.value)} /></td>
-                      <td className="no-print">{!b.bis &&
-                        <button className="linkbtn" onClick={async () => {
-                          await unterkunftRepository.freigeben(u.id, b.id, heute(), akteur);
-                          toast && toast(tt("Freigegeben ✓"));
-                        }}>↩ {tt("auszieht heute")}</button>}</td>
+                      <td>{darfIchSchreiben
+                        ? <input className="inp cell" type="date" defaultValue={b.von}
+                          onBlur={(e) => e.target.value !== b.von && periodeSetzen(u, b, "von", e.target.value)} />
+                        : <span className="tnum">{b.von || "—"}</span>}</td>
+                      <td>{darfIchSchreiben
+                        ? <input className="inp cell" type="date" defaultValue={b.bis || ""}
+                          title={b.bis ? "" : tt("offen — Ende setzen = Auszug")}
+                          onBlur={(e) => (e.target.value || "") !== (b.bis || "") && periodeSetzen(u, b, "bis", e.target.value)} />
+                        : <span className="tnum">{b.bis || tt("offen")}</span>}</td>
+                      <td className="no-print">{darfIchSchreiben && (!b.bis
+                        ? <button className="linkbtn" onClick={async () => {
+                          try {
+                            await unterkunftRepository.freigeben(u.id, b.id, heute(), akteur);
+                            toast && toast(tt("Freigegeben ✓"));
+                          } catch (e) { toast && toast(e.message, "err"); }
+                        }}>↩ {tt("auszieht heute")}</button>
+                        /* Le retour : nommé, motivé, tracé — plus « vider le champ ». */
+                        : <button className="linkbtn" title={tt("Der Auszug war ein Irrtum — die Belegung läuft weiter")}
+                          onClick={async () => {
+                            const a = await frage({ titel: tt("Auszug zurücknehmen — warum? (Pflicht)"),
+                              eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Auszug zurücknehmen") });
+                            if (!a || !a.ok || !String(a.text).trim()) return;
+                            try {
+                              await unterkunftRepository.belegungWiederOeffnen(u.id, b.id, a.text, akteur);
+                              toast && toast(tt("Auszug zurückgenommen — die Belegung läuft weiter"));
+                            } catch (e) { toast && toast(e.message, "err"); }
+                          }}>↺ {tt("Auszug zurücknehmen")}</button>)}</td>
                     </tr>))}
                 </tbody></table></div>}
 
@@ -372,10 +406,20 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                   {u.zahlungen.map((z) => (
                     <span key={z.id} className="wchip slate">
                       {z.monat}: {euro(z.betrag)} ({z.bezahltAm})
-                      <button className="edp-del no-print" style={{ marginLeft: 4 }} onClick={async () => {
-                        await unterkunftRepository.zahlungLoeschen(u.id, z.id, akteur);
-                        toast && toast(tt("Zahlung entfernt"));
-                      }}>{tt("×")}</button></span>))}
+                      {/* 04.09.2026, R6 : de l'ARGENT ENCAISSÉ. Le rôle décide,
+                          le motif est Pflicht, le mois clos refuse. */}
+                      {darfIchSchreiben &&
+                      <button className="edp-del no-print" style={{ marginLeft: 4 }}
+                        title={tt("Zahlung löschen — Grund ist Pflicht")}
+                        onClick={async () => {
+                          const a = await frage({ titel: tt("Zahlung löschen — warum? (Pflicht, bleibt im Verlauf)"),
+                            eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Zahlung löschen") });
+                          if (!a || !a.ok || !String(a.text).trim()) return;
+                          try {
+                            await unterkunftRepository.zahlungLoeschen(u.id, z.id, akteur, a.text);
+                            toast && toast(tt("Zahlung entfernt — dokumentiert"));
+                          } catch (e) { toast && toast(e.message, "err"); }
+                        }}>{tt("×")}</button>}</span>))}
                 </div>}
 
               {/* ---- Actions ---- (A1, 03.09.2026 : seulement pour qui a le droit) ---- */}

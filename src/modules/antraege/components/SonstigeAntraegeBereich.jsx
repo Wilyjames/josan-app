@@ -24,7 +24,7 @@ const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 const maName = (mitarbeiter, id, fb) => (mitarbeiter.find((m) => m.id === id) || {}).name || fb || id || "—";
 const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
 
-function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }) {
+export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }) {
   const [notiz, setNotiz] = useState("");
   const [datei, setDatei] = useState(null);
   const [dateiGeprueft, setDateiGeprueft] = useState(!a.dateiId);
@@ -46,6 +46,34 @@ function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }) {
       toast && toast("✓ " + tt("Tausch im Plan eingetragen"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
+  // ============================================================
+  //  04.09.2026 — LES DEUX PORTES DE RETOUR, SUR LA CARTE TRANCHÉE.
+  //
+  //  ① `abgelehnt → pruefung` : LA PORTE EXISTAIT DÉJÀ (timeline.js —
+  //     « une décision se rouvre, elle ne s'efface pas »), et l'écran
+  //     l'ignorait : la ligne `["beantragt","pruefung","rueckfrage"]`
+  //     enfermait TOUT le bloc d'actions. Zéro code de porte, un bouton
+  //     (audit : « RÉVISABLE SANS ÉCRAN »).
+  //  ② `genehmigt → pruefung` : la porte est neuve (`genehmigungZuruecknehmen`).
+  //  Le motif est Pflicht dans les deux cas — même verrou que la Rückfrage et
+  //  l'Ablehnung juste au-dessus : le bouton reste inactif tant que la notiz
+  //  est vide, et il dit pourquoi.
+  // ============================================================
+  const zurueckziehbar = (a.status === "abgelehnt" || a.status === "genehmigt")
+    && kannBearbeiten(drole, a.typ)
+    && !(Array.isArray(a.abzuege) && a.abzuege.length)  // l'argent est parti : autre porte
+    && !(a.typ === "tausch" && a.status === "genehmigt" && a.umgesetztVon);
+  const zuruecknehmen = async () => {
+    if (!clean(notiz)) return toast && toast(tt("Grund ist Pflicht"), "warn");
+    try {
+      if (a.status === "abgelehnt")
+        await sa.antragBearbeiten({ id: a.id, status: "pruefung", notiz, bearbeitetVon: drole });
+      else
+        await sa.genehmigungZuruecknehmen({ id: a.id, grund: notiz, akteur: drole, rolle: drole });
+      toast && toast("↩ " + tt("Entscheidung zurücknehmen") + " — " + tt("Erledigt"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+
   const dateiOeffnen = async () => {
     const f = await getFile(a.dateiId);
     if (!f) return toast && toast(tt("Datei nicht gefunden"), "err");
@@ -109,6 +137,20 @@ function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }) {
       {/* 11.08 — ON N'ÉCHANGE PAS SANS L'ACCORD DU COLLÈGUE. Tant qu'il n'a
           pas répondu, l'écran dit chez QUI l'affaire attend, au lieu d'offrir
           un bouton que le magasin refuserait. */}
+      {/* 04.09.2026 — la carte TRANCHÉE reprend une voix : le décideur (ou plus
+          haut) peut rouvrir, avec un motif. Ce qui est déjà EXÉCUTÉ — coupe
+          écrite, plan changé — n'est pas ici : ce sont des faits, ils ont leur
+          propre porte. */}
+      {zurueckziehbar &&
+        <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap" }}>
+          <input className="inp" style={{ flex: 1, minWidth: 160 }} placeholder={tt("Grund (Pflicht)")}
+            value={notiz} onChange={(e) => setNotiz(e.target.value)} />
+          <button className="btn-ghost sm" disabled={!clean(notiz)}
+            title={clean(notiz) ? "" : tt("Grund ist Pflicht")}
+            onClick={zuruecknehmen}>↩ {tt("Entscheidung zurücknehmen")}</button>
+        </div>}
+      {a.status === "genehmigt" && Array.isArray(a.abzuege) && a.abzuege.length > 0 &&
+        <div className="fns">💶 {tt("Vom Lohn abgezogen")} — {tt("Stornieren")}: {tt("Lohn")}</div>}
       {a.status === "kollege" &&
         <div className="fns">⏳ {tt("Wartet auf die Zusage von")} {maName(mitarbeiter, a.zielMitarbeiterId)}</div>}
       {/* …et l'accord PRODUIT un Vorschlag : c'est ce clic-ci qui écrit le

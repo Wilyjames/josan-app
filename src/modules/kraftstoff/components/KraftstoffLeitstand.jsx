@@ -23,7 +23,9 @@ import LeitstandZuordnung from "./LeitstandZuordnung.jsx";
 import { tankbelegeLeitstand, rueckzahlungsFaelle, belegFehlt } from "../logic.js";
 
 export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordnung, onZuordnen, onAufheben, weeks = [], preisEurL = null }) {
-  const lt = useLeitstand({ bearbeiter: wer || "Kraftstoff" });
+  // 04.09.2026 — le PROFIL descend jusqu'au magasin : les portes de révision
+  // (rouvrir un refus, corriger un montant libéré) se gardent sur lui.
+  const lt = useLeitstand({ bearbeiter: wer || "Kraftstoff", rolle: drole });
   const { fahrzeuge } = useFahrzeuge();
   const [seg, setSeg] = useState("anfragen");
 
@@ -75,7 +77,7 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
         <button className={seg === "bericht" ? "on" : ""} role="tab" aria-selected={seg === "bericht"}
           onClick={() => setSeg("bericht")}>Σ {tt("Bericht")}</button>
       </div>
-      {seg === "anfragen" && <LeitstandAnfragen lt={lt} fahrzeuge={fahrzeuge} toast={toast} weeks={weeks} />}
+      {seg === "anfragen" && <LeitstandAnfragen lt={lt} fahrzeuge={fahrzeuge} toast={toast} weeks={weeks} drole={drole} />}
       {seg === "belege" && <LeitstandBelege lt={lt} wer={wer} toast={toast}
         fahrzeuge={fahrzeuge} preisEurL={preisEurL} drole={drole} />}
       {seg === "rueck" && <LeitstandRueckzahlungen lt={lt} weeks={weeks} toast={toast}

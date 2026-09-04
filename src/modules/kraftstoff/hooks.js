@@ -88,7 +88,7 @@ export function useFahrzeuge() {
 /** Vue GESTIONNAIRE (Leitstand P3) : toutes les anfragen + konten + chats
  *  + les actions miroir des RPCs. Chaque action invalide kraftstoff ET
  *  notifications (les cloches MA/Dispo reflètent l'action tout de suite). */
-export function useLeitstand({ enabled = true, bearbeiter } = {}) {
+export function useLeitstand({ enabled = true, bearbeiter, rolle = null } = {}) {
   const q = useQuery({
     queryKey: ["kraftstoff", "leitstand"],
     queryFn: () => kraftstoffRepository.leitstand(),
@@ -107,6 +107,15 @@ export function useLeitstand({ enabled = true, bearbeiter } = {}) {
       refresh();
       return r;
     };
+    // 04.09.2026 — les portes de RÉVISION portent le RÔLE jusqu'au magasin.
+    // `bearbeiter` est une personne (n°158) ; le droit, lui, se décide sur le
+    // profil. Un écran qui cacherait le bouton ne suffit pas : le magasin doit
+    // refuser (leçon de S050), et il ne peut refuser que ce qu'il reçoit.
+    const revision = (fn) => async (args) => {
+      const r = await fn({ bearbeiter, rolle, ...args });
+      refresh();
+      return r;
+    };
     return {
       laedt: q.isLoading,
       anfragen: daten.anfragen,
@@ -116,6 +125,11 @@ export function useLeitstand({ enabled = true, bearbeiter } = {}) {
       refresh,
       annehmen: aktion((a) => kraftstoffRepository.annehmen(a)),
       ablehnen: aktion((a) => kraftstoffRepository.ablehnen(a)),
+      // « Wieder öffnen » et « Korrigieren » sur la carte TRANCHÉE (Wilfrid,
+      // 04.09) — la porte de retour que le module n'avait pas.
+      rolle,
+      anfrageWiederOeffnen: revision((a) => kraftstoffRepository.anfrageWiederOeffnen(a)),
+      freigabeKorrigieren: revision((a) => kraftstoffRepository.freigabeKorrigieren(a)),
       belegPruefen: aktion((a) => kraftstoffRepository.belegPruefen(a)),
       aufrechnungFreischalten: aktion((a) => kraftstoffRepository.aufrechnungFreischalten(a)),
       erinnern: aktion((a) => kraftstoffRepository.erinnern(a)),
@@ -139,7 +153,7 @@ export function useLeitstand({ enabled = true, bearbeiter } = {}) {
       lohnabzugVorschlagen: aktion((a) => kraftstoffRepository.lohnabzugVorschlagen(a)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q.data, q.isLoading, bearbeiter]);
+  }, [q.data, q.isLoading, bearbeiter, rolle]);
 }
 
 /** Badge de la sidebar Dispo : anfragen eingereicht + Belege zu prüfen. */
@@ -247,7 +261,7 @@ export function useMeineSchichten(name, sd) {
 /** Vue LOHNBUCHHALTUNG (Wortlaut 25.07, 24) : les coupures proposées par le
  *  Kraftstoff, à confirmer ou à refuser. C'est le SEUL endroit d'où une dette
  *  carburant peut être soldée par la paie — le compte revient alors à zéro. */
-export function useLohnabzuege({ monat = null, bearbeiter } = {}) {
+export function useLohnabzuege({ monat = null, bearbeiter, rolle = null } = {}) {
   const q = useQuery({
     queryKey: ["kraftstoff", "lohnabzuege", monat || "alle"],
     queryFn: () => kraftstoffRepository.lohnabzuege(monat),
@@ -272,7 +286,17 @@ export function useLohnabzuege({ monat = null, bearbeiter } = {}) {
         refresh();
         return r;
       },
+      // 04.09.2026 — LA PORTE DE RETOUR DE L'ARGENT RETENU (rang 1 de l'audit).
+      // Le bouton vit dans l'écran de la Lohnbuchhaltung (module `lohn`) ; la
+      // porte, le droit, le motif, le verrou du mois et la contre-écriture
+      // vivent ici, prêts à être appelés en une ligne.
+      bestaetigt: liste.filter((l) => l.status === "bestaetigt"),
+      stornieren: async (args) => {
+        const r = await kraftstoffRepository.lohnabzugStornieren({ bearbeiter, rolle, ...args });
+        refresh();
+        return r;
+      },
       refresh,
     };
-  }, [q.data, q.isLoading, bearbeiter]);
+  }, [q.data, q.isLoading, bearbeiter, rolle]);
 }

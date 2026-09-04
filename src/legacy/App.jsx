@@ -20,7 +20,10 @@ import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, s
 import { planNachricht, planNachrichtenAlle, findetStatt } from "../lib/planNachricht.js";
 import { urlaubsAnspruchStandard } from "../lib/vertrag.js";
 import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubAnspruchAnzeige, urlaubRestAnzeige, urlaubKontoAnzeige, uebertragGueltig, belegteTageAusFakten, urlaubGenommenEffektiv } from "../modules/verwaltung/logic.js";
-import { istTeamModus, DEMO, setDemo, sGet, sSet, istKollision, modus, schreibFehlerText } from "../lib/storage.js";
+// 04.09.2026 — S86/S97 : `ausstehendeSchreibungen` / `ausstehendeFremdeKonten`
+// existaient depuis R24 et n'étaient importées par AUCUN écran de la Dispo :
+// la file hors ligne se DIT maintenant ici (compteur, déconnexion, comptes garés).
+import { istTeamModus, DEMO, setDemo, sGet, sSet, istKollision, modus, schreibFehlerText, ausstehendeSchreibungen, ausstehendeFremdeKonten } from "../lib/storage.js";
 import { distanceKm, naehe } from "../lib/geo.js";
 import { demoData } from "../lib/demoData.js";
 import { verwaltungRepository } from "../modules/verwaltung/repository.js";
@@ -79,6 +82,9 @@ import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste
 // on lit la logique à sa source, sans en écrire une seconde.
 import { selbstAntwortErlaubtAusSnap } from "../modules/bestaetigung/logic.js";
 import { rueckRepository } from "../modules/bestaetigung/repository.js";
+// 04.09.2026 — S03/S99 : « le mois est-il verrouillé ? » se pose AUSSI dans
+// App.jsx. Jusqu'ici la seule occurrence du fichier était un commentaire.
+import { abschlussRepository } from "../modules/abschluss/repository.js";
 import { MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, wocheDynamisch, besondereFahrten, schichtTag, FUELREQ_KEY, kraftstoffProBaustelle, baustellenkaesten, pauschalKraftstoff, fuelPrognose, KraftstoffWaechter, belegFehlt, schichtKoordinaten } from "../modules/kraftstoff/index.js";
 // n°110 : le gros Warnung du Mitarbeiters — SES LN manquants (Sakra/BÜP).
 import { lnFehltFuerMa } from "../modules/ln/logic.js";
@@ -1741,6 +1747,71 @@ export const dispoSitzung=({drole,droleList=null,ansicht=null,schreibRechte=null
   };
 };
 
+// ============================================================
+//  04.09.2026 — S86 · « Die Warteschlange gehört dem Konto, nicht dem Telefon »
+//  et S97 · « la saisie refusée est gardée en attente, marquée verweigert ».
+//
+//  CE QUI MANQUAIT. `storage.js` sait depuis R24 ce qui attend
+//  (`ausstehendeSchreibungen`) et ce qui est GARÉ au compte d'un autre
+//  (`ausstehendeFremdeKonten`, l.533) — cette seconde porte n'était importée
+//  par AUCUN écran. Et « Abmelden » partait sans un mot, la file pleine :
+//  Osman se déconnectait en croyant tout envoyé, Ibrahim ne voyait nulle part
+//  que trois saisies dormaient au compte d'Osman sur le même téléphone.
+//
+//  Ce pied de menu dit les deux, et le bouton POSE LA QUESTION avant de
+//  partir. Il ne décide rien : il rend visible ce que le magasin retient.
+//  Aucun droit d'écriture n'est en jeu (on ne touche à rien) — donc aucune
+//  garde de rôle ni de mois clos : ce serait une garde qui ment.
+// ============================================================
+// 04.09.2026 — LE JOURNAL DE SON PROPRE DOMAINE. Les domaines du Verlauf
+// (`logEreignis({domaene})`) qu'un profil sans la vue globale `verlauf` a le
+// droit de relire, parce qu'ils sont LES SIENS. Ce n'est pas la matrice des
+// droits d'écriture (SCHREIB_BEREICHE n'a ni « verwaltung » ni « antraege ») :
+// c'est la liste des tiroirs dont ce profil est le tenancier.
+// eslint-disable-next-line react-refresh/only-export-components
+export const EIGENE_VERLAUF_DOMAENEN={
+  verwaltung:["verwaltung","antraege","dateien"],
+};
+
+function WarteschlangeFuss({onHome}){
+  const[offen,setOffen]=useState(0);
+  const[zurueck,setZurueck]=useState(0);
+  const[fremd,setFremd]=useState([]);
+  useEffect(()=>{
+    const zaehlen=()=>{
+      try{
+        const l=ausstehendeSchreibungen();
+        setOffen(l.length);
+        setZurueck(l.filter(x=>x.wartetAufBestaetigung).length);
+        setFremd(ausstehendeFremdeKonten());
+      }catch{/* magasin absent : on se tait */}
+    };
+    zaehlen();
+    const t=setInterval(zaehlen,5000);
+    return()=>clearInterval(t);
+  },[]);
+  const abmelden=async()=>{
+    if(offen>0){
+      if(!await frage({titel:tt("Abmelden, obwohl noch etwas wartet?"),gefahr:true,
+        text:`${offen} ${offen===1?tt("Änderung wartet"):tt("Änderungen warten")} — ${tt("sie bleiben auf diesem Gerät und gehören deinem Konto. Sie werden erst gesendet, wenn du dich wieder anmeldest.")}`,
+        okLabel:tt("Trotzdem abmelden")}))return;
+    }
+    onHome&&onHome();
+  };
+  return(<>
+    {offen>0&&<div className="fuss-warte no-print" role="status">
+      <b>{offen}</b> {offen===1?tt("Änderung wartet"):tt("Änderungen warten")}
+      {zurueck>0&&<span className="fuss-warte-halt"> · <b>{zurueck}</b> {tt("verweigert — wartet auf dein OK")}</span>}
+    </div>}
+    {fremd.map(f=><div key={f.konto} className="fuss-fremd no-print" role="status"
+      title={tt("Diese Einträge gehören einem anderen Konto und werden nie von deinem Konto gesendet.")}>
+      <b>{f.anzahl}</b> {f.anzahl===1?tt("Eintrag ist auf einem anderen Konto geparkt"):tt("Einträge sind auf einem anderen Konto geparkt")}
+      <span className="fuss-konto">{f.konto}</span>
+    </div>)}
+    <button className="side-out" onClick={abmelden}>{I.logout}<span>{tt("Abmelden")}</span></button>
+  </>);
+}
+
 function Dispo(props){
   const{data,wi,setWi,antraege,msgs,onHome,drole,ui,setUi,onViewAsMa}=props;
   const[pwModal,setPwModal]=useState(false);
@@ -1896,8 +1967,26 @@ function Dispo(props){
     // On NOMME la vue refusée : « nicht freigegeben » sans dire laquelle est
     // un demi-refus. Le libellé vient du menu (NAVG), pas d'une table à part.
     const nom=NAVG.flatMap(g=>g[1]).find(n=>n[0]===v)?.[1]||v;
+    // ============================================================
+    //  04.09.2026 — S83, 08:13 : « le refus est tracé au Verlauf ».
+    //
+    //  CE QUI MANQUAIT (audit, §« un droit qui tombe au milieu de la
+    //  séance ») : aucun refus d'écriture ni de navigation n'écrivait au
+    //  journal, et le message ne nommait PAS le profil qui refuse — le
+    //  Teamleiter lisait « nicht freigegeben » sans savoir si c'était SON
+    //  profil ou un écran disparu. Le refus dit maintenant les deux —
+    //  l'écran ET le profil — et il laisse une ligne : un droit qui manque
+    //  se prouve six mois plus tard comme tout le reste (n°158).
+    //
+    //  Best-effort : une trace qui échoue ne bloque jamais un refus.
+    // ============================================================
     props.toast&&props.toast(
-      `${tt(nom)} — ${tt("Diese Ansicht ist für dein Profil nicht freigegeben")}`,"warn");
+      `${tt(nom)} — ${tt("Diese Ansicht ist für dein Profil nicht freigegeben")} (${tt(DROLE_LABEL[drole]||drole)})`,"warn");
+    logEreignis({domaene:"system",aktion:"zugriff_verweigert",ref:v,
+      vorher:view,nachher:view,
+      grund:`${nom} — nicht in DISPO_ALLOW[${drole}]`,
+      details:{ansicht:v,profil:drole,art:"navigation"}})
+      .catch(e=>console.warn("[go] Verlauf",e));
     return false;};
   // ============================================================
   //  oeffneZiel — LE SEUL CHEMIN POUR « VA VOIR LÀ-BAS ».
@@ -2066,7 +2155,8 @@ function Dispo(props){
         {/* Wortlaut 23.07 : un compte MULTI-PROFILS change de profil SANS se
             abmelden — retour direct à la page de choix, session conservée. */}
         {props.onProfilwahl&&<button className="side-out side-wechsel" onClick={()=>{setMenuOpen(false);props.onProfilwahl();}}>🔀<span>{tt("Profil wechseln")}</span></button>}
-        <button className="side-out" onClick={onHome}>{I.logout}<span>{tt("Abmelden")}</span></button></div>
+        {/* S86 : la file se dit, et « Abmelden » ne part plus en silence. */}
+        <WarteschlangeFuss onHome={onHome}/></div>
     </aside>
     {menuOpen&&<div className="side-ov no-print" onClick={()=>setMenuOpen(false)}/>}
     <main className="main">
@@ -2204,6 +2294,17 @@ function Dispo(props){
         {/* n°108 : Projekte & Nachträge — le Projektmanager (et la direction). */}
         {view==="projekte"&&<ProjekteBereich data={data} drole={drole} toast={props.toast}/>}
         {view==="stamm"&&<Stammdaten {...props} onExport={props.onExport} onImport={props.onImport}/>}
+        {/* 04.09.2026 — LE JOURNAL DE SON PROPRE DOMAINE (audit des écrans,
+            §« aucun écran de Verlauf pour … verwaltung … alors que les
+            scénarios S41-S60 leur demandent d'y relire leurs propres
+            écritures »). La vue GLOBALE `verlauf` reste ce qu'elle est —
+            Admin / GF / Teamleiter, garde `allow` de roles.js, on n'y touche
+            pas. Ce qui manquait est autre chose : relire CE QU'ON A ÉCRIT
+            SOI-MÊME. La Verwaltung tient déjà l'écran Stammdaten ; son
+            journal se lit ici, borné à ses domaines d'écriture (`sitzung.schreibt`,
+            la dérivation unique de R06 · A12) et SANS le geste de correction. */}
+        {view==="stamm"&&!allow.includes("verlauf")&&EIGENE_VERLAUF_DOMAENEN[drole]&&
+          <VerlaufView toast={props.toast} nurDomaenen={EIGENE_VERLAUF_DOMAENEN[drole]}/>}
         {/* P5 : profil Fuhrpark — SÉPARÉ de Kraftstoff (Wortlaut 17.07/18.07),
             six menus détaillés dans un seul composant routé par `view` :
             Fahrzeugliste, Zuordnung Auto↔MA, TÜV & Wartung, Ereignisse,
@@ -3992,7 +4093,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
           const ids=verursacherFuerBaustelle(st,title);
           const noms=ids.map(id=>{const m=(data.stammdaten.mitarbeiter||[]).find(x=>x.id===id);
             return m?m.name:id;}).filter(Boolean);
-          return<span className="wchip" style={{background:C.lineSoft,color:"#B06A22"}}
+          return<span className="wchip" style={{background:C.lineSoft,color:C.amber}}
             title={noms.length?`${tt("Betroffen")}: ${noms.join(", ")} — ${tt("benannt heißt nicht schuldig")}`:tt("Stellungnahme offen")}>
             ✍ {tt("Stellungnahme offen")}{noms.length?` (${noms.length})`:""}</span>;})()}
         {/* §14 — DANS QUELLE MAISON loger l'équipe de CE chantier. L'écran
@@ -5944,6 +6045,55 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   // message qu il affiche a cote — sinon la meme page annonce « 2 Einsatze »
   // au-dessus d un texte qui en annonce 1 et un Ausfall.
   const curCount=eins.filter(e=>e.name===cur&&findetStatt(e)).length;
+  // ============================================================
+  //  04.09.2026 — S03, 16:43 : « la maison retire la confirmation des quatre
+  //  Einsätze du jeudi, ET DE CEUX-LÀ SEULEMENT ».
+  //
+  //  CE QUI MANQUAIT. Le seul retrait du dépôt était
+  //  `bestaetigungRepository.zuruecknehmen(tag,name)` — par HOMME et par
+  //  SEMAINE ENTIÈRE — appelé d'un seul endroit, la case de cette vue
+  //  (`toggleConf`). Après un changement d'heure sur UN jour, l'Einsatzleitung
+  //  n'avait que ce geste-là : elle effaçait la semaine, motifs d'Ablehnung
+  //  compris, pour rouvrir un jeudi. Aucun écran ne retirait la confirmation
+  //  d'UN SEUL JOUR.
+  //
+  //  LA PORTE EXISTAIT DÉJÀ : `antwort({schichtKey,status:"offen"})` écrit
+  //  l'entrée du jour et sa ligne de Verlauf (`schicht_offen`, vorher→nachher,
+  //  grund). Il ne manquait que le bouton — et les trois gardes de la maison :
+  //  le rôle (`darfSchreiben("bestaetigung", …)`, surcharge comprise), le mois
+  //  clos (`abschlussRepository.istGeschlossen`) et le motif obligatoire.
+  //  La cloche part au Mitarbeiter : c'est LUI qui doit re-confirmer.
+  // ============================================================
+  const best=useBestaetigung(week,cur);
+  // La surcharge de la maison est LUE (S38 : quatre écrans l'ignoraient).
+  const darfBest=darfSchreiben("bestaetigung",drole||"",(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null);
+  const tagesZeilen=eins.filter(e=>e.name===cur&&e.wirk.zaehlt)
+    .map(e=>({e,schichtKey:bstKey(e),tag:e.tag,st:(best.statusVon(e)||{}).st||"offen"}))
+    .sort((a,b)=>a.tag-b.tag);
+  const tagRuecknahme=async(z)=>{
+    if(!darfBest){toast(`${tt("Bestätigung")} — ${tt("Für diesen Bereich hast du kein Schreibrecht.")}`,"warn");return;}
+    const mon=monthKey(dayDate(week.monday,z.tag));
+    if(await abschlussRepository.istGeschlossen(mon)){
+      toast(`${monthLabel(mon)} — ${tt("Monat abgeschlossen: keine Änderung mehr möglich.")}`,"err");return;}
+    const a=await frage({titel:tt("Bestätigung dieses Tages zurücknehmen?"),gefahr:false,
+      text:`${cur} · ${tt(DAYS[z.tag])} — ${tt("nur dieser Tag geht auf « offen » zurück. Die übrige Woche bleibt bestätigt.")}`,
+      eingabe:{label:tt("Grund (Pflicht)"),pflicht:true,mehrzeilig:true},
+      okLabel:tt("Zurücknehmen")});
+    if(!a||!a.ok)return;
+    try{
+      await bestaetigungRepository.antwort({tag:week.tag,name:cur,schichtKey:z.schichtKey,
+        status:"offen",grund:a.text,quelle:"dispo-tag",
+        alleSchichten:bstAlleSchichten(week,cur)});
+      const m=maByName(data.stammdaten,cur);
+      if(m)notificationsRepository.sende({an:"ma:"+m.id,typ:"bestaetigung_zurueckgenommen",
+        prioritaet:"wichtig",titel:tt("Bestätigung zurückgenommen"),
+        text:`${tt(DAYS[z.tag])} · ${week.tag} — ${tt("bitte diesen Tag erneut bestätigen.")} ${a.text}`,
+        ziel:{tab:"plan",wi,weekTag:week.tag,block:z.e.block,tag:z.tag}})
+        .catch(e=>console.warn("[wa] notification",e));
+      best.refresh();
+      toast(`${cur} · ${tt(DAYS[z.tag])} — ${tt("Bestätigung zurückgenommen")}`);
+    }catch(e){toast(schreibFehlerText(e),"err");}
+  };
   const nSent=names.filter(n=>waState[wKey(week.tag,n)]).length;
   const nOk=names.filter(n=>conf[wKey(week.tag,n)]).length;
   return(<div className="wax">
@@ -5975,6 +6125,21 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
             <button className="btn-ghost sm" onClick={()=>copy(curMsg)}>{tt("Kopieren")}</button>
             <a className="btn-wa" href={waLink(curTel,curMsg)} target="_blank" rel="noreferrer" onClick={()=>setWaState({...waState,[curKey]:new Date().toISOString()})}>{I.send}<span>WhatsApp</span></a></div>
         </div>
+        {/* S03 — le retrait JOUR PAR JOUR. Il n'apparaît que pour le rôle qui
+            a le droit d'écrire dans « bestaetigung » ; les autres ne voient
+            pas un bouton qui les refuserait. */}
+        {darfBest&&tagesZeilen.length>0&&<div className="wax-tage">
+          <div className="wax-tage-h">{tt("Bestätigung je Tag zurücknehmen")}</div>
+          {tagesZeilen.map(z=>(
+            <div key={z.schichtKey} className="wax-tagz">
+              <span className="wax-tagn">{tt(DAYS[z.tag])}</span>
+              <span className={"wax-tagst st-"+z.st}>{tt(z.st==="bestaetigt"?"bestätigt":z.st==="abgelehnt"?"abgelehnt":"offen")}</span>
+              <span className="grow"/>
+              <button className="btn-ghost sm" disabled={z.st!=="bestaetigt"}
+                title={tt("Nur diesen Tag auf « offen » zurücksetzen — Grund Pflicht.")}
+                onClick={()=>tagRuecknahme(z)}>{tt("↩ Tag zurücknehmen")}</button>
+            </div>))}
+        </div>}
         <div className="wax-phone"><div className="wax-bubble">{curMsg}<span className="wax-time">{curSent?"✓✓":""}</span></div></div>
       </div>
     </div>:<Empty>{tt("Keine Einsätze in dieser Woche.")}</Empty>}</div>);

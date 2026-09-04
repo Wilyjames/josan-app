@@ -24,7 +24,7 @@ import {
   abgeleiteteKosten, baustellenMitEchtemKraftstoff, lagerwert, herkunftsBilanz,
 } from "./sammler.js";
 
-const LEER = { zuordnungen: {}, eigeneKosten: [], verwaltungKosten: [], fuhrparkKosten: [],
+const LEER = { zuordnungen: {}, eigeneKosten: [], papierkorb: [], verwaltungKosten: [], fuhrparkKosten: [],
   abgeleiteteKosten: [], alleKosten: [], echterKraftstoff: new Set(), lagerwert: 0, herkunftsBilanz: [] };
 
 // Kosten de la Verwaltung normalisés vers le shape commun (déjà compatible).
@@ -137,6 +137,9 @@ export function useStatistik() {
         zuordnungen: st.zuordnungen || {},
         einstellungen: st.einstellungen || { kostenmodell: {} },
         eigeneKosten,
+        // La corbeille du Statistiker — elle ne compte dans AUCUN total
+        // (elle reste hors de `alleKosten`), elle se relit et elle se rend.
+        papierkorb: st.papierkorb || [],
         verwaltungKosten,
         fuhrparkKosten,
         abgeleiteteKosten: abgeleitet,
@@ -166,6 +169,7 @@ export function useStatistik() {
       laedt: q.isLoading,
       zuordnungen: daten.zuordnungen,
       eigeneKosten: daten.eigeneKosten,
+      papierkorb: daten.papierkorb || [],
       verwaltungKosten: daten.verwaltungKosten,
       fuhrparkKosten: daten.fuhrparkKosten,
       alleKosten: daten.alleKosten,
@@ -179,7 +183,14 @@ export function useStatistik() {
       refresh,
       zuordnungSetzen: aktion((a) => statistikRepository.zuordnungSetzen(a)),
       eigeneKostenSpeichern: aktion((a) => statistikRepository.eigeneKostenSpeichern(a)),
-      eigeneKostenLoeschen: aktion((a) => statistikRepository.eigeneKostenLoeschen(a)),
+      // 04.09.2026 (audit §6.6) — CE HOOK MANGEAIT L'AUTEUR. La porte prend
+      // `(id, akteur, {drole, grund})` ; ce pont n'en transmettait qu'UN, donc
+      // `logEreignis({akteur: undefined})` : un geste d'argent journalisé sans
+      // nom, contre la doctrine que le repository cite lui-même. Les trois
+      // arguments passent.
+      eigeneKostenLoeschen: aktion((id, akteur, opt) =>
+        statistikRepository.eigeneKostenLoeschen(id, akteur, opt)),
+      eigeneKostenWiederherstellen: aktion((a) => statistikRepository.eigeneKostenWiederherstellen(a)),
       kostenmodellSetzen: aktion((a) => statistikRepository.kostenmodellSetzen(a)),
       kostenmodellZuruecksetzen: aktion((a) => statistikRepository.kostenmodellZuruecksetzen(a)),
     };

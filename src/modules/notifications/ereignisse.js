@@ -822,6 +822,28 @@ export function organisationAkzeptiertNotif(besitzerRolle, { titel } = {}) {
   };
 }
 
+/**
+ * 04.09.2026 — R6 · LA CLOCHE DU RETRAIT D'UNE ORGANISATION ACCEPTÉE.
+ * (audit ENTSCHEIDUNGEN-OHNE-RUECKWEG l.168/l.288 : le code promettait
+ * « erst zurückziehen » sans qu'aucun `zurückziehen` existe.)
+ * Le porteur avait reçu `organisationAkzeptiertNotif` — « deine Organisation
+ * wurde akzeptiert, bitte fristgerecht erledigen ». Retirer l'acceptation
+ * sans le lui dire le laisserait organiser contre une Frist qui n'engage
+ * plus personne : le geste qui défait doit parler autant que celui qui pose.
+ * Le MOTIF voyage avec la cloche — c'est ce que le porteur a besoin de lire.
+ */
+export function organisationZurueckgezogenNotif(besitzerRolle, { titel, grund } = {}) {
+  return {
+    an: "dispo:" + besitzerRolle,
+    typ: "aufgabe_organisation_zurueckgezogen",
+    prioritaet: "wichtig",
+    titel: "Organisation zurückgezogen",
+    text: `${titel || "Aufgabe"} — die Annahme deiner Organisation wurde zurückgenommen.`
+      + (grund ? ` Grund: ${grund}` : ""),
+    ziel: { view: "todos" },
+  };
+}
+
 // ============================================================
 //  03.09.2026 — RENVOI #13 : UNE SUPPRESSION DÉTRUISAIT UNE DÉLÉGATION
 //  SANS PRÉVENIR CELUI QUI L'AVAIT DONNÉE.

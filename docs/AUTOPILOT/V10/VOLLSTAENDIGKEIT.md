@@ -10,10 +10,28 @@ orphelin : la complétude se conquiert, elle ne s'affirme pas.
 | G4 · entrées du Wortlaut | 169 | 169 | 0 | VERT |
 | G6 · défauts n155..n<NNN> | 189 | 189 | 0 | VERT |
 | G7 · fins ouvertes (RESERVE) | 30 | 30 | 0 | VERT |
+| G8 · portes d'écriture avec écran | 261 | 252 | 9 | ROUGE |
 
 G2 et G3 se vérifient dossier par dossier (formulaire) ; G5 par les
 balayages, quand la répartition aura commencé.
 
+**G8 · un écran par porte** — 261 portes d'écriture, 9 sans écran, 153 sans garde de rôle chez l'appelant, 6 tolérées (docs/AUTOPILOT/V10/G8-BEKANNT.json).
+
+Portes d'écriture SANS ÉCRAN (G8) :
+
+- `antraege/sonstigeAntraegeRepository.schichtStorniert` — src/modules/antraege/repository.js:1045
+- `chat/chatRepository.schichtKonvId` — src/modules/chat/repository.js:458
+- `dateien/dateienRepository.statusEntfernen` — src/modules/dateien/repository.js:125
+- `fahrgemeinschaft/fahrgemeinschaftRepository.aendern` — src/modules/fahrgemeinschaft/repository.js:110
+- `fuhrpark/fuhrparkRepository.mitarbeiterEntfernt` — src/modules/fuhrpark/repository.js:955
+- `notifications/notificationsRepository.statusKorrigieren` — src/modules/notifications/repository.js:987
+- `notifications/notificationsRepository.markUngelesen` — src/modules/notifications/repository.js:988
+- `notifications/notificationsRepository.quittungZuruecknehmen` — src/modules/notifications/repository.js:989
+- `unterkunft/unterkunftZahlungRepository.loeschen` — src/modules/unterkunft/repository.js:842
+
+## G8 · portes d'écriture avec écran : orphelins
+
+antraege/sonstigeAntraegeRepository.schichtStorniert · chat/chatRepository.schichtKonvId · dateien/dateienRepository.statusEntfernen · fahrgemeinschaft/fahrgemeinschaftRepository.aendern · fuhrpark/fuhrparkRepository.mitarbeiterEntfernt · notifications/notificationsRepository.statusKorrigieren · notifications/notificationsRepository.markUngelesen · notifications/notificationsRepository.quittungZuruecknehmen · unterkunft/unterkunftZahlungRepository.loeschen
 
 <!-- 03.09.2026 ~21h, COULOIR C (le calcul pur) : QUATRIEME effacement de
      l ANNEXE ci-dessous, par la relance de mesure de ce couloir

@@ -14,7 +14,8 @@ import { dateLabel } from "../../../lib/dates.js";
 import { abwesenheitsListe, heuteAbwesend, krankOhneAU,
   auNachreichenFehler, mitAuNachgereicht, AU_ABSCHLUSS_GRUND,
   FREIGABE_WORT, FREIGABE_ZEICHEN } from "../logic.js";
-import { verwaltungRepository } from "../../verwaltung/repository.js";
+import { verwaltungRepository, EINSATZ_FREIGABE_ROLLEN } from "../../verwaltung/repository.js";
+import { frage } from "../../../lib/frage.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
 import { uid } from "../../../lib/format.js";
@@ -81,7 +82,7 @@ function Familie({ icon, titel, zeilen, mitQuelle, nurAktuelle }) {
 //
 //  L'arbitrage vit ici, là où l'Einsatzleitung regarde déjà qui manque.
 // ============================================================
-function EinsatzFreigaben({ darfEntscheiden, akteur }) {
+function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast }) {
   const q = useQuery({
     queryKey: ["verwaltung", "einsatzfreigaben"],
     queryFn: () => verwaltungRepository.einsatzFreigaben(),
@@ -99,6 +100,32 @@ function EinsatzFreigaben({ darfEntscheiden, akteur }) {
       });
       queryClient.invalidateQueries({ queryKey: ["verwaltung"] });
     } catch (e) { console.warn("[freigabe]", e); }
+    setBusy(null);
+  };
+
+  // 04.09.2026 — LA REPRISE. Le motif est demandé AVANT le geste, par la
+  // `frage()` de la maison (modèle `PraesenzKontrolle.jsx:81-91`) : la
+  // personne voit la règle avant de buter dessus. La porte le réclame de
+  // toute façon, et refuse sur un mois clos.
+  const zuruecknehmen = async (f) => {
+    const a = await frage({
+      titel: tt("Entscheidung zurücknehmen — Grund ist Pflicht"), gefahr: false,
+      text: `${f.maName || "—"} · ${tagLabel(f.von)} – ${tagLabel(f.bis || f.von)}`,
+      details: tt("Die Freigabe wird wieder „offen“: der Konflikt zwischen dem genehmigten Urlaub und den geplanten Schichten muss erneut entschieden werden. Der Mitarbeiter und die Verwaltung werden benachrichtigt, und der Vorgang steht mit deinem Namen und diesem Grund im Verlauf."),
+      eingabe: { label: "Warum wird die Entscheidung zurückgenommen?", pflicht: true, mehrzeilig: true },
+      okLabel: tt("Zurücknehmen"),
+    });
+    if (!a.ok) return;
+    setBusy(f.antragId);
+    try {
+      await verwaltungRepository.einsatzFreigabeZurueckziehen({
+        antragId: f.antragId, grund: (a.text || "").trim(), akteur, drole,
+      });
+      queryClient.invalidateQueries({ queryKey: ["verwaltung"] });
+      toast && toast(tt("Entscheidung zurückgenommen — die Freigabe ist wieder offen"));
+    } catch (e) {
+      toast && toast(tt((e && e.message) || "Zurücknehmen fehlgeschlagen"), "err");
+    }
     setBusy(null);
   };
 
@@ -166,11 +193,29 @@ function EinsatzFreigaben({ darfEntscheiden, akteur }) {
         {!!entschieden.length && (
           <div className="hint" style={{ marginTop: 10 }}>
             {entschieden.map((f) => (
-              <div key={f.antragId}>
+              <div key={f.antragId} className="abw-fg-entschieden">
                 {FREIGABE_ZEICHEN[f.status] || "·"} <b>{f.maName}</b> · {tagLabel(f.von)} —
                 {" "}{tt(FREIGABE_WORT[f.status] || f.status || "")}
                 {f.entschiedenVon ? ` · ${f.entschiedenVon}` : ""}
                 {f.grund ? ` · „${f.grund}“` : ""}
+                {/* 04.09.2026 — WILFRID, 02 h 40 : « ce n'est pas possible de
+                    wieder bearbeiten quelque chose de déjà tranché ». Ici,
+                    c'était vrai à la lettre : cette ligne était un TEXTE, la
+                    porte du repository refusait (« Bereits entschieden ») et
+                    aucun rôle, pas même la Geschäftsführung, ne pouvait
+                    revenir sur un refus qui garde un homme dans ses Schichten
+                    pendant un congé approuvé. Le bouton n'apparaît que pour
+                    une décision HUMAINE (freigegeben / abgelehnt) : « ⊘
+                    hinfällig » et « ⊘ entfallen » ne sont la décision de
+                    personne — les rouvrir fabriquerait une question sans
+                    objet (voir la porte, verwaltung/repository.js). */}
+                {darfEntscheiden && (f.status === "freigegeben" || f.status === "abgelehnt") && (
+                  <button className="btn-ghost sm no-print" style={{ marginLeft: 6 }}
+                    disabled={busy === f.antragId}
+                    onClick={() => zuruecknehmen(f)}>
+                    {tt("↩ Entscheidung zurücknehmen")}</button>)}
+                {f.zurueckgenommenGrund && <span className="wchip" style={{ marginLeft: 6 }}>
+                  ↩ {tt("zurückgenommen")} · {f.zurueckgenommenVon || "—"}</span>}
               </div>))}
           </div>)}
       </div>
@@ -287,7 +332,9 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
   const [nurAktuelle, setNurAktuelle] = useState(true);
   // Wortlaut n°33 : c'est l'EINSATZLEITUNG qui libère. Admin et GF gardent leur
   // droit de regard total ; les autres profils voient le conflit sans trancher.
-  const darfEntscheiden = ["einsatzleiter", "master", "chefin"].includes(drole);
+  // 04.09.2026 — la liste vit maintenant A COTE DE LA PORTE qu elle garde
+  // (verwaltung/repository.js) : l ecran la LIT au lieu de la recopier.
+  const darfEntscheiden = EINSATZ_FREIGABE_ROLLEN.includes(drole);
   const liste = useMemo(() => abwesenheitsListe({
     antraege: antraege || [], verf: verf || {},
     mitarbeiter: (data && data.stammdaten && data.stammdaten.mitarbeiter) || [],
@@ -316,7 +363,7 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
           </div>
         </div>
       </section>
-      <EinsatzFreigaben darfEntscheiden={darfEntscheiden} akteur={akteur} />
+      <EinsatzFreigaben darfEntscheiden={darfEntscheiden} akteur={akteur} drole={drole} toast={toast} />
       <AuFehlt antraege={antraege || []} setAntraege={setAntraege} toast={toast} akteur={akteur} />
       <Familie icon="🏖" titel={tt("URLAUB (GENEHMIGT)")} zeilen={liste.urlaub} mitQuelle nurAktuelle={nurAktuelle} />
       <Familie icon="🤒" titel={tt("KRANK (BESTÄTIGT)")} zeilen={liste.krank} mitQuelle nurAktuelle={nurAktuelle} />

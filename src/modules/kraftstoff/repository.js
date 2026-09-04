@@ -29,6 +29,17 @@ import { clean, euro } from "../../lib/format.js";
 import { heuteMonat } from "../../lib/dates.js";
 import { demoPreviewDataUrl } from "../../lib/files.js";
 import { notificationsRepository } from "../notifications/repository.js";
+// 04.09.2026 — LA RÉVISION D'UNE DÉCISION TRANCHÉE (audit ENTSCHEIDUNGEN-OHNE-
+// RUECKWEG, § « 1. KRAFTSTOFF — le module le plus fermé »). Trois portes de
+// retour s'ouvrent plus bas ; toutes trois demandent la MÊME chose que le
+// modèle de la maison (`abschluss/repository.js#oeffnen`) : un rôle habilité,
+// un motif, une ligne de Verlauf avant/après, la cloche au demandeur — et le
+// refus quand le mois de paie est clos. Les deux imports ci-dessous sont ce
+// qui manquait au module : `darfSchreiben` (la matrice, jamais une liste
+// recopiée) et `istGeschlossen` (le verrou du mois, que ce module n'avait
+// JAMAIS consulté — audit, ligne « Aucune écriture de ce module … »).
+import { darfSchreiben } from "../../lib/roles.js";
+import { abschlussRepository } from "../abschluss/repository.js";
 import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark/repository.js";
 import { rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken } from "./logic.js";
 import { belegverlustPruefung } from "./plausibilitaet.js";
@@ -175,6 +186,50 @@ const schuldVon = (bewegungen, maId) => {
 async function melde(n) {
   try { await notificationsRepository.sende(n); }
   catch (e) { console.warn("[kraftstoff] notification", e); }
+}
+
+// ------------------------------------------------------------
+//  04.09.2026 — L'OUTILLAGE COMMUN DES TROIS PORTES DE RETOUR.
+//
+//  · le DROIT se lit dans la matrice (`SCHREIB_BEREICHE`), jamais dans une
+//    liste recopiée ici : le domaine `kraftstoff` est déjà celui qui décide
+//    des Anfragen (master/chefin/kraftstoff par défaut, réglable au tableau
+//    des droits). Réviser une décision de carburant est un acte de carburant.
+//  · le MOIS : la retenue et la Freigabe s'imputent à un mois de paie. Le
+//    module n'avait AUCUN appel à `istGeschlossen` (audit) — un mois clos se
+//    laissait donc corriger dans le dos de la Lohnbuchhaltung. Les trois
+//    portes neuves le demandent ; les portes anciennes restent à câbler
+//    (nommé dans le rendu de la ronde).
+//  · le DOUTE ne refuse jamais : un magasin illisible ou une date inconnue ne
+//    se transforment pas en interdit (même règle que
+//    `durchfuehrung/repository.js#korrekturKontext`).
+// ------------------------------------------------------------
+function revisionRechtFehler(rolle, schreibRechte) {
+  return darfSchreiben("kraftstoff", rolle, schreibRechte) ? null
+    : "Nur der Kraftstoff-Manager darf eine Entscheidung zurücknehmen";
+}
+
+/** Le domaine de la PAIE : c'est elle qui a tranché la retenue, c'est elle
+ *  (ou plus haut) qui la reprend — master / chefin / Lohnbuchhaltung. */
+function lohnRevisionRechtFehler(rolle, schreibRechte) {
+  return darfSchreiben("abschluss", rolle, schreibRechte) ? null
+    : "Nur die Lohnbuchhaltung darf einen bestätigten Lohnabzug stornieren";
+}
+
+/** Le mois de paie d'une Anfrage : celui de sa Schicht, sinon celui du dépôt. */
+function monatDerAnfrage(a) {
+  const roh = String((a && a.schichtInfo && a.schichtInfo.datum) || (a && a.createdAt) || "");
+  const m = roh.slice(0, 7);
+  return /^\d{4}-\d{2}$/.test(m) ? m : "";
+}
+
+/** Le verrou du mois clos — il REFUSE, et il dit lequel. */
+async function monatsTor(monat) {
+  if (!/^\d{4}-\d{2}$/.test(String(monat || ""))) return; // date inconnue : pas un interdit
+  let zu;
+  try { zu = await abschlussRepository.istGeschlossen(monat); }
+  catch { return; } // magasin illisible : on ne fabrique pas un refus
+  if (zu) throw new Error(`Monat ${monat} ist abgeschlossen — zuerst den Monat wieder öffnen`);
 }
 
 // Montants überwacht (§15 / §3.3) : GF (Chefin), TEAMLEITER & Statistiker sont
@@ -828,6 +883,136 @@ const kv = {
     return { anfrageId, status: "abgelehnt" };
   },
 
+  // ============================================================
+  //  04.09.2026 — WILFRID, 02 h 40 : « ce n'est pas possible de WIEDER
+  //  BEARBEITEN quelque chose de déjà tranché ».
+  //
+  //  La carte mesurée est une Kraftstoff-Anfrage refusée (T4-MA-STORNO,
+  //  Vorschlag 6,98 €, « Freigegeben — », Ablehnungsgrund). Deux lignes
+  //  l'enfermaient : `LeitstandAnfragen.jsx#offen` (« eingereicht » seul) et
+  //  la garde `ablehnen`/`annehmen` (« Anfrage bereits bearbeitet »). Décidée,
+  //  la carte n'avait plus un seul bouton — et la porte aurait de toute façon
+  //  refusé. Neuf décisions sur onze de ce module étaient dans ce cas.
+  //
+  //  La maison écrit pourtant la doctrine inverse depuis longtemps, deux fois :
+  //    · `projekte/nachtrag.js` — « un refus se retravaille, il ne s'efface pas » ;
+  //    · `antraege/timeline.js` — `abgelehnt: ["pruefung"]`, même phrase.
+  //  Elle vaut désormais ici. RÈGLE POSÉE (Wilfrid, 04.09) : toute décision
+  //  tranchée reste RÉVISABLE par un rôle habilité, avec un MOTIF obligatoire,
+  //  une ligne de Verlauf avant/après, la cloche au demandeur, et le refus si
+  //  le mois de paie est clos.
+  //
+  //  CE QUE CES PORTES NE FONT PAS : elles n'effacent rien. Le refus reste
+  //  lisible dans `revisionen` — rouvrir n'est pas réécrire l'histoire, c'est
+  //  la continuer (même principe que la photo du Monatsabschluss, qui survit
+  //  à la réouverture du mois).
+  // ============================================================
+
+  /** Rouvrir une Anfrage REFUSÉE : elle retourne dans la file du gestionnaire.
+   *  `abgelehnt → eingereicht`, le chemin exact de `antraege` (`abgelehnt →
+   *  pruefung`). Une demande ACCEPTÉE ne passe pas par ici : son argent est
+   *  parti, c'est `freigabeKorrigieren` qui la reprend. */
+  async anfrageWiederOeffnen({ anfrageId, grund, bearbeiter, rolle, schreibRechte = null }) {
+    const rf = revisionRechtFehler(rolle, schreibRechte);
+    if (rf) throw new Error(rf);
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    const a = S.anfragen.find((x) => x.id === anfrageId);
+    if (!a) throw new Error("Anfrage nicht gefunden");
+    if (a.status !== "abgelehnt")
+      throw new Error("Nur eine abgelehnte Anfrage wird wieder geöffnet (Status " + a.status + ")");
+    const monat = monatDerAnfrage(a);
+    await monatsTor(monat);
+    const jetzt = new Date().toISOString();
+    const revision = { id: uid(), aktion: "wieder_geoeffnet", vorher: "abgelehnt",
+      nachher: "eingereicht", grund: clean(grund), akteur: bearbeiter || null,
+      betragAlt: a.betragFreigegeben ?? null, betragNeu: null,
+      ablehnungsgrundAlt: a.ablehnungsgrund || null, ts: jetzt };
+    const neu = { ...a, status: "eingereicht", ablehnungsgrund: null,
+      // Le refus n'est pas effacé : il descend dans l'historique de la carte.
+      revisionen: [...(a.revisionen || []), revision], updatedAt: jetzt };
+    await sSet(FUELREQ_KEY, { ...S,
+      anfragen: S.anfragen.map((x) => (x.id === anfrageId ? neu : x)) });
+    // n°158 — l'acte laisse sa trace AVANT/APRÈS, avec son auteur et son motif.
+    await logEreignis({ domaene: "kraftstoff", aktion: "anfrage_wieder_geoeffnet",
+      akteur: bearbeiter || "Kraftstoff", rolle: rolle || null, ref: anfrageId,
+      vorher: "abgelehnt", nachher: "eingereicht", grund: clean(grund),
+      details: { mitarbeiter: a.name || a.maId, monat,
+        ablehnungsgrundAlt: revision.ablehnungsgrundAlt } });
+    // La cloche au DEMANDEUR : c'est sa demande qui repart. Id déterministe —
+    // une seconde réouverture remplace l'annonce, elle ne la double pas.
+    await melde({ an: "ma:" + a.maId, typ: "kraftstoff_anfrage_revision", prioritaet: "wichtig",
+      id: "ks-anfrage-revision:" + anfrageId,
+      titel: "Deine Kraftstoff-Anfrage wird erneut geprüft",
+      text: `${clean(grund)}`, ziel: { tab: "antr", bereich: "kraftstoff" } });
+    return neu;
+  },
+
+  /** Corriger le montant DÉJÀ LIBÉRÉ d'une Anfrage acceptée (S71 : 30,00 € →
+   *  33,50 €). L'Aufrechnung éventuelle est un fait acquis : elle ne bouge
+   *  pas, c'est le versement qui suit le nouveau montant. Le Tankbeleg déjà
+   *  CONTRÔLÉ ferme la porte — son écart est verbucht, on ne le rejoue pas. */
+  async freigabeKorrigieren({ anfrageId, betragNeu, grund, bearbeiter, rolle, schreibRechte = null }) {
+    const rf = revisionRechtFehler(rolle, schreibRechte);
+    if (rf) throw new Error(rf);
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
+    if (betragNeu == null || String(betragNeu).trim() === "" || !Number.isFinite(+betragNeu))
+      throw new Error("Freigegebener Betrag fehlt oder ist negativ");
+    const betrag = rund2(betragNeu);
+    if (!(betrag >= 0)) throw new Error("Freigegebener Betrag fehlt oder ist negativ");
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    const a = S.anfragen.find((x) => x.id === anfrageId);
+    if (!a) throw new Error("Anfrage nicht gefunden");
+    if (a.status !== "angenommen")
+      throw new Error("Nur eine angenommene Anfrage wird korrigiert (Status " + a.status + ")");
+    const tx = S.transaktionen.find((t) => t.anfrageId === anfrageId) || null;
+    const beleg = tx ? S.belege.find((b) => b.transaktionId === tx.id) || null : null;
+    if (beleg && beleg.status === "geprueft")
+      throw new Error("Der Tankbeleg ist bereits geprüft — die Freigabe ist verbucht");
+    const alt = a.betragFreigegeben == null ? null : rund2(a.betragFreigegeben);
+    // Ne pas journaliser un no-op (durchfuehrung/repository.js). Le même
+    // montant re-signé n'est pas une décision : rien n'est écrit, rien ne sonne.
+    if (alt != null && rund2(betrag - alt) === 0) return a;
+    const monat = monatDerAnfrage(a);
+    await monatsTor(monat);
+    // L'Aufrechnung passée reste : `betrag_freigegeben − versé` la porte.
+    const aufrechnung = (alt != null && tx) ? rund2(alt - rund2(tx.betrag)) : 0;
+    const auszahlungNeu = rund2(betrag - aufrechnung);
+    if (auszahlungNeu < 0)
+      throw new Error("Der neue Betrag liegt unter der bereits verrechneten Aufrechnung");
+    const jetzt = new Date().toISOString();
+    const revision = { id: uid(), aktion: "freigabe_korrigiert", vorher: "angenommen",
+      nachher: "angenommen", grund: clean(grund), akteur: bearbeiter || null,
+      betragAlt: alt, betragNeu: betrag, ts: jetzt };
+    await sSet(FUELREQ_KEY, { ...S,
+      anfragen: S.anfragen.map((x) => (x.id === anfrageId
+        ? { ...x, betragFreigegeben: betrag,
+            revisionen: [...(x.revisionen || []), revision], updatedAt: jetzt }
+        : x)),
+      transaktionen: tx
+        ? S.transaktionen.map((t) => (t.id === tx.id ? { ...t, betrag: auszahlungNeu } : t))
+        : S.transaktionen,
+      // Le Beleg attend un justificatif POUR CE MONTANT : la relance et l'écart
+      // se calculent sur `betragGesendet`. Le laisser à l'ancien chiffre ferait
+      // réclamer au Mitarbeiter un ticket qui ne correspond plus à rien.
+      belege: beleg
+        ? S.belege.map((b) => (b.id === beleg.id ? { ...b, betragGesendet: auszahlungNeu } : b))
+        : S.belege,
+    });
+    await logEreignis({ domaene: "kraftstoff", aktion: "freigabe_korrigiert",
+      akteur: bearbeiter || "Kraftstoff", rolle: rolle || null, ref: anfrageId,
+      vorher: alt == null ? null : euro(alt), nachher: euro(betrag), grund: clean(grund),
+      details: { mitarbeiter: a.name || a.maId, monat, betragAlt: alt, betragNeu: betrag,
+        auszahlung: auszahlungNeu, aufrechnung } });
+    // C'est SON argent : il apprend le nouveau montant et le motif.
+    await melde({ an: "ma:" + a.maId, typ: "kraftstoff_freigabe_korrigiert", prioritaet: "wichtig",
+      id: "ks-freigabe-korrektur:" + anfrageId,
+      titel: "Freigegebener Betrag korrigiert",
+      text: `${alt == null ? "—" : euro(alt)} → ${euro(betrag)} — ${clean(grund)}`,
+      ziel: { tab: "antr", bereich: "kraftstoff" } });
+    return { anfrageId, betragAlt: alt, betragNeu: betrag, auszahlung: auszahlungNeu };
+  },
+
   /** Miroir de la RPC tankbeleg_pruefen : le gestionnaire TRANCHE — OCR repris
    *  seulement sur décision explicite (ocrUebernommen), correction manuelle
    *  (betragFinal), sinon la saisie du MA reste. L'écart avec la différence
@@ -1026,6 +1211,59 @@ const kv = {
         monat: alt.monat, grund: alt.grund,
         ablehnungsgrund: neu.abgelehntGrund, wer: bearbeiter || null } });
     return neu;
+  },
+
+  /** 04.09.2026 — ANNULER UNE RETENUE SUR SALAIRE CONFIRMÉE.
+   *
+   *  Rang 1 de l'audit : « l'argent qu'on prend à un homme, sans recours ».
+   *  `lohnabzugBestaetigen` écrit une bewegung `lohnabzug` qui remet le compte
+   *  carburant à zéro — la dette est réputée payée par la paie. Une erreur de
+   *  personne, de mois ou de montant n'avait AUCUNE porte de retour : le
+   *  salarié était coupé, et rien dans l'application ne pouvait le défaire.
+   *
+   *  On n'efface pas la bewegung — une écriture comptable ne disparaît pas :
+   *  on écrit sa CONTRE-ÉCRITURE (`lohnabzug_storno`), qui rétablit exactement
+   *  la dette d'origine. Les deux lignes se lisent l'une sous l'autre dans le
+   *  Verlauf du compte, et l'homme voit les deux. */
+  async lohnabzugStornieren({ id, grund, bearbeiter, rolle, schreibRechte = null }) {
+    const rf = lohnRevisionRechtFehler(rolle, schreibRechte);
+    if (rf) throw new Error(rf);
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    const alt = (S.lohnabzuege || []).find((l) => l.id === id);
+    if (!alt) throw new Error("Lohnabzug nicht gefunden");
+    if (alt.status !== "bestaetigt")
+      throw new Error("Nur ein bestätigter Lohnabzug wird storniert (Status " + alt.status + ")");
+    await monatsTor(String(alt.monat || "").slice(0, 7));
+    const jetzt = new Date().toISOString();
+    const betrag = rund2(alt.betrag);
+    const gegen = { id: uid(), maId: alt.maId, betrag: -betrag, grund: "lohnabzug_storno",
+      refId: alt.id, notiz: `Storno: ${clean(grund)}`,
+      zugeordnetVon: bearbeiter || null, zugeordnetAm: jetzt, createdAt: jetzt };
+    const neu = { ...alt, status: "storniert", storniertVon: bearbeiter || null,
+      storniertAm: jetzt, stornoGrund: clean(grund), stornoBewegungId: gegen.id };
+    await sSet(FUELREQ_KEY, { ...S,
+      bewegungen: [...S.bewegungen, gegen],
+      lohnabzuege: (S.lohnabzuege || []).map((l) => (l.id === id ? neu : l)) });
+    // Même id de cloche que la proposition et la confirmation : l'annonce est
+    // REMPLACÉE par son issue, jamais doublée (n°237).
+    await melde({ an: "ma:" + alt.maId, typ: "kraftstoff_lohnabzug", prioritaet: "wichtig",
+      id: "ks-lohnabzug-ma:" + id,
+      titel: "Lohnabzug zurückgenommen",
+      text: `${euro(betrag)} — ${clean(grund)}. Der Abzug gilt nicht mehr; die Differenz steht wieder offen.`,
+      ziel: { tab: "antr", bereich: "kraftstoff" } });
+    await melde({ an: "dispo:kraftstoff", typ: "kraftstoff_lohnabzug", prioritaet: "wichtig",
+      id: "ks-lohnabzug-kf:" + id,
+      titel: "Lohnabzug storniert",
+      text: `${alt.maName || alt.maId}: ${euro(betrag)} zurückgenommen — ${clean(grund)}.`,
+      ziel: { view: "fuel" } });
+    await logEreignis({ domaene: "kraftstoff", aktion: "lohnabzug_storniert",
+      akteur: bearbeiter || "Lohnbuchhaltung", rolle: rolle || null, ref: id,
+      vorher: "bestaetigt", nachher: "storniert", grund: clean(grund),
+      details: { mitarbeiter: alt.maName || alt.maId, betrag: euro(betrag),
+        monat: alt.monat, ausgleichId: alt.ausgleichId || null } });
+    return { lohnabzug: neu, gegenbewegung: gegen,
+      saldo: saldoAus([...S.bewegungen, gegen].filter((b) => b.maId === alt.maId)) };
   },
 
   /** Ce que voit la Lohnbuchhaltung : les coupures d'un mois (toutes par défaut). */
@@ -1469,6 +1707,19 @@ const _kraftstoffRepositoryRoh = {
   async lohnabzugVorschlagen(args) { return kv.lohnabzugVorschlagen(args); },
   async lohnabzugBestaetigen(args) { return kv.lohnabzugBestaetigen(args); },
   async lohnabzugAblehnen(args) { return kv.lohnabzugAblehnen(args); },
+  // 04.09.2026 — les trois portes de RETOUR. Elles n'ont pas encore de RPC
+  // serveur : elles vivent au sidecar KV, comme la relance et le chat, et
+  // passeront au P3 avec leur miroir. Elles restent SÉRIALISÉES par la file
+  // ci-dessous — une révision et une décision simultanées ne se chevauchent pas.
+  async anfrageWiederOeffnen(args) { return kv.anfrageWiederOeffnen(args); },
+  async freigabeKorrigieren(args) { return kv.freigabeKorrigieren(args); },
+  async lohnabzugStornieren(args) { return kv.lohnabzugStornieren(args); },
+  // `lohnabzuege` reste la DERNIÈRE méthode de cette façade : le détecteur du
+  // banc n°158 (⑦/⑩) découpe les corps entre deux `^  async nom(` et attribue
+  // donc à la dernière tout ce qui suit l'objet — d'où sa dispense NOMMÉE
+  // (« lohnabzuege : PURE LECTURE »). Glisser une méthode derrière elle
+  // déplacerait cette dispense sur la nouvelle venue et ferait rougir la
+  // maison pour une raison qui n'a rien à voir avec sa trace.
   async lohnabzuege(monat) { return kv.lohnabzuege(monat); },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin

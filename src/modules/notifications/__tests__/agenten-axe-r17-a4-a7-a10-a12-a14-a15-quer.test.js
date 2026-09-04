@@ -72,6 +72,10 @@ describe("R17 · A4 — chaque producteur de notification est recense", () => {
       aufgabeZugewiesenNotif: "material",
       organisationVorgeschlagenNotif: "material",
       organisationAkzeptiertNotif: "material",
+      // 04.09.2026 — R6 : la jumelle du retrait (audit ENTSCHEIDUNGEN-OHNE-
+      // RUECKWEG l.168) appartient a la MEME famille — elle RECOIT le profil
+      // porteur, elle ne le forge pas. Meme entree que sa soeur d acceptation.
+      organisationZurueckgezogenNotif: "material",
       aufgabeGeloeschtNotif: "material",
     };
     const inconnues = [];

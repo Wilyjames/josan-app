@@ -8,6 +8,10 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { monthKey, monthLabel, berlinZeit } from "../../../lib/dates.js";
+// 04.09.2026 — qui REPREND une décision se lit dans la matrice, jamais dans
+// une liste recopiée : même service et même domaine qu'au Monatsabschluss, car
+// c'est ce mois-là que la Freigabe débloque.
+import { rechteDienst } from "../../../lib/dienste.js";
 import {
   lohnKlaerungRepository, LOHN_KLAERUNG_QK, LOHN_KLAERUNG_STATUS,
   offeneFaelle, klaerungsKandidaten,
@@ -37,13 +41,26 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
   const [frageTxt, setFrageTxt] = useState("");
   const [entschFuer, setEntschFuer] = useState(null);
   const [entschTxt, setEntschTxt] = useState("");
+  // 04.09.2026 — le chemin du retour : reprendre « für Lohn freigegeben ».
+  const [zurueckFuer, setZurueckFuer] = useState(null);
+  const [zurueckTxt, setZurueckTxt] = useState("");
+
+  const schreibRechte = (sd && sd.schreibrechte) || null;
+  const darfZuruecknehmen = rechteDienst.darf("abschluss", drole || "", schreibRechte);
 
   const akteur = drole === "master" ? tt("Master") : tt("Lohnbüro");
   const q = useQuery({ queryKey: LOHN_KLAERUNG_QK, queryFn: () => lohnKlaerungRepository.liste() });
   const faelle = useMemo(() => {
     const l = (q.data || []).filter((f) =>
       !suche || String(f.name || "").toLowerCase().includes(String(suche).toLowerCase()));
-    return zeigeErledigte ? l : offeneFaelle(l);
+    // 04.09.2026 — UNE RECHERCHE NOMME QUELQU'UN : ON NE LUI CACHE PAS LA
+    // MOITIÉ DE SON DOSSIER. Tant que la liste est libre, elle montre ce qui
+    // reste à faire (les cas libérés sortent, c'est le métier de la liste).
+    // Mais taper « Lili » n'est pas parcourir une file d'attente : c'est
+    // demander CE QUI CONCERNE LILI. Les cas libérés — ceux-là mêmes dont la
+    // Freigabe se reprend maintenant — restaient invisibles derrière une case
+    // à cocher que rien n'annonçait.
+    return zeigeErledigte || String(suche || "").trim() ? l : offeneFaelle(l);
   }, [q.data, suche, zeigeErledigte]);
 
   const monate = useMemo(() => {
@@ -165,7 +182,15 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                         </>
                       : <button className="btn-mini" onClick={() => { setFrageFuer(f.id); setFrageTxt(""); }}>
                           📨 {tt("Frage an Einsatzleitung")}</button>)}
-                  {(f.status === "Klärung erforderlich" || f.status === "Antwort erhalten") && frageFuer !== f.id && (
+                  {/* 04.09.2026 — LE BOUTON QUI NE COÛTAIT AUCUNE PORTE.
+                      `geklaert` (klaerung.js) n'a jamais eu de garde de statut :
+                      elle accepte un cas dont la question est partie. L'écran,
+                      lui, ne l'offrait que sur deux statuts — une question sans
+                      réponse enfermait donc le cas dans l'attente, alors que le
+                      Lohn s'était éclairci par ailleurs (un appel, un mail). On
+                      ouvre le troisième statut : aucune ligne de dépôt. */}
+                  {(f.status === "Klärung erforderlich" || f.status === "Antwort erhalten"
+                    || f.status === "Frage gesendet") && frageFuer !== f.id && (
                     entschFuer === f.id
                       ? <>
                           <textarea className="inp" rows={2} style={{ flex: 1, minWidth: 220 }} value={entschTxt}
@@ -188,6 +213,43 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                       } catch (e) { toast && toast(tt(e.message), "err"); }
                     }}>💶 {tt("für Lohn freigeben")}</button>}
                 </div>}
+
+              {/* ============================================================
+                  04.09.2026 — LE DERNIER MOT SE REPREND.
+                  « für Lohn freigegeben » débloque la clôture du mois entier
+                  (klaerung.js#offeneFaelleImMonat). Posé sur le mauvais cas, il
+                  n'avait aucune porte de retour : le bloc d'actions ci-dessus
+                  disparaît, et les deux autres portes refusent un cas libéré.
+                  Même geste qu'au Monatsabschluss : motif obligatoire, rôle de
+                  la matrice, refus si le mois est déjà photographié.
+                  ============================================================ */}
+              {f.status === "für Lohn freigegeben" && darfZuruecknehmen &&
+                <div className="rowbtns no-print" style={{ marginTop: 6, flexWrap: "wrap", gap: 6 }}>
+                  {zurueckFuer !== f.id
+                    ? <button className="linkbtn" onClick={() => { setZurueckFuer(f.id); setZurueckTxt(""); }}>
+                        ↩ {tt("Entscheidung zurücknehmen")}</button>
+                    : <>
+                        <input className="inp" style={{ flex: 1, minWidth: 220 }} value={zurueckTxt}
+                          placeholder={tt("Grund (Pflicht)")}
+                          onChange={(e) => setZurueckTxt(e.target.value)} />
+                        <button className="btn-mini" disabled={!zurueckTxt.trim()} onClick={async () => {
+                          try {
+                            await lohnKlaerungRepository.freigabeZuruecknehmen(
+                              f.id, zurueckTxt, akteur, drole || null, schreibRechte);
+                            setZurueckFuer(null); setZurueckTxt("");
+                            toast && toast(tt("Entscheidung zurückgenommen"));
+                          } catch (e) { toast && toast(tt(e.message), "err"); }
+                        }}>{tt("Zurücknehmen")}</button>
+                        <button className="linkbtn" onClick={() => setZurueckFuer(null)}>{tt("Abbrechen")}</button>
+                      </>}
+                  {f.freigabeZurueckGrund &&
+                    <span className="fns">↩ {f.freigabeZurueckVon} · „{f.freigabeZurueckGrund}“</span>}
+                </div>}
+              {/* La reprise reste LISIBLE une fois le cas re-libéré : sans cette
+                  ligne, un cas repris puis libéré à nouveau ne montrait plus
+                  qu'il avait été repris — la carte redevenait muette. */}
+              {f.status !== "für Lohn freigegeben" && f.freigabeZurueckGrund &&
+                <div className="fns">↩ {f.freigabeZurueckVon} · „{f.freigabeZurueckGrund}“</div>}
             </div>))}
         </div>
       </section>

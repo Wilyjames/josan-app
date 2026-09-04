@@ -117,6 +117,51 @@ est affectée au Revier qui la reprend, avec sa condition de sortie
 recopiée verbatim. Une fin ouverte sans preneur met le registre en
 rouge.
 
+<!-- 04.09.2026 · ronde 6 · garde-g8 · POURQUOI LA V10 N'AVAIT PAS VU CELA.
+     G1, G4, G6 et G7 énumèrent toutes une DETTE ÉCRITE — des tests, des
+     entrées de Wortlaut, des défauts, des fins ouvertes — et demandent qui
+     la reprend. Aucune ne regarde le CODE. Une fonction d'écriture que
+     personne ne peut déclencher n'est ni un défaut (rien ne casse), ni une
+     fin ouverte (rien n'a été promis), ni une entrée de Wortlaut : elle
+     traverse les sept gardes sans être vue. L'audit du 04.09
+     (docs/AUTOPILOT/SZENARIEN-100-BILDSCHIRME.md) l'a mesuré : 86 fonctions
+     programmées sans écran, « le trou n'est pas dans les vues — il est dans
+     les portes ». -->
+G8, un écran par porte, ajouté le 04.09.2026 : chaque méthode d'ÉCRITURE
+d'un repository de `src/modules/*/repository.js`, et chaque porte
+d'écriture de `src/lib` (backup, roles, baustelleCascade, files), doit
+avoir au moins UN APPELANT D'ÉCRAN — un composant `.jsx`, `App.jsx`, ou
+un `.js` que l'écran importe (hooks, befehle, saat) — sinon ROUGE,
+nommée. Le scanner est `scripts/v10/gardes/g8-bildschirm-je-tuer.mjs` :
+un script PUR (il lit le dépôt, il n'écrit rien — leçon K-1750), branché
+dans `vollstaendigkeit.mjs` comme G6/G7, avec son banc
+`src/__tests__/v10.g8-bildschirm-je-tuer.test.js` (fixtures ET dépôt
+réel). La tolérance des portes INTERNES se déclare dans
+`docs/AUTOPILOT/V10/G8-BEKANNT.json`, chacune avec son MOTIF ÉCRIT et,
+pour une cascade, le fichier qui l'appelle — que le scanner VÉRIFIE :
+une tolérance invérifiable est refusée et la porte redevient rouge. Et
+JAMAIS une décision terminale : un verbe qui ferme, retire, refuse ou
+remet à zéro ne se range ni dans « outil » ni dans « migration ».
+Ce que G8 ne sait pas prouver, elle ne le rougit pas : la porte dont
+aucun appelant ne consulte un droit (`darfSchreiben`, `SCHREIB_BEREICHE`)
+est JAUNE — la file d'attente des rondes suivantes, pas une accusation.
+Premier relevé du 04.09, 03 h 05, PENDANT la ronde 6 (le dépôt bouge sous
+le scanner : 253 puis 259 portes d'écriture en trois minutes, les portes
+neuves des autres constructeurs arrivant avant leurs boutons — le relevé
+est une PHOTO, jamais une liste figée, et le banc ne fige que la RÈGLE) :
+6 ROUGES —
+`antraege/sonstigeAntraegeRepository.schichtStorniert`,
+`chat/chatRepository.schichtKonvId`,
+`dateien/dateienRepository.statusEntfernen`,
+`fahrgemeinschaft/fahrgemeinschaftRepository.aendern`,
+`fuhrpark/fuhrparkRepository.mitarbeiterEntfernt`,
+`unterkunft/unterkunftZahlungRepository.loeschen` — et 148 JAUNES. Trois
+minutes plus tard s'y ajoutaient `notifications.statusKorrigieren`,
+`notifications.markUngelesen` et `notifications.quittungZuruecknehmen`,
+portes nées dans la même ronde et pas encore boutonnées : c'est
+exactement le travail que G8 est faite pour rendre visible avant qu'il
+ne dorme six mois.
+
 
 ## 1bis. LA LOI ANTI-SIMPLIFICATION
 

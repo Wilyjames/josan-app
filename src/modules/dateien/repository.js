@@ -256,6 +256,27 @@ const _dateienRepositoryRoh = {
       akteur: clean(wer) || null, ref: fotoId,
       vorher: `${weg.name || "Foto"} · ${weg.von || "—"}`, nachher: null,
       details: { baustelleKey, fileId: weg.fileId || null, name: weg.name || "", ts: weg.ts || null } });
+    // ------------------------------------------------------------
+    //  04.09.2026 — LA PORTE ÉCRITE QUE PERSONNE N'APPELAIT.
+    //  Audit SZENARIEN, « fonctions sans écran » (`statusEntfernen`,
+    //  repository.js:125) : ZÉRO appelant applicatif — et son propre
+    //  commentaire, dix lignes plus haut, l'annonçait déjà : « cette porte
+    //  reste utile aux AUTRES chemins par lesquels un fichier s'en va — le
+    //  Postfach, une suppression à la pièce — qui n'avaient, eux non plus,
+    //  rien à appeler ». Le Postfach est l'un de ces chemins, et il ne
+    //  l'appelait pas.
+    //  EFFET MESURÉ : le 🗑 de `BaustellenPostfach.jsx` retirait la photo de
+    //  `state:baustellenfotos` et LAISSAIT « bearbeitet · Julia Frank » dans
+    //  `state:dateien_status` — un suivi de traitement qui survit à la pièce
+    //  qu'il suit, comptée par le badge du Datencenter, pour un fichier que
+    //  plus personne ne peut ouvrir. On appelle l'adresse déjà écrite, avec
+    //  les deux formes qui circulent (l'id nu et le `foto:<id>` que
+    //  `statusEntfernen` déduit lui-même). Best-effort : l'overlay est un
+    //  sidecar, il ne fait pas échouer un retrait déjà vrai.
+    // ------------------------------------------------------------
+    try { await this.statusEntfernen([fotoId, weg.fileId].filter(Boolean),
+      { wer, grund: "Foto aus dem Baustellen-Postfach entfernt" }); }
+    catch (err) { console.warn("[dateien] Status der entfernten Foto", err); }
     return neu;
   },
 };

@@ -21,6 +21,10 @@ const BEWEGUNG_LABEL = {
   tankbeleg_differenz: "Tankbeleg-Differenz",
   aufrechnung: "Aufrechnung",
   lohnabzug: "Lohnabzug",
+  // 04.09.2026 — la contre-écriture d'une retenue reprise. Sans son nom, la
+  // ligne s'affichait en clé brute (`lohnabzug_storno`) sur le compte du
+  // Mitarbeiter, dans les six langues à la fois.
+  lohnabzug_storno: "Storno",
   korrektur: "Korrektur",
   auszahlung: "Auszahlung",
 };
@@ -300,12 +304,25 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
       </div>
       {/* Wortlaut 25.07 (24) : la coupure sur salaire ne doit pas tomber sans
           prévenir. Elle s'annonce ici, puis se confirme ici. */}
-      {(lohnabzuege || []).filter((l) => l.status !== "abgelehnt").map((l) => (
+      {/* 04.09.2026 — « un refus qu'on cache au salarié n'est pas un refus,
+          c'est un secret » (audit, rang 1). Le filtre `status !== "abgelehnt"`
+          effaçait de SON écran l'issue d'une coupure annoncée sur SON salaire :
+          l'app lui avait écrit « die Lohnbuchhaltung prüft; du wirst
+          informiert », puis se taisait. Les quatre issues se lisent maintenant
+          ici — proposée, retenue, refusée, et STORNIERT (la retenue reprise). */}
+      {(lohnabzuege || []).map((l) => (
         <div key={l.id} className={"kf-abzug " + (l.status === "bestaetigt" ? "ok" : "warn")}>
           {l.status === "bestaetigt"
             ? <>✓ <b>{euro(l.betrag)}</b> {tt("wurden mit deinem Lohn verrechnet")} ({l.monat})
               {l.bestaetigtVon ? <span className="kf-bew-n"> — {tt("bestätigt von")} {l.bestaetigtVon}</span> : null}
               {l.bestaetigtAm ? <span className="kf-bew-d"> {tsLabel(l.bestaetigtAm)}</span> : null}</>
+            : l.status === "abgelehnt"
+            ? <>✕ <b>{euro(l.betrag)}</b> — {tt("Ablehnungsgrund")}: {l.abgelehntGrund || l.grund}
+              {l.bestaetigtAm ? <span className="kf-bew-d"> {tsLabel(l.bestaetigtAm)}</span> : null}</>
+            : l.status === "storniert"
+            ? <>↩ <b>{euro(l.betrag)}</b> — {tt("Storno")}: {l.stornoGrund || l.grund}
+              {l.storniertVon ? <span className="kf-bew-n"> — {l.storniertVon}</span> : null}
+              {l.storniertAm ? <span className="kf-bew-d"> {tsLabel(l.storniertAm)}</span> : null}</>
             : <>⏳ <b>{euro(l.betrag)}</b> {tt("sollen mit deinem Lohn verrechnet werden")} ({l.monat}) — {tt("die Lohnbuchhaltung prüft noch.")}
               {l.grund ? <span className="kf-bew-n"> {l.grund}</span> : null}</>}
         </div>

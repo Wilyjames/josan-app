@@ -56,3 +56,51 @@ export function pixelWort({ approuver = false, gelOk = false, pixelsIdentiques =
   if (pixelsIdentiques === null) return "SANS_REFERENCE";
   return pixelsIdentiques ? "IDENTIQUES" : "ECART";
 }
+
+// ============================================================
+//  04.09.2026 (correcteur d'instrument, 03h) — K-1857 · UNE APPROBATION
+//  NE SE JUGE PAS CONTRE LA REFERENCE QU'ELLE REMPLACE.
+//
+//  MESURE A LA COMMANDE, ET C'EST ELLE QUI FONDE CETTE FONCTION :
+//  `node scripts/v10/oeil/oeil.mjs --serveur --referenz` du 04.09
+//  00:56:11Z a POSE ses trois references (manifeste ecrit, approuve_le
+//  2026-09-04T00:56:11.654Z, empreintes 1b0c8ff1d77abbef / 88c92bc75e6e1efa
+//  / f461ccc631556c4c) — et a rendu ROUGE, exit 1, sur les trois cellules,
+//  avec `L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:REFERENCE_POSEE`.
+//
+//  LA CAUSE, LUE DANS L'EXPRESSION ELLE-MEME : le terme des pixels valait
+//  `gelOk && pixelsIdentiques === false`, et `pixelsIdentiques` se calcule
+//  toujours contre le manifeste ANCIEN. Or approuver, c'est precisement
+//  declarer que l'image a change et que ce changement est voulu : le seul
+//  lauf qui remplace la reference etait donc le seul a ne PAS pouvoir
+//  passer au vert. `pixelWort` avait deja tire la lecon de son cote (il
+//  rend « REFERENCE_POSEE » et jamais « ECART » sous `approuver`) ; le
+//  VERDICT, lui, comparait encore. Deux moities de la meme regle, dont
+//  une seule avait ete reparee.
+//
+//  CE QUE CE ROUGE COUTAIT, ET POURQUOI CE N'ETAIT PAS COSMETIQUE : le
+//  geste de cloture que K-1857 prescrit — approuver, puis prouver le vert
+//  — rendait exit 1. Un couloir qui lit l'exit code de son approbation
+//  conclut a un echec, et la seule sortie « verte » consistait a ne pas
+//  approuver du tout : le defaut se defendait lui-meme.
+//
+//  CE QUI RESTE ROUGE SOUS `approuver`, ET DOIT LE RESTER : une loi
+//  cassee (une regression n'entre pas dans un referentiel par la porte de
+//  l'approbation), et un gel manque — n426 : approuver une capture non
+//  gelee graverait le POSTER dans le referentiel, et c'est le seul geste
+//  ou l'erreur serait definitive.
+// ============================================================
+
+const LOIS = ["L1", "L2", "L3", "L4", "L5", "L6"];
+
+/** LE VERDICT D'UNE CELLULE. Pur, et joue par un banc — la lecon de
+ *  K-1778 : une regle recopiee dans oeil.mjs est une regle sans garde.
+ *  @returns {boolean} vrai si la cellule est ROUGE. */
+export function zelleRot({ approuver = false, gelOk = false, pixelsIdentiques = null, verdicts = {} } = {}) {
+  // Les six lois valent dans TOUS les cas, approbation comprise.
+  if (LOIS.some((k) => !verdicts[k])) return true;
+  // Approuver : on ne compare pas, on remplace. Seul le gel peut refuser.
+  if (approuver) return !gelOk;
+  // Mesurer : le mot « ECART » ne se prononce que si le gel a tenu (n426).
+  return gelOk && pixelsIdentiques === false;
+}

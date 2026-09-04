@@ -168,8 +168,20 @@ describe("A13 · la trace — qui a depose, qui a classe, qui a supprime", () =>
     const akteure = derDatei(log, "foto-f7").map((e) => e.akteur);
     expect(akteure).toEqual(["Daniel Hebinger", "Daniel Hebinger", "Sarah Kim"]);
     // le classement (le statut) porte le sien, sur sa propre reference
+    //
+    // 04.09.2026 — UNE LIGNE DE PLUS, ET C'EST LA REPARATION QUI L'AJOUTE.
+    // `fotoLoeschen` appelle desormais `statusEntfernen` (audit SZENARIEN :
+    // la porte etait ecrite et n'avait AUCUN appelant — le 🗑 du Postfach
+    // laissait « bearbeitet · Julia Frank » sur une photo qui n'existe plus).
+    // Le retrait du suivi est donc trace, ici, sur la meme reference que le
+    // classement. Ce banc dit « les gestes du dossier NOMMENT leur auteur » :
+    // le geste neuf le nomme aussi — c'est Sarah Kim, celle qui a supprime.
+    // On etend la mesure, on ne desarme pas l'assertion.
     const st = derDatei(log, "foto:foto-f7");
-    expect(st.map((e) => [e.aktion, e.akteur])).toEqual([["datei_status_bearbeitet", "Julia Frank"]]);
+    expect(st.map((e) => [e.aktion, e.akteur])).toEqual([
+      ["datei_status_bearbeitet", "Julia Frank"],
+      ["datei_status_entfernt", "Sarah Kim"],
+    ]);
   });
 
   it("A13 · un ROLE n'est jamais deguise en personne (n°159) — il rejoint sa colonne", async () => {

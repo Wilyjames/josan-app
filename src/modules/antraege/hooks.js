@@ -38,6 +38,10 @@ export function useSonstigeAntraege() {
       // l'inscription au plan par l'Einsatzleitung.
       tauschKollegeAntwort: aktion((a) => sonstigeAntraegeRepository.tauschKollegeAntwort(a)),
       tauschUmsetzen: aktion((a) => sonstigeAntraegeRepository.tauschUmsetzen(a)),
+      // 04.09.2026 — les portes de RETOUR : reprendre une décision accordée,
+      // et annuler une coupe de Vorschuss déjà écrite sur la paie.
+      genehmigungZuruecknehmen: aktion((a) => sonstigeAntraegeRepository.genehmigungZuruecknehmen(a)),
+      abzugStornieren: aktion((a) => sonstigeAntraegeRepository.abzugStornieren(a)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q.data, q.isLoading]);

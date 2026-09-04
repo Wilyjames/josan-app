@@ -9,4 +9,6 @@ export { chatRepository, chatBackend, seedeDemoChat, CHAT_KONV_KEY, chatQK } fro
 export {
   maSchichten, schichtTeam, schichtKonvId, direktKonvId,
   baueChatNachricht, sortNachrichten, chatBilanz, partnerAus,
+  // 04.09.2026 — R6 : la fenetre des 30 minutes, en pur.
+  darfBearbeiten, nachrichtAlterMin, BEARBEITEN_FENSTER_MIN,
 } from "./logic.js";

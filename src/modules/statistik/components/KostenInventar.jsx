@@ -19,6 +19,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { C } from "../../../styles.js";
+import { darfSchreiben } from "../../../lib/roles.js";
 // La table des libellés vit dans son fichier (Fast Refresh + testabilité).
 import { KAT_LABEL } from "../kostenKategorien.js";
 import {
@@ -29,15 +30,23 @@ import {
 
 const katLabel = (k) => KAT_LABEL[k] || k;
 
-function Zeile({ z, setzen, zuruecksetzen, toast }) {
+function Zeile({ z, setzen, zuruecksetzen, toast, akteur, drole, darf = true, monat = null }) {
   const [busy, setBusy] = useState(false);
   const meta = wirkungMeta(z.wirkung);
 
+  // 04.09.2026 (audit §6.6, ligne « Kostenmodell d'une catégorie ») — CE
+  // PANNEAU DÉPLAÇAIT DES MILLIERS D'EUROS SANS DIRE QUI. Deux défauts, un
+  // seul geste : (1) `KostenInventar` était rendu sans `drole` → aucune garde,
+  // le sélecteur était ouvert à tout profil qui atteignait l'écran ;
+  // (2) l'appel ne portait pas `akteur` → `logEreignis({akteur: undefined})`,
+  // contre la doctrine que la porte cite elle-même trois lignes plus haut.
+  // Les deux champs voyagent maintenant avec le geste, plus le mois affiché,
+  // qui laisse le verrou du Monatsabschluss refuser.
   const aendern = async (wirkung) => {
     if (wirkung === z.wirkung) return;
     setBusy(true);
     try {
-      await setzen({ kategorie: z.kategorie, wirkung });
+      await setzen({ kategorie: z.kategorie, wirkung, akteur, drole, monat });
       toast && toast(`✓ ${katLabel(z.kategorie)} — ${tt(wirkungMeta(wirkung).label)}`);
     } catch (e) { toast && toast(e.message, "err"); }
     setBusy(false);
@@ -54,7 +63,7 @@ function Zeile({ z, setzen, zuruecksetzen, toast }) {
         </span>
       </div>
 
-      <select className="inp ki-wahl" value={z.wirkung} disabled={busy}
+      <select className="inp ki-wahl" value={z.wirkung} disabled={busy || !darf}
         onChange={(e) => aendern(e.target.value)}>
         {KOSTEN_WIRKUNG.map((w) => (
           <option key={w} value={w}>{wirkungMeta(w).ic} {tt(wirkungMeta(w).label)}</option>
@@ -62,12 +71,12 @@ function Zeile({ z, setzen, zuruecksetzen, toast }) {
       </select>
 
       <div className="ki-status">
-        {!z.istStandard && (
+        {!z.istStandard && darf && (
           <button className="linkbtn" disabled={busy}
             title={`${tt("Standard")}: ${tt(wirkungMeta(KOSTENMODELL_STANDARD[z.kategorie] || "pauschal_tage").label)}`}
             onClick={async () => {
               setBusy(true);
-              try { await zuruecksetzen({ kategorie: z.kategorie }); toast && toast(tt("Auf Standard zurückgesetzt")); }
+              try { await zuruecksetzen({ kategorie: z.kategorie, akteur, drole, monat }); toast && toast(tt("Auf Standard zurückgesetzt")); }
               catch (e) { toast && toast(e.message, "err"); }
               setBusy(false);
             }}>↺ {tt("Standard")}</button>
@@ -87,7 +96,13 @@ function Zeile({ z, setzen, zuruecksetzen, toast }) {
   );
 }
 
-export default function KostenInventar({ st, toast, periode = null, ankerIso = null, satzBasis = null }) {
+export default function KostenInventar({ st, toast, periode = null, ankerIso = null, satzBasis = null,
+  drole = "statistiker", akteur = null }) {
+  const darf = darfSchreiben("kosten", drole);
+  // Le mois AFFICHÉ : quand la vue est posée sur un mois clos, le réglage se
+  // refuse à la porte au lieu de rejouer une paie déjà versée.
+  const monat = periode === "monat"
+    ? String(periodenKey(ankerIso || new Date(), "monat")).slice(0, 7) : null;
   // n°85 : mêmes euros que la Rentabilität — récurrences dépliées, taux valués
   // sur la même base. Un inventaire qui compte moins que le moteur ment sur ce
   // qu'il promet de montrer.
@@ -122,6 +137,7 @@ export default function KostenInventar({ st, toast, periode = null, ankerIso = n
         </div>
         {inv.map((z) => (
           <Zeile key={z.kategorie} z={z} toast={toast}
+            akteur={akteur} drole={drole} darf={darf} monat={monat}
             setzen={st.kostenmodellSetzen} zuruecksetzen={st.kostenmodellZuruecksetzen} />
         ))}
         <div className="hint" style={{ marginTop: 10 }}>

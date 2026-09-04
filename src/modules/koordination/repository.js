@@ -43,14 +43,18 @@ import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
-import { todoFehler, zielFehler, berichtFehler, TODO_STATUS, ZIEL_STATUS } from "./logic.js";
+import { todoFehler, zielFehler, berichtFehler, TODO_STATUS, ZIEL_STATUS,
+  // 04.09.2026 - R6 : qui defait quoi (« le decideur ou plus haut »).
+  darfOrganisationZuruecknehmen, darfPruefungAufheben } from "./logic.js";
 // 03.09.2026 — Renvoi #13 : `verlaufAkteur()` rejoint les imports. C'est la
 // MÊME source de personne que `logEreignis` consulte en dernier recours
 // (n°159) : la cloche et le journal nomment donc le même auteur, ou personne.
 import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { aufgabeZugewiesenNotif, organisationVorgeschlagenNotif, organisationAkzeptiertNotif,
-  aufgabeGeloeschtNotif } from "../notifications/ereignisse.js";
+  aufgabeGeloeschtNotif,
+  // 04.09.2026 - R6 : le porteur apprend que l acceptation est reprise.
+  organisationZurueckgezogenNotif } from "../notifications/ereignisse.js";
 
 // Envoi de notification best-effort : ne casse jamais l'écriture du todo.
 async function melde(payload) {
@@ -260,6 +264,102 @@ const kv = {
     if (neu.zugewiesenVon)
       await melde(organisationVorgeschlagenNotif(neu.zugewiesenVon,
         { titel: neu.titel, besitzerRolle: neu.besitzerRolle, organisationDeadline: neu.organisationDeadline }));
+    return neu;
+  },
+
+  // ------------------------------------------------------------
+  //  04.09.2026 — R6 · LE MESSAGE D'ERREUR DÉSIGNAIT UNE PORTE INEXISTANTE.
+  //  (audit ENTSCHEIDUNGEN-OHNE-RUECKWEG l.168 et l.288 : « Organisation
+  //  akzeptiée · IRRÉVERSIBLE — le code PROMET le geste manquant : `:225`
+  //  lève "Organisation bereits akzeptiert — erst zurückziehen" alors
+  //  qu'AUCUN `zurückziehen` n'existe. Doctrine `:219-223` (Q34) : "on REFUSE
+  //  une re-proposition… tant qu'elle n'est pas retirée explicitement" — LA
+  //  SECONDE MOITIÉ N'A JAMAIS ÉTÉ CONSTRUITE. » Recommandation, mot pour
+  //  mot : `todoOrganisationZurueckziehen({id, wer, grund})`.)
+  //
+  //  La doctrine Q34 est JUSTE et ne bouge pas : l'acceptation du demandeur
+  //  n'est pas au porteur de l'effacer par une re-proposition silencieuse.
+  //  Ce qui manquait, c'est le geste EXPLICITE que cette doctrine annonçait —
+  //  et sans lui, une Frist acceptée par erreur engageait le porteur pour
+  //  toujours devant son demandeur.
+  //
+  //  QUI ? Le demandeur (`zugewiesenVon`) — celui-là même qui a accepté ;
+  //  et au-dessus de lui, la Geschäftsführung et l'Administrateur, parce que
+  //  la règle du 04.09 dit « le décideur OU PLUS HAUT ». Le porteur, lui, ne
+  //  retire pas l'acceptation d'un autre : ce serait rouvrir le tort que Q34
+  //  a fermé.
+  //  MOTIF OBLIGATOIRE, ancien → nouveau au Verlauf, ET LA CLOCHE AU PORTEUR :
+  //  il y a ici un demandeur en face — celui qui avait reçu la promesse que
+  //  l'on retire (audit l.1361 : la cloche part déjà dans l'autre sens).
+  async todoOrganisationZurueckziehen({ id, wer, grund }) {
+    const S = norm(await sGet(KOORD_KEY, null));
+    const t = S.todos.find((x) => x.id === id);
+    if (!t) throw new Error("Aufgabe nicht gefunden");
+    if (t.organisationStatus !== "akzeptiert")
+      throw new Error("Organisation ist nicht akzeptiert");
+    if (!clean(grund)) throw new Error("Ohne Begründung ist keine Korrektur möglich");
+    if (!darfOrganisationZuruecknehmen(t, wer))
+      throw new Error("Keine Berechtigung für diese Korrektur");
+    const neu = { ...t, organisationStatus: "vorgeschlagen",
+      organisationAkzeptiertAm: null, updatedAt: jetzt() };
+    await sSet(KOORD_KEY, { ...S, todos: S.todos.map((x) => x.id === id ? neu : x) });
+    await spure({ aktion: "aufgabe_organisation_zurueckgezogen", akteur: wer || null,
+      ref: id, vorher: "akzeptiert", nachher: "vorgeschlagen", grund: clean(grund),
+      details: { titel: t.titel || null, besitzerRolle: t.besitzerRolle || null,
+        zugewiesenVon: t.zugewiesenVon || null,
+        organisationDeadline: t.organisationDeadline || null,
+        akzeptiertAm: t.organisationAkzeptiertAm || null } });
+    // Le porteur avait reçu une promesse tenue pour acquise : il apprend
+    // qu'elle est reprise, sinon il continue d'organiser contre une Frist qui
+    // n'engage plus personne.
+    if (neu.besitzerRolle)
+      await melde(organisationZurueckgezogenNotif(neu.besitzerRolle,
+        { titel: neu.titel, organisationDeadline: neu.organisationDeadline, grund: clean(grund) }));
+    return neu;
+  },
+
+  // ------------------------------------------------------------
+  //  04.09.2026 — R6 · LA PRÜFUNG SE DÉFAIT SANS EFFACER SON PRÜFER.
+  //  (audit l.169 et l.285 : « Aufgabe `geprueft` (Endabnahme) · AUCUN retour
+  //  pour le validateur — les cinq gardes de TeamleiterBereich.jsx:272-286
+  //  excluent toutes `geprueft` ; il ne reste que le 🗑 · RÉVISABLE SANS
+  //  ÉCRAN ». Et l'effet de bord nommé au même endroit : « le PORTEUR peut la
+  //  défaire (TodoEcke.jsx:277, :279 n'excluent pas `geprueft`) SANS QUE
+  //  `geprueftVon`/`geprueftAm` SOIENT EFFACÉS → le chip 🔎 prüfer continue
+  //  d'affirmer une Endabnahme sur une tâche redevenue `in_arbeit` ».)
+  //
+  //  DEUX TORTS, DEUX RÉPARATIONS DISTINCTES :
+  //   ① le validateur récupère son geste de retour, motivé et tracé ;
+  //   ② la marque `geprueft*` cesse d'affirmer une Endabnahme qui n'existe
+  //     plus. Elle n'est PAS effacée pour autant — elle est ARCHIVÉE dans
+  //     `pruefungVerlauf` : quelqu'un A validé ce jour-là, c'est un fait daté,
+  //     et l'effacer serait la faute que `loeschen` d'anschlaege refuse déjà
+  //     (« les signatures survivent : elles datent un fait »). L'écran cesse
+  //     d'affirmer ; le journal continue de savoir.
+  // ------------------------------------------------------------
+  async todoPruefungAufheben({ id, wer, grund, status = "erledigt" }) {
+    const S = norm(await sGet(KOORD_KEY, null));
+    const t = S.todos.find((x) => x.id === id);
+    if (!t) throw new Error("Aufgabe nicht gefunden");
+    if (t.status !== "geprueft") throw new Error("Aufgabe ist nicht geprüft");
+    if (!TODO_STATUS.includes(status) || status === "geprueft")
+      throw new Error("Unbekannter Status");
+    if (!clean(grund)) throw new Error("Ohne Begründung ist keine Korrektur möglich");
+    if (!darfPruefungAufheben(t, wer))
+      throw new Error("Keine Berechtigung für diese Korrektur");
+    const eintrag = { von: "geprueft", nach: status, wer: wer || null, ts: jetzt() };
+    const neu = { ...t, status, updatedAt: jetzt(),
+      statusVerlauf: [...(t.statusVerlauf || []), eintrag],
+      // ② la marque cesse d'affirmer — elle n'est pas effacée, elle est datée.
+      geprueftVon: null, geprueftAm: null,
+      pruefungVerlauf: [...(t.pruefungVerlauf || []),
+        { von: t.geprueftVon || null, am: t.geprueftAm || null,
+          aufgehobenVon: wer || null, aufgehobenAm: jetzt(), grund: clean(grund) }] };
+    await sSet(KOORD_KEY, { ...S, todos: S.todos.map((x) => x.id === id ? neu : x) });
+    await spure({ aktion: "aufgabe_pruefung_aufgehoben", akteur: wer || null,
+      ref: id, vorher: "geprueft", nachher: status, grund: clean(grund),
+      details: { titel: t.titel || null, besitzerRolle: t.besitzerRolle || null,
+        geprueftVon: t.geprueftVon || null, geprueftAm: t.geprueftAm || null } });
     return neu;
   },
 
@@ -538,6 +638,9 @@ const _koordinationRepositoryRoh = {
   async todoStatus(a) { return kv.todoStatus(a); },
   async todoOrganisation(a) { return kv.todoOrganisation(a); },
   async todoOrganisationAkzeptieren(a) { return kv.todoOrganisationAkzeptieren(a); },
+  // 04.09.2026 — R6 : la seconde moitié de la doctrine Q34, enfin construite.
+  async todoOrganisationZurueckziehen(a) { return kv.todoOrganisationZurueckziehen(a); },
+  async todoPruefungAufheben(a) { return kv.todoPruefungAufheben(a); },
   async todoNachricht(a) { return kv.todoNachricht(a); },
   async todoLoeschen(id) { return kv.todoLoeschen(id); },
   async zielSpeichern(a) { return kv.zielSpeichern(a); },

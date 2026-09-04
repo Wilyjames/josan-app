@@ -22,6 +22,11 @@ import { grundLabel, boxKey, kaestenDerWoche } from "./management.js";
 import { demoPreviewDataUrl } from "../../lib/files.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { ttFor } from "../../i18n.js";
+// 04.09.2026 — reprendre une décision LN : le profil qui l'a le droit, et le
+// mois qui refuse. `abschluss/repository.js` n'importe rien de `ln/` : pas de
+// cycle (il ne connaît que `abschluss/logic.js`, qui lit `ln/logic.js` seul).
+import { DROLE_LABEL } from "../../lib/roles.js";
+import { abschlussRepository } from "../abschluss/repository.js";
 
 export { EVENTLOG_KEY }; // Verlauf global (§2.9 → lib/verlauf.js, Bloc 1.2)
 export const TANKBELEG_ZUORDNUNG_KEY = "state:tankbelegzuordnung"; // Beleg → Baustellenkasten (+ note)
@@ -96,6 +101,37 @@ async function rpcZeitraumManuell({ lnId, baustelleId, von, bis }) {
 }
 
 // ============================================================
+//  04.09.2026 — LE RÔLE ET LE MOIS D'UNE REPRISE DE DÉCISION LN.
+//  Voir le bloc de `akzeptanzZuruecknehmen` ci-dessous : le domaine « ln »
+//  n'existe pas encore dans `SCHREIB_BEREICHE` et `src/lib/roles.js` n'est pas
+//  de cette session. La liste STANDARD est celle que l'audit nomme, et la
+//  surcharge `schreibRechte.ln` est déjà lue — master n'en sort jamais
+//  (garde-fou de `roles.js` : « l'Administrator n'est JAMAIS retirable »).
+// ============================================================
+export const LN_ENTSCHEIDER_STANDARD = ["master", "chefin", "lnb"];
+export const lnEntscheider = (schreibRechte) => {
+  const roh = schreibRechte && schreibRechte.ln;
+  return Array.isArray(roh) && roh.length
+    ? [...new Set(["master", ...roh.filter((r) => typeof r === "string" && r)])]
+    : [...LN_ENTSCHEIDER_STANDARD];
+};
+const lnRolleFehler = (rolle, schreibRechte) => (!rolle
+  ? ttFor("de", "Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt")
+  : !lnEntscheider(schreibRechte).includes(rolle)
+  ? `${ttFor("de", "Nur")} ${lnEntscheider(schreibRechte).map((r) => DROLE_LABEL[r] || r).join(", ")} ${ttFor("de", "dürfen diese Entscheidung zurücknehmen")}`
+  : null);
+
+// Le verrou du mois clos — la MÊME question que partout ailleurs
+// (`abschlussRepository.istGeschlossen`), posée avant de rouvrir un document
+// sur lequel une facture s'est peut-être déjà appuyée.
+const lnMonatVerriegelt = async (monat) => {
+  const m = String(monat || "").trim();
+  if (!m) return null;
+  const zu = await abschlussRepository.istGeschlossen(m);
+  return zu ? `${ttFor("de", "Der Monat")} ${m} ${ttFor("de", "ist geschlossen.")} ${ttFor("de", "Monat wieder öffnen")}` : null;
+};
+
+// ============================================================
 //  Façade LN-Management
 // ============================================================
 const _lnManagementRepositoryRoh = {
@@ -116,6 +152,68 @@ const _lnManagementRepositoryRoh = {
     const ln = await setRec(key, neuRec);
     await logEreignis({ aktion: "ln_akzeptiert", akteur, ref: key, details: { baustelle, wer } });
     return { ln, rec: neuRec };
+  },
+
+  // ============================================================
+  //  04.09.2026 — WILFRID TRANCHE : UN LN ACCEPTÉ S'INVALIDE.
+  //
+  //  CE QUI ÉTAIT MESURÉ (audit ENTSCHEIDUNGEN-OHNE-RUECKWEG, ligne 92) :
+  //  `akzeptieren` (juste au-dessus) écrit `st:"geprueft"` — le document est
+  //  validé, le haken tombe sur la Baustelle, le chantier devient facturable.
+  //  La seule reprise vivait DANS LE LEGACY (`App.jsx:6960-6963`, un `<select>`
+  //  de `LN_STATI` sans motif, sans trace, sans rôle) : dans le module que le
+  //  LN-Management utilise vraiment, la carte acceptée ne portait plus qu'une
+  //  chip. Un LN accepté sur la mauvaise Baustelle, ou accepté avant qu'on
+  //  s'aperçoive qu'il manquait une page, restait « geprueft » pour toujours —
+  //  et une facture partait dessus.
+  //
+  //  LA REPRISE REMET LE LN « À PRÜFEN » (`hochgeladen` → lnStatus
+  //  « eingereicht ») : le fichier reste, le Sakra n'est pas accusé, le
+  //  LN-Manager reprend son examen. Rien n'est effacé — `akzeptanzZurueck`
+  //  garde qui avait accepté, quand, et pourquoi on est revenu dessus.
+  //
+  //  LE RÔLE. Le domaine « ln » n'existe pas dans `SCHREIB_BEREICHE`
+  //  (src/lib/roles.js n'appartient pas à cette session) : la liste ci-dessous
+  //  est celle que l'audit nomme pour cette décision — master, chefin, lnb —
+  //  et elle LIT DÉJÀ la surcharge `schreibRechte.ln`. Le jour où le domaine
+  //  entre dans la matrice, cette porte le suit sans être retouchée.
+  // ============================================================
+  async akzeptanzZuruecknehmen({ key, rec, grund, akteur, rolle = null, schreibRechte = null,
+    monat = null, baustelle, wer, maId = null, sprache = "de" }) {
+    const rf = lnRolleFehler(rolle, schreibRechte);
+    if (rf) throw new Error(rf);
+    if (!grund || !String(grund).trim()) throw new Error(ttFor("de", "Grund ist Pflicht"));
+    if (!key) throw new Error("LN nicht gefunden");
+    const ln = await sGet(LN_KEY, {});
+    const alt = rec || ln[key] || null;
+    if (!alt || alt.st !== "geprueft") throw new Error(ttFor("de", "Dieser LN ist nicht akzeptiert"));
+    const mv = await lnMonatVerriegelt(monat);
+    if (mv) throw new Error(mv);
+    const jetzt = new Date().toISOString();
+    const neuRec = {
+      ...alt,
+      st: "hochgeladen",
+      pruefer: undefined, pruefTs: undefined,
+      akzeptanzZurueck: { von: akteur || "LN-Management", ts: jetzt, grund: String(grund).trim(),
+        warPruefer: alt.pruefer || null, warPruefTs: alt.pruefTs || null },
+    };
+    const neuLn = await setRec(key, neuRec);
+    await logEreignis({ aktion: "ln_akzeptanz_zurueckgenommen", akteur, ref: key,
+      vorher: "akzeptiert", nachher: "eingereicht", grund: String(grund).trim(),
+      details: { baustelle, wer, warPruefer: neuRec.akzeptanzZurueck.warPruefer } });
+    // La cloche part à celui qui a déposé le LN : son document redevient à
+    // examiner, il doit pouvoir répondre. `id` déterministe (notifications/
+    // repository.js:270) — reprendre deux fois le même LN ne sonne qu'une fois.
+    try {
+      if (maId) await notificationsRepository.sende({
+        an: "ma:" + maId, typ: "ln_akzeptanz_zurueck", prioritaet: "wichtig",
+        id: `ln-akzeptanz-zurueck:${key}`,
+        titel: ttFor(sprache || "de", "Entscheidung zurückgenommen"),
+        text: `${baustelle || ""} — ${String(grund).trim()}`,
+        ziel: { tab: "antr", bereich: "ln" },
+      });
+    } catch (e) { console.warn("[ln-mgmt] notification", e); }
+    return { ln: neuLn, rec: neuRec };
   },
 
   /** Ablehnen avec motif standardisé + note libre → le Sakra est sommé de

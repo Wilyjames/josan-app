@@ -13,6 +13,7 @@ import { monthKey } from "../../../lib/dates.js";
 import { statusInfo, leitstandSortiert, routenPunkte, gegenstandslosIndex,
   genehmigteDesMonats } from "../logic.js";
 import { tuevInfo } from "../../fuhrpark/logic.js";
+import { darfSchreiben } from "../../../lib/roles.js";
 // §4.3 — le score de plausibilité, le traitement groupé et la prévision.
 import { plausibilitaet, plausiUmfeldAus, PLAUSI_WORT, gruppierbar, kraftstoffPrognose } from "../plausibilitaet.js";
 import DateiLink from "./DateiLink.jsx";
@@ -43,14 +44,24 @@ function tuevHinweis(a, fahrzeuge) {
   return `⛔ ${tt("TÜV abgelaufen")} (${datum})`;
 }
 
-function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = [], entfaellt = null }) {
+function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = [], entfaellt = null,
+  wiederOeffnen = null, korrigieren = null, darfRevidieren = false }) {
   const st = statusInfo(a.status);
   const offen = a.status === "eingereicht";
-  const [modus, setModus] = useState(null); // null | 'annehmen' | 'ablehnen'
+  // 04.09.2026 — LA CARTE TRANCHÉE N'AVAIT PLUS UN SEUL BOUTON (Wilfrid,
+  // 02 h 40). `offen` commandait TOUT le bloc d'actions : un refus, une fois
+  // posé, ne pouvait plus être ni relu ni repris, et le champ « Freigegeben »
+  // redevenait un <b> figé. La révision est offerte ici, à côté du motif du
+  // refus — là où la question se pose — et seulement au rôle habilité.
+  const revidierbar = !!darfRevidieren && (a.status === "abgelehnt" || a.status === "angenommen");
+  const [modus, setModus] = useState(null); // null | 'annehmen' | 'ablehnen' | 'revision'
   const [betrag, setBetrag] = useState(a.betragVorschlag != null ? String(a.betragVorschlag) : "");
   const [notiz, setNotiz] = useState("");
   const [grund, setGrund] = useState("");
   const [busy, setBusy] = useState(false);
+  // Le motif de la révision — Pflicht, comme celui du Monatsabschluss rouvert.
+  const [revGrund, setRevGrund] = useState("");
+  const [revBetrag, setRevBetrag] = useState(a.betragFreigegeben != null ? String(a.betragFreigegeben) : "");
   // n°139 : une Anfrage peut porter PLUSIEURS documents. Le patron est celui
   // des Belege (`LeitstandBelege:81`) : la liste si elle existe, sinon le
   // fichier unique des anciennes demandes.
@@ -89,6 +100,33 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
       toast && toast("✕ " + tt("Anfrage abgelehnt — der Mitarbeiter wurde benachrichtigt"));
       setModus(null);
     } catch (e) { toast && toast(e.message, "err"); }
+    setBusy(false);
+  };
+
+  // 04.09.2026 — rouvrir un refus : la demande retourne dans la file, avec
+  // son motif. Le magasin refuse sans droit, sans motif et sur mois clos ;
+  // l'écran dit le refus au lieu de l'avaler.
+  const tuWiederOeffnen = async () => {
+    if (!clean(revGrund)) { toast && toast(tt("Grund ist Pflicht"), "warn"); return; }
+    setBusy(true);
+    try {
+      await wiederOeffnen({ anfrageId: a.id, grund: revGrund });
+      toast && toast("↩ " + tt("Entscheidung zurücknehmen") + " — " + tt("Erledigt"));
+      setModus(null); setRevGrund("");
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+    setBusy(false);
+  };
+
+  const tuKorrigieren = async () => {
+    const b = parseFloat(String(revBetrag).replace(",", "."));
+    if (!(b >= 0)) { toast && toast(tt("Freigegebenen Betrag angeben"), "warn"); return; }
+    if (!clean(revGrund)) { toast && toast(tt("Grund ist Pflicht"), "warn"); return; }
+    setBusy(true);
+    try {
+      const r = await korrigieren({ anfrageId: a.id, betragNeu: b, grund: revGrund });
+      toast && toast("✎ " + tt("Freigegeben") + " " + euro(r && r.betragNeu != null ? r.betragNeu : b));
+      setModus(null); setRevGrund("");
+    } catch (e) { toast && toast(tt(e.message), "err"); }
     setBusy(false);
   };
 
@@ -184,6 +222,54 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
       {a.status === "abgelehnt" && a.ablehnungsgrund &&
         <div className="kf-abl">✕ {tt("Ablehnungsgrund")}: {a.ablehnungsgrund}</div>}
 
+      {/* 04.09.2026 — L'HISTOIRE DE LA CARTE. Une révision n'efface pas la
+          décision d'avant : elle s'écrit dessous, avec son auteur et son
+          motif. C'est la même règle que la photo du mois, qui survit à la
+          réouverture — sans elle, rouvrir suffirait à faire disparaître le
+          passé. */}
+      {(a.revisionen || []).map((r) => (
+        <div key={r.id} className="hint">
+          ↩ {r.betragNeu != null
+            ? <>{tt("Korrigieren")}: {r.betragAlt != null ? euro(r.betragAlt) : "—"} → {euro(r.betragNeu)}</>
+            : <>{tt("Wieder öffnen")}</>}
+          {" — "}{r.grund}{r.akteur ? " · " + r.akteur : ""} <span className="fns">{tsLabel(r.ts)}</span>
+        </div>
+      ))}
+
+      {/* 04.09.2026 — LA PORTE DE RETOUR, sur la carte TRANCHÉE. */}
+      {revidierbar && (
+        <div className="kf-lt-akt no-print">
+          {modus === null && <>
+            {a.status === "abgelehnt" && wiederOeffnen &&
+              <button className="btn-ghost sm" onClick={() => setModus("revision")}>
+                ↩ {tt("Entscheidung zurücknehmen")}</button>}
+            {a.status === "angenommen" && korrigieren &&
+              <button className="btn-ghost sm" onClick={() => setModus("revision")}>
+                ✎ {tt("Freigegeben")} — {tt("Korrigieren")}</button>}
+          </>}
+          {modus === "revision" && <div className="kf-lt-form">
+            {a.status === "angenommen" && <>
+              <label className="lbl">{tt("Freigegeben")}</label>
+              <input className="inp kf-betrag" type="number" step="0.01" min="0" inputMode="decimal"
+                value={revBetrag} placeholder={tt("Betrag €")}
+                onChange={(e) => setRevBetrag(e.target.value)} />
+            </>}
+            <label className="lbl">{tt("Grund (Pflicht)")}</label>
+            <textarea className="inp ta" rows={2} value={revGrund}
+              placeholder={tt("Begründung")}
+              onChange={(e) => setRevGrund(e.target.value)} />
+            <div className="kf-lt-akt">
+              <button className="bst-ok" disabled={busy || !clean(revGrund)}
+                title={clean(revGrund) ? "" : tt("Grund ist Pflicht")}
+                onClick={a.status === "abgelehnt" ? tuWiederOeffnen : tuKorrigieren}>
+                {a.status === "abgelehnt" ? <>↩ {tt("Wieder öffnen")}</> : <>✎ {tt("Speichern")}</>}
+              </button>
+              <button className="btn-ghost sm" disabled={busy} onClick={() => { setModus(null); setRevGrund(""); }}>{tt("Abbrechen")}</button>
+            </div>
+          </div>}
+        </div>
+      )}
+
       {offen && (
         <div className="kf-lt-akt no-print">
           {modus === null && <>
@@ -243,7 +329,12 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
   );
 }
 
-export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [] }) {
+export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], drole = null }) {
+  // 04.09.2026 — le droit se lit dans la matrice, jamais dans une liste
+  // recopiée à l'écran : c'est le domaine `kraftstoff` qui décide des
+  // Anfragen, donc c'est lui qui décide de les rouvrir. Le magasin refuse de
+  // toute façon — l'écran ne fait que ne pas promettre.
+  const darfRevidieren = darfSchreiben("kraftstoff", drole);
   const sortiert = leitstandSortiert(lt.anfragen);
   const offen = sortiert.filter((a) => a.status === "eingereicht").length;
   const offeneListe = sortiert.filter((a) => a.status === "eingereicht");
@@ -312,7 +403,9 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [] }) 
         {sortiert.map((a) => (
           <AnfrageKarte key={a.id} a={a} fahrzeuge={fahrzeuge} alleAnfragen={sortiert}
             entfaellt={entfallen.get(a.id) || null}
-            annehmen={lt.annehmen} ablehnen={lt.ablehnen} toast={toast} />
+            annehmen={lt.annehmen} ablehnen={lt.ablehnen} toast={toast}
+            wiederOeffnen={lt.anfrageWiederOeffnen} korrigieren={lt.freigabeKorrigieren}
+            darfRevidieren={darfRevidieren} />
         ))}
       </div>
       <div className="hint">{tt("Reihenfolge: älteste offene Anfrage zuerst. Beide Beträge bleiben dauerhaft gespeichert — der Vorschlag ist eine Rechenhilfe, freigegeben wird, was du einträgst.")}</div>

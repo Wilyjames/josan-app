@@ -8,6 +8,8 @@ import { fgProblemRepository } from "../repository.js";
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
+// 04.09.2026, constructeur R6 — rouvrir un cas est une ÉCRITURE.
+import { darfSchreiben } from "../../../lib/roles.js";
 
 const TYP_WORT = {
   fahrer_ausgefallen: "Fahrer ausgefallen", fahrzeug_problem: "Fahrzeug-Problem",
@@ -15,7 +17,9 @@ const TYP_WORT = {
   sonstiges: "Sonstiges",
 };
 
-export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toast, akteur }) {
+export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toast, akteur,
+  drole = "einsatzleiter" }) {
+  const darfIchSchreiben = darfSchreiben("fahrgemeinschaft", drole);
   const offen = probleme.filter((p) => p.status === "offen");
   const geklaert = probleme.filter((p) => p.status !== "offen");
   const fgVon = (id) => fahrgemeinschaften.find((f) => f.id === id);
@@ -28,6 +32,16 @@ export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toa
     try {
       await fgProblemRepository.geklaert(p.id, akteur, grund || null);
       toast && toast(tt("Geklärt ✓"));
+    } catch (e) { toast && toast(e.message, "err"); }
+  };
+
+  const wiederOeffnen = async (p) => {
+    const a = await frage({ titel: tt("Warum ist der Fall wieder offen? (Pflicht)"),
+      eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Wieder öffnen") });
+    if (!a || !a.ok || !String(a.text).trim()) return;
+    try {
+      await fgProblemRepository.wiederOeffnen(p.id, a.text, akteur);
+      toast && toast(tt("Wieder offen — die Zuständigen sind benachrichtigt"));
     } catch (e) { toast && toast(e.message, "err"); }
   };
 
@@ -50,10 +64,21 @@ export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toa
         {!offen.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Kein offenes Problem.")}</div>}
         {geklaert.length > 0 && <>
           <div className="ln-panel-t" style={{ marginTop: 12 }}>{tt("Geklärt")} ({geklaert.length})</div>
+          {/* ============================================================
+              04.09.2026, constructeur R6 — LA LISTE QUI N'AVAIT PAS UN SEUL
+              BOUTON. L'écran promet, douze lignes plus haut : « Jeder Fall
+              bleibt offen, bis ein Mensch entscheidet ». Un cas clarifié trop
+              vite — ou qui revient — n'avait aucun chemin de retour (audit
+              ENTSCHEIDUNGEN §6.1 : « Problem geklärt · IRRÉVERSIBLE »).
+              ============================================================ */}
           {geklaert.slice(-8).reverse().map((p) => (
             <div key={p.id} className="drow" style={{ opacity: 0.6 }}>
               <span className="wchip green">✓</span>
               <span className="grow">{p.text}</span>
+              {darfIchSchreiben &&
+                <button className="linkbtn no-print"
+                  title={tt("Der Fall ist doch nicht erledigt — er kommt zurück in die Liste")}
+                  onClick={() => wiederOeffnen(p)}>↺ {tt("wieder öffnen")}</button>}
             </div>))}
         </>}
       </div>

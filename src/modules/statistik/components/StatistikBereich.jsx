@@ -25,6 +25,8 @@ import { useLeitstand } from "../../kraftstoff/hooks.js";
 import { istGenehmigt, betragDerAnfrage } from "../../kraftstoff/logic.js";
 import { kostenKategorieLabel } from "../../verwaltung/logic.js";
 import { useStatistik } from "../hooks.js";
+// La garde du mois clos — la MÊME fonction que la porte, jamais une copie.
+import { monatsWache } from "../repository.js";
 import {
   PERIODEN, periodeLabel, periodenKey, periodenTitel, inPeriode,
   zuordnungStatusInfo, kostenZuordnungListe, kostenPositionLabel,
@@ -56,7 +58,7 @@ import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/e
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
 import { erzeugePremiumExcel } from "../../../lib/export/excel.js";
 import { exEuro, dateiName, FARBEN } from "../../../lib/export/brand.js";
-import { DROLE_LABEL } from "../../../lib/roles.js";
+import { DROLE_LABEL, darfSchreiben } from "../../../lib/roles.js";
 import { herkunftText } from "../../../lib/herkunft.js";
 import { normFin, isRegStorno, registerNummern } from "../../../lib/geld.js";
 import {
@@ -237,6 +239,10 @@ function baustellenNamen(data) {
 // ============================================================
 function ZuordnungTab({ st, data, toast, drole }) {
   const namen = useMemo(() => baustellenNamen(data), [data]);
+  // S59 (audit SZENARIEN) — « StatistikBereich.jsx n'appelle jamais
+  // darfSchreiben : les boutons l.346-364 restent armés ». Winter cliquait
+  // `Vorschlagen`, le bouton était là, et rien ne le refusait.
+  const darf = darfSchreiben("kosten", drole);
   // La file DÉCOULE du modèle réglé — « ensuite on a le vorschlag » (Wortlaut 27).
   const baustellen = useMemo(
     () => [...new Set(allEinsaetze(data).map((e) => `${clean(e.baustelle)}|${clean(e.anr)}`))]
@@ -255,10 +261,22 @@ function ZuordnungTab({ st, data, toast, drole }) {
   const entscheide = async (kp, status, baustelle) => {
     try {
       // §14.1 : la commande dit AUSSI ce que l'affectation fait bouger.
-      const { auswirkungen } = await kostenZuordnen({
+      // Le mois du COÛT : c'est lui que le Monatsabschluss protège. La
+      // commande §14.1 (`kostenZuordnen`, lib/befehle.metier.js) ne transporte
+      // pas encore la date jusqu'à la porte — la garde se pose donc ici, avec
+      // EXACTEMENT la même question que le repository (`monatsWache`), et une
+      // seule autorité : `abschlussRepository.istGeschlossen`.
+      await monatsWache(kp.datum);
+      const { auswirkungen, ergebnis } = await kostenZuordnen({
         kostenId: kp.id, status, baustelle, akteur: akteurName(drole), drole });
       const r = auswirkungen.find((a) => a.was === "rentabilitaet");
-      toast && toast(tt("Zuordnung gespeichert") + (r ? " · " + tt(r.text) : ""));
+      // Le `Zurücksetzen` n'a pas de RPC serveur : sous bascule tables, le
+      // serveur garde la décision que l'app vient de défaire. On le DIT à
+      // l'homme, au lieu de le murmurer à la console.
+      const offenServer = ergebnis && ergebnis.serverOffen;
+      toast && toast(tt("Zuordnung gespeichert") + (r ? " · " + tt(r.text) : "")
+        + (offenServer ? " · ⚠ " + tt("Server noch nicht zurückgesetzt — bitte melden") : ""),
+      offenServer ? "err" : undefined);
     } catch (e) { toast && toast(String(e.message || e)); }
   };
   // Affectation EN MASSE (Wortlaut 19.07) : accepter tous les Vorschläge d'un coup.
@@ -270,10 +288,20 @@ function ZuordnungTab({ st, data, toast, drole }) {
       okLabel: tt("Übernehmen"),
     })) return;
     setBusy(true);
+    // Une reprise EN MASSE ne doit pas franchir le verrou du mois : les
+    // positions d'un mois clos sont sautées et NOMMÉES, jamais avalées.
+    let uebernommen = 0; const gesperrt = [];
     try {
-      for (const kp of offen) await kostenZuordnen({ kostenId: kp.id, status: "bestaetigt",
-        akteur: akteurName(drole), drole });
-      toast && toast(tt("Alle Vorschläge übernommen") + ` (${offen.length})`);
+      for (const kp of offen) {
+        try { await monatsWache(kp.datum); }
+        catch { gesperrt.push(kp); continue; }
+        await kostenZuordnen({ kostenId: kp.id, status: "bestaetigt",
+          akteur: akteurName(drole), drole });
+        uebernommen++;
+      }
+      toast && toast(tt("Alle Vorschläge übernommen") + ` (${uebernommen})`
+        + (gesperrt.length ? ` · ⚠ ${gesperrt.length} ${tt("im abgeschlossenen Monat übersprungen")}` : ""),
+      gesperrt.length ? "err" : undefined);
     } catch (e) { toast && toast(String(e.message || e)); }
     setBusy(false);
   };
@@ -285,14 +313,14 @@ function ZuordnungTab({ st, data, toast, drole }) {
           <span className="sec-t">{tt("KOSTEN-ZUORDNUNG — VORSCHLÄGE")} ({offen.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Alle Kosten mit Bezug zu einer Baustelle steigen mit einem Zuordnungs-Vorschlag hier auf. Vorschlag annehmen, oder ablehnen und manuell zuordnen.")}</div>
-          {offen.length > 0 &&
+          {offen.length > 0 && darf &&
             <button className="btn ok" style={{ marginBottom: 8 }} disabled={busy} onClick={alleAnnehmen}>
               ⚡ {busy ? tt("…") : tt("Alle Vorschläge annehmen")} ({offen.length})
             </button>}
           {!offen.length && <div className="hint">{tt("Keine offenen Vorschläge — alle Kosten sind zugeordnet.")}</div>}
           <div className="kf-liste">
             {offen.map((kp) => (
-              <ZuordnungItem key={kp.id} kp={kp} namen={namen} onEntscheide={entscheide} />
+              <ZuordnungItem key={kp.id} kp={kp} namen={namen} onEntscheide={entscheide} darf={darf} />
             ))}
           </div>
         </div>
@@ -305,7 +333,7 @@ function ZuordnungTab({ st, data, toast, drole }) {
           {!erledigt.length && <div className="hint">{tt("Noch nichts entschieden.")}</div>}
           <div className="kf-liste">
             {erledigt.map((kp) => (
-              <ZuordnungItem key={kp.id} kp={kp} namen={namen} onEntscheide={entscheide} erledigt />
+              <ZuordnungItem key={kp.id} kp={kp} namen={namen} onEntscheide={entscheide} darf={darf} erledigt />
             ))}
           </div>
         </div>
@@ -314,7 +342,7 @@ function ZuordnungTab({ st, data, toast, drole }) {
   );
 }
 
-function ZuordnungItem({ kp, namen, onEntscheide, erledigt }) {
+function ZuordnungItem({ kp, namen, onEntscheide, erledigt, darf = true }) {
   const [manuell, setManuell] = useState(false);
   const [bs, setBs] = useState(kp.zielBaustelle || (namen[0] || ""));
   const chip = zuordnungStatusInfo(kp.status);
@@ -341,7 +369,10 @@ function ZuordnungItem({ kp, namen, onEntscheide, erledigt }) {
         {kp.status === "abgelehnt" ? ` → ${tt("Pauschal-Umlage")}` : ""}
         {wannWer ? <span className="fns"> · {wannWer}</span> : null}
       </div>
-      {!manuell && (
+      {!manuell && !darf && (
+        <div className="hint">{tt("Nur Geschäftsführung, Administrator und Statistiker ordnen Kosten zu.")}</div>
+      )}
+      {!manuell && darf && (
         <div className="st-actions">
           {kp.status !== "bestaetigt" &&
             <button className="btn ok" onClick={() => onEntscheide(kp, "bestaetigt")}>{tt("Vorschlag annehmen")}</button>}
@@ -777,9 +808,13 @@ function sortLabel(f) {
 // ============================================================
 //  3) KOSTENMODELL — Kosten propres (flexible) + remontées (lecture)
 // ============================================================
-function KostenTab({ st, data, toast }) {
-  const leer = { kategorie: "frei", kategorieFrei: "", bezeichnung: "", betrag: "", datum: isoDay(new Date()), baustelle: "", verteilungsregel: "direkt", rhythmus: "einmalig", guelltigBis: "", satzModus: "betrag", satz: "", einheit: "einsatztag", aufteilung: [], von: "", bis: "" };
+function KostenTab({ st, data, toast, drole = "statistiker" }) {
+  const leer = { id: null, kategorie: "frei", kategorieFrei: "", bezeichnung: "", betrag: "", datum: isoDay(new Date()), baustelle: "", verteilungsregel: "direkt", rhythmus: "einmalig", guelltigBis: "", satzModus: "betrag", satz: "", einheit: "einsatztag", aufteilung: [], von: "", bis: "" };
   const [form, setForm] = useState(leer);
+  // 04.09.2026 — le droit d'écrire se DEMANDE (roles.js:755, domaine « kosten »).
+  // Cet écran ne le demandait jamais : les boutons restaient armés pour tout
+  // profil qui atteignait la vue, et la porte ne posait pas la question non plus.
+  const darf = darfSchreiben("kosten", drole);
   const namen = useMemo(() => baustellenNamen(data), [data]);
   // n°84 : la règle affichée est celle qui S'APPLIQUE — donc le modèle réglé
   // fait partie de la lecture, pas seulement le champ de la position.
@@ -788,13 +823,70 @@ function KostenTab({ st, data, toast }) {
   const speichern = async () => {
     const fehler = eigeneKostenFehler({ ...form, betrag: zahl(form.betrag) });
     if (fehler) { toast && toast(tt(fehler)); return; }
+    // ✏ CORRECTION D'UN MONTANT DÉJÀ ENREGISTRÉ — la règle de la maison :
+    // une décision qu'on révise porte son motif, et le motif entre au Verlauf.
+    let grund = null;
+    if (form.id) {
+      const a = await frage({
+        titel: tt("Grund der Korrektur? (Pflicht)"),
+        text: tt("Der Betrag ist bereits in der Rentabilität. Die Korrektur bleibt im Verlauf sichtbar."),
+        eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Korrigieren"),
+      });
+      if (!a || !a.ok) return;
+      grund = a.text;
+    }
     try {
-      await st.eigeneKostenSpeichern({ ...form, betrag: zahl(form.betrag) });
+      await st.eigeneKostenSpeichern({ ...form, betrag: zahl(form.betrag),
+        akteur: akteurName(drole), drole, grund });
       setForm(leer);
-      toast && toast(tt("Kosten erfasst"));
+      toast && toast(form.id ? tt("Kosten korrigiert") : tt("Kosten erfasst"));
     } catch (e) { toast && toast(String(e.message || e)); }
   };
-  const loeschen = async (id) => { await st.eigeneKostenLoeschen(id); toast && toast(tt("Gelöscht")); };
+  /** ✏ — la porte SAVAIT modifier (repository, champ `id`) ; il manquait ce
+   *  bouton. Sans lui, corriger 1 150,00 € frappé pour 1 150,50 € imposait de
+   *  supprimer puis re-saisir : nouvel id, `createdAt` perdu, deux lignes de
+   *  journal pour une faute de frappe. */
+  const bearbeiten = (k) => {
+    setForm({
+      ...leer, ...k, id: k.id,
+      betrag: k.betrag == null ? "" : String(k.betrag),
+      satz: k.satz == null ? "" : String(k.satz),
+      kategorieFrei: k.kategorieFrei || "", bezeichnung: k.bezeichnung || "",
+      baustelle: k.baustelle || "", guelltigBis: k.guelltigBis || "",
+      von: k.von || "", bis: k.bis || "", aufteilung: k.aufteilung || [],
+    });
+    toast && toast(tt("Position im Formular geöffnet — oben korrigieren."));
+  };
+  const loeschen = async (k) => {
+    // `frage` était importé depuis le premier jour et servait pour un geste
+    // bien moindre (« alle Vorschläge übernehmen ») ; la suppression d'un
+    // montant, elle, partait sans un mot. Elle demande maintenant un motif —
+    // et la position part à la corbeille, d'où elle revient.
+    const a = await frage({
+      titel: tt("Diese Kostenposition löschen?"), gefahr: true,
+      text: `${kostenPositionLabel(k)} · ${eur(k.betrag)} · ${tag(k.datum)}`,
+      details: tt("Die Position verlässt die Rentabilität. Sie bleibt im Papierkorb und kann mit Grund zurückgeholt werden."),
+      eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Löschen"),
+    });
+    if (!a || !a.ok) return;
+    try {
+      await st.eigeneKostenLoeschen(k.id, akteurName(drole), { drole, grund: a.text });
+      toast && toast(tt("Gelöscht — im Papierkorb"));
+    } catch (e) { toast && toast(String(e.message || e)); }
+  };
+  const wiederherstellen = async (k) => {
+    const a = await frage({
+      titel: tt("Position wiederherstellen?"),
+      text: `${kostenPositionLabel(k)} · ${eur(k.betrag)}`,
+      details: tt("Der Betrag zählt wieder in der Rentabilität mit."),
+      eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Wiederherstellen"),
+    });
+    if (!a || !a.ok) return;
+    try {
+      await st.eigeneKostenWiederherstellen({ id: k.id, akteur: akteurName(drole), drole, grund: a.text });
+      toast && toast(tt("Wiederhergestellt"));
+    } catch (e) { toast && toast(String(e.message || e)); }
+  };
 
   return (
     <div className="kf-lt stk">
@@ -918,7 +1010,11 @@ function KostenTab({ st, data, toast }) {
                 <input className="inp" type="date" value={form.guelltigBis} onChange={(e) => setForm({ ...form, guelltigBis: e.target.value })} />
               </label>
             )}
-            <button className="btn ok" onClick={speichern}>{tt("Speichern")}</button>
+            {darf && <button className="btn ok" onClick={speichern}>
+              {form.id ? `✏ ${tt("Korrektur speichern")}` : tt("Speichern")}</button>}
+            {darf && form.id &&
+              <button className="btn ghost" onClick={() => setForm(leer)}>{tt("Abbrechen")}</button>}
+            {!darf && <div className="hint">{tt("Nur Geschäftsführung, Administrator und Statistiker erfassen Kosten.")}</div>}
           </div>
         </div>
       </section>
@@ -972,13 +1068,52 @@ function KostenTab({ st, data, toast }) {
                     <span>🔁 {tt(rhythmusLabel(k.rhythmus))}{k.guelltigBis ? ` → ${tag(k.guelltigBis)}` : ""}</span>}
                 </div>
                 <div className="st-actions">
-                  <button className="btn ghost sm" onClick={() => loeschen(k.id)}>{tt("Löschen")}</button>
+                  {darf && <button className="btn sm" onClick={() => bearbeiten(k)}>✏ {tt("Bearbeiten")}</button>}
+                  {darf && <button className="btn ghost sm" onClick={() => loeschen(k)}>{tt("Löschen")}</button>}
                 </div>
               </div>
             ))}
           </div>
         </div>
       </section>
+
+      {/* ============================================================
+          PAPIERKORB — 04.09.2026. Une position supprimée n'était plus
+          nulle part : le journal gardait `kategorie` + `betrag`, de quoi
+          constater la baisse, jamais de quoi re-saisir la ligne. Elle est
+          maintenant mise de côté, entière, avec le motif et l'auteur — et
+          elle revient d'un bouton, avec son propre motif.
+         ============================================================ */}
+      {(st.papierkorb || []).length > 0 && (
+        <section className="sec">
+          <div className="sec-h"><span className="sec-n">🗑</span>
+            <span className="sec-t">{tt("PAPIERKORB — GELÖSCHTE EIGENE KOSTEN")} ({st.papierkorb.length})</span></div>
+          <div className="sec-b">
+            <div className="hint">{tt("Diese Positionen zählen in KEINER Rentabilität mehr. Sie bleiben lesbar und können mit Grund zurückgeholt werden.")}</div>
+            <div className="kf-liste">
+              {st.papierkorb.map((k) => (
+                <div key={k.id} className="kf-item st-papierkorb">
+                  <div className="kf-item-h"><b className="kf-item-t">🗑 {kostenPositionLabel(k)}</b>
+                    <span className="kf-chip grau">{eur(k.betrag)}</span></div>
+                  <div className="kf-item-z">
+                    <span>{kostenKategorieLabel(k.kategorie)}</span>
+                    <span>📅 {tag(k.datum)}</span>
+                    <span>🎯 {k.baustelle || tt("Pauschal / global")}</span>
+                  </div>
+                  <div className="kf-item-g fns">
+                    {k.geloeschtVon ? `👤 ${k.geloeschtVon}` : ""}
+                    {k.geloeschtAm ? ` · ${tag(String(k.geloeschtAm).slice(0, 10))}` : ""}
+                    {k.geloeschtGrund ? ` · ${k.geloeschtGrund}` : ""}
+                  </div>
+                  {darf && <div className="st-actions">
+                    <button className="btn ok sm" onClick={() => wiederherstellen(k)}>↩ {tt("Wiederherstellen")}</button>
+                  </div>}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="sec">
         <div className="sec-h"><span className="sec-n">↗</span>
@@ -1186,7 +1321,10 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
   // L'inventaire vient donc AVANT la file, sur le même écran : on règle, puis
   // on lit ce que l'app propose — dans cet ordre.
   if (view === "statzuord") return (<>
-    <KostenInventar st={st} toast={toast}
+    {/* 04.09.2026 — l'inventaire était rendu SANS profil : le sélecteur qui
+        déplace des milliers d'euros restait ouvert à tout le monde, et sa
+        ligne de Verlauf partait avec `akteur: undefined`. Il reçoit les deux. */}
+    <KostenInventar st={st} toast={toast} drole={drole} akteur={akteurName(drole)}
       periode={periode} ankerIso={anker} satzBasis={rentab.res.basis} />
     <ZuordnungTab st={st} data={data} toast={toast} drole={drole} />
   </>);
@@ -1196,7 +1334,7 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
     <WirtschaftCockpit ctx={ctx} />
     <RentabilitaetTab ctx={ctx} goto={goto} />
   </>);
-  if (view === "statkosten") return <KostenTab st={st} data={data} toast={toast} />;
+  if (view === "statkosten") return <KostenTab st={st} data={data} toast={toast} drole={drole} />;
   if (view === "defizit")   return <DefizitTab ctx={ctx} />;
   return <RentabilitaetTab ctx={ctx} goto={goto} />;
 }

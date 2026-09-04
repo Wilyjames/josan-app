@@ -10,7 +10,12 @@ import { notificationsRepository } from "../notifications/repository.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean, euro } from "../../lib/format.js";
 import { antragFehler, puenktlichkeit, abzugFaelligkeit, naechsteFaelligkeit,
-  schonEingecheckt, antragOffen } from "./logic.js";
+  schonEingecheckt, antragOffen, kannBearbeiten } from "./logic.js";
+// 04.09.2026 — les portes de RETOUR (voir plus bas). Le droit se lit dans la
+// matrice de la maison, jamais dans une liste recopiée ; le verrou du mois de
+// paie refuse de défaire une coupe dans un mois arrêté.
+import { darfSchreiben } from "../../lib/roles.js";
+import { abschlussRepository } from "../abschluss/repository.js";
 // §7 — les quatre interdits du Vorschuss, et le chemin autorisé des statuts.
 import { vorschussAbzugFehler, antragUebergangFehler, vorschussRest,
   tauschKollegeFehler, tauschUmsetzbarFehler, abzugKappung } from "./timeline.js";
@@ -647,6 +652,141 @@ const kv = {
     return neu;
   },
 
+  // ============================================================
+  //  04.09.2026 — WILFRID TRANCHE : UNE DÉCISION SE ROUVRE.
+  //
+  //  Le module écrit déjà la doctrine, en toutes lettres (timeline.js) :
+  //  `abgelehnt: ["pruefung"]` — « une décision se rouvre, elle ne s'efface
+  //  pas ». Elle valait pour le REFUS, et pour lui seul : `genehmigt` ne mène
+  //  qu'à `abgezogen / umgesetzt / entfallen` (audit ENTSCHEIDUNGEN-OHNE-
+  //  RUECKWEG, § 2 : « IRRÉVERSIBLE »). Un accord donné par erreur — mauvaise
+  //  personne, mauvais mois, montant erroné — ne pouvait plus être repris : il
+  //  fallait attendre que la coupe tombe sur la paie.
+  //
+  //  La porte NE PASSE PAS par `antragUebergangFehler` : elle ne relâche pas
+  //  le chemin des boutons ordinaires (une décision ne se re-signe toujours
+  //  pas, R18/A6). Elle est un acte NOMMÉ, avec son droit, son motif, sa trace
+  //  et ses cloches — comme `abschluss#oeffnen` pour le mois.
+  //
+  //  DEUX CHOSES QU'ELLE NE FAIT PAS :
+  //   · elle ne touche pas à un accord DÉJÀ EXÉCUTÉ — une coupe écrite ou un
+  //     plan modifié sont des faits ; ils ont leurs propres portes de retour
+  //     (`abzugStornieren` ci-dessous, et le Wochenplan pour le Tausch) ;
+  //   · elle n'efface pas `abzugFaellig`. L'échéance posée le jour de l'accord
+  //     est un fait daté que la notification a annoncé au Mitarbeiter (n°115) ;
+  //     tant que la demande est en Prüfung, `vorschussAbzugFehler` la protège
+  //     de toute coupe. La rejouer déplacerait la barrière elle-même.
+  // ============================================================
+  async genehmigungZuruecknehmen({ id, grund, akteur, rolle }) {
+    const S = norm(await sGet(SONSTIGE_KEY, null));
+    const a = S.antraege.find((x) => x.id === id);
+    if (!a) throw new Error("Antrag nicht gefunden");
+    if (!kannBearbeiten(rolle, a.typ))
+      throw new Error("nur die zuständige Stelle entscheidet über diesen Antrag");
+    if (!clean(grund))
+      throw new Error("Eine Rücknahme braucht einen Grund — bitte die Notiz ausfüllen");
+    // L'ARGENT D'ABORD. Une coupe partielle laisse le statut à `genehmigt`,
+    // une coupe complète le met à `abgezogen` : poser la garde de statut
+    // devant renverrait « nur eine genehmigte Entscheidung » à quelqu'un dont
+    // le vrai problème est que 300 € sont déjà partis. Le refus doit nommer le
+    // geste à faire, pas l'état qu'il constate.
+    if ((Array.isArray(a.abzuege) ? a.abzuege : []).length)
+      throw new Error("Vom Lohn wurde bereits abgezogen — zuerst den Abzug stornieren");
+    if (a.status !== "genehmigt")
+      throw new Error("nur eine genehmigte Entscheidung wird zurückgenommen");
+    const jetztIso = jetzt();
+    const neu = { ...a, status: "pruefung",
+      bearbeitungNotiz: clean(grund), bearbeitetVon: akteur || null,
+      ruecknahmeGrund: clean(grund), ruecknahmeVon: akteur || null, ruecknahmeAm: jetztIso,
+      updatedAt: jetztIso };
+    await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => (x.id === id ? neu : x)) });
+    await spure({ aktion: "antrag_genehmigung_zurueckgenommen", akteur: akteur || null,
+      rolle: rolle || null, vorher: "genehmigt", nachher: "pruefung", grund: clean(grund),
+      ref: { antragId: id, typ: a.typ, name: a.name } });
+    // §11.1 — le travail annoncé n'a plus lieu d'être : les deux cloches de
+    // l'accord se retirent, sinon le Lohn cherche une coupe à faire et
+    // l'Einsatzleitung un plan à écrire pour une décision qui n'existe plus.
+    for (const mId of ["antrag-lohn:" + id, "tausch-umsetzen:" + id]) {
+      try { await notificationsRepository.zurueckziehen(mId); }
+      catch (e) { console.warn("[antraege] Meldung zurückziehen", e); }
+    }
+    // Le demandeur l'apprend — il avait reçu « genehmigt » : le silence ici
+    // le laisserait compter sur un argent ou un échange qui ne viendra pas.
+    if (neu.mitarbeiterId)
+      await melde({ an: "ma:" + neu.mitarbeiterId, typ: "antrag_entschieden", prioritaet: "wichtig",
+        id: "antrag-entscheid:" + id,
+        titel: (a.typ === "vorschuss" ? "Vorschuss-Antrag" : "Schichttausch-Antrag") + " wird erneut geprüft",
+        text: `Begründung: ${clean(grund)}.` + (akteur ? ` (${akteur})` : ""),
+        ziel: { tab: "antr" } });
+    return neu;
+  },
+
+  /** 04.09.2026 — ANNULER UNE COUPE DE VORSCHUSS DÉJÀ ÉCRITE SUR LA PAIE.
+   *
+   *  Rang 1 de l'audit : `vorschussAbziehen` écrit une ligne d'`abzuege` ;
+   *  l'écran ne montrait plus qu'une puce (`LohnabzuegeTab`), et « argent,
+   *  montant non corrigeable après écriture ». La ligne est RETIRÉE de
+   *  `abzuege` — c'est elle que la paie additionne (`lohn/logic.js`), la
+   *  marquer sans la retirer laisserait le salarié coupé pour de bon — et elle
+   *  est CONSERVÉE dans `abzugStornos`, avec son montant, son mois, son auteur
+   *  et le motif du retrait. Rien n'est détruit : c'est un déplacement tracé.
+   *  La dette redevient due, l'échéance repart au 15 du mois suivant. */
+  async abzugStornieren({ id, abzugIndex = 0, grund, akteur, rolle }) {
+    if (!darfSchreiben("abschluss", rolle))
+      throw new Error("Nur die Lohnbuchhaltung storniert einen Lohnabzug");
+    if (!clean(grund))
+      throw new Error("Eine Rücknahme braucht einen Grund — bitte die Notiz ausfüllen");
+    const S = norm(await sGet(SONSTIGE_KEY, null));
+    const a = S.antraege.find((x) => x.id === id);
+    if (!a) throw new Error("Antrag nicht gefunden");
+    const liste = Array.isArray(a.abzuege) ? a.abzuege : [];
+    const z = liste[abzugIndex];
+    if (!z) throw new Error("Dieser Abzug existiert nicht");
+    // Le verrou du mois de PAIE : on ne défait pas une coupe dans un mois
+    // arrêté — la fiche est partie, l'écart se corrigerait dans le dos de la
+    // clôture. Le doute (mois illisible) ne fabrique jamais un refus.
+    const monat = String(z.monat || "").slice(0, 7);
+    if (/^\d{4}-\d{2}$/.test(monat)) {
+      let zu;
+      try { zu = await abschlussRepository.istGeschlossen(monat); }
+      catch { zu = false; } // magasin illisible : le doute ne fabrique pas un refus
+      if (zu) throw new Error(`Monat ${monat} ist abgeschlossen — zuerst den Monat wieder öffnen`);
+    }
+    const jetztIso = jetzt();
+    const rest = liste.filter((_, i) => i !== abzugIndex);
+    const storno = { ...z, storniertAm: jetztIso, storniertVon: akteur || null,
+      stornoGrund: clean(grund) };
+    const neu = { ...a, abzuege: rest,
+      abzugStornos: [...(a.abzugStornos || []), storno],
+      // Une coupe retirée rouvre l'engagement : la demande redevient un accord
+      // à exécuter, jamais une affaire close.
+      status: a.status === "abgezogen" ? "genehmigt" : a.status,
+      abzugBetrag: rest.length ? rest[rest.length - 1].betrag : null,
+      abzugMonat: rest.length ? rest[rest.length - 1].monat : null,
+      abzugFaellig: naechsteFaelligkeit(monat) || a.abzugFaellig,
+      updatedAt: jetztIso };
+    await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => (x.id === id ? neu : x)) });
+    await spure({ aktion: "vorschuss_abzug_storniert", akteur: akteur || null,
+      rolle: rolle || null, vorher: a.status, nachher: neu.status, grund: clean(grund),
+      ref: { antragId: id, typ: a.typ, name: a.name,
+        betrag: z.betrag, monat: z.monat || null } });
+    // C'est SON salaire : il apprend que la coupe ne vaut plus.
+    if (neu.mitarbeiterId)
+      await melde({ an: "ma:" + neu.mitarbeiterId, typ: "vorschuss_abgezogen", prioritaet: "wichtig",
+        id: "vorschuss-abzug:" + id,
+        titel: "Lohnabzug zurückgenommen",
+        text: `${euro(z.betrag)} (${z.monat || "—"}) wurde storniert — ${clean(grund)}.`,
+        ziel: { tab: "antr" } });
+    // …et le Lohn retrouve le travail à faire : la cloche de l'accord revient.
+    await melde({ an: "dispo:lohn", typ: "vorschuss_genehmigt", prioritaet: "wichtig",
+      id: "antrag-lohn:" + id,
+      titel: "Vorschuss genehmigt — vom Lohn abziehen",
+      text: `${a.name || "Mitarbeiter"}${a.betrag != null ? ` — ${euro(a.betrag)}` : ""}`
+        + (neu.abzugFaellig ? ` · fällig ${neu.abzugFaellig}` : ""),
+      ziel: { view: "lohnauto" } });
+    return neu;
+  },
+
   async antragLoeschen(id) {
     const S = norm(await sGet(SONSTIGE_KEY, null));
     const alt = S.antraege.find((x) => x.id === id);
@@ -882,6 +1022,11 @@ const _sonstigeAntraegeRepositoryRoh = {
   async antragStellen(a) { return kv.antragStellen(a); },
   async antragBearbeiten(a) { return kv.antragBearbeiten(a); },
   async antragLoeschen(id) { return kv.antragLoeschen(id); },
+  // 04.09.2026 — les deux portes de retour (Wilfrid : « une décision tranchée
+  // reste révisable »). Sérialisées comme leurs voisines : une reprise et une
+  // décision simultanées ne se chevauchent pas.
+  async genehmigungZuruecknehmen(a) { return kv.genehmigungZuruecknehmen(a); },
+  async abzugStornieren(a) { return kv.abzugStornieren(a); },
   async checkinBuchen(a) { return kv.checkinBuchen(a); },
   // AUDIT 06.08 (JOSAN-P0-003) — cette ligne MANQUAIT. `kv.vorschussAbziehen`
   // existait, mais la délégation ne la reprenait pas : `seriellesRepository`

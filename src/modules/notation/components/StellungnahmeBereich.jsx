@@ -19,6 +19,8 @@ import {
   noteStufe100, NOTE_FARBE, notationFuerMa, offeneStellungnahmen,
   objektivAktionen, quelleLabel, schuldStand, offeneSchuldfragen,
   notationRegelnMitStandard, antwortQuote, objektiveNoteAusQuoten,
+  // 04.09.2026 — R6 : qui peut reprendre un point de note posé à la main.
+  darfNoteKorrigieren,
 } from "../logic.js";
 // n°201 : la note objective se CALCULE (Wortlaut 19.07) — elle ne s'attendait
 // pas. Le plan et ses réponses vivent chez le voisin ; on les lit, on n'y
@@ -273,7 +275,66 @@ function SchuldZeile({ stand, name, onEntscheiden }) {
   );
 }
 
-export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", mitarbeiter = [], week }) {
+// ------------------------------------------------------------
+//  04.09.2026 — R6 · LES POSTES D'UNE NOTE, ET LE RETOUR QUI MANQUAIT.
+//  (audit ENTSCHEIDUNGEN-OHNE-RUECKWEG l.163 : « IRRÉVERSIBLE — la porte
+//  existe et est inatteignable » ; l.453 : « bewertungLoeschen + ✕ par ligne ».)
+//
+//  L'écran montrait la SOMME par source (`posten`, n°200) et les boutons qui
+//  POSENT un point (`objektivAktionen`, l.427) — jamais la ligne elle-même.
+//  Un −5 cliqué par erreur restait donc sur la note d'un homme pour toujours,
+//  et personne, master compris, n'avait de geste pour le reprendre.
+//
+//  Le motif est obligatoire ET DEVANT le bouton : on ne remonte pas une note
+//  en silence, exactement comme on ne la baisse pas sans motif (n°203). Le
+//  bouton reste inactif tant qu'il manque — la même politesse que la
+//  Schuldfrage, deux sections plus haut.
+//
+//  Le bloc n'existe QUE pour un rôle habilité (`darfNoteKorrigieren`) : la
+//  garde vit AUSSI dans la porte (repository l.492), l'écran n'est que la
+//  politesse (n°203 : « un écran désactivé est une politesse, pas une règle »).
+// ------------------------------------------------------------
+export function NotenPosten({ ereignisse, drole, onLoeschen }) {
+  const [offen, setOffen] = useState(false);
+  const [grund, setGrund] = useState({});
+  if (!darfNoteKorrigieren(drole) || !(ereignisse || []).length) return null;
+  return (
+    <div className="noten-posten no-print">
+      {!offen
+        ? <button className="linkbtn" onClick={() => setOffen(true)}>
+            ✎ {tt("Bearbeiten")} ({ereignisse.length})</button>
+        : <>
+          <div className="kf-item-z" style={{ flexWrap: "wrap", gap: 4 }}>
+            <b className="fns">{tt("Punkte")}</b>
+            <span className="grow" />
+            <button className="linkbtn" onClick={() => setOffen(false)}>{tt("Abbrechen")}</button>
+          </div>
+          {ereignisse.map((e) => (
+            <div key={e.id} className="noten-posten-z">
+              <span className={"kf-chip " + ((+e.delta || 0) > 0 ? "gruen" : "rot")}>
+                {(+e.delta || 0) > 0 ? "+" + e.delta : e.delta}</span>
+              <span className="fns">{tt(quelleLabel(e.quelle))}</span>
+              {e.notiz && <span className="fns">— {e.notiz}</span>}
+              <span className="fns">{tagLbl(e.createdAt)}</span>
+              <span className="grow" />
+              <input className="inp sm" style={{ minWidth: 140 }} placeholder={tt("Begründung")}
+                value={grund[e.id] || ""}
+                onChange={(ev) => setGrund((g) => ({ ...g, [e.id]: ev.target.value }))} />
+              <button className="btn-ghost sm" disabled={!clean(grund[e.id])}
+                title={tt("Zurücknehmen")}
+                onClick={() => { onLoeschen(e.id, grund[e.id]); setGrund((g) => ({ ...g, [e.id]: "" })); }}>
+                ↺ {tt("Zurücknehmen")}</button>
+            </div>
+          ))}
+        </>}
+    </div>
+  );
+}
+
+// `drole` retombe sur `akteur` : App.jsx l.2247 passe DÉJÀ le rôle de session
+// dans `akteur` (`akteur={drole}`) — aucune ligne à poser ailleurs pour que
+// la garde de rôle du bloc R6 soit exacte dès aujourd'hui.
+export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", drole = akteur, mitarbeiter = [], week }) {
   const no = useNotation();
   const [form, setForm] = useState(false);
   // n°206 : la trace du barème se charge à la demande — elle vit dans le
@@ -324,6 +385,15 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
       await no.schuldEntscheiden({ id, mitarbeiterId, entscheidung, begruendung, entschiedenVon: akteur });
       toast && toast("✓ " + tt(entscheidung === "verschuldet" ? "Verschulden festgestellt"
         : entscheidung === "kein_verschulden" ? "kein Verschulden" : "Entscheidung zurückgenommen"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+  // 04.09.2026 — R6 : le retour du point posé à la main. Le motif part avec
+  // le geste (il devient la colonne `grund` du Verlauf) ; le refus — rôle,
+  // motif vide, mois clos — remonte au toast comme partout ailleurs ici.
+  const punktZuruecknehmen = async (bewertungId, grund) => {
+    try {
+      await no.bewertungLoeschen({ bewertungId, grund, akteur, drole });
+      toast && toast("✓ " + tt("Zurücknehmen"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
   // Composante objective (LN verspätet / Tankbeleg fehlt / Dokument spät) — baisse
@@ -417,6 +487,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
                     ))}
                   </div>
                 )}
+                <NotenPosten ereignisse={n.ereignisse} drole={drole} onLoeschen={punktZuruecknehmen} />
                 <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 4 }}>
                   {aktionen.map((a) => (
                     <button key={a.quelle} className="btn-ghost sm" title={tt(quelleLabel(a.quelle)) + " (" + a.delta + ")"}

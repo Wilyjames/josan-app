@@ -17,6 +17,9 @@
 import { sGet, sSet, seriellesRepository, DEMO, istTeamModus } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
+// 04.09.2026 — reprendre une validation d'heures de bureau, c'est retirer à un
+// homme des heures qui faisaient foi : il l'apprend par la cloche.
+import { notificationsRepository } from "../notifications/repository.js";
 import { netMinutes } from "../../lib/lohn.js";
 import { isoDay } from "../../lib/dates.js";
 // n°238 : la porte du Büro écrit le vermerk de l'AUTORITÉ, elle n'en fabrique
@@ -181,6 +184,60 @@ const _roh = {
       try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
     }
     return n;
+  },
+
+  // ============================================================
+  //  04.09.2026 — WILFRID TRANCHE : « LES HEURES QUI FONT FOI » SE REPRENNENT.
+  //
+  //  CE QUI ÉTAIT MESURÉ (audit ENTSCHEIDUNGEN-OHNE-RUECKWEG, ligne 86) :
+  //  `pruefen` (plus haut) pose le haken vert, et l'en-tête de ce fichier le
+  //  dit — « seules les heures VALIDÉES font foi ». Une fois posé, l'écran
+  //  n'offrait plus qu'une chip verte (`BueroTab.jsx:466-473`) : ni bouton, ni
+  //  porte, aucune méthode de ce dépôt ne retirait un haken. Une validation
+  //  d'un clic sur la mauvaise ligne — 7,50 h au lieu de 5,00 h — devenait la
+  //  vérité de la paie du bureau, et le seul recours était de SUPPRIMER
+  //  l'écriture puis de la ressaisir : l'auteur d'origine, son heure et sa
+  //  note disparaissaient avec elle.
+  //
+  //  LA REPRISE NE DÉTRUIT RIEN : le haken part, `gepruefetZurueck` NOMME qui
+  //  l'a retiré, quand et pourquoi. L'écriture, elle, ne bouge pas d'un
+  //  centime — c'est la validation qui se reprend, pas les heures.
+  //  Rôle habilité (domaine « buero », la matrice de Q25), motif obligatoire,
+  //  verrou du mois clos par `wennOffen` — le même que les cinq écritures
+  //  voisines — trace n°158, et la cloche au Mitarbeiter dont les heures
+  //  cessent de faire foi : c'est sa paie, il l'apprend.
+  // ============================================================
+  async pruefungAufheben(id, grund, akteur, rolle = null, schreibRechte = null) {
+    if (!rolle) throw new Error(tt("Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt"));
+    if (!darfSchreiben("buero", rolle, schreibRechte))
+      throw new Error(`${tt("Nur")} ${schreibRollen("buero", schreibRechte).map((r) => DROLE_LABEL[r] || r).join(", ")} ${tt("dürfen Büro-Stunden erfassen")}`);
+    if (!grund || !String(grund).trim()) throw new Error(tt("Grund ist Pflicht"));
+    const alt = await _roh.liste();
+    const e = alt.find((x) => x.id === id);
+    if (!e) throw new Error("Eintrag nicht gefunden");
+    if (!e.geprueft) throw new Error(tt("Dieser Eintrag ist nicht geprüft"));
+    await wennOffen(String(e.datum).slice(0, 7));
+    const jetzt = new Date().toISOString();
+    const neu = { ...e, geprueft: null,
+      gepruefetZurueck: { von: akteur || "Lohnbüro", ts: jetzt, grund: String(grund).trim(),
+        warVon: (e.geprueft && e.geprueft.von) || null, warTs: (e.geprueft && e.geprueft.ts) || null } };
+    await sSet(BUERO_KEY, alt.map((x) => (x.id === id ? neu : x)));
+    await logEreignis({ domaene: "lohn", aktion: "buero_pruefung_aufgehoben",
+      akteur: neu.gepruefetZurueck.von, ref: `${e.maId}|${e.datum}`,
+      vorher: "geprueft", nachher: "offen", grund: neu.gepruefetZurueck.grund,
+      details: { stunden: e.stunden, warVon: neu.gepruefetZurueck.warVon } });
+    // `id` déterministe : reprendre deux fois la même ligne ne fait pas sonner
+    // deux cloches (notifications/repository.js:270).
+    try {
+      if (e.maId) await notificationsRepository.sende({
+        an: "ma:" + e.maId, typ: "buero_pruefung", prioritaet: "wichtig",
+        id: `buero-pruefung-aufgehoben:${e.id}`,
+        titel: tt("Entscheidung zurückgenommen") + " — " + tt("Büro-Stunden"),
+        text: `${e.datum} · ${e.stunden} h — ${neu.gepruefetZurueck.grund}`,
+        ziel: { view: "lohn" } });
+    } catch (err) { console.warn("[buero]", err); }
+    try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
+    return neu;
   },
 
   // ---------- Bloc 15 : les Konditionen du Bürolohns ----------

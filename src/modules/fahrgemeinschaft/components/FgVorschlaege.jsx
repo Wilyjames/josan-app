@@ -22,6 +22,9 @@ import { treffpunktTeile, treffpunktLinkLabel } from "../../../lib/treffpunkt.js
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
 import { baustellenAdresse } from "../../../lib/baustellen-adresse.js";
+// 04.09.2026, constructeur R6 — les retours d'une décision sont des
+// ÉCRITURES : la matrice du domaine décide qui les tient, une seule fois.
+import { darfSchreiben } from "../../../lib/roles.js";
 
 const STATUS_FARBE = { Vorschlag: "blue", "Bestätigt": "green", Abgelehnt: "red",
   "Änderung erforderlich": "amber", Problem: "red", Beendet: "slate" };
@@ -154,8 +157,35 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
     } catch (e) { toast && toast(e.message, "err"); }
   };
 
+  const darfIchSchreiben = darfSchreiben("fahrgemeinschaft", drole);
+
+  // ============================================================
+  //  04.09.2026, constructeur R6 — LES RETOURS D'UNE DÉCISION.
+  //
+  //  Audit ENTSCHEIDUNGEN-OHNE-RUECKWEG §6.1 : quatre décisions du module
+  //  n'avaient AUCUN chemin de retour à l'écran, dont trois dont la porte
+  //  existait déjà. Chaque bouton demande son MOTIF (frage), le repository
+  //  pose la ligne de Verlauf avant → après et prévient les intéressés.
+  // ============================================================
+  const mitGrund = async (titel, okLabel, fn) => {
+    const a = await frage({ titel: tt(titel),
+      eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt(okLabel) });
+    if (!a || !a.ok || !String(a.text).trim()) return;
+    try { await fn(a.text); }
+    catch (e) { toast && toast(e.message, "err"); }
+  };
+
   const tagesVorschlaege = vorschlaege.filter((v) => v.datum === datum);
-  const tagesFgs = fahrgemeinschaften.filter((f) => f.datum === datum && f.status !== "Abgelehnt");
+  // ============================================================
+  //  UI MORTE, ET UNE LIGNE QUI N'EXISTAIT PLUS.
+  //
+  //  `STATUS_FARBE` (l.26) réserve depuis toujours une puce ROUGE au statut
+  //  « Abgelehnt » — et le filtre d'ici retirait précisément ces lignes de
+  //  l'écran. Un refus posé par erreur disparaissait donc SANS retour :
+  //  l'audit le classe « RÉVISABLE SANS ÉCRAN ». La ligne revient, avec sa
+  //  puce, son motif de refus lisible, et le bouton qui lève le refus.
+  // ============================================================
+  const tagesFgs = fahrgemeinschaften.filter((f) => f.datum === datum);
 
   return (
     <>
@@ -268,6 +298,11 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                   {f.kmErsparnis != null && <span className="wchip green">{`−${f.kmErsparnis} km`}</span>}
                   {f.durchgefuehrt && <span className="wchip green">✓ {tt("durchgeführt — Ersparnis real")}</span>}
                 </div>
+                {/* R6 : le refus a un MOTIF — il se lit avant de se lever. */}
+                {f.status === "Abgelehnt" && f.ablehnGrund &&
+                  <div className="warnrow">✗ {tt("Grund der Ablehnung")}: {f.ablehnGrund}</div>}
+                {f.status === "Änderung erforderlich" && f.bestaetigungAufgehobenGrund &&
+                  <div className="warnrow">↩ {tt("Bestätigung zurückgenommen")}: {f.bestaetigungAufgehobenGrund}</div>}
                 <div className="uk-fakten">
                   <span>👤 {f.fahrer.name}{f.kennzeichen ? ` · ${f.kennzeichen}` : ""}</span>
                   {f.treffpunkt && (() => { const t = treffpunktTeile(f.treffpunkt); return (
@@ -277,6 +312,61 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                   <span>🧑‍🤝‍🧑 {(f.mitfahrer || []).map((m) => m.name).join(", ")}</span>
                 </div>
                 <div className="uk-akt no-print">
+                  {/* ---- R6 · les quatre retours ---- */}
+                  {darfIchSchreiben && f.status === "Bestätigt" && f.durchgefuehrt &&
+                    <button className="btn-ghost sm"
+                      title={tt("Die Fahrt hat doch nicht stattgefunden — die Ersparnis zählt nicht mehr real")}
+                      onClick={() => mitGrund("Durchführung zurücknehmen — warum? (Pflicht)",
+                        "Zurücknehmen",
+                        async (grund) => {
+                          await fahrgemeinschaftenRepository.durchgefuehrtSetzen(f.id, false, akteur);
+                          await fgProblemRepository.melden({ fgId: f.id, typ: "sonstiges",
+                            text: tt("Durchführung zurückgenommen") + `: ${grund}` }, akteur, { still: true });
+                          toast && toast(tt("Durchführung zurückgenommen — die Ersparnis zählt nicht mehr real"));
+                        })}>↩ {tt("Durchführung zurücknehmen")}</button>}
+                  {darfIchSchreiben && f.status === "Bestätigt" &&
+                    <button className="btn-ghost sm"
+                      title={tt("Die Bestätigung war ein Irrtum — Fahrer und Mitfahrer werden wieder frei")}
+                      onClick={() => mitGrund("Bestätigung zurücknehmen — warum? (Pflicht)",
+                        "Bestätigung zurücknehmen",
+                        async (grund) => {
+                          await fahrgemeinschaftenRepository.bestaetigungAufheben(f.id, grund, akteur);
+                          toast && toast(tt("Bestätigung zurückgenommen — alle Beteiligten sind informiert"));
+                        })}>↩ {tt("Bestätigung zurücknehmen")}</button>}
+                  {darfIchSchreiben && f.status === "Abgelehnt" &&
+                    <button className="btn-ghost sm"
+                      title={tt("Die Ablehnung war ein Irrtum — die Fahrgemeinschaft gilt wieder")}
+                      onClick={() => mitGrund("Ablehnung aufheben — warum? (Pflicht)", "Ablehnung aufheben",
+                        async (grund) => {
+                          await fahrgemeinschaftenRepository.ablehnungAufheben(f.id, grund, akteur);
+                          toast && toast(tt("Ablehnung aufgehoben — die Fahrgemeinschaft gilt wieder"));
+                        })}>↩ {tt("Ablehnung aufheben (mit Grund)")}</button>}
+                  {darfIchSchreiben && (f.status === "Beendet" || f.status === "Änderung erforderlich") &&
+                    <button className="btn-ghost sm"
+                      title={tt("Wieder aktivieren — die Regeln 9/10 werden neu geprüft")}
+                      onClick={() => mitGrund("Wieder aktivieren — warum? (Pflicht)", "Wieder aktivieren",
+                        async (grund) => {
+                          await fahrgemeinschaftenRepository.statusSetzen(f.id, "Bestätigt", akteur, grund);
+                          toast && toast(tt("Wieder aktiv — bestätigt"));
+                        })}>↺ {tt("wieder aktivieren")}</button>}
+                  {/* Le CONDUCTEUR d'un équipage confirmé — sans dissoudre. */}
+                  {darfIchSchreiben && (f.status === "Bestätigt" || f.status === "Änderung erforderlich") &&
+                    <button className="btn-ghost sm"
+                      title={tt("Fahrer wechseln — der Führerschein wird geprüft, alle werden informiert")}
+                      onClick={async () => {
+                        const n = await frage({ titel: tt("Neuer Fahrer? (Name aus der Stammliste)"),
+                          eingabe: { label: tt("Fahrer"), vorgabe: (f.fahrer && f.fahrer.name) || "", pflicht: true },
+                          okLabel: tt("Weiter") });
+                        if (!n || !n.ok || !String(n.text).trim()) return;
+                        const ma = mitarbeiter.find((x) => gleicherName(x.name, n.text));
+                        await mitGrund("Warum wechselt der Fahrer? (Pflicht)", "Fahrer wechseln",
+                          async (grund) => {
+                            await fahrgemeinschaftenRepository.fahrerWechseln(f.id,
+                              { fahrerId: (ma && ma.id) || null, fahrerName: n.text, fuehrerscheine },
+                              grund, akteur);
+                            toast && toast(tt("Fahrer gewechselt — alle Beteiligten sind informiert"));
+                          });
+                      }}>🔁 {tt("Fahrer wechseln")}</button>}
                   {f.status === "Bestätigt" && !f.durchgefuehrt &&
                     <button className="btn-ghost sm" onClick={async () => {
                       try {

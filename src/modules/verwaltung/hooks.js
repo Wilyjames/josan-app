@@ -46,6 +46,20 @@ export function useVerwaltung() {
       refresh,
       dokumentTypSpeichern: aktion((a) => verwaltungRepository.dokumentTypSpeichern(a)),
       dokumentTypLoeschen: aktion((a, b) => verwaltungRepository.dokumentTypLoeschen(a, b)),
+      // 04.09.2026 — LE BOUTON EXISTAIT, LA PORTE EXISTAIT, LE HOOK NE LES
+      // PRÉSENTAIT PAS L'UN À L'AUTRE (audit SZENARIEN, « fonctions sans
+      // écran » n°176, verdict PARTIEL).
+      // MESURÉ : `VerwaltungBereich.jsx` rend « ⚠ Pflicht » / « · » sur chaque
+      // Dokumenttyp et appelle `vw.dokumentTypPflichtUmschalten(...)` ; les 23
+      // autres actions étaient ici, celle-là non. `vw.dokumentTypPflichtUmschalten`
+      // valait donc `undefined`, le `TypeError` tombait dans le
+      // `catch (e) { toast(tt(e.message)) }` de l'écran, et le clic ne
+      // produisait qu'un toast d'erreur. CONSÉQUENCE RÉELLE : la Verwaltung ne
+      // pouvait PAS rendre un document obligatoire — c'est-à-dire pas armer le
+      // blocage `planbar` J-30/J-7, la garde qui empêche d'envoyer sur un
+      // chantier un homme dont le Schein a expiré. Un écran qui ment sur son
+      // seul geste, exactement la famille « l'application ment à l'écran ».
+      dokumentTypPflichtUmschalten: aktion((id, akteur) => verwaltungRepository.dokumentTypPflichtUmschalten(id, akteur)),
       dokumentSpeichern: aktion((a) => verwaltungRepository.dokumentSpeichern(a)),
       dokumentLoeschen: aktion((a) => verwaltungRepository.dokumentLoeschen(a)),
       dokumentPruefen: aktion((a) => verwaltungRepository.dokumentPruefen(a)),

@@ -130,6 +130,10 @@ export const AUTO_RESET_BACKUP_KEY = "backup:admin_reset:latest";
 // ne connaissait pas — aucun chemin de retour ne la citait. Elle est nommée
 // ici, où vivent les chemins de retour ; demo/global.js l'importe.
 export const WERKSRESET_BACKUP_KEY = "backup:werksreset:latest";
+/** 04.09.2026 — l'état de l'application JUSTE AVANT la dernière restauration.
+ *  C'est la seule chose qui manquait pour qu'une restauration soit un geste
+ *  réversible et non une porte à sens unique. */
+export const VOR_WIEDERHERSTELLUNG_KEY = "backup:vor_wiederherstellung:latest";
 
 /** Le monde d'où vient une photo : la démo globale OU la démo locale. */
 const aktuelleWelt = () => ((istGlobalDemo() || DEMO) ? "demo" : "real");
@@ -410,6 +414,34 @@ export async function letztesResetBackup() {
   return { ...backup, quelle };
 }
 
+/** La photo prise juste avant la dernière restauration — ou `null`. */
+export async function vorWiederherstellungBackup() {
+  const b = await sGet(VOR_WIEDERHERSTELLUNG_KEY, null);
+  return (b && typeof b === "object" && b.keys) ? b : null;
+}
+
+/** ANNULER la dernière restauration. Motif obligatoire, comme tout geste de la
+ *  maison qui touche l'ensemble des données : il entre au Verlauf universel,
+ *  avec l'instant de la photo qu'on remet.
+ *
+ *  Elle re-photographie avant de remonter (`schnappschuss` reste vrai) : le
+ *  geste est donc une BASCULE — on peut revenir sur son annulation. Ce qui ne
+ *  se perd jamais, c'est l'un des deux états. */
+export async function letzteWiederherstellungRueckgaengig({ wer, grund } = {}) {
+  const g = String(grund || "").trim();
+  if (!g) throw new Error("Grund ist Pflicht");
+  const backup = await vorWiederherstellungBackup();
+  if (!backup) throw new Error("Kein Stand vor einer Wiederherstellung vorhanden — es gibt nichts rückgängig zu machen.");
+  const r = await backupWiederherstellen(backup);
+  try {
+    await logEreignis({ domaene: "system", aktion: "backup_wiederherstellung_rueckgaengig",
+      akteur: String(wer || "").trim() || null, grund: g,
+      vorher: "wiederhergestellter Stand", nachher: "Stand vor der Wiederherstellung",
+      details: { geschrieben: r.geschrieben, standVom: backup.erstelltAm || null } });
+  } catch { /* best effort — le retour a déjà eu lieu */ }
+  return r;
+}
+
 export async function letztesResetBackupWiederherstellen() {
   const backup = await letztesResetBackup();
   if (!backup) throw new Error("Keine automatische Sicherung vorhanden — weder von einer Zurücksetzung noch vom Werksreset.");
@@ -591,9 +623,25 @@ const schreibOrdnung = (k) => {
  *  SPEICHER ⑯ / R26 ⒣ : les blobs s'écrivent avant leurs index, et une
  *  restauration coupée jette une erreur qui dit combien a été écrit, sur quelle
  *  clé elle a cassé et ce qui reste — l'appelant peut reprendre ou revenir. */
-export async function backupWiederherstellen(obj) {
+export async function backupWiederherstellen(obj, { schnappschuss = true } = {}) {
   const fehler = backupPruefen(obj);
   if (fehler) throw new Error(fehler);
+  // 04.09.2026, agents (audit ENTSCHEIDUNGEN — « seul recours = backup global,
+  // DiagnoseView.jsx:769 » ; SZENARIEN S39) — UNE RESTAURATION S'ANNULE.
+  // Elle écrasait TOUTE l'application et rechargeait la page : si la photo
+  // était la mauvaise (le mauvais jour, le mauvais poste), il n'existait plus
+  // aucun chemin de retour — l'état d'avant n'était nulle part. La maison
+  // photographie déjà avant une remise à zéro (`dashboardsZuruecksetzen`) et
+  // avant un Werksreset ; le geste le plus lourd des trois ne le faisait pas.
+  // Il le fait maintenant, et `letzteWiederherstellungRueckgaengig()` remonte.
+  // Ici on écrit SANS passer par `sicherungAblegen` : sa règle « une photo
+  // plus légère n'écrase pas une plus lourde » protège une sauvegarde de
+  // secours, mais elle rendrait cet instantané-ci FAUX — l'annulation doit
+  // ramener l'instant d'AVANT, fût-il plus maigre, pas un instant plus ancien.
+  if (schnappschuss) {
+    try { await sSet(VOR_WIEDERHERSTELLUNG_KEY, await sammleBackup()); }
+    catch (e) { console.warn("[backup] Schnappschuss vor der Wiederherstellung", e); }
+  }
   const keys = obj.keys || {};
   const neuerIndex = Array.isArray(keys["plan:index"]) ? keys["plan:index"] : [];
   // Les semaines d'AUJOURD'HUI qui ne sont pas dans la photo : elles partent.
