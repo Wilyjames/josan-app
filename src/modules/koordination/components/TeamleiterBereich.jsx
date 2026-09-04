@@ -530,9 +530,14 @@ function AufgabeZeile({ t, ko, toast, akteur }) {
   );
 }
 
-function AlleAufgaben({ ko, toast, akteur }) {
+/** `startRolle` — le filtre Abteilung POSÉ D'AVANCE par la ligne cliquée dans
+ *  « ÜBERWACHUNG — ALLE ABTEILUNGEN » (audit C-16). Vide = tout, comme avant. */
+function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
   const [form, setForm] = useState(null);
-  const [fRolle, setFRolle] = useState("");
+  // 04.09.2026 — audit C-16 : l'écran s'ouvre DÉJÀ filtré sur l'Abteilung
+  // qu'on venait de regarder. Le `select` reste libre : c'est une valeur de
+  // départ, pas une contrainte.
+  const [fRolle, setFRolle] = useState(startRolle || "");
   const [fStatus, setFStatus] = useState("");
   // Bloc 26 : les six filtres de la mission — Mitarbeiter, service, statut,
   // priorité, date (création) et échéance.
@@ -821,8 +826,55 @@ export function OrganisationRuecknahme({ todo, akteur, onZurueck }) {
   );
 }
 
-function UeberwachungTab({ ko, toast, akteur = "teamleiter" }) {
+// EXPORTÉ POUR ÊTRE MESURÉ — même raison qu'`OrganisationRuecknahme` (l.791) :
+// un bloc d'écran qu'aucun banc ne peut rendre est un bloc dont personne ne
+// vérifie jamais ce que la personne reçoit vraiment (audit C-16).
+export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
+  onAbteilung = null, istErreichbar = () => false }) {
   const liste = useMemo(() => ueberwachung(ko.todos), [ko.todos]);
+  // ============================================================
+  //  04.09.2026 — RÈGLE (2) DE WILFRID · audit C-16.
+  //
+  //  CE QUI ÉTAIT MESURÉ : « ÜBERWACHUNG — ALLE ABTEILUNGEN » aligne une
+  //  LIGNE PAR ABTEILUNG avec quatre compteurs (offen / überfällig / kritisch
+  //  / erledigt). Une ligne rouge à « 7 überfällig » ne menait nulle part : il
+  //  fallait quitter l'onglet, aller dans « ALLE AUFGABEN » et reposer le
+  //  filtre Abteilung à la main. Le tableau nommait un problème et laissait
+  //  la personne le retrouver seule.
+  //
+  //  DEUX PORTES, DANS CET ORDRE :
+  //   ① l'ÉCRAN OÙ CES AUFGABEN VIVENT — « ALLE AUFGABEN — ALLE ABTEILUNGEN »
+  //      (vue `todosall`), le filtre Abteilung DÉJÀ POSÉ. Le chemin passe par
+  //      `onAbteilung`, que le composant d'écran fabrique à partir du `goto`
+  //      qu'il reçoit, et n'est proposé que si le profil a bien la vue
+  //      (`istErreichbar("todosall")` — la même liste que `roles.js`
+  //      DISPO_ALLOW : master, chefin et teamleiter l'ont).
+  //   ② à défaut — profil sans `todosall`, ligne « — » qui n'est pas une
+  //      Abteilung, ou composant monté sans `goto` — la BOÎTE DE LECTURE avec
+  //      les chiffres de la ligne. `gefahr: false` explicite (sans cette clé,
+  //      `FrageHost.jsx:42` peint la boîte en rouge alors qu'il n'y a RIEN à
+  //      confirmer) et un seul bouton, `okLabel: tt("Schließen")`.
+  // ============================================================
+  const abteilungLesen = (r, z) => frage({
+    titel: rolleLabel(r),
+    text: tt("ÜBERWACHUNG — ALLE ABTEILUNGEN"),
+    details: [
+      `${tt("offen")}: ${z.offen}`,
+      `${tt("überfällig")}: ${z.ueberfaellig}`,
+      `${tt("kritisch")}: ${z.kritisch}`,
+      `${tt("erledigt")}: ${z.erledigt}`,
+      `${tt("gesamt")}: ${z.offen + z.erledigt}`,
+    ].join("\n"),
+    gefahr: false,
+    okLabel: tt("Schließen"),
+  });
+  const abteilungOeffnen = (r, z) => {
+    if (onAbteilung && istErreichbar("todosall") && KOORD_ROLLEN.includes(r)) {
+      onAbteilung(r);
+      return;
+    }
+    abteilungLesen(r, z);
+  };
   const akzeptieren = async (id) => {
     try { await ko.todoOrganisationAkzeptieren({ id }); toast && toast("✓ " + tt("Organisation akzeptiert")); }
     catch (e) { toast && toast(tt(e.message), "err"); }
@@ -864,7 +916,13 @@ function UeberwachungTab({ ko, toast, akteur = "teamleiter" }) {
             {!zeilen.length && <div className="hint">{tt("Noch keine Aufgaben in den Abteilungen.")}</div>}
             {zeilen.length > 0 && <div className="table-scroll" style={{ maxHeight: 300, overflowY: "auto" }}><table className="tbl">
               <thead><tr><th>{tt("Abteilung")}</th><th className="r">{tt("offen")}</th><th className="r">{tt("überfällig")}</th><th className="r">{tt("kritisch")}</th><th className="r">{tt("erledigt")}</th></tr></thead>
-              <tbody>{zeilen.map(([r, z]) => (<tr key={r}>
+              {/* 04.09 — audit C-16 : la LIGNE ENTIÈRE s'ouvre. `klickbar()`
+                  (logic.js) est la forme unique de la maison : role="button",
+                  tabIndex, Enter ET Espace ; la classe `klickbar` porte le
+                  curseur et le focus visible (styles.js `tr.klickbar`). */}
+              <tbody>{zeilen.map(([r, z]) => (<tr key={r} className="klickbar"
+                title={tt("ALLE AUFGABEN — ALLE ABTEILUNGEN")}
+                {...klickbar(() => abteilungOeffnen(r, z))}>
                 <td className="b">{rolleLabel(r)}</td>
                 <td className="r mono">{z.offen}</td>
                 <td className="r mono" style={{ color: z.ueberfaellig ? "#A2332F" : undefined, fontWeight: z.ueberfaellig ? 800 : 400 }}>{z.ueberfaellig}</td>
@@ -927,12 +985,26 @@ function UeberwachungTab({ ko, toast, akteur = "teamleiter" }) {
 export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", mitarbeiter, week, lnState, einstellungen = null, istErreichbar = () => false, goto = () => {} }) {
   const ko = useKoordination();
   const kz = useKennzahlen({ ko, week, lnState, mitarbeiter: mitarbeiter || [], einstellungen });
+  // ============================================================
+  //  04.09.2026 — audit C-16 · LE FILTRE VOYAGE AVEC LE CLIC.
+  //
+  //  `goto` (App.jsx `go(view, wi)`) ne transporte QU'UNE vue : il n'a pas de
+  //  place pour « et filtre sur cette Abteilung ». Or ce composant reste MONTÉ
+  //  pendant tout le passage koord → todosall → ziele → ueberwachung
+  //  (App.jsx:2447 : les quatre vues rendent le MÊME élément, au même endroit
+  //  de l'arbre) — son état survit donc au changement de vue. La rolle cliquée
+  //  se pose ici, et `AlleAufgaben`, qui se monte juste après, la lit comme
+  //  valeur de départ de son filtre. Aucune ligne d'App.jsx n'est touchée.
+  // ============================================================
+  const [todosRolle, setTodosRolle] = useState("");
   if (ko.laedt) return <div className="hint">{tt("Wird geladen …")}</div>;
 
   switch (view) {
-    case "todosall":     return <AlleAufgaben ko={ko} toast={toast} akteur={akteur} />;
+    case "todosall":     return <AlleAufgaben ko={ko} toast={toast} akteur={akteur} startRolle={todosRolle} />;
     case "ziele":        return <ZieleTab ko={ko} toast={toast} />;
-    case "ueberwachung": return <UeberwachungTab ko={ko} toast={toast} akteur={akteur} />;
+    case "ueberwachung": return <UeberwachungTab ko={ko} toast={toast} akteur={akteur}
+      istErreichbar={istErreichbar}
+      onAbteilung={(r) => { setTodosRolle(r); goto("todosall"); }} />;
     case "koord":
     default:             return <KoordCockpit ko={ko} kz={kz} istErreichbar={istErreichbar} goto={goto} toast={toast} akteur={akteur} />;
   }

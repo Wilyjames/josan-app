@@ -14,6 +14,8 @@ import { getFile, downloadDataUrl } from "../../../lib/files.js";
 // n°310 (famille (ii), Wortlaut 162) : le mot du verrou vient de son
 // autorite unique — roles.js l. 400-402.
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
+// 04.09.2026 — « entfernen » retirait un justificatif de paie au premier clic.
+import { frage } from "../../../lib/frage.js";
 import { LN_STATUS_META } from "../logic.js";
 import { useSakraLn } from "../hooks.js";
 import SakraKanal from "./SakraKanal.jsx";
@@ -80,8 +82,33 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
     downloadDataUrl(eintrag.fname || "Leistungsnachweis", f.data);
   };
 
+  // ============================================================
+  //  04.09.2026 — CE QUI PART EST UNE PIÈCE DE PAIE.
+  //  `lnRepository.entfernen` fait `delete neu[key]` puis `sSet` (repository.js
+  //  l. 162-164) : le Nachweis ne tombe dans AUCUNE corbeille. Ce n'est pas le
+  //  🗑 du LN-Management, qui met le fichier au Papierkorb et le rend — ici,
+  //  la preuve d'une journée de travail disparaît. Le mot d'irréversibilité
+  //  est donc DÛ, et le mot à taper avec lui : taper « LÖSCHEN » est un acte
+  //  volontaire, un doigt distrait sur un téléphone ne l'est pas.
+  // ============================================================
   const zuruecknehmen = async (eintrag) => {
     if (nurLesen) return toast && toast(tt(MA_ANSICHT_SPERRWORT), "warn");
+    const namen = (eintrag.dateien || []).map((d) => d.fname).filter(Boolean);
+    const zeit = eintrag.rec && eintrag.rec.zeitraum;
+    if (!await frage({
+      gefahr: true,
+      titel: tt("Nachweis-Datei wirklich entfernen?"),
+      text: [
+        eintrag.baustelle || tt("Schicht"),
+        namen.length ? namen.join(" · ") : (eintrag.fname || tt("Datei")),
+        zeit && zeit.von
+          ? `${tt("Zeitraum")}: ${zeit.von} → ${zeit.bis || zeit.von}`
+          : (eintrag.dd ? `${tt(DAYS_S[eintrag.d])} ${dateLabel(eintrag.dd)}` : ""),
+      ].filter(Boolean).join(" · "),
+      details: tt("Dieser Schritt ist unwiderruflich."),
+      wort: tt("LÖSCHEN"),
+      okLabel: tt("Ja, entfernen"),
+    })) return;
     const r = await entfernen(eintrag);
     if (r && r.verweigert) toast && toast(tt("Bereits geprüft — kann nicht entfernt werden"), "warn");
     else toast && toast(tt("Upload entfernt"));

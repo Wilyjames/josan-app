@@ -246,14 +246,66 @@ export default function LnManagementView(props) {
   const ungelesen = (e) => ungeleseneDateien(e, geoeffnet.current);
   const mussOeffnen = (e) => entscheidungGesperrt(e, geoeffnet.current);
 
+  // ============================================================
+  //  04.09.2026 · §F — L'OBJET DE LA DÉCISION, NOMMÉ.
+  //  Un LN accepté pose le haken et met une journée de travail en paiement ;
+  //  refusé, il renvoie le Sakra à son bureau. Les deux partaient au PREMIER
+  //  clic. La boîte nomme donc la Baustelle, la PÉRIODE réellement couverte
+  //  par le Nachweis — pas seulement le jour de la carte, un LN couvre souvent
+  //  toute une semaine (n°61) — et l'homme qui l'a déposé.
+  // ============================================================
+  const lnGegenstand = (e) => {
+    const zr = e.rec && e.rec.zeitraum;
+    const periode = zr && zr.von
+      ? `${zr.von} → ${zr.bis || zr.von}`
+      : `${tt(DAYS_S[e.d])} ${e.dd ? dateLabel(e.dd) : ""}`.trim();
+    return [e.title, periode, e.sakra || (e.rec && e.rec.wer) || (e.team || []).join(", ")]
+      .filter(Boolean).join(" · ");
+  };
+
   const akzeptieren = async (e) => {
     if (mussOeffnen(e)) return toast && toast(tt("Bitte zuerst den Nachweis öffnen"), "warn");
+    // §F — la garde « ouvrir avant de juger » passe d'abord ; la question
+    // ensuite ; le magasin en dernier. PAS de mot d'irréversibilité : la porte
+    // de retour est dans ce fichier (`mgmt.akzeptanzZurueck`, plus bas).
+    if (!await frage({
+      titel: tt("Nachweis akzeptieren?"),
+      text: lnGegenstand(e),
+      details: [
+        tt("Der Haken wird auf der Baustelle gesetzt und der Sakra benachrichtigt."),
+        tt("Die Entscheidung kann später mit einem Grund zurückgenommen werden."),
+      ].join("\n"),
+      gefahr: true,
+      okLabel: tt("Ja, akzeptieren"),
+    })) return;
     await mgmt.akzeptieren(e);
   };
   const ablehnenStart = (e) => { setAblehnZiel(e.key); setGrundId(ABLEHNUNG_GRUENDE[0].id); setNote(""); };
   const ablehnenSenden = async (e) => {
     if (mussOeffnen(e)) return toast && toast(tt("Bitte zuerst den Nachweis öffnen"), "warn");
-    await mgmt.ablehnen(e, grundId, note.trim());
+    // §F — le motif standardisé est TOUJOURS choisi (le <select> a un défaut) ;
+    // la note libre, elle, est facultative à l'écran. Si elle est déjà écrite,
+    // la boîte la relit ; sinon elle la DEMANDE (Pflicht) — un refus qui ne dit
+    // pas au Sakra quoi corriger le renvoie deviner, et c'est déjà ce
+    // qu'exige le Kraftstoff voisin.
+    const schon = note.trim();
+    const antwort = await frage({
+      titel: tt("Nachweis ablehnen?"),
+      text: lnGegenstand(e),
+      details: [
+        `${tt("Ablehnungsgrund")}: ${tt(grundLabel(grundId))}`,
+        schon ? `${tt("Notiz")}: „${schon}“` : "",
+        tt("Der Sakra wird benachrichtigt und kann den Nachweis korrigiert neu hochladen."),
+      ].filter(Boolean).join("\n"),
+      gefahr: true,
+      okLabel: tt("Ja, ablehnen"),
+      ...(schon ? {} : { eingabe: {
+        label: tt("Notiz an den Sakra (was genau korrigieren?)"), pflicht: true, mehrzeilig: true } }),
+    });
+    // Sans `eingabe`, `frage` rend un BOOLÉEN ; avec, un `{ok,text}`. Lire la
+    // mauvaise forme rendrait un refus muet « accepté » (lib/frage.js l. 43).
+    if (schon ? !antwort : !(antwort && antwort.ok)) return;
+    await mgmt.ablehnen(e, grundId, schon || String((antwort && antwort.text) || "").trim());
     setAblehnZiel(null); setNote("");
   };
   const zuordnenStart = (e) => {

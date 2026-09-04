@@ -11,6 +11,11 @@ import { euro } from "../../../lib/format.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { dayDate, isoDay, DAYS_S, dateLabel, revDate } from "../../../lib/dates.js";
 import { mitAutoRecap, istGenehmigt, periodenKey, periodenLabel } from "../logic.js";
+// 04.09.2026 — RÈGLE (2) DE WILFRID · audit C-5. La forme UNIQUE d'une tuile
+// ouvrable de la maison (role="button" + tabIndex + Enter/Espace) : une seule
+// définition, pour que le clavier ne soit jamais oublié dans un coin de l'app.
+import { klickbar } from "../../koordination/logic.js";
+import { frage } from "../../../lib/frage.js";
 
 const PERIODEN_UI = [["tag", "Tag"], ["woche", "Woche"], ["monat", "Monat"]];
 
@@ -22,8 +27,53 @@ function verschoben(iso, periode, richtung) {
   return isoDay(d);
 }
 
-function AnfrageChips({ z }) {
+function AnfrageChips({ z, onBeleg }) {
   const a = z.anfrage;
+  // ============================================================
+  //  04.09.2026 — RÈGLE (2) DE WILFRID · audit C-5.
+  //
+  //  CE QUI ÉTAIT MESURÉ : « 🧾 Beleg fehlt » en ROUGE, et aucune porte. La
+  //  personne voit qu'il manque une pièce, mais doit retrouver de mémoire
+  //  QUELLE Anfrage, pour QUI, pour QUELLE Schicht — dans un autre segment de
+  //  l'écran Kraftstoff (« Leitstand (Anfragen & Belege) »). Un avertissement
+  //  rouge sans chemin est un reproche, pas une information.
+  //
+  //  DEUX PORTES, DANS CET ORDRE :
+  //   ① `onBeleg` — le goto vers le Leitstand des Belege, quand l'écran qui
+  //      monte ce composant le passe. AUJOURD'HUI PERSONNE NE LE PASSE : voir
+  //      la ligne exacte rendue dans `offen` (legacy/App.jsx:8027, le montage
+  //      `<MitAutoRecap weeks=… anfragen=… startIso=…/>` du segment « Woche »
+  //      de KraftstoffView) — App.jsx est hors du périmètre de cette session.
+  //   ② à défaut, la BOÎTE DE LECTURE : le nom du Mitarbeiter, sa Schicht
+  //      (jour, date, heure, Baustelle) et ce qui manque exactement.
+  //      `gefahr: false` explicite — sans cette clé, `FrageHost.jsx:42` peint
+  //      la boîte en rouge alors qu'on ne demande RIEN à confirmer — et un
+  //      seul bouton, `okLabel: tt("Schließen")`.
+  // ============================================================
+  const belegLesen = () => frage({
+    titel: tt("Beleg fehlt"),
+    text: `${z.name} · ${DAYS_S[z.tag] ? tt(DAYS_S[z.tag]) : ""} ${dateLabel(revDate(z.datumIso))}`.trim(),
+    details: [
+      `${tt("Mitarbeiter")}: ${z.name || "—"}`,
+      `${tt("Baustelle")}: ${z.baustelle || "—"}`,
+      `${tt("Uhrzeit")}: ${z.uhrzeit || "—"}`,
+      `${tt("Anfrage")}: ${tt("freigegeben")}`
+        + (a && a.betragFreigegeben != null ? ` · ${euro(a.betragFreigegeben)}` : ""),
+      `${tt("Tankbeleg")}: ${tt("Beleg fehlt")}`,
+      "",
+      tt("Nur die Mitarbeiter mit Auto — nicht der ganze Plan. Jede freigegebene Anfrage braucht ihren Tankbeleg; fehlende Belege stehen rot markiert."),
+    ].join("\n"),
+    gefahr: false,
+    okLabel: tt("Schließen"),
+  });
+  // `klickbar()` appelle la fonction SANS argument au clavier : l'événement
+  // est donc facultatif ici. Le stopPropagation garde le chip seul maître de
+  // son clic, le jour où la ligne entière deviendra ouvrable à son tour.
+  const belegOeffnen = (ev) => {
+    if (ev && ev.stopPropagation) ev.stopPropagation();
+    if (onBeleg) { onBeleg(a, z); return; }
+    belegLesen();
+  };
   if (!a) return <span className="kf-chip grau">{tt("ohne Anfrage")}</span>;
   if (istGenehmigt(a.status))
     return (<>
@@ -31,7 +81,9 @@ function AnfrageChips({ z }) {
       {z.ausAnfrage && <span className="kf-chip amber">⛽ {tt("aus Anfrage")}</span>}
       <span className="kf-chip gruen">✓ {tt("freigegeben")} {a.betragFreigegeben != null ? euro(a.betragFreigegeben) : ""}</span>
       {z.belegFehlt
-        ? <span className="kf-chip rot">🧾 {tt("Beleg fehlt")}</span>
+        ? <span className="kf-chip rot klickbar"
+            title={onBeleg ? tt("Leitstand (Anfragen & Belege)") : tt("Details")}
+            {...klickbar(belegOeffnen)}>🧾 {tt("Beleg fehlt")}</span>
         : <span className="kf-chip grau">🧾 {tt("Beleg da")}</span>}
     </>);
   if (a.status === "eingereicht")
@@ -39,7 +91,10 @@ function AnfrageChips({ z }) {
   return <span className="kf-chip rot">{tt("Anfrage abgelehnt")}</span>;
 }
 
-export default function MitAutoRecap({ weeks, anfragen, startIso }) {
+/** `onBeleg(anfrage, zeile)` — la porte vers le Leitstand des Belege (audit
+ *  C-5). Facultative : sans elle, le chip « Beleg fehlt » ouvre la boîte de
+ *  lecture, jamais rien de muet. */
+export default function MitAutoRecap({ weeks, anfragen, startIso, onBeleg = null }) {
   const [periode, setPeriode] = useState("woche");
   const [anker, setAnker] = useState(
     () => startIso || isoDay(new Date()));
@@ -96,7 +151,7 @@ export default function MitAutoRecap({ weeks, anfragen, startIso }) {
               <b className="kf-recap-n">{z.name}</b>
               <span className="kf-recap-b">{z.baustelle}</span>
               <span className="kf-recap-u">{z.uhrzeit || "—"}</span>
-              <span className="kf-recap-c"><AnfrageChips z={z} /></span>
+              <span className="kf-recap-c"><AnfrageChips z={z} onBeleg={onBeleg} /></span>
             </div>
           ))}
         </div>

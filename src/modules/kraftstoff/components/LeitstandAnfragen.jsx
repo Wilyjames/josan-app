@@ -14,6 +14,10 @@ import { statusInfo, leitstandSortiert, routenPunkte, gegenstandslosIndex,
   genehmigteDesMonats } from "../logic.js";
 import { tuevInfo } from "../../fuhrpark/logic.js";
 import { darfSchreiben } from "../../../lib/roles.js";
+// 04.09.2026 (§F de l'audit) — les deux décisions d'ARGENT de cet écran
+// partaient au PREMIER clic : « ✓ Annehmen & senden » libérait le montant,
+// « ✕ Ablehnen » fermait la demande, sans que personne ne demande rien.
+import { frage } from "../../../lib/frage.js";
 // §4.3 — le score de plausibilité, le traitement groupé et la prévision.
 import { plausibilitaet, plausiUmfeldAus, PLAUSI_WORT, gruppierbar, kraftstoffPrognose } from "../plausibilitaet.js";
 import DateiLink from "./DateiLink.jsx";
@@ -75,11 +79,44 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
   // Baustellen de la demande (multi-Baustelle). Défaut = toutes.
   const [nurFuer, setNurFuer] = useState(() => new Set((a.baustellen || []).map((b) => b.schichtId)));
 
+  // ============================================================
+  //  04.09.2026 · §F — CE QUE LA QUESTION DOIT NOMMER.
+  //  Une boîte qui dit « Bist du sicher ? » et rien d'autre ne protège
+  //  personne : elle apprend à répondre oui. Les deux décisions de cet écran
+  //  nomment donc l'HOMME, la MISSION et l'ARGENT — calculés une seule fois,
+  //  lus par l'acceptation comme par le refus, pour que les deux boîtes ne
+  //  puissent jamais diverger.
+  // ============================================================
+  const wer = a.name || a.maId || "—";
+  const schichtLabel = a.besonderheit
+    ? `⭐ ${tt("Besonderheit")}: ${a.besonderheitGrund || ""}`
+    : (a.schichtInfo
+      ? [a.schichtInfo.baustelle, tt(a.schichtInfo.tagLabel || ""), a.schichtInfo.datum]
+        .filter(Boolean).join(" · ")
+      : tt("Schicht"));
+
   const tuAnnehmen = async () => {
     if (!dateiGeprueft) return toast && toast(tt("Bitte zuerst den hochgeladenen Beleg öffnen"), "warn");
     const b = parseFloat(String(betrag).replace(",", "."));
     if (!(b >= 0)) { toast && toast(tt("Freigegebenen Betrag angeben"), "warn"); return; }
     if (!clean(notiz)) { toast && toast(tt("Bearbeitungs-Notiz ist Pflicht"), "warn"); return; }
+    // §F — la question vient APRÈS les gardes (on ne demande pas de confirmer
+    // un acte qui n'aurait pas lieu) et AVANT le magasin. La Notiz est déjà
+    // Pflicht à l'écran : on la RAPPELLE, on ne la redemande pas.
+    // PAS de mot d'irréversibilité : la décision se reprend — les deux portes
+    // de retour (`wiederOeffnen`, `korrigieren`) sont dans ce même fichier.
+    if (!await frage({
+      titel: tt("Anfrage freigeben?"),
+      text: `${wer} · ${schichtLabel} · ${euro(b)}`,
+      details: [
+        a.betragVorschlag != null && Math.abs(b - a.betragVorschlag) >= 0.005
+          ? `${tt("Vorschlag")}: ${euro(a.betragVorschlag)} → ${tt("Freigegeben")}: ${euro(b)}` : "",
+        `${tt("Notiz")}: „${clean(notiz)}“`,
+        tt("Die Entscheidung kann später mit einem Grund zurückgenommen werden."),
+      ].filter(Boolean).join("\n"),
+      gefahr: true,
+      okLabel: tt("Ja, freigeben"),
+    })) return;
     setBusy(true);
     try {
       const r = await annehmen({ anfrageId: a.id, betragFreigegeben: b, notiz,
@@ -94,6 +131,21 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
   const tuAblehnen = async () => {
     if (!dateiGeprueft) return toast && toast(tt("Bitte zuerst den hochgeladenen Beleg öffnen"), "warn");
     if (!clean(grund)) { toast && toast(tt("Ablehnungsgrund ist Pflicht"), "warn"); return; }
+    // §F — le motif est DÉJÀ saisi à l'écran (Pflicht, ligne au-dessus) : la
+    // boîte le relit au décideur au lieu d'ouvrir un second champ pour le même
+    // texte. Redemander ce qui vient d'être écrit est la meilleure façon
+    // d'apprendre à valider sans lire.
+    if (!await frage({
+      titel: tt("Anfrage ablehnen?"),
+      text: `${wer} · ${schichtLabel} · ${a.betragVorschlag != null ? euro(a.betragVorschlag) : "—"}`,
+      details: [
+        `${tt("Ablehnungsgrund")}: „${clean(grund)}“`,
+        tt("Der Mitarbeiter wird mit deinem Grund benachrichtigt. Die Entscheidung steht mit deinem Namen im Verlauf."),
+        tt("Die Entscheidung kann später mit einem Grund zurückgenommen werden."),
+      ].join("\n"),
+      gefahr: true,
+      okLabel: tt("Ja, ablehnen"),
+    })) return;
     setBusy(true);
     try {
       await ablehnen({ anfrageId: a.id, grund });

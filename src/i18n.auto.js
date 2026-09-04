@@ -3,6 +3,16 @@ export default {
   "fr": {
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
+    "Anfrage freigeben?": "Libérer cette demande ?",
+    "Anfrage ablehnen?": "Refuser cette demande ?",
+    "Nachweis akzeptieren?": "Accepter ce justificatif ?",
+    "Ja, akzeptieren": "Oui, accepter",
+    "Nachweis ablehnen?": "Refuser ce justificatif ?",
+    "Der Haken wird auf der Baustelle gesetzt und der Sakra benachrichtigt.": "La coche est posée sur le chantier et le Sakra est prévenu.",
+    "Der Sakra wird benachrichtigt und kann den Nachweis korrigiert neu hochladen.": "Le Sakra est prévenu et peut redéposer le justificatif corrigé.",
+    "Nachweis-Datei wirklich entfernen?": "Retirer vraiment le fichier du justificatif ?",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
     "Kostenmodell ändern?": "Modifier le modèle de coûts ?",
     "Kostenmodell ändern": "Modifier le modèle de coûts",
     "werden ab sofort anders auf die Baustellen verteilt. Alle Auswertungen dieses Zeitraums ändern sich.": "seront désormais répartis autrement sur les chantiers. Toutes les analyses de cette période changent.",
@@ -6132,6 +6142,16 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "Anfrage freigeben?": "Release this request?",
+    "Anfrage ablehnen?": "Reject this request?",
+    "Nachweis akzeptieren?": "Accept this proof of performance?",
+    "Ja, akzeptieren": "Yes, accept",
+    "Nachweis ablehnen?": "Reject this proof of performance?",
+    "Der Haken wird auf der Baustelle gesetzt und der Sakra benachrichtigt.": "The check mark is set on the site and the Sakra is notified.",
+    "Der Sakra wird benachrichtigt und kann den Nachweis korrigiert neu hochladen.": "The Sakra is notified and can upload the corrected proof again.",
+    "Nachweis-Datei wirklich entfernen?": "Really remove the proof file?",
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
     "Kostenmodell ändern?": "Change the cost model?",
@@ -12267,6 +12287,16 @@ export default {
   "tr": {
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
+    "Anfrage freigeben?": "Talep onaylansın mı?",
+    "Anfrage ablehnen?": "Talep reddedilsin mi?",
+    "Nachweis akzeptieren?": "Hizmet belgesi kabul edilsin mi?",
+    "Ja, akzeptieren": "Evet, kabul et",
+    "Nachweis ablehnen?": "Hizmet belgesi reddedilsin mi?",
+    "Der Haken wird auf der Baustelle gesetzt und der Sakra benachrichtigt.": "İşaret şantiyeye konulur ve Sakra bilgilendirilir.",
+    "Der Sakra wird benachrichtigt und kann den Nachweis korrigiert neu hochladen.": "Sakra bilgilendirilir ve belgeyi düzelterek yeniden yükleyebilir.",
+    "Nachweis-Datei wirklich entfernen?": "Belge dosyası gerçekten kaldırılsın mı?",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
     "Kostenmodell ändern?": "Maliyet modeli değiştirilsin mi?",
     "Kostenmodell ändern": "Maliyet modelini değiştir",
     "werden ab sofort anders auf die Baustellen verteilt. Alle Auswertungen dieses Zeitraums ändern sich.": "bundan sonra şantiyelere farklı dağıtılacak. Bu dönemin tüm değerlendirmeleri değişir.",
@@ -18398,6 +18428,16 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "Anfrage freigeben?": "Zatwierdzić ten wniosek?",
+    "Anfrage ablehnen?": "Odrzucić ten wniosek?",
+    "Nachweis akzeptieren?": "Zaakceptować ten dowód wykonania?",
+    "Ja, akzeptieren": "Tak, zaakceptuj",
+    "Nachweis ablehnen?": "Odrzucić ten dowód wykonania?",
+    "Der Haken wird auf der Baustelle gesetzt und der Sakra benachrichtigt.": "Znacznik zostaje ustawiony na budowie, a Sakra otrzymuje powiadomienie.",
+    "Der Sakra wird benachrichtigt und kann den Nachweis korrigiert neu hochladen.": "Sakra otrzymuje powiadomienie i może ponownie przesłać poprawiony dowód.",
+    "Nachweis-Datei wirklich entfernen?": "Naprawdę usunąć plik dowodu?",
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
     "Kostenmodell ändern?": "Zmienić model kosztów?",
@@ -24532,6 +24572,16 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "Anfrage freigeben?": "Aprobi această cerere?",
+    "Anfrage ablehnen?": "Respingi această cerere?",
+    "Nachweis akzeptieren?": "Accepți această dovadă de prestație?",
+    "Ja, akzeptieren": "Da, acceptă",
+    "Nachweis ablehnen?": "Respingi această dovadă de prestație?",
+    "Der Haken wird auf der Baustelle gesetzt und der Sakra benachrichtigt.": "Bifa este pusă pe șantier și Sakra este anunțat.",
+    "Der Sakra wird benachrichtigt und kann den Nachweis korrigiert neu hochladen.": "Sakra este anunțat și poate reîncărca dovada corectată.",
+    "Nachweis-Datei wirklich entfernen?": "Chiar elimini fișierul dovezii?",
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
     "Kostenmodell ändern?": "Modificați modelul de costuri?",

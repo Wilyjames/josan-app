@@ -7830,7 +7830,7 @@ function KraftstoffFuelView(props){
     {seg==="leitstand"&&<KraftstoffLeitstand wer={wer} drole={drole} toast={props.toast} weeks={props.data.weeks}
       preisEurL={+((props.data.stammdaten||{}).preis)||null}
       kaesten={kaesten} zuordnung={tbZuordnungQ.data||{}} onZuordnen={tbZuordnen} onAufheben={tbAufheben}/>}
-    {seg==="v1"&&<KraftstoffView {...props} anfragen={lt.anfragen}/>}
+    {seg==="v1"&&<KraftstoffView {...props} anfragen={lt.anfragen} onBeleg={()=>setSeg("leitstand")}/>}
   </div>);
 }
 // ============================================================
@@ -7885,7 +7885,7 @@ const wochenMonatsTitel=(rec)=>{
   return tt("Ganze Woche")+" · "
     +ms.map(x=>`${monthLabel(x.mk)}: ${x.tage} ${tt("Tage")} · ${euro(x.eur)}`).join(" · ");
 };
-function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,anfragen}){
+function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,anfragen,onBeleg}){
   const sd=data.stammdaten;
   const[seg,setSeg]=useState("woche");
   const[busyW,setBusyW]=useState("");
@@ -8024,7 +8024,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
     </div>
     {seg==="woche"&&(week?<div className="fuel-cols">
       <FuelSec week={week} sd={sd} drole={drole} setStammdaten={setStammdaten} anfragen={anfragen}/>
-      <MitAutoRecap weeks={data.weeks} anfragen={anfragen} startIso={isoDay(revDate(week.monday))}/></div>:<Empty>{tt("Keine Woche vorhanden.")}</Empty>)}
+      <MitAutoRecap weeks={data.weeks} anfragen={anfragen} startIso={isoDay(revDate(week.monday))} onBeleg={onBeleg}/></div>:<Empty>{tt("Keine Woche vorhanden.")}</Empty>)}
     {seg==="verlauf"&&<>
     {(()=>{const pg=fuelPrognose(data,fuelwk,week&&week.tag);if(!pg)return null;
       const ist=pg.ist;return(<Sec n="⛽" t="KRAFTSTOFF-PROGNOSE — LAUFENDE WOCHE"

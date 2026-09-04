@@ -3920,8 +3920,8 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .nc-rueck{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;padding-top:6px;border-top:1px dashed ${C.line}}
 .nc-rueck-b{color:${C.slate};background:transparent;border:1px solid ${C.line}}
 .nc-rueck-b:disabled{opacity:.5;cursor:not-allowed}
-.nc-rueck-g{flex:1;min-width:140px;font-size:var(--fs-xs);padding:3px 6px}
-.nc-grund{flex:1 1 100%;min-width:140px;font-size:var(--fs-xs);padding:3px 6px;margin-bottom:4px}
+.nc-rueck-g{flex:1;min-width:140px} /* 04.09 (16 h) : hauteur de .inp, loi du pouce */
+.nc-grund{flex:1 1 100%;min-width:140px;margin-bottom:4px} /* 04.09 (16 h) : hauteur de .inp */
 .nc-ablehngrund{color:${C.red}}
 .nc-alle-zurueck{opacity:.85}
 .an-geaendert{margin:2px 0 4px;color:${C.amber}}
@@ -3974,6 +3974,9 @@ tr.klickbar:focus-visible{outline:2px solid ${C.amber};outline-offset:-2px}
 .kpi.klickbar{cursor:pointer}
 .kpi.klickbar:hover{border-color:${C.amber}}
 .kpi.klickbar:focus-visible{outline:2px solid ${C.amber};outline-offset:2px}
+.kf-chip.klickbar{cursor:pointer} /* 04.09 (15 h 30) : le chip « Beleg fehlt » s ouvre — meme patron que les cinq autres */
+.kf-chip.klickbar:hover{border-color:${C.amber}}
+.kf-chip.klickbar:focus-visible{outline:2px solid ${C.amber};outline-offset:2px}
 .uk-akt .lbl{display:flex;flex-direction:column;gap:4px;margin:0}
 .kf-lt-akt>.lbl,.kf-item-z>.lbl,.kf-item-z span>.lbl{margin:0;min-width:0}
 .kf-lt-akt>.lbl:has(.inp.w-text),.kf-item-z span>.lbl:has(.inp.w-text){flex:1 1 24ch}

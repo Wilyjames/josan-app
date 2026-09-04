@@ -19,6 +19,11 @@ import { lnPriorisieren, mehrerloesPotenzial, lnPruefscore, LN_STUFE_WORT } from
 // la maison (role="button" + tabIndex + Enter/Espace). Une seule définition,
 // pour que le clavier ne soit jamais oublié dans un coin de l'app.
 import { klickbar } from "../../koordination/logic.js";
+// 04.09.2026 — audit C-4 : la tuile « Mehrerlöspotenzial » résume un CALCUL,
+// pas un objet ; elle n'a donc aucune cible LN où aller. Sa porte est une
+// boîte de LECTURE (`gefahr: false`, un seul bouton « Schließen ») qui montre
+// les chiffres qui composent l'estimation.
+import { frage } from "../../../lib/frage.js";
 
 const STUFE_FARBE = { sauber: "gruen", kleine_abweichung: "grau",
   pruefen: "orange", kritisch: "rot", ungeprueft: "grau" };
@@ -71,6 +76,45 @@ export default function LnPruefPanel({ liste = [], alleWochen = [], stundensatz 
         unterschrift: (e.rec && e.rec.unterschrift) || "", dateiId: e.fileId },
       { baustelle: e.title, anr: e.anr, personen: e.team, stunden: e.stunden || 0 }) }))
     .filter((x) => x.s.unterschiede.length), [liste]);
+
+  // ============================================================
+  //  04.09.2026 — RÈGLE (2) DE WILFRID · audit C-4.
+  //
+  //  CE QUI ÉTAIT MESURÉ : « ≈ 3 480 € » sur une carte de Baustelle, et rien
+  //  derrière. Le chiffre est une ESTIMATION composée (heures travaillées ×
+  //  taux horaire, plus les heures faites au-delà du plan) : sans les nombres
+  //  qui la composent, personne ne peut décider s'il vaut la peine d'aller
+  //  relancer le client. Une tuile muette qui annonce de l'argent est pire
+  //  qu'une tuile absente.
+  //
+  //  POURQUOI UNE BOÎTE DE LECTURE ET PAS UN `goto` : contrairement aux deux
+  //  autres blocs de ce panneau, l'objet résumé N'EST PAS un LN — il n'y en a
+  //  justement aucun. `mehrerloesPotenzial()` agrège des Schichten par
+  //  Baustelle ; il n'existe aucun écran où « ce potentiel » vit. La porte est
+  //  donc le CALCUL lui-même, en lecture seule : `gefahr: false` (n°42 de
+  //  l'audit : sans cette clé explicite, `FrageHost` peint la boîte en ROUGE)
+  //  et `okLabel: tt("Schließen")` — un seul bouton, rien à confirmer.
+  // ============================================================
+  const potenzialLesen = (p) => frage({
+    titel: tt("Gearbeitet, aber von keinem LN gedeckt"),
+    text: p.baustelle,
+    details: [
+      // Les raisons telles que le calcul les a nommées (`gruende`).
+      ...(p.gruende || []).map((g) => "• " + tt(g)),
+      `${tt("Stunden")}: ${p.stunden} h`
+        + (p.anzahl ? ` · ${p.anzahl} × ${tt("Schicht")}` : ""),
+      // Le produit est ÉCRIT, pas seulement son résultat : heures × taux.
+      // Sans taux horaire (`stundensatz` 0), la ligne n'existe pas : on donne
+      // les heures, jamais un montant inventé (règle du bloc, l.29).
+      ...(p.betrag != null
+        ? [`${tt("Betrag")}: ${p.stunden} h × ${euro(stundensatz)} = ${euro(p.betrag)}`]
+        : []),
+      "",
+      tt("Eine Schätzung aus den geleisteten Stunden — nie ein gesicherter Erlös. Sie sagt, wo nachzuhaken sich lohnt."),
+    ].join("\n"),
+    gefahr: false,
+    okLabel: tt("Schließen"),
+  });
 
   if (!prioritaet.length && !potenzial.length && !scores.length) return null;
 
@@ -141,8 +185,16 @@ export default function LnPruefPanel({ liste = [], alleWochen = [], stundensatz 
           <div className="lbl" style={{ marginTop: 12 }}>{tt("Gearbeitet, aber von keinem LN gedeckt")}</div>
           <div className="hint">{tt("Eine Schätzung aus den geleisteten Stunden — nie ein gesicherter Erlös. Sie sagt, wo nachzuhaken sich lohnt.")}</div>
           <div className="kf-liste">
+            {/* 04.09 — audit C-4 : la tuile ENTIÈRE ouvre le calcul. `klickbar()`
+                (koordination/logic.js) est la forme unique de la maison :
+                role="button", tabIndex, Enter ET Espace — une tuile qui ne
+                s'ouvre qu'à la souris n'est ouverte que pour la moitié des
+                gens. La classe `klickbar` porte le curseur et le focus visible
+                (styles.js `.kf-item.klickbar`). */}
             {potenzial.map((p) => (
-              <div key={p.baustelle} className="kf-item orange">
+              <div key={p.baustelle} className="kf-item orange klickbar"
+                title={tt("Details")}
+                {...klickbar(() => potenzialLesen(p))}>
                 <div className="kf-item-h">
                   <b className="kf-item-t">🚧 {p.baustelle}</b>
                   <span className="grow" />
