@@ -1318,7 +1318,7 @@ html{scroll-behavior:smooth}
 html,body{max-width:100vw;overflow-x:hidden}
 img,svg,canvas,video{max-width:100%;height:auto}
 .shell,.content,.login,.lg-brand,.lg-brand-in,.lg-form,.sec,.sec-b,.mainbar,.kpis,.cock-cols,.msgs-layout,.bcard{min-width:0}
-.burger{display:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;border:1.5px solid rgba(19,26,38,.14);background:rgba(255,255,255,.92);font-size:var(--fs-2xl);line-height:1;cursor:pointer;color:#12253D;flex:0 0 auto;padding:0}
+.burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;border-radius:12px;border:1.5px solid rgba(19,26,38,.14);background:rgba(255,255,255,.92);font-size:var(--fs-2xl);line-height:1;cursor:pointer;color:#12253D;flex:0 0 auto;padding:0}
 .burger:active{transform:scale(.94)}
 .mainbar-tools{display:flex;align-items:center;gap:7px;margin-left:auto;flex:0 0 auto}
 .mbt{width:38px;height:38px;border-radius:11px;border:1px solid rgba(19,26,38,.12);background:rgba(255,255,255,.88);font-size:var(--fs-lg);cursor:pointer;display:flex;align-items:center;justify-content:center;color:#12253D;flex:0 0 auto;padding:0;box-shadow:0 5px 15px rgba(18,37,61,.06)}
@@ -2866,7 +2866,11 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
  .kv{white-space:normal;overflow-wrap:anywhere;font-size:clamp(15px,4.6vw,22px);line-height:1.12}
  .kv.long{font-size:clamp(13px,4vw,16.5px)}
 }
-@media(max-width:360px){.kpis,.kpis.big{grid-template-columns:1fr!important}} /* bat le !important 1fr 1fr du bloc ≤540px */
+/* 04.09.2026 (ronde RESPONSIVE, coquille) : 360 -> 420 px. Une tuile KPI a
+   besoin d'environ 170 px pour poser son grand chiffre ET sa sous-ligne ;
+   a 400 px d'ecran, deux colonnes laissaient 175 px moins les gouttieres et
+   le grand chiffre repliait au milieu d'un montant. Une colonne sous 420. */
+@media(max-width:420px){.kpis,.kpis.big{grid-template-columns:1fr!important}} /* bat le !important 1fr 1fr du bloc ≤540px */
 
 /* -- 2. Profil · Verfügbarkeit : 7 colonnes lisibles, dates sans chevauchement -- */
 .verf-grid{grid-template-columns:repeat(7,minmax(0,1fr))}
@@ -4167,5 +4171,285 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .kf-item-n{flex:0 0 auto;font-size:var(--fs-lg);line-height:1}
 @media(max-width:760px){.dispo-chat .sec-h>.btn-ghost.sm{order:-1;flex:0 0 auto;margin:0 0 6px 12px!important}}
 .dispo-chat .bubbles .dayname{margin-top:6px}
+/* Ziele/Aufgaben : la consigne « Nachzubessern » (Wilfrid 19 h 55) */
+.hint.orange{background:${C.amberSoft};color:${C.amber};border-left:3px solid ${C.amber}}
+[data-theme=dark] .hint.orange{background:#2E2213;color:#D9A05B}
+/* ---- ronde RESPONSIVE (Wilfrid 20 h 25 : « toute l app mobile responsive, d urgence ») — regles rendues par les constructeurs ---- */
+/* Dispo legacy : la table qui devient carte sous 620 px */
+.table-scroll.ts-karten{overflow:auto}
+.tbl.tbl-karten{width:100%}
+@media(max-width:620px){.table-scroll.ts-karten{overflow:visible;max-height:none}}
+@media(max-width:620px){.tbl.tbl-karten,.tbl.tbl-karten tbody,.tbl.tbl-karten tr,.tbl.tbl-karten td{display:block;width:100%}}
+@media(max-width:620px){.tbl.tbl-karten thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@media(max-width:620px){.tbl.tbl-karten tbody tr{background:${C.card};border:1px solid ${C.line};border-left:4px solid ${C.prim};border-radius:14px;padding:10px 12px;margin-bottom:10px;box-shadow:var(--sh)}}
+@media(max-width:620px){.tbl.tbl-karten tbody tr:hover td{background:transparent}}
+@media(max-width:620px){.tbl.tbl-karten td{border-bottom:0;padding:5px 0;text-align:left}.tbl.tbl-karten td.r{text-align:left}}
+@media(max-width:620px){.tbl.tbl-karten td[data-lbl]:before{content:attr(data-lbl);display:block;font-size:var(--fs-xxs);font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:${C.slate};margin-bottom:3px}}
+@media(max-width:620px){.tbl.tbl-karten td .inp,.tbl.tbl-karten td .datum-feld,.tbl.tbl-karten td select.inp{width:100%;max-width:100%;min-height:44px}}
+@media(max-width:620px){.tbl.tbl-karten td:last-child{display:flex;justify-content:flex-end;padding-top:8px}.tbl.tbl-karten td:last-child .edp-del{min-width:44px;min-height:44px}}
+@media(max-width:620px){.tbl.tbl-karten td .konto-st{gap:10px}.tbl.tbl-karten td .konto-st .linkbtn{min-height:44px;display:inline-flex;align-items:center}}
+[data-theme=dark] .tbl.tbl-karten tbody tr{background:#1B222D;border-color:#28323F}
+/* les largeurs nommees qui remplacent les px du JSX */
+.row2.row2-eng{max-width:380px;margin:0 auto}
+@media(max-width:560px){.row2.row2-eng{max-width:100%}}
+.k2-in.k2-in-uk{min-width:78px}
+@media(max-width:560px){.k2-in.k2-in-uk{min-width:0;width:100%}}
+.inp.w-vertrag{min-width:150px}
+@media(max-width:620px){.inp.w-vertrag{min-width:0;width:100%}}
+.inp.w-name{max-width:260px}
+@media(max-width:560px){.inp.w-name{max-width:100%;width:100%}}
+/* Stundenlöhne : police reduite et cellules au pouce */
+@media(max-width:620px){.tbl.loehne{font-size:var(--fs-xs)}.tbl.loehne th,.tbl.loehne td{padding:5px 4px}.tbl.loehne th small{font-size:var(--fs-3xs)}}
+@media(max-width:620px){.tbl.loehne input.lohn,.tbl.loehne .inp.lohn{width:64px;min-height:44px}.tbl.loehne .inp.cell{min-height:44px}.tbl.loehne .inp.cell.stkl{max-width:96px}}
+/* Wochenplan : la mosaique defile DANS son cadre */
+@media(max-width:620px){.wm-scroll{max-width:100%;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding-bottom:10px}}
+@media(max-width:620px){.wm-grid{grid-template-columns:repeat(7,152px);min-width:max-content;gap:8px}}
+@media(max-width:620px){.wm-col{scroll-snap-align:start;padding:9px;min-height:0}.wm-card{height:auto;min-height:132px}}
+@media(max-width:620px){.wm-add,.wm-slot{min-height:44px}.wm-del{opacity:1;min-width:44px;min-height:44px}}
+/* Wochenplan : barre d outils, recherche/filtres, bandeau Simulation */
+@media(max-width:560px){.plan-toolbar>.btn-dark,.plan-toolbar>.btn-ghost,.plan-toolbar>.btn-prim{min-height:44px}}
+@media(max-width:560px){.plan-toolbar .conf-pill{flex:1 1 100%;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center}}
+@media(max-width:390px){.plan-toolbar>.btn-dark,.plan-toolbar>.btn-ghost{flex:1 1 100%;justify-content:center}}
+@media(max-width:390px){.addweek{flex-wrap:wrap}.addweek .inp{width:100%}.addweek>.btn-ghost{flex:1 1 100%;min-height:44px;justify-content:center}}
+@media(max-width:560px){.fsearch-bar{flex-wrap:wrap;row-gap:8px}.fsearch-bar input{flex:1 1 100%;order:-1;min-height:44px}.fsearch-fbtn{min-height:44px}.fsearch-x{width:44px;height:44px}}
+@media(max-width:560px){.fsearch-facets select,.fsearch-chk{flex:1 1 100%;min-height:44px}}
+@media(max-width:560px){.geld-banner.reihe{padding:10px 12px}.geld-banner.reihe>.grow{display:none}.geld-banner.reihe>.linkbtn{flex:1 1 100%;min-height:44px;text-align:left}}
+/* Wochen-Übersicht : premiere colonne figee mais sobre */
+@media(max-width:620px){.matrix .stick{min-width:112px;padding:7px 9px;font-size:var(--fs-xs)}.kwcol{min-width:52px;padding:6px 4px}.mcell{min-width:46px;height:44px}.sumcol{min-width:56px;padding:6px}}
+/* Wochenbilanz : barres « Stunden pro Funktion » */
+@media(max-width:560px){.bar{flex-wrap:wrap;gap:5px 10px}.bar .bl{width:100%}.bar .bt{flex:1 1 auto;min-width:120px}.bar .bv{width:auto;min-width:74px}}
+/* actions des .drow au pouce */
+@media(max-width:620px){.drow>.linkbtn,.drow>.edp-del{min-height:44px;display:inline-flex;align-items:center}}
+/* WhatsApp */
+@media(max-width:560px){.wax-phone{padding:14px 12px}.wax-bubble{max-width:100%;margin-left:0}.wax-prog{margin-left:0;flex:1 1 100%;gap:14px}}
+@media(max-width:560px){.wax-dbtns .btn-ghost.sm,.wax-dbtns .btn-wa{min-height:44px}.wax-tagz{flex-wrap:wrap}.wax-tagz .btn-ghost.sm{flex:1 1 100%;min-height:44px}}
+/* Anträge : boutons de decision au pouce */
+@media(max-width:620px){.antrag-btns .ok,.antrag-btns .no{min-height:44px}}
+/* ZAHLEN (statistik, verwaltung, projekte, lohn) : cartes sous 620 dans .tbl-wrap aussi, et la carte ne pousse plus le corps (min-width:max-content annule) */
+@media(max-width:620px){.tbl-wrap.ts-karten .tbl.tbl-karten,.table-scroll.ts-karten .tbl.tbl-karten{min-width:0}}
+.tbl-wrap.ts-karten{overflow:auto}
+@media(max-width:620px){.tbl-wrap.ts-karten{overflow:visible;max-height:none}}
+@media(max-width:620px){.tbl.tbl-karten td[colspan]{display:block;font-size:var(--fs-sm)}.tbl.tbl-karten tbody tr.st-neg{border-left-color:${C.red}}.tbl.tbl-karten tbody tr.st-neg td{background:transparent}}
+.stk .st-aufteilung{grid-column:1/-1}
+.stk .st-aufteilung-l{margin:0}
+.stk .kf-chip.st-gross{font-size:var(--fs-md);padding:5px 11px}
+.stk .kf-lt-akt.st-defz-kopf{margin-bottom:10px}
+.kf-item.kf-item-btn{width:100%;text-align:left;font:inherit;color:inherit}
+.btn-prim.uk-btn{width:auto;padding:11px 20px;font-size:var(--fs-md)}
+@media(max-width:560px){.btn-prim.uk-btn{width:100%}}
+.tbl.schmal{max-width:420px}
+@media(max-width:620px){.tbl.schmal{max-width:none}}
+.ma-punkt{font-weight:900;width:20px;flex:0 0 auto;text-align:center}
+.hint.rot{background:${C.redSoft};color:${C.red};border-left:3px solid ${C.red};font-weight:600}
+[data-theme=dark] .hint.rot{background:#2E1616;color:#E39A96;border-left-color:#E39A96}
+.tbl td.rot{color:${C.red}}
+[data-theme=dark] .tbl td.rot{color:#E39A96}
+.stk .st-pausch.gruen{background:${C.greenSoft};border-color:#CFE3D4;border-left-color:${C.green}}
+[data-theme=dark] .stk .st-pausch.gruen{background:#182A1D;border-color:#2C4633;color:#C9DDCE}
+.stk .st-pausch-kopf{border-bottom:1px solid ${C.lineSoft};margin-bottom:4px;padding-bottom:6px}
+.stk .st-pausch-summe{font-weight:900;font-size:var(--fs-lg)}
+.stk .st-pausch-z{padding:4px 0}
+.stk .st-pausch .fns{margin-top:6px}
+/* FAHRTEN (unterkunft, fahrgemeinschaft, fuhrpark) : cartes « etiquette / valeur » (data-label), formulaire une colonne, pouce dans la carte d Unterkunft */
+@media(max-width:620px){
+ .tbl.tbl-karten{display:block;min-width:0;width:100%}
+ .tbl.tbl-karten thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+ .tbl.tbl-karten tbody{display:block}
+ .tbl.tbl-karten tbody tr{display:block;border:1px solid ${C.line};border-radius:12px;padding:9px 11px;margin-bottom:8px;background:${C.paper}}
+ .tbl.tbl-karten tbody tr:hover td{background:transparent}
+ .tbl.tbl-karten tbody td{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border:none;padding:4px 0;text-align:left;overflow-wrap:anywhere}
+ .tbl.tbl-karten tbody td[data-label]:before{content:attr(data-label);flex:0 0 42%;font-size:var(--fs-xxs);font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:${C.slate}}
+ .tbl.tbl-karten tbody td[data-lbl]:before{flex:0 0 42%;display:inline;margin:0}
+ .tbl.tbl-karten tbody td:first-child{display:block;font-size:var(--fs-md);font-weight:800;color:${C.ink};padding:0 0 6px;margin-bottom:5px;border-bottom:1px solid ${C.lineSoft}}
+ .tbl.tbl-karten tbody td:first-child:before{content:none}
+ .tbl.tbl-karten tbody td.r{text-align:right}
+ .table-scroll:has(>.tbl.tbl-karten){max-height:none;overflow:visible}
+}
+[data-theme=dark] .tbl.tbl-karten tbody td:first-child{color:#E7EDF5;border-bottom-color:#28323F}
+@media(max-width:560px){.fgrid{grid-template-columns:1fr}.fgrid .f2{grid-column:1/-1}}
+@media(max-width:640px){.uk-akt button,.uk-akt .inp{min-height:44px}}
+.uk-akt select.inp{width:auto;max-width:100%}
+.sec-h>.lbl{display:flex;flex-direction:column;gap:3px;align-items:flex-start;margin:0 0 6px 14px;min-width:0}
+@media(max-width:760px){.sec-h>.lbl{flex:1 1 100%;margin:0 14px 6px}}
+/* KOMMUNIKATION (bestaetigung, durchfuehrung, abwesenheit, antraege, anschlaege, einsatzsteuerung) — la carte suit la grammaire commune ; ici ses complements */
+@media(max-width:620px){.tbl.tbl-karten td.abw-md{display:none}.tbl.tbl-karten td.b:first-child{position:static;background:transparent}.table-scroll.ts-karten{background-image:none}}
+.fgrid>.lbl:has(textarea.inp.ta){grid-column:1/-1}
+.ub-meta>.fns{flex:1 1 100%;min-width:0;overflow-wrap:anywhere}
+@media(max-width:820px){.ub-btns .btn-wa{min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box}}
+@media(max-width:560px){.ub-erf-q{flex-direction:column;align-items:stretch;width:100%}.ub-erf-q .inp{width:100%;min-width:0}.ub-erf-row>.bst-ok,.ub-erf-row>.bst-nein{flex:1 1 100%;justify-content:center}}
+.bst-row,.bst-form{gap:10px}
+@media(max-width:390px){.bst-row>.bst-ok,.bst-row>.bst-nein,.bst-form>.bst-nein,.bst-form>.bst-later,.kf-lt-akt>.bst-ok,.kf-lt-akt>.bst-nein{flex:1 1 100%;display:inline-flex;align-items:center;justify-content:center}}
+.kf-item-h>.kf-item-g{margin:0;min-width:0;flex:1 1 auto;overflow-wrap:anywhere}
+@media(max-width:820px){.antrag-dispo-split{grid-template-columns:1fr}.antrag-dispo-split>.sec:last-child{grid-column:auto}}
+.fp-form>.lbl.fbreit{grid-column:1/-1}
+.sa-typ{flex-wrap:wrap;max-width:100%}
+.an-form-row>.inp.an-grund{flex:1 1 22ch;min-width:0}
+@media(max-width:560px){.an-form-row>.inp.an-grund{flex:1 1 100%}.ma-an-f>.linkbtn{min-height:44px;min-width:44px;padding:0 12px;border:1px solid ${C.line};border-radius:11px;display:inline-flex;align-items:center;justify-content:center}}
+.adr-liste{flex-basis:100%;min-width:0}
+/* PLANUNG (dateien, datencenter, kraftstoff, material, ln, notation) : cartes par ENVELOPPE .table-scroll.tbl-karten (etiquette data-l), rangees de champs, modales nommees, vignettes photo */
+@media(max-width:620px){.table-scroll.tbl-karten{overflow:visible;max-height:none}.tbl-karten .tbl,.tbl-karten .tbl tbody,.tbl-karten .tbl tr,.tbl-karten .tbl td{display:block;width:auto;min-width:0}.tbl-karten .tbl thead{display:none}.tbl-karten .tbl tr{background:#fff;border:1px solid ${C.line};border-left:4px solid ${C.slate2};border-radius:14px;padding:10px 12px;margin-bottom:9px;box-shadow:var(--sh)}.tbl-karten .tbl td{border:none;padding:3px 0;display:flex;gap:11px;align-items:flex-start;text-align:left;white-space:normal;overflow-wrap:anywhere;font-size:var(--fs-md)}.tbl-karten .tbl td:before{content:attr(data-l);flex:0 0 38%;max-width:150px;padding-top:3px;color:${C.slate};font-size:var(--fs-xxs);font-weight:900;letter-spacing:.5px;text-transform:uppercase}.tbl-karten .tbl td[colspan]:before{content:none}.tbl-karten .tbl td>*{min-width:0}.tbl-karten .tbl td.b{font-size:var(--fs-lg)}.tbl-karten .tbl td .kf-lt-akt,.tbl-karten .tbl td .inp{flex:1 1 auto;min-width:0}.tbl-karten .tbl td.b:first-child,.tbl-karten .tbl th:first-child{position:static;background:transparent}[data-theme=dark] .tbl-karten .tbl tr{background:#151B24;border-color:#232C39}}
+.feld-reihe{align-items:flex-end}
+.feld-reihe>.lbl{display:flex;flex-direction:column;gap:4px;margin:0;min-width:0}
+@media(max-width:560px){.feld-reihe>.lbl{flex:1 1 100%}.feld-reihe>.lbl .inp{width:100%;max-width:100%}}
+.modal.gross{max-width:900px}
+.modal.mittel{max-width:760px}
+.modal.schmal{max-width:420px}
+@media(min-width:641px){.mat-aktion-sheet{max-width:460px}}
+.m-actions .btn-prim,.m-actions .btn-ghost{width:auto}
+@media(max-width:560px){.modal,.modal.gross,.modal.mittel,.modal.schmal{max-width:100%;max-height:90dvh}.m-actions{flex-direction:column-reverse;align-items:stretch}.m-actions>*{width:100%}}
+.pf-foto{display:flex;flex-direction:column;gap:3px;width:120px;max-width:100%;flex:0 0 auto;border:none;background:none;padding:0;text-align:left;cursor:pointer;font-family:inherit;color:inherit}
+.pf-foto>span:first-child{display:flex;align-items:center;justify-content:center;width:100%;height:84px;border-radius:10px;overflow:hidden;background:${C.lineSoft}}
+.pf-foto>span:first-child img{width:100%;height:100%;object-fit:cover}
+.pf-foto-n{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:${C.slate}}
+.pf-foto-akt{justify-content:flex-start;text-align:left}
+.pf-fotos{align-items:flex-start;gap:12px}
+.pf-fotos>div{display:flex;flex-direction:column;gap:2px;width:120px;max-width:100%}
+[data-theme=dark] .pf-foto>span:first-child{background:#1B222D}
+@media(max-width:390px){.pf-foto,.pf-fotos>div{width:calc(50% - 6px)}.pf-foto>span:first-child{height:76px}}
+.mat-sheet-kopf{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.mat-sheet-kopf>div{flex:1 1 160px;min-width:0}
+.mat-verf .mat-qr-karte>div{flex:1 1 auto;min-width:0}
+.mat-verf .mat-qr-karte>div>b{display:block;overflow-wrap:anywhere}
 /* ---- fin ronde FORMATAGE ---- */
+
+/* 04.09.2026 (ronde RESPONSIVE) — DEUX CLASSES SANS REGLE, posees par
+   l ecran Datencenter pendant la ronde (.dz-vorschau-bild /
+   .dz-vorschau-pdf) : le banc design.klassen-existieren les signalait, et
+   une classe inconnue n echoue pas — elle ne fait RIEN, l apercu s affichait
+   sans taille. Regle minimale, dans l esprit de l ecran : l image tient dans
+   la modale, le PDF a une hauteur et defile. Si l agent Datencenter rend les
+   memes regles dans son css_manquant, NE PAS les poser deux fois. */
+.dz-vorschau-bild{display:block;width:100%;max-width:100%;max-height:60vh;object-fit:contain;
+  border-radius:12px;border:1px solid ${C.line};background:${C.paper}}
+.dz-vorschau-pdf{display:block;width:100%;height:min(62vh,560px);border-radius:12px;border:1px solid ${C.line};background:${C.paper}}
+@media(max-width:560px){.dz-vorschau-bild{max-height:52vh}.dz-vorschau-pdf{height:min(56vh,420px)}}
+
+/* ============================================================
+   04.09.2026 (20 h 25) · RONDE RESPONSIVE — LA COQUILLE (agent SHELL)
+   Wilfrid : « rends d urgence toute l application mobile responsive,
+   c est tres tres moche ».
+
+   Ce bloc est le DERNIER de la feuille : a specificite egale il gagne la
+   cascade, donc il corrige sans avoir a reecrire les blocs anciens. Il ne
+   touche QUE la coquille — tiroir, barre du haut, .content, modales,
+   toasts, choix du profil. Les vues ont leurs propres agents.
+
+   Ce qui existait deja et qu on COMPLETE (jamais double) : le tiroir
+   .side.open + son voile .side-ov + le bouton .burger (bloc
+   @media(max-width:1020px) plus haut), le repli de .sec-h a 760, le
+   repli de .drow .w150 a 620, .table-scroll, .kf-lt-akt.
+   ============================================================ */
+
+/* -- Le voile du tiroir porte enfin son nom de maison. .side-ov garde ses
+      regles (fond, animation) ; .side-schleier dit CE QUE C EST : l ecran
+      sombre qui ferme le tiroir au toucher. Les deux classes voyagent
+      ensemble sur le meme element. -- */
+.side-schleier{position:fixed;inset:0;z-index:8500;touch-action:none;overscroll-behavior:contain}
+@media(min-width:1021px){.side-schleier{display:none}}
+
+/* -- Tiroir (drawer) : largeur de la maison + defilement interne. Sous 820 px
+      il ne prend jamais plus de 86 % de l ecran ni plus de 320 px, et c est le
+      tiroir qui defile, pas la page derriere (le corps est verrouille par la
+      coquille, App.jsx). -- */
+@media(max-width:820px){
+  .side.no-print{width:min(86vw,320px);max-width:320px;overscroll-behavior:contain}
+  .side-nav{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .side-foot{position:relative;z-index:1}
+  /* deux colonnes de tuiles entre 420 et 820 px (une seule sous 420, bloc V19) */
+  .kpis,.kpis.big{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* loi du pouce dans les en-tetes et les rangees d actions */
+  .sec-act .btn,.sec-act .btn-ghost,.sec-act .btn-prim,.sec-act button{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  .kf-lt-akt>button,.kf-lt-akt>.btn,.kf-lt-akt>.btn-ghost,.kf-lt-akt>.btn-prim{min-height:44px}
+}
+
+/* -- Telephone (<=560) : la coquille entiere. -- */
+@media(max-width:560px){
+  /* 1 · BARRE DU HAUT — le titre sur UNE ligne avec ellipse, les outils au
+        pouce. Le selecteur de langue et les doublons (.m-dup) sont deja
+        caches a 640 : ils vivent dans le pied du tiroir. La cloche reste. */
+  .mainbar{padding:8px 10px;gap:6px;row-gap:6px}
+  .mainbar-t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-lg)}
+  .mainbar-tools{gap:5px;flex:0 0 auto;margin-left:auto}
+  .burger,.mainbar .mbt{width:44px;height:44px;min-width:44px;min-height:44px;font-size:var(--fs-xl)}
+  .burger{font-size:var(--fs-2xl)}
+  .mainbar .mbt-lang{min-height:44px;max-width:60px;padding:0 4px;font-size:var(--fs-xs);text-align:center}
+  .mainbar .nbell{width:44px;height:44px;min-width:44px;min-height:44px}
+  .mainbar .nbell-wrap{flex:0 0 auto}
+
+  /* 2 · LE CONTENU — 10 px de marge, aucune largeur minimale.
+        (!important : le bloc @media(max-width:1020px) en pose deja un.) */
+  .content{padding:10px 10px 44px!important;min-width:0;max-width:100%;overflow-x:hidden}
+  .sec{margin-bottom:12px;border-radius:14px;min-width:0}
+  .sec-b{padding:11px 12px}
+  .sec-sub{padding:9px 12px 0}
+  .sec-n{padding:8px 10px;min-width:32px}
+  .sec-t{padding:8px 10px;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+  .sec-h{flex-wrap:wrap;row-gap:4px;align-items:center}
+  .sec-act{margin-left:auto;padding-right:10px}
+
+  /* 3 · TABLEAUX — un cran plus petit, et le bord dit qu on peut faire
+        glisser (degrade blanc fixe + ombre qui ne se montre que du cote ou
+        il reste du tableau : c est le defilement lui-meme qui la revele). */
+  .tbl{font-size:var(--fs-sm)}
+  .tbl th,.tbl td{padding:6px 7px}
+  .table-scroll,.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;
+    background-image:linear-gradient(90deg,${C.card} 34%,rgba(255,255,255,0)),
+      linear-gradient(90deg,rgba(255,255,255,0),${C.card} 66%),
+      radial-gradient(farthest-side at 0 50%,rgba(26,39,56,.16),rgba(26,39,56,0)),
+      radial-gradient(farthest-side at 100% 50%,rgba(26,39,56,.16),rgba(26,39,56,0));
+    background-position:0 0,100% 0,0 0,100% 0;background-repeat:no-repeat;
+    background-size:34px 100%,34px 100%,13px 100%,13px 100%;
+    background-attachment:local,local,scroll,scroll}
+  [data-theme=dark] .table-scroll,[data-theme=dark] .tbl-wrap{
+    background-image:linear-gradient(90deg,#1B222D 34%,rgba(27,34,45,0)),
+      linear-gradient(90deg,rgba(27,34,45,0),#1B222D 66%),
+      radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.5),rgba(0,0,0,0)),
+      radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.5),rgba(0,0,0,0))}
+
+  /* 4 · LISTES ET LIGNES — tout replie, rien ne se comprime a 29 px. */
+  .kf-item-h{flex-wrap:wrap;row-gap:6px;min-width:0}
+  .kf-item-h>*{min-width:0}
+  .kf-lt-akt{flex-wrap:wrap;gap:8px}
+  .kf-lt-akt>button:only-child,.kf-lt-akt>.btn:only-child,
+  .kf-lt-akt>.btn-ghost:only-child,.kf-lt-akt>.btn-prim:only-child{width:100%;justify-content:center}
+
+  /* 5 · FORMULAIRES — l etiquette AU-DESSUS, le champ pleine largeur, sauf
+        les largeurs nommees courtes (une quantite, une heure, une date). */
+  .lbl{display:block;width:100%}
+  .inp,select.inp,textarea.inp{width:100%;max-width:100%}
+  .inp.w-menge,.inp.w-zeit,.inp.w-datum,.inp.w-monat{width:auto;max-width:100%}
+
+  /* 6 · MODALES ET BOITE frage() — la boite de la maison (Bestaetigen) porte
+        sa largeur EN LIGNE (92vw) : seul !important la ramene dans l ecran. */
+  .modal-bg{padding:8px;align-items:flex-end}
+  .modal-bg>.modal,.modal-bg[role=dialog]>.modal{width:calc(100vw - 16px)!important;max-width:calc(100vw - 16px)!important;
+    max-height:90dvh;display:flex;flex-direction:column;border-radius:18px}
+  .modal-h{flex:0 0 auto}
+  .modal-b,.modal-bg[role=dialog]>.modal>div:not(.modal-h):not(.m-actions){flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .modal>.m-actions,.modal .m-actions{flex:0 0 auto;flex-direction:column;align-items:stretch;gap:8px;margin-top:12px}
+  .m-actions>button,.m-actions .btn,.m-actions .btn-ghost,.m-actions .btn-prim{width:100%;min-width:0;min-height:44px;justify-content:center}
+  .modal .inp,.modal>.inp,.modal textarea.inp{width:100%;max-width:100%}
+  .modal>.inp,.modal>.filebtn.full{width:calc(100% - 24px)}
+  .modal>.inp,.modal>.row2,.modal>.hint,.modal>.filebtn,.modal>.linkbtn,.modal>.lbl{margin-left:12px;margin-right:12px}
+
+  /* 7 · TOASTS — en bas, pleine largeur : sur 390 px une phrase de 60 signes
+        collee a droite sortait de l ecran. */
+  .toasts{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));align-items:stretch}
+  .toast{width:100%;text-align:center}
+
+  /* 8 · PROFIL WAEHLEN — une carte par ligne, cibles au pouce. */
+  .pw-panel{margin:0 10px;padding:24px 14px 18px}
+  .pw-grid{grid-template-columns:1fr}
+  .pw-tile{min-height:64px}
+  .pw-out{min-height:44px}
+}
+
+/* -- Petit telephone (<=390) : le grand chiffre descend d un cran, sinon il
+      replie au milieu d un montant. -- */
+@media(max-width:390px){
+  .kv{font-size:var(--fs-xl)}
+  .kv.long{font-size:var(--fs-lg)}
+  .mainbar-tools{gap:4px}
+}
+/* ---- fin ronde RESPONSIVE · coquille ---- */
 `;

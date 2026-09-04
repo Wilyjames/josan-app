@@ -196,9 +196,20 @@ describe("C · les 7 statuts de la mission", () => {
   it("C1 · chaque statut du catalogue est accepté par le backend", async () => {
     for (const s of TODO_STATUS) {
       const t = await zuweisung({ titel: "Status " + s });
-      const u = await repo.todoStatus({ id: t.id, status: s });
+      // 04.09.2026 (20 h 00), WILFRID : « le même cycle de suivi » — le
+      // neuvième statut, `unzureichend`, s'écrit comme les huit autres, mais
+      // JAMAIS sans dire ce qu'il reste à compléter (« avec les choses à
+      // compléter »). Le refus de la porte est épinglé juste en dessous.
+      const u = await repo.todoStatus({ id: t.id, status: s,
+        ...(s === "unzureichend" ? { nachbesserung: "Beleg fehlt" } : {}) });
       expect(u.status).toBe(s);
     }
+  });
+  it("C1 bis · rendre une tâche sans dire quoi compléter est refusé", async () => {
+    const t = await zuweisung({ titel: "Ohne Angabe" });
+    await expect(repo.todoStatus({ id: t.id, status: "unzureichend" }))
+      .rejects.toThrow(/nachzubessern/);
+    expect((await repo.uebersicht()).todos.find((x) => x.id === t.id).status).not.toBe("unzureichend");
   });
   it("C2 · un statut hors catalogue est refusé net", async () => {
     const t = await zuweisung();

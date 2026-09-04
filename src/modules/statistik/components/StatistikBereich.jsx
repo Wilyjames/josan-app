@@ -703,10 +703,24 @@ function NachtragErloesStreifen() {
   if (!zeilen.length) return null;
   const gesamt = zeilen.reduce((s, z) => s + z.summe, 0);
   return (
-    <div className="st-pausch" style={{ borderColor: "#3E7A4C" }}>
-      ⚖ <b>{tt("Nachträge (genehmigt)")}:</b> {euro(gesamt)} —{" "}
-      {zeilen.map((z) => `${z.label}${z.kunde ? " (" + z.kunde + ")" : ""}: ${euro(z.summe)} · ${z.anzahl}×`).join(" | ")}
-      {" — "}{tt("zusätzlicher Erlös der Maßnahmen (Modul Projekte)")}
+    /* 04.09.2026, ronde RESPONSIVE — CE BANDEAU ETAIT UNE PHRASE-FLEUVE. Tous
+       les Nachträge etaient colles sur UNE ligne avec des « | » : sur 390 px
+       cela faisait un pave de dix lignes ou l'oeil ne retrouvait aucun montant.
+       Une ligne par Maßnahme (`.drow`) : le nom replie a gauche (`.grow`), le
+       montant tabulaire a droite. La couleur verte vient de `.st-pausch.gruen`
+       — plus de `#3E7A4C` en dur dans le JSX. */
+    <div className="st-pausch gruen">
+      <div className="drow st-pausch-kopf">
+        <b className="grow">⚖ {tt("Nachträge (genehmigt)")}</b>
+        <span className="tnum st-pausch-summe">{euro(gesamt)}</span>
+      </div>
+      {zeilen.map((z) => (
+        <div className="drow st-pausch-z" key={z.id}>
+          <span className="grow">{z.label}{z.kunde ? ` (${z.kunde})` : ""}{` · ${z.anzahl}×`}</span>
+          <span className="tnum">{euro(z.summe)}</span>
+        </div>
+      ))}
+      <div className="fns">{tt("zusätzlicher Erlös der Maßnahmen (Modul Projekte)")}</div>
     </div>
   );
 }
@@ -880,7 +894,12 @@ export function RentabilitaetTab({ ctx, goto }) {
         <div className="sec-h"><span className="sec-n">📈</span>
           <span className="sec-t">{tt("RENTABILITÄT JE BAUSTELLE")}</span>
           <span className="grow" />
-          <div style={{ padding: "0 12px", display: "flex", gap: 8, alignItems: "center" }}>
+          {/* 04.09.2026, ronde RESPONSIVE — la barre d'export vivait dans une
+              rangee `display:flex` posee a la main : sous 390 px elle poussait
+              le titre et six boutons sur une ligne unique. Les classes de la
+              maison font le travail : `.sec-act` la range a droite, `.kf-lt-akt`
+              la replie avec sa gouttiere et ses cibles de 44 px. */}
+          <div className="sec-act kf-lt-akt">
             <label className="st-sortl">{tt("Sortierung")}
               <select className="inp" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
                 {SORT_FELDER.map((f) => <option key={f} value={f}>{tt(sortLabel(f))}</option>)}
@@ -1186,11 +1205,14 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
               </select>
             </label>
             {form.verteilungsregel === "aufteilen" && (
-              <div style={{ gridColumn: "1 / -1", display: "flex", flexDirection: "column", gap: 6 }}>
-                <label className="lbl" style={{ margin: 0 }}>{tt("Aufteilung (Baustelle · % — Summe = 100)")}</label>
+              <div className="kf-lt-form st-aufteilung">
+                <label className="lbl st-aufteilung-l">{tt("Aufteilung (Baustelle · % — Summe = 100)")}</label>
                 {(form.aufteilung || []).map((a, i) => (
-                  <div key={i} style={{ display: "flex", gap: 6 }}>
-                    <select className="inp" value={a.baustelle} style={{ flex: 1 }}
+                  /* ronde RESPONSIVE : `.drow` replie la ligne sous 620 px
+                     (`.drow .w150{width:100%}`), la liste des Baustellen prend
+                     toute la largeur avec `.grow` au lieu d'un flex:1 en dur. */
+                  <div key={i} className="drow st-aufteilung-z">
+                    <select className="inp grow" value={a.baustelle}
                       onChange={(e) => setForm({ ...form, aufteilung: form.aufteilung.map((x, j) => j === i ? { ...x, baustelle: e.target.value } : x) })}>
                       <option value="">{tt("— Baustelle —")}</option>
                       {namen.map((n) => <option key={n} value={n}>{n}</option>)}
@@ -1213,7 +1235,10 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
                   if (!teile.length) return null;
                   const s = Math.round(teile.reduce((n, a) => n + (+a.prozent || 0), 0) * 100) / 100;
                   const ok = Math.abs(s - 100) <= 0.01;
-                  return <span className="fns" style={{ color: ok ? "var(--c-green,#3E7A4C)" : "var(--rot,#b3261e)", fontWeight: 700 }}>
+                  /* ronde RESPONSIVE : le verdict porte une pastille de la
+                     maison (`.kf-chip gruen|rot`) — la couleur suit le theme
+                     sombre au lieu d'un hexadecimal ecrit dans le JSX. */
+                  return <span className={"kf-chip " + (ok ? "gruen" : "rot")}>
                     {ok ? "✓ " : "⚠ "}{tt("Summe")}: {s} %{ok ? "" : ` — ${tt("muss 100 % ergeben")}`}
                   </span>;
                 })()}
@@ -1400,10 +1425,13 @@ function DefizitTab({ ctx }) {
         <div className="sec-h"><span className="sec-n">🚨</span>
           <span className="sec-t">{tt("DEFIZIT — GESAMTÜBERSICHT")}</span></div>
         <div className="sec-b">
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 10 }}>
-            <span className={"kf-chip " + (summe.gewinn < 0 ? "rot" : "gruen")} style={{ fontSize: "var(--fs-md)" }}>
+          {/* ronde RESPONSIVE : `.kf-lt-akt` replie deja la rangee de pastilles
+              avec sa gouttiere — la taille du chiffre vient de `.st-gross`,
+              plus d'un style pose a la main. */}
+          <div className="kf-lt-akt st-defz-kopf">
+            <span className={"kf-chip st-gross " + (summe.gewinn < 0 ? "rot" : "gruen")}>
               {tt("Netto-Ergebnis")}: <b>{eur(summe.gewinn)}</b></span>
-            <span className="kf-chip rot" style={{ fontSize: "var(--fs-md)" }}>{tt("Gesamt-Fehlbetrag")}: <b>{eur(-totalFehl)}</b></span>
+            <span className="kf-chip rot st-gross">{tt("Gesamt-Fehlbetrag")}: <b>{eur(-totalFehl)}</b></span>
             <span className="kf-chip orange">{tt("defizitär")}: <b>{defizite.length}</b></span>
             <span className="kf-chip gruen">{tt("profitabel")}: <b>{summe.anzahlBaustellen - defizite.length}</b></span>
             {summe.marge != null && <span className="kf-chip grau">{tt("Ø Marge")}: <b>{prozent(summe.marge)}</b></span>}
@@ -1413,8 +1441,11 @@ function DefizitTab({ ctx }) {
             <div className="kf-liste">
               {defizite.map((r) => { const a2 = defizitAnalyse(r, zeilen); const top = a2.posten[0];
                 return (
-                  <button key={r.baustelle} className={"kf-item rot" + (r.baustelle === sel ? " on" : "")}
-                    onClick={() => setSel(r.baustelle)} style={{ textAlign: "left", width: "100%", cursor: "pointer" }}>
+                  /* ronde RESPONSIVE : la largeur et l'alignement viennent de
+                     `.kf-item-btn` (posee a cote de `.kf-item`), plus d'un
+                     `width:100%` en dur dans le JSX. */
+                  <button key={r.baustelle} className={"kf-item klickbar kf-item-btn rot" + (r.baustelle === sel ? " on" : "")}
+                    onClick={() => setSel(r.baustelle)}>
                     <div className="kf-item-h"><b className="kf-item-t">▼ {r.baustelle}</b>
                       {r.kunde && <span className="kf-chip grau">{r.kunde}</span>}
                       <span className="grow" /><span className="kf-chip rot">{eur(r.gewinn)}</span></div>
@@ -1432,8 +1463,8 @@ function DefizitTab({ ctx }) {
         <div className="sec-h"><span className="sec-n">🔎</span>
           <span className="sec-t">{tt("DEFIZIT-ANALYSE")}</span>
           <span className="grow" />
-          <div style={{ padding: "0 12px" }}>
-            <select className="inp" value={sel} onChange={(e) => setSel(e.target.value)}>
+          <div className="sec-act kf-lt-akt">
+            <select className="inp w-text" value={sel} onChange={(e) => setSel(e.target.value)}>
               {/* n°87 : le même verdict à deux branches vivait ici. Le
                   sélecteur affichait « ▲ FINALTEST-BAU-003 (-3348,26 €) » —
                   une flèche montante devant une perte. Trois états, trois
@@ -1479,8 +1510,15 @@ function DefizitTab({ ctx }) {
               </div>
 
               {/* Décomposition par poste vs médiane comparable */}
-              <div className="tbl-wrap">
-                <table className="tbl">
+              {/* 04.09.2026, ronde RESPONSIVE — CINQ COLONNES DE CHIFFRES NE SE
+                  LISENT PAS SUR UN TELEPHONE DE 390 px. Le tableau reste un
+                  vrai `<table>` (les sondes a9-r19/a9-r01 comptent les
+                  `thead th` et les `tbody tr`), mais la classe `karten` le fait
+                  se replier en cartes sous 620 px : un `<tr>` = une carte, le
+                  poste en titre, chaque montant sur sa ligne avec son etiquette
+                  (`data-l`) a gauche et le chiffre tabulaire a droite. */}
+              <div className="tbl-wrap ts-karten">
+                <table className="tbl tbl-karten">
                   <thead><tr>
                     <th>{tt("Kostenposten")}</th><th className="r">{tt("Betrag")}</th><th className="r">{tt("Anteil")}</th>
                     <th className="r">{tt("Median vergleichbar")}</th><th className="r">{tt("Abweichung")}</th>
@@ -1488,11 +1526,11 @@ function DefizitTab({ ctx }) {
                   <tbody>
                     {an.posten.map((p) => (
                       <tr key={p.key} className={p.ueberMedian > 0.5 ? "st-neg" : ""}>
-                        <td>{tt(p.label)}</td>
-                        <td className="r tnum">{eur(p.wert)}</td>
-                        <td className="r tnum">{p.anteil} %</td>
-                        <td className="r tnum muted">{eur(p.median)}</td>
-                        <td className={"r tnum " + (p.ueberMedian > 0.5 ? "st-rot" : "")}>
+                        <td data-lbl={tt("Kostenposten")}>{tt(p.label)}</td>
+                        <td className="r tnum" data-lbl={tt("Betrag")}>{eur(p.wert)}</td>
+                        <td className="r tnum" data-lbl={tt("Anteil")}>{p.anteil} %</td>
+                        <td className="r tnum muted" data-lbl={tt("Median vergleichbar")}>{eur(p.median)}</td>
+                        <td data-lbl={tt("Abweichung")} className={"r tnum " + (p.ueberMedian > 0.5 ? "st-rot" : "")}>
                           {p.ueberMedian > 0 ? "+" : ""}{eur(p.ueberMedian)}
                           {p.abweichungProz != null ? ` (${p.abweichungProz > 0 ? "+" : ""}${p.abweichungProz} %)` : ""}
                         </td>

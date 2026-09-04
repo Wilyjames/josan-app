@@ -117,25 +117,29 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
         <div className="sec-b">
           <div className="hint">{tt("Wer weit von der Baustelle wohnt, braucht wahrscheinlich ein Bett — die Schwelle ist einstellbar (Regeln, Reiter Verträge). Das System zeigt, es entscheidet nicht: kein Mitarbeiter wird still ausgeschlossen, unklare Adressen stehen als Prüfen da.")}</div>
           {!bedarf.length && <div className="hint" style={{ marginTop: 6 }}>{tt("Keine aktive Baustelle mit geplanten Mitarbeitern.")}</div>}
+          {/* 04.09.2026, ronde RESPONSIVE (loi L1/L3) — SEPT COLONNES DE
+              LECTURE. Aucun champ, aucun bouton : sous 620 px `.tbl-karten`
+              rend un chantier par carte, chaque nombre sur sa ligne avec son
+              etiquette (`data-label`). Au bureau, le tableau est inchange. */}
           {bedarf.length > 0 &&
             <div className="table-scroll" style={{ marginTop: 8 }}>
-              <table className="tbl"><thead><tr>
+              <table className="tbl tbl-karten"><thead><tr>
                 <th>{tt("Baustelle")}</th><th className="r">{tt("geplant")}</th>
                 <th className="r">{tt("Bedarf wahrscheinlich")}</th><th className="r">{tt("prüfen")}</th>
                 <th className="r">{tt("gedeckt")}</th><th className="r">{tt("frei gesamt")}</th><th>{tt("Stand")}</th>
               </tr></thead><tbody>
                 {bedarf.map((r) => (
                   <tr key={r.baustelle}>
-                    <td className="b">{r.baustelle}</td>
-                    <td className="r tnum">{r.geplant}</td>
-                    <td className="r tnum" title={r.mitBedarf.map((p) => p.name).join(", ")}>{r.mitBedarf.length}</td>
-                    <td className="r tnum" title={r.pruefen.map((p) => p.name).join(", ")}>{r.pruefen.length}</td>
-                    <td className="r tnum">{r.gedeckt}</td>
-                    <td className="r tnum">{r.freieKapazitaet}</td>
+                    <td className="b" data-label={tt("Baustelle")}>{r.baustelle}</td>
+                    <td className="r tnum" data-label={tt("geplant")}>{r.geplant}</td>
+                    <td className="r tnum" data-label={tt("Bedarf wahrscheinlich")} title={r.mitBedarf.map((p) => p.name).join(", ")}>{r.mitBedarf.length}</td>
+                    <td className="r tnum" data-label={tt("prüfen")} title={r.pruefen.map((p) => p.name).join(", ")}>{r.pruefen.length}</td>
+                    <td className="r tnum" data-label={tt("gedeckt")}>{r.gedeckt}</td>
+                    <td className="r tnum" data-label={tt("frei gesamt")}>{r.freieKapazitaet}</td>
                     {/* n°104 : le manque avait sa pastille depuis toujours ;
                         l'EXCÉDENT n'en avait aucune. Un chantier raccourci
                         garde ses lits réservés — et les paie. */}
-                    <td>{r.fehlt > 0
+                    <td data-label={tt("Stand")}>{r.fehlt > 0
                       ? <span className="wchip red">{r.fehlt} {tt("nicht gedeckt")}</span>
                       : r.zuviel > 0
                         ? <span className="wchip amber" title={tt("Die Baustelle wurde verkürzt oder verkleinert — die Betten bleiben gebucht.")}>
@@ -280,7 +284,7 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
                 <input className="inp" type="number" min="0" value={form.tatsaechlich}
                   onChange={(e) => setForm({ ...form, tatsaechlich: e.target.value })} /></label>
               <div className="fakt">
-                <button className="btn-prim" style={{ width: "auto" }} onClick={anlegen}>{tt("Anlegen")}</button>
+                <button className="btn-prim fp-einst-btn" onClick={anlegen}>{tt("Anlegen")}</button>
               </div>
             </div>
           </div>

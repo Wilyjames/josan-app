@@ -72,7 +72,7 @@ function Formular({ week, mitarbeiter, akteur, onSave, onClose }) {
           pastille retirable ; la liste ne propose que ceux qui restent. */}
       <div className="st-verursacher">
         <span className="lbl" style={{ margin: 0 }}>{tt("Betroffene Mitarbeiter — die Schuldfrage wird danach einzeln entschieden")}</span>
-        <select className="inp no-print" value="" style={{ maxWidth: 320 }}
+        <select className="inp no-print w-text" value=""
           onChange={(e) => { if (e.target.value) toggleV(e.target.value); }}>
           <option value="">{tt("Mitarbeiter auswählen …")}</option>
           {(mitarbeiter || []).filter((m) => !f.verursacher.includes(m.id))
@@ -287,10 +287,12 @@ function SchuldZeile({ stand, name, onEntscheiden }) {
         {offenForm && <>
           {/* 04.09.2026 — audit des champs, faute (e) : le placeholder était la
               seule étiquette et disparaît à la frappe. La largeur, elle, est
-              déjà juste (minWidth 160) — c'est le modèle du territoire. */}
-          <input className="inp sm" aria-label={tt("Begründung")}
+              désormais NOMMÉE (`w-kurz`, 20ch) : au téléphone `.inp[class*=w-]`
+              la ramène à 100 % au lieu de pousser la rangée hors de l'écran
+              (04.09, ronde responsive). */}
+          <input className="inp sm w-kurz" aria-label={tt("Begründung")}
             placeholder={tt("Begründung")} value={grund}
-            onChange={(e) => setGrund(e.target.value)} style={{ minWidth: 160 }} />
+            onChange={(e) => setGrund(e.target.value)} />
           {/* n°203 — le motif AVANT la sanction (Wortlaut n°117 : « −5, avec
               motif, auteur et date »). Le bouton reste inactif tant qu'il
               manque, comme tout refus ailleurs dans l'app. L'acquittement,
@@ -351,7 +353,7 @@ export function NotenPosten({ ereignisse, drole, onLoeschen }) {
               {e.notiz && <span className="fns">— {e.notiz}</span>}
               <span className="fns">{tagLbl(e.createdAt)}</span>
               <span className="grow" />
-              <input className="inp sm" style={{ minWidth: 140 }} aria-label={tt("Begründung")}
+              <input className="inp sm w-kurz" aria-label={tt("Begründung")}
                 placeholder={tt("Begründung")}
                 value={grund[e.id] || ""}
                 onChange={(ev) => setGrund((g) => ({ ...g, [e.id]: ev.target.value }))} />
@@ -615,7 +617,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
                 {(s.verursacher || []).map((maId) => {
                   const st = schuldStand(s, maId, no.bewertungEreignisse);
                   return (
-                    <div key={maId} className="kf-item-z" style={{ flexWrap: "wrap", gap: 6, minWidth: 0 }}>
+                    <div key={maId} className="kf-item-z">
                       <span>👤 <b>{maName(mitarbeiter, maId)}</b></span>
                       <span className={"kf-chip " + (st.status === "verschuldet" ? "rot"
                         : st.status === "kein_verschulden" ? "gruen" : "orange")}>{tt(st.wort)}</span>

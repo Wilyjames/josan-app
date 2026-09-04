@@ -136,7 +136,7 @@ describe("n°406 · KETTE — de la liste au document, la lecture traverse le ga
     expect(balise("FahrzeugPostfach", "loeschen(d)"),
       "la SUPPRESSION doit rester un <button>").toBe("button");
     // le choix du type de document est une saisie : un vrai <select>
-    expect(korpus("FahrzeugPostfach")).toMatch(/<select className="inp"/);
+    expect(korpus("FahrzeugPostfach")).toMatch(/<select className="inp( w-kurz)?"/); // 04.09 responsive : largeur nommee
   });
 
   it("⑤ NON-RÉGRESSION : les écritures d'ADAC et de Versicherung n'ont pas bougé", () => {

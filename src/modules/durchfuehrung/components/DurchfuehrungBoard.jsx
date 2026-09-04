@@ -385,7 +385,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
                 <div style={{ marginTop: 4 }}>❓ {k.frage}</div>
                 {antwortFuer === k.id
                   ? <div className="rowbtns no-print" style={{ marginTop: 6 }}>
-                      <textarea className="inp" rows={2} style={{ flex: 1 }} placeholder={tt("Antwort — sie bleibt an der Schicht")}
+                      <textarea className="inp grow" rows={2} placeholder={tt("Antwort — sie bleibt an der Schicht")}
                         value={antwortTxt} onChange={(e) => setAntwortTxt(e.target.value)} />
                       <button className="btn-mini" onClick={async () => {
                         try { await klaerungRepository.antworten(k.id, antwortTxt, akteur);
@@ -415,7 +415,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
                 <div style={{ marginTop: 4 }}>❓ {f.frage}</div>
                 {lohnAntwortFuer === f.id
                   ? <div className="rowbtns no-print" style={{ marginTop: 6 }}>
-                      <textarea className="inp" rows={2} style={{ flex: 1 }} placeholder={tt("Antwort — sie bleibt am Fall")}
+                      <textarea className="inp grow" rows={2} placeholder={tt("Antwort — sie bleibt am Fall")}
                         value={lohnAntwortTxt} onChange={(e) => setLohnAntwortTxt(e.target.value)} />
                       <button className="btn-mini" onClick={async () => {
                         try { await lohnKlaerungRepository.antworten(f.id, lohnAntwortTxt, akteur);
@@ -486,7 +486,11 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
                 : z.status === "nicht_durchgefuehrt" ? "rot" : "")}>
                 <div className="kf-item-h">
                   <b className="kf-item-t">👤 {z.name}</b>
-                  <span className="kf-item-g" style={{ margin: 0 }}>
+                  {/* 04.09.2026, ronde RESPONSIVE — un nom de chantier composé
+                      poussait cette ligne hors de la carte : la marge, le
+                      `min-width:0` et la coupure du mot vivent maintenant dans
+                      la règle `.kf-item-h>.kf-item-g`, qui connaît l'écran. */}
+                  <span className="kf-item-g">
                     {tt(DAYS_S[z.tag])} {z.datum ? dateLabel(z.datum) : ""} · {z.uhrzeit || "—"} · 🛠 {z.baustelle}
                   </span>
                   <span className={"kf-chip " + m.chip}>{m.ic} {tt(m.label)}</span>

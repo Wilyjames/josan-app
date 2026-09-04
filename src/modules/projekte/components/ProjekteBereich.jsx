@@ -834,16 +834,21 @@ export default function ProjekteBereich({ data, drole, toast }) {
         <div className="sec-b">
           {ist.korrigiert && <div className="hint">✎ {tt("Das Ist wurde von Hand korrigiert — Budget und Kandidaten folgen der Korrektur; die Perioden unten zeigen den Plan.")}</div>}
           {!perioden.length && <div className="hint">{tt("Noch kein Einsatz trägt die Nummern dieses Projekts.")}</div>}
-          {!!perioden.length && <div className="table-scroll">
-            <table className="tbl"><thead><tr>
+          {!!perioden.length && <div className="table-scroll ts-karten">
+            {/* 04.09.2026, ronde RESPONSIVE — les periodes d'un projet sont une
+                LISTE DE LECTURE : sous 620 px chaque periode devient une carte
+                (`karten` + `data-l`), le libelle en titre et les trois chiffres
+                sur leurs lignes, montant tabulaire a droite. Au-dessus de
+                620 px le tableau ne bouge pas. */}
+            <table className="tbl tbl-karten"><thead><tr>
               <th>{tt("Zeitraum")}</th><th className="r">{tt("Schichten")}</th>
               <th className="r">{tt("Stunden")}</th><th className="r">{tt("Verbraucht")}</th><th className="c no-print" /></tr></thead>
               <tbody>{perioden.map((z) => (<Fragment key={z.key}>
                 <tr>
-                  <td className="b">{z.label}</td>
-                  <td className="r tnum">{z.schichten}</td>
-                  <td className="r tnum">{stunden(z.stunden)}</td>
-                  <td className="r tnum">{euro(z.verbraucht)}</td>
+                  <td className="b" data-lbl={tt("Zeitraum")}>{z.label}</td>
+                  <td className="r tnum" data-lbl={tt("Schichten")}>{z.schichten}</td>
+                  <td className="r tnum" data-lbl={tt("Stunden")}>{stunden(z.stunden)}</td>
+                  <td className="r tnum" data-lbl={tt("Verbraucht")}>{euro(z.verbraucht)}</td>
                   <td className="c no-print"><button className="linkbtn"
                     onClick={() => setAufgeklappt(aufgeklappt === z.key ? null : z.key)}>
                     {aufgeklappt === z.key ? "▾ " + tt("zu") : "▸ " + z.baustellen.length + " " + tt("Baustellen")}</button></td>

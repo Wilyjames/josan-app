@@ -21,7 +21,17 @@ import { baueChatNachricht, sortNachrichten, chatBilanz, maBaustellen, direktKon
   // 04.09.2026 — ronde ABC : l'écran Dispo du fil de Schicht (S61).
   darfDispoChatSchreiben,
   // 04.09.2026 - R6 : la fenetre des 30 minutes que l'ecran PROMET.
-  darfBearbeiten, BEARBEITEN_FENSTER_MIN } from "./logic.js";
+  darfBearbeiten, BEARBEITEN_FENSTER_MIN,
+  // 04.09.2026 (20 h 05) — la cloche centrale du fil : QUI est prévenu, et
+  // sur QUEL genre de fil (jamais le privé).
+  dispoChatRollen, istBaustellenFaden } from "./logic.js";
+// 04.09.2026 (20 h 05) — WILFRID : « les profils ne reçoivent pas de
+// notifications centrales quand ils reçoivent les messages ». Les payloads de
+// la cloche se fabriquent en UN seul endroit, pur et testable sans React : ce
+// module n'en construit plus aucun lui-même (deux fabriques sur le même fait
+// finissent par diverger — n°268/269).
+import { chatNachrichtNotifs, chatNotifIdsFuerKanal,
+  CHAT_NACHRICHT_TYP } from "../notifications/ereignisse.js";
 import { slug, clean, gleicherName } from "../../lib/format.js";
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 // 03.09.2026 — le journal universel (n°158) : envoi et déplacement de fils
@@ -448,6 +458,57 @@ async function fassadeSenden(konvId, msg, optionen) {
   return backends[chatBackend()].senden(konvId, msg);
 }
 
+// ============================================================
+//  04.09.2026 (20 h 05) — LA CLOCHE CENTRALE DU FIL DE CHANTIER.
+//
+//  Trois règles, et rien d'autre :
+//   ① BEST-EFFORT. Un message écrit ne se dé-écrit pas parce qu'une cloche
+//     est tombée — comme le faisait déjà `dispoSenden` depuis ce matin.
+//   ② AUCUN PAYLOAD ICI. `chatNachrichtNotifs` (notifications/ereignisse.js)
+//     est la seule fabrique : le banc le vérifie sur la SOURCE de ce fichier.
+//   ③ JAMAIS SUR UN FIL PRIVÉ. `istBaustellenFaden` écarte les `d_…` : un mot
+//     entre deux collègues ne sonne pas au bureau.
+// ============================================================
+
+/** Les Schreibrechte enregistrés (surcharge de la matrice), best-effort : sans
+ *  eux, `dispoChatRollen` retombe sur le STANDARD, jamais sur « personne ». */
+async function schreibRechteAusStammdaten() {
+  try {
+    const sd = await sGet(STAMMDATEN_KEY, null);
+    return (sd && sd.schreibrechte) || null;
+  } catch { return null; }
+}
+
+/** L'id qui rend la cloche déterministe : celui du message posé ; à défaut la
+ *  clé d'envoi (Q31 — un rejeu retombe dessus) ; à défaut rien, et l'appelant
+ *  passe l'horodatage. */
+function nachrichtSchluessel(ergebnis, msg) {
+  const gesetzt = ergebnis && ergebnis.msg && ergebnis.msg.id;
+  return clean(gesetzt) || clean(msg && msg.sendeSchluessel) || null;
+}
+
+/** Émet un lot de cloches — best-effort, jamais fatal à l'envoi. */
+async function laeuteAlle(notifs) {
+  if (!Array.isArray(notifs) || !notifs.length) return;
+  try {
+    const { notificationsRepository } = await import("../notifications/repository.js");
+    await notificationsRepository.sendeAlle(notifs);
+  } catch (e) { console.warn("[chat] Benachrichtigung", e); }
+}
+
+/** §11.1 — ouvrir un fil SOLDE ce qu'il restait à y lire pour CE lecteur.
+ *  L'émetteur retire avec la marque qu'il a écrite (`chat:<konv>:…:<kanal>`) :
+ *  les cloches des autres fils, et celles des autres lecteurs, ne bougent pas. */
+async function raeumeFadenGlocken(konvId, kanal) {
+  if (!konvId || !kanal) return;
+  try {
+    const { notificationsRepository } = await import("../notifications/repository.js");
+    const posee = await notificationsRepository.meldungenVomTyp([CHAT_NACHRICHT_TYP]);
+    const ids = chatNotifIdsFuerKanal(posee, konvId, kanal);
+    if (ids.length) await notificationsRepository.zurueckziehenAlle(ids);
+  } catch (e) { console.warn("[chat] Glocken-Aufräumen", e); }
+}
+
 const _chatRepositoryRoh = {
   async nachrichten(konvId) { return backends[chatBackend()].nachrichten(konvId); },
   /** Q30 (« La lecture seule (vue empruntée R6, fil archivé) n'existe qu'à
@@ -456,7 +517,33 @@ const _chatRepositoryRoh = {
    *  tout appelant (autre écran, rejeu, vue empruntée qui oublie `nurLesen`).
    *  `konvArchiviert` ne rend `true` que sur un id à semaine datable : on ne
    *  refuse que ce qu'on SAIT fermé. */
-  async senden(konvId, msg, optionen) { return fassadeSenden(konvId, msg, optionen); },
+  /** 04.09.2026 (20 h 05) — LE CHANTIER ÉCRIT, LE BUREAU L'APPREND.
+   *  C'est le tort exact que Wilfrid a nommé : ce chemin-ci ne prévenait
+   *  PERSONNE. Les destinataires sont les profils qui ont le droit d'écrire
+   *  sur ce fil (matrice) plus la Teamleitung — moins l'émetteur. */
+  async senden(konvId, msg, optionen) {
+    const r = await fassadeSenden(konvId, msg, optionen);
+    if (!r || r.verboten || r.leer) return r;
+    if (!istBaustellenFaden(konvId)) return r; // un fil privé ne sonne pas au bureau
+    const o = optionen || {};
+    const m = msg || {};
+    // Un message de la Disposition passe par `dispoSenden` : ce chemin-ci est
+    // celui du chantier, et `vonRolle` n'y vaut que si l'appelant l'a nommé.
+    const rechte = o.schreibRechte !== undefined ? o.schreibRechte : await schreibRechteAusStammdaten();
+    await laeuteAlle(chatNachrichtNotifs({
+      konvId,
+      baustelle: m.baustelle || o.baustelle || "",
+      vonRolle: m.vonRolle || null,
+      vonMaId: m.vonId || null,
+      vonName: m.vonName || "",
+      text: m.text || "",
+      datei: !!(m.dateiId || m.dateiName),
+      msgId: nachrichtSchluessel(r, m),
+      ts: (r && r.msg && r.msg.ts) || new Date().toISOString(),
+      empfaengerRollen: dispoChatRollen(rechte, m.vonRolle || null),
+    }));
+    return r;
+  },
 
   // ------------------------------------------------------------
   //  04.09.2026 — ronde ABC · LA DISPOSITION ÉCRIT SUR LE FIL DU CHANTIER.
@@ -489,23 +576,42 @@ const _chatRepositoryRoh = {
     const r = await fassadeSenden(konvId, { ...(msg || {}), vonRolle: drole || null },
       { nurLesen: !!nurLesen });
     if (!r || r.verboten || r.leer) return r;
-    try {
-      const ziele = (empfaenger || []).map((p) => p && p.id).filter(Boolean);
-      if (ziele.length) {
-        const { notificationsRepository } = await import("../notifications/repository.js");
-        await notificationsRepository.sendeAlle(ziele.map((id) => ({
-          an: "ma:" + id, typ: "chat_dispo",
-          id: "chat_dispo:" + konvId + ":ma:" + id,
-          prioritaet: "normal",
-          titel: "Neue Nachricht von der Disposition",
-          text: (msg && msg.baustelle) || "",
-          ziel: { tab: "chat" },
-        })));
-      }
-    } catch (e) { console.warn("[chat] Dispo-Benachrichtigung", e); }
+    // 04.09.2026 (20 h 05) — DEUX MANQUES, RÉPARÉS PAR LA MÊME FABRIQUE.
+    //  ① le payload était écrit À LA MAIN ici, au niveau « normal » — un
+    //    niveau qui n'existe pas dans la maison (kritisch / wichtig / info) :
+    //    `istOffen` le lisait « ne bloque jamais », donc la cloche n'entrait
+    //    dans AUCUN badge. Un message reçu, aucun signe.
+    //  ② les AUTRES profils du bureau n'apprenaient rien : deux Einsatzleiter
+    //    sur le même chantier ignoraient ce que l'autre avait promis.
+    // L'id passe de (fil × personne) à (message × personne) : deux messages
+    // sont deux faits, et écraser le premier effacerait une consigne que
+    // personne n'a lue.
+    const m = msg || {};
+    await laeuteAlle(chatNachrichtNotifs({
+      konvId,
+      baustelle: m.baustelle || "",
+      vonRolle: drole || null,
+      vonMaId: m.vonId || null,
+      vonName: m.vonName || "",
+      text: m.text || "",
+      datei: !!(m.dateiId || m.dateiName),
+      msgId: nachrichtSchluessel(r, m),
+      ts: (r && r.msg && r.msg.ts) || new Date().toISOString(),
+      empfaengerRollen: dispoChatRollen(schreibRechte, drole || null),
+      empfaengerMaIds: (empfaenger || []).map((p) => p && p.id).filter(Boolean),
+    }));
     return r;
   },
-  async alsGelesen(konvId, michId) { return backends[chatBackend()].alsGelesen(konvId, michId); },
+  /** 04.09.2026 (20 h 05) — LIRE LE FIL SOLDE SA CLOCHE. Sans cela, l'avis
+   *  « Neue Nachricht » resterait ouvert après que le message a été lu là où
+   *  il se lit vraiment : la cloche affirmerait un travail déjà fait.
+   *  `kanal` permet à un autre lecteur que le Mitarbeiter (un profil Dispo,
+   *  `dispo:<rolle>`) de solder le sien — voir `offen`. */
+  async alsGelesen(konvId, michId, { kanal } = {}) {
+    const r = await backends[chatBackend()].alsGelesen(konvId, michId);
+    await raeumeFadenGlocken(konvId, clean(kanal) || (michId ? "ma:" + michId : null));
+    return r;
+  },
   /** 04.09.2026 — R6. Les trois portes de correction du fil. La garde de fil
    *  ARCHIVÉ vit ICI comme pour `senden` (Q30 : « écran ET réseau ») : un fil
    *  qu'on ne peut plus alimenter ne se réécrit pas non plus. Le backend

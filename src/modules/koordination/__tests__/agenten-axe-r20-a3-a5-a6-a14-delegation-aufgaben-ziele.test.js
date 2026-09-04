@@ -16,7 +16,7 @@ import { koordinationRepository, KOORD_KEY } from "../repository.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
 import {
   ueberwachung, todoZusammenfassung, zielFortschritt, istUeberfaellig,
-  todosSortiert, offeneFristen, meinArbeitstag, TODO_STATUS, ZIEL_STATUS,
+  todosSortiert, offeneFristen, meinArbeitstag, TODO_STATUS, ZIEL_URTEIL,
 } from "../logic.js";
 
 beforeEach(() => {
@@ -107,8 +107,21 @@ describe("R20 · A5 — LES BORDS", () => {
     await expect(koordinationRepository.zielStatus({ id: z.id, status: "bananen" }))
       .rejects.toThrow(/Unbekannter Status/);
     expect(ziele()[0].status, "l'objectif garde son etat").toBe("offen");
-    for (const s of ZIEL_STATUS)
-      await expect(koordinationRepository.zielStatus({ id: z.id, status: s })).resolves.toBeTruthy();
+    // 04.09.2026 (19 h 55), WILFRID — le catalogue a grandi de deux etats, et
+    // la porte du JUGEMENT n'en accepte pas trois d'entre eux de la meme
+    // facon. `ZIEL_URTEIL` est ce que cette porte-ci accepte ; `gemeldet` a la
+    // sienne (`zielRueckmelden`, l'Abteilung), et `unzureichend` exige de dire
+    // ce qu'il faut completer. Le banc suit le catalogue du module, jamais une
+    // liste privee — c'est la lecon d'origine de ce test.
+    for (const s of ZIEL_URTEIL)
+      await expect(koordinationRepository.zielStatus({ id: z.id, status: s,
+        ...(s === "unzureichend" ? { nachbesserung: "Beleg fehlt" } : {}) })).resolves.toBeTruthy();
+    await expect(koordinationRepository.zielStatus({ id: z.id, status: "gemeldet" }),
+      "un poseur ne signe pas la Ruckmeldung a la place du service")
+      .rejects.toThrow(/Rückmeldung/);
+    await expect(koordinationRepository.zielStatus({ id: z.id, status: "unzureichend" }),
+      "rendre un objectif sans dire quoi completer, c'est renvoyer a la devinette")
+      .rejects.toThrow(/nachzubessern/);
   });
 
   it("le taux d'atteinte d'un lot VIDE ou entierement ouvert se DIT null — il ne s'invente pas a 0 %", () => {
@@ -306,8 +319,14 @@ describe("R20 · TRANSVERSAL koordination — concurrence, integrite, panne, rep
     await expect(koordinationRepository.todoStatus({ id: t.id, status: "quatsch" })).rejects.toThrow();
     expect(todos()[0].status).toBe("offen");
     // Le catalogue est celui du module, pas une liste privee du banc.
+    // 04.09.2026 (20 h 00), WILFRID — « le meme cycle de suivi » : le neuvieme
+    // statut, `unzureichend`, ne s'ecrit pas sans ce qu'il y a a completer.
+    // La porte l'accepte comme les huit autres, mais motive.
     for (const s of TODO_STATUS)
-      await expect(koordinationRepository.todoStatus({ id: t.id, status: s })).resolves.toBeTruthy();
+      await expect(koordinationRepository.todoStatus({ id: t.id, status: s,
+        ...(s === "unzureichend" ? { nachbesserung: "Foto fehlt" } : {}) })).resolves.toBeTruthy();
+    await expect(koordinationRepository.todoStatus({ id: t.id, status: "unzureichend" }))
+      .rejects.toThrow(/nachzubessern/);
   });
 
   it("PANNE — une Aufgabe refusee a la validation ne laisse RIEN derriere elle", async () => {

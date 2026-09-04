@@ -48,7 +48,7 @@
 //  style en ligne (largeurs en pixels, couleurs hexadécimales en dur), ce que
 //  la loi de la maison interdit — et c'est ce « P » que Wilfrid a lu à l'écran.
 // ============================================================
-import { useState, useMemo, useCallback, useRef, Fragment } from "react";
+import { useState, useMemo, useCallback, useEffect, useRef, Fragment } from "react";
 import { useKonversation, useSchichtUnread } from "../hooks.js";
 import { chatRepository } from "../repository.js";
 import { wochenFaeden, darfDispoChatSchreiben, partnerAus,
@@ -56,7 +56,14 @@ import { wochenFaeden, darfDispoChatSchreiben, partnerAus,
 import { activeLocale } from "../../../i18n.js";
 
 export default function DispoChatFaeden({ data, week, drole = null, schreibRechte = null,
-  me = null, tt = (s) => s, toast, nurLesen = false }) {
+  me = null, tt = (s) => s, toast, nurLesen = false,
+  // 04.09.2026 (20 h 05) — LE CLIC DE LA CLOCHE OUVRE LE BON FIL.
+  // La cloche « Neue Nachricht: <Baustelle> » porte `ziel:{view:"msgs",konvId}`.
+  // Sans cette prop, elle ouvrait l'écran des Mitteilungen et laissait la
+  // personne CHERCHER son chantier dans la liste — un deep-link à moitié, le
+  // même tort que le S-077 avait payé côté Kasten. `onFokusVerbraucht` rend la
+  // main à l'hôte : sans cela, revenir à la liste rouvrirait le fil en boucle.
+  fokusKonvId = null, onFokusVerbraucht = null }) {
   const heute = useMemo(() => todayMitternacht(), []);
   const faeden = useMemo(() => wochenFaeden(week, heute), [week, heute]);
   const michId = (me && me.id) || null;
@@ -66,6 +73,24 @@ export default function DispoChatFaeden({ data, week, drole = null, schreibRecht
 
   const darf = darfDispoChatSchreiben(drole, schreibRechte) && !nurLesen;
   const oeffnen = useCallback((f) => setAktiv(f), []);
+
+  // Un fil VISÉ qui n'est pas dans la semaine affichée ne s'invente pas : la
+  // consigne est consommée quand même, sinon elle se rejouerait à chaque rendu.
+  // L'ajustement se fait PENDANT le rendu (le patron documenté de React pour
+  // « un état dérivé d'une prop qui change ») et non dans un effet : un
+  // `setState` dans un effet déclenche un second rendu en cascade, ce que la
+  // règle `react-hooks/set-state-in-effect` de la maison refuse.
+  const [letzterFokus, setLetzterFokus] = useState(null);
+  if (fokusKonvId !== letzterFokus) {
+    setLetzterFokus(fokusKonvId);
+    const f = fokusKonvId ? faeden.find((x) => x && x.id === fokusKonvId) : null;
+    if (f) setAktiv(f);
+  }
+  // Rendre la main à l'hôte : il remet sa consigne à zéro, si bien qu'un second
+  // clic sur LA MÊME cloche rouvre le fil au lieu d'être pris pour un doublon.
+  useEffect(() => {
+    if (fokusKonvId && onFokusVerbraucht) onFokusVerbraucht();
+  }, [fokusKonvId, onFokusVerbraucht]);
 
   if (aktiv) {
     return (

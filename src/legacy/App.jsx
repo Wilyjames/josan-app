@@ -75,7 +75,7 @@ import { NotificationBell, PushOptIn } from "../modules/notifications/index.js";
 import { notificationsRepository, seedeDemoNotifications, zuweisungIstNeuAufDerZelle } from "../modules/notifications/repository.js";
 import { KRANK_IM_URLAUB_EMPFAENGER, urlaubstageImKrank, antragStatusMeldung } from "../modules/abwesenheit/logic.js";
 import AbwesenheitWaechter from "../modules/abwesenheit/components/AbwesenheitWaechter.jsx";
-import { stornoNotifikationen, materialGeplantNotif, stornoMeldungFaellig, stornoAufgehoben, hinfaelligeStornoNotifs, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif, veralteteSchichtNotifs, DISPO_BOXEN_BEI_STORNO, rechtEntzogenNotif } from "../modules/notifications/ereignisse.js";
+import { stornoNotifikationen, materialGeplantNotif, stornoMeldungFaellig, stornoAufgehoben, hinfaelligeStornoNotifs, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif, veralteteSchichtNotifs, DISPO_BOXEN_BEI_STORNO, rechtEntzogenNotif, mitteilungNotif } from "../modules/notifications/ereignisse.js";
 import { sicheresZiel } from "../modules/notifications/logic.js";
 import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository, sKey as bstKey, wKey, schnappschuss as bstSchnappschuss, alleSchichtenVon as bstAlleSchichten, selbstAntwortErlaubt, wochenBilanz } from "../modules/bestaetigung/index.js";
 // 03.09.2026 (14 h) — le §3.4 relu du SNAPSHOT, pour la garde de `tauschAnwenden`.
@@ -1943,9 +1943,35 @@ function Dispo(props){
   const view=sitzung.ansicht;
   const NAV=NAVG.map(([grp,items])=>[grp,items.filter(it=>allow.includes(it[0]))]).filter(g=>g[1].length);
   const[menuOpen,setMenuOpen]=useState(false);
+  // ============================================================
+  //  04.09.2026 (20 h 25) — RONDE RESPONSIVE · LE TIROIR ☰.
+  //
+  //  Le tiroir existait déjà (`.side.open` + le voile `.side-ov`, ouvert par
+  //  `.burger`). Il lui manquait les deux gestes que TOUT LE MONDE essaie
+  //  sur un téléphone, et qui n'étaient nulle part :
+  //    · la touche Échap — sur un clavier physique (tablette, PC étroit),
+  //      c'est le réflexe pour refermer une surcouche ;
+  //    · le corps qui ne défile plus DERRIÈRE le tiroir. Sans ce verrou, un
+  //      doigt qui effleure le voile fait glisser la page du dessous : on
+  //      referme le menu et on a perdu sa place dans un écran de 3 000 px.
+  //
+  //  Le verrou se pose sur `document.body` et se retire à la fermeture ET au
+  //  démontage — un `overflow:hidden` oublié fige l'app entière.
+  // ============================================================
+  useEffect(()=>{if(!menuOpen)return undefined;
+    const beiTaste=(e)=>{if(e.key==="Escape"||e.key==="Esc")setMenuOpen(false);};
+    window.addEventListener("keydown",beiTaste);
+    let vorher=null;
+    try{vorher=document.body.style.overflow;document.body.style.overflow="hidden";}catch{/* pas de DOM (rendu serveur) */}
+    return()=>{window.removeEventListener("keydown",beiTaste);
+      try{document.body.style.overflow=vorher||"";}catch{/* pas de DOM */}};
+  },[menuOpen]);
   const[planZiel,setPlanZiel]=useState(null); // deep-link cloche → ouvrir un Kasten « en grand » (Wortlaut 18.07)
   // Test final 10.08 · S-082 : deep-link cloche → LE Leistungsnachweis, pas la liste.
   const[lnZiel,setLnZiel]=useState(null);
+  // 04.09.2026 (20 h 05) — deep-link cloche → LE fil de chantier visé, pas la
+  // liste des Mitteilungen (`ziel:{view:"msgs",konvId}`, chatNachrichtNotifs).
+  const[chatZiel,setChatZiel]=useState(null);
   // Deep-link QR matériel : ?mat=<id> (scanné par l'appareil photo natif) →
   // ouvre l'écran Material > Verfolgung sur cet article. On nettoie l'URL.
   const[matDeepId,setMatDeepId]=useState(()=>{try{return new URLSearchParams(window.location.search).get("mat")||null;}catch{return null;}});
@@ -2109,7 +2135,10 @@ function Dispo(props){
     if(z.view==="plan"&&z.bi!=null)setPlanZiel({bi:z.bi,weekTag:z.weekTag||null,t:Date.now()});
     // S-082 : « ouvre PRECISEMENT le LN » — l'ecran seul laissait
     // le manager chercher sa ligne dans une liste de la semaine.
-    if(z.view==="ln"&&z.lnKey)setLnZiel({key:z.lnKey,weekTag:z.weekTag||null,t:Date.now()});};
+    if(z.view==="ln"&&z.lnKey)setLnZiel({key:z.lnKey,weekTag:z.weekTag||null,t:Date.now()});
+    // 04.09.2026 (20 h 05) : « Neue Nachricht: <Baustelle> » ouvre LE fil, pas
+    // l'écran. Même doctrine que le Kasten et le LN ci-dessus.
+    if(z.view==="msgs"&&z.konvId)setChatZiel(z.konvId);};
   // ============================================================
   //  tauschAnwenden — LE VORSCHLAG DEVIENT UN ÉCHANGE RÉEL.
   //
@@ -2225,7 +2254,7 @@ function Dispo(props){
       <div className="side-brand"><LogoChip h={44}/>
         <div className="side-wordmark"><b>JOSAN</b><span>Cockpit</span></div>
         <button className="side-close no-print" onClick={()=>setMenuOpen(false)} aria-label="Menü schließen">✕</button></div>
-      <nav className="side-nav">
+      <nav className="side-nav" id="side-nav" aria-label={tt("Menü")}>
       {NAV.map(([grp,items])=>{const gopen=openGrp===grp;const gb=items.reduce((s,it)=>s+badge(it[0]),0);return(<div key={grp} className={"side-grp"+(gopen?" gopen":"")}>
         <button className="side-grp-h" onClick={()=>setOpenGrp(gopen?null:grp)}><span>{tt(grp)}</span>{gb>0&&<i className="grp-alert">{gb}</i>}<i className="grp-caret">›</i></button>
         {/* 03.09.2026 (17 h) — R06 · A12, trou (1) : LE MENU PASSE PAR `go()`.
@@ -2256,10 +2285,15 @@ function Dispo(props){
         {/* S86 : la file se dit, et « Abmelden » ne part plus en silence. */}
         <WarteschlangeFuss onHome={onHome} toast={props.toast}/></div>
     </aside>
-    {menuOpen&&<div className="side-ov no-print" onClick={()=>setMenuOpen(false)}/>}
+    {/* Le voile qui ferme le tiroir : `.side-ov` porte le fond et l'animation,
+        `.side-schleier` dit ce que c'est (l'écran sombre au-dessus du contenu). */}
+    {menuOpen&&<div className="side-ov side-schleier no-print" aria-hidden="true" onClick={()=>setMenuOpen(false)}/>}
     <main className="main">
       <header className="mainbar no-print">
-        <button className="burger no-print" onClick={()=>setMenuOpen(true)} aria-label="Menu">☰</button>
+        {/* 44×44 par la classe `.burger` (loi du pouce L2) ; le nom est TRADUIT —
+            un lecteur d'écran turc ou polonais lisait « Menu » en allemand. */}
+        <button className="burger no-print" onClick={()=>setMenuOpen(true)}
+          aria-label={tt("Menü")} aria-expanded={menuOpen} aria-controls="side-nav">☰</button>
         <div className="mainbar-t">{tt(label)}</div>
         {["plan","bilanz","wa","unbest","fuel","material","ln"].includes(view)&&week&&<WeekPicker data={data} wi={wi} setWi={setWi}/>}
         <div className="mainbar-tools no-print">
@@ -2345,7 +2379,8 @@ function Dispo(props){
             composant et par la porte. ============================================================ */}
         {view==="msgs"&&<DispoChatFaeden data={data} week={week} drole={drole}
           schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
-          me={null} tt={tt} toast={props.toast}/>}
+          me={null} tt={tt} toast={props.toast}
+          fokusKonvId={chatZiel} onFokusVerbraucht={()=>setChatZiel(null)}/>}
         {view==="msgs"&&<MsgsView {...props} topics={topics}/>}
         {view==="antr"&&<>
           {/* n°96 (06.08) : « tout doit être visible par ces Abteilungen
@@ -3331,7 +3366,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   },[openBi,week,planKontext]);
   if(!week)return nurLesen?<Empty>{tt("Noch keine Woche vorhanden.")}</Empty>:(<Empty>
     <p style={{marginTop:0,fontWeight:700}}>{tt("Noch keine Woche vorhanden.")}</p>
-    <div className="row2" style={{maxWidth:380,margin:"0 auto"}}>
+    <div className="row2 row2-eng">
       <DatumFeld className="inp" value={newMon} onChange={e=>setNewMon(e.target.value)}/>
       {/* n°131 : `addWeek` rend désormais un CODE, pas un booléen — toute
           chaîne étant truthy, un `&&` annoncerait « angelegt » même sur un
@@ -4757,10 +4792,16 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                   return(<div className="fns" style={{flexBasis:"100%",marginTop:4,paddingLeft:6,
                     borderLeft:`2px solid ${C.slate}`,color:C.slate}}>
                     <b>{tt("Warum dieser Vorschlag?")}</b> — {tt("Gesamt")} {Math.round(sb.gesamt)}
+                    {/* 04.09 (ronde responsive) : la ligne d'explication tenait sur
+                        deux largeurs en px (170 + 70) — sous 390 px elles poussaient
+                        les points hors du cadre. Le couple maison `.drow` + `.w150`
+                        + `.grow` porte la MEME lecture et replie l'etiquette sur sa
+                        propre ligne sous 620 px ; `.drow.dim` remplace l'opacite
+                        posee a la main sur un terme qui n'a pas joue. */}
                     {sb.beitraege.map(c=>(
-                      <div key={c.code} style={{display:"flex",gap:6,opacity:c.punkte?1:.55}}>
-                        <span style={{minWidth:170}}>{tt(c.text)}</span>
-                        <span style={{minWidth:70}}>{String(c.wert===""||c.wert==null?"—":c.wert)}</span>
+                      <div key={c.code} className={"drow"+(c.punkte?"":" dim")}>
+                        <span className="w150">{tt(c.text)}</span>
+                        <span className="grow">{String(c.wert===""||c.wert==null?"—":c.wert)}</span>
                         <b style={{color:c.punkte>0?C.green:(c.punkte<0?C.red:C.slate)}}>
                           {c.punkte>0?"+":""}{Math.round(c.punkte*10)/10}
                         </b>
@@ -5091,8 +5132,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                       // Il est dit maintenant, en clair et en couleur.
                       +(stufe==="andere_baustelle"?` · ⚠ ${stufeText}`:"")
                       +(problem?` · ⚠ ${problem}`:"");})();
-                  return(<select className="k2-in cell"
-                    style={{minWidth:78,...(stufe&&stufe!=="nicht_notwendig"
+                  return(<select className="k2-in cell k2-in-uk"
+                    style={{...(stufe&&stufe!=="nicht_notwendig"
                       ?{borderColor:HAUS_FARBE[stufe],boxShadow:stufe==="fehlt"?`0 0 0 1px ${HAUS_FARBE.fehlt}55`:undefined}
                       :{})}} disabled={nurLesen||!nmw||!dd}
                     value={(uh&&uh.unterkunft.id)||""}
@@ -6048,11 +6089,16 @@ function Bilanz({week,sd,drole}){
         <span className="bv">{fmtH(v.net)} · {v.count}{tt("×")}</span></div>))}
       {!Object.keys(S.perFn).length&&<Empty>{tt("Keine Einsätze.")}</Empty>}</Sec>}
     {showSec("03")&&<Sec n="03" t="MITARBEITER DER WOCHE (ABGERECHNET ALS)"
-      sub={'Name = Spalte "Abgerechnet als" — leer bedeutet: wie gemeldet. Nur die Doppelschicht-Tabelle (09) läuft über "Gemeldet als".'}><div className="table-scroll"><table className="tbl">
+      sub={'Name = Spalte "Abgerechnet als" — leer bedeutet: wie gemeldet. Nur die Doppelschicht-Tabelle (09) läuft über "Gemeldet als".'}>
+      {/* 04.09 (ronde responsive) : quatre colonnes de LECTURE — le brief de la
+          maison veut la carte plutot que le defilement lateral sous 620 px.
+          `.tbl-karten` + `data-lbl` : une carte par Mitarbeiter, l'en-tete de
+          colonne devient l'etiquette. Un seul DOM, la table reste la table. */}
+      <div className="table-scroll ts-karten"><table className="tbl tbl-karten">
       <thead><tr><th>{tt("Mitarbeiter")}</th><th>{tt("Funktionen")}</th><th className="r">{tt("Einsätze")}</th><th className="r">{tt("Netto h")}</th></tr></thead>
       <tbody>{Object.entries(S.perMA).sort((a,b)=>b[1].net-a[1].net).map(([n,v])=>(
-        <tr key={n}><td className="b">{n}</td><td className="fns">{[...v.fns].join(", ")}</td>
-        <td className="r">{v.count}</td><td className="r pet">{fmtH(v.net)}</td></tr>))}</tbody></table></div></Sec>}
+        <tr key={n}><td className="b" data-lbl={tt("Mitarbeiter")}>{n}</td><td className="fns" data-lbl={tt("Funktionen")}>{[...v.fns].join(", ")}</td>
+        <td className="r" data-lbl={tt("Einsätze")}>{v.count}</td><td className="r pet" data-lbl={tt("Netto h")}>{fmtH(v.net)}</td></tr>))}</tbody></table></div></Sec>}
     {showSec("04")&&<FuelSec week={week} sd={sd}/>}
     {showSec("05")&&<Sec n="05" t="ALLE EINSÄTZE PRO TAG (ABGERECHNET ALS)"><ByDay items={EB} render={(e,i)=>(
       <div key={i} className="drow"><span className="b w150">{e.name}</span><span className="tagfn">{e.funktion}</span>
@@ -6908,9 +6954,21 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole}){
       setMsgs(msgs.map(m=>m.maId===sel&&m.from==="ma"&&vis(m)?{...m,rd:true}:m));
   },[sel,msgs.length]);
   useEffect(()=>{endRef.current?.scrollIntoView?.({block:"end"});},[thread.length,sel]);
+  // 04.09.2026 (20 h 05) — WILFRID : « les profils ne reçoivent pas de
+  // notifications centrales quand ils reçoivent les messages ». Le même tort
+  // vivait ici, dans l'autre sens : une Mitteilung écrite au Mitarbeiter
+  // n'allumait AUCUNE cloche chez lui — il ne l'apprenait qu'en ouvrant
+  // l'onglet. Le payload vient de `mitteilungNotif` (id déterministe par
+  // message × personne : un renvoi ne sonne pas deux fois), et l'émission est
+  // best-effort — un message écrit ne se dé-écrit pas parce qu'une cloche est
+  // tombée.
+  const laeute=(liste)=>{const n=(liste||[]).filter(Boolean);
+    if(n.length)notificationsRepository.sendeAlle(n).catch(e=>console.warn("[msgs] notification",e));};
   const send=()=>{const t=clean(txt);if(!t||!sel)return;
     const ma=mas.find(m=>m.id===sel);
-    setMsgs([...msgs,{id:uid(),maId:sel,name:ma?.name||"",from:"dispo",von:DROLE_LABEL[drole]||"Disposition",topic,text:t,ts:new Date().toISOString(),rd:true,rm:false}]);
+    const mid=uid();
+    setMsgs([...msgs,{id:mid,maId:sel,name:ma?.name||"",from:"dispo",von:DROLE_LABEL[drole]||"Disposition",topic,text:t,ts:new Date().toISOString(),rd:true,rm:false}]);
+    laeute([mitteilungNotif(sel,{msgId:mid,text:t,von:DROLE_LABEL[drole]||"Disposition",thema:TOPICS[topic]||""})]);
     setTxt("");};
   const broadcast=async()=>{const t=clean(txt);
     if(!t)return toast(tt("Erst unten den Text eingeben — er geht an ALLE Mitarbeiter"),"warn");
@@ -6921,7 +6979,11 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole}){
       details:`„${t}"\n\n${tt("Eine gesendete Mitteilung kann nicht zurückgenommen werden.")}`,
       wort:tt("SENDEN"),okLabel:tt("Senden")}))return;
     const now=new Date().toISOString();
-    setMsgs([...msgs,...mas.map(m=>({id:uid(),maId:m.id,name:m.name,from:"dispo",von:DROLE_LABEL[drole]||"Disposition",topic,text:t,ts:now,rd:true,rm:false}))]);
+    const neue=mas.map(m=>({id:uid(),maId:m.id,name:m.name,from:"dispo",von:DROLE_LABEL[drole]||"Disposition",topic,text:t,ts:now,rd:true,rm:false}));
+    setMsgs([...msgs,...neue]);
+    // Une diffusion à TOUTE la maison sans cloche n'atteignait activement
+    // personne : chacun devait ouvrir l'onglet pour la découvrir.
+    laeute(neue.map(m=>mitteilungNotif(m.maId,{msgId:m.id,text:t,von:m.von,thema:TOPICS[topic]||""})));
     setTxt("");toast(`Broadcast an ${mas.length} Mitarbeiter gesendet`);};
   const allTopics=allowed.length===Object.keys(TOPICS).length;
   const dayKey=(ts)=>new Date(ts).toLocaleDateString(activeLocale(),{weekday:"long",day:"2-digit",month:"2-digit"});
@@ -7067,7 +7129,10 @@ function LohnView({data,lohn,setLohn,toast}){
   const[q,setQ]=useState("");
   const passt=(n)=>!q||String(n||"").toLowerCase().includes(q.toLowerCase());
   return(<div>
-    <div className="plan-toolbar no-print"><input className="inp search" style={{maxWidth:240}} value={q}
+    {/* 04.09 (ronde responsive) : `.inp.search` borne deja la largeur (280 px)
+        et retombe a 100 % sous 390 px — le maxWidth en px doublait la regle
+        et empechait le champ de prendre la ligne sur telephone. */}
+    <div className="plan-toolbar no-print"><input className="inp search" value={q}
       placeholder={tt("Mitarbeiter suchen …")} onChange={e=>setQ(e.target.value)}/></div>
     <Sec n="⇧" t="LOHNABRECHNUNG HOCHLADEN" sub="PDF oder Foto (max. ~2,5 MB). Der Mitarbeiter sieht sie sofort in seinem Profil.">
       {/* 04.09.2026 (17 h 20), Wilfrid : « LOHNABRECHNUNG HOCHLADEN : la date
@@ -7272,7 +7337,7 @@ function LohnSaetze({data,setStammdaten}){
     <Sec n="€/h" t="STUNDENLÖHNE (BRUTTO €/H) — JE MITARBEITER & FUNKTION"
       sub="Std. = individueller GRUNDLOHN. Leere Funktions-Felder: Grundlohn + Zusatz DIESES Mitarbeiters (± je Zeile) — nur wenn dort nichts steht, greift der Ausgangswert oben. Ein ausgefülltes Feld übersteuert alles — es IST der Endsatz.">
       <div className="kf-lt-akt no-print" style={{marginBottom:8}}>
-        <input className="inp search" style={{maxWidth:240}} value={q}
+        <input className="inp search" value={q}
           placeholder={tt("Mitarbeiter suchen …")} onChange={e=>setQ(e.target.value)}/>
         {/* Le réglage par Mitarbeiter s'ouvre pour TOUT LE MONDE d'un geste :
             « il ya pas de cas general » (08.08.2026). */}
@@ -7293,7 +7358,7 @@ function LohnSaetze({data,setStammdaten}){
               onClick={()=>setZOffen(zOffen===m.id?null:m.id)}>± {tt("Zusätze")}</button>
             {L.zusaetze&&Object.keys(L.zusaetze).length>0&&<span className="wchip blue" title={tt("hat eigene Zusätze")}>±{Object.keys(L.zusaetze).length}</span>}
           </td>
-            <td><select className="inp cell" style={{minWidth:150}} value={m.vertrag||""}
+            <td><select className="inp cell w-vertrag" value={m.vertrag||""}
               onChange={e=>{journal("vertragsart_geaendert",{mitarbeiter:m.name},m.vertrag,e.target.value);
                 setMa(m.id,{vertrag:e.target.value||undefined});}}>
               <option value="">{tt("— kein Vertrag —")}</option>
@@ -9073,7 +9138,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       {seg!=="regeln"&&mp}
       {seg==="alle"&&<label className="chk" style={{whiteSpace:"nowrap"}}>
         <input type="checkbox" checked={nurOk} onChange={e=>setNurOk(e.target.checked)}/>{tt("nur Erfolgreich / Ausfall bezahlt")}</label>}
-      <input className="inp search no-print" style={{maxWidth:200}} value={qMa}
+      <input className="inp search no-print" value={qMa}
         placeholder={tt("Mitarbeiter suchen …")} onChange={e=>setQMa(e.target.value)}/>
       {seg==="alle"&&<button className="btn-ghost sm" onClick={csv}>{tt("CSV exportieren")}</button>}
       {seg==="alle"&&<button className="btn-ghost sm" onClick={datev} title={tt("Eine Zeile je Mitarbeiter und Lohnart — für das Lohnbüro/DATEV")}>DATEV-Export</button>}
@@ -9148,7 +9213,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     <div className="hint">{tt("Häkchen „abgerechnet“ = Monats-Abschluss je Mitarbeiter (gespeichert). Fehlende Stundenlöhne unter „Stundenlöhne“ ergänzen.")}</div></>}
     {seg==="verlauf"&&<>
     <div className="plan-toolbar no-print">
-      <select className="inp" style={{maxWidth:260}} value={selMa} onChange={e=>setSelMa(e.target.value)}>
+      <select className="inp w-name" value={selMa} onChange={e=>setSelMa(e.target.value)}>
         {sd.mitarbeiter.map(m=><option key={m.id} value={m.name}>{m.name}</option>)}</select>
       <button className="btn-dark sm" onClick={()=>{const maP=maByName(sd,selMa);
         // n°225 : la fiche voit les catégories du mois — même pont que le tableau.
@@ -9156,15 +9221,16 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
           schulungen:(vwLohn&&vwLohn.schulungen)||[],feiertage:(sd.zuschlaege&&sd.zuschlaege.feiertage)||[],einsaetze:all}):[]);}}>📄 <span>{tt("Lohnabrechnung als PDF")}</span></button>
     </div>
     <Sec n="W" t={`WOCHEN-VERLAUF — ${selMa.toUpperCase()}`} sub="Alle Wochen, in denen der Mitarbeiter gearbeitet hat.">
-      {Object.keys(maWochen).length?<div className="table-scroll"><table className="tbl">
+      {/* 04.09 (ronde responsive) : cinq colonnes de lecture → cartes sous 620 px. */}
+      {Object.keys(maWochen).length?<div className="table-scroll ts-karten"><table className="tbl tbl-karten">
         <thead><tr><th>{tt("Woche")}</th><th className="r">{tt("Einsätze")}</th><th className="r">{tt("Netto h")}</th><th className="r">{tt("Zuschläge")}</th><th className="r">{tt("Brutto €")}</th></tr></thead>
         {/* n°225 : les semaines se lisent dans l'ordre du calendrier — une
             semaine de pures catégories (Urlaub entier) arrivait sinon en
             queue de table ; la puce « Abw. bez. » (n°224) explique le Brutto. */}
-        <tbody>{Object.entries(maWochen).sort((a,b)=>{const A=montagVonWeekTag(a[0]),B=montagVonWeekTag(b[0]);return(A&&B)?A-B:0;}).map(([t,o])=>(<tr key={t}><td className="b">{t}
+        <tbody>{Object.entries(maWochen).sort((a,b)=>{const A=montagVonWeekTag(a[0]),B=montagVonWeekTag(b[0]);return(A&&B)?A-B:0;}).map(([t,o])=>(<tr key={t}><td className="b" data-lbl={tt("Woche")}>{t}
           {o.katBetrag>0&&<span className="wchip" style={{marginLeft:6}}>{tt("Abw. bez.")} {euro(o.katBetrag)}</span>}</td>
-          <td className="r">{o.n}</td><td className="r pet">{fmtH(o.net)}</td>
-          <td className="r">{o.zu?euro(o.zu):"–"}</td><td className="r b">{euro(o.brutto)}</td></tr>))}
+          <td className="r" data-lbl={tt("Einsätze")}>{o.n}</td><td className="r pet" data-lbl={tt("Netto h")}>{fmtH(o.net)}</td>
+          <td className="r" data-lbl={tt("Zuschläge")}>{o.zu?euro(o.zu):"–"}</td><td className="r b" data-lbl={tt("Brutto €")}>{euro(o.brutto)}</td></tr>))}
         </tbody></table></div>:<Empty>{tt("Keine Einsätze.")}</Empty>}
     </Sec>
     <Sec n="M" t={`${monthLabel(mk).toUpperCase()} IM DETAIL — JEDER EINSATZ MIT ZUSCHLÄGEN`}
@@ -10753,16 +10819,36 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
             <td>{eigen&&<button className="linkbtn" onClick={()=>rechteStandard(b)}>{tt("Standard")}</button>}</td></tr>);})}
         </tbody></table></div></Sec>}
     <Sec n="MA" t={`MITARBEITER (${sd.mitarbeiter.length})`}>
-      <div className="table-scroll"><table className="tbl">
+      {/* ============================================================
+          04.09.2026 — RONDE RESPONSIVE · LE GRAND TABLEAU MITARBEITER.
+          Wilfrid, 20 h 25 : « rends d'urgence toute l'application mobile
+          responsive, c'est tres tres moche ». Cette table porte HUIT colonnes
+          de champs de SAISIE. Dans `.table-scroll` elle ne debordait pas la
+          page (loi L1 tenue) mais elle etait inutilisable au doigt : sur
+          390 px on voyait un tiers de la colonne « Name » et il fallait
+          pousser la table de cote pour atteindre la case e-mail de la MEME
+          personne — on ne savait plus quelle ligne on remplissait.
+          On ne duplique PAS le DOM (deux rendus divergent au premier ajout de
+          colonne, et les bancs/sondes qui lisent `table.tbl tbody tr` en
+          verraient deux fois trop). La ligne DEVIENT une carte sous 620 px
+          par le CSS seul (`.tbl-karten`, pose par la session) : chaque `<td>`
+          reprend l'en-tete de sa colonne dans `data-lbl` et l'affiche en
+          etiquette au-dessus de son champ. Une personne = une carte, ses
+          champs empiles, cibles a 44 px. Au-dessus de 620 px : la table
+          d'origine, inchangee, colonne pour colonne.
+          ============================================================ */}
+      <div className="table-scroll ts-karten"><table className="tbl tbl-karten">
         <thead><tr><th>{tt("Name")}</th><th>{tt("Startpunkt")}</th><th>{tt("Telefon")}</th><th>{tt("Geburtstag")}</th><th>E-Mail</th><th>{tt("Urlaub/J.")}</th>{isAdmin&&<th>{tt("Konto")}</th>}<th/></tr></thead>
         <tbody>{sd.mitarbeiter.map((m,i)=>(<tr key={m.id||i}>
-          <td><input className="inp cell" value={m.name} onChange={e=>upd(i,"name",e.target.value)}/></td>
-          <td><input className="inp cell" value={m.start||""} onChange={e=>upd(i,"start",e.target.value)}/></td>
-          <td><input className="inp cell" value={m.tel||""} onChange={e=>upd(i,"tel",e.target.value)}/></td>
-          <td><DatumFeld className="inp cell" value={m.geburtstag||""} onChange={e=>upd(i,"geburtstag",e.target.value)}/></td>
-          <td><input className="inp cell" type="email" value={m.email||""} placeholder="—" onChange={e=>upd(i,"email",e.target.value)}/></td>
-          <td><input className="inp cell" type="number" min="0" style={{width:62}} value={m.urlaubTage??""} placeholder={String(sd.urlaubTage||25)} title={tt("Urlaubsanspruch pro Jahr (leer = Standard)")} onChange={e=>upd(i,"urlaubTage",e.target.value===""?"":+e.target.value)}/></td>
-          {isAdmin&&<td>{(()=>{const a=accOf(m);
+          <td data-lbl={tt("Name")}><input className="inp cell" value={m.name} onChange={e=>upd(i,"name",e.target.value)}/></td>
+          <td data-lbl={tt("Startpunkt")}><input className="inp cell" value={m.start||""} onChange={e=>upd(i,"start",e.target.value)}/></td>
+          <td data-lbl={tt("Telefon")}><input className="inp cell" value={m.tel||""} onChange={e=>upd(i,"tel",e.target.value)}/></td>
+          <td data-lbl={tt("Geburtstag")}><DatumFeld className="inp cell" value={m.geburtstag||""} onChange={e=>upd(i,"geburtstag",e.target.value)}/></td>
+          <td data-lbl="E-Mail"><input className="inp cell" type="email" value={m.email||""} placeholder="—" onChange={e=>upd(i,"email",e.target.value)}/></td>
+          {/* la largeur nommee `.w-menge` (6ch) remplace le 62 px en dur — elle
+              retombe a 100 % sous 390 px par la regle de la maison (l.89). */}
+          <td data-lbl={tt("Urlaub/J.")}><input className="inp cell w-menge" type="number" min="0" value={m.urlaubTage??""} placeholder={String(sd.urlaubTage||25)} title={tt("Urlaubsanspruch pro Jahr (leer = Standard)")} onChange={e=>upd(i,"urlaubTage",e.target.value===""?"":+e.target.value)}/></td>
+          {isAdmin&&<td data-lbl={tt("Konto")}>{(()=>{const a=accOf(m);
             if(a)return(<span className="konto-st">{a.aktiv===false?"⛔":a.confirmed?tt("✓ Aktiv"):tt("⏳ Eingel.")}<button className="linkbtn" disabled={busyK===m.email} onClick={()=>resetPw(a)}>Reset</button><button className="linkbtn del" style={{color:C.red}} disabled={busyK===a.email} onClick={()=>deleteAcc(a)}>{tt("Löschen")}</button></span>);
             return(<button className="btn-ghost sm" disabled={!m.email||busyK===m.id} onClick={()=>inviteMA(m)}>{busyK===m.id?"…":tt("Einladen")}</button>);})()}</td>}
           <td><button className="edp-del" onClick={()=>del(i)}>{tt("×")}</button></td></tr>))}</tbody></table></div>

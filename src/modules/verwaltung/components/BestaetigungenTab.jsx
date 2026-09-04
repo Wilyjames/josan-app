@@ -75,7 +75,9 @@ export default function BestaetigungenTab({ mitarbeiter = [], maId, setMaId,
       <div className="sec-h"><span className="sec-n">✍</span>
         <span className="sec-t">{tt("BESTÄTIGUNGEN — WER HAT FÜR WEN BESTÄTIGT")}</span>
         <span className="grow" />
-        <select className="inp no-print" style={{ maxWidth: 260, margin: "0 12px" }}
+        {/* ronde RESPONSIVE : largeur nommee (`.inp.w-text` : 100 %, min 24ch,
+            ramenee a 100 % sous 390 px) au lieu d'un maxWidth de 260 px. */}
+        <select className="inp w-text no-print"
           data-testid="bestaetigungen-ma" value={maId || ""}
           onChange={(e) => setMaId && setMaId(e.target.value)}>
           <option value="">{tt("— Mitarbeiter wählen —")}</option>

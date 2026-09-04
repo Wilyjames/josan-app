@@ -222,8 +222,8 @@ export default function DatencenterView({ data, toast, drole = "" }) {
             <div className="ln-panel" style={{ marginTop: 8 }}>
               <div className="ln-panel-t">⇅ {tt("Reihenfolge der Kategorien")}</div>
               {reihenfolge.map((id, i) => (
-                <div key={id} className="fns" style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 4 }}>
-                  <span style={{ minWidth: 190 }}>{katMeta(id).ic} {tt(katMeta(id).label)}</span>
+                <div key={id} className="drow fns">
+                  <span className="w150">{katMeta(id).ic} {tt(katMeta(id).label)}</span>
                   <button className="btn-ghost sm" disabled={i === 0} onClick={() => verschieben(id, -1)}>↑</button>
                   <button className="btn-ghost sm" disabled={i === reihenfolge.length - 1} onClick={() => verschieben(id, 1)}>↓</button>
                 </div>
@@ -257,29 +257,40 @@ export default function DatencenterView({ data, toast, drole = "" }) {
                       🗄 {tt("Ganzes Haus zeigen")} ({dz.alle.length})</button></>
                 ) : tt("Kein Dokument passt zur Suche.")}</div>}
 
+          {/* 04.09.2026 (ronde responsive) — SEPT COLONNES NE TIENNENT PAS
+              DANS 390 px. Le cadre `.table-scroll` empêchait déjà la page de
+              déborder (loi L1), mais au téléphone on ne lisait que deux
+              colonnes sur sept : le nom du document sortait du cadre. Sous
+              620 px, `.tbl-karten` replie chaque ligne en CARTE (une paire
+              étiquette/valeur par ligne, l'étiquette venant de `data-l`) —
+              règle 1 du brief : là où la LECTURE prime, la carte bat le
+              tableau qui glisse. Au poste de travail, rien ne change : le
+              tableau reste un tableau (les sondes a9-r07/a9-r22 le lisent). */}
           {!!dz.sichtbar.length &&
-            <div className="table-scroll" style={{ marginTop: 10 }}>
+            <div className="table-scroll tbl-karten">
               <table className="tbl"><thead><tr>
                 <th>{tt("Kategorie")}</th><th>{tt("Dokument")}</th><th>{tt("Zuordnung")}</th>
                 <th>{tt("Datum")}</th><th>{tt("Von")}</th><th>{tt("Stand")}</th><th />
               </tr></thead><tbody>
                 {dz.sichtbar.map((d) => (
                   <tr key={d.id}>
-                    <td><span className="wchip">{katMeta(d.kategorie).ic} {tt(katMeta(d.kategorie).label)}</span></td>
-                    <td className="b">{d.name}
-                      {d.bearbeitet && <span className="wchip blue" style={{ marginLeft: 6 }}>{tt("bearbeitet")}</span>}
+                    <td data-l={tt("Kategorie")}><span className="wchip">{katMeta(d.kategorie).ic} {tt(katMeta(d.kategorie).label)}</span></td>
+                    <td className="b" data-l={tt("Dokument")}>{d.name}
+                      {" "}
+                      {d.bearbeitet && <span className="wchip blue">{tt("bearbeitet")}</span>}
                       {d.zuordnungHerkunft && <div className="fns">{tt("Zugeordnet von")} {d.zuordnungHerkunft}</div>}</td>
-                    <td>{d.bezug || "—"}</td>
-                    <td>{datumLabel(d.datum)}</td>
-                    <td>{d.wer || "—"}</td>
-                    <td className="no-print">
-                      <select className="inp" style={{ minWidth: 130 }} value={d.bearbStatus || "neu"}
+                    <td data-l={tt("Zuordnung")}>{d.bezug || "—"}</td>
+                    <td data-l={tt("Datum")}>{datumLabel(d.datum)}</td>
+                    <td data-l={tt("Von")}>{d.wer || "—"}</td>
+                    <td className="no-print" data-l={tt("Stand")}>
+                      <select className="inp sm" value={d.bearbStatus || "neu"}
                         onChange={(e) => dz.bearbStatusSetzen(d.id, e.target.value, akteur)}>
                         {BEARB_STATUS.map((st) =>
                           <option key={st} value={st}>{bearbMeta(st).ic + " " + tt(bearbMeta(st).label)}</option>)}
                       </select>
                     </td>
-                    <td className="no-print">
+                    <td className="no-print" data-l={tt("Aktionen")}>
+                      <div className="kf-lt-akt">
                       {d.dateiId
                         ? <button className="linkbtn" onClick={() => ansehen(d)}>👁 {tt("Ansehen")}</button>
                         : <span className="fns">{tt("ohne Datei")}</span>}
@@ -304,6 +315,7 @@ export default function DatencenterView({ data, toast, drole = "" }) {
                               ✕ {tt("Stand entfernen")}</button>
                           </>}
                         </>}
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -328,21 +340,21 @@ export default function DatencenterView({ data, toast, drole = "" }) {
             <span className="sec-t">{tt("LÖSCH-PROTOKOLL")} ({protokoll.length})</span></div>
           <div className="sec-b">
             <div className="hint">{tt("Eine gelöschte Baustelle zieht ALLES mit — automatisch, in der ganzen App. Nur dieses Protokoll bleibt: wer, wann, was, warum.")}</div>
-            <div className="table-scroll" style={{ marginTop: 10 }}>
+            <div className="table-scroll tbl-karten">
               <table className="tbl"><thead><tr>
                 <th>{tt("Datum")}</th><th>{tt("Baustelle(n)")}</th><th>{tt("Wer")}</th>
-                <th>{tt("Grund")}</th><th>{tt("Kästen")}</th><th>{tt("Bereiche")}</th><th>{tt("Dateien")}</th>
+                <th>{tt("Grund")}</th><th className="r">{tt("Kästen")}</th><th className="r">{tt("Bereiche")}</th><th className="r">{tt("Dateien")}</th>
               </tr></thead><tbody>
                 {[...protokoll].reverse().map((p) => (
                   <tr key={p.id}>
-                    <td>{p.ts ? new Date(p.ts).toLocaleString(activeLocale(),
+                    <td data-l={tt("Datum")}>{p.ts ? new Date(p.ts).toLocaleString(activeLocale(),
                       { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—"}</td>
-                    <td className="b">{(p.baustellen && p.baustellen.length ? p.baustellen : [p.baustelle]).filter(Boolean).join(", ") || "—"}</td>
-                    <td>{p.wer || "—"}</td>
-                    <td>{p.grund || "—"}</td>
-                    <td className="r">{p.kaesten ?? "—"}</td>
-                    <td className="r">{p.bereiche ?? "—"}</td>
-                    <td className="r">{p.dateien ?? "—"}</td>
+                    <td className="b" data-l={tt("Baustelle(n)")}>{(p.baustellen && p.baustellen.length ? p.baustellen : [p.baustelle]).filter(Boolean).join(", ") || "—"}</td>
+                    <td data-l={tt("Wer")}>{p.wer || "—"}</td>
+                    <td data-l={tt("Grund")}>{p.grund || "—"}</td>
+                    <td className="r tnum" data-l={tt("Kästen")}>{p.kaesten ?? "—"}</td>
+                    <td className="r tnum" data-l={tt("Bereiche")}>{p.bereiche ?? "—"}</td>
+                    <td className="r tnum" data-l={tt("Dateien")}>{p.dateien ?? "—"}</td>
                   </tr>
                 ))}
               </tbody></table>
@@ -353,7 +365,7 @@ export default function DatencenterView({ data, toast, drole = "" }) {
       {/* VISIONNER — aperçu à l'écran (Wortlaut 22) */}
       {ansicht &&
         <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && setAnsicht(null)}>
-          <div className="modal" style={{ maxWidth: 900 }}>
+          <div className="modal gross">
             <div className="modal-h">
               <span className="antrag-ic" style={{ background: "#2C6BED" }}>👁</span>
               <b>{ansicht.dok.name}</b>
@@ -373,7 +385,7 @@ export default function DatencenterView({ data, toast, drole = "" }) {
                   </object>}
               <div className="m-actions">
                 <button className="btn-ghost" onClick={() => setAnsicht(null)}>{tt("Schließen")}</button>
-                <button className="btn-prim" style={{ width: "auto" }}
+                <button className="btn-prim"
                   onClick={() => herunterladen(ansicht)}>⤓ {tt("Herunterladen")}</button>
               </div>
             </div>
@@ -402,7 +414,7 @@ export default function DatencenterView({ data, toast, drole = "" }) {
                 {tt("Gilt nur im Datencenter: das Originaldokument, seine Akte und alle Daten der App bleiben unverändert.")}</div>
               <div className="m-actions">
                 <button className="btn-ghost" onClick={() => setBearbeiten(null)}>{tt("Abbrechen")}</button>
-                <button className="btn-prim" style={{ width: "auto" }} onClick={bearbeitenSpeichern}>{tt("Speichern")}</button>
+                <button className="btn-prim" onClick={bearbeitenSpeichern}>{tt("Speichern")}</button>
               </div>
             </div>
           </div>

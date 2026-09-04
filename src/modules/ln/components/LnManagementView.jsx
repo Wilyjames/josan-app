@@ -583,7 +583,7 @@ export default function LnManagementView(props) {
                 {(k.status === "beantwortet"
                   || (k.status === "abgeschlossen" && darfEntscheidungZurueck && korrKlaer === k.id)) &&
                   <div className="rowbtns no-print" style={{ marginTop: 4 }}>
-                    <input className="inp" style={{ minWidth: 200 }} placeholder={tt("Finale Entscheidung …")}
+                    <input className="inp w-text" placeholder={tt("Finale Entscheidung …")}
                       value={entschTxt} onChange={(ev) => setEntschTxt(ev.target.value)} />
                     <button className="btn-mini" onClick={async () => {
                       try { await klaerungRepository.abschliessen(k.id, entschTxt, tt("LN-Management")); setEntschTxt(""); setKorrKlaer(null); toast(tt("Klärung abgeschlossen ✓")); }
@@ -1001,19 +1001,22 @@ export default function LnManagementView(props) {
         <Sec n="★" t="SAKRA-QUALITÄT — ABLEHNQUOTE (ALLE WOCHEN)"
           sub="Anteil abgelehnter Leistungsnachweise je Sakra. Grundlage für die spätere Zuverlässigkeitsnote (P5).">
           {qualitaet.length
-            ? <div className="table-scroll"><table className="tbl">
+            /* 04.09 (ronde responsive) — six colonnes de chiffres : sous 620 px
+               chaque Sakra devient une CARTE (étiquette `data-l` + valeur), au
+               lieu d'un tableau dont on ne voyait que le nom. */
+            ? <div className="table-scroll tbl-karten"><table className="tbl">
                 <thead><tr><th>{tt("Sakra")}</th><th className="r">{tt("LN gesamt")}</th><th className="r">{tt("akzeptiert")}</th>
                   <th className="r">{tt("offen/eingereicht")}</th><th className="r">{tt("abgelehnt")}</th><th className="r">{tt("Ablehnquote")}</th></tr></thead>
                 <tbody>{qualitaet.map((s) => {
                   const q = Math.round(s.ablehnQuote * 100);
                   const c = q >= 30 ? C.red : q >= 15 ? C.amber : C.green;
                   return (<tr key={s.name}>
-                    <td className="b">{s.name}</td>
-                    <td className="r mono">{s.gesamt}</td>
-                    <td className="r mono">{s.akzeptiert}</td>
-                    <td className="r mono">{s.offen + s.eingereicht}</td>
-                    <td className="r mono">{s.abgelehnt}</td>
-                    <td className="r"><b style={{ color: c }}>{q}%</b></td>
+                    <td className="b" data-l={tt("Sakra")}>{s.name}</td>
+                    <td className="r mono" data-l={tt("LN gesamt")}>{s.gesamt}</td>
+                    <td className="r mono" data-l={tt("akzeptiert")}>{s.akzeptiert}</td>
+                    <td className="r mono" data-l={tt("offen/eingereicht")}>{s.offen + s.eingereicht}</td>
+                    <td className="r mono" data-l={tt("abgelehnt")}>{s.abgelehnt}</td>
+                    <td className="r" data-l={tt("Ablehnquote")}><b style={{ color: c }}>{q}%</b></td>
                   </tr>);
                 })}</tbody></table></div>
             : <div className="empty">{tt("Noch keine Leistungsnachweise erfasst.")}</div>}

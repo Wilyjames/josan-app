@@ -153,8 +153,14 @@ describe("audit des champs et des cadres", () => {
   });
 
   it("⑮ la note de photo tronquée donne son texte entier au survol", () => {
-    const i = src.indexOf("{note && <div className=\"fns\"");
+    // 04.09.2026, ronde RESPONSIVE — la vignette portait sa taille en px DANS
+    // le JSX (120x84, trois `maxWidth: 120`). Elle vit maintenant dans
+    // `.pf-foto` / `.pf-foto-n` ; le FAIT jugé ici n'a pas bougé : la note
+    // reste tronquée à l'écran, et son texte entier reste au survol.
+    const i = src.indexOf("{note && <span className=\"fns pf-foto-n\"");
     expect(i, "la note de photo est toujours rendue").toBeGreaterThan(0);
     expect(src.slice(i, i + 120)).toContain("title={note}");
+    expect(src, "plus une seule largeur de vignette en px dans le JSX")
+      .not.toMatch(/style=\{\{ maxWidth: 120/);
   });
 });

@@ -203,11 +203,15 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
         <div className="sec-h"><span className="sec-n">🎯</span>
           <span className="sec-t">{tt("VORSCHLÄGE")} ({tagesVorschlaege.length})</span>
           <span className="grow" />
+          {/* 04.09.2026, ronde RESPONSIVE (loi 5) : sous 760 px l'en-tete de
+              section replie et ce champ prend sa propre ligne — sans
+              etiquette, rien ne disait ce qu'il choisit. */}
+          <label className="lbl">{tt("Baustelle")}
           <select className="inp no-print" value={gewaehlt} onChange={(e) => setZielBs(e.target.value)}>
             {!bedarf.length && <option value="">{tt("— an diesem Tag niemand zu zweit —")}</option>}
             {bedarf.map((b) => (
               <option key={b.baustelle} value={b.baustelle}>{b.baustelle} ({b.anzahl} 👷)</option>))}
-          </select>
+          </select></label>
           <button className="btn-ghost sm no-print" disabled={!gewaehlt || laeuft} onClick={analysieren}>
             {laeuft ? "…" : "🔄 " + tt("Analyse aktualisieren")}</button>
         </div>
@@ -283,7 +287,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                     <label className="lbl">{tt("Abfahrt")}
                       <input className="inp w-zeit num" placeholder={tt("Abfahrt")}
                         value={bestForm.abfahrtZeit} onChange={(e) => setBestForm({ ...bestForm, abfahrtZeit: e.target.value })} /></label>
-                    <button className="btn-prim" style={{ width: "auto" }} onClick={() => bestaetigen(v)}>✓ {tt("Bestätigen")}</button>
+                    <button className="btn-prim fp-einst-btn" onClick={() => bestaetigen(v)}>✓ {tt("Bestätigen")}</button>
                     <button className="btn-ghost sm" onClick={() => setBestForm(null)}>{tt("Abbrechen")}</button>
                   </>
                   : <>

@@ -304,7 +304,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                 <input className="inp" type="number" min="0" value={form.kuendigungsfristTage}
                   onChange={(e) => setForm({ ...form, kuendigungsfristTage: e.target.value })} /></label>
               <div className="fakt">
-                <button className="btn-prim" style={{ width: "auto" }} onClick={anlegen}>{tt("Anlegen")}</button>
+                <button className="btn-prim fp-einst-btn" onClick={anlegen}>{tt("Anlegen")}</button>
               </div>
             </div>
           </div>}
@@ -342,7 +342,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                     onChange={(e) => setRegelForm({ ...regelForm, vertragWarnTage: +e.target.value })} /></label>
                 <div className="fakt">
                   <button className="btn-ghost sm" onClick={() => setRegelForm(null)}>{tt("Abbrechen")}</button>
-                  <button className="btn-prim" style={{ width: "auto" }} onClick={regelnSpeichern}>{tt("Speichern")}</button>
+                  <button className="btn-prim fp-einst-btn" onClick={regelnSpeichern}>{tt("Speichern")}</button>
                 </div>
               </div>}
         </div>

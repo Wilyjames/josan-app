@@ -164,7 +164,10 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
               const oeffenbar = !!(p.offen && ziel && goto);
               return (
                 <div key={p.id} className="drow">
-                  <span className={"ma-punkt " + (p.offen ? "amber" : "green")} style={{ fontWeight: 900, width: 20 }}>{/* 04.09 (08 h), K-1923/K-1946 : l encre vient de la classe — le theme sombre a son jeton */}
+                  {/* 04.09 (08 h), K-1923/K-1946 : l encre vient de la classe — le theme sombre a son jeton.
+                      04.09 (20 h), ronde RESPONSIVE : la largeur de 20 px et la graisse partent aussi dans
+                      la classe (`.ma-punkt`) — plus rien en px dans le JSX. */}
+                  <span className={"ma-punkt " + (p.offen ? "amber" : "green")}>
                     {p.offen ? "•" : "✓"}</span>
                   <span className="b w150">{tt(p.label)}</span>
                   {p.offen

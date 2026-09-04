@@ -196,7 +196,15 @@ describe("règle 3 · les champs du matériel sont à la mesure de ce qu'on y é
 
 describe("règle 4 · les textes tiennent dans leur cadre", () => {
   it("⑭ le nom de chantier du tiroir d'action peut se casser au lieu d'être coupé", () => {
-    expect(SHEET).toContain('<span style={{ minWidth: 0, overflowWrap: "anywhere" }}>🚧 {b}</span>');
+    // 04.09.2026, ronde RESPONSIVE — le fait jugé est le même (un nom de
+    // chantier en un seul mot se CASSE, il n'est pas coupé sans un signe) ;
+    // il ne s'écrit plus à la main dans le JSX. La ligne passe par `.drow`,
+    // le nom par `.grow` — et `.drow .grow` porte déjà `min-width:0` ET
+    // `overflow-wrap:anywhere` dans styles.js (l. 327 et 4065).
+    expect(SHEET).toContain('<div key={b} className="drow">');
+    expect(SHEET).toContain('<span className="grow">🚧 {b}</span>');
+    expect(SHEET, "plus une seule largeur en px dans ce tiroir")
+      .not.toMatch(/style=\{\{[^}]*(?:min|max)?[Ww]idth:\s*\d/);
   });
 
   it("⑮ le select d'état du transfert n'a plus de largeur fixe qui rogne le mot traduit", () => {

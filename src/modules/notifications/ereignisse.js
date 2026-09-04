@@ -857,7 +857,8 @@ export const zielPeriodeLabel = (periode) =>
  *             titre — l'Abteilung apprend ce qu'on a porté sur elle.
  */
 export function zielZugewiesenNotif(rolle, { zielId, titel, periode = null,
-  datum = null, status = null, neu = false, urteil = false } = {}) {
+  datum = null, status = null, neu = false, urteil = false,
+  nachbesserung = null } = {}) {
   const r = clean(rolle);
   const zid = clean(zielId);
   if (!r || !zid) return null;
@@ -867,6 +868,27 @@ export function zielZugewiesenNotif(rolle, { zielId, titel, periode = null,
   const wannTxt = wann ? ` — ${wann}` : "";
   if (urteil) {
     const bewertet = status === "erreicht" || status === "verfehlt";
+    // 04.09.2026 (19 h 55) — LE TROISIÈME VERDICT : « unzureichend ». Il ne se
+    // lit pas comme les deux autres, parce qu'il APPELLE UN GESTE : ce qui
+    // reste à faire voyage AVEC l'avis, sinon l'Abteilung apprend qu'on lui a
+    // rendu son objectif et doit aller chercher pourquoi. Même adresse et même
+    // id que les deux autres verdicts (`ziel:<id>:<rolle>:status`) : c'est le
+    // même fait — « voici ce que le poseur a jugé » — et le dernier remplace
+    // le précédent au lieu d'en empiler un second.
+    if (status === "unzureichend") {
+      const nb = clean(nachbesserung);
+      return {
+        id: `ziel:${zid}:${r}:status`,
+        an: "dispo:" + r,
+        typ: "ziel_unzureichend",
+        prioritaet: "wichtig",
+        titel: "Ziel zurückgegeben — nachbessern",
+        text: `Ziel „${was}“ (${periodeTxt})${wannTxt} unzureichend`
+          + (nb ? ` — nachzubessern: ${nb}` : "")
+          + " — bitte nachbessern und erneut melden.",
+        ziel: { view: ZIEL_VIEW },
+      };
+    }
     return {
       id: `ziel:${zid}:${r}:status`,
       an: "dispo:" + r,
@@ -889,6 +911,138 @@ export function zielZugewiesenNotif(rolle, { zielId, titel, periode = null,
       + (neu ? " — dieses Ziel wurde für deine Abteilung gesetzt."
         : " — dieses Ziel wurde neu formuliert.")
       + " Nachzulesen unter „Meine Ziele“.",
+    ziel: { view: ZIEL_VIEW },
+  };
+}
+
+// ============================================================
+//  04.09.2026 (19 h 55 / 20 h 00) · WILFRID — LA CLOCHE DU RETOUR.
+//
+//  « Celui chez qui c'est fixé doit pouvoir faire une Rückmeldung comme quoi
+//  le Ziel est erledigt. Ensuite celui qui a fixé le Ziel doit pouvoir
+//  prüfen » — puis, cinq minutes plus tard : « ça doit être pareil quand une
+//  Aufgabe est donnée ».
+//
+//  Toutes les cloches de ce fichier partaient JUSQU'ICI dans un seul sens :
+//  du haut vers le service. Celle-ci remonte. Sans elle, la Rückmeldung serait
+//  un mot écrit dans une base que personne n'attend : le poseur devrait
+//  rouvrir son écran au hasard pour découvrir qu'on l'attend, ce qui est mot
+//  pour mot le tort réparé pour les Berichte le 04.09 à 14 h 25.
+//
+//  ADRESSE — `dispo:<poseur>` : celui qui a fixé, et lui seul. Un objectif
+//  sans poseur connu n'a personne à prévenir, et on ne diffuse pas.
+//  ID — `ziel:<id>:rueckmeldung` / `aufgabe:<id>:rueckmeldung` : la
+//  Rückmeldung est UN fait par objectif. Une seconde Rückmeldung après un
+//  retour « unzureichend » REMPLACE la première — c'est la même question
+//  (« peux-tu prüfen ? »), reposée, pas deux courriers à traiter. Et l'id ne
+//  porte PAS le rôle du destinataire : il changerait si le Ziel changeait de
+//  poseur, et l'ancienne cloche resterait orpheline.
+//  ÉCRAN — le poseur prüft là où il pose : `ziele` pour un Ziel, `todosall`
+//  pour une Aufgabe (les deux écrans du cockpit de coordination). Un rôle qui
+//  ne les possède pas est renvoyé sur `todos`, que les quatorze profils ont —
+//  un clic ne meurt jamais.
+// ============================================================
+/** Les profils dont le cockpit porte les écrans de coordination. Nommés ici
+ *  plutôt qu'importés de `roles.js` : ce fichier ne dépend d'aucun module,
+ *  et le banc vérifie l'accord avec la matrice. */
+const KOORD_LEITUNG = ["master", "chefin", "teamleiter"];
+/** Où CE poseur relit ce qu'il a fixé — jamais un clic mort. */
+export const zielPruefView = (rolle) =>
+  (KOORD_LEITUNG.includes(clean(rolle)) ? "ziele" : ZIEL_VIEW);
+export const aufgabePruefView = (rolle) =>
+  (KOORD_LEITUNG.includes(clean(rolle)) ? "todosall" : ZIEL_VIEW);
+
+/**
+ * L'Abteilung signale que le Ziel est erledigt → le POSEUR est prévenu.
+ * `gesetztVon` le rôle qui a fixé le Ziel ; `rolle` l'Abteilung qui rend
+ * compte ; `notiz` ce qu'elle ajoute (facultatif).
+ */
+export function zielRueckmeldungNotif(gesetztVon, { zielId, titel, rolle = null,
+  periode = null, datum = null, notiz = null } = {}) {
+  const an = clean(gesetztVon);
+  const zid = clean(zielId);
+  if (!an || !zid) return null;
+  const was = clean(titel) || "Ziel";
+  const wer = clean(rolle);
+  const wann = String(datum || "").slice(0, 10);
+  const n = clean(notiz);
+  return {
+    id: `ziel:${zid}:rueckmeldung`,
+    an: "dispo:" + an,
+    typ: "ziel_rueckmeldung",
+    prioritaet: "wichtig",
+    titel: "Rückmeldung zu einem Ziel",
+    text: `Rückmeldung: Ziel „${was}“ erledigt`
+      + (wer ? ` (Abteilung ${wer})` : "")
+      + " — bitte prüfen."
+      + (wann ? ` ${zielPeriodeLabel(periode)} — ${wann}.` : "")
+      + (n ? ` Notiz: ${n}` : ""),
+    ziel: { view: zielPruefView(an) },
+  };
+}
+
+/**
+ * L'Abteilung porteuse signale que l'Aufgabe est erledigt → celui qui l'a
+ * donnée est prévenu, et sait qu'il a une Prüfung à faire.
+ */
+export function aufgabeRueckmeldungNotif(gesetztVon, { aufgabeId, titel,
+  rolle = null, deadline = null, notiz = null } = {}) {
+  const an = clean(gesetztVon);
+  const aid = clean(aufgabeId);
+  if (!an || !aid) return null;
+  const was = clean(titel) || "Aufgabe";
+  const wer = clean(rolle);
+  const frist = deadline ? ` Frist: ${String(deadline).slice(0, 10)}.` : "";
+  const n = clean(notiz);
+  return {
+    id: `aufgabe:${aid}:rueckmeldung`,
+    an: "dispo:" + an,
+    typ: "aufgabe_rueckmeldung",
+    prioritaet: "wichtig",
+    titel: "Rückmeldung zu einer Aufgabe",
+    text: `Rückmeldung: Aufgabe „${was}“ erledigt`
+      + (wer ? ` (Abteilung ${wer})` : "")
+      + " — bitte prüfen." + frist
+      + (n ? ` Notiz: ${n}` : ""),
+    ziel: { view: aufgabePruefView(an) },
+  };
+}
+
+/**
+ * LE VERDICT DU POSEUR SUR UNE AUFGABE → l'Abteilung porteuse l'apprend.
+ * `geprueft` clôt (Endabnahme) ; `unzureichend` rend la tâche AVEC ce qui
+ * reste à faire. Un seul id (`aufgabe:<id>:<rolle>:status`) : le dernier
+ * verdict remplace le précédent, comme du côté des Ziele.
+ */
+export function aufgabeUrteilNotif(besitzerRolle, { aufgabeId, titel,
+  status = null, nachbesserung = null, wer = null } = {}) {
+  const r = clean(besitzerRolle);
+  const aid = clean(aufgabeId);
+  if (!r || !aid) return null;
+  const was = clean(titel) || "Aufgabe";
+  if (status === "unzureichend") {
+    const nb = clean(nachbesserung);
+    return {
+      id: `aufgabe:${aid}:${r}:status`,
+      an: "dispo:" + r,
+      typ: "aufgabe_unzureichend",
+      prioritaet: "wichtig",
+      titel: "Aufgabe zurückgegeben — nachbessern",
+      text: `Aufgabe „${was}“ unzureichend`
+        + (nb ? ` — nachzubessern: ${nb}` : "")
+        + " — bitte nachbessern und erneut als erledigt melden.",
+      ziel: { view: ZIEL_VIEW },
+    };
+  }
+  if (status !== "geprueft") return null;
+  return {
+    id: `aufgabe:${aid}:${r}:status`,
+    an: "dispo:" + r,
+    typ: "aufgabe_geprueft",
+    prioritaet: "info",
+    titel: "Aufgabe abgeschlossen",
+    text: `Aufgabe „${was}“ wurde geprüft und abgeschlossen`
+      + (clean(wer) ? ` — ${clean(wer)}` : "") + ".",
     ziel: { view: ZIEL_VIEW },
   };
 }
@@ -1049,4 +1203,192 @@ export function rechtEntzogenNotif({ kontoId, name, drole, bereich, wer } = {}) 
     text: `${clean(name) || "Dein Konto"}${was} — deine Rechte wurden geändert${clean(wer) ? " von " + clean(wer) : ""}. Bitte prüfe unter „Mein Konto“, was du jetzt sehen und schreiben darfst.`,
     ziel: { view: "konto" },
   };
+}
+
+// ============================================================
+//  04.09.2026 (20 h 05) — WILFRID : « LES PROFILS NE REÇOIVENT PAS DE
+//  NOTIFICATIONS CENTRALES QUAND ILS REÇOIVENT LES MESSAGES. »
+//
+//  LE FAIT MESURÉ, LES DEUX SENS DU MÊME FIL.
+//   · `chatRepository.dispoSenden` (bureau → chantier) prévenait l'équipe
+//     planifiée : `typ:'chat_dispo'`, id `chat_dispo:<konv>:ma:<id>` — UNE
+//     cloche par fil et par personne, remplacée à chaque message. Rien ne
+//     partait vers les AUTRES profils du bureau : deux Einsatzleiter sur le
+//     même chantier ne savaient pas ce que l'autre avait promis.
+//   · `chatRepository.senden` (chantier → bureau) ne prévenait PERSONNE. La
+//     question posée depuis le chantier attendait que quelqu'un rouvre
+//     l'écran par hasard. C'est LE tort que Wilfrid nomme.
+//
+//  UNE SEULE FABRIQUE POUR LES DEUX SENS. Deux fabriques de cloches sur le
+//  même fait finissent par diverger (leçon des n°268/269 : c'est alors l'avis
+//  qui survit à son fait) — d'où cette fonction unique, pure, appelée par les
+//  deux portes. Le module `chat` ne construit plus AUCUN payload lui-même.
+//
+//  L'ID EST DÉTERMINISTE PAR (MESSAGE × DESTINATAIRE) :
+//      chat:<konvId>:<msgId ou ts>:<canal>
+//  « un message = une cloche, jamais deux pour le même fait » (ordre du
+//  04.09). Un rejeu après coupure retombe sur le MÊME `msgId` (Q31 :
+//  `sendeSchluessel` → id stable), donc sur la MÊME cloche : `sende` rend
+//  l'entrée d'origine avec sa date de naissance au lieu d'en empiler une
+//  seconde. Ce qui CHANGE par rapport à `chat_dispo` : deux messages
+//  distincts font désormais deux cloches — parce que ce sont deux faits, et
+//  qu'écraser le premier effacerait une consigne que personne n'a lue.
+//
+//  JAMAIS À L'ÉMETTEUR. On ne s'annonce pas à soi-même ce qu'on vient
+//  d'écrire ; et une cloche à soi ferait remonter un badge que le geste même
+//  vient de solder.
+//
+//  PRIORITÉ `wichtig` — et c'est une décision, pas un défaut. L'ancien
+//  `chat_dispo` partait en `prioritaet:'normal'`, qui n'est PAS un des trois
+//  niveaux de la maison (kritisch / wichtig / info) : `istOffen` le lisait
+//  donc comme « ne bloque jamais », et la cloche ne comptait dans aucun
+//  badge. C'est très exactement ce que Wilfrid a vu — un message reçu, aucun
+//  signe. `wichtig` reste ouvert TANT QU'IL N'EST PAS LU, puis sort tout
+//  seul ; il ne réclame aucun accusé explicite, contrairement à `kritisch`.
+//
+//  LES TEXTES SONT EN ALLEMAND NU, comme toute cloche de ce fichier :
+//  `NotificationCenter` applique `tt()` au rendu. Traduire ici figerait la
+//  langue de celui qui a ÉCRIT, pas celle de qui lit.
+// ============================================================
+
+/** La marque de la famille — l'émetteur signe, donc il peut retirer (§11.1). */
+export const CHAT_NACHRICHT_PRAEFIX = "chat:";
+
+/** Le TYPE de la famille : un seul, pour les deux sens du fil. */
+export const CHAT_NACHRICHT_TYP = "chat_nachricht";
+
+/** Longueur de l'aperçu d'un message dans la cloche. Au-delà, la cloche
+ *  raconterait le fil au lieu d'y renvoyer. */
+export const CHAT_VORSCHAU_MAX = 80;
+
+/** La base d'id d'UN message : (fil × message). Le canal s'y ajoute. */
+export function chatNotifBasis(konvId, msgId) {
+  const k = clean(konvId);
+  const m = clean(msgId);
+  return (k && m) ? `${CHAT_NACHRICHT_PRAEFIX}${k}:${m}` : null;
+}
+
+/** L'aperçu : une seule ligne, bornée. Un message vide n'invente pas de texte
+ *  — une pièce jointe seule se dit comme telle par l'appelant. */
+export function chatVorschau(text, max = CHAT_VORSCHAU_MAX) {
+  const t = clean(String(text ?? "").replace(/\s+/g, " "));
+  if (!t) return "";
+  return t.length > max ? t.slice(0, max) + "…" : t;
+}
+
+/**
+ * Les cloches d'UN message de fil de chantier — une par destinataire.
+ *
+ * `konvId`           le fil (sa clé est la même des deux côtés).
+ * `baustelle`        le chantier, pour le titre.
+ * `vonRolle`         le profil Dispo qui écrit (bureau → chantier), ou null.
+ * `vonMaId`          l'identifiant du Mitarbeiter qui écrit, ou null.
+ * `vonName`          le nom affiché de l'auteur (jamais « — » dans le texte).
+ * `text`             le message ; l'aperçu en est borné.
+ * `msgId`            l'id du message — il fait l'id déterministe. À défaut,
+ *                    `ts`. Sans l'un ni l'autre : AUCUNE cloche, plutôt qu'un
+ *                    `id: undefined` qui écraserait l'id généré par `sende`.
+ * `empfaengerRollen` les profils Dispo à prévenir (l'émetteur en est retiré).
+ * `empfaengerMaIds`  les Mitarbeiter à prévenir (idem).
+ *
+ * Rend `[]` quand il n'y a rien à annoncer : pas de fil, pas d'id de message,
+ * pas de destinataire, ou un message vide sans pièce jointe.
+ */
+export function chatNachrichtNotifs({ konvId, baustelle = "", vonRolle = null,
+  vonMaId = null, vonName = "", text = "", msgId = null, ts = null,
+  datei = false, empfaengerRollen = [], empfaengerMaIds = [] } = {}) {
+  const basis = chatNotifBasis(konvId, msgId || ts);
+  if (!basis) return [];
+  const vorschau = chatVorschau(text);
+  if (!vorschau && !datei) return [];
+  const von = clean(vonName);
+  const autor = (von && von !== "—") ? von : (clean(vonRolle) || "Josan");
+  const bs = clean(baustelle) || "Baustelle";
+  const titel = `Neue Nachricht: ${bs}`;
+  const inhalt = `${autor}: ${vorschau || "📎 Datei"}`;
+  const vr = clean(vonRolle);
+  const vm = clean(vonMaId);
+  const out = [];
+  const gesehen = new Set();
+  const lege = (kanal, an, ziel) => {
+    if (gesehen.has(kanal)) return; // un destinataire, une cloche
+    gesehen.add(kanal);
+    out.push({
+      id: `${basis}:${kanal}`,
+      an,
+      typ: CHAT_NACHRICHT_TYP,
+      prioritaet: "wichtig",
+      titel,
+      text: inhalt,
+      ziel,
+    });
+  };
+  for (const roh of empfaengerRollen || []) {
+    const r = clean(roh);
+    if (!r || r === vr) continue; // jamais à l'émetteur
+    // Le profil Dispo lit les fils dans son écran « Mitteilungen » ; `konvId`
+    // dit LEQUEL ouvrir (App.jsx › oeffneZiel → DispoChatFaeden#fokusKonvId).
+    lege("dispo:" + r, "dispo:" + r, { view: "msgs", konvId: clean(konvId) });
+  }
+  for (const roh of empfaengerMaIds || []) {
+    const id = clean(roh);
+    if (!id || id === vm) continue; // jamais à l'émetteur
+    // Le Mitarbeiter lit ses fils dans son onglet « Chat » — comme le faisait
+    // déjà `chat_dispo`, et comme `anschlagNotif` le fait pour le Brett.
+    lege("ma:" + id, "ma:" + id, { tab: "chat" });
+  }
+  return out;
+}
+
+// ------------------------------------------------------------
+//  LE FIL « MITTEILUNGEN » (state:msgs, legacy) — MÊME TORT, AUTRE MODULE.
+//
+//  Mesuré le 04.09 : `MsgsView#send` et `MsgsView#broadcast` (App.jsx)
+//  écrivaient dans `state:msgs` et ne faisaient sonner AUCUNE cloche — le
+//  Mitarbeiter n'apprenait le message qu'en ouvrant l'onglet, et le
+//  « 📢 An ALLE » n'atteignait donc personne activement. L'écran promet
+//  pourtant, mot pour mot côté salarié : « die zuständige Stelle sieht es
+//  sofort ».
+//
+//  Ce payload est le pendant de `chatNachrichtNotifs` pour ce fil-là : id
+//  déterministe par (message × destinataire) — un renvoi du même message ne
+//  sonne pas deux fois — et `ziel:{tab:"chat"}`, l'onglet où le Mitarbeiter
+//  lit ses Mitteilungen (le même que `anschlagNotif`).
+// ------------------------------------------------------------
+export const MITTEILUNG_PRAEFIX = "mitteilung:";
+
+/** Une Mitteilung de la Disposition → LE Mitarbeiter visé. `null` sans
+ *  destinataire ni message : une cloche adressée à « ma: » n'atteint
+ *  personne, et son émetteur croirait avoir prévenu quelqu'un. */
+export function mitteilungNotif(maId, { msgId, text = "", von = "", thema = "" } = {}) {
+  const id = clean(maId);
+  const mid = clean(msgId);
+  const vorschau = chatVorschau(text);
+  if (!id || !mid || !vorschau) return null;
+  const wer = clean(von) || "Disposition";
+  const th = clean(thema);
+  return {
+    id: `${MITTEILUNG_PRAEFIX}${mid}:ma:${id}`,
+    an: "ma:" + id,
+    typ: "mitteilung",
+    prioritaet: "wichtig",
+    titel: "Neue Mitteilung" + (th ? ` · ${th}` : ""),
+    text: `${wer}: ${vorschau}`,
+    ziel: { tab: "chat" },
+  };
+}
+
+/** §11.1 — les cloches de CE fil posées pour CE destinataire. L'émetteur
+ *  retire avec la marque qu'il a lui-même écrite : ouvrir un fil solde ce
+ *  qu'il restait à y lire, sans toucher aux cloches des autres fils. */
+export function chatNotifIdsFuerKanal(liste = [], konvId, kanal) {
+  const k = clean(konvId);
+  const c = clean(kanal);
+  if (!k || !c) return [];
+  const anfang = `${CHAT_NACHRICHT_PRAEFIX}${k}:`;
+  const ende = `:${c}`;
+  return (liste || [])
+    .filter((n) => n && n.typ === CHAT_NACHRICHT_TYP && n.id
+      && String(n.id).startsWith(anfang) && String(n.id).endsWith(ende))
+    .map((n) => n.id);
 }

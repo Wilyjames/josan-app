@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components -- 04.09.2026 (19 h 55/20 h 00), cycle de suivi : `zielAbschliessenFrage`, `zielUnzureichendFrage` et `aufgabeUnzureichendFrage` sont les TROIS boîtes de la Prüfung. Elles vivent ici parce qu'elles appartiennent à ces blocs-ci, et elles sont exportées pour que le banc puisse les mettre à l'épreuve — vérifier qu'un renvoi SANS texte n'appelle jamais la porte, et que chaque boîte porte son `okLabel` — sans monter la file de requêtes. Même précédent, mot pour mot, que `aufgabeLoeschenMitFrage` en tête de todo/components/TodoEcke.jsx et que `zielLesen` en tête de MeineZiele.jsx. Le fichier exportait déjà `OrganisationRuecknahme`. */
 // ============================================================
 //  TeamleiterBereich — écran du profil TEAMLEITER (P5, décision 18.07).
 //  « le teamleiter coordonne le travail et s'assure que les objectifs
@@ -388,7 +389,29 @@ function AufgabeFormular({ start, onSave, onClose, akteur }) {
   );
 }
 
-function AufgabeZeile({ t, ko, toast, akteur }) {
+// ------------------------------------------------------------
+//  04.09.2026 (20 h 00) · WILFRID — « ÇA DOIT ÊTRE PAREIL QUAND UNE AUFGABE
+//  EST DONNÉE ». La boîte du renvoi, exportée pour la même raison que ses
+//  deux sœurs des Ziele : une règle qu'on ne peut pas atteindre ne se met pas
+//  à l'épreuve. Texte OBLIGATOIRE (`pflicht`) — rendre une tâche sans dire ce
+//  qui manque, c'est renvoyer quelqu'un à la devinette.
+// ------------------------------------------------------------
+export function aufgabeUnzureichendFrage(t) {
+  return frage({
+    titel: tt("Aufgabe zurückgeben?"),
+    text: (t && t.titel) || "",
+    details: tt("Die Abteilung erhält die Aufgabe zurück, zusammen mit dem, was noch fehlt."),
+    eingabe: { label: tt("Was ist nachzubessern?"), pflicht: true, mehrzeilig: true,
+      platzhalter: tt("Was fehlt noch?") },
+    gefahr: false,
+    okLabel: tt("Zurückgeben"),
+  });
+}
+
+/** La LIGNE d'une tâche dans « Alle Aufgaben », côté poseur. Exportée depuis
+ *  le 04.09 (20 h 00), même raison que `ZielBlock` : « deux réponses sur une
+ *  tâche rendue » se mesure en la rendant, pas en lisant le fichier. */
+export function AufgabeZeile({ t, ko, toast, akteur }) {
   const st = statusInfo(t.status);
   const q = quelleInfo(t.quelle);
   const ueber = istUeberfaellig(t);
@@ -415,9 +438,17 @@ function AufgabeZeile({ t, ko, toast, akteur }) {
   };
   const [msgOpen, setMsgOpen] = useState(false);
   const [msgText, setMsgText] = useState("");
-  const setStatus = async (status) => {
-    try { await ko.todoStatus({ id: t.id, status, wer: akteur }); toast && toast("✓ " + tt("Aufgabe aktualisiert")); }
+  const setStatus = async (status, extra = {}) => {
+    try { await ko.todoStatus({ id: t.id, status, wer: akteur, ...extra }); toast && toast("✓ " + tt("Aufgabe aktualisiert")); }
     catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+  // 04.09.2026 (20 h 00) — LE RENVOI MOTIVÉ. Même boîte, même règle que du
+  // côté des Ziele : sans texte, la porte n'est pas appelée — « dire que
+  // c'est insuffisant » n'a de sens qu'« avec les choses à compléter ».
+  const zurueckgeben = async () => {
+    const antwort = await aufgabeUnzureichendFrage(t);
+    if (!antwort || !antwort.ok || !clean(antwort.text)) return;
+    await setStatus("unzureichend", { nachbesserung: antwort.text });
   };
   // Bloc 26 : les SOUS-TÂCHES s'éditent sur place (todoSpeichern préserve le reste).
   const unterSpeichern = async (liste) => {
@@ -463,6 +494,11 @@ function AufgabeZeile({ t, ko, toast, akteur }) {
           {(t.dateien || []).map((d) => <DateiLink key={d.dateiId} dateiId={d.dateiId} name={d.name} />)}
         </div>}
       {t.beschreibung && <div className="kf-item-g">{t.beschreibung}</div>}
+      {/* 04.09.2026 (20 h 00) — CE QUI RESTE À FAIRE reste sous les yeux tant
+          que la tâche est rendue : le poseur relit sa propre consigne, et
+          l'Überwachung ne demande pas deux fois la même chose. */}
+      {t.status === "unzureichend" && t.nachbesserung &&
+        <div className="hint orange">↩ {tt("Nachzubessern")}: {t.nachbesserung}</div>}
       {/* Bloc 26 : la checklist des sous-tâches, cochable sur place. */}
       {((t.unteraufgaben || []).length > 0) &&
         <div className="fns taa-det taa-unter">
@@ -489,11 +525,21 @@ function AufgabeZeile({ t, ko, toast, akteur }) {
           <button className="btn-ghost sm" onClick={() => setStatus("in_arbeit")}>▶ {tt("Weiter")}</button>}
         {t.status !== "erledigt" && t.status !== "geprueft" && t.status !== "storniert" &&
           <button className="btn-ghost sm" onClick={() => setStatus("erledigt")}>✓ {tt("Erledigt")}</button>}
-        {/* Bloc 26 : la VALIDATION FINALE — erledigt → geprüft, avec prüfer. */}
+        {/* Bloc 26 : la VALIDATION FINALE — erledigt → geprüft, avec prüfer.
+            04.09.2026 (20 h 00), WILFRID : « le même cycle de suivi ». Une
+            tâche rendue « erledigt » est une RÜCKMELDUNG ; celui qui l'a
+            donnée a donc DEUX réponses, pas une : clore, ou rendre AVEC ce
+            qui reste à faire. « Wieder öffnen » restait le seul retour, et il
+            efface la Rückmeldung sans dire pourquoi ni quoi compléter. */}
         {t.status === "erledigt" && <>
-          <button className="btn-ghost sm" onClick={() => setStatus("geprueft")}>🔎 {tt("Geprüft (Endabnahme)")}</button>
+          <button className="btn-ghost sm" onClick={() => setStatus("geprueft")}>✓ {tt("Abschließen (geprüft)")}</button>
+          <button className="btn-ghost sm" onClick={zurueckgeben}>↩ {tt("Unzureichend")}</button>
           <button className="btn-ghost sm" onClick={() => setStatus("offen")}>↺ {tt("Wieder öffnen")}</button>
         </>}
+        {/* Rendue à compléter : le porteur remeldera. Le poseur, lui, peut
+            toujours clore ou rouvrir — une décision reste révisable. */}
+        {t.status === "unzureichend" &&
+          <button className="btn-ghost sm" onClick={() => setStatus("geprueft")}>✓ {tt("Abschließen (geprüft)")}</button>}
         {t.status !== "storniert" && t.status !== "geprueft" &&
           <button className="btn-ghost sm" onClick={async () => {
             // 04.09.2026 — RÈGLE (1) DE WILFRID (audit A1-21). « Rien du tout,
@@ -782,7 +828,44 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
 // ============================================================
 const LEER_ZIEL = { periode: "tag", datum: isoDay(new Date()), titel: "", beschreibung: "", rolle: "" };
 
-function ZielBlock({ titel, ziele, p, setStatus, loeschen }) {
+// ------------------------------------------------------------
+//  04.09.2026 (19 h 55) · WILFRID — LA PRÜFUNG DE CELUI QUI A POSÉ.
+//  « Ensuite celui qui a fixé le Ziel doit pouvoir prüfen et complètement
+//  abschließen, ou dire que c'est insuffisant, avec les choses à compléter. »
+//
+//  Les deux boîtes vivent ICI, exportées et hors du `onClick`, pour la raison
+//  écrite en tête de `aufgabeLoeschenMitFrage` (todo/TodoEcke.jsx) : une règle
+//  qui n'est pas atteignable ne se met pas à l'épreuve. Le banc vérifie qu'un
+//  renvoi SANS texte n'appelle jamais la porte — c'est la moitié utile de
+//  « avec les choses à compléter ».
+// ------------------------------------------------------------
+export function zielAbschliessenFrage(z) {
+  return frage({
+    titel: tt("Ziel abschließen?"),
+    text: (z && z.titel) || "",
+    details: tt("Das Ziel gilt danach als erreicht. Die Abteilung wird benachrichtigt."),
+    gefahr: false,
+    okLabel: tt("Ja, abschließen"),
+  });
+}
+
+export function zielUnzureichendFrage(z) {
+  return frage({
+    titel: tt("Ziel zurückgeben?"),
+    text: (z && z.titel) || "",
+    details: tt("Die Abteilung erhält das Ziel zurück, zusammen mit dem, was noch fehlt."),
+    eingabe: { label: tt("Was ist nachzubessern?"), pflicht: true, mehrzeilig: true,
+      platzhalter: tt("Was fehlt noch?") },
+    gefahr: false,
+    okLabel: tt("Zurückgeben"),
+  });
+}
+
+/** Le bloc d'une période, côté POSEUR. Exporté depuis le 04.09 (19 h 55) pour
+ *  que le banc le RENDE au lieu de lire son texte : « deux boutons sur un Ziel
+ *  gemeldet » est une promesse d'écran, elle se mesure à l'écran. Il reçoit ses
+ *  Ziele au lieu de les chercher — même patron que `MeineZieleTafel`. */
+export function ZielBlock({ titel, ziele, p, setStatus, loeschen, abschliessen, zurueckgeben }) {
   return (
     <section className="sec">
       <div className="sec-h"><span className="sec-n">🎯</span>
@@ -804,9 +887,25 @@ function ZielBlock({ titel, ziele, p, setStatus, loeschen }) {
                   <span className={"kf-chip " + si.farbe}>{tt(si.label)}</span>
                 </div>
                 {z.beschreibung && <div className="kf-item-g">{z.beschreibung}</div>}
+                {/* 04.09.2026 (19 h 55) — CE QUE L'ABTEILUNG A RÉPONDU. Sans sa
+                    note sous les yeux, « prüfen » se ferait à l'aveugle. */}
+                {z.status === "gemeldet" && z.gemeldetNotiz &&
+                  <div className="kf-item-g">📩 {z.gemeldetNotiz}</div>}
+                {/* Et ce qu'on lui a demandé de compléter, tant que c'est en
+                    cours : le poseur relit sa propre consigne. */}
+                {z.status === "unzureichend" && z.nachbesserung &&
+                  <div className="hint orange">↩ {tt("Nachzubessern")}: {z.nachbesserung}</div>}
                 <div className="kf-item-z"><span>📅 {tagLbl(z.datum)}</span></div>
                 <div className="kf-lt-akt no-print">
-                  {z.status !== "erreicht" && <button className="btn-ghost sm" onClick={() => setStatus(z.id, "erreicht")}>✓ {tt("erreicht")}</button>}
+                  {/* LA PRÜFUNG — deux gestes, et ils ne s'affichent que là où
+                      ils veulent dire quelque chose : quand le service a rendu
+                      compte. Abschließen clôt ; Unzureichend rend l'objectif
+                      AVEC ce qui manque, et la boucle recommence. */}
+                  {z.status === "gemeldet" && <>
+                    <button className="btn-ghost sm" onClick={() => abschliessen(z)}>✓ {tt("Abschließen")}</button>
+                    <button className="btn-ghost sm" onClick={() => zurueckgeben(z)}>↩ {tt("Unzureichend")}</button>
+                  </>}
+                  {z.status !== "erreicht" && z.status !== "gemeldet" && <button className="btn-ghost sm" onClick={() => setStatus(z.id, "erreicht")}>✓ {tt("erreicht")}</button>}
                   {z.status !== "verfehlt" && <button className="btn-ghost sm" onClick={() => setStatus(z.id, "verfehlt")}>✗ {tt("verfehlt")}</button>}
                   {z.status !== "offen" && <button className="btn-ghost sm" onClick={() => setStatus(z.id, "offen")}>↺ {tt("offen")}</button>}
                   {/* 04.09.2026 — RÈGLE (1) DE WILFRID (audit A1-22 : « Rien du
@@ -836,7 +935,7 @@ function ZielBlock({ titel, ziele, p, setStatus, loeschen }) {
   );
 }
 
-function ZieleTab({ ko, toast }) {
+function ZieleTab({ ko, toast, akteur = "teamleiter" }) {
   const [form, setForm] = useState(null);
   const heute = new Date().toISOString();
   const tagZiele = zieleDerPeriode(ko.ziele, "tag", heute);
@@ -846,7 +945,11 @@ function ZieleTab({ ko, toast }) {
 
   const save = async () => {
     try {
-      await ko.zielSpeichern({ ...form, titel: clean(form.titel), beschreibung: clean(form.beschreibung) || null, rolle: form.rolle || null });
+      // 04.09.2026 (19 h 55) — le Ziel MÉMORISE SON POSEUR : c'est l'adresse
+      // de la Rückmeldung que l'Abteilung fera. `akteur` est le rôle de la
+      // session (App.jsx passe `drole`), jamais une personne : une cloche se
+      // poste à un métier, pas à un nom.
+      await ko.zielSpeichern({ ...form, titel: clean(form.titel), beschreibung: clean(form.beschreibung) || null, rolle: form.rolle || null, gesetztVon: akteur });
       toast && toast("✓ " + tt("Ziel gespeichert")); setForm(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
@@ -859,9 +962,28 @@ function ZieleTab({ ko, toast }) {
   // `logEreignis` remplirait de toute façon la colonne « rôle » lui-même.
   // Quand la session n'a pas de nom, on passe `null` — on n'invente pas un
   // auteur, et le repli de session (n°159) reste le dernier mot.
-  const setStatus = async (id, status) => {
+  const setStatus = async (id, status, extra = {}) => {
     const wer = (verlaufAkteur() && verlaufAkteur().name) || null;
-    try { await ko.zielStatus({ id, status, wer }); } catch (e) { toast && toast(tt(e.message), "err"); }
+    // 04.09.2026 (19 h 55) — `rolle` accompagne désormais la personne : c'est
+    // le RÔLE qui ouvre la porte (le poseur, ou plus haut), et la PERSONNE qui
+    // signe la ligne du Verlauf. Deux questions, deux champs — les confondre
+    // ferait juger un objectif par un nom et signer une ligne par un métier.
+    try { await ko.zielStatus({ id, status, wer, rolle: akteur, ...extra }); }
+    catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+  // Les deux gestes de la Prüfung. Sans OUI, aucune porte n'est appelée ; et
+  // un renvoi SANS texte n'existe pas — c'est « avec les choses à compléter »
+  // pris au mot.
+  const abschliessen = async (z) => {
+    if (!await zielAbschliessenFrage(z)) return;
+    await setStatus(z.id, "erreicht");
+    toast && toast("✓ " + tt("Ziel abgeschlossen"));
+  };
+  const zurueckgeben = async (z) => {
+    const antwort = await zielUnzureichendFrage(z);
+    if (!antwort || !antwort.ok || !clean(antwort.text)) return;
+    await setStatus(z.id, "unzureichend", { nachbesserung: antwort.text });
+    toast && toast("✓ " + tt("Ziel zurückgegeben — die Abteilung wurde benachrichtigt"));
   };
 
   return (
@@ -901,8 +1023,10 @@ function ZieleTab({ ko, toast }) {
           )}
         </div>
       </section>
-      <ZielBlock titel="TAGESZIELE HEUTE" ziele={tagZiele} p={pTag} setStatus={setStatus} loeschen={ko.zielLoeschen} />
-      <ZielBlock titel="WOCHENZIELE" ziele={wochenZiele} p={pWoche} setStatus={setStatus} loeschen={ko.zielLoeschen} />
+      <ZielBlock titel="TAGESZIELE HEUTE" ziele={tagZiele} p={pTag} setStatus={setStatus}
+        loeschen={ko.zielLoeschen} abschliessen={abschliessen} zurueckgeben={zurueckgeben} />
+      <ZielBlock titel="WOCHENZIELE" ziele={wochenZiele} p={pWoche} setStatus={setStatus}
+        loeschen={ko.zielLoeschen} abschliessen={abschliessen} zurueckgeben={zurueckgeben} />
     </div>
   );
 }
@@ -1128,7 +1252,7 @@ export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", 
 
   switch (view) {
     case "todosall":     return <AlleAufgaben ko={ko} toast={toast} akteur={akteur} startRolle={todosRolle} />;
-    case "ziele":        return <ZieleTab ko={ko} toast={toast} />;
+    case "ziele":        return <ZieleTab ko={ko} toast={toast} akteur={akteur} />;
     case "ueberwachung": return <UeberwachungTab ko={ko} toast={toast} akteur={akteur}
       istErreichbar={istErreichbar}
       onAbteilung={(r) => { setTodosRolle(r); goto("todosall"); }} />;

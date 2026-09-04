@@ -86,17 +86,21 @@ function FotoThumb({ fileId, name, note, onOpen }) {
   const [mini, setMini] = useState(false);
   useEffect(() => { let a = true; getFile(fileId).then((f) => { if (a) setDatei(f); }); return () => { a = false; }; }, [fileId]);
   return (
-    <button className="pf-foto" title={name} onClick={() => datei && onOpen && onOpen(datei)}
-      style={{ border: "none", background: "none", padding: 0, cursor: datei ? "pointer" : "default", textAlign: "left" }}>
-      <div style={{ width: 120, height: 84, borderRadius: 10, overflow: "hidden", background: C.lineSoft, display: "flex", alignItems: "center", justifyContent: "center" }}>
+    // 04.09 (ronde responsive) — la vignette avait sa taille écrite en px DANS
+    // le JSX (120×84, trois `maxWidth:120`). Sur un téléphone de 390 px, deux
+    // vignettes + les gouttières dépassaient la carte. La taille vit désormais
+    // dans `.pf-foto` (classe de la maison, deux vignettes par ligne sous
+    // 390 px) et le JSX ne compte plus de pixels.
+    <button className="pf-foto klickbar" title={name} onClick={() => datei && onOpen && onOpen(datei)}>
+      <span>
         {datei && datei.data && !mini
-          ? <img src={datei.data} alt={name} onLoad={(e) => setMini(e.currentTarget.naturalWidth <= 2 && e.currentTarget.naturalHeight <= 2)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+          ? <img src={datei.data} alt={name} onLoad={(e) => setMini(e.currentTarget.naturalWidth <= 2 && e.currentTarget.naturalHeight <= 2)} />
           : <span className="pf-foto-platzhalter">📷<small>{tt("Vorschau")}</small></span>}
-      </div>
-      <div className="fns" style={{ maxWidth: 120, marginTop: 3, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{name}</div>
+      </span>
+      <span className="fns pf-foto-n">{name}</span>
       {/* 04.09.2026, audit des cadres : on tronque, donc on donne le texte
           entier au survol — le modèle de la maison est DateiVorschau.jsx:51. */}
-      {note && <div className="fns" title={note} style={{ maxWidth: 120, color: C.slate, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{note}</div>}
+      {note && <span className="fns pf-foto-n" title={note}>{note}</span>}
     </button>);
 }
 
@@ -311,17 +315,22 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
       {/* Ziel : Baustelle (Name) + A-Nummer — Wortlaut 19.07 : « avant de zuordnen
           on choisit aussi le nom du chantier et l'A-Nummer ». La photo n'a pas
           de Zeitraum : elle va au dossier ouvert (voir addFoto). */}
-      <div style={{ display: typ === "foto" ? "none" : "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-end", marginBottom: 10 }}>
-        <label className="fns" style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+      {/* 04.09 (ronde responsive) — les deux rangées de champs passent par
+          `.kf-lt-akt` (flex-wrap + gap de la maison) et leurs étiquettes par
+          `.lbl` : au téléphone l'étiquette est AU-DESSUS du champ et la
+          rangée se replie, au lieu de deux `minWidth` en px qui poussaient
+          l'écran. Les largeurs sont nommées (`w-text`, `w-kurz`). */}
+      <div className="kf-lt-akt feld-reihe" style={{ display: typ === "foto" ? "none" : "flex", marginBottom: 10 }}>
+        <label className="lbl">
           {tt("Baustelle (Name)")}
-          <select className="inp" value={zielName} onChange={(e) => setZielName(e.target.value)} disabled={busy} style={{ minWidth: 210 }}>
+          <select className="inp w-text" value={zielName} onChange={(e) => setZielName(e.target.value)} disabled={busy}>
             <option value="">{tt("— alle Baustellen —")}</option>
             {alleNamen.map((n) => <option key={n} value={n}>{n}</option>)}
           </select>
         </label>
-        <label className="fns" style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+        <label className="lbl">
           {tt("A-Nummer")}
-          <select className="inp" value={zielAnr} onChange={(e) => setZielAnr(e.target.value)} disabled={busy} style={{ minWidth: 140 }}>
+          <select className="inp w-kurz" value={zielAnr} onChange={(e) => setZielAnr(e.target.value)} disabled={busy}>
             <option value="">{tt("— alle A-Nr —")}</option>
             {alleAnrs.map((a) => <option key={a} value={a}>{a}</option>)}
           </select>
@@ -329,12 +338,12 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
       </div>
 
       {/* Einsatzzeitraum (dates absolues — peut couvrir plusieurs Wochen) */}
-      <div style={{ display: typ === "foto" ? "none" : "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-end", marginBottom: 10 }}>
-        <label className="fns" style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+      <div className="kf-lt-akt feld-reihe" style={{ display: typ === "foto" ? "none" : "flex", marginBottom: 10 }}>
+        <label className="lbl">
           {tt("Einsatzzeitraum von")}
           <DatumFeld className="inp" value={von} onChange={(e) => setVon(e.target.value)} disabled={busy} />
         </label>
-        <label className="fns" style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+        <label className="lbl">
           {tt("bis")}
           <DatumFeld className="inp" value={bis} onChange={(e) => setBis(e.target.value)} disabled={busy} />
         </label>
@@ -368,7 +377,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
         <div className="drow" style={{ gap: 10, flexWrap: "wrap" }}>
           {nummern.length ? (
             <>
-              <select className="inp grow" value={nr} onChange={(e) => setNr(e.target.value)} disabled={busy} style={{ minWidth: 240 }}>
+              <select className="inp grow w-text" value={nr} onChange={(e) => setNr(e.target.value)} disabled={busy}>
                 <option value="">{tt("Rechnungs-Nr. aus Ausgangstabelle wählen…")}</option>
                 {nummern.map((r) => (
                   <option key={r.nr} value={r.nr}>
@@ -383,8 +392,8 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
       )}
 
       {typ === "tankbeleg" && (
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-end" }}>
-          <label className="fns" style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+        <div className="kf-lt-akt feld-reihe">
+          <label className="lbl">
             {tt("Betrag (€)")}
             {/* 04.09.2026, audit des champs — `inputMode="decimal"` n'est pas
                 `type="number"` : R1 ne l'attrape pas seul. `num` pose les
@@ -392,9 +401,9 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
                 de la maison (10ch) à la place d'un 110 px réinventé ici. */}
             <input className="inp num w-betrag" inputMode="decimal" value={betrag} onChange={(e) => setBetrag(e.target.value)} placeholder="0,00" disabled={busy} />
           </label>
-          <label className="fns grow" style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 200 }}>
+          <label className="lbl grow">
             {tt("Notiz (erklärend)")}
-            <input className="inp" value={note} onChange={(e) => setNote(e.target.value)} placeholder={tt("z. B. Diesel, besondere Fahrt…")} disabled={busy} />
+            <input className="inp w-text" value={note} onChange={(e) => setNote(e.target.value)} placeholder={tt("z. B. Diesel, besondere Fahrt…")} disabled={busy} />
           </label>
           <input ref={tbFile} type="file" accept="image/*,application/pdf" style={{ display: "none" }}
             onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; addTankbeleg(f); }} />
@@ -406,11 +415,11 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
 
       {/* n°250 — la photo du chantier. Une seule cible : le dossier ouvert. */}
       {typ === "foto" && (
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-end" }}>
+        <div className="kf-lt-akt feld-reihe">
           <span className="wchip blue" style={{ alignSelf: "center" }}>🎯 {kasten ? kasten.title : ""}</span>
-          <label className="fns grow" style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 200 }}>
+          <label className="lbl grow">
             {tt("Notiz (erklärend)")}
-            <input className="inp" value={note} onChange={(e) => setNote(e.target.value)}
+            <input className="inp w-text" value={note} onChange={(e) => setNote(e.target.value)}
               placeholder={tt("z. B. Zustand bei Ankunft, Absperrung…")} disabled={busy} />
           </label>
           <input ref={fotoFile} type="file" accept="image/*" style={{ display: "none" }}
@@ -811,15 +820,15 @@ export default function BaustellenPostfach(props) {
     <div className="ln-mgmt">
       {/* Sélecteur de Baustelle (masqué quand ouvert pour une Baustelle précise) */}
       {!props.baustelleKey &&
-        <div className="plan-toolbar no-print">
-          <label className="fns" style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+        <div className="plan-toolbar feld-reihe no-print">
+          <label className="lbl">
             🔎 {tt("Suche")}
-            <input className="inp" value={suche} onChange={(e) => setSuche(e.target.value)}
-              placeholder={tt("Baustelle, Kunde, A-Nr …")} style={{ minWidth: 200 }} />
+            <input className="inp search" value={suche} onChange={(e) => setSuche(e.target.value)}
+              placeholder={tt("Baustelle, Kunde, A-Nr …")} />
           </label>
-          <label className="fns" style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+          <label className="lbl grow">
             🗂 {tt("Baustelle")}
-            <select className="inp" value={sel} onChange={(e) => setSel(e.target.value)} style={{ minWidth: 260 }}>
+            <select className="inp w-text" value={sel} onChange={(e) => setSel(e.target.value)}>
               {gefiltert.map((b) => (
                 <option key={b.key} value={b.key}>
                   {b.title}{b.von ? ` · ${dateLabel(b.von)}` : ""}{b.kunde ? ` · ${b.kunde}` : ""}
@@ -876,19 +885,19 @@ export default function BaustellenPostfach(props) {
           chip={ln ? <span className={"wchip " + (ln.komplett ? "green" : "amber")}>{tt("ohne LN")}: {ln.ohneLn} · {tt("ohne RE")}: {ln.ohneRe}</span> : null}
           sub="Jeder Einsatztag: Leistungsnachweis (LN) und Rechnungsfreigabe (RE). Der zugeordnete Rechnungs-Beleg steht unten.">
           {ln && ln.tage.length
-            ? <div className="table-scroll"><table className="tbl">
+            ? <div className="table-scroll tbl-karten"><table className="tbl">
                 <thead><tr><th>{tt("Tag")}</th><th>{tt("A-Nr.")}</th><th>{tt("Status")}</th>
                   <th className="r">LN</th><th className="r">RE</th><th>{tt("Datei")}</th>
                   <th>{tt("Zugeordnet von")}</th></tr></thead>
                 <tbody>{ln.tage.map((t) => (
                   <tr key={t.d}>
-                    <td className="b">{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</td>
-                    <td className="mono">{t.anr || "—"}</td>
-                    <td className="fns">{t.status || "—"}</td>
-                    <td className="r"><span style={{ color: t.ln ? C.green : C.red, fontWeight: 800 }}>{t.ln ? "✓" : "—"}</span></td>
-                    <td className="r"><span style={{ color: t.re ? C.green : C.amber, fontWeight: 800 }}>{t.re ? "✓" : "—"}</span></td>
-                    <td>{t.lnDatei ? <button className="linkbtn" onClick={() => dl(t.lnDatei, t.lnName || "Leistungsnachweis")}>📎 {tt("öffnen")}</button> : <span className="fns">—</span>}</td>
-                    <td className="fns">{t.lnHerkunft || "—"}</td>
+                    <td className="b" data-l={tt("Tag")}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</td>
+                    <td className="mono" data-l={tt("A-Nr.")}>{t.anr || "—"}</td>
+                    <td className="fns" data-l={tt("Status")}>{t.status || "—"}</td>
+                    <td className="r" data-l="LN"><span style={{ color: t.ln ? C.green : C.red, fontWeight: 800 }}>{t.ln ? "✓" : "—"}</span></td>
+                    <td className="r" data-l="RE"><span style={{ color: t.re ? C.green : C.amber, fontWeight: 800 }}>{t.re ? "✓" : "—"}</span></td>
+                    <td data-l={tt("Datei")}>{t.lnDatei ? <button className="linkbtn" onClick={() => dl(t.lnDatei, t.lnName || "Leistungsnachweis")}>📎 {tt("öffnen")}</button> : <span className="fns">—</span>}</td>
+                    <td className="fns" data-l={tt("Zugeordnet von")}>{t.lnHerkunft || "—"}</td>
                   </tr>))}</tbody></table></div>
             : <div className="empty">{tt("Keine Einsatztage.")}</div>}
           {canLn && kannSchreiben && ln && ln.tage.some((t) => t.ln || t.lnDatei) &&
@@ -960,12 +969,12 @@ export default function BaustellenPostfach(props) {
         <Sec ic="📦" t="MATERIAL" chip={<span className="wchip slate">{material.length}</span>}
           sub="Das vom Einsatzleiter je Tag geplante Material — mit Menge, Status und Standort.">
           {material.length
-            ? <div className="table-scroll"><table className="tbl">
+            ? <div className="table-scroll tbl-karten"><table className="tbl">
                 <thead><tr><th>{tt("Tag")}</th><th>{tt("Material")}</th><th className="r">{tt("Menge")}</th><th>{tt("Status")}</th><th>{tt("Standort")}</th></tr></thead>
                 <tbody>{material.map((m, i) => (
-                  <tr key={i}><td className="b">{tt(DAYS_S[m.d])} {m.dd ? dateLabel(m.dd) : ""}</td>
-                    <td>{m.name || "—"}</td><td className="r mono">{m.menge ? (m.menge + (m.einheit ? " " + m.einheit : "")) : "—"}</td>
-                    <td className="fns">{m.status || "—"}</td><td className="fns">{m.standort || "—"}</td></tr>))}</tbody></table></div>
+                  <tr key={i}><td className="b" data-l={tt("Tag")}>{tt(DAYS_S[m.d])} {m.dd ? dateLabel(m.dd) : ""}</td>
+                    <td data-l={tt("Material")}>{m.name || "—"}</td><td className="r mono" data-l={tt("Menge")}>{m.menge ? (m.menge + (m.einheit ? " " + m.einheit : "")) : "—"}</td>
+                    <td className="fns" data-l={tt("Status")}>{m.status || "—"}</td><td className="fns" data-l={tt("Standort")}>{m.standort || "—"}</td></tr>))}</tbody></table></div>
             : <div className="fns">{tt("Kein Material geplant.")}</div>}
         </Sec>
 
@@ -974,12 +983,12 @@ export default function BaustellenPostfach(props) {
           <Sec ic="📷" t="MATERIAL AKTUELL VOR ORT (QR)"
             chip={<span className={"wchip " + (matVorOrt.some((o) => o.ueberfaellig) ? "red" : "amber")}>{matVorOrt.length}</span>}
             sub="Aus dem Lager auf DIESE Baustelle ausgegeben und noch nicht zurück — per QR verfolgt. „⏰“ = Einsatz laut Plan vorbei ODER letzter Stand älter als 7 Tage — dringend zurückholen.">
-            <div className="table-scroll"><table className="tbl">
+            <div className="table-scroll tbl-karten"><table className="tbl">
               <thead><tr><th>{tt("Material")}</th><th>{tt("Code")}</th><th className="r">{tt("Menge")}</th><th>{tt("seit")}</th></tr></thead>
               <tbody>{matVorOrt.map((o, i) => (
-                <tr key={i}><td className="b">{o.ueberfaellig ? "⏰ " : ""}{o.name}</td>
-                  <td className="mono fns">{o.code}</td><td className="r">{o.menge}</td>
-                  <td className="fns">{o.seit ? dateLabel(new Date(o.seit)) : "—"}</td></tr>))}</tbody>
+                <tr key={i}><td className="b" data-l={tt("Material")}>{o.ueberfaellig ? "⏰ " : ""}{o.name}</td>
+                  <td className="mono fns" data-l={tt("Code")}>{o.code}</td><td className="r tnum" data-l={tt("Menge")}>{o.menge}</td>
+                  <td className="fns" data-l={tt("seit")}>{o.seit ? dateLabel(new Date(o.seit)) : "—"}</td></tr>))}</tbody>
             </table></div>
           </Sec>
         )}
@@ -988,13 +997,13 @@ export default function BaustellenPostfach(props) {
         <Sec ic="📷" t="FOTOS" chip={<span className="wchip slate">{kFotos.length}</span>}
           sub="Baustellen-Fotos — Zustand, Sicherung, Lieferungen. Zum Öffnen anklicken.">
           {kFotos.length
-            ? <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+            ? <div className="kf-lt-akt pf-fotos">
                 {kFotos.map((f) => (
-                  <div key={f.id} style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+                  <div key={f.id}>
                     <FotoThumb fileId={f.fileId} name={f.name} note={f.note} onOpen={setVorschau} />
-                    {f.von && <div className="fns" style={{ maxWidth: 120, color: C.slate }}>👤 {f.von}</div>}
+                    {f.von && <div className="fns pf-foto-n">👤 {f.von}</div>}
                     {canFoto && kannSchreiben &&
-                      <button className="linkbtn" style={{ color: C.red, textAlign: "left" }}
+                      <button className="linkbtn del pf-foto-akt"
                         title={tt("Foto entfernen")} onClick={() => delFoto(f)}>🗑 {tt("entfernen")}</button>}
                   </div>))}
               </div>
@@ -1006,15 +1015,15 @@ export default function BaustellenPostfach(props) {
             <details className="pf-korb" style={{ marginTop: 10 }}>
               <summary>🗑 {tt("Papierkorb — entfernte Fotos")} ({fotoKorb.length})</summary>
               <div className="fns">{tt("Nichts ist gelöscht: entfernte Fotos bleiben hier lesbar und kommen mit Grund zurück.")}</div>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 6 }}>
+              <div className="kf-lt-akt pf-fotos">
                 {fotoKorb.map((f) => (
-                  <div key={f.id} style={{ display: "flex", flexDirection: "column", gap: 2 }}
+                  <div key={f.id}
                     data-fotokorb={f.id}>
                     <FotoThumb fileId={f.fileId} name={f.name} note={f.note} onOpen={setVorschau} />
-                    <div className="fns" style={{ maxWidth: 120, color: C.slate }}>
+                    <div className="fns pf-foto-n">
                       🗑 {f.geloeschtVon || "—"}{f.geloeschtGrund ? " · " + f.geloeschtGrund : ""}</div>
                     {canFoto && kannSchreiben &&
-                      <button className="linkbtn" style={{ textAlign: "left" }}
+                      <button className="linkbtn pf-foto-akt"
                         data-testid={"foto-zurueck-" + f.id}
                         title={tt("Grund ist Pflicht")} onClick={() => restoreFoto(f)}>
                         ↩ {tt("Wiederherstellen")}</button>}
@@ -1113,7 +1122,7 @@ export default function BaustellenPostfach(props) {
   if (embedded) {
     return (
       <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && onClose && onClose()}>
-        <div className="modal" style={{ maxWidth: 820, width: "94vw", maxHeight: "90vh", overflow: "auto" }}>
+        <div className="modal gross">
           <div className="modal-h"><span className="antrag-ic" style={{ background: C.prim }}>🗂</span>
             <b>{tt("Baustellen-Postfach")}</b>
             <button className="m-x" onClick={onClose}>{tt("×")}</button></div>

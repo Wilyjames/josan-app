@@ -46,6 +46,11 @@ import { isoDay } from "../../lib/dates.js";
 import { todoFehler, zielFehler, berichtFehler, TODO_STATUS, ZIEL_STATUS,
   // 04.09.2026 - R6 : qui defait quoi (« le decideur ou plus haut »).
   darfOrganisationZuruecknehmen, darfPruefungAufheben,
+  // 04.09.2026 (19 h 55 / 20 h 00) - le CYCLE DE SUIVI : Ruckmeldung de
+  // l Abteilung, puis Prufung de celui qui a pose (abschliessen ou rendre).
+  ZIEL_URTEIL, ZIEL_MELDBAR, ZIEL_POSEUR_STANDARD, zielPoseur,
+  darfZielMelden, darfZielPruefen,
+  aufgabePoseur, darfAufgabeMelden, darfAufgabePruefen,
   // 04.09.2026 (14 h 25 / 14 h 32) - la cloche des trois lecteurs, et
   // l archive d un rapport (qui a le droit, et ce que l archive change).
   berichtGemeldetNotifs, darfBerichtArchivieren } from "./logic.js";
@@ -60,7 +65,11 @@ import { aufgabeZugewiesenNotif, organisationVorgeschlagenNotif, organisationAkz
   organisationZurueckgezogenNotif,
   // 04.09.2026 (16 h 35) - WILFRID : « les Ziele fixes doivent etre RECUS
   // par les differentes Abteilungen ».
-  zielZugewiesenNotif } from "../notifications/ereignisse.js";
+  zielZugewiesenNotif,
+  // 04.09.2026 (19 h 55 / 20 h 00) - les cloches qui REMONTENT vers celui qui
+  // a pose, et le verdict qu il rend sur une Aufgabe.
+  zielRueckmeldungNotif, aufgabeRueckmeldungNotif,
+  aufgabeUrteilNotif } from "../notifications/ereignisse.js";
 
 // Envoi de notification best-effort : ne casse jamais l'écriture du todo.
 async function melde(payload) {
@@ -152,6 +161,12 @@ const kv = {
       quelle: uebernehmen("quelle", "selbst"),
       vorschlagKey: uebernehmen("vorschlagKey", null),   // idempotence des Vorschläge auto repris
       zugewiesenVon: uebernehmen("zugewiesenVon", null),
+      // 04.09.2026 (20 h 00) — QUI A DONNÉ LA TÂCHE, quand ce n'est pas le
+      // délégant du cycle Organisation. Champ RELAIS, jamais un doublon :
+      // `aufgabePoseur` lit `gesetztVon` puis `zugewiesenVon` (le champ qui
+      // existe depuis le 18.07 et porte déjà un rôle) — deux champs qui
+      // diraient la même chose auraient divergé au premier correctif.
+      gesetztVon: uebernehmen("gesetztVon", null),
       organisationStatus: uebernehmen("organisationStatus", null),
       organisationDeadline: uebernehmen("organisationDeadline", null),
       refTabelle: t.refTabelle || null,
@@ -198,15 +213,48 @@ const kv = {
   /** Changement de statut — Bloc 26 : les sept statuts de la mission, un
    *  HISTORIQUE par tâche (statusVerlauf : ancien → nouveau, qui, quand),
    *  et la VALIDATION FINALE (« geprüft » porte son prüfer). */
-  async todoStatus({ id, status, wer }) {
+  // ------------------------------------------------------------
+  //  04.09.2026 (20 h 00) · WILFRID — « ÇA DOIT ÊTRE PAREIL QUAND UNE AUFGABE
+  //  EST DONNÉE : LE MÊME CYCLE DE SUIVI. »
+  //
+  //  QUATRE AJOUTS, dans la porte qui existait déjà — parce que le cycle des
+  //  Aufgaben avait déjà ses deux premiers temps (`erledigt` par le porteur,
+  //  `geprueft` par la Leitung) et qu'en inventer une porte parallèle aurait
+  //  fabriqué deux histoires du même fait :
+  //   ① `erledigt` EST la Rückmeldung : le poseur l'apprend (il ne le savait
+  //     pas — aucune cloche ne remontait, l'audit de ce soir l'a mesuré) ;
+  //   ② `unzureichend` : le renvoi motivé, avec ce qui reste à faire ;
+  //   ③ `geprueft` : l'Abteilung apprend que c'est clos (elle ne le savait
+  //     pas davantage) et l'avis « bitte prüfen » est retiré, réglé ;
+  //   ④ les gardes de rôle, facultatives comme `wer` : nommées par l'écran,
+  //     elles refusent la Rückmeldung d'un service tiers et la Prüfung de qui
+  //     n'a pas donné la tâche.
+  // ------------------------------------------------------------
+  async todoStatus({ id, status, wer, rolle, nachbesserung }) {
     if (!TODO_STATUS.includes(status)) throw new Error("Unbekannter Status");
     const S = norm(await sGet(KOORD_KEY, null));
     const t = S.todos.find((x) => x.id === id);
     if (!t) throw new Error("Aufgabe nicht gefunden");
+    const alsRolle = (rolle === undefined || rolle === null || rolle === "") ? null : String(rolle);
+    if (alsRolle) {
+      if (status === "erledigt" && !darfAufgabeMelden(t, alsRolle))
+        throw new Error("Nur die zuständige Abteilung kann diese Aufgabe melden");
+      if ((status === "geprueft" || status === "unzureichend") && !darfAufgabePruefen(t, alsRolle))
+        throw new Error("Nur wer die Aufgabe gegeben hat, kann sie prüfen");
+    }
+    const nb = clean(nachbesserung);
+    if (status === "unzureichend" && !nb)
+      throw new Error("Ohne Angabe, was nachzubessern ist, geht die Aufgabe nicht zurück");
     const eintrag = { von: t.status || "offen", nach: status, wer: wer || null, ts: jetzt() };
     const neu = { ...t, status, updatedAt: jetzt(),
       statusVerlauf: [...(t.statusVerlauf || []), eintrag],
       erledigtAm: status === "erledigt" ? jetzt() : (status === "offen" || status === "in_arbeit" ? null : t.erledigtAm),
+      // Ce qui reste à compléter vit sur la tâche tant qu'elle est rendue, et
+      // s'efface dès qu'elle repart : une consigne périmée sous les yeux du
+      // porteur vaudrait un écran qui ment.
+      ...(status === "unzureichend"
+        ? { nachbesserung: nb, nachbesserungAm: jetzt(), nachbesserungVon: alsRolle || wer || null }
+        : { nachbesserung: null, nachbesserungAm: null, nachbesserungVon: null }),
       ...(status === "geprueft" ? { geprueftVon: wer || null, geprueftAm: jetzt() } : {}) };
     await sSet(KOORD_KEY, { ...S, todos: S.todos.map((x) => x.id === id ? neu : x) });
     // 03.09.2026 — WILFRID TRANCHE (« toutes les corrections », A13) : une
@@ -220,12 +268,36 @@ const kv = {
     // n°159 : `besitzerRolle` est l'Abteilung QUI PORTE la tâche, pas le rôle
     // de qui décide — elle reste dans `details` et ne prend jamais la colonne
     // « rôle », que `logEreignis` remplit avec le rôle de la SESSION.
-    await spure({ aktion: "aufgabe_status_geaendert", akteur: wer || null, ref: id,
+    await spure({ aktion: status === "unzureichend" ? "aufgabe_unzureichend" : "aufgabe_status_geaendert",
+      akteur: wer || null, ref: id,
       vorher: t.status || "offen", nachher: status,
+      ...(status === "unzureichend" ? { grund: nb } : {}),
       details: { titel: t.titel || null, quelle: t.quelle || null,
         besitzerRolle: t.besitzerRolle || null,
         zugewiesenVon: t.zugewiesenVon || null, deadline: t.deadline || null,
+        gesetztVon: aufgabePoseur(t),
+        ...(status === "unzureichend" ? { nachbesserung: nb } : {}),
         ...(status === "geprueft" ? { geprueftVon: wer || null } : {}) } });
+    // ------------------------------------------------------------
+    //  04.09.2026 (20 h 00) — LES DEUX SENS DE LA CLOCHE.
+    //  ① Le porteur a fini : celui qui a donné la tâche l'apprend et sait
+    //     qu'il a une Prüfung à faire. C'était le trou mesuré ce soir — la
+    //     tâche passait « erledigt » et le demandeur ne le savait que s'il
+    //     rouvrait son écran par hasard.
+    //  ② Le poseur a tranché : l'Abteilung apprend que c'est clos, ou ce
+    //     qu'elle doit compléter — et la question « bitte prüfen » cesse
+    //     d'attendre une réponse qui est arrivée (§11.1).
+    //  Une tâche sans poseur (`selbst`, `auto_vorschlag`) ne réveille
+    //  personne : on ne diffuse pas.
+    // ------------------------------------------------------------
+    const poseur = aufgabePoseur(t);
+    if (status === "erledigt" && poseur)
+      await melde(aufgabeRueckmeldungNotif(poseur, { aufgabeId: id, titel: t.titel,
+        rolle: t.besitzerRolle || null, deadline: t.deadline || null }));
+    if ((status === "geprueft" || status === "unzureichend") && t.besitzerRolle)
+      await melde(aufgabeUrteilNotif(t.besitzerRolle, { aufgabeId: id, titel: t.titel,
+        status, nachbesserung: nb || null, wer: wer || null }));
+    if (status !== "erledigt") await ziehZurueck(`aufgabe:${id}:rueckmeldung`);
     return neu;
   },
 
@@ -479,6 +551,12 @@ const kv = {
     if (t.zugewiesenVon)
       await melde(aufgabeGeloeschtNotif(t.zugewiesenVon,
         { titel: t.titel, besitzerRolle: t.besitzerRolle, wer, deadline: t.deadline || null }));
+    // 04.09.2026 (20 h 00) — la tâche n'existe plus : les deux cloches du
+    // cycle de suivi non plus. Un « bitte prüfen » qui ouvre une ligne
+    // disparue est le clic mort que §11.1 interdit, et c'est déjà la règle
+    // appliquée aux Ziele depuis 16 h 35.
+    await ziehZurueck(`aufgabe:${id}:rueckmeldung`);
+    if (t.besitzerRolle) await ziehZurueck(`aufgabe:${id}:${t.besitzerRolle}:status`);
     return { id };
   },
 
@@ -511,6 +589,13 @@ const kv = {
         ? (clean(z.beschreibung) || null)
         : ((alt && alt.beschreibung) || null),
       rolle: uebernehmen("rolle", null), status: uebernehmen("status", "offen"),
+      // 04.09.2026 (19 h 55) — LE ZIEL MÉMORISE QUI L'A FIXÉ. Sans ce champ,
+      // la Rückmeldung de l'Abteilung n'aurait aucune adresse : « celui qui a
+      // fixé le Ziel » n'existait nulle part dans l'objet — le Verlauf le
+      // savait (n°158), l'objet non, et une cloche ne se poste pas au journal.
+      // Le repli est écrit UNE fois, dans la logic (`zielPoseur`) : les Ziele
+      // d'avant ce soir sont tous nés de l'écran `ziele`, celui du Teamleiter.
+      gesetztVon: uebernehmen("gesetztVon", ZIEL_POSEUR_STANDARD),
     };
     const neu = alt ? { ...alt, ...felder } : { id: z.id || uid(), ...felder, createdAt: jetzt() };
     await sSet(KOORD_KEY, {
@@ -530,7 +615,7 @@ const kv = {
       vorher: alt ? (alt.titel || null) : null, nachher: neu.titel || null,
       details: { titel: neu.titel || null, rolle: neu.rolle || null,
         periode: neu.periode || null, datum: neu.datum || null,
-        status: neu.status || null,
+        status: neu.status || null, gesetztVon: neu.gesetztVon || null,
         ...(alt && alt.status !== neu.status ? { statusVorher: alt.status || null } : {}) } });
     // 04.09.2026 (16 h 35) — WILFRID : « LES ZIELE FIXÉS DOIVENT ÊTRE REÇUS
     // PAR LES DIFFÉRENTES ABTEILUNGEN ». La trace disait au JOURNAL qu'un
@@ -555,22 +640,97 @@ const kv = {
     return neu;
   },
 
+  // ------------------------------------------------------------
+  //  04.09.2026 (19 h 55) · WILFRID — LA RÜCKMELDUNG DE L'ABTEILUNG.
+  //  « Celui chez qui c'est fixé doit pouvoir faire une Rückmeldung comme quoi
+  //  le Ziel est erledigt. »
+  //
+  //  PORTE À PART, et non un `zielStatus({status:"gemeldet"})` : ce geste-ci
+  //  n'est pas un jugement, c'est une DÉCLARATION, elle a son auteur, sa date
+  //  et sa note, et elle n'appartient qu'à l'Abteilung visée. Mélangée à la
+  //  porte du verdict, n'importe quel poseur aurait pu signer une Rückmeldung
+  //  à la place du service — le tort exact que `darfPruefungAufheben` ferme de
+  //  l'autre côté (« le porteur ne défait pas la validation d'un autre »).
+  //
+  //  `wer` est ici un RÔLE (l'Abteilung qui rend compte), pas une personne :
+  //  c'est lui qui ouvre la porte, et c'est lui qu'on relit dans `gemeldetVon`.
+  //  Sur `zielStatus`, plus bas, `wer` est resté la PERSONNE (héritage du
+  //  03.09, tous ses appelants passent `verlaufAkteur().name`) et le rôle qui
+  //  tranche arrive par `rolle` : deux noms différents pour deux choses
+  //  différentes, plutôt qu'un seul nom qui voudrait dire les deux.
+  // ------------------------------------------------------------
+  async zielRueckmelden({ id, wer, notiz }) {
+    const S = norm(await sGet(KOORD_KEY, null));
+    const z = S.ziele.find((x) => x.id === id);
+    if (!z) throw new Error("Ziel nicht gefunden");
+    if (!darfZielMelden(z, wer))
+      throw new Error("Nur die betroffene Abteilung kann dieses Ziel melden");
+    // On ne remonte pas un objectif déjà jugé, et on ne remonte pas deux fois
+    // la même Rückmeldung : la porte dit lequel des deux cas elle refuse.
+    if (!ZIEL_MELDBAR.includes(z.status || "offen"))
+      throw new Error(z.status === "gemeldet"
+        ? "Rückmeldung liegt bereits vor — sie wartet auf Prüfung"
+        : "Dieses Ziel ist bereits bewertet");
+    const neu = { ...z, status: "gemeldet", gemeldetAm: jetzt(),
+      gemeldetVon: clean(wer) || null, gemeldetNotiz: clean(notiz) || null,
+      // La consigne du renvoi précédent a été traitée — c'est le sens même de
+      // cette seconde Rückmeldung. La garder afficherait au service une chose
+      // à faire qu'il vient de faire ; le Verlauf, lui, la conserve pour
+      // toujours (`ziel_unzureichend`, avec son motif).
+      nachbesserung: null, nachbesserungAm: null, nachbesserungVon: null };
+    await sSet(KOORD_KEY, { ...S, ziele: S.ziele.map((x) => x.id === id ? neu : x) });
+    // Doctrine n°158 : la déclaration est une écriture, elle laisse une ligne.
+    // Ancien → nouveau, qui, quand — et la note, qui est le contenu du geste.
+    await spure({ aktion: "ziel_gemeldet", akteur: clean(wer) || null, ref: id,
+      vorher: z.status || "offen", nachher: "gemeldet",
+      details: { titel: z.titel || null, rolle: z.rolle || null,
+        periode: z.periode || null, datum: z.datum || null,
+        gesetztVon: zielPoseur(z), notiz: neu.gemeldetNotiz } });
+    // Et le poseur l'apprend — sinon la Rückmeldung serait un mot écrit dans
+    // une base que personne n'attend.
+    await melde(zielRueckmeldungNotif(zielPoseur(z), { zielId: id, titel: z.titel,
+      rolle: z.rolle || null, periode: z.periode, datum: z.datum,
+      notiz: neu.gemeldetNotiz }));
+    return neu;
+  },
+
   // 03.09.2026 — WILFRID TRANCHE (« toutes les corrections », A13) : `wer` est
   // ACCEPTÉ ici, jamais exigé. Aucun appelant ne le passe encore
   // (components/TeamleiterBereich.jsx l.500 appelle `ko.zielStatus({ id,
   // status })`) ; quand il manque, `logEreignis` reprend l'acteur de session
   // déclaré au login (n°159). Lecture la plus prudente : on n'invente pas
   // d'auteur et on ne casse aucun appel existant.
-  async zielStatus({ id, status, wer }) {
+  //
+  // 04.09.2026 (19 h 55) — LA PRÜFUNG DU POSEUR. Deux ajouts, et rien d'autre
+  // n'a bougé : ① `unzureichend` — « dire que c'est insuffisant, avec les
+  // choses à compléter » — refusé SANS ces choses-là, parce qu'un renvoi qui
+  // ne dit pas quoi compléter renvoie le service à la devinette ; ② la garde
+  // de rôle (`rolle`, facultative comme `wer` l'est depuis le matin) : quand
+  // l'écran la nomme, seul le poseur — ou plus haut — tranche.
+  async zielStatus({ id, status, wer, rolle, nachbesserung }) {
     // « `zielStatus` accepte n'importe quel statut » (02.09.2026, agents).
     // `todoStatus` refuse un statut hors catalogue depuis toujours ; ici un
     // état inventé s'écrivait, `zielFortschritt` le comptait « offen » et le
     // chip l'affichait « offen » : l'écran mentait sans le savoir.
-    if (!ZIEL_STATUS.includes(status)) throw new Error("Unbekannter Status");
+    // `gemeldet` est CONNU mais n'est pas un verdict : il a sa porte, et le
+    // refus le dit au lieu de faire croire à un statut inventé.
+    if (status === "gemeldet")
+      throw new Error("Die Rückmeldung meldet die Abteilung selbst");
+    if (!ZIEL_URTEIL.includes(status)) throw new Error("Unbekannter Status");
     const S = norm(await sGet(KOORD_KEY, null));
     const z = S.ziele.find((x) => x.id === id);
     if (!z) throw new Error("Ziel nicht gefunden");
-    const neu = { ...z, status };
+    if (rolle !== undefined && rolle !== null && rolle !== "" && !darfZielPruefen(z, rolle))
+      throw new Error("Nur wer das Ziel gesetzt hat, kann es prüfen");
+    const nb = clean(nachbesserung);
+    if (status === "unzureichend" && !nb)
+      throw new Error("Ohne Angabe, was nachzubessern ist, geht das Ziel nicht zurück");
+    const neu = { ...z, status,
+      // Le renvoi PORTE ce qu'il demande ; un objectif qui repart vers un
+      // autre état ne garde pas sous les yeux une consigne périmée.
+      ...(status === "unzureichend"
+        ? { nachbesserung: nb, nachbesserungAm: jetzt(), nachbesserungVon: clean(rolle) || clean(wer) || null }
+        : { nachbesserung: null, nachbesserungAm: null, nachbesserungVon: null }) };
     await sSet(KOORD_KEY, { ...S, ziele: S.ziele.map((x) => x.id === id ? neu : x) });
     // 03.09.2026 — WILFRID TRANCHE (« toutes les corrections », A13) :
     // DÉCISION MUETTE réparée. `zielLoeschen` nommait déjà son objet ; le
@@ -582,10 +742,17 @@ const kv = {
     // n°159 : `z.rolle` est l'ABTEILUNG visée par l'objectif, pas le rôle de
     // qui tranche — elle reste dans `details` ; la colonne « rôle » revient
     // au rôle de la SESSION, que `logEreignis` pose lui-même.
-    await spure({ aktion: "ziel_status_geaendert", akteur: wer || null, ref: id,
+    // 04.09.2026 (19 h 55) — le RENVOI porte son propre verbe au journal
+    // (`ziel_unzureichend`) : « status changé » ne dit pas qu'on a rendu un
+    // objectif à son service, ni ce qu'on lui demande de compléter.
+    await spure({ aktion: status === "unzureichend" ? "ziel_unzureichend" : "ziel_status_geaendert",
+      akteur: wer || null, ref: id,
       vorher: z.status || "offen", nachher: status,
+      ...(status === "unzureichend" ? { grund: nb } : {}),
       details: { titel: z.titel || null, rolle: z.rolle || null,
-        periode: z.periode || null, datum: z.datum || null } });
+        periode: z.periode || null, datum: z.datum || null,
+        gesetztVon: zielPoseur(z),
+        ...(status === "unzureichend" ? { nachbesserung: nb } : {}) } });
     // 04.09.2026 (16 h 35) — WILFRID : L'ABTEILUNG APPREND LE VERDICT PORTÉ
     // SUR ELLE. « offen → erreicht / verfehlt » est la ligne que la GF relit
     // au trimestre pour juger un service ; ce service-là était le seul à ne
@@ -594,7 +761,16 @@ const kv = {
     // et un jugement révisé remplace le sien au lieu d'en empiler un second.
     if (z.rolle)
       await melde(zielZugewiesenNotif(z.rolle, { zielId: id, titel: z.titel,
-        periode: z.periode, datum: z.datum, status, urteil: true }));
+        periode: z.periode, datum: z.datum, status, urteil: true,
+        nachbesserung: nb || null }));
+    // 04.09.2026 (19 h 55) — LA QUESTION EST RÉPONDUE, LA CLOCHE PART. Le
+    // poseur avait été appelé par la Rückmeldung ; il vient de trancher, donc
+    // l'avis « bitte prüfen » ne dit plus rien de vrai et il est RETIRÉ
+    // (§11.1 : « retirer la cloche quand le fait est réglé »). Une seule
+    // exception ne serait pas une exception : le renvoi « unzureichend »
+    // referme aussi la question — la balle est repassée à l'Abteilung, qui
+    // remeldera, ce qui reposera la cloche.
+    await ziehZurueck(`ziel:${id}:rueckmeldung`);
     return neu;
   },
 
@@ -623,6 +799,9 @@ const kv = {
       await ziehZurueck(`ziel:${id}:${z.rolle}`);
       await ziehZurueck(`ziel:${id}:${z.rolle}:status`);
     }
+    // 04.09.2026 (19 h 55) — la TROISIÈME cloche du Ziel : celle qui remonte.
+    // Un poseur invité à « prüfen » un objectif effacé cliquerait dans le vide.
+    if (z) await ziehZurueck(`ziel:${id}:rueckmeldung`);
     return { id };
   },
 
@@ -749,6 +928,8 @@ const _koordinationRepositoryRoh = {
   async todoNachricht(a) { return kv.todoNachricht(a); },
   async todoLoeschen(id) { return kv.todoLoeschen(id); },
   async zielSpeichern(a) { return kv.zielSpeichern(a); },
+  // 04.09.2026 (19 h 55) — la Rückmeldung de l Abteilung, sa propre porte.
+  async zielRueckmelden(a) { return kv.zielRueckmelden(a); },
   async zielStatus(a) { return kv.zielStatus(a); },
   async zielLoeschen(id) { return kv.zielLoeschen(id); },
   async berichtSpeichern(a) { return kv.berichtSpeichern(a); },

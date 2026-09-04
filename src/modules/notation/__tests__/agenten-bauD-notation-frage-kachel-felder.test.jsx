@@ -202,10 +202,19 @@ describe("NOTATION · les champs à leur taille", () => {
     expect(n, "faute (e) : le placeholder disparaît à la frappe").toBe(2);
   });
 
-  it("la largeur du modèle du territoire n'a PAS été touchée (elle est juste)", () => {
-    // L'audit le dit mot pour mot : « c'est le modèle que TeamleiterBereich
-    // doit copier ». On ne corrige pas ce qui est déjà bon.
-    expect(src).toContain("style={{ minWidth: 160 }}");
-    expect(src).toContain("style={{ minWidth: 140 }}");
+  it("la largeur du modèle du territoire est NOMMÉE (w-kurz), plus jamais en px", () => {
+    // 04.09.2026, ronde RESPONSIVE — l'audit des champs (15 h) disait « ne
+    // touche pas, la largeur est juste » : `minWidth: 160` et `minWidth: 140`.
+    // Elle l'était AU POSTE DE TRAVAIL, et nulle part ailleurs : un
+    // `min-width` en px ne rend jamais la place, et deux champs de 160 px
+    // côte à côte poussaient la rangée hors d'un écran de 390 px (loi L1).
+    // `w-kurz` (20ch) donne la MÊME largeur de lecture au bureau, et
+    // `@media(max-width:390px){.inp[class*="w-"]{max-width:100%}}` la ramène
+    // à 100 % sous le pouce. La largeur reste juste — elle est désormais dite
+    // avec le vocabulaire de la maison au lieu d'un nombre.
+    expect(src, "plus aucune largeur en px dans ce fichier")
+      .not.toMatch(/style=\{\{[^}]*(?:min|max)?[Ww]idth:\s*\d/);
+    expect((src.match(/className="inp sm w-kurz"/g) || []).length,
+      "les deux champs « Begründung » portent la largeur nommée").toBe(2);
   });
 });

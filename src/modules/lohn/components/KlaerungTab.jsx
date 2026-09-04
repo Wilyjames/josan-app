@@ -177,7 +177,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                   {(f.status === "Klärung erforderlich" || f.status === "Antwort erhalten") && (
                     frageFuer === f.id
                       ? <>
-                          <textarea className="inp" rows={2} style={{ flex: 1, minWidth: 220 }} value={frageTxt}
+                          <textarea className="inp grow w-text" rows={2} value={frageTxt}
                             placeholder={tt("Frage an die Einsatzleitung — direkt aus dem Fall")}
                             onChange={(e) => setFrageTxt(e.target.value)} />
                           <button className="btn-mini" onClick={async () => {
@@ -201,7 +201,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                     || f.status === "Frage gesendet") && frageFuer !== f.id && (
                     entschFuer === f.id
                       ? <>
-                          <textarea className="inp" rows={2} style={{ flex: 1, minWidth: 220 }} value={entschTxt}
+                          <textarea className="inp grow w-text" rows={2} value={entschTxt}
                             placeholder={tt("Entscheidung — sie bleibt am Fall dokumentiert")}
                             onChange={(e) => setEntschTxt(e.target.value)} />
                           <button className="btn-mini" onClick={async () => {

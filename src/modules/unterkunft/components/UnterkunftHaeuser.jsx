@@ -416,16 +416,22 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                 </tbody></table></div>}
 
               {/* ---- Zahlungsstand : attendu / payé, mois par mois ---- */}
+              {/* 04.09.2026, ronde RESPONSIVE (loi L1/L3) — QUATRE COLONNES
+                  D'ARGENT DANS UNE CARTE DE 350 px. Ce tableau se LIT : pas
+                  un champ, pas un bouton. Sous 620 px, `.tbl-karten` en fait
+                  une carte par mois — Soll, Bezahlt et Stand chacun sur sa
+                  ligne, etiquette a gauche (`data-label`), montant a droite
+                  en chiffres tabulaires. Au bureau, le tableau ne bouge pas. */}
               {stand.zeilen.length > 0 &&
                 <div className="table-scroll" style={{ marginTop: 8 }}>
-                  <table className="tbl"><thead><tr>
+                  <table className="tbl tbl-karten"><thead><tr>
                     <th>{tt("Monat")}</th><th className="r">{tt("Soll")}</th><th className="r">{tt("Bezahlt")}</th><th>{tt("Stand")}</th>
                   </tr></thead><tbody>
                     {stand.zeilen.map((z) => (
                       <tr key={z.monat}>
-                        <td className="tnum">{z.monat}</td><td className="r tnum">{euro(z.soll)}</td>
-                        <td className="r tnum">{z.ist ? euro(z.ist) : "—"}</td>
-                        <td><span className={"wchip " + (z.status === "bezahlt" ? "green" : z.status === "teilweise" ? "amber" : "red")}>
+                        <td className="tnum" data-label={tt("Monat")}>{z.monat}</td><td className="r tnum" data-label={tt("Soll")}>{euro(z.soll)}</td>
+                        <td className="r tnum" data-label={tt("Bezahlt")}>{z.ist ? euro(z.ist) : "—"}</td>
+                        <td data-label={tt("Stand")}><span className={"wchip " + (z.status === "bezahlt" ? "green" : z.status === "teilweise" ? "amber" : "red")}>
                           {tt(z.status)}</span></td>
                       </tr>))}
                   </tbody></table>
@@ -469,7 +475,13 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                     catch (e) { toast && toast(e.message, "err"); }
                   }}>🌍 {tt("km berechnen")}</button>
                 {/* Konzept §5A : « Nicht verfügbar » / « Beendet » se DÉCIDENT. */}
-                <select className="inp sm" style={{ width: "auto" }} value={u.status || "Aktiv"}
+                {/* 04.09.2026, ronde RESPONSIVE : la largeur vient de
+                    `.uk-akt select.inp` (auto au bureau, jamais plus large
+                    que la carte) — plus de `style` de ligne. Et le champ
+                    DIT ce qu'il regle : le seul champ de cette rangee
+                    n'avait qu'un `title`, invisible au doigt (loi 5). */}
+                <label className="lbl">{tt("Status")}
+                <select className="inp sm" value={u.status || "Aktiv"}
                   title={tt("Status setzen — Voll wird auch automatisch erkannt")}
                   onChange={async (e) => {
                     try { await unterkunftRepository.aendern(u.id, { status: e.target.value }, akteur);
@@ -477,7 +489,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                     catch (err) { toast && toast(err.message, "err"); }
                   }}>
                   {UNTERKUNFT_STATUS.map((s) => <option key={s} value={s}>{tt(s)}</option>)}
-                </select>
+                </select></label>
                 <button className="btn-ghost sm" onClick={async () => {
                   // n°124 : on NOMME la maison, on dit ce qu'elle emporte, et
                   // on exige le mot — comme pour une Baustelle. Un logement
@@ -518,7 +530,11 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                   <UkFelder werte={aendern} setzen={setAendern} baustellen={baustellen}
                     kmBerechnen={kmBerechnen} toast={toast} id={u.id} />
                   <div className="fakt">
-                    <button className="btn-prim" style={{ width: "auto" }} onClick={aenderungSpeichern}>
+                    {/* 04.09.2026, ronde RESPONSIVE — la largeur nommee de la
+                        maison remplace `style={{width:"auto"}}` : `.btn-prim
+                        .fp-einst-btn` porte width:auto ET le plancher de
+                        44 px sous 640 px (loi du pouce, L2). */}
+                    <button className="btn-prim fp-einst-btn" onClick={aenderungSpeichern}>
                       {tt("Speichern")}</button>
                     <button className="btn-ghost sm" onClick={() => setAendern(null)}>{tt("Abbrechen")}</button>
                   </div>
@@ -546,7 +562,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                     </select></label>
                   <div className="fakt">
                     <button className="btn-ghost sm" onClick={() => setBeleg(null)}>{tt("Abbrechen")}</button>
-                    <button className="btn-prim" style={{ width: "auto" }} onClick={belegen}>{tt("Einquartieren")}</button>
+                    <button className="btn-prim fp-einst-btn" onClick={belegen}>{tt("Einquartieren")}</button>
                   </div>
                 </div>}
               {zahlung && zahlung.unterkunftId === u.id &&
@@ -558,7 +574,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                       onChange={(e) => setZahlung({ ...zahlung, betrag: e.target.value })} /></label>
                   <div className="fakt">
                     <button className="btn-ghost sm" onClick={() => setZahlung(null)}>{tt("Abbrechen")}</button>
-                    <button className="btn-prim" style={{ width: "auto" }} onClick={zahlungSpeichern}>{tt("Erfassen")}</button>
+                    <button className="btn-prim fp-einst-btn" onClick={zahlungSpeichern}>{tt("Erfassen")}</button>
                   </div>
                 </div>}
             </div>);
@@ -573,7 +589,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
             <UkFelder werte={form} setzen={setForm} baustellen={baustellen}
               kmBerechnen={kmBerechnen} toast={toast} id="neu" />
             <div className="fakt">
-              <button className="btn-prim" style={{ width: "auto" }} onClick={anlegen}>{tt("Anlegen")}</button>
+              <button className="btn-prim fp-einst-btn" onClick={anlegen}>{tt("Anlegen")}</button>
             </div>
           </div>
         </div>}

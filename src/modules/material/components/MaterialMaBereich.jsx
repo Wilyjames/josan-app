@@ -416,9 +416,9 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
         <div className="modal-b">
           {/* mat-sheet-kopf : masqué sur téléphone — on vient de SCANNER ce QR,
               l'action (Mitnehmen/Zurück) doit être immédiatement sous le titre. */}
-          <div className="mat-sheet-kopf" style={{ display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap" }}>
+          <div className="mat-sheet-kopf">
             <QrCode value={matDeepLink(artikel.id,undefined,einheitNr)} size={110} label={matEinheitCode(artikel,einheitNr)} badge={matKategorieIcon(artikel.kategorie)} />
-            <div style={{ flex: 1, minWidth: 140 }}>
+            <div>
               <div className="fns">{matKategorieLabel(artikel.kategorie)}</div>
               <div className="fns" style={{ marginTop: 4 }}>{tt("Im Lager")}: <b>{stand.imLager}</b></div>
               {meineDavon.length > 0 && <div className="fns">{tt("Du hast draußen")}: <b>{meineDavon.reduce((s, m) => s + m.menge, 0)}</b></div>}

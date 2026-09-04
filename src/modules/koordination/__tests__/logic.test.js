@@ -17,8 +17,13 @@ const NOW = new Date("2026-07-18T10:00:00");
 const inTagen = (t) => new Date(NOW.getTime() + t * 86400000).toISOString();
 
 describe("statuts / sources / priorité", () => {
-  it("couvre les enums — Bloc 26 : les sept statuts de la mission (+ verworfen historique)", () => {
-    expect(TODO_STATUS).toEqual(["offen", "zugewiesen", "in_arbeit", "blockiert", "erledigt", "geprueft", "storniert", "verworfen"]);
+  // 04.09.2026 (20 h 00), WILFRID : « ça doit être pareil quand une Aufgabe est
+  // donnée : le même cycle de suivi » — `unzureichend` rejoint le catalogue,
+  // entre « erledigt » (la Rückmeldung du porteur) et « geprueft » (la clôture
+  // par celui qui a donné la tâche). C'est le seul état neuf, et il se place
+  // là où il se vit.
+  it("couvre les enums — Bloc 26 + cycle de suivi (04.09) : les neuf statuts", () => {
+    expect(TODO_STATUS).toEqual(["offen", "zugewiesen", "in_arbeit", "blockiert", "erledigt", "unzureichend", "geprueft", "storniert", "verworfen"]);
     expect(TODO_QUELLE).toEqual(["auto_vorschlag", "zugewiesen", "selbst"]);
     expect(TODO_PRIO).toEqual(["info", "wichtig", "kritisch"]);
   });
@@ -156,10 +161,16 @@ describe("ueberwachung — tâches assignées", () => {
 });
 
 describe("ziele", () => {
-  it("enums & chip", () => {
-    expect(ZIEL_STATUS).toEqual(["offen", "erreicht", "verfehlt"]);
+  // 04.09.2026 (19 h 55), WILFRID : « celui chez qui c'est fixé doit pouvoir
+  // faire une Rückmeldung … ensuite celui qui a fixé le Ziel doit pouvoir
+  // prüfen et complètement abschließen, ou dire que c'est insuffisant ». Deux
+  // états neufs entre l'ouverture et le verdict, dans l'ordre où ils se vivent.
+  it("enums & chip — les cinq états du cycle", () => {
+    expect(ZIEL_STATUS).toEqual(["offen", "gemeldet", "unzureichend", "erreicht", "verfehlt"]);
     expect(zielStatusInfo("erreicht").farbe).toBe("gruen");
     expect(zielStatusInfo("verfehlt").farbe).toBe("rot");
+    expect(zielStatusInfo("gemeldet").farbe).toBe("blau");
+    expect(zielStatusInfo("unzureichend").farbe).toBe("orange");
   });
   it("zielFehler", () => {
     expect(zielFehler({ titel: "", periode: "tag", datum: "2026-07-18" })).toBe("Titel ist Pflicht");

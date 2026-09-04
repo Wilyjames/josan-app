@@ -29,7 +29,12 @@ import { frage } from "../../../lib/frage.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 
-const STATUS_FARBE = { rot: "#A2332F", orange: "#B06A22", unvollstaendig: "#6b7280", gruen: "#3E7A4C" };
+/* 04.09.2026, ronde RESPONSIVE — LES QUATRE COULEURS D'ETAT SONT DES CLASSES,
+ * plus des hexadecimaux poses en ligne. Un fond ecrit dans le JSX ignore le
+ * theme sombre : la pastille « Rot » gardait son #A2332F sur fond noir, et le
+ * banc design.schrift ne peut pas juger une couleur calculee. Les variantes
+ * `.wchip.red|.amber|.slate|.green` portent deja les deux themes. */
+const STATUS_CHIP = { rot: "red", orange: "amber", unvollstaendig: "slate", gruen: "green" };
 const STATUS_WORT = { rot: "Rot", orange: "Orange", unvollstaendig: "Unvollständig", gruen: "Grün" };
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -366,11 +371,11 @@ export default function WirtschaftCockpit({ ctx }) {
                   <td className="r tnum">{euro(r.erloes)}{r.erloesOffen > 0 &&
                     <span className="fns" title={tt("davon offene Forderungen — kein verfügbares Geld")}> +{euro(r.erloesOffen)}</span>}</td>
                   <td className="r tnum">{euro(r.kosten)}</td>
-                  <td className="r tnum" style={{ color: r.gewinn < 0 ? STATUS_FARBE.rot : undefined }}>{euro(r.gewinn)}</td>
+                  <td className={"r tnum " + (r.gewinn < 0 ? "st-rot" : "")}>{euro(r.gewinn)}</td>
                   <td className="r tnum">{prozent(r.marge)}</td>
                   <td className="r tnum" title={r.prognose ? tt("geschätzt — Lauf der Kosten + offene Posten") : ""}>
                     {r.prognose ? euro(r.prognose.ergebnis) : "—"}</td>
-                  <td><span className="wchip" style={{ background: STATUS_FARBE[r.status.stufe], color: "#fff" }}
+                  <td><span className={"wchip " + (STATUS_CHIP[r.status.stufe] || "slate")}
                     title={r.status.gruende.join(" · ")}>
                     {tt(STATUS_WORT[r.status.stufe])}{r.status.provisorisch ? " · " + tt("vorläufig") : ""}</span></td>
                   <td className="r tnum">{r.potenzial > 0 ? euro(r.potenzial) : "—"}</td>
@@ -434,7 +439,7 @@ export default function WirtschaftCockpit({ ctx }) {
                     onChange={(e) => setRegelForm({ ...regelForm, verwaltungWert: +e.target.value })} /></label>
                 <div className="fakt">
                   <button className="btn-ghost sm" onClick={() => setRegelForm(null)}>{tt("Abbrechen")}</button>
-                  <button className="btn-prim" style={{ width: "auto" }} onClick={regelnSpeichern}>{tt("Speichern")}</button>
+                  <button className="btn-prim uk-btn" onClick={regelnSpeichern}>{tt("Speichern")}</button>
                 </div>
               </div>}
         </div>
@@ -608,25 +613,32 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
             {kennzahlen.map((k) => <span key={k.l}>{k.l}: <b>{k.w}</b></span>)}
           </div>
           {struktur.length > 0 &&
-            <div className="table-scroll" style={{ marginTop: 8 }}>
-              <table className="tbl"><thead><tr>
+            <div className="table-scroll ts-karten" style={{ marginTop: 8 }}>
+              {/* 04.09.2026, ronde RESPONSIVE — quatre colonnes d'argent en
+                  cartes sous 620 px (`karten` + `data-l`), le tableau reste un
+                  vrai `<table>` dans son cadre a defilement. Le rouge de
+                  l'ecart vient de `.st-rot` (jeton du theme), plus de
+                  « #A2332F » ecrit dans le JSX. */}
+              <table className="tbl tbl-karten"><thead><tr>
                 <th>{tt("Kostenart")}</th><th className="r">{tt("Ist")}</th>
                 <th className="r">{tt("Vergleich (Median)")}</th><th className="r">{tt("Abweichung")}</th>
               </tr></thead><tbody>
                 {struktur.map((p) => (
                   <tr key={p.key}>
-                    <td className="b">{p.label}
+                    <td className="b" data-lbl={tt("Kostenart")}>{p.label}
                       {p.key === "lohn" && unbestaetigt > 0 &&
                         <span className="fns" title={tt("Schichten nicht bestätigt — Lohn vorläufig")}> · {tt("vorläufig")}</span>}
                     </td>
-                    <td className="r tnum">{euro(p.wert)}</td>
-                    <td className="r tnum">{p.median > 0 ? euro(p.median) : "—"}</td>
-                    <td className="r tnum" style={{ color: p.ueberMedian > 0 ? "#A2332F" : undefined }}>
+                    <td className="r tnum" data-lbl={tt("Ist")}>{euro(p.wert)}</td>
+                    <td className="r tnum" data-lbl={tt("Vergleich (Median)")}>{p.median > 0 ? euro(p.median) : "—"}</td>
+                    <td data-lbl={tt("Abweichung")} className={"r tnum " + (p.ueberMedian > 0 ? "st-rot" : "")}>
                       {p.median > 0 ? (p.ueberMedian > 0 ? "+" : "") + euro(p.ueberMedian) : "—"}</td>
                   </tr>))}
                 {(row.verwaltung || 0) > 0 &&
-                  <tr><td className="b">{tt("Verwaltung (Pauschale)")}</td>
-                    <td className="r tnum">{euro(row.verwaltung)}</td><td className="r">—</td><td className="r">—</td></tr>}
+                  <tr><td className="b" data-lbl={tt("Kostenart")}>{tt("Verwaltung (Pauschale)")}</td>
+                    <td className="r tnum" data-lbl={tt("Ist")}>{euro(row.verwaltung)}</td>
+                    <td className="r" data-lbl={tt("Vergleich (Median)")}>—</td>
+                    <td className="r" data-lbl={tt("Abweichung")}>—</td></tr>}
               </tbody></table>
             </div>}
           {/* §F : les niveaux d'Erlös — le payé n'est jamais confondu avec l'ouvert. */}
@@ -742,7 +754,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                       onChange={(ev) => setKorrForm({ ...korrForm, frist: ev.target.value })} /></label>
                   <div className="fakt">
                     <button className="btn-ghost sm" onClick={() => setKorrForm(null)}>{tt("Abbrechen")}</button>
-                    <button className="btn-prim" style={{ width: "auto" }} onClick={korrigieren}>{tt("Korrigieren")}</button>
+                    <button className="btn-prim uk-btn" onClick={korrigieren}>{tt("Korrigieren")}</button>
                   </div>
                 </div>}
               {!darfEntscheiden &&
@@ -784,7 +796,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                   onChange={(e) => setNeuForm({ ...neuForm, frist: e.target.value })} /></label>
               <div className="fakt">
                 <button className="btn-ghost sm" onClick={() => setNeuForm(null)}>{tt("Abbrechen")}</button>
-                <button className="btn-prim" style={{ width: "auto" }} onClick={vorschlagen}>{tt("Vorschlagen")}</button>
+                <button className="btn-prim uk-btn" onClick={vorschlagen}>{tt("Vorschlagen")}</button>
               </div>
             </div>}
         </div>
@@ -808,12 +820,12 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
             <label className="lbl">{tt("Betrag")} (€)
               <input className="inp w-betrag" type="number" placeholder="€"
                 value={simForm.betrag} onChange={(e) => setSimForm({ ...simForm, betrag: e.target.value })} /></label>
-            <select className="inp" style={{ width: "auto" }} value={simForm.art}
+            <select className="inp w-kurz" value={simForm.art}
               onChange={(e) => setSimForm({ ...simForm, art: e.target.value })}>
               <option value="kosten">{tt("Ersparnis (Kosten −)")}</option>
               <option value="erloes">{tt("Mehrerlös (+)")}</option>
             </select>
-            <select className="inp" style={{ width: "auto" }} value={simForm.bereich || "sonstiges"}
+            <select className="inp w-kurz" value={simForm.bereich || "sonstiges"}
               onChange={(e) => setSimForm({ ...simForm, bereich: e.target.value })}>
               {["lohn", "kraftstoff", "fuhrpark", "unterkunft", "material", "erloes", "sonstiges"].map((b) =>
                 <option key={b} value={b}>{b}</option>)}
@@ -832,7 +844,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
             <div className="uk-fakten" style={{ marginTop: 8 }}>
               <span>{tt("vorher")}: <b>{euro(sim.vorher.ergebnis)}</b> ({prozent(sim.vorher.marge)})</span>
               <span>→ {tt("nachher")}: <b>{euro(sim.nachher.ergebnis)}</b> ({prozent(sim.nachher.marge)})</span>
-              <span className="wchip" style={{ background: STATUS_FARBE[sim.nachher.status], color: "#fff" }}>{tt(STATUS_WORT[sim.nachher.status])}</span>
+              <span className={"wchip " + (STATUS_CHIP[sim.nachher.status] || "slate")}>{tt(STATUS_WORT[sim.nachher.status])}</span>
             </div>
             {sim.schritte.map((s, i) => (
               <div key={i} className="drow">

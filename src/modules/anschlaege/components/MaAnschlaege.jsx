@@ -99,7 +99,10 @@ export default function MaAnschlaege({ me, istSakra = false, toast, quittiert = 
               <span className="grow" />
               {gelesen
                 ? <>
-                    <span className="wchip" style={{ background: "var(--c-greenSoft,#EAF2EB)", color: "var(--c-green,#3E7A4C)" }}>{tt("gelesen ✓")}</span>
+                    {/* 04.09.2026 — `.wchip.green` EXISTE (styles.js) et porte
+                        son pendant sombre : la couleur écrite en dur ici
+                        restait vert clair sur fond nuit, illisible. */}
+                    <span className="wchip green">{tt("gelesen ✓")}</span>
                     {/* 04.09.2026 — R7 · UNE SIGNATURE POSÉE PAR ERREUR SE
                         RETIRE. (audit l.249.) Sur un téléphone, « gelesen &
                         verstanden ✓ » est à un doigt qui glisse de l'onglet

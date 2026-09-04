@@ -301,8 +301,11 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
                     title={rel.aktion ? tt(rel.aktion) : ""}>
                     {rel.stufe === "keine" ? "⌛ " : ""}{tt(rel.text)}
                   </span>
-                  {rel.aktion && <span className="fns" style={{ minWidth: 0, overflowWrap: "anywhere" }}>
-                    {tt(rel.aktion)}</span>}
+                  {/* 04.09.2026, ronde RESPONSIVE — la phrase d'action prend sa
+                      ligne entière dans `.ub-meta` (règle `.ub-meta>.fns`, où
+                      vivent aussi son `min-width:0` et son `overflow-wrap`) :
+                      un style en ligne ne connaît pas la taille de l'écran. */}
+                  {rel.aktion && <span className="fns">{tt(rel.aktion)}</span>}
                 </>);
               })()}
             </div>

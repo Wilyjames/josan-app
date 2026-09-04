@@ -259,7 +259,11 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                             <DatumFeld className="inp" value={bearb.gueltigBis || ""}
                               onChange={(e) => setBearb({ ...bearb, gueltigBis: e.target.value })} />
                           </label>
-                          <input className="inp" style={{ flex: 1, minWidth: 160 }} placeholder={tt("Grund (Pflicht)")}
+                          {/* 04.09.2026, ronde RESPONSIVE — 160 px en dur dans
+                              une rangée qui replie : la largeur se nomme
+                              (`.an-grund`, à côté de `.inp`) et devient une
+                              ligne entière sous 560 px. */}
+                          <input className="inp an-grund" placeholder={tt("Grund (Pflicht)")}
                             value={bearb.grund} onChange={(e) => setBearb({ ...bearb, grund: e.target.value })} />
                           <span className="grow" />
                           <button className="btn-ghost sm" onClick={() => setBearb(null)}>{tt("Abbrechen")}</button>
@@ -298,7 +302,9 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                             {gesamtDispo ? `${gesamt ? " · " : ""}${b.dispo}/${gesamtDispo} ${tt("Disposition")}` : ""}
                             {!gesamt && !gesamtDispo ? tt("Niemand angesprochen") : ""}</span>
                         : (gelesen
-                            ? <span className="wchip" style={{ background: "var(--c-greenSoft,#EAF2EB)", color: "var(--c-green,#3E7A4C)" }}>{tt("gelesen ✓")}</span>
+                            /* 04.09.2026 — `.wchip.green` de la maison, avec son
+                               pendant en thème sombre (couleur en dur retirée). */
+                            ? <span className="wchip green">{tt("gelesen ✓")}</span>
                             : <button className="linkbtn" onClick={() => an.alsGelesen(a.id)}>{tt("gelesen & verstanden ✓")}</button>)}
                     </div>
                     {/* ============================================================

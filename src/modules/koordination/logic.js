@@ -49,7 +49,19 @@ export const KOORD_ROLLEN = [
 // Bloc 26 (mission 48) : le catalogue porte les SEPT statuts de la mission
 // — offen, zugewiesen, in Bearbeitung (id historique in_arbeit), blockiert,
 // erledigt, geprüft, storniert. « verworfen » reste lisible (historique).
-export const TODO_STATUS = ["offen", "zugewiesen", "in_arbeit", "blockiert", "erledigt", "geprueft", "storniert", "verworfen"];
+// ------------------------------------------------------------
+//  04.09.2026 (20 h 00) · WILFRID — « ÇA DOIT ÊTRE PAREIL QUAND UNE AUFGABE
+//  EST DONNÉE : LE MÊME CYCLE DE SUIVI. » (extension de l'ordre de 19 h 55
+//  sur les Ziele.) Le cycle avait DEUX temps et il en manquait un troisième :
+//  le porteur disait « erledigt », le poseur pouvait clore (`geprueft`) — mais
+//  il n'avait AUCUN moyen de dire « ce n'est pas suffisant, voilà ce qui
+//  reste à faire ». Il ne lui restait que `offen` (« Wieder öffnen »), qui
+//  efface la Rückmeldung sans dire pourquoi ni quoi compléter.
+//  NEUVIÈME état : `unzureichend` — rendu au porteur AVEC la liste de ce qui
+//  manque. Ce n'est pas une fin : c'est une boucle, et elle compte comme
+//  OUVERTE (istOffen ci-dessous), jamais comme faite.
+// ------------------------------------------------------------
+export const TODO_STATUS = ["offen", "zugewiesen", "in_arbeit", "blockiert", "erledigt", "unzureichend", "geprueft", "storniert", "verworfen"];
 export const TODO_QUELLE = ["auto_vorschlag", "zugewiesen", "selbst"];
 export const TODO_PRIO   = ["info", "wichtig", "kritisch"];
 export const ORG_STATUS  = ["vorgeschlagen", "akzeptiert"];
@@ -61,6 +73,9 @@ export function statusInfo(status) {
     case "in_arbeit": return { farbe: "blau",   label: "in Bearbeitung" };
     case "blockiert": return { farbe: "rot",    label: "blockiert" };
     case "erledigt":  return { farbe: "gruen",  label: "erledigt" };
+    // 04.09.2026 (20 h 00) — ORANGE, comme tout ce qui attend encore un geste :
+    // la tâche est revenue chez son porteur avec ce qui reste à compléter.
+    case "unzureichend": return { farbe: "orange", label: "unzureichend" };
     case "geprueft":  return { farbe: "gruen",  label: "geprüft" };
     case "storniert": return { farbe: "grau",   label: "storniert" };
     case "verworfen": return { farbe: "grau",   label: "verworfen" };
@@ -90,7 +105,13 @@ export function prioInfo(prio) {
 
 // Bloc 26 : zugewiesen et blockiert sont AUSSI des tâches ouvertes —
 // elles trient en tête et deviennent überfällig comme les autres.
-const istOffen = (t) => t && ["offen", "zugewiesen", "in_arbeit", "blockiert"].includes(t.status);
+// 04.09.2026 (20 h 00) — `unzureichend` REJOINT LES OUVERTES. Une tâche rendue
+// à son porteur parce qu'il manque quelque chose n'est ni faite ni abandonnée :
+// elle attend un geste, elle trie en tête et elle redevient überfällig comme
+// les autres. L'oublier ici l'aurait fait disparaître des compteurs — le tort
+// exact que `geprueft` avait causé le 02.09 (« 12 Aufgaben · 0 offen · 0
+// erledigt »).
+const istOffen = (t) => t && ["offen", "zugewiesen", "in_arbeit", "blockiert", "unzureichend"].includes(t.status);
 
 // « Une Aufgabe geprueft ne compte ni comme ouverte ni comme faite » et
 // « Une Aufgabe ANNULEE est rangee dans le bac erledigt » (02.09.2026,
@@ -293,15 +314,92 @@ export function ueberwachung(todos, now = new Date()) {
 // ============================================================
 //  2) ZIELE — objectifs jour/semaine (« erreicht ? », Wortlaut 18.07)
 // ============================================================
-export const ZIEL_STATUS = ["offen", "erreicht", "verfehlt"];
+// ------------------------------------------------------------
+//  04.09.2026 (19 h 55) · WILFRID — LE ZIEL A MAINTENANT UN CYCLE, PAS UN
+//  VERDICT UNILATÉRAL. « Quand le Tagesziel est fixé, celui chez qui c'est
+//  fixé doit pouvoir faire une Rückmeldung comme quoi le Ziel est erledigt.
+//  Ensuite celui qui a fixé le Ziel doit pouvoir prüfen et complètement
+//  abschließen, ou dire que c'est insuffisant, avec les choses à compléter. »
+//
+//  CE QUI MANQUAIT. Trois états : offen → erreicht / verfehlt, et le Teamleiter
+//  tranchait SEUL, sans que l'Abteilung ait jamais pu dire « c'est fait ».
+//  L'écran de l'Abteilung (`MeineZiele`) était en lecture seule et le disait
+//  en toutes lettres. Résultat : le service travaillait, terminait, et devait
+//  espérer que quelqu'un le remarque.
+//
+//  CINQ ÉTATS, DEUX D'ENTRE EUX NEUFS, et une BOUCLE :
+//      offen ──(Abteilung)──▶ gemeldet ──(poseur)──▶ erreicht
+//                                │                    ▲
+//                                └▶ unzureichend ─────┘  (l'Abteilung complète
+//                                                          et remelde)
+//  `verfehlt` reste la porte du poseur depuis n'importe lequel des trois
+//  états ouverts — un objectif manqué se dit manqué, quoi qu'il se soit passé.
+//  Ni `gemeldet` ni `unzureichend` ne sont « atteints » : `zielFortschritt`
+//  les compte OUVERTS (voir plus bas), sinon une Rückmeldung non prüfée
+//  gonflerait toute seule le taux d'atteinte que la GF relit au trimestre.
+// ------------------------------------------------------------
+export const ZIEL_STATUS = ["offen", "gemeldet", "unzureichend", "erreicht", "verfehlt"];
+
+/** Les états que la porte de JUGEMENT (`zielStatus`) accepte comme cible.
+ *  `gemeldet` n'en est PAS : la Rückmeldung appartient à l'Abteilung et passe
+ *  par sa propre porte (`zielRueckmelden`), qui date le geste et nomme son
+ *  auteur. Un poseur qui poserait « gemeldet » lui-même signerait une
+ *  Rückmeldung à la place de quelqu'un d'autre. */
+export const ZIEL_URTEIL = ["offen", "unzureichend", "erreicht", "verfehlt"];
+
+/** Les états depuis lesquels une Rückmeldung est possible : l'objectif est
+ *  ouvert, ou revenu à compléter. Depuis `erreicht` il n'y a plus rien à
+ *  signaler ; depuis `gemeldet` la Rückmeldung est déjà là. */
+export const ZIEL_MELDBAR = ["offen", "unzureichend"];
 
 export function zielStatusInfo(status) {
   switch (status) {
     case "erreicht": return { farbe: "gruen", label: "erreicht", ic: "✓" };
     case "verfehlt": return { farbe: "rot",   label: "verfehlt", ic: "✗" };
+    // BLEU — l'actualité, la même couleur que le Tagesbericht : quelque chose
+    // vient d'arriver et attend un lecteur.
+    case "gemeldet": return { farbe: "blau",  label: "Rückmeldung: erledigt", ic: "📩" };
+    // ORANGE — ce qui attend encore un geste, comme partout ailleurs.
+    case "unzureichend": return { farbe: "orange", label: "unzureichend", ic: "↩" };
     case "offen":
     default:         return { farbe: "grau",  label: "offen",    ic: "○" };
   }
+}
+
+// ------------------------------------------------------------
+//  QUI MELDE, QUI PRÜFT — la règle PURE, écrite une fois, appliquée par la
+//  porte ET par l'écran (A1 : « écran ET réseau refusent la même chose »).
+//
+//  Le POSEUR est mémorisé sur le Ziel (`gesetztVon`, écrit à la pose). Les
+//  Ziele d'avant ce soir n'en portent pas : ils ont tous été posés depuis
+//  l'écran `ziele`, que seuls master, chefin et teamleiter possèdent, et le
+//  seul métier dont c'est le travail est le Teamleiter (« Der Teamleiter sorgt
+//  dafür, dass die Tages- und Wochenziele erreicht werden »). Le repli est
+//  donc `teamleiter` — et il est écrit ICI, une seule fois, pour que l'ancien
+//  Ziel ne devienne ni orphelin ni injugeable.
+// ------------------------------------------------------------
+export const ZIEL_POSEUR_STANDARD = "teamleiter";
+export function zielPoseur(z) {
+  return (z && clean(z.gesetztVon)) || ZIEL_POSEUR_STANDARD;
+}
+
+/** Ce rôle peut-il signaler CE Ziel comme erledigt ? — la rolle visée, ou
+ *  plus haut (chefin/master), jamais un service tiers. */
+export function darfZielMelden(z, rolle) {
+  const r = String(rolle || "");
+  if (!r || !z) return false;
+  if (KOORD_UEBER.includes(r)) return true;
+  return !!z.rolle && z.rolle === r;
+}
+
+/** Ce rôle peut-il PRÜFEN ce Ziel (abschließen / rendre / juger) ? — celui
+ *  qui l'a posé, ou plus haut. Le service visé ne se juge pas lui-même :
+ *  c'est le tort que la lecture seule protégeait, et il reste protégé. */
+export function darfZielPruefen(z, rolle) {
+  const r = String(rolle || "");
+  if (!r) return false;
+  if (KOORD_UEBER.includes(r)) return true;
+  return zielPoseur(z) === r;
 }
 
 export function zielFehler(z) {
@@ -325,10 +423,18 @@ export function zielFortschritt(ziele) {
   const l = ziele || [];
   const erreicht = l.filter((z) => z.status === "erreicht").length;
   const verfehlt = l.filter((z) => z.status === "verfehlt").length;
+  // 04.09.2026 (19 h 55) — `gemeldet` ET `unzureichend` RESTENT OUVERTS.
+  // Une Rückmeldung n'est pas un verdict : tant que le poseur n'a pas prüfé,
+  // rien n'est atteint. Les deux états neufs se comptent donc ici comme
+  // ouverts (c'est ce que fait déjà la formule « ni erreicht ni verfehlt »),
+  // et ils se comptent AUSSI à part : l'écran doit pouvoir dire « 2 attendent
+  // ta Prüfung » sans recompter la liste lui-même.
+  const gemeldet = l.filter((z) => z.status === "gemeldet").length;
+  const unzureichend = l.filter((z) => z.status === "unzureichend").length;
   const offen = l.filter((z) => z.status !== "erreicht" && z.status !== "verfehlt").length;
   const bewertet = erreicht + verfehlt;
   return {
-    gesamt: l.length, erreicht, verfehlt, offen,
+    gesamt: l.length, erreicht, verfehlt, offen, gemeldet, unzureichend,
     quote: bewertet > 0 ? Math.round((erreicht / bewertet) * 100) : null,
   };
 }
@@ -881,4 +987,54 @@ export function darfPruefungAufheben(todo, wer) {
   if (!r) return false;
   if (KOORD_UEBER.includes(r) || r === "teamleiter") return true;
   return !!(todo && todo.geprueftVon && todo.geprueftVon === r);
+}
+
+// ------------------------------------------------------------
+//  04.09.2026 (20 h 00) · WILFRID — LE MÊME CYCLE POUR UNE AUFGABE.
+//
+//  QUI A DONNÉ LA TÂCHE ? Le champ existe déjà et il porte un RÔLE :
+//  `zugewiesenVon` — c'est lui que `organisationVorgeschlagenNotif` adresse
+//  (`dispo:<zugewiesenVon>`) depuis le 18.07. On ne fabrique donc pas un
+//  second champ concurrent, qui divergerait du premier au premier correctif
+//  (la leçon de KOORD_ROLLEN et de la matrice). `gesetztVon` n'est qu'un
+//  RELAIS explicite, écrit quand un écran le nomme, et il passe devant.
+//
+//  Une tâche que l'on s'est donnée à soi-même (`quelle: "selbst"`) ou qu'un
+//  radar a proposée (`auto_vorschlag`) n'a PAS de poseur : personne ne
+//  l'attend, personne ne la prüft, et aucune cloche ne part. Une tâche
+//  DÉLÉGUÉE d'avant ce soir en a forcément un — l'écran qui délègue est celui
+//  du Teamleiter — d'où le repli, le même que pour les Ziele.
+// ------------------------------------------------------------
+export function aufgabePoseur(t) {
+  const x = t || {};
+  const explizit = clean(x.gesetztVon) || clean(x.zugewiesenVon);
+  if (explizit) return explizit;
+  return x.quelle === "zugewiesen" ? ZIEL_POSEUR_STANDARD : null;
+}
+
+/** Ce rôle peut-il signaler CETTE Aufgabe comme erledigt ? — l'Abteilung qui
+ *  la porte (`besitzerRolle`), ou plus haut. */
+export function darfAufgabeMelden(t, rolle) {
+  const r = String(rolle || "");
+  if (!r || !t) return false;
+  if (KOORD_UEBER.includes(r)) return true;
+  // Une tâche confiée à une PERSONNE et à personne d'autre (`besitzerId`
+  // seul — `todoFehler` l'autorise explicitement : « un destinataire NOMMÉ
+  // suffit, même sans rôle ») n'a pas d'Abteilung à protéger. La refuser ici
+  // aurait empêché son porteur de la déclarer faite : une garde qui ferme la
+  // porte au seul homme qu'elle devait servir.
+  if (!t.besitzerRolle) return true;
+  return t.besitzerRolle === r;
+}
+
+/** Ce rôle peut-il PRÜFEN cette Aufgabe (abschließen ou rendre à compléter) ?
+ *  — celui qui l'a donnée, ou plus haut. Le porteur ne signe pas sa propre
+ *  Endabnahme : c'est exactement ce que l'audit du 04.09 reprochait à
+ *  `TodoEcke.jsx:277` dans l'autre sens. */
+export function darfAufgabePruefen(t, rolle) {
+  const r = String(rolle || "");
+  if (!r) return false;
+  if (KOORD_UEBER.includes(r)) return true;
+  const p = aufgabePoseur(t);
+  return !!p && p === r;
 }

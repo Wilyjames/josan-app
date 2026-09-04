@@ -123,8 +123,13 @@ describe("n°336 · UNIT — le domaine ENTIER des libelles de koordination", ()
     for (const l of labels) expect(traduit(l), l).toHaveLength(5);
   });
 
-  it("③ `statusInfo` sur TOUT `TODO_STATUS` — les huit, pas un echantillon", () => {
-    expect(TODO_STATUS).toHaveLength(8);
+  // 04.09.2026 (20 h 00), WILFRID — « le meme cycle de suivi » pour une
+  // Aufgabe : `unzureichend` est le neuvieme statut. Le banc ne mesure pas un
+  // NOMBRE pour lui-meme, il refuse un ECHANTILLON : la longueur suit le
+  // catalogue, la regle (« chaque libelle traduit dans les cinq langues »),
+  // elle, ne bouge pas d'un pouce.
+  it("③ `statusInfo` sur TOUT `TODO_STATUS` — les neuf, pas un echantillon", () => {
+    expect(TODO_STATUS).toHaveLength(9);
     const labels = TODO_STATUS.map((s) => statusInfo(s).label);
     // les deux trous mesures : `in_arbeit` et `blockiert`
     expect(labels).toContain("in Bearbeitung");

@@ -494,7 +494,12 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
         <div className="sec-h"><span className="sec-n">€</span>
           <span className="sec-t">{tt("LOHN-MONAT — AUTOMATISCH")}</span>
           <span className="grow" />
-          <div style={{ padding: "0 12px", display: "flex", gap: 8, alignItems: "center" }}>
+          {/* 04.09.2026, ronde RESPONSIVE — LA BARRE DU LOHN-MONAT (choix du
+              mois + PDF/Excel/CSV/DATEV) etait un `display:flex` pose a la
+              main, SANS repli : a 390 px les quatre exports poussaient le
+              selecteur de mois hors du cadre. `.sec-act kf-lt-akt` la replie et
+              tient les cibles a 44 px — l'ecran que la sonde a9-r01 mesure. */}
+          <div className="sec-act kf-lt-akt">
             <div className="mp">
               <button onClick={() => setMk(monate[Math.max(0, mi - 1)])} disabled={mi <= 0}>‹</button>
               <span className="mp-l">{monthLabel(mk)}</span>
@@ -544,7 +549,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
               ============================================================ */}
           <div className="hint">ℹ {tt("Stunden gerundet angezeigt — der Lohn rechnet mit der exakten Dauer.")}</div>
           {lohnSperren.size > 0 &&
-            <div className="hint" style={{ color: "#C0392B", fontWeight: 600 }}>
+            <div className="hint rot">
               🔒 {tt("Lohn-Freigabe gesperrt (Dokumente fehlen/abgelaufen/nicht kontrolliert):")}{" "}
               {/* Bloc 9 : les motifs disent AUSSI « nicht kontrolliert / unklar /
                   ungültig » — même règle que le verrou de planification. */}
@@ -558,7 +563,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
               Bloc 13 finit sur « für Lohn freigegeben » ; tant qu'un cas du mois
               n'y est pas, la ligne le dit au lieu de laisser payer en silence. */}
           {offeneKlaerungen.length > 0 &&
-            <div className="hint" style={{ color: "#C0392B", fontWeight: 600 }}>
+            <div className="hint rot">
               ⚖ {tt("Lohn-Freigabe wartet auf Klärung:")}{" "}
               {offeneKlaerungen.map((f) => `${f.name} (${tt(f.status)})`).join(" · ")}
               {" — "}{tt("erst wenn der Fall für Lohn freigegeben ist, ist dieser Punkt bezahlbar.")}
@@ -893,8 +898,12 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
         <div className="sec-h"><span className="sec-n">📈</span>
           <span className="sec-t">{tt("MITARBEITER-VERLAUF")}</span>
           <span className="grow" />
-          <div style={{ padding: "0 12px", display: "flex", gap: 8, alignItems: "center" }}>
-            <select className="inp" value={name} onChange={(e) => setName(e.target.value)} style={{ maxWidth: 220 }}>
+          {/* 04.09.2026, ronde RESPONSIVE — la barre du Mitarbeiter-Verlauf
+              (choix du salarie + exports) etait un flex pose a la main : sous
+              390 px elle ecrasait le titre. `.sec-act kf-lt-akt` la replie
+              proprement, avec des cibles de 44 px. */}
+          <div className="sec-act kf-lt-akt">
+            <select className="inp w-text" value={name} onChange={(e) => setName(e.target.value)}>
               {namen.map((n) => <option key={n} value={n}>{n}</option>)}
             </select>
             <button className="btn" onClick={pdf} title={tt("Bloc 29: das Lohn-PDF auf DER Vorlage — eine Seite je Monat")}>{tt("PDF (Vorlage)")}</button>
@@ -1323,7 +1332,9 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
           <span className="sec-t">{tt("PAUSENREGELN")}</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Ab X Stunden Arbeit → Y Minuten Pause (wird von den Netto-Stunden abgezogen).")}</div>
-          <div className="tbl-wrap"><table className="tbl" style={{ maxWidth: 420 }}>
+          {/* ronde RESPONSIVE : `.tbl.schmal` remplace le maxWidth de 420 px —
+              une largeur nommee qui retombe a 100 % sous 620 px. */}
+          <div className="tbl-wrap"><table className="tbl schmal">
             <thead><tr><th className="r">{tt("ab Std.")}</th><th className="r">{tt("Pause (Min.)")}</th><th /></tr></thead>
             <tbody>{pausen.map((p, i) => (
               <tr key={i}>
@@ -1453,7 +1464,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
             <button className={seg === "konditionen" ? "on" : ""} onClick={() => setSeg("konditionen")}>{tt("Konditionen")}</button>
           </>}
         </div>
-        <input className="inp search" style={{ maxWidth: 220 }} value={suche}
+        <input className="inp search w-text" value={suche}
           placeholder={tt("Mitarbeiter suchen …")} onChange={(e) => setSuche(e.target.value)}
           title={tt("Gilt in allen Lohn-Bereichen: Monat, Verlauf, Nachweis/AZK, Büro, Abzüge")}/>
       </div>

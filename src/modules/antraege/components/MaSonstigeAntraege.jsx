@@ -157,9 +157,13 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
               <option value="">{tt("— egal —")}</option>
               {kollegen.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
             </select></label>}
-        <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Grund / Wunsch")}
+        {/* 04.09.2026, ronde RESPONSIVE — l'écran du Mitarbeiter est un écran
+            de TÉLÉPHONE : le motif et le document prennent la ligne entière.
+            La colonne se nomme (`.fbreit`, à côté de `.lbl` qui la met déjà en
+            forme), elle ne s'écrit plus en dur dans le JSX. */}
+        <label className="lbl fbreit">{tt("Grund / Wunsch")}
           <textarea className="inp ta" rows={2} value={f.grund} onChange={(e) => patch({ grund: e.target.value })} /></label>
-        <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Dokument (optional)")}
+        <label className="lbl fbreit">{tt("Dokument (optional)")}
           <input ref={fRef} type="file" accept="image/*,application/pdf" className="inp"
             onChange={async (e) => { const x = e.target.files && e.target.files[0]; if (!x) return;
               try { setDatei(await prepFile(x, 1400)); } catch (err) { toast && toast(tt(err.message), "err"); } }} />
@@ -169,7 +173,9 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
         <button className="btn-prim fp-einst-btn" disabled={!!fehler || nurLesen}
           title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
           onClick={() => { if (nurLesen) return; stellen(); }}>{tt("Antrag senden")}</button>
-        {fehler && <span className="fns" style={{ color: "var(--rot,#b3261e)" }}>{tt(fehler)}</span>}
+        {/* `.neg` est le rouge de la maison (styles.js) — la couleur ne
+            s'écrit plus en dur dans le JSX, et elle suit le thème sombre. */}
+        {fehler && <span className="fns neg">{tt(fehler)}</span>}
       </div>
     </div>
   );
@@ -221,7 +227,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
       {ansicht === "checkin" && <section className="sec">
         <div className="sec-h"><span className="sec-n">📍</span>
           <span className="sec-t">{tt("CHECK-IN — ICH BIN VOR ORT")}</span>
-          {onZurueck && <><span className="grow" /><button className="btn-ghost sm no-print" style={{ margin: "0 12px" }} onClick={onZurueck}>← {tt("Zurück")}</button></>}
+          {onZurueck && <span className="sec-act no-print"><button className="btn-ghost sm" onClick={onZurueck}>← {tt("Zurück")}</button></span>}
         </div>
         <div className="sec-b"><CheckinBlock me={me} week={week} sa={sa} toast={toast} nurLesen={nurLesen} /></div>
       </section>}
@@ -229,7 +235,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
       {ansicht === "tausch" && <section className="sec antrag-einzeln tausch">
         <div className="sec-h"><span className="sec-n">🔄</span>
           <span className="sec-t">{tt("SCHICHT-TAUSCH BEANTRAGEN")}</span>
-          {onZurueck && <><span className="grow" /><button className="btn-ghost sm no-print" style={{ margin: "0 12px" }} onClick={onZurueck}>← {tt("Zurück")}</button></>}
+          {onZurueck && <span className="sec-act no-print"><button className="btn-ghost sm" onClick={onZurueck}>← {tt("Zurück")}</button></span>}
         </div>
         <div className="sec-b"><div className="hint antrag-einzeln-hint">{tt("Nur Schicht-Tausch: Zuerst sagt dein Kollege zu, dann entscheidet die Einsatzleitung.")}</div>
           <AntragBlock me={me} mitarbeiter={mitarbeiter} sa={sa} toast={toast} fixTyp="tausch" week={week} nurLesen={nurLesen} /></div>
@@ -255,7 +261,13 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
                       <span className="kf-chip grau">{a.schichtRef.label}</span>}
                   </div>
                   {a.grund && <div className="kf-item-z"><span>{a.grund}</span></div>}
-                  <div className="kf-item-z" style={{ gap: 8, marginTop: 6 }}>
+                  {/* 04.09.2026, ronde RESPONSIVE — deux réponses OPPOSÉES au
+                      pouce : elles quittent `.kf-item-z` (une ligne de méta,
+                      resserrée à 8 px en dur) pour `.kf-lt-akt`, la rangée
+                      d'actions de la maison — 44 px, repli, et pleine largeur
+                      chacune sous 390 px, pour qu'un doigt ganté ne dise
+                      jamais oui à la place de non. */}
+                  <div className="kf-lt-akt">
                     <button className="bst-ok" disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => kollegeAntwort(a, "ja")}>
                       ✓ {tt("Ich tausche mit dir")}</button>
                     <button className="bst-nein solid" disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => kollegeAntwort(a, "nein")}>
@@ -268,7 +280,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
       {ansicht === "vorschuss" && <section className="sec antrag-einzeln vorschuss">
         <div className="sec-h"><span className="sec-n">💶</span>
           <span className="sec-t">{tt("VORSCHUSS BEANTRAGEN")}</span>
-          {onZurueck && <><span className="grow" /><button className="btn-ghost sm no-print" style={{ margin: "0 12px" }} onClick={onZurueck}>← {tt("Zurück")}</button></>}
+          {onZurueck && <span className="sec-act no-print"><button className="btn-ghost sm" onClick={onZurueck}>← {tt("Zurück")}</button></span>}
         </div>
         <div className="sec-b"><div className="hint antrag-einzeln-hint">{tt("Nur Vorschuss: Diese Anfrage geht an Lohnbuchhaltung und Geschäftsführung.")}</div>
           <AntragBlock me={me} mitarbeiter={mitarbeiter} sa={sa} toast={toast} fixTyp="vorschuss" nurLesen={nurLesen} /></div>

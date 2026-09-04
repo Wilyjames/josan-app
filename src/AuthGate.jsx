@@ -71,6 +71,11 @@ const CSS = `
   .jg-mobile-credit{display:block;margin-top:2px;padding:0;color:rgba(255,255,255,.55);font-size:var(--fs-xs);line-height:1.5;text-align:center}
   .jg-mobile-credit b{color:#D4BC85;font-weight:800}
   .jg-desktop-credit{display:none}
+  /* 04.09.2026 · ronde RESPONSIVE (coquille) — loi du pouce L2 : sur un
+     telephone, TOUT ce qu on touche sur cet ecran fait au moins 44 px.
+     Les onglets, le lien « Passwort vergessen » et le selecteur de langue
+     l avaient deja ; le champ et le bouton d envoi, non. */
+  .jg-inp,.jg-btn{min-height:44px}
 }
 @media(max-width:350px){
   .jg-wrap{padding-left:9px!important;padding-right:9px!important}

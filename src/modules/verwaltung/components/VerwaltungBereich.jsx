@@ -156,8 +156,10 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
         <div className="sec-h"><span className="sec-n">🗄️</span>
           <span className="sec-t">{tt("UNTERLAGENKASTEN — JE MITARBEITER")}</span>
           <span className="grow" />
-          <div style={{ padding: "0 12px" }}>
-            <select className="inp" value={maId} onChange={(e) => setMaId(e.target.value)}>
+          {/* ronde RESPONSIVE : `.sec-act kf-lt-akt` replie le choix du
+              Mitarbeiter sous le titre au lieu de le serrer a cote de lui. */}
+          <div className="sec-act kf-lt-akt">
+            <select className="inp w-text" value={maId} onChange={(e) => setMaId(e.target.value)}>
               {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
             </select>
           </div>
@@ -341,16 +343,22 @@ function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle = "", da
             </div>
           </div>
         )}
-        <div className="table-scroll" style={{ marginTop: 10 }}>
-          <table className="tbl"><thead><tr>
+        <div className="table-scroll ts-karten" style={{ marginTop: 10 }}>
+          {/* 04.09.2026, ronde RESPONSIVE — le registre des Dokumenttypen se
+              lit en CARTES sous 620 px (`tbl-karten` + `data-lbl`) : le nom du type
+              en titre, la categorie et la Pflicht sur leur ligne. La MATRICE
+              Mitarbeiter × Dokumenttypen juste au-dessus, elle, garde son
+              defilement horizontal — la sonde a9-r07 la mesure ainsi (ses
+              colonnes sont nombreuses et variables, une carte n'y peut rien). */}
+          <table className="tbl tbl-karten"><thead><tr>
             <th>{tt("Dokumenttyp")}</th><th>{tt("Kategorie")}</th>
             <th>{tt("Pflicht (sperrt alles)")}</th><th className="no-print" />
           </tr></thead><tbody>
             {vw.dokumentTypen.map((t) => (
               <tr key={t.id}>
-                <td className="b">{istMedizinisch(t.kategorie) ? "🔒 " : "📄 "}{t.name}</td>
-                <td><span className="kf-chip grau">{tt(kategorieLabel(t.kategorie))}</span></td>
-                <td>
+                <td className="b" data-lbl={tt("Dokumenttyp")}>{istMedizinisch(t.kategorie) ? "🔒 " : "📄 "}{t.name}</td>
+                <td data-lbl={tt("Kategorie")}><span className="kf-chip grau">{tt(kategorieLabel(t.kategorie))}</span></td>
+                <td data-lbl={tt("Pflicht (sperrt alles)")}>
                   <button className={"btn-ghost sm no-print" + (istVoraussetzungTyp(t) ? " fp-typ-on" : "")}
                     title={istVoraussetzungTyp(t) ? tt("Pflicht — Klick hebt auf") : tt("Klick macht dieses Dokument zur Pflicht")}
                     onClick={() => pflichtUmschalten(t)}>{istVoraussetzungTyp(t) ? "⚠ " + tt("Pflicht") : "·"}</button>
@@ -960,9 +968,11 @@ function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = 
 
         {/* ---------- n°73 : LE DOSSIER PRO MITARBEITER — d'abord ---------- */}
         <div className="ln-panel" style={{ marginTop: 10 }}>
-          <div className="ln-panel-t" style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          {/* ronde RESPONSIVE : le titre du dossier et le choix du Mitarbeiter
+              se replient l'un sous l'autre sous 390 px (`.kf-lt-akt`). */}
+          <div className="ln-panel-t kf-lt-akt">
             {tt("Urlaubs-Dossier je Mitarbeiter — Antrag, Formular, Entscheidung")}
-            <select className="inp no-print" style={{ maxWidth: 220 }} value={dossierMa}
+            <select className="inp w-text no-print" value={dossierMa}
               onChange={(e) => setDossierMa(e.target.value)}>
               {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
             </select>
@@ -1113,8 +1123,10 @@ function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = 
                             + gen.tage.map((t) => t.tag + " → " + t.statt).join(" · ")}>
                           −{gen.verdraengt} {tt("verdrängt")}</span>}</td>
                       <td className="r">{+k.uebertrag || 0}{(+k.uebertrag > 0) && <span className={"kf-chip " + (uebGueltig ? "gruen" : "rot")} style={{ marginLeft: 6 }}>{uebGueltig ? tt("gültig") : tt("verfallen")}</span>}</td>
-                      <td className="r b" title={restA.unbekannt ? tt("Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen") : ""}
-                        style={{ color: !restA.unbekannt && restA.wert < 0 ? "#A2332F" : undefined }}>
+                      {/* ronde RESPONSIVE : l'encre du reste negatif vient de
+                          `.tbl td.rot` (jeton du theme), plus d'un #A2332F. */}
+                      <td title={restA.unbekannt ? tt("Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen") : ""}
+                        className={"r b " + (!restA.unbekannt && restA.wert < 0 ? "rot" : "")}>
                         {restA.unbekannt ? "—" : restA.wert}</td>
                       <td>{uebertragVerfaelltAm(k.jahr || now.getFullYear()).split("-").reverse().join(".")}</td>
                       <td className="no-print"><button className="linkbtn" onClick={() => start(m)}>✎ {tt("bearbeiten")}</button></td>
@@ -1515,15 +1527,17 @@ function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
           <span className="sec-t">{tt("ZUGRIFFSPROTOKOLL")} ({vw.medizinischZugriffe.length})</span></div>
         <div className="sec-b">
           {!vw.medizinischZugriffe.length && <div className="hint">{tt("Noch kein protokollierter Zugriff.")}</div>}
-          <div className="table-scroll">
-            <table className="tbl">
+          <div className="table-scroll ts-karten">
+            {/* ronde RESPONSIVE : le protocole DSGVO est une liste de lecture
+                pure — en cartes sous 620 px, un acces = une carte datee. */}
+            <table className="tbl tbl-karten">
               <thead><tr><th>{tt("Zeitpunkt")}</th><th>{tt("Mitarbeiter")}</th><th>{tt("Zugriff durch")}</th></tr></thead>
               <tbody>
                 {vw.medizinischZugriffe.map((z) => (
                   <tr key={z.id}>
-                    <td>{new Date(z.ts).toLocaleString(activeLocale())}</td>
-                    <td>{medById.get(z.mitarbeiterId) || (z.mitarbeiterId + " · " + tt("nicht mehr vorhanden"))}</td>
-                    <td>{z.akteur}</td>
+                    <td data-lbl={tt("Zeitpunkt")}>{new Date(z.ts).toLocaleString(activeLocale())}</td>
+                    <td data-lbl={tt("Mitarbeiter")}>{medById.get(z.mitarbeiterId) || (z.mitarbeiterId + " · " + tt("nicht mehr vorhanden"))}</td>
+                    <td data-lbl={tt("Zugriff durch")}>{z.akteur}</td>
                   </tr>
                 ))}
               </tbody>
@@ -1664,7 +1678,7 @@ function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = false })
                     <tr key={a.id}>
                       <td className="b">🦺 {a.name}{unter && <span className="kf-chip orange" style={{ marginLeft: 6 }}>{tt("nachbestellen")}</span>}</td>
                       <td className="fns">{a.groesse || "—"}</td>
-                      <td className="r mono b" style={{ color: unter ? "#A2332F" : undefined }}>{a.bestand} {a.einheit}</td>
+                      <td className={"r mono b " + (unter ? "rot" : "")}>{a.bestand} {a.einheit}</td>
                       <td className="r mono">{a.mindest ?? "—"}</td>
                       <td className="no-print"><button className="linkbtn" onClick={() => setArtForm({ ...a, bestand: a.bestand, mindest: a.mindest ?? "" })}>✎</button> <button className="linkbtn" onClick={() => artLoeschen(a.id)}>🗑</button></td>
                     </tr>

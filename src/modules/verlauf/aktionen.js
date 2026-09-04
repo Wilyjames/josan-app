@@ -347,6 +347,19 @@ export const AKTION_LABEL = {
   ziel_geaendert: "Ziel geändert",
   ziel_geloescht: "Ziel gelöscht",
   ziel_status_geaendert: "Status des Ziels geändert",
+  // ------------------------------------------------------------
+  //  04.09.2026 (19 h 55) · WILFRID — LE CYCLE DE SUIVI D'UN ZIEL ET D'UNE
+  //  AUFGABE : « celui chez qui c'est fixé doit pouvoir faire une Rückmeldung
+  //  comme quoi le Ziel est erledigt ; ensuite celui qui a fixé le Ziel doit
+  //  pouvoir prüfen et complètement abschließen, ou dire que c'est insuffisant,
+  //  avec les choses à compléter » — puis, à 20 h 00 : « ça doit être pareil
+  //  quand une Aufgabe est donnée ».
+  //  Trois codes neufs, trois libellés : sans eux le balayage K-1676 rougit et
+  //  la ligne sortirait en allemand bricolé, hors tt().
+  // ------------------------------------------------------------
+  ziel_gemeldet: "Ziel als erledigt gemeldet",
+  ziel_unzureichend: "Ziel zurückgegeben — nachzubessern",
+  aufgabe_unzureichend: "Aufgabe zurückgegeben — nachzubessern",
   // 04.09.2026 — S83, 08:13 : « le refus est tracé au Verlauf ». App.jsx#go
   // écrit désormais une ligne quand une navigation est refusée à un profil
   // (le Teamleiter devant l'écran des droits d'écriture, par exemple) : un

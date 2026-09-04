@@ -326,7 +326,11 @@ export async function aufgabeLoeschenMitFrage(t, loeschen) {
 // ============================================================
 //  Carte d'une tâche
 // ============================================================
-function AufgabeKarte({ t, td, wer, toast }) {
+/** La carte d'une tâche, côté PORTEUR. Exportée depuis le 04.09 (20 h 00) pour
+ *  que le banc la RENDE : « la consigne de nachbesserung est sous les yeux du
+ *  porteur » est une promesse d'écran, elle se mesure à l'écran. Elle reçoit
+ *  déjà tout par props — rien à monter. */
+export function AufgabeKarte({ t, td, wer, toast }) {
   const [orgDeadline, setOrgDeadline] = useState(t.organisationDeadline ? isoDay(new Date(t.organisationDeadline)) : (t.deadline ? isoDay(new Date(t.deadline)) : ""));
   const [threadOpen, setThreadOpen] = useState(false);
   const st = statusInfo(t.status);
@@ -355,6 +359,14 @@ function AufgabeKarte({ t, td, wer, toast }) {
       </div>
       {t.beschreibung && <div className="kf-item-g">{t.beschreibung}</div>}
 
+      {/* 04.09.2026 (20 h 00) · WILFRID — « le même cycle de suivi » pour une
+          Aufgabe. La tâche est REVENUE : celui qui l'a donnée l'a jugée
+          insuffisante et a écrit ce qui manque. Sans cette ligne, le porteur
+          verrait sa tâche redevenue ouverte sans savoir pourquoi — le tort que
+          « Wieder öffnen » causait tout seul jusqu'à ce soir. */}
+      {t.status === "unzureichend" && t.nachbesserung &&
+        <div className="hint orange">↩ {tt("Nachzubessern")}: {t.nachbesserung}</div>}
+
       {/* Consigne explicite au profil destinataire (Wortlaut 18.07) */}
       {zugewiesen && !t.organisationStatus && (t.status === "offen" || t.status === "in_arbeit") &&
         <div className="hint" style={{ margin: "6px 0", borderLeft: "3px solid #B45A1B", background: "rgba(180,90,27,.08)" }}>
@@ -375,8 +387,15 @@ function AufgabeKarte({ t, td, wer, toast }) {
       <div className="kf-lt-akt no-print">
         {t.status !== "in_arbeit" && t.status !== "erledigt" &&
           <button className="btn-ghost sm" onClick={() => wrap(() => td.todoStatus({ id: t.id, status: "in_arbeit" }), "Aufgabe aktualisiert")}>▶ {tt("In Arbeit")}</button>}
+        {/* 04.09.2026 (20 h 00) — « ERLEDIGT » EST UNE RÜCKMELDUNG. Le geste ne
+            change pas de nom ni de place ; ce qui change, c'est qu'il PARLE :
+            la porte prévient désormais celui qui a donné la tâche, et le
+            `rolle` de la session lui dit qui rend compte (il refuse un service
+            tiers). Le toast le dit aussi, sinon le porteur croirait avoir
+            simplement coché une case. */}
         {t.status !== "erledigt" &&
-          <button className="btn-ghost sm" onClick={() => wrap(() => td.todoStatus({ id: t.id, status: "erledigt" }), "Aufgabe erledigt")}>✓ {tt("Erledigt")}</button>}
+          <button className="btn-ghost sm" onClick={() => wrap(() => td.todoStatus({ id: t.id, status: "erledigt", rolle: wer.rolle }),
+            t.zugewiesenVon || t.gesetztVon ? "Erledigt gemeldet — der Auftraggeber prüft" : "Aufgabe erledigt")}>✓ {tt("Erledigt")}</button>}
         {t.status === "erledigt" &&
           <button className="btn-ghost sm" onClick={() => wrap(() => td.todoStatus({ id: t.id, status: "offen" }), "Aufgabe aktualisiert")}>↺ {tt("Wieder öffnen")}</button>}
         {(zugewiesen || anzahlMsg > 0) &&
@@ -604,7 +623,7 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
           Abteilung, en lecture. Sans condition de rôle : chaque profil y voit
           les siens, et rien que les siens (`z.rolle === drole`). Le verdict
           reste au Teamleiter — ce bloc n'écrit rien. */}
-      <MeineZiele drole={drole} />
+      <MeineZiele drole={drole} toast={toast} />
       {/* Audit 23.07 : PRODUCTEUR de Berichte — chaque Abteilung remonte sa
           Lage à la Leitung (vue GF « Berichte » n'avait que le seed démo). */}
       <BerichtBox drole={drole} toast={toast} />

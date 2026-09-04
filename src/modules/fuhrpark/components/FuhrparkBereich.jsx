@@ -710,7 +710,11 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast }) {
             <button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button>
             <button className="btn-ghost sm" onClick={() => setEdit(null)}>{tt("Abbrechen")}</button></div>
         </div>}
-        <div className="table-scroll" style={{ maxHeight: 320, overflowY: "auto" }}><table className="tbl">
+        {/* 04.09.2026, ronde RESPONSIVE — la hauteur en px (320) redoublait
+            `.table-scroll` (62 vh au bureau, 70 vh sur telephone) et bornait
+            la fenetre de lecture PLUS court sur un ecran plus petit. La maison
+            borne deja ses tableaux : on lui laisse sa regle. */}
+        <div className="table-scroll"><table className="tbl">
           <thead><tr><th>{tt("Mitarbeiter")}</th><th>{tt("Nr.")}</th><th>{tt("Klasse")}</th><th>{tt("Gültig bis")}</th><th>{tt("Status")}</th><th>{tt("Auto")}</th><th className="no-print" /></tr></thead>
           <tbody>{liste.map((m) => {
             const f = (fp.fuehrerscheine || {})[m.id];
@@ -822,8 +826,12 @@ function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose }) {
           <LeseKnopf className="m-x" aria-label="Schließen" onClick={onClose}>{tt("×")}</LeseKnopf></div>
         <div className="modal-b">
           <div className="kf-lt-akt" style={{ flexWrap: "wrap", gap: 6 }}>
-            <select className="inp" style={{ maxWidth: 260 }} value={art} onChange={(e) => setArt(e.target.value)}>
-              {DOK_ARTEN.map(([k, l]) => <option key={k} value={k}>{tt(l)}</option>)}</select>
+            {/* 04.09.2026, ronde RESPONSIVE : 260 px reinventes dans le JSX —
+                la maison nomme ses largeurs en ch (`.inp.w-kurz` = 20 ch, R8),
+                et `select.inp{max-width:100%}` sous 1020 px les borne. */}
+            <label className="lbl">{tt("Art")}
+              <select className="inp w-kurz" value={art} onChange={(e) => setArt(e.target.value)}>
+                {DOK_ARTEN.map(([k, l]) => <option key={k} value={k}>{tt(l)}</option>)}</select></label>
             <button className="btn-prim fp-einst-btn" disabled={busy} onClick={() => fileRef.current && fileRef.current.click()}>
               📎 {busy ? tt("…") : tt("Dokument hochladen")}</button>
             <input ref={fileRef} type="file" accept="image/*,application/pdf" style={{ display: "none" }} onChange={upload} />
@@ -884,7 +892,7 @@ function ProtokollListe({ fp, toast, drole = "", schreibRechte = null, akteur = 
   return (
     <section className="sec">
       <div className="sec-h"><span className="sec-n">📝</span><span className="sec-t">{tt("ÜBERGABE / RÜCKGABE — PROTOKOLLE")} ({fp.protokolle.length})</span></div>
-      <div className="sec-b"><div className="table-scroll" style={{ maxHeight: 340, overflowY: "auto" }}><table className="tbl">
+      <div className="sec-b"><div className="table-scroll"><table className="tbl">
         <thead><tr><th>{tt("Datum")}</th><th>{tt("Fahrzeug")}</th><th>{tt("Art")}</th><th>{tt("Mitarbeiter")}</th><th className="r">km</th><th>{tt("Tank")}</th><th>{tt("Ort")}</th><th /><th className="no-print" /></tr></thead>
         <tbody>{liste.map((p) => (<tr key={p.id}>
           <td className="fns" style={{ whiteSpace: "nowrap" }}>{dateLabel(new Date(p.ts))}</td>
@@ -1200,18 +1208,24 @@ function WartungTab({ fp }) {
           <span className="sec-t">{tt("ALLE TÜV-TERMINE")} ({alle.length})</span></div>
         <div className="sec-b">
           {!alle.length && <div className="hint">{tt("Für kein Fahrzeug ist ein TÜV-Datum hinterlegt.")}</div>}
+          {/* 04.09.2026, ronde RESPONSIVE (loi L1/L3) — QUATRE COLONNES DE
+              LECTURE NE SE LISENT PAS EN GLISSANT DU DOIGT. Ce tableau ne
+              porte aucun champ ni aucun bouton : sous 620 px, `.tbl-karten`
+              le rend en CARTES (une ligne = une carte, chaque cellule sur sa
+              ligne avec son etiquette, tiree de `data-label`). Au bureau,
+              rien ne bouge — c'est le meme tableau. */}
           <div className="table-scroll">
-            <table className="tbl">
+            <table className="tbl tbl-karten">
               <thead><tr><th>{tt("Fahrzeug")}</th><th>{tt("Status")}</th><th>{tt("TÜV bis")}</th><th>{tt("Erinnerung")}</th></tr></thead>
               <tbody>
                 {alle.map((f) => {
                   const w = tuevWartungInfo(f.tuevBis, now);
                   return (
                     <tr key={f.id}>
-                      <td className="b">{f.typ === "bus" ? "🚐 " : "🚗 "}{f.kennzeichen}{f.name ? " · " + f.name : ""}</td>
-                      <td><span className={"kf-chip " + statusInfo(f.status).farbe}>{tt(statusInfo(f.status).label)}</span></td>
-                      <td>{tagLbl(f.tuevBis)}</td>
-                      <td>{w && <span className={"kf-chip " + w.farbe}>{w.stufe === "ok" ? "✓ " + tt("in Ordnung") : w.stufe === "abgelaufen" ? tt("abgelaufen") : `${w.tage} ${tt("Tage")}`}</span>}</td>
+                      <td className="b" data-label={tt("Fahrzeug")}>{f.typ === "bus" ? "🚐 " : "🚗 "}{f.kennzeichen}{f.name ? " · " + f.name : ""}</td>
+                      <td data-label={tt("Status")}><span className={"kf-chip " + statusInfo(f.status).farbe}>{tt(statusInfo(f.status).label)}</span></td>
+                      <td data-label={tt("TÜV bis")}>{tagLbl(f.tuevBis)}</td>
+                      <td data-label={tt("Erinnerung")}>{w && <span className={"kf-chip " + w.farbe}>{w.stufe === "ok" ? "✓ " + tt("in Ordnung") : w.stufe === "abgelaufen" ? tt("abgelaufen") : `${w.tage} ${tt("Tage")}`}</span>}</td>
                     </tr>
                   );
                 })}
@@ -1503,8 +1517,11 @@ function FahrtenTab({ fp, mitarbeiter, data }) {
               <button key={k} className={periode === k ? "on" : ""} onClick={() => setPeriode(k)}>{tt(l)}</button>
             ))}
           </div>
+          {/* 04.09.2026, ronde RESPONSIVE : 220 px reinventes — `.datum-feld
+              .inp` porte deja sa largeur nommee (12 ch + 44) et passe en
+              pleine largeur sous 560 px. */}
           {periode !== "alle" && (
-            <div className="kf-lt-form no-print" style={{ marginTop: 8, maxWidth: 220 }}>
+            <div className="kf-lt-form no-print" style={{ marginTop: 8 }}>
               <label className="lbl">{tt("Zeitraum-Anker (Datum)")}
                 <DatumFeld className="inp" value={anker} onChange={(e) => setAnker(e.target.value)} /></label>
             </div>
@@ -1527,19 +1544,23 @@ function FahrtenTab({ fp, mitarbeiter, data }) {
           </div>
           <div className="sec-b">
             {!fahrten.length && <div className="hint">{tt("Keine Fahrten in diesem Zeitraum.")}</div>}
+            {/* 04.09.2026, ronde RESPONSIVE — SIX COLONNES SUR 390 px. Ce
+                tableau se LIT (aucun champ, aucun bouton) : sous 620 px il
+                devient une liste de cartes par `.tbl-karten`, chaque fait
+                sur sa ligne avec son etiquette. */}
             {fahrten.length > 0 && (
               <div className="table-scroll">
-                <table className="tbl">
+                <table className="tbl tbl-karten">
                   <thead><tr><th>{tt("Datum")}</th><th>{tt("Mitarbeiter")}</th><th>{tt("Strecke / Zweck")}</th><th className="r">{tt("km")}</th><th className="r">{tt("Betrag")}</th><th>{tt("Quelle")}</th></tr></thead>
                   <tbody>
                     {fahrten.map((fa) => (
                       <tr key={fa.id}>
-                        <td>{tagLbl(fa.datumIso)}</td>
-                        <td className="b">{fa.name || "—"}</td>
-                        <td>{fa.von ? `${fa.von} → ${fa.nach || "—"}` : (fa.nach || fa.zweck || "—")}{fa.besonderheit ? <span className="kf-chip orange" style={{ marginLeft: 6 }}>{tt("Besondere Fahrt")}</span> : ""}</td>
-                        <td className="r">{fa.km != null ? String(Math.round(fa.km * 10) / 10).replace(".", ",") : "—"}</td>
-                        <td className="r">{fa.betrag != null && fa.betrag > 0 ? euro(fa.betrag) : "—"}</td>
-                        <td>{fa.quelle === "anfrage" ? <span className="kf-chip gruen">⛽ {tt("Anfrage")}</span> : <span className="kf-chip grau">🗓 {tt("Einsatzplan")}</span>}</td>
+                        <td data-label={tt("Datum")}>{tagLbl(fa.datumIso)}</td>
+                        <td className="b" data-label={tt("Mitarbeiter")}>{fa.name || "—"}</td>
+                        <td data-label={tt("Strecke / Zweck")}>{fa.von ? `${fa.von} → ${fa.nach || "—"}` : (fa.nach || fa.zweck || "—")}{fa.besonderheit ? <span className="kf-chip orange" style={{ marginLeft: 6 }}>{tt("Besondere Fahrt")}</span> : ""}</td>
+                        <td className="r" data-label={tt("km")}>{fa.km != null ? String(Math.round(fa.km * 10) / 10).replace(".", ",") : "—"}</td>
+                        <td className="r" data-label={tt("Betrag")}>{fa.betrag != null && fa.betrag > 0 ? euro(fa.betrag) : "—"}</td>
+                        <td data-label={tt("Quelle")}>{fa.quelle === "anfrage" ? <span className="kf-chip gruen">⛽ {tt("Anfrage")}</span> : <span className="kf-chip grau">🗓 {tt("Einsatzplan")}</span>}</td>
                       </tr>
                     ))}
                   </tbody>

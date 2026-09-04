@@ -3,6 +3,61 @@ export default {
   "fr": {
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
+    "Neue Mitteilung": "Nouveau message",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "Aktionen": "Actions",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "Menü": "Menu",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "unzureichend": "insuffisant",
+    "Rückmeldung: erledigt": "Retour : terminé",
+    "Erledigt melden": "Signaler comme terminé",
+    "Erledigt gemeldet": "Signalé comme terminé",
+    "Nachzubessern": "À compléter",
+    "wartet auf Prüfung": "en attente de vérification",
+    "Ziel als erledigt melden?": "Signaler l'objectif comme atteint ?",
+    "Die Leitung wird benachrichtigt und prüft das Ziel. Bis zur Prüfung bleibt es offen.": "La direction est prévenue et vérifie l'objectif. Il reste ouvert jusqu'à la vérification.",
+    "Was wurde erreicht?": "Qu'est-ce qui a été atteint ?",
+    "Ja, melden": "Oui, signaler",
+    "Rückmeldung gesendet — die Leitung prüft das Ziel": "Retour envoyé — la direction vérifie l'objectif",
+    "Die Ziele, die dir die Leitung für Tag und Woche gesetzt hat. Zum Lesen antippen; wenn ein Ziel erreicht ist, als erledigt melden — geprüft und abgeschlossen wird es von der Leitung.": "Les objectifs que la direction t'a fixés pour la journée et la semaine. Touche pour lire ; quand un objectif est atteint, signale-le comme terminé — la vérification et la clôture reviennent à la direction.",
+    "Ziel abschließen?": "Clore l'objectif ?",
+    "Das Ziel gilt danach als erreicht. Die Abteilung wird benachrichtigt.": "L'objectif sera ensuite considéré comme atteint. Le service en est informé.",
+    "Ja, abschließen": "Oui, clore",
+    "Unzureichend": "Insuffisant",
+    "Zurückgeben": "Renvoyer",
+    "Ziel zurückgeben?": "Renvoyer l'objectif ?",
+    "Die Abteilung erhält das Ziel zurück, zusammen mit dem, was noch fehlt.": "Le service reçoit l'objectif en retour, avec ce qui manque encore.",
+    "Was ist nachzubessern?": "Qu'y a-t-il à compléter ?",
+    "Was fehlt noch?": "Que manque-t-il encore ?",
+    "Ziel abgeschlossen": "Objectif clos",
+    "Ziel zurückgegeben — die Abteilung wurde benachrichtigt": "Objectif renvoyé — le service a été prévenu",
+    "Aufgabe zurückgeben?": "Renvoyer la tâche ?",
+    "Die Abteilung erhält die Aufgabe zurück, zusammen mit dem, was noch fehlt.": "Le service reçoit la tâche en retour, avec ce qui manque encore.",
+    "Abschließen (geprüft)": "Clore (vérifié)",
+    "Erledigt gemeldet — der Auftraggeber prüft": "Fin signalée — le donneur d'ordre vérifie",
+    "Ziel als erledigt gemeldet": "Objectif signalé comme atteint",
+    "Ziel zurückgegeben — nachzubessern": "Objectif renvoyé — à compléter",
+    "Aufgabe zurückgegeben — nachzubessern": "Tâche renvoyée — à compléter",
+    "Nur die betroffene Abteilung kann dieses Ziel melden": "Seul le service concerné peut signaler cet objectif",
+    "Rückmeldung liegt bereits vor — sie wartet auf Prüfung": "Le retour a déjà été fait — il attend la vérification",
+    "Dieses Ziel ist bereits bewertet": "Cet objectif est déjà jugé",
+    "Die Rückmeldung meldet die Abteilung selbst": "C'est le service lui-même qui fait le retour",
+    "Nur wer das Ziel gesetzt hat, kann es prüfen": "Seul celui qui a fixé l'objectif peut le vérifier",
+    "Ohne Angabe, was nachzubessern ist, geht das Ziel nicht zurück": "Sans dire ce qu'il y a à compléter, l'objectif n'est pas renvoyé",
+    "Nur die zuständige Abteilung kann diese Aufgabe melden": "Seul le service responsable peut signaler cette tâche",
+    "Nur wer die Aufgabe gegeben hat, kann sie prüfen": "Seul celui qui a donné la tâche peut la vérifier",
+    "Ohne Angabe, was nachzubessern ist, geht die Aufgabe nicht zurück": "Sans dire ce qu'il y a à compléter, la tâche n'est pas renvoyée",
+    "Rückmeldung zu einem Ziel": "Retour sur un objectif",
+    "Rückmeldung zu einer Aufgabe": "Retour sur une tâche",
+    "Ziel zurückgegeben — nachbessern": "Objectif renvoyé — à compléter",
+    "Aufgabe zurückgegeben — nachbessern": "Tâche renvoyée — à compléter",
+    "Aufgabe abgeschlossen": "Tâche close",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
     "Filter zurücksetzen": "Réinitialiser les filtres",
     "Filter setzen": "Poser le filtre",
     "alle Quellen": "toutes les sources",
@@ -6182,6 +6237,61 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "Neue Mitteilung": "New message",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "Aktionen": "Actions",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "Menü": "Menu",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "unzureichend": "insufficient",
+    "Rückmeldung: erledigt": "Reply: done",
+    "Erledigt melden": "Report as done",
+    "Erledigt gemeldet": "Reported as done",
+    "Nachzubessern": "To be completed",
+    "wartet auf Prüfung": "awaiting review",
+    "Ziel als erledigt melden?": "Report goal as done?",
+    "Die Leitung wird benachrichtigt und prüft das Ziel. Bis zur Prüfung bleibt es offen.": "Management is notified and will review the goal. It stays open until then.",
+    "Was wurde erreicht?": "What was achieved?",
+    "Ja, melden": "Yes, report",
+    "Rückmeldung gesendet — die Leitung prüft das Ziel": "Reply sent — management will review the goal",
+    "Die Ziele, die dir die Leitung für Tag und Woche gesetzt hat. Zum Lesen antippen; wenn ein Ziel erreicht ist, als erledigt melden — geprüft und abgeschlossen wird es von der Leitung.": "The goals management has set for you for the day and the week. Tap to read; once a goal is achieved, report it as done — reviewing and closing is up to management.",
+    "Ziel abschließen?": "Close the goal?",
+    "Das Ziel gilt danach als erreicht. Die Abteilung wird benachrichtigt.": "The goal then counts as achieved. The department is notified.",
+    "Ja, abschließen": "Yes, close",
+    "Unzureichend": "Insufficient",
+    "Zurückgeben": "Send back",
+    "Ziel zurückgeben?": "Send the goal back?",
+    "Die Abteilung erhält das Ziel zurück, zusammen mit dem, was noch fehlt.": "The department gets the goal back, together with what is still missing.",
+    "Was ist nachzubessern?": "What needs to be completed?",
+    "Was fehlt noch?": "What is still missing?",
+    "Ziel abgeschlossen": "Goal closed",
+    "Ziel zurückgegeben — die Abteilung wurde benachrichtigt": "Goal sent back — the department has been notified",
+    "Aufgabe zurückgeben?": "Send the task back?",
+    "Die Abteilung erhält die Aufgabe zurück, zusammen mit dem, was noch fehlt.": "The department gets the task back, together with what is still missing.",
+    "Abschließen (geprüft)": "Close (reviewed)",
+    "Erledigt gemeldet — der Auftraggeber prüft": "Reported as done — the requester will review",
+    "Ziel als erledigt gemeldet": "Goal reported as done",
+    "Ziel zurückgegeben — nachzubessern": "Goal sent back — to be completed",
+    "Aufgabe zurückgegeben — nachzubessern": "Task sent back — to be completed",
+    "Nur die betroffene Abteilung kann dieses Ziel melden": "Only the department concerned can report this goal",
+    "Rückmeldung liegt bereits vor — sie wartet auf Prüfung": "A reply is already in — it is awaiting review",
+    "Dieses Ziel ist bereits bewertet": "This goal has already been assessed",
+    "Die Rückmeldung meldet die Abteilung selbst": "The department makes that report itself",
+    "Nur wer das Ziel gesetzt hat, kann es prüfen": "Only whoever set the goal can review it",
+    "Ohne Angabe, was nachzubessern ist, geht das Ziel nicht zurück": "Without saying what needs completing, the goal is not sent back",
+    "Nur die zuständige Abteilung kann diese Aufgabe melden": "Only the responsible department can report this task",
+    "Nur wer die Aufgabe gegeben hat, kann sie prüfen": "Only whoever gave the task can review it",
+    "Ohne Angabe, was nachzubessern ist, geht die Aufgabe nicht zurück": "Without saying what needs completing, the task is not sent back",
+    "Rückmeldung zu einem Ziel": "Reply on a goal",
+    "Rückmeldung zu einer Aufgabe": "Reply on a task",
+    "Ziel zurückgegeben — nachbessern": "Goal sent back — please complete",
+    "Aufgabe zurückgegeben — nachbessern": "Task sent back — please complete",
+    "Aufgabe abgeschlossen": "Task closed",
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
     "Filter zurücksetzen": "Reset filters",
@@ -12367,6 +12477,61 @@ export default {
   "tr": {
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
+    "Neue Mitteilung": "Yeni bildirim",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "Aktionen": "İşlemler",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "Menü": "Menü",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "unzureichend": "yetersiz",
+    "Rückmeldung: erledigt": "Geri bildirim: tamamlandı",
+    "Erledigt melden": "Tamamlandı olarak bildir",
+    "Erledigt gemeldet": "Tamamlandı olarak bildirildi",
+    "Nachzubessern": "Tamamlanacaklar",
+    "wartet auf Prüfung": "kontrol bekliyor",
+    "Ziel als erledigt melden?": "Hedef tamamlandı olarak bildirilsin mi?",
+    "Die Leitung wird benachrichtigt und prüft das Ziel. Bis zur Prüfung bleibt es offen.": "Yönetim bilgilendirilir ve hedefi kontrol eder. Kontrole kadar açık kalır.",
+    "Was wurde erreicht?": "Ne başarıldı?",
+    "Ja, melden": "Evet, bildir",
+    "Rückmeldung gesendet — die Leitung prüft das Ziel": "Geri bildirim gönderildi — yönetim hedefi kontrol edecek",
+    "Die Ziele, die dir die Leitung für Tag und Woche gesetzt hat. Zum Lesen antippen; wenn ein Ziel erreicht ist, als erledigt melden — geprüft und abgeschlossen wird es von der Leitung.": "Yönetimin gün ve hafta için sana koyduğu hedefler. Okumak için dokun; bir hedefe ulaşıldığında tamamlandı olarak bildir — kontrol ve kapatma yönetime aittir.",
+    "Ziel abschließen?": "Hedef tamamlansın mı?",
+    "Das Ziel gilt danach als erreicht. Die Abteilung wird benachrichtigt.": "Hedef bundan sonra ulaşılmış sayılır. Bölüm bilgilendirilir.",
+    "Ja, abschließen": "Evet, tamamla",
+    "Unzureichend": "Yetersiz",
+    "Zurückgeben": "Geri gönder",
+    "Ziel zurückgeben?": "Hedef geri gönderilsin mi?",
+    "Die Abteilung erhält das Ziel zurück, zusammen mit dem, was noch fehlt.": "Bölüm hedefi, hâlâ eksik olanlarla birlikte geri alır.",
+    "Was ist nachzubessern?": "Neler tamamlanmalı?",
+    "Was fehlt noch?": "Daha ne eksik?",
+    "Ziel abgeschlossen": "Hedef tamamlandı",
+    "Ziel zurückgegeben — die Abteilung wurde benachrichtigt": "Hedef geri gönderildi — bölüm bilgilendirildi",
+    "Aufgabe zurückgeben?": "Görev geri gönderilsin mi?",
+    "Die Abteilung erhält die Aufgabe zurück, zusammen mit dem, was noch fehlt.": "Bölüm görevi, hâlâ eksik olanlarla birlikte geri alır.",
+    "Abschließen (geprüft)": "Tamamla (kontrol edildi)",
+    "Erledigt gemeldet — der Auftraggeber prüft": "Tamamlandı bildirildi — talep eden kontrol edecek",
+    "Ziel als erledigt gemeldet": "Hedef tamamlandı olarak bildirildi",
+    "Ziel zurückgegeben — nachzubessern": "Hedef geri gönderildi — tamamlanacak",
+    "Aufgabe zurückgegeben — nachzubessern": "Görev geri gönderildi — tamamlanacak",
+    "Nur die betroffene Abteilung kann dieses Ziel melden": "Bu hedefi yalnızca ilgili bölüm bildirebilir",
+    "Rückmeldung liegt bereits vor — sie wartet auf Prüfung": "Geri bildirim zaten yapıldı — kontrol bekliyor",
+    "Dieses Ziel ist bereits bewertet": "Bu hedef zaten değerlendirildi",
+    "Die Rückmeldung meldet die Abteilung selbst": "Geri bildirimi bölümün kendisi yapar",
+    "Nur wer das Ziel gesetzt hat, kann es prüfen": "Hedefi yalnızca onu koyan kontrol edebilir",
+    "Ohne Angabe, was nachzubessern ist, geht das Ziel nicht zurück": "Neyin tamamlanacağı belirtilmeden hedef geri gönderilmez",
+    "Nur die zuständige Abteilung kann diese Aufgabe melden": "Bu görevi yalnızca sorumlu bölüm bildirebilir",
+    "Nur wer die Aufgabe gegeben hat, kann sie prüfen": "Görevi yalnızca onu veren kontrol edebilir",
+    "Ohne Angabe, was nachzubessern ist, geht die Aufgabe nicht zurück": "Neyin tamamlanacağı belirtilmeden görev geri gönderilmez",
+    "Rückmeldung zu einem Ziel": "Bir hedefe dair geri bildirim",
+    "Rückmeldung zu einer Aufgabe": "Bir göreve dair geri bildirim",
+    "Ziel zurückgegeben — nachbessern": "Hedef geri gönderildi — tamamla",
+    "Aufgabe zurückgegeben — nachbessern": "Görev geri gönderildi — tamamla",
+    "Aufgabe abgeschlossen": "Görev tamamlandı",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
     "Filter zurücksetzen": "Filtreleri sıfırla",
     "Filter setzen": "Filtre uygula",
     "alle Quellen": "tüm kaynaklar",
@@ -18548,6 +18713,61 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "Neue Mitteilung": "Nowa wiadomość",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "Aktionen": "Akcje",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "Menü": "Menu",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "unzureichend": "niewystarczające",
+    "Rückmeldung: erledigt": "Odpowiedź: wykonane",
+    "Erledigt melden": "Zgłoś jako wykonane",
+    "Erledigt gemeldet": "Zgłoszono jako wykonane",
+    "Nachzubessern": "Do poprawy",
+    "wartet auf Prüfung": "czeka na sprawdzenie",
+    "Ziel als erledigt melden?": "Zgłosić cel jako wykonany?",
+    "Die Leitung wird benachrichtigt und prüft das Ziel. Bis zur Prüfung bleibt es offen.": "Kierownictwo zostanie powiadomione i sprawdzi cel. Do tego czasu pozostaje otwarty.",
+    "Was wurde erreicht?": "Co zostało osiągnięte?",
+    "Ja, melden": "Tak, zgłoś",
+    "Rückmeldung gesendet — die Leitung prüft das Ziel": "Odpowiedź wysłana — kierownictwo sprawdzi cel",
+    "Die Ziele, die dir die Leitung für Tag und Woche gesetzt hat. Zum Lesen antippen; wenn ein Ziel erreicht ist, als erledigt melden — geprüft und abgeschlossen wird es von der Leitung.": "Cele, które kierownictwo wyznaczyło ci na dzień i tydzień. Dotknij, aby przeczytać; gdy cel jest osiągnięty, zgłoś go jako wykonany — sprawdzenie i zamknięcie należy do kierownictwa.",
+    "Ziel abschließen?": "Zamknąć cel?",
+    "Das Ziel gilt danach als erreicht. Die Abteilung wird benachrichtigt.": "Cel zostanie następnie uznany za osiągnięty. Dział zostanie powiadomiony.",
+    "Ja, abschließen": "Tak, zamknij",
+    "Unzureichend": "Niewystarczające",
+    "Zurückgeben": "Odeślij",
+    "Ziel zurückgeben?": "Odesłać cel?",
+    "Die Abteilung erhält das Ziel zurück, zusammen mit dem, was noch fehlt.": "Dział otrzyma cel z powrotem wraz z tym, czego jeszcze brakuje.",
+    "Was ist nachzubessern?": "Co należy poprawić?",
+    "Was fehlt noch?": "Czego jeszcze brakuje?",
+    "Ziel abgeschlossen": "Cel zamknięty",
+    "Ziel zurückgegeben — die Abteilung wurde benachrichtigt": "Cel odesłany — dział został powiadomiony",
+    "Aufgabe zurückgeben?": "Odesłać zadanie?",
+    "Die Abteilung erhält die Aufgabe zurück, zusammen mit dem, was noch fehlt.": "Dział otrzyma zadanie z powrotem wraz z tym, czego jeszcze brakuje.",
+    "Abschließen (geprüft)": "Zamknij (sprawdzone)",
+    "Erledigt gemeldet — der Auftraggeber prüft": "Zgłoszono wykonanie — zlecający sprawdzi",
+    "Ziel als erledigt gemeldet": "Cel zgłoszony jako wykonany",
+    "Ziel zurückgegeben — nachzubessern": "Cel odesłany — do poprawy",
+    "Aufgabe zurückgegeben — nachzubessern": "Zadanie odesłane — do poprawy",
+    "Nur die betroffene Abteilung kann dieses Ziel melden": "Tylko właściwy dział może zgłosić ten cel",
+    "Rückmeldung liegt bereits vor — sie wartet auf Prüfung": "Odpowiedź już jest — czeka na sprawdzenie",
+    "Dieses Ziel ist bereits bewertet": "Ten cel został już oceniony",
+    "Die Rückmeldung meldet die Abteilung selbst": "Zgłoszenie robi sam dział",
+    "Nur wer das Ziel gesetzt hat, kann es prüfen": "Tylko ten, kto wyznaczył cel, może go sprawdzić",
+    "Ohne Angabe, was nachzubessern ist, geht das Ziel nicht zurück": "Bez wskazania, co poprawić, cel nie wraca",
+    "Nur die zuständige Abteilung kann diese Aufgabe melden": "Tylko odpowiedzialny dział może zgłosić to zadanie",
+    "Nur wer die Aufgabe gegeben hat, kann sie prüfen": "Tylko ten, kto zlecił zadanie, może je sprawdzić",
+    "Ohne Angabe, was nachzubessern ist, geht die Aufgabe nicht zurück": "Bez wskazania, co poprawić, zadanie nie wraca",
+    "Rückmeldung zu einem Ziel": "Odpowiedź dotycząca celu",
+    "Rückmeldung zu einer Aufgabe": "Odpowiedź dotycząca zadania",
+    "Ziel zurückgegeben — nachbessern": "Cel odesłany — popraw",
+    "Aufgabe zurückgegeben — nachbessern": "Zadanie odesłane — popraw",
+    "Aufgabe abgeschlossen": "Zadanie zamknięte",
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
     "Filter zurücksetzen": "Wyczyść filtry",
@@ -24732,6 +24952,61 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "Neue Mitteilung": "Mesaj nou",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "Aktionen": "Acțiuni",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "Menü": "Meniu",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "unzureichend": "insuficient",
+    "Rückmeldung: erledigt": "Răspuns: finalizat",
+    "Erledigt melden": "Raportează ca finalizat",
+    "Erledigt gemeldet": "Raportat ca finalizat",
+    "Nachzubessern": "De completat",
+    "wartet auf Prüfung": "așteaptă verificarea",
+    "Ziel als erledigt melden?": "Raportezi obiectivul ca finalizat?",
+    "Die Leitung wird benachrichtigt und prüft das Ziel. Bis zur Prüfung bleibt es offen.": "Conducerea este anunțată și verifică obiectivul. Până atunci rămâne deschis.",
+    "Was wurde erreicht?": "Ce s-a realizat?",
+    "Ja, melden": "Da, raportează",
+    "Rückmeldung gesendet — die Leitung prüft das Ziel": "Răspuns trimis — conducerea verifică obiectivul",
+    "Die Ziele, die dir die Leitung für Tag und Woche gesetzt hat. Zum Lesen antippen; wenn ein Ziel erreicht ist, als erledigt melden — geprüft und abgeschlossen wird es von der Leitung.": "Obiectivele pe care conducerea ți le-a fixat pentru zi și pentru săptămână. Atinge pentru a citi; când un obiectiv este atins, raportează-l ca finalizat — verificarea și închiderea revin conducerii.",
+    "Ziel abschließen?": "Închizi obiectivul?",
+    "Das Ziel gilt danach als erreicht. Die Abteilung wird benachrichtigt.": "Obiectivul va fi apoi considerat atins. Departamentul este anunțat.",
+    "Ja, abschließen": "Da, închide",
+    "Unzureichend": "Insuficient",
+    "Zurückgeben": "Trimite înapoi",
+    "Ziel zurückgeben?": "Trimiți obiectivul înapoi?",
+    "Die Abteilung erhält das Ziel zurück, zusammen mit dem, was noch fehlt.": "Departamentul primește obiectivul înapoi, împreună cu ce mai lipsește.",
+    "Was ist nachzubessern?": "Ce trebuie completat?",
+    "Was fehlt noch?": "Ce mai lipsește?",
+    "Ziel abgeschlossen": "Obiectiv închis",
+    "Ziel zurückgegeben — die Abteilung wurde benachrichtigt": "Obiectiv trimis înapoi — departamentul a fost anunțat",
+    "Aufgabe zurückgeben?": "Trimiți sarcina înapoi?",
+    "Die Abteilung erhält die Aufgabe zurück, zusammen mit dem, was noch fehlt.": "Departamentul primește sarcina înapoi, împreună cu ce mai lipsește.",
+    "Abschließen (geprüft)": "Închide (verificat)",
+    "Erledigt gemeldet — der Auftraggeber prüft": "Raportat ca finalizat — solicitantul verifică",
+    "Ziel als erledigt gemeldet": "Obiectiv raportat ca finalizat",
+    "Ziel zurückgegeben — nachzubessern": "Obiectiv trimis înapoi — de completat",
+    "Aufgabe zurückgegeben — nachzubessern": "Sarcină trimisă înapoi — de completat",
+    "Nur die betroffene Abteilung kann dieses Ziel melden": "Doar departamentul vizat poate raporta acest obiectiv",
+    "Rückmeldung liegt bereits vor — sie wartet auf Prüfung": "Răspunsul există deja — așteaptă verificarea",
+    "Dieses Ziel ist bereits bewertet": "Acest obiectiv a fost deja evaluat",
+    "Die Rückmeldung meldet die Abteilung selbst": "Raportarea o face departamentul însuși",
+    "Nur wer das Ziel gesetzt hat, kann es prüfen": "Doar cine a fixat obiectivul îl poate verifica",
+    "Ohne Angabe, was nachzubessern ist, geht das Ziel nicht zurück": "Fără a spune ce trebuie completat, obiectivul nu se trimite înapoi",
+    "Nur die zuständige Abteilung kann diese Aufgabe melden": "Doar departamentul responsabil poate raporta această sarcină",
+    "Nur wer die Aufgabe gegeben hat, kann sie prüfen": "Doar cine a dat sarcina o poate verifica",
+    "Ohne Angabe, was nachzubessern ist, geht die Aufgabe nicht zurück": "Fără a spune ce trebuie completat, sarcina nu se trimite înapoi",
+    "Rückmeldung zu einem Ziel": "Răspuns privind un obiectiv",
+    "Rückmeldung zu einer Aufgabe": "Răspuns privind o sarcină",
+    "Ziel zurückgegeben — nachbessern": "Obiectiv trimis înapoi — completează",
+    "Aufgabe zurückgegeben — nachbessern": "Sarcină trimisă înapoi — completează",
+    "Aufgabe abgeschlossen": "Sarcină închisă",
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
     "Filter zurücksetzen": "Resetează filtrele",

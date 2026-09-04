@@ -147,3 +147,10 @@ SEC → reset final → campagne close.
   les migrations du dépôt dans l'ordre pour en déduire la promesse —
   la même mécanique s'étend aux GRANTs et aux policies)
 - le registre KONSTATE et la série n<NNN> qui ne repart jamais de zéro
+
+---
+
+Passage 1 (mesures 1-2, la base seule) joué le 04.09.2026 sur 58
+migrations, voir docs/AUTOPILOT/V10/DOSSIERS/MIGRATIONS-ENDPRUEFUNG-2026-09-04.md
+— 58/58 appliquées, 28 écarts nommés (14 critiques). Les mesures 3, 4 et
+5 restent entières ; la phase n'est PAS SEC.

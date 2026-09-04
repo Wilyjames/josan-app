@@ -21,7 +21,7 @@ import { slug, clean, gleicherName } from "../../lib/format.js";
 import { maByName } from "../../lib/lohn.js";
 // 04.09.2026 — ronde ABC : le droit d'écrire sur un fil de chantier depuis la
 // Disposition (S61) vient de la MATRICE, jamais d'une liste recopiée ici.
-import { SCHREIB_BEREICHE, darfSchreiben } from "../../lib/roles.js";
+import { SCHREIB_BEREICHE, darfSchreiben, schreibRollen } from "../../lib/roles.js";
 
 // ------------------------------------------------------------
 //  Identités de conversation (stables, sûres pour clé KV / topic broadcast)
@@ -254,6 +254,46 @@ export function darfDispoChatSchreiben(drole, schreibRechte) {
   if (!drole) return false;
   if (SCHREIB_BEREICHE.chat) return darfSchreiben("chat", drole, schreibRechte);
   return DISPO_CHAT_BEREICHE.some((b) => darfSchreiben(b, drole, schreibRechte));
+}
+
+// ------------------------------------------------------------
+//  04.09.2026 (20 h 05) — WILFRID : « LES PROFILS NE REÇOIVENT PAS DE
+//  NOTIFICATIONS CENTRALES QUAND ILS REÇOIVENT LES MESSAGES. »
+//
+//  LE FAIT MESURÉ. `dispoSenden` prévient l'équipe planifiée (typ
+//  `chat_dispo`) ; `senden` — le message que le chantier écrit AU BUREAU — ne
+//  prévenait PERSONNE. Un homme posait « la Zufahrt est fermée, on fait
+//  quoi ? » sur le fil, et aucune cloche ne sonnait chez l'einsatzleiter, le
+//  material ou la Teamleitung : la réponse dépendait de qui, par hasard,
+//  rouvrait l'écran des Mitteilungen. C'est la famille du DÉCLENCHEUR
+//  MANQUANT, prise du seul côté qui n'avait jamais été branché.
+//
+//  QUI EST PRÉVENU — LA MESURE, PAS UN ARBITRAGE. Exactement ceux qui ont le
+//  droit d'ÉCRIRE sur ce fil (`darfDispoChatSchreiben`, donc la matrice), plus
+//  la TEAMLEITUNG que l'ordre du 04.09 nomme. Prévenir quelqu'un qui ne peut
+//  pas répondre, ce serait lui demander de lire sans lui donner la porte ; et
+//  le jour où la Geschäftsführung ferme le droit à un profil, sa cloche se
+//  tait le même jour, sans toucher au code.
+// ------------------------------------------------------------
+/** Les profils Dispo qu'un message de fil de chantier doit atteindre.
+ *  `ohne` (un drole) est retiré : l'émetteur ne se prévient jamais lui-même. */
+export function dispoChatRollen(schreibRechte, ohne = null) {
+  const raus = clean(ohne);
+  const set = new Set();
+  const bereiche = SCHREIB_BEREICHE.chat ? ["chat"] : DISPO_CHAT_BEREICHE;
+  for (const b of bereiche) for (const r of schreibRollen(b, schreibRechte)) if (r) set.add(r);
+  // L'ordre du 04.09 nomme la Teamleitung à part : elle escalade, donc elle
+  // entend le chantier même si une surcharge lui retirait l'écriture.
+  set.add("teamleiter");
+  return [...set].filter((r) => r !== raus).sort();
+}
+
+/** VRAI quand ce fil est celui d'un CHANTIER (groupe) et non un fil PRIVÉ.
+ *  Un mot entre deux collègues (`d_…`) ne concerne pas le bureau : le faire
+ *  sonner chez la Disposition transformerait une messagerie privée en écoute. */
+export function istBaustellenFaden(konvId) {
+  const s = String(konvId || "");
+  return !!s && !s.startsWith("d_");
 }
 
 // ------------------------------------------------------------

@@ -38,7 +38,7 @@ export default function DokumentWaehler({
 
   return (
     <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && onSchliessen && onSchliessen()}>
-      <div className="modal" style={{ maxWidth: 760 }}>
+      <div className="modal mittel">
         <div className="modal-h">
           <span className="antrag-ic" style={{ background: "#2C6BED" }}>🗄</span>
           <b>{titel || tt("Aus dem Datencenter wählen")}</b>
@@ -55,7 +55,7 @@ export default function DokumentWaehler({
               placeholder={tt("Suchen: Name, Zuordnung, Person …")} />
             {/* Le filtre reste disponible même quand une catégorie est imposée :
                 on peut élargir si le document cherché a été re-classé. */}
-            <select className="inp" style={{ maxWidth: 220 }} value={kat || ""}
+            <select className="inp w-kurz" value={kat || ""}
               onChange={(e) => setKat(e.target.value || null)}>
               <option value="">{tt("Alle Kategorien")}</option>
               {KATEGORIEN.map((k) => <option key={k.id} value={k.id}>{k.ic} {tt(k.label)}</option>)}
@@ -68,20 +68,22 @@ export default function DokumentWaehler({
               {tt("Kein passendes Dokument im Datencenter.")}</div>}
 
           {!!liste.length &&
-            <div className="table-scroll" style={{ marginTop: 10, maxHeight: "50vh" }}>
+            <div className="table-scroll tbl-karten" style={{ marginTop: 10, maxHeight: "50vh" }}>
               <table className="tbl"><thead><tr>
                 <th>{tt("Kategorie")}</th><th>{tt("Dokument")}</th><th>{tt("Zuordnung")}</th>
                 <th>{tt("Datum")}</th><th />
               </tr></thead><tbody>
                 {liste.map((d) => (
                   <tr key={d.id}>
-                    <td><span className="wchip">{katMeta(d.kategorie).ic} {tt(katMeta(d.kategorie).label)}</span></td>
-                    <td className="b">{d.name}</td>
-                    <td>{d.bezug || "—"}</td>
-                    <td>{datumLabel(d.datum)}</td>
-                    <td className="no-print">
-                      <button className="btn-mini green" onClick={() => onWaehlen && onWaehlen(d)}>
-                        ✓ {tt("Übernehmen")}</button>
+                    <td data-l={tt("Kategorie")}><span className="wchip">{katMeta(d.kategorie).ic} {tt(katMeta(d.kategorie).label)}</span></td>
+                    <td className="b" data-l={tt("Dokument")}>{d.name}</td>
+                    <td data-l={tt("Zuordnung")}>{d.bezug || "—"}</td>
+                    <td data-l={tt("Datum")}>{datumLabel(d.datum)}</td>
+                    <td className="no-print" data-l={tt("Aktionen")}>
+                      <div className="kf-lt-akt">
+                        <button className="btn-mini green" onClick={() => onWaehlen && onWaehlen(d)}>
+                          ✓ {tt("Übernehmen")}</button>
+                      </div>
                     </td>
                   </tr>
                 ))}

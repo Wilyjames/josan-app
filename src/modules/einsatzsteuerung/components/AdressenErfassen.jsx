@@ -111,8 +111,12 @@ export default function AdressenErfassen({ mitarbeiter, baustellen, tt,
         </div>
       )}
 
+      {/* 04.09.2026, ronde RESPONSIVE — 320 px de hauteur en dur dans le JSX ne
+          connaissent pas l'écran d'un téléphone : la lucarne devient la liste
+          de la maison (`.kf-liste`, min(60vh,560px)) et `.adr-liste` lui donne
+          sa ligne entière. */}
       {ohneMa.length > 0 && (
-        <div style={{ flexBasis: "100%", maxHeight: 320, overflowY: "auto" }}>
+        <div className="kf-liste adr-liste">
           <div className="fns" style={{ color: "#3C6598", fontWeight: 700 }}>
             {`${tt("Mitarbeiter ohne Startadresse")} (${ohneMa.length})`}
           </div>

@@ -173,22 +173,40 @@ describe("CHAT · ABC ③ — la Disposition écrit sur le fil", () => {
     expect(e.details.zeichen).toBeGreaterThan(0);
   });
 
-  it("LA CLOCHE part à l'équipe, une fois par personne — et elle REMPLACE", async () => {
+  // ------------------------------------------------------------
+  //  04.09.2026 (20 h 05) — CE BANC A ÉTÉ RÉÉCRIT, ET IL FAUT DIRE POURQUOI.
+  //
+  //  Il tenait deux affirmations qui ne sont plus la règle de la maison :
+  //   · `typ:'chat_dispo'`, `titel:"Neue Nachricht von der Disposition"` — le
+  //     payload était écrit à la main dans `dispoSenden`, en
+  //     `prioritaet:'normal'` (un niveau qui n'existe pas : `istOffen` le
+  //     lisait « ne bloque jamais », donc AUCUN badge ne bougeait). C'est
+  //     exactement ce que Wilfrid a mesuré à l'écran le 04.09 à 20 h 05.
+  //   · « un avis par fil, pas dix » — l'id était (fil × personne), donc le
+  //     second message ÉCRASAIT le premier, y compris quand personne ne
+  //     l'avait lu. L'ordre du 04.09 tranche l'inverse : un message = une
+  //     cloche, l'id est (message × personne). Ce qui ne doit pas doubler,
+  //     c'est le MÊME message — et le rejeu (même `sendeSchluessel`, donc même
+  //     id de message) est vérifié plus bas.
+  // ------------------------------------------------------------
+  it("LA CLOCHE part à l'équipe ET au bureau, une fois par personne", async () => {
     const konvId = wochenFaeden(WOCHE)[0].id;
     await schreibe(konvId);
     const boite = (await notificationsRepository.list({ art: "ma", id: "daniel-hebinger" }))
-      .filter((n) => n.typ === "chat_dispo");
+      .filter((n) => n.typ === "chat_nachricht");
     expect(boite).toHaveLength(1);
-    expect(boite[0].titel).toBe("Neue Nachricht von der Disposition");
+    expect(boite[0].titel).toBe("Neue Nachricht: Musterstraße 1");
+    expect(boite[0].prioritaet, "sinon aucun badge ne bouge").toBe("wichtig");
     expect(boite[0].ziel).toEqual({ tab: "chat" });
     expect((await notificationsRepository.list({ art: "ma", id: "erika-bauer" }))
-      .filter((n) => n.typ === "chat_dispo")).toHaveLength(1);
-    // Un second message ne fabrique pas un second avis : même id de cible.
-    await chatRepository.dispoSenden(konvId, { text: "Nachtrag: Schlüssel beim Polier.",
-      vonId: "sabine", vonName: "Sabine Einsatz", baustelle: "Musterstraße 1" },
-      { drole: "einsatzleiter", empfaenger: [{ id: "daniel-hebinger" }] });
-    expect((await notificationsRepository.list({ art: "ma", id: "daniel-hebinger" }))
-      .filter((n) => n.typ === "chat_dispo"), "un avis par fil, pas dix").toHaveLength(1);
+      .filter((n) => n.typ === "chat_nachricht")).toHaveLength(1);
+    // …et les AUTRES profils du bureau l'apprennent aussi — jamais l'émetteur.
+    const teamleitung = (await notificationsRepository.list({ art: "dispo", drole: "teamleiter" }))
+      .filter((n) => n.typ === "chat_nachricht");
+    expect(teamleitung).toHaveLength(1);
+    expect(teamleitung[0].ziel).toEqual({ view: "msgs", konvId });
+    expect((await notificationsRepository.list({ art: "dispo", drole: "einsatzleiter" }))
+      .filter((n) => n.typ === "chat_nachricht"), "jamais à l'émetteur").toHaveLength(0);
   });
 
   it("UN MESSAGE VIDE ne part pas, et n'invente pas de cloche", async () => {

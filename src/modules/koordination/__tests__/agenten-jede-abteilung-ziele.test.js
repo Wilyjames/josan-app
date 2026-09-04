@@ -292,14 +292,18 @@ describe("⑤ MeineZiele — le profil lit SES objectifs", () => {
     expect(html.split('class="kf-item klickbar"').length - 1).toBe(2);
   });
 
-  it("AUCUN bouton d'écriture : le verdict reste à la Teamleitung", () => {
+  it("AUCUNE porte de VERDICT : juger reste à celui qui a posé le Ziel", () => {
     const html = rendere("verwaltung");
-    // Aucune des trois portes d'écriture du module n'est appelée ici.
+    // 04.09.2026 (19 h 55), Wilfrid — l'Abteilung peut désormais faire sa
+    // RÜCKMELDUNG (« le Ziel est erledigt »), et c'est le seul geste qu'elle
+    // porte : `zielRueckmelden`, une porte qui ne sait poser qu'un état et le
+    // refuse à un service tiers. Les TROIS portes du verdict et de la vie du
+    // Ziel — juger, effacer, reformuler — restent hors de cet écran, et c'est
+    // exactement ce que ce test garde depuis 16 h 35.
     for (const pforte of ["zielStatus", "zielLoeschen", "zielSpeichern"]) {
-      expect(MEINEZIELE, `MeineZiele appelle ${pforte} — le statut n'est pas à l'Abteilung`)
+      expect(MEINEZIELE, `MeineZiele appelle ${pforte} — le verdict n'est pas à l'Abteilung`)
         .not.toContain(pforte + "(");
     }
-    // Un seul bouton dans la tuile, et c'est « Lesen ».
     expect(html).toContain("Lesen");
     expect(html).not.toContain("Löschen");
   });
@@ -373,8 +377,13 @@ describe("⑥ Le bloc est MONTÉ dans le cockpit de chaque Abteilung", () => {
 
   it("`MeineZiele` est monté dans TodoEcke SANS condition de rôle", () => {
     expect(TODOECKE).toMatch(/import MeineZiele from "\.\.\/\.\.\/koordination\/components\/MeineZiele\.jsx";/);
+    // 04.09.2026 (19 h 55), Wilfrid — « celui chez qui c'est fixé doit pouvoir
+    // faire une Rückmeldung comme quoi le Ziel est erledigt » : le bloc porte
+    // désormais un geste d'écriture, donc il reçoit le `toast` du coin todo —
+    // sans lui, une Rückmeldung refusée par la porte échouerait en silence.
+    // Le montage reste SANS condition de rôle, et c'est cela que ce banc garde.
     expect(TODOECKE, "le bloc des Ziele n'est monté nulle part")
-      .toMatch(/<MeineZiele drole=\{drole\} \/>/);
+      .toMatch(/<MeineZiele drole=\{drole\} toast=\{toast\} \/>/);
     const i = TODOECKE.indexOf("<MeineZiele");
     const zeile = TODOECKE.slice(TODOECKE.lastIndexOf("\n", i), TODOECKE.indexOf("\n", i));
     expect(zeile, "une garde de rôle priverait une Abteilung de ses propres Ziele")

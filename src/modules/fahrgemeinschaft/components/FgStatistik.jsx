@@ -200,7 +200,7 @@ export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [],
                   </select></label>
                 <div className="fakt">
                   <button className="btn-ghost sm" onClick={() => setForm(null)}>{tt("Abbrechen")}</button>
-                  <button className="btn-prim" style={{ width: "auto" }} onClick={speichern}>{tt("Speichern")}</button>
+                  <button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button>
                 </div>
               </div>}
         </div>

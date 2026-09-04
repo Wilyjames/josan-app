@@ -43,19 +43,24 @@ function Familie({ icon, titel, zeilen, mitQuelle, nurAktuelle }) {
         <span className="sec-t">{titel} ({sichtbar.length})</span></div>
       <div className="sec-b">
         {!sichtbar.length && <div className="hint">{tt("Niemand — zurzeit keine Einträge.")}</div>}
-        {!!sichtbar.length && <div className="table-scroll">
-          <table className="tbl">
+        {/* 04.09.2026, ronde RESPONSIVE — CINQ COLONNES NE TIENNENT PAS DANS
+            390 px. Le cadre garde `.table-scroll` (loi L3, et les sondes lisent
+            `.table-scroll table`) et prend en plus la forme carte : sous 620 px
+            chaque `<tr>` devient une carte, le nom en titre, chaque cellule
+            rendant son en-tête par `data-lbl`. Rien ne défile plus de côté. */}
+        {!!sichtbar.length && <div className="table-scroll ts-karten">
+          <table className="tbl tbl-karten">
             <thead><tr><th>{tt("Mitarbeiter")}</th><th>{tt("von")}</th><th>{tt("bis")}</th>
               {mitQuelle ? <th className="abw-md">{tt("Quelle")}</th> : <th className="r">{tt("Tage")}</th>}
               <th className="c">{tt("Status")}</th></tr></thead>
             <tbody>{sichtbar.map((z, i) => (
               <tr key={z.antragId || z.name + z.von + i}>
-                <td className="b">{z.name}</td>
-                <td className="tnum">{tagLabel(z.von)}</td>
-                <td className="tnum">{tagLabel(z.bis)}</td>
-                {mitQuelle ? <td className="abw-quelle abw-md">{tt(z.quelle)}</td>
-                  : <td className="r tnum">{z.tage}</td>}
-                <td className="c"><StatusPille status={z.status} /></td>
+                <td className="b" data-lbl={tt("Mitarbeiter")}>{z.name}</td>
+                <td className="tnum" data-lbl={tt("von")}>{tagLabel(z.von)}</td>
+                <td className="tnum" data-lbl={tt("bis")}>{tagLabel(z.bis)}</td>
+                {mitQuelle ? <td className="abw-quelle abw-md" data-lbl={tt("Quelle")}>{tt(z.quelle)}</td>
+                  : <td className="r tnum" data-lbl={tt("Tage")}>{z.tage}</td>}
+                <td className="c" data-lbl={tt("Status")}><StatusPille status={z.status} /></td>
               </tr>))}</tbody>
           </table>
         </div>}
@@ -203,17 +208,29 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
                     `<label>` (styles.js:3517 en attend un) : le placeholder
                     faisait l'étiquette et disparaissait à la première frappe.
                     Un motif de refus se raconte : textarea, trois lignes. */}
+                {/* 04.09.2026, ronde RESPONSIVE — `.fgrid` est une grille
+                    `auto-fit minmax(155px,1fr)` : à 390 px elle offrait DEUX
+                    colonnes, le motif se serrait dans 155 px et les deux
+                    décisions OPPOSÉES se touchaient à côté de lui. Les boutons
+                    entrent dans `.fakt`, la rangée d'actions de la maison, qui
+                    les étale à 44 px chacun sous 640 px. Le motif, lui, prend
+                    sa ligne par la feuille (`.fgrid>.lbl:has(textarea.inp.ta)`)
+                    et NON par une classe de plus : le banc
+                    agenten-bauD-einsatzfreigabe-fragt-vorher lit `class="lbl"`
+                    mot pour mot, et une étiquette visible est une loi. */}
                 <label className="lbl">{tt("Grund (bei Ablehnung Pflicht)")}
                   <textarea className="inp ta" rows={3} placeholder={tt("Warum bleibt die Schicht stehen? …")}
                     value={grund[f.antragId] || ""}
                     onChange={(e) => setGrund((g) => ({ ...g, [f.antragId]: e.target.value }))} /></label>
-                <button className="bst-ok" disabled={busy === f.antragId}
-                  onClick={() => entscheiden(f, "freigegeben")}>
-                  {tt("✓ Freigeben — er geht aus der Schicht")}</button>
-                <button className="bst-nein" disabled={busy === f.antragId || !(grund[f.antragId] || "").trim()}
-                  title={!(grund[f.antragId] || "").trim() ? tt("Grund angeben") : undefined}
-                  onClick={() => entscheiden(f, "abgelehnt")}>
-                  {tt("✕ Ablehnen — Schicht bleibt")}</button>
+                <div className="fakt">
+                  <button className="bst-ok" disabled={busy === f.antragId}
+                    onClick={() => entscheiden(f, "freigegeben")}>
+                    {tt("✓ Freigeben — er geht aus der Schicht")}</button>
+                  <button className="bst-nein" disabled={busy === f.antragId || !(grund[f.antragId] || "").trim()}
+                    title={!(grund[f.antragId] || "").trim() ? tt("Grund angeben") : undefined}
+                    onClick={() => entscheiden(f, "abgelehnt")}>
+                    {tt("✕ Ablehnen — Schicht bleibt")}</button>
+                </div>
               </div>
             ) : (
               <div className="hint" style={{ marginTop: 4 }}>

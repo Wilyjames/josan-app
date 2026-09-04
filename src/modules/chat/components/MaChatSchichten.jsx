@@ -284,7 +284,14 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen 
       }
       // Q30 (02.09.2026, agents) : la même règle est portée par le repository ;
       // on la lui redit, pour que la vue empruntée reste refusée des deux côtés.
-      const r = await konv.senden({ text: t, dateiId, dateiName, sendeSchluessel: schluesselRef.current }, { nurLesen });
+      // 04.09.2026 (20 h 05) — `baustelle` VOYAGE AVEC LE MESSAGE : c'est le
+      // titre de la cloche qui part au bureau (« Neue Nachricht: <Baustelle> »).
+      // Sans lui, le profil Dispo lirait « Neue Nachricht: Baustelle » et
+      // devrait ouvrir pour savoir de quel chantier on lui parle. Le champ
+      // n'entre PAS dans le message stocké (`baueChatNachricht` ne le connaît
+      // pas) : le fil reste ce qu'il était.
+      const r = await konv.senden({ text: t, dateiId, dateiName, baustelle: schicht.baustelle,
+        sendeSchluessel: schluesselRef.current }, { nurLesen });
       // 03.09.2026 — R16 ② : ce retour n'était lu par PERSONNE. Un envoi REFUSÉ
       // par le repository (`{ verboten }`) ou jugé vide effaçait quand même le
       // texte et la pièce jointe — la perte était silencieuse. Le brouillon ne

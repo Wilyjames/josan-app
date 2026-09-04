@@ -20,6 +20,10 @@ export {
   statusInfo, quelleInfo, prioInfo, todoFehler, istUeberfaellig,
   todosSortiert, todosFiltern, todosNachRolle, todoZusammenfassung, ueberwachung,
   ZIEL_STATUS, zielStatusInfo, zielFehler, zieleDerPeriode, zielFortschritt,
+  // 04.09.2026 (19 h 55 / 20 h 00) — le cycle de suivi : qui melde, qui prüft.
+  ZIEL_URTEIL, ZIEL_MELDBAR, ZIEL_POSEUR_STANDARD, zielPoseur,
+  darfZielMelden, darfZielPruefen,
+  aufgabePoseur, darfAufgabeMelden, darfAufgabePruefen,
   berichtFehler, berichteVon, letzteBerichte,
   // 04.09.2026 — l'archive d'un rapport, ses lecteurs, et leurs cloches.
   istArchiviert, archivierteBerichte, BERICHT_LESER, BERICHT_ZIEL,

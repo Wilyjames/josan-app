@@ -79,7 +79,7 @@ export default function MaterialScan({ inventar = [], onErkannt, onClose, toast 
 
   return (
     <div className="modal-bg" onClick={() => { stopKamera(); onClose(); }}>
-      <div className="modal" style={{ maxWidth: 420 }} onClick={(e) => e.stopPropagation()}>
+      <div className="modal schmal" onClick={(e) => e.stopPropagation()}>
         <div className="modal-h"><b>📷 {tt("Material scannen")}</b>
           <button className="m-x" aria-label="Schließen" onClick={() => { stopKamera(); onClose(); }}>{tt("×")}</button></div>
         <div className="modal-b">

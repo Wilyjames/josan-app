@@ -210,13 +210,13 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
             <input className="inp w-text"
               placeholder={tt("Warum NICHT ein Eingeplanter? (Pflicht)")}
               value={transfer.abwGrund} onChange={(e) => setTransfer({ ...transfer, abwGrund: e.target.value })} /></label>}
-        <input type="file" accept="image/*,application/pdf" style={{ maxWidth: 190 }}
+        <input type="file" accept="image/*,application/pdf" className="inp w-kurz"
           onChange={async (e) => { const f = e.target.files && e.target.files[0]; e.target.value = "";
             if (!f) return;
             try { setTransfer((t) => ({ ...t, foto: null, _laedt: true }));
               const pf = await prepFile(f, 1600); setTransfer((t) => ({ ...t, foto: pf, _laedt: false })); }
             catch (err) { toast && toast(err.message, "err"); } }} />
-        <button className="btn-prim" style={{ width: "auto" }} onClick={async () => {
+        <button className="btn-prim" onClick={async () => {
           try {
             let fotoId = null;
             if (transfer.foto) { fotoId = "mattr-" + Date.now(); await saveFile(fotoId, transfer.foto); }
@@ -701,7 +701,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
           <div className="sec-h"><span className="sec-n">📡</span>
             <span className="sec-t">{tt("ECHTZEIT-ÜBERSICHT — MATERIAL")} ({echtzeit.length})</span>
             <span className="grow" />
-            <select className="inp no-print" style={{ maxWidth: 210, margin: "0 12px" }}
+            <select className="inp sm no-print w-kurz" style={{ margin: "0 12px" }}
               value={echtzeitStatus} onChange={(e) => setEchtzeitStatus(e.target.value)}>
               <option value="">{tt("— alle Status —")}</option>
               {MAT_STATUS.filter(Boolean).map((s) => <option key={s} value={s}>{tt(s)}</option>)}
@@ -709,7 +709,11 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
           </div>
           <div className="sec-b">
             <div className="hint">{tt("Jede Zeile sagt: was, wie viel, wo, für welche Baustelle, bei wem, letzte Bewegung, wann, Status — live aus QR-Bewegungen UND Einsatzplan (Mosaik).")}</div>
-            <div className="table-scroll" style={{ marginTop: 8 }}>
+            {/* 04.09 (ronde responsive) — HUIT colonnes : au téléphone on n'en
+                lisait que deux. `.tbl-karten` replie la ligne en carte sous
+                620 px (étiquette = `data-l`), le tableau reste un tableau au
+                poste de travail (la sonde a9-r11 y lit ses en-têtes). */}
+            <div className="table-scroll tbl-karten" style={{ marginTop: 8 }}>
               <table className="tbl"><thead><tr>
                 <th>{tt("Material")}</th><th className="r">{tt("Menge")}</th>
                 <th>{tt("Standort")}</th><th>{tt("Baustelle")}</th><th>{tt("Empfänger")}</th>
@@ -717,11 +721,11 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
               </tr></thead><tbody>
                 {echtzeit.filter((r) => !echtzeitStatus || r.status === echtzeitStatus).slice(0, 200).map((r, i) => (
                   <tr key={i}>
-                    <td className="b">📦 {r.material}</td><td className="r">{r.menge}</td>
-                    <td>{r.standort}</td><td>{r.baustelle}</td><td>{r.empfaenger}</td>
-                    <td className="fns">{tt(r.letzteBewegung)}</td>
-                    <td className="fns">{r.datum ? zeit(r.datum) : "—"}</td>
-                    <td><span className={"kf-chip " + (r.status === "im Lager" || r.status === "zurück im Lager" || r.status === "vollständig angenommen" ? "gruen"
+                    <td className="b" data-l={tt("Material")}>📦 {r.material}</td><td className="r tnum" data-l={tt("Menge")}>{r.menge}</td>
+                    <td data-l={tt("Standort")}>{r.standort}</td><td data-l={tt("Baustelle")}>{r.baustelle}</td><td data-l={tt("Empfänger")}>{r.empfaenger}</td>
+                    <td className="fns" data-l={tt("Letzte Bewegung")}>{tt(r.letzteBewegung)}</td>
+                    <td className="fns" data-l={tt("Datum")}>{r.datum ? zeit(r.datum) : "—"}</td>
+                    <td data-l={tt("Status")}><span className={"kf-chip " + (r.status === "im Lager" || r.status === "zurück im Lager" || r.status === "vollständig angenommen" ? "gruen"
                       : r.status === "defekt" || r.status === "abgelehnt" || r.status === "storniert" || r.status === "Ausgabe fehlgeschlagen" ? "rot"
                       : "orange")}>{tt(r.status)}</span></td>
                   </tr>))}
@@ -744,7 +748,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
             {/* §6.4 — le retour groupé : tout est rentré, sauf … */}
             {offen.length > 1 && (
               <div className="kf-lt-akt no-print" style={{ marginTop: 8, flexWrap: "wrap" }}>
-                <select className="inp sm" style={{ maxWidth: 260 }} value={sammelOrt || ""}
+                <select className="inp sm w-text" value={sammelOrt || ""}
                   onChange={(e) => { setSammelOrt(e.target.value || null); setSammelAus({}); }}>
                   <option value="">{tt("Sammel-Rückgabe: Baustelle wählen …")}</option>
                   {[...new Set(offen.map((o) => o.baustelle).filter(Boolean))].map((b) => (
@@ -1073,22 +1077,22 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
               <div className="fns">{tt("Jede Löschung wird mit Name, Zeitpunkt, Grund und den gelöschten Daten im Audit dokumentiert.")}</div></div>}
             {!journal.length
               ? <div className="hint">{tt("Noch keine Bewegungen erfasst.")}</div>
-              : <div className="table-scroll"><table className="tbl">
+              : <div className="table-scroll tbl-karten"><table className="tbl">
                   <thead><tr><th>{tt("Wann")}</th><th>{tt("Aktion")}</th><th>{tt("Material")}</th>
                     <th className="r">{tt("Menge")}</th><th>{tt("Baustelle")}</th><th>{tt("Empfänger")}</th><th>{tt("Zustand / Dokumentation")}</th><th/></tr></thead>
                   <tbody>{journal.map((b) => (
                     <tr key={b.id}>
-                      <td className="fns" style={{ whiteSpace: "nowrap" }}>{zeitLang(b.ts)}</td>
+                      <td className="fns" data-l={tt("Wann")} style={{ whiteSpace: "nowrap" }}>{zeitLang(b.ts)}</td>
                       {/* 04.09.2026, constructeur B — les deux types NOMMÉS de
                           la perte portent leur nom dans la colonne Aktion :
                           un Verlust n'est pas une Rückgabe, et le journal ne
                           doit jamais les confondre à l'œil. */}
-                      <td>{b.typ === "verlust" ? "✖ " + tt("Verlust")
+                      <td data-l={tt("Aktion")}>{b.typ === "verlust" ? "✖ " + tt("Verlust")
                         : b.typ === "schaden" ? "💥 " + tt("Schaden")
                         : b.typ === "rueckgabe" ? "↩ " + tt("Rückgabe") : "➡ " + tt("Ausgabe")}</td>
-                      <td className="b">{(artById.get(b.artikelId) || {}).name || b.artikelId}</td>
-                      <td className="r">{b.menge}</td>
-                      <td className="fns">{b.baustelle || "—"}</td>
+                      <td className="b" data-l={tt("Material")}>{(artById.get(b.artikelId) || {}).name || b.artikelId}</td>
+                      <td className="r tnum" data-l={tt("Menge")}>{b.menge}</td>
+                      <td className="fns" data-l={tt("Baustelle")}>{b.baustelle || "—"}</td>
                       {/* 09.08 : l'AUTEUR n'est pas le DESTINATAIRE.
                           Le repli `b.empfaenger || b.wer` affichait celui qui
                           avait saisi l'écriture dans la colonne « Empfänger ».
@@ -1101,8 +1105,8 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                           il va au Lager, et c'est ce qu'on écrit. L'auteur
                           garde sa place — dans la colonne Documentation, là où
                           il appartient. */}
-                      <td className="fns">{b.empfaenger || (b.typ === "rueckgabe" ? tt("Lager") : "—")}</td>
-                      <td className="fns"><b>{tt(b.zustand || "einsatzbereit")}</b>{b.notiz ? ` · ${b.notiz}` : ""}
+                      <td className="fns" data-l={tt("Empfänger")}>{b.empfaenger || (b.typ === "rueckgabe" ? tt("Lager") : "—")}</td>
+                      <td className="fns" data-l={tt("Zustand / Dokumentation")}><b>{tt(b.zustand || "einsatzbereit")}</b>{b.notiz ? ` · ${b.notiz}` : ""}
                         {b.wer ? <span className="fns"> · {tt("erfasst von")} {b.wer}</span> : null}
                         {b.quelle === "transfer" && <span className="wchip blue" style={{marginLeft:4}}>⇄ {tt("Transfer")}</span>}
                         {b.quelle === "storno" && <span className="wchip amber" style={{marginLeft:4}}>{tt("Storno-Rückbuchung")}</span>}
@@ -1148,7 +1152,12 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                           administratifs (Storno, suppression de ligne) restent
                           gated `admin` À L'INTÉRIEUR ; seul le Fehlschlag est
                           ouvert. L'écran entier exige déjà le rôle Material. */}
-                      <td className="no-print">
+                      <td className="no-print" data-l={tt("Aktionen")}>
+                        {/* 04.09 (responsive, règle c) : la colonne d'actions
+                            du journal porte jusqu'à SEPT boutons ; ils vivent
+                            dans `.kf-lt-akt` — repli, gouttière, et 44 px de
+                            haut sous 820 px. */}
+                        <div className="kf-lt-akt">
                         {/* n°148, face ① — LE DÉCLENCHEUR MANQUANT.
                             `fehlschlagVerbuchen` fait tout ce qu'il faut et
                             n'était appelé QUE par la veille automatique des
@@ -1349,7 +1358,8 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                           <button className="linkbtn no-print" title={tt("Das Material ist auf der Baustelle zerstört worden — Bestand abschreiben")}
                             onClick={()=>verlustMelden(b, "schaden")}>💥 {tt("Schaden")}</button>
                         </>}
-                        {(admin || darfStorno) && <>{" "}<button className="linkbtn del" onClick={()=>journalLoeschen(b)}>🗑</button></>}</td>
+                        {(admin || darfStorno) && <>{" "}<button className="linkbtn del" onClick={()=>journalLoeschen(b)}>🗑</button></>}
+                        </div></td>
                     </tr>))}</tbody>
                 </table></div>}
             {admin && mat.audit?.length>0 && <details className="hint" style={{marginTop:10}}><summary>{tt("Audit der administrativen Aktionen")} ({mat.audit.length})</summary>
@@ -1397,8 +1407,8 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                   {liste.map(({ a, st, code }) => (
                     <div key={a.id} className="kf-item mat-qr-karte">
                       <QrCode value={matDeepLink(a.id)} size={96} badge={matKategorieIcon(a.kategorie)} />
-                      <div style={{ minWidth: 0, flex: 1 }}>
-                        <b style={{ display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{a.name}</b>
+                      <div>
+                        <b>{a.name}</b>
                         <div className="fns">{code} · {matKategorieLabel(a.kategorie)}</div>
                         {/* n°287 : le code court n'est pas garanti unique. Là où
                             l'étiquette se fabrique, on DIT qu'elle est ambiguë —

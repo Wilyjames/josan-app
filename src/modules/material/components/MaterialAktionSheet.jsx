@@ -153,7 +153,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
 
   return (
     <div className="modal-bg" onClick={onClose}>
-      <div className="modal mat-aktion-sheet" style={{ maxWidth: 460 }} onClick={(e) => e.stopPropagation()}>
+      <div className="modal mat-aktion-sheet" onClick={(e) => e.stopPropagation()}>
         <div className="modal-h">
           <b>📦 {artikel.name}{einheitNr ? ` · ${tt("Einheit")} ${einheitNr}` : ""}</b>
           <button className="m-x" aria-label="Schließen" onClick={onClose}>{tt("×")}</button>
@@ -161,9 +161,9 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
         <div className="modal-b">
           {/* mat-sheet-kopf : masqué sur téléphone (on vient de scanner CE QR) —
               la suite de l'opération doit être directement visible. */}
-          <div className="mat-sheet-kopf" style={{ display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap" }}>
+          <div className="mat-sheet-kopf">
             <QrCode value={link} size={130} label={code} badge={matKategorieIcon(artikel.kategorie)} />
-            <div style={{ minWidth: 160, flex: 1 }}>
+            <div>
               <div className="fns">{matKategorieLabel(artikel.kategorie)} · {tt("Einheit")}: {artikel.einheit || tt("Stück")}</div>
               <div style={{ marginTop: 6 }}>
                 <div><b>{stand.imLager}</b> <span className="fns">{tt("im Lager")}</span></div>
@@ -186,11 +186,12 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
             <div className="kf-item" style={{ marginTop: 10 }}>
               <div className="fns">{tt("Aktuell auf Baustellen")}:</div>
               {draussenListe.map(([b, m]) => (
-                <div key={b} style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
+                <div key={b} className="drow">
                   {/* 04.09.2026, audit des cadres (B, point 4) : sous 720 px le
                       modal a `overflow-x:hidden` — un nom de chantier en un
-                      seul mot y était coupé SANS un signe. */}
-                  <span style={{ minWidth: 0, overflowWrap: "anywhere" }}>🚧 {b}</span><b>{m}</b>
+                      seul mot y était coupé SANS un signe. `.drow > .grow`
+                      porte désormais le repli (04.09, ronde responsive). */}
+                  <span className="grow">🚧 {b}</span><b className="tnum">{m}</b>
                 </div>
               ))}
             </div>

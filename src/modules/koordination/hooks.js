@@ -41,6 +41,9 @@ export function useKoordination() {
       todoNachricht: aktion((a) => koordinationRepository.todoNachricht(a)),
       todoLoeschen: aktion((a) => koordinationRepository.todoLoeschen(a)),
       zielSpeichern: aktion((a) => koordinationRepository.zielSpeichern(a)),
+      // 04.09.2026 (19 h 55) — Wilfrid : « celui chez qui c'est fixé doit
+      // pouvoir faire une Rückmeldung comme quoi le Ziel est erledigt ».
+      zielRueckmelden: aktion((a) => koordinationRepository.zielRueckmelden(a)),
       zielStatus: aktion((a) => koordinationRepository.zielStatus(a)),
       zielLoeschen: aktion((a) => koordinationRepository.zielLoeschen(a)),
       berichtSpeichern: aktion((a) => koordinationRepository.berichtSpeichern(a)),

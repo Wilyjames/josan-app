@@ -85,7 +85,9 @@ describe("K-1924 / K-1926 / K-1927 · la LARGEUR de pouce, la ou seule la hauteu
 describe("K-1946 · les vraies cibles du theme sombre du Lohn-Monat", () => {
   it("les glyphes • et ✓ du Monatsabschluss portent une CLASSE (ma-punkt), plus d encre en ligne", () => {
     const ma = lire("src/modules/abschluss/components/MonatsAbschluss.jsx");
-    expect(ma).toMatch(/className=\{"ma-punkt " \+ \(p\.offen \? "amber" : "green"\)\} style=\{\{ fontWeight: 900, width: 20 \}\}/);
+    // 04.09 (21 h 55, ronde responsive) : la largeur de 20 px et la graisse ont rejoint la classe .ma-punkt — plus de style en ligne.
+    expect(ma).toMatch(/className=\{"ma-punkt " \+ \(p\.offen \? "amber" : "green"\)\}/);
+    expect(ma).not.toMatch(/ma-punkt[^\n]*style=\{\{/);
     expect(ma).not.toMatch(/style=\{\{ color: p\.offen \? C\.amber : C\.green/);
     expect(styles).toMatch(/\.ma-punkt\.amber\{color:\$\{C\.amber\}\}\.ma-punkt\.green\{color:\$\{C\.green\}\}\[data-theme=dark\] \.ma-punkt\.amber\{color:#D9A05B\}\[data-theme=dark\] \.ma-punkt\.green\{color:#8FD19E\}/);
     // sur le fond de carte sombre (#1B222D), la ou la sonde les a lus

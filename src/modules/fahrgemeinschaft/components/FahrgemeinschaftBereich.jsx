@@ -251,8 +251,21 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
         <button className={seg === "probleme" ? "on" : ""} onClick={() => setSeg("probleme")}>
           ⚠ {tt("Probleme")}{offeneProbleme ? ` (${offeneProbleme})` : ""}</button>
         <button className={seg === "statistik" ? "on" : ""} onClick={() => setSeg("statistik")}>📊 {tt("Statistik")}</button>
-        <span className="grow" />
-        <DatumFeld className="inp no-print" value={datum} onChange={(e) => setDatum(e.target.value)} />
+      </div>
+      {/* ============================================================
+          04.09.2026, ronde RESPONSIVE — LE JOUR N'EST PAS UN ONGLET.
+          Le champ de date vivait DANS la barre d'onglets, pousse au bout par
+          un `.grow` et sans la moindre etiquette. Sur telephone la barre
+          replie (`.seg2{flex-wrap:wrap}` sous 1020 px) : le champ tombait
+          entre deux onglets, aussi large qu'eux, et rien ne disait ce qu'il
+          reglait. Il descend dans sa propre rangee d'actions, avec son `.lbl`
+          au-dessus — la forme de tous les champs de la maison sur telephone
+          (loi 5 de la ronde). Les onglets, eux, ne portent plus que des
+          onglets et replient proprement.
+          ============================================================ */}
+      <div className="kf-lt-akt no-print">
+        <label className="lbl">{tt("Tag")}
+          <DatumFeld className="inp" value={datum} onChange={(e) => setDatum(e.target.value)} /></label>
       </div>
 
       {seg === "vorschlaege" &&
@@ -329,11 +342,15 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
               <div className="uk-akt kf-lt-akt no-print">
                 {zustieg && zustieg.fahrtId === f.id
                   ? <>
+                    {/* 04.09.2026, ronde RESPONSIVE (loi 5) : ce champ n'avait
+                        AUCUNE etiquette — sur telephone il tombait seul sous
+                        les boutons, sans dire ce qu'il choisit. */}
+                    <label className="lbl">{tt("Mitarbeiter")}
                     <select className="inp" value={zustieg.maId} onChange={(e) => setZustieg({ ...zustieg, maId: e.target.value })}>
                       <option value="">{tt("— Mitarbeiter —")}</option>
                       {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
-                    </select>
-                    <button className="btn-prim" style={{ width: "auto" }} onClick={async () => {
+                    </select></label>
+                    <button className="btn-prim fp-einst-btn" onClick={async () => {
                       try {
                         await fahrgemeinschaftRepository.einsteigen(f.id, { maId: zustieg.maId, name: maName(zustieg.maId) }, akteur);
                         setZustieg(null); toast && toast(tt("Eingestiegen ✓"));
@@ -428,7 +445,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
                       onChange={(e) => setBearbeiten({ ...bearbeiten, abfahrtOrt: e.target.value })} /></label>
                   <div className="fakt">
                     <button className="btn-ghost sm" onClick={() => setBearbeiten(null)}>{tt("Abbrechen")}</button>
-                    <button className="btn-prim" style={{ width: "auto" }}
+                    <button className="btn-prim fp-einst-btn"
                       onClick={() => fahrtSpeichern(f)}>{tt("Speichern")}</button>
                   </div>
                 </div>}
@@ -514,7 +531,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
                   <input className="inp" value={form.mehrfahrzeugGrund}
                     onChange={(e) => setForm({ ...form, mehrfahrzeugGrund: e.target.value })} /></label>}
               <div className="fakt">
-                <button className="btn-prim" style={{ width: "auto" }} onClick={anlegen}>{tt("Anlegen")}</button>
+                <button className="btn-prim fp-einst-btn" onClick={anlegen}>{tt("Anlegen")}</button>
               </div>
             </div>
           </div>

@@ -262,7 +262,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche }) {
         <div className="sec-b">
           <div className="hint no-print">{tt("Das offizielle Vorlage-Nachweis, von der App gefüllt — je Mitarbeiter, je Monat, mit SEINEN Werten. Storniert, gelöscht oder nicht bestätigt: erscheint hier nie.")}</div>
           <div className="kf-lt-akt no-print" style={{ marginTop: 8, flexWrap: "wrap", gap: 6 }}>
-            <select className="inp" style={{ maxWidth: 240 }} value={name} onChange={(e) => setName(e.target.value)}>
+            <select className="inp w-text" value={name} onChange={(e) => setName(e.target.value)}>
               <option value="">{tt("— Mitarbeiter wählen —")}</option>
               {/* Bloc 11 : la recherche globale filtre aussi le Nachweis/AZK. */}
               {(sd.mitarbeiter || [])
@@ -446,7 +446,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche }) {
                 {n.azk.ohneBueroSoll &&
                   <div className="hint">{tt("Kein Büro-Soll hinterlegt — dieses Konto rechnet erst mit eigenen Büro-Konditionen. Der Baustellen-Vertrag gilt hier NICHT.")}</div>}
                 {n.azk.unterdeckung &&
-                  <div className="hint" style={{ color: "#C0392B" }}>{tt("Unterdeckung: das Konto ist im Minus.")}</div>}
+                  <div className="hint rot">{tt("Unterdeckung: das Konto ist im Minus.")}</div>}
               </div>
             </div>
 
@@ -480,14 +480,14 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche }) {
                  elle, avec les deux sommes comparées — et les jours dont les
                  heures ne trouvent aucun compteur, quand il y en a. */}
             {!n.kontrollen.zeilenGleichZaehler &&
-              <div className="hint" style={{ marginTop: 8, color: "#C0392B" }}>
+              <div className="hint rot">
                 {tt("Selbstkontrolle: Zeilensumme und Zähler weichen ab — bitte melden.")}{" "}
                 {fh(n.kontrollen.summeZeilen)} / {fh(n.kontrollen.summeZaehler)} {tt("Std.")}
                 {n.kontrollen.ohneZaehler.length > 0 &&
                   <> · {tt("Betroffen")}: {n.kontrollen.ohneZaehler.join(", ")}</>}
               </div>}
             {!n.kontrollen.azkKette &&
-              <div className="hint" style={{ marginTop: 8, color: "#C0392B" }}>
+              <div className="hint rot">
                 {tt("Selbstkontrolle: AZK-Kette unterbrochen — bitte melden.")}{" "}
                 {fs(n.azk.vormonat)} + {fs(n.azk.aufbau)} − {fs(n.azk.abbau)} ≠ {fs(n.azk.neu)} {tt("Std.")}
               </div>}
