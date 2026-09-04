@@ -164,6 +164,9 @@ describe("③ chaîne : aucun écran ne rend plus un input de date nu", () => {
   it("chaque écran qui rend <DatumFeld> l'importe vraiment", () => {
     const fehlend = [];
     for (const f of jsxDateien(SRC)) {
+      // 04.09 (18 h 50) : un BANC qui cite « <DatumFeld » dans une regex n'est pas un écran
+      // (agenten-format-kosten.test.jsx a fait rougir cette loi sans qu'aucun écran ne plante).
+      if (/[\\/]__tests__[\\/]/.test(f)) continue;
       const src = fs.readFileSync(f, "utf8");
       if (!/<DatumFeld[\s/>]/.test(src)) continue;
       if (!/import\s+DatumFeld\s+from\s+["'][^"']*DatumFeld\.jsx["']/.test(src))
