@@ -191,9 +191,12 @@ export const ZEUGEN = {
   dokumenttypen: ["P-R07-A10-CASCADE-TYP"],
 };
 
-/** Les nombres de Wilfrid, 04.09.2026. Ce sont des CONDITIONS d'écriture. */
+/** Les nombres de Wilfrid, 04.09.2026. Ce sont des CONDITIONS d'écriture.
+ *  23 h 00 : le « 67 » du 03.09 comptait une fiche « Neuer Mitarbeiter » vide comme
+ *  réelle ; Wilfrid a supprimé les deux fiches vides à la main (77 → 75), il reste
+ *  donc 75 − 9 témoins = 66 Mitarbeiter réels. */
 export const ERWARTET = {
-  mitarbeiter: 67, kunden: 8, fahrzeuge: 44,
+  mitarbeiter: 66, kunden: 8, fahrzeuge: 44,
   material: 24, dokumenttypen: 6, unterkuenfte: 0,
 };
 
@@ -752,7 +755,7 @@ const main = async () => {
     }
     return;
   }
-  console.log("   ✓ les six comptes attendus (67/8/44/24/6/0) seraient atteints.");
+  console.log(`   ✓ les six comptes attendus (${["mitarbeiter", "kunden", "fahrzeuge", "material", "dokumenttypen", "unterkuenfte"].map((f) => ERWARTET[f]).join("/")}) seraient atteints.`);
 
   if (!anwenden) { console.log("\nFINI — --pruefen : RIEN n'a ete ecrit. Le geste --anwenden est celui de Wilfrid."); return; }
 

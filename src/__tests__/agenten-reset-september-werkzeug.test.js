@@ -290,7 +290,8 @@ describe("③ ce qui pointe vers un témoin part avec lui — et rien d'autre", 
 // ============================================================
 describe("④ les comptes de Wilfrid sont une CONDITION d'écriture", () => {
   it("la liste nommée et les nombres attendus sont ceux du 04.09.2026", () => {
-    expect(ERWARTET).toEqual({ mitarbeiter: 67, kunden: 8, fahrzeuge: 44, material: 24, dokumenttypen: 6, unterkuenfte: 0 });
+    // 04.09 23 h : 67 → 66 (deux fiches « Neuer Mitarbeiter » vides supprimees a la main par Wilfrid, 77 → 75, moins 9 temoins)
+    expect(ERWARTET).toEqual({ mitarbeiter: 66, kunden: 8, fahrzeuge: 44, material: 24, dokumenttypen: 6, unterkuenfte: 0 });
     expect(ZEUGEN.mitarbeiter).toHaveLength(9);
     expect(ZEUGEN.fahrzeuge).toHaveLength(4);
     expect(ZEUGEN.material).toHaveLength(3);
