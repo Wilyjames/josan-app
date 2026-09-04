@@ -298,6 +298,18 @@ function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle = "", da
   // TOUTES ses fonctions quand son Schein a expiré (n°75) : le retirer lève ce
   // blocage pour toute la maison, et la question ne demandait rien.
   const loeschen = async (t) => {
+    // 04.09.2026 (22 h 50), Wilfrid : « on me demande le Grund, puis "In den Papierkorb", puis on me dit
+    // "erst entfernen" — je ne comprends pas ». Le refus du magasin (n°70 : un type encore porte par des
+    // Dokumente ne part pas) arrivait APRES la question et son motif. Il se dit AVANT, en clair, avec le
+    // nombre et le chemin — et aucun motif n'est demande pour rien.
+    const traeger = (vw.maDokumente || []).filter((d) => d && d.typId === t.id && !d.deletedAt).length;
+    if (traeger > 0) {
+      await frage({ titel: tt("Dokumenttyp noch in Gebrauch"),
+        text: `${t.name} · ${traeger} ${tt("Dokument(e)")}`,
+        details: tt("Dieser Typ wird noch von Dokumenten getragen. Entferne zuerst diese Dokumente im Unterlagenkasten der betroffenen Mitarbeiter — danach kann der Typ in den Papierkorb."),
+        gefahr: false, okLabel: tt("Verstanden") });
+      return;
+    }
     const a = await frage({ titel: tt("Dokumenttyp löschen — warum? (Pflicht)"),
       text: [t.name, tt(kategorieLabel(t.kategorie)), istVoraussetzungTyp(t) ? tt("Pflicht") : ""]
         .filter(Boolean).join(" · "),

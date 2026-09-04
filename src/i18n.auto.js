@@ -3,6 +3,11 @@ export default {
   "fr": {
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
+    "Dokumenttyp noch in Gebrauch": "Type de document encore utilisé",
+    "Dieser Typ wird noch von Dokumenten getragen. Entferne zuerst diese Dokumente im Unterlagenkasten der betroffenen Mitarbeiter — danach kann der Typ in den Papierkorb.": "Ce type est encore porté par des documents. Retire d'abord ces documents dans l'Unterlagenkasten des Mitarbeiter concernés ; ensuite le type pourra aller à la corbeille.",
+    "Verstanden": "Compris",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
     "Neue Mitteilung": "Nouveau message",
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
@@ -6237,6 +6242,11 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "Dokumenttyp noch in Gebrauch": "Document type still in use",
+    "Dieser Typ wird noch von Dokumenten getragen. Entferne zuerst diese Dokumente im Unterlagenkasten der betroffenen Mitarbeiter — danach kann der Typ in den Papierkorb.": "This type is still carried by documents. First remove those documents in the document boxes of the employees concerned; then the type can go to the bin.",
+    "Verstanden": "Understood",
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
     "Neue Mitteilung": "New message",
@@ -12477,6 +12487,11 @@ export default {
   "tr": {
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
+    "Dokumenttyp noch in Gebrauch": "Belge türü hâlâ kullanımda",
+    "Dieser Typ wird noch von Dokumenten getragen. Entferne zuerst diese Dokumente im Unterlagenkasten der betroffenen Mitarbeiter — danach kann der Typ in den Papierkorb.": "Bu tür hâlâ belgeler tarafından kullanılıyor. Önce ilgili çalışanların belge kutusundaki bu belgeleri kaldır; ardından tür çöp kutusuna gidebilir.",
+    "Verstanden": "Anlaşıldı",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
     "Neue Mitteilung": "Yeni bildirim",
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
@@ -18713,6 +18728,11 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "Dokumenttyp noch in Gebrauch": "Typ dokumentu nadal w użyciu",
+    "Dieser Typ wird noch von Dokumenten getragen. Entferne zuerst diese Dokumente im Unterlagenkasten der betroffenen Mitarbeiter — danach kann der Typ in den Papierkorb.": "Ten typ jest nadal używany przez dokumenty. Najpierw usuń te dokumenty w skrzynce dokumentów danych pracowników; potem typ może trafić do kosza.",
+    "Verstanden": "Rozumiem",
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
     "Neue Mitteilung": "Nowa wiadomość",
@@ -24952,6 +24972,11 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "Dokumenttyp noch in Gebrauch": "Tipul de document este încă folosit",
+    "Dieser Typ wird noch von Dokumenten getragen. Entferne zuerst diese Dokumente im Unterlagenkasten der betroffenen Mitarbeiter — danach kann der Typ in den Papierkorb.": "Acest tip este încă purtat de documente. Elimină mai întâi aceste documente din cutia de documente a angajaților vizați; apoi tipul poate merge la coș.",
+    "Verstanden": "Am înțeles",
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
     "Neue Mitteilung": "Mesaj nou",
