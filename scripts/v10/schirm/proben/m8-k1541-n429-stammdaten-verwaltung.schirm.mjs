@@ -297,6 +297,11 @@ export const probe = {
         urteil: Array.isArray(finale) && !finale.includes(SEMIS),
         phrase: `le sol est rendu : le semis « ${SEMIS} » ne reste plus au reload final — lu : ${JSON.stringify(finale)}`,
       });
+    } else if (Array.isArray(apres) && !apres.includes(SEMIS)) {
+      // 04.09 (09 h 30), session — LE SOL EST DEJA RENDU : en MEM/DEMO, page.goto a vide le magasin de module et
+      // l app a re-seme son sol ; le semis n existe plus, il n y a rien a retirer. Le lauf de la Porte (SCHIRM-PORTE-P5,
+      // 09 h 09) rendait ici un NON — un sol propre lu comme une faute, et la Porte rouge sur un depot vert.
+      o.ok(true, `le sol est deja rendu : le semis « ${SEMIS} » n a pas survecu au reload franc (MEM/DEMO re-seme au boot) — lu : ${JSON.stringify(apres)}`);
     } else {
       o.ok(false, `le sol NE S'EST PAS rendu proprement — ${nettoye.motif} (semis a retirer a la main : « ${SEMIS} »)`);
     }
