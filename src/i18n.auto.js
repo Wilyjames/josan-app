@@ -3,6 +3,20 @@ export default {
   "fr": {
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
+    "Neues Ziel für deine Abteilung": "Nouvel objectif pour ton service",
+    "Ziel deiner Abteilung geändert": "Objectif de ton service modifié",
+    "Ziel deiner Abteilung bewertet": "Objectif de ton service évalué",
+    "MEINE ZIELE": "MES OBJECTIFS",
+    "TAGESZIELE HEUTE": "OBJECTIFS DU JOUR",
+    "WOCHENZIELE": "OBJECTIFS DE LA SEMAINE",
+    "Tagesziel": "Objectif du jour",
+    "Wochenziel": "Objectif de la semaine",
+    "Keine Ziele für deine Abteilung in diesem Zeitraum.": "Aucun objectif pour ton service sur cette période.",
+    "Die Ziele, die dir die Leitung für Tag und Woche gesetzt hat. Zum Lesen antippen — bewertet werden sie von der Teamleitung.": "Les objectifs que la direction t'a fixés pour le jour et la semaine. Touche pour lire — c'est la chefferie d'équipe qui les évalue.",
+    "Dieses Ziel hat keine Beschreibung — nur Titel, Zeitraum und Stand.": "Cet objectif n'a pas de description — seulement un titre, une période et un état.",
+    "Gesetzt von": "Fixé par",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
     "Anfrage freigeben?": "Libérer cette demande ?",
     "Anfrage ablehnen?": "Refuser cette demande ?",
     "Nachweis akzeptieren?": "Accepter ce justificatif ?",
@@ -6142,6 +6156,20 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "Neues Ziel für deine Abteilung": "New goal for your department",
+    "Ziel deiner Abteilung geändert": "Your department's goal changed",
+    "Ziel deiner Abteilung bewertet": "Your department's goal assessed",
+    "MEINE ZIELE": "MY GOALS",
+    "TAGESZIELE HEUTE": "TODAY'S GOALS",
+    "WOCHENZIELE": "WEEKLY GOALS",
+    "Tagesziel": "Daily goal",
+    "Wochenziel": "Weekly goal",
+    "Keine Ziele für deine Abteilung in diesem Zeitraum.": "No goals for your department in this period.",
+    "Die Ziele, die dir die Leitung für Tag und Woche gesetzt hat. Zum Lesen antippen — bewertet werden sie von der Teamleitung.": "The goals management has set for you for the day and the week. Tap to read — the team lead assesses them.",
+    "Dieses Ziel hat keine Beschreibung — nur Titel, Zeitraum und Stand.": "This goal has no description — only a title, a period and a status.",
+    "Gesetzt von": "Set by",
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
     "Anfrage freigeben?": "Release this request?",
@@ -12287,6 +12315,20 @@ export default {
   "tr": {
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
+    "Neues Ziel für deine Abteilung": "Departmanın için yeni hedef",
+    "Ziel deiner Abteilung geändert": "Departmanının hedefi değiştirildi",
+    "Ziel deiner Abteilung bewertet": "Departmanının hedefi değerlendirildi",
+    "MEINE ZIELE": "HEDEFLERİM",
+    "TAGESZIELE HEUTE": "BUGÜNÜN HEDEFLERİ",
+    "WOCHENZIELE": "HAFTALIK HEDEFLER",
+    "Tagesziel": "Günlük hedef",
+    "Wochenziel": "Haftalık hedef",
+    "Keine Ziele für deine Abteilung in diesem Zeitraum.": "Bu dönemde departmanın için hedef yok.",
+    "Die Ziele, die dir die Leitung für Tag und Woche gesetzt hat. Zum Lesen antippen — bewertet werden sie von der Teamleitung.": "Yönetimin sana gün ve hafta için koyduğu hedefler. Okumak için dokun — değerlendirmeyi takım lideri yapar.",
+    "Dieses Ziel hat keine Beschreibung — nur Titel, Zeitraum und Stand.": "Bu hedefin açıklaması yok — yalnızca başlık, dönem ve durum.",
+    "Gesetzt von": "Belirleyen",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
     "Anfrage freigeben?": "Talep onaylansın mı?",
     "Anfrage ablehnen?": "Talep reddedilsin mi?",
     "Nachweis akzeptieren?": "Hizmet belgesi kabul edilsin mi?",
@@ -18428,6 +18470,20 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "Neues Ziel für deine Abteilung": "Nowy cel dla twojego działu",
+    "Ziel deiner Abteilung geändert": "Cel twojego działu zmieniony",
+    "Ziel deiner Abteilung bewertet": "Cel twojego działu oceniony",
+    "MEINE ZIELE": "MOJE CELE",
+    "TAGESZIELE HEUTE": "CELE DZIENNE NA DZIŚ",
+    "WOCHENZIELE": "CELE TYGODNIOWE",
+    "Tagesziel": "Cel dzienny",
+    "Wochenziel": "Cel tygodniowy",
+    "Keine Ziele für deine Abteilung in diesem Zeitraum.": "Brak celów dla twojego działu w tym okresie.",
+    "Die Ziele, die dir die Leitung für Tag und Woche gesetzt hat. Zum Lesen antippen — bewertet werden sie von der Teamleitung.": "Cele, które kierownictwo wyznaczyło ci na dzień i tydzień. Dotknij, aby przeczytać — ocenia je kierownik zespołu.",
+    "Dieses Ziel hat keine Beschreibung — nur Titel, Zeitraum und Stand.": "Ten cel nie ma opisu — tylko tytuł, okres i stan.",
+    "Gesetzt von": "Ustawione przez",
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
     "Anfrage freigeben?": "Zatwierdzić ten wniosek?",
@@ -24572,6 +24628,20 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "Neues Ziel für deine Abteilung": "Obiectiv nou pentru departamentul tău",
+    "Ziel deiner Abteilung geändert": "Obiectivul departamentului tău a fost modificat",
+    "Ziel deiner Abteilung bewertet": "Obiectivul departamentului tău a fost evaluat",
+    "MEINE ZIELE": "OBIECTIVELE MELE",
+    "TAGESZIELE HEUTE": "OBIECTIVELE ZILEI",
+    "WOCHENZIELE": "OBIECTIVE SĂPTĂMÂNALE",
+    "Tagesziel": "Obiectiv zilnic",
+    "Wochenziel": "Obiectiv săptămânal",
+    "Keine Ziele für deine Abteilung in diesem Zeitraum.": "Niciun obiectiv pentru departamentul tău în această perioadă.",
+    "Die Ziele, die dir die Leitung für Tag und Woche gesetzt hat. Zum Lesen antippen — bewertet werden sie von der Teamleitung.": "Obiectivele stabilite de conducere pentru zi și săptămână. Atinge pentru a citi — evaluarea o face șeful de echipă.",
+    "Dieses Ziel hat keine Beschreibung — nur Titel, Zeitraum und Stand.": "Acest obiectiv nu are descriere — doar titlu, perioadă și stare.",
+    "Gesetzt von": "Stabilit de",
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
     "Anfrage freigeben?": "Aprobi această cerere?",

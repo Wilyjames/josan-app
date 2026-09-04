@@ -987,7 +987,8 @@ const PORTEURS_L209 = [
 // 04.09 (12 h 50, ronde ABC) : fr 7→9, tr 17→19, ro 4→7 — 265 traductions neuves ont deplace la digue.
 // 04.09 (14 h 45) : fr 9→10 — les libelles des Berichte (Archiv, Lesen) ont deplace la digue.
 // 04.09 (15 h 50, ronde des audits) : fr 10→8 (deux valeurs corrigees), pl 8→9, ro 7→11 — 228 traductions neuves.
-const PLAFOND = { fr: 8, tr: 19, pl: 9, ro: 11 };
+// 04.09 (17 h 15, Ziele recus par les Abteilungen) : tr 19→20 — « Belirleyen » (Gesetzt von) n a pas de signe, a juste titre.
+const PLAFOND = { fr: 8, tr: 20, pl: 9, ro: 11 };
 
 const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");
 const GF_SOURCE = fs.readFileSync(GF, "utf8");

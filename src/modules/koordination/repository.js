@@ -57,11 +57,22 @@ import { notificationsRepository } from "../notifications/repository.js";
 import { aufgabeZugewiesenNotif, organisationVorgeschlagenNotif, organisationAkzeptiertNotif,
   aufgabeGeloeschtNotif,
   // 04.09.2026 - R6 : le porteur apprend que l acceptation est reprise.
-  organisationZurueckgezogenNotif } from "../notifications/ereignisse.js";
+  organisationZurueckgezogenNotif,
+  // 04.09.2026 (16 h 35) - WILFRID : « les Ziele fixes doivent etre RECUS
+  // par les differentes Abteilungen ».
+  zielZugewiesenNotif } from "../notifications/ereignisse.js";
 
 // Envoi de notification best-effort : ne casse jamais l'écriture du todo.
 async function melde(payload) {
   try { if (payload) await notificationsRepository.sende(payload); } catch { /* notif indisponible */ }
+}
+
+/** Retrait best-effort d'une cloche devenue fausse (§11.1 : « retirer la
+ *  cloche quand le fait est réglé »). Utilisé quand un Ziel CHANGE
+ *  d'Abteilung : l'ancienne ne doit pas garder sous les yeux un objectif
+ *  qui ne la vise plus. */
+async function ziehZurueck(id) {
+  try { if (id) await notificationsRepository.zurueckziehen(id); } catch { /* notif indisponible */ }
 }
 
 /** Trace best-effort au Verlauf central (doctrine n°158 : une écriture qui
@@ -521,6 +532,26 @@ const kv = {
         periode: neu.periode || null, datum: neu.datum || null,
         status: neu.status || null,
         ...(alt && alt.status !== neu.status ? { statusVorher: alt.status || null } : {}) } });
+    // 04.09.2026 (16 h 35) — WILFRID : « LES ZIELE FIXÉS DOIVENT ÊTRE REÇUS
+    // PAR LES DIFFÉRENTES ABTEILUNGEN ». La trace disait au JOURNAL qu'un
+    // objectif était posé ; l'Abteilung visée, elle, n'en savait rien — et
+    // l'écran `ziele` n'est ouvert qu'à master / chefin / teamleiter
+    // (roles.js). On fixait une cible à huit services qui ne pouvaient la
+    // lire nulle part. La cloche part APRÈS l'écriture et la trace,
+    // best-effort (`melde` n'échoue jamais l'enregistrement), et seulement
+    // s'il y a quelqu'un à prévenir : un Ziel « — alle — » (rolle vide) ne
+    // vise personne en propre.
+    // L'id est déterministe (`ziel:<id>:<rolle>`) : une REFORMULATION
+    // remplace sa propre cloche au lieu d'en empiler une seconde.
+    if (neu.rolle)
+      await melde(zielZugewiesenNotif(neu.rolle, { zielId: neu.id, titel: neu.titel,
+        periode: neu.periode, datum: neu.datum, status: neu.status, neu: !alt }));
+    // Le Ziel a CHANGÉ d'Abteilung : la nouvelle vient d'être prévenue
+    // (ci-dessus) ; l'ancienne ne doit pas garder sous les yeux un objectif
+    // qui ne la vise plus. Son id est l'ADRESSE du fait — on retire
+    // exactement celui-là, et rien d'autre.
+    if (alt && alt.rolle && alt.rolle !== neu.rolle)
+      await ziehZurueck(`ziel:${neu.id}:${alt.rolle}`);
     return neu;
   },
 
@@ -555,6 +586,15 @@ const kv = {
       vorher: z.status || "offen", nachher: status,
       details: { titel: z.titel || null, rolle: z.rolle || null,
         periode: z.periode || null, datum: z.datum || null } });
+    // 04.09.2026 (16 h 35) — WILFRID : L'ABTEILUNG APPREND LE VERDICT PORTÉ
+    // SUR ELLE. « offen → erreicht / verfehlt » est la ligne que la GF relit
+    // au trimestre pour juger un service ; ce service-là était le seul à ne
+    // pas la voir passer. Sa cloche porte son PROPRE id
+    // (`ziel:<id>:<rolle>:status`) : le verdict n'efface pas l'avis de pose,
+    // et un jugement révisé remplace le sien au lieu d'en empiler un second.
+    if (z.rolle)
+      await melde(zielZugewiesenNotif(z.rolle, { zielId: id, titel: z.titel,
+        periode: z.periode, datum: z.datum, status, urteil: true }));
     return neu;
   },
 
@@ -575,6 +615,14 @@ const kv = {
       details: z ? { titel: z.titel || null, rolle: z.rolle || null,
         status: z.status || null, periode: z.periode || null,
         datum: z.datum || null } : { unbekannt: true } });
+    // 04.09.2026 (16 h 35) — le Ziel n'existe plus : ses DEUX cloches non plus.
+    // Un avis qui envoie lire un objectif effacé est un clic mort, et le pire
+    // des mensonges d'écran — celui qui promet quelque chose qui n'est nulle
+    // part (§11.1 : « retirer la cloche quand le fait est réglé »).
+    if (z && z.rolle) {
+      await ziehZurueck(`ziel:${id}:${z.rolle}`);
+      await ziehZurueck(`ziel:${id}:${z.rolle}:status`);
+    }
     return { id };
   },
 

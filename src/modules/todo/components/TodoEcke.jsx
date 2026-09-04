@@ -22,6 +22,11 @@ import { DROLE_LABEL } from "../../../lib/roles.js";
 import { useMeineTodos } from "../hooks.js";
 import { useKoordination } from "../../koordination/hooks.js";
 import Kalender from "./Kalender.jsx";
+// 04.09.2026 (16 h 35) — WILFRID : « les Ziele fixés doivent être REÇUS par
+// les différentes Abteilungen ». Le bloc de LECTURE des objectifs du profil
+// courant vit ici, à côté du formulaire de Bericht, parce que « todos » est
+// la seule vue que les quatorze profils possèdent tous (roles.js).
+import MeineZiele from "../../koordination/components/MeineZiele.jsx";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
@@ -502,6 +507,11 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
           </div>
         </section>}
 
+      {/* 04.09.2026, 16 h 35 — Wilfrid : les Ziele que la Leitung fixe à CETTE
+          Abteilung, en lecture. Sans condition de rôle : chaque profil y voit
+          les siens, et rien que les siens (`z.rolle === drole`). Le verdict
+          reste au Teamleiter — ce bloc n'écrit rien. */}
+      <MeineZiele drole={drole} />
       {/* Audit 23.07 : PRODUCTEUR de Berichte — chaque Abteilung remonte sa
           Lage à la Leitung (vue GF « Berichte » n'avait que le seed démo). */}
       <BerichtBox drole={drole} toast={toast} />

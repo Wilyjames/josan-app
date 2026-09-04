@@ -796,6 +796,103 @@ export function aufgabeZugewiesenNotif(besitzerRolle, { titel, deadline = null, 
   };
 }
 
+// ============================================================
+//  04.09.2026 (16 h 35) · WILFRID — « LES ZIELE FIXÉS DOIVENT ÊTRE REÇUS
+//  PAR LES DIFFÉRENTES ABTEILUNGEN ».
+//
+//  LE FAIT MESURÉ. `koordination/repository.js#zielSpeichern` écrivait le
+//  Ziel et sa ligne au Verlauf (ziel_angelegt / ziel_geaendert) — et se
+//  TAISAIT. L'écran qui les montre (`ziele`, TeamleiterBereich › ZieleTab)
+//  n'est dans `DISPO_ALLOW` que pour master / chefin / teamleiter : les huit
+//  Abteilungen de `KOORD_ROLLEN` (einsatzleiter, statistiker, lohn,
+//  kraftstoff, fuhrpark, verwaltung, material, lnb) ne voyaient leur propre
+//  objectif NULLE PART. On leur fixait une cible, on la jugeait
+//  « erreicht / verfehlt » au trimestre, et elles ne l'avaient jamais lue.
+//  C'est la famille du DÉCLENCHEUR MANQUANT, et c'est exactement le tort que
+//  `aufgabeZugewiesenNotif` avait réparé pour les Aufgaben le 18.07 et
+//  `berichtGemeldetNotifs` pour les Berichte le 04.09 à 14 h 25.
+//
+//  MÊME PATRON QUE SES DEUX SŒURS, sans rien inventer :
+//   · adresse de domaine `dispo:<rolle>` — l'Abteilung visée, et elle seule ;
+//   · `id` DÉTERMINISTE `ziel:<zielId>:<rolle>` : un Ziel REFORMULÉ (même id,
+//     titre réécrit) remplace sa propre cloche au lieu d'en empiler une
+//     seconde. C'est le même fait, pas un fait neuf — et `sende` rend
+//     l'entrée d'origine intacte si rien n'a bougé ;
+//   · le VERDICT porte son propre id, `ziel:<zielId>:<rolle>:status` : « on
+//     t'a fixé cette cible » et « voici ce qu'on a jugé » sont deux faits
+//     distincts, et le second ne doit pas effacer le premier ;
+//   · `ziel: { view: ZIEL_VIEW }` — l'écran où l'Abteilung LIT ses objectifs
+//     (`MeineZiele`, monté dans le coin todo comme le formulaire de Bericht).
+//     Chaque profil de la matrice a « todos » : le clic ne meurt jamais
+//     (`go()` filtre sur `allow` et ignore en silence ce qui n'y est pas).
+//
+//  Les textes restent en ALLEMAND NU, comme toutes les cloches de ce
+//  fichier : c'est `NotificationCenter` qui applique `tt()` au rendu
+//  (`tt(n.titel)` / `tt(n.text)`). Traduire ici figerait dans le magasin la
+//  langue de celui qui a POSÉ l'objectif, pas celle de qui le lit.
+// ============================================================
+
+/** L'écran où une Abteilung lit SES Ziele (le coin todo, où `MeineZiele` est
+ *  monté). Nommé une fois, ici : la cloche et le montage ne peuvent pas
+ *  diverger sans que ce banc le dise. */
+export const ZIEL_VIEW = "todos";
+
+/** Libellé allemand de la période d'un Ziel (Tages- ou Wochenziel). */
+export const zielPeriodeLabel = (periode) =>
+  (periode === "woche" ? "Wochenziel" : periode === "tag" ? "Tagesziel" : "Ziel");
+
+/**
+ * Un Ziel vient d'être FIXÉ (ou reformulé, ou jugé) pour une Abteilung →
+ * cette Abteilung l'apprend.
+ *
+ * `rolle`     l'Abteilung visée (`z.rolle`) — sans elle, aucune cloche : un
+ *             Ziel « pour tout le monde » n'a pas de destinataire, et une
+ *             adresse `dispo:` nue serait une diffusion que personne n'a
+ *             demandée.
+ * `zielId`    l'id du Ziel — il fait l'`id` déterministe. Sans lui, on
+ *             empilerait une cloche neuve à chaque enregistrement.
+ * `neu`       vrai à la POSE, faux à la reformulation : « on te fixe » et
+ *             « on a réécrit ce qu'on t'avait fixé » ne se lisent pas pareil.
+ * `urteil`    vrai quand c'est le VERDICT (`zielStatus`) : autre id, autre
+ *             titre — l'Abteilung apprend ce qu'on a porté sur elle.
+ */
+export function zielZugewiesenNotif(rolle, { zielId, titel, periode = null,
+  datum = null, status = null, neu = false, urteil = false } = {}) {
+  const r = clean(rolle);
+  const zid = clean(zielId);
+  if (!r || !zid) return null;
+  const was = clean(titel) || "Ziel";
+  const periodeTxt = zielPeriodeLabel(periode);
+  const wann = String(datum || "").slice(0, 10);
+  const wannTxt = wann ? ` — ${wann}` : "";
+  if (urteil) {
+    const bewertet = status === "erreicht" || status === "verfehlt";
+    return {
+      id: `ziel:${zid}:${r}:status`,
+      an: "dispo:" + r,
+      typ: "ziel_bewertet",
+      prioritaet: "wichtig",
+      titel: "Ziel deiner Abteilung bewertet",
+      text: `${was} (${periodeTxt})${wannTxt} — `
+        + (bewertet ? `Ergebnis: ${status}.` : "wieder offen.")
+        + " Nachzulesen unter „Meine Ziele“.",
+      ziel: { view: ZIEL_VIEW },
+    };
+  }
+  return {
+    id: `ziel:${zid}:${r}`,
+    an: "dispo:" + r,
+    typ: "ziel_zugewiesen",
+    prioritaet: "wichtig",
+    titel: neu ? "Neues Ziel für deine Abteilung" : "Ziel deiner Abteilung geändert",
+    text: `${was} (${periodeTxt})${wannTxt}`
+      + (neu ? " — dieses Ziel wurde für deine Abteilung gesetzt."
+        : " — dieses Ziel wurde neu formuliert.")
+      + " Nachzulesen unter „Meine Ziele“.",
+    ziel: { view: ZIEL_VIEW },
+  };
+}
+
 /** Le porteur a proposé/actualisé une organisation → l'Auftraggeber:in
  *  (Teamleiter/GF) est notifié pour l'accepter (Überwachung). */
 export function organisationVorgeschlagenNotif(zugewiesenVon, { titel, besitzerRolle = null, organisationDeadline = null } = {}) {
