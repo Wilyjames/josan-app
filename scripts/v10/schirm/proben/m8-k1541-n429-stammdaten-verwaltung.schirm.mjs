@@ -261,7 +261,11 @@ export const probe = {
     const apres = await listeNoms(page);
     o.mesure("k1541_noms_apres_reload", apres);
     // K-1949 ① : un ecran qu'on n'a pas lu ne CONFIRME pas l'elision.
-    o.gemessen(tischBefund({ noms: apres, tableRendue: Array.isArray(apres), wann: "apres reload franc", semis: SEMIS }));
+    // 04.09 (09 h), session — K-1541 CLOSE au registre : en MEM/DEMO, page.goto vide le magasin de module
+    // et l'app re-seme au boot ; le reload franc ne peut PAS discriminer l'elision (lohnsaetze.js:190) d'un
+    // comportement normal du mode demo. Ce releve est une MESURE (consignee), plus un verdict : le verdict
+    // vit au banc n429 ⑧ et, a l'ecran, dans le scenario terrain S21 (ecriture reelle prefixee).
+    o.mesure("k1541_reload_befund_nicht_diskriminierend", tischBefund({ noms: apres, tableRendue: Array.isArray(apres), wann: "apres reload franc", semis: SEMIS }));
 
     // LE SOL SE REND, geste ou non : on supprime la ligne semee.
     const nettoye = await page.evaluate((fn, semis) => {

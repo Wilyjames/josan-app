@@ -23,7 +23,7 @@
 // l'executer dans un sandbox `vm` avec ces seules dependances, sur les
 // vrais fichiers du disque, est une PORTE REELLE — le code de production,
 // execute — et non une lecture.
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { readFileSync, existsSync, writeFileSync, unlinkSync } from "node:fs";
 import { join } from "node:path";
 import vm from "node:vm";
@@ -55,16 +55,28 @@ function rejouerSchirmBefund(marche, fichier, modeAttendu) {
   return { logs, rapport: sandbox.rapport };
 }
 
+// 04.09.2026 (09 h), session — K-1970 / K-1971 : ce banc figeait sa premisse sur SCHIRM-PORTE-P5.json,
+// un rapport que la Porte REECRIT a chaque lauf (le lauf de la ronde 9 l a rendu ROUGE avec 60 sondes
+// jouees, et les deux premiers it() ont perdu leur sujet). La premisse est desormais une FIXTURE jetable,
+// ecrite et effacee ici — le patron du troisieme it(), qui n avait jamais rougi.
+const FIXTURE = "___messung-k1804-ohne-messung.json";
+const FIXTURE_RAPPORT = {
+  mode: "LOKAL", verdict: "OHNE MESSUNG", joue_le: "2026-09-03T17:01:22.546Z",
+  sondes: [{ nom: "lohn-ecran-oeil", verdict: "UEBERSPRUNGEN", motif: "braucht sitzung" }, { nom: "anmeldung", verdict: "VERT" }],
+  ohne_messung: { warum: "l ecran est reste indecis (jeton vivant, patience 150 s epuisee) — K-1713" },
+};
 describe("K-1804 — schirmBefund n'imprime plus une cause qu'elle n'a pas mesuree", () => {
-  it("precondition : le rapport reel du dernier lauf de Porte (19h) existe et porte bien OHNE MESSUNG pour P5", () => {
-    expect(existsSync(join(repo, "docs", "AUTOPILOT", "V10", "SCHIRM-PORTE-P5.json"))).toBe(true);
-    const r = JSON.parse(readFileSync(join(repo, "docs", "AUTOPILOT", "V10", "SCHIRM-PORTE-P5.json"), "utf8"));
+  beforeAll(() => writeFileSync(join(repo, "docs", "AUTOPILOT", "V10", FIXTURE), JSON.stringify(FIXTURE_RAPPORT)));
+  afterAll(() => { try { unlinkSync(join(repo, "docs", "AUTOPILOT", "V10", FIXTURE)); } catch { /* deja efface */ } });
+  it("precondition : la premisse FIGEE (fixture jetable, forme du rapport du 03.09 19 h) existe et porte OHNE MESSUNG pour P5", () => {
+    expect(existsSync(join(repo, "docs", "AUTOPILOT", "V10", FIXTURE))).toBe(true);
+    const r = JSON.parse(readFileSync(join(repo, "docs", "AUTOPILOT", "V10", FIXTURE), "utf8"));
     expect(r.verdict).toBe("OHNE MESSUNG");
     expect(r.mode).toBe("LOKAL");
   });
 
   it("rejoue schirmBefund (code REEL, extrait litteralement) sur ce vrai rapport : la phrase menteuse n'est PLUS imprimee", () => {
-    const { logs, rapport } = rejouerSchirmBefund("P5", "SCHIRM-PORTE-P5.json", "LOKAL");
+    const { logs, rapport } = rejouerSchirmBefund("P5", FIXTURE, "LOKAL");
     const texte = logs.join("\n");
     expect(texte).toMatch(/SANS MESURE/);
     // La ligne fautive de K-1804, telle qu'elle sortait avant reparation.
@@ -76,7 +88,7 @@ describe("K-1804 — schirmBefund n'imprime plus une cause qu'elle n'a pas mesur
     // Le motif imprime en premiere ligne EST la valeur mesuree
     // (`ohne_messung.warum`), jamais une phrase fixe : les deux doivent
     // etre identiques mot pour mot.
-    const motifMesure = JSON.parse(readFileSync(join(repo, "docs", "AUTOPILOT", "V10", "SCHIRM-PORTE-P5.json"), "utf8")).ohne_messung.warum;
+    const motifMesure = JSON.parse(readFileSync(join(repo, "docs", "AUTOPILOT", "V10", FIXTURE), "utf8")).ohne_messung.warum;
     expect(rapport.schirm_befund[0].instrument_motif).toBe(motifMesure);
     expect(texte).toContain(motifMesure);
   });
