@@ -212,6 +212,21 @@ async function tippen(page, o, selecteur, texte) {
   await page.keyboard.up("Control");
   await page.keyboard.press("Delete");
   await o.attendre(300);
+  // 04.09.2026 (19 h, trois laufs) : « 12.5125 » — le Ctrl+A/Delete tombait sur la cellule d'AVANT le
+  // re-rendu (la persistance de la frappe precedente remplace l'element), et le second « . » etait refuse
+  // par le champ numerique deja decimal. On VERIFIE que le champ est vide avant de taper ; sinon on le vide
+  // par le setter natif (React voit l'evenement) et on refocalise l'element VIVANT.
+  for (let essai = 0; essai < 3; essai++) {
+    const reste = await page.evaluate((sel) => { const e = document.querySelector(sel); return e ? e.value : null; }, selecteur);
+    if (!reste) break;
+    await page.evaluate((sel) => {
+      const e = document.querySelector(sel); if (!e) return;
+      const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+      setter.call(e, ""); e.dispatchEvent(new Event("input", { bubbles: true }));
+    }, selecteur);
+    await o.attendre(200);
+    await page.click(selecteur);
+  }
   if (texte) await page.type(selecteur, texte, { delay: 80 });
   // Le blur déclenche le journal (`spur`) ET l'écriture ; les 2 s qui
   // suivent sont l'aller-retour de `setStammdaten`, pas un confort : lire
