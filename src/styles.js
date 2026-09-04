@@ -4310,6 +4310,9 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .mat-sheet-kopf>div{flex:1 1 160px;min-width:0}
 .mat-verf .mat-qr-karte>div{flex:1 1 auto;min-width:0}
 .mat-verf .mat-qr-karte>div>b{display:block;overflow-wrap:anywhere}
+/* Dokumente-Matrix (Wilfrid 22 h 40) : le nom et le jeton « gesperrt » ne se touchent plus */
+.ma-dok-name{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:100%}
+.ma-dok-name>.kf-chip{flex:0 0 auto}
 /* ---- fin ronde FORMATAGE ---- */
 
 /* 04.09.2026 (ronde RESPONSIVE) — DEUX CLASSES SANS REGLE, posees par

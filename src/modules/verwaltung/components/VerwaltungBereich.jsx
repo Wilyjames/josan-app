@@ -232,8 +232,10 @@ function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId }) {
             {zeilen.map(({ ma, jeTyp }) => (
               <tr key={ma.id} style={{ cursor: "pointer", background: ma.id === maId ? "rgba(49,89,138,.08)" : undefined }}
                 onClick={() => setMaId(ma.id)} title={tt("Unterlagenkasten öffnen")}>
-                <td className="b">👤 {ma.name}
-                  {gesperrtIds.has(ma.id) && <span className="kf-chip rot" style={{ marginLeft: 6 }}>{tt("gesperrt")}</span>}</td>
+                {/* 04.09 (22 h 40), Wilfrid : « gesperrt n est pas bien ecrit » — le jeton collait au nom ; nom et jeton
+                    vivent dans une rangee flex (.ma-dok-name), le jeton garde sa forme de chip. */}
+                <td className="b"><span className="ma-dok-name"><span>👤 {ma.name}</span>
+                  {gesperrtIds.has(ma.id) && <span className="kf-chip rot">{tt("gesperrt")}</span>}</span></td>
                 {vw.dokumentTypen.map((t) => <td key={t.id}>{zelle(jeTyp.get(t.id))}</td>)}
               </tr>))}
             {!zeilen.length && <tr><td colSpan={1 + vw.dokumentTypen.length} className="fns">{tt("Keine Mitarbeiter.")}</td></tr>}
