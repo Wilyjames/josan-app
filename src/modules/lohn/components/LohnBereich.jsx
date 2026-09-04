@@ -1372,7 +1372,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
           appelle la MÊME fonction — deux calculs pour un même chiffre
           finissent toujours par ne plus dire pareil. */}
       {seg === "abzuege" && <LohnabzuegeTab bearbeiter={tt("Lohnbuchhaltung")} toast={toast} suche={suche}
-        einsaetze={einsaetze} sd={sd} konfig={kfg} ist={ist} statusMap={statusMap} />}
+        einsaetze={einsaetze} sd={sd} konfig={kfg} ist={ist} statusMap={statusMap} drole={drole} />}
       {seg === "klaerung" && <KlaerungTab einsaetze={einsaetze} sd={sd} toast={toast} suche={suche} drole={drole} />}
       {seg === "konditionen" && <KonditionenTab sd={sd} setStammdaten={setStammdaten} kf={kf} toast={toast} />}
     </div>

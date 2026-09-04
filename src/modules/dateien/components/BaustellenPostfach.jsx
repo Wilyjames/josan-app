@@ -582,19 +582,66 @@ export default function BaustellenPostfach(props) {
   const canRech = DARF_RECH.includes(drole);
   const canTank = DARF_TANK.includes(drole);
   const canFoto = DARF_FOTO.includes(drole);
+  // 04.09.2026, ronde 7 — la corbeille des photos de CE Kasten.
+  const [fotoKorb, setFotoKorb] = useState([]);
 
   // n°250 — « ce qu'on ajoute, on doit pouvoir le löschen — partout où on
   // upload » (Wortlaut 19.07, la même clause que les trois autres pièces).
   const delFoto = async (f) => {
     if (!kannSchreiben || !kasten || !f) return;
-    if (!await frage({ titel: tt("Dieses Foto wirklich entfernen?"), text: f.name || "" })) return;
+    // 04.09.2026, ronde 7 — LA PHOTO EST UNE PREUVE : elle va au Papierkorb, et
+    // la question le DIT au lieu de laisser croire à une destruction. Le motif
+    // est obligatoire — c'est lui qu'on relira dans six mois, quand le litige
+    // de Nachtrag portera sur ce qui manque au dossier.
+    const a = await frage({ titel: tt("Dieses Foto wirklich entfernen?"), text: f.name || "",
+      details: tt("Das Foto wandert in den Papierkorb dieses Kastens — es bleibt lesbar und kann mit Grund zurückgeholt werden."),
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
+      okLabel: tt("Entfernen") });
+    if (!a || !a.ok) return;
     try {
       // R21 A13 (Q37, 02.09.2026) : le retrait dit désormais QUI — même
       // `akteur` que les trois autres suppressions de ce panneau.
-      await dateienRepository.fotoLoeschen(kasten.key, f.id, akteur, drole);
+      await dateienRepository.fotoLoeschen(kasten.key, f.id, akteur, drole, (a.text || "").trim());
       qc.invalidateQueries({ queryKey: FOTOS_QK });
-      toast && toast(tt("Foto entfernt"));
+      await ladeFotoKorb();
+      // Deux clés DÉJÀ traduites plutôt qu'une clé neuve : le message dit le
+      // fait NOUVEAU (la pièce est rangée, pas détruite) sans inventer une
+      // chaîne de plus à traduire en cinq langues.
+      toast && toast(tt("Foto entfernt") + " — " + tt("Papierkorb"));
     } catch (e) { toast && toast(tt("Löschen fehlgeschlagen") + (e && e.message ? `: ${e.message}` : ""), "err"); }
+  };
+
+  // ------------------------------------------------------------
+  //  04.09.2026, ronde 7 — LE PAPIERKORB DES FOTOS, DANS LE POSTFACH.
+  //  Relevé de la ronde 6 : « fotoLoeschen reste un hard delete — la photo
+  //  quitte le dossier sans corbeille, alors que le binaire `file:<id>` survit
+  //  déjà ». La corbeille existe depuis aujourd'hui côté magasin ; sans cette
+  //  liste, elle serait un tiroir sans poignée. Elle vit ICI, à l'endroit exact
+  //  où la photo a disparu — pas dans un écran d'administration que le chef de
+  //  chantier n'ouvre jamais.
+  // ------------------------------------------------------------
+  const ladeFotoKorb = async () => {
+    if (!kasten) { setFotoKorb([]); return; }
+    try { setFotoKorb(await dateienRepository.fotoPapierkorb(kasten.key)); }
+    catch { setFotoKorb([]); }
+  };
+  const kastenKey = kasten && kasten.key;
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { ladeFotoKorb(); }, [kastenKey]);
+  const restoreFoto = async (f) => {
+    if (!kannSchreiben || !kasten || !f) return;
+    const a = await frage({ titel: tt("Foto wieder ins Dossier holen — Grund ist Pflicht"), text: f.name || "",
+      details: tt("Das Foto steht wieder im Kasten dieser Baustelle. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf, und die Einsatzleitung wird benachrichtigt."),
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
+      okLabel: tt("Wiederherstellen") });
+    if (!a || !a.ok) return;
+    try {
+      await dateienRepository.fotoWiederherstellen(kasten.key, f.id,
+        { wer: akteur, drole, grund: (a.text || "").trim() });
+      qc.invalidateQueries({ queryKey: FOTOS_QK });
+      await ladeFotoKorb();
+      toast && toast(tt("Foto wiederhergestellt — im Verlauf dokumentiert"));
+    } catch (e) { toast && toast(tt((e && e.message) || "Wiederherstellen fehlgeschlagen"), "err"); }
   };
 
   const delLn = async () => {
@@ -840,6 +887,29 @@ export default function BaustellenPostfach(props) {
                   </div>))}
               </div>
             : <div className="fns">{tt("Noch keine Fotos.")}</div>}
+          {/* 04.09.2026, ronde 7 — le Papierkorb, replié, à l'endroit exact où
+              la photo a disparu. Une corbeille qu'aucun écran ne liste est une
+              pièce perdue avec une cérémonie en plus. */}
+          {!!fotoKorb.length && (
+            <details className="pf-korb" style={{ marginTop: 10 }}>
+              <summary>🗑 {tt("Papierkorb — entfernte Fotos")} ({fotoKorb.length})</summary>
+              <div className="fns">{tt("Nichts ist gelöscht: entfernte Fotos bleiben hier lesbar und kommen mit Grund zurück.")}</div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 6 }}>
+                {fotoKorb.map((f) => (
+                  <div key={f.id} style={{ display: "flex", flexDirection: "column", gap: 2 }}
+                    data-fotokorb={f.id}>
+                    <FotoThumb fileId={f.fileId} name={f.name} note={f.note} onOpen={setVorschau} />
+                    <div className="fns" style={{ maxWidth: 120, color: C.slate }}>
+                      🗑 {f.geloeschtVon || "—"}{f.geloeschtGrund ? " · " + f.geloeschtGrund : ""}</div>
+                    {canFoto && kannSchreiben &&
+                      <button className="linkbtn" style={{ textAlign: "left" }}
+                        data-testid={"foto-zurueck-" + f.id}
+                        title={tt("Grund ist Pflicht")} onClick={() => restoreFoto(f)}>
+                        ↩ {tt("Wiederherstellen")}</button>}
+                  </div>))}
+              </div>
+            </details>
+          )}
         </Sec>
 
         {/* ---------- Ereignisse ---------- */}

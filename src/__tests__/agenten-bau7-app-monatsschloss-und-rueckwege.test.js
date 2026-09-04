@@ -1,0 +1,407 @@
+// ============================================================
+//  04.09.2026 — RONDE 7, CONSTRUCTEUR « app-jsx ». LE BANC DE CE QUI EST BÂTI.
+//
+//  Sept manques nommés par la ronde 6 et par les deux audits, tous situés dans
+//  la propriété de ce territoire (`src/legacy/App.jsx`,
+//  `src/components/OfflineLeiste.jsx`) :
+//
+//   ① S13/S20/S99 — `PlanEdit` ne consultait JAMAIS
+//      `abschlussRepository.istGeschlossen`. On écrivait le statut, l'heure, le
+//      nom d'un homme et on SUPPRIMAIT une Schicht d'un mois déjà payé. C'est
+//      le plus gros manque d'argent du territoire.
+//
+//   ② S20 — `saveIst` (MaPlan) écrivait `state:ist` sur un mois clos EN
+//      SILENCE : la correction n'atteignait jamais la paie, et le toast disait
+//      « gespeichert ». Elle ouvre désormais une Klärung.
+//
+//   ③ ENTSCHEIDUNGEN-OHNE-RÜCKWEG §10 — le <select> de LN_STATI faisait sortir
+//      un LN de `geprueft` sans motif, sans trace, sans rôle et sans verrou de
+//      mois. La vraie porte existait à côté, avec ses quatre gardes.
+//
+//   ④ G8 ① — `sonstigeAntraegeRepository.schichtStorniert` : aucun appelant
+//      d'écran. Les Tausch d'une Schicht annulée n'attendaient qu'une
+//      convergence paresseuse.
+//
+//   ⑤ CHAT — `dupB` renumérote les Kasten (donc DÉPLACE des fils de chat et
+//      des Bestätigungen) sans poser la moindre question, alors que son voisin
+//      `delB` la pose depuis le 04.08.
+//
+//   ⑥ S86 — le bandeau `OfflineLeiste` ne comptait pas ce qui est garé au
+//      compte d'un AUTRE, alors que `ausstehendeFremdeKonten` existe pour ça.
+//
+//   ⑦ S97 — aucune sortie pour une entrée RETENUE de la file. La porte
+//      `ausstandVerwerfen` (corbeille + motif + trace) est arrivée de `lib` :
+//      voici son bouton, et celui du retour.
+//
+//   ⑧ S83 — un droit d'écriture changeait sans que personne ne l'apprenne.
+//
+//  MÉTHODE, celle du banc de la ronde 6 : les PORTES sont JOUÉES sur le
+//  magasin en mémoire (MEM/DEMO) — refus de rôle, refus de mois clos, ligne de
+//  Verlauf relue, cloche relue ; le CÂBLAGE d'écran, qu'un fichier de 11 900
+//  lignes ne laisse pas monter dans un test, est lu à la source ; et le
+//  composant qui tient debout seul (`OfflineLeiste`) est RENDU.
+// ============================================================
+import { describe, it, expect, beforeEach, vi } from "vitest";
+import { readFileSync } from "node:fs";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+
+const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
+const LEISTE = readFileSync(new URL("../components/OfflineLeiste.jsx", import.meta.url), "utf8");
+
+// Les cloches sont interceptées : on veut les LIRE, pas les livrer.
+const GESENDET = [];
+vi.mock("../modules/notifications/repository.js", async (orig) => {
+  const echt = await orig();
+  return { ...echt, notificationsRepository: { ...echt.notificationsRepository,
+    sende: async (n) => { GESENDET.push(n); return n; } } };
+});
+
+const S = await import("../lib/storage.js");
+S.setDemo(true);
+const { setVerlaufAkteur, verlaufListe } = await import("../lib/verlauf.js");
+const { abschlussRepository, ABSCHLUSS_KEY } = await import("../modules/abschluss/repository.js");
+const { lnManagementRepository } = await import("../modules/ln/managementRepository.js");
+const { LN_KEY } = await import("../modules/ln/repository.js");
+const { lohnKlaerungRepository } = await import("../modules/lohn/klaerung.js");
+const { sonstigeAntraegeRepository } = await import("../modules/antraege/repository.js");
+const { antragOffen } = await import("../modules/antraege/logic.js");
+const { AKTION_LABEL } = await import("../modules/verlauf/aktionen.js");
+const OfflineLeiste = (await import("../components/OfflineLeiste.jsx")).default;
+
+const MONAT_ZU = "2026-08";
+const LN_SCHLUESSEL = "2026-W35_0_3";
+
+beforeEach(() => {
+  for (const k of Object.keys(S.MEM)) delete S.MEM[k];
+  GESENDET.length = 0;
+  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+});
+
+/** Ferme un mois SANS passer par `schliessen` : ce banc n'éprouve pas la
+ *  clôture (elle a le sien), il éprouve ce que la clôture INTERDIT. */
+async function monatSchliessen(monat) {
+  await S.sSet(ABSCHLUSS_KEY, { [monat]: { monat, status: "geschlossen",
+    von: "Wilfrid", ts: new Date().toISOString() } });
+  expect(await abschlussRepository.istGeschlossen(monat)).toBe(true);
+}
+
+// ------------------------------------------------------------
+//  ① LE MOIS CLOS ENTRE DANS LE PLAN (S13 / S20 / S99)
+// ------------------------------------------------------------
+describe("① PlanEdit — le mois clôturé refuse la cellule, le statut et la suppression", () => {
+  it("la porte du verrou existe et NOMME le mois, avec la phrase de la maison", () => {
+    expect(APP, "le refus du plan n'est pas branché").toMatch(
+      /const monatSperrt=\(d\)=>\{[\s\S]{0,400}monthLabel\(monatVonTag\(d\)\)[\s\S]{0,200}Monat abgeschlossen: keine Änderung mehr möglich\./);
+    // Il LIT le dépôt, il ne recopie pas la règle.
+    expect(APP).toMatch(/stand\[m\]=!!\(await abschlussRepository\.istGeschlossen\(m\)\)/);
+  });
+
+  it("les SIX portes d'écriture du jour posent la question — cellule, statut, suppression, ligne neuve", () => {
+    const tueren = [
+      [/const setP=\(bi,pi,d,f,v\)=>\{\s*(?:\/\/[^\n]*\n\s*)*if\(monatSperrt\(d\)\)return;/, "setP (le nom sur un jour)"],
+      [/const delP=\(bi,pi,d\)=>\{\s*(?:\/\/[^\n]*\n\s*)*if\(monatSperrt\(d\)\)return;/, "delP (vider la cellule)"],
+      [/const setDay=async\(bi,d,f,v\)=>\{[\s\S]{0,700}?if\(monatSperrt\(d\)\)return;/, "setDay (statut + heure)"],
+      [/const delSchicht=\(bi,d\)=>\{[\s\S]{0,700}?if\(monatSperrt\(d\)\)return;/, "delSchicht"],
+      [/const delSchichtAusfuehren=\(bi,d\)=>\{[\s\S]{0,500}?if\(monatSperrt\(d\)\)return;/, "delSchichtAusfuehren (rappelé par la boîte)"],
+      [/const addForDay=\(d\)=>\{if\(monatSperrt\(d\)\)return;/, "addForDay"],
+    ];
+    for (const [re, nom] of tueren)
+      expect(re.test(APP), `${nom} n'a pas la garde du mois clos`).toBe(true);
+  });
+
+  it("`einplanen` refuse AVANT de pousser une ligne vide — un refus ne laisse rien derrière lui", () => {
+    const bloc = APP.slice(APP.indexOf("const einplanen=(bi,d,n)=>"), APP.indexOf("const einplanen=(bi,d,n)=>") + 700);
+    expect(bloc.indexOf("monatSperrt(d)"), "la garde manque").toBeGreaterThan(-1);
+    expect(bloc.indexOf("monatSperrt(d)"), "la garde arrive après le push")
+      .toBeLessThan(bloc.indexOf("leereZeile()"));
+  });
+
+  it("la question n'est posée qu'UNE fois par semaine affichée, et par mois touché (une KW chevauche deux mois)", () => {
+    expect(APP).toMatch(/const monate=\[\.\.\.new Set\(\[0,1,2,3,4,5,6\]\.map\(d=>\{const dd=dayDate\(week\.monday,d\)/);
+    expect(APP, "l'effet doit se rejouer quand la semaine change").toMatch(/\},\[week&&week\.tag\]\);\s*const monatVonTag=/);
+  });
+
+  it("on ne refuse JAMAIS sur une ignorance : sans réponse, le jour n'est pas verrouillé", () => {
+    // `tagGesperrt` lit un état initialisé à {} : tant que la lecture n'est pas
+    // revenue (ou si elle échoue), la valeur est `false`.
+    expect(APP).toMatch(/const tagGesperrt=\(d\)=>\{const m=monatVonTag\(d\);return !!\(m&&monatZu\[m\]\);\}/);
+    expect(APP).toMatch(/catch\(e\)\{console\.warn\("\[plan\] Abschluss-Stand",e\);stand\[m\]=false;\}/);
+  });
+});
+
+// ------------------------------------------------------------
+//  ② L'IST-ZEIT D'UN MOIS CLOS AIGUILLE VERS LA KLÄRUNG (S20)
+// ------------------------------------------------------------
+describe("② saveIst — la correction d'un mois payé ouvre un cas, elle ne modifie plus septembre en silence", () => {
+  it("l'écran consulte le dépôt et aiguille vers `lohnKlaerungRepository`", () => {
+    const bloc = APP.slice(APP.indexOf("const saveIst=async(e,dd,von,bis)=>"),
+      APP.indexOf("const saveIst=async(e,dd,von,bis)=>") + 2200);
+    expect(bloc).toMatch(/await abschlussRepository\.istGeschlossen\(mon\)/);
+    expect(bloc, "le motif doit être obligatoire").toMatch(/eingabe:\{label:tt\("Grund \(Pflicht\)"\),pflicht:true/);
+    expect(bloc).toMatch(/await lohnKlaerungRepository\.anlegen\(\{name,monat:mon,schicht:e\.id/);
+    // …et l'écriture ordinaire n'a lieu QUE si le mois est ouvert (return avant).
+    expect(bloc.indexOf("return;\n    }"), "le chemin fermé doit sortir avant setIst")
+      .toBeLessThan(bloc.indexOf("setIst({...ist,[e.id]"));
+    expect(bloc).toMatch(/import|an:"dispo:lohn"/);
+  });
+
+  it("la porte de la Klärung EXIGE le motif, écrit sa ligne de Verlauf et nomme le salarié", async () => {
+    await expect(lohnKlaerungRepository.anlegen(
+      { name: "Hasan", monat: MONAT_ZU, schicht: "s1", grund: "" }, "Hasan"))
+      .rejects.toThrow(/Grund/);
+
+    const f = await lohnKlaerungRepository.anlegen(
+      { name: "Hasan", monat: MONAT_ZU, schicht: "s1",
+        grund: "Ist-Zeit-Korrektur nach Monatsabschluss · 06:00–15:30 — Pause falsch erfasst" }, "Hasan");
+    expect(f.status).toBe("Klärung erforderlich");
+    expect(f.monat).toBe(MONAT_ZU);
+    expect(f.von, "le cas est ouvert AU NOM du salarié").toBe("Hasan");
+
+    const log = await verlaufListe();
+    const z = log.find((e) => e.aktion === "lohnklaerung_angelegt");
+    expect(z, "aucune ligne au journal").toBeTruthy();
+    expect(z.domaene).toBe("lohn");
+    expect(z.akteur).toBe("Hasan");
+    expect(String(z.details && z.details.grund)).toMatch(/Pause falsch erfasst/);
+  });
+});
+
+// ------------------------------------------------------------
+//  ③ LE LN : SORTIR DE « GEPRÜFT » PASSE PAR LA PORTE QUI PARLE
+// ------------------------------------------------------------
+describe("③ LNView — le chemin muet du <select> est fermé", () => {
+  const geprueft = { st: "geprueft", wer: "Sakra Ali", pruefer: "LN", pruefTs: "2026-08-31T10:00:00.000Z" };
+
+  it("le <select> renvoie toute sortie de « geprüft » vers `akzeptanzZuruecknehmen`", () => {
+    expect(APP).toMatch(/if\(r\.rec&&r\.rec\.st==="geprueft"&&st!=="geprueft"\)\{\s*\n?\s*akzeptanzZurueck\(r\)/);
+    expect(APP).toMatch(/await lnManagementRepository\.akzeptanzZuruecknehmen\(\{key,rec:r\.rec,grund:a\.text/);
+    // Motif obligatoire, rôle et surcharge de la maison voyagent avec le geste.
+    expect(APP).toMatch(/akzeptanzZurueck=async\(r\)=>\{[\s\S]{0,900}eingabe:\{label:tt\("Grund \(Pflicht\)"\),pflicht:true/);
+    expect(APP).toMatch(/akteur:lnAkteur\(\),rolle:drole,\s*\n?\s*schreibRechte:\(data&&data\.stammdaten&&data\.stammdaten\.schreibrechte\)\|\|null/);
+  });
+
+  it("le <select> lui-même reste réservé — master, chefin, lnb — et les autres profils ne le voient pas", () => {
+    const zeile = APP.split("\n").find((l) => l.includes('className="inp cell ln-st"'));
+    expect(zeile, "le select a disparu").toBeTruthy();
+    const vor = APP.slice(APP.indexOf(zeile) - 160, APP.indexOf(zeile));
+    expect(vor, "le select n'est plus gardé par le rôle")
+      .toMatch(/\["master","chefin","lnb"\]\.includes\(drole\|\|""\)/);
+  });
+
+  it("la porte REFUSE un rôle sans droit, et le refus le NOMME", async () => {
+    await S.sSet(LN_KEY, { [LN_SCHLUESSEL]: geprueft });
+    await expect(lnManagementRepository.akzeptanzZuruecknehmen({
+      key: LN_SCHLUESSEL, rec: geprueft, grund: "Falsche Baustelle", akteur: "Mo",
+      rolle: "material", baustelle: "BS-NORD", wer: "Sakra Ali",
+    })).rejects.toThrow(/dürfen diese Entscheidung zurücknehmen/);
+    // Rien n'a bougé.
+    expect((await S.sGet(LN_KEY, {}))[LN_SCHLUESSEL].st).toBe("geprueft");
+  });
+
+  it("la porte EXIGE le motif", async () => {
+    await S.sSet(LN_KEY, { [LN_SCHLUESSEL]: geprueft });
+    await expect(lnManagementRepository.akzeptanzZuruecknehmen({
+      key: LN_SCHLUESSEL, rec: geprueft, grund: "   ", akteur: "Wilfrid", rolle: "master",
+    })).rejects.toThrow(/Grund ist Pflicht/);
+  });
+
+  it("la porte REFUSE le mois clôturé — et le refus nomme le mois", async () => {
+    await monatSchliessen(MONAT_ZU);
+    await S.sSet(LN_KEY, { [LN_SCHLUESSEL]: geprueft });
+    await expect(lnManagementRepository.akzeptanzZuruecknehmen({
+      key: LN_SCHLUESSEL, rec: geprueft, grund: "Falsche Baustelle", akteur: "Wilfrid",
+      rolle: "master", monat: MONAT_ZU,
+    })).rejects.toThrow(new RegExp(MONAT_ZU));
+    expect((await S.sGet(LN_KEY, {}))[LN_SCHLUESSEL].st).toBe("geprueft");
+  });
+
+  it("acceptée, la reprise repose le LN « à prüfen », écrit sa ligne AVANT/APRÈS et sonne chez le déposant", async () => {
+    await S.sSet(LN_KEY, { [LN_SCHLUESSEL]: geprueft });
+    const res = await lnManagementRepository.akzeptanzZuruecknehmen({
+      key: LN_SCHLUESSEL, rec: geprueft, grund: "Falsche Baustelle zugeordnet",
+      akteur: "Wilfrid", rolle: "master", monat: "2026-09",
+      baustelle: "BS-NORD", wer: "Sakra Ali", maId: "ma-7", sprache: "de",
+    });
+    expect(res.rec.st, "le LN redevient à examiner").toBe("hochgeladen");
+    expect(res.rec.akzeptanzZurueck.warPruefer, "qui avait accepté ne s'efface pas").toBe("LN");
+
+    const log = await verlaufListe();
+    const z = log.find((e) => e.aktion === "ln_akzeptanz_zurueckgenommen");
+    expect(z, "aucune ligne au journal").toBeTruthy();
+    expect(z.vorher).toBe("akzeptiert");
+    expect(z.nachher).toBe("eingereicht");
+    expect(z.grund).toBe("Falsche Baustelle zugeordnet");
+    expect(z.akteur).toBe("Wilfrid");
+
+    const cloche = GESENDET.find((n) => n.typ === "ln_akzeptanz_zurueck");
+    expect(cloche, "le déposant n'est pas prévenu").toBeTruthy();
+    expect(cloche.an).toBe("ma:ma-7");
+    expect(cloche.text).toMatch(/Falsche Baustelle zugeordnet/);
+
+    // …et l'écran sait le NOMMER dans les six langues.
+    expect(AKTION_LABEL.ln_akzeptanz_zurueckgenommen, "libellé manquant").toBeTruthy();
+  });
+});
+
+// ------------------------------------------------------------
+//  ④ LA CASCADE DU STORNO A ENFIN SON DÉCLENCHEUR (G8 ①)
+// ------------------------------------------------------------
+describe("④ setDay — un jour passé « Storniert » éteint les demandes ouvertes sur cette case", () => {
+  const ref = { weekTag: "2026-W36", block: 0, tag: 2, label: "Mi" };
+
+  it("l'appel est posé dans le bloc `wirdStorniert`, best-effort et jamais bloquant", () => {
+    const i = APP.indexOf("if(wirdStorniert){");
+    expect(i, "le bloc du storno a disparu").toBeGreaterThan(-1);
+    const bloc = APP.slice(i, i + 1800);
+    expect(bloc).toMatch(/sonstigeAntraegeRepository\.schichtStorniert\(\{tag:week\.tag,\s*\n?\s*schichtRef:\{weekTag:week\.tag,block:bi,tag:d\}/);
+    expect(bloc, "un effet de bord ne doit jamais manger la saisie")
+      .toMatch(/\.catch\(err=>console\.warn\("\[plan\] Antrag-Kaskade",err\)\)/);
+    // Le motif du storno voyage avec la cascade.
+    expect(bloc).toMatch(/akteur:\(verlaufAkteur\(\)&&verlaufAkteur\(\)\.name\)\|\|drole\|\|null,grund\}/);
+    // L'appel est bien un appel D'ÉCRAN : le nom du dépôt est importé ici.
+    expect(APP).toMatch(/import \{ seedeDemoSonstigeAntraege, sonstigeAntraegeRepository,/);
+  });
+
+  it("la porte ferme la demande ENCORE OUVERTE, et elle seule", async () => {
+    const a = await sonstigeAntraegeRepository.antragStellen({
+      mitarbeiterId: "ma-anna", name: "Anna Muster", typ: "tausch",
+      zielMitarbeiterId: "ma-bodo", grund: "Arzttermin", schichtRef: ref });
+    expect(antragOffen(a.status)).toBe(true);
+    // …et une demande ailleurs, qui ne doit pas bouger.
+    const b = await sonstigeAntraegeRepository.antragStellen({
+      mitarbeiterId: "ma-cem", name: "Cem Yilmaz", typ: "tausch",
+      zielMitarbeiterId: "ma-bodo", grund: "Umzug",
+      schichtRef: { weekTag: "2026-W36", block: 1, tag: 4, label: "Fr" } });
+
+    await sonstigeAntraegeRepository.schichtStorniert({
+      tag: ref.weekTag, schichtRef: ref, akteur: "Wilfrid", grund: "Kunde abgesagt" });
+
+    const liste = (await sonstigeAntraegeRepository.uebersicht()).antraege;
+    expect(antragOffen(liste.find((x) => x.id === a.id).status),
+      "la demande de la case annulée reste ouverte").toBe(false);
+    expect(antragOffen(liste.find((x) => x.id === b.id).status),
+      "la demande d'une AUTRE case a été emportée").toBe(true);
+  });
+
+  it("elle est IDEMPOTENTE : rejouée, elle ne réécrit rien", async () => {
+    const a = await sonstigeAntraegeRepository.antragStellen({
+      mitarbeiterId: "ma-anna", name: "Anna Muster", typ: "tausch",
+      zielMitarbeiterId: "ma-bodo", grund: "Arzttermin", schichtRef: ref });
+    await sonstigeAntraegeRepository.schichtStorniert({ tag: ref.weekTag, schichtRef: ref, akteur: "W" });
+    const zwischen = (await verlaufListe()).length;
+    await sonstigeAntraegeRepository.schichtStorniert({ tag: ref.weekTag, schichtRef: ref, akteur: "W" });
+    expect((await verlaufListe()).length, "le second passage a réécrit").toBe(zwischen);
+    expect(antragOffen((await sonstigeAntraegeRepository.uebersicht())
+      .antraege.find((x) => x.id === a.id).status)).toBe(false);
+  });
+});
+
+// ------------------------------------------------------------
+//  ⑤ DUPLIQUER UN KASTEN SE CONFIRME (CHAT · bloeckeVerschieben)
+// ------------------------------------------------------------
+describe("⑤ dupB — le geste qui renumérote les fils demande d'abord", () => {
+  it("la question arrive AVANT toute écriture, et avant les deux `bloeckeVerschieben`", () => {
+    const i = APP.indexOf("const dupB=async(bi)=>{");
+    expect(i, "dupB n'est plus asynchrone — la question ne peut pas être posée").toBeGreaterThan(-1);
+    const bloc = APP.slice(i, APP.indexOf("const delB=async(bi)=>{"));
+    const iFrage = bloc.indexOf("await frage({titel:tt(\"Baustellenkasten duplizieren?\")");
+    expect(iFrage, "aucune confirmation").toBeGreaterThan(-1);
+    expect(iFrage, "la confirmation arrive après l'écriture").toBeLessThan(bloc.indexOf("mut(w=>{const cp="));
+    // Les APPELS, pas leurs mentions en commentaire (le piège de la maison :
+    // un banc qui lit la source lit aussi ce qu'on écrit à côté).
+    expect(iFrage).toBeLessThan(bloc.indexOf("chatRepository.bloeckeVerschieben(week.tag"));
+    expect(iFrage).toBeLessThan(bloc.indexOf("bestaetigungRepository.bloeckeVerschieben(week.tag"));
+    expect(bloc, "la lecture seule doit sortir en premier").toMatch(/const dupB=async\(bi\)=>\{[\s\S]{0,1400}if\(nurLesen\)return;/);
+    // Le bouton ne laisse pas filer un rejet.
+    expect(APP).toMatch(/onClick=\{\(\)=>\{dupB\(bi\)\.catch\(e=>console\.warn\("\[plan\] duplizieren",e\)\);\}\}/);
+  });
+});
+
+// ------------------------------------------------------------
+//  ⑥ LE BANDEAU DIT CE QUI EST GARÉ AU COMPTE D'UN AUTRE (S86)
+// ------------------------------------------------------------
+describe("⑥ OfflineLeiste — la file d'un autre compte devient visible", () => {
+  it("il LIT la porte prévue pour ça, et il ne l'envoie jamais", () => {
+    expect(LEISTE).toMatch(/ausstehendeFremdeKonten,/);
+    expect(LEISTE).toMatch(/try \{ setFremd\(ausstehendeFremdeKonten\(\)\); \} catch/);
+    // AUCUN bouton sur cette ligne : il n'y a pas de geste juste ici.
+    const i = LEISTE.indexOf("{fremd.map((f) => (");
+    expect(i).toBeGreaterThan(-1);
+    const bloc = LEISTE.slice(i, LEISTE.indexOf("{online && wartend > 0 &&"));
+    expect(bloc.includes("<button"), "on n'envoie jamais la file d'un autre").toBe(false);
+    expect(bloc).toMatch(/className="off-fremd"/);
+  });
+
+  it("« rien à dire » inclut désormais ce cas — sinon le bandeau se tairait justement là", () => {
+    expect(LEISTE).toMatch(/if \(online && !offen && !fremd\.length\) return null;/);
+  });
+
+  it("RENDU : hors mode équipe il ne dit rien du tout — un bandeau permanent n'est plus lu", () => {
+    // `modus()` vaut « lokal » tant qu'aucun pont d'équipe n'est monté : le
+    // composant doit rendre le vide, pas une coquille.
+    expect(renderToStaticMarkup(createElement(OfflineLeiste))).toBe("");
+  });
+});
+
+// ------------------------------------------------------------
+//  ⑦ L'ENTRÉE RETENUE S'ABANDONNE — VERS UNE CORBEILLE (S97)
+// ------------------------------------------------------------
+describe("⑦ WarteschlangeFuss — la file a enfin une sortie honnête", () => {
+  it("le bouton « Verwerfen » existe, avec motif obligatoire, et il consomme la porte de `lib`", () => {
+    expect(APP).toMatch(/await ausstandVerwerfen\(key,a\.text,wer\(\)\)/);
+    expect(APP).toMatch(/const verwerfen=async\(key\)=>\{[\s\S]{0,700}eingabe:\{label:tt\("Grund \(Pflicht\)"\),pflicht:true/);
+    expect(APP).toMatch(/className="fuss-verwerfen"[\s\S]{0,220}✕ \{tt\("Verwerfen"\)\}/);
+  });
+
+  it("la corbeille est RENDUE, avec son retour — jamais un effacement sec", () => {
+    expect(APP).toMatch(/await ausstandWiederherstellen\(key,wer\(\)\)/);
+    expect(APP).toMatch(/↩ \{tt\("Wiederherstellen"\)\}/);
+    expect(APP).toMatch(/setKorb\(verworfeneSchreibungen\(\)\)/);
+  });
+
+  it("le refus de la porte arrive TEL QUEL à l'écran — il n'est pas reformulé ici", () => {
+    expect(APP).toMatch(/if\(!r\|\|!r\.ok\)\{sagen\(tt\(\(r&&r\.fehler\)\|\|"Nichts wurde verworfen"\),"err"\)/);
+  });
+});
+
+// ------------------------------------------------------------
+//  ⑧ UN DROIT QUI CHANGE SE DIT (S83)
+// ------------------------------------------------------------
+describe("⑧ Stammdaten — « Schreibrecht geändert » sonne chez master et chefin", () => {
+  it("la cloche part aux DEUX, jamais au seul auteur, et son id est déterministe", () => {
+    const i = APP.indexOf('aktion:"schreibrechte_geaendert"');
+    expect(i).toBeGreaterThan(-1);
+    const bloc = APP.slice(i, i + 2200);
+    expect(bloc).toMatch(/\["master","chefin"\]\.forEach\(ziel=>\{/);
+    expect(bloc).toMatch(/an:"dispo:"\+ziel,typ:"recht_geaendert"/);
+    expect(bloc).toMatch(/id:`recht-geaendert:\$\{bereich\}`/);
+    // La ligne du journal reste la même : aucun code d'action neuf.
+    expect(bloc).toMatch(/text:`\$\{feld\} — \$\{vorher\|\|tt\("\(keine\)"\)\} → \$\{nachher\|\|tt\("\(keine\)"\)\}/);
+  });
+
+  it("le journal ne dit toujours pas le rien : `vorher===nachher` sort avant tout", () => {
+    const i = APP.indexOf("const rechteSpur=(bereich,vorher,nachher)=>{");
+    const bloc = APP.slice(i, i + 260);
+    expect(bloc).toMatch(/if\(vorher===nachher\)return;/);
+    expect(bloc.indexOf("if(vorher===nachher)return;"))
+      .toBeLessThan(bloc.indexOf("logEreignis("));
+  });
+});
+
+// ------------------------------------------------------------
+//  ⑨ LA MARQUE DE RECTIFICATION ATTEINT ENFIN CELUI QU'ELLE CONCERNE
+// ------------------------------------------------------------
+describe("⑨ MaPlan — l'homme voit que la valeur qui le concerne est démentie", () => {
+  it("la marque est montée sur la carte de jour du Mitarbeiter, au bon repère", () => {
+    const i = APP.indexOf("<SchichtBestaetigung e={e} status={bst}");
+    expect(i, "la carte du MA a changé de forme").toBeGreaterThan(-1);
+    const bloc = APP.slice(i, i + 1400);
+    expect(bloc).toMatch(/<RichtigstellungMarke bezug=\{\{weekTag:week\.tag,bi:e\.block,tag:d\}\}\/>/);
+  });
+
+  it("elle reste montée côté Dispo — on ajoute, on n'efface rien", () => {
+    const treffer = APP.match(/<RichtigstellungMarke /g) || [];
+    expect(treffer.length, "il en manque un des trois montages").toBeGreaterThanOrEqual(3);
+  });
+});

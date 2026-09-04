@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-09-04 04:10.
+Compile le 2026-09-04 05:30.
 
 ## Le compte
 
@@ -44,7 +44,7 @@ Modules de src/modules sans UNE citation du Wortlaut :
 | 14 | BAUSTELLENBOX SANS LN — TROIS voies, toutes depuis la box : | R2 | 0 | — |
 | 16 | RELIER le Datencenter et la réclamation de LN AU CÔTÉ MITARBEITER et | R2 | 0 | — |
 | 17 | PROPAGATION UNIVERSELLE : dès qu'un LN OU une RECHNUNG est zugeordnet, | R2 | 21 | — |
-| 18 | L'attribution par A-NUMMER porte sur un EINSATZZEITRAUM À PRÉCISER : | R19 | 38 | R06 |
+| 18 | L'attribution par A-NUMMER porte sur un EINSATZZEITRAUM À PRÉCISER : | R19 | 39 | R06 |
 | 19 | CRITÈRE EXACT de l'attribution groupée : TOUS les chantiers ayant | R19 | 26 | — |
 | 20 | Le DATENCENTER doit être DYNAMIQUE et SYNCHRONE avec toute l'app : | R22 | 0 | — |
 | 21 | IMPORT DEPUIS LE DATENCENTER : pour remplir un BAUSTELLEN-BOX | R22 | 0 | — |
@@ -58,7 +58,7 @@ Modules de src/modules sans UNE citation du Wortlaut :
 | 29 | LE KRAFTSTOFF SAISIT LES ADRESSES PRÉCISES DES BAUSTELLEN. | R15 | 0 | — |
 | 30 | LES NOMS PROPOSÉS DOIVENT CORRESPONDRE À LA FONCTION VOULUE. | R8 | 0 | — |
 | 31 | UN JUSTIFICATIF DÉPOSÉ PORTE SA BAUSTELLE, ET S'Y RANGE TOUT SEUL | R21 | 1 | — |
-| 32 | LA LEISTUNGSNOTE RESTE INTERNE. Le Mitarbeiter NE DOIT PAS voir sa | R20 | 9 | R20 |
+| 32 | LA LEISTUNGSNOTE RESTE INTERNE. Le Mitarbeiter NE DOIT PAS voir sa | R20 | 10 | R20 |
 | 33 | UN CONGÉ NE TOUCHE PAS AU PLAN SANS L'ACCORD DE L'EINSATZLEITER. | R8 | 6 | — |
 | 34 | AUCUNE ZUORDNUNG AUTOMATIQUE N'EST DÉFINITIVE SANS UN HOMME. | R19 | 6 | — |
 | 35 | AUCUNE FONCTION SANS CODE, NULLE PART. | R1 | 2 | — |
@@ -189,7 +189,7 @@ Modules de src/modules sans UNE citation du Wortlaut :
 | 167 | UN GROUPE REPLIÉ PORTE LA COULEUR DE SON ITEM LE PLUS URGENT, | R17 | 3 | — |
 | 168 | LA CLOCHE « BELEGUNG OHNE MITARBEITER-KONTO » SONNE TANT QUE | R13 | 3 | R13 |
 | 169 | « HANS MÜLLER » ET « hans müller » SONT LE MÊME HOMME. | R22 | 23 | R13 |
-| 170 | PAS DE ZUORDNUNG SANS PERMIS AU DOSSIER — L'ABSENT REFUSE | R12 | 11 | R12 R14 |
+| 170 | PAS DE ZUORDNUNG SANS PERMIS AU DOSSIER — L'ABSENT REFUSE | R12 | 12 | R12 R14 |
 | 171 | LA PORTE DU PLANNING EXIGE UN SALARIÉ ENREGISTRÉ. | R8 | 6 | R07 R08 |
 | 172 | LA CLOCHE DE LA DISPOSITION SUIT L'UNION, ET SON TEXTE NOMME | R17 | 7 | R11 |
 | 173 | LE MOT `hoch` PORTE LE DEVOIR D'UN `wichtig`. | R17 | 7 | R17 |

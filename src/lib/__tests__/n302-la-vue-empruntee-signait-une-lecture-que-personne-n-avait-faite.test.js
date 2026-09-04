@@ -166,7 +166,8 @@ describe("n302 SOURCE — les trois écritures de lecture lisent enfin le drapea
     // La question des DROITS appartient à Wilfrid : la correction ne la préjuge pas.
     expect(APP).toMatch(/onEntscheidung=\{async\(n,kind\)=>\{/);
     expect(BELL).toMatch(/if \(aktion\.kind === "bestaetigen"\) \{ if \(!n\.bestaetigt_am\) bestaetigen\(n\.id\); return; \}/);
-    expect(BELL).toMatch(/if \(aktion\.kind === "ablehnen"\) \{ ablehnen\(n\.id\); return; \}/);
+    // 04.09 (ronde 7) : le refus transporte le motif saisi a l ecran — la forme change, l acte reste le meme.
+    expect(BELL).toMatch(/if \(aktion\.kind === "ablehnen"\) \{ ablehnen\(n\.id, \(opt && opt\.grund\) \|\| null\); return; \}/);
     // ni la garde des droits (`quittiert`) ne se glisse dans un acte…
     expect(BELL).not.toMatch(/quittiert && [^\n]*bestaetigen\(/);
     expect(BELL).not.toMatch(/quittiert && [^\n]*ablehnen\(/);

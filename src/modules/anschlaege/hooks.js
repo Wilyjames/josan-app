@@ -11,6 +11,7 @@ import {
 import {
   anschlaegeFuer, alleAnschlaege, leserTokens, leserId as leserIdOf,
   hatGelesen, lesungenBilanz, ungeleseneAnzahl, anschlagEmpfaenger, anschlagZiel,
+  offeneLeser,
 } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { anschlagNotif } from "../notifications/ereignisse.js";
@@ -107,6 +108,75 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
         if (!id2) return;
         await anschlaegeRepository.alsGelesen({ id, leserId: id2 });
         refetch();
+      },
+      // ------------------------------------------------------------
+      //  04.09.2026 — R7 · LES TROIS GESTES QUI MANQUAIENT AU BRETT.
+      // ------------------------------------------------------------
+      //  ① CORRIGER un avis SANS perdre les signatures : l'annonce garde son
+      //  id, donc ses accusés ; ceux qui l'ont signée sont RE-PRÉVENUS, parce
+      //  qu'ils ont signé un texte qui vient de changer. La cloche est
+      //  best-effort — un avis corrigé et écrit ne se dé-écrit pas parce
+      //  qu'une notification est tombée.
+      aendern: async (id, felder, grund) => {
+        const { leser: L, empfaengerQuellen: Q } = ref.current;
+        const r = await anschlaegeRepository.aendern({
+          ...felder, id, grund,
+          von: (L && L.name) || null, vonRolle: (L && L.drole) || null,
+        });
+        try {
+          const adressen = anschlagEmpfaenger(r.anschlag, Q || {});
+          if (adressen.length) {
+            await notificationsRepository.sendeAlle(adressen.map((an) => ({
+              ...anschlagNotif(an, r.anschlag),
+              id: "anschlag_geaendert:" + r.anschlag.id + ":" + an,
+              prioritaet: "wichtig",
+              titel: "Anschlag geändert",
+              text: r.anschlag.titel || "",
+            })));
+          }
+        } catch (e) { console.warn("[anschlaege] Änderungs-Benachrichtigung", e); }
+        refetch();
+        return r;
+      },
+      //  ② RETIRER une signature posée par erreur (la sienne, ou celle qu'un
+      //  gestionnaire doit corriger sur la fiche de quelqu'un).
+      lesungZuruecknehmen: async (id, leserId, grund) => {
+        const { leser: L, mId: id2 } = ref.current;
+        const r = await anschlaegeRepository.lesungZuruecknehmen({
+          id, leserId: leserId || id2, grund,
+          von: (L && L.name) || null, vonRolle: (L && L.drole) || null,
+        });
+        refetch();
+        return r;
+      },
+      //  ③ RAPPELER nommément ceux qui n'ont pas signé (S62). Ce n'est pas
+      //  une écriture sur l'Aushang : c'est une cloche, avec un id
+      //  déterministe par personne et par annonce — un second rappel REMPLACE
+      //  le premier au lieu d'empiler deux avis identiques.
+      erinnern: async (id) => {
+        const { empfaengerQuellen: Q } = ref.current;
+        const a = (liste || []).find((x) => x && x.id === id);
+        if (!a) return { erinnert: 0 };
+        const offen = offeneLeser(a, lesungen, Q || {});
+        if (!offen.length) return { erinnert: 0 };
+        await notificationsRepository.sendeAlle(offen.map((p) => ({
+          an: "ma:" + p.id, typ: "anschlag_erinnerung",
+          id: "anschlag_erinnerung:" + id + ":ma:" + p.id,
+          prioritaet: "wichtig",
+          titel: "Lesebestätigung fehlt",
+          text: a.titel || "",
+          // Le Mitarbeiter lit les Aushänge dans son onglet « Chat » — même
+          // cible que `anschlagNotif`, jamais une seconde règle sur la même
+          // question (une cloche qui ouvre un écran inexistant ne vaut pas
+          // mieux que pas de cloche).
+          ziel: { tab: "chat" },
+        })));
+        return { erinnert: offen.length };
+      },
+      offeneLeser: (id) => {
+        const { empfaengerQuellen: Q } = ref.current;
+        const a = (liste || []).find((x) => x && x.id === id);
+        return a ? offeneLeser(a, lesungen, Q || {}) : [];
       },
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps

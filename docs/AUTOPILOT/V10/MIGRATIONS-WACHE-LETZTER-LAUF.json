@@ -1,8 +1,10 @@
 {
-  "joue_le": "2026-09-04T02:14:11.658Z",
-  "verdikt": "GRUEN",
-  "gruende": [],
-  "migrationen_depot": 57,
+  "joue_le": "2026-09-04T02:54:03.452Z",
+  "verdikt": "ROT",
+  "gruende": [
+    "1 migration(s) du depot JAMAIS appliquee(s) en base : 20260904120000"
+  ],
+  "migrationen_depot": 58,
   "migrationen_basis": 57,
   "dateien_missgestaltet": [],
   "abdruck": "e1334423811b0fb8b7cb1d3cf8212f6fc14ba7626b1f15336733c9329544e085",

@@ -2274,6 +2274,33 @@ export function distanzSchluesselTeile(schluessel) {
   return { art: t[1], von: t[2], nach: t[3] };
 }
 
+// ------------------------------------------------------------
+//  04.09.2026, ronde 7 — LES CASES, RENDUES LISIBLES POUR UN ÉCRAN.
+//
+//  L'écran de correction du km (DistanzKorrektur) doit montrer des TRAJETS,
+//  pas des clés. La relecture passe par `distanzSchluesselTeile`, la seule
+//  fonction qui sache défaire une clé — et, comme `matrixInvalidieren` juste
+//  en dessous, une clé qu'on ne sait pas relire n'est PAS affichée comme un
+//  trajet : on ne montre pas ce qu'on ne comprend pas, et on ne l'offre
+//  surtout pas à la correction.
+// ------------------------------------------------------------
+/** Les cases d'une matrice, en lignes triées : `{schluessel, art, von, nach,
+ *  km, quelle, lage}`. `filter` cherche des DEUX côtés du trajet. */
+export function zeilenAusMatrix(matrix, filter = "") {
+  const f = String(filter || "").trim().toLowerCase();
+  return Object.keys(matrix || {})
+    .map((k) => {
+      const t = distanzSchluesselTeile(k);
+      if (!t) return null;
+      const e = matrix[k] || {};
+      return { schluessel: k, art: t.art, von: t.von, nach: t.nach,
+        km: e.km == null ? null : e.km, quelle: e.quelle || "", lage: e.lage || "" };
+    })
+    .filter(Boolean)
+    .filter((z) => !f || z.von.includes(f) || z.nach.includes(f))
+    .sort((a, b) => a.von.localeCompare(b.von) || a.nach.localeCompare(b.nach));
+}
+
 /** Retire les cases qui touchent l'une des adresses données — et RIEN
  *  d'autre.
  *

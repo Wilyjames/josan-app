@@ -11,6 +11,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
+// 04.09.2026, R7 — la matrice d'écriture, lue par l'écran (comme
+// UnterkunftHaeuser.jsx depuis la ronde 13) : le démenti d'une décision de
+// Rückgabe appartient au domaine `material`, pas à qui a le menu.
+import { darfSchreiben } from "../../../lib/roles.js";
 import { C } from "../../../styles.js";
 import { clean } from "../../../lib/format.js";
 import { berlinDatum, berlinZeit } from "../../../lib/dates.js";
@@ -70,12 +74,33 @@ function PruefFoto({ fileId, name, onLoaded, onOpen }) {
 }
 
 export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], wer, toast, openId, openEinheit=null, onOpenConsumed,
-  admin = false, onPlanMengeAendern }) {
+  admin = false, onPlanMengeAendern,
+  // 04.09.2026, R7 — le rôle, pour les gestes NEUFS de cet écran (la révision
+  // d'une décision de Rückgabe). Le défaut « material » garde le
+  // comportement d'aujourd'hui pour les appelants qui ne le passent pas
+  // encore : App.jsx ouvre déjà cet écran aux seuls MATERIAL_SCHREIBT.
+  drole = "material", startTab = "uebersicht" }) {
+  const darfIchSchreiben = darfSchreiben("material", drole);
   const inventar = useMemo(() => mat.inventar || [], [mat.inventar]);
   const bewegungen = useMemo(() => mat.bewegungen || [], [mat.bewegungen]);
   const rueckgaben = useMemo(() => mat.rueckgaben || [], [mat.rueckgaben]);
   const offenePruefungen = useMemo(() => rueckgaben.filter((r) => r.status === "pruefung")
     .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))), [rueckgaben]);
+  // ============================================================
+  //  04.09.2026, constructeur R7 — L'ONGLET NE MONTRAIT QUE CE QUI ATTEND
+  //  (ronde-6-offen n°7 : « l onglet Prufung ne liste que `pruefung` […]
+  //  un refus errone laisse un homme debiteur »).
+  //
+  //  Une décision prise quittait l'écran pour toujours : ni relecture, ni
+  //  retour. Les vingt dernières restent donc VISIBLES, avec le nom de qui
+  //  a décidé et son motif — c'est là, et seulement là, qu'on peut se
+  //  démentir. La liste est bornée : cet onglet sert à décider, pas à
+  //  archiver (le Journal, lui, garde tout).
+  // ============================================================
+  const entschiedeneRueckgaben = useMemo(() => rueckgaben
+    .filter((r) => r.status === "akzeptiert" || r.status === "abgelehnt")
+    .sort((a, b) => String(b.pruefTs || b.createdAt).localeCompare(String(a.pruefTs || a.createdAt)))
+    .slice(0, 20), [rueckgaben]);
   const baustellen = useMemo(() => aktiveBaustellenNamen(weeks), [weeks]);
   // Bloc 18 : l'aperçu Echtzeit — recalculé à chaque invalidation (QR + plan).
   // n°257 : les Rückgaben en Prüfung font partie du statut réel d'une position
@@ -198,7 +223,10 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   const vorschlaege = useMemo(() => materialVorschlaege(inventar, bewegungen, weeks, { entscheidungen: mat.vorschlagEntscheidungen, rueckgaben }),
     [inventar, bewegungen, weeks, mat.vorschlagEntscheidungen, rueckgaben]);
 
-  const [tab, setTab] = useState("uebersicht");
+  // 04.09.2026, R7 — l'onglet d'ouverture est un PARAMÈTRE, comme l'est déjà
+  // le deep-link `openId` (il force « artikel », l.255). L'appelant qui sait
+  // où il envoie l'utilisateur le dit ; le défaut ne change pas.
+  const [tab, setTab] = useState(startTab);
   const [aktiv, setAktiv] = useState(null);
   const [aktivEinheit, setAktivEinheit] = useState(null);
   const [vorschlagAktion, setVorschlagAktion] = useState(null);
@@ -469,6 +497,30 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
       await mat.rueckgabeEntscheiden({ id: r.id, status, wer, notiz });
       toast && toast(status === "akzeptiert" ? tt("Rückgabe freigegeben — Bestand aktualisiert") : tt("Rückgabe abgelehnt"));
       setAblOffen(null); setAblGrund("");
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+    setBusyId(null);
+  };
+  // 04.09.2026, R7 — LE DÉMENTI. La décision de Rückgabe est la seule qui
+  // DÉCHARGE (ou laisse débiteur) un homme : elle reste révisable, avec un
+  // motif Pflicht posé par la boîte de la maison (n°124, jamais un prompt).
+  const neuEntscheiden = async (r, status) => {
+    const a = await frage({
+      titel: status === "akzeptiert"
+        ? tt("Ablehnung zurücknehmen — warum? (Pflicht)")
+        : tt("Freigabe zurücknehmen — warum? (Pflicht)"),
+      text: `${r.maName} · ${r.menge} · ${r.baustelle}`,
+      details: status === "akzeptiert"
+        ? tt("Das Material wird jetzt ins Lager gebucht und der Mitarbeiter entlastet.")
+        : tt("Die Rückbuchung wird entfernt — das Material bleibt dem Mitarbeiter zugeordnet."),
+      eingabe: { label: tt("Grund"), pflicht: true },
+      okLabel: tt("Entscheidung ändern") });
+    if (!a || !a.ok || !clean(a.text)) return;
+    setBusyId(r.id);
+    try {
+      await mat.rueckgabeNeuEntscheiden({ id: r.id, status, wer, grund: a.text });
+      toast && toast(status === "akzeptiert"
+        ? tt("Rückgabe freigegeben — Bestand aktualisiert")
+        : tt("Freigabe zurückgenommen — das Material bleibt zugeordnet"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
     setBusyId(null);
   };
@@ -777,6 +829,41 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                     </div>}
                 </article>;
               })}</div>}
+
+            {/* ============================================================
+                04.09.2026, R7 — LES DÉCISIONS DÉJÀ PRISES, ET LEUR DÉMENTI.
+                Une Rückgabe refusée laisse l'homme DÉBITEUR du matériel ;
+                une Rückgabe libérée le décharge. Les deux se corrigent ici,
+                avec motif obligatoire — nulle part ailleurs dans le dépôt.
+                ============================================================ */}
+            {entschiedeneRueckgaben.length > 0 &&
+              <div style={{ marginTop: 16 }}>
+                <div className="mat-pruef-label">🕓 {tt("Zuletzt entschieden — Entscheidung änderbar")}</div>
+                <div className="kf-liste" style={{ marginTop: 6 }}>{entschiedeneRueckgaben.map((r) => {
+                  const a = artById.get(r.artikelId);
+                  const frei = r.status === "akzeptiert";
+                  return <div className={"kf-item " + (frei ? "gruen" : "rot")} key={"e-" + r.id}>
+                    <div className="kf-item-h"><b className="kf-item-t">📦 {(a && a.name) || r.artikelId}</b>
+                      <span className="grow" />
+                      <span className={"kf-chip " + (frei ? "gruen" : "rot")}>
+                        {frei ? tt("freigegeben") : tt("abgelehnt")}</span></div>
+                    <div className="kf-item-z"><span><b>{r.menge}</b> {(a && a.einheit) || tt("Stück")}</span>
+                      <span>👤 {r.maName}</span><span>🚧 {r.baustelle}</span>
+                      <span>✅ {r.pruefer || tt("—")}</span>
+                      {r.pruefNotiz && <span>📝 {r.pruefNotiz}</span>}
+                      {r.ersteEntscheidung && <span className="fns">↩ {tt("zuvor")}: {tt(r.ersteEntscheidung)}</span>}</div>
+                    {darfIchSchreiben &&
+                      <div className="kf-lt-akt no-print">
+                        <button className="btn-ghost sm" disabled={busyId === r.id}
+                          title={frei
+                            ? tt("Die Freigabe war ein Irrtum — das Material bleibt dem Mitarbeiter zugeordnet")
+                            : tt("Die Ablehnung war ein Irrtum — der Mitarbeiter wird entlastet")}
+                          onClick={() => neuEntscheiden(r, frei ? "abgelehnt" : "akzeptiert")}>
+                          ↩ {tt("Entscheidung ändern")}</button>
+                      </div>}
+                  </div>;
+                })}</div>
+              </div>}
           </div>
         </section>}
 

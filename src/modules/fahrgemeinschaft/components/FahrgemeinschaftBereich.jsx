@@ -31,17 +31,27 @@ import FgStatistik from "./FgStatistik.jsx";
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
+// 04.09.2026, R7 — la matrice d'écriture (roles.js:784), lue par l'écran.
+import { darfSchreiben } from "../../../lib/roles.js";
 
 
-export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen = [], weeks = [], baustellenAdr = {}, toast, akteur = "Einsatzplanung", drole = "einsatzleiter" }) {
+export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen = [], weeks = [], baustellenAdr = {}, toast, akteur = "Einsatzplanung", drole = "einsatzleiter", startSeg = "vorschlaege" }) {
   const fpk = useFuhrpark();
   // Stabilisé : sans cela le `|| []` fabrique un tableau neuf à chaque rendu et
   // relance les useMemo qui en dépendent.
   const fahrzeuge = useMemo(() => fpk.fahrzeuge || [], [fpk.fahrzeuge]);
-  const [seg, setSeg] = useState("vorschlaege");
+  // 04.09.2026, R7 — le segment d'ouverture est un PARAMETRE : l'appelant qui
+  // sait ou il envoie l'utilisateur le dit, et le defaut ne change pas.
+  const [seg, setSeg] = useState(startSeg);
   const [datum, setDatum] = useState(heute());
   const [form, setForm] = useState({ baustelle: "", abfahrtOrt: "", abfahrtZeit: "", zielOrt: "", fahrerId: "", fahrzeugId: "", plaetze: "", mehrfahrzeugGrund: "" });
   const [zustieg, setZustieg] = useState(null); // { fahrtId, maId }
+  // 04.09.2026, R7 — la Fahrt en cours de correction : { id, fahrerId,
+  // fahrzeugId, abfahrtZeit, abfahrtOrt }. Une seule à la fois.
+  const [bearbeiten, setBearbeiten] = useState(null);
+  // Le droit d'écrire dans le domaine, lu à la matrice (roles.js:784) et non
+  // recopié : le geste NEUF de cet écran s'efface quand elle dit non.
+  const darfIchSchreiben = darfSchreiben("fahrgemeinschaft", drole);
 
   // Les cinq clés du module + l'Unterkunft (point de départ §5C) + le
   // Kraftstoff (§16) — invalidées par le préfixe "fahrgemeinschaft".
@@ -115,6 +125,35 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
     zeitfenster: +regeln.zeitToleranzMin || 60 }),
     [weeks, datum, mitarbeiter, fpk.fuehrerscheine, fpk.zuordnungen, baustellenAdr, alle,
       unterkuenfte, regeln.zeitToleranzMin]);
+
+  // ============================================================
+  //  04.09.2026, constructeur R7 — ENREGISTRER LA CORRECTION D'UNE FAHRT.
+  //
+  //  La porte `aendern` (repository.js:110) porte DÉJÀ les trois gardes que
+  //  ce geste appelle : le permis du NOUVEAU conducteur au JOUR de la Fahrt
+  //  (Wortlaut 170 / Q16), le véhicule qui peut rouler, et le motif du
+  //  deuxième véhicule quand la destination change. Elles ne valent que si
+  //  l'écran leur passe leurs PARAMÈTRES : `fahrzeuge` et `fuehrerscheine`
+  //  voyagent donc avec le patch, exactement comme à la création (l.159).
+  //  Un refus se MONTRE — il ne part pas en promesse non tenue.
+  // ============================================================
+  const fahrtSpeichern = async (f) => {
+    if (!bearbeiten || bearbeiten.id !== f.id) return;
+    const patch = {
+      fahrerId: bearbeiten.fahrerId || "",
+      fahrerName: maName(bearbeiten.fahrerId) || f.fahrerName || "",
+      fahrzeugId: bearbeiten.fahrzeugId || "",
+      privatAuto: bearbeiten.fahrzeugId === "privat",
+      abfahrtZeit: bearbeiten.abfahrtZeit || "",
+      abfahrtOrt: bearbeiten.abfahrtOrt || "",
+      fahrzeuge, fuehrerscheine: fpk.fuehrerscheine || {},
+    };
+    try {
+      await fahrgemeinschaftRepository.aendern(f.id, patch, akteur);
+      setBearbeiten(null);
+      toast && toast(tt("Fahrt geändert ✓"));
+    } catch (e) { toast && toast(e.message, "err"); }
+  };
 
   const fahrtAusVorschlag = async (v) => {
     try {
@@ -295,7 +334,51 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
                     toast && toast(tt("Fahrt gelöscht — Akt im Verlauf."));
                   } catch (err) { toast && toast(err.message, "err"); }
                 }}>🗑</button>
+                {/* ============================================================
+                    04.09.2026, constructeur R7 — G8 porte ROUGE ④ et
+                    ronde-6-offen n°19 : « le ✎ Fahrt bearbeiten : `_roh.aendern`
+                    (repository.js:91) porte deja la garde permis ecrite pour ce
+                    geste et n a AUCUN appelant d ecran ; le champ Fahrer n existe
+                    qu a la creation ».
+                    La porte était écrite, gardée (permis au JOUR de la Fahrt,
+                    véhicule roulant, motif du 2e véhicule) — et personne ne
+                    pouvait l'ouvrir : changer de conducteur exigeait de
+                    SUPPRIMER la Fahrt et ses passagers, puis de tout ressaisir.
+                    ============================================================ */}
+                {darfIchSchreiben &&
+                  <button className="btn-ghost sm" title={tt("Fahrer, Fahrzeug oder Abfahrt korrigieren — der Führerschein wird erneut geprüft")}
+                    onClick={() => setBearbeiten(bearbeiten && bearbeiten.id === f.id ? null : {
+                      id: f.id, fahrerId: f.fahrerId || "", fahrzeugId: f.fahrzeugId || "",
+                      abfahrtZeit: f.abfahrtZeit || "", abfahrtOrt: f.abfahrtOrt || "" })}>
+                    ✎ {tt("Fahrt bearbeiten")}</button>}
               </div>
+              {bearbeiten && bearbeiten.id === f.id &&
+                <div className="fgrid no-print" style={{ marginTop: 8 }}>
+                  <label>{tt("Fahrer")}
+                    <select className="inp" value={bearbeiten.fahrerId}
+                      onChange={(e) => setBearbeiten({ ...bearbeiten, fahrerId: e.target.value })}>
+                      <option value="">{tt("— Fahrer —")}</option>
+                      {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+                    </select></label>
+                  <label>{tt("Fahrzeug")}
+                    <select className="inp" value={bearbeiten.fahrzeugId}
+                      onChange={(e) => setBearbeiten({ ...bearbeiten, fahrzeugId: e.target.value })}>
+                      <option value="">{tt("— Fahrzeug —")}</option>
+                      <option value="privat">{tt("Privatauto")}</option>
+                      {fahrzeuge.map((z) => <option key={z.id} value={z.id}>{z.kennzeichen || z.id}</option>)}
+                    </select></label>
+                  <label>{tt("Abfahrt")}
+                    <input className="inp" value={bearbeiten.abfahrtZeit}
+                      onChange={(e) => setBearbeiten({ ...bearbeiten, abfahrtZeit: e.target.value })} /></label>
+                  <label>{tt("Abfahrtsort")}
+                    <input className="inp" value={bearbeiten.abfahrtOrt}
+                      onChange={(e) => setBearbeiten({ ...bearbeiten, abfahrtOrt: e.target.value })} /></label>
+                  <div className="fakt">
+                    <button className="btn-ghost sm" onClick={() => setBearbeiten(null)}>{tt("Abbrechen")}</button>
+                    <button className="btn-prim" style={{ width: "auto" }}
+                      onClick={() => fahrtSpeichern(f)}>{tt("Speichern")}</button>
+                  </div>
+                </div>}
             </div>))}
           {!fahrten.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Keine Fahrt an diesem Tag.")}</div>}
 

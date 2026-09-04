@@ -149,7 +149,30 @@ export const DISPO_ALLOW={
  // Verlauf global). Niveau stats_voll (§3.4). Ses vues propres = koord
  // (Koordinations-Cockpit), todosall (Aufgaben aller Abteilungen + zuweisen),
  // ziele (Tages-/Wochenziele), ueberwachung (Fortschritt zugewiesener Aufgaben).
- teamleiter:["unterkunft","fahrgemeinschaft","koord","todosall","ziele","ueberwachung","cockpit",...STATS_BASE,"finanzen","fuel","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","notation","verlauf","projekte","todos","konto","showroom"],
+ // ------------------------------------------------------------
+ //  04.09.2026, ronde 7 — « stamm » : LE DROIT EXISTAIT, L'ÉCRAN ÉTAIT FERMÉ.
+ //
+ //  CE QUI ÉTAIT MESURÉ. Le Wortlaut dit : « la règle d'accès et d'écriture en
+ //  détail du tableau de planification peut être changée par l'administrateur,
+ //  le geschäftsführer ou LE CHEF D'ÉQUIPE ». `DARF_RECHTE_AENDERN` (plus bas)
+ //  le nomme, et l'écran qui porte ce réglage le laisse passer :
+ //  `Stammdaten#darfRegelnAendern` (App.jsx) rend les deux sections
+ //  « SCHREIBRECHTE » et « NACHWEISE — SPERRREGEL » pour lui. Mais `stamm`
+ //  n'était pas dans SA liste de vues : `go()` filtre sur cette liste, et le
+ //  Teamleiter ne pouvait JAMAIS atteindre l'écran. Un droit écrit trois fois
+ //  dans le code, et hors d'atteinte de la personne à qui il est adressé —
+ //  exactement le mensonge d'écran que cette ronde répare.
+ //
+ //  CE QU'IL GAGNE, NOMMÉ : l'écran Stammdaten dans l'état où la Verwaltung
+ //  l'a déjà (Parameter, Pausenregel, liste des Mitarbeiter, Excel), PLUS les
+ //  deux sections `darfRegelnAendern` qui sont l'objet de la clause. Ce qui
+ //  reste réservé à l'Administrator ne bouge pas d'un octet : DEMO-MODUS,
+ //  « App-Datei mit Daten », DISPOSITION-ZUGÄNGE (dispoPin & rôles) sont sous
+ //  `istAdmin(drole)` dans le composant, pas sous la liste des vues.
+ //  Personne ne PERD rien : c'est un ajout en fin de liste, et `allow[0]`
+ //  (la vue d'atterrissage, n°156) reste « unterkunft ».
+ // ------------------------------------------------------------
+ teamleiter:["unterkunft","fahrgemeinschaft","koord","todosall","ziele","ueberwachung","cockpit",...STATS_BASE,"finanzen","fuel","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","notation","verlauf","projekte","stamm","todos","konto","showroom"],
  // Wortlaut 23.07 (11) : l'Einsatzleitung a accès au FUHRPARK (Übersicht
  // voitures, Führerscheine, protocoles) pour planifier entsprechend.
  // Cahier §9 (Bloc 3, 04.08) : Unterkunft (🏠) + Fahrgemeinschaft — la planification
@@ -693,6 +716,41 @@ export const SCHREIB_BEREICHE = {
   nachtrag_entscheiden: { label: "Nachträge entscheiden", standard: ["master", "chefin"] },
   // fermer / rouvrir un mois — la photo qui arrete les chiffres
   abschluss: { label: "Monatsabschluss", standard: ["master", "chefin", "lohn"] },
+  // ------------------------------------------------------------
+  //  04.09.2026, ronde 7 — LE LEISTUNGSNACHWEIS ENTRE DANS LA MATRICE.
+  //
+  //  CE QUI ETAIT MESURE. `ln/managementRepository.js` (l.112) porte
+  //  `LN_ENTSCHEIDER_STANDARD = ["master","chefin","lnb"]` a cote de sa porte,
+  //  et `lnEntscheider(schreibRechte)` lit DEJA la surcharge `schreibRechte.ln`
+  //  — une surcharge qu'aucun ecran ne pouvait produire, parce que le tableau
+  //  des Schreibrechte (App.jsx, Stammdaten) ne rend QUE les cles de cette
+  //  table. Le droit d'invalider un LN accepte etait donc reglable par la
+  //  fonction, et inatteignable par la Geschaeftsfuehrung.
+  //
+  //  LA LISTE EST UNE MESURE, PAS UN ARBITRAGE : elle est EXACTEMENT
+  //  `LN_ENTSCHEIDER_STANDARD`. Personne ne gagne ni ne perd un droit ce jour ;
+  //  ce qui change, c'est que le droit devient LISIBLE et REGLABLE, et que
+  //  `unentziehbar("ln")` protege du coup master + chefin (Q9).
+  // ------------------------------------------------------------
+  ln: { label: "Leistungsnachweise", standard: ["master", "chefin", "lnb"] },
+  // ------------------------------------------------------------
+  //  04.09.2026, ronde 7 — LA REPRISE D'UNE EINSATZ-FREIGABE ENTRE DANS LA
+  //  MATRICE.
+  //
+  //  CE QUI ETAIT MESURE. `verwaltung/repository.js:158` porte
+  //  `EINSATZ_FREIGABE_ROLLEN = ["einsatzleiter","master","chefin"]`, lue en
+  //  dur par la porte (:933) ET par l'ecran
+  //  (`abwesenheit/components/AbwesenheitenView.jsx:337`). Reprendre une
+  //  Einsatz-Freigabe, c'est rendre — ou retirer — les jours de conge d'un
+  //  homme : la Geschaeftsfuehrung ne pouvait pas dire qui en repond le jour
+  //  ou l'Einsatzleitung est absente.
+  //
+  //  MEME MESURE, MEME RETENUE : la liste est le MEME ENSEMBLE que la
+  //  constante, a l'ordre pres (master en tete, comme partout dans cette
+  //  table). Personne ne gagne ni ne perd un droit ; `unentziehbar` protege
+  //  master + chefin.
+  // ------------------------------------------------------------
+  einsatz_freigabe: { label: "Einsatz-Freigabe zurücknehmen", standard: ["master", "chefin", "einsatzleiter"] },
   // ------------------------------------------------------------
   //  03.09.2026 — WILFRID TRANCHE (Q25). LA SAISIE DES HEURES DE BUREAU A
   //  SON PROPRE DOMAINE.

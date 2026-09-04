@@ -12,6 +12,9 @@ import { euro, tsLabel } from "../../../lib/format.js";
 import { nachPhasen, belegFehltSeitTagen, ocrAbweichung, ocrLuecken, saldenListe,
   echterVerbrauch, verbrauchAbweichung } from "../logic.js";
 import DateiLink from "./DateiLink.jsx";
+import { darfSchreiben } from "../../../lib/roles.js";
+// 04.09.2026 (ronde 7) — la forme commune des portes de retour du module.
+import RevisionKnopf from "./RevisionKnopf.jsx";
 // Le fil vit maintenant dans son propre fichier : le MITARBEITER le voit aussi
 // (Wortlaut 25.07, 25). Un seul composant, donc un seul fil, dans les deux sens.
 import TransaktionsChat from "./TransaktionsChat.jsx";
@@ -158,6 +161,16 @@ function BelegPruefung({ a, belegPruefen, toast }) {
 // ---------- Une transaction dans la file ----------
 function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
   const tage = belegFehltSeitTagen(a);
+  // 04.09.2026 (ronde 7) — le droit se lit dans la matrice, jamais dans une
+  // liste recopiée à l'écran : réviser une décision de carburant est un acte
+  // de carburant (même lecture que `LeitstandAnfragen`).
+  const darfRevidieren = darfSchreiben("kraftstoff", drole);
+  // La dette posée à la main sur ce Vorschuss, si elle n'est pas déjà reprise.
+  const fehlBuchung = a.transaktion
+    ? (lt.bewegungen || []).find((b) => b.grund === "storno_vorschuss"
+      && b.refId === a.transaktion.id
+      && !(lt.bewegungen || []).some((g) => g.grund === "storno_vorschuss_storno" && g.refId === b.id))
+    : null;
   const [busy, setBusy] = useState(false);
   // DEFAUT n248 — §4.3 BELEGVERLUST. Le motif est OBLIGATOIRE (le repository
   // le refuse sans), donc il se saisit ICI, sur la carte, comme la correction
@@ -222,6 +235,37 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
         <div className="hint" style={{ margin: 0 }}>
           {tt("Keine Erinnerung mehr — der Beleg wird nicht weiter verfolgt. Ein Verlust erzeugt KEINE automatische Schuld.")}
         </div>
+        {/* 04.09.2026 — LA PORTE DE RETOUR DE LA PERTE. Reconnaître un
+            Belegverlust arrête la chasse ET consomme le droit du mois
+            (« einmal pro Monat und Mitarbeiter ») : posé sur la mauvaise
+            transaction, il ne se défaisait pas. */}
+        {verlust && !verlust.zurueckgenommenAm &&
+          <div className="kf-lt-akt no-print">
+            <RevisionKnopf darf={darfRevidieren} toast={toast}
+              label="Belegverlust zurücknehmen"
+              bestaetigen="Zurücknehmen"
+              titel={tt("Der Tankbeleg wird wieder erwartet — Erinnerungen laufen weiter.")}
+              platzhalter="z. B. auf der falschen Fahrt erfasst …"
+              erfolg={tt("Belegverlust zurückgenommen")}
+              tun={(grund) => lt.belegverlustZuruecknehmen({ verlustId: verlust.id, grund })} />
+          </div>}
+      </div>}
+      {/* 04.09.2026 — L'ARGENT MANQUANT POSÉ À LA MAIN (Bloc 17) devenait une
+          dette au compte carburant, qui remonte ensuite en coupure de salaire.
+          Aucune porte ne la défaisait. On ne supprime pas la ligne : le
+          magasin écrit sa contre-écriture. */}
+      {fehlBuchung && <div className="kf-belegok">
+        ✗ {tt("Fehlendes Geld gebucht")} — <b>{euro(Math.abs(fehlBuchung.betrag))}</b>
+        {fehlBuchung.notiz ? " · " + fehlBuchung.notiz : ""}
+        <div className="kf-lt-akt no-print">
+          <RevisionKnopf darf={darfRevidieren} toast={toast}
+            label="Buchung zurücknehmen"
+            bestaetigen="Zurücknehmen"
+            titel={tt("Gegenbuchung — die Zeile bleibt lesbar, das Konto wird entlastet.")}
+            platzhalter="z. B. Rückzahlung ist doch eingegangen …"
+            erfolg={tt("Buchung zurückgenommen")}
+            tun={(grund) => lt.bewegungStornieren({ bewegungId: fehlBuchung.id, grund })} />
+        </div>
       </div>}
       {phase === "freigegeben" && !a.belegVerlust && <div className="kf-lt-akt no-print">
         <button className="btn-ghost sm" disabled={busy} onClick={erinnere}>
@@ -251,6 +295,26 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
           ✓ {tt("geprüft")}{a.beleg.geprueftAm ? " · " + tsLabel(a.beleg.geprueftAm) : ""}
           {a.beleg.ocrStatus === "uebernommen" && " · " + tt("OCR übernommen")}
           {a.beleg.ocrStatus === "korrigiert" && " · " + tt("Eingabe/Korrektur des Prüfers")}
+          {/* 04.09.2026 — LA PRÜFUNG SE ROUVRE. « Der Tankbeleg ist bereits
+              geprüft » fermait tout : le montant contrôlé fixe ce qui compte,
+              et une erreur de lecture restait acquise — `freigabeKorrigieren`
+              refusait à son tour. Rouvrir ne déplace pas un euro ; c'est la
+              nouvelle Prüfung qui rebooke la différence. */}
+          {(a.beleg.revisionen || []).map((r) => (
+            <div key={r.id} className="hint">
+              ↩ {tt("Prüfung wieder geöffnet")}
+              {r.betragGeprueft != null ? ` · ${euro(r.betragGeprueft)}` : ""}
+              {" — "}{r.grund}{r.akteur ? " · " + r.akteur : ""}
+              {" "}<span className="fns">{tsLabel(r.ts)}</span>
+            </div>))}
+          <div className="kf-lt-akt no-print">
+            <RevisionKnopf darf={darfRevidieren} toast={toast}
+              label="Prüfung wieder öffnen"
+              titel={tt("Der geprüfte Betrag wird erneut entschieden — der Mitarbeiter wird benachrichtigt.")}
+              platzhalter="z. B. Betrag falsch gelesen — 84,10 € statt 8,41 € …"
+              erfolg={tt("Prüfung wieder geöffnet")}
+              tun={(grund) => lt.pruefungWiederOeffnen({ belegId: a.beleg.id, grund })} />
+          </div>
         </div>
       )}
       {a.transaktion &&

@@ -110,6 +110,68 @@ const _entscheidungen = {
     return neu;
   },
 
+  /** 04.09.2026, ronde 7 (ronde-6-offen, rang 4) — LA FAUTE DE FRAPPE D'UNE
+   *  PROPOSITION SE CORRIGE, ET SEULEMENT TANT QU'ELLE EST UNE PROPOSITION.
+   *
+   *  LA DOCTRINE CITÉE, ET CE QU'ELLE DIT EXACTEMENT (entscheidungen.js:5-6) :
+   *  « Une proposition ne disparaît JAMAIS après validation (§K) : elle se
+   *  suit jusqu'au résultat. » Elle interdit l'EFFACEMENT et la fuite hors du
+   *  cycle — cette porte ne supprime rien, ne change aucun statut et
+   *  n'efface aucune ligne de `verlauf`. Elle ne dit rien, en revanche, d'un
+   *  `massnahme` mal frappé : aujourd'hui, une mesure saisie « Untekunft
+   *  wechseln » pour « Unterkunft wechseln » se traîne jusqu'au résultat
+   *  mesuré, et la seule sortie est de la refuser pour en reproposer une —
+   *  ce qui abîme la chose même que la doctrine protège (la suite).
+   *
+   *  LA BORNE : `status === "Vorgeschlagen"` UNIQUEMENT. Dès qu'un humain a
+   *  regardé la proposition (« In Prüfung » et au-delà), le texte sur lequel
+   *  il s'est prononcé ne bouge plus — sinon la trace dirait qu'il a validé
+   *  une phrase qu'il n'a pas lue. Motif obligatoire, vorher/nachher chiffré
+   *  au Verlauf, et un pas de plus dans le `verlauf` de la carte : la
+   *  correction se VOIT là où la décision se lit. */
+  async korrigieren({ id, felder, grund, akteur }) {
+    if (!clean(grund))
+      throw new Error("Korrektur eines Vorschlags braucht einen Grund — er bleibt im Verlauf.");
+    const alt = await _entscheidungen.liste();
+    const e = alt.find((x) => x.id === id);
+    if (!e) throw new Error("Entscheidung nicht gefunden.");
+    if (e.status !== "Vorgeschlagen")
+      throw new Error("Nur ein noch nicht geprüfter Vorschlag lässt sich korrigieren — "
+        + "danach bleibt der Text stehen, über den entschieden wurde (Status: " + e.status + ").");
+    const f = felder || {};
+    // On ne corrige QUE ce qui a été saisi à la main. Ni le statut, ni le
+    // verlauf, ni l'id, ni la Baustelle (changer de chantier n'est pas une
+    // correction : c'est une autre décision).
+    const patch = {};
+    for (const k of ["problem", "massnahme", "verantwortlich", "bereich", "frist", "vertrauen"])
+      if (f[k] != null) patch[k] = clean(f[k]);
+    for (const k of ["kostenAktuell", "potenzialKosten", "potenzialErloes"])
+      if (f[k] != null && String(f[k]).trim() !== "") patch[k] = +f[k];
+    if (!Object.keys(patch).length) throw new Error("Nichts zu korrigieren.");
+    const kandidat = { ...e, ...patch };
+    // La MÊME porte de validation que la proposition : une correction ne peut
+    // pas faire entrer ce que la saisie refuse (règle 14, responsable requis).
+    const fehler = entscheidungFehler(kandidat);
+    if (fehler) throw new Error(fehler);
+    const neu = { ...kandidat,
+      korrigiertAm: new Date().toISOString(), korrigiertVon: akteur || null,
+      verlauf: [...(e.verlauf || []), { status: "Vorgeschlagen", ts: new Date().toISOString(),
+        von: akteur || null, notiz: "Korrektur: " + clean(grund) }] };
+    await sSet(ENTSCHEIDUNG_KEY, { entscheidungen: alt.map((x) => (x.id === id ? neu : x)) });
+    const zeile = (x) => `${x.massnahme} · ${x.verantwortlich} · `
+      + euro((+x.potenzialKosten || 0) + (+x.potenzialErloes || 0));
+    await logEreignis({ domaene: "statistik", aktion: "entscheidung_korrigiert", akteur,
+      ref: id, grund: clean(grund), vorher: zeile(e), nachher: zeile(neu),
+      details: { felder: Object.keys(patch), baustelle: neu.baustelle } });
+    invalidiere();
+    // Le responsable a reçu la proposition telle qu'elle était : il apprend
+    // qu'elle a changé avant qu'il ne se prononce.
+    await melde({ an: "dispo:statistiker", typ: "statistik_entscheidung", prioritaet: "info",
+      titel: `Vorschlag korrigiert: ${neu.baustelle}`,
+      text: `${neu.massnahme} — ${clean(grund)}`, ziel: { view: "rentab" } });
+    return neu;
+  },
+
   /** §K — la mesure du résultat : obtenu contre prévu, jugé par la règle
    *  (≥60 % du prévu = Wirkung bestätigt). Le chiffre ne se maquille pas. */
   async wirkungErfassen(id, erreicht, akteur, notiz, { erreichtKosten = null, erreichtErloes = null } = {}) {
@@ -174,6 +236,42 @@ const _regeln = {
       vorher: JSON.stringify(alt), nachher: JSON.stringify(neu),
       details: { felder: Object.keys(p) } });
     invalidiere();
+    return neu;
+  },
+
+  /** 04.09.2026, ronde 7 (ronde-6-offen, rang 2) — LE RETOUR AU STANDARD DE
+   *  LA MAISON. Les seuils §H se règlent depuis le cockpit depuis le premier
+   *  jour ; RIEN ne les ramenait à `WIRTSCHAFT_REGELN_STANDARD`. Un seuil
+   *  Grün poussé à 35 % un soir de tension repeignait TOUTES les Baustellen
+   *  en rouge, et pour revenir il fallait se souvenir des quatre valeurs
+   *  d'origine — que l'écran n'affiche nulle part. Une décision dont on ne
+   *  connaît plus l'état d'avant n'est pas révisable : elle est définitive.
+   *
+   *  MOTIF OBLIGATOIRE (les seuils décident quel chantier est « rouge », donc
+   *  lequel exige une décision : règle 13), état d'avant ET d'après au
+   *  Verlauf, cloche à la Geschäftsführung et au Statistiker — les deux qui
+   *  lisent ces couleurs. On efface la clé au lieu d'y recopier le standard :
+   *  ainsi le jour où la maison change son standard, les réglages « revenus
+   *  au standard » suivent, au lieu de figer la valeur d'un ancien jour. */
+  async zuruecksetzen({ akteur, grund }) {
+    if (!clean(grund))
+      throw new Error("Zurücksetzen der Wirtschafts-Regeln braucht einen Grund — er bleibt im Verlauf.");
+    const alt = await _regeln.lesen();
+    const roh = await sGet(WIRTSCHAFT_REGELN_KEY, null);
+    if (!roh || !Object.keys(roh).length)
+      throw new Error("Die Regeln stehen bereits auf dem Haus-Standard.");
+    await sSet(WIRTSCHAFT_REGELN_KEY, {});
+    const neu = wirtschaftRegelnMitStandard(null);
+    await logEreignis({ domaene: "statistik", aktion: "wirtschaftregeln_zurueckgesetzt", akteur,
+      grund: clean(grund), vorher: JSON.stringify(alt), nachher: JSON.stringify(neu),
+      details: { felder: Object.keys(roh) } });
+    invalidiere();
+    for (const an of STATISTIK_ALARM_EMPFAENGER) {
+      await melde({ an: "dispo:" + an, typ: "statistik_regeln", prioritaet: "info",
+        titel: "Wirtschafts-Regeln auf Standard zurückgesetzt",
+        text: `Grün ab ${neu.margeGruen} % · Orange ab ${neu.margeOrange} % — ${clean(grund)}`,
+        ziel: { view: "rentab" } });
+    }
     return neu;
   },
 };

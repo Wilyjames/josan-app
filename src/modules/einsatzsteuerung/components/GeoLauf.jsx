@@ -34,6 +34,8 @@ import {
 } from "../logic.js";
 import { distanzRepository } from "../repository.js";
 import { geocode, hav } from "../../../lib/geo.js";
+import { darfSchreiben } from "../../../lib/roles.js";
+import DistanzKorrektur from "./DistanzKorrektur.jsx";
 
 /** Une distance, ET SA SOURCE. C'est la seule différence avec `distanceKm`,
  *  et c'est toute la différence. */
@@ -59,12 +61,21 @@ async function holenMitQuelle(strecke) {
 
 const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
-export default function GeoLauf({ matrix, mitarbeiter, baustellen, tt, toast, onErfassen }) {
+export default function GeoLauf({ matrix, mitarbeiter, baustellen, tt, toast, onErfassen,
+  drole = null, schreibRechte = null, akteur = null }) {
   const [laeuft, setLaeuft] = useState(false);
   const [stand, setStand] = useState(null);
   const weiter = useRef(false);
 
   const f = geoFortschritt(matrix, { mitarbeiter, baustellen });
+  // 04.09.2026 — R7 : la correction manuelle du km (voir DistanzKorrektur).
+  // Sans `drole` fourni par l'hôte, rien ne se monte : on ne devine pas un
+  // droit d'écriture pour ouvrir une porte qui touche à l'argent.
+  const darfKorrigieren = !!drole && darfSchreiben("plan", drole, schreibRechte);
+  const korrektur = (
+    <DistanzKorrektur matrix={matrix} darfKorrigieren={darfKorrigieren}
+      akteur={akteur || drole} tt={tt} toast={toast} />
+  );
 
   // ZERO TRAJET A CALCULER SE DIT — ET LA RAISON AUSSI.
   // Mesure du 15.08 : 8 semaines, 14 chantiers, ZERO adresse de chantier
@@ -83,8 +94,13 @@ export default function GeoLauf({ matrix, mitarbeiter, baustellen, tt, toast, on
   const mitAdresse = (mitarbeiter || []).length - ohne.length;
   const ohneBaustelle = !(baustellen || []).filter(Boolean).length;
   if (!f.gesamt) {
-    if (!ohneBaustelle && mitAdresse) return null;   // vraiment plus rien a faire
+    // 04.09.2026 — R7 : « plus rien a calculer » ne veut pas dire « plus rien
+    // a corriger ». C'est meme l'inverse : une matrice pleine est exactement
+    // celle ou une case fausse passe inapercue. Le bandeau disparait, la
+    // porte de correction reste.
+    if (!ohneBaustelle && mitAdresse) return darfKorrigieren ? korrektur : null;
     return (
+      <>
       <div className="geld-banner no-print reihe" id="geo-lauf"
         >
         <b>{tt("Entfernungs-Matrix")}</b>
@@ -110,6 +126,8 @@ export default function GeoLauf({ matrix, mitarbeiter, baustellen, tt, toast, on
         {onErfassen && <button className="linkbtn" onClick={onErfassen}>
           {tt("Adressen erfassen")}</button>}
       </div>
+      {korrektur}
+      </>
     );
   }
 
@@ -193,6 +211,7 @@ export default function GeoLauf({ matrix, mitarbeiter, baustellen, tt, toast, on
 
   const s = stand || f;
   return (
+    <>
     <div className="geld-banner no-print reihe" id="geo-lauf"
       >
       <b>{tt("Entfernungs-Matrix")}</b>
@@ -227,5 +246,7 @@ export default function GeoLauf({ matrix, mitarbeiter, baustellen, tt, toast, on
         <button className="linkbtn" onClick={() => { weiter.current = false; }}>
           {tt("Stopp")}</button>)}
     </div>
+    {korrektur}
+    </>
   );
 }

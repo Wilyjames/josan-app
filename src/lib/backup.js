@@ -118,6 +118,17 @@ export const ZUSATZ_BACKUP_KEYS = [
   // photo), le reset le garde hors de STATE_KEYS comme les autres
   // journaux : ce qu'un reset détruit ne change pas ici.
   "state:sentinelle",
+  // 04.09.2026, ronde 7 — LA CORBEILLE DES PHOTOS DE CHANTIER
+  //  (`dateien/repository.js:52`, FOTOS_PAPIERKORB_KEY). Elle est née cette
+  //  ronde-ci et le banc d'étanchéité de la démo l'a vue tout de suite
+  //  (`agenten-r25-dichtigkeit` : « magasin jamais photographié → module vide
+  //  en démo globale »). Une corbeille absente de la photo, c'est une
+  //  restauration qui rend la maison SANS ses pièces supprimées : le
+  //  `wiederherstellen` de la veille n'a plus rien à rendre, et une preuve
+  //  mise de côté disparaît pour de bon au premier import. Elle entre dans la
+  //  SAUVEGARDE et PAS dans `STATE_KEYS` — comme les autres mémoires de
+  //  rattrapage : ce qu'un reset détruit ne change pas ici.
+  "state:baustellenfotos_papierkorb",
 ];
 
 /** Tout ce qu'une photo du KV doit emporter. */
@@ -307,7 +318,13 @@ function inhaltsGewicht(v, tiefe = 0) {
 
 /** Ce qu'une photo porte vraiment. `-1` pour ce qui n'est pas une photo. */
 export function backupGewicht(bk) {
-  return (bk && typeof bk === "object" && !Array.isArray(bk)) ? inhaltsGewicht(bk.keys, 1) : -1;
+  // 04.09.2026 (session, apres la ronde 7) : le VERLAUF (state:eventlog) ne pese pas. La ronde 7 a fait ecrire
+  // une ligne de Verlauf a chaque remise a zero ; le journal grandit a chaque geste, si bien que la photo d une
+  // app VIDEE + une ligne de plus pesait PLUS que la photo pleine — et le second clic ecrasait la premiere
+  // (banc R26 ⒝⒞). Le poids compare les DONNEES, pas le journal qui les raconte.
+  if (!(bk && typeof bk === "object" && !Array.isArray(bk))) return -1;
+  const keys = bk.keys && typeof bk.keys === "object" ? Object.fromEntries(Object.entries(bk.keys).filter(([k]) => k !== "state:eventlog")) : bk.keys;
+  return inhaltsGewicht(keys, 1);
 }
 
 export async function sicherungAblegen(key, neu) {
@@ -393,6 +410,28 @@ export async function dashboardsZuruecksetzen({ wer, grund } = {}) {
   // (AUDIT 24.07, scénario Administrator : l'entrée était construite puis
   // jetée par le vidage qui la suivait.)
   await sSet(ADMIN_RESET_AUDIT_KEY, [...auditVorher, eintrag]);
+  // 04.09.2026, ronde 7 — LA REMISE À ZÉRO DES TABLEAUX ÉTAIT MUETTE AU
+  // VERLAUF (audit SZENARIEN, ligne 133 : « `dashboardsZuruecksetzen`
+  // n'appelle jamais logEreignis, contrairement à `adminProtokolleLoeschen`
+  // (backup.js:481) : le geste vit dans un audit à part rendu en
+  // DiagnoseView.jsx:785-786 et n'apparaît PAS sur l'écran du Verlauf —
+  // manque exactement ce que S95 exige »).
+  //  CE QUE ÇA COÛTAIT : le geste vide TOUS les tableaux opérationnels — les
+  //  Bewegungen du matériel, les Kostenpositionen, les Rechnungen, les
+  //  Schulungen. Celui qui ouvre le Verlauf le lendemain voit des listes
+  //  vides et RIEN qui dise que quelqu'un les a vidées. L'audit existe, mais
+  //  il vit sur un autre écran, réservé au master : les deux boutons de la
+  //  même carte effacent la même mémoire, et un seul le disait au journal.
+  //  Écrit APRÈS le vidage — sinon la ligne partirait avec le reste, comme
+  //  chez son voisin (l.512).
+  try {
+    await logEreignis({ domaene: "system", aktion: "dashboards_zurueckgesetzt",
+      akteur: akteurPerson(wer) || akteurPerson(verlaufAkteur()) || "System",
+      grund: eintrag.grund, ref: ADMIN_RESET_AUDIT_KEY,
+      vorher: anzahl + " Bereiche mit Daten", nachher: "zurückgesetzt",
+      details: { bereiche: anzahl, backup: AUTO_RESET_BACKUP_KEY,
+        backupAm: backup.erstelltAm, backupBehalten: !!behalten } });
+  } catch { /* best effort — l'entrée d'audit ci-dessus reste la preuve */ }
   return eintrag;
 }
 

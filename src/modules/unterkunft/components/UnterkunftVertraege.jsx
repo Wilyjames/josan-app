@@ -18,6 +18,11 @@ import { zahlungStatus, zahlungDifferenz, zahlungVorgabe, kuendigungsDeadline,
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
+// 04.09.2026, constructeur R7 — LA MATRICE D'ÉCRITURE, comme à l'écran des
+// maisons (UnterkunftHaeuser.jsx l.130-156, axe A1 de la ronde 13). Les
+// gestes NEUFS de cet écran touchent des euros : ils s'effacent quand
+// `SCHREIB_BEREICHE.unterkunft` dit non. La lecture, elle, ne change pas.
+import { darfSchreiben } from "../../../lib/roles.js";
 
 const FORM_LEER = { unterkunftId: "", partner: "", von: "", bis: "", betrag: "",
   nebenkosten: "", kaution: "", zyklus: "monatlich", kuendigungsfristTage: "" };
@@ -28,9 +33,11 @@ const ZYKLUS_WORT = { monatlich: "monatlich", woechentlich: "wöchentlich",
   pauschal: "pauschal", pro_person: "pro Person", pro_nacht: "pro Nacht" };
 
 export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
-  zahlungen = [], regeln = {}, toast, akteur = "Verwaltung" }) {
+  zahlungen = [], regeln = {}, toast, akteur = "Verwaltung", drole = "verwaltung",
+  schreibRechte = null }) {
   const [form, setForm] = useState({ ...FORM_LEER, von: heute() });
   const [regelForm, setRegelForm] = useState(null);
+  const darfIchSchreiben = darfSchreiben("unterkunft", drole, schreibRechte);
 
   const hausVon = (id) => unterkuenfte.find((u) => u.id === id);
 
@@ -91,6 +98,69 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
     try {
       await unterkunftZahlungRepository.klaerung(z.id, an, akteur, grund);
       toast && toast(an ? tt("In Klärung gesetzt") : tt("Klärung aufgehoben"));
+    } catch (e) { toast && toast(e.message, "err"); }
+  };
+
+  // ============================================================
+  //  04.09.2026, constructeur R7 — LES TROIS GESTES QUI MANQUAIENT À CET
+  //  ÉCRAN, tous trois nommés par la ronde 6 ([material+fuhrpark+unterkunft+
+  //  fahrgemeinschaft] n°14, n°15, n°16) et par la garde G8 (porte ⑨,
+  //  `unterkunftZahlungRepository.loeschen` : « une échéance de logement ne
+  //  se retire par AUCUN écran »).
+  //
+  //  ① ✎ KORRIGIEREN — le montant VERSÉ d'une échéance. `erfassen` AJOUTE :
+  //     un acompte tapé de travers ne se reprenait que par destruction.
+  //  ② 🗑 LÖSCHEN — l'échéance saisie en trop. Motif Pflicht + mois clos.
+  //  ③ ↺ VERTRAG WIEDER ÖFFNEN — un ⏹ sur la mauvaise carte mettait le
+  //     loyer dû à ZÉRO (monatsKostenAm) sans aucun retour.
+  //
+  //  Les trois passent par la boîte de la maison (n°124), exigent leur
+  //  motif, et n'apparaissent que pour un rôle qui a le droit d'écrire dans
+  //  le domaine `unterkunft`.
+  // ============================================================
+  const korrigieren = async (z) => {
+    const a = await frage({ titel: tt("Gezahlten Betrag korrigieren"),
+      text: z.monat || "",
+      details: tt("Der Soll-Betrag kommt aus dem Vertrag und bleibt unberührt — korrigiert wird nur das, was tatsächlich gezahlt wurde."),
+      eingabe: { label: tt("Gezahlt € (Ist)"), pflicht: true, vorgabe: String(+z.betragIst || 0) },
+      okLabel: tt("Weiter") });
+    if (!a || !a.ok) return;
+    const betrag = String(a.text).replace(",", ".");
+    // Le MOTIF est une question à part entière — la boîte de la maison n'a
+    // qu'un champ (frage.js l.44), et un motif glissé dans le même champ que
+    // le montant serait perdu ou pris pour un chiffre.
+    const g = await frage({ titel: tt("Warum wird der Betrag korrigiert? (Pflicht)"),
+      text: `${euro(+z.betragIst || 0)} → ${euro(+String(betrag).replace(",", ".") || 0)}`,
+      eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Korrigieren") });
+    if (!g || !g.ok) return;
+    const grund = String(g.text || "").trim();
+    if (!grund) { toast && toast(tt("Grund ist Pflicht"), "err"); return; }
+    try {
+      await unterkunftZahlungRepository.korrigieren(z.id, { betragIst: +betrag }, grund, akteur);
+      toast && toast(tt("Zahlung korrigiert — der Unterschied bleibt lesbar ✓"));
+    } catch (e) { toast && toast(e.message, "err"); }
+  };
+  const zahlungLoeschen = async (z) => {
+    const a = await frage({ titel: tt("Fälligkeit löschen — warum? (Pflicht)"),
+      text: `${z.monat || z.faelligAm} · ${euro(+z.betragSoll || 0)}`,
+      gefahr: true,
+      details: tt("Die Forderung verschwindet aus dem Zahlungsstand. Der Verlauf behält Soll, Ist und den Grund."),
+      eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Löschen") });
+    if (!a || !a.ok || !String(a.text).trim()) return;
+    try {
+      await unterkunftZahlungRepository.loeschen(z.id, akteur, a.text);
+      toast && toast(tt("Fälligkeit gelöscht — im Verlauf dokumentiert"));
+    } catch (e) { toast && toast(e.message, "err"); }
+  };
+  const wiederOeffnen = async (v) => {
+    const a = await frage({ titel: tt("Vertrag wieder öffnen — warum? (Pflicht)"),
+      text: vertragBezeichnung(v, hausVon(v.unterkunftId)),
+      details: tt("Ein beendeter Vertrag setzt die Miete auf null. Beim Wiederöffnen gilt wieder das Ende, das vor der Beendigung eingetragen war."),
+      eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Wieder öffnen") });
+    if (!a || !a.ok || !String(a.text).trim()) return;
+    try {
+      await unterkunftVertragRepository.wiederOeffnen(v.id, a.text, akteur);
+      toast && toast(tt("Vertrag wieder geöffnet — die Miete läuft weiter"));
     } catch (e) { toast && toast(e.message, "err"); }
   };
 
@@ -161,6 +231,16 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                               {status === "In Klärung"
                                 ? <button className="linkbtn" onClick={() => klaerung(z, false)}>✓ {tt("geklärt")}</button>
                                 : <button className="linkbtn" onClick={() => klaerung(z, true)}>❓ {tt("klären")}</button>}
+                              {/* R7 ① — le montant VERSÉ se corrige : `erfassen` ajoute,
+                                  il ne reprend pas. Visible dès qu'un euro est entré. */}
+                              {darfIchSchreiben && +z.betragIst > 0 &&
+                                <button className="linkbtn" title={tt("Der eingetragene Ist-Betrag war falsch — Soll und Verlauf bleiben")}
+                                  onClick={() => korrigieren(z)}>✎ {tt("Betrag korrigieren")}</button>}
+                              {/* R7 ② — G8 porte ⑨ : l'échéance saisie en trop part enfin,
+                                  motivée, tracée, et jamais sur un mois clos. */}
+                              {darfIchSchreiben &&
+                                <button className="linkbtn edp-del" title={tt("Diese Fälligkeit wurde versehentlich angelegt")}
+                                  onClick={() => zahlungLoeschen(z)}>🗑 {tt("löschen")}</button>}
                             </td>
                           </tr>);
                       })}
@@ -172,6 +252,11 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                     title={tt("Fällige Monate als Zahlungsplan anlegen — bereits vorhandene bleiben unangetastet")}>
                     📅 {tt("Zahlungsplan bis heute")}</button>}
                   {!beendet && <button className="btn-ghost sm" onClick={() => beenden(v)}>⏹ {tt("Vertrag beenden")}</button>}
+                  {/* R7 ③ — le retour du contrat terminé par erreur. Le loyer
+                      dû reprend là où la clôture l'avait mis à zéro. */}
+                  {beendet && darfIchSchreiben &&
+                    <button className="btn-ghost sm" title={tt("Der Vertrag wurde irrtümlich beendet — die Miete läuft weiter")}
+                      onClick={() => wiederOeffnen(v)}>↺ {tt("Vertrag wieder öffnen")}</button>}
                 </div>
               </div>);
           })}

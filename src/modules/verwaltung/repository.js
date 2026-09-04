@@ -146,6 +146,10 @@ import { tt } from "../../i18n.js";
 // `abschlussRepository.istGeschlossen` n'avait que DEUX appelants dans tout le
 // dépôt, tous deux dans `durchfuehrung`. Toute reprise écrite ici le consulte.
 import { abschlussRepository } from "../abschluss/repository.js";
+// 04.09.2026, ronde 7 — LE DROIT SE LIT, IL NE SE RECOPIE PAS. `darfSchreiben`
+// est la seule autorité de la maison sur « qui écrit où » ; les portes de
+// retour ci-dessous la consultent au lieu de porter leur propre liste en dur.
+import { darfSchreiben, SCHREIB_BEREICHE } from "../../lib/roles.js";
 
 /** 04.09.2026 — QUI REPREND UNE EINSATZ-FREIGABE DÉJÀ TRANCHÉE.
  *  La liste n'est pas un arbitrage : c'est EXACTEMENT celle que l'écran
@@ -156,6 +160,56 @@ import { abschlussRepository } from "../abschluss/repository.js";
  *  Geschäftsführung) demanderait `src/lib/roles.js` — hors propriété de ce
  *  chantier ; la ligne à y poser est nommée dans le rendu. */
 export const EINSATZ_FREIGABE_ROLLEN = ["einsatzleiter", "master", "chefin"];
+
+/** 04.09.2026, ronde 7 — LE DROIT PASSE PAR LA MAISON, SANS TROU LE JOUR DU
+ *  BRANCHEMENT. La ligne `einsatz_freigabe` de `SCHREIB_BEREICHE` appartient à
+ *  `src/lib/roles.js` (hors de ce chantier). Tant qu'elle n'y est pas,
+ *  `schreibRollen` rend `[]` pour un domaine inconnu — un swap sec aurait donc
+ *  REFUSÉ TOUT LE MONDE, y compris la Geschäftsführung, le jour où il serait
+ *  posé avant sa ligne. La porte lit donc `darfSchreiben` DÈS QUE le domaine
+ *  existe, et retombe sinon sur la liste que l'écran portait déjà : le jour où
+ *  la ligne arrive, la Geschäftsführung règle qui reprend une Freigabe, sans
+ *  qu'une seule ligne ne bouge ici. */
+export function darfEinsatzFreigabe(drole, schreibRechte = null) {
+  const r = clean(drole);
+  return SCHREIB_BEREICHE.einsatz_freigabe
+    ? darfSchreiben("einsatz_freigabe", r, schreibRechte)
+    : EINSATZ_FREIGABE_ROLLEN.includes(r);
+}
+
+/** 04.09.2026, ronde 7 — QUI REMET UNE PIÈCE DE LA VERWALTUNG DANS LE DOSSIER.
+ *  Les portes de retour de ce module (document, Schulung, livraison PSA,
+ *  marque de report) ne sont pas un arbitrage neuf : c'est EXACTEMENT le cercle
+ *  qui pouvait déjà supprimer — l'écran « Verwaltung » (menu `verwaltung`) plus
+ *  la Geschäftsführung. Elle vit à UN seul endroit, à côté des portes qu'elle
+ *  garde, et l'écran la lit au lieu de la recopier (modèle
+ *  `EINSATZ_FREIGABE_ROLLEN`, 04.09). */
+export const VERWALTUNG_RUECKWEG_ROLLEN = ["master", "chefin", "verwaltung"];
+
+/** Le refus de rôle des portes de retour — une seule phrase, un seul endroit. */
+function rueckwegRolleWache(drole) {
+  if (!VERWALTUNG_RUECKWEG_ROLLEN.includes(clean(drole)))
+    throw new Error("Keine Berechtigung — die Verwaltung entscheidet darüber");
+}
+
+/** Le motif obligatoire (règle du 04.09 : une décision révisée NOMME pourquoi). */
+function rueckwegGrundWache(grund) {
+  const g = clean(grund);
+  if (!g) throw new Error("Grund ist Pflicht — warum wird die Entscheidung zurückgenommen?");
+  return g;
+}
+
+/** ⑤ LE VERROU DU MOIS CLOS, une seule fois écrit. Un magasin illisible ne se
+ *  transforme PAS en refus (modèle `einsatzFreigabeZurueckziehen`) : on ne
+ *  fabrique pas un « non » avec une panne de lecture. */
+async function monatsWache(datum) {
+  const monat = String(datum || "").slice(0, 7);
+  if (!/^\d{4}-\d{2}$/.test(monat)) return;
+  let zu;
+  try { zu = await abschlussRepository.istGeschlossen(monat); }
+  catch { zu = false; }
+  if (zu) throw new Error(`Monat ${monat} ist abgeschlossen — erst den Monat wieder öffnen`);
+}
 
 /** Une catégorie que le catalogue ne connaît pas ne condamne pas sa fiche :
  *  elle vaut « sonstiges ». Le catalogue est le miroir exact de l'enum
@@ -194,6 +248,9 @@ const LEER = {
   dokumentTypen: [], maDokumente: [], schulungen: [], kostenPositionen: [],
   urlaubKonto: {}, urlaubFreigaben: {}, maFunktionen: {}, medizinischZugriffe: [],
   psaArtikel: [], psaBestellungen: [],
+  // 04.09.2026, ronde 7 — LES CORBEILLES. Une pièce qui porte de l'argent ne
+  // part pas par un `filter` sec : elle change d'étagère, et elle revient.
+  schulungenPapierkorb: [], kostenPapierkorb: [],
 };
 const norm = (s) => ({ ...LEER, ...(s || {}) });
 
@@ -430,6 +487,58 @@ const kv = {
     return { id };
   },
 
+  // ------------------------------------------------------------
+  //  04.09.2026, ronde 7 — LE DOCUMENT RETIRÉ N'AVAIT PAS DE RETOUR.
+  //
+  //  MESURÉ (audit SZENARIEN / ENTSCHEIDUNGEN-OHNE-RUECKWEG) :
+  //  `dokumentLoeschen` (juste au-dessus) pose un `deletedAt` — la pièce est
+  //  donc ARCHIVÉE, pas détruite — mais AUCUNE porte ne la ramène, et
+  //  `dokumentSpeichern` recopie `alt` AVEC son `deletedAt` : ressaisir le même
+  //  document ne le fait pas revenir non plus. Un Bahnarzt retiré par erreur
+  //  laisse l'homme « nicht planbar » pour toujours : il ne part plus sur
+  //  chantier, donc il n'est plus payé. C'est de la dignité ET de l'argent,
+  //  pour un geste que la maison faisait déjà à moitié.
+  //
+  //  LES CINQ CONDITIONS DU 04.09 :
+  //   ① un rôle habilité — celui qui pouvait supprimer (`VERWALTUNG_RUECKWEG_ROLLEN`) ;
+  //   ② un MOTIF obligatoire ;
+  //   ③ la ligne de Verlauf avant → après (n°158) ;
+  //   ④ la cloche à la Verwaltung — le blocage `planbar` tombe, l'Einsatzleitung
+  //     doit le savoir avant de planifier ;
+  //   ⑤ le verrou du mois CLOS. Le mois retenu est celui du RETRAIT
+  //     (`deletedAt`) : remettre la pièce rouvre rétroactivement la
+  //     planifiabilité de ce mois-là — celui dont la paie est déjà arrêtée.
+  // ------------------------------------------------------------
+  async dokumentWiederherstellen({ id, grund, akteur, drole, schreibRechte = null } = {}) {
+    rueckwegRolleWache(drole);
+    void schreibRechte;      // la Verwaltung n'a pas (encore) son domaine SCHREIB_BEREICHE
+    const g = rueckwegGrundWache(grund);
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const alt = S.maDokumente.find((d) => d.id === id) || null;
+    if (!alt) throw new Error("Dokument nicht gefunden");
+    if (!alt.deletedAt) throw new Error("Dokument ist nicht entfernt — nichts wiederherzustellen");
+    await monatsWache(alt.deletedAt);
+    const neu = { ...alt, deletedAt: null,
+      wiederhergestelltVon: akteur || null,
+      wiederhergestelltAm: new Date().toISOString(),
+      wiederhergestelltGrund: g };
+    await sSet(VERWALTUNG_KEY, { ...S,
+      maDokumente: S.maDokumente.map((d) => (d.id === id ? neu : d)) });
+    await spure({ aktion: "dokument_wiederhergestellt", akteur: akteur || null, ref: id,
+      vorher: "entfernt", nachher: neu.ablaufAm || "—", grund: g,
+      details: { mitarbeiterId: alt.mitarbeiterId, typId: alt.typId,
+        entferntAm: alt.deletedAt, rolle: clean(drole) } });
+    try {
+      await notificationsRepository.sende({ an: "dispo:verwaltung",
+        typ: "dokument_wiederhergestellt", prioritaet: "normal",
+        id: "dokument-zurueck-" + id,
+        titel: "Dokument wiederhergestellt",
+        text: g, ziel: { view: "dokumente" } });
+    } catch (err) { console.warn("[verwaltung] Glocke Dokument-Rückweg", err); }
+    try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+    return neu;
+  },
+
   /** n°430 (K-0427, mesuré en production le 29.08) — UN MITARBEITER SUPPRIMÉ
    *  LAISSAIT SES DOCUMENTS ORPHELINS : l'alarme « läuft ab » ne redescendait
    *  jamais, aucun écran n'y menait plus, et leur Dokumenttyp ne pouvait plus
@@ -438,7 +547,9 @@ const kv = {
    *  Verlauf par document ; rien n'est détruit, tout se relit. Même famille
    *  que n°168 (le taux horaire part avec lui), sur l'autre magasin. */
   async mitarbeiterEntfernt(mitarbeiterId, akteur) {
-    if (!mitarbeiterId) return { archiviert: 0, nachweise: 0, freigaben: 0, antraege: 0, sonstige: 0 };
+    // 04.09.2026, ronde 7 — le compte rendu porte une branche de plus (Fuhrpark) ;
+    // le rendu « rien à faire » la nomme aussi, sinon il mentirait par omission.
+    if (!mitarbeiterId) return { archiviert: 0, nachweise: 0, freigaben: 0, antraege: 0, sonstige: 0, fahrzeuge: 0 };
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const jetzt = new Date().toISOString();
     const betroffen = (S.maDokumente || []).filter((d) => d.mitarbeiterId === mitarbeiterId && !d.deletedAt);
@@ -495,7 +606,30 @@ const kv = {
         sonstige = Array.isArray(r) ? r.length : 0;
       }
     } catch (err) { console.warn("[verwaltung] Anträge (R18) des entfernten Mitarbeiters", err); }
-    return { archiviert: betroffen.length, nachweise, freigaben, antraege, sonstige };
+    // ------------------------------------------------------------
+    //  04.09.2026, ronde 7 — « UN HOMME PARTI GARDE SA VOITURE ».
+    //  Garde G8 du 04.09, porte ROUGE ① : `fuhrparkRepository.mitarbeiterEntfernt`
+    //  (fuhrpark/repository.js, façade :955) — écrite, testée, tracée, et SANS
+    //  AUCUN APPELANT dans tout le dépôt. La cascade de l'Austritt s'arrêtait
+    //  aux Dokumente, aux Nachweise, aux Freigaben et aux Anträge : elle
+    //  n'allait jamais au Fuhrpark. Un salarié sorti restait donc titulaire
+    //  d'un véhicule, avec une période de `zuordnung` OUVERTE — la flotte, les
+    //  Fahrten et les amendes continuaient de le désigner, et la Kfz-Kosten
+    //  s'imputaient sur un nom qui n'existe plus.
+    //  C'est la ligne que le relevé de la ronde 6 nommait au mot près (point
+    //  20 de [material+fuhrpark…], « HORS DE MA PROPRIÉTÉ ») : elle vit dans
+    //  CE fichier, donc c'est ici qu'elle se pose. Best-effort, comme les deux
+    //  cascades voisines : le retrait d'un homme ne meurt pas d'une cascade.
+    // ------------------------------------------------------------
+    let fahrzeuge = 0;
+    try {
+      const { fuhrparkRepository } = await import("../fuhrpark/repository.js");
+      if (fuhrparkRepository && fuhrparkRepository.mitarbeiterEntfernt) {
+        const r = await fuhrparkRepository.mitarbeiterEntfernt(mitarbeiterId, akteur);
+        fahrzeuge = (r && (r.fahrzeuge || r.zuordnungen || (Array.isArray(r) ? r.length : 0))) || 0;
+      }
+    } catch (err) { console.warn("[verwaltung] Fuhrpark des entfernten Mitarbeiters", err); }
+    return { archiviert: betroffen.length, nachweise, freigaben, antraege, sonstige, fahrzeuge };
   },
 
   /** Bloc 9 (mission 48) : le CONTRÔLE d'un document — « personne ayant
@@ -643,16 +777,82 @@ const kv = {
     return neu;
   },
 
-  async schulungLoeschen(id) {
+  // ------------------------------------------------------------
+  //  04.09.2026, ronde 7 — LA SCHULUNG PARTAIT AVEC SON ARGENT.
+  //
+  //  MESURÉ : `filter` sec. La ligne ET son `kosten` (déjà comptés par le
+  //  récapitulatif des coûts de formation) disparaissaient du magasin, sans
+  //  retour d'aucune sorte, sur une simple `frage()` sans motif. Doctrine de la
+  //  maison, posée le 04.09 : « une suppression = corbeille, jamais un filter
+  //  sec sur une pièce qui porte de l'argent ou une preuve ».
+  //
+  //  LA CORBEILLE, PAS UN DRAPEAU DANS LA LISTE. Un `geloescht:true` laissé
+  //  dans `schulungen` aurait fait mentir CINQ lecteurs qui n'ont rien demandé
+  //  (`schulungsSperren`, `inSchulung`, le récap des coûts, l'assistant, la
+  //  statistique) : ils comptent ce qu'ils trouvent. La pièce déménage donc
+  //  dans `schulungenPapierkorb` — même magasin, autre étagère : aucun lecteur
+  //  ne change de comportement, et rien n'est détruit.
+  //  Le motif est FACULTATIF ici : l'ancien bouton n'en demandait pas, et
+  //  refuser une suppression déjà en service casserait des écrans qui marchent.
+  //  Il est demandé par l'écran, et le RETOUR, lui, l'exige (règle du 04.09).
+  // ------------------------------------------------------------
+  async schulungLoeschen(id, { grund = "", akteur = null } = {}) {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const alt = S.schulungen.find((x) => x.id === id) || null;
-    await sSet(VERWALTUNG_KEY, { ...S, schulungen: S.schulungen.filter((x) => x.id !== id) });
+    const korb = Array.isArray(S.schulungenPapierkorb) ? S.schulungenPapierkorb : [];
+    const g = clean(grund) || null;
+    await sSet(VERWALTUNG_KEY, { ...S,
+      schulungen: S.schulungen.filter((x) => x.id !== id),
+      schulungenPapierkorb: alt
+        ? [...korb.filter((x) => x && x.id !== id),
+          { ...alt, geloescht: true, deletedAt: new Date().toISOString(),
+            geloeschtVon: akteur || null, geloeschtGrund: g }]
+        : korb });
     // n°158 : une suppression sans trace est la pire des écritures — l'objet
     // disparaît ET le fait qu'il ait existé.
-    await spure({ aktion: "schulung_geloescht", ref: id,
-      vorher: alt ? alt.thema : null, nachher: null,
-      details: alt ? { thema: alt.thema, von: alt.von, kosten: alt.kosten } : null });
+    await spure({ aktion: "schulung_geloescht", akteur: akteur || null, ref: id,
+      vorher: alt ? alt.thema : null, nachher: null, grund: g,
+      details: alt ? { thema: alt.thema, von: alt.von, kosten: alt.kosten,
+        papierkorb: true } : null });
     return { id };
+  },
+
+  /** 04.09.2026, ronde 7 — LE RETOUR DE LA SCHULUNG (et de son coût).
+   *  ① rôle habilité ② motif obligatoire ③ Verlauf avant → après ④ cloche à la
+   *  Verwaltung (le coût revient au récapitulatif, et l'homme redevient
+   *  « in Schulung » sur la période) ⑤ verrou du mois CLOS — le mois retenu est
+   *  celui du DÉBUT de la formation (`von`), celui dont les jours sont payés et
+   *  dont le coût pèse déjà sur la rentabilité du chantier. */
+  async schulungWiederherstellen({ id, grund, akteur, drole } = {}) {
+    rueckwegRolleWache(drole);
+    const g = rueckwegGrundWache(grund);
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const korb = Array.isArray(S.schulungenPapierkorb) ? S.schulungenPapierkorb : [];
+    const alt = korb.find((x) => x && x.id === id) || null;
+    if (!alt) throw new Error("Schulung nicht im Papierkorb");
+    if (S.schulungen.some((x) => x.id === id)) throw new Error("Schulung ist bereits wiederhergestellt");
+    await monatsWache(alt.von || alt.datum || alt.deletedAt);
+    const { geloescht, deletedAt, geloeschtVon, geloeschtGrund, ...rein } = alt;
+    void geloescht; void geloeschtVon; void geloeschtGrund;
+    const neu = { ...rein, wiederhergestelltVon: akteur || null,
+      wiederhergestelltAm: new Date().toISOString(), wiederhergestelltGrund: g };
+    await sSet(VERWALTUNG_KEY, { ...S,
+      schulungen: [...S.schulungen, neu],
+      schulungenPapierkorb: korb.filter((x) => x && x.id !== id) });
+    await spure({ aktion: "schulung_wiederhergestellt", akteur: akteur || null, ref: id,
+      vorher: "gelöscht", nachher: neu.thema || "—", grund: g,
+      details: { thema: neu.thema, von: neu.von, bis: neu.bis, kosten: neu.kosten,
+        mitarbeiterId: neu.mitarbeiterId || null, entferntAm: deletedAt || null,
+        rolle: clean(drole) } });
+    try {
+      await notificationsRepository.sende({ an: "dispo:verwaltung",
+        typ: "schulung_wiederhergestellt", prioritaet: "normal",
+        id: "schulung-zurueck-" + id,
+        titel: "Schulung wiederhergestellt",
+        text: (neu.thema || "") + " · " + g, ziel: { view: "schulungen" } });
+    } catch (err) { console.warn("[verwaltung] Glocke Schulung-Rückweg", err); }
+    try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+    return neu;
   },
 
   // ---------- Urlaub-Verwaltung (par MA) ----------
@@ -929,8 +1129,11 @@ const kv = {
   //  deux-là serait fabriquer une décision sans objet. Seules les décisions
   //  HUMAINES — `freigegeben` / `abgelehnt` — se reprennent.
   // ------------------------------------------------------------
-  async einsatzFreigabeZurueckziehen({ antragId, grund, akteur, drole } = {}) {
-    if (!EINSATZ_FREIGABE_ROLLEN.includes(clean(drole)))
+  async einsatzFreigabeZurueckziehen({ antragId, grund, akteur, drole, schreibRechte = null } = {}) {
+    // 04.09.2026, ronde 7 — la liste ne vit plus dans la porte : elle vit dans
+    // la maison (`darfEinsatzFreigabe`), et `schreibRechte` voyage depuis
+    // l'écran (`data.stammdaten.schreibrechte`) jusqu'ici.
+    if (!darfEinsatzFreigabe(drole, schreibRechte))
       throw new Error("Keine Berechtigung — die Einsatzleitung entscheidet über die Freigabe");
     if (!clean(grund)) throw new Error("Grund ist Pflicht — warum wird die Entscheidung zurückgenommen?");
     const S = norm(await sGet(VERWALTUNG_KEY, null));
@@ -1009,6 +1212,45 @@ const kv = {
       details: { jahr: j, betroffene } });
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
     return { schonGebucht: false, jahr: j };
+  },
+
+  // ------------------------------------------------------------
+  //  04.09.2026, ronde 7 — LA MARQUE « VERFALLEN » NE SE RETIRAIT PAR RIEN.
+  //  MESURÉ : `uebertragVerfallBuchen` pose `uebertragVerfallGebucht[jahr]` et
+  //  sort au premier `if (marken[j]) return { schonGebucht: true }` — la marque
+  //  est donc DÉFINITIVE. Posée sur la mauvaise année (ou par un système dont
+  //  l'horloge avait un jour d'avance sur le 30.03), elle dit à toute la maison
+  //  que le reliquat de l'an passé est perdu, et personne ne peut la démentir :
+  //  ce sont des JOURS DE CONGÉ, donc de l'argent, sur tous les comptes à la
+  //  fois. La marque se retire donc, nommément, par un rôle habilité, avec un
+  //  motif ; l'annulation ne s'efface pas non plus — la trace garde les deux.
+  //  Le verrou du mois porte sur MARS de l'année suivante, le mois où la
+  //  déchéance a été bookée (30.03) et dont la paie a pu déjà en tenir compte.
+  // ------------------------------------------------------------
+  async uebertragVerfallAufheben({ jahr, grund, akteur, drole } = {}) {
+    rueckwegRolleWache(drole);
+    const g = rueckwegGrundWache(grund);
+    const j = +jahr || new Date().getFullYear();
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const marken = S.uebertragVerfallGebucht || {};
+    if (!marken[j]) throw new Error("Für dieses Jahr ist kein Verfall gebucht");
+    await monatsWache(`${j + 1}-03-30`);
+    const vorher = marken[j];
+    const rest = { ...marken };
+    delete rest[j];
+    await sSet(VERWALTUNG_KEY, { ...S, uebertragVerfallGebucht: rest });
+    await spure({ aktion: "urlaub_uebertrag_verfall_aufgehoben", akteur: akteur || null,
+      ref: String(j), vorher: "verfallen", nachher: "offen", grund: g,
+      details: { jahr: j, gebuchtAm: vorher, rolle: clean(drole) } });
+    try {
+      await notificationsRepository.sende({ an: "dispo:verwaltung",
+        typ: "urlaub_uebertrag_verfall_aufgehoben", prioritaet: "normal",
+        id: "uebertrag-verfall-zurueck-" + j,
+        titel: "Verfall des Übertrags aufgehoben",
+        text: String(j) + " · " + g, ziel: { view: "urlaubverw" } });
+    } catch (err) { console.warn("[verwaltung] Glocke Verfall-Rückweg", err); }
+    try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+    return { jahr: j, aufgehoben: true };
   },
 
   // ------------------------------------------------------------
@@ -1220,21 +1462,90 @@ const kv = {
     return neu;
   },
 
-  async kostenLoeschen(id) {
+  // ------------------------------------------------------------
+  //  04.09.2026, ronde 7 — L'ARGENT QUITTAIT LA RENTABILITÉ SANS RETOUR.
+  //  MESURÉ : `filter` sec sur `kostenPositionen` PLUS la purge de la
+  //  Zuordnung du Statistiker (`state:statistik.zuordnungen[id]`) — deux
+  //  écritures irréversibles pour un clic, sur une pièce qui porte un montant.
+  //  La Kostenposition va désormais à la corbeille AVEC sa Zuordnung purgée
+  //  gardée sous le bras (`zuordnungVorher`), pour que le retour puisse rendre
+  //  au Statistiker EXACTEMENT ce qu'il avait tranché — la ligne, mais aussi la
+  //  décision qui la classait.
+  //  (Le constructeur « statistik » travaille le même mot sur un AUTRE magasin
+  //  — `state:statistik`, ses « eigene Kosten ». Ici c'est `state:verwaltung`,
+  //  ses `kostenPositionen` : deux corbeilles, deux clés, aucun recouvrement.)
+  // ------------------------------------------------------------
+  async kostenLoeschen(id, { grund = "", akteur = null } = {}) {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const altK = S.kostenPositionen.find((x) => x.id === id) || null;
-    await sSet(VERWALTUNG_KEY, { ...S, kostenPositionen: S.kostenPositionen.filter((x) => x.id !== id) });
-    await spure({ aktion: "kosten_geloescht", ref: id,
-      vorher: altK ? String(altK.betrag) : null, nachher: null,
-      details: altK ? { bezeichnung: altK.bezeichnung, kategorie: altK.kategorie,
-        baustelle: altK.baustelle } : null });
     const statistik = await sGet("state:statistik", null);
-    if (statistik && statistik.zuordnungen && Object.prototype.hasOwnProperty.call(statistik.zuordnungen, id)) {
+    const hatZuordnung = !!(statistik && statistik.zuordnungen
+      && Object.prototype.hasOwnProperty.call(statistik.zuordnungen, id));
+    const zuordnungVorher = hatZuordnung ? statistik.zuordnungen[id] : null;
+    const korb = Array.isArray(S.kostenPapierkorb) ? S.kostenPapierkorb : [];
+    const g = clean(grund) || null;
+    await sSet(VERWALTUNG_KEY, { ...S,
+      kostenPositionen: S.kostenPositionen.filter((x) => x.id !== id),
+      kostenPapierkorb: altK
+        ? [...korb.filter((x) => x && x.id !== id),
+          { ...altK, geloescht: true, deletedAt: new Date().toISOString(),
+            geloeschtVon: akteur || null, geloeschtGrund: g, zuordnungVorher }]
+        : korb });
+    await spure({ aktion: "kosten_geloescht", akteur: akteur || null, ref: id,
+      vorher: altK ? String(altK.betrag) : null, nachher: null, grund: g,
+      details: altK ? { bezeichnung: altK.bezeichnung, kategorie: altK.kategorie,
+        baustelle: altK.baustelle, papierkorb: true, zuordnung: hatZuordnung } : null });
+    if (hatZuordnung) {
       const zuordnungen = { ...statistik.zuordnungen };
       delete zuordnungen[id];
       await sSet("state:statistik", { ...statistik, zuordnungen });
     }
     return { id };
+  },
+
+  /** 04.09.2026, ronde 7 — LE RETOUR DE LA LIGNE DE COÛT.
+   *  ① rôle ② motif ③ Verlauf avant → après ④ cloche ⑤ verrou du mois CLOS sur
+   *  le `datum` de la pièce — c'est ce mois-là que le montant rejoint, et c'est
+   *  lui que la clôture a arrêté. La Zuordnung du Statistiker revient avec
+   *  elle : la remettre sans son classement ferait réapparaître un montant
+   *  « non attribué » que personne n'a décidé. */
+  async kostenWiederherstellen({ id, grund, akteur, drole } = {}) {
+    rueckwegRolleWache(drole);
+    const g = rueckwegGrundWache(grund);
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const korb = Array.isArray(S.kostenPapierkorb) ? S.kostenPapierkorb : [];
+    const alt = korb.find((x) => x && x.id === id) || null;
+    if (!alt) throw new Error("Kostenposition nicht im Papierkorb");
+    if (S.kostenPositionen.some((x) => x.id === id)) throw new Error("Kostenposition ist bereits wiederhergestellt");
+    await monatsWache(alt.datum || alt.deletedAt);
+    const { geloescht, deletedAt, geloeschtVon, geloeschtGrund, zuordnungVorher, ...rein } = alt;
+    void geloescht; void geloeschtVon; void geloeschtGrund;
+    const neu = { ...rein, wiederhergestelltVon: akteur || null,
+      wiederhergestelltAm: new Date().toISOString(), wiederhergestelltGrund: g };
+    await sSet(VERWALTUNG_KEY, { ...S,
+      kostenPositionen: [...S.kostenPositionen, neu],
+      kostenPapierkorb: korb.filter((x) => x && x.id !== id) });
+    if (zuordnungVorher != null) {
+      try {
+        const statistik = await sGet("state:statistik", null);
+        await sSet("state:statistik", { ...(statistik || {}),
+          zuordnungen: { ...((statistik && statistik.zuordnungen) || {}), [id]: zuordnungVorher } });
+      } catch (err) { console.warn("[verwaltung] Zuordnung zurück", err); }
+    }
+    await spure({ aktion: "kosten_wiederhergestellt", akteur: akteur || null, ref: id,
+      vorher: "gelöscht", nachher: String(neu.betrag), grund: g,
+      details: { bezeichnung: neu.bezeichnung, kategorie: neu.kategorie,
+        baustelle: neu.baustelle, datum: neu.datum, entferntAm: deletedAt || null,
+        zuordnung: zuordnungVorher != null, rolle: clean(drole) } });
+    try {
+      await notificationsRepository.sende({ an: "dispo:verwaltung",
+        typ: "kosten_wiederhergestellt", prioritaet: "normal",
+        id: "kosten-zurueck-" + id,
+        titel: "Kostenposition wiederhergestellt",
+        text: (neu.bezeichnung || "") + " · " + g, ziel: { view: "kosten" } });
+    } catch (err) { console.warn("[verwaltung] Glocke Kosten-Rückweg", err); }
+    try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+    return neu;
   },
 
   // ---------- Funktionen d'un MA (pilotent le blocage planbar) ----------
@@ -1361,6 +1672,55 @@ const kv = {
     return psaBestellungen.find((x) => x.id === id);
   },
 
+  // ------------------------------------------------------------
+  //  04.09.2026, ronde 7 — « GELIEFERT » ÉTAIT UNE PORTE À SENS UNIQUE.
+  //  MESURÉ (audit ENTSCHEIDUNGEN, PSA-Bestellung `geliefert`) : la livraison
+  //  fait DEUX gestes d'argent — elle monte le `bestand` de l'article et crée
+  //  une `kostenPosition` que le Statistiker répartit `pro_kopf_tag`. Cochée
+  //  par erreur (la commande n'est pas arrivée), le seul recours était
+  //  `psaBestellungLoeschen` : EFFACER LA COMMANDE ELLE-MÊME — donc perdre la
+  //  commande, son fournisseur, son montant et sa date, pour corriger une case.
+  //  Cette porte défait EXACTEMENT les deux gestes de `psaBestellungLiefern`,
+  //  et RIEN de plus : la Bestellung revient à « bestellt » et reste lisible.
+  //  ⑤ le verrou du mois clos porte sur le `datum` de la Kostenposition créée
+  //  (le mois où l'argent est entré dans la rentabilité), pas sur le jour du clic.
+  // ------------------------------------------------------------
+  async psaLieferungStornieren({ id, grund, akteur, drole } = {}) {
+    rueckwegRolleWache(drole);
+    const g = rueckwegGrundWache(grund);
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const b = S.psaBestellungen.find((x) => x.id === id);
+    if (!b) throw new Error("Bestellung nicht gefunden");
+    if (b.status !== "geliefert") throw new Error("Nicht geliefert — nichts zurückzunehmen");
+    const kosten = b.kostenId ? S.kostenPositionen.find((k) => k.id === b.kostenId) || null : null;
+    await monatsWache((kosten && kosten.datum) || b.datum);
+    const psaArtikel = b.artikelId
+      ? S.psaArtikel.map((a) => (a.id === b.artikelId
+        ? { ...a, bestand: Math.max(0, (+a.bestand || 0) - (+b.menge || 0)) } : a))
+      : S.psaArtikel;
+    const psaBestellungen = S.psaBestellungen.map((x) => (x.id === id
+      ? { ...x, status: "bestellt", geliefertAm: null, kostenId: null,
+        lieferungStorniertVon: akteur || null,
+        lieferungStorniertAm: new Date().toISOString(), lieferungStorniertGrund: g }
+      : x));
+    await sSet(VERWALTUNG_KEY, { ...S, psaArtikel, psaBestellungen,
+      kostenPositionen: b.kostenId ? S.kostenPositionen.filter((k) => k.id !== b.kostenId) : S.kostenPositionen });
+    await spure({ aktion: "psa_lieferung_storniert", akteur: akteur || null, ref: id,
+      vorher: "geliefert", nachher: "bestellt", grund: g,
+      details: { artikelName: b.artikelName || null, menge: b.menge, betrag: b.betrag,
+        kostenId: b.kostenId || null, bestandZurueck: b.artikelId ? (+b.menge || 0) : 0,
+        rolle: clean(drole) } });
+    try {
+      await notificationsRepository.sende({ an: "dispo:verwaltung",
+        typ: "psa_lieferung_storniert", prioritaet: "normal",
+        id: "psa-lieferung-zurueck-" + id,
+        titel: "PSA-Lieferung zurückgenommen",
+        text: (b.artikelName || "") + " · " + g, ziel: { view: "psakleidung" } });
+    } catch (err) { console.warn("[verwaltung] Glocke PSA-Lieferung", err); }
+    try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+    return psaBestellungen.find((x) => x.id === id);
+  },
+
   async psaBestellungLoeschen(id) {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const b = S.psaBestellungen.find((x) => x.id === id);
@@ -1446,6 +1806,8 @@ const _verwaltungRepositoryRoh = {
     return neu;
   },
   async dokumentLoeschen(id) { return kv.dokumentLoeschen(id); },
+  // 04.09.2026, ronde 7 — le retour de la pièce archivée (dignité + planbar).
+  async dokumentWiederherstellen(args) { return kv.dokumentWiederherstellen(args); },
   // Bloc 9 : contrôle des documents + types nommés de la mission.
   async dokumentPruefen(args) { return kv.dokumentPruefen(args); },
   async standardTypenSicherstellen() { return kv.standardTypenSicherstellen(); },
@@ -1459,7 +1821,9 @@ const _verwaltungRepositoryRoh = {
       });
     return neu;
   },
-  async schulungLoeschen(id) { return kv.schulungLoeschen(id); },
+  async schulungLoeschen(id, opts) { return kv.schulungLoeschen(id, opts); },
+  // 04.09.2026, ronde 7 — la corbeille des Schulungen (l'argent déjà compté).
+  async schulungWiederherstellen(args) { return kv.schulungWiederherstellen(args); },
 
   async urlaubSpeichern(maId, konto, akteur) { return kv.urlaubSpeichern(maId, konto, akteur); },
   // Q22 (03.09.2026) — le passage d'année sans le formulaire : la poche
@@ -1479,6 +1843,8 @@ const _verwaltungRepositoryRoh = {
   async dokumentAblaufMelden(args) { return kv.dokumentAblaufMelden(args); },
   async urlaubVorlageSetzen(a) { return kv.urlaubVorlageSetzen(a); },
   async uebertragVerfallBuchen(a) { return kv.uebertragVerfallBuchen(a); },
+  // 04.09.2026, ronde 7 — la marque « verfallen » se dément (jours de congé).
+  async uebertragVerfallAufheben(a) { return kv.uebertragVerfallAufheben(a); },
 
   async kostenSpeichern(k) {
     const neu = await kv.kostenSpeichern(k);
@@ -1490,7 +1856,9 @@ const _verwaltungRepositoryRoh = {
       });
     return neu;
   },
-  async kostenLoeschen(id) { return kv.kostenLoeschen(id); },
+  async kostenLoeschen(id, opts) { return kv.kostenLoeschen(id, opts); },
+  // 04.09.2026, ronde 7 — la corbeille des Kostenpositionen (+ la Zuordnung).
+  async kostenWiederherstellen(args) { return kv.kostenWiederherstellen(args); },
 
   async funktionenSetzen(maId, funktionen, akteur) { return kv.funktionenSetzen(maId, funktionen, akteur); },
 
@@ -1510,6 +1878,8 @@ const _verwaltungRepositoryRoh = {
     return neu;
   },
   async psaBestellungLoeschen(id) { return kv.psaBestellungLoeschen(id); },
+  // 04.09.2026, ronde 7 — « geliefert » coché par erreur : les DEUX gestes se défont.
+  async psaLieferungStornieren(args) { return kv.psaLieferungStornieren(args); },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.

@@ -18,6 +18,11 @@ import { prepFile, saveFile, getFile, downloadDataUrl } from "../../../lib/files
 import { sGet, ausstehendeSchreibungen } from "../../../lib/storage.js";
 import { useFuhrpark } from "../../fuhrpark/hooks.js";
 import { useVerwaltung } from "../hooks.js";
+// 04.09.2026, ronde 7 — le bouton de retour (motif obligatoire) et la liste
+// des rôles qui l'obtiennent, LUE à côté de la porte qu'elle garde plutôt que
+// recopiée ici (modèle `EINSATZ_FREIGABE_ROLLEN` de la ronde 6).
+import RueckwegKnopf from "./RueckwegKnopf.jsx";
+import { VERWALTUNG_RUECKWEG_ROLLEN } from "../repository.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { urlaubsAnspruchStandard } from "../../../lib/vertrag.js";
 import {
@@ -51,7 +56,7 @@ function StatusChip({ status, tage }) {
 // ============================================================
 //  1) DOKUMENTE / SCHEINE — registre + blocage planbar
 // ============================================================
-function DokumenteTab({ vw, mitarbeiter, toast, einstellungen }) {
+function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "", darfRueckweg = false }) {
   // Bloc 9 (mission 48) : les 4 types nommés par la mission existent
   // toujours au catalogue — idempotent, n'ajoute que les manquants.
   useEffect(() => { vw.standardTypenSicherstellen && vw.standardTypenSicherstellen().catch(() => {}); }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -137,7 +142,8 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen }) {
           </div>
         </div>
         <div className="sec-b">
-          {maId && <MaDokumente vw={vw} maId={maId} mitarbeiter={mitarbeiter} toast={toast} />}
+          {maId && <MaDokumente vw={vw} maId={maId} mitarbeiter={mitarbeiter} toast={toast}
+            akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} />}
         </div>
       </section>
     </div>
@@ -330,11 +336,21 @@ function DokumentTypen({ vw, toast, einstellungen = null }) {
   );
 }
 
-function MaDokumente({ vw, maId, mitarbeiter, toast }) {
+function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = false }) {
   const ma = mitarbeiter.find((m) => m.id === maId) || {};
   const fn = funktionenVon(ma, vw.maFunktionen);
   const docs = useMemo(() => dokumenteVon(vw.maDokumente, vw.dokumentTypen, maId, new Date()),
     [vw.maDokumente, vw.dokumentTypen, maId]);
+  // 04.09.2026, ronde 7 — LES ARCHIVÉS SE VOIENT ENFIN. `dokumentLoeschen`
+  // pose un `deletedAt` depuis toujours : la pièce n'était PAS détruite, elle
+  // était devenue invisible — et l'homme restait « nicht planbar » sans que
+  // personne puisse voir pourquoi ni revenir dessus. La liste ci-dessous ne
+  // fabrique rien : elle montre ce que le magasin gardait déjà.
+  const archiviert = useMemo(() => (vw.maDokumente || [])
+    .filter((d) => d && d.mitarbeiterId === maId && d.deletedAt)
+    .map((d) => ({ ...d, typName: ((vw.dokumentTypen || []).find((t) => t.id === d.typId) || {}).name || d.typId || "—" }))
+    .sort((a, b) => String(b.deletedAt).localeCompare(String(a.deletedAt))),
+  [vw.maDokumente, vw.dokumentTypen, maId]);
   const [fnEdit, setFnEdit] = useState(false);
   const [fnText, setFnText] = useState(fn.join(", "));
   const [form, setForm] = useState(null);
@@ -490,6 +506,45 @@ function MaDokumente({ vw, maId, mitarbeiter, toast }) {
           </div>
         ))}
       </div>
+
+      {/* ------------------------------------------------------------
+          04.09.2026, ronde 7 — ARCHIVIERTE DOKUMENTE (la corbeille du dossier).
+          Audit ENTSCHEIDUNGEN-OHNE-RUECKWEG : « document soft-supprimé, aucun
+          retour ». Le 🗑 posait `deletedAt` et l'écran cessait simplement d'en
+          parler : un Bahnarzt retiré par erreur laissait l'homme non
+          planifiable — donc non envoyé, donc non payé — sans qu'aucun écran
+          n'en dise un mot. La pièce se relit, avec la date de son retrait, et
+          revient sur un MOTIF (la porte l'exige, et refuse sur un mois clos).
+          ------------------------------------------------------------ */}
+      {!!archiviert.length && (
+        <details className="vw-archiv" style={{ marginTop: 10 }}>
+          <summary>🗃 {tt("Archivierte Dokumente")} ({archiviert.length})</summary>
+          <div className="hint">{tt("Entfernte Dokumente werden nicht gelöscht — sie liegen hier und können mit Grund zurückgeholt werden.")}</div>
+          <div className="kf-liste">
+            {archiviert.map((d) => (
+              <div key={d.id} className="kf-item grau" data-archiv={d.id}>
+                <div className="kf-item-h">
+                  <b className="kf-item-t">🗃 {d.typName}</b>
+                  <span className="kf-chip grau">{tt("entfernt")} · {berlinZeit(d.deletedAt)}</span>
+                  <span className="grow" />
+                  <RueckwegKnopf darf={darfRueckweg} testId={"dok-zurueck-" + d.id}
+                    label="↩ Wiederherstellen"
+                    titel="Dokument wiederherstellen — Grund ist Pflicht"
+                    text={[d.typName, ma.name].filter(Boolean).join(" · ")}
+                    details="Das Dokument zählt wieder für die Planbarkeit des Mitarbeiters. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf, und die Verwaltung wird benachrichtigt."
+                    okLabel="Wiederherstellen"
+                    erfolg="Dokument wiederhergestellt — im Verlauf dokumentiert"
+                    toast={toast}
+                    onGrund={(g) => vw.dokumentWiederherstellen({ id: d.id, grund: g, akteur, drole: rolle })} />
+                </div>
+                <div className="kf-item-z">
+                  <span>⏳ {tt("bis")}: {tag(d.ablaufAm)}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </details>
+      )}
     </div>
   );
 }
@@ -497,8 +552,9 @@ function MaDokumente({ vw, maId, mitarbeiter, toast }) {
 // ============================================================
 //  2) SCHULUNGEN
 // ============================================================
-function SchulungenTab({ vw, mitarbeiter, toast }) {
+function SchulungenTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = false }) {
   const [form, setForm] = useState(null);
+  const korb = vw.schulungenPapierkorb || [];
   const list = useMemo(() => schulungenAngereichert(vw.schulungen, mitarbeiter, new Date()),
     [vw.schulungen, mitarbeiter]);
   const summe = schulungenKosten(vw.schulungen);
@@ -520,10 +576,18 @@ function SchulungenTab({ vw, mitarbeiter, toast }) {
     // n°360 : la cible est nommée (thème · qui) — jamais un retrait muet.
     // `list` (enrichie) et non vw.schulungen : `maName` naît à l'enrichissement.
     const sch = (list || []).find((x) => x.id === id) || {};
-    if (!await frage({ titel: tt("Schulung wirklich entfernen?"),
-      text: [sch.thema, sch.maName || tt("alle")].filter(Boolean).join(" · ") })) return;
-    await vw.schulungLoeschen(id);
-    toast && toast(tt("Schulung entfernt"));
+    // 04.09.2026, ronde 7 — LA QUESTION DEMANDE UN MOTIF, ET DIT OÙ LA PIÈCE VA.
+    // Le geste emporte un COÛT déjà compté (`kosten`) : la maison ne détruit
+    // pas une pièce qui porte de l'argent, elle la range — et l'écran le dit,
+    // au lieu de laisser croire à une destruction.
+    const a = await frage({ titel: tt("Schulung wirklich entfernen?"),
+      text: [sch.thema, sch.maName || tt("alle")].filter(Boolean).join(" · "),
+      details: tt("Die Schulung wandert in den Papierkorb — Kosten und Zeitraum bleiben lesbar und können mit Grund zurückgeholt werden."),
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
+      okLabel: tt("Entfernen") });
+    if (!a || !a.ok) return;
+    await vw.schulungLoeschen(id, { grund: (a.text || "").trim(), akteur });
+    toast && toast(tt("Schulung entfernt — im Papierkorb"));
   };
 
   return (
@@ -609,6 +673,47 @@ function SchulungenTab({ vw, mitarbeiter, toast }) {
             </tbody>
           </table>
         </div>
+
+        {/* ------------------------------------------------------------
+            04.09.2026, ronde 7 — PAPIERKORB DER SCHULUNGEN.
+            MESURÉ : `schulungLoeschen` était un `filter` sec — la ligne ET son
+            `kosten` (déjà comptés dans « Summe ») quittaient le magasin pour de
+            bon, sur une question sans motif. C'est de l'argent : la maison
+            range, elle ne détruit pas. La corbeille se voit, elle se relit, et
+            elle rend — avec un motif, un rôle habilité, et le refus si le mois
+            de la formation est clos.
+            ------------------------------------------------------------ */}
+        {!!korb.length && (
+          <details className="vw-archiv" style={{ marginTop: 10 }}>
+            <summary>🗑 {tt("Papierkorb — entfernte Schulungen")} ({korb.length})</summary>
+            <div className="hint">{tt("Nichts ist gelöscht: Thema, Zeitraum und Kosten bleiben lesbar und kommen mit Grund zurück.")}</div>
+            <div className="kf-liste">
+              {korb.map((s) => (
+                <div key={s.id} className="kf-item grau" data-papierkorb={s.id}>
+                  <div className="kf-item-h">
+                    <b className="kf-item-t">🎓 {s.thema}</b>
+                    <span className="kf-chip grau">{euro(s.kosten)}</span>
+                    <span className="kf-chip grau">{tt("entfernt")} · {berlinZeit(s.deletedAt)}</span>
+                    <span className="grow" />
+                    <RueckwegKnopf darf={darfRueckweg} testId={"schulung-zurueck-" + s.id}
+                      label="↩ Wiederherstellen"
+                      titel="Schulung wiederherstellen — Grund ist Pflicht"
+                      text={[s.thema, tag(s.von)].filter(Boolean).join(" · ")}
+                      details="Die Schulung zählt wieder — mit ihren Kosten und mit der Sperre für die Planung im Zeitraum. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf."
+                      okLabel="Wiederherstellen"
+                      erfolg="Schulung wiederhergestellt — im Verlauf dokumentiert"
+                      toast={toast}
+                      onGrund={(g) => vw.schulungWiederherstellen({ id: s.id, grund: g, akteur, drole: rolle })} />
+                  </div>
+                  <div className="kf-item-z">
+                    <span>{tag(s.von)} – {tag(s.bis || s.von)}</span>
+                    {s.geloeschtGrund && <span>📝 {s.geloeschtGrund}</span>}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </details>
+        )}
       </div>
     </section>
   );
@@ -618,7 +723,7 @@ function SchulungenTab({ vw, mitarbeiter, toast }) {
 //  3) URLAUB-VERWALTUNG — Übertrag verfällt 30.03 (n°132 : ce commentaire
 //     disait 31.03 ; `uebertragGueltig` a toujours tranché au 30.03)
 // ============================================================
-function UrlaubTab({ vw, mitarbeiter, toast }) {
+function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = false }) {
   const now = new Date();
   const [edit, setEdit] = useState(null); // maId | null
   const [entwurf, setEntwurf] = useState({});
@@ -942,6 +1047,32 @@ function UrlaubTab({ vw, mitarbeiter, toast }) {
             </tbody>
           </table>
         </div>
+
+        {/* ------------------------------------------------------------
+            04.09.2026, ronde 7 — LE VERFALL SE DÉMENT.
+            MESURÉ : `uebertragVerfallBuchen` pose `uebertragVerfallGebucht[jahr]`
+            et sort au premier `if (marken[j]) return` — la marque est
+            DÉFINITIVE. Posée sur la mauvaise année, elle dit à toute la maison
+            que le reliquat de l'an passé est perdu : ce sont des JOURS DE
+            CONGÉ, sur tous les comptes à la fois, et rien ne pouvait la
+            démentir. Le bouton ne bouge aucun solde — il retire la marque, avec
+            un motif et un rôle habilité, et la trace garde les deux gestes.
+            ------------------------------------------------------------ */}
+        {!!(vw.uebertragVerfallGebucht || {})[now.getFullYear()] && (
+          <div className="hint" style={{ marginTop: 8 }}>
+            ⚠ {tt("Der Verfall des Vorjahres-Übertrags ist für dieses Jahr gebucht")}
+            {" · "}{berlinZeit((vw.uebertragVerfallGebucht || {})[now.getFullYear()])}{" "}
+            <RueckwegKnopf darf={darfRueckweg} testId={"verfall-zurueck-" + now.getFullYear()}
+              label="↩ Verfall aufheben"
+              titel="Verfall des Übertrags aufheben — Grund ist Pflicht"
+              text={String(now.getFullYear())}
+              details="Die Marke „verfallen“ wird entfernt. Sie betrifft ALLE Urlaubskonten: nimm sie nur zurück, wenn sie falsch gebucht wurde. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf."
+              okLabel="Aufheben"
+              erfolg="Verfall aufgehoben — im Verlauf dokumentiert"
+              toast={toast}
+              onGrund={(g) => vw.uebertragVerfallAufheben({ jahr: now.getFullYear(), grund: g, akteur, drole: rolle })} />
+          </div>
+        )}
       </div>
     </section>
   );
@@ -950,7 +1081,7 @@ function UrlaubTab({ vw, mitarbeiter, toast }) {
 // ============================================================
 //  4) KOSTEN — remontent au Statistiker (P7)
 // ============================================================
-function KostenTab({ vw, mitarbeiter, toast, baustellen = [] }) {
+function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rolle = "", darfRueckweg = false }) {
   const fp = useFuhrpark();
   const [form, setForm] = useState(null);
   const [vpf, setVpf] = useState({}); // Verpflegung je Baustelle : { baustelle: betrag }
@@ -988,10 +1119,17 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [] }) {
   const loeschen = async (id) => {
     // n°360 : la cible est nommée (désignation · montant · date).
     const kp = (vw.kostenPositionen || []).find((x) => x.id === id) || {};
-    if (!await frage({ titel: tt("Kostenposition wirklich entfernen?"),
+    // 04.09.2026, ronde 7 — un MONTANT qui quitte la rentabilité NOMME pourquoi,
+    // et il va à la corbeille : la Zuordnung du Statistiker part avec lui, et
+    // revient avec lui.
+    const a = await frage({ titel: tt("Kostenposition wirklich entfernen?"),
       text: [kp.bezeichnung, kp.betrag != null ? euro(kp.betrag) : "", tag(kp.datum)]
-        .filter(Boolean).join(" · ") })) return;
-    await vw.kostenLoeschen(id);
+        .filter(Boolean).join(" · "),
+      details: tt("Die Position wandert in den Papierkorb — Betrag und Zuordnung bleiben lesbar und können mit Grund zurückgeholt werden."),
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
+      okLabel: tt("Entfernen") });
+    if (!a || !a.ok) return;
+    await vw.kostenLoeschen(id, { grund: (a.text || "").trim(), akteur });
     toast && toast(tt("Kostenposition entfernt"));
   };
 
@@ -1093,6 +1231,47 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [] }) {
             </tbody>
           </table>
         </div>
+
+        {/* ------------------------------------------------------------
+            04.09.2026, ronde 7 — PAPIERKORB DER KOSTENPOSITIONEN.
+            MESURÉ : `kostenLoeschen` faisait DEUX écritures irréversibles pour
+            un clic — le `filter` sur la position ET la purge de sa Zuordnung
+            chez le Statistiker (`state:statistik.zuordnungen[id]`). L'argent
+            quittait la rentabilité d'un chantier, avec la décision qui le
+            classait, sans retour ni motif. La corbeille garde les deux, et le
+            retour rend les deux.
+            ------------------------------------------------------------ */}
+        {!!(vw.kostenPapierkorb || []).length && (
+          <details className="vw-archiv" style={{ marginTop: 10 }}>
+            <summary>🗑 {tt("Papierkorb — entfernte Kostenpositionen")} ({(vw.kostenPapierkorb || []).length})</summary>
+            <div className="hint">{tt("Nichts ist gelöscht: Betrag, Datum und Zuordnung bleiben lesbar und kommen mit Grund zurück.")}</div>
+            <div className="kf-liste">
+              {(vw.kostenPapierkorb || []).map((p) => (
+                <div key={p.id} className="kf-item grau" data-papierkorb={p.id}>
+                  <div className="kf-item-h">
+                    <b className="kf-item-t">{p.bezeichnung || tt("Kostenposition")}</b>
+                    <span className="kf-chip grau">{euro(p.betrag)}</span>
+                    <span className="kf-chip grau">{tt("entfernt")} · {berlinZeit(p.deletedAt)}</span>
+                    <span className="grow" />
+                    <RueckwegKnopf darf={darfRueckweg} testId={"kosten-zurueck-" + p.id}
+                      label="↩ Wiederherstellen"
+                      titel="Kostenposition wiederherstellen — Grund ist Pflicht"
+                      text={[p.bezeichnung, euro(p.betrag), tag(p.datum)].filter(Boolean).join(" · ")}
+                      details="Der Betrag zählt wieder in der Rentabilität, mit seiner Zuordnung. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf."
+                      okLabel="Wiederherstellen"
+                      erfolg="Kostenposition wiederhergestellt — im Verlauf dokumentiert"
+                      toast={toast}
+                      onGrund={(g) => vw.kostenWiederherstellen({ id: p.id, grund: g, akteur, drole: rolle })} />
+                  </div>
+                  <div className="kf-item-z">
+                    <span>{tag(p.datum)}</span>
+                    {p.geloeschtGrund && <span>📝 {p.geloeschtGrund}</span>}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </details>
+        )}
       </div>
     </section>
   );
@@ -1247,7 +1426,7 @@ function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
 //     (correction 18.07 : la Bestellung/gestion des PSA/Kleidung/Warnwesten
 //     relève de la Verwaltung, plus de la Materialwirtschaft).
 // ============================================================
-function PsaKleidungTab({ vw, toast }) {
+function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = false }) {
   const [artForm, setArtForm] = useState(null);   // article EPI
   const [bestForm, setBestForm] = useState(null); // Bestellung
   const artikel = useMemo(() => vw.psaArtikel || [], [vw.psaArtikel]);
@@ -1425,7 +1604,24 @@ function PsaKleidungTab({ vw, toast }) {
                       <td><span className={"kf-chip " + st.farbe}>{tt(st.label)}</span></td>
                       <td className="no-print">
                         {b.status !== "geliefert" && <button className="btn-ghost sm" onClick={() => bestLiefern(b)}>📦 {tt("geliefert")}</button>}
-                        {b.status !== "geliefert" && <button className="linkbtn" onClick={() => setBestForm({ ...b, betrag: b.betrag })}>✎</button>}{" "}
+                        {b.status !== "geliefert" && <button className="linkbtn" onClick={() => setBestForm({ ...b, betrag: b.betrag })}>✎</button>}
+                        {/* 04.09.2026, ronde 7 — « geliefert » n'était plus qu'un
+                            texte : le seul recours contre une case cochée par
+                            erreur était d'EFFACER la commande (fournisseur,
+                            montant, date compris). Ce bouton défait EXACTEMENT
+                            les deux gestes de la livraison — le stock et la
+                            Kostenposition — et laisse la commande vivante. */}
+                        {b.status === "geliefert" && (
+                          <RueckwegKnopf darf={darfRueckweg} testId={"psa-lieferung-zurueck-" + b.id}
+                            label="↩ Lieferung zurücknehmen"
+                            titel="Lieferung zurücknehmen — Grund ist Pflicht"
+                            text={[name, b.menge ? "×" + b.menge : "", euro(b.betrag)].filter(Boolean).join(" · ")}
+                            details="Der Bestand geht um die gelieferte Menge zurück und die Kostenposition verlässt die Statistik. Die Bestellung bleibt bestehen und steht wieder auf „bestellt“."
+                            okLabel="Zurücknehmen"
+                            erfolg="Lieferung zurückgenommen — im Verlauf dokumentiert"
+                            toast={toast}
+                            onGrund={(g) => vw.psaLieferungStornieren({ id: b.id, grund: g, akteur, drole: rolle })} />
+                        )}{" "}
                         <button className="linkbtn" onClick={() => bestLoeschen(b.id)}>🗑</button>
                       </td>
                     </tr>
@@ -1443,9 +1639,19 @@ function PsaKleidungTab({ vw, toast }) {
 // ============================================================
 //  Écran — routage par la prop `view`
 // ============================================================
-export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, baustellen = [], einstellungen = null }) {
+export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, baustellen = [], einstellungen = null, drole = "" }) {
   const vw = useVerwaltung();
   const ma = mitarbeiter || [];
+  // 04.09.2026, ronde 7 — LE RÔLE, SANS TOUCHER À App.jsx. Ce composant reçoit
+  // `akteur` (un LIBELLÉ : « Verwaltung »), jamais le profil. Le profil de la
+  // session est pourtant déjà connu de la maison : `setVerlaufAkteur` l'y pose
+  // au login et à chaque changement de profil, et c'est LUI que `logEreignis`
+  // signe. On le lit donc à la source plutôt que d'attendre une prop qu'un
+  // autre chantier doit poser (App.jsx n'est pas de cette main) ; la prop
+  // `drole` reste acceptée et prioritaire, pour le jour où elle arrivera et
+  // pour les bancs de rendu.
+  const rolle = clean(drole) || clean((verlaufAkteur() || {}).rolle) || "";
+  const darfRueckweg = VERWALTUNG_RUECKWEG_ROLLEN.includes(rolle);
   // 03.09.2026 — LE DÉCLENCHEUR D'ÉCHÉANCE AU CHARGEMENT DE LA VERWALTUNG.
   // Il ne dépend plus de l'ouverture de l'onglet « Dokumente & Scheine » :
   // les six écrans de la Verwaltung le déclenchent, et la porte du magasin
@@ -1459,12 +1665,12 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
   if (vw.laedt) return <div className="hint">{tt("Wird geladen …")}</div>;
 
   switch (view) {
-    case "schulungen":   return <SchulungenTab vw={vw} mitarbeiter={ma} toast={toast} />;
-    case "urlaubverw":   return <UrlaubTab vw={vw} mitarbeiter={ma} toast={toast} />;
-    case "kosten":       return <KostenTab vw={vw} mitarbeiter={ma} toast={toast} baustellen={baustellen} />;
-    case "psakleidung":  return <PsaKleidungTab vw={vw} toast={toast} />;
+    case "schulungen":   return <SchulungenTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} />;
+    case "urlaubverw":   return <UrlaubTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} />;
+    case "kosten":       return <KostenTab vw={vw} mitarbeiter={ma} toast={toast} baustellen={baustellen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} />;
+    case "psakleidung":  return <PsaKleidungTab vw={vw} toast={toast} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} />;
     case "medizinisch":  return <MedizinischTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} />;
     case "dokumente":
-    default:             return <DokumenteTab vw={vw} mitarbeiter={ma} toast={toast} einstellungen={einstellungen} />;
+    default:             return <DokumenteTab vw={vw} mitarbeiter={ma} toast={toast} einstellungen={einstellungen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} />;
   }
 }

@@ -24,6 +24,7 @@
 //  chacun sous son propre profil.
 // ============================================================
 import { assurerAdministrator, naviZu, aufDerMaison, matriceSurEcran, HANDY, HANDY360, ARBEITSPLATZ } from "./_a9-navi.mjs";
+import { ablehnenPruefen, ablehnenSatz } from "./_a9-ablehnen.mjs";
 
 //  L'ESPACEMENT ENTRE DEUX BOUTONS VOISINS SE MESURE : la distance entre
 //  le bord droit de l'un et le bord gauche du suivant, sur la meme ligne.
@@ -50,7 +51,10 @@ const MESURE_ANTRAEGE = `(() => {
   return {
     boutons_decision: decision, paires_voisines: paires.slice(0, 12),
     paires_trop_serrees: paires.filter((p) => p.ecart < 8).slice(0, 8),
-    ablehnen_actifs_sans_notiz: decision.filter((b) => /ablehn/i.test(b.texte) && !b.disabled),
+    // 04.09 (K-1907) — CE CHAMP N'EST PLUS UN VERDICT, C'EST UN INVENTAIRE.
+    // Il compte les refus qu'il faudra EPROUVER PAR LE CLIC, parce qu'un
+    // bouton actif au repos ne dit rien : sa boite peut reclamer le motif.
+    ablehnen_zu_pruefen: decision.filter((b) => /ablehn/i.test(b.texte) && !b.disabled),
     badge_offen: badge,
     corps: corps.slice(0, 260),
   };
@@ -79,8 +83,30 @@ export const probe = {
     if (m.boutons_decision.length > 0) {
       o.ok(m.paires_trop_serrees.length === 0,
         `les boutons de decision voisins sont espaces de >= 8 px (fautifs : ${JSON.stringify(m.paires_trop_serrees)})`);
-      o.ok(m.ablehnen_actifs_sans_notiz.length === 0,
-        `« ablehnen » reste INACTIF tant que la Notiz est vide (fautifs actifs : ${JSON.stringify(m.ablehnen_actifs_sans_notiz.map((b) => b.texte))})`);
+      // ============================================================
+      //  04.09.2026 — K-1907 · LE REFUS S'EPROUVE PAR LE CLIC.
+      //  Cette assertion lisait `disabled` au repos et declarait fautifs
+      //  les huit « → ablehnen » de l'ecran, dont le clic ouvre pourtant
+      //  `frage({eingabe:{pflicht:true}})` : la boite RECLAME le motif et
+      //  refuse de valider a vide. Reclamer le motif APRES le clic tient
+      //  la loi n°214 exactement comme la fermeture au repos. On clique
+      //  donc, on lit la boite, on la referme, et on juge sur ce qui
+      //  arrive — les deux formes conformes vivent dans _a9-ablehnen.mjs.
+      // ============================================================
+      const urteile = [];
+      for (let i = 0; i < Math.min(m.ablehnen_zu_pruefen.length, 3); i++) {
+        const u = await ablehnenPruefen(page, o, "ablehn", i);
+        if (u) urteile.push(u);
+      }
+      o.mesure("r18_ablehnen_geprueft", urteile);
+      if (urteile.length) {
+        o.ok(urteile.every((u) => u.ok),
+          `aucun refus ne part sans motif — ${ablehnenSatz(urteile)}`);
+        o.ok(urteile.every((u) => u.boite_refermee !== false),
+          "la sonde a REFERME chaque boite qu'elle a ouverte (aucun refus prononce, aucun modal laisse a l'ecran)");
+      } else {
+        o.mesure("r18_ablehnen_ohne_klick", "tous les « ablehnen » de l'ecran sont deja INACTIFS au repos : rien a eprouver par le clic");
+      }
     } else {
       o.mesure("r18_decision_absente", "aucun bouton genehmigen/ablehnen/Rückfrage a l'ecran : aucun Antrag OUVERT dans le sol du jour ; la sonde ne seme pas un dossier");
     }

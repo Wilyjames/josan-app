@@ -142,7 +142,9 @@ const zyklusMeldungen = (id) => ["antrag:" + id, "antrag:" + id + ":lohn",
 async function antraegeEntfallenLassen({ trifft, grund, akteur = null,
   ausser = null, demandeurMelden = true }) {
   const S = norm(await sGet(SONSTIGE_KEY, null));
-  const treffer = S.antraege.filter((a) => a && antragOffen(a.status)
+  // 04.09.2026 (ronde 7) — une pièce à la corbeille ne se referme pas : elle
+  // n'est plus dans aucune liste, et la cascade n'a rien à y annoncer.
+  const treffer = S.antraege.filter((a) => a && !a.geloescht && antragOffen(a.status)
     && (!ausser || a.id !== ausser) && trifft(a));
   if (!treffer.length) return [];
   const jetztIso = jetzt();
@@ -183,7 +185,24 @@ async function antraegeEntfallenLassen({ trifft, grund, akteur = null,
 const kv = {
   async uebersicht() {
     const S = norm(await sGet(SONSTIGE_KEY, null));
-    return { antraege: S.antraege, checkins: S.checkins };
+    // 04.09.2026 (ronde 7) — LA CORBEILLE. `antragLoeschen` détruisait la
+    // ligne (`filter` sec) : une demande de Vorschuss porte un MONTANT et le
+    // motif d'un homme, un Schichttausch porte l'accord d'un collègue. La
+    // maison sait faire autrement (Papierkorb + wiederherstellen) ; ici, la
+    // pièce est simplement MARQUÉE, elle sort des listes, et elle revient.
+    //
+    // Elle sort d'ICI, et la corbeille se lit par SA porte (`papierkorb`) :
+    // le modèle de lecture courant reste « deux collections, pas une de
+    // plus » (banc R18/A7 — les clés du territoire).
+    return { antraege: S.antraege.filter((a) => !a.geloescht), checkins: S.checkins };
+  },
+
+  /** LE PAPIERKORB — ce qui a été supprimé, du plus récent au plus ancien.
+   *  Lecture pure : elle n'entre pas dans la file d'écriture. */
+  async papierkorb() {
+    const S = norm(await sGet(SONSTIGE_KEY, null));
+    return S.antraege.filter((a) => !!a.geloescht)
+      .sort((a, b) => String(b.deletedAt || "").localeCompare(String(a.deletedAt || "")));
   },
 
   // ---------- Anträge ----------
@@ -787,10 +806,30 @@ const kv = {
     return neu;
   },
 
+  // ============================================================
+  //  04.09.2026 (ronde 7) — LA CORBEILLE, À LA PLACE DU `filter` SEC.
+  //
+  //  Rang 4 de l'audit : « une suppression = corbeille, jamais un filter sec
+  //  sur une pièce qui porte de l'argent ou une preuve ». Un Antrag de
+  //  Vorschuss porte un MONTANT et le motif d'un homme ; un Schichttausch
+  //  porte l'accord écrit d'un collègue. La ligne partait pour de bon : le
+  //  Verlauf gardait le fait, mais la pièce elle-même — montant, motif,
+  //  document joint, réponse du collègue — n'existait plus nulle part, et
+  //  aucune main ne pouvait défaire un clic.
+  //
+  //  Ce qui NE change pas : les cloches se retirent, le demandeur l'apprend,
+  //  la trace s'écrit. La demande sort de toutes les listes (`uebersicht`
+  //  filtre `geloescht`) et de la cascade du storno. Ce qui change : elle est
+  //  dans le Papierkorb, et `antragWiederherstellen` la ramène telle quelle.
+  // ============================================================
   async antragLoeschen(id) {
     const S = norm(await sGet(SONSTIGE_KEY, null));
-    const alt = S.antraege.find((x) => x.id === id);
-    await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.filter((x) => x.id !== id) });
+    const alt = S.antraege.find((x) => x.id === id && !x.geloescht);
+    const jetztIso = jetzt();
+    await sSet(SONSTIGE_KEY, { ...S,
+      antraege: S.antraege.map((x) => (x.id === id && !x.geloescht
+        ? { ...x, geloescht: true, deletedAt: jetztIso, updatedAt: jetztIso }
+        : x)) });
     // Suppression tracée — l'entrée du Verlauf survit à l'Antrag (Bloc 2 :
     // « Conserve les historiques, même lorsque l'élément n'est plus actif »).
     if (alt) await spure({ aktion: "antrag_geloescht", vorher: alt.status, nachher: "geloescht",
@@ -828,7 +867,101 @@ const kv = {
             + (alt.grund ? ` · ${alt.grund}` : ""),
           ziel: { tab: "antr" } });
     }
-    return { id };
+    return { id, geloescht: true, deletedAt: jetztIso };
+  },
+
+  /** LE RETOUR DE LA CORBEILLE. La pièce revient DANS L'ÉTAT où le clic l'a
+   *  prise — statut, montant, document, réponse du collègue : rien n'a été
+   *  réécrit, seule la marque tombe. Le motif est Pflicht comme partout, et
+   *  le demandeur l'apprend : sa demande est de nouveau en vie. */
+  async antragWiederherstellen({ id, grund, akteur = null, rolle = null }) {
+    const S = norm(await sGet(SONSTIGE_KEY, null));
+    const alt = S.antraege.find((x) => x.id === id);
+    if (!alt) throw new Error("Antrag nicht gefunden");
+    if (!alt.geloescht) throw new Error("Dieser Antrag liegt nicht im Papierkorb");
+    if (!kannBearbeiten(rolle, alt.typ))
+      throw new Error("nur die zuständige Stelle entscheidet über diesen Antrag");
+    if (!clean(grund))
+      throw new Error("Eine Wiederherstellung braucht einen Grund — bitte die Notiz ausfüllen");
+    const jetztIso = jetzt();
+    const neu = { ...alt, geloescht: false, deletedAt: null,
+      wiederhergestelltAm: jetztIso, wiederhergestelltVon: akteur || null,
+      wiederherstellungGrund: clean(grund), updatedAt: jetztIso };
+    await sSet(SONSTIGE_KEY, { ...S,
+      antraege: S.antraege.map((x) => (x.id === id ? neu : x)) });
+    await spure({ aktion: "antrag_wiederhergestellt", akteur: akteur || null,
+      rolle: rolle || null, vorher: "geloescht", nachher: neu.status, grund: clean(grund),
+      ref: { antragId: id, typ: alt.typ, name: alt.name } });
+    if (neu.mitarbeiterId)
+      await melde({ an: "ma:" + neu.mitarbeiterId, typ: "antrag_wiederhergestellt",
+        prioritaet: "wichtig", id: "antrag-geloescht:" + id,
+        titel: (alt.typ === "vorschuss" ? "Vorschuss-Antrag" : "Schichttausch-Antrag")
+          + " wiederhergestellt",
+        text: `${clean(grund)}`, ziel: { tab: "antr" } });
+    return neu;
+  },
+
+  /** 04.09.2026 (ronde 7) — LA RÉPONSE DU COLLÈGUE SE REPREND.
+   *
+   *  Audit §2, « RÉVISABLE SANS ÉCRAN » : le refus du collègue ferme l'Antrag
+   *  (`abgelehnt`) et la Dispo peut déjà le rouvrir — mais `kollegeAntwort` /
+   *  `kollegeGrund` restaient GRAVÉS sur la ligne : le collègue qui a cliqué
+   *  « nein » par erreur, ou qui s'est libéré depuis, ne pouvait pas revenir
+   *  dessus, et l'échange redémarrait avec sa vieille absence à l'écran.
+   *
+   *  QUI : le collègue NOMMÉ lui-même (c'est sa parole), ou la stelle qui
+   *  décide de ce type d'Antrag (elle est plus haut). Ce qui est déjà EXÉCUTÉ
+   *  — tausch inscrit au plan — n'est pas ici : c'est un fait, il a sa porte.
+   *  La demande retourne exactement où elle attendait : `kollege`. */
+  async tauschKollegeAntwortZuruecknehmen({ id, grund, akteur = null, rolle = null,
+    mitarbeiterId = null }) {
+    const S = norm(await sGet(SONSTIGE_KEY, null));
+    const a = S.antraege.find((x) => x.id === id);
+    if (!a) throw new Error("Antrag nicht gefunden");
+    if (a.typ !== "tausch") throw new Error("Nur ein Schichttausch braucht die Zusage eines Kollegen");
+    const istKollege = !!mitarbeiterId && a.zielMitarbeiterId === mitarbeiterId;
+    if (!istKollege && !kannBearbeiten(rolle, a.typ))
+      throw new Error("Nur der angefragte Kollege oder die zuständige Stelle nimmt die Antwort zurück");
+    if (!clean(grund))
+      throw new Error("Eine Rücknahme braucht einen Grund — bitte die Notiz ausfüllen");
+    if (!a.kollegeAntwort) throw new Error("Dieser Kollege hat noch nicht geantwortet");
+    if (a.umgesetztVon || a.status === "umgesetzt")
+      throw new Error("Der Tausch steht bereits im Plan — zuerst den Plan zurücknehmen");
+    if (a.status === "genehmigt")
+      throw new Error("Die Einsatzleitung hat schon entschieden — zuerst die Genehmigung zurücknehmen");
+    const jetztIso = jetzt();
+    const ruecknahme = { antwort: a.kollegeAntwort, kollegeGrund: a.kollegeGrund || null,
+      am: a.kollegeAm || null, zurueckAm: jetztIso, zurueckVon: akteur || mitarbeiterId || null,
+      grund: clean(grund), statusVorher: a.status };
+    const neu = { ...a, kollegeAntwort: null, kollegeAm: null, kollegeGrund: null,
+      status: "kollege", kollegeRuecknahmen: [...(a.kollegeRuecknahmen || []), ruecknahme],
+      updatedAt: jetztIso };
+    await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => (x.id === id ? neu : x)) });
+    await spure({ aktion: "tausch_kollege_antwort_zurueckgenommen",
+      akteur: akteur || mitarbeiterId || null, rolle: rolle || (istKollege ? "mitarbeiter" : null),
+      vorher: a.status, nachher: "kollege", grund: clean(grund),
+      ref: { antragId: id, typ: "tausch", name: a.name },
+      details: { antwortAlt: ruecknahme.antwort, kollegeGrundAlt: ruecknahme.kollegeGrund } });
+    // §11.1 — l'Einsatzleitung n'a plus rien à trancher tant que la réponse
+    // manque : sa cloche se retire, sinon elle chercherait un dossier vide.
+    for (const mId of ["tausch-entscheiden:" + id]) {
+      try { await notificationsRepository.zurueckziehen(mId); }
+      catch (e) { console.warn("[antraege] Meldung zurückziehen", e); }
+    }
+    // Le DEMANDEUR l'apprend — il avait lu « dein Kollege sagt ab » et cessé
+    // de compter dessus ; sans ce mot, l'échange repartirait sans lui.
+    if (neu.mitarbeiterId)
+      await melde({ an: "ma:" + neu.mitarbeiterId, typ: "tausch_kollege", prioritaet: "wichtig",
+        id: "tausch-kollege:" + id,
+        titel: "Antwort deines Kollegen zurückgenommen",
+        text: `${clean(grund)}`, ziel: { tab: "antr" } });
+    // …et le COLLÈGUE : la question lui revient, elle attend de nouveau.
+    if (neu.zielMitarbeiterId)
+      await melde({ an: "ma:" + neu.zielMitarbeiterId, typ: "tausch_anfrage", prioritaet: "wichtig",
+        id: "tausch-anfrage:" + id,
+        titel: "Schichttausch — deine Zusage fehlt",
+        text: `${clean(grund)}`, ziel: { tab: "antr" } });
+    return neu;
   },
 
   // ------------------------------------------------------------
@@ -1022,6 +1155,10 @@ const _sonstigeAntraegeRepositoryRoh = {
   async antragStellen(a) { return kv.antragStellen(a); },
   async antragBearbeiten(a) { return kv.antragBearbeiten(a); },
   async antragLoeschen(id) { return kv.antragLoeschen(id); },
+  // 04.09.2026 (ronde 7) — la corbeille et la reprise de la parole du collègue.
+  async antragWiederherstellen(a) { return kv.antragWiederherstellen(a); },
+  async papierkorb() { return kv.papierkorb(); },
+  async tauschKollegeAntwortZuruecknehmen(a) { return kv.tauschKollegeAntwortZuruecknehmen(a); },
   // 04.09.2026 — les deux portes de retour (Wilfrid : « une décision tranchée
   // reste révisable »). Sérialisées comme leurs voisines : une reprise et une
   // décision simultanées ne se chevauchent pas.
@@ -1058,7 +1195,7 @@ const _sonstigeAntraegeRepositoryRoh = {
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const sonstigeAntraegeRepository = seriellesRepository(SONSTIGE_KEY, _sonstigeAntraegeRepositoryRoh, { nurLesen: ["uebersicht"] });
+export const sonstigeAntraegeRepository = seriellesRepository(SONSTIGE_KEY, _sonstigeAntraegeRepositoryRoh, { nurLesen: ["uebersicht", "papierkorb"] });
 
 // ============================================================
 //  Seed DÉMO — 1 Tausch (→ Einsatzleiter) + 1 Vorschuss (→ Lohn/GF), tous

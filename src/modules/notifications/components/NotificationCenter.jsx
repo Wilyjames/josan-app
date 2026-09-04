@@ -40,7 +40,73 @@ const alsMeldung = (n) => ({
 // Petit glyphe par nature d'action (nav volontairement sobre : le libellé porte le sens).
 const AKT_ICON = { bestaetigen: "✓ ", ablehnen: "✕ ", snooze: "⏰ ", nav: "" };
 
-function Eintrag({ n, now, onOeffnen, onAktion }) {
+// ============================================================
+//  04.09.2026 — R7 · LE CHEMIN DE RETOUR DE LA CLOCHE, SUR LA CLOCHE.
+//
+//  TROIS PORTES ÉTAIENT NÉES LA VEILLE SANS UN SEUL BOUTON (garde G8, rouge) :
+//  `statusKorrigieren`, `markUngelesen`, `quittungZuruecknehmen`. Écrites,
+//  benchées, motivées, tracées — et injoignables. Une porte que personne ne
+//  peut pousser ne protège rien : elle donne seulement l'impression que le
+//  retour existe.
+//
+//  LA RÈGLE DU 04.09 s'applique ici mot pour mot : le motif est PFLICHT (le
+//  bouton reste inactif et dit pourquoi), la ligne de Verlauf part avec son
+//  avant → après (repository l.441), et le geste appartient à celui qui l'a
+//  posé — la garde est celle de la maison depuis le n°302 : sans handler
+//  (vue empruntée), pas de bouton. Un visiteur ne défait pas la lecture de
+//  quelqu'un d'autre, pas plus qu'il ne la pose.
+// ============================================================
+function Ruecknahme({ n, onKorrigieren }) {
+  const [offen, setOffen] = useState(false);
+  const [grund, setGrund] = useState("");
+  if (!onKorrigieren) return null;
+  // Rien de tranché, rien à défaire : on ne montre pas un retour vers un
+  // état où l'on est déjà.
+  if (!n.gelesen_am && !n.bestaetigt_am) return null;
+  const stop = (e) => e.stopPropagation();
+  if (!offen) {
+    return (
+      <div className="nc-rueck" onClick={stop}>
+        <button className="nc-akt nc-rueck-b"
+          onClick={(e) => { stop(e); setOffen(true); }}>↩ {tt("Entscheidung ändern")}</button>
+      </div>
+    );
+  }
+  const leer = !grund.trim();
+  return (
+    <div className="nc-rueck" onClick={stop}>
+      <input className="inp nc-rueck-g" placeholder={tt("Grund (Pflicht)")}
+        value={grund} onChange={(e) => setGrund(e.target.value)} />
+      {n.gelesen_am && (
+        <button className="nc-akt nc-rueck-b" disabled={leer}
+          title={leer ? tt("Grund ist Pflicht") : ""}
+          onClick={(e) => { stop(e); onKorrigieren(n, "ungelesen", grund); setOffen(false); setGrund(""); }}>
+          ↩ {tt("Als ungelesen markieren")}</button>
+      )}
+      {n.bestaetigt_am && (
+        <button className="nc-akt nc-rueck-b" disabled={leer}
+          title={leer ? tt("Grund ist Pflicht") : ""}
+          onClick={(e) => { stop(e); onKorrigieren(n, "quittung", grund); setOffen(false); setGrund(""); }}>
+          ↩ {tt("Quittung zurücknehmen")}</button>
+      )}
+      {/* Le REFUS reste — c'est un fait daté. Ce qui se corrige, c'est la
+          phrase qui l'explique : une faute de frappe, un motif copié depuis
+          la mauvaise ligne (audit l.300). Le champ ci-dessus sert alors de
+          NOUVEAU motif, et la porte demande en plus pourquoi il change. */}
+      {n.ablehnung_grund && (
+        <button className="nc-akt nc-rueck-b nc-grund-korr" disabled={leer}
+          title={leer ? tt("Grund ist Pflicht") : ""}
+          onClick={(e) => { stop(e); onKorrigieren(n, "ablehnungGrund", grund); setOffen(false); setGrund(""); }}>
+          ✎ {tt("Grund der Ablehnung korrigieren")}</button>
+      )}
+      <button className="nc-akt" onClick={(e) => { stop(e); setOffen(false); setGrund(""); }}>
+        {tt("Abbrechen")}</button>
+    </div>
+  );
+}
+
+function Eintrag({ n, now, onOeffnen, onAktion, onKorrigieren }) {
+  const [grund, setGrund] = useState("");
   const offen = istOffen(n);
   const frist = offen && n.deadline ? relFrist(n.deadline, now) : null;
   const aktionen = aktionenFuer(n, { now });
@@ -73,17 +139,48 @@ function Eintrag({ n, now, onOeffnen, onAktion }) {
           <span className="nc-zeit">{relZeit(n.created_at, now)}</span>
           {frist && <span className={"nc-frist" + (frist.ueber ? " ueber" : "")}>⏱ {frist.text}</span>}
         </div>
+        {/* 04.09.2026 — R7 · LE MOTIF D'UN REFUS SE RELIT LÀ OÙ LE REFUS SE
+            VOIT. (audit l.300 / SZENARIEN S63.) Il partait au Verlauf et
+            nulle part ailleurs : trois jours plus tard, la ligne disait
+            « abgelehnt » et plus personne ne savait pourquoi. */}
+        {n.ablehnung_grund && (
+          <div className="nc-x nc-ablehngrund">✕ {tt("Grund")}: {n.ablehnung_grund}</div>
+        )}
         {aktionen.length > 0 && (
           <div className="nc-aktionen">
+            {/* Le champ n'apparaît QUE si un refus est possible : un champ de
+                saisie sans geste derrière lui est du bruit. Le motif reste
+                facultatif — `ablehnen` acceptait déjà un 3ᵉ argument que
+                personne ne lui donnait ; on le lui donne enfin, sans changer
+                ce que la porte accepte (un refus urgent ne se bloque pas sur
+                un champ vide). */}
+            {aktionen.some((a) => a.kind === "ablehnen") && (
+              <input className="inp nc-grund" placeholder={tt("Grund der Ablehnung (optional)")}
+                value={grund} onClick={(e) => e.stopPropagation()}
+                onChange={(e) => setGrund(e.target.value)} />
+            )}
             {aktionen.map((a) => (
               <button key={a.key}
                 className={"nc-akt nc-akt-" + a.kind + (a.prim ? " prim" : "")}
-                onClick={(e) => { e.stopPropagation(); onAktion(n, a); }}>
+                onClick={(e) => { e.stopPropagation(); onAktion(n, a, { grund }); }}>
                 {AKT_ICON[a.kind] || ""}{tt(a.label)}
+              </button>
+            ))}
+            {/* SZENARIEN S73 — « le snooze 24 h n'est atteignable par
+                personne » : `erinnern(who, id, stunden)` porte le paramètre
+                depuis toujours, et l'écran ne l'a jamais fourni, donc c'était
+                3 h ou rien. Une échéance qu'on repousse de trois heures dix
+                fois de suite est un réveil, pas un report. */}
+            {aktionen.filter((a) => a.kind === "snooze").map((a) => (
+              <button key={a.key + ":24"} className="nc-akt nc-akt-snooze nc-snooze-24"
+                title={tt("Auf morgen verschieben")}
+                onClick={(e) => { e.stopPropagation(); onAktion(n, { ...a, stunden: 24 }, { grund }); }}>
+                {tt("⏰ 24 h")}
               </button>
             ))}
           </div>
         )}
+        <Ruecknahme n={n} onKorrigieren={onKorrigieren} />
       </div>
     </div>
   );
@@ -94,7 +191,7 @@ function Eintrag({ n, now, onOeffnen, onAktion }) {
  * au lieu de dix cloches. Le détail reste à un clic : on résume, on ne
  * cache pas.
  */
-function Gruppe({ g, now, onOeffnen, onAktion }) {
+function Gruppe({ g, now, onOeffnen, onAktion, onKorrigieren }) {
   const [offen, setOffen] = useState(false);
   return (
     <div className={"nc-gruppe p-" + (g.stufe === "kritisch" ? "kritisch"
@@ -108,7 +205,8 @@ function Gruppe({ g, now, onOeffnen, onAktion }) {
         <span className="nc-gruppe-pf">{offen ? "▾" : "▸"}</span>
       </button>
       {offen && g.meldungen.map((n) => (
-        <Eintrag key={n.__n.id} n={n.__n} now={now} onOeffnen={onOeffnen} onAktion={onAktion} />
+        <Eintrag key={n.__n.id} n={n.__n} now={now} onOeffnen={onOeffnen} onAktion={onAktion}
+          onKorrigieren={onKorrigieren} />
       ))}
     </div>
   );
@@ -120,7 +218,8 @@ function Gruppe({ g, now, onOeffnen, onAktion }) {
  * `onAktion(n, a)` : exécuter une Handlung du registre (bestaetigen/ablehnen/
  *                    snooze inline, ou nav vers l'écran pré-positionné).
  */
-export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, onAlleGelesen, onClose, onAufgeraeumt, toast }) {
+export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, onAlleGelesen, onClose,
+  onAufgeraeumt, onKorrigieren, onLesemarkierungZurueck, toast }) {
   const [periode, setPeriode] = useState("woche");
   const [raeumt, setRaeumt] = useState(false);
   const now = new Date();
@@ -161,6 +260,17 @@ export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, o
             de quelqu'un. Partout ailleurs le handler existe : rien ne change. */}
         {ungelesen && onAlleGelesen && (
           <button className="nc-alle" onClick={onAlleGelesen}>{tt("Alle als gelesen markieren")}</button>
+        )}
+        {/* 04.09.2026 — R7 · LE GESTE LE PLUS LARGE DE LA CLOCHE SE DÉFAIT.
+            (audit l.298 : un clic éteint le badge de TOUT ce qui restait, y
+            compris ce que personne n'a ouvert, et rien ne le rendait.) La
+            porte relit le LOT dans le journal — donc elle rend exactement ce
+            que ce clic-là avait marqué, ni plus ni moins. Même garde que sa
+            voisine : sans handler, pas de bouton. */}
+        {onLesemarkierungZurueck && (
+          <button className="nc-alle nc-alle-zurueck"
+            title={tt("Nur der letzte Klick „Alle als gelesen“ wird zurückgenommen")}
+            onClick={onLesemarkierungZurueck}>↩ {tt("Alle-gelesen zurücknehmen")}</button>
         )}
         {/* §11.1 — « la notification disparaît quand le problème est RÉSOLU,
             pas quand elle a été lue ». Le balayage ne touche QUE les familles
@@ -240,14 +350,17 @@ export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, o
         )}
         {gruppiert
           ? gruppen.map((g) => (
-            <Gruppe key={g.typ} g={g} now={now} onOeffnen={onOeffnen} onAktion={onAktion} />
+            <Gruppe key={g.typ} g={g} now={now} onOeffnen={onOeffnen} onAktion={onAktion}
+              onKorrigieren={onKorrigieren} />
           ))
           : zuErledigen.map((n) => (
-            <Eintrag key={n.id} n={n} now={now} onOeffnen={onOeffnen} onAktion={onAktion} />
+            <Eintrag key={n.id} n={n} now={now} onOeffnen={onOeffnen} onAktion={onAktion}
+              onKorrigieren={onKorrigieren} />
           ))}
         {infos.length > 0 && <div className="nc-sec">{tt("Infos")}</div>}
         {infos.map((n) => (
-          <Eintrag key={n.id} n={n} now={now} onOeffnen={onOeffnen} onAktion={onAktion} />
+          <Eintrag key={n.id} n={n} now={now} onOeffnen={onOeffnen} onAktion={onAktion}
+            onKorrigieren={onKorrigieren} />
         ))}
       </div>
     </div>

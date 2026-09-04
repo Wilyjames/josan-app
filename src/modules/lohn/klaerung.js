@@ -43,7 +43,24 @@ export const LOHN_KLAERUNG_STATUS = [
 ];
 const FREI = "für Lohn freigegeben";
 
-export const offeneFaelle = (liste) => (liste || []).filter((f) => f.status !== FREI);
+// ============================================================
+//  04.09.2026 — UN CAS ÉCARTÉ NE RETIENT PLUS LE MOIS.
+//
+//  Cette fonction est la SEULE autorité de « quels cas attendent encore » :
+//  l'écran (KlaerungTab), la liste du mois (LohnBereich) et la clôture du
+//  mois (abschluss/logic.js, par `offeneFaelleImMonat`) la lisent tous les
+//  trois. C'est pourquoi `fallVerwerfen` (plus bas) pose un DRAPEAU et
+//  n'invente PAS un 6ᵉ statut : un statut « verworfen » aurait compté comme
+//  cas OUVERT partout, et un cas ouvert par erreur aurait continué de bloquer
+//  la paie du mois — l'inverse exact de ce qu'on cherche. Le drapeau se lit
+//  ici, une fois, et les trois lecteurs suivent sans être retouchés.
+// ============================================================
+export const offeneFaelle = (liste) =>
+  (liste || []).filter((f) => f.status !== FREI && !f.verworfen);
+
+/** Les cas ÉCARTÉS — la corbeille de la Klärung. Ils ne retiennent plus rien,
+ *  et rien n'est détruit : le motif, l'auteur et l'heure restent au dossier. */
+export const verworfeneFaelle = (liste) => (liste || []).filter((f) => f.verworfen);
 
 // ============================================================
 //  n°236 — LE DERNIER STATUT S'APPELLE « FÜR LOHN FREIGEGEBEN »
@@ -334,6 +351,80 @@ const _roh = {
       id: `lohnklaerung-freigabe-zurueck:${f.id}`,
       titel: tt("Entscheidung zurückgenommen") + " — " + neu.name,
       text: neu.freigabeZurueckGrund, ziel: { view: "lohn" } });
+    invalidiere();
+    return neu;
+  },
+
+  // ============================================================
+  //  04.09.2026 — WILFRID TRANCHE : UN CAS OUVERT PAR ERREUR S'ÉCARTE
+  //  (audit ENTSCHEIDUNGEN-OHNE-RUECKWEG, ligne 91).
+  //
+  //  CE QUI ÉTAIT MESURÉ : `anlegen` (plus haut) ouvre un cas d'un clic —
+  //  depuis le formulaire ET depuis la liste des candidats du plan, où un
+  //  bouton « Fall anlegen » suffit. Un cas ouvert sur la mauvaise personne,
+  //  le mauvais mois, ou pour une raison qui s'évapore, ne pouvait plus être
+  //  refermé QUE par le circuit complet — poser une question, la faire
+  //  répondre, trancher, libérer — et il BLOQUAIT la clôture du mois entier
+  //  pendant ce temps (`offeneFaelleImMonat`, lue par abschluss/logic.js).
+  //  Aucune méthode de suppression n'existait.
+  //
+  //  ÉCARTER N'EST PAS TRANCHER. Un cas écarté ne devient pas « geklärt » —
+  //  ce serait affirmer qu'une décision a été prise. Il porte un DRAPEAU
+  //  `verworfen`, lu par l'unique autorité `offeneFaelle` : il sort des
+  //  listes d'attente et cesse de retenir le mois, sans qu'un 6ᵉ statut
+  //  vienne s'ajouter à `LOHN_KLAERUNG_STATUS` (le Wortlaut en nomme cinq) et
+  //  sans que rien soit détruit — le dossier garde son motif d'ouverture, son
+  //  dialogue, et maintenant celui de son retrait.
+  //
+  //  Et parce qu'écarter DÉBLOQUE la paie d'un mois, c'est le même droit que
+  //  la clôture (domaine « abschluss »), le même motif obligatoire, le même
+  //  verrou du mois clos, la même ligne de Verlauf et la même cloche que la
+  //  reprise de Freigabe juste au-dessus.
+  // ============================================================
+  async fallVerwerfen(id, grund, akteur, rolle = null, schreibRechte = null) {
+    const rf = rolleFehler(rolle, schreibRechte);
+    if (rf) throw new Error(rf);
+    if (!clean(grund)) throw new Error(tt("Grund ist Pflicht"));
+    const alt = await _roh.liste();
+    const f = alt.find((x) => x.id === id);
+    if (!f) throw new Error("Fall nicht gefunden");
+    if (f.verworfen) throw new Error(tt("Der Fall ist bereits verworfen"));
+    if (f.status === FREI) throw new Error(tt("Bereits für Lohn freigegeben"));
+    const mv = await monatVerriegelt(f.monat);
+    if (mv) throw new Error(mv);
+    const jetzt = new Date().toISOString();
+    const neu = { ...f, verworfen: true, verworfenVon: akteur || "Lohn",
+      verworfenTs: jetzt, verwerfGrund: clean(grund) };
+    await sSet(LOHN_KLAERUNG_KEY, alt.map((x) => (x.id === id ? neu : x)));
+    await spur("lohnklaerung_verworfen", neu,
+      { akteur: neu.verworfenVon, vorher: f.status, grund: neu.verwerfGrund });
+    // L'Einsatzleitung a pu recevoir la question : elle doit savoir qu'elle
+    // n'a plus à y répondre. `id` déterministe — écarter deux fois ne sonne
+    // qu'une fois (notifications/repository.js:270).
+    await melde({ an: "dispo:einsatzleiter", typ: "lohn_klaerung", prioritaet: "normal",
+      id: `lohnklaerung-verworfen:${f.id}`,
+      titel: tt("Fall verworfen") + " — " + neu.name,
+      text: neu.verwerfGrund, ziel: { view: "plan" } });
+    invalidiere();
+    return neu;
+  },
+
+  /** Le retour : un cas écarté par erreur reprend sa place dans la file — et
+   *  retient de nouveau le mois, ce qui est tout l'enjeu. */
+  async verwerfenZuruecknehmen(id, akteur, rolle = null, schreibRechte = null) {
+    const rf = rolleFehler(rolle, schreibRechte);
+    if (rf) throw new Error(rf);
+    const alt = await _roh.liste();
+    const f = alt.find((x) => x.id === id);
+    if (!f) throw new Error("Fall nicht gefunden");
+    if (!f.verworfen) throw new Error(tt("Der Fall ist nicht verworfen"));
+    const mv = await monatVerriegelt(f.monat);
+    if (mv) throw new Error(mv);
+    const neu = { ...f, verworfen: false,
+      verwerfenZurueckVon: akteur || "Lohn", verwerfenZurueckTs: new Date().toISOString() };
+    await sSet(LOHN_KLAERUNG_KEY, alt.map((x) => (x.id === id ? neu : x)));
+    await spur("lohnklaerung_verwerfen_zurueckgenommen", neu,
+      { akteur: neu.verwerfenZurueckVon, vorher: "verworfen" });
     invalidiere();
     return neu;
   },

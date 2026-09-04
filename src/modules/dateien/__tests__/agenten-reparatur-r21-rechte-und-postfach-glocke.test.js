@@ -114,7 +114,10 @@ describe("④ le domaine `dateien` existe, et il est une MESURE de l'existant", 
 describe("④ les portes d'ecriture LISENT le domaine", () => {
   it("le garde de l'ecran est un droit, et l'ecran DIT son profil au magasin", () => {
     expect(POSTFACH_SRC).toContain('const kannSchreiben = typeof updateWeek === "function" && darfSchreiben("dateien", drole);');
-    expect(POSTFACH_SRC).toContain('fotoLoeschen(kasten.key, f.id, akteur, drole)');
+    // 04.09.2026, ronde 7 — même correction que dans le banc A1 : la garde
+    // porte sur « l'écran dit son profil » (`akteur, drole`), pas sur le
+    // nombre d'arguments. Le 5ᵉ (`grund`) est né avec la corbeille des photos.
+    expect(POSTFACH_SRC).toContain('fotoLoeschen(kasten.key, f.id, akteur, drole');
     expect(REPO_SRC, "le repository lit la matrice").toMatch(/darfSchreiben\(DATEIEN_BEREICH/);
   });
 

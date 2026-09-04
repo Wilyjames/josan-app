@@ -131,6 +131,14 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null } = {}) 
       anfrageWiederOeffnen: revision((a) => kraftstoffRepository.anfrageWiederOeffnen(a)),
       freigabeKorrigieren: revision((a) => kraftstoffRepository.freigabeKorrigieren(a)),
       belegPruefen: aktion((a) => kraftstoffRepository.belegPruefen(a)),
+      // 04.09.2026 (ronde 7) — les portes de RETOUR du contrôle, de la dette
+      // posée à la main, de la perte reconnue et de la quittance. Elles
+      // portent le RÔLE jusqu'au magasin, comme les révisions d'Anfrage :
+      // l'écran qui cache un bouton ne remplace pas un magasin qui refuse.
+      pruefungWiederOeffnen: revision((a) => kraftstoffRepository.pruefungWiederOeffnen(a)),
+      bewegungStornieren: revision((a) => kraftstoffRepository.bewegungStornieren(a)),
+      belegverlustZuruecknehmen: revision((a) => kraftstoffRepository.belegverlustZuruecknehmen(a)),
+      rueckzahlungWiederOeffnen: revision((a) => kraftstoffRepository.rueckzahlungWiederOeffnen(a)),
       aufrechnungFreischalten: aktion((a) => kraftstoffRepository.aufrechnungFreischalten(a)),
       erinnern: aktion((a) => kraftstoffRepository.erinnern(a)),
       chatSenden: aktion((a) => kraftstoffRepository.chatSenden(a)),

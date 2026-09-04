@@ -37,6 +37,19 @@ const darfDateien = (drole, overrides) =>
 
 export const DATEIEN_STATUS_KEY = "state:dateien_status";
 export const BAUSTELLENFOTOS_KEY = "state:baustellenfotos";
+// ------------------------------------------------------------
+//  04.09.2026, ronde 7 — LA CORBEILLE DES PHOTOS DE CHANTIER.
+//  MESURÉ (audit SZENARIEN + relevé de la ronde 6) : `fotoLoeschen` était un
+//  HARD DELETE — `filter` sec sur la liste du Kasten. Or une photo de chantier
+//  est une PREUVE : c'est elle qui montre l'état à l'arrivée, l'Absperrung
+//  montée, la livraison reçue ; c'est sur elle que se règle un litige de
+//  Nachtrag. Le binaire `file:<id>` lui SURVIVAIT déjà (personne ne l'efface),
+//  donc la maison payait le stockage d'une pièce que plus aucun écran ne
+//  pouvait retrouver : le pire des deux mondes. Doctrine du 04.09 : « une
+//  suppression = corbeille + Papierkorb + wiederherstellen, jamais un filter
+//  sec sur une pièce qui porte de l'argent ou une preuve. »
+// ------------------------------------------------------------
+export const FOTOS_PAPIERKORB_KEY = "state:baustellenfotos_papierkorb";
 export const STATUS_QK = ["dateien", "status"];
 export const FOTOS_QK = ["dateien", "fotos"];
 
@@ -122,7 +135,17 @@ const _dateienRepositoryRoh = {
   //  aux AUTRES chemins par lesquels un fichier s'en va — le Postfach, une
   //  suppression à la pièce — qui n'avaient, eux non plus, rien à appeler.
   // ------------------------------------------------------------
-  async statusEntfernen(dateiIds, { wer = "", grund = "" } = {}) {
+  //  04.09.2026, ronde 7 — LE DROIT ET LE MOTIF, LE JOUR OÙ ELLE A UN BOUTON.
+  //  Tant qu'elle n'était qu'une cascade interne, cette porte n'avait à juger
+  //  personne : son appelant, `fotoLoeschen`, avait déjà consulté `darfDateien`
+  //  et écrit son propre motif. Maintenant qu'un être humain la déclenche
+  //  depuis le Datencenter (garde G8, porte ROUGE « terminale »), elle lit le
+  //  profil comme ses trois voisines du fichier — et selon la MÊME règle que
+  //  le n°250 ⑥ : l'appelant qui NOMME son profil est jugé, celui qui se tait
+  //  passe (refuser un appelant muet remplacerait un défaut de droit par une
+  //  panne). Le refus reste SILENCIEUX et n'écrit rien.
+  async statusEntfernen(dateiIds, { wer = "", grund = "", drole = "" } = {}) {
+    if (!darfDateien(drole)) return null;   // R21 ④ — la matrice, pas un mode d'affichage
     const liste = (Array.isArray(dateiIds) ? dateiIds : [dateiIds])
       .map((x) => clean(x && typeof x === "object" ? (x.id || x.fileId) : x)).filter(Boolean);
     if (!liste.length) return null;
@@ -141,6 +164,11 @@ const _dateienRepositoryRoh = {
     try {
       await logEreignis({ domaene: "dateien", aktion: "datei_status_entfernt",
         akteur: clean(wer) || null, ref: weg.join(","),
+        // 04.09.2026, ronde 7 — le motif REMONTE au premier rang. Il vivait
+        // dans `details` : le Verlauf de la maison affiche `grund`, donc
+        // personne ne le relisait. Il reste AUSSI dans `details` — le banc
+        // k1727 le lit là, et on n'efface rien de ce qu'un banc vert prouve.
+        grund: clean(grund) || null,
         vorher: weg.map((k) => (S[k] && S[k].status) || "").join(","), nachher: null,
         details: { dateien: weg, grund: clean(grund) || null } });
     } catch { /* la trace ne défait pas une écriture déjà vraie */ }
@@ -226,7 +254,10 @@ const _dateienRepositoryRoh = {
 
   /** Retire UNE photo du dossier d'un Kasten. `wer` = qui retire (R21 A13 :
    *  « qui a déposé, qui a classé, QUI A SUPPRIMÉ »). */
-  async fotoLoeschen(baustelleKey, fotoId, wer = "", drole = "") {
+  //  04.09.2026, ronde 7 — `grund` arrive en 5ᵉ argument, FACULTATIF : les
+  //  appelants d'aujourd'hui n'en passent pas et continuent de marcher, le
+  //  Postfach le demande désormais, et la corbeille le garde.
+  async fotoLoeschen(baustelleKey, fotoId, wer = "", drole = "", grund = "") {
     // « Retirer une photo ÉCRIT une clé fantôme dans state:baustellenfotos »
     // (02.09.2026, agents). Sans Kasten choisi, l'écran appelle
     // `fotoLoeschen(undefined, id)` (BaustellenPostfach.jsx:584) et le magasin
@@ -275,16 +306,93 @@ const _dateienRepositoryRoh = {
     //  sidecar, il ne fait pas échouer un retrait déjà vrai.
     // ------------------------------------------------------------
     try { await this.statusEntfernen([fotoId, weg.fileId].filter(Boolean),
-      { wer, grund: "Foto aus dem Baustellen-Postfach entfernt" }); }
+      { wer, grund: "Foto aus dem Baustellen-Postfach entfernt", drole }); }
     catch (err) { console.warn("[dateien] Status der entfernten Foto", err); }
+    // ------------------------------------------------------------
+    //  04.09.2026, ronde 7 — ET LA PIÈCE VA À LA CORBEILLE, PAS AU NÉANT.
+    //  La photo quitte le dossier du Kasten (rien ne change pour les lecteurs :
+    //  `fotosList` ne voit que `state:baustellenfotos`) et se range dans
+    //  `state:baustellenfotos_papierkorb`, avec son Kasten d'origine, son
+    //  auteur, l'heure du retrait et le motif. Best-effort : si la corbeille
+    //  est hors de portée, le retrait déjà écrit ne s'annule pas — mais il se
+    //  DIT (console.warn), on ne perd pas une preuve en silence.
+    // ------------------------------------------------------------
+    try {
+      const korb = await sGet(FOTOS_PAPIERKORB_KEY, []);
+      const liste2 = Array.isArray(korb) ? korb : [];
+      await sSet(FOTOS_PAPIERKORB_KEY, [
+        ...liste2.filter((x) => !(x && x.id === fotoId && x.baustelleKey === baustelleKey)),
+        { ...weg, baustelleKey, geloescht: true, deletedAt: new Date().toISOString(),
+          geloeschtVon: clean(wer) || null, geloeschtGrund: clean(grund) || null },
+      ]);
+    } catch (err) { console.warn("[dateien] Papierkorb der Fotos", err); }
     return neu;
+  },
+
+  /** La corbeille des photos — lecture pure (le Postfach la rend repliée). */
+  async fotoPapierkorb(baustelleKey = null) {
+    const korb = await sGet(FOTOS_PAPIERKORB_KEY, []);
+    const liste = Array.isArray(korb) ? korb : [];
+    return baustelleKey ? liste.filter((f) => f && f.baustelleKey === baustelleKey) : liste;
+  },
+
+  // ------------------------------------------------------------
+  //  04.09.2026, ronde 7 — LE RETOUR DE LA PREUVE.
+  //  ① rôle habilité : la MÊME matrice que le retrait (`darfDateien`, domaine
+  //    `dateien`) — celui qui pouvait retirer peut remettre, personne d'autre ;
+  //  ② motif OBLIGATOIRE — ici il est EXIGÉ (contrairement au retrait, dont les
+  //    appelants existants n'en passaient pas) : c'est une porte neuve, elle
+  //    naît à la règle du 04.09 ;
+  //  ③ la ligne de Verlauf avant → après, avec l'auteur et le motif ;
+  //  ④ la cloche à l'Einsatzleitung du chantier — c'est déjà elle que prévient
+  //    l'ARRIVÉE d'une pièce (`postfachEingangNotif`) : le retour d'une preuve
+  //    au dossier est le même fait pour elle.
+  //  ⑤ pas de verrou de mois : une photo de chantier ne porte pas de mois de
+  //    paie — elle n'a ni montant ni jour compté. Écrire un verrou sur une
+  //    date qui ne décide de rien serait un décor, pas une garde ; le dire est
+  //    plus honnête que de le mimer.
+  //  IDEMPOTENTE : une photo déjà revenue ne se duplique pas dans le Kasten.
+  // ------------------------------------------------------------
+  async fotoWiederherstellen(baustelleKey, fotoId, { wer = "", drole = "", grund = "" } = {}) {
+    if (!baustelleKey || !fotoId) return null;
+    if (!darfDateien(drole)) return null;
+    const g = clean(grund);
+    if (!g) throw new Error("Grund ist Pflicht — warum kommt das Foto zurück?");
+    const korb = await sGet(FOTOS_PAPIERKORB_KEY, []);
+    const liste = Array.isArray(korb) ? korb : [];
+    const weg = liste.find((f) => f && f.id === fotoId && f.baustelleKey === baustelleKey) || null;
+    if (!weg) throw new Error("Foto nicht im Papierkorb");
+    const S = await sGet(BAUSTELLENFOTOS_KEY, {});
+    const alte = S[baustelleKey] || [];
+    if (alte.some((f) => f && f.id === fotoId)) throw new Error("Foto ist bereits im Dossier");
+    const { geloescht, deletedAt, geloeschtVon, geloeschtGrund, baustelleKey: bk, ...rein } = weg;
+    void geloescht; void geloeschtVon; void geloeschtGrund; void bk;
+    const zurueck = { ...rein, wiederhergestelltVon: clean(wer) || null,
+      wiederhergestelltAm: new Date().toISOString(), wiederhergestelltGrund: g };
+    await sSet(BAUSTELLENFOTOS_KEY, { ...S, [baustelleKey]: [...alte, zurueck] });
+    await sSet(FOTOS_PAPIERKORB_KEY,
+      liste.filter((f) => !(f && f.id === fotoId && f.baustelleKey === baustelleKey)));
+    invalidateFotos();
+    await logEreignis({ domaene: "dateien", aktion: "foto_wiederhergestellt",
+      akteur: clean(wer) || null, ref: fotoId, grund: g,
+      vorher: "entfernt", nachher: `${zurueck.name || "Foto"} · ${zurueck.von || "—"}`,
+      details: { baustelleKey, fileId: zurueck.fileId || null, name: zurueck.name || "",
+        entferntAm: deletedAt || null, rolle: clean(drole) } });
+    try {
+      const meldung = postfachEingangNotif({ baustelleKey, fileId: zurueck.fileId,
+        name: zurueck.name, von: clean(wer) || DROLE_LABEL[clean(drole)] || "" });
+      if (meldung) await notificationsRepository.sende({ ...meldung,
+        id: "foto-zurueck-" + baustelleKey + "-" + fotoId,
+        titel: "Foto wieder im Dossier" });
+    } catch (e) { console.warn("[dateien] Glocke Foto-Rückweg", e); }
+    return zurueck;
   },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const dateienRepository = seriellesRepository(DATEIEN_STATUS_KEY, _dateienRepositoryRoh, { nurLesen: ["statusList", "fotosList"] });
+export const dateienRepository = seriellesRepository(DATEIEN_STATUS_KEY, _dateienRepositoryRoh, { nurLesen: ["statusList", "fotosList", "fotoPapierkorb"] });
 
 // ============================================================
 //  Seed DÉMO — remplit l'Eingang de plusieurs domaines et le Postfach d'une

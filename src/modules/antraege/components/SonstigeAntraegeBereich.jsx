@@ -74,6 +74,19 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
 
+  // 04.09.2026 (ronde 7) — reprendre la réponse du collègue. Le magasin
+  // refuse sans droit, sans motif, sur un tausch déjà inscrit au plan ou déjà
+  // tranché ; l'écran dit le refus au lieu de l'avaler.
+  const kollegeAntwortZurueck = async () => {
+    if (!clean(notiz)) return toast && toast(tt("Grund ist Pflicht"), "warn");
+    try {
+      await sa.tauschKollegeAntwortZuruecknehmen({ id: a.id, grund: notiz,
+        akteur: drole, rolle: drole });
+      toast && toast("↩ " + tt("Antwort des Kollegen zurückgenommen"));
+      setNotiz("");
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+
   const dateiOeffnen = async () => {
     const f = await getFile(a.dateiId);
     if (!f) return toast && toast(tt("Datei nicht gefunden"), "err");
@@ -153,6 +166,34 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
         <div className="fns">💶 {tt("Vom Lohn abgezogen")} — {tt("Stornieren")}: {tt("Lohn")}</div>}
       {a.status === "kollege" &&
         <div className="fns">⏳ {tt("Wartet auf die Zusage von")} {maName(mitarbeiter, a.zielMitarbeiterId)}</div>}
+      {/* 04.09.2026 (ronde 7) — LA PAROLE DU COLLÈGUE SE REPREND. Son refus
+          ferme l'Antrag et la Dispo pouvait déjà le rouvrir — mais la réponse
+          elle-même restait gravée sur la ligne : l'échange redémarrait avec
+          une vieille absence à l'écran (audit §2). La demande retourne
+          exactement où elle attendait : chez le collègue. */}
+      {a.typ === "tausch" && a.kollegeAntwort && !a.umgesetztVon
+        && a.status !== "umgesetzt" && a.status !== "genehmigt" && (
+        <div className="antrag-kollege-antwort">
+          <div className="fns">
+            {a.kollegeAntwort === "ja" ? "✓ " + tt("Dein Kollege sagt zu") : "✕ " + tt("Dein Kollege sagt ab")}
+            {a.kollegeGrund ? " — " + a.kollegeGrund : ""}
+          </div>
+          {kannBearbeiten(drole, a.typ) &&
+            <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap" }}>
+              <input className="inp" style={{ flex: 1, minWidth: 160 }} placeholder={tt("Grund (Pflicht)")}
+                value={notiz} onChange={(e) => setNotiz(e.target.value)} />
+              <button className="btn-ghost sm" disabled={!clean(notiz)}
+                title={clean(notiz) ? "" : tt("Grund ist Pflicht")}
+                onClick={kollegeAntwortZurueck}>
+                ↩ {tt("Antwort des Kollegen zurücknehmen")}</button>
+            </div>}
+        </div>)}
+      {(a.kollegeRuecknahmen || []).map((r, i) => (
+        <div key={i} className="fns">
+          ↩ {tt("Antwort des Kollegen zurückgenommen")}
+          {r.antwort ? ` (${r.antwort === "ja" ? tt("Zusage") : tt("Absage")})` : ""}
+          {" — "}{r.grund}{r.zurueckVon ? " · " + r.zurueckVon : ""}
+        </div>))}
       {/* …et l'accord PRODUIT un Vorschlag : c'est ce clic-ci qui écrit le
           plan. Avant le 11.08, l'accord ne menait nulle part et le plan
           devait être corrigé de mémoire. */}
@@ -172,9 +213,49 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
   );
 }
 
+/** 04.09.2026 (ronde 7) — une ligne du Papierkorb : ce qu'elle portait, et la
+ *  main qui la ramène. Le motif est Pflicht ; le magasin refuse sans lui et
+ *  sans le droit de décider de ce type d'Antrag. */
+export function PapierkorbKarte({ a, sa, drole, toast, mitarbeiter = [] }) {
+  const [grund, setGrund] = useState("");
+  const ti = typInfo(a.typ);
+  const zurueck = async () => {
+    if (!clean(grund)) return toast && toast(tt("Grund ist Pflicht"), "warn");
+    try {
+      await sa.antragWiederherstellen({ id: a.id, grund, akteur: drole, rolle: drole });
+      toast && toast("↩ " + tt("Antrag wiederhergestellt"));
+      setGrund("");
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+  return (
+    <div className="kf-item grau">
+      <div className="kf-item-h">
+        <b className="kf-item-t">🗑 {tt(ti.label)} — {maName(mitarbeiter, a.mitarbeiterId, a.name)}</b>
+        <span className="grow" />
+        {a.typ === "vorschuss" && a.betrag != null && <span className="kf-chip grau">{euro(a.betrag)}</span>}
+        <span className="kf-chip grau">📅 {tagLbl(a.deletedAt)}</span>
+      </div>
+      {a.grund && <div className="kf-item-g">{a.grund}</div>}
+      {kannBearbeiten(drole, a.typ) &&
+        <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap" }}>
+          <input className="inp" style={{ flex: 1, minWidth: 160 }} placeholder={tt("Grund (Pflicht)")}
+            value={grund} onChange={(e) => setGrund(e.target.value)} />
+          <button className="btn-ghost sm" disabled={!clean(grund)}
+            title={clean(grund) ? "" : tt("Grund ist Pflicht")}
+            onClick={zurueck}>↩ {tt("Wiederherstellen")}</button>
+        </div>}
+    </div>
+  );
+}
+
 export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast, mitarbeiter = [], tauschAnwenden = null }) {
   const sa = useSonstigeAntraege();
   const meine = useMemo(() => antraegeFuer(sa.antraege, drole), [sa.antraege, drole]);
+  // n°96 : voir ≠ décider — la corbeille ne montre que les types que ce rôle
+  // a le droit de voir, exactement comme les listes vivantes.
+  const papierkorb = useMemo(
+    () => (sa.papierkorb || []).filter((a) => sichtbarTyp(drole, a.typ)),
+    [sa.papierkorb, drole]);
   const typen = ANTRAG_TYP.filter((typ) => sichtbarTyp(drole, typ)); // n°96 : voir ≠ décider
   const checkins = useMemo(() => [...(sa.checkins || [])].sort((a, b) => String(b.am).localeCompare(String(a.am))), [sa.checkins]);
   if (sa.laedt) return <div className="hint">{tt("Wird geladen …")}</div>;
@@ -216,6 +297,25 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
           </div>
         </section>;
       })}
+
+      {/* 04.09.2026 (ronde 7) — LE PAPIERKORB. `antragLoeschen` détruisait la
+          ligne : un Vorschuss porte un MONTANT et le motif d'un homme, un
+          Tausch porte l'accord d'un collègue. La pièce est maintenant marquée,
+          elle sort des listes, et elle revient — avec un motif, comme partout
+          ailleurs dans la maison. */}
+      {papierkorb.length > 0 && <section className="sec">
+        <div className="sec-h"><span className="sec-n">🗑</span>
+          <span className="sec-t">{tt("PAPIERKORB")} ({papierkorb.length})</span></div>
+        <div className="sec-b">
+          <div className="hint">{tt("Gelöschte Anträge werden nicht vernichtet — Betrag, Grund und Dokument bleiben lesbar und lassen sich wiederherstellen.")}</div>
+          <div className="kf-liste" style={{ marginTop: 8 }}>
+            {papierkorb.map((a) => (
+              <PapierkorbKarte key={a.id} a={a} sa={sa} drole={drole} toast={toast}
+                mitarbeiter={mitarbeiter} />
+            ))}
+          </div>
+        </div>
+      </section>}
 
       <section className="sec">
         <div className="sec-h"><span className="sec-n">🟢</span>

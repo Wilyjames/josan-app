@@ -587,6 +587,146 @@ export function ausstandBestaetigen(key){
   ausstandSchreiben({...o,[key]:{...ohneErwartung,grund:"bestaetigt"}});
   return true;
 }
+// ============================================================
+//  04.09.2026, ronde 7 · S97 — ABANDONNER UNE SAISIE RETENUE, SANS LA PERDRE.
+//
+//  CE QUI ÉTAIT MESURÉ (ronde-6-offen, [app-jsx]) : « AUCUNE PORTE
+//  N'ABANDONNE une entrée retenue de la file ». `ausstandBestaetigen`
+//  (ci-dessus) est le seul geste offert — REJOUER. Une saisie que le serveur
+//  a REFUSÉE (`verweigert` : RLS, contrainte violée) ne repartira jamais :
+//  la reconfirmer, c'est la faire refuser une seconde fois, et le bandeau
+//  « 3 Änderungen warten » reste allumé pour toujours. La personne n'avait
+//  aucun moyen de dire « celle-ci, je la laisse tomber » — sinon vider
+//  localStorage, ce qui emporte tout le reste.
+//
+//  LA DOCTRINE DE LA MAISON S'APPLIQUE ENTIÈREMENT ICI. Une entrée de la
+//  file EST une pièce qui porte de l'argent ou une preuve : c'est une
+//  écriture que quelqu'un a tapée et que personne n'a encore lue. Elle ne
+//  se `delete` donc pas — elle va au PAPIERKORB (`ausstand:papierkorb`),
+//  d'où `ausstandWiederherstellen` la ramène. Ce qui est abandonné reste
+//  relisible, et reste RÉCUPÉRABLE.
+//
+//  LES QUATRE RÈGLES, dans l'ordre où elles se posent :
+//   ① SEULE une entrée RETENUE s'abandonne (`HALTEGRUENDE`). Ce qui attend
+//     le réseau repart tout seul dès le prochain tunnel : l'abandonner
+//     serait perdre une saisie que rien ne menace.
+//   ② le MOTIF est obligatoire — abandonner une saisie est une décision.
+//   ③ la ligne de Verlauf est écrite AVANT le retrait. Si le journal
+//     tombe, rien n'est retiré : on ne jette pas ce qu'on n'a pas pu dire.
+//   ④ le dépôt est écrit AVANT le retrait (même discipline que
+//     `kontoAngleichen`, l.520) : quota plein → l'entrée reste dans la file.
+//
+//  LE JOURNAL, SANS CYCLE. `verlauf.js` importe CE module ; l'inverse en
+//  static ferait de `storage.js` — la primitive la plus basse — un porteur
+//  de `queryClient` et de `roles`. L'import est donc fait À L'APPEL, quand
+//  le graphe est déjà monté : le module ne dépend de rien, la porte trace.
+// ============================================================
+const AUSSTAND_KORB_KEY="ausstand:papierkorb";
+let korbCache=null;
+function korbLesen(){
+  if(korbCache)return korbCache;
+  try{const v=localStorage.getItem(AUSSTAND_KORB_KEY);korbCache=v?JSON.parse(v):{};}
+  catch{korbCache={};}
+  return korbCache;
+}
+function korbSchreiben(o){
+  try{localStorage.setItem(AUSSTAND_KORB_KEY,JSON.stringify(o));korbCache=o;return true;}
+  catch{return false;/* quota : on ne DÉPOSE rien, donc on ne retire rien */}
+}
+/** La ligne de Verlauf de la file — écrite par le journal de la maison, jamais
+ *  par une copie locale de son format. Un journal indisponible JETTE : c'est
+ *  l'appelant qui décide alors de ne rien retirer (règle ③). */
+async function ausstandSpur(aktion,key,eintrag,grund,akteur){
+  const{logEreignis}=await import("./verlauf.js");
+  await logEreignis({domaene:"system",aktion,akteur:akteur||null,ref:key,grund:grund||null,
+    vorher:(eintrag&&eintrag.grund)||"netz",
+    nachher:aktion==="ausstand_verworfen"?"verworfen":"wartet",
+    details:{key,konto:(eintrag&&eintrag.konto)||null,ts:(eintrag&&eintrag.ts)||null}});
+}
+/** S97 — abandonner explicitement une entrée RETENUE. Rendu :
+ *  `{ok:true,key}` ou `{ok:false,fehler:"…"}` — jamais une exception muette,
+ *  parce que l'appelant est un pied de menu, pas un repository. */
+export async function ausstandVerwerfen(key,grund,akteur){
+  const motiv=String(grund||"").trim();
+  if(!motiv)return{ok:false,fehler:"Grund ist Pflicht — eine verworfene Eingabe wird niemandem angezeigt"};
+  const id=kontoAngleichen();
+  const o=ausstandLesen();
+  const e=o[key];
+  if(!e)return{ok:false,fehler:"Dieser Eintrag wartet nicht mehr"};
+  // R24/A10⑧ : `kontoAngleichen` gare normalement ce qui est à un autre — mais
+  // pas quand le disque a refusé de le garer (quota, l.520). Ce cas-là existe :
+  // on ne décide pas du sort de la saisie de quelqu'un d'autre.
+  if(e.konto&&id&&e.konto!==id)
+    return{ok:false,fehler:"Dieser Eintrag gehört einem anderen Konto"};
+  // ① ce qui attend le réseau repart seul : on ne l'abandonne pas.
+  if(!HALTEGRUENDE.has(e.grund))
+    return{ok:false,fehler:"Nur ein zurückgehaltener Eintrag wird verworfen — was auf das Netz wartet, geht von selbst"};
+  // ③ la trace d'abord : ce qui n'a pas pu être dit n'est pas retiré.
+  // La PHRASE reste entière (elle passe par tt() à l'écran) ; la cause
+  // technique voyage à côté, dans `ursache` — jamais collée au message.
+  try{await ausstandSpur("ausstand_verworfen",key,e,motiv,akteur);}
+  catch(f){return{ok:false,fehler:"Verlauf nicht erreichbar — nichts wurde verworfen",
+    ursache:String(f&&f.message||f)};}
+  // ④ le dépôt d'abord : quota plein → l'entrée reste où elle est.
+  const korb={...korbLesen()};
+  korb[key]={...e,verworfenAm:Date.now(),verworfenGrund:motiv,verworfenVon:akteur||null};
+  if(!korbSchreiben(korb))
+    return{ok:false,fehler:"Kein Platz im Papierkorb — der Eintrag bleibt in der Warteschlange"};
+  const n={...o};delete n[key];
+  ausstandSchreiben(n);
+  return{ok:true,key};
+}
+/** Ce que le Papierkorb de la file porte — pour le DIRE et pour le rendre.
+ *
+ *  R24/A10⑧ TIENT AUSSI ICI. Une saisie abandonnée garde la marque du compte
+ *  qui l'a produite. Sur un téléphone de chantier qui passe de main en main,
+ *  la montrer à CELUI D'APRÈS serait exactement le défaut que `ausstand:fremd`
+ *  répare pour la file active : le pied de menu dirait « 3 verworfene
+ *  Eingaben » avec les clés d'Osman sous les yeux d'Ibrahim, et le bouton
+ *  « Wiederherstellen » remettrait dans SA file une saisie qu'il n'a jamais
+ *  tapée. Ce qui appartient à un autre n'est ni montré, ni jeté : il reste au
+ *  dépôt et revient quand SON compte revient.
+ *
+ *  Sans compte connu (mode local, banc sans auth, page d'avant ce jour),
+ *  rien n'est marqué et rien n'est filtré — même doctrine que la file active. */
+export function verworfeneSchreibungen(){
+  const id=kontoAngleichen();
+  return Object.entries(korbLesen())
+    .filter(([,v])=>{const kt=v&&v.konto;return !kt||!id||kt===id;})
+    .map(([key,v])=>({key,
+      ts:(v&&v.ts)||null,verworfenAm:(v&&v.verworfenAm)||null,
+      grund:(v&&v.verworfenGrund)||null,verworfenVon:(v&&v.verworfenVon)||null,
+      konto:(v&&v.konto)||null}));
+}
+/** Ramener une entrée abandonnée dans la file. Elle revient RETENUE — jamais
+ *  « prête à partir » : c'est le même geste qu'avant (`ausstandBestaetigen`)
+ *  qui la relâchera, après que la personne a relu sa saisie. */
+export async function ausstandWiederherstellen(key,akteur){
+  const id=kontoAngleichen();
+  const korb=korbLesen();
+  const e=korb[key];
+  if(!e)return{ok:false,fehler:"Dieser Eintrag liegt nicht im Papierkorb"};
+  // R24/A10⑧ : on ne remet JAMAIS dans sa propre file la saisie d'un autre —
+  // elle repartirait signée par quelqu'un qui ne l'a pas tapée.
+  if(e.konto&&id&&e.konto!==id)
+    return{ok:false,fehler:"Dieser Eintrag gehört einem anderen Konto"};
+  const aktiv=ausstandLesen();
+  if(aktiv[key])return{ok:false,fehler:"Für diesen Schlüssel wartet bereits eine neuere Eingabe"};
+  try{await ausstandSpur("ausstand_wiederhergestellt",key,e,e.verworfenGrund||null,akteur);}
+  catch(f){return{ok:false,fehler:"Verlauf nicht erreichbar — nichts wurde wiederhergestellt",
+    ursache:String(f&&f.message||f)};}
+  // Les trois marques du Papierkorb ne remontent pas dans la file : l'entrée
+  // qui revient est celle qui était partie. (Même geste que `ausstandBestaetigen`
+  // pour `erw` : on nomme ce qu'on écarte, au lieu de le taire.)
+  const{verworfenAm,verworfenGrund,verworfenVon,...ohneKorb}=e;
+  void verworfenAm;void verworfenGrund;void verworfenVon;
+  if(!ausstandSchreiben({...aktiv,[key]:ohneKorb}))
+    return{ok:false,fehler:"Kein Platz in der Warteschlange — der Eintrag bleibt im Papierkorb"};
+  const n={...korb};delete n[key];
+  korbSchreiben(n);
+  return{ok:true,key};
+}
+
 function ausstandErledigt(key){
   const o=ausstandLesen();
   if(!o[key])return;

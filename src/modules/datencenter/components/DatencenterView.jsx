@@ -97,6 +97,38 @@ export default function DatencenterView({ data, toast, drole = "" }) {
       toast && toast(tt("Bearbeitungsstand wiederhergestellt — die Datei ist wieder in Arbeit."));
     } catch (e) { toast && toast(tt((e && e.message) || "Wiederherstellen fehlgeschlagen"), "err"); }
   };
+  // ------------------------------------------------------------
+  //  04.09.2026, ronde 7 — LA DERNIÈRE PORTE ROUGE DE G8 DANS CE TERRITOIRE.
+  //  `dateien/dateienRepository.statusEntfernen` (repository.js) : garde G8 du
+  //  04.09, ROUGE, « terminale ». Son SEUL appelant était `fotoLoeschen`, une
+  //  cascade interne — donc aucun être humain ne pouvait la déclencher. Or
+  //  c'est exactement ce dont le Datencenter a besoin : le `<select>` d'à côté
+  //  ne peut que POSER un état de traitement (`bearbStatusSetzen`), jamais le
+  //  RETIRER. « ↩ Wieder in Arbeit » remet à « neu » — ce n'est pas la même
+  //  chose : la ligne « neu · Julia Frank · 14:02 » continue d'affirmer que
+  //  quelqu'un a touché la pièce. Sur un statut posé PAR ERREUR (mauvaise
+  //  ligne, mauvais compte), la seule réponse honnête est de retirer le suivi,
+  //  pas d'en écrire un autre.
+  //  Le geste est terminal : motif OBLIGATOIRE, comme la règle du 04.09
+  //  l'exige, et le profil voyage jusqu'à la porte (`darfDateien`) — un rôle
+  //  hors du domaine `dateien` n'écrit pas ce magasin.
+  // ------------------------------------------------------------
+  const suiviEntfernen = async (d) => {
+    const a = await frage({
+      titel: tt("Bearbeitungsstand ganz entfernen — Grund ist Pflicht"), text: d && d.name,
+      gefahr: true,
+      details: tt("Der Bearbeitungsstand dieser Datei verschwindet ganz: sie zählt wieder als unberührt. Die Datei selbst und alle Daten der App bleiben unverändert. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf."),
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
+      okLabel: tt("Stand entfernen"),
+    });
+    if (!a || !a.ok) return;
+    try {
+      await dateienRepository.statusEntfernen([d.id, d.dateiId].filter(Boolean),
+        { wer: akteur, grund: (a.text || "").trim(), drole });
+      dz.refresh();
+      toast && toast(tt("Bearbeitungsstand entfernt — im Verlauf dokumentiert."));
+    } catch (e) { toast && toast(tt((e && e.message) || "Entfernen fehlgeschlagen"), "err"); }
+  };
   const bearbeitenSpeichern = async () => {
     await dz.dokumentSetzen(bearbeiten.id, { name: bearbeiten.name, kategorie: bearbeiten.kategorie }, akteur);
     setBearbeiten(null);
@@ -252,6 +284,14 @@ export default function DatencenterView({ data, toast, drole = "" }) {
                             {" "}
                             <button className="linkbtn" onClick={() => suiviWiederherstellen(d)}>
                               ↩ {tt("Wieder in Arbeit")}</button>
+                          </>}
+                          {/* 04.09.2026, ronde 7 — retirer le SUIVI lui-même
+                              (G8 : `statusEntfernen` n'avait aucun écran). */}
+                          {d.bearbStatus && d.bearbStatus !== "neu" && <>
+                            {" "}
+                            <button className="linkbtn del" data-testid={"stand-weg-" + d.id}
+                              onClick={() => suiviEntfernen(d)}>
+                              ✕ {tt("Stand entfernen")}</button>
                           </>}
                         </>}
                     </td>

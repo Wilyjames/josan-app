@@ -102,7 +102,11 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
           regeln={regeln} toast={toast} akteur={akteur} />}
       {seg === "vertraege" &&
         <UnterkunftVertraege unterkuenfte={unterkuenfte} vertraege={vertraege}
-          zahlungen={zahlungen} regeln={regeln} toast={toast} akteur={akteur} />}
+          zahlungen={zahlungen} regeln={regeln} toast={toast} akteur={akteur}
+          /* 04.09.2026, R7 : les gestes d'argent de cet écran (correction du
+             versé, suppression d'une échéance, réouverture d'un contrat)
+             consultent la même matrice que l'écran des maisons. */
+          drole={drole} />}
     </div>
   );
 }

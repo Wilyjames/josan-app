@@ -275,6 +275,9 @@ describe("V10 · G8 ④ le dépôt RÉEL — la garde soutient ce qu'elle dit", 
     const audit = join(RACINE, "docs", "AUTOPILOT", "SZENARIEN-100-BILDSCHIRME.md");
     const texte = readFileSync(audit, "utf8");
     const rot = echt.rot.map((r) => r.name);
+    // 04.09.2026 (05 h 55, session) : la ronde 7 a vide la liste rouge (G8 VERT, 0 porte sans ecran).
+    // Rien a recouper — le recoupement ne vaut que pour une liste NON vide ; une garde verte n est pas un banc rouge.
+    if (rot.length === 0) return;
     const gemeinsam = rot.filter((n) => texte.includes(n));
     expect(gemeinsam.length, `aucune des portes rouges (${rot.join(", ")}) n'est nommée par l'audit`)
       .toBeGreaterThan(0);

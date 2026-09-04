@@ -244,6 +244,28 @@ export default function WirtschaftCockpit({ ctx }) {
       toast && toast(tt("Regeln gespeichert ✓"));
     } catch (e) { toast && toast(e.message, "err"); }
   };
+  /* 04.09.2026, ronde 7 (ronde-6-offen, rang 2) — LE RETOUR AU STANDARD.
+     « ✏ Regeln ändern » réécrit les quatre seuils qui décident quelle
+     Baustelle est ROUGE — donc laquelle exige une décision (règle 13). Rien
+     ne les ramenait au standard de la maison, et l'écran n'affiche nulle part
+     les valeurs d'origine : une fois poussé, un seuil ne revenait plus. Motif
+     obligatoire, état d'avant et d'après au Verlauf, cloche à la GF et au
+     Statistiker — et le droit se demande à la matrice, comme partout. */
+  const darfRegeln = darfSchreiben("kosten", drole);
+  const regelnZuruecksetzen = async () => {
+    const a = await frage({
+      titel: tt("Wirtschafts-Regeln auf Standard zurücksetzen?"), gefahr: true,
+      text: tt("Alle Schwellen kehren auf den Haus-Standard zurück. Der alte Stand bleibt im Verlauf."),
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
+      okLabel: tt("Zurücksetzen"),
+    });
+    if (!a || !a.ok) return;
+    try {
+      await wirtschaftRegelnRepository.zuruecksetzen({ akteur, grund: a.text });
+      setRegelForm(null);
+      toast && toast(tt("Regeln auf Standard zurückgesetzt ✓"));
+    } catch (e) { toast && toast(e.message, "err"); }
+  };
 
   return (
     <div className="kf-lt stk">
@@ -332,7 +354,9 @@ export default function WirtschaftCockpit({ ctx }) {
                   : regeln.verwaltungMethode === "prozent_erloes" ? regeln.verwaltungWert + " % " + tt("vom Erlös")
                     : regeln.verwaltungMethode === "je_schicht" ? euro(regeln.verwaltungWert) + " " + tt("je Schicht")
                       : euro(regeln.verwaltungWert) + " " + tt("im Monat")}</b></span>
-                <button className="btn-ghost sm no-print" onClick={() => setRegelForm({ ...regeln })}>✏ {tt("Regeln ändern")}</button>
+                {darfRegeln && <button className="btn-ghost sm no-print" onClick={() => setRegelForm({ ...regeln })}>✏ {tt("Regeln ändern")}</button>}
+                {darfRegeln && <button className="btn-ghost sm no-print" onClick={regelnZuruecksetzen}>↺ {tt("Auf Standard zurücksetzen")}</button>}
+                {!darfRegeln && <span className="fns">{tt("Nur Geschäftsführung, Administrator und Statistiker ordnen Kosten zu.")}</span>}
               </div>
             : <div className="fgrid no-print" style={{ marginTop: 8 }}>
                 <label>{tt("Grün ab Marge (%)")}
@@ -454,6 +478,32 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
    *  posée par un clic de statut : rectifier une mesure, c'est mesurer.
    *  Le 4ᵉ argument `notiz` existait et n'était jamais renseigné : la
    *  correction, elle, l'exige. */
+  /* 04.09.2026, ronde 7 (ronde-6-offen, rang 4) — LA FAUTE DE FRAPPE D'UNE
+     PROPOSITION. La doctrine citée (`entscheidungen.js:5-6`, « une proposition
+     ne disparaît JAMAIS après validation ») est intouchable et n'est PAS
+     touchée : rien n'est supprimé, aucun statut ne recule, le `verlauf` ne
+     perd pas une ligne — il en gagne une. Elle ne dit simplement rien d'un
+     `massnahme` mal frappé, qui se traînait jusqu'au résultat mesuré parce
+     que la seule sortie était de refuser la proposition pour en reproposer
+     une — ce qui casse justement la SUITE que la doctrine protège.
+     La porte borne le geste à `Vorgeschlagen` : dès qu'un humain a regardé
+     (« In Prüfung »), le texte sur lequel il s'est prononcé ne bouge plus. */
+  const [korrForm, setKorrForm] = useState(null);
+  const korrigieren = async () => {
+    const a = await frage({ titel: tt("Grund der Korrektur? (Pflicht)"),
+      text: tt("Der Vorschlag wird berichtigt. Der alte Wortlaut bleibt im Verlauf."),
+      eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Korrigieren") });
+    if (!a || !a.ok) return;
+    try {
+      await entscheidungRepository.korrigieren({ id: korrForm.id,
+        felder: { problem: korrForm.problem, massnahme: korrForm.massnahme,
+          verantwortlich: korrForm.verantwortlich, frist: korrForm.frist },
+        grund: a.text, akteur });
+      setKorrForm(null);
+      toast && toast(tt("Vorschlag korrigiert ✓"));
+    } catch (err) { toast && toast(err.message, "err"); }
+  };
+
   const wirkung = async (e, korrektur = false) => {
     let grund = null;
     if (korrektur) {
@@ -603,7 +653,31 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                 {["Wirkung bestätigt", "Ohne Wirkung"].includes(e.status) &&
                   <button className="btn-ghost sm" onClick={() => wirkung(e, true)}>
                     ✏ {tt("Messung korrigieren")}</button>}
+                {e.status === "Vorgeschlagen" &&
+                  <button className="btn-ghost sm" onClick={() => setKorrForm({ id: e.id,
+                    problem: e.problem, massnahme: e.massnahme,
+                    verantwortlich: e.verantwortlich, frist: e.frist || "" })}>
+                    ✏ {tt("Vorschlag korrigieren")}</button>}
               </div>}
+              {korrForm && korrForm.id === e.id &&
+                <div className="fgrid no-print" style={{ marginTop: 8 }}>
+                  <label className="f2">{tt("Problem")}
+                    <input className="inp" value={korrForm.problem}
+                      onChange={(ev) => setKorrForm({ ...korrForm, problem: ev.target.value })} /></label>
+                  <label className="f2">{tt("Entscheidung / Maßnahme")}
+                    <input className="inp" value={korrForm.massnahme}
+                      onChange={(ev) => setKorrForm({ ...korrForm, massnahme: ev.target.value })} /></label>
+                  <label>{tt("Verantwortlich (Pflicht)")}
+                    <input className="inp" value={korrForm.verantwortlich}
+                      onChange={(ev) => setKorrForm({ ...korrForm, verantwortlich: ev.target.value })} /></label>
+                  <label>{tt("Frist")}
+                    <input className="inp" type="date" value={korrForm.frist || ""}
+                      onChange={(ev) => setKorrForm({ ...korrForm, frist: ev.target.value })} /></label>
+                  <div className="fakt">
+                    <button className="btn-ghost sm" onClick={() => setKorrForm(null)}>{tt("Abbrechen")}</button>
+                    <button className="btn-prim" style={{ width: "auto" }} onClick={korrigieren}>{tt("Korrigieren")}</button>
+                  </div>
+                </div>}
               {!darfEntscheiden &&
                 <div className="hint">{tt("Nur Geschäftsführung, Administrator und Teamleiter bewegen eine Entscheidung.")}</div>}
             </div>))}

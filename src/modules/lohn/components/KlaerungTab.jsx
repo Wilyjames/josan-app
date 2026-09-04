@@ -44,6 +44,9 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
   // 04.09.2026 — le chemin du retour : reprendre « für Lohn freigegeben ».
   const [zurueckFuer, setZurueckFuer] = useState(null);
   const [zurueckTxt, setZurueckTxt] = useState("");
+  // 04.09.2026 — écarter un cas ouvert par erreur : le cas ciblé, son motif.
+  const [verwerfFuer, setVerwerfFuer] = useState(null);
+  const [verwerfTxt, setVerwerfTxt] = useState("");
 
   const schreibRechte = (sd && sd.schreibrechte) || null;
   const darfZuruecknehmen = rechteDienst.darf("abschluss", drole || "", schreibRechte);
@@ -104,7 +107,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
               <span key={s} className={"wchip " + (STATUS_FARBE[s] || "")}>{tt(s)} · {n}</span>)}
             <span className="grow" />
             <label className="chk fns"><input type="checkbox" checked={zeigeErledigte}
-              onChange={(e) => setZeigeErledigte(e.target.checked)} /> {tt("auch freigegebene zeigen")}</label>
+              onChange={(e) => setZeigeErledigte(e.target.checked)} /> {tt("auch freigegebene und verworfene zeigen")}</label>
           </div>
 
           {/* ---------- Candidats automatiques du mois ---------- */}
@@ -162,7 +165,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
               {f.entscheidung && <div className="klr-dialog fertig">✔ {f.entscheidung} <i>— {f.geklaertVon}, {berlinZeit(f.geklaertTs)}</i></div>}
 
               {/* Actions selon le statut du circuit */}
-              {f.status !== "für Lohn freigegeben" &&
+              {f.status !== "für Lohn freigegeben" && !f.verworfen &&
                 <div className="rowbtns no-print" style={{ marginTop: 6, flexWrap: "wrap", gap: 6 }}>
                   {f.status === "Frage gesendet" &&
                     <span className="hint">{tt("Wartet auf Antwort der Einsatzleitung (Durchführung).")}</span>}
@@ -212,6 +215,45 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                         toast && toast(tt("für Lohn freigegeben ✓"));
                       } catch (e) { toast && toast(tt(e.message), "err"); }
                     }}>💶 {tt("für Lohn freigeben")}</button>}
+                  {/* ============================================================
+                      04.09.2026 — LE CAS OUVERT PAR ERREUR SE REFERME.
+                      Un clic sur « Fall anlegen » — ici même, ou dans la liste
+                      des candidats du plan — ouvrait un cas qui BLOQUAIT la
+                      clôture du mois entier, et que rien ne pouvait retirer :
+                      il fallait jouer tout le circuit pour s'en défaire. Ce
+                      bouton l'écarte : le cas sort des listes d'attente, cesse
+                      de retenir le mois, et garde son dossier entier.
+                      ============================================================ */}
+                  {darfZuruecknehmen && verwerfFuer !== f.id &&
+                    <button className="linkbtn" onClick={() => { setVerwerfFuer(f.id); setVerwerfTxt(""); }}>
+                      ✕ {tt("Fall verwerfen")}</button>}
+                  {verwerfFuer === f.id && <>
+                    <input className="inp" style={{ flex: 1, minWidth: 220 }} value={verwerfTxt}
+                      placeholder={tt("Warum wird der Fall verworfen? (Pflicht)")}
+                      onChange={(e) => setVerwerfTxt(e.target.value)} />
+                    <button className="btn-mini" disabled={!verwerfTxt.trim()} onClick={async () => {
+                      try {
+                        await lohnKlaerungRepository.fallVerwerfen(f.id, verwerfTxt, akteur,
+                          drole || null, schreibRechte);
+                        setVerwerfFuer(null); setVerwerfTxt("");
+                        toast && toast(tt("Fall verworfen"));
+                      } catch (e) { toast && toast(tt(e.message), "err"); }
+                    }}>{tt("Verwerfen")}</button>
+                    <button className="linkbtn" onClick={() => setVerwerfFuer(null)}>{tt("Abbrechen")}</button>
+                  </>}
+                </div>}
+
+              {/* Un cas écarté reste LISIBLE, avec son motif — et il revient. */}
+              {f.verworfen &&
+                <div className="rowbtns no-print" style={{ marginTop: 6, flexWrap: "wrap", gap: 6 }}>
+                  <span className="wchip">✕ {tt("verworfen")} · {f.verworfenVon} · „{f.verwerfGrund}“</span>
+                  {darfZuruecknehmen &&
+                    <button className="linkbtn" onClick={async () => {
+                      try { await lohnKlaerungRepository.verwerfenZuruecknehmen(f.id, akteur,
+                        drole || null, schreibRechte);
+                        toast && toast(tt("Fall wieder geöffnet"));
+                      } catch (e) { toast && toast(tt(e.message), "err"); }
+                    }}>↩ {tt("Fall wieder öffnen")}</button>}
                 </div>}
 
               {/* ============================================================

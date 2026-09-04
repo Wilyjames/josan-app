@@ -401,6 +401,36 @@ export function useLnManagement(data, week, wi, opts = {}) {
 
     // Réassignation d'une Baustellenbox à une AUTRE box (LN juste mais mal
     // zugeordnet). Décoche l'ancienne, coche la nouvelle, déplace le box rec.
+    // 04.09.2026 — RETIRER un Leistungszeitraum confirmé. Le geste exact du
+    // retour de `boxAkzeptieren` : les jours que la confirmation avait cochés
+    // se décochent, et le box rec garde son histoire. Le motif et le rôle
+    // voyagent jusqu'à la porte — l'écran ne juge rien tout seul.
+    const boxZuordnungAufheben = async (box, grund, rolle = null, schreibRechte = null) => {
+      const rec = box.boxRec || {};
+      const tage = (Array.isArray(rec.tage) && rec.tage.length ? rec.tage : box.zaehlendTage) || [];
+      const r = await lnManagementRepository.boxZuordnungAufheben({
+        tag: week.tag, bi: box.bi, grund, akteur: ref.current.akteur, rolle, schreibRechte,
+        monat: box.vonD != null ? (isoTag(dayDate(week.monday, box.vonD)) || "").slice(0, 7) : null,
+        baustelle: box.title,
+      });
+      setHakenTage(box.bi, [], tage);
+      sync(r.ln);
+      verlaufQ.refetch();
+      toast && toast(tt("Entscheidung zurückgenommen"));
+      return r;
+    };
+
+    // 04.09.2026 — le Nachweis jeté REVIENT : la corbeille de
+    // `dateiLoeschen` n'est une corbeille que si un bouton la vide à l'envers.
+    const dateiWiederherstellen = async (e) => {
+      const r = await lnManagementRepository.dateiWiederherstellen({
+        key: e.key, rec: e.rec, akteur: ref.current.akteur, baustelle: e.title });
+      sync(r.ln);
+      verlaufQ.refetch();
+      toast && toast(tt("Wiederhergestellt"));
+      return r;
+    };
+
     const boxNeuZuordnen = async (box, zielBox) => {
       if (!zielBox || zielBox.key === box.key) return;
       const { updateWeek: uw, wi: w } = ref.current;
@@ -580,11 +610,15 @@ export function useLnManagement(data, week, wi, opts = {}) {
       return total;
     };
 
-    const dateiLoeschen = async (e) => {
-      const r = await lnManagementRepository.dateiLoeschen({ key: e.key, rec: e.rec, akteur: ref.current.akteur, baustelle: e.title });
+    // 04.09.2026 — le motif voyage jusqu'à la porte (l'écran l'exige par la
+    // `frage()` de la maison) ; le fichier va à la corbeille, pas au néant.
+    const dateiLoeschen = async (e, grund = "") => {
+      const r = await lnManagementRepository.dateiLoeschen({ key: e.key, rec: e.rec,
+        akteur: ref.current.akteur, baustelle: e.title, grund });
       sync(r.ln);
       verlaufQ.refetch();
       toast && toast(tt("Datei gelöscht — Nachweis bleibt erhalten"));
+      return r;
     };
 
     const tankbelegDateiLoeschen = async (b) => {
@@ -782,7 +816,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       boxen,
       boxArbeit: boxenArbeitsliste(boxen),
       boxBilanz: boxenBilanz(boxen),
-      boxAkzeptieren, boxManuellZuordnen,
+      boxAkzeptieren, boxManuellZuordnen, boxZuordnungAufheben,
       // Leistungszeitraum multi-Baustelle + par A-Nummer + réassignation + upload (source c).
       zeitraumAufAlleAnwenden, lnAnrAnwenden, boxNeuZuordnen, lnSelbstHochladen,
       // Attribution groupée nom+A-Nummer sur toutes les semaines (LN ou RE).
@@ -794,7 +828,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       verlauf: verlaufQ.data || [],
       laedt: verlaufQ.isLoading,
       akzeptieren, akzeptanzZurueck, ablehnen, neuZuordnen, alsErhalten, reSetzen,
-      sakraAnschreiben, anmahnen, dateiLoeschen, tankbelegDateiLoeschen,
+      sakraAnschreiben, anmahnen, dateiLoeschen, dateiWiederherstellen, tankbelegDateiLoeschen,
       // Rechnung
       rechnung: abgleich,
       rechnungBestaetigen, rechnungManuellZuordnen, rechnungAufheben, rechnungZeitraumZuordnen,

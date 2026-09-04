@@ -175,7 +175,9 @@ describe("REJEU · R08 — la duplication d'un Kasten et les Bestätigungen", ()
   });
 
   it("RÉPARÉ — la porte est branchée dans `dupB`, à côté de celle des fils de chat", () => {
-    const a = APP.indexOf("const dupB=(bi)=>{");
+    // 04.09.2026, ronde 7 — `dupB` est devenu ASYNC (confirmation `frage()`
+    // posée avant la duplication). L'ancre suit ; l'assertion ne bouge pas.
+    const a = APP.indexOf("const dupB=async(bi)=>{");
     const corps = APP.slice(a, APP.indexOf("const delB=async(bi)=>{", a));
     expect(a, "dupB doit exister").toBeGreaterThan(-1);
     expect(corps).toContain("chatRepository.bloeckeVerschieben(week.tag,bi+1)");

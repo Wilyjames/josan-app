@@ -414,10 +414,59 @@ const kv = {
     });
     // la trace APRÈS l'écriture réussie, et jamais pour un lot vide (un
     // deuxième clic sur une cloche déjà vide n'est pas un second acte).
+    // 04.09.2026 — R7 : LE LOT COMPLET, PAS LES VINGT PREMIERS.
+    // `ids` était borné à 20 « pour ne pas gonfler le journal ». Tant que
+    // personne ne pouvait DÉFAIRE le geste, la borne ne coûtait qu'un peu de
+    // détail ; depuis que `letzteLesemarkierungZuruecknehmen` existe, elle
+    // coûtait la moitié du retour : un clic sur 34 cloches n'en aurait rendu
+    // que 20 aux non-lues, et les 14 autres seraient restées lues sans que
+    // personne puisse dire lesquelles. Une ligne de journal qui sert à
+    // REVENIR doit porter tout ce qu'il faut pour revenir.
     if (offen.length) await spure({ aktion: "notifications_alle_gelesen", ref: nsVon(who),
       vorher: String(offen.length), nachher: "0",
-      details: { anzahl: offen.length, empfaenger: nsVon(who), ids: offen.slice(0, 20) } });
+      details: { anzahl: offen.length, empfaenger: nsVon(who), ids: offen } });
     return r;
+  },
+  // ------------------------------------------------------------
+  //  04.09.2026 — R7 · « ALLE ALS GELESEN MARKIEREN » SE DÉFAIT.
+  //  (audit ENTSCHEIDUNGEN-OHNE-RUECKWEG l.298 : un clic éteint le badge de
+  //  TOUT ce qui restait, y compris ce que personne n'a ouvert, et rien ne
+  //  le rend. Le geste le plus large de la cloche était le seul sans retour.)
+  //
+  //  On ne devine pas le lot : on le RELIT dans le journal, à la ligne que
+  //  `markAlleGelesen` vient d'écrire pour CE destinataire. C'est la seule
+  //  source qui sache ce qui était non-lu AVANT le clic — le sidecar, lui,
+  //  ne garde qu'un « lu » sans mémoire de ce qu'il a recouvert.
+  //
+  //  Un lot déjà rendu ne se rend pas deux fois : la ligne de retrait nomme
+  //  l'horodatage du lot (`details.lot`), et un second appel le reconnaît et
+  //  refuse au lieu de re-défaire des lectures posées depuis.
+  // ------------------------------------------------------------
+  async letzteLesemarkierungZuruecknehmen(who, { grund } = {}) {
+    if (!clean(grund)) throw new Error("Ohne Begründung ist keine Korrektur möglich");
+    const ns = nsVon(who);
+    const { verlaufListe } = await import("../../lib/verlauf.js");
+    const log = await verlaufListe("notifications"); // plus récent d'abord
+    const lot = log.find((e) => e && e.aktion === "notifications_alle_gelesen" && e.ref === ns);
+    if (!lot) throw new Error("Keine Lesemarkierung zum Zurücknehmen");
+    const schonZurueck = log.some((e) => e && e.aktion === "notifications_lesemarkierung_zurueckgenommen"
+      && e.ref === ns && e.details && e.details.lot === lot.ts);
+    if (schonZurueck) throw new Error("Diese Lesemarkierung wurde bereits zurückgenommen");
+    const ids = ((lot.details && lot.details.ids) || []).filter(Boolean);
+    if (!ids.length) throw new Error("Keine Lesemarkierung zum Zurücknehmen");
+    // Une seule écriture pour tout le lot — même file que `_setStatus`, donc
+    // même garantie : rien de ce qui a été posé entre-temps ne se perd.
+    await sSeriell(KV_STATUS_KEY, async () => {
+      const raw = await sGet(KV_STATUS_KEY, {});
+      const eigen = { ...((raw || {})[ns] || {}) };
+      for (const id of ids) eigen[id] = { ...(eigen[id] || {}), g: null };
+      await sSet(KV_STATUS_KEY, { ...raw, [ns]: eigen });
+    });
+    await spure({ aktion: "notifications_lesemarkierung_zurueckgenommen", ref: ns,
+      vorher: "0", nachher: String(ids.length), grund: clean(grund),
+      details: { anzahl: ids.length, empfaenger: ns, ids, lot: lot.ts } });
+    queryClient.invalidateQueries({ queryKey: ["notifications"] });
+    return { ok: true, anzahl: ids.length };
   },
   // ------------------------------------------------------------
   //  04.09.2026 — R6 · L'ENVELOPPE PUBLIQUE DE LA PORTE DE CORRECTION.
@@ -555,12 +604,44 @@ const kv = {
     const jetzt = new Date().toISOString();
     const gelesen = await this._schonGelesen(id);
     const neu = await this._setStatusErstmals(who, id, gelesen ? { b: jetzt } : { b: jetzt, g: jetzt });
+    // 04.09.2026 — R7 : LE MOTIF SE RELIT SUR LA CLOCHE, PLUS SEULEMENT AU
+    // JOURNAL. (audit l.300 / SZENARIEN S63 : « `ablehnen(who,id,grund)`
+    // accepte un 3ᵉ argument qu'AUCUN écran ne fournit, et le motif ne vit
+    // que dans le Verlauf : personne ne le relit ».) Le Verlauf est la
+    // mémoire de la maison, pas l'écran de celui qui a refusé — un refus dont
+    // on ne peut plus dire POURQUOI à l'endroit où il se voit se transforme
+    // en caprice trois jours plus tard. Le sidecar porte donc `ag`, à côté de
+    // ses deux dates, et `wendeStatusAn` le rend à la liste.
+    // Écrit HORS de `_setStatusErstmals` : ce helper ne pose que ce qui est
+    // vide, et le motif d'un refus corrigé doit pouvoir écraser le précédent.
+    if (neu && clean(grund)) await this._setStatus(who, id, { ag: clean(grund) });
     // Q8 — un refus porte un MOTIF quand l'appelant en a un : le cahier §1
     // demande « motif lorsqu'il est obligatoire », et le jeter ici le perdrait
     // définitivement (le sidecar de statut ne garde que deux dates).
     if (neu) await spure({ aktion: "notification_abgelehnt", ref: id,
       vorher: null, nachher: jetzt, grund: grund || null,
       details: { empfaenger: nsVon(who) } });
+  },
+  //  04.09.2026 — R7 · LE MOTIF ENVOYÉ SE CORRIGE (audit l.300, SZENARIEN
+  //  S63 : « `ablehnungGrundKorrigieren` pour corriger un motif envoyé »).
+  //  Le refus lui-même ne bouge pas — c'est un fait daté, il reste. Ce qui se
+  //  corrige, c'est la PHRASE qui l'explique : une faute de frappe, un motif
+  //  copié depuis la mauvaise ligne. L'ancienne phrase n'est pas gommée : le
+  //  journal porte `vorher` → `nachher`, et le motif du geste de correction
+  //  dit pourquoi elle a changé.
+  async ablehnungGrundKorrigieren(who, id, { neuerGrund, grund } = {}) {
+    if (!id) throw new Error("Meldung fehlt");
+    if (!clean(neuerGrund)) throw new Error("Der neue Grund darf nicht leer sein");
+    if (!clean(grund)) throw new Error("Ohne Begründung ist keine Korrektur möglich");
+    const raw = await sGet(KV_STATUS_KEY, {});
+    const alt = (((raw || {})[nsVon(who)] || {})[id]) || {};
+    if (!alt.b) throw new Error("Diese Meldung wurde nicht abgelehnt");
+    await this._setStatus(who, id, { ag: clean(neuerGrund) });
+    await spure({ aktion: "notification_ablehnung_grund_korrigiert", ref: id,
+      vorher: alt.ag || null, nachher: clean(neuerGrund), grund: clean(grund),
+      details: { empfaenger: nsVon(who) } });
+    queryClient.invalidateQueries({ queryKey: ["notifications"] });
+    return { ok: true };
   },
   // REFINEMENT #11 — snooze : repousse la Frist ET remet la notif en NON-LUE
   // (sinon elle resterait dans « Infos » et ne réémergerait jamais).
@@ -984,9 +1065,25 @@ export const notificationsRepository = {
    *  au-dessus : router ailleurs rendrait `undefined` à un écran qui se
    *  croirait corrigé, le tort même que le no-op de `tables.erinnern`
    *  fabriquait. */
-  async statusKorrigieren(who, id, patch, opt) { return kv.statusKorrigieren(who, id, patch, opt); },
+  //  04.09.2026 — R7 · LA LIGNE `statusKorrigieren` A ÉTÉ RETIRÉE D'ICI.
+  //  La garde G8 la tenait ROUGE : « écriture publique sans appelant
+  //  d'écran ». C'est exact, et ce n'est pas un oubli à combler par un
+  //  bouton : `statusKorrigieren` est l'ENVELOPPE INTERNE, celle que
+  //  `markUngelesen` et `quittungZuruecknehmen` appellent (`this.
+  //  statusKorrigieren`, sur le backend KV où elles vivent toutes les trois).
+  //  Ce sont ELLES, les deux gestes que quelqu'un peut vouloir faire ; elle,
+  //  c'est leur plomberie commune. L'exposer sur la façade offrait au monde
+  //  entier un patch arbitraire du sidecar avec un motif libre — la seule
+  //  porte du module capable d'écrire n'importe quel champ — sans qu'un seul
+  //  écran en ait besoin. Elle reste entièrement testée par le banc de la
+  //  ronde 6 (agenten-bau-glocke-mit-rueckweg), à travers ses deux enfants.
+  //  « À brancher ou à retirer » : ici, retirer est la bonne réponse.
   async markUngelesen(who, id, opt) { return kv.markUngelesen(who, id, opt); },
   async quittungZuruecknehmen(who, id, opt) { return kv.quittungZuruecknehmen(who, id, opt); },
+  /** 04.09.2026 — R7. Même famille, même routage (le sidecar KV) : le retour
+   *  du lot « alles gelesen », et la correction du motif d'un refus. */
+  async letzteLesemarkierungZuruecknehmen(who, opt) { return kv.letzteLesemarkierungZuruecknehmen(who, opt); },
+  async ablehnungGrundKorrigieren(who, id, opt) { return kv.ablehnungGrundKorrigieren(who, id, opt); },
   // §11.1 — l'émetteur retire sa cloche quand le fait est réglé.
   // « Le retrait d'une cloche n'a pas de place à la table » — 02.09.2026,
   // agents. Le backend `tables` ne déclare AUCUN `zurueckziehen` : en mode

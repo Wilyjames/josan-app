@@ -258,8 +258,31 @@ export const kostenZuordnen = befehlDefinieren("kostenZuordnen", {
     if (!clean(status)) return "Status fehlt";
     return null;
   },
-  schreiben: ({ kostenId, status, baustelle, akteur }) =>
-    statistikRepository.zuordnungSetzen({ kostenId, status, baustelle, akteur }),
+  // ------------------------------------------------------------
+  //  04.09.2026, ronde 7 — LA COMMANDE JETAIT LE MOIS ET LE RÔLE À LA PORTE.
+  //
+  //  CE QUI ÉTAIT MESURÉ. `statistikRepository.zuordnungSetzen` porte SES DEUX
+  //  gardes (repository.js:167-170) : `rollenWache(drole)` et
+  //  `await monatsWache(datum)` — « re-zuordnen, c'est retirer l'argent d'un
+  //  chantier pour le donner à un autre : sur un mois payé, la rentabilité du
+  //  bulletin ne bouge plus ». Cette étape ③ ne recopiait que quatre champs :
+  //  `datum` n'existait pour personne, et `drole` — que l'écran ENVOIE bel et
+  //  bien (StatistikBereich.jsx:271) — était jeté ici. Les deux gardes
+  //  s'exécutaient donc sur `undefined`, c'est-à-dire pas du tout : elles
+  //  « return » l'une comme l'autre sur une valeur absente. La seule barrière
+  //  du mois clos était le `monatsWache(kp.datum)` que l'écran pose juste
+  //  avant l'appel — même fonction, même autorité, mais un appelant qui
+  //  court-circuite l'écran (un banc, un futur bouton, un import) écrivait
+  //  dans un mois payé sans rien rencontrer.
+  //
+  //  LE TRANSPORT, ET RIEN D'AUTRE. Aucune règle nouvelle n'est inventée ici :
+  //  les deux gardes existent déjà à la porte, elles reçoivent enfin leurs
+  //  arguments. `datum` absent reste toléré (« une date absente n'est pas une
+  //  preuve de faute », repository.js:65) — la reprise en masse de l'écran,
+  //  qui filtre déjà mois par mois, ne change donc pas de comportement.
+  // ------------------------------------------------------------
+  schreiben: ({ kostenId, status, baustelle, akteur, datum, drole }) =>
+    statistikRepository.zuordnungSetzen({ kostenId, status, baustelle, akteur, datum, drole }),
   auswirkungen: ({ baustelle }) => [
     { was: "rentabilitaet", baustelle: baustelle || null,
       text: baustelle ? `Die Rentabilität von ${baustelle} ändert sich`

@@ -126,7 +126,12 @@ describe("A1 · les droits du lieu", () => {
     // ET L'ECRAN DIT SON PROFIL AU MAGASIN : la frontiere ecran/reseau est
     // prouvee des DEUX cotes (le refus du repository a son propre banc).
     expect(POSTFACH_SRC).toContain('}, drole);');
-    expect(POSTFACH_SRC).toContain('fotoLoeschen(kasten.key, f.id, akteur, drole)');
+    // 04.09.2026, ronde 7 — la garantie est « l'écran NOMME son profil au
+    // magasin », pas « l'appel a exactement quatre arguments ». Le 5ᵉ argument
+    // `grund` est arrivé avec la corbeille des photos ; on retire donc la
+    // parenthèse fermante du littéral au lieu d'attacher la garde à un détail
+    // de signature. Rien n'est désarmé : `akteur, drole` reste exigé.
+    expect(POSTFACH_SRC).toContain('fotoLoeschen(kasten.key, f.id, akteur, drole');
     // L'onglet, lui, connait un profil : c'est de la que vient le standard.
     expect(POSTFACH_SRC).toContain('rollen: ["einsatzleiter"]');
   });
@@ -138,7 +143,14 @@ describe("A9 · ce que l'ecran tient deja, mesure sur sa source (le reste va a l
     // Le ledger promet le retrait AVEC CONFIRMATION. Les quatre gestes
     // destructeurs du panneau passent par `frage(...)` — aucun ne s'execute
     // sur un simple clic.
-    const fragen = POSTFACH_SRC.match(/if \(!await frage\(\{ titel: tt\(/g) || [];
+    // 04.09.2026, ronde 7 — DEUX FORMES, LA MÊME GARANTIE. Depuis que le
+    // retrait d'une photo exige un MOTIF, sa question s'écrit
+    // `const a = await frage({ titel: tt(…)` au lieu de `if (!await frage(…`.
+    // La promesse mesurée reste exactement la même — aucun geste destructeur ne
+    // part sur un simple clic — donc la garde compte les deux formes plutôt que
+    // de s'attacher à l'une d'elles. La question de la photo, elle, est
+    // vérifiée nommément juste en dessous.
+    const fragen = POSTFACH_SRC.match(/(if \(!|= )await frage\(\{ titel: tt\(/g) || [];
     expect(fragen.length, "photo, LN, Rechnung, Tankbeleg").toBeGreaterThanOrEqual(4);
     expect(POSTFACH_SRC).toContain('frage({ titel: tt("Dieses Foto wirklich entfernen?")');
   });

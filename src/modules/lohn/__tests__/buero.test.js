@@ -32,12 +32,24 @@ describe("la saisie du Lohn-Managers — jamais l'Einsatztabelle", () => {
       .rejects.toThrow(/Pflicht/);
   });
 
+  // 04.09.2026 — CE BANC LISAIT LE MAGASIN BRUT ; IL LIT MAINTENANT L'AUTORITÉ.
+  // Ce qu'il éprouve n'a pas bougé d'un pouce : après `loeschen`, l'écriture ne
+  // compte plus, et la suppression est tracée. Mais elle ne DISPARAÎT plus du
+  // magasin — une ligne d'heures payables va à la CORBEILLE (`geloescht:true` +
+  // `papierkorb()` + `wiederherstellen`), doctrine de la maison sur toute pièce
+  // qui porte de l'argent. `liste()` est l'autorité que la paie, la clôture et
+  // l'écran lisent tous les trois ; c'est elle qu'on interroge ici.
   it("supprimer retire l'écriture ET trace la suppression", async () => {
     const e = await bueroRepository.eintragen({ maId: "m1", datum: "2026-08-05", stunden: 3 });
     expect(await bueroRepository.loeschen(e.id, "Lohnbüro")).toBe(true);
-    expect(await sGet(BUERO_KEY, [])).toEqual([]);
+    expect(await bueroRepository.liste()).toEqual([]);
     const v = await verlaufListe("lohn");
     expect(v[0].aktion).toBe("buero_geloescht");
+    // …et rien n'est détruit : la pièce attend dans la corbeille.
+    const roh = await sGet(BUERO_KEY, []);
+    expect(roh.length).toBe(1);
+    expect(roh[0].geloescht).toBe(true);
+    expect((await bueroRepository.papierkorb()).map((x) => x.id)).toEqual([e.id]);
   });
 });
 

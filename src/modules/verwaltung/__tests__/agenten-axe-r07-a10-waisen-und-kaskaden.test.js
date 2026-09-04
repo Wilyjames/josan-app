@@ -60,7 +60,7 @@ describe("R07 · A10 — rien ne s'orpheline en silence", () => {
     const r = await verwaltungRepository.mitarbeiterEntfernt("P-A10-ma", "P-Verwaltung");
     // 03.09.2026 — la cascade dit maintenant CINQ chiffres : elle atteint aussi
     // la file de l'Einsatzleitung, les Urlaub/Krank et le magasin de R18.
-    expect(r).toEqual({ archiviert: 1, nachweise: 2, freigaben: 0, antraege: 0, sonstige: 0 });
+    expect(r).toEqual({ archiviert: 1, nachweise: 2, freigaben: 0, antraege: 0, sonstige: 0, fahrzeuge: 0 });
 
     u = await verwaltungRepository.uebersicht();
     expect(u.maDokumente[0].archiviertGrund).toBe("mitarbeiter_entfernt");

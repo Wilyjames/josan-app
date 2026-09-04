@@ -9,6 +9,9 @@ import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { rueckzahlungsFaelle } from "../logic.js";
+import { darfSchreiben } from "../../../lib/roles.js";
+// 04.09.2026 (ronde 7) — la forme commune des portes de retour du module.
+import RevisionKnopf from "./RevisionKnopf.jsx";
 
 export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole, durchfuehrungNicht }) {
   const faelle = useMemo(
@@ -31,6 +34,9 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole, 
       toast && toast("✗ " + tt("Als fehlendes Geld gebucht — Konto des Mitarbeiters belastet"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
+  // 04.09.2026 (ronde 7) — le droit se lit dans la matrice, jamais dans une
+  // liste recopiée à l'écran. Le magasin refuse de toute façon.
+  const darfRevidieren = darfSchreiben("kraftstoff", drole);
   const offene = (lt.rueckzahlungen || []).filter((r) => r.status === "offen");
   const erledigt = (lt.rueckzahlungen || []).filter((r) => r.status === "erledigt")
     .sort((a, b) => String(b.erledigtAm || "").localeCompare(String(a.erledigtAm || ""))).slice(0, 12);
@@ -114,6 +120,25 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole, 
                 <span className="grow" />
                 <span className="kf-chip gruen">{euro(r.betrag)} · {r.erledigtArt}</span>
                 <span className="kf-chip grau">📅 {r.erledigtAm ? dateLabel(new Date(r.erledigtAm)) : "—"}</span></div>
+              {/* 04.09.2026 — LA QUITTANCE SE ROUVRE. « Erledigt » dit qu'on ne
+                  redemandera plus rien : coché sur la mauvaise ligne, ou pour
+                  un virement jamais arrivé, la créance était perdue sans
+                  aucune porte. L'ancienne quittance descend dans l'historique
+                  de la ligne — rouvrir n'efface pas, cela continue. */}
+              {(r.revisionen || []).map((v) => (
+                <div key={v.id} className="hint">
+                  ↩ {tt("Rückzahlung wieder geöffnet")}
+                  {v.artAlt ? ` · ${v.artAlt}` : ""}{" — "}{v.grund}
+                  {v.akteur ? " · " + v.akteur : ""}
+                </div>))}
+              <div className="kf-lt-akt no-print">
+                <RevisionKnopf darf={darfRevidieren} toast={toast}
+                  label="Rückzahlung wieder öffnen"
+                  titel={tt("Die Forderung wird wieder offen — der Mitarbeiter wird erneut benachrichtigt.")}
+                  platzhalter="z. B. Überweisung ist nie eingegangen …"
+                  erfolg={tt("Rückzahlung wieder geöffnet")}
+                  tun={(grund) => lt.rueckzahlungWiederOeffnen({ id: r.id, grund })} />
+              </div>
             </div>
           ))}
         </div></div>

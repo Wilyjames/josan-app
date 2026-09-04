@@ -172,16 +172,31 @@ const _roh = {
    *  quelle, am }. La normalisation de la clé et la mise en forme de la case
    *  restent dans `logic.js` — deux implémentations de la clé auraient fini
    *  par ranger A→B à deux endroits. */
-  async setzen(kriterien, eintrag, akteur) {
+  //  04.09.2026 — R7 : LE `grund` ET L'AVANT → APRÈS.
+  //  (SZENARIEN l.64 / l.171 : `distanzRepository.setzen` n'avait AUCUN
+  //  appelant — personne ne pouvait corriger un kilomètre à la main, la
+  //  matrice n'avait qu'une source automatique. Elle devient corrigeable,
+  //  donc la porte doit dire CE QU'ELLE REMPLACE.)
+  //  Un kilométrage devient de l'argent (Kraftstoff, Fahrtkosten) : la ligne
+  //  du journal portait le nouveau nombre et pas l'ancien — impossible de
+  //  dire, trois mois plus tard, si 47,3 avait remplacé 12,0 ou 47,2. Le
+  //  `grund` reste FACULTATIF pour le runner géo (il en écrit des centaines,
+  //  et sa raison est dans sa source), et l'écran de correction, lui, l'exige.
+  async setzen(kriterien, eintrag, akteur, { grund } = {}) {
     const k = distanzSchluessel(kriterien);
     if (!k) throw new Error("Unvollständige Strecke: art, von und nach sind Pflicht.");
     const alt = await _roh.lesen();
+    const vorher = alt[k] || null;
     const neu = matrixSchreiben(alt, kriterien, eintrag);
     await sSet(DISTANZ_KEY, { eintraege: neu });
     await logEreignis({ domaene: "einsatzsteuerung", aktion: "distanz_gesetzt",
       akteur, ref: k,
+      ...(grund ? { grund } : {}),
+      vorher: vorher && vorher.km != null ? String(vorher.km) : null,
+      nachher: neu[k] && neu[k].km != null ? String(neu[k].km) : null,
       details: { von: kriterien.von, nach: kriterien.nach,
         km: neu[k] ? neu[k].km : null, lage: neu[k] ? neu[k].lage : null,
+        quelleVorher: (vorher && vorher.quelle) || null,
         quelle: neu[k] ? neu[k].quelle : "" } });
     invalidiere();
     return neu[k];

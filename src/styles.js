@@ -3867,19 +3867,53 @@ td.red,td.red b{color:${C.red}}
 }
 
 /* 04.09.2026 (03 h 50), session — classes demandees par les constructeurs de la ronde 6 (ecrans de reprise, corbeilles, file hors ligne, chat corrigeable, postes d une note) ; styles.js leur est interdit. */
-.wax-tage{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.wax-tage{margin-top:10px;padding:10px 12px;border:1px solid ${C.line};border-radius:10px;background:var(--card)}
 .wax-tage-h{font-size:var(--fs-3xs);letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-bottom:6px}
-.wax-tagz{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--line)}
+.wax-tagz{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid ${C.line}}
 .wax-tagz:first-of-type{border-top:0}
 .wax-tagn{min-width:44px;font-weight:600}
-.wax-tagst{font-size:var(--fs-3xs);padding:1px 7px;border-radius:999px;border:1px solid var(--line)}
+.wax-tagst{font-size:var(--fs-3xs);padding:1px 7px;border-radius:999px;border:1px solid ${C.line}}
 .wax-tagst.st-bestaetigt{color:var(--green);border-color:var(--green)}
-.wax-tagst.st-abgelehnt{color:var(--red);border-color:var(--red)}
+.wax-tagst.st-abgelehnt{color:${C.red};border-color:${C.red}}
 .wax-tagst.st-offen{opacity:.65}
-.fuss-warte{margin:6px 0;padding:5px 8px;border-radius:8px;font-size:var(--fs-xs);background:color-mix(in srgb,var(--amber) 18%,transparent);color:var(--amber)}
-.fuss-warte-halt{color:var(--red)}
+.fuss-warte{margin:6px 0;padding:5px 8px;border-radius:8px;font-size:var(--fs-xs);background:color-mix(in srgb,${C.amber} 18%,transparent);color:${C.amber}}
+.fuss-warte-halt{color:${C.red}}
 .fuss-fremd{margin:4px 0;padding:5px 8px;border-radius:8px;font-size:var(--fs-xs);display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:color-mix(in srgb,var(--slate) 16%,transparent);opacity:.9}
 .fuss-konto{font-family:var(--jf-mono);font-size:var(--fs-3xs);opacity:.75;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* ---- 04.09.2026 (05 h 40), session — classes rendues par les constructeurs de la ronde 7 (css_manquant) ---- */
+.kf-revision{width:100%;flex-basis:100%;margin-top:6px}
+.kf-revision .inp.ta{width:100%;box-sizing:border-box}
+.antrag-kollege-antwort{margin-top:6px;padding:6px 0 0 8px;border-left:3px solid ${C.line}}
+.nc-rueck{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;padding-top:6px;border-top:1px dashed ${C.line}}
+.nc-rueck-b{color:${C.slate};background:transparent;border:1px solid ${C.line}}
+.nc-rueck-b:disabled{opacity:.5;cursor:not-allowed}
+.nc-rueck-g{flex:1;min-width:140px;font-size:var(--fs-xs);padding:3px 6px}
+.nc-grund{flex:1 1 100%;min-width:140px;font-size:var(--fs-xs);padding:3px 6px;margin-bottom:4px}
+.nc-ablehngrund{color:${C.red}}
+.nc-alle-zurueck{opacity:.85}
+.an-geaendert{margin:2px 0 4px;color:${C.amber}}
+.an-bearb{margin:6px 0;padding:8px;border:1px dashed ${C.line};border-radius:8px;background:${C.paper}}
+.an-offene{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:4px}
+.an-offene-namen{flex:1 1 100%;line-height:1.45}
+.dist-korr{margin:4px 0 8px}
+.dist-korr-b{display:flex;flex-direction:column;gap:6px;padding:8px;border:1px solid ${C.line};border-radius:8px;max-height:340px;overflow-y:auto}
+.dist-korr-z{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:4px 0;border-bottom:1px solid ${C.line}}
+.dist-korr-s{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}
+.dist-korr-km{width:80px;text-align:right}
+.dist-korr-g{flex:1;min-width:150px}
+.off-fremd{margin-left:8px;opacity:.9}
+.fuss-halt{margin:4px 0;padding:5px 8px;border-radius:8px;font-size:var(--fs-xs);display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:color-mix(in srgb,${C.red} 12%,transparent)}
+.fuss-verwerfen{margin-left:auto;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:inherit;font-size:var(--fs-3xs);cursor:pointer}
+.fuss-korb{margin:4px 0}
+.fuss-korb-kopf{width:100%;text-align:left;padding:4px 8px;border:0;background:transparent;color:inherit;font-size:var(--fs-xs);opacity:.8;cursor:pointer}
+.fuss-grund{font-size:var(--fs-3xs);opacity:.75;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vw-archiv{margin-top:12px;border-top:1px solid ${C.line};padding-top:9px}
+.vw-archiv summary{cursor:pointer;color:${C.slate};font-size:var(--fs-sm);font-weight:800}
+.vw-archiv .kf-liste{margin-top:9px}
+.pf-korb{margin-top:10px;border-top:1px solid ${C.line};padding-top:9px}
+.pf-korb summary{cursor:pointer;color:${C.slate};font-size:var(--fs-xs);font-weight:800}
+.kf-item.grau{border-left-color:${C.slate}}
+[data-theme=dark] .kf-item.grau{border-left-color:#5A6675}
 .abw-fg-entschieden{display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 3px 0;}
 .kf-item.st-papierkorb .kf-item-t{text-decoration:line-through;text-decoration-thickness:1px}
 .kf-item.st-papierkorb .kf-chip{filter:grayscale(1)}

@@ -15,6 +15,7 @@ const LEER = {
   dokumentTypen: [], maDokumente: [], schulungen: [], kostenPositionen: [],
   urlaubKonto: {}, maFunktionen: {}, medizinischZugriffe: [],
   psaArtikel: [], psaBestellungen: [],
+  schulungenPapierkorb: [], kostenPapierkorb: [],
 };
 
 export function useVerwaltung() {
@@ -42,6 +43,14 @@ export function useVerwaltung() {
       medizinischZugriffe: daten.medizinischZugriffe,
       psaArtikel: daten.psaArtikel,
       psaBestellungen: daten.psaBestellungen,
+      // 04.09.2026, ronde 7 — LES CORBEILLES SE VOIENT. Une pièce à la
+      // corbeille qu'aucun écran ne liste est une pièce perdue avec une
+      // cérémonie en plus : les deux listes sortent du magasin comme les autres.
+      schulungenPapierkorb: daten.schulungenPapierkorb || [],
+      kostenPapierkorb: daten.kostenPapierkorb || [],
+      // 04.09.2026, ronde 7 — la marque « le report de l'année N a été
+      // déclaré perdu ». L'écran ne pouvait pas la lire, donc pas la démentir.
+      uebertragVerfallGebucht: daten.uebertragVerfallGebucht || {},
       urlaubVorlage: daten.urlaubVorlage || null,
       refresh,
       dokumentTypSpeichern: aktion((a) => verwaltungRepository.dokumentTypSpeichern(a)),
@@ -62,9 +71,15 @@ export function useVerwaltung() {
       dokumentTypPflichtUmschalten: aktion((id, akteur) => verwaltungRepository.dokumentTypPflichtUmschalten(id, akteur)),
       dokumentSpeichern: aktion((a) => verwaltungRepository.dokumentSpeichern(a)),
       dokumentLoeschen: aktion((a) => verwaltungRepository.dokumentLoeschen(a)),
+      // 04.09.2026, ronde 7 — LES QUATRE RETOURS. Sans ce passe-plat, la porte
+      // est écrite, prouvée… et l'écran ne peut pas l'appeler (leçon
+      // `dokumentTypPflichtUmschalten`, juste au-dessus : une porte absente du
+      // hook vaut `undefined`, et le clic ne rend qu'un toast d'erreur).
+      dokumentWiederherstellen: aktion((a) => verwaltungRepository.dokumentWiederherstellen(a)),
       dokumentPruefen: aktion((a) => verwaltungRepository.dokumentPruefen(a)),
       urlaubVorlageSetzen: aktion((a) => verwaltungRepository.urlaubVorlageSetzen(a)),
       uebertragVerfallBuchen: aktion((a) => verwaltungRepository.uebertragVerfallBuchen(a)),
+      uebertragVerfallAufheben: aktion((a) => verwaltungRepository.uebertragVerfallAufheben(a)),
       standardTypenSicherstellen: aktion(() => verwaltungRepository.standardTypenSicherstellen()),
       medizinischOeffnen: aktion((a) => verwaltungRepository.medizinischOeffnen(a)),
       personalakteTrennen: aktion(() => verwaltungRepository.personalakteTrennen()),
@@ -74,7 +89,8 @@ export function useVerwaltung() {
       // et il est idempotent par jour (voir `dokumentAblaufMelden`).
       dokumentAblaufMelden: aktion((a) => verwaltungRepository.dokumentAblaufMelden(a)),
       schulungSpeichern: aktion((a) => verwaltungRepository.schulungSpeichern(a)),
-      schulungLoeschen: aktion((a) => verwaltungRepository.schulungLoeschen(a)),
+      schulungLoeschen: aktion((a, opts) => verwaltungRepository.schulungLoeschen(a, opts)),
+      schulungWiederherstellen: aktion((a) => verwaltungRepository.schulungWiederherstellen(a)),
       // 02.09.2026, agents (R04, n°227) : la correction manuelle porte le nom
       // de qui l'a faite — l'écran le passe, le repository l'écrit et le trace.
       urlaubSpeichern: aktion((maId, konto, akteur) => verwaltungRepository.urlaubSpeichern(maId, konto, akteur)),
@@ -87,13 +103,15 @@ export function useVerwaltung() {
       // invisibles au solde — de l'argent.
       urlaubJahrUebernehmen: aktion((maId, jahr, akteur) => verwaltungRepository.urlaubJahrUebernehmen(maId, jahr, akteur)),
       kostenSpeichern: aktion((a) => verwaltungRepository.kostenSpeichern(a)),
-      kostenLoeschen: aktion((a) => verwaltungRepository.kostenLoeschen(a)),
+      kostenLoeschen: aktion((a, opts) => verwaltungRepository.kostenLoeschen(a, opts)),
+      kostenWiederherstellen: aktion((a) => verwaltungRepository.kostenWiederherstellen(a)),
       funktionenSetzen: aktion((maId, fn) => verwaltungRepository.funktionenSetzen(maId, fn)),
       psaArtikelSpeichern: aktion((a) => verwaltungRepository.psaArtikelSpeichern(a)),
       psaArtikelLoeschen: aktion((a) => verwaltungRepository.psaArtikelLoeschen(a)),
       psaBestellungSpeichern: aktion((b) => verwaltungRepository.psaBestellungSpeichern(b)),
       psaBestellungLiefern: aktion((id) => verwaltungRepository.psaBestellungLiefern(id)),
       psaBestellungLoeschen: aktion((id) => verwaltungRepository.psaBestellungLoeschen(id)),
+      psaLieferungStornieren: aktion((a) => verwaltungRepository.psaLieferungStornieren(a)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q.data, q.isLoading]);

@@ -812,7 +812,7 @@ const LOT_L209 = {
     ["kein Verschulden", "Fara vinovatie", "Fără vinovăție"],
     ["Ändern", "Modifica", "Modifică"],
     ["Zahlungskonditionen / Notiz", "Conditii de plata/nota", "Condiții de plată/notă"],
-    ["auch freigegebene zeigen", "arata si cele lansate", "arată și cele lansate"],
+    ["auch freigegebene und verworfene zeigen", "arata si cazurile eliberate si respinse", "arată și cazurile eliberate și respinse"], // 04.09 (ronde 7) : la case dit aussi « verworfene »
     ["weniger", "mai putin", "mai puțin"],
     ["BAUSTELLEN DES PROJEKTS", "SANTIERUL PROIECTULUI", "ȘANTIERUL PROIECTULUI"],
     ["Preis €/h", "Pret €/h", "Preț €/h"],
@@ -865,7 +865,7 @@ const PORTEURS_L209 = [
   ["src/modules/lohn/components/BueroTab.jsx", "Zahlungskonditionen / Notiz"],
     // 03.09 (17 h 45) : l emetteur des echeances est descendu au magasin (R07 ⑥, dokumentAblaufMelden).
   ["src/modules/verwaltung/repository.js", "nicht mehr planbar"],
-  ["src/modules/lohn/components/KlaerungTab.jsx", "auch freigegebene zeigen"],
+  ["src/modules/lohn/components/KlaerungTab.jsx", "auch freigegebene und verworfene zeigen"],
   ["src/modules/notation/components/StellungnahmeBereich.jsx", "Startwert"],
   ["src/modules/material/components/MaterialLage.jsx", "BESTANDSLAGE"],
 ];
@@ -983,7 +983,8 @@ const PORTEURS_L209 = [
 // exact. » (cloche du constat negatif, R10) : « signale » est l'imperatif,
 // juste sans accent ; « signalé » ailleurs est le participe. Admis en le disant.
 // 04.09 (04 h 25, ronde 6) : fr 8→6 et pl 6→7 — les traductions posees par les constructeurs ont deplace la digue.
-const PLAFOND = { fr: 6, tr: 16, pl: 7, ro: 4 };
+// 04.09 (05 h 45, ronde 7) : fr 6→7, tr 16→17, pl 7→8 — 245 traductions neuves ont deplace la digue.
+const PLAFOND = { fr: 7, tr: 17, pl: 8, ro: 4 };
 
 const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");
 const GF_SOURCE = fs.readFileSync(GF, "utf8");

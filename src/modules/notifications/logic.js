@@ -485,6 +485,13 @@ export function wendeStatusAn(list, status) {
   const S = status || {};
   return (list || []).map((n) => {
     const s = S[n.id];
-    return s ? { ...n, gelesen_am: s.g || n.gelesen_am, bestaetigt_am: s.b || n.bestaetigt_am } : n;
+    // 04.09.2026 — R7 : le sidecar porte une TROISIÈME chose, le motif du
+    // refus (`ag`). Il ne remplace rien de ce que la notification dit
+    // d'elle-même — il s'ajoute, comme les deux dates, et disparaît avec
+    // elles si le sidecar ne le porte pas. Sans cette ligne, le motif écrit
+    // par `ablehnen` restait dans une clé que personne ne lisait : l'écran
+    // continuait de dire « abgelehnt » sans jamais dire pourquoi.
+    return s ? { ...n, gelesen_am: s.g || n.gelesen_am, bestaetigt_am: s.b || n.bestaetigt_am,
+      ...(s.ag ? { ablehnung_grund: s.ag } : {}) } : n;
   });
 }

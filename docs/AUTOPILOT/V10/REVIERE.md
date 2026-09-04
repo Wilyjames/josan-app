@@ -550,3 +550,43 @@ série (§3quater).
      le profil maître n'est plus copié. SEC reste un état recalculé : la
      réouverture croisée après les réparations du soir se prouve par la
      suite complète (machine) et par la ronde (écran). -->
+
+<!-- 04.09.2026 · ronde 7, constructeur « instruments » · CE QUE LES DEUX
+     INSTRUMENTS ONT APPRIS CE JOUR-LA, et qui vaut au-delà d'eux.
+
+     ① UNE MESURE QUI NE SE REJOUE PAS N'EST PAS UNE MESURE, C'EST UN
+     SOUVENIR. Le diff pixel à pixel de deux captures avait été fait À LA
+     MAIN deux fois (K-1755 le 03.09, K-1867 le 04.09 au matin) et les deux
+     fois le chiffre est mort avec le couloir : il n'en restait qu'une phrase
+     dans un commentaire. Il vit maintenant dans scripts/v10/oeil/pixel-diff.mjs,
+     jugement PUR, avec son banc — et il rend l'ampleur, la BOÎTE, les lignes
+     et colonnes touchées, le delta max ET le delta moyen. Un nombre de pixels
+     seul ne distingue rien : 93 % à delta 8 et 3 % à delta 200 sont deux
+     défauts opposés. C'est la boîte plein cadre à faible amplitude qui a
+     écarté l'antialiasing et la police, puis orienté vers la surface de fond.
+
+     ② UNE PREUVE DOIT ÊTRE POSTÉRIEURE AU GESTE QU'ELLE PROUVE. K-1867 a
+     survécu à sa première réparation parce que le journal des présentations
+     de l'Œil était armé AVANT les seeks et n'était jamais vide : la preuve
+     « l'image zéro est peinte » lisait une image d'AVANT la demande, et
+     rendait `true` sans rien attendre. Le remède n'est pas une attente plus
+     longue, c'est une GÉNÉRATION : on vide le journal juste avant le geste,
+     et on n'accepte plus qu'une entrée postérieure. Un compteur, jamais une
+     horloge — deux présentations tombent dans la même milliseconde.
+
+     ③ UN INSTRUMENT QUI LIT UN MOT AU LIEU D'UN ÉTAT ACCUSE LE JUSTE.
+     K-1907 : la sonde des Anträge lisait `disabled` AU REPOS et déclarait
+     fautifs huit refus dont le clic ouvre `frage({eingabe:{pflicht:true}})`.
+     Un refus est conforme sous DEUX formes — fermé au repos, OU ouvrant une
+     boîte qui réclame le motif et refuse de valider à vide — et une sonde
+     qui n'en connaît qu'une fait DÉFAIRE ce qui est juste. Le même piège
+     s'est représenté dans le banc de la réparation, à deux heures d'écart :
+     React rend `aria-disabled="false"`, et un /disabled/ naïf dit « fermé »
+     d'un bouton OUVERT. On lit l'ÉTAT, jamais le mot.
+
+     ④ LA PLUS PETITE RÉPARATION QUI FERME LE DÉFAUT. Masquer la zone vidéo
+     de l'Œil aurait fermé K-1867 aussi — et rendu mesurable (L6) du texte
+     tenu pour non mesurable, déplacé les trois empreintes de référence et
+     forcé une re-approbation. Dater la preuve coûte quinze lignes et ne
+     déplace aucune empreinte : les cinq laufs de contrôle sont VERTS contre
+     le référentiel du 04.09 01:03, sans qu'on ait rien re-approuvé. -->

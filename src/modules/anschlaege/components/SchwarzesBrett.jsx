@@ -80,6 +80,41 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
     toast && toast(tt("Anschlag gelöscht"));
   };
 
+  // ============================================================
+  //  04.09.2026 — R7 · ✎ CORRIGER UN AUSHANG, SANS PERDRE LES SIGNATURES.
+  //
+  //  (audit l.246 : « le champ saisi non corrigeable le plus net du dépôt ».)
+  //  Le seul remède était : ✕ puis republier — c'est-à-dire abandonner les
+  //  accusés de lecture déjà donnés et les redemander à toute la maison pour
+  //  une faute de date. La porte garde l'id, donc les signatures, et marque
+  //  l'annonce `geaendertAm` : personne ne croira avoir signé le texte
+  //  d'après. Le motif est Pflicht — même verrou que partout depuis le 04.09.
+  // ============================================================
+  const [bearb, setBearb] = useState(null);   // { id, titel, text, gueltigBis, grund }
+  const bearbeitenStarten = (a) => setBearb({ id: a.id, titel: a.titel || "", text: a.text || "",
+    gueltigBis: a.gueltigBis || "", grund: "" });
+  const bearbeitenSpeichern = async () => {
+    if (!bearb || !bearb.grund.trim()) { toast && toast(tt("Grund ist Pflicht"), "warn"); return; }
+    try {
+      await an.aendern(bearb.id,
+        { titel: bearb.titel, text: bearb.text, gueltigBis: bearb.gueltigBis || null },
+        bearb.grund);
+      setBearb(null);
+      toast && toast("✎ " + tt("Anschlag geändert — Unterschriften bleiben"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+
+  //  S62 — « 2/6 » ne dit pas QUI manque. On nomme, et on peut rappeler.
+  const [offenFuer, setOffenFuer] = useState(null);
+  const erinnern = async (a) => {
+    try {
+      const r = await an.erinnern(a.id);
+      toast && toast(r && r.erinnert
+        ? "🔔 " + r.erinnert + " " + tt("Erinnerung gesendet")
+        : tt("Alle haben bereits bestätigt"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+
   return (
     <section className="sec anschlaege">
       {vorschau && <DateiVorschau file={vorschau} onClose={() => setVorschau(null)} />}
@@ -148,6 +183,9 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                   ? cibles.filter((x) => x.startsWith("dispo:")).length
                   : 0;
                 const b = an.bilanz(a.id, gesamt);
+                // S62 — les NOMS, pas le ratio. Calculé seulement en vue
+                // gestion : c'est là que la relance se décide.
+                const offene = darfVerwalten ? an.offeneLeser(a.id) : [];
                 return (
                   <div key={a.id} className={"an-item" + (gelesen ? "" : " ungelesen")}>
                     <div className="an-item-h">
@@ -155,8 +193,39 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                       <span className="wchip" title={tt("Zielgruppe")}>{zielgruppeLabel(a.zielgruppe)}</span>
                       {a.gueltigBis && <span className="fns">{tt("bis")} {revDatum(a.gueltigBis)}</span>}
                       <span className="grow" />
+                      {darfVerwalten && <button className="btn-ghost sm" title={tt("Bearbeiten")}
+                        onClick={() => bearbeitenStarten(a)}>✎</button>}
                       {darfVerwalten && <button className="edp-del" title={tt("Löschen")} onClick={() => loeschen(a)}>{tt("×")}</button>}
                     </div>
+                    {/* Ce qui a été signé N'EST PAS ce qui est affiché : on le
+                        dit, à côté du texte, et pas seulement au Verlauf. */}
+                    {a.geaendertAm && (
+                      <div className="fns an-geaendert">✎ {tt("Geändert am")} {revDatum(String(a.geaendertAm).slice(0, 10))}
+                        {a.geaendertVon ? " · " + a.geaendertVon : ""}
+                        {a.geaendertGrund ? " · " + a.geaendertGrund : ""}</div>
+                    )}
+                    {bearb && bearb.id === a.id && (
+                      <div className="an-form no-print an-bearb">
+                        <input className="inp" value={bearb.titel} placeholder={tt("Titel des Anschlags")}
+                          onChange={(e) => setBearb({ ...bearb, titel: e.target.value })} />
+                        <textarea className="inp" rows={3} value={bearb.text} placeholder={tt("Text der Ankündigung …")}
+                          onChange={(e) => setBearb({ ...bearb, text: e.target.value })} />
+                        <div className="an-form-row">
+                          <label className="an-lbl">{tt("Gültig bis")}
+                            <input className="inp" type="date" value={bearb.gueltigBis || ""}
+                              onChange={(e) => setBearb({ ...bearb, gueltigBis: e.target.value })} />
+                          </label>
+                          <input className="inp" style={{ flex: 1, minWidth: 160 }} placeholder={tt("Grund (Pflicht)")}
+                            value={bearb.grund} onChange={(e) => setBearb({ ...bearb, grund: e.target.value })} />
+                          <span className="grow" />
+                          <button className="btn-ghost sm" onClick={() => setBearb(null)}>{tt("Abbrechen")}</button>
+                          <button className="btn-prim" disabled={!bearb.grund.trim()}
+                            title={bearb.grund.trim() ? "" : tt("Grund ist Pflicht")}
+                            onClick={bearbeitenSpeichern}>{tt("Änderung speichern")}</button>
+                        </div>
+                        <div className="fns">{tt("Die Lesebestätigungen bleiben erhalten.")}</div>
+                      </div>
+                    )}
                     <div className="an-item-text">{a.text}</div>
                     {a.dateiName && (
                       <button className="linkbtn" onClick={() => oeffnenDatei(a)}>📎 {a.dateiName}</button>
@@ -183,6 +252,24 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                             ? <span className="wchip" style={{ background: "var(--c-greenSoft,#EAF2EB)", color: "var(--c-green,#3E7A4C)" }}>{tt("gelesen ✓")}</span>
                             : <button className="linkbtn" onClick={() => an.alsGelesen(a.id)}>{tt("gelesen & verstanden ✓")}</button>)}
                     </div>
+                    {/* ============================================================
+                        04.09.2026 — R7 · ON NOMME CEUX QUI N'ONT PAS SIGNÉ.
+                        (SZENARIEN S62 / l.113.) « 2/6 gelesen » est un constat
+                        sur lequel personne ne peut agir ; quatre noms sont un
+                        plan de travail. Et le rappel part de LÀ — d'un clic, à
+                        ceux-là seulement, jamais à toute la maison. */}
+                    {darfVerwalten && offene.length > 0 && (
+                      <div className="an-offene no-print">
+                        <button className="linkbtn" onClick={() => setOffenFuer(offenFuer === a.id ? null : a.id)}>
+                          {offenFuer === a.id ? "▾" : "▸"} {offene.length} {tt("ohne Lesebestätigung")}
+                        </button>
+                        <button className="btn-ghost sm" onClick={() => erinnern(a)}>
+                          🔔 {tt("Erinnern")}</button>
+                        {offenFuer === a.id && (
+                          <div className="fns an-offene-namen">{offene.map((p) => p.name).join(" · ")}</div>
+                        )}
+                      </div>
+                    )}
                   </div>
                 );
               })}

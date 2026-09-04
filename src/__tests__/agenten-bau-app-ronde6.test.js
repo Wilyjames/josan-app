@@ -124,16 +124,25 @@ describe("② S86 — la file hors ligne se DIT, et « Abmelden » ne part plus 
     expect(APP, "ausstehendeFremdeKonten n'était importée par aucun .jsx")
       .toMatch(/import \{[^}]*ausstehendeFremdeKonten[^}]*\} from "\.\.\/lib\/storage\.js"/);
     expect(APP).toMatch(/import \{[^}]*ausstehendeSchreibungen[^}]*\} from "\.\.\/lib\/storage\.js"/);
-    expect(APP).toContain("function WarteschlangeFuss({onHome}){");
+    // 04.09.2026, ronde 7 — le pied a gagné un SECOND accessoire (`toast`),
+    // parce que S97 lui a donné un geste qui peut être REFUSÉ par la porte
+    // (`ausstandVerwerfen` rend `{ok,fehler}`) et qu'un refus doit se dire.
+    // L'assertion garde exactement sa force : le composant existe, il reçoit
+    // `onHome`, et « Abmelden » passe toujours par lui — seule la forme du
+    // destructurage a bougé.
+    expect(APP).toMatch(/function WarteschlangeFuss\(\{onHome(?:,[A-Za-z0-9_,\s]*)?\}\)\{/);
     expect(APP, "le bouton Abmelden passe par le pied qui lit la file")
-      .toContain("<WarteschlangeFuss onHome={onHome}/>");
+      .toMatch(/<WarteschlangeFuss onHome=\{onHome\}[^/>]*\/>/);
     expect(APP, "l'ancien bouton nu n'est plus là")
       .not.toContain('<button className="side-out" onClick={onHome}>');
   });
 
   it("le compteur et le motif « verweigert » viennent du magasin, pas d'une copie", () => {
-    const i = APP.indexOf("function WarteschlangeFuss({onHome}){");
-    const bloc = APP.slice(i, i + 2600);
+    const i = APP.search(/function WarteschlangeFuss\(\{onHome(?:,[A-Za-z0-9_,\s]*)?\}\)\{/);
+    expect(i, "le pied de menu a disparu").toBeGreaterThan(-1);
+    // Le corps a grandi (S97 : verwerfen / wiederherstellen / Papierkorb) —
+    // la fenêtre de lecture suit, l'exigence ne change pas.
+    const bloc = APP.slice(i, i + 5200);
     expect(bloc).toContain("const l=ausstehendeSchreibungen();");
     expect(bloc).toContain("l.filter(x=>x.wartetAufBestaetigung).length");
     expect(bloc).toContain("setFremd(ausstehendeFremdeKonten());");

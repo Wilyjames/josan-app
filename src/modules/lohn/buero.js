@@ -116,9 +116,40 @@ const wennOffen = async (monat) => {
 };
 
 const _roh = {
-  async liste() {
+  // ============================================================
+  //  04.09.2026 — WILFRID TRANCHE : UNE PIÈCE QUI PORTE DE L'ARGENT VA À LA
+  //  CORBEILLE, JAMAIS AU NÉANT (audit ENTSCHEIDUNGEN, ligne 88).
+  //
+  //  `loeschen` faisait `alt.filter((x) => x.id !== id)` : la ligne — sa date,
+  //  ses heures, son auteur, sa note, et le haken vert qui en faisait la
+  //  vérité de la paie du bureau — disparaissait du magasin. Le bouton « × »
+  //  de l'écran l'appelait SANS confirmation. Un doigt sur un téléphone
+  //  effaçait des heures payables, et rien ne les ramenait.
+  //
+  //  DEUX LECTEURS DÉSORMAIS, UN SEUL MAGASIN :
+  //   · `liste()` — ce que la paie, l'écran et la clôture voient : les
+  //     écritures VIVANTES. Toutes les portes d'argent (bueroMonat,
+  //     bueroLohnMonat, bueroCsvDatev, la photo du verrou) la lisent déjà :
+  //     elles excluent donc la corbeille sans être retouchées d'une ligne ;
+  //   · `papierkorb()` — les écritures jetées, avec qui, quand et pourquoi.
+  //  `alle()` est la lecture BRUTE : elle n'existe que pour les portes de ce
+  //  dépôt, qui doivent retrouver une pièce jetée pour la restaurer.
+  // ============================================================
+  async alle() {
     const l = await sGet(BUERO_KEY, []);
     return Array.isArray(l) ? l : [];
+  },
+
+  async liste() {
+    return (await _roh.alle()).filter((e) => !e.geloescht);
+  },
+
+  /** La corbeille du Büro : ce qui a été jeté, et attend d'être repris ou
+   *  laissé. Rien n'en sort tout seul — c'est un dossier, pas un délai. */
+  async papierkorb() {
+    return (await _roh.alle())
+      .filter((e) => e.geloescht)
+      .sort((a, b) => String(b.deletedAt || "").localeCompare(String(a.deletedAt || "")));
   },
 
   /** Saisie du Lohn-Managers. Heures : soit von/bis (net, avec Pausenregel),
@@ -139,16 +170,120 @@ const _roh = {
     return ein;
   },
 
-  async loeschen(id, akteur) {
-    const alt = await _roh.liste();
+  /** La suppression = la CORBEILLE. Le motif est exigé : jeter des heures
+   *  payables est une décision, pas un geste. La ligne reste entière dans le
+   *  magasin, marquée `geloescht` — `liste()` ne la rend plus, la paie ne la
+   *  compte plus, `wiederherstellen` la ramène telle qu'elle était. */
+  async loeschen(id, akteur, grund = "", rolle = null, schreibRechte = null) {
+    const alt = await _roh.alle();
     const weg = alt.find((x) => x.id === id);
     if (!weg) return false;
+    if (weg.geloescht) return false;
+    if (rolle !== null && !darfSchreiben("buero", rolle, schreibRechte))
+      throw new Error(`${tt("Nur")} ${schreibRollen("buero", schreibRechte).map((r) => DROLE_LABEL[r] || r).join(", ")} ${tt("dürfen Büro-Stunden erfassen")}`);
     await wennOffen(String(weg.datum).slice(0, 7));
-    await sSet(BUERO_KEY, alt.filter((x) => x.id !== id));
-    await logEreignis({ domaene: "lohn", aktion: "buero_geloescht", akteur: akteur || "Lohnbüro",
-      ref: `${weg.maId}|${weg.datum}`, details: { stunden: weg.stunden } });
+    const jetzt = new Date().toISOString();
+    const neu = { ...weg, geloescht: true, deletedAt: jetzt,
+      geloeschtVon: akteur || "Lohnbüro", loeschGrund: String(grund || "").trim() || null };
+    await sSet(BUERO_KEY, alt.map((x) => (x.id === id ? neu : x)));
+    await logEreignis({ domaene: "lohn", aktion: "buero_geloescht", akteur: neu.geloeschtVon,
+      ref: `${weg.maId}|${weg.datum}`, vorher: weg.geprueft ? "geprueft" : "offen",
+      nachher: "geloescht", grund: neu.loeschGrund || undefined,
+      details: { stunden: weg.stunden } });
     try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
     return true;
+  },
+
+  /** Le retour de la corbeille — la ligne reprend sa place, avec son haken si
+   *  elle en avait un : on ne re-valide pas ce qui l'était déjà. */
+  async wiederherstellen(id, akteur, rolle = null, schreibRechte = null) {
+    if (rolle !== null && !darfSchreiben("buero", rolle, schreibRechte))
+      throw new Error(`${tt("Nur")} ${schreibRollen("buero", schreibRechte).map((r) => DROLE_LABEL[r] || r).join(", ")} ${tt("dürfen Büro-Stunden erfassen")}`);
+    const alt = await _roh.alle();
+    const e = alt.find((x) => x.id === id);
+    if (!e) throw new Error("Eintrag nicht gefunden");
+    if (!e.geloescht) throw new Error(tt("Dieser Eintrag ist nicht im Papierkorb"));
+    await wennOffen(String(e.datum).slice(0, 7));
+    const neu = { ...e, geloescht: false, deletedAt: null,
+      wiederhergestelltVon: akteur || "Lohnbüro", wiederhergestelltAm: new Date().toISOString() };
+    await sSet(BUERO_KEY, alt.map((x) => (x.id === id ? neu : x)));
+    await logEreignis({ domaene: "lohn", aktion: "buero_wiederhergestellt",
+      akteur: neu.wiederhergestelltVon, ref: `${e.maId}|${e.datum}`,
+      vorher: "geloescht", nachher: e.geprueft ? "geprueft" : "offen",
+      details: { stunden: e.stunden } });
+    try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
+    return neu;
+  },
+
+  // ============================================================
+  //  04.09.2026 — WILFRID TRANCHE : UNE HEURE DE BUREAU SE CORRIGE
+  //  (audit ENTSCHEIDUNGEN, ligne 87 : « champ non corrigeable »).
+  //
+  //  Le Bloc 15 promet au Lohn-Manager de « SAISIR, CORRIGER et VALIDER »
+  //  — l'en-tête de ce fichier l'écrit mot pour mot. Or aucune porte ne
+  //  corrigeait : `eintragen` ajoute, `pruefen` valide, `loeschen` jetait.
+  //  Corriger 7,50 h en 5,00 h exigeait de DÉTRUIRE la ligne et de la
+  //  ressaisir — l'auteur d'origine, son heure et sa note partaient avec, et
+  //  le Verlauf n'a jamais su qu'un chiffre avait bougé, seulement qu'une
+  //  ligne avait disparu et qu'une autre était née.
+  //
+  //  Ici, la ligne SURVIT et le Verlauf porte le chiffre AVANT et le chiffre
+  //  APRÈS (n°158). Le motif est obligatoire — on ne change pas le nombre
+  //  d'heures payées de quelqu'un sans dire pourquoi. Une correction retire
+  //  le haken : ce qui a été validé n'était pas ce chiffre-là, la validation
+  //  ne peut pas se transporter sur une valeur qu'on n'a pas vue.
+  // ============================================================
+  async bearbeiten({ id, stunden = null, von = null, bis = null, datum = null,
+    notiz = null, grund, akteur, rolle = null, schreibRechte = null }) {
+    if (!rolle) throw new Error(tt("Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt"));
+    if (!darfSchreiben("buero", rolle, schreibRechte))
+      throw new Error(`${tt("Nur")} ${schreibRollen("buero", schreibRechte).map((r) => DROLE_LABEL[r] || r).join(", ")} ${tt("dürfen Büro-Stunden erfassen")}`);
+    if (!grund || !String(grund).trim()) throw new Error(tt("Grund ist Pflicht"));
+    const alt = await _roh.alle();
+    const e = alt.find((x) => x.id === id && !x.geloescht);
+    if (!e) throw new Error("Eintrag nicht gefunden");
+    // LE VERROU DES DEUX MOIS. Déplacer une écriture, c'est écrire dans son
+    // mois d'arrivée AUTANT que dans son mois de départ : les deux doivent
+    // être ouverts, sinon un mois clos se ferait modifier par la bande.
+    const neuDatum = datum != null && String(datum).trim() ? String(datum).trim() : e.datum;
+    await wennOffen(String(e.datum).slice(0, 7));
+    if (String(neuDatum).slice(0, 7) !== String(e.datum).slice(0, 7))
+      await wennOffen(String(neuDatum).slice(0, 7));
+    const neuVon = von != null ? von : e.von;
+    const neuBis = bis != null ? bis : e.bis;
+    const net = stunden != null && stunden !== ""
+      ? Math.max(0, +stunden || 0)
+      : (von != null || bis != null)
+        ? Math.round((netMinutes(neuVon, neuBis) / 60) * 100) / 100
+        : (+e.stunden || 0);
+    if (!(net > 0)) throw new Error("Keine Stunden — von/bis oder Stundenzahl angeben.");
+    const jetzt = new Date().toISOString();
+    const neu = { ...e, datum: neuDatum, von: neuVon, bis: neuBis, stunden: net,
+      notiz: notiz != null ? notiz : e.notiz,
+      // Une correction retire le haken : la validation portait sur l'ancien
+      // chiffre. Ce qui a eu lieu reste NOMMÉ à côté, jamais effacé en douce.
+      geprueft: null,
+      korrigiert: { von: akteur || "Lohnbüro", ts: jetzt, grund: String(grund).trim(),
+        warStunden: +e.stunden || 0, warDatum: e.datum,
+        warGeprueftVon: (e.geprueft && e.geprueft.von) || null } };
+    await sSet(BUERO_KEY, alt.map((x) => (x.id === id ? neu : x)));
+    await logEreignis({ domaene: "lohn", aktion: "buero_bearbeitet", akteur: neu.korrigiert.von,
+      ref: `${e.maId}|${e.datum}`,
+      vorher: `${e.datum} · ${e.stunden} h`, nachher: `${neu.datum} · ${neu.stunden} h`,
+      grund: neu.korrigiert.grund,
+      details: { warStunden: neu.korrigiert.warStunden, stunden: net,
+        warGeprueftVon: neu.korrigiert.warGeprueftVon } });
+    // C'est SA paie de bureau qui change de chiffre : il l'apprend.
+    try {
+      if (e.maId) await notificationsRepository.sende({
+        an: "ma:" + e.maId, typ: "buero_pruefung", prioritaet: "wichtig",
+        id: `buero-bearbeitet:${e.id}:${jetzt}`,
+        titel: tt("Büro-Stunden korrigiert"),
+        text: `${e.datum} · ${e.stunden} h → ${neu.datum} · ${net} h — ${neu.korrigiert.grund}`,
+        ziel: { view: "lohn" } });
+    } catch (err) { console.warn("[buero]", err); }
+    try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
+    return neu;
   },
 
   // ---------- Bloc 15 : « saisir, corriger, VALIDER les heures » ----------
@@ -416,7 +551,7 @@ export async function seedeDemoBuero(jetztD = new Date()) {
 }
 
 export const bueroRepository = seriellesRepository(BUERO_KEY, _roh,
-  { nurLesen: ["liste", "konfigListe", "abschluesse"] });
+  { nurLesen: ["liste", "alle", "papierkorb", "konfigListe", "abschluesse"] });
 
 // ============================================================
 //  Logique pure — la ventilation qui ne mélange JAMAIS

@@ -16,6 +16,12 @@ export function useSonstigeAntraege() {
     queryFn: () => sonstigeAntraegeRepository.uebersicht(),
   });
   const daten = q.data || LEER;
+  // 04.09.2026 (ronde 7) — LA CORBEILLE, par sa propre porte : le modèle de
+  // lecture courant reste « deux collections, pas une de plus » (R18/A7).
+  const qp = useQuery({
+    queryKey: ["sonstige_antraege", "papierkorb"],
+    queryFn: () => sonstigeAntraegeRepository.papierkorb(),
+  });
 
   return useMemo(() => {
     const refresh = () => queryClient.invalidateQueries({ queryKey: ["sonstige_antraege"] });
@@ -28,6 +34,10 @@ export function useSonstigeAntraege() {
     return {
       laedt: q.isLoading,
       antraege: daten.antraege || [],
+      // 04.09.2026 (ronde 7) — la corbeille : ce qui a été supprimé est
+      // toujours là, et revient. Une demande porte un montant et le motif
+      // d'un homme : elle ne part pas par un `filter` sec.
+      papierkorb: qp.data || [],
       checkins: daten.checkins || [],
       refresh,
       antragStellen: aktion((a) => sonstigeAntraegeRepository.antragStellen(a)),
@@ -42,7 +52,12 @@ export function useSonstigeAntraege() {
       // et annuler une coupe de Vorschuss déjà écrite sur la paie.
       genehmigungZuruecknehmen: aktion((a) => sonstigeAntraegeRepository.genehmigungZuruecknehmen(a)),
       abzugStornieren: aktion((a) => sonstigeAntraegeRepository.abzugStornieren(a)),
+      // …et celles de la ronde 7 : sortir une demande de la corbeille, et
+      // reprendre la réponse d'un collègue.
+      antragWiederherstellen: aktion((a) => sonstigeAntraegeRepository.antragWiederherstellen(a)),
+      tauschKollegeAntwortZuruecknehmen:
+        aktion((a) => sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen(a)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q.data, q.isLoading]);
+  }, [q.data, q.isLoading, qp.data]);
 }

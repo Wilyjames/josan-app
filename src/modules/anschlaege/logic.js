@@ -273,6 +273,36 @@ export function migriereBrett(brett = [], brettAck = {}, store = { items: [] }, 
   };
 }
 
+// ------------------------------------------------------------
+//  04.09.2026 — R7 · « 2/6 » NE DIT PAS QUI MANQUE.
+//
+//  (SZENARIEN S62 / l.113 : « `lesungenBilanz` ne rend que des nombres,
+//  l'écran n'affiche qu'un ratio 2/6 ».) Un ratio est une statistique : on ne
+//  peut RIEN en faire. Quatre noms, si — on va les voir, on les appelle, on
+//  leur renvoie la cloche. C'est la même leçon que `ohneNamen` du GeoLauf
+//  (« 25 / 69 » → la liste des hommes sans adresse) et que `reparaturenListe`
+//  d'E9 : un constat qui ne nomme personne ne se répare jamais.
+//
+//  On NOMME dans la même population que le dénominateur (n°54) : les
+//  Mitarbeiter visés. Les profils de bureau ont leur compte à part, et leurs
+//  clés de lecture (`d:`/`drole:`) ne se confondent pas avec un id d'homme.
+// ------------------------------------------------------------
+/** Les destinataires (Mitarbeiter) d'un Anschlag qui n'ont PAS signé.
+ *  @returns [{ id, name }] — trié par nom, pour qu'une liste relue deux fois
+ *  se lise deux fois dans le même ordre. */
+export function offeneLeser(anschlag, lesungen, quellen = {}) {
+  const adressen = anschlagEmpfaenger(anschlag, quellen);
+  const gelesen = (lesungen || {})[(anschlag && anschlag.id) || ""] || {};
+  const namen = new Map(((quellen && quellen.mitarbeiter) || [])
+    .filter((m) => m && m.id).map((m) => [m.id, m.name || m.id]));
+  return adressen
+    .filter((a) => String(a).startsWith("ma:"))
+    .map((a) => String(a).slice(3))
+    .filter((id) => id && !gelesen[id])
+    .map((id) => ({ id, name: namen.get(id) || id }))
+    .sort((a, b) => String(a.name).localeCompare(String(b.name)));
+}
+
 /** Petit utilitaire : id de lecteur stable pour un Mitarbeiter (id sinon slug). */
 export function leserId(me) {
   return (me && (me.id || slug(me.name || ""))) || null;

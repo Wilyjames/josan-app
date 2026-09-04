@@ -246,6 +246,17 @@ describe("R08 rejoue · dupB, EXECUTE avec la vraie porte", () => {
       // plus executer. La vraie porte du magasin est injectee telle quelle.
       week, clean, dayDate, dateLabel, sperrText, logEreignis, chatRepository, console,
       bestaetigungRepository,
+      // 04.09.2026, ronde 7 — `dupB` a gagné DEUX dépendances de plus et il est
+      // devenu ASYNC : la confirmation `frage()` réclamée par l'audit chat
+      // (« la porte RENOMME des fils entiers et son déclencheur n'avait PAS de
+      // confirmation, contrairement à delB ») et la garde `nurLesen`. Sans
+      // elles, la source de production levait « nurLesen is not defined » et
+      // les cinq cas de ce describe étaient rouges : le banc mesurait un code
+      // qu'il ne pouvait plus exécuter. On injecte donc le CAS OÙ L'ON
+      // CONFIRME — c'est celui que les assertions d'en dessous décrivent ; le
+      // refus a son propre cas, juste après.
+      nurLesen: false,
+      frage: async () => true,
       tuerFuerName: tuer,
       tt: (x) => x,
       toast: (msg, art) => toasts.push({ msg, art }),
@@ -259,9 +270,9 @@ describe("R08 rejoue · dupB, EXECUTE avec la vraie porte", () => {
     expect(sperrText(u.gruende, (x) => x, dateLabel)).toContain("Krank");
   });
 
-  it("SAIN — le clone n'emporte pas le nom que la porte refuse", () => {
+  it("SAIN — le clone n'emporte pas le nom que la porte refuse", async () => {
     const b = bank(tuerAmTag);
-    b.dup(0);
+    await b.dup(0);
     expect(b.week.blocks, "le Kasten est bien duplique, juste apres sa source").toHaveLength(2);
     expect(namen(b.week.blocks[0]), "la source n'est PAS touchee")
       .toEqual([MA_GESPERRT, MA_OK]);
@@ -269,9 +280,9 @@ describe("R08 rejoue · dupB, EXECUTE avec la vraie porte", () => {
     expect(b.week.blocks[1].pers[0].perDay[2].funktion, "et le poste reste ouvert").toBe("100 SI");
   });
 
-  it("SAIN — l'ecarte est nomme, avec le motif de la porte", () => {
+  it("SAIN — l'ecarte est nomme, avec le motif de la porte", async () => {
     const b = bank(tuerAmTag);
-    b.dup(0);
+    await b.dup(0);
     const t = b.toasts.map((x) => x.msg).join(" | ");
     expect(t).toContain(MA_GESPERRT);
     expect(t).toContain("Krank");
@@ -279,7 +290,7 @@ describe("R08 rejoue · dupB, EXECUTE avec la vraie porte", () => {
 
   it("n158 SAIN — la duplication ecrit au Verlauf (A13)", async () => {
     const b = bank(tuerAmTag);
-    b.dup(0);
+    await b.dup(0);
     await spurenAbwarten();
     const ligne = (await verlaufListe("plan")).find((s) => s && s.aktion === "kasten_dupliziert");
     expect(ligne, "aucun acte sans trace").toBeTruthy();
@@ -303,7 +314,7 @@ describe("R08 rejoue · dupB, EXECUTE avec la vraie porte", () => {
     await bestaetigungRepository.antwort({ tag: b.week.tag, name: MA_OK,
       schichtKey: sKey(einsatzVorher), status: "bestaetigt", quelle: "app",
       snap: schnappschuss(einsatzVorher, b.week.monday) });
-    b.dup(0);
+    await b.dup(0);
     await magasinAbwarten();
     const d = await bestaetigungRepository.list(b.week.tag);
     const status = wochenStatus(b.week, d.conf, d.conf2);
@@ -331,7 +342,7 @@ describe("R08 rejoue · dupB, EXECUTE avec la vraie porte", () => {
     await bestaetigungRepository.antwort({ tag: b.week.tag, name: MA_OK,
       schichtKey: sKey(voisin), status: "bestaetigt", quelle: "app",
       snap: schnappschuss(voisin, b.week.monday) });
-    b.dup(0);                       // le clone s'insere en 1, le voisin passe en 2
+    await b.dup(0);                       // le clone s'insere en 1, le voisin passe en 2
     await magasinAbwarten();
     const d = await bestaetigungRepository.list(b.week.tag);
     const status = wochenStatus(b.week, d.conf, d.conf2);
@@ -354,7 +365,7 @@ describe("R08 rejoue · dupB, EXECUTE avec la vraie porte", () => {
     await bestaetigungRepository.antwort({ tag: b.week.tag, name: MA_OK,
       schichtKey: sKey(voisin), status: "bestaetigt", quelle: "app",
       snap: schnappschuss(voisin, b.week.monday) });
-    b.dup(0);
+    await b.dup(0);
     await magasinAbwarten();
     const ligne = (await verlaufListe("bestaetigung"))
       .find((s) => s && s.aktion === "bestaetigungen_verschoben");

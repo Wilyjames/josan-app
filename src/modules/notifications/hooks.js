@@ -40,6 +40,28 @@ export function useNotifications(who, { userId } = {}) {
       // REFINEMENT #11 — Handlungen inline exécutées depuis la cloche.
       ablehnen: async (id, grund) => { await notificationsRepository.ablehnen(who, id, grund); refresh(); },
       erinnern: async (id, stunden) => { await notificationsRepository.erinnern(who, id, stunden); refresh(); },
+      // ------------------------------------------------------------
+      //  04.09.2026 — R7 · LES QUATRE CHEMINS DE RETOUR DE LA CLOCHE.
+      //  Trois portes étaient nées la veille SANS aucun appelant d'écran
+      //  (garde G8, rouge : `statusKorrigieren`, `markUngelesen`,
+      //  `quittungZuruecknehmen`) — une porte que personne ne peut pousser
+      //  n'existe pas. Le hook est le chaînon manquant : l'écran ne connaît
+      //  pas `who`, il ne connaît que le geste.
+      // ------------------------------------------------------------
+      markUngelesen: async (id, grund) => {
+        await notificationsRepository.markUngelesen(who, id, { grund }); refresh();
+      },
+      quittungZuruecknehmen: async (id, grund) => {
+        await notificationsRepository.quittungZuruecknehmen(who, id, { grund }); refresh();
+      },
+      letzteLesemarkierungZuruecknehmen: async (grund) => {
+        const r = await notificationsRepository.letzteLesemarkierungZuruecknehmen(who, { grund });
+        refresh();
+        return r;
+      },
+      ablehnungGrundKorrigieren: async (id, neuerGrund, grund) => {
+        await notificationsRepository.ablehnungGrundKorrigieren(who, id, { neuerGrund, grund }); refresh();
+      },
     };
     // key résume `who` (art+id) — l'objet inline peut changer d'identité à chaque rendu.
     // eslint-disable-next-line react-hooks/exhaustive-deps

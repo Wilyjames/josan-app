@@ -51,7 +51,9 @@ const corps = (debut, fin) => {
 // un autre tick lui a ajoute un second parametre (la porte). On decoupe sur
 // le nom, pas sur la liste d arguments.
 const copyWeek = corps("const copyWeek=(srcI", "const loadFile=(f)=>{");
-const dupB = corps("const dupB=(bi)=>{", "const delB=async(bi)=>{");
+// 04.09.2026, ronde 7 — `dupB` est devenu ASYNC (confirmation `frage()` posée
+// avant la duplication) : l'ancre suit le code, elle ne le fige pas.
+const dupB = corps("const dupB=async(bi)=>{", "const delB=async(bi)=>{");
 
 // ------------------------------------------------------------
 //  LA TRANSFORMATION, REJOUEE VERBATIM.

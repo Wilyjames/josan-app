@@ -14,7 +14,7 @@
 import { useEffect, useState } from "react";
 import { tt } from "../i18n.js";
 import { C } from "../styles.js";
-import { ausstehendeSchreibungen, ausstandSenden, ausstandBeimStart, ausstandBestaetigen, aufSchreiben, modus } from "../lib/storage.js";
+import { ausstehendeSchreibungen, ausstandSenden, ausstandBeimStart, ausstandBestaetigen, ausstehendeFremdeKonten, aufSchreiben, modus } from "../lib/storage.js";
 
 export default function OfflineLeiste() {
   const [online, setOnline] = useState(
@@ -23,6 +23,23 @@ export default function OfflineLeiste() {
   // n°404-suite : ce qu'une session morte a refusé attend un OK explicite —
   // le bandeau le compte à part et le dit (K-0169 : la saisie repartait seule).
   const [wartend, setWartend] = useState(0);
+  // ============================================================
+  //  04.09.2026 — S86 · CE QUI EST GARÉ AU COMPTE D'UN AUTRE SE DIT.
+  //
+  //  MESURÉ (ronde 6) : `ausstehendeFremdeKonten` (storage.js:533) existe pour
+  //  DIRE, sans jamais envoyer — et ce bandeau, le seul écran de la file, ne
+  //  la lisait pas. Deux personnes partagent une tablette de chantier : la
+  //  première saisit hors ligne, la seconde ouvre sa session, et les saisies
+  //  de la première deviennent INVISIBLES. Elle a vu « nichts geht verloren »,
+  //  puis plus rien. C'est le pire des deux mondes : la donnée est là et
+  //  personne ne le sait.
+  //
+  //  ON NE LES ENVOIE PAS — jamais. Elles appartiennent à l'autre compte et
+  //  ne repartiront qu'à SA prochaine session (storage.js le tranche : « pour
+  //  le DIRE, sans jamais l'envoyer »). Le bandeau les compte, les nomme, et
+  //  s'arrête là : aucun bouton, parce qu'il n'y a aucun geste juste ici.
+  // ============================================================
+  const [fremd, setFremd] = useState([]);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -30,6 +47,9 @@ export default function OfflineLeiste() {
     const zaehlen = () => {
       setOffen(ausstehendeSchreibungen().length);   // des CLES, jamais des ecrans (n°429)
       setWartend(ausstehendeSchreibungen().filter((x) => x.wartetAufBestaetigung).length);
+      // Une lecture ratée ne doit pas faire disparaître le bandeau : on garde
+      // ce qu'on a déjà su, plutôt que d'annoncer « rien » par ignorance.
+      try { setFremd(ausstehendeFremdeKonten()); } catch { /* file illisible */ }
     };
     zaehlen();
     // n°166 — la file de la session PRÉCÉDENTE. `online` est un événement de
@@ -55,7 +75,9 @@ export default function OfflineLeiste() {
   }, []);
 
   if (modus() !== "team") return null;
-  if (online && !offen) return null;          // rien à dire : on se tait
+  // S86 : « rien à dire » inclut désormais la file d'un AUTRE compte — sinon
+  // le bandeau se taisait précisément dans le cas qu'il vient d'apprendre.
+  if (online && !offen && !fremd.length) return null;
 
   const senden = async () => {
     setBusy(true);
@@ -90,6 +112,12 @@ export default function OfflineLeiste() {
         <span className="off-wartend">
           <b>{wartend} {wartend === 1 ? tt("wartet auf dein OK") : tt("warten auf dein OK")}</b> {tt("(die Sitzung war abgelaufen, als du sie eingegeben hast)")}
         </span>}
+      {fremd.map((f) => (
+        <span key={f.konto} className="off-fremd">
+          <b>{f.anzahl}</b> {f.anzahl === 1
+            ? tt("Eintrag ist auf einem anderen Konto geparkt")
+            : tt("Einträge sind auf einem anderen Konto geparkt")} — {tt("sie gehen erst mit dessen nächster Anmeldung raus.")}
+        </span>))}
       {online && wartend > 0 &&
         <button className="off-btn" disabled={busy} onClick={bestaetigen}>
           {busy ? tt("Wird gesendet …") : tt("Prüfen & senden")}</button>}

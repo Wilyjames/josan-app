@@ -271,7 +271,11 @@ describe("A10 · R08 — orphelins et cascades : ce que la suppression emporte, 
   });
 
   it("REJEU DU 03.09 — la reparation est BRANCHEE dans dupB, a cote de celle des fils de chat (les deux cotes)", () => {
-    const a = APP.indexOf("const dupB=(bi)=>{");
+    // 04.09.2026, ronde 7 — `dupB` est devenu ASYNC (App.jsx : la confirmation
+    // `frage()` posée avant la duplication, réclamée par l'audit chat). Le
+    // banc suit l'ancre, il ne la fige pas : l'assertion mesurée en dessous ne
+    // bouge pas d'un mot.
+    const a = APP.indexOf("const dupB=async(bi)=>{");
     expect(a, "dupB doit exister").toBeGreaterThan(-1);
     const corps = APP.slice(a, APP.indexOf("const delB=async(bi)=>{", a));
     expect(corps).toContain("chatRepository.bloeckeVerschieben(week.tag,bi+1)");

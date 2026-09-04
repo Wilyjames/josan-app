@@ -195,6 +195,132 @@ const kv = {
     return zuordnungen[kostenId] || { status: "vorschlag" };
   },
 
+  /** 04.09.2026, ronde 7 — LA REPRISE EN MASSE (ronde-6-offen, rang 1 de ce
+   *  territoire : « N décisions d'un coup, N clics pour revenir »). L'écran
+   *  sait accepter TOUS les Vorschläge d'un geste (`alleAnnehmen`) ; défaire
+   *  ce geste demandait de rouvrir chaque carte une par une. Une asymétrie de
+   *  ce genre n'est pas une gêne : c'est ce qui fait qu'on ne revient pas.
+   *
+   *  Les règles de la maison tiennent, une par une, POUR CHAQUE POSITION :
+   *   · le rôle est demandé UNE fois (le geste est un geste) ;
+   *   · le mois clos refuse position par position — les bloquées sont
+   *     NOMMÉES dans le retour (`gesperrt`), jamais avalées en silence ;
+   *   · le MOTIF est obligatoire : défaire N décisions d'argent est une
+   *     décision, pas un rattrapage ;
+   *   · chaque position garde sa PROPRE ligne de Verlauf (vorher/nachher),
+   *     parce que c'est ligne par ligne qu'on relit une rentabilité — plus
+   *     une ligne de récapitulatif qui dit le geste d'ensemble et son motif. */
+  async zuordnungenZuruecksetzen({ kostenIds, akteur, drole, grund, daten = {} }) {
+    rollenWache(drole);
+    if (!clean(grund))
+      throw new Error("Zurücksetzen braucht einen Grund — er bleibt im Verlauf.");
+    const ids = [...new Set((kostenIds || []).map((x) => clean(String(x))).filter(Boolean))];
+    if (!ids.length) throw new Error("Keine Zuordnung ausgewählt.");
+    const S = norm(await sGet(STATISTIK_KEY, null));
+    const zuordnungen = { ...S.zuordnungen };
+    const zustand = (z) => (z ? z.status + (z.baustelle ? " → " + z.baustelle : "") : "vorschlag");
+    const zurueck = []; const gesperrt = []; const offen = [];
+    for (const id of ids) {
+      const alt = zuordnungen[id] || null;
+      // Rien à défaire : la position était déjà dans la file. On ne fabrique
+      // pas une ligne de journal pour un geste qui n'a rien bougé.
+      if (!alt) { offen.push(id); continue; }
+      // Le mois du COÛT — celui que le Monatsabschluss protège. La date vient
+      // de l'écran (il l'a sous les yeux) ; sans elle, la question ne se pose
+      // pas, comme partout ailleurs dans ce fichier.
+      try { await monatsWache(daten[id] || null); }
+      catch (e) { gesperrt.push({ kostenId: id, grund: String(e.message || e) }); continue; }
+      delete zuordnungen[id];
+      zurueck.push({ kostenId: id, vorher: zustand(alt) });
+    }
+    if (zurueck.length) await sSet(STATISTIK_KEY, { ...S, zuordnungen });
+    for (const z of zurueck) {
+      await logEreignis({ domaene: "statistik", aktion: "kosten_zuordnung", akteur,
+        ref: z.kostenId, grund: clean(grund), vorher: z.vorher, nachher: "vorschlag",
+        details: { kostenId: z.kostenId, status: "vorschlag", baustelle: null, massenaktion: true } });
+    }
+    // Le geste d'ensemble a sa propre ligne : sans elle, N lignes identiques
+    // ne diraient pas qu'elles ont été posées d'un seul clic, ni combien de
+    // positions le mois clos a retenues.
+    await logEreignis({ domaene: "statistik", aktion: "kosten_zuordnungen_zurueckgesetzt", akteur,
+      grund: clean(grund), vorher: (zurueck.length + gesperrt.length) + " entschieden",
+      nachher: zurueck.length + " zurückgesetzt"
+        + (gesperrt.length ? " · " + gesperrt.length + " gesperrt (Monat abgeschlossen)" : ""),
+      details: { zurueck: zurueck.map((z) => z.kostenId), gesperrt: gesperrt.map((g) => g.kostenId),
+        ohneEntscheidung: offen } });
+    try { queryClient.invalidateQueries({ queryKey: ["statistik"] }); } catch { /* hors React */ }
+    // La cloche part au bureau qui tient la rentabilité : N chantiers viennent
+    // de perdre leur imputation, et on lui dit pourquoi.
+    if (zurueck.length) {
+      try {
+        const { notificationsRepository } = await import("../notifications/repository.js");
+        await notificationsRepository.sende({
+          an: "dispo:statistiker", typ: "statistik_zuordnungen_zurueck", prioritaet: "info",
+          titel: "Zuordnungen zurückgesetzt",
+          text: `${zurueck.length} × — ${clean(grund)}`,
+          ziel: { view: "statzuord" },
+        });
+      } catch (e) { console.warn("[statistik] notification", e); }
+    }
+    return { zurueck, gesperrt, ohneEntscheidung: offen };
+  },
+
+  // ---------- Rechnungen — le Leistungszeitraum (Wortlaut 18.07) ----------
+  /** 04.09.2026, ronde 7 (ronde-6-offen, rang 3) — LE GESTE QUI REDISTRIBUAIT
+   *  L'ERLÖS SANS RIEN DIRE. Accepter ou changer le Leistungszeitraum d'une
+   *  facture déplace son montant d'un jeu de Baustellen à un autre
+   *  (`lib/geld.js:216`, `F.regZeit[r.nr]`) : c'est de l'argent qui change de
+   *  chantier. L'écran écrivait cela dans `state:finanzen` — magasin de la
+   *  coquille, pas de ce module — et ne posait AUCUN `logEreignis`. Personne
+   *  ne pouvait dire le lendemain qui avait re-daté quoi.
+   *
+   *  Cette porte ne DÉTIENT pas la donnée (elle appartient à `state:finanzen`,
+   *  écrit par l'écran) : elle en est la GARDE et le JOURNAL. Elle pose les
+   *  trois questions de la maison — le droit, le mois clos des DEUX bornes,
+   *  et le motif quand on défait une période déjà acceptée — et elle rend
+   *  l'entrée à écrire. L'écran l'écrit ; si la porte refuse, il n'écrit rien. */
+  async rechnungZeitraumSetzen({ nr, von, bis, akteur, drole, grund, vorher = null, akzeptiert = true }) {
+    rollenWache(drole);
+    if (!clean(nr)) throw new Error("Rechnungsnummer fehlt");
+    // Les DEUX bornes : re-dater une facture DANS un mois clos y ferait entrer
+    // de l'Erlös après la paie, re-dater HORS d'un mois clos l'en sortirait.
+    await monatsWache(von); await monatsWache(bis);
+    if (vorher && vorher.akzeptiert && !clean(grund))
+      throw new Error("Einen übernommenen Leistungszeitraum zu ändern braucht einen Grund — er bleibt im Verlauf.");
+    const zeit = (z) => (z && (z.von || z.bis) ? `${z.von || "—"} – ${z.bis || "—"}` : "—");
+    const neu = { von: clean(von) || null, bis: clean(bis) || null, akzeptiert: !!akzeptiert };
+    await logEreignis({ domaene: "statistik", aktion: "rechnung_zeitraum_gesetzt", akteur,
+      ref: clean(nr), grund: clean(grund) || null,
+      vorher: vorher ? zeit(vorher) : null, nachher: zeit(neu),
+      details: { nr: clean(nr), von: neu.von, bis: neu.bis, korrektur: !!(vorher && vorher.akzeptiert) } });
+    return neu;
+  },
+
+  /** Le retour : la période revient au VORSCHLAG automatique. Motif
+   *  obligatoire — c'est une décision qu'on défait, et l'Erlös rebouge. */
+  async rechnungZeitraumZuruecksetzen({ nr, akteur, drole, grund, vorher = null }) {
+    rollenWache(drole);
+    if (!clean(nr)) throw new Error("Rechnungsnummer fehlt");
+    if (!clean(grund))
+      throw new Error("Zurücksetzen braucht einen Grund — er bleibt im Verlauf.");
+    if (vorher) { await monatsWache(vorher.von); await monatsWache(vorher.bis); }
+    const zeit = (z) => (z && (z.von || z.bis) ? `${z.von || "—"} – ${z.bis || "—"}` : "—");
+    await logEreignis({ domaene: "statistik", aktion: "rechnung_zeitraum_zurueckgesetzt", akteur,
+      ref: clean(nr), grund: clean(grund),
+      vorher: zeit(vorher), nachher: "Vorschlag (auto)",
+      details: { nr: clean(nr) } });
+    try {
+      const { notificationsRepository } = await import("../notifications/repository.js");
+      await notificationsRepository.sende({
+        an: "dispo:statistiker", typ: "statistik_zeitraum_zurueck", prioritaet: "info",
+        titel: "Leistungszeitraum zurückgesetzt",
+        text: `${clean(nr)} · ${zeit(vorher)} — ${clean(grund)}`,
+        ziel: { view: "rentab" },
+      });
+    } catch (e) { console.warn("[statistik] notification", e); }
+    return { nr: clean(nr) };
+  },
+
   // ---------- Kosten propres du Statistiker (flexible, catégories libres) ----------
   async eigeneKostenSpeichern(k) {
     rollenWache(k && k.drole);
@@ -374,6 +500,22 @@ async function rpc(fn, args) {
     if (error) throw new Error(error.message);
   } catch (e) { console.error("[statistik] rpc " + fn, e); }
 }
+/** 04.09.2026, ronde 7 — LE MÊME APPEL, MAIS QUI DIT S'IL A PORTÉ.
+ *  `rpc()` avale l'échec dans un `console.error` : c'est tenable pour un
+ *  miroir best-effort, ce ne l'est plus quand l'écran doit DIRE à l'homme que
+ *  le serveur n'a pas suivi. `kosten_zuordnung_zuruecksetzen` est écrite
+ *  (supabase/migrations/20260904120000_r7_…sql) mais son APPLICATION appartient
+ *  à Wilfrid : tant qu'elle n'est pas passée, Postgres répond « function does
+ *  not exist » — et c'est exactement ce repli-là qu'il faut montrer, pas
+ *  taire. Retour : `true` si le serveur a suivi, `false` sinon. */
+async function rpcVersuch(fn, args) {
+  try {
+    const supabase = await sb();
+    const { error } = await supabase.rpc(fn, args);
+    if (error) throw new Error(error.message);
+    return true;
+  } catch (e) { console.error("[statistik] rpc " + fn, e); return false; }
+}
 async function tUpsert(table, row, konflikt = "source_key") {
   try {
     const supabase = await sb();
@@ -457,16 +599,28 @@ const _statistikRepositoryRoh = {
       // appeler — mais se taire serait la même fracture par l'autre bout. On le
       // dit, plutôt que de laisser croire que les deux côtés sont d'accord.
       else if (args.status === "vorschlag") {
-        console.warn("[statistik] Zurücksetzen auf Vorschlag: keine Server-RPC — KV und Server "
-          + "laufen für " + args.kostenId + " auseinander");
         // 04.09.2026 — LE `Zurücksetzen` MENTAIT À L'ÉCRAN (audit §6.6 :
         // « Réserve : `Zurücksetzen` n'a aucune RPC serveur — un console.warn »).
         // Sous `dualSchreiben`, le bouton disait « Zuordnung gespeichert » et le
         // serveur gardait la décision défaite. La console n'est pas un écran.
-        // Tant que `kosten_zuordnung_zuruecksetzen(p_zuordnung,
-        // p_client_request_id)` n'existe pas côté SQL (migrations = interdit ici),
-        // la porte REND le fait, et l'écran le dit à l'homme.
-        return { ...r, serverOffen: true };
+        // La ronde 6 a fait dire le désaccord à la porte (`serverOffen`) ; la
+        // ronde 7 ÉCRIT la RPC qui manquait
+        // (supabase/migrations/20260904120000_r7_kosten_zuordnung_zuruecksetzen.sql).
+        //
+        // REPLI EXPLICITE : appliquer une migration n'est pas de cette main —
+        // c'est Wilfrid qui l'applique. Tant qu'elle n'est pas passée, l'appel
+        // échoue (« function does not exist ») et la porte RETOMBE sur ce
+        // qu'elle disait avant : `serverOffen: true`, et l'écran l'annonce.
+        // Le jour où la migration est appliquée, la même ligne de code cesse
+        // d'alerter, sans qu'on y revienne.
+        const serverOk = await rpcVersuch("kosten_zuordnung_zuruecksetzen",
+          { p_zuordnung: args.kostenId, p_client_request_id: uid() });
+        if (!serverOk) {
+          console.warn("[statistik] Zurücksetzen auf Vorschlag: Server-RPC nicht angekommen "
+            + "(Migration r7 noch nicht angewendet?) — KV und Server laufen für "
+            + args.kostenId + " auseinander");
+          return { ...r, serverOffen: true };
+        }
       }
     }
     return r;
@@ -482,6 +636,26 @@ const _statistikRepositoryRoh = {
       });
     return neu;
   },
+
+  /** La reprise EN MASSE. Le KV d'abord (il est le modèle de lecture), puis
+   *  le serveur position par position — et ce que le serveur n'a pas suivi
+   *  remonte NOMMÉ dans `serverOffen`, jamais dans une console. */
+  async zuordnungenZuruecksetzen(args) {
+    const r = await kv.zuordnungenZuruecksetzen(args);
+    if (dualSchreiben() && r.zurueck.length) {
+      const offen = [];
+      for (const z of r.zurueck) {
+        const ok = await rpcVersuch("kosten_zuordnung_zuruecksetzen",
+          { p_zuordnung: z.kostenId, p_client_request_id: uid() });
+        if (!ok) offen.push(z.kostenId);
+      }
+      if (offen.length) return { ...r, serverOffen: offen };
+    }
+    return r;
+  },
+
+  async rechnungZeitraumSetzen(args) { return kv.rechnungZeitraumSetzen(args); },
+  async rechnungZeitraumZuruecksetzen(args) { return kv.rechnungZeitraumZuruecksetzen(args); },
 
   async eigeneKostenLoeschen(id, akteur, opt) { return kv.eigeneKostenLoeschen(id, akteur, opt); },
   async eigeneKostenWiederherstellen(args) { return kv.eigeneKostenWiederherstellen(args); },

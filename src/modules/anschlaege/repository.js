@@ -74,6 +74,93 @@ const _anschlaegeRepositoryRoh = {
     return { store: neu, anschlag: a };
   },
 
+  // ------------------------------------------------------------
+  //  04.09.2026 — R7 · L'AUSHANG SE CORRIGE, ET SES SIGNATURES RESTENT.
+  //
+  //  (audit ENTSCHEIDUNGEN-OHNE-RUECKWEG l.246 : « le champ saisi non
+  //  corrigeable le plus net du dépôt » ; l.249 ; SZENARIEN S72 / l.112.)
+  //  Une faute de date dans « Betriebsversammlung am Freitag » n'avait qu'un
+  //  seul remède : supprimer et republier. Or supprimer laisse les signatures
+  //  ORPHELINES (doctrine du 02.09, l.85-101 ci-dessous : elles datent un
+  //  fait, elles survivent à l'annonce) et republier redemande la
+  //  Lesebestätigung à toute la maison. Le prix d'une virgule était donc :
+  //  soixante-neuf accusés de lecture à refaire.
+  //
+  //  CE QUE CETTE PORTE GARDE : l'id, donc les signatures — `state:anschlag_
+  //  lesungen` n'est pas touché d'un octet. CE QU'ELLE POSE : `geaendertAm`,
+  //  `geaendertVon`, `geaendertGrund`, pour que personne ne croie avoir signé
+  //  le texte d'après. CE QU'ELLE DIT : `vorher` → `nachher` sur le titre, et
+  //  `signaturenBehalten: true` dans les détails — le lecteur du journal doit
+  //  pouvoir décider lui-même si les accusés valent encore.
+  //
+  //  Le motif est PFLICHT : modifier un avis déjà signé par des gens, c'est
+  //  changer ce qu'ils ont signé.
+  // ------------------------------------------------------------
+  async aendern({ id, titel, text, zielgruppe, gueltigBis, von, vonRolle, grund }) {
+    if (!id) throw new Error("Anschlag fehlt");
+    if (!clean(grund)) throw new Error("Ohne Begründung ist keine Änderung möglich");
+    const store = await sGet(ANSCHLAEGE_KEY, { items: [] });
+    const alte = (store && store.items) || [];
+    const alt = alte.find((a) => a && a.id === id) || null;
+    if (!alt) throw new Error("Anschlag nicht gefunden");
+    if (!clean(titel) && !clean(text)) throw new Error("Bitte Titel oder Text eingeben");
+    const neu = {
+      ...alt,
+      titel: titel === undefined ? alt.titel : clean(titel) || alt.titel,
+      text: text === undefined ? alt.text : text,
+      zielgruppe: zielgruppe === undefined ? alt.zielgruppe : zielgruppe,
+      gueltigBis: gueltigBis === undefined ? alt.gueltigBis : (gueltigBis || null),
+      geaendertAm: new Date().toISOString(),
+      geaendertVon: von || null,
+      geaendertGrund: clean(grund),
+    };
+    const items = alte.map((a) => (a && a.id === id ? neu : a));
+    await sSet(ANSCHLAEGE_KEY, { ...store, items });
+    const les = await sGet(LESUNGEN_KEY, {});
+    const unterschriften = Object.keys((les && les[id]) || {}).length;
+    await logEreignis({
+      domaene: "anschlaege", aktion: "anschlag_geaendert", akteur: von || null,
+      rolle: vonRolle || null, ref: id, grund: clean(grund),
+      vorher: alt.titel || null, nachher: neu.titel || null,
+      details: { unterschriften, signaturenBehalten: true,
+        zielgruppeVorher: alt.zielgruppe, zielgruppeNachher: neu.zielgruppe,
+        gueltigBisVorher: alt.gueltigBis || null, gueltigBisNachher: neu.gueltigBis || null,
+        textGeaendert: (alt.text || "") !== (neu.text || "") },
+    });
+    invalidate();
+    return { store: { ...store, items }, anschlag: neu, unterschriften };
+  },
+
+  //  04.09.2026 — R7 · UNE SIGNATURE POSÉE PAR ERREUR SE RETIRE.
+  //  (audit l.249 : « `alsGelesen` est idempotent et n'a AUCUN inverse » ;
+  //  SZENARIEN l.112.) « gelesen und verstanden » est une SIGNATURE — c'est
+  //  précisément pour cela qu'elle ne doit pas rester quand elle est fausse :
+  //  un doigt qui glisse sur un téléphone valait, jusqu'ici, la preuve qu'un
+  //  homme avait lu l'obligation de port des EPI. La preuve fausse est pire
+  //  que l'absence de preuve.
+  //  Elle ne disparaît pas en silence : la ligne de Verlauf garde QUI l'avait
+  //  posée, QUAND, et pourquoi elle a été retirée. Ce que le sidecar perd,
+  //  le journal le tient.
+  async lesungZuruecknehmen({ id, leserId, grund, von, vonRolle }) {
+    if (!id || !leserId) throw new Error("Anschlag oder Leser fehlt");
+    if (!clean(grund)) throw new Error("Ohne Begründung ist keine Änderung möglich");
+    const les = await sGet(LESUNGEN_KEY, {});
+    const fuer = (les && les[id]) || {};
+    const wann = fuer[leserId] || null;
+    if (!wann) throw new Error("Für diesen Leser ist keine Lesebestätigung vorhanden");
+    const rest = { ...fuer };
+    delete rest[leserId];
+    await sSet(LESUNGEN_KEY, { ...(les || {}), [id]: rest });
+    await logEreignis({
+      domaene: "anschlaege", aktion: "lesung_zurueckgenommen", akteur: von || null,
+      rolle: vonRolle || null, ref: id, grund: clean(grund),
+      vorher: wann, nachher: null,
+      details: { leserId, verbleibendeUnterschriften: Object.keys(rest).length },
+    });
+    invalidate();
+    return { ok: true, wann };
+  },
+
   /** Retirer une annonce du Brett — ses signatures RESTENT (voir ci-dessous). */
   async loeschen({ id, von, vonRolle }) {
     if (!id) return;

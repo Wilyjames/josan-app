@@ -1,0 +1,73 @@
+{
+  "titre": "K-1867 · le flottement de anmeldung.handy.hell — les deux PNG diffuses, la cause nommee, la reparation posee, CINQ laufs identiques",
+  "am": "2026-09-04T02:25:00+02:00",
+  "couloir": "constructeur « instruments », ronde 7",
+  "revier": "OEIL",
+  "moteur": "STOP (aucun lancement du moteur V10)",
+  "ce_que_ce_fichier_n_est_pas": "une cloture. K-1867 se clot par la session, pas par le couloir qui le mesure. Ce fichier est la PIECE : la mesure, la cause et les cinq laufs.",
+
+  "1_les_deux_captures_gardees_cote_a_cote": {
+    "pourquoi_il_a_fallu_les_garder": "OEIL-FLOTTEMENT-HANDY-2026-09-03.json le disait deja : « les deux images ne sont plus comparables : ~/JosanV10/aktuell/anmeldung.handy.hell.png est ecrase a chaque lauf ». Sans deux fichiers, aucun diff n'existe.",
+    "d_ou_elles_viennent": "le CONTROLE FINAL du correcteur d'instrument du matin (C:\\Users\\wilfr\\JosanV10\\correcteur-oeil-04-09\\controle-final\\laufs.json, cinq laufs du 04.09 01:03:41 au 01:04:33 sur le dist de 00:54:14) : handy a rendu 1b0c8ff1d77abbef aux laufs 1, 3, 4, 5 et b3a13a33ae8aebd3 au lauf 2. Les deux PNG ont survecu parce que ce couloir-la les nommait par leur empreinte.",
+    "copiees_au_depot": [
+      "docs/AUTOPILOT/V10/BILDER/2026-09-04/oeil-k1867-handy-1b0c8ff1d77abbef.png",
+      "docs/AUTOPILOT/V10/BILDER/2026-09-04/oeil-k1867-handy-b3a13a33ae8aebd3.png"
+    ],
+    "etat_declare_aux_deux_laufs": "IDENTIQUE et irreprochable : gel_derive false, cellules_non_gelees 0, L1..L6 toutes vertes. C'est ce qui rendait le defaut invisible."
+  },
+
+  "2_le_diff_pixel_a_pixel": {
+    "instrument": "scripts/v10/oeil/pixel-diff.mjs (neuf ce jour — le meme geste avait deja ete fait A LA MAIN deux fois, le 03.09 pour K-1755 et le 04.09 au matin pour la tablette, et les deux fois le chiffre est mort avec le couloir)",
+    "commande": "node scripts/v10/oeil/pixel-diff.mjs docs/AUTOPILOT/V10/BILDER/2026-09-04/oeil-k1867-handy-1b0c8ff1d77abbef.png docs/AUTOPILOT/V10/BILDER/2026-09-04/oeil-k1867-handy-b3a13a33ae8aebd3.png",
+    "mesure": {
+      "breite": 375,
+      "hoehe": 812,
+      "total": 304500,
+      "differents": 241853,
+      "prozent": 79.43,
+      "boite": { "x0": 0, "y0": 0, "x1": 374, "y1": 811, "breite": 375, "hoehe": 812 },
+      "plein_cadre": true,
+      "zeilen": 812,
+      "spalten": 375,
+      "delta_max": 81,
+      "delta_moyen": 5.38
+    },
+    "ce_que_ces_chiffres_ecartent": "un antialiasing (localise, quelques pixels), une police (quelques lignes), un changement de DOM (les listes L6 etaient deja mesurees identiques le 03.09). 812 lignes sur 812 et 375 colonnes sur 375 touchees, avec un delta max de 81 seulement : c'est UNE AUTRE SURFACE DE FOND vue a travers les memes voiles semi-transparents — la meme signature, au chiffre pres, que le flottement de anmeldung.tablette.hell du matin (93,13 %, delta max 93, moyen 8,62).",
+    "rejouable": "oui — les deux PNG sont au depot et le banc rejoue exactement ces chiffres (src/__tests__/agenten-fix-instrument-k1907-k1867-2026-09-04.test.js)."
+  },
+
+  "3_la_cause_nommee": {
+    "ou": "scripts/v10/oeil/oeil.mjs, le gel — `attendreFrameZero` / le journal `window.__oeilFrames`.",
+    "quoi": "la preuve « l'image zero est PEINTE » acceptait une image d'AVANT le geste qu'elle devait prouver. Le journal des presentations etait arme avant les seeks et n'etait jamais vide : la video de l'Anmeldung est en autoplay, une premiere image lui est presentee des le chargement, et sa mediaTime vaut ~0 (le film vient de commencer). `attendreFrameZero` lisait CETTE entree-la et rendait `true` immediatement, sans attendre la presentation demandee par le seek de retour.",
+    "consequence_mesuree": "quand le compositeur avait deja pousse l'image zero, l'obturateur photographiait la frame (1b0c8ff1d77abbef) ; quand il ne l'avait pas encore fait, il photographiait le POSTER (/rail-bg.jpg, une image fixe tres proche du premier plan du film) — d'ou un ecart PLEIN CADRE de FAIBLE amplitude (delta max 81), et non un aplat.",
+    "pourquoi_la_reparation_du_matin_n_avait_pas_suffi": "elle a ajoute l'aller-retour de seek et la lecture rVFC — les deux bonnes moitiés — mais elle n'a pas date la preuve. Elle a reduit le flottement de la tablette (12/13) sans le supprimer sur handy (4/5)."
+  },
+
+  "4_la_reparation_posee_dans_l_instrument": {
+    "fichier": "scripts/v10/oeil/oeil.mjs",
+    "geste": "le journal des presentations se VIDE juste avant le seek de retour (`neueGeneration(i)`), et la preuve n'accepte plus qu'une image POSTERIEURE a ce vidage (`attendreFrameZero(i, 3000, abGen)`). Un compteur de generation porte l'anteriorite, jamais une horloge : deux presentations peuvent tomber dans la meme milliseconde.",
+    "ce_qui_n_a_PAS_ete_fait_et_pourquoi": "aucun masque de la zone video, aucun aplat pose sur le fond. Un masque aurait rendu MESURABLE (L6) du texte que la maison tient aujourd'hui pour non mesurable sur video, aurait deplace les trois empreintes de reference et force une re-approbation — un blast radius sans rapport avec le defaut. La reparation la plus petite qui ferme le defaut est celle qui date la preuve.",
+    "degenerescence_gardee": "video sans duree et deja a zero : aucun seek n'a lieu, aucune presentation neuve ne viendra d'une video en pause — on garde alors l'ancien jugement (abGen 0) au lieu de transformer un manque de geste en TROU permanent."
+  },
+
+  "5_cinq_laufs_consecutifs": {
+    "commande": "node scripts/v10/oeil/oeil.mjs --serveur (cinq fois de suite, jamais une lecture)",
+    "dist": "inchange pendant les cinq laufs (dist/index.html, mtime 2026-09-04T02:54 local)",
+    "referentiel_lu": "docs/AUTOPILOT/V10/OEIL-MANIFEST.json, approuve le 2026-09-04T01:03:39.491Z (handy 1b0c8ff1d77abbef) — AUCUNE re-approbation n'a ete faite ni n'a ete necessaire",
+    "resultat": [
+      { "n": 1, "code": 0, "verdict": "VERT", "handy": "1b0c8ff1d77abbef", "tablette": "88c92bc75e6e1efa", "arbeitsplatz": "f461ccc631556c4c", "pixels": "IDENTIQUES" },
+      { "n": 2, "code": 0, "verdict": "VERT", "handy": "1b0c8ff1d77abbef", "tablette": "88c92bc75e6e1efa", "arbeitsplatz": "f461ccc631556c4c", "pixels": "IDENTIQUES" },
+      { "n": 3, "code": 0, "verdict": "VERT", "handy": "1b0c8ff1d77abbef", "tablette": "88c92bc75e6e1efa", "arbeitsplatz": "f461ccc631556c4c", "pixels": "IDENTIQUES" },
+      { "n": 4, "code": 0, "verdict": "VERT", "handy": "1b0c8ff1d77abbef", "tablette": "88c92bc75e6e1efa", "arbeitsplatz": "f461ccc631556c4c", "pixels": "IDENTIQUES" },
+      { "n": 5, "code": 0, "verdict": "VERT", "handy": "1b0c8ff1d77abbef", "tablette": "88c92bc75e6e1efa", "arbeitsplatz": "f461ccc631556c4c", "pixels": "IDENTIQUES" }
+    ],
+    "empreintes_handy_distinctes": ["1b0c8ff1d77abbef"],
+    "controle_croise": "le PNG de chaque lauf a ete copie et re-hashe hors de l'Oeil (sha256 des octets, 16 premiers) : 1b0c8ff1d77abbef aux cinq. L'empreinte du rapport n'est pas crue sur parole.",
+    "ce_que_cela_change_pour_K-1857": "la re-approbation du 04.09 01:03 tient : le referentiel grave 1b0c8ff1d77abbef et l'instrument rend maintenant cette valeur-la de facon reproductible. La Porte ne redeviendra plus ROUGE sur handy sans qu'un code ait bouge."
+  },
+
+  "6_ce_que_cette_piece_ne_prouve_pas": "que le flottement ne peut plus JAMAIS revenir. Cinq laufs verts contre un defaut qui tombait 1 fois sur 5 sont une preuve forte, pas une demonstration. La garde qui le rattraperait est deja en place : si l'image zero n'arrive pas dans les 3 s qui suivent le seek, la cellule devient un TROU (GEL_IMPOSSIBLE) et JAMAIS un ECART — un instrument qui n'est pas sur de son image n'accuse pas l'app (K-1755).",
+
+  "ecluse_chrome": "PAS prise par ce couloir : oeil.mjs la prend LUI-MEME (nimmWennFrei('CHROME', `oeil-${pid}`) dans jouer(), rendue dans son finally). La prendre au-dessus l'aurait affame. Aucun serveur laisse ouvert : vite preview est lance et tue par l'instrument a chaque lauf, sur 4173 (jamais 4190, K-1789).",
+  "bancs": ["src/__tests__/agenten-fix-instrument-k1907-k1867-2026-09-04.test.js — 19 verts"]
+}

@@ -863,6 +863,117 @@ const kv = {
     }));
     return entschieden;
   },
+
+  /** ============================================================
+   *  04.09.2026, constructeur R7 — LA SEULE PORTE QUI DÉCHARGE UN HOMME
+   *  N'AVAIT PAS DE RETOUR (ronde-6-offen n°7, DIGNITÉ) :
+   *
+   *    « rueckgabeNeuEntscheiden({id, status, grund, wer}) : la Rückgabe
+   *      akzeptiert/abgelehnt (repository.js:731) est la seule porte qui
+   *      DECHARGE un homme du materiel qu il porte, et l onglet Prufung ne
+   *      liste que `pruefung` (MaterialVerfolgung.jsx:77) — un refus errone
+   *      laisse un homme debiteur. »
+   *
+   *  Un refus posé par erreur écrivait « toujours chez lui » — pour
+   *  toujours : la carte quittait l'onglet Prüfung (qui ne lit que
+   *  `status === "pruefung"`) et aucun écran ne la rouvrait. L'homme
+   *  restait comptable d'un matériel qu'il avait rendu, photo à l'appui.
+   *
+   *  LE RETOUR NE RÉÉCRIT PAS L'HISTOIRE. La Rückgabe garde sa première
+   *  décision (`ersteEntscheidung`, `ersterPruefer`), et l'`audit` garde
+   *  les DEUX lignes. Ce qui change, c'est le STOCK :
+   *   · akzeptiert → abgelehnt : le mouvement de retour est retiré (le
+   *     matériel n'est jamais rentré) — et REFUSÉ s'il a bougé depuis,
+   *     comme `fehlschlagAufheben` refuse plutôt que de fabriquer du stock ;
+   *   · abgelehnt → akzeptiert : le retour est booké maintenant, sous les
+   *     mêmes verrous anti-double-retour que la première décision.
+   *
+   *  Motif Pflicht (§ règle du 04.09), Verlauf avant → après, cloche au
+   *  Mitarbeiter dont la charge change.
+   *  ============================================================ */
+  async rueckgabeNeuEntscheiden({ id, status, wer, grund }) {
+    if (status !== "akzeptiert" && status !== "abgelehnt") throw new Error("Ungültige Entscheidung");
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    const alt = S.rueckgaben.find((r) => r.id === id);
+    if (!alt) throw new Error("Rückgabe nicht gefunden");
+    // Une Rückgabe ENCORE en Prüfung se DÉCIDE (`rueckgabeEntscheiden`), elle
+    // ne se corrige pas : il n'y a pas de décision à démentir. Le message est
+    // celui que cette même porte donne déjà à une décision impossible — une
+    // phrase de plus serait une phrase de plus à traduire en cinq langues
+    // (banc agenten-axe-r11-a8, « la dette des motifs de refus ne grandit pas »).
+    if (alt.status === "pruefung") throw new Error("Ungültige Entscheidung");
+    if (alt.status === status) return alt; // idempotent — pas de trace pour un non-geste
+    // Le motif est Pflicht — même phrase, même autorité que `fehlschlagAufheben`.
+    if (!clean(grund)) throw new Error("Der Grund der Aufhebung ist Pflicht");
+    const ts = new Date().toISOString();
+    const pruefer = clean(wer) || null;
+    const artikel = S.inventar.find((a) => a.id === alt.artikelId);
+    let bewegungen;
+    let bewegungId;
+    if (status === "abgelehnt") {
+      // Le retour booké redevient un non-événement : on le retire — mais
+      // seulement s'il est encore là ET intact.
+      const rueck = S.bewegungen.find((b) => b.quelle === "rueckgabe_pruefung" && b.rueckgabeId === id);
+      // Si la contre-écriture n'est PLUS là (journal purgé par un
+      // administrateur, par exemple), l'état visé — « rien n'est rentré » —
+      // est déjà celui du stock : on aligne la pièce, on ne fabrique ni
+      // n'efface aucun mouvement. Refuser ici laisserait au contraire une
+      // Rückgabe « akzeptiert » que le stock dément.
+      bewegungId = rueck ? rueck.id : null;
+      bewegungen = rueck ? S.bewegungen.filter((b) => b.id !== rueck.id) : S.bewegungen;
+    } else {
+      // Même verrou anti-double-retour que la première acceptation : on ne
+      // rend jamais plus que ce qui est encore dehors.
+      const standJetzt = artikelStand(artikel, S.bewegungen);
+      const key = Object.keys(standJetzt.jeBaustelle).find((k) => normName(k) === normName(alt.baustelle));
+      const nochDraussen = key ? standJetzt.jeBaustelle[key] : 0;
+      if ((mengeZahl(alt.menge) || 0) > nochDraussen)
+        throw new Error("Material wurde bereits zurückgebucht — Rückgabe bitte ablehnen");
+      if (alt.einheitNr != null) {
+        const saldo = S.bewegungen.filter((b) => b.artikelId === alt.artikelId && Number(b.einheitNr) === Number(alt.einheitNr))
+          .reduce((s, b) => s + (b.typ === "rueckgabe" ? -1 : 1), 0);
+        if (saldo <= 0) throw new Error("Diese QR-Einheit ist bereits im Lager — Rückgabe bitte ablehnen");
+      }
+      const rueckBewegung = { id: uid(), artikelId: alt.artikelId, typ: "rueckgabe", menge: alt.menge,
+        baustelle: alt.baustelle, wer: alt.maName, empfaenger: null, empfaengerId: null,
+        einheitNr: alt.einheitNr || null,
+        zustand: alt.zustand || "einsatzbereit", notiz: alt.notiz || null,
+        fotoId: alt.fotoId || null, fotoName: alt.fotoName || null,
+        rueckgabeEingereichtTs: alt.createdAt || null,
+        pruefer, pruefNotiz: clean(grund), pruefTs: ts,
+        ts, quelle: "rueckgabe_pruefung", rueckgabeId: alt.id, freigegebenVon: pruefer };
+      bewegungId = rueckBewegung.id;
+      bewegungen = [...S.bewegungen, rueckBewegung];
+    }
+    const neu = { ...alt, status,
+      // La PREMIÈRE décision reste lisible sur la pièce — corriger n'est pas
+      // effacer (doctrine du module : « un statut ne disparaît pas »).
+      ersteEntscheidung: alt.ersteEntscheidung || alt.status,
+      ersterPruefer: alt.ersterPruefer || alt.pruefer || null,
+      pruefer, pruefNotiz: clean(grund), pruefTs: ts,
+      neuEntschiedenVon: pruefer, neuEntschiedenGrund: clean(grund), neuEntschiedenTs: ts };
+    const audit = [...S.audit, { id: uid(), aktion: "rueckgabe_neu_entschieden", zielId: alt.id,
+      bewegungId, artikelId: alt.artikelId, artikel: artikel && artikel.name,
+      baustelle: alt.baustelle, menge: alt.menge, maId: alt.maId, maName: alt.maName,
+      wer: pruefer, grund: clean(grund), ts,
+      vorher: { status: alt.status, pruefer: alt.pruefer || null, pruefNotiz: alt.pruefNotiz || null },
+      nachher: { status, pruefer, pruefNotiz: clean(grund) },
+      daten: { rueckgabe: { ...neu } } }];
+    await sSet(MATERIAL_KEY, { ...S, bewegungen,
+      rueckgaben: S.rueckgaben.map((r) => (r.id === id ? neu : r)), audit });
+    await logEreignis({ domaene: "material", aktion: "rueckgabe_neu_entschieden",
+      akteur: pruefer || "Material", grund: clean(grund),
+      vorher: alt.status, nachher: status,
+      ref: id, dateien: alt.fotoId ? [alt.fotoId] : null,
+      details: { artikelId: alt.artikelId || null, artikel: (artikel && artikel.name) || null,
+        menge: alt.menge ?? null, baustelle: alt.baustelle || null,
+        maId: alt.maId || null, maName: alt.maName || null,
+        einheitNr: alt.einheitNr ?? null, bewegungId } });
+    // L'homme dont la CHARGE change l'apprend — c'est le sujet même de ce geste.
+    if (alt.maId) materialMelden(materialRueckgabeEntschiedenNotif(alt.maId, {
+      artikel: artikel && artikel.name, status, notiz: clean(grund) }));
+    return neu;
+  },
 };
 
 function matKategorieGruppe(kategorie) {
@@ -896,6 +1007,15 @@ const _materialRepositoryRoh = {
   async qrEinzelKategorieSetzen(kategorie, aktiv, wer) { return kv.qrEinzelKategorieSetzen(kategorie, aktiv, wer); },
   async vorschlagEntscheiden(a) { return kv.vorschlagEntscheiden(a); },
   async rueckgabeEinreichen(a) { return kv.rueckgabeEinreichen(a); },
+  // 04.09.2026, R7 — la révision de la décision de Rückgabe (ronde-6-offen n°7).
+  // PLACÉE AVANT `rueckgabeEntscheiden` À DESSEIN : le détecteur de la garde
+  // n°158 (src/__tests__/n158-kein-akt-ohne-spur.test.js, `schreibtOhneSpur`)
+  // découpe le corps d'une méthode jusqu'à la SUIVANTE, et la dernière de la
+  // façade hérite donc de tout le bas du fichier (le semis DÉMO, qui écrit
+  // sans tracer). C'est `rueckgabeEntscheiden` qui porte cette dispense dans
+  // la liste BEKANNT ; la déplacer d'un rang ferait passer la dette d'un nom
+  // à l'autre sans qu'aucune écriture n'ait changé.
+  async rueckgabeNeuEntscheiden(a) { return kv.rueckgabeNeuEntscheiden(a); },
   async rueckgabeEntscheiden(a) { return kv.rueckgabeEntscheiden(a); },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin

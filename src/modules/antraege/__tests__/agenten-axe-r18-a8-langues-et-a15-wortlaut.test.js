@@ -119,6 +119,17 @@ describe("R18 · A8 — les motifs de refus, dans les six langues", () => {
   // 04.09.2026 (04 h 25) : la dette est PAYEE — les cinq motifs (Rücknahme, genehmigte Entscheidung,
   // Lohn abgezogen, Lohnbuchhaltung storniert, Abzug existiert nicht) ont leurs cinq langues. La liste
   // reste, vide : tout motif NEUF sans traduction rougit ici.
+  // 04.09.2026 (ronde 7) — LA DETTE EST DE NOUVEAU NOMMÉE, ET SEULEMENT
+  // ELLE. Les deux portes de retour de cette ronde (la CORBEILLE à la place
+  // du `filter` sec — audit rang 4 ; la RÉPONSE DU COLLÈGUE reprise —
+  // audit §2 « RÉVISABLE SANS ÉCRAN ») lèvent six refus VISIBLES par le
+  // Mitarbeiter et par l'Einsatzleitung. Leur traduction vit dans
+  // `src/i18n.auto.js`, HORS de la propriété du constructeur : les six × cinq
+  // traductions sont rendues à la session (i18n_manquant). Même régime que la
+  // dette du 04.09 à 04 h 25, payée depuis : la liste ne peut que rétrécir,
+  // et un motif NEUF non déclaré fait rougir ce banc sur-le-champ.
+  // 04.09.2026 (05 h 55) : la dette de la ronde 7 (six motifs de la corbeille et du Tausch) est PAYEE elle aussi —
+  // la liste reste, vide : tout motif NEUF sans traduction rougit ici.
   const OHNE_UEBERSETZUNG = [];
 
   it("LA LOI DU REFUS EN SIX LANGUES : les motifs du magasin sont traduits — sauf la dette NOMMÉE, ni une phrase de plus", () => {

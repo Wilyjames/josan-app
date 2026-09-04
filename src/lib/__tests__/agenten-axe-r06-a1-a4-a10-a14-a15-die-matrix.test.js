@@ -123,6 +123,19 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
       // DARF_LN/DARF_RECH/DARF_TANK/DARF_FOTO de BaustellenPostfach.jsx et les
       // categories de datencenter/logic.js). Ses deux ecrans d'ecriture :
       dateien: ["postfach", "datencenter"],
+      // 04.09.2026, ronde 7 — LES SEIZIEME ET DIX-SEPTIEME DOMAINES. Deux
+      // droits vivaient encore en listes ecrites en dur a cote de leur porte,
+      // exactement la dette que le §14.2 refuse :
+      //  · `ln` — `LN_ENTSCHEIDER_STANDARD` (ln/managementRepository.js) ;
+      //    la surcharge `schreibRechte.ln` etait DEJA lue, mais aucune ecran ne
+      //    pouvait la produire (le tableau des Schreibrechte ne rend que les
+      //    cles de SCHREIB_BEREICHE). Son ecran d ecriture : le LN-Management.
+      //  · `einsatz_freigabe` — `EINSATZ_FREIGABE_ROLLEN`
+      //    (verwaltung/repository.js:158), lue par la porte ET par l ecran des
+      //    Abwesenheiten, d ou la reprise se declenche.
+      // Les deux listes sont EXACTEMENT celles que le code portait en dur :
+      // personne n a gagne ni perdu un droit ce jour-la.
+      ln: ["ln"], einsatz_freigabe: ["abwesenheiten"],
     };
     expect(Object.keys(TUER).sort()).toEqual(BEREICHE.slice().sort());
     for (const b of BEREICHE) {
@@ -302,10 +315,15 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // ne compte pas les domaines, elle refuse qu'un droit vive en liste ecrite
     // en dur au milieu d'un ecran — c'est exactement la dette que le
     // quinzieme solde (BaustellenPostfach.jsx, datencenter/logic.js).
-    expect(BEREICHE.length).toBe(15);
+    // 04.09.2026, ronde 7 : quinze + `ln` + `einsatz_freigabe`. Le compte n est
+    // pas la clause — la clause est « aucun droit ne vit en liste ecrite en dur
+    // au milieu d un ecran ou a cote d une porte ». Les deux nouveaux soldent
+    // `LN_ENTSCHEIDER_STANDARD` et `EINSATZ_FREIGABE_ROLLEN`, avec EXACTEMENT
+    // les memes profils : le compte monte, les droits ne bougent pas.
+    expect(BEREICHE.length).toBe(17);
     for (const b of ["plan", "material", "fuhrpark"]) expect(BEREICHE).toContain(b);   // les trois d hier
-    // et les douze qui vivaient en listes ecrites en dur au milieu des ecrans
-    for (const b of ["bestaetigung", "durchfuehrung", "nachtrag", "nachtrag_entscheiden", "abschluss", "buero", "kraftstoff", "unterkunft", "fahrgemeinschaft", "kosten", "entscheidung", "dateien"]) {
+    // et les quatorze qui vivaient en listes ecrites en dur au milieu des ecrans
+    for (const b of ["bestaetigung", "durchfuehrung", "nachtrag", "nachtrag_entscheiden", "abschluss", "buero", "kraftstoff", "unterkunft", "fahrgemeinschaft", "kosten", "entscheidung", "dateien", "ln", "einsatz_freigabe"]) {
       expect(BEREICHE).toContain(b);
     }
   });
@@ -347,8 +365,9 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     expect(audit).toHaveLength(14);
     for (const a of audit) expect(a.vues, a.profil).toBeGreaterThan(0);
     // l Administrator ecrit partout ; personne d autre
-    // (03.09.2026, R21 : quinze domaines depuis l entree de `dateien`.)
-    expect(audit.find((a) => a.profil === "master").schreibt).toBe(15);
-    expect(audit.filter((a) => a.schreibt === 15).map((a) => a.profil)).toEqual(["master", "chefin"]);
+    // (03.09.2026, R21 : quinze domaines depuis l entree de `dateien` ;
+    //  04.09.2026, ronde 7 : dix-sept depuis `ln` et `einsatz_freigabe`.)
+    expect(audit.find((a) => a.profil === "master").schreibt).toBe(17);
+    expect(audit.filter((a) => a.schreibt === 17).map((a) => a.profil)).toEqual(["master", "chefin"]);
   });
 });

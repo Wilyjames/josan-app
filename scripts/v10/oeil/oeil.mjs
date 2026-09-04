@@ -701,19 +701,74 @@ async function jouer() {
           // Le journal des images PRESENTEES, par video, garde sur la page :
           // le declic (plus bas) le relit pour savoir si l'image a bouge.
           window.__oeilFrames = new Map();
+          // ============================================================
+          //  04.09.2026 (constructeur « instruments », ronde 7 — K-1867,
+          //  DEUXIEME TOUR) — LA PREUVE ACCEPTAIT UNE IMAGE D'AVANT LE SEEK.
+          //
+          //  CE QUI A ETE MESURE, ET C'EST LA PIECE. Le controle final du
+          //  correcteur (04.09 01:03:40 → 01:04:33, cinq laufs sur le dist
+          //  de 00:54:14, gel_derive false et cellules_non_gelees 0 aux
+          //  CINQ) a rendu anmeldung.handy.hell DEUX FOIS DIFFEREMMENT :
+          //  1b0c8ff1d77abbef aux laufs 1, 3, 4, 5 et b3a13a33ae8aebd3 au
+          //  lauf 2. Les deux PNG ont ete gardes cote a cote et DIFFUSES
+          //  par scripts/v10/oeil/pixel-diff.mjs :
+          //    241 853 pixels differents sur 304 500 (79,43 %),
+          //    boite PLEIN CADRE 0,0 → 374,811, 812 lignes sur 812,
+          //    375 colonnes sur 375, delta max 81, delta moyen 5,38.
+          //  Meme signature, au chiffre pres, que le flottement de
+          //  anmeldung.tablette.hell du matin (93,13 %, delta max 93,
+          //  moyen 8,62) : une AUTRE SURFACE DE FOND vue a travers les
+          //  memes voiles — jamais un antialiasing (localise) ni une
+          //  police (quelques lignes). La reparation du matin (aller-retour
+          //  + rVFC) n'a donc PAS ferme handy : elle a reduit le flottement
+          //  sans le supprimer.
+          //
+          //  LA CAUSE, ET ELLE EST DANS CES QUINZE LIGNES. Le journal
+          //  `__oeilFrames` etait arme AVANT les seeks et n'etait JAMAIS
+          //  vide : la video de l'Anmeldung est en autoplay, une premiere
+          //  image lui est presentee des le chargement, et sa mediaTime
+          //  vaut ~0 (le film vient de commencer). `attendreFrameZero`
+          //  lisait cette entree-la et rendait `true` IMMEDIATEMENT, avant
+          //  meme que la presentation demandee par le seek de retour ne
+          //  soit arrivee. La preuve « l'image zero est peinte » etait donc
+          //  une preuve d'AVANT le geste qu'elle devait prouver : quand le
+          //  compositeur avait deja pousse l'image zero, l'empreinte etait
+          //  1b0c8ff1d77abbef ; quand il ne l'avait pas encore fait,
+          //  l'obturateur s'ouvrait sur le poster (/rail-bg.jpg, une image
+          //  fixe TRES PROCHE du premier plan du film — d'ou un ecart plein
+          //  cadre de faible amplitude, delta max 81, et non un aplat).
+          //
+          //  LE REMEDE : le journal se VIDE juste avant le seek de retour,
+          //  et la preuve n'accepte plus qu'une image POSTERIEURE a ce
+          //  vidage. On ne se contente plus de « une image a zero existe » :
+          //  on exige « une image a zero est arrivee DEPUIS que je l'ai
+          //  demandee ». Un compteur `gen` porte cette anteriorite au lieu
+          //  d'une horloge — deux presentations peuvent tomber dans la
+          //  meme milliseconde.
+          // ============================================================
+          window.__oeilFrameGen = new Map();
           const suivre = (v, i) => {
             if (!rvfcDispo) return;
             const tour = (_maintenant, meta) => {
-              window.__oeilFrames.set(i, { mediaTime: meta ? meta.mediaTime : null });
+              const gen = window.__oeilFrameGen.get(i) || 0;
+              window.__oeilFrames.set(i, { mediaTime: meta ? meta.mediaTime : null, gen });
               try { v.requestVideoFrameCallback(tour); } catch { /* video detruite */ }
             };
             try { v.requestVideoFrameCallback(tour); } catch { /* aucune image a venir */ }
           };
-          const attendreFrameZero = (i, ms) => new Promise((res) => {
+          /** Ouvre une generation neuve : tout ce qui etait consigne avant
+           *  cesse de valoir preuve. Rend le numero a exiger ensuite. */
+          const neueGeneration = (i) => {
+            const g = (window.__oeilFrameGen.get(i) || 0) + 1;
+            window.__oeilFrameGen.set(i, g);
+            window.__oeilFrames.delete(i);
+            return g;
+          };
+          const attendreFrameZero = (i, ms, abGen = 0) => new Promise((res) => {
             const t0 = performance.now();
             const voir = () => {
               const f = window.__oeilFrames.get(i);
-              if (f && f.mediaTime !== null && Math.abs(f.mediaTime) < 0.001) return res(true);
+              if (f && f.mediaTime !== null && Math.abs(f.mediaTime) < 0.001 && (f.gen || 0) >= abGen) return res(true);
               if (performance.now() - t0 > ms) return res(false);
               requestAnimationFrame(voir);
             };
@@ -732,16 +787,27 @@ async function jouer() {
               // ③ le gel ensuite, et seulement ensuite.
               v.pause();
               const duree = Number.isFinite(v.duration) && v.duration > 0.2 ? v.duration : 0;
+              // La generation s'ouvre AVANT le dernier seek : tout ce qui a
+              // ete presente jusqu'ici (l'image d'autoplay, a mediaTime ~0
+              // elle aussi) cesse de valoir preuve.
+              let abGen = 0;
               if (duree) {
                 // L'ALLER-RETOUR : deux seeks reels, donc deux presentations.
                 const ailleurs = Math.min(0.1, duree / 2);
                 let seek = attendre(v, "seeked", budget); v.currentTime = ailleurs; await seek;
+                abGen = neueGeneration(i);
                 seek = attendre(v, "seeked", budget); v.currentTime = 0; await seek;
               } else if (v.currentTime !== 0) {
+                abGen = neueGeneration(i);
                 const seek = attendre(v, "seeked", budget); v.currentTime = 0; await seek;
               }
-              // ④ et l'image posee se PROUVE, elle ne se suppose pas.
-              const framePosee = rvfcDispo ? await attendreFrameZero(i, 3000) : null;
+              // Aucun seek n'a eu lieu (video sans duree, deja a zero) :
+              // aucune presentation neuve ne viendra d'une video en pause.
+              // On garde alors l'ancien jugement (abGen 0) plutot que de
+              // transformer un manque de geste en TROU permanent.
+              // ④ et l'image posee se PROUVE, elle ne se suppose pas — et la
+              // preuve doit etre POSTERIEURE a la demande (K-1867, 2e tour).
+              const framePosee = rvfcDispo ? await attendreFrameZero(i, 3000, abGen) : null;
               const f = window.__oeilFrames.get(i) || null;
               etats.push({
                 readyState: v.readyState, currentTime: v.currentTime, paused: v.paused,

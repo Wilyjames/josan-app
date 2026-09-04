@@ -730,6 +730,55 @@ const _vertraege = {
     return nv;
   },
 
+  /** ============================================================
+   *  04.09.2026, constructeur R7 (ronde-6-offen, [material+fuhrpark+
+   *  unterkunft+fahrgemeinschaft] n°15 : « vertragWiederOeffnen — un contrat
+   *  terminé PAR ERREUR met le loyer dû à ZÉRO (monatsKostenAm) »).
+   *
+   *  C'EST DE L'ARGENT. Depuis le n°253, le TERME fait autorité sur le
+   *  MONTANT : `status: "Beendet"` + `bis` bornent le loyer, et
+   *  `monatsKostenAm` rend 0 pour les mois d'après. Un ⏹ cliqué sur la
+   *  mauvaise carte effaçait donc une dette réelle — sans aucun retour, la
+   *  règle 13 (« un contrat ne se supprime pas ») interdisant même de le
+   *  recréer proprement.
+   *
+   *  LE RETOUR NE RÉÉCRIT PAS L'HISTOIRE : le contrat redevient « Aktiv »
+   *  et retrouve le `bis` qu'il avait AVANT la clôture (`beendetVorherBis`,
+   *  posé par `beenden`) ; l'ancien terme reste lisible au Verlauf. Motif
+   *  Pflicht, verrou du mois du terme effacé — le loyer d'un mois clos ne
+   *  se rallume pas en silence.
+   *  ============================================================ */
+  async wiederOeffnen(id, grund, akteur) {
+    const alt = await _vertraege.liste();
+    const v = alt.find((x) => x.id === id);
+    if (!v) throw new Error("Vertrag nicht gefunden.");
+    if ((v.status || "Aktiv") !== "Beendet") return v; // non-geste : aucune trace
+    if (!clean(grund)) throw new Error("Grund der Wiedereröffnung ist Pflicht — ein Vertrag entscheidet über die Miete.");
+    await monatSperrePruefen(String(v.bis || "").slice(0, 7), "Vertrag wieder öffnen");
+    const nv = { ...v, status: "Aktiv",
+      bis: v.beendetVorherBis != null ? v.beendetVorherBis : "",
+      wiederGeoeffnetVon: akteur || null, wiederGeoeffnetGrund: clean(grund),
+      wiederGeoeffnetTs: new Date().toISOString() };
+    delete nv.beendetVorherBis;
+    const fehler = vertragFehler(nv);
+    if (fehler) throw new Error(fehler);
+    await sSet(UNTERKUNFT_VERTRAG_KEY, { vertraege: alt.map((x) => (x.id === id ? nv : x)) });
+    await logEreignis({ domaene: "unterkunft", aktion: "vertrag_wieder_geoeffnet", akteur,
+      grund: clean(grund), ref: id,
+      vorher: `Beendet · ${v.bis || "offen"}`, nachher: `Aktiv · ${nv.bis || "offen"}`,
+      details: { partner: v.partner, betrag: v.betrag } });
+    invalidiere();
+    // La cloche va à ceux que la clôture avait prévenus (n°328 : on nomme le
+    // contrat, jamais l'UUID) — le fait est démenti auprès des mêmes gens.
+    const haus = (await _roh.liste()).find((x) => x.id === v.unterkunftId);
+    for (const drole of UNTERKUNFT_VERTRAG_EMPFAENGER)
+      await melde({ an: "dispo:" + drole, typ: "unterkunft_vertrag_wieder_geoeffnet",
+        prioritaet: "wichtig", titel: "Unterkunft-Vertrag wieder geöffnet",
+        text: `${vertragBezeichnung(v, haus)}: wieder aktiv — ${clean(grund)}.`,
+        ziel: { view: "unterkunft" } });
+    return nv;
+  },
+
   async beenden(id, bis, akteur, grund) {
     const alt = await _vertraege.liste();
     const v = alt.find((x) => x.id === id);
@@ -743,7 +792,9 @@ const _vertraege = {
     // reclamee. Un loyer ne s'efface pas parce qu'on ferme mal un contrat.
     const vFehler = vertragFehler({ ...v, bis: ende });
     if (vFehler) throw new Error(vFehler);
-    const nv = { ...v, status: "Beendet", bis: ende };
+    // 04.09.2026, constructeur R7 : le terme d'AVANT est gardé sur la pièce —
+    // sans lui, `wiederOeffnen` devrait deviner ce que la clôture a écrasé.
+    const nv = { ...v, status: "Beendet", bis: ende, beendetVorherBis: v.bis || "" };
     await sSet(UNTERKUNFT_VERTRAG_KEY, { vertraege: alt.map((x) => (x.id === id ? nv : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "vertrag_beendet", akteur,
       grund: grund || null, ref: id, vorher: v.bis || "offen", nachher: ende });
@@ -838,14 +889,72 @@ const _zahlungenNeu = {
     return nz;
   },
 
-  /** Une échéance saisie par erreur peut partir — motivée, tracée. */
+  /** ============================================================
+   *  04.09.2026, constructeur R7 (ronde-6-offen n°14 : « paiement PARTIEL
+   *  corrigeable — une ligne saisie à un mauvais MONTANT ne se corrige que
+   *  par suppression + ressaisie »).
+   *
+   *  `erfassen` AJOUTE (l.812, doctrine « la différence reste lisible,
+   *  jamais gommée ») : un acompte tapé 1.500 au lieu de 150 ne se reprend
+   *  pas — il faudrait détruire l'échéance entière, donc son Soll, son id
+   *  déterministe et son histoire. La correction porte donc son NOM.
+   *
+   *  CE QU'ELLE CORRIGE, ET RIEN D'AUTRE : `betragIst` (le versé),
+   *  `bezahltAm`, `monat`. Le SOLL ne bouge pas ici — il vient du contrat
+   *  (n°253), et le changer serait décider d'un loyer, pas corriger une
+   *  saisie. Motif Pflicht, avant → après chiffré au Verlauf, verrou du
+   *  mois : ni le mois d'origine ni le mois visé ne doivent être clos.
+   *  ============================================================ */
+  async korrigieren(id, patch, grund, akteur) {
+    const alt = await _zahlungenNeu.liste();
+    const z = alt.find((x) => x.id === id);
+    if (!z) throw new Error("Zahlung nicht gefunden.");
+    if (!clean(grund)) throw new Error("Grund der Korrektur ist Pflicht — ein Euro ändert sich nie stumm.");
+    const p = patch || {};
+    const betragIst = p.betragIst != null && p.betragIst !== ""
+      ? Math.round(+p.betragIst * 100) / 100 : (+z.betragIst || 0);
+    if (!(betragIst >= 0) || Number.isNaN(betragIst))
+      throw new Error("Betrag darf nicht negativ sein.");
+    const monat = clean(p.monat) || z.monat || "";
+    const bezahltAm = p.bezahltAm != null ? clean(p.bezahltAm) : (z.bezahltAm || "");
+    const nz = { ...z, betragIst, monat, bezahltAm,
+      korrigiertVon: akteur || null, korrigiertGrund: clean(grund),
+      korrigiertTs: new Date().toISOString() };
+    if (betragIst === (+z.betragIst || 0) && monat === (z.monat || "")
+      && bezahltAm === (z.bezahltAm || "")) return z; // non-geste : aucune trace
+    await monatSperrePruefen(z.monat, "Zahlung korrigieren");
+    if (monat !== z.monat) await monatSperrePruefen(monat, "Zahlung korrigieren");
+    const fehler = zahlungFehler({ ...nz, betragSoll: nz.betragSoll, faelligAm: nz.faelligAm });
+    if (fehler) throw new Error(fehler);
+    await sSet(UNTERKUNFT_ZAHLUNG_KEY, { zahlungen: alt.map((x) => (x.id === id ? nz : x)) });
+    await logEreignis({ domaene: "unterkunft", aktion: "zahlung_korrigiert", akteur,
+      grund: clean(grund), ref: id,
+      vorher: `${z.monat || "?"}: ${euro(+z.betragIst || 0)} (${z.bezahltAm || "—"})`,
+      nachher: `${monat || "?"}: ${euro(betragIst)} (${bezahltAm || "—"})`,
+      details: { monat, betragIst, betragSoll: z.betragSoll, bezahltAm } });
+    invalidiere();
+    return nz;
+  },
+
+  /** Une échéance saisie par erreur peut partir — motivée, tracée.
+   *  04.09.2026, constructeur R7 (G8 ROUGE ⑨ : « une échéance de logement ne
+   *  se retire par AUCUN écran ») : la porte a désormais son 🗑 dans
+   *  l'échéancier (UnterkunftVertraege.jsx), et les deux verrous que
+   *  `zahlungLoeschen` (legacy, l.348) porte déjà — le MOTIF Pflicht, et le
+   *  mois clos qui refuse. Un Soll qui disparaît est une dette qui
+   *  disparaît : la même exigence, à la même hauteur. */
   async loeschen(id, akteur, grund) {
     const alt = await _zahlungenNeu.liste();
     const z = alt.find((x) => x.id === id);
     if (!z) return false;
+    if (!clean(grund)) throw new Error("Grund der Löschung ist Pflicht — eine Forderung verschwindet nie stumm.");
+    await monatSperrePruefen(z.monat, "Zahlung löschen");
     await sSet(UNTERKUNFT_ZAHLUNG_KEY, { zahlungen: alt.filter((x) => x.id !== id) });
     await logEreignis({ domaene: "unterkunft", aktion: "zahlung_geloescht", akteur,
-      grund: grund || null, ref: id, details: { monat: z.monat, betragSoll: z.betragSoll } });
+      grund: clean(grund), ref: id,
+      vorher: `${z.monat || "?"}: Soll ${euro(+z.betragSoll || 0)} · Ist ${euro(+z.betragIst || 0)}`,
+      nachher: "gelöscht",
+      details: { monat: z.monat, betragSoll: z.betragSoll, betragIst: z.betragIst || 0 } });
     invalidiere();
     return true;
   },

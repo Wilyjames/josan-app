@@ -192,7 +192,28 @@ function balayeAlleRepositories() {
 // rougit sur toute entrée BEKANNT dont la méthode trace de nouveau.
 const BEKANNT_MATERIAL = ["uebersicht", "bewegungBuchen",
   "rueckgabeEinreichen", "rueckgabeEntscheiden"];
-const BEKANNT_VERWALTUNG = ["standardTypenSicherstellen", "psaBestellungLoeschen"];
+// 04.09.2026, ronde 7 (constructeur « app-jsx », propriétaire de cette liste) —
+// UN NOM SORT, UN NOM ENTRE, ET LE SECOND N'EST PAS UNE DETTE.
+//
+//  · `psaBestellungLoeschen` SORT : le constructeur « verwaltung » lui a donné
+//    sa trace (repository.js#psaBestellungLoeschen, côté kv). La clause ⑩ le
+//    dit, et elle a raison : garder ici le nom d'un acte réparé, c'est
+//    l'autoriser à redevenir muet sans qu'aucun banc ne rougisse.
+//
+//  · `psaLieferungStornieren` ENTRE, et c'est un FAUX POSITIF DÉCLARÉ, de la
+//    même famille exactement que `material.rueckgabeEntscheiden` ci-dessus.
+//    La porte kv (repository.js:1663) écrit ET trace — `spure({ aktion:
+//    "psa_lieferung_storniert", vorher: "geliefert", nachher: "bestellt",
+//    grund })`, motif obligatoire, cloche comprise. Ce que le détecteur voit,
+//    c'est la FAÇADE (`async psaLieferungStornieren(args) { return
+//    kv.psaLieferungStornieren(args); }`), désormais la DERNIÈRE méthode
+//    `^  async` du fichier : son corps avale toute la queue — helpers et
+//    `seedeDemoVerwaltung`, dont un `sSet(` qui n'est pas le sien, et aucun
+//    `spure(`. Le détecteur de la clause ⑦ est volontairement large : il
+//    n'INTERDIT que d'ajouter, et un faux positif NOMMÉ n'y coûte rien.
+//    Le jour où une méthode est ajoutée après elle dans la façade, ce nom
+//    devra ressortir — et la clause ⑩ le réclamera d'elle-même.
+const BEKANNT_VERWALTUNG = ["standardTypenSicherstellen", "psaLieferungStornieren"];
 const BEKANNT = {
   material: BEKANNT_MATERIAL,
   verwaltung: BEKANNT_VERWALTUNG,

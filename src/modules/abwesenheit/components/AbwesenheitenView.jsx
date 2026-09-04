@@ -14,7 +14,7 @@ import { dateLabel } from "../../../lib/dates.js";
 import { abwesenheitsListe, heuteAbwesend, krankOhneAU,
   auNachreichenFehler, mitAuNachgereicht, AU_ABSCHLUSS_GRUND,
   FREIGABE_WORT, FREIGABE_ZEICHEN } from "../logic.js";
-import { verwaltungRepository, EINSATZ_FREIGABE_ROLLEN } from "../../verwaltung/repository.js";
+import { verwaltungRepository, darfEinsatzFreigabe } from "../../verwaltung/repository.js";
 import { frage } from "../../../lib/frage.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
@@ -82,7 +82,7 @@ function Familie({ icon, titel, zeilen, mitQuelle, nurAktuelle }) {
 //
 //  L'arbitrage vit ici, là où l'Einsatzleitung regarde déjà qui manque.
 // ============================================================
-function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast }) {
+function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte = null }) {
   const q = useQuery({
     queryKey: ["verwaltung", "einsatzfreigaben"],
     queryFn: () => verwaltungRepository.einsatzFreigaben(),
@@ -119,7 +119,7 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast }) {
     setBusy(f.antragId);
     try {
       await verwaltungRepository.einsatzFreigabeZurueckziehen({
-        antragId: f.antragId, grund: (a.text || "").trim(), akteur, drole,
+        antragId: f.antragId, grund: (a.text || "").trim(), akteur, drole, schreibRechte,
       });
       queryClient.invalidateQueries({ queryKey: ["verwaltung"] });
       toast && toast(tt("Entscheidung zurückgenommen — die Freigabe ist wieder offen"));
@@ -334,7 +334,14 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
   // droit de regard total ; les autres profils voient le conflit sans trancher.
   // 04.09.2026 — la liste vit maintenant A COTE DE LA PORTE qu elle garde
   // (verwaltung/repository.js) : l ecran la LIT au lieu de la recopier.
-  const darfEntscheiden = EINSATZ_FREIGABE_ROLLEN.includes(drole);
+  // 04.09.2026, ronde 7 — ET LA SURCHARGE VOYAGE. `darfEinsatzFreigabe` est la
+  // MÊME fonction que la porte appelle : l'écran ne peut plus diverger d'elle,
+  // et le jour où `SCHREIB_BEREICHE.einsatz_freigabe` existe (src/lib/roles.js,
+  // hors de ce chantier), le réglage de la Geschäftsführung est lu ICI ET
+  // là-bas sans qu'une ligne bouge. `schreibrechte` est déjà sous la main :
+  // c'est l'objet que le Teamleiter écrit dans les Stammdaten.
+  const schreibRechte = (data && data.stammdaten && data.stammdaten.schreibrechte) || null;
+  const darfEntscheiden = darfEinsatzFreigabe(drole, schreibRechte);
   const liste = useMemo(() => abwesenheitsListe({
     antraege: antraege || [], verf: verf || {},
     mitarbeiter: (data && data.stammdaten && data.stammdaten.mitarbeiter) || [],
@@ -363,7 +370,8 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
           </div>
         </div>
       </section>
-      <EinsatzFreigaben darfEntscheiden={darfEntscheiden} akteur={akteur} drole={drole} toast={toast} />
+      <EinsatzFreigaben darfEntscheiden={darfEntscheiden} akteur={akteur} drole={drole}
+        schreibRechte={schreibRechte} toast={toast} />
       <AuFehlt antraege={antraege || []} setAntraege={setAntraege} toast={toast} akteur={akteur} />
       <Familie icon="🏖" titel={tt("URLAUB (GENEHMIGT)")} zeilen={liste.urlaub} mitQuelle nurAktuelle={nurAktuelle} />
       <Familie icon="🤒" titel={tt("KRANK (BESTÄTIGT)")} zeilen={liste.krank} mitQuelle nurAktuelle={nurAktuelle} />

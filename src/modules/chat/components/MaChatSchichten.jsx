@@ -50,8 +50,32 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s, nurLese
   // Vue active : la liste, ou un fil (groupe de Schicht / privé).
   const [aktiv, setAktiv] = useState(null); // { art, konvId, schicht, partner?, archiviert }
 
-  const oeffneGruppe = useCallback((s) => {
-    setAktiv({ art: "gruppe", konvId: s.id, schicht: s, archiviert: s.archiviert });
+  // ============================================================
+  //  04.09.2026 — R7 · LA PORTE MORTE `schichtKonvId` EST BRANCHÉE.
+  //  (garde G8, ROUGE : chat/chatRepository.schichtKonvId — écriture d'un fil
+  //  sans aucun appelant d'écran ; SZENARIEN l.65, l.73, l.172, l.180.)
+  //
+  //  DÉCISION : on la BRANCHE, on ne la retire pas — et ce n'est pas un choix
+  //  de confort. L'écran ouvrait le fil sur `s.id`, l'id LOGIQUE du Schicht.
+  //  C'est juste en mode KV (le backend rend exactement `schicht.id`, l.232),
+  //  et c'est FAUX en mode équipe : là, la konversation est une ligne de table
+  //  avec son propre uuid, créée par trigger, et `schichtKonvId` est la seule
+  //  fonction qui sache la retrouver (`typ='schicht'`, `ref_id=dbId`, l.405).
+  //  Le fil s'ouvrait donc sur une clé qui ne désigne aucune conversation :
+  //  une équipe entière aurait écrit dans le vide, chacun dans le sien.
+  //
+  //  Même filet que `direktOeffnen` juste en dessous (R16, 03.09) : en mode
+  //  tables c'est un appel réseau, il peut LEVER — un rejet non capturé
+  //  laisserait le fil fermé sans un mot. Et un `null` (conversation
+  //  introuvable) ne se rattrape PAS en repliant sur `s.id` : écrire dans un
+  //  fil fantôme est pire que ne pas l'ouvrir.
+  // ============================================================
+  const oeffneGruppe = useCallback(async (s) => {
+    let konvId;
+    try { konvId = await chatRepository.schichtKonvId(s); }
+    catch (e) { console.warn("[chat] schichtKonvId", e); return; }
+    if (!konvId) { console.warn("[chat] keine Konversation für Schicht", s && s.id); return; }
+    setAktiv({ art: "gruppe", konvId, schicht: s, archiviert: s.archiviert });
   }, []);
   const oeffneDirekt = useCallback(async (s, partnerName) => {
     if (nurLesen) return;

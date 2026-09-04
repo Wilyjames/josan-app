@@ -1,0 +1,236 @@
+// ============================================================
+//  RONDE 7 · CONSTRUCTION — « L'AUSHANG SE CORRIGE, ET ON NOMME CEUX QUI
+//  N'ONT PAS SIGNÉ ».
+//
+//  TROIS POINTS DES DEUX AUDITS :
+//
+//   ① ENTSCHEIDUNGEN-OHNE-RUECKWEG l.246 — `anschlaegeRepository` n'avait
+//     AUCUNE porte de modification : « le champ saisi non corrigeable le plus
+//     net du dépôt ». Le seul remède était ✕ puis republier — c'est-à-dire
+//     abandonner les accusés de lecture déjà donnés (`loeschen` les laisse
+//     debout, doctrine du 02.09) et les redemander à toute la maison pour une
+//     faute de date.
+//
+//   ② l.249 — `alsGelesen` est idempotent et n'a AUCUN inverse : une
+//     signature « gelesen und verstanden » posée par un doigt qui glisse
+//     restait pour toujours. Une preuve fausse est pire qu'une preuve absente.
+//
+//   ③ SZENARIEN-100 S62 / l.113 — `lesungenBilanz` ne rend que des NOMBRES :
+//     l'écran affiche « 2/6 » et personne ne peut agir sur un ratio.
+//
+//  Les portes sont jouées sur le magasin en mémoire (MEM/DEMO), le journal
+//  est relu par `verlaufListe`, et l'écran est rendu par react-dom/server.
+// ============================================================
+import { describe, it, expect, beforeEach, vi } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import { MEM, setDemo, sGet } from "../../../lib/storage.js";
+import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
+import { anschlaegeRepository, LESUNGEN_KEY } from "../repository.js";
+import { offeneLeser } from "../logic.js";
+import SchwarzesBrett from "../components/SchwarzesBrett.jsx";
+
+beforeEach(() => {
+  for (const k of Object.keys(MEM)) delete MEM[k];
+  setDemo(false);
+  setVerlaufAkteur({ name: "Chefin", rolle: "chefin" });
+});
+
+const eintraege = async (aktion) =>
+  (await verlaufListe("anschlaege")).filter((e) => e.aktion === aktion);
+
+async function aushangMitUnterschriften() {
+  const r = await anschlaegeRepository.erstellen({
+    titel: "Betriebsversammlung am Freitag", text: "15:00 Uhr im Lager",
+    zielgruppe: "alle", von: "Chefin", vonRolle: "chefin",
+  });
+  const id = r.anschlag.id;
+  await anschlaegeRepository.alsGelesen({ id, leserId: "daniel-hebinger" });
+  await anschlaegeRepository.alsGelesen({ id, leserId: "erika-b" });
+  return id;
+}
+
+// ------------------------------------------------------------
+//  ① LA CORRECTION QUI GARDE LES SIGNATURES
+// ------------------------------------------------------------
+describe("ANSCHLÄGE · R7 ① — aendern garde les signatures", () => {
+  it("MESURE DU TORT : republier voulait dire un NOUVEL id, donc zéro signature", async () => {
+    const id = await aushangMitUnterschriften();
+    const les = await sGet(LESUNGEN_KEY, {});
+    expect(Object.keys(les[id]).length).toBe(2);
+    // Le seul chemin d'avant : supprimer puis recréer. Le nouvel Aushang
+    // porte un AUTRE id — les deux signatures ne le désignent plus.
+    await anschlaegeRepository.loeschen({ id, von: "Chefin" });
+    const neu = await anschlaegeRepository.erstellen({ titel: "Betriebsversammlung am Samstag", von: "Chefin" });
+    const les2 = await sGet(LESUNGEN_KEY, {});
+    expect(Object.keys(les2[neu.anschlag.id] || {}).length,
+      "voilà ce que coûtait une faute de date : deux accusés à refaire").toBe(0);
+  });
+
+  it("LA PORTE corrige le titre et NE TOUCHE PAS aux accusés", async () => {
+    const id = await aushangMitUnterschriften();
+    const r = await anschlaegeRepository.aendern({
+      id, titel: "Betriebsversammlung am Samstag", text: "15:00 Uhr im Lager",
+      von: "Chefin", vonRolle: "chefin", grund: "Falscher Wochentag",
+    });
+    expect(r.anschlag.titel).toBe("Betriebsversammlung am Samstag");
+    expect(r.anschlag.id, "l'id ne bouge pas — c'est lui qui porte les signatures").toBe(id);
+    const les = await sGet(LESUNGEN_KEY, {});
+    expect(Object.keys(les[id]).length).toBe(2);
+    // …et l'annonce DIT qu'elle a changé : personne ne croira avoir signé
+    // le texte d'après.
+    expect(r.anschlag.geaendertAm).toBeTruthy();
+    expect(r.anschlag.geaendertVon).toBe("Chefin");
+    expect(r.anschlag.geaendertGrund).toBe("Falscher Wochentag");
+  });
+
+  it("LA TRACE porte l'avant → l'après, le motif, et le nombre de signatures gardées", async () => {
+    const id = await aushangMitUnterschriften();
+    await anschlaegeRepository.aendern({ id, titel: "Betriebsversammlung am Samstag",
+      von: "Chefin", vonRolle: "chefin", grund: "Falscher Wochentag" });
+    const [e] = await eintraege("anschlag_geaendert");
+    expect(e.ref).toBe(id);
+    expect(e.vorher).toBe("Betriebsversammlung am Freitag");
+    expect(e.nachher).toBe("Betriebsversammlung am Samstag");
+    expect(e.grund).toBe("Falscher Wochentag");
+    expect(e.rolle).toBe("chefin");
+    expect(e.details.unterschriften).toBe(2);
+    expect(e.details.signaturenBehalten).toBe(true);
+  });
+
+  it("LE MOTIF EST PFLICHT — et un refus n'écrit rien", async () => {
+    const id = await aushangMitUnterschriften();
+    await expect(anschlaegeRepository.aendern({ id, titel: "X", grund: "  " }))
+      .rejects.toThrow(/Begründung/);
+    const store = await anschlaegeRepository.list();
+    expect(store.items[0].titel, "un refus ne change rien").toBe("Betriebsversammlung am Freitag");
+    expect((await eintraege("anschlag_geaendert")).length).toBe(0);
+  });
+
+  it("ON NE VIDE PAS UN AUSHANG PAR LA PORTE DE CORRECTION", async () => {
+    const id = await aushangMitUnterschriften();
+    await expect(anschlaegeRepository.aendern({ id, titel: "", text: "", grund: "leer" }))
+      .rejects.toThrow(/Titel oder Text/);
+  });
+
+  it("UN AUSHANG QUI N'EXISTE PAS SE REFUSE, il ne se crée pas en douce", async () => {
+    await expect(anschlaegeRepository.aendern({ id: "gibtsnicht", titel: "X", grund: "y" }))
+      .rejects.toThrow(/nicht gefunden/);
+  });
+});
+
+// ------------------------------------------------------------
+//  ② LA SIGNATURE POSÉE PAR ERREUR SE RETIRE
+// ------------------------------------------------------------
+describe("ANSCHLÄGE · R7 ② — lesungZuruecknehmen", () => {
+  it("MESURE DU TORT : `alsGelesen` est idempotent et n'avait pas d'inverse", async () => {
+    const id = await aushangMitUnterschriften();
+    // Rejouer ne défait rien : la signature reste, quelle que soit l'intention.
+    await anschlaegeRepository.alsGelesen({ id, leserId: "daniel-hebinger" });
+    const les = await sGet(LESUNGEN_KEY, {});
+    expect(les[id]["daniel-hebinger"]).toBeTruthy();
+  });
+
+  it("LA PORTE retire LA signature nommée, et elle seule", async () => {
+    const id = await aushangMitUnterschriften();
+    await anschlaegeRepository.lesungZuruecknehmen({ id, leserId: "daniel-hebinger",
+      grund: "Versehentlich getippt", von: "Daniel Hebinger", vonRolle: "mitarbeiter" });
+    const les = await sGet(LESUNGEN_KEY, {});
+    expect(les[id]["daniel-hebinger"]).toBeUndefined();
+    expect(les[id]["erika-b"], "la signature du voisin ne bouge pas").toBeTruthy();
+  });
+
+  it("CE QUE LE SIDECAR PERD, LE JOURNAL LE TIENT (date effacée comprise)", async () => {
+    const id = await aushangMitUnterschriften();
+    const les0 = await sGet(LESUNGEN_KEY, {});
+    const wann = les0[id]["daniel-hebinger"];
+    await anschlaegeRepository.lesungZuruecknehmen({ id, leserId: "daniel-hebinger",
+      grund: "Versehentlich getippt", von: "Daniel Hebinger", vonRolle: "mitarbeiter" });
+    const [e] = await eintraege("lesung_zurueckgenommen");
+    expect(e.ref).toBe(id);
+    expect(e.vorher, "la date signée survit au retrait").toBe(wann);
+    expect(e.nachher).toBe(null);
+    expect(e.grund).toBe("Versehentlich getippt");
+    expect(e.details.leserId).toBe("daniel-hebinger");
+    expect(e.details.verbleibendeUnterschriften).toBe(1);
+  });
+
+  it("MOTIF PFLICHT, et on ne retire pas une signature qui n'existe pas", async () => {
+    const id = await aushangMitUnterschriften();
+    await expect(anschlaegeRepository.lesungZuruecknehmen({ id, leserId: "daniel-hebinger", grund: " " }))
+      .rejects.toThrow(/Begründung/);
+    await expect(anschlaegeRepository.lesungZuruecknehmen({ id, leserId: "niemand", grund: "x" }))
+      .rejects.toThrow(/keine Lesebestätigung/);
+    const les = await sGet(LESUNGEN_KEY, {});
+    expect(Object.keys(les[id]).length, "deux refus, deux signatures intactes").toBe(2);
+  });
+});
+
+// ------------------------------------------------------------
+//  ③ ON NOMME CEUX QUI N'ONT PAS SIGNÉ
+// ------------------------------------------------------------
+describe("ANSCHLÄGE · R7 ③ — offeneLeser nomme, le ratio comptait", () => {
+  const quellen = { mitarbeiter: [
+    { id: "daniel-hebinger", name: "Daniel Hebinger" },
+    { id: "erika-b", name: "Erika B" },
+    { id: "ahmet-y", name: "Ahmet Y" },
+  ], droles: ["master"] };
+
+  it("LES NOMS, PAS LE NOMBRE — et dans le même ensemble que le dénominateur", async () => {
+    const id = await aushangMitUnterschriften();
+    const a = (await anschlaegeRepository.list()).items.find((x) => x.id === id);
+    const les = await sGet(LESUNGEN_KEY, {});
+    const offen = offeneLeser(a, les, quellen);
+    expect(offen.map((p) => p.name), "un seul n'a pas signé, et il a un nom")
+      .toEqual(["Ahmet Y"]);
+    // n°54 : la Disposition ne se glisse pas dans une liste de Mitarbeiter.
+    expect(offen.some((p) => String(p.id).includes("master"))).toBe(false);
+  });
+
+  it("PERSONNE NE MANQUE : la liste est vide, pas « inconnue »", async () => {
+    const id = await aushangMitUnterschriften();
+    await anschlaegeRepository.alsGelesen({ id, leserId: "ahmet-y" });
+    const a = (await anschlaegeRepository.list()).items.find((x) => x.id === id);
+    expect(offeneLeser(a, await sGet(LESUNGEN_KEY, {}), quellen)).toEqual([]);
+  });
+
+  it("UN AVIS CIBLÉ ne réclame qu'à ceux qu'il vise", async () => {
+    const r = await anschlaegeRepository.erstellen({ titel: "Nur Sakras", zielgruppe: ["sakra"], von: "Chefin" });
+    const offen = offeneLeser(r.anschlag, {}, { ...quellen,
+      istSakra: (m) => m.id === "ahmet-y" });
+    expect(offen.map((p) => p.id)).toEqual(["ahmet-y"]);
+  });
+});
+
+// ------------------------------------------------------------
+//  LE RENDU — les boutons existent POUR CELUI QUI GÈRE, et pour lui seul.
+// ------------------------------------------------------------
+vi.mock("../hooks.js", () => ({
+  useAnschlaege: () => ({
+    laedt: false,
+    liste: [{ id: "a1", titel: "Betriebsversammlung", text: "15:00", von: "Chefin",
+      zielgruppe: "alle", ts: "2026-09-04T06:00:00Z" }],
+    lesungen: {}, ungelesen: 0, leserId: "daniel-hebinger",
+    hatGelesen: () => false,
+    bilanz: () => ({ gelesen: 2, gesamt: 6, dispo: 0, alle: 2 }),
+    offeneLeser: () => [{ id: "ahmet-y", name: "Ahmet Y" }, { id: "erika-b", name: "Erika B" }],
+    erstellen: async () => {}, loeschen: async () => {}, alsGelesen: async () => {},
+    aendern: async () => {}, lesungZuruecknehmen: async () => {}, erinnern: async () => {},
+  }),
+}));
+
+describe("ANSCHLÄGE · R7 — le rendu de SchwarzesBrett", () => {
+  it("SANS LE DROIT DE GÉRER : ni ✎, ni 🔔, ni liste de noms", () => {
+    const html = renderToStaticMarkup(<SchwarzesBrett leser={{ id: "x" }} darfVerwalten={false} />);
+    expect(html).not.toContain("an-offene");
+    expect(html).not.toContain("Erinnern");
+    expect(html, "un lecteur ne corrige pas l'avis de la direction").not.toContain("✎");
+  });
+
+  it("AVEC LE DROIT : ✎ corriger, le compte NOMMÉ, et le rappel", () => {
+    const html = renderToStaticMarkup(<SchwarzesBrett leser={{ id: "x" }} darfVerwalten />);
+    expect(html).toContain("✎");
+    expect(html).toContain("an-offene");
+    expect(html, "S62 : deux personnes, pas « 2/6 »").toContain("2 ");
+    expect(html).toContain("Erinnern");
+  });
+});

@@ -26,7 +26,9 @@ import { istGenehmigt, betragDerAnfrage } from "../../kraftstoff/logic.js";
 import { kostenKategorieLabel } from "../../verwaltung/logic.js";
 import { useStatistik } from "../hooks.js";
 // La garde du mois clos — la MÊME fonction que la porte, jamais une copie.
-import { monatsWache } from "../repository.js";
+// `statistikRepository` (04.09, ronde 7) : la reprise EN MASSE et le journal
+// du Leistungszeitraum passent par la porte, pas par un geste d'écran.
+import { monatsWache, statistikRepository } from "../repository.js";
 import {
   PERIODEN, periodeLabel, periodenKey, periodenTitel, inPeriode,
   zuordnungStatusInfo, kostenZuordnungListe, kostenPositionLabel,
@@ -237,7 +239,10 @@ function baustellenNamen(data) {
 // ============================================================
 //  1) KOSTEN-ZUORDNUNG — Vorschläge à prüfen (Wortlaut §20)
 // ============================================================
-function ZuordnungTab({ st, data, toast, drole }) {
+/* Exporté pour le banc de rendu de la ronde 7 (même raison que
+   `RechnungZeitraumVorschlag` ci-dessous) : le bouton de masse « ↩ Alle
+   Zuordnungen zurücksetzen » se prouve RENDU, pour le bon profil. */
+export function ZuordnungTab({ st, data, toast, drole }) {
   const namen = useMemo(() => baustellenNamen(data), [data]);
   // S59 (audit SZENARIEN) — « StatistikBereich.jsx n'appelle jamais
   // darfSchreiben : les boutons l.346-364 restent armés ». Winter cliquait
@@ -306,6 +311,39 @@ function ZuordnungTab({ st, data, toast, drole }) {
     setBusy(false);
   };
 
+  /* 04.09.2026, ronde 7 — L'INVERSE DU GESTE DE MASSE (ronde-6-offen, rang 1).
+     « ⚡ Alle Vorschläge annehmen » décide de N positions d'un clic ; revenir
+     demandait de rouvrir N cartes et de cliquer N fois « Zurücksetzen ». Une
+     asymétrie de cet ordre-là n'est pas une gêne d'ergonomie : c'est ce qui
+     fait qu'on ne revient pas, et donc que la décision est définitive en
+     pratique tout en se disant révisable. Le bouton porte les mêmes gardes
+     que son jumeau — le rôle (`darf`), le mois clos position par position
+     (la porte saute les bloquées et les NOMME), et en plus le MOTIF, parce
+     que défaire N imputations d'argent est une décision. */
+  const alleZuruecksetzen = async () => {
+    if (!erledigt.length) return;
+    const a = await frage({
+      titel: tt("Alle Zuordnungen zurücksetzen?"), gefahr: true,
+      text: `${erledigt.length} ${tt("Entscheidung(en) kehren in die Vorschlagsliste zurück.")}`,
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
+      okLabel: tt("Zurücksetzen"),
+    });
+    if (!a || !a.ok) return;
+    setBusy(true);
+    try {
+      const daten = {}; for (const kp of erledigt) daten[kp.id] = kp.datum || null;
+      const r = await statistikRepository.zuordnungenZuruecksetzen({
+        kostenIds: erledigt.map((kp) => kp.id), akteur: akteurName(drole), drole,
+        grund: a.text, daten });
+      const gesperrt = (r.gesperrt || []).length;
+      toast && toast(tt("Zuordnungen zurückgesetzt") + ` (${(r.zurueck || []).length})`
+        + (gesperrt ? ` · ⚠ ${gesperrt} ${tt("im abgeschlossenen Monat übersprungen")}` : "")
+        + (r.serverOffen ? ` · ⚠ ${tt("Server noch nicht zurückgesetzt — bitte melden")}` : ""),
+      gesperrt || r.serverOffen ? "err" : undefined);
+    } catch (e) { toast && toast(String(e.message || e), "err"); }
+    setBusy(false);
+  };
+
   return (
     <div className="kf-lt stk">
       <section className="sec">
@@ -330,6 +368,10 @@ function ZuordnungTab({ st, data, toast, drole }) {
         <div className="sec-h"><span className="sec-n">✅</span>
           <span className="sec-t">{tt("BEREITS ZUGEORDNET")} ({erledigt.length})</span></div>
         <div className="sec-b">
+          {erledigt.length > 0 && darf &&
+            <button className="btn ghost" style={{ marginBottom: 8 }} disabled={busy} onClick={alleZuruecksetzen}>
+              ↩ {busy ? tt("…") : tt("Alle Zuordnungen zurücksetzen")} ({erledigt.length})
+            </button>}
           {!erledigt.length && <div className="hint">{tt("Noch nichts entschieden.")}</div>}
           <div className="kf-liste">
             {erledigt.map((kp) => (
@@ -405,15 +447,77 @@ function ZuordnungItem({ kp, namen, onEntscheide, erledigt, darf = true }) {
 // ============================================================
 // Audit 23.07 : formatage LOCAL (toISOString basculait en UTC → dernier jour du Zeitraum exclu).
 const isoTag = (d) => { if (!d) return ""; const x = d instanceof Date ? d : new Date(d); return isNaN(x) ? "" : `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`; };
-function RechnungZeitraumVorschlag({ fin, setFin, rechnreg, toast }) {
-  const [offen, setOffen] = useState(false);
+/* Exporté (comme `RentabilitaetTab`) pour que le banc de la ronde 7 RENDE ce
+   panneau par react-dom/server au lieu de lire son texte source : c'est la
+   seule façon de prouver que le bouton ↩ est là pour le Statistiker et absent
+   pour le Kraftstoff-Profil. */
+export function RechnungZeitraumVorschlag({ fin, setFin, rechnreg, toast, drole = "statistiker",
+  offenVorgabe = false }) {
+  // `offenVorgabe` : le panneau est REPLIÉ pour l'homme (il l'était déjà) et se
+  // rend DÉPLIÉ pour le banc — sans quoi un rendu statique ne verrait jamais
+  // que l'en-tête, et le bouton ↩ ne pourrait pas être prouvé présent pour le
+  // Statistiker et absent pour les autres. Aucun appelant d'écran ne la passe.
+  const [offen, setOffen] = useState(!!offenVorgabe);
   const F = fin || {};
   const rows = useMemo(() => ausgangNummern(rechnreg), [rechnreg]);
+  // 04.09.2026, ronde 7 — LE DROIT SE DEMANDE ICI AUSSI. Ce panneau
+  // redistribue l'Erlös d'une facture sur d'autres Baustellen
+  // (`lib/geld.js:216`) : c'est le domaine « kosten », comme la Zuordnung.
+  // Le tableau restait éditable pour tous les profils qui voyaient l'écran.
+  const darf = darfSchreiben("kosten", drole);
   if (!setFin || !rows.length) return null;
   const regZeit = F.regZeit || {};
   const setZ = (nr, patch) => setFin({ ...F, regZeit: { ...regZeit, [nr]: { ...(regZeit[nr] || {}), ...patch } } });
-  const reset = (nr) => { const n = { ...regZeit }; delete n[nr]; setFin({ ...F, regZeit: n }); };
-  const uebernehmen = (r) => { setZ(r.nr, { von: isoTag(r.von), bis: isoTag(r.bis), akzeptiert: true }); toast && toast(tt("Leistungszeitraum übernommen")); };
+  /* 04.09.2026, ronde 7 (ronde-6-offen, rang 3) — CE GESTE NE LAISSAIT AUCUNE
+     TRACE. Accepter, changer ou défaire un Leistungszeitraum déplace le
+     montant d'une facture d'un jeu de chantiers à un autre : de l'argent
+     change de Baustelle, et personne ne pouvait dire le lendemain qui l'avait
+     fait. Les trois gestes passent maintenant par la porte
+     (`statistikRepository.rechnungZeitraum*`), qui pose le droit, le verrou
+     du mois clos sur les DEUX bornes, le motif quand on défait, et la ligne
+     de Verlauf avec l'ancienne période et la nouvelle. L'écran n'écrit
+     `setFin` QUE si la porte a dit oui. */
+  const uebernehmen = async (r) => {
+    try {
+      const neu = await statistikRepository.rechnungZeitraumSetzen({
+        nr: r.nr, von: isoTag(r.von), bis: isoTag(r.bis),
+        akteur: akteurName(drole), drole, vorher: regZeit[r.nr] || null });
+      setZ(r.nr, neu);
+      toast && toast(tt("Leistungszeitraum übernommen"));
+    } catch (e) { toast && toast(String(e.message || e), "err"); }
+  };
+  /** La période saisie À LA MAIN devient une décision : elle se confirme, avec
+   *  un motif dès qu'elle en remplace une déjà acceptée. */
+  const aenderungUebernehmen = async (r) => {
+    const ov = regZeit[r.nr] || {};
+    let grund = null;
+    if (ov.akzeptiert) {
+      const a = await frage({ titel: tt("Grund der Änderung? (Pflicht)"),
+        text: tt("Der Betrag dieser Rechnung wird auf andere Baustellen verteilt. Der alte Zeitraum bleibt im Verlauf."),
+        eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Übernehmen") });
+      if (!a || !a.ok) return;
+      grund = a.text;
+    }
+    try {
+      const neu = await statistikRepository.rechnungZeitraumSetzen({
+        nr: r.nr, von: ov.von || isoTag(r.von), bis: ov.bis || isoTag(r.bis),
+        akteur: akteurName(drole), drole, grund, vorher: ov });
+      setZ(r.nr, neu);
+      toast && toast(tt("Leistungszeitraum übernommen"));
+    } catch (e) { toast && toast(String(e.message || e), "err"); }
+  };
+  const reset = async (nr) => {
+    const a = await frage({ titel: tt("Leistungszeitraum zurücksetzen?"), gefahr: true,
+      text: tt("Der automatische Vorschlag gilt wieder — der Erlös verteilt sich neu."),
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true }, okLabel: tt("Zurücksetzen") });
+    if (!a || !a.ok) return;
+    try {
+      await statistikRepository.rechnungZeitraumZuruecksetzen({
+        nr, akteur: akteurName(drole), drole, grund: a.text, vorher: regZeit[nr] || null });
+      const n = { ...regZeit }; delete n[nr]; setFin({ ...F, regZeit: n });
+      toast && toast(tt("Leistungszeitraum zurückgesetzt"));
+    } catch (e) { toast && toast(String(e.message || e), "err"); }
+  };
   const offeneVorschlaege = rows.filter((r) => !regZeit[r.nr]).length;
 
   return (
@@ -443,17 +547,24 @@ function RechnungZeitraumVorschlag({ fin, setFin, rechnreg, toast }) {
               <td className="r tnum">{eur(r.eingNetto != null ? r.eingNetto : r.brutto)}</td>
               <td>
                 <div className="zr-cell">
-                  <input className="inp zr-date" type="date" value={von} onChange={(e) => setZ(r.nr, { von: e.target.value })} />
+                  <input className="inp zr-date" type="date" value={von} disabled={!darf} onChange={(e) => setZ(r.nr, { von: e.target.value })} />
                   <span className="zr-sep"> – </span>
-                  <input className="inp zr-date" type="date" value={bis} onChange={(e) => setZ(r.nr, { bis: e.target.value })} />
+                  <input className="inp zr-date" type="date" value={bis} disabled={!darf} onChange={(e) => setZ(r.nr, { bis: e.target.value })} />
                 </div>
               </td>
               <td>{akz ? <span className="wchip green">✓ {tt("übernommen")}</span>
                 : ov ? <span className="wchip amber">{tt("geändert")}</span>
                 : <span className="wchip slate">{tt("Vorschlag (auto)")}</span>}</td>
               <td className="r">
-                {!ov && <button className="btn ok sm" onClick={() => uebernehmen(r)}>✓ {tt("Übernehmen")}</button>}
-                {ov && <button className="btn ghost sm" onClick={() => reset(r.nr)}>{tt("zurücksetzen")}</button>}
+                {!darf && <span className="fns">{tt("Nur Geschäftsführung, Administrator und Statistiker ordnen Kosten zu.")}</span>}
+                {darf && !ov && <button className="btn ok sm" onClick={() => uebernehmen(r)}>✓ {tt("Übernehmen")}</button>}
+                {/* La période frappée à la main est une décision : elle se
+                    confirme (avec motif si elle en remplace une acceptée). */}
+                {darf && ov && !akz &&
+                  <button className="btn ok sm" onClick={() => aenderungUebernehmen(r)}>✓ {tt("Änderung übernehmen")}</button>}
+                {darf && akz &&
+                  <button className="btn ok sm" onClick={() => aenderungUebernehmen(r)}>✎ {tt("Änderung übernehmen")}</button>}
+                {darf && ov && <button className="btn ghost sm" onClick={() => reset(r.nr)}>↩ {tt("zurücksetzen")}</button>}
               </td>
             </tr>);
           })}</tbody>
@@ -659,7 +770,7 @@ export function RentabilitaetTab({ ctx, goto }) {
 
   return (
     <div className="kf-lt stk">
-      <RechnungZeitraumVorschlag fin={ctx.fin} setFin={ctx.setFin} rechnreg={ctx.rechnreg} toast={ctx.toast} />
+      <RechnungZeitraumVorschlag fin={ctx.fin} setFin={ctx.setFin} rechnreg={ctx.rechnreg} toast={ctx.toast} drole={ctx.drole} />
       <section className="sec">
         <div className="sec-h"><span className="sec-n">📈</span>
           <span className="sec-t">{tt("RENTABILITÄT JE BAUSTELLE")}</span>

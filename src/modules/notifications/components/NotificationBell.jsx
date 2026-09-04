@@ -9,6 +9,7 @@
 // ============================================================
 import { useState, useRef, useEffect } from "react";
 import { tt } from "../../../i18n.js";
+import { frage } from "../../../lib/frage.js";
 import { useNotifications } from "../hooks.js";
 import { zaehleUngelesen } from "../logic.js";
 import NotificationCenter from "./NotificationCenter.jsx";
@@ -29,7 +30,9 @@ const GLOCKE = (
 export default function NotificationBell({ who, userId, onOpen, onEntscheidung, toast, quittiert = true }) {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef(null);
-  const { list, laedt, markGelesen, markAlleGelesen, bestaetigen, ablehnen, erinnern, refresh } =
+  const { list, laedt, markGelesen, markAlleGelesen, bestaetigen, ablehnen, erinnern, refresh,
+    markUngelesen, quittungZuruecknehmen, letzteLesemarkierungZuruecknehmen,
+    ablehnungGrundKorrigieren } =
     useNotifications(who, { userId });
   const anzahl = zaehleUngelesen(list);
 
@@ -61,7 +64,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
   //                 l'action, sinon celui de la notif) ;
   //  - bestaetigen/ablehnen/snooze → s'exécutent INLINE, la cloche reste ouverte
   //    et la liste se rafraîchit (la notif passe erledigt ou est repoussée).
-  const handleAktion = async (n, aktion) => {
+  const handleAktion = async (n, aktion, opt) => {
     if (!aktion) return;
     if (aktion.kind === "nav") {
       if (quittiert && !n.gelesen_am) markGelesen(n.id);
@@ -79,9 +82,41 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
       if (!ok) return;
     }
     if (aktion.kind === "bestaetigen") { if (!n.bestaetigt_am) bestaetigen(n.id); return; }
-    if (aktion.kind === "ablehnen") { ablehnen(n.id); return; }
-    if (aktion.kind === "snooze") { erinnern(n.id); return; }
+    // 04.09.2026 — R7 : le MOTIF saisi dans le panneau descend enfin jusqu'à
+    // la porte. `ablehnen(who, id, grund)` l'attendait depuis toujours ;
+    // l'écran appelait `ablehnen(n.id)` et le troisième argument restait
+    // `undefined` (audit l.300). Et le snooze porte SES heures : 3 h par
+    // défaut, 24 h quand le bouton voisin le dit (SZENARIEN S73).
+    if (aktion.kind === "ablehnen") { ablehnen(n.id, (opt && opt.grund) || null); return; }
+    if (aktion.kind === "snooze") { erinnern(n.id, aktion.stunden || 3); return; }
   };
+
+  //  Les trois portes de correction du 04.09 (G8 : elles étaient nées la
+  //  veille sans un bouton). `quittiert === false` = vue empruntée : on ne
+  //  défait pas plus la lecture de quelqu'un qu'on ne la pose.
+  const korrigieren = quittiert ? async (n, art, grund) => {
+    try {
+      if (art === "ungelesen") await markUngelesen(n.id, grund);
+      // Le motif corrigé EST le texte saisi ; la porte demande en plus
+      // pourquoi il change, et l'ancien reste au Verlauf (vorher → nachher).
+      else if (art === "ablehnungGrund")
+        await ablehnungGrundKorrigieren(n.id, grund, tt("Grund der Ablehnung korrigieren"));
+      else await quittungZuruecknehmen(n.id, grund);
+      toast && toast("↩ " + tt("Entscheidung ändern") + " — " + tt("Erledigt"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  } : null;
+
+  const lesemarkierungZurueck = quittiert ? async () => {
+    const a = await frage({ titel: tt("Alle-gelesen zurücknehmen"),
+      text: tt("Nur der letzte Klick „Alle als gelesen“ wird zurückgenommen"),
+      eingabe: { label: tt("Grund"), pflicht: true },
+      okLabel: tt("Zurücknehmen") });
+    if (!a || !a.ok) return;
+    try {
+      const r = await letzteLesemarkierungZuruecknehmen(a.text);
+      toast && toast("↩ " + (r && r.anzahl ? r.anzahl + " " : "") + tt("wieder ungelesen"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  } : null;
 
   return (
     <div className="nbell-wrap" ref={wrapRef}>
@@ -103,6 +138,8 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
               onOeffnen={oeffne}
               onAktion={handleAktion}
               onAlleGelesen={quittiert ? markAlleGelesen : null}
+              onKorrigieren={korrigieren}
+              onLesemarkierungZurueck={lesemarkierungZurueck}
               onAufgeraeumt={refresh} toast={toast}
               onClose={() => setOpen(false)} />
           </div>

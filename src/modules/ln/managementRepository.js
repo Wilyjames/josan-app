@@ -369,6 +369,51 @@ const _lnManagementRepositoryRoh = {
     return { ln: neu };
   },
 
+  // ============================================================
+  //  04.09.2026 — WILFRID TRANCHE : UN LEISTUNGSZEITRAUM CONFIRMÉ SE RETIRE
+  //  (audit SZENARIEN-100, ligne 95).
+  //
+  //  CE QUI ÉTAIT MESURÉ : `boxAkzeptieren` / `boxManuellZuordnen` posent le
+  //  haken LN sur TOUS les jours du Zeitraum d'un coup — c'est tout leur
+  //  intérêt, et c'est aussi tout le danger. Un Zeitraum confirmé sur la
+  //  mauvaise box couvrait une semaine entière de prestations comme
+  //  « justifiées », et la seule sortie offerte était la RÉAFFECTATION
+  //  (`boxNeuZuordnen`) : il fallait donc désigner une AUTRE Baustelle pour
+  //  défaire une attribution qui n'aurait dû exister nulle part. Aucun bouton
+  //  ne disait simplement « ce LN ne couvre pas cette période ».
+  //
+  //  LA REPRISE NE DÉTRUIT RIEN : le box rec reste, `bestaetigt` retombe à
+  //  `false`, et `zuordnungZurueck` garde qui avait confirmé, quand, et
+  //  pourquoi on est revenu dessus. Les jours redeviennent « ohne LN » — c'est
+  //  le hook qui décoche, comme il coche à l'aller. Rôle habilité (même liste
+  //  que les autres reprises LN), motif obligatoire, verrou du mois clos : une
+  //  facture s'est peut-être déjà appuyée sur cette période.
+  // ============================================================
+  async boxZuordnungAufheben({ tag, bi, grund, akteur, rolle = null, schreibRechte = null,
+    monat = null, baustelle }) {
+    const rf = lnRolleFehler(rolle, schreibRechte);
+    if (rf) throw new Error(rf);
+    if (!grund || !String(grund).trim()) throw new Error(ttFor("de", "Grund ist Pflicht"));
+    const key = boxKey(tag, bi);
+    const ln0 = await sGet(LN_KEY, {});
+    const alt = ln0[key] || null;
+    if (!alt || !alt.bestaetigt)
+      throw new Error(ttFor("de", "Für diese Baustelle ist kein Leistungszeitraum bestätigt"));
+    const mv = await lnMonatVerriegelt(monat);
+    if (mv) throw new Error(mv);
+    const jetzt = new Date().toISOString();
+    const neuRec = { ...alt, bestaetigt: false, tage: [],
+      zuordnungZurueck: { von: akteur || "LN-Management", ts: jetzt, grund: String(grund).trim(),
+        warTage: Array.isArray(alt.tage) ? alt.tage : [],
+        warVon: alt.von || null, warBis: alt.bis || null, warAkteur: alt.akteur || null } };
+    const ln = await setRec(key, neuRec);
+    await logEreignis({ aktion: "ln_zeitraum_aufgehoben", akteur, ref: key,
+      vorher: "bestaetigt", nachher: "offen", grund: String(grund).trim(),
+      details: { baustelle, von: alt.von || null, bis: alt.bis || null,
+        anzahl: (Array.isArray(alt.tage) ? alt.tage : []).length } });
+    return { ln, rec: neuRec };
+  },
+
   /** P4-Korr — réassignation d'un LN de Baustellenbox à une AUTRE Baustellenbox
    *  (Wortlaut §86 : « sil est deja assigné … reassigner a un nouveau
    *  chantier »). Le hook décoche l'ancienne box et coche la nouvelle (updateWeek) ;
@@ -427,11 +472,59 @@ const _lnManagementRepositoryRoh = {
 
   /** Gestion des fichiers reçus (Wortlaut) : bearbeiten & löschen. Supprime le
    *  fichier, garde les métadonnées (statut/nom/Nachweis) — miroir SpeicherView. */
-  async dateiLoeschen({ key, rec, akteur, baustelle, art = "ln" }) {
-    if (rec && rec.fileId) { try { await sSet("file:" + rec.fileId, null); } catch { /* déjà libéré */ } }
-    const neuRec = { ...(rec || {}), fileId: null, freigegeben: true, freiTs: new Date().toISOString() };
+  // ============================================================
+  //  04.09.2026 — WILFRID TRANCHE : UN NACHWEIS NE S'ÉVAPORE PAS
+  //  (audit SZENARIEN-100, ligne 97).
+  //
+  //  CE QUI ÉTAIT MESURÉ : `sSet("file:" + fileId, null)` DÉTRUISAIT le
+  //  binaire, et les deux boutons 🗑 de `LnManagementView` l'appelaient sans
+  //  la moindre confirmation — un doigt sur un téléphone, et la PREUVE d'une
+  //  prestation facturable était partie. Le Sakra qui l'avait déposée n'avait
+  //  aucun moyen de la remettre : il fallait la redemander au chantier.
+  //
+  //  LA DOCTRINE DE LA MAISON, appliquée mot pour mot : une pièce qui porte
+  //  une preuve va à la CORBEILLE, jamais au néant. Le binaire RESTE dans le
+  //  magasin ; ce qui change, c'est que le LN ne le désigne plus (`fileId:
+  //  null` — les lecteurs voient exactement ce qu'ils voyaient), et que
+  //  `dateiPapierkorb` NOMME qui l'a retiré, quand, pourquoi, et sous quel id
+  //  le fichier attend. `dateiWiederherstellen` le raccroche.
+  //
+  //  Le motif reste FACULTATIF ICI : six appelants historiques (les scénarios
+  //  et le Baustellen-Postfach) n'en passent pas, et un refus les casserait
+  //  sans rien protéger. C'est l'ÉCRAN qui l'exige, par la `frage()` de la
+  //  maison — comme partout où un geste se confirme.
+  // ============================================================
+  async dateiLoeschen({ key, rec, akteur, baustelle, art = "ln", grund = "" }) {
+    const jetzt = new Date().toISOString();
+    const alt = rec || {};
+    const neuRec = { ...alt, fileId: null, freigegeben: true, freiTs: jetzt,
+      ...(alt.fileId
+        ? { dateiPapierkorb: { fileId: alt.fileId, fname: alt.fname || "",
+              von: akteur || "LN-Management", ts: jetzt,
+              grund: String(grund || "").trim() || null } }
+        : {}) };
     const ln = await setRec(key, neuRec);
-    await logEreignis({ aktion: "datei_geloescht", akteur, ref: key, details: { baustelle, art } });
+    await logEreignis({ aktion: "datei_geloescht", akteur, ref: key,
+      vorher: alt.fileId || null, nachher: null,
+      grund: String(grund || "").trim() || undefined,
+      details: { baustelle, art, fname: alt.fname || null } });
+    return { ln, rec: neuRec };
+  },
+
+  /** Le retour de la corbeille : le binaire n'a jamais bougé, on le RACCROCHE.
+   *  Rien ne se restaure tout seul — c'est un geste, avec sa trace. */
+  async dateiWiederherstellen({ key, rec, akteur, baustelle, art = "ln" }) {
+    const ln0 = await sGet(LN_KEY, {});
+    const alt = rec || ln0[key] || null;
+    const korb = alt && alt.dateiPapierkorb;
+    if (!korb || !korb.fileId) throw new Error(ttFor("de", "Keine gelöschte Datei zu diesem Nachweis"));
+    const neuRec = { ...alt, fileId: korb.fileId, fname: korb.fname || alt.fname || "",
+      dateiPapierkorb: null,
+      dateiWiederhergestellt: { von: akteur || "LN-Management", ts: new Date().toISOString() } };
+    const ln = await setRec(key, neuRec);
+    await logEreignis({ aktion: "datei_wiederhergestellt", akteur, ref: key,
+      vorher: null, nachher: korb.fileId,
+      details: { baustelle, art, fname: korb.fname || null } });
     return { ln, rec: neuRec };
   },
 

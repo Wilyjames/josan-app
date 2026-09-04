@@ -7,7 +7,7 @@
 //  Baustelle | Büro | Gesamt — trois colonnes, jamais fusionnées.
 //  Accessible : Lohn, GF, Admin — et Einsatzleitung en LECTURE (Bloc 15).
 // ============================================================
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -40,6 +40,12 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   // 04.09.2026 — la reprise d'une validation d'heures : jamais sans motif.
   const [aufhebenFuer, setAufhebenFuer] = useState(null);
   const [aufhebenGrund, setAufhebenGrund] = useState("");
+  // 04.09.2026 — la CORRECTION d'une écriture : la ligne ciblée, ses champs et
+  // son motif. Le motif ne vit pas dans `korrForm` : il ne se garde pas d'une
+  // correction à l'autre.
+  const [korrFuer, setKorrFuer] = useState(null);
+  const [korrGrund, setKorrGrund] = useState("");
+  const [korrForm, setKorrForm] = useState({ datum: "", von: "", bis: "", stunden: "", notiz: "" });
 
   const schreibRechte = (sd && sd.schreibrechte) || null;
   // ============================================================
@@ -233,6 +239,9 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
 
   const q = useQuery({ queryKey: BUERO_QK, queryFn: async () => ({
     liste: await bueroRepository.liste(),
+    // 04.09.2026 — la corbeille se LIT à l'écran : une pièce jetée qui ne
+    // s'affiche nulle part est effacée pour de bon aux yeux de qui l'utilise.
+    papierkorb: await bueroRepository.papierkorb(),
     bkonfig: await bueroRepository.konfigListe(),
     abschluesse: await bueroRepository.abschluesse(),
   }) });
@@ -272,6 +281,8 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
 
   const eintraege = useMemo(() => liste.filter((e) => String(e.datum || "").slice(0, 7) === monat)
     .sort((a, b) => String(a.datum).localeCompare(String(b.datum))), [liste, monat]);
+  const korb = useMemo(() => ((q.data && q.data.papierkorb) || [])
+    .filter((e) => String(e.datum || "").slice(0, 7) === monat), [q.data, monat]);
 
   // Baustelle : le calcul EXISTANT du Lohn-Monat — pas un deuxième moteur.
   const baustelle = useMemo(
@@ -454,7 +465,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
               </tr></thead><tbody>
                 {eintraege.map((e) => {
                   const m = (sd.mitarbeiter || []).find((x) => x.id === e.maId);
-                  return (<tr key={e.id}>
+                  return (<Fragment key={e.id}><tr>
                     {/* n°137 : sans le Mitarbeiter dans les Stammdaten, la case
                         affichait son ID BRUT — « 22zxqsj » — comme s'il
                         s'agissait d'un nom. On valide ici des heures qui
@@ -503,14 +514,116 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                             catch (err) { toast && toast(err.message, "err"); }
                           }}>{tt("Validieren")}</button>
                         : <span className="wchip red">{tt("offen")}</span>}</td>
-                    <td className="no-print">{darfBuchen && !geschlossen &&
+                    {/* ============================================================
+                        04.09.2026 — LE « × » QUI DÉTRUISAIT DES HEURES PAYABLES.
+                        Aucune confirmation, aucun motif, et un `filter` sec sur
+                        une ligne qui porte de l'argent : un doigt distrait sur
+                        un téléphone effaçait la date, les heures, l'auteur, la
+                        note et le haken vert. Désormais : une question de la
+                        maison (danger + motif obligatoire), puis la CORBEILLE —
+                        la ligne survit, la paie ne la compte plus, et le bloc
+                        « Papierkorb » plus bas la ramène.
+                        ============================================================ */}
+                    <td className="no-print">{darfBuchen && !geschlossen && <>
+                      <button className="linkbtn" style={{ marginRight: 6 }}
+                        onClick={() => { setKorrFuer(e.id); setKorrGrund("");
+                          setKorrForm({ datum: e.datum, von: e.von || "", bis: e.bis || "",
+                            stunden: e.stunden, notiz: e.notiz || "" }); }}>
+                        ✎ {tt("Korrigieren")}</button>
                       <button className="edp-del" onClick={async () => {
-                        try { await bueroRepository.loeschen(e.id, wer); toast && toast(tt("Gelöscht")); }
+                        const a = await frage({ gefahr: true,
+                          titel: tt("Büro-Stunden in den Papierkorb legen?"),
+                          text: `${e.datum} · ${fh(e.stunden)} h${m ? " · " + m.name : ""}`,
+                          details: tt("Der Eintrag bleibt im Papierkorb und kann wiederhergestellt werden. Für den Lohn zählt er ab sofort nicht mehr."),
+                          okLabel: tt("In den Papierkorb"),
+                          eingabe: { label: tt("Grund (Pflicht)"), pflicht: true } });
+                        if (!a || !a.ok) return;
+                        try { await bueroRepository.loeschen(e.id, wer, a.text, drole || null, schreibRechte);
+                          toast && toast(tt("In den Papierkorb gelegt")); }
                         catch (err) { toast && toast(err.message, "err"); }
-                      }}>{tt("×")}</button>}</td>
-                  </tr>);
+                      }}>{tt("×")}</button></>}</td>
+                  </tr>
+                  {/* ============================================================
+                      04.09.2026 — « SAISIR, CORRIGER, VALIDER » : LE VERBE DU
+                      MILIEU N'AVAIT PAS D'ÉCRAN. Corriger 7,50 h en 5,00 h
+                      exigeait de DÉTRUIRE la ligne et de la ressaisir. Ici, le
+                      chiffre bouge et la ligne reste : le Verlauf porte l'avant
+                      et l'après, le motif est obligatoire, et le haken tombe —
+                      ce qui avait été validé n'était pas ce chiffre-là.
+                      ============================================================ */}
+                  {korrFuer === e.id &&
+                    <tr><td colSpan={7} className="no-print">
+                      <div className="uk-karte">
+                        <div className="uk-kopf"><b className="uk-name">✎ {tt("Büro-Stunden korrigieren")}</b></div>
+                        <div className="fgrid" style={{ marginTop: 8 }}>
+                          <label>{tt("Datum")}
+                            <input className="inp" type="date" value={korrForm.datum}
+                              onChange={(ev) => setKorrForm({ ...korrForm, datum: ev.target.value })} /></label>
+                          <label>{tt("von")}
+                            <input className="inp" placeholder="09:00" value={korrForm.von}
+                              onChange={(ev) => setKorrForm({ ...korrForm, von: ev.target.value })} /></label>
+                          <label>{tt("bis")}
+                            <input className="inp" placeholder="17:00" value={korrForm.bis}
+                              onChange={(ev) => setKorrForm({ ...korrForm, bis: ev.target.value })} /></label>
+                          <label>{tt("oder Std.")}
+                            <input className="inp" type="number" step="0.25" value={korrForm.stunden}
+                              onChange={(ev) => setKorrForm({ ...korrForm, stunden: ev.target.value })} /></label>
+                          <label className="f2">{tt("Notiz")}
+                            <input className="inp" value={korrForm.notiz}
+                              onChange={(ev) => setKorrForm({ ...korrForm, notiz: ev.target.value })} /></label>
+                          <label className="f2">{tt("Grund der Korrektur (Pflicht)")}
+                            <input className="inp" value={korrGrund}
+                              onChange={(ev) => setKorrGrund(ev.target.value)} /></label>
+                          <div className="fakt">
+                            <button className="btn-mini" disabled={!korrGrund.trim()}
+                              title={korrGrund.trim() ? "" : tt("Grund ist Pflicht")}
+                              onClick={async () => {
+                                try {
+                                  await bueroRepository.bearbeiten({ id: e.id, ...korrForm,
+                                    grund: korrGrund, akteur: wer, rolle: drole || null, schreibRechte });
+                                  setKorrFuer(null); setKorrGrund("");
+                                  toast && toast(tt("Büro-Stunden korrigiert"));
+                                } catch (err) { toast && toast(err.message, "err"); }
+                              }}>{tt("Korrektur speichern")}</button>
+                            <button className="linkbtn" onClick={() => setKorrFuer(null)}>{tt("Abbrechen")}</button>
+                          </div>
+                        </div>
+                        {e.korrigiert &&
+                          <div className="fns">{`✎ ${e.korrigiert.von} · ${fh(e.korrigiert.warStunden)} h → ${fh(e.stunden)} h · „${e.korrigiert.grund}“`}</div>}
+                      </div>
+                    </td></tr>}
+                  </Fragment>);
                 })}
               </tbody></table>
+            </div>}
+
+          {/* ============================================================
+              04.09.2026 — LE PAPIERKORB DU BÜRO.
+              Une suppression n'est plus une disparition : la ligne jetée est
+              ICI, avec qui l'a jetée, quand et pourquoi — et un bouton pour la
+              ramener. Sans ce bloc, la corbeille serait un effacement de plus,
+              simplement plus poli.
+              ============================================================ */}
+          {!!korb.length &&
+            <div className="uk-karte no-print" style={{ marginTop: 10 }}>
+              <div className="uk-kopf"><b className="uk-name">🗑 {tt("Papierkorb")} ({korb.length})</b></div>
+              {korb.map((e) => {
+                const m = (sd.mitarbeiter || []).find((x) => x.id === e.maId);
+                return (<div key={e.id} className="rowbtns" style={{ marginTop: 4, alignItems: "center", gap: 8 }}>
+                  <span className="fns"><b>{e.datum}</b>
+                    {` · ${fh(e.stunden)} h · ${m ? m.name : e.maId}`}
+                    {e.loeschGrund ? ` — „${e.loeschGrund}“` : ""}
+                    {e.geloeschtVon ? ` · ${e.geloeschtVon}` : ""}
+                    {e.deletedAt ? ` · ${berlinZeit(e.deletedAt)}` : ""}</span>
+                  <span className="grow" />
+                  {darfBuchen && !geschlossen &&
+                    <button className="btn-mini" onClick={async () => {
+                      try { await bueroRepository.wiederherstellen(e.id, wer, drole || null, schreibRechte);
+                        toast && toast(tt("Wiederhergestellt")); }
+                      catch (err) { toast && toast(err.message, "err"); }
+                    }}>↩ {tt("Wiederherstellen")}</button>}
+                </div>);
+              })}
             </div>}
 
           {/* ============================================================

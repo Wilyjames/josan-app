@@ -40,7 +40,9 @@ const corps = (debut, fin) => {
 };
 
 const DEL_AUSFUEHREN = () => corps("const delSchichtAusfuehren=(bi,d)=>{", "const delSchicht=(bi,d)=>{");
-const DEL_FRAGE = () => corps("const delSchicht=(bi,d)=>{", "const dupB=(bi)=>{");
+// 04.09.2026, ronde 7 — `dupB` est devenu ASYNC (confirmation `frage()` posée
+// avant la duplication) : c'est l'ancre de FIN de ce découpage, donc elle suit.
+const DEL_FRAGE = () => corps("const delSchicht=(bi,d)=>{", "const dupB=async(bi)=>{");
 const TOGGLE = () => corps("const toggleDay=async(bi,d)=>{", "// Émission cloche best-effort");
 
 describe("PLAN · A10 — ce que la suppression d'un jour emporte, et ce qu'elle laisse", () => {

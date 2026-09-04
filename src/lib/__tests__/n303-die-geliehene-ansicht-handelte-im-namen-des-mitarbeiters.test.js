@@ -144,7 +144,8 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
     expect(APP).toMatch(/<SchichtBestaetigung e=\{e\} status=\{bst\} busy=\{bstBusy\|\|nurLesen\} onAntwort=\{antworte\}\/>/);
     expect(APP).toMatch(/const antworte=async\(e2,status,grund\)=>\{\s*if\(nurLesen\)return sperrHinweis\(\);/);
     expect(APP).toMatch(/const wocheOk=async\(\)=>\{\s*if\(nurLesen\)return sperrHinweis\(\);/);
-    expect(APP).toMatch(/const saveIst=\(e,dd,von,bis\)=>\{if\(nurLesen\)return sperrHinweis\(\);/);
+    // 04.09 (ronde 7) : saveIst est async (il consulte istGeschlossen) — la premiere ligne reste la serrure.
+    expect(APP).toMatch(/const saveIst=async\(e,dd,von,bis\)=>\{if\(nurLesen\)return sperrHinweis\(\);/);
     expect(APP).toMatch(/const sendProblem=\(\)=>\{if\(nurLesen\)return sperrHinweis\(\);/);
     expect(APP).toMatch(/const askNotif=async\(\)=>\{if\(nurLesen\)return sperrHinweis\(\);/);
     expect(APP).toMatch(/if\(nurLesen\)return sperrHinweis\(\);\s*\n?\s*if\(!navigator\.geolocation\)/);

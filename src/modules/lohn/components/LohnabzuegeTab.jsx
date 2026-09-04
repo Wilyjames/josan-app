@@ -27,17 +27,29 @@ import { berechneLohnMonat } from "../logic.js";
 // lisible et son calcul sont dans `../farben.js`.
 import { AMBER_LESBAR } from "../farben.js";
 import { queryClient } from "../../../data/queryClient.js";
+// 04.09.2026 — qui REPREND une retenue se lit dans la matrice (domaine
+// « abschluss »), comme au Monatsabschluss et à la Klärung : même service.
+import { rechteDienst } from "../../../lib/dienste.js";
 
 const STATUS_CHIP = {
   vorgeschlagen: { klasse: "amber", ic: "⏳", label: "Wartet auf Entscheidung" },
   bestaetigt: { klasse: "gruen", ic: "✓", label: "Abgezogen" },
   abgelehnt: { klasse: "rot", ic: "✕", label: "Abgelehnt" },
+  // 04.09.2026 — SANS CETTE LIGNE, LA CHIP MENTAIT. Le statut `storniert` que
+  // la porte de retour écrit n'existait pas dans cette table : le repli
+  // affichait « Wartet auf Entscheidung » sur une coupe déjà annulée, et les
+  // deux boutons de décision revenaient avec lui.
+  storniert: { klasse: "blau", ic: "↩", label: "Zurückgenommen" },
 };
 
-function AbzugZeile({ l, bestaetigen, ablehnen, toast }) {
+function AbzugZeile({ l, bestaetigen, ablehnen, stornieren, darfZurueck, toast }) {
   const [busy, setBusy] = useState(false);
   const [ablOffen, setAblOffen] = useState(false);
   const [grund, setGrund] = useState("");
+  // 04.09.2026 — la reprise d'une coupe carburant CONFIRMÉE : son propre motif,
+  // jamais celui du refus (deux décisions distinctes, deux champs).
+  const [stoOffen, setStoOffen] = useState(false);
+  const [stoGrund, setStoGrund] = useState("");
   const chip = STATUS_CHIP[l.status] || STATUS_CHIP.vorgeschlagen;
 
   const ok = async () => {
@@ -54,6 +66,25 @@ function AbzugZeile({ l, bestaetigen, ablehnen, toast }) {
       await ablehnen({ id: l.id, grund });
       toast && toast(tt("Abgelehnt — die Differenz bleibt offen."));
       setAblOffen(false); setGrund("");
+    } catch (e) { toast && toast(e.message, "err"); }
+    setBusy(false);
+  };
+  // ============================================================
+  //  04.09.2026 — L'ARGENT RETENU A UN CHEMIN DE RETOUR (audit rang 1).
+  //  « Erst deine Bestätigung zieht den Betrag ab » (le hint de cet écran) :
+  //  une fois confirmée, la coupe ne laissait plus qu'une chip verte, et le
+  //  compte carburant du Mitarbeiter était remis à zéro. Une confirmation sur
+  //  la mauvaise ligne prenait donc de l'argent SANS aucune porte de retour.
+  //  La porte (`kraftstoff#lohnabzugStornieren`) rejoue la contre-écriture ;
+  //  ici, son bouton — motif obligatoire, rôle habilité, refus si le mois est
+  //  clos (la porte le dit, l'écran le montre par `toast`).
+  // ============================================================
+  const storno = async () => {
+    setBusy(true);
+    try {
+      await stornieren({ id: l.id, grund: stoGrund });
+      toast && toast(tt("Entscheidung zurückgenommen"));
+      setStoOffen(false); setStoGrund("");
     } catch (e) { toast && toast(e.message, "err"); }
     setBusy(false);
   };
@@ -83,6 +114,22 @@ function AbzugZeile({ l, bestaetigen, ablehnen, toast }) {
         ✓ {l.bestaetigtVon || tt("Lohnbuchhaltung")} · {tsLabel(l.bestaetigtAm)}
         {l.gekuerzt ? ` · ${tt("gekürzt von")} ${euro(l.gekuerzt)}` : ""}
       </span>}
+      {l.status === "bestaetigt" && darfZurueck && !stoOffen &&
+        <button className="btn-ghost sm no-print" disabled={busy}
+          onClick={() => { setStoOffen(true); setStoGrund(""); }}>
+          ↩ {tt("Entscheidung zurücknehmen")}</button>}
+      {l.status === "bestaetigt" && stoOffen && (
+        <div className="kf-beleg-row" style={{ width: "100%" }}>
+          <input className="inp" value={stoGrund} placeholder={tt("Grund (Pflicht)")}
+            onChange={(e) => setStoGrund(e.target.value)} />
+          <button className="btn-ghost sm" disabled={busy || !clean(stoGrund)}
+            title={clean(stoGrund) ? "" : tt("Grund ist Pflicht")}
+            onClick={storno}>{tt("Zurücknehmen")}</button>
+          <button className="linkbtn" onClick={() => setStoOffen(false)}>{tt("Abbrechen")}</button>
+        </div>
+      )}
+      {l.status === "storniert" && l.stornoGrund &&
+        <span className="kf-bew-n">↩ {l.storniertVon || "—"} · „{l.stornoGrund}“</span>}
       {l.status === "abgelehnt" && l.abgelehntGrund &&
         <span className="kf-bew-n">„{l.abgelehntGrund}“</span>}
 
@@ -99,8 +146,14 @@ function AbzugZeile({ l, bestaetigen, ablehnen, toast }) {
 }
 
 export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
-  einsaetze = [], sd = null, konfig = null, ist = {}, statusMap = null }) {
-  const az = useLohnabzuege({ monat, bearbeiter });
+  einsaetze = [], sd = null, konfig = null, ist = {}, statusMap = null, drole = null }) {
+  // 04.09.2026 — QUI REVIENT SUR UNE RETENUE. Les DEUX portes de retour de cet
+  // écran (carburant et Vorschuss) jugent contre le domaine « abschluss » —
+  // c'est la même matière que la clôture du mois : la paie d'un mois. L'écran
+  // lit la MÊME matrice, jamais une liste recopiée.
+  const schreibRechte = (sd && sd.schreibrechte) || null;
+  const darfZurueck = rechteDienst.darf("abschluss", drole || "", schreibRechte);
+  const az = useLohnabzuege({ monat, bearbeiter, rolle: drole || null });
   const summeOffen = az.offen.reduce((s, l) => s + (+l.betrag || 0), 0);
   // n°114/115 : les Vorschüsse — l'Übersicht ET la coupe au 15.
   // La racine de clé est celle du DOMAINE (« sonstige_antraege »), pas un mot
@@ -131,6 +184,12 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
   const [teilFuer, setTeilFuer] = useState(null);
   const [teilBetrag, setTeilBetrag] = useState("");
   const [teilGrund, setTeilGrund] = useState("");
+  // 04.09.2026 — reprendre UNE coupe de Vorschuss : la demande ciblée, l'index
+  // de la coupe dans `abzuege`, et son motif. L'index compte : une demande peut
+  // porter plusieurs coupes partielles, et on n'annule que celle qu'on montre.
+  const [stoFuer, setStoFuer] = useState(null);
+  const [stoIndex, setStoIndex] = useState(0);
+  const [stoGrund, setStoGrund] = useState("");
   // 11.08 — CE QUE LE MOIS PEUT ENCORE PORTER.
   //
   // Mesuré à l'écran : 450,12 € retenus sur un mois qui produit 333,28 €, et
@@ -188,6 +247,35 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
       // et la Verwaltung, pas seulement dans cet onglet.
       queryClient.invalidateQueries({ queryKey: ["sonstige_antraege"] });
       toast && toast(`✂ ${tt("Vom Lohn abgezogen")} — ${euro(a.betrag)}`);
+    } catch (e) { toast && toast(e.message, "err"); }
+    setBusyId(null);
+  };
+
+  // ============================================================
+  //  04.09.2026 — LA COUPE DE VORSCHUSS SE DÉFAIT (audit ligne 77, rang 1).
+  //
+  //  `vorschussAbziehen` écrit une ligne dans `abzuege` — c'est elle que la
+  //  paie additionne — et l'écran ne montrait plus qu'une puce « ✂ abgezogen ».
+  //  Une coupe posée sur la mauvaise demande, le mauvais mois ou le mauvais
+  //  montant restait sur le salaire du Mitarbeiter POUR TOUJOURS.
+  //
+  //  La porte vit dans `antraege/repository.js#abzugStornieren` : elle retire
+  //  la ligne de `abzuege`, la conserve dans `abzugStornos`, rouvre l'accord et
+  //  reporte l'échéance au 15 suivant. Elle exige le rôle (domaine
+  //  « abschluss »), un motif, refuse un mois de paie clos, trace et sonne.
+  //  L'appel passe par le repository — le même chemin que `abziehen` juste
+  //  au-dessus : deux écritures voisines de cet écran ne prennent pas deux
+  //  routes différentes vers le même dépôt.
+  // ============================================================
+  const stornieren = async (a, i) => {
+    setBusyId(a.id);
+    try {
+      await sonstigeAntraegeRepository.abzugStornieren({ id: a.id, abzugIndex: i,
+        grund: stoGrund, akteur: bearbeiter, rolle: drole || null });
+      setStoFuer(null); setStoGrund("");
+      queryClient.invalidateQueries({ queryKey: ["sonstige_antraege"] });
+      queryClient.invalidateQueries({ queryKey: ["notifications"] });
+      toast && toast(tt("Entscheidung zurückgenommen"));
     } catch (e) { toast && toast(e.message, "err"); }
     setBusyId(null);
   };
@@ -273,6 +361,32 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
                         </span>}
                       {a.status === "abgezogen" && a.abgezogenVon &&
                         <span className="fns">{a.abgezogenVon}</span>}
+                      {/* 04.09.2026 — CHAQUE COUPE ÉCRITE PORTE SON RETOUR.
+                          Une coupe partielle laisse le statut à `genehmigt` :
+                          n'offrir le bouton que sur `abgezogen` aurait enfermé
+                          les coupes partielles — celles-là mêmes qu'on se
+                          trompe le plus souvent à poser. On lit donc `abzuege`,
+                          la ligne que la paie additionne, pas le statut. */}
+                      {darfZurueck && (Array.isArray(a.abzuege) ? a.abzuege : []).map((z, i) => (
+                        <span key={i} style={{ display: "block", marginTop: 4 }}>
+                          {stoFuer !== a.id || stoIndex !== i
+                            ? <button className="btn-ghost sm" disabled={busyId === a.id}
+                                title={tt("Der Abzug wird zurückgenommen — die Schuld steht wieder offen.")}
+                                onClick={() => { setStoFuer(a.id); setStoIndex(i); setStoGrund(""); }}>
+                                ↩ {euro(z.betrag)}{z.monat ? " · " + z.monat : ""}</button>
+                            : <span style={{ display: "flex", gap: 4, flexWrap: "wrap", alignItems: "center" }}>
+                                <input className="inp sm" style={{ minWidth: 150 }} value={stoGrund}
+                                  placeholder={tt("Grund (Pflicht)")}
+                                  onChange={(e) => setStoGrund(e.target.value)} />
+                                <button className="btn-ghost sm" disabled={busyId === a.id || !clean(stoGrund)}
+                                  title={clean(stoGrund) ? "" : tt("Grund ist Pflicht")}
+                                  onClick={() => stornieren(a, i)}>{tt("Zurücknehmen")}</button>
+                                <button className="linkbtn" onClick={() => setStoFuer(null)}>{tt("Abbrechen")}</button>
+                              </span>}
+                        </span>))}
+                      {(a.abzugStornos || []).map((s, i) => (
+                        <span key={"s" + i} className="fns" style={{ display: "block" }}>
+                          ↩ {euro(s.betrag)} · {s.storniertVon || "—"} · „{s.stornoGrund}“</span>))}
                     </td>
                   </tr>);
               })}
@@ -296,7 +410,9 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
           <div className="hint">{tt("Kein Abzug vorgeschlagen.")}</div>}
         {/* Bloc 11 : recherche globale par Mitarbeiter. */}
         {az.liste.filter((l) => !suche || String(l.maName || l.name || "").toLowerCase().includes(String(suche).toLowerCase())).map((l) => (
-          <AbzugZeile key={l.id} l={l} bestaetigen={az.bestaetigen} ablehnen={az.ablehnen} toast={toast} />
+          <AbzugZeile key={l.id} l={l} bestaetigen={az.bestaetigen} ablehnen={az.ablehnen}
+            stornieren={(args) => az.stornieren({ ...args, schreibRechte })}
+            darfZurueck={darfZurueck} toast={toast} />
         ))}
       </div>
     </section>

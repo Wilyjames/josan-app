@@ -1266,6 +1266,222 @@ const kv = {
       saldo: saldoAus([...S.bewegungen, gegen].filter((b) => b.maId === alt.maId)) };
   },
 
+  // ============================================================
+  //  04.09.2026 (ronde 7) — LES QUATRE PORTES DE RETOUR QUI MANQUAIENT.
+  //
+  //  Même règle posée par Wilfrid le 04.09 : une décision tranchée reste
+  //  RÉVISABLE par un rôle habilité, avec MOTIF obligatoire, ligne de Verlauf
+  //  avant/après (n°158), cloche au demandeur et refus si le mois est clos.
+  //  Rien n'est effacé : chaque reprise s'écrit SOUS la décision d'origine.
+  // ============================================================
+
+  /** ROUVRIR LA PRÜFUNG D'UN TANKBELEG (audit : « der Tankbeleg ist bereits
+   *  geprüft » fermait tout). `belegPruefen` fixe LE montant qui compte et
+   *  clôt l'Anfrage ; une erreur de lecture — un ticket à 84,10 € contrôlé à
+   *  8,41 € — restait acquise, et `freigabeKorrigieren` refusait à son tour.
+   *
+   *  L'ARGENT NE BOUGE PAS ICI, et c'est voulu : `belegPruefen` calcule son
+   *  écart CONTRE `verbuchtDifferenz`, qu'on laisse intact. Rouvrir ne rejoue
+   *  donc aucune bewegung ; c'est la NOUVELLE Prüfung qui rebooke exactement
+   *  la différence, comme si la première n'avait jamais tranché. Écrire ici
+   *  une contre-écriture, puis laisser la seconde Prüfung en écrire une autre,
+   *  compterait la même correction deux fois.
+   *
+   *  Le classement AUTOMATIQUE que la Prüfung avait proposé au Baustellen-
+   *  Postfach est retiré — il portait « Vorschlag aus der Prüfung », et cette
+   *  Prüfung n'existe plus. Une attribution LIBÉRÉE par un humain reste :
+   *  le geste humain gagne (même règle que `belegAutoZuordnen`). */
+  async pruefungWiederOeffnen({ belegId, grund, bearbeiter, rolle, schreibRechte = null }) {
+    const rf = revisionRechtFehler(rolle, schreibRechte);
+    if (rf) throw new Error(rf);
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    const b = S.belege.find((x) => x.id === belegId);
+    if (!b) throw new Error("Tankbeleg nicht gefunden");
+    if (b.status !== "geprueft")
+      throw new Error("Nur ein geprüfter Tankbeleg wird wieder geöffnet (Status " + b.status + ")");
+    const tx = S.transaktionen.find((t) => t.id === b.transaktionId) || null;
+    const a = tx ? S.anfragen.find((x) => x.id === tx.anfrageId) || null : null;
+    const monat = a ? monatDerAnfrage(a) : "";
+    await monatsTor(monat);
+    const jetzt = new Date().toISOString();
+    const revision = { id: uid(), aktion: "pruefung_wieder_geoeffnet", vorher: "geprueft",
+      nachher: "eingereicht", grund: clean(grund), akteur: bearbeiter || null,
+      betragGeprueft: b.belegBetrag == null ? null : rund2(b.belegBetrag),
+      geprueftVonAlt: b.geprueftVon || null, ts: jetzt };
+    const neuBeleg = { ...b, status: "eingereicht", geprueftVon: null, geprueftAm: null,
+      revisionen: [...(b.revisionen || []), revision] };
+    await sSet(FUELREQ_KEY, { ...S,
+      belege: S.belege.map((x) => (x.id === belegId ? neuBeleg : x)),
+      // La demande retourne à « angenommen » : elle n'est plus abgeschlossen,
+      // puisque son justificatif attend de nouveau une décision.
+      anfragen: a
+        ? S.anfragen.map((x) => (x.id === a.id && x.status === "abgeschlossen"
+          ? { ...x, status: "angenommen", updatedAt: jetzt } : x))
+        : S.anfragen,
+    });
+    let zuordnungAufgehoben = false;
+    try {
+      const z = await sGet(TANKBELEG_ZUORDNUNG_KEY, {});
+      const rec = z && z[belegId];
+      if (rec && rec.automatisch && rec.status === "vorschlag") {
+        const rest = { ...z };
+        delete rest[belegId];
+        await sSet(TANKBELEG_ZUORDNUNG_KEY, rest);
+        zuordnungAufgehoben = true;
+      }
+    } catch (e) { console.warn("[kraftstoff] Zuordnung aufheben", e); }
+    await logEreignis({ domaene: "kraftstoff", aktion: "pruefung_wieder_geoeffnet",
+      akteur: bearbeiter || "Kraftstoff", rolle: rolle || null, ref: belegId,
+      vorher: "geprueft", nachher: "eingereicht", grund: clean(grund),
+      details: { mitarbeiter: (a && (a.name || a.maId)) || null, monat,
+        betrag: b.belegBetrag == null ? null : euro(b.belegBetrag),
+        geprueftVonAlt: b.geprueftVon || null, zuordnungAufgehoben } });
+    // C'est SON justificatif et SON compte : il apprend que le contrôle repart.
+    if (a && a.maId)
+      await melde({ an: "ma:" + a.maId, typ: "tankbeleg_korrektur", prioritaet: "wichtig",
+        id: "ks-pruefung-revision:" + belegId,
+        titel: "Dein Tankbeleg wird erneut geprüft",
+        text: `${clean(grund)}`, ziel: { tab: "antr", bereich: "kraftstoff" } });
+    return { belegId, beleg: neuBeleg, anfrageId: a ? a.id : null, zuordnungAufgehoben };
+  },
+
+  /** REPRENDRE UNE ÉCRITURE DE DETTE POSÉE PAR ERREUR (`vorschussFehlend`,
+   *  Bloc 17 : « si elle n'est pas remboursée → argent manquant »). La somme
+   *  devenait une dette au compte carburant, qui remonte ensuite en coupure
+   *  de salaire — et rien ne la défaisait. On n'efface pas la bewegung : on
+   *  écrit sa CONTRE-ÉCRITURE, comme pour la retenue sur salaire. */
+  async bewegungStornieren({ bewegungId, grund, bearbeiter, rolle, schreibRechte = null }) {
+    const rf = revisionRechtFehler(rolle, schreibRechte);
+    if (rf) throw new Error(rf);
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    const bw = (S.bewegungen || []).find((x) => x.id === bewegungId);
+    if (!bw) throw new Error("Buchung nicht gefunden");
+    // Une seule famille passe ici : l'argent manquant reconnu à la main. La
+    // différence d'un Tankbeleg se reprend par SA porte (`pruefungWiederOeffnen`),
+    // la retenue de paie par la sienne — sinon deux portes corrigeraient la
+    // même ligne et le compte serait crédité deux fois.
+    if (bw.grund !== "storno_vorschuss")
+      throw new Error("Nur eine Buchung „fehlendes Geld“ wird hier storniert — "
+        + "Tankbeleg-Differenzen über die Prüfung, Lohnabzüge über die Lohnbuchhaltung");
+    if ((S.bewegungen || []).some((x) => x.grund === "storno_vorschuss_storno" && x.refId === bewegungId))
+      throw new Error("Diese Buchung ist bereits storniert");
+    const tx = S.transaktionen.find((t) => t.id === bw.refId) || null;
+    const a = tx ? S.anfragen.find((x) => x.id === tx.anfrageId) || null : null;
+    await monatsTor(a ? monatDerAnfrage(a) : String(bw.createdAt || "").slice(0, 7));
+    const jetzt = new Date().toISOString();
+    const betrag = rund2(bw.betrag);
+    const gegen = { id: uid(), maId: bw.maId, betrag: rund2(-betrag),
+      grund: "storno_vorschuss_storno", refId: bewegungId,
+      notiz: `Storno: ${clean(grund)}`,
+      zugeordnetVon: bearbeiter || null, zugeordnetAm: jetzt, createdAt: jetzt };
+    await sSet(FUELREQ_KEY, { ...S,
+      bewegungen: [...S.bewegungen, gegen],
+      // Le drapeau de la carte suit l'écriture : sans cela l'écran continuerait
+      // d'afficher « fehlendes Geld » pour une dette qui n'existe plus.
+      anfragen: a
+        ? S.anfragen.map((x) => (x.id === a.id ? { ...x, fehlendesGeld: false } : x))
+        : S.anfragen });
+    await logEreignis({ domaene: "kraftstoff", aktion: "bewegung_storniert",
+      akteur: bearbeiter || "Kraftstoff", rolle: rolle || null, ref: bewegungId,
+      vorher: euro(betrag), nachher: euro(0), grund: clean(grund),
+      details: { mitarbeiter: (a && (a.name || a.maId)) || bw.maId,
+        buchungsgrund: bw.grund, transaktion: bw.refId || null } });
+    if (bw.maId)
+      await melde({ an: "ma:" + bw.maId, typ: "kraftstoff_bewegung_storno", prioritaet: "wichtig",
+        id: "ks-bewegung-storno:" + bewegungId,
+        titel: "Buchung auf deinem Kraftstoff-Konto zurückgenommen",
+        text: `${euro(Math.abs(betrag))} — ${clean(grund)}`,
+        ziel: { tab: "antr", bereich: "kraftstoff" } });
+    return { bewegungId, gegenbewegung: gegen,
+      saldo: saldoAus([...S.bewegungen, gegen].filter((x) => x.maId === bw.maId)) };
+  },
+
+  /** REPRENDRE UN BELEGVERLUST RECONNU PAR ERREUR (§4.3). Le reconnaître
+   *  arrête la chasse au justificatif (badge et Mahnungen) et consomme le
+   *  droit du mois — « une fois par mois et par personne ». Reconnu sur la
+   *  mauvaise transaction, il ne se défaisait pas. L'entrée n'est pas effacée
+   *  (elle porte un motif et un auteur) : elle est MARQUÉE reprise, et cesse
+   *  de compter dans la limite du mois. */
+  async belegverlustZuruecknehmen({ verlustId, grund, bearbeiter, rolle, schreibRechte = null }) {
+    const rf = revisionRechtFehler(rolle, schreibRechte);
+    if (rf) throw new Error(rf);
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    const alt = (S.belegverluste || []).find((v) => v.id === verlustId);
+    if (!alt) throw new Error("Belegverlust nicht gefunden");
+    if (alt.zurueckgenommenAm) throw new Error("Dieser Belegverlust ist bereits zurückgenommen");
+    const tx = S.transaktionen.find((t) => t.id === alt.transaktionId) || null;
+    const a = tx ? S.anfragen.find((x) => x.id === tx.anfrageId) || null : null;
+    await monatsTor(a ? monatDerAnfrage(a) : String(alt.monat || ""));
+    const jetzt = new Date().toISOString();
+    const neu = { ...alt, zurueckgenommenAm: jetzt, zurueckgenommenVon: bearbeiter || null,
+      stornoGrund: clean(grund) };
+    await sSet(FUELREQ_KEY, { ...S,
+      belegverluste: (S.belegverluste || []).map((v) => (v.id === verlustId ? neu : v)),
+      anfragen: a
+        ? S.anfragen.map((x) => (x.id === a.id ? { ...x, belegVerlust: false } : x))
+        : S.anfragen });
+    await logEreignis({ domaene: "kraftstoff", aktion: "belegverlust_zurueckgenommen",
+      akteur: bearbeiter || "Kraftstoff", rolle: rolle || null, ref: verlustId,
+      vorher: "anerkannt", nachher: "zurueckgenommen", grund: clean(grund),
+      details: { mitarbeiter: alt.maName || alt.maId, monat: alt.monat,
+        transaktion: alt.transaktionId || null, grundAlt: alt.grund || null } });
+    if (alt.maId)
+      await melde({ an: "ma:" + alt.maId, typ: "kraftstoff_belegverlust", prioritaet: "wichtig",
+        id: "ks-belegverlust:" + verlustId,
+        titel: "Belegverlust zurückgenommen",
+        text: `${clean(grund)} — der Tankbeleg wird wieder erwartet.`,
+        ziel: { tab: "antr", bereich: "kraftstoff" } });
+    return neu;
+  },
+
+  /** ROUVRIR UNE RÜCKZAHLUNG SOLDÉE. `rueckzahlungErledigen` est une
+   *  QUITTANCE : elle dit qu'on ne redemandera plus rien. Marquée « zurück-
+   *  gezahlt » par erreur — mauvaise ligne, mauvais salarié, virement jamais
+   *  arrivé — elle laissait l'entreprise sans aucun moyen de rouvrir la
+   *  créance. La quittance n'est pas effacée : elle descend dans l'historique
+   *  de la ligne, et la créance redevient OFFEN. */
+  async rueckzahlungWiederOeffnen({ id, grund, bearbeiter, rolle, schreibRechte = null }) {
+    const rf = revisionRechtFehler(rolle, schreibRechte);
+    if (rf) throw new Error(rf);
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    const alt = (S.rueckzahlungen || []).find((r) => r.id === id);
+    if (!alt) throw new Error("Rückzahlung nicht gefunden");
+    if (alt.status !== "erledigt")
+      throw new Error("Nur eine erledigte Rückzahlung wird wieder geöffnet (Status " + alt.status + ")");
+    if ((S.rueckzahlungen || []).some((r) => r.id !== id && r.anfrageId === alt.anfrageId
+      && r.status === "offen"))
+      throw new Error("Rückzahlung bereits angefordert");
+    const a = S.anfragen.find((x) => x.id === alt.anfrageId) || null;
+    await monatsTor(a ? monatDerAnfrage(a) : String(alt.createdAt || "").slice(0, 7));
+    const jetzt = new Date().toISOString();
+    const revision = { id: uid(), aktion: "rueckzahlung_wieder_geoeffnet", vorher: "erledigt",
+      nachher: "offen", grund: clean(grund), akteur: bearbeiter || null,
+      artAlt: alt.erledigtArt || null, erledigtAmAlt: alt.erledigtAm || null, ts: jetzt };
+    const neu = { ...alt, status: "offen", erledigtArt: null, erledigtAm: null,
+      revisionen: [...(alt.revisionen || []), revision] };
+    await sSet(FUELREQ_KEY, { ...S,
+      rueckzahlungen: S.rueckzahlungen.map((r) => (r.id === id ? neu : r)) });
+    await logEreignis({ domaene: "kraftstoff", aktion: "rueckzahlung_wieder_geoeffnet",
+      akteur: bearbeiter || "Kraftstoff", rolle: rolle || null, ref: id,
+      vorher: "erledigt", nachher: "offen", grund: clean(grund),
+      details: { mitarbeiter: alt.maName || alt.maId, betrag: euro(alt.betrag),
+        artAlt: revision.artAlt, anfrage: alt.anfrageId || null } });
+    // Même id de cloche que la demande et la quittance : l'annonce est
+    // REMPLACÉE par son issue, jamais doublée (n°237). Elle repart en
+    // « kritisch » — on redemande de l'argent à un salarié.
+    if (neu.maId)
+      await melde({ an: "ma:" + neu.maId, typ: "kraftstoff_rueckzahlung", prioritaet: "kritisch",
+        id: "ks-rueckzahlung:" + neu.anfrageId,
+        titel: "Kraftstoff zurückzahlen",
+        text: `${euro(neu.betrag)} — ${clean(grund)}. Die Rückzahlung ist wieder offen.`,
+        ziel: { tab: "antr", bereich: "kraftstoff" } });
+    return neu;
+  },
+
   /** Ce que voit la Lohnbuchhaltung : les coupures d'un mois (toutes par défaut). */
   async lohnabzuege(monat = null) {
     const S = norm(await sGet(FUELREQ_KEY, null));
@@ -1714,6 +1930,12 @@ const _kraftstoffRepositoryRoh = {
   async anfrageWiederOeffnen(args) { return kv.anfrageWiederOeffnen(args); },
   async freigabeKorrigieren(args) { return kv.freigabeKorrigieren(args); },
   async lohnabzugStornieren(args) { return kv.lohnabzugStornieren(args); },
+  // 04.09.2026 (ronde 7) — les QUATRE portes de retour suivantes. Même
+  // régime : sidecar KV, file sérialisée, miroir RPC à venir au P3.
+  async pruefungWiederOeffnen(args) { return kv.pruefungWiederOeffnen(args); },
+  async bewegungStornieren(args) { return kv.bewegungStornieren(args); },
+  async belegverlustZuruecknehmen(args) { return kv.belegverlustZuruecknehmen(args); },
+  async rueckzahlungWiederOeffnen(args) { return kv.rueckzahlungWiederOeffnen(args); },
   // `lohnabzuege` reste la DERNIÈRE méthode de cette façade : le détecteur du
   // banc n°158 (⑦/⑩) découpe les corps entre deux `^  async nom(` et attribue
   // donc à la dernière tout ce qui suit l'objet — d'où sa dispense NOMMÉE

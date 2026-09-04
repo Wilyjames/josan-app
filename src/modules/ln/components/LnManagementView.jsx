@@ -15,6 +15,9 @@
 import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt, activeLocale } from "../../../i18n.js";
+// 04.09.2026 — la question de la maison : les deux 🗑 de cet écran retiraient
+// un Nachweis SANS rien demander (audit SZENARIEN-100, ligne 97).
+import { frage } from "../../../lib/frage.js";
 import DokumentWaehler from "../../datencenter/components/DokumentWaehler.jsx";
 import { C } from "../../../styles.js";
 import { DAYS_S, dateLabel } from "../../../lib/dates.js";
@@ -114,11 +117,32 @@ export default function LnManagementView(props) {
   // 04.09.2026 — reprendre une acceptation : la carte ciblée et son motif.
   const [zurueckZiel, setZurueckZiel] = useState(null);
   const [zurueckGrund, setZurueckGrund] = useState("");
+  // 04.09.2026 — retirer un Leistungszeitraum confirmé : la box ciblée, son motif.
+  const [zrZurueckZiel, setZrZurueckZiel] = useState(null);
+  const [zrZurueckGrund, setZrZurueckGrund] = useState("");
   // Qui a le droit de revenir sur une décision LN. Le domaine « ln » n'existe
   // pas encore dans SCHREIB_BEREICHE : l'écran lit la MÊME liste que la porte
   // (`lnEntscheider`, managementRepository.js) — jamais une copie.
   const darfEntscheidungZurueck = lnEntscheider(
     (data.stammdaten && data.stammdaten.schreibrechte) || null).includes(drole || "");
+  // ============================================================
+  //  04.09.2026 — RETIRER UN NACHWEIS SE DEMANDE, ET SE DIT.
+  //  Les deux boutons 🗑 de cet écran appelaient `mgmt.dateiLoeschen(e)` au
+  //  premier clic : la PREUVE d'une prestation facturable partait sans un mot.
+  //  Un seul chemin désormais — la question de la maison (danger + motif
+  //  obligatoire) — et la porte met le fichier à la corbeille, d'où il revient.
+  // ============================================================
+  const dateiLoeschenFragen = async (e) => {
+    const a = await frage({ gefahr: true,
+      titel: tt("Datei löschen?"),
+      text: `${e.title || ""} · ${e.fname || tt("Datei")}`,
+      details: tt("Die Datei wandert in den Papierkorb dieses Nachweises und kann wiederhergestellt werden. Status, Name und Nachweis bleiben erhalten."),
+      okLabel: tt("Löschen"),
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true } });
+    if (!a || !a.ok) return;
+    try { await mgmt.dateiLoeschen(e, a.text); }
+    catch (err) { toast && toast(err.message, "err"); }
+  };
   const [schreibZiel, setSchreibZiel] = useState(null);  // key ciblée
   // Klärung (Bloc 4.3) : question du LN-Managers à l'Einsatzleitung, sur LA Schicht.
   const [klaerZiel, setKlaerZiel] = useState(null);
@@ -373,7 +397,7 @@ export default function LnManagementView(props) {
             <button className="btn-mini green" disabled={mussOeffnen(e)} onClick={() => akzeptieren(e)}>✓ {tt("Akzeptieren")}</button>
             <button className="btn-mini red" disabled={mussOeffnen(e)} onClick={() => ablehnenStart(e)}>✕ {tt("Ablehnen")}</button>
             <button className="linkbtn" onClick={() => zuordnenStart(e)}>↔ {tt("Neu zuordnen")}</button>
-            <button className="linkbtn del" onClick={() => mgmt.dateiLoeschen(e)}>🗑 {tt("Datei löschen")}</button>
+            <button className="linkbtn del" onClick={() => dateiLoeschenFragen(e)}>🗑 {tt("Datei löschen")}</button>
           </>}
           {e.needsLn && e.lnStatus !== "eingereicht" && <>
             {/* n°197 : meme trou ici — sans destinataire, le panneau s ouvre
@@ -726,6 +750,37 @@ export default function LnManagementView(props) {
             <span className="wchip amber">{tt("geprüft?")}</span>
             <span className="fns">{tt("Ist dieser LN der richtigen Baustelle zugeordnet?")}</span>
             <button className="linkbtn" onClick={() => boxZuordnenStart(box)}>↔ {tt("Anderer Baustelle zuordnen")}</button>
+            {/* ============================================================
+                04.09.2026 — LA SORTIE QUI N'EXIGE PLUS UNE AUTRE BAUSTELLE.
+                Un Leistungszeitraum confirmé couvre TOUS les jours de la box
+                d'un coup. La seule reprise offerte était la réassignation :
+                pour défaire une attribution qui n'aurait dû exister nulle
+                part, il fallait en désigner une autre. Ce bouton dit ce qui
+                est vrai — « ce LN ne couvre pas cette période » — et rend les
+                jours à « ohne LN ». Motif obligatoire, rôle habilité, mois
+                clos refusé (la porte le dit, l'écran l'affiche).
+                ============================================================ */}
+            {box.bestaetigt && darfEntscheidungZurueck && zrZurueckZiel !== box.key &&
+              <button className="linkbtn" onClick={() => { setZrZurueckZiel(box.key); setZrZurueckGrund(""); }}>
+                ↩ {tt("Zeitraum-Zuordnung aufheben")}</button>}
+          </div>}
+
+        {zrZurueckZiel === box.key &&
+          <div className="ln-panel">
+            <div className="ln-panel-t">↩ {tt("Zeitraum-Zuordnung aufheben")}</div>
+            <div className="fns">{tt("Die Tage dieses Zeitraums gelten wieder als „ohne LN“. Der Nachweis selbst bleibt erhalten.")}</div>
+            <input className="inp" value={zrZurueckGrund} placeholder={tt("Grund (Pflicht)")}
+              onChange={(ev) => setZrZurueckGrund(ev.target.value)} />
+            <div className="rowbtns">
+              <button className="btn-mini" disabled={!zrZurueckGrund.trim()} onClick={async () => {
+                try {
+                  await mgmt.boxZuordnungAufheben(box, zrZurueckGrund, drole || null,
+                    (data.stammdaten && data.stammdaten.schreibrechte) || null);
+                  setZrZurueckZiel(null); setZrZurueckGrund("");
+                } catch (err) { toast && toast(err.message, "err"); }
+              }}>{tt("Zurücknehmen")}</button>
+              <button className="linkbtn" onClick={() => setZrZurueckZiel(null)}>{tt("Abbrechen")}</button>
+            </div>
           </div>}
 
         {/* Panneau : réassigner la box à une autre Baustellenbox */}
@@ -890,9 +945,30 @@ export default function LnManagementView(props) {
                 <span>{tt(DAYS_S[e.d])} {e.dd ? dateLabel(e.dd) : ""}</span>
                 <span className="grow fns">📎 {e.fname || tt("Datei")} · {tt((LN_STATUS_META[e.lnStatus] || {}).label || "")}</span>
                 <button className="linkbtn" onClick={() => oeffnen(e)}>⬇ {tt("öffnen")}</button>
-                <button className="linkbtn del" onClick={() => mgmt.dateiLoeschen(e)}>🗑 {tt("löschen")}</button>
+                <button className="linkbtn del" onClick={() => dateiLoeschenFragen(e)}>🗑 {tt("löschen")}</button>
               </div>))
             : <div className="empty">{tt("Keine LN-Dateien gespeichert.")}</div>}
+
+          {/* ============================================================
+              04.09.2026 — LE PAPIERKORB DES NACHWEISE. Sans cette liste, la
+              rétention posée par la porte serait invisible : un fichier gardé
+              que personne ne voit est un fichier détruit, en plus lent.
+              ============================================================ */}
+          {mgmt.liste.filter((e) => e.rec && e.rec.dateiPapierkorb).length > 0 && <>
+            <h4 className="ln-h4">🗑 {tt("PAPIERKORB")}</h4>
+            {mgmt.liste.filter((e) => e.rec && e.rec.dateiPapierkorb).map((e) => (
+              <div key={"korb-" + e.key} className="drow">
+                <span className="b w150">{e.title}</span>
+                <span>{tt(DAYS_S[e.d])} {e.dd ? dateLabel(e.dd) : ""}</span>
+                <span className="grow fns">📎 {e.rec.dateiPapierkorb.fname || tt("Datei")}
+                  {e.rec.dateiPapierkorb.grund ? ` · „${e.rec.dateiPapierkorb.grund}“` : ""}
+                  {e.rec.dateiPapierkorb.von ? ` · ${e.rec.dateiPapierkorb.von}` : ""}</span>
+                <button className="linkbtn" onClick={async () => {
+                  try { await mgmt.dateiWiederherstellen(e); }
+                  catch (err) { toast && toast(err.message, "err"); }
+                }}>↩ {tt("Wiederherstellen")}</button>
+              </div>))}
+          </>}
 
           <h4 className="ln-h4">{tt("TANKBELEGE (vom Kraftstoff übergeben)")}</h4>
           {tankbelege.length

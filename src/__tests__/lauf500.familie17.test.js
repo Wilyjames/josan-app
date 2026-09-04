@@ -84,9 +84,13 @@ describe("S404→S411 · chaque profil hors de son domaine", () => {
   // DARF_LN/DARF_RECH/DARF_TANK/DARF_FOTO de BaustellenPostfach.jsx et les
   // categories de datencenter/logic.js) entre enfin dans le tableau ou on le
   // compte — personne ne gagne ni ne perd rien.
-  it("les quinze domaines d'écriture sont NOMMÉS — rien n'est laissé au hasard", () => {
+  // 04.09.2026 (ronde 7, constructeur lib) — DIX-SEPT : ln (invalider un Leistungsnachweis accepte ;
+  // ln/managementRepository lisait deja schreibRechte.ln) et einsatz_freigabe (reprendre une Einsatz-Freigabe ;
+  // la liste EINSATZ_FREIGABE_ROLLEN posee en dur a cote de la porte entre dans la matrice). Comme pour dateien
+  // hier : des droits qui existaient DEJA de fait entrent la ou on les compte — personne ne gagne ni ne perd rien.
+  it("les dix-sept domaines d'écriture sont NOMMÉS — rien n'est laissé au hasard", () => {
     const b = Object.keys(SCHREIB_BEREICHE);
-    expect(b).toEqual(["plan","material","fuhrpark","bestaetigung","durchfuehrung","nachtrag","nachtrag_entscheiden","abschluss","buero","kraftstoff","unterkunft","fahrgemeinschaft","dateien","kosten","entscheidung"]);
+    expect(b).toEqual(["plan","material","fuhrpark","bestaetigung","durchfuehrung","nachtrag","nachtrag_entscheiden","abschluss","ln","einsatz_freigabe","buero","kraftstoff","unterkunft","fahrgemeinschaft","dateien","kosten","entscheidung"]);
     for (const k of b) {
       expect(SCHREIB_BEREICHE[k].label, k).toBeTruthy();
       expect(Array.isArray(SCHREIB_BEREICHE[k].standard), k).toBe(true);

@@ -489,6 +489,52 @@ export const AKTION_LABEL = {
   //  dont l'auteur est la maison elle-même était le seul illisible.
   // ----------------------------------------------------------
   verlauf_archiv_grenze_ueberschritten: "Archivgrenze des Verlaufs überschritten",
+
+  // ----------------------------------------------------------
+  //  04.09.2026 (04 h 40), RONDE 7 — LES CODES DES PORTES DE RETOUR.
+  //
+  //  La ronde 7 a construit, dans dix modules à la fois, les chemins que
+  //  l'audit ENTSCHEIDUNGEN-OHNE-RÜCKWEG réclamait : une corbeille au lieu
+  //  d'un `filter` sec, une décision qui se révise avec motif, un mois qui se
+  //  rouvre. Chacun de ces gestes émet un code d'action NEUF — et un code
+  //  sans libellé sort par le repli brut, hors tt(), dans les six langues
+  //  (c'est le défaut K-1676 lui-même). Ils sont ramassés ICI, en une passe,
+  //  APRÈS que les constructeurs ont posé leurs portes : c'est la règle du
+  //  territoire « app-jsx », qui tient cette table.
+  //
+  //  Ordre alphabétique, comme le reste — et RIEN qui ne soit pas émis : la
+  //  clause ⑨ du banc refuse un libellé pour un code que le dépôt n'écrit
+  //  plus (elle rougit aussi bien sur le mort non déclaré que sur
+  //  l'historique ressuscité).
+  // ----------------------------------------------------------
+  anschlag_geaendert: "Aushang geändert",
+  antrag_wiederhergestellt: "Antrag wiederhergestellt",
+  belegverlust_zurueckgenommen: "Belegverlust zurückgenommen",
+  bewegung_storniert: "Materialbewegung storniert",
+  buero_bearbeitet: "Büro-Eintrag bearbeitet",
+  buero_wiederhergestellt: "Büro-Eintrag wiederhergestellt",
+  dashboards_zurueckgesetzt: "Dashboards zurückgesetzt",
+  datei_wiederhergestellt: "Datei wiederhergestellt",
+  dokument_wiederhergestellt: "Dokument wiederhergestellt",
+  entscheidung_korrigiert: "Entscheidung korrigiert",
+  foto_wiederhergestellt: "Foto wiederhergestellt",
+  kosten_wiederhergestellt: "Kostenposition wiederhergestellt",
+  kosten_zuordnungen_zurueckgesetzt: "Kostenzuordnungen zurückgesetzt",
+  ln_zeitraum_aufgehoben: "LN-Zeitraum aufgehoben",
+  notification_ablehnung_grund_korrigiert: "Ablehnungsgrund der Benachrichtigung korrigiert",
+  notifications_lesemarkierung_zurueckgenommen: "Lesemarkierung zurückgenommen",
+  pruefung_wieder_geoeffnet: "Prüfung wieder geöffnet",
+  psa_lieferung_storniert: "PSA-Lieferung zurückgenommen",
+  rechnung_zeitraum_gesetzt: "Rechnungszeitraum gesetzt",
+  rechnung_zeitraum_zurueckgesetzt: "Rechnungszeitraum zurückgesetzt",
+  rueckgabe_neu_entschieden: "Rückgabe neu entschieden",
+  rueckzahlung_wieder_geoeffnet: "Rückzahlung wieder geöffnet",
+  schulung_wiederhergestellt: "Schulung wiederhergestellt",
+  tausch_kollege_antwort_zurueckgenommen: "Antwort des Kollegen zum Tausch zurückgenommen",
+  urlaub_uebertrag_verfall_aufgehoben: "Verfall des Urlaubsübertrags aufgehoben",
+  vertrag_wieder_geoeffnet: "Vertrag wieder geöffnet",
+  wirtschaftregeln_zurueckgesetzt: "Wirtschaftsregeln zurückgesetzt",
+  zahlung_korrigiert: "Zahlung korrigiert",
 };
 
 /** 03.09.2026 (14 h) — les clés HISTORIQUES : plus aucun écran ne les émet,

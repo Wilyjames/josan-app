@@ -6,6 +6,7 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { getFile } from "../../../lib/files.js";
+import { frage } from "../../../lib/frage.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { useAnschlaege } from "../hooks.js";
 
@@ -22,6 +23,16 @@ export default function MaAnschlaege({ me, istSakra = false, toast, quittiert = 
   const [vorschau, setVorschau] = useState(null);
 
   if (an.liste.length === 0) return null;
+
+  const zurueckziehen = async (a) => {
+    const r = await frage({ titel: tt("Lesebestätigung zurücknehmen"), text: a && a.titel,
+      eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Zurücknehmen") });
+    if (!r || !r.ok) return;
+    try {
+      await an.lesungZuruecknehmen(a.id, null, r.text);
+      toast && toast("↩ " + tt("Lesebestätigung zurückgenommen"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
 
   const oeffnen = async (a) => {
     if (!a.dateiId) return;
@@ -45,7 +56,24 @@ export default function MaAnschlaege({ me, istSakra = false, toast, quittiert = 
               <span className="fns">{a.von}</span>
               <span className="grow" />
               {gelesen
-                ? <span className="wchip" style={{ background: "var(--c-greenSoft,#EAF2EB)", color: "var(--c-green,#3E7A4C)" }}>{tt("gelesen ✓")}</span>
+                ? <>
+                    <span className="wchip" style={{ background: "var(--c-greenSoft,#EAF2EB)", color: "var(--c-green,#3E7A4C)" }}>{tt("gelesen ✓")}</span>
+                    {/* 04.09.2026 — R7 · UNE SIGNATURE POSÉE PAR ERREUR SE
+                        RETIRE. (audit l.249.) Sur un téléphone, « gelesen &
+                        verstanden ✓ » est à un doigt qui glisse de l'onglet
+                        voisin — et il n'y avait aucun retour : la maison
+                        gardait la preuve qu'un homme avait lu une consigne
+                        qu'il n'avait pas ouverte. Une preuve fausse est pire
+                        qu'une preuve absente. Le motif est Pflicht, le retrait
+                        va au Verlauf avec la date qu'il efface, et la vue
+                        empruntée (`quittiert === false`) ne l'offre pas : on
+                        ne défait pas plus la signature d'un autre qu'on ne la
+                        pose. */}
+                    {quittiert && (
+                      <button className="linkbtn" title={tt("Lesebestätigung zurücknehmen")}
+                        onClick={() => zurueckziehen(a)}>↩</button>
+                    )}
+                  </>
                 : quittiert
                   ? <button className="linkbtn" onClick={() => an.alsGelesen(a.id)}>{tt("gelesen & verstanden ✓")}</button>
                   : null}
