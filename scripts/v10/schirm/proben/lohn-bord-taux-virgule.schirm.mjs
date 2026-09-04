@@ -248,6 +248,30 @@ export const probe = {
     if (!selecteur) return;
 
     // ============================================================
+    //  04.09.2026 (11 h), session — LE SOL SE REPREND AU DEPART, PAS SEULEMENT A LA FIN.
+    //  Le Verlauf de production (state:eventlog, lu en lecture seule) montre le mecanisme du
+    //  residu « 1 » (K-1444, revenu deux fois) : cette sonde tape « 12,5 » touche par touche,
+    //  le champ controle persiste a chaque frappe, et quand le LAUF EST TUE entre deux touches
+    //  (Porte abattue, Chrome ferme de l exterieur — 03.09 22 h 49 et 04.09 10 h 14), le « 1 »
+    //  reste sans ligne de Verlauf et le `finally` ci-dessous n a jamais couru. Le lauf SUIVANT
+    //  trouvait la cellule sale, la disait et laissait la salete au voisin lohn-funktionen-
+    //  katalog, qui joue APRES elle (ordre alphabetique : bord < funktionen) et lisait donc le residu.
+    //  Desormais : une cellule qui n est pas au sol AVANT le test est un residu d instrument —
+    //  il se mesure (residu_avant), se rend (tippen ""), et le test part d un sol propre.
+    // ============================================================
+    if (avant.valeur !== SOL) {
+      o.mesure("residu_avant", { valeur: avant.valeur, badInput: avant.badInput });
+      try {
+        await tippen(page, o, selecteur, "");
+        const propre = await lireCellule(page, MA, CODE, SEC_MUSTER);
+        o.mesure("residu_rendu", propre);
+        o.ok(propre.valeur === SOL, `RESIDU D INSTRUMENT RENDU AU DEPART : la cellule portait « ${avant.valeur} » (lauf precedent tue) — lu apres vidage valeur="${propre.valeur}"`);
+      } catch (e) {
+        o.mesure("residu_exception", String(e).slice(0, 200));
+      }
+    }
+
+    // ============================================================
     //  a) TOUT CE QUI SUIT ÉCRIT. La restauration est due quoi qu'il
     //  arrive : elle vit dans le `finally`, et rien — ni une capture
     //  ratée, ni un nœud re-rendu — ne peut la faire sauter.
