@@ -18,7 +18,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { verlaufListe, verlaufArchiv, gedeckteTage } from "../../../lib/verlauf.js";
-import { berlinZeit, DAYS, isoDay, heuteIso } from "../../../lib/dates.js";
+import { berlinZeit, berlinDatum, DAYS, isoDay, heuteIso } from "../../../lib/dates.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { downloadText } from "../../../lib/files.js";
 // §12.3 — les conséquences d'un changement, et la règle « un événement ne
@@ -57,6 +57,21 @@ const dIc = (d) => DOMAENE_IC[d] || "•";
 // désormais d'une table tenue par un BALAYAGE du dépôt (aktionen.js), et il
 // passe par tt(). Un code inconnu garde le repli d'avant, mot pour mot.
 const aktionLabel = (a) => aktionText(a, tt);
+
+// 04.09.2026 — MISE EN PAGE : le journal se lit PAR JOUR.
+// Un mur de 150 lignes toutes identiques ne se parcourt pas. Les entrées se
+// regroupent donc sous un en-tête de jour (`.dayblk` / `.dayname`, les classes
+// que la maison emploie déjà pour l'Einsatzplan) — AUCUNE entrée n'est
+// retirée, aucun ordre ne change : on ne fait qu'insérer des intertitres.
+// Le jour se prend en heure de BERLIN, comme l'horodatage de chaque ligne
+// (`berlinZeit`) : sinon une entrée de 23 h 40 se rangerait sous un autre
+// intertitre que celui qu'elle affiche.
+const tagName = (dstr) => {
+  const m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(String(dstr || ""));
+  if (!m) return "";
+  const d = new Date(+m[3], +m[2] - 1, +m[1]);
+  return isNaN(d) ? "" : tt(DAYS[(d.getDay() + 6) % 7]);
+};
 
 // ============================================================
 //  TEST 3 (13.08) — DÉFAUT n°128, SECONDE MOITIÉ : L'ÉCRAN D'AUDIT NE DOIT
@@ -247,6 +262,19 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
     return alle.filter((e) => new Date(e.ts).toDateString() === t).length;
   }, [alle, jetzt]);
 
+  // Les jours, dans l'ordre où ils arrivent — la page affichée est découpée,
+  // pas triée : `gefiltert` garde l'ordre que verlaufSuchen lui a donné.
+  const gruppen = useMemo(() => {
+    const out = [];
+    for (const e of gefiltert.slice(0, limit)) {
+      const tag = berlinDatum(e.ts);
+      const letzte = out[out.length - 1];
+      if (letzte && letzte.tag === tag) letzte.eintraege.push(e);
+      else out.push({ tag, eintraege: [e] });
+    }
+    return out;
+  }, [gefiltert, limit]);
+
   const csvExport = () => {
     const esc = (x) => '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"';
     const kopf = ["Zeitpunkt", "Bereich", "Aktion", "Person", "Rolle", "Vorher", "Nachher", "Grund", "Bezug"];
@@ -281,22 +309,40 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
             <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{archiv.length}</div></div><div className="kl">{tt("im Archiv")}</div></div>
           </div>
 
-          {/* Les filtres — domaine, personne, période, recherche libre */}
+          {/* Les filtres — domaine, personne, période, recherche libre.
+              04.09.2026 : chaque champ porte enfin son ÉTIQUETTE (`.lbl`). Un
+              menu déroulant qui dit « alle Bereiche » ne dit pas SUR QUOI il
+              porte ; à côté d'un champ « Person … » et d'un champ de recherche,
+              on devinait. La rangée reste UNE rangée flex qui replie — l'ordre
+              du DOM ne change pas (le premier <select> est toujours celui des
+              domaines, la recherche porte toujours `.vlf-such`). */}
           <div className="vlf-filter no-print">
-            <select className="inp" value={fDomaene} onChange={(e) => setFDomaene(e.target.value)}>
-              <option value="">{tt("alle Bereiche")}</option>
-              {domaenen.map((d) => <option key={d} value={d}>{dIc(d)} {dLabel(d)}</option>)}
-            </select>
-            <input className="inp" placeholder={tt("Person …")} value={fAkteur}
-              onChange={(e) => setFAkteur(e.target.value)} />
-            <select className="inp" value={fPeriode} onChange={(e) => setFPeriode(e.target.value)}>
-              <option value="tag">{tt("heute")}</option>
-              <option value="woche">{tt("7 Tage")}</option>
-              <option value="monat">{tt("31 Tage")}</option>
-              <option value="alle">{tt("alles")}</option>
-            </select>
-            <input className="inp vlf-such" placeholder={tt("Suchen (Aktion, Grund, Bezug) …")}
-              value={q} onChange={(e) => setQ(e.target.value)} />
+            <label className="vlf-f grow">
+              <span className="lbl">{tt("Bereich")}</span>
+              <select className="inp" value={fDomaene} onChange={(e) => setFDomaene(e.target.value)}>
+                <option value="">{tt("alle Bereiche")}</option>
+                {domaenen.map((d) => <option key={d} value={d}>{dIc(d)} {dLabel(d)}</option>)}
+              </select>
+            </label>
+            <label className="vlf-f grow">
+              <span className="lbl">{tt("Wer")}</span>
+              <input className="inp" placeholder={tt("Person …")} value={fAkteur}
+                onChange={(e) => setFAkteur(e.target.value)} />
+            </label>
+            <label className="vlf-f grow">
+              <span className="lbl">{tt("Zeitraum")}</span>
+              <select className="inp" value={fPeriode} onChange={(e) => setFPeriode(e.target.value)}>
+                <option value="tag">{tt("heute")}</option>
+                <option value="woche">{tt("7 Tage")}</option>
+                <option value="monat">{tt("31 Tage")}</option>
+                <option value="alle">{tt("alles")}</option>
+              </select>
+            </label>
+            <label className="vlf-f grow wide">
+              <span className="lbl">{tt("Suche")}</span>
+              <input className="inp vlf-such" placeholder={tt("Suchen (Aktion, Grund, Bezug) …")}
+                value={q} onChange={(e) => setQ(e.target.value)} />
+            </label>
             {archiv.length > 0 &&
               <button className={"btn-ghost sm" + (mitArchiv ? " on" : "")}
                 onClick={() => setMitArchiv((v) => !v)}>
@@ -304,104 +350,120 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
               </button>}
           </div>
 
-          <div className="fns" style={{ margin: "8px 0 4px" }}>
-            {gefiltert.length} {tt("Einträge")}
-            {gefiltert.length > limit ? ` · ${tt("angezeigt")}: ${limit}` : ""}
+          <div className="vlf-zahl fns">
+            <b>{gefiltert.length}</b> {tt("Einträge")}
+            {gefiltert.length > limit
+              ? <span>· {tt("angezeigt")}: <b>{limit}</b></span> : null}
           </div>
 
           {!gefiltert.length && <div className="hint">{tt("Keine Einträge für diese Auswahl.")}</div>}
 
-          <div className="vlf-liste">
-            {gefiltert.slice(0, limit).map((e) => (
-              <div key={e.id} className="vlf-e">
-                <div className="vlf-e-h">
-                  <span className="vlf-dom">{dIc(e.domaene)} {dLabel(e.domaene)}</span>
-                  <b className="vlf-akt">{aktionLabel(e.aktion)}</b>
-                  <span className="grow" />
-                  <span className="vlf-zeit">{berlinZeit(e.ts)}</span>
-                </div>
-                <div className="vlf-e-m fns">
-                  <span>👤 <b>{personText(e.akteur) || tt("System")}</b>{e.rolle ? ` · ${tt(DROLE_LABEL[e.rolle] || e.rolle)}` : ""}</span>
-                  {(e.vorher != null || e.nachher != null) &&
-                    <span className="vlf-wandel">{personText(e.vorher) || "—"} <em>→</em> <b>{personText(e.nachher) || "—"}</b></span>}
-                  {Array.isArray(e.dateien) && e.dateien.length > 0 && <span>📎 {e.dateien.length}</span>}
-                  {e.demo && <span className="wchip amber">{tt("Demo")}</span>}
-                </div>
-                {e.grund && <div className="vlf-grund">💬 {e.grund}</div>}
-                {/* ============================================================
-                    13.08 · DÉFAUT n°129 — LE JOURNAL NE DISAIT PAS QUOI AVAIT
-                    ÉTÉ SUPPRIMÉ.
-                    Mesuré au TEST 5. La suppression d'une Baustelle — l'acte le
-                    plus destructeur de l'app, « betrifft die ganze Anwendung
-                    und kann nur über ein Backup wiederhergestellt werden » —
-                    laissait cette ligne :
-                        baustelle geloescht · 👤 master · 💬 Baustelle im
-                        Einsatzplan gelöscht
-                    Le nom manquait. Il était pourtant là, dans la donnée :
-                        details: { geloescht: ["T5-BAU-DELETE"], kaesten: 1,
-                                   bereiche: 41, dateien: 0 }
-                    Troisième forme de défaut de ce projet : la donnée existe,
-                    l'émetteur la range bien, personne ne l'affiche. Trois
-                    suppressions donnaient trois lignes identiques — un journal
-                    d'audit qui ne distingue pas ses actes n'en est pas un.
-                    ============================================================ */}
-                {betroffenText(e.details)}
-                {/* n°192 — une confirmation « toute la semaine » couvre
-                    plusieurs jours : ils se nomment, sinon l'entrée ne dit
-                    pas ce qu'elle a signé. */}
-                {gedeckteSchichtenText(e.details)}
-                {/* §12.3 — CE QUE ÇA A ENTRAÎNÉ. « Uhrzeit geändert » ne
-                    sert qu'à prouver qu'on a changé quelque chose ; la
-                    suite sert à comprendre pourquoi six personnes n'ont
-                    plus confirmé. */}
-                {(() => {
-                  const k = konsequenzen((e.details && e.details.wirkung) || e.wirkung || {});
-                  return k.punkte.length || k.betroffene.length
-                    ? <div className="vlf-folgen">➜ {tt(k.langtext)}</div> : null;
-                })()}
-                {/* §12.3 — un événement ne se modifie pas : une correction
-                    est une entrée de plus, et l'ancienne le dit. */}
-                {e.korrigiertDurch && (
-                  <div className="vlf-korrigiert">
-                    ✎ {tt("später korrigiert")}
-                    {e.korrigiertDurch[0].grund ? ` — ${e.korrigiertDurch[0].grund}` : ""}
-                    {e.korrigiertDurch[0].akteur ? ` (${e.korrigiertDurch[0].akteur})` : ""}
-                  </div>
-                )}
-                {istKorrektur(e).korrektur && (
-                  <div className="vlf-korrektur">✎ {tt("Korrektur einer früheren Eintragung")}</div>
-                )}
-                {/* §12.3 — CORRIGER, C'EST ÉCRIRE UNE ENTRÉE DE PLUS. L'ancienne
-                    reste telle qu'elle a été écrite : sinon le journal ne prouve
-                    plus rien, il raconte la dernière version de l'histoire. */}
-                {darfKorrigieren && !e.ueberholt && !istKorrektur(e).korrektur && (
-                  <div className="vlf-korr-akt no-print">
-                    {korrFuer === e.id ? (
-                      <>
-                        <input className="inp sm" style={{ minWidth: 220 }}
-                          placeholder={tt("Was war falsch? (Pflicht)")}
-                          value={korrGrund} onChange={(ev) => setKorrGrund(ev.target.value)} />
-                        <button className="btn-ghost sm" disabled={!korrGrund.trim()}
-                          onClick={() => korrigieren(e)}>✎ {tt("Korrektur eintragen")}</button>
-                        <button className="linkbtn" onClick={() => setKorrFuer(null)}>{tt("Abbrechen")}</button>
-                      </>
-                    ) : (
-                      <button className="linkbtn"
-                        onClick={() => { setKorrFuer(e.id); setKorrGrund(""); }}>
-                        ✎ {tt("Diese Eintragung richtigstellen")}</button>
-                    )}
-                  </div>
-                )}
-                {/* n°136 : `bezugText` et non `refText` — quand `ref` ne porte
-                    qu'un UUID, le sujet se lit dans `details`. Corrigé ici, à
-                    la lecture, donc les 158 entrées déjà écrites en profitent. */}
-                {bezugText(e) && <div className="fns vlf-ref">{bezugText(e)}</div>}
+          {/* La clé porte le RANG et non le jour : le journal est
+              append-only, rien ne garantit qu'il soit parfaitement ordonné,
+              et deux blocs du même jour ne doivent pas se marcher dessus. */}
+          {gruppen.map((g, i) => (
+            <div className="dayblk" key={`${i}-${g.tag}`}>
+              {/* L'intertitre du jour — discret : la classe de jour de la
+                  maison, plus le nombre d'entrées à droite en `.fns`. */}
+              <div className="dayname">
+                {tagName(g.tag)} · {g.tag} <span className="fns">· {g.eintraege.length}</span>
               </div>
-            ))}
-          </div>
+              <div className="vlf-liste">
+                {g.eintraege.map((e) => (
+                <div key={e.id} className="vlf-e">
+                  {/* La ligne de tête : QUAND en colonne fixe tabulaire, PUIS le
+                      domaine, PUIS l'acte en gras. L'horodatage passait à droite
+                      derrière un `.grow` : sur 150 lignes, aucune colonne ne
+                      s'alignait et l'œil ne pouvait pas descendre le temps. */}
+                  <div className="vlf-e-h">
+                    <span className="vlf-zeit w150 mono">{berlinZeit(e.ts)}</span>
+                    <span className="vlf-dom">{dIc(e.domaene)} {dLabel(e.domaene)}</span>
+                    <b className="vlf-akt b grow">{aktionLabel(e.aktion)}</b>
+                    {e.demo && <span className="wchip amber">{tt("Demo")}</span>}
+                  </div>
+                  <div className="vlf-e-m fns">
+                    <span className="kf-chip grau">👤 {personText(e.akteur) || tt("System")}{e.rolle ? ` · ${tt(DROLE_LABEL[e.rolle] || e.rolle)}` : ""}</span>
+                    {(e.vorher != null || e.nachher != null) &&
+                      <span className="vlf-wandel">{personText(e.vorher) || "—"} <em>→</em> <b>{personText(e.nachher) || "—"}</b></span>}
+                    {Array.isArray(e.dateien) && e.dateien.length > 0 && <span>📎 {e.dateien.length}</span>}
+                  </div>
+                  {e.grund && <div className="vlf-grund">💬 {e.grund}</div>}
+                  {/* ============================================================
+                      13.08 · DÉFAUT n°129 — LE JOURNAL NE DISAIT PAS QUOI AVAIT
+                      ÉTÉ SUPPRIMÉ.
+                      Mesuré au TEST 5. La suppression d'une Baustelle — l'acte le
+                      plus destructeur de l'app, « betrifft die ganze Anwendung
+                      und kann nur über ein Backup wiederhergestellt werden » —
+                      laissait cette ligne :
+                          baustelle geloescht · 👤 master · 💬 Baustelle im
+                          Einsatzplan gelöscht
+                      Le nom manquait. Il était pourtant là, dans la donnée :
+                          details: { geloescht: ["T5-BAU-DELETE"], kaesten: 1,
+                                     bereiche: 41, dateien: 0 }
+                      Troisième forme de défaut de ce projet : la donnée existe,
+                      l'émetteur la range bien, personne ne l'affiche. Trois
+                      suppressions donnaient trois lignes identiques — un journal
+                      d'audit qui ne distingue pas ses actes n'en est pas un.
+                      ============================================================ */}
+                  {betroffenText(e.details)}
+                  {/* n°192 — une confirmation « toute la semaine » couvre
+                      plusieurs jours : ils se nomment, sinon l'entrée ne dit
+                      pas ce qu'elle a signé. */}
+                  {gedeckteSchichtenText(e.details)}
+                  {/* §12.3 — CE QUE ÇA A ENTRAÎNÉ. « Uhrzeit geändert » ne
+                      sert qu'à prouver qu'on a changé quelque chose ; la
+                      suite sert à comprendre pourquoi six personnes n'ont
+                      plus confirmé. */}
+                  {(() => {
+                    const k = konsequenzen((e.details && e.details.wirkung) || e.wirkung || {});
+                    return k.punkte.length || k.betroffene.length
+                      ? <div className="vlf-folgen">➜ {tt(k.langtext)}</div> : null;
+                  })()}
+                  {/* §12.3 — un événement ne se modifie pas : une correction
+                      est une entrée de plus, et l'ancienne le dit. */}
+                  {e.korrigiertDurch && (
+                    <div className="vlf-korrigiert">
+                      ✎ {tt("später korrigiert")}
+                      {e.korrigiertDurch[0].grund ? ` — ${e.korrigiertDurch[0].grund}` : ""}
+                      {e.korrigiertDurch[0].akteur ? ` (${e.korrigiertDurch[0].akteur})` : ""}
+                    </div>
+                  )}
+                  {istKorrektur(e).korrektur && (
+                    <div className="vlf-korrektur">✎ {tt("Korrektur einer früheren Eintragung")}</div>
+                  )}
+                  {/* §12.3 — CORRIGER, C'EST ÉCRIRE UNE ENTRÉE DE PLUS. L'ancienne
+                      reste telle qu'elle a été écrite : sinon le journal ne prouve
+                      plus rien, il raconte la dernière version de l'histoire. */}
+                  {darfKorrigieren && !e.ueberholt && !istKorrektur(e).korrektur && (
+                    <div className="vlf-korr-akt no-print">
+                      {korrFuer === e.id ? (
+                        <>
+                          <input className="inp sm w-kurz"
+                            placeholder={tt("Was war falsch? (Pflicht)")}
+                            value={korrGrund} onChange={(ev) => setKorrGrund(ev.target.value)} />
+                          <button className="btn-ghost sm" disabled={!korrGrund.trim()}
+                            onClick={() => korrigieren(e)}>✎ {tt("Korrektur eintragen")}</button>
+                          <button className="linkbtn" onClick={() => setKorrFuer(null)}>{tt("Abbrechen")}</button>
+                        </>
+                      ) : (
+                        <button className="linkbtn"
+                          onClick={() => { setKorrFuer(e.id); setKorrGrund(""); }}>
+                          ✎ {tt("Diese Eintragung richtigstellen")}</button>
+                      )}
+                    </div>
+                  )}
+                  {/* n°136 : `bezugText` et non `refText` — quand `ref` ne porte
+                      qu'un UUID, le sujet se lit dans `details`. Corrigé ici, à
+                      la lecture, donc les 158 entrées déjà écrites en profitent. */}
+                  {bezugText(e) && <div className="fns vlf-ref">{bezugText(e)}</div>}
+                </div>
+                ))}
+              </div>
+            </div>
+          ))}
 
           {gefiltert.length > limit &&
-            <div className="no-print" style={{ marginTop: 10, textAlign: "center" }}>
+            <div className="vlf-mehr no-print">
               <button className="btn-ghost sm" onClick={() => setLimit((l) => l + 150)}>
                 {tt("Mehr anzeigen")} (+150)
               </button>

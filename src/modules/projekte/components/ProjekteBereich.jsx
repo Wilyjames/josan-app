@@ -13,7 +13,9 @@
 import { Fragment, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { euro } from "../../../lib/format.js";
+// 04.09.2026, ronde « formatage » : les heures passent par l'autorité de la
+// maison — « 0,0 h », jamais « 0.0 h » (format.js, à la suite du n°90).
+import { euro, prozent, stunden } from "../../../lib/format.js";
 import { FUNKTIONEN, weekEinsaetze } from "../../../lib/woche.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { projekteRepository, PROJEKTE_QK } from "../repository.js";
@@ -32,7 +34,11 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 import { nachtragEinreichen } from "../../../lib/befehle.metier.js";
 
 const CODES = FUNKTIONEN.map(fnCode);
-const STATUS_FARBE = { erfasst: "slate", pruefung: "amber", eingereicht: "amber", genehmigt: "green", abgelehnt: "red", abgerechnet: "blue" };
+// 04.09.2026 — la MÊME couleur dit le même degré partout sur cet écran :
+// le liseré de la carte (.kf-item), le jeton d'état (.kf-chip) et la jauge
+// lisent tous `stand.stufe`. Une seule table, pas trois `? :` recopiés.
+const STUFE_FARBE = { ok: "gruen", warnung: "orange", ueber: "rot", offen: "grau" };
+const STATUS_CHIP = { erfasst: "grau", pruefung: "orange", eingereicht: "orange", genehmigt: "gruen", abgelehnt: "rot", abgerechnet: "blau" };
 const AKTION_LABEL = { eingereicht: "einreichen", genehmigt: "genehmigt (Kunde)", abgelehnt: "abgelehnt (Kunde)", abgerechnet: "abgerechnet", erfasst: "zurück zu erfasst", pruefung: "zur Prüfung geben" };
 
 /** La barre de budget — verte, ambre à 80 %, rouge au-delà de 100 %. */
@@ -50,6 +56,9 @@ const AKTION_LABEL = { eingereicht: "einreichen", genehmigt: "genehmigt (Kunde)"
 // ============================================================
 function BudgetBalken({ stand }) {
   if (!stand.gesamt) return <span className="fns">{tt("Kein Budget gesetzt")}</span>;
+  // La jauge, elle, arrondit à l'entier depuis toujours — « 83 % », aucun
+  // séparateur décimal, donc rien à corriger ici (et le banc du 04.09 tient
+  // à ce `title` mot pour mot : on ne le réécrit pas pour le plaisir).
   const pct = Math.round((stand.quote || 0) * 100);
   const breite = Math.min(100, Math.max(0, pct)); // la barre, elle, reste dans son cadre
   // n°114 — quand des avenants ont élargi le cadre, le pourcentage change de
@@ -82,8 +91,45 @@ function BudgetBalken({ stand }) {
  *  contradiction se voit. */
 function IstKopf({ ist }) {
   return ist.korrigiert
-    ? <>✎ {ist.gesamtStunden.toFixed(1)} h {tt("(von Hand korrigiert)")} · {ist.schichten} {tt("Schichten im Plan")}</>
-    : <>{ist.schichten} {tt("Schichten")} · {ist.gesamtStunden.toFixed(1)} h</>;
+    ? <>✎ {stunden(ist.gesamtStunden)} {tt("(von Hand korrigiert)")} · {ist.schichten} {tt("Schichten im Plan")}</>
+    : <>{ist.schichten} {tt("Schichten")} · {stunden(ist.gesamtStunden)}</>;
+}
+
+/** ============================================================
+ *  04.09.2026, ronde « formatage » (Wilfrid, 17 h 20, capture de la liste
+ *  des huit projets) — « PROJEKTE & NACHTRÄGE (8) doit être mieux formaté ».
+ *
+ *  Ce qu'on lisait : un titre, « Kein Budget gesetzt » en gris, et tout au
+ *  bout de la ligne « 0 Schichten · 0.0 h » — trois informations de rangs
+ *  différents sur une seule ligne, un point décimal allemand en moins, et
+ *  RIEN d'aligné d'une carte à l'autre : huit lignes de longueurs
+ *  différentes, l'œil ne peut comparer aucun projet à son voisin.
+ *
+ *  La loi de la maison : « un chiffre-clé = SA ligne (grand), son étiquette
+ *  au-dessus en petites capitales, sa sous-ligne EN DESSOUS en `.fns` ». Le
+ *  bloc de droite la porte — le montant consommé en grand, le décompte des
+ *  vacations dessous —, et sa largeur minimale en `ch` met les huit cartes
+ *  sur la même colonne. Deux éléments distincts, jamais collés.
+ *  ============================================================ */
+function ZahlBlock({ gross, klein, titel }) {
+  return (
+    <span className="pj-zahl tnum" title={titel}>
+      <b>{gross}</b>
+      <span className="fns">{klein}</span>
+    </span>
+  );
+}
+
+/** Une case de la ligne méta : l'étiquette en petites capitales (`.lbl`),
+ *  la valeur en dessous, tabulaire — Budget · Soll · Ist · Abweichung
+ *  tombent ainsi les uns sous les autres d'une carte à la suivante. */
+function MetaZahl({ label, wert, titel }) {
+  return (
+    <span className="pj-mz tnum" title={titel}>
+      <span className="lbl">{label}</span>
+      <b>{wert}</b>
+    </span>
+  );
 }
 
 export default function ProjekteBereich({ data, drole, toast }) {
@@ -138,6 +184,14 @@ export default function ProjekteBereich({ data, drole, toast }) {
   // client venait justement d'élargir.
   const stand = useMemo(() => projekt ? budgetStand(projekt, ist, projektNachtraege) : null,
     [projekt, ist, projektNachtraege]);
+  // 04.09.2026, ronde « formatage » : le Soll de la Maßnahme en heures — la
+  // somme des heures commandées par fonction. `null` quand RIEN n'est saisi :
+  // l'écran écrit alors « — ». « 0,0 h » affirmerait qu'on a commandé zéro
+  // heure, ce qui n'est pas la même chose que « on ne sait pas encore ».
+  const sollGesamtH = useMemo(() => {
+    const v = Object.values((projekt && projekt.sollStunden) || {}).filter((x) => x != null && x !== "");
+    return v.length ? v.reduce((s, x) => s + (+x || 0), 0) : null;
+  }, [projekt]);
   const kandidaten = useMemo(() => projekt
     ? nachtragKandidaten({ projekt, ist, katalogKunde: katalog, vorhandene: nachtraege }) : [],
     [projekt, ist, katalog, nachtraege]);
@@ -350,13 +404,16 @@ export default function ProjekteBereich({ data, drole, toast }) {
       <section className="sec">
         <div className="sec-h"><span className="sec-n">📁</span>
           <span className="sec-t">{tt("PROJEKTE & NACHTRÄGE")} ({projekte.length})</span>
-          <span className="grow" />
-          {darfSchreiben && <button className="btn-ghost sm no-print" style={{ margin: "0 10px" }}
-            onClick={() => setNeuOffen(!neuOffen)}>➕ {tt("Neues Projekt")}</button>}
+          {/* `.sec-act` porte déjà le `margin-left:auto` et la marge de droite
+              de tous les en-têtes de la maison — un `style` en pixels de plus
+              ne faisait que redire, moins bien, ce que la feuille sait. */}
+          {darfSchreiben && <div className="sec-act no-print">
+            <button className="btn-ghost sm"
+              onClick={() => setNeuOffen(!neuOffen)}>➕ {tt("Neues Projekt")}</button></div>}
         </div>
         <div className="sec-b">
           <div className="hint">{tt("Jedes Projekt (Maßnahme) sammelt seine Baustellen über die Nummern des Kastens — Projekt-Nr. zuerst, sonst A-Nummer. Budget & Soll werden am Anfang eingestellt; das Ist kommt aus dem Plan, KW für KW. Abweichungen werden zu Nachtrags-Kandidaten — erfasst, eingereicht, entschieden, abgerechnet.")}</div>
-          {neuOffen && <div className="fgrid no-print" style={{ marginTop: 10 }}>
+          {neuOffen && <div className="fgrid no-print pj-abstand">
             <label>{tt("Titel (Maßnahme)")}
               <input className="inp" value={form.titel} onChange={(e) => setForm({ ...form, titel: e.target.value })} /></label>
             <label>{tt("Kunde")}
@@ -378,11 +435,21 @@ export default function ProjekteBereich({ data, drole, toast }) {
               <input className="inp" type="number" value={form.budget} onChange={(e) => setForm({ ...form, budget: e.target.value })} /></label>
             <div className="fakt">
               <button className="btn-ghost sm" onClick={() => setNeuOffen(false)}>{tt("Abbrechen")}</button>
-              <button className="btn-prim" style={{ width: "auto" }} onClick={() => anlegen(null)}>{tt("Anlegen")}</button>
+              <button className="btn-dark" onClick={() => anlegen(null)}>{tt("Anlegen")}</button>
             </div>
           </div>}
           {!projekte.length && !neuOffen &&
-            <div className="hint" style={{ marginTop: 8 }}>{tt("Noch kein Projekt — oben anlegen, oder unten aus den Nummern des Plans übernehmen.")}</div>}
+            <div className="hint">{tt("Noch kein Projekt — oben anlegen, oder unten aus den Nummern des Plans übernehmen.")}</div>}
+          {/* ============================================================
+              04.09.2026, ronde « formatage » — LA LISTE DES PROJETS.
+              Une `.kf-liste` de `.kf-item` : le liseré gauche dit le degré
+              du budget, l'en-tête porte le titre et les jetons du Kasten,
+              la ligne méta aligne Budget · Soll · Ist · Abweichung, et le
+              bloc de droite met le montant consommé de tous les projets sur
+              la MÊME colonne. Ce que Wilfrid voyait avant : trois faits de
+              rangs différents empilés sur une ligne, rien d'alignable.
+              ============================================================ */}
+          <div className="kf-liste pj-abstand">
           {projekte.map((p) => {
             // AUDIT 06.08 (JOSAN-P1-031) — la carte calculait le budget sur l'Ist
             // BRUT du plan, alors que la vue du projet ouvert applique
@@ -400,24 +467,53 @@ export default function ProjekteBereich({ data, drole, toast }) {
             const offenN = nachtraege.filter((n) => n.projektId === p.id && ["erfasst", "eingereicht"].includes(n.status)).length;
             const genehmigtEur = nachtraege.filter((n) => n.projektId === p.id && ["genehmigt", "abgerechnet"].includes(n.status))
               .reduce((s, n) => s + (n.betrag || 0), 0);
+            // Le Soll de la Maßnahme (heures commandées) et l'écart que la
+            // réalité a creusé — c'est LUI qui fabrique les Nachtrag-Kandidaten,
+            // il a donc sa place sur la carte, chiffré, et non deux écrans plus
+            // loin. `null` quand aucun Soll n'est saisi : « — », jamais « 0,0 h »,
+            // qui affirmerait qu'on n'a rien commandé.
+            const sollH = Object.values(p.sollStunden || {}).reduce((s, v) => s + (+v || 0), 0);
+            const hatSoll = Object.values(p.sollStunden || {}).some((v) => v != null && v !== "");
+            const abwH = hatSoll ? pIst.gesamtStunden - sollH : null;
             return (
-              <div key={p.id} className="uk-karte pj-karte" onClick={() => setOffenId(p.id)} role="button" tabIndex={0}
+              <div key={p.id} className={"kf-item klickbar " + (STUFE_FARBE[pStand.stufe] || "grau")}
+                onClick={() => setOffenId(p.id)} role="button" tabIndex={0}
                 onKeyDown={(e) => e.key === "Enter" && setOffenId(p.id)}>
-                <div className="uk-kopf">
-                  <b className="uk-name">📁 {p.titel || p.pnr || "—"}</b>
-                  {p.kunde && <span className="wchip blue">{p.kunde}</span>}
-                  {p.pnr && <span className="wchip slate">📋 {p.pnr}</span>}
-                  {offenN > 0 && <span className="wchip amber">⚖ {offenN} {tt("Nachtrag offen")}</span>}
-                  {genehmigtEur > 0 && <span className="wchip green">✓ {euro(genehmigtEur)} {tt("genehmigt")}</span>}
-                  <span className="grow" />
-                  <span className="fns tnum"><IstKopf ist={pIst} /></span>
+                <div className="kf-item-h">
+                  <span aria-hidden="true">📁</span>
+                  <b className="kf-item-t">{p.titel || p.pnr || "—"}</b>
+                  {p.kunde && <span className="kf-chip blau">{p.kunde}</span>}
+                  {p.pnr && <span className="kf-chip grau">📋 {p.pnr}</span>}
+                  {/* Le jeton d'ÉTAT du budget — la même couleur que le liseré
+                      et que la jauge. « Kein Budget gesetzt » n'est plus une
+                      ligne grise perdue sous le titre : c'est un état, il se
+                      lit comme les autres. */}
+                  <span className={"kf-chip " + (STUFE_FARBE[pStand.stufe] || "grau")}>
+                    {pStand.gesamt ? `${prozent((pStand.quote || 0) * 100)} ${tt("Budget")}` : tt("Kein Budget gesetzt")}</span>
+                  {pIst.korrigiert && <span className="kf-chip grau">✎ {tt("(von Hand korrigiert)")}</span>}
+                  {offenN > 0 && <span className="kf-chip orange">⚖ {offenN} {tt("Nachtrag offen")}</span>}
+                  {genehmigtEur > 0 && <span className="kf-chip gruen">✓ {euro(genehmigtEur)} {tt("genehmigt")}</span>}
+                  <ZahlBlock gross={euro(pStand.verbraucht)}
+                    klein={`${pIst.schichten} ${tt("Schichten")} · ${stunden(pIst.gesamtStunden)}`}
+                    titel={tt("Verbraucht")} />
                 </div>
-                <BudgetBalken stand={pStand} />
+                <div className="kf-item-z">
+                  <MetaZahl label={tt("Budget")} wert={pStand.gesamt ? euro(pStand.gesamt) : "—"} />
+                  <MetaZahl label={tt("Soll")} wert={hatSoll ? stunden(sollH) : "—"} />
+                  <MetaZahl label={tt("Ist")} wert={stunden(pIst.gesamtStunden)} />
+                  <MetaZahl label={tt("Abweichung")}
+                    wert={abwH == null ? "—" : (abwH > 0 ? "+" : "") + stunden(abwH)} />
+                </div>
+                {!!pStand.gesamt && <BudgetBalken stand={pStand} />}
               </div>);
           })}
+          </div>
           {vorschlaege.length > 0 && <>
-            <div className="hint" style={{ marginTop: 12 }}>💡 {tt("Nummern im Plan OHNE Projekt — übernehmen legt das Projekt an (nichts geschieht automatisch):")}</div>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+            <div className="hint pj-abstand">💡 {tt("Nummern im Plan OHNE Projekt — übernehmen legt das Projekt an (nichts geschieht automatisch):")}</div>
+            {/* `.kf-lt-akt` EST la rangée de boutons de la maison — même
+                gouttière, même retour à la ligne, et la loi du pouce (44 px)
+                en dessous de 640 (styles.js:2930). */}
+            <div className="kf-lt-akt pj-abstand">
               {vorschlaege.slice(0, 8).map((v, i) => (
                 <button key={i} className="btn-ghost sm" onClick={() => darfSchreiben && anlegen(v)}>
                   ➕ {v.pnr ? "📋 " + v.pnr : "A-Nr " + v.anr}{v.kunde ? ` · ${v.kunde}` : ""}</button>))}
@@ -426,24 +522,25 @@ export default function ProjekteBereich({ data, drole, toast }) {
           {/* n°108 : LE BAUSTELLEN-REGISTER — toutes les Baustellen du plan,
               classées Kunde → Projekt-Nr → A-Nummer (+ Share-ID/SAP).
               Compact : un Kunde se déplie, la recherche traverse tout. */}
-          <div className="uk-karte" style={{ marginTop: 14 }}>
-            <div className="uk-kopf">
-              <b className="uk-name">🗂 {tt("Baustellen-Register — nach Kunde, Projekt-Nr, A-Nummer, SAP")}</b>
+          <div className="kf-item pj-abstand">
+            <div className="kf-item-h">
+              <span aria-hidden="true">🗂</span>
+              <b className="kf-item-t">{tt("Baustellen-Register — nach Kunde, Projekt-Nr, A-Nummer, SAP")}</b>
               <span className="grow" />
-              <input className="inp no-print" style={{ maxWidth: 240 }} value={registerSuche}
+              <input className="inp w-kurz no-print" value={registerSuche}
                 placeholder={tt("Suchen: Kunde, Baustelle, Nummer …")}
                 onChange={(e) => setRegisterSuche(e.target.value)} />
             </div>
             {!registerGefiltert.length &&
-              <div className="hint" style={{ marginTop: 8 }}>{tt("Nichts gefunden — das Register füllt sich aus dem Wochenplan (Kunde + Nummern im Kasten).")}</div>}
+              <div className="hint">{tt("Nichts gefunden — das Register füllt sich aus dem Wochenplan (Kunde + Nummern im Kasten).")}</div>}
             {registerGefiltert.map((g) => {
               const offen = registerKunde === g.kunde || !!registerSuche.trim();
               return (
-                <div key={g.kunde} style={{ marginTop: 8 }}>
+                <div key={g.kunde} className="kf-liste pj-abstand">
                   <button className="linkbtn" onClick={() => setRegisterKunde(offen ? null : g.kunde)}>
                     {offen ? "▾" : "▸"} <b>{g.kunde}</b> · {g.eintraege.length} {tt("Baustelle(n)")} · {g.eintraege.reduce((s, e) => s + e.schichten, 0)} {tt("Schichten")}
                   </button>
-                  {offen && <div className="table-scroll" style={{ marginTop: 6 }}>
+                  {offen && <div className="table-scroll pj-abstand">
                     <table className="tbl"><thead><tr>
                       <th>{tt("Baustelle")}</th><th>{tt("Projekt-Nr.")}</th><th>{tt("A-Nr.")}</th>
                       <th className="abw-md">{tt("Share-ID")}</th><th className="abw-md">{tt("SAP")}</th>
@@ -455,7 +552,7 @@ export default function ProjekteBereich({ data, drole, toast }) {
                               fréquent porte la ligne, les variantes en infobulle. */}
                           <td className="b" title={(e.namen || []).length > 1 ? (e.namen || []).join(" · ") : undefined}>
                             {e.baustelle}{(e.namen || []).length > 1 ? <span className="fns"> +{e.namen.length - 1}</span> : null}</td>
-                          <td>{(e.pnrs || []).length ? e.pnrs.map((p) => <span key={p} className="wchip blue" style={{ marginRight: 3 }}>📋 {p}</span>) : "—"}</td>
+                          <td>{(e.pnrs || []).length ? e.pnrs.map((p) => <span key={p} className="kf-chip blau pj-zelle-chip">📋 {p}</span>) : "—"}</td>
                           <td className="tnum">{(e.anrs || []).join(", ") || "—"}</td>
                           <td className="abw-md">{(e.shareIds || []).join(", ") || "—"}</td>
                           <td className="abw-md">{(e.saps || []).join(", ") || "—"}</td>
@@ -469,15 +566,18 @@ export default function ProjekteBereich({ data, drole, toast }) {
           </div>
 
           {/* Le catalogue de prix PAR KUNDE — le défaut de chaque projet. */}
-          <div className="uk-karte no-print" style={{ marginTop: 14 }}>
-            <div className="uk-kopf"><b className="uk-name">💶 {tt("Preiskatalog je Kunde (€/h Verkauf)")}</b>
-              <input className="inp" list="pj-kunden" style={{ maxWidth: 220 }} placeholder={tt("Kunde wählen/tippen …")}
+          <div className="kf-item no-print pj-abstand">
+            <div className="kf-item-h">
+              <span aria-hidden="true">💶</span>
+              <b className="kf-item-t">{tt("Preiskatalog je Kunde (€/h Verkauf)")}</b>
+              <span className="grow" />
+              <input className="inp w-kurz" list="pj-kunden" placeholder={tt("Kunde wählen/tippen …")}
                 value={katalogKunde} onChange={(e) => setKatalogKunde(e.target.value)} />
             </div>
-            {katalogKunde && <div className="table-scroll" style={{ marginTop: 8 }}>
+            {katalogKunde && <div className="table-scroll pj-abstand">
               <table className="tbl"><thead><tr>{CODES.map((c) => <th key={c} className="r">{c}</th>)}</tr></thead>
                 <tbody><tr>{CODES.map((c) => (
-                  <td key={c} className="r"><input className="inp cell" type="number" step="0.5" style={{ width: 74 }}
+                  <td key={c} className="r"><input className="inp cell w-betrag" type="number" step="0.5"
                     value={(kataloge[katalogKunde.trim()] || {})[c] ?? ""} placeholder="—" disabled={!darfSchreiben}
                     onChange={(e) => projekteRepository.katalogSetzen(katalogKunde.trim(), c, e.target.value, akteur)
                       .catch((err) => toast && toast(err.message, "err"))} /></td>))}
@@ -496,8 +596,11 @@ export default function ProjekteBereich({ data, drole, toast }) {
       <section className="sec">
         <div className="sec-h"><span className="sec-n">📁</span>
           <span className="sec-t">{projekt.titel || projekt.pnr}</span>
-          <span className="grow" />
-          <button className="btn-ghost sm no-print" style={{ margin: "0 6px" }} onClick={projektPdf}>📄 {tt("PDF")}</button>
+          {/* Les trois boutons de l'en-tête dans UNE rangée `.sec-act` +
+              `.kf-lt-akt` : une seule gouttière, un seul retour à la ligne,
+              plus trois marges en pixels qui ne s'accordaient pas (10 / 6 / 6). */}
+          <div className="sec-act no-print"><div className="kf-lt-akt">
+          <button className="btn-ghost sm" onClick={projektPdf}>📄 {tt("PDF")}</button>
           {/* ============================================================
               13.08 · DÉFAUT n°123 — UN PROJET NE POUVAIT PAS ÊTRE SUPPRIMÉ.
 
@@ -512,10 +615,11 @@ export default function ProjekteBereich({ data, drole, toast }) {
               le MOTIF, que le repository exige déjà et qui part au Verlauf.
               ============================================================ */}
           {darfSchreiben && (
-            <button className="btn-ghost sm no-print danger" style={{ marginRight: 6 }}
+            <button className="btn-ghost sm danger"
               onClick={projektLoeschen}>🗑 {tt("Löschen")}</button>
           )}
-          <button className="btn-ghost sm no-print" style={{ marginRight: 10 }} onClick={() => { setOffenId(null); setAufgeklappt(null); }}>← {tt("Alle Projekte")}</button>
+          <button className="btn-ghost sm" onClick={() => { setOffenId(null); setAufgeklappt(null); }}>← {tt("Alle Projekte")}</button>
+          </div></div>
         </div>
         <div className="sec-b">
           <div className="uk-fakten">
@@ -527,7 +631,22 @@ export default function ProjekteBereich({ data, drole, toast }) {
             {(projekt.zeitraum && (projekt.zeitraum.von || projekt.zeitraum.bis)) &&
               <span>📆 {projekt.zeitraum.von || "…"} → {projekt.zeitraum.bis || "…"}</span>}
           </div>
-          <div style={{ marginTop: 8 }}><BudgetBalken stand={stand} /></div>
+          {/* Le budget en toutes lettres AVANT sa jauge : quatre cases —
+              Budget · Soll · Ist · Abweichung — étiquette en petites
+              capitales, chiffre tabulaire en dessous. La jauge illustre ; ce
+              sont ces quatre nombres qu'on relit. */}
+          <div className="kf-item-z pj-abstand">
+            <MetaZahl label={tt("Budget")} wert={stand.gesamt ? euro(stand.gesamt) : "—"}
+              titel={stand.nachtrag ? `${euro(stand.basis)} + ${euro(stand.nachtrag)}` : undefined} />
+            <MetaZahl label={tt("Soll")} wert={sollGesamtH != null ? stunden(sollGesamtH) : "—"} />
+            <MetaZahl label={tt("Ist")} wert={stunden(ist.gesamtStunden)} />
+            <MetaZahl label={tt("Abweichung")}
+              wert={sollGesamtH == null ? "—"
+                : (ist.gesamtStunden - sollGesamtH > 0 ? "+" : "") + stunden(ist.gesamtStunden - sollGesamtH)} />
+            <MetaZahl label={tt("Verbraucht")} wert={euro(stand.verbraucht)} />
+            <MetaZahl label={tt("Rest")} wert={stand.gesamt ? euro(stand.rest) : "—"} />
+          </div>
+          <div className="kf-liste pj-abstand"><BudgetBalken stand={stand} /></div>
           {/* n°116 — l'alerte de PILOTAGE, à côté du budget qu'elle commente.
               Elle informe ; elle ne propose plus de facturer un avenant.
               (Décision Wilfrid du 13.08, en jouant S-100.) */}
@@ -536,8 +655,11 @@ export default function ProjekteBereich({ data, drole, toast }) {
                ligne entière de majuscules crie — précisément ce qu'on vient de
                retirer à cette alerte. Elle se lit comme la ligne « Rahmen »
                au-dessus, avec la seule couleur pour dire son degré. */
-            <div className="fns" style={{ marginTop: 4, fontWeight: 700,
-              color: budgetWarnung.stufe === "ueber" ? "#A2332F" : "#B07D2B" }}>
+            /* 04.09.2026 : et plus une couleur en dur dans le JSX. Deux
+               teintes du thème (`C.amber` / `C.red`) écrites une fois dans la
+               feuille — le mode sombre les suivait déjà pour tout le reste de
+               l'écran, sauf pour cette ligne-là. */
+            <div className={"fns pj-warn" + (budgetWarnung.stufe === "ueber" ? " ueber" : "")}>
               {budgetWarnung.stufe === "ueber" ? "⚠" : "◔"} {tt(budgetWarnung.text)}
             </div>
           )}
@@ -553,7 +675,9 @@ export default function ProjekteBereich({ data, drole, toast }) {
                 betragCt: Math.round((+n.betrag || 0) * 100) })),
             });
             return (
-              <div className="kf-item-z" style={{ flexWrap: "wrap", marginTop: 6 }}>
+              /* `.kf-item-z` replie déjà ses jetons (flex-wrap dans la feuille) —
+                 le `style` ne faisait que le redire, avec une marge en pixels. */
+              <div className="kf-item-z pj-abstand">
                 <span className={"kf-chip " + (f.margeSicherCt < 0 ? "rot" : "gruen")}>
                   {tt("Marge gesichert")}: {euro(f.margeSicherCt / 100)}</span>
                 {f.erloesMoeglichCt > 0 &&
@@ -577,11 +701,11 @@ export default function ProjekteBereich({ data, drole, toast }) {
           <div className="uk-fakten">
             {projekt.pnr && <span>📋 {projekt.pnr}</span>}
             {(projekt.anrs || []).map((a) => <span key={"a" + a}>{tt("A-Nr")} {a}
-              {darfSchreiben && <button className="edp-del no-print" style={{ marginLeft: 4 }}
+              {darfSchreiben && <button className="edp-del no-print pj-weg"
                 onClick={() => zuordnungEntfernen("A-Nr", a,
                   { anrs: (projekt.anrs || []).filter((x) => x !== a) })}>{tt("×")}</button>}</span>)}
             {(projekt.baustellen || []).map((n) => <span key={"b" + n}>🛠 {n}
-              {darfSchreiben && <button className="edp-del no-print" style={{ marginLeft: 4 }}
+              {darfSchreiben && <button className="edp-del no-print pj-weg"
                 onClick={() => zuordnungEntfernen("Baustelle", n,
                   { baustellen: (projekt.baustellen || []).filter((x) => x !== n) })}>{tt("×")}</button>}</span>)}
             {!(projekt.pnr || (projekt.anrs || []).length || (projekt.baustellen || []).length) &&
@@ -589,8 +713,8 @@ export default function ProjekteBereich({ data, drole, toast }) {
           </div>
           {/* Les VORSCHLÄGE : les grappes du même Kunde qui n'appartiennent pas encore. */}
           {darfSchreiben && bstVorschlaege.length > 0 && <>
-            <div className="hint" style={{ marginTop: 8 }}>💡 {tt("Passende Baustellen dieses Kunden — übernehmen ordnet ihre Nummern und Namen dem Projekt zu (nichts geschieht automatisch):")}</div>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+            <div className="hint">💡 {tt("Passende Baustellen dieses Kunden — übernehmen ordnet ihre Nummern und Namen dem Projekt zu (nichts geschieht automatisch):")}</div>
+            <div className="kf-lt-akt pj-abstand">
               {bstVorschlaege.slice(0, 8).map((c, i) => (
                 <button key={i} className="btn-ghost sm" onClick={() => uebernehmen(c)}
                   title={[...(c.anrs || []), ...(c.pnrs || [])].join(", ")}>
@@ -598,7 +722,7 @@ export default function ProjekteBereich({ data, drole, toast }) {
             </div>
           </>}
           {/* La MAIN : n'importe quelle Baustelle du plan, ou un nom libre. */}
-          {darfSchreiben && <div className="fgrid no-print" style={{ marginTop: 8 }}>
+          {darfSchreiben && <div className="fgrid no-print pj-abstand">
             <label className="f2">{tt("Baustelle von Hand zuordnen (Name)")}
               <input className="inp" list="pj-alle-baustellen" value={bstNeu}
                 onChange={(e) => setBstNeu(e.target.value)} /></label>
@@ -649,16 +773,20 @@ export default function ProjekteBereich({ data, drole, toast }) {
               <DatumFeld className="inp" defaultValue={(projekt.zeitraum || {}).bis || ""} disabled={!darfSchreiben}
                 onBlur={(e) => sollSetzen({ zeitraum: { ...(projekt.zeitraum || {}), bis: e.target.value } })} /></label>
           </div>
-          <div className="hint" style={{ marginTop: 8 }}>{tt("Je Funktion: Soll-Stunden und Verkaufspreis. Leerer Preis = Katalog des Kunden.")}</div>
+          <div className="hint">{tt("Je Funktion: Soll-Stunden und Verkaufspreis. Leerer Preis = Katalog des Kunden.")}</div>
           <div className="table-scroll">
             <table className="tbl"><thead><tr><th /> {CODES.map((c) => <th key={c} className="r">{c}</th>)}</tr></thead>
               <tbody>
+                {/* 04.09.2026 : les largeurs NOMMÉES de la maison (R8) au lieu
+                    de trois « 68 px » recopiés — `w-menge` pour des heures,
+                    `w-betrag` pour un montant, en `ch` : le champ suit la
+                    taille du texte, il ne la contredit plus. */}
                 <tr><td className="b">{tt("Soll (h)")}</td>{CODES.map((c) => (
-                  <td key={c} className="r"><input className="inp cell" type="number" style={{ width: 68 }} disabled={!darfSchreiben}
+                  <td key={c} className="r"><input className="inp cell w-menge" type="number" disabled={!darfSchreiben}
                     defaultValue={(projekt.sollStunden || {})[c] ?? ""} placeholder="—"
                     onBlur={(e) => sollSetzen({ sollStunden: { ...(projekt.sollStunden || {}), [c]: e.target.value === "" ? undefined : +e.target.value } })} /></td>))}</tr>
                 <tr><td className="b">{tt("Preis €/h")}</td>{CODES.map((c) => (
-                  <td key={c} className="r"><input className="inp cell" type="number" step="0.5" style={{ width: 68 }} disabled={!darfSchreiben}
+                  <td key={c} className="r"><input className="inp cell w-betrag" type="number" step="0.5" disabled={!darfSchreiben}
                     defaultValue={(projekt.preise || {})[c] ?? ""} placeholder={katalog[c] != null ? String(katalog[c]) : "—"}
                     onBlur={(e) => sollSetzen({ preise: { ...(projekt.preise || {}), [c]: e.target.value === "" ? undefined : +e.target.value } })} /></td>))}</tr>
                 {/* n°109 : le IST est ÉDITABLE — le plan propose (filigrane),
@@ -666,18 +794,23 @@ export default function ProjekteBereich({ data, drole, toast }) {
                 <tr><td className="b" title={tt("Editierbar — das Plan-Ist steht als Vorschlag im Feld; leer = automatisch")}>{tt("Ist (h)")} ✎</td>{CODES.map((c) => {
                   const ueber = (projekt.sollStunden || {})[c] != null && (ist.stunden[c] || 0) > +(projekt.sollStunden || {})[c];
                   const korr = (projekt.istKorrektur || {})[c];
+                  // 04.09.2026 : le rouge du dépassement et le fond doré d'une
+                  // valeur corrigée à la main étaient écrits en dur ICI — deux
+                  // couleurs que le mode sombre ne pouvait pas suivre. Elles
+                  // passent en classes (`.inp.ueber`, `.inp.korr`) ; le sens
+                  // reste exactement le même.
                   return (
-                  <td key={c} className="r"><input className="inp cell" type="number" step="0.5" style={{ width: 68,
-                      ...(ueber ? { borderColor: "#A2332F", color: "#A2332F", fontWeight: 800 } : {}),
-                      ...(korr != null && korr !== "" ? { background: "rgba(176,137,60,.10)" } : {}) }}
+                  <td key={c} className="r"><input type="number" step="0.5"
+                    className={"inp cell w-menge" + (ueber ? " ueber" : "")
+                      + (korr != null && korr !== "" ? " korr" : "")}
                     disabled={!darfSchreiben}
-                    defaultValue={korr ?? ""} placeholder={planIst.stunden[c] ? planIst.stunden[c].toFixed(1) : "·"}
+                    defaultValue={korr ?? ""} placeholder={planIst.stunden[c] ? stunden(planIst.stunden[c]) : "·"}
                     title={korr != null && korr !== "" ? tt("von Hand korrigiert — leeren = zurück zum Plan") : tt("Plan-Wert — tippen zum Korrigieren")}
                     onBlur={(e) => sollSetzen({ istKorrektur: { ...(projekt.istKorrektur || {}), [c]: e.target.value === "" ? undefined : +e.target.value } })} /></td>);
                 })}</tr>
               </tbody></table>
           </div>
-          <div className="fgrid no-print" style={{ marginTop: 8 }}>
+          <div className="fgrid no-print pj-abstand">
             <label className="f2">{tt("Material (Soll) — Name: Menge, Komma-getrennt (z. B. ATWS: 4, Funkgerät: 8)")}
               <input className="inp" disabled={!darfSchreiben}
                 defaultValue={(projekt.sollMaterial || []).map((m) => `${m.name}: ${m.menge}`).join(", ")}
@@ -693,11 +826,10 @@ export default function ProjekteBereich({ data, drole, toast }) {
         <div className="sec-h"><span className="sec-n">📈</span>
           {/* n°89 (a) : le même en-tête portait la même contradiction. */}
           <span className="sec-t">{tt("VERLAUF")} — <IstKopf ist={ist} /> · {euro(ist.verbraucht)}</span>
-          <span className="grow" />
-          <div className="pj-tabs no-print">
+          <div className="sec-act no-print"><div className="pj-tabs">
             {[["kw", "KW"], ["monat", tt("Monat")], ["jahr", tt("Jahr")]].map(([k, l]) => (
               <button key={k} className={ansicht === k ? "on" : ""} onClick={() => { setAnsicht(k); setAufgeklappt(null); }}>{l}</button>))}
-          </div>
+          </div></div>
         </div>
         <div className="sec-b">
           {ist.korrigiert && <div className="hint">✎ {tt("Das Ist wurde von Hand korrigiert — Budget und Kandidaten folgen der Korrektur; die Perioden unten zeigen den Plan.")}</div>}
@@ -710,7 +842,7 @@ export default function ProjekteBereich({ data, drole, toast }) {
                 <tr>
                   <td className="b">{z.label}</td>
                   <td className="r tnum">{z.schichten}</td>
-                  <td className="r tnum">{z.stunden.toFixed(1)}</td>
+                  <td className="r tnum">{stunden(z.stunden)}</td>
                   <td className="r tnum">{euro(z.verbraucht)}</td>
                   <td className="c no-print"><button className="linkbtn"
                     onClick={() => setAufgeklappt(aufgeklappt === z.key ? null : z.key)}>
@@ -748,7 +880,7 @@ export default function ProjekteBereich({ data, drole, toast }) {
           return (
             <div className="sec-b">
               <div className="hint">{tt("Über das Vereinbarte hinaus gearbeitet — was hier steht, ist noch kein Nachtrag: es ist der Hinweis, dass einer fällig sein könnte.")}</div>
-              <div className="kf-liste" style={{ marginTop: 8 }}>
+              <div className="kf-liste pj-abstand">
                 {erk.funde.map((f, i) => (
                   <div key={i} className="kf-item orange">
                     <div className="kf-item-h">
@@ -765,21 +897,27 @@ export default function ProjekteBereich({ data, drole, toast }) {
         })()}
         <div className="sec-b">
           {!kandidaten.length && <div className="hint">{tt("Nichts über dem Soll — alles im Rahmen.")}</div>}
+          {/* 04.09.2026 : un candidat est une LIGNE d'une liste — jeton de type
+              à gauche, objet qui replie au milieu, montant à droite en
+              tabulaire, aligné d'une ligne à l'autre. La même forme que les
+              constats juste au-dessus ; le `.uk-karte` en faisait des blocs. */}
+          <div className="kf-liste">
           {kandidaten.map((k) => (
-            <div key={k.ref} className="uk-karte">
-              <div className="uk-kopf">
-                <span className="wchip amber">{tt(k.typLabel)}</span>
-                <b className="uk-name" style={{ fontSize: "var(--fs-md)" }}>{k.betreff}</b>
-                <span className="grow" />
-                {k.betrag > 0 && <b className="tnum">{euro(k.betrag)}</b>}
+            <div key={k.ref} className="kf-item orange">
+              <div className="kf-item-h">
+                <span className="kf-chip orange">{tt(k.typLabel)}</span>
+                <b className="kf-item-t">{k.betreff}</b>
+                {k.betrag > 0 && <ZahlBlock gross={euro(k.betrag)}
+                  klein={k.menge ? `${k.menge} ${k.einheit || ""}`.trim() : tt("geschätzt")} />}
               </div>
-              {darfSchreiben && <div className="fgrid no-print" style={{ marginTop: 6 }}>
+              {darfSchreiben && <div className="fgrid no-print pj-abstand">
                 <label className="f2">{tt("Begründung (kommt ins Dokument)")}
                   <input className="inp" value={begruendung[k.ref] || ""}
                     onChange={(e) => setBegruendung({ ...begruendung, [k.ref]: e.target.value })} /></label>
                 <div className="fakt"><button className="btn-dark" onClick={() => erfassen(k)}>⚖ {tt("Als Nachtrag erfassen")}</button></div>
               </div>}
             </div>))}
+          </div>
         </div>
       </section>
 
@@ -795,18 +933,18 @@ export default function ProjekteBereich({ data, drole, toast }) {
         </div>
         <div className="sec-b">
           {/* n°108 : la saisie LIBRE — pour ce que la machine ne détecte pas. */}
-          {darfSchreiben && <div className="no-print" style={{ marginBottom: 10 }}>
+          {darfSchreiben && <div className="no-print pj-abstand">
             {!freiOffen
               ? <button className="btn-ghost sm" onClick={() => setFreiOffen(true)}>➕ {tt("Nachtrag frei erfassen")}</button>
               : <div className="fgrid">
                 <label className="f2">{tt("Betreff")}
                   <input className="inp" value={frei.betreff} onChange={(e) => setFrei({ ...frei, betreff: e.target.value })} /></label>
                 <label>{tt("Menge")}
-                  <input className="inp" type="number" step="0.5" value={frei.menge} onChange={(e) => setFrei({ ...frei, menge: e.target.value })} /></label>
+                  <input className="inp w-menge" type="number" step="0.5" value={frei.menge} onChange={(e) => setFrei({ ...frei, menge: e.target.value })} /></label>
                 <label>{tt("Einheit")}
-                  <input className="inp" value={frei.einheit} onChange={(e) => setFrei({ ...frei, einheit: e.target.value })} /></label>
+                  <input className="inp w-kurz" value={frei.einheit} onChange={(e) => setFrei({ ...frei, einheit: e.target.value })} /></label>
                 <label>{tt("Betrag €")}
-                  <input className="inp" type="number" step="0.01" value={frei.betrag} onChange={(e) => setFrei({ ...frei, betrag: e.target.value })} /></label>
+                  <input className="inp w-betrag" type="number" step="0.01" value={frei.betrag} onChange={(e) => setFrei({ ...frei, betrag: e.target.value })} /></label>
                 <label className="f2">{tt("Begründung (kommt ins Dokument)")}
                   <input className="inp" value={frei.begruendung} onChange={(e) => setFrei({ ...frei, begruendung: e.target.value })} /></label>
                 <div className="fakt">
@@ -824,24 +962,28 @@ export default function ProjekteBereich({ data, drole, toast }) {
               </div>}
           </div>}
           {!projektNachtraege.length && <div className="hint">{tt("Noch keiner erfasst.")}</div>}
+          {/* 04.09.2026 : UNE ligne par Nachtrag — le numéro et l'état à
+              gauche, l'objet qui replie, le montant à droite en tabulaire.
+              Le liseré de la carte porte la couleur du statut : on voit d'un
+              coup d'œil ce qui dort en « erfasst » et ce qui est acquis. */}
+          <div className="kf-liste">
           {projektNachtraege.map((n) => {
             // §9.3 : le chemin autorisé vit dans nachtrag.js — une seule
             // source, pour que l'écran et le repository ne divergent pas.
             const naechste = (NACHTRAG_UEBERGANG[n.status] || [])
               .filter((s) => darfEntscheiden || (s !== "genehmigt" && s !== "abgelehnt"));
             return (
-              <div key={n.id} className="uk-karte">
-                <div className="uk-kopf">
-                  <b className="uk-name">{n.nr}</b>
-                  <span className={"wchip " + (STATUS_FARBE[n.status] || "slate")}>{tt(n.status)}</span>
-                  <span className="fns">{tt(n.typLabel || n.typ)}</span>
-                  <span className="grow" />
-                  <b className="tnum">{euro(n.betrag)}</b>
+              <div key={n.id} className={"kf-item " + (STATUS_CHIP[n.status] || "grau")}>
+                <div className="kf-item-h">
+                  <span className="kf-chip grau">{n.nr}</span>
+                  <span className={"kf-chip " + (STATUS_CHIP[n.status] || "grau")}>{tt(n.status)}</span>
+                  <b className="kf-item-t">{n.betreff}</b>
+                  <ZahlBlock gross={euro(n.betrag)}
+                    klein={n.menge > 0 ? `${n.menge} ${n.einheit || ""}`.trim() : tt(n.typLabel || n.typ)} />
                 </div>
-                <div className="uk-fakten">
-                  <span>{n.betreff}</span>
-                  {n.begruendung && <span>💬 {n.begruendung}</span>}
-                  {n.menge > 0 && <span>{n.menge} {n.einheit}</span>}
+                <div className="kf-item-z">
+                  <span className="fns">{tt(n.typLabel || n.typ)}</span>
+                  {n.begruendung && <span className="fns">💬 {n.begruendung}</span>}
                 </div>
                 {/* n°115 — la décision porte son motif. Il est OBLIGATOIRE
                     pour une Ablehnung (décision du 09.08 : « un refus exige
@@ -850,7 +992,7 @@ export default function ProjekteBereich({ data, drole, toast }) {
                     `verlauf` du Nachtrag et l'événement, et il part au
                     Projektmanager avec la notification. */}
                 {darfSchreiben && naechste.some((s) => s === "genehmigt" || s === "abgelehnt") && (
-                  <label className="fns" style={{ display: "block", marginTop: 6 }}>
+                  <label className="lbl pj-abstand">
                     {tt("Grund der Entscheidung (Pflicht bei Ablehnung)")}
                     {/* 04.09.2026, règle (3) de Wilfrid · audit des champs,
                         territoire 5 : ce champ n'avait AUCUNE className —
@@ -861,7 +1003,7 @@ export default function ProjekteBereich({ data, drole, toast }) {
                       onChange={(e) => setEntscheidGrund((g) => ({ ...g, [n.id]: e.target.value }))} />
                   </label>
                 )}
-                <div className="uk-akt no-print">
+                <div className="kf-lt-akt no-print">
                   <button className="btn-ghost sm" onClick={() => pdf(n)}>📄 {tt("PDF (für den Kunden)")}</button>
                   {darfSchreiben && naechste.map((s) => (
                     <button key={s} className="btn-ghost sm" onClick={() => statusSetzen(n, s)}>→ {tt(AKTION_LABEL[s] || s)}</button>))}
@@ -878,7 +1020,8 @@ export default function ProjekteBereich({ data, drole, toast }) {
                 })()}
               </div>);
           })}
-          <div className="hint" style={{ marginTop: 8 }}>{tt("Genehmigte Nachträge zählen zum Erlös des Projekts — die Rentabilität des Statistikers wird wahr.")}</div>
+          </div>
+          <div className="hint">{tt("Genehmigte Nachträge zählen zum Erlös des Projekts — die Rentabilität des Statistikers wird wahr.")}</div>
         </div>
       </section>
     </div>

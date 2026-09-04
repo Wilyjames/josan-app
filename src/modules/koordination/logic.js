@@ -14,6 +14,11 @@
 //  Réutilise periodenKey/periodenLabel du module kraftstoff (Tag/Woche/Monat).
 // ============================================================
 import { clean, euro } from "../../lib/format.js";
+// 04.09.2026 (17 h 45) — la SEMAINE d'un Bericht se nomme par sa KW, et le
+// calcul de la KW existe depuis toujours dans la maison des dates (`isoWeek`,
+// l'année ISO du jeudi). On ne le réécrit pas ici : une seconde arithmétique
+// de semaine divergerait de la première au premier Nouvel An à cheval (n°191).
+import { isoWeek } from "../../lib/dates.js";
 import { periodenKey, periodenLabel } from "../kraftstoff/logic.js";
 export { periodenKey, periodenLabel };
 
@@ -331,10 +336,113 @@ export function zielFortschritt(ziele) {
 // ============================================================
 //  3) BERICHTE — rapports des Abteilungen vers la GF (Wortlaut 18.07)
 // ============================================================
+// ------------------------------------------------------------
+//  04.09.2026 (17 h 45) · WILFRID — « ÇA DOIT ÊTRE UN RAPPORT SOIT
+//  JOURNALIER SOIT DE LA SEMAINE. Ce sont juste les trois qui reçoivent les
+//  Berichte (GF, Teamleiter, Admin) ; les rapports ne peuvent s'envoyer qu'à
+//  ces trois profils, uniquement. »
+//
+//  La seconde moitié de la phrase ne change RIEN : `BERICHT_LESER` (plus
+//  haut) est déjà cette liste-là, et aucune porte n'accepte de destinataire.
+//  Ce qui manquait est dans la première : le formulaire envoyait
+//  `periode: "woche"` EN DUR (TodoEcke.jsx l.58) et laissait la date au
+//  défaut du dépôt. Conséquence mesurable : un rapport de la JOURNÉE
+//  n'existait pas, et celui de la semaine portait la date du jour où on
+//  l'avait tapé — pas celle de la semaine rapportée.
+//
+//  DEUX périodes, pas quatre. `PERIODEN` (kraftstoff/logic.js) en porte
+//  quatre pour ses agrégats de dépenses ; un Bericht n'en connaît que deux.
+//  Une porte qui accepterait « monat » écrirait un état que personne ne sait
+//  lire — c'est mot pour mot le défaut réparé sur `zielStatus` (un statut
+//  inventé s'écrivait, et l'écran l'affichait « offen »).
+// ------------------------------------------------------------
+export const BERICHT_PERIODEN = ["tag", "woche"];
+
+/** Un jour ISO (`AAAA-MM-JJ`) qui EXISTE VRAIMENT — « 2026-02-31 » n'en est
+ *  pas un (`new Date` le porterait au 3 mars sans rien dire). */
+export function istTagIso(x) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(x == null ? "" : x).trim());
+  if (!m) return false;
+  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  return !isNaN(d) && d.getMonth() === Number(m[2]) - 1 && d.getDate() === Number(m[3]);
+}
+
+const p2b = (n) => String(n).padStart(2, "0");
+// Un jour ISO se lit LOCAL : `new Date("2026-09-04")` vaut minuit UTC, donc
+// la veille à l'ouest de Greenwich (dates.js, n°252). Même lecture que
+// `DatumFeld` et `tagStart`.
+//  Un horodatage complet (`createdAt`) est tranché à son jour ; un jour qui
+//  n'existe pas ne devient PAS le suivant : `new Date(2026, 1, 31)` rend le
+//  3 mars sans rien dire, et « KW 10 » s'afficherait pour une date que la
+//  porte vient de refuser. Même serrure que `istTagIso`, une seule fois.
+const tagAusIso = (x) => {
+  const s = String(x == null ? "" : x).trim().slice(0, 10);
+  if (!istTagIso(s)) return null;
+  return new Date(Number(s.slice(0, 4)), Number(s.slice(5, 7)) - 1, Number(s.slice(8, 10)));
+};
+
+/** Le LUNDI de la semaine d'un jour ISO, en ISO — « » si le jour est
+ *  illisible. Un Wochenbericht porte ce lundi-là et pas un autre : sans
+ *  cette ancre, deux rapports de la MÊME semaine porteraient deux dates. */
+export function montagVon(iso) {
+  const d = tagAusIso(iso);
+  if (!d) return "";
+  const m = new Date(d);
+  m.setDate(m.getDate() - ((m.getDay() + 6) % 7));
+  return `${m.getFullYear()}-${p2b(m.getMonth() + 1)}-${p2b(m.getDate())}`;
+}
+
+/** CE QUE COUVRE UN RAPPORT — la seule autorité, pour les trois écrans qui
+ *  le disent (le formulaire, la GF, le Teamleiter).
+ *
+ *  Elle lit AUSSI les rapports d'avant ce soir, qui n'ont ni `periode` ni
+ *  `datum` : période absente = « woche » (ce que la porte écrivait en dur),
+ *  date absente = `createdAt` (le seul instant qu'ils portent). Un ancien
+ *  rapport ne devient donc ni illisible ni muet.
+ *
+ *  `zeitraum` : « 04.09.2026 » pour un jour ; « KW 36 · 31.08–06.09.2026 »
+ *  pour une semaine — la KW seule ne dit pas quels jours elle couvre, et les
+ *  dates seules ne disent pas de quelle semaine il s'agit. */
+export function berichtPeriode(b) {
+  const x = b || {};
+  const periode = x.periode === "tag" ? "tag" : "woche";
+  const iso = String(x.datum || x.createdAt || "").slice(0, 10);
+  const d = tagAusIso(iso);
+  let zeitraum = "—";
+  if (d && periode === "tag") {
+    zeitraum = `${p2b(d.getDate())}.${p2b(d.getMonth() + 1)}.${d.getFullYear()}`;
+  } else if (d) {
+    const mo = new Date(d);
+    mo.setDate(mo.getDate() - ((mo.getDay() + 6) % 7));
+    const so = new Date(mo);
+    so.setDate(so.getDate() + 6);
+    zeitraum = `KW ${p2b(isoWeek(mo))} · ${p2b(mo.getDate())}.${p2b(mo.getMonth() + 1)}`
+      + `–${p2b(so.getDate())}.${p2b(so.getMonth() + 1)}.${so.getFullYear()}`;
+  }
+  return {
+    periode,
+    label: periode === "tag" ? "Tagesbericht" : "Wochenbericht",
+    // Le jour est BLEU (l'actualité), la semaine GRISE (le récapitulatif) —
+    // les mêmes deux couleurs que `.kf-chip.blau` / `.kf-chip.grau` portent
+    // partout ailleurs dans la maison.
+    farbe: periode === "tag" ? "blau" : "grau",
+    ic: periode === "tag" ? "☀" : "🗓",
+    datum: iso,
+    zeitraum,
+  };
+}
+
 export function berichtFehler(b) {
   const x = b || {};
   if (!x.abteilung || !KOORD_ROLLEN.includes(x.abteilung)) return "Abteilung wählen";
   if (!clean(x.titel)) return "Titel ist Pflicht";
+  // 04.09.2026 (17 h 45) — la période et la date se refusent comme un statut
+  // inventé se refuse. ABSENTES, elles gardent leur défaut (le dépôt écrit
+  // « woche » et le jour courant, ce qu'il faisait déjà) ; ÉCRITES, elles
+  // doivent être vraies — sinon l'écran afficherait « KW NaN » et le journal
+  // rangerait un rapport sous une semaine qui n'existe pas.
+  if (x.periode != null && !BERICHT_PERIODEN.includes(x.periode)) return "Periode wählen (Tag/Woche)";
+  if (x.datum != null && !istTagIso(x.datum)) return "Bitte Datum wählen.";
   return null;
 }
 
@@ -459,16 +567,20 @@ export function klickbar(oeffnen) {
 export function berichtGemeldetNotifs(b) {
   const x = b || {};
   if (!x.id || !x.abteilung) return [];
-  const wann = String(x.datum || "").slice(0, 10);
+  // 04.09.2026 (17 h 45) — LA CLOCHE NOMME LA PÉRIODE. Elle disait
+  // « fuhrpark: … (woche) — 2026-09-04 » : la période entre parenthèses, en
+  // identifiant technique, et une date ISO que personne n'écrit à la main.
+  // Un lecteur qui reçoit trois rapports le même jour doit savoir, AVANT
+  // d'ouvrir, lequel couvre la journée et lequel couvre la semaine.
+  const p = berichtPeriode(x);
   return BERICHT_LESER.map((r) => ({
     id: `bericht:${x.id}:${r}`,
     an: "dispo:" + r,
     typ: "bericht_gemeldet",
     prioritaet: "wichtig",
     titel: "Neuer Bericht einer Abteilung",
-    text: `${x.abteilung}: ${clean(x.titel) || "Bericht"}`
-      + (x.periode ? ` (${x.periode})` : "") + (wann ? ` — ${wann}` : "")
-      + " — bitte lesen.",
+    text: `${p.label} ${x.abteilung}, ${p.zeitraum}`
+      + ` — ${clean(x.titel) || "Bericht"} — bitte lesen.`,
     ziel: { view: BERICHT_ZIEL[r] || "berichte" },
   }));
 }

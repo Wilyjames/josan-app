@@ -13,7 +13,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { dateLabel, berlinZeit, isoDay, heuteIso } from "../../../lib/dates.js";
-import { clean, euro } from "../../../lib/format.js";
+import { clean, euro, prozent } from "../../../lib/format.js";
 import { prepFile, saveFile, getFile, downloadDataUrl } from "../../../lib/files.js";
 import { sGet, ausstehendeSchreibungen } from "../../../lib/storage.js";
 import { useFuhrpark } from "../../fuhrpark/hooks.js";
@@ -1218,29 +1218,53 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rolle = ""
       <div className="sec-h"><span className="sec-n">💶</span>
         <span className="sec-t">{tt("KOSTEN")} ({vw.kostenPositionen.length})</span>
         <span className="grow" />
-        {!form && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
+        {!form && <button className="btn-ghost sm no-print kos-akt"
           onClick={() => setForm({ kategorie: "steuern", kategorieFrei: "", bezeichnung: "", betrag: "", datum: "", baustelle: "", fahrzeugId: "", mitarbeiterId: "", verteilungsregel: "pro_kopf_tag" })}>＋ {tt("Kostenposition")}</button>}
       </div>
+      {/* 04.09.2026, ronde du formatage — le corps de KOSTEN empilait ses blocs
+          à coups de `style={{margin:…}}` en px. Il coule maintenant dans un
+          `.kf-liste` (colonne + gouttière de la maison) : aucune mesure en dur
+          dans le JSX, un seul rythme vertical pour les quatre blocs. */}
       <div className="sec-b">
+       <div className="kf-liste">
         <div className="hint">{tt("Diese Kosten fließen automatisch in die Statistik (Statistiker) — pro Baustelle oder pauschal verteilt. Leasing-Fahrzeuge kommen aus dem Fuhrpark.")}</div>
 
+        {/* Récap : le grand chiffre sur SA ligne, son étiquette au-dessus en
+            petites capitales (.lbl), sa sous-ligne EN DESSOUS en .fns grise —
+            la part de chaque catégorie dans le total, en virgule allemande. */}
+        <div className="kf-lt-betraege kos-summen">
+          <div className="kf-lt-b frei">
+            <span className="lbl">{tt("Gesamt")}</span>
+            <b className="tnum">{euro(summe)}</b>
+            <span className="fns">{rows.length} {tt("Einträge")}</span>
+          </div>
+          {Object.entries(nachKat).map(([k, v]) => (
+            <div key={k} className="kf-lt-b">
+              <span className="lbl">{k.startsWith("frei:") ? k.slice(5) : tt(kostenKategorieLabel(k))}</span>
+              <b className="tnum">{euro(v)}</b>
+              <span className="fns">{summe ? prozent((v / summe) * 100) : "—"} {tt("vom Gesamt")}</span>
+            </div>
+          ))}
+        </div>
+
         {baustellen.length > 0 && (
-          <div className="kf-item" style={{ margin: "12px 0" }}>
+          <div className="kf-item">
             <div className="kf-item-h"><b className="kf-item-t">🍽 {tt("VERPFLEGUNG JE BAUSTELLE")}</b>
               <span className="grow" /><span className="fns">{tt("direkt der Baustelle zugeordnet")}</span></div>
             <div className="kf-liste">
               {baustellen.map((b) => (
-                <div key={b} style={{ display: "flex", gap: 6, alignItems: "center" }}>
+                <div key={b} className="kos-vpf-z">
                   {/* 04.09.2026, audit des cadres — le nom de Baustelle est
                       déjà tronqué proprement ; ce qui manquait, c'est le texte
                       entier au survol (modèle DateiVorschau.jsx:51). */}
-                  <b title={b} style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{b}</b>
-                  {vpfSumme[b] > 0 && <span className="kf-chip gruen">{euro(vpfSumme[b])}</span>}
+                  <b title={b} className="kos-vpf-n">{b}</b>
+                  {vpfSumme[b] > 0 && <span className="kf-chip gruen tnum">{euro(vpfSumme[b])}</span>}
                   {/* audit des champs (R1 + R8) : un montant € s'aligne à droite
                       en chiffres tabulaires et porte la largeur nommée. */}
                   <input className="inp w-betrag" type="number" step="0.01" min="0" inputMode="decimal"
+                    aria-label={tt("Betrag (€)")} title={tt("Betrag (€)")}
                     value={vpf[b] || ""} placeholder="€" onChange={(e) => setVpf((x) => ({ ...x, [b]: e.target.value }))} />
-                  <button className="btn ok" onClick={() => vpfSpeichern(b)}>+</button>
+                  <button className="btn-ghost sm" title={tt("Speichern")} onClick={() => vpfSpeichern(b)}>＋</button>
                 </div>
               ))}
             </div>
@@ -1248,16 +1272,10 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rolle = ""
           </div>
         )}
 
-        {/* Récap par catégorie */}
-        <div className="kf-lt-betraege" style={{ marginTop: 10 }}>
-          <div className="kf-lt-b frei"><span className="lbl" style={{ margin: 0 }}>{tt("Gesamt")}</span><b>{euro(summe)}</b></div>
-          {Object.entries(nachKat).map(([k, v]) => (
-            <div key={k} className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{k.startsWith("frei:") ? k.slice(5) : tt(kostenKategorieLabel(k))}</span><b>{euro(v)}</b></div>
-          ))}
-        </div>
-
         {form && (
-          <div className="kf-item blau" style={{ margin: "12px 0" }}>
+          <div className="kf-item blau">
+            <div className="kf-item-h"><b className="kf-item-t">💶 {tt("Kostenposition")}</b>
+              <span className="grow" /><span className="fns">* {tt("Pflicht")}</span></div>
             <div className="fp-form">
               <label className="lbl">{tt("Kategorie")} *
                 <select className="inp" value={form.kategorie} onChange={(e) => setForm({ ...form, kategorie: e.target.value })}>
@@ -1268,7 +1286,7 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rolle = ""
               <label className="lbl">{tt("Bezeichnung")}
                 <input className="inp" value={form.bezeichnung} onChange={(e) => setForm({ ...form, bezeichnung: e.target.value })} /></label>
               <label className="lbl">{tt("Betrag (€)")} *
-                <input className="inp" type="number" step="0.01" min="0" inputMode="decimal" value={form.betrag} onChange={(e) => setForm({ ...form, betrag: e.target.value })} /></label>
+                <input className="inp w-betrag kos-betrag" type="number" step="0.01" min="0" inputMode="decimal" value={form.betrag} onChange={(e) => setForm({ ...form, betrag: e.target.value })} /></label>
               <label className="lbl">{tt("Datum")}
                 <DatumFeld className="inp" value={form.datum || ""} onChange={(e) => setForm({ ...form, datum: e.target.value })} /></label>
               <label className="lbl">{tt("Verteilung")}
@@ -1287,33 +1305,45 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rolle = ""
                   {(fp.fahrzeuge || []).map((f) => <option key={f.id} value={f.id}>{f.kennzeichen}{f.name ? " · " + f.name : ""}</option>)}
                 </select></label>
             </div>
-            <div className="kf-lt-akt" style={{ marginTop: 8 }}>
+            <div className="kf-lt-akt">
               <button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button>
               <button className="btn-ghost sm" onClick={() => setForm(null)}>{tt("Abbrechen")}</button>
             </div>
           </div>
         )}
 
-        {!rows.length && <div className="hint" style={{ marginTop: 10 }}>{tt("Noch keine Kostenpositionen.")}</div>}
-        <div className="table-scroll" style={{ marginTop: 10 }}>
+        {!rows.length && <div className="hint">{tt("Noch keine Kostenpositionen.")}</div>}
+        {!!rows.length && (
+        <div className="table-scroll">
           <table className="tbl">
-            <thead><tr><th>{tt("Kategorie")}</th><th>{tt("Bezeichnung")}</th><th>{tt("Zuordnung")}</th><th>{tt("Verteilung")}</th><th>{tt("Datum")}</th><th className="r">{tt("Betrag")}</th><th /></tr></thead>
+            <thead><tr><th>{tt("Kategorie")}</th><th>{tt("Bezeichnung")}</th><th>{tt("Zuordnung")}</th><th>{tt("Verteilung")}</th><th>{tt("Datum")}</th><th className="r">{tt("Betrag")}</th><th className="no-print" /></tr></thead>
             <tbody>
               {rows.map((p) => (
                 <tr key={p.id}>
-                  <td className="b">{tt(kostenLabel(p))}</td>
-                  <td>{p.bezeichnung || "—"}</td>
+                  <td><span className="kf-chip grau">{tt(kostenLabel(p))}</span></td>
+                  <td className="b">{p.bezeichnung || "—"}</td>
                   {/* n°218 : le rameau MA suit la même règle que le rameau Baustelle. */}
-                  <td>{p.fahrzeugId ? "🚗 " + fahrzeugName(p.fahrzeugId) : p.baustelle ? <span className={!baustellen.includes(p.baustelle)?"neg":""}>🏗 {p.baustelle}{!baustellen.includes(p.baustelle)?" · "+tt("nicht mehr vorhanden"):""}</span> : p.mitarbeiterId ? "👤 " + (((mitarbeiter.find((m) => m.id === p.mitarbeiterId) || {}).name) || p.mitarbeiterId + " · " + tt("nicht mehr vorhanden")) : tt("global")}</td>
-                  <td>{tt(verteilungLabel(p.verteilungsregel))}</td>
-                  <td>{tag(p.datum)}</td>
-                  <td className="r b">{euro(p.betrag)}</td>
-                  <td className="no-print"><button className="linkbtn" onClick={() => setForm({ ...p, betrag: p.betrag })}>✎</button> <button className="linkbtn" onClick={() => loeschen(p.id)}>🗑</button></td>
+                  <td className="kos-zuord">{p.fahrzeugId ? "🚗 " + fahrzeugName(p.fahrzeugId) : p.baustelle ? <span className={!baustellen.includes(p.baustelle)?"neg":""}>🏗 {p.baustelle}{!baustellen.includes(p.baustelle)?" · "+tt("nicht mehr vorhanden"):""}</span> : p.mitarbeiterId ? "👤 " + (((mitarbeiter.find((m) => m.id === p.mitarbeiterId) || {}).name) || p.mitarbeiterId + " · " + tt("nicht mehr vorhanden")) : tt("global")}</td>
+                  <td className="fns">{tt(verteilungLabel(p.verteilungsregel))}</td>
+                  <td className="kos-datum">{tag(p.datum)}</td>
+                  <td className="r b tnum">{euro(p.betrag)}</td>
+                  <td className="no-print"><span className="kos-tab-akt">
+                    <button className="linkbtn" title={tt("Bearbeiten")} onClick={() => setForm({ ...p, betrag: p.betrag })}>✎</button>
+                    <button className="linkbtn" title={tt("Entfernen")} onClick={() => loeschen(p.id)}>🗑</button>
+                  </span></td>
                 </tr>
               ))}
             </tbody>
+            {/* Le pied porte le total — modèle `st-sum` du Statistiker : la
+                colonne des montants s'additionne sous les yeux du lecteur. */}
+            <tfoot><tr className="kos-sum">
+              <td className="b">{tt("Gesamt")}</td><td /><td /><td />
+              <td className="fns">{rows.length} {tt("Einträge")}</td>
+              <td className="r b tnum">{euro(summe)}</td>
+              <td className="no-print" />
+            </tr></tfoot>
           </table>
-        </div>
+        </div>)}
 
         {/* ------------------------------------------------------------
             04.09.2026, ronde 7 — PAPIERKORB DER KOSTENPOSITIONEN.
@@ -1325,7 +1355,7 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rolle = ""
             retour rend les deux.
             ------------------------------------------------------------ */}
         {!!(vw.kostenPapierkorb || []).length && (
-          <details className="vw-archiv" style={{ marginTop: 10 }}>
+          <details className="vw-archiv">
             <summary>🗑 {tt("Papierkorb — entfernte Kostenpositionen")} ({(vw.kostenPapierkorb || []).length})</summary>
             <div className="hint">{tt("Nichts ist gelöscht: Betrag, Datum und Zuordnung bleiben lesbar und kommen mit Grund zurück.")}</div>
             <div className="kf-liste">
@@ -1333,7 +1363,7 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rolle = ""
                 <div key={p.id} className="kf-item grau" data-papierkorb={p.id}>
                   <div className="kf-item-h">
                     <b className="kf-item-t">{p.bezeichnung || tt("Kostenposition")}</b>
-                    <span className="kf-chip grau">{euro(p.betrag)}</span>
+                    <span className="kf-chip grau tnum">{euro(p.betrag)}</span>
                     <span className="kf-chip grau">{tt("entfernt")} · {berlinZeit(p.deletedAt)}</span>
                     <span className="grow" />
                     <RueckwegKnopf darf={darfRueckweg} testId={"kosten-zurueck-" + p.id}
@@ -1355,6 +1385,7 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rolle = ""
             </div>
           </details>
         )}
+       </div>
       </div>
     </section>
   );

@@ -79,6 +79,13 @@ describe("audit des champs · les largeurs nommées remplacent les px", () => {
 
 describe("audit des cadres · on tronque, donc on donne le texte entier", () => {
   it("⑨ le nom de Baustelle de la Verpflegung porte son `title`", () => {
-    expect(src).toContain('<b title={b} style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{b}</b>');
+    // 04.09.2026, ronde du formatage — L'EXIGENCE N'A PAS BOUGÉ, SON ÉCRITURE
+    // SI. La troncature (flex/min-width/ellipsis/nowrap) était recopiée en
+    // `style={{…}}` inline avec quatre mesures en px ; elle vit maintenant
+    // dans `.kos-vpf-n` (styles.js), comme les douze autres troncatures de la
+    // maison. Ce que ce banc garde, c'est le `title` — le texte entier au
+    // survol — et le fait que le nom SOIT tronqué proprement, pas la façon
+    // dont la troncature est écrite.
+    expect(src).toContain('<b title={b} className="kos-vpf-n">{b}</b>');
   });
 });

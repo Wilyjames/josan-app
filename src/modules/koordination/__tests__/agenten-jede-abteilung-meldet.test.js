@@ -199,7 +199,13 @@ describe("④ Les rapports sont LUS — GF, Administrator, Teamleiter", () => {
       TLBEREICH.indexOf("function KoordCockpit("));
     expect(bloc).toMatch(/const lesen = \(b\) => frage\(\{/);
     expect(bloc).toMatch(/titel: b\.titel \|\| tt\("Bericht"\)/);
-    expect(bloc).toMatch(/text: `\$\{rolleLabel\(b\.abteilung\)\} · \$\{tagLbl\(b\.datum\)\}`/);
+    // 04.09.2026 (17 h 45) · DECISION DE WILFRID — « ca doit etre un rapport
+    // soit journalier soit de la semaine ». L en-tete « Abteilung · date »
+    // n affichait, sur un rapport de semaine, que son LUNDI. Les DEUX
+    // lecteurs (GF et Teamleiter) passent desormais par `kopf`, qui nomme la
+    // periode et le temps couvert.
+    expect(bloc).toMatch(/text: kopf\(b\)/);
+    expect(bloc).toMatch(/const kopf = \(b\) => \{ const p = berichtPeriode\(b\); return `\$\{rolleLabel\(b\.abteilung\)\} · \$\{tt\(p\.label\)\} · \$\{p\.zeitraum\}`; \};/);
     expect(bloc).toMatch(/details: lesenText\(b\)/);
     expect(bloc).toMatch(/okLabel: tt\("Schließen"\)/);
     expect(bloc).toMatch(/tt\("Dieser Bericht hat keinen Text — nur Kennzahlen\."\)/);

@@ -172,6 +172,23 @@ export const prozent=(n)=>{
   const r=Math.round(Number(n)*10)/10;
   return `${(Number.isInteger(r)?String(r):r.toFixed(1).replace(".",","))} %`;
 };
+// ============================================================
+//  04.09.2026, ronde « formatage » — LES HEURES ÉCHAPPAIENT ENCORE AU
+//  FORMAT ALLEMAND QUE TOUS LES MONTANTS RESPECTENT.
+//
+//  Mesuré à l'écran PROJEKTE & NACHTRÄGE, capture de 17 h 20 : huit cartes
+//  de projet, huit fois « 0 Schichten · 0.0 h ». Un POINT décimal, dans une
+//  maison où `euro` écrit « 1.750,00 € » et `prozent` « 7,1 % » depuis le
+//  n°90. La même faute que le n°90, un cran plus bas : le nombre brut de
+//  JavaScript (`toFixed(1)`) part tel quel à l'écran, et personne ne relit
+//  une heure comme il relit un euro.
+//
+//  Une décimale — c'est ce que l'app affichait déjà partout — et l'unité
+//  collée au nombre : « 0,0 h », jamais « 0.0 h ». Le signe reste (une
+//  Abweichung négative se lit « -12,5 h ») ; ceux qui veulent un « + »
+//  devant un dépassement le posent chez eux, c'est un choix d'écran.
+// ============================================================
+export const stunden=(h)=>`${Number(h||0).toFixed(1).replace(".",",")} h`;
 export const parseHM=(s)=>{const m=/^(\d{1,2})[:.](\d{2})/.exec(clean(s));return m?(+m[1])*60+(+m[2]):null;};
 export function splitUhrzeit(u){const m=/^(\d{1,2}[:.]\d{2})\s*[-–]\s*(\d{1,2}[:.]\d{2})/.exec(clean(u));return m?[m[1].replace(".",":"),m[2].replace(".",":")]:[null,null];}
 export const fmtH=(min)=>`${Math.floor((min||0)/60)}:${String((min||0)%60).padStart(2,"0")}`;

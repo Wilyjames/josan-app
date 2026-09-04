@@ -139,7 +139,11 @@ describe("R14 · A9 — ce qu'un ecran du lieu rend VRAIMENT en memoire", () => 
     const html = renderToStaticMarkup(createElement(FgStatistik,
       { fahrgemeinschaften: fgs, vorschlaege: [], regeln: {} }));
     // Les trois nombres de la meme ligne : km, litres, euros.
-    expect(html).toContain("101 km · 8.6 L");
+    // 04.09.2026, ronde « formatage » — la sous-ligne de la tuile écrivait
+    // « 8.6 L » à trois centimètres du « 15,48 € » posé par `euro()` : deux
+    // graphies du même nombre sur la même tuile. Les décimales du module
+    // passent maintenant par `zahl()` — virgule allemande, comme partout.
+    expect(html).toContain("101 km · 8,6 L");
     expect(html).toContain("15,48");            // euro() met la virgule allemande
     expect(html).toContain("Fahrzeuge vermieden");
     expect(html).toContain("Auslastung der Plätze");
@@ -162,7 +166,7 @@ describe("R14 · A9 — ce qu'un ecran du lieu rend VRAIMENT en memoire", () => 
     expect(html).not.toContain("undefined");
     expect(html).toContain("60 min");
     expect(html).toContain("15 km");
-    expect(html).toContain("8.5 L/100");
+    expect(html).toContain("8,5 L/100");
     expect(html).toContain("1,80 €/L");
     expect(html).toContain("Dienstwagen zuerst: <b>ja</b>");
     expect(html).toContain("Privatautos erlaubt: <b>ja</b>");

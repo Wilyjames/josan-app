@@ -40,12 +40,16 @@ import {
   // Geschaeftsfuehrung ou a l Admin ». Il les LIT donc ici, dans son cockpit :
   // l ecran `berichte` n appartient qu a la GF et a l Admin (roles.js).
   berichteVon, letzteBerichte, archivierteBerichte, klickbar,
+  // 04.09.2026 (17 h 45) - Wilfrid : « un rapport soit journalier soit de la
+  // semaine ». Ce que COUVRE un rapport se lit par la seule autorite.
+  berichtPeriode,
 } from "../logic.js";
 import { todosKalender, monatVerschieben } from "../../todo/logic.js";
 import DateiLink from "../../kraftstoff/components/DateiLink.jsx";
 import Kalender from "../../todo/components/Kalender.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { aufgabeLoeschenMitFrage } from "../../todo/components/TodoEcke.jsx";
+import BerichtChips from "./BerichtChips.jsx";
 
 const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
@@ -108,7 +112,9 @@ function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen }) {
 //  l'Administrator, sur leur écran. Le Teamleiter LIT et RANGE (🗂 Archivieren,
 //  réversible, avec retour motivé) — `darfBerichtArchivieren` le nomme.
 // ============================================================
-function BerichteBlock({ ko, toast, akteur }) {
+// Exporte (04.09.2026, 17 h 45) pour que le banc RENDE ce bloc : la periode
+// et sa date sont des faits d ecran. Ses donnees arrivent par `ko`.
+export function BerichteBlock({ ko, toast, akteur }) {
   const [alle, setAlle] = useState(false);
   const [archivOffen, setArchivOffen] = useState(false);
   const liste = useMemo(() => berichteVon(ko.berichte), [ko.berichte]);
@@ -126,9 +132,14 @@ function BerichteBlock({ ko, toast, akteur }) {
     const kopf = roh || tt("Dieser Bericht hat keinen Text — nur Kennzahlen.");
     return zeilen.length ? `${kopf}\n\n${zeilen.join("\n")}` : kopf;
   };
+  // 04.09.2026 (17 h 45) — Wilfrid : « un rapport soit journalier soit de la
+  // semaine ». Même en-tête que la GF, et pour la même raison : « Abteilung ·
+  // date » sur un Wochenbericht n'affichait que son LUNDI, sans dire que
+  // c'était une semaine. `berichtPeriode` est l'autorité unique.
+  const kopf = (b) => { const p = berichtPeriode(b); return `${rolleLabel(b.abteilung)} · ${tt(p.label)} · ${p.zeitraum}`; };
   const lesen = (b) => frage({
     titel: b.titel || tt("Bericht"),
-    text: `${rolleLabel(b.abteilung)} · ${tagLbl(b.datum)}`,
+    text: kopf(b),
     details: lesenText(b),
     okLabel: tt("Schließen"),
   });
@@ -175,7 +186,7 @@ function BerichteBlock({ ko, toast, akteur }) {
                 <b className="kf-item-t">📄 {b.titel}</b>
                 <span className="grow" />
                 <span className="kf-chip grau">{rolleLabel(b.abteilung)}</span>
-                <span className="kf-chip blau">{tagLbl(b.datum)}</span>
+                <BerichtChips b={b} />
               </div>
               {b.text && <div className="kf-item-g">{b.text}</div>}
               <div className="kf-lt-akt no-print">
@@ -204,7 +215,7 @@ function BerichteBlock({ ko, toast, akteur }) {
                 <b className="kf-item-t">🗂 {b.titel}</b>
                 <span className="grow" />
                 <span className="kf-chip grau">{rolleLabel(b.abteilung)}</span>
-                <span className="kf-chip grau">{tagLbl(b.datum)}</span>
+                <BerichtChips b={b} dim />
               </div>
               <div className="kf-lt-akt no-print">
                 <button className="linkbtn" onClick={(e) => { e.stopPropagation(); lesen(b); }}>📖 {tt("Lesen")}</button>

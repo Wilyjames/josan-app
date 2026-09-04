@@ -25,6 +25,12 @@ import { baustellenAdresse } from "../../../lib/baustellen-adresse.js";
 // 04.09.2026, constructeur R6 — les retours d'une décision sont des
 // ÉCRITURES : la matrice du domaine décide qui les tient, une seule fois.
 import { darfSchreiben } from "../../../lib/roles.js";
+// 04.09.2026, ronde « formatage » — LA VIRGULE ALLEMANDE DES DÉCIMALES.
+// `euro()` la pose depuis toujours sur les montants ; les kilomètres et les
+// litres sortaient bruts de JavaScript (« −12.35 km · 4.7 L · 7,89 € » : deux
+// graphies du même nombre dans un seul jeton). L'autorité du module vit dans
+// `FgStatistik.jsx` — une seule, jamais une copie par écran (format.js, n°286).
+import { zahl } from "./FgStatistik.jsx";
 
 const STATUS_FARBE = { Vorschlag: "blue", "Bestätigt": "green", Abgelehnt: "red",
   "Änderung erforderlich": "amber", Problem: "red", Beendet: "slate" };
@@ -224,17 +230,36 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                 {v.abfahrtEmpfohlen && <span className="wchip slate" title={tt("empfohlene Abfahrt (Fahrzeit + 15 min Puffer)")}>🚪 {v.abfahrtEmpfohlen}
                   {v.abfahrtVortag ? (v.abfahrtTageVorher > 1 ? ` (−${v.abfahrtTageVorher} Tage)` : " (Vortag)") : ""}</span>}
                 {v.simulation && <span className="wchip amber" title={tt("enthält unbestätigte Schichten — Simulation, nicht bestätigbar (§4)")}>{tt("Simulation")}</span>}
-                {v.kmErsparnis != null && <span className="wchip green">{`−${v.kmErsparnis} km · ${v.liter} L · `}{euro(v.betrag)}</span>}
-                {v.kmErsparnis == null && <span className="wchip amber">{tt("Ersparnis unbekannt — Adressen prüfen")}</span>}
+                <span className="wchip slate">{1 + (v.mitfahrer || []).length} 👥</span>
               </div>
+              {/* ============================================================
+                  04.09.2026, ronde « formatage » — L'ÉCONOMIE ÉTAIT UN JETON
+                  DE 34 CARACTÈRES. « −128.4 KM · 9.63 L · 24,15 € » tenait
+                  dans UN `.wchip` : majuscules, gras 900, 10 px — la graphie
+                  d'un statut appliquée au seul chiffre que l'Einsatzleitung
+                  vient lire. Trois faits de rangs différents y étaient collés,
+                  et deux d'entre eux en notation anglaise.
+
+                  L'argent redescend sur SA ligne, à droite, en chiffres
+                  tabulaires : les cartes empilées s'alignent en colonne, et
+                  l'on compare une proposition à l'autre d'un coup d'œil.
+                  ============================================================ */}
               <div className="uk-fakten">
                 <span>👤 {tt("Fahrer")}: <b>{v.fahrer.name}</b>
-                  {v.fahrzeugArt === "privat" ? " 🚙 " + tt("Privatauto") : v.kennzeichen ? ` 🚐 ${v.kennzeichen}` : ""}
-                  {" · "}{v.plaetze} {tt("Plätze")}</span>
+                  {v.fahrzeugArt === "privat" ? " 🚙 " + tt("Privatauto") : v.kennzeichen ? ` 🚐 ${v.kennzeichen}` : ""}</span>
+                <span>🪑 {v.plaetze} {tt("Plätze")}</span>
                 {v.unterkunftName && <span>🏠 {tt("Start")}: {v.unterkunftName}</span>}
                 {(v.mitfahrer || []).map((m) => (
-                  <span key={m.name}>👷 {m.name}{m.umweg != null ? ` (+${m.umweg} km)` : ""}
+                  <span key={m.name}>👷 {m.name}{m.umweg != null ? ` (+${zahl(m.umweg)} km)` : ""}
                     {m.startQuelle === "unterkunft" ? " 🏠" : ""}</span>))}
+              </div>
+              <div className="drow">
+                <span className="w150 dchip">
+                  <span className={"wchip " + (v.kmErsparnis != null ? "green" : "amber")}>{tt("Ersparnis geschätzt")}</span></span>
+                <span className="grow">{v.kmErsparnis != null
+                  ? `−${zahl(v.kmErsparnis)} km · ${zahl(v.liter)} L`
+                  : tt("Ersparnis unbekannt — Adressen prüfen")}</span>
+                {v.kmErsparnis != null && <span className="mono dwert">{euro(v.betrag)}</span>}
               </div>
               {/* règle 24 : les motifs du score, lisibles. */}
               {v.score && v.score.punkte && v.score.punkte.length > 0 &&
@@ -243,7 +268,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                     <span key={i} className="fns">{p.p > 0 ? "＋" : "−"} {tt(p.grund)}</span>))}
                 </div>}
               {v.hinweis && <div className="warnrow">⚠️ {tt(v.hinweis)}</div>}
-              <div className="uk-akt no-print">
+              <div className="uk-akt kf-lt-akt no-print">
                 {bestForm && bestForm.vorschlagId === v.id
                   ? <>
                     {/* 04.09.2026, règle (3) de Wilfrid · audit des champs,
@@ -279,18 +304,29 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
             || letzteAnalyse.bereitsUnterwegs.length > 0 || letzteAnalyse.ohneFahrer.length > 0) &&
             <div className="ln-panel">
               <div className="ln-panel-t">{tt("Nicht vorgeschlagen — und warum")}</div>
+              {/* Quatre listes, une seule forme : motif à gauche en colonne
+                  fixe, l'homme et son explication au milieu, le détour à
+                  droite en chiffres tabulaires. Le nom de l'homme servait de
+                  JETON D'ÉTAT sur deux d'entre elles — un nom composé étirait
+                  la colonne et repoussait le motif hors du regard. */}
               {letzteAnalyse.adressePruefen.map((p, i) => (
-                <div key={"a" + i} className="drow"><span className="wchip amber">{tt("Adresse prüfen")}</span>
-                  <span className="grow">{p.name} — {tt(p.grund)}</span></div>))}
+                <div key={"a" + i} className="drow">
+                  <span className="w150 dchip"><span className="wchip amber">{tt("Adresse prüfen")}</span></span>
+                  <span className="grow">{p.name}<span className="fns drow-sub">{tt(p.grund)}</span></span></div>))}
               {letzteAnalyse.bereitsUnterwegs.map((p, i) => (
-                <div key={"u" + i} className="drow"><span className="wchip slate">{p.name}</span>
-                  <span className="grow">{tt(p.grund)}</span></div>))}
+                <div key={"u" + i} className="drow">
+                  <span className="w150 dchip"><span className="wchip slate">🚗 {tt("unterwegs")}</span></span>
+                  <span className="grow">{p.name}<span className="fns drow-sub">{tt(p.grund)}</span></span></div>))}
               {letzteAnalyse.alleine.map((p, i) => (
-                <div key={"s" + i} className="drow"><span className="wchip slate">{p.name}</span>
-                  <span className="grow">{tt(p.grund)}{p.umweg != null ? ` (+${p.umweg} km)` : ""}</span></div>))}
+                <div key={"s" + i} className="drow">
+                  <span className="w150 dchip"><span className="wchip slate">{tt("allein")}</span></span>
+                  <span className="grow">{p.name}<span className="fns drow-sub">{tt(p.grund)}</span></span>
+                  {p.umweg != null && <span className="mono dwert">+{zahl(p.umweg)} km</span>}</div>))}
               {letzteAnalyse.ohneFahrer.map((g, i) => (
-                <div key={"f" + i} className="drow"><span className="wchip red">{tt("ohne Fahrer")}</span>
-                  <span className="grow">{g.mitglieder.map((m) => m.name).join(", ")} — {tt(g.grund)}</span></div>))}
+                <div key={"f" + i} className="drow">
+                  <span className="w150 dchip"><span className="wchip red">{tt("ohne Fahrer")}</span></span>
+                  <span className="grow">{g.mitglieder.map((m) => m.name).join(", ")}
+                    <span className="fns drow-sub">{tt(g.grund)}</span></span></div>))}
             </div>}
         </div>
       </section>
@@ -307,7 +343,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                   <b className="uk-name">🚗 {f.baustelle}</b>
                   <span className={"wchip " + (STATUS_FARBE[f.status] || "slate")}>{tt(f.status)}</span>
                   <span className="wchip slate">🕓 {f.abfahrtZeit || f.uhrzeit || "—"}</span>
-                  {f.kmErsparnis != null && <span className="wchip green">{`−${f.kmErsparnis} km`}</span>}
+                  <span className="wchip slate">{1 + (f.mitfahrer || []).length} 👥</span>
                   {f.durchgefuehrt && <span className="wchip green">✓ {tt("durchgeführt — Ersparnis real")}</span>}
                 </div>
                 {/* R6 : le refus a un MOTIF — il se lit avant de se lever. */}
@@ -316,14 +352,26 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                 {f.status === "Änderung erforderlich" && f.bestaetigungAufgehobenGrund &&
                   <div className="warnrow">↩ {tt("Bestätigung zurückgenommen")}: {f.bestaetigungAufgehobenGrund}</div>}
                 <div className="uk-fakten">
-                  <span>👤 {f.fahrer.name}{f.kennzeichen ? ` · ${f.kennzeichen}` : ""}</span>
+                  <span>👤 {tt("Fahrer")}: <b>{f.fahrer.name}</b>{f.kennzeichen ? ` · 🚐 ${f.kennzeichen}` : ""}</span>
                   {f.treffpunkt && (() => { const t = treffpunktTeile(f.treffpunkt); return (
                     <span className="tp-zeile">📍 {tt("Treffpunkt")}: {t.text}
                       {t.url && <a className="tp-link" href={t.url} target="_blank" rel="noreferrer">🗺 {tt(treffpunktLinkLabel(t.host))}</a>}
                     </span>); })()}
-                  <span>🧑‍🤝‍🧑 {(f.mitfahrer || []).map((m) => m.name).join(", ")}</span>
+                  {(f.mitfahrer || []).map((m) => (
+                    <span key={m.maId || m.name}>👷 {m.name}</span>))}
                 </div>
-                <div className="uk-akt no-print">
+                {/* L'économie d'une FG décidée se lit à la MÊME place que celle
+                    d'une proposition, une section plus haut — même colonne,
+                    même graphie, mêmes chiffres tabulaires. */}
+                {f.kmErsparnis != null &&
+                  <div className="drow">
+                    <span className="w150 dchip">
+                      <span className={"wchip " + (f.durchgefuehrt ? "green" : "slate")}>
+                        {f.durchgefuehrt ? tt("Ersparnis real") : tt("Ersparnis geschätzt")}</span></span>
+                    <span className="grow">−{zahl(f.kmErsparnis)} km{f.liter != null ? ` · ${zahl(f.liter)} L` : ""}</span>
+                    {f.betrag != null && <span className="mono dwert">{euro(f.betrag)}</span>}
+                  </div>}
+                <div className="uk-akt kf-lt-akt no-print">
                   {/* ---- R6 · les quatre retours ---- */}
                   {darfIchSchreiben && f.status === "Bestätigt" && f.durchgefuehrt &&
                     <button className="btn-ghost sm"

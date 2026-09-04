@@ -1,3 +1,10 @@
+/* eslint-disable react-refresh/only-export-components -- 04.09.2026 : `zahl`
+   est l'AUTORITÉ de format des décimales du module (km, litres, seuils). Elle
+   est exportée pour que `FgVorschlaege.jsx` la lise au lieu d'en recopier une
+   variante — la maison a déjà payé ce prix-là (format.js, n°286 : « une
+   autorité, pas une troisième copie »). Sa place définitive est
+   `src/lib/format.js` (`zahl`), hors du territoire de ce geste : voir le
+   rapport, champ `offen`. */
 // ============================================================
 //  VUE ④ — STATISTIK (Konzept 07.08 §19.4) + REGELN (§23).
 //  Proposées · validées · véhicules évités · km/L/€ ESTIMÉS et
@@ -7,9 +14,31 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { euro } from "../../../lib/format.js";
+import { euro, prozent } from "../../../lib/format.js";
 import { fgRegelnRepository } from "../repository.js";
 import { fgStatistik, fgRegelnMitStandard } from "../logic.js";
+
+// ============================================================
+//  04.09.2026, ronde « formatage » — LES CHIFFRES DE CE MODULE PARLAIENT
+//  ANGLAIS. `fgStatistik` arrondit au centième (`R2_`, logic.js:1221) et
+//  l'écran rendait la valeur BRUTE : « 12.35 km · 4.7 L » au milieu de
+//  « 7,89 € » posé par `euro()`, deux graphies du même nombre à trois
+//  centimètres l'une de l'autre. Même chose pour les seuils (§23) :
+//  « Verbrauch: 7.5 L/100 ».
+//
+//  Sémantique STRICTEMENT celle d'`euro`/`prozent` de la maison — virgule
+//  allemande, pas de « ,0 » qu'aucun lecteur allemand n'écrit, tiret quand
+//  la valeur est inconnue (jamais « NaN », jamais « undefined »).
+// ============================================================
+export const zahl = (n) => {
+  if (n == null || n === "" || isNaN(+n)) return "—";
+  const r = Math.round(Number(n) * 100) / 100;
+  return Number.isInteger(r) ? String(r) : String(r).replace(".", ",");
+};
+
+// Un grand chiffre trop long casse la tuile (`.kv` est en `nowrap`) : la
+// maison a déjà son palier de repli nommé, `.kv.long`.
+const kv = (s) => "kv" + (String(s).length > 9 ? " long" : "");
 
 // 03.09.2026 · R14, batterie A9 (« l'écran ») — mesuré par
 // `agenten-axe-r14-a8-a9-sprachen-und-schirm.test.js` : rendu avec un objet
@@ -40,21 +69,47 @@ export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [],
   const topBaustellen = Object.entries(st.jeBaustelle)
     .sort((a, b) => b[1].kmErsparnis - a[1].kmErsparnis).slice(0, 5);
 
+  const geschaetzt = euro(st.geschaetzt.betrag);
+  const real = euro(st.bestaetigtReal.betrag);
+
   return (
     <>
+      {/* ============================================================
+          04.09.2026, ronde « formatage » — LA TUILE QUI ENTASSAIT TROIS
+          FAITS SUR UNE LIGNE DE 32 PIXELS. « Ersparnis geschätzt » portait
+          « 128.4 km · 9.63 L · 24,15 € » dans un SEUL `<b>` en --fs-3xl,
+          taille posée en style en ligne : à 360 px, la tuile rendait trois
+          lignes de chiffres géants, sans hiérarchie — le montant, le
+          kilométrage et les litres avaient exactement le même poids.
+
+          La loi de la maison est celle du KPI : l'étiquette au-dessus en
+          petites capitales (`.kl`), LE chiffre seul sur sa ligne (`.kv`),
+          la sous-ligne grise en dessous (`.fns`). Le trait de couleur
+          (`.ka`) prend une variante NOMMÉE au lieu de trois hexadécimaux
+          écrits à la main — donc le thème sombre, aussi.
+          ============================================================ */}
       <div className="kpis" style={{ marginBottom: 14 }}>
-        <div className="kpi"><div className="ka" style={{ background: "#3C6598" }} />
-          <div className="kpi-row"><span className="lbl">{tt("Vorgeschlagen · Bestätigt")}</span></div>
-          <b style={{ fontSize: "var(--fs-3xl)" }}>{st.vorgeschlagen} · {st.bestaetigt}</b></div>
-        <div className="kpi"><div className="ka" style={{ background: "#3E7A4C" }} />
-          <div className="kpi-row"><span className="lbl">{tt("Fahrzeuge vermieden")}</span></div>
-          <b style={{ fontSize: "var(--fs-3xl)" }}>{st.fahrzeugeVermieden}</b></div>
-        <div className="kpi"><div className="ka" style={{ background: "#3E7A4C" }} />
-          <div className="kpi-row"><span className="lbl">{tt("Ersparnis geschätzt")}</span></div>
-          <b style={{ fontSize: "var(--fs-3xl)" }}>{`${st.geschaetzt.km} km · ${st.geschaetzt.liter} L · `}{euro(st.geschaetzt.betrag)}</b></div>
-        <div className="kpi"><div className="ka" style={{ background: "#B0893C" }} />
-          <div className="kpi-row"><span className="lbl">{tt("davon BESTÄTIGT real (durchgeführt)")}</span></div>
-          <b style={{ fontSize: "var(--fs-3xl)" }}>{`${st.bestaetigtReal.km} km · `}{euro(st.bestaetigtReal.betrag)}</b></div>
+        <div className="kpi fg-kpi"><div className="ka blau" />
+          <div className="kl">{tt("Bestätigt")}</div>
+          <div className="kv">{st.bestaetigt}</div>
+          <div className="fns fg-kpi-sub">{st.vorgeschlagen} {tt("vorgeschlagen")}</div>
+        </div>
+        <div className="kpi fg-kpi"><div className="ka gruen" />
+          <div className="kl">{tt("Fahrzeuge vermieden")}</div>
+          <div className="kv">{st.fahrzeugeVermieden}</div>
+          <div className="fns fg-kpi-sub">
+            {st.auslastung != null ? prozent(st.auslastung * 100) : "—"} · {tt("Auslastung der Plätze")}</div>
+        </div>
+        <div className="kpi fg-kpi"><div className="ka gold" />
+          <div className="kl">{tt("Ersparnis geschätzt")}</div>
+          <div className={kv(geschaetzt)}>{geschaetzt}</div>
+          <div className="fns fg-kpi-sub">{`${zahl(st.geschaetzt.km)} km · ${zahl(st.geschaetzt.liter)} L`}</div>
+        </div>
+        <div className="kpi fg-kpi"><div className="ka gruen" />
+          <div className="kl">{tt("davon BESTÄTIGT real (durchgeführt)")}</div>
+          <div className={kv(real)}>{real}</div>
+          <div className="fns fg-kpi-sub">{`${zahl(st.bestaetigtReal.km)} km · ${zahl(st.bestaetigtReal.liter)} L`}</div>
+        </div>
       </div>
 
       <section className="sec">
@@ -62,22 +117,31 @@ export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [],
           <span className="sec-t">{tt("AUSWERTUNG")}</span></div>
         <div className="sec-b">
           <div className="uk-fakten">
-            <span>🪑 {tt("Auslastung der Plätze")}: <b>{st.auslastung != null ? Math.round(st.auslastung * 100) + " %" : "—"}</b></span>
+            <span>🪑 {tt("Auslastung der Plätze")}: <b>{st.auslastung != null ? prozent(st.auslastung * 100) : "—"}</b></span>
             <span>✗ {tt("abgelehnt")}: <b>{st.abgelehnt}</b></span>
             <span>⚠ {tt("Problem")}: <b>{st.problem}</b></span>
             <span>⏹ {tt("beendet")}: <b>{st.beendet}</b></span>
           </div>
+          {/* Une liste = une ligne par élément : le jeton d'état tient une
+              colonne de largeur FIXE, le texte replie, la valeur est à droite
+              en chiffres tabulaires — elle se lit en descendant. */}
           {Object.keys(st.ablehnGruende).length > 0 && <>
             <div className="ln-panel-t" style={{ marginTop: 10 }}>{tt("Ablehnungen nach Grund")}</div>
             {Object.entries(st.ablehnGruende).map(([g, n]) => (
-              <div key={g} className="drow"><span className="wchip slate">{n + "×"}</span>
-                <span className="grow">{g}</span></div>))}
+              <div key={g} className="drow">
+                <span className="w150 dchip"><span className="wchip red">{tt("abgelehnt")}</span></span>
+                <span className="grow">{g}</span>
+                <span className="mono dwert">{`${n}${tt("×")}`}</span>
+              </div>))}
           </>}
           {topBaustellen.length > 0 && <>
             <div className="ln-panel-t" style={{ marginTop: 10 }}>{tt("Baustellen mit größter Ersparnis")}</div>
             {topBaustellen.map(([b, x]) => (
-              <div key={b} className="drow"><span className="wchip green">{x.kmErsparnis + " km"}</span>
-                <span className="grow">{b} · {x.bestaetigt} {tt("Fahrgemeinschaft(en)")}</span></div>))}
+              <div key={b} className="drow">
+                <span className="w150 dchip"><span className="wchip green">{`${x.bestaetigt}${tt("×")}`}</span></span>
+                <span className="grow">{b}</span>
+                <span className="mono dwert">{zahl(x.kmErsparnis)} km</span>
+              </div>))}
           </>}
         </div>
       </section>
@@ -89,16 +153,22 @@ export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [],
         <div className="sec-b">
           <div className="hint">{tt("Die Schwellen des Moduls — einstellbar hier, nirgends im Code fest verdrahtet.")}</div>
           {!form
-            ? <div className="uk-fakten" style={{ marginTop: 6 }}>
-                <span>🕓 {tt("Zeit-Toleranz")}: <b>{regeln.zeitToleranzMin + " min"}</b></span>
-                <span>↩ {tt("Umweg-Grenze")}: <b>{regeln.umwegMaxKm + " km"}</b></span>
-                <span>📍 {tt("Start-Distanz max.")}: <b>{regeln.startDistanzMaxKm + " km"}</b></span>
-                <span>⛽ {tt("Verbrauch")}: <b>{regeln.verbrauchL100 + " L/100"}</b></span>
-                <span>💶 {tt("Kraftstoffpreis")}: <b>{euro(regeln.kraftstoffPreis) + "/L"}</b></span>
-                <span>🚐 {tt("Dienstwagen zuerst")}: <b>{regeln.dienstZuerst ? tt("ja") : tt("nein")}</b></span>
-                <span>🚙 {tt("Privatautos erlaubt")}: <b>{regeln.privatAutosErlaubt ? tt("ja") : tt("nein")}</b></span>
-                <button className="btn-ghost sm no-print" onClick={() => setForm({ ...regeln })}>✏ {tt("Regeln ändern")}</button>
-              </div>
+            ? <>
+                <div className="uk-fakten">
+                  <span>🕓 {tt("Zeit-Toleranz")}: <b>{`${zahl(regeln.zeitToleranzMin)} min`}</b></span>
+                  <span>↩ {tt("Umweg-Grenze")}: <b>{`${zahl(regeln.umwegMaxKm)} km`}</b></span>
+                  <span>📍 {tt("Start-Distanz max.")}: <b>{`${zahl(regeln.startDistanzMaxKm)} km`}</b></span>
+                  <span>⛽ {tt("Verbrauch")}: <b>{`${zahl(regeln.verbrauchL100)} L/100`}</b></span>
+                  <span>💶 {tt("Kraftstoffpreis")}: <b>{`${euro(regeln.kraftstoffPreis)}/L`}</b></span>
+                  <span>🚐 {tt("Dienstwagen zuerst")}: <b>{regeln.dienstZuerst ? tt("ja") : tt("nein")}</b></span>
+                  <span>🚙 {tt("Privatautos erlaubt")}: <b>{regeln.privatAutosErlaubt ? tt("ja") : tt("nein")}</b></span>
+                </div>
+                {/* Le geste vit dans la rangée d'actions de la maison, jamais
+                    au milieu des faits qu'il modifie. */}
+                <div className="kf-lt-akt no-print" style={{ marginTop: 10 }}>
+                  <button className="btn-ghost sm" onClick={() => setForm({ ...regeln })}>✏ {tt("Regeln ändern")}</button>
+                </div>
+              </>
             : <div className="fgrid no-print" style={{ marginTop: 8 }}>
                 <label>{tt("Zeit-Toleranz (min)")}
                   <input className="inp" type="number" min="1" value={form.zeitToleranzMin}

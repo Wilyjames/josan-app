@@ -3,6 +3,21 @@ export default {
   "fr": {
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
+    "Tagesbericht": "Rapport journalier",
+    "Wochenbericht": "Rapport hebdomadaire",
+    "z. B. Lage des Tages — alles im Plan": "p. ex. Situation du jour — tout est dans les temps",
+    "Tagesbericht: der Tag, über den berichtet wird.": "Rapport journalier : le jour sur lequel porte le rapport.",
+    "Wochenbericht: Das Datum wird auf den Montag der gewählten Woche gesetzt.": "Rapport hebdomadaire : la date est ramenée au lundi de la semaine choisie.",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "vorgeschlagen": "proposées",
+    "allein": "seul",
+    "Ersparnis real": "Économie réelle",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "vom Gesamt": "du total",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
     "Neues Ziel für deine Abteilung": "Nouvel objectif pour ton service",
     "Ziel deiner Abteilung geändert": "Objectif de ton service modifié",
     "Ziel deiner Abteilung bewertet": "Objectif de ton service évalué",
@@ -6156,6 +6171,21 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "Tagesbericht": "Daily report",
+    "Wochenbericht": "Weekly report",
+    "z. B. Lage des Tages — alles im Plan": "e.g. Situation of the day — everything on plan",
+    "Tagesbericht: der Tag, über den berichtet wird.": "Daily report: the day being reported on.",
+    "Wochenbericht: Das Datum wird auf den Montag der gewählten Woche gesetzt.": "Weekly report: the date is set to the Monday of the selected week.",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "vorgeschlagen": "proposed",
+    "allein": "alone",
+    "Ersparnis real": "Actual saving",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "vom Gesamt": "of total",
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
     "Neues Ziel für deine Abteilung": "New goal for your department",
@@ -12315,6 +12345,21 @@ export default {
   "tr": {
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
+    "Tagesbericht": "Günlük rapor",
+    "Wochenbericht": "Haftalık rapor",
+    "z. B. Lage des Tages — alles im Plan": "ör. Günün durumu — her şey planda",
+    "Tagesbericht: der Tag, über den berichtet wird.": "Günlük rapor: rapor edilen gün.",
+    "Wochenbericht: Das Datum wird auf den Montag der gewählten Woche gesetzt.": "Haftalık rapor: tarih, seçilen haftanın Pazartesi gününe ayarlanır.",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "vorgeschlagen": "önerildi",
+    "allein": "yalnız",
+    "Ersparnis real": "Gerçek tasarruf",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "vom Gesamt": "toplamdan",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
     "Neues Ziel für deine Abteilung": "Departmanın için yeni hedef",
     "Ziel deiner Abteilung geändert": "Departmanının hedefi değiştirildi",
     "Ziel deiner Abteilung bewertet": "Departmanının hedefi değerlendirildi",
@@ -18470,6 +18515,21 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "Tagesbericht": "Raport dzienny",
+    "Wochenbericht": "Raport tygodniowy",
+    "z. B. Lage des Tages — alles im Plan": "np. Sytuacja dnia — wszystko zgodnie z planem",
+    "Tagesbericht: der Tag, über den berichtet wird.": "Raport dzienny: dzień, którego dotyczy raport.",
+    "Wochenbericht: Das Datum wird auf den Montag der gewählten Woche gesetzt.": "Raport tygodniowy: data zostaje ustawiona na poniedziałek wybranego tygodnia.",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "vorgeschlagen": "zaproponowano",
+    "allein": "sam",
+    "Ersparnis real": "Oszczędność rzeczywista",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "vom Gesamt": "z sumy",
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
     "Neues Ziel für deine Abteilung": "Nowy cel dla twojego działu",
@@ -24628,6 +24688,21 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "Tagesbericht": "Raport zilnic",
+    "Wochenbericht": "Raport săptămânal",
+    "z. B. Lage des Tages — alles im Plan": "de ex. Situația zilei — totul conform planului",
+    "Tagesbericht: der Tag, über den berichtet wird.": "Raport zilnic: ziua despre care se raportează.",
+    "Wochenbericht: Das Datum wird auf den Montag der gewählten Woche gesetzt.": "Raport săptămânal: data este mutată pe lunea săptămânii alese.",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "vorgeschlagen": "propuse",
+    "allein": "singur",
+    "Ersparnis real": "Economie reală",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "vom Gesamt": "din total",
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
     "Neues Ziel für deine Abteilung": "Obiectiv nou pentru departamentul tău",

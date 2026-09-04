@@ -10,7 +10,12 @@
 // ============================================================
 import { useEffect, useMemo } from "react";
 import { tt } from "../../../i18n.js";
-import { euro } from "../../../lib/format.js";
+// 04.09.2026 (formatage) — `prozent` existait et cet écran ne l'appelait pas :
+// il écrivait « 7.14 % genutzt », un point là où toute la maison met une
+// virgule. `C` remplace les six couleurs posées en dur dans le JSX (dont un
+// `#B06A22` que la palette a relevé à `C.amber` le 04.09 pour le contraste).
+import { euro, prozent } from "../../../lib/format.js";
+import { C } from "../../../styles.js";
 import { monthKey, heuteIso as heute } from "../../../lib/dates.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { UNTERKUNFT_ZAHLUNG_EMPFAENGER, UNTERKUNFT_VERTRAG_EMPFAENGER,
@@ -62,6 +67,41 @@ const UK_KAP_TYPEN = ["unterkunft_kapazitaet_unzureichend"];
 //  `koordination/logic.js:447` — recopié plutôt qu'importé pour ne pas
 //  faire dépendre le module Unterkunft du module Koordination.
 // ============================================================
+// ============================================================
+//  04.09.2026 · FORMATAGE — LA LIGNE D'ALERTE EN TROIS COLONNES.
+//
+//  Wilfrid, 17 h 20 : « les dashboards doivent être mieux formatés, ainsi que
+//  les textes ». Mesuré à l'écran : chaque proposition tenait sur UNE phrase
+//  de 150 à 200 caractères — « P-TEST51-TEILBELEGT: 1/4 · P-TEST49-Unterkunft:
+//  0/4 — 1 Mitarbeiter passen in P-TEST49-Unterkunft (spart 1000,00 €/Monat) »
+//  — qui débordait la section par la droite.
+//
+//  La maison a déjà sa forme pour cela (`.drow` : chip · `.w150` · `.grow` ·
+//  valeur en tabular). Il manquait de quoi la remplir : les règles composent
+//  un texte qui NOMME la maison en tête et ADJOINT le montant en queue. Ces
+//  deux helpers ne réécrivent rien — ils retirent du détail ce qui part dans
+//  sa propre colonne, à partir du morceau EXACT que la règle vient d'écrire.
+//  `logic.js` reste seule autorité du texte (aucun `frage()`, aucun calcul).
+// ============================================================
+/** « Haus Nord: leer — 1.200,00 €/Monat » → « leer — 1.200,00 €/Monat ».
+ *  Le nom a sa colonne en gras ; il ne se lit pas deux fois. */
+function ohneNamen(text, name) {
+  const s = String(text || ""), p = String(name || "") + ":";
+  return name && s.startsWith(p) ? s.slice(p.length).trim() : s;
+}
+/** Ôte du détail le morceau que la règle a composé pour le montant — celui-là
+ *  même, jamais une expression qui devinerait. */
+function ohneStueck(text, stueck) {
+  return String(text || "").replace(stueck, "").trim();
+}
+/** `.kv` ne se coupe pas (`white-space:nowrap`, loi de la maison) : un montant
+ *  à six chiffres passerait donc sous le bord de la tuile. `.kv.long` est la
+ *  variante que `styles.js` tient déjà pour ce cas — on la nomme au lieu de
+ *  poser une taille en px. */
+function langerWert(text) {
+  return String(text || "").length > 11 ? "kv long" : "kv";
+}
+
 function klickbar(oeffnen) {
   return {
     role: "button",
@@ -374,9 +414,26 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
 
   return (
     <>
-      {/* §8 + §13 : les chiffres qui commandent, en tête d'écran. */}
+      {/* ============================================================
+          §8 + §13 : les chiffres qui commandent, en tête d'écran.
+
+          04.09.2026 · FORMATAGE — UN CHIFFRE-CLÉ, TROIS TAILLES, UNE SEULE
+          LIGNE. Mesuré en production à 17 h 20 : « 1/14 · 13 frei7.14 %
+          genutzt · 92.86 % leer (heute) ». Le grand nombre, le complément en
+          gras et la lecture grise étaient TROIS `<span>` inline dans un même
+          `<b>` : rien ne les séparait, et le « 13 frei » se collait au
+          pourcentage suivant sans même une espace. Idem pour le loyer :
+          « 2300,00 €76,67 € pro Mitarbeiter und Nacht ».
+
+          La maison a déjà sa forme (règle : « un chiffre-clé = SA ligne ») :
+          `.lbl` au-dessus en petites capitales, `.kv` seul sur sa ligne
+          (bloc, tabular-nums), les compléments en jetons `.wchip`, la
+          sous-ligne `.fns` EN DESSOUS. Les tailles en px et les six couleurs
+          en dur du JSX partent avec — `var(--fs-*)` par les classes, `C` pour
+          les filets.
+         ============================================================ */}
       <div className="kpis" style={{ marginBottom: 14 }}>
-        <div className="kpi"><div className="ka" style={{ background: "#3C6598" }} />
+        <div className="kpi"><div className="ka" style={{ background: C.blue }} />
           <div className="kpi-row"><span className="lbl">{tt("Kapazität gesamt")}</span></div>
           {/* n°97 : le numérateur lisait `tatsächlich`, les places libres
               `kapazität − max(geplant, tatsächlich)`. Sur 12 places dont 3
@@ -386,46 +443,57 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
               n°99 : la façon de le dire vient maintenant de `belegungSagen`,
               partagée avec la carte de l'onglet Unterkünfte. Deux écrans, une
               règle — la correction ne peut plus rester en chemin. */}
-          <b style={{ fontSize: "var(--fs-3xl)" }}>{sagen.belegt}/{sagen.kapazitaet}
+          <div className="kv">{sagen.belegt}/{sagen.kapazitaet}</div>
+          {/* ============================================================
+              12.08 · n°106 (suite) — TROIS NOMBRES QUI DÉPASSAIENT LA
+              CAPACITÉ, SANS UN MOT.
+
+              Mesuré après le conflit de S-047 : « 0/16 · 9 geplant ·
+              9 frei ». Or 0 + 9 + 9 = 18 pour 16 places. Aucun des trois
+              n'est faux — `frei` est plafonné à 0 par maison, ce qui est
+              juste — mais l'invariant obtenu au S-044 (« 0 + 3 + 9 = 12 »)
+              ne PEUT pas tenir dès qu'une maison est sur-réservée.
+
+              Le lecteur qui refait l'addition trouve 2 de trop et ne sait
+              pas d'où ils viennent. On les nomme. 04.09 : chacun devient un
+              jeton — trois faits distincts ne se lisent pas en une phrase.
+             ============================================================ */}
+          <div className="kpi-chips">
             {sagen.zeigeGeplant && (
-              <span className="dim" style={{ fontSize: "var(--fs-md)" }}> · {sagen.geplant} {tt("geplant")}</span>
+              <span className="wchip blue">{sagen.geplant} {tt("geplant")}</span>
+            )}{" "}
+            <span className="wchip slate">{sagen.frei} {tt("frei")}</span>{" "}
+            {kap.ueber > 0 && (
+              <span className="wchip red">{kap.ueber} {tt("über Kapazität")}</span>
             )}
-            <span className="dim" style={{ fontSize: "var(--fs-md)" }}> · {sagen.frei} {tt("frei")}</span>
-            {/* ============================================================
-                12.08 · n°106 (suite) — TROIS NOMBRES QUI DÉPASSAIENT LA
-                CAPACITÉ, SANS UN MOT.
-
-                Mesuré après le conflit de S-047 : « 0/16 · 9 geplant ·
-                9 frei ». Or 0 + 9 + 9 = 18 pour 16 places. Aucun des trois
-                n'est faux — `frei` est plafonné à 0 par maison, ce qui est
-                juste — mais l'invariant obtenu au S-044 (« 0 + 3 + 9 = 12 »)
-                ne PEUT pas tenir dès qu'une maison est sur-réservée.
-
-                Le lecteur qui refait l'addition trouve 2 de trop et ne sait
-                pas d'où ils viennent. On les nomme.
-               ============================================================ */}
-            {kap.ueber > 0 && <span className="dim" style={{ fontSize: "var(--fs-md)", color: "#A2332F" }}>
-              {" · "}{kap.ueber} {tt("über Kapazität")}</span>}</b>
+          </div>
           {/* §13 : la même occupation dite en pourcentage — jamais en euros
-              ici, le montant reste celui du mois (voir belegungHeute). */}
+              ici, le montant reste celui du mois (voir belegungHeute).
+              04.09 : par `prozent()`, la virgule allemande de toute la
+              maison — l'écran écrivait « 7.14 % » à côté de « 2300,00 € ». */}
           {belegungHeute.genutzt != null && (
-            <span className="fns">{belegungHeute.genutzt} % {tt("genutzt")} · {belegungHeute.leerstand} % {tt("leer (heute)")}</span>
+            <div className="fns kpi-sub">{prozent(belegungHeute.genutzt)} {tt("genutzt")} · {prozent(belegungHeute.leerstand)} {tt("leer (heute)")}</div>
           )}</div>
-        <div className="kpi"><div className="ka" style={{ background: "#3C6598" }} />
+        <div className="kpi"><div className="ka" style={{ background: C.blue }} />
           <div className="kpi-row"><span className="lbl">{tt("Miete gesamt / Monat")}</span></div>
-          <b style={{ fontSize: "var(--fs-3xl)" }}>{euro(kosten.soll)}</b>
+          <div className={langerWert(euro(kosten.soll))}>{euro(kosten.soll)}</div>
           {/* §13 — le loyer ramené à la nuit réellement occupée. Le
               dénominateur vient du MÊME calcul que le montant ci-dessus. */}
           {proNacht != null && (
-            <span className="fns">{euro(proNacht)} {tt("pro Mitarbeiter und Nacht")}</span>
+            <div className="fns kpi-sub">{euro(proNacht)} {tt("pro Mitarbeiter und Nacht")}</div>
           )}</div>
-        <div className="kpi"><div className="ka" style={{ background: kosten.leerstand > 0 ? "#A2332F" : "#3E7A4C" }} />
+        <div className="kpi"><div className="ka" style={{ background: kosten.leerstand > 0 ? C.red : C.green }} />
           <div className="kpi-row"><span className="lbl">{tt("Leerstand (bezahlt, unbewohnt)")}</span></div>
-          <b style={{ fontSize: "var(--fs-3xl)", color: kosten.leerstand > 0 ? "#A2332F" : undefined }}>{euro(kosten.leerstand)}</b></div>
-        <div className="kpi"><div className="ka" style={{ background: (fristenZahl + impakt.abgelaufen.length) ? "#B06A22" : "#3E7A4C" }} />
+          <div className={langerWert(euro(kosten.leerstand))}
+            style={{ color: kosten.leerstand > 0 ? C.red : undefined }}>{euro(kosten.leerstand)}</div></div>
+        <div className="kpi"><div className="ka" style={{ background: (fristenZahl + impakt.abgelaufen.length) ? C.amber : C.green }} />
           <div className="kpi-row"><span className="lbl">{tt("Verträge: Frist im Blick")}</span></div>
-          <b style={{ fontSize: "var(--fs-3xl)" }}>{fristenZahl}
-            {impakt.abgelaufen.length ? <span style={{ color: "#A2332F" }}> · {impakt.abgelaufen.length} {tt("abgelaufen")}</span> : null}</b></div>
+          <div className="kv">{fristenZahl}</div>
+          {impakt.abgelaufen.length > 0 && (
+            <div className="kpi-chips">
+              <span className="wchip red">{impakt.abgelaufen.length} {tt("abgelaufen")}</span>
+            </div>
+          )}</div>
       </div>
 
       {/* ---------- §4.4 : ce qu'on peut RÉELLEMENT optimiser ---------- */}
@@ -455,14 +523,22 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
             <div className="hint">{tt("Vorschläge, keine Entscheidungen: zusammenlegen, kündigen oder so lassen — die Verwaltung entscheidet.")}</div>
             {kuendigungen.map((k) => (
               <div key={"k" + k.unterkunftId} {...drowProps(k.unterkunftId)}>
-                <span className={"wchip " + (k.verpasst ? "red" : k.dringend ? "amber" : "blue")}>
-                  {k.verpasst ? tt("Frist verpasst") : tt("kündigen?")}</span>
-                <span className="grow">{k.text}</span>
+                <span className="w150"><span className={"wchip " + (k.verpasst ? "red" : k.dringend ? "amber" : "blue")}>
+                  {k.verpasst ? tt("Frist verpasst") : tt("kündigen?")}</span></span>
+                <span className="grow"><b>{k.name}</b>{" "}
+                  <span className="fns">{ohneNamen(ohneStueck(k.text,
+                    ` · sonst ${euro(k.unnoetigKosten)} unnötig`), k.name)}</span></span>
+                {k.unnoetigKosten > 0 &&
+                  <span className="mono b">{euro(k.unnoetigKosten)} {tt("unnötig")}</span>}
               </div>))}
             {zusammen.slice(0, 5).map((z, i) => (
               <div key={"z" + i} {...drowProps(z.vonId)}>
-                <span className="wchip green">{tt("zusammenlegen?")}</span>
-                <span className="grow">{z.text}</span>
+                <span className="w150"><span className="wchip green">{tt("zusammenlegen?")}</span></span>
+                <span className="grow"><b>{z.vonName}</b>{" "}
+                  <span className="fns">{ohneNamen(ohneStueck(z.text,
+                    ` (spart ${euro(z.ersparnisMonat)}/Monat)`), z.vonName)}</span></span>
+                {z.ersparnisMonat > 0 &&
+                  <span className="mono b">{euro(z.ersparnisMonat)}/{tt("Monat")}</span>}
               </div>))}
             {/* n°103 : la liste est plafonnée à 5 — le dire, sinon le compteur
                 et les lignes visibles se contrediraient à leur tour. */}
@@ -472,10 +548,11 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
               <div key={"s" + u.id} {...drowProps(u.id)}>
                 {/* n°106 : « überplant » est rouge comme « überbelegt » —
                     c'est un conflit de places, pas une proposition d'économie. */}
-                <span className={"wchip " + (s.stufe === "ueberbelegt" || s.stufe === "ueberplant" ? "red"
+                <span className="w150"><span className={"wchip " + (s.stufe === "ueberbelegt" || s.stufe === "ueberplant" ? "red"
                   : s.stufe === "kritisch_leer" ? "red" : "amber")}>
-                  {tt(AUSLASTUNG_WORT[s.stufe])}</span>
-                <span className="grow">{u.name}: {s.text}</span>
+                  {tt(AUSLASTUNG_WORT[s.stufe])}</span></span>
+                <span className="grow"><b>{u.name}</b>{" "}
+                  <span className="fns">{s.text}</span></span>
               </div>))}
           </div>
         </section>}
@@ -490,39 +567,46 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
               const haus = unterkuenfte.find((u) => u.id === z.unterkunftId);
               return (
                 <div key={"z" + z.id} {...drowProps(z.unterkunftId)}>
-                  <span className={"wchip " + (status === "Überfällig" ? "red" : status === "In Klärung" ? "amber" : "blue")}>{tt(status)}</span>
-                  <span className="grow">{haus ? haus.name : "—"} · {z.monat || z.faelligAm}: {euro(zahlungDifferenz(z))} {tt("offen")}</span>
+                  <span className="w150"><span className={"wchip " + (status === "Überfällig" ? "red" : status === "In Klärung" ? "amber" : "blue")}>{tt(status)}</span></span>
+                  <span className="grow"><b>{haus ? haus.name : "—"}</b>{" "}
+                    <span className="fns">{z.monat || z.faelligAm}</span></span>
+                  <span className="mono b">{euro(zahlungDifferenz(z))} {tt("offen")}</span>
                 </div>);
             })}
             {vertragsAlarm.map((a, i) => (
               <div key={"v" + i} {...drowProps((a.haus && a.haus.id) || a.v.unterkunftId)}>
-                <span className={"wchip " + (a.tage <= 14 ? "red" : "amber")}>
-                  {a.art === "ablauf" ? tt("Vertrag endet") : tt("Kündigungsfrist")}</span>
-                <span className="grow">{a.haus ? a.haus.name : a.v.unterkunftId}
-                  {a.art === "ablauf"
-                    ? ` — ${tt("endet in")} ${a.tage} ${tt("Tagen")} (${a.v.bis})`
-                    : ` — ${tt("kündbar bis")} ${a.deadline} (${a.tage} ${tt("Tage")})`}</span>
+                <span className="w150"><span className={"wchip " + (a.tage <= 14 ? "red" : "amber")}>
+                  {a.art === "ablauf" ? tt("Vertrag endet") : tt("Kündigungsfrist")}</span></span>
+                <span className="grow"><b>{a.haus ? a.haus.name : a.v.unterkunftId}</b>{" "}
+                  <span className="fns">{a.art === "ablauf"
+                    ? `${tt("endet in")} ${a.tage} ${tt("Tagen")} (${a.v.bis})`
+                    : `${tt("kündbar bis")} ${a.deadline}`}</span></span>
+                <span className="mono b">{a.tage} {tt("Tage")}</span>
               </div>))}
             {rueckstaende.map(({ u, stand }) => (
               <div key={"r" + u.id} {...drowProps(u.id)}>
-                <span className="wchip red">{tt("Miete offen")}</span>
-                <span className="grow">{u.name}: {euro(stand.summeOffen)} {tt("offen")} — {stand.zeilen.filter((z) => z.status !== "bezahlt").map((z) => z.monat).join(", ")}</span>
+                <span className="w150"><span className="wchip red">{tt("Miete offen")}</span></span>
+                <span className="grow"><b>{u.name}</b>{" "}
+                  <span className="fns">{stand.zeilen.filter((z) => z.status !== "bezahlt").map((z) => z.monat).join(" · ")}</span></span>
+                <span className="mono b">{euro(stand.summeOffen)} {tt("offen")}</span>
               </div>))}
             {funde.map((f, i) => (
               <div key={i} {...drowProps(f.unterkunftId)}>
-                <span className={"wchip " + (f.typ === "leer" || f.typ === "vertrag_abgelaufen" || f.typ === "nutzlos" ? "red" : "amber")}>
+                <span className="w150"><span className={"wchip " + (f.typ === "leer" || f.typ === "vertrag_abgelaufen" || f.typ === "nutzlos" ? "red" : "amber")}>
                   {f.typ === "leer" ? tt("leer") : f.typ === "unterbelegt" ? tt("unterbelegt")
                     : f.typ === "unnoetig" ? tt("unnötig") : f.typ === "nutzlos" ? tt("nutzlos")
-                      : f.typ === "vertrag_endet" ? tt("Vertrag endet") : tt("Vertrag abgelaufen")}</span>
-                <span className="grow">{f.text}</span>
+                      : f.typ === "vertrag_endet" ? tt("Vertrag endet") : tt("Vertrag abgelaufen")}</span></span>
+                <span className="grow"><b>{f.name}</b>{" "}
+                  <span className="fns">{ohneNamen(f.text, f.name)}</span></span>
               </div>))}
             {/* C-10 — `doppelBelegungen` ne rend que des NOMS de maison
                 (logic.js:387) : la porte se retrouve par le nom, sur la
                 PREMIÈRE des deux, celle qu'on ouvrira pour trancher. */}
             {doppel.map((d, i) => (
               <div key={"d" + i} {...drowProps((unterkuenfte.find((u) => u.name === d.orte[0]) || {}).id)}>
-                <span className="wchip red">{tt("doppelt")}</span>
-                <span className="grow">{d.ma}: {d.orte.join(" + ")} — {tt("zweimal Miete für denselben Kopf")}</span>
+                <span className="w150"><span className="wchip red">{tt("doppelt")}</span></span>
+                <span className="grow"><b>{d.ma}</b>{" "}
+                  <span className="fns">{d.orte.join(" · ")} — {tt("zweimal Miete für denselben Kopf")}</span></span>
               </div>))}
           </div>
         </section>}

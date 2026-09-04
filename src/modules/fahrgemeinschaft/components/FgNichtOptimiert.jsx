@@ -34,25 +34,46 @@ export default function FgNichtOptimiert({ zusammen = [], leer = [], doppel = []
       <div className="sec-b">
         <div className="hint">{tt("Gleiche Baustelle, getrennte Autos, leere Plätze — und Kraftstoff-Anfragen, die einer bestätigten Fahrgemeinschaft widersprechen. Die App zeigt; zusammengelegt wird von Hand.")}</div>
 
+        {/* ============================================================
+            04.09.2026, ronde « formatage » — QUATRE LISTES, QUATRE
+            GABARITS. Le jeton d'état prenait la largeur de son MOT :
+            « doppelt » tenait sur 60 px, « zusammenlegen? » sur 140 —
+            les textes qui suivaient ne commençaient donc jamais à la même
+            abscisse, et le lecteur redescendait en zigzag. Pire, la ligne
+            « zusammenlegen? » collait l'économie à la phrase avec un tiret
+            cadratin (« … — Einsparung: 1 Auto(s) ») : deux informations de
+            rang différent dans une seule phrase de 120 caractères.
+
+            Une seule forme désormais, celle de la maison : jeton d'état en
+            colonne FIXE à gauche, texte qui replie au milieu, valeur à
+            droite en chiffres tabulaires.
+            ============================================================ */}
         {konflikte.map((k, i) => (
-          <div key={"k" + i} className="drow"><span className="wchip red">⛽ {tt("Kraftstoff")}</span>
+          <div key={"k" + i} className="drow">
+            <span className="w150 dchip"><span className="wchip red">⛽ {tt("Kraftstoff")}</span></span>
             <span className="grow">{k.text}</span></div>))}
         {zusammen.map((v, i) => (
-          <div key={i} className="drow"><span className="wchip blue">{tt("zusammenlegen?")}</span>
-            <span className="grow">{v.text} — {tt("Einsparung")}: {v.einsparung} {tt("Auto(s)")}</span></div>))}
+          <div key={i} className="drow">
+            <span className="w150 dchip"><span className="wchip blue">{tt("zusammenlegen?")}</span></span>
+            <span className="grow">{v.text}</span>
+            <span className="mono dwert">−{v.einsparung} {tt("Auto(s)")}</span></div>))}
         {leer.map((l, i) => (
-          <div key={"l" + i} className="drow"><span className="wchip amber">{tt("fährt leer")}</span>
+          <div key={"l" + i} className="drow">
+            <span className="w150 dchip"><span className="wchip amber">{tt("fährt leer")}</span></span>
             <span className="grow">{l.text}</span></div>))}
         {doppel.map((d, i) => (
-          <div key={"d" + i} className="drow"><span className="wchip red">{tt("doppelt")}</span>
-            <span className="grow">{d.name}: {tt("in zwei Autos am selben Tag")} ({d.baustellen.join(" + ")})</span></div>))}
+          <div key={"d" + i} className="drow">
+            <span className="w150 dchip"><span className="wchip red">{tt("doppelt")}</span></span>
+            <span className="grow">{d.name}
+              <span className="fns drow-sub">{tt("in zwei Autos am selben Tag")} · {d.baustellen.join(" · ")}</span></span></div>))}
 
         {/* n°113 : la vue d'ensemble du JOUR, tous chantiers. */}
         {erkannt.map((v, i) => (
           <div key={"e" + i} className="uk-karte">
             <div className="uk-kopf">
               <b className="uk-name">🚗 {v.baustellen.join(" + ")}</b>
-              <span className="wchip slate">{v.uhrzeit || "—"}</span>
+              <span className="wchip slate">🕓 {v.uhrzeit || "—"}</span>
+              <span className="wchip slate">{v.mitglieder.length} 👥</span>
               {v.gleicheZone && <span className="wchip green">🏠 {tt("gleiche Zone")}</span>}
               {v.baustellen.length > 1 && <span className="wchip blue">{tt("nahe Baustellen")}</span>}
             </div>
@@ -65,14 +86,20 @@ export default function FgNichtOptimiert({ zusammen = [], leer = [], doppel = []
                 ? v.fahrerKandidaten.map((f) => (
                   <span key={f.maId}>{f.art === "privat" ? "🚙" : "🚐"} {f.name} ({f.art === "privat" ? tt("Privatauto") : tt("Dienstwagen")})</span>))
                 : <span className="fns">⚠ {tt("niemand mit Auto — Fahrzeug unten von Hand wählen")}</span>}
-              {/* AUDIT G04 : dire QUI a été écarté, et pourquoi. Un « niemand
-                  mit Auto » silencieux sur un permis périmé se lit comme une
-                  panne de l'app, et l'Einsatzleitung cherche au mauvais endroit. */}
-              {(v.fahrerOhneSchein || []).map((f) => (
-                <span key={"os" + f.maId} className="wchip red">
-                  🚫 {f.name} — {f.grund}</span>))}
             </div>
-            <div className="uk-akt no-print">
+            {/* AUDIT G04 : dire QUI a été écarté, et pourquoi. Un « niemand
+                mit Auto » silencieux sur un permis périmé se lit comme une
+                panne de l'app, et l'Einsatzleitung cherche au mauvais endroit.
+                04.09.2026 : les jetons vivaient DANS `.uk-fakten`, qui pose sa
+                propre pastille — un chip dans une pastille, deux cadres pour
+                un seul fait. Ils prennent leur rangée de jetons à eux. */}
+            {(v.fahrerOhneSchein || []).length > 0 &&
+              <div className="uk-kopf">
+                {(v.fahrerOhneSchein || []).map((f) => (
+                  <span key={"os" + f.maId} className="wchip red">
+                    🚫 {f.name} — {f.grund}</span>))}
+              </div>}
+            <div className="uk-akt kf-lt-akt no-print">
               <button className="btn-dark" onClick={() => onFahrtAusVorschlag(v)}>➕ {tt("Fahrt anlegen")} ({v.mitglieder.length} 👥)</button>
             </div>
           </div>))}

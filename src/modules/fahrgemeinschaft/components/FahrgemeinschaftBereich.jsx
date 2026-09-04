@@ -296,12 +296,17 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
                     : `${ohneSchicht.get(f.id).weg.map((p) => p.name).join(", ")} — `
                       + tt("nicht mehr eingeplant. Fahrt neu ordnen.")}
                 </div>}
+              {/* 04.09.2026, ronde « formatage » — L'ADRESSE DE DÉPART ÉTAIT
+                  DANS UN JETON D'ÉTAT. « 06:15 · Sammelplatz Hauptstraße 14,
+                  Gelsenkirchen » sortait en majuscules grasses 10 px, sur
+                  trois lignes, à côté de deux vrais statuts : la seule ligne
+                  qui n'était pas un statut portait la graphie du statut. Le
+                  jeton ne garde que l'HEURE ; le lieu redescend en fait, avec
+                  les autres faits. */}
               <div className="uk-kopf"><b className="uk-name">🚗 {f.baustelle}</b>
-                <span className="wchip slate">{f.abfahrtZeit || "—"} {f.abfahrtOrt ? `· ${f.abfahrtOrt}` : ""}</span>
+                <span className="wchip slate">🕓 {f.abfahrtZeit || "—"}</span>
                 <span className={"wchip " + (freiePlaetze(f) ? "green" : "amber")}>
                   {freiePlaetze(f)} {tt("Platz/Plätze frei")}</span>
-                {f.mehrfahrzeugGrund ? <span className="wchip amber"
-                  title={tt("Weiteres Fahrzeug — begründet")}>🚗+ {f.mehrfahrzeugGrund}</span> : null}
               </div>
               {/* Bloc 25 + n°93 : les faits en puces — plus de ligne-serpent. */}
               <div className="uk-fakten">
@@ -309,10 +314,19 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
                 {f.privatAuto || f.fahrzeugId === "privat"
                   ? <span>🚙 {tt("Privatauto")}</span>
                   : f.fahrzeugId ? <span>🚙 {((fahrzeuge.find((x) => x.id === f.fahrzeugId) || {}).kennzeichen) || f.fahrzeugId}</span> : null}
-                <span>🧑‍🤝‍🧑 {(f.mitfahrer || []).map((m) => m.name || m.maId).join(", ") || tt("noch niemand")}</span>
+                {f.abfahrtOrt ? <span>📍 {tt("Abfahrtsort")}: {f.abfahrtOrt}</span> : null}
+                {(f.mitfahrer || []).length
+                  ? (f.mitfahrer || []).map((m) => (
+                    <span key={"p" + (m.maId || m.name)}>👷 {m.name || m.maId}</span>))
+                  : <span className="fns">🧑‍🤝‍🧑 {tt("noch niemand")}</span>}
                 {f.zielOrt && f.zielOrt !== f.baustelle ? <span>🎯 {tt("Ziel")}: {f.zielOrt}</span> : null}
+                {/* Le motif du 2e véhicule est une PHRASE (Bloc 25, saisie
+                    libre) : il vivait dans un jeton de statut en majuscules
+                    grasses. Il redescend parmi les faits, où il se lit. */}
+                {f.mehrfahrzeugGrund
+                  ? <span>🚗+ {tt("Weiteres Fahrzeug — begründet")}: {f.mehrfahrzeugGrund}</span> : null}
               </div>
-              <div className="uk-akt no-print">
+              <div className="uk-akt kf-lt-akt no-print">
                 {zustieg && zustieg.fahrtId === f.id
                   ? <>
                     <select className="inp" value={zustieg.maId} onChange={(e) => setZustieg({ ...zustieg, maId: e.target.value })}>
@@ -434,12 +448,18 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
               ============================================================ */}
           {papierkorb.length > 0 && <details className="hint no-print" style={{ marginTop: 12 }}>
             <summary>🗑 {tt("Papierkorb — gelöschte Fahrten")} ({papierkorb.length})</summary>
+            {/* 04.09.2026, ronde « formatage » — la corbeille entassait la
+                date, le chantier, le conducteur, le nombre de passagers, le
+                nom de celui qui a supprimé ET le motif dans une rangée de
+                pastilles, avec le bouton de retour au bout comme s'il en était
+                une. Une ligne de liste comme les autres : date à gauche en
+                colonne fixe, la pièce au milieu, sa trace en sous-ligne. */}
             {papierkorb.map((f) => (
-              <div key={f.id} className="uk-fakten" style={{ marginTop: 6 }}>
-                <span><b>{f.datum}</b> · {f.baustelle} · {f.fahrerName || "—"}</span>
-                <span>🧑‍🤝‍🧑 {(f.mitfahrer || []).length}</span>
-                <span>{tt("gelöscht von")} {f.geloeschtVon || "—"}{f.geloeschtGrund ? ` · ${f.geloeschtGrund}` : ""}</span>
-                {darfIchSchreiben && <button className="linkbtn"
+              <div key={f.id} className="drow">
+                <span className="w150 dchip"><span className="wchip slate">🗑 {f.datum}</span></span>
+                <span className="grow">{f.baustelle} · {f.fahrerName || "—"} · {(f.mitfahrer || []).length} 👥
+                  <span className="fns drow-sub">{tt("gelöscht von")} {f.geloeschtVon || "—"}{f.geloeschtGrund ? ` · ${f.geloeschtGrund}` : ""}</span></span>
+                {darfIchSchreiben && <button className="linkbtn no-print"
                   title={tt("Die Fahrt kehrt genau so zurück, wie sie war — mit Fahrer und Mitfahrern")}
                   onClick={() => fahrtWiederherstellen(f)}>↩ {tt("Wiederherstellen")}</button>}
               </div>))}

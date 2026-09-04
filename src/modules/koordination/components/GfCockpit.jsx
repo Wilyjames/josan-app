@@ -13,7 +13,6 @@
 import { useMemo, useState } from "react";
 import { tt, activeLocale } from "../../../i18n.js";
 import { euro, clean } from "../../../lib/format.js";
-import { dateLabel } from "../../../lib/dates.js";
 import { frage } from "../../../lib/frage.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { buildGeld, normFin } from "../../../lib/geld.js";
@@ -41,10 +40,13 @@ import {
   berichteVon, letzteBerichte, prioInfo,
   // 04.09.2026 (14 h 32) — l'archive des rapports (Wilfrid).
   archivierteBerichte, klickbar,
+  // 04.09.2026 (17 h 45) — « un rapport soit journalier soit de la semaine » :
+  // ce que COUVRE un rapport, lu par la seule autorité de la maison.
+  berichtPeriode,
 } from "../logic.js";
+import BerichtChips from "./BerichtChips.jsx";
 
 const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
-const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 
 // ------------------------------------------------------------
 //  03.09.2026 · K-1677 — CE COCKPIT SOMMAIT LE CARBURANT SANS DIRE SOUS
@@ -433,7 +435,11 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
 // ============================================================
 //  Berichte — rapports remontés par les Abteilungen
 // ============================================================
-function BerichteTab({ ko, toast, akteur = "chefin" }) {
+// Exporté (04.09.2026, 17 h 45) pour que le banc RENDE cet onglet — la
+// période et sa date sont des faits d'écran ; ils se mesurent à l'écran, pas
+// dans le texte du fichier. Ses données arrivent par `ko`, donc le rendu ne
+// demande aucun magasin.
+export function BerichteTab({ ko, toast, akteur = "chefin" }) {
   const [fRolle, setFRolle] = useState("");
   const liste = useMemo(() => berichteVon(ko.berichte, fRolle || null), [ko.berichte, fRolle]);
   const letzte = useMemo(() => letzteBerichte(ko.berichte), [ko.berichte]);
@@ -461,9 +467,18 @@ function BerichteTab({ ko, toast, akteur = "chefin" }) {
     const kopf = roh || tt("Dieser Bericht hat keinen Text — nur Kennzahlen.");
     return zeilen.length ? `${kopf}\n\n${zeilen.join("\n")}` : kopf;
   };
+  // ------------------------------------------------------------
+  //  04.09.2026 (17 h 45) · WILFRID — « ça doit être un rapport soit
+  //  journalier soit de la semaine ». La ligne d'en-tête de la boîte disait
+  //  « Abteilung · date » : sur un Wochenbericht, elle n'affichait donc que
+  //  son LUNDI, sans un mot pour dire que c'était une semaine — la Lage de
+  //  sept jours se lisait comme celle du lundi matin. Elle nomme désormais la
+  //  PÉRIODE et le temps couvert, par l'autorité unique (`berichtPeriode`).
+  // ------------------------------------------------------------
+  const kopf = (b) => { const p = berichtPeriode(b); return `${rolleLabel(b.abteilung)} · ${tt(p.label)} · ${p.zeitraum}`; };
   const lesen = (b) => frage({
     titel: b.titel || tt("Bericht"),
-    text: `${rolleLabel(b.abteilung)} · ${tagLbl(b.datum)}`,
+    text: kopf(b),
     details: lesenText(b),
     okLabel: tt("Schließen"),
   });
@@ -535,7 +550,7 @@ function BerichteTab({ ko, toast, akteur = "chefin" }) {
             {[...letzte.entries()].map(([rolle, b]) => (
               <div key={rolle} className="kf-item klickbar" {...klickbar(() => lesen(b))}>
                 <div className="kf-item-h"><b className="kf-item-t">{rolleLabel(rolle)}</b>
-                  <span className="grow" /><span className="kf-chip grau">{tagLbl(b.datum)}</span></div>
+                  <span className="grow" /><BerichtChips b={b} /></div>
                 <div className="kf-item-g">{b.titel}</div>
                 <div className="kf-lt-akt no-print">
                   {/* Chaque bouton STOPPE la propagation : sinon le clic
@@ -567,7 +582,7 @@ function BerichteTab({ ko, toast, akteur = "chefin" }) {
                   <b className="kf-item-t">📄 {b.titel}</b>
                   <span className="grow" />
                   <span className="kf-chip grau">{rolleLabel(b.abteilung)}</span>
-                  <span className="kf-chip blau">{tagLbl(b.datum)}</span>
+                  <BerichtChips b={b} />
                 </div>
                 {b.text && <div className="kf-item-g">{b.text}</div>}
                 {b.kennzahlen && (
@@ -609,7 +624,7 @@ function BerichteTab({ ko, toast, akteur = "chefin" }) {
                   <b className="kf-item-t">🗂 {b.titel}</b>
                   <span className="grow" />
                   <span className="kf-chip grau">{rolleLabel(b.abteilung)}</span>
-                  <span className="kf-chip grau">{tagLbl(b.datum)}</span>
+                  <BerichtChips b={b} dim />
                 </div>
                 <div className="kf-lt-akt no-print">
                   <button className="linkbtn" onClick={(e) => { e.stopPropagation(); lesen(b); }}>📖 {tt("Lesen")}</button>

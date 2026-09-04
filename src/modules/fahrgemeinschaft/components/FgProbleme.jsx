@@ -51,13 +51,24 @@ export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toa
         <span className="sec-t">{tt("PROBLEME")} ({offen.length} {tt("offen")})</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Jeder Fall bleibt offen, bis ein Mensch entscheidet — nichts löst sich von selbst auf. Die Klärung wandert in den Verlauf.")}</div>
+        {/* ============================================================
+            04.09.2026, ronde « formatage » — LE CAS ET SA VIE SUR UNE SEULE
+            LIGNE. Le jeton de type prenait la largeur de son mot
+            (« Sonstiges » 70 px, « Passagier ohne Lösung » 160 px) : les
+            textes ne commençaient jamais au même endroit, et l'œil
+            redescendait la liste en zigzag. Le chantier et la date suivaient
+            la phrase du cas dans le MÊME flux, séparés d'un simple « · » —
+            sur un texte de trois lignes, le fait se perdait au milieu du
+            récit. Colonne FIXE pour l'état, texte qui replie, méta sur SA
+            sous-ligne grise, geste à droite.
+            ============================================================ */}
         {offen.map((p) => {
           const fg = fgVon(p.fgId);
           return (
             <div key={p.id} className="drow">
-              <span className="wchip red">{tt(TYP_WORT[p.typ] || p.typ)}</span>
+              <span className="w150 dchip"><span className="wchip red">{tt(TYP_WORT[p.typ] || p.typ)}</span></span>
               <span className="grow">{p.text}
-                {fg ? <span className="fns"> · {fg.baustelle} {tt("am")} {fg.datum}</span> : null}</span>
+                {fg ? <span className="fns drow-sub">🚗 {fg.baustelle} {tt("am")} {fg.datum}</span> : null}</span>
               <button className="linkbtn no-print" onClick={() => klaeren(p)}>✓ {tt("klären")}</button>
             </div>);
         })}
@@ -71,9 +82,13 @@ export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toa
               vite — ou qui revient — n'avait aucun chemin de retour (audit
               ENTSCHEIDUNGEN §6.1 : « Problem geklärt · IRRÉVERSIBLE »).
               ============================================================ */}
+          {/* 04.09.2026 : l'opacité était posée à la main (0,6) alors que la
+              maison a sa graphie nommée pour « rangé, encore lisible » —
+              `.drow.dim`. Et le jeton ne portait qu'un « ✓ » de 12 px : la
+              colonne d'état changeait de largeur d'une liste à l'autre. */}
           {geklaert.slice(-8).reverse().map((p) => (
-            <div key={p.id} className="drow" style={{ opacity: 0.6 }}>
-              <span className="wchip green">✓</span>
+            <div key={p.id} className="drow dim">
+              <span className="w150 dchip"><span className="wchip green">✓ {tt("Geklärt")}</span></span>
               <span className="grow">{p.text}</span>
               {darfIchSchreiben &&
                 <button className="linkbtn no-print"

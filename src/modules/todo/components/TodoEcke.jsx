@@ -27,6 +27,12 @@ import Kalender from "./Kalender.jsx";
 // courant vit ici, à côté du formulaire de Bericht, parce que « todos » est
 // la seule vue que les quatorze profils possèdent tous (roles.js).
 import MeineZiele from "../../koordination/components/MeineZiele.jsx";
+// 04.09.2026 (17 h 45) — WILFRID : « ça doit être un rapport soit journalier
+// soit de la semaine ». La période, sa date et le refus d'une période inventée
+// vivent dans la logique de koordination — l'écran refuse EXACTEMENT ce que la
+// porte refuse (A1), avec la même fonction, pas avec une copie de ses règles.
+import { berichtFehler, berichtPeriode, montagVon, BERICHT_PERIODEN } from "../../koordination/logic.js";
+import BerichtChips from "../../koordination/components/BerichtChips.jsx";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
@@ -50,12 +56,46 @@ const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
 // ---------- Bericht an die Leitung (producteur — audit 23.07) ----------
 //  La vue GF « Berichte » agrège ce que les Abteilungen remontent : chaque
 //  profil peut envoyer ici sa Lage (titre + texte) — 1 clic, horodaté.
+// ============================================================
+//  04.09.2026 (17 h 45) · DÉCISION DE WILFRID — « ÇA DOIT ÊTRE UN RAPPORT
+//  SOIT JOURNALIER SOIT DE LA SEMAINE. Ce sont juste les trois qui reçoivent
+//  les Berichte (GF, Teamleiter, Admin) ; les rapports ne peuvent s'envoyer
+//  qu'à ces trois profils, uniquement. »
+//
+//  CE QUI ÉTAIT MESURÉ ICI. Ce formulaire envoyait `periode: "woche"` EN DUR
+//  et aucune date : le dépôt datait alors le rapport du JOUR DE LA FRAPPE
+//  (repository.js : `datum: b.datum || isoDay(new Date())`). Donc un rapport
+//  de la journée n'existait pas du tout, et celui de la semaine ne disait pas
+//  DE QUELLE semaine il parlait — le lundi matin, la Lage de la semaine
+//  écoulée se rangeait sous la semaine qui commence.
+//
+//  CE QUI N'ARRIVE PAS ICI, ET C'EST LA MOITIÉ DE LA DÉCISION : aucun choix
+//  de destinataire. La liste des trois lecteurs vit dans la logique de
+//  koordination, elle n'est pas offerte à l'écran, et AUCUN champ de
+//  destinataire n'existe dans ce formulaire — le banc du jour, qui relit
+//  cette source, garde cette porte fermée.
+//
+//  LA SEMAINE PORTE SON LUNDI (`montagVon`) : sans cette ancre, deux rapports
+//  de la même semaine porteraient deux dates et la même KW se lirait deux
+//  fois. Le hint le dit à celui qui saisit, plutôt que de corriger sa date en
+//  silence.
+// ============================================================
 function BerichtBox({ drole, toast }) {
   const ko = useKoordination();
   const [f, setF] = useState(null);
+  const patch = (p) => setF((x) => ({ ...x, ...p }));
   const senden = async () => {
     try {
-      await ko.berichtSpeichern({ abteilung: drole, titel: f.titel, text: f.text, periode: "woche" });
+      // Le lundi est posé UNE fois, ici, à l'envoi : ce qui part est ce que
+      // le formulaire montrait.
+      const periode = f.periode;
+      const datum = periode === "woche" ? montagVon(f.datum) : String(f.datum || "").trim();
+      // A1 — l'écran refuse EXACTEMENT ce que la porte refuse, par la MÊME
+      // fonction : une date effacée ne doit pas devenir « aujourd'hui » en
+      // silence par le défaut du dépôt.
+      const fehler = berichtFehler({ abteilung: drole, titel: f.titel, periode, datum });
+      if (fehler) throw new Error(fehler);
+      await ko.berichtSpeichern({ abteilung: drole, titel: f.titel, text: f.text, periode, datum });
       toast && toast("✓ " + tt("Bericht an die Leitung gesendet"));
       setF(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
@@ -66,22 +106,75 @@ function BerichtBox({ drole, toast }) {
         <span className="sec-t">{tt("BERICHT AN DIE LEITUNG")}</span>
         <span className="grow" />
         {!f && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
-          onClick={() => setF({ titel: "", text: "" })}>＋ {tt("Bericht")}</button>}
+          onClick={() => setF({ periode: "tag", datum: isoDay(new Date()), titel: "", text: "" })}>＋ {tt("Bericht")}</button>}
       </div>
-      {f && <div className="sec-b"><div className="kf-item blau">
-        <div className="fp-form">
-          <label className="lbl">{tt("Titel")} *
-            <input className="inp" value={f.titel} onChange={(e) => setF({ ...f, titel: e.target.value })}
-              placeholder={tt("z. B. Lage der Woche — alles im Plan")} /></label>
-          <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Text")}
-            <textarea className="inp ta" rows={3} value={f.text} onChange={(e) => setF({ ...f, text: e.target.value })} /></label>
-        </div>
-        <div className="kf-lt-akt" style={{ marginTop: 8 }}>
-          <button className="btn-prim fp-einst-btn" onClick={senden}>{tt("Senden")}</button>
-          <button className="btn-ghost sm" onClick={() => setF(null)}>{tt("Abbrechen")}</button>
-        </div>
-      </div></div>}
+      {f && <div className="sec-b">
+        <BerichtFormular f={f} patch={patch} onSenden={senden} onAbbrechen={() => setF(null)} />
+      </div>}
     </section>
+  );
+}
+
+/** Le formulaire lui-même — SANS état ni repository, pour que le banc le
+ *  RENDE (react-dom/server) au lieu de lire son texte source : « le choix de
+ *  la période existe » et « il n'y a pas de destinataire » sont des faits
+ *  d'écran, ils se mesurent à l'écran. */
+export function BerichtFormular({ f, patch, onSenden, onAbbrechen }) {
+  const vorschau = { periode: f.periode,
+    datum: f.periode === "woche" ? montagVon(f.datum) : f.datum };
+  const pi = berichtPeriode(vorschau);
+  // Changer de période ne perd pas la date saisie : on la ramène seulement à
+  // son lundi quand on passe à la semaine.
+  const waehle = (p) => patch({ periode: p,
+    datum: p === "woche" ? (montagVon(f.datum) || montagVon(isoDay(new Date()))) : f.datum });
+  return (
+    <div className="kf-item blau">
+      <div className="kf-item-h">
+        {/* La section porte déjà « BERICHT AN DIE LEITUNG » : la carte n'a pas
+            à la répéter — elle dit CE QU'ELLE COUVRE, à droite, en chips. */}
+        <b className="kf-item-t">📤 {tt("Bericht")}</b>
+        <span className="grow" />
+        <BerichtChips b={vorschau} />
+      </div>
+      <div className="fp-form">
+        <div>
+          <span className="lbl">{tt("Zeitraum")} *</span>
+          <div className="seg2 no-print">
+            {BERICHT_PERIODEN.map((p) => (
+              <button key={p} type="button" className={f.periode === p ? "on" : ""}
+                onClick={() => waehle(p)}>
+                {p === "tag" ? "☀ " + tt("Tagesbericht") : "🗓 " + tt("Wochenbericht")}
+              </button>
+            ))}
+          </div>
+        </div>
+        {/* `inp` NU, et pas `inp w-zeit` : `.datum-anzeige` (styles.js l.4022)
+            vit entre `left:12px` et `right:40px` avec une ellipse, et
+            `w-zeit` vaut 8ch + 24px — « Fr., 04.09.2026 » y serait tronqué à
+            « F… ». Toutes les dates de la maison passent par `inp` seul, dans
+            une colonne `.fp-form` de 220 px au minimum. */}
+        {/* « Tag » et « Woche » : les deux mots que ZieleTab emploie déjà pour
+            la même question — le hint dessous porte la règle du lundi. */}
+        <label className="lbl">{f.periode === "tag" ? tt("Tag") : tt("Woche")} *
+          <DatumFeld className="inp" value={f.datum}
+            onChange={(e) => patch({ datum: f.periode === "woche"
+              ? (montagVon(e.target.value) || e.target.value) : e.target.value })} /></label>
+        <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Titel")} *
+          <input className="inp" value={f.titel} onChange={(e) => patch({ titel: e.target.value })}
+            placeholder={f.periode === "tag"
+              ? tt("z. B. Lage des Tages — alles im Plan")
+              : tt("z. B. Lage der Woche — alles im Plan")} /></label>
+        <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Text")}
+          <textarea className="inp ta" rows={3} value={f.text} onChange={(e) => patch({ text: e.target.value })} /></label>
+      </div>
+      <div className="hint">{f.periode === "woche"
+        ? tt("Wochenbericht: Das Datum wird auf den Montag der gewählten Woche gesetzt.")
+        : tt("Tagesbericht: der Tag, über den berichtet wird.")} · {pi.zeitraum}</div>
+      <div className="kf-lt-akt" style={{ marginTop: 8 }}>
+        <button className="btn-prim fp-einst-btn" onClick={onSenden}>{tt("Senden")}</button>
+        <button className="btn-ghost sm" onClick={onAbbrechen}>{tt("Abbrechen")}</button>
+      </div>
+    </div>
   );
 }
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");

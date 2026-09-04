@@ -31,7 +31,13 @@ describe("GfCockpit · Berichte — un rapport d Abteilung se LIT", () => {
     expect(SRC).toMatch(/import \{ frage \} from "\.\.\/\.\.\/\.\.\/lib\/frage\.js";/);
     expect(tab).toMatch(/const lesen = \(b\) => frage\(\{/);
     expect(tab).toMatch(/titel: b\.titel \|\| tt\("Bericht"\)/);
-    expect(tab).toMatch(/text: `\$\{rolleLabel\(b\.abteilung\)\} · \$\{tagLbl\(b\.datum\)\}`/);
+    // 04.09.2026 (17 h 45) · DECISION DE WILFRID — « ca doit etre un rapport
+    // soit journalier soit de la semaine ». Cette ligne disait « Abteilung ·
+    // date » : sur un Wochenbericht elle n affichait que son LUNDI, sans un
+    // mot pour dire que c etait une semaine. Elle passe donc par `kopf`, qui
+    // nomme la PERIODE et le temps couvert (`berichtPeriode`, logic.js).
+    expect(tab).toMatch(/text: kopf\(b\)/);
+    expect(tab).toMatch(/const kopf = \(b\) => \{ const p = berichtPeriode\(b\); return `\$\{rolleLabel\(b\.abteilung\)\} · \$\{tt\(p\.label\)\} · \$\{p\.zeitraum\}`; \};/);
     expect(tab).toMatch(/details: lesenText\(b\)/);
     expect(tab).toMatch(/okLabel: tt\("Schließen"\)/);
     // Le texte ENTIER, jamais tronque — et les Kennzahlen, une ligne par cle,

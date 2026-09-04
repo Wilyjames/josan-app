@@ -336,54 +336,121 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
 //  pas ne figure pas dans la liste : ce n'est pas un mauvais choix, c'est
 //  un choix impossible.
 // ============================================================
-function FahrzeugVorschlag({ fahrzeuge = [] }) {
+// 04.09.2026, Wilfrid, 17 h 20 — « WELCHES FAHRZEUG … Schließen doit être
+// mieux formaté ». Ce qui était mesuré AVANT le geste, dans ce seul panneau :
+//   · le « Schließen » était un `.linkbtn` nu poussé par un `<span className="grow">`
+//     — un lien perdu au bout d'un en-tête, là où toutes les sections de la
+//     maison posent un `.btn-ghost.sm` dans `.sec-act` (la Fahrzeugliste juste
+//     au-dessus le fait déjà) ;
+//   · SIX tailles en px vivaient en style de ligne dans ce panneau
+//     (marginBottom:10, marginTop:8, marginTop:8, marginTop:10, maxWidth:90,
+//     maxWidth:110 — plus un gap:8) alors que la maison nomme ses largeurs
+//     en `ch` (`.inp.w-menge`, R8 du 04.09) ;
+//   · les raisons d'un véhicule sortaient en UNE phrase `join(" · ")` — la
+//     ligne interdite de 200 caractères — et leurs nombres portaient le POINT
+//     décimal de JavaScript (« 7.5 l/100 »), pendant que tout l'écran allemand
+//     à côté écrit la virgule ;
+//   · les places et la consommation, deux faits chiffrés, n'étaient nulle part :
+//     elles ne vivaient que noyées dans la phrase des raisons.
+// Formatage seulement : le classement, le filtre et les points restent le fait
+// de `fahrzeugEmpfehlung` — on ne fait que le mettre en page.
+
+/** Les raisons arrivent de la logique avec le point décimal de JavaScript
+ *  (`${verbrauch} l/100`, `~${R2(x)} l für …`). L'écran allemand écrit la
+ *  virgule : conversion D'AFFICHAGE, la donnée n'est pas touchée.
+ *  La règle ne mord QUE sur une décimale isolée d'une ou deux positions —
+ *  `R2` n'en rend jamais davantage. Un point pris dans une chaîne de points
+ *  (04.09.2026) ou suivi d'un troisième chiffre (1.250, le séparateur de
+ *  milliers ALLEMAND, qui est déjà le bon caractère) reste intact : un
+ *  formateur d'affichage n'a pas le droit d'abîmer une date. */
+const kommaZahl = (s) => String(s).replace(/(?<![\d.])(\d+)\.(\d{1,2})(?![\d.])/g, "$1,$2");
+
+/** Une proposition = UNE ligne de liste : rang à gauche (jeton de largeur
+ *  fixe), plaque qui replie, points à droite en tabulaire ; puis les faits
+ *  chiffrés en lignes alignées `étiquette .fns / valeur`, et les raisons en
+ *  jetons qui replient — jamais une phrase d'un seul tenant. */
+export function FahrzeugVorschlagZeile({ v, rang }) {
+  const best = rang === 1;
+  return (
+    <div className={"kf-item " + (best ? "gruen" : "grau")}>
+      <div className="kf-item-h">
+        <span className={"wchip " + (best ? "gold" : "blue")}>{best ? "★ 1" : rang}</span>
+        <b className="kf-item-t">{v.kennzeichen}</b>
+        {best && <span className="kf-chip gruen">{tt("Empfehlung")}</span>}
+        <span className="grow" />
+        <span className="kf-chip grau mono">{v.punkte} {tt("Punkte")}</span>
+      </div>
+      <div className="drow">
+        <span className="w150 fns">{tt("Plätze")}</span>
+        <span className="grow mono">{v.sitze > 0 ? v.sitze : "—"}</span>
+      </div>
+      <div className="drow">
+        <span className="w150 fns">{tt("Verbrauch")}</span>
+        <span className="grow mono">{v.verbrauch > 0 ? lKm(v.verbrauch) : "—"}</span>
+      </div>
+      {(v.gruende || []).length > 0 &&
+        <div className="kf-item-z">
+          {v.gruende.map((g, j) => <span key={j} className="fns">{kommaZahl(g)}</span>)}
+        </div>}
+    </div>
+  );
+}
+
+export function FahrzeugVorschlag({ fahrzeuge = [] }) {
   const [offen, setOffen] = useState(false);
   const [personen, setPersonen] = useState("");
   const [km, setKm] = useState("");
   if (!fahrzeuge.length) return null;
+  // Fermé, l'outil garde SON en-tête : la même barre `.sec-h` que le panneau
+  // ouvert et que la section d'en dessous — plus un bouton flottant à qui il
+  // fallait une marge en px pour ne pas coller à ses voisins.
   if (!offen) return (
-    <div className="kf-lt-akt no-print" style={{ marginBottom: 10 }}>
-      <button className="btn-ghost sm" onClick={() => setOffen(true)}>
-        🚐 {tt("Welches Fahrzeug für welchen Einsatz?")}</button>
-    </div>
+    <section className="sec no-print">
+      <div className="sec-h"><span className="sec-n">🚐</span>
+        <span className="sec-t">{tt("WELCHES FAHRZEUG")}</span>
+        <span className="sec-act">
+          <button className="btn-ghost sm" onClick={() => setOffen(true)}>{tt("Öffnen")}</button>
+        </span>
+      </div>
+      {/* La question de l'outil reste dite fermé (clé du lot L208, banc n337 ⑱). */}
+      <div className="sec-b"><div className="hint">{tt("Welches Fahrzeug für welchen Einsatz?")}</div></div>
+    </section>
   );
   const liste = (+personen > 0 || +km > 0)
     ? fahrzeugEmpfehlung(fahrzeuge, { personen: +personen || 0, distanzKm: +km || 0 },
       { sitzeFn: sitzplaetze })
     : [];
+  const best = liste[0] || null;
   return (
     <section className="sec">
       <div className="sec-h"><span className="sec-n">🚐</span>
         <span className="sec-t">{tt("WELCHES FAHRZEUG")}</span>
-        <span className="grow" />
-        <button className="linkbtn no-print" onClick={() => setOffen(false)}>{tt("Schließen")}</button>
+        {best && <span className="kf-chip gruen">★ {best.kennzeichen}</span>}
+        <span className="sec-act no-print">
+          <button className="btn-ghost sm" onClick={() => setOffen(false)}>{tt("Schließen")}</button>
+        </span>
       </div>
       <div className="sec-b">
         <div className="hint">{tt("Ein Vorschlag, keine Zuweisung. Fahrzeuge, in die das Team nicht passt oder die nicht fahren dürfen, stehen gar nicht erst in der Liste.")}</div>
-        <div className="kf-lt-akt no-print" style={{ marginTop: 8, gap: 8 }}>
+        <div className="drow no-print">
           <label className="lbl">{tt("Personen")}
-            <input className="inp" type="number" min="1" style={{ maxWidth: 90 }}
+            <input className="inp sm w-menge" type="number" min="1" inputMode="numeric"
               value={personen} onChange={(e) => setPersonen(e.target.value)} /></label>
           <label className="lbl">{tt("Strecke (km)")}
-            <input className="inp" type="number" min="0" style={{ maxWidth: 110 }}
+            <input className="inp sm w-menge" type="number" min="0" inputMode="numeric"
               value={km} onChange={(e) => setKm(e.target.value)} /></label>
         </div>
         {!liste.length
-          ? <div className="hint" style={{ marginTop: 8 }}>
+          ? <div className="hint">
             {(+personen > 0 || +km > 0)
               ? tt("Kein Fahrzeug passt zu diesem Bedarf.")
               : tt("Personen und/oder Strecke eintragen.")}</div>
-          : <div className="kf-liste" style={{ marginTop: 10 }}>
+          /* `.ganz` : six propositions au plus, chacune décidée en la lisant —
+             elles ne vivent pas dans une lucarne de 60 vh (règle du 04.09). */
+          : <div className="kf-liste ganz">
             {liste.slice(0, 6).map((v, i) => (
-              <div key={v.id || i} className={"kf-item " + (i === 0 ? "gruen" : "")}>
-                <div className="kf-item-h">
-                  <b className="kf-item-t">{i === 0 ? "★ " : ""}{v.kennzeichen || v.name || v.id}</b>
-                  <span className="grow" />
-                  <span className="kf-chip grau">{v.punkte} {tt("Punkte")}</span>
-                </div>
-                {v.gruende.length > 0 &&
-                  <div className="kf-item-z"><span className="fns">{v.gruende.join(" · ")}</span></div>}
-              </div>))}
+              <FahrzeugVorschlagZeile key={v.fahrzeugId || i} v={v} rang={i + 1} />
+            ))}
           </div>}
       </div>
     </section>

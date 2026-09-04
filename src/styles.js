@@ -4039,4 +4039,83 @@ input[type=date],input[type=datetime-local],input[type=month],input[type=time]{f
 .bub-korr{font-style:italic;opacity:.7}
 .bub-edit{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:4px}
 
+/* ---- 04.09.2026 (18 h), session — ronde FORMATAGE (Wilfrid : « c est grossier »), regles rendues par les constructeurs ---- */
+/* Lohnabrechnung hochladen : la rangee replie, la date entre dans le cadre (remplace la grille 1fr 150px 1fr auto de la l.799) */
+.lohn-form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 14px}
+.lohn-feld{display:flex;flex-direction:column;gap:5px;min-width:0;flex:0 1 auto}
+.lohn-feld>.lbl{margin:0}
+.inp.w-monat{width:calc(12ch + 44px)}
+.lohn-feld-datei{flex:1 1 22ch}
+.lohn-feld-datei .filebtn{justify-content:flex-start;text-align:left;max-width:100%;min-width:0;min-height:44px}
+.lohn-feld-datei .filebtn>span{min-width:0;overflow-wrap:anywhere}
+.lohn-akt{margin-left:auto}
+.lohn-akt .linkbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.btn-prim.lohn-up{width:auto;padding:12px 22px;font-size:var(--fs-md);min-height:44px}
+@media(max-width:560px){.lohn-form>.lohn-feld,.lohn-form>.lohn-akt{flex:1 1 100%;margin-left:0}.lohn-form .inp,.lohn-feld-datei .filebtn,.btn-prim.lohn-up{width:100%}}
+/* .tnum n existait que sous .stk (l.2630) : la ronde formatage l emploie partout — chiffres tabulaires, alignes a droite dans un tableau */
+.tnum{font-variant-numeric:tabular-nums}
+.tbl td.tnum,.tbl th.tnum{text-align:right}
+/* Unterkunft Übersicht : jetons sous le grand chiffre, sous-ligne, lignes d alerte a trois colonnes */
+.kpi-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.kpi-sub{display:block;margin-top:7px;font-size:var(--fs-xs);line-height:1.45;overflow-wrap:anywhere}
+.drow .grow{overflow-wrap:anywhere}
+.drow .mono{flex:0 0 auto;text-align:right}
+[data-theme=dark] .wchip.slate{background:#1B222D;color:#93A0AF}
+/* Verwaltung KOSTEN : recap a trois etages, table avec pied, ligne Verpflegung en flex */
+.kos-akt{margin:0 12px}
+.kos-summen .lbl{margin:0}
+.kos-vpf-z{display:flex;align-items:center;gap:8px;min-width:0}
+.kos-vpf-n{flex:1;min-width:0;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kos-betrag,.kos-vpf-z .inp.w-betrag{text-align:right;font-variant-numeric:tabular-nums}
+.kos-zuord{overflow-wrap:anywhere;min-width:14ch}
+.kos-datum{white-space:nowrap;font-variant-numeric:tabular-nums}
+.kos-tab-akt{display:flex;gap:6px;justify-content:flex-end}
+.tbl tfoot tr.kos-sum td{border-top:2px solid ${C.prim};border-bottom:none;font-weight:800;background:${C.skyPale}}
+[data-theme=dark] .tbl tfoot tr.kos-sum td{background:#1B222D}
+/* Verlauf — wer hat was getan : filtres etiquetes en rangee, horodatage en colonne fixe, acteur en puce, jours groupes */
+.vlf-filter{align-items:flex-end}
+.vlf-filter .vlf-f{display:flex;flex-direction:column;flex:1 1 170px;min-width:0}
+.vlf-filter .vlf-f.wide{flex:2 1 240px}
+.vlf-filter .vlf-f .lbl{margin:0 0 3px}
+.vlf-filter .vlf-f .inp{flex:none;width:100%;max-width:none;min-height:44px}
+.vlf-e-h .grow{min-width:0}
+.vlf-e-m{align-items:center}
+.vlf-e-m .kf-chip{text-transform:none;letter-spacing:0}
+.vlf-grund{overflow-wrap:anywhere}
+.vlf-zahl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 2px;font-size:var(--fs-sm)}
+.vlf-mehr{display:flex;justify-content:center;margin-top:12px}
+.vlf .dayname{display:flex;align-items:center;gap:6px;color:${C.slate};border-bottom-color:${C.line}}
+[data-theme=dark] .vlf .dayname{color:#8D99A8;border-bottom-color:#2A3442}
+@media(max-width:760px){.vlf-filter .vlf-f,.vlf-filter .vlf-f.wide{flex:1 1 100%}}
+/* Fahrgemeinschaft : KPI a trois etages, jeton d etat en colonne fixe, valeur a droite, sous-ligne */
+.fg-kpi .kl{margin:0 0 6px}
+.fg-kpi-sub{display:block;margin-top:6px;font-size:var(--fs-sm);line-height:1.35;color:${C.slate};font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+[data-theme=dark] .fg-kpi-sub{color:#8D99A8}
+.kpi .ka.blau{background:${C.blue}}
+.kpi .ka.gruen{background:${C.green}}
+.kpi .ka.gold{background:${C.prim}}
+.drow>.w150.dchip{display:flex;align-items:flex-start}
+.drow>.w150.dchip>.wchip{width:100%;min-height:22px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.drow>.mono.dwert{margin-left:auto;flex:0 0 auto;font-size:var(--fs-sm);font-weight:800;white-space:nowrap;color:${C.ink}}
+[data-theme=dark] .drow>.mono.dwert{color:#E7EDF5}
+.drow .fns.drow-sub{display:block;margin-top:2px;font-size:var(--fs-sm);line-height:1.35;overflow-wrap:anywhere}
+@media(max-width:540px){.drow>.w150.dchip{width:100%}.drow>.mono.dwert{margin-left:0}}
+/* Projekte & Nachträge : cartes structurees, chiffres a droite, alertes de budget en classes */
+.pj-abstand{margin-top:10px}
+.pj-zahl{margin-left:auto;flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:12ch;text-align:right}
+.pj-zahl>b{font-size:var(--fs-lg);color:${C.ink};white-space:nowrap;letter-spacing:-.2px}
+.pj-zahl>.fns{font-size:var(--fs-xxs);white-space:nowrap}
+[data-theme=dark] .pj-zahl>b{color:#E7EDF5}
+.pj-mz{display:flex;flex-direction:column;gap:1px;min-width:9ch}
+.pj-mz>b{font-size:var(--fs-md);color:${C.ink};white-space:nowrap}
+[data-theme=dark] .pj-mz>b{color:#E7EDF5}
+.pj-warn{margin-top:6px;padding:6px 10px;border-radius:9px;font-size:var(--fs-sm);font-weight:700;background:${C.amberSoft};color:${C.amber};overflow-wrap:anywhere}
+.pj-warn.ueber{background:${C.redSoft};color:${C.red}}
+.pj-weg{margin-left:4px}
+.pj-zelle-chip{margin-right:3px}
+.inp.ueber{border-color:${C.red};color:${C.red};font-weight:800}
+.inp.korr{background:${C.primPale}}
+[data-theme=dark] .inp.korr{background:#26221A}
+@media(max-width:640px){.pj-zahl{margin-left:0;align-items:flex-start;text-align:left}}
+/* ---- fin ronde FORMATAGE ---- */
 `;

@@ -7070,15 +7070,35 @@ function LohnView({data,lohn,setLohn,toast}){
     <div className="plan-toolbar no-print"><input className="inp search" style={{maxWidth:240}} value={q}
       placeholder={tt("Mitarbeiter suchen …")} onChange={e=>setQ(e.target.value)}/></div>
     <Sec n="⇧" t="LOHNABRECHNUNG HOCHLADEN" sub="PDF oder Foto (max. ~2,5 MB). Der Mitarbeiter sieht sie sofort in seinem Profil.">
+      {/* 04.09.2026 (17 h 20), Wilfrid : « LOHNABRECHNUNG HOCHLADEN : la date
+          n'entre pas dans le cadre. » Le champ Monat vivait dans une colonne de
+          grille de 150 px, SANS étiquette : « MM.JJJJ » plus l'icône native du
+          calendrier n'y tenaient pas, et le cinquième enfant (le ✕ qui apparaît
+          quand un fichier est choisi) débordait d'une grille à quatre colonnes.
+          La rangée passe en flex qui replie ; chaque champ porte son `.lbl` et
+          sa largeur nommée (`.w-kurz`, `.w-monat` = 12ch + la place de l'icône) ;
+          le couple d'actions vit dans `.kf-lt-akt`. Sur 390 px tout se met en
+          colonne sans déborder. Aucune logique touchée. */}
       <div className="lohn-form">
-        <select className="inp" value={sel} onChange={e=>setSel(e.target.value)}>
-          {mas.filter(m=>passt(m.name)).map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</select>
-        <input className="inp" type="month" value={monat} onChange={e=>setMonat(e.target.value)}/>
-        <label className="btn-ghost filebtn">{I.doc}<span>{fname||tt("Datei wählen")}</span>
-          <input ref={fRef} type="file" accept="application/pdf,image/*" style={{display:"none"}}
-            onChange={e=>setFname(e.target.files?.[0]?.name||"")}/></label>
-        {fname&&<button type="button" className="linkbtn" style={{color:C.red}} onClick={()=>{if(fRef.current)fRef.current.value="";setFname("");}}>✕</button>}
-        <button className="btn-prim" style={{width:"auto",padding:"11px 18px"}} onClick={up}>{tt("Hochladen")}</button>
+        <div className="lohn-feld">
+          <span className="lbl">{tt("Mitarbeiter")}</span>
+          <select className="inp w-kurz" value={sel} onChange={e=>setSel(e.target.value)}>
+            {mas.filter(m=>passt(m.name)).map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</select>
+        </div>
+        <div className="lohn-feld">
+          <span className="lbl">{tt("Monat")}</span>
+          <input className="inp w-monat" type="month" value={monat} onChange={e=>setMonat(e.target.value)}/>
+        </div>
+        <div className="lohn-feld lohn-feld-datei">
+          <span className="lbl">{tt("Datei")}</span>
+          <label className="btn-ghost filebtn">{I.doc}<span>{fname||tt("Datei wählen")}</span>
+            <input ref={fRef} type="file" accept="application/pdf,image/*" style={{display:"none"}}
+              onChange={e=>setFname(e.target.files?.[0]?.name||"")}/></label>
+        </div>
+        <div className="kf-lt-akt lohn-akt">
+          {fname&&<button type="button" className="linkbtn del" onClick={()=>{if(fRef.current)fRef.current.value="";setFname("");}}>✕ {tt("Entfernen")}</button>}
+          <button className="btn-prim lohn-up" onClick={up}>{tt("Hochladen")}</button>
+        </div>
       </div></Sec>
     <Sec n="≡" t={`ABGELEGTE ABRECHNUNGEN (${lohn.length})`}>
       {Object.keys(grouped).length?Object.entries(grouped).filter(([name])=>passt(name)).sort().map(([name,list])=>(
