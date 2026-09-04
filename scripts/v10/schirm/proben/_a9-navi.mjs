@@ -25,6 +25,7 @@
 // ============================================================
 import { klickText } from "../../gemeinsam.mjs";
 import { MESURE_ECRAN } from "./lohn-ecran-oeil.schirm.mjs";
+import { l2Urteil } from "./_a9-daumen.mjs";
 
 /** Le role master/Administrator, actif — copie du geste de
  *  `lohn-ecran-oeil` (le groupe PROTOKOLL n'existe que pour lui). */
@@ -152,8 +153,12 @@ export const MESURE_TRONQUE = `(() => {
  *  navigue ici : chaque sonde atteint SON ecran, ce geste-la lui
  *  appartient. Rend le detail mesure, pour qu'un rouge nomme le fautif.
  *  Le viewport est rendu au cadre (1280x900) dans un `finally`. */
-export async function matriceSurEcran(page, o, cle, tailles) {
+export async function matriceSurEcran(page, o, cle, tailles, opts = {}) {
   const lus = {};
+  // K-1928 : combien de cibles la sonde ATTEND sur cet ecran. Un ecran de
+  // travail rendu au telephone en porte toujours au moins une (la bascule
+  // du menu) ; une sonde qui en attend davantage le dit ici.
+  const zieleErwartet = Number.isFinite(opts.zieleErwartet) && opts.zieleErwartet > 0 ? opts.zieleErwartet : 1;
   try {
     for (const t of tailles) {
       await page.setViewport({ width: t.largeur, height: t.hauteur, deviceScaleFactor: 1 });
@@ -167,9 +172,12 @@ export async function matriceSurEcran(page, o, cle, tailles) {
       o.ok(m.L3.verdict, `${cle} @ ${t.nom} — L3 : tout tableau plus large que son cadre defile dans un ancetre`
         + ` a overflow-x (fautifs : ${JSON.stringify(m.L3.fautifs.slice(0, 5))})`);
       if (t.mobile) {
-        o.ok(m.L2.verdict, `${cle} @ ${t.nom} — L2 : toute cible interactive fait >=44px (${m.L2.regel})`
-          + ` — ${m.L2.fautifs.length} fautif(s) juge(s) sur ${m.L2.fautifs_roh_nb} brut(s) ;`
-          + ` fautifs : ${JSON.stringify(m.L2.fautifs.slice(0, 6).map((f) => ({ t: f.texte, px: f.px, el: f.element_wh })))}`);
+        // K-1928 : trois etats. Un « 0 fautif sur 0 brut » ne rend plus OUI,
+        // il rend SANS MESURE et dit combien de cibles il attendait.
+        const u2 = l2Urteil(m.L2, { erwartetMindestens: zieleErwartet });
+        lus[t.nom].L2_urteil = { zustand: u2.zustand, ziele: u2.ziele, grund: u2.grund };
+        o.mesure(`${cle}_${t.nom}_L2_urteil`, lus[t.nom].L2_urteil);
+        o.ok(u2.ok, `${cle} @ ${t.nom} — ${u2.phrase}`);
       }
       o.ok(coupes.length === 0, `${cle} @ ${t.nom} — aucun montant tronque dans sa boite`
         + ` (fautifs : ${JSON.stringify(coupes.slice(0, 5))})`);

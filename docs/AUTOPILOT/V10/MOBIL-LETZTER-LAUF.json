@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-03T23:19:47.623Z",
+  "joue_le": "2026-09-04T03:59:03.852Z",
   "base": "http://localhost:4173",
   "lois": {
     "M1": {
@@ -7,7 +7,7 @@
       "supporte": true,
       "actif": true,
       "build": {
-        "sw": "a1mm9dyf",
+        "sw": "kQ_w45np",
         "cache": "josan-cockpit-v2"
       }
     },
@@ -27,8 +27,8 @@
     },
     "M4": {
       "verdict": true,
-      "total_mo": 11.2,
-      "code_mo": 9.2,
+      "total_mo": 11.6,
+      "code_mo": 9.5,
       "medien_mo": 2.1
     }
   },

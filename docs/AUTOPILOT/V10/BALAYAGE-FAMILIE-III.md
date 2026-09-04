@@ -1,11 +1,11 @@
 # BALAYAGE FAMILLE (iii) : LES PROMESSES CHIFFRÉES SANS MÉCANISME
 
-Généré le 2026-09-04 par scripts/v10/balayage/familie-iii.mjs. 299
+Généré le 2026-09-04 par scripts/v10/balayage/familie-iii.mjs. 302
 fichiers de production (les bancs `__tests__`, ceux des agents compris, et
 `i18n.auto.js` restent hors du balayage) ; 8 promesses dont le
 nombre ne vit ni dans le code du fichier ni dans celui de son dossier
 (chaînes et commentaires séparés par un seul balayage, 03.09.2026) ;
-143 textes « automatisch » en annexe.
+144 textes « automatisch » en annexe.
 
 AVERTISSEMENT : des CANDIDATS, pas des condamnés. Le nombre peut vivre
 dans une constante d'un autre module ou dans un réglage. Le précédent qui
@@ -23,15 +23,15 @@ déclencheur manquant.
 | src/i18n.js | 1031 | 7 Tage | Material, dessen letzter Stand älter als 7 Tage ist und noch „auf Baustelle“ oder „bei Mitarbeiter“ steht — ni |
 | src/i18n.js | 1389 | 7 Tage | Material, dessen letzter Stand älter als 7 Tage ist und noch „auf Baustelle“ oder „bei Mitarbeiter“ steht — ni |
 | src/i18n.js | 1747 | 7 Tage | Material, dessen letzter Stand älter als 7 Tage ist und noch „auf Baustelle“ oder „bei Mitarbeiter“ steht — ni |
-| src/modules/dateien/components/BaustellenPostfach.jsx | 817 | 7 Tage | Aus dem Lager auf DIESE Baustelle ausgegeben und noch nicht zurück — per QR verfolgt. „⏰“ = Einsatz laut Plan  |
+| src/modules/dateien/components/BaustellenPostfach.jsx | 864 | 7 Tage | Aus dem Lager auf DIESE Baustelle ausgegeben und noch nicht zurück — per QR verfolgt. „⏰“ = Einsatz laut Plan  |
 | src/modules/fuhrpark/repository.js | 1063 | 3 Wochen | HU/AU-Termin vereinbart — TÜV läuft in 3 Wochen ab |
-| src/modules/material/components/MaterialVerfolgung.jsx | 555 | 7 Tage | Aus dem Lager auf eine Baustelle ausgegeben und noch nicht zurück. „Überfällig“ = Einsatz laut Plan vorbei ODE |
+| src/modules/material/components/MaterialVerfolgung.jsx | 607 | 7 Tage | Aus dem Lager auf eine Baustelle ausgegeben und noch nicht zurück. „Überfällig“ = Einsatz laut Plan vorbei ODE |
 
 ## Annexe, sans verdict : les textes qui promettent « automatisch »
 
 | fichier | ligne | texte |
 |---|---|---|
-| src/components/OfflineLeiste.jsx | 86 | ${offen} ${offen === 1 ? tt("Änderung wartet") : tt("Änderungen warten")} — ${tt("nichts geht verloren, sie we |
+| src/components/OfflineLeiste.jsx | 108 | ${offen} ${offen === 1 ? tt("Änderung wartet") : tt("Änderungen warten")} — ${tt("nichts geht verloren, sie we |
 | src/i18n.js | 36 | Alles beginnt bei der Baustelle — je Baustelle laufen ⬇ Einnahmen und ⬆ Ausgaben (Stundenlohn der Beteiligten  |
 | src/i18n.js | 47 | Ausbildung, PSA/Kleidung, Verpflegung, Fahrzeug (Leasing/Versicherung/Steuer), … als Pauschale. Umlage automat |
 | src/i18n.js | 48 | Automatisch formuliert aus den Zahlen — kopieren, drucken oder an die Chefin senden. |
@@ -84,56 +84,56 @@ déclencheur manquant.
 | src/i18n.js | 2114 | Lohn (automatisch) |
 | src/i18n.js | 2218 | Automatisch |
 | src/i18n.js | 2291 | Leert alle operativen Tabellen, Protokolle, Verläufe und Benachrichtigungen. Einsatzplanung, Stammdaten, Einst |
-| src/legacy/App.jsx | 1530 | Lohn (automatisch) |
-| src/legacy/App.jsx | 2360 | 🎂 Heute hat ${m.name} Geburtstag (${age}) — die App gratuliert automatisch in seiner Sprache. |
-| src/legacy/App.jsx | 2403 | Automatisch geprüft: Plan gesendet · von allen bestätigt · LN & RE vollständig. Manuell: abgerechnet. |
-| src/legacy/App.jsx | 4722 | Automatisch |
-| src/legacy/App.jsx | 5692 | Strecke(n) nicht automatisch ermittelbar — Baustellen-Adresse prüfen oder km manuell eintragen (Automatik benö |
-| src/legacy/App.jsx | 5868 | Wochen älter als 8 Wochen — automatisch archiviert, vollständig konsultierbar, nichts geht verloren |
-| src/legacy/App.jsx | 6309 | Bestätigte Krankmeldungen und genehmigte Urlaube fließen automatisch in die Planung ein: Abwesende werden bei  |
-| src/legacy/App.jsx | 6949 | Upload durch den Sakra der Schicht (ohne Sakra: das ganze Team). „Geprüft“ setzt automatisch den LN-Haken des  |
-| src/legacy/App.jsx | 7690 | Automatisch |
-| src/legacy/App.jsx | 8947 | Alles beginnt bei der Baustelle — je Baustelle laufen ⬇ Einnahmen und ⬆ Ausgaben (Stundenlohn der Beteiligten  |
-| src/legacy/App.jsx | 9035 | 1 · Automatisch: |
-| src/legacy/App.jsx | 9119 | Vorjahresdaten erscheinen automatisch, wenn das Register 2025-Rechnungen enthält. |
-| src/legacy/App.jsx | 9135 | Selbstkosten €/h = (Lohn + Kraftstoff + Pauschalen + Ausgaben) ÷ Stunden — automatisch. Ziel = Selbstkosten +  |
-| src/legacy/App.jsx | 9154 | Automatisch formuliert aus den Zahlen — kopieren, drucken oder an die Chefin senden. |
-| src/legacy/App.jsx | 9164 | Nur eine Hilfe, keine Ansicht: Diese Datenbank zeigt nichts von selbst an. Sie antwortet ausschließlich, wenn  |
-| src/legacy/App.jsx | 9168 | Die Beträge werden dann nicht mehr automatisch geliefert. |
-| src/legacy/App.jsx | 9172 | Ausbildung, PSA/Kleidung, Verpflegung, Fahrzeug (Leasing/Versicherung/Steuer), … als Pauschale. Umlage automat |
-| src/legacy/App.jsx | 10040 | Sehtest, Tauglichkeit, ärztliche Atteste / Krankenhaus-Zertifikate, Schulungen … Mit Ablaufdatum pflegen — 30  |
-| src/legacy/App.jsx | 10594 | Ist-Zeit gespeichert (automatisch bestätigt) |
-| src/legacy/App.jsx | 10972 | Der LN gilt für alle deine Einsatztage auf dieser Baustelle im Zeitraum. Nach Prüfung durch das LN-Management  |
-| src/legacy/App.jsx | 11437 | Mit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt. |
-| src/legacy/App.jsx | 11630 | Geht direkt an die Disposition. Nach Bestätigung wirst du im Plan automatisch als abwesend geführt. Die AU kan |
-| src/lib/backup.js | 415 | Keine automatische Sicherung vorhanden — weder von einer Zurücksetzung noch vom Werksreset. |
+| src/legacy/App.jsx | 1539 | Lohn (automatisch) |
+| src/legacy/App.jsx | 2530 | 🎂 Heute hat ${m.name} Geburtstag (${age}) — die App gratuliert automatisch in seiner Sprache. |
+| src/legacy/App.jsx | 2573 | Automatisch geprüft: Plan gesendet · von allen bestätigt · LN & RE vollständig. Manuell: abgerechnet. |
+| src/legacy/App.jsx | 5007 | Automatisch |
+| src/legacy/App.jsx | 5977 | Strecke(n) nicht automatisch ermittelbar — Baustellen-Adresse prüfen oder km manuell eintragen (Automatik benö |
+| src/legacy/App.jsx | 6153 | Wochen älter als 8 Wochen — automatisch archiviert, vollständig konsultierbar, nichts geht verloren |
+| src/legacy/App.jsx | 6658 | Bestätigte Krankmeldungen und genehmigte Urlaube fließen automatisch in die Planung ein: Abwesende werden bei  |
+| src/legacy/App.jsx | 7345 | Upload durch den Sakra der Schicht (ohne Sakra: das ganze Team). „Geprüft“ setzt automatisch den LN-Haken des  |
+| src/legacy/App.jsx | 8086 | Automatisch |
+| src/legacy/App.jsx | 9343 | Alles beginnt bei der Baustelle — je Baustelle laufen ⬇ Einnahmen und ⬆ Ausgaben (Stundenlohn der Beteiligten  |
+| src/legacy/App.jsx | 9431 | 1 · Automatisch: |
+| src/legacy/App.jsx | 9515 | Vorjahresdaten erscheinen automatisch, wenn das Register 2025-Rechnungen enthält. |
+| src/legacy/App.jsx | 9531 | Selbstkosten €/h = (Lohn + Kraftstoff + Pauschalen + Ausgaben) ÷ Stunden — automatisch. Ziel = Selbstkosten +  |
+| src/legacy/App.jsx | 9550 | Automatisch formuliert aus den Zahlen — kopieren, drucken oder an die Chefin senden. |
+| src/legacy/App.jsx | 9560 | Nur eine Hilfe, keine Ansicht: Diese Datenbank zeigt nichts von selbst an. Sie antwortet ausschließlich, wenn  |
+| src/legacy/App.jsx | 9564 | Die Beträge werden dann nicht mehr automatisch geliefert. |
+| src/legacy/App.jsx | 9568 | Ausbildung, PSA/Kleidung, Verpflegung, Fahrzeug (Leasing/Versicherung/Steuer), … als Pauschale. Umlage automat |
+| src/legacy/App.jsx | 10460 | Sehtest, Tauglichkeit, ärztliche Atteste / Krankenhaus-Zertifikate, Schulungen … Mit Ablaufdatum pflegen — 30  |
+| src/legacy/App.jsx | 11058 | Ist-Zeit gespeichert (automatisch bestätigt) |
+| src/legacy/App.jsx | 11448 | Der LN gilt für alle deine Einsatztage auf dieser Baustelle im Zeitraum. Nach Prüfung durch das LN-Management  |
+| src/legacy/App.jsx | 11913 | Mit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt. |
+| src/legacy/App.jsx | 12106 | Geht direkt an die Disposition. Nach Bestätigung wirst du im Plan automatisch als abwesend geführt. Die AU kan |
+| src/lib/backup.js | 486 | Keine automatische Sicherung vorhanden — weder von einer Zurücksetzung noch vom Werksreset. |
 | src/lib/diagnose.js | 140 | prüfen und bewusst entfernen — nie automatisch löschen |
 | src/lib/export/brand.js | 58 | Josan-Bahnbetrieb · Einsatzplanung — automatisch erzeugt aus dem Josan-Cockpit |
-| src/modules/chat/components/MaChatSchichten.jsx | 93 | Du bist derzeit auf keinem Schicht eingeplant — sobald du im Plan stehst, öffnet sich hier automatisch der Cha |
-| src/modules/datencenter/components/DatencenterView.jsx | 105 | Alle Dokumente der App an einem Ort — automatisch nach Herkunft klassiert. Sortierung und Reihenfolge der Kate |
-| src/modules/datencenter/components/DatencenterView.jsx | 246 | Eine gelöschte Baustelle zieht ALLES mit — automatisch, in der ganzen App. Nur dieses Protokoll bleibt: wer, w |
+| src/modules/chat/components/MaChatSchichten.jsx | 119 | Du bist derzeit auf keinem Schicht eingeplant — sobald du im Plan stehst, öffnet sich hier automatisch der Cha |
+| src/modules/datencenter/components/DatencenterView.jsx | 166 | Alle Dokumente der App an einem Ort — automatisch nach Herkunft klassiert. Sortierung und Reihenfolge der Kate |
+| src/modules/datencenter/components/DatencenterView.jsx | 320 | Eine gelöschte Baustelle zieht ALLES mit — automatisch, in der ganzen App. Nur dieses Protokoll bleibt: wer, w |
 | src/modules/datencenter/components/DokumentPruefung.jsx | 195 | Nichts wird automatisch gelöscht. Zwei Einträge auf dieselbe Datei können zwei gewollte Zuordnungen sein — ent |
-| src/modules/diagnose/components/DiagnoseView.jsx | 136 | AUTOMATISCHE PRÜFUNGEN |
-| src/modules/diagnose/components/DiagnoseView.jsx | 141 | Technische Befunde lassen sich gefahrlos reparieren. Fachliche NIE automatisch — dahinter steht immer eine Ent |
-| src/modules/diagnose/components/DiagnoseView.jsx | 414 | Vorher wird automatisch ein Backup erstellt. |
-| src/modules/diagnose/components/DiagnoseView.jsx | 428 | Alle operativen Inhalte wurden zurückgesetzt. Das automatische Backup ist zur Wiederherstellung gespeichert. |
-| src/modules/diagnose/components/DiagnoseView.jsx | 459 | Vorher wird automatisch ein Backup erstellt. |
-| src/modules/diagnose/components/DiagnoseView.jsx | 498 | Vorher wird automatisch ein Backup erstellt. |
-| src/modules/diagnose/components/DiagnoseView.jsx | 777 | Leert alle operativen Tabellen, Protokolle, Verläufe und Benachrichtigungen. Einsatzplanung, Stammdaten, Einst |
-| src/modules/diagnose/components/DiagnoseView.jsx | 783 | Der Administrator kann alle operativen Inhalte löschen und den vorherigen Stand aus dem automatischen Backup w |
+| src/modules/diagnose/components/DiagnoseView.jsx | 138 | AUTOMATISCHE PRÜFUNGEN |
+| src/modules/diagnose/components/DiagnoseView.jsx | 143 | Technische Befunde lassen sich gefahrlos reparieren. Fachliche NIE automatisch — dahinter steht immer eine Ent |
+| src/modules/diagnose/components/DiagnoseView.jsx | 420 | Vorher wird automatisch ein Backup erstellt. |
+| src/modules/diagnose/components/DiagnoseView.jsx | 434 | Alle operativen Inhalte wurden zurückgesetzt. Das automatische Backup ist zur Wiederherstellung gespeichert. |
+| src/modules/diagnose/components/DiagnoseView.jsx | 488 | Vorher wird automatisch ein Backup erstellt. |
+| src/modules/diagnose/components/DiagnoseView.jsx | 527 | Vorher wird automatisch ein Backup erstellt. |
+| src/modules/diagnose/components/DiagnoseView.jsx | 811 | Leert alle operativen Tabellen, Protokolle, Verläufe und Benachrichtigungen. Einsatzplanung, Stammdaten, Einst |
+| src/modules/diagnose/components/DiagnoseView.jsx | 817 | Der Administrator kann alle operativen Inhalte löschen und den vorherigen Stand aus dem automatischen Backup w |
 | src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx | 321 | Diese Angaben können nicht gleichzeitig stimmen — bitte prüfen. Nichts wird automatisch korrigiert. |
 | src/modules/durchfuehrung/components/PraesenzKontrolle.jsx | 170 | Der Plan ist NICHT automatisch die Realität — hier steht, wer wirklich da war, wer ersetzt hat, und die echten |
-| src/modules/einsatzsteuerung/logic.js | 4299 | Probleme automatisch lösen |
-| src/modules/einsatzsteuerung/logic.js | 4300 | Automatisch anwenden |
-| src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx | 235 | niemand aus dieser Fahrt ist noch für diese Baustelle eingeplant. Fahrt prüfen — automatisch entfernt wird nic |
+| src/modules/einsatzsteuerung/logic.js | 4326 | Probleme automatisch lösen |
+| src/modules/einsatzsteuerung/logic.js | 4327 | Automatisch anwenden |
+| src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx | 274 | niemand aus dieser Fahrt ist noch für diese Baustelle eingeplant. Fahrt prüfen — automatisch entfernt wird nic |
 | src/modules/fuhrpark/components/FuhrparkBereich.jsx | 278 | Vorschläge aus den eigenen Zahlen des Fuhrparks — entschieden wird hier, nicht automatisch. |
-| src/modules/kraftstoff/components/LeitstandAnfragen.jsx | 118 | Die Anfrage ist gegenstandslos geworden und braucht eine Entscheidung — sie wird nicht automatisch entfernt. |
-| src/modules/kraftstoff/components/LeitstandAnfragen.jsx | 272 | die Fahrt findet nicht statt. Entscheiden: ablehnen oder trotzdem freigeben — automatisch entfernt wird nichts |
-| src/modules/kraftstoff/components/LeitstandBelege.jsx | 149 | Der OCR-Wert ist nur ein Vorschlag — er wird nie automatisch übernommen. Liegt der geprüfte Betrag unter dem g |
-| src/modules/kraftstoff/components/LeitstandBelege.jsx | 219 | Keine Erinnerung mehr — der Beleg wird nicht weiter verfolgt. Ein Verlust erzeugt KEINE automatische Schuld. |
-| src/modules/kraftstoff/components/LeitstandBelege.jsx | 314 | Aus dem km-Stand, den der Mitarbeiter beim Tanken einträgt. Zwischen zwei Volltankungen: gefahrene Kilometer g |
-| src/modules/kraftstoff/components/LeitstandBelege.jsx | 395 | Negativer Saldo = offene Tankbeleg-Differenzen. Zwei Wege zurück auf 0: die freigeschaltete Aufrechnung zieht  |
-| src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx | 57 | Automatisch aus dem Einsatzplan erkannt: Kraftstoff wurde ausgezahlt, aber die Schicht ist storniert / Ausfall |
+| src/modules/kraftstoff/components/LeitstandAnfragen.jsx | 156 | Die Anfrage ist gegenstandslos geworden und braucht eine Entscheidung — sie wird nicht automatisch entfernt. |
+| src/modules/kraftstoff/components/LeitstandAnfragen.jsx | 363 | die Fahrt findet nicht statt. Entscheiden: ablehnen oder trotzdem freigeben — automatisch entfernt wird nichts |
+| src/modules/kraftstoff/components/LeitstandBelege.jsx | 156 | Der OCR-Wert ist nur ein Vorschlag — er wird nie automatisch übernommen. Liegt der geprüfte Betrag unter dem g |
+| src/modules/kraftstoff/components/LeitstandBelege.jsx | 236 | Keine Erinnerung mehr — der Beleg wird nicht weiter verfolgt. Ein Verlust erzeugt KEINE automatische Schuld. |
+| src/modules/kraftstoff/components/LeitstandBelege.jsx | 382 | Aus dem km-Stand, den der Mitarbeiter beim Tanken einträgt. Zwischen zwei Volltankungen: gefahrene Kilometer g |
+| src/modules/kraftstoff/components/LeitstandBelege.jsx | 463 | Negativer Saldo = offene Tankbeleg-Differenzen. Zwei Wege zurück auf 0: die freigeschaltete Aufrechnung zieht  |
+| src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx | 63 | Automatisch aus dem Einsatzplan erkannt: Kraftstoff wurde ausgezahlt, aber die Schicht ist storniert / Ausfall |
 | src/modules/kraftstoff/components/LeitstandZuordnung.jsx | 22 | automatisch (Schicht) |
 | src/modules/kraftstoff/components/LeitstandZuordnung.jsx | 73 | Automatisch übernommen (Schicht-Baustelle) |
 | src/modules/kraftstoff/components/LeitstandZuordnung.jsx | 83 | Automatisch übernommen (Schicht-Baustelle) |
@@ -158,19 +158,20 @@ déclencheur manquant.
 | src/modules/lohn/nachweis.js | 601 | automatisch |
 | src/modules/lohn/nachweis.js | 606 | automatisch (Kette) |
 | src/modules/material/bestandslage.js | 294 | Wert des betroffenen Materials — falls dafür schon eine Kostenposition erfasst wurde, muss sie geprüft werden. |
-| src/modules/material/components/MaterialVerfolgung.jsx | 94 | System (automatisch) |
-| src/modules/material/components/MaterialVerfolgung.jsx | 95 | Übergabe seit 14 Tagen nicht bestätigt — automatisch zurück ins Lager |
-| src/modules/material/repository.js | 858 | ATWS-Anlage (automatisches Warnsystem) |
+| src/modules/material/components/MaterialVerfolgung.jsx | 119 | System (automatisch) |
+| src/modules/material/components/MaterialVerfolgung.jsx | 120 | Übergabe seit 14 Tagen nicht bestätigt — automatisch zurück ins Lager |
+| src/modules/material/repository.js | 1039 | ATWS-Anlage (automatisches Warnsystem) |
 | src/modules/projekte/components/ProjekteBereich.jsx | 342 | Nummern im Plan OHNE Projekt — übernehmen legt das Projekt an (nichts geschieht automatisch): |
 | src/modules/projekte/components/ProjekteBereich.jsx | 513 | Passende Baustellen dieses Kunden — übernehmen ordnet ihre Nummern und Namen dem Projekt zu (nichts geschieht  |
 | src/modules/projekte/components/ProjekteBereich.jsx | 587 | Editierbar — das Plan-Ist steht als Vorschlag im Feld; leer = automatisch |
 | src/modules/projekte/export.js | 44 | Automatisch erkannt und von Hand geprüft — Josan Cockpit dokumentiert Menge, Zeitraum und Nachweis lückenlos. |
-| src/modules/statistik/components/StatistikBereich.jsx | 397 | Auch automatisch gelesen bleibt der Leistungszeitraum ein VORSCHLAG: übernehmen oder ändern. Betrag + A-Nummer |
+| src/modules/statistik/components/StatistikBereich.jsx | 511 | Der automatische Vorschlag gilt wieder — der Erlös verteilt sich neu. |
+| src/modules/statistik/components/StatistikBereich.jsx | 532 | Auch automatisch gelesen bleibt der Leistungszeitraum ein VORSCHLAG: übernehmen oder ändern. Betrag + A-Nummer |
 | src/modules/todo/components/TodoEcke.jsx | 469 | Automatisch aus Anomalien erkannt (LN · Belege · Dokumente · Bestätigungen). Übernehmen, um sie im Kalender zu |
 | src/modules/unterkunft/components/UnterkunftHaeuser.jsx | 103 | Entfernung Unterkunft → Baustelle automatisch berechnen (OpenStreetMap-Route) |
 | src/modules/unterkunft/components/UnterkunftHaeuser.jsx | 263 | Adresse, Baustelle, Entfernung, Plätze, Kosten, Vertragszeitraum — wer wann dort schläft (Perioden frei einste |
-| src/modules/unterkunft/components/UnterkunftHaeuser.jsx | 391 | Entfernung zur Baustelle automatisch berechnen |
-| src/modules/unterkunft/components/UnterkunftHaeuser.jsx | 400 | Status setzen — Voll wird auch automatisch erkannt |
-| src/modules/verwaltung/components/VerwaltungBereich.jsx | 783 | Wird beim Mitarbeiter angezeigt. Anspruch-Standard: Vollzeit 24 · Teilzeit 12 Tage (aus dem Vertrag, von Hand  |
-| src/modules/verwaltung/components/VerwaltungBereich.jsx | 1009 | Diese Kosten fließen automatisch in die Statistik (Statistiker) — pro Baustelle oder pauschal verteilt. Leasin |
-| src/modules/verwaltung/repository.js | 914 | Restanspruch des Vorjahres verfällt am 30.03 (automatisch) |
+| src/modules/unterkunft/components/UnterkunftHaeuser.jsx | 435 | Entfernung zur Baustelle automatisch berechnen |
+| src/modules/unterkunft/components/UnterkunftHaeuser.jsx | 444 | Status setzen — Voll wird auch automatisch erkannt |
+| src/modules/verwaltung/components/VerwaltungBereich.jsx | 888 | Wird beim Mitarbeiter angezeigt. Anspruch-Standard: Vollzeit 24 · Teilzeit 12 Tage (aus dem Vertrag, von Hand  |
+| src/modules/verwaltung/components/VerwaltungBereich.jsx | 1147 | Diese Kosten fließen automatisch in die Statistik (Statistiker) — pro Baustelle oder pauschal verteilt. Leasin |
+| src/modules/verwaltung/repository.js | 1211 | Restanspruch des Vorjahres verfällt am 30.03 (automatisch) |

@@ -30,6 +30,7 @@
 //  chip sur fond transparent herite du fond de sa ligne.
 // ============================================================
 import { assurerAdministrator, naviZu, aufDerMaison, matriceSurEcran, HANDY, ARBEITSPLATZ } from "./_a9-navi.mjs";
+import { feuerUrteil } from "./_a9-feuer.mjs";
 
 const OPPOSES = /(durchgef|nicht durchgef)/i;
 
@@ -99,12 +100,19 @@ export const probe = {
     const d = await page.evaluate(MESURE_FEUX);
     o.mesure("r10_feux_arbeitsplatz", { chips: d.chips.slice(0, 20), corps: d.corps });
 
-    const porteurs = d.chips.filter((c) => c.glyphes.length > 0);
-    const glyphesDistincts = [...new Set(porteurs.flatMap((c) => c.glyphes))];
-    o.mesure("r10_glyphes_distincts", glyphesDistincts);
-    o.ok(porteurs.length === 0 || glyphesDistincts.length >= 2,
-      `les feux ne sont pas portes par la SEULE couleur : ${glyphesDistincts.length} glyphe(s) distinct(s) lu(s)`
-      + ` sur ${porteurs.length} chip(s) porteur(s) — ${JSON.stringify(glyphesDistincts)}`);
+    // K-1925 (04.09.2026) — L'ANCIENNE ASSERTION ETAIT INJUGEABLE. Elle
+    // exigeait « au moins DEUX glyphes distincts a l'ecran » : sur un sol
+    // qui ne porte qu'un statut, un seul chip est rendu, un seul glyphe
+    // peut etre lu, et elle tombait quoi que fasse l'application (c'est
+    // exactement ce qui s'est produit a la ronde 8 : « 1 glyphe(s) sur 1
+    // chip(s) porteur(s) — ["○"] » = NON). La loi dit autre chose : DEUX
+    // STATUTS DIFFERENTS NE PARTAGENT PAS LE MEME GLYPHE. Le jugement est
+    // donc rendu par famille de statut, et il rend SANS MESURE — jamais
+    // un rouge contre l'app — quand le sol ne porte qu'une famille.
+    const uf = feuerUrteil(d.chips, { familienMindestens: 2 });
+    o.mesure("r10_feux_urteil", { zustand: uf.zustand, familien: uf.familien,
+      kollisionen: uf.kollisionen, stumme: uf.stumme });
+    o.ok(uf.ok, uf.phrase);
 
     const maigres = d.chips.filter((c) => c.texte && c.kontrast !== null && c.kontrast < 4.5);
     o.mesure("r10_chips_sous_le_seuil", maigres.slice(0, 10));

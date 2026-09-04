@@ -2568,7 +2568,7 @@ function Cockpit({data,antraege,msgs,goto,qualis,drole,waState,fin,fuelwk,abschl
       const sent=withE.length>0&&withE.every(n=>(waState||{})[wKey(week.tag,n)]);
       const ok={gesendet:sent,bestaetigt:withE.length>0&&confN===withE.length,ln:S.oLN===0,re:S.oRE===0};
       const ab=!!(abschluss&&abschluss[week.tag]&&abschluss[week.tag].abgerechnet);
-      const Chip=({on,l})=><span className="wchip" style={on?{background:"#E9F3EA",color:C.green}:{background:C.amberSoft,color:C.amber}}>{on?"✓":"·"} {l}</span>;
+      const Chip=({on,l})=><span className={"wchip "+(on?"green":"amber")}>{on?"✓":"·"} {l}</span>; /* 04.09 (07 h), K-1923 : plus d encre en ligne — le theme sombre a son jeton */
       return(<Sec n="✔" t={`WOCHEN-ABSCHLUSS · ${week.tag}`}
         sub="Automatisch geprüft: Plan gesendet · von allen bestätigt · LN & RE vollständig. Manuell: abgerechnet.">
         <div className="drow"><Chip on={ok.gesendet} l="Plan gesendet"/><Chip on={ok.bestaetigt} l="alle bestätigt"/>

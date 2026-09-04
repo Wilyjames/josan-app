@@ -1,0 +1,395 @@
+{
+  "joue_le": "2026-09-04T03:46:53.091Z",
+  "rapport": "M8-RONDE8-RAPPORT.json",
+  "aufruf": "--serveur --url http://localhost:4192 --profil C:/Users/wilfr/JosanV10/couloirs/profil-M8ronde8 --filtre m8-",
+  "base": "http://localhost:4192",
+  "mode": "LOKAL",
+  "geplant": 3,
+  "sondes": [
+    {
+      "nom": "m8-k0345-schicht-lebenszyklus",
+      "origine": "K-1678/K-0345 (R08) — le cycle de vie d'une Schicht (posee/confirmee/vecue/comptee) est lisible a l'ecran, pas seulement au code",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil arrive connecte"
+        },
+        {
+          "ok": true,
+          "phrase": "le role master/Administrator est actif"
+        },
+        {
+          "ok": true,
+          "phrase": "le magasin MEM/DEMO est actif — aucune ecriture reseau vers la production n'est possible pendant cette sonde"
+        },
+        {
+          "ok": true,
+          "phrase": "l'ecran « Wochenplan » se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "une carte de Kasten s'ouvre (« ⇥ MO–MI · DURCHGEHEND\nKaiserslautern Hbf\nERFOLG\n⚠\n×\n07:00-19 »)"
+        },
+        {
+          "ok": true,
+          "phrase": "le selecteur de STATUS du jour (l'etape « vecue ») se rend a l'ecran dans le Kasten ouvert"
+        },
+        {
+          "ok": true,
+          "phrase": "les etats du Wortlaut sont TOUS offerts par le selecteur reel (lu : [\"Erfolgreich\",\"Ausfallschicht bezahlt\",\"Ausfallschicht unbezahlt\",\"Storniert\",\"Problem\"], manquants : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "la transition vers « Storniert » se joue"
+        },
+        {
+          "ok": true,
+          "phrase": "LA SCHICHT RESTE AU PLAN apres « Storniert » — morte, pas effacee (K-0345 : le selecteur, donc le jour, existe toujours)"
+        },
+        {
+          "ok": true,
+          "phrase": "le statut affiche est bien « Storniert » (lu : « Storniert »)"
+        }
+      ],
+      "mesures": {
+        "k0345_demo": {
+          "ok": true
+        },
+        "k0345_navigation": {
+          "ok": true,
+          "aktiv": "Wochenplan",
+          "gewollt": "Wochenplan"
+        },
+        "k0345_ouverture": {
+          "ok": true,
+          "texte": "⇥ MO–MI · DURCHGEHEND\nKaiserslautern Hbf\nERFOLG\n⚠\n×\n07:00-19"
+        },
+        "k0345_selecteur_status": {
+          "present": true,
+          "valeur": "Erfolgreich",
+          "options": [
+            "Erfolgreich",
+            "Ausfallschicht bezahlt",
+            "Ausfallschicht unbezahlt",
+            "Storniert",
+            "Problem"
+          ]
+        },
+        "k0345_transition_storniert": {
+          "ok": true
+        },
+        "k0345_apres_storniert": {
+          "present": true,
+          "valeur": "Storniert"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    },
+    {
+      "nom": "m8-k0358-clause28-loeschbestaetigung",
+      "origine": "K-1678/K-0358 (R08) — clause 28 du Wortlaut : la croix d'une miniature Schicht ouvre TOUJOURS une confirmation avant de supprimer",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil arrive connecte"
+        },
+        {
+          "ok": true,
+          "phrase": "le role master/Administrator est actif"
+        },
+        {
+          "ok": true,
+          "phrase": "le magasin MEM/DEMO est actif — aucune ecriture reseau vers la production n'est possible pendant cette sonde"
+        },
+        {
+          "ok": true,
+          "phrase": "l'ecran « Wochenplan » se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "au moins une croix de suppression (.wm-del) se rend sur la mosaique (lu : 8)"
+        },
+        {
+          "ok": true,
+          "phrase": "UNE APPARITION REELLE — cliquer la croix ouvre bien la boite <Bestaetigen> (jamais confirm() natif) : titre lu « Diese Schicht wirklich löschen? »"
+        },
+        {
+          "ok": true,
+          "phrase": "le bouton « Abbrechen » se trouve et se clique"
+        },
+        {
+          "ok": true,
+          "phrase": "la boite se ferme apres Abbrechen"
+        },
+        {
+          "ok": true,
+          "phrase": "RIEN N'A CHANGE apres Abbrechen — meme nombre de croix (8/8), meme libelle de la premiere carte (« ×» vs « × »)"
+        },
+        {
+          "ok": true,
+          "phrase": "la meme boite reapparait au second clic sur la croix"
+        },
+        {
+          "ok": true,
+          "phrase": "le bouton « OK, löschen » se trouve, n'est pas desactive, et se clique"
+        },
+        {
+          "ok": true,
+          "phrase": "la boite se ferme apres OK"
+        },
+        {
+          "ok": true,
+          "phrase": "LA SUPPRESSION S'EST PRODUITE apres OK — la carte visee (« × ») n'est plus listee a l'identique parmi les croix restantes (7 contre 8 avant)"
+        }
+      ],
+      "mesures": {
+        "k0358_demo": {
+          "ok": true
+        },
+        "k0358_navigation": {
+          "ok": true,
+          "aktiv": "Wochenplan",
+          "gewollt": "Wochenplan"
+        },
+        "k0358_croix_candidates": {
+          "total": 8,
+          "candidates": [
+            {
+              "i": 0,
+              "texte": "×"
+            },
+            {
+              "i": 1,
+              "texte": "×"
+            },
+            {
+              "i": 2,
+              "texte": "×"
+            },
+            {
+              "i": 3,
+              "texte": "×"
+            },
+            {
+              "i": 4,
+              "texte": "×"
+            },
+            {
+              "i": 5,
+              "texte": "×"
+            },
+            {
+              "i": 6,
+              "texte": "×"
+            },
+            {
+              "i": 7,
+              "texte": "×"
+            }
+          ]
+        },
+        "k0358_boite_premier_clic": {
+          "present": true,
+          "titre": "Diese Schicht wirklich löschen?",
+          "texte": "Montag · Kaiserslautern Hbf · 07:00-19:00"
+        },
+        "k0358_apres_abbrechen": {
+          "total": 8,
+          "candidates": [
+            {
+              "i": 0,
+              "texte": "×"
+            },
+            {
+              "i": 1,
+              "texte": "×"
+            },
+            {
+              "i": 2,
+              "texte": "×"
+            },
+            {
+              "i": 3,
+              "texte": "×"
+            },
+            {
+              "i": 4,
+              "texte": "×"
+            },
+            {
+              "i": 5,
+              "texte": "×"
+            },
+            {
+              "i": 6,
+              "texte": "×"
+            },
+            {
+              "i": 7,
+              "texte": "×"
+            }
+          ]
+        },
+        "k0358_apres_ok": {
+          "total": 7,
+          "candidates": [
+            {
+              "i": 0,
+              "texte": "×"
+            },
+            {
+              "i": 1,
+              "texte": "×"
+            },
+            {
+              "i": 2,
+              "texte": "×"
+            },
+            {
+              "i": 3,
+              "texte": "×"
+            },
+            {
+              "i": 4,
+              "texte": "×"
+            },
+            {
+              "i": 5,
+              "texte": "×"
+            },
+            {
+              "i": 6,
+              "texte": "×"
+            }
+          ]
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    },
+    {
+      "nom": "m8-k1541-n429-stammdaten-verwaltung",
+      "origine": "K-1541 (R01) — n°429, part d'ecran : role verwaltung, ajout Mitarbeiter, survit au reload",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil arrive connecte"
+        },
+        {
+          "ok": true,
+          "phrase": "le role « Verwaltung » se choisit"
+        },
+        {
+          "ok": true,
+          "phrase": "le magasin MEM/DEMO est actif AVANT tout geste d'ecriture — aucune ecriture reseau vers la production n'est possible pendant cette sonde"
+        },
+        {
+          "ok": true,
+          "phrase": "l'ecran « Stammdaten » se rend sous le role Verwaltung"
+        },
+        {
+          "ok": false,
+          "phrase": "la table MITARBEITER se lit avant tout geste"
+        }
+      ],
+      "mesures": {
+        "k1541_droles_offerts": [
+          "Administrator",
+          "Statistiker",
+          "Materialwirtschaft",
+          "LN-Management",
+          "Fuhrpark",
+          "Kraftstoff",
+          "Lohnbuchhaltung",
+          "Geschäftsführung",
+          "Teamleiter",
+          "Einsatzleitung",
+          "Unterkunft",
+          "Fahrgemeinschaft",
+          "Projektmanager",
+          "Verwaltung"
+        ],
+        "k1541_demo": {
+          "ok": true,
+          "banniere": true
+        },
+        "k1541_navigation": {
+          "ok": true,
+          "aktiv": "Stammdaten",
+          "gewollt": "Stammdaten"
+        },
+        "k1541_noms_avant": null
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "ROUGE",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-M8ronde8",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 0,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": false,
+    "cle": null,
+    "echeance": null,
+    "perime": false,
+    "relevable": false,
+    "motif": "aucune cle sb-<ref>-auth-token portant un access_token non vide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": true,
+    "code": "ja",
+    "grund": "couloir « M8ronde8 » sans session copiee, formulaire de connexion tenu, coffre pose : la session naitra DANS cette fenetre, avec sa propre famille de refresh token — le maitre de Wilfrid n'est pas touche (K-1715 §2)",
+    "karte": "carte de couloir « M8ronde8 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-04T03:36:57.203Z (session copiee : non)",
+    "versucht": true,
+    "geste": "angemeldet",
+    "ergebnis": {
+      "lebt": true,
+      "zustand": "angemeldet",
+      "grund": "la barre laterale est rendue apres le collage",
+      "sekunden": 18.6
+    }
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 7,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 3,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 56,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

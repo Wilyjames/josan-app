@@ -1,16 +1,38 @@
-# V10 · DIGEST (généré le 2026-09-04 05:33)
+# V10 · DIGEST (généré le 2026-09-04 06:21)
 
 L'état du chantier en une page, calculé, jamais tenu à la main.
 
 ÉTAT DES ORGANES : complétude VERTE (gardes G1/G4/G6/G7) · Porte
-ROUGE (CONTROLE, 2026-09-04 00:25) · Œil VERT · SCHIRM OHNE MESSUNG (LOKAL).
+ROUGE (CONTROLE, 2026-09-04 00:25) · Œil VERT · SCHIRM ROUGE (LOKAL).
 
 DOSSIERS : 26/26 rédigés.
 
 PRÉ-PHASE CORRECTIONS : 21 lignes ouvertes héritées de la v6
-(détail : VORPHASE.md), plus l'ADOPTION du worker 88 : 1 fichiers
+(détail : VORPHASE.md), plus l'ADOPTION du worker 88 : 23 fichiers
 modifiés non commités dans l'arbre :
-  docs/AUTOPILOT/V10/BAUJOURNAL.md
+  docs/AUTOPILOT/V10/MIGRATIONS-REFERENZ.json
+  docs/AUTOPILOT/V10/MIGRATIONS-WACHE-LETZTER-LAUF.json
+  docs/AUTOPILOT/V10/MOBIL-LETZTER-LAUF.json
+  docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json
+  docs/AUTOPILOT/V10/REGISTER/KONSTATE.jsonl
+  docs/AUTOPILOT/V10/SCHIRM-LETZTER-LAUF.json
+  docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md
+  docs/AUTOPILOT/V10/v10-r01-a5-taux-point.jpeg
+  scripts/v10/moteur/ronde.mjs
+  scripts/v10/schirm/proben/_a9-navi.mjs
+  scripts/v10/schirm/proben/a9-r10-durchfuehrung-oeil.schirm.mjs
+  scripts/v10/schirm/proben/anmeldeschirm-oeil-matrix.schirm.mjs
+  scripts/v10/schirm/proben/lohn-ecran-oeil.schirm.mjs
+  scripts/v10/schirm/schirm.mjs
+  scripts/v10/schirm/verdikt.mjs
+  src/__tests__/agenten-fix-instrument-k1755-k1758-2026-09-03.test.js
+  scripts/v10/schirm/proben/_a9-daumen.mjs
+  scripts/v10/schirm/proben/_a9-feuer.mjs
+  scripts/v10/schirm/proben/m8-k0345-schicht-lebenszyklus.schirm.mjs
+  scripts/v10/schirm/proben/m8-k0358-clause28-loeschbestaetigung.schirm.mjs
+  scripts/v10/schirm/proben/m8-k1541-n429-stammdaten-verwaltung.schirm.mjs
+  src/__tests__/agenten-fix-instrument-k1925-k1928-2026-09-04.test.js
+  src/__tests__/agenten-fix-instrument-k1928-daumen-ohne-ziel.test.js
 
 FICHIERS DE WILFRID, jamais touchés par le chantier : .claude/launch.json,
 package.json, package-lock.json, capacitor.config.json, la Stellungnahme.

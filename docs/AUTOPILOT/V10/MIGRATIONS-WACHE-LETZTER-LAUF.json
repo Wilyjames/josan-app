@@ -1,13 +1,11 @@
 {
-  "joue_le": "2026-09-04T02:54:03.452Z",
-  "verdikt": "ROT",
-  "gruende": [
-    "1 migration(s) du depot JAMAIS appliquee(s) en base : 20260904120000"
-  ],
+  "joue_le": "2026-09-04T05:02:49.346Z",
+  "verdikt": "GRUEN",
+  "gruende": [],
   "migrationen_depot": 58,
-  "migrationen_basis": 57,
+  "migrationen_basis": 58,
   "dateien_missgestaltet": [],
-  "abdruck": "e1334423811b0fb8b7cb1d3cf8212f6fc14ba7626b1f15336733c9329544e085",
+  "abdruck": "ada345c6bf6541f4b4f8203728564aaea4cca3f7b33d09adfa3cd67b62026802",
   "grants": 552,
   "rls": 74,
   "policies": 128

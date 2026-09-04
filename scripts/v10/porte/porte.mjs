@@ -296,6 +296,12 @@ const OHNE_GIT = "git n'a pas repondu : impossible de dire si l'arbre a bouge �
 //  reprise de P2 passe la borne de 30 min de la ronde.
 // ============================================================
 const ZEITBUDGET_MIN = 20;
+// 04.09.2026 (07 h), K-1942 — LE BUDGET SUIT LA MARCHE. P5 et P7 jouent desormais 59 sondes
+// (les a9-* de la ronde 3, les m8-* de la ronde 8) : le lauf de 04:26Z a ete abattu a 1202 s alors
+// qu il mesurait encore, sept sondes debout, et la Porte ne pouvait plus fermer quel que soit
+// l etat du code. Decision (session, sur la question posee par le couloir Porte) : un budget PAR
+// marche — les marches d ecran ont le leur, les autres gardent les 20 min.
+const SCHIRM_BUDGET_MIN = 50;
 
 /** Les enfants d'un shell abattu par le budget. `spawnSync` termine cmd.exe,
  *  pas ce que cmd.exe avait lance ; les orphelins gardent le pid de leur
@@ -499,7 +505,7 @@ function etape(nom, commande, args, options = {}, zusatzSignatur = null) {
   rapport.etapes.push({ nom, ok, exit: r.status, duree_s: duree, queue: queue.slice(0, 6000),
     ...(rote.bancs.length ? { rote_bancs: rote.bancs.slice(0, 20),
       ...(rote.mit.length ? { rote_bancs_mit_prozess: rote.mit.slice(0, 20) } : {}) } : {}),
-    ...(ueberzogen ? { zeit_ueberzogen: true, budget_min: ZEITBUDGET_MIN, coupure, waisen } : {}),
+    ...(ueberzogen ? { zeit_ueberzogen: true, budget_min: Math.round(lauf.timeout / 60000), coupure, waisen } : {}),
     ...(bilanz ? { bilanz } : {}),
     ...(offeneBeweise === null ? {} : { erwartete_fehler: offeneBeweise,
       erwartete_fehler_hinweis: "preuves d'agents encore ouvertes (`it.fails`) — comptees a part par vitest, JAMAIS des rouges : le verdict est le code de sortie" }),
@@ -511,7 +517,7 @@ function etape(nom, commande, args, options = {}, zusatzSignatur = null) {
   if (offeneBeweise !== null)
     console.log(`     ↳ dont ${offeneBeweise} preuve(s) d'agent encore ouverte(s) (« expected fail ») — pas un rouge : 7 le 03.09 au matin, 11 apres la nuit, 98 a 00:46Z, 469 le 02.09`);
   console.log(ok ? `vert (${duree}s)`
-    : ueberzogen ? `SANS REPONSE apres ${duree}s — marche coupee (${coupure}, budget de ${ZEITBUDGET_MIN} min), abattue (${waisen}) : ROUGE`
+    : ueberzogen ? `SANS REPONSE apres ${duree}s — marche coupee (${coupure}, budget de ${Math.round(lauf.timeout / 60000)} min), abattue (${waisen}) : ROUGE`
       : `ROUGE (exit ${r.status}, ${duree}s)`);
   if (!ok) {
     rapport.verdict = "ROUGE";
@@ -656,7 +662,7 @@ if (DEPLOY && !existsSync(PROFIL_V10)) {
 // ============================================================
 const SCHIRM_P5 = "SCHIRM-PORTE-P5.json";
 const SCHIRM_P7 = "SCHIRM-PORTE-P7.json";
-const mitSchirmRapport = (nom) => ({ env: { ...process.env, JOSAN_V10_SCHIRM_RAPPORT: nom } });
+const mitSchirmRapport = (nom) => ({ env: { ...process.env, JOSAN_V10_SCHIRM_RAPPORT: nom }, timeout: SCHIRM_BUDGET_MIN * 60000 });
 
 function schirmBefund(marche, fichier, modeErwartet) {
   let r;
@@ -672,6 +678,16 @@ function schirmBefund(marche, fichier, modeErwartet) {
       + ` — appel releve : « ${r.aufruf || "inconnu"} », joue le ${r.joue_le || "?"}. Ce rapport n'est PAS celui de cette marche.`;
     console.log(`     ↳ ${marche} : attribution REFUSEE — ${motif}`);
     rapport.schirm_befund = [...(rapport.schirm_befund || []), { marche, attribution: "REFUSEE", motif }];
+    return;
+  }
+  // 04.09.2026 (07 h), K-1943 — LA FRAICHEUR. Une marche abattue avant d ecrire son rapport laissait
+  // celui de la VEILLE en place, et la Porte l attribuait « SUR » a la marche du jour (le 04.09 a
+  // 04:26Z : un rapport de 19:01Z, neuf heures et demie plus tot, avec sa cause d hier). Un rapport
+  // anterieur au debut de CE lauf n est pas le sien.
+  if (r.joue_le && rapport.joue_le && String(r.joue_le) < String(rapport.joue_le)) {
+    const motif = `le rapport ${fichier} a ete joue le ${r.joue_le}, AVANT le debut de ce lauf (${rapport.joue_le}) : la marche ${marche} n a pas ecrit le sien (coupee ou abattue) — ce rapport est celui d un lauf precedent, il ne dit RIEN de celui-ci.`;
+    console.log(`     ↳ ${marche} : attribution REFUSEE (VERALTET) — ${motif}`);
+    rapport.schirm_befund = [...(rapport.schirm_befund || []), { marche, attribution: "VERALTET", motif, rapport: fichier, joue_le: r.joue_le }];
     return;
   }
   const saut = (r.sondes || []).filter((s) => s.verdict === "UEBERSPRUNGEN");

@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-09-04 05:30.
+Compile le 2026-09-04 07:02.
 
 ## Le compte
 
@@ -180,7 +180,7 @@ Modules de src/modules sans UNE citation du Wortlaut :
 | 158 | LE RÉGLAGE `ÜZ %` ET LA COLONNE `ÜZ` RESTENT — CE N'EST PAS DU | R1 | 0 | — |
 | 159 | LOHNART DATEV DES ZUSCHLÄGE — FIXES, SAISISSABLES, RANG PAR | R1 | 6 | R01 |
 | 160 | LE RÜCKGABE-RADAR TIENT LES DEUX PROMESSES DE SES ÉCRANS. | R11 | 10 | R11 |
-| 161 | LA GESCHÄFTSFÜHRUNG A VRAIMENT « VOLLER ZUGRIFF (WIE MASTER) ». | R6 | 6 | — |
+| 161 | LA GESCHÄFTSFÜHRUNG A VRAIMENT « VOLLER ZUGRIFF (WIE MASTER) ». | R6 | 7 | — |
 | 162 | LA MITARBEITER-ANSICHT REGARDE — ELLE N'AGIT JAMAIS AU NOM DU | R6 | 17 | R06 |
 | 163 | LA RELANCE NE SUIT PAS L'HOMME — ELLE SUIT LA DISPOSITION. | R11 | 10 | R11 |
 | 164 | DEUX NOMS POUR DEUX FAITS — LA TUILE REND LE NOM « RÜCKGABE- | R11 | 7 | — |

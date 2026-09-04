@@ -49,6 +49,7 @@
 //  de tableau y est l'état NORMAL.
 // ============================================================
 import { MESURE_ECRAN } from "./lohn-ecran-oeil.schirm.mjs";
+import { l2Urteil } from "./_a9-daumen.mjs";
 
 // Les deux tailles nommées par R23 · A9, point (1).
 const TAILLES = [
@@ -129,10 +130,12 @@ export const probe = {
         o.ok(m.L3.verdict, `écran d'entrée @ ${t.nom} — L3 : tout tableau plus large que son cadre défile dans un`
           + ` ancêtre à overflow-x (fautifs : ${JSON.stringify(m.L3.fautifs.slice(0, 5))})`);
         if (t.mobile) {
-          o.ok(m.L2.verdict, `écran d'entrée @ ${t.nom} — L2 : toute cible interactive fait ≥44px (loi du pouce,`
-            + ` ${m.L2.regel}) — ${m.L2.fautifs.length} fautif(s) jugé(s) sur ${m.L2.fautifs_roh_nb} brut(s),`
-            + ` ${(m.L2.hors_cible || []).length} hors cible (doigt traversant) ;`
-            + ` fautifs : ${JSON.stringify(m.L2.fautifs.slice(0, 6).map((f) => ({ t: f.texte, px: f.px, el: f.element_wh, c: f.classe })))}`);
+          // K-1928 : l'écran d'entrée porte au moins ses quatre cibles nommées
+          // (les deux champs, l'œil du mot de passe, le bouton d'entrée) — une
+          // mesure qui en compte moins n'a pas mesuré l'écran d'entrée.
+          const u2 = l2Urteil(m.L2, { erwartetMindestens: 4 });
+          o.mesure(`anmeldeschirm_${t.nom}_L2_urteil`, { zustand: u2.zustand, ziele: u2.ziele, grund: u2.grund });
+          o.ok(u2.ok, `écran d'entrée @ ${t.nom} — ${u2.phrase}`);
         }
 
         // ---- les QUATRE cibles nommées par la rubrique, une à une ----

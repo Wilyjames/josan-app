@@ -3914,6 +3914,14 @@ td.red,td.red b{color:${C.red}}
 .pf-korb summary{cursor:pointer;color:${C.slate};font-size:var(--fs-xs);font-weight:800}
 .kf-item.grau{border-left-color:${C.slate}}
 [data-theme=dark] .kf-item.grau{border-left-color:#5A6675}
+/* ---- 04.09.2026 (07 h), session — couloir A ronde 8 : K-1923 (theme sombre), K-1924/K-1926/K-1927 (loi du pouce, largeur) ---- */
+/* K-1923 : la palette C est unique pour les deux themes ; #8A5119 lit 2,49:1 et #3E7A4C 3,12:1 sur #1B222D. Jetons sombres, sur le modele de .bst-pill.orange (l.2045).
+   !important : le module Lohn pose AMBER_LESBAR en ligne (banc R01 A9 ②) — le jeton sombre doit gagner sur cette encre claire. */
+[data-theme=dark] .wchip.amber{background:#2E2213;color:#D9A05B!important}
+[data-theme=dark] .wchip.green{background:#1E3524;color:#8FD19E!important}
+[data-theme=dark] .kf-chip.orange{background:#2E2213;color:#D9A05B}
+/* K-1927 la croix du panneau de la cloche (26 px) ; K-1926 ✎ et × des Mitteilungen (41 / 25 px) ; K-1924 le « · » de la matrice Dokumente (32 px) : la HAUTEUR etait tenue par la loi globale, la LARGEUR non. */
+@media(max-width:820px){.nc-close{width:44px;height:44px}.bub-akt .linkbtn,.chat-anhang-chip .linkbtn{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}.btn-ghost.sm{min-width:44px}}
 .abw-fg-entschieden{display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 3px 0;}
 .kf-item.st-papierkorb .kf-item-t{text-decoration:line-through;text-decoration-thickness:1px}
 .kf-item.st-papierkorb .kf-chip{filter:grayscale(1)}

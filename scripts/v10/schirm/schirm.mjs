@@ -98,7 +98,7 @@ import { chromePfad, serveurLocal, sitzungAmSchirm, sitzungBefund, speicherSchlu
 import { anmeldenImFenster, coffreVorhanden } from "../oeil/anmeldung-im-fenster.mjs";
 // K-1761 §3 : le verdict d'un lauf qui n'a pas tout mesure — fonction pure,
 // donc JOUABLE par un banc (schirm.mjs, lui, ouvre Chrome a l'import).
-import { laufVerdikt } from "./verdikt.mjs";
+import { laufVerdikt, messungVerdikt, daumenVerdikt } from "./verdikt.mjs";
 // K-1883 : la resolution des captures est CELLE du pilote, jamais une
 // copie — voir le bloc « K-1883 » dans la boucle des sondes.
 import { bildPfad } from "../fahrer.mjs";
@@ -693,6 +693,32 @@ try {
       base: BASE,
       ok: (cond, phrase) => { ligne.assertions.push({ ok: !!cond, phrase }); if (!cond) ligne.verdict = "ROUGE"; },
       mesure: (nom, valeur) => { ligne.mesures[nom] = valeur; },
+      // ============================================================
+      //  04.09.2026 · K-1928 — LE TROISIEME ETAT D'UNE ASSERTION.
+      //  `ok` n'avait que deux issues : vrai (vert) ou faux (rouge). Une
+      //  assertion qui n'a trouve AUCUN objet a mesurer n'est ni l'un ni
+      //  l'autre : elle n'a rien vu. Rendue en `ok(true, ...)` elle
+      //  fabrique un vert sur du vide — c'est exactement ce que le lauf
+      //  de la ronde 8 a fait sur a9-r10 et a9-r19. Rendue en
+      //  `ok(false, ...)` elle accuse l'app d'un defaut que personne n'a
+      //  mesure — c'est le NON de K-1925 sur un seul chip porteur.
+      //  Le troisieme etat ne rougit pas et ne verdit pas : il tire la
+      //  sonde, puis le lauf, vers SANS MESURE (exit 2, K-1713).
+      // ============================================================
+      ohneMessung: (phrase) => {
+        ligne.assertions.push({ ok: null, ohne_messung: true, phrase });
+        if (ligne.verdict === "VERT") ligne.verdict = "OHNE MESSUNG";
+      },
+      /** L'ASSERTION QUI DIT D'ABORD COMBIEN D'OBJETS ELLE A EUS.
+       *  `objekte` : ce que la mesure a lu ; `mindestens` : ce qu'il en
+       *  faut pour conclure ; `erwartet` : ce que l'ecran en attendait
+       *  (facultatif, mais la phrase dit son absence au lieu de la taire). */
+      gemessen: ({ objekte = 0, mindestens = 1, urteil = true, phrase = "", was = "", erwartet = null } = {}) => {
+        const u = messungVerdikt({ objekte, mindestens, urteil, was: was || phrase, erwartet });
+        if (!u.gemessen) o.ohneMessung(`${phrase ? `${phrase} — ` : ""}${u.satz}`);
+        else o.ok(u.verdict === "OUI", phrase);
+        return u;
+      },
       attendre: (ms) => new Promise((r) => setTimeout(r, ms)),
     };
     try {
@@ -751,13 +777,52 @@ try {
       o.ok(false, `${ligne.console_erreurs.length} erreur(s) console qu'aucune declaration n'attendait`
         + ` — la premiere : ${String(ligne.console_erreurs[0]).slice(0, 200)}`);
     }
+    // ============================================================
+    //  04.09.2026 · K-1928 — LA GARDE DU CADRE SUR LA LOI DU POUCE.
+    //  Le cadre ne refait pas la mesure des sondes : il relit ce qu'elles
+    //  ont CONSIGNE (`o.mesure`) et refuse qu'un bloc L2 vert soit rendu
+    //  sur zero cible. Deux cas, deux traitements, parce que ce ne sont
+    //  pas les memes defauts :
+    //   · `ziele_nb` present et NUL  -> l'assertion n'a rien vu : SANS
+    //     MESURE, la sonde bascule, le lauf entier bascule (verdikt.mjs).
+    //   · `ziele_nb` ABSENT          -> l'instrument n'a pas compte ses
+    //     cibles. Le cadre ne peut pas trancher a sa place : il NOMME la
+    //     sonde et la mesure au rapport (`daumen_ohne_zaehlung`) pour que
+    //     le proprietaire de la sonde pose le compte, et il ne touche pas
+    //     au verdict — accuser en masse serait la faute symetrique.
+    // ============================================================
+    for (const [nom, valeur] of Object.entries(ligne.mesures)) {
+      const L2 = valeur && typeof valeur === "object" ? valeur.L2 : null;
+      if (!L2 || typeof L2 !== "object") continue;
+      if (!Number.isFinite(L2.ziele_nb)) {
+        (ligne.daumen_ohne_zaehlung ||= []).push({
+          mesure: nom,
+          fautifs: Array.isArray(L2.fautifs) ? L2.fautifs.length : null,
+          fautifs_roh_nb: L2.fautifs_roh_nb ?? null,
+          warum: "le bloc L2 ne porte pas `ziele_nb` : le compte des cibles EXAMINEES n'existe pas,"
+            + " donc « 0 fautif » ne distingue pas « toutes bonnes » de « aucune cible » (K-1928)",
+        });
+        continue;
+      }
+      if (L2.verdict !== true) continue;   // un NON mesure reste un NON
+      const u = daumenVerdikt(L2, { ecran: ligne.nom, groesse: nom });
+      if (!u.gemessen) o.ohneMessung(u.satz);
+    }
     if (ligne.verdict === "ROUGE") rapport.verdict = "ROUGE";
-    const ratees = ligne.assertions.filter((a) => !a.ok).length;
-    console.log(`  ${ligne.verdict === "ROUGE" ? "ROUGE" : "vert "} ${ligne.nom}  ${ligne.assertions.length - ratees}/${ligne.assertions.length} assertions`
+    const ratees = ligne.assertions.filter((a) => a.ok === false).length;
+    const blindes = ligne.assertions.filter((a) => a.ohne_messung).length;
+    console.log(`  ${ligne.verdict === "ROUGE" ? "ROUGE" : (ligne.verdict === "OHNE MESSUNG" ? "S/MES" : "vert ")} ${ligne.nom}  ${ligne.assertions.length - ratees - blindes}/${ligne.assertions.length} assertions`
+      + (blindes ? ` · ${blindes} SANS MESURE` : "")
       + (ligne.console_erreurs.length ? ` · ${ligne.console_erreurs.length} erreurs console` : "")
       + (tri.absorbiert.length ? ` · ${tri.absorbiert.length} refus attendus absorbes` : "")
       + (ligne.console_ueberzaehlig ? ` · ${ligne.console_ueberzaehlig.length} refus AU-DELA du plafond` : ""));
-    for (const a of ligne.assertions) if (!a.ok) console.log(`        NON: ${a.phrase}`);
+    for (const a of ligne.assertions) {
+      if (a.ok === false) console.log(`        NON: ${a.phrase}`);
+      else if (a.ohne_messung) console.log(`        SANS MESURE: ${a.phrase}`);
+    }
+    for (const d of (ligne.daumen_ohne_zaehlung || [])) {
+      console.log(`        L2 SANS COMPTE DE CIBLES: ${d.mesure} — ${d.warum}`);
+    }
     rapport.sondes.push(ligne);
   }
 } catch (e) {
@@ -852,6 +917,13 @@ if (ohneMessung) {
   rapport.ohne_messung = {
     warum: sprungGrund || "ecran indecis alors que le jeton du profil vit (K-1713)",
     uebersprungen: sautes.length,
+    // K-1928 : les sondes qui ont JOUE mais n'ont trouve aucun objet a
+    // mesurer, et les blocs L2 qui ne comptent pas leurs cibles.
+    ohne_objekt: urteilDesLaufs.ohneObjekt,
+    ohne_objekt_sondes: rapport.sondes.filter((s) => s.verdict === "OHNE MESSUNG").map((s) => s.nom),
+    daumen_ohne_zaehlung: rapport.sondes
+      .filter((s) => (s.daumen_ohne_zaehlung || []).length)
+      .map((s) => ({ sonde: s.nom, mesures: s.daumen_ohne_zaehlung.map((d) => d.mesure) })),
     gespielt: rapport.sondes.length - sautes.length,
     geplant: rapport.geplant,
     fuer_den_leser: "SANS MESURE n'est ni un vert ni un rouge de l'app : c'est un ROUGE D'INSTRUMENT."

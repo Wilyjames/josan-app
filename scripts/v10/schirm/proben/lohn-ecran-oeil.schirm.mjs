@@ -112,6 +112,7 @@
 //     La remise est passée dans un `finally`.
 // ============================================================
 import { klickText } from "../../gemeinsam.mjs";
+import { l2Urteil } from "./_a9-daumen.mjs";
 // Le mois courant se lit à l'horloge, et le geste est donné UNE fois pour
 // toutes les sondes du Lohn — on ne le réécrit pas ici (03.09.2026).
 import { monatJetzt, monatMitZeileSuchen, monatFehlschlagSatz } from "../lohn-monat-suchen.mjs";
@@ -244,11 +245,16 @@ export const MESURE_ECRAN = (estMobile) => `(() => {
     const l = e.closest("label");
     return l && l.contains(e) ? l.getBoundingClientRect() : e.getBoundingClientRect();
   };
-  let L2 = { verdict: true, fautifs: [], hors_cible: [], fautifs_roh_nb: 0,
+  let L2 = { verdict: true, fautifs: [], hors_cible: [], fautifs_roh_nb: 0, ziele_nb: 0,
     regel: "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)" };
   if (${estMobile}) {
     for (const e of visibles("button, a[href], input, select, textarea, [role=button]")) {
       const brut = e.getBoundingClientRect();
+      // K-1928 (04.09.2026) : le compte des CIBLES EXAMINEES, a cote du
+      // compte des bruts trop petits. Sans lui, « 0 fautif sur 0 brut »
+      // ne se distingue pas de « aucune cible du tout » — et un vert
+      // obtenu sur zero objet n'est pas une preuve.
+      L2.ziele_nb += 1;
       // LA GARDE contre la triche : le compte BRUT reste dit a cote du compte
       // juge. Un chiffre qui baisse parce que l'instrument a change d'avis ne
       // prouve rien — les deux se relisent.
@@ -342,7 +348,12 @@ async function mesureTroisLargeurs(page, o, ecranNom, { montantsAttendus = true 
       // devant l'echantillon ; la liste entiere reste dans `o.mesure`.
       // Q22 (02.09) : le compte BRUT (sur la boîte de l'élément) est dit à côté
       // du compte JUGÉ (sur le label qui active) — voir l'en-tête, point 3.
-      o.ok(m.L2.verdict, `${ecranNom} @ ${l.nom} — L2 : toute cible interactive fait ≥44px (loi du pouce, ${m.L2.regel}) — ${m.L2.fautifs.length} fautif(s) jugé(s) sur ${m.L2.fautifs_roh_nb} brut(s), ${(m.L2.hors_cible || []).length} hors cible (doigt traversant), echantillon des 5 premiers fautifs : ${JSON.stringify(m.L2.fautifs.slice(0, 5).map((f) => ({ t: f.texte, px: f.px, el: f.element_wh, c: f.classe })))}`);
+      // K-1928 : le verdict de L2 n'est plus le booleen calcule dans la
+      // page — il vient du jugement a TROIS etats, qui refuse de rendre
+      // OUI quand aucune cible n'a ete mesuree.
+      const u2 = l2Urteil(m.L2, { erwartetMindestens: 1 });
+      o.mesure(`${ecranNom}_${l.nom}_L2_urteil`, { zustand: u2.zustand, ziele: u2.ziele, grund: u2.grund });
+      o.ok(u2.ok, `${ecranNom} @ ${l.nom} — ${u2.phrase}`);
     }
     if (montantsAttendus) {
       o.ok(m.tables > 0, `${ecranNom} @ ${l.nom} — au moins un tableau de paie rendu (lu : ${m.tables})`);

@@ -295,6 +295,33 @@ async function couloirA() {
           continue;
         }
         if (s.verdict === "UEBERSPRUNGEN") continue;
+        // ============================================================
+        //  04.09.2026 · K-1928 — UNE SONDE QUI N'A RIEN VU N'ACCUSE PAS
+        //  L'APP. Le troisieme etat (schirm.mjs, `o.ohneMessung`) arrive
+        //  jusqu'ici : la sonde a JOUE, mais une de ses assertions n'a
+        //  trouve AUCUN objet a mesurer. Elle ne ferme donc pas sa clef
+        //  (ce n'est pas un vert) — et elle ne doit pas non plus deposer
+        //  « la sonde X est ROUGE en production », qui enverrait le
+        //  prochain correcteur chercher un defaut d'ecran qui n'a jamais
+        //  ete mesure. Le constat se depose sous son vrai nom, avec les
+        //  phrases SANS MESURE en cause, et le lecteur sait quoi reparer :
+        //  l'instrument, pas l'app.
+        // ============================================================
+        if (s.verdict === "OHNE MESSUNG") {
+          const pourquoi = (s.assertions || []).filter((a) => a.ohne_messung).map((a) => a.phrase).slice(0, 5);
+          try {
+            lege("A", {
+              schluessel: `schirm|${s.nom}|ohne-messung`,
+              was: `la sonde ${s.nom} a JOUE mais n'a trouve AUCUN objet a mesurer sur au moins une de ses`
+                + " assertions : ce n'est NI un vert NI un defaut de l'app, c'est un defaut d'INSTRUMENT"
+                + " (K-1928). La clef d'ecran de cette sonde ne se ferme pas sur ce lauf.",
+              origine: s.origine || "",
+              fehl: pourquoi.length ? pourquoi : ["aucune phrase SANS MESURE au rapport — le cadre a bascule la sonde sans dire pourquoi"],
+            });
+          } catch (e) { log(`A: depot impossible — ${e.message}`); }
+          log(`A: ${s.nom} SANS MESURE — clef d'ecran NON fermee, constat d'instrument depose`);
+          continue;
+        }
         rouges += 1;
         // n°381 (28.08) — UN CONSTAT DOIT SAVOIR DIRE POURQUOI IL EST
         // ROUGE. `fehl` ne se recopiait que des ASSERTIONS ratees. Or une

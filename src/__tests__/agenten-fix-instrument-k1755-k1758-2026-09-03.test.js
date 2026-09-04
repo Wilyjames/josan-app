@@ -175,7 +175,12 @@ describe("K-1761 §3 · un lauf qui n'a pas mesure ne rend pas un vert — jeton
 
   it("⑩ CABLAGE — schirm.mjs prend son verdict de cette fonction-la", () => {
     const code = sansCommentaires(SCHIRM);
-    expect(code).toMatch(/import \{ laufVerdikt \} from "\.\/verdikt\.mjs";/);
+    // 04.09.2026 · K-1928 — l'import s'est ELARGI (messungVerdikt,
+    // daumenVerdikt : la meme loi, un cran plus fin). Ce qui compte pour
+    // K-1755, et que la garde continue d'exiger, c'est que `laufVerdikt`
+    // vienne de verdikt.mjs et de nulle part ailleurs — pas que la liste
+    // des noms importes reste figee a un seul.
+    expect(code).toMatch(/import \{[^}]*\blaufVerdikt\b[^}]*\} from "\.\/verdikt\.mjs";/);
     expect(code).toMatch(/laufVerdikt\(\{/);
     expect(code).toMatch(/ohneMessung = urteilDesLaufs\.ohneMessung;/);
     expect(code, "K-1713 tient toujours : VERT 0, ROUGE 1, SANS MESURE 2")

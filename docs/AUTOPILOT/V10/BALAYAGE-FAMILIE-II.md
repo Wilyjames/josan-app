@@ -1,10 +1,10 @@
 # BALAYAGE FAMILLE (ii) : LES EXPORTS SANS LECTEUR DE PRODUCTION
 
 Généré le 2026-09-04 par scripts/v10/balayage/familie-ii.mjs (V10, l'organe des
-balayages). 2114 exports examinés dans 299
-fichiers de production ; 432 candidats sans aucun lecteur de
-production hors de leur propre fichier, dont 84 que pas même un
-banc ne nomme. Bancs lus : 704, plus 375 bancs d'agents
+balayages). 2151 exports examinés dans 302
+fichiers de production ; 441 candidats sans aucun lecteur de
+production hors de leur propre fichier, dont 86 que pas même un
+banc ne nomme. Bancs lus : 712, plus 418 bancs d'agents
 (agenten-*.test.js), comptés à part — voir la note sur les colonnes.
 
 AVERTISSEMENT, à relire avant toute action : ceci est une liste de
@@ -49,6 +49,7 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | weekToRows | src/data/repositories/planung.js | 1 | 0 |
 | ablaufAmBootMelden | src/legacy/App.jsx | 0 | 1 |
 | dispoSitzung | src/legacy/App.jsx | 1 | 4 |
+| EIGENE_VERLAUF_DOMAENEN | src/legacy/App.jsx | 0 | 1 |
 | HAUS_STUFEN | src/legacy/App.jsx | 1 | 3 |
 | hausStufeSeau | src/legacy/App.jsx | 0 | 2 |
 | stableJson | src/legacy/App.jsx | 0 | 1 |
@@ -63,11 +64,12 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | PRIO_STUFEN | src/lib/aktionen.js | 1 | 0 |
 | prioRegelnMitStandard | src/lib/aktionen.js | 0 | 0 |
 | ADMIN_RESET_AUDIT_KEY | src/lib/backup.js | 0 | 1 |
-| BACKUP_VERSION | src/lib/backup.js | 1 | 5 |
-| backupDateiname | src/lib/backup.js | 3 | 2 |
+| BACKUP_VERSION | src/lib/backup.js | 1 | 6 |
+| backupDateiname | src/lib/backup.js | 4 | 2 |
 | backupFormFehler | src/lib/backup.js | 0 | 1 |
 | backupGewicht | src/lib/backup.js | 0 | 2 |
 | erwarteteForm | src/lib/backup.js | 0 | 1 |
+| VOR_WIEDERHERSTELLUNG_KEY | src/lib/backup.js | 0 | 1 |
 | _registerLeeren | src/lib/befehle.js | 0 | 0 |
 | befehlDefinition | src/lib/befehle.js | 2 | 0 |
 | BefehlFehler | src/lib/befehle.js | 2 | 0 |
@@ -104,7 +106,7 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | fileindexAbgleich | src/lib/fileindex.js | 0 | 3 |
 | fileindexZeilenPruefen | src/lib/fileindex.js | 0 | 2 |
 | verwaisteDateien | src/lib/fileindex.js | 0 | 3 |
-| dateiIndexieren | src/lib/files.js | 0 | 2 |
+| dateiIndexieren | src/lib/files.js | 1 | 2 |
 | readDataUrl | src/lib/files.js | 0 | 0 |
 | _frageZuruecksetzen | src/lib/frage.js | 1 | 1 |
 | _warteschlangeLaenge | src/lib/frage.js | 1 | 0 |
@@ -136,7 +138,6 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | FUNKTION_SCHEIN | src/lib/planungsAssistent.js | 1 | 1 |
 | tuerLage | src/lib/planungsAssistent.js | 2 | 0 |
 | BILANZ_SOCKEL | src/lib/roles.js | 0 | 1 |
-| MATERIAL_SCHREIBT | src/lib/roles.js | 3 | 0 |
 | themenVon | src/lib/roles.js | 0 | 1 |
 | istBruttoLohnart | src/lib/sentinelle.js | 0 | 1 |
 | istLadeSchreiben | src/lib/sentinelle.js | 1 | 0 |
@@ -149,7 +150,6 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | summeBruttoZeilen | src/lib/sentinelle.js | 0 | 1 |
 | sitzungTotSchonGemeldet | src/lib/sitzung-tot.js | 0 | 2 |
 | KUNDEN_STANDARD | src/lib/stammdaten.js | 1 | 0 |
-| ausstehendeFremdeKonten | src/lib/storage.js | 0 | 0 |
 | beimStartSenden | src/lib/storage.js | 1 | 1 |
 | istEigeneSchreibung | src/lib/storage.js | 2 | 0 |
 | istVerweigert | src/lib/storage.js | 0 | 0 |
@@ -172,6 +172,8 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | periodenStatus | src/modules/abwesenheit/logic.js | 1 | 2 |
 | verfPerioden | src/modules/abwesenheit/logic.js | 1 | 0 |
 | istDispoLesung | src/modules/anschlaege/logic.js | 1 | 0 |
+| AntragKarte | src/modules/antraege/components/SonstigeAntraegeBereich.jsx | 0 | 1 |
+| PapierkorbKarte | src/modules/antraege/components/SonstigeAntraegeBereich.jsx | 0 | 0 |
 | ANTRAG_ERLEDIGT | src/modules/antraege/logic.js | 1 | 0 |
 | ENTFALLEN_KOLLEGE_WEG | src/modules/antraege/repository.js | 1 | 1 |
 | ENTFALLEN_MITARBEITER_WEG | src/modules/antraege/repository.js | 1 | 1 |
@@ -218,7 +220,7 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | KONTROLLE_KEY | src/modules/durchfuehrung/kontrolle.js | 2 | 1 |
 | KONTROLLE_QK | src/modules/durchfuehrung/kontrolle.js | 0 | 0 |
 | dsKey | src/modules/durchfuehrung/logic.js | 2 | 1 |
-| DURCH_META | src/modules/durchfuehrung/logic.js | 0 | 1 |
+| DURCH_META | src/modules/durchfuehrung/logic.js | 0 | 2 |
 | eintragVon | src/modules/durchfuehrung/logic.js | 3 | 2 |
 | istAbgesagt | src/modules/durchfuehrung/logic.js | 2 | 3 |
 | istFaellig | src/modules/durchfuehrung/logic.js | 1 | 2 |
@@ -330,6 +332,8 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | TUEV_ABGELAUFEN_MARKE | src/modules/fuhrpark/logic.js | 1 | 1 |
 | TUEV_STUFEN | src/modules/fuhrpark/logic.js | 1 | 2 |
 | ZahlenCockpit | src/modules/koordination/components/GfCockpit.jsx | 0 | 1 |
+| OrganisationRuecknahme | src/modules/koordination/components/TeamleiterBereich.jsx | 1 | 0 |
+| KOORD_UEBER | src/modules/koordination/logic.js | 0 | 0 |
 | zielAdresseVon | src/modules/kraftstoff/hooks.js | 0 | 0 |
 | ADRESS_BEISPIEL | src/modules/kraftstoff/logic.js | 0 | 2 |
 | adresseGenau | src/modules/kraftstoff/logic.js | 3 | 2 |
@@ -360,12 +364,13 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | quelleVon | src/modules/ln/logic.js | 2 | 0 |
 | PRUEF_GEWICHT | src/modules/ln/pruefscore.js | 0 | 0 |
 | RECHNUNG_VERLAUF | src/modules/ln/rechnung.js | 1 | 0 |
-| BUERO_ABSCHLUSS_KEY | src/modules/lohn/buero.js | 0 | 9 |
-| BUERO_KEY | src/modules/lohn/buero.js | 2 | 1 |
+| BUERO_ABSCHLUSS_KEY | src/modules/lohn/buero.js | 0 | 10 |
+| BUERO_KEY | src/modules/lohn/buero.js | 2 | 3 |
 | BUERO_KONFIG_KEY | src/modules/lohn/buero.js | 0 | 2 |
 | bueroDatevZeilen | src/modules/lohn/buero.js | 1 | 3 |
 | FOND_JETON | src/modules/lohn/farben.js | 0 | 1 |
 | GRUND_DATUM_UNLESBAR | src/modules/lohn/klaerung.js | 0 | 1 |
+| verworfeneFaelle | src/modules/lohn/klaerung.js | 0 | 1 |
 | einsatzTageVon | src/modules/lohn/nachweis.js | 1 | 2 |
 | VMA_STANDARD | src/modules/lohn/nachweis.js | 0 | 0 |
 | zaehltAlsEinsatz | src/modules/lohn/nachweis.js | 0 | 2 |
@@ -388,6 +393,7 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | uebergabeUnbeantwortet | src/modules/material/logic.js | 3 | 0 |
 | unterwegsAnteile | src/modules/material/logic.js | 2 | 0 |
 | vorschlagGrundText | src/modules/material/logic.js | 1 | 2 |
+| NotenPosten | src/modules/notation/components/StellungnahmeBereich.jsx | 1 | 0 |
 | OBJEKTIV_AKTIONEN | src/modules/notation/logic.js | 0 | 0 |
 | QUELLE_LABEL | src/modules/notation/logic.js | 0 | 1 |
 | regelnDiff | src/modules/notation/repository.js | 1 | 0 |
@@ -412,8 +418,9 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | DEMO_ENDPOINT | src/modules/notifications/push.js | 1 | 0 |
 | pushUrgency | src/modules/notifications/push.js | 3 | 1 |
 | urlBase64ToUint8Array | src/modules/notifications/push.js | 2 | 0 |
-| _kvBackend | src/modules/notifications/repository.js | 1 | 9 |
-| _resetDemo | src/modules/notifications/repository.js | 111 | 38 |
+| _kvBackend | src/modules/notifications/repository.js | 4 | 9 |
+| _resetDemo | src/modules/notifications/repository.js | 114 | 49 |
+| _tablesBackend | src/modules/notifications/repository.js | 1 | 0 |
 | demoSeed | src/modules/notifications/repository.js | 2 | 0 |
 | KV_NOTIF_V2_KEY | src/modules/notifications/repository.js | 6 | 4 |
 | KV_STATUS_KEY | src/modules/notifications/repository.js | 5 | 2 |
@@ -427,6 +434,7 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | nachtragRegelnMitStandard | src/modules/projekte/nachtrag.js | 0 | 0 |
 | NACHTRAG_ABRECHENBAR_EMPFAENGER | src/modules/projekte/repository.js | 1 | 0 |
 | NACHTRAG_EINGEREICHT_EMPFAENGER | src/modules/projekte/repository.js | 1 | 0 |
+| RechnungZeitraumVorschlag | src/modules/statistik/components/StatistikBereich.jsx | 0 | 1 |
 | RentabilitaetTab | src/modules/statistik/components/StatistikBereich.jsx | 0 | 1 |
 | kraftstoffModusWort | src/modules/statistik/components/WirtschaftCockpit.jsx | 0 | 1 |
 | ENTSCHEIDUNG_KEY | src/modules/statistik/entscheidungen.js | 1 | 0 |
@@ -441,6 +449,7 @@ campagne. Le catalogue généré src/i18n.auto.js est écarté des deux listes.
 | positionBetragCt | src/modules/statistik/logic.js | 2 | 1 |
 | traegtLast | src/modules/statistik/logic.js | 1 | 0 |
 | zielBaustelleVon | src/modules/statistik/logic.js | 1 | 0 |
+| KOSTEN_BEREICH | src/modules/statistik/repository.js | 0 | 0 |
 | kostenAusEreignissen | src/modules/statistik/sammler.js | 2 | 0 |
 | kostenAusKraftstoff | src/modules/statistik/sammler.js | 2 | 0 |
 | kostenAusMaterial | src/modules/statistik/sammler.js | 1 | 0 |
