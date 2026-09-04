@@ -96,6 +96,24 @@ export function bearbStatusVon(dok, statusOverlay = {}) {
   return (o && o.status) || (dok && dok.startStatus) || "neu";
 }
 
+/** 04.09.2026, S68 — LA NOTE qui accompagne ce statut, ou "" si personne n'en
+ *  a écrit. Un statut DÉDUIT de la source (`startStatus`) n'en a jamais : la
+ *  note est le mot d'un être humain, pas une conclusion de calcul — on n'en
+ *  invente donc pas une pour une pièce que personne n'a encore touchée. */
+export function bearbNotizVon(dok, statusOverlay = {}) {
+  const o = statusOverlay && dok && statusOverlay[dok.id];
+  return (o && typeof o.notiz === "string" ? o.notiz : "") || "";
+}
+
+/** 04.09.2026, S68 — LE PORTEUR d'une pièce, quand la pièce en a un.
+ *  Seules les pièces du personnel (`herkunft.view === "stamm"`, § 6 de
+ *  `sammleDokumente`) nomment un homme ; un Tankbeleg, une facture, une photo
+ *  de chantier n'appartiennent à personne. C'est LA règle qui décide si le
+ *  bouton « Dokument anfordern » existe : on ne réclame rien à personne, et un
+ *  bouton qui ne fait rien ment plus qu'un bouton absent. */
+export const traegerVon = (d) =>
+  (d && d.herkunft && d.herkunft.view === "stamm" && d.herkunft.id) || null;
+
 /** Compteurs par statut — bandeau KPI + badge de navigation. */
 export function bearbBilanz(dokumente) {
   const z = { gesamt: 0, neu: 0, in_bearbeitung: 0, bearbeitet: 0, archiviert: 0 };
@@ -513,7 +531,14 @@ export function wendeOverlayAn(dokumente, overlay = {}, { papierkorb = false, st
         zuordnungHerkunft: herkunftText(o) }
       : d;
     // Cycle de vie repris de l'Eingang (sidecar state:dateien_status).
-    out.push({ ...basis, bearbStatus: bearbStatusVon(basis, statusOverlay) });
+    // S68 : la note voyage avec le statut jusqu'à l'écran — sinon le
+    // contrôleur l'écrit et personne ne la relit jamais. Elle n'apparaît QUE
+    // si quelqu'un en a écrit une : une pièce que personne n'a touchée garde
+    // exactement la forme qu'elle avait (le banc voisin `logic.test.js` compte
+    // les champs pour prouver que la couche document n'invente rien).
+    const notiz = bearbNotizVon(basis, statusOverlay);
+    out.push({ ...basis, bearbStatus: bearbStatusVon(basis, statusOverlay),
+      ...(notiz ? { bearbNotiz: notiz } : {}) });
   }
   return out;
 }

@@ -135,6 +135,10 @@ import {
   // 03.09.2026 — le déclencheur d'échéance vit désormais au magasin, plus dans
   // un `useEffect` d'onglet : il lui faut la liste et la règle des paliers.
   laeuftAbListe,
+  // S35 (04.09.2026) — la porte du régime documentaire (voir en bas de
+  // fichier) lit la règle et le compteur LÀ OÙ ILS VIVENT, sans en recopier
+  // un mot : deux valeurs, leur libellé, et « qui n'est pas planifiable ».
+  DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, nichtPlanbar,
   jahresUebergang } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
 // 03.09.2026 — la cascade du retrait appelle la porte du voisin, elle ne
@@ -607,7 +611,8 @@ const kv = {
   async mitarbeiterEntfernt(mitarbeiterId, akteur) {
     // 04.09.2026, ronde 7 — le compte rendu porte une branche de plus (Fuhrpark) ;
     // le rendu « rien à faire » la nomme aussi, sinon il mentirait par omission.
-    if (!mitarbeiterId) return { archiviert: 0, nachweise: 0, freigaben: 0, antraege: 0, sonstige: 0, fahrzeuge: 0 };
+    if (!mitarbeiterId) return { archiviert: 0, nachweise: 0, freigaben: 0, antraege: 0,
+      sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0 };
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const jetzt = new Date().toISOString();
     const betroffen = (S.maDokumente || []).filter((d) => d.mitarbeiterId === mitarbeiterId && !d.deletedAt);
@@ -687,7 +692,61 @@ const kv = {
         fahrzeuge = (r && (r.fahrzeuge || r.zuordnungen || (Array.isArray(r) ? r.length : 0))) || 0;
       }
     } catch (err) { console.warn("[verwaltung] Fuhrpark des entfernten Mitarbeiters", err); }
-    return { archiviert: betroffen.length, nachweise, freigaben, antraege, sonstige, fahrzeuge };
+    // ------------------------------------------------------------
+    //  05.09.2026, scénario S33 — LES TROIS DERNIÈRES BRANCHES DE LA CASCADE.
+    //
+    //  Le tableau d'impact du scénario nomme, module par module, ce qu'un
+    //  départ emporte. Quatre branches existaient (Dokumente, Nachweise,
+    //  Freigaben/Anträge, Fuhrpark) ; TROIS n'avaient aucune porte, dans aucun
+    //  module — la famille exacte du Fuhrpark de la veille, un cran plus loin :
+    //  ici il n'y avait même pas de porte SANS appelant.
+    //
+    //    · Fahrgemeinschaft — le trajet SURVIT sans conducteur (`fahrerFehlt`),
+    //      les passagers restent : supprimer le trajet, ce serait supprimer le
+    //      transport de quatre hommes pour le départ d'un seul.
+    //    · Unterkunft — le lit se libère À LA DATE, et le loyer s'arrête à la
+    //      date : une Belegung ouverte compte des nuits que personne ne dort.
+    //    · Material — RIEN ne se rend tout seul : ce qui est sorti à son nom
+    //      reste sorti, MARQUÉ à traiter. C'est une signature d'échec nommée du
+    //      scénario (« le matériel qui rentre tout seul »).
+    //
+    //  Best-effort comme les voisines : un module injoignable ne fait pas
+    //  échouer le retrait. Chaque branche écrit SES lignes de Verlauf (n°158)
+    //  et SA cloche à id déterministe — une par domaine, jamais un doublon.
+    // ------------------------------------------------------------
+    let fahrgemeinschaften = 0;
+    try {
+      const { fahrgemeinschaftRepository, fahrgemeinschaftenRepository } =
+        await import("../fahrgemeinschaft/repository.js");
+      // Le module tient DEUX registres (Fahrten saisies · FG traitées du §23b) :
+      // n'en servir qu'un laisserait l'autre écran désigner un fantôme.
+      if (fahrgemeinschaftRepository && fahrgemeinschaftRepository.mitarbeiterEntfernt) {
+        const r = await fahrgemeinschaftRepository.mitarbeiterEntfernt(mitarbeiterId, akteur);
+        fahrgemeinschaften += (r && r.fahrten) || 0;
+      }
+      if (fahrgemeinschaftenRepository && fahrgemeinschaftenRepository.mitarbeiterEntfernt) {
+        const r = await fahrgemeinschaftenRepository.mitarbeiterEntfernt(mitarbeiterId, akteur);
+        fahrgemeinschaften += (r && r.fahrten) || 0;
+      }
+    } catch (err) { console.warn("[verwaltung] Fahrgemeinschaft des entfernten Mitarbeiters", err); }
+    let betten = 0;
+    try {
+      const { unterkunftRepository } = await import("../unterkunft/repository.js");
+      if (unterkunftRepository && unterkunftRepository.mitarbeiterEntfernt) {
+        const r = await unterkunftRepository.mitarbeiterEntfernt(mitarbeiterId, akteur);
+        betten = (r && r.belegungen) || 0;
+      }
+    } catch (err) { console.warn("[verwaltung] Unterkunft des entfernten Mitarbeiters", err); }
+    let material = 0;
+    try {
+      const { materialRepository } = await import("../material/repository.js");
+      if (materialRepository && materialRepository.mitarbeiterEntfernt) {
+        const r = await materialRepository.mitarbeiterEntfernt(mitarbeiterId, akteur);
+        material = (r && r.positionen) || 0;
+      }
+    } catch (err) { console.warn("[verwaltung] Material des entfernten Mitarbeiters", err); }
+    return { archiviert: betroffen.length, nachweise, freigaben, antraege, sonstige, fahrzeuge,
+      fahrgemeinschaften, betten, material };
   },
 
   /** Bloc 9 (mission 48) : le CONTRÔLE d'un document — « personne ayant
@@ -2090,6 +2149,106 @@ const _verwaltungRepositoryRoh = {
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
 export const verwaltungRepository = seriellesRepository(VERWALTUNG_KEY, _verwaltungRepositoryRoh, { nurLesen: ["uebersicht"] });
+
+// ============================================================
+//  S35 (04.09.2026) — LE RÉGIME DOCUMENTAIRE N'AVAIT PAS DE PORTE.
+//
+//  MESURÉ. L'écran Stammdaten portait DEUX radios (`name="dokregel"`) dont
+//  l'`onChange` appelait `setStammdaten({...sd, dokumentRegel:r})` — rien
+//  d'autre. Trois manques, tous nommés par le scénario S35 :
+//
+//   ① AUCUNE TRACE. Sa voisine de section, la Pausenregel, écrit
+//      « pausenregel_geaendert » à chaque cran ; le régime qui peut bloquer
+//      les 66 salariés d'un coup ne laissait rien au Verlauf. Signature
+//      d'échec du scénario, mot pour mot : « aucune trace du changement de
+//      régime ». C'est n°158 exactement, sur le réglage le plus lourd de la
+//      maison.
+//   ② AUCUNE GARDE NOMMÉE. La section était cachée par `darfRegelnAendern`
+//      (`DARF_RECHTE_AENDERN` — master · chefin · teamleiter), c'est-à-dire
+//      par le droit de régler LA MATRICE DES DROITS, emprunté faute de
+//      mieux. Conséquence mesurable : la Verwaltung — celle que le scénario
+//      envoie basculer le régime à 20 h 50, et dont c'est le métier
+//      (`VERWALTUNG_RUECKWEG_ROLLEN`) — ne voyait pas le réglage du tout.
+//      Le droit porte donc son propre nom, et c'est celui que S35 nomme :
+//      « droit `verwaltung` ».
+//   ③ AUCUNE CLOCHE. Le passage au régime strict rend des hommes non
+//      planifiables sans qu'aucun d'eux ne l'apprenne — ils se présentent au
+//      chantier et découvrent le blocage sur place.
+//
+//  LE MOIS CLOS ne s'applique pas ici, et c'est une décision : un régime
+//  n'est pas une écriture datée dans un mois, c'est une règle de lecture qui
+//  vaut pour l'avenir. Le fermer derrière `monatsWache` reviendrait à
+//  demander DE QUEL MOIS il s'agit, question sans réponse.
+// ============================================================
+
+/** Qui décide du régime documentaire. La Geschäftsführung, le Teamleiter (qui
+ *  portaient déjà le réglage) et la Verwaltung, dont c'est le métier — même
+ *  cercle que `VERWALTUNG_RUECKWEG_ROLLEN`, augmenté du Teamleiter que le
+ *  Wortlaut §14.2 nomme pour les règles d'exploitation. L'Einsatzleitung n'y
+ *  est pas : c'est le refus que S35 attend d'elle. */
+export const DOKUMENTREGEL_ROLLEN = ["master", "chefin", "teamleiter", "verwaltung"];
+
+/** Le droit, lisible par l'écran comme par la porte — une seule autorité. */
+export const darfDokumentRegel = (drole) => DOKUMENTREGEL_ROLLEN.includes(clean(drole));
+
+/** LA PORTE du régime documentaire. Rend `{stammdaten, geaendert, neuGesperrt}`.
+ *
+ *  `schreiben(sdNeu)` est le point d'écriture de l'appelant (App.jsx passe
+ *  `setStammdaten`) : le régime vit dans `app:stammdaten`, PAS dans
+ *  `state:verwaltung` — le banc `agenten-axe-r07-t-quer` le fige (« le régime
+ *  ne vit pas dans state:verwaltung ») et rien ici ne l'y déplace.
+ *
+ *  L'ORDRE : le droit, puis la valeur, puis l'écriture, puis les cloches, puis
+ *  la trace. Une cloche muette ou un Verlauf hors de portée ne défont jamais
+ *  une décision déjà écrite (modèle `melde` de tout le dépôt) — mais une
+ *  écriture refusée arrête tout avant elles. */
+export async function dokumentRegelSetzen(regel, {
+  drole = null, stammdaten = null, schreiben = null, jetzt = new Date() } = {}) {
+  const neu = clean(regel);
+  if (!DOKUMENT_REGELN.includes(neu))
+    throw new Error("Unbekannte Sperrregel — die Planung kennt nur zwei");
+  if (!darfDokumentRegel(drole))
+    throw new Error("Keine Berechtigung — die Verwaltung entscheidet über die Sperrregel");
+  const sd = stammdaten || {};
+  const vorher = dokumentRegel(sd);
+  // Le même régime deux fois n'est pas une décision : ni écriture, ni cloche,
+  // ni ligne de Verlauf (sinon l'aller-retour de S35 en laisserait quatre).
+  if (vorher === neu) return { stammdaten: sd, geaendert: false, neuGesperrt: [] };
+  const sdNeu = { ...sd, dokumentRegel: neu };
+  if (typeof schreiben === "function") {
+    const ok = await schreiben(sdNeu);
+    if (ok === false) throw new Error("Sperrregel nicht gespeichert — nichts geändert");
+  }
+  // QUI DEVIENT BLOQUÉ PAR CE SEUL GESTE — la différence des deux listes, pas
+  // la liste d'arrivée : celui qui était déjà bloqué hier n'apprend rien.
+  let neuGesperrt = [];
+  try {
+    const S = await kv.uebersicht();
+    const mitarbeiter = (sd.mitarbeiter || []);
+    const args = [mitarbeiter, S.maDokumente, S.dokumentTypen, S.maFunktionen, jetzt];
+    const vorId = new Set(nichtPlanbar(...args, sd).map((x) => x.id));
+    neuGesperrt = nichtPlanbar(...args, sdNeu).filter((x) => !vorId.has(x.id));
+  } catch (err) { console.warn("[verwaltung] Dokumentregel — wer neu gesperrt ist", err); }
+  for (const m of neuGesperrt) {
+    try {
+      // `id` DÉTERMINISTE (voir la cloche de la Freigabe-Rücknahme) : le même
+      // basculement ne sonne pas deux fois. Le titre reste en allemand, comme
+      // toutes les cloches de la maison — c'est l'écran du destinataire qui
+      // le traduit dans SA langue.
+      await notificationsRepository.sende({ an: "ma:" + m.id,
+        typ: "nicht_planbar", prioritaet: "wichtig",
+        id: "nicht-planbar:" + neu + ":" + m.id,
+        titel: "Nicht planbar — Nachweis fehlt",
+        text: (m.gruende || []).map((g) => g.typName).filter(Boolean).join(", "),
+        ziel: { tab: "konto" } });
+    } catch (err) { console.warn("[verwaltung] Glocke nicht_planbar", err); }
+  }
+  await spure({ aktion: "dokumentregel_geaendert", ref: "dokumentregel",
+    vorher: dokumentRegelLabel(vorher), nachher: dokumentRegelLabel(neu),
+    details: { vorher, nachher: neu, rolle: clean(drole) || null,
+      neuGesperrt: neuGesperrt.length } });
+  return { stammdaten: sdNeu, geaendert: true, neuGesperrt };
+}
 
 // ============================================================
 //  Seed DÉMO — banc de recette (cohérent avec les MA de demoData)

@@ -1,0 +1,34 @@
+{
+  "nr": "S09",
+  "titre": "Der Cent des Sonntagsabends (Zuschlaege kumuliert)",
+  "verdikt": "SANS_MESURE",
+  "motif": "S09 relit un decompte au centime (Elena Marin, Ionut Rusu) sur une Schicht de nuit dimanche->lundi deja saisie et confirmee par S01-S05. Ni Elena Marin ni Ionut Rusu ni BS-KETTE-NACHT n'existent dans la base. Les six surfaces a controler (ecran, PDF, Excel, CSV, DATEV, Statistik) sont donc toutes invérifiables faute de la seule ecriture qui les nourrit. L'onglet « Zuschläge & Feiertage » de Lohn-Monat, lui, EST present a l'ecran (bouton verifie) : le regime de zuschlaege (Sonntagszuschlag 50%, Nachtzuschlag 25%) reste donc a mesurer plus tard, pas absent d'ecran.",
+  "sonde": "scripts/v10/schirm/proben/s06-recon6-ecrans-cibles.schirm.mjs, s06-recon7-mots-cles.schirm.mjs (lecture seule, aucune ecriture)",
+  "akte": [
+    {
+      "akt": "Administrator navigue VERWALTUNG > Lohn-Monat 2026-09",
+      "bildschirm": "Lohn-Monat",
+      "bildschirm_erreicht": true,
+      "knopf": "Zuschläge & Feiertage (onglet present), DATEV-Export, CSV exportieren",
+      "gelesen": "\"Keine Einsätze in diesem Monat.\" — aucune ligne Elena/Ionut",
+      "verdikt": "ecran atteint, onglet Zuschläge present, donnee absente"
+    },
+    {
+      "akt": "Administrator navigue Datencenter/Stammdaten a la recherche d'Elena Marin et Ionut Rusu",
+      "bildschirm": "Stammdaten",
+      "bildschirm_erreicht": true,
+      "knopf": "n/a (lecture)",
+      "gelesen": "aucun des deux presents",
+      "verdikt": "sol absent"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Schicht de nuit dimanche 13.09->lundi 14.09 sur BS-KETTE-NACHT pour Elena Marin (13,50 EUR/h) et Ionut Rusu (15,00 EUR/h, ohne Zuschlaege)",
+      "wo": "Lohn-Monat 2026-09, ligne Elena/ligne Ionut ; export DATEV",
+      "erwartet": "Elena : Grundlohn 938,25 EUR, Zuschlaege 47,25 EUR, Brutto 985,50 EUR, Auszahlung 986,00 EUR ; Ionut : Zuschlaege 0,00 EUR",
+      "gelesen": "aucune des deux lignes n'existe — 0 Einsätze en septembre",
+      "ecran_manquant": false
+    }
+  ]
+}

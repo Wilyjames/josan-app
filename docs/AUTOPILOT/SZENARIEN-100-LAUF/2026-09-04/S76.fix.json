@@ -1,0 +1,25 @@
+{
+  "nr": "S76",
+  "repariert": [
+    {
+      "was": "Statistik (Rentabilitaet) — la periode choisie (tag/woche/monat/jahr) survit desormais au rechargement de l'ecran. Le PeriodSwitch vivait sur un `useState(\"jahr\")` : le choix ne quittait jamais la memoire du composant, et un F5 (ou un aller-retour de menu qui remonte l'ecran) le perdait — Ana relisait des chiffres d'une AUTRE periode que celle qu'elle croyait tenir, au moment meme ou S76 lui demande de comparer quatre periodes au centime. La regle descend dans le moteur (`PERIODE_MERK_KEY`, `gemerktePeriode`, `periodeLesen`, `periodeSchreiben`, stockage INJECTE), l'ecran ne fournit que le `sessionStorage` de l'onglet — le domicile deja employe par cet ecran pour la Baustelle de la Defizit-Analyse (`statistik:defizit:baustelle`) : le choix suit l'onglet, pas le compte, et une valeur inconnue ou un stockage qui jette (navigation privee) retombent sur `jahr`, le comportement d'hier mot pour mot.",
+      "wo": "src/modules/statistik/logic.js (PERIODEN, +4 exports) ; src/modules/statistik/components/StatistikBereich.jsx (import, `tabSpeicher()`, l'etat `periode` de StatistikBereich) — STATISTIK > Rentabilitaet je Baustelle, role Statistiker",
+      "beweis": "src/modules/statistik/__tests__/agenten-szenario-s76-periode-ueberlebt-f5.test.js — 13 it verts. Le banc n'ouvre AUCUN fichier source : il exerce les portes du moteur avec un stockage de fortune (vide, sali, absent, qui jette a la lecture, qui jette a l'ecriture), puis il REND l'ecran reel (`react-dom/server`, `StatistikBereich` avec ses deux hooks de donnees remplaces) et lit quel bouton du segment porte la classe `on`. Le bord (3) de S76 est rejoue litteralement : « woche » ecrite, ecran MONTE A NEUF (aucun etat React ne survit) -> le bouton actif est « Woche », et plus « Jahr ». Les quatre periodes sont verifiees une a une, et un seul bouton porte `on`."
+    }
+  ],
+  "offen": [
+    "Le TABLEAU D'IMPACT de S76 (KostenInventar 4 decisions, doppelVerdacht, Kostenmodell +241,93 EUR, Sigma(jours 09) = monat, Defizit -1 225,82 EUR, cloche wichtig chez la chefin) reste NON MESURE : la base d'exploitation a ete remise a zero le 04.09 au soir — aucun Lohn 09/2026, aucun Kraftstoff, aucune Unterkunft, aucun Material, aucun chantier P-4101..4105. La sonde n'a pu faire que de la reconnaissance d'ecran. Il faut un semis complet (P-KETTE-4101..4105 + Lohn-Monat 09 clos + 33,50 EUR de Kraftstoff + 96,00 EUR d'Unterkunft + 214,80 EUR de Material) pour que ces cellules soient lisibles ; ce semis n'entre pas dans la reparation du rouge rendu.",
+    "Les bords (1) double clic sur la meme proposition -> un seul `kostenId`, (2) mois clos, (4) droit retire en session vivante, (5) hors ligne : non joues par la sonde (meme cause — pas de matiere en base). Ils ne sont ni verts ni rouges a ce jour.",
+    "L'ANCRE (`anker`) n'est deliberement PAS memorisee : le bord (3) de S76 nomme la periode, et elle seule. Un ancrage qui ressusciterait une semaine passee apres un F5 serait un autre comportement, non demande — a trancher si Wilfrid le veut."
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/modules/statistik/logic.js",
+    "C:/Users/wilfr/josan-app/src/modules/statistik/components/StatistikBereich.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/statistik/__tests__/agenten-szenario-s76-periode-ueberlebt-f5.test.js",
+    "C:/Users/wilfr/josan-app/docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/S76.fix.json"
+  ],
+  "tests_verts": true,
+  "i18n_manquant": [],
+  "css_manquant": [],
+  "notes": "AUCUNE PORTE, AUCUN ECRAN CONSTRUIT : le rouge rendu par le mesureur portait `ecran_manquant: false` — l'ecran, le selecteur et les quatre boutons existaient, c'est leur MEMOIRE qui manquait. Le defaut est donc repare, pas construit ; aucune ecriture en base, aucune trace n158 nouvelle (un choix d'affichage n'est pas un acte : il ne deplace pas un euro, ne change aucun etat partage, et ne se journalise pas — il vit dans l'onglet de celui qui regarde). Aucun objet seme, aucun sol a rendre. VERIFICATIONS : `npx vitest run src/modules/statistik src/__tests__/n158-kein-akt-ohne-spur.test.js --no-file-parallelism` -> 44 fichiers, 546 it, les 43 fichiers de statistik verts. UN it rouge, ETRANGER A CETTE REPARATION : `n158 (10) aucune dette PERIMEE` reclame la sortie de `verwaltung.psaLieferungStornieren` de la liste BEKANNT — src/modules/verwaltung/repository.js et logic.js sont modifies en ce moment meme par le correcteur des scenarios S33/S35 (ses deux bancs `agenten-szenario-s33-*` / `s35-*` sont non suivis dans l'arbre) ; la dette est a lui, pas a moi, et je n'y touche pas. `npx eslint` sur les trois fichiers : propre. src/legacy/App.jsx, src/styles.js et src/i18n*.js n'ont pas ete ouverts en ecriture. Les libelles Tag/Woche/Monat/Jahr passent deja par `tt()` : aucun mot nouveau, aucune classe nouvelle."
+}

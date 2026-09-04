@@ -1,0 +1,35 @@
+{
+  "nr": "S88",
+  "titre": "Der Service Worker wechselt den Boden unter der Hand",
+  "verdikt": "ROUGE",
+  "motif": "L'acte central (un build NEUF s'installe pendant une saisie en cours, activation DIFFEREE du Service Worker, F5 apres activation) exige un second deploiement declenche EN DIRECT pendant la mesure : hors du role mesureur et hors budget — SANS_MESURE sur cet acte precis. MAIS la reconnaissance d'ecran a trouve une anomalie REELLE, non liee a un instrument : 1 erreur console non attendue — 'Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of text/html' — un chunk JS demande par le SPA a recu du HTML en retour (signature typique d'un Service Worker/cache servant une reponse perimee, ou d'une route qui retombe sur index.html). C'est precisement le terrain de S88 (le sol qui change sous la main) : signale comme ROUGE independamment du geste multi-onglets non rejoue. Deux navigations ont aussi echoue (LOHN>Leistungsnachweise sous LN-Management, PROTOKOLL>Verlauf termine sur Datencenter) — non tranchees avec certitude entre defaut d'app et defaut d'instrument (voir rot[]), a revérifier.",
+  "akte": [
+    {"akt": "Atteindre SYSTEM > System-Health (version du build, master seul)", "bildschirm": "DiagnoseView", "knopf": "menu lateral SYSTEM", "gelesen": "ecran atteint (aucun texte de version explicite trouve par le motif regex tente)", "verdikt": "VERT"},
+    {"akt": "Profil wechseln -> LN-Management, atteindre LOHN > Leistungsnachweise", "bildschirm": "LnPruefPanel", "knopf": "menu lateral + tuile LN-Management", "gelesen": "role LN-Management actif, MAIS groupe « LOHN » absent du menu rendu sous ce role", "verdikt": "ROUGE"},
+    {"akt": "Atteindre PLANUNG > Baustellen-Postfach (le LN depose)", "bildschirm": "BaustellenPostfach", "knopf": "menu lateral", "gelesen": "ecran atteint, texte rendu", "verdikt": "VERT"},
+    {"akt": "Atteindre KOMMUNIKATION > Bestätigungen (verifier inchange)", "bildschirm": "UnbestaetigtBoard", "knopf": "menu lateral", "gelesen": "ecran atteint, texte rendu", "verdikt": "VERT"},
+    {"akt": "Atteindre KOMMUNIKATION > Mitteilungen (Sakra-Kanal)", "bildschirm": "MitteilungenView", "knopf": "menu lateral", "gelesen": "ecran atteint, texte rendu", "verdikt": "VERT"},
+    {"akt": "Atteindre PROTOKOLL > Verlauf", "bildschirm": "VerlaufView", "knopf": "menu lateral", "gelesen": "navigation rendue MAIS l'entree active lue etait « Datencenter », pas « Verlauf (wer hat was getan) »", "verdikt": "ROUGE"},
+    {"akt": "Deployer un build neuf en direct pendant qu'Andrei saisit son LN", "bildschirm": "toute la session mitarbeiter + bandeau de mise a jour", "knopf": "bandeau 'Nouvelle version disponible'", "gelesen": "NON REJOUE — aucun redeploiement declenche pendant la mesure (hors role mesureur)", "verdikt": "SANS_MESURE"}
+  ],
+  "rot": [
+    {
+      "was": "Erreur console non attendue pendant la traversee des ecrans",
+      "wo": "console navigateur, pendant la sequence de navigation (dist local, port 4196)",
+      "erwartet": "0 erreur console (RAHMEN_KONSOLE_ERWARTET de la maison)",
+      "gelesen": "Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"text/html\" — un chunk JS a recu du HTML",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Groupe de menu LOHN sous le role LN-Management",
+      "wo": "barre laterale, role LN-Management (substitue via Profil wechseln)",
+      "erwartet": "groupe « LOHN » contenant l'entree « Leistungsnachweise »",
+      "gelesen": "groupe « LOHN » absent du menu — a trancher : nom de groupe different sous ce role reel (VERWALTUNG ?), ou defaut d'app ; non tranche dans ce budget",
+      "ecran_manquant": false
+    }
+  ],
+  "sonde": "scripts/v10/schirm/proben/s86to90-service-worker-voie3.schirm.mjs",
+  "bords_non_rejoues": ["build neuf pendant saisie en cours", "activation differee du SW", "F5 apres activation", "cycle rejet/reprise du LN avec motif ecrit"],
+  "sol": "aucun semis pose (reconnaissance d'ecran pure, aucune ecriture) — rien a rendre",
+  "joue_par": "voie3-mesureur, lauf 2026-09-05 00:52 (SCHIRM-VOIE3.json)"
+}

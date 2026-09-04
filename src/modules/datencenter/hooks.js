@@ -120,7 +120,14 @@ export function useDatencenter(weeks, { drole = "" } = {}) {
     nurMeine, setNurMeine, nurOffen, setNurOffen,
     // 03.09.2026 — K-1725 : l'écran connaît déjà son profil (`drole`), il le
     // NOMME désormais à la porte, qui le juge par la matrice « dateien ».
-    bearbStatusSetzen: (id, st, akteur) => datencenterRepository.bearbStatusSetzen(id, st, akteur, drole),
+    // 04.09.2026, S68 — `notiz` est OPTIONNEL et volontairement non défauté :
+    // le `<select>` de la colonne « Stand » appelle à trois arguments et ne
+    // doit rien effacer, la boîte de Prüfung en passe quatre.
+    bearbStatusSetzen: (id, st, akteur, notiz) => datencenterRepository.bearbStatusSetzen(id, st, akteur, drole, notiz),
+    // 04.09.2026, S68 — réclamer la pièce à celui qui la porte (cloche
+    // `wichtig` + trace n°158). Le profil voyage jusqu'à la porte comme
+    // partout ailleurs dans ce centre.
+    unterlageAnfordern: (dok, akteur, notiz) => datencenterRepository.unterlageAnfordern(dok, { akteur, drole, notiz }),
     // 04.09.2026 — l'écran connaissait son profil et ne le disait qu'à UNE des
     // deux portes (K-1725 avait réparé le voisin, pas celle-ci) : la corbeille
     // du centre s'ouvrait à tout le monde. Il le nomme désormais aux deux.

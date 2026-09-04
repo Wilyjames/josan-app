@@ -1,0 +1,28 @@
+{
+  "nr": "S51",
+  "titre": "Ein Beleg, zweimal eingereicht",
+  "verdikt": "SANS_MESURE",
+  "motif": "La troupe partagee de l'Auteur 3 (P-S41-BAHNHOF-NORD, P-MA-KOWALSKI) est ABSENTE de la base d'exploitation a ce passage (verifie sous VERWALTUNG > Stammdaten : aucune trace). Sans ce sol, aucune valeur du tableau d'impact (Beleg 87,43 €/dateiIds=2, solde 12,57 €, poste Kraftstoff +87,43 €) n'est verifiable a l'ecran. Je n'ai PAS seme cette troupe moi-meme : elle est partagee par tout l'Auteur 3 (S41-S60, plusieurs voies mesurant EN MEME TEMPS ce soir) et la creer a l'aveugle, sans coordination, aurait risque une base a moitie semee sous une autre voie en train d'ecrire au meme moment — meme prudence que le rendu S41 du 04.09. Verifie en revanche en RECON (lecture seule) : tous les ecrans nommes par le tableau d'impact existent et repondent sous le role attendu — Kraftstoff (Belege & Konten, Rückzahlungen, Bericht), Lohn-Monat (via role Lohnbuchhaltung, cf. S52), Leistungsnachweise, Kostenmodell, Verlauf. Un point a d'abord semble rouge puis s'est explique par le CODE, pas par un defaut : sous le role Mitarbeiter (telephone), naviZu('PLANUNG','Kraftstoff') echoue — mais ce n'est PAS un ecran manquant : l'App.jsx (fonction MaAntraege, ~l.12312-12341) montre que l'employe atteint KraftstoffBereich (donc MeineAnfragen) DEPUIS l'onglet 'Anträge' en cliquant une entree 'Kraftstoff' qui monte bereich='kraftstoff', jamais depuis le menu lateral PLANUNG (qui n'existe pas pour ce role : la vue Mitarbeiter est un arbre de composants a part, tab='plan'|'stunden'|'chat'|'antr'|'material'|'profil'). Le chemin d'ecran existe dans le code source lu, il n'a simplement pas ete clique a ce passage (recon, budget de temps).",
+  "sonde": "scripts/v10/schirm/proben/s51-beleg-zweimal-voie1.schirm.mjs (recon, lecture seule, aucune ecriture)",
+  "akte": [
+    { "akt": "Administrator navigue VERWALTUNG > Stammdaten pour verifier la troupe P-S41-*/P-MA-KOWALSKI", "bildschirm": "Stammdaten", "knopf": "n/a (lecture)", "gelesen": "aucune trace de Kowalski ni de Bahnhof-Nord dans le corps de l'ecran", "verdikt": "ecran atteint, sol absent" },
+    { "akt": "role bascule sur Kraftstoff (Profil wechseln), navigue PLANUNG > Kraftstoff", "bildschirm": "Kraftstoff (KraftstoffLeitstand)", "knopf": "onglets ⛽ Anfragen / 🧾 Belege & Konten / ↩ Rückzahlungen / Σ Bericht", "gelesen": "quatre onglets rendus ; onglet « Belege & Konten » ouvert, corps lu (« Kraftstoff ‹ KW 37 · 07… »), aucune trace de KA-2026-0413/87,43 (sol absent)", "verdikt": "ecran atteint, structure complete, valeurs non verifiables (sol absent)" },
+    { "akt": "role bascule sur Mitarbeiter (telephone 390px), tentative naviZu(PLANUNG, Kraftstoff)", "bildschirm": "vue Mitarbeiter (arbre a part, tabs plan/stunden/chat/antr/material/profil)", "knopf": "n/a — le menu PLANUNG n'existe pas dans cette vue", "gelesen": "entree absente (attendu : le chemin reel est Anträge > bouton Kraftstoff > KraftstoffBereich, lu dans le code, non clique a ce passage)", "verdikt": "faux negatif de la sonde (mauvais chemin de navigation), pas un ecran manquant — voir motif" },
+    { "akt": "role bascule sur Geschäftsführung (chefin)", "bildschirm": "bascule de role", "knopf": "tuile « Geschäftsführung »", "gelesen": "bascule reussie", "verdikt": "ok" },
+    { "akt": "role bascule sur Teamleiter", "bildschirm": "bascule de role", "knopf": "tuile « Teamleiter »", "gelesen": "bascule reussie", "verdikt": "ok" },
+    { "akt": "role bascule sur LN-Management (lnb), navigue PLANUNG > Leistungsnachweise", "bildschirm": "Leistungsnachweise (ln)", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint" },
+    { "akt": "retour role Administrator, navigue STATISTIK > Kostenmodell", "bildschirm": "Kostenmodell (statkosten)", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint" },
+    { "akt": "navigue PROTOKOLL > Verlauf", "bildschirm": "Verlauf (wer hat was getan)", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint" }
+  ],
+  "rot": [
+    {
+      "was": "Sol prealable de l'Auteur 3 (Baustelle P-S41-BAHNHOF-NORD, Mitarbeiter P-MA-KOWALSKI, Beleg KA-2026-0413/B-2026-1188)",
+      "wo": "Stammdaten, LeitstandBelege, LeitstandRueckzahlungen, statkosten",
+      "erwartet": "la troupe partagee de l'Auteur 3 (SZENARIEN-100-TERRAIN.md, LA TROUPE, l.1594-1603)",
+      "gelesen": "base d'exploitation vide de tout semis P-S41-*/P-MA-KOWALSKI/KA-2026-0413",
+      "ecran_manquant": false
+    }
+  ],
+  "sol": "Aucune ecriture serveur effectuee (reconnaissance d'ecran seule, aucun objet P-KETTE-S51 seme). Rien a rendre.",
+  "joue_par": "voie1 (Sonnet, mesureur), 2026-09-05 nuit"
+}

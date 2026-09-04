@@ -20,6 +20,11 @@ import { dateienRepository } from "../../dateien/repository.js";
 import { KATEGORIEN, SORT_FELDER, katMeta, kategorieReihenfolge, BEARB_STATUS, bearbMeta } from "../logic.js";
 // §12.1/§12.2 — doublons et complétude par Baustelle.
 import DokumentPruefung from "./DokumentPruefung.jsx";
+// 04.09.2026, S68 — la PRÜFUNG d'UNE pièce : stand + note + demande au porteur.
+// À ne pas confondre avec `DokumentPruefung.jsx` juste au-dessus, qui est le
+// panneau d'ENSEMBLE (doublons, complétude, qualité, échéances) : celui-ci
+// s'ouvre sur une ligne et écrit ; l'autre lit tout le centre et n'écrit rien.
+import DokumentPruefDialog from "./DokumentPruefDialog.jsx";
 
 const datumLabel = (iso) => {
   if (!iso) return "—";
@@ -36,6 +41,7 @@ export default function DatencenterView({ data, toast, drole = "" }) {
   const [ordnen, setOrdnen] = useState(false);
   const [ansicht, setAnsicht] = useState(null);   // { dok, datei } — aperçu
   const [bearbeiten, setBearbeiten] = useState(null); // { id, name, kategorie }
+  const [pruefen, setPruefen] = useState(null);       // S68 — le document en cours de contrôle
   // Wortlaut 04.08 (40) : la suppression est une cascade automatique « avec
   // une documentation ». Ce protocole est la SEULE chose qui survit à une
   // Baustelle supprimée — il doit donc être lisible, pas seulement stocké.
@@ -288,6 +294,10 @@ export default function DatencenterView({ data, toast, drole = "" }) {
                         {BEARB_STATUS.map((st) =>
                           <option key={st} value={st}>{bearbMeta(st).ic + " " + tt(bearbMeta(st).label)}</option>)}
                       </select>
+                      {/* S68 — la note SE LIT sans ouvrir la boîte : une raison
+                          qu'il faut aller chercher n'est pas une raison. */}
+                      {d.bearbNotiz &&
+                        <div className="fns" data-testid={"stand-notiz-" + d.id}>✎ {d.bearbNotiz}</div>}
                     </td>
                     <td className="no-print" data-l={tt("Aktionen")}>
                       <div className="kf-lt-akt">
@@ -298,6 +308,13 @@ export default function DatencenterView({ data, toast, drole = "" }) {
                       {dz.papierkorb
                         ? <button className="linkbtn" onClick={() => wiederherstellen(d)}>↩ {tt("Wiederherstellen")}</button>
                         : <>
+                          {/* 04.09.2026, S68 — LA PORTE DE LA PRÜFUNG. Le
+                              `<select>` d'à côté pose un état d'un clic ; ici
+                              on l'EXPLIQUE (note) et on RÉCLAME la pièce à
+                              celui qui la porte. */}
+                          <button className="linkbtn" data-testid={"pruefen-" + d.id}
+                            onClick={() => setPruefen(d)}>🔍 {tt("Prüfen")}</button>
+                          {" "}
                           <button className="linkbtn" onClick={() => setBearbeiten({ id: d.id, name: d.name, kategorie: d.kategorie })}>✎ {tt("Bearbeiten")}</button>
                           {" "}
                           <button className="linkbtn del" onClick={() => entfernen(d)}>🗑</button>
@@ -332,6 +349,18 @@ export default function DatencenterView({ data, toast, drole = "" }) {
         const d = dz.meine.find((x) => x.id === id);
         if (d) ansehen(d);
       }} />
+
+      {/* 04.09.2026, S68 — PRÜFEN une pièce : stand + note + demande au
+          porteur. La boîte relit `dz.sichtbar` à chaque rendu pour ne jamais
+          montrer un stand périmé après une écriture d'un collègue. */}
+      {pruefen &&
+        <DokumentPruefDialog
+          dok={dz.sichtbar.find((x) => x.id === pruefen.id) || pruefen}
+          akteur={akteur}
+          onStand={(id, st, wer, notiz) => dz.bearbStatusSetzen(id, st, wer, notiz)}
+          onAnfordern={(d, wer, notiz) => dz.unterlageAnfordern(d, wer, notiz)}
+          onClose={() => setPruefen(null)}
+          toast={toast} />}
 
       {/* LÖSCH-PROTOKOLL (Wortlaut 40) : ce qui reste d'une suppression. */}
       {protokoll.length > 0 &&

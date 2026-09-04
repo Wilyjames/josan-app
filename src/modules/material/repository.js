@@ -1288,6 +1288,69 @@ const kv = {
     meldeNiedrigenBestand(artikelNeu);
     return neu;
   },
+
+  // ============================================================
+  //  05.09.2026, scénario S33 (« Der Austritt ») — RIEN NE SE REND TOUT SEUL.
+  //
+  //  La cascade du retrait d'un homme allait aux Dokumente, aux Nachweise,
+  //  aux Freigaben, aux Anträge et au Fuhrpark ; elle ne connaissait pas le
+  //  Material. Les articles sortis À SON NOM restaient « draußen » au nom d'un
+  //  homme que plus aucun écran ne montre : la ligne devenait invisible là où
+  //  on l'aurait traitée, et le stock comptait dehors une marchandise que
+  //  personne ne pouvait plus réclamer.
+  //
+  //  CE QUE CETTE PORTE NE FAIT PAS, et c'est le cœur de la règle : elle NE
+  //  REND RIEN. La signature d'échec du scénario est nommée — « le matériel
+  //  qui rentre tout seul ». Un homme qui part ne repose pas deux Handlampen
+  //  sur l'étagère en partant ; le stock ne bouge donc PAS d'un gramme ici.
+  //  `fehlschlagVerbuchen` (l.534), lui, écrit un mouvement de retour : ce
+  //  serait exactement le mensonge comptable que le scénario interdit.
+  //
+  //  Ce qui se fait : la position est MARQUÉE à traiter, avec la date et le
+  //  motif, une ligne de Verlauf par position (n°158), et UNE cloche à id
+  //  déterministe pour le profil Material — qui décidera, lui, entre
+  //  restitution, Fehlschlag ou perte. « 5 cloches, aucun doublon » (S33).
+  // ============================================================
+  async mitarbeiterEntfernt(mitarbeiterId, akteur = null) {
+    if (!mitarbeiterId) return { positionen: 0, artikel: 0 };
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    const offen = (S.bewegungen || []).filter((b) => b && b.typ === "ausgabe"
+      && b.empfaengerId === mitarbeiterId
+      && !b.storniert && !b.fehlgeschlagen && !b.austrittOffen);
+    if (!offen.length) return { positionen: 0, artikel: 0 };
+    const ts = new Date().toISOString();
+    const marke = { austrittOffen: true, austrittAm: ts,
+      austrittGrund: "Mitarbeiter entfernt — Material noch nicht zurück",
+      austrittMitarbeiterId: mitarbeiterId };
+    const ids = new Set(offen.map((b) => b.id));
+    const audit = [...(S.audit || []), ...offen.map((b) => ({ id: uid(),
+      aktion: "ausgabe_offen_nach_austritt", zielId: b.id, artikelId: b.artikelId,
+      baustelle: b.baustelle, menge: b.menge, wer: clean(akteur) || null,
+      grund: "Mitarbeiter entfernt", ts,
+      vorher: { status: "ausgegeben" }, nachher: { status: "offen nach Austritt" },
+      daten: { mitarbeiterId } }))];
+    // Le stock ne bouge pas : on ne touche NI `inventar` NI les quantités.
+    await sSet(MATERIAL_KEY, { ...S,
+      bewegungen: S.bewegungen.map((b) => (ids.has(b.id) ? { ...b, ...marke } : b)), audit });
+    const nameVon = (id) => {
+      const a = (S.inventar || []).find((x) => x.id === id);
+      return (a && a.name) || id || "Material";
+    };
+    for (const b of offen)
+      await logEreignis({ domaene: "material", aktion: "ausgabe_offen_nach_austritt",
+        akteur: clean(akteur) || "System", grund: "Mitarbeiter entfernt",
+        vorher: "ausgegeben", nachher: "offen nach Austritt", ref: b.id,
+        details: { mitarbeiterId, artikel: nameVon(b.artikelId), menge: b.menge,
+          baustelle: b.baustelle || null, empfaenger: b.empfaenger || null } });
+    materialMelden({ id: `mat-austritt:${mitarbeiterId}`, an: "dispo:material",
+      typ: "material_offen_nach_austritt", prioritaet: "wichtig",
+      titel: "Material noch draußen — Mitarbeiter entfernt",
+      text: offen.map((b) => `${nameVon(b.artikelId)} ×${b.menge ?? "—"}`).join(" · ")
+        + ` — ${offen[0].empfaenger || mitarbeiterId} wurde entfernt. Nichts wurde automatisch`
+        + " zurückgebucht: bitte Rückgabe, Fehlschlag oder Verlust entscheiden.",
+      ziel: { view: "matverfolgung" } });
+    return { positionen: offen.length, artikel: new Set(offen.map((b) => b.artikelId)).size };
+  },
 };
 
 function matKategorieGruppe(kategorie) {
@@ -1342,6 +1405,9 @@ const _materialRepositoryRoh = {
   async annahmeKorrigieren(bewegungId, daten, wer, opt) { return kv.annahmeKorrigieren(bewegungId, daten, wer, opt); },
   async stornoAufheben(id, grund, wer, opt) { return kv.stornoAufheben(id, grund, wer, opt); },
   async verlustBuchen(a) { return kv.verlustBuchen(a); },
+  // S33 (05.09.2026) : la branche Material de la cascade de l'Austritt. Elle
+  // MARQUE, elle ne rembourse pas — voir le bloc en tête de `kv`.
+  async mitarbeiterEntfernt(mitarbeiterId, akteur) { return kv.mitarbeiterEntfernt(mitarbeiterId, akteur); },
   async rueckgabeEntscheiden(a) { return kv.rueckgabeEntscheiden(a); },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin

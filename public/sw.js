@@ -93,9 +93,19 @@ async function kernVorladen() {
   return fehlt;
 }
 
+// S88 (04.09.2026) — `self.skipWaiting()` ÉTAIT ICI, sans condition. Le
+// nouveau build prenait donc la main sur TOUS les onglets ouverts à
+// l'instant du déploiement : le shell de l'ancien build redemandait ses
+// chunks, qui n'existaient plus, le serveur SPA répondait `index.html`
+// (« Failed to load module script … MIME type text/html », relevé à
+// l'écran le 04.09), et `lib/neuladung.js` rechargeait la page — avec,
+// dessous, les trois champs qu'Andrei venait de taper. La bascule est
+// désormais un ACTE : elle attend le mot de la personne (bandeau
+// « Neue Version verfügbar », `src/modules/pwa/neue-version.js`), et
+// jamais pendant une saisie. Sans contrôleur en place (toute première
+// visite), le navigateur active de lui-même : rien n'est ralenti.
 self.addEventListener("install", (e) => {
   e.waitUntil(kernVorladen());
-  self.skipWaiting();
 });
 self.addEventListener("activate", (e) => e.waitUntil((async () => {
   // purge des anciennes versions de cache (v1 …)
@@ -111,6 +121,11 @@ self.addEventListener("activate", (e) => e.waitUntil((async () => {
 // poste se comporte autrement que les autres. `postMessage("build?")`.
 self.addEventListener("message", (e) => {
   if (e.data === "build?" && e.source) e.source.postMessage({ sw: BUILD, cache: CACHE });
+  // S88 — LE SEUL chemin qui met le nouveau build aux commandes. Le mot
+  // vient du bandeau, donc de la personne, donc jamais au milieu d'une
+  // saisie. Il doit rester identique à `UEBERNAHME_WORT`
+  // (src/modules/pwa/neue-version.js) : les deux fichiers n'ont qu'un mot.
+  if (e.data === "uebernehmen") self.skipWaiting();
 });
 
 // ---------------------------------------------------------------------------

@@ -469,6 +469,64 @@ const _roh = {
     invalidiere();
     return nb;
   },
+
+  // ------------------------------------------------------------
+  //  05.09.2026, scénario S33 (« Der Austritt ») — LE LIT SE LIBÈRE À LA
+  //  DATE, ET LE LOYER S'ARRÊTE À LA DATE.
+  //
+  //  Mesuré en lisant la cascade : `verwaltungRepository.mitarbeiterEntfernt`
+  //  ne connaissait pas l'Unterkunft. Un homme retiré gardait donc une
+  //  Belegung OUVERTE (`bis` vide) — c'est-à-dire, pour tout le module, qu'il
+  //  dort encore là : le lit reste occupé pour la capacité (`kapazitaetsBilanz`
+  //  compte les nuits couvertes), la place ne se donne à personne d'autre, et
+  //  les nuits continuent d'entrer dans la répartition des loyers. La maison
+  //  payait un lit pour quelqu'un qui n'existe plus, sans que rien ne le dise.
+  //
+  //  DOCTRINE, celle du n°168/n°430 : on ne SUPPRIME pas le séjour — il a eu
+  //  lieu, et les mois déjà payés se relisent — on le FERME, à la date, avec
+  //  son motif. Le prorata du loyer en découle tout seul : le calcul compte
+  //  les nuits couvertes, et il n'y en a plus après `bis`.
+  //
+  //  DEUX GARDES reprises des portes voisines : (1) une fin ne peut jamais
+  //  précéder le début (`freigeben`, l.436 — sinon on fabrique une occupation
+  //  qui n'a pas eu lieu) ; (2) une occupation DÉJÀ close n'est pas rouverte
+  //  ni redatée — c'est de l'histoire.
+  // ------------------------------------------------------------
+  async mitarbeiterEntfernt(maId, akteur = null, stichtag = null) {
+    if (!maId) return { belegungen: 0, haeuser: 0 };
+    const alt = await _roh.liste();
+    const ende = clean(stichtag) || heuteIso();
+    const offen = [];
+    for (const u of alt)
+      for (const b of u.belegungen || [])
+        if (b && b.maId === maId && !b.bis) offen.push({ u, b });
+    if (!offen.length) return { belegungen: 0, haeuser: 0 };
+    const bisFuer = (b) => (ende < tagVon(b) ? tagVon(b) : ende);
+    const betroffeneHaeuser = new Set(offen.map((x) => x.u.id));
+    await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((u) => (betroffeneHaeuser.has(u.id)
+      ? { ...u, belegungen: (u.belegungen || []).map((b) => ((b && b.maId === maId && !b.bis)
+        ? { ...b, bis: bisFuer(b), beendetGrund: "Mitarbeiter entfernt",
+            beendetVon: (typeof akteur === "string" ? akteur : (akteur && akteur.name) || null),
+            beendetAm: new Date().toISOString() }
+        : b)) }
+      : u)) });
+    for (const { u, b } of offen)
+      await logEreignis({ domaene: "unterkunft", aktion: "belegung_beendet", akteur,
+        ref: u.id, grund: "Mitarbeiter entfernt",
+        vorher: `${tagVon(b)}→offen`, nachher: `${tagVon(b)}→${bisFuer(b)}`,
+        details: { wer: b.name || b.maId, mitarbeiterId: maId, haus: u.name,
+          bett: b.bett || null, freiAb: bisFuer(b) } });
+    invalidiere();
+    // Une seule cloche, id déterministe : « 5 cloches, aucun doublon » (S33).
+    await melde({ id: `uk-austritt:${maId}`, an: "dispo:unterkunft",
+      typ: "unterkunft_belegung_beendet", prioritaet: "wichtig",
+      titel: "Bett frei — Mitarbeiter entfernt",
+      text: offen.map(({ u, b }) => `${u.name || "—"}${b.bett ? ` · Bett ${b.bett}` : ""}`
+        + ` frei ab ${bisFuer(b)}`).join(" · ")
+        + ` — ${offen[0].b.name || maId} wurde aus dem Datencenter entfernt.`,
+      ziel: { view: "unterkunft" } });
+    return { belegungen: offen.length, haeuser: betroffeneHaeuser.size };
+  },
 };
 
 export const unterkunftRepository = seriellesRepository(UNTERKUNFT_KEY, _roh, { nurLesen: ["liste"] });

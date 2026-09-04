@@ -870,6 +870,15 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                           <span className="kf-chip blau">🚧 {o.baustelle}</span>
                           {o.ueberfaellig && <span className="kf-chip rot" title={tt(ueberfaelligGrundLabel(o.grund))}>⏰ {tt("überfällig")}</span>}
                           {(o.inPruefung || 0) > 0 && <span className="kf-chip orange">⏳ {o.inPruefung} {tt("in Prüfung")}</span>}
+                          {/* 05.09.2026, S33 — « rien ne se rend tout seul ». Le
+                              porteur a quitté la maison ; le matériel, lui, est
+                              resté dehors. Rien n'a été rebooké : la position
+                              porte la marque et attend une DÉCISION humaine
+                              (Rückgabe, Fehlschlag ou Verlust). */}
+                          {(bewegungen || []).some((b) => b && b.austrittOffen
+                            && b.artikelId === o.artikelId && b.baustelle === o.baustelle)
+                            && <span className="kf-chip rot" title={tt("Der Empfänger wurde aus dem Datencenter entfernt. Nichts wurde automatisch zurückgebucht.")}>
+                              🚪 {tt("Empfänger entfernt")}</span>}
                         </div>
                         <div className="kf-item-z" style={{ flexWrap: "wrap" }}>
                           <span><b>{o.menge}</b> {tt("draußen")} · {tt("seit")} {zeit(o.seit)}</span>

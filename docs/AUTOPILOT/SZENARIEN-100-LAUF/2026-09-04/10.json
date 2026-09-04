@@ -1,0 +1,42 @@
+{
+  "nr": "S10",
+  "titre": "Der Vorschuss, der im September geschnitten wird",
+  "verdikt": "SANS_MESURE",
+  "motif": "L'ecran du Vorschuss existe et porte deja, a vide, exactement la doctrine testee par le scenario (voir akte 1 : « die Entscheidung treffen Geschäftsführung oder Teamleiter », pas l'einsatzleiter). Mais Hasan Yilmaz (P-KETTE-GERING36) n'existe pas dans Stammdaten et n'a donc aucune heure de septembre (36,00 h attendues) : je ne peux ni deposer un Vorschuss credible en son nom (ce serait ecrire sur un homme dont le taux/langue/contrat n'est pas pose), ni verifier la coupe 648,00/300,00/348,00 EUR en Lohn-Monat, ni le DATEV. Deposer et faire approuver un Antrag isole sans le Mitarbeiter qui le porte aurait laisse un ecrit orphelin dans la base d'exploitation reelle, contraire a la consigne de ne rien laisser derriere moi que je ne puisse nettoyer proprement dans le temps imparti.",
+  "sonde": "scripts/v10/schirm/proben/s06-recon6-ecrans-cibles.schirm.mjs, s06-recon7-mots-cles.schirm.mjs (lecture seule, aucune ecriture)",
+  "akte": [
+    {
+      "akt": "Administrator navigue KOMMUNIKATION > Anträge et lit le bloc Vorschuss",
+      "bildschirm": "Anträge",
+      "bildschirm_erreicht": true,
+      "knopf": "💶 VORSCHÜSSE (bloc present, 0 offen)",
+      "gelesen": "\"💶 VORSCHÜSSE (0 offen) Eigener Vorschuss-Bereich — die Entscheidung treffen Geschäftsführung oder Teamleiter. Keine offenen Vorschüsse.\"",
+      "verdikt": "ecran atteint ET doctrine confirmee a l'ecran : l'einsatzleiter n'est pas nomme comme decideur, seuls Geschäftsführung/Teamleiter le sont — coherent avec le bord joue par S10 (Nadine ne peut qu'accorder... non, que TRANSMETTRE)"
+    },
+    {
+      "akt": "Administrator navigue VERWALTUNG > Lohn-Monat 2026-09 a la recherche d'un onglet Abzüge/Vorschuss",
+      "bildschirm": "Lohn-Monat",
+      "bildschirm_erreicht": true,
+      "knopf": "n/a — mot-cle « Abzüge » absent du texte de l'onglet par defaut « Alle Mitarbeiter »",
+      "gelesen": "\"Keine Einsätze in diesem Monat.\"",
+      "verdikt": "ecran atteint, onglet Abzüge non tranche (autres onglets non explores faute de temps), donnee absente"
+    },
+    {
+      "akt": "Administrator navigue Datencenter/Stammdaten a la recherche de Hasan Yilmaz",
+      "bildschirm": "Stammdaten",
+      "bildschirm_erreicht": true,
+      "knopf": "NM Neuer Mitarbeiter / + Mitarbeiter (boutons de creation confirmes presents)",
+      "gelesen": "Hasan Yilmaz absent des 66 Mitarbeiter reels et de tout semis P-KETTE-*",
+      "verdikt": "ecran atteint, bouton de creation present, homme absent"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Hasan Yilmaz (P-KETTE-GERING36, 18,00 EUR/h) et ses 36,00 h de septembre",
+      "wo": "Stammdaten, Lohn-Monat 2026-09",
+      "erwartet": "Brutto 648,00 EUR, puis apres coupe du Vorschuss : Abzüge 300,00 EUR, Auszahlung 348,00 EUR",
+      "gelesen": "Mitarbeiter absent, 0 Einsätze",
+      "ecran_manquant": false
+    }
+  ]
+}

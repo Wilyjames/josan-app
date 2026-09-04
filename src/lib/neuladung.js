@@ -22,6 +22,8 @@
 //  tourner la page en boucle.
 // ============================================================
 
+import { saisieLaeuftIrgendwo } from "../modules/pwa/neue-version.js";
+
 /** Fenêtre pendant laquelle on ne retente PAS un rechargement automatique. */
 export const NEULADUNG_SPERRE_MS = 60000;
 
@@ -38,16 +40,27 @@ export function sollNeuLaden(letzterVersuchTs, jetztTs) {
 /** Le brancheur — appelé une fois par `main.jsx`. `sessionStorage` (et non
  *  localStorage) : la marque suit l'ONGLET — un autre onglet a le droit à
  *  son propre essai, et fermer l'onglet efface l'histoire. */
-export function installiereChunkNeuladung({ fenster = window, speicher = null } = {}) {
+export function installiereChunkNeuladung({ fenster = window, speicher = null, laeuftEingabe = null } = {}) {
   const MARKE = "josan-chunk-neuladung";
   const lager = speicher || ((() => { try { return fenster.sessionStorage; } catch { return null; } })());
+  // S88 (04.09.2026) — CE RECHARGEMENT ÉTAIT AVEUGLE. Il partait au premier
+  // `vite:preloadError`, y compris pendant qu'Andrei tapait son
+  // Leistungsnachweis : « la saisie effacée par le rechargement (3 champs
+  // perdus) » est la première signature d'échec que S88 nomme. Un chunk
+  // préchargé qui manque n'est pas une urgence : il le redeviendra au
+  // prochain écran. La saisie, elle, ne se rejoue pas.
+  const eingabe = typeof laeuftEingabe === "function" ? laeuftEingabe : saisieLaeuftIrgendwo;
   fenster.addEventListener("vite:preloadError", (e) => {
     let letzte = 0;
     try { letzte = +(lager && lager.getItem(MARKE)) || 0; } catch { /* stockage bloqué */ }
     if (!sollNeuLaden(letzte, Date.now())) return; // déjà tenté : on laisse l'erreur se voir
-    try { lager && lager.setItem(MARKE, String(Date.now())); } catch { /* stockage bloqué */ }
-    // On empêche l'erreur de casser le rendu en cours : le rechargement EST la réponse.
+    let besetzt = false;
+    try { besetzt = !!eingabe(); } catch { /* pas de DOM : rien à protéger */ }
+    // On empêche l'erreur de casser le rendu en cours, saisie ou pas :
+    // c'est le RECHARGEMENT qui attend, pas la protection de l'écran.
     if (typeof e.preventDefault === "function") e.preventDefault();
+    if (besetzt) return;                      // la saisie passe avant le build
+    try { lager && lager.setItem(MARKE, String(Date.now())); } catch { /* stockage bloqué */ }
     fenster.location.reload();
   });
 }

@@ -1,0 +1,25 @@
+{
+  "nr": "S90",
+  "titre": "Der Master legt den Schalter um, während sechs Sitzungen leben",
+  "verdikt": "SANS_MESURE",
+  "motif": "L'acte central (allumer/eteindre app:demoglobal, la 'Globale Demo') N'A PAS ETE DECLENCHE, par refus delibere : Wilfrid a interdit la Globale Demo (04.09 16h10, « la demo n'est pas toujours identique a l'app »), et le mecanisme que S90 nomme (DiagnoseView, GLOBAL_DEMO_KEY) est PRECISEMENT ce meme drapeau — REEL, hors prefixe demo, PARTAGE par les cinq voies mesureurs tournant en parallele au meme instant : un clic aurait fait basculer leurs sessions en meme temps que la mienne (le scenario le dit lui-meme : 'le cycle temps reel fait basculer LES SESSIONS OUVERTES'). Meme refus deja pose par la voie 1 sur son propre lot pour la meme raison (_s76-80-pilotage-gemeinsam.mjs). La PORTE elle-meme a ete verifiee presente : System-Health atteint sous master, bouton nommant 'Demo' trouve a l'ecran. Lohn-Monat reel relu (echec de navigation, meme symptome que S89, cf rot[]).",
+  "akte": [
+    {"akt": "Atteindre SYSTEM > System-Health, chercher le bouton Demo", "bildschirm": "DiagnoseView", "knopf": "menu lateral SYSTEM", "gelesen": "ecran atteint ; un bouton nommant 'Demo' est present", "verdikt": "VERT"},
+    {"akt": "Basculer app:demoglobal ON puis OFF (six sessions vivantes, saisie en cours chez Nadine)", "bildschirm": "toutes les sessions ouvertes (barre DEMO)", "knopf": "bouton Demo (DiagnoseView)", "gelesen": "NON DECLENCHE — refus delibere : drapeau reel partage entre 5 voies en cours, interdiction expresse de Wilfrid", "verdikt": "SANS_MESURE"},
+    {"akt": "Profil wechseln -> Lohnbuchhaltung, atteindre LOHN > Lohn-Monat (verifier inchange)", "bildschirm": "LohnBereich", "knopf": "menu lateral + tuile Lohnbuchhaltung", "gelesen": "role Lohnbuchhaltung actif, MAIS groupe « LOHN » absent du menu rendu sous ce role", "verdikt": "ROUGE"},
+    {"akt": "Atteindre PROTOKOLL > Verlauf (2 lignes reelles attendues, ON/OFF)", "bildschirm": "VerlaufView", "knopf": "menu lateral", "gelesen": "ecran atteint, texte rendu (aucune ligne ON/OFF a y chercher, aucun basculement declenche)", "verdikt": "VERT"}
+  ],
+  "rot": [
+    {
+      "was": "Groupe de menu LOHN sous le role Lohnbuchhaltung",
+      "wo": "barre laterale, role Lohnbuchhaltung (substitue via Profil wechseln)",
+      "erwartet": "groupe « LOHN » contenant l'entree « Lohn-Monat »",
+      "gelesen": "groupe « LOHN » absent du menu — meme symptome que S89, non tranche (nom de groupe reel different sous ce role, ou defaut d'app)",
+      "ecran_manquant": false
+    }
+  ],
+  "sonde": "scripts/v10/schirm/proben/s86to90-master-schalter-voie3.schirm.mjs",
+  "bords_non_rejoues": ["six sessions vivantes simultanees", "saisie en cours interrompue par la bascule", "conservation de la langue de Krzysztof (pl) pendant la demo", "hors-ligne pendant la demo", "refus d'un profil non-master de rallumer la demo"],
+  "sol": "aucun semis pose, drapeau app:demoglobal jamais touche (refuse) — rien a rendre",
+  "joue_par": "voie3-mesureur, lauf 2026-09-05 00:52 (SCHIRM-VOIE3.json)"
+}

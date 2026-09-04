@@ -21,6 +21,8 @@
 import React from "react";
 import { tt } from "../i18n.js";
 import { istVeralteterChunk, darfNeuLaden } from "../lib/chunkFehler.js";
+// S88 — la saisie en cours passe avant le rechargement automatique.
+import { saisieLaeuftIrgendwo } from "../modules/pwa/neue-version.js";
 
 const MARKE = "diag:neuladen";
 
@@ -34,6 +36,11 @@ const merkeNeuladen = (t) => {
 /** Le rechargement, isolé pour que le banc puisse l'observer. */
 export function versucheNeuLaden(fehler, jetzt = Date.now()) {
   if (!istVeralteterChunk(fehler)) return false;
+  // S88 — ① ne recharge PAS par-dessus une saisie. L'écran cassé est déjà
+  // remplacé, ici même, par le message et son bouton (branche ②) : la
+  // personne rechargera quand elle aura fini. Trois champs tapés valent
+  // plus qu'un clignotement épargné.
+  try { if (saisieLaeuftIrgendwo()) return false; } catch { /* pas de DOM */ }
   const online = typeof navigator === "undefined" ? true : navigator.onLine;
   if (!darfNeuLaden({ zuletzt: zuletztGeladen(), jetzt, online })) return false;
   merkeNeuladen(jetzt);

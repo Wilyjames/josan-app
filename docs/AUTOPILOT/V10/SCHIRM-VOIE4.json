@@ -1,0 +1,151 @@
+{
+  "joue_le": "2026-09-04T23:50:01.400Z",
+  "rapport": "SCHIRM-VOIE4.json",
+  "aufruf": "--serveur --url http://localhost:4197 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100-voie4 --filtre s85-voie4-confirm",
+  "base": "http://localhost:4197",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "s85-voie4-confirm",
+      "origine": "SZENARIEN-100-LAUF/2026-09-04/85.json (ROUGE) + 85.fix.json (correcteur, NetzBand.jsx) — passage de confirmation",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "la session arrive connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "le role Administrator est actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "s85c : role « Einsatzleitung » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s85c : ecran « KOMMUNIKATION > Durchführung » atteint sous Einsatzleitung"
+        },
+        {
+          "ok": true,
+          "phrase": "s85c : ecran « KOMMUNIKATION > Bestätigungen » atteint sous Einsatzleitung"
+        },
+        {
+          "ok": true,
+          "phrase": "s85c : la coquille hors ligne ne renvoie PAS a l'AuthGate (session locale reconnue sans reseau)"
+        },
+        {
+          "ok": true,
+          "phrase": "s85c : la coquille hors ligne n'est pas un ecran blanc"
+        },
+        {
+          "ok": false,
+          "phrase": "s85c : le bandeau hors ligne (« offline/hors ligne/kein netz/keine verbindung ») est trouve dans le corps de la page pendant le controle offline — TOUJOURS ABSENT, corps lu : « Profil wird geladen …»"
+        },
+        {
+          "ok": true,
+          "phrase": "s85c : apres retour en ligne, la session est toujours vivante (survit au cycle offline/online)"
+        },
+        {
+          "ok": true,
+          "phrase": "s85c : role « Einsatzleitung » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s85c : ecran « KOMMUNIKATION > Durchführung » (AZK) toujours atteint apres le cycle offline"
+        },
+        {
+          "ok": true,
+          "phrase": "s85c : ecran « PROTOKOLL > Verlauf (wer hat was getan) » atteint sous Administrator"
+        },
+        {
+          "ok": false,
+          "phrase": "3 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: net::ERR_INTERNET_DISCONNECTED @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/profiles?select=role%2Cdrole%2Cmitarbeiter_id%2Cemail%2Caktiv&id=eq.31a7c115-5c98-4306-90f3-a"
+        }
+      ],
+      "mesures": {
+        "s85c_offline_pose": true,
+        "s85c_diag_onLine_et_dom": {
+          "onLine": true,
+          "aNetzBand": false,
+          "bodyHTML": "\n<div id=\"root\"><div style=\"min-height: 100vh; background: rgb(12, 24, 38); display: flex; align-items: center; justify-content: center; color: rgb(136, 148, 162); font-family: var(--jf);\"><span>Profil wird geladen …</span></div></div>\n<!-- 03.09.2026 (17 h 30), R24 A8 : le voile a froid est le SEUL texte vu avant\n     que l app ne parle — il ne parlait qu allemand. Il suit desormais la langue\n     de connexion enregistree (josan_login_lang, AuthGate) ou celle du\n     navigateur ; l allemand reste le repli ecrit dans la page. Six mots, en\n     dur : aucun dictionnaire n est charge a cet instant. -->\n<script>\ntry{\n  var b0l=(localStorage.getItem(\"josan_login_lang\")||navigator.language||\"de\").slice(0,2).toLowerCase();\n  var b0m={de:\"wird geladen\",fr:\"chargement\",en:\"loading\",tr:\"yükleniyor\",pl:\"ładowanie\",ro:\"se încarcă\"};\n  var b0e=document.querySelector(\"#boot0 .b0sub\");\n  if(b0e&&b0m[b0l])b0e.textContent=b0m[b0l];\n}catch(e){}\n</script>\n\n\n"
+        },
+        "s85c_offline_leve": true,
+        "s85c_offline_etat": {
+          "formulaireConnexion": false,
+          "corps": "Profil wird geladen …",
+          "ecranBlanc": false,
+          "onLine": true,
+          "aNetzBand": false,
+          "bodyHTML": "\n<div id=\"root\"><div style=\"min-height: 100vh; background: rgb(12, 24, 38); display: flex; align-items: center; justify-content: center; color: rgb(136, 148, 162); font-family: var(--jf);\"><span>Profil wird geladen …</span></div></div>\n<!-- 03.09.2026 (17 h 30), R24 A8 : le voile a froid est le SEUL texte vu avant\n     que l app ne parle — il ne parlait qu allemand. Il suit desormais la langue\n     de connexion enregistree (josan_login_lang, AuthGate) ou celle du\n     navigateur ; l allemand reste le repli ecrit dans la page. Six mots, en\n     dur : aucun dictionnaire n est charge a cet instant. -->\n<script>\ntry{\n  var b0l=(localStorage.getItem(\"josan_login_lang\")||navigator.language||\"de\").slice(0,2).toLowerCase();\n  var b0m={de:\"wird geladen\",fr:\"chargement\",en:\"loading\",tr:\"yükleniyor\",pl:\"ładowanie\",ro:\"se încarcă\"};\n  var b0e=document.querySelector(\"#boot0 .b0sub\");\n  if(b0e&&b0m[b0l])b0e.textContent=b0m[b0l];\n}catch(e){}\n</script>\n\n\n"
+        },
+        "s85c_bilan": {
+          "motif": "confirmation du rouge du 04.09 : le bandeau hors ligne (NetzBand.jsx, fix 85.fix.json) est cherche AU MEME point exact — reload hors ligne sur une session deja vivante, ecran d'attente d'AuthGate — avec le MEME filtre regex que la sonde d'origine. Non rejoue (memes limites que le 04.09) : connexion reelle d'un mitarbeiter hors ligne au demarrage a froid, double tap, 18 min reelles hors ligne — compte-temoin partage, meme prudence que S57."
+        }
+      },
+      "console_erreurs": [
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/profiles?select=role%2Cdrole%2Cmitarbeiter_id%2Cemail%2Caktiv&id=eq.31a7c115-5c98-4306-90f3-af3ca1e9ebfb",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/profiles?select=role%2Cdrole%2Cmitarbeiter_id%2Cemail%2Caktiv&id=eq.31a7c115-5c98-4306-90f3-af3ca1e9ebfb",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/profiles?select=role%2Cdrole%2Cmitarbeiter_id%2Cemail%2Caktiv&id=eq.31a7c115-5c98-4306-90f3-af3ca1e9ebfb"
+      ],
+      "ladungen": 3
+    }
+  ],
+  "verdict": "ROUGE",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100-voie4",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 4.4,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-05T00:44:48.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100-voie4 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-04T23:39:16.051Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 4,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

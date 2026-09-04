@@ -51,7 +51,27 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
   // (`stammdaten.schreibrechte`) entre par la porte, comme au Wochenplan
   // (App.jsx) et au Fuhrpark. Tant que l'écran parent ne la passe pas, `null`
   // = la règle standard : le comportement d'aujourd'hui, inchangé.
-  schreibRechte = null }) {
+  schreibRechte = null,
+  // ============================================================
+  //  05.09.2026, S79 — LE MODE « ÉTAT & RÉOUVERTURE ».
+  //
+  //  Le panneau ne vivait QUE dans le Lohn-Monat (`lohnauto`), l'écran où les
+  //  chiffres se forment. C'est juste pour FERMER : la clôture prend une photo
+  //  du salaire, et une photo se prend là où le salaire se calcule. Ce n'est
+  //  PAS juste pour ROUVRIR : rouvrir ne demande qu'un motif, et le droit
+  //  `abschluss` est réglable dans la matrice (§14.2) — un Teamleiter à qui la
+  //  Geschäftsführung donne ce droit n'avait AUCUNE entrée de menu qui mène à
+  //  la porte. Mesuré à l'écran le 04.09 (S79, sonde `_s76-80-pilotage`) : le
+  //  droit d'écriture est dynamique, la visibilité de l'écran était statique,
+  //  et les deux ne se rencontraient jamais.
+  //
+  //  `nurZustand` rend le panneau SANS les chiffres du mois en cours : l'état
+  //  (offen / geschlossen), la photo déjà prise, la porte de réouverture avec
+  //  son motif obligatoire, et le renvoi vers le Lohn-Monat pour la clôture
+  //  elle-même. Aucun droit n'est élargi : `darfSchliessen` reste le seul juge,
+  //  et sans `lohnRes` on n'offre pas un bouton qui figerait une photo vide.
+  // ============================================================
+  nurZustand = false }) {
   const [busy, setBusy] = useState(false);
   const [grund, setGrund] = useState("");
   const [oeffnenOffen, setOeffnenOffen] = useState(false);
@@ -125,7 +145,32 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
     setBusy(false);
   };
 
+  // ============================================================
+  //  05.09.2026, S79 — ROUVRIR UN MOIS DE PAIE SE DEMANDE AUSSI.
+  //
+  //  La clôture pose la question depuis le 04.09 (règle (1) de Wilfrid) ; la
+  //  RÉOUVERTURE, elle, partait au premier clic sur « Öffnen ». C'est pourtant
+  //  le geste qui DÉVERROUILLE les heures, les taux et les suppléments de tout
+  //  un mois pour tous les hommes — et depuis ce jour la porte est atteignable
+  //  par tout profil que la matrice nomme, pas seulement par les trois du
+  //  standard. On redit donc ce qui va se passer, motif compris, avant d'agir.
+  //  Pas de `wort:` : le motif obligatoire est déjà la frappe qui engage.
+  //
+  //  LES MOTS SONT CEUX DU VOISIN, PAS DES NEUFS. `LohnBereich#freigabeZurueck`
+  //  pose déjà la même question pour le même fait (« les heures et les taux
+  //  redeviennent modifiables, ton nom et ton motif partent au Verlauf ») et sa
+  //  phrase est traduite dans les cinq langues. On ne rouvre pas la paie
+  //  autrement dans deux écrans, et le n°232 ne reçoit aucune clef muette.
+  // ============================================================
   const oeffnen = async () => {
+    const ja = await frage({
+      titel: tt("Monat wieder öffnen"),
+      text: `${monatLabel} · „${grund.trim()}“`,
+      details: tt("Die Stunden und Sätze dieses Monats werden wieder änderbar. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf, und der Mitarbeiter wird benachrichtigt."),
+      gefahr: true,
+      okLabel: tt("Öffnen"),
+    });
+    if (!ja) return;
     setBusy(true);
     try {
       await abschlussRepository.oeffnen({ monat, grund, rolle: drole, schreibRechte,
@@ -150,8 +195,12 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
             ✓ {tt("geschlossen")}{ab.geschlossenVon ? " · " + ab.geschlossenVon : ""}</span>
           : pruefung && pruefung.bereit
             ? <span className="wchip" style={{ background: C.lineSoft, color: C.green }}>{tt("bereit")}</span>
+            // 05.09.2026, S79 : sans `pruefung` (mode `nurZustand`) le panneau
+            // ne SAIT pas combien de points restent ouverts. Il disait
+            // « — offen », un tiret qui se lit comme un chiffre manquant ; il
+            // dit maintenant l'état qu'il connaît vraiment : le mois est ouvert.
             : <span className="wchip" style={{ background: C.lineSoft, color: C.amber }}>
-              {pruefung ? pruefung.offenGesamt : "—"} {tt("offen")}</span>}
+              {pruefung ? `${pruefung.offenGesamt} ${tt("offen")}` : tt("offen")}</span>}
       </div>
       <div className="sec-b">
         {!geschlossen && (
@@ -187,7 +236,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
                 </div>
               );
             })}
-            {darfSchliessen && (
+            {darfSchliessen && !nurZustand && (
               <div className="kf-beleg-row" style={{ marginTop: 10 }}>
                 {pruefung && pruefung.bereit
                   ? <button className="btn-prim" disabled={busy} onClick={() => schliessen(false)}>
@@ -197,6 +246,18 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
                     🔒 {tt("Trotzdem schließen")}</button>}
                 {pruefung && !pruefung.bereit &&
                   <span className="fns">{tt("Die offenen Punkte werden im Abschluss vermerkt.")}</span>}
+              </div>
+            )}
+            {/* 05.09.2026, S79 — ON NE FERME PAS UN MOIS SANS SA PHOTO. Ici les
+                chiffres du mois ne sont pas calculés (`lohnRes` absent) : un
+                bouton « schließen » figerait un instantané vide, exactement le
+                cas dégradé que `repository.js:116-127` décrit et qu'on ne
+                fabrique pas exprès. On dit donc OÙ la clôture se prend — avec
+                les mots que l'app emploie déjà ailleurs, jamais une phrase
+                neuve qui retomberait en allemand chez un lecteur turc (n°232). */}
+            {darfSchliessen && nurZustand && (
+              <div className="hint" style={{ marginTop: 10 }}>
+                🔒 {tt("Monat schließen")} — {tt("Öffnen in")} {tt("Lohn-Monat")}
               </div>
             )}
           </>

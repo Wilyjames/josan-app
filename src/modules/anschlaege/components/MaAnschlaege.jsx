@@ -9,6 +9,7 @@ import { getFile } from "../../../lib/files.js";
 import { frage } from "../../../lib/frage.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { useAnschlaege } from "../hooks.js";
+import { lesungGueltig } from "../logic.js";
 
 //  Même écriture de date que côté Disposition (SchwarzesBrett.jsx l.23) —
 //  une seule façon de lire un jour dans la maison.
@@ -65,6 +66,11 @@ export default function MaAnschlaege({ me, istSakra = false, toast, quittiert = 
         const signiertAm = ((an.lesungen || {})[a.id] || {})[an.leserId] || null;
         const nachSignatur = !!(signiertAm && a.geaendertAm
           && String(a.geaendertAm) > String(signiertAm));
+        // S72 — la signature a-t-elle CESSÉ DE VALOIR ? Seul un changement de
+        // FOND (`inhaltGeaendertAm`, posé par la porte) l'invalide ; corriger
+        // la seule Zielgruppe garde le « ✎ » de la ronde ABC sans redemander
+        // une lecture que rien ne justifie.
+        const musErneutLesen = !!signiertAm && !lesungGueltig(a, signiertAm);
         return (
           <div key={a.id} className={"ma-an-item" + (gelesen ? "" : " ungelesen")}>
             <div className="ma-an-titel">{a.titel}</div>
@@ -90,7 +96,18 @@ export default function MaAnschlaege({ me, istSakra = false, toast, quittiert = 
                     sans une phrase neuve (qui serait sans ses cinq traductions,
                     banc A8) : l'avis redevient « ungelesen » à l'œil, comme
                     tout ce qu'on n'a pas encore lu. */}
-                {nachSignatur && <span className="wchip red">✎</span>}
+                {/* ============================================================
+                    05.09.2026, S72 — LA MARQUE DIT ENFIN CE QU ELLE DEMANDE.
+                    Depuis la ronde ABC, un « ✎ » rouge signalait qu'un texte
+                    avait bougé après ma signature — et rien de plus : le
+                    « gelesen ✓ » restait, le compteur me comptait parmi ceux
+                    qui avaient lu. S72 : « geändert am 24.09 — bitte erneut
+                    lesen », et le bilan retombe de 1/6 à 0/6. Ma signature
+                    n'est pas effacée (elle date un fait) : elle a cessé de
+                    valoir pour CE texte, donc le bouton de confirmation
+                    revient et l'avis redevient non lu.
+                    ============================================================ */}
+                {nachSignatur && <span className="wchip red">✎{musErneutLesen ? " " + tt("Bitte erneut lesen") : ""}</span>}
               </div>
             )}
             {a.dateiName && <button className="linkbtn" onClick={() => oeffnen(a)}>📎 {a.dateiName}</button>}

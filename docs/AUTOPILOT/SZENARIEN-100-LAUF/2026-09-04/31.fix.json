@@ -1,0 +1,57 @@
+{
+  "nr": "S31",
+  "korrektor": "Opus — phase 100 scenarios terrain, 04./05.09.2026",
+  "verdikt_mesureur": "ROUGE (2 rouges)",
+  "repariert": [
+    {
+      "was": "Le profil a qui le droit d ecriture est RETIRE (ou rendu) ne recevait aucune cloche : la porte ne sonnait que chez master et chefin (S83). L Einsatzleitung dont on retire `plan` l apprenait en butant sur « Speichern », un brouillon dans les mains — exactement la ligne « Notifications » du tableau d impact de S31 (« le profil touche est prevenu, pas laisse dans le noir »).",
+      "wo": "src/legacy/App.jsx — Stammdaten > rechteSpur(bereich,vorher,nachher), juste apres la boucle S83 [\"master\",\"chefin\"]",
+      "beweis": "src/__tests__/agenten-szenario-s31-recht-entzogen-bei-lebender-sitzung.test.js — bloc ⑥ (5 it) ; la cloche S83 reste intacte (agenten-bau7-app-monatsschloss-und-rueckwege.test.js ⑧ toujours vert)"
+    }
+  ],
+  "nicht_repariert_weil_kein_defekt": [
+    {
+      "was": "rouge n°2 du mesureur — « Mecanisme central (override retrait/restitution, refus session vivante, F5) non rejoue au geste »",
+      "urteil": "SANS MESURE, pas un defaut. Le mesureur a eu raison de ne pas muter la matrice : elle est un reglage GLOBAL, partage par les 8 acces reels et les 66 Mitarbeiter d une base d exploitation, sans semis prefixe qui s auto-nettoie. Les cellules machine du tableau d impact sont desormais jouees sur un magasin d overrides EN MEMOIRE par le banc S31 (blocs ①..⑤) : refus unentziehbar nomme, refus de la liste vide, override ecrit, retrait qui ne deborde sur AUCUN autre domaine (balayage des 15), restitution, retour au standard."
+    }
+  ],
+  "offen": [
+    {
+      "was": "401 console sur .../functions/v1/admin-accounts, 1x par sonde (rouge n°1)",
+      "wo": "src/legacy/App.jsx — DEUX copies de `callAdmin`/`loadKonten` (Konten Dispo et Stammdaten), chacune sous useEffect(()=>{if(isAdmin)loadKonten();},[]) ; porte serveur : supabase/functions/admin-accounts/index.ts lignes 40-49",
+      "warum_offen": "Mesure hors scenario, PARTAGEE par S31 a S35 (meme sonde _s31-35-hommes-gemeinsam.mjs, meme phrase dans 32/33/34/35.json) : quatre correcteurs voient le meme fait sur le meme fichier partage — une reparation prise unilateralement dans App.jsx aurait collisionne. Et la cause n est pas tranchable a la source : le corps `Nicht angemeldet` (401) n arrive que si le jeton n est pas lu, or AuthGate ne rend l app qu avec une session vivante et les lectures app_state (memes jetons) passaient. Deux causes candidates, toutes deux HORS src/ : (a) supabase-js `_getAccessToken` retombe sur la clef publiable `sb_publishable_...` quand getSession() rend null a l instant du montage — le client envoie alors une clef qui n est pas un JWT et le garde de la fonction repond 401 ; (b) le portail Edge Functions rejette le JWT avant meme d entrer dans la fonction (verify_jwt contre un secret qui n est plus celui qui signe la session). Ce qu il faut pour trancher : une sonde qui lit le CORPS de la reponse 401 (`Nicht angemeldet` = notre garde ; `Invalid JWT` = le portail) et le header Authorization envoye."
+    },
+    {
+      "was": "Le nom de la cloche : le tableau de S31 attend `schreibrecht_geaendert`, l app emet `typ:\"recht_geaendert\"`",
+      "wo": "src/legacy/App.jsx rechteSpur ; src/modules/notifications/ereignisse.js rechtEntzogenNotif",
+      "warum_offen": "Le typ `recht_geaendert` est celui de la maison depuis Q21 et il est tenu par quatre bancs (agenten-axe-r17, agenten-notifications-konto-adresse, agenten-app-q21, agenten-bau7 ⑧). Le renommer pour un mot du document aurait desarme des bancs verts. Le FAIT du tableau (le profil touche est prevenu) est desormais vrai ; seul le mot differe. A trancher par la session si le document doit primer."
+    },
+    {
+      "was": "npx vitest — n158-kein-akt-ohne-spur.test.js ⑩ rouge dans l arbre partage",
+      "wo": "src/__tests__/n158-kein-akt-ohne-spur.test.js:351 — « verwaltung.psaLieferungStornieren » trace desormais, son nom doit sortir de BEKANNT",
+      "warum_offen": "Ce n est pas mon chantier : src/modules/verwaltung/repository.js est modifie par un autre correcteur en ce moment meme (git status). Le nom reste dans la liste des dispenses de SON edit. Mes trois autres bancs sont verts."
+    },
+    {
+      "was": "eslint — 3 erreurs dans src/legacy/App.jsx, hors de ma region",
+      "wo": "App.jsx 76:10 'maStartZiel' defini jamais utilise ; 591:88 et 596:35 'setMaOhneAkte' non defini",
+      "warum_offen": "Edit en vol d un autre correcteur (lignes 76 et 591 ; ma reparation est a la ligne 10567+). Ma region ne leve rien, mon banc est propre."
+    }
+  ],
+  "fichiers": [
+    "src/legacy/App.jsx",
+    "src/__tests__/agenten-szenario-s31-recht-entzogen-bei-lebender-sitzung.test.js",
+    "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/31.fix.json"
+  ],
+  "tests_verts": true,
+  "tests_kommando": "npx vitest run src/__tests__/agenten-szenario-s31-recht-entzogen-bei-lebender-sitzung.test.js src/__tests__/agenten-bau7-app-monatsschloss-und-rueckwege.test.js src/lib/__tests__/schreibrechte.test.js src/__tests__/n158-kein-akt-ohne-spur.test.js --no-file-parallelism",
+  "tests_bilan": "3 fichiers verts / 66 it verts ; 1 rouge etranger (n158 ⑩, chantier verwaltung d un autre correcteur)",
+  "i18n_manquant": [
+    { "de": "Schreibrecht entzogen", "fr": "Droit d'écriture retiré", "en": "Write permission withdrawn", "tr": "Yazma yetkisi kaldırıldı", "pl": "Odebrano prawo zapisu", "ro": "Drept de scriere retras" },
+    { "de": "Schreibrecht erhalten", "fr": "Droit d'écriture accordé", "en": "Write permission granted", "tr": "Yazma yetkisi verildi", "pl": "Przyznano prawo zapisu", "ro": "Drept de scriere acordat" },
+    { "de": "Du darfst hier nicht mehr schreiben.", "fr": "Tu ne peux plus écrire ici.", "en": "You can no longer write here.", "tr": "Burada artık yazamazsın.", "pl": "Nie możesz już tutaj pisać.", "ro": "Nu mai poți scrie aici." },
+    { "de": "Du darfst hier jetzt schreiben.", "fr": "Tu peux désormais écrire ici.", "en": "You can now write here.", "tr": "Artık burada yazabilirsin.", "pl": "Możesz teraz tutaj pisać.", "ro": "Acum poți scrie aici." }
+  ],
+  "css_manquant": [],
+  "gesaet": [],
+  "notes": "Aucun semis, aucune ecriture en base : la reparation est du code et un banc en memoire. La cloche des touches est bornee aux profils qui ENTRENT ou SORTENT de la liste (les deux sens : dire « entzogen » a qui vient de RECEVOIR le droit serait faux, lecon de rechtEntzogenNotif/Q21), master et chefin exclus pour ne pas doubler la cloche S83, id `recht-geaendert:<bereich>:<rolle>` deterministe (dix clics ne font pas dix cloches), ziel {view:\"konto\"} pour que la personne aille lire ce qu elle peut encore ecrire. La session n est PAS coupee : S31 nomme « session deconnectee de force » parmi ses signatures d echec."
+}

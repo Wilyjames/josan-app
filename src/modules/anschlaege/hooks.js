@@ -10,7 +10,7 @@ import {
 } from "./repository.js";
 import {
   anschlaegeFuer, alleAnschlaege, leserTokens, leserId as leserIdOf,
-  hatGelesen, lesungenBilanz, ungeleseneAnzahl, anschlagEmpfaenger, anschlagZiel,
+  hatGueltigGelesen, lesungenBilanz, ungeleseneAnzahl, anschlagEmpfaenger, anschlagZiel,
   offeneLeser,
 } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
@@ -70,12 +70,21 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
       lesungen,
       ungelesen,
       leserId: mId,
-      hatGelesen: (id) => hatGelesen(lesungen, id, mId),
-      bilanz: (id, gesamt) => lesungenBilanz(lesungen, id, gesamt),
+      // S72 — « lu » veut dire « lu DANS SA VERSION ACTUELLE » : la signature
+      // posée avant le dernier changement de fond ne compte plus (elle reste,
+      // elle date un fait — voir logic.js `lesungGueltig`). D'où l'annonce
+      // passée à la place de son seul id : le verdict a besoin d'elle.
+      anschlagVon: (id) => (liste || []).find((x) => x && x.id === id) || null,
+      hatGelesen: (id) => hatGueltigGelesen((liste || []).find((x) => x && x.id === id), lesungen, mId),
+      bilanz: (id, gesamt) => lesungenBilanz(lesungen, id, gesamt,
+        (liste || []).find((x) => x && x.id === id) || null),
       erstellen: async (payload) => {
         const { leser: L, empfaengerQuellen: Q } = ref.current;
+        // S72 — la porte relit la MEME matrice que l'écran, surcharges des
+        // Stammdaten comprises : elles voyagent avec le lecteur.
         const r = await anschlaegeRepository.erstellen({
           ...payload, von: payload.von || L.name || "—", vonRolle: payload.vonRolle || L.drole || null,
+          schreibRechte: (L && L.schreibRechte) || null,
         });
         // n°52 : l'annonce PRÉVIENT ceux qu'elle vise. Best-effort — un échec
         // de cloche ne doit jamais annuler une publication déjà écrite.
@@ -104,7 +113,8 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
       loeschen: async (id, grund) => {
         const { leser: L } = ref.current;
         await anschlaegeRepository.loeschen({ id, grund: grund || null,
-          von: (L && L.name) || null, vonRolle: (L && L.drole) || null });
+          von: (L && L.name) || null, vonRolle: (L && L.drole) || null,
+          schreibRechte: (L && L.schreibRechte) || null });
         refetch();
       },
       alsGelesen: async (id) => {
@@ -126,6 +136,7 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
         const r = await anschlaegeRepository.aendern({
           ...felder, id, grund,
           von: (L && L.name) || null, vonRolle: (L && L.drole) || null,
+          schreibRechte: (L && L.schreibRechte) || null,
         });
         try {
           const adressen = anschlagEmpfaenger(r.anschlag, Q || {});

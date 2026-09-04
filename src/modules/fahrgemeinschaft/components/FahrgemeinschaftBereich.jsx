@@ -320,6 +320,12 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
                 <span className="wchip slate">🕓 {f.abfahrtZeit || "—"}</span>
                 <span className={"wchip " + (freiePlaetze(f) ? "green" : "amber")}>
                   {freiePlaetze(f)} {tt("Platz/Plätze frei")}</span>
+                {/* 05.09.2026, S33 — le conducteur a quitté la maison. La Fahrt
+                    n'est pas supprimée (ses passagers ont besoin d'y aller) :
+                    elle DIT qu'il manque quelqu'un au volant, là où on la lit. */}
+                {f.fahrerFehlt
+                  ? <span className="wchip red" title={f.fahrerFehltGrund || ""}>⚠ {tt("Fahrer fehlt")}</span>
+                  : null}
               </div>
               {/* Bloc 25 + n°93 : les faits en puces — plus de ligne-serpent. */}
               <div className="uk-fakten">

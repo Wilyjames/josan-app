@@ -1,0 +1,21 @@
+{
+  "nr": "S33",
+  "titre": "Der Austritt : was ein Abgang durch ALLE Module mitnimmt",
+  "verdikt": "ROUGE",
+  "motif": "Reconnaissance reelle : le bouton d'Austritt (« … entfernen ») est present sur VERWALTUNG > Stammdaten, et les sept ecrans-consequence du tableau d'impact (Wochenplan/Einsatzleitung, Übergabe-Protokolle/Fuhrpark, Fahrgemeinschaft, Unterkunft, Material/Administrator faute de compte dedie, Lohn-Monat/Lohnbuchhaltung, Verlauf) sont tous atteints. AUCUN geste de retrait n'a ete joue : ni sur un Mitarbeiter reel (interdit absolu par la doctrine de la campagne), ni sur un Mitarbeiter fictif P-A2 cree pour l'occasion — creer ce dernier a l'aveugle (le formulaire Stammdaten exige Funktion/Vertragsart/Steuerklasse/Grundlohn dont la structure exacte n'avait pas ete verifiee au prealable) presentait un risque de ligne mal formee sur la base d'exploitation reelle, juge disproportionne pour le temps restant. La cascade elle-meme (confirmation en deux temps, double-clic, panne reseau en pleine cascade, ligne Lohn orpheline qui garde son nom) n'est donc PAS mesuree en valeur. Defaut reel mesure independamment du scenario : erreur console 401 (admin-accounts) sur chaque navigation.",
+  "sonde": "scripts/v10/schirm/proben/_s31-35-hommes-gemeinsam.mjs (probe s33, via s33-hommes-lot-voie2.schirm.mjs) — lecture seule",
+  "akte": [
+    { "akt": "Navigation VERWALTUNG > Stammdaten, recherche d'un bouton « … entfernen »", "bildschirm": "Datencenter/Stammdaten", "bild": "docs/AUTOPILOT/V10/BILDER/2026-09-04/v10-s33-01-stammdaten.jpeg", "knopf": "bouton contenant « entfernen »", "gelesen": "bouton present sur l'ecran", "verdikt": "porte de l'Austritt presente, non actionnee" },
+    { "akt": "Bascule Einsatzleitung, navigation PLANUNG > Wochenplan", "bildschirm": "Wochenplan", "bild": "n/a", "knopf": "Profil wechseln > Einsatzleitung", "gelesen": "entree active = Wochenplan", "verdikt": "ecran atteint" },
+    { "akt": "Bascule Fuhrpark, navigation FUHRPARK > Übergabe-Protokolle", "bildschirm": "Übergabe-Protokolle", "bild": "n/a", "knopf": "Profil wechseln > Fuhrpark", "gelesen": "entree active = Übergabe-Protokolle", "verdikt": "ecran atteint" },
+    { "akt": "Bascule Fahrgemeinschaft, navigation UNTERKUNFT & FAHRTEN > Fahrgemeinschaft", "bildschirm": "Fahrgemeinschaft", "bild": "n/a", "knopf": "Profil wechseln > Fahrgemeinschaft", "gelesen": "entree active = Fahrgemeinschaft", "verdikt": "ecran atteint" },
+    { "akt": "Bascule Unterkunft, navigation UNTERKUNFT & FAHRTEN > Unterkunft", "bildschirm": "Unterkunft", "bild": "n/a", "knopf": "Profil wechseln > Unterkunft", "gelesen": "entree active = Unterkunft", "verdikt": "ecran atteint" },
+    { "akt": "Retour Administrator, navigation PLANUNG > Material (aucun compte de role « material » parmi les 11)", "bildschirm": "Material", "bild": "n/a", "knopf": "menu PLANUNG > Material", "gelesen": "entree active = Material, sous Administrator (substitution consignee)", "verdikt": "ecran atteint" },
+    { "akt": "Bascule Lohnbuchhaltung, navigation VERWALTUNG > Lohn-Monat", "bildschirm": "Lohn-Monat", "bild": "n/a", "knopf": "Profil wechseln > Lohnbuchhaltung", "gelesen": "entree active = Lohn-Monat", "verdikt": "ecran atteint" },
+    { "akt": "Retour Administrator, navigation PROTOKOLL > Verlauf", "bildschirm": "Verlauf (wer hat was getan)", "bild": "n/a", "knopf": "menu PROTOKOLL > Verlauf", "gelesen": "entree active = Verlauf", "verdikt": "ecran atteint" }
+  ],
+  "rot": [
+    { "was": "Erreur console inattendue a chaque navigation de ce lauf", "wo": "console navigateur, toutes les pages de ce lot (S33 y compris)", "erwartet": "aucune erreur console qu'aucune declaration n'attend", "gelesen": "Failed to load resource: 401 @ .../functions/v1/admin-accounts, 1 occurrence par sonde", "ecran_manquant": false },
+    { "was": "La cascade reelle de l'Austritt (confirmation en deux temps, retrait effectif, 5 cloches, 10+ lignes de Verlauf, ligne Lohn orpheline)", "wo": "VERWALTUNG > Stammdaten, bouton « entfernen », puis les 7 ecrans-consequence", "erwartet": "cascade complete conforme au tableau d'impact du scenario", "gelesen": "non rejouee au geste (aucun homme, reel ou fictif, pose puis retire a ce passage)", "ecran_manquant": false }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "nr": "S95",
+  "titre": "Der Knopf »Tabellen«: was er nimmt, was er niemals nimmt",
+  "verdikt": "SANS_MESURE",
+  "motif": "L'EXECUTION du reset (dashboardsZuruecksetzen) et sa restauration sont des ecritures GLOBALES non prefixees sur la base d'exploitation partagee avec quatre autres voies actives — interdites au mesureur et au cadre SCHIRM (meme doctrine que le Werksreset de S96/S100, deja ecrite dans a9-r26-systemhealth-oeil.schirm.mjs). Deleguees a la couche machine (src/lib/__tests__/backup.test.js, src/modules/diagnose/__tests__/agenten-bauB-backup-spur-werksreset-lupe.test.js). CE QUI A ETE PROUVE EN VRAI, SANS RIEN EXECUTER : la boite de confirmation (frage()/Bestaetigen.jsx) desactive son bouton OK tant que DEUX conditions ne sont pas TOUTES LES DEUX reunies — le motif non vide-apres-trim ET le mot « ZURÜCKSETZEN » recopie exactement. J'ai ouvert la boite, tape un motif VIDE → bouton desactive ; tape TROIS ESPACES → bouton toujours desactive (la garde compare apres trim(), pas la longueur brute) ; tape un motif VALIDE sans le mot → bouton ENCORE desactive (les deux gardes se cumulent, aucune n'est decorative). Les DEUX refus exacts du terrain (09:05:10) sont donc verifies au caractere pres — meme un clic natif sur le bouton disabled ne declenche rien (le handler est garde par `frei &&`, Bestaetigen.jsx l.150). La boite a ete refermee par ANNULER : la maison n'a jamais bouge, aucun Mitarbeiter reel ni aucun semis n'a ete touche. Restent hors mesure : l'execution elle-meme, la sauvegarde automatique qui la precede, et la verification qu'Abwesenheit/Personalakte/Abschluss/Lohn survivent — la table d'impact complete exigerait l'ecriture interdite.",
+  "sonde": "scripts/v10/schirm/proben/s95-knopf-tabellen-reset.schirm.mjs (9/9 assertions VERT, aucune ecriture — la boite est annulee avant toute confirmation)",
+  "akte": [
+    {
+      "akt": "Administrator navigue SYSTEM > System-Health, lit le bouton « Alle Dashboards zurücksetzen »",
+      "bildschirm": "System-Health — ADMINISTRATOR : DASHBOARDS ZURÜCKSETZEN",
+      "knopf": "Alle Dashboards zurücksetzen (dashboardsZuruecksetzen — S95)",
+      "gelesen": "bouton present, non desactive au repos",
+      "verdikt": "la porte du terrain S95 existe pour le master"
+    },
+    {
+      "akt": "Clic sur le bouton — ouverture de la boite frage() (aucune ecriture a ce stade)",
+      "bildschirm": "modale « Alle operativen Tabellen … wirklich leeren? »",
+      "knopf": "champ motif (textarea, Pflicht) + mot « ZURÜCKSETZEN » a recopier",
+      "gelesen": "modale ouverte, bouton OK deja desactive (champ motif vide)",
+      "verdikt": "acte 09:05:10a — motif VIDE : refus (ok_disabled=true)"
+    },
+    {
+      "akt": "Saisie de trois espaces dans le champ motif",
+      "bildschirm": "modale",
+      "knopf": "bouton OK « Zurücksetzen »",
+      "gelesen": "ok_disabled=true (inchange)",
+      "verdikt": "acte 09:05:10b — motif « trois espaces » : refus, la garde compare apres trim()"
+    },
+    {
+      "akt": "Saisie d'un motif valide (« Testlauf V10 S95 — mesure voie 4, non execute »), sans taper le mot ZURÜCKSETZEN",
+      "bildschirm": "modale",
+      "knopf": "bouton OK « Zurücksetzen »",
+      "gelesen": "ok_disabled=true",
+      "verdikt": "bord — les deux gardes (motif + mot) se cumulent, aucun clic accessible avec un seul champ rempli"
+    },
+    {
+      "akt": "Fermeture par « Abbrechen » — jamais de confirmation tapee",
+      "bildschirm": "modale puis System-Health",
+      "knopf": "Abbrechen",
+      "gelesen": "modale fermee, aucune requete d'ecriture emise",
+      "verdikt": "la maison n'a pas bouge — le geste destructeur reste hors du cadre du mesureur"
+    }
+  ],
+  "rot": []
+}

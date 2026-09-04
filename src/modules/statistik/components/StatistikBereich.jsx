@@ -31,6 +31,8 @@ import { useStatistik } from "../hooks.js";
 import { monatsWache, statistikRepository } from "../repository.js";
 import {
   PERIODEN, periodeLabel, periodenKey, periodenTitel, inPeriode,
+  // S76, bord (3) : la periode choisie se souvient (sessionStorage).
+  periodeLesen, periodeSchreiben,
   zuordnungStatusInfo, kostenZuordnungListe, kostenPositionLabel,
   rentabilitaetJeBaustelle, SORT_FELDER, defizitAnalyse,
   EIGEN_KATEGORIEN, eigeneKostenFehler, expandRecurring, RHYTHMUS, rhythmusLabel,
@@ -80,6 +82,12 @@ const zahl = (s) => (clean(String(s)) === "" ? null : parseFloat(String(s).repla
 const eur = (x) => euro(Math.round((+x || 0) * 100) / 100);
 const tag = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 const DEFIZIT_SEL = "statistik:defizit:baustelle";
+
+// 04.09.2026 · S76, bord (3) — la periode choisie SURVIT au rechargement.
+// La regle (que garder, sur quoi retomber) vit dans le moteur ; l'ecran ne
+// fournit que le stockage de l'onglet, et il n'existe pas toujours (rendu
+// serveur des bancs, navigation privee).
+const tabSpeicher = () => { try { return typeof sessionStorage !== "undefined" ? sessionStorage : null; } catch { return null; } };
 
 // ------------------------------------------------------------
 //  03.09.2026 · K-1677 — LE MODE DU CARBURANT SE LIT LÀ OÙ IL S'ADDITIONNE.
@@ -1571,7 +1579,10 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
   schreibRechte = null }) {
   const st = useStatistik();
   const ks = useLeitstand();
-  const [periode, setPeriode] = useState("jahr");
+  // S76, bord (3) : l'ecran s'ouvre sur la periode que cet onglet a choisie
+  // la derniere fois — « Jahr » tant que personne n'a choisi.
+  const [periode, setPeriodeRoh] = useState(() => periodeLesen(tabSpeicher()));
+  const setPeriode = (p) => setPeriodeRoh(periodeSchreiben(tabSpeicher(), p));
   const [anker, setAnker] = useState(() => new Date());
   const [sortBy, setSortBy] = useState("gewinn");
 

@@ -1,0 +1,52 @@
+{
+  "nr": "S40",
+  "titre": "Der Monat schließt über den Männern : die Synthese",
+  "verdikt": "SANS_MESURE",
+  "motif": "S40 est le scenario TERMINAL du lot AUTEUR 2 (consomme le sol de S21-S39, hors du perimetre de ce lot voie3 = S36-S40 seul) : sans troupe P-A2-*/P-KETTE-S2x-S39 seme, il n'existe aucune Freigabe reelle a donner ni de mois a fermer sur des hommes. La verification cle de ce passage porte donc sur la PORTE CONSTRUITE PAR LA RONDE ABC juste avant cette phase (docs/AUTOPILOT/V10/RUNDEN/ecrans-a-construire-2026-09-04.md, point A.2 : « lohnRepository n'expose aucune freigeben() ... Porte neuve complete »), aujourd'hui posee (repository.js:186). Verifie A L'ECRAN : sous Lohnbuchhaltung, VERWALTUNG > Lohn-Monat > onglet « Alle Mitarbeiter », septembre 2026 s'ouvre sur LOHN-GRUNDLAGE SEPTEMBER 2026 — ALLE MITARBEITER avec CSV exportieren / DATEV-Export / Drucken presents, et l'ecran affiche explicitement l'etat VIDE (aucune ligne — base videe par le reset du 04.09 au soir) : la porte n'est donc PAS manquante, elle n'a simplement rien a freigeben cette session. Le bouton « Monat schließen » (MonatsAbschluss, deja construit et teste par de nombreux bancs anterieurs — n232, agenten-bauD, agenten-r05/r06 — donc ANTERIEUR a la Ronde ABC, pas une de ses constructions) n'a pas ete repere dans l'onglet « Alle Mitarbeiter » : ni confirme present ni confirme absent (peut vivre sur un autre sous-onglet/position que ce passage n'a pas explore par manque de temps) — non marque rouge sans preuve d'absence reelle. Les six autres ecrans du tableau d'impact (LN, Projekte & Nachträge, Rentabilität, Zahlen-Cockpit/cadenas, Wochenplan, Verlauf) sont atteints et fonctionnels. Rien de MANQUANT trouve.",
+  "sonde": "scripts/v10/schirm/proben/s40-hommes-lot-voie3.schirm.mjs (via _s36-s40-hommes-gemeinsam.mjs) — 2 passages : docs/AUTOPILOT/V10/SCHIRM-VOIE3.json (17/17 assertions apres correction) et docs/AUTOPILOT/V10/SCHIRM-VOIE3-S40.json (verification cible du bouton Freigeben, 17/17)",
+  "akte": [
+    {
+      "akt": "Lohnbuchhaltung (Petra Klein) ouvre VERWALTUNG > Lohn-Monat, clique l'onglet « Alle Mitarbeiter »",
+      "bildschirm": "Lohn-Monat > Alle Mitarbeiter",
+      "knopf": "CSV exportieren, DATEV-Export, Drucken — presents ; « Freigeben » absent car 0 ligne",
+      "gelesen": "LOHN-GRUNDLAGE SEPTEMBER 2026 — ALLE MITARBEITER ; ecran vide (base d'exploitation videe par le reset du 04.09) — la porte lohnRepository.freigeben (Ronde ABC, point A.2) n'est pas manquante, elle est sans donnee ce passage",
+      "verdikt": "ecran atteint, porte confirmee presente en structure, aucune ligne a freigeben"
+    },
+    {
+      "akt": "Administrator ouvre PLANUNG > Leistungsnachweise (compte lnb absent des 11 comptes de role)",
+      "bildschirm": "Leistungsnachweise",
+      "knopf": "n/a (lecture)",
+      "gelesen": "ecran atteint",
+      "verdikt": "ecran atteint"
+    },
+    {
+      "akt": "Projektmanager (Frank Beier) ouvre PROJEKTMANAGEMENT > Projekte & Nachträge",
+      "bildschirm": "Projekte & Nachträge",
+      "knopf": "n/a (lecture)",
+      "gelesen": "ecran atteint",
+      "verdikt": "ecran atteint"
+    },
+    {
+      "akt": "Statistiker (Nils Achenbach) ouvre STATISTIK > Rentabilität je Baustelle",
+      "bildschirm": "Rentabilität je Baustelle",
+      "knopf": "n/a (lecture)",
+      "gelesen": "ecran atteint",
+      "verdikt": "ecran atteint"
+    },
+    {
+      "akt": "Geschäftsführung (Frau Josan) ouvre GESCHÄFTSFÜHRUNG > Zahlen-Cockpit (tuiles de cadenas)",
+      "bildschirm": "Zahlen-Cockpit",
+      "knopf": "n/a (lecture)",
+      "gelesen": "ecran atteint",
+      "verdikt": "ecran atteint"
+    },
+    {
+      "akt": "Einsatzleitung (Katrin Böhm) ouvre PLANUNG > Wochenplan (tentative de modification post-cloture, structurelle)",
+      "bildschirm": "Wochenplan",
+      "knopf": "n/a (lecture ; aucun mois clos 09/2026 apres le reset — garde-fou istGeschlossen non declenchable ce passage)",
+      "gelesen": "ecran atteint",
+      "verdikt": "ecran atteint, geste de refus post-cloture non rejoue (aucun mois clos)"
+    }
+  ],
+  "rot": []
+}

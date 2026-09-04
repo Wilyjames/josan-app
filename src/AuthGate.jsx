@@ -4,10 +4,15 @@ import { useState, useEffect, useRef } from "react";
 import { supabase } from "./supabase.js";
 import App from "./legacy/App.jsx";
 import { LOGO_GOLD } from "./lib/logo.js";
+// S85 — le bandeau « Kein Netz » de la COQUILLE (avant que `App` existe).
+import NetzBand from "./components/NetzBand.jsx";
 import { tt, LANGS, setActiveLang } from "./i18n.js";
 // n°57 — la règle « échec ≠ absence de rôle » vit dans son module, sans import,
 // pour qu'un test la lise sans monter Supabase ni un DOM.
-import { profilLadeErgebnis, authAnzeige, zustandBeiNeuerSitzung, abmeldungAnzeige } from "./lib/profil-laden.js";
+// S57 (05.09.2026) — les deux règles du démarrage hors ligne vivent au même
+// endroit que leurs sœurs, pour la même raison : un test doit les lire sans DOM.
+import { profilLadeErgebnis, authAnzeige, zustandBeiNeuerSitzung, abmeldungAnzeige,
+  merkbaresProfil, gemerktesProfil, profilWartefrist, profilNotausgang } from "./lib/profil-laden.js";
 import { istSitzungTot, sitzungTotMelden } from "./lib/sitzung-tot.js";
 // 03.09.2026, R23 — la regle des motifs de refus a quitte ce composant pour
 // `lib/sessionMeldungen.js` : elle etait injouable ici (aucun DOM montable).
@@ -27,6 +32,33 @@ function langueInitiale() {
     if (LANGUES.includes(nav)) return nav;
   } catch { /* stockage indisponible : on retombe sur l'allemand */ }
   return "de";
+}
+
+// ============================================================
+//  05.09.2026 · S57 — LA MÉMOIRE DE L'APPAREIL, POUR LE TUNNEL.
+//
+//  Le rangement seul vit ici, à côté de la langue et pour la même raison :
+//  c'est de la plomberie de navigateur. LES RÈGLES, elles, sont dans
+//  `lib/profil-laden.js` — un test les lit sans localStorage ni DOM.
+//  Ce qui est gardé : un rôle DÉJÀ lu, et le `user.id` qui l'a lu. Rien
+//  d'autre — aucun jeton n'a jamais transité par ici.
+// ============================================================
+const CLE_PROFIL = "josan_profil_offline";
+function profilMerken(benutzerId, profil) {
+  try {
+    const w = merkbaresProfil(benutzerId, profil);
+    if (w) localStorage.setItem(CLE_PROFIL, JSON.stringify(w));
+  } catch { /* stockage refusé : on démarrera en ligne, comme avant */ }
+}
+function profilErinnert(benutzerId) {
+  try { return gemerktesProfil(JSON.parse(localStorage.getItem(CLE_PROFIL) || "null"), benutzerId); }
+  catch { return null; }
+}
+function profilVergessen() {
+  try { localStorage.removeItem(CLE_PROFIL); } catch { /* rien à oublier */ }
+}
+function netzDa() {
+  try { return navigator.onLine; } catch { return undefined; }
 }
 
 
@@ -189,6 +221,9 @@ export default function AuthGate() {
       // est revenu. On consomme les deux drapeaux (une expiration ne se
       // raconte qu'une fois) avant de décider de parler.
       if (event === "SIGNED_OUT") {
+        // S57 — la mémoire hors ligne appartient à la SESSION qui l'a écrite.
+        // Un départ, voulu ou subi, l'emporte : l'appareil suivant repart nu.
+        profilVergessen();
         const sagen = abmeldungAnzeige({ gewollt: abmeldungGewollt.current, sitzungWarDa: sitzungWarDa.current });
         abmeldungGewollt.current = false;
         sitzungWarDa.current = false;
@@ -214,6 +249,7 @@ export default function AuthGate() {
       const sagen = abmeldungAnzeige({ gewollt: abmeldungGewollt.current, sitzungWarDa: sitzungWarDa.current });
       abmeldungGewollt.current = false;
       sitzungWarDa.current = false;
+      profilVergessen();   // S57 — même règle qu'au `SIGNED_OUT` : la session part, la mémoire aussi
       setSession(null); setProfile(null); setZustand("laedt");
       if (sagen === "abgelaufen") setInfo(tt("Deine Sitzung ist abgelaufen. Bitte melde dich erneut an."));
     };
@@ -228,6 +264,32 @@ export default function AuthGate() {
   useEffect(() => {
     if (!session) return;
     let cancel = false;
+    let erledigt = false;            // un fait est tombé — le veilleur peut dormir
+    let durchDenNotausgang = false;  // on est entré par la mémoire de l'appareil
+    // ============================================================
+    //  05.09.2026 · S57 — LE VEILLEUR.
+    //
+    //  MESURÉ (S57, réseau coupé puis rechargement) : la lecture ci-dessous ne
+    //  rend NI réponse NI rejet. Le `.catch` du n°339 attend un rejet qui ne
+    //  vient pas ; l'écran tenait « Profil wird geladen … » sans fin. Un
+    //  silence n'est pas un fait, mais un silence QUI DURE en est un — et
+    //  c'est le seul que cette porte ne savait pas lire.
+    //
+    //  L'échéance ne ment sur rien : elle ne dit pas que le serveur a répondu,
+    //  elle constate qu'il n'a rien dit. Alors, ou bien l'appareil se souvient
+    //  du rôle de CE compte et on entre avec lui (le tunnel de Yılmaz), ou
+    //  bien l'écran réseau — qui a un bouton et une porte de sortie.
+    // ============================================================
+    const uhr = setTimeout(() => {
+      if (cancel || erledigt) return;
+      erledigt = true;
+      const gemerkt = profilErinnert(session.user.id);
+      if (profilNotausgang({ gemerkt }) === "offline_weiter") {
+        durchDenNotausgang = true;
+        setProfile(gemerkt); setZustand("ok");
+      } else { setProfile(null); setZustand("fehler"); }
+    }, profilWartefrist({ online: netzDa() }));
+    const fertig = () => { erledigt = true; clearTimeout(uhr); };
     supabase.from("profiles").select("role,drole,mitarbeiter_id,email,aktiv").eq("id", session.user.id).maybeSingle()
       .then(async ({ data, error, status }) => {
         if (cancel) return;
@@ -240,9 +302,16 @@ export default function AuthGate() {
         // compte ; personne ne lui avait appris à ne plus accuser le câble.
         // On ne pose aucun état : `SIGNED_OUT` va suivre et l'écran de
         // connexion dira l'expiration, comme au n°338.
-        if (istSitzungTot(error, status)) { sitzungTotMelden(); return; }
+        if (istSitzungTot(error, status)) { fertig(); sitzungTotMelden(); return; }
         const erg = profilLadeErgebnis({ error, data });
         if (erg.zustand !== "ok") {
+          fertig();
+          // S57 — SIX HEURES SOUS TERRE NE DOIVENT PAS TE METTRE DEHORS. Si
+          // l'on est déjà entré par la mémoire de l'appareil, un échec de
+          // lecture qui arrive en retard ne démonte pas l'app : il ne dit
+          // rien du compte (n°57), et l'homme est au milieu d'une saisie.
+          // Un « kein_profil », lui, est une RÉPONSE du serveur : elle passe.
+          if (erg.zustand === "fehler" && durchDenNotausgang) return;
           // n°165 : le fait établi est REPORTÉ tel quel — jamais réduit à un
           // profil nul, dont l'écran ne peut plus dire s'il vient d'un refus
           // du serveur ou d'un câble arraché.
@@ -257,16 +326,25 @@ export default function AuthGate() {
           const r = await supabase.from("profiles").select("droles").eq("id", session.user.id).maybeSingle();
           if (!r.error && r.data && Array.isArray(r.data.droles) && r.data.droles.length) droles = r.data.droles;
         } catch { /* colonne absente : profil mono-rôle */ }
-        if (!cancel) { setProfile(droles ? { ...data, droles } : data); setZustand("ok"); }
+        fertig();
+        if (!cancel) {
+          const voll = droles ? { ...data, droles } : data;
+          // S57 : c'est ICI, et seulement ici, que l'appareil apprend le rôle —
+          // sur une lecture RÉUSSIE, sous le `user.id` qui l'a obtenue.
+          profilMerken(session.user.id, voll);
+          setProfile(voll); setZustand("ok");
+        }
       })
       // Un rejet (fetch coupé) ne renvoie PAS `{error}` : il jette. Sans ce
       // catch l'écran restait bloqué sur « Profil wird geladen … » pour toujours.
+      // S57 : et quand il ne jette NI ne répond, c'est le veilleur ci-dessus.
       .catch(() => {
-        if (cancel) return;
+        fertig();
+        if (cancel || durchDenNotausgang) return;
         setZustand("fehler");
         setProfile(null);
       });
-    return () => { cancel = true; };
+    return () => { cancel = true; clearTimeout(uhr); };
   }, [session, versuch]);
 
   const login = async (e) => {
@@ -327,6 +405,7 @@ export default function AuthGate() {
   // 03.09.2026 — la valeur initiale n'est jamais lue (les deux branches
   // assignent) : on la déclare sans elle (no-useless-assignment).
   const signOut = async () => {
+    profilVergessen();                 // S57 — un départ voulu efface aussi la mémoire hors ligne
     abmeldungGewollt.current = true;   // n°338 — départ VOULU : l'écran n'annonce rien
     setProfile(undefined); setZustand("laedt"); setRecovery(false);
     // Multi-profils : oublier le profil choisi pour que la PAGE DE CHOIX
@@ -389,8 +468,23 @@ export default function AuthGate() {
     setInfo(tt("Passwort gesetzt. Bitte melde dich jetzt mit deinem neuen Passwort an."));
   };
 
+  // ============================================================
+  //  05.09.2026 · S85 — LA COQUILLE SE TAISAIT SUR LE RÉSEAU.
+  //
+  //  MESURÉ à l'écran (S85, `page.setOfflineMode(true)` puis rechargement,
+  //  session locale valide) : ni formulaire de connexion ni écran blanc — la
+  //  promesse du S57 tient — mais le corps de la page ne dit QUE « Profil
+  //  wird geladen … ». `OfflineLeiste` dit bien la coupure, seulement elle
+  //  vit DANS `App`, qui n'est pas encore monté à cet instant : entre le
+  //  démarrage et le profil, la coquille est seule, et elle était muette.
+  //  Le bandeau et sa règle vivent dans `components/NetzBand.jsx`, montable
+  //  et donc mesurable sans Supabase ni `App`.
+  // ============================================================
   const loadingScreen = (txt) => (
-    <div style={{ minHeight: "100vh", background: "#0C1826", display: "flex", alignItems: "center", justifyContent: "center", color: "#8894A2", fontFamily: "var(--jf)" }}>{txt}</div>
+    <div style={{ minHeight: "100vh", background: "#0C1826", display: "flex", alignItems: "center", justifyContent: "center", color: "#8894A2", fontFamily: "var(--jf)" }}>
+      <NetzBand />
+      <span>{txt}</span>
+    </div>
   );
 
   // 1) Session en cours de chargement
@@ -458,6 +552,9 @@ export default function AuthGate() {
   return (
     <div className="jg-root" style={{ position: "relative", overflow: "hidden", background: "#0A1523", fontFamily: "var(--jf)" }}>
       <style>{CSS}</style>
+      {/* S85 — la porte aussi : sans réseau, aucun mot de passe ne passera.
+          Le dire évite trois essais et l'accusation d'un compte innocent. */}
+      <NetzBand />
 
       {/* Vidéo de fond (train sur voie ferrée) — muette, en boucle, autoplay ; poster affiché le temps du chargement */}
       <video className="jg-video" autoPlay muted loop playsInline preload="metadata" poster="/rail-bg.jpg" aria-hidden="true">

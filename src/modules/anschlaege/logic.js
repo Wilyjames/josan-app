@@ -184,6 +184,56 @@ export function hatGelesen(lesungen, anschlagId, leserId) {
  *  historiques ne polluent plus le compte. */
 export const istDispoLesung = (k) => /^(d:|drole:)/.test(String(k || ""));
 
+// ------------------------------------------------------------
+//  05.09.2026, scenario terrain S72 — UNE SIGNATURE NE VAUT QUE POUR LE
+//  TEXTE QU ELLE A SIGNE.
+//
+//  S72 pose la question centrale mot pour mot : « la modification remet-elle
+//  a zero les accuses de lecture ? Oui, quand la modification touche le fond
+//  (`titel`/`text`) » ; tableau d impact : `lesungenBilanz` « 1/6 → 0/6 » ;
+//  signature d echec : « la modification garde les anciens accuses (donc
+//  "tout le monde a lu" un texte que personne n a lu) ».
+//
+//  DEUX DOCTRINES ECRITES SEMBLAIENT S OPPOSER — ELLES NE S OPPOSENT PAS.
+//  Le depot dit depuis le 02.09 (decision de Wilfrid, les 245) et le 04.09
+//  (R7, `aendern`) qu une signature DATE UN FAIT : Ayse a bien lu, le 24.09 a
+//  11 h 05, le texte d alors ; l effacer detruirait une preuve VRAIE, et
+//  `aendern` ne touche pas `state:anschlag_lesungen` d un octet.
+//  S72 dit qu apres correction du fond, le compteur doit retomber a 0.
+//  Les deux tiennent ensemble des qu on cesse de confondre GARDER une
+//  signature et la COMPTER pour le texte d aujourd hui : on garde tout
+//  (le magasin est intact, le Verlauf porte toujours `signaturenBehalten`),
+//  et on ne compte comme lue que la signature POSTERIEURE au dernier
+//  changement de fond. Rien n est detruit, rien n est menti.
+//
+//  `inhaltGeaendertAm` (pose par `repository.aendern`, et par lui seul) ne
+//  bouge QUE si `titel` ou `text` a reellement change : corriger la seule
+//  Zielgruppe ou la seule date de fin n invalide aucune signature (bord 1 de
+//  S72 : « Silke enregistre la modification deux fois → une seule remise a
+//  zero »), et une annonce d avant ce jour n en porte pas — son bilan est
+//  donc exactement celui d hier.
+// ------------------------------------------------------------
+/** Horodatage du dernier changement de FOND d'une annonce (ou `null`). */
+export function inhaltStandVon(anschlag) {
+  return (anschlag && anschlag.inhaltGeaendertAm) || null;
+}
+
+/** Cette signature porte-t-elle sur le texte ACTUEL ?
+ *  Deux ISO se comparent comme deux chaînes (même règle que MaAnschlaege). */
+export function lesungGueltig(anschlag, wann) {
+  const stand = inhaltStandVon(anschlag);
+  if (!stand) return !!wann;
+  if (!wann) return false;
+  return String(wann) > String(stand);
+}
+
+/** A-t-il lu la VERSION ACTUELLE de cette annonce ? */
+export function hatGueltigGelesen(anschlag, lesungen, leserId) {
+  if (!leserId || !anschlag) return false;
+  const wann = ((lesungen || {})[anschlag.id] || {})[leserId] || null;
+  return lesungGueltig(anschlag, wann);
+}
+
 /** Bilan de lecture d'une annonce : { gelesen, gesamt }.
  *
  *  Test final 11.08 · DÉFAUT n°54 (2ᵉ moitié) — LE RATIO MÉLANGEAIT DEUX
@@ -195,17 +245,25 @@ export const istDispoLesung = (k) => /^(d:|drole:)/.test(String(k || ""));
  *  On compte désormais dans la MÊME population que `gesamt`. Les lecteurs de
  *  la Disposition restent visibles à part — un chiffre écarté doit rester un
  *  chiffre, jamais disparaître. */
-export function lesungenBilanz(lesungen, anschlagId, gesamt = 0) {
+/*  S72 — 4ᵉ paramètre `anschlag` : sans lui, le bilan est celui d'avant, au
+ *  chiffre près (une annonce sans `inhaltGeaendertAm` ne perd rien). Avec lui,
+ *  les signatures ANTÉRIEURES au dernier changement de fond sortent du compte
+ *  et se disent à part (`veraltet`) — un chiffre écarté reste un chiffre. */
+export function lesungenBilanz(lesungen, anschlagId, gesamt = 0, anschlag = null) {
   const l = (lesungen || {})[anschlagId] || {};
-  const alle = Object.keys(l);
+  const keys = Object.keys(l);
+  const alle = anschlag ? keys.filter((k) => lesungGueltig(anschlag, l[k])) : keys;
   const dispo = alle.filter(istDispoLesung).length;
-  return { gelesen: alle.length - dispo, gesamt, dispo, alle: alle.length };
+  return { gelesen: alle.length - dispo, gesamt, dispo, alle: alle.length,
+    veraltet: keys.length - alle.length };
 }
 
-/** Nombre d'annonces non lues par ce lecteur, dans une liste déjà filtrée. */
+/** Nombre d'annonces non lues par ce lecteur, dans une liste déjà filtrée.
+ *  S72 : une annonce dont le fond a changé APRÈS ma signature redevient non
+ *  lue — sinon le badge dirait « 0 neu » sur un texte que je n'ai pas lu. */
 export function ungeleseneAnzahl(anschlaege, lesungen, leserId) {
   if (!leserId) return 0;
-  return (anschlaege || []).reduce((n, a) => n + (hatGelesen(lesungen, a.id, leserId) ? 0 : 1), 0);
+  return (anschlaege || []).reduce((n, a) => n + (hatGueltigGelesen(a, lesungen, leserId) ? 0 : 1), 0);
 }
 
 // ------------------------------------------------------------
@@ -298,7 +356,11 @@ export function offeneLeser(anschlag, lesungen, quellen = {}) {
   return adressen
     .filter((a) => String(a).startsWith("ma:"))
     .map((a) => String(a).slice(3))
-    .filter((id) => id && !gelesen[id])
+    // S72 — « qui n'a pas signé » vaut pour le texte D AUJOURD HUI : celui
+    // dont la signature precede le dernier changement de fond y revient, et
+    // le bouton « Erinnern » l atteint. Sans cela on relance 5 personnes sur
+    // 6 alors que 6 doivent relire.
+    .filter((id) => id && !lesungGueltig(anschlag, gelesen[id]))
     .map((id) => ({ id, name: namen.get(id) || id }))
     .sort((a, b) => String(a.name).localeCompare(String(b.name)));
 }

@@ -1,0 +1,119 @@
+// ------------------------------------------------------------
+//  S32 (100 scenarios terrain, 04.09.2026) — QUAND LA PORTE DES COMPTES
+//  REFUSE, L ECRAN AFFIRMAIT « il n y a aucun acces ».
+//
+//  LE FAIT, MESURE A L ECRAN. Sondes SCHIRM du lot S31–S35, profil
+//  « Administrator », vraie fenetre Chrome, base d exploitation : a chaque
+//  ouverture de « Mein Konto » et de « Stammdaten », l appel de fond vers
+//  l Edge Function `admin-accounts` revient
+//      401 — Failed to load resource … /functions/v1/admin-accounts
+//  pendant que la MEME session lit et ecrit `app_state` sans une faute.
+//  La session est donc VIVANTE : c est cette porte-la, et elle seule, qui
+//  n accepte pas le jeton.
+//
+//  CE QUE L APP EN FAISAIT (App.jsx, `callAdmin` + `loadKonten`, deux
+//  exemplaires jumeaux). Elle lisait le CORPS de la reponse et jetait le
+//  STATUT (`error.context.status`) ; l attrapeur posait `setKonten([])` et
+//  rendait la main. Le tableau des acces affichait alors sa ligne vide de
+//  maison, mot pour mot :
+//      « Noch keine Rollen-Zugänge. »
+//  L ecran AFFIRMAIT qu il n existe aucun acces Disposition — a la seconde
+//  ou il venait d echouer a les lire. Et dans les Stammdaten, la meme liste
+//  vide rendait un bouton « Einladen » sur CHAQUE ligne : l ecran invitait
+//  a reinviter des gens qui ont deja un compte.
+//
+//  C est le scenario S32 exactement a l envers. S32 demande que l ecran ou
+//  la Verwaltung INSCRIT un acces inconnu dise la verite sur les acces ;
+//  il jurait qu il n y en avait aucun.
+//
+//  MEME FAMILLE QUE LE n°339 ET LE n°57/n°165 — « le statut HTTP est le
+//  fait, et il etait jete », « echec ≠ absence » :
+//      401 = « je ne sais pas qui tu es »        → on n a RIEN lu
+//      403 = « je sais qui tu es, et non »       → on n a RIEN lu non plus
+//      200 avec zero ligne = « il n y en a pas » → LA, la liste est vide.
+//  Trois faits, un seul affichage : c est deux faits qui disparaissent.
+//
+//  CE QUE CE MODULE N INVENTE PAS. Il ne DECONNECTE personne. La mesure du
+//  04.09 montre une session vivante refusee par cette seule porte, et
+//  `sitzung-tot.js` a deja paye le defaut symetrique en toutes lettres :
+//  « deconnecter quelqu un pour un refus de droits fabriquerait le defaut
+//  inverse ». Il rend le statut, il nomme la cause, il empeche l ecran de
+//  mentir. Rien de plus.
+//
+//  IL N INVENTE PAS NON PLUS DE PHRASE. Toutes celles qu il rend existent
+//  deja au catalogue des six langues (i18n.auto.js) : une phrase neuve
+//  serait une dette muette en fr/en/tr/pl/ro, et le garde
+//  `i18n.coverage.test.js` la compterait — a juste titre.
+//
+//  La regle vit ici SANS AUCUN IMPORT hors du traducteur, comme ses
+//  voisines `profil-laden.js`, `sitzung-tot.js` et `sessionMeldungen.js` :
+//  « une regle qu un banc ne peut pas lire sans monter Supabase et un DOM
+//  est une regle que personne ne relit. »
+// ------------------------------------------------------------
+import { tt } from "../i18n.js";
+
+/** Le statut HTTP d une reponse d Edge Function.
+ *
+ *  `supabase.functions.invoke` rend `FunctionsHttpError` avec la Response
+ *  entiere sous `context` — le statut y est, et personne ne le lisait.
+ *  Un `FunctionsFetchError` (cable coupe) n a AUCUNE reponse : on rend 0,
+ *  qui n est pas un statut mais l absence de statut, et ce n est pas la
+ *  meme chose qu un refus.
+ *  @returns {number} 200, 400, 401, 403 … ou 0 quand le serveur n a pas parle. */
+export function kontenStatus(error) {
+  if (!error || typeof error !== "object") return 0;
+  const direkt = Number(error.status);
+  if (Number.isFinite(direkt) && direkt > 0) return direkt;
+  const ctx = error.context;
+  const st = ctx && typeof ctx === "object" ? Number(ctx.status) : NaN;
+  return Number.isFinite(st) && st > 0 ? st : 0;
+}
+
+/** La liste des acces a-t-elle ete LUE ?
+ *
+ *  `false` = l ecran ne sait rien, et n a donc pas le droit de dire
+ *  « Noch keine Rollen-Zugänge. » ni de proposer d inviter qui que ce soit. */
+export function kontenGelesen(status) { return Number(status) === 200; }
+
+/** Ce que l ecran doit DIRE, selon le statut — et jamais selon la seule
+ *  phrase du serveur, qui sort en anglais, parfois avec un identifiant
+ *  interne (`uid=…`) dedans.
+ *
+ *  Les statuts que le serveur EXPLIQUE lui-meme (400 : « Unbekannte Rolle »,
+ *  « email und role erforderlich ») gardent sa phrase : elle est actionnable,
+ *  et la remplacer par une generalite ferait perdre le seul renseignement
+ *  utile. Les autres recoivent la phrase de la maison. */
+export function kontenFehlerText(status, serverWortlaut) {
+  const st = Number(status) || 0;
+  const wortlaut = String(serverWortlaut || "").trim();
+  const nichtGeladen = tt("Dieser Bereich konnte nicht geladen werden.");
+  if (st === 0)
+    return tt("Dein Konto ist in Ordnung — nur die Verbindung fehlt. Bitte Internet prüfen und erneut versuchen.");
+  if (st === 401) return `${nichtGeladen} (HTTP 401)`;
+  if (st === 403) return tt("Keine Berechtigung");
+  if (st === 402 || /restricted|quota|exceed_egress|spend cap/i.test(wortlaut))
+    return tt("Der Dienst ist vorübergehend gesperrt — das liegt NICHT an deinem Passwort. Erneutes Eingeben hilft nicht; bitte den Betreiber informieren.");
+  if (st === 429 || /rate limit|too many/i.test(wortlaut))
+    return tt("Zu viele Versuche — bitte einen Moment warten und erneut versuchen.");
+  return wortlaut || `${nichtGeladen} (HTTP ${st})`;
+}
+
+/** L erreur que `callAdmin` doit lever : la phrase de la maison, ET le fait
+ *  qui la porte (`status`), ET ce que le serveur a dit mot pour mot
+ *  (`serverWortlaut`, pour le diagnostic — jamais jete comme avant).
+ *
+ *  Asynchrone parce que le corps de la reponse se lit une fois, sur place. */
+export async function adminAntwortFehler(error) {
+  const status = kontenStatus(error);
+  let serverWortlaut = "";
+  try {
+    const ctx = error && error.context;
+    const body = ctx && typeof ctx.json === "function" ? await ctx.json() : null;
+    if (body && body.error) serverWortlaut = String(body.error);
+  } catch { /* corps illisible : le statut reste le fait, il suffit */ }
+  if (!serverWortlaut && error && error.message) serverWortlaut = String(error.message);
+  const fehler = new Error(kontenFehlerText(status, serverWortlaut));
+  fehler.status = status;
+  fehler.serverWortlaut = serverWortlaut;
+  return fehler;
+}

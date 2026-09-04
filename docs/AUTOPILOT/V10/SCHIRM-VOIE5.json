@@ -1,0 +1,334 @@
+{
+  "joue_le": "2026-09-04T23:07:04.578Z",
+  "rapport": "SCHIRM-VOIE5.json",
+  "aufruf": "--serveur --url http://localhost:4198 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100-voie5 --filtre s96-100",
+  "base": "http://localhost:4198",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "s96-100-terrain-voie5",
+      "origine": "S96..S100 — SZENARIEN-100-TERRAIN.md, AUTEUR 5 (voie 5)",
+      "verdict": "OHNE MESSUNG",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecte"
+        },
+        {
+          "ok": true,
+          "phrase": "le role master est actif (Administrator)"
+        },
+        {
+          "ok": true,
+          "phrase": "S96 — l'ecran \"System-Health\" (DiagnoseView) se rend pour master"
+        },
+        {
+          "ok": true,
+          "phrase": "S96 — le bouton \"🏭 Sortie d'usine\" (werksReset) existe sur System-Health — {\"present\":true,\"texte\":\"Werksreset ausführen\",\"disabled\":false}"
+        },
+        {
+          "ok": true,
+          "phrase": "S96 — la boite de confirmation du Werksreset s'ouvre : {\"ouverte\":true,\"titre\":\"Werksreset ausführen?\",\"ok_disabled\":true}"
+        },
+        {
+          "ok": true,
+          "phrase": "S96 — acte 22:15 (1er Werksreset) : champ motif VIDE, bouton DESACTIVE (ok_disabled=true)"
+        },
+        {
+          "ok": true,
+          "phrase": "S96 — bord : motif rempli mais le mot exact manque encore, bouton reste DESACTIVE (ok_disabled=true)"
+        },
+        {
+          "ok": true,
+          "phrase": "S96 — la boite est refermee par ANNULER, aucune ecriture n'est tentee (le geste destructeur reste hors du cadre SCHIRM, comme S95)"
+        },
+        {
+          "ok": null,
+          "ohne_messung": true,
+          "phrase": "S96 — repetition du Werksreset (22:16), toast date vs cle technique, ecran du Mitarbeiter apres reset : delegues a la couche machine (agenten-bauB-backup-spur-werksreset-lupe.test.js) — non rejoues ici, l'execution reelle est refusee (production hors semis prefixe)"
+        },
+        {
+          "ok": true,
+          "phrase": "S96 — l'ecran Datencenter/boite de reception documentaire se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "S96 — l'ecran Stammdaten (VERWALTUNG) se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "S96 — Stammdaten porte des Mitarbeiter reels (compteurs lus=[68], lignes de table=161) — ce que le Werksreset doit preserver"
+        },
+        {
+          "ok": true,
+          "phrase": "S96 — l'ecran Fuhrpark/Fahrzeugliste se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "S96 — Fuhrpark/Fahrzeugliste annonce 44 vehicules dans son titre — les vehicules reels et leurs echeances TÜV sont la (Werksreset doit les preserver)"
+        },
+        {
+          "ok": true,
+          "phrase": "S96 — l'ecran Material se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "S96/S98 — l'ecran Unterkunft se rend"
+        },
+        {
+          "ok": null,
+          "ohne_messung": true,
+          "phrase": "S96/S98 — aucune Unterkunft/lit P-KETTE-S9x semee dans ce lauf (la base d'exploitation est vide de saisies transactionnelles ce soir) : le conflit sur le meme lit (S98), les 4 lits nommes, les montants exacts ne sont pas mesures ici, faute de troupe semee"
+        },
+        {
+          "ok": true,
+          "phrase": "S96/S99 — l'ecran Lohn-Monat (VERWALTUNG) se rend"
+        },
+        {
+          "ok": null,
+          "ohne_messung": true,
+          "phrase": "S99 — \"Monatsabschluss\" n'existe PAS comme entree de menu separee dans le build actuel (App.jsx:1575-1594, releve exhaustif) ; le mot \"Abschluss\" est present sur l'ecran Lohn-Monat — a verifier avec le correcteur si l'ecran MonatsAbschluss (cite par les tests machine) a bien un point d'entree a l'ecran, ou s'il ne vit qu'en logique (src/modules/abschluss/repository.js)"
+        },
+        {
+          "ok": true,
+          "phrase": "S97 — l'ecran Wochenplan/Einsatzplanung se rend pour master"
+        },
+        {
+          "ok": true,
+          "phrase": "S97 — l'ecran Wochenplan se lit (grille presente ou vide, selon la base d'exploitation actuelle)"
+        },
+        {
+          "ok": null,
+          "ohne_messung": true,
+          "phrase": "S97 — le conflit 'deux mains sur la meme case' (Nadine/Krzysztof vs Tobias/Marlène) exige un compte einsatzleiter ET un compte teamleiter distincts (teamleiter n'a AUCUN compte de test parmi les onze p-rolle-*) plus une Baustelle et deux Mitarbeiter P-KETTE-S97 semes : non mesure dans ce lauf, faute de troupe et de second compte de role"
+        },
+        {
+          "ok": true,
+          "phrase": "S98 — l'ecran Fahrgemeinschaft se rend pour master"
+        },
+        {
+          "ok": null,
+          "ohne_messung": true,
+          "phrase": "S98 — la double attribution du lit B3, les deux Antraege Schichttausch miroirs, le covoiturage a 4,65 €/personne exigent la troupe P-KETTE-S98 (maison, lits, Mitarbeiter, Fahrt) : non semee dans ce lauf"
+        },
+        {
+          "ok": true,
+          "phrase": "S98 — l'ecran Anträge (SonstigeAntraegeBereich) se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "S98 — l'ecran Abwesenheiten se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "S99 — l'ecran \"Lohn (automatisch)\" (LohnBereich, qui monte MonatsAbschluss) se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "S99 — un mot lie a la cloture du mois (\"Abschluss\"/\"schließen\") est visible sur \"Lohn (automatisch)\" : true"
+        },
+        {
+          "ok": null,
+          "ohne_messung": true,
+          "phrase": "S99 — les dix portes essayees par six profils distincts (Petra/Kemal/Marco/Nadine/Osman hors-ligne/Wilfrid demo) exigent les comptes lnb/kraftstoff dedies (kraftstoff EXISTE, lnb N'EXISTE PAS parmi les onze) et une troupe P-KETTE-S99 sur septembre deja close : non rejouees ici"
+        },
+        {
+          "ok": true,
+          "phrase": "S99/S96/S97 — l'ecran Verlauf se rend pour master"
+        },
+        {
+          "ok": null,
+          "ohne_messung": true,
+          "phrase": "S100 — bouton Globale Demo cherche sur l'ecran courant (System-Health n'est plus affiche ici) — {\"present\":false} ; l'allumage/extinction reel de la demo, la panne reseau simultanee de trois comptes, la mort de session de Tobias exigent une orchestration multi-onglets/multi-comptes hors du budget de ce lauf"
+        },
+        {
+          "ok": true,
+          "phrase": "S100 — la zone Backup/Wiederherstellung existe sur System-Health (mot \"Sicherung/Backup/Wiederherstellen\" trouve=true)"
+        },
+        {
+          "ok": null,
+          "ohne_messung": true,
+          "phrase": "S100 — la restauration reelle de la photo A et le second Werksreset (21:00) ne sont PAS executes, meme doctrine que S96 : ecriture globale hors semis prefixe sur la base d'exploitation"
+        }
+      ],
+      "mesures": {
+        "langue_menu_rencontree": "GESCHÄFTSFÜHRUNG",
+        "s96_navigation_diagnose": {
+          "ok": true,
+          "aktiv": "System-Health",
+          "gewollt": "System-Health"
+        },
+        "s96_bouton_werksreset": {
+          "present": true,
+          "texte": "Werksreset ausführen",
+          "disabled": false
+        },
+        "s96_modale_ouverte": {
+          "ouverte": true,
+          "titre": "Werksreset ausführen?",
+          "ok_disabled": true
+        },
+        "s96_acte_1_motif_vide": {
+          "ouverte": true,
+          "titre": "Werksreset ausführen?",
+          "ok_disabled": true
+        },
+        "s96_bord_motif_seul_sans_mot": {
+          "ouverte": true,
+          "titre": "Werksreset ausführen?",
+          "ok_disabled": true
+        },
+        "s96_navigation_datencenter_postfach": {
+          "ok": true,
+          "aktiv": "Datencenter",
+          "gewollt": "Datencenter"
+        },
+        "s96_datencenter_apercu": "JOSAN\nCOCKPIT",
+        "s96_navigation_stammdaten": {
+          "ok": true,
+          "aktiv": "Stammdaten",
+          "gewollt": "Stammdaten"
+        },
+        "s96_stammdaten_compteurs": {
+          "compte": [
+            68
+          ],
+          "lignes": 161
+        },
+        "s96_navigation_fuhrpark": {
+          "ok": true,
+          "aktiv": "Fahrzeugliste",
+          "gewollt": "Fahrzeugliste"
+        },
+        "s96_fuhrpark_compte_entete": 44,
+        "s96_navigation_material": {
+          "ok": true,
+          "aktiv": "Material",
+          "gewollt": "Material"
+        },
+        "s96_navigation_unterkunft": {
+          "ok": true,
+          "aktiv": "Unterkunft",
+          "gewollt": "Unterkunft"
+        },
+        "s96_unterkunft_apercu": "JOSAN\nCOCKPIT\nGESCHÄFTSFÜHRUNG\nZahlen-Cockpit\nBerichte\nKOORDINATION\nKoordination\nAlle Aufgaben\nZiele\nÜberwachung\nSTEUERUNG\nCockpit\nMonat & Statistik\nKosten & Erlöse\nSTATISTIK\nRentabilität je Baustelle\nKosten-Zuordnung\nKostenmodell\nDefizit-Analyse\nPLANUNG\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach\nDatencenter\nKraftstoff\nMaterial\nMaterial-QR\nLeistungsnachweise\nNotation & Stellungna",
+        "s96_navigation_lohn": {
+          "ok": true,
+          "aktiv": "Lohn-Monat",
+          "gewollt": "Lohn-Monat"
+        },
+        "s99_lohnmonat_mot_abschluss_present": true,
+        "s97_navigation_wochenplan": {
+          "ok": true,
+          "aktiv": "Wochenplan",
+          "gewollt": "Wochenplan"
+        },
+        "s97_forme_ecran": {
+          "selectMois": true,
+          "cellules": 0
+        },
+        "s98_navigation_fahrgemeinschaft": {
+          "ok": true,
+          "aktiv": "Fahrgemeinschaft",
+          "gewollt": "Fahrgemeinschaft"
+        },
+        "s98_navigation_antraege": {
+          "ok": true,
+          "aktiv": "Anträge",
+          "gewollt": "Anträge"
+        },
+        "s98_navigation_abwesenheiten": {
+          "ok": true,
+          "aktiv": "Abwesenheiten",
+          "gewollt": "Abwesenheiten"
+        },
+        "s99_navigation_lohn_automatisch": {
+          "ok": true,
+          "aktiv": "Lohn (automatisch)",
+          "gewollt": "Lohn (automatisch)"
+        },
+        "s99_bouton_abschluss_sur_lohn_automatisch": true,
+        "s99_navigation_verlauf": {
+          "ok": true,
+          "aktiv": "Verlauf (wer hat was getan)",
+          "gewollt": "Verlauf (wer hat was getan)"
+        },
+        "s100_bouton_demo": {
+          "present": false
+        },
+        "s100_zone_backup_presente": true
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "OHNE MESSUNG",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100-voie5",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 3.4,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-04T23:57:57.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100-voie5 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-04T22:53:59.882Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "ohne_messung": {
+    "warum": "SANS MESURE : 1 sonde(s) sur 1 ont joue SANS TROUVER D'OBJET a mesurer — la premiere : s96-100-terrain-voie5 (K-1928 : un vert obtenu sur zero objet n'est pas une preuve, c'est une absence de mesure deguisee en preuve)",
+    "uebersprungen": 0,
+    "ohne_objekt": 1,
+    "ohne_objekt_sondes": [
+      "s96-100-terrain-voie5"
+    ],
+    "daumen_ohne_zaehlung": [],
+    "gespielt": 1,
+    "geplant": 1,
+    "fuer_den_leser": "SANS MESURE n'est ni un vert ni un rouge de l'app : c'est un ROUGE D'INSTRUMENT. La Porte (P5/P7) et la ronde du couloir A ne deploient rien sur ce lauf et ne concluent rien de la production."
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

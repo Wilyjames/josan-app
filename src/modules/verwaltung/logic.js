@@ -177,10 +177,18 @@ export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date
       || (zaehlt === bisher.zaehlt && String(d.ablaufAm || "") > String(bisher.dok.ablaufAm || "")))
       jeTyp.set(d.typId, { dok: d, gueltig, pruef, zaehlt, typName: t.name });
   }
+  // S35 (04.09.2026) — LE MOTIF DIT LE TYPE **ET DEPUIS QUAND**. Le scénario
+  // attend « T3 Erste-Hilfe — abgelaufen 12.09.2026 » ; le type seul oblige
+  // l'Einsatzleitung à quitter le plan pour aller chercher la date ailleurs,
+  // exactement ce que `sperrText` refuse déjà pour un congé (« "Urlaub
+  // genehmigt" seul l'oblige à aller chercher les dates ailleurs »). La date
+  // ne voyage QUE pour un exemplaire PÉRIMÉ : « fehlt » n'en a pas, et un
+  // exemplaire valable mais non contrôlé se juge sur son contrôle.
   const gruende = [...jeTyp.values()]
     .filter((x) => !x.zaehlt)
     .map((x) => ({ dokumentId: x.dok.id, typName: x.typName,
-      ...(x.gueltig ? { pruef: x.pruef } : {}) }));
+      ...(x.gueltig ? { pruef: x.pruef } : {}),
+      ...(!x.gueltig && x.dok.ablaufAm ? { ablaufAm: x.dok.ablaufAm } : {}) }));
   // Régime strict : un type EXIGÉ pour ses fonctions dont aucun exemplaire
   // n'existe bloque aussi. Le motif dit « fehlt » pour qu'on sache quoi faire.
   if (dokumentRegel(einstellungen) === "auch_fehlend") {

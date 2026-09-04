@@ -75,12 +75,31 @@ const _dateienRepositoryRoh = {
   /** Fixe le statut de suivi d'un fichier (neu/in_bearbeitung/bearbeitet/
    *  archiviert/geloescht). Idempotent, borné à l'overlay — ne touche PAS le
    *  binaire ni la source (« löschen » = soft-delete réversible). */
-  async statusSetzen(dateiId, status, bearbeiter = "", drole = "") {
+  // ------------------------------------------------------------
+  //  04.09.2026, scénarios terrain · S68 — LA NOTE DU CONTRÔLEUR.
+  //  MESURÉ à l'écran : le Datencenter sait poser « in_bearbeitung », il ne
+  //  sait pas dire POURQUOI. Or le récit de S68 tient dans ce pourquoi — Meike
+  //  met le permis d'Ionuț en cours avec la note « Verlängerung angefordert ».
+  //  Sans elle, le collègue qui rouvre la pièce le lendemain voit un état
+  //  orange et aucune raison : il redemande la même pièce à l'homme.
+  //  La note VOYAGE AVEC LE STATUT parce qu'elle le qualifie : même
+  //  enregistrement, remplacée avec lui, retirée avec lui (`statusEntfernen`).
+  //  Ce n'est PAS un journal — le journal est le Verlauf, qui la reçoit aussi.
+  //  UN APPELANT MUET N'EFFACE RIEN : les quatre cinquièmes des appels (les
+  //  cascades, les Wächter, les hooks) ne passeront jamais de note ; `notiz`
+  //  ABSENT vaut « je ne me prononce pas », et la note déjà posée survit.
+  //  Seule la chaîne vide explicite la retire — sinon un Wächter repassant sur
+  //  la pièce effacerait en silence le mot de quelqu'un.
+  // ------------------------------------------------------------
+  async statusSetzen(dateiId, status, bearbeiter = "", drole = "", notiz) {
     if (!dateiId || !status) return;
     if (!darfDateien(drole)) return;   // R21 ④ — la matrice, pas un mode d'affichage
     const S = await sGet(DATEIEN_STATUS_KEY, {});
     const vorher = (S[dateiId] && S[dateiId].status) || null;
-    const neu = { ...S, [dateiId]: { status, ts: new Date().toISOString(), bearbeiter } };
+    const notizVorher = clean(S[dateiId] && S[dateiId].notiz) || "";
+    const notizNachher = notiz === undefined || notiz === null ? notizVorher : clean(notiz);
+    const neu = { ...S, [dateiId]: { status, ts: new Date().toISOString(), bearbeiter,
+      ...(notizNachher ? { notiz: notizNachher } : {}) } };
     await sSet(DATEIEN_STATUS_KEY, neu);
     invalidateStatus();
     // 03.09.2026 — n°158, dette des écritures muettes (banc SPUR A13, qui la
@@ -92,11 +111,17 @@ const _dateienRepositoryRoh = {
     // toujours personne — la moitié muette du même magasin.
     // Q20 : reposer le MÊME statut ne décide rien (double-clic, F5) — on ne
     // journalise pas un no-op ; le magasin, lui, reste idempotent.
-    if (vorher !== status) {
+    // S68 : CHANGER LA SEULE NOTE EST AUSSI UNE DÉCISION. « bearbeitet · rien »
+    // devenu « bearbeitet · Verlängerung angefordert » n'est pas le même fait
+    // pour celui qui lira la pièce demain, et le Q20 tenait toujours : deux
+    // appels identiques (même statut, même note, ou note tue) n'écrivent
+    // toujours aucune ligne.
+    if (vorher !== status || notizVorher !== notizNachher) {
       try {
         await logEreignis({ domaene: "dateien", aktion: "datei_status_" + status,
           akteur: clean(bearbeiter) || null, ref: dateiId,
-          vorher, nachher: status, details: { dateiId, status } });
+          vorher, nachher: status,
+          details: { dateiId, status, ...(notizNachher ? { notiz: notizNachher } : {}) } });
       } catch { /* la trace ne défait pas une écriture déjà vraie */ }
     }
     return neu;

@@ -1,0 +1,398 @@
+{
+  "joue_le": "2026-09-04T23:45:48.806Z",
+  "rapport": "SCHIRM-VOIE2.json",
+  "aufruf": "--serveur --url http://localhost:4195 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100-voie2 --filtre s100v2-confirm-admin",
+  "base": "http://localhost:4195",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "s100v2-confirm-admin",
+      "origine": "SZENARIEN-100-LAUF/2026-09-04/{30,28,35,33,69}.json + .fix.json — passage de confirmation voie2",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "la session arrive connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "le role Administrator est actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "S30/S28 : ecran « KOMMUNIKATION > Anträge » atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "S30/S28 : aucune trace P-KETTE-S30/S28 residuelle sur l'ecran Anträge (sol propre avant ce passage)"
+        },
+        {
+          "ok": true,
+          "phrase": "S30 : role « Lohnbuchhaltung » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s30_lohn_monat : ecran « VERWALTUNG > Lohn-Monat » atteint sous Lohnbuchhaltung"
+        },
+        {
+          "ok": true,
+          "phrase": "S30 : « VERWALTUNG > Lohn-Monat » (correction du groupe de menu) confirme atteint sous Lohnbuchhaltung"
+        },
+        {
+          "ok": true,
+          "phrase": "S30 : role « Administrator » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "S28 : role « Einsatzleitung » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s28_wochenplan : ecran « PLANUNG > Wochenplan » atteint sous Einsatzleitung"
+        },
+        {
+          "ok": true,
+          "phrase": "S28 : role « Administrator » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s35_stammdaten : ecran « VERWALTUNG > Stammdaten » atteint sous Administrator"
+        },
+        {
+          "ok": true,
+          "phrase": "S35 : les deux radios du regime documentaire sont sur l'ecran Stammdaten"
+        },
+        {
+          "ok": true,
+          "phrase": "S35 : un clic sur l'autre regime ouvre une boite de confirmation (frage()) AVANT toute ecriture — « ? Sperrregel für die Planung ändern? × Nur abgelaufene Nachweise sperren Standard: eine unvollständige Akte hält den Betrieb nicht an; nur ein abgelaufener Nachweis sperrt. Abbrechen Regel ändern »"
+        },
+        {
+          "ok": true,
+          "phrase": "S35 : le regime documentaire est INCHANGE apres annulation (avant « on », apres « on »)"
+        },
+        {
+          "ok": true,
+          "phrase": "S35 : role « Einsatzleitung » actif"
+        },
+        {
+          "ok": false,
+          "phrase": "S35 : le groupe VERWALTUNG reste absent du menu Einsatzleitung (doctrine n156 — cache, pas juste refuse)"
+        },
+        {
+          "ok": true,
+          "phrase": "S35 : role « Verwaltung » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s35_stammdaten_verwaltung : ecran « VERWALTUNG > Stammdaten » atteint sous Verwaltung"
+        },
+        {
+          "ok": true,
+          "phrase": "S35 : la Verwaltung ATTEINT desormais VERWALTUNG > Stammdaten (droit propre « verwaltung », plus emprunte a darfRegelnAendern)"
+        },
+        {
+          "ok": true,
+          "phrase": "S35 : role « Administrator » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s35_verlauf : ecran « PROTOKOLL > Verlauf (wer hat was getan) » atteint sous Administrator"
+        },
+        {
+          "ok": true,
+          "phrase": "s33_stammdaten : ecran « VERWALTUNG > Stammdaten » atteint sous Administrator"
+        },
+        {
+          "ok": true,
+          "phrase": "S33 : le bouton « … entfernen » (porte de l'Austritt) est toujours present"
+        },
+        {
+          "ok": null,
+          "ohne_messung": true,
+          "phrase": "S33 : AUCUN clic sur « entfernen » — un Mitarbeiter reel des 66 est a un doigt de ce bouton sur cet ecran, et creer+detruire un P-KETTE fictif pour la cascade complete deborde le temps de ce passage de confirmation ; la cascade (Fahrgemeinschaft/Unterkunft/Material, construite par le correcteur) reste donc prouvee par banc (vitest), pas par l'ecran, a ce passage."
+        },
+        {
+          "ok": true,
+          "phrase": "S33 : role « Fuhrpark » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s33_fuhrpark : ecran « FUHRPARK > Übergabe-Protokolle » atteint sous Fuhrpark"
+        },
+        {
+          "ok": true,
+          "phrase": "S33 : role « Fahrgemeinschaft » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s33_fahrgemeinschaft : ecran « UNTERKUNFT & FAHRTEN > Fahrgemeinschaft » atteint sous Fahrgemeinschaft"
+        },
+        {
+          "ok": true,
+          "phrase": "S33 : role « Unterkunft » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s33_unterkunft : ecran « UNTERKUNFT & FAHRTEN > Unterkunft » atteint sous Unterkunft"
+        },
+        {
+          "ok": true,
+          "phrase": "S33 : role « Administrator » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s33_material : ecran « PLANUNG > Material » atteint sous Administrator"
+        },
+        {
+          "ok": true,
+          "phrase": "S33 : role « Lohnbuchhaltung » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s33_lohn_monat : ecran « VERWALTUNG > Lohn-Monat » atteint sous Lohnbuchhaltung"
+        },
+        {
+          "ok": true,
+          "phrase": "S33 : role « Administrator » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s33_verlauf : ecran « PROTOKOLL > Verlauf (wer hat was getan) » atteint sous Administrator"
+        },
+        {
+          "ok": true,
+          "phrase": "s69_verlauf : ecran « PROTOKOLL > Verlauf (wer hat was getan) » atteint sous Administrator"
+        },
+        {
+          "ok": true,
+          "phrase": "S69 : un selecteur d'unite calendaire (Tag/Woche/Monat/Jahr) existe sur Verlauf"
+        },
+        {
+          "ok": true,
+          "phrase": "S69 : les fenetres glissantes (heute/7 Tage/31 Tage) ont disparu du filtre"
+        },
+        {
+          "ok": true,
+          "phrase": "S69 : choisir « Woche » fait apparaitre un champ input[type=week]"
+        },
+        {
+          "ok": true,
+          "phrase": "S69 : choisir « Monat » fait apparaitre un champ input[type=month]"
+        },
+        {
+          "ok": true,
+          "phrase": "S69 : role « Teamleiter » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s69_verlauf_teamleiter : ecran « PROTOKOLL > Verlauf (wer hat was getan) » atteint sous Teamleiter"
+        },
+        {
+          "ok": true,
+          "phrase": "S69 : role « Administrator » actif"
+        },
+        {
+          "ok": false,
+          "phrase": "1 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/functions/v1/admin-accounts"
+        }
+      ],
+      "mesures": {
+        "s30_s28_antraege_corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff Material Material-QR Leistungsnachweise Notation & Stellungnahme KOMMUNIKATION WhatsApp Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGA",
+        "s30_badge_vorschuesse": "VORSCHÜSSE (0 offen",
+        "s28_badge_schicht_tausch": "SCHICHT-TAUSCH (0 offen",
+        "s30_lohn_monat_corps": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff KOMMUNIKATION Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne TEAM Mein Konto Showroom 🌙 🔠 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln Abmelden Lohn-Monat 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 Alle Mitarbeiter Mitarbeiter-Verlauf Zuschläge & Feiertage ‹ September 2026 › nur Erfolgreich / Ausfall ",
+        "s28_wochenplan_corps": "JOSAN COCKPIT STEUERUNG Cockpit Monat & Statistik PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Material-QR Notation & Stellungnahme KOMMUNIKATION WhatsApp Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug VERWALTUNG Lohn (automatisch) TEAM Mein Konto Showroom 🌙 🔠 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 P",
+        "s35_stammdaten_corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff Material Material-QR Leistungsnachweise Notation & Stellungnahme KOMMUNIKATION WhatsApp Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mi",
+        "s35_radios_avant": [
+          {
+            "checked": false,
+            "valeur": "on",
+            "texte": "NUR ABGELAUFENE NACHWEISE SPERREN\nSTANDARD: EINE UNVOLLSTÄND"
+          },
+          {
+            "checked": true,
+            "valeur": "on",
+            "texte": "FEHLENDE UND ABGELAUFENE NACHWEISE SPERREN\nSTRENG: OHNE HINT"
+          }
+        ],
+        "s35_regime_avant": {
+          "checked": true,
+          "valeur": "on",
+          "texte": "FEHLENDE UND ABGELAUFENE NACHWEISE SPERREN\nSTRENG: OHNE HINT"
+        },
+        "s35_clic_autre_radio": true,
+        "s35_boite_confirmation": {
+          "da": true,
+          "texte": "? Sperrregel für die Planung ändern? × Nur abgelaufene Nachweise sperren Standard: eine unvollständige Akte hält den Betrieb nicht an; nur ein abgelaufener Nachweis sperrt. Abbrechen Regel ändern"
+        },
+        "s35_regime_apres_annulation": {
+          "checked": true,
+          "valeur": "on"
+        },
+        "s35_einsatzleitung_groupes": [
+          "STEUERUNG",
+          "PLANUNG",
+          "KOMMUNIKATION",
+          "MEINE AUFGABEN",
+          "UNTERKUNFT & FAHRTEN",
+          "FUHRPARK",
+          "VERWALTUNG",
+          "TEAM"
+        ],
+        "s35_stammdaten_verwaltung_corps": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter KOMMUNIKATION Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft FUHRPARK Versicherung Kfz-Kosten PERSONAL & KOSTEN Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen VERWALTUNG Stammdaten TEAM Mein Konto Showroom 🌙 🔠 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln Abmelden Stammdaten 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 ⇄ EXCEL · EXPO",
+        "s35_verwaltung_radios_visibles": 2,
+        "s35_verlauf_corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff Material Material-QR Leistungsnachweise Notation & Stellungnahme KOMMUNIKATION WhatsApp Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mi",
+        "s33_stammdaten_corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff Material Material-QR Leistungsnachweise Notation & Stellungnahme KOMMUNIKATION WhatsApp Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mi",
+        "s33_bouton_entfernen_present": true,
+        "s33_fuhrpark_corps": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben hast) Prüfen & senden Jetzt senden JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter KOMMUNIKATION Mitteilungen MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten TEAM Mein Konto Sho",
+        "s33_fahrgemeinschaft_corps": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben hast) Prüfen & senden Jetzt senden JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter KOMMUNIKATION Mitteilungen Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter TEAM Mein Konto Showroom 🌙 🔠 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln 1 Änderun",
+        "s33_unterkunft_corps": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter KOMMUNIKATION Mitteilungen Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft TEAM Mein Konto Showroom 🌙 🔠 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln Abmelden Unterkunft 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 📊 Übersicht 🏠 Unterkünfte 🏗 Baustellen 📄 Verträge & Zahlungen KAPAZITÄT GESAMT 0/0 0 FREI MIETE GESAMT / MONAT 0,00 € LEERSTAND (BEZAHLT, UNBEWOHNT) 0,00 € VERTRÄGE: FR",
+        "s33_material_corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff Material Material-QR Leistungsnachweise Notation & Stellungnahme KOMMUNIKATION WhatsApp Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mi",
+        "s33_lohn_monat_corps": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff KOMMUNIKATION Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne TEAM Mein Konto Showroom 🌙 🔠 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln Abmelden Lohn-Monat 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 Alle Mitarbeiter Mitarbeiter-Verlauf Zuschläge & Feiertage ‹ September 2026 › nur Erfolgreich / Ausfall ",
+        "s33_verlauf_corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff Material Material-QR Leistungsnachweise Notation & Stellungnahme KOMMUNIKATION WhatsApp Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mi",
+        "s69_verlauf_corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff Material Material-QR Leistungsnachweise Notation & Stellungnahme KOMMUNIKATION WhatsApp Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mi",
+        "s69_selects_verlauf": [
+          {
+            "i": 0,
+            "options": [
+              "Deutsch",
+              "Français",
+              "English",
+              "Türkçe",
+              "Polski",
+              "Română"
+            ]
+          },
+          {
+            "i": 1,
+            "options": [
+              "Deutsch",
+              "Français",
+              "English",
+              "Türkçe",
+              "Polski",
+              "Română"
+            ]
+          },
+          {
+            "i": 2,
+            "options": [
+              "alle Bereiche",
+              "🎯 Koordination",
+              "⭐ Bewertung",
+              "• notifications",
+              "• stammdaten",
+              "⚙ System",
+              "🗂️ Verwaltung"
+            ]
+          },
+          {
+            "i": 3,
+            "options": [
+              "Tag",
+              "Woche (KW)",
+              "Monat",
+              "Jahr",
+              "alles"
+            ]
+          }
+        ],
+        "s69_unite_calendaire_options": [
+          "Tag",
+          "Woche (KW)",
+          "Monat",
+          "Jahr",
+          "alles"
+        ],
+        "s69_bascule_woche": {
+          "declenchee": true,
+          "champ_week_present": true
+        },
+        "s69_bascule_monat": {
+          "declenchee": true,
+          "champ_month_present": true
+        },
+        "s69_bascule_jahr": {
+          "declenchee": true,
+          "champ_number_present": true
+        },
+        "s69_icone_langue_clic": true,
+        "s69_clic_polski": false,
+        "s69_verlauf_teamleiter_corps": "JOSAN COCKPIT KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff Material Material-QR Leistungsnachweise Notation & Stellungnahme KOMMUNIKATION WhatsApp Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft VERWALTUNG Stammdaten PROJEKTMANAGEMENT Projekte & Nachträge PROTOKOLL Verlauf (wer hat was getan) TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français Engli",
+        "s100v2_bilan": {
+          "sol_seme": false,
+          "motif": "passage de confirmation : recon + une mesure de valeur reelle sur chaque point precisement repare (S35 boite de confirmation ouverte puis annulee, regime inchange verifie ; S69 unites calendaires du filtre Verlauf essayees puis remises a Tag) ; AUCUNE ecriture, AUCUN clic sur « entfernen » (S33), AUCUNE bascule reelle du regime documentaire."
+        }
+      },
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/functions/v1/admin-accounts"
+      ],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "ROUGE",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100-voie2",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 0,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": false,
+    "cle": null,
+    "echeance": null,
+    "perime": false,
+    "relevable": false,
+    "motif": "aucune cle sb-<ref>-auth-token portant un access_token non vide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": true,
+    "code": "ja",
+    "grund": "couloir « s100-voie2 » sans session copiee, formulaire de connexion tenu, coffre pose : la session naitra DANS cette fenetre, avec sa propre famille de refresh token — le maitre de Wilfrid n'est pas touche (K-1715 §2)",
+    "karte": "carte de couloir « s100-voie2 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-04T23:39:46.573Z (session copiee : non)",
+    "versucht": true,
+    "geste": "angemeldet",
+    "ergebnis": {
+      "lebt": true,
+      "zustand": "angemeldet",
+      "grund": "la barre laterale est rendue apres le collage",
+      "sekunden": 17.1
+    }
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

@@ -23,6 +23,9 @@ import { FUHRPARK_KEY } from "../fuhrpark/repository.js";
 import { verwaltungRepository } from "../verwaltung/repository.js";
 import { LN_KEY } from "../ln/repository.js";
 import { dateienRepository } from "../dateien/repository.js";
+// 04.09.2026, S68 — le centre CONSTATAIT qu'une pièce expire sans pouvoir le
+// dire à celui qui la porte : il lui manquait la cloche (`unterlageAnfordern`).
+import { notificationsRepository } from "../notifications/repository.js";
 
 /** La MEME matrice que celle du sidecar partage (`dateien`) : la couche
  *  document du centre et l'overlay de suivi decident sur les memes pieces.
@@ -189,12 +192,70 @@ const _datencenterRepositoryRoh = {
   //  simplement pas de quoi juger. On la lui passe.
   //  L'appelant MUET passe toujours (`darfDateien("")` = vrai, n°250 ⑥) :
   //  on ne ferme aucun écran qui marche, on juge celui qui se nomme.
-  async bearbStatusSetzen(dokId, status, akteur = "", drole = "") {
+  //  04.09.2026, S68 — la NOTE du contrôleur passe par la même porte que le
+  //  statut qu'elle qualifie (dateien/repository.js). `notiz` omis = « je ne
+  //  me prononce pas » : le `<select>` de la colonne « Stand », qui n'a pas de
+  //  champ de texte, n'efface donc jamais la note écrite dans la boîte.
+  async bearbStatusSetzen(dokId, status, akteur = "", drole = "", notiz) {
     if (!dokId || !status) return null;
-    return (await dateienRepository.statusSetzen(dokId, status, akteur, drole)) || null;
+    return (await dateienRepository.statusSetzen(dokId, status, akteur, drole, notiz)) || null;
   },
 
   async bearbStatusList() { return dateienRepository.statusList(); },
+
+  // ------------------------------------------------------------
+  //  04.09.2026, scénarios terrain · S68 — RÉCLAMER LA PIÈCE À CELUI QUI
+  //  L'A. Le Datencenter savait CONSTATER qu'un Schein expire (§12.2,
+  //  `abgelaufen` depuis Q28) et il savait le NOTER (ci-dessus) ; il n'avait
+  //  aucun moyen de le DIRE à l'homme concerné. Le contrôleur constatait donc
+  //  en silence, puis attrapait l'homme au portail — ou l'oubliait, et le
+  //  permis expirait pour de bon : c'est exactement l'accident que S68
+  //  raconte (Ionuț, Führerschein au 05.10, Zuordnung refusée le lendemain).
+  //
+  //  DEUX CHOSES SEULEMENT, et rien de plus :
+  //   · une cloche `wichtig` chez le porteur de la pièce, avec un `ziel` qui
+  //     ouvre SA Personalakte — pas un écran du bureau ;
+  //   · la trace n°158, parce que réclamer est une décision datée qui engage
+  //     le contrôleur (« je te l'ai demandé le 28 »).
+  //  Le TEXTE part en allemand de source et se compose par `tt()` À LA
+  //  LECTURE, chez le lecteur, dans SA langue (règle des six langues) : on
+  //  n'écrit jamais du roumain figé dans un magasin.
+  //  L'id est DÉTERMINISTE (`unterlage-angefordert:<dokId>`) : réclamer deux
+  //  fois la même pièce ne fait pas deux cloches — `meldungUnveraendert`
+  //  rend l'entrée d'origine avec son âge réel (bord ① de S68, le doublon).
+  //  Le rôle est jugé par la MÊME matrice `dateien` que les deux portes
+  //  voisines, et l'appelant muet passe (n°250 ⑥) — on ne ferme pas un écran
+  //  qui marche.
+  // ------------------------------------------------------------
+  async unterlageAnfordern(dok, { akteur = "", drole = "", notiz = "" } = {}) {
+    const dokId = dok && dok.id;
+    const maId = dok && dok.herkunft && dok.herkunft.view === "stamm" ? dok.herkunft.id : null;
+    // Sans porteur, il n'y a personne à prévenir : on refuse plutôt que
+    // d'émettre une cloche « livrée à personne » (audit 24.07, pruefeEmpfaenger).
+    if (!dokId || !maId) return null;
+    if (!darfDatencenter(drole)) return null;
+    const grund = String(notiz || "").trim();
+    let meldung = null;
+    try {
+      meldung = await notificationsRepository.sende({
+        an: "ma:" + maId, typ: "unterlage_angefordert", prioritaet: "wichtig",
+        id: "unterlage-angefordert:" + dokId,
+        titel: "Dokument läuft ab — bitte neues Dokument hochladen",
+        text: (dok.name || "Dokument")
+          + (dok.gueltigBis ? " — gültig bis " + dok.gueltigBis : "")
+          + (grund ? " · " + grund : ""),
+        ziel: { tab: "profil" },
+      });
+    } catch (e) { console.warn("[datencenter] Anforderung nicht zugestellt", e); }
+    try {
+      await logEreignis({ domaene: "dateien", aktion: "unterlage_angefordert",
+        akteur: String(akteur || "").trim() || null, ref: dokId,
+        vorher: null, nachher: "angefordert",
+        details: { dokId, mitarbeiterId: maId, gueltigBis: dok.gueltigBis || null,
+          ...(grund ? { notiz: grund } : {}) } });
+    } catch { /* la trace ne défait pas une cloche déjà partie */ }
+    return { angefordert: true, an: maId, meldung };
+  },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.

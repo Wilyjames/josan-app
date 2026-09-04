@@ -383,6 +383,15 @@ export const AKTION_LABEL = {
   eigene_kosten_wiederhergestellt: "Eigene Kosten wiederhergestellt",
   einsatz_freigabe_zurueckgenommen: "Einsatz-Freigabe zurückgenommen",
   fahrer_gewechselt: "Fahrer gewechselt",
+  // 05.09.2026, scénario S33 — les trois dernières branches de la cascade de
+  // l'Austritt (Fahrgemeinschaft, Unterkunft, Material). Le scénario exige
+  // « une entrée par conséquence, jamais une seule ligne fourre-tout » : ces
+  // actes doivent donc porter leur propre NOM dans le Verlauf, pas se cacher
+  // sous « geändert ».
+  fahrer_entfallen: "Fahrer entfallen — Mitarbeiter entfernt",
+  mitfahrer_entfallen: "Mitfahrer entfallen — Mitarbeiter entfernt",
+  belegung_beendet: "Belegung beendet",
+  ausgabe_offen_nach_austritt: "Ausgabe offen nach Austritt",
   freigabe_korrigiert: "Freigabe korrigiert",
   lesung_zurueckgenommen: "Lesebestätigung zurückgenommen",
   ln_akzeptanz_zurueckgenommen: "Annahme des Leistungsnachweises zurückgenommen",

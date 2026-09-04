@@ -144,7 +144,21 @@ describe("R18 · A8 — les motifs de refus, dans les six langues", () => {
   // depuis : la liste ne peut que RÉTRÉCIR, et un motif NEUF non déclaré
   // fait rougir ce banc sur-le-champ.
   // 04.09.2026 (12 h 55) : la dette de la ronde ABC (quatre motifs du check-in corrige) est PAYEE — la liste reste, vide.
-  const OHNE_UEBERSETZUNG = [];
+  // 05.09.2026 (scénario terrain S30) — UN MOTIF NEUF, ET SA DETTE NOMMÉE,
+  // par le mécanisme que ce banc a lui-même établi le 03.09. S30 exige de la
+  // porte d'ALLER (`vorschussAbziehen`) ce que la porte de RETOUR
+  // (`abzugStornieren`) tenait déjà seule : « seuls chefin/master — et lohn
+  // pour l'Abzug — décident ; tentative sous `einsatzleiter` : refus écran ET
+  // RÉSEAU ». Le refus est VISIBLE par la Lohnbuchhaltung (l'écran fait
+  // `toast(e.message)`), il entre donc dans le champ de ce garde. Sa
+  // traduction vit dans `src/i18n.auto.js`, HORS de la propriété du
+  // correcteur (interdit d'écriture) : les cinq traductions sont rendues à la
+  // session (i18n_manquant). Même régime que les dettes précédentes, toutes
+  // payées depuis : la liste ne peut que RÉTRÉCIR, et cette phrase-ci DOIT en
+  // sortir le jour où elle est payée.
+  const OHNE_UEBERSETZUNG = [
+    "Nur die Lohnbuchhaltung zieht einen Vorschuss vom Lohn ab",
+  ];
 
   it("LA LOI DU REFUS EN SIX LANGUES : les motifs du magasin sont traduits — sauf la dette NOMMÉE, ni une phrase de plus", () => {
     const meldungen = deutscheMeldungen();

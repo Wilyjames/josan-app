@@ -18,9 +18,14 @@
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { verlaufListe, verlaufArchiv, gedeckteTage } from "../../../lib/verlauf.js";
-import { berlinZeit, berlinDatum, DAYS, isoDay, heuteIso } from "../../../lib/dates.js";
+import { berlinZeit, berlinDatum, DAYS, isoDay, heuteIso, monthKey } from "../../../lib/dates.js";
+// 05.09.2026 · S69 — les bornes de calendrier d'une période nommée.
+import { verlaufSpanne, isoWochenWert } from "../zeitraum.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { downloadText } from "../../../lib/files.js";
+// 05.09.2026 · S69 — le jour du filtre se choisit avec le champ de date de
+// la maison, comme partout ailleurs (DatumFeld, Wortlaut 04.09).
+import DatumFeld from "../../../components/DatumFeld.jsx";
 // §12.3 — les conséquences d'un changement, et la règle « un événement ne
 // se modifie pas : une correction est une entrée de plus ».
 // §12.3 : la recherche ET le texte des références vivent dans
@@ -188,12 +193,18 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
   const [laedt, setLaedt] = useState(true);
   const [fDomaene, setFDomaene] = useState("");
   const [fAkteur, setFAkteur] = useState("");
-  const [fPeriode, setFPeriode] = useState("alle"); // tag | woche | monat | alle
+  // 05.09.2026 · S69 — l'unité de CALENDRIER, et la période choisie dans
+  // cette unité. `alle` = tout le journal, comme avant.
+  const [fPeriode, setFPeriode] = useState("alle"); // alle | tag | woche | monat | jahr
+  const [fTag, setFTag] = useState("");    // AAAA-MM-JJ
+  const [fWoche, setFWoche] = useState(""); // AAAA-Www
+  const [fMonat, setFMonat] = useState(""); // AAAA-MM
+  const [fJahr, setFJahr] = useState("");   // AAAA
   const [q, setQ] = useState("");
   const [limit, setLimit] = useState(150);
-  // L'instant de référence est ANCRÉ à l'ouverture de l'écran : les fenêtres
-  // « heute / 7 Tage / 31 Tage » ne glissent donc pas d'un rendu à l'autre
-  // (et le rendu reste pur — règle react-hooks/purity).
+  // L'instant de référence est ANCRÉ à l'ouverture de l'écran : la tuile
+  // « heute » et les valeurs par défaut des champs de période ne glissent
+  // donc pas d'un rendu à l'autre (et le rendu reste pur — react-hooks/purity).
   const [jetzt, setJetzt] = useState(() => 0);
 
   useEffect(() => {
@@ -201,7 +212,15 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
     (async () => {
       const [live, arch] = await Promise.all([verlaufListe(), verlaufArchiv()]);
       if (!ok) return;
-      setJetzt(Date.now());
+      const nun = Date.now();
+      setJetzt(nun);
+      // S69 — les champs de période s'ouvrent sur AUJOURD'HUI, sans jamais
+      // écraser un choix déjà posé (l'effet se rejoue si `nurDomaenen` change).
+      const d = new Date(nun);
+      setFTag((v) => v || isoDay(d));
+      setFWoche((v) => v || isoWochenWert(d));
+      setFMonat((v) => v || monthKey(d));
+      setFJahr((v) => v || String(d.getFullYear()));
       // Le filtre est posé À LA SOURCE : ni le compteur, ni le CSV, ni la
       // recherche ne peuvent laisser fuir un domaine qu'on ne montre pas.
       const nurSet = nurKey ? new Set(nurKey.split(",")) : null;
@@ -247,14 +266,12 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
   // sienne : les deux ne trouvaient pas la même chose, et une recherche qui
   // ne trouve pas fait conclure que le fait n'existe pas.
   const gefiltert = useMemo(() => {
-    const fenster = fPeriode === "tag" ? 86400000
-      : fPeriode === "woche" ? 7 * 86400000
-        : fPeriode === "monat" ? 31 * 86400000 : null;
-    const von = fenster && jetzt
-      ? isoDay(new Date(jetzt - fenster)) : "";
+    // S69 — deux bornes de CALENDRIER, jamais une fenêtre glissante.
+    const { von = "", bis = "" } = verlaufSpanne(fPeriode,
+      { tag: fTag, woche: fWoche, monat: fMonat, jahr: fJahr });
     return verlaufSuchen(quelle, { bereich: fDomaene, akteur: fAkteur.trim(),
-      von, text: q.trim() });
-  }, [quelle, fDomaene, fAkteur, fPeriode, q, jetzt]);
+      von, bis, text: q.trim() });
+  }, [quelle, fDomaene, fAkteur, fPeriode, fTag, fWoche, fMonat, fJahr, q]);
 
   const heute = useMemo(() => {
     if (!jetzt) return 0;
@@ -331,13 +348,34 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
             </label>
             <label className="vlf-f grow">
               <span className="lbl">{tt("Zeitraum")}</span>
-              <select className="inp" value={fPeriode} onChange={(e) => setFPeriode(e.target.value)}>
-                <option value="tag">{tt("heute")}</option>
-                <option value="woche">{tt("7 Tage")}</option>
-                <option value="monat">{tt("31 Tage")}</option>
+              <select className="inp vlf-einheit" value={fPeriode} onChange={(e) => setFPeriode(e.target.value)}>
+                <option value="tag">{tt("Tag")}</option>
+                <option value="woche">{tt("Woche (KW)")}</option>
+                <option value="monat">{tt("Monat")}</option>
+                <option value="jahr">{tt("Jahr")}</option>
                 <option value="alle">{tt("alles")}</option>
               </select>
             </label>
+            {/* S69 — l'unité nomme UNE période du calendrier, et le champ qui
+                suit dit LAQUELLE. Il n'a pas d'étiquette à lui : le sélecteur
+                juste avant la porte déjà, et la barre reste à quatre `.lbl`.
+                « alles » ne montre aucun champ — il n'y a rien à choisir. */}
+            {fPeriode !== "alle" &&
+              <div className="vlf-f vlf-wann">
+                {fPeriode === "tag" &&
+                  <DatumFeld value={fTag} aria-label={tt("Tag")}
+                    onChange={(e) => setFTag(e.target.value)} />}
+                {fPeriode === "woche" &&
+                  <input className="inp" type="week" aria-label={tt("Woche (KW)")}
+                    value={fWoche} onChange={(e) => setFWoche(e.target.value)} />}
+                {fPeriode === "monat" &&
+                  <input className="inp" type="month" aria-label={tt("Monat")}
+                    value={fMonat} onChange={(e) => setFMonat(e.target.value)} />}
+                {fPeriode === "jahr" &&
+                  <input className="inp" type="number" min="2000" max="2100" step="1"
+                    aria-label={tt("Jahr")} value={fJahr}
+                    onChange={(e) => setFJahr(e.target.value)} />}
+              </div>}
             <label className="vlf-f grow wide">
               <span className="lbl">{tt("Suche")}</span>
               <input className="inp vlf-such" placeholder={tt("Suchen (Aktion, Grund, Bezug) …")}

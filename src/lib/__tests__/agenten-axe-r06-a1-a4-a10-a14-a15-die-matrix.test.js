@@ -146,6 +146,13 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
       // « Abzuege » ni l onglet « Lohn-Monat » (`nurSuivi`, Bloc 15).
       lohn_abzuege: ["lohnauto"], lohn_export: ["lohnauto"],
       lohn: ["lohnmonat"], // 04.09 (13 h) : la Freigabe du salaire, depuis le Lohn-Monat
+      // 05.09.2026, S72 — LE DIX-HUITIEME DOMAINE. Publier / corriger /
+      // retirer un Aushang se decidait par `allTopics` (le nombre de SUJETS
+      // de messagerie lisibles), pas par un droit : voir SCHREIB_BEREICHE.
+      // Son unique ecran d ecriture est `msgs`, ou `SchwarzesBrett` se monte —
+      // et les quatorze profils l ont deja, donc la garde ci-dessous tient
+      // pour toute liste standard qu on lui donnera.
+      anschlaege: ["msgs"],
     };
     expect(Object.keys(TUER).sort()).toEqual(BEREICHE.slice().sort());
     for (const b of BEREICHE) {
@@ -336,7 +343,15 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // de l ecran) entrent la ou on les compte, avec EXACTEMENT les profils qui
     // les exercaient : le compte monte, les droits ne bougent pas.
     // 13 h (superviseur ABC) : + `lohn`, la Freigabe du salaire par la matrice — vingt.
-    expect(BEREICHE.length).toBe(20);
+    // 05.09.2026, S72 : + `anschlaege` — vingt-et-un. Le droit de publier au
+    // Schwarzen Brett n etait pas ecrit en dur : il etait DEDUIT d un droit
+    // voisin (`allTopics`, le nombre de sujets de messagerie lisibles). C est
+    // la meme dette sous une forme pire, et c est le seul domaine ou le compte
+    // qui monte fait AUSSI bouger des droits : cinq profils que les scenarios
+    // terrain nomment au Brett (einsatzleiter, material, unterkunft,
+    // verwaltung, projektmanager) le recoivent — voir SCHREIB_BEREICHE.
+    expect(BEREICHE.length).toBe(21);
+    expect(BEREICHE).toContain("anschlaege");
     for (const b of ["plan", "material", "fuhrpark"]) expect(BEREICHE).toContain(b);   // les trois d hier
     // et les quatorze qui vivaient en listes ecrites en dur au milieu des ecrans
     for (const b of ["bestaetigung", "durchfuehrung", "nachtrag", "nachtrag_entscheiden", "abschluss", "buero", "kraftstoff", "unterkunft", "fahrgemeinschaft", "kosten", "entscheidung", "dateien", "ln", "einsatz_freigabe", "lohn_abzuege", "lohn_export"]) {
@@ -388,7 +403,8 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     //  gardait. La clause qu on lit ici ne change pas d un mot : l Administrator
     //  ecrit partout, la Geschaeftsfuehrung avec lui, et personne d autre.)
     // 13 h : vingt depuis `lohn` (Freigabe du salaire, superviseur ABC) — meme clause.
-    expect(audit.find((a) => a.profil === "master").schreibt).toBe(20);
-    expect(audit.filter((a) => a.schreibt === 20).map((a) => a.profil)).toEqual(["master", "chefin"]);
+    // 05.09.2026, S72 : vingt-et-un depuis `anschlaege` — meme clause.
+    expect(audit.find((a) => a.profil === "master").schreibt).toBe(21);
+    expect(audit.filter((a) => a.schreibt === 21).map((a) => a.profil)).toEqual(["master", "chefin"]);
   });
 });

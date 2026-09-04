@@ -13,6 +13,8 @@ export {
   // 04.09.2026 — ronde ABC : les fils d'une semaine et qui a le droit d'y
   // écrire depuis la Disposition.
   wochenFaeden, darfDispoChatSchreiben, DISPO_CHAT_BEREICHE, baustelleKonvId,
+  // 05.09.2026 — S61 : l'identité et le canal de cloche de l'accès Dispo.
+  dispoIch, dispoKanal,
   baueChatNachricht, sortNachrichten, chatBilanz, partnerAus,
   // 04.09.2026 — R6 : la fenetre des 30 minutes, en pur.
   darfBearbeiten, nachrichtAlterMin, BEARBEITEN_FENSTER_MIN,

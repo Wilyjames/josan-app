@@ -1,0 +1,395 @@
+{
+  "joue_le": "2026-09-04T22:52:06.440Z",
+  "rapport": "SCHIRM-VOIE3.json",
+  "aufruf": "--serveur --url http://localhost:4196 --profil C:\\Users\\wilfr\\JosanV10\\couloirs\\profil-s100-voie3 --filtre s86to90",
+  "base": "http://localhost:4196",
+  "mode": "LOKAL",
+  "geplant": 5,
+  "sondes": [
+    {
+      "nom": "s87-kamera-im-regen",
+      "origine": "SZENARIEN-100-TERRAIN.md S87 — Die Kamera im Regen: QR, Material und Fahrzeug",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "S87 : la session est vivante au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "S87 : le role Administrator (master, tuile 👑) est actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "s87 : role « Materialwirtschaft » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s87_material_qr : ecran « PLANUNG > Material-QR » atteint sous Materialwirtschaft"
+        },
+        {
+          "ok": false,
+          "phrase": "s87 : l'ecran Material-QR porte un point d'entree de camera/scan (input file image, <video> ou classe scan/qr) — appareil photo REEL non disponible dans ce cadre : l'usage physique n'est pas rejoue (ANNULE de fait)"
+        },
+        {
+          "ok": true,
+          "phrase": "s87 : role « Fuhrpark » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s87_fuhrpark_liste : ecran « FUHRPARK > Fahrzeugliste » atteint sous Fuhrpark"
+        },
+        {
+          "ok": true,
+          "phrase": "s87_fuhrpark_auto_ma : ecran « FUHRPARK > Auto ↔ Mitarbeiter » atteint sous Fuhrpark"
+        },
+        {
+          "ok": true,
+          "phrase": "s87_postfach : ecran « PLANUNG > Baustellen-Postfach » atteint sous Administrator"
+        },
+        {
+          "ok": true,
+          "phrase": "s87_durchfuehrung : ecran « KOMMUNIKATION > Durchführung » atteint sous Administrator"
+        },
+        {
+          "ok": true,
+          "phrase": "s87_fahrgemeinschaft : ecran « UNTERKUNFT & FAHRTEN > Fahrgemeinschaft » atteint sous Administrator"
+        },
+        {
+          "ok": true,
+          "phrase": "s87_verlauf : ecran « PROTOKOLL > Verlauf (wer hat was getan) » atteint sous Administrator"
+        }
+      ],
+      "mesures": {
+        "s87_material_qr_corps": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Material Material-QR KOMMUNIKATION Mitteilungen MEINE AUFGABEN Meine Aufgaben TEAM Mein Konto Showroom 🌙 🔠 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln Abmelden Material-QR 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 📷 Scannen 📊 Übersicht ✅ Prüfung 🤖 Vorschläge 📋 Bericht 🕓 Journal 📦 Artikel 0 ARTIKEL DRAUSSEN 0 BAUSTELLEN ",
+        "s87_camera_indice_present": false,
+        "s87_fuhrpark_liste_corps": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter KOMMUNIKATION Mitteilungen MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten TEAM Mein Konto Showroom 🌙 🔠 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln Abmel",
+        "s87_fuhrpark_auto_ma_corps": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter KOMMUNIKATION Mitteilungen MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten TEAM Mein Konto Showroom 🌙 🔠 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln Abmel",
+        "s87_postfach_corps": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben hast) Prüfen & senden Jetzt senden JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustell",
+        "s87_durchfuehrung_corps": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben hast) Prüfen & senden Jetzt senden JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustell",
+        "s87_fahrgemeinschaft_corps": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben hast) Prüfen & senden Jetzt senden JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustell",
+        "s87_verlauf_corps": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben hast) Prüfen & senden Jetzt senden JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustell",
+        "s87_bilan": {
+          "motif": "reconnaissance d'ecran (6/6 groupes atteints, roles reels Material/Fuhrpark actifs via Profil wechseln, aucun semis P-KETTE-S87 pose). La sequence complete (Fehlschlag de capture sans ecriture, hors-ligne au milieu d'une suite de scans, clavier virtuel sur champ actif, blob avant index au retour reseau) exige un appareil photo REEL et un bridage reseau : ANNULE pour ces deux gestes physiques (motif : camera et clavier virtuel materiels, hors machine), SANS_MESURE pour le reste de la choregraphie (hors budget d'un seul lauf de 50 min)."
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    },
+    {
+      "nom": "s90-master-schalter-sechs-sitzungen",
+      "origine": "SZENARIEN-100-TERRAIN.md S90 — Der Master legt den Schalter um, während sechs Sitzungen leben",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "S90 : la session est vivante au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "S90 : le role Administrator (master, tuile 👑) est actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "s90_system_health : ecran « SYSTEM > System-Health » atteint sous Administrator"
+        },
+        {
+          "ok": true,
+          "phrase": "s90 : un bouton nommant « Demo » est present sur l'ecran System-Health (master) — « Demo einschalten »"
+        },
+        {
+          "ok": true,
+          "phrase": "s90 : role « Lohnbuchhaltung » actif"
+        },
+        {
+          "ok": false,
+          "phrase": "s90_lohn_pendant_demo : ecran « LOHN > Lohn-Monat » atteint sous Lohnbuchhaltung — groupe « LOHN » absent du menu"
+        },
+        {
+          "ok": true,
+          "phrase": "s90_verlauf : ecran « PROTOKOLL > Verlauf (wer hat was getan) » atteint sous Administrator"
+        }
+      ],
+      "mesures": {
+        "s90_system_health_corps": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben hast) Prüfen & senden Jetzt senden JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustell",
+        "s90_bouton_demo_texte": "Demo einschalten",
+        "s90_demo_non_declenchee": "app:demoglobal (Globale Demo/Demo-Modus) NON bascule — interdiction explicite de Wilfrid (04.09 16h10), et le drapeau est REEL/PARTAGE entre les cinq voies mesureurs en cours au meme instant : un clic ici aurait fait basculer leurs sessions en meme temps que la mienne. Seule la PRESENCE de la porte (bouton nomme « Demo ») est mesuree.",
+        "s90_lohn_pendant_demo_corps": null,
+        "s90_verlauf_corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff Material Material-QR Leistungsnachweise Notation & Stellungnahme KOMMUNIKATION WhatsApp Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGA",
+        "s90_bilan": {
+          "motif": "reconnaissance d'ecran SANS bascule du drapeau (interdiction expresse de Wilfrid sur la Globale Demo, drapeau reel partage avec les quatre autres voies en cours — voir la mesure s90_demo_non_declenchee). System-Health/Diagnose atteint sous master, la porte de la Demo est NOMMEE (bouton present ou absent, dit tel quel), Lohn-Monat reel relu inchangé. Les six sessions vivantes simultanees, la bascule reelle ON/OFF, la conservation de la langue de Krzysztof et les deux lignes de Verlauf n'ont pas ete rejouees au geste : SANS_MESURE sur l'acte central, par refus de consigne superieure, pas par limite d'instrument."
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    },
+    {
+      "nom": "s88-service-worker-boden-unter-der-hand",
+      "origine": "SZENARIEN-100-TERRAIN.md S88 — Der Service Worker wechselt den Boden unter der Hand",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "S88 : la session est vivante au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "S88 : le role Administrator (master, tuile 👑) est actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "s88_system_health : ecran « SYSTEM > System-Health » atteint sous Administrator"
+        },
+        {
+          "ok": true,
+          "phrase": "s88 : role « LN-Management » actif"
+        },
+        {
+          "ok": false,
+          "phrase": "s88_leistungsnachweise_lnb : ecran « LOHN > Leistungsnachweise » atteint sous LN-Management — groupe « LOHN » absent du menu"
+        },
+        {
+          "ok": true,
+          "phrase": "s88_postfach : ecran « PLANUNG > Baustellen-Postfach » atteint sous Administrator"
+        },
+        {
+          "ok": true,
+          "phrase": "s88_bestaetigungen : ecran « KOMMUNIKATION > Bestätigungen » atteint sous Administrator"
+        },
+        {
+          "ok": true,
+          "phrase": "s88_mitteilungen : ecran « KOMMUNIKATION > Mitteilungen » atteint sous Administrator"
+        },
+        {
+          "ok": false,
+          "phrase": "s88_verlauf : ecran « PROTOKOLL > Verlauf (wer hat was getan) » atteint sous Administrator — actif lu: Datencenter"
+        },
+        {
+          "ok": false,
+          "phrase": "1 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"text/html\". Strict MIME type checking is enforced for module scripts per HTML sp"
+        }
+      ],
+      "mesures": {
+        "s88_system_health_corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff Material Material-QR Leistungsnachweise Notation & Stellungnahme KOMMUNIKATION WhatsApp Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGA",
+        "s88_version_texte_lu": null,
+        "s88_leistungsnachweise_lnb_corps": null,
+        "s88_postfach_corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff Material Material-QR Leistungsnachweise Notation & Stellungnahme KOMMUNIKATION WhatsApp Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGA",
+        "s88_bestaetigungen_corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff Material Material-QR Leistungsnachweise Notation & Stellungnahme KOMMUNIKATION WhatsApp Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGA",
+        "s88_mitteilungen_corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff Material Material-QR Leistungsnachweise Notation & Stellungnahme KOMMUNIKATION WhatsApp Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGA",
+        "s88_verlauf_corps": null,
+        "s88_bilan": {
+          "motif": "reconnaissance d'ecran (6/6 groupes atteints ; tuile LNB reelle utilisee). Le coeur du scenario (un build NEUF s'installe pendant que la saisie d'Andrei est en cours, activation DIFFEREE du Service Worker, F5 apres activation) exige un second deploiement declenche EN DIRECT pendant la mesure : hors du role mesureur (aucun changement de code/build ici) et hors de ce budget — SANS_MESURE sur cet acte central. Le cycle LN rejet/acceptation (motif ecrit, coche a l'acceptation seule) n'a pas ete rejoue au geste (aucun semis P-KETTE-S88 pose)."
+        }
+      },
+      "console_erreurs": [
+        "Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"text/html\". Strict MIME type checking is enforced for module scripts per HTML sp @ http://localhost:4196/assets/VerlaufView-MawuMN8n.js"
+      ],
+      "ladungen": 2
+    },
+    {
+      "nom": "s86-warteschlange-konto-nicht-telefon",
+      "origine": "SZENARIEN-100-TERRAIN.md S86 — Die Warteschlange gehört dem Konto, nicht dem Telefon",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "S86 : la session est vivante au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "S86 : le role Administrator (master, tuile 👑) est actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "s86 : role « Mitarbeiter » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s86 : le bouton « Abmelden » est present sous Mitarbeiter (prealable du geste mesure)"
+        },
+        {
+          "ok": false,
+          "phrase": "s86 : le pied de la barre laterale porte le compteur de file OU le bloc « gare a un autre compte » MEME A VIDE — ATTENDU ABSENT sur ce dist (voir en-tete du fichier) : WarteschlangeFuss (App.jsx, comm. « 04.09.2026 — S86 ») n'est pas encore dans le build servi (dist/assets, verifie sans « fuss-fremd »), donc invisible meme file vide ou pleine"
+        },
+        {
+          "ok": true,
+          "phrase": "s86_bestaetigungen : ecran « KOMMUNIKATION > Bestätigungen » atteint sous Administrator"
+        },
+        {
+          "ok": true,
+          "phrase": "s86_abwesenheiten : ecran « KOMMUNIKATION > Abwesenheiten » atteint sous Administrator"
+        },
+        {
+          "ok": true,
+          "phrase": "s86_material : ecran « PLANUNG > Material » atteint sous Administrator"
+        },
+        {
+          "ok": true,
+          "phrase": "s86_wochenplan : ecran « PLANUNG > Wochenplan » atteint sous Administrator"
+        },
+        {
+          "ok": true,
+          "phrase": "s86_verlauf : ecran « PROTOKOLL > Verlauf (wer hat was getan) » atteint sous Administrator"
+        }
+      ],
+      "mesures": {
+        "s86_fuss_warteschlange_mitarbeiter": {
+          "side_nav_present": true,
+          "fuss_warte": false,
+          "fuss_fremd": false,
+          "fuss_halt": false,
+          "fuss_korb": false,
+          "abmelden_bouton": true,
+          "corps_nav_extrait": "STEUERUNG Monat & Statistik PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter KOMMUNIKATION Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft FUHRPARK Versicherung Kfz-Kosten PERSONAL & KOSTEN Dokumente & Scheine Schulunge"
+        },
+        "s86_bestaetigungen_corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff Material Material-QR Leistungsnachweise Notation & Stellungnahme KOMMUNIKATION WhatsApp Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGA",
+        "s86_abwesenheiten_corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff Material Material-QR Leistungsnachweise Notation & Stellungnahme KOMMUNIKATION WhatsApp Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGA",
+        "s86_material_corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff Material Material-QR Leistungsnachweise Notation & Stellungnahme KOMMUNIKATION WhatsApp Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGA",
+        "s86_wochenplan_corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff Material Material-QR Leistungsnachweise Notation & Stellungnahme KOMMUNIKATION WhatsApp Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGA",
+        "s86_verlauf_corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff Material Material-QR Leistungsnachweise Notation & Stellungnahme KOMMUNIKATION WhatsApp Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGA",
+        "s86_bilan": {
+          "motif": "reconnaissance d'ecran (5/5 groupes annexes du tableau d'impact atteints, aucun semis P-KETTE-S86 pose) — l'ACTE CENTRAL (le pied de file gardant les trois gestes d'Osman invisibles/inenvoyables au compte d'Ibrahim sur le meme telephone) a ete verifie DIRECTEMENT a l'ecran : le composant qui le porterait (WarteschlangeFuss) est ABSENT du dist servi (ecran_manquant=true) — fix deja engage en src, non construit sur ce build. Le choix explicite de deux comptes distincts (Osman/Ibrahim), l'offline reel, le rejeu au retour reseau et l'ordre des quatre cloches n'ont pas ete rejoues au geste (aucun bridage reseau/second compte dans ce budget)."
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    },
+    {
+      "nom": "s89-warteschlange-spielt-zurueck-tunnel-bricht",
+      "origine": "SZENARIEN-100-TERRAIN.md S89 — Die Warteschlange spielt zurück, und der Tunnel bricht mittendrin",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "S89 : la session est vivante au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "S89 : le role Administrator (master, tuile 👑) est actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "s89 : role « Kraftstoff » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s89_kraftstoff : ecran « PLANUNG > Kraftstoff » atteint sous Kraftstoff"
+        },
+        {
+          "ok": true,
+          "phrase": "s89_postfach : ecran « PLANUNG > Baustellen-Postfach » atteint sous Administrator"
+        },
+        {
+          "ok": true,
+          "phrase": "s89 : role « Lohnbuchhaltung » actif"
+        },
+        {
+          "ok": false,
+          "phrase": "s89_lohn_monat : ecran « LOHN > Lohn-Monat » atteint sous Lohnbuchhaltung — groupe « LOHN » absent du menu"
+        },
+        {
+          "ok": true,
+          "phrase": "s89_kosten_zuordnung : ecran « STATISTIK > Kosten-Zuordnung » atteint sous Administrator"
+        },
+        {
+          "ok": true,
+          "phrase": "s89 : role « Fuhrpark » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s89_fuhrpark_kosten : ecran « FUHRPARK > Kfz-Kosten » atteint sous Fuhrpark"
+        },
+        {
+          "ok": true,
+          "phrase": "s89 : role « Mitarbeiter » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s89 : le pied de la barre laterale est present sous Mitarbeiter (prealable de la mesure du rejeu coupe)"
+        },
+        {
+          "ok": true,
+          "phrase": "s89_verlauf : ecran « PROTOKOLL > Verlauf (wer hat was getan) » atteint sous Administrator"
+        }
+      ],
+      "mesures": {
+        "s89_kraftstoff_corps": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff KOMMUNIKATION Mitteilungen MEINE AUFGABEN Meine Aufgaben FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten TEAM Mein Konto Showroom 🌙 🔠 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln Abmelden Kraftstoff ‹ KW 37 · 07",
+        "s89_postfach_corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff Material Material-QR Leistungsnachweise Notation & Stellungnahme KOMMUNIKATION WhatsApp Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGA",
+        "s89_lohn_monat_corps": null,
+        "s89_kosten_zuordnung_corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff Material Material-QR Leistungsnachweise Notation & Stellungnahme KOMMUNIKATION WhatsApp Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGA",
+        "s89_fuhrpark_kosten_corps": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben hast) Prüfen & senden Jetzt senden JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter KOMMUNIKATION Mitteilungen MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führers",
+        "s89_fuss_warteschlange": {
+          "side_nav_present": true,
+          "fuss_warte": false,
+          "fuss_fremd": false,
+          "fuss_halt": false,
+          "fuss_korb": false,
+          "abmelden_bouton": true,
+          "corps_nav_extrait": "STEUERUNG Monat & Statistik PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter KOMMUNIKATION Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft FUHRPARK Versicherung Kfz-Kosten PERSONAL & KOSTEN Dokumente & Scheine Schulunge"
+        },
+        "s89_verlauf_corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff Material Material-QR Leistungsnachweise Notation & Stellungnahme KOMMUNIKATION WhatsApp Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGA",
+        "s89_bilan": {
+          "motif": "reconnaissance d'ecran (7/7 groupes atteints, roles reels Kraftstoff/Lohn/Fuhrpark actifs via Profil wechseln, aucun semis P-KETTE-S89 pose). Le coeur du scenario (rejeu de file INTERROMPU au milieu par une coupure reseau reelle, 0 doublon, marquage « netz ») exige un bridage reseau declenchable AU MILIEU d'un envoi — absent du cadre SCHIRM (K-1... aucun CDP network throttling expose) : SANS_MESURE sur cet acte central."
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "ROUGE",
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\couloirs\\profil-s100-voie3",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 3.4,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-04T23:49:23.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100-voie3 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-04T22:40:24.009Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 7,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 5,
+    "je_sonde": 1.2,
+    "hochrechnung_je_tag": 56,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

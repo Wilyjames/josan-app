@@ -177,8 +177,14 @@ describe("④ AUCUN domaine preexistant n'a bouge d'un profil", () => {
     };
     for (const [b, liste] of Object.entries(AVANT))
       expect(schreibRollen(b), `« ${b} » a change en passant`).toEqual(liste);
+    // 05.09.2026, S72 — le domaine `anschlaege` s'ajoute (le droit de publier
+    // au Schwarzen Brett, jusque-la DEDUIT de `allTopics`, le nombre de sujets
+    // de messagerie lisibles). Ce que cette clause garde ne bouge pas d'un
+    // mot : aucun domaine PREEXISTANT n'a change de profil — la boucle
+    // ci-dessus le verifie liste par liste, et c'est elle qui porte la preuve.
     expect(Object.keys(SCHREIB_BEREICHE).length,
-      "dix-sept d'hier + les deux de C5").toBe(Object.keys(AVANT).length + NEU.length);
+      "dix-sept d'hier + les deux de C5 + `lohn` + `anschlaege` (S72)")
+      .toBe(Object.keys(AVANT).length + NEU.length + 1);
   });
 
   it("et rien du reste de la matrice n'a bouge : accueils et vues intacts", () => {

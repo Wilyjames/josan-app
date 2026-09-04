@@ -500,7 +500,10 @@ export function darfEingeplantWerden(ma, schicht, kontext) {
   const p = maPlanbar(docs, k.dokumentTypen || [], fn, datum || new Date(), k.stammdaten);
   if (p && !p.planbar) {
     for (const g of (p.gruende || [])) {
-      gruende.push({ code: SPERRE.DOKUMENT, text: g.typName || "Dokument", pruef: g.pruef, fehlt: g.fehlt });
+      // S35 : `ablaufAm` vient de `maPlanbar` et traverse la porte tel quel —
+      // la porte ne fabrique aucune date, elle transporte celle du dossier.
+      gruende.push({ code: SPERRE.DOKUMENT, text: g.typName || "Dokument",
+        pruef: g.pruef, fehlt: g.fehlt, ablaufAm: g.ablaufAm });
     }
   }
 
@@ -537,7 +540,12 @@ export const sperrText = (gruende, tt = (x) => x, datumLabel = null) => {
       const d = g.fehlt ? tt("fehlt")
         : g.pruef ? tt(PRUEF_LABEL[g.pruef] || g.pruef)
           : tt("abgelaufen");
-      return `${t} (${d})`;
+      // S35 — DEPUIS QUAND, pas seulement QUOI. La date suit la MÊME règle
+      // que celle d'un congé ou d'une formation : elle n'apparaît que si
+      // l'appelant a passé son formateur de date (`datumLabel`). Les lecteurs
+      // qui appellent sans ce formateur lisent donc exactement le texte
+      // d'avant — aucun banc voisin n'est désarmé.
+      return `${t} (${d}${g.fehlt ? "" : zeit(g.ablaufAm, g.ablaufAm)})`;
     }
     return t;
   }).join(", ");

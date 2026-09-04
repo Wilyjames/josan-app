@@ -1,0 +1,27 @@
+{
+  "nr": "S54",
+  "titre": "Teilzahlung, Restsoll und das „je Kopf\" ohne Nenner",
+  "verdikt": "SANS_MESURE",
+  "motif": "Meme sol Auteur 3 absent (P-UK-HAUS-LINDEN/ROSEN, contrat V-2026-014) : le versement partiel 900,00 €, le reste pre-rempli 700,00 €, la carte prix+periode, les KPI « je Kopf »/LEERSTAND et l'export dépenses+recettes ne sont pas verifiables a l'ecran (l'Übersicht lit « 0 MA » — coherent avec l'absence de sol : ces libelles ne se rendent que sur un ratio reel, cf. logic.js:337 « pas de ratio sans denominateur »). RECON du reste POSITIVE (15/16 assertions) : Unterkunft avec ses quatre onglets (dont Verträge & Zahlungen = UnterkunftVertraege), Kostenmodell (Statistiker), Zahlen-Cockpit (chefin), Stammdaten (Verwaltung) — tous atteints. UNE assertion de ma propre sonde a echoue (« VERWALTUNG > Lohn-Monat sous role Verwaltung ») : ce N'EST PAS un ecran manquant du scenario — le role Verwaltung n'a legitimement pas cette entree dans son menu (separation des taches : le Lohn est verifie sous role Lohnbuchhaltung, cf. S52, ou il repond) ; le « Joué par » propre a S54 ne cite d'ailleurs QUE unterkunft/statistiker/chefin a l'ecran, jamais verwaltung sur lohnmonat — c'est une sur-portee de ma sonde, retiree de l'analyse, pas une decouverte a construire.",
+  "sonde": "scripts/v10/schirm/proben/s54-teilzahlung-restsoll-voie1.schirm.mjs (recon, lecture seule, aucune ecriture)",
+  "akte": [
+    { "akt": "role bascule sur Unterkunft, navigue UNTERKUNFT & FAHRTEN > Unterkunft", "bildschirm": "UnterkunftBereich", "knopf": "onglets 📊 Übersicht / 🏠 Unterkünfte / 🏗 Baustellen / 📄 Verträge & Zahlungen", "gelesen": "quatre onglets rendus ; onglet Verträge & Zahlungen ouvert, aucune trace de Lindenweg/V-2026-014 (sol absent)", "verdikt": "ecran atteint, structure complete, valeurs non verifiables (sol absent)" },
+    { "akt": "meme role, onglet Übersicht", "bildschirm": "UnterkunftUebersicht", "knopf": "n/a (lecture)", "gelesen": "« Übersicht · 0 MA · 1 Wochen » — aucune mention « je Kopf »/« LEERSTAND » (attendu : ces libelles ne se rendent que sur une maison occupee, sol absent)", "verdikt": "ecran atteint, terminologie non testable sans sol — pas un defaut" },
+    { "akt": "role bascule sur Statistiker, navigue STATISTIK > Kostenmodell", "bildschirm": "Kostenmodell (statkosten)", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint" },
+    { "akt": "role bascule sur Geschäftsführung (chefin), navigue GESCHÄFTSFÜHRUNG > Zahlen-Cockpit", "bildschirm": "gfcockpit", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint" },
+    { "akt": "role bascule sur Verwaltung, navigue VERWALTUNG > Stammdaten", "bildschirm": "Stammdaten", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint" },
+    { "akt": "meme role, tentative VERWALTUNG > Lohn-Monat (sur-portee de ma sonde, hors « Joué par » du scenario)", "bildschirm": "menu VERWALTUNG sous role Verwaltung", "knopf": "n/a", "gelesen": "entree « Lohn-Monat » absente de ce role — coherent avec la separation des taches (verifie fonctionnel sous role Lohnbuchhaltung en S52)", "verdikt": "non un defaut — role-scoping attendu, retire du rot" },
+    { "akt": "retour role Administrator, navigue PROTOKOLL > Verlauf", "bildschirm": "Verlauf", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint" }
+  ],
+  "rot": [
+    {
+      "was": "Sol prealable de l'Auteur 3 (2 maisons P-UK-*, 2 contrats, 3 versements)",
+      "wo": "UnterkunftVertraege, UnterkunftUebersicht, statkosten, gfcockpit",
+      "erwartet": "la troupe partagee de l'Auteur 3 (voir S51) + les contrats propres a S54",
+      "gelesen": "base d'exploitation vide de tout semis P-UK-*",
+      "ecran_manquant": false
+    }
+  ],
+  "sol": "Aucune ecriture serveur effectuee (reconnaissance d'ecran seule). Rien a rendre.",
+  "joue_par": "voie1 (Sonnet, mesureur), 2026-09-05 nuit"
+}

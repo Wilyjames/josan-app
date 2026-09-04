@@ -52,7 +52,9 @@ import { useState, useMemo, useCallback, useEffect, useRef, Fragment } from "rea
 import { useKonversation, useSchichtUnread } from "../hooks.js";
 import { chatRepository } from "../repository.js";
 import { wochenFaeden, darfDispoChatSchreiben, partnerAus,
-  neuerSendeSchluessel, sendeGelungen, todayMitternacht } from "../logic.js";
+  neuerSendeSchluessel, sendeGelungen, todayMitternacht,
+  // 05.09.2026 — S61 : le canal de cloche de CE profil Dispo.
+  dispoKanal } from "../logic.js";
 import { activeLocale } from "../../../i18n.js";
 
 export default function DispoChatFaeden({ data, week, drole = null, schreibRechte = null,
@@ -220,6 +222,30 @@ export function DispoFaden({ faden, data, me, tt, toast, drole, schreibRechte, n
   // se suivent sans qu'on voie le jour changer. Aucun message n'est filtré :
   // l'ordre rendu est exactement celui de `konv.list`.
   const tage = useMemo(() => gruppiereNachTagen(konv.list), [konv.list]);
+
+  // ============================================================
+  //  05.09.2026 — S61 · OUVRIR LE FIL SOLDE LA CLOCHE DU BUREAU.
+  //
+  //  `chatRepository.alsGelesen` accepte depuis le 04.09 (20 h 05) un `kanal`
+  //  « pour qu'un autre lecteur que le Mitarbeiter (un profil Dispo,
+  //  `dispo:<rolle>`) solde le sien » (repository.js) — et AUCUN écran ne le
+  //  lui passait. La cloche « Neue Nachricht: <Baustelle> » d'un einsatzleiter
+  //  restait donc ouverte après qu'il avait lu le fil ET répondu dedans :
+  //  l'avis affirmait un travail déjà fait, exactement le tort que la maison
+  //  refuse ailleurs (§11.1). Même geste que côté salarié (MaChatSchichten
+  //  l.223) : un effet, jamais fatal, et rien en vue empruntée (`nurLesen`).
+  //
+  //  `anzahl` en dépendance : un message qui ARRIVE pendant que le fil est
+  //  ouvert se solde lui aussi, sinon la cloche renaîtrait sous les yeux du
+  //  lecteur qui la regarde.
+  // ============================================================
+  const anzahl = konv.list.length;
+  const kanal = dispoKanal(drole);
+  useEffect(() => {
+    if (nurLesen || !faden.id) return;
+    chatRepository.alsGelesen(faden.id, michId, { kanal })
+      .catch((e) => console.warn("[chat] alsGelesen", e));
+  }, [faden.id, michId, kanal, anzahl, nurLesen]);
 
   const senden = async () => {
     const t = txt.trim();

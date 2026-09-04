@@ -203,7 +203,13 @@ export function Warteschlange({ wartend = null, fremd = null, verworfen = null }
         <span>{tt("Fremde Konten")}: <b>{u.fremdKonten}</b> ({u.fremdAnzahl})</span>
         <span>{tt("Papierkorb")}: <b>{u.verworfen}</b></span>
       </div>
-      {!u.wartend && !u.verworfen && <div className="hint">✓ {tt("Warteschlange leer")}</div>}
+      {/* 05.09.2026 — S86 · « LEER » NE SE DIT PAS QUAND QUELQUE CHOSE EST GARÉ.
+          La condition ne regardait que MA file et MON Papierkorb : sur le
+          téléphone de chantier où trois saisies d'Osman dorment sous
+          `ausstand:fremd`, la Diagnose disait à Ibrahim « ✓ Warteschlange
+          leer ». Ce qui est garé au compte d'un autre n'est PAS parti — la
+          file n'est vide que lorsque le garage l'est aussi. */}
+      {!u.wartend && !u.verworfen && !u.fremdAnzahl && <div className="hint">✓ {tt("Warteschlange leer")}</div>}
       {w.length > 0 && (
         <div className="kf-liste">
           {w.slice(0, 50).map((e) => (
@@ -217,6 +223,27 @@ export function Warteschlange({ wartend = null, fremd = null, verworfen = null }
                 {e.wartetAufBestaetigung && <span>⏸ {tt("wartet auf Bestätigung")}</span>}
                 {e.nurImSpeicher && <span>⚠ {tt("nur im Speicher")}</span>}
               </div>
+            </div>
+          ))}
+        </div>
+      )}
+      {/* 05.09.2026 — S86 · LE GARAGE SE NOMME, COMPTE PAR COMPTE.
+          La carte donnait DEUX nombres agrégés (« Fremde Konten : 1 (3) ») :
+          on savait que trois entrées étaient garées, jamais À QUI. Le tableau
+          d'impact du scénario lit ici « 3 (Osman) garées, 1 (Ibrahim) active »
+          — il faut donc le compte en face du nombre. `ausstehendeFremdeKonten()`
+          rend déjà `[{konto, anzahl}]` : la donnée était là, l'écran ne la
+          montrait pas. Lecture seule — rien n'est envoyé depuis cette carte,
+          et une entrée garée n'est JAMAIS touchée par un autre compte. */}
+      {f.length > 0 && (
+        <div className="kf-item-g" style={{ maxHeight: 160, overflow: "auto" }}>
+          <b>{tt("Fremde Konten")}</b>
+          {f.slice(0, 50).map((x) => (
+            <div key={x.konto} className="fns">
+              {x.konto} · <b>{x.anzahl}</b>{" "}
+              {x.anzahl === 1
+                ? tt("Eintrag ist auf einem anderen Konto geparkt")
+                : tt("Einträge sind auf einem anderen Konto geparkt")}
             </div>
           ))}
         </div>

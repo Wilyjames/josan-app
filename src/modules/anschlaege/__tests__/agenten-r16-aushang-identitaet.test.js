@@ -333,8 +333,12 @@ describe("R16 · le Brett — ce qui tient", () => {
   });
 
   it("le bilan de lecture ne descend jamais sous zero, meme sans aucune lecture", () => {
-    expect(lesungenBilanz({}, "a1", 3)).toEqual({ gelesen: 0, gesamt: 3, dispo: 0, alle: 0 });
-    expect(lesungenBilanz(null, "a1", 0)).toEqual({ gelesen: 0, gesamt: 0, dispo: 0, alle: 0 });
+    // 05.09.2026, S72 — le bilan porte un 5ᵉ chiffre, `veraltet` : les
+    // signatures posees AVANT le dernier changement de fond, qui restent au
+    // magasin mais ne comptent plus pour le texte affiche. Sans lecture, il
+    // vaut zero comme les autres — ce que cette assertion prouve toujours.
+    expect(lesungenBilanz({}, "a1", 3)).toEqual({ gelesen: 0, gesamt: 3, dispo: 0, alle: 0, veraltet: 0 });
+    expect(lesungenBilanz(null, "a1", 0)).toEqual({ gelesen: 0, gesamt: 0, dispo: 0, alle: 0, veraltet: 0 });
   });
 
   it("deux publications simultanees ne s'ecrasent pas (ecritures serialisees)", async () => {

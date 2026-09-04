@@ -1,0 +1,82 @@
+{
+  "nr": "S68",
+  "rolle": "korrektor",
+  "datum": "2026-09-04",
+  "ausgangs_verdikt": "ROUGE (ecran_manquant=true) — cycle de statut DokumentPruefung + note + envoi de demande absents a l ecran Datencenter",
+  "befund": "Le rouge etait MOITIE vrai. Le cycle de statut EXISTE depuis longtemps (select de la colonne « Stand » du Datencenter, porte datencenterRepository.bearbStatusSetzen) : il etait invisible parce que la base venait d etre remise a zero — ZERO document, donc pas de tableau, donc pas de select. Et le fichier DokumentPruefung.jsx existe, dans src/modules/datencenter/components/ et non src/modules/dateien/components/ ou le mesureur l a cherche. En revanche les DEUX gestes qui font le recit de S68 n existaient nulle part — ni ecran, ni porte, ni magasin : la NOTE du controleur (« Verlaengerung angefordert ») et la DEMANDE envoyee au porteur de la piece. Ils sont construits.",
+  "repariert": [
+    {
+      "was": "LA NOTE DU CONTROLEUR — dateienRepository.statusSetzen enregistrait {status, ts, bearbeiter} et rien d autre : on pouvait poser « in Bearbeitung » sans jamais dire pourquoi. La porte accepte desormais un 5e argument `notiz` ; un appelant MUET (le select de la colonne, un Waechter, une cascade) n efface JAMAIS une note deja posee (notiz absent = « je ne me prononce pas »), seule la chaine vide explicite la retire.",
+      "wo": "src/modules/dateien/repository.js — statusSetzen(dateiId, status, bearbeiter, drole, notiz)",
+      "beweis": "banc agenten-szenario-s68 · « Verlaengerung angefordert s ecrit avec le statut, se relit sur la piece et entre au Verlauf » + « un appelant MUET n efface pas la note de quelqu un » — 2 verts"
+    },
+    {
+      "was": "LA TRACE n158 SUIT LA NOTE — changer la seule note est aussi une decision (« bearbeitet · rien » n est pas « bearbeitet · Verlaengerung angefordert » pour celui qui lira demain) : le journal s ecrit si le statut OU la note change, et details.notiz porte le pourquoi. Q20 tient : deux appels identiques n ecrivent toujours aucune ligne.",
+      "wo": "src/modules/dateien/repository.js — condition du logEreignis (vorher !== status || notizVorher !== notizNachher)",
+      "beweis": "banc agenten-szenario-s68 · « Q20 tient toujours » — 1 ligne apres deux appels identiques, 2 lignes apres un changement de note ; src/__tests__/n158-kein-akt-ohne-spur.test.js ne reclame aucune dette sur dateien/datencenter"
+    },
+    {
+      "was": "LA DEMANDE AU PORTEUR — porte NEUVE datencenterRepository.unterlageAnfordern(dok, {akteur, drole, notiz}). Le centre CONSTATAIT l echeance (§12.2 abgelaufen, Q28 du 03.09) et n avait aucun moyen de la DIRE a l homme concerne : le controleur constatait en silence et le permis expirait. La porte envoie une cloche `wichtig` a ma:<id> avec ziel {tab:profil} (SA Personalakte, pas un ecran du bureau), et trace n158 (aktion unterlage_angefordert, akteur, ref, details.mitarbeiterId/gueltigBis/notiz).",
+      "wo": "src/modules/datencenter/repository.js — unterlageAnfordern ; expose par src/modules/datencenter/hooks.js",
+      "beweis": "banc agenten-szenario-s68 · « la cloche part chez l homme, en wichtig, vers SA Personalakte, et la demande entre au Verlauf » — vert"
+    },
+    {
+      "was": "GARDE DE ROLE ET DESTINATAIRE — la nouvelle porte est jugee par la MEME matrice `dateien` que ses deux voisines (refus silencieux, rien n est envoye, rien n est trace) ; une piece que personne ne porte (Tankbeleg, facture, photo de chantier : herkunft.view != stamm) ne se reclame a personne plutot que d emettre une cloche « livree a personne » (audit 24.07, pruefeEmpfaenger).",
+      "wo": "src/modules/datencenter/repository.js — darfDatencenter(drole) + traegerVon ; src/modules/datencenter/logic.js — traegerVon",
+      "beweis": "banc agenten-szenario-s68 · « un profil hors du domaine dateien ne reclame rien » (material refuse, 0 cloche) + « une piece que personne ne porte ne se reclame a personne » — 2 verts"
+    },
+    {
+      "was": "BORD ① DE S68 (le doublon) — l id de la cloche est DETERMINISTE (unterlage-angefordert:<dokId>) : reclamer deux fois la meme piece ne fait pas deux cloches, meldungUnveraendert rend l entree d origine avec son age reel.",
+      "wo": "src/modules/datencenter/repository.js — id de la meldung",
+      "beweis": "banc agenten-szenario-s68 · « reclamer deux fois la meme piece ne fait pas deux cloches » — 1 cloche apres deux appels"
+    },
+    {
+      "was": "L ECRAN CONSTRUIT — DokumentPruefDialog : boite ouverte par un bouton « 🔍 Pruefen » sur chaque ligne du Datencenter. Elle porte le stand (select des 4 etats), le champ de NOTE (textarea), la validite en LECTURE SEULE, et le bouton « 📨 Dokument anfordern » avec frage() qui nomme l acte (okLabel « Anforderung senden », champ de motif, phrase qui dit ce qui part et chez qui). Un refus de la porte est SILENCIEUX cote magasin mais PARLE cote ecran : on ne dit jamais « envoye » quand rien n est parti.",
+      "wo": "src/modules/datencenter/components/DokumentPruefDialog.jsx (neuf) ; monte dans src/modules/datencenter/components/DatencenterView.jsx",
+      "beweis": "eslint 0 ; data-testid pruefen-<id>, pruef-status, pruef-notiz, pruef-anfordern-<id>, pruef-speichern, stand-notiz-<id> pour la sonde SCHIRM"
+    },
+    {
+      "was": "LA NOTE SE LIT SANS OUVRIR LA BOITE — bearbNotizVon + wendeOverlayAn portent la note jusqu a l ecran, et la colonne « Stand » l affiche sous le select. Une raison qu il faut aller chercher n est pas une raison. La forme du document est INCHANGEE quand personne n a ecrit de note (le banc voisin logic.test.js compte les champs : il reste vert).",
+      "wo": "src/modules/datencenter/logic.js — bearbNotizVon, wendeOverlayAn ; DatencenterView.jsx colonne Stand",
+      "beweis": "banc agenten-szenario-s68 · surEcran.bearbNotiz === « Verlaengerung angefordert » ; src/modules/datencenter/__tests__/logic.test.js reste vert (36 fichiers, 406 tests)"
+    },
+    {
+      "was": "LE SOL RESTE LE SOL — ni la note ni la demande ne touchent le fichier, sa source, ni la couche document du centre (renommages, corbeille). Pruefen n est pas bearbeiten.",
+      "wo": "banc de non-regression, src/modules/datencenter/__tests__/agenten-szenario-s68-...test.js",
+      "beweis": "seul state:dateien_status a bouge ; einstellungen().dokumente reste vide"
+    }
+  ],
+  "falsch_rot": [
+    {
+      "was": "« aucun bouton de statut »",
+      "wahrheit": "Le cycle neu -> in_bearbeitung -> bearbeitet -> archiviert existe et ecrit reellement, sous forme d un <select className=\"inp sm\"> dans la colonne « Stand » du tableau (DatencenterView.jsx), double par les quatre tuiles KPI Neu/In Bearbeitung/Bearbeitet/Archiviert. La sonde cherchait un BOUTON et la base venait d etre remise a zero : sans un seul document, il n y a pas de tableau, donc pas de select. Le banc rejoue les trois transitions du recit et les trouve datees au Verlauf.",
+      "geste": "aucune retouche de l app sur ce point"
+    },
+    {
+      "was": "« aucun fichier src/modules/dateien/components/DokumentPruefung.jsx »",
+      "wahrheit": "Le fichier existe : src/modules/datencenter/components/DokumentPruefung.jsx (247 lignes, panneau d ensemble — doublons §12.1, completude §12.2, qualite, echeances). Il rend null quand il n a rien a dire, ce qui etait le cas sur une base vide. Le mesureur a cherche dans le module `dateien` au lieu de `datencenter`.",
+      "geste": "aucune retouche ; le nouveau composant s appelle DokumentPruefDialog.jsx pour ne pas se confondre avec lui"
+    }
+  ],
+  "offen": [
+    "Cote mitarbeiter (Personalakte, langue ro) : non joue par le mesureur, donc non mesure. La cloche part avec un texte ALLEMAND de source et se compose par tt() a la LECTURE chez le lecteur — c est la regle des six langues et le banc verifie que rien de fige n est ecrit dans le magasin ; mais la lecture reelle en `ro` par un compte mitarbeiter reste a prouver a l ecran.",
+    "La MISE A JOUR DE LA VALIDITE (05.10.2026 -> 05.10.2031) n est PAS construite dans le Datencenter, VOLONTAIREMENT : `gueltigBis` appartient a la Personalakte (verwaltungRepository.dokument, champ ablaufAm), la seule autorite sur ce qu un Schein vaut — c est d ailleurs elle que le scenario nomme dans « Joue par ». La boite la montre en lecture seule. Deux ecrans qui ecrivent la meme date divergeraient le jour ou l un des deux se trompe.",
+    "Les autres lignes du tableau d impact de S68 ne sont pas du ressort de ce rouge et restent a mesurer a l ecran : tri memorise apres reconnexion, corbeille qui restaure le statut d avant (archiviert, jamais neu), alerte Fuhrpark « Zuordnung ohne gueltigen Fuehrerschein » levee sur JO-SA 307, Ionut redevenu conducteur possible en Fahrgemeinschaft, arret de la relance d echeance le 30.09, Wochenplan inchange.",
+    "src/__tests__/n158-kein-akt-ohne-spur.test.js ⑩ est ROUGE sur `verwaltung.psaLieferungStornieren` — module ETRANGER a ce correctif (src/modules/verwaltung/repository.js:1879), visiblement en cours de reparation par un autre correcteur ce soir : la methode trace desormais et son nom n a pas encore ete retire de BEKANNT_VERWALTUNG. Aucune dette n158 n est reclamee sur dateien/datencenter. Non touche : ce serait ecrire dans le fichier qu un autre edite en ce moment."
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/modules/dateien/repository.js",
+    "C:/Users/wilfr/josan-app/src/modules/datencenter/repository.js",
+    "C:/Users/wilfr/josan-app/src/modules/datencenter/logic.js",
+    "C:/Users/wilfr/josan-app/src/modules/datencenter/hooks.js",
+    "C:/Users/wilfr/josan-app/src/modules/datencenter/components/DatencenterView.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/datencenter/components/DokumentPruefDialog.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/datencenter/__tests__/agenten-szenario-s68-dokumentpruefung-notiz-und-anforderung.test.js"
+  ],
+  "tests_verts": true,
+  "tests_kommando": "npx vitest run src/modules/datencenter src/modules/dateien src/__tests__/n158-kein-akt-ohne-spur.test.js --no-file-parallelism",
+  "tests_ergebnis": "413 verts / 414. Le seul rouge est src/__tests__/n158-kein-akt-ohne-spur.test.js ⑩ sur verwaltung.psaLieferungStornieren — module etranger, non touche par ce correctif. Les 36 fichiers datencenter + dateien (406 tests) sont verts, dont 8 neufs.",
+  "eslint": "0 probleme sur les 7 fichiers",
+  "sol": "Aucun semis en production : ce correctif est joue au banc, en memoire (setDemo(true), MEM vide a chaque test). Les objets du banc portent le prefixe P-KETTE (md:p-kette-fs-1, p-kette-ionut) et ne vivent que dans le processus vitest. Aucun des 66 Mitarbeiter reels n est touche.",
+  "sonde_hinweise": "Pour rejouer S68 a l ecran : la porte est PLANUNG > Datencenter, role verwaltung/Administrator, sur une ligne de document (il en faut au moins UNE — semer une piece P-KETTE avant, sinon le tableau n existe pas et rien n est visible). Boutons : `[data-testid=pruefen-<dokId>]` ouvre la boite ; dedans `[data-testid=pruef-status]` (select), `[data-testid=pruef-notiz]` (textarea), `[data-testid=pruef-anfordern-<dokId>]` (demande, passe par frage()), `[data-testid=pruef-speichern]`. La note posee se relit sans ouvrir la boite : `[data-testid=stand-notiz-<dokId>]` dans la colonne « Stand »."
+}

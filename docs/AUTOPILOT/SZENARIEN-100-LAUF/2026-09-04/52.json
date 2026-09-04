@@ -1,0 +1,27 @@
+{
+  "nr": "S52",
+  "titre": "Rückzahlung, Lohnart 2000 und der geschlossene Monat",
+  "verdikt": "SANS_MESURE",
+  "motif": "Meme sol absent que S51 (P-MA-KOWALSKI, les deux Belege KA-2026-0413/KA-2026-0431), donc aucune des valeurs chiffrees du tableau d'impact (28,37 € en deux lignes 2000, refus du mois clos, bascule fuelModus 151,63 €) n'est rejouable a ce passage. RECON COMPLETE et POSITIVE en revanche (16/16 assertions) : tous les ecrans nommes par le « Joué par » du scenario existent et repondent sous le bon role — Kraftstoff > Rückzahlungen (bouton « Rückzahlung anfordern » OU message « Keine offene Rückzahlung » rendu, jamais un ecran casse), Kraftstoff > Bericht (selecteur de maille Tag/Woche present dans le texte de l'ecran), Lohn-Monat sous role Lohnbuchhaltung (le mois « 09/2026 » est bien visible dans la barre des mois), Stundenlöhne (export DATEV), Anträge sous Mitarbeiter (telephone). Aucun écran/bouton manquant releve.",
+  "sonde": "scripts/v10/schirm/proben/s52-rueckzahlung-lohnart2000-voie1.schirm.mjs (recon, lecture seule, aucune ecriture)",
+  "akte": [
+    { "akt": "role bascule sur Kraftstoff, navigue PLANUNG > Kraftstoff puis onglet Rückzahlungen", "bildschirm": "LeitstandRueckzahlungen", "knopf": "↩ Rückzahlungen (onglet), bouton « Rückzahlung anfordern » / message « Keine offene Rückzahlung »", "gelesen": "onglet cliquable, ecran rendu avec l'un des deux etats attendus (aucun sol → « Keine offene Rückzahlung »)", "verdikt": "ecran atteint, structure correcte, valeurs non verifiables (sol absent)" },
+    { "akt": "meme role, onglet Bericht", "bildschirm": "LeitstandBericht", "knopf": "Σ Bericht (onglet)", "gelesen": "selecteur de maille « Tag »/« Woche » present dans le texte de l'ecran", "verdikt": "ecran atteint, terminologie attendue presente" },
+    { "akt": "role bascule sur Lohnbuchhaltung, navigue VERWALTUNG > Lohn-Monat", "bildschirm": "Lohn-Monat", "knopf": "n/a (lecture)", "gelesen": "« 09/2026 » visible dans la barre des mois", "verdikt": "ecran atteint, mois courant present" },
+    { "akt": "meme role, navigue VERWALTUNG > Stundenlöhne (export DATEV)", "bildschirm": "Stundenlöhne (loehne)", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint" },
+    { "akt": "role bascule sur Geschäftsführung (chefin)", "bildschirm": "bascule de role", "knopf": "tuile « Geschäftsführung »", "gelesen": "bascule reussie", "verdikt": "ok" },
+    { "akt": "role bascule sur Mitarbeiter (telephone), navigue KOMMUNIKATION > Anträge", "bildschirm": "Anträge (antr)", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint" },
+    { "akt": "retour role Administrator, navigue PROTOKOLL > Verlauf", "bildschirm": "Verlauf", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint" }
+  ],
+  "rot": [
+    {
+      "was": "Sol prealable de l'Auteur 3 (P-MA-KOWALSKI, Belege KA-2026-0413/KA-2026-0431, 28,37 € de Rückzahlung)",
+      "wo": "LeitstandRueckzahlungen, Lohn-Monat > Abzüge, statkosten",
+      "erwartet": "la troupe partagee de l'Auteur 3 (voir S51)",
+      "gelesen": "base d'exploitation vide de tout semis P-S41-*/P-MA-KOWALSKI",
+      "ecran_manquant": false
+    }
+  ],
+  "sol": "Aucune ecriture serveur effectuee (reconnaissance d'ecran seule). Rien a rendre.",
+  "joue_par": "voie1 (Sonnet, mesureur), 2026-09-05 nuit"
+}

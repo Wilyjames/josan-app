@@ -16,6 +16,8 @@ import { getFile, downloadDataUrl } from "../../../lib/files.js";
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 // 04.09.2026 — « entfernen » retirait un justificatif de paie au premier clic.
 import { frage } from "../../../lib/frage.js";
+// S88 — un dépôt de Leistungsnachweis en cours interdit la bascule de build.
+import { eingabeBeginnt } from "../../pwa/neue-version.js";
 import { LN_STATUS_META } from "../logic.js";
 import { useSakraLn } from "../hooks.js";
 import SakraKanal from "./SakraKanal.jsx";
@@ -29,6 +31,15 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
   const fileRef = useRef();
   const [ziel, setZiel] = useState(null);   // eintrag ciblé par le sélecteur de fichier
   const [busy, setBusy] = useState("");      // key en cours d'upload
+
+  // ---- S88 : tant qu'un Nachweis est en cours de dépôt, le sol ne bouge
+  //      pas. La bascule d'un nouveau build (Service Worker) et le
+  //      rechargement automatique d'un chunk périmé attendent tous deux
+  //      cette déclaration — voir `modules/pwa/neue-version.js`.
+  useEffect(() => {
+    if (!ziel && !busy) return undefined;
+    return eingabeBeginnt("ln:sakra:" + (name || "?"));
+  }, [ziel, busy, name]);
 
   // ---- Notification récapitulative à l'ouverture (une fois) ----
   const gemeldet = useRef(false);

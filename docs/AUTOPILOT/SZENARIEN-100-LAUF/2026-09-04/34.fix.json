@@ -1,0 +1,81 @@
+{
+  "nr": "S34",
+  "titre": "Der Abgang mitten im Monat : die Waisenzeile, die ihren Namen behält",
+  "rolle": "correcteur",
+  "repariert": [
+    {
+      "was": "CONSTRUIT — le registre des départs (`sd.austritte`) et le marqueur « ausgeschieden JJ.MM.AAAA » sur la ligne orpheline du Lohn-Monat. Le mot n'avait AUCUNE occurrence dans src/ avant ce correctif : `mitarbeiterEntfernen` retirait la fiche et n'écrivait nulle part QUAND l'homme est parti, donc la ligne d'un sortant s'affichait exactement comme celle d'un homme en poste.",
+      "wo": "src/lib/stammdaten.js (austritte, austrittsDatum, mitarbeiterEntfernen 3e argument) · src/legacy/App.jsx (LohnMonatView, ligne du tableau LOHN-GRUNDLAGE) · src/modules/lohn/components/LohnBereich.jsx (MonatTab → FragmentRow)",
+      "beweis": "npx vitest run src/lib/__tests__/agenten-szenario-s34-die-waisenzeile-behaelt-ihren-namen.test.js — 16 tests verts ; le registre porte {name:'Grzegorz Wójcik', datum:'2026-09-21'}, austrittsDatum le retrouve par id ET par nom (le Lohn-Monat n'a que le nom)."
+    },
+    {
+      "was": "GARDE — le registre n'est PAS un salaire orphelin : `verwaisteLohnsaetze()` rend toujours [] après un départ. La case « Stammdaten · inchangé depuis S33 » du tableau d'impact est désormais mesurée.",
+      "wo": "src/lib/stammdaten.js — table `austritte` séparée de `loehne`",
+      "beweis": "banc S34 ② ; et les 3 bancs voisins de la règle restent verts : n168-was-ein-abgang-mitnimmt, agenten-r22-stammdaten-spur-und-waisen, datencenter/agenten-axe-r22-batterie-lieu."
+    },
+    {
+      "was": "GARDE — QUI REVIENT N'EST PLUS PARTI : une fiche vivante du même nom éteint le marqueur (un réembauché reçoit un id neuf ; sans cette garde l'écran aurait dit « ausgeschieden » d'un salarié en poste). L'histoire, elle, reste au registre sous l'ancien id.",
+      "wo": "src/lib/stammdaten.js — austrittsDatum",
+      "beweis": "banc S34 ③, cas « QUI REVIENT N'EST PLUS PARTI »."
+    },
+    {
+      "was": "GARDE — un jour NU (AAAA-MM-JJ) ne glisse pas d'un fuseau : `new Date('2026-09-21')` se lit en UTC et aurait rendu le 20 à l'ouest de Greenwich. Une date de sortie n'a pas de fuseau.",
+      "wo": "src/lib/stammdaten.js — mitarbeiterEntfernen",
+      "beweis": "banc S34 ①, « un jour NU ne glisse pas d'un fuseau »."
+    },
+    {
+      "was": "TRACE (n°158) — la ligne de Verlauf `mitarbeiter_entfernt` porte désormais `austritt` : le journal dit la MÊME date que l'écran, plus seulement son propre horodatage.",
+      "wo": "src/legacy/App.jsx — del() des Stammdaten, details du logEreignis",
+      "beweis": "banc S34 ④, dernière clause ; l'appel `setStammdaten(mitarbeiterEntfernen(sd,i))` est laissé mot pour mot — le banc n°168 ⑨ le mesure — la date par défaut (jour du geste) faisant le travail."
+    }
+  ],
+  "offen": [
+    {
+      "was": "FAUX ROUGE mesuré — « Klärung absent de l'écran »",
+      "detail": "Le mécanisme Klärung EXISTE : src/modules/lohn/klaerung.js (5 statuts, traces, cloches) + src/modules/lohn/components/KlaerungTab.jsx, onglet « Klärung » de LohnBereich.jsx (seg==='klaerung', l.1461-1463), écran VERWALTUNG > « Lohn (automatisch) » (view 'lohnauto'). La sonde a mesuré l'AUTRE écran : VERWALTUNG > « Lohn-Monat » (view 'lohnmonat', LohnMonatView dans App.jsx), dont les onglets sont « Alle Mitarbeiter / Mitarbeiter-Verlauf / Zuschläge & Feiertage » — exactement ce que le rendu cite. Rien à réparer côté Klärung.",
+      "reste": "Une porte de confort manque tout de même : depuis le Lohn-Monat hérité, aucun chemin vers la Klärung. NON CONSTRUITE ce soir — App.jsx est en cours d'écriture par d'autres correcteurs et portait au moment du rendu une erreur de syntaxe étrangère (voir notes) ; y ajouter un bouton de navigation aurait mêlé mon correctif au leur."
+    },
+    {
+      "was": "FAUX ROUGE doctrinal — « Klärung +215,00 € validé par la Geschäftsführung »",
+      "detail": "L'attendu du scénario contredit une doctrine ÉCRITE dans le module. src/modules/lohn/klaerung.js, bloc n°236 : « Elle NE retire aucun euro : un cas porte un Mitarbeiter et un mois, pas un montant. Déduire serait inventer une règle. » Un cas de Klärung n'a donc, par construction, ni champ montant ni validation d'argent ; ses cloches vont à `dispo:einsatzleiter` et `dispo:lohn` (l.266, 284, 350, 404), jamais à la Geschäftsführung — le circuit du Wortlaut (mission 48) est Lohnmanager ↔ Einsatzleitung.",
+      "reste": "Une prime de solde de tout compte est de l'ARGENT : sa place est le Lohn-Büro (saisie + Freigabe, domaine `abschluss`) ou une contre-écriture d'Abzug, pas la Klärung. Construire un champ montant dans la Klärung reviendrait à défaire le n°236 : DÉCISION DE WILFRID demandée, pas un correctif d'agent."
+    },
+    {
+      "was": "401 admin-accounts en console à chaque navigation",
+      "detail": "Les deux seuls appelants (App.jsx ~10088 et ~10652, `supabase.functions.invoke('admin-accounts')`) sont gardés par `isAdmin` et attrapent l'erreur ; le 401 imprimé est celui du fetch lui-même, la fonction Edge jugeant le rôle réel en base et non le `drole` porté par « Profil wechseln ». NON TRAITÉ ici : un autre correcteur du même lot travaille déjà cette porte — App.jsx porte à cette heure un commentaire « S32 — LA PHRASE QUI MENTAIT. Après un refus de la porte des comptes (401 mesuré à l'écran le 04.09) … » (~l.10413) et une variable `kontenFehler` en cours de pose."
+    },
+    {
+      "was": "Cellules du tableau d'impact non mesurables ce soir",
+      "detail": "Ligne orpheline à 62,50 h / 1 137,50 €, exports DATEV+CSV à 1 enregistrement, LN de B-A2-03, Rentabilität, Soll/Ist A-2403, Monatsabschluss gelé : tous dépendent du sol de S33, qui n'a pas été posé (aucun homme fictif créé puis retiré). Le correctif de ce soir rend le marqueur MESURABLE au prochain passage ; la valeur, elle, reste à jouer."
+    }
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/lib/stammdaten.js",
+    "C:/Users/wilfr/josan-app/src/legacy/App.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/lohn/components/LohnBereich.jsx",
+    "C:/Users/wilfr/josan-app/src/lib/__tests__/agenten-szenario-s34-die-waisenzeile-behaelt-ihren-namen.test.js"
+  ],
+  "tests_verts": false,
+  "tests_verts_detail": "VERT sur tout ce que ce correctif touche (mes modules : 108 fichiers, 1365 tests). ROUGE d'un seul it(), ÉTRANGER à ce correctif : n158-kein-akt-ohne-spur ⑩, verwaltung.psaLieferungStornieren — voir notes ②. Rendu à false parce que la commande prescrite (mes modules + n158) ne revient pas entièrement verte, pas parce qu'une de mes lignes rougit.",
+  "tests": "npx vitest run src/lib/__tests__ src/modules/lohn src/__tests__/n168-was-ein-abgang-mitnimmt.test.js src/__tests__/agenten-r22-stammdaten-spur-und-waisen.test.js src/modules/datencenter/__tests__/agenten-axe-r22-batterie-lieu.test.js --no-file-parallelism → tout vert. src/__tests__/n158-kein-akt-ohne-spur.test.js ⑩ rougit d'un fait ÉTRANGER à ce correctif (verwaltung.psaLieferungStornieren) — voir notes.",
+  "i18n_manquant": [
+    {
+      "de": "ausgeschieden",
+      "fr": "sorti·e des effectifs",
+      "en": "left the company",
+      "tr": "işten ayrıldı",
+      "pl": "odszedł z firmy",
+      "ro": "a plecat din firmă"
+    },
+    {
+      "de": "Der Vertrag ist beendet: die Zeile wird gelesen, exportiert und ein letztes Mal bezahlt — der Stundensatz wird nicht mehr geändert.",
+      "fr": "Le contrat est terminé : la ligne se lit, s'exporte et se paie une dernière fois — le taux horaire ne se modifie plus.",
+      "en": "The contract has ended: the line is read, exported and paid one last time — the hourly rate is no longer changed.",
+      "tr": "Sözleşme sona erdi: satır okunur, dışa aktarılır ve son bir kez ödenir — saatlik ücret artık değiştirilmez.",
+      "pl": "Umowa się zakończyła: wiersz jest odczytywany, eksportowany i wypłacany po raz ostatni — stawka godzinowa nie jest już zmieniana.",
+      "ro": "Contractul s-a încheiat: rândul este citit, exportat și plătit o ultimă dată — tariful orar nu se mai modifică."
+    }
+  ],
+  "css_manquant": [],
+  "notes": "Le marqueur réutilise la forme de la maison `.wchip` (sans classe de couleur), comme les puces voisines « Abw. bez. » et « Ausfall bez. » : le scénario dit « un marqueur DISCRET », et une puce rouge dirait « ne payez pas » alors que la ligne doit se payer une dernière fois. Aucune classe CSS nouvelle, aucune retouche de src/styles.js. — La date par défaut est le JOUR DU GESTE, pas une date saisie : la boîte `frage()` du retrait ne porte pas de champ, et lui en ajouter un aurait demandé une modale propre dans App.jsx, fichier partagé ce soir. `mitarbeiterEntfernen(sd, index, austrittDatum)` accepte déjà la date explicite — le jour où un DatumFeld sera posé dans la boîte, la règle n'a pas à bouger. — DEUX FAITS ÉTRANGERS À CE CORRECTIF, constatés pendant la vérification : ① `npx eslint src/legacy/App.jsx` a rendu un moment « 10418:103 Parsing error: Adjacent JSX elements must be wrapped in an enclosing tag » — un commentaire JSX inséré après `)):` dans un ternaire du tableau des comptes, par le correcteur S32 alors en cours d'écriture (« S32 — LA PHRASE QUI MENTAIT »). Il a été réparé par son auteur pendant ma session : `npx eslint src/legacy/App.jsx` est VERT au moment de ce rendu. Je n'y ai jamais touché ; noté seulement pour que la session sache que le fichier a traversé un état non compilable. ② `n158-kein-akt-ohne-spur ⑩` rougit sur `verwaltung.psaLieferungStornieren` : le banc lui-même déclare (l.203-216) que cette dispense n'est valide que tant que la méthode est la DERNIÈRE de la façade de verwaltung/repository.js ; un correcteur du même lot y a ajouté des méthodes en dessous. Correctif d'une ligne dans BEKANNT ou dans l'ordre de la façade — laissé à celui qui écrit dans ce fichier."
+}

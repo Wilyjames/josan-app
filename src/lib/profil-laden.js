@@ -89,6 +89,57 @@ export function abmeldungAnzeige({ gewollt = false, sitzungWarDa = false } = {})
   return "abgelaufen";
 }
 
+// ------------------------------------------------------------
+//  04.09.2026 · S26 — LA PORTE S'OUVRE, L'APPARTEMENT EST VIDE.
+//
+//  Mesuré à l'écran (scénario S26, compte `p-rolle-mitarbeiter`, témoin
+//  `w3a8s42`) : Supabase accepte le mot de passe, `profiles` rend bien
+//  `role:"mitarbeiter"`, l'application démarre — et reste sur « Lädt … »
+//  POUR TOUJOURS. Deux couloirs de profil, 60 s d'attente chacun, jamais
+//  un onglet de travail.
+//
+//  La cause n'est ni le réseau ni le droit : c'est un `mitarbeiter_id`
+//  ORPHELIN. Le reset du 04.09 au soir a emporté le témoin que ce compte
+//  désignait ; aucune fiche ne lui répond plus. Le routage de `App.jsx`
+//  cherchait la fiche, ne la trouvait pas, et NE FAISAIT RIEN — pas de
+//  session, pas d'écran, pas un mot. Le silence prenait la forme du
+//  chargement, c'est-à-dire d'un mensonge : rien ne chargeait.
+//
+//  Même famille que les n°57 et n°165, un étage plus bas. Eux ont appris
+//  à la porte à ne pas confondre « je ne sais pas » et « tu n'as pas le
+//  droit ». Celui-ci lui apprend à ne pas confondre « j'attends les
+//  données » et « les données sont là, et ta fiche n'y est pas ».
+//
+//  La règle vit ici, sans import, pour la raison de ses voisines : un
+//  test doit pouvoir la lire sans DOM ni Supabase.
+// ------------------------------------------------------------
+
+const kleinTrim = (x) => String(x == null ? "" : x).trim().toLowerCase();
+
+/** Où part un compte qui n'est PAS la Disposition, une fois la porte passée.
+ *  Quatre issues nommées — jamais un cinquième silence.
+ *    · "warten"          : les données ne sont pas encore là (seul cas où
+ *                          « Lädt … » dit la vérité) ;
+ *    · "ma"              : la fiche existe, on ouvre sa vue sous `name` ;
+ *    · "keine_akte"      : les données SONT là et aucune fiche ne répond à
+ *                          ce compte (id orphelin, e-mail inconnu) ;
+ *    · "rolle_unbekannt" : `profiles.role` ne nomme aucun métier connu.
+ *  @returns {{ziel:"warten"|"ma"|"keine_akte"|"rolle_unbekannt", name:string|null}} */
+export function maStartZiel({ role = "", mitarbeiterId = null, email = "", mitarbeiter = null } = {}) {
+  if (kleinTrim(role) !== "mitarbeiter") return { ziel: "rolle_unbekannt", name: null };
+  // `null` = pas encore chargé. Une liste VIDE, elle, est une réponse.
+  if (!Array.isArray(mitarbeiter)) return { ziel: "warten", name: null };
+  const id = String(mitarbeiterId == null ? "" : mitarbeiterId).trim();
+  const em = kleinTrim(email);
+  const treffer =
+    (id && mitarbeiter.find((x) => x && String(x.id == null ? "" : x.id).trim() === id)) ||
+    (em && mitarbeiter.find((x) => x && kleinTrim(x.email) === em)) ||
+    null;
+  const name = treffer && String(treffer.name || "").trim();
+  if (name) return { ziel: "ma", name };
+  return { ziel: "keine_akte", name: null };
+}
+
 /** Ce que l'écran doit montrer, à partir du SEUL fait établi.
  *  @returns {"login"|"laedt"|"netz"|"kein_zugang"|"app"} */
 export function authAnzeige({ session = null, zustand = "laedt", profil = null } = {}) {
@@ -101,4 +152,80 @@ export function authAnzeige({ session = null, zustand = "laedt", profil = null }
   // Tout le reste — « laedt », un état inconnu, un profil manquant sans
   // réponse du serveur — se dit « je demande », jamais « tu n'as pas le droit ».
   return "laedt";
+}
+
+// ------------------------------------------------------------
+//  05.09.2026 · S57 — LE TUNNEL QUI N'AVAIT PAS DE SORTIE.
+//
+//  Mesuré à l'écran (scénario S57, `page.setOfflineMode(true)` puis rechargement,
+//  session locale valide) : aucun formulaire de connexion — jusque-là la promesse
+//  tient — mais l'écran reste sur « Profil wird geladen … » POUR TOUJOURS. Rien
+//  ne charge : la lecture de `profiles` ne rend NI réponse NI rejet quand le
+//  câble est coupé (le client attend le renouvellement du jeton, qui attend le
+//  réseau, qui n'existe plus). Ni `.then` ni `.catch` ne sont appelés : les
+//  n°57/165/339 ont appris à cet écran à dire la vérité sur CE QU'IL A REÇU, et
+//  ici il ne reçoit rien. Un silence sans fin est le seul état qu'aucune de ces
+//  règles ne couvrait.
+//
+//  Le scénario, lui, exige l'inverse : « l'app démarre hors ligne, avec la
+//  session locale — pas d'écran de login, pas d'écran blanc ». Sous terre, à
+//  05:40, l'homme n'a ni réseau ni Disposition à appeler.
+//
+//  DEUX RÈGLES, ET RIEN DE PLUS :
+//   ① un DÉLAI au bout duquel le silence cesse d'être « j'attends » — court
+//      quand l'appareil se sait hors ligne, long sinon (un serveur lent en
+//      ligne mérite qu'on patiente) ;
+//   ② ce qu'on fait à l'échéance : si l'APPAREIL se souvient du profil de CE
+//      compte, on entre avec lui ; sinon l'écran réseau, qui a un bouton et
+//      une porte de sortie. Jamais le sablier.
+//
+//  CE QUE LA MÉMOIRE NE FAIT PAS. Elle n'ouvre aucune session : le jeton reste
+//  celui de Supabase, et chaque lecture comme chaque écriture repasse par la
+//  base et son RLS. Elle ne retient qu'un rôle DÉJÀ lu pour CE `user.id`, et
+//  seulement lui — le `uid` est vérifié à la relecture, pour qu'un téléphone
+//  prêté n'ouvre jamais l'app d'un autre (le bord ② de S57). Elle s'efface à
+//  chaque départ, voulu ou subi.
+// ------------------------------------------------------------
+
+/** Ce qu'un appareil a le droit de garder pour un démarrage hors ligne.
+ *  Jamais un jeton, jamais un mot de passe : les seules colonnes de `profiles`
+ *  que l'écran lit déjà. */
+const MERK_FELDER = ["role", "drole", "mitarbeiter_id", "email", "aktiv", "droles"];
+
+/** Le paquet à ranger dans l'appareil, ou `null` s'il n'y a rien à retenir.
+ *  @returns {{uid:string, profil:object}|null} */
+export function merkbaresProfil(benutzerId, profil) {
+  const uid = String(benutzerId == null ? "" : benutzerId).trim();
+  if (!uid || !profil || typeof profil !== "object") return null;
+  if (!kleinTrim(profil.role)) return null;   // sans rôle, il n'y a rien à retenir
+  const p = {};
+  for (const f of MERK_FELDER) if (profil[f] !== undefined) p[f] = profil[f];
+  return { uid, profil: p };
+}
+
+/** Le profil rangé, RELU pour ce compte-ci — et pour aucun autre.
+ *  @returns {object|null} */
+export function gemerktesProfil(roh, benutzerId) {
+  const uid = String(benutzerId == null ? "" : benutzerId).trim();
+  if (!uid || !roh || typeof roh !== "object") return null;
+  // Le bord ② de S57 : le téléphone du collègue porte un AUTRE compte. Ce qui
+  // dort dans cet appareil ne s'ouvre que sous le `user.id` qui l'a écrit.
+  if (String(roh.uid == null ? "" : roh.uid).trim() !== uid) return null;
+  const p = roh.profil;
+  if (!p || typeof p !== "object" || !kleinTrim(p.role)) return null;
+  return p;
+}
+
+/** ① Combien de temps « j'attends » reste vrai.
+ *  @returns {number} millisecondes */
+export function profilWartefrist({ online = true, langMs = 8000, kurzMs = 1500 } = {}) {
+  // `online === false` est le SEUL fait : `undefined` (navigateur sans
+  // l'information) patiente comme en ligne, jamais l'inverse.
+  return online === false ? kurzMs : langMs;
+}
+
+/** ② Ce que l'écran fait quand le délai est passé sans une seule réponse.
+ *  @returns {"offline_weiter"|"netz"} */
+export function profilNotausgang({ gemerkt = null } = {}) {
+  return gemerkt && kleinTrim(gemerkt.role) ? "offline_weiter" : "netz";
 }

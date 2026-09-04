@@ -1,0 +1,18 @@
+{
+  "nr": "S28",
+  "titre": "Schichttausch : zwei Männer, zwei Schichten, ein einziger Griff",
+  "verdikt": "ROUGE",
+  "motif": "Cote Disposition, l'ecran KOMMUNIKATION>Anträge repond, le badge SCHICHT-TAUSCH affiche « (0 offen) » (etat propre, sans trace P-KETTE). Mais l'acte d'origine — le Mitarbeiter demandeur qui depose son Schichttausch a l'ecran, en polonais, sur telephone — n'a pas pu etre joue : le seul compte Mitarbeiter de test disponible reste bloque sur « Lädt … » apres connexion (meme defaut que S26, mesure deux fois). De plus, meme si la connexion aboutissait, le scenario exige DEUX identites Mitarbeiter distinctes et connectables (le demandeur ET le collegue qui donne sa Zusage) : un seul temoin Mitarbeiter est provisionne pour cette phase (p-rolle-mitarbeiter). La poignee de main a deux (statut « kollege » -> Zusage) est donc structurellement hors de portee avec l'inventaire de comptes actuel, independamment du defaut de chargement.",
+  "akte": [
+    { "akt": "Administrator navigue KOMMUNIKATION > Anträge", "bildschirm": "Anträge", "knopf": "n/a", "gelesen": "ecran atteint, badge « SCHICHT-TAUSCH (0 offen) », aucune trace P-KETTE-S28", "verdikt": "ecran atteint" },
+    { "akt": "Einsatzleitung navigue PLANUNG > Wochenplan (attendu : les deux cases echangees)", "bildschirm": "Wochenplan", "knopf": "n/a", "gelesen": "ecran atteint (recon initiale) ; aucun Kasten P-KETTE-S28 seme, aucune Schicht a echanger", "verdikt": "ecran atteint ; sol non seme" },
+    { "akt": "Deconnexion/connexion p-rolle-mitarbeiter, onglet Anträge > Schicht-Tausch, formulaire (Schicht, Tausch mit, Grund)", "bildschirm": "ecran suivant la connexion Mitarbeiter", "knopf": "🔄 Schicht-Tausch / Antrag senden", "gelesen": "jamais atteint — bloque sur « Lädt … » avant meme l'onglet Anträge", "verdikt": "ROUGE — ecran bloque" }
+  ],
+  "rot": [
+    { "was": "L'ecran de travail du Mitarbeiter apres connexion (identique a S26)", "wo": "compte p-rolle-mitarbeiter (temoin w3a8s42), onglet Anträge > Schicht-Tausch", "erwartet": "formulaire de depot (Schicht, Tausch mit, Grund), statut kollege ou beantragt apres envoi", "gelesen": "« Lädt … » persistant, aucun contenu apres 60 s d'attente", "ecran_manquant": true },
+    { "was": "La poignee de main a deux Mitarbeiter (kollege -> Zusage), atomicite de l'echange, concurrence teamleiter", "wo": "MaSonstigeAntraege (demandeur) + MaSonstigeAntraege (collegue), puis Wochenplan (Einsatzleitung)", "erwartet": "kollege -> pruefung -> genehmigt -> umgesetzt, les DEUX cases changees ensemble", "gelesen": "non atteignable — un seul temoin Mitarbeiter de test est provisionne pour cette phase (impossible de jouer un second acteur reel sans y engager un des 66 employes reels, interdit)", "ecran_manquant": false }
+  ],
+  "sol": "Aucune ecriture effectuee. Rien a rendre.",
+  "sonde": "scripts/v10/schirm/proben/s26-s30-terrain-a2.schirm.mjs, scripts/v10/schirm/proben/s2630-ma-seite.schirm.mjs, scripts/v10/schirm/proben/s2630-dispo-verifie-nettoie.schirm.mjs",
+  "joue_par": "voie1 (Sonnet, mesureur), 2026-09-04/05 nuit"
+}

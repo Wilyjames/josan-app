@@ -574,15 +574,54 @@ const kv = {
    * l'écran : un garde-fou sur l'argent ne doit pas pouvoir être
    * contourné en appelant le repository autrement.
    */
+  // ============================================================
+  //  05.09.2026 · S30 — DEUX BARRIÈRES MANQUAIENT À CETTE PORTE.
+  //
+  //  Le scénario terrain S30 (« Vorschuss : der 15., der schneidet, und die
+  //  Lohnart 2000 ») demande deux choses de cette porte-ci, et le code ne les
+  //  portait ni l'une ni l'autre :
+  //
+  //   ⑤ LE RÔLE. Ligne « Rôles & droits » du tableau d'impact : « seuls
+  //     chefin/master (et lohn pour l'Abzug) décident — tentative sous
+  //     `einsatzleiter` : refus écran ET RÉSEAU ». `abzugStornieren`, sa porte
+  //     de RETOUR écrite le 04.09, exige `darfSchreiben("abschluss", rolle)` ;
+  //     la porte d'ALLER — celle qui retire l'argent — n'exigeait rien. Le
+  //     retour était mieux gardé que la coupe.
+  //     La garde suit le précédent de la maison (`koordination#zielStatus`) :
+  //     `rolle` est FACULTATIVE, et quand l'écran la nomme elle décide. Poser
+  //     une garde inconditionnelle ici désarmerait une trentaine de bancs
+  //     voisins qui appellent la porte sans nommer de rôle ; l'écran, lui,
+  //     nomme désormais `drole` (LohnabzuegeTab).
+  //
+  //   ⑥ LE MOIS CLOS. Bord (2) du scénario : « l'agent tente de couper le
+  //     second tiers sur 09/2026 APRÈS la clôture : refus ». Les quatre
+  //     interdits de §7 comparent des mois entre eux, jamais l'état du mois :
+  //     une coupe entrait dans un mois ARRÊTÉ, dont la fiche est déjà partie
+  //     chez le Steuerberater — l'écart se serait corrigé dans le dos de la
+  //     clôture. C'est mot pour mot le verrou que `abzugStornieren` pose déjà
+  //     sur le retour, et il se lit ici de la même façon : le doute (magasin
+  //     illisible, mois non daté) ne fabrique jamais un refus.
+  // ============================================================
   async vorschussAbziehen({ id, abgezogenVon, monat = null, betrag = null,
-    aenderungsGrund = "", verfuegbar = null }) {
+    aenderungsGrund = "", verfuegbar = null, rolle = null }) {
     const S = norm(await sGet(SONSTIGE_KEY, null));
     const a = S.antraege.find((x) => x.id === id);
     if (!a) throw new Error("Antrag nicht gefunden");
+    // ⑤ le rôle, quand l'écran le nomme — même domaine que la porte de retour.
+    if (rolle !== undefined && rolle !== null && rolle !== ""
+      && !darfSchreiben("abschluss", rolle))
+      throw new Error("Nur die Lohnbuchhaltung zieht einen Vorschuss vom Lohn ab");
     const jetztIso = jetzt();
     const faellig = a.abzugFaellig || abzugFaelligkeit(a.entschiedenAm || a.updatedAt || a.createdAt);
     // Le mois de paie visé : celui demandé, sinon l'échéance de ce Vorschuss.
     const lohnMonat = String(monat || faellig || jetztIso).slice(0, 7);
+    // ⑥ le mois de paie ARRÊTÉ ne reçoit plus d'argent retiré.
+    if (/^\d{4}-\d{2}$/.test(lohnMonat)) {
+      let zu;
+      try { zu = await abschlussRepository.istGeschlossen(lohnMonat); }
+      catch { zu = false; } // magasin illisible : le doute ne fabrique pas un refus
+      if (zu) throw new Error(`Monat ${lohnMonat} ist abgeschlossen — zuerst den Monat wieder öffnen`);
+    }
     // L'historique des coupes déjà faites — c'est lui qui interdit la seconde
     // DANS LE MÊME MOIS, et qui dit ce qu'il reste à prendre.
     const schonAbgezogen = S.antraege

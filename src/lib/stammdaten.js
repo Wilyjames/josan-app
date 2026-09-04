@@ -1,4 +1,5 @@
-import { clean } from "./format.js";
+import { clean, gleicherName } from "./format.js";
+import { isoDay, revDate } from "./dates.js";
 
 export const KUNDEN_STANDARD = ["InfraGo", "Fwd", "DB Bahnbau", "Spitzke", "Leonhard Weiss", "Sonstige"];
 
@@ -83,9 +84,60 @@ export function verwaisteLohnsaetze(sd) {
   return Object.keys(loehne).filter((k) => !ids.has(k));
 }
 
-/** Retire un Mitarbeiter ET ce qui n'a plus de porteur. Rend les nouveaux
- *  Stammdaten ; ne modifie jamais ceux qu'on lui donne. */
-export function mitarbeiterEntfernen(sd, index) {
+// ============================================================
+//  04.09.2026 — SCÉNARIO S34 : « LA LIGNE ORPHELINE QUI GARDE SON NOM ».
+//
+//  Ce que le retrait laissait déjà : les FAITS. La ligne de paie de
+//  septembre survit à l'Austritt du 21.09 parce qu'elle se construit sur
+//  les Einsätze, qui portent le nom — rien à réparer là.
+//
+//  Ce qui MANQUAIT : la DATE. `mitarbeiterEntfernen` retirait la fiche et
+//  n'écrivait nulle part QUAND l'homme est parti. Conséquence mesurée au
+//  terrain : le Lohn-Monat affiche « Grzegorz Wójcik · 62,50 h · 1 137,50 € »
+//  exactement comme un homme encore en poste. La comptable du 2 du mois ne
+//  peut donc pas distinguer, sur son écran, une ligne à payer une dernière
+//  fois d'une ligne dont le taux se rehausse encore — et le marqueur
+//  « ausgeschieden 21.09.2026 » que le scénario attend n'avait aucune
+//  source dans tout le dépôt (aucune occurrence de « ausgeschieden »).
+//
+//  LE REGISTRE EST À PART, ET IL EST UN FAIT. `sd.austritte` est indexé par
+//  l'id qui vient de partir : la fiche n'existe plus, seul ce registre peut
+//  encore dire le nom et le jour. Il ne rentre PAS dans `loehne` — sinon
+//  `verwaisteLohnsaetze` compterait chaque départ comme un salaire orphelin
+//  et l'écran des Stundenlöhne offrirait de « supprimer » l'histoire d'un
+//  homme. Les deux tables se lisent séparément, et le banc le vérifie.
+// ============================================================
+
+/** Le registre des départs : `{ <id>: { name, datum, ts } }`. */
+export const austritte = (sd) => (sd && sd.austritte) || {};
+
+/** Le jour où quelqu'un est parti — par id d'abord, par NOM ensuite : le
+ *  Lohn-Monat n'a plus que le nom sous la main, la fiche ayant disparu.
+ *  Rend `null` quand personne de ce nom n'est parti.
+ *
+ *  QUI REVIENT N'EST PLUS PARTI. Un homme réembauché reçoit une fiche NEUVE
+ *  (id neuf, même nom) : le registre garde son ancien départ, et sans cette
+ *  garde le marqueur « ausgeschieden » collerait à un salarié en poste — un
+ *  écran qui ment sur l'état d'un contrat. La fiche vivante fait foi ; le
+ *  registre ne parle que de ceux qui n'en ont plus. */
+export function austrittsDatum(sd, idOderName) {
+  const k = clean(idOderName);
+  if (!k) return null;
+  const reg = austritte(sd);
+  const direkt = reg[k];
+  if (direkt && direkt.datum) return direkt.datum;
+  const aktuell = (sd && sd.mitarbeiter) || [];
+  if (aktuell.some((m) => m && m.name && gleicherName(m.name, k))) return null;
+  for (const e of Object.values(reg))
+    if (e && e.datum && e.name && gleicherName(e.name, k)) return e.datum;
+  return null;
+}
+
+/** Retire un Mitarbeiter ET ce qui n'a plus de porteur, en inscrivant la
+ *  date de sortie au registre. Rend les nouveaux Stammdaten ; ne modifie
+ *  jamais ceux qu'on lui donne. `austrittDatum` absent ou illisible = le
+ *  jour du geste : mieux vaut le jour où l'app l'apprend qu'aucun jour. */
+export function mitarbeiterEntfernen(sd, index, austrittDatum) {
   const alt = (sd && sd.mitarbeiter) || [];
   const weg = alt[index];
   if (!weg) return sd;
@@ -97,6 +149,16 @@ export function mitarbeiterEntfernen(sd, index) {
     const loehne = { ...sd.loehne };
     delete loehne[weg.id];
     neu.loehne = loehne;
+  }
+  // Un jour NU (`AAAA-MM-JJ`) se garde tel quel : le passer par `new Date`
+  // le lirait en UTC et le rendrait la veille à l'ouest de Greenwich — une
+  // date de sortie ne change pas de jour selon le fuseau du navigateur.
+  const roh = clean(austrittDatum);
+  const datum = /^\d{4}-\d{2}-\d{2}$/.test(roh)
+    ? roh
+    : (isoDay(revDate(austrittDatum)) || isoDay(new Date()));
+  if (weg.id && datum) {
+    neu.austritte = { ...austritte(sd), [weg.id]: { name: clean(weg.name), datum } };
   }
   return neu;
 }

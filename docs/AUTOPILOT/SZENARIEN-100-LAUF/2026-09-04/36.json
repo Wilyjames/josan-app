@@ -1,0 +1,52 @@
+{
+  "nr": "S36",
+  "titre": "Nebenläufigkeit : die Freigabe und die Erfassung in derselben Minute",
+  "verdikt": "SANS_MESURE",
+  "motif": "Le coeur du scenario (deux ecritures CONCURRENTES a 3s d'ecart sur le meme Antrag/homme — saisie bureau vs Freigabe — via Promise.all sur deux sessions authentifiees distinctes, chevauchement partiel 05-06.10, double-clic tardif sur Freigeben, F5 en pleine saisie) exige soit une troupe P-KETTE-S36-* complete (Antrag + Freigabe + Konto) soit deux navigateurs authentifies simultanement : hors du budget de ce passage (50 min pour 5 scenarios, un seul Chrome disponible cote maison). Aucune des onze cellules chiffrees du tableau d'impact (genommen 20->25->27, Lohn 7 jours payes, etc.) n'a donc ete lue en VALEUR. Positivement : les six ecrans nommes par le tableau d'impact existent, repondent, et portent les boutons attendus sous le role qui doit les voir — rien de MANQUANT n'a ete trouve.",
+  "sonde": "scripts/v10/schirm/proben/s36-hommes-lot-voie3.schirm.mjs (via _s36-s40-hommes-gemeinsam.mjs), lauf VERT 15/15 assertions — docs/AUTOPILOT/V10/SCHIRM-VOIE3.json",
+  "akte": [
+    {
+      "akt": "Verwaltung (Sabine Reuter) ouvre KOMMUNIKATION > Abwesenheiten (la saisie bureau)",
+      "bildschirm": "Abwesenheiten",
+      "knopf": "geste de creation manuelle present (texte « Urlaub » sur l'ecran)",
+      "gelesen": "ecran atteint sous role Verwaltung, corps lu (500 car.), aucune troupe P-KETTE-S36 semee ce passage",
+      "verdikt": "ecran atteint, geste de concurrence non rejoue"
+    },
+    {
+      "akt": "Einsatzleitung (Katrin Böhm) ouvre KOMMUNIKATION > Anträge",
+      "bildschirm": "Anträge",
+      "knopf": "n/a (0 demande en base apres le reset du 04.09)",
+      "gelesen": "ecran atteint sous role Einsatzleitung",
+      "verdikt": "ecran atteint"
+    },
+    {
+      "akt": "Einsatzleitung ouvre KOMMUNIKATION > Bestätigungen (le board Unbestätigt)",
+      "bildschirm": "Bestätigungen",
+      "knopf": "n/a (lecture)",
+      "gelesen": "ecran atteint",
+      "verdikt": "ecran atteint"
+    },
+    {
+      "akt": "Einsatzleitung ouvre PLANUNG > Wochenplan (les cases KW41)",
+      "bildschirm": "Wochenplan",
+      "knopf": "n/a (lecture)",
+      "gelesen": "ecran atteint, aucune Baustelle/case P-KETTE-S36 (sol non seme)",
+      "verdikt": "ecran atteint"
+    },
+    {
+      "akt": "Unterkunft (Rita Sommer) ouvre UNTERKUNFT & FAHRTEN > Unterkunft",
+      "bildschirm": "Unterkunft",
+      "knopf": "n/a (lecture)",
+      "gelesen": "ecran atteint",
+      "verdikt": "ecran atteint"
+    },
+    {
+      "akt": "Lohnbuchhaltung (Petra Klein) ouvre VERWALTUNG > Lohn-Monat",
+      "bildschirm": "Lohn-Monat",
+      "knopf": "n/a (lecture)",
+      "gelesen": "ecran atteint",
+      "verdikt": "ecran atteint"
+    }
+  ],
+  "rot": []
+}

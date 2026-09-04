@@ -1,0 +1,45 @@
+{
+  "nr": "S39",
+  "titre": "Das Medizinische ist löschbar — und alles andere bleibt",
+  "verdikt": "SANS_MESURE",
+  "motif": "Deux cellules du tableau d'impact ont ete REELLEMENT rejouees par bascule de role reelle : sous Statistiker et sous Lohnbuchhaltung, le groupe de menu « PERSONAL & KOSTEN » (qui porte l'onglet Medizin. Unterlagen) N'APPARAIT MEME PAS — refus structurel plus strict que « existence visible, contenu cache », donc conforme a la loi du scenario (le statisticien/la paie ne voient AUCUN medical, pas meme sa mention). La suppression d'UN document medical reel (corbeille -> purge -> Verlauf sans contenu -> backup/restauration de controle -> aller-retour du regime documentaire auch_fehlend) exige une troupe P-KETTE-S39-* neuve avec un Mitarbeiter et un fichier medizinisch televerse : hors du budget de ce passage, et JAMAIS jouable sur un des 66 Mitarbeiter reels (interdiction absolue de la maison — aucun de leurs documents n'a ete touche). Rien de MANQUANT trouve : les six ecrans du tableau d'impact (medizinisch, Datencenter/Papierkorb, System-Health/Backup) sont atteints et fonctionnels.",
+  "sonde": "scripts/v10/schirm/proben/s39-hommes-lot-voie3.schirm.mjs (via _s36-s40-hommes-gemeinsam.mjs), lauf VERT 11/11 assertions — docs/AUTOPILOT/V10/SCHIRM-VOIE3.json",
+  "akte": [
+    {
+      "akt": "Administrator ouvre PERSONAL & KOSTEN > Medizin. Unterlagen",
+      "bildschirm": "Medizin. Unterlagen",
+      "knopf": "n/a (lecture ; aucun document P-KETTE-S39 seme ce passage)",
+      "gelesen": "ecran atteint sous Administrator",
+      "verdikt": "ecran atteint"
+    },
+    {
+      "akt": "Bascule role Statistiker (Nils Achenbach), verifie l'acces au medical",
+      "bildschirm": "menu (groupe PERSONAL & KOSTEN)",
+      "knopf": "n/a (le groupe entier est absent du menu Statistiker)",
+      "gelesen": "groupe « PERSONAL & KOSTEN » ABSENT du side-menu sous Statistiker — refus structurel",
+      "verdikt": "conforme (refus plus strict que l'attendu : ni existence ni contenu visibles)"
+    },
+    {
+      "akt": "Bascule role Lohnbuchhaltung (Petra Klein), verifie l'acces au medical",
+      "bildschirm": "menu (groupe PERSONAL & KOSTEN)",
+      "knopf": "n/a (le groupe entier est absent du menu Lohnbuchhaltung)",
+      "gelesen": "groupe « PERSONAL & KOSTEN » ABSENT du side-menu sous Lohnbuchhaltung — refus structurel",
+      "verdikt": "conforme (refus plus strict que l'attendu)"
+    },
+    {
+      "akt": "Administrator ouvre PLANUNG > Datencenter (Papierkorb)",
+      "bildschirm": "Datencenter",
+      "knopf": "onglet « Papierkorb » present",
+      "gelesen": "ecran atteint, onglet Papierkorb repere",
+      "verdikt": "ecran atteint"
+    },
+    {
+      "akt": "Administrator ouvre SYSTEM > System-Health (Backup/Wiederherstellung)",
+      "bildschirm": "System-Health",
+      "knopf": "bouton backup/sicherung repere",
+      "gelesen": "ecran atteint",
+      "verdikt": "ecran atteint"
+    }
+  ],
+  "rot": []
+}

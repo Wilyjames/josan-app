@@ -108,6 +108,20 @@ export default function OfflineLeiste() {
           ? `${offen} ${offen === 1 ? tt("Änderung wartet") : tt("Änderungen warten")} — ${tt("nichts geht verloren, sie werden automatisch gesendet.")}`
           : tt("Deine Eingaben werden gespeichert und später gesendet.")}
       </span>
+      {/* ============================================================
+          05.09.2026 · S85 — LE BANDEAU DISAIT L'ÉCRITURE, JAMAIS LA LECTURE.
+
+          MESURÉ à l'écran (S85, hors ligne réel puis rechargement) : ce
+          bandeau promet que les SAISIES partiront plus tard — c'est vrai, et
+          c'est la moitié de la vérité. L'autre moitié est ce que la personne
+          a sous les yeux : des chiffres qui datent du dernier chargement. Le
+          récit l'exige mot pour mot (« la lecture est du déjà-chargé »), et
+          la signature d'échec du scénario est exactement celle-là : croire à
+          l'écran un Wochenplan qui a peut-être changé depuis.
+
+          Une phrase, hors ligne seulement — en ligne elle serait fausse.
+          ============================================================ */}
+      {!online && <span className="off-alt">{tt("Du siehst zuletzt geladene Daten.")}</span>}
       {wartend > 0 &&
         <span className="off-wartend">
           <b>{wartend} {wartend === 1 ? tt("wartet auf dein OK") : tt("warten auf dein OK")}</b> {tt("(die Sitzung war abgelaufen, als du sie eingegeben hast)")}

@@ -45,6 +45,39 @@ export const rund2 = (x) => Math.round((+x || 0) * 100) / 100;
 //     Miroir des helpers du Bericht Kraftstoff (semaine ISO).
 // ============================================================
 export const PERIODEN = ["tag", "woche", "monat", "jahr"];
+
+// 04.09.2026 · S76, bord (3) — LA PERIODE CHOISIE NE SURVIVAIT PAS A UN F5.
+// Le Statistiker basculait « Jahr » → « Woche », rechargeait l'ecran, et
+// retombait sur « Jahr » : il relisait alors, sans le savoir, des chiffres
+// d'une AUTRE periode que celle qu'il croyait tenir. Le choix s'ecrit donc
+// dans `sessionStorage` — le domicile deja utilise sur cet ecran pour la
+// Baustelle de la Defizit-Analyse (`statistik:defizit:baustelle`) : il suit
+// l'ONGLET, pas le compte ; un autre onglet garde le droit a sa lecture.
+export const PERIODE_MERK_KEY = "statistik:periode";
+/** La periode retenue d'une valeur brute (la chaine lue au stockage). Tout ce
+ *  qui n'est pas une des quatre periodes connues retombe sur `jahr` — le
+ *  defaut d'hier, mot pour mot. */
+export function gemerktePeriode(roh, fallback = "jahr") {
+  const p = typeof roh === "string" ? roh.trim() : "";
+  return PERIODEN.includes(p) ? p : (PERIODEN.includes(fallback) ? fallback : "jahr");
+}
+/** Lit la periode retenue dans un stockage (le `sessionStorage` de l'onglet,
+ *  ou n'importe quel objet qui sait `getItem` — le banc en fournit un). Le
+ *  stockage est injecte, jamais suppose : en navigation privee il jette, et
+ *  l'ecran doit s'ouvrir quand meme, sur `jahr`. */
+export function periodeLesen(speicher) {
+  try { return gemerktePeriode(speicher && speicher.getItem(PERIODE_MERK_KEY)); }
+  catch { return "jahr"; }
+}
+/** Ecrit la periode retenue et REND la valeur normalisee — l'ecran affiche ce
+ *  qui a ete garde, jamais la chaine brute qu'on lui a passee. */
+export function periodeSchreiben(speicher, p) {
+  const wert = gemerktePeriode(p);
+  try { speicher && speicher.setItem(PERIODE_MERK_KEY, wert); }
+  catch { /* mode prive / quota : le choix vit alors le temps de l'ecran */ }
+  return wert;
+}
+
 export function periodeLabel(p) {
   switch (p) {
     case "tag":   return "Tag";

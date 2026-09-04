@@ -283,6 +283,57 @@ const _roh = {
     invalidiere();
     return f;
   },
+
+  // ------------------------------------------------------------
+  //  05.09.2026, scénario S33 — LA MÊME RÈGLE SUR L'AUTRE MAGASIN.
+  //  Le module tient DEUX registres : les Fahrten saisies (ici, FAHRG_KEY —
+  //  c'est ce que montre l'écran « Fahrgemeinschaft ») et les FG traitées du
+  //  §23b (FAHRGN_KEY). Une cascade qui n'en connaîtrait qu'un laisserait
+  //  l'écran principal désigner un conducteur qui n'existe plus. La règle est
+  //  identique : le trajet reste, les passagers restent, le conducteur manque
+  //  et SE DIT. La cloche, elle, appartient au registre §23b — une seule pour
+  //  le domaine (« 5 cloches, aucun doublon »).
+  // ------------------------------------------------------------
+  async mitarbeiterEntfernt(maId, akteur = null) {
+    if (!maId) return { fahrten: 0, alsFahrer: 0, alsMitfahrer: 0 };
+    const alt = await _roh.liste();
+    const erIst = (m) => !!(m && m.maId && m.maId === maId);
+    const betroffen = alt.filter((f) => f
+      && (f.fahrerId === maId || (f.mitfahrer || []).some(erIst)));
+    if (!betroffen.length) return { fahrten: 0, alsFahrer: 0, alsMitfahrer: 0 };
+    const jetzt = new Date().toISOString();
+    let alsFahrer = 0, alsMitfahrer = 0;
+    const neuListe = alt.map((f) => {
+      if (!betroffen.includes(f)) return f;
+      const neu = { ...f };
+      if (f.fahrerId === maId) {
+        alsFahrer += 1;
+        // Le nom reste — qui conduisait est un fait ; le lien part.
+        neu.fahrerId = null;
+        neu.fahrerFehlt = true;
+        neu.fahrerFehltSeit = jetzt;
+        neu.fahrerFehltGrund = "Mitarbeiter entfernt";
+      }
+      if ((f.mitfahrer || []).some(erIst)) {
+        alsMitfahrer += 1;
+        neu.mitfahrer = (f.mitfahrer || []).map((m) => (erIst(m)
+          ? { ...m, maId: null, weg: true, wegGrund: "Mitarbeiter entfernt", wegAm: jetzt } : m));
+      }
+      return neu;
+    });
+    await sSet(FAHRG_KEY, { fahrten: neuListe });
+    for (const f of betroffen)
+      await logEreignis({ domaene: "fahrgemeinschaft",
+        aktion: f.fahrerId === maId ? "fahrer_entfallen" : "mitfahrer_entfallen",
+        akteur, ref: f.id, grund: "Mitarbeiter entfernt",
+        vorher: f.fahrerId === maId ? (f.fahrerName || maId)
+          : ((f.mitfahrer || []).filter(erIst).map((m) => m.name).join(", ") || maId),
+        nachher: f.fahrerId === maId ? "Fahrer fehlt" : null,
+        details: { mitarbeiterId: maId, datum: f.datum || null, baustelle: f.baustelle || null,
+          mitfahrer: (f.mitfahrer || []).length } });
+    invalidiere();
+    return { fahrten: betroffen.length, alsFahrer, alsMitfahrer };
+  },
 };
 
 export const fahrgemeinschaftRepository = seriellesRepository(FAHRG_KEY, _roh,
@@ -652,6 +703,85 @@ const _fahrgemeinschaften = {
     invalidiereAlles();
     await meldeTeilnehmer(neu, "fahrgemeinschaft_geaendert", "Neuer Fahrer");
     return neu;
+  },
+
+  // ------------------------------------------------------------
+  //  05.09.2026, scénario S33 (« Der Austritt : ce qu'un départ emporte à
+  //  travers TOUS les modules ») — LE TRAJET SURVIT SANS CONDUCTEUR.
+  //
+  //  La cascade du retrait d'un homme (verwaltung/repository.js,
+  //  `mitarbeiterEntfernt`) va aux Dokumente, aux Nachweise, aux Freigaben,
+  //  aux Anträge et — depuis le 04.09 — au Fuhrpark. Elle ne connaissait PAS
+  //  la Fahrgemeinschaft : un homme retiré restait `fahrer.maId` d'un trajet
+  //  confirmé. Le lendemain matin, ses passagers attendent un conducteur qui
+  //  n'existe plus dans l'app, et RIEN à l'écran ne le dit — la seule autre
+  //  issue aurait été de supprimer le trajet, c'est-à-dire de faire
+  //  disparaître le transport de quatre hommes au lieu de le signaler.
+  //
+  //  DOCTRINE (n°168 / n°430, la même que chez le Fuhrpark) : on n'efface pas
+  //  un fait, on le NOMME. Le trajet reste, les passagers restent, le statut
+  //  n'est pas dégradé en « Abgelehnt » (personne n'a refusé) : la ligne porte
+  //  `fahrerFehlt` avec sa date et son motif, une ligne de Verlauf par trajet
+  //  (n°158), et UNE cloche à id déterministe pour le profil Fahrgemeinschaft
+  //  — le seul qui puisse remettre un conducteur (`fahrerWechseln`). Rejouer
+  //  le geste remplace l'avis au lieu d'en empiler un second (règle 19 des
+  //  notifications) : « 5 cloches, aucun doublon ».
+  // ------------------------------------------------------------
+  async mitarbeiterEntfernt(maId, akteur = null) {
+    if (!maId) return { fahrten: 0, alsFahrer: 0, alsMitfahrer: 0 };
+    const alt = await _fahrgemeinschaften.liste();
+    const erIst = (p) => !!(p && p.maId && p.maId === maId);
+    // Un trajet clos (Beendet) ou refusé est de l'HISTOIRE : on n'y touche pas.
+    const lebt = (fg) => fg && fg.status !== "Beendet" && fg.status !== "Abgelehnt";
+    const betroffen = alt.filter((fg) => lebt(fg)
+      && (erIst(fg.fahrer) || (fg.mitfahrer || []).some(erIst)));
+    if (!betroffen.length) return { fahrten: 0, alsFahrer: 0, alsMitfahrer: 0 };
+    const jetzt = new Date().toISOString();
+    const wegMarke = { weg: true, wegGrund: "Mitarbeiter entfernt", wegAm: jetzt };
+    let alsFahrer = 0, alsMitfahrer = 0;
+    const neuListe = alt.map((fg) => {
+      if (!betroffen.includes(fg)) return fg;
+      const warFahrer = erIst(fg.fahrer);
+      const neu = { ...fg };
+      if (warFahrer) {
+        alsFahrer += 1;
+        // Le NOM reste lisible — savoir qui conduisait est un fait ; le lien
+        // vers un homme qui n'existe plus part, sinon la ligne désigne un vide.
+        neu.fahrer = { ...(fg.fahrer || {}), maId: null, ...wegMarke };
+        neu.fahrerFehlt = true;
+        neu.fahrerFehltSeit = jetzt;
+        neu.fahrerFehltGrund = "Mitarbeiter entfernt";
+      }
+      if ((fg.mitfahrer || []).some(erIst)) {
+        alsMitfahrer += 1;
+        neu.mitfahrer = (fg.mitfahrer || []).map((m) => (erIst(m)
+          ? { ...m, maId: null, ...wegMarke } : m));
+      }
+      return neu;
+    });
+    await sSet(FAHRGN_KEY, { fahrgemeinschaften: neuListe });
+    for (const fg of betroffen) {
+      const warFahrer = erIst(fg.fahrer);
+      await logEreignis({ domaene: "fahrgemeinschaft",
+        aktion: warFahrer ? "fahrer_entfallen" : "mitfahrer_entfallen",
+        akteur: akteur || null, ref: fg.id, grund: "Mitarbeiter entfernt",
+        vorher: warFahrer ? ((fg.fahrer && fg.fahrer.name) || maId)
+          : ((fg.mitfahrer || []).filter(erIst).map((m) => m.name).join(", ") || maId),
+        nachher: warFahrer ? "Fahrer fehlt" : null,
+        details: { mitarbeiterId: maId, datum: fg.datum || null,
+          baustelle: fg.baustelle || null, mitfahrer: (fg.mitfahrer || []).length } });
+    }
+    invalidiereAlles();
+    if (alsFahrer)
+      await melde({ id: `fg-fahrer-fehlt:${maId}`, an: "dispo:fahrgemeinschaft",
+        typ: "fahrgemeinschaft_fahrer_fehlt", prioritaet: "wichtig",
+        titel: "Fahrer fehlt — Mitarbeiter entfernt",
+        text: `${alsFahrer} Fahrgemeinschaft(en) ohne Fahrer: `
+          + betroffen.filter((fg) => erIst(fg.fahrer))
+            .map((fg) => `${fg.baustelle || "—"} am ${fg.datum || "—"}`).join(" · ")
+          + " — Mitfahrer bleiben eingetragen, bitte neuen Fahrer setzen.",
+        ziel: { view: "fahrgemeinschaft" } });
+    return { fahrten: betroffen.length, alsFahrer, alsMitfahrer };
   },
 
   /** §11/§15 — statut à la main : Problem (à clarifier) ou Beendet

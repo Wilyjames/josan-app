@@ -21,7 +21,10 @@ import { slug, clean, gleicherName } from "../../lib/format.js";
 import { maByName } from "../../lib/lohn.js";
 // 04.09.2026 — ronde ABC : le droit d'écrire sur un fil de chantier depuis la
 // Disposition (S61) vient de la MATRICE, jamais d'une liste recopiée ici.
-import { SCHREIB_BEREICHE, darfSchreiben, schreibRollen } from "../../lib/roles.js";
+// 05.09.2026 — S61 : `dpAvatarId` est la clé d'identité D'UN ACCÈS Dispo
+// (roles.js l.69), déjà utilisée par la photo et le Showroom. On ne s'en
+// invente pas une seconde ici.
+import { SCHREIB_BEREICHE, darfSchreiben, schreibRollen, dpAvatarId } from "../../lib/roles.js";
 
 // ------------------------------------------------------------
 //  Identités de conversation (stables, sûres pour clé KV / topic broadcast)
@@ -254,6 +257,54 @@ export function darfDispoChatSchreiben(drole, schreibRechte) {
   if (!drole) return false;
   if (SCHREIB_BEREICHE.chat) return darfSchreiben("chat", drole, schreibRechte);
   return DISPO_CHAT_BEREICHE.some((b) => darfSchreiben(b, drole, schreibRechte));
+}
+
+// ------------------------------------------------------------
+//  05.09.2026 — S61 · LE BUREAU ÉCRIVAIT SANS NOM ET SANS YEUX.
+//
+//  CE QUI ÉTAIT MESURÉ. L'écran Dispo du fil de chantier était monté avec
+//  `me={null}` (App.jsx). Trois conséquences, toutes lisibles à l'écran :
+//   ① LA SIGNATURE. `DispoFaden` envoie `vonName: michName || drole` : sans
+//     `me`, `michName` est vide et c'est le SLUG DU RÔLE qui part. La bulle de
+//     Nina s'affichait « einsatzleiter », alors que l'écran promet, en bas,
+//     « dein Name steht an der Nachricht » — et la CLOCHE du chantier disait
+//     « einsatzleiter: Treffpunkt 05:30 » (`chatNachrichtNotifs` : `autor =
+//     vonName` dès qu'il n'est pas « — »). Un homme sait alors qu'une chaise
+//     lui a parlé, pas qui. LE VERLAUF, LUI, TENAIT DÉJÀ : `akteurPerson`
+//     (n°159) reconnaît les mots de rôle et rend la main à l'acteur de
+//     session — ce banc voisin est vert, on ne le rejoue pas.
+//   ② LE BADGE. `chatBilanz(store, null)` compte TOUT comme non lu (l.344 :
+//     `if (!michId || !gel.includes(michId)) ungelesen++`) — la pastille
+//     rouge « N neu » restait sur chaque fil pour toujours, y compris sur les
+//     messages que le bureau venait lui-même d'écrire.
+//   ③ SES PROPRES BULLES. `mine = !!michId && …` était toujours faux : le fil
+//     rendait les messages du bureau comme ceux d'un étranger.
+//
+//  LE NOM N'EST JAMAIS UN LIBELLÉ DE RÔLE (Wortlaut 19.07, roles.js l.72-75 :
+//  « JAMAIS le libellé de rôle »). `dispoName` retomberait dessus quand le
+//  profil est vide ; ici on retombe sur l'E-MAIL, qui désigne une personne.
+//  L'ID, lui, est celui de l'accès (`dpAvatarId`) : il ne peut pas entrer en
+//  collision avec un id de Mitarbeiter (préfixe `d:`), et il n'atteint jamais
+//  `empfaengerMaIds` — il ne sert qu'à SE reconnaître (bulle, quittance de
+//  lecture, badge).
+// ------------------------------------------------------------
+/** Identité `{ id, name }` de l'accès Dispo connecté, pour le fil de chantier.
+ *  `null` sans e-mail : on ne devine pas une identité pour signer un message. */
+export function dispoIch(email, dispoProfiles) {
+  const e = clean(email);
+  if (!e) return null;
+  const p = (dispoProfiles || {})[e.toLowerCase()];
+  const name = clean(p && p.name);
+  return { id: dpAvatarId(e), name: name || e };
+}
+
+/** Le canal de cloche d'un profil Dispo. `chatNachrichtNotifs` adresse l'avis
+ *  à ce même mot (notifications/ereignisse.js) et `raeumeFadenGlocken` le
+ *  solde par lui. Une seule autorité pour les deux bouts, sinon la cloche
+ *  resterait ouverte sur un fil déjà lu. */
+export function dispoKanal(drole) {
+  const r = clean(drole);
+  return r ? "dispo:" + r : null;
 }
 
 // ------------------------------------------------------------

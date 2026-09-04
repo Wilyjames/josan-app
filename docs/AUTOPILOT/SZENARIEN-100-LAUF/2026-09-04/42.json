@@ -1,0 +1,17 @@
+{
+  "nr": "S42",
+  "titre": "Die Übergabe im Regen: A → B und ein Fehlschlag",
+  "verdikt": "SANS_MESURE",
+  "motif": "La sonde scripts/v10/schirm/proben/s42-uebergabe-im-regen.schirm.mjs a ete ECRITE (recon multi-role : Teamleiter, Mitarbeiter au telephone TR, Material, Baustellen-Postfach, Mitteilungen, Fahrgemeinschaft, Verlauf) mais le lauf SCHIRM qui devait la jouer (voie 4, filtre s4, --profil couloir s100-voie4) n'a PAS pu se terminer dans le budget de temps de l'agent : la connexion se fait dans une fenetre Chrome REELLE (non headless, coffre DPAPI colle au clavier) et chaque bascule de role + navigation prend plusieurs secondes ; cinq scenarios enchaines dans le meme lauf n'ont pas fini d'executer avant la fin du temps imparti. AUCUNE lecture d'ecran n'a ete obtenue pour ce scenario — un verdict se rend sur ce que l'ecran a montre, jamais sur une hypothese : ce scenario reste donc a rejouer integralement (la sonde existe deja, elle attend seulement un lauf complet).",
+  "sonde": "scripts/v10/schirm/proben/s42-uebergabe-im-regen.schirm.mjs (ecrite, non executee a terme)",
+  "akte": [],
+  "rot": [
+    {
+      "was": "Mesure complete du scenario (Transfer A→B, remise partielle, Fehlschlag, chat, Postfach)",
+      "wo": "PLANUNG > Material-QR (roles Teamleiter/Material/Mitarbeiter), KOMMUNIKATION > Mitteilungen, Baustellen-Postfach",
+      "erwartet": "un lauf SCHIRM complet avec verdicts par ecran",
+      "gelesen": "lauf interrompu par le budget de temps de l'agent avant la fin — aucune donnee d'ecran recueillie",
+      "ecran_manquant": false
+    }
+  ]
+}

@@ -11,7 +11,7 @@ import { LOGO } from "../lib/logo.js";
 import { baustellenAdresse } from "../lib/baustellen-adresse.js";
 import { LANG, tt, ttFor, LANGS, setActiveLang, activeLocale } from "../i18n.js";
 import { supabase } from "../supabase.js";
-import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso, zukunftAnker } from "../lib/dates.js";
+import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso, zukunftAnker, berlinDatum } from "../lib/dates.js";
 import { setVerlaufAkteur, logEreignis, verlaufAkteur } from "../lib/verlauf.js";
 import { schichtStatusSpur } from "../lib/planspur.js";
 import { wochenFenster, inBloecken, ordneNachIndex } from "../lib/ladeplan.js";
@@ -26,11 +26,17 @@ import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, u
 import { istTeamModus, DEMO, setDemo, sGet, sSet, istKollision, modus, schreibFehlerText, ausstehendeSchreibungen, ausstehendeFremdeKonten, ausstandVerwerfen, verworfeneSchreibungen, ausstandWiederherstellen } from "../lib/storage.js";
 import { distanceKm, naehe } from "../lib/geo.js";
 import { demoData } from "../lib/demoData.js";
-import { verwaltungRepository } from "../modules/verwaltung/repository.js";
+// S35 : `darfDokumentRegel` / `dokumentRegelSetzen` — le droit et la porte du
+// régime documentaire, lus là où ils vivent (jamais recopiés dans l'écran).
+import { verwaltungRepository, darfDokumentRegel, dokumentRegelSetzen } from "../modules/verwaltung/repository.js";
 import Bestaetigen from "../components/Bestaetigen.jsx";
 import FrageHost from "../components/FrageHost.jsx";
 import { frage } from "../lib/frage.js";
 import OfflineLeiste from "../components/OfflineLeiste.jsx";
+// S88 (04.09.2026) — le bandeau « Neue Version verfügbar ». Il manquait :
+// un déploiement changeait le sol sous la main (skipWaiting dans `install`),
+// la saisie en cours partait avec le rechargement.
+import NeueVersionBanner from "../modules/pwa/components/NeueVersionBanner.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
@@ -60,8 +66,21 @@ import { mitarbeiterEntfernen } from "../lib/stammdaten.js";
 // les montre désormais (LohnSaetze). Import SÉPARÉ à dessein : le banc n°168 ⑨
 // mesure la ligne du dessus mot pour mot ; l'allonger l'aurait fait rougir.
 import { verwaisteLohnsaetze } from "../lib/stammdaten.js";
+// 04.09.2026, scénario S34 — LA LIGNE ORPHELINE DIT DEPUIS QUAND ELLE L'EST.
+// Le Lohn-Monat garde le nom d'un homme parti au milieu du mois (sa ligne vient
+// des Einsätze, pas des Stammdaten) et l'affichait EXACTEMENT comme celle d'un
+// homme encore en poste. `austrittsDatum` (lib/stammdaten.js) est la seule
+// source qui puisse encore dire le jour, la fiche ayant disparu. Import SÉPARÉ
+// pour la même raison que la ligne du dessus : le banc n°168 ⑨ mesure la ligne
+// `mitarbeiterEntfernen` mot pour mot.
+import { austrittsDatum } from "../lib/stammdaten.js";
 // n°173 — « durchgehend » ne se dit que si les jours se suivent vraiment.
 import { tagesSpanne } from "../lib/spanne.js";
+// S32 (04.09.2026) — la porte des comptes refusait (401 mesuré) et l'écran
+// disait « Noch keine Rollen-Zugänge. » : le statut HTTP est le fait, il vit là.
+import { adminAntwortFehler } from "../lib/kontenFehler.js";
+// S26 (04.09.2026) : « Lädt … » n'est plus le repli d'une fiche introuvable.
+import { maStartZiel } from "../lib/profil-laden.js";
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFor, safeFor } from "../lib/psa.js";
 import { FUNKTIONEN, STATUS, statusLabel, einsaetzeImZeitraum, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, teamHatSakra, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, geplanteSchicht, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, istLetzteSchicht, tagHatDaten, tagAmBoard, setDurchfuehrung, setBestaetigungsTor } from "../lib/woche.js";
 // n°64 : le Treffpunkt est un champ libre — parfois une adresse, parfois un
@@ -92,7 +111,9 @@ import { lnFehltFuerMa } from "../modules/ln/logic.js";
 import { lnAnfrageRepository } from "../modules/ln/anfrageRepository.js";
 import { seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, istLnPflichtig, tankbelegDateien, lnManagementRepository, rechnungRepository, TANKBELEG_ZUORDNUNG_QK, LN_ESKALATION_SCHWELLE } from "../modules/ln/index.js";
 import { reTageDesBlocks, boxKey } from "../modules/ln/management.js";
-import { seedeDemoChat, chatRepository } from "../modules/chat/index.js";
+// 05.09.2026, S61 — `dispoIch` : l'identité de l'accès Dispo connecté, pour
+// que le bureau signe le fil de chantier de son NOM et pas de son rôle.
+import { seedeDemoChat, chatRepository, dispoIch } from "../modules/chat/index.js";
 import { seedeDemoDateien } from "../modules/dateien/index.js";
 import { FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark, fuehrerscheinStatus } from "../modules/fuhrpark/index.js";
 // U0.2 : maPlanbar / funktionenVon / PRUEF_LABEL ne sont plus importes ici —
@@ -129,6 +150,13 @@ import { LOHN_KONFIG_KEY } from "../modules/lohn/repository.js";
 // par la MEME autorite que le module et que l'ecran (« deux portes, une table »).
 import { abschlussVermerk, VERMERK_SPALTEN, vermerkFelder } from "../modules/abschluss/logic.js";
 import { ABSCHLUSS_KEY } from "../modules/abschluss/repository.js";
+// 05.09.2026, S79 — LE PANNEAU DE L'ABSCHLUSS ENTRE DANS « MONAT & STATISTIK ».
+// Le banc de la matrice (agenten-axe-r06-a1…, table `TUER`) declare depuis
+// toujours que l ecran d ecriture du domaine « abschluss » est la vue `monat` ;
+// le panneau, lui, ne vivait QUE dans `lohnauto`. La declaration etait donc
+// fausse, et la porte inatteignable pour tout profil que la matrice nomme sans
+// lui donner le Lohn-Monat (mesure S79 : le Teamleiter). Elle devient vraie.
+import MonatsAbschluss from "../modules/abschluss/components/MonatsAbschluss.jsx";
 import { kostenJeKopf } from "../modules/unterkunft/logic.js";
 import { seedeDemoLnKlaerung } from "../modules/ln/klaerung.js";
 // 04.09.2026 — S20 : l'Ist-Zeit d'un mois CLOS ne s'écrit plus en silence ;
@@ -572,11 +600,15 @@ export default function App({account,onSignOut}={}){
       setSession({role:"dispo",drole:start});
       setScreen("dispo");routedRef.current=true;
     }else if(account.role==="mitarbeiter"){
-      if(!data)return; // on retrouve le nom une fois les données chargées
-      const mas=data.stammdaten?.mitarbeiter||[];
-      const m=mas.find(x=>x.id===account.mitarbeiter_id)
-           ||mas.find(x=>x.email&&account.email&&x.email===account.email);
-      if(m){setSession({role:"ma",name:m.name});setScreen("ma");routedRef.current=true;}
+      // 05.09.2026 · S26 — MÊME RÈGLE QUE L'ÉCRAN DE REPLI (`maOhneAkte`,
+      // plus bas) : une seule copie du choix, dans lib/profil-laden.js.
+      // `routedRef` ne se ferme QUE sur une fiche trouvée — le jour où la
+      // Verwaltung rattache une fiche à ce compte, le prochain passage des
+      // données pose la session sans qu'on recharge la page.
+      const ziel=maStartZiel({role:account.role,mitarbeiterId:account.mitarbeiter_id,
+        email:account.email,mitarbeiter:data?(data.stammdaten?.mitarbeiter||[]):null});
+      if(ziel.ziel!=="ma")return; // on retrouve le nom une fois les données chargées
+      setSession({role:"ma",name:ziel.name});setScreen("ma");routedRef.current=true;
     }
   },[account,data]);
 
@@ -1333,6 +1365,40 @@ export default function App({account,onSignOut}={}){
       </div>
       <input ref={fileRef} type="file" accept=".xlsx" style={{display:"none"}} onChange={(e)=>{if(e.target.files[0])loadFile(e.target.files[0]);e.target.value="";}}/>
     </div>);
+  // ============================================================
+  //  04.09.2026 — S26 / S28 : L'HOMME SANS FICHE NE TOURNE PLUS DANS LE VIDE.
+  //
+  //  Mesuré à l'écran (scénarios terrain S26 et S28, deux couloirs de profil
+  //  distincts, jusqu'à 60 s d'attente) : un compte `mitarbeiter` dont le
+  //  `mitarbeiter_id` ne désigne PLUS personne — la fiche a été supprimée, et
+  //  le reset du 04.09 au soir en a retiré — se connecte, la session naît, et
+  //  l'écran reste sur « Lädt … » POUR TOUJOURS. La cause est le routeur
+  //  ci-dessus : il ne pose une session que `if(m)`. Pas de fiche, pas de
+  //  session ; pas de session, le garde suivant rend le sablier — sans fin et
+  //  sans un mot. Un homme doit pouvoir LIRE ce qui ne va pas et RESSORTIR.
+  //  Le repli n'INVENTE aucune identité : ouvrir le plan d'un autre serait
+  //  pire que le sablier. Il nomme le fait, montre l'adresse du compte, et
+  //  rend la porte de sortie.
+  // ============================================================
+  //  05.09.2026, S26 — LA RÈGLE DESCEND D'UN ÉTAGE. Ce test vivait ici seul,
+  //  dans une expression que rien ne peut lire sans DOM, et il redisait mot
+  //  pour mot le `find` du routeur ci-dessus : deux copies d'un même choix,
+  //  qui dérivent au premier changement. `maStartZiel` (lib/profil-laden.js)
+  //  la tient désormais pour les deux surfaces, à côté de ses sœurs n°57 et
+  //  n°165, et sépare les TROIS faits que « Lädt … » confondait : j'attends
+  //  (`warten`), ta fiche n'est pas là (`keine_akte`), ton rôle n'est pas un
+  //  métier (`rolle_unbekannt`).
+  const maOhneAkte=!!account&&!session
+    &&maStartZiel({role:account.role,mitarbeiterId:account.mitarbeiter_id,email:account.email,
+      mitarbeiter:data?(data.stammdaten?.mitarbeiter||[]):null}).ziel==="keine_akte";
+  if(maOhneAkte)
+    return(<div className="app-bg"><style>{css}</style>{demoBanner}
+      <div style={{minHeight:"100svh",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:14,padding:24,textAlign:"center",fontFamily: "var(--jf)"}}>
+        <div style={{fontWeight:900,fontSize:"var(--fs-3xl)"}}>{tt("Kein Mitarbeiter-Datensatz")}</div>
+        <div style={{color:"#7E8B9C",maxWidth:340,fontSize:"var(--fs-lg)",lineHeight:1.5}}>{tt("Dieses Konto ist mit keinem Mitarbeiter verknüpft. Bitte wende dich an die Disposition.")}</div>
+        {account.email&&<div className="hint" style={{fontSize:"var(--fs-sm)"}}>{account.email}</div>}
+        {onSignOut&&<button className="linkbtn" onClick={onSignOut}>{tt("Abmelden")}</button>}
+      </div></div>);
   // Auto-connexion en cours (données présentes, session en attribution).
   // Exception : la page de CHOIX DU PROFIL (multi-profils) s'affiche sans session.
   if(account&&!session&&screen!=="profilwahl")
@@ -1347,6 +1413,8 @@ export default function App({account,onSignOut}={}){
         Elle remplace les fenêtres système — invisibles en WebView native,
         incapables de dire ce qu'on perd, et validées d'un geste distrait. */}
     <FrageHost/>
+    {/* S88 : la version neuve s'annonce et ATTEND le mot de la personne. */}
+    <NeueVersionBanner/>
     {demoOn&&<div className="demo-bar no-print">
       <span className="demo-badge">{tt("🎭 Demo")}</span>
       {/* 03.09.2026 (14 h) — LE DERNIER REPLI « master » DE App.jsx S'EN VA.
@@ -2345,7 +2413,10 @@ function Dispo(props){
           <button className="btn-prim" style={{width:"auto"}} onClick={()=>go("plan")}>➕ {tt("Woche anlegen")}</button>
           <button className="btn-ghost" onClick={props.onImport}>{tt("Excel importieren (optional)")}</button></div>}
         {view==="cockpit"&&<Cockpit {...props} goto={(v,i)=>{if(i!=null)setWi(i);go(v);}}/>}
-        {view==="monat"&&<MonatView {...props}/>}
+        {/* 05.09.2026, S79 : `goto` — le panneau de l'Abschluss renvoie vers
+            l'écran où un point ouvert se traite ; sans lui les chiffres du
+            panneau ne mènent nulle part (même contrat qu'au Cockpit). */}
+        {view==="monat"&&<MonatView {...props} goto={go}/>}
         {view==="plan"&&<PlanEdit {...props} week={week} planZiel={planZiel}/>}
         {view==="quartal"&&<QuartalView data={data} openWeek={(i)=>{setWi(i);go("plan");}}
           anlegen={props.addWeek?(mon)=>{props.addWeek(mon);go("plan");}:null}/>}
@@ -2376,10 +2447,21 @@ function Dispo(props){
             La clé de fil est celle du Mitarbeiter (`baustelleKonvId`) — sinon
             la Disposition parlerait toute seule dans un fil parallèle, en
             croyant avoir répondu. Le droit est tenu deux fois : par le
-            composant et par la porte. ============================================================ */}
+            composant et par la porte.
+            05.09.2026, S61 — `me={null}` : le bureau écrivait SANS NOM. Le
+            composant envoie `vonName: michName || drole`, donc c'était le SLUG
+            DU RÔLE (« einsatzleiter ») qui signait la bulle, alors que l'écran
+            promet « dein Name steht an der Nachricht » — et la cloche du
+            chantier disait « einsatzleiter: … » : l'homme apprenait qu'une
+            CHAISE lui avait parlé, pas qui. Sans lecteur non plus :
+            `chatBilanz(store,null)` compte TOUT comme non lu, pastille rouge
+            perpétuelle sur chaque fil, y compris sur ses propres messages.
+            `dispoIch` (modules/chat/logic.js) rend l'identité de l'accès
+            connecté — clé `dpAvatarId`, nom du profil, jamais un libellé de
+            rôle. ============================================================ */}
         {view==="msgs"&&<DispoChatFaeden data={data} week={week} drole={drole}
           schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
-          me={null} tt={tt} toast={props.toast}
+          me={dispoIch(props.account?.email,props.dispoProfiles)} tt={tt} toast={props.toast}
           fokusKonvId={chatZiel} onFokusVerbraucht={()=>setChatZiel(null)}/>}
         {view==="msgs"&&<MsgsView {...props} topics={topics}/>}
         {view==="antr"&&<>
@@ -4126,7 +4208,19 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         const a=await frage({titel:tt("Grund für diesen Status?"),
           text:`${(week.blocks[bi]&&(week.blocks[bi].titles[d]||week.blocks[bi].titles.find(Boolean)))||"—"} · ${statusLabel(neuStatus)||neuStatus}`,
           details:tt("Der Grund kommt in den Verlauf und in die Benachrichtigung."),
-          gefahr:false,eingabe:{label:"Grund (optional)",mehrzeilig:true},okLabel:tt("Speichern")});
+          // 05.09.2026 — S29 : « Le Grund est Pflicht ». Le scénario terrain
+          // range « le storno écrit sans Grund » parmi ses signatures d'échec,
+          // et ce motif ne sert pas qu'au Verlauf : la cascade
+          // `schichtStorniert` (quelques lignes plus bas) le fait voyager
+          // jusqu'au TEXTE DE LA CLOCHE que reçoit le Mitarbeiter dont la
+          // demande tombe en `entfallen`. Un « (optional) » y laissait une
+          // chute muette — le défaut n°221, déplacé d'un cran. La maison a
+          // déjà ce mot pour le même geste ailleurs (« Ja, stornieren ») :
+          // même étiquette, même Pflicht.
+          // L'ORDRE, LUI, NE CHANGE PAS : la saisie est écrite AVANT la
+          // question (doctrine du 06.08, dix lignes plus haut). Le champ ne se
+          // valide plus à vide ; un abandon de la boîte ne mange pas le statut.
+          gefahr:false,eingabe:{label:tt("Grund (Pflicht)"),pflicht:true,mehrzeilig:true},okLabel:tt("Speichern")});
         grund=(a&&a.ok&&a.text.trim())||null;
       }catch{grund=null;}
     }
@@ -6241,7 +6335,7 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
 // plus le plan complet ici. L'ancien WeekMini (plan entier) est supprimé.
 
 // ---------- MONAT & STATISTIK (mit Quartal-Modus) ----------
-function MonatView({data,ist}){
+function MonatView({data,ist,drole,toast,goto}){
   const sd=data.stammdaten;
   const all=useMemo(()=>allEinsaetze(data).map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date&&e.wirk.zaehlt),[data]);
   // n°188 — meme motif qu au Lohn-Monat : la barre des mois se construit sur
@@ -6336,6 +6430,33 @@ function MonatView({data,ist}){
           {!Object.keys(agg.status).length&&<Empty>{tt("Keine Status gesetzt.")}</Empty>}</Sec>
       </div>
     </div>
+    {/* ============================================================
+        05.09.2026, S79 — L'ÉTAT DU MOIS, ET LA PORTE POUR LE ROUVRIR.
+
+        MESURÉ À L'ÉCRAN (S79, 04.09) : « le rôle Teamleiter n'a AUCUNE entrée
+        de menu portant Lohn-Monat/Monatsabschluss », alors que `abschluss` est
+        un domaine RÉGLABLE (SCHREIB_BEREICHE, §14.2) que la Geschäftsführung
+        peut lui donner. Le droit d'écrire était dynamique, la visibilité de
+        l'écran statique : la porte n'existait pour personne hors des trois
+        profils du standard, et le scénario S79 — Jörg rouvre 09/2026 — était
+        injouable. Le banc de la matrice le déclarait pourtant déjà ainsi
+        (`TUER.abschluss = ["monat"]`) : la déclaration était fausse.
+
+        POURQUOI ICI. `monat` est dans STATS_BASE — les quatorze profils l'ont.
+        L'écran ne montre RIEN de plus à qui n'a pas le droit : le panneau ne
+        rend ses boutons que sous `rechteDienst.darf("abschluss", …)`, et
+        l'état d'un mois (offen / geschlossen, qui a fermé) est déjà un fait de
+        bureau — « la réouverture est un fait de bureau », S79.
+
+        `nurZustand` : la CLÔTURE ne se prend pas ici. Elle photographie le
+        salaire, et le salaire se calcule au Lohn-Monat ; on n'offre pas un
+        bouton qui figerait une photo vide. État, photo déjà prise, et la porte
+        de réouverture avec son motif obligatoire — rien de plus.
+        Onglet « Gesamt » : aucun mois n'est affiché, donc aucun mois à clore.
+        ============================================================ */}
+    {mode==="monat"&&<MonatsAbschluss monat={mk} monatLabel={monthLabel(mk)} pruefung={null}
+      lohnRes={null} drole={drole} toast={toast} goto={goto} nurZustand
+      schreibRechte={(sd&&sd.schreibrechte)||null}/>}
   </div>);
 }
 
@@ -6986,6 +7107,20 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole}){
     laeute(neue.map(m=>mitteilungNotif(m.maId,{msgId:m.id,text:t,von:m.von,thema:TOPICS[topic]||""})));
     setTxt("");toast(`Broadcast an ${mas.length} Mitarbeiter gesendet`);};
   const allTopics=allowed.length===Object.keys(TOPICS).length;
+  // ============================================================
+  //  05.09.2026, scénario terrain S72 — LE BRETT NE SE DÉCIDE PLUS PAR
+  //  `allTopics`. Mesuré à l'écran : sous Einsatzleitung, la section SCHWARZES
+  //  BRETT se monte, et ni le champ « Titel » ni le bouton « Veröffentlichen »
+  //  n'y paraissent — parce que `darfVerwalten` valait `allTopics`, c'est-à-dire
+  //  « ce profil lit-il les SIX fils de messagerie, dont celui de la PAIE ? ».
+  //  Deux questions sans rapport, une seule réponse. Le droit de publier au
+  //  Brett est désormais un domaine de la matrice (`SCHREIB_BEREICHE.anschlaege`,
+  //  roles.js) : lisible dans le tableau des Schreibrechte, réglable par la
+  //  Geschäftsführung, et relu à l'identique par la porte du module.
+  //  `allTopics` garde sa seule vraie charge : le bandeau des sujets et le
+  //  bouton « 📢 An ALLE » (une diffusion dans les fils, pas un Aushang).
+  // ============================================================
+  const brettRechte=(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null;
   const dayKey=(ts)=>new Date(ts).toLocaleDateString(activeLocale(),{weekday:"long",day:"2-digit",month:"2-digit"});
   let lastDay="";
   return(<div>
@@ -7019,8 +7154,11 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole}){
         lecture. Repli sur le rôle uniquement hors session. */}
     <SchwarzesBrett leser={(()=>{const a=verlaufAkteur();const n=(a&&a.name)||"";
       return {istDispo:true,drole,id:n?("d:"+slug(n)):("drole:"+drole),
-        name:n||DROLE_LABEL[drole]||"Disposition"};})()}
-      darfVerwalten={allTopics} gesamtMitarbeiter={data.stammdaten.mitarbeiter.length} toast={toast}
+        name:n||DROLE_LABEL[drole]||"Disposition",
+        // S72 : les surcharges voyagent avec le lecteur — la porte du module
+        // pose la MÊME question que cette ligne, avec les mêmes réglages.
+        schreibRechte:brettRechte};})()}
+      darfVerwalten={darfSchreiben("anschlaege",drole,brettRechte)} gesamtMitarbeiter={data.stammdaten.mitarbeiter.length} toast={toast}
       empfaengerQuellen={{mitarbeiter:data.stammdaten.mitarbeiter,
         droles:["master",...DROLE_ORDER],istSakra:(m)=>isSakraFn(m&&m.funktion)}}/>
     {/* n°51 : un profil sans aucun sujet ne reçoit pas une liste vide en
@@ -9156,9 +9294,20 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
             identifie la ligne (React, `open`, `abM`). */}
         <tbody>{Object.entries(rows).filter(([,v])=>passtMa(v.nom)).sort((a,b)=>a[1].nom.localeCompare(b[1].nom)).map(([n,v])=>{
           const id=maByName(sd,n)?.id||n;
+          // 04.09.2026, scénario S34 — LA LIGNE ORPHELINE DIT DEPUIS QUAND.
+          // Elle survit à l'Austritt (elle vient des Einsätze) et c'est juste :
+          // l'homme a bel et bien travaillé ces jours-là. Mais elle s'affichait
+          // comme celle d'un homme encore en poste — le taux se rehausse, la
+          // fiche s'ouvre, rien ne dit que le contrat est fini. Le marqueur est
+          // DISCRET (une puce, pas une alarme) : la ligne se lit, s'exporte et
+          // se paie une dernière fois.
+          const ausDatum=austrittsDatum(sd,v.nom);
           return(<React.Fragment key={n}>
           <tr className="lm-row" onClick={()=>setOpen({...open,[n]:!open[n]})}>
             <td className="b">{v.nom}{v.noRate>0&&<span className="wchip amber" style={{marginLeft:8}}>{v.noRate}{tt("× ohne Satz")}</span>}
+              {ausDatum&&<span className="wchip" style={{marginLeft:6}}
+                title={tt("Der Vertrag ist beendet: die Zeile wird gelesen, exportiert und ein letztes Mal bezahlt — der Stundensatz wird nicht mehr geändert.")}>
+                {tt("ausgeschieden")} {berlinDatum(ausDatum)}</span>}
               {/* n°224 : l'argent des absences payées est nommé — il explique
                   l'écart entre Grundlohn et Brutto de la même ligne. */}
               {v.katBetrag>0&&<span className="wchip" style={{marginLeft:6}}>{tt("Abw. bez.")} {euro(v.katBetrag)}</span>}</td>
@@ -10081,16 +10230,24 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
       gefahr:true,okLabel:tt("Ja, entfernen")}))return;
     await sSet("foto:"+dpAvatarId(em),null);delete FOTO[dpAvatarId(em)];setBump(b=>b+1);toast&&toast(tt("Profilfoto entfernt"));};
   const[konten,setKonten]=useState(null);   // liste des comptes ; null = pas encore chargé
+  // S32 — le TROISIÈME état, celui qui manquait : `[]` disait « il n'y en a
+  // aucun » aussi bien après un 200 vide qu'après un 401. Ici vit le fait
+  // « la liste n'a PAS pu être lue », avec sa phrase (lib/kontenFehler.js).
+  const[kontenFehler,setKontenFehler]=useState("");
   const[busyK,setBusyK]=useState("");
   const[nrEmail,setNrEmail]=useState("");const[nrRole,setNrRole]=useState("einsatzleiter");
   const callAdmin=async(body)=>{
     if(demoOn)return demoAdmin(body,sd);
     const{data:d,error}=await supabase.functions.invoke("admin-accounts",{body});
-    if(error){let msg=error.message||"Serverfehler";
-      try{const b=await error.context.json();if(b&&b.error)msg=b.error;}catch{}
-      throw new Error(msg);}
+    // S32 (04.09.2026, scenarios terrain) — LE STATUT ETAIT JETE ICI, exactement
+    // comme au n°339. Le corps seul ne separe pas « je ne sais pas qui tu es »
+    // (401) de « je sais, et non » (403) : lib/kontenFehler.js lit les deux, et
+    // l'erreur levee porte desormais son `status` et le mot brut du serveur.
+    if(error)throw await adminAntwortFehler(error);
     if(d&&d.error)throw new Error(d.error);return d;};
-  const loadKonten=async()=>{try{const d=await callAdmin({action:"list"});setKonten(d.profiles||[]);}catch(e){setKonten([]);toast&&toast(e.message,"warn");}};
+  // S32 — « échec ≠ absence » (même famille que les n°57 / n°165 / n°339).
+  const loadKonten=async()=>{try{const d=await callAdmin({action:"list"});setKonten(d.profiles||[]);setKontenFehler("");}
+    catch(e){setKonten([]);setKontenFehler((e&&e.message)||tt("Dieser Bereich konnte nicht geladen werden."));toast&&toast(e.message,"warn");}};
   useEffect(()=>{if(isAdmin)loadKonten(); },[]);
   const roleKonten=(konten||[]).filter(p=>p.role==="disposition");
   const mine=(p)=>!!(account?.email&&p.email&&p.email.toLowerCase()===account.email.toLowerCase());
@@ -10327,7 +10484,11 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
               {!mine(p)&&<button className="linkbtn" disabled={busyK===p.id} onClick={()=>toggleActive(p)} style={{marginLeft:10}}>{p.aktiv===false?tt("Aktivieren"):tt("Deaktivieren")}</button>}
               {!mine(p)&&<button className="linkbtn del" style={{color:C.red,marginLeft:10}} disabled={busyK===p.id} onClick={()=>deleteAcc(p)}>{tt("Löschen")}</button>}
             </td></tr>)):
-            <tr><td colSpan={4} className="hint">{tt("Noch keine Rollen-Zugänge.")}</td></tr>}</tbody></table></div>}
+            /* S32 — LA PHRASE QUI MENTAIT. Après un refus de la porte des
+               comptes (401 mesuré à l'écran le 04.09), la liste était vidée et
+               cette ligne AFFIRMAIT qu'aucun accès Disposition n'existe. Une
+               liste non lue n'est pas une liste vide. */
+            <tr><td colSpan={4} className="hint">{kontenFehler||tt("Noch keine Rollen-Zugänge.")}</td></tr>}</tbody></table></div>}
       {/* 03.09.2026 — WILFRID TRANCHE (Q20). L'ANCIENNE PHRASE disait
           « … sieht die neue Rolle beim nächsten Öffnen der App. » : elle
           était EXACTE tant que `routedRef` figeait `session.drole` pour la
@@ -10478,6 +10639,28 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
   // Seuls Administrator, GF et Teamleiter changent les règles d'exploitation
   // (Wortlaut) : une bascule ici bloque ou débloque toute la planification.
   const darfRegelnAendern=DARF_RECHTE_AENDERN.includes(drole);
+  // S35 (04.09.2026) — LA SPERRREGEL A SON PROPRE DROIT, LU À LA PORTE.
+  // Il ajoute la Verwaltung au cercle (c'est son métier, et le scénario
+  // l'envoie basculer le régime) sans toucher au droit de régler la matrice.
+  const darfDokRegel=darfDokumentRegel(drole);
+  // La bascule est une DÉCISION : elle peut rendre tout un effectif non
+  // planifiable en un clic. Question d'abord, porte ensuite — la porte garde
+  // le droit, prévient les nouveaux bloqués et écrit au Verlauf.
+  const dokRegelWechseln=async(r)=>{
+    if(dokumentRegel(sd)===r)return;
+    if(!await frage({titel:tt("Sperrregel für die Planung ändern?"),gefahr:r==="auch_fehlend",
+      text:tt(dokumentRegelLabel(r)),
+      details:r==="auch_fehlend"
+        ?tt("Streng: ohne hinterlegten Nachweis keine Planung. Sperrt sofort alle Mitarbeiter mit unvollständiger Akte.")
+        :tt("Standard: eine unvollständige Akte hält den Betrieb nicht an; nur ein abgelaufener Nachweis sperrt."),
+      okLabel:tt("Regel ändern")}))return;
+    try{
+      const res=await dokumentRegelSetzen(r,{drole,stammdaten:sd,
+        schreiben:async(sdNeu)=>{setStammdaten(sdNeu);return true;}});
+      if(res.neuGesperrt.length)
+        toast(`${res.neuGesperrt.length} ${tt("Mitarbeiter neu gesperrt")}`,"warn");
+    }catch(e){toast(tt(e&&e.message)||tt("Nicht möglich"),"err");}
+  };
   // ------------------------------------------------------------
   //  03.09.2026, agents (banc rollen-schreibrechte-ohne-schirm, A4 · ①③) —
   //  LA CLAUSE DU WORTLAUT N'AVAIT PAS DE MÉCANISME.
@@ -10522,7 +10705,39 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
       notificationsRepository.sende({an:"dispo:"+ziel,typ:"recht_geaendert",prioritaet:"wichtig",
         id:`recht-geaendert:${bereich}`,titel:tt("Schreibrecht geändert"),
         text:`${feld} — ${vorher||tt("(keine)")} → ${nachher||tt("(keine)")} · ${wer}`,
-        ziel:{view:"stamm"}}).catch(e=>console.warn("[stamm] Recht-Notif",e));});};
+        ziel:{view:"stamm"}}).catch(e=>console.warn("[stamm] Recht-Notif",e));});
+    // ============================================================
+    //  04.09.2026 — S31 · CELUI À QUI ON RETIRE LE DROIT NE L'APPRENAIT
+    //  QU'EN BUTANT DESSUS.
+    //
+    //  MESURÉ (S31, ligne « Notifications » de son tableau d'impact : « le
+    //  profil touché est prévenu, pas laissé dans le noir »). La cloche
+    //  ci-dessus part à `master` et `chefin` — ceux qui RÉPONDENT de la
+    //  maison. Le profil dont le droit vient d'être retiré, lui, ne recevait
+    //  RIEN : sa session reste ouverte (elle ne doit surtout pas se fermer),
+    //  son menu reste entier, et il découvrait le retrait au moment où
+    //  « Speichern » refuse — un brouillon en cours dans les mains. C'est
+    //  exactement l'écran que S31 joue à 14 h 03.
+    //
+    //  CE QUI PART ICI. Une cloche par profil TOUCHÉ, dans les DEUX sens :
+    //  annoncer « entzogen » à quelqu'un qui vient de RECEVOIR le droit
+    //  serait faux (la leçon de `rechtEntzogenNotif`, Q21). `master` et
+    //  `chefin` en sont exclus : ils ont déjà la leur, et deux cloches sur
+    //  un seul fait finissent par diverger (n°268/269). `id` déterministe
+    //  par domaine ET par profil : dix clics sur la même matrice ne font
+    //  pas dix cloches, seulement la dernière vérité. Aucun `typ` neuf,
+    //  aucun code d'action neuf — la trace reste `schreibrechte_geaendert`.
+    // ============================================================
+    const alsListe=(s)=>String(s||"").split(",").map(x=>x.trim()).filter(Boolean);
+    const vorRollen=alsListe(vorher),nachRollen=alsListe(nachher);
+    const beruehrt=[...vorRollen.filter(r=>!nachRollen.includes(r)).map(r=>({rolle:r,dazu:false})),
+      ...nachRollen.filter(r=>!vorRollen.includes(r)).map(r=>({rolle:r,dazu:true}))];
+    beruehrt.filter(b=>b.rolle!=="master"&&b.rolle!=="chefin").forEach(({rolle,dazu})=>{
+      notificationsRepository.sende({an:"dispo:"+rolle,typ:"recht_geaendert",prioritaet:"kritisch",
+        id:`recht-geaendert:${bereich}:${rolle}`,
+        titel:dazu?tt("Schreibrecht erhalten"):tt("Schreibrecht entzogen"),
+        text:`${feld} — ${dazu?tt("Du darfst hier jetzt schreiben."):tt("Du darfst hier nicht mehr schreiben.")} · ${wer}`,
+        ziel:{view:"konto"}}).catch(e=>console.warn("[stamm] Recht-Notif (betroffen)",e));});};
   const rechteSetzen=(bereich,liste)=>{
     const fehler=schreibRechteFehler(bereich,liste);
     // 03.09.2026 (soir) · K-1729 — le motif partait BRUT à l'écran : en fr,
@@ -10626,6 +10841,13 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
       logEreignis({domaene:"stammdaten",aktion:"mitarbeiter_entfernt",ref:(m&&m.id)||"",
         vorher:(m&&m.name)||null,nachher:null,
         details:{id:(m&&m.id)||"",name:(m&&m.name)||"",
+          // 04.09.2026, S34 — LE JOUR DU DÉPART EST DANS LA TRACE, pas
+          // seulement dans l'horodatage de la ligne : c'est ce jour-là que le
+          // Lohn-Monat porte désormais sous le nom de l'homme, et un journal
+          // doit dire la MÊME date que l'écran. `mitarbeiterEntfernen` inscrit
+          // ce même jour au registre `sd.austritte` (son repli quand aucune
+          // date ne lui est donnée).
+          austritt:heuteIso(),
           stundenlohn:(m&&m.id&&sd.loehne&&sd.loehne[m.id])?sd.loehne[m.id].std??null:null}}).catch(()=>{});
       // n°430 : ses Dokumente partent avec lui — archivés (deletedAt) et tracés,
       // jamais orphelins (l'alarme redescend, le Dokumenttyp redevient supprimable).
@@ -10646,15 +10868,23 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
   // ---- Gestion des comptes (Master/Chefin) via l'Edge Function "admin-accounts" ----
   const isAdmin=istAdmin(drole);
   const[konten,setKonten]=useState(null);   // liste des comptes ; null = pas encore chargé
+  // S32 — le TROISIÈME état, celui qui manquait : `[]` disait « il n'y en a
+  // aucun » aussi bien après un 200 vide qu'après un 401. Ici vit le fait
+  // « la liste n'a PAS pu être lue », avec sa phrase (lib/kontenFehler.js).
+  const[kontenFehler,setKontenFehler]=useState("");
   const[busyK,setBusyK]=useState("");        // action en cours
   const callAdmin=async(body)=>{
     if(demoOn)return demoAdmin(body,sd);
     const{data:d,error}=await supabase.functions.invoke("admin-accounts",{body});
-    if(error){let msg=error.message||"Serverfehler";
-      try{const b=await error.context.json();if(b&&b.error)msg=b.error;}catch{}
-      throw new Error(msg);}
+    // S32 (04.09.2026, scenarios terrain) — LE STATUT ETAIT JETE ICI, exactement
+    // comme au n°339. Le corps seul ne separe pas « je ne sais pas qui tu es »
+    // (401) de « je sais, et non » (403) : lib/kontenFehler.js lit les deux, et
+    // l'erreur levee porte desormais son `status` et le mot brut du serveur.
+    if(error)throw await adminAntwortFehler(error);
     if(d&&d.error)throw new Error(d.error);return d;};
-  const loadKonten=async()=>{try{const d=await callAdmin({action:"list"});setKonten(d.profiles||[]);}catch(e){setKonten([]);toast&&toast(e.message,"warn");}};
+  // S32 — « échec ≠ absence » (même famille que les n°57 / n°165 / n°339).
+  const loadKonten=async()=>{try{const d=await callAdmin({action:"list"});setKonten(d.profiles||[]);setKontenFehler("");}
+    catch(e){setKonten([]);setKontenFehler((e&&e.message)||tt("Dieser Bereich konnte nicht geladen werden."));toast&&toast(e.message,"warn");}};
   useEffect(()=>{if(isAdmin)loadKonten(); },[]);
   const accOf=(m)=>(konten||[]).find(p=>p.mitarbeiter_id===m.id||(p.email&&m.email&&p.email.toLowerCase()===(m.email||"").toLowerCase()));
   const inviteMA=async(m)=>{if(!m.email)return toast&&toast("Zuerst E-Mail eintragen","warn");
@@ -10777,12 +11007,21 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
         rapport au document .. dans les reglages ». Le régime strict bloque
         d'un coup tout dossier incomplet — c'est pourquoi il se choisit
         sciemment ici, et n'est jamais activé par défaut. */}
-    {darfRegelnAendern&&<Sec n="📋" t="NACHWEISE — SPERRREGEL FÜR DIE PLANUNG"
+    {/* S35 (04.09.2026) — LE RÉGLAGE A SA PROPRE PORTE, ET ELLE DIT NON.
+        Il était caché derrière `darfRegelnAendern` (le droit de régler la
+        MATRICE DES DROITS), emprunté faute de garde à lui : la Verwaltung,
+        dont c'est le métier, ne le voyait donc pas. Le droit s'appelle
+        désormais `darfDokumentRegel`, et l'écran comme la porte le lisent au
+        même endroit (`verwaltung/repository.js`). La bascule passe par
+        `dokumentRegelSetzen` : question d'abord (elle peut bloquer tout un
+        effectif), puis droit, écriture, cloches aux nouveaux bloqués, et une
+        ligne au Verlauf — que le réglage n'a jamais laissée jusqu'ici. */}
+    {darfDokRegel&&<Sec n="📋" t="NACHWEISE — SPERRREGEL FÜR DIE PLANUNG"
       sub="Wann darf jemand NICHT eingeplant werden? Nur bei abgelaufenem Nachweis (Standard), oder auch, wenn ein geforderter Nachweis gar nicht vorliegt.">
       {DOKUMENT_REGELN.map(r=>(
         <label key={r} className="lbl" style={{display:"flex",gap:8,alignItems:"flex-start",marginBottom:6}}>
           <input type="radio" name="dokregel" checked={dokumentRegel(sd)===r}
-            onChange={()=>setStammdaten({...sd,dokumentRegel:r})}/>
+            onChange={()=>dokRegelWechseln(r)}/>
           <span><b>{tt(dokumentRegelLabel(r))}</b><br/>
             <span className="fns">{r==="auch_fehlend"
               ? tt("Streng: ohne hinterlegten Nachweis keine Planung. Sperrt sofort alle Mitarbeiter mit unvollständiger Akte.")
@@ -10850,7 +11089,12 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
           <td data-lbl={tt("Urlaub/J.")}><input className="inp cell w-menge" type="number" min="0" value={m.urlaubTage??""} placeholder={String(sd.urlaubTage||25)} title={tt("Urlaubsanspruch pro Jahr (leer = Standard)")} onChange={e=>upd(i,"urlaubTage",e.target.value===""?"":+e.target.value)}/></td>
           {isAdmin&&<td data-lbl={tt("Konto")}>{(()=>{const a=accOf(m);
             if(a)return(<span className="konto-st">{a.aktiv===false?"⛔":a.confirmed?tt("✓ Aktiv"):tt("⏳ Eingel.")}<button className="linkbtn" disabled={busyK===m.email} onClick={()=>resetPw(a)}>Reset</button><button className="linkbtn del" style={{color:C.red}} disabled={busyK===a.email} onClick={()=>deleteAcc(a)}>{tt("Löschen")}</button></span>);
-            return(<button className="btn-ghost sm" disabled={!m.email||busyK===m.id} onClick={()=>inviteMA(m)}>{busyK===m.id?"…":tt("Einladen")}</button>);})()}</td>}
+            // S32 — LE MENSONGE MENAIT A UN ACTE. Liste des comptes non lue
+            // (401 mesuré le 04.09) → `accOf` ne trouve personne → l'écran
+            // proposait « Einladen » sur CHAQUE ligne, y compris pour des gens
+            // qui ont déjà un accès. Tant qu'on ne sait pas, on ne propose
+            // pas : le bouton reste en place, il est seulement inerte.
+            return(<button className="btn-ghost sm" title={kontenFehler||undefined} disabled={!m.email||busyK===m.id||!!kontenFehler} onClick={()=>inviteMA(m)}>{busyK===m.id?"…":tt("Einladen")}</button>);})()}</td>}
           <td><button className="edp-del" onClick={()=>del(i)}>{tt("×")}</button></td></tr>))}</tbody></table></div>
       <button className="btn-addp" style={{marginTop:10}} onClick={add}>{tt("+ Mitarbeiter")}</button>
       {isAdmin&&<div className="hint" style={{marginTop:8}}>{tt("„Einladen“ sendet eine E-Mail; die Person legt selbst ihr Passwort fest. Ein Mitarbeiter-Konto ist strikt an diesen Namen gebunden.")}</div>}</Sec>

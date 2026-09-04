@@ -1,0 +1,58 @@
+{
+  "nr": "S06",
+  "titre": "Der Leistungsnachweis, den der Kunde zurueckschickt",
+  "verdikt": "SANS_MESURE",
+  "motif": "Le sol prealable de S01-S05 (troupe P-KETTE-*, chantier BS-KETTE-NORD, semaine KW37 avec Ist-Zeiten confirmees dont le jeudi 9,67 h) est ABSENT de la base d'exploitation au moment du lauf. Ce sol appartient a un autre lot (S01-S05) et le document le chaine explicitement (« Sol : ... Rendu en S07 »). Sans lui, aucune des valeurs du tableau d'impact (45,67 h semaine, LN offen->geprueft->abgelehnt->geprueft, Nachtrag 41,54 EUR sur AU-2026-0912) n'est verifiable a l'ecran — les creer moi-meme aurait exige de rejouer integralement S01-S04 hors de mon lot, avec le risque de laisser une base d'exploitation reelle a moitie semee sans pouvoir la rendre proprement dans le temps imparti. Verifie en revanche, et positivement : tous les ecrans nommes par le scenario existent et repondent.",
+  "sonde": "scripts/v10/schirm/proben/s06-recon3-sol-frais.schirm.mjs, s06-recon6-ecrans-cibles.schirm.mjs, s06-recon7-mots-cles.schirm.mjs (lecture seule, aucune ecriture)",
+  "akte": [
+    {
+      "akt": "Administrator navigue VERWALTUNG > Stammdaten pour verifier la presence de la troupe P-KETTE-*",
+      "bildschirm": "Datencenter/Stammdaten",
+      "bildschirm_erreicht": true,
+      "knopf": "n/a (lecture)",
+      "gelesen": "Stammdaten dump : seuls les 66 Mitarbeiter reels apparaissent (AP Alain Pierre Nguemnang ... D Danel) ; aucun de Ali Demir / Marek Nowak / Ionut Rusu / Hasan Yilmaz / Elena Marin / Piotr Kowal / Sabine Klar",
+      "verdikt": "ecran atteint, sol absent"
+    },
+    {
+      "akt": "Administrator navigue PLANUNG > Wochenplan, KW37",
+      "bildschirm": "Wochenplan",
+      "bildschirm_erreicht": true,
+      "knopf": "n/a (lecture)",
+      "gelesen": "\"Noch keine Baustelle — oben „+ Baustelle\".\" — aucune trace de BS-KETTE-NORD ni de Gleis 4 ni de Hannover-Linden",
+      "verdikt": "ecran atteint, sol absent"
+    },
+    {
+      "akt": "Administrator navigue PLANUNG > Leistungsnachweise",
+      "bildschirm": "Leistungsnachweise",
+      "bildschirm_erreicht": true,
+      "knopf": "Fehlende anmahnen / Klassisch / Nach Tag / Präsenz / Rechnungen / Tankbelege / Verlauf — tous presents",
+      "gelesen": "\"0 OHNE LN · 0 OHNE RE · 0 ZU PRÜFEN · 0/0 KOMPLETT (LN & RE)\" — 0 Baustellenbox pour KW37, aucun LN a mesurer",
+      "verdikt": "ecran atteint, ecran fonctionnel, sol absent"
+    },
+    {
+      "akt": "Administrator navigue KOORDINATION > Koordination",
+      "bildschirm": "Koordination",
+      "bildschirm_erreicht": true,
+      "knopf": "n/a (lecture)",
+      "gelesen": "navigation reussie (aktiv=Koordination)",
+      "verdikt": "ecran atteint"
+    },
+    {
+      "akt": "Administrator navigue PROJEKTMANAGEMENT > Projekte & Nachträge",
+      "bildschirm": "Projekte & Nachträge",
+      "bildschirm_erreicht": true,
+      "knopf": "n/a (lecture)",
+      "gelesen": "navigation reussie (aktiv=Projekte & Nachträge)",
+      "verdikt": "ecran atteint"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Sol prealable de S01-S05 : troupe P-KETTE-*, chantier BS-KETTE-NORD KW37, Ist-Zeiten confirmees (jeudi 9,67 h)",
+      "wo": "Datencenter/Stammdaten, Wochenplan KW37",
+      "erwartet": "7 Mitarbeiter P-KETTE-*, Baustelle BS-KETTE-NORD avec 5 Schichten KW37 confirmees",
+      "gelesen": "0 Mitarbeiter P-KETTE-*, 0 Baustelle BS-KETTE-* — base vide de tout semis de campagne",
+      "ecran_manquant": false
+    }
+  ]
+}

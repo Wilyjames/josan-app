@@ -127,13 +127,30 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
   const [bearb, setBearb] = useState(null);   // { id, titel, text, zielgruppe, gueltigBis, grund }
   const bearbeitenStarten = (a) => setBearb({ id: a.id, titel: a.titel || "", text: a.text || "",
     zielgruppe: Array.isArray(a.zielgruppe) ? (a.zielgruppe[0] || "alle") : (a.zielgruppe || "alle"),
-    gueltigBis: a.gueltigBis || "", grund: "" });
+    gueltigBis: a.gueltigBis || "", grund: "",
+    // S72 — « Hanna y ajoute le plan des lits » : l'annexe se joint après coup.
+    dateiName: a.dateiName || "", dateiId: a.dateiId || null });
+  //  05.09.2026, S72 — joindre une pièce à un avis DÉJÀ publié. Même chemin
+  //  que la création (`prepFile` → `saveFile`), même bouton, même mot.
+  const bearbDateiRef = useRef(null);
+  const bearbDateiWaehlen = async (ev) => {
+    const f = ev.target.files && ev.target.files[0];
+    ev.target.value = "";
+    if (!f || !bearb) return;
+    try {
+      const pf = await prepFile(f, 1600);
+      const fid = uid();
+      await saveFile(fid, pf);
+      setBearb((b) => (b ? { ...b, dateiId: fid, dateiName: pf.name } : b));
+    } catch (e) { toast && toast(e.message, "err"); }
+  };
   const bearbeitenSpeichern = async () => {
     if (!bearb || !bearb.grund.trim()) { toast && toast(tt("Grund ist Pflicht"), "warn"); return; }
     try {
       await an.aendern(bearb.id,
         { titel: bearb.titel, text: bearb.text, zielgruppe: bearb.zielgruppe,
-          gueltigBis: bearb.gueltigBis || null },
+          gueltigBis: bearb.gueltigBis || null,
+          dateiName: bearb.dateiName || null, dateiId: bearb.dateiId || null },
         bearb.grund);
       setBearb(null);
       toast && toast("✎ " + tt("Anschlag geändert — Unterschriften bleiben"));
@@ -238,7 +255,18 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                     {a.geaendertAm && (
                       <div className="fns an-geaendert">✎ {tt("Geändert am")} {revDatum(String(a.geaendertAm).slice(0, 10))}
                         {a.geaendertVon ? " · " + a.geaendertVon : ""}
-                        {a.geaendertGrund ? " · " + a.geaendertGrund : ""}</div>
+                        {a.geaendertGrund ? " · " + a.geaendertGrund : ""}
+                        {/* ============================================================
+                            05.09.2026, S72 — « GEÄNDERT AM … — BITTE ERNEUT LESEN ».
+                            Le FOND a bougé : les signatures d'AVANT ne portent plus sur
+                            ce texte. Elles restent (elles datent un fait, doctrine du
+                            02.09) et sortent du RATIO — qui retombe donc de « 1/6 » à
+                            « 0/6 » à l'instant de la correction, comme S72 l'exige.
+                            On dit COMBIEN sortent : un chiffre écarté reste un chiffre.
+                            ============================================================ */}
+                        {b.veraltet > 0 && (
+                          <span className="wchip red">{b.veraltet} · {tt("Bitte erneut lesen")}</span>
+                        )}</div>
                     )}
                     {bearb && bearb.id === a.id && (
                       <div className="an-form no-print an-bearb">
@@ -263,6 +291,14 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                               une rangée qui replie : la largeur se nomme
                               (`.an-grund`, à côté de `.inp`) et devient une
                               ligne entière sous 560 px. */}
+                          {/* S72 — l'annexe se joint après coup (Hanna ajoute
+                              le plan des lits). Ce n'est pas un changement de
+                              fond : aucune signature n'en tombe. */}
+                          <button className="btn-ghost sm" onClick={() => bearbDateiRef.current && bearbDateiRef.current.click()}>
+                            📎 {bearb.dateiName ? bearb.dateiName : tt("Datei anhängen")}
+                          </button>
+                          <input ref={bearbDateiRef} type="file" accept="image/*,application/pdf"
+                            style={{ display: "none" }} onChange={bearbDateiWaehlen} />
                           <input className="inp an-grund" placeholder={tt("Grund (Pflicht)")}
                             value={bearb.grund} onChange={(e) => setBearb({ ...bearb, grund: e.target.value })} />
                           <span className="grow" />

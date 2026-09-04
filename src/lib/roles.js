@@ -810,6 +810,40 @@ export const SCHREIB_BEREICHE = {
   // ------------------------------------------------------------
   dateien: { label: "Dateien & Postfach",
     standard: ["master", "chefin", "teamleiter", "einsatzleiter", "lnb", "kraftstoff", "fuhrpark", "verwaltung", "lohn"] },
+  // ------------------------------------------------------------
+  //  05.09.2026, scenarios terrain S72 (+ S62, S92) — LE DROIT DE PUBLIER AU
+  //  SCHWARZEN BRETT N ETAIT PAS UN DROIT : C ETAIT UN EFFET DE BORD.
+  //
+  //  MESURE A L ECRAN (S72, rendu du mesureur) : sous Einsatzleitung, la vue
+  //  KOMMUNIKATION > Mitteilungen rend bien la section SCHWARZES BRETT, et
+  //  AUCUN champ « Titel », AUCUN bouton « Veröffentlichen ». Le premier acte
+  //  du scenario echoue donc avant d exister.
+  //
+  //  LA CAUSE. `MsgsView` passait `darfVerwalten={allTopics}` (App.jsx), ou
+  //  `allTopics` vaut `allowed.length === Object.keys(TOPICS).length` — le
+  //  nombre de SUJETS DE MESSAGERIE que le profil peut lire. Publier un
+  //  Aushang a toute la maison se decidait donc par « ce profil lit-il les six
+  //  fils, dont celui de la PAIE ? ». Deux questions sans rapport, une seule
+  //  reponse : c est la dette que le §14.2 refuse, ici sous sa pire forme —
+  //  un droit deduit d un droit voisin, donc invisible et irreglable.
+  //
+  //  LA LISTE EST UNE MESURE, PAS UN ARBITRAGE. Les trois profils que
+  //  `allTopics` portait restent (master, chefin, teamleiter) ; les cinq
+  //  autres sont ceux que les scenarios terrain NOMMENT au Brett :
+  //   · einsatzleiter — S62 (« Nina publie sur le Schwarzes Brett ») et S72
+  //     (« Nina publie un second Anschlag, cible P-4105 ») ;
+  //   · material — S72 (Silke publie, modifie puis supprime son Aushang) ;
+  //   · unterkunft — S72 (« Hanna y ajoute le plan des lits ») ;
+  //   · verwaltung — S62 (Meike ouvre la colonne « Wer hat nicht gelesen »
+  //     et relance par « Erinnern » — des gestes de gestion) ;
+  //   · projektmanager — S92 (Lena publie un Anschlag).
+  //  Les six autres profils (statistiker, lohn, kraftstoff, fuhrpark,
+  //  fahrgemeinschaft, lnb) n apparaissent au Brett dans aucun scenario : ils
+  //  n y entrent pas, et la Geschaeftsfuehrung peut les ajouter d un clic.
+  //  Ecran d ecriture : `msgs` — les quatorze profils l ont deja.
+  // ------------------------------------------------------------
+  anschlaege: { label: "Schwarzes Brett (Aushänge)",
+    standard: ["master", "chefin", "teamleiter", "einsatzleiter", "material", "unterkunft", "verwaltung", "projektmanager"] },
   kosten: { label: "Kosten-Zuordnung", standard: ["master", "chefin", "statistiker"] },
   entscheidung: { label: "Entscheidungen umsetzen", standard: ["master", "chefin", "teamleiter"] },
   // ------------------------------------------------------------

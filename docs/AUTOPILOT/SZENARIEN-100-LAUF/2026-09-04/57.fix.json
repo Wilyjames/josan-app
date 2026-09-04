@@ -1,0 +1,60 @@
+{
+  "nr": "S57",
+  "titre": "Offline im Tunnel Ost",
+  "rolle": "correcteur",
+  "repariert": [
+    {
+      "was": "RÉPARÉ — LE TUNNEL AVAIT UNE ENTRÉE ET PAS DE SORTIE. Mesuré à l'écran par la sonde S57 (réseau réellement coupé par `page.setOfflineMode(true)`, puis rechargement, session locale valide) : aucun formulaire de connexion — cette moitié de la promesse PWA tenait — mais l'écran restait sur « Profil wird geladen … » SANS FIN. La cause, lue à la porte : hors ligne, la lecture de `profiles` ne rend NI réponse NI rejet (le client attend le renouvellement du jeton, qui attend le réseau). Le `.then` du n°57 attendait une réponse, le `.catch` du n°339 attendait un rejet ; PERSONNE n'attendait le silence. Les trois faits des n°57/165/339 décrivent tous ce que la porte a REÇU ; il manquait le quatrième — elle n'a rien reçu, et cela dure. La porte a désormais un VEILLEUR : une échéance finie (1500 ms quand l'appareil se sait hors ligne, 8000 ms sinon) au bout de laquelle le silence cesse d'être « j'attends ». À l'échéance, deux issues nommées et JAMAIS le sablier : si l'appareil se souvient du rôle de CE compte, on entre avec lui (la ligne PWA du tableau d'impact : « pas d'écran de login, pas d'écran blanc ») ; sinon l'écran réseau existant, qui a « Erneut versuchen » et « Abmelden ».",
+      "wo": "src/lib/profil-laden.js — `profilWartefrist()` et `profilNotausgang()`, à côté des n°57/165/338 · src/AuthGate.jsx — l'effet de chargement du profil (le veilleur `uhr`, `fertig()`, désarmement au démontage)",
+      "beweis": "npx vitest run src/lib/__tests__/agenten-szenario-s57-der-tunnel-ohne-ende.test.js — 16 tests verts. ① « le délai est FINI dans tous les cas — c'est tout le défaut de S57 » pour online true/false/undefined/null ; ⑤ le veilleur est bien armé sur `profilWartefrist(` et désarmé aux deux endroits (`fertig()`, cleanup de l'effet)."
+    },
+    {
+      "was": "RÉPARÉ — LA MÉMOIRE DE L'APPAREIL, ET SES LIMITES. L'écran ne pouvait entrer hors ligne parce qu'il n'avait RIEN à quoi se raccrocher : le rôle n'existait que dans la réponse du serveur. `merkbaresProfil` / `gemerktesProfil` rangent, sur une lecture RÉUSSIE et sous le `user.id` qui l'a obtenue, les six colonnes que l'écran lit déjà (role, drole, mitarbeiter_id, email, aktiv, droles) — et rien d'autre : aucun jeton, aucun mot de passe n'a jamais transité par là (banc ② le mesure sur un profil piégé). Aucune session n'est ouverte par cette mémoire : le jeton reste celui de Supabase et chaque lecture comme chaque écriture repasse par la base et son RLS.",
+      "wo": "src/lib/profil-laden.js — `MERK_FELDER`, `merkbaresProfil()`, `gemerktesProfil()` · src/AuthGate.jsx — `profilMerken` / `profilErinnert` / `profilVergessen` (plomberie de navigateur seule, à côté de `langueInitiale`, clé `josan_profil_offline`)",
+      "beweis": "banc S57 ② — quatre cas : l'aller-retour pour le même compte ; « aucun jeton, aucun mot de passe » ; « sans rôle, il n'y a rien à retenir » ; et le bord ② ci-dessous."
+    },
+    {
+      "was": "GARDE — BORD ② DU SCÉNARIO, « la file est liée au compte, pas à l'appareil » : le téléphone prêté par le collègue porte un AUTRE compte et n'ouvre RIEN de Yılmaz. Le `uid` est vérifié à chaque relecture ; un id différent, vide ou nul rend `null`, donc l'écran réseau, jamais l'app d'un autre. Et la mémoire s'efface à CHAQUE départ, voulu ou subi — trois lieux : `SIGNED_OUT`, l'événement `josan:sitzung-tot` (n°339) et le bouton « Abmelden ».",
+      "wo": "src/lib/profil-laden.js — `gemerktesProfil()` · src/AuthGate.jsx — les trois `profilVergessen()`",
+      "beweis": "banc S57 ② « BORD ② — le téléphone du collègue porte un AUTRE compte : il n'ouvre rien » et ⑤ « un départ — voulu ou subi — efface la mémoire ; trois lieux, aucun oubli »."
+    },
+    {
+      "was": "GARDE — SIX HEURES SOUS TERRE NE METTENT PAS DEHORS. Une fois entré par la mémoire, la requête restée pendante finit par se rejeter (parfois des dizaines de secondes plus tard) : sans garde, ce `fehler` tardif renvoyait l'homme à l'écran réseau EN PLEINE SAISIE, à 06:05, sous terre. Un échec de lecture ne dit rien du compte (n°57) : il est ignoré tant qu'on est entré par la sortie de secours. Un `kein_profil`, lui, est une RÉPONSE du serveur — il passe, comme avant.",
+      "wo": "src/AuthGate.jsx — `durchDenNotausgang` dans la branche `erg.zustand !== \"ok\"` et dans le `.catch`",
+      "beweis": "banc S57 ⑤ dernier test ; et ④ « la mémoire ne saute AUCUN garde déjà posé » : un profil retenu mais `aktiv:false` rend toujours `kein_zugang`, sans session la mémoire ne vaut rien (`login`)."
+    }
+  ],
+  "offen": [
+    {
+      "was": "ROUGE ② du mesureur — le scan QR par caméra et la photo de l'installation (05:48 / 06:05).",
+      "verdikt": "ANNULE — impossible physique en machine (appareil photo réel), motif nommé par le mesureur et confirmé ici. Aucun code touché.",
+      "wo": "MaterialMaBereich, caméra"
+    },
+    {
+      "was": "ROUGE ① du mesureur — « l'écran de travail Mitarbeiter après connexion réussie reste sur Lädt … » (fait CITÉ de 26.json, non rejoué dans la sonde S57).",
+      "verdikt": "DÉJÀ RÉPARÉ CE SOIR, PAS PAR MOI — je ne l'ai pas re-réparé. Le correcteur S26/S28 a posé la règle `maStartZiel()` (src/lib/profil-laden.js) et l'écran « Kein Mitarbeiter-Datensatz » avec son bouton « Abmelden » (src/legacy/App.jsx, avant la branche « Lädt … »). Les trois faits que le sablier confondait sont séparés : `warten` / `keine_akte` / `rolle_unbekannt`. Bancs voisins verts chez moi (agenten-szenario-s26-die-tuer-oeffnete-ins-leere, s28-mitarbeiter-ohne-akte). RESTE À MESURER À L'ÉCRAN : personne n'a rejoué la connexion `p-rolle-mitarbeiter` depuis ce correctif.",
+      "wo": "compte p-rolle-mitarbeiter, écran suivant la connexion"
+    },
+    {
+      "was": "TOUT LE RESTE DU TABLEAU D'IMPACT S57 — jamais mesuré, la sonde s'est arrêtée à l'acte 1.",
+      "verdikt": "À REJOUER. Non mesuré : les 3 actions en file vidées DANS L'ORDRE et une seule fois (Bestätigung → Ausgabe → photo) ; l'horodatage du GESTE (05:42 / 05:48 / 06:05) et non de la synchro, dans `bestaetigung`, `matverfolgung` (Bestand 8 → 7), `postfach` et `verlauf` ; le refus propre du Stepper Kraftstoff hors ligne (0 demande à 06:30, 1 à 11:40) ; la double confirmation hors ligne = UNE entrée en file ; la langue turque tenue six heures, y compris sur les messages d'erreur ; `unterkunft` inchangé ; les cloches sans doublon. Le fait POSITIF déjà constaté par la sonde tient : le bandeau « Wieder online — 1 Änderung wartet » s'arme seul (OfflineLeiste + storage.js).",
+      "wo": "S57, actes 05:42 → 11:40"
+    },
+    {
+      "was": "n158 ⑩ ROUGE — `verwaltung.psaLieferungStornieren` : « dispense inutile, cette méthode trace, son nom doit sortir de BEKANNT ».",
+      "verdikt": "PAS DE MON RESSORT — travail en cours d'un autre correcteur (src/modules/verwaltung/repository.js, 163 lignes modifiées dans l'arbre de travail, non commitées). Je n'ai touché ni verwaltung ni la liste BEKANNT. Signalé pour qu'il retire le nom de la dispense.",
+      "wo": "src/__tests__/n158-kein-akt-ohne-spur.test.js ⑩ · src/modules/verwaltung/repository.js"
+    }
+  ],
+  "fichiers": [
+    "src/lib/profil-laden.js",
+    "src/AuthGate.jsx",
+    "src/lib/__tests__/agenten-szenario-s57-der-tunnel-ohne-ende.test.js",
+    "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/57.fix.json"
+  ],
+  "tests_verts": true,
+  "i18n_manquant": [],
+  "css_manquant": [],
+  "notes": "AUCUN texte neuf n'a été introduit : le veilleur ne fabrique pas d'écran, il ROUTE vers deux écrans qui existaient déjà et sont traduits (« Keine Verbindung zum Server » / l'app elle-même). Donc i18n_manquant et css_manquant sont vides. La sonde du mesureur avait raison sur son fait et tort sur une inférence : ce n'est PAS l'alerte console ERR_INTERNET_DISCONNECTED (attendue), et ce n'est pas non plus le blocage cité de 26.json qui tient l'écran S57 — celui-là frappe APRÈS le profil, dans App.jsx, et il a été réparé ce soir par un autre correcteur. L'écran S57 était tenu UN ÉTAGE PLUS HAUT, dans AuthGate, par un silence que rien ne bornait. Preuve à l'écran demandée pour la clôture : rejouer `page.setOfflineMode(true)` + reload sur une session `p-rolle-mitarbeiter` qui s'est connectée UNE FOIS en ligne (la mémoire ne s'écrit que sur une lecture réussie — un tout premier démarrage hors ligne n'a rien à relire et doit montrer l'écran réseau, pas le sablier : c'est le comportement voulu). Le miroir hors ligne des données (`spiegel:` dans src/lib/storage.js, P8) existe déjà : une fois AuthGate franchi, l'app a de quoi se peindre. Vérification : `npx vitest run src/lib/__tests__ src/modules/pwa/__tests__ src/__tests__/authgate.profil-laden.test.js src/__tests__/n165-die-anklage-war-der-vorgabefall.test.js src/__tests__/agenten-r23-sitzung-passwort-und-profil.test.js src/__tests__/agenten-rollen-konto-ohne-profil.test.js src/__tests__/agenten-r06-unbekanntes-profil-erbt-den-master.test.js --no-file-parallelism` → 119 fichiers, 1527 tests verts ; `npx eslint` sur les trois fichiers → silence. Un banc voisin a failli être désarmé et ne l'a pas été : n°338 ⑧ mesure une fenêtre de 700 caractères entre `abmeldungGewollt.current = true` et `supabase.auth.signOut()` ; mon `profilVergessen()` l'avait poussée à 701. Il a été remonté AVANT le drapeau plutôt que de toucher au banc. Aucun git, aucun déploiement, aucun semis en base : ce correctif ne joue rien à l'écran.",
+  "joue_par": "correcteur (Opus), 2026-09-05 nuit"
+}

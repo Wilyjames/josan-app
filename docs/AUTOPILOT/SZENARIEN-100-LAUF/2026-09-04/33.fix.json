@@ -1,0 +1,77 @@
+{
+  "nr": "S33",
+  "titre": "Der Austritt : was ein Abgang durch ALLE Module mitnimmt",
+  "rolle": "correcteur",
+  "datum": "2026-09-05",
+  "ausgangslage": "Le mesureur a rendu ROUGE avec deux lignes, aucune ecran_manquant : (1) une erreur console 401 sur .../functions/v1/admin-accounts a chaque navigation ; (2) la cascade de l'Austritt non rejouee au geste (aucun homme, reel ou fictif, pose puis retire). La cascade etait donc SANS MESURE, pas prouvee fausse. En la lisant, trois branches du tableau d'impact du scenario n'avaient AUCUNE PORTE, dans aucun module.",
+  "repariert": [
+    {
+      "was": "Branche Fahrgemeinschaft de la cascade de l'Austritt — « le trajet survit sans conducteur ». Deux registres du module servis (Fahrten saisies FAHRG_KEY, FG traitees du §23b FAHRGN_KEY) : fahrerId/fahrer.maId detache, fahrerName conserve (qui conduisait est un fait), fahrerFehlt + date + motif poses, passagers conserves, statut jamais degrade en Abgelehnt, trajets Beendet/Abgelehnt (l'histoire) intacts. Une ligne de Verlauf par trajet (fahrer_entfallen / mitfahrer_entfallen, n158), une cloche a id deterministe pour dispo:fahrgemeinschaft.",
+      "wo": "src/modules/fahrgemeinschaft/repository.js (_roh.mitarbeiterEntfernt et _fahrgemeinschaften.mitarbeiterEntfernt)",
+      "beweis": "agenten-szenario-s33-austritt-kaskade.test.js ① et ② — le trajet reste (2 trajets avant/apres), fahrerFehlt=true, fahrerName conserve, mitfahrer intacts, statut Bestätigt inchange, trajet Beendet non touche. Signature d'echec mesuree en negatif : « la Fahrgemeinschaft entierement supprimee »."
+    },
+    {
+      "was": "Branche Unterkunft — « le lit se libere A LA DATE, le loyer s'arrete a la date ». Les Belegungen ouvertes du partant se FERMENT au Stichtag (defaut : le jour de Berlin), avec beendetGrund/beendetVon/beendetAm ; rien n'est supprime ; le prorata du loyer en decoule (le calcul compte les nuits couvertes). Garde reprise de freigeben : une fin ne precede jamais le debut. Ligne de Verlauf par occupation (belegung_beendet), cloche a id deterministe pour dispo:unterkunft.",
+      "wo": "src/modules/unterkunft/repository.js (_roh.mitarbeiterEntfernt)",
+      "beweis": "banc S33 ③ et ④ — bis=2026-09-21 sur la bonne occupation, les 3 occupations toujours la, celle du voisin ouverte, celle deja close inchangee ; avec un Stichtag anterieur au debut, bis retombe sur le debut. Signature d'echec en negatif : « le lit libere a une autre date »."
+    },
+    {
+      "was": "Branche Material — « RIEN ne se rend tout seul ». Les Ausgaben encore sorties au nom du partant sont MARQUEES (austrittOffen + date + motif), le stock ne bouge pas d'un gramme, aucun mouvement de retour n'est cree (fehlschlagVerbuchen aurait ecrit une rueckgabe : c'est exactement la signature d'echec interdite). Ligne de Verlauf par position (ausgabe_offen_nach_austritt) + ligne d'audit du module, cloche a id deterministe pour dispo:material qui dit qu'il reste une DECISION humaine a prendre (Rückgabe, Fehlschlag ou Verlust).",
+      "wo": "src/modules/material/repository.js (kv.mitarbeiterEntfernt + entree de facade)",
+      "beweis": "banc S33 ⑤ — nombre de bewegungen inchange, aucun typ:rueckgabe, inventar.bestand toujours 6, menge toujours 2, fehlgeschlagen absent, ligne du voisin vierge."
+    },
+    {
+      "was": "Cablage des trois branches dans la cascade unique que l'ecran des Stammdaten appelle deja (App.jsx `del` -> verwaltungRepository.mitarbeiterEntfernt). Best-effort comme les voisines : un module injoignable ne fait pas echouer le retrait. Le compte rendu dit desormais NEUF chiffres (fahrgemeinschaften, betten, material compris), y compris a zero.",
+      "wo": "src/modules/verwaltung/repository.js (mitarbeiterEntfernt)",
+      "beweis": "banc S33 ⑥ (un seul appel sert les trois branches), ⑦ (une entree de Verlauf par consequence, jamais une ligne fourre-tout, akteur/ref/grund verifies), ⑧ (une cloche par domaine, aucun doublon au rejeu — id deterministe), ⑨ (double clic : la seconde cascade ne fabrique rien), ⑩ (id qui ne designe personne : rien n'est detruit, et le rendu nomme ses branches)."
+    },
+    {
+      "was": "Les nouveaux actes PARLENT dans le Verlauf : fahrer_entfallen, mitfahrer_entfallen, belegung_beendet, ausgabe_offen_nach_austritt ont leur libelle allemand. Le scenario exige « une entree par consequence » : un acte sans nom se cacherait sous « geändert ».",
+      "wo": "src/modules/verlauf/aktionen.js",
+      "beweis": "banc S33 ⑦ ; k1676 ② ne nomme aucun de ces quatre codes (son seul manquant est dokumentregel_geaendert, etranger a ce chantier)."
+    },
+    {
+      "was": "L'ecran le DIT, la ou on le lit : chip « ⚠ Fahrer fehlt » sur la Fahrt (FahrgemeinschaftBereich) et chip « 🚪 Empfänger entfernt » sur la position encore dehors (MaterialVerfolgung), avec l'infobulle qui precise que rien n'a ete rebooke automatiquement.",
+      "wo": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx · src/modules/material/components/MaterialVerfolgung.jsx",
+      "beweis": "classes existantes .wchip.red et .kf-chip.rot (aucun CSS manquant) ; eslint vert. Rendu visuel non mesure a l'ecran par ce correcteur (SCHIRM non joue)."
+    },
+    {
+      "was": "Bancs voisins ADAPTES (pas desarmes) a la nouvelle forme du compte rendu, exactement comme les rondes du 03 et du 04.09 l'avaient fait pour freigaben/antraege/sonstige puis fahrzeuge : les toEqual de forme recoivent les trois nouvelles cles a zero, et le commentaire date dit pourquoi.",
+      "wo": "src/modules/verwaltung/__tests__/n430-der-entfernte-hat-keine-waisen.test.js · agenten-axe-r07-a10-waisen-und-kaskaden.test.js · agenten-axe-r07-t-quer-nebenlauf-integritaet-grenzen.test.js",
+      "beweis": "les trois fichiers repassent verts ; aucune assertion de FOND retiree — seule la liste des chiffres du rendu s'allonge."
+    }
+  ],
+  "offen": [
+    "401 sur .../functions/v1/admin-accounts (rouge n°1 du mesureur) : NON REPARE, et pas repare a l'aveugle. L'appel part de `useEffect(()=>{if(isAdmin)loadKonten();},[])` (App.jsx l.10094 et l.10658) ; l'Edge Function ne rend 401 qu'avec « Nicht angemeldet » (supabase/functions/admin-accounts/index.ts l.41-43), c'est-a-dire quand le JWT n'arrive pas — session du couloir SCHIRM ou jeton perime, pas une regle de role. Aucun defaut de code identifie de ce cote, et ce fait n'appartient pas au tableau d'impact de S33 (aucune de ses signatures d'echec ne le nomme). A mesurer pour lui-meme, sous une vraie session master, avant de toucher quoi que ce soit.",
+    "Cascade encore incomplete par rapport au tableau d'impact : la branche WOCHENPLAN (« trois cases KW40 vidées, Lu/Ma/Me ») n'existe toujours pas. Le plan vit dans l'etat de App.jsx (fichier partage ce soir avec d'autres correcteurs) et non dans un repository de module : y toucher demande une porte propre cote einsatzsteuerung, pas un Edit dans le composant. C'est le prochain morceau de S33.",
+    "Bord non couvert : « panne reseau en pleine cascade — au retour, la cascade est soit entiere soit nulle, jamais a moitie ». Les branches sont best-effort et sequentielles : une coupure entre deux branches laisse la cascade a moitie. Reparer cela suppose un journal de reprise, pas un try/catch : a decider en session, hors S33.",
+    "ROUGE ETRANGER (present avant mes ecritures, ne vient pas d'elles) : n158 ⑩ « dispense inutile — verwaltung.psaLieferungStornieren ». Le bloc S35 ajoute apres la facade de verwaltung/repository.js (l.2246, `spure({aktion:'dokumentregel_geaendert'})`) fait que la derniere methode de la facade n'avale plus une queue muette : la dispense de BEKANNT_VERWALTUNG est perimee et doit sortir (le banc l'avait ecrit d'avance). Non touche : c'est le chantier vivant d'un autre correcteur, dans le meme fichier.",
+    "ROUGE ETRANGER, meme famille : k1676 ② « sans libellé : dokumentregel_geaendert ». Il manque une entree dans AKTION_LABEL pour le code emis par ce meme bloc S35, plus ses six langues. Non touche pour la meme raison (et je ne peux pas ecrire dans i18n)."
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/modules/fahrgemeinschaft/repository.js",
+    "C:/Users/wilfr/josan-app/src/modules/unterkunft/repository.js",
+    "C:/Users/wilfr/josan-app/src/modules/material/repository.js",
+    "C:/Users/wilfr/josan-app/src/modules/verwaltung/repository.js",
+    "C:/Users/wilfr/josan-app/src/modules/verlauf/aktionen.js",
+    "C:/Users/wilfr/josan-app/src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/material/components/MaterialVerfolgung.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/verwaltung/__tests__/agenten-szenario-s33-austritt-kaskade.test.js",
+    "C:/Users/wilfr/josan-app/src/modules/verwaltung/__tests__/n430-der-entfernte-hat-keine-waisen.test.js",
+    "C:/Users/wilfr/josan-app/src/modules/verwaltung/__tests__/agenten-axe-r07-a10-waisen-und-kaskaden.test.js",
+    "C:/Users/wilfr/josan-app/src/modules/verwaltung/__tests__/agenten-axe-r07-t-quer-nebenlauf-integritaet-grenzen.test.js"
+  ],
+  "tests": {
+    "kommando": "npx vitest run src/modules/verwaltung src/modules/material src/modules/fahrgemeinschaft src/modules/unterkunft src/modules/verlauf src/__tests__/n158-kein-akt-ohne-spur.test.js src/__tests__/n168-was-ein-abgang-mitnimmt.test.js --no-file-parallelism",
+    "ergebnis": "179 fichiers, 2330 bancs — 2328 verts, 2 rouges ETRANGERS (n158 ⑩ et k1676 ②, tous deux causes par le bloc S35 d'un autre correcteur, cf. offen). Le banc neuf : 10/10 verts.",
+    "eslint": "vert sur les 11 fichiers"
+  },
+  "tests_verts": false,
+  "i18n_manquant": [
+    { "de": "Fahrer fehlt", "fr": "Conducteur manquant", "en": "Driver missing", "tr": "Sürücü eksik", "pl": "Brak kierowcy", "ro": "Lipsește șoferul" },
+    { "de": "Empfänger entfernt", "fr": "Destinataire retiré", "en": "Recipient removed", "tr": "Alıcı kaldırıldı", "pl": "Odbiorca usunięty", "ro": "Destinatar eliminat" },
+    { "de": "Der Empfänger wurde aus dem Datencenter entfernt. Nichts wurde automatisch zurückgebucht.", "fr": "Le destinataire a été retiré du Datencenter. Rien n'a été rendu automatiquement.", "en": "The recipient was removed from the data centre. Nothing was booked back automatically.", "tr": "Alıcı veri merkezinden kaldırıldı. Hiçbir şey otomatik olarak geri kaydedilmedi.", "pl": "Odbiorca został usunięty z centrum danych. Nic nie zostało automatycznie zwrócone.", "ro": "Destinatarul a fost eliminat din centrul de date. Nimic nu a fost înregistrat înapoi automat." }
+  ],
+  "css_manquant": [],
+  "notes": "Le rouge n°2 du mesureur n'est pas un faux rouge : c'est un SANS MESURE honnete (la cascade n'a pas ete jouee au geste). En lisant le code aux endroits que le tableau d'impact nomme, trois branches manquaient entierement — Fahrgemeinschaft, Unterkunft, Material — la famille exacte du Fuhrpark repare la veille, un cran plus loin : la, la porte existait sans appelant ; ici, il n'y avait pas de porte. Elles sont construites, cablees sur la cascade unique que l'ecran appelle deja, tracees (n158), sonnees une fois par domaine, et prouvees par un banc de 10 mesures qui verifie AUSSI les signatures d'echec en negatif (le trajet supprime, le materiel qui rentre tout seul, le lit libere a une autre date). Ce que je n'ai PAS fait, et qui reste du travail de S33 : la branche Wochenplan (elle vit dans App.jsx, fichier partage ce soir : elle demande une porte cote einsatzsteuerung, pas un Edit de composant) et l'atomicite de la cascade en cas de coupure reseau. Le 401 admin-accounts n'est pas repare : rien dans le code ne le fabrique, l'Edge Function ne rend ce 401 que quand le jeton n'arrive pas — il se mesure d'abord. Aucun verdict ci-dessus n'est un verdict d'ECRAN : le SCHIRM n'a pas ete rejoue par ce correcteur, les preuves sont des bancs sur les magasins reels des modules."
+}

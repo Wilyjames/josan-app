@@ -1,0 +1,145 @@
+// ============================================================
+//  DokumentPrüfDialog — 04.09.2026, scénarios terrain · S68.
+//
+//  CE QUI MANQUAIT, MESURÉ À L'ÉCRAN (rendu S68) : « aucun bouton de statut ni
+//  champ de note ». La moitié de ce constat était une erreur de lecture — le
+//  cycle `neu → in_bearbeitung → bearbeitet → archiviert` EXISTE depuis
+//  toujours dans la colonne « Stand » du Datencenter, sous la forme d'un
+//  `<select>` (donc invisible sur une base sans aucun document, ce qu'était la
+//  base ce soir-là). L'autre moitié était vraie, et elle est le cœur du récit :
+//
+//   ① LA NOTE. Le centre savait poser « in Bearbeitung », jamais dire
+//     POURQUOI. Meike met le permis d'Ionuț en cours parce qu'elle a demandé
+//     la prolongation ; sans ce mot, le collègue qui rouvre la pièce demain
+//     voit un état orange sans raison et redemande la même chose à l'homme.
+//   ② LA DEMANDE. Le centre CONSTATAIT l'échéance (§12.2 `abgelaufen`, Q28) et
+//     n'avait aucun moyen de la DIRE au porteur de la pièce. Le contrôleur
+//     constatait donc en silence — et le permis expirait pour de bon.
+//
+//  POURQUOI UNE BOÎTE ET PAS UNE COLONNE DE PLUS : le tableau du centre porte
+//  déjà sept colonnes qui ne tiennent pas dans 390 px (ronde responsive du
+//  04.09, `.tbl-karten`). Une note est un texte long et la demande est une
+//  DÉCISION qui part chez quelqu'un : ni l'un ni l'autre ne se loge dans une
+//  cellule. Le `<select>` de la colonne reste, pour le geste d'un clic ; la
+//  boîte est là pour le geste qui s'explique.
+//
+//  CE QUE LA BOÎTE NE FAIT PAS : elle ne touche NI le fichier, NI sa source.
+//  La date de validité (`gueltigBis`) est LUE, jamais écrite ici — elle
+//  appartient à la Personalakte (`verwaltungRepository.dokument`, `ablaufAm`),
+//  qui est la seule autorité sur ce qu'un Schein vaut. Le centre en montre la
+//  conséquence, il n'en décide pas : deux écrans qui écrivent la même date
+//  divergeraient le jour où l'un des deux se trompe.
+// ============================================================
+import { useState } from "react";
+import { tt } from "../../../i18n.js";
+import { clean } from "../../../lib/format.js";
+import { frage } from "../../../lib/frage.js";
+// `traegerVon` vit dans `logic.js` : c'est une règle SUR LES DOCUMENTS (qui
+// porte cette pièce), pas un morceau d'écran — et le banc doit pouvoir
+// l'interroger sans monter React.
+import { BEARB_STATUS, bearbMeta, katMeta, traegerVon } from "../logic.js";
+
+export default function DokumentPruefDialog({ dok, akteur = "", onStand, onAnfordern, onClose, toast }) {
+  const [status, setStatus] = useState((dok && dok.bearbStatus) || "neu");
+  const [notiz, setNotiz] = useState((dok && dok.bearbNotiz) || "");
+  const [laeuft, setLaeuft] = useState(false);
+  if (!dok) return null;
+  const traeger = traegerVon(dok);
+
+  const speichern = async () => {
+    setLaeuft(true);
+    try {
+      // La note part MÊME inchangée : c'est le geste de l'écran qui décide,
+      // et la porte sait déjà ne rien journaliser quand rien ne change (Q20).
+      await onStand(dok.id, status, akteur, notiz);
+      toast && toast(tt("Bearbeitungsstand gespeichert."));
+      onClose && onClose();
+    } catch (e) {
+      toast && toast(tt((e && e.message) || "Speichern fehlgeschlagen"), "err");
+    } finally { setLaeuft(false); }
+  };
+
+  // 04.09.2026, ronde des audits — « Bist du sicher ? » avant tout acte
+  // important. Réclamer une pièce SORT de l'écran : une cloche part chez un
+  // homme, avec le nom de celui qui la lui envoie. Ce n'est pas destructif —
+  // donc pas de `gefahr`, pas de mot à taper — mais cela s'adresse à
+  // quelqu'un, et cela se confirme.
+  const anfordern = async () => {
+    const a = await frage({
+      titel: tt("Dokument beim Mitarbeiter anfordern?"),
+      text: clean(dok.name),
+      details: tt("Der Mitarbeiter erhält eine wichtige Meldung in SEINER Sprache mit dem Hinweis, das neue Dokument in seiner Personalakte hochzuladen. Die vorhandene Datei wird nicht verändert. Der Vorgang steht mit deinem Namen im Verlauf."),
+      eingabe: { label: tt("Grund / Hinweis (optional)"), mehrzeilig: true,
+        platzhalter: tt("z. B. Verlängerung angefordert") },
+      okLabel: tt("Anforderung senden"),
+    });
+    if (!a || !a.ok) return;
+    const grund = (a.text || "").trim() || notiz;
+    setLaeuft(true);
+    try {
+      const r = await onAnfordern(dok, akteur, grund);
+      // Un refus de la porte est SILENCIEUX côté magasin (n°250 ⑥) — il ne
+      // doit pas l'être côté écran : dire « envoyé » quand rien n'est parti
+      // est le pire des deux, on ne le fait pas.
+      if (!r) { toast && toast(tt("Anforderung nicht gesendet — fehlende Berechtigung oder kein Mitarbeiter zu diesem Dokument."), "warn"); return; }
+      if (grund) setNotiz(grund);
+      toast && toast(tt("Anforderung gesendet — im Verlauf dokumentiert."));
+    } catch (e) {
+      toast && toast(tt((e && e.message) || "Anforderung fehlgeschlagen"), "err");
+    } finally { setLaeuft(false); }
+  };
+
+  return (
+    <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && onClose && onClose()}>
+      <div className="modal">
+        <div className="modal-h">
+          <span className="antrag-ic" style={{ background: "#2C6BED" }}>🔍</span>
+          <b>{tt("Dokument prüfen")}</b>
+          <button className="m-x" onClick={() => onClose && onClose()}>{tt("×")}</button>
+        </div>
+        <div style={{ padding: "12px 18px 20px" }}>
+          <div className="drow fns">
+            <span className="w150">{katMeta(dok.kategorie).ic} {tt(katMeta(dok.kategorie).label)}</span>
+            <b>{clean(dok.name)}</b>
+          </div>
+          {clean(dok.bezug) &&
+            <div className="drow fns"><span className="w150">{tt("Zuordnung")}</span><span>{clean(dok.bezug)}</span></div>}
+          {/* La validité est LUE — elle appartient à la Personalakte. */}
+          <div className="drow fns"><span className="w150">{tt("gültig bis")}</span>
+            <span data-testid="pruef-gueltig">{dok.gueltigBis || tt("ohne Ablaufdatum")}</span></div>
+          <div className="drow fns"><span className="w150">{tt("Stand")}</span>
+            <span className={"wchip " + bearbMeta(dok.bearbStatus || "neu").chip}>
+              {bearbMeta(dok.bearbStatus || "neu").ic} {tt(bearbMeta(dok.bearbStatus || "neu").label)}</span></div>
+
+          <label className="lbl">{tt("Bearbeitungsstand")}
+            <select className="inp" data-testid="pruef-status" value={status}
+              onChange={(e) => setStatus(e.target.value)}>
+              {BEARB_STATUS.map((st) =>
+                <option key={st} value={st}>{bearbMeta(st).ic + " " + tt(bearbMeta(st).label)}</option>)}
+            </select></label>
+
+          <label className="lbl">{tt("Notiz zur Prüfung")}
+            <textarea className="inp" rows={3} data-testid="pruef-notiz" value={notiz}
+              placeholder={tt("z. B. Verlängerung angefordert")}
+              onChange={(e) => setNotiz(e.target.value)} /></label>
+
+          <div className="hint" style={{ marginTop: 8 }}>
+            {tt("Notiz und Stand gehören zusammen: sie sagen dem nächsten Kollegen, warum diese Datei noch offen ist. Die Datei selbst und ihre Akte bleiben unverändert.")}</div>
+
+          <div className="m-actions">
+            <button className="btn-ghost" onClick={() => onClose && onClose()}>{tt("Abbrechen")}</button>
+            {/* Réclamer n'a de sens que pour une pièce qui appartient à
+                quelqu'un : sans porteur, le bouton n'existe pas — plutôt que
+                d'exister et de ne rien faire. */}
+            {traeger &&
+              <button className="btn-ghost" data-testid={"pruef-anfordern-" + dok.id}
+                disabled={laeuft} onClick={anfordern}>
+                📨 {tt("Dokument anfordern")}</button>}
+            <button className="btn-prim" data-testid="pruef-speichern"
+              disabled={laeuft} onClick={speichern}>{tt("Speichern")}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

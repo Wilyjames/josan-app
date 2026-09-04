@@ -13,6 +13,8 @@ import { queryClient } from "../../data/queryClient.js";
 import { isoDay } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
 import { logEreignis } from "../../lib/verlauf.js";
+import { darfSchreiben, istProfil } from "../../lib/roles.js";
+import { dateienRepository } from "../dateien/repository.js";
 import { baueAnschlag, migriereBrett } from "./logic.js";
 
 export const ANSCHLAEGE_KEY = "state:anschlaege";
@@ -29,12 +31,46 @@ function invalidate() {
   } catch { /* hors React */ }
 }
 
+// ------------------------------------------------------------
+//  05.09.2026, S72 — LA PORTE DU BRETT N AVAIT AUCUNE GARDE DE ROLE.
+//
+//  Les trois gestes (`erstellen`, `aendern`, `loeschen`) acceptaient n importe
+//  quel appelant : le seul verrou etait a l ecran, et il posait la MAUVAISE
+//  question (`allTopics`, le nombre de sujets de messagerie — voir
+//  SCHREIB_BEREICHE.anschlaege, roles.js). Le droit vit desormais dans la
+//  matrice, reglable par la Geschaeftsfuehrung, et la porte le relit.
+//
+//  CE QUE LA GARDE NE JUGE PAS, ET POURQUOI. `vonRolle` est ici, depuis le
+//  02.09, un LIBELLE d auteur autant qu un profil : la migration du legacy, le
+//  semis de demo, les restaurations de backup et le banc R16 (qui passe
+//  « dispo », un mot qui n est pas un profil) n ont pas de personne derriere
+//  eux. Un nom que la matrice ne connait pas n est donc pas une ROLE a juger —
+//  c est un appelant technique, et lui refuser le geste retirerait une trace
+//  au lieu d en ajouter une (meme raison que `loeschen`, l. plus bas). Ce que
+//  la garde arrete, c est le cas reel : un profil CONNU que la matrice
+//  n autorise pas — la Lohnbuchhaltung ou le Statistiker qui publierait un
+//  Aushang a toute la maison.
+// ------------------------------------------------------------
+//  Les SURCHARGES traversent (`schreibRechte`) : un domaine reglable dont la
+//  porte ne lirait que le standard ferait mentir le tableau des Schreibrechte —
+//  la Geschaeftsfuehrung ajouterait un profil, l ecran lui montrerait le
+//  formulaire, et la porte le renverrait. L ecran et la porte posent donc la
+//  MEME question, avec les MEMES surcharges.
+function rollenSperre(vonRolle, schreibRechte = null) {
+  const r = clean(vonRolle);
+  if (!r || !istProfil(r)) return null;
+  if (darfSchreiben("anschlaege", r, schreibRechte)) return null;
+  return new Error("Diese Rolle darf keine Aushänge verwalten");
+}
+
 const _anschlaegeRepositoryRoh = {
   async list() { return sGet(ANSCHLAEGE_KEY, { items: [] }); },
   async lesungen() { return sGet(LESUNGEN_KEY, {}); },
 
   /** Créer une annonce. */
-  async erstellen({ titel, text, dateiName, dateiId, zielgruppe, gueltigBis, von, vonRolle }) {
+  async erstellen({ titel, text, dateiName, dateiId, zielgruppe, gueltigBis, von, vonRolle, schreibRechte = null }) {
+    const sperre = rollenSperre(vonRolle, schreibRechte);   // S72 — la matrice, pas `allTopics`
+    if (sperre) throw sperre;
     const store = await sGet(ANSCHLAEGE_KEY, { items: [] });
     // R16 A5 (02.09.2026, agents) — « LA GARDE ANNONCE VIDE ÉTAIT MORTE ».
     // Elle jugeait l'objet CONSTRUIT (`!a.titel`), or `baueAnschlag` donne
@@ -96,7 +132,17 @@ const _anschlaegeRepositoryRoh = {
   //  Le motif est PFLICHT : modifier un avis déjà signé par des gens, c'est
   //  changer ce qu'ils ont signé.
   // ------------------------------------------------------------
-  async aendern({ id, titel, text, zielgruppe, gueltigBis, von, vonRolle, grund }) {
+  //  05.09.2026, S72 — ✎ PORTE AUSSI LA PIÈCE JOINTE. « Nina publie un second
+  //  Anschlag … pièce jointe Anfahrt_Mainblick.pdf. Hanna Y AJOUTE le plan des
+  //  lits » (l.2762). Le panneau ✎ corrigeait le titre, le texte, la cible et
+  //  la date, et laissait l'annexe gravée : joindre une pièce à un avis déjà
+  //  publié n'avait qu'un remède, ✕ + republier — c'est-à-dire jeter les
+  //  accusés déjà donnés pour ajouter un PDF. Ce n'est PAS un changement de
+  //  FOND : le texte signé n'a pas bougé, donc aucune signature n'est
+  //  invalidée (`inhaltGeaendert` ne la compte pas) ; le Verlauf, lui, le dit.
+  async aendern({ id, titel, text, zielgruppe, gueltigBis, dateiName, dateiId, von, vonRolle, grund, schreibRechte = null }) {
+    const sperre = rollenSperre(vonRolle, schreibRechte);   // S72
+    if (sperre) throw sperre;
     if (!id) throw new Error("Anschlag fehlt");
     if (!clean(grund)) throw new Error("Ohne Begründung ist keine Änderung möglich");
     const store = await sGet(ANSCHLAEGE_KEY, { items: [] });
@@ -111,20 +157,47 @@ const _anschlaegeRepositoryRoh = {
     // l'appelant a réellement posé sur la table.
     const beruehrt = titel !== undefined || text !== undefined;
     if (beruehrt && !clean(titel) && !clean(text)) throw new Error("Bitte Titel oder Text eingeben");
+    const jetzt = new Date().toISOString();
+    const titelNeu = titel === undefined ? alt.titel : clean(titel) || alt.titel;
+    const textNeu = text === undefined ? alt.text : text;
+    // ------------------------------------------------------------
+    //  05.09.2026, S72 — LE FOND A-T-IL BOUGE ?
+    //  « la modification remet-elle a zero les accuses de lecture ? Oui, quand
+    //  la modification touche le fond (titel/text) » (SZENARIEN l.2760).
+    //  `geaendertAm` marque TOUT changement (cible, date de fin comprises) et
+    //  reste inchange ; `inhaltGeaendertAm` ne marque que le fond, et c est lui
+    //  seul qui decide qu une signature ne porte plus sur le texte affiche
+    //  (logic.js `lesungGueltig`). Le magasin des signatures n est toujours pas
+    //  touche d un octet — on ne detruit pas une preuve vraie, on cesse
+    //  seulement de la compter pour un texte qu elle n a pas signe.
+    //  Bord 1 de S72 : enregistrer DEUX FOIS la meme correction ne remet a
+    //  zero qu une fois — le second passage ne change plus le fond, donc
+    //  `inhaltGeaendertAm` ne bouge pas et aucune signature neuve ne tombe.
+    // ------------------------------------------------------------
+    const inhaltGeaendert = (alt.titel || "") !== (titelNeu || "") || (alt.text || "") !== (textNeu || "");
     const neu = {
       ...alt,
-      titel: titel === undefined ? alt.titel : clean(titel) || alt.titel,
-      text: text === undefined ? alt.text : text,
+      titel: titelNeu,
+      text: textNeu,
       zielgruppe: zielgruppe === undefined ? alt.zielgruppe : zielgruppe,
       gueltigBis: gueltigBis === undefined ? alt.gueltigBis : (gueltigBis || null),
-      geaendertAm: new Date().toISOString(),
+      dateiName: dateiName === undefined ? (alt.dateiName || null) : (dateiName || null),
+      dateiId: dateiId === undefined ? (alt.dateiId || null) : (dateiId || null),
+      geaendertAm: jetzt,
       geaendertVon: von || null,
       geaendertGrund: clean(grund),
+      inhaltGeaendertAm: inhaltGeaendert ? jetzt : (alt.inhaltGeaendertAm || null),
     };
     const items = alte.map((a) => (a && a.id === id ? neu : a));
     await sSet(ANSCHLAEGE_KEY, { ...store, items });
     const les = await sGet(LESUNGEN_KEY, {});
-    const unterschriften = Object.keys((les && les[id]) || {}).length;
+    const fuer = (les && les[id]) || {};
+    const unterschriften = Object.keys(fuer).length;
+    // Ce que la correction rend CADUC (jamais ce qu'elle efface) : le journal
+    // doit permettre de relire « 1/6 → 0/6 » sans ouvrir l'écran.
+    const entwertet = neu.inhaltGeaendertAm
+      ? Object.keys(fuer).filter((k) => !(String(fuer[k] || "") > String(neu.inhaltGeaendertAm))).length
+      : 0;
     await logEreignis({
       domaene: "anschlaege", aktion: "anschlag_geaendert", akteur: von || null,
       rolle: vonRolle || null, ref: id, grund: clean(grund),
@@ -132,10 +205,12 @@ const _anschlaegeRepositoryRoh = {
       details: { unterschriften, signaturenBehalten: true,
         zielgruppeVorher: alt.zielgruppe, zielgruppeNachher: neu.zielgruppe,
         gueltigBisVorher: alt.gueltigBis || null, gueltigBisNachher: neu.gueltigBis || null,
-        textGeaendert: (alt.text || "") !== (neu.text || "") },
+        textGeaendert: (alt.text || "") !== (neu.text || ""),
+        inhaltGeaendert, entwerteteUnterschriften: entwertet,
+        anhangVorher: alt.dateiName || null, anhangNachher: neu.dateiName || null },
     });
     invalidate();
-    return { store: { ...store, items }, anschlag: neu, unterschriften };
+    return { store: { ...store, items }, anschlag: neu, unterschriften, inhaltGeaendert, entwertet };
   },
 
   //  04.09.2026 — R7 · UNE SIGNATURE POSÉE PAR ERREUR SE RETIRE.
@@ -173,7 +248,9 @@ const _anschlaegeRepositoryRoh = {
   // (règle 1 de Wilfrid). Il n'est pas gardé par une exception ici : refuser
   // le geste des appelants techniques d'avant ce jour retirerait une trace au
   // lieu d'en ajouter une.
-  async loeschen({ id, von, vonRolle, grund = null }) {
+  async loeschen({ id, von, vonRolle, grund = null, schreibRechte = null }) {
+    const sperre = rollenSperre(vonRolle, schreibRechte);   // S72
+    if (sperre) throw sperre;
     if (!id) return;
     const store = await sGet(ANSCHLAEGE_KEY, { items: [] });
     const alte = (store && store.items) || [];
@@ -199,13 +276,34 @@ const _anschlaegeRepositoryRoh = {
     // nombre de signatures que ce retrait laisse debout.
     const les = await sGet(LESUNGEN_KEY, {});
     const unterschriften = Object.keys((les && les[id]) || {}).length;
+    // ------------------------------------------------------------
+    //  05.09.2026, S72 — LA PIECE JOINTE NE MEURT PAS AVEC SON AUSHANG.
+    //  « le PDF joint reste au Datencenter, statut `archiviert` » (l.2764) ;
+    //  signature d echec : « le PDF disparait du Datencenter avec l Anschlag ».
+    //  Le binaire n a JAMAIS ete touche par ce retrait ; ce qui manquait,
+    //  c est de le DIRE — sans statut, la piece reste « neu » dans le suivi,
+    //  c est-a-dire en attente d un travail sur un avis qui n existe plus.
+    //  `archiviert` = sortie du travail courant, original intact, reversible
+    //  par `wiederherstellen`. Best-effort, comme la cloche : un suivi qui
+    //  echoue ne defait pas un retrait deja vrai — mais il se DIT dans les
+    //  details, jamais en silence (n°158).
+    // ------------------------------------------------------------
+    let anhangArchiviert = null;
+    if (weg && weg.dateiId) {
+      try {
+        anhangArchiviert = !!(await dateienRepository.statusSetzen(
+          weg.dateiId, "archiviert", von || "", vonRolle || "",
+        ));
+      } catch { anhangArchiviert = false; }
+    }
     await logEreignis({
       domaene: "anschlaege", aktion: "geloescht", akteur: von || null, rolle: vonRolle || null,
       grund: (typeof grund === "string" && grund.trim()) || null,
-      ref: id, details: { titel: (weg && weg.titel) || null, unterschriften, signaturenBehalten: true },
+      ref: id, details: { titel: (weg && weg.titel) || null, unterschriften, signaturenBehalten: true,
+        ...(weg && weg.dateiId ? { dateiId: weg.dateiId, anhangArchiviert } : {}) },
     });
     invalidate();
-    return { ok: true, unterschriften };
+    return { ok: true, unterschriften, anhangArchiviert };
   },
 
   /** Marquer une annonce lue par ce lecteur (idempotent). */

@@ -310,9 +310,14 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
     if (!ja) return;
     setBusyId(a.id);
     try {
+      // 05.09.2026 · S30 — L'ÉCRAN NOMME SON RÔLE À LA PORTE D'ALLER.
+      // Il le nommait déjà à la porte de RETOUR (`abzugStornieren`, juste en
+      // dessous) : la coupe elle-même partait anonyme, et le repository ne
+      // pouvait donc refuser personne. Même domaine que le retour (« abschluss »).
       await sonstigeAntraegeRepository.vorschussAbziehen({ id: a.id, abgezogenVon: bearbeiter,
         betrag: extra.betrag === "" || extra.betrag == null ? null : +extra.betrag,
         aenderungsGrund: extra.aenderungsGrund || "",
+        rolle: drole || null,
         verfuegbar: verfuegbarFuer(a.name, a.abzugFaellig || a.entschiedenAm || a.createdAt) });
       setTeilFuer(null);
       // Même racine que le domaine : la coupe se voit aussi chez le Mitarbeiter

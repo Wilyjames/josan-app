@@ -20,7 +20,13 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { euro, fmtH, gleicherName, namensSchluessel } from "../../../lib/format.js";
-import { dateLabel, monthKey, monthLabel, dayDate, DAYS_S, heuteIso } from "../../../lib/dates.js";
+import { dateLabel, monthKey, monthLabel, dayDate, DAYS_S, heuteIso, berlinDatum } from "../../../lib/dates.js";
+// 04.09.2026, scénario S34 — « die Waisenzeile, die ihren Namen behält ». La
+// ligne d'un homme parti au milieu du mois survit ici comme au Lohn-Monat
+// hérité : elle vient des Einsätze, pas des Stammdaten. Elle ne disait pas
+// qu'elle était orpheline — ni le mot, ni le jour. `austrittsDatum` est la
+// seule source qui puisse encore le dire, la fiche ayant disparu.
+import { austrittsDatum } from "../../../lib/stammdaten.js";
 import { allEinsaetze, FUNKTIONEN } from "../../../lib/woche.js";
 import { setPausenregel, maByName, einsatzAnzeigeTotal, ZUSCHLAG_DEF, lohnartFuerRegel, mitFestenLohnarten, lohnartKollisionen } from "../../../lib/lohn.js";
 import { sGet } from "../../../lib/storage.js";
@@ -585,6 +591,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                 <tbody>
                   {resA.rows.filter((A) => sucheTrifft(suche, A.name)).map((A) => (
                     <FragmentRow key={A.name} A={A} offen={!!open[A.name]} kats={katsJeMa.get(namensSchluessel(A.name))}
+                      austritt={austrittsDatum(sd, A.name)}
                       frei={istFreigegeben(freigaben, mk, maIdVon(A.name))}
                       darfFreigeben={darfFreigeben}
                       onFreigeben={() => freigeben(A.name, A.auszahlung)}
@@ -627,12 +634,18 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   );
 }
 
-function FragmentRow({ A, offen, onToggle, kats, frei = false, darfFreigeben = false,
+function FragmentRow({ A, offen, onToggle, kats, austritt = null, frei = false, darfFreigeben = false,
   onFreigeben = null, onFreigabeZurueck = null }) {
   return (
     <>
       <tr className="lm-row" style={{ cursor: "pointer" }} onClick={onToggle}>
         <td className="b">{A.name}
+          {/* 04.09.2026, S34 — le marqueur est DISCRET, pas une alarme : la
+              ligne se lit, s'exporte et se paie une dernière fois. Ce qu'il
+              change, c'est qu'on ne rehausse plus le taux d'un homme parti. */}
+          {austritt && <span className="wchip" style={{ marginLeft: 6 }}
+            title={tt("Der Vertrag ist beendet: die Zeile wird gelesen, exportiert und ein letztes Mal bezahlt — der Stundensatz wird nicht mehr geändert.")}>
+            {tt("ausgeschieden")} {berlinDatum(austritt)}</span>}
           {A.ohneSatz > 0 && <span className="wchip amber" style={{ marginLeft: 8, color: AMBER_LESBAR }}>{A.ohneSatz}{tt("×")} {tt("ohne Satz")}</span>}
           {A.ausfallMin > 0 && <span className="wchip amber" style={{ marginLeft: 6, color: AMBER_LESBAR }}>{tt("Ausfall bez.")} {fmtH(A.ausfallMin)}</span>}
           {/* n°63 : les statuts remontent dans le Lohn — jours du mois. */}
