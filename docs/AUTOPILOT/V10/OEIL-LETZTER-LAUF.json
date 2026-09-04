@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-04T06:10:12.072Z",
+  "joue_le": "2026-09-04T07:44:15.236Z",
   "base": "http://localhost:4173",
   "cellules": [
     {
@@ -568,7 +568,7 @@
         "L6": true,
         "L6_herites": 0
       },
-      "pixels": "IDENTIQUES",
+      "pixels": "GEL_IMPOSSIBLE",
       "empreinte": "f461ccc631556c4c",
       "gel": [
         {
@@ -577,9 +577,9 @@
           "paused": true,
           "peint": "frame",
           "rvfc": true,
-          "frame_mediaTime": 0,
-          "frame_posee": true,
-          "gele": true
+          "frame_mediaTime": 0.083333,
+          "frame_posee": false,
+          "gele": false
         }
       ],
       "gel_am_klick": [
@@ -587,13 +587,13 @@
           "readyState": 4,
           "currentTime": 0,
           "paused": true,
-          "frame_mediaTime": 0,
-          "frame_derive": false,
-          "derive_seit_dem_gel": false,
-          "gele": true
+          "frame_mediaTime": 0.083333,
+          "frame_derive": true,
+          "derive_seit_dem_gel": true,
+          "gele": false
         }
       ],
-      "gel_derive": false,
+      "gel_derive": true,
       "details": {
         "L2_fautifs": [],
         "L2_nombre": 0,
@@ -833,5 +833,5 @@
   ],
   "verdict": "VERT",
   "cellules_distinctes": 3,
-  "cellules_non_gelees": 0
+  "cellules_non_gelees": 1
 }
