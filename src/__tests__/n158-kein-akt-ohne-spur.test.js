@@ -213,7 +213,12 @@ const BEKANNT_MATERIAL = ["uebersicht", "bewegungBuchen",
 //    n'INTERDIT que d'ajouter, et un faux positif NOMMÉ n'y coûte rien.
 //    Le jour où une méthode est ajoutée après elle dans la façade, ce nom
 //    devra ressortir — et la clause ⑩ le réclamera d'elle-même.
-const BEKANNT_VERWALTUNG = ["standardTypenSicherstellen", "psaLieferungStornieren"];
+//
+//  · 05.09 : ce jour est venu. Le régime documentaire (S35) a posé ses portes
+//    APRÈS la façade ; le détecteur lit désormais un `spure(` dans la queue
+//    qu'il attribue à `psaLieferungStornieren`, la clause ⑩ l'a réclamé la
+//    nuit même (huit correcteurs l'ont vu rougir) — le nom SORT.
+const BEKANNT_VERWALTUNG = ["standardTypenSicherstellen"];
 const BEKANNT = {
   material: BEKANNT_MATERIAL,
   verwaltung: BEKANNT_VERWALTUNG,
