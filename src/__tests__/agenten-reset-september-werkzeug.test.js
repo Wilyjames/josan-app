@@ -41,6 +41,7 @@ import {
   istZeuge, istZugangZeuge, markeVon, bereinige, familieTrennen, namenVon,
   anzeigeName, backupName, verlaufEintrag, eventlogAnhaengen, drapeauLesen,
   zustandBauen, sqlText, schreibSperrePruefen, schreibenSteht,
+  keyVerdikt, leerWert, allesPlan, GARDEN, LEEREN, HAUS, OFFEN,
   ZEUGEN, ERWARTET, FAMILIEN, BACKUP_PRAEFIX,
   STAMMDATEN_KEY, LOHNSAETZE_KEY, FUHRPARK_KEY, MATERIAL_KEY,
   UNTERKUNFT_KEY, VERWALTUNG_KEY, PERSONALAKTE_KEY, QUALIS_KEY, DISPOPROFILES_KEY,
@@ -395,11 +396,131 @@ describe("④ les comptes de Wilfrid sont une CONDITION d'écriture", () => {
 });
 
 // ============================================================
+//  ⑥ LE BALAYAGE COMPLET (`--alles`), 04.09.2026 23 h 25.
+//  Le renversement : on ne cherche plus ce qui porte la marque d'un test, on
+//  demande à CHAQUE clef « as-tu le droit de rester ? ». Ce qui n'a pas de
+//  réponse écrite ARRÊTE le geste — c'est la seule garde qui compte ici,
+//  puisque le mode touche la base entière.
+// ============================================================
+describe("⑥ --alles : la maison reste, tout le reste est vidé, l'inconnu bloque", () => {
+  const zeile = (key, wert) => ({ key, wert, laenge: JSON.stringify(wert || null).length });
+
+  it("le verdict d'une clef : réglage GARDÉ, saisie VIDÉE, inconnue À TRANCHER", () => {
+    for (const k of ["app:ui", "state:conf", "state:lohnkonfig", "state:bareme",
+      "state:unterkunft_regeln", "backup:werksreset:latest", "geo:mainz",
+      "route:49.1,8.1_49.2,8.2"])
+      expect(keyVerdikt(k).verdikt, k).toBe(GARDEN);
+    for (const k of ["state:msgs", "state:eventlog", "state:personalakte", "state:qualis",
+      "state:unterkunft", "state:datencenter", "state:fileindex", "plan:index",
+      "plan:week:29.06-05.07.26", "file:abc", "chat:konv:x", "demo:state:msgs",
+      "state:ft_s144_sonde"])
+      expect(keyVerdikt(k).verdikt, k).toBe(LEEREN);
+    for (const k of [STAMMDATEN_KEY, FUHRPARK_KEY, VERWALTUNG_KEY, DISPOPROFILES_KEY])
+      expect(keyVerdikt(k).verdikt, k).toBe(HAUS);
+    expect(keyVerdikt("state:etwas-das-niemand-kennt").verdikt).toBe(OFFEN);
+  });
+
+  it("la vignette d'un des 66 reste ; celle d'un partant est vidée", () => {
+    const fotoIds = new Set([MA_ECHT]);
+    expect(keyVerdikt("foto:" + MA_ECHT, { fotoIds }).verdikt).toBe(GARDEN);
+    expect(keyVerdikt("foto:" + MA_ZEUGE, { fotoIds }).verdikt).toBe(LEEREN);
+    // L'accès de campagne retiré laisse sa vignette `foto:d:<e-mail>` : elle
+    // n'a plus de porteur, elle est vidée comme les autres.
+    expect(keyVerdikt("foto:d:p-rolle-lohn@josan-test.invalid", { fotoIds }).verdikt).toBe(LEEREN);
+  });
+
+  it("la forme vide suit la maison quand elle en a écrit une, la forme LUE sinon", () => {
+    expect(leerWert("state:anschlaege", { items: [{ a: 1 }] })).toEqual({ items: [] });
+    expect(leerWert("state:koordination", {})).toEqual({ todos: [], ziele: [], berichte: [] });
+    expect(leerWert("state:msgs", [1, 2, 3])).toEqual([]);
+    expect(leerWert("state:hinweise", { a: 1 })).toEqual({});
+    // Un blob : `null`, le geste même de werksReset §2bis.
+    expect(leerWert("file:abc", "data:...")).toBeNull();
+  });
+
+  it("les 66 / 44 / 24 et les réglages ressortent INTACTS, tout le reste est vide", () => {
+    const w = welt();
+    const p = plane(w);
+    const sweep = allesPlan({ plan: p, zustand: w, schluessel: [
+      zeile(STAMMDATEN_KEY, w.stammdaten), zeile(LOHNSAETZE_KEY, w.lohnsaetze),
+      zeile(FUHRPARK_KEY, w.fuhrpark), zeile(MATERIAL_KEY, w.material),
+      zeile(VERWALTUNG_KEY, w.verwaltung), zeile(DISPOPROFILES_KEY, w.dispoprofiles),
+      zeile(UNTERKUNFT_KEY, w.unterkunft), zeile(PERSONALAKTE_KEY, w.personalakte),
+      zeile(QUALIS_KEY, w.qualis), zeile("state:msgs", [{ a: 1 }]),
+      zeile("app:ui", { theme: "dunkel" }), zeile("state:lohnkonfig", { x: 1 }),
+    ] });
+    expect(sweep.offen).toEqual([]);
+
+    // LA MAISON — chaque chiffre de Wilfrid, à sa place.
+    const sd = sweep.neu[STAMMDATEN_KEY];
+    expect(sd.mitarbeiter.map((m) => m.name)).toEqual(["Alain Pierre Nguemnang"]);
+    expect(sd.funktionen).toEqual(["150 SA", "Bahnerder"]);
+    expect(sd.pausenregel).toEqual({ ab6h: 30 });
+    expect(sd.zielStunden).toBe(40);
+    expect(sd.kunden).toEqual([]);            // vidés sur ordre du 23 h 25
+    expect(sd.baustellenAdr).toEqual({});
+    expect(sweep.neu[FUHRPARK_KEY].fahrzeuge.map((f) => f.name)).toEqual(["Sprinter Nord"]);
+    expect(sweep.neu[FUHRPARK_KEY].einstellungen).toEqual({ verbrauch: 9 });
+    expect(sweep.neu[FUHRPARK_KEY].versicherungen).toEqual([]);
+    expect(sweep.neu[FUHRPARK_KEY].zuordnungen).toEqual([]);
+    expect(sweep.neu[MATERIAL_KEY].inventar.map((a) => a.name)).toEqual(["Warnweste"]);
+    expect(sweep.neu[MATERIAL_KEY].qrEinzelKategorien).toEqual({ PSA: true });
+    expect(sweep.neu[MATERIAL_KEY].bewegungen).toEqual([]);
+    const vw = sweep.neu[VERWALTUNG_KEY];
+    expect(vw.dokumentTypen.map((t) => t.name)).toEqual(["Bahnarzt-Untersuchung"]);
+    expect(vw.maFunktionen).toEqual({ [MA_ECHT]: ["150 SA"] });   // propriété des 66
+    expect(vw.psaArtikel).toHaveLength(1);                        // le catalogue
+    expect(vw.maDokumente).toEqual([]);
+    expect(vw.urlaubKonto).toEqual({});                           // écart assumé (Q46)
+    const ls = sweep.neu[LOHNSAETZE_KEY];
+    expect(Object.keys(ls.loehne)).toEqual([MA_ECHT]);
+    expect(ls.zuschlaege).toEqual({ nacht: "25" });
+
+    // LE RESTE — vidé, jamais supprimé.
+    expect(sweep.neu[PERSONALAKTE_KEY]).toEqual({ dokumente: {}, medizinischZugriffe: [] });
+    expect(sweep.neu[QUALIS_KEY]).toEqual([]);
+    expect(sweep.neu[UNTERKUNFT_KEY]).toEqual({ unterkuenfte: [] });
+    expect(sweep.neu["state:msgs"]).toEqual([]);
+    // LES RÉGLAGES — pas même réécrits : on ne touche pas ce qu'on garde.
+    expect(sweep.neu["app:ui"]).toBeUndefined();
+    expect(sweep.neu["state:lohnkonfig"]).toBeUndefined();
+  });
+
+  it("une clef que la table ne connaît pas ARRÊTE le geste", () => {
+    const w = welt();
+    const sweep = allesPlan({ plan: plane(w), zustand: w,
+      schluessel: [zeile("state:une-clef-jamais-vue", { a: 1 })] });
+    expect(sweep.offen).toEqual(["state:une-clef-jamais-vue"]);
+    expect(sweep.abweichungen).toHaveLength(1);
+    expect(sweep.abweichungen[0]).toMatch(/refuse d'ecrire/);
+  });
+
+  it("un CHAMP inconnu d'une clef mixte arrête le geste aussi", () => {
+    const w = welt();
+    w.stammdaten.einNeuesFeld = [{ x: 1 }];
+    const sweep = allesPlan({ plan: plane(w), zustand: w,
+      schluessel: [zeile(STAMMDATEN_KEY, w.stammdaten)] });
+    expect(sweep.offen).toEqual([`${STAMMDATEN_KEY}.einNeuesFeld`]);
+  });
+
+  it("`--alles` est un drapeau de LECTURE, comme le reste", () => {
+    expect(drapeauLesen(["node", "x.mjs", "--alles"])).toEqual({ anwenden: false, alles: true });
+    expect(drapeauLesen(["node", "x.mjs"])).toEqual({ anwenden: false, alles: false });
+    expect(drapeauLesen(["node", "x.mjs", "--alles", "--anwenden"])).toEqual({ anwenden: true, alles: true });
+    // `allesPlan` est PURE comme `bereinige` : aucune I/O n'y entre.
+    const i = QUELLE.indexOf("export function allesPlan(");
+    const corps = QUELLE.slice(i, QUELLE.indexOf("\n}", i));
+    for (const interdit of ["fetch(", "sql(", "execFileSync", "readFileSync", "console."])
+      expect(corps.includes(interdit), interdit).toBe(false);
+  });
+});
+
+// ============================================================
 describe("⑤ --pruefen n'écrit RIEN — la serrure, puis la source", () => {
   it("le défaut est la lecture seule, et la serrure jette si on la force", () => {
-    expect(drapeauLesen(["node", "x.mjs"])).toEqual({ anwenden: false });
-    expect(drapeauLesen(["node", "x.mjs", "--pruefen"])).toEqual({ anwenden: false });
-    expect(drapeauLesen(["node", "x.mjs", "--anwenden"])).toEqual({ anwenden: true });
+    expect(drapeauLesen(["node", "x.mjs"])).toEqual({ anwenden: false, alles: false });
+    expect(drapeauLesen(["node", "x.mjs", "--pruefen"])).toEqual({ anwenden: false, alles: false });
+    expect(drapeauLesen(["node", "x.mjs", "--anwenden"])).toEqual({ anwenden: true, alles: false });
     expect(() => drapeauLesen(["node", "x.mjs", "--force"])).toThrow(/drapeau inconnu/);
     // À l'import — donc pour tout ce banc — la serrure est FERMÉE.
     expect(schreibenSteht()).toBe(false);

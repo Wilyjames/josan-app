@@ -610,6 +610,289 @@ export function bereinige(zustand = {}, { zeugen = ZEUGEN, erwartet = ERWARTET }
       unterkuenfte: [...ukIds], dokumenttypen: [...typIds], dokumente: [...dokIds] } };
 }
 
+// ============================================================
+//  LE BALAYAGE COMPLET — `--alles`
+//
+//  ORDRE DE WILFRID, 04.09.2026, 23 h 25, répété deux fois : « je t'ai dit
+//  que TOUT doit être effacé sauf ce dont je t'ai parlé » — c'est-à-dire les
+//  66 Mitarbeiter, les 44 véhicules, les 24 articles, et ce qui se PARAMÈTRE.
+//
+//  CE QUE CE MODE CHANGE. Les deux temps précédents raisonnaient par TÉMOIN :
+//  « qu'est-ce qui porte la marque d'une campagne ? ». Celui-ci raisonne par
+//  MAISON : « qu'est-ce qui a le droit de rester ? ». Tout ce que la table
+//  ci-dessous ne nomme pas explicitement comme GARDÉ est VIDÉ — et une clef
+//  que la table ne connaît pas du tout n'est ni gardée ni vidée : elle est
+//  imprimée « À TRANCHER » et elle ARRÊTE le geste. C'est le même
+//  renversement que RESET-SEPTEMBER-INVENTAR.md §4.3 exigeait déjà des
+//  témoins (« garder par liste nommée, jamais effacer par ressemblance »),
+//  appliqué cette fois à la base entière : ce qu'un balayage ne reconnaît pas
+//  ne disparaît PAS en silence, il réveille l'opérateur.
+//
+//  CE QU'IL NE FAIT JAMAIS : supprimer une clef. Une clef vidée reçoit sa
+//  FORME VIDE (`[]`, `{}`, ou la forme nommée que ses lecteurs attendent —
+//  même règle que `RESET_DEFAULTS` de src/lib/backup.js et `LEER_FORM` de
+//  src/modules/demo/global.js : « ne jamais enregistrer `null`, plusieurs
+//  vues font `.filter`/`.map` au démarrage »). Et chaque clef touchée est
+//  sauvegardée d'abord, comme partout ici.
+// ============================================================
+
+/** Les quatre verdicts. `OFFEN` est le seul qui refuse le geste. */
+export const GARDEN = "GARDE", LEEREN = "VIDE", HAUS = "MAISON", OFFEN = "A TRANCHER";
+
+/** Les clefs MIXTES : la maison et la saisie y dorment ensemble, et le tri se
+ *  fait CHAMP PAR CHAMP (table `FELD_VERDIKT`). Ce sont exactement les clefs
+ *  que les deux premiers temps travaillaient déjà. */
+export const HAUS_KEYS = [STAMMDATEN_KEY, LOHNSAETZE_KEY, FUHRPARK_KEY, MATERIAL_KEY,
+  VERWALTUNG_KEY, DISPOPROFILES_KEY];
+
+// ------------------------------------------------------------
+//  LE VERDICT PAR CHAMP, POUR LES SIX CLEFS MIXTES.
+//
+//  La question posée à chaque champ est celle de Wilfrid, mot pour mot :
+//  « est-ce une SAISIE d'exploitation, ou une PROPRIÉTÉ des 66 / 44 / 24 ? »
+//  La réponse est écrite à côté de chacun — c'est le seul endroit du fichier
+//  où une opinion est engagée, et elle doit donc se lire.
+// ------------------------------------------------------------
+export const FELD_VERDIKT = {
+  [STAMMDATEN_KEY]: {
+    mitarbeiter: HAUS,      // LES 66 — la raison d'être du geste
+    funktionen: HAUS,       // le catalogue des fonctions : un réglage
+    pausenregel: HAUS,      // la règle de pause : un réglage
+    absenzRegeln: HAUS,     // les 7 modèles d'absence : un réglage
+    dokumentRegel: HAUS,    // la règle des papiers obligatoires : un réglage
+    rollen: HAUS,           // les 13 profils de droits : un réglage
+    zielStunden: HAUS, istToleranz: HAUS, urlaubTage: HAUS, vertragStunden: HAUS,
+    verbrauch: HAUS, verbrauchBus: HAUS, preis: HAUS, fuelBudget: HAUS,
+    dispoPin: HAUS,         // le code d'entrée de la Disposition : un réglage
+    chefTel: HAUS,          // le téléphone de la direction : un réglage
+    // `psa` est le catalogue des EPI PAR FONCTION (`psaFor`/`safeFor`,
+    // src/lib/psa.js : « quel casque, quelles chaussures pour un Bahnerder »).
+    // Ce n'est pas une saisie d'exploitation — c'est une propriété du
+    // catalogue des fonctions, qui reste. Il reste avec lui.
+    psa: HAUS,
+    // Vidés sur ordre du 23 h 25. Les 8 Kunden étaient la maison au premier
+    // temps ; Wilfrid a tranché l'inverse au troisième (« TOUT sauf les
+    // 66/44/24 »), et c'est lui qui décide. `baustellenAdr` est un carnet
+    // d'adresses de CHANTIERS — des chantiers de test, tous partis.
+    kunden: LEEREN, baustellenAdr: LEEREN,
+    // `imports` est le JOURNAL des imports déjà joués : une saisie, pas un
+    // réglage — il ne règle rien, il raconte ce qui a été fait.
+    imports: LEEREN,
+  },
+  [LOHNSAETZE_KEY]: {
+    loehne: HAUS,           // le taux de chacun des 66 : une PROPRIÉTÉ d'eux
+    zuschlaege: HAUS,       // le barème des majorations : un réglage
+    funktionsZusaetze: HAUS, // le barème par fonction : un réglage
+  },
+  [FUHRPARK_KEY]: {
+    fahrzeuge: HAUS,        // LES 44
+    einstellungen: HAUS,    // consommation, seuils : un réglage
+    // Tout le reste est de l'EXPLOITATION : qui conduisait quoi, quand, avec
+    // quels km, quelles pannes, quelles factures, quels papiers scannés.
+    zuordnungen: LEEREN, ereignisse: LEEREN, kfzKosten: LEEREN,
+    versicherungen: LEEREN, protokolle: LEEREN, dokumente: LEEREN,
+    fuehrerscheine: LEEREN, fahrzeugAnfragen: LEEREN, fahrten: LEEREN,
+  },
+  [MATERIAL_KEY]: {
+    inventar: HAUS,             // LES 24
+    qrEinzelKategorien: HAUS,   // quelles catégories portent un QR : un réglage
+    // `geloeschteStammdaten` est la pierre tombale qui empêche un article
+    // supprimé de revenir au prochain re-seed (repository.js, audit 23.07) :
+    // ce n'est pas une saisie, c'est une décision de CATALOGUE. Elle reste.
+    geloeschteStammdaten: HAUS,
+    bewegungen: LEEREN, rueckgaben: LEEREN, audit: LEEREN,
+    vorschlagEntscheidungen: LEEREN, bestellungen: LEEREN,
+  },
+  [VERWALTUNG_KEY]: {
+    dokumentTypen: HAUS,    // LES 6 vrais types
+    maFunktionen: HAUS,     // la fonction de chacun des 66 : une PROPRIÉTÉ d'eux
+    psaArtikel: HAUS,       // le catalogue PSA : un réglage
+    // Vidés. `urlaubKonto` mérite son mot : les DEUX resets de la maison le
+    // gardent (le droit à congé se paramètre, Q46), et Wilfrid a tranché
+    // l'inverse ici — « TOUT doit être effacé sauf ce dont je t'ai parlé ».
+    // La divergence est NOMMÉE au bilan pour qu'il la voie avant de cliquer.
+    urlaubKonto: LEEREN, urlaubFreigaben: LEEREN,
+    // La marque « le report de l'an dernier a été soldé pour l'année N »
+    // (`uebertragVerfallBuchen`, verwaltung/repository.js l.1292). Elle ne
+    // vaut QUE par le compte de congés qu'elle solde : le garder pendant que
+    // `urlaubKonto` repart à vide empêcherait de rejouer le solde d'une année
+    // dont plus aucun chiffre n'existe. Elle part avec lui.
+    uebertragVerfallGebucht: LEEREN,
+    maDokumente: LEEREN, schulungen: LEEREN, kostenPositionen: LEEREN,
+    medizinischZugriffe: LEEREN, psaBestellungen: LEEREN,
+    dokumentTypenPapierkorb: LEEREN, psaArtikelPapierkorb: LEEREN,
+    psaBestellungenPapierkorb: LEEREN, schulungenPapierkorb: LEEREN,
+    kostenPapierkorb: LEEREN,
+  },
+  // `state:dispoprofiles` n'a pas de champs : ses CLEFS sont les accès, et la
+  // famille `dispoprofiles` les trie déjà (les 8 réels restent).
+  [DISPOPROFILES_KEY]: null,
+};
+
+/** Les formes vides que la maison attend — copiées de `RESET_DEFAULTS`
+ *  (src/lib/backup.js) et `LEER_FORM` (src/modules/demo/global.js). Pour tout
+ *  le reste, la forme vide suit la forme LUE : une liste redevient `[]`, un
+ *  objet `{}`. On ne devine jamais une forme qu'on n'a pas sous les yeux. */
+export const LEER_FORM = {
+  "state:anschlaege": { items: [] },
+  "state:sonstige_antraege": { antraege: [], checkins: [] },
+  "state:rechnreg": { stand: "", rows: [] },
+  "state:notation": { bewertungEreignisse: [], stellungnahmen: [] },
+  "state:koordination": { todos: [], ziele: [], berichte: [] },
+  "state:personalakte": { dokumente: {}, medizinischZugriffe: [] },
+  "state:statistik": { zuordnungen: {}, eigeneKosten: [] },
+  "state:sakrakanal": { messages: [] },
+  "state:unterkunft": { unterkuenfte: [] },
+  "state:fuelreq": { anfragen: [], transaktionen: [], belege: [], bewegungen: [],
+    konten: {}, chats: [] },
+};
+
+/** La forme vide d'une clef : la forme nommée si la maison en a écrit une,
+ *  sinon la forme LUE ramenée à vide. */
+export function leerWert(key, gelesenerWert) {
+  if (Object.prototype.hasOwnProperty.call(LEER_FORM, key))
+    return JSON.parse(JSON.stringify(LEER_FORM[key]));
+  if (Array.isArray(gelesenerWert)) return [];
+  if (gelesenerWert && typeof gelesenerWert === "object") return {};
+  // Un blob (chaîne, `file:*`) ou une valeur scalaire : `null`, exactement le
+  // geste de `werksReset` §2bis (`await sSet("file:" + fileId, null)`).
+  return null;
+}
+
+/** Les clefs de RÉGLAGE PUR, gardées telles quelles. Chacune se paramètre et
+ *  ne se saisit pas — c'est la même règle du lieu que partout dans la maison
+ *  (`KOMPLETT_LEEREN` de demo/global.js les laisse déjà toutes dehors). */
+export const GARDEN_KEYS = new Set([
+  "app:ui",                       // les préférences d'affichage
+  "app:demoglobal",               // le drapeau de la démo globale
+  "state:lohnkonfig",             // la configuration de la paie
+  "state:conf", "state:conf2",    // les réglages du plan
+  "state:verf",                   // les disponibilités-types
+  "state:bareme",                 // le barème de notation
+  "state:buerokonfig",            // la configuration du bureau
+  "state:kundenkataloge",         // les catalogues clients
+  "state:unterkunft_regeln",      // les règles de logement
+  "state:fahrgemeinschaft_regeln", // les règles de covoiturage
+  "state:statistik_wirtschaftregeln", // les seuils de rentabilité
+  "state:distanzmatrix",          // un CACHE de distances : ni saisie ni réglage,
+]);                               //   l'effacer ne libère rien et coûte des appels
+
+/** Les préfixes techniques gardés : les filets de sauvetage et les caches
+ *  d'adresses (INVENTAR §4.1 : « ils ne portent aucune donnée métier, ils
+ *  évitent de repayer un géocodage »). */
+export const GARDEN_PRAEFIXE = ["backup:", "geo:", "route:", "sw:", "version:"];
+
+/** Les préfixes vidés en bloc : les blobs, le bac à sable, le plan. */
+export const LEEREN_PRAEFIXE = ["demo:", "file:", "chat:konv:", "plan:week:"];
+
+/** Les clefs vidées, nommément. Tout `KOMPLETT_LEEREN` (demo/global.js) —
+ *  c'est-à-dire ce que le Werksreset emporte déjà — PLUS les six magasins que
+ *  la sortie d'usine gardait et que le 23 h 25 emporte : la Personalakte, les
+ *  Qualis, les Unterkünfte et leurs trois clefs sœurs. */
+export const LEEREN_KEYS = new Set([
+  // ce que le Werksreset vide déjà
+  "state:warueck", "state:erinner", "state:wa", "state:ln", "state:ist",
+  "state:anwesen", "state:psaq", "state:hinweise", "state:msgs", "state:dispomsgs",
+  "state:antraege", "state:lohn", "state:lohnabschluss", "state:abschluss",
+  "state:finanzen", "state:fuelwk", "state:rechnreg", "state:brett", "state:brettack",
+  "state:showroom", "state:anschlaege", "state:anschlag_lesungen", "state:notifv2",
+  "state:notifstatus", "state:eventlog", "state:eventlog_archiv", "state:planungsfaelle",
+  "state:durchfuehrung", "state:elkontrolle", "state:sakrakanal", "state:chatindex",
+  "state:baustellenfotos", "state:rechnungzuordnung", "state:tankbelegzuordnung",
+  "state:dateien_status", "state:datencenter", "state:notation", "state:lnklaerung",
+  "state:buero", "state:nachweis", "state:fahrgemeinschaft", "state:baustelle_delete_audit",
+  "state:projekte", "state:nachtraege", "state:sonstige_antraege", "state:lohnklaerung",
+  "state:lnanfragen", "state:monatsabschluss", "state:bueroabschluss",
+  "state:unterkunft_zuordnungen", "state:unterkunft_vertraege", "state:unterkunft_zahlungen",
+  "state:fahrgemeinschaft_vorschlaege", "state:fahrgemeinschaften",
+  "state:fahrgemeinschaft_probleme", "state:statistik_entscheidungen", "state:fileindex",
+  "state:fuelreq", "state:koordination", "state:statistik", "state:admin_reset_audit",
+  "plan:index",
+  // ce que le 23 h 25 ajoute — la sortie d'usine les gardait
+  "state:personalakte", "state:qualis", "state:unterkunft",
+  "state:baustellenfotos_papierkorb", "state:fahrgemeinschaft_papierkorb",
+  "state:lohnfreigabe", "state:sentinelle", "state:steuerfaelle",
+  // Les deux clefs de SONDE, nommées telles quelles par
+  // RESET-SEPTEMBER-INVENTAR.md §4.2 : « les clefs de sonde nées d'un test et
+  // qui n'ont pas d'autre vie ». Elles ne sont lues par aucun écran.
+  "state:ft_s144_sonde", "state:ft_s144_sonde2",
+]);
+
+/** LE VERDICT D'UNE CLEF. L'ordre compte : le plus précis d'abord.
+ *  `fotoIds` porte les identifiants dont la vignette `foto:<id>` est une
+ *  PROPRIÉTÉ de la maison — les 66 Mitarbeiter. Toute autre vignette (un
+ *  témoin retiré, un accès de campagne `foto:d:<e-mail>`) est vidée. */
+export function keyVerdikt(key, { fotoIds = new Set() } = {}) {
+  const k = String(key || "");
+  if (HAUS_KEYS.includes(k)) return { verdikt: HAUS, grund: "clef mixte — tri champ par champ" };
+  if (GARDEN_KEYS.has(k)) return { verdikt: GARDEN, grund: "reglage pur" };
+  if (k.startsWith("foto:")) {
+    const id = k.slice("foto:".length);
+    return fotoIds.has(id)
+      ? { verdikt: GARDEN, grund: "vignette d'un des 66 — une propriete d'eux" }
+      : { verdikt: LEEREN, grund: "vignette sans porteur (temoin retire ou acces de campagne)" };
+  }
+  for (const p of GARDEN_PRAEFIXE) if (k.startsWith(p)) return { verdikt: GARDEN, grund: `prefixe technique « ${p} »` };
+  for (const p of LEEREN_PRAEFIXE) if (k.startsWith(p)) return { verdikt: LEEREN, grund: `prefixe « ${p} »` };
+  if (LEEREN_KEYS.has(k)) return { verdikt: LEEREN, grund: "saisie d'exploitation" };
+  return { verdikt: OFFEN, grund: "INCONNUE de la table — personne ne l'a tranchee" };
+}
+
+/** LE PLAN DU BALAYAGE COMPLET. Pure, comme `bereinige`, et bâtie SUR elle :
+ *  les six clefs mixtes gardent le tri par liste nommée (les 66, les 44, les
+ *  24, les 6, les 8) et perdent en plus tous leurs champs de saisie.
+ *
+ *  `schluessel` : [{ key, wert }] — toutes les clefs de la base, déjà lues.
+ *  Rend { zeilen, neu, offen, abweichungen } :
+ *   · `zeilen`  = une ligne par clef : { key, laenge, verdikt, grund, felder }
+ *   · `neu`     = la valeur à réécrire, clef par clef (celles qui changent)
+ *   · `offen`   = les clefs « À TRANCHER » — non vide ⇒ le geste est refusé. */
+export function allesPlan({ schluessel = [], plan, zustand = {} }) {
+  // Les 66 qui restent : leurs vignettes `foto:<id>` sont une PROPRIÉTÉ d'eux
+  // (werksReset le dit déjà : « les foto: des Mitarbeiter sont de la donnée de
+  // référence, ils suivent leur fiche et RESTENT »). Toute autre vignette n'a
+  // plus de porteur.
+  const fotoIds = new Set(((plan && plan.familien.mitarbeiter.behalten) || [])
+    .map((m) => m && m.id).filter(Boolean));
+  const zeilen = [], offen = [];
+  const neu = { ...(plan ? plan.neu : {}) };
+
+  for (const { key, wert, laenge } of schluessel) {
+    const { verdikt, grund } = keyVerdikt(key, { fotoIds });
+    const zeile = { key, laenge, verdikt, grund, felder: null };
+    if (verdikt === OFFEN) { offen.push(key); zeilen.push(zeile); continue; }
+    if (verdikt === GARDEN) { zeilen.push(zeile); continue; }
+    if (verdikt === LEEREN) {
+      const leer = leerWert(key, wert);
+      // On ne réécrit pas ce qui est DÉJÀ vide : une écriture inutile est une
+      // fenêtre de collision pour rien, et le bilan mentirait sur son travail.
+      if (JSON.stringify(wert) !== JSON.stringify(leer)) neu[key] = leer;
+      zeilen.push(zeile);
+      continue;
+    }
+    // ── HAUS : le tri champ par champ, par-dessus le tri par liste nommée.
+    const tabelle = FELD_VERDIKT[key];
+    const basis = Object.prototype.hasOwnProperty.call(neu, key) ? neu[key] : wert;
+    if (tabelle == null) { zeilen.push(zeile); continue; }   // dispoprofiles : rien à trier
+    const felder = {};
+    const kopie = { ...alsObjekt(basis) };
+    for (const [f, v] of Object.entries(alsObjekt(basis))) {
+      const fv = tabelle[f];
+      if (fv === HAUS) { felder[f] = HAUS; continue; }
+      if (fv === LEEREN) { felder[f] = LEEREN; kopie[f] = Array.isArray(v) ? [] : (v && typeof v === "object" ? {} : null); continue; }
+      felder[f] = OFFEN; offen.push(`${key}.${f}`);
+    }
+    zeile.felder = felder;
+    if (JSON.stringify(kopie) !== JSON.stringify(wert)) neu[key] = kopie;
+    zeilen.push(zeile);
+  }
+
+  const abweichungen = offen.length
+    ? [`${offen.length} clef(s)/champ(s) sans verdict — le balayage refuse d'ecrire : ${offen.join(", ")}`]
+    : [];
+  return { zeilen, neu, offen, abweichungen };
+}
+
 /** Une entrée du Verlauf, dans la forme EXACTE de `logEreignis`
  *  (src/lib/verlauf.js l.113-163). `akteur` reste « System » et `rolle` nomme
  *  l'outil : mentir sur le rôle serait pire que n'en avoir pas. */
@@ -727,9 +1010,9 @@ const jsonOderNull = (s) => { try { return JSON.parse(s); } catch { return null;
 // ------------------------------------------------------------
 export function drapeauLesen(argv) {
   const a = argv.slice(2);
-  const inconnu = a.find((x) => !["--anwenden", "--pruefen"].includes(x));
-  if (inconnu) throw new Error(`drapeau inconnu « ${inconnu} » — cet outil n'accepte que --pruefen (defaut) ou --anwenden`);
-  return { anwenden: a.includes("--anwenden") };
+  const inconnu = a.find((x) => !["--anwenden", "--pruefen", "--alles"].includes(x));
+  if (inconnu) throw new Error(`drapeau inconnu « ${inconnu} » — cet outil n'accepte que --pruefen (defaut), --alles ou --anwenden`);
+  return { anwenden: a.includes("--anwenden"), alles: a.includes("--alles") };
 }
 
 async function spurLegen(jeton, ref, eintrag) {
@@ -743,6 +1026,51 @@ async function spurLegen(jeton, ref, eintrag) {
   await schluesselSchreiben(jeton, ref, EVENTLOG_KEY, JSON.stringify(neu), log.version);
   console.log(`TRACE posee au Verlauf : « ${eintrag.aktion} » (${EVENTLOG_KEY}).`);
   return true;
+}
+
+/** TOUTES les clefs de la base, avec leur poids — la seule lecture qui
+ *  n'obéit à aucune liste, parce que le balayage complet doit voir ce que
+ *  personne n'a nommé. `value` est relue telle quelle : c'est d'elle que se
+ *  déduit la FORME vide de chaque clef. */
+async function alleSchluesselLesen(jeton, ref) {
+  const zeilen = await sql(jeton, ref,
+    `select key, value, version, coalesce(length(value), 0) as laenge from ${APP_STATE} order by key`);
+  if (!Array.isArray(zeilen)) throw new Error("listage des clefs illisible : l'API n'a pas rendu de lignes");
+  return zeilen.map((z) => ({ key: z.key, roh: z.value, version: z.version,
+    laenge: Number(z.laenge) || 0, wert: jsonOderNull(z.value) }));
+}
+
+/** Le tableau du balayage : une ligne par clef, son poids, son verdict. */
+function sweepDrucken(sweep) {
+  const par = { [GARDEN]: [], [LEEREN]: [], [HAUS]: [], [OFFEN]: [] };
+  for (const z of sweep.zeilen) par[z.verdikt].push(z);
+  console.log(`\n══ BALAYAGE COMPLET DE public.app_state — ${sweep.zeilen.length} clefs`);
+  const oktett = (n) => (n >= 1000 ? `${Math.round(n / 1000)} ko` : `${n} o`);
+  const bloc = (titel, liste, detail) => {
+    const poids = liste.reduce((s, z) => s + z.laenge, 0);
+    console.log(`\n── ${titel} : ${liste.length} clef(s), ${oktett(poids)}`);
+    for (const z of liste) {
+      console.log(`   ${z.verdikt === OFFEN ? "?" : z.verdikt === GARDEN ? "=" : z.verdikt === HAUS ? "±" : "−"} ${z.key}  (${oktett(z.laenge)})${detail ? ` — ${z.grund}` : ""}`);
+      if (!z.felder) continue;
+      for (const [f, v] of Object.entries(z.felder))
+        console.log(`       ${v === HAUS ? "GARDE " : v === LEEREN ? "VIDE  " : "??????"} ${f}`);
+    }
+  };
+  bloc("MAISON — les clefs mixtes, triees champ par champ", par[HAUS], false);
+  bloc("GARDE — reglages, filets et caches, jamais touches", par[GARDEN], true);
+  bloc("VIDE — saisies d'exploitation, forme vide ecrite", par[LEEREN], false);
+  if (par[OFFEN].length) {
+    bloc("A TRANCHER — AUCUN VERDICT, LE GESTE EST REFUSE", par[OFFEN], true);
+    console.log("   Ces clefs ne sont ni dans la table des gardees ni dans celle des videes.");
+    console.log("   Le balayage NE DEVINE PAS : il faut les nommer avant de rejouer.");
+  }
+  // Les divergences d'avec la doctrine de la maison, dites tout haut.
+  console.log("\n── DEUX ECARTS AVEC LA DOCTRINE DE LA MAISON, ASSUMES SUR ORDRE :");
+  console.log("   · state:verwaltung.urlaubKonto — les DEUX resets de l'app le GARDENT (le droit");
+  console.log("     a conge se parametre, Q46). Le 23 h 25 dit « TOUT sauf ce dont je t'ai parle » :");
+  console.log("     il est VIDE ici. Chaque salarie repartira donc a zero jour acquis.");
+  console.log("   · app:stammdaten.kunden — les 8 clients etaient « la maison » au premier temps ;");
+  console.log("     le troisieme les VIDE. Ils se resaisissent a l'ecran Stammdaten.");
 }
 
 /** Ce que l'outil a lu, prêt pour `bereinige`. */
@@ -830,11 +1158,13 @@ function saisienDrucken(gelesen) {
 }
 
 const main = async () => {
-  const { anwenden } = drapeauLesen(process.argv);
+  const { anwenden, alles } = drapeauLesen(process.argv);
   const jeton = jetonLesen();
   const ref = refLesen();
-  console.log(`projet ${ref.slice(0, 4)}… · mode ${anwenden ? "--ANWENDEN (la base sera ECRITE)" : "--pruefen (aucune ecriture)"}`);
-  console.log("RESET DE SEPTEMBRE · SECOND TEMPS — les temoins de test des REFERENCES qui survivent au Werksreset.");
+  console.log(`projet ${ref.slice(0, 4)}… · mode ${anwenden ? "--ANWENDEN (la base sera ECRITE)" : "--pruefen (aucune ecriture)"}${alles ? " · --ALLES (balayage complet)" : ""}`);
+  console.log(alles
+    ? "RESET DE SEPTEMBRE · BALAYAGE COMPLET — « TOUT doit etre efface sauf ce dont je t'ai parle » (Wilfrid, 23 h 25)."
+    : "RESET DE SEPTEMBRE · SECOND TEMPS — les temoins de test des REFERENCES qui survivent au Werksreset.");
 
   const gelesen = await schluesselLesen(jeton, ref, [...GELESENE_KEYS, ...SAISIE_KEYS]);
   const manquantes = GELESENE_KEYS.filter((k) => !gelesen[k]);
@@ -846,6 +1176,19 @@ const main = async () => {
   const plan = bereinige(zustand);
   berichtDrucken(plan, zustand, gelesen);
   saisienDrucken(gelesen);
+
+  // ── LE BALAYAGE COMPLET, quand `--alles` est demandé. Il vient APRÈS le
+  //  tri par liste nommée et se construit dessus : les six clefs mixtes ont
+  //  déjà perdu leurs témoins quand la table des champs passe dessus.
+  let sweep = null;
+  if (alles) {
+    const alleSchluessel = await alleSchluesselLesen(jeton, ref);
+    sweep = allesPlan({ schluessel: alleSchluessel, plan, zustand });
+    sweepDrucken(sweep);
+    Object.assign(plan.neu, sweep.neu);
+    for (const k of alleSchluessel) if (!gelesen[k.key]) gelesen[k.key] = { value: k.roh, version: k.version };
+    plan.abweichungen.push(...sweep.abweichungen);
+  }
 
   const zuSchreiben = Object.keys(plan.neu).filter((k) => gelesen[k]);
   const ohneZeile = Object.keys(plan.neu).filter((k) => !gelesen[k]);
