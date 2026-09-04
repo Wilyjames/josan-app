@@ -3921,7 +3921,9 @@ td.red,td.red b{color:${C.red}}
 [data-theme=dark] .wchip.green{background:#1E3524;color:#8FD19E!important}
 [data-theme=dark] .kf-chip.orange{background:#2E2213;color:#D9A05B}
 /* K-1927 la croix du panneau de la cloche (26 px) ; K-1926 ✎ et × des Mitteilungen (41 / 25 px) ; K-1924 le « · » de la matrice Dokumente (32 px) : la HAUTEUR etait tenue par la loi globale, la LARGEUR non. */
-@media(max-width:820px){.nc-close{width:44px;height:44px}.bub-akt .linkbtn,.chat-anhang-chip .linkbtn{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}.btn-ghost.sm{min-width:44px}}
+.ma-punkt.amber{color:${C.amber}}.ma-punkt.green{color:${C.green}}[data-theme=dark] .ma-punkt.amber{color:#D9A05B}[data-theme=dark] .ma-punkt.green{color:#8FD19E} /* K-1946 : les glyphes • ✓ du Monatsabschluss */
+[data-theme=dark] .kf-chip.orange{color:#D9A05B!important} /* K-1946 : ANSEHEN gardait l encre claire posee en ligne */
+@media(max-width:820px){.nc-close{width:44px;height:44px}.edp-del{min-width:44px;min-height:44px} /* K-1947 : la croix × des Mitteilungen est un .edp-del hors .pause-row */.bub-akt .linkbtn,.chat-anhang-chip .linkbtn{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}.btn-ghost.sm{min-width:44px}}
 .abw-fg-entschieden{display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 3px 0;}
 .kf-item.st-papierkorb .kf-item-t{text-decoration:line-through;text-decoration-thickness:1px}
 .kf-item.st-papierkorb .kf-chip{filter:grayscale(1)}

@@ -245,9 +245,42 @@ export const MESURE_ECRAN = (estMobile) => `(() => {
     const l = e.closest("label");
     return l && l.contains(e) ? l.getBoundingClientRect() : e.getBoundingClientRect();
   };
-  let L2 = { verdict: true, fautifs: [], hors_cible: [], fautifs_roh_nb: 0, ziele_nb: 0,
+  // ============================================================
+  //  04.09.2026 · K-1948 — LA LOI DU POUCE N'EST PAS APPLIQUEE AU POSTE
+  //  DE TRAVAIL, ET ELLE DOIT LE DIRE AU LIEU DE RENDRE UN BLOC MUET.
+  //
+  //  LE FAIT MESURE (couloir A, ronde 9, SCHIRM-COULOIR-A-RONDE9-*.json) :
+  //  NEUF sondes A9 sortent SANS MESURE sur la meme phrase — « L2 (loi du
+  //  pouce) sur <sonde> @ <cle>_arbeitsplatz1280 — cibles interactives
+  //  visibles : 0 objet(s) lu(s) a l'ecran, il en faut au moins 1 pour
+  //  conclure ». Sept d'entre elles n'avaient AUCUN autre defaut : la
+  //  garde K-1928 bascule le lauf entier en exit 2 (OHNE MESSUNG).
+  //
+  //  LA CAUSE, ET ELLE EST ICI : la boucle de L2 ne tourne QUE sous
+  //  « estMobile ». A 1280 px elle ne tourne pas — mais le bloc L2 partait
+  //  quand meme au rapport avec « verdict: true » et « ziele_nb: 0 », c'est a
+  //  dire la signature EXACTE que la garde du cadre (schirm.mjs, K-1928)
+  //  cherche pour refuser un vert rendu sur zero cible. La garde faisait
+  //  son travail ; ce qu'elle lisait etait un aveu que personne n'avait
+  //  ecrit : « aucune cible lue » alors que la verite est « la loi n'a
+  //  pas ete appliquee a cette largeur ». Ce ne sont pas les memes faits.
+  //
+  //  LA REPARATION. Au poste de travail, la mesure ne rend PLUS de bloc
+  //  « L2 » du tout — elle rend « L2_nicht_angewandt », qui NOMME la largeur
+  //  et la raison. Le cadre passe alors son chemin (if (!L2) continue)
+  //  parce qu'il n'y a aucune pretention de mesure a juger, et le
+  //  telephone garde K-1928 intact : la ou la loi tourne, un vert sur
+  //  zero cible reste refuse. On n'affaiblit pas la garde, on cesse de
+  //  lui mentir.
+  // ============================================================
+  const L2_ANGEWANDT = ${estMobile};
+  // « angewandt » : le releve se DECLARE. C'est le temoin le plus fort de
+  // la garde du cadre (verdikt.mjs, daumenAnspruch) — il ne se deduit de
+  // rien. La largeur tactile dit OUI, le poste de travail ne dit rien du
+  // tout puisqu'il ne rend plus de bloc.
+  let L2 = { angewandt: L2_ANGEWANDT, verdict: true, fautifs: [], hors_cible: [], fautifs_roh_nb: 0, ziele_nb: 0,
     regel: "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)" };
-  if (${estMobile}) {
+  if (L2_ANGEWANDT) {
     for (const e of visibles("button, a[href], input, select, textarea, [role=button]")) {
       const brut = e.getBoundingClientRect();
       // K-1928 (04.09.2026) : le compte des CIBLES EXAMINEES, a cote du
@@ -318,7 +351,20 @@ export const MESURE_ECRAN = (estMobile) => `(() => {
       texte: t.slice(0, 40), scrollWidth: td.scrollWidth, clientWidth: td.clientWidth,
     });
   }
-  return { L1, L2, L3, tronques, cellulesMontant, tables: visibles("table").length };
+  // K-1948 : au poste de travail, PAS de bloc L2 — un bloc absent ne se
+  // confond avec rien ; un bloc a zero cible se confondait avec un vert
+  // vole. Ce que la mesure sait, elle le dit dans le bloc nomme.
+  const largeur = Math.round((doc && doc.clientWidth) || 0);
+  return { L1,
+    L2: L2_ANGEWANDT ? L2 : null,
+    L2_nicht_angewandt: L2_ANGEWANDT ? null : {
+      breite: largeur,
+      regel: L2.regel,
+      grund: "la loi du pouce (>=44 px) est une loi du DOIGT : elle ne se mesure qu'aux"
+        + " largeurs declarees mobiles par la sonde. A " + largeur + " px cette mesure n'a pas"
+        + " ete faite — ce n'est ni un OUI, ni un NON, ni une cible manquante (K-1948).",
+    },
+    L3, tronques, cellulesMontant, tables: visibles("table").length };
 })()`;
 
 // 03.09.2026 — `montantsAttendus` : « au moins un tableau » et « au moins une

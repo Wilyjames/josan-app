@@ -25,6 +25,9 @@ import { DISPO_ALLOW } from "../../lib/roles.js";
 import { queryClient } from "../../data/queryClient.js";
 // 04.09.2026 - R6 : le motif obligatoire d une correction se nettoie comme partout.
 import { clean } from "../../lib/format.js";
+// 04.09.2026 - K-0318 : la garde de pose lit la cellule, donc elle doit savoir
+// quel homme un NOM designe (les semaines anciennes n'ont pas d'identifiant).
+import { maByName } from "../../lib/lohn.js";
 import { tt } from "../../i18n.js";
 import { hinweiseZuNotifications, wendeStatusAn, wirdGeliefert, istKontoZiel } from "./logic.js";
 import { hinfaelligeMeldungIds } from "./ereignisse.js";
@@ -1223,4 +1226,43 @@ function spiegleNotifTabelle(n) {
       ziel: (n && n.ziel) || null, id: (n && n.id) || null,
     } });
   })().catch((e) => console.warn("[notifications] Spiegel tables", e));
+}
+
+// ============================================================
+//  04.09.2026 (ronde 9, correcteur app-jsx) — K-0318 : LA GARDE DE
+//  DEDUPLICATION DE LA POSE CESSE DE DEPENDRE DU MONTAGE.
+//
+//  Le rempart contre le doublon de « Neue Schicht zugewiesen » etait un Set
+//  porte par un `useRef` (App.jsx l.2802) : il NAIT AVEC LE COMPOSANT. Quitter
+//  le Wochenplan et y revenir remonte `PlanEdit` (App.jsx l.2286, sans `key`)
+//  et le vide. Mesure du banc `agenten-fix-k0318-…` : `zellenEntscheidung`
+//  rend `zugewiesen` des que le champ est un champ de NOM qui resout
+//  quelqu'un — SANS exiger que la personne ait change. Une cellule deja
+//  occupee qu'on edite (un espace de trop, la forme decoree « Nom · Ville »
+//  choisie dans la liste, une casse corrigee) entre donc dans la branche de
+//  notification avec `entfernt` VIDE : rien ne rend la clef, et apres un
+//  remontage le meme homme reapprend une affectation qu'il connaissait deja.
+//
+//  LA GARDE LIT LA CELLULE, PAS UN SOUVENIR. Une donnee ne se vide pas au
+//  remontage : si la personne assignee tenait DEJA cette cellule (par son
+//  identifiant, ou par son nom pour les semaines anciennes qui n'en ont pas),
+//  la pose n'est pas neuve et l'avis ne part pas. Le chemin de
+//  re-notification du 03.09 (agents R8/A6) reste intact : une cellule videe
+//  ne porte plus personne, la repose du meme nom previent de nouveau.
+// ============================================================
+/** `true` si `zugewiesen` (un identifiant de MA) n'occupait PAS deja la cellule. */
+export function zuweisungIstNeuAufDerZelle({ stammdaten = null, zelle = null, zugewiesen = "" } = {}) {
+  const ziel = clean(zugewiesen);
+  if (!ziel) return false;
+  const z = zelle || {};
+  const schonDa = new Set();
+  for (const roh of [z.maId, z.abMaId]) { const c = clean(roh); if (c) schonDa.add(c); }
+  for (const roh of [z.gemeldet, z.abgerechnet]) {
+    const name = clean(roh);
+    if (!name) continue;
+    const ma = maByName(stammdaten, name);
+    const id = clean(ma && ma.id);
+    if (id) schonDa.add(id);
+  }
+  return !schonDa.has(ziel);
 }

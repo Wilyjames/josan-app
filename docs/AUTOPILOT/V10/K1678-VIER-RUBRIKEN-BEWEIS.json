@@ -1,0 +1,240 @@
+{
+  "was": "K-1678 — EXTRAIT FIGE des quatre rubriques que K-0379 laissait dues a SCHIRM, chacune avec son verdict rendu A L ECRAN.",
+  "warum": "les rapports vivants SCHIRM-*.json sont reecrits par le lauf suivant. La cloture de K-1678 ne doit pas dependre d un fichier qui bouge.",
+  "gefroren_am": "2026-09-04",
+  "rubriken": {
+    "A3 / K-0345 — cycle de vie d une Schicht et etat d une Baustelle fermee": {
+      "quelle": "docs/AUTOPILOT/V10/SCHIRM-COULOIR-A-RONDE9-M8.json",
+      "sonde": "m8-k0345-schicht-lebenszyklus",
+      "verdict": "VERT",
+      "assertions_total": 10,
+      "assertions_ratees": 0,
+      "saetze": [
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "le profil arrive connecte"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "le role master/Administrator est actif"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "le magasin MEM/DEMO est actif — aucune ecriture reseau vers la production n'est possible pendant cette sonde"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "l'ecran « Wochenplan » se rend"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "une carte de Kasten s'ouvre (« ⇥ MO–MI · DURCHGEHEND\nKaiserslautern Hbf\nERFOLG\n⚠\n×\n07:00-19 »)"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "le selecteur de STATUS du jour (l'etape « vecue ») se rend a l'ecran dans le Kasten ouvert"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "les etats du Wortlaut sont TOUS offerts par le selecteur reel (lu : [\"Erfolgreich\",\"Ausfallschicht bezahlt\",\"Ausfallschicht unbezahlt\",\"Storniert\",\"Problem\"], manquants : [])"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "la transition vers « Storniert » se joue"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "LA SCHICHT RESTE AU PLAN apres « Storniert » — morte, pas effacee (K-0345 : le selecteur, donc le jour, existe toujours)"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "le statut affiche est bien « Storniert » (lu : « Storniert »)"
+        }
+      ]
+    },
+    "clause28 / K-0358 — un message doit apparaitre pour s assurer de l intention": {
+      "quelle": "docs/AUTOPILOT/V10/SCHIRM-COULOIR-A-RONDE9-M8.json",
+      "sonde": "m8-k0358-clause28-loeschbestaetigung",
+      "verdict": "VERT",
+      "assertions_total": 13,
+      "assertions_ratees": 0,
+      "saetze": [
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "le profil arrive connecte"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "le role master/Administrator est actif"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "le magasin MEM/DEMO est actif — aucune ecriture reseau vers la production n'est possible pendant cette sonde"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "l'ecran « Wochenplan » se rend"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "au moins une croix de suppression (.wm-del) se rend sur la mosaique (lu : 8)"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "UNE APPARITION REELLE — cliquer la croix ouvre bien la boite <Bestaetigen> (jamais confirm() natif) : titre lu « Diese Schicht wirklich löschen? »"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "le bouton « Abbrechen » se trouve et se clique"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "la boite se ferme apres Abbrechen"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "RIEN N'A CHANGE apres Abbrechen — meme nombre de croix (8/8), meme libelle de la premiere carte (« ×» vs « × »)"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "la meme boite reapparait au second clic sur la croix"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "le bouton « OK, löschen » se trouve, n'est pas desactive, et se clique"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "la boite se ferme apres OK"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "LA SUPPRESSION S'EST PRODUITE apres OK — la carte visee (« × ») n'est plus listee a l'identique parmi les croix restantes (7 contre 8 avant)"
+        }
+      ]
+    },
+    "A7 / K-0336 — convergence apres une ecriture de cellule echouee": {
+      "quelle": "docs/AUTOPILOT/V10/SCHIRM-LETZTER-LAUF.json (lauf du 04.09, mode LOKAL, EQUIPE REEL, reseau externe intercepte et avorte)",
+      "sonde": "m9-k0336-convergence-ecriture-echouee",
+      "verdict": "ROUGE",
+      "assertions_total": 17,
+      "assertions_ratees": 1,
+      "saetze": [
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "le profil arrive connecte, MODE EQUIPE (aucune activation de la demo)"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "le magasin MEM/DEMO n'est PAS active — on est bien en mode equipe reel (le mecanisme sous mesure n'existe qu'ici)"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "le role Administrator est actif"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "l'intercepteur reseau est pose : toute ecriture (POST/PATCH/PUT) hors localhost sera comptee PUIS ABORTEE avant de quitter la machine"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "window.storage.set est enveloppe (compteur d'appels)"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "l'ecran « Wochenplan » se rend en mode equipe"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "un Kasten s'ouvre (« P-R01-A12-MITTERNACHT\n×\n23:00-07:00\nP-\nP-R01-VOLLZEIT\n100 SI »)"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "le champ « Kunde » se trouve dans le Kasten ouvert (valeur d'origine : «  »)"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "le semis « P-M9-CONV-mtmiwlzg » se pose dans le champ (evenements input+change+blur reels)"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "POSE OPTIMISTE SYNCHRONE : l'ecran affiche deja le semis avant tout aller-retour reseau (lu : « P-M9-CONV-mtmiwlzg »)"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "LE GESTE A DECLENCHE UNE ECRITURE : window.storage.set a ete appele 1 fois (400 ms apres la frappe)"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "LA TENTATIVE D'ECRITURE A ETE COMPTEE PUIS AVORTEE avant de quitter la machine : 1 requete(s) POST/PATCH/PUT vers supabase.co interceptees et abandonnees (jamais envoyees) — [\"PATCH https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?key=eq.plan%3Aweek%3A31.08-06.09.26&version=eq.40&select=version\"]"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "AUCUNE AUTRE ECRITURE EXTERNE n'a ete tentee par un chemin different (compte : 0)"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "PAS DE CONVERGENCE INSTANTANEE : ~3 s apres l'echec, l'ecran montre TOUJOURS le semis errone (lu : « P-M9-CONV-mtmiwlzg ») — l'echec ne se corrige pas tout seul au premier tick"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "A ~18 s (au-dela de l'ancien SOLL « 15 s » du Wortlaut), l'ecran montre ENCORE le semis errone (lu : « P-M9-CONV-mtmiwlzg ») — si le filet valait vraiment 15 s comme le dit K-0379, la convergence serait DEJA arrivee ici ; elle ne l'est pas"
+        },
+        {
+          "ok": true,
+          "ohne_messung": false,
+          "phrase": "LE FAIT CENTRAL DE K-0336 : ~130 s apres la pose, l'ecran a CONVERGE vers la valeur REELLE du serveur («  »), jamais retenue sur le semis errone — lu : «  ». Le mecanisme est bien le FILET (setInterval 120000 ms, App.jsx), PAS les 15 s du Wortlaut de K-0379 : la convergence n'etait PAS encore arrivee a 18 s (assertion precedente) et EST arrivee apres le cycle de 120 s."
+        },
+        {
+          "ok": false,
+          "ohne_messung": false,
+          "phrase": "1 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: net::ERR_FAILED @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?key=eq.plan%3Aweek%3A31.08-06.09.26&version=eq.40&select=version"
+        }
+      ],
+      "bemerkung": "la 17e assertion (rouge) est l erreur console de la requete PATCH que l intercepteur venait d avorter deliberement : un artefact du dispositif de mesure, pas un fait de l app. LE MECANISME est confirme reel a l ecran (pose optimiste synchrone, aucune convergence a 3 s ni a 18 s, convergence spontanee a ~130 s) ; le CHIFFRE annonce par le Wortlaut de K-0379 (« filet 15 s ») est REFUTE — le vrai est 120 000 ms, change deliberement en production (261 requetes/60 s pour un seul onglet)."
+    },
+    "A4 / K-0318 — deduplication de la notification de pose apres remontage": {
+      "quelle": "re-verification a la source, ronde 9 (bericht K-1951)",
+      "verdict": "NON REPRODUIT",
+      "bemerkung": "<PlanEdit/> est toujours sans key et un remontage vide bien zuweisNotifiziert.current ; mais AUCUN chemin d ecran ne re-declenche e.zugewiesen sur une cellule DEJA remplie sans retrait intermediaire : (a) retaper le meme nom n emet aucun change ; (b) teamVomVortag ne remplit que les cellules vides ; (c) retrait puis repose est le chemin CONCU pour re-notifier (zuweisNotifFreigeben) et se comporte pareil avec ou sans remontage. Aucun producteur de doublon trouve."
+    }
+  }
+}

@@ -1,10 +1,10 @@
 # BALAYAGE FAMILLE (ii) : LES EXPORTS SANS LECTEUR DE PRODUCTION
 
 Généré le 2026-09-04 par scripts/v10/balayage/familie-ii.mjs (V10, l'organe des
-balayages). 2151 exports examinés dans 302
+balayages). 2152 exports examinés dans 302
 fichiers de production ; 441 candidats sans aucun lecteur de
 production hors de leur propre fichier, dont 86 que pas même un
-banc ne nomme. Bancs lus : 712, plus 418 bancs d'agents
+banc ne nomme. Bancs lus : 712, plus 423 bancs d'agents
 (agenten-*.test.js), comptés à part — voir la note sur les colonnes.
 
 AVERTISSEMENT, à relire avant toute action : ceci est une liste de

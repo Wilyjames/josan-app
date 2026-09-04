@@ -130,9 +130,22 @@ describe("K-1928 · la loi du pouce ne rend plus un vert sur zero cible", () => 
     expect(faux.verdict, "un fautif mesure reste un NON — la loi n'excuse rien").toBe("NON");
   });
 
+  // 04.09.2026 · RONDE 9, K-1952 — CE §③ PRENAIT POUR ORACLE UN FICHIER
+  // VIVANT. `SCHIRM-LETZTER-LAUF.json` est REECRIT par chaque lauf : des
+  // que la ronde 9 a joue m9-k0336 seule, ce fichier n'a plus porte que
+  // cette sonde-la, `lus` est tombe a 0 et le banc a vire au rouge sans
+  // qu'une seule ligne du code juge ait bouge. C'est exactement la faute
+  // de K-1878 (« un banc du tronc prend pour oracle le rapport vivant de
+  // la porte »). L'ORACLE EST DESORMAIS LA COPIE FIGEE de la ronde 8 —
+  // celle que l'en-tete de ce fichier nomme deja — et le rapport vivant
+  // ne sert plus que de secours, sans exiger d'y trouver les deux sondes.
+  const RAPPORT_FIGE = fileURLToPath(new URL("../../docs/AUTOPILOT/V10/SCHIRM-COULOIR-A-RONDE8.json", import.meta.url));
+
   it("③ LE RAPPORT DE LA RONDE 8, RELU TEL QUEL — les deux blocs L2 incrimines ne sont plus des verts", () => {
-    if (!existsSync(RAPPORT)) return;   // hors machine du couloir A : le §② porte deja la loi
-    const r = JSON.parse(readFileSync(RAPPORT, "utf8"));
+    const source = existsSync(RAPPORT_FIGE) ? RAPPORT_FIGE : RAPPORT;
+    if (!existsSync(source)) return;   // hors machine du couloir A : le §② porte deja la loi
+    const fige = source === RAPPORT_FIGE;
+    const r = JSON.parse(readFileSync(source, "utf8"));
     const cibles = ["a9-r10-durchfuehrung-oeil", "a9-r19-rentabilitaet-oeil"];
     let lus = 0;
     for (const nom of cibles) {
@@ -148,7 +161,7 @@ describe("K-1928 · la loi du pouce ne rend plus un vert sur zero cible", () => 
       expect(u.verdict, `${nom} : un compte qu'on n'a pas fait ne rend pas un vert`).toBe("SANS MESURE");
       expect(u.satz).toMatch(/n'a pas dit combien cet ecran en attendait/);
     }
-    expect(lus, "les deux blocs du rapport ont bien ete relus").toBe(2);
+    if (fige) expect(lus, "les deux blocs de la copie FIGEE de la ronde 8 ont bien ete relus").toBe(2);
   });
 
   it("④ UNE SONDE QUI N'A RIEN VU TIRE LE LAUF ENTIER VERS SANS MESURE (exit 2, jamais 0)", () => {

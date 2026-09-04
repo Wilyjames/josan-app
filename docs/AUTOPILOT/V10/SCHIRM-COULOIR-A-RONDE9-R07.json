@@ -1,0 +1,220 @@
+{
+  "joue_le": "2026-09-04T05:34:26.533Z",
+  "rapport": "SCHIRM-COULOIR-A-RONDE9-R07.json",
+  "aufruf": "--serveur --url http://localhost:4194 --profil C:/Users/wilfr/JosanV10/couloirs/profil-SCHIRMA9 --filtre a9-r07",
+  "base": "http://localhost:4194",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "a9-r07-dokumente-matrix",
+      "origine": "R07 · A9 point (a) — « Dokumente & Scheine » : la matrice Mitarbeiter × Dokumenttypen defile dans son cadre au telephone, la page non",
+      "verdict": "OHNE MESSUNG",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecte"
+        },
+        {
+          "ok": true,
+          "phrase": "le role master est actif (l'ecran de la Verwaltung lui est offert)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'ecran « Dokumente & Scheine » se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "r07-dokumente @ arbeitsplatz1280 (1280px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r07-dokumente @ arbeitsplatz1280 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r07-dokumente @ arbeitsplatz1280 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r07-dokumente @ handy390 (390px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r07-dokumente @ handy390 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r07-dokumente @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 195 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+        },
+        {
+          "ok": true,
+          "phrase": "r07-dokumente @ handy390 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "la matrice est rendue (tableaux : 2, 77 ligne(s) × 8 colonne(s))"
+        },
+        {
+          "ok": true,
+          "phrase": "la matrice vit DANS un cadre a defilement (classe lue : table-scroll) — sans lui elle pousserait la page"
+        },
+        {
+          "ok": true,
+          "phrase": "la grille GLISSE quand on la pousse au telephone (a_glisse : true, 8 colonne(s))"
+        },
+        {
+          "ok": true,
+          "phrase": "apres avoir pousse la grille a droite, la colonne des noms reste LISIBLE (position CSS : sticky ; lu : {\"left\":27,\"right\":329,\"visible\":true,\"texte\":\"👤 Alain Pierre NguemnangGESPE\"})"
+        },
+        {
+          "ok": null,
+          "ohne_messung": true,
+          "phrase": "a9-r07-dokumente-matrix @ r07-dokumente_arbeitsplatz1280 — L2 : SANS MESURE — L2 (loi du pouce) sur a9-r07-dokumente-matrix @ r07-dokumente_arbeitsplatz1280 — cibles interactives visibles : 0 objet(s) lu(s) a l'ecran, il en faut au moins 1 pour conclure ; l'instrument n'a pas dit combien cet ecran en attendait — c'est le premier defaut a reparer (K-1928 : un verdict rendu sur zero objet n'est pas une preuve, c'est une absence de mesure deguisee en preuve). [0 fautif(s) juge(s) sur 0 cible(s) lue(s), dont 0 sous 44 px a la boite brute, 0 hors cible (doigt traversant)]"
+        }
+      ],
+      "mesures": {
+        "r07_navigation": {
+          "ok": true,
+          "aktiv": "Dokumente & Scheine",
+          "gewollt": "Dokumente & Scheine"
+        },
+        "r07-dokumente_arbeitsplatz1280": {
+          "L1": true,
+          "L2": {
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 0,
+            "ziele_nb": 0,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 2,
+          "montants_coupes": []
+        },
+        "r07-dokumente_handy390": {
+          "L1": true,
+          "L2": {
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 0,
+            "ziele_nb": 195,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 2,
+          "montants_coupes": [],
+          "L2_urteil": {
+            "zustand": "OUI",
+            "ziele": 195,
+            "grund": null
+          }
+        },
+        "r07-dokumente_handy390_L2_urteil": {
+          "zustand": "OUI",
+          "ziele": 195,
+          "grund": null
+        },
+        "r07_matrice_handy390": {
+          "tableaux": 2,
+          "lignes": 77,
+          "colonnes": 8,
+          "cadre_present": true,
+          "cadre_classe": "table-scroll",
+          "a_glisse": true,
+          "colonne_noms_position": "sticky",
+          "colonne_noms_apres_poussee": {
+            "left": 27,
+            "right": 329,
+            "visible": true,
+            "texte": "👤 Alain Pierre NguemnangGESPE"
+          },
+          "radar_ligne": "NICHT PLANBAR (71)"
+        },
+        "r07_radar_nicht_planbar_lu": "NICHT PLANBAR (71)"
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "OHNE MESSUNG",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-SCHIRMA9",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 3.4,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-04T06:29:56.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « SCHIRMA9 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-04T05:14:13.162Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "ohne_messung": {
+    "warum": "SANS MESURE : 1 sonde(s) sur 1 ont joue SANS TROUVER D'OBJET a mesurer — la premiere : a9-r07-dokumente-matrix (K-1928 : un vert obtenu sur zero objet n'est pas une preuve, c'est une absence de mesure deguisee en preuve)",
+    "uebersprungen": 0,
+    "ohne_objekt": 1,
+    "ohne_objekt_sondes": [
+      "a9-r07-dokumente-matrix"
+    ],
+    "daumen_ohne_zaehlung": [],
+    "gespielt": 1,
+    "geplant": 1,
+    "fuer_den_leser": "SANS MESURE n'est ni un vert ni un rouge de l'app : c'est un ROUGE D'INSTRUMENT. La Porte (P5/P7) et la ronde du couloir A ne deploient rien sur ce lauf et ne concluent rien de la production."
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

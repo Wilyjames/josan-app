@@ -69,4 +69,31 @@ describe("K-1924 / K-1926 / K-1927 · la LARGEUR de pouce, la ou seule la hauteu
     const vw = lire("src/modules/verwaltung/components/VerwaltungBereich.jsx");
     expect(vw).toMatch(/className=\{"btn-ghost sm no-print" \+ \(istVoraussetzungTyp\(t\) \? " fp-typ-on" : ""\)\}/);
   });
+  // 04.09 (08 h), ronde 9 — la croix « × » des Mitteilungen n est PAS un .linkbtn : la sonde a lu
+  // la classe « edp-del » (K-1947), qui n avait ses 44 px que sous .pause-row.
+  it("le « × » des Mitteilungen (.edp-del, hors .pause-row) fait au moins 44 px (K-1926, K-1947)", () => {
+    expect(bloc).toMatch(/\.edp-del\{min-width:44px;min-height:44px\}/);
+  });
+});
+
+// ============================================================
+//  04.09.2026 (08 h), ronde 9 — K-1946 : la sonde a montre que le correctif de 07 h avait
+//  rate ses cibles. Les glyphes « • » / « ✓ » du Lohn-Monat vivent dans MonatsAbschluss.jsx
+//  (encre en ligne C.amber / C.green, PAS le Chip d App.jsx), et « ANSEHEN » est un
+//  .kf-chip.orange dont l encre AMBER_LESBAR est posee en ligne : le jeton sombre doit gagner.
+// ============================================================
+describe("K-1946 · les vraies cibles du theme sombre du Lohn-Monat", () => {
+  it("les glyphes • et ✓ du Monatsabschluss portent une CLASSE (ma-punkt), plus d encre en ligne", () => {
+    const ma = lire("src/modules/abschluss/components/MonatsAbschluss.jsx");
+    expect(ma).toMatch(/className=\{"ma-punkt " \+ \(p\.offen \? "amber" : "green"\)\} style=\{\{ fontWeight: 900, width: 20 \}\}/);
+    expect(ma).not.toMatch(/style=\{\{ color: p\.offen \? C\.amber : C\.green/);
+    expect(styles).toMatch(/\.ma-punkt\.amber\{color:\$\{C\.amber\}\}\.ma-punkt\.green\{color:\$\{C\.green\}\}\[data-theme=dark\] \.ma-punkt\.amber\{color:#D9A05B\}\[data-theme=dark\] \.ma-punkt\.green\{color:#8FD19E\}/);
+    // sur le fond de carte sombre (#1B222D), la ou la sonde les a lus
+    expect(kontrast("#D9A05B", "#1B222D")).toBeGreaterThanOrEqual(4.5);
+    expect(kontrast("#8FD19E", "#1B222D")).toBeGreaterThanOrEqual(4.5);
+  });
+  it("« ANSEHEN » (.kf-chip.orange, encre en ligne) recoit l encre sombre par un jeton qui gagne", () => {
+    expect(styles).toMatch(/\[data-theme=dark\] \.kf-chip\.orange\{color:#D9A05B!important\}/);
+    expect(kontrast("#D9A05B", "#2E2213")).toBeGreaterThanOrEqual(4.5);
+  });
 });

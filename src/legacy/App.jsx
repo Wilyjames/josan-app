@@ -71,7 +71,7 @@ import { planungRepository } from "../data/repositories/planung.js";
 import { queryClient } from "../data/queryClient.js";
 import { useQuery } from "@tanstack/react-query";
 import { NotificationBell, PushOptIn } from "../modules/notifications/index.js";
-import { notificationsRepository, seedeDemoNotifications } from "../modules/notifications/repository.js";
+import { notificationsRepository, seedeDemoNotifications, zuweisungIstNeuAufDerZelle } from "../modules/notifications/repository.js";
 import { KRANK_IM_URLAUB_EMPFAENGER, urlaubstageImKrank, antragStatusMeldung } from "../modules/abwesenheit/logic.js";
 import AbwesenheitWaechter from "../modules/abwesenheit/components/AbwesenheitWaechter.jsx";
 import { stornoNotifikationen, materialGeplantNotif, stornoMeldungFaellig, stornoAufgehoben, hinfaelligeStornoNotifs, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif, veralteteSchichtNotifs, DISPO_BOXEN_BEI_STORNO, rechtEntzogenNotif } from "../modules/notifications/ereignisse.js";
@@ -4210,7 +4210,20 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       // `.has(key)` et elle se présentait au chantier. Reposer un nom rend sa
       // clef de retrait, sur CETTE ligne (la clef porte `pi`).
       entferntNotifiziert.current.delete(`${week.tag}:${bi}:${d}:${pi}:${e.zugewiesen}`);
-      if(!zuweisNotifiziert.current.has(key)){zuweisNotifiziert.current.add(key);
+      // 04.09.2026 (ronde 9), K-0318 — LA GARDE QUI SURVIT AU REMONTAGE.
+      // `zuweisNotifiziert` naît avec le composant : sortir du Wochenplan et y
+      // revenir remonte `PlanEdit` (l.2286, sans `key`) et vide le Set. Or
+      // `zellenEntscheidung` rend `zugewiesen` dès que le champ est un champ de
+      // NOM qui résout quelqu'un — sans exiger que la personne CHANGE : éditer
+      // une cellule qui reste occupée par le même homme (un espace de trop, la
+      // forme décorée « Nom · Ville » choisie dans la liste, une casse corrigée)
+      // entre ici avec `entfernt` VIDE, donc sans rendre aucune clef. Après un
+      // remontage, il réapprenait une affectation qu'il connaissait déjà.
+      // La garde de DONNÉE lit la cellule d'AVANT le patch : ce qui y était déjà
+      // n'est pas une pose neuve. Une cellule vidée, elle, ne porte plus
+      // personne — la repose du même nom prévient de nouveau (agents R8/A6).
+      if(zuweisungIstNeuAufDerZelle({stammdaten:data.stammdaten,zelle,zugewiesen:e.zugewiesen})
+        &&!zuweisNotifiziert.current.has(key)){zuweisNotifiziert.current.add(key);
         const baustelle=spurBaustelle();
         melde(schichtZuweisungNotif(e.zugewiesen,baustelle,{wi,weekTag:week.tag,block:bi,tag:d}));}}
     (f==="auto"?mutAuto:mut)(w=>{Object.assign(w.blocks[bi].pers[pi].perDay[d],e.patch);});};

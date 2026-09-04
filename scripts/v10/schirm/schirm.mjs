@@ -99,6 +99,12 @@ import { anmeldenImFenster, coffreVorhanden } from "../oeil/anmeldung-im-fenster
 // K-1761 §3 : le verdict d'un lauf qui n'a pas tout mesure — fonction pure,
 // donc JOUABLE par un banc (schirm.mjs, lui, ouvre Chrome a l'import).
 import { laufVerdikt, messungVerdikt, daumenVerdikt } from "./verdikt.mjs";
+// K-1948 (04.09.2026) — une SECONDE ligne, deliberement : la ligne
+// ci-dessus est relue mot pour mot par le banc de K-1928
+// (agenten-fix-instrument-k1928-daumen-ohne-ziel.test.js, ⑦ « la loi est
+// importee de verdikt.mjs, jamais reecrite ici »). On n'affaiblit pas une
+// preuve verte pour se faire de la place : on ajoute a cote.
+import { daumenAnspruch } from "./verdikt.mjs";
 // K-1883 : la resolution des captures est CELLE du pilote, jamais une
 // copie — voir le bloc « K-1883 » dans la boucle des sondes.
 import { bildPfad } from "../fahrer.mjs";
@@ -805,6 +811,26 @@ try {
         continue;
       }
       if (L2.verdict !== true) continue;   // un NON mesure reste un NON
+      // ============================================================
+      //  04.09.2026 · K-1948 — LA GARDE NE JUGE QUE CE QUI EST PRETENDU.
+      //  Le bloc L2 d'une largeur NON tactile (arbeitsplatz1280) n'est
+      //  jamais rempli : MESURE_ECRAN n'entre dans la boucle du pouce que
+      //  si `estMobile`, et les sondes ne jugent la loi du pouce qu'aux
+      //  largeurs tactiles. Ce releve-la etait indiscernable, par sa seule
+      //  forme, d'un vert rendu sur zero cible — et la garde l'accusait :
+      //  neuf sondes A9, sept d'entre elles sans aucun autre defaut,
+      //  basculaient le lauf entier en OHNE MESSUNG (exit 2) sur ce seul
+      //  bloc. On demande donc au releve s'il porte une PRETENTION (un
+      //  jugement consigne). Sans pretention, rien a demasquer : le bloc
+      //  est NOMME au rapport et la garde passe son chemin. La protection
+      //  de K-1928 est intacte — un bloc tactile porte TOUJOURS son
+      //  `L2_urteil`, donc il est toujours juge.
+      // ============================================================
+      const anspruch = daumenAnspruch(nom, ligne.mesures, L2);
+      if (!anspruch.anspruch) {
+        (ligne.daumen_ohne_anspruch ||= []).push({ mesure: nom, zeuge: anspruch.zeuge, warum: anspruch.grund });
+        continue;
+      }
       const u = daumenVerdikt(L2, { ecran: ligne.nom, groesse: nom });
       if (!u.gemessen) o.ohneMessung(u.satz);
     }
@@ -822,6 +848,12 @@ try {
     }
     for (const d of (ligne.daumen_ohne_zaehlung || [])) {
       console.log(`        L2 SANS COMPTE DE CIBLES: ${d.mesure} — ${d.warum}`);
+    }
+    // K-1948 : ce que la garde a laisse passer se LIT. Un bloc ecarte en
+    // silence redeviendrait, au tour suivant, une absence de mesure qu'on
+    // ne saurait plus nommer — c'est exactement la faute que K-1928 a payee.
+    for (const d of (ligne.daumen_ohne_anspruch || [])) {
+      console.log(`        L2 RELEVE SANS JUGEMENT (non juge, non accuse): ${d.mesure} — ${d.warum}`);
     }
     rapport.sondes.push(ligne);
   }
@@ -928,6 +960,24 @@ if (ohneMessung) {
     geplant: rapport.geplant,
     fuer_den_leser: "SANS MESURE n'est ni un vert ni un rouge de l'app : c'est un ROUGE D'INSTRUMENT."
       + " La Porte (P5/P7) et la ronde du couloir A ne deploient rien sur ce lauf et ne concluent rien de la production.",
+  };
+}
+// ============================================================
+//  K-1948 — LES RELEVES L2 QUE LA GARDE A ECARTES, AU RAPPORT, TOUJOURS.
+//  Pas seulement quand le lauf bascule : un lauf VERT doit lui aussi dire
+//  ce qu'il n'a pas juge. C'est la difference entre « le pouce n'a pas de
+//  loi a cette largeur » et « le pouce n'a rien mesure » — et c'est
+//  precisement cette difference que la ronde 8 ne savait pas dire.
+// ============================================================
+const ohneAnspruch = rapport.sondes
+  .filter((s) => (s.daumen_ohne_anspruch || []).length)
+  .map((s) => ({ sonde: s.nom, mesures: s.daumen_ohne_anspruch.map((d) => d.mesure) }));
+if (ohneAnspruch.length) {
+  rapport.daumen_ohne_anspruch = {
+    sondes: ohneAnspruch,
+    fuer_den_leser: "ces blocs L2 ne portent AUCUN jugement consigne : la loi du pouce n'y a pas ete"
+      + " appliquee (largeur non tactile, Q22). Ils ne sont ni verts ni SANS MESURE — ils ne sont pas"
+      + " un verdict. La garde de K-1928 continue de juger tout bloc qui, lui, pretend quelque chose.",
   };
 }
 rapport.takt_couloir_a_min = RONDE_A_TAKT_MIN;

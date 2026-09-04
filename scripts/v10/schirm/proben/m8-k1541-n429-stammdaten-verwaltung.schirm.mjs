@@ -25,9 +25,85 @@
 //  campagne (`entscheidung_wilfrid` : un compte de test verwaltung).
 // ============================================================
 import { aufDerMaison, naviZu } from "./_a9-navi.mjs";
-import { klickText } from "../../gemeinsam.mjs";
+import { klickText, wartenAuf } from "../../gemeinsam.mjs";
 
 const SEMIS = `P-M8-${Date.now().toString(36)}`;
+
+// ============================================================
+//  04.09.2026 · RONDE 9, K-1949 — QUAND LA TABLE NE SE REND PAS, LA
+//  SONDE ACCUSAIT L'APPLICATION D'UN DEFAUT QU'ELLE N'AVAIT PAS MESURE.
+//
+//  LE FAIT : deux laufs INDEPENDANTS de la ronde 9 (couloir A, port 4194,
+//  docs/AUTOPILOT/V10/SCHIRM-COULOIR-A-RONDE9-M8.json — et un mesureur sur
+//  le port 4192, couloir profil-M9r9k1541, SCHIRM-LETZTER-LAUF.json)
+//  rendent la MEME sonde ROUGE 4/5 sur la MEME phrase : « la table
+//  MITARBEITER se lit avant tout geste (attente de rendu epuisee a 8s) ».
+//  Les quatre autres assertions sont vertes : la maison, le role, le
+//  magasin MEM/DEMO et l'ecran Stammdaten sont bien la.
+//
+//  LES DEUX DEFAUTS D'INSTRUMENT QUE CE ROUGE CACHE :
+//   ① Une table qui n'apparait pas n'est pas un defaut de n°429 — c'est
+//     une ABSENCE DE MESURE. Rendue en `ok(false, …)`, elle accuse l'app
+//     (K-1925, la faute symetrique du vert sur zero objet). Pire encore
+//     au reload : `present = Array.isArray(apres) && apres.includes(SEMIS)`
+//     rendait FAUX quand la table etait absente, et la phrase de cette
+//     assertion-la dit « elision a tort … CONFIRMEE si absent » — la
+//     sonde signait donc le defaut central de K-1541 sur un ecran
+//     qu'elle n'avait pas lu.
+//   ② La phrase disait « 8s » en dur. Le jour ou l'attente change, elle
+//     ment sans que rien ne l'avertisse. La patience se dit desormais
+//     depuis la constante qui la porte.
+//
+//  LA PATIENCE PASSE DE 8 A 20 SECONDES, ET LA RAISON EST MESUREE, PAS
+//  SUPPOSEE : les deux laufs ci-dessus ont epuise 8 s sur une machine qui
+//  pagine (K-1678 releve AvailableMBytes 275 sur 7384), pendant qu'un
+//  second Chrome tenait l'ecluse. Le rendu de `sd.mitarbeiter` est
+//  asynchrone ; 8 s etaient une hypothese, pas une mesure. Si 20 s ne
+//  suffisent toujours pas, la sonde dira SANS MESURE — jamais un faux NON.
+// ============================================================
+export const TISCH_GEDULD_S = 20;
+
+/** LE JUGEMENT DE LA TABLE MITARBEITER, SORTI DE LA PHRASE ET MIS EN
+ *  FONCTION PURE — pour qu'un banc au depot le mette en defaut sans
+ *  navigateur (meme doctrine que `l2Urteil`, K-1928).
+ *
+ *  Rend les champs de `o.gemessen` : sous le nombre d'objets qu'il FAUT
+ *  pour conclure, le verdict sera SANS MESURE, jamais OUI, jamais NON.
+ *
+ *  @param noms       la liste lue (`null` quand la table est absente)
+ *  @param tableRendue ce que l'attente evenementielle a conclu
+ *  @param wann       le moment du geste, pour la phrase
+ *  @param semis      le nom seme — quand il est donne, c'est le FAIT
+ *                    CENTRAL de K-1541 qui se juge, pas la simple lecture
+ *  @param geduldS    la patience REELLEMENT accordee, en secondes
+ *  @param diagnostic ce que l'ecran montrait a la place, s'il a ete lu
+ */
+export function tischBefund({ noms, tableRendue = false, wann = "avant tout geste",
+  semis = null, geduldS = TISCH_GEDULD_S, diagnostic = null } = {}) {
+  if (!Array.isArray(noms)) {
+    return {
+      objekte: 0, mindestens: 1, erwartet: 1, urteil: false,
+      phrase: `la table MITARBEITER (${wann}) n'a PAS ete lue — attente de rendu epuisee a ${geduldS}s`
+        + ` (l'attente evenementielle a conclu : ${tableRendue ? "table presente" : "table absente"})`
+        + ` ; RIEN de K-1541 n'a donc ete mesure a ce point — un ecran qu'on n'a pas lu n'accuse personne`
+        + (diagnostic ? ` ; ce que l'ecran montrait : ${JSON.stringify(diagnostic).slice(0, 300)}` : ""),
+    };
+  }
+  if (semis === null) {
+    return {
+      objekte: 1, mindestens: 1, erwartet: 1, urteil: true,
+      phrase: `la table MITARBEITER se lit ${wann} — ${noms.length} ligne(s) lue(s) : ${JSON.stringify(noms.slice(0, 8))}`,
+    };
+  }
+  // LE FAIT CENTRAL. Une table VIDE ne discrimine rien non plus : le semis
+  // absent d'un tableau sans aucune ligne ne dit pas si l'ecriture a ete
+  // elidee ou si l'ecran n'a simplement pas fini de se peupler.
+  return {
+    objekte: noms.length, mindestens: 1, erwartet: 1, urteil: noms.includes(semis),
+    phrase: `LE FAIT CENTRAL DE K-1541 : le Mitarbeiter semis « ${semis} » est TOUJOURS LA ${wann}`
+      + ` (elision a tort de lohnsaetze.js:190 refutee si vrai, confirmee si absent) — lu : ${JSON.stringify(noms)}`,
+  };
+}
 
 /** LE MAGASIN MEM/DEMO (src/lib/storage.js: « Mode DÉMO : tout se passe en
  *  mémoire — aucune lecture/écriture vers Supabase »). C'est le geste EXACT
@@ -75,7 +151,7 @@ async function choisirRole(page, o, label) {
 
 /** Trouve la table MITARBEITER par son en-tete propre (Name / Startpunkt / Telefon). */
 const NOMS = () => [...document.querySelectorAll("table.tbl")]
-  .find((t) => { const h = (t.querySelector("thead")?.innerText || ""); return h.includes("Startpunkt") && h.includes("Telefon"); });
+  .find((t) => { const h = (t.querySelector("thead")?.innerText || ""); return h.toLowerCase().includes("startpunkt") && h.toLowerCase().includes("telefon"); });
 
 const listeNoms = (page) => page.evaluate((fn) => {
   const trouver = new Function(`return (${fn})()`);
@@ -110,9 +186,32 @@ export const probe = {
     o.ok(nav.ok, `l'ecran « Stammdaten » se rend sous le role Verwaltung${nav.ok ? "" : ` — ${nav.grund}`}`);
     if (!nav.ok) return;
 
+    // 04.09 (ronde 9) — DEFAUT D'INSTRUMENT NOMME PAR K-1919 : `naviZu`
+    // confirme le BOUTON de menu actif, pas le rendu de la table (mesure
+    // asynchrone de `sd.mitarbeiter`). On attend desormais l'EVENEMENT
+    // (la table existe VRAIMENT dans le DOM), jamais un delai fixe.
+    const tableRendue = await wartenAuf(page, () => [...document.querySelectorAll("table.tbl")]
+      .some((t) => { const h = (t.querySelector("thead")?.innerText || ""); return h.toLowerCase().includes("startpunkt") && h.toLowerCase().includes("telefon"); }), TISCH_GEDULD_S, 250);
+    o.mesure("k1541_table_rendue", tableRendue);
+
     const avant = await listeNoms(page);
     o.mesure("k1541_noms_avant", avant);
-    o.ok(Array.isArray(avant), "la table MITARBEITER se lit avant tout geste");
+    let diagAvant = null;
+    if (!Array.isArray(avant)) {
+      // DIAGNOSTIC — la table est absente : que montre reellement l'ecran ?
+      const diag = await page.evaluate(() => ({
+        theads: [...document.querySelectorAll("table.tbl")].map((t) => (t.querySelector("thead")?.innerText || "").replace(/\s+/g, " ").trim()),
+        actif: document.querySelector(".side-grp-items button.on")?.innerText?.trim() || null,
+        titreEcran: document.querySelector("h1, .h1, .titre")?.innerText?.trim() || null,
+        corpsExtrait: (document.body.innerText || "").replace(/\s+/g, " ").trim().slice(0, 400),
+        secMA: !!document.querySelector('[class*="Sec"]'),
+        erreurVisible: (document.body.innerText || "").match(/error|erreur|exception/i)?.[0] || null,
+      }));
+      o.mesure("k1541_diagnostic_table_absente", diag);
+      diagAvant = diag;
+    }
+    // K-1949 : SANS MESURE quand la table n'est pas la — jamais un NON.
+    o.gemessen(tischBefund({ noms: avant, tableRendue, wann: "avant tout geste", diagnostic: diagAvant }));
     if (!Array.isArray(avant)) return;
 
     const clique = await page.evaluate(() => {
@@ -157,11 +256,12 @@ export const probe = {
     const nav2 = await naviZu(page, o, "VERWALTUNG", "Stammdaten");
     o.ok(nav2.ok, `apres reload, « Stammdaten » se rend encore${nav2.ok ? "" : ` — ${nav2.grund}`}`);
 
+    await wartenAuf(page, () => [...document.querySelectorAll("table.tbl")]
+      .some((t) => { const h = (t.querySelector("thead")?.innerText || ""); return h.toLowerCase().includes("startpunkt") && h.toLowerCase().includes("telefon"); }), TISCH_GEDULD_S, 250);
     const apres = await listeNoms(page);
     o.mesure("k1541_noms_apres_reload", apres);
-    const present = Array.isArray(apres) && apres.includes(SEMIS);
-    o.ok(present, `LE FAIT CENTRAL DE K-1541 : le Mitarbeiter semis « ${SEMIS} » est TOUJOURS LA apres reload franc`
-      + ` (elision a tort de lohnsaetze.js:190 refutee si vrai, confirmee si absent) — lu : ${JSON.stringify(apres)}`);
+    // K-1949 ① : un ecran qu'on n'a pas lu ne CONFIRME pas l'elision.
+    o.gemessen(tischBefund({ noms: apres, tableRendue: Array.isArray(apres), wann: "apres reload franc", semis: SEMIS }));
 
     // LE SOL SE REND, geste ou non : on supprime la ligne semee.
     const nettoye = await page.evaluate((fn, semis) => {
@@ -182,9 +282,17 @@ export const probe = {
       await page.goto(o.base, { waitUntil: "networkidle2" });
       await aufDerMaison(page, o);
       await naviZu(page, o, "VERWALTUNG", "Stammdaten");
+      await wartenAuf(page, () => [...document.querySelectorAll("table.tbl")]
+        .some((t) => { const h = (t.querySelector("thead")?.innerText || ""); return h.toLowerCase().includes("startpunkt") && h.toLowerCase().includes("telefon"); }), TISCH_GEDULD_S, 250);
       const finale = await listeNoms(page);
       o.mesure("k1541_noms_apres_nettoyage", finale);
-      o.ok(Array.isArray(finale) && !finale.includes(SEMIS), "le sol est rendu : le semis ne reste plus au reload final");
+      // K-1949 : meme loi pour le rendu du sol — une table non lue ne
+      // prouve pas que le semis a disparu, elle prouve qu'on n'a pas vu.
+      o.gemessen({
+        objekte: Array.isArray(finale) ? finale.length : 0, mindestens: 1, erwartet: 1,
+        urteil: Array.isArray(finale) && !finale.includes(SEMIS),
+        phrase: `le sol est rendu : le semis « ${SEMIS} » ne reste plus au reload final — lu : ${JSON.stringify(finale)}`,
+      });
     } else {
       o.ok(false, `le sol NE S'EST PAS rendu proprement — ${nettoye.motif} (semis a retirer a la main : « ${SEMIS} »)`);
     }
