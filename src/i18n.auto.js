@@ -3,6 +3,17 @@ export default {
   "fr": {
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
+    "Filter zurücksetzen": "Réinitialiser les filtres",
+    "Filter setzen": "Poser le filtre",
+    "alle Quellen": "toutes les sources",
+    "Titel oder Beschreibung …": "Titre ou description …",
+    "Frist von": "Échéance du",
+    "Frist bis": "Échéance au",
+    "alle erledigt": "tout est fait",
+    "Aufgaben": "tâches",
+    "Keine Aufgabe passt zu diesen Filtern — Filter zurücksetzen, um alles zu sehen.": "Aucune tâche ne correspond à ces filtres — réinitialise les filtres pour tout voir.",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
     "Tagesbericht": "Rapport journalier",
     "Wochenbericht": "Rapport hebdomadaire",
     "z. B. Lage des Tages — alles im Plan": "p. ex. Situation du jour — tout est dans les temps",
@@ -6171,6 +6182,17 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "Filter zurücksetzen": "Reset filters",
+    "Filter setzen": "Set filter",
+    "alle Quellen": "all sources",
+    "Titel oder Beschreibung …": "Title or description …",
+    "Frist von": "Due from",
+    "Frist bis": "Due until",
+    "alle erledigt": "all done",
+    "Aufgaben": "tasks",
+    "Keine Aufgabe passt zu diesen Filtern — Filter zurücksetzen, um alles zu sehen.": "No task matches these filters — reset the filters to see everything.",
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
     "Tagesbericht": "Daily report",
@@ -12345,6 +12367,17 @@ export default {
   "tr": {
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
+    "Filter zurücksetzen": "Filtreleri sıfırla",
+    "Filter setzen": "Filtre uygula",
+    "alle Quellen": "tüm kaynaklar",
+    "Titel oder Beschreibung …": "Başlık veya açıklama …",
+    "Frist von": "Süre başlangıcı",
+    "Frist bis": "Süre bitişi",
+    "alle erledigt": "hepsi tamam",
+    "Aufgaben": "görev",
+    "Keine Aufgabe passt zu diesen Filtern — Filter zurücksetzen, um alles zu sehen.": "Bu filtrelere uyan görev yok — hepsini görmek için filtreleri sıfırla.",
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
     "Tagesbericht": "Günlük rapor",
     "Wochenbericht": "Haftalık rapor",
     "z. B. Lage des Tages — alles im Plan": "ör. Günün durumu — her şey planda",
@@ -18515,6 +18548,17 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "Filter zurücksetzen": "Wyczyść filtry",
+    "Filter setzen": "Ustaw filtr",
+    "alle Quellen": "wszystkie źródła",
+    "Titel oder Beschreibung …": "Tytuł lub opis …",
+    "Frist von": "Termin od",
+    "Frist bis": "Termin do",
+    "alle erledigt": "wszystko gotowe",
+    "Aufgaben": "zadania",
+    "Keine Aufgabe passt zu diesen Filtern — Filter zurücksetzen, um alles zu sehen.": "Żadne zadanie nie pasuje do tych filtrów — wyczyść filtry, aby zobaczyć wszystko.",
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
     "Tagesbericht": "Raport dzienny",
@@ -24688,6 +24732,17 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
+    // rendues par les agents, posees par la session.
+    "Filter zurücksetzen": "Resetează filtrele",
+    "Filter setzen": "Aplică filtrul",
+    "alle Quellen": "toate sursele",
+    "Titel oder Beschreibung …": "Titlu sau descriere …",
+    "Frist von": "Termen de la",
+    "Frist bis": "Termen până la",
+    "alle erledigt": "totul finalizat",
+    "Aufgaben": "sarcini",
+    "Keine Aufgabe passt zu diesen Filtern — Filter zurücksetzen, um alles zu sehen.": "Nicio sarcină nu corespunde acestor filtre — resetează filtrele pentru a vedea tot.",
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
     "Tagesbericht": "Raport zilnic",

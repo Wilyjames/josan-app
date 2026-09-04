@@ -4117,5 +4117,51 @@ input[type=date],input[type=datetime-local],input[type=month],input[type=time]{f
 .inp.korr{background:${C.primPale}}
 [data-theme=dark] .inp.korr{background:#26221A}
 @media(max-width:640px){.pj-zahl{margin-left:0;align-items:flex-start;text-align:left}}
+/* Wilfrid 18 h 25 : « toutes les colonnes ou il y a des dates : trop d espace, trop large, grossier » — un champ de date a LA LARGEUR D UNE DATE, jamais celle de sa colonne */
+.datum-feld.inp{width:calc(12ch + 44px);max-width:100%;flex:0 0 auto}
+.datum-feld.inp.w-text,.datum-feld.inp.grow,.datum-feld.inp.voll{width:100%;flex:1 1 auto}
+.datum-feld.inp.cell,.datum-feld.inp.mini{width:calc(11ch + 36px);min-height:40px}
+.inp.w-datum{width:calc(12ch + 44px)}
+.datum-anzeige{left:11px;right:34px;font-size:var(--fs-md);letter-spacing:.1px}
+.datum-icon{right:9px;font-size:var(--fs-sm)}
+input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100%}
+.tbl td .datum-feld.inp{min-height:36px}
+@media(max-width:560px){.datum-feld.inp,input[type=date].inp,input[type=month].inp{width:100%}}
+/* ALLE AUFGABEN — ALLE ABTEILUNGEN (Wilfrid 18 h 15 : « redesign, c est grossier » ; 18 h 20 : « trop d espace aux dates ») */
+.taa-kopf-akt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.taa-kpis{margin-bottom:12px}
+.taa-kpi .kl{margin:0 0 6px}
+.taa-kpi-an{border-color:${C.prim};box-shadow:inset 0 0 0 1px ${C.prim}}
+.kpi .ka.orange{background:${C.amber}}
+.kpi .ka.rot{background:${C.red}}
+.kpi .ka.grau{background:${C.slate2}}
+.taa-filter{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 10px;margin-bottom:12px}
+.taa-f{display:flex;flex-direction:column;flex:0 1 auto;min-width:0}
+.taa-f.wide{flex:1 1 24ch}
+.taa-f>.lbl{margin:0 0 3px}
+.taa-f .inp{min-height:44px}
+.taa-f .inp.w-text{min-width:0}
+.taa-f-datum{flex:0 0 auto}
+.taa-form{margin-bottom:12px}
+.taa-form-akt{margin-top:8px}
+.taa-breit{grid-column:1/-1}
+.taa-datei-in{display:none}
+.taa-datei-chip{margin-right:4px}
+.taa-gruppen{gap:12px}
+.taa-gruppe{gap:8px}
+.taa-gruppe-ic{font-size:var(--fs-lg);line-height:1;flex:0 0 auto}
+.taa-zeilen{display:flex;flex-direction:column;gap:8px}
+.taa-gruppe .taa-zeile{box-shadow:none;border-radius:10px;padding:8px 10px;gap:5px;background:transparent}
+[data-theme=dark] .taa-gruppe .taa-zeile{background:transparent}
+.drow.taa-row{gap:10px;padding:0;align-items:flex-start;flex-wrap:wrap}
+.taa-t{display:block;font-size:var(--fs-md);font-weight:800;color:${C.ink};overflow-wrap:anywhere}
+[data-theme=dark] .taa-t{color:#E7EDF5}
+.taa-marken{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:0 0 auto}
+.taa-akt{justify-content:flex-end;gap:6px;margin-top:2px}
+.taa-det{margin-top:2px}
+.taa-chk{display:block}
+.taa-anhang{cursor:pointer}
+.taa-tagzeile{display:flex;flex-direction:column;gap:2px}
+@media(max-width:560px){.taa-filter .taa-f,.taa-filter .taa-f.wide,.taa-filter .taa-f-datum{flex:1 1 100%}.taa-f>select.inp,.taa-f>input.inp{width:100%;max-width:none}.taa-akt{justify-content:flex-start}}
 /* ---- fin ronde FORMATAGE ---- */
 `;

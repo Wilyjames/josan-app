@@ -13,7 +13,7 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { isoDay, dateLabel } from "../../../lib/dates.js";
-import { clean, euro } from "../../../lib/format.js";
+import { clean, euro, prozent } from "../../../lib/format.js";
 // 04.09.2026 (14 h 25/14 h 30) — la boite de la maison : le Teamleiter LIT les
 // rapports des Abteilungen exactement comme la GF les lit.
 import { frage } from "../../../lib/frage.js";
@@ -30,7 +30,7 @@ import { nichtPlanbar } from "../../verwaltung/logic.js";
 import { lnManagementListe, mgmtBilanz, eskalierteLn } from "../../ln/management.js";
 import { LN_ESKALATION_SCHWELLE } from "../../ln/managementRepository.js";
 import {
-  KOORD_ROLLEN, TODO_PRIO, TODO_STATUS,
+  KOORD_ROLLEN, TODO_PRIO, TODO_STATUS, TODO_QUELLE, abteilungIc,
   statusInfo, quelleInfo, prioInfo, istUeberfaellig,
   todosNachRolle, todosSortiert, todosFiltern, todoZusammenfassung, ueberwachung,
   zielStatusInfo, zieleDerPeriode, zielFortschritt, eskalationen,
@@ -299,6 +299,24 @@ function KoordCockpit({ ko, kz, istErreichbar, goto, toast, akteur }) {
 // ============================================================
 const LEER_TODO = { besitzerRolle: "", besitzerName: "", titel: "", beschreibung: "", prioritaet: "wichtig", deadline: "", mitwirkendeText: "", dateien: [] };
 
+// 04.09.2026, ronde FORMATAGE — `statusInfo`/`prioInfo` nomment la couleur en
+// allemand de la maison (`.kf-chip.orange`) ; le jeton à largeur fixe d'une
+// ligne `.drow` est un `.wchip` (Fahrgemeinschaft, `.drow>.w150.dchip>.wchip`)
+// dont les variantes portent des noms anglais. UNE table de correspondance,
+// ici, plutôt qu'une couleur écrite à la main dans le JSX.
+const WCHIP_FARBE = { orange: "amber", rot: "red", gruen: "green", blau: "blue", grau: "slate" };
+
+// Les quatre tuiles de tête et le filtre que chacune POSE. `überfällig` n'est
+// pas un statut (logic.js `istUeberfaellig` lit la Frist) : sa tuile pose donc
+// le filtre d'échéance déjà porté par `todosFiltern` (`fristBis`), et
+// `kritisch` pose le filtre de priorité. Aucun filtre neuf n'est inventé.
+const TAA_KPIS = [
+  { id: "offen", label: "offen", farbe: "gold", feld: "status", wert: "offen" },
+  { id: "ueberfaellig", label: "überfällig", farbe: "rot", feld: "fristBis", wert: "heute" },
+  { id: "kritisch", label: "kritisch", farbe: "orange", feld: "prioritaet", wert: "kritisch" },
+  { id: "erledigt", label: "erledigt", farbe: "gruen", feld: "status", wert: "erledigt" },
+];
+
 function AufgabeFormular({ start, onSave, onClose, akteur }) {
   const [f, setF] = useState(start);
   const [busy, setBusy] = useState(false);
@@ -319,7 +337,7 @@ function AufgabeFormular({ start, onSave, onClose, akteur }) {
     } catch { /* toast en amont */ } finally { setBusy(false); }
   };
   return (
-    <div className="kf-item blau" style={{ marginBottom: 10 }}>
+    <div className="kf-item blau taa-form">
       <div className="kf-item-h"><b className="kf-item-t">📌 {tt("Aufgabe zuweisen")}</b></div>
       <div className="fp-form">
         <label className="lbl">{tt("An Abteilung")} *
@@ -331,22 +349,25 @@ function AufgabeFormular({ start, onSave, onClose, akteur }) {
           <select className="inp" value={f.prioritaet} onChange={(e) => patch({ prioritaet: e.target.value })}>
             {TODO_PRIO.map((p) => <option key={p} value={p}>{tt(prioInfo(p).label)}</option>)}
           </select></label>
+        {/* 04.09 (18 h 20), Wilfrid : « là où il y a les dates, il y a trop
+            d'espace ». Une date se lit en 12 caractères — largeur NOMMÉE
+            (`.inp.w-datum`), jamais une colonne pleine largeur. */}
         <label className="lbl">{tt("Deadline")}
-          <DatumFeld className="inp" value={f.deadline || ""} onChange={(e) => patch({ deadline: e.target.value })} /></label>
-        <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Titel")} *
+          <DatumFeld className="inp w-datum" value={f.deadline || ""} onChange={(e) => patch({ deadline: e.target.value })} /></label>
+        <label className="lbl taa-breit">{tt("Titel")} *
           <input className="inp" value={f.titel} onChange={(e) => patch({ titel: e.target.value })} /></label>
-        <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Beschreibung")}
+        <label className="lbl taa-breit">{tt("Beschreibung")}
           <textarea className="inp ta" rows={2} value={f.beschreibung} onChange={(e) => patch({ beschreibung: e.target.value })} /></label>
         {/* Bloc 26 : collaborateurs (Mitwirkende), séparés par virgule. */}
-        <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Mitwirkende (Komma-getrennt)")}
+        <label className="lbl taa-breit">{tt("Mitwirkende (Komma-getrennt)")}
           <input className="inp" value={f.mitwirkendeText || ""} placeholder={tt("z. B. Anna, Bogdan")}
             onChange={(e) => patch({ mitwirkendeText: e.target.value })} /></label>
         {/* Bloc 26 : le RESPONSABLE (personne) — en plus de l'Abteilung. */}
-        <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Verantwortlich (Name, optional)")}
+        <label className="lbl taa-breit">{tt("Verantwortlich (Name, optional)")}
           <input className="inp" value={f.besitzerName || ""}
             onChange={(e) => patch({ besitzerName: e.target.value })} /></label>
         {/* Bloc 26 : pièces jointes — même mécanisme file: que le coin todo. */}
-        <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Anhang (optional)")}
+        <label className="lbl taa-breit">{tt("Anhang (optional)")}
           <input className="inp" type="file" accept="image/*,application/pdf"
             onChange={async (e) => {
               const file = e.target.files && e.target.files[0];
@@ -357,9 +378,9 @@ function AufgabeFormular({ start, onSave, onClose, akteur }) {
               await saveFile(id, bereit);
               patch({ dateien: [...(f.dateien || []), { dateiId: id, name: file.name }] });
             }} />
-          {(f.dateien || []).map((d) => <span key={d.dateiId} className="wchip slate" style={{ marginRight: 4 }}>📎 {d.name}</span>)}</label>
+          {(f.dateien || []).map((d) => <span key={d.dateiId} className="wchip slate taa-datei-chip">📎 {d.name}</span>)}</label>
       </div>
-      <div className="kf-lt-akt" style={{ marginTop: 8 }}>
+      <div className="kf-lt-akt taa-form-akt">
         <button className="btn-prim fp-einst-btn" disabled={busy} onClick={save}>{tt("Zuweisen")}</button>
         <button className="btn-ghost sm" disabled={busy} onClick={onClose}>{tt("Abbrechen")}</button>
       </div>
@@ -403,35 +424,50 @@ function AufgabeZeile({ t, ko, toast, akteur }) {
     try { await ko.todoSpeichern({ ...t, unteraufgaben: liste }); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
+  // 04.09.2026 (18 h 15/18 h 20), ronde FORMATAGE — WILFRID : « ALLE AUFGABEN,
+  // redesign, c'est grossier » puis « là où il y a les dates, il y a trop
+  // d'espace ». La tâche n'est plus une CARTE de six étages : c'est UNE LIGNE
+  // de la maison (`.drow`) — jeton d'état à largeur fixe à gauche (`.w150
+  // .dchip > .wchip`, le patron de Fahrgemeinschaft), titre gras qui replie,
+  // sous-ligne `.fns.drow-sub` qui porte la source · la Frist (compacte, via
+  // `dateLabel`) · la personne · la priorité, puis les actions à droite.
+  // Aucune colonne de grille pour la date : elle vit dans la sous-ligne.
+  const wf = WCHIP_FARBE[st.farbe] || "slate";
+  const meta = [
+    tt(q.label) + (t.zugewiesenVon ? " · " + tt("von") + " " + rolleLabel(t.zugewiesenVon) : ""),
+    t.deadline ? "📅 " + tagLbl(t.deadline) : null,
+    t.besitzerName ? "👤 " + t.besitzerName : null,
+    (t.mitwirkende || []).length > 0
+      ? "👥 " + (t.mitwirkende || []).map((m) => (m && (m.name || m))).join(", ") : null,
+    tt(prioInfo(t.prioritaet).label),
+  ].filter(Boolean).join(" · ");
   return (
-    <div className={"kf-item " + st.farbe}>
-      <div className="kf-item-h">
-        <b className="kf-item-t">{q.ic} {t.titel}</b>
-        <span className="grow" />
-        <span className={"kf-chip " + prioInfo(t.prioritaet).farbe}>{tt(prioInfo(t.prioritaet).label)}</span>
-        <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span>
-        {ueber && <span className="kf-chip rot">⏰ {tt("überfällig")}</span>}
-        {t.status === "geprueft" && t.geprueftVon &&
-          <span className="kf-chip gruen" title={t.geprueftAm}>🔎 {t.geprueftVon}</span>}
-      </div>
-      <div className="kf-item-z">
-        <span>{q.ic} {tt(q.label)}{t.zugewiesenVon ? " · " + tt("von") + " " + rolleLabel(t.zugewiesenVon) : ""}</span>
-        {t.besitzerName && <span>👤 {t.besitzerName}</span>}
-        {(t.mitwirkende || []).length > 0 &&
-          <span>👥 {(t.mitwirkende || []).map((m) => (m && (m.name || m))).join(", ")}</span>}
-        {t.deadline && <span>📅 {tt("bis")} {tagLbl(t.deadline)}</span>}
+    <div className={"taa-zeile kf-item " + st.farbe}>
+      <div className="drow taa-row">
+        <span className="w150 dchip"><span className={"wchip " + wf}>{tt(st.label)}</span></span>
+        <span className="grow">
+          <b className="taa-t">{q.ic} {t.titel}</b>
+          <span className="fns drow-sub">{meta}</span>
+        </span>
+        <span className="taa-marken">
+          {ueber && <span className="kf-chip rot">⏰ {tt("überfällig")}</span>}
+          {t.prioritaet === "kritisch" &&
+            <span className="kf-chip rot">{tt(prioInfo(t.prioritaet).label)}</span>}
+          {t.status === "geprueft" && t.geprueftVon &&
+            <span className="kf-chip gruen" title={t.geprueftAm}>🔎 {t.geprueftVon}</span>}
+        </span>
       </div>
       {/* Bloc 26 : pièces jointes — chargées à la demande (DateiLink). */}
       {(t.dateien || []).length > 0 &&
-        <div className="fns" style={{ marginTop: 4 }}>
+        <div className="fns taa-det">
           {(t.dateien || []).map((d) => <DateiLink key={d.dateiId} dateiId={d.dateiId} name={d.name} />)}
         </div>}
       {t.beschreibung && <div className="kf-item-g">{t.beschreibung}</div>}
       {/* Bloc 26 : la checklist des sous-tâches, cochable sur place. */}
       {((t.unteraufgaben || []).length > 0) &&
-        <div className="fns" style={{ marginTop: 4 }}>
+        <div className="fns taa-det taa-unter">
           {(t.unteraufgaben || []).map((u) => (
-            <label key={u.id} className="chk" style={{ display: "block" }}>
+            <label key={u.id} className="chk taa-chk">
               <input type="checkbox" checked={!!u.erledigt}
                 onChange={() => unterSpeichern((t.unteraufgaben || []).map((x) =>
                   x.id === u.id ? { ...x, erledigt: !x.erledigt } : x))} />
@@ -444,7 +480,7 @@ function AufgabeZeile({ t, ko, toast, akteur }) {
         return <div className="fns">🕓 {tt(statusInfo(l.von).label)} → {tt(statusInfo(l.nach).label)}
           {l.wer ? ` · ${l.wer}` : ""} · {String(l.ts).slice(0, 16).replace("T", " ")}</div>;
       })()}
-      <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6 }}>
+      <div className="kf-lt-akt taa-akt no-print">
         {t.status !== "in_arbeit" && t.status !== "erledigt" && t.status !== "geprueft" &&
           <button className="btn-ghost sm" onClick={() => setStatus("in_arbeit")}>▶ {tt("In Bearbeitung")}</button>}
         {["offen", "zugewiesen", "in_arbeit"].includes(t.status) &&
@@ -493,7 +529,8 @@ function AufgabeZeile({ t, ko, toast, akteur }) {
           </>
           : <button className="btn-ghost sm" onClick={() => setPruefungOffen(true)}>
               ↺ {tt("Prüfung")}</button>)}
-        <input className="inp" style={{ maxWidth: 180 }} placeholder={tt("+ Unteraufgabe")} value={neuUnter}
+        <input className="inp sm w-text" aria-label={tt("+ Unteraufgabe")}
+          placeholder={tt("+ Unteraufgabe")} value={neuUnter}
           onChange={(e) => setNeuUnter(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter" && neuUnter.trim()) {
             unterSpeichern([...(t.unteraufgaben || []), { titel: neuUnter }]); setNeuUnter(""); } }} />
@@ -501,8 +538,8 @@ function AufgabeZeile({ t, ko, toast, akteur }) {
         <button className="btn-ghost sm" onClick={() => setMsgOpen((o) => !o)}>
           💬 {tt("Kommentare")}{(t.nachrichten || []).length > 0 ? ` (${(t.nachrichten || []).length})` : ""}</button>
         {/* Bloc 26 : une pièce jointe s'ajoute aussi sur une tâche existante. */}
-        <label className="btn-ghost sm" style={{ cursor: "pointer" }}>📎 {tt("Anhang")}
-          <input type="file" accept="image/*,application/pdf" style={{ display: "none" }}
+        <label className="btn-ghost sm taa-anhang">📎 {tt("Anhang")}
+          <input type="file" accept="image/*,application/pdf" className="taa-datei-in"
             onChange={async (e) => {
               const file = e.target.files && e.target.files[0];
               if (!file) return;
@@ -542,8 +579,11 @@ function AufgabeZeile({ t, ko, toast, akteur }) {
 }
 
 /** `startRolle` — le filtre Abteilung POSÉ D'AVANCE par la ligne cliquée dans
- *  « ÜBERWACHUNG — ALLE ABTEILUNGEN » (audit C-16). Vide = tout, comme avant. */
-function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
+ *  « ÜBERWACHUNG — ALLE ABTEILUNGEN » (audit C-16). Vide = tout, comme avant.
+ *
+ *  Exporté (04.09.2026, ronde FORMATAGE) pour que le banc RENDE cet écran avec
+ *  un `ko` fictif — la mise en page est un fait d'écran, pas de source. */
+export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
   const [form, setForm] = useState(null);
   // 04.09.2026 — audit C-16 : l'écran s'ouvre DÉJÀ filtré sur l'Abteilung
   // qu'on venait de regarder. Le `select` reste libre : c'est une valeur de
@@ -557,13 +597,36 @@ function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
   const [fFristVon, setFFristVon] = useState("");
   const [fFristBis, setFFristBis] = useState("");
   const [fVon, setFVon] = useState("");
+  // 04.09.2026, ronde FORMATAGE — la barre de filtres nommée par Wilfrid porte
+  // aussi la SOURCE (`quelle`, un filtre que `todosFiltern` accepte déjà) et
+  // une recherche libre sur le titre. Rien d'autre n'a bougé.
+  const [fQuelle, setFQuelle] = useState("");
+  const [fSuche, setFSuche] = useState("");
   const [ansicht, setAnsicht] = useState("liste");   // liste | kalender (Frist de tous les profils)
   const [monat, setMonat] = useState(() => ({ jahr: new Date().getFullYear(), monat: new Date().getMonth() }));
   const [selIso, setSelIso] = useState(null);
-  const gefiltert = useMemo(() => todosFiltern(ko.todos, { rolle: fRolle, status: fStatus,
-    prioritaet: fPrio, person: fPerson, fristVon: fFristVon, fristBis: fFristBis, vonDatum: fVon }),
-    [ko.todos, fRolle, fStatus, fPrio, fPerson, fFristVon, fFristBis, fVon]);
+  const gefiltert = useMemo(() => {
+    const l = todosFiltern(ko.todos, { rolle: fRolle, status: fStatus, quelle: fQuelle,
+      prioritaet: fPrio, person: fPerson, fristVon: fFristVon, fristBis: fFristBis, vonDatum: fVon });
+    const s = clean(fSuche).toLowerCase();
+    return s ? l.filter((t) => (clean(t.titel) + " " + clean(t.beschreibung)).toLowerCase().includes(s)) : l;
+  }, [ko.todos, fRolle, fStatus, fQuelle, fPrio, fPerson, fFristVon, fFristBis, fVon, fSuche]);
   const gruppen = useMemo(() => todosNachRolle(gefiltert), [gefiltert]);
+  const filterAktiv = !!(fRolle || fStatus || fQuelle || fPrio || fPerson || fFristVon || fFristBis || fVon || fSuche);
+  const filterLeeren = () => {
+    setFRolle(""); setFStatus(""); setFQuelle(""); setFPrio(""); setFPerson("");
+    setFFristVon(""); setFFristBis(""); setFVon(""); setFSuche("");
+  };
+  // Une tuile POSE son filtre, et le retire si elle le portait déjà.
+  const heute = isoDay(new Date());
+  const kpiAktiv = (k) => (k.feld === "status" ? fStatus === k.wert
+    : k.feld === "prioritaet" ? fPrio === k.wert : fFristBis === heute);
+  const kpiSchalten = (k) => {
+    const an = kpiAktiv(k);
+    if (k.feld === "status") setFStatus(an ? "" : k.wert);
+    else if (k.feld === "prioritaet") setFPrio(an ? "" : k.wert);
+    else setFFristBis(an ? "" : heute);
+  };
   // Calendrier des Frist de TOUS les profils (filtrés) — Wortlaut 18.07.
   const kal = useMemo(() => todosKalender(gefiltert, monat), [gefiltert, monat]);
   const tagListe = useMemo(() => (selIso
@@ -577,50 +640,93 @@ function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
   return (
     <div className="kf-lt">
       <section className="sec">
+        {/* 04.09.2026 (18 h 15), WILFRID — « ALLE AUFGABEN : redesign, c'est
+            grossier ». L'en-tête de la maison : l'icône, le titre, UN jeton de
+            compte, puis les actions dans `.sec-act` (jamais une marge écrite à
+            la main). Le compte est celui de TOUTES les tâches, comme avant. */}
         <div className="sec-h"><span className="sec-n">📋</span>
           <span className="sec-t">{tt("ALLE AUFGABEN — ALLE ABTEILUNGEN")}</span>
-          <span className="grow" />
-          <div className="td-seg no-print">
-            <button className={ansicht === "kalender" ? "on" : ""} onClick={() => setAnsicht("kalender")}>📅 {tt("Kalender")}</button>
-            <button className={ansicht === "liste" ? "on" : ""} onClick={() => { setAnsicht("liste"); setSelIso(null); }}>≣ {tt("Liste")}</button>
+          <span className={"kf-chip " + (tz.ueberfaellig > 0 ? "rot" : "orange")}>
+            {tz.offen} {tt("offen")} · {tz.ueberfaellig} {tt("überfällig")}</span>
+          <div className="sec-act taa-kopf-akt no-print">
+            <div className="td-seg">
+              <button className={ansicht === "kalender" ? "on" : ""} onClick={() => setAnsicht("kalender")}>📅 {tt("Kalender")}</button>
+              <button className={ansicht === "liste" ? "on" : ""} onClick={() => { setAnsicht("liste"); setSelIso(null); }}>≣ {tt("Liste")}</button>
+            </div>
+            {filterAktiv && <button className="btn-ghost sm" onClick={filterLeeren}>✕ {tt("Filter zurücksetzen")}</button>}
+            {!form && <button className="btn-ghost sm"
+              onClick={() => setForm({ ...LEER_TODO })}>＋ {tt("Aufgabe zuweisen")}</button>}
           </div>
-          {!form && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
-            onClick={() => setForm({ ...LEER_TODO })}>＋ {tt("Aufgabe zuweisen")}</button>}
         </div>
         <div className="sec-b">
-          <div className="kf-lt-betraege" style={{ marginBottom: 10 }}>
-            <div className="kf-lt-b frei"><span className="lbl" style={{ margin: 0 }}>{tt("gesamt")}</span><b>{tz.gesamt}</b></div>
-            <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("offen")}</span><b>{tz.offen}</b></div>
-            <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("erledigt")}</span><b>{tz.erledigt}</b></div>
-            <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("überfällig")}</span><b>{tz.ueberfaellig}</b></div>
+          {/* Les quatre tuiles de la maison : l'étiquette en petites capitales
+              AU-DESSUS, le chiffre seul sur sa ligne, la sous-ligne grise en
+              dessous. Chacune POSE son filtre — au clic et au clavier. */}
+          <div className="kpis taa-kpis">
+            {TAA_KPIS.map((k) => {
+              const an = kpiAktiv(k);
+              return (
+                <div key={k.id} className={"kpi taa-kpi klickbar" + (an ? " taa-kpi-an" : "")}
+                  aria-pressed={an} title={tt("Filter setzen")} {...klickbar(() => kpiSchalten(k))}>
+                  <div className={"ka " + k.farbe} />
+                  <div className="kl">{tt(k.label)}</div>
+                  <div className="kv">{tz[k.id]}</div>
+                  <div className="fns kpi-sub">
+                    {tz.gesamt ? prozent((tz[k.id] / tz.gesamt) * 100) : "—"} {tt("von")} {tz.gesamt}
+                  </div>
+                </div>
+              );
+            })}
           </div>
           {form && <AufgabeFormular start={form} onSave={save} onClose={() => setForm(null)} akteur={akteur} />}
-          <div className="kf-lt-form no-print" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 10 }}>
-            <select className="inp" style={{ maxWidth: 200 }} value={fRolle} onChange={(e) => setFRolle(e.target.value)}>
-              <option value="">{tt("alle Abteilungen")}</option>
-              {KOORD_ROLLEN.map((r) => <option key={r} value={r}>{rolleLabel(r)}</option>)}
-            </select>
-            <select className="inp" style={{ maxWidth: 160 }} value={fStatus} onChange={(e) => setFStatus(e.target.value)}>
-              <option value="">{tt("alle Status")}</option>
-              {TODO_STATUS.map((s) => <option key={s} value={s}>{tt(statusInfo(s).label)}</option>)}
-            </select>
+          {/* UNE rangée de filtres qui replie ; chaque champ porte son étiquette
+              VISIBLE (`.lbl`) et une largeur nommée. Les dates gardent la
+              largeur d'une date (`.w-datum`) — Wilfrid, 18 h 20. */}
+          <div className="taa-filter no-print">
+            <div className="taa-f"><span className="lbl">{tt("Abteilung")}</span>
+              <select className="inp sm" aria-label={tt("Abteilung")} value={fRolle} onChange={(e) => setFRolle(e.target.value)}>
+                <option value="">{tt("alle Abteilungen")}</option>
+                {KOORD_ROLLEN.map((r) => <option key={r} value={r}>{rolleLabel(r)}</option>)}
+              </select></div>
+            <div className="taa-f"><span className="lbl">{tt("Status")}</span>
+              <select className="inp sm" aria-label={tt("Status")} value={fStatus} onChange={(e) => setFStatus(e.target.value)}>
+                <option value="">{tt("alle Status")}</option>
+                {TODO_STATUS.map((s) => <option key={s} value={s}>{tt(statusInfo(s).label)}</option>)}
+              </select></div>
+            <div className="taa-f"><span className="lbl">{tt("Quelle")}</span>
+              <select className="inp sm" aria-label={tt("Quelle")} value={fQuelle} onChange={(e) => setFQuelle(e.target.value)}>
+                <option value="">{tt("alle Quellen")}</option>
+                {TODO_QUELLE.map((q) => <option key={q} value={q}>{tt(quelleInfo(q).label)}</option>)}
+              </select></div>
             {/* Bloc 26 : priorité, Mitarbeiter, échéance (von–bis), date. */}
-            <select className="inp" style={{ maxWidth: 130 }} value={fPrio} onChange={(e) => setFPrio(e.target.value)}>
-              <option value="">{tt("alle Prioritäten")}</option>
-              {TODO_PRIO.map((p) => <option key={p} value={p}>{tt(prioInfo(p).label)}</option>)}
-            </select>
-            <input className="inp" style={{ maxWidth: 160 }} placeholder={tt("Mitarbeiter …")}
-              value={fPerson} onChange={(e) => setFPerson(e.target.value)} />
-            <label className="fns">{tt("Frist")} <DatumFeld className="inp" value={fFristVon}
-              onChange={(e) => setFFristVon(e.target.value)} /> – <DatumFeld className="inp"
-              value={fFristBis} onChange={(e) => setFFristBis(e.target.value)} /></label>
-            <label className="fns">{tt("erstellt ab")} <DatumFeld className="inp" value={fVon}
-              onChange={(e) => setFVon(e.target.value)} /></label>
+            <div className="taa-f"><span className="lbl">{tt("Priorität")}</span>
+              <select className="inp sm" aria-label={tt("Priorität")} value={fPrio} onChange={(e) => setFPrio(e.target.value)}>
+                <option value="">{tt("alle Prioritäten")}</option>
+                {TODO_PRIO.map((p) => <option key={p} value={p}>{tt(prioInfo(p).label)}</option>)}
+              </select></div>
+            <div className="taa-f"><span className="lbl">{tt("Mitarbeiter")}</span>
+              <input className="inp sm w-kurz" aria-label={tt("Mitarbeiter")} placeholder={tt("Mitarbeiter …")}
+                value={fPerson} onChange={(e) => setFPerson(e.target.value)} /></div>
+            <div className="taa-f wide"><span className="lbl">{tt("Suche")}</span>
+              <input className="inp sm w-text" aria-label={tt("Suche")} placeholder={tt("Titel oder Beschreibung …")}
+                value={fSuche} onChange={(e) => setFSuche(e.target.value)} /></div>
+            <div className="taa-f taa-f-datum"><span className="lbl">{tt("Frist von")}</span>
+              <DatumFeld className="inp w-datum" aria-label={tt("Frist von")} value={fFristVon}
+                onChange={(e) => setFFristVon(e.target.value)} /></div>
+            <div className="taa-f taa-f-datum"><span className="lbl">{tt("Frist bis")}</span>
+              <DatumFeld className="inp w-datum" aria-label={tt("Frist bis")} value={fFristBis}
+                onChange={(e) => setFFristBis(e.target.value)} /></div>
+            <div className="taa-f taa-f-datum"><span className="lbl">{tt("erstellt ab")}</span>
+              <DatumFeld className="inp w-datum" aria-label={tt("erstellt ab")} value={fVon}
+                onChange={(e) => setFVon(e.target.value)} /></div>
           </div>
           {ansicht === "kalender" &&
             <Kalender kal={kal} selIso={selIso} onPick={setSelIso}
               onNav={(delta) => { setMonat((m) => monatVerschieben(m.jahr, m.monat, delta)); setSelIso(null); }} />}
-          {ansicht === "liste" && !gruppen.length && <div className="hint">{tt("Keine Aufgaben.")}</div>}
+          {ansicht === "liste" && !gruppen.length &&
+            <div className="hint">{filterAktiv
+              ? tt("Keine Aufgabe passt zu diesen Filtern — Filter zurücksetzen, um alles zu sehen.")
+              : tt("Keine Aufgaben.")}</div>}
         </div>
       </section>
 
@@ -635,8 +741,8 @@ function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
             {!tagListe.length && <div className="hint">{tt("Keine Aufgabe an diesem Tag.")}</div>}
             <div className="kf-liste">
               {tagListe.map((t) => (
-                <div key={t.id}>
-                  <div className="fns" style={{ margin: "2px 0 0" }}>{rolleLabel(t.besitzerRolle)}</div>
+                <div key={t.id} className="taa-tagzeile">
+                  <div className="fns">{abteilungIc(t.besitzerRolle)} {rolleLabel(t.besitzerRolle)}</div>
                   <AufgabeZeile t={t} ko={ko} toast={toast} akteur={akteur} />
                 </div>
               ))}
@@ -644,19 +750,29 @@ function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
           </div>
         </section>}
 
-      {ansicht === "liste" && gruppen.map((g) => (
-        <section className="sec" key={g.rolle}>
-          <div className="sec-h"><span className="sec-n">•</span>
-            <span className="sec-t">{rolleLabel(g.rolle)} ({g.liste.length})</span>
-            <span className="grow" />
-            {g.offen > 0 && <span className="kf-chip orange">{g.offen} {tt("offen")}</span>}
-            {g.ueberfaellig > 0 && <span className="kf-chip rot">{g.ueberfaellig} {tt("überfällig")}</span>}
-          </div>
-          <div className="sec-b"><div className="kf-liste">
-            {g.liste.map((t) => <AufgabeZeile key={t.id} t={t} ko={ko} toast={toast} akteur={akteur} />)}
-          </div></div>
-        </section>
-      ))}
+      {/* Une Abteilung = UN bloc `.kf-item` : son icône, son nom, ses jetons de
+          compte — et rien qui promette une colonne vide. Le filet de gauche
+          dit l'état du bloc (rouge s'il traîne, vert si tout est fait). */}
+      {ansicht === "liste" && gruppen.length > 0 &&
+        <div className="kf-liste taa-gruppen">
+          {gruppen.map((g) => (
+            <div key={g.rolle}
+              className={"kf-item taa-gruppe " + (g.ueberfaellig > 0 ? "rot" : g.offen > 0 ? "orange" : "gruen")}>
+              <div className="kf-item-h">
+                <span className="taa-gruppe-ic" aria-hidden="true">{abteilungIc(g.rolle)}</span>
+                <b className="kf-item-t">{rolleLabel(g.rolle)}</b>
+                <span className="grow" />
+                <span className="kf-chip grau">{g.liste.length} {tt("Aufgaben")}</span>
+                {g.offen > 0 && <span className="kf-chip orange">{g.offen} {tt("offen")}</span>}
+                {g.ueberfaellig > 0 && <span className="kf-chip rot">{g.ueberfaellig} {tt("überfällig")}</span>}
+                {g.offen === 0 && <span className="kf-chip gruen">{tt("alle erledigt")}</span>}
+              </div>
+              <div className="taa-zeilen">
+                {g.liste.map((t) => <AufgabeZeile key={t.id} t={t} ko={ko} toast={toast} akteur={akteur} />)}
+              </div>
+            </div>
+          ))}
+        </div>}
     </div>
   );
 }
