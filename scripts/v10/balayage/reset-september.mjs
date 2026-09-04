@@ -100,11 +100,29 @@
 //       (`src/supabase.js storage.set`, migration 20260806000000) :
 //       `where key = … and version = <la version lue>`. Si quelqu'un a écrit
 //       entre-temps, ZÉRO ligne est touchée et l'outil s'arrête en le disant.
-//    8. IL NE TOUCHE PAS AUX COMPTES. `state:dispoprofiles` et les huit accès
+//    8. IL RETIRE LES ACCÈS DE CAMPAGNE, PAS LES COMPTES QUI SONT DERRIÈRE.
+//       04.09.2026, 23 h 05 — Wilfrid tranche : « oui, les deux doivent
+//       partir ». Les sept `p-rolle-*@josan-test.invalid` de
+//       `state:dispoprofiles` et l'entrée `T12-C` de
+//       `app:stammdaten.baustellenAdr` entrent dans la liste nommée. Mais
+//       `state:dispoprofiles` est un INDEX D'ÉCRAN : le compte Supabase
+//       (`auth.users`) derrière chaque accès a une vie séparée, et cet outil
+//       n'écrit QUE `public.app_state`. `scripts/v10/oeil/rollen-konten.mjs`,
+//       qui a créé ces comptes, ne sait que LISTER et CRÉER — il n'a aucune
+//       option de suppression. Le bilan le dit et nomme les sept : leur
+//       suppression est un geste de console, à la main de Wilfrid.
+//       LES ACCÈS RÉELS NE BOUGENT PAS : un e-mail hors de la liste nommée
+//       reste, et un e-mail de la liste sans le domaine de campagne est
+//       refusé — la même double serrure que partout ailleurs ici.
+//
+//       ANCIEN TEXTE, gardé pour dire ce qui a changé : « `state:dispoprofiles`
+//       et les huit accès
 //       `p-rolle-*@josan-test.invalid` sont NOMMÉS au bilan et LAISSÉS :
 //       Wilfrid a tranché que les comptes/profils/rôles sont la maison, et
 //       RESET-SEPTEMBER.md §« reste à trancher » ①  recommandait déjà de les
-//       garder (ce sont les instruments de mesure, pas des données).
+//       garder (ce sont les instruments de mesure, pas des données). » — La
+//       recommandation valait tant que la campagne courait ; l'exploitation
+//       commence, Wilfrid a tranché l'inverse, et c'est lui qui décide.
 //
 //  Même chemin d'accès que `produktion-putzen.mjs` et `migration-anwenden.mjs` :
 //  jeton sbp_ du coffre Windows par `jeton-lesen.ps1`, référence du projet lue
@@ -141,6 +159,9 @@ export const QUALIS_KEY = "state:qualis";
 export const UK_ZUORDNUNG_KEY = "state:unterkunft_zuordnungen";
 export const UK_VERTRAG_KEY = "state:unterkunft_vertraege";
 export const UK_ZAHLUNG_KEY = "state:unterkunft_zahlungen";
+/** L'index des accès Disposition : e-mail → profil (src/lib/roles.js,
+ *  `dispoEintragFaellig` l'écrit dès la première entrée d'un accès). */
+export const DISPOPROFILES_KEY = "state:dispoprofiles";
 
 /** Le préfixe des sauvegardes de CE geste — même famille que
  *  `WERKSRESET_BACKUP_KEY` (`backup:werksreset:latest`, src/lib/backup.js). */
@@ -150,8 +171,8 @@ export const BACKUP_PRAEFIX = "backup:reset-september";
 export const GELESENE_KEYS = [
   STAMMDATEN_KEY, LOHNSAETZE_KEY, FUHRPARK_KEY, MATERIAL_KEY, UNTERKUNFT_KEY,
   VERWALTUNG_KEY, PERSONALAKTE_KEY, QUALIS_KEY,
-  UK_ZUORDNUNG_KEY, UK_VERTRAG_KEY, UK_ZAHLUNG_KEY,
-  "state:lohnkonfig", "state:dispoprofiles",
+  UK_ZUORDNUNG_KEY, UK_VERTRAG_KEY, UK_ZAHLUNG_KEY, DISPOPROFILES_KEY,
+  "state:lohnkonfig",
 ];
 
 /** Les clefs de SAISIE qu'on lit pour RAPPELER l'autre temps — jamais écrites. */
@@ -189,15 +210,50 @@ export const ZEUGEN = {
    *  Ausbildungs- & FIT-Zertifikate, Aufenthaltstitel, Arbeitserlaubnis,
    *  Prüfungsschein, Psychologische Untersuchung). */
   dokumenttypen: ["P-R07-A10-CASCADE-TYP"],
+  /** 04.09.2026, 23 h 05 — WILFRID TRANCHE : « oui, les deux doivent partir ».
+   *  1 sur 1, mesurée au run du 04.09 : le carnet d'adresses de chantier
+   *  (`Baustelle → adresse`) ne porte qu'une entrée, et c'est un témoin. Elle
+   *  part dans la MÊME réécriture de `app:stammdaten` que les Mitarbeiter —
+   *  jamais une clef entière, jamais une écriture de plus. */
+  baustellenAdr: ["T12-C"],
+  /** 7 sur 15, LUS en production le 04.09.2026 par le run `--pruefen` de cet
+   *  outil même (et non recopiés d'un fichier du dépôt : `rollen-konten.mjs`
+   *  connaît ONZE comptes de campagne, mais `state:dispoprofiles` n'inscrit un
+   *  accès qu'à sa PREMIÈRE entrée dans la Disposition — quatre des onze n'y
+   *  sont jamais entrés).
+   *  LES HUIT QUI RESTENT SONT LA MAISON : les comptes de rôle que Wilfrid a
+   *  créés le 04.09 à 06 h 10 et les personnes réelles. Un e-mail qui n'est pas
+   *  dans cette liste RESTE, quoi qu'il arrive ; un e-mail de cette liste qui
+   *  ne finirait pas par `@josan-test.invalid` serait REFUSÉ (double serrure).
+   *  Les quatre comptes de campagne du dépôt qui ne sont PAS ici — unterkunft,
+   *  fahrgemeinschaft, projektmanager (Q13, 03.09) et le Mitarbeiter de q26 —
+   *  n'ont jamais ouvert la Disposition : l'index ne les porte pas, et cet
+   *  outil n'invente rien. Ils sortiront de `rollen-konten.mjs` le jour où
+   *  quelqu'un supprimera les comptes eux-mêmes. */
+  dispoprofiles: [
+    "p-rolle-master@josan-test.invalid",
+    "p-rolle-chefin@josan-test.invalid",
+    "p-rolle-lohn@josan-test.invalid",
+    "p-rolle-einsatzleiter@josan-test.invalid",
+    "p-rolle-verwaltung@josan-test.invalid",
+    "p-rolle-fuhrpark@josan-test.invalid",
+    "p-rolle-kraftstoff@josan-test.invalid",
+  ],
 };
 
 /** Les nombres de Wilfrid, 04.09.2026. Ce sont des CONDITIONS d'écriture.
  *  23 h 00 : le « 67 » du 03.09 comptait une fiche « Neuer Mitarbeiter » vide comme
  *  réelle ; Wilfrid a supprimé les deux fiches vides à la main (77 → 75), il reste
  *  donc 75 − 9 témoins = 66 Mitarbeiter réels. */
+/*  04.09.2026, 23 h 05 — WILFRID TRANCHE LES DEUX SIGNALEMENTS DU PREMIER
+ *  RUN : « oui, les deux doivent partir ». Ils entrent donc dans la liste
+ *  nommée et cessent d'être « signalés, jamais touchés ».
+ *   · `baustellenAdr` : 1 entrée, `T12-C`, mesurée le 04.09 — attendu 0 ;
+ *   · `dispoprofiles` : 15 accès, dont 7 de campagne — attendu 8. */
 export const ERWARTET = {
   mitarbeiter: 66, kunden: 8, fahrzeuge: 44,
   material: 24, dokumenttypen: 6, unterkuenfte: 0,
+  baustellenAdr: 0, dispoprofiles: 8,
 };
 
 /** L'ordre d'affichage, et les mots pour le dire. */
@@ -208,6 +264,8 @@ export const FAMILIEN = [
   ["material", "Material", MATERIAL_KEY + ".inventar"],
   ["dokumenttypen", "Dokumenttypen", VERWALTUNG_KEY + ".dokumentTypen"],
   ["unterkuenfte", "Unterkünfte", UNTERKUNFT_KEY + ".unterkuenfte"],
+  ["baustellenAdr", "Baustellen-Adressen", STAMMDATEN_KEY + ".baustellenAdr"],
+  ["dispoprofiles", "Zugänge (Disposition)", DISPOPROFILES_KEY],
 ];
 
 // ------------------------------------------------------------
@@ -233,6 +291,33 @@ export function istZeuge(name) {
   return /^(P-|T\d+-|TEST)/i.test(clean(name));
 }
 
+/** LA MARQUE D'UN ACCÈS DE CAMPAGNE : le domaine `@josan-test.invalid`.
+ *
+ *  Pourquoi une SECONDE marque, et pas `istZeuge` : un e-mail ne se lit pas
+ *  comme un nom d'objet. La RFC 2606 réserve `.invalid` à ce qui ne doit
+ *  JAMAIS résoudre — aucune personne réelle ne reçoit son courrier là. C'est
+ *  une serrure plus sûre qu'un préfixe pour une adresse : elle ne peut pas
+ *  emporter `p.dupont@…` (qui commence pourtant par « p- » une fois normalisé
+ *  à la va-vite), et elle ne rate aucun compte de la campagne, quel que soit
+ *  le nom que `rollen-konten.mjs` lui a donné.
+ *
+ *  Les onze comptes de campagne connus du dépôt sont tous des
+ *  `p-rolle-*@josan-test.invalid` (scripts/v10/oeil/rollen-konten.mjs) : ils
+ *  portent donc les DEUX marques. Les comptes réels de Wilfrid, eux, n'en
+ *  portent aucune. */
+export function istZugangZeuge(mail) {
+  return /@josan-test\.invalid$/i.test(clean(mail));
+}
+
+/** Les familles dont l'objet EST son nom : une liste de chaînes (`kunden`)
+ *  ou les CLEFS d'un carnet — `baustellenAdr` (Baustelle → adresse) et
+ *  `dispoprofiles` (e-mail → profil d'accès). */
+export const NAMEN_FAMILIEN = new Set(["kunden", "baustellenAdr", "dispoprofiles"]);
+
+/** La marque qui fait office de seconde serrure, famille par famille. */
+export const MARKEN = { dispoprofiles: istZugangZeuge };
+export const markeVon = (familie) => MARKEN[familie] || istZeuge;
+
 /** L'ensemble nommé d'une famille, comparé sans casse ni blancs de bord :
  *  `P-R11-A10-LOESCHEN-mtdwt609` porte des minuscules, et une différence de
  *  casse ne doit pas faire manquer un témoin — ce qui ferait rater le compte
@@ -244,7 +329,7 @@ const nameSet = (liste) => new Set((liste || []).map(norm));
  *  ont été nommés par la mesure sans qu'elle dise lequel des deux champs elle
  *  lisait — on regarde donc les deux, et le premier qui répond gagne. */
 export function namenVon(familie, e) {
-  if (familie === "kunden") return [clean(e)];
+  if (NAMEN_FAMILIEN.has(familie)) return [clean(e)];
   if (familie === "fahrzeuge") return [clean(e && e.name), clean(e && e.kennzeichen)].filter(Boolean);
   return [clean(e && e.name)];
 }
@@ -261,6 +346,7 @@ export const anzeigeName = (familie, e) => namenVon(familie, e)[0] || "(sans nom
  *   · `fehlend` — nommé mais introuvable en base (déjà parti, ou renommé). */
 export function familieTrennen(familie, liste, zeugen = ZEUGEN[familie]) {
   const soll = nameSet(zeugen);
+  const marke = markeVon(familie);
   const behalten = [], entfernt = [], markiertOhneListe = [], verweigert = [];
   const gesehen = new Set();
   for (const e of (Array.isArray(liste) ? liste : [])) {
@@ -268,12 +354,12 @@ export function familieTrennen(familie, liste, zeugen = ZEUGEN[familie]) {
     const treffer = namen.find((n) => soll.has(norm(n)));
     if (treffer) {
       gesehen.add(norm(treffer));
-      if (istZeuge(treffer)) { entfernt.push(e); continue; }
+      if (marke(treffer)) { entfernt.push(e); continue; }
       verweigert.push({ e, name: treffer });
       behalten.push(e);
       continue;
     }
-    if (namen.some((n) => istZeuge(n))) markiertOhneListe.push(anzeigeName(familie, e));
+    if (namen.some((n) => marke(n))) markiertOhneListe.push(anzeigeName(familie, e));
     behalten.push(e);
   }
   const fehlend = (zeugen || []).filter((n) => !gesehen.has(norm(n)));
@@ -320,6 +406,9 @@ export function bereinige(zustand = {}, { zeugen = ZEUGEN, erwartet = ERWARTET }
   const pa = alsObjekt(zustand.personalakte);
   const ls = alsObjekt(zustand.lohnsaetze);
   const qs = alsListe(zustand.qualis);
+  // Les deux carnets — leurs CLEFS sont les porteurs de nom.
+  const adr = alsObjekt(sd.baustellenAdr);
+  const dp = alsObjekt(zustand.dispoprofiles);
 
   const familien = {
     mitarbeiter: familieTrennen("mitarbeiter", sd.mitarbeiter, zeugen.mitarbeiter),
@@ -328,6 +417,8 @@ export function bereinige(zustand = {}, { zeugen = ZEUGEN, erwartet = ERWARTET }
     material: familieTrennen("material", mat.inventar, zeugen.material),
     dokumenttypen: familieTrennen("dokumenttypen", vw.dokumentTypen, zeugen.dokumenttypen),
     unterkuenfte: familieTrennen("unterkuenfte", uk.unterkuenfte, zeugen.unterkuenfte),
+    baustellenAdr: familieTrennen("baustellenAdr", Object.keys(adr), zeugen.baustellenAdr),
+    dispoprofiles: familieTrennen("dispoprofiles", Object.keys(dp), zeugen.dispoprofiles),
   };
 
   // Les identifiants des partants — la seule chose par quoi un orphelin se
@@ -343,11 +434,31 @@ export function bereinige(zustand = {}, { zeugen = ZEUGEN, erwartet = ERWARTET }
   const neu = {};
   const merke = (key, feld, n) => { if (n) { (waisen[key] || (waisen[key] = {}))[feld] = n; } };
 
-  // ── app:stammdaten — les deux familles qui y vivent.
-  if (familien.mitarbeiter.entfernt.length || familien.kunden.entfernt.length) {
+  // ── app:stammdaten — les TROIS familles qui y vivent, en UNE réécriture.
+  //  `baustellenAdr` est un carnet `Baustelle → adresse` : on garde les clefs
+  //  retenues et leur valeur, on n'en réécrit aucune. Une seule écriture pour
+  //  les trois : la clef n'est jamais touchée deux fois, donc jamais deux
+  //  fenêtres de collision là où une suffit.
+  const adrNeu = Object.fromEntries(familien.baustellenAdr.behalten.map((b) => [b, adr[b]]));
+  if (familien.mitarbeiter.entfernt.length || familien.kunden.entfernt.length
+    || familien.baustellenAdr.entfernt.length) {
     neu[STAMMDATEN_KEY] = { ...sd,
       mitarbeiter: familien.mitarbeiter.behalten,
-      ...(Array.isArray(sd.kunden) ? { kunden: familien.kunden.behalten } : {}) };
+      ...(Array.isArray(sd.kunden) ? { kunden: familien.kunden.behalten } : {}),
+      ...(sd.baustellenAdr ? { baustellenAdr: adrNeu } : {}) };
+  }
+
+  // ── state:dispoprofiles — LES ACCÈS DE CAMPAGNE.
+  //  Décision de Wilfrid du 04.09, 23 h 05 : les sept `p-rolle-*@josan-test
+  //  .invalid` partent. Les onze accès de la maison (les comptes de rôle créés
+  //  le 04.09 à 06 h 10 et les personnes réelles) ne bougent pas — ils ne sont
+  //  pas dans la liste nommée, et c'est la seule chose qui décide.
+  //  CE QUE CE RETRAIT NE FAIT PAS, et il faut le savoir : il retire l'ACCÈS de
+  //  l'index de la Disposition, PAS le compte Supabase (`auth.users`) qui est
+  //  derrière. Les deux vies sont séparées ; le bilan le dit en clair.
+  if (familien.dispoprofiles.entfernt.length) {
+    neu[DISPOPROFILES_KEY] = Object.fromEntries(
+      familien.dispoprofiles.behalten.map((e) => [e, dp[e]]));
   }
 
   // ── state:lohnsaetze — LE TAUX DU TÉMOIN PART AVEC LUI.
@@ -642,9 +753,9 @@ export function zustandBauen(gelesen) {
     material: v(MATERIAL_KEY), unterkunft: v(UNTERKUNFT_KEY), verwaltung: v(VERWALTUNG_KEY),
     personalakte: v(PERSONALAKTE_KEY), qualis: v(QUALIS_KEY),
     ukZuordnungen: v(UK_ZUORDNUNG_KEY), ukVertraege: v(UK_VERTRAG_KEY), ukZahlungen: v(UK_ZAHLUNG_KEY),
-    // Lues pour le BILAN seulement — jamais dans `plan.neu` : les
-    // comptes/profils/rôles sont la maison (décision de Wilfrid, 04.09).
-    dispoprofiles: v("state:dispoprofiles"), lohnkonfig: v("state:lohnkonfig"),
+    dispoprofiles: v(DISPOPROFILES_KEY),
+    // Lue pour le BILAN seulement — un réglage, jamais dans `plan.neu`.
+    lohnkonfig: v("state:lohnkonfig"),
   };
 }
 
@@ -668,16 +779,30 @@ function berichtDrucken(plan, zustand, gelesen) {
   for (const k of cles)
     console.log(`   ${k} : ${Object.entries(plan.waisen[k]).map(([f, n]) => `${f} −${n}`).join(" · ")}`);
 
-  // Ce qui porte une marque ailleurs, et qu'on ne retire PAS — l'oeil de
-  // l'opérateur, jamais la main de l'outil.
+  // ── CE QUE LE RETRAIT D'UN ACCÈS NE FAIT PAS, et qui doit être dit.
+  //  Décision de Wilfrid du 04.09, 23 h 05 : les sept accès de campagne
+  //  partent. Mais `state:dispoprofiles` est un INDEX d'écran — le compte
+  //  Supabase (`auth.users`) qui est derrière a une vie séparée, et cet outil
+  //  ne touche jamais à `auth.*` (il n'écrit que `public.app_state`).
+  //  `scripts/v10/oeil/rollen-konten.mjs` — l'outil qui a CRÉÉ ces comptes —
+  //  ne sait que LISTER (`GET /auth/v1/admin/users`) et CRÉER
+  //  (`POST /auth/v1/admin/users`) : il n'a AUCUNE option de suppression, ni
+  //  `--entfernen`, ni `--loeschen`, ni un seul `DELETE`. La suppression des
+  //  comptes est donc un geste de la console Supabase, à la main de Wilfrid.
   const sd = alsObjekt(zustand.stammdaten);
-  const adr = Object.keys(alsObjekt(sd.baustellenAdr)).filter((b) => istZeuge(b));
-  const dp = Object.keys(alsObjekt(zustand.dispoprofiles || (gelesen["state:dispoprofiles"]
-    ? jsonOderNull(gelesen["state:dispoprofiles"].value) : null)));
-  const dpTest = dp.filter((e) => /@josan-test\.invalid$/i.test(e) || istZeuge(e));
+  const weg = plan.familien.dispoprofiles.entfernt;
+  console.log("\n── LES COMPTES DERRIERE LES ACCES RETIRES (cet outil n'y touche pas)");
+  if (!weg.length) console.log("   aucun acces de campagne a retirer.");
+  else {
+    console.log(`   ${weg.length} acces quittent ${DISPOPROFILES_KEY}. Leur COMPTE Supabase (auth.users) RESTE :`);
+    console.log("   cet outil n'ecrit que public.app_state, et rollen-konten.mjs (qui les a crees)");
+    console.log("   ne sait que lister et creer — aucune option de suppression. La console Supabase");
+    console.log("   est le seul chemin, et c'est le geste de Wilfrid :");
+    for (const e of weg) console.log(`     · ${e}`);
+    console.log(`   Restent aussi en base leurs vignettes « foto:d:<e-mail> » (backup.js, dpAvatarId) —`);
+    console.log("   hors de la liste nommee, donc jamais touchees par ce geste-ci.");
+  }
   console.log("\n── SIGNALES, JAMAIS TOUCHES");
-  console.log(`   ${STAMMDATEN_KEY}.baustellenAdr : ${Object.keys(alsObjekt(sd.baustellenAdr)).length} entree(s)${adr.length ? `, dont marquees : ${adr.join(", ")}` : ""} — hors liste nommee.`);
-  console.log(`   state:dispoprofiles : ${dp.length} acces, dont ${dpTest.length} de campagne — les comptes/profils/roles sont la MAISON (decision de Wilfrid), ils restent.`);
   const lk = gelesen["state:lohnkonfig"] ? jsonOderNull(gelesen["state:lohnkonfig"].value) : null;
   console.log(`   state:lohnkonfig : ${lk == null ? "absente" : `${Object.keys(alsObjekt(lk)).length} champ(s)`} — un reglage, aucun nom de temoin n'y vit.`);
   const funk = sd.funktionen;
@@ -755,7 +880,7 @@ const main = async () => {
     }
     return;
   }
-  console.log(`   ✓ les six comptes attendus (${["mitarbeiter", "kunden", "fahrzeuge", "material", "dokumenttypen", "unterkuenfte"].map((f) => ERWARTET[f]).join("/")}) seraient atteints.`);
+  console.log(`   ✓ les ${FAMILIEN.length} comptes attendus (${FAMILIEN.map(([f]) => ERWARTET[f]).join("/")}) seraient atteints.`);
 
   if (!anwenden) { console.log("\nFINI — --pruefen : RIEN n'a ete ecrit. Le geste --anwenden est celui de Wilfrid."); return; }
 

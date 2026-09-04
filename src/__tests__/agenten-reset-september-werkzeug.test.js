@@ -38,12 +38,12 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 import {
-  istZeuge, bereinige, familieTrennen, namenVon, anzeigeName, backupName,
-  verlaufEintrag, eventlogAnhaengen, drapeauLesen, zustandBauen, sqlText,
-  schreibSperrePruefen, schreibenSteht,
+  istZeuge, istZugangZeuge, markeVon, bereinige, familieTrennen, namenVon,
+  anzeigeName, backupName, verlaufEintrag, eventlogAnhaengen, drapeauLesen,
+  zustandBauen, sqlText, schreibSperrePruefen, schreibenSteht,
   ZEUGEN, ERWARTET, FAMILIEN, BACKUP_PRAEFIX,
   STAMMDATEN_KEY, LOHNSAETZE_KEY, FUHRPARK_KEY, MATERIAL_KEY,
-  UNTERKUNFT_KEY, VERWALTUNG_KEY, PERSONALAKTE_KEY, QUALIS_KEY,
+  UNTERKUNFT_KEY, VERWALTUNG_KEY, PERSONALAKTE_KEY, QUALIS_KEY, DISPOPROFILES_KEY,
 } from "../../scripts/v10/balayage/reset-september.mjs";
 
 const QUELLE = readFileSync(
@@ -71,7 +71,13 @@ const welt = () => ({
       { id: MA_ZEUGE, name: "P-R01-VOLLZEIT" },
     ],
     kunden: ["InfraGo", "Contest GmbH"],
-    baustellenAdr: { "T12-C": "irgendwo 1" },
+    // Un carnet `Baustelle → adresse` : une vraie, un témoin.
+    baustellenAdr: { "Ludwigshafen Hbf": "Bahnhofstr. 1", "T12-C": "irgendwo 1" },
+  },
+  // L'index des accès Disposition : un compte RÉEL, un accès de campagne.
+  dispoprofiles: {
+    "wilfried_r@yahoo.fr": { drole: "master" },
+    "p-rolle-lohn@josan-test.invalid": { drole: "lohn" },
   },
   lohnsaetze: {
     loehne: { [MA_ECHT]: { std: "21,50" }, [MA_ZEUGE]: { std: "1", "150 SA": "1" } },
@@ -110,7 +116,8 @@ const welt = () => ({
 /** Les comptes que CE monde-ci doit atteindre (un réel par famille, zéro
  *  Unterkunft) — sinon `bereinige` refuserait, et le banc ne mesurerait rien
  *  d'autre que son propre refus. */
-const ERW_BANC = { mitarbeiter: 1, kunden: 2, fahrzeuge: 1, material: 1, dokumenttypen: 1, unterkuenfte: 0 };
+const ERW_BANC = { mitarbeiter: 1, kunden: 2, fahrzeuge: 1, material: 1, dokumenttypen: 1,
+  unterkuenfte: 0, baustellenAdr: 1, dispoprofiles: 1 };
 const plane = (w = welt(), opt = {}) => bereinige(w, { erwartet: ERW_BANC, ...opt });
 
 // ============================================================
@@ -201,6 +208,71 @@ describe("② on retire par LISTE NOMMÉE, jamais par ressemblance", () => {
 });
 
 // ============================================================
+//  04.09.2026, 23 h 05 — WILFRID TRANCHE LES DEUX SIGNALEMENTS DU PREMIER RUN :
+//  « oui, les deux doivent partir ». Deux familles NOUVELLES, et toutes deux
+//  sont des CARNETS : ce n'est pas l'objet qui porte le nom, c'est la CLEF.
+// ============================================================
+describe("②bis les deux carnets — l'adresse de chantier et l'accès Disposition", () => {
+  it("`T12-C` quitte le carnet d'adresses, la vraie Baustelle reste", () => {
+    const p = plane();
+    expect(p.familien.baustellenAdr.entfernt).toEqual(["T12-C"]);
+    expect(p.familien.baustellenAdr.behalten).toEqual(["Ludwigshafen Hbf"]);
+    // …et dans la MÊME réécriture de app:stammdaten, jamais une clef à part.
+    expect(p.neu[STAMMDATEN_KEY].baustellenAdr).toEqual({ "Ludwigshafen Hbf": "Bahnhofstr. 1" });
+    expect(Object.keys(p.neu)).not.toContain("app:stammdaten.baustellenAdr");
+  });
+
+  it("l'accès de campagne part, le compte RÉEL de Wilfrid reste", () => {
+    const p = plane();
+    expect(p.familien.dispoprofiles.entfernt).toEqual(["p-rolle-lohn@josan-test.invalid"]);
+    expect(p.familien.dispoprofiles.behalten).toEqual(["wilfried_r@yahoo.fr"]);
+    expect(p.neu[DISPOPROFILES_KEY]).toEqual({ "wilfried_r@yahoo.fr": { drole: "master" } });
+  });
+
+  it("la marque d'un ACCÈS est le domaine `.invalid`, pas un préfixe de nom", () => {
+    for (const m of ["p-rolle-master@josan-test.invalid", "P-ROLLE-LOHN@JOSAN-TEST.INVALID"])
+      expect(istZugangZeuge(m), m).toBe(true);
+    // Une personne réelle dont l'adresse commence par « p- » ne part JAMAIS :
+    // `istZeuge` dirait oui, `istZugangZeuge` dit non — et c'est lui qui juge
+    // cette famille-là.
+    expect(istZeuge("p-dupont@josan-gmbh.de")).toBe(true);
+    expect(istZugangZeuge("p-dupont@josan-gmbh.de")).toBe(false);
+    expect(istZugangZeuge("wilfried_r@yahoo.fr")).toBe(false);
+    // …et une adresse qui NOMME josan-test sans être du domaine reste aussi.
+    expect(istZugangZeuge("kontakt@josan-test.invalid.de")).toBe(false);
+    expect(markeVon("dispoprofiles")).toBe(istZugangZeuge);
+    expect(markeVon("mitarbeiter")).toBe(istZeuge);
+  });
+
+  it("un e-mail RÉEL nommé par erreur dans la liste est REFUSÉ, et le geste s'arrête", () => {
+    const w = welt();
+    const p = bereinige(w, { zeugen: { ...ZEUGEN, dispoprofiles: ["wilfried_r@yahoo.fr"] },
+      erwartet: ERW_BANC });
+    expect(p.familien.dispoprofiles.entfernt).toEqual([]);
+    expect(p.familien.dispoprofiles.verweigert.map((v) => v.name)).toEqual(["wilfried_r@yahoo.fr"]);
+    expect(p.abweichungen.join(" ")).toMatch(/ne porte PAS la marque/);
+    expect(p.neu[DISPOPROFILES_KEY]).toBeUndefined();
+  });
+
+  it("un accès de campagne HORS liste nommée reste, et il est signalé", () => {
+    const w = welt();
+    w.dispoprofiles["p-rolle-inconnu@josan-test.invalid"] = { drole: "x" };
+    const p = bereinige(w, { erwartet: { ...ERW_BANC, dispoprofiles: 2 } });
+    expect(p.familien.dispoprofiles.entfernt).toEqual(["p-rolle-lohn@josan-test.invalid"]);
+    expect(p.familien.dispoprofiles.markiertOhneListe).toEqual(["p-rolle-inconnu@josan-test.invalid"]);
+    expect(p.abweichungen).toEqual([]);
+  });
+
+  it("les sept accès de la liste sont ceux LUS en production, et tous du domaine de campagne", () => {
+    expect(ZEUGEN.dispoprofiles).toHaveLength(7);
+    for (const m of ZEUGEN.dispoprofiles) expect(istZugangZeuge(m), m).toBe(true);
+    expect(ZEUGEN.baustellenAdr).toEqual(["T12-C"]);
+    expect(ERWARTET.baustellenAdr).toBe(0);
+    expect(ERWARTET.dispoprofiles).toBe(8);
+  });
+});
+
+// ============================================================
 describe("③ ce qui pointe vers un témoin part avec lui — et rien d'autre", () => {
   it("le TAUX du témoin part, les barèmes de la maison et le taux du réel restent", () => {
     const p = plane();
@@ -246,7 +318,6 @@ describe("③ ce qui pointe vers un témoin part avec lui — et rien d'autre", 
     expect(sd.funktionen).toEqual(["150 SA", "Bahnerder"]);
     expect(sd.pausenregel).toEqual({ ab6h: 30 });
     expect(sd.zielStunden).toBe(40);
-    expect(sd.baustellenAdr).toEqual({ "T12-C": "irgendwo 1" });   // signalé, jamais touché
     expect(p.neu[UNTERKUNFT_KEY].unterkuenfte).toEqual([]);
     // Et l'objet lu n'est pas muté : `bereinige` est pure.
     const w = welt();
@@ -272,6 +343,8 @@ describe("③ ce qui pointe vers un témoin part avec lui — et rien d'autre", 
     w.personalakte.dokumente = { [DOK_ECHT]: { fname: "echt.pdf" } };
     w.personalakte.medizinischZugriffe = [{ maId: MA_ECHT }];
     w.qualis = [{ id: "q2", maId: MA_ECHT }];
+    w.stammdaten.baustellenAdr = { "Ludwigshafen Hbf": "Bahnhofstr. 1" };
+    w.dispoprofiles = { "wilfried_r@yahoo.fr": { drole: "master" } };
     const p = bereinige(w, { erwartet: ERW_BANC });
     expect(p.neu).toEqual({});
     expect(p.waisen).toEqual({});
@@ -291,16 +364,19 @@ describe("③ ce qui pointe vers un témoin part avec lui — et rien d'autre", 
 describe("④ les comptes de Wilfrid sont une CONDITION d'écriture", () => {
   it("la liste nommée et les nombres attendus sont ceux du 04.09.2026", () => {
     // 04.09 23 h : 67 → 66 (deux fiches « Neuer Mitarbeiter » vides supprimees a la main par Wilfrid, 77 → 75, moins 9 temoins)
-    expect(ERWARTET).toEqual({ mitarbeiter: 66, kunden: 8, fahrzeuge: 44, material: 24, dokumenttypen: 6, unterkuenfte: 0 });
+    // 04.09 23 h 05 : les deux carnets entrent dans la liste nommée (« oui, les deux doivent partir »).
+    expect(ERWARTET).toEqual({ mitarbeiter: 66, kunden: 8, fahrzeuge: 44, material: 24,
+      dokumenttypen: 6, unterkuenfte: 0, baustellenAdr: 0, dispoprofiles: 8 });
     expect(ZEUGEN.mitarbeiter).toHaveLength(9);
     expect(ZEUGEN.fahrzeuge).toHaveLength(4);
     expect(ZEUGEN.material).toHaveLength(3);
     expect(ZEUGEN.unterkuenfte).toHaveLength(5);
     expect(ZEUGEN.dokumenttypen).toHaveLength(1);
     expect(ZEUGEN.kunden).toEqual([]);
-    // Tout nom de la liste porte la marque — sinon l'outil se refuserait à
-    // lui-même, et le geste serait mort-né.
-    for (const [, liste] of Object.entries(ZEUGEN)) for (const n of liste) expect(istZeuge(n), n).toBe(true);
+    // Tout nom de la liste porte la marque DE SA FAMILLE — sinon l'outil se
+    // refuserait à lui-même, et le geste serait mort-né.
+    for (const [familie, liste] of Object.entries(ZEUGEN))
+      for (const n of liste) expect(markeVon(familie)(n), `${familie} · ${n}`).toBe(true);
     expect(FAMILIEN.map(([f]) => f).sort()).toEqual(Object.keys(ERWARTET).sort());
   });
 
@@ -311,9 +387,10 @@ describe("④ les comptes de Wilfrid sont une CONDITION d'écriture", () => {
     expect(p.abweichungen[0]).toMatch(/mitarbeiter : 1 apres le geste, 2 attendu \(ecart -1\)/);
   });
 
-  it("le geste vise bien les six familles, dans l'ordre du bilan", () => {
+  it("le geste vise bien les huit familles, dans l'ordre du bilan", () => {
     expect(FAMILIEN.map(([f]) => f)).toEqual(
-      ["mitarbeiter", "kunden", "fahrzeuge", "material", "dokumenttypen", "unterkuenfte"]);
+      ["mitarbeiter", "kunden", "fahrzeuge", "material", "dokumenttypen", "unterkuenfte",
+        "baustellenAdr", "dispoprofiles"]);
   });
 });
 
