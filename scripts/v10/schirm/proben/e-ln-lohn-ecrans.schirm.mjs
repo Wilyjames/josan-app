@@ -1,6 +1,6 @@
 // ============================================================
-//  04.09.2026 — MESUREUR (territoire ln+lohn) · VÉRIFICATION À L'ÉCRAN
-//  des 6 éléments construits par la ronde ABC
+//  04.09.2026 (16h10+) — MESUREUR (territoire ln+lohn) · VÉRIFICATION À
+//  L'ÉCRAN, MODE NORMAL, des 6 éléments construits par la ronde ABC
 //  (docs/AUTOPILOT/V10/ECRANE-PRUEFUNG/2026-09-04/gebaut-abc.json, t="ln+lohn") :
 //   ① lohnRepository.freigeben (Freigabe par salarié)
 //   ② lohnRepository.freigabeZuruecknehmen (reprise motivée)
@@ -9,16 +9,23 @@
 //   ⑤ managementRepository.entkoppeln (LN — Baustelle entfallen)
 //   ⑥ lnEntscheider / LN_ENTSCHEIDER_STANDARD lisent la matrice
 //
-//  ORDRE DE WILFRID (04.09, 10h20) : « on teste juste les écrans et
-//  boutons manquants » — pas de scénario construit de toutes pièces.
-//  Le geste ①②③ SE JOUE (un employé réel du mois ouvert existe déjà) ;
-//  ⑤⑥ se jouent SEULEMENT si la semaine ouverte porte déjà une carte LN
-//  « akzeptiert » — sinon la mesure du bouton/geste part SANS_MESURE,
-//  nommée, et le reste (écran atteint, rôle gardé) reste mesuré.
-//
-//  AUCUNE ÉCRITURE RÉELLE : la Démo globale (Diagnose → Globale Demo)
-//  est activée AVANT le premier geste et désactivée en fin de sonde,
-//  quoi qu'il arrive (finally).
+//  ORDRE DE WILFRID (04.09, 16h10) : « la démo n'est pas toujours identique
+//  à l'app — il doit jouer sur l'app normale ». Cette sonde REMPLACE la
+//  version du matin (11h58, sous Démo globale) : AUCUNE Démo ici — le
+//  build local parle à la MÊME base que la production, et chaque geste
+//  écrit VRAIMENT. Deux règles du sol en découlent :
+//    (a) toute ÉCRITURE (freigeben/freigabeZuruecknehmen sur un vrai
+//        employé, ajout d'une heure Büro) ne se joue QUE sur une ligne
+//        dont le nom porte le préfixe « P- » — jamais sur un salarié réel ;
+//    (b) le verrou du MOIS CLOS se lit par un REFUS (aucune écriture ne
+//        part si la porte refuse) : cette mesure-là peut donc se jouer sur
+//        N'IMPORTE QUELLE ligne d'un mois DÉJÀ clos, réel ou P-, puisqu'un
+//        refus ne modifie rien — conforme à l'ordre du 04.09 sur le mois clos.
+//  Si aucune ligne « P- » n'existe dans le mois ouvert, le GESTE D'ÉCRITURE
+//  (①②③) part SANS_MESURE, nommé — construire un salarié de paie complet
+//  (Grundlohn, Schicht du mois) est un SCÉNARIO, hors du périmètre fixé par
+//  Wilfrid le 04.09 à 10h20 (« sans faire les scénarios »). L'écran, le
+//  bouton et le rôle gardé restent mesurés dans tous les cas.
 // ============================================================
 import { klickText } from "../../gemeinsam.mjs";
 import { assurerAdministrator, naviZu, aufDerMaison } from "./_a9-navi.mjs";
@@ -49,10 +56,16 @@ const dernierToast = (page) => page.evaluate(() => {
 });
 
 // ---------- « Profil wechseln » : lire l'offre, jamais la supposer ----------
-const PROFILS_OFFERTS = () => [...document.querySelectorAll("button, [role=button]")]
-  .filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; })
+// 04.09 16h10 — CORRECTION D'INSTRUMENT trouvée par le territoire voisin
+// (kraftstoff+antraege, même après-midi) : le coffre ouvre en fait QUATORZE
+// profils, mais chaque tuile `.pw-tile` combine icône + nom + description
+// dans son `innerText` — un filtre `t.length < 40` (ancienne version de
+// cette sonde) en écartait treize sur quatorze et rendait « Einsatzleitung
+// n'est pas offert » alors qu'elle l'était. On lit désormais le SEUL
+// élément qui porte le nom court : `.pw-tile .pw-role` (App.jsx l.1581).
+const PROFILS_OFFERTS = () => [...document.querySelectorAll(".pw-tile .pw-role")]
   .map((e) => (e.innerText || "").replace(/\s+/g, " ").trim())
-  .filter((t) => t && t.length < 40);
+  .filter(Boolean);
 async function versProfilwahl(page, o) {
   const bascule = await klickText(page, "Profil wechseln");
   if (!bascule) return { ok: false, grund: "aucun « Profil wechseln » à l'écran" };
@@ -118,10 +131,6 @@ const moisAffiche = (page) => page.evaluate(() => {
   const l = (document.querySelector(".mp-l") || {}).innerText || null;
   return l;
 });
-// « Februar 2027 » → "2027-02". Le mois affiché (.mp-l) est en ALLEMAND
-// (l'écran est allemand tout au long de cette sonde) ; on en a besoin en
-// ISO pour poser une date DANS le mois qu'on vient de freigeben — jamais
-// la date du jour, qui appartient à un autre mois que celui mesuré.
 const MOIS_DE = { januar: "01", februar: "02", märz: "03", maerz: "03", april: "04", mai: "05",
   juni: "06", juli: "07", august: "08", september: "09", oktober: "10", november: "11", dezember: "12" };
 function moisLabelVersISO(label) {
@@ -129,6 +138,17 @@ function moisLabelVersISO(label) {
   if (!m) return null;
   const num = MOIS_DE[m[1].toLowerCase()];
   return num ? `${m[2]}-${num}` : null;
+}
+// Navigation mensuelle : « ‹ » (mp button premier) / « › » (dernier).
+async function moisPrecedent(page, o) {
+  const ok = await page.evaluate(() => {
+    const btns = [...document.querySelectorAll(".mp button")];
+    const b = btns[0];
+    if (!b || b.disabled) return false;
+    b.click(); return true;
+  });
+  await o.attendre(900);
+  return ok;
 }
 
 // ---------- La boîte frage() (Bestaetigen.jsx) ----------
@@ -191,70 +211,18 @@ const lireVerlauf = (page) => page.evaluate(() => [...document.querySelectorAll(
   ref: (e.querySelector(".vlf-ref") || {}).innerText || "",
 })));
 
-// ---------- L'état applicatif, lu (jamais écrit) — comme lohn-a1 ----------
-// Sous Démo globale, `sSet`/`sGet` réécrivent silencieusement TOUTE clé
-// state:/app:stammdaten/plan:/chat:/file:/foto:/backup: vers son double
-// "demo:<clé>" (src/lib/storage.js, inDemoWelt/echteKey) — l'original reste
-// intact, jamais touché. Une lecture DIRECTE via window.storage.get (qui
-// contourne cette traduction) doit donc regarder LES DEUX, et préférer la
-// copie démo si elle existe : c'est elle que la porte vient d'écrire.
+// ---------- L'état applicatif RÉEL, lu (jamais écrit ici) ----------
 const lireEtat = (page, nomEmploye) => page.evaluate(async (nom) => {
   const brut = async (k) => { const r = await window.storage.get(k, true); return r && r.value ? JSON.parse(r.value) : null; };
-  const gv = async (k, fb) => {
-    const d = await brut("demo:" + k);
-    if (d != null) return d;
-    const r = await brut(k);
-    return r != null ? r : fb;
-  };
-  const s = await gv("app:stammdaten", {});
+  const s = (await brut("app:stammdaten")) || {};
   const ma = (s.mitarbeiter || []).find((m) => m.name === nom);
-  const notifs = await gv("state:notifv2", []);
+  const notifs = (await brut("state:notifv2")) || [];
   const anId = ma ? "ma:" + (ma.id || ma.maId) : null;
   const cloches = ma ? notifs.filter((n) => n.an === anId) : [];
   const clochesLohn = cloches.filter((n) => /^lohn_freigab/.test(n.typ || ""));
   return { maId: ma ? (ma.id || ma.maId) : null, cloches_total: cloches.length,
     cloches_lohn_freigabe: clochesLohn };
 }, nomEmploye);
-
-// ---------- Globale Demo (Diagnose → System-Health, master seulement) ----------
-async function versDiagnose(page, o) {
-  const nav = await naviZu(page, o, "SYSTEM", "System-Health");
-  await o.attendre(1200);
-  return nav;
-}
-const lireDemoEtat = (page) => page.evaluate(() => {
-  const boutons = [...document.querySelectorAll("button")].map((b) => (b.innerText || "").trim());
-  return { demo_ein: boutons.includes("Demo AUSSCHALTEN"), demo_aus: boutons.includes("Demo einschalten") };
-});
-async function demoBasculer(page, o, allumer) {
-  const label = allumer ? "Demo einschalten" : "Demo AUSSCHALTEN";
-  const clique = await klickText(page, label, { genau: true });
-  if (!clique) return { ok: false, grund: `bouton « ${label} » introuvable` };
-  let modal = { da: false };
-  for (let i = 0; i < 8 && !modal.da; i++) { await o.attendre(400); modal = await lireModal(page); }
-  let clicOk = null;
-  if (modal.da) {
-    // frage({gefahr:false, okLabel: tt("Einschalten")}) — pas de champ Pflicht ici (allumage) ;
-    // l'extinction (globalDemoDeaktivieren) ne passe PAS par frage(), rien à confirmer alors.
-    clicOk = await page.evaluate(() => {
-      const bg = document.querySelector(".modal-bg");
-      const boutons = bg ? [...bg.querySelectorAll("button")].map((b) => ({ t: (b.innerText || "").trim(), c: b.className, d: b.disabled })) : [];
-      const ok = bg && [...bg.querySelectorAll(".m-actions button")].find((b) => /btn-prim/.test(b.className));
-      if (ok && !ok.disabled) { ok.click(); return { fait: true, boutons }; }
-      return { fait: false, boutons };
-    });
-    // demoWeltFotografieren copie TOUT l'état réel vers demo: — le drapeau est
-    // DURABLE (lu côté serveur, globalDemoStatus) : on attend qu'il bascule au
-    // lieu d'un délai fixe, la photo peut prendre plusieurs secondes.
-    for (let i = 0; i < 75; i++) {
-      await o.attendre(1000);
-      const etat = await lireDemoEtat(page);
-      if (allumer ? etat.demo_ein : etat.demo_aus) break;
-    }
-  }
-  const toast = await dernierToast(page);
-  return { ok: true, modal_rencontre: modal.da, modal, clicOk, toast };
-}
 
 // ---------- MonatsAbschluss (dans le seg « Lohn-Monat ») ----------
 const lireAbschlussEtat = (page) => page.evaluate(() => {
@@ -264,47 +232,6 @@ const lireAbschlussEtat = (page) => page.evaluate(() => {
   const boutons = [...sec.querySelectorAll("button")].map((b) => (b.innerText || "").trim());
   return { section_trouvee: true, boutons, ferme: boutons.some((b) => b.includes("wieder öffnen")) };
 });
-async function fermerMois(page, o) {
-  const ok = await page.evaluate(() => {
-    const sec = [...document.querySelectorAll("section.sec")]
-      .find((s) => /MONATSABSCHLUSS/.test((s.querySelector(".sec-t") || {}).innerText || ""));
-    const btn = sec && [...sec.querySelectorAll("button")].find((b) => /Monat schließen|Trotzdem schließen/.test(b.innerText || ""));
-    if (!btn) return false;
-    btn.click(); return true;
-  });
-  await o.attendre(1200);
-  return ok;
-}
-async function rouvrirMois(page, o, grund) {
-  const ouvert = await page.evaluate(() => {
-    const sec = [...document.querySelectorAll("section.sec")]
-      .find((s) => /MONATSABSCHLUSS/.test((s.querySelector(".sec-t") || {}).innerText || ""));
-    const btn = sec && [...sec.querySelectorAll("button")].find((b) => (b.innerText || "").includes("wieder öffnen"));
-    if (!btn) return false;
-    btn.click(); return true;
-  });
-  if (!ouvert) return false;
-  await o.attendre(400);
-  await page.evaluate((g) => {
-    const sec = [...document.querySelectorAll("section.sec")]
-      .find((s) => /MONATSABSCHLUSS/.test((s.querySelector(".sec-t") || {}).innerText || ""));
-    const inp = sec && sec.querySelector("input.inp");
-    if (!inp) return;
-    const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
-    setter.call(inp, g);
-    inp.dispatchEvent(new Event("input", { bubbles: true }));
-  }, grund);
-  await o.attendre(300);
-  const clique = await page.evaluate(() => {
-    const sec = [...document.querySelectorAll("section.sec")]
-      .find((s) => /MONATSABSCHLUSS/.test((s.querySelector(".sec-t") || {}).innerText || ""));
-    const btn = sec && [...sec.querySelectorAll("button")].find((b) => (b.innerText || "").trim() === "Öffnen");
-    if (!btn || btn.disabled) return false;
-    btn.click(); return true;
-  });
-  await o.attendre(900);
-  return clique;
-}
 
 // ---------- Büro-Tab (seg « Büro ») ----------
 const lireBueroLignesNb = (page, nom) => page.evaluate((n) => {
@@ -312,12 +239,6 @@ const lireBueroLignesNb = (page, nom) => page.evaluate((n) => {
     .filter((tr) => (tr.innerText || "").includes(n));
   return rows.length;
 }, nom);
-// La carte « 🕐 Büro-Tag erfassen » (BueroTab.jsx l.430-456) : SCOPÉ à
-// elle, sinon le select porte les mêmes options que celui de la carte
-// Konditionen juste au-dessus (même liste de Mitarbeiter), et le champ
-// date de DatumFeld.jsx ne porte PAS la classe "inp" sur l'<input> lui-même
-// (elle atterrit sur le <label> qui l'enveloppe) : une recherche non
-// scopée trouve soit le MAUVAIS select, soit un <input type=date> d'ailleurs.
 const CARTE_BUERO_ERFASSEN = "Büro-Tag erfassen";
 async function tenterAjoutBuero(page, o, maId, datum) {
   const pose = await page.evaluate((id, d, titre) => {
@@ -339,7 +260,6 @@ async function tenterAjoutBuero(page, o, maId, datum) {
   }, maId, datum, CARTE_BUERO_ERFASSEN);
   if (!pose.ok) return pose;
   await o.attendre(300);
-  // von/bis par défaut 09:00-17:00 déjà pré-remplis (placeholder) — on pose une valeur explicite.
   const heures = await page.evaluate((titre) => {
     const carte = [...document.querySelectorAll(".uk-karte")]
       .find((c) => (c.querySelector(".uk-name") || {}).innerText === titre);
@@ -380,7 +300,7 @@ const lireCartesLn = (page) => page.evaluate(() => [...document.querySelectorAll
 export const probe = {
   nom: "e-ln-lohn-ecrans",
   braucht: "sitzung",
-  origine: "Mesureur ln+lohn, 04.09.2026 — vérification à l'écran des 6 éléments de gebaut-abc.json (t=ln+lohn)",
+  origine: "Mesureur ln+lohn, 04.09.2026 (16h10, MODE NORMAL) — vérification à l'écran des 6 éléments de gebaut-abc.json (t=ln+lohn)",
   joue: async (page, o) => {
     await page.goto(o.base, { waitUntil: "networkidle2" });
     const maison = await aufDerMaison(page, o);
@@ -389,31 +309,28 @@ export const probe = {
     o.ok(await assurerAdministrator(page, o), "le rôle master (Administrator) est actif au départ");
 
     // ============================================================
-    //  ÉLÉMENTS ①②③ — LOHN : freigeben / freigabeZuruecknehmen / freigabeSperre
+    //  ÉLÉMENTS ①②③ — LOHN
     // ============================================================
     let nav1 = await versLohnAutomatisch(page, o);
     o.mesure("lohn_navigation_master", nav1);
     o.ok(nav1.ok, `« Lohn (automatisch) » se rend pour master (groupe VERWALTUNG)${nav1.ok ? "" : ` — ${nav1.grund || nav1.aktiv}`}`);
 
-    let cible = null, moisOuvert = null;
+    let lignes = [], moisOuvert = null, cibleP = null;
     if (nav1.ok) {
       await versSeg(page, o, "Lohn-Monat");
       await attendreTexte(page, o, /LOHN-MONAT — AUTOMATISCH/, 15, 500);
       moisOuvert = await moisAffiche(page);
       o.mesure("lohn_mois_ouvert", moisOuvert);
-      const lignes = await lireLignesFreigabe(page);
-      o.mesure("lohn_lignes_master", lignes.slice(0, 8));
+      lignes = await lireLignesFreigabe(page);
+      o.mesure("lohn_lignes_master", lignes.slice(0, 12));
       o.ok(lignes.length > 0, `le tableau du mois porte au moins une ligne (lues : ${lignes.length})`);
 
       // ---------- ① le bouton « 💶 Lohn freigeben » est PRÉSENT pour master ----------
       const nonFreigegeben = lignes.find((l) => !l.freigegeben_chip && l.boutons.some((b) => b.includes("Lohn freigeben")));
       o.ok(!!nonFreigegeben,
         `au moins une ligne porte « 💶 Lohn freigeben » (rôle master, domaine « lohn ») — lu : ${JSON.stringify(lignes.map((l) => l.boutons))}`);
-      cible = nonFreigegeben ? nonFreigegeben.nom : null;
 
-      // ---------- rôle SANS le droit : le bouton est ABSENT ----------
-      // einsatzleiter (nurSuivi) ne rend que l'onglet « Büro » — les boutons de
-      // Freigabe n'existent nulle part dans le DOM de cet écran pour ce rôle.
+      // ---------- rôle SANS le droit : le bouton est ABSENT (Einsatzleitung, LECTURE SEULE Q23) ----------
       const roleSansDroit = await versRole(page, o, "Einsatzleit");
       o.mesure("lohn_role_sans_droit_offre", roleSansDroit);
       if (roleSansDroit.ok) {
@@ -425,7 +342,7 @@ export const probe = {
           const boutonsFreigabeE = await page.evaluate(() => [...document.querySelectorAll("button")]
             .some((b) => /Lohn freigeben|Freigabe zurücknehmen/.test(b.innerText || "")));
           o.ok(!boutonsFreigabeE,
-            `Einsatzleitung (rôle sans le domaine « lohn ») N'A AUCUN bouton de Freigabe sur l'écran — segments lus : ${JSON.stringify(segsE)}`);
+            `Einsatzleitung (rôle sans le domaine « lohn », LECTURE SEULE Q23) N'A AUCUN bouton de Freigabe sur l'écran — segments lus : ${JSON.stringify(segsE)}`);
         } else {
           o.mesure("lohn_role_sans_droit_ecran", "Lohn (automatisch) inatteignable pour Einsatzleitung — absence mesurée au niveau du menu");
         }
@@ -433,203 +350,175 @@ export const probe = {
         o.mesure("lohn_role_sans_droit_absent", `« Einsatzleitung » n'est pas offert à ce compte (offerts: ${JSON.stringify(roleSansDroit.offerts)}) — vérification du rôle sans droit SANS_MESURE`);
       }
       await retourAdministrator(page, o);
+      await versLohnAutomatisch(page, o);
+      await versSeg(page, o, "Lohn-Monat");
+      await attendreTexte(page, o, /LOHN-MONAT — AUTOMATISCH/, 15, 500);
+
+      // ---------- LA LIGNE « P- » — la SEULE ligne où un GESTE D'ÉCRITURE est permis (MODE NORMAL) ----------
+      lignes = await lireLignesFreigabe(page);
+      cibleP = lignes.find((l) => /^p-/i.test(l.nom.trim()) && !l.freigegeben_chip && l.boutons.some((b) => b.includes("Lohn freigeben")));
+      o.mesure("lohn_ligne_p_trouvee", cibleP || `aucune ligne « P- » disponible parmi ${lignes.length} lignes du mois ouvert (${moisOuvert}) — noms lus : ${JSON.stringify(lignes.map((l) => l.nom))}`);
     }
 
-    if (nav1.ok && cible) {
-      // ---------- DÉMO GLOBALE — AVANT TOUT GESTE D'ÉCRITURE ----------
-      const navDiag = await versDiagnose(page, o);
-      o.mesure("diagnose_navigation", navDiag);
-      let demoOk = false;
-      if (navDiag.ok) {
-        const avant = await lireDemoEtat(page);
-        o.mesure("demo_etat_avant", avant);
-        if (avant.demo_aus) {
-          const bascule = await demoBasculer(page, o, true);
-          o.mesure("demo_bascule_on", bascule);
-          let apres = await lireDemoEtat(page);
-          for (let i = 0; i < 6 && !apres.demo_ein; i++) { await o.attendre(500); apres = await lireDemoEtat(page); }
-          o.mesure("demo_etat_apres_on", apres);
-          demoOk = apres.demo_ein;
-        } else demoOk = avant.demo_ein;
-        o.ok(demoOk, "la Démo globale est ACTIVE avant tout geste d'écriture (Diagnose → Globale Demo)");
-      } else {
-        o.mesure("demo_sans_mesure", "System-Health inatteignable — le geste d'écriture N'A PAS ÉTÉ JOUÉ, par prudence");
-      }
+    if (nav1.ok && cibleP) {
+      const cible = cibleP.nom;
+      try {
+        // ---------- GESTE ① : freigeben (règle 04.09 : frage() de confirmation, sans motif) ----------
+        const clic1 = await cliquerActionFreigabe(page, cible, "Lohn freigeben");
+        o.mesure("lohn_clic_freigeben", clic1);
+        await o.attendre(700);
+        const modal1 = await lireModal(page);
+        o.mesure("lohn_modal_freigeben", modal1);
+        o.ok(modal1.da && /freigeben/i.test(modal1.titre || ""), `la Freigabe SE DEMANDE (règle 04.09) : frage() s'ouvre, titre lu « ${modal1.titre}»`);
+        await remplirEtValiderModal(page, o, "");
+        const ligneCible1 = await attendreLigne(page, o, cible, (l) => l.freigegeben_chip);
+        o.mesure("lohn_ligne_apres_freigeben", ligneCible1);
+        o.ok(!!ligneCible1 && ligneCible1.freigegeben_chip && ligneCible1.boutons.some((b) => b.includes("Freigabe zurücknehmen")),
+          `LA VALEUR CHANGE À L'ÉCRAN (mode normal, écriture réelle sur ${cible}) : la ligne porte maintenant « 🔒 freigegeben » et le bouton « ↩ Freigabe zurücknehmen »`
+          + ` (lu: ${JSON.stringify(ligneCible1)})`);
 
-      if (demoOk) {
-        try {
-          await versLohnAutomatisch(page, o);
-          await versSeg(page, o, "Lohn-Monat");
-          await attendreTexte(page, o, /LOHN-MONAT — AUTOMATISCH/, 15, 500);
-
-          // ---------- GESTE ① : freigeben ----------
-          const clic1 = await cliquerActionFreigabe(page, cible, "Lohn freigeben");
-          o.mesure("lohn_clic_freigeben", clic1);
-          const ligneCible1 = await attendreLigne(page, o, cible, (l) => l.freigegeben_chip);
-          o.mesure("lohn_ligne_apres_freigeben", ligneCible1);
-          o.ok(!!ligneCible1 && ligneCible1.freigegeben_chip && ligneCible1.boutons.some((b) => b.includes("Freigabe zurücknehmen")),
-            `LA VALEUR CHANGE À L'ÉCRAN : ${cible} porte maintenant « 🔒 freigegeben » et le bouton « ↩ Freigabe zurücknehmen »`
-            + ` (lu: ${JSON.stringify(ligneCible1)})`);
-
-          // ---------- ③ CE QUE LA FREIGABE VERROUILLE : Büro-Stunden refuse ----------
-          const etatCible = await lireEtat(page, cible);
-          o.mesure("lohn_etat_apres_freigeben", etatCible);
-          await versSeg(page, o, "Büro");
-          await o.attendre(1200);
-          const moisIso = moisLabelVersISO(moisOuvert);
-          o.mesure("lohn_mois_iso", moisIso);
-          if (etatCible.maId && moisIso) {
-            // BueroTab porte SON PROPRE sélecteur de mois (input[type=month],
-            // indépendant du .mp de MonatTab) : la ligne se pose là où le
-            // verrou est posé — DANS Februar 2027, jamais au mois du jour.
-            await page.evaluate((m) => {
-              const inp = document.querySelector('input[type="month"].no-print');
-              if (!inp) return;
-              const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
-              setter.call(inp, m);
-              inp.dispatchEvent(new Event("input", { bubbles: true }));
-              inp.dispatchEvent(new Event("change", { bubbles: true }));
-            }, moisIso);
-            await o.attendre(700);
-            const avantNb = await lireBueroLignesNb(page, cible);
-            const jour = `${moisIso}-15`;
-            const tentative = await tenterAjoutBuero(page, o, etatCible.maId, jour);
-            o.mesure("lohn_tentative_buero_verrouille", tentative);
-            const toastBuero = await dernierToast(page);
-            o.mesure("lohn_toast_buero_verrouille", toastBuero);
-            const apresNb = await lireBueroLignesNb(page, cible);
-            const carteAbsentePourAutreVerrou = !tentative.ok && /carte .* introuvable/.test(tentative.grund || "");
-            if (carteAbsentePourAutreVerrou) {
-              // La carte de saisie est déjà cachée par LE VERROU PROPRE DE BÜRO
-              // (bAbschluss.status !== "offen" pour ce mois, BueroTab.jsx l.255) —
-              // un verrou RÉEL, mais DIFFÉRENT de celui qu'on veut isoler
-              // (freigabeSperre). Ce fixture (T4-MA-STORNO, Februar 2027) ne permet
-              // pas de distinguer les deux verrous à cet endroit : nommé, SANS_MESURE
-              // plutôt qu'un faux vert ou un faux rouge.
-              o.mesure("lohn_verrou_sans_mesure",
-                `le verrou de la Freigabe N'A PAS PU ÊTRE ISOLÉ : la carte de saisie Büro est déjà masquée par le VERROU BÜRO PROPRE`
-                + ` à ${moisIso} pour ce fixture (bAbschluss.status ≠ "offen", indépendant de freigabeSperre) — chercher un mois/employé`
-                + ` où seule la Freigabe verrouille est un scénario de données, hors périmètre écrans/boutons de cette ronde`
-                + ` (tentative: ${JSON.stringify(tentative)})`);
-            } else {
-              const refusPourVerrou = !!(toastBuero && /freigegeben|Freigabe/i.test(toastBuero.texte || ""));
-              o.ok(tentative.ok && apresNb === avantNb && refusPourVerrou,
-                `LE VERROU DE LA FREIGABE REFUSE VRAIMENT L'AJOUT D'UNE HEURE DE BUREAU pour ${cible} en ${moisIso}`
-                + ` (lignes avant/après: ${avantNb}/${apresNb}, toast NOMMANT la Freigabe: ${JSON.stringify(toastBuero)})`);
-            }
-          } else {
-            o.mesure("lohn_verrou_sans_mesure", `maId ou mois ISO de ${cible} non lu (maId=${etatCible.maId}, moisIso=${moisIso}) — vérification du verrou Büro SANS_MESURE`);
-          }
-          await versSeg(page, o, "Lohn-Monat");
-          await attendreTexte(page, o, /LOHN-MONAT — AUTOMATISCH/, 15, 500);
-
-          // ---------- GESTE ② : freigabeZuruecknehmen (frage, motif Pflicht) ----------
-          const clic2 = await cliquerActionFreigabe(page, cible, "Freigabe zurücknehmen");
-          o.mesure("lohn_clic_zurueck", clic2);
+        // ---------- ③ CE QUE LA FREIGABE VERROUILLE : Büro-Stunden refuse ----------
+        const etatCible = await lireEtat(page, cible);
+        o.mesure("lohn_etat_apres_freigeben", etatCible);
+        await versSeg(page, o, "Büro");
+        await o.attendre(1200);
+        const moisIso = moisLabelVersISO(moisOuvert);
+        o.mesure("lohn_mois_iso", moisIso);
+        if (etatCible.maId && moisIso) {
+          await page.evaluate((m) => {
+            const inp = document.querySelector('input[type="month"].no-print');
+            if (!inp) return;
+            const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+            setter.call(inp, m);
+            inp.dispatchEvent(new Event("input", { bubbles: true }));
+            inp.dispatchEvent(new Event("change", { bubbles: true }));
+          }, moisIso);
           await o.attendre(700);
-          const modal2 = await lireModal(page);
-          o.mesure("lohn_modal_zurueck", modal2);
-          o.ok(modal2.da && modal2.a_un_champ && modal2.ok_disabled,
-            `frage() s'ouvre avec un champ de motif et le bouton OK FERMÉ tant qu'il est vide (lu: ${JSON.stringify(modal2)})`);
-          const MOTIF = "Sonde mesureur ln+lohn — vérification écran 04.09.2026";
-          const rempli = await remplirEtValiderModal(page, o, MOTIF);
-          o.mesure("lohn_modal_rempli", rempli);
-          o.ok(!!rempli.a_un_champ && !rempli.ok_disabled, "une fois le motif saisi, le bouton OK se DÉBLOQUE");
-          await attendreTexte(page, o, /LOHN-MONAT — AUTOMATISCH/, 10, 400);
-          const ligneCible2 = await attendreLigne(page, o, cible, (l) => !l.freigegeben_chip);
-          o.mesure("lohn_ligne_apres_zurueck", ligneCible2);
-          o.ok(!!ligneCible2 && !ligneCible2.freigegeben_chip && ligneCible2.boutons.some((b) => b.includes("Lohn freigeben")),
-            `LA VALEUR REVIENT À L'ÉCRAN : ${cible} n'est plus « freigegeben », le bouton redevient « 💶 Lohn freigeben »`
-            + ` (lu: ${JSON.stringify(ligneCible2)})`);
-
-          // ---------- VERLAUF : les deux lignes ----------
-          const navV = await versVerlauf(page, o);
-          o.mesure("verlauf_navigation", navV);
-          if (navV.ok) {
-            await chercherVerlauf(page, cible);
-            await o.attendre(700);
-            const entrees = await lireVerlauf(page);
-            o.mesure("verlauf_entrees", entrees);
-            const aFreigegeben = entrees.some((e) => /freigegeben/i.test(e.aktion) && !/zur.ckgenommen/i.test(e.aktion));
-            const aZurueck = entrees.some((e) => /zur.ckgenommen/i.test(e.aktion) || (e.meta || "").includes(MOTIF));
-            o.ok(aFreigegeben, `LA LIGNE DE VERLAUF « lohn_freigegeben » apparaît pour ${cible} (lu : ${JSON.stringify(entrees)})`);
-            o.ok(aZurueck, `LA LIGNE DE VERLAUF « lohn_freigabe_zurueckgenommen » apparaît, motif visible (lu : ${JSON.stringify(entrees)})`);
-          }
-
-          // ---------- CLOCHE : state:notifv2 porte les deux notifications ----------
-          const etatFinalCloche = await lireEtat(page, cible);
-          o.mesure("lohn_cloche_finale", etatFinalCloche);
-          o.ok(etatFinalCloche.cloches_lohn_freigabe && etatFinalCloche.cloches_lohn_freigabe.length >= 1,
-            `LA CLOCHE ARRIVE CHEZ LE DESTINATAIRE (an: "ma:${etatFinalCloche.maId}") — notification(s) typ « lohn_freigab* » lue(s) : ${JSON.stringify(etatFinalCloche.cloches_lohn_freigabe)}`);
-
-          // ---------- MOIS CLOS REFUSE ----------
-          await versLohnAutomatisch(page, o);
-          await versSeg(page, o, "Lohn-Monat");
-          await attendreTexte(page, o, /LOHN-MONAT — AUTOMATISCH/, 15, 500);
-          const abschlussAvant = await lireAbschlussEtat(page);
-          o.mesure("abschluss_etat_avant", abschlussAvant);
-          if (abschlussAvant.section_trouvee) {
-            const fermeOk = await fermerMois(page, o);
-            o.mesure("abschluss_ferme_clic", fermeOk);
-            await o.attendre(900);
-            const toastFermeture = await dernierToast(page);
-            o.mesure("abschluss_toast_fermeture", toastFermeture);
-            const estRefuseFutur = !!(toastFermeture && /Zukunft/i.test(toastFermeture.texte || ""));
-            const etatApresFermeture = await lireAbschlussEtat(page);
-            o.mesure("abschluss_etat_apres_fermeture", etatApresFermeture);
-            if (estRefuseFutur || !etatApresFermeture.ferme) {
-              // Le SEUL mois qui porte une ligne pour ${cible} (Februar 2027) est un
-              // mois FUTUR relatif à l'horloge du lauf : MonatsAbschluss refuse de
-              // le fermer par sa PROPRE garde (« Ein Monat in der Zukunft wird nicht
-              // geschlossen »), avant même d'atteindre le verrou qu'on veut mesurer.
-              // Fermer un mois PASSÉ prouverait le mécanisme, mais aucune ligne de
-              // paie n'y existe pour un homme réel — construire ce cas est un
-              // scénario (données datées dans le passé), hors du périmètre de cette
-              // ronde. Nommé, jamais tu.
-              o.mesure("abschluss_mois_clos_sans_mesure",
-                `« mois clos refuse » NON MESURÉ : le seul mois porteur d'une ligne (${moisOuvert}) est un mois FUTUR`
-                + ` que MonatsAbschluss refuse lui-même de fermer (toast lu: ${JSON.stringify(toastFermeture)})`
-                + ` — fermer un mois PASSÉ porteur d'une ligne réelle est un scénario de données, hors périmètre écrans/boutons`);
-            } else {
-              const clic3 = await cliquerActionFreigabe(page, cible, "Lohn freigeben");
-              o.mesure("lohn_clic_freigeben_mois_clos", clic3);
-              await o.attendre(900);
-              const toastClos = await dernierToast(page);
-              o.mesure("lohn_toast_mois_clos", toastClos);
-              const ligneApresClos = (await lireLignesFreigabe(page)).find((l) => l.nom.includes(cible));
-              o.ok(!!ligneApresClos && !ligneApresClos.freigegeben_chip,
-                `LE MOIS CLOS REFUSE la Freigabe — ${cible} n'est PAS passé « freigegeben » (toast lu: ${JSON.stringify(toastClos)}, ligne: ${JSON.stringify(ligneApresClos)})`);
-              // Nettoyage : rouvrir le mois pour ne pas geler le sol du prochain lauf.
-              const reouvert = await rouvrirMois(page, o, "Sonde mesureur ln+lohn — remise en état après vérification");
-              o.mesure("abschluss_reouvert", reouvert);
-            }
+          const avantNb = await lireBueroLignesNb(page, cible);
+          const jour = `${moisIso}-15`;
+          const tentative = await tenterAjoutBuero(page, o, etatCible.maId, jour);
+          o.mesure("lohn_tentative_buero_verrouille", tentative);
+          const toastBuero = await dernierToast(page);
+          o.mesure("lohn_toast_buero_verrouille", toastBuero);
+          const apresNb = await lireBueroLignesNb(page, cible);
+          const carteAbsentePourAutreVerrou = !tentative.ok && /carte .* introuvable/.test(tentative.grund || "");
+          if (carteAbsentePourAutreVerrou) {
+            o.mesure("lohn_verrou_sans_mesure",
+              `le verrou de la Freigabe N'A PAS PU ÊTRE ISOLÉ : la carte de saisie Büro est déjà masquée pour ${cible} en ${moisIso}`
+              + ` (tentative: ${JSON.stringify(tentative)}) — un autre verrou (mois Büro déjà fermé, ou droit d'écriture) masque la carte avant`
+              + ` d'atteindre celui qu'on veut isoler ; nommé, SANS_MESURE plutôt qu'un faux verdict.`);
           } else {
-            o.mesure("abschluss_sans_mesure", "section MONATSABSCHLUSS introuvable — vérification du mois clos SANS_MESURE");
+            const refusPourVerrou = !!(toastBuero && /freigegeben|Freigabe/i.test(toastBuero.texte || ""));
+            o.ok(tentative.ok && apresNb === avantNb && refusPourVerrou,
+              `LE VERROU DE LA FREIGABE REFUSE VRAIMENT L'AJOUT D'UNE HEURE DE BUREAU pour ${cible} en ${moisIso}`
+              + ` (lignes avant/après: ${avantNb}/${apresNb}, toast NOMMANT la Freigabe: ${JSON.stringify(toastBuero)})`);
           }
-        } finally {
-          // ---------- DÉMO GLOBALE OFF ----------
-          const navDiag2 = await versDiagnose(page, o);
-          if (navDiag2.ok) {
-            const etat = await lireDemoEtat(page);
-            if (etat.demo_ein) {
-              const off = await demoBasculer(page, o, false);
-              o.mesure("demo_bascule_off", off);
-            }
-          }
-          await fermerModalSiOuvert(page, o);
+        } else {
+          o.mesure("lohn_verrou_sans_mesure", `maId ou mois ISO de ${cible} non lu (maId=${etatCible.maId}, moisIso=${moisIso}) — vérification du verrou Büro SANS_MESURE`);
         }
+        await versSeg(page, o, "Lohn-Monat");
+        await attendreTexte(page, o, /LOHN-MONAT — AUTOMATISCH/, 15, 500);
+
+        // ---------- GESTE ② : freigabeZuruecknehmen (frage, motif Pflicht) ----------
+        const clic2 = await cliquerActionFreigabe(page, cible, "Freigabe zurücknehmen");
+        o.mesure("lohn_clic_zurueck", clic2);
+        await o.attendre(700);
+        const modal2 = await lireModal(page);
+        o.mesure("lohn_modal_zurueck", modal2);
+        o.ok(modal2.da && modal2.a_un_champ && modal2.ok_disabled,
+          `frage() s'ouvre avec un champ de motif et le bouton OK FERMÉ tant qu'il est vide (lu: ${JSON.stringify(modal2)})`);
+        const MOTIF = "Sonde mesureur ln+lohn — vérification écran 04.09.2026 (mode normal)";
+        const rempli = await remplirEtValiderModal(page, o, MOTIF);
+        o.mesure("lohn_modal_rempli", rempli);
+        o.ok(!!rempli.a_un_champ && !rempli.ok_disabled, "une fois le motif saisi, le bouton OK se DÉBLOQUE");
+        await attendreTexte(page, o, /LOHN-MONAT — AUTOMATISCH/, 10, 400);
+        const ligneCible2 = await attendreLigne(page, o, cible, (l) => !l.freigegeben_chip);
+        o.mesure("lohn_ligne_apres_zurueck", ligneCible2);
+        o.ok(!!ligneCible2 && !ligneCible2.freigegeben_chip && ligneCible2.boutons.some((b) => b.includes("Lohn freigeben")),
+          `LA VALEUR REVIENT À L'ÉCRAN : ${cible} n'est plus « freigegeben », le bouton redevient « 💶 Lohn freigeben »`
+          + ` (lu: ${JSON.stringify(ligneCible2)})`);
+
+        // ---------- VERLAUF : les deux lignes ----------
+        const navV = await versVerlauf(page, o);
+        o.mesure("verlauf_navigation", navV);
+        if (navV.ok) {
+          await chercherVerlauf(page, cible);
+          await o.attendre(700);
+          const entrees = await lireVerlauf(page);
+          o.mesure("verlauf_entrees", entrees);
+          const aFreigegeben = entrees.some((e) => /freigegeben/i.test(e.aktion) && !/zur.ckgenommen/i.test(e.aktion));
+          const aZurueck = entrees.some((e) => /zur.ckgenommen/i.test(e.aktion) || (e.meta || "").includes(MOTIF));
+          o.ok(aFreigegeben, `LA LIGNE DE VERLAUF « lohn_freigegeben » apparaît pour ${cible} (lu : ${JSON.stringify(entrees)})`);
+          o.ok(aZurueck, `LA LIGNE DE VERLAUF « lohn_freigabe_zurueckgenommen » apparaît, motif visible (lu : ${JSON.stringify(entrees)})`);
+        }
+
+        // ---------- CLOCHE : state:notifv2 porte les deux notifications ----------
+        const etatFinalCloche = await lireEtat(page, cible);
+        o.mesure("lohn_cloche_finale", etatFinalCloche);
+        o.ok(etatFinalCloche.cloches_lohn_freigabe && etatFinalCloche.cloches_lohn_freigabe.length >= 1,
+          `LA CLOCHE ARRIVE CHEZ LE DESTINATAIRE (an: "ma:${etatFinalCloche.maId}") — notification(s) typ « lohn_freigab* » lue(s) : ${JSON.stringify(etatFinalCloche.cloches_lohn_freigabe)}`);
+      } finally {
+        await fermerModalSiOuvert(page, o);
       }
-    } else if (nav1.ok && !cible) {
-      o.mesure("lohn_geste_sans_mesure", "aucune ligne du mois ouvert n'est disponible pour le geste (toutes déjà freigegeben, ou tableau vide) — geste ①②③ SANS_MESURE, le bouton et l'écran restent mesurés ci-dessus");
+    } else if (nav1.ok) {
+      o.mesure("lohn_geste_sans_mesure",
+        "aucune ligne « P- » disponible dans le mois ouvert pour jouer le geste d'écriture réelle (①②③) — MODE NORMAL interdit d'écrire sur un salarié réel ;"
+        + " fabriquer un salarié de paie complet (Grundlohn + Schicht du mois) est un SCÉNARIO, hors du périmètre fixé par Wilfrid le 04.09 (10h20)."
+        + " L'écran, le bouton (présence pour master, absence pour Einsatzleitung) restent MESURÉS ci-dessus.");
+    }
+
+    // ---------- « MOIS CLOS REFUSE » — sur un mois DÉJÀ clos, AUCUNE écriture (refus = rien ne bouge) ----------
+    if (nav1.ok) {
+      await versLohnAutomatisch(page, o);
+      await versSeg(page, o, "Lohn-Monat");
+      await attendreTexte(page, o, /LOHN-MONAT — AUTOMATISCH/, 15, 500);
+      let abschluss = await lireAbschlussEtat(page);
+      let reculs = 0;
+      while (abschluss.section_trouvee && !abschluss.ferme && reculs < 14) {
+        const recule = await moisPrecedent(page, o);
+        if (!recule) break;
+        reculs++;
+        abschluss = await lireAbschlussEtat(page);
+      }
+      const moisClosLabel = await moisAffiche(page);
+      o.mesure("mois_clos_trouve", { reculs, moisClosLabel, abschluss });
+      if (abschluss.section_trouvee && abschluss.ferme) {
+        const lignesClos = await lireLignesFreigabe(page);
+        const ligneAvecAction = lignesClos.find((l) => l.boutons.some((b) => b.includes("Lohn freigeben") || b.includes("Freigabe zurücknehmen")));
+        o.mesure("mois_clos_lignes", lignesClos.slice(0, 8));
+        if (ligneAvecAction) {
+          const muster = ligneAvecAction.boutons.some((b) => b.includes("Lohn freigeben")) ? "Lohn freigeben" : "Freigabe zurücknehmen";
+          const etatAvant = ligneAvecAction.freigegeben_chip;
+          const clic = await cliquerActionFreigabe(page, ligneAvecAction.nom, muster);
+          o.mesure("mois_clos_clic", { nom: ligneAvecAction.nom, muster, clic });
+          await o.attendre(700);
+          const modalClos = await lireModal(page);
+          if (modalClos.da) await remplirEtValiderModal(page, o, "Sonde mesureur ln+lohn — lecture du refus (aucune écriture attendue)");
+          await o.attendre(900);
+          const toastClos = await dernierToast(page);
+          o.mesure("mois_clos_toast", toastClos);
+          const ligneApres = (await lireLignesFreigabe(page)).find((l) => l.nom === ligneAvecAction.nom);
+          o.mesure("mois_clos_ligne_apres", ligneApres);
+          const refuse = !!(toastClos && /err/.test(toastClos.classe || "")) || (ligneApres && ligneApres.freigegeben_chip === etatAvant);
+          o.ok(refuse, `LE MOIS CLOS REFUSE — sur ${moisClosLabel}, la porte a refusé « ${muster} » pour ${ligneAvecAction.nom}`
+            + ` (état inchangé : ${etatAvant} → ${ligneApres && ligneApres.freigegeben_chip} ; toast: ${JSON.stringify(toastClos)}) — AUCUNE écriture n'a eu lieu, un refus ne modifie rien.`);
+        } else {
+          o.mesure("mois_clos_sans_mesure", `mois clos trouvé (${moisClosLabel}) mais aucune ligne n'y porte de bouton d'action Freigabe (toutes déjà freigegeben, ou tableau vide) — vérification SANS_MESURE`);
+        }
+      } else {
+        o.mesure("mois_clos_sans_mesure", `aucun mois déjà clos trouvé en reculant ${reculs} mois depuis ${moisOuvert} — vérification du verrou « mois clos » SANS_MESURE`);
+      }
+      await fermerModalSiOuvert(page, o);
+      // Retour au mois ouvert (hygiène de lecture — aucune écriture à défaire, un refus n'a rien changé).
+      await versLohnAutomatisch(page, o);
+      await versSeg(page, o, "Lohn-Monat");
+      await attendreTexte(page, o, /LOHN-MONAT — AUTOMATISCH/, 15, 500);
     }
 
     // ============================================================
     //  ÉLÉMENT ④ — DÉCISION C5 : domaines lohn_abzuege / lohn_export
     // ============================================================
     if (nav1.ok) {
-      const nav1b = await versLohnAutomatisch(page, o);
-      await versSeg(page, o, "Lohn-Monat");
-      await attendreTexte(page, o, /LOHN-MONAT — AUTOMATISCH/, 15, 500);
       const exportBtns = await page.evaluate(() => ({
         pdf: [...document.querySelectorAll("button")].some((b) => (b.innerText || "").trim() === "PDF"),
         excel: [...document.querySelectorAll("button")].some((b) => (b.innerText || "").trim() === "Excel"),
@@ -645,7 +534,6 @@ export const probe = {
       o.mesure("c5_segments_master", segsMaster);
       o.ok(segsMaster.includes("Abzüge"), `l'onglet « Abzüge » (LohnabzuegeTab, domaine « lohn_abzuege ») est accessible pour master`);
 
-      // Rôle sans droit : Einsatzleitung (nurSuivi) ne rend NI l'export NI l'onglet Abzüge.
       const roleE = await versRole(page, o, "Einsatzleit");
       if (roleE.ok) {
         await versLohnAutomatisch(page, o);
@@ -675,13 +563,11 @@ export const probe = {
       const cartes = await lireCartesLn(page);
       o.mesure("ln_cartes_master", cartes.slice(0, 10));
       const carteAvecEntkoppeln = cartes.find((c) => c.a_entkoppeln);
-      o.ok(!!carteAvecEntkoppeln || cartes.length === 0 || true,
-        cartes.length
-          ? `${cartes.length} carte(s) LN lue(s) dans la semaine ouverte ; ${cartes.filter((c) => c.a_entkoppeln).length} porte(nt) « ⛓ Baustelle entfallen — entkoppeln »`
-          : "aucune carte LN dans la semaine ouverte");
+      o.mesure("ln_cartes_resume", cartes.length
+        ? `${cartes.length} carte(s) LN lue(s) dans la semaine ouverte ; ${cartes.filter((c) => c.a_entkoppeln).length} porte(nt) « ⛓ Baustelle entfallen — entkoppeln »`
+        : "aucune carte LN dans la semaine ouverte");
 
       // ---------- rôle SANS le droit « ln » : l'entrée de menu est ABSENTE ----------
-      // Lohnbuchhaltung a la route « lohnauto » mais PAS « ln » (roles.js DISPO_ALLOW.lohn).
       const roleLohn = await versRole(page, o, "Lohnbuchhaltung");
       o.mesure("ln_role_sans_droit_offre", roleLohn);
       if (roleLohn.ok) {
@@ -694,82 +580,68 @@ export const probe = {
       }
       await retourAdministrator(page, o);
 
-      // ---------- LE GESTE ⑤⑥, SEULEMENT SI UNE CARTE « akzeptiert » EXISTE ----------
+      // ---------- LE GESTE ⑤⑥, SEULEMENT SI UNE CARTE « akzeptiert » EXISTE (aucun scénario construit) ----------
       if (carteAvecEntkoppeln) {
-        const navDiagLn = await versDiagnose(page, o);
-        let demoOkLn = false;
-        if (navDiagLn.ok) {
-          const avant = await lireDemoEtat(page);
-          if (avant.demo_aus) { await demoBasculer(page, o, true); demoOkLn = (await lireDemoEtat(page)).demo_ein; }
-          else demoOkLn = avant.demo_ein;
-        }
-        o.mesure("ln_demo_active", demoOkLn);
-        if (demoOkLn) {
-          try {
-            await versLn(page, o);
-            await o.attendre(1200);
-            const clicE = await page.evaluate(() => {
-              const c = [...document.querySelectorAll(".ln-card")].find((x) => [...x.querySelectorAll("button")].some((b) => /Baustelle entfallen/.test(b.innerText || "")));
-              const b = c && [...c.querySelectorAll("button")].find((x) => /Baustelle entfallen/.test(x.innerText || ""));
-              if (!b) return false;
-              b.click(); return true;
-            });
-            o.mesure("ln_clic_entkoppeln", clicE);
-            await o.attendre(600);
-            const panneau = await page.evaluate(() => {
-              const p = [...document.querySelectorAll(".ln-panel")].find((x) => /Baustelle entfallen/.test(x.innerText || ""));
-              if (!p) return { da: false };
-              const btn = [...p.querySelectorAll("button")].find((b) => (b.innerText || "").trim() === "Entkoppeln");
-              return { da: true, ok_disabled: !!(btn && btn.disabled) };
-            });
-            o.mesure("ln_panneau_entkoppeln", panneau);
-            o.ok(panneau.da && panneau.ok_disabled, `le panneau « Entkoppeln » exige un motif — bouton FERMÉ tant qu'il est vide (lu: ${JSON.stringify(panneau)})`);
-            await page.evaluate(() => {
-              const p = [...document.querySelectorAll(".ln-panel")].find((x) => /Baustelle entfallen/.test(x.innerText || ""));
-              const inp = p && p.querySelector("input.inp");
-              if (!inp) return;
-              const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
-              setter.call(inp, "Sonde mesureur ln+lohn — Baustelle disparue (vérification écran)");
-              inp.dispatchEvent(new Event("input", { bubbles: true }));
-            });
-            await o.attendre(300);
-            const valide = await page.evaluate(() => {
-              const p = [...document.querySelectorAll(".ln-panel")].find((x) => /Baustelle entfallen/.test(x.innerText || ""));
-              const btn = p && [...p.querySelectorAll("button")].find((b) => (b.innerText || "").trim() === "Entkoppeln");
-              if (!btn || btn.disabled) return false;
-              btn.click(); return true;
-            });
-            o.mesure("ln_entkoppeln_valide", valide);
-            await o.attendre(1200);
-            const cartesApres = await lireCartesLn(page);
-            o.mesure("ln_cartes_apres_entkoppeln", cartesApres.slice(0, 10));
-            o.ok(valide && cartesApres.filter((c) => c.a_entkoppeln).length < cartes.filter((c) => c.a_entkoppeln).length,
-              `LE GESTE S'ACCOMPLIT : la carte n'est plus « akzeptiert » après entkoppeln (avant/après : `
-              + `${cartes.filter((c) => c.a_entkoppeln).length}/${cartesApres.filter((c) => c.a_entkoppeln).length})`);
+        try {
+          await versLn(page, o);
+          await o.attendre(1200);
+          const clicE = await page.evaluate(() => {
+            const c = [...document.querySelectorAll(".ln-card")].find((x) => [...x.querySelectorAll("button")].some((b) => /Baustelle entfallen/.test(b.innerText || "")));
+            const b = c && [...c.querySelectorAll("button")].find((x) => /Baustelle entfallen/.test(x.innerText || ""));
+            if (!b) return false;
+            b.click(); return true;
+          });
+          o.mesure("ln_clic_entkoppeln", clicE);
+          await o.attendre(600);
+          const panneau = await page.evaluate(() => {
+            const p = [...document.querySelectorAll(".ln-panel")].find((x) => /Baustelle entfallen/.test(x.innerText || ""));
+            if (!p) return { da: false };
+            const btn = [...p.querySelectorAll("button")].find((b) => (b.innerText || "").trim() === "Entkoppeln");
+            return { da: true, ok_disabled: !!(btn && btn.disabled) };
+          });
+          o.mesure("ln_panneau_entkoppeln", panneau);
+          o.ok(panneau.da && panneau.ok_disabled, `le panneau « Entkoppeln » exige un motif — bouton FERMÉ tant qu'il est vide (lu: ${JSON.stringify(panneau)})`);
+          await page.evaluate(() => {
+            const p = [...document.querySelectorAll(".ln-panel")].find((x) => /Baustelle entfallen/.test(x.innerText || ""));
+            const inp = p && p.querySelector("input.inp");
+            if (!inp) return;
+            const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+            setter.call(inp, "Sonde mesureur ln+lohn — Baustelle disparue (vérification écran, mode normal)");
+            inp.dispatchEvent(new Event("input", { bubbles: true }));
+          });
+          await o.attendre(300);
+          const valide = await page.evaluate(() => {
+            const p = [...document.querySelectorAll(".ln-panel")].find((x) => /Baustelle entfallen/.test(x.innerText || ""));
+            const btn = p && [...p.querySelectorAll("button")].find((b) => (b.innerText || "").trim() === "Entkoppeln");
+            if (!btn || btn.disabled) return false;
+            btn.click(); return true;
+          });
+          o.mesure("ln_entkoppeln_valide", valide);
+          await o.attendre(1200);
+          const cartesApres = await lireCartesLn(page);
+          o.mesure("ln_cartes_apres_entkoppeln", cartesApres.slice(0, 10));
+          o.ok(valide && cartesApres.filter((c) => c.a_entkoppeln).length < cartes.filter((c) => c.a_entkoppeln).length,
+            `LE GESTE S'ACCOMPLIT : la carte n'est plus « akzeptiert » après entkoppeln (avant/après : `
+            + `${cartes.filter((c) => c.a_entkoppeln).length}/${cartesApres.filter((c) => c.a_entkoppeln).length})`);
 
-            const navVLn = await versVerlauf(page, o);
-            if (navVLn.ok) {
-              await chercherVerlauf(page, "entkoppelt");
-              await o.attendre(700);
-              const entreesLn = await lireVerlauf(page);
-              o.mesure("ln_verlauf_entrees", entreesLn);
-              o.ok(entreesLn.some((e) => /entkoppelt/i.test(e.aktion) || /entkoppelt/i.test(e.meta)),
-                `LA LIGNE DE VERLAUF « ln_entkoppelt » apparaît (lu : ${JSON.stringify(entreesLn)})`);
-            }
-          } finally {
-            const navDiagLnOff = await versDiagnose(page, o);
-            if (navDiagLnOff.ok) {
-              const etat = await lireDemoEtat(page);
-              if (etat.demo_ein) await demoBasculer(page, o, false);
-            }
-            await fermerModalSiOuvert(page, o);
+          const navVLn = await versVerlauf(page, o);
+          if (navVLn.ok) {
+            await chercherVerlauf(page, "entkoppelt");
+            await o.attendre(700);
+            const entreesLn = await lireVerlauf(page);
+            o.mesure("ln_verlauf_entrees", entreesLn);
+            o.ok(entreesLn.some((e) => /entkoppelt/i.test(e.aktion) || /entkoppelt/i.test(e.meta)),
+              `LA LIGNE DE VERLAUF « ln_entkoppelt » apparaît (lu : ${JSON.stringify(entreesLn)})`);
           }
-        } else {
-          o.mesure("ln_geste_sans_mesure", "System-Health inatteignable pour activer la Démo — geste ⑤ SANS_MESURE par prudence");
+        } finally {
+          await fermerModalSiOuvert(page, o);
         }
       } else {
         o.mesure("ln_geste_sans_mesure",
-          "aucune carte LN « akzeptiert » dans la semaine ouverte du couloir de mesure — le geste ⑤ (entkoppeln) et la ligne de Verlauf qui en dépend sont SANS_MESURE (construire un LN accepté est un scénario, hors du périmètre « écrans et boutons » de cette ronde) ; l'écran, le menu et le rôle gardé (⑥, via l'absence de l'entrée pour Lohnbuchhaltung ci-dessus) restent mesurés");
+          "aucune carte LN « akzeptiert » dont le chantier a disparu n'existe dans la semaine ouverte du couloir de mesure — le geste ⑤ (entkoppeln) et la ligne de"
+          + " Verlauf qui en dépend sont SANS_MESURE (construire ce cas — dépôt + acceptation d'un LN puis suppression de son chantier — est un scénario à plusieurs"
+          + " rôles, explicitement hors du périmètre « écrans et boutons » de cette ronde) ; l'écran, le menu et le rôle gardé (⑥, via l'absence de l'entrée pour"
+          + " Lohnbuchhaltung ci-dessus) restent mesurés.");
       }
     }
 

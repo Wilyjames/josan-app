@@ -508,7 +508,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
             onReset={async () => { await no.regelnZuruecksetzen(); await ladeRegelVerlauf(); }} />
           {form && <Formular week={week} mitarbeiter={mitarbeiter} akteur={akteur} onSave={save} onClose={() => setForm(false)} />}
           {!offen.length && !form && <div className="hint" style={{ marginTop: 8 }}>{tt("Keine offenen Stellungnahmen.")}</div>}
-          <div className="kf-liste" style={{ marginTop: 10 }}>
+          <div className="kf-liste ganz" style={{ marginTop: 10 }}>
             {offen.map((s) => (
               <div key={s.id} className="kf-item rot">
                 <div className="kf-item-h"><b className="kf-item-t">📝 {s.betreff}</b>
@@ -543,7 +543,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
         <div className="sec-b">
           <div className="hint">{tt("Nur für Disposition & Leitung sichtbar — nie für den Mitarbeiter (§3.4 DSGVO). Objektive Note = Bestätigungs-Quote + Pünktlichkeit + LN-Termintreue + Tankbelege + Dokumente.")}</div>
           {!noten.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Noch keine Bewertungen.")}</div>}
-          <div className="kf-liste" style={{ marginTop: 10 }}>
+          <div className="kf-liste ganz" style={{ marginTop: 10 }}>
             {noten.map(({ m, n, quote, gesamt, beantwortet, objektivLive }) => {
               // n°200 : la vue posait un SECOND filtre `d < 0` par-dessus celui
               // de la logique — deux portes pour la même exclusion. On montre

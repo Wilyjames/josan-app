@@ -290,7 +290,23 @@ export default function WirtschaftCockpit({ ctx }) {
     const r = pilot.rows.find((x) => schluessel(x.baustelle) === n);
     return r ? r.baustelle : null;
   };
-  const alarmOeffnen = (name) => { const b = alarmZiel(name); if (b) setOffenRow(b); };
+  /* 04.09.2026 (16 h 45), Wilfrid : « ▸ Öffnen ne marche pas ». Il MARCHAIT — il ouvrait la ligne du Pilotage
+     deux blocs plus bas, hors de l'écran, sans un mot : pour l'œil, rien. Une ouverture qui n'est pas vue n'est
+     pas une ouverture. La ligne visée défile au centre, prend le focus et un halo d'une seconde (.tr-fokus). */
+  const [springe, setSpringe] = useState(null);
+  const alarmOeffnen = (name) => { const b = alarmZiel(name); if (b) { setOffenRow(b); setSpringe((s) => ({ b, n: (s ? s.n : 0) + 1 })); } };
+  useEffect(() => {
+    if (!springe || typeof document === "undefined") return;
+    const id = requestAnimationFrame(() => {
+      const tr = Array.from(document.querySelectorAll("tr[data-baustelle]")).find((x) => x.getAttribute("data-baustelle") === springe.b);
+      if (!tr) return;
+      if (typeof tr.scrollIntoView === "function") tr.scrollIntoView({ block: "center", behavior: "smooth" });
+      tr.classList.add("tr-fokus");
+      if (typeof tr.focus === "function") tr.focus({ preventScroll: true });
+      setTimeout(() => tr.classList.remove("tr-fokus"), 1600);
+    });
+    return () => cancelAnimationFrame(id);
+  }, [springe]);
 
   return (
     <div className="kf-lt stk">
@@ -344,7 +360,7 @@ export default function WirtschaftCockpit({ ctx }) {
               <th>{tt("Status")}</th><th className="r">{tt("Potenzial")}</th><th>{tt("Entscheidung")}</th>
             </tr></thead><tbody>
               {pilot.rows.map((r) => (
-                <tr key={r.baustelle} style={{ cursor: "pointer" }}
+                <tr key={r.baustelle} style={{ cursor: "pointer" }} data-baustelle={r.baustelle} tabIndex={-1}
                   onClick={() => setOffenRow(offenRow === r.baustelle ? null : r.baustelle)}>
                   <td className="b">{offenRow === r.baustelle ? "▾ " : "▸ "}{r.baustelle}</td>
                   <td className="r tnum">{euro(r.erloes)}{r.erloesOffen > 0 &&

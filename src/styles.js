@@ -2799,6 +2799,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .matrix-scroll{max-height:min(66vh,620px);overflow:auto}
 /* Longues listes de cartes (Kosten, Anfragen, Belege, Aufgaben…) : bornées. */
 .kf-liste{max-height:min(60vh,560px);overflow-y:auto;padding-right:2px}
+.kf-liste.ganz{max-height:none;overflow:visible;padding-right:0} /* 04.09 (17 h), Wilfrid : « le cadre des Stellungnahmen est petit, on ne voit pas les notes » — les Stellungnahmen et la Noten-Übersicht se lisent en entier, jamais dans une lucarne de 60 vh */
 
 /* Prévision carburant (P8) : mini-grille de cartes, responsive. */
 .prog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
@@ -3974,6 +3975,9 @@ tr.klickbar:focus-visible{outline:2px solid ${C.amber};outline-offset:-2px}
 .kpi.klickbar{cursor:pointer}
 .kpi.klickbar:hover{border-color:${C.amber}}
 .kpi.klickbar:focus-visible{outline:2px solid ${C.amber};outline-offset:2px}
+@keyframes tr-fokus{0%{background:${C.amberSoft}}100%{background:transparent}}
+.tbl tr.tr-fokus>td{animation:tr-fokus 1.6s ease-out} /* 04.09 (16 h 45) : la ligne ouverte par une alerte se montre */
+.tbl tr[tabindex]:focus{outline:none}
 .kf-chip.klickbar{cursor:pointer} /* 04.09 (15 h 30) : le chip « Beleg fehlt » s ouvre — meme patron que les cinq autres */
 .kf-chip.klickbar:hover{border-color:${C.amber}}
 .kf-chip.klickbar:focus-visible{outline:2px solid ${C.amber};outline-offset:2px}

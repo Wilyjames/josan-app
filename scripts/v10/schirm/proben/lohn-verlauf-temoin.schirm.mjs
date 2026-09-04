@@ -422,7 +422,15 @@ export const probe = {
           await o.attendre(900);
           const apresExport = await liesEntrees(page);
           o.mesure("a13_verlauf_domaine_lohn_apres_export", apresExport);
-          const exportTrace = (apresExport || []).find((e) => /export/i.test(e.aktion) && /csv/i.test(e.aktion));
+          // 04.09.2026 (17 h, Porte --deploy) : la PREMIÈRE entrée « export csv » n'est pas
+          // forcément LA MIENNE — une sonde voisine (e-ln-lohn-ecrans, Lohnbuchhaltung,
+          // 2027-02) venait d'exporter une minute avant, et le témoin se lisait sur son
+          // export à elle. On cherche d'abord l'export DU MOIS ATTENDU ; à défaut, la
+          // première entrée reste — et l'assertion du mois dira, elle, ce qui manque.
+          const monatGesucht = monatJetzt();
+          const istExport = (e) => /export/i.test(e.aktion) && /csv/i.test(e.aktion);
+          const exportTrace = (apresExport || []).find((e) => istExport(e) && ((e.bezug || "") + " " + (e.meta || "")).includes(monatGesucht))
+            || (apresExport || []).find(istExport);
           o.ok(!!exportTrace,
             `n°378 : le clic sur CSV laisse une entrée Verlauf « export csv » dans le domaine « lohn » (${(apresExport || []).length} entrées lues) — échantillon: ${JSON.stringify((apresExport || []).slice(0, 3))}`);
           // « qui et quand », les deux mots du Wortlaut : l'entrée nomme un
