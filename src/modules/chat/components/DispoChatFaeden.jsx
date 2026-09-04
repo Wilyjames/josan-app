@@ -18,24 +18,42 @@
 //  tenu DEUX FOIS : ici, pour que la zone de saisie ne se monte pas, et à la
 //  porte (`chatRepository.dispoSenden`), pour que le refus tienne aussi quand
 //  l'appel ne vient pas de cet écran.
+//
+// ------------------------------------------------------------
+//  04.09.2026 (18 h 50), ÉCRAN MASTER, PRODUCTION — WILFRID :
+//  « BAUSTELLEN-CHAT — P-R01-A12-MITTERNACHT · archiviert · 31.08. · 23:00-07:00
+//    · Mo · P · P-R01-VOLLZEIT : c'est mal formaté ; quand on clique sur le fil
+//    archivé, c'est très très moche. »
+//
+//  CE QUI PRODUISAIT CETTE LIGNE. La carte de fil empilait trois choses sans
+//  hiérarchie : un `.csk-meta` qui COLLAIT quatre informations dans une seule
+//  phrase (`zeitraumLabel + " · " + Tage + " · " + uhrzeit + " · " + wochentage`),
+//  puis une rangée de pastilles où chaque coéquipier arrivait avec une pastille
+//  d'INITIALES — sur un chantier dont l'équipe s'appelle « P-R01-VOLLZEIT », ces
+//  initiales rendaient un « P » orphelin collé au mot suivant. Le fil OUVERT
+//  était pire : pas de `.sec-h`, un `<b>` et un `.fns` empilés à la main, le mot
+//  « archivé » servi en `.chat-note` nu au BAS de l'écran (donc après les bulles,
+//  là où personne ne le lit) et, à la place de la zone de saisie, un trou.
+//
+//  CE QUI CHANGE — RIEN QUE LE FORMAT. Aucune porte, aucun hook, aucun appel de
+//  repository, aucun texte : `darfDispoChatSchreiben`, `nurLesen`, `archiviert`
+//  et les phrases allemandes sont exactement celles d'avant. La carte devient un
+//  `.kf-item.klickbar` de la maison (en-tête / chips / ligne méta `.kf-item-z`
+//  où chaque information est un élément SÉPARÉ — plus de mots collés) ; le fil
+//  ouvert prend un vrai `.sec-h`, son bandeau `.hint` EN HAUT, ses bulles
+//  séparées par jour (`.dayname`), et la zone de saisie disparaît sans laisser
+//  de trou quand on ne peut pas écrire.
+//
+//  LES INITIALES SONT RETIRÉES : elles étaient dessinées par un composant à
+//  style en ligne (largeurs en pixels, couleurs hexadécimales en dur), ce que
+//  la loi de la maison interdit — et c'est ce « P » que Wilfrid a lu à l'écran.
 // ============================================================
-import { useState, useMemo, useCallback, useRef } from "react";
+import { useState, useMemo, useCallback, useRef, Fragment } from "react";
 import { useKonversation, useSchichtUnread } from "../hooks.js";
 import { chatRepository } from "../repository.js";
 import { wochenFaeden, darfDispoChatSchreiben, partnerAus,
   neuerSendeSchluessel, sendeGelungen, todayMitternacht } from "../logic.js";
 import { activeLocale } from "../../../i18n.js";
-
-function Initialen({ name, size = 20 }) {
-  const ini = String(name || "?").trim().split(/\s+/).map((x) => x[0]).slice(0, 2).join("").toUpperCase();
-  return (
-    <span aria-hidden style={{
-      display: "inline-flex", alignItems: "center", justifyContent: "center",
-      width: size, height: size, borderRadius: "50%", background: "var(--c-line, #E3E7EC)",
-      color: "var(--c-ink, #1A2230)", fontSize: Math.round(size * 0.42), fontWeight: 700, flex: "0 0 auto",
-    }}>{ini || "?"}</span>
-  );
-}
 
 export default function DispoChatFaeden({ data, week, drole = null, schreibRechte = null,
   me = null, tt = (s) => s, toast, nurLesen = false }) {
@@ -66,43 +84,18 @@ export default function DispoChatFaeden({ data, week, drole = null, schreibRecht
       </div>
       <div className="sec-b">
         {!darf && (
-          <div className="chat-note">
+          <div className="hint">
             {tt("Nur Lesen — für das Schreiben im Baustellen-Chat fehlt dir das Recht.")}
           </div>
         )}
         {faeden.length === 0 ? (
           <div className="hint">{tt("Diese Woche ist niemand eingeplant — es gibt noch keinen Faden.")}</div>
         ) : (
-          <div className="chat-schichtliste">
-            {faeden.map((f) => {
-              const u = unread[f.id] || 0;
-              return (
-                <button key={f.id} className="chat-schicht-karte" onClick={() => oeffnen(f)}>
-                  <div className="csk-head">
-                    <span className="csk-bst">{f.baustelle}</span>
-                    {f.archiviert
-                      ? <span className="csk-tag archiv">{tt("archiviert")}</span>
-                      : <span className="csk-tag aktiv">{tt("aktiv")}</span>}
-                    {u > 0 && <span className="csk-badge">{u}</span>}
-                  </div>
-                  <div className="csk-meta">
-                    {f.zeitraumLabel}
-                    {f.anzahlTage > 1 ? " · " + f.anzahlTage + " " + tt("Tage") : ""}
-                    {f.uhrzeit ? " · " + f.uhrzeit : ""}
-                    {f.wochentage.length ? " · " + f.wochentage.join(" ") : ""}
-                  </div>
-                  <div className="csk-team">
-                    {f.team.length
-                      ? f.team.map((m) => (
-                          <span key={m.name} className="csk-pill">
-                            <Initialen name={m.name} /><em>{m.name.split(" ")[0]}</em>
-                          </span>
-                        ))
-                      : <span className="fns">{tt("Niemand auf dieser Baustelle eingeplant.")}</span>}
-                  </div>
-                </button>
-              );
-            })}
+          <div className="kf-liste ganz chat-schichtliste">
+            {faeden.map((f) => (
+              <FadenKarte key={f.id} faden={f} ungelesen={unread[f.id] || 0}
+                tt={tt} onOeffnen={oeffnen} />
+            ))}
           </div>
         )}
       </div>
@@ -111,9 +104,72 @@ export default function DispoChatFaeden({ data, week, drole = null, schreibRecht
 }
 
 // ------------------------------------------------------------
-//  Un fil ouvert, côté Disposition.
+//  UNE CARTE DE FIL — la ligne que Wilfrid a lue de travers.
+//
+//  Le `.kf-item` de la maison porte déjà le liseré de gauche, le thème sombre
+//  et le survol ; `.klickbar` porte le curseur, le focus visible et la loi du
+//  pouce (44 px, styles.js l.3897). La ligne méta est un `.kf-item-z` : chaque
+//  information y est un ÉLÉMENT, pas un morceau de phrase — c'est la seule
+//  façon d'empêcher « · Mo · P · » de se recoller.
 // ------------------------------------------------------------
-function DispoFaden({ faden, data, me, tt, toast, drole, schreibRechte, nurLesen, onZurueck }) {
+function FadenKarte({ faden, ungelesen, tt, onOeffnen }) {
+  const oeffne = () => onOeffnen(faden);
+  const tasten = (e) => {
+    if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+      e.preventDefault();
+      onOeffnen(faden);
+    }
+  };
+  return (
+    <div className={"kf-item klickbar" + (faden.archiviert ? "" : " gruen")}
+      role="button" tabIndex={0} onClick={oeffne} onKeyDown={tasten}>
+      <div className="kf-item-h">
+        <span className="kf-item-n" aria-hidden>🏗</span>
+        <span className="kf-item-t b">{faden.baustelle}</span>
+        <span className="grow" />
+        {faden.archiviert
+          ? <span className="kf-chip grau">{tt("archiviert")}</span>
+          : <span className="kf-chip gruen">{tt("aktiv")}</span>}
+        {ungelesen > 0 && <span className="kf-chip rot">{ungelesen} {tt("neu")}</span>}
+      </div>
+      <FadenMeta faden={faden} tt={tt} />
+      <div className="csk-team">
+        {faden.team.length
+          ? faden.team.map((m) => (
+              <span key={m.name} className="wchip slate">{m.name.split(" ")[0]}</span>
+            ))
+          : <span className="fns">{tt("Niemand auf dieser Baustelle eingeplant.")}</span>}
+      </div>
+    </div>
+  );
+}
+
+// ------------------------------------------------------------
+//  LA LIGNE MÉTA, une fois pour les deux écrans (la carte et le fil ouvert) :
+//  date, horaire, jours, taille de l'équipe. `zeitraumLabel` vient de logic.js
+//  (« 31.08. », « 31.08. – 04.09. ») : le format allemand est déjà le sien, on
+//  ne le refabrique pas ici.
+// ------------------------------------------------------------
+function FadenMeta({ faden, tt }) {
+  return (
+    <div className="kf-item-z">
+      {faden.zeitraumLabel && <span className="mono">📅 {faden.zeitraumLabel}</span>}
+      {faden.uhrzeit && <span className="mono">⏰ {faden.uhrzeit}</span>}
+      {faden.anzahlTage > 1 && <span className="fns">{faden.anzahlTage} {tt("Tage")}</span>}
+      {faden.wochentage.length > 0 && <span className="fns">{faden.wochentage.join(" · ")}</span>}
+      <span className="fns">👥 {faden.team.length} {tt("Mitarbeiter")}</span>
+    </div>
+  );
+}
+
+// ------------------------------------------------------------
+//  Un fil ouvert, côté Disposition.
+//
+//  EXPORTÉ NOMMÉMENT pour le banc de format : `renderToStaticMarkup` ne clique
+//  pas, et un fil ouvert ne s'atteint autrement qu'en cliquant une carte. Rien
+//  d'autre ne l'importe — l'écran passe toujours par `DispoChatFaeden`.
+// ------------------------------------------------------------
+export function DispoFaden({ faden, data, me, tt, toast, drole, schreibRechte, nurLesen, onZurueck }) {
   const michId = (me && me.id) || null;
   const michName = (me && me.name) || "";
   const konv = useKonversation(faden.id, michId, { michName });
@@ -133,6 +189,12 @@ function DispoFaden({ faden, data, me, tt, toast, drole, schreibRechte, nurLesen
       .map((m) => partnerAus(data, m.name)),
     [faden.team, data, michName]
   );
+
+  // FORMAT SEUL : les messages se lisent par JOURNÉE. Le fil d'un chantier
+  // court sur plusieurs jours ; sans intertitre, « Mo 07:12 » et « Do 07:12 »
+  // se suivent sans qu'on voie le jour changer. Aucun message n'est filtré :
+  // l'ordre rendu est exactement celui de `konv.list`.
+  const tage = useMemo(() => gruppiereNachTagen(konv.list), [konv.list]);
 
   const senden = async () => {
     const t = txt.trim();
@@ -167,68 +229,106 @@ function DispoFaden({ faden, data, me, tt, toast, drole, schreibRechte, nurLesen
 
   return (
     <section className="sec chatwrap dispo-chat">
-      <div className="chat-fil-head">
-        <button className="linkbtn" onClick={onZurueck}>‹ {tt("Zurück")}</button>
-        <div className="cfh-titel">
-          <b>{faden.baustelle}</b>
-          <span className="fns">
-            {faden.zeitraumLabel}{faden.uhrzeit ? " · " + faden.uhrzeit : ""}
-            {" · "}{faden.team.length} {tt("im Team")}
-          </span>
-        </div>
-        {faden.archiviert && <span className="csk-tag archiv">{tt("archiviert")}</span>}
+      <div className="sec-h">
+        <button className="btn-ghost sm" onClick={onZurueck}>‹ {tt("Zurück")}</button>
+        <span className="sec-n" aria-hidden>💬</span>
+        <span className="sec-t">{faden.baustelle}</span>
+        {faden.archiviert
+          ? <span className="kf-chip grau">{tt("archiviert")}</span>
+          : <span className="kf-chip gruen">{tt("aktiv")}</span>}
+      </div>
+      <div className="sec-sub">
+        <FadenMeta faden={faden} tt={tt} />
       </div>
 
-      <div className="bubbles">
-        {konv.list.length ? konv.list.map((m) => {
-          const mine = !!michId && m.vonId === michId;
-          return (
-            <div key={m.id} className={"bub" + (mine ? " me" : "")}>
-              {!mine && <div className="bub-n"><Initialen name={m.vonName} />{m.vonName}</div>}
-              <div className="bub-t">
-                {m.dateiName && <span className="chat-datei">📎 {m.dateiName} </span>}
-                {m.zurueckgezogen ? <em className="fns">{tt("Gelöscht")}</em> : m.text}
-              </div>
-              <div className="bub-m">
-                {fmtZeit(m.ts)}
-                {m.bearbeitetAm && <span className="bub-korr"> · {tt("bearbeitet")}</span>}
-              </div>
-            </div>
-          );
-        }) : (
-          <div className="hint">{tt("Noch keine Nachrichten in diesem Baustellen-Team — schreib die erste! 👋")}</div>
-        )}
-      </div>
-
-      {darf ? (
-        <div className="chat-input big">
-          {hinweis && <div className="chat-note" role="alert">{wort(hinweis)}</div>}
-          <textarea className="inp chat-ta" rows={3}
-            placeholder={tt("Nachricht an das Baustellen-Team …")}
-            value={txt} onChange={(e) => setTxt(e.target.value)}
-            onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); senden(); } }} />
-          <div className="chat-send-row">
-            <span className="grow" />
-            <button className="btn-prim sendbtn" disabled={busy || !txt.trim()} onClick={senden}>
-              {busy ? "…" : "➤"}</button>
+      <div className="sec-b">
+        {/* LE MOT DU FIL FERMÉ EST EN HAUT, DANS UN BANDEAU — il était en bas,
+            après les bulles, en `.chat-note` nu : on lisait le chat entier
+            avant d'apprendre qu'on ne pouvait pas y répondre. */}
+        {!darf && (
+          <div className="hint">
+            {faden.archiviert
+              ? tt("Diese Baustelle ist abgeschlossen — der Chat ist archiviert (nur lesen).")
+              : tt("Nur Lesen — für das Schreiben im Baustellen-Chat fehlt dir das Recht.")}
           </div>
+        )}
+
+        <div className="bubbles">
+          {tage.length ? tage.map((g) => (
+            <Fragment key={g.schluessel}>
+              <div className="dayname">{g.label}</div>
+              {g.nachrichten.map((m) => {
+                const mine = !!michId && m.vonId === michId;
+                return (
+                  <div key={m.id} className={"bub" + (mine ? " me" : "")}>
+                    {!mine && <div className="bub-n">{m.vonName}</div>}
+                    <div className="bub-t">
+                      {m.dateiName && <span className="chat-datei">📎 {m.dateiName} </span>}
+                      {m.zurueckgezogen ? <em className="fns">{tt("Gelöscht")}</em> : m.text}
+                    </div>
+                    <div className="bub-m">
+                      <span className="mono">{fmtZeit(m.ts)}</span>
+                      {m.bearbeitetAm && <span className="bub-korr"> · {tt("bearbeitet")}</span>}
+                    </div>
+                  </div>
+                );
+              })}
+            </Fragment>
+          )) : (
+            <div className="hint">{tt("Noch keine Nachrichten in diesem Baustellen-Team — schreib die erste! 👋")}</div>
+          )}
         </div>
-      ) : (
-        <div className="chat-note">
-          {faden.archiviert
-            ? tt("Diese Baustelle ist abgeschlossen — der Chat ist archiviert (nur lesen).")
-            : tt("Nur Lesen — für das Schreiben im Baustellen-Chat fehlt dir das Recht.")}
+
+        {/* Pas de trou : quand on ne peut pas écrire, la zone ne se monte pas —
+            le motif est déjà dit par le bandeau du haut. */}
+        {darf && (
+          <div className="chat-input big">
+            {hinweis && <div className="chat-note" role="alert">{wort(hinweis)}</div>}
+            <textarea className="inp chat-ta" rows={3}
+              placeholder={tt("Nachricht an das Baustellen-Team …")}
+              value={txt} onChange={(e) => setTxt(e.target.value)}
+              onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); senden(); } }} />
+            <div className="chat-send-row">
+              <span className="grow" />
+              <button className="btn-prim sendbtn" disabled={busy || !txt.trim()} onClick={senden}>
+                {busy ? "…" : "➤"}</button>
+            </div>
+          </div>
+        )}
+        <div className="hint">
+          {tt("Sichtbar für alle, die auf dieser Baustelle geplant sind — dein Name steht an der Nachricht.")}
         </div>
-      )}
-      <div className="hint">
-        {tt("Sichtbar für alle, die auf dieser Baustelle geplant sind — dein Name steht an der Nachricht.")}
       </div>
     </section>
   );
 }
 
+// ------------------------------------------------------------
+//  FORMAT SEUL : découpe la liste rendue par le hook en journées, dans
+//  l'ordre où elle arrive. Un horodatage illisible ne fait pas disparaître le
+//  message — il tombe dans le groupe courant, sous son intertitre.
+// ------------------------------------------------------------
+function gruppiereNachTagen(liste) {
+  const out = [];
+  for (const m of liste || []) {
+    const d = new Date(m && m.ts);
+    const gueltig = !Number.isNaN(d.getTime());
+    const schluessel = gueltig ? d.toDateString() : "—";
+    const letzte = out[out.length - 1];
+    if (letzte && letzte.schluessel === schluessel) { letzte.nachrichten.push(m); continue; }
+    out.push({ schluessel, label: gueltig ? fmtTag(d) : "", nachrichten: [m] });
+  }
+  return out;
+}
+
+function fmtTag(d) {
+  try {
+    return d.toLocaleDateString(activeLocale(), { weekday: "long", day: "2-digit", month: "2-digit" });
+  } catch { return ""; }
+}
+
 function fmtZeit(ts) {
   try {
-    return new Date(ts).toLocaleString(activeLocale(), { weekday: "short", hour: "2-digit", minute: "2-digit" });
+    return new Date(ts).toLocaleTimeString(activeLocale(), { hour: "2-digit", minute: "2-digit" });
   } catch { return ""; }
 }

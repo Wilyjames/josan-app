@@ -4163,5 +4163,9 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .taa-anhang{cursor:pointer}
 .taa-tagzeile{display:flex;flex-direction:column;gap:2px}
 @media(max-width:560px){.taa-filter .taa-f,.taa-filter .taa-f.wide,.taa-filter .taa-f-datum{flex:1 1 100%}.taa-f>select.inp,.taa-f>input.inp{width:100%;max-width:none}.taa-akt{justify-content:flex-start}}
+/* Baustellen-Chat (Wilfrid 18 h 50 : « mal formate, tres moche quand on ouvre un fil archive ») */
+.kf-item-n{flex:0 0 auto;font-size:var(--fs-lg);line-height:1}
+@media(max-width:760px){.dispo-chat .sec-h>.btn-ghost.sm{order:-1;flex:0 0 auto;margin:0 0 6px 12px!important}}
+.dispo-chat .bubbles .dayname{margin-top:6px}
 /* ---- fin ronde FORMATAGE ---- */
 `;
