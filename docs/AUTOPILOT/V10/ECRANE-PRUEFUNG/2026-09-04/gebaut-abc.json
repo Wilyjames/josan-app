@@ -1,0 +1,364 @@
+{
+ "gebaut": [
+  {
+   "t": "ln+lohn",
+   "was": "LOHN — la FREIGABE PAR SALARIÉ (liste A n°2, S24/S40) : porte lohnRepository.freigeben({monat, mitarbeiterId, name, akteur, drole, schreibRechte}) — écrit freigegebenVon/freigabeTs, refuse un second clic, garde de rôle (domaine « lohn »), verrou du mois clos (abschlussRepository.istGeschlossen) qui NOMME la sortie, ligne de Verlauf (aktion lohn_freigegeben, akteur/vorher/nachher/ref) et cloche au ",
+   "wo": "porte src/modules/lohn/repository.js:186 ; bouton « 💶 Lohn freigeben » par ligne du tableau du mois src/modules/lohn/components/LohnBereich.jsx:642 (état + appel :344-372)",
+   "beweis": "src/modules/lohn/__tests__/agenten-bauB-lohn-freigabe.test.js — « la paie d'un homme s'arrête sur un mois », « libérer DEUX FOIS est refusé », « un rôle SANS droit est refusé », « MOIS CLOS : la porte"
+  },
+  {
+   "t": "ln+lohn",
+   "was": "LOHN — la reprise motivée : lohnRepository.freigabeZuruecknehmen({monat, mitarbeiterId, grund, akteur, drole, schreibRechte}) — motif obligatoire, rôle, mois clos, Verlauf (lohn_freigabe_zurueckgenommen, grund), cloche au Mitarbeiter ; RIEN N'EST EFFACÉ (freigegebenVon/freigabeTs restent, la reprise est nommée à côté)",
+   "wo": "porte src/modules/lohn/repository.js:222 ; bouton « ↩ Freigabe zurücknehmen » + frage() eingabe pflicht src/modules/lohn/components/LohnBereich.jsx:645 (handler :360)",
+   "beweis": "même banc — « rien n'est effacé : la reprise NOMME son auteur, son heure, son motif », « SANS MOTIF, la porte refuse », « MOIS CLOS : la reprise refuse aussi », « une Freigabe qui n'existe pas ne se r"
+  },
+  {
+   "t": "ln+lohn",
+   "was": "LOHN — CE QUE LA FREIGABE VERROUILLE : lohnRepository.freigabeSperre({monat, mitarbeiterId}) est l'UNIQUE autorité (phrase du refus ou null) et les portes des heures la posent avant d'écrire — bueroRepository.eintragen et bueroRepository.bearbeiten (les DEUX mois pour un déplacement de date). Le verrou se lève par la reprise motivée, jamais en silence",
+   "wo": "porte src/modules/lohn/repository.js:178 ; consommée src/modules/lohn/buero.js:167 (eintragen) et src/modules/lohn/buero.js:266 (bearbeiten)",
+   "beweis": "même banc, bloc « ce que la Freigabe VERROUILLE » — « LA PORTE DES HEURES LE POSE : une heure de bureau ne s'ajoute plus après la Freigabe » (et ne déborde ni sur le voisin ni sur le mois d'à côté), «"
+  },
+  {
+   "t": "ln+lohn",
+   "was": "DÉCISION C5 — domaines lohn_abzuege et lohn_export CONSOMMÉS : src/modules/lohn/rechte.js (lohnSchreibRollen / darfLohn / lohnRolleFehler) lit SCHREIB_BEREICHE quand la matrice connaît le domaine (surcharge comprise) et retombe sur la liste de la maison [master, chefin, lohn] tant qu'elle ne le connaît pas — un domaine ABSENT rendrait false pour tout le monde, master compris",
+   "wo": "src/modules/lohn/rechte.js:30 (lohnSchreibRollen) ; les quatre boutons d'export gardés src/modules/lohn/components/LohnBereich.jsx:487-494 (refus LISIBLE : « Export nur für die Lohnbuchhaltung ») ; décision d'un Abzug gardée src/modules/lohn/components/LohnabzuegeTab.jsx:168 + boutons :101-113",
+   "beweis": "même banc, bloc « les domaines lohn_abzuege / lohn_export (décision C5) » + « les quatre boutons d'export sont réservés au domaine lohn_export, et le refus se LIT » + « la surcharge de la matrice ouvr"
+  },
+  {
+   "t": "ln+lohn",
+   "was": "LN — porte entkoppeln({key, rec, grund, akteur, rolle, schreibRechte, monat, baustelle, wer, maId, sprache}) (S77) : dé-cocher un LN accepté dont le CHANTIER a disparu. PERSONNE N'EST EN FAUTE — le compteur anzahlAblehnungen ne bouge pas, aucun motif de rejet n'est posé, le rec garde son fichier et son ancien Prüfer (entkoppelt.warPruefer/warPruefTs/warBaustelle) ; rôle du domaine « ln », motif ob",
+   "wo": "porte src/modules/ln/managementRepository.js:257 ; hook src/modules/ln/hooks.js#entkoppeln (retire le haken, comme akzeptanzZurueck) ; bouton « ⛓ Baustelle entfallen — entkoppeln » + panneau motif src/modules/ln/components/LnManagementView.jsx:438 et :464-480",
+   "beweis": "src/modules/ln/__tests__/agenten-bauB-ln-entkoppeln.test.js — 12 tests de porte (dont « PERSONNE N'EST EN FAUTE : le compteur de rejets ne bouge pas », mois clos + sortie, Verlauf, cloche à id détermi"
+  },
+  {
+   "t": "ln+lohn",
+   "was": "LN — lnEntscheider / LN_ENTSCHEIDER_STANDARD ne recopient plus la matrice : ils LISENT schreibRollen(\"ln\", schreibRechte) et SCHREIB_BEREICHE.ln.standard (repli seulement si la table perdait le domaine, qui rendrait [] = « personne ne décide »)",
+   "wo": "src/modules/ln/managementRepository.js:122-129 (lu par la porte :132 et par l'écran LnManagementView.jsx:126)",
+   "beweis": "agenten-bauB-ln-entkoppeln.test.js, bloc « le domaine « ln » de la matrice, et rien d'autre » (standard, surcharge, surcharge vide ou illisible) ; les bancs voisins agenten-bau-ln-akzeptanz-zurueckneh"
+  },
+  {
+   "t": "kraftstoff+antraege",
+   "was": "ARGENT — le verrou du mois clos sur les CINQ portes anciennes de kraftstoff (annehmen, ablehnen, belegPruefen, lohnabzugVorschlagen, lohnabzugBestaetigen). Les sept portes de retour appelaient monatsTor depuis la ronde 6 ; les portes qui DÉCIDENT en premier, non — la maison était à l'envers : on ne pouvait plus corriger une erreur dans un mois arrêté, mais on pouvait encore y libérer de l'argent n",
+   "wo": "portes : src/modules/kraftstoff/repository.js:710 (annehmen), :973 (ablehnen), :1143 (belegPruefen), :1207 (lohnabzugVorschlagen), :1257 (lohnabzugBestaetigen) — écrans déjà en place : LeitstandAnfragen.jsx (annehmen/ablehnen), LeitstandBelege.jsx:135-153 (belegPruefen), LeitstandBelege.jsx:443-448 ",
+   "beweis": "src/modules/kraftstoff/__tests__/agenten-bauB-monatsschloss-und-tankbeleg-papierkorb.test.js — « ARGENT — un mois arrêté ne se laisse plus écrire par les portes anciennes » : cinq refus mesurés un par"
+  },
+  {
+   "t": "kraftstoff+antraege",
+   "was": "ARGENT — la corbeille du Tankbeleg. tankbelegDirektLoeschen était un filter sec sur une pièce qui porte un MONTANT et la photo qui le prouve : il marque désormais geloescht:true + deletedAt + geloeschtVon + loeschGrund. uebersicht() et leitstand() filtrent !b.geloescht ; kraftstoffProBaustelle aussi (un justificatif au Papierkorb n'est pas une dépense). Portes neuves : tankbelegPapierkorb() (pure ",
+   "wo": "portes : src/modules/kraftstoff/repository.js:566 (tankbelegDirektLoeschen, marque au lieu de filtrer), :595 (tankbelegPapierkorb), :605 (tankbelegWiederherstellen), façade :1935-1940, nurLesen :2086 ; filtres de lecture :339 (uebersicht), :659 (leitstand) + :666 (le Papierkorb voyage avec le modèle",
+   "beweis": "src/modules/kraftstoff/__tests__/agenten-bauB-monatsschloss-und-tankbeleg-papierkorb.test.js — « ARGENT — un Tankbeleg retiré va au Papierkorb, il ne meurt pas » : la pièce sort des listes et reste li"
+  },
+  {
+   "t": "kraftstoff+antraege",
+   "was": "DIGNITÉ — la note de ponctualité posée par un check-in se corrige. checkinKorrigieren({checkinId, amNeu, grund, akteur, rolle, schreibRechte}) : le pointage horodate le CLIC (pas de réseau à 6 h, Schicht décalée, pointage depuis la voiture) et son écart descendait dans la NOTE du Mitarbeiter sans aucun chemin de retour. Rôle durchfuehrung, MOTIF Pflicht, verrou du mois clos des DEUX côtés (mois qu",
+   "wo": "portes : src/modules/antraege/repository.js:1164 (checkinKorrigieren), façade :1260 ; src/modules/notation/repository.js:285 (puenktlichkeitStornieren), façade :630 ; hooks src/modules/antraege/hooks.js:47-51 et src/modules/notation/hooks.js:40-43. BOUTON : src/modules/antraege/components/SonstigeAn",
+   "beweis": "src/modules/antraege/__tests__/agenten-bauB-checkin-korrektur.test.js — l'heure change / le retard tombe / l'ancien point est repris (le total de note remonte) ; « RIEN N'EST EFFACÉ » (korrekturen[0]."
+  },
+  {
+   "t": "kraftstoff+antraege",
+   "was": "LISTE C — C2 (Anträge : faut-il un bouton 🗑 de suppression ?). TRANCHÉ SUR RECOMMANDATION : NON — entfallen + la corbeille de la ronde 7 suffisent. RIEN À CONSTRUIRE, et je le dis plutôt que de le taire : antragLoeschen marque déjà geloescht:true/deletedAt (repository.js:917), papierkorb() et antragWiederherstellen existent, l'écran porte la section PAPIERKORB (SonstigeAntraegeBereich.jsx:371) av",
+   "wo": "vérifié : src/modules/antraege/repository.js:917 (antragLoeschen → corbeille), :1256-1259 (papierkorb, antragWiederherstellen) ; src/modules/antraege/components/SonstigeAntraegeBereich.jsx:371-383 (section PAPIERKORB + bouton ↩ Wiederherstellen)",
+   "beweis": "le banc existant src/modules/antraege/__tests__/agenten-bau7-papierkorb-und-kollege.test.js reste vert (joué dans la course du territoire) — ce qu'un banc vert prouve déjà ne se réécrit pas."
+  },
+  {
+   "t": "chat+anschlaege+einsatzsteuerung",
+   "was": "Chat — ECRAN DISPO sur le fil de Schicht (liste A ①, S61) : liste des fils de la semaine par Baustelle + fenetre de conversation cote Disposition, MEME cle de fil que le Mitarbeiter (baustelleKonvId / schichtKonvId). Nouvelle porte chatRepository.dispoSenden avec garde de role (matrice), garde de fil archive, cloche a l equipe et trace n158.",
+   "wo": "bouton d envoi : src/modules/chat/components/DispoChatFaeden.jsx:212 (appel de la porte :143) ; porte : src/modules/chat/repository.js:487 (dispoSenden) + fassadeSenden :447 ; regles pures : src/modules/chat/logic.js:193 (wochenFaeden) et :253 (darfDispoChatSchreiben) ; export : src/modules/chat/ind",
+   "beweis": "src/modules/chat/__tests__/agenten-bauB-dispo-faden.test.jsx (22 assertions : cle identique a maBaustellen, refus lohn / refus par surcharge de la matrice sans rien ecrire, refus sur fil archive, mess"
+  },
+  {
+   "t": "chat+anschlaege+einsatzsteuerung",
+   "was": "Chat — le droit d ecrire depuis la Disposition vient de la MATRICE, pas d une liste recopiee : darfDispoChatSchreiben = union des domaines existants plan + material (exactement einsatzleiter, material, teamleiter + GF), et bascule seule sur un domaine `chat` le jour ou la maison le pose dans SCHREIB_BEREICHE.",
+   "wo": "src/modules/chat/logic.js:236-259",
+   "beweis": "src/modules/chat/__tests__/agenten-bauB-dispo-faden.test.jsx — describe « CHAT · ABC ② » (5 profils oui, 4 profils non, null non, surcharge {plan:[master,chefin],material:[master,chefin]} ferme la por"
+  },
+  {
+   "t": "chat+anschlaege+einsatzsteuerung",
+   "was": "Chat — useMaSchichten avait une porte et AUCUN appelant : BRANCHEE (decision + preuve). La carte d un fil nomme desormais QUELS jours il couvre (Wochentag + horaire), au lieu de « 3 Tage » a deviner.",
+   "wo": "src/modules/chat/components/MaChatSchichten.jsx:60 (appel) et :167 (rendu chat-tage-liste)",
+   "beweis": "src/modules/chat/__tests__/agenten-bauB-dispo-faden.test.jsx — « MaChatSchichten l APPELLE » (espion sur le hook + chaque journee nommee dans le HTML)"
+  },
+  {
+   "t": "chat+anschlaege+einsatzsteuerung",
+   "was": "Chat — le Verlauf d un envoi porte desormais le ROLE de qui parle (rolle + details.vonRolle) : une consigne du bureau et un mot d un collegue ne pesent pas pareil sur un chantier. Le TEXTE ne va toujours pas au journal.",
+   "wo": "src/modules/chat/repository.js:96-104 (logEreignis de kv.senden)",
+   "beweis": "src/modules/chat/__tests__/agenten-bauB-dispo-faden.test.jsx — « LA TRACE (n°158) nomme qui a parle, dans quel fil, et a quel titre » (dont JSON.stringify(e) ne contient pas le texte)"
+  },
+  {
+   "t": "chat+anschlaege+einsatzsteuerung",
+   "was": "Anschlaege — le panneau ✎ change AUSSI la Zielgruppe (le meme <select> ZIELGRUPPEN que la creation). Les signatures de ceux qui sortent de la cible sont GARDEES (state:anschlag_lesungen intact), la marque geaendert le dit.",
+   "wo": "src/modules/anschlaege/components/SchwarzesBrett.jsx:229 (<select> du panneau ✎) et :111 (zielgruppe transmise a la porte) ; porte : src/modules/anschlaege/repository.js:99 (aendern, deja capable) ",
+   "beweis": "src/modules/anschlaege/__tests__/agenten-bauB-zielgruppe-und-geaendert.test.jsx — ① (cible changee, id garde, 2 signatures avant / 2 apres, celui qui sort de la cible garde sa lecture, trace zielgrupp"
+  },
+  {
+   "t": "chat+anschlaege+einsatzsteuerung",
+   "was": "Anschlaege — DEFAUT TROUVE ET REPARE dans le meme tick : la garde « Bitte Titel oder Text eingeben » de aendern tirait aussi quand titre et texte n etaient pas FOURNIS — corriger la seule Zielgruppe etait donc refuse par un message qui ne parlait de rien. « Ne pas vider » n est pas « ne pas toucher » : la garde ne juge plus que ce que l appelant a pose sur la table (le refus du vidage volontaire, ",
+   "wo": "src/modules/anschlaege/repository.js:112-113",
+   "beweis": "src/modules/bauB : la porte est jouee sans titre ni texte dans agenten-bauB-zielgruppe-und-geaendert.test.jsx (« LA PORTE change la cible et garde l id ») ; le banc voisin agenten-bau7-aushang-korrigi"
+  },
+  {
+   "t": "chat+anschlaege+einsatzsteuerung",
+   "was": "Anschlaege — la marque « ✎ Geändert am … · qui · motif » existe enfin COTE MITARBEITER, sous ma-an-text, et signale en plus (sans une phrase neuve) quand le texte a bouge APRES la signature de ce lecteur.",
+   "wo": "src/modules/anschlaege/components/MaAnschlaege.jsx:80-88 (marque) et :58-61 (comparaison des deux dates ISO)",
+   "beweis": "src/modules/anschlaege/__tests__/agenten-bauB-zielgruppe-und-geaendert.test.jsx — ② (aucune marque sans correction ; date + auteur + motif apres correction ; le signal rouge seulement quand la correct"
+  },
+  {
+   "t": "chat+anschlaege+einsatzsteuerung",
+   "was": "Einsatzsteuerung — inventaire des commandes befehle.metier / schichtAendern : TROIS des dix actes du §14.1 n ont aucun appelant d ecran (schichtAendern, tankAnfrageEinreichen, materialAusgeben). Ce n est pas « un bouton manque » : le geste EST a l ecran, mais il court-circuite la commande (droit, refus metier, consequences annoncees). Pose en GARDE pour qu une onzieme orpheline ne passe plus en si",
+   "wo": "src/modules/einsatzsteuerung/__tests__/agenten-bauB-befehle-ohne-schirm.test.js (liste OHNE_SCHIRM avec, pour chacune, la porte que l ecran appelle a la place)",
+   "beweis": "le banc lui-meme : 4 tests verts (liste exacte des orphelines, toutes les autres ont leur ecran, et les trois portes de substitution existent : planungRepository.writeWeek, kraftstoffRepository.einrei"
+  },
+  {
+   "t": "lib",
+   "was": "DECISION C5 — les deux derniers gestes d'argent de la paie entrent dans la matrice des droits : lohn_abzuege (la retenue sur salaire, LohnabzuegeTab) et lohn_export (les quatre exports du mois : CSV, DATEV, PDF, Excel). Standard [master, chefin, lohn] — MESURE, pas arbitrage : LohnBereich ne se monte que sur la vue lohnauto (4 profils), et l'Einsatzleitung n'atteint ni l'onglet Abzuege ni l'onglet",
+   "wo": "src/lib/roles.js:845 (lohn_abzuege) et src/lib/roles.js:846 (lohn_export) — porte de lecture : schreibRollen/darfSchreiben, roles.js:849 et :863 ; le tableau qui les rend a l'ecran est App.jsx:10439 (rangs automatiques, il lit Object.keys(SCHREIB_BEREICHE))",
+   "beweis": "src/lib/__tests__/agenten-bauB-lohn-bereiche-in-der-matrix.test.js — 19 cas : les deux domaines existent et sont etiquetes ; la liste est EXACTEMENT celle d'avant (personne ne gagne : les onze autres "
+  },
+  {
+   "t": "lib",
+   "was": "baustelleCascade — LA PLUS GROSSE SUPPRESSION DE LA MAISON DEMANDE ENFIN QUI PARLE. Les deux portes recoivent `drole` : un role DECLARE hors administration (istAdmin : master/chefin, n°304) est REFUSE, le refus ne detruit rien (ni magasin, ni binaire, ni ligne d'index, ni meme le backup automatique du nettoyage d'orphelins) et laisse une ligne de Verlauf (akteur, rolle, vorher \"steht\" -> nachher \"",
+   "wo": "src/lib/baustelleCascade.js:52 (darfKaskade — l'autorite, une seule), :60 (KASKADE_SPERRWORT — le mot du refus, ecrit une fois), :63 (kaskadeVerweigern — trace PUIS jet), :301 (garde de baustelleSidecarsLoeschen, avant la moindre lecture), :860 (garde de verwaisteBaustellendatenBereinigen, avant le ",
+   "beweis": "src/lib/__tests__/agenten-bauB-kaskade-fragt-nach-der-rolle.test.js — 11 cas joues sur le magasin en memoire (DEMO/MEM) : darfKaskade (admin oui, 12 profils hors admin non avec `geprueft:true`, role n"
+  },
+  {
+   "t": "lib",
+   "was": "storage — LA COUPURE DU REJEU SE DIT, SANS SE REMETTRE DANS LA FILE QU'ELLE VIDE. `ausstandSendenIntern` retient desormais ce qui a coupe le rejeu (session morte : arret ; collision : retenue) et ecrit UNE ligne de Verlauf APRES la boucle, sur une file deja dans son etat final (regle ①) ; pendant cette ecriture-la, `state:eventlog` n'entre PAS dans la file (regle ②, `spurOhneWarteschlange`) — sans",
+   "wo": "src/lib/storage.js:579 (le drapeau + l'en-tete qui nomme le piege), :592 (le garde dans ausstandMerken), :823 (ausstandAbbruchSpur — la ligne, hors file, qui ne jette jamais), :878 (session morte : l'arret est RETENU, pas trace dans la boucle), :888 (collision : la premiere coupure fait foi), :896 (",
+   "beweis": "src/lib/__tests__/agenten-bauB-abbruch-des-nachsendens.test.js — 9 cas sur un vrai storage.js monte a neuf avec un serveur qu'on peut tuer : le constat d'avant (file pleine, rien dit) ; la ligne de la"
+  },
+  {
+   "t": "app-jsx",
+   "was": "C6 — le verrou du mois clos sur le materiel du Wochenplan. `mutMat` ne consultait JAMAIS `abschlussRepository.istGeschlossen` : on ajoutait, corrigeait et SUPPRIMAIT une ligne de materiel d un mois deja facture, en silence, pendant que la ligne d heures juste a cote etait protegee depuis la ronde 7. Decision tranchee appliquee telle quelle : le verrou ne mord QUE si `mat[mi].tag` se LIT comme une ",
+   "wo": "porte de lecture src/legacy/App.jsx:3517 (`matTagMonat`) ; refus src/legacy/App.jsx:3532 (`matSperrt`) ; garde src/legacy/App.jsx:3537 (`mutMat(fn,tagWert)`) ; les trois gestes qui lui donnent le tag : addMat / setMat / delMat src/legacy/App.jsx:3552-3562",
+   "beweis": "src/__tests__/agenten-bauB-app-material-monatsschloss-und-rollen.test.js — bloc « C6 · le materiel d un mois clos » (4 cas) : la porte du mois JOUEE sur le magasin MEM (`abschlussRepository.schliessen"
+  },
+  {
+   "t": "app-jsx",
+   "was": "« 🗑 Einsatzplanung entfernen » — garde de role. Le geste le plus destructeur de la maison (toutes les semaines + toute la cascade des chantiers : Material/QR, Rueckgaben, Pruefungen, Verpflegung, Dateien, Benachrichtigungen) vivait dans les Stammdaten SANS aucune garde de role : la Verwaltung, qui n a jamais eu le droit d ecrire une ligne du plan, pouvait le vider en entier. Le mot a saisir (« LO",
+   "wo": "bouton src/legacy/App.jsx:10507 ; phrase du refus src/legacy/App.jsx:10509 ; la porte reste `clearWeeks` src/legacy/App.jsx:1230",
+   "beweis": "src/__tests__/agenten-bauB-app-material-monatsschloss-und-rollen.test.js — « B · l effacement de toute la planification » : le bouton est lu a la source avec sa garde et sa phrase d absence ; la matri"
+  },
+  {
+   "t": "app-jsx",
+   "was": "GeoLauf — la correction du kilometre se monte enfin. Le composant porte sa garde depuis la ronde 7 (`darfKorrigieren = !!drole && darfSchreiben(\"plan\", drole, schreibRechte)`, GeoLauf.jsx:74, « sans drole fourni par l hote, rien ne se monte ») mais son UNIQUE hote ne lui passait ni `drole` ni `schreibRechte` : la garde etait donc toujours fausse et la porte de correction d une distance — un km qui",
+   "wo": "montage src/legacy/App.jsx:5330 (dans le bloc GeoLauf de PlanEdit, ~5326-5333) ; la porte est `distanzRepository.setzen` via DistanzKorrektur.jsx:63",
+   "beweis": "src/__tests__/agenten-bauB-app-material-monatsschloss-und-rollen.test.js — « B · la correction du kilometre se monte enfin » : GeoLauf est RENDU par react-dom/server. « Entfernung korrigieren » PRESEN"
+  },
+  {
+   "t": "app-jsx",
+   "was": "LN — le statut d un Leistungsnachweis se regle desormais dans la matrice. Le domaine `ln` est entre dans SCHREIB_BEREICHE a la ronde 7 (la GF peut regler qui decide) mais l ecran de la semaine lisait encore une liste GRAVEE [\"master\",\"chefin\",\"lnb\"] : la case cochee dans les Stammdaten n y arrivait pas — une case qui ne fait rien est pire qu une case absente. La liste standard du domaine est exact",
+   "wo": "lecture des droits src/legacy/App.jsx:7318-7319 (`lnRechte`, `lnDarf`) ; les deux commandes gardees src/legacy/App.jsx:7522 (le <select> LN_STATI) et :7526 (« per WhatsApp erhalten ») ; la porte de sortie de « geprueft » reste `lnManagementRepository.akzeptanzZuruecknehmen` (managementRepository.js:",
+   "beweis": "src/__tests__/agenten-bauB-app-material-monatsschloss-und-rollen.test.js — « B · le statut d un LN se regle dans la matrice » ; ET la reparation, dans le tick, du banc voisin de MA propriete src/__tes"
+  },
+  {
+   "t": "app-jsx",
+   "was": "Fahrgemeinschaft — « Ich komme » n est plus terminal. `empfangBestaetigen` ecrit un horodatage par personne et RIEN ne le levait : l homme qui s etait engage la veille, et a qui un enfant tombe malade le matin, n avait plus que « Problem melden » — qui met la Fahrgemeinschaft entiere en « Problem » et accuse le trajet au lieu de dire un fait simple. Un engagement qui ne se reprend pas n est pas un",
+   "wo": "bouton src/legacy/App.jsx:11076 (« ↩ Doch nicht mitfahren », dans MaFahrgemeinschaftPanel) ; garde de montage :11060-11062 ; porte `fahrgemeinschaftenRepository.empfangZurueckziehen` src/modules/fahrgemeinschaft/repository.js:726 (motif Pflicht, verrou du mois clos, Verlauf vorher/nachher, cloche a ",
+   "beweis": "src/__tests__/agenten-bauB-app-material-monatsschloss-und-rollen.test.js — « B · la promesse de venir n est plus terminale » (4 cas) : le bouton et son motif obligatoire lus a la source, la garde de m"
+  },
+  {
+   "t": "app-jsx",
+   "was": "Les dix-sept domaines des Schreibrechte passent par tt(). Ils sortaient en allemand brut (« Einsatztabelle », « Buero-Stunden », « Nachtraege entscheiden »…) sur le SEUL ecran qui distribue les droits d ecriture : celui qui regle les droits est aussi celui qui peut ne pas lire l allemand — il cochait des cases dont il ne savait pas le nom.",
+   "wo": "src/legacy/App.jsx:10587 (`<td><b>{tt(SCHREIB_BEREICHE[b].label)}</b></td>`)",
+   "beweis": "src/__tests__/agenten-bauB-app-material-monatsschloss-und-rollen.test.js — « B · les libelles des domaines passent par tt() » : la ligne traduite est exigee, la ligne brute interdite, et chaque domain"
+  },
+  {
+   "t": "app-jsx",
+   "was": "Material-Verfolgung — le storno d une Ausgabe n est plus un outil d Administrateur. Annuler une Ausgabe est un geste de MAGASIN : c est le Material-Manager qui voit revenir la caisse, et il ne pouvait pas le poser — seul `admin` (Administrator/GF) le pouvait, donc en pratique personne au moment ou ca arrive. Les deux montages passent desormais `drole` et `darfStorno` (domaine `material` de la matr",
+   "wo": "src/legacy/App.jsx:8067 (MatVerfolgungStandalone) et src/legacy/App.jsx:8290 (onglet « verfolgung » de MaterialView) ; la consommation du prop appartient au territoire `material` (MaterialVerfolgung.jsx:1087)",
+   "beweis": "Les deux montages sont poses et lus a la source ; l assertion de bout en bout (bouton storno present pour `material`) appartient au banc du territoire `material`, qui possede le composant — NOMME dans"
+  },
+  {
+   "t": "app-jsx",
+   "was": "Chat — l ecran Dispo du fil de chantier est MONTE (liste A ①, S61). Le fil par Baustelle n avait qu un cote : le Mitarbeiter ouvrait le fil de sa Schicht et personne au bureau ne pouvait repondre (einsatzleiter, material, teamleiter sans ecran). Une question posee depuis le chantier attendait un coup de telephone que rien ne trace. L ecran se monte DANS la vue des Mitteilungen, au-dessus des fils ",
+   "wo": "import src/legacy/App.jsx:177 ; montage src/legacy/App.jsx:2333 (vue `msgs`) ; le composant et sa porte `chatRepository.dispoSenden` appartiennent au territoire `chat`",
+   "beweis": "src/modules/chat (11 fichiers, 153 cas) rejoues VERTS apres le montage ; le droit est tenu deux fois — par le composant (`darfDispoChatSchreiben`) et par la porte."
+  },
+  {
+   "t": "app-jsx",
+   "was": "Verlauf — les libelles AKTION_LABEL de TOUS les codes neufs de la ronde. Vingt codes emis par les portes baties ce jour par les neuf constructeurs : sans libelle ils sortaient en allemand bricole (« bewegung menge korrigiert ») et HORS tt(), donc illisibles dans les cinq autres langues. L ecran qui prouve « qui a fait quoi » doit dire le QUOI dans la langue de celui qui lit.",
+   "wo": "src/modules/verlauf/aktionen.js:538-575 — annahme_korrigiert, ausgabe_storno_aufgehoben, ausstand_nachsenden_abgebrochen, backup_erstellt, bett_doppelt_belegt (C1 : avertissement journalise, jamais un blocage), bewegung_menge_korrigiert, checkin_korrigiert, dokumenttyp_wiederhergestellt, empfang_zur",
+   "beweis": "src/modules/verlauf/__tests__/k1676-aktionen-sprechen-sechs-sprachen.test.js VERT (clause ② : chaque code emis par le balayage du depot a son libelle allemand) — 25 cas."
+  },
+  {
+   "t": "app-jsx",
+   "was": "n158 — la liste BEKANNT nettoyee de sa dispense PERIMEE, et la seule dispense neuve PAYEE D UNE PREUVE. `lohn.konfigSetzen` SORT (la clause ⑩ le reclamait : garder le nom d un acte qui trace, c est l autoriser a redevenir muet sans qu aucun banc ne rougisse). `lohn.freigeben` et `lohn.freigabeZuruecknehmen` — les portes neuves de la Freigabe par salarie — ENTRENT comme faux positifs DECLARES : ell",
+   "wo": "src/__tests__/n158-kein-akt-ohne-spur.test.js:253-271 (BEKANNT.lohn)",
+   "beweis": "src/__tests__/agenten-bauB-app-material-monatsschloss-und-rollen.test.js — « n158 · la Freigabe du salaire ecrit bien au Verlauf » (3 cas) : `lohnRepository.freigeben` JOUE sur le magasin MEM, la lign"
+  },
+  {
+   "t": "verwaltung+abwesenheit+unterkunft",
+   "was": "GARDE (liste B, argent) — einsatzFreigabeEntscheiden reçoit la garde de rôle (darfEinsatzFreigabe → darfSchreiben(\"einsatz_freigabe\", …, schreibRechte)) ET le verrou du mois clos (monatsWache sur alt.von, le mois du congé, pas celui du clic). Le rôle voyage depuis l'écran ; la trace porte details.rolle. Un appelant qui ne NOMME pas de rôle n'est pas refusé par un silence (les bancs du tronc, hors ",
+   "wo": "porte src/modules/verwaltung/repository.js:1085-1141 (einsatzFreigabeEntscheiden) ; bouton src/modules/abwesenheit/components/AbwesenheitenView.jsx:165-171 (✓ Freigeben / ✕ Ablehnen), appel :98-107",
+   "beweis": "src/modules/verwaltung/__tests__/agenten-bauB-papierkorb-und-freigabe-garde.test.js — « un rôle NOMMÉ et sans droit est refusé », « un mois CLOS refuse la décision », « un magasin d'Abschluss illisibl"
+  },
+  {
+   "t": "verwaltung+abwesenheit+unterkunft",
+   "was": "CORBEILLE (liste B) — dokumentTypLoeschen n'est plus un filter sec : geloescht/deletedAt/geloeschtVon/geloeschtGrund dans dokumentTypenPapierkorb + dokumentTypWiederherstellen (rôle, motif Pflicht, Verlauf avant→après, cloche). Le type revient AVEC SON ID : les documents déjà saisis le retrouvent et la règle Pflicht (n°75) reprend son effet.",
+   "wo": "portes src/modules/verwaltung/repository.js:401-425 et :427-478 ; hook src/modules/verwaltung/hooks.js:62-64 ; boutons src/modules/verwaltung/components/VerwaltungBereich.jsx:271-288 (🗑 avec motif) et :349-375 (Papierkorb + RueckwegKnopf « dokumenttyp-zurueck-<id> »)",
+   "beweis": "src/modules/verwaltung/__tests__/agenten-bauB-papierkorb-und-freigabe-garde.test.js — « la suppression déménage la pièce », « un rôle sans droit ne ramène rien », « le retour rend le type AVEC SON ID "
+  },
+  {
+   "t": "verwaltung+abwesenheit+unterkunft",
+   "was": "CORBEILLE (liste B, argent) — psaArtikelLoeschen : psaArtikelPapierkorb + psaArtikelWiederherstellen. Le stock (bestand) et le seuil (mindest) ne s'évaporent plus ; l'article revient avec son id, donc les Bestellungen qui le citent le retrouvent.",
+   "wo": "portes src/modules/verwaltung/repository.js:1603-1660 ; hook hooks.js:117-118 ; boutons VerwaltungBereich.jsx:1449-1465 (🗑 motif Pflicht) et :1640-1662 (Papierkorb « psa-artikel-zurueck-<id> »)",
+   "beweis": "src/modules/verwaltung/__tests__/agenten-bauB-papierkorb-und-freigabe-garde.test.js — « l'article part à la corbeille avec son bestand et son mindest », « le retour rend l'article, sa quantité et sa l"
+  },
+  {
+   "t": "verwaltung+abwesenheit+unterkunft",
+   "was": "CORBEILLE (liste B, argent) — psaBestellungLoeschen : psaBestellungenPapierkorb qui GARDE la Kostenposition retirée (kostenVorher) et la quantité rendue au stock (bestandZurueckgenommen) ; psaBestellungWiederherstellen remet EXACTEMENT les deux gestes de la livraison et refuse sur un mois clos (mois de la Kostenposition, à défaut le datum).",
+   "wo": "portes src/modules/verwaltung/repository.js:1724-1810 et :1812-1875 ; hook hooks.js:121-122 ; boutons VerwaltungBereich.jsx:1478-1497 (🗑 motif Pflicht) et :1663-1687 (Papierkorb « psa-bestellung-zurueck-<id> »)",
+   "beweis": "src/modules/verwaltung/__tests__/agenten-bauB-papierkorb-und-freigabe-garde.test.js — « la suppression défait les deux gestes ET garde tout en corbeille », « le retour remet EXACTEMENT les deux gestes"
+  },
+  {
+   "t": "verwaltung+abwesenheit+unterkunft",
+   "was": "LISTE A n°4 — onglet « Bestätigungen » de la Personalakte : lecture seule de state:conf2 et state:warueck pour le Mitarbeiter ouvert. Qui a confirmé POUR QUI (stellvertretend / erfasst_von), quand, par quel canal, et les retours transcrits que personne n'a encore validés. Aucune porte d'écriture — la confirmation se décide dans son module.",
+   "wo": "écran src/modules/verwaltung/components/BestaetigungenTab.jsx (nouveau) ; lecture pure src/modules/verwaltung/bestaetigungenAkte.js (nouveau) ; routage VerwaltungBereich.jsx:1714 (case \"bestaetigungen\") + état akteMaId :1699",
+   "beweis": "src/modules/verwaltung/__tests__/agenten-bauB-personalakte-bestaetigungen.test.js — « un homme n'hérite pas des confirmations d'un autre », « deux orthographes d'un même homme », « la procuration est "
+  },
+  {
+   "t": "verwaltung+abwesenheit+unterkunft",
+   "was": "DÉCISION C1 (Unterkunft) — les lits se nomment : champ betten sur la maison (défaut B1…B{plaetze}, dérivé à la lecture, rien à migrer), bett sur la Belegung, et occupation par LIT et par NUIT. Un lit déjà pris n'est JAMAIS un refus (règle 15) : un AVERTISSEMENT « B3 belegt 2026-09-14–2026-09-18 · Max Bauer » part sur SA propre ligne de Verlauf (aktion bett_doppelt_belegt, grund « Regel 15 ») et en",
+   "wo": "logique src/modules/unterkunft/logic.js:32-100 (bettenListe, belegungenUeberlappen, ueberlappungZeitraum, bettKonflikte, bettWarnungText) ; portes src/modules/unterkunft/repository.js:200-250 (belegen) et :286-315 (belegungAendern) ; champ à la création :83-85 ; bouton/écran src/modules/unterkunft/c",
+   "beweis": "src/modules/unterkunft/__tests__/agenten-bauB-bett-und-zuordnung-rueckweg.test.js — « B1…B4 sans saisie », « la phrase NOMME le lit, les nuits et la personne », « le second séjour est ÉCRIT », « l'ave"
+  },
+  {
+   "t": "verwaltung+abwesenheit+unterkunft",
+   "was": "LISTE A n°7 (Unterkunft, argent) — vue « beendete » + zuordnungWiederOeffnen(id, grund, akteur) : beenden garde désormais beendetVorherBis, le retour rend le terme d'avant, revalide zuordnungFehler et la somme des parts (Q24), rappelle pruefeKapazitaet, trace avant→après et sonne unterkunft+einsatzleiter ; refus sur le mois clos du terme effacé.",
+   "wo": "porte src/modules/unterkunft/repository.js:652-712 (wiederOeffnen) et :688-693 (beendetVorherBis dans beenden) ; écran src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:78-92 (wiederOeffnen + frage motif) et :196-231 (section « zuordnungen-beendete » + bouton « zuordnung-wieder-<id> ») ; p",
+   "beweis": "src/modules/unterkunft/__tests__/agenten-bauB-bett-und-zuordnung-rueckweg.test.js — « la clôture garde le terme d'AVANT », « un motif est OBLIGATOIRE », « le retour rend le terme d'avant », « la cloch"
+  },
+  {
+   "t": "verwaltung+abwesenheit+unterkunft",
+   "was": "GARDE (liste B) — les gestes ANCIENS de UnterkunftVertraege consultent darfSchreiben(\"unterkunft\", drole, schreibRechte) comme les trois gestes neufs de la ronde 7 : 💶 erfassen, ❓ klären / ✓ geklärt, 📅 Zahlungsplan, ⏹ Vertrag beenden, ＋ Neuer Vertrag, ✏ Regeln ändern. Le bouton s'efface (il ne se grise pas) et l'écran DIT pourquoi ; la lecture ne change pas.",
+   "wo": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:238-247 (erfassen/klären), :262-268 (planErzeugen, beenden + phrase « Nur lesen »), :277 et :338 (Neuer Vertrag), :368 (Regeln ändern)",
+   "beweis": "src/modules/unterkunft/__tests__/agenten-bauB-bett-und-zuordnung-rueckweg.test.js — « le profil Unterkunft voit les gestes anciens », « ‹ lohn / material / statistiker / kraftstoff / lnb / fuhrpark › "
+  },
+  {
+   "t": "verwaltung+abwesenheit+unterkunft",
+   "was": "RÉPARATION de deux bancs voisins devenus rouges par la construction, en citant la règle et sans désarmer une seule assertion : n°360 (les titres des trois boîtes destructives ont gagné leur motif — la liste et le filet de famille suivent le libellé, le filet est même élargi à tout titre qui parle de retirer/supprimer) ; R13-Teilzahlung (la condition d'affichage du bouton 💶 a gagné darfIchSchreibe",
+   "wo": "src/modules/verwaltung/__tests__/n360-die-frage-nennt-ihr-ziel.test.js:27-46 et :58-62 ; src/modules/unterkunft/__tests__/agenten-r13-teilzahlung-repropose-das-ganze-soll.test.js:76-87",
+   "beweis": "les deux fichiers rejoués verts (13 tests) ; la suite du territoire est verte à 103 fichiers / 1223 tests"
+  },
+  {
+   "t": "statistik+diagnose",
+   "was": "Statistik — la DATE voyage enfin avec la commande §14.1 : les deux appels `kostenZuordnen` de l'écran envoient `datum: kp.datum` (avec `drole`, déjà là). Sans elle, les deux gardes du repository (`rollenWache`, `monatsWache`) tournaient à vide côté porte et la seule barrière du mois clos était le `monatsWache(kp.datum)` posé par l'écran une ligne plus haut : un appelant qui court-circuite l'écran ",
+   "wo": "src/modules/statistik/components/StatistikBereich.jsx:302 (décision unitaire) et :330 (reprise en masse) ; porte : src/lib/befehle.metier.js ⑧ → src/modules/statistik/repository.js:166 zuordnungSetzen",
+   "beweis": "src/modules/statistik/__tests__/agenten-bauB-massen-zuordnung.test.js (bloc ③ « le MOIS CLOS retient sa position et la NOMME ») ; les bancs verts existants agenten-bau7-statistik-rueckwege.test.js et "
+  },
+  {
+   "t": "statistik+diagnose",
+   "was": "Statistik — la MATRICE RÉGLÉE des droits fait foi des deux côtés : `darfSchreiben(\"kosten\", drole, schreibRechte)` aux trois endroits de l'écran (ZuordnungTab, RechnungZeitraumVorschlag, KostenTab), `schreibRechte` accepté en prop par le composant racine et porté par `ctx`. Avant : la liste PAR DÉFAUT du domaine — le tableau des droits pouvait ouvrir « kosten » à un profil de plus (le repository l",
+   "wo": "src/modules/statistik/components/StatistikBereich.jsx:257 (ZuordnungTab), :562 (RechnungZeitraumVorschlag), :1024 (KostenTab) ; prop et ctx :1483 et :1494",
+   "beweis": "src/modules/statistik/__tests__/agenten-bauB-massen-zuordnung.test.js (bloc ②④ : « la MATRICE RÉGLÉE fait foi des deux côtés » — ouverte au Kraftstoff il voit, fermée au Statistiker il ne voit plus ri"
+  },
+  {
+   "t": "statistik+diagnose",
+   "was": "Statistik — porte NEUVE `zuordnungenEntscheiden` : la décision en masse dans l'AUTRE sens (« ablehnen → pauschal ») et sur une SÉLECTION. Rôle demandé une fois (`rollenWache`), mois clos position par position (les bloquées remontent NOMMÉES dans `gesperrt`), MOTIF obligatoire pour `abgelehnt` (l'argent quitte un chantier), une ligne de Verlauf par position (vorher/nachher, `massenaktion:true`) plu",
+   "wo": "src/modules/statistik/repository.js:294 (kv) et :735 (miroir serveur)",
+   "beweis": "src/modules/statistik/__tests__/agenten-bauB-massen-zuordnung.test.js, bloc ③ (7 cas : sans motif rien ne bouge ; sans droit refus ; les deux lignes de Verlauf ; le mois clos nomme ; la cloche ; manue"
+  },
+  {
+   "t": "statistik+diagnose",
+   "was": "Statistik — les boutons : « 🚫 Alle ablehnen → pauschal », « ✅ Auswahl übernehmen », « 🚫 Auswahl ablehnen → pauschal », « Auswahl aufheben », et la CASE À COCHER par position (offerte seulement à qui a le droit d'écrire). Le bandeau de masse dit à qui n'a rien coché comment se servir de la sélection.",
+   "wo": "src/modules/statistik/components/StatistikBereich.jsx:421 (Alle ablehnen), :425 (Auswahl übernehmen), :428 (Auswahl ablehnen), :431 (Auswahl aufheben), :481 (la case, dans ZuordnungItem) ; geste :385 massenEntscheid",
+   "beweis": "src/modules/statistik/__tests__/agenten-bauB-massen-zuordnung.test.js, bloc ②④ (rendu react-dom/server : le Statistiker voit les boutons et les cases, le profil Kraftstoff ne voit ni l'un ni l'autre)"
+  },
+  {
+   "t": "statistik+diagnose",
+   "was": "Diagnose — la SAUVEGARDE parle : `backupHerunterladen({ wer })` laisse sa ligne de Verlauf (`domaene: system`, aktion `backup_erstellt`, avec le poids, le nombre de clés, le monde et la source) et sonne à la chefin, qui répond de la donnée qui sort. La ligne est écrite APRÈS la photo — elle n'est jamais DANS la photo. `sammleBackup()` reste MUETTE par défaut (les trois filets automatiques ne font ",
+   "wo": "src/lib/backup.js:229 (backupSpur, privée — G8), :335 (le crochet dans sammleBackup), :349 (backupHerunterladen) ; appelant : src/modules/diagnose/components/DiagnoseView.jsx:387",
+   "beweis": "src/modules/diagnose/__tests__/agenten-bauB-backup-spur-werksreset-lupe.test.js, bloc ① (4 cas : la photo seule muette ; la ligne du téléchargement ; la cloche à la chefin ; la ligne n'est pas dans la"
+  },
+  {
+   "t": "statistik+diagnose",
+   "was": "Diagnose — le WERKSRESET dit POURQUOI (S96/S100) : l'écran demande un MOTIF obligatoire en plus du mot « WERKSRESET » (`eingabe: {label: Grund (Pflicht), pflicht: true}`), `werksReset(akteur, rolle, grund)` l'écrit au Verlauf avec vorher/nachher et envoie la cloche « Werksreset ausgeführt » (prioritaet hoch) à la chefin.",
+   "wo": "src/modules/diagnose/components/DiagnoseView.jsx:601 (le champ) et :617 (l'appel) ; porte : src/modules/demo/global.js:411 (signature), :529 (Verlauf), :545 (cloche dispo:chefin)",
+   "beweis": "src/modules/diagnose/__tests__/agenten-bauB-backup-spur-werksreset-lupe.test.js, bloc ② (sans droit refus et rien ne bouge ; sans motif la case le dit sans inventer ; l'acte fondateur porte motif + av"
+  },
+  {
+   "t": "statistik+diagnose",
+   "was": "Diagnose — « ♻ Aus Datei wiederherstellen » REFUSE une photo VIDE : `backupPruefen(obj, { leerVerbieten: true })` pèse la photo (`backupGewicht === 0`) et rend un refus NOMMÉ (« Diese Sicherung ist LEER … »), pas un « invalide ». L'option ne vaut que pour la porte manuelle : les trois chemins de retour internes (filet du reset, du Werksreset, annulation d'une restauration) doivent pouvoir ramener ",
+   "wo": "src/lib/backup.js:752 (la pesée dans backupPruefen) ; porte manuelle : src/modules/diagnose/components/DiagnoseView.jsx:410",
+   "beweis": "src/modules/diagnose/__tests__/agenten-bauB-backup-spur-werksreset-lupe.test.js, bloc ③ (4 cas : la photo du vide pèse 0 malgré son en-tête ; la porte manuelle la refuse en la nommant VIDE ; rien n'es"
+  },
+  {
+   "t": "statistik+diagnose",
+   "was": "Diagnose — LES TROIS ÉCRANS SANS APPELANT (liste A, point 6), en lecture seule, sous le menu Diagnose (master) : ① « Sentinelle — Konstate » (lib/sentinelle.js liesKonstate — la divergence au centime sur la paie est le seul CRITIQUE, avec la somme des écarts, le Brutto, la somme DATEV) ; ② « Datei-Integrität » (lib/fileindex.js : lignes mortes, lignes doubles, et l'AUTRE sens — un binaire que plus",
+   "wo": "src/modules/diagnose/components/SystemLupe.jsx (SentinelleKonstate, DateiIntegritaet, Warteschlange) ; part pure : src/modules/diagnose/logic.js (konstateUebersicht, verwaisteAusSchnappschuss, warteschlangeUebersicht) ; monté en src/modules/diagnose/components/DiagnoseView.jsx:817",
+   "beweis": "src/modules/diagnose/__tests__/agenten-bauB-backup-spur-werksreset-lupe.test.js, bloc ④ (3 cas sur la part pure + 3 rendus react-dom/server : Sentinelle nomme le constat de la paie, Datei-Integrität r"
+  },
+  {
+   "t": "statistik+diagnose",
+   "was": "Réparation d'un banc voisin qui rougissait (jamais désarmé) : `agenten-r25-dichtigkeit` — « magasin jamais photographié → module vide en démo globale » — voyait deux magasins nés ce matin dans d'autres territoires et absents de la photo. Ils entrent dans ZUSATZ_BACKUP_KEYS (donc dans la SAUVEGARDE, pas dans STATE_KEYS : ce qu'un reset détruit ne change pas).",
+   "wo": "src/lib/backup.js:132 — state:fahrgemeinschaft_papierkorb, state:lohnfreigabe",
+   "beweis": "src/modules/demo/__tests__/agenten-r25-dichtigkeit.test.js redevient vert (166 fichiers / 1968 tests verts sur le territoire élargi)"
+  },
+  {
+   "t": "material+fuhrpark+fahrgemeinschaft",
+   "was": "Material — bewegungMengeKorrigieren(id, menge, grund, wer, {rolle, schreibRechte}) : la Menge gravee d une Ausgabe/Rueckgabe se corrige. La piece reste, mengeVorher garde le chiffre d avant. Droit (darfSchreiben material) + mois clos (abschlussRepository.istGeschlossen sur bewegung.ts) + motif Pflicht + plafond du stock (refuse plutot que de fabriquer) + Verlauf vorher/nachher + cloche a empfaenge",
+   "wo": "porte src/modules/material/repository.js:1041 (facade :1341, hook src/modules/material/hooks.js:66) ; bouton src/modules/material/components/MaterialVerfolgung.jsx:1269",
+   "beweis": "src/modules/material/__tests__/agenten-bauB-das-geld-korrigiert-sich.test.js (B·①, 6 cas : refus sans droit, refus sans motif, stock suivi + Verlauf 4→14, cloche « vorher 4 », plafond du Lager, mois c"
+  },
+  {
+   "t": "material+fuhrpark+fahrgemeinschaft",
+   "was": "Material — annahmeKorrigieren(bewegungId, {annahme, mengeErhalten, grund}, wer, {rolle, schreibRechte}) sur le modele de rueckgabeNeuEntscheiden : la reception signee n est plus irreversible. ersteAnnahme/ersteMengeErhalten gardent la premiere reponse, l ancienne contre-ecriture est retiree et la nouvelle posee, l audit garde les deux lignes.",
+   "wo": "porte src/modules/material/repository.js:1106 (facade :1342, hook hooks.js:68) ; boutons src/modules/material/components/MaterialVerfolgung.jsx:1274-1284 (« Doch voll erhalten », « Doch abgelehnt », « Teilannahme »)",
+   "beweis": "agenten-bauB-das-geld-korrigiert-sich.test.js (B·②, 5 cas : refus sans droit/sans motif, refus demente → stock draussen 0→4 + Verlauf abgelehnt→bei Mitarbeiter, une Uebergabe sans reponse ne se corrig"
+  },
+  {
+   "t": "material+fuhrpark+fahrgemeinschaft",
+   "was": "Material — stornoAufheben(id, grund, wer, {rolle, schreibRechte}), frere jumeau de fehlschlagAufheben : le Storno se leve, la contre-ecriture « quelle:storno » est retiree, l Ausgabe redevient valable. Refuse si la contre-ecriture a disparu ou si la Menge n est plus au Lager.",
+   "wo": "porte src/modules/material/repository.js:1185 (facade :1343, hook hooks.js:70) ; bouton src/modules/material/components/MaterialVerfolgung.jsx:1272",
+   "beweis": "agenten-bauB-das-geld-korrigiert-sich.test.js (B·③, 4 cas : refus sans droit/sans motif, marchandise repartie draussen 0→4 + Verlauf « auf Baustelle », non-geste sans trace)"
+  },
+  {
+   "t": "material+fuhrpark+fahrgemeinschaft",
+   "was": "Material — Verlust et Schaden comme deux types de mouvement NOMMES (typ:\"verlust\" / typ:\"schaden\"). verlustBuchen() solde ce qui est dehors ET diminue le bestand de l article (la marchandise ne revient pas) ; la trace chiffre la perte au prix de l article. MAT_ABGANG dans logic.js est l autorite unique lue par les deux comptes de artikelStand.",
+   "wo": "porte src/modules/material/repository.js:1245 (facade :1344, hook hooks.js:72) ; regle src/modules/material/logic.js:822 (MAT_ABGANG / MAT_VERLUST_ARTEN) ; boutons src/modules/material/components/MaterialVerfolgung.jsx:1286 et :1288 ; libelle de colonne :927",
+   "beweis": "agenten-bauB-das-geld-korrigiert-sich.test.js (B·④, 4 cas : refus sans droit/sans motif, Verlust → bestand 20→18 et draussen 4→2 + details.wert=28, Schaden nomme avec zustand defekt, plafond du chanti"
+  },
+  {
+   "t": "material+fuhrpark+fahrgemeinschaft",
+   "was": "Material — Ausgabe planifiee dans le futur : champ geplantFuer sur la bewegung (jour ISO, jamais retroactif, refuse sur une Rueckgabe), saisie a l ecran de sortie, puce sur la ligne du Journal et FILTRE d ecran « Nur geplante Ausgaben ».",
+   "wo": "porte src/modules/material/repository.js:302-313 et :314 ; saisie src/modules/material/components/MaterialAktionSheet.jsx:258 (passe a la porte :140) ; filtre src/modules/material/components/MaterialVerfolgung.jsx:1019 (memo :284) ; puce :1015",
+   "beweis": "agenten-bauB-das-geld-korrigiert-sich.test.js (B·⑤ 3 cas + B·⑥ « l Ausgabe PLANIFIEE se voit et se filtre » sur l ecran rendu par react-dom/server)"
+  },
+  {
+   "t": "material+fuhrpark+fahrgemeinschaft",
+   "was": "Material — l ecran RENDU prouve que le DROIT decide du bouton : les quatre gestes de l argent sont visibles pour le role `material` et absents pour `lohn`, sans que la LECTURE change (nom de l homme et motif du storno restent lisibles).",
+   "wo": "src/modules/material/components/MaterialVerfolgung.jsx:1260-1290 (darfIchSchreiben = darfSchreiben(\"material\", drole), ligne :83)",
+   "beweis": "agenten-bauB-das-geld-korrigiert-sich.test.js (B·⑥, 3 cas rendus par renderToStaticMarkup)"
+  },
+  {
+   "t": "material+fuhrpark+fahrgemeinschaft",
+   "was": "Material — rueckgabeNeuEntscheiden branche au hook. La porte R7 vivait au repository ET a l ecran, jamais dans useMaterial() : le bouton « Entscheidung aendern » appelait mat.rueckgabeNeuEntscheiden === undefined en production.",
+   "wo": "src/modules/material/hooks.js:64",
+   "beweis": "les bancs R7 existants (agenten-bau7-die-rueckgabe-entscheidet-sich-neu.test.js) restent verts ; la suite complete des trois modules passe (1437/1437)"
+  },
+  {
+   "t": "material+fuhrpark+fahrgemeinschaft",
+   "was": "Fuhrpark — protokollWiderrufen(id, grund, wer, {rolle, schreibRechte}) : DIGNITE. Le PV signe est MARQUE widerrufen:true + widerrufGrund/Von/Ts, jamais supprime, et fahrzeuge[].mitarbeiterId revient a l etat d avant (mitarbeiterIdVorher, desormais ecrit par protokollAnlegen ; repli : une Rueckgabe rend la voiture a celui qui l a rendue). Refus si un PV plus recent du meme vehicule existe. Droit fu",
+   "wo": "porte src/modules/fuhrpark/repository.js:824 (facade :1081, hook src/modules/fuhrpark/hooks.js:71) ; etat d avant ecrit a :748 ; bouton src/modules/fuhrpark/components/FuhrparkBereich.jsx:803 (sur le PV, dans ProtokollListe)",
+   "beweis": "src/modules/fuhrpark/__tests__/agenten-bauB-das-protokoll-widerruft-sich.test.js (12 cas : refus sans droit/sans motif, voiture rendue a ma-alt + PV toujours au dossier avec ses 42000 km, Verlauf, clo"
+  },
+  {
+   "t": "material+fuhrpark+fahrgemeinschaft",
+   "was": "Fahrgemeinschaft — empfangZurueckziehen(id, {maId, name}, grund, akteur) : « Ich komme » n est plus terminal par personne. La zusage tombe, mais empfangZurueckgezogen[wer] garde le oui d avant (bestaetigtAm), son motif et son auteur. Motif Pflicht + mois clos + Verlauf vorher/nachher + cloche a tout l equipage.",
+   "wo": "porte src/modules/fahrgemeinschaft/repository.js:726 (fahrgemeinschaftenRepository) ; BOUTON A POSER PAR app-jsx (App.jsx:10890 — ligne exacte rendue dans offen)",
+   "beweis": "src/modules/fahrgemeinschaft/__tests__/agenten-bauB-die-zusage-und-der-papierkorb.test.js (B·①, 4 cas : refus sans motif, zusage retiree + histoire gardee + Verlauf « zugesagt am » → « keine Zusage »,"
+  },
+  {
+   "t": "material+fuhrpark+fahrgemeinschaft",
+   "was": "Fahrgemeinschaft — corbeille de la Fahrt supprimee : state:fahrgemeinschaft_papierkorb (geloescht:true / deletedAt / geloeschtVon / geloeschtGrund) + papierkorb() + wiederherstellen(id, akteur, grund), sur le modele de dateien/repository.js. loeschen() n est plus un filter sec sur une piece qui nomme un conducteur, des passagers et un jour. Mois clos au retour + motif Pflicht + Verlauf « geloescht",
+   "wo": "cle src/modules/fahrgemeinschaft/repository.js:24 ; corbeille posee dans loeschen() :175-192 ; papierkorb() :247 ; wiederherstellen() :263 ; ecran src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:417 (section) et bouton :425 ; requete :62",
+   "beweis": "agenten-bauB-die-zusage-und-der-papierkorb.test.js (B·②, 4 cas : la piece est rangee avec ses passagers, elle revient telle qu elle etait sans les marques de corbeille, refus si absente, mois clos) et"
+  },
+  {
+   "t": "material+fuhrpark+fahrgemeinschaft",
+   "was": "Deux bancs voisins qui rougissaient : compris et repares dans le tick, jamais desarmes. (a) n142-transfer ⑨ comptait un nombre EXACT d appels a materialAusgegebenNotif dans le texte de la source — deux portes neuves qui changent la charge d un homme appellent la MEME cloche, c est-a-dire la preuve que la regle est respectee. L assertion est reformulee sur la REGLE : au moins deux appels, une seule",
+   "wo": "src/modules/material/__tests__/n142-transfer-braucht-eine-bestaetigung.test.js:87 ; src/modules/material/__tests__/agenten-axe-r11-a8-die-sechs-sprachen-des-lagers.test.js:67 et :173",
+   "beweis": "les deux fichiers repassent verts dans la suite complete des trois modules (112 fichiers / 1437 tests)"
+  }
+ ]
+}

@@ -1,73 +1,52 @@
 {
-  "joue_le": "2026-09-04T07:39:10.468Z",
-  "mode": "DEPLOY",
+  "joue_le": "2026-09-04T10:47:59.191Z",
+  "mode": "CONTROLE",
   "etapes": [
     {
-      "nom": "P1 eslint (568 fichier(s) — liste trop longue pour le shell, repli INTEGRAL)",
+      "nom": "P1 eslint (606 fichier(s) — liste trop longue pour le shell, repli INTEGRAL)",
       "ok": true,
       "exit": 0,
-      "duree_s": 91,
+      "duree_s": 66,
       "queue": "[BABEL] Note: The code generator has deoptimised the styling of C:\\Users\\wilfr\\josan-app\\src\\legacy\\App.jsx as it exceeds the max of 500KB."
     },
     {
       "nom": "P2 vitest (suite complète)",
       "ok": true,
       "exit": 0,
-      "duree_s": 206,
-      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  1133 passed (1133)\n      Tests  14745 passed (14745)\n   Start at  09:40:45\n   Duration  203.32s (transform 41.79s, setup 0ms, import 393.50s, tests 124.52s, environment 180ms)",
-      "bilanz": "Tests 14745 passed (14745)"
+      "duree_s": 183,
+      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  1152 passed (1152)\n      Tests  15054 passed (15054)\n   Start at  12:49:07\n   Duration  181.23s (transform 31.74s, setup 0ms, import 351.89s, tests 116.37s, environment 165ms)",
+      "bilanz": "Tests 15054 passed (15054)"
     },
     {
       "nom": "P3 build",
       "ok": true,
       "exit": 0,
-      "duree_s": 4,
-      "queue": "> josan-app@0.0.0 build\n> vite build && node scripts/sw-version.mjs\nvite v8.1.4 building client environment for production...\n\u001b[2K\rtransforming...✓ 807 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                                     9.47 kB │ gzip:   3.44 kB\ndist/assets/pdf.worker.min-CHFwMXne.mjs         1,262.39 kB\ndist/assets/pdf.worker.min-C8Ts8bNu.js              0.06 kB │ gzip:   0.08 kB\ndist/assets/typeof-B5XbjTb1.js                      0.27 kB │ gzip:   0.16 kB\ndist/assets/kontakt-BtNuJKD9.js                     0.29 kB │ gzip:   0.19 kB\ndist/assets/baustellen-adresse-CMGpjStV.js          0.34 kB │ gzip:   0.23 kB\n  … 92 ligne(s) omise(s) au milieu (la Porte garde la TETE, qui nomme la cause, et la QUEUE — n436) …\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/lohn/components/LohnBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/lohn/index.js, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/todo/components/TodoEcke.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/koordination/components/TeamleiterBereich.jsx, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/koordination/components/TeamleiterBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/koordination/index.js, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/koordination/components/GfCockpit.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/koordination/index.js, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/notation/components/StellungnahmeBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/notation/index.js, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/diagnose/components/DiagnoseView.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/diagnose/index.js, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/antraege/components/SonstigeAntraegeBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/antraege/index.js, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/antraege/components/MaSonstigeAntraege.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/antraege/index.js, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/anschlaege/components/SchwarzesBrett.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/anschlaege/index.js, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/anschlaege/components/MaAnschlaege.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/anschlaege/index.js, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/material/components/MaterialVerfolgung.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/material/index.js, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/material/components/MaterialMaBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/material/index.js, dynamic import will not move module into another chunk."
+      "duree_s": 3,
+      "queue": "> josan-app@0.0.0 build\n> vite build && node scripts/sw-version.mjs\nvite v8.1.4 building client environment for production...\n\u001b[2K\rtransforming...✓ 812 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                                     9.55 kB │ gzip:   3.45 kB\ndist/assets/pdf.worker.min-CHFwMXne.mjs         1,262.39 kB\ndist/assets/pdf.worker.min-C8Ts8bNu.js              0.06 kB │ gzip:   0.08 kB\ndist/assets/typeof-B5XbjTb1.js                      0.27 kB │ gzip:   0.16 kB\ndist/assets/kontakt-XNWGUzSK.js                     0.29 kB │ gzip:   0.19 kB\ndist/assets/baustellen-adresse-CMGpjStV.js          0.34 kB │ gzip:   0.23 kB\n  … 94 ligne(s) omise(s) au milieu (la Porte garde la TETE, qui nomme la cause, et la QUEUE — n436) …\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/lohn/components/LohnBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/lohn/index.js, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/todo/components/TodoEcke.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/koordination/components/TeamleiterBereich.jsx, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/koordination/components/TeamleiterBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/koordination/index.js, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/koordination/components/GfCockpit.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/koordination/index.js, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/notation/components/StellungnahmeBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/notation/index.js, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/diagnose/components/DiagnoseView.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/diagnose/index.js, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/antraege/components/SonstigeAntraegeBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/antraege/index.js, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/antraege/components/MaSonstigeAntraege.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/antraege/index.js, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/anschlaege/components/SchwarzesBrett.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/anschlaege/index.js, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/anschlaege/components/MaAnschlaege.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/anschlaege/index.js, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/material/components/MaterialVerfolgung.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/material/index.js, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/material/components/MaterialMaBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/material/index.js, dynamic import will not move module into another chunk."
     },
     {
       "nom": "P4 l'Œil (matrice vs référentiel)",
       "ok": true,
       "exit": 0,
-      "duree_s": 13,
-      "queue": "OEIL: sol PROPRE — vite preview 20060 sur http://localhost:4173.\n  vert  anmeldung.handy.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.tablette.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  GEL DERIVE anmeldung.arbeitsplatz.hell : la video a bouge entre le gel et le declic ([{\"readyState\":4,\"currentTime\":0,\"paused\":true,\"frame_mediaTime\":0.083333,\"frame_derive\":true,\"derive_seit_dem_gel\":true,\"gele\":false}]) — cellule NON MESUREE (TROU), aucun ECART n'est prononce (K-1755).\n  vert  anmeldung.arbeitsplatz.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:GEL_IMPOSSIBLE\n  ATTENTION — 1 cellule(s) NON GELEE(S) : la video n'avait pas de donnees, c'est le poster qui a ete photographie.\n  Ces cellules ne sont comparables a rien : ni vertes, ni rouges — non mesurees.\n    anmeldung.arbeitsplatz.hell : [{\"readyState\":4,\"currentTime\":0,\"paused\":true,\"peint\":\"frame\",\"rvfc\":true,\"frame_mediaTime\":0.083333,\"frame_posee\":false,\"gele\":false}]\nOEIL: VERT. Rapport: docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json"
+      "duree_s": 8,
+      "queue": "OEIL: sol PROPRE — vite preview 11756 sur http://localhost:4173.\n  vert  anmeldung.handy.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.tablette.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\nOEIL: VERT. Rapport: docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json"
     },
     {
       "nom": "P5 SCHIRM (ticket local)",
       "ok": true,
       "exit": 0,
-      "duree_s": 1279,
+      "duree_s": 1257,
       "queue": "  fenetre : REELLE (non headless) — le coffre colle au clavier depuis le presse-papiers de Windows, que Chrome headless ne lit pas (collage mesure a 0 signe, 03.09)\n  profil : connexion DANS LA FENETRE (coffre) — couloir « PORTE-P5 » sans session copiee, formulaire de connexion tenu, coffre pose : la session naitra DANS cette fenetre, avec sa propre famille de refresh token — le maitre de Wilfrid n'est pas touche (K-1715 §2)\n  profil : porte « Profil wählen » rencontree — clic sur « Administrator » RENDU\n  profil : apres connexion, l'ecran dit « angemeldet » — la barre laterale est rendue : l'app ne se rend pas sans session\n  profil : C:\\Users\\wilfr\\JosanV10\\couloirs\\profil-PORTE-P5\n  profil : session VIVANTE a l'ECRAN (etat « angemeldet » apres 0 s sur 150 s accordees) — la barre laterale est rendue : l'app ne se rend pas sans session\n  profil : le jeton du disque dit « absent » — aucune cle sb-<ref>-auth-token portant un access_token non vide [n°379 : il ne decide rien]\n  vert  a9-r01-lohn-monat-themen  41/41 assertions\n  vert  a9-r02-ln-oeil  15/15 assertions\n  vert  a9-r04-abwesenheiten-oeil  15/15 assertions\n  vert  a9-r06-ma-ansicht-serrure  12/12 assertions\n  vert  a9-r07-dokumente-matrix  14/14 assertions\n  … 51 ligne(s) omise(s) au milieu (la Porte garde la TETE, qui nomme la cause, et la QUEUE — n436) …\n  vert  m8-k0358-clause28-loeschbestaetigung  13/13 assertions\n  vert  m8-k1541-n429-stammdaten-verwaltung  10/10 assertions\n  vert  m9-k0336-convergence-ecriture-echouee  16/16 assertions · 1 refus attendus absorbes\n  vert  netzwerk-ohne-sitzung  26/26 assertions · 169 refus attendus absorbes\nSCHIRM: VERT (LOKAL). Rapport: docs/AUTOPILOT/V10/SCHIRM-PORTE-P5.json\nSCHIRM: quota de sortie — 72 chargement(s) de l'app pour ce tour (60 sonde(s) ont charge, 1 pour la page de garde) — soit ~576/jour au battement de 180 min du couloir A, plus un tour par build neuf.\nWarning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.\nWarning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.\nWarning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.\nWarning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.\nWarning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.\nWarning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
-    },
-    {
-      "nom": "P6a deploy-guard",
-      "ok": true,
-      "exit": 0,
-      "duree_s": 0,
-      "queue": "✓ Build vérifié : il parle à uvtruhrykxkvjutbzkup.supabase.co — cohérent avec « produktion » (josan-app)."
-    },
-    {
-      "nom": "P6b wrangler deploy",
-      "ok": true,
-      "exit": 0,
-      "duree_s": 36,
-      "queue": " ⛅️ wrangler 4.129.0\n────────────────────\nCloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md\n🌀 Building list of assets...\n✨ Read 94 files from the assets directory C:\\Users\\wilfr\\josan-app\\dist\n🌀 Starting asset upload...\n🌀 Found 58 new or modified static assets to upload. Proceeding with upload...\n+ /assets/kontakt-BtNuJKD9.js\n+ /assets/herkunft-BzGQBMQ2.js\n+ /assets/hooks-BVhcDdmL.js\n+ /assets/DateiVorschau-CNFvHpWl.js\n+ /assets/konsequenzen-C1Hd12EJ.js\n  … 51 ligne(s) omise(s) au milieu (la Porte garde la TETE, qui nomme la cause, et la QUEUE — n436) …\n+ /assets/schichtTor-9P5o2rVG.js\n+ /assets/index-CTO93MOZ.js\nUploaded 19 of 58 assets\nUploaded 38 of 58 assets\nUploaded 58 of 58 assets\n✨ Success! Uploaded 58 files (34 already uploaded) (5.86 sec)\nTotal Upload: 0.35 KiB / gzip: 0.26 KiB\nUploaded josan-app (15.82 sec)\nDeployed josan-app triggers (6.97 sec)\n  josan-cockpit.de (custom domain)\n  www.josan-cockpit.de (custom domain)\nCurrent Version ID: d60e91ac-e47d-4a87-9cf4-c7f5fb0a0eff"
-    },
-    {
-      "nom": "P7 SCHIRM (production, ecrans authentifies compris — voir le detail)",
-      "ok": false,
-      "exit": 1,
-      "duree_s": 564,
-      "queue": "  profil : porte « Profil wählen » rencontree — clic sur « Administrator » RENDU\n  profil : C:\\Users\\wilfr\\JosanV10\\profil\n  profil : session VIVANTE a l'ECRAN (etat « angemeldet » apres 4.4 s sur 150 s accordees) — la barre laterale est rendue : l'app ne se rend pas sans session\n  profil : le jeton du disque dit « vivant » (jusqu'au 2026-09-04T09:06:23.000Z) — jeton encore valide [n°379 : il ne decide rien]\n  vert  a9-r01-lohn-monat-themen  41/41 assertions\n  vert  a9-r02-ln-oeil  15/15 assertions\n  vert  a9-r04-abwesenheiten-oeil  15/15 assertions\n  vert  a9-r06-ma-ansicht-serrure  12/12 assertions\n  vert  a9-r07-dokumente-matrix  14/14 assertions\n  vert  a9-r08-wochenplan-oeil  14/14 assertions\n  vert  a9-r09-unbestaetigt-board  11/11 assertions\n  vert  a9-r10-durchfuehrung-oeil  12/12 assertions\n  … 18 ligne(s) omise(s) au milieu (la Porte garde la TETE, qui nomme la cause, et la QUEUE — n436) …\n  vert  lohn-a10-zuschlagregel-loeschen  19/19 assertions\n  vert  lohn-a11-auszahlung-egale-brutto-moins-abzuege  5/5 assertions\n  vert  lohn-a12-bord-annee-cloture-retroactive  8/8 assertions\n  vert  lohn-absenzen-kategorien  24/24 assertions\n  vert  lohn-ausfallschicht  13/13 assertions\n  vert  lohn-bord-mois-un-jour  23/23 assertions\n  ROUGE lohn-bord-mois-vide-taux-null  1/3 assertions\n        NON: exception: Error: Attempted to use detached Frame '733642159721D5692E5665CA5B5CEEE5'.\n        NON: l'onglet n'a pas pu etre referme : ConnectionClosedError: Connection closed.\nSCHIRM: LAUF INTERROMPU apres 33/60 sonde(s) — ConnectionClosedError: Connection closed.\nSCHIRM: ROUGE (PRODUKTION). Rapport: docs/AUTOPILOT/V10/SCHIRM-PORTE-P7.json\nSCHIRM: quota de sortie — 35 chargement(s) de l'app pour ce tour (33 sonde(s) ont charge, 1 pour la page de garde) — soit ~280/jour au battement de 180 min du couloir A, plus un tour par build neuf."
     }
   ],
-  "verdict": "ROUGE",
+  "verdict": "VERTE",
   "p4_boden": {
     "eigen": false,
     "grund": "P4 ne prend plus de sol (K-1803) : l'Œil monte le sien sur un port libre et l'abat dans son finally — le serveur que la Porte montait sur 4173 n'etait plus repris par personne depuis K-1741"
   },
   "perimeter": {
     "anker": "ec330a7cd844e8a2ca14d761cf2f8815ec0be8a1",
-    "dateien": 1506
+    "dateien": 1544
   },
   "p5_profil": {
     "couloir": "PORTE-P5",
@@ -80,19 +59,10 @@
       "attribution": "SUR",
       "rapport": "SCHIRM-PORTE-P5.json",
       "mode": "LOKAL",
-      "joue_le": "2026-09-04T07:44:27.381Z",
+      "joue_le": "2026-09-04T10:52:20.905Z",
       "gespielt": 60,
-      "uebersprungen": []
-    },
-    {
-      "marche": "P7",
-      "attribution": "SUR",
-      "rapport": "SCHIRM-PORTE-P7.json",
-      "mode": "PRODUKTION",
-      "joue_le": "2026-09-04T08:06:22.462Z",
-      "gespielt": 33,
       "uebersprungen": []
     }
   ],
-  "commit_gruen": "ec330a7cd844e8a2ca14d761cf2f8815ec0be8a1"
+  "commit_gruen": "035690e5122bd9835b66ff18d1bed28c60783966"
 }

@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-04T07:44:27.381Z",
+  "joue_le": "2026-09-04T10:52:20.905Z",
   "rapport": "SCHIRM-PORTE-P5.json",
   "aufruf": "--serveur --profil C:\\Users\\wilfr\\JosanV10\\couloirs\\profil-PORTE-P5",
   "base": "http://localhost:4173",
@@ -49,7 +49,7 @@
         },
         {
           "ok": true,
-          "phrase": "[depart(light) @ handy360] aucun texte sous le contraste 4.5:1 — 0 fautif(s) sur fond PLEIN : [] ; 163 texte(s) ecarte(s) faute de fond lisible (degrade ou image)"
+          "phrase": "[depart(light) @ handy360] aucun texte sous le contraste 4.5:1 — 0 fautif(s) sur fond PLEIN : [] ; 164 texte(s) ecarte(s) faute de fond lisible (degrade ou image)"
         },
         {
           "ok": true,
@@ -73,7 +73,7 @@
         },
         {
           "ok": true,
-          "phrase": "[depart(light) @ tablette768] aucun texte sous le contraste 4.5:1 — 0 fautif(s) sur fond PLEIN : [] ; 163 texte(s) ecarte(s) faute de fond lisible (degrade ou image)"
+          "phrase": "[depart(light) @ tablette768] aucun texte sous le contraste 4.5:1 — 0 fautif(s) sur fond PLEIN : [] ; 164 texte(s) ecarte(s) faute de fond lisible (degrade ou image)"
         },
         {
           "ok": true,
@@ -97,7 +97,7 @@
         },
         {
           "ok": true,
-          "phrase": "[depart(light) @ arbeitsplatz1440] aucun texte sous le contraste 4.5:1 — 0 fautif(s) sur fond PLEIN : [] ; 163 texte(s) ecarte(s) faute de fond lisible (degrade ou image)"
+          "phrase": "[depart(light) @ arbeitsplatz1440] aucun texte sous le contraste 4.5:1 — 0 fautif(s) sur fond PLEIN : [] ; 164 texte(s) ecarte(s) faute de fond lisible (degrade ou image)"
         },
         {
           "ok": true,
@@ -125,7 +125,7 @@
         },
         {
           "ok": true,
-          "phrase": "[bascule(dark) @ handy360] aucun texte sous le contraste 4.5:1 — 0 fautif(s) sur fond PLEIN : [] ; 163 texte(s) ecarte(s) faute de fond lisible (degrade ou image)"
+          "phrase": "[bascule(dark) @ handy360] aucun texte sous le contraste 4.5:1 — 0 fautif(s) sur fond PLEIN : [] ; 164 texte(s) ecarte(s) faute de fond lisible (degrade ou image)"
         },
         {
           "ok": true,
@@ -149,7 +149,7 @@
         },
         {
           "ok": true,
-          "phrase": "[bascule(dark) @ tablette768] aucun texte sous le contraste 4.5:1 — 0 fautif(s) sur fond PLEIN : [] ; 163 texte(s) ecarte(s) faute de fond lisible (degrade ou image)"
+          "phrase": "[bascule(dark) @ tablette768] aucun texte sous le contraste 4.5:1 — 0 fautif(s) sur fond PLEIN : [] ; 164 texte(s) ecarte(s) faute de fond lisible (degrade ou image)"
         },
         {
           "ok": true,
@@ -173,7 +173,7 @@
         },
         {
           "ok": true,
-          "phrase": "[bascule(dark) @ arbeitsplatz1440] aucun texte sous le contraste 4.5:1 — 0 fautif(s) sur fond PLEIN : [] ; 163 texte(s) ecarte(s) faute de fond lisible (degrade ou image)"
+          "phrase": "[bascule(dark) @ arbeitsplatz1440] aucun texte sous le contraste 4.5:1 — 0 fautif(s) sur fond PLEIN : [] ; 164 texte(s) ecarte(s) faute de fond lisible (degrade ou image)"
         }
       ],
       "mesures": {
@@ -191,7 +191,7 @@
           "bloque": false,
           "budget_depasse": false,
           "fehler": null,
-          "dauer_ms": 2872
+          "dauer_ms": 2862
         },
         "r01_theme_de_depart": {
           "attribut": "light",
@@ -210,7 +210,7 @@
             {
               "overflowX": "auto",
               "largeur": 306,
-              "contenu": 1138,
+              "contenu": 1294,
               "defile": true
             }
           ],
@@ -234,7 +234,7 @@
           ],
           "contraste_faibles": [],
           "contraste_faibles_nb": 0,
-          "contraste_ecartes_degrade": 163,
+          "contraste_ecartes_degrade": 164,
           "montants_coupes": []
         },
         "r01_depart_tablette768": {
@@ -242,8 +242,8 @@
             {
               "overflowX": "auto",
               "largeur": 698,
-              "contenu": 698,
-              "defile": false
+              "contenu": 841,
+              "defile": true
             }
           ],
           "cadres_nb": 1,
@@ -266,7 +266,7 @@
           ],
           "contraste_faibles": [],
           "contraste_faibles_nb": 0,
-          "contraste_ecartes_degrade": 163,
+          "contraste_ecartes_degrade": 164,
           "montants_coupes": []
         },
         "r01_depart_arbeitsplatz1440": {
@@ -274,8 +274,8 @@
             {
               "overflowX": "auto",
               "largeur": 1110,
-              "contenu": 1110,
-              "defile": false
+              "contenu": 1114,
+              "defile": true
             }
           ],
           "cadres_nb": 1,
@@ -298,7 +298,7 @@
           ],
           "contraste_faibles": [],
           "contraste_faibles_nb": 0,
-          "contraste_ecartes_degrade": 163,
+          "contraste_ecartes_degrade": 164,
           "montants_coupes": []
         },
         "r01_theme_bascule": {
@@ -312,7 +312,7 @@
             {
               "overflowX": "auto",
               "largeur": 306,
-              "contenu": 1138,
+              "contenu": 1294,
               "defile": true
             }
           ],
@@ -336,7 +336,7 @@
           ],
           "contraste_faibles": [],
           "contraste_faibles_nb": 0,
-          "contraste_ecartes_degrade": 163,
+          "contraste_ecartes_degrade": 164,
           "montants_coupes": []
         },
         "r01_bascule_tablette768": {
@@ -344,8 +344,8 @@
             {
               "overflowX": "auto",
               "largeur": 698,
-              "contenu": 698,
-              "defile": false
+              "contenu": 841,
+              "defile": true
             }
           ],
           "cadres_nb": 1,
@@ -368,7 +368,7 @@
           ],
           "contraste_faibles": [],
           "contraste_faibles_nb": 0,
-          "contraste_ecartes_degrade": 163,
+          "contraste_ecartes_degrade": 164,
           "montants_coupes": []
         },
         "r01_bascule_arbeitsplatz1440": {
@@ -376,8 +376,8 @@
             {
               "overflowX": "auto",
               "largeur": 1110,
-              "contenu": 1110,
-              "defile": false
+              "contenu": 1114,
+              "defile": true
             }
           ],
           "cadres_nb": 1,
@@ -400,7 +400,7 @@
           ],
           "contraste_faibles": [],
           "contraste_faibles_nb": 0,
-          "contraste_ecartes_degrade": 163,
+          "contraste_ecartes_degrade": 164,
           "montants_coupes": []
         }
       },
@@ -426,7 +426,7 @@
         },
         {
           "ok": true,
-          "phrase": "l'ecran porte un texte (ni blanc ni squelette) — 6167 caracteres lus"
+          "phrase": "l'ecran porte un texte (ni blanc ni squelette) — 6181 caracteres lus"
         },
         {
           "ok": true,
@@ -450,7 +450,7 @@
         },
         {
           "ok": true,
-          "phrase": "r02-ln @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 187 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "r02-ln @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 188 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -466,7 +466,7 @@
         },
         {
           "ok": true,
-          "phrase": "r02-ln @ handy360 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 187 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "r02-ln @ handy360 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 188 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -480,7 +480,7 @@
           "gewollt": "Leistungsnachweise"
         },
         "r02_corps": {
-          "longueur": 6167,
+          "longueur": 6181,
           "debut": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Ko",
           "tableaux": 0
         },
@@ -509,7 +509,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 0,
-            "ziele_nb": 187,
+            "ziele_nb": 188,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -523,13 +523,13 @@
           "montants_coupes": [],
           "L2_urteil": {
             "zustand": "OUI",
-            "ziele": 187,
+            "ziele": 188,
             "grund": null
           }
         },
         "r02-ln_handy390_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 187,
+          "ziele": 188,
           "grund": null
         },
         "r02-ln_handy360": {
@@ -540,7 +540,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 0,
-            "ziele_nb": 187,
+            "ziele_nb": 188,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -554,13 +554,13 @@
           "montants_coupes": [],
           "L2_urteil": {
             "zustand": "OUI",
-            "ziele": 187,
+            "ziele": 188,
             "grund": null
           }
         },
         "r02-ln_handy360_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 187,
+          "ziele": 188,
           "grund": null
         }
       },
@@ -586,7 +586,7 @@
         },
         {
           "ok": true,
-          "phrase": "l'ecran porte un texte (ni blanc ni squelette) — 3793 caracteres lus"
+          "phrase": "l'ecran porte un texte (ni blanc ni squelette) — 3807 caracteres lus"
         },
         {
           "ok": true,
@@ -610,7 +610,7 @@
         },
         {
           "ok": true,
-          "phrase": "r04-abwesenheiten @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 165 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 1 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "r04-abwesenheiten @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 166 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 1 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -626,7 +626,7 @@
         },
         {
           "ok": true,
-          "phrase": "r04-abwesenheiten @ handy360 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 165 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 1 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "r04-abwesenheiten @ handy360 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 166 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 1 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -645,7 +645,7 @@
         },
         "r04_ablehnen_absent_motif": "aucun bouton « Ablehnen » a l'ecran : aucune demande de liberation OUVERTE dans le sol du jour ; la rubrique exige un dossier ouvert, et une sonde ne seme rien",
         "r04_corps": {
-          "longueur": 3793,
+          "longueur": 3807,
           "debut": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Ko"
         },
         "r04-abwesenheiten_arbeitsplatz1280": {
@@ -673,7 +673,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 1,
-            "ziele_nb": 165,
+            "ziele_nb": 166,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -687,13 +687,13 @@
           "montants_coupes": [],
           "L2_urteil": {
             "zustand": "OUI",
-            "ziele": 165,
+            "ziele": 166,
             "grund": null
           }
         },
         "r04-abwesenheiten_handy390_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 165,
+          "ziele": 166,
           "grund": null
         },
         "r04-abwesenheiten_handy360": {
@@ -704,7 +704,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 1,
-            "ziele_nb": 165,
+            "ziele_nb": 166,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -718,13 +718,13 @@
           "montants_coupes": [],
           "L2_urteil": {
             "zustand": "OUI",
-            "ziele": 165,
+            "ziele": 166,
             "grund": null
           }
         },
         "r04-abwesenheiten_handy360_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 165,
+          "ziele": 166,
           "grund": null
         }
       },
@@ -1060,7 +1060,7 @@
         },
         {
           "ok": true,
-          "phrase": "r07-dokumente @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 195 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "r07-dokumente @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 196 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -1114,7 +1114,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 0,
-            "ziele_nb": 195,
+            "ziele_nb": 196,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -1128,13 +1128,13 @@
           "montants_coupes": [],
           "L2_urteil": {
             "zustand": "OUI",
-            "ziele": 195,
+            "ziele": 196,
             "grund": null
           }
         },
         "r07-dokumente_handy390_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 195,
+          "ziele": 196,
           "grund": null
         },
         "r07_matrice_handy390": {
@@ -1197,7 +1197,7 @@
         },
         {
           "ok": true,
-          "phrase": "r08-wochenplan @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 208 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "r08-wochenplan @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 210 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -1251,7 +1251,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 0,
-            "ziele_nb": 208,
+            "ziele_nb": 210,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -1265,13 +1265,13 @@
           "montants_coupes": [],
           "L2_urteil": {
             "zustand": "OUI",
-            "ziele": 208,
+            "ziele": 210,
             "grund": null
           }
         },
         "r08-wochenplan_handy390_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 208,
+          "ziele": 210,
           "grund": null
         },
         "r08_grille_handy390": {
@@ -1348,7 +1348,7 @@
         },
         {
           "ok": true,
-          "phrase": "r09-unbestaetigt @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 167 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "r09-unbestaetigt @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 168 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -1430,7 +1430,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 0,
-            "ziele_nb": 167,
+            "ziele_nb": 168,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -1444,13 +1444,13 @@
           "montants_coupes": [],
           "L2_urteil": {
             "zustand": "OUI",
-            "ziele": 167,
+            "ziele": 168,
             "grund": null
           }
         },
         "r09-unbestaetigt_handy390_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 167,
+          "ziele": 168,
           "grund": null
         }
       },
@@ -1496,7 +1496,7 @@
         },
         {
           "ok": true,
-          "phrase": "r10-durchfuehrung @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 175 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "r10-durchfuehrung @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 176 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -1542,7 +1542,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 0,
-            "ziele_nb": 175,
+            "ziele_nb": 176,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -1556,13 +1556,13 @@
           "montants_coupes": [],
           "L2_urteil": {
             "zustand": "OUI",
-            "ziele": 175,
+            "ziele": 176,
             "grund": null
           }
         },
         "r10-durchfuehrung_handy390_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 175,
+          "ziele": 176,
           "grund": null
         },
         "r10_feux_arbeitsplatz": {
@@ -1667,7 +1667,7 @@
         },
         {
           "ok": true,
-          "phrase": "r11-material-qr @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 175 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "r11-material-qr @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 176 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -1683,7 +1683,7 @@
         },
         {
           "ok": true,
-          "phrase": "r11-material-qr @ handy360 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 175 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "r11-material-qr @ handy360 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 176 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -1732,7 +1732,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 0,
-            "ziele_nb": 175,
+            "ziele_nb": 176,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -1746,13 +1746,13 @@
           "montants_coupes": [],
           "L2_urteil": {
             "zustand": "OUI",
-            "ziele": 175,
+            "ziele": 176,
             "grund": null
           }
         },
         "r11-material-qr_handy390_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 175,
+          "ziele": 176,
           "grund": null
         },
         "r11-material-qr_handy360": {
@@ -1763,7 +1763,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 0,
-            "ziele_nb": 175,
+            "ziele_nb": 176,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -1777,13 +1777,13 @@
           "montants_coupes": [],
           "L2_urteil": {
             "zustand": "OUI",
-            "ziele": 175,
+            "ziele": 176,
             "grund": null
           }
         },
         "r11-material-qr_handy360_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 175,
+          "ziele": 176,
           "grund": null
         }
       },
@@ -1841,7 +1841,7 @@
         },
         {
           "ok": true,
-          "phrase": "r12-fzzuord @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 548 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "r12-fzzuord @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 559 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -1857,7 +1857,7 @@
         },
         {
           "ok": true,
-          "phrase": "r12-fzzuord @ handy360 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 548 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "r12-fzzuord @ handy360 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 559 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -1978,7 +1978,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 0,
-            "ziele_nb": 548,
+            "ziele_nb": 559,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -1992,13 +1992,13 @@
           "montants_coupes": [],
           "L2_urteil": {
             "zustand": "OUI",
-            "ziele": 548,
+            "ziele": 559,
             "grund": null
           }
         },
         "r12-fzzuord_handy390_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 548,
+          "ziele": 559,
           "grund": null
         },
         "r12-fzzuord_handy360": {
@@ -2009,7 +2009,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 0,
-            "ziele_nb": 548,
+            "ziele_nb": 559,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -2023,13 +2023,13 @@
           "montants_coupes": [],
           "L2_urteil": {
             "zustand": "OUI",
-            "ziele": 548,
+            "ziele": 559,
             "grund": null
           }
         },
         "r12-fzzuord_handy360_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 548,
+          "ziele": 559,
           "grund": null
         },
         "r12_profils_offerts": {
@@ -2083,7 +2083,7 @@
         },
         {
           "ok": true,
-          "phrase": "r13-unterkunft @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 168 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "r13-unterkunft @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 169 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -2099,7 +2099,7 @@
         },
         {
           "ok": true,
-          "phrase": "r13-unterkunft @ handy360 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 168 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "r13-unterkunft @ handy360 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 169 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -2153,7 +2153,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 0,
-            "ziele_nb": 168,
+            "ziele_nb": 169,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -2167,13 +2167,13 @@
           "montants_coupes": [],
           "L2_urteil": {
             "zustand": "OUI",
-            "ziele": 168,
+            "ziele": 169,
             "grund": null
           }
         },
         "r13-unterkunft_handy390_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 168,
+          "ziele": 169,
           "grund": null
         },
         "r13-unterkunft_handy360": {
@@ -2184,7 +2184,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 0,
-            "ziele_nb": 168,
+            "ziele_nb": 169,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -2198,13 +2198,13 @@
           "montants_coupes": [],
           "L2_urteil": {
             "zustand": "OUI",
-            "ziele": 168,
+            "ziele": 169,
             "grund": null
           }
         },
         "r13-unterkunft_handy360_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 168,
+          "ziele": 169,
           "grund": null
         },
         "r13_kpi_handy390": {
@@ -2384,7 +2384,7 @@
         },
         {
           "ok": true,
-          "phrase": "r15-kraftstoff @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 180 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "r15-kraftstoff @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 181 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -2400,7 +2400,7 @@
         },
         {
           "ok": true,
-          "phrase": "r15-kraftstoff @ handy360 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 180 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "r15-kraftstoff @ handy360 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 181 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -2470,7 +2470,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 0,
-            "ziele_nb": 180,
+            "ziele_nb": 181,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -2484,13 +2484,13 @@
           "montants_coupes": [],
           "L2_urteil": {
             "zustand": "OUI",
-            "ziele": 180,
+            "ziele": 181,
             "grund": null
           }
         },
         "r15-kraftstoff_handy390_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 180,
+          "ziele": 181,
           "grund": null
         },
         "r15-kraftstoff_handy360": {
@@ -2501,7 +2501,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 0,
-            "ziele_nb": 180,
+            "ziele_nb": 181,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -2515,13 +2515,13 @@
           "montants_coupes": [],
           "L2_urteil": {
             "zustand": "OUI",
-            "ziele": 180,
+            "ziele": 181,
             "grund": null
           }
         },
         "r15-kraftstoff_handy360_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 180,
+          "ziele": 181,
           "grund": null
         }
       },
@@ -2571,7 +2571,7 @@
         },
         {
           "ok": true,
-          "phrase": "r16-mitteilungen @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 258 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "r16-mitteilungen @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 260 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -2587,7 +2587,7 @@
         },
         {
           "ok": true,
-          "phrase": "r16-mitteilungen @ handy360 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 258 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "r16-mitteilungen @ handy360 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 260 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -2602,7 +2602,7 @@
         },
         "r16_envoi_handy390": {
           "boutons_envoi": [],
-          "boutons_nb": 252,
+          "boutons_nb": 254,
           "champs_saisissables": [
             {
               "tag": "TEXTAREA",
@@ -2611,10 +2611,10 @@
               "readonly": false
             }
           ],
-          "dit_archiviert": false,
+          "dit_archiviert": true,
           "corps": "JOSAN COCKPIT ✕ GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 5 W"
         },
-        "r16_envoi_absent": "aucun bouton d'envoi a l'ecran de depart (252 boutons lus) : la barre d'envoi vit dans un fil OUVERT ; l'ouvrir exige un fil du sol du jour, la sonde n'en seme pas",
+        "r16_envoi_absent": "aucun bouton d'envoi a l'ecran de depart (254 boutons lus) : la barre d'envoi vit dans un fil OUVERT ; l'ouvrir exige un fil du sol du jour, la sonde n'en seme pas",
         "r16-mitteilungen_arbeitsplatz1280": {
           "L1": true,
           "L2": null,
@@ -2640,7 +2640,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 0,
-            "ziele_nb": 258,
+            "ziele_nb": 260,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -2654,13 +2654,13 @@
           "montants_coupes": [],
           "L2_urteil": {
             "zustand": "OUI",
-            "ziele": 258,
+            "ziele": 260,
             "grund": null
           }
         },
         "r16-mitteilungen_handy390_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 258,
+          "ziele": 260,
           "grund": null
         },
         "r16-mitteilungen_handy360": {
@@ -2671,7 +2671,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 0,
-            "ziele_nb": 258,
+            "ziele_nb": 260,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -2685,13 +2685,13 @@
           "montants_coupes": [],
           "L2_urteil": {
             "zustand": "OUI",
-            "ziele": 258,
+            "ziele": 260,
             "grund": null
           }
         },
         "r16-mitteilungen_handy360_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 258,
+          "ziele": 260,
           "grund": null
         }
       },
@@ -3105,7 +3105,7 @@
         },
         {
           "ok": true,
-          "phrase": "r18-antraege @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 207 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "r18-antraege @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 209 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -3121,7 +3121,7 @@
         },
         {
           "ok": true,
-          "phrase": "r18-antraege @ handy360 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 207 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "r18-antraege @ handy360 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 209 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -3453,7 +3453,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 0,
-            "ziele_nb": 207,
+            "ziele_nb": 209,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -3467,13 +3467,13 @@
           "montants_coupes": [],
           "L2_urteil": {
             "zustand": "OUI",
-            "ziele": 207,
+            "ziele": 209,
             "grund": null
           }
         },
         "r18-antraege_handy390_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 207,
+          "ziele": 209,
           "grund": null
         },
         "r18-antraege_handy360": {
@@ -3484,7 +3484,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 0,
-            "ziele_nb": 207,
+            "ziele_nb": 209,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -3498,13 +3498,13 @@
           "montants_coupes": [],
           "L2_urteil": {
             "zustand": "OUI",
-            "ziele": 207,
+            "ziele": 209,
             "grund": null
           }
         },
         "r18-antraege_handy360_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 207,
+          "ziele": 209,
           "grund": null
         }
       },
@@ -3550,7 +3550,7 @@
         },
         {
           "ok": true,
-          "phrase": "r19-rentabilitaet @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 200 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 1 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "r19-rentabilitaet @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 201 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 1 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -3596,7 +3596,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 1,
-            "ziele_nb": 200,
+            "ziele_nb": 201,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -3610,13 +3610,13 @@
           "montants_coupes": [],
           "L2_urteil": {
             "zustand": "OUI",
-            "ziele": 200,
+            "ziele": 201,
             "grund": null
           }
         },
         "r19-rentabilitaet_handy390_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 200,
+          "ziele": 201,
           "grund": null
         },
         "r19_argent_arbeitsplatz1280": {
@@ -3712,7 +3712,7 @@
         },
         {
           "ok": true,
-          "phrase": "r20-notation @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 184 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "r20-notation @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 185 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -3756,7 +3756,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 0,
-            "ziele_nb": 184,
+            "ziele_nb": 185,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -3770,13 +3770,13 @@
           "montants_coupes": [],
           "L2_urteil": {
             "zustand": "OUI",
-            "ziele": 184,
+            "ziele": 185,
             "grund": null
           }
         },
         "r20-notation_handy390_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 184,
+          "ziele": 185,
           "grund": null
         }
       },
@@ -3830,7 +3830,7 @@
         },
         {
           "ok": true,
-          "phrase": "r21-postfach @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 176 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "r21-postfach @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 177 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -3846,7 +3846,7 @@
         },
         {
           "ok": true,
-          "phrase": "r21-postfach @ handy360 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 176 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "r21-postfach @ handy360 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 177 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -3934,7 +3934,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 0,
-            "ziele_nb": 176,
+            "ziele_nb": 177,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -3948,13 +3948,13 @@
           "montants_coupes": [],
           "L2_urteil": {
             "zustand": "OUI",
-            "ziele": 176,
+            "ziele": 177,
             "grund": null
           }
         },
         "r21-postfach_handy390_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 176,
+          "ziele": 177,
           "grund": null
         },
         "r21-postfach_handy360": {
@@ -3965,7 +3965,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 0,
-            "ziele_nb": 176,
+            "ziele_nb": 177,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -3979,13 +3979,13 @@
           "montants_coupes": [],
           "L2_urteil": {
             "zustand": "OUI",
-            "ziele": 176,
+            "ziele": 177,
             "grund": null
           }
         },
         "r21-postfach_handy360_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 176,
+          "ziele": 177,
           "grund": null
         }
       },
@@ -4031,7 +4031,7 @@
         },
         {
           "ok": true,
-          "phrase": "r22-datencenter @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 267 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "r22-datencenter @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 268 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -4047,7 +4047,7 @@
         },
         {
           "ok": true,
-          "phrase": "r22-datencenter @ handy360 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 267 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "r22-datencenter @ handy360 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 268 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -4085,7 +4085,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 0,
-            "ziele_nb": 267,
+            "ziele_nb": 268,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -4099,13 +4099,13 @@
           "montants_coupes": [],
           "L2_urteil": {
             "zustand": "OUI",
-            "ziele": 267,
+            "ziele": 268,
             "grund": null
           }
         },
         "r22-datencenter_handy390_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 267,
+          "ziele": 268,
           "grund": null
         },
         "r22-datencenter_handy360": {
@@ -4116,7 +4116,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 0,
-            "ziele_nb": 267,
+            "ziele_nb": 268,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -4130,13 +4130,13 @@
           "montants_coupes": [],
           "L2_urteil": {
             "zustand": "OUI",
-            "ziele": 267,
+            "ziele": 268,
             "grund": null
           }
         },
         "r22-datencenter_handy360_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 267,
+          "ziele": 268,
           "grund": null
         },
         "r22_pruefung": {
@@ -4622,7 +4622,7 @@
         },
         {
           "ok": true,
-          "phrase": "r26-systemhealth @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 177 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "r26-systemhealth @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 178 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -4722,7 +4722,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 0,
-            "ziele_nb": 177,
+            "ziele_nb": 178,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -4736,13 +4736,13 @@
           "montants_coupes": [],
           "L2_urteil": {
             "zustand": "OUI",
-            "ziele": 177,
+            "ziele": 178,
             "grund": null
           }
         },
         "r26-systemhealth_handy390_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 177,
+          "ziele": 178,
           "grund": null
         }
       },
@@ -4840,8 +4840,8 @@
         }
       ],
       "mesures": {
-        "navigation_ms": 290,
-        "rendu_du_formulaire_ms": 135,
+        "navigation_ms": 264,
+        "rendu_du_formulaire_ms": 95,
         "anmeldeschirm_handy": {
           "L1": true,
           "L2": {
@@ -5028,9 +5028,9 @@
         }
       ],
       "mesures": {
-        "navigation_ms": 277,
+        "navigation_ms": 251,
         "navigation_plafond_franchi_ms": null,
-        "rendu_du_formulaire_ms": 113,
+        "rendu_du_formulaire_ms": 102,
         "formulaires": 1,
         "colle_mail_signes": 24,
         "colle_pw_signes": 14,
@@ -5163,9 +5163,9 @@
         }
       ],
       "mesures": {
-        "navigation_ms": 283,
+        "navigation_ms": 267,
         "navigation_plafond_franchi_ms": null,
-        "rendu_du_choix_ms": 123,
+        "rendu_du_choix_ms": 118,
         "select_vise": "select.jg-lang",
         "options_langue": [
           "Deutsch",
@@ -5175,11 +5175,11 @@
           "Polski",
           "Română"
         ],
-        "langue_Français_ms": 8,
+        "langue_Français_ms": 11,
         "langue_Français_plafond_franchi": false,
-        "langue_Türkçe_ms": 44,
+        "langue_Türkçe_ms": 10,
         "langue_Türkçe_plafond_franchi": false,
-        "langue_Română_ms": 56,
+        "langue_Română_ms": 85,
         "langue_Română_plafond_franchi": false,
         "longueurs": {
           "de": 262,
@@ -5196,7 +5196,7 @@
           "exemples_tr": [],
           "exemples_ro": []
         },
-        "langue_Deutsch_ms": 7,
+        "langue_Deutsch_ms": 5,
         "langue_Deutsch_plafond_franchi": false,
         "veille_echantillons": 3,
         "veille_langues_max": 6,
@@ -5385,7 +5385,7 @@
               "sous44_roh": 0
             },
             ".linkbtn": {
-              "vus": 4,
+              "vus": 5,
               "sous44": [],
               "sous44_roh": 0
             },
@@ -6272,7 +6272,7 @@
           "familles_sous44": 0,
           "familles_sous44_roh": 0,
           "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)",
-          "balayage_roh_nb": 1955,
+          "balayage_roh_nb": 1997,
           "balayage_nb": 1715,
           "balayage": [
             {
@@ -7240,7 +7240,7 @@
           "bloque": false,
           "budget_depasse": false,
           "fehler": null,
-          "dauer_ms": 2148
+          "dauer_ms": 2135
         },
         "case_abgerechnet_avant_clic": {
           "ligne_trouvee": true,
@@ -7308,7 +7308,7 @@
           "bloque": false,
           "budget_depasse": false,
           "fehler": null,
-          "dauer_ms": 2140
+          "dauer_ms": 2138
         },
         "case_abgerechnet_avant_deblocage": {
           "ligne_trouvee": true,
@@ -7545,7 +7545,7 @@
             "bloque": false,
             "budget_depasse": false,
             "fehler": null,
-            "dauer_ms": 2144
+            "dauer_ms": 2157
           }
         },
         "population_mois_courant": {
@@ -7827,7 +7827,7 @@
         },
         {
           "ok": true,
-          "phrase": "Wortlaut 63 : le Lohn-Monat porte AUSSI le chip « Abw. bez. » (les statuts remontent, pas seulement au Nachweis) — lu {\"existe\":true,\"abwBez\":\"ABW. BEZ. 240,00 €\",\"zeile\":\"P-R01-VOLLZEITAUSFALL BEZ. 15:00🤒 2 KRANKABW. BEZ. 240,00 €\\t3\\t22:30\\t337,50 €\\t24,61 €\\t602,11 €\\t–\\t602,11 €\\t▾\"}"
+          "phrase": "Wortlaut 63 : le Lohn-Monat porte AUSSI le chip « Abw. bez. » (les statuts remontent, pas seulement au Nachweis) — lu {\"existe\":true,\"abwBez\":\"ABW. BEZ. 240,00 €\",\"zeile\":\"P-R01-VOLLZEITAUSFALL BEZ. 15:00🤒 2 KRANKABW. BEZ. 240,00 €\\t3\\t22:30\\t337,50 €\\t24,61 €\\t602,11 €\\t–\\t602,11 €\\t💶 Lohn freigeben ▾\"}"
         }
       ],
       "mesures": {
@@ -7952,12 +7952,12 @@
           "bloque": false,
           "budget_depasse": false,
           "fehler": null,
-          "dauer_ms": 2867
+          "dauer_ms": 2875
         },
         "lohnmonat_abw_bez_vollzeit": {
           "existe": true,
           "abwBez": "ABW. BEZ. 240,00 €",
-          "zeile": "P-R01-VOLLZEITAUSFALL BEZ. 15:00🤒 2 KRANKABW. BEZ. 240,00 €\t3\t22:30\t337,50 €\t24,61 €\t602,11 €\t–\t602,11 €\t▾"
+          "zeile": "P-R01-VOLLZEITAUSFALL BEZ. 15:00🤒 2 KRANKABW. BEZ. 240,00 €\t3\t22:30\t337,50 €\t24,61 €\t602,11 €\t–\t602,11 €\t💶 Lohn freigeben ▾"
         }
       },
       "console_erreurs": [],
@@ -9239,7 +9239,7 @@
         },
         {
           "ok": true,
-          "phrase": "lohn-monat-module @ handy — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 196 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "lohn-monat-module @ handy — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 206 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -9319,7 +9319,7 @@
         },
         {
           "ok": true,
-          "phrase": "lohn-nachweis-p-r01-vollzeit @ handy — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 177 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "lohn-nachweis-p-r01-vollzeit @ handy — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 178 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -9393,7 +9393,7 @@
           "bloque": false,
           "budget_depasse": false,
           "fehler": null,
-          "dauer_ms": 2870
+          "dauer_ms": 2866
         },
         "lohn-monat-module_handy": {
           "L1": true,
@@ -9403,7 +9403,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 0,
-            "ziele_nb": 196,
+            "ziele_nb": 206,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -9417,7 +9417,7 @@
         },
         "lohn-monat-module_handy_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 196,
+          "ziele": 206,
           "grund": null
         },
         "lohn-monat-module_tablette": {
@@ -9477,7 +9477,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 0,
-            "ziele_nb": 177,
+            "ziele_nb": 178,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -9491,7 +9491,7 @@
         },
         "lohn-nachweis-p-r01-vollzeit_handy_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 177,
+          "ziele": 178,
           "grund": null
         },
         "lohn-nachweis-p-r01-vollzeit_tablette": {
@@ -9565,7 +9565,7 @@
         },
         {
           "ok": true,
-          "phrase": "la ligne du Lohn-Monat module porte ses 9 colonnes (Mitarbeiter…Auszahlung, toggle) — lu [\"T4-MA-STORNO\",\"1\",\"4:00\",\"88,00 €\",\"–\",\"88,00 €\",\"−6,98 €\",\"81,02 €\",\"▾\"]"
+          "phrase": "la ligne du Lohn-Monat module porte ses 9 colonnes (Mitarbeiter…Auszahlung, toggle) — lu [\"T4-MA-STORNO\",\"1\",\"4:00\",\"88,00 €\",\"–\",\"88,00 €\",\"−6,98 €\",\"81,02 €\",\"💶 Lohn freigeben ▾\"]"
         },
         {
           "ok": true,
@@ -9690,7 +9690,7 @@
           "bloque": false,
           "budget_depasse": false,
           "fehler": null,
-          "dauer_ms": 2926
+          "dauer_ms": 2868
         },
         "lohn_monat_module_ligne_t4ma_storno": {
           "mois": "August 2026",
@@ -9703,7 +9703,7 @@
             "88,00 €",
             "−6,98 €",
             "81,02 €",
-            "▾"
+            "💶 Lohn freigeben ▾"
           ]
         },
         "mois_de_l_etalon_legacy": {
@@ -9719,7 +9719,7 @@
           "bloque": false,
           "budget_depasse": false,
           "fehler": null,
-          "dauer_ms": 2146
+          "dauer_ms": 2148
         },
         "lohn_grundlage_legacy_ligne_t4ma_storno": {
           "mois": "August 2026",
@@ -9774,7 +9774,7 @@
           "bloque": false,
           "budget_depasse": false,
           "fehler": null,
-          "dauer_ms": 2859
+          "dauer_ms": 2866
         },
         "toast_csv_module": {
           "texte": "Lohn-CSV exportiert",
@@ -9795,7 +9795,7 @@
             "621,29 €",
             "–",
             "621,29 €",
-            "▾"
+            "💶 Lohn freigeben ▾"
           ]
         },
         "t14ma_b_identite": {
@@ -11010,7 +11010,7 @@
           "bloque": false,
           "budget_depasse": false,
           "fehler": null,
-          "dauer_ms": 2154
+          "dauer_ms": 2150
         },
         "lohnmonat_bandeau_avant": null,
         "klaerung_kandidaten": {
@@ -11112,7 +11112,7 @@
         },
         {
           "ok": true,
-          "phrase": "l'export DATEV du Büro se déclenche sans erreur (fichier produit, ou motif « aucune heure validée » — jamais une exception) — lu {\"texte\":\"DATEV-Export Büro erzeugt · 1\",\"type\":\"toast ok\"}"
+          "phrase": "l'export DATEV du Büro se déclenche sans erreur (fichier produit, ou motif « aucune heure validée » — jamais une exception) — lu {\"texte\":\"Keine validierten Bürostunden in diesem Monat\",\"type\":\"toast warn\"}"
         },
         {
           "ok": true,
@@ -11186,7 +11186,7 @@
           "bloque": false,
           "budget_depasse": false,
           "fehler": null,
-          "dauer_ms": 2145
+          "dauer_ms": 2148
         },
         "abschluss_mois_courant": {
           "mois": "September 2026",
@@ -11241,8 +11241,8 @@
           "ℹ Stunden gerundet angezeigt — der Lohn rechnet mit der exakten Dauer."
         ],
         "toast_datev_buero": {
-          "texte": "DATEV-Export Büro erzeugt · 1",
-          "type": "toast ok"
+          "texte": "Keine validierten Bürostunden in diesem Monat",
+          "type": "toast warn"
         },
         "legacy_alignement_mois": {
           "cible": "Februar 2027",
@@ -11255,7 +11255,7 @@
           "bloque": false,
           "budget_depasse": false,
           "fehler": null,
-          "dauer_ms": 0
+          "dauer_ms": 1
         },
         "legacy_recap_courant": {
           "titre": "LOHN-GRUNDLAGE FEBRUAR 2027 — ALLE MITARBEITER",
@@ -11572,16 +11572,16 @@
         }
       ],
       "mesures": {
-        "navigation_ms": 290,
+        "navigation_ms": 291,
         "navigation_plafond_franchi_ms": null,
-        "rendu_du_formulaire_ms": 177,
+        "rendu_du_formulaire_ms": 118,
         "chemin_servi": "/lohn",
         "montants_a_l_ecran": 0,
         "veille_echantillons": 2,
         "veille_borne_atteinte": false,
         "veille_fehler": null,
         "veille_montants_max": 0,
-        "bundle": "index-CTO93MOZ.js",
+        "bundle": "index-CWZ7_PyG.js",
         "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
         "bundle_motif": null,
         "cles_de_l_argent_interrogees": 9,
@@ -11735,7 +11735,7 @@
           "bloque": false,
           "budget_depasse": false,
           "fehler": null,
-          "dauer_ms": 5774
+          "dauer_ms": 5737
         },
         "a7_recap_avant_coupure": [
           "Summe",
@@ -11816,7 +11816,7 @@
               "fenetre": "coupure-ecriture",
               "quoi": "donnee",
               "typ": "fetch",
-              "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?key=eq.state%3Alohnsaetze&version=eq.832&select=version",
+              "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?key=eq.state%3Alohnsaetze&version=eq.878&select=version",
               "grund": "net::ERR_INTERNET_DISCONNECTED"
             }
           ]
@@ -11834,7 +11834,7 @@
           "warum": "A7 coupe elle-même le réseau : ces lignes SONT la preuve du bord. Leur NOMBRE ne dit rien du code — il dit si le filet de sécurité de 15 s (App.jsx, refresh de tout l'état partagé) est tombé dans une fenêtre hors ligne. Le garde-fou est l'assertion « aucune requête ne tombe hors des fenêtres ouvertes », pas ce compte"
         },
         {
-          "zeile": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?key=eq.state%3Alohnsaetze&version=eq.832&select=version",
+          "zeile": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?key=eq.state%3Alohnsaetze&version=eq.878&select=version",
           "warum": "A7 coupe elle-même le réseau : ces lignes SONT la preuve du bord. Leur NOMBRE ne dit rien du code — il dit si le filet de sécurité de 15 s (App.jsx, refresh de tout l'état partagé) est tombé dans une fenêtre hors ligne. Le garde-fou est l'assertion « aucune requête ne tombe hors des fenêtres ouvertes », pas ce compte"
         }
       ]
@@ -11882,7 +11882,7 @@
         },
         {
           "ok": true,
-          "phrase": "chaque recalcul de mois reste sous 5 s — le plus lent: 338 ms"
+          "phrase": "chaque recalcul de mois reste sous 5 s — le plus lent: 335 ms"
         },
         {
           "ok": true,
@@ -11906,11 +11906,11 @@
         },
         {
           "ok": true,
-          "phrase": "l'export CSV du mois courant (population réelle) se déclenche sans erreur, en 414 ms — lu {\"texte\":\"Lohn-CSV exportiert\",\"type\":\"toast ok\"}"
+          "phrase": "l'export CSV du mois courant (population réelle) se déclenche sans erreur, en 387 ms — lu {\"texte\":\"Lohn-CSV exportiert\",\"type\":\"toast ok\"}"
         },
         {
           "ok": true,
-          "phrase": "l'export DATEV du mois courant se déclenche sans erreur, en 216 ms — lu {\"texte\":\"DATEV-Export erstellt\",\"type\":\"toast ok\"}"
+          "phrase": "l'export DATEV du mois courant se déclenche sans erreur, en 601 ms — lu {\"texte\":\"DATEV-Export erstellt\",\"type\":\"toast ok\"}"
         },
         {
           "ok": true,
@@ -12000,7 +12000,7 @@
             ],
             "casse": false,
             "keinEintrag": false,
-            "temps_ms": 331,
+            "temps_ms": 326,
             "sens": "prev"
           },
           {
@@ -12023,7 +12023,7 @@
             ],
             "casse": false,
             "keinEintrag": false,
-            "temps_ms": 332,
+            "temps_ms": 335,
             "sens": "prev"
           },
           {
@@ -12036,7 +12036,7 @@
             "sumTds": null,
             "casse": false,
             "keinEintrag": true,
-            "temps_ms": 334,
+            "temps_ms": 332,
             "sens": "prev"
           },
           {
@@ -12059,7 +12059,7 @@
             ],
             "casse": false,
             "keinEintrag": false,
-            "temps_ms": 329,
+            "temps_ms": 334,
             "sens": "prev"
           },
           {
@@ -12072,7 +12072,7 @@
             "sumTds": null,
             "casse": false,
             "keinEintrag": true,
-            "temps_ms": 338,
+            "temps_ms": 335,
             "sens": "next"
           },
           {
@@ -12095,7 +12095,7 @@
             ],
             "casse": false,
             "keinEintrag": false,
-            "temps_ms": 331,
+            "temps_ms": 329,
             "sens": "next"
           },
           {
@@ -12118,7 +12118,7 @@
             ],
             "casse": false,
             "keinEintrag": false,
-            "temps_ms": 332,
+            "temps_ms": 316,
             "sens": "next"
           },
           {
@@ -12141,12 +12141,12 @@
             ],
             "casse": false,
             "keinEintrag": false,
-            "temps_ms": 320,
+            "temps_ms": 318,
             "sens": "next"
           }
         ],
         "pas_instables": [],
-        "recalcul_max_ms": 338,
+        "recalcul_max_ms": 335,
         "mois_casses": [],
         "mois_incoherents": [],
         "population_max_mesuree": 9,
@@ -12170,7 +12170,7 @@
           "bloque": false,
           "budget_depasse": false,
           "fehler": null,
-          "dauer_ms": 2144
+          "dauer_ms": 2139
         },
         "mois_de_l_export": {
           "monat": "September 2026",
@@ -12185,7 +12185,7 @@
         },
         "export_csv": {
           "declenche": true,
-          "ms": 414,
+          "ms": 387,
           "toast": {
             "texte": "Lohn-CSV exportiert",
             "type": "toast ok"
@@ -12194,7 +12194,7 @@
         },
         "export_datev": {
           "declenche": true,
-          "ms": 216,
+          "ms": 601,
           "toast": {
             "texte": "DATEV-Export erstellt",
             "type": "toast ok"
@@ -12361,7 +12361,7 @@
         },
         {
           "ok": true,
-          "phrase": "n°428 — le geste REFAIT depuis la page encore périmée est REFUSÉ et DIT (onglet A, toasts vus: 2)"
+          "phrase": "n°428 — le geste REFAIT depuis la page encore périmée est REFUSÉ et DIT (onglet B, toasts vus: 2)"
         },
         {
           "ok": true,
@@ -12369,35 +12369,35 @@
         },
         {
           "ok": true,
-          "phrase": "P-R01-GERING36 vaut sa cible ou sa valeur d'avant, jamais autre chose (lu: 18, cible: 19, avant: 18)"
+          "phrase": "P-R01-GERING36 vaut sa cible ou sa valeur d'avant, jamais autre chose (lu: 19, cible: 19, avant: 18)"
         },
         {
           "ok": true,
-          "phrase": "P-R01-TZ80-OHNE-Z vaut sa cible ou sa valeur d'avant, jamais autre chose (lu: 18, cible: 18, avant: 17)"
+          "phrase": "P-R01-TZ80-OHNE-Z vaut sa cible ou sa valeur d'avant, jamais autre chose (lu: 17, cible: 18, avant: 17)"
         },
         {
           "ok": true,
-          "phrase": "PAGE A n'annonce PAS une collision quand SON écriture a en réalité tenu (aTenu=false, collisionA=true)"
+          "phrase": "PAGE A n'annonce PAS une collision quand SON écriture a en réalité tenu (aTenu=true, collisionA=false)"
         },
         {
           "ok": true,
-          "phrase": "si l'écriture de A a été refusée (valeur restée à 18), la collision est ANNONCÉE à l'écran, jamais silencieuse — collisionA=true"
+          "phrase": "si l'écriture de A a été refusée (valeur restée à 18), la collision est ANNONCÉE à l'écran, jamais silencieuse — collisionA=false"
         },
         {
           "ok": true,
-          "phrase": "PAGE B n'annonce PAS une collision quand SON écriture a en réalité tenu (aTenu=true, collisionB=false)"
+          "phrase": "PAGE B n'annonce PAS une collision quand SON écriture a en réalité tenu (aTenu=false, collisionB=true)"
         },
         {
           "ok": true,
-          "phrase": "si l'écriture de B a été refusée (valeur restée à 17), la collision est ANNONCÉE à l'écran, jamais silencieuse — collisionB=false"
+          "phrase": "si l'écriture de B a été refusée (valeur restée à 17), la collision est ANNONCÉE à l'écran, jamais silencieuse — collisionB=true"
         },
         {
           "ok": true,
-          "phrase": "n°428 — le geste refait depuis l'écran périmé n'est PAS passé (P-R01-GERING36 lu: 18, refusé: 20)"
+          "phrase": "n°428 — le geste refait depuis l'écran périmé n'est PAS passé (P-R01-TZ80-OHNE-Z lu: 17, refusé: 19)"
         },
         {
           "ok": true,
-          "phrase": "n°428 — le réglage que l'AUTRE session avait enregistré tient (P-R01-TZ80-OHNE-Z lu: 18, enregistré: 18)"
+          "phrase": "n°428 — le réglage que l'AUTRE session avait enregistré tient (P-R01-GERING36 lu: 19, enregistré: 19)"
         },
         {
           "ok": true,
@@ -12423,7 +12423,8 @@
           "soll": "17",
           "glissement": false
         },
-        "transversal_toasts_A": [
+        "transversal_toasts_A": [],
+        "transversal_toasts_B": [
           {
             "texte": "Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert.",
             "type": "toast err"
@@ -12433,18 +12434,17 @@
             "type": "toast err"
           }
         ],
-        "transversal_toasts_B": [],
         "transversal_collision": {
-          "A": true,
-          "B": false
+          "A": false,
+          "B": true
         },
         "transversal_manche2": {
           "jouee": true,
-          "onglet": "A",
+          "onglet": "B",
           "ecran_net": true,
-          "champ_de_l_autre_avant": "17",
+          "champ_de_l_autre_avant": "18",
           "encore_perime": true,
-          "cible2": "20"
+          "cible2": "19"
         },
         "transversal_toasts_manche2": [
           {
@@ -12457,8 +12457,8 @@
           }
         ],
         "transversal_sektion_titel_verif": "STUNDENLÖHNE (BRUTTO €/H) — JE MITARBEITER & FUNKTION",
-        "transversal_apres_A": "18",
-        "transversal_apres_B": "18",
+        "transversal_apres_A": "19",
+        "transversal_apres_B": "17",
         "transversal_sektion_titel_sol": "STUNDENLÖHNE (BRUTTO €/H) — JE MITARBEITER & FUNKTION",
         "transversal_A_grundlohn_sol_rendu": {
           "ma": "P-R01-GERING36",
@@ -12501,15 +12501,15 @@
         },
         {
           "ok": true,
-          "phrase": "une entrée « grundlohn geaendert » existe pour P-R01-TZ80-OHNE-Z — lu: [{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"04.09.2026, 10:00\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"04.09.2026, 09:24\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"04.09.2026, 09:23\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"04.09.2026, 08:25\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"04.09.2026, 08:25\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"04.09.2026, 06:49\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"04.09.2026, 06:49\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"04.09.2026, 05:52\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"04.09.2026, 05:52\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"04.09.2026, 01:54\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"04.09.2026, 01:54\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"04.09.2026, 00:55\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"04.09.2026, 00:55\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"03.09.2026, 23:19\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"03.09.2026, 23:19\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"03.09.2026, 21:54\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"03.09.2026, 21:54\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"03.09.2026, 20:25\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"03.09.2026, 20:25\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\\n18 → 17\",\"zeit\":\"03.09.2026, 18:17\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\\n17 → 18\",\"zeit\":\"03.09.2026, 18:17\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"03.09.2026, 00:35\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"03.09.2026, 00:34\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\\n18 → 17\",\"zeit\":\"03.09.2026, 00:12\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\\n17 → 18\",\"zeit\":\"03.09.2026, 00:11\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"02.09.2026, 23:47\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"02.09.2026, 23:47\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"02.09.2026, 23:25\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"02.09.2026, 23:25\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"02.09.2026, 23:02\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"02.09.2026, 23:02\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"02.09.2026, 22:40\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"02.09.2026, 22:40\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"02.09.2026, 22:18\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"02.09.2026, 22:18\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"02.09.2026, 21:55\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"02.09.2026, 21:55\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"02.09.2026, 21:03\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"02.09.2026, 21:03\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"02.09.2026, 20:56\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"02.09.2026, 20:56\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"02.09.2026, 20:01\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"02.09.2026, 20:00\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"}]"
+          "phrase": "une entrée « grundlohn geaendert » existe pour P-R01-TZ80-OHNE-Z — lu: [{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"04.09.2026, 10:33\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"04.09.2026, 10:33\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"04.09.2026, 10:00\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"04.09.2026, 10:00\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"04.09.2026, 09:24\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"04.09.2026, 09:23\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"04.09.2026, 08:25\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"04.09.2026, 08:25\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"04.09.2026, 06:49\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"04.09.2026, 06:49\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"04.09.2026, 05:52\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"04.09.2026, 05:52\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"04.09.2026, 01:54\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"04.09.2026, 01:54\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"04.09.2026, 00:55\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"04.09.2026, 00:55\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"03.09.2026, 23:19\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"03.09.2026, 23:19\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"03.09.2026, 21:54\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"03.09.2026, 21:54\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"03.09.2026, 20:25\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"03.09.2026, 20:25\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\\n18 → 17\",\"zeit\":\"03.09.2026, 18:17\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\\n17 → 18\",\"zeit\":\"03.09.2026, 18:17\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"03.09.2026, 00:35\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"03.09.2026, 00:34\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\\n18 → 17\",\"zeit\":\"03.09.2026, 00:12\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\\n17 → 18\",\"zeit\":\"03.09.2026, 00:11\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"02.09.2026, 23:47\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"02.09.2026, 23:47\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"02.09.2026, 23:25\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"02.09.2026, 23:25\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"02.09.2026, 23:02\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"02.09.2026, 23:02\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"02.09.2026, 22:40\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"02.09.2026, 22:40\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"02.09.2026, 22:18\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"02.09.2026, 22:18\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"02.09.2026, 21:55\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"02.09.2026, 21:55\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"}]"
         },
         {
           "ok": true,
-          "phrase": "l'entrée porte l'ANCIEN (17) ET le NOUVEAU (18) — lu: \"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\""
+          "phrase": "l'entrée porte l'ANCIEN (17) ET le NOUVEAU (18) — lu: \"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\""
         },
         {
           "ok": true,
-          "phrase": "l'entrée nomme un ACTEUR réel, pas « System » — lu: \"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\""
+          "phrase": "l'entrée nomme un ACTEUR réel, pas « System » — lu: \"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\""
         },
         {
           "ok": true,
@@ -12517,7 +12517,7 @@
         },
         {
           "ok": true,
-          "phrase": "le SOL RENDU laisse SA PROPRE trace (2e entrée « grundlohn geaendert ») — lu: 44 entrée(s)"
+          "phrase": "le SOL RENDU laisse SA PROPRE trace (2e entrée « grundlohn geaendert ») — lu: 42 entrée(s)"
         },
         {
           "ok": true,
@@ -12537,7 +12537,7 @@
         },
         {
           "ok": true,
-          "phrase": "n°378 : le clic sur CSV laisse une entrée Verlauf « export csv » dans le domaine « lohn » (150 entrées lues) — échantillon: [{\"aktion\":\"Export: csv\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\",\"zeit\":\"04.09.2026, 10:00\",\"bezug\":\"modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"04.09.2026, 10:00\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"04.09.2026, 10:00\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"}]"
+          "phrase": "n°378 : le clic sur CSV laisse une entrée Verlauf « export csv » dans le domaine « lohn » (150 entrées lues) — échantillon: [{\"aktion\":\"Export: csv\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\",\"zeit\":\"04.09.2026, 13:08\",\"bezug\":\"modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n18 → 17\",\"zeit\":\"04.09.2026, 13:07\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\n17 → 18\",\"zeit\":\"04.09.2026, 13:07\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"}]"
         },
         {
           "ok": true,
@@ -12545,7 +12545,7 @@
         },
         {
           "ok": true,
-          "phrase": "l'entrée d'export porte QUAND — lu: \"04.09.2026, 10:00\""
+          "phrase": "l'entrée d'export porte QUAND — lu: \"04.09.2026, 13:08\""
         },
         {
           "ok": true,
@@ -12570,6 +12570,24 @@
         "a13_verlauf_apres_edition": [
           {
             "aktion": "Grundlohn geändert",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "zeit": "04.09.2026, 10:33",
+            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
+          },
+          {
+            "aktion": "Grundlohn geändert",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "zeit": "04.09.2026, 10:33",
+            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
+          },
+          {
+            "aktion": "Grundlohn geändert",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "zeit": "04.09.2026, 10:00",
+            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
+          },
+          {
+            "aktion": "Grundlohn geändert",
             "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
             "zeit": "04.09.2026, 10:00",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
@@ -12788,42 +12806,6 @@
             "aktion": "Grundlohn geändert",
             "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
             "zeit": "02.09.2026, 21:55",
-            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
-          },
-          {
-            "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
-            "zeit": "02.09.2026, 21:03",
-            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
-          },
-          {
-            "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
-            "zeit": "02.09.2026, 21:03",
-            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
-          },
-          {
-            "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
-            "zeit": "02.09.2026, 20:56",
-            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
-          },
-          {
-            "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
-            "zeit": "02.09.2026, 20:56",
-            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
-          },
-          {
-            "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
-            "zeit": "02.09.2026, 20:01",
-            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
-          },
-          {
-            "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
-            "zeit": "02.09.2026, 20:00",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           }
         ],
@@ -12837,6 +12819,30 @@
           {
             "aktion": "Grundlohn geändert",
             "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "zeit": "04.09.2026, 13:07",
+            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
+          },
+          {
+            "aktion": "Grundlohn geändert",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "zeit": "04.09.2026, 13:07",
+            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
+          },
+          {
+            "aktion": "Grundlohn geändert",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "zeit": "04.09.2026, 10:33",
+            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
+          },
+          {
+            "aktion": "Grundlohn geändert",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "zeit": "04.09.2026, 10:33",
+            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
+          },
+          {
+            "aktion": "Grundlohn geändert",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
             "zeit": "04.09.2026, 10:00",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
@@ -13060,42 +13066,6 @@
             "aktion": "Grundlohn geändert",
             "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
             "zeit": "02.09.2026, 21:55",
-            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
-          },
-          {
-            "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
-            "zeit": "02.09.2026, 21:03",
-            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
-          },
-          {
-            "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
-            "zeit": "02.09.2026, 21:03",
-            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
-          },
-          {
-            "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
-            "zeit": "02.09.2026, 20:56",
-            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
-          },
-          {
-            "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
-            "zeit": "02.09.2026, 20:56",
-            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
-          },
-          {
-            "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
-            "zeit": "02.09.2026, 20:01",
-            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
-          },
-          {
-            "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
-            "zeit": "02.09.2026, 20:00",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           }
         ],
@@ -13112,9 +13082,237 @@
           "bloque": false,
           "budget_depasse": false,
           "fehler": null,
-          "dauer_ms": 2153
+          "dauer_ms": 2149
         },
         "a13_verlauf_domaine_lohn_apres_export": [
+          {
+            "aktion": "Export: csv",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "zeit": "04.09.2026, 13:08",
+            "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
+          },
+          {
+            "aktion": "Grundlohn geändert",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "zeit": "04.09.2026, 13:07",
+            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
+          },
+          {
+            "aktion": "Grundlohn geändert",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "zeit": "04.09.2026, 13:07",
+            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
+          },
+          {
+            "aktion": "Export: csv",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "zeit": "04.09.2026, 13:06",
+            "bezug": "modul: Lohn-Monat · monat: 2027-02 · datei: Josan_Lohn_2027-02.csv · mitarbeiter: 1"
+          },
+          {
+            "aktion": "Export: csv",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "zeit": "04.09.2026, 13:06",
+            "bezug": "modul: Lohn-Monat · monat: 2027-02 · datei: Josan_Lohn_2027-02.csv · mitarbeiter: 1"
+          },
+          {
+            "aktion": "Export: csv",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "zeit": "04.09.2026, 13:06",
+            "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
+          },
+          {
+            "aktion": "Export: csv",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "zeit": "04.09.2026, 13:06",
+            "bezug": "modul: Lohn-Monat · monat: 2027-02 · datei: Josan_Lohn_2027-02.csv · mitarbeiter: 1"
+          },
+          {
+            "aktion": "Export: datev",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "zeit": "04.09.2026, 13:04",
+            "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0"
+          },
+          {
+            "aktion": "Export: csv",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "zeit": "04.09.2026, 13:04",
+            "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
+          },
+          {
+            "aktion": "Zuschlagsregel gelöscht",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n10% nacht · Lohnart 8104 → —",
+            "zeit": "04.09.2026, 13:04",
+            "bezug": "regel: P-R01-INTEGRITE-EXPORT-TEST"
+          },
+          {
+            "aktion": "Export: csv",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "zeit": "04.09.2026, 13:04",
+            "bezug": "modul: Lohn-Monat · monat: 2027-02 · datei: Josan_Lohn_2027-02.csv · mitarbeiter: 1"
+          },
+          {
+            "aktion": "Zuschlagsregel hinzugefügt",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
+            "zeit": "04.09.2026, 13:04",
+            "bezug": "regel: Neuer Zuschlag"
+          },
+          {
+            "aktion": "Export: datev",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "zeit": "04.09.2026, 13:03",
+            "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 9"
+          },
+          {
+            "aktion": "Export: csv",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "zeit": "04.09.2026, 13:03",
+            "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 9"
+          },
+          {
+            "aktion": "Fester Stundensatz geändert",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n12.5 → —",
+            "zeit": "04.09.2026, 13:01",
+            "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
+          },
+          {
+            "aktion": "Fester Stundensatz geändert",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n— → 12.5",
+            "zeit": "04.09.2026, 13:01",
+            "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
+          },
+          {
+            "aktion": "Zuschlagsregel hinzugefügt",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
+            "zeit": "04.09.2026, 12:59",
+            "bezug": "regel: Neuer Zuschlag"
+          },
+          {
+            "aktion": "Steuerklasse geändert",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n5 → 1",
+            "zeit": "04.09.2026, 10:35",
+            "bezug": "mitarbeiter: P-R01-VOLLZEIT"
+          },
+          {
+            "aktion": "Steuerklasse geändert",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n1 → 5",
+            "zeit": "04.09.2026, 10:34",
+            "bezug": "mitarbeiter: P-R01-VOLLZEIT"
+          },
+          {
+            "aktion": "Export: csv",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "zeit": "04.09.2026, 10:34",
+            "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
+          },
+          {
+            "aktion": "Grundlohn geändert",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
+            "zeit": "04.09.2026, 10:33",
+            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
+          },
+          {
+            "aktion": "Grundlohn geändert",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
+            "zeit": "04.09.2026, 10:33",
+            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
+          },
+          {
+            "aktion": "Export: csv",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "zeit": "04.09.2026, 10:32",
+            "bezug": "modul: Lohn-Monat · monat: 2027-02 · datei: Josan_Lohn_2027-02.csv · mitarbeiter: 1"
+          },
+          {
+            "aktion": "Export: csv",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "zeit": "04.09.2026, 10:32",
+            "bezug": "modul: Lohn-Monat · monat: 2027-02 · datei: Josan_Lohn_2027-02.csv · mitarbeiter: 1"
+          },
+          {
+            "aktion": "Export: csv",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
+            "zeit": "04.09.2026, 10:32",
+            "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
+          },
+          {
+            "aktion": "Export: csv",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "zeit": "04.09.2026, 10:31",
+            "bezug": "modul: Lohn-Monat · monat: 2027-02 · datei: Josan_Lohn_2027-02.csv · mitarbeiter: 1"
+          },
+          {
+            "aktion": "Export: datev",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "zeit": "04.09.2026, 10:30",
+            "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0"
+          },
+          {
+            "aktion": "Export: csv",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "zeit": "04.09.2026, 10:30",
+            "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
+          },
+          {
+            "aktion": "Export: csv",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "zeit": "04.09.2026, 10:30",
+            "bezug": "modul: Lohn-Monat · monat: 2027-02 · datei: Josan_Lohn_2027-02.csv · mitarbeiter: 1"
+          },
+          {
+            "aktion": "Zuschlagsregel hinzugefügt",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
+            "zeit": "04.09.2026, 10:29",
+            "bezug": "regel: Neuer Zuschlag"
+          },
+          {
+            "aktion": "Export: datev",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "zeit": "04.09.2026, 10:28",
+            "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 9"
+          },
+          {
+            "aktion": "Export: csv",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
+            "zeit": "04.09.2026, 10:28",
+            "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 9"
+          },
+          {
+            "aktion": "Fester Stundensatz geändert",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n12.5 → —",
+            "zeit": "04.09.2026, 10:27",
+            "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
+          },
+          {
+            "aktion": "Fester Stundensatz geändert",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n— → 12.5",
+            "zeit": "04.09.2026, 10:27",
+            "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
+          },
+          {
+            "aktion": "Zuschlagsregel hinzugefügt",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
+            "zeit": "04.09.2026, 10:25",
+            "bezug": "regel: Neuer Zuschlag"
+          },
+          {
+            "aktion": "Zuschlagsregel hinzugefügt",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
+            "zeit": "04.09.2026, 10:14",
+            "bezug": "regel: Neuer Zuschlag"
+          },
+          {
+            "aktion": "Steuerklasse geändert",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n5 → 1",
+            "zeit": "04.09.2026, 10:01",
+            "bezug": "mitarbeiter: P-R01-VOLLZEIT"
+          },
+          {
+            "aktion": "Steuerklasse geändert",
+            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n1 → 5",
+            "zeit": "04.09.2026, 10:01",
+            "bezug": "mitarbeiter: P-R01-VOLLZEIT"
+          },
           {
             "aktion": "Export: csv",
             "meta": "👤 wilfried_r@yahoo.fr · Administrator",
@@ -13786,240 +13984,12 @@
             "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n5 → 1",
             "zeit": "04.09.2026, 00:56",
             "bezug": "mitarbeiter: P-R01-VOLLZEIT"
-          },
-          {
-            "aktion": "Steuerklasse geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n1 → 5",
-            "zeit": "04.09.2026, 00:56",
-            "bezug": "mitarbeiter: P-R01-VOLLZEIT"
-          },
-          {
-            "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
-            "zeit": "04.09.2026, 00:55",
-            "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
-          },
-          {
-            "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
-            "zeit": "04.09.2026, 00:55",
-            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
-          },
-          {
-            "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
-            "zeit": "04.09.2026, 00:55",
-            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
-          },
-          {
-            "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
-            "zeit": "04.09.2026, 00:54",
-            "bezug": "modul: Lohn-Monat · monat: 2027-02 · datei: Josan_Lohn_2027-02.csv · mitarbeiter: 1"
-          },
-          {
-            "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
-            "zeit": "04.09.2026, 00:54",
-            "bezug": "modul: Lohn-Monat · monat: 2027-02 · datei: Josan_Lohn_2027-02.csv · mitarbeiter: 1"
-          },
-          {
-            "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
-            "zeit": "04.09.2026, 00:53",
-            "bezug": "modul: Lohn-Monat · monat: 2027-02 · datei: Josan_Lohn_2027-02.csv · mitarbeiter: 1"
-          },
-          {
-            "aktion": "Export: datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
-            "zeit": "04.09.2026, 00:52",
-            "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0"
-          },
-          {
-            "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
-            "zeit": "04.09.2026, 00:52",
-            "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
-          },
-          {
-            "aktion": "Zuschlagsregel gelöscht",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n10% nacht · Lohnart 8104 → —",
-            "zeit": "04.09.2026, 00:51",
-            "bezug": "regel: P-R01-INTEGRITE-EXPORT-TEST"
-          },
-          {
-            "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
-            "zeit": "04.09.2026, 00:51",
-            "bezug": "modul: Lohn-Monat · monat: 2027-02 · datei: Josan_Lohn_2027-02.csv · mitarbeiter: 1"
-          },
-          {
-            "aktion": "Zuschlagsregel hinzugefügt",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
-            "zeit": "04.09.2026, 00:51",
-            "bezug": "regel: Neuer Zuschlag"
-          },
-          {
-            "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
-            "zeit": "04.09.2026, 00:50",
-            "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 9"
-          },
-          {
-            "aktion": "Fester Stundensatz geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n12.5 → —",
-            "zeit": "04.09.2026, 00:49",
-            "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
-          },
-          {
-            "aktion": "Fester Stundensatz geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n1 → 12.5",
-            "zeit": "04.09.2026, 00:49",
-            "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
-          },
-          {
-            "aktion": "Zuschlagsregel hinzugefügt",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
-            "zeit": "04.09.2026, 00:47",
-            "bezug": "regel: Neuer Zuschlag"
-          },
-          {
-            "aktion": "Steuerklasse geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n5 → 1",
-            "zeit": "03.09.2026, 23:20",
-            "bezug": "mitarbeiter: P-R01-VOLLZEIT"
-          },
-          {
-            "aktion": "Steuerklasse geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n1 → 5",
-            "zeit": "03.09.2026, 23:20",
-            "bezug": "mitarbeiter: P-R01-VOLLZEIT"
-          },
-          {
-            "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
-            "zeit": "03.09.2026, 23:19",
-            "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
-          },
-          {
-            "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n18 → 17",
-            "zeit": "03.09.2026, 23:19",
-            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
-          },
-          {
-            "aktion": "Grundlohn geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18",
-            "zeit": "03.09.2026, 23:19",
-            "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
-          },
-          {
-            "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
-            "zeit": "03.09.2026, 23:18",
-            "bezug": "modul: Lohn-Monat · monat: 2027-02 · datei: Josan_Lohn_2027-02.csv · mitarbeiter: 1"
-          },
-          {
-            "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
-            "zeit": "03.09.2026, 23:18",
-            "bezug": "modul: Lohn-Monat · monat: 2027-02 · datei: Josan_Lohn_2027-02.csv · mitarbeiter: 1"
-          },
-          {
-            "aktion": "Export: datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
-            "zeit": "03.09.2026, 23:18",
-            "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0"
-          },
-          {
-            "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator",
-            "zeit": "03.09.2026, 23:18",
-            "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
-          },
-          {
-            "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
-            "zeit": "03.09.2026, 23:17",
-            "bezug": "modul: Lohn-Monat · monat: 2027-02 · datei: Josan_Lohn_2027-02.csv · mitarbeiter: 1"
-          },
-          {
-            "aktion": "Export: datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
-            "zeit": "03.09.2026, 23:16",
-            "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0"
-          },
-          {
-            "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
-            "zeit": "03.09.2026, 23:16",
-            "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
-          },
-          {
-            "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
-            "zeit": "03.09.2026, 23:15",
-            "bezug": "modul: Lohn-Monat · monat: 2027-02 · datei: Josan_Lohn_2027-02.csv · mitarbeiter: 1"
-          },
-          {
-            "aktion": "Zuschlagsregel hinzugefügt",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
-            "zeit": "03.09.2026, 23:15",
-            "bezug": "regel: Neuer Zuschlag"
-          },
-          {
-            "aktion": "Export: datev",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
-            "zeit": "03.09.2026, 23:14",
-            "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_DATEV_Lohn_2026-08.csv · mitarbeiter: 9"
-          },
-          {
-            "aktion": "Export: csv",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung",
-            "zeit": "03.09.2026, 23:14",
-            "bezug": "modul: Lohn-Monat · monat: 2026-08 · datei: Josan_Lohn_2026-08.csv · mitarbeiter: 9"
-          },
-          {
-            "aktion": "Fester Stundensatz geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n12.5 → —",
-            "zeit": "03.09.2026, 23:13",
-            "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
-          },
-          {
-            "aktion": "Fester Stundensatz geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n— → 12.5",
-            "zeit": "03.09.2026, 23:13",
-            "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
-          },
-          {
-            "aktion": "Zuschlagsregel gelöscht",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n10% nacht · Lohnart 8104 → —",
-            "zeit": "03.09.2026, 23:11",
-            "bezug": "regel: P-R01-A10-ZUSCHLAG-TEST"
-          },
-          {
-            "aktion": "Zuschlagsregel hinzugefügt",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
-            "zeit": "03.09.2026, 23:11",
-            "bezug": "regel: Neuer Zuschlag"
-          },
-          {
-            "aktion": "Steuerklasse geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n5 → 1",
-            "zeit": "03.09.2026, 21:56",
-            "bezug": "mitarbeiter: P-R01-VOLLZEIT"
-          },
-          {
-            "aktion": "Steuerklasse geändert",
-            "meta": "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n1 → 5",
-            "zeit": "03.09.2026, 21:55",
-            "bezug": "mitarbeiter: P-R01-VOLLZEIT"
           }
         ],
         "a13_export_trace": {
           "aktion": "Export: csv",
           "meta": "👤 wilfried_r@yahoo.fr · Administrator",
-          "zeit": "04.09.2026, 10:00",
+          "zeit": "04.09.2026, 13:08",
           "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0"
         },
         "a13_export_mois_attendu": "2026-09",
@@ -14028,6 +13998,42 @@
         "a13_verlauf_recherche_urlaub": [],
         "a13_verlauf_recherche_absenz-regel": [],
         "a13_verlauf_recherche_regel": [
+          {
+            "aktion": "Zuschlagsregel gelöscht",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n10% nacht · Lohnart 8104 → —",
+            "zeit": "04.09.2026, 13:04",
+            "bezug": "regel: P-R01-INTEGRITE-EXPORT-TEST"
+          },
+          {
+            "aktion": "Zuschlagsregel hinzugefügt",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
+            "zeit": "04.09.2026, 13:04",
+            "bezug": "regel: Neuer Zuschlag"
+          },
+          {
+            "aktion": "Zuschlagsregel hinzugefügt",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
+            "zeit": "04.09.2026, 12:59",
+            "bezug": "regel: Neuer Zuschlag"
+          },
+          {
+            "aktion": "Zuschlagsregel hinzugefügt",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
+            "zeit": "04.09.2026, 10:29",
+            "bezug": "regel: Neuer Zuschlag"
+          },
+          {
+            "aktion": "Zuschlagsregel hinzugefügt",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
+            "zeit": "04.09.2026, 10:25",
+            "bezug": "regel: Neuer Zuschlag"
+          },
+          {
+            "aktion": "Zuschlagsregel hinzugefügt",
+            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
+            "zeit": "04.09.2026, 10:14",
+            "bezug": "regel: Neuer Zuschlag"
+          },
           {
             "aktion": "Zuschlagsregel gelöscht",
             "meta": "👤 wilfried_r@yahoo.fr · Administrator\n10% nacht · Lohnart 8104 → —",
@@ -14422,48 +14428,6 @@
             "aktion": "Zuschlagsregel hinzugefügt",
             "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
             "zeit": "02.09.2026, 21:41",
-            "bezug": "regel: Neuer Zuschlag"
-          },
-          {
-            "aktion": "Zuschlagsregel gelöscht",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n10% nacht · Lohnart 8104 → —",
-            "zeit": "02.09.2026, 20:52",
-            "bezug": "regel: P-R01-INTEGRITE-EXPORT-TEST"
-          },
-          {
-            "aktion": "Zuschlagsregel hinzugefügt",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
-            "zeit": "02.09.2026, 20:52",
-            "bezug": "regel: Neuer Zuschlag"
-          },
-          {
-            "aktion": "Zuschlagsregel gelöscht",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n10% nacht · Lohnart 8104 → —",
-            "zeit": "02.09.2026, 20:46",
-            "bezug": "regel: P-R01-A10-ZUSCHLAG-TEST"
-          },
-          {
-            "aktion": "Zuschlagsregel hinzugefügt",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
-            "zeit": "02.09.2026, 20:46",
-            "bezug": "regel: Neuer Zuschlag"
-          },
-          {
-            "aktion": "Zuschlagsregel hinzugefügt",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
-            "zeit": "02.09.2026, 19:56",
-            "bezug": "regel: Neuer Zuschlag"
-          },
-          {
-            "aktion": "Zuschlagsregel gelöscht",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n10% nacht · Lohnart 8104 → —",
-            "zeit": "02.09.2026, 19:50",
-            "bezug": "regel: P-R01-A10-ZUSCHLAG-TEST"
-          },
-          {
-            "aktion": "Zuschlagsregel hinzugefügt",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\n— → 10% nacht (inaktiv) · Lohnart 8104",
-            "zeit": "02.09.2026, 19:50",
             "bezug": "regel: Neuer Zuschlag"
           }
         ]
@@ -15288,7 +15252,7 @@
           "bloque": false,
           "budget_depasse": false,
           "fehler": null,
-          "dauer_ms": 2144
+          "dauer_ms": 2152
         },
         "recul_barre_des_mois": {
           "trouve": true,
@@ -15625,7 +15589,7 @@
         },
         {
           "ok": true,
-          "phrase": "le sol est deja rendu : le semis « P-M8-mtmo29hg » n a pas survecu au reload franc (MEM/DEMO re-seme au boot) — lu : [\"Daniel Hebinger\",\"Teddy Noumsi\",\"Franck Nami\",\"Mesut Akbas\",\"Bertan Bogazkaya\"]"
+          "phrase": "le sol est deja rendu : le semis « P-M8-mtmurjdf » n a pas survecu au reload franc (MEM/DEMO re-seme au boot) — lu : [\"Daniel Hebinger\",\"Teddy Noumsi\",\"Franck Nami\",\"Mesut Akbas\",\"Bertan Bogazkaya\"]"
         }
       ],
       "mesures": {
@@ -15663,7 +15627,7 @@
           "Bertan Bogazkaya"
         ],
         "k1541_pose": {
-          "semis": "P-M8-mtmo29hg",
+          "semis": "P-M8-mtmurjdf",
           "ok": true
         },
         "k1541_noms_apres_reload": [
@@ -15678,7 +15642,7 @@
           "mindestens": 1,
           "erwartet": 1,
           "urteil": false,
-          "phrase": "LE FAIT CENTRAL DE K-1541 : le Mitarbeiter semis « P-M8-mtmo29hg » est TOUJOURS LA apres reload franc (elision a tort de lohnsaetze.js:190 refutee si vrai, confirmee si absent) — lu : [\"Daniel Hebinger\",\"Teddy Noumsi\",\"Franck Nami\",\"Mesut Akbas\",\"Bertan Bogazkaya\"]"
+          "phrase": "LE FAIT CENTRAL DE K-1541 : le Mitarbeiter semis « P-M8-mtmurjdf » est TOUJOURS LA apres reload franc (elision a tort de lohnsaetze.js:190 refutee si vrai, confirmee si absent) — lu : [\"Daniel Hebinger\",\"Teddy Noumsi\",\"Franck Nami\",\"Mesut Akbas\",\"Bertan Bogazkaya\"]"
         },
         "k1541_nettoyage": {
           "ok": false,
@@ -15727,11 +15691,11 @@
         },
         {
           "ok": true,
-          "phrase": "le semis « P-M9-CONV-mtmo2lbc » se pose dans le champ (evenements input+change+blur reels)"
+          "phrase": "le semis « P-M9-CONV-mtmurvdk » se pose dans le champ (evenements input+change+blur reels)"
         },
         {
           "ok": true,
-          "phrase": "POSE OPTIMISTE SYNCHRONE : l'ecran affiche deja le semis avant tout aller-retour reseau (lu : « P-M9-CONV-mtmo2lbc »)"
+          "phrase": "POSE OPTIMISTE SYNCHRONE : l'ecran affiche deja le semis avant tout aller-retour reseau (lu : « P-M9-CONV-mtmurvdk »)"
         },
         {
           "ok": true,
@@ -15747,11 +15711,11 @@
         },
         {
           "ok": true,
-          "phrase": "PAS DE CONVERGENCE INSTANTANEE : ~3 s apres l'echec, l'ecran montre TOUJOURS le semis errone (lu : « P-M9-CONV-mtmo2lbc ») — l'echec ne se corrige pas tout seul au premier tick"
+          "phrase": "PAS DE CONVERGENCE INSTANTANEE : ~3 s apres l'echec, l'ecran montre TOUJOURS le semis errone (lu : « P-M9-CONV-mtmurvdk ») — l'echec ne se corrige pas tout seul au premier tick"
         },
         {
           "ok": true,
-          "phrase": "A ~18 s (au-dela de l'ancien SOLL « 15 s » du Wortlaut), l'ecran montre ENCORE le semis errone (lu : « P-M9-CONV-mtmo2lbc ») — si le filet valait vraiment 15 s comme le dit K-0379, la convergence serait DEJA arrivee ici ; elle ne l'est pas"
+          "phrase": "A ~18 s (au-dela de l'ancien SOLL « 15 s » du Wortlaut), l'ecran montre ENCORE le semis errone (lu : « P-M9-CONV-mtmurvdk ») — si le filet valait vraiment 15 s comme le dit K-0379, la convergence serait DEJA arrivee ici ; elle ne l'est pas"
         },
         {
           "ok": true,
@@ -15776,21 +15740,21 @@
           "original": ""
         },
         "k0336_pose": {
-          "semis": "P-M9-CONV-mtmo2lbc",
+          "semis": "P-M9-CONV-mtmurvdk",
           "ok": true
         },
-        "k0336_valeur_immediate": "P-M9-CONV-mtmo2lbc",
+        "k0336_valeur_immediate": "P-M9-CONV-mtmurvdk",
         "k0336_appels_storage_set": 1,
         "k0336_compteur_reseau": {
           "supabaseEcriture": 1,
           "autreEcritureExterne": 0,
-          "lectures": 101,
+          "lectures": 102,
           "urlsEcriture": [
             "PATCH https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?key=eq.plan%3Aweek%3A31.08-06.09.26&version=eq.40&select=version"
           ]
         },
-        "k0336_valeur_a_3s": "P-M9-CONV-mtmo2lbc",
-        "k0336_valeur_a_18s": "P-M9-CONV-mtmo2lbc",
+        "k0336_valeur_a_3s": "P-M9-CONV-mtmurvdk",
+        "k0336_valeur_a_18s": "P-M9-CONV-mtmurvdk",
         "k0336_valeur_apres_filet_130s": "",
         "k0336_verdict_delai_wortlaut_15s": {
           "annonce_par_k0379": "15 s",
@@ -15826,7 +15790,7 @@
         },
         {
           "ok": true,
-          "phrase": "le code servi ne porte aucun secret hors la clé publiable — sur 5636241 octets réellement lus (trouvé: aucun ; morceaux illisibles: aucun)"
+          "phrase": "le code servi ne porte aucun secret hors la clé publiable — sur 5847635 octets réellement lus (trouvé: aucun ; morceaux illisibles: aucun)"
         },
         {
           "ok": true,
@@ -15910,7 +15874,7 @@
         },
         {
           "ok": true,
-          "phrase": "l'ecran racine a bien ete veille en continu depuis sa creation (echantillons: 123)"
+          "phrase": "l'ecran racine a bien ete veille en continu depuis sa creation (echantillons: 92)"
         },
         {
           "ok": true,
@@ -15921,14 +15885,14 @@
         "depot_tables_lues": 62,
         "depot_tables_sans_filet": "leistungsnachweise,planungs_faelle",
         "depot_surface_depuis_le_27_08": 0,
-        "navigation_ms": 265,
+        "navigation_ms": 323,
         "navigation_plafond_franchi_ms": null,
-        "rendu_de_la_balise_ms": 133,
-        "bundle": "index-CTO93MOZ.js",
+        "rendu_de_la_balise_ms": 155,
+        "bundle": "index-CWZ7_PyG.js",
         "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
-        "statik_chunks": 57,
+        "statik_chunks": 58,
         "statik_chunks_illisibles": "aucun",
-        "statik_octets": 5636241,
+        "statik_octets": 5847635,
         "statik_carte_des_sources": "200 pas une carte",
         "statik_secrets_dans_le_bundle": "aucun",
         "tables_interrogees": 62,
@@ -15974,7 +15938,7 @@
         "n366_ecriture_executee_au_GRANT": "aucune",
         "n366_insert_passe_le_GRANT": "aucune",
         "n366_etat": "CLOS — anon n'a plus aucun privilege de table",
-        "veille_echantillons": 123,
+        "veille_echantillons": 92,
         "veille_montants_max": 0
       },
       "console_erreurs": [],
@@ -16696,14 +16660,14 @@
     "ja": true,
     "code": "ja",
     "grund": "couloir « PORTE-P5 » sans session copiee, formulaire de connexion tenu, coffre pose : la session naitra DANS cette fenetre, avec sa propre famille de refresh token — le maitre de Wilfrid n'est pas touche (K-1715 §2)",
-    "karte": "carte de couloir « PORTE-P5 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-04T07:44:26.956Z (session copiee : non)",
+    "karte": "carte de couloir « PORTE-P5 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-04T10:52:20.592Z (session copiee : non)",
     "versucht": true,
     "geste": "angemeldet",
     "ergebnis": {
       "lebt": true,
       "zustand": "angemeldet",
       "grund": "la barre laterale est rendue apres le collage",
-      "sekunden": 20.3
+      "sekunden": 17.8
     }
   },
   "profilwahl": {
