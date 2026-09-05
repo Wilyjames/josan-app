@@ -34,7 +34,7 @@ export const FARBEN = {
   body:     "45505F", // C.body
   slate:    "72767E", // C.slate — Sekundärtext
   slate2:   "9AA0A8",
-  green:    "3E7A4C", // C.green
+  green:    "376E44", // C.green (05.09 : un ton plus sombre, contraste ≥ 4,9:1)
   red:      "A2332F", // C.red
   amber:    "B06A22", // C.amber
 };

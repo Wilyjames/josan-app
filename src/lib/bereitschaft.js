@@ -150,7 +150,9 @@ export function schichtBereitschaft({
 }
 
 export const BEREITSCHAFT_FARBE = {
-  kritisch: "#A2332F", heute: "#B06A22", beobachten: "#B0893C", bereit: "#3E7A4C",
+  // 05.09 : `bereit` suit C.green (styles.js) — #3E7A4C rendait 4,36:1 sur le
+  // beige #F1ECE2 de la pastille « BEREIT », mesuré par a9-r01 à la Porte.
+  kritisch: "#A2332F", heute: "#B06A22", beobachten: "#B0893C", bereit: "#376E44",
 };
 export const BEREITSCHAFT_WORT = {
   kritisch: "Kritisch", heute: "Heute bearbeiten", beobachten: "Beobachten", bereit: "Bereit",

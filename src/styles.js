@@ -9,7 +9,10 @@ export const C={
   sky:"#E4D3A6", skyPale:"#F7F1E3",
   paper:"#FAF8F4", card:"#FFFFFF", line:"#EAE5DB", lineSoft:"#F1ECE2",
   slate:"#5F656F", slate2:"#9AA0A8", muted:"#5F656F", /* 04.09 : 4,05:1 sur crème (R01 Lohn-Monat, sonde a9) -> ≥5:1 */
-  green:"#3E7A4C", greenSoft:"#EAF2EB", red:"#A2332F", redSoft:"#F7E9E7",
+  // 05.09 : #3E7A4C rendait 4,36:1 sur le beige de la maison (#F1ECE2, pastille
+  // « BEREIT ») et 4,50:1 tout juste sur greenSoft — mesuré par a9-r01 à P5.
+  // Un ton plus sombre, même vert : ≥ 4,9:1 sur les deux fonds.
+  green:"#376E44", greenSoft:"#EAF2EB", red:"#A2332F", redSoft:"#F7E9E7",
   amber:"#8A5119", /* 04.09.2026 (04 h 30), K-1902 : #B06A22 lisait 3,74:1 sur amberSoft — relevee a 5,64:1, meme teinte */ amberSoft:"#F8EFE3", blue:"#3C6598", lilac:"#5B3E7A", lilacSoft:"#F0EBF7"
 };
 

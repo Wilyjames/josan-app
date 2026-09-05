@@ -245,7 +245,9 @@ const fichiers = readdirSync(dossierProben).filter((f) => f.endsWith(".schirm.mj
 //  `--filtre` explicite (le mesureur qui joue SA sonde) n'est jamais touche.
 //  `--ohne-szenarien` reste accepte : il dit la meme chose que le defaut.
 const MIT_SZENARIEN = drapeau("--mit-szenarien");
-const istSzenario = (f) => /^s\d/.test(f);
+// `zz-voie<n>-*` : les sondes de nettoyage/restauration des memes voies (l'une
+// d'elles, effacee par sa voie en plein lauf, a coupe le ticket a 61/63).
+const istSzenario = (f) => /^(s\d|zz-voie)/.test(f);
 // Le tri du filtre se fait ICI, avant d'ouvrir Chrome : un filtre qui ne
 // vise rien doit se dire tout de suite, pas apres 20 min d'ecluse.
 const choisis = FILTRE ? fichiers.filter((f) => f.includes(FILTRE))
