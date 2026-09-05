@@ -1,0 +1,326 @@
+<title>Josan Cockpit Abbildung</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
+<style>
+:root{--bg:#F7F5F0;--paper:#FFFFFF;--ink:#1D2129;--ink2:#5B6068;--line:#E3DED3;--acc:#376E44;--acc-soft:#EAF2EB;--gold:#B0893C;--gold-soft:#F6EFDF;--rot:#A2332F;--rot-soft:#F7E9E7;--blau:#2E5A8A;--blau-soft:#E7EEF6;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--sans:"IBM Plex Sans",system-ui,Segoe UI,sans-serif;--disp:"Fraunces",Georgia,serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15181D;--paper:#1C2027;--ink:#ECE9E1;--ink2:#A6ABB3;--line:#2C313A;--acc:#7FBF8E;--acc-soft:#1F2E23;--gold:#D9B46A;--gold-soft:#332C1E;--rot:#E08A85;--rot-soft:#3A2323;--blau:#8FB4E0;--blau-soft:#1E2A3A}}
+:root[data-theme="dark"]{--bg:#15181D;--paper:#1C2027;--ink:#ECE9E1;--ink2:#A6ABB3;--line:#2C313A;--acc:#7FBF8E;--acc-soft:#1F2E23;--gold:#D9B46A;--gold-soft:#332C1E;--rot:#E08A85;--rot-soft:#3A2323;--blau:#8FB4E0;--blau-soft:#1E2A3A}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55}
+main{max-width:88ch;margin:0 auto;padding:28px 22px 90px}
+h1{font-family:var(--disp);font-weight:700;font-size:34px;margin:0 0 6px;letter-spacing:-.015em;text-wrap:balance}
+.lead{color:var(--ink2);font-size:15px;margin:0 0 26px;max-width:70ch}
+h2{font-family:var(--disp);font-weight:600;font-size:23px;margin:44px 0 10px;letter-spacing:-.01em;text-wrap:balance;padding-top:14px;border-top:1px solid var(--line)}
+h3{font-size:15px;font-weight:700;margin:22px 0 6px;letter-spacing:.01em}
+p{margin:0 0 10px;max-width:74ch}
+.eyebrow{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--acc);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0 6px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}.kpi span{font-size:12px;color:var(--ink2);text-transform:uppercase;letter-spacing:.06em}
+figure{margin:16px 0 18px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 14px 10px;overflow-x:auto}
+figcaption{font-size:13px;color:var(--ink2);margin-top:8px;max-width:78ch}
+pre.mermaid{margin:0;font-family:var(--mono);font-size:12px;line-height:1.4;white-space:pre;color:var(--ink);background:transparent}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin:10px 0 16px;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+th{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink2);font-weight:600;background:var(--bg)}
+tr:last-child td{border-bottom:none}
+.tbl{overflow-x:auto}
+td.c{text-align:center;font-family:var(--mono);color:var(--acc);font-weight:600}
+.k{font-family:var(--mono);font-size:12.5px;background:var(--bg);padding:1px 5px;border-radius:5px;white-space:nowrap}
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.06em;padding:2px 8px;border-radius:999px;margin-right:6px}
+.tag.p{background:var(--acc-soft);color:var(--acc)}.tag.g{background:var(--gold-soft);color:var(--gold)}.tag.r{background:var(--rot-soft);color:var(--rot)}.tag.b{background:var(--blau-soft);color:var(--blau)}
+ol.chain{padding-left:20px;margin:6px 0 14px}ol.chain li{margin:6px 0;max-width:76ch}
+ul{padding-left:20px;margin:6px 0 12px}li{margin:3px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card h4{margin:0 0 6px;font-size:14px;font-weight:700}.card p,.card li{font-size:13.5px}
+@media (max-width:620px){main{padding:18px 12px 60px}h1{font-size:28px}}
+@media print{body{background:#fff;color:#111}main{max-width:none;padding:0}figure,table,.kpi,.card{break-inside:avoid;box-shadow:none}h2{break-after:avoid}}
+</style>
+<main>
+<div class="eyebrow">Josan Cockpit · josan-app · branche v2-socle · état du 05.09.2026</div>
+<h1>Abbildung — comment tout est câblé</h1>
+<p class="lead">La logique complète de l'application telle qu'elle est écrite dans le code : les profils, ce que chacun voit, écrit et décide ; les modules et leurs portes ; chaque chaîne d'interaction, de la planification à la paie et retour, entre la Disposition et le Mitarbeiter ; les cascades, les verrous du temps, la communication, le hors-ligne, la sécurité, l'instrument de mesure — et, à la fin, la carte des tests profonds que cette Abbildung rend possibles.</p>
+
+<div class="kpis">
+<div class="kpi"><b>28</b><span>modules</span></div><div class="kpi"><b>14 + 1</b><span>profils Dispo + Mitarbeiter</span></div><div class="kpi"><b>21</b><span>domaines d'écriture</span></div><div class="kpi"><b>61</b><span>écrans de la Disposition</span></div><div class="kpi"><b>604</b><span>portes (repositories)</span></div><div class="kpi"><b>417</b><span>codes de Verlauf</span></div><div class="kpi"><b>227</b><span>types de cloche</span></div><div class="kpi"><b>157</b><span>clefs d'état</span></div><div class="kpi"><b>5</b><span>langues + allemand</span></div><div class="kpi"><b>58</b><span>migrations SQL</span></div><div class="kpi"><b>1 174</b><span>fichiers de tests</span></div>
+</div>
+
+<h2>1. L'architecture — une seule règle, à chaque étage</h2>
+<p>Tout ce qui s'écrit passe par une <b>porte</b> : une méthode d'un <span class="k">repository.js</span> qui juge le rôle contre la matrice, le mois clos, écrit la donnée sous compare-and-swap, laisse une <b>trace</b> (n°158 : « kein Akt ohne Spur ») et, si quelqu'un doit le savoir, envoie une <b>cloche</b>. L'écran ne décide jamais seul : il pose la question (<span class="k">frage()</span>) et appelle la porte. Le stockage est un magasin clef → valeur (<span class="k">public.app_state</span>, 157 clefs) derrière Supabase ; le même code tourne en mémoire pour la démo et les bancs.</p>
+<figure><pre class="mermaid">
+flowchart TB
+  subgraph ECRAN["Écran (React) — App.jsx + modules/*/components"]
+    UI["Vues Disposition (61 écrans)<br/>App Mitarbeiter (9 onglets)"] -->|"frage() : la décision se pose"| HK["hooks.js (useXxx)"]
+  end
+  HK -->|"appelle"| PORTE["PORTE = repository.js<br/>① garde de rôle (darfSchreiben, SCHREIB_BEREICHE + surcharges)<br/>② mois clos (monatsWache) / verrous<br/>③ écriture CAS (version)<br/>④ trace spure() → state:eventlog<br/>⑤ cloche notificationsRepository.sende()"]
+  PORTE -->|"sGet / sSet (clef → JSON)"| KV["storage.js — magasin KV<br/>file d'attente hors ligne liée au compte<br/>préfixe demo: pour le monde parallèle"]
+  KV -->|"REST + RLS"| DB[("Supabase<br/>public.app_state (157 clefs)<br/>auth.users · profiles.role<br/>edge functions (admin-accounts, notify)")]
+  KV -->|"IndexedDB / localStorage"| LOCAL["Appareil : cache, file, session"]
+  PORTE -->|"logEreignis"| VERLAUF["Verlauf — journal append-only<br/>417 codes → AKTION_LABEL → tt()"]
+  PORTE -->|"sende(an, typ, titel, ziel)"| GLOCKE["Cloche — state:notifv2<br/>traduite chez le lecteur · actions bestätigen/ablehnen · push"]
+  SW["Service Worker / PWA<br/>Neue Version · hors ligne"] -.-> ECRAN
+</pre><figcaption>Le chemin d'une écriture : l'écran pose la question, le hook appelle la porte, la porte juge (rôle, mois, verrous), écrit, trace et sonne. Rien ne s'écrit ailleurs — c'est ce que les 1 174 bancs et les sondes mesurent.</figcaption></figure>
+
+<h2>2. Les profils — qui voit quoi, qui écrit quoi, qui décide quoi</h2>
+<p>Deux mondes : la <b>Disposition</b> (14 profils, un menu par profil — <span class="k">DISPO_ALLOW</span>) et le <b>Mitarbeiter</b> (une app à onglets sur son téléphone, dans sa langue : de / fr / en / tr / pl / ro). Un compte Dispo peut <b>emprunter</b> la vue d'un Mitarbeiter (<span class="k">viewAsMa</span>) : il voit tout, n'écrit rien (<span class="k">maAnsichtSchreibrecht</span>, « Nur-Ansicht »). Les droits d'écriture sont une <b>matrice réglable</b> (Stammdaten → Schreibrechte, réglée par master / chefin / teamleiter) qui s'applique en session vivante, à l'écran et à la porte.</p>
+<div class="tbl"><table>
+<tr><th>Profil</th><th>Rôle dans la maison</th><th>Ce qu'il voit</th><th>Ce qu'il décide (au-delà de sa matrice)</th></tr>
+<tr><td><b>master</b> (Administrator)</td><td>tout, plus l'exclusif : Diagnose, System-Health, comptes, Werksreset, Demo globale</td><td>tous les écrans</td><td>tout ; réouvre un mois clos ; règle la matrice ; seul à voir la Diagnose</td></tr>
+<tr><td><b>chefin</b> (Geschäftsführung)</td><td>voller Zugriff (wie Master) — le cockpit des chiffres (gfcockpit), Berichte, coordination</td><td>tout sauf Diagnose</td><td>décide les Anträge Urlaub (n°96), Nachträge, Schuldfrage, Entscheidungen ; rouvre un mois ; reçoit les cloches d'argent et de droit</td></tr>
+<tr><td><b>teamleiter</b></td><td>coordonne et überwacht tout (18.07) : objectifs, Aufgaben bidirectionnelles, escalades LN/Bestätigungen, canal Sakras, Verlauf global</td><td>koord, todosall, ziele, ueberwachung, plan, LN, stats_voll…</td><td>décide les Anträge Urlaub avec la GF ; règle la matrice ; entscheidung ; nachtrag</td></tr>
+<tr><td><b>einsatzleiter</b> (Einsatzleitung)</td><td>planifie : Cockpit, Wochenplan, Bilanz, Unterkunft & Fahrgemeinschaft, WhatsApp, Mitteilungen, Anträge (Urlaub/Krank/Tausch)</td><td>cockpit, plan, bestätigungen, durchführung, unterkunft, fahrgemeinschaft, mitteilungen…</td><td>décide la <b>Krankmeldung</b> seulement ; Einsatz-Freigabe ; bestätigt stellvertretend ; lit la paie sans l'écrire (Q23)</td></tr>
+<tr><td><b>lohn</b> (Lohnbuchhaltung)</td><td>la paie : Lohn-Monat, Stundenlöhne, Nachweise, Klärung, Abschluss, exports, Büro-Stunden</td><td>Lohn(automatisch), Abschluss, Büro, Stundenlöhne — pas les Stammdaten</td><td>Freigabe, Abzüge, Export, Monatsabschluss (avec master/chefin) ; répond aux Klärungen</td></tr>
+<tr><td><b>verwaltung</b></td><td>le dossier de l'homme : Stammdaten, Dokumente & Scheine, Schulungen, PSA, régime documentaire, Personalakte</td><td>Stammdaten, Dokumente, Datencenter, Unterkunft</td><td>édite les fiches, jamais un taux de paie (garde-fou ① de lohnsaetze.js) ; bascule le régime documentaire (frage) ; contrôle les documents</td></tr>
+<tr><td><b>material</b> (Materialwirtschaft)</td><td>le Lager : inventaire, Ausgabe/Rückgabe, QR, radar de réappro, Verlust/Schaden, Aushänge</td><td>Material, Material-QR, Wochenplan (colonne Material)</td><td>bewegungBuchen, vorschlagEntscheiden, fehlschlag ; publie au Brett</td></tr>
+<tr><td><b>fuhrpark</b></td><td>véhicules : liste, Zuordnung Auto↔MA, TÜV & Wartung, Ereignisse, Fahrten, Kfz-Kosten</td><td>Fuhrpark, Führerschein-Datenbank, Wochenplan (lecture)</td><td>zuordnen, protokollWiderrufen (avec motif), fahrgemeinschaft</td></tr>
+<tr><td><b>kraftstoff</b></td><td>le carburant : Leitstand, Anfragen, Belege, Rückzahlungen, Salden, Kfz-Kosten</td><td>Kraftstoff, Anfragen, Tankbelege</td><td>annehmen / ablehnen une Anfrage, belegPruefen, lohnabzugVorschlagen (vers Lohn)</td></tr>
+<tr><td><b>unterkunft</b></td><td>les logements : Unterkünfte, Belegung, Verträge, Zahlungen</td><td>Unterkunft, Wochenplan (lecture)</td><td>belegen, freigeben, zahlungErfassen</td></tr>
+<tr><td><b>fahrgemeinschaft</b></td><td>covoiturage : Vorschläge, Fahrten, Probleme ; Startpunkt Unterkunft</td><td>Fahrgemeinschaft, Fahrzeugliste (lecture), Wochenplan (lecture)</td><td>propose et confirme les FG ; fahrerAusgefallen / fahrerZurueck</td></tr>
+<tr><td><b>statistiker</b></td><td>Rentabilität, Kostenmodell, Kosten-Zuordnung, Defizit-Analyse, WirtschaftCockpit</td><td>Statistik (stats_voll), Wochenplan (lecture)</td><td>kosten (Zuordnung) ; lit la paie agrégée, jamais nominative</td></tr>
+<tr><td><b>lnb</b> (LN-Management)</td><td>Leistungsnachweise : les heures prouvées au client, Klärungen LN, Baustellen-Postfach</td><td>LN, Postfach, Bestätigungen (lecture)</td><td>einreichen / entfernen un LN ; dateien</td></tr>
+<tr><td><b>projektmanager</b></td><td>projets, Nachträge, Rechnungen, Aushänge</td><td>Projekte, Rechnungsregister, Postfach</td><td>nachtrag einreichen ; anschlaege</td></tr>
+<tr><td><b>mitarbeiter</b> (et <b>sakra</b>)</td><td>l'homme sur le chantier, dans sa langue</td><td>plan · zeit/stunden · anträge · chat · profil (Personalakte, Lohn, Auto, Unterkunft) · material · daten · bericht</td><td>bestätigt sa Schicht, dépose Krank/Urlaub/Tausch/Vorschuss/Sonstiges, saisit ses heures, scanne le QR, dépose un Tankbeleg, accuse lecture, répond à une Stellungnahme, demande un document</td></tr>
+</table></div>
+
+<h3>La matrice des 21 domaines d'écriture (standard — réglable par surcharge)</h3>
+<div class="tbl"><table>
+<tr><th>Domaine</th><th>Ce qu'il ouvre</th><th>Standard</th></tr>
+<tr><td>plan</td><td>Wochenplan, Kasten, Einsätze</td><td>master, chefin, einsatzleiter (+ material : sa colonne)</td></tr>
+<tr><td>material</td><td>Lager, Ausgabe/Rückgabe</td><td>master, chefin, einsatzleiter, material</td></tr>
+<tr><td>fuhrpark</td><td>véhicules, Zuordnung, protocoles</td><td>master, chefin, einsatzleiter, fuhrpark</td></tr>
+<tr><td>bestaetigung</td><td>confirmer stellvertretend</td><td>master, chefin, einsatzleiter</td></tr>
+<tr><td>durchfuehrung</td><td>Schicht durchgeführt / nicht</td><td>master, chefin, einsatzleiter, teamleiter, lohn</td></tr>
+<tr><td>nachtrag / nachtrag_entscheiden</td><td>déposer / décider un Nachtrag</td><td>master, chefin, teamleiter, projektmanager / master, chefin</td></tr>
+<tr><td>abschluss</td><td>Monatsabschluss (fermer, rouvrir)</td><td>master, chefin, lohn</td></tr>
+<tr><td>ln</td><td>Leistungsnachweise</td><td>master, chefin, lnb</td></tr>
+<tr><td>einsatz_freigabe</td><td>reprendre une Einsatz-Freigabe</td><td>master, chefin, einsatzleiter</td></tr>
+<tr><td>buero</td><td>Büro-Stunden</td><td>master, chefin, lohn</td></tr>
+<tr><td>kraftstoff</td><td>Anfragen, Belege, Rückzahlungen</td><td>master, chefin, kraftstoff</td></tr>
+<tr><td>unterkunft</td><td>Belegung, Verträge, Zahlungen</td><td>master, chefin, einsatzleiter, verwaltung, unterkunft</td></tr>
+<tr><td>fahrgemeinschaft</td><td>Vorschläge, Fahrten</td><td>master, chefin, einsatzleiter, fuhrpark, fahrgemeinschaft</td></tr>
+<tr><td>dateien</td><td>Postfach, Datencenter (statut, archivage)</td><td>master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn</td></tr>
+<tr><td>anschlaege</td><td>Schwarzes Brett</td><td>master, chefin, teamleiter, einsatzleiter, material, unterkunft, verwaltung, projektmanager</td></tr>
+<tr><td>kosten</td><td>Kosten-Zuordnung</td><td>master, chefin, statistiker</td></tr>
+<tr><td>entscheidung</td><td>Entscheidungen umsetzen</td><td>master, chefin, teamleiter</td></tr>
+<tr><td>lohn / lohn_abzuege / lohn_export</td><td>Freigabe / Abzüge / Export</td><td>master, chefin, lohn</td></tr>
+</table></div>
+<p>Trois règles hors matrice : la décision d'un <b>Antrag Urlaub</b> appartient à la GF ou au Teamleiter (n°96), l'Einsatzleitung ne décide que la Krankmeldung ; la <b>matrice elle-même</b> se règle par master / chefin / teamleiter (<span class="k">DARF_RECHTE_AENDERN</span>) et chaque changement sonne chez ceux qui perdent ou gagnent un droit ; un <b>taux de paie nominatif</b> (<span class="k">lohnsatz.select</span>) n'est lisible que par master, chefin, lohn — l'Einsatzleitung lit les euros du suivi, jamais le taux.</p>
+
+<h2>3. Chaîne 1 — du plan à la paie</h2>
+<p>La colonne vertébrale. Chaque étape a sa clef, sa porte, son profil, sa cloche vers l'homme, et sa preuve.</p>
+<figure><pre class="mermaid">
+flowchart LR
+  SD["Stammdaten<br/>app:stammdaten<br/>fiches, fonctions, règles<br/>(verwaltung)"] --> PLAN
+  LS["Lohnsätze<br/>state:lohnsaetze<br/>Grundlohn, Zusätze, Steuerklasse<br/>(lohn)"] --> LOHN
+  PLAN["Wochenplan<br/>plan:week:&lt;KW&gt; · blocks[] · p[]<br/>(einsatzleiter)"] -->|"Kasten posé → cloche « Wochenplan bestätigen »"| BEST["Bestätigung<br/>state:anwesen · statusMap<br/>(mitarbeiter, ou stellvertretend)"]
+  BEST -->|"Schicht confirmée"| DURCH["Durchführung<br/>state:durchfuehrung<br/>durchgeführt / nicht / Ausfall<br/>(einsatzleiter, teamleiter)"]
+  DURCH -->|"heures réelles"| IST["Ist-Zeiten<br/>state:ist · semaine_bloc_jour_personne<br/>Stunden saisies / contrôlées"]
+  IST --> LN["Leistungsnachweis<br/>state:ln · par chantier, KW<br/>(lnb) → Postfach du chantier"]
+  IST --> LOHN["Lohn-Monat<br/>calcul vivant : lib/lohn.js<br/>Lohnarten, Zuschläge (n°230)"]
+  ANTR["Anträge<br/>Vorschuss · Abzug<br/>state:antraege"] -->|"vorschussAbziehen → Lohnart 2000"| LOHN
+  KS["Kraftstoff<br/>Rückzahlung → lohnabzugVorschlagen"] -->|"Lohnart 2000"| LOHN
+  ABW["Abwesenheiten<br/>Urlaub · Krank · Feiertag"] -->|"Lohnarten payées / non"| LOHN
+  BUERO["Büro-Stunden<br/>state:buero · Fixgehalt"] --> LOHN
+  LOHN --> KLAER["Klärung<br/>state:lohnklaerung<br/>Klärung erforderlich → Frage gesendet → beantwortet → für Lohn freigegeben"]
+  KLAER --> FREI["Freigabe<br/>state:lohnfreigabe<br/>cadenas : documents, Klärung ouverte<br/>(lohn)"]
+  FREI --> ABS["Monatsabschluss<br/>state:lohnabschluss · photo du mois<br/>schliessen / oeffnen<br/>(master, chefin, lohn)"]
+  ABS --> EXP["Exports<br/>DATEV · CSV · PDF · Nachweis<br/>(lohn_export) → Verlauf"]
+  LOHN --> STAT["Statistik<br/>Rentabilität, Kostenmodell, Defizit<br/>(statistiker)"]
+  ABS -. "mois clos = verrou d'écriture<br/>pas un gel des valeurs" .-> PLAN
+</pre><figcaption>Le fil du plan à la paie. Les identifiants d'Einsatz sont positionnels (<span class="k">semaine_bloc_jour_personne</span>, lib/woche.js) : Bestätigung, Ist, LN et paie s'y rattachent — déplacer un bloc casse la chaîne. Le mois clos n'est qu'un verrou d'écriture : le Lohn-Monat se recalcule à la lecture, d'où la décision 3 (« gültig ab » par règle).</figcaption></figure>
+<ol class="chain">
+<li><b>Stammdaten → plan.</b> La Verwaltung tient la fiche (Vertragsart, Funktion, langue, documents) ; le régime documentaire (<span class="k">dokumentRegel</span> : <i>auch_fehlend</i> chez Josan) décide qui est <b>planbar</b>. Un homme non planbar ne se pose pas dans un Kasten (« &lt;Typ&gt; (fehlt) ») et sa Lohn-Freigabe est verrouillée.</li>
+<li><b>Plan → homme.</b> L'Einsatzleitung pose le Kasten (chantier, jours, Schicht, pause, équipe, Material, Auto). Le double clic ne crée qu'un Kasten. Chaque homme reçoit une cloche « Wochenplan bestätigen · KW » dans sa langue ; l'Unbestätigt-Board compte les silences ; un rappel (<span class="k">erinnern</span>) repart ; l'Einsatzleitung peut confirmer <i>stellvertretend</i> (tracé comme tel).</li>
+<li><b>Homme → Durchführung → Ist.</b> Il confirme, travaille, saisit ses heures (onglet zeit/stunden) ; le Teamleiter fait l'appel (Präsenz-Kontrolle) ; la Schicht est durchgeführt, Ausfall (non payé) ou storniert ; les heures contrôlées deviennent Ist. La ponctualité mesurée au check-in devient une <b>proposition</b> de note (décision 20).</li>
+<li><b>Ist → LN.</b> Le LN-Management prépare le Leistungsnachweis de la semaine par chantier (heures prouvées au client), le dépose au Postfach du chantier, l'exporte ; un LN refusé deux fois escalade.</li>
+<li><b>Ist → Lohn-Monat.</b> Le mois se calcule à la lecture : Grundlohn (hérité ou propre, « geerbt + eigen »), Zuschläge (nuit, dimanche, férié — par règle, bientôt datée), Lohnarten, Abzüge (Vorschuss, Kraftstoff, une Lohnart 2000 stable), Büro à part. Arrondi <b>par ligne de Lohnart et par mois</b> (n°230), jamais par Schicht ; la Statistik doit dire le même centime (décision 4).</li>
+<li><b>Klärung.</b> Le Prüfassistent nomme les anomalies (0,00 € pour 54 h, taux manquant, contrat sans Zuschläge…) ; un cas de Klärung va à l'Einsatzleitung (« Frage gesendet »), revient (« beantwortet »), est libéré pour la paie ; le dernier cas libéré sonne chez la chefin. Bientôt un numéro lisible K-AAAA-MM-NNN (26b).</li>
+<li><b>Freigabe.</b> Cadenas si un document Pflicht manque ou est expiré, si une Klärung est ouverte ; le refus nomme l'homme, le type et la date. Le DATEV ne sort que ce qui est freigegeben (décision 1).</li>
+<li><b>Abschluss.</b> Fermer prend la photo du mois (brut, Abzüge, Auszahlung, Rundung 2001) ; rouvrir est un geste tracé de master / chefin / lohn avec point de restauration. Exports DATEV / CSV / PDF / Nachweis : huit portes, une seule trace (« exportSpur »), cloche à la clôture seulement (décision 10).</li>
+</ol>
+
+<h2>4. Chaîne 2 — la Disposition et le Mitarbeiter, geste par geste</h2>
+<p>Tout ce qui traverse l'écran de l'homme. Dans chaque cas : qui commence, quelle porte, quelle cloche, dans quelle langue, ce que l'autre côté voit, ce que le Verlauf garde.</p>
+<figure><pre class="mermaid">
+sequenceDiagram
+  autonumber
+  participant EL as Einsatzleitung / Teamleiter
+  participant P as Porte (repository)
+  participant MA as Mitarbeiter (téléphone, sa langue)
+  participant GF as Geschäftsführung
+  participant L as Lohnbuchhaltung
+  EL->>P: Kasten KW37 posé (plan)
+  P-->>MA: cloche « Wochenplan bestätigen · KW37 » (tt → tr/pl/ro)
+  MA->>P: bestätigt (ou EL stellvertretend, tracé)
+  P-->>EL: Unbestätigt-Board 20 → 19
+  MA->>P: Krankmeldung 05:12 (hors ligne → file → envoi au retour)
+  P-->>EL: cloche « Neue Krankmeldung » — EL décide (seule exception n°96)
+  MA->>P: Antrag Urlaub 17–19.09
+  P-->>GF: cloche — GF ou Teamleiter décide · chevauchement → Rückfrage (décision 15)
+  P-->>MA: cloche « genehmigt / abgelehnt / Rückfrage » + Rest 13 → 8
+  MA->>P: Schichttausch avec un collègue
+  P-->>MA: collègue : « deine Zusage fehlt » → Zusage → beantragt → EL ouvre l'examen (pruefung)
+  EL->>P: storno de la Schicht (Grund Pflicht) → Antrag entfallen, badge 1 → 0
+  MA->>P: Vorschuss 300 € (double clic = un seul, un par jour)
+  P-->>GF: cloche → genehmigt → L : « vom Lohn abziehen » (Lohnart 2000, mois clos = refus)
+  L->>P: Klärung « 54 h, 0,00 € » → Frage gesendet
+  P-->>EL: cloche → réponse → « für Lohn freigegeben » → cloche chefin
+  L->>P: Freigabe (cadenas si document Pflicht manque)
+  P-->>MA: Lohnabrechnung visible dans profil › Lohn (dérivés, jamais le taux d'un autre)
+</pre><figcaption>La boucle plan → homme → paie vue depuis les deux côtés. Chaque flèche vers l'homme est une cloche traduite à la lecture ; chaque flèche vers la porte est un acte tracé. Le hors-ligne ne change pas la boucle : la saisie attend dans la file du compte et repart avec son horodatage d'origine.</figcaption></figure>
+
+<div class="two">
+<div class="card"><h4>Anträge — cinq portes, une timeline</h4><p><span class="k">antragStellen</span> (Urlaub, Krank, Tausch, Vorschuss, Sonstiges), <span class="k">tauschKollegeAntwort</span>, <span class="k">antragBearbeiten</span> (décision), <span class="k">tauschUmsetzen</span>, <span class="k">vorschussAbziehen</span>, <span class="k">genehmigungZuruecknehmen</span>, <span class="k">abzugStornieren</span>, corbeille et restauration. Statuts de la maison : <i>beantragt → genehmigt / abgelehnt / rueckfrage → abgezogen / entfallen</i>. Chevauchement d'absences du même type → refus à la saisie bureau, Rückfrage à la décision. Le Krank reste légitime dans un Urlaub (n°111).</p></div>
+<div class="card"><h4>Bestätigung & Durchführung</h4><p>L'homme confirme ; l'Einsatzleitung peut confirmer pour lui (<i>stellvertretend</i>, domaine à part) ; <span class="k">zuruecknehmen</span>, <span class="k">bloeckeVerschieben</span> (Kasten dupliqué), <span class="k">erinnern</span>, <span class="k">validieren / verwerfen</span> les cas ; Durchführung : durchgeführt / nicht (Ausfall non payé, distinct de storniert) — les deux hommes d'un chantier annulé ne reçoivent pas la même cloche si l'un est payé.</p></div>
+<div class="card"><h4>Documents & Personalakte</h4><p>La Verwaltung tient les Dokumente (six types Pflicht, médical scellé, Personalakte séparée par RLS — n403) ; paliers J-60 / J-30 / J-7 par type (S22) ; expiré ou manquant → <i>nicht planbar</i> et cadenas de paie ; le Datencenter « Prüfen » demande le nouveau document à l'homme (<span class="k">unterlageAnfordern</span>, cloche dans sa langue, note du contrôleur) ; l'homme téléverse dans sa Personalakte ; purge (Art. 17) et corbeille tracées ; une restauration antérieure ressuscite (doctrine 24).</p></div>
+<div class="card"><h4>Kraftstoff</h4><p>L'homme : Anfrage par le Stepper (véhicule, montant, adresse — <b>refus si TÜV expiré</b>, décision 11), photo du Tankbeleg, MeineAnfragen. Le Leitstand : annehmen / ablehnen, belegPruefen, écart → Kraftstoff-Konto de l'homme <b>et</b> Rückzahlungen (décision 7), Rückzahlung intégrale si Schicht storniert / non planifié ; <span class="k">lohnabzugVorschlagen</span> → paie. Idempotence par clientRequestId ; hors ligne → file du compte (S50).</p></div>
+<div class="card"><h4>Material</h4><p>Ausgabe vers un chantier ou un homme (QR), « bei mir » chez l'homme, Rückgabe fällig + radar 7 jours, Übergabe confirmée ou Fehlschlag (la marchandise reste où son motif la met), Verlust / Schaden (le Schaden ne baisse pas le stock — l'objet existe), aucune retenue de paie (décision 6), réappro (Vorschlag → Entscheidung).</p></div>
+<div class="card"><h4>Unterkunft & Fahrgemeinschaft</h4><p>Lit posé par nuit avec le Kasten (20 nuits pour 4 hommes × 5 jours), double attribution refusée avec motif, Vertrag / Zahlungen, relance 168 h ; FG proposée (départ réel du conducteur, détour compté — décision 12), l'homme monte / descend, <span class="k">fahrerAusgefallen</span> → « Fahrer fehlt », le lit reste (« die Fahrt fällt, das Bett bleibt »).</p></div>
+<div class="card"><h4>Kommunikation</h4><p>Cloche centrale (227 types, priorités info / wichtig / kritisch, actions bestätigen / ablehnen, retrait, rappel, push) ; Schwarzes Brett (Anschläge ciblés, Lesebestätigung, « Erinnern » aux non-lecteurs — bureau compris, S62 ; pièce jointe au Datencenter) ; chat de chantier (DispoFaden, badge « N neu », lecteurs) ; Mitteilungen ; WhatsApp-Rückmeldung ; Morgen-Digest et escalades chez GF / Teamleiter.</p></div>
+<div class="card"><h4>Notation, Stellungnahme, Aufgaben, Berichte</h4><p>Bewertung (barème réglable, événements ± avec delta gardé après durcissement), Stellungnahme demandée à l'homme (Gespräch, jamais le magasin des notes chez lui — n°32/205), Schuldfrage décidée par la GF, ponctualité proposée (décision 20) ; Aufgaben bidirectionnelles (Frist acceptée opposable — 22), Ziele des Abteilungen avec Rückmeldung → Prüfung, Berichte Tag/Woche par profil.</p></div>
+<div class="card"><h4>Droits en session vivante</h4><p>Un droit retiré (Stammdaten → Schreibrechte) désarme le bouton <b>et</b> la porte, sans F5, chez celui qui l'avait — avec une cloche chez lui et chez master / chefin, deux lignes de Verlauf ; une vue empruntée n'écrit jamais, garage hors-ligne compris (a9-r06) ; les refus de porte sont bientôt tracés (<span class="k">zugriff_verweigert</span>).</p></div>
+</div>
+
+<h2>5. Chaîne 3 — l'argent, de bout en bout</h2>
+<figure><pre class="mermaid">
+flowchart TB
+  G["Grundlohn (par homme)<br/>+ Funktionszusatz (par fonction, hérité ou propre)"] --> R["Taux composé « 15 € geerbt + 3,5 € eigen = 18,5 €/h »"]
+  R --> Z["Zuschläge par règle<br/>nuit 25 % · dimanche · férié · proz, von–bis, tage<br/>bientôt gültig ab (3)"]
+  IST2["Ist-Zeiten contrôlées"] --> Z
+  ABW2["Urlaub / Krank / Feiertag<br/>payé selon la règle"] --> LA
+  Z --> LA["Lignes de Lohnart du mois<br/>arrondi UNE fois par ligne (n°230)"]
+  V["Vorschuss genehmigt"] -->|"vorschussAbziehen (lohn_abzuege)"| AB["Abzüge — Lohnart 2000<br/>une ligne, la somme"]
+  KS2["Kraftstoff : Rückzahlung / Belegdifferenz"] -->|"lohnabzugVorschlagen"| AB
+  LA --> BR["Brutto"] --> AB --> NET["Auszahlung + Rundung (2001)"]
+  BU["Büro : Fixgehalt, Soll 160 h, Büro-Tag validé"] --> BR
+  NET --> FR["Freigabe (cadenas documents / Klärung)"] --> PH["Photo de clôture (Abschluss)"] --> DX["DATEV (freigegeben seulement) · CSV · PDF"]
+  LA --> ST["Statistik : coût Lohn du chantier<br/>agrégé comme la paie (4) · Kostenmodell · Defizit (5 postes)"]
+  UK["Unterkunft : loyers, Zahlungen"] --> ST
+  MAT["Material : coûts, Verlust"] --> ST
+  KFZ["Kfz-Kosten, Kraftstoff"] --> ST
+</pre><figcaption>Une seule vérité par ligne d'argent, six surfaces qui doivent la répéter au centime : Lohn-Monat, Stundenzettel, Abschluss, exports, Verlauf, Statistik. Toute règle d'argent se tranche par Wilfrid — jamais par l'instrument (doctrine).</figcaption></figure>
+
+<h2>6. Chaîne 4 — les cascades</h2>
+<p>Un objet qui part entraîne ce qui pointait vers lui : la cascade est une <b>porte unique</b> qui traverse les modules, tracée branche par branche, best-effort mais nommée (« soit entière, soit dite »).</p>
+<figure><pre class="mermaid">
+flowchart LR
+  subgraph AUSTRITT["Austritt d'un homme (verwaltungRepository.mitarbeiterEntfernt)"]
+    A0["fiche → registre sd.austritte<br/>(date, taux, Personalnummer gardés — S34)"] --> A1["Lohnsätze : taux conservé pour les mois passés"]
+    A0 --> A2["Dokumente + Personalakte : archivés"]
+    A0 --> A3["Fuhrpark : Zuordnung fermée"]
+    A0 --> A4["Fahrgemeinschaft : fahrer_entfallen / mitfahrer_entfallen → « Fahrer fehlt »"]
+    A0 --> A5["Unterkunft : belegung_beendet au Stichtag, loyer arrêté"]
+    A0 --> A6["Material : ausgabe_offen_nach_austritt (rien ne se rend seul)"]
+    A0 --> A7["Wochenplan : cases futures vidées (en cours)"]
+    A0 --> A8["Lohn-Monat : ligne « ausgeschieden JJ.MM », dernier paiement"]
+  end
+  subgraph BAUSTELLE["Baustelle löschen (App.jsx delB → cascade)"]
+    B0["boîte : emport CHIFFRÉ (Einsätze, LN, pièces, Material)"] --> B1["Plan : Kasten retiré, Bestätigungen verschoben/entfallen"]
+    B0 --> B2["LN : dé-coché, « ohne Baustelle »"]
+    B0 --> B3["Postfach : pièces « Baustelle entfallen », archivées, non détruites"]
+    B0 --> B4["Material : sorties → Rückgabe fällig, radar 7 j"]
+    B0 --> B5["Verlauf : baustelle_geloescht / teilweise, audit séparé"]
+  end
+  subgraph STORNO["Schicht storniert / Ausfall"]
+    S0["Grund Pflicht"] --> S1["Antrag Tausch → entfallen, badge 1→0"]
+    S0 --> S2["Kraftstoff : Rückzahlung totale"]
+    S0 --> S3["Cloches : payé ≠ non payé"]
+    S0 --> S4["Statistik : −8 h Ist"]
+  end
+</pre><figcaption>Trois cascades qui traversent la maison. La règle : la porte de masse applique la règle de la porte unitaire (famille 2 des 73 faits du 02.09), le nom se compare par identifiant, jamais brut, et une restauration ne superpose pas.</figcaption></figure>
+
+<h2>7. Chaîne 5 — le temps et ses verrous</h2>
+<figure><pre class="mermaid">
+stateDiagram-v2
+  [*] --> Offen : mois courant (toujours dans la barre)
+  Offen --> Geschlossen : abschlussRepository.schliessen (master/chefin/lohn) — photo du mois
+  Geschlossen --> WiederGeoeffnet : oeffnen (motif, point de restauration, cloche)
+  WiederGeoeffnet --> Geschlossen : schliessen — nouvelle photo
+  Geschlossen --> Geschlossen : toute écriture datée dans le mois → refus monatsWache<br/>(Ist, Vorschuss-Abzug, Kosten Lohn) ; un coût Kfz passe (S59)
+  note right of Geschlossen
+    Verrou d'écriture, pas gel des valeurs :
+    le Lohn-Monat se recalcule à la lecture.
+    Décision 3 : les règles de Zuschlag
+    portent une date d'effet.
+  end note
+</pre><figcaption>Le mois. Autres horloges : la semaine (KW, lundi calculé en jours civils, semaine courante créée si absente — décision 25) ; les documents (J-60 / J-30 / J-7, expiré → nicht planbar) ; le TÜV (signalé partout, refusé à la Kraftstoff-Anfrage) ; les Fristen d'Aufgabe (acceptée opposable) ; la relance Unterkunft 168 h ; l'année d'Urlaub (report, avertissement 29.03, Verfall 31.03).</figcaption></figure>
+
+<h2>8. Chaîne 6 — la communication</h2>
+<figure><pre class="mermaid">
+sequenceDiagram
+  participant Porte
+  participant N as notificationsRepository
+  participant S as state:notifv2 / notifstatus
+  participant K as Cloche (NotificationCenter)
+  participant D as Destinataire (dans SA langue)
+  Porte->>N: sende({ an: "ma:<id>" | "dispo:<rolle>", typ, prioritaet, titel (de), text, ziel:{tab|view}, id déterministe })
+  N->>S: écrit (pas de doublon : même id = même cloche)
+  S-->>K: liste, badge, priorités info / wichtig / kritisch
+  K-->>D: titel/text traduits par tt() à la lecture · bouton « Öffnen » → ziel doit exister
+  D->>N: bestaetigen / ablehnen (action requise) → la porte d'origine est appelée
+  Porte->>N: zurueckziehen (obsolète) · erinnern (rappel) · sendeAlle
+  N-->>D: push (subscription) si abonné
+</pre><figcaption>Une cloche est une donnée : titre allemand, traduction chez le lecteur, cible qui doit exister (interaktion.notif-ziele-existent), identité déterministe. Les silences se comptent (Unbestätigt-Board, « N ohne Lesebestätigung », Morgen-Digest de la GF).</figcaption></figure>
+
+<h2>9. Chaîne 7 — hors ligne, session, PWA</h2>
+<figure><pre class="mermaid">
+flowchart LR
+  A["Écran, saisie"] -->|"sSet"| Q{"réseau ?"}
+  Q -->|"oui"| W["écriture CAS → app_state"]
+  Q -->|"non"| F["file d'attente ausstehendeSchreibungen<br/>liée AU COMPTE, une entrée par clef<br/>horodatage d'origine gardé"]
+  F -->|"retour du réseau"| W
+  F -->|"session morte pendant la saisie"| G["garage : « N wartet auf dein OK »<br/>Prüfen & senden (jamais en vue empruntée)"]
+  F -->|"autre compte sur le même appareil"| P["« geparkt auf einem anderen Konto »<br/>part avec SA prochaine connexion"]
+  SWv["Service Worker : build neuf"] -->|"pas de skipWaiting sauvage"| B["bandeau « Neue Version verfügbar »<br/>attend la fin de la saisie (frage)"]
+  T["Jeton expiré / refresh 400"] --> AG["AuthGate : reconnexion dans la fenêtre,<br/>la file ne se perd pas"]
+  KN["Kein Netz"] --> NB["NetzBand (coquille) + OfflineLeiste (app) :<br/>« Du siehst zuletzt geladene Daten »"]
+</pre><figcaption>Le téléphone sous le tunnel : rien ne se perd, rien ne part deux fois, l'app dit ce qu'elle sait et ce qu'elle attend. Un déploiement ne recharge jamais sous les doigts (S88).</figcaption></figure>
+
+<h2>10. Chaîne 8 — sécurité, mondes, sauvegardes</h2>
+<div class="two">
+<div class="card"><h4>Identité</h4><p><span class="k">auth.users</span> → <span class="k">profiles.role</span> (mitarbeiter_id) → <span class="k">state:dispoprofiles</span> (index Dispo, drole). Un compte sans fiche voit « Kein Mitarbeiter-Datensatz » (S26). Le maître de Wilfrid n'est jamais copié par l'instrument (coffre DPAPI, couloirs de profil).</p></div>
+<div class="card"><h4>RLS et portes serveur</h4><p>Personalakte scindée (<span class="k">state:personalakte</span>, RLS verwaltung / GF / admin — n403) ; <span class="k">lohn.write</span> (Q23) ; <span class="k">lohnsatz.select</span> (Q15) ; permissions miroir (Q13) ; <span class="k">app:stammdaten</span> à fermer (S35). Edge functions : admin-accounts (comptes), notify (push). Un 401 ne vide plus une liste (S32).</p></div>
+<div class="card"><h4>Mondes</h4><p>Le monde réel et le monde <span class="k">demo:</span> (préfixe de clefs, Globale Demo interdite en exploitation) ; ce que la démo écrit ne compte pas (Wortlaut 68).</p></div>
+<div class="card"><h4>Sauvegardes</h4><p>Photo complète (<span class="k">backup:werksreset:latest</span>, sicherungAblegen : le plein n'est jamais écrasé par le vide) ; Werksreset (efface les saisies, garde les références) ; reset-september (liste nommée, GARDE / VIDE / MAISON, sauvegarde par clef, CAS, trace) ; témoins de mesure MESSZEUGEN gardés ; restauration = retour dans le temps (décision 24).</p></div>
+</div>
+
+<h2>11. Chaîne 9 — l'instrument qui mesure tout cela</h2>
+<figure><pre class="mermaid">
+flowchart LR
+  B["Bancs vitest<br/>1 174 fichiers · KETTE lisent le TEXTE des sources<br/>n158, n163, n337, design.*, i18n.*, lauf500…"] --> PORTE["La Porte (porte.mjs)<br/>P1 eslint → P2 suite → P3 build → P4 Œil → P5 Schirm local → P6 deploy → P7 Schirm prod"]
+  S["Schirm (schirm.mjs)<br/>62 sondes de la maison + sondes de scénario<br/>vraie fenêtre Chrome, coffre, profils, matrice L1–L4"] --> PORTE
+  O["Œil (oeil/)<br/>matrice vs référentiel, comptes de rôle, migrations, semis"] --> PORTE
+  R["Ronde (ronde.mjs)<br/>ferme au vert ce qu'elle ouvre au rouge · quota egress"] --> REG["Registre KONSTATE.jsonl<br/>append-only, K-xxxx, clot par preuve"]
+  SER["Série (serie.ps1)<br/>jugement Opus + mesureurs Sonnet"] --> REG
+  SC["Scénarios terrain (100)<br/>mesureur → correcteur → confirmation → bilan"] --> REG
+</pre><figcaption>Rien ne part en production sans la Porte ; rien ne se ferme au registre sans preuve ; un rapport n'est pas un constat.</figcaption></figure>
+
+<h2>12. Ce que l'application peut être — la carte des tests profonds</h2>
+<p>Les 100 scénarios ont mesuré des <b>récits d'un jour</b>. La prochaine génération mesure des <b>systèmes</b> : plusieurs semaines, plusieurs sessions, plusieurs horloges, plusieurs mondes. Douze familles, chacune avec les scénarios qu'elle appelle et l'outil qu'il faut lui donner.</p>
+<div class="tbl"><table>
+<tr><th>Famille</th><th>Ce qu'elle prouve</th><th>Scénarios complexes (exemples)</th><th>Instrument requis</th></tr>
+<tr><td><b>A · Chaînes longues</b></td><td>que la vérité survit à deux mois, un mois clos, une réouverture, un export</td><td>Un homme planifié sur 6 semaines à cheval sur septembre/octobre, avec Krank, Tausch, Vorschuss, changement de taux au 01.10, clôture de septembre, réouverture, correction, re-clôture, DATEV des deux mois — les six surfaces au centime, avant et après</td><td>horloge pilotée (jour simulé), semis canonique</td></tr>
+<tr><td><b>B · Concurrence</b></td><td>que deux mains n'écrivent jamais deux vérités</td><td>Deux sessions réelles écrivent la même case du plan à 3 s ; double décision d'un Antrag ; Freigabe pendant l'export ; deux téléphones, même compte, file hors ligne</td><td>deux navigateurs pilotés, CAS observé</td></tr>
+<tr><td><b>C · Le temps</b></td><td>que les dates ne mentent pas</td><td>Changement d'année (Urlaub reporté, Verfall 31.03), passage à l'heure d'hiver sur une Schicht de nuit, un lundi calculé au jour, une règle datée, un mois à un jour, un férié régional</td><td>horloge pilotée, fuseau Berlin forcé</td></tr>
+<tr><td><b>D · Droits vivants</b></td><td>que la matrice s'applique partout, tout de suite</td><td>Retrait d'un droit pendant une saisie ouverte (écran + réseau), vue empruntée sur chaque écran d'homme, matrice surchargée puis remise, refus tracés, RLS contre un REST direct</td><td>deux sessions, appels REST bruts</td></tr>
+<tr><td><b>E · Cascades & idempotence</b></td><td>que partir, supprimer, annuler, restaurer ne laisse rien à moitié</td><td>Austritt avec FG, lit, matériel dehors, plan futur, paie en cours ; Baustelle supprimée avec LN accepté ; coupure réseau au milieu d'une cascade ; restauration d'une photo puis rejeu des purges</td><td>réseau bridé, photo/restauration autorisées</td></tr>
+<tr><td><b>F · Argent</b></td><td>que chaque euro s'explique par ses lignes</td><td>Contrats des sept types × Zuschläge × pause × férié × Abzüge ; arrondi n°230 sur 12 mois ; DATEV vs photo vs Statistik ; Büro + Baustelle le même jour ; départ en milieu de mois</td><td>banc génératif + Schirm sur Lohn-Monat</td></tr>
+<tr><td><b>G · Documents & conformité</b></td><td>que la loi du papier tient</td><td>Six types, J-60/30/7, médical scellé pour lohn/statistiker, purge Art. 17 puis restauration, régime auch_fehlend sur 75 hommes, demande de document et réponse de l'homme en roumain</td><td>caméra simulée (upload), horloge</td></tr>
+<tr><td><b>H · Communication</b></td><td>que le bon mot arrive à la bonne personne dans sa langue</td><td>Une journée de cloches pour 6 langues, accusés de lecture, relances bureau et chantier, escalades du Morgen-Digest, push sur téléphone verrouillé, cible « Öffnen » de chaque type</td><td>six comptes de test, push simulé</td></tr>
+<tr><td><b>I · Résilience</b></td><td>que rien ne se perd</td><td>Tunnel de 6 h, session morte pendant la saisie, build neuf pendant une saisie, quota Supabase coupé au milieu d'une restauration, deux comptes sur un appareil, F5 à chaque étape d'un Stepper</td><td>réseau bridé, SW piloté, session tuée</td></tr>
+<tr><td><b>J · Langues & accessibilité</b></td><td>que les six langues et le pouce sont servis</td><td>Chaque écran en tr/pl/ro à 360 px : aucune clef manquante, 44 px, contraste 4,5, lecteur d'écran sur le Stepper, reduced-motion</td><td>matrice L1–L4 étendue aux six langues</td></tr>
+<tr><td><b>K · Échelle</b></td><td>que 75 hommes, 44 véhicules, 12 mois tiennent</td><td>Année complète de plan, Lohn-Monat à 75 lignes, Verlauf à 5 000 lignes, Datencenter à 1 000 pièces, egress mesuré par tour</td><td>semis d'échelle, compteur de chargements</td></tr>
+<tr><td><b>L · Doctrine</b></td><td>que la maison reste la maison</td><td>Chaque porte tracée (n158), chaque code libellé (k1676), aucune écriture muette (BEKANNT), aucune classe sans style, aucun texte hors tt(), matrice réglable = 21 domaines nommés</td><td>bancs KETTE, scanners de source</td></tr>
+</table></div>
+
+<h3>Le format d'un scénario profond</h3>
+<p>Comme les 100 — profils, terrain horodaté, tableau d'impact module par module (où on le lit, valeur attendue), bords, signatures d'échec, sol laissé, « joué par » — plus quatre lignes neuves : <b>horloge</b> (les dates simulées et leurs sauts), <b>sessions</b> (combien de navigateurs, quels comptes, dans quel ordre), <b>réseau</b> (coupures, bridage, quota), <b>monde</b> (réel, démo, photo restaurée). Un scénario profond se joue sur une voie dédiée, sème son sol par les portes (jamais par l'écran quand la porte existe), et rend le sol dans un <span class="k">finally</span> — sauf le sol canonique des témoins, qui reste.</p>
+<h3>Ce que l'instrument doit encore apprendre</h3>
+<ul>
+<li><b>Deux sessions</b> vraies dans une même sonde (deux couloirs, deux comptes, écriture croisée) — aujourd'hui une voie = un Chrome.</li>
+<li><b>Horloge pilotée</b> : un jour simulé pour l'app (Berlin), sans toucher l'horloge de la machine.</li>
+<li><b>Caméra simulée</b> : <span class="k">--use-fake-device-for-media-stream</span> avec un flux qui porte le QR, pour les scans et les photos de Beleg.</li>
+<li><b>Réseau bridé</b> : coupure au milieu d'un rejeu, latence, quota — par le protocole du navigateur, pas par le Wi-Fi.</li>
+<li><b>Six comptes Mitarbeiter</b> de test, un par langue, avec fiche, documents Pflicht et lit.</li>
+</ul>
+<p class="lead" style="margin-top:28px">Sources : src/lib/roles.js (profils, DISPO_ALLOW, SCHREIB_BEREICHE, DARF_RECHTE_AENDERN), src/modules/*/repository.js (604 portes), src/modules/verlauf/aktionen.js (417 codes), src/lib/lohn.js et geld.js (n°230), lib/woche.js (identifiants positionnels), lib/storage.js et backup.js (file, photo, mondes), scripts/v10 (instrument), docs/AUTOPILOT/V10/ENTSCHEIDUNGEN-26-2026-09-05.md et FEHLER-GESEHEN-2026-09-05.md.</p>
+</main>
