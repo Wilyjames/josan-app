@@ -120,3 +120,17 @@ Ce que chaque territoire n a pas fait, et pourquoi (source : rendus de la vague 
 - Aucun squelette (.skel) posé : dans ce territoire la donnée de la semaine est locale et arrive avec l'écran — il n'y a pas de contenu de forme connue qui arrive après.
 - Unbestätigt-Board (.ub-*) et StellungnahmeBanner : laissés à leurs territoires (bestaetigung, notation) pour ne pas poser deux jeux de règles concurrents sur les mêmes classes.
 
+
+## Tranché le 05.09 (10 h) par la session, sur mandat de Wilfrid (« tu tranches selon tes recommandations »)
+
+1. **Palette** — aucune couleur étrangère à `C.*` ne reste : WhatsApp `.ca-wa` → `C.green` (≥ 4,9:1), `.bub.me` → encre sur or doux (fini le blanc sur or à 3,2:1), `.antrag-ic` `#2C6BED` → `C.blue`, Engpass → tokens ambre, GeoLauf / SaatPanel / DiagnoseView → classes tokens (thème sombre compris).
+2. **Loi du pouce** — `.btn-mini` à 44 px sous 820 px ; `.wm-resize` accessible au clavier (`role=separator`) ; `.wm-warn` visible sous 620 px avec son mot existant.
+3. **Accessibilité** — le tiroir piège le focus et se ferme à Escape ; la ligne cliquable de la matrice Dokumente devient un bouton.
+4. **Frontières** — un propriétaire par classe partagée, écrit dans `styles.js` ; le banc `agenten-design-kosten-inventar ③` se resserre : la langue (« pas d'ombre dans une carte ») gagne.
+5. **Squelettes** — les écrans qui reçoivent leurs données après l'écran rendent `.skel-karte`.
+6. **Historique** — les marges en ligne hors paliers passent sur `--sp-*`.
+7. **Laissé tel quel, décidé** — grille de saisie du Kasten en défilement, `.wm-free « — »`, Bericht à en-tête double en `.table-scroll`, colonnes « (€) » épinglées.
+8. **Rouges étrangers / dette i18n** — le vérificateur de la vague premium les pose ; ce qui reste va au territoire « front-end — 79 points » de la vague de correction.
+9. **Non vérifié au navigateur** — la vague de complétude joue les sondes a9 à 360 / 390 / 768 / 1440, deux thèmes.
+
+Trois écarts trouvés par l'Abbildung entrent dans la même vague : Stellungnahme répondue depuis le téléphone (à construire), cinq codes de trace de la Klärung sans libellé, « + Baustelle » sans garde anti-double-clic.
