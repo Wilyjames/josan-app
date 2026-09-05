@@ -235,9 +235,21 @@ const NOM_RAPPORT = RAPPORT_DEMANDE || "SCHIRM-LETZTER-LAUF.json";
 
 const dossierProben = join(ici, "proben");
 const fichiers = readdirSync(dossierProben).filter((f) => f.endsWith(".schirm.mjs")).sort();
+// 05.09 — LES SONDES DES 100 SCENARIOS TERRAIN NE SONT PAS LE TICKET.
+//  La nuit du 04→05.09 a pose 155 sondes `s<nn>-*.schirm.mjs` (une par
+//  scenario joue, phase HORS V10) a cote des 62 sondes de la maison. La
+//  Porte P5 les a toutes jouees et s'est fait couper a 3003 s (budget de
+//  50 min) — un ticket qui ne rend plus rien. SANS `--filtre`, tout fichier
+//  dont le nom commence par `s` + chiffre est ECARTE (P5 comme P7, sans
+//  toucher a leur appel) ; `--mit-szenarien` les rejoue toutes ; un
+//  `--filtre` explicite (le mesureur qui joue SA sonde) n'est jamais touche.
+//  `--ohne-szenarien` reste accepte : il dit la meme chose que le defaut.
+const MIT_SZENARIEN = drapeau("--mit-szenarien");
+const istSzenario = (f) => /^s\d/.test(f);
 // Le tri du filtre se fait ICI, avant d'ouvrir Chrome : un filtre qui ne
 // vise rien doit se dire tout de suite, pas apres 20 min d'ecluse.
-const choisis = FILTRE ? fichiers.filter((f) => f.includes(FILTRE)) : fichiers;
+const choisis = FILTRE ? fichiers.filter((f) => f.includes(FILTRE))
+  : fichiers.filter((f) => MIT_SZENARIEN || !istSzenario(f));
 
 // ============================================================
 //  03.09 — UN VERT SANS SONDE JOUEE N'EST PAS UN VERT. `--filtre lohn-a13`

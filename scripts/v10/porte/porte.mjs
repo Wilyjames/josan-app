@@ -1039,6 +1039,9 @@ const suite = [
       ? { couloir: P5_COULOIR, chemin: couloir.chemin, ohne_sitzung: true }
       : { couloir: P5_COULOIR, chemin: null, grund: couloir.grund };
     const args = ["scripts/v10/schirm/schirm.mjs", "--serveur"];
+    // 05.09 : le ticket, ce sont les sondes de la maison — pas les 155 sondes
+    // des scenarios terrain (s<nn>-*), qui ont coupe P5 a 3003 s.
+    args.push("--ohne-szenarien");
     if (couloir.chemin) {
       args.push("--profil", couloir.chemin);
       console.log(`  (profil de P5 : couloir ${P5_COULOIR} SANS session copiee — ${couloir.chemin} ; le coffre connectera dans la fenetre, K-1787)`);
